@@ -59,7 +59,7 @@ export function useLohnVorschauQuellen(monat, pruefung, { geschlossen = false, j
 }
 
 // ============================================================
-//  22.10.2026 · ORDRE DE WILFRID (15 h 05) — LES SONDERFAELLE DU PLANCHER
+//  22.10.2026 · ORDRE DE LE PROPRIÉTAIRE (15 h 05) — LES SONDERFAELLE DU PLANCHER
 //  DE 8 H, À L'ÉCRAN. Le hook lit la carte par la porte (`alle()` rafraîchit
 //  aussi le drapeau de module pour les lecteurs sans React : Nachweis, PDF),
 //  et les deux gestes passent par le repository — jamais une écriture d'écran.

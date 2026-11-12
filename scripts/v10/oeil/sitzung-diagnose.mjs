@@ -97,7 +97,7 @@ async function main() {
     process.exit(2);
   }
 
-  // L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid) : un seul Chrome
+  // L'ECLUSE DU NAVIGATEUR (29.08, decision de le propriétaire) : un seul Chrome
   // vit a la fois. Ce script en ouvre un — parfois deux, maitre puis
   // couloir. Il attend son tour comme les autres, et s'il ne l'obtient
   // pas il le DIT au lieu de mesurer une machine qu'il sature lui-meme.
@@ -120,7 +120,7 @@ async function main() {
   if (!rMaitre.gesetzt) {
     dit("diagnostic", `L'ECRAN DU MAITRE N'A PAS FINI DE SE POSER (« ${rMaitre.zustand} ») — ni session morte ni session vivante n'est prouvee ici. Rejouer avant de conclure quoi que ce soit sur la RAM.`);
   } else if (!rMaitre.lebt) {
-    dit("diagnostic", "SESSION MORTE AU MAITRE — aucune sonde authentifiee ne passera nulle part tant que Wilfrid ne s'est pas reconnecte (node scripts/v10/oeil/fenetre-anmeldung.mjs). Ce n'est PAS un probleme de RAM/chrome.exe : inutile de re-tenter avant reconnexion.");
+    dit("diagnostic", "SESSION MORTE AU MAITRE — aucune sonde authentifiee ne passera nulle part tant que le propriétaire ne s'est pas reconnecte (node scripts/v10/oeil/fenetre-anmeldung.mjs). Ce n'est PAS un probleme de RAM/chrome.exe : inutile de re-tenter avant reconnexion.");
   } else if (aUnCouloir && !rCouloir.lebt) {
     dit("diagnostic", "Le MAITRE porte une session vivante mais le COULOIR non — re-derive-le (node scripts/v10/oeil/profil-couloir.mjs <nom>) avant de blamer la machine.");
   } else {

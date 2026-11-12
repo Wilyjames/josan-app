@@ -8,7 +8,7 @@
 //  parce que ses lectures d'écran en dépendent :
 //   · la nuit du 02.09, HORS moteur, 32 agents de mesure ont déposé 245
 //     défauts (73 graves, registre K-1452..K-1524 ; le dossier des règles
-//     K-1525 est clos par K-1542, Wilfrid a retenu toutes les
+//     K-1525 est clos par K-1542, le propriétaire a retenu toutes les
 //     recommandations), puis 45 agents de réparation en ont réparé la
 //     quasi-totalité (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md) ;
 //   · les bancs de ces agents (`src/**/__tests__/agenten-<territoire>-*.test.js`)
@@ -81,7 +81,7 @@ export function profilPfad() {
 // ============================================================
 //  24.09.2026 — LE NAVIGATEUR SE DIT AUSSI AILLEURS QUE SOUS WINDOWS.
 //
-//  Les trois chemins ci-dessous sont ceux du poste de Wilfrid, et ils
+//  Les trois chemins ci-dessous sont ceux du poste de le propriétaire, et ils
 //  restent les PREMIERS essayes : rien ne change pour lui. Mais la
 //  campagne se joue desormais aussi depuis une machine de travail Linux
 //  (conteneur du depot), ou aucun de ces trois n existe et ou la fonction
@@ -121,7 +121,7 @@ export function chromePfad() {
 //  Chrome REFUSE de demarrer quand il tourne sous root sans
 //  `--no-sandbox` : « Running as root without --no-sandbox is not
 //  supported » (crbug 638180), code 1, avant la premiere page. Sur le
-//  poste de Wilfrid la question ne se pose pas ; dans un conteneur, ou
+//  poste de le propriétaire la question ne se pose pas ; dans un conteneur, ou
 //  l utilisateur EST root, tout lauf mourait la.
 //
 //  ON NE DESARME RIEN AILLEURS : la liste est VIDE partout sauf sous
@@ -209,7 +209,7 @@ export async function serveurLocal(repo, base) {
 //  Le profil du navigateur PRÉSENT ne veut pas dire session VIVANTE :
 //  le tick du 27.08 a mesuré les deux prix de cette confusion — un
 //  profil vide fait rougir à faux toutes les sondes « sitzung », et la
-//  fenêtre du geste unique sortait 0 sans savoir si Wilfrid s'était
+//  fenêtre du geste unique sortait 0 sans savoir si le propriétaire s'était
 //  connecté. Le fait est lisible : la bibliothèque range la session dans
 //  le stockage local, sous une clé `sb-<ref>-auth-token`, et cette clé
 //  porte un `access_token`. Vide, illisible ou absent : pas de session.
@@ -436,7 +436,7 @@ export function schirmUrteil(zustand) {
 //  181) — donc sa propre famille de refresh token, qui ne fait tourner
 //  celle de personne.
 //
-//  LA LIGNE A NE PAS FRANCHIR : le profil MAITRE, celui de Wilfrid, ne
+//  LA LIGNE A NE PAS FRANCHIR : le profil MAITRE, celui de le propriétaire, ne
 //  se connecte JAMAIS par le coffre automatiquement. C'est SON geste
 //  (oeil/fenetre-anmeldung.mjs). Un instrument qui se connecterait dans
 //  le maitre ferait exactement ce qu'on repare : naitre une session
@@ -483,7 +483,7 @@ export function anmeldungImFensterErlaubt({ profil = null, zustand = null, karte
     return {
       ja: false, code: "kein_couloir",
       grund: "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE "
-        + "ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), "
+        + "ou un profil inconnu. Sa connexion est le geste de le propriétaire (oeil/fenetre-anmeldung.mjs), "
         + "jamais celui du coffre en automatique (K-1715 §2)",
     };
   }
@@ -519,7 +519,7 @@ export function anmeldungImFensterErlaubt({ profil = null, zustand = null, karte
     ja: true, code: "ja",
     grund: `couloir « ${karte.couloir || "?"} » sans session copiee, formulaire de connexion tenu, coffre pose : `
       + "la session naitra DANS cette fenetre, avec sa propre famille de refresh token — "
-      + "le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+      + "le maitre de le propriétaire n'est pas touche (K-1715 §2)",
   };
 }
 

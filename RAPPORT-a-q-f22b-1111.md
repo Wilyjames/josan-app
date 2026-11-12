@@ -31,7 +31,7 @@ Par dossier, avant : src/__tests__ 107 · src/lib 33 · maTeamB1 17 · lohn 12 �
 - **14 `no-unused-vars` sont le motif « omettre une clé »** (`{ cle: _x, ...reste }`) : retirer le nom changerait le résultat. Routées avec une correction neutre (copie + delete). L option `ignoreRestSiblings` n a pas été posée (ce serait assouplir une règle) : question remontée au chef.
 - Hors `src` : `npx eslint scripts …` ne lit aucun fichier (les scripts sont en .mjs, la config ne vise que js/jsx) — hors périmètre, noté seulement.
 
-## Tranché sans Wilfrid (PROTOCOLE §5)
+## Tranché sans le propriétaire (PROTOCOLE §5)
 - Bancs de src/__tests__ sans module cité (bancs pglite de droits, de paie…) : routés au propriétaire du module dont ils portent le sujet, « par analogie avec » AGENTS §4 (un banc suit le module testé). Chaque liste dit : « si ce banc n est pas à toi, renvoie la ligne à A.q-f22b ».
 - src/lib/__tests__/** : toujours à une fenêtre du compte A (PROTOCOLE §1 : seul A écrit dans src/lib/**), même quand le banc cite un module.
 - src/data/stammdatenParitaet.js (absent du §4) : M1.c-divers1, par analogie avec stammdaten.

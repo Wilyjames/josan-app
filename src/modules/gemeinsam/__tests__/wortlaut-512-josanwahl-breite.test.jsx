@@ -1,6 +1,6 @@
 // ============================================================
 //  WORTLAUT 512 (08.10.2026, 16 h 25) : « regarde les erreur c est a
-//  corriger....il ya bcp d erreur comme ca dans l application » (Wilfrid,
+//  corriger....il ya bcp d erreur comme ca dans l application » (le propriétaire,
 //  CEO). Capture 1 : le Wochenplan, la liste des semaines ouverte, ses lignes
 //  dans une colonne de quelques pixels, les caracteres empiles. Capture 2
 //  (16 h 35) : la modale Sollbesetzung, « Funktion hinzufügen », chaque

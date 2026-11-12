@@ -1,5 +1,5 @@
 // ============================================================
-//  03.09.2026 — REJEU DES REFUTES (ordre de Wilfrid).
+//  03.09.2026 — REJEU DES REFUTES (ordre de le propriétaire).
 //
 //  CAS REJOUE — R21 : « Le hash EXCLUT le rapprochement economique : la meme
 //  facture scannee deux fois n'est jamais signalee » (dateien/qualitaet.js,

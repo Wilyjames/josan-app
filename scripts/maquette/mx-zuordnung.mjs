@@ -2,7 +2,7 @@
 // =============================================================================
 // CORRESPONDANCE MÉCANIQUE DES CLASSES : préfixe d'une conversion brute → palette « mx- ».
 //
-// Ordre de Wilfrid (via A, cklk) : la conversion brute reste ; ses classes passent à
+// Ordre de le propriétaire (via A, cklk) : la conversion brute reste ; ses classes passent à
 // leurs équivalents de la palette (coord/uebergabe maquettes/palette/files/
 // ma-app-komponenten.css) PAR SCRIPT. Règles de la palette (INTEGRATION.md) :
 //   · chaque composant porte « mx- » : .mx-btn, .mx-row … ;

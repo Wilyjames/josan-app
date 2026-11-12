@@ -9,7 +9,7 @@
 //  Betra n'avait aucune source (« Betra-Nummern führt die App nicht »), et la
 //  SiPla ne rendait que la première des valeurs vues.
 //
-//  CE QUE WILFRID A DIT (clause 246) : « le checkliste ne se fait que sur un
+//  CE QUE LE PROPRIÉTAIRE A DIT (clause 246) : « le checkliste ne se fait que sur un
 //  chantier qui a un A-nummer unique … un chekliste par baustelle dans son
 //  einsatzzeitraum. si le auftrag est de josan tu remplis le A … si le auftrag
 //  est d'une fremdfirma c'est le B … le soll doit tjrs etre übernommen du

@@ -73,7 +73,7 @@ describe("④ R22 · A10 — effacer un taux horaire orphelin laisse SA ligne (n
     // La chaîne réelle : `setVerlaufAkteur` (posé par App à l'ouverture de
     // session) → le VRAI `logEreignis` avec la charge exacte du handler
     // `waiseEntfernen` → `verlaufListe("lohn")`, ce que consomme l'écran.
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "master" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "master" });
     await logEreignis({
       domaene: "lohn", aktion: "verwaister_stundenlohn_entfernt", ref: { id: "ma-weg" },
       vorher: "18,00 €/h", nachher: null,
@@ -82,7 +82,7 @@ describe("④ R22 · A10 — effacer un taux horaire orphelin laisse SA ligne (n
     const liste = await verlaufListe("lohn");
     const e = liste.find((x) => x.aktion === "verwaister_stundenlohn_entfernt");
     expect(e, "la ligne existe, dans SON domaine").toBeTruthy();
-    expect(e.akteur).toBe("Wilfrid");            // QUI
+    expect(e.akteur).toBe("le propriétaire");            // QUI
     expect(e.rolle).toBe("master");
     expect(e.ref).toEqual({ id: "ma-weg" });     // SUR QUOI (leçon n°129)
     expect(e.vorher).toBe("18,00 €/h");          // le taux qui s'en va

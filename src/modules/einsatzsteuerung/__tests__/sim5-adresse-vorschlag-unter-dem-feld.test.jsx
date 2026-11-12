@@ -1,5 +1,5 @@
 // ============================================================
-//  SIM5 · 23.10.2026 — ORDRE DE WILFRID : « le systeme doit etre capable de
+//  SIM5 · 23.10.2026 — ORDRE DE LE PROPRIÉTAIRE : « le systeme doit etre capable de
 //  tirer l adresse de ce qui est ecrit ». Sous les champs d adresse du plan
 //  (AdressenErfassen), l adresse trouvee se PROPOSE et n entre qu au clic.
 //  Ce banc mesure la LAGE de la proposition (pure), la forme rendue, et la
@@ -17,7 +17,7 @@ import { vorschlagLage, ADRESS_MOTIV_WORT } from "../adressVorschlag.js";
 const tt = (s) => s;
 const ADR = { anzeige: "Darmstadt Hauptbahnhof, Am Hauptbahnhof 20, 64293 Darmstadt", strasse: "Am Hauptbahnhof", hausnummer: "20", plz: "64293", ort: "Darmstadt", punkt: { lat: 49.87, lon: 8.63 } };
 
-describe("Wilfrid 23.10 · la proposition d adresse sous le champ", () => {
+describe("le propriétaire 23.10 · la proposition d adresse sous le champ", () => {
   it("① l adresse trouvee se propose, et une adresse deja ecrite a l identique ne se propose pas", () => {
     expect(vorschlagLage("Darmstadt Hbf", { adresse: ADR, grund: null }).status).toBe("gefunden");
     expect(vorschlagLage("darmstadt hauptbahnhof, am hauptbahnhof 20, 64293 darmstadt", { adresse: ADR, grund: null }).status).toBe("gleich");

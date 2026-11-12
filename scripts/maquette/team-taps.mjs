@@ -19,8 +19,8 @@
 //   T1–T3 (KOMM-DESIGN-8) à 1440×900 : T1 Mitteilungen « Alle als gelesen markieren » → plus aucune ligne non lue, et ouvrir une ligne
 //          non lue la marque lue ; T2 « Auf diesem Gerät aktivieren » (bandeau Push) répond (toast ou bandeau changé) ; T3 Chat-Hintergrund :
 //          le 3e fond teinte le fil et reste après un rechargement. Mutants t1 (bouton Alle sans effet), t3 (fond non posé).
-//   KOPF (KOMM-DESIGN-10, demande de Wilfrid) : le bloc du haut (rail, bandeau Push, recherche, puces, « Archiviert ») est MASQUÉ au
-//          [09.11 · A (a), capture de Wilfrid du 08.11 tard : au BUREAU (≥ 1024) le rail reste ; le bouton masque le reste, sa pastille
+//   KOPF (KOMM-DESIGN-10, demande de le propriétaire) : le bloc du haut (rail, bandeau Push, recherche, puces, « Archiviert ») est MASQUÉ au
+//          [09.11 · A (a), capture de le propriétaire du 08.11 tard : au BUREAU (≥ 1024) le rail reste ; le bouton masque le reste, sa pastille
 //          ne compte que « Archiviert » ; mutant railweg → rouge. Téléphone inchangé.]
 //          chargement ; le bouton (≥ 44 × 44, aria-expanded, aria-controls) le montre au clic, le masque au clic suivant ; Échap masque,
 //          Entrée / Espace basculent ; masqué, sa pastille = la somme EXACTE des compteurs cachés (rail + Archiviert) ; à 390×844 et
@@ -127,7 +127,7 @@ try {
       if (wie === "klick") { const e = await pa.$(sel); const b = e && await e.boundingBox(); if (b) await pa.mouse.click(b.x + b.width / 2, b.y + b.height / 2); }
       else { await pa.focus(sel).catch(() => {}); await pa.keyboard.press(wie); }
       await pa.waitForTimeout(400); };
-    // 09.11 · A (a) — capture de Wilfrid du 08.11 tard (Vollbild sans rail jugé moche) : AU BUREAU (≥ 1024 de large) le rail reste visible,
+    // 09.11 · A (a) — capture de le propriétaire du 08.11 tard (Vollbild sans rail jugé moche) : AU BUREAU (≥ 1024 de large) le rail reste visible,
     // le bouton ne masque que bandeau, recherche, puces et « Archiviert » ; sa pastille ne compte que ce qu'il cache. Téléphone : inchangé.
     const DESK = w >= 1024, marke = (k) => (DESK ? k.suche : k.rail);
     // 09.11 · A 02:31Z (capture 1440 maquette | app) : AU BUREAU, sans choix gardé, le bloc est MONTRÉ au chargement (recherche + puces comme
@@ -471,7 +471,7 @@ try {
       }
       await klick(pa, "team.rail.chats");
     }
-    // CHARTE PREMIUM (A 15:05Z, ordre de Wilfrid) à 320/390, clair puis sombre : (a) formulaire Anforderung — aucun champ natif de date,
+    // CHARTE PREMIUM (A 15:05Z, ordre de le propriétaire) à 320/390, clair puis sombre : (a) formulaire Anforderung — aucun champ natif de date,
     // champs ≥ 44, cases de palette (appearance none), placeholder ≥ 4,5:1 ; (b) Umfrage — rembourrage ≥ 8, case de palette ; (c) émoticônes
     // — aucune rognée, toutes de même taille ; (d) saisie — le placeholder tient sur une ligne ; (e) réponse rapide — l'icône sur la 1re ligne
     // du texte. Mutants prem1 (cases natives), prem2 (placeholder pâle), prem3 (9 colonnes), prem4 (saisie large), prem5 (icône seule).
@@ -776,7 +776,7 @@ try {
       for (const x of await pa.evaluate(BOX)) if (!/^(👍|✅|🙏|❤️|😂|😮|🎉)/u.test(x)) rot.push({ g: `${w}x${h}`, was: "recette fil", art: "cible<44", sur: x });
       await klick(pa, "team.rail.chats");
     }
-    // KOMM-11 · Team EN PLEIN ÉCRAN au bureau (Wilfrid 19:26Z) : à 1440 et 1280, Team ouvert → barre latérale et Kopfleiste absentes sans
+    // KOMM-11 · Team EN PLEIN ÉCRAN au bureau (le propriétaire 19:26Z) : à 1440 et 1280, Team ouvert → barre latérale et Kopfleiste absentes sans
     // clic (768 aussi : Kopfleiste tablette), Team > 90 % de la largeur ; « Zurück » (≥ 44 de haut) et Échap les rétablissent, « Vollbild » ramène le plein écran ; pastille
     // de la cloche = compte de la Kopfleiste. Téléphone (390) : aucun attribut, la coque reste. Mutant vollbild (la barre latérale reste).
     if ((w === 1440 && h === 900) || (w === 1280 && h === 800) || (w === 1024 && h === 768) || (w === 768 && h === 1024) || (w === 390 && h === 844)) {
@@ -823,7 +823,7 @@ try {
         await klick(pa, "team.vollbild.an"); await pa.waitForTimeout(200);
       }
     }
-    // KOMM-11 · renommer un groupe (Wilfrid) : dans le fil d'un groupe dont « Du » est Verwalter (Unterweisung Gleisbereich), ⋮ offre
+    // KOMM-11 · renommer un groupe (le propriétaire) : dans le fil d'un groupe dont « Du » est Verwalter (Unterweisung Gleisbereich), ⋮ offre
     // « Gruppe umbenennen » ; le nom enregistré apparaît dans la liste et l'en-tête. Groupe sans droit (Dispo) : l'entrée est absente.
     // Mutant umbenennen (l'entrée masquée).
     if ((w === 1440 && h === 900) || (w === 390 && h === 844)) {

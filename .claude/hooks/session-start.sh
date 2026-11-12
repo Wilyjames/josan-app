@@ -1,9 +1,9 @@
 #!/bin/bash
 # ============================================================
-#  LAUF 4 · DÉMARRAGE D'UNE SESSION CLOUD (14.10.2026, ordre de Wilfrid :
+#  LAUF 4 · DÉMARRAGE D'UNE SESSION CLOUD (14.10.2026, ordre de le propriétaire :
 #  « le moins de tokens », « le plus vite possible »). Chaque fenêtre du
 #  cloud trouve ses dépendances prêtes au lieu de dépenser un tour à les
-#  installer. Distant seulement ; sur la machine de Wilfrid, rien.
+#  installer. Distant seulement ; sur la machine de le propriétaire, rien.
 #
 #  Idempotent et rapide : si node_modules répond déjà au verrou, on sort.
 #  `npm ci` et non `npm install` : le verrou ne doit JAMAIS être réécrit par

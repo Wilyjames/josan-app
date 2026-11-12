@@ -6,7 +6,7 @@
 //    | Backup (porte) | 3 refus motivés : monde, version, vide | `DiagnoseView`,
 //      bandeau | 3 motifs distincts, lisibles |
 //    | Speicher | aucune clé réelle écrite pendant les 3 refus | 0 écriture |
-//    | Verlauf | 5 lignes : 2 backups, 3 refus, auteur nommé | auteur = Wilfrid,
+//    | Verlauf | 5 lignes : 2 backups, 3 refus, auteur nommé | auteur = le propriétaire,
 //      pas « Administrator » |
 //  et, parmi les signatures d'échec : « aucune trace des refus dans le Verlauf ».
 //
@@ -26,7 +26,7 @@
 //   ③ la ligne NOMME la personne, jamais le rôle « Administrator » (n°159) ;
 //   ④ la trace n'écrit AUCUNE donnée de la maison — la cellule « Speicher :
 //      0 écriture pendant les 3 refus » reste vraie, cloches comprises ;
-//   ⑤ le bord du scénario (« Wilfrid retente le même refus deux fois ») laisse
+//   ⑤ le bord du scénario (« le propriétaire retente le même refus deux fois ») laisse
 //      DEUX lignes, pas une ;
 //   ⑥ le code a son libellé allemand : l'écran dit le QUOI dans la langue du
 //      lecteur, il ne sort pas un identifiant technique.
@@ -106,7 +106,7 @@ describe("S93 ②③④⑤ · le refus laisse sa ligne, et rien d'autre", () => 
   it("② un refus = UNE ligne, code nommé, motif exact dans la colonne lisible", async () => {
     const motiv = "Diese Sicherung stammt aus der DEMO — sie darf nicht in die echte Welt zurück.";
     await backupAbgelehnt({ grund: motiv, datei: "josan-backup_2026-09-13_1002.json",
-      wer: "Wilfrid", obj: PHOTO_DEMO });
+      wer: "le propriétaire", obj: PHOTO_DEMO });
 
     const log = await sGet(EVENTLOG_KEY, []);
     const zeilen = log.filter((e) => e && e.aktion === "backup_wiederherstellung_abgelehnt");
@@ -122,10 +122,10 @@ describe("S93 ②③④⑤ · le refus laisse sa ligne, et rien d'autre", () => 
 
   it("③ la ligne nomme la PERSONNE — jamais le rôle « Administrator »", async () => {
     await backupAbgelehnt({ grund: "Backup ohne Daten (keys fehlt oder hat die falsche Form).",
-      wer: "Wilfrid", obj: { app: "josan-cockpit", typ: "backup", version: 2, keys: "kaputt" } });
+      wer: "le propriétaire", obj: { app: "josan-cockpit", typ: "backup", version: 2, keys: "kaputt" } });
     const log = await sGet(EVENTLOG_KEY, []);
     const z = log.find((e) => e && e.aktion === "backup_wiederherstellung_abgelehnt");
-    expect(z.akteur, "l'auteur est l'être humain qui a cliqué").toBe("Wilfrid");
+    expect(z.akteur, "l'auteur est l'être humain qui a cliqué").toBe("le propriétaire");
     expect(z.akteur).not.toBe("Administrator");
     // un fichier dont `keys` n'est même pas un objet : la pesée le traverse
     // quand même (une chaîne est UNE feuille), elle ne jette pas
@@ -155,7 +155,7 @@ describe("S93 ②③④⑤ · le refus laisse sa ligne, et rien d'autre", () => 
         // en démo locale la frontière Q43 ne joue pas : on prend alors le motif
         // que la porte rendrait dans le réel — ce banc mesure la TRACE, pas la garde
         || "Diese Sicherung stammt aus der DEMO — sie darf nicht in die echte Welt zurück.";
-      await backupAbgelehnt({ grund: motiv, wer: "Wilfrid", obj: photo });
+      await backupAbgelehnt({ grund: motiv, wer: "le propriétaire", obj: photo });
     }
 
     const nachher = JSON.stringify(Object.fromEntries(
@@ -172,15 +172,15 @@ describe("S93 ②③④⑤ · le refus laisse sa ligne, et rien d'autre", () => 
 
   it("⑤ le même refus retenté deux fois laisse DEUX lignes", async () => {
     const motiv = "Diese Sicherung ist LEER (kein einziger Datensatz) — sie würde alle Bereiche leeren. Bitte die richtige Datei wählen.";
-    await backupAbgelehnt({ grund: motiv, wer: "Wilfrid", obj: PHOTO_LEER });
-    await backupAbgelehnt({ grund: motiv, wer: "Wilfrid", obj: PHOTO_LEER });
+    await backupAbgelehnt({ grund: motiv, wer: "le propriétaire", obj: PHOTO_LEER });
+    await backupAbgelehnt({ grund: motiv, wer: "le propriétaire", obj: PHOTO_LEER });
     const log = await sGet(EVENTLOG_KEY, []);
     expect(log.filter((e) => e && e.aktion === "backup_wiederherstellung_abgelehnt").length,
       "l'insistance se voit").toBe(2);
   });
 
   it("sans motif, rien n'est écrit : la trace ne fabrique pas d'événement", async () => {
-    const r = await backupAbgelehnt({ grund: "   ", wer: "Wilfrid" });
+    const r = await backupAbgelehnt({ grund: "   ", wer: "le propriétaire" });
     expect(r).toBe(null);
     expect((await sGet(EVENTLOG_KEY, [])).length).toBe(0);
   });

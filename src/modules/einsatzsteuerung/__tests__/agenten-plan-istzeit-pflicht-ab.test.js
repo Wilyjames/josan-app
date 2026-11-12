@@ -1,5 +1,5 @@
 // ============================================================
-//  03.09.2026 — WILFRID TRANCHE (Q27) : L'IST-ZEIT DEVIENT OBLIGATOIRE POUR
+//  03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q27) : L'IST-ZEIT DEVIENT OBLIGATOIRE POUR
 //  L'ABSCHLUSS-AMPEL DU WOCHENPLAN, MAIS SEULEMENT A PARTIR DU 01.09.2026.
 //
 //  CE QUI L'A FAIT NAITRE. Q21 a tranche que LES HEURES DU PLAN NE COMPTENT
@@ -56,7 +56,7 @@ describe("Q27 · la date de bascule de l'Ist-Zeit est DECLAREE", () => {
       "l'ecran ne redeclare plus la date de son cote").toBe(false);
     // La decision se lit AU-DESSUS de la constante : un chiffre nu se change
     // sans que personne ne sache ce qu'il tenait.
-    expect(APP).toContain("WILFRID TRANCHE (Q27) : LA DATE DE BASCULE DE L'IST-ZEIT");
+    expect(APP).toContain("LE PROPRIÉTAIRE TRANCHE (Q27) : LA DATE DE BASCULE DE L'IST-ZEIT");
   });
 });
 

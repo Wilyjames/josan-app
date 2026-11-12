@@ -1,6 +1,6 @@
 ---
 name: pool-chrome
-description: "Pool de Chrome de la campagne (chrome-pool.mjs) : un Chrome par profil gardé ouvert, PLAFONNÉ à 3 depuis le 12.09 (« mets 3 chrome », Wortlaut 198 ; avant : 8 depuis le 11.09 15 h (ordre de Wilfrid « prends en compte la RAM », qui remplace « ne tiens pas compte de la mémoire ») ; à démarrer DÉTACHÉ (Start-Process), sinon il meurt avec la session"
+description: "Pool de Chrome de la campagne (chrome-pool.mjs) : un Chrome par profil gardé ouvert, PLAFONNÉ à 3 depuis le 12.09 (« mets 3 chrome », Wortlaut 198 ; avant : 8 depuis le 11.09 15 h (ordre de le propriétaire « prends en compte la RAM », qui remplace « ne tiens pas compte de la mémoire ») ; à démarrer DÉTACHÉ (Start-Process), sinon il meurt avec la session"
 metadata: 
   node_type: memory
   type: feedback
@@ -26,7 +26,7 @@ metadata:
 **How to apply:** pool détaché AVANT une campagne ; `JOSAN_V10_VOIES` (tag.mjs) à 3 (5 saturait) ; jamais de suite vitest complète ni de build pendant qu'une campagne tourne (les agents s'y limitent à un fichier à la fois) ; à la fin, `--schliessen alle`. Lié : [[tache-fond-timeout]], [[gel-cdp-aleatoire]], [[vollunternehmenstest-v10-21-tage]].
 
 **12.09.2026, 1 h 05 : « mets 3 chrome » (Wortlaut 198).** La fenêtre de
-campagne avait demandé UN seul Chrome (0,4 Go libre) ; Wilfrid tranche : trois,
+campagne avait demandé UN seul Chrome (0,4 Go libre) ; le propriétaire tranche : trois,
 pour les deux fenêtres ensemble. Relancer le démon avec `JOSAN_V10_POOL_MAX=3`
 (Start-Process, détaché). Pour la recette de la documentation : les trois
 profils destinataires (chefin, teamleiter, master) en parallèle, un Chrome

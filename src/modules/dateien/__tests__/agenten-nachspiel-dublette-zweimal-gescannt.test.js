@@ -5,7 +5,7 @@
 //
 //  POURQUOI CE BANC EXISTE. Le 02-03.09 le cas a été écarté à la LECTURE :
 //  « aucun producteur de documents ne porte `lieferant` ni `betragCt` — le
-//  niveau ② n'est pas rendu inatteignable, il n'est pas alimenté ». Wilfrid
+//  niveau ② n'est pas rendu inatteignable, il n'est pas alimenté ». le propriétaire
 //  n'accepte plus un verdict rendu à la lecture. On ne relit donc pas les
 //  producteurs : on FABRIQUE les documents comme la SEULE porte réelle les
 //  fabrique — `DokumentPruefung.jsx` l.38-40, `{ id, name, hash: d.dateiId || "",

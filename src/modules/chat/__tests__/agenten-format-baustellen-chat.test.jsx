@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC DE FORMAT — « BAUSTELLEN-CHAT » (écran Dispo), 04.09.2026 18 h 50.
 //
-//  CE QUE WILFRID A LU SUR L'ÉCRAN MASTER, EN PRODUCTION :
+//  CE QUE LE PROPRIÉTAIRE A LU SUR L'ÉCRAN MASTER, EN PRODUCTION :
 //    « BAUSTELLEN-CHAT — P-R01-A12-MITTERNACHT · archiviert · 31.08. ·
 //      23:00-07:00 · Mo · P · P-R01-VOLLZEIT : c'est mal formaté ; quand on
 //      clique sur le fil archivé, c'est très très moche. »

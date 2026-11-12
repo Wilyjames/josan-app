@@ -797,7 +797,7 @@ import { namensWaechter } from \"../modules/verlauf/baustellenName.js\";
 // Les deux décisions — quel fait, et qui de la cloche ou du journal en
 // dépend — vivent dans schichtZeit.js, avec leur banc.
 import { zeitWaechter, schichtAenderungsPlan } from \"../modules/verlauf/schichtZeit.js\";
-// 05.09.2026 · décision 25 de Wilfrid — la semaine courante manquante se
+// 05.09.2026 · décision 25 de le propriétaire — la semaine courante manquante se
 // CRÉE et l'écran y saute. La règle est pure (elle se mesure sans DOM).
 // 24.09.2026 — L'ÉCRITURE A QUITTÉ CE FICHIER. Elle tenait en six lignes au
 // milieu de l'effet de chargement, et aucun banc ne pouvait la JOUER : ni le
@@ -1244,7 +1244,7 @@ import { anwesenAuftrag, istAuftrag, einzelneAenderung } from \"../modules/zeitb
 //  `ZEITBEFUND_KEY` est la clé du sidecar — sans lui passé en `zusatz`, la
 //  carte ne lit QUE la proposition, et l'écart d'un euro reste invisible.
 // ============================================================
-import { befundKarte, karteOder } from \"../modules/zeitbefund/leser.js\";import { spiegelFuer } from \"../modules/zeitbefund/spiegel.js\"; // 22.10, ordre de Wilfrid (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
+import { befundKarte, karteOder } from \"../modules/zeitbefund/leser.js\";import { spiegelFuer } from \"../modules/zeitbefund/spiegel.js\"; // 22.10, ordre de le propriétaire (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
 import { ZEITBEFUND_KEY } from \"../modules/zeitbefund/logic.js\";
 // `ungeseheneAbrechnungen` n'est PAS importée ici : la liste nommée est lue par
 // la Zeiterfassung, qui tient déjà ses Zeitbefunde composés ; ce fichier n'a
@@ -1405,7 +1405,7 @@ const LnDossier=faul(()=>import(\"../modules/ln/components/LnDossier.jsx\"));
 const MaChatSchichten=faul(()=>import(\"../modules/chat/components/MaChatSchichten.jsx\"));
 // 04.09.2026, ronde ABC (A ①, S61) — l'autre côté du même fil de chantier.
 const DispoChatFaeden=faul(()=>import(\"../modules/chat/components/DispoChatFaeden.jsx\"));
-// 12.09.2026 — l'écran de réception du courrier des Mitarbeiter (ordre de Wilfrid).
+// 12.09.2026 — l'écran de réception du courrier des Mitarbeiter (ordre de le propriétaire).
 const DispoPosteingang=faul(()=>import(\"../modules/chat/components/DispoPosteingang.jsx\"));
 const BaustellenPostfach=faul(()=>import(\"../modules/dateien/components/BaustellenPostfach.jsx\"));
 const FuhrparkBereich=faul(()=>import(\"../modules/fuhrpark/components/FuhrparkBereich.jsx\"));
@@ -1452,7 +1452,7 @@ const AufgabeSchirm=faul(()=>import(\"../modules/todo/components/AufgabeSchirm.j
 const StellungnahmeBereich=faul(()=>import(\"../modules/notation/components/StellungnahmeBereich.jsx\"));
 const DiagnoseView=faul(()=>import(\"../modules/diagnose/components/DiagnoseView.jsx\"));
 const VerlaufView=faul(()=>import(\"../modules/verlauf/components/VerlaufView.jsx\")); // n°99
-// 11.09.2026 · ORDRE DE WILFRID — la documentation téléchargeable de CHAQUE Abteilung.
+// 11.09.2026 · ORDRE DE LE PROPRIÉTAIRE — la documentation téléchargeable de CHAQUE Abteilung.
 const DokumentationBereich=faul(()=>import(\"../modules/dokumentation/components/DokumentationBereich.jsx\"));
 const AbwesenheitenView=faul(()=>import(\"../modules/abwesenheit/components/AbwesenheitenView.jsx\")); // n°103
 const ProjekteBereich=faul(()=>import(\"../modules/projekte/components/ProjekteBereich.jsx\")); // n°108
@@ -1650,7 +1650,7 @@ function StammTextFeld({wert=\"\",anzeigen=(v)=>String(v??\"\"),normalisieren=(v
   return <input {...props} ref={ref} value={text} onChange={e=>setText(e.target.value)} onBlur={speichern}
     onKeyDown={e=>{if(e.key===\"Enter\")e.currentTarget.blur();}}/>;
 }
-// 04.09.2026, règle (2) de Wilfrid — C-2. Une tuile qui RÉSUME un objet doit
+// 04.09.2026, règle (2) de le propriétaire — C-2. Une tuile qui RÉSUME un objet doit
 // s'ouvrir. `Kpi` n'acceptait aucun clic : le chiffre « 7 offene Anträge »
 // restait un chiffre. `onOpen` est facultatif — une KPI sans destination reste
 // exactement ce qu'elle était (pas de curseur menteur, pas de rôle ARIA vide).

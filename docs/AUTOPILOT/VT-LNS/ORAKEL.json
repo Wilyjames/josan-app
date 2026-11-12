@@ -28,7 +28,7 @@
   },
 
   "lohn_brut_je_mitarbeiter": {
-    "_": "Le BRUTTO de la surface CHANTIER (`berechneLohnMonat` + `mitAbzuegen`) : Schichten + absences PAYÉES au Grundlohn nu. Le Büro a sa propre paie (décision 29) et n'y entre pas. MIS À JOUR le 22.10.2026, ordre de Wilfrid (« il doit par jour travailler 8 heures au moins ») : depuis le Stichtag 22.10, les jours sous 8 h portent le plancher (Lohnart 1006) — octobre monte de +125,10 (NW02) et +198,10 (NW03), relus dans le moteur ; NW01 et septembre ne bougent pas.",
+    "_": "Le BRUTTO de la surface CHANTIER (`berechneLohnMonat` + `mitAbzuegen`) : Schichten + absences PAYÉES au Grundlohn nu. Le Büro a sa propre paie (décision 29) et n'y entre pas. MIS À JOUR le 22.10.2026, ordre de le propriétaire (« il doit par jour travailler 8 heures au moins ») : depuis le Stichtag 22.10, les jours sous 8 h portent le plancher (Lohnart 1006) — octobre monte de +125,10 (NW02) et +198,10 (NW03), relus dans le moteur ; NW01 et septembre ne bougent pas.",
     "NW01": { "2026-09": 3817.2, "2026-10": 4262.8, "kumuliert": 8080.0 },
     "NW02": { "2026-09": 3428.45, "2026-10": 3492.65, "kumuliert": 6921.1 },
     "NW03": { "2026-09": 2877.8, "2026-10": 3106.7, "kumuliert": 5984.5 },
@@ -135,8 +135,8 @@
     {
       "id": "A4",
       "was": "Le cahier §14 chiffre le Kraftstoff à 1.800,00 € (donc Kosten 6.100,00 € et 24.100,00 €, marges 50,00 / 41,43 / 23,33 %). Depuis la réparation de LNS-009, le chantier porte le Tankbeleg CONTRÔLÉ : 1.735,00 € (Kosten 6.035,00 € et 24.035,00 €, marges 50,14 / 41,43 / 23,78 %).",
-      "regel": "Deux lectures légitimes du même monde. (a) Le cahier §9 libère 100,00 € d'avance à NW01 et à NW03 : si le chantier porte l'AVANCE, ses Kosten sont ceux du §14. (b) Décision de Wilfrid (05.09, 22 h) sur LNS-009 : « quand un Beleg est contrôlé, c'est le montant CONTRÔLÉ qui descend au chantier » — NW01 n'a dépensé que 75,00 € et NW03 que 60,00 €, et les 65,00 € de différence sont rentrés en caisse par la Lohnart 2000 du même mois. Les porter au chantier serait les compter deux fois.",
-      "aufloesung": "La règle (b) l'emporte : c'est l'ordre de correction du 05.09. L'oracle porte donc 1.735,00 € et les chiffres qui en découlent ; les valeurs du cahier restent lisibles ici et dans le bilan. Ce qui reste à trancher pour Wilfrid : corriger les nombres du cahier §14/§15, ou changer la graine du monde pour que l'avance soit entièrement dépensée.",
+      "regel": "Deux lectures légitimes du même monde. (a) Le cahier §9 libère 100,00 € d'avance à NW01 et à NW03 : si le chantier porte l'AVANCE, ses Kosten sont ceux du §14. (b) Décision de le propriétaire (05.09, 22 h) sur LNS-009 : « quand un Beleg est contrôlé, c'est le montant CONTRÔLÉ qui descend au chantier » — NW01 n'a dépensé que 75,00 € et NW03 que 60,00 €, et les 65,00 € de différence sont rentrés en caisse par la Lohnart 2000 du même mois. Les porter au chantier serait les compter deux fois.",
+      "aufloesung": "La règle (b) l'emporte : c'est l'ordre de correction du 05.09. L'oracle porte donc 1.735,00 € et les chiffres qui en découlent ; les valeurs du cahier restent lisibles ici et dans le bilan. Ce qui reste à trancher pour le propriétaire : corriger les nombres du cahier §14/§15, ou changer la graine du monde pour que l'avance soit entièrement dépensée.",
       "abweichung_eur": 65.0
     }
   ],

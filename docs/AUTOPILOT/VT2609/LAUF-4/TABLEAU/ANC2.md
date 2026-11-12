@@ -155,7 +155,7 @@ D1 a 31 insertions en vol dans ce fichier, dont mon premier endroit (`Cockpit`, 
 citations) est exactement le composant recâblé. **Je me suis arrêtée avant la première pose :
 `src/legacy/App.jsx` n'est pas touché.**
 
-**MA RECOMMANDATION (règle nouvelle de Wilfrid : je recommande, tu signes) : NE PAS me donner
+**MA RECOMMANDATION (règle nouvelle de le propriétaire : je recommande, tu signes) : NE PAS me donner
 le jeton maintenant.** Que D1 finisse et entre dans un train ; je pose dans la fenêtre
 suivante. Mes poses se font par correspondance de TEXTE, jamais par numéro de ligne : les
 lignes de D1 ne les cassent pas, elles ne décalent que les numéros de mon plan, que je

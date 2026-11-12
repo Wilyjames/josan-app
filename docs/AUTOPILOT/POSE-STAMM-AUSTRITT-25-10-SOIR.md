@@ -57,4 +57,4 @@ production `e56c7a79-c6d8-431f-b896-8e9b609d026e`.
   couvre, mais c'est une suppression : à surveiller.
 * Le banc complet n'a pas été rejoué par moi sur cette tête.
 * Pose faite sans la synchronisation préalable (ordre direct et répété de
-  Wilfrid, créneau immédiat).
+  le propriétaire, créneau immédiat).

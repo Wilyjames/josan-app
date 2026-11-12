@@ -238,7 +238,7 @@ Je ne le corrige pas dans ce lot, et c'est un choix, pas un oubli : **ce qu'il f
 à quelqu'un dont le dossier est complet SAUF son index est une question de produit**
 (un toast, qui aura disparu quand il ouvrira le zip ? une ligne **dans** le zip, qui
 voyage avec lui ? rien, parce que l'index est un extra ?). Je ne tranche pas à la place
-de Wilfrid pour un geste qui change ce que reçoit un destinataire.
+de le propriétaire pour un geste qui change ce que reçoit un destinataire.
 
 **Ma recommandation** : une ligne dans le zip, parce qu'elle voyage avec le dossier et
 se relit quand on l'ouvre — un toast, lui, meurt avant.
@@ -258,7 +258,7 @@ montre que suivre une convention existante n'est pas arbitrer :
 La question est donc **plus nette qu'hier** — ce n'est pas « que faire d'un retour faux »
 mais « que dire quand la fabrication de l'index a **levé** » — et moins chère à trancher.
 Mais aucune des deux formes ne se réduit à appliquer une règle existante : **les deux
-créent quelque chose de neuf pour le destinataire**. C'est pourquoi elle reste à Wilfrid.
+créent quelque chose de neuf pour le destinataire**. C'est pourquoi elle reste à le propriétaire.
 
 Nommé `BLANC-O4-X05-04`.
 

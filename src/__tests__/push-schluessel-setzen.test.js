@@ -1,5 +1,5 @@
 // ============================================================
-//  LE BANC DE LA POSE VAPID (24.09.2026, décision de Wilfrid).
+//  LE BANC DE LA POSE VAPID (24.09.2026, décision de le propriétaire).
 //
 //  `scripts/v10/balayage/push-schluessel-setzen.mjs` génère une paire VAPID,
 //  la pose en secrets des deux projets Supabase et écrit la clé PUBLIQUE dans
@@ -241,7 +241,7 @@ describe("② sans --anwenden, aucune requête écrivante", () => {
     //  24.09.2026 (relecture) : la conséquence d'écran de production se dit
     //  AVANT toute pose, dans le mode lecture.
     expect(r.out).toContain(PROD_WARNUNG);
-    expect(PROD_WARNUNG).toMatch(/accord de Wilfrid/);
+    expect(PROD_WARNUNG).toMatch(/accord de le propriétaire/);
   });
 
   it("sans monde, ou avec un drapeau mal tapé : code 1, et la porte des mondes n'est même pas ouverte", async () => {

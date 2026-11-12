@@ -10,7 +10,7 @@
 //  personne ; c'était faux du magasin, où toutes les cloches vivent dans un
 //  seul tableau qui porte leurs adresses.
 //
-//  ORDRE DE WILFRID, 24.09.2026 : « toutes les portes doivent être mesurées ».
+//  ORDRE DE LE PROPRIÉTAIRE, 24.09.2026 : « toutes les portes doivent être mesurées ».
 //  Ma première version de ⑥ écartait les portes dont le contrôle AUDIT du Gate
 //  Sweep vaut « ohne » — sept ce jour-là. Les écarter revenait à faire
 //  disparaître la question au lieu d'y répondre. Elles sont désormais rendues
@@ -19,7 +19,7 @@
 //
 //  D'OÙ VIENNENT LES DISPENSES, puisque ce banc les laisse passer. Pas de moi :
 //  de la liste BEKANNT du banc n°158, et deux d'entre elles ont été tranchées
-//  par Wilfrid (Q8 : une LECTURE ne va pas au Verlauf universel). Le collecteur
+//  par le propriétaire (Q8 : une LECTURE ne va pas au Verlauf universel). Le collecteur
 //  ne les accorde pas, il les transmet avec leur code pour qu'elles restent
 //  lisibles et contestables.
 //

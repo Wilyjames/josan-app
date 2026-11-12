@@ -21,7 +21,7 @@
 //  CE QUE MESURE CE BANC — les portes réelles jouées sur le magasin en
 //  mémoire, et l'écran RENDU par react-dom/server. Rien n'est supposé.
 //
-//  LES ATTENDUS viennent de la règle posée par Wilfrid le 04.09.2026 :
+//  LES ATTENDUS viennent de la règle posée par le propriétaire le 04.09.2026 :
 //  « toute décision tranchée reste RÉVISABLE par un rôle habilité, avec un
 //  MOTIF obligatoire, une ligne de Verlauf avant/après, la cloche au
 //  demandeur quand il y en a un, et le verrou du mois clos qui refuse » —

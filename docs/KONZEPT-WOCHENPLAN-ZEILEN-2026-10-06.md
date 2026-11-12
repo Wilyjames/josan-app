@@ -1,6 +1,6 @@
 # KONZEPT Le Wochenplan en lignes : une Baustelle, une ligne, trois Schichten
 
-Version 1 du 06.10.2026, clause 374. Proposition de conception et d'architecture : ce qui est décrit comme cible reste à construire, et ce document ne construit rien. Il attend l'accord de Wilfrid et la réponse aux six questions du §11.
+Version 1 du 06.10.2026, clause 374. Proposition de conception et d'architecture : ce qui est décrit comme cible reste à construire, et ce document ne construit rien. Il attend l'accord de le propriétaire et la réponse aux six questions du §11.
 
 ## 0 Le Wortlaut qui fait foi
 
@@ -167,7 +167,7 @@ Deux clés nouvelles sur le Kasten, sur la doctrine de `n` (Nachweis) et `e` (Ei
 L'ordre manuel des lignes est un tableau d'identifiants de ligne porté par la semaine (`reihenfolge`), posé lui aussi seulement s'il existe. Aucune donnée existante n'est migrée : la semaine actuelle s'affiche dans le nouvel écran dès le lot A, chaque Kasten sur sa propre ligne.
 
 
-## 11 Les six réponses de Wilfrid, et ce qu'elles changent
+## 11 Les six réponses de le propriétaire, et ce qu'elles changent
 
 Wortlaut 375 (06.10.2026), mot pour mot : « 1 ) toutes les infos 2 ) heures vides 3 ) non 4)ca doit etre le plus confortable possible on doit avoir tout les outils a notre dispo  5) au choix ..ca peut aller meme a 3 schicht avec le nachtschicht  6) oui ». Le « non » du point 3 a été précisé le même jour, par la question posée en retour : « Ne pas copier le vécu ».
 

@@ -155,7 +155,7 @@ export async function avantApres({ pile: p, props, ctx = {}, ref, refNachher = n
     const nachher = { wert: B.wert(mb, prop, thema), durch: B.durch(mb, prop) };
     return {
       prop, vorher, nachher,
-      // 05.11.2026 — la palette canvas v32 validée par Wilfrid remplace les
+      // 05.11.2026 — la palette canvas v32 validée par le propriétaire remplace les
       // couleurs de la maison : une couleur d'avant devenue sa sœur validée
       // (table _palette-v32.js) ne compte pas comme un changement. Seule la
       // comparaison au travail courant est concernée.

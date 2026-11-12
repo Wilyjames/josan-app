@@ -50,7 +50,7 @@
 //  ── MATIN DU 03.09.2026 · LES 31 RÈGLES SONT POSÉES ───────────────────
 //  La campagne est FINIE (245 défauts mesurés, 194 réparés, 69 des 73 clefs
 //  closes ; il reste 7 « expected fail » dans une suite de ~790 fichiers et
-//  ~10 975 tests verts — un expected fail n'est PAS un rouge). Wilfrid a
+//  ~10 975 tests verts — un expected fail n'est PAS un rouge). le propriétaire a
 //  tranché les 31 questions en bloc et 15 agents les ont câblées. TROIS
 //  d'entre elles changent CE QUE CETTE SONDE DOIT MESURER — la règle NOUVELLE,
 //  jamais l'ancienne :
@@ -263,7 +263,7 @@ export const probe = {
       //  (September 2026) ne porte aucun Einsatz : l'écran dit « Keine
       //  Einsätze in diesem Monat. » et c'est LA RÉPONSE JUSTE, écrite noir
       //  sur blanc dans LohnBereich.jsx (commentaire K-1417, décision de
-      //  Wilfrid du 02.09) : « LE MOIS OÙ L'ON VIT S'OUVRE TOUJOURS, MÊME
+      //  le propriétaire du 02.09) : « LE MOIS OÙ L'ON VIT S'OUVRE TOUJOURS, MÊME
       //  VIDE : on doit pouvoir y lire le ZÉRO, QUI EST LA RÉPONSE JUSTE. »
       //  La sonde rougissait donc à chaque tour (rondes 2 ET 3, assertion
       //  4/5) sur un fait qui n'est pas un défaut — banc vert
@@ -290,7 +290,7 @@ export const probe = {
       if (!etat.lignes.length) return;
 
       // ---------- 0bis. Q4 : LA MENTION DE L'ARRONDI DES HEURES ----------
-      // 03.09.2026 — décision de Wilfrid. Elle ne coûte rien à mesurer et elle
+      // 03.09.2026 — décision de le propriétaire. Elle ne coûte rien à mesurer et elle
       // se perd sans bruit : une phrase retirée d'un écran ne casse aucun test.
       o.mesure("hinweise_de_la_section", etat.hinweise);
       o.ok((etat.hinweise || []).some((h) => RUNDUNGS_HINWEIS.test(h)),

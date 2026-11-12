@@ -351,7 +351,7 @@ export const AU_ESKALATION_EMPFAENGER = ["verwaltung", "lohn"];
 //  bouclé. Le n°213 avait donné la PORTE pour vider la liste ; il manquait la
 //  FIN : rien ne disait qu'un dossier-ci n'est plus rattrapable.
 //
-//  RÈGLE TRANCHÉE PAR WILFRID : clore la relance après la fin de l'arrêt
+//  RÈGLE TRANCHÉE PAR LE PROPRIÉTAIRE : clore la relance après la fin de l'arrêt
 //  (N jours), et marquer le dossier « AU jamais reçu ». N = 30 : un mois après
 //  la fin de l'arrêt, le mois de paie qui portait ce Krank est bouclé — la
 //  pièce ne changerait plus rien au décompte, on cesse de réclamer.
@@ -462,7 +462,7 @@ export function auMahnungen(antraege = [], mitarbeiter = [], jetzt = new Date())
   for (const f of krankOhneAU(antraege, jetzt)) {
     if (!f.stufe) continue;                      // trop tôt : la liste suffit
     // Q12 (02.09.2026, agents) — « la relance ne clôt jamais un dossier :
-    // sept mois après, même étage kritisch ». RÈGLE DE WILFRID : passé
+    // sept mois après, même étage kritisch ». RÈGLE DE LE PROPRIÉTAIRE : passé
     // AU_ABSCHLUSS_TAGE jours après la FIN de l'arrêt, on clôt la relance et
     // le dossier porte « AU nie erhalten ». Il reste VISIBLE à l'écran
     // (n°112) — mais il sort du `soll`, donc `raeumeAuf` (n°266) retire
@@ -560,7 +560,7 @@ export function mitAuNachgereicht(antraege, id, { fileId, fname, akteur, jetzt }
 }
 
 // ============================================================
-//  03.09.2026 — WILFRID TRANCHE (renvoi n°14) : LE VOCABULAIRE DE LA FILE
+//  03.09.2026 — LE PROPRIÉTAIRE TRANCHE (renvoi n°14) : LE VOCABULAIRE DE LA FILE
 //  DES LIBÉRATIONS. « hinfällig » n'est pas « abgelehnt ».
 //
 //  CE QUI ÉTAIT MESURÉ. `urlaubFreigaben` porte TROIS issues depuis le 02.09 :
@@ -743,7 +743,7 @@ export function ueberschneidungZeitraum(k) {
 //  CE QUE CETTE REGLE FAIT, ET CE QU'ELLE NE FAIT PAS.
 //   · Elle juge la FORME du jour, rien d'autre : `istTagesDatum` (lib/dates.js),
 //     le meme juge pour toute la maison. Aucune borne d'annee, aucun « pas dans
-//     le passe » — ce sont des regles de metier, elles appartiennent a Wilfrid.
+//     le passe » — ce sont des regles de metier, elles appartiennent a le propriétaire.
 //   · Elle ne juge QUE les deux types qui occupent des jours (`ABWESENHEIT_TYPEN`) :
 //     un Vorschuss ou un « sonstiger Antrag » ne porte pas de periode.
 //   · Un champ VIDE n'est pas une faute ici : `bis` absent vaut `von`, et

@@ -2,7 +2,7 @@
 //  RONDE DES AUDITS · 04.09.2026 — NOTATION : LA QUESTION, LA CARTE QUI
 //  S'OUVRE, LES CHAMPS À LEUR TAILLE.
 //
-//  LES RÈGLES DE WILFRID (04.09.2026, 13 h 30 – 14 h 15) :
+//  LES RÈGLES DE LE PROPRIÉTAIRE (04.09.2026, 13 h 30 – 14 h 15) :
 //    (1) avant un acte irréversible ou très important, la boîte de la maison
 //        demande « Bist du sicher ? » ET DIT que c'est irréversible ;
 //    (2) toute tuile qui résume un objet s'OUVRE ;
@@ -204,7 +204,7 @@ describe("NOTATION · les champs à leur taille", () => {
   //  05.09.2026 — CE BANC SE RESSERRE, IL NE SE DÉSARME PAS.
   //
   //  Il comptait DEUX champs « Begründung » — l'inventaire du jour où il a
-  //  été écrit. La décision n°20 de Wilfrid (« Pünktlichkeit : proposition
+  //  été écrit. La décision n°20 de le propriétaire (« Pünktlichkeit : proposition
   //  puis décision humaine », ENTSCHEIDUNGEN-26-2026-09-05.md) en amène un
   //  TROISIÈME : la ligne qui accepte ou refuse un point de note proposé porte
   //  le même motif obligatoire que la Schuldfrage. Un nombre gravé aurait

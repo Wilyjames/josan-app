@@ -85,7 +85,7 @@ describe("R23 · le drapeau « départ voulu » survit à l'échec de sa propre 
   it("le drapeau EST bien armé avant l'appel réseau — c'est la mesure, pas la supposition", () => {
     const bloc = GATE.slice(GATE.indexOf("const signOut = async"), GATE.indexOf("const forgot ="));
     expect(bloc).toMatch(/abmeldungGewollt\.current\s*=\s*true/);
-    // 24.09.2026 — le bouton porte sa portée : l'appareil courant (décision de Wilfrid).
+    // 24.09.2026 — le bouton porte sa portée : l'appareil courant (décision de le propriétaire).
     expect(bloc).toMatch(/await supabase\.auth\.signOut\(\{ scope: "local" \}\)/);
     expect(bloc.indexOf("abmeldungGewollt.current = true"),
       "l'armement précède l'await : un échec le laisse derrière lui")
@@ -275,7 +275,7 @@ describe("R23 · A6 — la répétition du geste « mot de passe oublié »", ()
 // ------------------------------------------------------------
 //  ④ UN PROFIL QUE PERSONNE NE RECONNAÎT ENTRE COMME MASTER.
 //
-//  RÈGLE MÉTIER — Wilfrid tranche. Ce test décrit, il n'impose pas.
+//  RÈGLE MÉTIER — le propriétaire tranche. Ce test décrit, il n'impose pas.
 //
 //  `src/lib/roles.js` l.455-462, `droleListe(account)` : elle filtre les
 //  `droles` du compte contre `DISPO_ALLOW`, puis
@@ -302,10 +302,10 @@ describe("R23 · A6 — la répétition du geste « mot de passe oublié »", ()
 //  session est vraie ; c'est le DROIT qui est fabriqué par un repli.
 //  `src/lib/__tests__/roles.test.js` l.32-34 ÉPINGLE ce repli comme
 //  voulu — ce test-ci ne le contredit pas en silence, il le pose
-//  devant Wilfrid avec sa conséquence chiffrée.
+//  devant le propriétaire avec sa conséquence chiffrée.
 // ------------------------------------------------------------
 describe("R23 · A5 — le bord d'un profil inconnu à l'entrée de l'app", () => {
-  // 02.09.2026 — décision de Wilfrid, les 245 : le repli existe toujours,
+  // 02.09.2026 — décision de le propriétaire, les 245 : le repli existe toujours,
   // mais il ne vaut PLUS master. Remplace la mesure « il vaut bien master ».
   it("le repli existe, et il ne vaut PLUS master (02.09, les 245)", () => {
     expect(droleListe({ role: "disposition", drole: null })).toEqual([KEIN_PROFIL]);
@@ -321,7 +321,7 @@ describe("R23 · A5 — le bord d'un profil inconnu à l'entrée de l'app", () =
   });
 
   it("le routage d'entrée consomme bien ce repli — la chaîne est réelle", () => {
-    // 03.09.2026 — WILFRID TRANCHE (renvoi (a) de la vague 3) : LES REPLIS
+    // 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (renvoi (a) de la vague 3) : LES REPLIS
     // LITTERAUX « master » DE LA PORTE D'ENTREE SONT PARTIS. Ce banc epinglait
     // l'ETAT D'AVANT, pour que la question reste mesurable ; la question est
     // tranchee, et un banc n'a pas le droit d'interdire ce qui l'a ete. La

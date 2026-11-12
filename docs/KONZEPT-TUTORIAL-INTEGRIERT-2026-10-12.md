@@ -4,7 +4,7 @@
 
 ## 0 Le Wortlaut qui fait foi
 
-Ordre de Wilfrid (12.10.2026, avec capture de la page « Dein Profil in fünf Minuten · Administrator », 82 Kapitel), mot pour mot :
+Ordre de le propriétaire (12.10.2026, avec capture de la page « Dein Profil in fünf Minuten · Administrator », 82 Kapitel), mot pour mot :
 
 « Ces pages de tutoriel doit etre totalement supprimé de chaque profil et doit etre remplacer par un tutoriel interactif integrer a chaque ecrant.. »
 
@@ -67,7 +67,7 @@ Ce qui RESTE : le registre et ses 82 chapitres, le lecteur (`TutorialSpieler.jsx
 
 ## 6 La vidéo
 
-NOTE DU 12.10.2026, POSTÉRIEURE À CETTE SECTION : ordre de Wilfrid, mot pour mot : « non pas de video pour le tutoriel ca va trop peser... ca va prendre de l espace pour rien...le tutoriel doit etre interactif..et pedagogique..directement lier au modul et a l ecran... il doit etre animé..mais pas de video... ». Cette section est donc DÉPASSÉE : aucun clip, aucun emplacement vidéo, aucune chaîne de production. La mécanique retenue (animations CSS et JS seules, zéro actif binaire, accrochage par les `data-anker` du registre de ce lot : 82 chapitres, 34 modules, 271 ancres de pas, comptes relus et confirmés par le lot K16V) vit dans `docs/AUTOPILOT/VT2609/LAUF-4/K16V-TUTORIAL-ANIMIERT.md` (branche `lauf4-k16v-video`). Le texte d'origine reste ci-dessous pour le chemin de la décision.
+NOTE DU 12.10.2026, POSTÉRIEURE À CETTE SECTION : ordre de le propriétaire, mot pour mot : « non pas de video pour le tutoriel ca va trop peser... ca va prendre de l espace pour rien...le tutoriel doit etre interactif..et pedagogique..directement lier au modul et a l ecran... il doit etre animé..mais pas de video... ». Cette section est donc DÉPASSÉE : aucun clip, aucun emplacement vidéo, aucune chaîne de production. La mécanique retenue (animations CSS et JS seules, zéro actif binaire, accrochage par les `data-anker` du registre de ce lot : 82 chapitres, 34 modules, 271 ancres de pas, comptes relus et confirmés par le lot K16V) vit dans `docs/AUTOPILOT/VT2609/LAUF-4/K16V-TUTORIAL-ANIMIERT.md` (branche `lauf4-k16v-video`). Le texte d'origine reste ci-dessous pour le chemin de la décision.
 
 Mesuré dans le code : la maison a une chaîne de CAPTURES d'écran pilotées (`scripts/handbuch/aufnehmen.mjs`, Puppeteer sur le monde de démonstration, sorties .webp pour les notices). Aucune chaîne vidéo nommée n'a été trouvée dans le dépôt (pas de `video-*.mjs`, pas de film « Eine Woche mit Josan ») ; si elle existe ailleurs, elle n'est pas dans ce code. Le concept prévoit donc :
 
@@ -84,21 +84,21 @@ Le drapeau `josan:tutorial:integriert` (localStorage, sous le préfixe béni `jo
 2. `src/modules/tutorial-integriert/TutorialAnstoss.jsx` : l'amorce d'écran, branchée au registre dérivé, montée aux deux points où la vue courante est connue (le bureau et l'app Mitarbeiter) ; drapeau fermé, elle rend null. Elle n'emploie que des textes DÉJÀ traduits : aucune clé i18n neuve, donc aucune clé morte.
 3. Les bancs : chaque chapitre vise une vue existante de l'inventaire des vues ; aucun chapitre orphelin ; aucune clé i18n morte créée ; drapeau fermé, rendu inchangé (preuve par banc de rendu, `renderToStaticMarkup`).
 
-## 9 Questions ouvertes pour Wilfrid
+## 9 Questions ouvertes pour le propriétaire
 
-TRANCHÉES le 12.10.2026, toutes les cinq, par DEUX voies du même jour : Wilfrid a répondu directement à cette session (§10, « tranche tout selon tes vorschlag..le 4 doit etre sur tout appareil »), et il a délégué les mêmes questions à la coordination (« Les 4 question tutoriel tranche toi mm »), qui a tranché dans `docs/AUTOPILOT/VT2609/LAUF-4/K16-PHASE2-ENTSCHEIDUNGEN.md`, au socle. Le §11 compose les deux et NOMME les deux écarts, au lieu d'en effacer un. Les questions restent écrites ici pour le chemin de la décision.
+TRANCHÉES le 12.10.2026, toutes les cinq, par DEUX voies du même jour : le propriétaire a répondu directement à cette session (§10, « tranche tout selon tes vorschlag..le 4 doit etre sur tout appareil »), et il a délégué les mêmes questions à la coordination (« Les 4 question tutoriel tranche toi mm »), qui a tranché dans `docs/AUTOPILOT/VT2609/LAUF-4/K16-PHASE2-ENTSCHEIDUNGEN.md`, au socle. Le §11 compose les deux et NOMME les deux écarts, au lieu d'en effacer un. Les questions restent écrites ici pour le chemin de la décision.
 
 1. Le Drehbuch du LAUF 4 joue la page actuelle les 29.11 et 04.12. La suppression (phase 2) vient-elle avant le LAUF 4 (alors ces deux journées se réécrivent sur la forme intégrée) ou après le 16.12 ?
 2. L'anneau de progression du profil entier (« Alle Kapitel gesehen ») : où vit-il sans la page ? Proposition : dans la feuille locale, une ligne « ton profil : x / y » qui ouvre la liste des modules.
 3. Master et Chefin voient aujourd'hui les chapitres des seize profils sur une seule page (Wortlaut 360). Cette vue transversale doit-elle survivre, et où ?
-4. TRANCHÉE le 12.10.2026 par Wilfrid : pas de vidéo (voir la note du §6 ; la mécanique animée retenue est au document K16V). La question d'origine, pour le chemin de la décision : les clips vidéo, produits par la chaîne de captures étendue, ou tournés autrement ?
+4. TRANCHÉE le 12.10.2026 par le propriétaire : pas de vidéo (voir la note du §6 ; la mécanique animée retenue est au document K16V). La question d'origine, pour le chemin de la décision : les clips vidéo, produits par la chaîne de captures étendue, ou tournés autrement ?
 5. L'invitation de la première fois (une fois par appareil, sur josan-cockpit.de) : reste-t-elle, posée sur l'amorce du premier écran ouvert ?
 
-## 10 Les réponses de Wilfrid (12.10.2026)
+## 10 Les réponses de le propriétaire (12.10.2026)
 
 Ordre, mot pour mot : « tranche tout selon tes vorschlag..le 4 doit etre sur tout appareil ».
 
-LECTURE DU « 4 », écrite pour qu'elle se vérifie. La liste remise à Wilfrid ne portait que les questions RESTANTES (1, 2, 3 et 5 ; la 4, la vidéo, avait été tranchée le même jour par « pas de video »). Son « 4 » est donc la quatrième de cette liste, c'est à dire la question n°5 de ce document : l'invitation de la première fois. « Sur tout appareil » ne peut viser qu'elle, puisque la n°4 ne demande plus rien.
+LECTURE DU « 4 », écrite pour qu'elle se vérifie. La liste remise à le propriétaire ne portait que les questions RESTANTES (1, 2, 3 et 5 ; la 4, la vidéo, avait été tranchée le même jour par « pas de video »). Son « 4 » est donc la quatrième de cette liste, c'est à dire la question n°5 de ce document : l'invitation de la première fois. « Sur tout appareil » ne peut viser qu'elle, puisque la n°4 ne demande plus rien.
 
 1. LE CALENDRIER (question 1) : la suppression des pages vient APRÈS le 16.12.2026, à la fin de la fenêtre du LAUF 4. Pendant le test, le drapeau reste fermé et le Drehbuch des 29.11 et 04.12 joue la page actuelle, inchangée. Raison : le LAUF 4 mesure l'app telle qu'elle est ; changer la porte du Tutorial en pleine fenêtre réécrirait deux journées du scénario et mêlerait deux causes dans une même mesure.
 2. L'ANNEAU DE PROGRESSION (question 2) : il vit dans la feuille locale de l'amorce, en une ligne « ton profil : x / y » qui ouvre la liste des modules du profil. Aucun compte inventé : progrès illisible, la ligne ne se montre pas (la règle des trois états tient).
@@ -110,7 +110,7 @@ Les quatre décisions s'exécutent en PHASE 2 : la phase 1 ne touche pas l'invit
 
 ## 11 La composition des deux décisions (12.10.2026)
 
-Deux décisions du même jour, toutes deux de Wilfrid : la sienne, dite à cette session (§10), et celle qu'il a déléguée à la coordination (`K16-PHASE2-ENTSCHEIDUNGEN.md`). Elles concordent sur l'essentiel ; ce qui diverge est nommé ici, sans qu'aucune parole soit effacée.
+Deux décisions du même jour, toutes deux de le propriétaire : la sienne, dite à cette session (§10), et celle qu'il a déléguée à la coordination (`K16-PHASE2-ENTSCHEIDUNGEN.md`). Elles concordent sur l'essentiel ; ce qui diverge est nommé ici, sans qu'aucune parole soit effacée.
 
 CE QUI CONCORDE, et qui est donc arrêté :
 
@@ -119,7 +119,7 @@ CE QUI CONCORDE, et qui est donc arrêté :
 3. L'aide se montre au point d'aide du module, jamais en chrome permanent sur l'écran de travail. La coordination ajoute deux précisions, ADOPTÉES : l'anneau est par MODULE, et il DISPARAÎT à 100 pour cent, parce qu'un tutoriel fini ne décore pas.
 4. L'invitation de la première fois est un PULSE sur le bouton d'aide, jamais un modal ; ignorée une fois, elle s'éteint. Précision ADOPTÉE, et elle résout la réserve du §10 : un halo sur un bouton ne masque aucun écran, donc les joueurs de recette ne sont plus aveuglés par une feuille surgie, et le frein `?tutorial=aus` n'est plus nécessaire pour l'invitation (il reste utile pour éteindre toute animation dans une mesure d'harmonie).
 
-LES DEUX ÉCARTS, nommés pour que Wilfrid les réduise s'il le veut :
+LES DEUX ÉCARTS, nommés pour que le propriétaire les réduise s'il le veut :
 
 5. LA GESCHÄFTSFÜHRUNG. Le §10 garde la vue transversale pour le master ET la chefin ; le document de la coordination ne la donne qu'au master. Le code d'aujourd'hui donne les deux (`ALLES_SEHEN = ["master", "chefin"]`, TutorialHost.jsx:43), au titre du Wortlaut 360. TENU EN ATTENDANT : les deux, comme le code et comme le §10 ; retirer la chefin retirerait un Wortlaut, ce qu'un lot ne fait pas de lui-même.
-6. LA PORTÉE DE « POUR CE COMPTE ». La coordination veut l'invitation éteinte « pour ce module pour ce compte » ; Wilfrid veut l'invitation « sur tout appareil ». Mesuré : la mémoire d'aujourd'hui est une clé d'appareil (`josan:tutorial:angeboten`, localStorage, welt.js:21), et le Tutorial n'écrit RIEN vers le serveur (invariant du mode Übung). La forme retenue est donc une clé par module et par compte, SUR CET APPAREIL : le pulse se montre sur chaque appareil que la personne ouvre, et s'éteint là où elle l'a ignoré. Dire « éteint pour toujours » sans nommer l'appareil serait promettre une écriture serveur que l'invariant interdit.
+6. LA PORTÉE DE « POUR CE COMPTE ». La coordination veut l'invitation éteinte « pour ce module pour ce compte » ; le propriétaire veut l'invitation « sur tout appareil ». Mesuré : la mémoire d'aujourd'hui est une clé d'appareil (`josan:tutorial:angeboten`, localStorage, welt.js:21), et le Tutorial n'écrit RIEN vers le serveur (invariant du mode Übung). La forme retenue est donc une clé par module et par compte, SUR CET APPAREIL : le pulse se montre sur chaque appareil que la personne ouvre, et s'éteint là où elle l'a ignoré. Dire « éteint pour toujours » sans nommer l'appareil serait promettre une écriture serveur que l'invariant interdit.

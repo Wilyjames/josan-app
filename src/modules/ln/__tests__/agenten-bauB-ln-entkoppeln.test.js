@@ -85,9 +85,9 @@ describe("la porte — entkoppeln", () => {
   it("rien n'est effacé : le découplage NOMME qui, quand, pourquoi — et qui avait accepté", async () => {
     const rec = await akzeptiert();
     const r = await lnManagementRepository.entkoppeln({
-      key: KEY, rec, grund: "Woche neu geplant", akteur: "Wilfrid", rolle: "master",
+      key: KEY, rec, grund: "Woche neu geplant", akteur: "le propriétaire", rolle: "master",
       baustelle: "BS-KETTE-NORD" });
-    expect(r.rec.entkoppelt.von).toBe("Wilfrid");
+    expect(r.rec.entkoppelt.von).toBe("le propriétaire");
     expect(r.rec.entkoppelt.grund).toBe("Woche neu geplant");
     expect(r.rec.entkoppelt.warPruefer, "qui avait accepté reste au dossier").toBe("Tobias");
     expect(r.rec.entkoppelt.warBaustelle).toBe("BS-KETTE-NORD");
@@ -127,7 +127,7 @@ describe("la porte — entkoppeln", () => {
   it("MOIS CLOS : la porte passe et NOMME le mois — le schnappschuss du Lohn ne bouge pas", async () => {
     const rec = await akzeptiert();
     await abschlussRepository.schliessen({
-      monat: MONAT, akteur: "Wilfrid", rolle: "master", erzwungen: true,
+      monat: MONAT, akteur: "le propriétaire", rolle: "master", erzwungen: true,
       schnappschuss: { lohn: { mitarbeiter: 1, netMin: 0, brutto: null, auszahlung: null } },
     });
     const foto = JSON.stringify(await abschlussRepository.fuerMonat(MONAT));

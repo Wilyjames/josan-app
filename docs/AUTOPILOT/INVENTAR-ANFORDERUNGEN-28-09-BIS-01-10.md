@@ -1,8 +1,8 @@
-# Inventaire des Anforderungen de Wilfrid, du lundi 28.09 au mercredi 01.10.2026
+# Inventaire des Anforderungen de le propriétaire, du lundi 28.09 au mercredi 01.10.2026
 
 Écrit le 01.10.2026 vers 13h40 par la fenêtre 1, sur l'ordre « fais l'inventaire de toutes mes Anforderungen depuis lundi ». Soixante-dix clauses du Wortlaut, de la 218 à la 292, confrontées à deux choses mesurées et non supposées : les commits qui citent chaque clause, et le paquet que la production sert à cette heure.
 
-Ce que « en production » veut dire ici : le paquet `index-CH87GOqt.js`, construit depuis `cc63a545`, mis en ligne par la fenêtre 2 à midi sur ordre de Wilfrid, lu trois fois sur les trois hôtes et comparé octet pour octet à son build. Ce que « à déployer » veut dire : fusionné et poussé sur `v2-socle` après `cc63a545`, donc dans la prochaine bascule, que la fenêtre 6 porte sur l'ordre « déploie quand c'est vert ». Tête au moment de cet inventaire : `74cd35f4`.
+Ce que « en production » veut dire ici : le paquet `index-CH87GOqt.js`, construit depuis `cc63a545`, mis en ligne par la fenêtre 2 à midi sur ordre de le propriétaire, lu trois fois sur les trois hôtes et comparé octet pour octet à son build. Ce que « à déployer » veut dire : fusionné et poussé sur `v2-socle` après `cc63a545`, donc dans la prochaine bascule, que la fenêtre 6 porte sur l'ordre « déploie quand c'est vert ». Tête au moment de cet inventaire : `74cd35f4`.
 
 ## 1. Le résumé en cinq lignes
 
@@ -42,7 +42,7 @@ Les colonnes : la clause et ce qu'elle ordonne en quelques mots ; son état ; la
 | 235 | Une Baustelle engendre sa Checkliste | PROD | 18420d55 |
 | 236 | La Baustellenkontrolle sur pression d'un bouton | PROD | 7013bd51 ; la QM-Freigabe de la Kontrolle est PROD (5bea7e2e) |
 | 237 | Un LN par Baustelle pour son Leistungszeitraum | PROD | 973fa587, moteur L1 |
-| 238 | Le LN InfraGO corrigé par Wilfrid | PROD | 3e261e69 |
+| 238 | Le LN InfraGO corrigé par le propriétaire | PROD | 3e261e69 |
 | 239 | FWD et FSG, la remarque prend le débordement | PROD | 3fd8085b |
 | 240 | Le point 12 des manuels retiré | PROD | 3fd8085b |
 | 241 | La planification des Schichten, clause en cinq points | PROD | W5 reprise 4 fusionnée 808cf5a3, « 241 à 262 câblée et prouvée » |
@@ -82,7 +82,7 @@ Les colonnes : la clause et ce qu'elle ordonne en quelques mots ; son état ; la
 | 276 | Tous les concepts du 30.09 s'exécutent | EN COURS | Voir 263, 266, 267, 268, 277 ; le script des vagues réduit par la 290 |
 | 277 | Les concepts continuent, le Tagesbericht est retiré | EN COURS | Le concept Qualitätsmanager mené à son terme et tranché (286, 287) ; la mission QM1 EN COURS dans la fenêtre 5, matrice d'abord, non fusionnée |
 | 278 | Une seule fenêtre exécute les premiers messages | RÈGLE, tenue | Cette fenêtre |
-| 279 | Les fenêtres voisines se rouvrent | FAIT | Quatre fenêtres rouvertes, une cinquième (Schicht-Detail) ouverte par Wilfrid |
+| 279 | Les fenêtres voisines se rouvrent | FAIT | Quatre fenêtres rouvertes, une cinquième (Schicht-Detail) ouverte par le propriétaire |
 | 280 | Les deux registres se régénèrent, agents permis | FAIT | Registres régénérés à chaque fusion ; vingt-deux portes retrouvées par la fenêtre 3 |
 | 281 | Les agents coupés repartent | FAIT | L3, I1, I2 relancés, livrés, fusionnés, en production |
 | 285 | Les agents repartent sans attendre, selon la mémoire | RÈGLE, tenue | Deux à la fois aujourd'hui, jamais sous 500 Mo |

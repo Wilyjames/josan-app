@@ -1,7 +1,7 @@
 // ============================================================
 //  01.10.2026 — CLAUSE 307 : LE TEXTE BIEN FORMATÉ, MESURÉ À 375 px.
 //
-//  L'ORDRE DE WILFRID, mot pour mot : « toutceque tu as modifier doit etre
+//  L'ORDRE DE LE PROPRIÉTAIRE, mot pour mot : « toutceque tu as modifier doit etre
 //  mobile responsive et le texte doit etre bien formater et toutdoit suivre ».
 //  Il avait vu au téléphone des mots écrits à la verticale.
 //

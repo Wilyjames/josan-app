@@ -2,7 +2,7 @@
 //  08.10.2026 · Wortlaut 477 — LE SYSTÈME DE NOTIFICATION, EXAMINÉ ET RÉPARÉ.
 //
 //  « tu dois aussi untersuchen le systeme de notification ... si tout est ok
-//  sinon tu les verbessern et les optimise » (Wilfrid, 08.10.2026).
+//  sinon tu les verbessern et les optimise » (le propriétaire, 08.10.2026).
 //
 //  Ce banc tient l'INVENTAIRE des cloches contre les règles de la maison, en
 //  lisant la source comme l'audit l'a lue (docs/AUTOPILOT/NOTIFIKATION-477) :
@@ -142,7 +142,7 @@ describe("477 · ④ la cloche « bitte bestätigen » se retire avec la répons
   beforeEach(() => {
     for (const k of Object.keys(MEM)) delete MEM[k];
     setDemo(false);
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
     _resetDemo();
   });
   const ZIEL = { wi: 0, weekTag: "05.10-11.10.26", block: 1, tag: 2 };
@@ -202,7 +202,7 @@ describe("477 · ⑤ le relais de l'Assistant a un retour", () => {
   beforeEach(() => {
     for (const k of Object.keys(MEM)) delete MEM[k];
     setDemo(false);
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
     _resetDemo();
   });
 

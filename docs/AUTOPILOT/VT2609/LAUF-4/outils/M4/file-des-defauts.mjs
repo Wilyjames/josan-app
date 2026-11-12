@@ -363,7 +363,7 @@ export const DEFAUTS = {
   'D-MOTIF-DE-REFUS':     { classe: 'DB', chez: 'écrivain du jour',          quoi: 'la porte a refusé, mais pas pour le motif que le geste nomme (porte non exposée : le motif de l app est à relire contre le geste)' },
   'D-CONTROLE-SUR-REFUS': { classe: 'C',  chez: 'K2 · pruefer.mjs',          quoi: 'un contrôle rendu FAIL sur un geste que la porte a REFUSÉ : rien n a été écrit, il juge le vide. La clause existe déjà pour GOOD ACTOR (l.259) et manque aux autres' },
   'D-GOOD-ACTOR-SANS-ROLE': { classe: 'C', chez: 'K2 · objet-exposition.mjs', quoi: 'la porte juge le role de son ARGUMENT (darfSchreiben(d, clean(rolle))) et l appel n en portait pas : clean(undefined) rend "" et le refus NOMME le profil qui vient de jouer. Quatre portes de projekte l ecrivent : « (ohne Rolle) »' },
-  'D-REGISTRE-BON-ACTEUR': { classe: 'C', chez: 'K4 · le registre',          quoi: 'le registre a deduit le BON ACTEUR du module ou vit la porte, pas du domaine que sa garde juge (carte `je` appliquee) : la matrice confirme le refus. Deux cas portent en plus une question de fond, pour Wilfrid' },
+  'D-REGISTRE-BON-ACTEUR': { classe: 'C', chez: 'K4 · le registre',          quoi: 'le registre a deduit le BON ACTEUR du module ou vit la porte, pas du domaine que sa garde juge (carte `je` appliquee) : la matrice confirme le refus. Deux cas portent en plus une question de fond, pour le propriétaire' },
   'D-STALE-VERSION-HORS-BANC': { classe: 'TROU', chez: 'K9 a l ecran · K2 · K12 au Gate Sweep', quoi: 'la garde de collision vit derriere if(!DEMO && istTeamModus()) (storage.js:682) et le banc pose setDemo(true) (sandkasten.mjs:69) : elle ne peut JAMAIS etre atteinte. 189 controles, 0 mesure. Trou de couverture, jamais vert ni rouge' },
   'D-AUDIT-FUSION':       { classe: 'C',  chez: 'K4 · le registre',          quoi: 'writeWeekZusammengefuehrt ne trace que la FUSION, pas la pose : le registre devrait dire INJOUABLE, il dit « gruen »' },
   'D-MONDE-SANS-LA-LIGNE':{ classe: 'M',  chez: 'K3 · K2',                   quoi: 'la ligne que la lecture cherche n est pas dans le monde (0 ligne, semaine absente, Schicht absente)' },
@@ -512,7 +512,7 @@ function registre() {
 //                       reste écrit — perdre 163 gestes cacherait de quoi le
 //                       rouge était fait — mais personne ne doit l'ouvrir.
 //   le patron d'idempotence  → D-IDEM quel que soit le domaine : le correctif
-//                       est un PATRON, pas une porte (tranché par Wilfrid).
+//                       est un PATRON, pas une porte (tranché par le propriétaire).
 export const CHEZ_FIXE = Object.freeze({
   'D-IDEM-PATRON': 'D-IDEM', 'D-IDEM-SANS-GARDE': 'D-IDEM', 'D-IDEM-CREATION': 'D-IDEM',
   'D-ANCRE-ABSENTE': 'ANC1-3 · K7', 'D-AVIS-SANS-IDENTITE': 'D1 · CLOS au train 66',

@@ -11,7 +11,7 @@ Candidate du train fusionnée : `78a8e01ea3`.
 part serveur du parcours 088-1).
 
 ## Corrections (rev-dokumentation n°)
-1 oracle Wirtschaftsbuch (F26 / R076-1, POUR WILFRID : Kosten 2026 du livre 175 885,22 € depuis statistik W7) ·
+1 oracle Wirtschaftsbuch (F26 / R076-1, POUR LE PROPRIÉTAIRE : Kosten 2026 du livre 175 885,22 € depuis statistik W7) ·
 2 semaine 53 · 3+4 aperçu/archive d'un choix quitté, clés React (audit n°17-18) · 5 TRANCHÉ n°19 titres dans la Chronik ·
 6 virgule Bestandsbuch / km · 7 TRANCHÉ effet n°10-13 « Inhalt geändert, gleiche Gliederung » · 8 seuil vide = standard ·
 9+10 Belegungsbuch voit le terme du contrat, Vorlauf « 2,5 Tage » · 11 « Fällig » = Frist déterminante ·

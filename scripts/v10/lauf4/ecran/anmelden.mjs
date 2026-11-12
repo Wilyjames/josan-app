@@ -6,7 +6,7 @@
 //  par LA PORTE DE LA MAISON, `anmeldenVt2609ImFenster`
 //  (scripts/v10/oeil/vt2609-anmeldung.mjs), qui lit le mot de passe des
 //  comptes de campagne par `geheimnisLesen` : la variable
-//  JOSAN_V10_KAMPAGNE_PASSWORT (posée par Wilfrid dans les réglages de
+//  JOSAN_V10_KAMPAGNE_PASSWORT (posée par le propriétaire dans les réglages de
 //  l'environnement), sinon le coffre DPAPI du PC.
 //
 //  LES GARDES, en plus de celles de la porte :

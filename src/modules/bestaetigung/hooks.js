@@ -107,7 +107,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
       refresh();
     };
 
-    // 06.11.2026 · ORDRE DE WILFRID — « Wochenplan bestätigen » : un bouton,
+    // 06.11.2026 · ORDRE DE LE PROPRIÉTAIRE — « Wochenplan bestätigen » : un bouton,
     // et après un update il ne confirme QUE l'update (wochenplanBestaetigen.js).
     const wocheBestaetigen = async () => {
       if (!name || !tag) return 0;

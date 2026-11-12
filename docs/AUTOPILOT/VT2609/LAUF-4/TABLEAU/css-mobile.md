@@ -1,4 +1,4 @@
-# css-mobile (B.css) — ordre de Wilfrid 06.11 21:14Z, message A 20261106T211436Z-A-B-3hr1
+# css-mobile (B.css) — ordre de le propriétaire 06.11 21:14Z, message A 20261106T211436Z-A-B-3hr1
 
 Branche `coord/css-mobile-hf` sur la prod 230b15964 (hotfix accueil, 22:50Z), reprise par cherry-pick de `coord/css-mobile-t23` (dcccbfb32), sans force. Sonde :
 `node scripts/css-mobil/sonde.mjs [--tour] --url <serveur de dev local, ?demo=…>`.

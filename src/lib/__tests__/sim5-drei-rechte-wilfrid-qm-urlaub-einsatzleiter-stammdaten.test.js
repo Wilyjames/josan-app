@@ -1,5 +1,5 @@
 // ============================================================
-//  SIM5 · LES TROIS DROITS DE WILFRID — 22.10.2026
+//  SIM5 · LES TROIS DROITS DE LE PROPRIÉTAIRE — 22.10.2026
 //
 //  LA SOURCE, VERIFIEE AU TEXTE PRIMAIRE (et non sur parole) :
 //  `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/CONSIGNES-SIM5.md`
@@ -12,14 +12,14 @@
 //  `roles.js` et UN SEUL banc de matrice : « une seule main, une seule
 //  liste ». Ce fichier est ce banc.
 //
-//  CE QUE WILFRID A DIT, ET CE QU IL N A PAS DIT. Il a dit « acces » et
+//  CE QUE LE PROPRIÉTAIRE A DIT, ET CE QU IL N A PAS DIT. Il a dit « acces » et
 //  « voir ». La portee est donc la LECTURE, et la lecture seule : « lire »
 //  et « decider » sont deux droits. Le texte source
 //  (`docs/ANFORDERUNGEN-WORTLAUT.md`) ne nomme AUCUN geste d ecriture QM
 //  sur les deux files (ses seules occurrences QM + Tank/Urlaub portent sur
 //  la QM-Freigabe des Vorlagen, que le profil detient deja par
 //  `qm_freigabe`) — l ecriture reste donc fermee, et la question part a
-//  Wilfrid dans `fix/TROIS-DROITS-WILFRID.md`.
+//  le propriétaire dans `fix/TROIS-DROITS-LE PROPRIÉTAIRE.md`.
 //
 //  OU VIT CE DROIT, ET POURQUOI PAS A LA PORTE. La maison l ecrit
 //  elle-meme, dans le fichier de la garde (`src/lib/torwache.js:92-96`) :
@@ -82,13 +82,13 @@ const EL_AVANT = ["cockpit","lage","plan","quartal","bilanz","monat","postfach",
   "fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac",
   "fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr",
   "abwesenheiten","lohnauto","notation","todos","konto","showroom"];
-// 09.11.2026 · G40 (Wilfrid) : la seule vue d avant RETIRÉE à l Einsatzleitung, sur décision explicite — elle ne voit en aucun cas les salaires.
+// 09.11.2026 · G40 (le propriétaire) : la seule vue d avant RETIRÉE à l Einsatzleitung, sur décision explicite — elle ne voit en aucun cas les salaires.
 const EL_ENTZOGEN_G40 = ["lohnauto"];
 
 beforeEach(() => { setVerlaufAkteur(null); setSchreibRechteAktuell(null); });
 afterEach(() => { setVerlaufAkteur(null); setSchreibRechteAktuell(null); });
 
-describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h 30)", () => {
+describe("SIM5 · les trois droits de le propriétaire (§0 bis, 23 h 20 / 23 h 25 / 23 h 30)", () => {
 
   it("① QM — l'entree Tank est dans son menu (elle y etait deja : ce lot ne la perd pas)", () => {
     expect(ansichtenVon("qm"), "Tankanfragen / Tankbelege / Konten = la vue « fuel »")
@@ -196,7 +196,7 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
       .toEqual(["chefin", "einsatzleiter", "master", "teamleiter"]);
 
     // PAS DE DROIT GAGNE HORS DE L'ORDRE : chaque vue donnee ne gagne QUE le
-    // profil que Wilfrid a nomme, et n'en perd aucun.
+    // profil que le propriétaire a nomme, et n'en perd aucun.
     const porteurs = (v) => ALLE_PROFILE.filter((p) => ansichtenVon(p).includes(v)).sort();
     expect(porteurs("antr"), "« antr » : les six d'avant, plus le QM")
       .toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm", "teamleiter", "verwaltung"]);
@@ -208,12 +208,12 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
   });
 
   it("⑩ LE FAIT A SIGNALER : l'Einsatzleiter ECRIVAIT deja Unterkunft — ce n'est pas ce lot", () => {
-    // Wilfrid a dit « voir ». La matrice, elle, lui donne l'ECRITURE du
+    // le propriétaire a dit « voir ». La matrice, elle, lui donne l'ECRITURE du
     // domaine depuis le 08.08 (`SCHREIB_BEREICHE.unterkunft`). Ce lot n'y
     // touche pas : RETIRER un droit existant n'est pas « en donner un », et
     // personne ne m'a demande de restreindre. Le fait est epingle ici pour
-    // qu'il soit lisible, et la question part a Wilfrid dans le fix.
+    // qu'il soit lisible, et la question part a le propriétaire dans le fix.
     expect(darfSchreiben("unterkunft", "einsatzleiter", null),
-      "preexistant, hors de ce lot — a arbitrer par Wilfrid").toBe(true);
+      "preexistant, hors de ce lot — a arbitrer par le propriétaire").toBe(true);
   });
 });

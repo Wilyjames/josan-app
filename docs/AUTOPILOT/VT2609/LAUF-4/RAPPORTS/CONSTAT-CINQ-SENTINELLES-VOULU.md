@@ -36,7 +36,7 @@ il porte un gate unique :
    décision de politique écrite, pas une case vide.
 
 3. **Posée par un geste daté et nommé.** Commit `1f0173cbe` (23.09.2026,
-   Wilfrid) : « Gate Sweep : les 477 portes du dépôt à zéro rouge, sans
+   le propriétaire) : « Gate Sweep : les 477 portes du dépôt à zéro rouge, sans
    affaiblir une garde », message citant explicitement ce repository
    (« cloches locales branchées sur notificationsRepository.sende »),
    1339 insertions / 1316 suppressions sur `notifications/repository.js`

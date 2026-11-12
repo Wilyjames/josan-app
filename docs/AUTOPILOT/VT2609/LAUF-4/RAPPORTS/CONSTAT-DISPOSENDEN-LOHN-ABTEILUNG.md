@@ -9,7 +9,7 @@ courte, et elle n'est pas dans mon lot. »
 
 ## La règle écrite, et elle tient — déjà prouvée à l'étage de la logique pure
 
-`src/modules/chat/repository.js:784-792` (ordre de Wilfrid, 12.09.2026) :
+`src/modules/chat/repository.js:784-792` (ordre de le propriétaire, 12.09.2026) :
 un profil Lohn sans droit sur le plan doit pouvoir répondre à un homme sur
 SA situation — « le lien direct avec les hommes tranche », pas la matrice.
 L'implémentation : `darfAbteilungChat(drole, abteilungId)`

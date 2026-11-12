@@ -1,5 +1,5 @@
 // ============================================================
-//  Audit métier 10.11.2026 · baustelle-ln m1 — décision de Wilfrid : un bouton « Archivieren » qui CACHE sans jamais
+//  Audit métier 10.11.2026 · baustelle-ln m1 — décision de le propriétaire : un bouton « Archivieren » qui CACHE sans jamais
 //  supprimer, et qu'on peut défaire. Le projet archivé sort de la liste (« Archiv anzeigen » le montre), son LV ne sonne
 //  plus (lvAlarme) et ne compte plus au cockpit ; « Aus dem Archiv holen » le rend. Aucune migration : un champ du
 //  projet, par la porte `aendern`. ROUGE sur b3166c1009, VERT après. (Baustelle : voir le rapport — Wochenplan.)

@@ -29,7 +29,7 @@
 //
 //  Le meme geste sur un Ziel : un objectif ATTEINT redevient « offen » —
 //  mesure exact, mais AUCUN ecran ne peut le declencher (02.09.2026,
-//  decision de Wilfrid : item rendu en « nicht », le code reste tel quel ;
+//  decision de le propriétaire : item rendu en « nicht », le code reste tel quel ;
 //  le pourquoi est en tete du test « un objectif ATTEINT le reste par tous
 //  les chemins que le produit offre »).
 //
@@ -72,7 +72,7 @@ describe("R20 · la porte d'ecriture ne garde que la moitie de ce qu'on lui conf
     expect(nach.organisationDeadline).toBe("2026-06-18T00:00:00.000Z");
   });
 
-  // 02.09.2026 — decision de Wilfrid, les 245 : cet item-la est rendu en
+  // 02.09.2026 — decision de le propriétaire, les 245 : cet item-la est rendu en
   // « nicht », et sa preuve devient ce test SAIN. Le fait mesure est reel
   // (`zielSpeichern` re-declare rolle et status a chaque enregistrement,
   // repository.js:245-251, sans le repli `uebernehmen` de `todoSpeichern`)

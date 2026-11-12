@@ -134,7 +134,7 @@ describe("R22 · garde-fou du banc — on lit bien les trois gestes de l'écran"
 //  `if (!betroffen.length) return { archiviert: 0 };` (l. 326) sort AVANT
 //  la boucle de trace.
 //
-//  SCÉNARIO, joué à la main sur la doctrine du n°168 : Wilfrid retire un
+//  SCÉNARIO, joué à la main sur la doctrine du n°168 : le propriétaire retire un
 //  Mitarbeiter sans document, taux horaire 18,50 €/h posé sur sa fiche.
 //  La liste passe de 70 à 69, `loehne[<son id>]` est effacé — donc DE
 //  L'ARGENT est supprimé — et le Verlauf global ne porte AUCUNE entrée :

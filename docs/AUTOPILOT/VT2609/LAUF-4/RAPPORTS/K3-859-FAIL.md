@@ -130,7 +130,7 @@ sous LIVE RIGHT REMOVED.
 
 Et ce ne sont pas des accidents de code : chacun porte sa décision datée en commentaire. Pour les
 deux portes de la réclamation LN, `ln_anforderung` vaut `ln` plus le Teamleiter, par la décision de
-Wilfrid du 24.09.2026 nommée « droit étroit » (`roles.js:1213` :
+le propriétaire du 24.09.2026 nommée « droit étroit » (`roles.js:1213` :
 `standard: ["master", "chefin", "lnb", "teamleiter", "qm"]`). Le motif du banc, « accepté sous
 teamleiter, qui n'a pas le droit ln », décrit donc exactement le comportement voulu. L'oracle
 éprouve le mauvais droit.

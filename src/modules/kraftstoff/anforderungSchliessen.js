@@ -7,7 +7,7 @@
 //  D2). Best-effort : un échec ne bloque jamais le dépôt, rien ne remonte.
 //  INTERRUPTEUR `read_from["kraftstoff:anforderung_schliessen"] = "an"`,
 //  AUS par défaut (absent ou toute autre valeur) : éteint, rien n'est lu ni
-//  écrit. Retour en arrière : retirer la valeur. Pour Wilfrid.
+//  écrit. Retour en arrière : retirer la valeur. Pour le propriétaire.
 // ============================================================
 export const ANFORDERUNG_SCHALTER = "kraftstoff:anforderung_schliessen";
 export const TANKBELEG_ANFORDERUNG_TYP = "tankbeleg_anfordern";

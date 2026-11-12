@@ -49,7 +49,7 @@ function grundzeile(a, z) {
   };
 }
 
-/** HOTFIX bureau ③ (Wilfrid 11.11, capture KW 44) : « Beleg zurück » sur une
+/** HOTFIX bureau ③ (le propriétaire 11.11, capture KW 44) : « Beleg zurück » sur une
  *  Ausgabe de KW 44 pendant que la Rückgabe de KW 44 est vide — le Beleg est
  *  arrivé une AUTRE semaine. La marque le dit : le jour et la KW d'arrivée. */
 export function belegZurueckText(eingang) {

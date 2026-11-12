@@ -1018,7 +1018,7 @@ export function kostenSpalte(kategorie) {
 //  domaines, deux hommes (Sommer, Krug) et deux serrures. L'écran
 //  affichait le bon total et refusait de dire d'où il venait.
 //
-//  Décision de Wilfrid (05.09) : la Defizit-Analyse GARDE ses cinq
+//  Décision de le propriétaire (05.09) : la Defizit-Analyse GARDE ses cinq
 //  postes, mais sous les cinq noms du cahier. `sonstige` disparaît —
 //  il se partage entre Unterkunft et Kfz SELON SA SOURCE (la catégorie
 //  de la Kosten-Position, celle que `sammler.js` écrit : `unterkunft`
@@ -1043,7 +1043,7 @@ export function kostenSpalte(kategorie) {
 //  chantier où pas un euro de véhicule n'existe. Celui qui suit le libellé
 //  s'adresse à la mauvaise Abteilung.
 //
-//  DÉCISION DE WILFRID (05.09, 22 h) : « les Eigene Kosten gardent leur
+//  DÉCISION DE LE PROPRIÉTAIRE (05.09, 22 h) : « les Eigene Kosten gardent leur
 //  catégorie (fremdleistung, verwaltung, ausbildung…) dans l'analyse — cinq
 //  postes du cahier S59 + « Sonstige » nommés par catégorie, jamais fondus
 //  dans Kfz. » Les cinq postes de S59 ne perdent donc rien : « Kfz » se
@@ -1138,7 +1138,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     }
     // Répartition d'un coût sur PLUSIEURS Baustellen (Wortlaut 19.07, sehr wichtig) :
     // kp.aufteilung = [{ baustelle, prozent }] → le betrag est ventilé par % (direct).
-    // 02.09.2026 — décision de Wilfrid, les 245 : cette porte reste sur le champ
+    // 02.09.2026 — décision de le propriétaire, les 245 : cette porte reste sur le champ
     // BRUT. Les pourcentages n'existent JAMAIS sans lui (repository, écran et
     // `ausVerwaltung` écrivent les deux champs ensemble) ; « aufteilen » réglé au
     // niveau d'une CATÉGORIE n'a donc aucun pourcentage à appliquer.
@@ -1296,7 +1296,7 @@ export function kostenPositionLabel(kp) {
 //  n'oblige pas à le mettre sur le dos du seul chantier présent — surtout
 //  celui qui n'a pas travaillé.
 //
-//  ——— 12.08, DÉCISION DE WILFRID ———
+//  ——— 12.08, DÉCISION DE LE PROPRIÉTAIRE ———
 //  « pas forcément en parts égales, mais divisés PROPORTIONNELLEMENT ».
 //
 //  Ma première correction ne répartissait plus rien dès que les Einsatztage
@@ -1513,7 +1513,7 @@ export function rentabilitaetJeBaustelle({
     // la Pauschal-Umlage est son propre poste (27.10). Somme des postes = `kosten`, exacte.
     const unterkunftCt = r.unterkunftCt || 0;
     // LNS-007 : le PARC d'un côté ; de l'autre, ce qui reste de « Sonstige »
-    // sous son propre nom. 27.10.2026 · DÉCISION DE WILFRID « sépare le Kfz » :
+    // sous son propre nom. 27.10.2026 · DÉCISION DE LE PROPRIÉTAIRE « sépare le Kfz » :
     // la Pauschal-Umlage (forfaits répartis, de toute catégorie) ne se lit plus « Kfz ».
     const kfzCt = r.kfzCt || 0;
     const sonstigeRestCt = r.sonstigeCt - (r.kfzCt || 0);   // R3.4 S2 : l'Unterkunft n'est plus dans `sonstigeCt`
@@ -1712,7 +1712,7 @@ export function median(werte) {
 // « Lohn 3 640,00 € · Unterkunft 800,00 € · Kraftstoff 214,20 € ·
 //   Material 62,00 € · Kfz 664,00 € ». Leur somme EST `row.kosten` : rien ne
 // se perd entre la Rentabilität et la Defizit-Analyse, seuls les mots changent.
-// BEFUND LNS-007 (05.09, décision de Wilfrid) : les cinq du cahier, PLUS
+// BEFUND LNS-007 (05.09, décision de le propriétaire) : les cinq du cahier, PLUS
 // « Sonstige » — le poste qui porte ce qui n'est ni parc, ni logement, ni
 // carburant, ni matériel, et que « Kfz » avalait en silence. `feld` nomme la
 // colonne de la ligne quand elle ne porte pas le nom du poste : `sonstige` est

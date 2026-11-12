@@ -2,7 +2,7 @@
 //  L'ÉCRAN DE CONNEXION · LA LIGNE « IMPRESSUM · DATENSCHUTZ » NE DOIT PAS
 //  TOUCHER LE BAS DE LA FENÊTRE.
 //
-//  13.09.2026, ordre de Wilfrid : « il y a aussi impressum et datenschutz qui
+//  13.09.2026, ordre de le propriétaire : « il y a aussi impressum et datenschutz qui
 //  ne sont pas bien harmonisés sur la page desktop, ça doit remonter
 //  légèrement », puis : « la ligne là doit remonter un peu légèrement parce que
 //  suivant le browser ou Google Chrome, la ligne de la fenêtre du browser peut
@@ -60,7 +60,7 @@ const mesure = (page) => page.evaluate(() => {
 export const probe = {
   nom: "rz-anmeldung-rechtszeile",
   braucht: "oeffentlich",
-  origine: "Écran de connexion — la ligne légale Impressum · Datenschutz garde un espace sous elle (ordre de Wilfrid du 13.09)",
+  origine: "Écran de connexion — la ligne légale Impressum · Datenschutz garde un espace sous elle (ordre de le propriétaire du 13.09)",
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
     // La video de fond tourne en boucle et pese sur la mesure : on l'arrete.
@@ -91,7 +91,7 @@ export const probe = {
       //     dépassait était coupé, sans aucun moyen d'y arriver ;
       //   ② quand la page TIENT dans la fenêtre, la ligne ne doit pas coller au
       //     bord, sinon la barre du navigateur la recouvre (le point de
-      //     Wilfrid, 13.09).
+      //     le propriétaire, 13.09).
       // ============================================================
       const deborde = m.defilement > 2;
       o.ok(m.defilement_possible, `à ${h} px : ce qui dépasse reste ATTEIGNABLE — la page défile au lieu d'être coupée (§5 DDG : la mention doit rester joignable avant connexion)`);

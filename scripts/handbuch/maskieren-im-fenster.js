@@ -56,12 +56,12 @@
 //  Écrit par la fenêtre 6, diffusé ici pour toutes les fenêtres.
 // ============================================================
 window.__maskieren = () => {
-  const NAMEN = ["Daniel Hebinger", "Franck Nami", "Teddy Noumsi", "Mesut Akbas", "Bertan Bogazkaya"];
+  const NAMEN = ["Dorian Hellmann", "Fabian Nack", "Timon Neuber", "Milan Alder", "Bertil Bornemann"];
   const ERS = NAMEN.map((_, i) => "Person " + "ABCDEFGHIJ"[i]);
   // 01.10.2026 (mesure de la fenêtre 5) : les PRÉNOMS du bureau de
   // demoData.js (dispoprofiles), dont celui de la page d'accueil
   // (« Guten Tag, … »). Remplacés en MOT ENTIER, jamais au milieu d'un mot.
-  const VORNAMEN = ["Wilfrid", "Annie", "Thierry", "Medard", "Leo"];
+  const VORNAMEN = ["le propriétaire", "Annie", "Thierry", "Medard", "Leo"];
   const VORN_ERS = VORNAMEN.map((_, i) => "Büro " + "ABCDEFGHIJ"[i]);
   // Les téléphones (+49 …, 0151 …) et les adresses de courriel, qui nomment
   // une personne aussi sûrement que son nom.

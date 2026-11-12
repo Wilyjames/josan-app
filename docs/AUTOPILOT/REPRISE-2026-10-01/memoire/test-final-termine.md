@@ -15,7 +15,7 @@ re-mesurés à l'écran. Journal : `docs/TEST-FINAL/RESULTATS.md` (~11 400 ligne
 ## La seule chose qui reste — et elle n'est pas de mon ressort
 
 **S-136** (« le même essai côté serveur ») n'est pas PASS et ne peut pas l'être
-sans un **compte de test `drole = einsatzleiter`**, que Wilfrid seul peut créer.
+sans un **compte de test `drole = einsatzleiter`**, que le propriétaire seul peut créer.
 
 Mais la réserve n'est plus vague — elle est mesurée. Établi côté serveur le
 13.08 :
@@ -49,12 +49,12 @@ doit dire `false`, `GET` table des coûts → doit refuser).
 
 ## Piège d'exécution à ne pas refaire
 
-Basculer le profil de production pour un test laisse Wilfrid devant une app
+Basculer le profil de production pour un test laisse le propriétaire devant une app
 amputée (Einsatzleitung n'a ni Material ni Lohn-Monat) — il a cru à une
 suppression. **Annoncer la bascule, et revenir au profil d'origine**, comme on
 rend un terrain.
 
-## Ce qui reste ouvert pour Wilfrid (hors test)
+## Ce qui reste ouvert pour le propriétaire (hors test)
 
 - La case **`Feiertag`** : le gabarit lui réserve une ligne,
   `kategorienAusDaten` ne la produit jamais — décision de paie, pas un défaut.

@@ -70,7 +70,7 @@ import { darfFuhrparkSchreiben } from "../../../lib/roles.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { fzDeepLink } from "../../../lib/qr.js";
 import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
-// 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
+// 23.10.2026 · Wortlaut de le propriétaire — « tout ce qui est upload dans l app doit
 // pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le geste d ouverture
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
@@ -78,7 +78,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
 import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
 import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, tageZahl, ueberfaelligWort } from "../tageWort.js";
-// 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit pouvoir être
+// 11.09.2026 · ORDRE DE LE PROPRIÉTAIRE — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Baustellen-Postfach : un seul comportement, un seul journal.
 import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import FuhrparkSuche from "../suche/FuhrparkSuche.jsx"; import ListenFilter from "../../gemeinsam/ListenFilter.jsx"; import { listePasst } from "../../gemeinsam/modulSuche.js"; import { useFuhrparkFilter } from "../suche/useFuhrparkFilter.js"; import { fahrzeugFelder, postfachFelder, ereignisFelder, protokollFelder, fuehrerscheinFelder, versicherungFelder, kostenFelder, fahrtenFelder } from "../suche/listenFelder.js"; import { rufSchluessel } from "../rufSchluessel.js"; import { stilEinsetzen as fuhrparkZieleStil } from "./fuhrparkZieleStil.js";   /* M3.css-cibles-2 (12.11.2026, wagon W5c) : zone de 44 px du sélecteur des Fahrten en tactile, posée dans <head> — aucun fichier de plus dans dist/assets, et le fichier garde ses 2377 lignes (banc lauf4-fuhrpark-suche ⑤) */
@@ -438,7 +438,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   const [form, setForm] = useState(null); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, mitarbeiter);
   const loeschen=async(f)=>{
     // Cascade : le véhicule emporte ses affectations, ses événements, ses coûts.
-    // 04.09.2026 (règle 1 de Wilfrid) — la boîte disait la cascade mais jamais
+    // 04.09.2026 (règle 1 de le propriétaire) — la boîte disait la cascade mais jamais
     // qu'elle est SANS RETOUR : `fp.loeschen` n'a aucune corbeille (audit A2-17,
     // §0.3). La phrase qui vaut « irréversible » est désormais écrite, et le
     // bouton nomme sa tâche (n°145).
@@ -570,7 +570,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
 //  pas ne figure pas dans la liste : ce n'est pas un mauvais choix, c'est
 //  un choix impossible.
 // ============================================================
-// 04.09.2026, Wilfrid, 17 h 20 — « WELCHES FAHRZEUG … Schließen doit être
+// 04.09.2026, le propriétaire, 17 h 20 — « WELCHES FAHRZEUG … Schließen doit être
 // mieux formaté ». Ce qui était mesuré AVANT le geste, dans ce seul panneau :
 //   · le « Schließen » était un `.linkbtn` nu poussé par un `<span className="grow">`
 //     — un lien perdu au bout d'un en-tête, là où toutes les sections de la
@@ -735,7 +735,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
    *  langues). C'est pourquoi l'écran ne réutilise pas le texte tout fait du
    *  dépôt et se contente de sa DÉCISION. */
   /** 05.09.2026 au soir · S45, CONFIRMATION KONF2 — L'ÉCRAN DISAIT ENCORE
-   *  L'ANCIENNE PHRASE. La décision de Wilfrid n°26c (ENTSCHEIDUNGEN-26 §C)
+   *  L'ANCIENNE PHRASE. La décision de le propriétaire n°26c (ENTSCHEIDUNGEN-26 §C)
    *  fixe la valeur attendue de S45 : « Führerschein abgelaufen SEIT
    *  30.06.2026 ». Le dépôt l'a reçue le 05.09 au matin
    *  (`fuehrerscheinSperrText`, quatre portes) ; CET écran, lui, recomposait
@@ -992,7 +992,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast, drole = "" }) {   // REV-F
             `.table-scroll` (62 vh au bureau, 70 vh sur telephone) et bornait
             la fenetre de lecture PLUS court sur un ecran plus petit. La maison
             borne deja ses tableaux : on lui laisse sa regle. */}
-        {/* 05.09.2026, vague PREMIUM (loi II de Wilfrid : « les tableaux
+        {/* 05.09.2026, vague PREMIUM (loi II de le propriétaire : « les tableaux
             deviennent des cartes nommees sous 620 px »). SEPT COLONNES DE
             PERMIS sur 360 px ne se lisaient qu en glissant le doigt — et la
             colonne qu on vient lire, le STATUT, etait justement la derniere
@@ -1163,7 +1163,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
             <button className="btn-prim fp-einst-btn" data-anker="fuhrpark-postfach-hochladen" data-id={f.id} disabled={busy} onClick={() => fileRef.current && fileRef.current.click()}>
               📎 {busy ? tt("…") : tt("Dokument hochladen")}</button>
             <input ref={fileRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={upload} />
-            {/* 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit
+            {/* 11.09.2026 · ORDRE DE LE PROPRIÉTAIRE — « le Fahrzeug-Postfach doit
                 pouvoir être téléchargeable ». Tout le dossier du véhicule part
                 en une archive, avec son inventaire en PDF. Le bouton est celui
                 du module Dokumentation : un seul comportement, un seul journal,
@@ -1540,7 +1540,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
   const wartungen = useMemo(() => ereignisseAngereichert(fp.ereignisse, fp.fahrzeuge)
     .filter((e) => (e.typ === "wartung" || e.typ === "tuev") && listePasst(ereignisFelder(e, fp), lf.q)).slice(0, 8), [fp, lf.q]);
 
-  // 04.09.2026 (règle 2 de Wilfrid) — audit C-8 / C-9 : ces deux listes de
+  // 04.09.2026 (règle 2 de le propriétaire) — audit C-8 / C-9 : ces deux listes de
   // tuiles nommaient un problème (TÜV qui expire, entretien coûteux) et ne
   // s'ouvraient sur RIEN. Le Fuhrpark route ses écrans par la prop `view`
   // (voir FuhrparkBereich, en bas de fichier) : aucun `goto` n'arrive jusqu'ici.
@@ -1569,7 +1569,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
   };
 
   return (
-    <div className="kf-lt rf-fuhrpark rf-fuhrpark-wartung" data-anker="fzwartung">{/* 09.11 Wilfrid (hotfix) : « 2 barres de recherche, efface 1 » — la recherche du module (en tête) suffit ; plus de filtre de liste ici */}
+    <div className="kf-lt rf-fuhrpark rf-fuhrpark-wartung" data-anker="fzwartung">{/* 09.11 le propriétaire (hotfix) : « 2 barres de recherche, efface 1 » — la recherche du module (en tête) suffit ; plus de filtre de liste ici */}
       <section className="sec" data-anker="fp.tuev-faellig">
         <div className="sec-h"><span className="sec-n">{secIkone("⏰")}</span>
           <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>

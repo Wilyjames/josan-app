@@ -7,7 +7,7 @@
 //  C'est de là que viennent les trois domaines ci-dessous et pas d'ailleurs :
 //  le registre écrit, il ne commande personne. Sans cette ligne, le module
 //  figurait au document de couverture dans « le code sans loi » — du code
-//  qu'aucune parole de Wilfrid ne rattache à une demande.
+//  qu'aucune parole de le propriétaire ne rattache à une demande.
 //
 //  POURQUOI ILS VIVENT ICI ET PAS DANS L'ÉCRAN. Deux raisons qui vont dans le
 //  même sens : ce sont des noms de DROIT et non un morceau d'affichage, et un
@@ -30,7 +30,7 @@
 //  ============================================================
 //  07.10.2026 · Q4 — UN QUATRIÈME, ET IL ÉTAIT LA PIÈCE MANQUANTE.
 //
-//  Wilfrid : « Les abweichungen doivent etre egalement envoyer au
+//  le propriétaire : « Les abweichungen doivent etre egalement envoyer au
 //  Einsatzlleiter...il les recoit et les bearbeiten sous le controle du
 //  Qualitätsmanager. »
 //
@@ -66,7 +66,7 @@
  *  Wortlaut 287 fixe la limite du profil : « il propose, il n'ordonne pas ».
  *  Le Nachfassen EST cette limite rendue concrète : il relance celui qui doit
  *  décider, il s'inscrit au Verlauf, et il ne touche pas à l'état de la
- *  demande. §0 bis l.280 (22.10, 21 h 05, Wilfrid) : « il dois lire pour
+ *  demande. §0 bis l.280 (22.10, 21 h 05, le propriétaire) : « il dois lire pour
  *  pouvoir voir ce qui n a pas ete vite repondu et pointer cela pour que ca
  *  soit rapidemnt fait ».
  *

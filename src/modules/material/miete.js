@@ -1,7 +1,7 @@
 // ============================================================
 //  10.11.2026 · MIETMATERIAL — le matériel LOUÉ, sa Buchhaltung et son retour.
 //
-//  Wilfrid (mot pour mot) : « Le matériel qu'on prend parfois ne nous
+//  le propriétaire (mot pour mot) : « Le matériel qu'on prend parfois ne nous
 //  appartient pas. […] un matériel qu'on a loué, on doit s'assurer qu'à la fin
 //  du chantier ou à la fin de l'utilisation […] ce matériel-là doit être remis
 //  là où on a loué. […] on doit mettre le prix, on doit même suivre aussi même

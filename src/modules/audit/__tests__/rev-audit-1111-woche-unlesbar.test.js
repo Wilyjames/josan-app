@@ -1,5 +1,5 @@
 // ============================================================
-//  11.11.2026 · REV-AUDIT 7 — TRANCHÉ (délégation de Wilfrid) : une semaine
+//  11.11.2026 · REV-AUDIT 7 — TRANCHÉ (délégation de le propriétaire) : une semaine
 //  du plan dont la lecture tombe ne disparaît plus en silence.
 //  `mappeQuellenLaden` écartait la semaine illisible (`out.filter(Boolean)`) :
 //  ses jours n'existaient plus, et la chaîne pouvait dire « vorhanden » sur la

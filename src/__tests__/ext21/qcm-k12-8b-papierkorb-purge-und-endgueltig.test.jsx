@@ -216,7 +216,7 @@ describe("④ Der ausdrückliche Griff bleibt beim Administrator (Server)", () =
     }
   });
 
-  // REVUE papierkorb 11.11.2026 — décision n° 23 (ordre de Wilfrid, « on archive, jamais de DELETE ») :
+  // REVUE papierkorb 11.11.2026 — décision n° 23 (ordre de le propriétaire, « on archive, jamais de DELETE ») :
   // le Entscheid K12.8b « ce geste n'écrit pas de sauvegarde » est remplacé (migration 20261111302000).
   // Réécrit AUSSI strict : la ligne quitte le Papierkorb ET se trouve, entière, dans la sauvegarde.
   it("dieser Griff sichert JETZT auch (Entscheid n° 23) — art 'endgueltig', die ganze Zeile", async () => {

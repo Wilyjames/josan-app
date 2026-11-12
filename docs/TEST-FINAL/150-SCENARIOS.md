@@ -18,7 +18,7 @@ X fonctionne ».
 
 ## Ce que chaque scénario porte, à l'exécution
 
-Format imposé par Wilfrid — *« je veux voir le scenario .. le soll , le ist ,
+Format imposé par le propriétaire — *« je veux voir le scenario .. le soll , le ist ,
 l erreur et la correction et comment tu teste sur le browser »* :
 
 | Champ | Contenu |

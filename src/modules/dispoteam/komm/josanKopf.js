@@ -1,6 +1,6 @@
 // ============================================================
 //  10.11.2026 · TEAM CONFORT 2 — JOSAN RESTE À PORTÉE PENDANT QU'ON ÉCRIT.
-//  Wilfrid : « Bouton Josan : au téléphone, il est masqué tant qu'une conversation est ouverte.
+//  le propriétaire : « Bouton Josan : au téléphone, il est masqué tant qu'une conversation est ouverte.
 //  C'est voulu, mais on n'y a plus accès pendant qu'on écrit. »
 //  Le rond flottant « J » (smart/JosanKnopf, data-anker="josan-knopf") reste masqué quand un fil est
 //  ouvert au téléphone (kommRahmen.css, MJ-K2b et §58 : il couvrait l'envoi) — mais il reste DANS le

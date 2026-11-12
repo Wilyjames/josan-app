@@ -125,13 +125,13 @@ describe("② dokumentregisterZeigerRepository.zeigerWiederOeffnen — la questi
     versionen: [], zustand: { bearbeitung: "neu" } };
 
   beforeEach(async () => {
-    await dokumentregisterRepository.ablegen(FICHE, { von: "Wilfrid Nya" });
+    await dokumentregisterRepository.ablegen(FICHE, { von: "le propriétaire" });
   });
 
   async function proposerPuisClore() {
-    const g = await dokumentregisterZeigerRepository.zeigerSetzen(EIN, { von: "Wilfrid Nya", grund: "" });
+    const g = await dokumentregisterZeigerRepository.zeigerSetzen(EIN, { von: "le propriétaire", grund: "" });
     const id = g.id || (g.zeiger && g.zeiger.id);
-    await dokumentregisterZeigerRepository.zeigerSchliessen(id, { von: "Wilfrid Nya", grund: "clôture par erreur" });
+    await dokumentregisterZeigerRepository.zeigerSchliessen(id, { von: "le propriétaire", grund: "clôture par erreur" });
     return id;
   }
 
@@ -142,7 +142,7 @@ describe("② dokumentregisterZeigerRepository.zeigerWiederOeffnen — la questi
 
   it("la réouverture repose la question à ceux qui rangent les pièces", async () => {
     const id = await proposerPuisClore();
-    await dokumentregisterZeigerRepository.zeigerWiederOeffnen(id, { von: "Wilfrid Nya", grund: "clôture par erreur" });
+    await dokumentregisterZeigerRepository.zeigerWiederOeffnen(id, { von: "le propriétaire", grund: "clôture par erreur" });
     const q = (await avis()).filter((x) => x.typ === "dokumentregister_vorschlag");
     expect(q.map((x) => x.an)).toEqual(["dispo:verwaltung"]);
     expect(q[0].id).toBe("dokumentregister_vorschlag:" + id);
@@ -150,10 +150,10 @@ describe("② dokumentregisterZeigerRepository.zeigerWiederOeffnen — la questi
 
   it("un Zeiger CONFIRMÉ ne reçoit pas de question : il n'en attend aucune", async () => {
     const g = await dokumentregisterZeigerRepository.zeigerSetzen(
-      { ...EIN, herkunft: "manuell" }, { von: "Wilfrid Nya", grund: "" });
+      { ...EIN, herkunft: "manuell" }, { von: "le propriétaire", grund: "" });
     const id = g.id || (g.zeiger && g.zeiger.id);
-    await dokumentregisterZeigerRepository.zeigerSchliessen(id, { von: "Wilfrid Nya", grund: "clôture par erreur" });
-    await dokumentregisterZeigerRepository.zeigerWiederOeffnen(id, { von: "Wilfrid Nya", grund: "clôture par erreur" });
+    await dokumentregisterZeigerRepository.zeigerSchliessen(id, { von: "le propriétaire", grund: "clôture par erreur" });
+    await dokumentregisterZeigerRepository.zeigerWiederOeffnen(id, { von: "le propriétaire", grund: "clôture par erreur" });
     const l = await avis();
     expect(l.filter((x) => x.typ === "dokumentregister_vorschlag")).toEqual([]);
     // Ses PROPRES cloches partent, chacune sous son id — mais depuis le

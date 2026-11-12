@@ -34,7 +34,7 @@
 //  de `erfassen` fait rougir ②, ③ et ⑤ sur-le-champ.
 //
 //  CE QU'IL NE TOUCHE PAS. Aucune borne d'annee, aucun « pas dans le passe » :
-//  ce sont des regles de metier, elles appartiennent a Wilfrid. Ici, la FORME
+//  ce sont des regles de metier, elles appartiennent a le propriétaire. Ici, la FORME
 //  seule — un jour du calendrier ecrit AAAA-MM-JJ.
 //
 //  Aucun ecran, aucune sonde, aucun serveur : le magasin est celui de la
@@ -261,7 +261,7 @@ describe("S23 KONF2 ⑤ · pourquoi la lecture du 05.09 ne pouvait rien prouver"
       ma,
       antraege: [urlaub("p-echt", GEWOLLT, GEWOLLT, TEMOIN, "genehmigt")],
       // Une Gruppenschulung : AUCUN Mitarbeiter nomme = tout le monde
-      // (decision de Wilfrid du 02.09, n°425).
+      // (decision de le propriétaire du 02.09, n°425).
       schulungen: [{ id: "s-gruppe", thema: "P-KETTE-S23", von: GEWOLLT, bis: "2026-10-06" }],
     });
     expect(belegt[GEWOLLT], "le jour d'Urlaub cede a la formation").toBe("UP");

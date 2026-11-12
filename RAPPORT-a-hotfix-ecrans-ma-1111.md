@@ -1,6 +1,6 @@
 # RAPPORT — A.hotfix-ma · hotfix écrans du Mitarbeiter (11.11.2026)
 
-Ordre de Wilfrid (11.11, ~10:20Z) : « Hotfix très très urgent : vérifie que l'application s'adapte bien à tous les écrans et est
+Ordre de le propriétaire (11.11, ~10:20Z) : « Hotfix très très urgent : vérifie que l'application s'adapte bien à tous les écrans et est
 responsive, notamment même pour les tablettes et les iPad. » Ma part : tout ce que voit un compte Mitarbeiter (connexion comprise).
 
 Branche `a/hotfix-ecrans-ma-1111`, depuis `origin/coord/train-ecrans-5` @fddbebab1e.

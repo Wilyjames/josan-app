@@ -2,7 +2,7 @@
 
 Écrit le 01.10.2026 au titre du livrable ⑤ de la mission B2. C'est un CONSTAT avec sa
 recommandation, pas une pose : rien n'a été appliqué à aucun monde pour l'écrire, et rien ne
-doit l'être sans la décision de Wilfrid. Toutes les lignes ci-dessous sont des lectures
+doit l'être sans la décision de le propriétaire. Toutes les lignes ci-dessous sont des lectures
 (SELECT) faites le 01.10 entre 09:45 et 10:05 UTC.
 
 ## Pourquoi ce dossier existe
@@ -91,7 +91,7 @@ l'horloge du staging appelle en vain depuis 10:01. Tant qu'elle n'est pas posée
 `push-uhr` du staging devrait être désactivée plutôt que laissée à échouer en boucle.
 
 Pour `20260925090100` en production, c'est une décision de droit et pas une décision technique,
-et elle revient à Wilfrid : cette migration installe deux extensions (`pg_cron` et `pg_net`) et
+et elle revient à le propriétaire : cette migration installe deux extensions (`pg_cron` et `pg_net`) et
 ouvre à la base le droit d'émettre des requêtes HTTP sortantes. Ce n'est pas un geste
 d'instrument. Elle coûte par ailleurs mille quatre cent quarante petites transactions par jour,
 ce que son propre en tête chiffre honnêtement.
@@ -102,7 +102,7 @@ pousse rien, l'horloge sans la chaîne tourne à vide. L'inverse de ce qui a ét
 ## Ce qui reste ouvert, et pour qui
 
 La pose sur le staging, la pose de l'horloge en production, et le sort de la tâche `push-uhr` qui
-échoue en boucle au staging : trois décisions, toutes à Wilfrid, aucune prise ici.
+échoue en boucle au staging : trois décisions, toutes à le propriétaire, aucune prise ici.
 
 Un quatrième point, hors chaîne push mais trouvé en la mesurant : au staging,
 `notification_upsert`, `benachrichtige_profil`, `benachrichtige_mitarbeiter` et

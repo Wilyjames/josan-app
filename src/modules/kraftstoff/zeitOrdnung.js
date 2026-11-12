@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX BUREAU (ordre de Wilfrid, 11.11 13:45Z) — « sinon on perd vite le
+//  HOTFIX BUREAU (ordre de le propriétaire, 11.11 13:45Z) — « sinon on perd vite le
 //  Überblick ». LE LEITSTAND KRAFTSTOFF SE RANGE PAR TAG, KW ET MONAT.
 //
 //  UNE seule règle de rangement, pure, pour les trois listes du bureau :

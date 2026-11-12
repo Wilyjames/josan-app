@@ -9,7 +9,7 @@
 //
 //  L'app avait laissé retenir 450 € sur un mois qui en produit 333.
 //
-//  Décision de Wilfrid : « refuse la coupe qui dépasse … reporte le reste au
+//  Décision de le propriétaire : « refuse la coupe qui dépasse … reporte le reste au
 //  mois suivant ». On ne renonce donc à RIEN — la dette reste entière, elle
 //  s'étale. Et si le mois ne porte rien du tout, la coupe est refusée : un
 //  « 0 € abgezogen » écrit dans le magasin ferait croire à un remboursement

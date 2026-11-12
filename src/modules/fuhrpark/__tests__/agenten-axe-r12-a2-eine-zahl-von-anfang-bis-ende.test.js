@@ -35,7 +35,7 @@ const tag = (t) => new Date(Date.now() + t * 86400000).toISOString().slice(0, 10
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
   await sSet(FUHRPARK_KEY, {
     fahrzeuge: [{ id: "F1", kennzeichen: "P-R12 2", name: "P-Bank-Bus", typ: "bus",
       status: "verfuegbar", tuevBis: tag(400), mitarbeiterId: null }],

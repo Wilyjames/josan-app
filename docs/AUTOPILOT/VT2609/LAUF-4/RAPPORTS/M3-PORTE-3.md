@@ -69,11 +69,11 @@ lu cette absence comme l'absence d'un écran. Une preuve d'absence se cherche
 **chez le lecteur**, et le lecteur était ce registre.
 
 **Et j'avais détruit le registre de la porte 6 pour y écrire cette exclusion.**
-226 éléments mesurés et la signature de Wilfrid du 12.10, remplacés par mon
+226 éléments mesurés et la signature de le propriétaire du 12.10, remplacés par mon
 propre format à une entrée, parce que j'ai appelé `writeFileSync` sur un fichier
 partagé sans l'avoir lu. Rendu depuis `0a8d30c99` et vérifié ligne à ligne :
 les 226 identiques, `titel`, `regel`, `gemessen`, `quelle`, `summe`,
-`unterschrift_wilfrid` intacts. **Aucune ligne n'y est ajoutée** : il n'y a plus
+`unterschrift_proprietaire` intacts. **Aucune ligne n'y est ajoutée** : il n'y a plus
 d'exclusion à signer.
 
 ## 4. Le critère de preuve, et mes deux premiers qui mentaient
@@ -278,7 +278,7 @@ avant de servir. `COPIE-FIGEE.json` en donne la provenance :
 | assets | 250 fichiers, 20 520 722 octets |
 | écarts | **aucun** |
 
-Ce n'est donc ni mon arbre ni celui de Wilfrid : c'est le paquet que les deux
+Ce n'est donc ni mon arbre ni celui de le propriétaire : c'est le paquet que les deux
 mondes servent, prouvé tel. Provenance plus forte qu'un test d'arbre.
 
 ### Le port 4610 — le build frais, ancré à son commit
@@ -286,7 +286,7 @@ mondes servent, prouvé tel. Provenance plus forte qu'un test d'arbre.
 `juge-les-muets.mjs` exige son `--commit` et l'écrit dans chaque verdict
 (« un build sans son commit ne prouve rien »). La vague 5 porte `227736c00` =
 `Merge remote-tracking branch 'origin/v2-socle' into claude/lauf4-m3-phase-d-d97f3c`.
-Ancêtre de **ma** tête ; **pas** ancêtre de la tête de Wilfrid (`4fb68befc`).
+Ancêtre de **ma** tête ; **pas** ancêtre de la tête de le propriétaire (`4fb68befc`).
 Ce build ne pouvait pas venir de son arbre.
 
 ### Le test des quatre marqueurs ne discrimine PAS un bundle construit
@@ -298,25 +298,25 @@ source qui porte les quatre :
 |---|---|---|---|---|
 | copie figée `index-B5qs7fIN` | 0 | 0 | 1 | 0 |
 | **mon** `dist` `index-uctmxLFG` | 0 | 0 | 1 | 0 |
-| `dist` de Wilfrid `index-BIlUxuse` | 0 | 0 | 1 | 0 |
+| `dist` de le propriétaire `index-BIlUxuse` | 0 | 0 | 1 | 0 |
 
 **Les trois lisent pareil.** Le minificateur mâche ces noms : une fenêtre qui
 applique les quatre à un `dist` et lit zéro concluerait « arbre principal »
 alors que le build de son propre arbre lit zéro aussi. Le test reste juste là où
 la fenêtre Plugin l'a employé — sur la **source**, et sur un serveur Vite qui
 sert des modules non minifiés. Sur la source il est net : 2, 3, 3, 2 chez moi
-(App.jsx de 1 628 911 octets) contre **0, 0, 0, 0** chez Wilfrid (1 477 670).
+(App.jsx de 1 628 911 octets) contre **0, 0, 0, 0** chez le propriétaire (1 477 670).
 
 ### Les marqueurs qui datent un bundle : des littéraux
 
 Un littéral survit à la minification. J'ai extrait les clefs `josan:…` que ma
-source porte et que celle de Wilfrid n'a pas — **onze** — et j'en ai gardé sept :
+source porte et que celle de le propriétaire n'a pas — **onze** — et j'en ai gardé sept :
 
 | paquet | marqueurs portés |
 |---|---|
 | **copie figée `index-B5qs7fIN`** (ce que j'ai servi) | **6 / 7** |
 | **mon** `dist` | **7 / 7** |
-| `dist` de Wilfrid | **0 / 7** |
+| `dist` de le propriétaire | **0 / 7** |
 
 Les sept : `josan:wochenplan:dichte`, `josan:assistent:dauerauftraege`,
 `josan:plan-satz`, `josan:smart:aufschuebe`, `josan:tutorial:integriert`,

@@ -6,7 +6,7 @@
   "prepared_on": "2026-10-21",
   "purpose": "SOLL défini ; aucune application exécutée par cette préparation",
   "authority_order": [
-    "demande actuelle de Wilfrid : PDF + cinq MA + chaque Abteilung",
+    "demande actuelle de le propriétaire : PDF + cinq MA + chaque Abteilung",
     "les 144 situations et leurs distinctions exactes",
     "paramètres synthétiques explicitement gelés",
     "règles métier acceptées applicables ; contradictions à relever"
@@ -3781,7 +3781,7 @@
           2,
           6
         ],
-        "rule": "Cinq salariés synthétiques, identités/fonctions A/B/C/Sakra/remplaçant/Büro à concevoir. Le PDF ne prescrit ni cinq personnes ni identités : paramètres demandés par Wilfrid, pas faits extraits."
+        "rule": "Cinq salariés synthétiques, identités/fonctions A/B/C/Sakra/remplaçant/Büro à concevoir. Le PDF ne prescrit ni cinq personnes ni identités : paramètres demandés par le propriétaire, pas faits extraits."
       },
       {
         "id": "Q02",
@@ -4246,7 +4246,7 @@
         "entry_exact": "Tous les participants",
         "action_exact": "Répartissez Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Verwaltung, Lohnbuchhaltung, Projektmanager, Statistiker, LN-Management, Qualitätsmanagement, Kraftstoff, Fuhrpark, Materialwirtschaft, Unterkunft et Fahrgemeinschaft. Prévoyez aussi des connexions Mitarbeiter pour les salariés, dont une personne exerçant une fonction Sakra sur une mission. Un collègue peut jouer plusieurs métiers successivement.",
         "distinction_exact": "La Sakra est une fonction terrain du salarié. Le client et le Kontrolleur sont des intervenants du scénario ; le sélecteur ne comporte pas de profils autonomes portant ces noms.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -4367,7 +4367,7 @@
         "entry_exact": "Administrator ou Geschäftsführung → Mein Konto → Team & Rollen",
         "action_exact": "Invitez les collègues du bureau ou attribuez leurs profils aux comptes déjà préparés. Pour les salariés, utilisez le parcours d’invitation depuis leur fiche et vérifiez le rattachement au bon Mitarbeiter. Chaque personne se connecte ensuite avec son compte et choisit son profil. Depuis Mein Konto, elle peut reprendre le choix de profil quand son accès en possède plusieurs.",
         "distinction_exact": "Une fiche de salarié et un compte connecté sont deux éléments distincts. Le salarié doit retrouver sa propre fiche. Un compte sans fiche ou sans profil utilisable doit être traité avant la suite.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -4575,7 +4575,7 @@
         "entry_exact": "Administrator, Geschäftsführung ou Teamleiter → Stammdaten → Schreibrechte",
         "action_exact": "Relisez les domaines utiles avec les responsables. Les droits indiqués dans ce document sont ceux du réglage standard ; vos surcharges peuvent les modifier. Comparez le menu visible et la possibilité d’enregistrer avec le vrai compte de chaque métier. Dans le réglage standard, Teamleiter et Einsatzleitung peuvent écrire dans le planning ; Kraftstoff consulte la flotte sans disposer du métier Fuhrpark.",
         "distinction_exact": "Voir un écran ne donne pas tous les droits de cet écran. Un bouton refusé doit être compris avec son motif. Utiliser Administrator à la place du collègue ne valide pas son profil.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -4707,7 +4707,7 @@
         "entry_exact": "Mitarbeiter → premier démarrage puis Profil",
         "action_exact": "Terminez les informations demandées au démarrage. Dans Profil, vérifiez la photo, le téléphone et Startpunkt / Adresse ; le téléphone et l’adresse se sauvegardent à la sortie du champ. Choisissez la langue et les paramètres d’affichage disponibles. Ouvrez ensuite Heute, Plan, Stunden, Chat, Material, Anträge et Profil pour reconnaître les espaces.",
         "distinction_exact": "La vue Mitarbeiter ouverte depuis le bureau sert à consulter. Les dépôts, confirmations et demandes du jeu se font dans la connexion réelle du salarié.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -4915,7 +4915,7 @@
         "entry_exact": "Administrator ou Geschäftsführung → Mein Konto → Team & Rollen",
         "action_exact": "Sur un compte réservé au jeu, ajoutez puis retirez un profil et faites reconnecter le collègue. Essayez la désactivation puis la réactivation de cet accès. Utilisez le parcours de réinitialisation du mot de passe ; le collègue ouvre ensuite sa propre session pour sa modification. Relisez les profils encore proposés après reconnexion.",
         "distinction_exact": "Ces changements concernent les comptes d’exercice. Le retrait d’un profil et la désactivation d’un accès ne sont pas la suppression de la fiche salarié ou de ses anciens actes.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -5123,7 +5123,7 @@
         "entry_exact": "Verwaltung → Stammdaten → Mitarbeiter",
         "action_exact": "Créez ou complétez les personnes de l’exercice : identité, contrat, statut, coordonnées et fonction. Prévoyez un remplaçant pour B et une personne de bureau pour le parcours Büro. Enregistrez puis retrouvez la même personne depuis le planning et les écrans de paie autorisés. Pour une correction de nom, utilisez le parcours prévu plutôt que de créer une seconde personne.",
         "distinction_exact": "La fonction exercée, la fonction facturée au client et la rémunération ne sont pas un même réglage. Une modification de l’une ne doit pas être supposée modifier les autres.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -5331,7 +5331,7 @@
         "entry_exact": "Profil habilité → Stammdaten → Funktionen, Doppelfunktionen et Kombinationen",
         "action_exact": "Relisez les fonctions du catalogue. Pour C, choisissez une double fonction ou une combinaison réellement disponible dans le menu du plan. Lorsqu’une fonction complémentaire est nécessaire, le parcours de configuration exige son code. Dans le dossier documentaire du salarié, relisez aussi les fonctions attribuées à la personne.",
         "distinction_exact": "Le code permet de suivre le même métier dans le plan, les justificatifs et le Nachweis. Ne créez pas une simple étiquette libre en imaginant qu’elle possède déjà toutes les correspondances.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -5463,7 +5463,7 @@
         "entry_exact": "Lohnbuchhaltung → Stundenlöhne puis Lohn (automatisch) → Konditionen",
         "action_exact": "Relisez les taux par salarié et fonction, les conditions datées, les compléments, les majorations et les pauses. Regardez les règles de paiement des absences par type de contrat, le volume contractuel et la VMA. Si le jeu prévoit une modification, choisissez sa date d’effet et enregistrez par le parcours de la section concernée.",
         "distinction_exact": "Le nom Lohn (automatisch) désigne le calcul. Il ne signifie pas que les heures réalisées, les heures finalement décomptées ou les validations sont saisies automatiquement.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -5697,7 +5697,7 @@
         "entry_exact": "Profil habilité → Stammdaten → Kunden",
         "action_exact": "Ouvrez le client utilisé par A, B ou C. Vérifiez le type de LNW, la périodicité et les correspondances de fonctions proposés par sa fiche. Le LN-Management ouvre ensuite LNW-Vorbereitung et vérifie que la sélection retrouve ce client et son modèle. Les modèles disponibles dépendent de ce catalogue.",
         "distinction_exact": "Un modèle absent ou une correspondance manquante se complète dans ce parcours. Un nom de client saisi dans le plan ne suffit pas à définir tout son fonctionnement documentaire.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -5829,7 +5829,7 @@
         "entry_exact": "Verwaltung → Dokumente & Scheine → Dokumenttypen Register",
         "action_exact": "Ouvrez un type et examinez son nom, sa catégorie, Pflicht et les fonctions qu’il conditionne. Relisez les paliers d’avertissement. Dans Stammdaten, le profil autorisé retrouve la règle de blocage documentaire et l’horizon de prévision. Pour un type nouveau réservé au jeu, essayez l’enregistrement puis la correction.",
         "distinction_exact": "Une obligation pour toutes les fonctions et une condition pour une fonction précise ne sont pas le même réglage. Un type encore utilisé ne se retire pas comme un type sans document.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -5961,7 +5961,7 @@
         "entry_exact": "Verwaltung → Dokumente & Scheine → dossier du Mitarbeiter",
         "action_exact": "Sélectionnez le salarié. Relisez les types de document attendus, les pièces présentes et leurs échéances. Sur le manque ou la pièce concernée, utilisez Dokument anfordern. La boîte demande confirmation et permet Grund / Hinweis (optional). Saisissez le nom précis du document dans l’explication lorsque cela aide le destinataire, puis utilisez Anforderung senden.",
         "distinction_exact": "Le geste émet une notification importante vers le salarié et une trace. Il ne crée pas une demande avec un formulaire de réponse, un fichier attendu et un bouton final de clôture.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -6169,7 +6169,7 @@
         "entry_exact": "Mitarbeiter → cloche puis Profil → Meine Nachweise (Sehtest, Tauglichkeit …)",
         "action_exact": "Lisez le texte reçu. Dans le bloc Meine Nachweise, renseignez Bezeichnung, l’Ablaufdatum si nécessaire, puis choisissez Datei (optional) et Speichern. Ouvrez ensuite ansehen sur le fichier enregistré. Le salarié peut aussi retirer une ligne de ses propres Nachweise depuis ce bloc.",
         "distinction_exact": "Ce dépôt crée une ligne de Nachweis du salarié. Il ne renseigne pas automatiquement un Dokumenttyp du dossier Verwaltung. Le parcours ne rattache pas ce dépôt à une demande documentaire à clôturer.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -6377,7 +6377,7 @@
         "entry_exact": "Verwaltung → Stammdaten → Nachweise & Zertifikate puis Dokumente & Scheine",
         "action_exact": "Retrouvez d’abord le Nachweis de la personne et ouvrez sa pièce. Dans Dokumente & Scheine, ouvrez ensuite le salarié et Dokument hinzufügen, ou modifiez la pièce existante. Choisissez le Dokumenttyp, les dates et le fichier à ranger dans cette fiche. Le transfert vers ce document typé est une intervention du bureau : utilisez le fichier reçu ou téléchargé et contrôlez son identité avant Speichern.",
         "distinction_exact": "Ne considérez pas le dossier typé comme complété par le seul dépôt du salarié. Les deux lignes peuvent coexister ; leur présence ne constitue pas à elle seule une validation du justificatif.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -6585,7 +6585,7 @@
         "entry_exact": "Verwaltung → Dokumente & Scheine → document de la personne",
         "action_exact": "Ouvrez le fichier et lisez-le. Utilisez geprüft quand la pièce est acceptable. Pour unklar ou ungültig, indiquez le motif demandé. Relisez ensuite l’état de contrôle, la personne qui a vérifié et la date. Sur B, jouez une pièce douteuse puis une pièce correcte et reprenez le contrôle sur celle réellement conservée.",
         "distinction_exact": "Le code prévoit un avis au salarié pour unklar ou ungültig. Il ne prévoit pas le même avis de réussite pour geprüft. Si un retour positif est nécessaire dans le jeu, le bureau l’écrit au salarié dans la messagerie.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -6793,7 +6793,7 @@
         "entry_exact": "Einsatzleitung → Wochenplan → choix de la personne et de sa fonction",
         "action_exact": "Reprenez l’affectation prévue avec le même salarié. Lisez les motifs de blocage ou d’alerte : document obligatoire, fonction conditionnée, contrôle manquant ou échéance. Corrigez le document dans le service responsable, puis relisez la situation du plan. Le dossier doit être examiné pour la fonction et la date de la mission.",
         "distinction_exact": "Le passage à geprüft ne corrige ni une échéance dépassée ni une autre pièce manquante. La notification initiale n’est pas une preuve de couverture documentaire.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -7001,7 +7001,7 @@
         "entry_exact": "Verwaltung → Datencenter → document de salarié → Prüfen",
         "action_exact": "Choisissez une pièce dont l’origine correspond à un salarié des Stammdaten. Dans Dokument prüfen, Dokument anfordern ouvre la confirmation ; ce bouton n’existe pas pour un document sans porteur reconnu. Dans la même boîte, Bearbeitungsstand et Notiz zur Prüfung permettent de suivre le traitement de la pièce.",
         "distinction_exact": "Le statut neu, bearbeitet ou archiviert du Datencenter concerne le traitement du fichier. Il ne remplace pas geprüft, unklar ou ungültig dans le dossier personnel. La validité n’est pas modifiée dans cette boîte.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -7209,7 +7209,7 @@
         "entry_exact": "Verwaltung → Schulungen → ＋ Schulung",
         "action_exact": "Renseignez Thema, le Mitarbeiter, Von, Bis et Stunden/Tag. Laisser le salarié vide signifie alle / Gruppenschulung : faites ce choix volontairement. Complétez le coût, la Baustelle si elle supporte la dépense, Bezahlt et Notiz. Enregistrez, corrigez ensuite une donnée et relisez la ligne.",
         "distinction_exact": "Cet écran enregistre une période de formation qui intervient dans la disponibilité et le Nachweis. Il ne propose pas un cycle invitation, acceptation du salarié et présence certifiée à la formation.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -7438,7 +7438,7 @@
         "entry_exact": "Mitarbeiter → Profil → Meine Unterweisungen & Schulungen",
         "action_exact": "Retrouvez la formation ou l’instruction portée par le registre. Comparez le sujet, les dates et la mention de groupe. Cette partie est en lecture. Si un certificat est remis après la formation, la Verwaltung le range séparément dans le dossier documentaire approprié et le contrôle.",
         "distinction_exact": "Une ligne de formation ne devient pas automatiquement un Prüfungsschein valide. Le résultat de formation, le certificat et la disponibilité sont des faits différents.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -7648,7 +7648,7 @@
         "entry_exact": "Verwaltung → Medizin. Unterlagen",
         "action_exact": "Choisissez un type médical et la personne, ajoutez les dates et le fichier. Ouvrez la pièce avec Öffnen (protokolliert). Depuis un autre profil, vérifiez ce qui reste visible : le métier doit travailler avec son information autorisée, sans supposer qu’un écran Datencenter commun ouvre le contenu médical à tous.",
         "distinction_exact": "L’ouverture protégée est un geste distinct du contrôle documentaire. La confidentialité doit être essayée avec un compte différent, pas seulement avec le menu de l’administrateur.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -7856,7 +7856,7 @@
         "entry_exact": "Verwaltung → PSA & Kleidung → articles puis Bestellungen",
         "action_exact": "Préparez l’article, son unité, son Bestand et son seuil minimum. Créez une Bestellung avec article ou désignation libre, quantité, fournisseur, montant et date. Passez ensuite la commande en geliefert. Relisez le stock et le coût créé. Jouez Lieferung zurücknehmen avec motif, puis reprenez la réception correcte.",
         "distinction_exact": "La livraison alimente le stock et sa dépense. Elle ne prouve pas une remise nominative signée au salarié. Pour le jeu, un besoin personnel passe par Sonstiger Antrag ; la réception de matériel suivi passe par Material.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -7991,7 +7991,7 @@
         "entry_exact": "Mitarbeiter → Plan → mission → PSA & Kleidung puis Sicherheit",
         "action_exact": "Ouvrez la liste requise pour la fonction de la mission. Lisez aussi les consignes Sicherheit. Le salarié coche PSA vollständig — hiermit bestätigt lorsque son équipement est complet, puis reprend cette confirmation si le cas du jeu change. Les listes de référence se règlent par le profil autorisé dans Stammdaten → PSA & Sicherheit je Funktion.",
         "distinction_exact": "Cette confirmation personnelle de préparation ne constitue ni une Bestellung, ni une sortie de stock, ni une remise nominative signée par le magasin.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -8199,7 +8199,7 @@
         "entry_exact": "Verwaltung → liste concernée puis Papierkorb",
         "action_exact": "Sur une pièce ou une formation d’exercice, utilisez le retrait avec motif et relisez ce qui change dans la liste active. Ouvrez ensuite Papierkorb et utilisez Wiederherstellen avec le profil et le motif autorisés. Pour un document, relisez les dates et le jugement de contrôle après retour.",
         "distinction_exact": "Restaurer une pièce ne renouvelle pas sa validité. La suppression définitive n’est pas une étape nécessaire du parcours normal de l’entreprise.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -8407,7 +8407,7 @@
         "entry_exact": "Projektmanager → Projekte & Nachträge → création du projet",
         "action_exact": "Renseignez les références de projet, le client et le titre utilisés pour l’exercice. Ouvrez la fiche, complétez Budget et Soll dans les sections disponibles. Rattachez les Baustellen reprises du planning lorsque celles-ci existent. Une référence ajoutée au projet ne crée pas les Schichten de l’équipe.",
         "distinction_exact": "Le projet doit retrouver les références A, B et C choisies. Le déroulement du travail reste à préparer dans Wochenplan.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -8539,7 +8539,7 @@
         "entry_exact": "Projektmanager → Projekte & Nachträge → Kundenkatalog",
         "action_exact": "Sélectionnez le client et complétez les tarifs de prestations ou de fonctions concernés. Relisez la sélection avant de quitter la page. Les collègues du bureau distinguent ces tarifs des taux horaires de paie et des dépenses réellement engagées.",
         "distinction_exact": "Un prix de vente ne produit ni facture expédiée au client ni salaire versé. Ce sont des données utilisées par les lectures commerciales.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -8675,7 +8675,7 @@
         "entry_exact": "Projektmanager → projet C → Machbarkeit prüfen",
         "action_exact": "Renseignez la période, les fonctions et les besoins disponibles dans le formulaire, puis lancez l’examen. Lisez les lignes et les sources manquantes avant les options. Enregistrez une variante avec une option et un motif si elle mérite une décision. La Geschäftsführung peut reprendre une variante pour Unter Bedingungen annehmen ou Verwerfen.",
         "distinction_exact": "La simulation de faisabilité et sa variante ne réécrivent pas le Wochenplan. L’Einsatzleitung prépare ensuite les missions décidées.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -8807,7 +8807,7 @@
         "entry_exact": "Projet C → Soll puis Nachtrag-Kandidaten",
         "action_exact": "Gardez la commande de départ lisible. Après la prestation supplémentaire jouée plus loin, le Projektmanager revient sur Soll/Ist et les candidats. Si le moteur ne produit pas de candidat adapté, le parcours Nachtrag frei erfassen permet de constituer le cas avec ses propres faits.",
         "distinction_exact": "Un candidat détecté ne vaut pas accord commercial. Sa décision et son éventuel effet sur les recettes doivent être relus séparément.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -8939,7 +8939,7 @@
         "entry_exact": "Einsatzleitung → Wochenplan → semaine de l’exercice",
         "action_exact": "Ajoutez A, B et C avec leurs journées actives. Pour chaque mission, renseignez les horaires, le nom, le client, les références de projet et l’A-Nummer. Complétez l’adresse du chantier, le Treffpunkt et les contacts dans les champs proposés. Ouvrez le détail d’une journée pour vérifier les informations qui parviendront au terrain.",
         "distinction_exact": "L’A-Nummer compte pour les regroupements et la checklist. Un titre ressemblant à un autre chantier ne suffit pas à garantir le même rattachement.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -9097,7 +9097,7 @@
         "entry_exact": "Wochenplan → Baustelle → personnes et détail de Schicht",
         "action_exact": "Choisissez chaque salarié et sa fonction, dont la Sakra si nécessaire. Complétez les besoins matériels et mit Auto. Vérifiez les alertes de qualification, formation, absence, disponibilité et chevauchement. Sur B, repérez le salarié de réserve avant de lui confier une mission.",
         "distinction_exact": "Une cellule du plan décrit un besoin ou une affectation. Elle ne confirme pas à elle seule une livraison de matériel, une réservation de logement ou une réponse du salarié.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -9357,7 +9357,7 @@
         "entry_exact": "Wochenplan → jour de B → édition de la mission",
         "action_exact": "Modifiez l’horaire ou le lieu retenu pour le jeu. Relisez la nouvelle version dans le compte du salarié et dans Bestätigungen. Essayez aussi l’ajout d’une journée, sa désactivation puis sa reprise depuis les commandes disponibles. Pour la semaine suivante, utilisez la copie ou duplication puis adaptez effectivement les personnes et les dates.",
         "distinction_exact": "Les confirmations sont liées à la mission. Une modification importante ou un remplacement doit conduire à relire la réponse encore valable ; on ne reporte pas mentalement un ancien oui sur une nouvelle personne.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -9536,7 +9536,7 @@
         "entry_exact": "Wochenplan → Planungsassistent et adresses",
         "action_exact": "Complétez les adresses nécessaires, examinez les distances et ouvrez la correction manuelle de kilomètres pour le cas prévu. Comparez les propositions de personnes et de moyens, leurs contraintes et les informations non mesurées. Ne retenez qu’une proposition dont les prérequis sont compris et utilisez son geste de confirmation.",
         "distinction_exact": "Le calcul d’une proposition n’est pas encore sa mise en œuvre. Une distance indisponible doit être complétée ou mesurée par le parcours, pas interprétée comme une distance nulle.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -9700,7 +9700,7 @@
         "entry_exact": "Einsatzleitung → parcours d’import → Importvorschau",
         "action_exact": "Utilisez un fichier d’exercice réservé aux trois chantiers. Ouvrez l’aperçu, examinez les lignes reconnues, les erreurs et les remplacements annoncés. Annulez une tentative avant confirmation ; corrigez le fichier hors de l’application puis revenez sur le bon import. Relisez la semaine effectivement écrite.",
         "distinction_exact": "Un aperçu n’a pas importé les données. Cette branche du jeu ne se réalise pas sur un fichier susceptible d’écraser le planning réel.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -9854,7 +9854,7 @@
         "entry_exact": "Mitarbeiter → Plan → Schicht de A",
         "action_exact": "Ouvrez la mission, relisez la date, les heures, la fonction et le rendez-vous, puis donnez la réponse proposée. Essayez la confirmation de semaine sur une autre période cohérente. L’Einsatzleitung ouvre Bestätigungen pour retrouver les jours auxquels la réponse s’applique.",
         "distinction_exact": "Confirmer une mission ne constate ni l’arrivée sur place, ni le travail effectué, ni les heures réalisées.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -10075,7 +10075,7 @@
         "entry_exact": "Mitarbeiter → mission de B puis Einsatzleitung → Bestätigungen",
         "action_exact": "Utilisez les réponses disponibles sur la mission : demandez la précision nécessaire, puis confirmez le cas éclairci. Avec une autre personne ou période, refusez avec le motif demandé. Le bureau reprend la réponse et organise la suite avec le remplaçant. Depuis la liste des non-répondants, essayez la relance individuelle et collective.",
         "distinction_exact": "Une relance envoyée ne vaut pas réponse. Le bureau doit encore retrouver la confirmation ou le refus du destinataire.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -10334,7 +10334,7 @@
         "entry_exact": "Einsatzleitung → Bestätigungen → réponse stellvertretend",
         "action_exact": "Le collègue salarié annonce sa réponse oralement. L’Einsatzleitung saisit le retour pour la personne et la mission concernées. Poursuivez la vérification ou le refus du retour recueilli lorsque le parcours le demande. En cas d’erreur, utilisez la reprise avec motif et relisez la réponse conservée.",
         "distinction_exact": "Ce parcours est celui d’une confirmation par procuration. Il ne remplace pas la saisie d’une absence téléphonique dans Anträge.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -10572,7 +10572,7 @@
         "entry_exact": "Verwaltung → Personal & Kosten → Bestätigungen",
         "action_exact": "Sélectionnez la personne et relisez les confirmations présentes dans son dossier. Comparez avec le tableau de l’Einsatzleitung. Revenez ensuite à la mission d’origine pour comprendre un désaccord ou une version modifiée.",
         "distinction_exact": "Ce menu Bestätigungen de la Verwaltung est une consultation du dossier personnel. Il ne faut pas le confondre avec le tableau opérationnel de confirmations de l’Einsatzleitung.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -10808,7 +10808,7 @@
         "entry_exact": "Mitarbeiter → Plan → Wecker laden (.ics)",
         "action_exact": "Téléchargez le calendrier proposé pour les missions et ouvrez le fichier sur l’appareil d’exercice. Examinez les événements et les rappels avant de les importer dans votre calendrier. Si vous utilisez le rappel dans l’application, relisez la portée annoncée selon que celle-ci reste ouverte ou que le push est autorisé.",
         "distinction_exact": "Un fichier .ics téléchargé n’est pas encore importé dans le calendrier. Sa présence ne prouve pas qu’un rappel a déjà sonné ou qu’un agenda externe restera synchronisé après chaque modification du plan.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -10974,7 +10974,7 @@
         "entry_exact": "Verwaltung → Urlaub",
         "action_exact": "Ouvrez le compte du salarié. Relisez le droit, les jours pris et le report encore valable ; utilisez bearbeiten puis Speichern pour les corrections de l’exercice. Si l’entreprise utilise un formulaire officiel, déposez-le avec Vorlage hochladen. Retrouvez aussi les demandes et le parcours de changement d’année quand la période du jeu s’y prête.",
         "distinction_exact": "Le report et son échéance dépendent de l’année. Le changement d’année ne doit pas être simulé en changeant l’horloge du poste.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -11231,7 +11231,7 @@
         "entry_exact": "Mitarbeiter → Anträge → Urlaub",
         "action_exact": "Choisissez Art : Urlaub, Unbezahlt frei, Fortbildung ou Sonstiges. Renseignez Von et Bis, puis l’observation. Téléchargez le modèle officiel s’il existe ou le formulaire imprimable. Ajoutez le justificatif utile, puis Senden. Le salarié retrouve la période et le statut dans sa liste.",
         "distinction_exact": "Choisir une autre Art n’est pas demander le même type de jour payé. Le décompte du compte Urlaub concerne le congé correspondant, selon le parcours métier.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -11469,7 +11469,7 @@
         "entry_exact": "Geschäftsführung ou Teamleiter → Anträge → demande de B",
         "action_exact": "Ouvrez la pièce jointe avant de décider. Passez la demande en In Prüfung, puis utilisez la question avec son texte si une précision manque. Le salarié reçoit le message dans Chat et y répond. Le responsable relit ce complément puis reprend la décision dans Anträge. Jouez aussi un refus motivé sur une période distincte.",
         "distinction_exact": "La demande Urlaub de la liste salarié n’est pas un formulaire de réponse modifiable. Le complément passe par la messagerie ; ne cherchez pas un bouton de réponse documentaire qui n’y est pas.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -11745,7 +11745,7 @@
         "entry_exact": "Geschäftsführung ou Teamleiter → Anträge, puis Einsatzleitung → Abwesenheiten",
         "action_exact": "Approuvez le congé retenu avec la Geschäftsführung ou le Teamleiter. La Verwaltung relit le compte. Si des Schichten sont touchées, l’Einsatzleitung ouvre la demande de Freigabe, examine les missions puis choisit la libération ou le refus motivé. Elle prépare ensuite le remplacement dans le plan.",
         "distinction_exact": "L’approbation du congé ne retire pas automatiquement le salarié des missions. La libération et le remplacement restent des actions du responsable opérationnel.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -12027,7 +12027,7 @@
         "entry_exact": "Responsable de la demande → Anträge ; Einsatzleitung → Abwesenheiten",
         "action_exact": "Sur le cas prévu, utilisez la reprise ou le storno de la demande avec le motif demandé. La Verwaltung relit les jours rendus au compte ; l’Einsatzleitung relit séparément la décision de libération et les affectations. Si des missions ont déjà été retirées ou remplacées, reconstruisez le bon plan explicitement.",
         "distinction_exact": "Annuler le congé ne remet pas automatiquement toutes les anciennes missions et tous les anciens moyens en place.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -12284,7 +12284,7 @@
         "entry_exact": "Mitarbeiter → Anträge → Krankmeldung",
         "action_exact": "Renseignez la période et l’observation ; joignez l’AU disponible puis envoyez. L’Einsatzleitung, la Geschäftsführung ou le Teamleiter examine la déclaration ; la pièce jointe doit être ouverte avant la décision dans ce parcours. Le salarié relit son statut et les messages reçus.",
         "distinction_exact": "Le signalement initial n’est pas un Check-in ni une présence absente saisie sur une ligne d’heures. Le bureau doit vérifier les conséquences pour les missions de B.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -12542,7 +12542,7 @@
         "entry_exact": "Verwaltung → Anträge → Telefonisch gemeldet → Abwesenheit erfassen",
         "action_exact": "Choisissez Mitarbeiter, Art, Von, Bis et Notiz, puis Erfassen. Le formulaire téléphonique propose Krankmeldung et Urlaub / Abwesenheit. Avec Verwaltung, la demande est enregistrée en attente de décision. Faites ensuite reprendre cette ligne par le responsable habilité plutôt que de la créer une seconde fois.",
         "distinction_exact": "La phrase d’aide de l’écran est plus générale que la règle exécutée : Verwaltung n’accorde pas immédiatement la maladie ou le congé par cette saisie.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -12778,7 +12778,7 @@
         "entry_exact": "Einsatzleitung → Anträge → Abwesenheit erfassen",
         "action_exact": "Saisissez une maladie sur la période retenue : dans ce parcours, l’Einsatzleitung possède la décision immédiate pour Krankmeldung. Rejouez Urlaub sur une période distincte : il reste en attente pour ce profil. Avec Geschäftsführung ou Teamleiter, les deux types peuvent être immédiatement accordés. Le salarié lit la confirmation ou l’attente dans ses messages.",
         "distinction_exact": "Le statut dépend du profil qui saisit. Il faut le relire après Erfassen ; la simple étiquette telefonisch ne signifie pas genehmigt.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -13035,7 +13035,7 @@
         "entry_exact": "Bureau → Abwesenheiten → Krankmeldung ohne AU-Bescheinigung → AU nachreichen",
         "action_exact": "Retrouvez la bonne déclaration dans la liste des maladies sans AU. Le salarié transmet le justificatif disponible. Le bureau utilise AU nachreichen, choisit le fichier et attend la confirmation du dépôt. La Verwaltung retrouve l’avis AU eingegangen ; comparez la personne, la période et la pièce jointe avant de poursuivre.",
         "distinction_exact": "Les relances de manque suivent les délais réels ; elles ne prouvent pas la réception. Le dépôt tardif se fait dans cette porte du bureau, sans créer une seconde déclaration ni supposer qu’un fichier envoyé en Chat a rempli le champ AU.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -13315,7 +13315,7 @@
         "entry_exact": "Mitarbeiter → Plan → disponibilité ; bureau → Abwesenheiten",
         "action_exact": "Le salarié marque les jours sur lesquels il souhaite travailler ou ne peut pas travailler. Le bureau retrouve les jours indisponibles séparément des congés et maladies accordés. Jouez ensuite une demande qui chevauche une période déjà accordée : lisez le refus ou la Rückfrage et clarifiez la période avant de décider.",
         "distinction_exact": "Un jour kann nicht n’est pas une demande de congé approuvée. En cas de maladie pendant un congé, la Verwaltung doit reprendre le compte de congés ; elle ne présume pas que tous les jours ont été rendus automatiquement.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -13594,7 +13594,7 @@
         "entry_exact": "Einsatzleitung → Wochenplan → personne signalée absente → Ersatz vorbereiten",
         "action_exact": "Ouvrez la chaîne depuis l’absence de B, comparez les candidats et choisissez le remplaçant à examiner. Relisez les étapes, leurs conséquences et celles qui exigent encore un accord propre. Le démarrage prépare la chaîne ; poursuivez les gestes d’exécution offerts, puis faites intervenir les services transport, logement et matériel aux points prévus.",
         "distinction_exact": "Le premier oui n’autorise pas silencieusement toutes les actions. Une étape sans porte, en attente d’accord ou refusée reste à traiter ; le groupe relit le plan et les moyens effectivement modifiés.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -13893,7 +13893,7 @@
         "entry_exact": "Mitarbeiter → Anträge → Schicht-Tausch",
         "action_exact": "Le demandeur choisit sa Schicht et le collègue visé, explique le besoin et envoie. Le collègue ouvre son espace de permutation et répond oui ou non, avec motif pour le refus. L’Einsatzleitung, le Teamleiter ou la direction reprend ensuite la demande. Après accord, utilisez le geste d’application au plan lorsqu’il est proposé.",
         "distinction_exact": "L’accord du collègue ne modifie pas le planning. Même l’état genehmigt doit être distingué du Tausch effectivement umgesetzt. Relisez les nouvelles missions dans les deux comptes.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -14171,7 +14171,7 @@
         "entry_exact": "Mitarbeiter → Anträge → Vorschuss",
         "action_exact": "Renseignez le montant et les informations exigées puis envoyez. Geschäftsführung ou Teamleiter examine, prend en Prüfung ou demande une précision, puis accorde ou refuse avec motif. Lohnbuchhaltung retrouve ensuite l’avance dans Abzüge pour son décompte, quand son échéance est atteinte.",
         "distinction_exact": "Une avance approuvée dans l’application ne prouve pas un virement bancaire. La retenue de paie est encore un traitement distinct, avec son reste à suivre.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -14431,7 +14431,7 @@
         "entry_exact": "Mitarbeiter → Anträge → Gespräch ou Sonstiger Antrag",
         "action_exact": "Utilisez Gespräch pour l’entretien. Pour un vêtement manquant ou une autre difficulté qui n’entre pas dans les types précédents, ouvrez Sonstiger Antrag, décrivez précisément le besoin et ajoutez la pièce utile. Le responsable lit la demande, traite son statut et communique sa réponse au salarié.",
         "distinction_exact": "Décrire un besoin de vêtements ne crée pas automatiquement une Bestellung PSA. Le service compétent reprend ensuite l’achat dans son module.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -14685,7 +14685,7 @@
         "entry_exact": "Mitarbeiter → Anträge → Check-in",
         "action_exact": "Ouvrez la mission réellement accessible pour aujourd’hui et utilisez Ich bin vor Ort. Le bureau retrouve le Check-in et sa ponctualité. Si l’instant enregistré est erroné, le profil habilité ouvre le parcours de correction, renseigne l’instant et le motif puis confirme.",
         "distinction_exact": "Le Check-in est une annonce d’arrivée. Il ne saisit pas l’heure de fin et ne décompte pas toute la journée. Si aucune mission d’aujourd’hui n’est disponible, cette branche attend un jour compatible du jeu.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -14964,7 +14964,7 @@
         "entry_exact": "Fuhrpark → Fahrzeugliste puis Führerscheine",
         "action_exact": "Créez ou corrigez le véhicule réservé à l’exercice. Relisez sa catégorie, ses places, sa disponibilité et ses échéances. Dans Führerscheine, complétez les données du conducteur. Lisez les alertes avant toute affectation. Les réglages de consommation auto et bus sont aussi disponibles dans Fahrzeugliste.",
         "distinction_exact": "Le conducteur choisi dans le plan, l’affectation du véhicule et les données de permis doivent rester cohérents ; une ligne mit Auto ne suffit pas à les établir.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -15128,7 +15128,7 @@
         "entry_exact": "Fuhrpark → Auto ↔ Mitarbeiter",
         "action_exact": "Utilisez l’affectation immédiate ou la période selon le cas joué. Choisissez le salarié, le début et la fin nécessaires. Corrigez ensuite une période ou retirez celle créée par erreur avec son motif. Comparez la disponibilité du véhicule pour A, B et C et les affectations existantes.",
         "distinction_exact": "L’affectation relie une voiture à une personne pour une période. Elle n’est pas encore son protocole signé de remise.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -15366,7 +15366,7 @@
         "entry_exact": "Fuhrpark → Übergabe-Protokolle ; salarié → parcours véhicule ou QR",
         "action_exact": "Ouvrez Protokoll unterschreiben pour le véhicule et jouez les informations et signatures du formulaire. Le conducteur reprend sa partie dans son propre parcours. Essayez aussi Papier-Protokoll hochladen sur un autre cas. Après la mission, faites la restitution. Le bureau peut répondre à une Fahrzeug- Anfrage et relire les protocoles enregistrés.",
         "distinction_exact": "Le papier téléversé et le protocole signé dans l’application sont deux supports. Ne confondez pas la présence d’un scan avec une signature numérique de chaque zone.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -15645,7 +15645,7 @@
         "entry_exact": "Fuhrpark → Fahrzeugpostfach, ADAC et TÜV & Wartung",
         "action_exact": "Ouvrez le Postfach du véhicule, choisissez la catégorie et déposez une pièce. Dans ADAC, complétez la protection et ses dates, puis retrouvez l’attestation. Dans TÜV & Wartung, relisez les échéances et les événements. La correction d’une date de véhicule se reprend dans le formulaire qui la porte.",
         "distinction_exact": "Une échéance affichée ne prouve pas qu’un rendez-vous a été réservé auprès d’un prestataire. Cette prise de rendez-vous ne se simule pas comme une action automatique du module.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -15811,7 +15811,7 @@
         "entry_exact": "Salarié → parcours véhicule → signalement ; Fuhrpark → Ereignisse",
         "action_exact": "Décrivez la panne avec la pièce utile. Fuhrpark ouvre l’événement, renseigne son estimation et utilise le passage à la direction si le cas le demande. Après la décision et l’intervention jouées par les collègues, le responsable reprend le statut et l’historique de l’événement.",
         "distinction_exact": "L’estimation de réparation et le signalement ne constituent pas une facture payée. La dépense se saisit dans le parcours de coûts approprié.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -16071,7 +16071,7 @@
         "entry_exact": "Fuhrpark → Versicherung, Kfz-Kosten et Fahrten je Fahrzeug",
         "action_exact": "Enregistrez l’assurance et sa période, puis une dépense manuelle de véhicule avec sa catégorie et sa date. Corrigez une dépense d’exercice et relisez son effet dans les vues économiques. Ouvrez Fahrten je Fahrzeug pour les trajets reconstitués. Verwaltung consulte les écrans assurance et coûts prévus pour son travail.",
         "distinction_exact": "Fahrten je Fahrzeug est une lecture des trajets connus, pas une preuve de suivi GPS permanent. Ne ressaisissez pas la même facture comme coût nouveau dans plusieurs modules.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -16252,7 +16252,7 @@
         "entry_exact": "Unterkunft → Unterkünfte",
         "action_exact": "Créez le logement avec les champs du formulaire : adresse, contact, capacité et conditions nécessaires. Relisez les kilomètres vers les chantiers ; utilisez le calcul de distance ou la correction prévue. Depuis la carte du logement, ouvrez Ändern pour une correction puis enregistrez.",
         "distinction_exact": "Le logement enregistré n’est pas encore une affectation de lits pour les salariés.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -16392,7 +16392,7 @@
         "entry_exact": "Unterkunft → Baustellen puis Unterkünfte → Einquartieren",
         "action_exact": "Créez le lien entre chantier et logement pour la période prévue. Dans la carte du logement, choisissez les personnes et leurs dates de séjour. Vérifiez la capacité et les occupations existantes. Le salarié ouvre son parcours Unterkunft et retrouve l’adresse et les informations disponibles pour son séjour.",
         "distinction_exact": "Le besoin de lits du planning, le lien chantier-logement et l’occupation nominative sont des étapes distinctes. Relisez les trois avant le départ.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -16653,7 +16653,7 @@
         "entry_exact": "Unterkunft → Verträge & Zahlungen",
         "action_exact": "Préparez le contrat, puis les échéances par le geste proposé. Enregistrez un paiement simulé, une échéance à clarifier et une correction de montant sur les données d’exercice. Essayez Vertrag beenden puis la reprise d’une fin erronée. Relisez les Soll et Ist conservés.",
         "distinction_exact": "Erfassen consigne un paiement dans l’application. Cette action n’exécute pas un virement bancaire.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -16832,7 +16832,7 @@
         "entry_exact": "Unterkunft → Übersicht, Baustellen puis logement concerné",
         "action_exact": "Relisez les besoins et l’occupation après la maladie ou le congé. Examinez ce qui reste effectivement réservé. Si la personne part plus tôt, utilisez le départ proposé sur son occupation ; si le remplaçant arrive, logez-le explicitement. Essayez la reprise d’un départ erroné et la fin d’une Zuordnung.",
         "distinction_exact": "Une absence n’est pas une preuve d’annulation du contrat ou de libération physique du lit. Le responsable constate puis corrige ce qui doit réellement changer.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -17095,7 +17095,7 @@
         "entry_exact": "Unterkunft → Entscheidung",
         "action_exact": "Ouvrez un cas calculable, lisez les distances, la charge de trajet, les nuits, le carburant et le coût de logement. Complétez l’offre et ses conditions lorsqu’elles manquent. Choisissez l’option proposée, justifiez et utilisez Festhalten. Poursuivez les étapes de mise en œuvre, puis revenez sur le résultat et le retour d’expérience.",
         "distinction_exact": "Une offre ou une décision enregistrée ne réserve pas une chambre sur un site externe. Le logement et les affectations doivent être repris par leurs gestes métier.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -17274,7 +17274,7 @@
         "entry_exact": "Mitarbeiter → Profil → Meine Unterkunft → Problem in der Unterkunft melden",
         "action_exact": "Décrivez le manque joué sur B, par exemple la clé ou le chauffage, puis Melden. Lisez les destinataires réellement annoncés par le retour. Le responsable ouvre l’avis et le logement, clarifie avec le salarié puis modifie l’occupation ou le séjour si la situation l’exige.",
         "distinction_exact": "Signaler un problème ne change pas automatiquement l’hébergement. Le salarié conserve la même mission tant qu’aucun responsable ne l’a modifiée.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -17529,7 +17529,7 @@
         "entry_exact": "Fahrgemeinschaft → Vorschläge",
         "action_exact": "Choisissez la date et la Baustelle puis lancez l’analyse. Lisez les personnes, les départs, le véhicule, les places et les réserves. Confirmez la proposition avec les informations demandées ; sur un autre cas, refusez avec motif. Dans Nicht optimiert, examinez aussi les personnes ou trajets que la proposition ne résout pas.",
         "distinction_exact": "Une proposition en simulation n’est pas un trajet confirmé. Le lieu de départ peut dépendre du séjour actif ; comparez-le avec Unterkunft.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -17709,7 +17709,7 @@
         "entry_exact": "Fahrgemeinschaft → Fahrten",
         "action_exact": "Ajoutez le trajet d’exercice lorsque la proposition ne convient pas. Choisissez conducteur, véhicule, date, chantier, départ et passagers. Enregistrez puis ouvrez le même trajet depuis les comptes du conducteur et des passagers. Ils répondent avec les gestes qui leur sont présentés.",
         "distinction_exact": "Le partage d’une information et l’accord de chaque participant ne sont pas le même état. Le responsable relit qui est réellement prévu.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -17971,7 +17971,7 @@
         "entry_exact": "Mitarbeiter → trajet concerné ; Fahrgemeinschaft → Probleme puis trajet",
         "action_exact": "Le conducteur signale le problème ou son impossibilité. Le bureau retrouve le cas dans Probleme. Remplacez le conducteur par Fahrer wechseln ou l’édition du trajet, puis relisez le permis, le véhicule et le départ. Corrigez Treffpunkt / Abfahrt et les passagers si nécessaire.",
         "distinction_exact": "Marquer le problème geklärt ne choisit pas à lui seul un conducteur de remplacement. Le nouveau trajet doit être lisible pour ceux qui le feront.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -18252,7 +18252,7 @@
         "entry_exact": "Fahrgemeinschaft → trajets décidés puis Statistik",
         "action_exact": "Utilisez le geste durchgeführt sur le trajet réalisé. Jouez ensuite une reprise de confirmation ou de réalisation erronée avec le motif demandé. Essayez Beenden pour la fin voulue et la réactivation sur le cas d’exercice. Relisez les résultats de Statistik et les personnes restées hors trajet.",
         "distinction_exact": "Le trajet déclaré effectué ne remplit pas automatiquement les heures de travail du chantier. Ces heures se saisissent dans leur propre parcours.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -18510,7 +18510,7 @@
         "entry_exact": "Materialwirtschaft → Material puis Material-QR",
         "action_exact": "Créez ou corrigez l’article avec son unité, son stock et les informations de coût proposées. Pour un article suivi par unité, ouvrez l’unité concernée. Préparez le QR et essayez son ouverture dans le compte salarié. Relisez la Bestandslage avant de promettre une nouvelle sortie.",
         "distinction_exact": "Un QR identifie un article ou une unité. Le scanner n’est pas, à lui seul, une sortie de stock.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -18673,7 +18673,7 @@
         "entry_exact": "Materialwirtschaft → article → Ausgabe",
         "action_exact": "Choisissez la Baustelle, la quantité et le destinataire. Précisez le mode de remise. Pour un dépôt au point de livraison, ajoutez la photo requise ; pour un besoin particulier, renseignez le motif demandé. Utilisez Ausgabe verbindlich buchen, puis relisez le mouvement et ce qui reste disponible.",
         "distinction_exact": "La quantité du plan et la sortie effective ne sont pas la même donnée. Le stock ne doit pas être déclaré remis sur la base du seul besoin planifié.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -18935,7 +18935,7 @@
         "entry_exact": "Mitarbeiter → Material → Übergabe am Einsatzort bestätigen",
         "action_exact": "Ouvrez la remise, consultez la photo lorsqu’elle existe, puis confirmez ce qui a été reçu. Sur B, jouez Nur teilweise ou le signalement de non-réception avec explication. Materialwirtschaft retrouve le manque et reprend la bonne livraison ou la quantité. Les collègues comparent ensuite leur vue du mouvement.",
         "distinction_exact": "Une contestation ne fabrique pas une livraison de remplacement. Le service doit accomplir le mouvement nécessaire.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -19215,7 +19215,7 @@
         "entry_exact": "Mitarbeiter → Material → QR ou article → Mitnehmen puis Rückgabe",
         "action_exact": "Sur la prise autorisée, choisissez le chantier et la quantité. Après usage, retrouvez Noch bei mir, demandez le retour et ajoutez la photo exigée. Le responsable matériel reprend la demande et confirme le retour effectivement réceptionné. Essayez une quantité partielle avant le solde.",
         "distinction_exact": "Une demande de retour du salarié ne vaut pas réception au dépôt. Le stock disponible dépend du mouvement confirmé par le responsable.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -19497,7 +19497,7 @@
         "entry_exact": "Materialwirtschaft → Material → besoins, mouvements et Vorschläge des Radars",
         "action_exact": "Ajoutez le complément nécessaire à C et suivez les données de location ou de consommation présentes dans le module. Examinez une proposition du radar : acceptez-la si son action convient, ou refusez en corrigeant son motif. Relisez les sorties, retours et coûts connus pour A, B et C.",
         "distinction_exact": "Le radar propose une action ; il ne commande pas un fournisseur externe. Un achat ou une location enregistré dans les coûts doit garder une seule origine comptable.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -19667,7 +19667,7 @@
         "entry_exact": "Mitarbeiter → Anträge → Kraftstoff → Neue Anfrage",
         "action_exact": "Choisissez le motif et les Schichten concernées. Vérifiez le départ, la destination, les détours justifiés et le véhicule. Relisez aller-retour ou aller simple, les kilomètres proposés et les pièces. Passez les étapes avec Weiter et soumettez la demande. Le service retrouve la même demande dans Anfragen.",
         "distinction_exact": "Le trajet peut dépendre de la confirmation de mission, du véhicule ou du logement. Un refus de prérequis doit être résolu à sa source avant un nouvel envoi.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -19957,7 +19957,7 @@
         "entry_exact": "Kraftstoff → Anfragen",
         "action_exact": "Ouvrez les informations et les pièces de la demande. Comparez la proposition de trajet et de montant avec la situation réelle de l’exercice. Accordez avec les éléments demandés ou refusez avec explication. Le salarié retrouve le résultat dans Meine Anfragen et dans la conversation de la transaction.",
         "distinction_exact": "L’accord est un état de la demande. Le versement consigné ensuite n’est pas une opération bancaire déclenchée par le clic.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -20219,7 +20219,7 @@
         "entry_exact": "Kraftstoff → demande ; salarié → Meine Anfragen → dépôt du justificatif",
         "action_exact": "Après le versement joué entre collègues, renseignez son montant et sa référence dans le parcours proposé. Le salarié ouvre la transaction et joint les photos du Tankbeleg et le montant. Il peut compléter ou corriger par le parcours de sa transaction. Le service retrouve le reçu dans Belege & Konten.",
         "distinction_exact": "Le justificatif porte sur la transaction concernée. Un document déposé dans un autre dossier ne doit pas être tenu pour automatiquement reçu ici.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -20484,7 +20484,7 @@
         "entry_exact": "Kraftstoff → Belege & Konten",
         "action_exact": "Ouvrez les photos, comparez le montant saisi et la lecture proposée, puis Übernehmen ou corrigez avec la justification demandée. Sur B, jouez un reçu manquant et sa relance ; sur un autre cas, utilisez la perte déclarée seulement si le parcours l’autorise. Relisez l’historique et le solde.",
         "distinction_exact": "L’OCR est une aide de lecture. Il ne remplace pas le contrôle humain ; la perte du reçu possède ses propres limites et ne se simule pas par une validation fictive.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -20789,7 +20789,7 @@
         "entry_exact": "Kraftstoff → Zuordnung, Rückzahlungen, Verbrauch et Bericht",
         "action_exact": "Confirmez ou corrigez le rattachement du reçu à la mission. Traitez le remboursement ou le reste par les gestes proposés. Si un passage à la paie est prévu, Lohnbuchhaltung reprend la ligne dans Abzüge et décide sa suite. Ouvrez Verbrauch puis Bericht pour relire les données de la semaine.",
         "distinction_exact": "Un solde, une dette transmise et une retenue de paie sont des états différents. Une révision de montant ou de décision se fait avec son motif et conserve l’historique.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -21075,7 +21075,7 @@
         "entry_exact": "Einsatzleitung → Durchführung → Zeiterfassung",
         "action_exact": "Choisissez la semaine et le chantier. Pour la personne de A, renseignez la Präsenz. Sur B, choisissez abwesend, saisissez le Grund requis et quittez le champ pour enregistrer. Renseignez séparément la Durchführung ; pour nicht durchgeführt, choisissez le motif prévu. Les actions Alle anwesend et Kasten durchgeführt permettent le traitement collectif après examen.",
         "distinction_exact": "Présent ne signifie pas mission réalisée. Une mission annulée, une absence de personne et une journée travaillée ne produisent pas le même résultat.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -21353,7 +21353,7 @@
         "entry_exact": "Mitarbeiter exerçant la fonction Sakra → mission du jour → Zeiterfassung de son équipe",
         "action_exact": "Ouvrez la mission réellement accessible aujourd’hui. Retrouvez les personnes de l’équipe et renseignez les informations autorisées par la vue Sakra. Le bureau ouvre la même journée depuis Durchführung pour les relire. Essayez aussi une mission d’un autre jour : elle ne doit pas devenir un moyen de déclarer pour n’importe quelle équipe.",
         "distinction_exact": "La vue Sakra est limitée à son équipe et au jour courant. Prévoir ce passage sur une mission compatible ; un scénario sur une date future ne permet pas de simuler ce geste immédiatement.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -21588,7 +21588,7 @@
         "entry_exact": "Profil habilité → Durchführung → Zeiterfassung → ligne de la personne",
         "action_exact": "Renseignez Ist von et Ist bis, puis Speichern. Comparez Plan et Ist ainsi que l’Abweichung. Pour une journée conforme au plan, Planzeiten übernehmen est une décision explicite du bureau : la provenance reste nach Plan. Pour une autre ligne, le salarié peut proposer ses heures par Zeiten erfassen dans son parcours, puis le bureau les reprend.",
         "distinction_exact": "Aucune durée n’est prouvée par le seul planning ou le Check-in. Le bouton salarié exige une mission passée ou du jour et retenue comme travaillée par le parcours. La saisie est manuelle ; le système calcule ensuite selon les règles de temps et de pause applicables.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -21899,7 +21899,7 @@
         "entry_exact": "Lohnbuchhaltung, LN-Management ou direction habilitée → Zeiterfassung → Freigeben",
         "action_exact": "Après lecture des heures enregistrées, le profil autorisé utilise Freigeben. Ouvrez Verlauf pour comprendre qui a saisi la valeur. Sur B, le collègue autorisé modifie les champs Ist puis Speichern pour corriger une heure. Korrektur demande séparément une catégorie et une explication. Relisez ensuite la validation et utilisez Klärung si un échange est nécessaire.",
         "distinction_exact": "Korrektur ajoute une explication au dossier ; ce bouton ne remplace pas les champs horaires. L’écriture d’Ist, sa libération et l’explication de correction sont des gestes distincts.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -22178,7 +22178,7 @@
         "entry_exact": "Lohnbuchhaltung → Lohn-Monat → Zeiterfassung, ou la porte Zeiterfassung disponible",
         "action_exact": "Dans Abrechnung (Lohn-Manager), ouvrez le décompte de la ligne. Renseignez les minutes, la catégorie et le texte expliquant le fait, puis Abrechnen. Geschäftsführung, Teamleiter et Administrator posent ensuite leur lecture Gesehen dans une Zeiterfassung à laquelle ils ont accès. Comparez le temps proposé et celui retenu avant le Nachweis et la clôture.",
         "distinction_exact": "Le décompte final est lui aussi une décision humaine. Après clôture, le parcours Nachtrag exige les éléments et le motif spécifiques ; il ne se confond pas avec un Nachtrag commercial du projet.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -22467,7 +22467,7 @@
         "entry_exact": "Profil autorisé → Abwesenheiten → Zeiterfassung → Abwesenheit über einen Zeitraum",
         "action_exact": "Ouvrez la commande et respectez sa saisie séparée par des points-virgules : nom, Art, date de début et date de fin. Utilisez les dates de votre exercice et le format demandé, puis Abwesenheit eintragen. Relisez les jours concernés dans le relevé. Dans la même session, jouez la Rücknahme de cette inscription avec un motif.",
         "distinction_exact": "Cette saisie de constat du bureau n’est pas le formulaire téléphonique d’Anträge. La pile de Rücknahme de la session ne propose pas un retour générique pour tous les faits, notamment pour toute Durchführung.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -22725,7 +22725,7 @@
         "entry_exact": "LN-Management → Leistungsnachweise → LNW-Vorbereitung",
         "action_exact": "Sélectionnez le chantier et le modèle déterminés par le client. Relisez la période de prestation et les fonctions ; distinguez les données planifiées des heures réelles disponibles. Utilisez Vorbereitung anlegen puis Öffnen. Si les données sources ont changé, examinez le geste de mise à jour de la préparation avant de repartir.",
         "distinction_exact": "Le LNW peut couvrir une période de prestation qui traverse plusieurs semaines. Il ne faut pas forcer un document distinct par semaine si la règle client prévoit une autre période.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -22895,7 +22895,7 @@
         "entry_exact": "Document LNW ouvert → Bearbeiten",
         "action_exact": "Ouvrez les champs et les lignes modifiables. Corrigez les informations de chantier qui nécessitent une intervention, puis enregistrez la correction. Comparez le PDF par PDF ansehen avant de le télécharger. Relisez la version et les éléments encore ouverts, puis utilisez Zur Unterschrift freigeben si le dossier est prêt pour la circulation prévue.",
         "distinction_exact": "Une libération porte sur cette version. Une version déjà signée ou figée ne s’écrase pas comme un brouillon ; le parcours de nouvelle version permet de traiter la suite.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -23071,7 +23071,7 @@
         "entry_exact": "LNW-Vorbereitung → An den Sakra senden, ou document → In der App senden",
         "action_exact": "Vérifiez les destinataires avant l’envoi. Le salarié ouvre sa notification puis la pièce depuis sa Mappe. Il lit le document en grand et choisit In der App unterschreiben dans la zone autorisée. Une signature de ligne appartient à la personne désignée par cette ligne ; les autres signatures dépendent du modèle et des fonctions planifiées.",
         "distinction_exact": "Envoyé n’est pas signé. Un compte ouvert avec le profil Administrator ne doit pas servir à signer à la place de chaque salarié.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -23251,7 +23251,7 @@
         "entry_exact": "Appareil de la Sakra → document → geste Bauüberwacher",
         "action_exact": "Utilisez le geste prévu pour remettre l’appareil au Bauüberwacher. Le collègue jouant le client lit la feuille, renseigne son nom et les informations demandées, trace puis confirme sa signature. La Sakra reprend ensuite son appareil et les autres zones internes sont traitées par leurs personnes autorisées.",
         "distinction_exact": "Il n’existe pas de profil client général à créer pour cette étape. Le droit dépend de la zone et de la personne qui tient le parcours Sakra. Une zone réservée au papier reste sur papier.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -23430,7 +23430,7 @@
         "entry_exact": "Document signé → An den LN-Manager zurück",
         "action_exact": "Utilisez le retour au manager lorsque ses conditions sont réunies. Le LN-Management ouvre réellement le PDF reçu, compare les signatures et les prestations puis utilise l’acceptation de son parcours. Relisez ensuite le même document dans le Leistungsnachweis-Postfach et le Baustellen-Postfach de A.",
         "distinction_exact": "La signature, le retour reçu et l’acceptation du manager sont trois faits distincts. Le PDF revenu ne devient pas automatiquement un LN accepté.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -23598,7 +23598,7 @@
         "entry_exact": "Mitarbeiter → Anträge → Leistungsnachweise",
         "action_exact": "Ouvrez la mission ou la période à justifier et déposez la pièce par le parcours proposé. Le manager peut aussi utiliser LN selbst hochladen lorsqu’il reçoit le fichier autrement. Dans la vue documentaire, le retour papier se joint depuis Rückgabe ; Als unterschrieben anerkennen reste une décision du bureau après lecture.",
         "distinction_exact": "Le dépôt salarié dépend de sa responsabilité LN. Le bouton n’est pas proposé à tous les salariés indépendamment des missions qui leur incombent.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -23847,7 +23847,7 @@
         "entry_exact": "LN-Management → Leistungsnachweise → Nach Tag ou dossier concerné",
         "action_exact": "Ouvrez le fichier avant de décider. Refusez le scan d’exercice avec Ablehnen & benachrichtigen et le motif. Le salarié retrouve le retour et soumet la pièce corrigée. Le manager ouvre cette nouvelle pièce, la compare au manque initial et décide l’acceptation. Reprenez une acceptation erronée par Akzeptanz zurücknehmen avec motif.",
         "distinction_exact": "Un refus ne corrige pas le fichier du salarié. La nouvelle pièce doit effectivement revenir. Un compteur de refus et la trace passée peuvent rester visibles après la correction.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -24143,7 +24143,7 @@
         "entry_exact": "Document LNW → Angaben stimmen nicht",
         "action_exact": "Le salarié décrit ce qui ne correspond pas au chantier. Le manager reçoit la demande de correction, relit la version et reprend les champs par Bearbeiten ou crée la nouvelle version nécessaire. Il libère et fait circuler la bonne version. Les signatures et décisions anciennes restent attachées à la version concernée.",
         "distinction_exact": "La demande du terrain n’écrase pas directement une cellule du document. La décision de correction appartient au manager.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -24335,7 +24335,7 @@
         "entry_exact": "LN-Management → Ohne LN (Zeitraum), puis Zuordnen",
         "action_exact": "Essayez une affectation à un Kasten, par Leistungszeitraum et par A-Nummer sur des pièces différentes. Relisez les chantiers et jours couverts avant de confirmer. Jouez Neu zuordnen ou Zuordnung aufheben avec motif lorsqu’une pièce a été attribuée au mauvais objet.",
         "distinction_exact": "Le nom du fichier et le chantier depuis lequel il a été ouvert ne prouvent pas son affectation. Une pièce couvrant plusieurs jours ne doit pas être comptée comme plusieurs originaux.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -24515,7 +24515,7 @@
         "entry_exact": "Leistungsnachweise → Postfach, Dossier, Sakra-Kanal, Sakra-Qualität, Dateien et Verlauf",
         "action_exact": "Dans Postfach, parcourez Zu tun, Nach Zeitraum et Deckung, puis les tris jour, semaine, mois et année. Dans Dossier, ouvrez les pièces, la phase et le motif d’une reprise. Utilisez Sakra-Kanal pour l’échange lié au travail ; consultez Sakra-Qualität, Dateien et Verlauf pour les refus, les fichiers et leur histoire.",
         "distinction_exact": "Per WhatsApp erhalten consigne une réception annoncée ; cette marque ne prouve pas qu’un fichier lisible est rangé. Une semaine documentaire clôturée possède son propre réexamen et ne vaut pas clôture de paie.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -24677,7 +24677,7 @@
         "entry_exact": "Profil autorisé → Baustellen-Postfach → Rechnung, puis LN-Management → Rechnungen",
         "action_exact": "Déposez la pièce d’exercice ou reprenez une facture déjà présente dans le registre chargé. Dans Rechnungen, examinez le numéro, la période et le chantier proposés. Utilisez une affectation manuelle, par A- Nummer ou par période selon le cas. Ouvrez le fichier avant de confirmer ce qu’il contient.",
         "distinction_exact": "Le fichier de facture, sa ligne du registre et sa Zuordnung sont des éléments distincts. Une pièce isolée peut encore nécessiter une référence économique utilisable.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -24854,7 +24854,7 @@
         "entry_exact": "LN-Management → Rechnungen → Bestätigen & RE setzen",
         "action_exact": "Confirmez le rapprochement retenu pour A. Pour B, refusez une proposition incorrecte puis choisissez la bonne facture. Utilisez Zuordnung aufheben pour une affectation d’exercice posée par erreur. Ouvrez ensuite Kosten & Erlöse pour comparer la période, l’état connu de la facture et les montants du dossier.",
         "distinction_exact": "RE signifie le repère de facture du parcours. Il ne constitue pas à lui seul un encaissement bancaire confirmé.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -25021,7 +25021,7 @@
         "entry_exact": "Projektmanager → projet C → Nachtrag-Kandidaten ou Nachtrag frei erfassen",
         "action_exact": "Rapprochez la commande de départ du travail supplémentaire joué. Ouvrez le candidat utile, ou saisissez le Nachtrag libre avec sa désignation et ses éléments. Soumettez par les actions de statut disponibles. Geschäftsführung ou Administrator reprend la décision commerciale. Le manager peut produire PDF (für den Kunden).",
         "distinction_exact": "Produire le PDF n’envoie pas la demande au client. Une décision interne ne prouve pas que le client a accepté ou payé la prestation supplémentaire.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -25187,7 +25187,7 @@
         "entry_exact": "Projet C → Nachträge puis Statistiker → Rentabilität je Baustelle",
         "action_exact": "Relisez le statut retenu, les pièces et la contribution connue du Nachtrag. Comparez ensuite les recettes et coûts de C en conservant la période appropriée. Si la décision doit être reprise, utilisez la transition proposée avec son motif et relisez les conséquences au lieu de créer un second Nachtrag identique.",
         "distinction_exact": "La rentabilité peut distinguer prévision, facture et paiement. Le groupe doit savoir quelle lecture il examine avant d’interpréter le résultat.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -25356,7 +25356,7 @@
         "entry_exact": "Chaque profil de bureau → Baustellen-Postfach → A puis B et C",
         "action_exact": "Sélectionnez le chantier et la période. Ouvrez ses LN, factures, Tankbelege, matériel, personnes et autres éléments effectivement rattachés. Les profils habilités ajoutent une pièce dans leur catégorie ; les autres la consultent selon leurs droits. Utilisez Akte et les liens de mission pour passer à l’objet précis.",
         "distinction_exact": "Le Postfach rassemble des données de plusieurs métiers. Il n’accorde pas une écriture générale sur tout ce qu’il montre.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -25503,7 +25503,7 @@
         "entry_exact": "Datencenter → Dokumente → recherche, Ansehen et Details",
         "action_exact": "Cherchez par nom, A-Nummer, période, personne ou immatriculation. Comparez Mein Bereich et Ganzes Haus dans les limites de votre profil. Ouvrez Ansehen pour le fichier et Details pour sa fiche. Essayez la lecture du texte avec le parcours de recherche quand elle est disponible et examinez la raison du résultat.",
         "distinction_exact": "Une recherche sans résultat n’est pas une preuve d’absence si les sources ou le texte de la pièce n’ont pas été lus.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -25663,7 +25663,7 @@
         "entry_exact": "Datencenter → Dossiers puis Zu klären",
         "action_exact": "Ouvrez l’objet personne, véhicule, logement ou chantier. Dans Zu klären, examinez le lien proposé, confirmez celui qui est correct ou écartez-le avec le motif demandé. Revenez à l’objet et relisez sa couverture. Consultez les versions et qui utilise le document avant de remplacer une pièce.",
         "distinction_exact": "Une proposition de lien ne constitue pas encore une preuve documentaire confirmée. Les pièces générées par le système disposent de la rubrique Vom System erzeugt ; elles ne se confondent pas avec les originaux reçus.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -25820,7 +25820,7 @@
         "entry_exact": "Datencenter → document → Prüfen",
         "action_exact": "Renseignez Bearbeitungsstand et Notiz zur Prüfung, puis Speichern. Reprenez la ligne dans le filtre des pièces ouvertes. Essayez le retrait d’un fichier d’exercice et sa restauration depuis Papierkorb. Comparez ensuite ce qui reste visible dans son dossier métier.",
         "distinction_exact": "Le classement, le traitement et le contrôle de validité sont trois choses différentes. Le statut bearbeitet ne remplace pas le jugement du dossier personnel ou l’acceptation LN.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -25978,7 +25978,7 @@
         "entry_exact": "Datencenter → Nachweis-Paket",
         "action_exact": "Choisissez le chantier et la période, examinez les pièces proposées et les manques, puis préparez le paquet par la commande disponible. Téléchargez et ouvrez le résultat. Revenez sur une pièce illisible ou manquante dans son métier, puis refaites la lecture du dossier.",
         "distinction_exact": "L’export ne rend pas conforme un dossier incomplet. Le groupe lit le contenu réel du paquet, pas seulement le message annonçant sa création.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -26136,7 +26136,7 @@
         "entry_exact": "Einsatzleitung → Schicht ou Baustellen-Postfach → Checkliste",
         "action_exact": "Ouvrez le bon chantier et son A-Nummer. Relisez les références, le personnel, les informations de préparation et les points ouverts. Si plusieurs A-Nummern existent, choisissez explicitement celle du document. Utilisez Entwurf in das Baustellen-Postfach legen pour enregistrer la première préparation.",
         "distinction_exact": "Sans A-Nummer exploitable ou avec un rapprochement ambigu, le parcours doit être complété à sa source. La checklist n’est pas un formulaire libre permettant d’inventer un lien manquant.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -26292,7 +26292,7 @@
         "entry_exact": "Checklist → Neue Version aus dem aktuellen Plan erzeugen",
         "action_exact": "Après la modification de B, ouvrez la checklist correspondante. Comparez la préparation au nouveau plan puis créez sa version suivante. Ouvrez ensuite l’ancienne version pour vérifier ce qu’elle disait avant le changement. Parcourez les gestes de PDF, envoi, signatures et retour proposés pour ce document.",
         "distinction_exact": "Le document déjà sorti garde sa version. La création d’une nouvelle version ne signifie pas que les destinataires ont lu ou signé la nouvelle feuille.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -26453,7 +26453,7 @@
         "entry_exact": "Profil habilité dont Qualitätsmanagement → Kontrolle vorbereiten → QM-Freigabe",
         "action_exact": "Ouvrez la préparation du contrôle de C. Relisez le modèle et sa version, puis la libération QM. Si une version doit être libérée, le profil habilité renseigne le geste de Freigabe et son motif. Essayez aussi le retrait d’une libération sur le cas réservé à l’exercice, puis sa reprise correcte.",
         "distinction_exact": "Une Freigabe de modèle valide la version utilisée pour préparer le support. Elle ne certifie pas qu’une inspection du chantier a eu lieu.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -26600,7 +26600,7 @@
         "entry_exact": "Kontrolle vorbereiten → Umfang der Kontrolle → choix des jours → Kontrollbogen vorbereiten",
         "action_exact": "Choisissez Schicht ou Besuch et les journées couvertes. Lisez Noch zu ergänzen avant de préparer. Ouvrez le document, son aperçu et son PDF selon les autorisations et les manques affichés. Le support reprend les faits du plan ; les remarques, les constats, le Kontrolleur et ses signatures ne sont pas inventés par la préparation.",
         "distinction_exact": "La vue documentaire ne fournit pas le même éditeur de champs que Bearbeiten sur un LNW. Le scénario ne promet donc pas la saisie complète des constats de visite, photos et mesures dans ce formulaire.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -26761,7 +26761,7 @@
         "entry_exact": "Document de contrôle → retour papier signé ; QM → dossier du chantier",
         "action_exact": "Pour la visite jouée, complétez le support sur le parcours papier retenu, signez-le puis joignez le scan comme Rückgabe. Les zones de signature applicatives peuvent être essayées lorsqu’elles sont autorisées ; le signataire Kontrolleur utilise un accès interne habilité, sans création d’un nouveau profil Kontrolleur. Le QM ouvre le scan et crée un écart séparé si le constat le justifie.",
         "distinction_exact": "Le retour d’un scan ne remplit pas automatiquement tous les champs du document produit. Le constat terrain se lit dans la pièce reçue ; les actions correctives sont suivies dans Abweichungen & Maßnahmen.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -26933,7 +26933,7 @@
         "entry_exact": "Mitarbeiter → mission → Abweichung melden",
         "action_exact": "Décrivez le fait, son objet et la preuve proposée par le formulaire. Retrouvez ensuite l’état de votre signalement. Un collègue de bureau peut aussi signaler l’écart depuis Abweichungen & Maßnahmen avec son propre profil. Le QM ouvre le dossier réellement créé.",
         "distinction_exact": "Le droit de signaler n’ouvre pas tout le registre des autres personnes. Le QM et les profils habilités possèdent des actions supplémentaires.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -27175,7 +27175,7 @@
         "entry_exact": "Qualitätsmanagement → Abweichungen & Maßnahmen → dossier",
         "action_exact": "Utilisez Bewerten pour la gravité et l’importance, puis Sofortmaßnahme et Ursachen festhalten pour le traitement. Avec Erklärung anfordern, choisissez la personne concernée et écrivez la question. Le salarié répond par son espace qualité ; le QM relit cette réponse dans le dossier.",
         "distinction_exact": "Le dossier qualité et Notation & Stellungnahme ne sont pas le même traitement. Une explication qualité ne prononce pas automatiquement une faute ou une retenue.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -27417,7 +27417,7 @@
         "entry_exact": "Dossier qualité → Maßnahme hinzufügen puis Korrektur melden et Wirksamkeit prüfen",
         "action_exact": "Nommez la mesure, son responsable et sa date. Le profil autorisé rapporte sa réalisation et la preuve. Le QM attend que les mesures ouvertes soient traitées, puis vérifie l’efficacité. Jouez d’abord une mesure insuffisante ; reprenez-la et refaites la vérification. Utilisez Dossier schließen seulement quand les conditions sont réunies.",
         "distinction_exact": "Déclarer une correction réalisée n’est pas vérifier son efficacité. Une clôture doit être refusée ou expliquée si les conditions qualité ne sont pas remplies.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -27588,7 +27588,7 @@
         "entry_exact": "Profil habilité → Wieder öffnen ; QM → Audit-Mappe",
         "action_exact": "Rouvrez le dossier d’exercice avec motif quand le problème revient. Dans Audit-Mappe, créez ou choisissez la Mappe, définissez son périmètre et examinez les maillons de preuve des trois chantiers. Renseignez les appréciations nécessaires, relisez les manques et ouvrez les pièces associées ou le paquet dans Datencenter.",
         "distinction_exact": "Le QM peut instruire et proposer ; les décisions opérationnelles de personnel, de prix ou de paie restent dans leurs métiers. Une Mappe préparée n’est pas une certification externe.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -27750,7 +27750,7 @@
         "entry_exact": "Mitarbeiter → Chat ; bureau → Mitteilungen",
         "action_exact": "Le salarié écrit dans le fil de la mission puis dans le fil privé approprié. Le bureau retrouve le message dans Mitteilungen et répond. Ajoutez une pièce d’exercice lorsqu’un justificatif est nécessaire. Depuis la notification, ouvrez l’objet ou la conversation et vérifiez le bon destinataire.",
         "distinction_exact": "Une réponse en Chat ne met pas automatiquement à jour tous les objets métier évoqués dans son texte. Le collègue reprend ensuite la mission, la demande ou la pièce concernée.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -27971,7 +27971,7 @@
         "entry_exact": "Profil habilité → Schwarzes Brett ; salarié → affiche de la mission",
         "action_exact": "Rédigez la consigne, choisissez sa portée et sa durée puis Veröffentlichen. Le salarié lit la pièce jointe utile et utilise gelesen & verstanden. L’émetteur consulte les lecteurs et rappelle les non-lecteurs. Corrigez le message avec motif et essayez la reprise d’un accusé erroné sur le cas d’exercice.",
         "distinction_exact": "L’accusé de lecture appartient à cette personne. L’administrateur qui consulte sa vue ne doit pas produire l’accusé à sa place.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -28126,7 +28126,7 @@
         "entry_exact": "Teamleiter → Koordination ou Alle Aufgaben → Zuweisen",
         "action_exact": "Décrivez le travail lié à B, choisissez son responsable et sa date. Le destinataire ouvre Meine Aufgaben et la tâche. Il utilise Starten ou In Bearbeitung, puis Blockieren avec motif si un prérequis manque. Quand le travail est fini, il joint le résultat ou la preuve demandée et marque Erledigen.",
         "distinction_exact": "Erledigt signifie que l’exécutant a annoncé son travail fini. Le responsable doit encore vérifier quand le parcours attend geprüft.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -28275,7 +28275,7 @@
         "entry_exact": "Tâche → Prüfen ou Abschließen (geprüft), puis Zur Nachbesserung ou Unzureichend",
         "action_exact": "Ouvrez la preuve au lieu de valider la seule annonce. Sur un premier essai insuffisant, indiquez ce qui manque et renvoyez le travail. Le destinataire corrige ; le responsable vérifie de nouveau. Essayez les commentaires, les pièces et le lien vers l’objet source pour conserver le contexte.",
         "distinction_exact": "Les tâches d’origine différente n’exposent pas toutes exactement les mêmes commandes. Utilisez celles de la tâche ouverte, sans créer une tâche parallèle uniquement pour faire apparaître un état.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -28432,7 +28432,7 @@
         "entry_exact": "Teamleiter → Ziele et Überwachung ; service → rapport ; direction → Berichte",
         "action_exact": "Fixez l’objectif de jour ou de semaine proposé par Ziele. Le collègue rapporte l’avancement. Dans Überwachung, suivez les travaux et les retards réellement atteints. Un service transmet son rapport ; la direction ouvre Berichte, lit le texte et les annexes, traite son statut et peut créer ou lier une tâche depuis le rapport.",
         "distinction_exact": "Un délai futur ne devient pas dépassé pour les besoins d’une démonstration. Lisez le statut du rapport : lu et traité ne sont pas la même information.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -28593,7 +28593,7 @@
         "entry_exact": "Tous les profils de bureau → Showroom ; profil habilité → WhatsApp",
         "action_exact": "Dans Showroom, jouez une publication publique puis un message privé ou en copie vers les personnes ou fonctions choisies. Dans WhatsApp, préparez le partage de la bonne semaine ou du bon document ; observez l’ouverture du partage et l’annulation. Si le jeu prévoit un envoi externe, le collègue l’effectue dans l’outil de partage vers son destinataire d’exercice.",
         "distinction_exact": "Ouvrir WhatsApp ou télécharger un PDF ne prouve pas l’envoi. Le repli peut demander de joindre soi-même le fichier dans WhatsApp ; une lecture WhatsApp n’est pas certifiée par un statut de l’application.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -28758,7 +28758,7 @@
         "entry_exact": "Profil habilité → Notation & Stellungnahme → Erfassen",
         "action_exact": "Choisissez la personne et la mission ou le fait concerné. Renseignez les informations du formulaire et le délai demandé. Le salarié ouvre la demande depuis son espace Anträge ou le bandeau correspondant, écrit son explication et envoie. Le bureau retrouve ensuite le texte réellement remis.",
         "distinction_exact": "Une explication enregistrée par le bureau avec Antwort erfassen reste une réponse recueillie par le bureau. Elle ne doit pas être présentée comme un dépôt personnel du salarié.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -29000,7 +29000,7 @@
         "entry_exact": "Notation & Stellungnahme → dossier → Schuldfrage entscheiden",
         "action_exact": "Le profil habilité lit le fait et la réponse. Choisissez verschuldet ou kein Verschulden avec la justification requise. Examinez aussi les points proposés et leur décision quand ce parcours est ouvert. Relisez la personne, l’origine et la date de la décision avant de terminer le dossier.",
         "distinction_exact": "La décision de responsabilité, le point de notation et une retenue financière ne sont pas un seul geste. La simulation ne doit pas fabriquer une sanction automatique absente de ce parcours.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -29159,7 +29159,7 @@
         "entry_exact": "Direction ou profil habilité → Noten-Übersicht → correction de la ligne",
         "action_exact": "Retrouvez le point provenant du fait d’exercice, utilisez le retrait ou la correction disponible et expliquez le motif. Comparez le résultat et l’historique. Reprenez également le fait de départ si son information était fausse, par exemple le Check-in corrigé.",
         "distinction_exact": "Retirer un point n’efface pas l’histoire du fait. Les accès du salarié aux données de notation restent ceux du produit ; ils ne sont pas déduits de la visibilité du bureau.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -29318,7 +29318,7 @@
         "entry_exact": "Verwaltung → Kosten → nouvelle Kostenposition",
         "action_exact": "Renseignez la catégorie, la désignation, le montant, la date et la règle de répartition. Liez la Baustelle, le salarié ou le véhicule quand le formulaire le demande. Enregistrez puis corrigez la ligne. Essayez aussi la saisie de Verpflegung pour un chantier et le retrait puis la restauration d’une position d’exercice.",
         "distinction_exact": "Le module accepte une saisie manuelle de coûts. Il ne faut pas attendre qu’une dépense apparaisse par une automatisation lorsqu’aucune source ne l’a enregistrée.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -29471,7 +29471,7 @@
         "entry_exact": "Statistiker → Kostenmodell → Eigene Kosten erfassen",
         "action_exact": "Choisissez la catégorie ou une Freie Kategorie, la désignation et la date. Complétez le montant ou le mode de taux proposé, le rythme et la période. Essayez une affectation directe et une répartition entre A, B et C. Utilisez Bearbeiten pour corriger une ligne avec motif, puis Papierkorb et Wiederherstellen sur le cas prévu.",
         "distinction_exact": "Une même facture ne doit pas être ajoutée comme dépense indépendante dans Kosten de la Verwaltung, Kfz- Kosten et Eigene Kosten. Choisissez son origine métier puis répartissez-la.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -29634,7 +29634,7 @@
         "entry_exact": "Statistiker → Kosten-Zuordnung",
         "action_exact": "Retrouvez les coûts venus des services. Pour une proposition correcte, utilisez Vorschlag annehmen. Pour une autre, choisissez Manuell zuordnen et la bonne Baustelle. Essayez Ablehnen → pauschal, puis Zurücksetzen sur une décision d’exercice. Examinez la sélection collective avant une action de groupe.",
         "distinction_exact": "La proposition d’affectation n’est pas la décision. Le choix pauschal change la manière de répartir le coût ; il ne supprime pas la dépense de l’entreprise.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -29798,7 +29798,7 @@
         "entry_exact": "Services concernés puis Statistiker → Kosten-Inventar et Kostenmodell",
         "action_exact": "Retrouvez la formation, la livraison PSA, le véhicule, le logement, le matériel et le carburant joués. Examinez les origines réellement chargées dans l’inventaire et le modèle. Dans Kosten & Erlöse, regardez aussi les dépenses réelles et les forfaits proposés par cette vue. Comparez l’origine et la règle pour expliquer un résultat.",
         "distinction_exact": "Les écrans économiques n’ont pas tous le même périmètre ni les mêmes forfaits. Une lecture de synthèse ne doit pas être utilisée comme preuve d’une dépense qui n’a jamais été saisie.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -29967,7 +29967,7 @@
         "entry_exact": "Statistiker → Rentabilität je Baustelle puis Wirtschaft",
         "action_exact": "Choisissez la période utile et ouvrez chaque Baustelle. Comparez recettes, salaires, carburant et autres coûts disponibles. Sur B, examinez le coût de l’imprévu ; sur C, le complément de prestation. Ouvrez l’analyse puis la mesure ou décision proposée. Exportez un PDF, Excel ou CSV utile et ouvrez réellement le fichier.",
         "distinction_exact": "Un export DATEV est un fichier de sortie à contrôler. Il ne prouve pas une importation acceptée par DATEV ni un rapprochement bancaire automatique.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -30159,7 +30159,7 @@
         "entry_exact": "Lohnbuchhaltung → Lohn (automatisch) → Lohn-Monat",
         "action_exact": "Sélectionnez le mois et le salarié. Ouvrez les lignes et comparez les missions de A, B et C, les heures réelles, le décompte final et les absences. Examinez les manques documentaires et les Klärungen qui bloquent la Freigabe. Le Prüfassistent sert à rejoindre la source à corriger, pas à déclarer toutes les lignes correctes.",
         "distinction_exact": "Le mois sans donnée ne vaut pas une paie nulle validée. Une source non lue ou une donnée inconnue doit rester identifiable avant de payer ou d’exporter.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -30421,7 +30421,7 @@
         "entry_exact": "Lohn (automatisch) → Nachweis et Mitarbeiter-Verlauf",
         "action_exact": "Ouvrez la personne et la période. Comparez le Stundenzettel avec le détail du travail et les jours d’absence retenus. Relisez le volume contractuel et l’AZK ; saisissez le report prévu par son champ lorsque le jeu le demande. Dans Mitarbeiter-Verlauf, reprenez un autre mois sans perdre l’identité du salarié.",
         "distinction_exact": "Le Nachweis est une restitution des faits et règles disponibles. Il ne constitue pas une saisie automatique des heures manquantes.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -30682,7 +30682,7 @@
         "entry_exact": "Lohnbuchhaltung → Lohn (automatisch) → Büro",
         "action_exact": "Choisissez la personne, le mois et sa condition de bureau. Utilisez la saisie journalière ou le calendrier, renseignez la journée et enregistrez avec Erfassen. Le responsable utilise Prüfen sur la ligne. Jouez une correction motivée, Prüfung aufheben, un retrait puis Wiederherstellen sur la ligne d’exercice.",
         "distinction_exact": "Les heures Büro ne sont pas des Schichten chantier créées artificiellement. L’Einsatzleitung ne dispose par défaut que de la vue de suivi de ce parcours.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -30930,7 +30930,7 @@
         "entry_exact": "Lohn (automatisch) → Abzüge",
         "action_exact": "Ouvrez le Vorschuss approuvé et sa date de décompte. Consignez la retenue autorisée par le parcours, puis relisez le reste. Ouvrez les Kraftstoff-Abzüge transmis, acceptez ou refusez la ligne avec le motif requis. Jouez le storno d’une retenue d’exercice et comparez le solde.",
         "distinction_exact": "Une dette proposée par Kraftstoff n’est pas encore une retenue salariale acceptée. Le parcours peut limiter la retenue et reporter un reste ; le jeu respecte ces conditions.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -31181,7 +31181,7 @@
         "entry_exact": "Lohn (automatisch) → Lohn-Monat → Freigeben puis export",
         "action_exact": "Après correction des manques, libérez la ligne concernée. Téléchargez l’export utile : CSV, Excel, PDF ou DATEV selon le bouton choisi. Ouvrez-le et comparez les salariés et périodes inclus. Jouez Freigabe zurücknehmen avec motif avant une nouvelle libération, sur une ligne de l’exercice.",
         "distinction_exact": "La Freigabe décide ce qui est exportable selon le parcours. Exporter n’exécute pas de versement et ne confirme pas la réception chez le comptable.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -31446,7 +31446,7 @@
         "entry_exact": "Lohnbuchhaltung → Lohnabrechnungen ; salarié → Profil → Meine Lohnabrechnungen",
         "action_exact": "Le bureau dépose le bulletin pour la bonne personne et le bon mois. Le salarié ouvre son propre Profil et télécharge le fichier. Comparez son identité et la période. Parcourez aussi le menu Lohn-Monat distinct pour son détail et sa Zeiterfassung, en conservant la même période que la vue de calcul.",
         "distinction_exact": "Le bulletin PDF est une pièce mise à disposition. Il ne se déduit pas automatiquement d’un export CSV comme si le logiciel de paie externe avait déjà produit son résultat.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -31678,7 +31678,7 @@
         "entry_exact": "Chaque profil de bureau → Lage",
         "action_exact": "Ouvrez Kompass puis les horizons disponibles. Choisissez une carte liée à B et vérifiez l’ouverture de la bonne vue, du bon objet et de la bonne période. Parcourez les dimensions et leur origine. Un collègue ouvre également sa propre Lage Mitarbeiter pour comparer les informations qui lui reviennent.",
         "distinction_exact": "La visibilité d’une carte n’élargit pas les droits de son destinataire. Nicht gemessen signifie que la lecture n’établit pas le fait, pas que l’entreprise n’a aucun problème.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -31835,7 +31835,7 @@
         "entry_exact": "Lage → Deine Dossiers → Offen ou Aufgeschoben",
         "action_exact": "Ouvrez le dossier, lisez son fait et les actions proposées. Différez le cas seulement lorsque le parcours le permet et indiquez les informations demandées. Reprenez-le ensuite et vérifiez la solution annoncée avant de confirmer qu’il est résolu. Les collègues examinent aussi les dossiers déjà Erledigt.",
         "distinction_exact": "Classer ou différer un dossier ne résout pas son objet métier. La mission, la pièce ou la décision sous-jacente doit réellement avoir changé.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -31982,7 +31982,7 @@
         "entry_exact": "Chaque profil → Josan-Assistent ou point d’entrée Josan",
         "action_exact": "Posez une question précise sur un de vos chantiers, une personne ou un manque documentaire. Ouvrez la source ou l’objet proposé. Essayez un ordre qui prépare une action puis examinez ce qui doit être confirmé. Dans les Aufträge, acceptez ou écartez ce que le parcours vous soumet.",
         "distinction_exact": "Une réponse ou une préparation de Josan ne prouve pas que l’action a été exécutée. La source, l’autorisation et la confirmation métier restent à relire.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -32142,7 +32142,7 @@
         "entry_exact": "Geschäftsführung → Entscheidungen ; Teamleiter → radar Koordination ou cockpit autorisé",
         "action_exact": "Ouvrez le cas de B ou C et les faits qui le soutiennent. Le Statistiker peut contribuer une proposition dans ses parcours ; le décideur habilité choisit la mesure. Après mise en œuvre, le service relit l’objet modifié et la direction retrouve le résultat. Revenez sur la décision d’exercice avec le motif requis si le parcours l’autorise.",
         "distinction_exact": "Le menu Entscheidungen n’est pas le même pour tous. Un QM qui le consulte ne reçoit pas le droit général de mettre en œuvre les décisions opérationnelles.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -32302,7 +32302,7 @@
         "entry_exact": "Wochen-Übersicht, Wochenbilanz, Cockpit et Monat & Statistik",
         "action_exact": "Comparez A, B et C pour les personnes, fonctions, heures, confirmations, moyens et pièces que chaque vue couvre. Changez de semaine puis de mois. Depuis une ligne de synthèse, revenez à l’objet qui l’explique. Les profils lecteurs doivent pouvoir retrouver leurs informations sans disposer de toutes les écritures.",
         "distinction_exact": "Une synthèse économique et une synthèse opérationnelle peuvent couvrir des données différentes. On explique l’origine de l’écart avant de conclure que les deux vues devraient afficher le même total.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -32471,7 +32471,7 @@
         "entry_exact": "Lohnbuchhaltung ou direction habilitée → Lohn-Monat → Monatsabschluss",
         "action_exact": "Lisez les blocages et les cas ouverts. Faites traiter chaque manque par son responsable, puis revenez au mois. Utilisez Monat abschließen lorsque le parcours le permet et relisez la clôture conservée. Le chemin de clôture forcée existe, mais son usage ne compte pas comme résolution des manques dans la simulation normale.",
         "distinction_exact": "Le contrôle LN de semaine, la libération d’une ligne de salaire et le Monatsabschluss sont des verrous distincts.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -32631,7 +32631,7 @@
         "entry_exact": "Profil habilité → mois clos → réouverture ou Nachtrag de décompte",
         "action_exact": "Avec une période d’exercice, ouvrez la réouverture, renseignez le motif et relisez la protection de l’ancienne clôture. Selon le cas, utilisez le Nachtrag de décompte prévu pour les heures après clôture. Refaites les vérifications et le nouvel export nécessaires, en comparant les versions produites.",
         "distinction_exact": "Ne présentez pas l’écrasement silencieux d’un mois fermé comme une correction normale. Le motif et la version du résultat doivent rester retrouvables.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -32793,7 +32793,7 @@
         "entry_exact": "Responsables de A B et C → leurs modules",
         "action_exact": "Confirmez les retours de matériel et de véhicules, les fins de séjour et de trajet, les soldes carburant et les pièces encore attendues. Le LN-Management relit les acceptations et factures ; le Projektmanager relit les Nachträge. Archivez uniquement l’objet dont le parcours est réellement terminé.",
         "distinction_exact": "Archiver un document ne paie pas une facture, ne ferme pas un contrat de logement et ne restitue pas un article.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -32958,7 +32958,7 @@
         "entry_exact": "Chaque profil de bureau → Dokumentation ; direction ou profil autorisé → Verlauf",
         "action_exact": "Choisissez le département et la période que votre profil peut documenter. Téléchargez le dossier et ouvrez les fichiers. Dans Verlauf, les profils habilités recherchent les décisions importantes de l’exercice, leur auteur et leur motif. Une ligne incorrecte est reprise par la rectification disponible, en gardant sa trace.",
         "distinction_exact": "Le téléchargement de documentation n’est pas une preuve de complétude métier. Le groupe revient aux éléments encore ouverts dans leurs modules.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -33118,7 +33118,7 @@
         "entry_exact": "Tous les profils → menu, recherche, favoris et liens",
         "action_exact": "Reprenez un chantier et une personne par le menu, la recherche et un lien déjà copié. Changez de période, rechargez puis utilisez Retour. Essayez la langue de vos collègues sur les libellés et notifications ; le texte libre reste celui de son auteur. Sur le téléphone, ouvrez les mêmes objets et les pièces longues.",
         "distinction_exact": "La présence d’une traduction ne signifie pas que chaque message libre a été traduit. Un lien ne doit pas ouvrir un objet interdit au destinataire.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -33362,7 +33362,7 @@
         "entry_exact": "Chaque compte → cloche et paramètres de notification",
         "action_exact": "Ouvrez l’avis, rejoignez l’objet et comparez son état réel. Essayez le push seulement sur un appareil où l’autorisation a été donnée. Si une saisie a été retenue par une coupure ou une session expirée, relisez le message et attendez sa confirmation effective avant de poursuivre avec le collègue suivant.",
         "distinction_exact": "Une sauvegarde locale, une saisie en attente et un enregistrement confirmé ne sont pas le même résultat. Évitez de ressaisir immédiatement le même objet en supposant que rien n’a été conservé.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "PAR_MA",
       "employee_population": [
@@ -33626,7 +33626,7 @@
         "entry_exact": "Administrator → System-Health ; profils autorisés → Speicher",
         "action_exact": "Ouvrez System-Health pour relire les constats techniques et les renvois métier. Dans Speicher, examinez les fichiers et les conséquences annoncées avant toute opération d’entretien. Relisez aussi les comptes et l’historique des actions de l’exercice.",
         "distinction_exact": "Les purges définitives, le remplacement global de données, la suppression d’accès et les bascules de démonstration globale ne sont pas nécessaires à la vie des trois chantiers. Leurs essais se préparent sur un environnement d’exercice isolé, sans effacer la production.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [
@@ -33784,7 +33784,7 @@
         "entry_exact": "Tous les collègues autour de A B et C",
         "action_exact": "Le salarié montre sa mission, sa réponse, ses heures et ses documents. Chaque responsable montre les moyens, les décisions et les pièces de son métier. Le Statistiker explique le résultat et ses sources ; la Lohnbuchhaltung ouvre le résultat de paie ; la direction reprend les travaux encore ouverts. Conservez le repère d’étape et le blocage utile dans vos notes habituelles pour reprendre le jeu.",
         "distinction_exact": "Une étape est réussie quand le collègue suivant peut poursuivre avec le bon objet et le bon statut. Un bouton cliqué ou un message de succès ne suffit pas si l’objet attendu n’est pas retrouvé.",
-        "authority": "scénario désigné par Wilfrid ; ce texte décrit un exercice, pas un succès observé"
+        "authority": "scénario désigné par le propriétaire ; ce texte décrit un exercice, pas un succès observé"
       },
       "scope": "COMMUN",
       "employee_population": [

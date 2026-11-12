@@ -1,7 +1,7 @@
 // ============================================================
 //  ERFAHRUNG — la mémoire des bons logements et le bilan prévu contre réel.
 //  Wortlaut 271 : « ajoute a mon concept le 4. et le 5..et execute le »
-//  (Wilfrid, 30.09 au soir), concept Unterkunft et Tankgeld §10.
+//  (le propriétaire, 30.09 au soir), concept Unterkunft et Tankgeld §10.
 //
 //  ④ LA MÉMOIRE. Une Unterkunft déjà utilisée près d'un chantier revient
 //     en premier, avec son dernier prix par nuit connu, son lien et sa

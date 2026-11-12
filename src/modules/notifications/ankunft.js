@@ -2,7 +2,7 @@
 //  10.10.2026 · Wortlaut 531 — « arrange la cloche interne, la
 //  synchronisation, notification dans l app ».
 //
-//  Ce que Wilfrid avait dit la veille (526 ②) : « la notification es bewegung
+//  Ce que le propriétaire avait dit la veille (526 ②) : « la notification es bewegung
 //  dans l app lorsque je suis dans mon profil ». Une cloche qui arrivait
 //  pendant qu'on travaillait changeait le chiffre de la pastille, et rien
 //  d'autre : pas un mouvement, pas une ligne. Il fallait regarder la pastille

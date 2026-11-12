@@ -2,7 +2,7 @@
 //  SIM5 — TRAIN 5 · A15, VOLET ② : « FREIGEGEBEN » SONNE CHEZ LE MA, ET
 //  C'EST UN VEILLEUR QUI LE POSE.
 //
-//  ORDRE DE WILFRID (22.10, 21 h 00) : « et la personne concerner voit sur
+//  ORDRE DE LE PROPRIÉTAIRE (22.10, 21 h 00) : « et la personne concerner voit sur
 //  ces info q un unterkunft a ete freigegeben ».
 //
 //  CE QUE LA RELECTURE DU LOT B A MESURE (9566e33a9, trouvaille 2, fichier

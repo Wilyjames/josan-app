@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX-FLOTTE · F-BEDARF ④ — compléments de Wilfrid (11.11) :
+//  HOTFIX-FLOTTE · F-BEDARF ④ — compléments de le propriétaire (11.11) :
 //   · l'adresse du chantier = le Treffpunkt, source toujours dite (treffpunkt / lien / basis / geschätzt) ;
 //     un lien de carte se résout à la demande (réseau injecté) ;
 //   · le récapitulatif de la semaine : besoins, véhicules, km, coûts, échéances TÜV et permis, véhicules libres ;

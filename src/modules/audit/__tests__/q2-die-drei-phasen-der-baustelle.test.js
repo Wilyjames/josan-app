@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 · Q2 — LES TROIS PHASES DU CHANTIER.
 //
-//  ORDRE DE WILFRID : « Pour le controle qualité son profil devrait etre
+//  ORDRE DE LE PROPRIÉTAIRE : « Pour le controle qualité son profil devrait etre
 //  orienté en trois phase...preparation avant le baustelle ..le travail fait
 //  pendant le baustelle et ce qui vient apres le baustelle. »
 //

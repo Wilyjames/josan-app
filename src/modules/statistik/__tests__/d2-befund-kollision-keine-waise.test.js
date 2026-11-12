@@ -45,7 +45,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   kollision.einmal = null;
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker", drole: "statistiker" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Statistiker", drole: "statistiker" });
 });
 
 const BEFUND = {
@@ -65,25 +65,25 @@ const aufgabenZu = async (id) =>
 
 describe("D2 — collision sur le Befund, puis rejeu : une seule Aufgabe", () => {
   it("le rejeu après la collision rend la tâche déjà née et la lie", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
+    const b = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
     kollision.einmal = BEFUND_KEY;
-    const lie = await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "Wilfrid" });
+    const lie = await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "le propriétaire" });
     const todos = await aufgabenZu(b.id);
     expect(todos).toHaveLength(1);
     expect(lie.aufgabeId).toBe(todos[0].id);
     expect(kollision.einmal).toBeNull();            // la collision a bien eu lieu
     // Un clic de plus ne change rien.
-    await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "Wilfrid" });
+    await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "le propriétaire" });
     expect(await aufgabenZu(b.id)).toHaveLength(1);
   });
 
   it("après un Trennen, un nouveau lien fait une nouvelle tâche ; l'ancienne reste", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
-    const un = await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "Wilfrid" });
-    await befundRepository.aufgabeTrennen({ id: b.id, akteur: "Wilfrid",
+    const b = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
+    const un = await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "le propriétaire" });
+    await befundRepository.aufgabeTrennen({ id: b.id, akteur: "le propriétaire",
       grund: "Gehört zur Lohnbuchhaltung." });
     kollision.einmal = BEFUND_KEY;
-    const deux = await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "Wilfrid" });
+    const deux = await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "le propriétaire" });
     expect(deux.aufgabeId).not.toBe(un.aufgabeId);
     const ids = (await aufgabenZu(b.id)).map((x) => x.id).sort();
     expect(ids).toEqual([un.aufgabeId, deux.aufgabeId].sort());

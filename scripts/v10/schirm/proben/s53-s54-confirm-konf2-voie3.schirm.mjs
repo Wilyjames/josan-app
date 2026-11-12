@@ -1,6 +1,6 @@
 // ============================================================
 //  05.09.2026 — KONF2 · CONFIRMATION A L'ECRAN (mesureur voie3, lot
-//  S53/S54/S55). Ordre de Wilfrid (19h50) : ne PAS rejouer les scenarios,
+//  S53/S54/S55). Ordre de le propriétaire (19h50) : ne PAS rejouer les scenarios,
 //  JUSTE construire la situation MINIMALE qui declenche chaque ligne
 //  repariert[] des correctifs du jour et LIRE la surface. Ce fichier
 //  couvre :

@@ -202,7 +202,7 @@ export const KOMPASS_HEIMAT = Object.freeze({
   // 02.10.2026 · SMART v1 §5 : la paie calculée, l écran par lequel le Lohn ENTRE.
   lohn: "lohnauto",
   // 01.10.2026 · QM3 — LE QUINZIÈME PROFIL AVAIT DES FAITS ET PAS DE KOMPASS.
-  //  Mesuré le jour où Wilfrid a demandé si tout avait été appliqué : la file
+  //  Mesuré le jour où le propriétaire a demandé si tout avait été appliqué : la file
   //  produisait SEIZE faits pour le Qualitätsmanagement, et il était le seul
   //  profil chargé de faits que cette table ne nommait pas.
   //  SA VUE EST CELLE DE LA CLAUSE 287, ET PAS CELLE QUE J'AVAIS CHOISIE. Le

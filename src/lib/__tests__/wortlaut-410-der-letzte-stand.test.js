@@ -1,11 +1,11 @@
 // ============================================================
 //  WORTLAUT 410 ① à ③ — LA VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ.
-//  Et Wortlaut 449 — seul l'original de Wilfrid compte.
+//  Et Wortlaut 449 — seul l'original de le propriétaire compte.
 //
 //  « c est le dernier etat modifier qui prime..et meme lorsqu on modifie un
-//  materiel..la ligne dans bemerkung doit suivre » (Wilfrid, 07.10.2026).
+//  materiel..la ligne dans bemerkung doit suivre » (le propriétaire, 07.10.2026).
 //  « les template du leistungnacweis fait par le systeme lui meme dit etre
-//  ignorer » (Wilfrid, 08.10.2026).
+//  ignorer » (le propriétaire, 08.10.2026).
 //
 //  PREMIER ÉTAGE (UNITÉ) : fonctions pures. La forme de la date (schichtStand),
 //  la date posée à l'écriture (planStand), la date de la correction
@@ -285,7 +285,7 @@ describe("410 ② · case par case : la plus récente gagne, et la Bemerkung sui
 });
 
 // ------------------------------------------------------------
-describe("Wortlaut 449 · seul l'original de Wilfrid est une source ou une cible", () => {
+describe("Wortlaut 449 · seul l'original de le propriétaire est une source ou une cible", () => {
   it("les trois modèles relevés sortent sur un original ; un modèle du système n'en a pas", () => {
     expect(lnwOriginal("LNW-FWD")).toBe("lnw-fwd");
     expect(lnwOriginal("LNW-FSG")).toBe("lnw-fwd");

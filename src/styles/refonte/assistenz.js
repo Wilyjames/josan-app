@@ -12,7 +12,7 @@
 // racines (modèle side.js). Le clair vient de Main/Assistent/Entscheidungen.dc.html, le sombre de
 // LageDunkel.dc.html (planche 04, LA référence du sombre de la Lage) ; la seule teinte que la
 // planche sombre ne donne pas (pastille « info ») reprend les jetons sombres de la maison.
-// Tailles de texte : les px EXACTS des planches (décision de Wilfrid, « px exacts partout ») ; un
+// Tailles de texte : les px EXACTS des planches (décision de le propriétaire, « px exacts partout ») ; un
 // jeton --fs-* ne reste que sur un élément propre à l'app, sans pendant dans la planche ; rayons,
 // marges et hauteurs : les px de la planche. Pas de !important, rien de fixe ni de collant neuf.
 

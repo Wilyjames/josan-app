@@ -1,5 +1,5 @@
 // 09.11.2026 · LN-OPTIMIERUNG — die Mutanten : je EINE Konstante umgeschaltet, der Block « P<n> » des Banks muss
-// ROT werden (Exit ≠ 0), und er war vorher grün. Nach den Antworten Wilfrids (QCM + Korrektur) : ③ und ④ stehen
+// ROT werden (Exit ≠ 0), und er war vorher grün. Nach den Antworten des Inhabers (QCM + Korrektur) : ③ und ④ stehen
 // auf false (die App-Regel) — ihr Mutant schaltet sie EIN.
 // Aufruf : node scripts/ln-optimierung-mutanten.mjs   (stellt jede Datei in jedem Fall wieder her)
 import { readFileSync, writeFileSync } from "node:fs";

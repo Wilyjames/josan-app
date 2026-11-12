@@ -1,9 +1,9 @@
 // ============================================================
 //  01.10.2026 · Wortlaut 337 — LES LEISTUNGSNACHWEISE, ÉCRITS SUR LE FORMULAIRE
 //  OFFICIEL. « les leistungsnachweis font la meme chose...il nutilise pas le
-//  vorlage officiel..ca doit etre corriger » (Wilfrid).
+//  vorlage officiel..ca doit etre corriger » (le propriétaire).
 //
-//  DEUX FORMULAIRES VIERGES, REMIS PAR WILFRID LE 01.10.2026 :
+//  DEUX FORMULAIRES VIERGES, REMIS PAR LE PROPRIÉTAIRE LE 01.10.2026 :
 //   · FWD et FSG : `Tagesnachweis/Protokoll Personal`, FB B1-02-01, A4 paysage
 //     (docs/AUTOPILOT/V10/VORLAGEN/leer/Vorlage_LNW_FWD_LEER.pdf) ;
 //   · InfraGO : `Leistungsnachweis` au papier à en-tête Josan, A4 paysage
@@ -37,7 +37,7 @@
 //  LE VIERGE INFRAGO PORTAIT UN RÉSIDU : « Datum, Unterschrift: 112.03.2026 »
 //  dans la case de la Sakra, reste d'une ancienne saisie du classeur. Une
 //  date étrangère dans une zone de signature serait une date fabriquée sur
-//  chaque Nachweis. Sur ordre de Wilfrid (02.10.2026 : « efface cela toi mm
+//  chaque Nachweis. Sur ordre de le propriétaire (02.10.2026 : « efface cela toi mm
 //  fait attention aux lignes »), elle est RETIRÉE DU VIERGE lui-même, par
 //  `scripts/vorlagen/infrago-restdatum-entfernen.mjs` : les seuls glyphes de
 //  la date quittent le flux de dessin, aucun trait n'est touché, aucun cache

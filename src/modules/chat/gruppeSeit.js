@@ -1,6 +1,6 @@
 // ============================================================
 //  10.11.2026 · SERVEUR RAPIDE — LE GROUPE DISPO NE SE RELIT PLUS EN ENTIER.
-//  Wilfrid : « Rien dans le serveur ne doit provoquer la lenteur. »
+//  le propriétaire : « Rien dans le serveur ne doit provoquer la lenteur. »
 //
 //  MESURÉ (PGlite, 300 messages, 38 membres) : dispo_gruppe_lesen rend 1,5 Mo à chaque
 //  lecture — tous les messages et un Vermerk par (message × membre) — et le groupe est relu

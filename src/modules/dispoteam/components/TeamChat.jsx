@@ -1,5 +1,5 @@
 // ============================================================
-//  07.11.2026 · TEAM — l'onglet « Team » de Kommunikation (demande de Wilfrid,
+//  07.11.2026 · TEAM — l'onglet « Team » de Kommunikation (demande de le propriétaire,
 //  prototype B.design v6). Il remplace le Showroom le jour où A donne le jeton
 //  App.jsx (DEMANDE dans docs/AUTOPILOT/VT2609/LAUF-4/TEAM-CHAT-ECARTS.md).
 //
@@ -13,7 +13,7 @@
 //  par DispoTeamKopf, monté pour toute la Disposition : cet onglet les LIT.
 //  Pas l'invite push de l'accueil ici (banc push-einladung-team-m1) : le bandeau de Team est
 //  TeamPushHinweis — visible seulement tant que les notifications sont désactivées
-//  (règle de Wilfrid, 07.11), sans « Später » enregistré, aucune clé écrite.
+//  (règle de le propriétaire, 07.11), sans « Später » enregistré, aucune clé écrite.
 // ============================================================
 import { useMemo } from "react";
 import { dispoIch } from "../../chat/logic.js";
@@ -25,7 +25,7 @@ import { kommWelt } from "../../../lib/demo/kommWelt.js";
 //  08.11.2026 · KOMM-10 D7 (MJ2, A 13:12Z) : la conversion brute de la maquette (dossier komm/roh, `?komm=roh`) est retirée —
 //  l'écran Team est KommTeam ; plus aucun fichier roh/ sous src/.
 //  (Lignes gardées en nombre : les registres LAUF 4 citent ce fichier à la ligne.)
-//  08.11.2026 · KOMM-DESIGN (ordre de Wilfrid) : l'écran Team EST la maquette (coord/uebergabe,
+//  08.11.2026 · KOMM-DESIGN (ordre de le propriétaire) : l'écran Team EST la maquette (coord/uebergabe,
 //  maquettes/kommunikation/p/10-Team.html → team-app.html), transposée telle quelle dans
 //  komm/KommTeam.jsx et branchée sur les mêmes données que ci-dessus (Dispo-Team, Ganzes Team,
 //  Alle Mitarbeiter, Aufgaben, Anforderungen ; Anträge/Mitteilungen ouvrent leurs écrans).

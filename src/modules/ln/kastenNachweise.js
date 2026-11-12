@@ -5,7 +5,7 @@
 //  pas le LN signé … il y a pas d'écran correspondant chez le LN-Manager »
 //  et « le wochenplan doit également être de telle sorte qu'en bas on puisse
 //  voir sur chaque baukasten les Leistungsnachweise correspondants … voir et
-//  même télécharger … lorsque le LN est déjà zugeordnet » (Wilfrid, 09.10).
+//  même télécharger … lorsque le LN est déjà zugeordnet » (le propriétaire, 09.10).
 //
 //  FICHIER PUR. Il ne lit rien et n'écrit rien : il trie des dossiers que
 //  `postfachLesen` (postfach.js) a déjà construits. Les deux écrans (le haut
@@ -50,7 +50,7 @@ export function nachweisDateiName(dossier) {
 }
 
 /**
- *  17.10.2026, Wilfrid : « n'a le droit de figurer en bas du Baustellenkasten
+ *  17.10.2026, le propriétaire : « n'a le droit de figurer en bas du Baustellenkasten
  *  que le Leistungsnachweis VOLLSTÄNDIG qui a été zugeordnet par le
  *  LN-Manager. » Vollständig au sens du concept §4 (la complétude suit le
  *  contrat du modèle, obligations papier comprises) : la preuve est là —
@@ -89,7 +89,7 @@ export function istVollstaendig(d) {
  *  Seuls les dossiers ZUGEORDNET comptent (« lorsque le LN est déjà
  *  zugeordnet ») : un LN sans chantier ni période confirmée reste au Postfach.
  *
- *  17.10.2026, Wilfrid : « am Ende ce qui compte c'est le Leistungsnachweis
+ *  17.10.2026, le propriétaire : « am Ende ce qui compte c'est le Leistungsnachweis
  *  qui a été zugeordnet par le LN-Manager ». Le repêchage par A-Nr servait la
  *  clé MORTE (semaine renumérotée) ; sur une clé VIVANTE il DOUBLAIT le LN au
  *  pied de chaque Kasten de la même A-Nr. Quand l'appelant donne les Kästen

@@ -433,7 +433,7 @@ try {
     const sr = bericht.porte_rest["app:stammdaten"] || {};
     const lr = bericht.porte_rest["state:lohnsaetze"] || {};
     // 03.09 (Q15) — LE RELEVÉ DEVIENT UN VERDICT. Tant que la règle n'existait
-    // pas, lire « verwaltung : 1 ligne » était un FAIT à porter à Wilfrid ;
+    // pas, lire « verwaltung : 1 ligne » était un FAIT à porter à le propriétaire ;
     // depuis la migration 20260903091000 c'est un ÉCART, et il doit se voir.
     const sollLesen = LOHNSATZ_SOLL[r.drole];
     if (sollLesen !== undefined) {

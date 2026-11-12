@@ -1,5 +1,5 @@
 // ============================================================
-//  22.10.2026 · ORDRE DE WILFRID (15 h 05) — LE MIROIR DU MITARBEITER :
+//  22.10.2026 · ORDRE DE LE PROPRIÉTAIRE (15 h 05) — LE MIROIR DU MITARBEITER :
 //  « toutes les Istzeiten d'un Mitarbeiter se REFLÈTENT dans son compte,
 //  et toute CORRECTION s'y voit : la valeur corrigée ET le fait de la
 //  correction. RIEN n'attend un OK. » (volet 3 du chantier ISTZEITEN)

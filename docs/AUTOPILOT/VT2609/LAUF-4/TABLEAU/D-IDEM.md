@@ -4,9 +4,9 @@ ADRESSE : `session_019VhQA8s5CXuwfRr4c2eGQN`
 
 # D-IDEM · LE PATRON D'IDEMPOTENCE · page d'état
 
-## LA DÉCISION DE WILFRID — TRANCHÉE, À NE PLUS REDISCUTER
+## LA DÉCISION DE LE PROPRIÉTAIRE — TRANCHÉE, À NE PLUS REDISCUTER
 
-**Wilfrid, le 15.10.2026, mot pour mot** (relayé par COORD) :
+**le propriétaire, le 15.10.2026, mot pour mot** (relayé par COORD) :
 
 > « **Forme (a) : un `clientRequestId` par envoi, le second ignoré.**
 > Transmets-le à D-IDEM pour les 12 + 1 portes. »
@@ -418,7 +418,7 @@ Trois conséquences, et elles tranchent plusieurs entrées :
 ### LES VERDICTS
 
 **A · CORRIGÉ, déjà, avec son banc — 12 entrées, 54 gestes** (13 et 56 à la publication ; `rueckRepository.erfassen` est tombée à zéro, sa correction et son banc ⑭ restent). Ce sont les
-13 portes de la décision de Wilfrid, fermées dans cette branche avant la
+13 portes de la décision de le propriétaire, fermées dans cette branche avant la
 remesure du train 89 ; le registre les a mesurées sur `v2-socle`, où mon
 travail n'est pas encore. Rien à rouvrir : voir la table des 13 portes
 plus bas, chacune avec son `fichier:ligne` et son banc.
@@ -440,7 +440,7 @@ mesure l'a trouvée vivante).
 |---|---|---|
 | `abschlussRepository.schliessen` (3 g) | **② garde désarmée par l'instrument** | La porte **REFUSE** le second appel : `src/modules/abschluss/repository.js:204`, `if (alt && alt.status === "geschlossen") throw new Error("Monat ist bereits geschlossen")`. **MESURÉ** : premier appel `ok` → 15 clefs `file:`, 1 `state:dokumentationen` ; second appel `REFUS: Monat ist bereits geschlossen` → **15 et 1, inchangés**, l'enregistrement du mois inchangé. L'écart publié (`file:doku-* ×30`) est la différence entre DEUX JEUX DE NOMS frappés à l'exécution pour les MÊMES 15 pièces, pas un doublement. |
 | `materialRepository.qrEinzelKategorieSetzen` (1 g) | **⑤ accusation expirée par une décision datée** | **17.09.2026, Gate Sweep ⑦**, écrite dans la porte (`src/modules/material/repository.js:1441-1447`) : « j'ai voulu le refuser ici ; le banc A13 tient la règle en clair : *on n'invente pas un changement qui n'a pas eu lieu, et on ne cache pas l'écriture non plus — elle est nommée `unveraendert`* » (doctrine K1690). Et un banc VERT l'AFFIRME : `src/modules/material/__tests__/agenten-material-stille-entscheidungen.test.js:119` exige `details.unveraendert === true` sur le second clic. Poser la forme (a) ici **ferait rougir ce banc**. Second fait : ce n'est pas une porte de CRÉATION — elle POSE une valeur (`[kategorie]: !!aktiv`), elle n'empile rien ; le nom de la classe décrit mal la porte. |
-| `global.globalDemoAktivieren` (1 g) | **⑤ accusation expirée par une décision datée** | **03.09.2026, Wilfrid tranche (Q2)**, `src/modules/demo/global.js:91-96` : « Le second clic NE REFAIT RIEN tant que le drapeau DURABLE dit déjà *aktiv* … Le geste devient idempotent. » Le drapeau vit hors préfixe (`app:demoglobal`, `global.js:51`) et `inDemoWelt` (`storage.js:245`) ne le redirige pas : la garde est vivante. **Le rejeu le prouve lui-même** — cette porte n'a AUCUNE ligne IDEMPOTENCE au rejeu, seulement DOUBLE CLICK. Reste la paire en vol : elle n'a pas d'émetteur. Un seul bouton l'appelle (`DiagnoseView.jsx:1013`), il porte `disabled={busy6}`, et `setBusy6(true)` est posé AVANT la boîte de confirmation (`:925`). |
+| `global.globalDemoAktivieren` (1 g) | **⑤ accusation expirée par une décision datée** | **03.09.2026, le propriétaire tranche (Q2)**, `src/modules/demo/global.js:91-96` : « Le second clic NE REFAIT RIEN tant que le drapeau DURABLE dit déjà *aktiv* … Le geste devient idempotent. » Le drapeau vit hors préfixe (`app:demoglobal`, `global.js:51`) et `inDemoWelt` (`storage.js:245`) ne le redirige pas : la garde est vivante. **Le rejeu le prouve lui-même** — cette porte n'a AUCUNE ligne IDEMPOTENCE au rejeu, seulement DOUBLE CLICK. Reste la paire en vol : elle n'a pas d'émetteur. Un seul bouton l'appelle (`DiagnoseView.jsx:1013`), il porte `disabled={busy6}`, et `setBusy6(true)` est posé AVANT la boîte de confirmation (`:925`). |
 
 **C · HORS DE MON PÉRIMÈTRE — 1 entrée, 1 geste.**
 
@@ -482,7 +482,7 @@ blanc, et c'est la mesure qui tranche, pas la lecture.
 | `dokumentAblage.papierLnAnlegen` (1 g) · `lib/dokument/ablage.js:1313` | **⑤ décision datée** | **01.10.2026 · Q-B1 ⑥** : « LE MÊME SCAN NE FAIT PAS DEUX PAPIER-LN » — empreinte **SHA-256 des octets** pesée AVANT le dépôt. **MESURÉ** : empreinte calculable au banc (`1f71fba7…`), second appel **`wiederholung: true`**, **une seule clef `file:`**. L'écart publié `file:dokr-* ×2` est donc UN dépôt sous DEUX noms (le nom enregistré, puis celui du rejeu), pas deux dépôts. |
 | `dokumentAblage.nachfuehren` (1 g) · `lib/dokument/ablage.js:548` | **⑤ décision datée** | La porte rend **`art: "unveraendert"`** quand la dernière version porte déjà ce contenu, et la maison l'a écrit au-dessus (`:505-510`) : « un second clic ou un second appel ne change rien … la lecture de la chaîne et l'écriture tiennent dans la MÊME file de la clé (`seriellesRepository`) : deux appels simultanés ne posent jamais deux chaînes. » **MESURÉ** : `angelegt`, puis **`unveraendert`**, `docs = 1`. |
 | `dossierRepository.ketteVermerken` (1 g) · `smart/dossierRepository.js:258` | **③ — et ce n'est pas la ligne qui est mal nommée, c'est la CLASSE** | La classe dit « porte de CRÉATION sans clef ». L'écriture est une **union d'ensemble** : `ketten: [...new Set([...(d.ketten || []), k])]` (`lib/smart/dossierBestand.js:483`). Noter deux fois la même chaîne ne crée rien et ne double rien — seule la ligne de chronique repart, et c'est la doctrine K1690 (nommée, pas effacée du récit). Second fait : l'écran **se ferme et navigue** aussitôt après l'appel (`App.jsx:4959-4962`, `dossierZu()` puis `go(f.ziel)`) — il n'y a pas de second geste. |
-| `backup.adminProtokolleLoeschen` (1 g) · `lib/backup.js:1267` | **⑤ décision datée** | **MESURÉ** : audit **1 → 2**, et RIEN d'autre ne bouge (les magasins visés sont remis à `[]`, ce qui est idempotent). Or cette ligne-là est exactement ce que **Q48 · 02.09.2026 (décision de Wilfrid, les 245)** fait SURVIVRE à l'effacement : « la trace de QUI a remis l'app à zéro et POURQUOI reste », et `RESET-SEPTEMBER.md` : « un journal qu'on efface ne prouve plus rien ». Un second effacement réel DOIT sa ligne. Et il n'y a pas de double clic : le geste passe par une boîte qui exige un **motif obligatoire** ET le mot **LÖSCHEN** tapé (`DiagnoseView.jsx:847-854`). |
+| `backup.adminProtokolleLoeschen` (1 g) · `lib/backup.js:1267` | **⑤ décision datée** | **MESURÉ** : audit **1 → 2**, et RIEN d'autre ne bouge (les magasins visés sont remis à `[]`, ce qui est idempotent). Or cette ligne-là est exactement ce que **Q48 · 02.09.2026 (décision de le propriétaire, les 245)** fait SURVIVRE à l'effacement : « la trace de QUI a remis l'app à zéro et POURQUOI reste », et `RESET-SEPTEMBER.md` : « un journal qu'on efface ne prouve plus rien ». Un second effacement réel DOIT sa ligne. Et il n'y a pas de double clic : le geste passe par une boîte qui exige un **motif obligatoire** ET le mot **LÖSCHEN** tapé (`DiagnoseView.jsx:847-854`). |
 | `backup.dashboardsZuruecksetzen` (1 g) · `lib/backup.js:1017` | **⑤ décision datée** | Même mesure (**audit 1 → 2**, rien d'autre), même décision Q48, même voisinage : boîte à motif obligatoire + mot **ZURÜCKSETZEN** (`DiagnoseView.jsx:737-744`), et cet écran-là **recharge la page** après coup (`:756`). |
 
 **L'ADDITION FERME, APRÈS LE RECOMPTE** : 54 + 13 + 1 + 16 = **84 gestes**,
@@ -617,7 +617,7 @@ lot qui l'a écrit ; D-IDEM n'y a pas touché.**
 > aux douze autres — on n'ajoute jamais un second verrou là où un verrou vit
 > déjà.
 
-**LA DÉCISION EST ARRIVÉE** (coordination, 14.10.2026). Wilfrid a tranché la
+**LA DÉCISION EST ARRIVÉE** (coordination, 14.10.2026). le propriétaire a tranché la
 **FORME (a)** : « un `clientRequestId` par envoi, le second ignoré ». Les treize
 bancs rouges sont posés (13/13) ; la correction suit, porte par porte, dans
 l'ordre du banc : rouge, correction, vert.
@@ -679,7 +679,7 @@ ne change pas.
 pas un arbitrage — c'était une propriété de la porte que je n'avais pas lue.**
 
 `bestaetigung/components/UnbestaetigtBoard.jsx` bâtit la Rückmeldung par
-`neueRueckmeldung` **puis la VALIDE aussitôt** (décision de Wilfrid du 12.10).
+`neueRueckmeldung` **puis la VALIDE aussitôt** (décision de le propriétaire du 12.10).
 `neueRueckmeldung` frappe un id neuf à chaque appel : sur un envoi rejoué, la
 porte dédoublonne et rend le PREMIER retour, donc `rueckmeldung.id` ne désigne
 plus rien de rangé et la validation viserait un introuvable — **dans un flux
@@ -784,7 +784,7 @@ forme retenue aux 12 + 1 portes et passe chaque banc au vert.
 
 ## CE QUE D-IDEM FAIT, ET CE QU'IL NE FAIT PAS
 
-**LA FORME DU CORRECTIF N'EST PAS TRANCHÉE.** Elle est à la main de Wilfrid
+**LA FORME DU CORRECTIF N'EST PAS TRANCHÉE.** Elle est à la main de le propriétaire
 (`LANCEMENT-CLOUD-LAUF-4.md` §6 point 2). Recommandation posée par M4 et
 reprise par la coordination : **(a)** une clef d'appelant (`clientRequestId`)
 par envoi, le second ignoré.
@@ -1057,7 +1057,7 @@ droit** (diff relu ligne à ligne, pas supposé).
 > est ce que cette campagne a payé le plus cher.
 
 ### LE REMÈDE, ET IL N'EST PAS CHEZ MOI
-C'est exactement le TROISIÈME état que Wilfrid exige sous « 0 FAILS PARTOUT » :
+C'est exactement le TROISIÈME état que le propriétaire exige sous « 0 FAILS PARTOUT » :
 **fausse accusation avec l'INSTRUMENT CORRIGÉ, pas seulement nommé.** Re-caler
 les registres par la chaîne du **§5 point 3**, `recale-un-passage.mjs`, UN
 passage par (fichier, base). `kontrollen.mjs` est le fichier de **K4** ;
@@ -1157,7 +1157,7 @@ restent. Sous « 0 FAILS PARTOUT » elle ne l'est pas avant.**
 Le boss l'annonce : « **L'ARGENT DE L'APP EST AU SOCLE** — les 22 correctifs de
 D-IDEM et la clef de cache corrigée de K12. » Vérifié ici :
 `git merge-base --is-ancestor 2a7b47e83 origin/v2-socle` → **OUI**. Les six
-défauts chiffrés sont dans l'app que Wilfrid va faire tourner. Socle du jour
+défauts chiffrés sont dans l'app que le propriétaire va faire tourner. Socle du jour
 fusionné ici sans conflit, bancs rejoués dessus : **20 fichiers, 125 clauses,
 EXIT_NU=0**, `npm run build` 0.
 

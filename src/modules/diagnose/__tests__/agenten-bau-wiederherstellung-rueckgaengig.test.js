@@ -28,7 +28,7 @@ import {
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 describe("① une restauration s'annule — l'état d'avant est photographié", () => {
@@ -53,7 +53,7 @@ describe("① une restauration s'annule — l'état d'avant est photographié", 
     expect(vor, "aucun état photographié avant la restauration").toBeTruthy();
 
     // ↩ le retour, avec son motif.
-    await letzteWiederherstellungRueckgaengig({ rolle: "master",  wer: "Wilfrid", grund: "falsche Datei geladen" });
+    await letzteWiederherstellungRueckgaengig({ rolle: "master",  wer: "le propriétaire", grund: "falsche Datei geladen" });
     const zurueck = await sGet("state:statistik", null);
     expect(zurueck.eigeneKosten).toHaveLength(1);
     expect(zurueck.eigeneKosten[0].betrag).toBe(999);
@@ -63,15 +63,15 @@ describe("① une restauration s'annule — l'état d'avant est photographié", 
   it("sans motif : refus. Sans photo : refus nommé, pas un silence.", async () => {
     await sSet("state:statistik", { eigeneKosten: [] });
     await backupWiederherstellen(await sammleBackup(), { rolle: "master" });
-    await expect(letzteWiederherstellungRueckgaengig({ rolle: "master",  wer: "Wilfrid" }))
+    await expect(letzteWiederherstellungRueckgaengig({ rolle: "master",  wer: "le propriétaire" }))
       .rejects.toThrow(/Grund/);
-    await expect(letzteWiederherstellungRueckgaengig({ rolle: "master",  wer: "Wilfrid", grund: "   " }))
+    await expect(letzteWiederherstellungRueckgaengig({ rolle: "master",  wer: "le propriétaire", grund: "   " }))
       .rejects.toThrow(/Grund/);
 
     // magasin vidé de sa photo : l'écran ne doit pas croire que ça a marché
     await sSet(VOR_WIEDERHERSTELLUNG_KEY, null);
     expect(await vorWiederherstellungBackup()).toBe(null);
-    await expect(letzteWiederherstellungRueckgaengig({ rolle: "master",  wer: "Wilfrid", grund: "x" }))
+    await expect(letzteWiederherstellungRueckgaengig({ rolle: "master",  wer: "le propriétaire", grund: "x" }))
       .rejects.toThrow(/rückgängig|Stand vor/);
   });
 

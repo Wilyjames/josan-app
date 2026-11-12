@@ -1,6 +1,6 @@
 # Durchführung — décisions tranchées (REV-DF-1111, 11.11.2026)
 
-Délégation de Wilfrid du 10.11 : chaque décision ouverte de l'audit
+Délégation de le propriétaire du 10.11 : chaque décision ouverte de l'audit
 `a/mod-durchfuehrung-1111` est tranchée selon la recommandation la plus
 prudente — celle qui change le moins ce que voit et peut faire chaque profil,
 ne perd aucune donnée et se défait facilement.

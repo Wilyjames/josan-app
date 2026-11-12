@@ -1,6 +1,6 @@
 // ============================================================
 //  MA-13 · 09.11.2026 — UNE COULEUR PAR FIL, DANS LA LISTE DE TEAM MA.
-//  Wilfrid, devant la liste du téléphone : « multicolore j'ai dit ». Au bureau elle l'était déjà — on y
+//  le propriétaire, devant la liste du téléphone : « multicolore j'ai dit ». Au bureau elle l'était déjà — on y
 //  voit les Abteilungen, qui ont chacune sa teinte (table partagée src/lib/abteilungIkonen.js). Au
 //  téléphone, le haut de la liste n'est QUE des Baustellen : elles partageaient toutes le même or, et la
 //  colonne devenait une bande monochrome.
@@ -16,7 +16,7 @@ import { ABTEILUNG_IKONEN } from "../../lib/abteilungIkonen.js";
 
 // La roue : les teintes de la table partagée, dans un ordre qui alterne les familles (chaud, froid,
 // vert, violet…) pour que deux voisines de liste tombent rarement sur la même famille.
-// LA ROUE EST FROIDE (Wilfrid, 09.11 : « pas de couleur rouge, c'est à côté du vert c'est très brutal…
+// LA ROUE EST FROIDE (le propriétaire, 09.11 : « pas de couleur rouge, c'est à côté du vert c'est très brutal…
 // il doit y avoir du bleu turquoise, vert usw »). Rouge, orange, brun et rose sortent de la roue : posés
 // à côté du vert de la maison, ils criaient. Restent les familles qui s'accordent avec lui — sarcelle,
 // turquoise, bleu, indigo, émeraude, violet — rangées pour qu'une voisine de liste change de famille.
@@ -51,7 +51,7 @@ export function fadenFarbe(r, fest = {}) {
 }
 
 /**
- * LES DEUX teintes d'un fil : « crée un dégradé ultra premium et translucide » (Wilfrid). Un dégradé
+ * LES DEUX teintes d'un fil : « crée un dégradé ultra premium et translucide » (le propriétaire). Un dégradé
  * d'une seule couleur vers le transparent reste plat ; ici le voile VOYAGE d'une teinte à sa voisine de
  * roue — sarcelle vers turquoise, bleu vers indigo — comme un verre teinté. La seconde teinte suit la
  * première (rang + 3 sur la roue : assez loin pour se voir, assez proche pour rester de la même famille),

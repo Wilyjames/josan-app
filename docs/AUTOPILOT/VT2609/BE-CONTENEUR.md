@@ -2,7 +2,7 @@
 
 État du 24.09.2026, écrit sur la tête `399b852`. Ce document dit **ce qu'il faut poser
 une fois** et **dans quel ordre jouer** quand la campagne ne tourne pas sur le poste
-Windows de Wilfrid mais dans un conteneur de session (Claude Code sur le web). Il ne
+Windows de le propriétaire mais dans un conteneur de session (Claude Code sur le web). Il ne
 remplace ni `REZEPTE.md` (les règles des recettes), ni `BE-SCHLUSS.md` (la séquence
 finale) : il dit seulement ce que le DÉPLACEMENT change.
 

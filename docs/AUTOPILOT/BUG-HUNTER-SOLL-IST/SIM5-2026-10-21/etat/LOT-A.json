@@ -301,7 +301,7 @@
   "provenance_1a1": {
     "etape": "« Istzeit fehlt » repose en 1:1 — rendu pour le train 4",
     "branche": "sim5/provenance-1a1, partie de origin/sim5/train-3-compo (a751e1457)",
-    "doctrine": "FERMEE par Wilfrid : sans Istzeit la journee se paie sur le plan, AVEC l'avertissement. Le calcul ne bouge pas d'un centime.",
+    "doctrine": "FERMEE par le propriétaire : sans Istzeit la journee se paie sur le plan, AVEC l'avertissement. Le calcul ne bouge pas d'un centime.",
     "mon_erreur_corrigee": "3c627ae95 INSERAIT 41 lignes dans NachweisTab.jsx, cite par numero de ligne 202 fois dans docs/AUTOPILOT/VT2609 (159 sur la seule l.309). « REMPLACER, JAMAIS INSERER » valait aussi pour cet ecran ; je n'avais verifie que nachweis.js.",
     "forme": {
       "fichier_neuf": "src/modules/lohn/components/IstzeitFehltHinweis.jsx, 61 lignes — le helper et le rendu",
@@ -352,7 +352,7 @@
     "preuves": "fix/RELECTURE-TOLERANCE-KRAFTSTOFF.md, evidence/RELECTURE-TOLERANCE/mesures.txt, ROUTAGE.jsonl derniere ligne"
   },
   "schulung_verwaltung_mesuree": {
-    "etape": "Schulung cote Verwaltung — MESURE en lecture seule sur origin/sim5/kampagne (ordre Wilfrid §0 bis, 780b40e76)",
+    "etape": "Schulung cote Verwaltung — MESURE en lecture seule sur origin/sim5/kampagne (ordre le propriétaire §0 bis, 780b40e76)",
     "trous": 5,
     "suite_de_reference": "src/modules/verwaltung : 75 fichiers, 946 tests, tout vert — les cinq trous sont des trous d'EXIGENCE, pas des regressions",
     "reponses_aux_trois_questions": {

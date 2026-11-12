@@ -3,7 +3,7 @@
 //  SURVIVRE À CE QU'IL CONSIGNE.
 //
 //  LE FAIT, MESURÉ EN PRODUCTION PAR LES UTILISATEURS. Le 22.10.2026 entre
-//  14:42 et 14:47 UTC, cinq suppressions de Baustelle ont échoué — Wilfrid
+//  14:42 et 14:47 UTC, cinq suppressions de Baustelle ont échoué — le propriétaire
 //  quatre fois, t.yaffo une fois — avec le même motif :
 //    insert or update on table "baustellen_loeschungen" violates foreign key
 //    constraint "baustellen_loeschungen_baustelle_id_fkey"
@@ -39,7 +39,7 @@
 //  Données inventées : « P-FK-PROD-… ». Joué seul, --maxWorkers=1.
 //
 //  Écrit par O4 — périmètre étendu par écrit au §0 bis le 22.10 à 22 h 02
-//  (délégation de Wilfrid, pour ce seul ordre, sur sim5/korrektur-o4).
+//  (délégation de le propriétaire, pour ce seul ordre, sur sim5/korrektur-o4).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";

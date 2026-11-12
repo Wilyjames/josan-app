@@ -5,7 +5,7 @@
 //  D'OÙ VIENT CE GESTE, ET POURQUOI IL EST ÉTROIT. En mesurant la règle
 //  Doppelbelegung j'avais d'abord cru tenir un écart plus large (« la puce
 //  ne compte que `gemeldet` quand la porte lit `abgerechnet || gemeldet` ») :
-//  c'était FAUX, et je l'ai rétracté — c'est une décision de Wilfrid du
+//  c'était FAUX, et je l'ai rétracté — c'est une décision de le propriétaire du
 //  09.10, « tout sauf la Doppelschicht se calcule avec abgerechnet als, il
 //  n'y a pas d'alternative », et deux bancs l'épinglent. **Ce geste-ci ne
 //  touche pas à cette décision** : la puce continue de compter sur
@@ -161,7 +161,7 @@ describe("SIM5 · la puce « Doppel » trouve le nom écrit avec deux espaces", 
   });
 
   // ---------------------------------------------------------- ④
-  describe("④ LA DÉCISION DE WILFRID DU 09.10 EST INTACTE — on reste sur Gemeldet", () => {
+  describe("④ LA DÉCISION DE LE PROPRIÉTAIRE DU 09.10 EST INTACTE — on reste sur Gemeldet", () => {
     it("la puce ne lit toujours QUE la colonne « Gemeldet als »", () => {
       const lectures = APP.match(/day(?:Count|Wo)\[[^\]]*\]/g) || [];
       for (const l of lectures)

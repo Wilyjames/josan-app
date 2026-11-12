@@ -3,7 +3,7 @@
 //
 //  « le repere general c est l estimation de la consommation pour le woche
 //  qui s update en temps reels..et chaque montant envoyé se defalque sur
-//  l estimation du woche pour avoir un suivie reel » (Wilfrid, CEO).
+//  l estimation du woche pour avoir un suivie reel » (le propriétaire, CEO).
 //
 //  Trois pieces, une seule lecture (`useVerbrauchsWochen`) :
 //   . `VerbrauchWoche`       : le volet du Leitstand, une table par semaine,
@@ -81,7 +81,7 @@ export function Rest({ z }) {
 }
 
 /** Lecture seule : le reglage vit desormais dans Einstellungen (NOUVEL
- *  ORDRE DE WILFRID 23.10, §0 bis -- « un endroit ou on met einstellen
+ *  ORDRE DE LE PROPRIÉTAIRE 23.10, §0 bis -- « un endroit ou on met einstellen
  *  la tolerance »). Meme regle, meme cle de cache (VERBRAUCH_REGELN_QK) ;
  *  ce bloc ne fait que LIRE et proposer le lien, jamais une seconde
  *  ecriture sur la meme valeur.

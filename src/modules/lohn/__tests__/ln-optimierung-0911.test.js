@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG — DIE SIEBEN VORSCHLÄGE VON A (lib/lnOptimierung.js), AB 01.12.2026,
-//  NACH DEN ANTWORTEN WILFRIDS (QCM + Korrektur 09.11.2026) : ① A + je MA ; ③ B ; ④ B ; ⑦ 8 € + Knopf ; Feiertage einstellbar.
+//  NACH DEN ANTWORTEN DES INHABERS (QCM + Korrektur 09.11.2026) : ① A + je MA ; ③ B ; ④ B ; ⑦ 8 € + Knopf ; Feiertage einstellbar.
 //
 //  Je Punkt : der November 2026 (vor dem Stichtag) rechnet wie bisher, der Dezember nach dem Vorschlag.
 //  Mutanten : scripts/ln-optimierung-mutanten.mjs schaltet je EINE Konstante um — der Block « P<n> » muss rot werden.
@@ -144,7 +144,7 @@ describe("P2 · Minijob : das Brutto an der Minijob-Grenze, der Rest ins AZK (MI
   });
 });
 
-describe("P3 · Pause : die Regel der App bleibt (Wilfrid B — PAUSE_AUS_SCHICHTMODELL = false)", () => {
+describe("P3 · Pause : die Regel der App bleibt (le propriétaire B — PAUSE_AUS_SCHICHTMODELL = false)", () => {
   normSd(roh());
   const nov = tag("2026-11-18"), dez = tag("2026-12-16");
   it("die Konstante ist aus ; Dezember rechnet wie November : 18–06 → 11 h, 21:00–07:45 → 9,75 h", () => {
@@ -177,7 +177,7 @@ describe("P3 · Pause : die Regel der App bleibt (Wilfrid B — PAUSE_AUS_SCHICH
   });
 });
 
-describe("P4 · Nachtzuschlag : 23–06 ohne Deckel, wie bisher (Wilfrid B — NZ_MAX_6H = false)", () => {
+describe("P4 · Nachtzuschlag : 23–06 ohne Deckel, wie bisher (le propriétaire B — NZ_MAX_6H = false)", () => {
   const sd = normSd(roh());
   const nz = (von, bis, iso) => stunden(lohnVoll(sd, schicht(VZ, von, bis, iso), tag(iso), null), /nacht/i);
   it("die Konstante ist aus ; Dezember = November für jede Schicht", () => {

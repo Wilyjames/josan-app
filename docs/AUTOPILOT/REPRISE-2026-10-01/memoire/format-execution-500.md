@@ -9,7 +9,7 @@ metadata:
 ---
 
 Exécution des 500 scénarios (`JOSAN_500_SCENARIOS_TEMPS_REEL.md`) : format imposé par
-Wilfrid le 08.08.2026, après trois rappels. Ne plus le lui faire répéter.
+le propriétaire le 08.08.2026, après trois rappels. Ne plus le lui faire répéter.
 
 **Le regroupement.** 20 groupes de 25 : G01 = S001→S025, G02 = S026→S050, … G20 =
 S476→S500. Un groupe porte UN libellé de scénario regroupé, mais les 25 situations
@@ -38,7 +38,7 @@ toucher la base réelle — le mode démo écrit uniquement en mémoire
 (`if(DEMO){…return;}` dans `sSet`/`sGet`), c'est prouvé.
 
 **Ne pas faire :**
-- justifier ou commenter le scénario regroupé — Wilfrid veut le test et les chiffres ;
+- justifier ou commenter le scénario regroupé — le propriétaire veut le test et les chiffres ;
 - livrer un groupe sans la grille par Abteilung et par profil ;
 - **citer les numéros S0xx une fois le scénario reformulé** — le groupe s'appelle
   G01…G20, point. On montre G02 et son impact sur tous les modules, profils et

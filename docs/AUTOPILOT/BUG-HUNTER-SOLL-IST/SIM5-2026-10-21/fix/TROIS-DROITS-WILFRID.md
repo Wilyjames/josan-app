@@ -1,4 +1,4 @@
-# Les TROIS DROITS de Wilfrid — QM : Tank + Urlaub · Einsatzleiter : Stammdaten + Unterkunft
+# Les TROIS DROITS de le propriétaire — QM : Tank + Urlaub · Einsatzleiter : Stammdaten + Unterkunft
 
 **Ligne** O6 (« les moyens ») · **branche** `sim5/korrektur-o6` · **22.10.2026**
 **Réponse à la question de la coordination : TRAIN 2 — `src/lib/roles.js` seul suffit.**
@@ -15,7 +15,7 @@ sur cette foi : je suis allé lire le texte primaire, parce que mon périmètre
 `CONSIGNES-SIM5.md` §0 bis, branche `origin/sim5/kampagne` (mon exemplaire de
 branche s'arrête à 14 h 45 et ne les porte pas) :
 
-| ligne | heure | les mots de Wilfrid |
+| ligne | heure | les mots de le propriétaire |
 |---|---|---|
 | 280 | 23 h 20 | « le profil QM doit avoir acces au anfrage de tank et aux urlaub » |
 | 278 | 23 h 25 | « le einsatzleiter doit pouvoir voir les stammdaten » |
@@ -68,7 +68,7 @@ fichier de la garde** — `src/lib/torwache.js:92-96` :
 
 Un droit de lecture se code donc dans `DISPO_ALLOW`, et les portes `torWache`
 restent **immobiles** : c'est précisément leur immobilité qui tient l'écriture
-fermée. Y toucher aurait donné l'écriture — que Wilfrid n'a pas donnée.
+fermée. Y toucher aurait donné l'écriture — que le propriétaire n'a pas donnée.
 
 Mesuré, et non supposé (clauses ⑤ et ⑥, **vertes AVANT le correctif**) :
 
@@ -107,7 +107,7 @@ profils atterrissent toujours sur `lage`.
 
 ## 5. Le banc — un seul, pour les trois droits
 
-`src/lib/__tests__/sim5-drei-rechte-wilfrid-qm-urlaub-einsatzleiter-stammdaten.test.js` (151 l.)
+`src/lib/__tests__/sim5-drei-rechte-proprietaire-qm-urlaub-einsatzleiter-stammdaten.test.js` (151 l.)
 
 **ROUGE D'ABORD, capturé avec le banc définitif sur HEAD intouché : 2 rouges / 8 verts.**
 Les deux rouges sont exactement les deux écarts (② QM Urlaub, ③ EL Stammdaten).
@@ -128,7 +128,7 @@ la fermeture de l'écriture est *préexistante*, et non une chose que ce lot fab
 | ⑧ | aucun droit retiré : les 33 vues QM et 35 vues EL d'avant sont toutes là |
 | ⑨ | jamais une seconde liste : les entrées vivent déjà dans les tables de menu d'App.jsx |
 | ⑩ | le fait signalé du §7 ci-dessous, épinglé au banc |
-| ⑪ | **le cas témoin** : les 24 domaines d'écriture de l'Einsatzleiter et les 14 du QM sont inchangés, et chaque vue donnée ne gagne QUE le profil nommé par Wilfrid |
+| ⑪ | **le cas témoin** : les 24 domaines d'écriture de l'Einsatzleiter et les 14 du QM sont inchangés, et chaque vue donnée ne gagne QUE le profil nommé par le propriétaire |
 
 ### Les assertions mordent — cinq affaiblissements soumis
 
@@ -154,13 +154,13 @@ l'épingle plutôt que de le taire.
 
 ## 5 bis. Trois bancs voisins épinglaient l'ANCIENNE matrice — mis à jour
 
-Le droit donné par Wilfrid a fait **quatre rouges** chez les voisins, dans trois
+Le droit donné par le propriétaire a fait **quatre rouges** chez les voisins, dans trois
 fichiers. Vérifié d'abord, et non supposé : les deux fichiers de `src/lib/__tests__`
 étaient **verts avant** mon correctif (66/66, `roles.js` ramené à HEAD pour la
 mesure). Ces rouges sont donc bien les miens.
 
 Aucun n'était un défaut : les trois bancs figent **à la lettre** l'état de la
-matrice tel qu'il était à leur date. Un ordre de Wilfrid prime sur une liste
+matrice tel qu'il était à leur date. Un ordre de le propriétaire prime sur une liste
 figée — ces bancs étaient devenus faux *sur la règle*, pas détecteurs d'un défaut.
 Je les ai donc mis à jour, en conservant l'intention de chaque clause.
 
@@ -185,7 +185,7 @@ tombe. Son volet **réseau** reste vert :
   `/Keine Berechtigung/`, et « un refus n'écrit rien » (`verlaufListe` vide).
 
 Ce que mon ajout a cassé, c'est la **prémisse** du banc — « il n'a pas l'écran du
-tout, donc il ne peut pas atteindre la commande ». Wilfrid a changé cette prémisse.
+tout, donc il ne peut pas atteindre la commande ». le propriétaire a changé cette prémisse.
 La règle, elle, tient : la commande du régime est refusée *à l'écran aussi*, par
 `darfDokumentRegel`, et la ligne suivante de la clause le prouve déjà. Le titre de
 la clause reste donc exact — c'est son commentaire qui a été corrigé.
@@ -281,7 +281,7 @@ mais un **bloquant**.
 `kann` mélange deux choses, « qui peut AGIR sur le Leitstand » et « qui peut le
 VOIR ». Les séparer : un `siehtLeitstand` (master, chefin, kraftstoff, **qm**)
 pour le chargement et l'affichage, et `kann` inchangé pour les gestes. Sinon le
-QM lit une file vide, et le droit de Wilfrid reste une ligne morte dans la
+QM lit une file vide, et le droit de le propriétaire reste une ligne morte dans la
 matrice.
 
 **Pourquoi ce constat n'est PAS écrit en clause de banc.** Une assertion qui
@@ -291,28 +291,28 @@ et dans `ROUTAGE.jsonl`, pas dans une clause.
 
 ---
 
-## 7. DEUX QUESTIONS POUR WILFRID — « lire » et « décider » sont deux droits
+## 7. DEUX QUESTIONS POUR LE PROPRIÉTAIRE — « lire » et « décider » sont deux droits
 
 **① L'écriture, pour le QM.** `docs/ANFORDERUNGEN-WORTLAUT.md` ne nomme **aucun**
 geste d'écriture QM sur les deux files (ses seules occurrences QM + Tank/Urlaub
 portent sur la *QM-Freigabe des Vorlagen*, que le profil détient déjà par
 `qm_freigabe`). J'ai donc posé la **lecture seule**, la portée la plus petite qui
-satisfait « acces ». **Si Wilfrid voulait que le QM *décide* un Urlaub ou valide
+satisfait « acces ». **Si le propriétaire voulait que le QM *décide* un Urlaub ou valide
 un Tankbeleg, il faut qu'il le dise : ce n'est pas dans ses mots.**
 
-**② Un droit déjà plus large que le mot.** Wilfrid a dit « voir les unterkunft ».
+**② Un droit déjà plus large que le mot.** le propriétaire a dit « voir les unterkunft ».
 La matrice donne à l'Einsatzleiter l'**ÉCRITURE** du domaine `unterkunft` depuis
 le 08.08 (`SCHREIB_BEREICHE.unterkunft`). Ce lot n'y a pas touché : **retirer** un
 droit existant n'est pas « en donner un », et personne ne m'a demandé de
 restreindre. Le fait est épinglé par la clause ⑩ pour qu'il soit lisible.
-**À arbitrer par Wilfrid : « voir » valait-il restriction, ou confirmation ?**
+**À arbitrer par le propriétaire : « voir » valait-il restriction, ou confirmation ?**
 
 ---
 
 ## 8. Hypothèses écartées
 
 - **Poser le droit dans `torWache` / `SCHREIB_BEREICHE`** — écarté : cela aurait
-  donné l'ÉCRITURE, que Wilfrid n'a pas donnée (§3).
+  donné l'ÉCRITURE, que le propriétaire n'a pas donnée (§3).
 - **Ajouter `urlaubverw` au QM** — écarté : c'est la *gestion* de l'Urlaub
   (profil `verwaltung`), donc un geste de décision, pas une lecture.
 - **Ajouter `dokumente` à l'Einsatzleiter** pour les Stammdaten — écarté : l'écran

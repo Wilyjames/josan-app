@@ -13,7 +13,7 @@ Captures : à gauche la maquette, à droite l'app (`*-maquette-app.png`) ; `app-
 | c566da7039 | Pilule « Mitteilungen » retirée ; ses lignes dans Für dich › Hinweise | team-mitteilungen-archiv (M27) |
 | b2385f8db0 | Fil vide = état vide de la palette, qui dit où écrire | team-fil-leer |
 | d420ad643b | Une émoticône par Abteilung — table partagée `src/lib/abteilungIkonen.js` (aussi pour la Dispo) | src/lib/__tests__/abteilung-ikonen |
-| 9f24eda99a | Ordre de Wilfrid : chantier d'abord, conversations par dernier message, puis annuaire « Abteilungen » | team-liste-ordnung |
+| 9f24eda99a | Ordre de le propriétaire : chantier d'abord, conversations par dernier message, puis annuaire « Abteilungen » | team-liste-ordnung |
 | e3a56e25db | « Gesendet » lit la même source que la bande (antraege de l'hôte) | team-gesendet-host |
 | 7b19ddc142 | LN, Schicht-Tausch, Vorschuss ouverts depuis Team restent dans Team (retour → Team), même service | team-ln-im-team |
 | e68e191a5c | Câblage : chaque formulaire de Team = le même appel que l'ancien écran — **table type → fonction dans l'en-tête du banc** | team-verdrahtung-spion |
@@ -49,8 +49,8 @@ Captures : à gauche la maquette, à droite l'app (`*-maquette-app.png`) ; `app-
 | Team | 38,08 % · ROUGE | brut 11,41 % · masqué T-LOGO 11,21 % · ROUGE | stable 90,48 % |
 | Heute, Plan, Stunden, Tank, Material | inchangés, VERT | inchangés, VERT | VERT |
 
-**Team ROUGE consigné « écart voulu, ordre de Wilfrid 09.11 00:1xZ » (décision de A 00:23Z)** : la porte compare à `palette/ecrans/team.png`
-(initiales, ordre de la maquette, pilule Mitteilungen, en-tête titre seul, lignes de 78). Les ordres de Wilfrid déplacent chaque rangée
+**Team ROUGE consigné « écart voulu, ordre de le propriétaire 09.11 00:1xZ » (décision de A 00:23Z)** : la porte compare à `palette/ecrans/team.png`
+(initiales, ordre de la maquette, pilule Mitteilungen, en-tête titre seul, lignes de 78). Les ordres de le propriétaire déplacent chaque rangée
 (chantier d'abord puis par dernier message, bande sous la carte, densité 72, champ de recherche) ; au bureau le volet droit montre le fil du jour
 au lieu de « Wähle einen Chat » et la liste est plus large. Aucune borne montée, rien de masqué. Avant ces ordres : Team 390 4,79 %, bureau 2,97 % masqué.
 **Sombre Team : pas d'image sombre de palette, la mesure n'est pas comparable — ignorée.**

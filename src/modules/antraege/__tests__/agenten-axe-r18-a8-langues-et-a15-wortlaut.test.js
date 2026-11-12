@@ -88,7 +88,7 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
   //
   // 04.09.2026 (ronde 6, constructeur kraftstoff+antraege) — CINQ MOTIFS
   // NEUFS, ET LEUR DETTE NOMMÉE, selon le mécanisme que ce banc a lui-même
-  // établi le 03.09 : les portes de RETOUR demandées par Wilfrid
+  // établi le 03.09 : les portes de RETOUR demandées par le propriétaire
   // (`genehmigungZuruecknehmen`, `abzugStornieren` — audit ENTSCHEIDUNGEN-
   // OHNE-RUECKWEG § 2, verdicts « IRRÉVERSIBLE » et « argent, montant non
   // corrigeable après écriture ») lèvent cinq refus VISIBLES par le
@@ -118,7 +118,7 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
   // `checkinKorrigieren` est la porte que le pointage n'avait pas : l'heure
   // du clic n'est pas toujours l'heure d'arrivée, et son écart descendait
   // dans la NOTE du Mitarbeiter sans aucun chemin de retour. Elle applique la
-  // règle posée par Wilfrid le 04.09 — rôle habilité, MOTIF obligatoire,
+  // règle posée par le propriétaire le 04.09 — rôle habilité, MOTIF obligatoire,
   // verrou du mois clos, Verlauf avant/après, cloche — et chacune de ces
   // quatre serrures parle : ses refus sont VISIBLES par l'Einsatzleitung.
   // Leur traduction vit dans `src/i18n.auto.js`, HORS de la propriété du

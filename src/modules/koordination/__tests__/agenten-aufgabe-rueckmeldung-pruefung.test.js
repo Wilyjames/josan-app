@@ -1,5 +1,5 @@
 // ============================================================
-//  04.09.2026 (20 h 00), ordre de WILFRID : « Ça doit être pareil quand une
+//  04.09.2026 (20 h 00), ordre de LE PROPRIÉTAIRE : « Ça doit être pareil quand une
 //  Aufgabe est donnée : le même cycle de suivi. Si ce n'est pas encore le cas,
 //  modifie. » — extension, cinq minutes plus tard, de l'ordre de 19 h 55 sur
 //  les Ziele (banc voisin : agenten-ziel-rueckmeldung-pruefung.test.js).
@@ -58,7 +58,7 @@ beforeEach(() => {
   setDemo(true);
   _resetDemo();
   _frageZuruecksetzen();
-  setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 afterEach(() => { _frageZuruecksetzen(); });
 
@@ -118,7 +118,7 @@ describe("① Le cycle complet, Abteilung par Abteilung", () => {
 
       // — ① LA RÜCKMELDUNG ————————————————————————————————
       const gemeldet = await koordinationRepository.todoStatus({
-        id: t.id, status: "erledigt", wer: "Wilfrid Nya", rolle });
+        id: t.id, status: "erledigt", wer: "le propriétaire", rolle });
       expect(gemeldet.status).toBe("erledigt");
       expect(gemeldet.erledigtAm, "une tâche finie porte sa date").toBeTruthy();
 
@@ -146,9 +146,9 @@ describe("① Le cycle complet, Abteilung par Abteilung", () => {
 
       // — ③ « UNZUREICHEND », AVEC CE QUI RESTE À FAIRE ————————
       await expect(koordinationRepository.todoStatus({ id: t.id, status: "unzureichend",
-        wer: "Wilfrid Nya", rolle: POSEUR })).rejects.toThrow(/nachzubessern/);
+        wer: "le propriétaire", rolle: POSEUR })).rejects.toThrow(/nachzubessern/);
       const zurueck = await koordinationRepository.todoStatus({ id: t.id, status: "unzureichend",
-        wer: "Wilfrid Nya", rolle: POSEUR, nachbesserung: "Das Foto des Belegs fehlt." });
+        wer: "le propriétaire", rolle: POSEUR, nachbesserung: "Das Foto des Belegs fehlt." });
       expect(zurueck.status).toBe("unzureichend");
       expect(zurueck.nachbesserung).toBe("Das Foto des Belegs fehlt.");
 
@@ -174,16 +174,16 @@ describe("① Le cycle complet, Abteilung par Abteilung", () => {
 
       // — ④ LA BOUCLE, PUIS L'ENDABNAHME ————————————————————
       const zweite = await koordinationRepository.todoStatus({ id: t.id, status: "erledigt",
-        wer: "Wilfrid Nya", rolle });
+        wer: "le propriétaire", rolle });
       expect(zweite.status).toBe("erledigt");
       expect(zweite.nachbesserung, "la consigne remplie ne reste pas sous les yeux").toBeNull();
       const wieder = (await glockeDispo(POSEUR)).filter((n) => n.id === `aufgabe:${t.id}:rueckmeldung`);
       expect(wieder, "deux courriers pour une seule question").toHaveLength(1);
 
       const fertig = await koordinationRepository.todoStatus({ id: t.id, status: "geprueft",
-        wer: "Wilfrid Nya", rolle: POSEUR });
+        wer: "le propriétaire", rolle: POSEUR });
       expect(fertig.status).toBe("geprueft");
-      expect(fertig.geprueftVon).toBe("Wilfrid Nya");
+      expect(fertig.geprueftVon).toBe("le propriétaire");
       const zu = (await glockeDispo(rolle)).find((n) => n.id === `aufgabe:${t.id}:${rolle}:status`);
       expect(zu.typ, "la clôture remplace le renvoi, elle ne s'empile pas").toBe("aufgabe_geprueft");
       expect(zu.text).toContain("abgeschlossen");

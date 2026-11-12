@@ -14,7 +14,7 @@
 //
 //  ② LA CORBEILLE DU TANKBELEG.
 //     `tankbelegDirektLoeschen` était un `filter` sec sur une pièce qui porte
-//     un MONTANT et la photo qui le prouve. Règle de la maison (Wilfrid,
+//     un MONTANT et la photo qui le prouve. Règle de la maison (le propriétaire,
 //     04.09) : « une suppression = corbeille + Papierkorb + wiederherstellen,
 //     jamais un filter sec sur une pièce qui porte de l'argent ou une
 //     preuve ». La porte de retour porte les cinq marques : rôle habilité,

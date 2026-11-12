@@ -1354,10 +1354,10 @@
      "id": "dokument-ansicht-r8",
      "titel": "Avec une Pflichtangabe ouverte",
      "gesten": [
-      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen »."
+      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de le propriétaire du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen »."
      ],
      "lesen": [
-      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen »."
+      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de le propriétaire du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen »."
      ]
     },
     {
@@ -1484,10 +1484,10 @@
      "id": "dokument-ansicht-r21",
      "titel": "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (dé",
      "gesten": [
-      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3)."
+      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de le propriétaire du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3)."
      ],
      "lesen": [
-      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3)."
+      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de le propriétaire du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3)."
      ]
     },
     {
@@ -5072,7 +5072,7 @@
    ],
    "tueren": [
     {
-     "weg": "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché)",
+     "weg": "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que le propriétaire n'a pas tranché)",
      "sicht": "unterkunft",
      "wirt": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
      "anker": [

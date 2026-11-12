@@ -166,12 +166,12 @@ describe("Tant que le geste n'est pas posé, les sept sont des propositions", ()
   it("les QUATRE seuils du Tankgeld ne sont PAS les sept de la clause 224", () => {
     expect(VORSCHLAG_FELDER).toHaveLength(7);
     expect(TANK_PRUEFUNG_FELDER.length).toBeGreaterThanOrEqual(4);
-    // Sans confirmation, ils citent déjà Wilfrid (Wortlaut 273) et ne portent
+    // Sans confirmation, ils citent déjà le propriétaire (Wortlaut 273) et ne portent
     // AUCUN « Vorschlag » : les confondre avec les sept est la faute que ma
     // propre sonde a failli commettre le 01.10 au matin.
     const t = tankParameterMarken({});
     expect(t.every((x) => x.marke === "bestaetigt")).toBe(true);
-    expect(t[0].text).toMatch(/Entschieden von Wilfrid am 30\.09\.2026 \(Wortlaut 273\)/);
+    expect(t[0].text).toMatch(/Entschieden von le propriétaire am 30\.09\.2026 \(Wortlaut 273\)/);
     expect(t.some((x) => /Vorschlag/.test(x.text))).toBe(false);
     // Et une confirmation de JOSAN se dit par-dessus, d'une seule lecture.
     const t2 = tankParameterMarken({ ...bestaetigungPatch(AKTEUR, "2026-10-01") });

@@ -1,6 +1,6 @@
 # LE COMPTE VIVANT DU SOMBRE ET DU RESPONSIVE (M3, le juge)
 
-Ordre de Wilfrid, 12.10 : « corrige les tous, que rien ne reste ». M6 corrige `styles.js`, M4 `src/modules/**`, K14 `src/legacy/App.jsx`. Je juge, et ce fichier est le thermomètre. La vague la plus récente en haut.
+Ordre de le propriétaire, 12.10 : « corrige les tous, que rien ne reste ». M6 corrige `styles.js`, M4 `src/modules/**`, K14 `src/legacy/App.jsx`. Je juge, et ce fichier est le thermomètre. La vague la plus récente en haut.
 
 
 ## Vague 5 · BUILD FRAIS de `227736c00` · les 85 muets jugés sur le rendu

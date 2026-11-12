@@ -1,10 +1,10 @@
 # Abgleich du concept Unterkunft et Tankgeld avec l'existant
 
 Date : 30 septembre 2026, au soir.
-Concept d'origine : docs/KONZEPT-UNTERKUNFT-TANKGELD-2026-09-30.md (transmis par Wilfrid, archivé tel quel).
+Concept d'origine : docs/KONZEPT-UNTERKUNFT-TANKGELD-2026-09-30.md (transmis par le propriétaire, archivé tel quel).
 Exigence d'origine : Wortlaut 269 (le message de la Chefin sur le Tankgeld).
 
-Le concept demande en §9 que chaque élément soit classé « déjà couvert », « à compléter » ou « ajout nécessaire », avec son point d'intégration, et que les noms proposés soient rapprochés de ceux qui existent. C'est l'objet de ce document. Wilfrid a ensuite demandé l'exécution du concept : la dernière colonne dit ce qui est construit dans ce passage (vague V1 à V5) et ce qui reste ouvert.
+Le concept demande en §9 que chaque élément soit classé « déjà couvert », « à compléter » ou « ajout nécessaire », avec son point d'intégration, et que les noms proposés soient rapprochés de ceux qui existent. C'est l'objet de ce document. le propriétaire a ensuite demandé l'exécution du concept : la dernière colonne dit ce qui est construit dans ce passage (vague V1 à V5) et ce qui reste ouvert.
 
 Les noms de fichiers sont ceux du dépôt. « Entscheidung » désigne l'onglet 🧭 Entscheidung du module Unterkunft (src/modules/unterkunft/components/UnterkunftEntscheidung.jsx, logique dans entscheidung.js). « Freigabe » désigne la carte de demande du Leitstand Kraftstoff (src/modules/kraftstoff/components/LeitstandAnfragen.jsx). La logique commune du lien Tankgeld et Unterkunft vit dans src/modules/unterkunft/tankgeld.js.
 
@@ -97,7 +97,7 @@ Rapprochement des noms, pour ne pas créer un second vocabulaire :
 | Montants déjà autorisés et versés pour la mission | ajout nécessaire | Freigabe (cumul par homme et Baustelle) | V5 |
 | Dépassement ou demande incompatible déclenche une vérification | ajout nécessaire | pruefungFehlt | V1 pour la contradiction entre un lit déjà là et un Tank quotidien ; V5 pour le dépassement du budget |
 | Décision ou exception justifiée avant la Freigabe | ajout nécessaire | Freigabe | V1 : quatre réponses possibles, la réponse entre dans la Notiz et donc au Verlauf |
-| Idem avant la publication du planning | à décider | publication du Wochenplan | non construit : bloquer la publication est une décision de conception pour Wilfrid ; l'indicateur de V2 prévient sans bloquer |
+| Idem avant la publication du planning | à décider | publication du Wochenplan | non construit : bloquer la publication est une décision de conception pour le propriétaire ; l'indicateur de V2 prévient sans bloquer |
 | Missions sans besoin : parcours habituel | déjà couvert | la carte ne change pas sous les seuils | conservé (banc ⑱) |
 
 ## 8. Cas particuliers et suivi
@@ -108,7 +108,7 @@ Rapprochement des noms, pour ne pas créer un second vocabulaire :
 | Plusieurs Baustellen proches, même séjour | ajout nécessaire | `verbund.js` (`verbundeBilden`, `verbundSignal`, `verbundTank`) ; Zuordnung reste par Baustelle | **FAIT le 01.10 (§13)** : les deux seuils se jugent sur le séjour entier et non sur un bout. Les dossiers ne sont PAS fusionnés : une décision et une Zuordnung appartiennent à une Baustelle, et choisir laquelle porterait le logement est une question de conception |
 | Départ depuis une Unterkunft actuelle | déjà couvert côté FG | startpunktVon ; logic.js `bettFuerBaustelle` | **FAIT le 01.10 (§11)** : les trois écrans de la clause 269 mesurent la route depuis le logement où l'homme dort, et un lit rattaché à un autre chantier n'éteint plus la question |
 | Jours sans travail entre deux interventions | déjà couvert | tageInFolge coupe les blocs | réutilisé |
-| Fahrgemeinschaft : carburant par véhicule, hébergement par personne | à compléter | `rolleAufTagen` (fahrgemeinschaft/logic.js) ; `tagesKosten` et `planSignal` | **FAIT le 01.10 (§12)** pour le carburant : un passager ne porte plus le prix d'une voiture qu'il ne paie pas. L'hébergement comptait déjà par personne et ne change pas. Reste posé à Wilfrid : le signal de REPOS doit-il se déclencher pour un passager ? |
+| Fahrgemeinschaft : carburant par véhicule, hébergement par personne | à compléter | `rolleAufTagen` (fahrgemeinschaft/logic.js) ; `tagesKosten` et `planSignal` | **FAIT le 01.10 (§12)** pour le carburant : un passager ne porte plus le prix d'une voiture qu'il ne paie pas. L'hébergement comptait déjà par personne et ne change pas. Reste posé à le propriétaire : le signal de REPOS doit-il se déclencher pour un passager ? |
 | Logements déjà loués : coût attribué contre dépense supplémentaire | déjà couvert | kostenJeKopf, Leerstand | réutilisé |
 | Avances et justificatifs : une seule dépense | déjà couvert | betragDerAnfrage (freigegeben, sinon Vorschlag) | réutilisé, aucun second calcul |
 | Économies prévues et constatées | à compléter | entscheidungen.js (Wirkung mesurée du Statistiker) | ouvert |
@@ -125,7 +125,7 @@ Rapprochement des noms, pour ne pas créer un second vocabulaire :
 
 ## Décisions
 
-Tranché le 30.09 au soir par Wilfrid, selon la proposition (Wortlaut 273) :
+Tranché le 30.09 au soir par le propriétaire, selon la proposition (Wortlaut 273) :
 
 1. Les seuils sont confirmés : alerte dès 150 € sur au moins deux jours, urgence dès 400 € dans la semaine, repos dès cinq jours d'affilée. Ils ne portent plus la marque « Vorschlag » (tankgeld.js, tankParameterMarken) ; JOSAN peut les changer par les paramètres.
 2. La publication du planning n'est pas bloquée par un dossier signalé. Le planning prévient ; le contrôle obligatoire reste à la Freigabe, là où l'argent part.
@@ -190,7 +190,7 @@ Dans l'ordre où ces cas coûtent de l'argent ou de la justesse :
 3. **La réévaluation ciblée avec historique** : « une demande conforme au budget ne relance pas tout le dossier ; une modification importante entraîne une réévaluation ciblée ».
 4. **Le temps de récupération entre deux horaires** : les jours d'affilée se comptent, l'intervalle entre la fin d'une Schicht et le début de la suivante ne se mesure pas encore.
 
-Et la décision qui n'appartient pas au code : **l'accès partenaire Booking ou Airbnb** pour des offres dans l'app (§4). Elle attend Wilfrid.
+Et la décision qui n'appartient pas au code : **l'accès partenaire Booking ou Airbnb** pour des offres dans l'app (§4). Elle attend le propriétaire.
 
 ## 12. Le palier du 1er octobre, suite : le carburant appartient à la voiture
 
@@ -219,13 +219,13 @@ Pour celui qui monte à côté, elle est fausse deux fois : il ne paie rien, et 
 | Sans lecture, aucune conclusion | les trois écrans | `gemessen: false` quand le magasin n'a pas répondu : on ne décide pas qu'un homme conduit lui-même faute d'avoir lu les voitures |
 | La garde | banc `w269-der-kraftstoff-gehoert-dem-wagen` (19 cas) | trois cas lisent le **source** des trois appelants |
 
-### 12.4 Ce qui reste, et ce qui appartient à Wilfrid
+### 12.4 Ce qui reste, et ce qui appartient à le propriétaire
 
 Construit : le carburant. Inchangé : **l'hébergement compte par personne** — s'il faut un lit, il en faut un pour le passager aussi, et son prix se compte par tête.
 
 **La question de conception, posée et non tranchée :** le signal de **repos** doit-il se déclencher pour un passager ? La clause 269 ④ parle de celui qui conduit (« un Mitarbeiter ne conduit pas du lundi au dimanche, chaque jour, aller et retour »), et un passager ne conduit pas. Aujourd'hui le signal se déclenche encore, avec la phrase juste. Trois réponses possibles : il se déclenche comme aujourd'hui ; il ne se déclenche plus du tout pour un passager ; il se déclenche à un seuil de jours plus élevé que pour un conducteur.
 
-Restent ouverts du §8 : plusieurs Baustellen proches dans un seul séjour, la réévaluation ciblée avec historique, le temps de récupération entre deux horaires. Et l'accès partenaire Booking ou Airbnb (§4), qui attend Wilfrid.
+Restent ouverts du §8 : plusieurs Baustellen proches dans un seul séjour, la réévaluation ciblée avec historique, le temps de récupération entre deux horaires. Et l'accès partenaire Booking ou Airbnb (§4), qui attend le propriétaire.
 
 ## 13. Le palier du 1er octobre, fin : plusieurs Baustellen proches, un seul séjour
 

@@ -79,7 +79,7 @@ export function rechtWiederFragen(bereich) {
 //  repartaient au passage suivant, sans mémoire et sans recul. Un refus qui ne
 //  réussira jamais était traité comme une panne passagère.
 //
-//  LA RÈGLE, mot pour mot celle de Wilfrid : tout refus se retient pour la
+//  LA RÈGLE, mot pour mot celle de le propriétaire : tout refus se retient pour la
 //  session, et deux essais sont séparés par un recul. Le recul grandit d'un
 //  facteur trois à chaque refus d'affilée (5 s, 15 s, 45 s, 2 min 15, 6 min 45,
 //  20 min 15) ; au septième refus d'affilée, le domaine est refusé pour la

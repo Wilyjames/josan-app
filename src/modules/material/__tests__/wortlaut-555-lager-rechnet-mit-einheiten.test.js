@@ -1,5 +1,5 @@
 // ============================================================
-//  21.10.2026 · Wortlaut 555 · Wilfrid — le Lager calcule avec ses unités,
+//  21.10.2026 · Wortlaut 555 · le propriétaire — le Lager calcule avec ses unités,
 //  et les noms de matériel qui se ressemblent sont uniformisés.
 //
 //  « il faut egalement que le laga sache calculer avec les messures..les
@@ -34,7 +34,7 @@ const woche = (...blocks) => [{ tag: "26.10-01.11.26", monday: MONTAG, blocks }]
 const lager = (art, bestand) => ({ ...KATALOG.find((a) => a.id === art), bestand });
 
 describe("① un nom se lit par sa clé, et ne se rattache qu'à UN article", () => {
-  it("les écritures de Wilfrid tombent sur la même clé", () => {
+  it("les écritures de le propriétaire tombent sur la même clé", () => {
     const sh2 = materialSchluessel("SH2 Scheibe");
     for (const n of ["Sh2 Scheiben", "sh2-scheibe", "SH 2 Sheiben", "Sh2 scheiben"]) expect(materialSchluessel(n)).toBe(sh2);
     expect(materialSchluessel("Erdungsgarnituren")).toBe(materialSchluessel("Erdungsgarnitur"));

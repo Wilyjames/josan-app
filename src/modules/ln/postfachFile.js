@@ -365,7 +365,7 @@ export const GESTEN = Object.freeze([
  *  encore sous le même domaine que le dépôt (§11 : « Le droit générique de
  *  déposer un fichier n'accorde pas automatiquement le droit d'accepter un
  *  LN »). L'écran ne simule pas un contrôle que la porte ne fait pas : il le
- *  dit, et la séparation est un arbitrage de Wilfrid (§15, délégations). */
+ *  dit, et la séparation est un arbitrage de le propriétaire (§15, délégations). */
 const NICHT_GETRENNT = new Set(["annehmen", "archivieren"]);
 
 export const RECHT_TEXT = Object.freeze({

@@ -4,12 +4,12 @@
 //
 //  L'ÉTAT DÉNONCÉ (K-1715, mesuré le 03.09 à 12h45). Chaque mesureur du
 //  pool recevait un COULOIR fabriqué par `profil-couloir.mjs` : une copie
-//  du profil Chrome MAÎTRE de Wilfrid, session vivante comprise. Supabase
+//  du profil Chrome MAÎTRE de le propriétaire, session vivante comprise. Supabase
 //  fait TOURNER le refresh token (rotation avec détection de
 //  réutilisation) : la première copie qui relève le jeton invalide celui
 //  du maître et de toutes les autres copies. D'où les « session perdue »
 //  à répétition (K-1684, K-1688, blockade K-0139) et la fenêtre
-//  d'anmeldung que Wilfrid rejouait deux fois par jour.
+//  d'anmeldung que le propriétaire rejouait deux fois par jour.
 //
 //  §1 EST POSÉ AILLEURS (banc v10.couloir-dreht-das-token) : l'outil DIT
 //  ce qu'il emporte, et sait ne PAS l'emporter (`--ohne-sitzung`).
@@ -22,7 +22,7 @@
 //
 //  LA LIGNE À NE PAS FRANCHIR, ET C'EST ELLE QUE CE BANC GARDE : le
 //  profil MAÎTRE ne se connecte JAMAIS par le coffre en automatique.
-//  C'est le geste de Wilfrid (fenetre-anmeldung.mjs). La décision « se
+//  C'est le geste de le propriétaire (fenetre-anmeldung.mjs). La décision « se
 //  connecter ou non » est donc une fonction PURE et exportée — on
 //  l'appelle ici sur ses quatre cas au lieu de lire du code et d'espérer.
 // ============================================================
@@ -108,7 +108,7 @@ describe("K-1715 §2 · qui se connecte tout seul, et qui ne le fait jamais", ()
     expect(d.grund).toMatch(/K-1715 §2/);
   });
 
-  it("⑤ LE MAÎTRE : JAMAIS. Aucune carte de couloir → c'est le geste de Wilfrid, pas celui du coffre", () => {
+  it("⑤ LE MAÎTRE : JAMAIS. Aucune carte de couloir → c'est le geste de le propriétaire, pas celui du coffre", () => {
     // Le profil maître tel qu'il est sur le disque : un profil Chrome, et
     // aucun JOSAN-COULOIR.json — c'est précisément ce qui le distingue.
     const maitre = join(heim, "JosanV10", "profil");
@@ -117,7 +117,7 @@ describe("K-1715 §2 · qui se connecte tout seul, et qui ne le fait jamais", ()
     expect(karte, "le maître ne porte aucune carte").toBe(null);
     expect(befund).toMatch(/aucune carte de couloir/);
     const d = anmeldungImFensterErlaubt({ profil: maitre, zustand: "anmeldeformular", karte, coffre: true });
-    expect(d.ja, "un instrument ne se connecte JAMAIS à la place de Wilfrid").toBe(false);
+    expect(d.ja, "un instrument ne se connecte JAMAIS à la place de le propriétaire").toBe(false);
     expect(d.grund).toMatch(/profil MAITRE/);
     expect(d.grund, "et le geste juste est nommé sur place").toMatch(/fenetre-anmeldung\.mjs/);
   });

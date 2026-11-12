@@ -94,7 +94,7 @@ async function main(argv) {
   // Cloud K9 (mesure du 21.10, lot 0) : `channel: "chrome"` suppose un Google
   // Chrome systeme absent de ce conteneur ; `resoudreCheminChromium()` trouve
   // le binaire Chromium deja installe sous PLAYWRIGHT_BROWSERS_PATH. `undefined`
-  // laisse Playwright choisir seul (poste avec un vrai Chrome, ex. Wilfrid).
+  // laisse Playwright choisir seul (poste avec un vrai Chrome, ex. le propriétaire).
   const executablePath = resoudreCheminChromium();
   const browser = await chromium.launch(executablePath ? { headless: !flag("visible"), executablePath } : { headless: !flag("visible"), channel: "chrome" });
   const resultats = [];

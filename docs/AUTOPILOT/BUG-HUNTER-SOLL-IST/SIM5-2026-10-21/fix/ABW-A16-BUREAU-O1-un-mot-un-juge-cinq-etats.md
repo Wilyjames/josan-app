@@ -2,7 +2,7 @@
 
 **Lot** O1 « la coque » · **branche** `sim5/korrektur-o1` · 22.10.2026
 **Périmètre étendu par écrit** (coordination principale, par délégation de
-Wilfrid) à `bestaetigung/logic.js`, `UnbestaetigtBoard.jsx`,
+le propriétaire) à `bestaetigung/logic.js`, `UnbestaetigtBoard.jsx`,
 `verwaltung/components/BestaetigungenTab.jsx`, `verwaltung/bestaetigungenAkte.js`.
 **Banc** `src/__tests__/sim5-a16-bureau-ein-wort-ein-richter-fuenf-zustaende.test.js`
 — **rouge 14/18, vert 18/18**.

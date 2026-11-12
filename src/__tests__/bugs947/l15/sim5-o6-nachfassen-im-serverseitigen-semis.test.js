@@ -5,7 +5,7 @@
 //  SCHREIB_BEREICHE.nachfassen) et la matrice COTE SERVEUR ne le connaissait
 //  pas — 101 paires semees contre 102 dans le code. ET C'ETAIT DU MAUVAIS
 //  COTE : la porte REST aurait REFUSE au QM, en silence, le seul geste
-//  d'ecriture que Wilfrid lui donne (21 h 05 : « pointer cela pour que ca
+//  d'ecriture que le propriétaire lui donne (21 h 05 : « pointer cela pour que ca
 //  soit rapidemnt fait »), apres que l'ecran le lui a propose.
 //
 //  CE BANC PORTE SON PROPRE AVANT/APRES. La clause ② rejoue toutes les
@@ -79,7 +79,7 @@ describe("O6 · nachfassen dans le semis serveur", () => {
     expect(semes).toEqual([...SCHREIB_BEREICHE.nachfassen.standard].sort());
     // Et il est dit en clair, pour qu'un lecteur du banc voie CE que la
     // migration accorde sans avoir a ouvrir roles.js : la liste de
-    // l'Audit-Mappe, l'autre outil que Wilfrid donne au QM.
+    // l'Audit-Mappe, l'autre outil que le propriétaire donne au QM.
     expect(semes).toEqual(["chefin", "master", "qm"]);
   });
 
@@ -108,7 +108,7 @@ describe("O6 · nachfassen dans le semis serveur", () => {
     const sql = fs.readFileSync(`${MIG}/${MIENNE}`, "utf8");
     const corps = sql.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
     // On mesure l'ENSEMBLE des valeurs inserees, pas leur nombre : epingler un
-    // compte se perimerait au premier porteur ajoute par un mot de Wilfrid,
+    // compte se perimerait au premier porteur ajoute par un mot de le propriétaire,
     // alors que la garantie a tenir est « aucun AUTRE domaine, aucune AUTRE
     // clef ». (Ma premiere version comptait deux `nachfassen` ; il y en a
     // quatre — un dans la matrice, trois dans les standards. Le compte etait

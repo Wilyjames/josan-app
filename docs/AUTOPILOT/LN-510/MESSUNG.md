@@ -1,6 +1,6 @@
 # Wortlaut 510 · la signature manquait sur l'écran du document (08.10.2026)
 
-Les mots de Wilfrid, 14 h 56, avec la capture de son téléphone en production sur un vrai compte Mitarbeiter : « On ne peut tjts pas unterschreiben...regarde a l ecran..ce n est pas possible. Il ya pas d ecran ». La capture : un Tagesnachweis/Protokoll Personal (FSG, formulaire FWD), cinq lignes, le lecteur en « C », « Noch zu ergänzen · 3 » (A-Nr., interne Nr. / Objektnr.), les trois boutons de l'aperçu, et aucun geste de signature.
+Les mots de le propriétaire, 14 h 56, avec la capture de son téléphone en production sur un vrai compte Mitarbeiter : « On ne peut tjts pas unterschreiben...regarde a l ecran..ce n est pas possible. Il ya pas d ecran ». La capture : un Tagesnachweis/Protokoll Personal (FSG, formulaire FWD), cinq lignes, le lecteur en « C », « Noch zu ergänzen · 3 » (A-Nr., interne Nr. / Objektnr.), les trois boutons de l'aperçu, et aucun geste de signature.
 
 ## L'état reproduit
 

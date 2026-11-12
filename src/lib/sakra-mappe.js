@@ -263,7 +263,7 @@ export function checklisteDerBaustelle(quelle) {
 /**
  *  07.10.2026 — LA CHECKLISTE DE LA SCHICHT, LUE DANS SON DOCUMENT.
  *
- *  LE FAIT, signalé par Wilfrid (« même checkliste n'existe pas chez
+ *  LE FAIT, signalé par le propriétaire (« même checkliste n'existe pas chez
  *  franknami ») et mesuré : la section lisait `quellen.checkliste`, et AUCUN
  *  appelant ne la donne. Elle disait donc « nicht gemessen » à tout le monde,
  *  toujours — une clé lue que personne n'écrit. Or la Checkliste existe :
@@ -549,7 +549,7 @@ export function dokumenteDerSchicht(data, e, dokumente, person) {
 // ============================================================
 //  02.10.2026 — LES DOCUMENTS À SIGNER, TOUTES DATES CONFONDUES.
 //
-//  ÉLARGI AU-DELÀ DU LN sur le second constat de Wilfrid : « même checkliste
+//  ÉLARGI AU-DELÀ DU LN sur le second constat de le propriétaire : « même checkliste
 //  n existe pas chez franknami ». La cause est la même pour les trois : la
 //  Mappe « Heute » ne montre ses documents QUE pour la Schicht du jour. Une
 //  personne sans Schicht aujourd'hui (« Für heute steht keine Schicht in
@@ -557,7 +557,7 @@ export function dokumenteDerSchicht(data, e, dokumente, person) {
 //  Kontrolle. Cette liste prend les trois modèles que la maison sait nommer
 //  (`wortDerVorlage`) ; un modèle inconnu n'y entre pas.
 //
-//  LE FAIT, signalé par Wilfrid : « celui qui reçoit le Leistungsnachweis
+//  LE FAIT, signalé par le propriétaire : « celui qui reçoit le Leistungsnachweis
 //  a-t-il un écran pour gérer et pour signer ? » Non. Mesuré dans la source :
 //   · l'écran « Leistungsnachweise » de la Sakra (SakraLnBereich) est le
 //     circuit d'AOÛT. Son hook lit `["ln","state"]`, les DÉPÔTS photo ou

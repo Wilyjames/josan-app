@@ -2,8 +2,8 @@
 //  V10 · LE COFFRE (Wortlaut 181, Q19 branche b, 27.08 soir) — LE
 //  MOTEUR SE CONNECTE SEUL, avec les MEMES GARDES que la v6.
 //
-//  Decision de Wilfrid, verbatim : « q19 le moteur doit se connecter
-//  seul ». La doctrine du n°364 ne change pas pour Wilfrid — la
+//  Decision de le propriétaire, verbatim : « q19 le moteur doit se connecter
+//  seul ». La doctrine du n°364 ne change pas pour le propriétaire — la
 //  fenetre-anmeldung.mjs reste disponible, c'est toujours SON geste
 //  s'il prefere l'ouvrir lui-meme. Mais quand le moteur trouve le
 //  profil V10 sans session, il ne se contente plus d'attendre : il
@@ -82,7 +82,7 @@ mkdirSync(PROFIL, { recursive: true });
 // Ctrl+V simule via CDP ne colle rien non plus), quelle que soit la
 // permission accordee. Seule une fenetre reelle recoit le collage —
 // la meme raison pour laquelle fenetre-anmeldung.mjs est deja visible.
-// L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid) : un seul Chrome vit
+// L'ECLUSE DU NAVIGATEUR (29.08, decision de le propriétaire) : un seul Chrome vit
 // a la fois. La machine a 7,2 Go et six mesureurs n'y tiennent pas ; le
 // worker qui manque de memoire renonce a l'ecran et lit du code a la place.
 {

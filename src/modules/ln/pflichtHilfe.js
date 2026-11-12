@@ -1,7 +1,7 @@
 // ============================================================
 //  W2 · 26.10.2026 — LA VORBEREITUNG NE BLOQUE PLUS JAMAIS.
 //
-//  Wilfrid : « on doit pouvoir faire le vorbereitung et corriger les erreurs
+//  le propriétaire : « on doit pouvoir faire le vorbereitung et corriger les erreurs
 //  dans la suite pendant le vorbereitung..il doit plus avoir de blocage » et
 //  « on doit toujours pouvoir alles vorbereiten dans tous les cas ».
 //

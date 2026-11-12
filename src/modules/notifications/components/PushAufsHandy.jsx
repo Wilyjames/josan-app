@@ -1,5 +1,5 @@
 // ============================================================
-//  LAUF 4 · rappels-push · P3 (06.11.2026, Wilfrid : « ok fait p3 et p4 »)
+//  LAUF 4 · rappels-push · P3 (06.11.2026, le propriétaire : « ok fait p3 et p4 »)
 //  « AUFS HANDY HOLEN ». Am PC kommt der Push nur bei offenem Browser an,
 //  und ein geteilter PC trägt den Push eines einzigen Kontos. Das Ziel ist
 //  das HANDY : am PC, solange das Konto kein Handy mit Push hat, ein QR-Code

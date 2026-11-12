@@ -1,5 +1,5 @@
 // ============================================================
-//  08.11.2026 · MA-DESIGN (A 15:43Z, DÉCIDÉ) — remplace la règle L3 (36b808c3a5, 07.11, prise d'une démo, pas de Wilfrid) :
+//  08.11.2026 · MA-DESIGN (A 15:43Z, DÉCIDÉ) — remplace la règle L3 (36b808c3a5, 07.11, prise d'une démo, pas de le propriétaire) :
 //  c'est l'IMAGE qui fait foi (heute-nach.png). Une PSA ou une Präsenz jamais confirmée reste DUE après la fin de la
 //  Schicht ; ce qui disparaît, c'est seulement ce qui a été FAIT.
 //  ① Schicht 07:00–15:00, il est 16:00 (nach), PSA et Präsenz non faites : les deux lignes restent dans « Für dich » ;

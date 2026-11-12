@@ -72,7 +72,7 @@ function BudgetBalken({ stand }) {
     <>
       <div className="pj-balken" title={`${euro(stand.verbraucht)} / ${euro(stand.gesamt)}${herkunft}`}>
         <div className={"pj-fuell " + stand.stufe} style={{ width: breite + "%" }} />
-        {/* 04.09.2026, règle (4) de Wilfrid · audit des cadres, point 7 :
+        {/* 04.09.2026, règle (4) de le propriétaire · audit des cadres, point 7 :
             `.pj-balken` a une hauteur fixe de 22 px et `overflow:hidden`.
             La FAMILLE 6 donne l'ellipse — une ellipse sans `title` cache
             le chiffre au lieu de le couper proprement. Le texte entier
@@ -98,7 +98,7 @@ function IstKopf({ ist }) {
 }
 
 /** ============================================================
- *  04.09.2026, ronde « formatage » (Wilfrid, 17 h 20, capture de la liste
+ *  04.09.2026, ronde « formatage » (le propriétaire, 17 h 20, capture de la liste
  *  des huit projets) — « PROJEKTE & NACHTRÄGE (8) doit être mieux formaté ».
  *
  *  Ce qu'on lisait : un titre, « Kein Budget gesetzt » en gris, et tout au
@@ -280,7 +280,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     return schreibGeste(() => projekteRepository.aendern(projekt.id, patch, akteur), toast);
   };
   // ============================================================
-  //  04.09.2026, règle (1) de Wilfrid · audit A1-13 — LE « × » QUI
+  //  04.09.2026, règle (1) de le propriétaire · audit A1-13 — LE « × » QUI
   //  DÉPLAÇAIT UN BUDGET SANS UN MOT.
   //
   //  Les deux croix de « BAUSTELLEN DES PROJEKTS » appelaient `sollSetzen`
@@ -321,7 +321,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     const nomme = projekt.titel || projekt.pnr || projekt.id;
     const a = await frage({
       titel: tt("Projekt wirklich löschen?"), text: nomme, gefahr: true,
-      // 04.09.2026, règle (1) de Wilfrid · audit A2-37 : « le plus proche de
+      // 04.09.2026, règle (1) de le propriétaire · audit A2-37 : « le plus proche de
       // la conformité de toute l'app — il manque littéralement une phrase ».
       // `projekteRepository.loeschen` n'a pas de Papierkorb (audit §0.3) :
       // le projet et ses Nachträge ne reviennent pas. La ligne du Verlauf
@@ -340,7 +340,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       setOffenId(null); setAufgeklappt(null);
       toast && toast(tt("Projekt gelöscht ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
-  }; const projektArchivieren = async () => { const zurueck = !!projekt.archiviert; const a = await frage({ titel: tt(zurueck ? "Projekt aus dem Archiv holen?" : "Projekt archivieren?"), text: projekt.titel || projekt.pnr || projekt.id, details: tt(zurueck ? "Das Projekt erscheint wieder in der Liste, sein LV-Alarm läuft wieder." : "Das Projekt verschwindet aus der Liste und sein LV-Alarm schweigt. Nichts wird gelöscht — „Archiv anzeigen“ holt es zurück."), okLabel: tt(zurueck ? "Zurückholen" : "Archivieren"), gefahr: !zurueck }); if (!a) return; try { await projekteRepository.aendern(projekt.id, zurueck ? { archiviert: false, archiviertAm: null, archiviertVon: null } : { archiviert: true, archiviertAm: new Date().toISOString(), archiviertVon: akteur || null }, akteur); if (!zurueck) { setOffenId(null); setAufgeklappt(null); } toast && toast(tt(zurueck ? "Projekt zurückgeholt ✓" : "Projekt archiviert ✓")); } catch (e) { toast && toast(e.message, "err"); } };   // audit 10.11 (ln m1, décision Wilfrid) : archiver CACHE, ne supprime jamais, et se défait
+  }; const projektArchivieren = async () => { const zurueck = !!projekt.archiviert; const a = await frage({ titel: tt(zurueck ? "Projekt aus dem Archiv holen?" : "Projekt archivieren?"), text: projekt.titel || projekt.pnr || projekt.id, details: tt(zurueck ? "Das Projekt erscheint wieder in der Liste, sein LV-Alarm läuft wieder." : "Das Projekt verschwindet aus der Liste und sein LV-Alarm schweigt. Nichts wird gelöscht — „Archiv anzeigen“ holt es zurück."), okLabel: tt(zurueck ? "Zurückholen" : "Archivieren"), gefahr: !zurueck }); if (!a) return; try { await projekteRepository.aendern(projekt.id, zurueck ? { archiviert: false, archiviertAm: null, archiviertVon: null } : { archiviert: true, archiviertAm: new Date().toISOString(), archiviertVon: akteur || null }, akteur); if (!zurueck) { setOffenId(null); setAufgeklappt(null); } toast && toast(tt(zurueck ? "Projekt zurückgeholt ✓" : "Projekt archiviert ✓")); } catch (e) { toast && toast(e.message, "err"); } };   // audit 10.11 (ln m1, décision le propriétaire) : archiver CACHE, ne supprime jamais, et se défait
   const erfassen = async (k) => {
     try {
       const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: k.ref, typ: k.typ,
@@ -483,7 +483,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               du budget, l'en-tête porte le titre et les jetons du Kasten,
               la ligne méta aligne Budget · Soll · Ist · Abweichung, et le
               bloc de droite met le montant consommé de tous les projets sur
-              la MÊME colonne. Ce que Wilfrid voyait avant : trois faits de
+              la MÊME colonne. Ce que le propriétaire voyait avant : trois faits de
               rangs différents empilés sur une ligne, rien d'alignable.
               ============================================================ */}
           <div className="kf-liste pj-abstand" data-pj-teil="projekte">
@@ -725,7 +725,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           <div className="kf-liste pj-abstand"><BudgetBalken stand={stand} /></div>
           {/* n°116 — l'alerte de PILOTAGE, à côté du budget qu'elle commente.
               Elle informe ; elle ne propose plus de facturer un avenant.
-              (Décision Wilfrid du 13.08, en jouant S-100.) */}
+              (Décision le propriétaire du 13.08, en jouant S-100.) */}
           {budgetWarnung && (
             /* Pas un `wchip` : celui-ci passe la phrase en CAPITALES, et une
                ligne entière de majuscules crie — précisément ce qu'on vient de
@@ -1114,7 +1114,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 {darfSchreiben && naechste.some((s) => s === "genehmigt" || s === "abgelehnt" || s === "storniert") && (   /* AUD-D14-005 : le storno demande son motif */
                   <label className="lbl pj-abstand">
                     {tt("Grund der Entscheidung (Pflicht bei Ablehnung)")}
-                    {/* 04.09.2026, règle (3) de Wilfrid · audit des champs,
+                    {/* 04.09.2026, règle (3) de le propriétaire · audit des champs,
                         territoire 5 : ce champ n'avait AUCUNE className —
                         ni bordure, ni rayon, ni padding, ni la police de la
                         maison, à côté de boutons `.btn-ghost`. Le motif d'un

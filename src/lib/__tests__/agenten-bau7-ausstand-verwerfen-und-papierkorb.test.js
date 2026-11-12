@@ -66,7 +66,7 @@ const laden = async () => {
   return { S, V };
 };
 
-/** L'état exact que Wilfrid a à l'écran : une saisie que le serveur a dit NON. */
+/** L'état exact que le propriétaire a à l'écran : une saisie que le serveur a dit NON. */
 async function verweigerteEingabe(S, wert = { grundlohn: 14.5 }) {
   U.zustand.verweigert = SCHLUESSEL;
   await expect(S.sSet(SCHLUESSEL, wert), "un 403 doit remonter à l'appelant").rejects.toThrow();
@@ -74,7 +74,7 @@ async function verweigerteEingabe(S, wert = { grundlohn: 14.5 }) {
   const e = S.ausstehendeSchreibungen().find((x) => x.key === SCHLUESSEL);
   expect(e, "la saisie refusée doit attendre dans la file").toBeTruthy();
   expect(e.grund).toBe("verweigert");
-  // 22.10.2026 (Wilfrid : « tout automatiquement, sans OK ») : elle n'attend
+  // 22.10.2026 (le propriétaire : « tout automatiquement, sans OK ») : elle n'attend
   // plus un geste ; le prochain envoi la retente une fois, puis la pose seul à
   // la corbeille. La corbeille à la main, ci-dessous, reste ouverte.
   expect(e.wartetAufBestaetigung).toBe(false);

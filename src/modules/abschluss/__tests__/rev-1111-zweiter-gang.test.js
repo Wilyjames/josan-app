@@ -1,5 +1,5 @@
 // ============================================================
-//  REVUE 11.11.2026 · second tour (délégation de Wilfrid du 10.11, via le
+//  REVUE 11.11.2026 · second tour (délégation de le propriétaire du 10.11, via le
 //  chef de groupe 2) — trois points tranchés, un banc de comportement chacun.
 //
 //  T2 · Le mois courant se lit à BERLIN dans le dépôt, comme à l'écran. Le

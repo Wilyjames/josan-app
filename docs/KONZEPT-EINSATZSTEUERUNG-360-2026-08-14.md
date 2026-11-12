@@ -1,7 +1,7 @@
 # Dynamische Einsatzsteuerung 360° — concept optimisé
-### 14.08.2026 · révision du concept de Wilfrid à la lumière de l'app réelle
+### 14.08.2026 · révision du concept de le propriétaire à la lumière de l'app réelle
 
-> **Statut de ce document.** Ce n'est PAS le Wortlaut. Le texte de Wilfrid du 14.08
+> **Statut de ce document.** Ce n'est PAS le Wortlaut. Le texte de le propriétaire du 14.08
 > reste l'exigence ; ce document ne fait que dire, pour chacun de ses points, ce que
 > l'app sait déjà faire, ce qui coûterait cher pour rien, et ce qui doit changer de
 > forme pour tenir dans cette application-ci. Si ce concept doit faire foi, il entre
@@ -359,7 +359,7 @@ Trois exigences à ajouter :
 3. **Co-décision.** Un système qui note la performance et pilote l'attribution du
    travail relève probablement du § 87 (1) 6 BetrVG s'il y a un Betriebsrat, et de
    l'art. 22 RGPD. Ce n'est pas une question technique : c'est une décision de
-   Wilfrid, à prendre avant que l'écran existe, pas après.
+   le propriétaire, à prendre avant que l'écran existe, pas après.
 
 ---
 
@@ -728,7 +728,7 @@ contraintes de conception, toutes tenables sans rien perdre :
 5. **Le classement n'est jamais le motif d'une conséquence négative.** Il sert à
    choisir qui travaille, pas à justifier qui ne travaille pas.
 
-Reste une action, et elle est pour Wilfrid, pas pour le code : **s'il y a un
+Reste une action, et elle est pour le propriétaire, pas pour le code : **s'il y a un
 Betriebsrat, ce document lui est présenté avant que l'écran existe.** Un système qui
 note la performance et oriente l'attribution du travail est très probablement
 co-décisionnel (§ 87 (1) 6 BetrVG) ; le vérifier coûte une réunion, le découvrir après

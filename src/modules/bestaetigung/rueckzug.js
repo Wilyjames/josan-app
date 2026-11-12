@@ -2,7 +2,7 @@
 //  rueckzug.js — LA CONFIRMATION DÉFAITE, TELLE QUE LE MITARBEITER LA LIT.
 //
 //  TRAIN 9 · lot rueckzug-sagt-sich-dem-ma (24.10.2026). Plainte d'un
-//  Mitarbeiter, relayée par Wilfrid : « Quand je confirme le Schicht sa prend
+//  Mitarbeiter, relayée par le propriétaire : « Quand je confirme le Schicht sa prend
 //  Apres sa remet Non confirmer ».
 //
 //  La ré-conciliation d'absence (`abwesenheitAbgleichen`, repository.js)

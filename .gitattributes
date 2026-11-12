@@ -1,4 +1,4 @@
-# 10.09.2026 — LF partout, décidé par Wilfrid. Un worktree fraîchement créé
+# 10.09.2026 — LF partout, décidé par le propriétaire. Un worktree fraîchement créé
 # sortait en CRLF (core.autocrlf) et six bancs cassaient (« Invalid or
 # unexpected token ») alors que l'index est LF à 100 %. Les binaires sont
 # nommés pour qu'aucune conversion ne les touche.

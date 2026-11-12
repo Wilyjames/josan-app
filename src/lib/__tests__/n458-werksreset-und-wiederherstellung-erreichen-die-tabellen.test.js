@@ -2,7 +2,7 @@
 //  n°458 — LA SORTIE D'USINE ET LA RESTAURATION ATTEIGNENT LES TABLES,
 //          ET LA PREUVE N'EXISTAIT NULLE PART.
 //
-//  D'OÙ VIENT CE BANC. Décision ⑩ de Wilfrid, 24.09.2026 : « corriger d'abord
+//  D'OÙ VIENT CE BANC. Décision ⑩ de le propriétaire, 24.09.2026 : « corriger d'abord
 //  (la sortie d'usine et la restauration doivent atteindre les tables), PUIS
 //  lever la marque de divergence avec son motif ». La marque, posée par la
 //  migration k2 le 12.09 avec le motif « la sortie d'usine et la restauration
@@ -37,7 +37,7 @@
 //
 //  CE QUE CE BANC NE DIT PAS : que la marque du 12.09 peut être levée. Il dit
 //  que sa CAUSE est corrigée et gardée. La lever reste la signature de
-//  Wilfrid, avec son motif — après ce banc, jamais avant.
+//  le propriétaire, avec son motif — après ce banc, jamais avant.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../storage.js";

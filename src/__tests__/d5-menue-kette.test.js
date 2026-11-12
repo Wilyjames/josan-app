@@ -46,7 +46,7 @@ describe("D5 — l'entrée « Entscheidungen », la seule vue neuve du concept",
 
   // 01.10.2026 · QM3 — UN TROISIÈME PROFIL L'A REÇUE, ET PAR ÉCRIT.
   //  Le n°60 ne dit pas « deux profils », il dit que personne n'ouvre une vue
-  //  sans la parole de Wilfrid. La clause 287 porte cette parole pour le
+  //  sans la parole de le propriétaire. La clause 287 porte cette parole pour le
   //  Qualitätsmanager, en toutes lettres : « une règle PEUT le nommer
   //  propriétaire d'un fait … Sa file s'ouvre par défaut sur "Meine" ». Une
   //  file qui s'ouvre suppose un écran pour l'ouvrir.
@@ -60,7 +60,7 @@ describe("D5 — l'entrée « Entscheidungen », la seule vue neuve du concept",
     qm: "la clause 287, seconde décision : sa file s'ouvre sur « Meine »",
   });
 
-  it("elle n'est ouverte À PERSONNE QUE LA PAROLE DE WILFRID NE NOMME — n°60", () => {
+  it("elle n'est ouverte À PERSONNE QUE LA PAROLE DE LE PROPRIÉTAIRE NE NOMME — n°60", () => {
     for (const drole of Object.keys(DISPO_ALLOW)) {
       if (PAR_CLAUSE[drole]) continue;
       expect(DISPO_ALLOW[drole], drole).not.toContain("entscheidungen");
@@ -124,7 +124,7 @@ describe("D5 ① — le compteur du menu est celui de la file, sur un monde inve
 
   it("une source mesurée donne un chiffre, et c'est LUI que la pastille écrit", () => {
     const z = zaehlerFuerMenue("chefin", WELT);
-    // 01.10.2026 · Wilfrid : la pastille compte les CAS. Trois Schichten non
+    // 01.10.2026 · le propriétaire : la pastille compte les CAS. Trois Schichten non
     // confirmées s'écrivent « 3 » ; le « 1 » d'avant comptait l'entrée de la
     // file, pas les Schichten.
     expect(z.unbest, "la file ne compte pas les Bestätigungen mesurées").toBe(3);
@@ -140,7 +140,7 @@ describe("D5 ① — le compteur du menu est celui de la file, sur un monde inve
     expect(z.material, "une source non lue vaut zéro").toBeNull();
     const p = menueZaehler("material", z, {});
     expect(p.zahl).toBeNull();
-    // 01.10.2026 · Wilfrid : un « — » permanent sur huit menus n'avertissait
+    // 01.10.2026 · le propriétaire : un « — » permanent sur huit menus n'avertissait
     // plus de rien. Le `null` reste (le compteur ne se déguise pas en zéro) ;
     // c'est l'affichage qui se tait.
     expect(zaehlerAnzeige(p)).toBeNull();
@@ -179,7 +179,7 @@ describe("D5 — la coque appelle les fonctions nommées, pas une copie locale",
     // liste exacte de ce qu elle importe.
     expect(APP).toMatch(/zaehlerFuerMenue, zaehlerUnvollstaendig(, [\w, ]+)? \} from "\.\.\/lib\/entscheidungen\.js"/);
     expect(APP).toMatch(/weltFuerKoordination \} from "\.\.\/modules\/koordination\/sichten\.js"/);
-    // 05.11.2026 (K3, ordre de Wilfrid) : la prod a ajouté `anzeigeAnwenderMelden` EN FIN de cet
+    // 05.11.2026 (K3, ordre de le propriétaire) : la prod a ajouté `anzeigeAnwenderMelden` EN FIN de cet
     // import ; l'ancienne épingle exigeait `lokalesMenueSchreiben }` en dernier. La règle reste celle
     // de la l.177-179 — les VRAIES fonctions, pas la liste exacte — et se lit désormais sur l'ARBRE :
     // un import écrit en commentaire ne compte pas, et une copie locale (déclarateur, fonction,

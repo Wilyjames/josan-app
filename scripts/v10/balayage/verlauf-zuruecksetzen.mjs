@@ -1,6 +1,6 @@
 // ============================================================
 //  V10 · BALAYAGE — REMETTRE À ZÉRO LE VERLAUF « WER HAT WAS GETAN »
-//  (ordre de Wilfrid du 12.09.2026, Wortlaut 196).
+//  (ordre de le propriétaire du 12.09.2026, Wortlaut 196).
 //
 //  Ce fichier ne change AUCUNE règle de l'application : le journal reste
 //  append-only pour tout le monde, et l'écran Verlauf n'a toujours aucun
@@ -89,7 +89,7 @@ export function backupKey(stempel) { return `${BACKUP_PRAEFIX}:${stempel}`; }
 
 /** Le motif que l'audit et l'acte fondateur portent, mot pour mot. */
 export function grundText(wortlaut) {
-  return `Zurücksetzen auf Anordnung von Wilfrid (12.09.2026, Wortlaut 196): „${wortlaut}“`;
+  return `Zurücksetzen auf Anordnung von le propriétaire (12.09.2026, Wortlaut 196): „${wortlaut}“`;
 }
 
 /** L'entrée d'AUDIT (`state:admin_reset_audit`), dans la forme de
@@ -224,8 +224,8 @@ async function photosListe(jeton, ref) {
     `select key, length(value) as bytes from ${APP_STATE} where key like ${sqlText(BACKUP_PRAEFIX + ":%")} order by key`), "photos");
 }
 /** La personne qui ordonne le geste — nommée, jamais un rôle ni une adresse
- *  (n°159 : le journal nomme un être humain). L'ordre est de Wilfrid. */
-const WER = "Wilfrid";
+ *  (n°159 : le journal nomme un être humain). L'ordre est de le propriétaire. */
+const WER = "le propriétaire";
 
 const kurz = (ts) => (ts ? String(ts).replace("T", " ").slice(0, 19) : "—");
 function journalDrucken(name, j) {

@@ -83,13 +83,13 @@ describe("KOMM-2 · le panneau et le rail", () => {
     expect(TEAM_RAIL.some((r) => /antr/i.test(r.k))).toBe(false);
     const app = readFileSync("src/legacy/App.jsx", "utf8");
     expect(app).not.toContain("DispoAnforderungen");
-    // K1 → KOMM-DESIGN (maquette de Wilfrid, 08.11) : le rail est celui de la maquette (nav.rail de team-app.html),
+    // K1 → KOMM-DESIGN (maquette de le propriétaire, 08.11) : le rail est celui de la maquette (nav.rail de team-app.html),
     // le panneau « Anforderung » prend la place de la liste (colonne .left), jamais au-dessus du chat.
     const chat = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
     expect(chat).toContain('<nav className="rail" id="rail"');
     expect(chat).toContain('{rb("outbox", "Anforderungen", null, "Anforderung")}');
     expect(chat).toMatch(/panel === "outbox"\) links = [\s\S]*<DispoAnforderungen /);
-    // A 08.11 : depuis le plein écran de Team (KOMM-11 a979ba37bb, décision de Wilfrid), la colonne porte d'abord la
+    // A 08.11 : depuis le plein écran de Team (KOMM-11 a979ba37bb, décision de le propriétaire), la colonne porte d'abord la
     // barre « Zurück » + pastilles, puis la même liste.
     expect(chat).toContain('<aside className="left" id="left" aria-label={tt("Chats")}><VollbildLeiste />{links}</aside>');
   });

@@ -1,6 +1,6 @@
 # SIM5 · Couverture de l'Ist — consolidée au 25.10.2026
 
-Commandé par Wilfrid le 25.10 : dire exactement ce qui a été mesuré et ce qui ne
+Commandé par le propriétaire le 25.10 : dire exactement ce qui a été mesuré et ce qui ne
 l'a pas été, sur tout le périmètre de la simulation (`paket/00-SOURCE-SIMULATION.pdf`,
 39 pages, et son référentiel dérivé). Ce document **rassemble** — il ne mesure
 rien lui-même. Aucun accès staging, aucun test modifié, aucune mesure d'écran :
@@ -277,11 +277,11 @@ WAGES-C
 
 | Écart candidat | Branche porteuse | État |
 |---|---|---|
-| `S063-M04` — « Problem melden » (Unterkunft) écrit réellement sans logement assigné | `sim5-remesure-s1c@7b2319393` (25.10) | **SOLL_TO_DECIDE** : deux lectures possibles (écart ou choix assumé), rendu à d2/Wilfrid avec recommandation de S1C, pas encore tranché. Défaut annexe noté : aucune déduplication au double clic (relève de X07/X08). |
+| `S063-M04` — « Problem melden » (Unterkunft) écrit réellement sans logement assigné | `sim5-remesure-s1c@7b2319393` (25.10) | **SOLL_TO_DECIDE** : deux lectures possibles (écart ou choix assumé), rendu à d2/le propriétaire avec recommandation de S1C, pas encore tranché. Défaut annexe noté : aucune déduplication au double clic (relève de X07/X08). |
 | `ABW-CANDIDAT-ASSISTENT-URLAUB-STORNIERT-01` — bandeau Assistant persistant sur un Urlaub STORNIERT (M02) | `sim5-remesure-s1b@0d2ae156f` (24.10) | Candidat, cause probable nommée (`antragOffen()` ne reconnaît pas `storniert` comme fermé), pas contre-vérifié par une seconde ligne. Route probable O2/O3. |
 | `ABW-CANDIDAT-NACHWEIS-DOUBLON-M01-01` — Nachweis dupliqué sur le profil de M01 | `sim5-remesure-s1b@0d2ae156f` (24.10) | Candidat, cause non tranchée (fixture volontaire vs écriture dupliquée vs rendu qui compte deux fois) |
 | `ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01` — `/lohnauto` (16 lignes) et `/monat` (0 ligne) désaccordent sur le même mois | `sim5-korrektur-lohn@7771d0a42` (25.10) | Candidat prouvé une fois, réserve écrite explicite : la fixture autorise un écart de périmètre (vue filtrée), pas forcément un bug — attend contre-épreuve |
-| `BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01` — « confirmée non réalisée » (ligne③ du Grand scénario n°15) n'a aucune branche de calcul dans `statusWirkung` | `sim5-korrektur-lohn@7771d0a42` (25.10) | Pas un défaut mesuré : un trou de règle métier identifié par lecture de code, décision à prendre par Wilfrid avant toute instance |
+| `BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01` — « confirmée non réalisée » (ligne③ du Grand scénario n°15) n'a aucune branche de calcul dans `statusWirkung` | `sim5-korrektur-lohn@7771d0a42` (25.10) | Pas un défaut mesuré : un trou de règle métier identifié par lecture de code, décision à prendre par le propriétaire avant toute instance |
 
 ### Fermés depuis le 21-22.10 (pour mémoire, re-mesurés et confirmés corrigés)
 
@@ -299,7 +299,7 @@ WAGES-C
 
 ### Hors des 4 dénominateurs, mais réels — `verif-anforderungen-2410` (mesure ENGINE/vitest, pas BROWSER_STAGING)
 
-Cette branche vérifie quatre Anforderungen ad hoc de Wilfrid (kraftstoff,
+Cette branche vérifie quatre Anforderungen ad hoc de le propriétaire (kraftstoff,
 unterkunft, bestätigungen, bouton Plan senden), **hors du contrat des 436
 étapes** — à ne pas confondre avec une fermeture d'instance SIM5.
 
@@ -312,7 +312,7 @@ unterkunft, bestätigungen, bouton Plan senden), **hors du contrat des 436
 
 ### Hors des 4 dénominateurs, mais réel — `sim5-korrektur-lohn`, Grand scénario n°15
 
-Ordre de d2/Wilfrid du 25.10 : mesurer le « Grand scénario n°15 — Lohn
+Ordre de d2/le propriétaire du 25.10 : mesurer le « Grand scénario n°15 — Lohn
 complet », une exigence nommée dans `ANFORDERUNGEN-WORTLAUT.md:3178`, **hors
 du contrat des 436 étapes** (aucune de ses huit lignes n'a d'ID dans
 `paket/02-SOLL-144-ETAPES.json`) — à ne pas confondre avec une fermeture
@@ -322,7 +322,7 @@ d'instance SIM5.
 |---|---|---|
 | 0 des 8 lignes du scénario n'a d'instance jouable | **Bloqué en amont** | `sim5-korrektur-lohn@7771d0a42` (25.10, build `index-BmqQyz9R.js`) — cause tracée à l'écran : aucune Schicht sur KW43/44/45 pour M01-M05 (recherche nominative 0/16, `/monat` vide, KW45 « Keine Schichten ») |
 | Cause amont nommée | `BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01` | même source — S028 (affectation du personnel) non posée ; propriétaires `p-rolle-einsatzleiter`/`p-rolle-master`, et `p-rolle-verwaltung` pour la ligne ⑧ du scénario |
-| Ligne ③ du scénario sans règle de calcul dans le code | `BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01` | idem — pas un défaut mesuré, un trou de règle métier lu au code ; décision à prendre par Wilfrid avant toute instance (déjà listé en écart candidat ci-dessus) |
+| Ligne ③ du scénario sans règle de calcul dans le code | `BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01` | idem — pas un défaut mesuré, un trou de règle métier lu au code ; décision à prendre par le propriétaire avant toute instance (déjà listé en écart candidat ci-dessus) |
 
 Ce scénario dépend de la même chaîne S028 qui bloque déjà 14 étapes et 5
 oracles ailleurs dans ce document (voir ① « Bloqué en amont ») : sa
@@ -457,7 +457,7 @@ réouverture n'est pas un geste séparé, c'est la même cause.
 
 | ID | Source | Note |
 |---|---|---|
-| S063-M04 | sim5-remesure-s1c@7b2319393 (25.10) | écriture réelle « Problem melden » réussie sans logement assigné, 2 lectures possibles (écart ou choix assumé) — tranchage demandé à d2/Wilfrid, pas encore rendu |
+| S063-M04 | sim5-remesure-s1c@7b2319393 (25.10) | écriture réelle « Problem melden » réussie sans logement assigné, 2 lectures possibles (écart ou choix assumé) — tranchage demandé à d2/le propriétaire, pas encore rendu |
 
 ### Contrôles de profil — FAILED (2)
 
@@ -509,7 +509,7 @@ réouverture n'est pas un geste séparé, c'est la même cause.
 
 | ID | Source | Note |
 |---|---|---|
-| X12-PERSIST | sim5-remesure-s5@a2a236e17 (24.10) + sim5-remesure-s5b@d0cc145e4 (24.10-25.10) | 460 lignes stables avant/après rechargement (artefact de chargement écarté, pas un défaut) ; favoris/Regeln confirmés persistants. Note : le sous-cas « langue au device, pas au compte » reste une décision déjà tranchée SOLL_TO_DECIDE par Wilfrid (fix/ABW-X12-PERSIST-01.md), non remise en cause ici. |
+| X12-PERSIST | sim5-remesure-s5@a2a236e17 (24.10) + sim5-remesure-s5b@d0cc145e4 (24.10-25.10) | 460 lignes stables avant/après rechargement (artefact de chargement écarté, pas un défaut) ; favoris/Regeln confirmés persistants. Note : le sous-cas « langue au device, pas au compte » reste une décision déjà tranchée SOLL_TO_DECIDE par le propriétaire (fix/ABW-X12-PERSIST-01.md), non remise en cause ici. |
 | X15-EMPTY | sim5-remesure-s5@a2a236e17 (24.10) | distinction inconnu/vide/zéro confirmée sur /fahrgemeinschaft — relevé identique au 21.10, non périmé. Évidence limitée au domaine unterkunft/fahrgemeinschaft ; pas de corroboration trouvée sur les autres domaines. |
 | X16-LANG | sim5-remesure-s5@a2a236e17 (24.10) + sim5-remesure-s5b@d0cc145e4 (24.10-25.10) | 0 écart (6 langues × 2 largeurs × 17 écrans, confirmé FIXED) ; 375px confirmé sans recouvrement réel (artefact de capture écarté) |
 | X18-DST | sim5-remesure-s5@a2a236e17 (24.10) | phrase de règle affichée et traduite correctement en de/fr/ro ; confirmé FIXED |

@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · KOMM-12 — la PHOTO et le NOM d'un groupe, côté écran.
-//  Ordre de Wilfrid, relayé par A : « on doit pouvoir mettre les photos de profil
+//  Ordre de le propriétaire, relayé par A : « on doit pouvoir mettre les photos de profil
 //  de groupe .. changer le nom des groupes usw ».
 //   ① les groupes de Team l'avaient déjà par le menu ⋮ : le libellé dit maintenant ce que
 //     la fenêtre fait, et la Gruppeninfo ouvre la MÊME fenêtre (un seul chemin, deux portes) ;
@@ -76,7 +76,7 @@ describe("KOMM-12 · le profil d'un groupe", () => {
     // la lecture seule ferme les deux d'un coup
     expect(KT).toMatch(/const gruppeVerwalten = nurLesen \? null/);
     expect((KT.match(/createPortal\(/g) || []).length).toBe(1);
-    // 09.11 (Wilfrid : « changer la photo de ce groupe et le renommer », Alle Mitarbeiter) : une TROISIÈME fenêtre, même portail unique
+    // 09.11 (le propriétaire : « changer la photo de ce groupe et le renommer », Alle Mitarbeiter) : une TROISIÈME fenêtre, même portail unique
     expect(KT).toMatch(/\(gVerw \|\| dgVerw \|\| alleVerw( \|\| weiter)?( \|\| info)?\) && !nurLesen && createPortal\(/);   // KOMM-12 ④ : « Weiterleiten » rejoint le même portail
     expect(KT).toMatch(/cur === FIX\.alle && alleProf && alleProf\.darfVerwalten \? \(\) => setAlleVerw\(true\)/);
   });
@@ -86,7 +86,7 @@ describe("KOMM-12 · le profil d'un groupe", () => {
     expect(g).toContain('rpc("dispo_gruppe_profil_setzen"');
     expect(g).toMatch(/p_name: name, p_beschreibung: beschreibung, p_bild: bild, p_bild_setzen: !!bildSetzen/);
     const f = readFileSync("src/modules/dispoteam/komm/DispoGruppeProfil.jsx", "utf8");
-    // 09.11 (Wilfrid : « bien cropper… ça la noircit ») : la photo passe par le recadrage (256 px, fond blanc) avant de partir
+    // 09.11 (le propriétaire : « bien cropper… ça la noircit ») : la photo passe par le recadrage (256 px, fond blanc) avant de partir
     expect(f).toMatch(/\{zuschnitt && <BildZuschnitt datei=\{zuschnitt\}[^>]*onFertig=\{zugeschnitten\}/);
     expect(f).toContain("bildGueltig(d)");                // et vérifiée, comme pour les groupes de Team
   });

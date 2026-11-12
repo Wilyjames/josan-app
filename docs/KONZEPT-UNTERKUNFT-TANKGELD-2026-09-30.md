@@ -166,7 +166,7 @@ Pour Claude, chaque élément doit être classé **« déjà couvert »**, **« 
 
 ## 10. Ajouts du 30 septembre 2026 au soir (Wortlaut 271)
 
-Wilfrid a retenu deux des améliorations proposées après l'exécution du concept et demandé leur exécution.
+le propriétaire a retenu deux des améliorations proposées après l'exécution du concept et demandé leur exécution.
 
 ### 10.1 La mémoire des bons logements
 

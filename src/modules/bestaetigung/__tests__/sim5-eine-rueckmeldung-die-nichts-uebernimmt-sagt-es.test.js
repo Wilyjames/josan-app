@@ -1,6 +1,6 @@
 // ============================================================
 //  22.10.2026 · SIM5 — « LA BESTÄTIGUNG PAR L'EINSATZLEITER NE FONCTIONNE
-//  PAS » (Wilfrid, production, 17 h 15) : LE GESTE QUI NE PORTE PAS SE TAIT.
+//  PAS » (le propriétaire, production, 17 h 15) : LE GESTE QUI NE PORTE PAS SE TAIT.
 //
 //  D'OÙ VIENT CE BANC. Le diagnostic du coordinateur cloud, repondéré par O4
 //  (sim5/korrektur-o4 0a3bddd5b, ROUTAGE vers O3, ligne inactive) : le défaut

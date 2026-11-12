@@ -6,7 +6,7 @@
 //  RÉUSSI (`mesure.ergebnis: "ok"`, aucun refus) :
 //    · `dokumentregisterZeigerRepository.zeigerSetzenViele` (11-28:680)
 //      « zeigerSchliessen ne remet pas l'état d'avant :
-//        geschlossenAm : null → "<zeit>" ; geschlossenVon : null → "Wilfrid Nya" ;
+//        geschlossenAm : null → "<zeit>" ; geschlossenVon : null → "le propriétaire" ;
 //        grund : null → "LAUF 4, essai R2 : semis annulé" »
 //    · `koordinationRepository.entscheidungAblehnen` (11-28:713)
 //      « entscheidungAufschubZuruecknehmen ne remet pas l'état d'avant :
@@ -78,21 +78,21 @@ describe("LAUF 4 · GS-0 · D3 ⑦ la trace que le Rückweg garde exprès", () =
       { wurzel: "gs0-wurzel-7", titel: "Mesure GS-0", art: "dokument" }, { von: "GS-0" });
     const semis = await dokumentregisterZeigerRepository.zeigerSetzenViele(
       [{ wurzel: "gs0-wurzel-7", ziel: { art: "dokument", id: "gs0-ziel-7" }, rolle: "betrifft", herkunft: "hand" }],
-      { von: "Wilfrid Nya" });
+      { von: "le propriétaire" });
     const zeiger = await dokumentregisterZeigerRepository.zeiger();
     expect(zeiger.length).toBe(1);
     const avant = zeiger[0];
     expect(avant.geschlossenAm == null).toBe(true);
 
     const r = await dokumentregisterZeigerRepository.zeigerSchliessen(avant.id,
-      { von: "Wilfrid Nya", grund: "LAUF 4, essai R2 : semis annulé" });
+      { von: "le propriétaire", grund: "LAUF 4, essai R2 : semis annulé" });
     expect(r.refus).toBe(undefined);                 // l'inverse RÉUSSIT
 
     const apres = (await dokumentregisterZeigerRepository.zeiger()).find((x) => x.id === avant.id);
     // le lien n'est pas effacé — il est CLOS, et il dit pourquoi
     expect(apres).toBeTruthy();
     expect(apres.geschlossenAm).toBeTruthy();
-    expect(apres.geschlossenVon).toBe("Wilfrid Nya");
+    expect(apres.geschlossenVon).toBe("le propriétaire");
     expect(apres.grund).toBe("LAUF 4, essai R2 : semis annulé");
     // et le résidu est EXACTEMENT les trois champs que la preuve relève
     expect(ecart(avant, apres)).toEqual(["geschlossenAm", "geschlossenVon", "grund"]);

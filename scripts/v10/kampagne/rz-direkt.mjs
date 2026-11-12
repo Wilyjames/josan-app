@@ -109,7 +109,7 @@ const uhrQuelle = (offsetMs) => `(() => {
 })();`;
 
 // 11.09.2026 (LAUF 2) — LE POOL TIENT LE PROFIL, PAS L'ÉCLUSE. Depuis que
-// `chrome-pool.mjs` garde un Chrome ouvert par profil (ordre de Wilfrid : « les
+// `chrome-pool.mjs` garde un Chrome ouvert par profil (ordre de le propriétaire : « les
 // fenêtres ne se ferment plus »), l'écluse se libère à la fin d'une recette mais
 // le navigateur, lui, reste en vie. Un rz-direkt qui lançait SON Chrome sur le
 // même userDataDir mourait aussitôt : « The browser is already running for … ».

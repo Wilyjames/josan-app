@@ -33,7 +33,7 @@
     {
       "was": "Ma propre `faux_rouge` ① de la passe 1 : « les trois témoins ont été refusés par `darfEingeplantWerden` sous `auch_fehlend` (décision 13) ; la base des 66 est sans pièces, donc tous inplanifiables ».",
       "verdikt": "MON DIAGNOSTIC ÉTAIT TROP LARGE — le mesureur a fait ce que je demandais (lire le toast EN ENTIER) et le motif lu n'est PAS celui-là.",
-      "warum": "Acte ② du 2e tour : « Daniel Frei : ⛔ … kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen » — c'est la porte du NOM, pas celle des documents ; et sur sept candidats balayés, P-KETTE-MA2-V5 est PASSÉ sans un refus. Un témoin au moins est donc planifiable : la thèse « les 66 sont tous bloqués par auch_fehlend » n'est PAS établie par la mesure, et je la retire sous cette forme. Ce qui reste vrai et vérifié au code : `maPlanbar` (verwaltung/logic.js l.229-234) pousse un motif `fehlt` par type exigé et non déposé, et `darfEingeplantWerden` (einsatzsteuerung/logic.js l.504-512) le remonte en `SPERRE.DOKUMENT` — mais aucune mesure ne dit aujourd'hui combien des 66 tombent dessus. La question redevient ouverte, sans chiffre (voir `offen`, art `regel_des_hauses`).",
+      "warum": "Acte ② du 2e tour : « Dorian Frei : ⛔ … kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen » — c'est la porte du NOM, pas celle des documents ; et sur sept candidats balayés, P-KETTE-MA2-V5 est PASSÉ sans un refus. Un témoin au moins est donc planifiable : la thèse « les 66 sont tous bloqués par auch_fehlend » n'est PAS établie par la mesure, et je la retire sous cette forme. Ce qui reste vrai et vérifié au code : `maPlanbar` (verwaltung/logic.js l.229-234) pousse un motif `fehlt` par type exigé et non déposé, et `darfEingeplantWerden` (einsatzsteuerung/logic.js l.504-512) le remonte en `SPERRE.DOKUMENT` — mais aucune mesure ne dit aujourd'hui combien des 66 tombent dessus. La question redevient ouverte, sans chiffre (voir `offen`, art `regel_des_hauses`).",
       "was_der_naechste_messer_tun_muss": "Ne plus semer à l'aveugle : le toast NOMME sa cause à droite du tiret, et il y a au moins quatre causes (nom inconnu, document Pflicht manquant, congé approuvé, Gruppenschulung). Copier le toast ENTIER dans `gelesen`, comme le 2e tour l'a fait."
     }
   ],
@@ -58,15 +58,15 @@
     },
     {
       "was": "FOND — combien des 66 Mitarbeiter réels sont aujourd'hui inplanifiables sous `auch_fehlend` (décision 13) ? LA QUESTION REDEVIENT OUVERTE, SANS CHIFFRE : ma réponse de la passe 1 (« tous ») a été démentie par la mesure du 2e tour.",
-      "zahlen": "MESURÉ : 7 candidats balayés sur le Kasten B-A2-04, 1 accepté (P-KETTE-MA2-V5, un témoin P-KETTE), 1 refusé pour « Kein Mitarbeiter mit diesem Namen » (Daniel Frei — la porte du NOM, pas celle des documents) ; les cinq autres refus ne sont pas cités avec leur motif. Aucun chiffre sur les 66 réels. VÉRIFIÉ AU CODE : `maPlanbar` pousse un motif `fehlt` par type de document exigé et non déposé ; `darfEingeplantWerden` refuse au premier.",
+      "zahlen": "MESURÉ : 7 candidats balayés sur le Kasten B-A2-04, 1 accepté (P-KETTE-MA2-V5, un témoin P-KETTE), 1 refusé pour « Kein Mitarbeiter mit diesem Namen » (Dorian Frei — la porte du NOM, pas celle des documents) ; les cinq autres refus ne sont pas cités avec leur motif. Aucun chiffre sur les 66 réels. VÉRIFIÉ AU CODE : `maPlanbar` pousse un motif `fehlt` par type de document exigé et non déposé ; `darfEingeplantWerden` refuse au premier.",
       "folge": "Tant que le chiffre n'existe pas, aucune sonde ne peut décider si semer un témoin avec ses pièces est nécessaire ou superflu — et c'est un coût d'instrument sur toute la campagne, pas seulement sur S38.",
-      "vorschlag": "Une mesure de dix minutes le donnerait : ouvrir PLANUNG → Wochenplan, tenter DIX des 66 sur une case libre, copier les dix toasts ENTIERS. Ensuite seulement Wilfrid tranche (charger les pièces des 66, ou basculer temporairement sur `nur_abgelaufen` — un clic réversible et tracé). Le correcteur ne tranche pas une règle de fond.",
+      "vorschlag": "Une mesure de dix minutes le donnerait : ouvrir PLANUNG → Wochenplan, tenter DIX des 66 sur une case libre, copier les dix toasts ENTIERS. Ensuite seulement le propriétaire tranche (charger les pièces des 66, ou basculer temporairement sur `nur_abgelaufen` — un clic réversible et tracé). Le correcteur ne tranche pas une règle de fond.",
       "art": "regel_des_hauses"
     },
     {
       "was": "ARGENT — la ligne Lohn de S38 reste non tranchée, et aucune des 30 décisions ne la couvre. Renvoi de 38.fix.json et de la passe 1, inchangé.",
       "zahlen": "S38 annonce « 8,08 h ≈ 8,08 × 13,80 = 111,50 € ». L'Ist du scénario est 08:00–16:05 = 8 h 05 = 8,08333 h. Sur l'Ist ARRONDI au centième d'heure : 8,08 × 13,80 = 111,504 → 111,50 €. Sur les MINUTES exactes : 8,08333 × 13,80 = 111,55 €. Écart : 0,05 € par Schicht.",
-      "warum_offen": "Le correcteur ne tranche pas une règle d'argent. Le taux 13,80 €/h n'est celui d'aucun des 66 réels (personnage P-A2 de la première vague). S38 ne peut pas être rendu VERT en entier tant que Wilfrid n'a pas dit quel arrondi fait foi.",
+      "warum_offen": "Le correcteur ne tranche pas une règle d'argent. Le taux 13,80 €/h n'est celui d'aucun des 66 réels (personnage P-A2 de la première vague). S38 ne peut pas être rendu VERT en entier tant que le propriétaire n'a pas dit quel arrondi fait foi.",
       "art": "geld"
     },
     {
@@ -74,7 +74,7 @@
       "wo": "src/legacy/App.jsx:7314 environ — `{darfBest&&tagesZeilen.length>0&&<div className=\"wax-tage\">…}` ; le commentaire au-dessus déclare l'effacement VOLONTAIRE",
       "zahlen": "La porte du domaine y est correcte (`darfBest` lit bien la surcharge `data.stammdaten.schreibrechte` — ce n'est pas une cinquième copie de la liste). Ce qui manque est la MOITIÉ ÉCRAN : 1 des 2 surfaces du domaine applique la règle, l'autre non.",
       "folge": "S38 demande le contraire en toutes lettres : « le refus doit se dire aux TROIS endroits : le bouton, le message d'écran, la réponse réseau ». Un vide se lit comme une panne, pas comme un refus — doctrine n°191.",
-      "warum_nicht_repariert": "Le commentaire en place DÉCLARE l'effacement comme une décision, et le banc n°191 est vert en l'état : c'est un choix écrit, qu'un correcteur ne renverse pas sans Wilfrid. Le geste concerné (retirer une confirmation) n'est pas non plus celui que S38 raconte (en inscrire une).",
+      "warum_nicht_repariert": "Le commentaire en place DÉCLARE l'effacement comme une décision, et le banc n°191 est vert en l'état : c'est un choix écrit, qu'un correcteur ne renverse pas sans le propriétaire. Le geste concerné (retirer une confirmation) n'est pas non plus celui que S38 raconte (en inscrire une).",
       "vorschlag": "Aligner sur la ligne (4) — section rendue, boutons `disabled`, la phrase déjà traduite (« Für diesen Bereich hast du kein Schreibrecht. ») portée en `title` et redite une fois en `.hint` avec les détenteurs du domaine (`schreibRollen(\"bestaetigung\", surcharge)`), exactement comme UnbestaetigtBoard. Aucun libellé neuf.",
       "art": "ecran_stumm"
     }

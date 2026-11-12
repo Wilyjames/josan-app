@@ -1,7 +1,7 @@
 // ============================================================
 //  04.09.2026 — LES DOMAINES DE DROIT DE LA PAIE, LUS SANS SE CASSER.
 //
-//  WILFRID TRANCHE (décision C5, sur recommandation de la session) : les
+//  LE PROPRIÉTAIRE TRANCHE (décision C5, sur recommandation de la session) : les
 //  domaines `lohn_abzuege` et `lohn_export` entrent dans `SCHREIB_BEREICHE`
 //  avec la liste standard [master, chefin, lohn] ; `LohnabzuegeTab` et les
 //  quatre boutons d'export du Lohn-Monat les consultent.

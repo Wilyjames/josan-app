@@ -1,7 +1,7 @@
 # MA-DESIGN-B1 · B1-r4 — les 5 consignes de B
 
 1. **Coque A1 fusionnée** (claude/ma-design f34eb327dd, sans conflit). Classes de la palette TELLES QUELLES : .mx-trow (~77 px), .mx-cav rond 50 px, .mx-tseg en pilules, texte 17/15, .mx-tdk 450 px. team-b1.css : retirés `.mx-tseg button{white-space:nowrap}`, `.mx-tseg.mx-team-seg2{grid-template-columns}` et le forçage `.mx-tl-head{display:flex}` au téléphone ; aucune classe parallèle.
-   **Porte BRUTE** (ordre de Wilfrid relayé par B, URGENT 06:09Z : sans masque, aucun écart accepté) — coque entière .maapp
+   **Porte BRUTE** (ordre de le propriétaire relayé par B, URGENT 06:09Z : sans masque, aucun écart accepté) — coque entière .maapp
    (werkzeug/coque-team.cjs), scripts/maquette/ecart-bandes.cjs, bandes 120 + --tolerance 3, seuil < 5 % :
    - team.png, 390, DPR 530/390 : **23,64 %** → ROUGE (B1-r2 : 31,00 %)
    - dk-team.png ÷ 1,083 → 1269×825, DPR 1 : **15,40 %** → ROUGE

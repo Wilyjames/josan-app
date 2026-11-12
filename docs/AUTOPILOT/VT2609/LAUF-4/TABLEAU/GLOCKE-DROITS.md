@@ -1,7 +1,7 @@
 # GLOCKE-DROITS — audit notifications A1 + A6 (Majeur DROITS)
 
 Fenêtre : B.glocke (session_013TyqLGsHFuNxZoXxCNLZR7), coordinateur B, relecteur C.aud-notif.
-Modèle : Opus 5.5, autorisé par le Wortlaut 559 (clause 548 levée par Wilfrid).
+Modèle : Opus 5.5, autorisé par le Wortlaut 559 (clause 548 levée par le propriétaire).
 Branche : `coord/glocke-droits`, née de `a1f95e4a4` ; rebase prévu sur la prod du train 23.
 
 ## A1 — glocke_senden : MA → ma:<x> seulement sur un Sachverhalt lu par le SERVEUR

@@ -62,7 +62,7 @@ describe("refonte · correctif coordinateur b", () => {
     expect(wert(regel(basis, ZK), "padding")).toBe("11px var(--sz-x)");
   });
 
-  // 09.11.2026, Wilfrid (captures téléphone) : « les entêtes sous forme de lignes », « aucun dashboard en bas des
+  // 09.11.2026, le propriétaire (captures téléphone) : « les entêtes sous forme de lignes », « aucun dashboard en bas des
   // entêtes », « la deuxième ligne doit juste être des menus ». Ce banc verrouillait l'ancien rendu (Bereiche en
   // pilules qui passent à la ligne sous une tête de module) ; il verrouille désormais le nouveau, aussi strict.
   it("5 · au telephone, la tete du module disparait et ses Bereiche sont UNE ligne de menu qui defile en elle-meme", () => {

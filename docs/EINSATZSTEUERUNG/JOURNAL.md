@@ -103,19 +103,19 @@ autre. Bancs F1, F3, F5.
 **Mesuré à l'écran** le 14.08 sur `https://josan-cockpit.de/?cb=CILXOwPl`,
 mode démo, profil `master`, KW 33 · 10.08-16.08.26.
 
-Protocole : Stammdaten → `+ Mitarbeiter` → nommé **« Daniel Hebinger »**,
+Protocole : Stammdaten → `+ Mitarbeiter` → nommé **« Dorian Hellmann »**,
 homonyme exact d'un Mitarbeiter existant, adresse « Hafenstrasse 1, Hamburg »
 pour le rendre distinguable *en principe*.
 
 **Ce que l'écran a répondu, verbatim :**
 
 ```
-datalistOptions: ["Daniel Hebinger","Teddy Noumsi","Franck Nami",
-                  "Mesut Akbas","Bertan Bogazkaya","Daniel Hebinger"]
+datalistOptions: ["Dorian Hellmann","Timon Neuber","Fabian Nack",
+                  "Milan Alder","Bertil Bornemann","Dorian Hellmann"]
 ```
 
 Deux entrées, chaînes identiques à l'octet près. Et sur la Schicht ouverte
-(Kaiserslautern · Montag) la ligne affichait `Daniel Hebinger` avec
+(Kaiserslautern · Montag) la ligne affichait `Dorian Hellmann` avec
 `Σ 50:00 H/W` · `⏱ 1.0 H` · `★ 4.6` · `⚠ >10H` — la note **du premier**,
 sans aucune façon de savoir ni de choisir.
 
@@ -157,31 +157,31 @@ sur l'ancien JS — d'où la vérification du chunk, pas du sw).
 
 Sans homonyme (référence) :
 ```
-["Daniel Hebinger","Teddy Noumsi","Franck Nami","Mesut Akbas","Bertan Bogazkaya"]
+["Dorian Hellmann","Timon Neuber","Fabian Nack","Milan Alder","Bertil Bornemann"]
 ```
 Avec l'homonyme :
 ```
-["Daniel Hebinger · Flörsheim-Dalsheim","Teddy Noumsi","Franck Nami",
- "Mesut Akbas","Bertan Bogazkaya","Daniel Hebinger · Hamburg"]
+["Dorian Hellmann · Flörsheim-Dalsheim","Timon Neuber","Fabian Nack",
+ "Milan Alder","Bertil Bornemann","Dorian Hellmann · Hamburg"]
 ```
 Les quatre noms uniques n'ont pas bougé d'un caractère. Seuls les deux
 homonymes reçoivent un discriminant, et il apparaît sur les DEUX — sinon
 c'est le second qui serait « le bizarre ».
 
-**② L'attribution suit l'identifiant — Kaiserslautern, ligne Daniel Hebinger.**
+**② L'attribution suit l'identifiant — Kaiserslautern, ligne Dorian Hellmann.**
 
 | | cellule | puces |
 |---|---|---|
-| avant | `Daniel Hebinger` | `Σ 50:00 H/W` · `⏱ 1.0 H` · **`★ 4.6`** · `DOPPEL: 2×` · `⚠ >10H` · `⚠ <11H RUHE` |
-| après | `Daniel Hebinger` | `Σ 50:00 H/W` · `⏱ 1.0 H` · `DOPPEL: 2×` · `⚠ >10H` · `⚠ <11H RUHE` |
+| avant | `Dorian Hellmann` | `Σ 50:00 H/W` · `⏱ 1.0 H` · **`★ 4.6`** · `DOPPEL: 2×` · `⚠ >10H` · `⚠ <11H RUHE` |
+| après | `Dorian Hellmann` | `Σ 50:00 H/W` · `⏱ 1.0 H` · `DOPPEL: 2×` · `⚠ >10H` · `⚠ <11H RUHE` |
 
 La cellule garde le **nom nu** : aucun discriminant n'a fui dans la donnée.
-Et `★ 4.6` a disparu — la note suit le Daniel de Hambourg, qui n'a aucun
+Et `★ 4.6` a disparu — la note suit le Dorian de Hambourg, qui n'a aucun
 événement de notation. Preuve falsifiable : si la puce était restée, la
 correction ne valait rien.
 
 **③ Non-régression (g8), dans la même vue.** Bf Bruchsal · Mittwoch :
-`Teddy Noumsi` garde `★ 3.2` pendant que Daniel n'a plus d'étoile. Une ligne
+`Timon Neuber` garde `★ 3.2` pendant que Dorian n'a plus d'étoile. Une ligne
 voisine, intacte.
 
 Console : aucune erreur. Réseau : aucun 4xx/5xx (30 requêtes, toutes 200).
@@ -288,15 +288,15 @@ qu'avant, parce qu'elle atteste l'absorption au lieu de la présence d'un nom.
 `index-A9xeO43g.js`. Mode démo, profil `master` (non modifié).
 
 **Le fait choisi.** Le jeu de démo porte déjà un congé approuvé —
-`Teddy Noumsi · Urlaub / Abwesenheit · GENEHMIGT · 2026-08-20 → 2026-08-20`,
+`Timon Neuber · Urlaub / Abwesenheit · GENEHMIGT · 2026-08-20 → 2026-08-20`,
 relevé dans l'écran Anträge. Aucune donnée inventée pour la mesure.
 
 **Les deux côtés, dans une seule image (KW 34, Donnerstag 20.08) :**
 
 | côté | ce que l'écran a répondu, verbatim |
 |---|---|
-| écriture | `⛔ Teddy Noumsi kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26` — et la cellule est restée **vide** |
-| écran | **Beste Vorschläge** : `Mesut Akbas` · `Franck Nami` · `Daniel Hebinger` — et `Teddy Noumsi [URLAUB]` sous **🔒 Nicht verfügbar** |
+| écriture | `⛔ Timon Neuber kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26` — et la cellule est restée **vide** |
+| écran | **Beste Vorschläge** : `Milan Alder` · `Fabian Nack` · `Dorian Hellmann` — et `Timon Neuber [URLAUB]` sous **🔒 Nicht verfügbar** |
 
 L'assistant ne propose plus ce que l'écriture refuse, **et il dit pourquoi**.
 C'est exactement la panne JOSAN-P1-022 prise à l'envers : la machine ne se
@@ -307,7 +307,7 @@ Le motif porte sa date (`· 20.08.26`) — la décision ③ tient à l'écran, p
 seulement au banc.
 
 **Non-régression (g8).** La liste de noms du défaut n°152 reste
-`["Daniel Hebinger","Teddy Noumsi","Franck Nami","Mesut Akbas","Bertan Bogazkaya"]`
+`["Dorian Hellmann","Timon Neuber","Fabian Nack","Milan Alder","Bertil Bornemann"]`
 — cinq noms nus, aucun discriminant, puisqu'il n'y a pas d'homonyme.
 Console : aucune erreur.
 
@@ -391,8 +391,8 @@ voisines rejouées sur le nouveau build :
 
 | sonde | résultat |
 |---|---|
-| n°152 — liste de noms | `["Daniel Hebinger","Teddy Noumsi","Franck Nami","Mesut Akbas","Bertan Bogazkaya"]` — 5 noms nus, inchangée |
-| U0.2 — la porte | `⛔ Teddy Noumsi kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26`, cellule restée vide |
+| n°152 — liste de noms | `["Dorian Hellmann","Timon Neuber","Fabian Nack","Milan Alder","Bertil Bornemann"]` — 5 noms nus, inchangée |
+| U0.2 — la porte | `⛔ Timon Neuber kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26`, cellule restée vide |
 
 Console : aucune erreur. Le fichier `logic.js` a grossi de trois unités sans
 que les deux gardes déjà armées (G8, G1) ne bougent d'un caractère.
@@ -475,12 +475,12 @@ l'invariant et fait l'analyse en direct.
 ### Rejeu des gardes — build `D_ZOY-F2`, à l'écran
 
 **G8 · un homonyme reçoit le coût, le lit et la note d'un autre.**
-Rejouée sur le cas EXACT que la revue a démasqué : deux « Daniel Hebinger »
+Rejouée sur le cas EXACT que la revue a démasqué : deux « Dorian Hellmann »
 de la **même commune**.
 
 ```
-["Daniel Hebinger · Flörsheim-Dalsheim", "Teddy Noumsi", "Franck Nami",
- "Mesut Akbas", "Bertan Bogazkaya", "Daniel Hebinger · Flörsheim-Dalsheim 2"]
+["Dorian Hellmann · Flörsheim-Dalsheim", "Timon Neuber", "Fabian Nack",
+ "Milan Alder", "Bertil Bornemann", "Dorian Hellmann · Flörsheim-Dalsheim 2"]
 6 entrées · 6 uniques
 ```
 
@@ -490,7 +490,7 @@ identiques et écrivait le mauvais identifiant avec assurance.
 
 **G1 · le cockpit montre vert, l'écriture refuse.**
 ```
-⛔ Teddy Noumsi kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26
+⛔ Timon Neuber kann nicht eingeplant werden — Urlaub genehmigt · 20.08.26
 ```
 Cellule restée vide. Console : aucune erreur.
 
@@ -500,7 +500,7 @@ Cellule restée vide. Console : aucune erreur.
 
 | unité | verdict | preuve | défaut | commit |
 |---|---|---|---|---|
-| U0.1 · `maId` sur la Schicht | **PASS-JOUE** | `★ 4.6` disparaît quand on désigne l'autre Daniel | **n152** | `43e17a9` |
+| U0.1 · `maId` sur la Schicht | **PASS-JOUE** | `★ 4.6` disparaît quand on désigne l'autre Dorian | **n152** | `43e17a9` |
 | U0.2 · une seule porte | **PASS-JOUE** | refus + `🔒 Nicht verfügbar [URLAUB]`, les deux côtés | — | `720fca2` |
 | U0.3 · état de donnée | **PASS-MESURE** | pure ; premier écran à U5.4 | — | `44735f9` |
 | clôture · revue + sécurité | — | 6 trouvailles corrigées, 2 graves | — | ci-dessous |
@@ -671,7 +671,7 @@ rame, et c'est le geste que la garde protège.
 
 ```
 requêtes avant 59 · après 59 · delta 0   (11 frappes)
-valeur finale : « Mesut Akbas » — 11 caractères tapés, 11 présents
+valeur finale : « Milan Alder » — 11 caractères tapés, 11 présents
 ```
 
 Aucune requête déclenchée par la frappe, et **aucun caractère mangé**. C'est
@@ -766,8 +766,8 @@ Après clic sur **« 🧠 Assistent: 1 »**, le tiroir apparaît, correct :
 
 ```
 Hinweise (2)
-Daniel Hebinger  >10H  → Schicht kürzen oder Person tauschen
-Franck Nami      >10H  → Schicht kürzen oder Person tauschen
+Dorian Hellmann  >10H  → Schicht kürzen oder Person tauschen
+Fabian Nack      >10H  → Schicht kürzen oder Person tauschen
 ```
 
 **Le défaut n'est pas dans le calcul, il est dans l'endroit.** Le tiroir
@@ -798,8 +798,8 @@ Suite après correction : **376 fichiers · 6 496 tests · 0 échec** ·
 ```
 .frei-list : 0                 ← l'assistant est bien REPLIÉ
 Hinweise (2)
-Daniel Hebinger  >10H  → Schicht kürzen oder Person tauschen
-Franck Nami      >10H  → Schicht kürzen oder Person tauschen
+Dorian Hellmann  >10H  → Schicht kürzen oder Person tauschen
+Fabian Nack      >10H  → Schicht kürzen oder Person tauschen
 ```
 
 Le tiroir est visible avec le plan. Groupé par personne, chaque point avec
@@ -1062,8 +1062,8 @@ Suite après corrections : **378 fichiers · 6 511 tests · 0 échec** ·
 
 ### Rejeu des gardes — G11 était ROUGE, et c'est moi qui l'avais cassée
 
-**G8 · homonyme** — liste `["Daniel Hebinger","Teddy Noumsi","Franck Nami",
-"Mesut Akbas","Bertan Bogazkaya"]`, cinq noms nus. VERTE.
+**G8 · homonyme** — liste `["Dorian Hellmann","Timon Neuber","Fabian Nack",
+"Milan Alder","Bertil Bornemann"]`, cinq noms nus. VERTE.
 
 **Tiroir U1.3** — `Hinweise (2)` visible sans ouvrir l'Assistent. VERTE.
 
@@ -1228,8 +1228,8 @@ d'import tient au chargement réel, pas seulement au banc.
 **g8, non-régression sur le consommateur direct du score :**
 ```
 Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig
-Teddy Noumsi  17,50 €/h · 40:30 h/W · 0:00 h/M · ★ 3.2 · KEIN FÜHRERSCHEIN
-🔒 Nicht verfügbar : Daniel Hebinger SCHON EINGEPLANT · Franck Nami SCHON…
+Timon Neuber  17,50 €/h · 40:30 h/W · 0:00 h/M · ★ 3.2 · KEIN FÜHRERSCHEIN
+🔒 Nicht verfügbar : Dorian Hellmann SCHON EINGEPLANT · Fabian Nack SCHON…
 ```
 L'assistant classe exactement comme avant, et le bandeau est présent. Ce que
 **F1** affirmait au banc (la somme des contributions égale le scalaire) se
@@ -2239,7 +2239,7 @@ bloc se cache.
 
 # CORRECTION — DEUX JUSTIFICATIONS QUE JE N'AVAIS PAS VÉRIFIÉES
 
-Wilfrid a demandé où était U1.5 et si c'était fait. La vérification a montré
+le propriétaire a demandé où était U1.5 et si c'était fait. La vérification a montré
 que **non**, et surtout **pourquoi** : j'avais écrit deux fois une contrainte
 sans l'exécuter.
 
@@ -3675,7 +3675,7 @@ a réellement tenu.
 | ce que j'ai eu faux | ce qui l'a attrapé |
 |---|---|
 | « `scoreBeitraege` applique D1 » — faux | une relecture, tardive |
-| « `qualis` n'est pas chargé côté Mitarbeiter » — faux sur trois props | **Wilfrid**, en demandant où était U1.5 |
+| « `qualis` n'est pas chargé côté Mitarbeiter » — faux sur trois props | **le propriétaire**, en demandant où était U1.5 |
 | « corriger n°154 exige de changer les producteurs » — faux sur sept | la mesure, quand je l'ai enfin faite |
 | n°155 : « l'assistant proposerait un non-qualifié » — **à l'envers** | ma propre relecture, avant commit |
 | G11 « rompue » — un gel d'1 s | une page que j'avais moi-même abîmée ; **rejouée le lendemain** |
@@ -3688,7 +3688,7 @@ a réellement tenu.
 
 **Aucune de ces erreurs n'a été trouvée en relisant.** Toutes l'ont été en
 exécutant : un banc, un gate, un hash, une sonde, un navigateur — ou une
-question de Wilfrid.
+question de le propriétaire.
 
 > Une lecture n'est pas une exécution.
 > Un banc vert qui ne peut pas rougir n'est pas un banc.
@@ -3968,7 +3968,7 @@ annonce sept minutes est plus honnête qu'un écran qui tourne.
 
 Brancher ce moteur veut dire accepter deux choses : des centaines d'appels à
 un service public, et des écritures en production. Le code est prêt et
-prouvé ; **le geste est à Wilfrid.**
+prouvé ; **le geste est à le propriétaire.**
 
 ---
 
@@ -4089,7 +4089,7 @@ Sauf qu'un bandeau affichant `0` et rien d'autre se lirait « tout le monde est
 logé ». La phrase vraie est « je ne sais pas pour deux personnes » :
 
 > `Unterkunft-Fälle  0   ·   2× nicht beurteilbar`
-> → *T4-MA-STORNO, Daniel Hebinger — Startadresse oder Baustellen-Adresse fehlt*
+> → *T4-MA-STORNO, Dorian Hellmann — Startadresse oder Baustellen-Adresse fehlt*
 
 **G2, neuvième forme, vue pour la première fois sur un cas au lieu d'un
 nombre.** Un `pruefung` ne devient pas un `Fall` — inventer un cas sur une
@@ -4398,7 +4398,7 @@ je corrige depuis ce matin, et je venais de le reproduire.
 
 ### Ce que je n'ai pas fait
 
-Wilfrid a demandé de saisir les adresses manquantes. **Je n'ai pas écrit
+le propriétaire a demandé de saisir les adresses manquantes. **Je n'ai pas écrit
 d'adresses inventées dans les fiches des 69 salariés réels.** Un domicile fictif
 ne dort pas dans un fichier : il pilote la proximité au chantier, les frais de
 trajet, le besoin de logement. Quelqu'un aurait pu planifier depuis cet écran
@@ -4521,5 +4521,5 @@ heures, lacunes **avec le geste pour les combler**, adresse éditable) et
 3. **Sa distance au chantier** et sa part de carburant — calculées, affichées
    au planificateur, invisibles pour celui qui fait la route.
 
-**Décision de Wilfrid, 15.08 : on ne les monte pas.** Consigné ici pour que ce
+**Décision de le propriétaire, 15.08 : on ne les monte pas.** Consigné ici pour que ce
 soit relu comme un choix, pas comme un oubli.

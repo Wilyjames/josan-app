@@ -51,7 +51,7 @@ import { tt } from "../../i18n.js"; import { heuteIso } from "../../lib/dates.js
 // prend une rolle et refuse). On aligne, sans casser personne : la rolle est
 // FACULTATIVE, et seul un appelant qui la fournit se fait juger.
 //
-// 02.09.2026 — decision de Wilfrid, les 245 : LA PORTE DU MOIS LIT LE REGLAGE
+// 02.09.2026 — decision de le propriétaire, les 245 : LA PORTE DU MOIS LIT LE REGLAGE
 // DE LA MATRICE. L ancienne regle posait la question SANS troisieme argument
 // (`darfSchreiben("abschluss", rolle)`) et recitait dans son refus trois
 // profils fixes — la Geschaeftsfuehrung, la Lohnbuchhaltung, l Administrator.
@@ -64,7 +64,7 @@ import { tt } from "../../i18n.js"; import { heuteIso } from "../../lib/dates.js
 // contre `schreibRechte` (stammdaten.schreibrechte) et NOMME la liste
 // effective. La rolle reste FACULTATIVE : rendre la garde obligatoire est une
 // autre decision (question 17), elle n est pas prise ici.
-// 03.09.2026 — WILFRID TRANCHE (Q26, Q29). LA GARDE DEVIENT OBLIGATOIRE. Un
+// 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q26, Q29). LA GARDE DEVIENT OBLIGATOIRE. Un
 // appelant qui ne se nommait pas n etait jamais juge : monatSchliessen(mois,
 // « Skript ») figeait le mois de paie, et rouvrait un mois fige, sans qu aucun
 // des quatorze profils ait a repondre de rien. L ecran passe toujours son
@@ -83,7 +83,7 @@ export const ABSCHLUSS_KEY = "state:monatsabschluss";
 // temps : « 2062-08 » (2062 frappé pour 2026) posait un verrou à trente-six
 // ans d'ici. Toute correction de ce mois serait ensuite refusée par
 // `korrekturKontext` (durchfuehrung/repository.js) et personne n'irait
-// chercher le verrou là-bas. RÈGLE, tranchée par Wilfrid : on refuse TOUT
+// chercher le verrou là-bas. RÈGLE, tranchée par le propriétaire : on refuse TOUT
 // mois futur, on autorise le mois COURANT (on ferme le mois où l'on est).
 const laufenderMonat = () => {
   // rev-abschluss TRANCHÉ 2 (11.11) : le jour de BERLIN (`heuteIso`), plus l'horloge de l'appareil — à 00 h 30 le 1er à Berlin, le nouveau mois est le mois courant.
@@ -213,7 +213,7 @@ const kv = {
       // clôture redéfinit vraiment.
       ...(alt || {}),
       monat, status: "geschlossen",
-      // 02.09.2026 — decision de Wilfrid, les 245 : REFERMER SANS PHOTO NE
+      // 02.09.2026 — decision de le propriétaire, les 245 : REFERMER SANS PHOTO NE
       // DETRUIT PLUS CELLE QU ON AVAIT ARRETEE. L ancienne regle — la ligne
       // `schnappschuss: schnappschuss || null` — remplace ici : elle partait
       // bien de l ancien enregistrement (correctif du 08.08 ci-dessus), puis
@@ -250,7 +250,7 @@ const kv = {
       details: { erzwungen: !!erzwungen, offenBeimSchliessen: (schnappschuss && schnappschuss.offenBeimSchliessen) ?? null },
     }); } catch (e) { verlaufFehler = String((e && e.message) || e).slice(0, 160); console.warn("[abschluss] Verlauf", e); }   // rev-abschluss TRANCHÉ 3 : l'écran le DIT
     // DÉCISION 10 — la cloche, ici et seulement ici. Deux destinataires nommés
-    // par Wilfrid ; deux ids déterministes, pour qu'un mois refermé remplace
+    // par le propriétaire ; deux ids déterministes, pour qu'un mois refermé remplace
     // son avis au lieu d'en empiler un second.
     // DÉCISION 29 — et ce sont les fichiers du CHANTIER qu'elle compte. La
     // clôture du Büro a la sienne (lohn/buero.js#monatSchliessen), avec son

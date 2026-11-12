@@ -1,11 +1,11 @@
 // ============================================================
 //  08.10.2026 · Wortlaut 451 : POUR LA CHECKLISTE ET LA BAUSTELLENKONTROLLE,
-//  SEUL L'ORIGINAL DE WILFRID EST UN DOCUMENT DE LA CATÉGORIE.
+//  SEUL L'ORIGINAL DE LE PROPRIÉTAIRE EST UN DOCUMENT DE LA CATÉGORIE.
 //
 //  « Ca ne doit pas etre parmis les document des leistungsnachweis..pareil
 //  pour lrs checkliste et le baustelle kontrol..pour ces 3 cathegories de
 //  document c est le template que je t ai donné qui fait foi..pas celui
-//  erzeugt par l app » (Wilfrid, 08.10.2026, 0 h 30).
+//  erzeugt par l app » (le propriétaire, 08.10.2026, 0 h 30).
 //
 //  CE QUE CE FICHIER TRANCHE, ET LUI SEUL (le moteur PDF, la porte qui range
 //  la pièce et le Datencenter le lisent, aucun ne recopie la règle) :
@@ -22,7 +22,7 @@
 //     au magasin (rien n'est effacé) ; elle quitte la catégorie et vit dans
 //     sa rubrique à part.
 //   ③ LE SCAN SIGNÉ REVENU (`rueckgabe`) RESTE UN DOCUMENT DE LA CATÉGORIE :
-//     c'est le papier de Wilfrid, signé à la main.
+//     c'est le papier de le propriétaire, signé à la main.
 //
 //  Le Leistungsnachweis, troisième catégorie de la clause, est tenu par un
 //  autre lot (clauses 449 et 450) : il n'est pas nommé ici, et la table se

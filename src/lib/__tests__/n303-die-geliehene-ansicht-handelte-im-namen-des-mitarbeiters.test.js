@@ -1,7 +1,7 @@
 // ============================================================
 //  n°303 — LA VUE EMPRUNTÉE AGISSAIT AU NOM DU SALARIÉ.
 //
-//  LA RÈGLE VIENT DE WILFRID, PAS DE MOI. Wortlaut 162 (21.08.2026,
+//  LA RÈGLE VIENT DE LE PROPRIÉTAIRE, PAS DE MOI. Wortlaut 162 (21.08.2026,
 //  réponse à Q7 : « corrige le 3 ») : « la vue empruntée est une vue de
 //  LECTURE. Aucun contrôle n'y écrit un fait au nom du salarié — pas de
 //  Bestätigung/Ablehnen, pas d'Anwesenheit, pas d'Ist-Zeiten, pas de
@@ -188,7 +188,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     //  24.10.2026 — CETTE LIGNE ÉPINGLAIT LA CHAÎNE EXACTE DES PROPS, et une
     //  garde VOISINE l'a fait rougir sans toucher à ce qu'elle protège : la
     //  Bestätigung porte désormais AUSSI `!wocheFreigegeben` (décision de
-    //  Wilfrid du 24.10 : le Mitarbeiter navigue dans sa semaine à venir,
+    //  le propriétaire du 24.10 : le Mitarbeiter navigue dans sa semaine à venir,
     //  mais il ne la confirme qu'une fois le plan envoyé). Ce que le n°303
     //  défend — la vue EMPRUNTÉE est inerte — est intact : `nurLesen` est
     //  toujours dans le `busy`, et la clause l'exige toujours. On mesure donc
@@ -377,7 +377,7 @@ describe("n303 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     const m = APP.match(/<MaStunden[^>]*?\/>/s);
     expect(m).toBeTruthy();
     expect(m[0]).not.toMatch(/nurLesen/);
-    // 22.10.2026, ORDRE DE WILFRID (15 h 05, volet 3 du chantier ISTZEITEN) :
+    // 22.10.2026, ORDRE DE LE PROPRIÉTAIRE (15 h 05, volet 3 du chantier ISTZEITEN) :
     // le miroir — l'onglet reçoit EN PLUS la carte des Befunds (`befund`),
     // pour que ses heures soient celles que la paie retient. L'INTENTION DE
     // LA CLAUSE NE BOUGE PAS : l'onglet reste en LECTURE SEULE. La carte est

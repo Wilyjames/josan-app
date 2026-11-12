@@ -52,7 +52,7 @@
 //     s'arretait sur son propre garde-fou « sol sale ». Le retrait est
 //     permis meme sous sperre TÜV (n°289), donc la restauration ne peut
 //     pas buter sur la regle qu'elle-meme cite plus haut.
-//  b) Q27 (02.09, decisions retenues par Wilfrid) : les <select> de
+//  b) Q27 (02.09, decisions retenues par le propriétaire) : les <select> de
 //     Kfz-Kosten / Versicherung / Ereignisse portent desormais le suffixe
 //     « — ⚠ TÜV abgelaufen » sur le vehicule concerne. Les recherches
 //     d'option de cette sonde se font par `o.text.includes(kennzeichen)`,

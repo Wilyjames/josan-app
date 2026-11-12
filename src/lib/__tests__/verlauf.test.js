@@ -45,9 +45,9 @@ describe("logEreignis — la forme canonique du cahier", () => {
     expect(ev1.rolle, "① rôle passé par l'appelant").toBe("einsatzleiter");
 
     // L'App déclare l'acteur au login (statistiker aussi — TOUS les modules).
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "statistiker" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "statistiker" });
     const ev2 = await logEreignis({ domaene: "test", aktion: "aus_session" });
-    expect(ev2.akteur, "② utilisateur hérité de la session").toBe("Wilfrid");
+    expect(ev2.akteur, "② utilisateur hérité de la session").toBe("le propriétaire");
     expect(ev2.rolle, "③ rôle hérité de la session").toBe("statistiker");
 
     // Déconnexion : plus d'acteur — System, sans rôle inventé.

@@ -16,7 +16,7 @@
 //  mémoire (MEM/DEMO), le STOCK relu après chaque démenti, et l'écran RENDU
 //  par react-dom/server. Rien n'est supposé.
 //
-//  RÈGLE APPLIQUÉE (Wilfrid, 04.09.2026) : motif obligatoire, ligne de
+//  RÈGLE APPLIQUÉE (le propriétaire, 04.09.2026) : motif obligatoire, ligne de
 //  Verlauf avant/après, cloche à celui que la décision concerne, et le
 //  refus quand le stock a bougé — la doctrine du module (« on refuse plutôt
 //  que de fabriquer du stock », repository.js, fehlschlagAufheben).

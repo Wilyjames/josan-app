@@ -2,7 +2,7 @@
 //  V10 · BALAYAGE — SUPPRIMER LES DEUX SEMAINES IMPORTÉES PAR EXCEL
 //  EN PRODUCTION LE 16.09.2026.
 //
-//  Le 16.09 à 22 h 26 (20:26:04 UTC), Wilfrid a importé dans la production
+//  Le 16.09 à 22 h 26 (20:26:04 UTC), le propriétaire a importé dans la production
 //  le classeur « Josan-Baukasten-KW37-KW38.xlsx » : deux feuilles, KW37
 //  (07.09-13.09.26) et KW38 (14.09-20.09.26). Son ordre, répété le 17.09 :
 //  « supprimer les deux semaines à la production ».
@@ -20,7 +20,7 @@
 //  Stammdaten : les 77 Mitarbeiter sont intacts (aucun doublon de nom, aucun
 //  identifiant nouveau — mesuré avant d'écrire cet outil).
 //
-//  CE QUE L'OUTIL FAIT (le défaut, l'ordre de Wilfrid) :
+//  CE QUE L'OUTIL FAIT (le défaut, l'ordre de le propriétaire) :
 //    · les deux semaines redeviennent VIDES — `{tag, monday, blocks: []}`,
 //      la forme exacte des seize autres semaines vides de l'index. Les tags
 //      RESTENT dans plan:index, comme après « Gesamte Einsatzplanung
@@ -160,7 +160,7 @@ export function rueckbauPlan({ index, wochen = {}, stammdaten, sidecars = {}, wa
   const verweigert = [];
   const schreiben = {};
   const tags = [...wiederaufbau, ...leeren];
-  // 17.09.2026 : le premier passage (23 h 47 la veille, lancé par Wilfrid) a
+  // 17.09.2026 : le premier passage (23 h 47 la veille, lancé par le propriétaire) a
   // reconstruit 07.09 et vidé 14.09 ; son ordre du matin — « supprime
   // définitivement ces deux semaines » — demande un SECOND passage. Ce qui est
   // déjà fait n'est donc plus un refus mais une NOTE (`hinweise`) ; l'outil ne
@@ -260,7 +260,7 @@ export function photoBauen({ jetzt = new Date(), welt, grund, schluessel, gelese
 }
 
 /** Une entrée du Verlauf, dans la forme EXACTE de `logEreignis`
- *  (src/lib/verlauf.js). L'acteur est Wilfrid : c'est son ordre ; `rolle`
+ *  (src/lib/verlauf.js). L'acteur est le propriétaire : c'est son ordre ; `rolle`
  *  nomme l'outil plutôt qu'un rôle de l'app. */
 export function verlaufEintrag({ aktion, ref, details, vorher = null, nachher = null, grund = null, jetzt = new Date(), id = null }) {
   return {
@@ -268,7 +268,7 @@ export function verlaufEintrag({ aktion, ref, details, vorher = null, nachher = 
     ts: jetzt.toISOString(),
     domaene: "plan",
     aktion,
-    akteur: "Wilfrid",
+    akteur: "le propriétaire",
     rolle: WERKZEUG,
     ...(vorher != null || nachher != null ? { vorher, nachher } : {}),
     ...(grund ? { grund } : {}),
@@ -455,7 +455,7 @@ async function anwendenLauf(jeton, ref, welt, gelesen, plan, { tags = TAGS, impo
   const stempel = jetzt.toISOString().split(":").join("-").split(".").join("-");
   const photoKey = PHOTO_PREFIX + stempel;
   const schluessel = Object.keys(plan.schreiben);
-  const photo = photoBauen({ jetzt, welt, grund: `Import Excel « ${importName} » du ${importTs} repris sur ordre de Wilfrid (16./17.09.2026)`, schluessel, gelesen, tags });
+  const photo = photoBauen({ jetzt, welt, grund: `Import Excel « ${importName} » du ${importTs} repris sur ordre de le propriétaire (16./17.09.2026)`, schluessel, gelesen, tags });
   const photoText = JSON.stringify(photo);
   await schluesselAnlegen(jeton, ref, photoKey, photoText);
   const relu = await schluesselLesen(jeton, ref, photoKey);
@@ -474,7 +474,7 @@ async function anwendenLauf(jeton, ref, welt, gelesen, plan, { tags = TAGS, impo
   const rekonstruiert = plan.bericht.wochen.filter((w) => w.geste === "wiederaufbau").map((w) => w.tag);
   await spurLegen(jeton, ref, verlaufEintrag({
     aktion: "excel_import_zurueckgenommen", ref: importName, jetzt,
-    grund: `Ordre de Wilfrid, 16./17.09.2026 : la ou les semaines importées par Excel (${tags.join(", ")}) sont supprimées`
+    grund: `Ordre de le propriétaire, 16./17.09.2026 : la ou les semaines importées par Excel (${tags.join(", ")}) sont supprimées`
       + (rekonstruiert.length ? ` ; ${rekonstruiert.join(", ")} revient du classeur du 14.09` : ""),
     vorher: plan.bericht.wochen.reduce((n, w) => n + w.kaesten, 0),
     nachher: plan.bericht.wochen.reduce((n, w) => n + (w.neu ? w.neu.kaesten : 0), 0),

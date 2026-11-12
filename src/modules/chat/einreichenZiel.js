@@ -30,7 +30,7 @@ export const EINREICHEN_ZIEL = Object.freeze({
 });
 
 // ============================================================
-//  09.11.2026 · DÉCISION DE WILFRID (audit fonctions ③, relayée par A o72v/nuu5) :
+//  09.11.2026 · DÉCISION DE LE PROPRIÉTAIRE (audit fonctions ③, relayée par A o72v/nuu5) :
 //  « le menu ET le routage disent la même chose » —
 //    Gespräch et Sonstiges → Verwaltung + Geschäftsführung + Einsatzleitung ;
 //    Krankmeldung → Verwaltung + Lohn ; Tausch reste à la Disposition.
@@ -77,7 +77,7 @@ export function einreichenAbteilung(art) {
 }
 
 /** Libellé des destinataires (noms des chats, CHAT_ABTEILUNGEN) : « Verwaltung », « Verwaltung & Lohnbuchhaltung »,
- *  « Verwaltung, Geschäftsführung & Einsatzleitung » (décision de Wilfrid 09.11.2026). */
+ *  « Verwaltung, Geschäftsführung & Einsatzleitung » (décision de le propriétaire 09.11.2026). */
 export function einreichenAbteilungLabel(art) {
   const namen = einreichenEmpfaenger(art).map(abteilungName).filter(Boolean);
   if (namen.length <= 1) return namen[0] || "";

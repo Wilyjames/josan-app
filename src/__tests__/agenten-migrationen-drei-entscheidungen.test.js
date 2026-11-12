@@ -1,7 +1,7 @@
 // ============================================================
 //  MIGRATIONEN · LES TROIS DÉCISIONS DU 03.09.2026, LUES À LA SOURCE.
 //
-//  03.09.2026 — WILFRID TRANCHE : « toutes les questions ont comme réponse ta
+//  03.09.2026 — LE PROPRIÉTAIRE TRANCHE : « toutes les questions ont comme réponse ta
 //  recommandation », « tout ce qui doit encore être tranché se tranche selon ta
 //  recommandation, et tu implémentes tout ». Trois fichiers sont nés le même
 //  matin, et ce banc mesure ce qu'ils DISENT — leur effet sur une vraie base

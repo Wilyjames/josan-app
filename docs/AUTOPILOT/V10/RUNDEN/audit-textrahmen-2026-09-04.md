@@ -1,6 +1,6 @@
 # AUDIT — LES TEXTES QUI NE TIENNENT PAS DANS LEUR CADRE
 
-**Date** 04.09.2026 · **Branche** v2-socle · **Ordre de Wilfrid (14 h 15)** : « il y a egalement les textes qui ne suffisent pas dans les cadres — ca doit etre corrige »
+**Date** 04.09.2026 · **Branche** v2-socle · **Ordre de le propriétaire (14 h 15)** : « il y a egalement les textes qui ne suffisent pas dans les cadres — ca doit etre corrige »
 **Phase** audit, lecture seule. Six auditeurs, 33 releves bruts, 4 refutes, 29 retenus, regroupes en **6 familles CSS + 7 corrections de fichier**.
 **Verification** : chaque regle CSS citee ci-dessous a ete relue dans `src/styles.js`, chaque `fichier:ligne` relu dans le JSX. Les numeros de ligne de ce document sont ceux du code au 04.09.2026, pas ceux des rendus d'auditeurs (plusieurs etaient decales de 10 a 25 lignes).
 

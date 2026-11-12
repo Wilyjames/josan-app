@@ -18,7 +18,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
-import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat } from "../postfachGeld.js";   // décision Wilfrid 10.11 (écrans M6) : les montants aux profils argent seulement
+import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat } from "../postfachGeld.js";   // décision le propriétaire 10.11 (écrans M6) : les montants aux profils argent seulement
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
@@ -67,7 +67,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { klickbar } from "../../koordination/logic.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { offeneRueckgaben, normName as matNormName } from "../../material/logic.js";
-// 11.09.2026 · ORDRE DE WILFRID — « le Baustellen-Postfach doit pouvoir être
+// 11.09.2026 · ORDRE DE LE PROPRIÉTAIRE — « le Baustellen-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Fahrzeugpostfach : un seul comportement, un seul journal.
 import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx";
@@ -105,7 +105,7 @@ function Sec({ ic, t, sub, chip, children }) {
 const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v * 100) / 100).toLocaleString(activeLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 
 // ------------------------------------------------------------
-//  11.09.2026 · ORDRE DE WILFRID — LES PIÈCES DU DOSSIER, RASSEMBLÉES.
+//  11.09.2026 · ORDRE DE LE PROPRIÉTAIRE — LES PIÈCES DU DOSSIER, RASSEMBLÉES.
 //
 //  Elles sont déjà toutes à l'écran, chacune dans son volet ; il manquait
 //  seulement la LISTE. Un Tankbeleg peut porter plusieurs pièces (`dateien`,
@@ -678,7 +678,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
 }
 
 export default function BaustellenPostfach(props) {
-  const { data, lnState = {}, toast, embedded = false, onClose, drole = "", updateWeek, setLnState } = props; const eurG = betragFormat(drole, eur), euroG = betragFormat(drole, euro);   // décision Wilfrid 10.11 (écrans M6) : « ••• » hors profils argent
+  const { data, lnState = {}, toast, embedded = false, onClose, drole = "", updateWeek, setLnState } = props; const eurG = betragFormat(drole, eur), euroG = betragFormat(drole, euro);   // décision le propriétaire 10.11 (écrans M6) : « ••• » hors profils argent
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const sd = (data && data.stammdaten) || null;
   const rechnreg = props.rechnreg || null;
@@ -871,7 +871,7 @@ export default function BaustellenPostfach(props) {
   //  Deux blocs plus haut, la ligne LN et la ligne Tankbeleg ont chacune leur
   //  « 📎 öffnen » ; la ligne 🧾, qui porte le MONTANT, n'avait aucun geste. La
   //  facture émise ne vit pas ici (elle vit au Rechnungsausgang / Finanzen) et
-  //  ce Postfach n'a pas de `goto` : la règle (2) de Wilfrid prévoit alors la
+  //  ce Postfach n'a pas de `goto` : la règle (2) de le propriétaire prévoit alors la
   //  BOÎTE DE LECTURE — tout ce que la ligne tronque, en toutes lettres, avec
   //  « Schließen » pour seule issue.
   // ------------------------------------------------------------
@@ -1042,7 +1042,7 @@ export default function BaustellenPostfach(props) {
   // 04.09.2026, ronde des audits · A2-11 — LA BOÎTE SE RÉDUISAIT À SON TITRE.
   // Une question réduite à son titre, dans le MÊME fichier où `delFoto` montre
   // le modèle complet : ni le décompte des pièces, ni le motif, ni ce qu'il
-  // advient des fichiers. Règle de Wilfrid du 04.09 : la question dit CE QU'ON
+  // advient des fichiers. Règle de le propriétaire du 04.09 : la question dit CE QU'ON
   // PERD. Ici `lnManagementRepository.dateiLoeschen` met au PAPIERKORB (audit
   // §0.3) — la boîte ne promet donc PAS un irréversible qu'elle n'a pas ; elle
   // nomme en revanche ce qui, lui, ne revient pas tout seul : les haken LN de
@@ -1249,7 +1249,7 @@ export default function BaustellenPostfach(props) {
           <div className="ln-card-g">
             {[kasten.kunde, kasten.addr, (kasten.anrs || []).join(", "), zeitraum].filter(Boolean).join(" · ")}
           </div>
-          {/* 11.09.2026 · ORDRE DE WILFRID — « le Baustellen-Postfach doit
+          {/* 11.09.2026 · ORDRE DE LE PROPRIÉTAIRE — « le Baustellen-Postfach doit
               pouvoir être téléchargeable ». TOUT le dossier part en une seule
               archive : les Leistungsnachweise, les Tankbelege (chacun pouvant
               porter plusieurs pièces) et les photos du chantier, plus un

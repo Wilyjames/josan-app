@@ -1,7 +1,7 @@
 // ============================================================
 //  DOKUMENTATION — LE LIVRE DE BORD (pur : aucune I/O, aucun React).
 //
-//  ORDRE DE WILFRID (12.09.2026, Wortlaut 195) : « je ne veux pas la
+//  ORDRE DE LE PROPRIÉTAIRE (12.09.2026, Wortlaut 195) : « je ne veux pas la
 //  documentation de ce qui a été changé, je veux la documentation de la vie
 //  de l'app… pour le Einsatzleitung je veux la documentation de tout ce qui
 //  s'est fait au chantier avec tout ce qui a été planifié… » — puis, sur les
@@ -141,7 +141,7 @@ export function buchZuDokument(buch, { abteilung, spanne, erstelltVon = null, nu
   if (buch.leer) bloecke.push(textBlock(LEER_TEXT, "hinweis"));
   for (const h of (buch.hinweise || []).filter(Boolean)) bloecke.push(textBlock(h, "hinweis"));
   // ============================================================
-  //  12.09.2026, ORDRE DE WILFRID — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
+  //  12.09.2026, ORDRE DE LE PROPRIÉTAIRE — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
   //  « Sur la documentation de l'Einsatzleitung, ça ne doit pas sortir sur le
   //  document PDF ou sur un commentaire que tu as pris le nom dans la colonne
   //  "abgerechnet als". » Le document nomme les hommes, un point ; il

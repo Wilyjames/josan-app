@@ -1,6 +1,6 @@
 # K7 · La question de la troisième semaine, pour la fenêtre de coordination
 
-Écrit par le lot K7 le 12.10.2026, sur décision de Wilfrid : « la fenêtre de coordination doit trancher ». Les §1 à §5 sont le dossier tel qu'il a été posé, avant toute décision. Le §6 porte la décision prise le même jour, la voie 3, et ce qu'elle a changé ; le §7 ce qui reste à la fenêtre. Branche `lauf4-k7-woche3`.
+Écrit par le lot K7 le 12.10.2026, sur décision de le propriétaire : « la fenêtre de coordination doit trancher ». Les §1 à §5 sont le dossier tel qu'il a été posé, avant toute décision. Le §6 porte la décision prise le même jour, la voie 3, et ce qu'elle a changé ; le §7 ce qui reste à la fenêtre. Branche `lauf4-k7-woche3`.
 
 ## 1. La question, en une phrase
 
@@ -40,7 +40,7 @@ Les deux constats du verrou du mois, joués le 16.12 de 09:15 à 09:40, portent 
 
 ## 6. La décision, et ce qu'elle a changé
 
-Wilfrid a tranché le 12.10, le jour même : **la voie 3**. Elle est exécutée, sur la branche `lauf4-k7-woche3`, en deux pas.
+le propriétaire a tranché le 12.10, le jour même : **la voie 3**. Elle est exécutée, sur la branche `lauf4-k7-woche3`, en deux pas.
 
 **Le premier pas, B08.** La planification reste dans la fenêtre, là où le sol la met, et l'exécution part au 04.01.2027. B08 prend l'identité, la semaine, l'équipe et le véhicule du sol : VT2609-B08 Ludwigshafen, DB InfraGO · RB Südwest, A9001008, 14 500 €, du 04 au 08.01.2027, M04, M06 et M09 en 250 BAE et M10 en 200 ARB de 06:00 à 18:00, MA-VT 2602 qui reste à M09, U01 avec quatre places prévues, le Material réservé au Kasten et non sorti, l'Unterweisung de M16 lue à 0,00 €, le plan définitif écrit le 14.12 avec M09 au bureau, et la Baustelleneinweisung des quatre inscrite le 15.12 comme absence UP.
 

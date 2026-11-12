@@ -1,5 +1,5 @@
 // ============================================================
-//  14.10.2026 · URGENCE (Wilfrid, Wortlaut 550) — DEUX PORTES, DEUX MONDES.
+//  14.10.2026 · URGENCE (le propriétaire, Wortlaut 550) — DEUX PORTES, DEUX MONDES.
 //
 //  « les comptes Mitarbeiter doivent être bien séparés des comptes
 //  Disposition, même à l'Anmeldung… il faut choisir obligatoirement

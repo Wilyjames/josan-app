@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · X05 — UN DOSSIER SANS SON INVENTAIRE NE PART PLUS EN SILENCE
 //  O4, 22.10.2026. Décision CONSIGNES §0 bis, entrée « 22.10 — BLANC-O4-X05-04 »
-//  (coordinateur cloud, délégation de Wilfrid, hors des trois réserves).
+//  (coordinateur cloud, délégation de le propriétaire, hors des trois réserves).
 //
 //  LE DÉFAUT, aux DEUX sites : `dokumentation/repository.js:1411`
 //  (archivMitBelegen) et `:1468` (postfachArchiv) fabriquent le PDF

@@ -190,8 +190,8 @@ describe("S35 · « T3 Erste-Hilfe — abgelaufen 12.09.2026 »", () => {
 // ============================================================
 describe("S35 · le régime documentaire a une porte, et elle dit non", () => {
   it("l'EINSATZLEITUNG ne bascule pas le régime — ni à l'écran, ni au réseau", async () => {
-    // À l'écran : depuis CONSIGNES-SIM5.md §0 bis l.278 (22.10, 23 h 25, Wilfrid : « le einsatzleiter doit pouvoir voir les stammdaten ») il OUVRE l'écran — mais « voir » n'est pas « basculer » : c'est la COMMANDE du régime qui lui reste fermée (ligne suivante), pas l'écran.
-    expect(ansichtenVon("einsatzleiter"), "le droit de LECTURE donne par Wilfrid le 22.10").toContain("stamm");
+    // À l'écran : depuis CONSIGNES-SIM5.md §0 bis l.278 (22.10, 23 h 25, le propriétaire : « le einsatzleiter doit pouvoir voir les stammdaten ») il OUVRE l'écran — mais « voir » n'est pas « basculer » : c'est la COMMANDE du régime qui lui reste fermée (ligne suivante), pas l'écran.
+    expect(ansichtenVon("einsatzleiter"), "le droit de LECTURE donne par le propriétaire le 22.10").toContain("stamm");
     // Au réseau : et c'est ce qui manquait — une requête hors menu passait.
     expect(darfDokumentRegel("einsatzleiter")).toBe(false);
     await expect(dokumentRegelSetzen("auch_fehlend", {

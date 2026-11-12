@@ -93,7 +93,7 @@ describe("train 26 · sondes trg_17_lohndroits sur dokumente_wache_probe", () =>
     expect([...p.fehlt].sort()).toEqual(ZWEI);
     expect(p.zuviel).toEqual([]);
   });
-  // RÉÉCRIT NOMMÉ (audit-Business, décision de Wilfrid 09.11.2026, B) : G41 20261109110100 a posé en prod la garde
+  // RÉÉCRIT NOMMÉ (audit-Business, décision de le propriétaire 09.11.2026, B) : G41 20261109110100 a posé en prod la garde
   // trg_05_journal_nur_anhaengen SANS réaligner la sonde ; c'est G25 20261109110200 qui la réaligne (la fin du fichier).
   // Tant que le manifeste de la prod porte 110100 sans 110200, la prod d'aujourd'hui a EXACTEMENT cet écart-là, et
   // pas un autre ; ①ter montre que 110200 le referme. Les deux sondes du train 26 restent exigées comme avant.

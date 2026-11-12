@@ -5,7 +5,7 @@
 //  modules P5. Ajouter un Verursacher crée AUTOMATIQUEMENT un événement négatif
 //  (miroir du trigger stellungnahme_verursacher_bewertung).
 //
-//  03.09.2026 — WILFRID TRANCHE (« toutes les corrections », banc SPUR A13) :
+//  03.09.2026 — LE PROPRIÉTAIRE TRANCHE (« toutes les corrections », banc SPUR A13) :
 //  `stellungnahmeStatus` — le bouton « erledigt » — écrit désormais ancien →
 //  nouveau au journal universel, comme `schuldEntscheiden` le fait déjà.
 //  Clore une Stellungnahme, c'est arrêter de réclamer leur version des faits
@@ -31,7 +31,7 @@ import {
   vorschlagEntscheidungFehler,
 } from "./logic.js";
 // 04.09.2026 — R6 : le verrou du mois clos. Une note est DATÉE ; un mois
-// photographié ne se réécrit pas par la bande (règle posée par Wilfrid).
+// photographié ne se réécrit pas par la bande (règle posée par le propriétaire).
 import { abschlussRepository } from "../abschluss/repository.js";
 import { schalterAn } from "../../data/backendFlag.js";
 /** REV33 · W1 — le même nom que la migration 20261111309000. Standard AUS. */
@@ -271,7 +271,7 @@ const kv = {
     // qui existe déjà.
     const schon = e.id && S.bewertungEreignisse.find((x) => x && x.id === e.id);
     if (schon) return schon;
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LE MEME
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par le propriétaire) — LE MEME
     // POINT, POSE DEUX FOIS, NE COMPTE PLUS DOUBLE. La garde du dessus n'est
     // armee que « quand l'appelant nomme son ecriture » (l.233-238) — et
     // l'ecran ne la nommait pas. Mesure du banc rouge : deux poses du meme -3
@@ -432,7 +432,7 @@ const kv = {
   },
 
   // ============================================================
-  //  05.09.2026 — DÉCISION 20 DE WILFRID (S65), CONTRE LA RECOMMANDATION DE
+  //  05.09.2026 — DÉCISION 20 DE LE PROPRIÉTAIRE (S65), CONTRE LA RECOMMANDATION DE
   //  LA SESSION : **LE RETARD SE PROPOSE, IL NE SE BOOKE PLUS.**
   //
   //  CE QUE CETTE PORTE FAISAIT : appelée en cascade par
@@ -532,7 +532,7 @@ const kv = {
     if (!v) throw new Error("Vorschlag nicht gefunden");
     if (v.status === entscheidung) return v;
     // 18.10.2026 · train 4, colonne PRÜFSTAND (réparation ordonnée par
-    // Wilfrid) — LA CINQUIÈME PORTE DE S179-6. Ses quatre sœurs
+    // le propriétaire) — LA CINQUIÈME PORTE DE S179-6. Ses quatre sœurs
     // (schuldEntscheiden, stellungnahmeLoeschen, bewertungLoeschen,
     // bewertungZuruecknehmen) demandent `notenMonateFrei` ; celle-ci retirait
     // le point qu'une acceptation avait posé — daté, donc d'un mois qui peut
@@ -690,7 +690,7 @@ const kv = {
   },
 
 
-  // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) : `wer` est
+  // 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (« toutes les corrections », A13) : `wer` est
   // ACCEPTÉ, jamais exigé. Aucun appelant ne le passe encore
   // (components/StellungnahmeBereich.jsx l.319 appelle `no.stellungnahmeStatus
   // ({ id, status: "erledigt" })`) ; quand il manque, `logEreignis` reprend
@@ -856,7 +856,7 @@ const kv = {
     const neu = { ...s, status, updatedAt: jetzt(),
       erledigtAm: status === "erledigt" ? jetzt() : null };
     await sSet(NOTATION_KEY, { ...S, stellungnahmen: S.stellungnahmen.map((x) => x.id === id ? neu : x) });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. Clore une Stellungnahme, c'est arrêter de
     // réclamer sa version des faits à des hommes NOMMÉS dans une affaire qui
     // pèse sur leur note (`verursacher`). `schuldEntscheiden`, deux méthodes
@@ -1036,7 +1036,7 @@ const kv = {
   },
 
   // 04.09.2026 — `grund` est OPTIONNEL dans la signature et OBLIGATOIRE à
-  // l'écran (règle 1 de Wilfrid : la boîte exige un motif avant d'effacer une
+  // l'écran (règle 1 de le propriétaire : la boîte exige un motif avant d'effacer une
   // affaire). Il n'est pas gardé ici par une exception : les appelants
   // techniques d'avant ce jour n'en passent pas, et refuser leur geste
   // effacerait une trace au lieu d'en ajouter une.

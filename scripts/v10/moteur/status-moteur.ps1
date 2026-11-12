@@ -190,7 +190,7 @@ if (-not (Test-Path $kon)) {
 
 $tache = Get-ScheduledTask -TaskName "Josan Moteur v10" -ErrorAction SilentlyContinue
 if ($null -eq $tache) {
-  Write-Host "TACHE planifiee : non installee (install-moteur.ps1 = geste de Wilfrid)"
+  Write-Host "TACHE planifiee : non installee (install-moteur.ps1 = geste de le propriétaire)"
 } else {
   # 02.09 : l'etat de la tache seul ne dit pas si elle TIRE. Son dernier
   # tir et son code de retour, si - c'est la premiere chose a regarder

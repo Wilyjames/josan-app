@@ -1,7 +1,7 @@
 // ============================================================
 //  04.09.2026 — BANC DE CONSTRUCTION (ronde des audits, territoire D).
 //
-//  RÈGLE DE WILFRID, 04.09.2026 13 h 30 : « avant un acte qui peut être très
+//  RÈGLE DE LE PROPRIÉTAIRE, 04.09.2026 13 h 30 : « avant un acte qui peut être très
 //  important, on doit demander si la personne est sûre » — et la DÉCISION DE
 //  LA SESSION (audit §F) range explicitement les décisions non destructrices
 //  mais lourdes, prises d'un clic direct avec motif, sous cette même question,

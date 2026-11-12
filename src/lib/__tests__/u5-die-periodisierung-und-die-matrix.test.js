@@ -140,7 +140,7 @@ describe("Le réel tranché, et le prévu marqué", () => {
     // d'ordre au milieu de « 2 x Sh2, 350 m FA, Vorhaltung ».
     expect(r.zeile.marke).toMatch(/geplant/);
     // 08.10.2026 · Wortlaut 514 — la porte AVERTIT avec le compte, elle ne
-    // refuse plus (« corrige ca blok bcp », Wilfrid).
+    // refuse plus (« corrige ca blok bcp », le propriétaire).
     const p = lnwDarfZumKunden([r.zeile]);
     expect(p.ok).toBe(true);
     expect(p.stufe).toBe("warnen");
@@ -165,7 +165,7 @@ describe("Le réel tranché, et le prévu marqué", () => {
 });
 
 describe("Un code sans correspondance bloque, et reste visible", () => {
-  // 14.10.2026, Wilfrid : SAS = Schaltantragsteller → « O » sur le FWD est juste.
+  // 14.10.2026, le propriétaire : SAS = Schaltantragsteller → « O » sur le FWD est juste.
   it("300 SAS sur un FWD : « O », sans blocage (14.10.2026) ; 275 MO LF reste sans lettre", () => {
     const r = lnwZeile(e({ datum: "2026-09-28", name: "Dora Beispiel", funktion: "300 SAS" }), { kunde: FWD });
     expect(r.zeile.taetigkeit).toBe("O");

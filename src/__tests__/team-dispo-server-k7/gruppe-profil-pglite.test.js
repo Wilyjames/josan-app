@@ -1,7 +1,7 @@
 // ============================================================
 //  09.11.2026 · LAUF 4 · KOMM-12 — 20261109100000 : le groupe « Ganzes Team » (Dispo)
 //  a enfin un NOM, une DESCRIPTION et une PHOTO, sous un vrai Postgres (PGlite).
-//  Ordre de Wilfrid : « on doit pouvoir mettre les photos de profil de groupe …
+//  Ordre de le propriétaire : « on doit pouvoir mettre les photos de profil de groupe …
 //  changer le nom des groupes ». Les groupes de Team l'avaient ; celui de Dispo, non.
 //   ① au départ : le nom « Ganzes Team » (le nom AFFICHÉ ; « Dispo » est le nom interne, et un
 //      groupe de Team porte déjà ce nom-là dans la liste), pas de photo, et la lecture le rend ;

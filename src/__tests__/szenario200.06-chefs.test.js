@@ -43,7 +43,7 @@ const PROJEKT = { id: "p1", name: "InfraGo KL", kunde: "InfraGo", projektNr: "P-
 
 // ============================================================
 describe("⑥ les cloisons — qui voit quoi", () => {
-  // DÉCISION 08.08 (Wilfrid) : « le unterkunft doit etre un profil a part …
+  // DÉCISION 08.08 (le propriétaire) : « le unterkunft doit etre un profil a part …
   // le fahrgemeinschat doit egalement etre un profil a part ». Ce test exigeait
   // DOUZE : il gravait l'état d'avant, pas une règle. Quatorze désormais — et
   // il continue d'exiger que chacun porte un nom, ce qui est la vraie règle.

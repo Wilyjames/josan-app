@@ -1,6 +1,6 @@
 # RE-MESURE S5 · 24.10.2026 — RENDU
 
-Ordre de Wilfrid du 24.10 (relayé par la coordination, session d2) : les
+Ordre de le propriétaire du 24.10 (relayé par la coordination, session d2) : les
 correctifs posés sont re-mesurés à l'écran sur le staging en ligne, IST
 contre SOLL. Staging déjà semé : rien n'a été re-semé. Niveau de preuve
 partout : `BROWSER_STAGING`.
@@ -48,7 +48,7 @@ Détail des preuves : `evidence/s5-formes-base-brut.json` (X16),
 |---|---|---|
 | `BL-X14-REMESURE-01` | X14 (changement de compte) non rejoué | exige de se connecter successivement aux DEUX comptes dans le même contexte navigateur ; je ne détiens plus que `p-rolle-unterkunft` depuis le repartage du 24.10. À reprendre par une mesure jointe S5+S5B, ou par la coordination. |
 | `BL-X15-01` (tenu, inchangé) | la distinction inconnu/vide/zéro sur `/fahrgemeinschaft` | toujours aucune source non lue mesurable sur cet écran (0 mention d'inconnu) ; le VIDE y est bien dit. Relevé identique au 21.10, non périmé. |
-| `BL-X14-ACCOUNT / X12-PERSIST langue-appareil` (tenu, SOLL_TO_DECIDE) | la langue choisie reste à l'appareil, pas au compte, après déconnexion/reconnexion | décision déjà tranchée par Wilfrid comme SOLL_TO_DECIDE (`fix/ABW-X12-PERSIST-01.md`, `fix/ABW-X14-ACCOUNT-02.md`) : `josan:anzeige` est une décision d'appareil, effacer la clef en perdrait une autre. Je n'invente pas de nouveau verdict ; je confirme que le comportement n'a pas changé. |
+| `BL-X14-ACCOUNT / X12-PERSIST langue-appareil` (tenu, SOLL_TO_DECIDE) | la langue choisie reste à l'appareil, pas au compte, après déconnexion/reconnexion | décision déjà tranchée par le propriétaire comme SOLL_TO_DECIDE (`fix/ABW-X12-PERSIST-01.md`, `fix/ABW-X14-ACCOUNT-02.md`) : `josan:anzeige` est une décision d'appareil, effacer la clef en perdrait une autre. Je n'invente pas de nouveau verdict ; je confirme que le comportement n'a pas changé. |
 
 ## Priorité du jour — le flux Unterkunft complet
 

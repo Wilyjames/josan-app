@@ -1,6 +1,6 @@
 # Concept 532 : les gros objets passent aux tables métier, domaine par domaine
 
-Reçu le 10.10.2026. Constat d'audit collé par Wilfrid, puis quatre décisions prises par lui le même matin, chacune sur la recommandation.
+Reçu le 10.10.2026. Constat d'audit collé par le propriétaire, puis quatre décisions prises par lui le même matin, chacune sur la recommandation.
 
 ## 1. Le constat
 
@@ -8,14 +8,14 @@ Beaucoup de gestes lisent un objet entier dans `app_state` (une semaine `plan:we
 
 Le miroir du planning (`writeWeekTables`, `src/data/repositories/planung.js` l. 393) écrit en une dizaine de requêtes séparées : upsert des Baustellen, upsert des Schichten, purge des Schichten disparues, recherche et création de fiches, purge puis réinsertion des Zuweisungen, purge puis réinsertion du matériel. Une coupure au milieu laisse les tables à moitié copiées. Par défaut la production lit et écrit le KV (`planungBackend()` rend « kv » sans drapeau) : ce miroir est donc un risque dormant plus qu'un défaut actif, et l'état réel de la production n'est pas lisible par les agents.
 
-Ce qui existe déjà, et sur quoi on bâtit : la migration M1 (`20260912140000`) a créé `plan_wochen`, `plan_bloecke`, les colonnes nommées de `schichten`, `schicht_zeilen`, les tables de Bestätigung, le déversement depuis les sept clefs (`uebernahme_*`) et l'interrupteur de lecture `planung_lesequelle`. Elle ne bascule rien. Le registre la donne « staging seulement » ; LU LE 10.10.2026 (marche 1, `m1-zustand.mjs`, staging par la fenêtre, production par Wilfrid) : dans les DEUX mondes les quatre tables, les quatre colonnes et les deux fonctions de M1 sont là, et tous les interrupteurs `read_from` valent « kv ». Production : 0 semaine, 0 ligne d'Einsatz, 0 Schicht de planning dans les tables, donc le miroir non transactionnel n'y a jamais tourné. Staging : 4 semaines et 18 lignes, un vieux déversement. Le défaut actif est la concurrence sur la semaine entière du KV ; c'est lui que le domaine 1 traite, et aucune migration de schéma n'est à rejouer pour M1.
+Ce qui existe déjà, et sur quoi on bâtit : la migration M1 (`20260912140000`) a créé `plan_wochen`, `plan_bloecke`, les colonnes nommées de `schichten`, `schicht_zeilen`, les tables de Bestätigung, le déversement depuis les sept clefs (`uebernahme_*`) et l'interrupteur de lecture `planung_lesequelle`. Elle ne bascule rien. Le registre la donne « staging seulement » ; LU LE 10.10.2026 (marche 1, `m1-zustand.mjs`, staging par la fenêtre, production par le propriétaire) : dans les DEUX mondes les quatre tables, les quatre colonnes et les deux fonctions de M1 sont là, et tous les interrupteurs `read_from` valent « kv ». Production : 0 semaine, 0 ligne d'Einsatz, 0 Schicht de planning dans les tables, donc le miroir non transactionnel n'y a jamais tourné. Staging : 4 semaines et 18 lignes, un vieux déversement. Le défaut actif est la concurrence sur la semaine entière du KV ; c'est lui que le domaine 1 traite, et aucune migration de schéma n'est à rejouer pour M1.
 
-## 2. Les décisions de Wilfrid
+## 2. Les décisions de le propriétaire
 
 1. Ordre : le planning, puis la cloche (`state:notifv2`), puis les Stammdaten ; le reste ensuite, un lot par domaine.
 2. Vérité pendant la transition : la table fait foi (mode « zeilen »). La ligne s'écrit d'abord, dans une fonction serveur transactionnelle ; l'objet KV est réécrit ensuite pour les écrans qui le lisent encore. Un échec de ligne arrête le geste et le dit (doctrine B).
-3. Bascule et retour : un interrupteur par domaine (`app_config.read_from.<domaine>`), le staging d'abord avec ses bancs et une semaine de mesure, puis la production par Wilfrid commande par commande. Le retour arrière est l'interrupteur remis à « kv », le KV restant à jour.
-4. Exécution : la fenêtre « LN-Manager réception et notifications », un domaine à la fois ; la migration en production et le déploiement restent à Wilfrid.
+3. Bascule et retour : un interrupteur par domaine (`app_config.read_from.<domaine>`), le staging d'abord avec ses bancs et une semaine de mesure, puis la production par le propriétaire commande par commande. Le retour arrière est l'interrupteur remis à « kv », le KV restant à jour.
+4. Exécution : la fenêtre « LN-Manager réception et notifications », un domaine à la fois ; la migration en production et le déploiement restent à le propriétaire.
 
 ## 3. Domaine 1, le planning
 
@@ -37,11 +37,11 @@ Les autres onglets et appareils sont réveillés par le canal `app_state_rt`, qu
 
 ### 3.3 Les marches
 
-1. Lire l'état de la production (Wilfrid, en lecture) : M1 est-elle appliquée, l'interrupteur vaut-il « kv » ?
+1. Lire l'état de la production (le propriétaire, en lecture) : M1 est-elle appliquée, l'interrupteur vaut-il « kv » ?
 2. Migration neuve (fonction d'écriture, droits, bancs SQL) sur le staging.
 3. Lecture depuis les tables et chemin « zeilen » dans `planung.js`, avec leurs bancs : aller-retour semaine → tables → semaine identique au champ près sur le monde semé (VT10F), refus de version, purge limitée à la semaine envoyée, geste qui échoue sans toucher le KV.
 4. Staging en « zeilen » pendant une semaine de mesure (collisions, temps, écarts KV contre tables).
-5. Production : Wilfrid applique la migration et lève l'interrupteur ; retour par `planung_lesequelle('kv')`.
+5. Production : le propriétaire applique la migration et lève l'interrupteur ; retour par `planung_lesequelle('kv')`.
 
 ### 3.4 Ce que le domaine 1 ne fait pas
 
@@ -62,11 +62,11 @@ Ce qui est construit (migration `20261010110000_w532_glocke_tabellen.sql`, code 
 8. La reprise (migration `20261010120000_w532_glocke_uebernahme.sql`). Mesure du staging avant la bascule : 2 307 avis au magasin, 99 avec une ligne, 22 lignes ouvertes que le magasin avait retirées, aucun « lu » en table. Basculer sans reprise cachait 2 208 avis et rendait le reste non lu. `glocke_uebernehmen` recopie le magasin dans la table en une transaction : même routage, date d'origine, statut du profil (`dispo:<profil>`, `ma:<id>`) porté sur chaque compte, avis marqués « poussés » (`uebernommen`) pour qu'aucun push ancien ne parte, un « lu » de la table jamais effacé. L'interrupteur la joue lui-même vers « tables » : reprise avec retrait de ce que le magasin ne porte plus, bascule, reprise sans retrait pour ce qui est né entre les deux.
 9. Le retour « kv » après une bascule perd les « lu » posés en table (le magasin ne reçoit que la copie des avis, pas le statut). C'est un retour d'urgence, pas un aller-retour de routine.
 
-Marches : bancs (PGlite pour le serveur, `wortlaut-532-glocke-tabellen` pour l'écran), migrations au staging par Wilfrid, bascule du staging (la reprise comprise), mesure, puis production.
+Marches : bancs (PGlite pour le serveur, `wortlaut-532-glocke-tabellen` pour l'écran), migrations au staging par le propriétaire, bascule du staging (la reprise comprise), mesure, puis production.
 
 ## 5. Domaine 3, les fiches des salariés (10.10.2026)
 
-Décisions de Wilfrid, sur la recommandation : les fiches d'abord, les Stundenlöhne (`state:lohnsaetze`) ensuite et à part ; le Teamleiter garde le droit d'écrire une fiche que l'écran Stammdaten lui donnait déjà (le serveur ne le lui donnait pas).
+Décisions de le propriétaire, sur la recommandation : les fiches d'abord, les Stundenlöhne (`state:lohnsaetze`) ensuite et à part ; le Teamleiter garde le droit d'écrire une fiche que l'écran Stammdaten lui donnait déjà (le serveur ne le lui donnait pas).
 
 Mesure du staging avant tout (lecture seule) : 120 fiches au bloc `app:stammdaten`, 89 lignes `mitarbeiter`, 104 fiches sans ligne, 15 noms différents sur les 16 qui se retrouvent ; la reprise du 29.09 n'avait tourné qu'une fois.
 
@@ -79,7 +79,7 @@ Ce qui est construit (migration `20261010130000_w532_stammdaten_fiche.sql`, `lib
 5. Lecture : l'écran lit le bloc. Un bloc qui diffère de ses lignes a été écrit hors de ce chemin (un outil d'import, une page d'avant la bascule, une restauration) : il gagne et retourne aux lignes (acte `stammdaten_tabellen_nachgezogen`). Même règle, sans horloge, que le planning. La surcouche du 29.09 (« la colonne fait foi ») est retirée : elle montrait une ligne en retard par-dessus un bloc à jour.
 6. Interrupteur : `scripts/v10/balayage/stammdaten-lesequelle.mjs <monde> tables|kv`, même garde que les deux autres ; vers « tables », reprise, bascule, reprise. `read_from.lohn` n'est pas touché.
 
-7. Relevé de Wilfrid juste après la bascule du staging : « mitarbeiter permission denied ». `mitarbeiter` est lisible colonne par colonne depuis le 18.07 ; la PIN, la paie et `fiche_version` n'y sont pas, et l'application ne pouvait pas relire une fiche entière. Le staging est revenu à « kv » le temps de la réparation. On n'élargit pas les droits de colonne : `stammdaten_fichen_lesen` (migration `20261010140000`) rend la fiche entière à qui peut l'écrire, et l'application la lit par elle, pour comparer avant d'écrire comme pour rattraper. Les bancs le tiennent sous un vrai Postgres (lecture directe refusée, fonction acceptée pour la Verwaltung, refusée pour l'Einsatzleiter) ; le faux serveur du banc client refuse lui aussi la lecture directe.
+7. Relevé de le propriétaire juste après la bascule du staging : « mitarbeiter permission denied ». `mitarbeiter` est lisible colonne par colonne depuis le 18.07 ; la PIN, la paie et `fiche_version` n'y sont pas, et l'application ne pouvait pas relire une fiche entière. Le staging est revenu à « kv » le temps de la réparation. On n'élargit pas les droits de colonne : `stammdaten_fichen_lesen` (migration `20261010140000`) rend la fiche entière à qui peut l'écrire, et l'application la lit par elle, pour comparer avant d'écrire comme pour rattraper. Les bancs le tiennent sous un vrai Postgres (lecture directe refusée, fonction acceptée pour la Verwaltung, refusée pour l'Einsatzleiter) ; le faux serveur du banc client refuse lui aussi la lecture directe.
 
 Ce que le domaine 3 ne fait pas : les taux restent au bloc `state:lohnsaetze` ; les clés du bloc qui ne sont pas des fiches (clients, adresses de chantier, règles, rôles) restent au bloc.
 
@@ -95,6 +95,6 @@ Ce qui est construit (migration `20261010150000_w532_lohnsaetze.sql`) :
 4. Application : le geste envoie d'abord les taux changés avec leur valeur lue, puis le bloc ; à la lecture le bloc fait foi et une ligne en retard est rattrapée (acte `lohn_tabellen_nachgezogen`). L'ancienne surcouche (« la ligne fait foi », garde de la table jamais remplie) est retirée.
 5. Interrupteur : `scripts/v10/balayage/lohn-lesequelle.mjs`, même garde ; reprise, bascule, reprise.
 
-Point de droit signalé à Wilfrid : l'écran « Stundenlöhne » s'ouvre aussi au profil QM ; le serveur lui donne la lecture des barèmes, pas l'écriture. En mode `tables`, une saisie de taux par le QM est refusée.
+Point de droit signalé à le propriétaire : l'écran « Stundenlöhne » s'ouvre aussi au profil QM ; le serveur lui donne la lecture des barèmes, pas l'écriture. En mode `tables`, une saisie de taux par le QM est refusée.
 
 Ce que l'étape ne fait pas : les Zuschläge et la VMA restent au bloc `state:lohnsaetze` ; les lignes datées (`gueltig_ab` autre que 1970-01-01) ne sont pas touchées.

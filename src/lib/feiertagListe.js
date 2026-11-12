@@ -1,7 +1,7 @@
 // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG ⑤b — DIE FEIERTAGE, EINSTELLBAR (Lohn › Konditionen).
 //
-//  Wilfrid (Korrektur 09.11.2026) : « pas de Fronleichnam en dur — les Feiertage doivent être CONFIGURABLES dans
+//  le propriétaire (Korrektur 09.11.2026) : « pas de Fronleichnam en dur — les Feiertage doivent être CONFIGURABLES dans
 //  l'app : ajouter ou retirer un Feiertag, avec une date et un nom. Le FZ lit cette liste. Le calendrier actuel
 //  (Hesse) sert de liste de départ : rien ne change à l'octet sans action. »
 //

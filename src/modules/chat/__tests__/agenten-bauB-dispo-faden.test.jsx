@@ -115,16 +115,16 @@ describe("CHAT · ABC ② — qui écrit depuis la Disposition", () => {
       expect(darfDispoChatSchreiben(r), r).toBe(true);
   });
 
-  // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
+  // 24.10.2026, ORDRE DE LE PROPRIÉTAIRE (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
   // CONSEQUENCE RAPPORTEE, PAS CHOISIE : ce droit est DERIVE — il n a pas de
   // domaine a lui, `darfDispoChatSchreiben` le deduit de `DISPO_CHAT_BEREICHE`
   // = ["plan", "material"] (logic.js l.417), les deux que l ordre lui retire.
   // C est exactement la dette que roles.js nomme l.1547-1555 : la clef `chat`
-  // reste libre « pour le jour ou Wilfrid tranchera le fil de chantier », et
+  // reste libre « pour le jour ou le propriétaire tranchera le fil de chantier », et
   // la creer ici ouvrirait le fil aux quinze sans que personne l ait decide.
   // IL N EST PAS RENDU MUET : le Sakra-Kanal, les Nachrichten, le Postfach
   // d Abteilung et le Schwarzes Brett lui restent (banc SIM5 ⑴). Seul ce fil
-  // de chantier-ci se ferme. Porte a Wilfrid dans RENDU.md.
+  // de chantier-ci se ferme. Porte a le propriétaire dans RENDU.md.
   it("le Teamleiter n écrit plus sur le fil de chantier — droit DERIVE de plan+material", () => {
     expect(darfDispoChatSchreiben("teamleiter")).toBe(false);
     // et il le retrouve des que l Administrateur recoche l un des deux Bereiche
@@ -206,7 +206,7 @@ describe("CHAT · ABC ③ — la Disposition écrit sur le fil", () => {
   //     payload était écrit à la main dans `dispoSenden`, en
   //     `prioritaet:'normal'` (un niveau qui n'existe pas : `istOffen` le
   //     lisait « ne bloque jamais », donc AUCUN badge ne bougeait). C'est
-  //     exactement ce que Wilfrid a mesuré à l'écran le 04.09 à 20 h 05.
+  //     exactement ce que le propriétaire a mesuré à l'écran le 04.09 à 20 h 05.
   //   · « un avis par fil, pas dix » — l'id était (fil × personne), donc le
   //     second message ÉCRASAIT le premier, y compris quand personne ne
   //     l'avait lu. L'ordre du 04.09 tranche l'inverse : un message = une

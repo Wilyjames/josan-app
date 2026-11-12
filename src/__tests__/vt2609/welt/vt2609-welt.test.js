@@ -59,7 +59,7 @@ afterAll(() => vi.useRealTimers());
 // d'écrire orakel.json. Aucune rupture du monde n'aurait pu le faire rougir, et
 // son titre promettait le contraire : « chaque cible DU CAHIER ». La cible du
 // cahier ne se lisait nulle part — pas une ligne de banc n'ouvrait
-// CAHIER-V10-14-TAGE.md, où les nombres sont écrits à la main par Wilfrid.
+// CAHIER-V10-14-TAGE.md, où les nombres sont écrits à la main par le propriétaire.
 // Le bloc lit maintenant les DEUX tableaux du cahier (§2 B, les Lohnkosten des
 // quinze ; §5 J, la matrice Erlös / Kosten / Ergebnis / Marge par chantier) et
 // les confronte aux MOTEURS du monde construit par beforeAll — jamais au
@@ -354,7 +354,7 @@ describe("§3 E · trente Nachweise, delta 0,00", () => {
       for (const d of reihe.filter((x) => x.bereich === "baustelle")) {
         const A = W.monat[d.kopf.monat].rows.find((x) => x.maId === m.id);
         expect(E2(d.lohnkosten.stdUndZulagen), `${m.testRolle} ${d.kopf.monat}`).toBe(ORAKEL.nachweis.stdUndZulagen[m.id][d.kopf.monat]);
-        // 22.10, ordre de Wilfrid (15 h 05, « on bezahlt tjr 8 stunden ») : le
+        // 22.10, ordre de le propriétaire (15 h 05, « on bezahlt tjr 8 stunden ») : le
         // plancher est une ligne d'argent PROPRE (Lohnart 1006) — le
         // Stundenzettel l'imprime à part des heures, le Brutto la porte.
         // L'égalité s'étend donc du même terme que VT-LNS §20 ①.
@@ -414,7 +414,7 @@ describe("§4 F, §5 H/I/J · Erlös 189 300 · Kosten 130 830 par sept sources 
     const belege = (fr.belege || []).filter((b) => !b.geloescht);
     expect(belege).toHaveLength(27);
     expect(E2(belege.reduce((s, b) => s + (+b.belegBetrag || 0), 0))).toBe(8400);
-    // Décision n°7 de Wilfrid (05.09) : un écart de Beleg vit au Kraftstoff-Konto et se règle par la
+    // Décision n°7 de le propriétaire (05.09) : un écart de Beleg vit au Kraftstoff-Konto et se règle par la
     // paie ; aucune Rückzahlung écrite (réservée aux Schichten storniert/Ausfall). Six écarts, 290 €.
     expect((fr.rueckzahlungen || []).filter((r) => r.status === "erledigt")).toHaveLength(0);
     const abz = (fr.lohnabzuege || []).filter((l) => l.status === "bestaetigt");
@@ -613,7 +613,7 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     // 13.10.2026 · LAUF 4 — ce cas ÉCRIT sur les portes qui n'ont pas de verrou : monde rebâti après.
     const f = await verriegelungFamilieMessen(W);
     expect(f).toEqual(ORAKEL.verriegelungFamilie);
-    // Les deux faits que la phase F doit savoir, et que Wilfrid tranchera sur la famille entière.
+    // Les deux faits que la phase F doit savoir, et que le propriétaire tranchera sur la famille entière.
     expect(f.klassen.ohneVerriegelung.pforten, "confirmer une Schicht et réécrire une semaine du mois clos passent, écriture prouvée")
       .toEqual(["bestaetigung", "planung"]);
     expect(f.summe.nichtBeweisbar, "aucune ligne « accepté sans rien écrire »").toBe(0);
@@ -634,7 +634,7 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
   });
 
   it("la décision du 12.10 est tenue : aucun geste d'argent NOUVEAU de K7 ne contredit le sol", () => {
-    // 12.10.2026 · LAUF 4 — Wilfrid a tranché : mon sol fait foi, K7 déplace ses gestes d'argent
+    // 12.10.2026 · LAUF 4 — le propriétaire a tranché : mon sol fait foi, K7 déplace ses gestes d'argent
     // hors de la fenêtre. Ce cas LIT ses sept fichiers (il ne joue rien) et compare à ce que
     // l'oracle a mesuré le jour de la décision. DEUX états sont justes, et les deux sont verts :
     // les gestes connus sont encore là (K7 n'a pas bougé), ou il n'y en a plus (il a bougé). Rouge
@@ -657,7 +657,7 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     const v = await verriegelungMessen();
     expect(v).toEqual(ORAKEL.monatsverriegelung);
     // Les trois faits que la phase F doit savoir avant d'écrire le 16.12.
-    expect(v.endetImGeschlossenenMonat.ergebnis, "classe A du 12.10, non corrigée avant le test (décision de Wilfrid)").toBe("accepté");
+    expect(v.endetImGeschlossenenMonat.ergebnis, "classe A du 12.10, non corrigée avant le test (décision de le propriétaire)").toBe("accepté");
     // 28.10.2026 · EXT-05b — ASSERTION ADAPTÉE, datée : l'Inhaber a décidé (28.10.2026, Koordinator
     // PR #6) qu'une facture se rattache AUSSI dans un mois de paie clos — elle ne change aucun
     // salaire — et que le geste se NOTE. Le témoin ne prouve donc plus un refus : il prouve le

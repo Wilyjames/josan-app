@@ -41,14 +41,14 @@
 //      · FWD et FSG : Betriebszeit MFW (h), Einschaltstellen, Handeinschalter,
 //        Baustellenlänge (m), Sh2-Scheiben, Warngeber.
 //      · InfraGO : GSM-R, EG, Sh2 — et RIEN d'autre. Les colonnes WGH et EB
-//        ont ete RETIREES par Wilfrid (clause 238 ③).
+//        ont ete RETIREES par le propriétaire (clause 238 ③).
 //
 //  ④ « GS/SR » N EXISTE PAS. La colonne InfraGO est « GSM-R », le terminal
 //     radio, compte en pieces (clause 233). La question ouverte que la clause
 //     230 portait sur cette colonne est CLOSE.
 //
 //  CE FICHIER PORTE Wortlaut 238 : le catalogue et la table des colonnes sont
-//  le Leistungsnachweis InfraGO tel que Wilfrid l a corrige — WGH et EB hors
+//  le Leistungsnachweis InfraGO tel que le propriétaire l a corrige — WGH et EB hors
 //  colonne, GSM-R jamais dans la remarque, la FA en remarque avec son nombre
 //  et ses metres, SVS et NK laissees vides.
 //
@@ -130,7 +130,7 @@ export const MATERIAL_STATUS = Object.freeze({
 export const MATERIAL_STATI = Object.freeze(Object.values(MATERIAL_STATUS));
 
 /** 07.10.2026 · Wortlaut 419 : les statuts DE LA MAISON, proposés à l'écran à
- *  côté des quatre des manuels. « Nutzung » est le mot de Wilfrid (« plus
+ *  côté des quatre des manuels. « Nutzung » est le mot de le propriétaire (« plus
  *  nutzung ») : le matériel est là et sert, sans montage ni démontage ce
  *  jour-là. Ils s'écrivent dans la remarque comme les autres. */
 export const HAUS_STATI = Object.freeze(["Nutzung"]);
@@ -141,7 +141,7 @@ export const FESTE_STATI = Object.freeze([...MATERIAL_STATI, ...HAUS_STATI]);
 /**
  *  LE STATUT POSE POUR DIRE « PAS DE STATUT ICI ».
  *
- *  01.10.2026, Wilfrid : « laisse sur tout les materiaux..la ou on ne
+ *  01.10.2026, le propriétaire : « laisse sur tout les materiaux..la ou on ne
  *  souhaiterais pas mettre le statut on laissera vide ». La premiere moitie
  *  de la phrase est la regle des manuels, retrouvee. La seconde demandait
  *  quelque chose qui n existait pas : un materiel qui porte une periode
@@ -161,7 +161,7 @@ export const MATERIAL_STATUS_MAX = 40;
 /**
  *  Un statut posé, NORMALISÉ — ou « » quand il n'y a rien à poser.
  *
- *  01.10.2026, Wilfrid : « dans le schicht detail nous devons pouvoir ajouter
+ *  01.10.2026, le propriétaire : « dans le schicht detail nous devons pouvoir ajouter
  *  nous meme les statuts que nous voulons..pas seulement choisir parmis une
  *  liste predefinie ».
  *
@@ -506,7 +506,7 @@ export function faMengen(z, { gemeldet = null, gemeldetMeter = null } = {}) {
 //  LES MATERIELS QUI PORTENT UN STATUT (Wortlaut 262, repris le 01.10).
 // ------------------------------------------------------------
 /**
- *  01.10.2026, Wilfrid : « ce nest que certain materiel qui doivent avoir les
+ *  01.10.2026, le propriétaire : « ce nest que certain materiel qui doivent avoir les
  *  statuts ». Le 30.09 il avait deja nomme lesquels, et ce sont ses mots qui
  *  font la liste, pas une deduction de ma part :
  *
@@ -543,7 +543,7 @@ function woerterVon(x) {
 /**
  *  `fuehrtStatus(bestellungOderName)` : ce materiel porte-t-il un statut ?
  *
- *  Rend `true` pour les six familles nommees par Wilfrid, `false` sinon. Une
+ *  Rend `true` pour les six familles nommees par le propriétaire, `false` sinon. Une
  *  commande entiere, un identifiant ou un nom libre entrent tous les trois :
  *  une ligne du plan porte « ATWS » dans son nom et rien dans l identifiant du
  *  catalogue.
@@ -597,7 +597,7 @@ export function materialStatusAmTag(bestellung, tag) {
     return b.statusProTag[t] === OHNE_STATUS ? null : b.statusProTag[t];
   }
   // 01.10.2026 : ICI, RIEN NE FILTRE, ET C EST UNE DECISION PAYEE AU BANC.
-  // Wilfrid a dit « ce nest que certain materiel qui doivent avoir les
+  // le propriétaire a dit « ce nest que certain materiel qui doivent avoir les
   // statuts », et le Wortlaut 262 nomme lesquels (voir `STATUS_MATERIALIEN`).
   // J ai d abord pose ce filtre ICI, dans le moteur qui ecrit le document.
   // Onze lectures ont rougi, et elles avaient raison : les trois manuels
@@ -606,7 +606,7 @@ export function materialStatusAmTag(bestellung, tag) {
   // Spalte, und alle zusammen mit dem Status in der Bemerkung », et leur
   // exemple porte « 2 x EG, 1 x WGH, Vorhaltung », deux materiels qui ne sont
   // PAS dans les six familles.
-  // La restriction de Wilfrid et les manuels ne disent donc pas la meme chose,
+  // La restriction de le propriétaire et les manuels ne disent donc pas la meme chose,
   // et ce n est pas a moi de trancher un document qui part chez le donneur
   // d ordre. `fuehrtStatus` reste declaree et disponible pour l ECRAN du
   // Schicht-Detail, ou la question est celle du geste a offrir. Le document,

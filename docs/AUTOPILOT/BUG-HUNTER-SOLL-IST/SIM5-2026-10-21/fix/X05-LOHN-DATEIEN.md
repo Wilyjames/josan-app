@@ -1,7 +1,7 @@
 # X05 MISSING REASON — les domaines `lohn` et `dateien`
 
 **Ligne** O4 · **Branche** `sim5/korrektur-o4` · **22.10.2026**, TZ Europe/Berlin
-**Demande** Wilfrid : « étends la règle aux autres domaines (lohn, dateien, abwesenheit) ».
+**Demande** le propriétaire : « étends la règle aux autres domaines (lohn, dateien, abwesenheit) ».
 
 ---
 
@@ -190,7 +190,7 @@ aujourd'hui, mais l'écran ne le lui propose plus.
   vérifie dans son corps en `repository.js:817`) ou le domaine d'**écriture**
   `lohn` (ce que `torWache` vérifie à l'enveloppe) ? Les deux existent, et pour
   `qm` ils divergent. **Je ne tranche pas** : c'est une question de droit, donc
-  au mot de Wilfrid. Mon correctif prend le **croisement** des deux — l'écran
+  au mot de le propriétaire. Mon correctif prend le **croisement** des deux — l'écran
   n'offre que ce que la chaîne entière accepte — ce qui ne retire aucun droit
   quel que soit le verdict, et cesse de mentir en attendant.
 * **Deux erreurs de lint préexistantes** dans `src/modules/dateien/repository.js`

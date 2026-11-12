@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11 · MA-DESIGN-2c — Wilfrid en prod (via A 08.11 23:58Z), Tank « Neue Kraftstoff-Anfrage » : le cadre d'aide
+//  09.11 · MA-DESIGN-2c — le propriétaire en prod (via A 08.11 23:58Z), Tank « Neue Kraftstoff-Anfrage » : le cadre d'aide
 //  « Keine anstehende Schicht gefunden… » sans marge intérieure (texte collé au bord, coupé en bas), la carte « Schicht »
 //  à l'icône mal placée, les motifs hors plan inégaux. Finitions palette (maB3/ma-b3.css, sous .mxb3-nk).
 //   ① règles : aide avec marge, carte en grille icône | titre + ligne, motifs en deux colonnes égales ;

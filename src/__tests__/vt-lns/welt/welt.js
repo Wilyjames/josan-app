@@ -1,7 +1,7 @@
 // ============================================================
 //  VT-LNS · LE MONDE — `weltBauen()`
 //
-//  Cahier allégé (docs/AUTOPILOT/VT-LNS/CAHIER.md, Wilfrid, 05.09.2026),
+//  Cahier allégé (docs/AUTOPILOT/VT-LNS/CAHIER.md, le propriétaire, 05.09.2026),
 //  §2 (3 Mitarbeiter · 13 Funktionen), §3 (3 Baustellen · 41.000 € d'Erlös),
 //  §7 (AZK Vormonat), §9 (Abzüge), §14 (6.100 € de Kosten).
 //
@@ -51,7 +51,7 @@ export const FINANZ_KEY = "state:finanzen";
 /** Les acteurs du monde — un geste porte toujours un nom, jamais un rôle
  *  (n°159). Chaque porte reçoit le sien avant d'être poussée. */
 export const AKTEURE = {
-  master: { name: "Wilfrid Nya", drole: "master" },
+  master: { name: "le propriétaire", drole: "master" },
   lohn: { name: "Lohn · Sabine Krug", drole: "lohn" },
   verwaltung: { name: "Verwaltung · Petra Sommer", drole: "verwaltung" },
   statistiker: { name: "Statistik · Jonas Reuter", drole: "statistiker" },

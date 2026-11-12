@@ -15,7 +15,7 @@
 //     propre ».
 //
 //  Les deux preuves sont des promesses faites à une sonde que la décision du
-//  05.09 (11 h 30, Wilfrid) ne rejouera pas : « tout ce qui reste se fait À
+//  05.09 (11 h 30, le propriétaire) ne rejouera pas : « tout ce qui reste se fait À
 //  BLANC […] jamais sur l'application ». Une porte sans bouton reste une porte
 //  fermée : le geste du scénario — Nadja reclasse, le lundi 21.09 à 08:40, la
 //  photo du carton qui appartient au Postfach de la Brücke — passe par

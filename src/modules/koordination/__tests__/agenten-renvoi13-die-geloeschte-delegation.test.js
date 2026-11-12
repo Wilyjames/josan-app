@@ -41,7 +41,7 @@ beforeEach(() => {
   setDemo(true);
   _resetDemo();
   // La session est une PERSONNE : c'est elle qui supprime, pas « Teamleiter ».
-  setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Teamleiter" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Teamleiter" });
 });
 
 const glockeDispo = (drole) => notificationsRepository.list({ art: "dispo", drole });
@@ -72,7 +72,7 @@ describe("RENVOI #13 · la suppression previent celui qui avait delegue", () => 
     const t = await delegierte();
     await koordinationRepository.todoLoeschen(t.id, "Aufgabe erledigt sich anders");
     const n = (await glockeDispo(TL)).find((x) => x.typ === "aufgabe_geloescht");
-    expect(n.text, "l'auteur de la suppression n'est pas nomme").toContain("Wilfrid Nya");
+    expect(n.text, "l'auteur de la suppression n'est pas nomme").toContain("le propriétaire");
     expect(n.text, "on fait signer celui qui SUBIT la suppression").not.toContain("Anna Weber");
   });
 
@@ -102,7 +102,7 @@ describe("RENVOI #13 · la suppression previent celui qui avait delegue", () => 
     // 03.09.2026 — la trace nommait `besitzerName || besitzerRolle`, c'est-a-dire
     // le PORTEUR, dans la colonne « qui a agi ». Le Teamleiter qui efface la
     // delegation d'Anna faisait signer Anna.
-    expect(e.akteur, "la trace fait signer le porteur pour l'acte d'un autre").toBe("Wilfrid Nya");
+    expect(e.akteur, "la trace fait signer le porteur pour l'acte d'un autre").toBe("le propriétaire");
     expect(e.rolle, "la colonne role revient au role de SESSION (n°159)").toBe("Teamleiter");
     expect(e.vorher).toBe("Kegel nachbestellen");
     expect(e.nachher, "une suppression laisse un « apres » vide").toBeNull();

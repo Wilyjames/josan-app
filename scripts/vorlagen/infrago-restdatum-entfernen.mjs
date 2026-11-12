@@ -1,7 +1,7 @@
 // ============================================================
 //  LE VIERGE INFRAGO, SANS SA DATE RÉSIDUELLE.
 //
-//  02.10.2026, Wilfrid : « InfraGO, date résiduelle. Votre vierge porte
+//  02.10.2026, le propriétaire : « InfraGO, date résiduelle. Votre vierge porte
 //  "Datum, Unterschrift: 112.03.2026" efface cela toi mm fait attention aux
 //  lignes ».
 //
@@ -56,7 +56,7 @@ const flux = Buffer.from(decodePDFRawStream(pdf.context.lookup(refs[0])).decode(
 //
 //  Ce script a été écrit pour un vierge dont le texte est tracé en GLYPHES
 //  hexadécimaux (`[<0037><0012>…] TJ`). Le vierge posé dans le dépôt depuis le
-//  01.10 n'est plus celui-là : il vient du classeur Excel de Wilfrid, et son
+//  01.10 n'est plus celui-là : il vient du classeur Excel de le propriétaire, et son
 //  texte est tracé en CHAÎNES LITTÉRALES (`[(Tel.)-4(:)…] TJ`). Le script
 //  s'arrêtait alors sur une erreur de lecture (`erste` valait `null`), c'est-
 //  à-dire qu'il ne disait pas ce qu'il ne savait pas lire.

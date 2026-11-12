@@ -324,7 +324,7 @@ export const probe = {
     o.mesure("s58_residu_troupe_partagee", {
       cartes_dans_la_mosaique_montee: nomsAuDepart.length,
       par_nom_partage: Object.fromEntries(GETEILT.map((n) => [n, nomsAuDepart.filter((x) => x === n).length])),
-      note: "lecture seule — la troupe partagee des vagues precedentes ne se rend pas ; sa purge est un geste de Wilfrid (voir offen).",
+      note: "lecture seule — la troupe partagee des vagues precedentes ne se rend pas ; sa purge est un geste de le propriétaire (voir offen).",
     });
 
     const c1 = await kastenCreer(page, o, B1, bilan);

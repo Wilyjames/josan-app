@@ -3,7 +3,7 @@
 //
 //  Sous « NOTEN-ÜBERSICHT » l'écran expliquait : « Objektive Note =
 //  Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + … ». Depuis la
-//  décision 20 de Wilfrid (05.09.2026) la ponctualité est une proposition
+//  décision 20 de le propriétaire (05.09.2026) la ponctualité est une proposition
 //  qu'un homme tranche : elle a quitté `AUTO_QUELLEN` et ne compte plus dans
 //  la note objective. L'aide disait donc à la Disposition qu'un retard
 //  accepté pèse sur un chiffre qu'il ne touche pas.

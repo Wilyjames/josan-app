@@ -40,7 +40,7 @@ import KostenInventar from "../components/KostenInventar.jsx";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Statistiker" });
 });
 
 /** La ligne d'un acte, telle que l'écran Verlauf la lit. */
@@ -62,7 +62,7 @@ async function monatSchliessen(monat) {
 //
 //  Il épinglait, depuis le 04.09, « un mois de paie clos refuse TOUTE écriture
 //  datée de la Statistik ». Le cahier S59 exige DEUX serrures distinctes, et
-//  Wilfrid l'a tranché le 05.09 : « La serrure du Lohn refuse un coût Lohn sur
+//  le propriétaire l'a tranché le 05.09 : « La serrure du Lohn refuse un coût Lohn sur
 //  09/2026 » ET « La serrure du Lohn ne bloque pas un coût Kfz — acceptée,
 //  09/2026 ». Le Monatsabschluss photographie la PAIE ; il n'a jamais eu
 //  autorité sur un leasing, une assurance ou une réparation de véhicule, et sa
@@ -82,7 +82,7 @@ describe("① Monatsabschluss — la Statistik ne réécrit plus un mois payé D
     await expect(statistikRepository.eigeneKostenSpeichern({
       ...LOHN_POSTEN, bezeichnung: "Nachzahlung",
       betrag: 900, datum: "2026-08-14", baustelle: "Karlsruhe Gbf",
-      verteilungsregel: "direkt", akteur: "Wilfrid",
+      verteilungsregel: "direkt", akteur: "le propriétaire",
     })).rejects.toThrow(/abgeschlossen/i);
     // Et rien n'est entré : le refus n'écrit pas à moitié.
     const ue = await statistikRepository.uebersicht();
@@ -94,7 +94,7 @@ describe("① Monatsabschluss — la Statistik ne réécrit plus un mois payé D
     const kfz = await statistikRepository.eigeneKostenSpeichern({
       kategorie: "leasing", bezeichnung: "Reparatur Transporter",
       betrag: 664, datum: "2026-08-14", baustelle: "Karlsruhe Gbf",
-      verteilungsregel: "direkt", akteur: "Wilfrid",
+      verteilungsregel: "direkt", akteur: "le propriétaire",
     });
     expect(kfz.betrag, "le verrou de la paie bloquait une réimputation de frais véhicule").toBe(664);
   });
@@ -103,7 +103,7 @@ describe("① Monatsabschluss — la Statistik ne réécrit plus un mois payé D
     await monatSchliessen("2026-08");
     const k = await statistikRepository.eigeneKostenSpeichern({
       kategorie: "frei", kategorieFrei: "Zaun", betrag: 900, datum: "2026-09-02",
-      baustelle: "Karlsruhe Gbf", verteilungsregel: "direkt", akteur: "Wilfrid",
+      baustelle: "Karlsruhe Gbf", verteilungsregel: "direkt", akteur: "le propriétaire",
     });
     expect(k.betrag).toBe(900);
   });
@@ -111,22 +111,22 @@ describe("① Monatsabschluss — la Statistik ne réécrit plus un mois payé D
   it("une position de PAIE posée avant la clôture ne se déplace plus hors du mois clos", async () => {
     const k = await statistikRepository.eigeneKostenSpeichern({
       ...LOHN_POSTEN, betrag: 900, datum: "2026-08-14",
-      baustelle: "Karlsruhe Gbf", verteilungsregel: "direkt", akteur: "Wilfrid",
+      baustelle: "Karlsruhe Gbf", verteilungsregel: "direkt", akteur: "le propriétaire",
     });
     await monatSchliessen("2026-08");
     // On tente de la re-dater en septembre : la garde lit AUSSI la date d'avant.
     await expect(statistikRepository.eigeneKostenSpeichern({
-      ...k, datum: "2026-09-01", akteur: "Wilfrid",
+      ...k, datum: "2026-09-01", akteur: "le propriétaire",
     })).rejects.toThrow(/abgeschlossen/i);
   });
 
   it("eigeneKostenLoeschen refuse une position de PAIE dans le mois clos — le montant payé reste", async () => {
     const k = await statistikRepository.eigeneKostenSpeichern({
       ...LOHN_POSTEN, betrag: 900, datum: "2026-08-14",
-      baustelle: "Karlsruhe Gbf", verteilungsregel: "direkt", akteur: "Wilfrid",
+      baustelle: "Karlsruhe Gbf", verteilungsregel: "direkt", akteur: "le propriétaire",
     });
     await monatSchliessen("2026-08");
-    await expect(statistikRepository.eigeneKostenLoeschen(k.id, "Wilfrid", { grund: "Tippfehler" }))
+    await expect(statistikRepository.eigeneKostenLoeschen(k.id, "le propriétaire", { grund: "Tippfehler" }))
       .rejects.toThrow(/abgeschlossen/i);
     const ue = await statistikRepository.uebersicht();
     expect(ue.eigeneKosten).toHaveLength(1);
@@ -135,27 +135,27 @@ describe("① Monatsabschluss — la Statistik ne réécrit plus un mois payé D
   it("zuordnungSetzen refuse quand la date du coût tombe dans le mois clos", async () => {
     await monatSchliessen("2026-08");
     await expect(statistikRepository.zuordnungSetzen({
-      kostenId: "kp-5", status: "bestaetigt", akteur: "Wilfrid", datum: "2026-08-20",
+      kostenId: "kp-5", status: "bestaetigt", akteur: "le propriétaire", datum: "2026-08-20",
     })).rejects.toThrow(/abgeschlossen/i);
     // sans date, la question ne se pose pas — on ne bloque pas sur ce qu'on ignore
     const r = await statistikRepository.zuordnungSetzen({
-      kostenId: "kp-5", status: "bestaetigt", akteur: "Wilfrid" });
+      kostenId: "kp-5", status: "bestaetigt", akteur: "le propriétaire" });
     expect(r.status).toBe("bestaetigt");
   });
 
   it("kostenmodellSetzen refuse un poste de PAIE quand l'écran est posé sur un mois clos", async () => {
     await monatSchliessen("2026-08");
     await expect(statistikRepository.kostenmodellSetzen({
-      kategorie: "Lohn/Gehalt", wirkung: "direkt", akteur: "Wilfrid", monat: "2026-08",
+      kategorie: "Lohn/Gehalt", wirkung: "direkt", akteur: "le propriétaire", monat: "2026-08",
     })).rejects.toThrow(/abgeschlossen/i);
     // S59 : régler « material » ne déplace aucun euro de paie — le mois de
     // paie clos ne l'interdit plus (« Material 62,00 €, avant = après »).
     const mat = await statistikRepository.kostenmodellSetzen({
-      kategorie: "material", wirkung: "direkt", akteur: "Wilfrid", monat: "2026-08" });
+      kategorie: "material", wirkung: "direkt", akteur: "le propriétaire", monat: "2026-08" });
     expect(mat.kostenmodell.material).toBe("direkt");
     // le même geste sur un mois ouvert passe
     const e = await statistikRepository.kostenmodellSetzen({
-      kategorie: "material", wirkung: "pauschal_tage", akteur: "Wilfrid", monat: "2026-09" });
+      kategorie: "material", wirkung: "pauschal_tage", akteur: "le propriétaire", monat: "2026-09" });
     expect(e.kostenmodell.material).toBe("pauschal_tage");
   });
 
@@ -189,7 +189,7 @@ describe("② le profil sans droit est refusé par la PORTE, pas seulement par l
     const ok = await statistikRepository.eigeneKostenSpeichern({
       kategorie: "frei", kategorieFrei: "X", betrag: 50, datum: "2026-09-02",
       baustelle: "Karlsruhe Gbf", verteilungsregel: "direkt",
-      akteur: "Wilfrid", drole: "statistiker" });
+      akteur: "le propriétaire", drole: "statistiker" });
     expect(ok.betrag).toBe(50);
   });
 
@@ -226,9 +226,9 @@ describe("③ la correction d'un montant garde l'id, la date de création et le 
     const k = await statistikRepository.eigeneKostenSpeichern({
       kategorie: "frei", kategorieFrei: "Fremdleistung", bezeichnung: "Sicherung",
       betrag: 1150, datum: "2026-09-02", baustelle: "Karlsruhe Gbf",
-      verteilungsregel: "direkt", akteur: "Wilfrid" });
+      verteilungsregel: "direkt", akteur: "le propriétaire" });
     const korr = await statistikRepository.eigeneKostenSpeichern({
-      ...k, betrag: 1150.5, akteur: "Wilfrid", drole: "statistiker", grund: "Tippfehler im Beleg" });
+      ...k, betrag: 1150.5, akteur: "le propriétaire", drole: "statistiker", grund: "Tippfehler im Beleg" });
     expect(korr.id).toBe(k.id);
     expect(korr.createdAt).toBe(k.createdAt);
     expect(korr.betrag).toBe(1150.5);
@@ -240,18 +240,18 @@ describe("③ la correction d'un montant garde l'id, la date de création et le 
     expect(e.vorher).toMatch(/1\.?150/);
     expect(e.nachher).toMatch(/1\.?150,50|1150.5/);
     expect(e.grund).toBe("Tippfehler im Beleg");
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("le propriétaire");
   });
 
   it("une correction faite depuis l'écran SANS motif est refusée", async () => {
     const k = await statistikRepository.eigeneKostenSpeichern({
       kategorie: "frei", kategorieFrei: "F", betrag: 100, datum: "2026-09-02",
-      baustelle: "Karlsruhe Gbf", verteilungsregel: "direkt", akteur: "Wilfrid" });
+      baustelle: "Karlsruhe Gbf", verteilungsregel: "direkt", akteur: "le propriétaire" });
     await expect(statistikRepository.eigeneKostenSpeichern({
-      ...k, betrag: 200, akteur: "Wilfrid", drole: "statistiker" }))
+      ...k, betrag: 200, akteur: "le propriétaire", drole: "statistiker" }))
       .rejects.toThrow(/Grund/);
     await expect(statistikRepository.eigeneKostenSpeichern({
-      ...k, betrag: 200, akteur: "Wilfrid", drole: "statistiker", grund: "   " }))
+      ...k, betrag: 200, akteur: "le propriétaire", drole: "statistiker", grund: "   " }))
       .rejects.toThrow(/Grund/);
   });
 });
@@ -263,11 +263,11 @@ describe("④ la suppression part à la corbeille et revient avec son motif", ()
   const pose = () => statistikRepository.eigeneKostenSpeichern({
     kategorie: "frei", kategorieFrei: "Nachunternehmer", bezeichnung: "Fremdleistung",
     betrag: 480, datum: "2026-09-02", baustelle: "Güterbahnhof Karlsruhe",
-    verteilungsregel: "direkt", akteur: "Wilfrid" });
+    verteilungsregel: "direkt", akteur: "le propriétaire" });
 
   it("la position quitte la rentabilité MAIS reste lisible, entière", async () => {
     const k = await pose();
-    await statistikRepository.eigeneKostenLoeschen(k.id, "Wilfrid",
+    await statistikRepository.eigeneKostenLoeschen(k.id, "le propriétaire",
       { drole: "statistiker", grund: "doppelt erfasst" });
     const ue = await statistikRepository.uebersicht();
     expect(ue.eigeneKosten).toHaveLength(0);      // plus dans aucun total
@@ -278,7 +278,7 @@ describe("④ la suppression part à la corbeille et revient avec son motif", ()
     expect(p.datum).toBe("2026-09-02");
     expect(p.baustelle).toBe("Güterbahnhof Karlsruhe");
     expect(p.verteilungsregel).toBe("direkt");
-    expect(p.geloeschtVon).toBe("Wilfrid");
+    expect(p.geloeschtVon).toBe("le propriétaire");
     expect(p.geloeschtGrund).toBe("doppelt erfasst");
   });
 
@@ -297,16 +297,16 @@ describe("④ la suppression part à la corbeille et revient avec son motif", ()
 
   it("le retour exige un motif, remet le montant et sonne la cloche", async () => {
     const k = await pose();
-    await statistikRepository.eigeneKostenLoeschen(k.id, "Wilfrid",
+    await statistikRepository.eigeneKostenLoeschen(k.id, "le propriétaire",
       { drole: "statistiker", grund: "Irrtum" });
     // sans motif : refus
     await expect(statistikRepository.eigeneKostenWiederherstellen({
-      id: k.id, akteur: "Wilfrid", drole: "statistiker" })).rejects.toThrow(/Grund/);
+      id: k.id, akteur: "le propriétaire", drole: "statistiker" })).rejects.toThrow(/Grund/);
     // profil sans droit : refus
     await expect(statistikRepository.eigeneKostenWiederherstellen({
       id: k.id, akteur: "Winter", drole: "kraftstoff", grund: "x" })).rejects.toThrow(/Schreibrechte/);
     const zurueck = await statistikRepository.eigeneKostenWiederherstellen({
-      id: k.id, akteur: "Wilfrid", drole: "statistiker", grund: "Beleg doch gültig" });
+      id: k.id, akteur: "le propriétaire", drole: "statistiker", grund: "Beleg doch gültig" });
     expect(zurueck.betrag).toBe(480);
     expect(zurueck.geloeschtGrund).toBeUndefined(); // la ligne revient PROPRE
     const ue = await statistikRepository.uebersicht();
@@ -331,25 +331,25 @@ describe("④ la suppression part à la corbeille et revient avec son motif", ()
   it("le retour d'une ligne de PAIE se refuse sur un mois clos, et jamais deux fois de suite", async () => {
     const lohn = await statistikRepository.eigeneKostenSpeichern({
       ...LOHN_POSTEN, bezeichnung: "Nachzahlung", betrag: 120, datum: "2026-09-02",
-      baustelle: "Güterbahnhof Karlsruhe", verteilungsregel: "direkt", akteur: "Wilfrid" });
+      baustelle: "Güterbahnhof Karlsruhe", verteilungsregel: "direkt", akteur: "le propriétaire" });
     const k = await pose();
     for (const x of [lohn, k])
-      await statistikRepository.eigeneKostenLoeschen(x.id, "Wilfrid",
+      await statistikRepository.eigeneKostenLoeschen(x.id, "le propriétaire",
         { drole: "statistiker", grund: "Irrtum" });
     await monatSchliessen("2026-09");
     await expect(statistikRepository.eigeneKostenWiederherstellen({
-      id: lohn.id, akteur: "Wilfrid", drole: "statistiker", grund: "doch" }))
+      id: lohn.id, akteur: "le propriétaire", drole: "statistiker", grund: "doch" }))
       .rejects.toThrow(/abgeschlossen/i);
     // S59 : la Fremdleistung, elle, revient — la paie ne la verrouille pas.
     const frei = await statistikRepository.eigeneKostenWiederherstellen({
-      id: k.id, akteur: "Wilfrid", drole: "statistiker", grund: "doch" });
+      id: k.id, akteur: "le propriétaire", drole: "statistiker", grund: "doch" });
     expect(frei.betrag).toBe(480);
     await abschlussRepository.oeffnen({ monat: "2026-09", akteur: "Chefin",
       rolle: "master", grund: "Nachtrag" });
     await statistikRepository.eigeneKostenWiederherstellen({
-      id: lohn.id, akteur: "Wilfrid", drole: "statistiker", grund: "doch" });
+      id: lohn.id, akteur: "le propriétaire", drole: "statistiker", grund: "doch" });
     await expect(statistikRepository.eigeneKostenWiederherstellen({
-      id: k.id, akteur: "Wilfrid", drole: "statistiker", grund: "nochmal" }))
+      id: k.id, akteur: "le propriétaire", drole: "statistiker", grund: "nochmal" }))
       .rejects.toThrow(/Papierkorb/);
   });
 });
@@ -368,7 +368,7 @@ describe("⑥ Wirkung — 15 000 € frappés pour 1 500 € ne restent pas", ()
       baustelle: "Karlsruhe Gbf", problem: "Kraftstoff zu hoch",
       massnahme: "Ein Fahrzeug weniger", verantwortlich: "Winter",
       bereich: "kraftstoff", potenzialKosten: 2000, potenzialErloes: 0,
-    }, "Wilfrid");
+    }, "le propriétaire");
     await entscheidungRepository.statusSetzen(e.id, "Entschieden", "GF");
     await entscheidungRepository.statusSetzen(e.id, "In Umsetzung", "EL");
     await entscheidungRepository.statusSetzen(e.id, "Umgesetzt", "EL");
@@ -377,7 +377,7 @@ describe("⑥ Wirkung — 15 000 € frappés pour 1 500 € ne restent pas", ()
 
   it("la mesure rectifiée porte l'ancien chiffre, le nouveau et le motif", async () => {
     const e = await vorschlagen();
-    await entscheidungRepository.wirkungErfassen(e.id, 15000, "Wilfrid", null,
+    await entscheidungRepository.wirkungErfassen(e.id, 15000, "le propriétaire", null,
       { erreichtKosten: 15000, erreichtErloes: 0 });
     let liste = await entscheidungRepository.liste();
     expect(liste[0].erreicht).toBe(15000);
@@ -385,7 +385,7 @@ describe("⑥ Wirkung — 15 000 € frappés pour 1 500 € ne restent pas", ()
     expect(["Wirkung bestätigt", "Ohne Wirkung"]).toContain(terminal);
 
     // La rectification — depuis le statut TERMINAL, avec motif.
-    await entscheidungRepository.wirkungErfassen(e.id, 1500, "Wilfrid",
+    await entscheidungRepository.wirkungErfassen(e.id, 1500, "le propriétaire",
       "Komma verrutscht", { erreichtKosten: 1500, erreichtErloes: 0 });
     liste = await entscheidungRepository.liste();
     expect(liste[0].erreicht).toBe(1500);
@@ -402,7 +402,7 @@ describe("⑥ Wirkung — 15 000 € frappés pour 1 500 € ne restent pas", ()
 
   it("la sortie d'« Abgelehnt » : la porte l'accepte, avec le motif au journal", async () => {
     const e = await vorschlagen();
-    await entscheidungRepository.statusSetzen(e.id, "Abgelehnt", "Wilfrid", "zu teuer");
+    await entscheidungRepository.statusSetzen(e.id, "Abgelehnt", "le propriétaire", "zu teuer");
     expect((await entscheidungRepository.liste())[0].status).toBe("Abgelehnt");
     await entscheidungRepository.statusSetzen(e.id, "In Prüfung", "Vera Klein", "Budget freigegeben");
     const nach = (await entscheidungRepository.liste())[0];

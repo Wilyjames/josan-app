@@ -34,7 +34,7 @@ import { notificationsRepository } from "../../notifications/repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker", drole: "statistiker" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Statistiker", drole: "statistiker" });
 });
 
 /** Un Befund complet, tel que l'écran Wirtschaft l'envoie. */
@@ -58,17 +58,17 @@ async function zeile(aktion, ref) {
 
 describe("§E1 — poser un Befund : la porte juge la cause elle-même", () => {
   it("les cinq obligations sont exigées, et le refus DIT laquelle manque", async () => {
-    await expect(befundRepository.befundAnlegen({ ...BEFUND, besitzerRolle: "" }, "Wilfrid"))
+    await expect(befundRepository.befundAnlegen({ ...BEFUND, besitzerRolle: "" }, "le propriétaire"))
       .rejects.toThrow(/Eigentümer/);
-    await expect(befundRepository.befundAnlegen({ ...BEFUND, frist: "" }, "Wilfrid"))
+    await expect(befundRepository.befundAnlegen({ ...BEFUND, frist: "" }, "le propriétaire"))
       .rejects.toThrow(/Frist/);
-    await expect(befundRepository.befundAnlegen({ ...BEFUND, nachweis: "" }, "Wilfrid"))
+    await expect(befundRepository.befundAnlegen({ ...BEFUND, nachweis: "" }, "le propriétaire"))
       .rejects.toThrow(/Nachweis/);
     expect(await befundRepository.liste()).toHaveLength(0);
   });
 
   it("deux actes nommés font une cause CONFIRMÉE", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
+    const b = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
     expect(b.ursacheArt).toBe("bestaetigt");
     expect(b.ursacheGrund).toContain("KP-1");
     expect(b.status).toBe("offen");
@@ -80,13 +80,13 @@ describe("§E1 — poser un Befund : la porte juge la cause elle-même", () => {
     const b = await befundRepository.befundAnlegen({ ...BEFUND,
       titel: "Unterkunft über dem Median", ausVergleich: true,
       ursacheArt: "bestaetigt",                 // ce que la surface prétend
-    }, "Wilfrid");
+    }, "le propriétaire");
     expect(b.ursacheArt).toBe("hypothese");     // ce que la porte tranche
     expect(b.ursacheGrund).toContain("Korrelation");
   });
 
   it("la pose se trace au Verlauf et sonne chez le propriétaire, pas chez la maison", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
+    const b = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
     const e = await zeile("befund_angelegt", b.id);
     expect(e).toBeTruthy();
     expect(e.details.ursacheArt).toBe("bestaetigt");
@@ -97,22 +97,22 @@ describe("§E1 — poser un Befund : la porte juge la cause elle-même", () => {
   });
 
   it("⑦ deux clics sur le même bouton ne font pas deux Befunde", async () => {
-    const a = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
+    const a = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
+    const b = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
     expect(b.id).toBe(a.id);
     expect(await befundRepository.liste()).toHaveLength(1);
   });
 
   it("un montant absent reste `null` et ne devient pas 0 €", async () => {
-    const b = await befundRepository.befundAnlegen({ ...BEFUND, betrag: null }, "Wilfrid");
+    const b = await befundRepository.befundAnlegen({ ...BEFUND, betrag: null }, "le propriétaire");
     expect(b.betrag).toBeNull();
   });
 });
 
 describe("§E1 — la tâche part par la porte de la maison (D2), une seule fois", () => {
   it("une tâche naît chez le propriétaire, avec délai et preuve", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
-    const lie = await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "Wilfrid" });
+    const b = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
+    const lie = await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "le propriétaire" });
     expect(lie.status).toBe("in_arbeit");
     expect(lie.aufgabeId).toBeTruthy();
     const { todos } = await koordinationRepository.uebersicht();
@@ -127,21 +127,21 @@ describe("§E1 — la tâche part par la porte de la maison (D2), une seule fois
   });
 
   it("⑧ relier deux fois ne fabrique pas deux tâches", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
-    const un = await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "Wilfrid" });
-    const deux = await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "Wilfrid" });
+    const b = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
+    const un = await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "le propriétaire" });
+    const deux = await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "le propriétaire" });
     expect(deux.aufgabeId).toBe(un.aufgabeId);
     const { todos } = await koordinationRepository.uebersicht();
     expect(todos.filter((x) => x.refId === b.id)).toHaveLength(1);
   });
 
   it("⑪ le chemin de retour existe, et il exige son motif", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
-    await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "Wilfrid" });
-    await expect(befundRepository.aufgabeTrennen({ id: b.id, akteur: "Wilfrid" }))
+    const b = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
+    await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "le propriétaire" });
+    await expect(befundRepository.aufgabeTrennen({ id: b.id, akteur: "le propriétaire" }))
       .rejects.toThrow(/Grund/);
     const getrennt = await befundRepository.aufgabeTrennen({ id: b.id,
-      grund: "Die Aufgabe gehört zur Lohnbuchhaltung, nicht zur Verwaltung.", akteur: "Wilfrid" });
+      grund: "Die Aufgabe gehört zur Lohnbuchhaltung, nicht zur Verwaltung.", akteur: "le propriétaire" });
     expect(getrennt.aufgabeId).toBeNull();
     expect(getrennt.status).toBe("offen");
     // La tâche reste chez son porteur : la Statistik ne l'efface pas.
@@ -154,17 +154,17 @@ describe("§E1 — la tâche part par la porte de la maison (D2), une seule fois
 
 describe("§E1 — clôturer garde avant et après (recette 6)", () => {
   it("sans mesure d'après, la clôture est REFUSÉE", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
+    const b = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
     await expect(befundRepository.befundAbschliessen({ id: b.id,
-      grund: "erledigt", akteur: "Wilfrid" })).rejects.toThrow(/Messung/);
+      grund: "erledigt", akteur: "le propriétaire" })).rejects.toThrow(/Messung/);
     await expect(befundRepository.befundAbschliessen({ id: b.id,
-      nachherWert: -1440, akteur: "Wilfrid" })).rejects.toThrow(/Grund/);
+      nachherWert: -1440, akteur: "le propriétaire" })).rejects.toThrow(/Grund/);
   });
 
   it("avec la mesure, les DEUX images restent et la variation se lit", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
+    const b = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
     const zu = await befundRepository.befundAbschliessen({ id: b.id, nachherWert: -1440,
-      grund: "KP-2 storniert, der Betrag steht nur noch einmal.", akteur: "Wilfrid" });
+      grund: "KP-2 storniert, der Betrag steht nur noch einmal.", akteur: "le propriétaire" });
     expect(zu.status).toBe("abgeschlossen");
     expect(zu.wirkung.vorher).toBe(-2400);
     expect(zu.wirkung.nachher).toBe(-1440);
@@ -175,19 +175,19 @@ describe("§E1 — clôturer garde avant et après (recette 6)", () => {
   });
 
   it("un Befund sans valeur d'avant ne peut pas se clôturer — et on le dit", async () => {
-    const b = await befundRepository.befundAnlegen({ ...BEFUND, vorherWert: null }, "Wilfrid");
+    const b = await befundRepository.befundAnlegen({ ...BEFUND, vorherWert: null }, "le propriétaire");
     await expect(befundRepository.befundAbschliessen({ id: b.id, nachherWert: -1440,
-      grund: "x", akteur: "Wilfrid" })).rejects.toThrow(/Vorher/);
+      grund: "x", akteur: "le propriétaire" })).rejects.toThrow(/Vorher/);
   });
 
   it("rouvrir efface l'après, garde l'avant, et exige un motif", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
+    const b = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
     await befundRepository.befundAbschliessen({ id: b.id, nachherWert: -1440,
-      grund: "storniert", akteur: "Wilfrid" });
-    await expect(befundRepository.befundWiedereroeffnen({ id: b.id, akteur: "Wilfrid" }))
+      grund: "storniert", akteur: "le propriétaire" });
+    await expect(befundRepository.befundWiedereroeffnen({ id: b.id, akteur: "le propriétaire" }))
       .rejects.toThrow(/Grund/);
     const auf = await befundRepository.befundWiedereroeffnen({ id: b.id,
-      grund: "Die Stornierung wurde selbst zurückgenommen.", akteur: "Wilfrid" });
+      grund: "Die Stornierung wurde selbst zurückgenommen.", akteur: "le propriétaire" });
     expect(auf.status).toBe("offen");
     expect(auf.nachherWert).toBeNull();
     expect(auf.vorherWert).toBe(-2400);
@@ -195,11 +195,11 @@ describe("§E1 — clôturer garde avant et après (recette 6)", () => {
   });
 
   it("le retrait d'un Befund n'efface rien : il le marque, avec son motif", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
-    await expect(befundRepository.befundZuruecknehmen({ id: b.id, akteur: "Wilfrid" }))
+    const b = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
+    await expect(befundRepository.befundZuruecknehmen({ id: b.id, akteur: "le propriétaire" }))
       .rejects.toThrow(/Grund/);
     const zurueck = await befundRepository.befundZuruecknehmen({ id: b.id,
-      grund: "Die zweite Position war eine Gutschrift, kein Doppel.", akteur: "Wilfrid" });
+      grund: "Die zweite Position war eine Gutschrift, kein Doppel.", akteur: "le propriétaire" });
     expect(zurueck.status).toBe("zurueckgenommen");
     expect(await befundRepository.liste()).toHaveLength(1);   // rien n'a disparu
     expect(zurueck.verlauf).toHaveLength(2);
@@ -208,36 +208,36 @@ describe("§E1 — clôturer garde avant et après (recette 6)", () => {
 
 describe("§E1 — un mois clos refuse (clause 232, serrure du mois)", () => {
   it("la clôture de septembre ferme les cinq portes écrivantes", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
+    const b = await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
     // Fermer le mois est un acte de la Geschäftsführung : on change d'acteur
     // de session pour de vrai, sinon c'est la garde de l'Abschluss qui
     // refuse et le banc mesurerait le mauvais verrou.
     setVerlaufAkteur({ name: "Chefin", rolle: "Geschäftsführung", drole: "master" });
     await abschlussRepository.schliessen({ monat: "2026-09", akteur: "Chefin", rolle: "master" });
     expect(await abschlussRepository.istGeschlossen("2026-09")).toBe(true);
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker", drole: "statistiker" });
-    await expect(befundRepository.befundAnlegen({ ...BEFUND, titel: "Zweiter Befund" }, "Wilfrid"))
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "Statistiker", drole: "statistiker" });
+    await expect(befundRepository.befundAnlegen({ ...BEFUND, titel: "Zweiter Befund" }, "le propriétaire"))
       .rejects.toThrow(/abgeschlossen/);
     await expect(befundRepository.befundAbschliessen({ id: b.id, nachherWert: -1,
-      grund: "x", akteur: "Wilfrid" })).rejects.toThrow(/abgeschlossen/);
-    await expect(befundRepository.befundZuruecknehmen({ id: b.id, grund: "x", akteur: "Wilfrid" }))
+      grund: "x", akteur: "le propriétaire" })).rejects.toThrow(/abgeschlossen/);
+    await expect(befundRepository.befundZuruecknehmen({ id: b.id, grund: "x", akteur: "le propriétaire" }))
       .rejects.toThrow(/abgeschlossen/);
-    await expect(befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "Wilfrid" }))
+    await expect(befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "le propriétaire" }))
       .rejects.toThrow(/abgeschlossen/);
   });
 
   it("un mois INCONNU n'est pas un interdit : le doute ne refuse jamais", async () => {
-    const b = await befundRepository.befundAnlegen({ ...BEFUND, monat: null, datum: null }, "Wilfrid");
+    const b = await befundRepository.befundAnlegen({ ...BEFUND, monat: null, datum: null }, "le propriétaire");
     expect(b.monat).toBeNull();
     const zurueck = await befundRepository.befundZuruecknehmen({ id: b.id,
-      grund: "Test des unbekannten Monats.", akteur: "Wilfrid" });
+      grund: "Test des unbekannten Monats.", akteur: "le propriétaire" });
     expect(zurueck.status).toBe("zurueckgenommen");
   });
 });
 
 describe("§E1 — le scénario ne change ni paie ni comptabilité (recette 5)", () => {
   it("le monde est identique avant et après le calcul du scénario", async () => {
-    await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
+    await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
     const vorher = JSON.stringify(MEM);
     const r = szenarioRechnen({ erloes: 21000, kosten: 23000, szenarien: [
       { art: "fehlende_rechnung", betrag: 2500 },
@@ -266,7 +266,7 @@ describe("§E1 — K-1676 : les six codes du Befund se disent en toutes langues"
 describe("§E1 — le magasin porte le nom que le reste de la maison attend", () => {
   it("la clé est une clé d'état, et la liste vit dessous", async () => {
     expect(BEFUND_KEY).toBe("state:statistik_befunde");
-    await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
+    await befundRepository.befundAnlegen(BEFUND, "le propriétaire");
     expect(Array.isArray(MEM[BEFUND_KEY].befunde)).toBe(true);
   });
 });

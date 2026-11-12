@@ -2,7 +2,7 @@
 
 **À BLANC, du début à la fin.** Aucune sonde SCHIRM, aucun navigateur, aucun
 serveur local, aucune capture, aucune comparaison à l'écran. La correction ET la
-vérification se sont faites sur le code et au banc, comme Wilfrid l'a ordonné à
+vérification se sont faites sur le code et au banc, comme le propriétaire l'a ordonné à
 11 h 30. Les seules preuves invoquées ici sont `npx vitest run`, `npx eslint src`
 et `npm run build`.
 
@@ -295,7 +295,7 @@ pas le droit de faire seule, ou un chantier qui dépasse la phase.
    **Pourquoi cet agent ne l'a pas fait :** `gehalteneExporte` ignore le canal,
    alors que la décision 29 vient précisément de séparer les deux cloches par
    canal ; le brancher tel quel ferait dire le MÊME nombre aux deux avis. Et le
-   texte lui-même est une décision de Wilfrid : « N Dateien (N gehalten) · N Personen »,
+   texte lui-même est une décision de le propriétaire : « N Dateien (N gehalten) · N Personen »,
    ou une autre forme ? **Remède, quand la forme sera tranchée :** un troisième
    terme optionnel à `abschlussMeldungText(dateien, personen, gehalten = null)`
    (le défaut `null` laisse le banc de la décision 10 intact), un troisième
@@ -309,12 +309,12 @@ pas le droit de faire seule, ou un chantier qui dépasse la phase.
    `LohnBereich.jsx` l.1103 : le gabarit `Vorlage_Nachweis_leer.pdf` est réglé au
    millimètre (Bloc 29 / Wortlaut 50), aucune de ses cases n'est libre, et deux
    bancs en épinglent la grille. Le TRI des mois EST fait ; le compte des mois
-   restés dehors part au journal. **Décision de Wilfrid nécessaire** : ouvrir une
+   restés dehors part au journal. **Décision de le propriétaire nécessaire** : ouvrir une
    case du gabarit, ou renoncer.
 4. **Trois portes d'export ne DEMANDENT pas avant de produire un fichier amputé.**
    `LohnBereich.jsx` l.475 (CSV), l.545 (PDF), l.591 (Excel) — seule la porte
    DATEV pose la question (décision 1). La décision 27 ne le demande pas, et le
-   fichier porte déjà sa mention. **À trancher** si Wilfrid veut la même garde
+   fichier porte déjà sa mention. **À trancher** si le propriétaire veut la même garde
    partout : cela rendrait `csv` asynchrone et poserait trois intitulés neufs.
 5. **L'empreinte et la phrase de remplacement ne se lisent pas dans le tableau du
    Datencenter.** `modules/datencenter/components/DatencenterView.jsx` l.324-325.
@@ -338,7 +338,7 @@ pas le droit de faire seule, ou un chantier qui dépasse la phase.
    01.10 tant que la chefin ne retape pas 8100 à la main. La décision 30 autorise
    le partage du numéro et éteint le jeton ; elle ne demande pas de le proposer.
    Renuméroter plus tard, au renommage, violerait le Wortlaut 159 ④. **Décision
-   d'écran à poser par Wilfrid.**
+   d'écran à poser par le propriétaire.**
 9. **Un mois à cheval sur une frontière de version.** `modules/lohn/logic.js`
    l.297 : deux versions à numéros DIFFÉRENTS mettraient toute la ligne du mois
    sous celui du premier Einsatz. Le cas voulu par la décision 30 (deux versions
@@ -351,21 +351,21 @@ pas le droit de faire seule, ou un chantier qui dépasse la phase.
 
 ---
 
-## 6. Les migrations que Wilfrid doit appliquer
+## 6. Les migrations que le propriétaire doit appliquer
 
 **Aucune migration n'a été écrite par cette phase.** Le dépôt en porte trois qui
 ne sont pas encore appliquées : `docs/AUTOPILOT/V10/MIGRATIONS-REFERENZ.json`
 (posé le 04.09 à 04 h 17) s'arrête à `20260904120000`, et trois fichiers du 05.09
-lui sont postérieurs. Les appliquer est un **geste de Wilfrid** — le classifieur
+lui sont postérieurs. Les appliquer est un **geste de le propriétaire** — le classifieur
 les refuse à la session.
 
 | Fichier | Ce qu'elle ferme |
 |---|---|
 | `supabase/migrations/20260905093000_s35_dokumentregel_serverseitig.sql` | Le régime documentaire, fermé CÔTÉ SERVEUR. L'application a fait sa moitié (`stammdatenSchreiben` refuse le blob dont `dokumentRegel` change sans le droit) ; sans la migration, un rôle qui déposerait le blob entier par REST écrirait encore la règle. |
 | `supabase/migrations/20260905130000_s37_sonstiger_antrag_typ_sonstige.sql` | Le tiroir manquant de `public.sonstiger_antrag_typ` pour la demande libre (S37). Sans lui, l'homme détourne « Gespräch » : une demande de pantalon arrive chez la chefin déguisée en entretien d'évaluation. |
-| `supabase/migrations/20260905150000_e20_noten_vorschlag_vor_der_note.sql` | La décision 20 de Wilfrid (**≠ reco**) : la ponctualité devient une PROPOSITION. Sans la migration, le trigger `trg_50_recalc` fait encore descendre la note à chaque retard de check-in, sans qu'aucune main humaine n'ait tranché. |
+| `supabase/migrations/20260905150000_e20_noten_vorschlag_vor_der_note.sql` | La décision 20 de le propriétaire (**≠ reco**) : la ponctualité devient une PROPOSITION. Sans la migration, le trigger `trg_50_recalc` fait encore descendre la note à chaque retard de check-in, sans qu'aucune main humaine n'ait tranché. |
 
-**Les deux autres gestes de Wilfrid** rappelés par le registre des décisions
+**Les deux autres gestes de le propriétaire** rappelés par le registre des décisions
 restent ouverts : `npx supabase functions deploy admin-accounts` (la fonction
 répond 401 au master, S32) et la soirée où la base d'exploitation est libérée
 pour les gestes globaux jamais joués (Demo globale, Werksreset, restauration de

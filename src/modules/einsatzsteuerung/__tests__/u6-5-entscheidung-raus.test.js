@@ -57,7 +57,7 @@ describe("U6.5 — la décision sort du monolithe", () => {
     expect(e.erlaubt).toBe(true);
     expect(JSON.stringify(zelle), "l'entree n'est pas mutee").toBe(gele);
     // le patch est un AJOUT, pas un remplacement de cellule
-    // 09.10.2026 · Wilfrid : « abgerechnet als » ne reste jamais vide derrière un
+    // 09.10.2026 · le propriétaire : « abgerechnet als » ne reste jamais vide derrière un
     // nom — vide ici, il reçoit le même nom que « gemeldet als ».
     expect(Object.keys(e.patch).sort()).toEqual(["abMaId", "abgerechnet", "gemeldet", "maId"]);
   });

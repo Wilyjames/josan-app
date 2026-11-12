@@ -25,7 +25,7 @@ import { abschlussRepository } from "../../../modules/abschluss/repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Statistiker" });
 });
 
 async function monatSchliessen(monat) {

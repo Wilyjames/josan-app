@@ -78,7 +78,7 @@ R3 « Le barème s'explique, le refus se dit, le pouce tient » — onglet `w4-s
 
 ② DOUBLON À RÉUNIR EN W5 : W1 pose `effektivePerson(pd, sd)` dans woche.js. Mes `zeilenPerson` (planungsstil.js) et `zeilenName` (planungsVorschlaege.js) sont des résolutions PRIVÉES de la même convention, volontairement non exportées pour ne pas se battre à la fusion. W5 les remplace par l'export de W1 — c'est une substitution, pas une réécriture.
 
-③ LE STYLE NE VOIT QUE LES SEMAINES CHARGÉES. `data.weeks` ne porte pas tout l'historique : App.jsx charge une FENÊTRE (`wochenFenster` de lib/ladeplan.js, 240 jours en arrière) puis hydrate par vagues (l. 1113). Pendant l'hydratation, `planungsstil` voit moins de semaines ; `stichprobe.wochen` le dit honnêtement et le seuil protège. À décider par Wilfrid : faut-il lire les semaines ARCHIVÉES pour le style, ou la fenêtre de 12 semaines suffit-elle ?
+③ LE STYLE NE VOIT QUE LES SEMAINES CHARGÉES. `data.weeks` ne porte pas tout l'historique : App.jsx charge une FENÊTRE (`wochenFenster` de lib/ladeplan.js, 240 jours en arrière) puis hydrate par vagues (l. 1113). Pendant l'hydratation, `planungsstil` voit moins de semaines ; `stichprobe.wochen` le dit honnêtement et le seuil protège. À décider par le propriétaire : faut-il lire les semaines ARCHIVÉES pour le style, ou la fenêtre de 12 semaines suffit-elle ?
 
 ④ LE COÛT DU STYLE N'EST PAS MESURÉ EN PRODUCTION. `planungsstil` parcourt semaines × Kästen × 7 jours × lignes. Sur mes fixtures c'est instantané ; sur 34 semaines réelles c'est à mémoïser dans App.jsx (une fois par semaine affichée, pas par rendu) et à MESURER. Un banc n'est pas un navigateur : je n'ai aucune mesure d'écran à donner.
 

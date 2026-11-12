@@ -1,4 +1,4 @@
-// cs4n (09.11.2026, Wilfrid) — l'écran du Manager : n'accorder qu'une partie
+// cs4n (09.11.2026, le propriétaire) — l'écran du Manager : n'accorder qu'une partie
 // (jours ou trajets), le montant suit. Décision nommée : défaut = tout ce qui
 // est demandé ; le montant proposé = betragJeFahrt × Σ accordés (sinon prorata
 // du Vorschlag) ; l'écran ENVOIE toujours la liste accordée pour une Anfrage

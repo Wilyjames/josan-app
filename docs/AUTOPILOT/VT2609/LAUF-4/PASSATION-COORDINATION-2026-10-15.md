@@ -1,6 +1,6 @@
 # LAUF 4 · passation de la coordination, 15.10.2026
 
-Ecrit par la fenetre « LAUF 4 Coordination Reprise » sur l ordre de Wilfrid. La
+Ecrit par la fenetre « LAUF 4 Coordination Reprise » sur l ordre de le propriétaire. La
 coordination passe a « Coordination reprise Lauf 4 ». Je m arrete apres cette page.
 **Aucun chiffre ici n est a croire : chacun porte sa commande ou sa ligne.**
 
@@ -72,11 +72,11 @@ erreur.**
 `cc35e8a0e`). **Tous les autres fichiers de preuve portent `-BANC-`** : ce sont des
 preuves de banc, pas d ecran. C est ce qui m a fait croire que rien n avait joue.
 
-**La phase F se joue SUR LA MACHINE DE WILFRID, pas au cloud** (mandat
+**La phase F se joue SUR LA MACHINE DE LE PROPRIÉTAIRE, pas au cloud** (mandat
 `F-DIRIGENT.md`, premiere ligne ; `scripts/v10/lauf4/ecran/README.md`). Les
 fenetres du cloud ne peuvent structurellement pas la commencer. **J ai passe la
 matinee a relayer que `VITE_SUPABASE_KEY_STAGING` manquait : la clef est dans le
-`.env` de Wilfrid (`grep -c` = 1), et ce n est meme pas la variable que la phase F
+`.env` de le propriétaire (`grep -c` = 1), et ce n est meme pas la variable que la phase F
 lit** — les outils d ecran n attendent que `TZ`, `USERPROFILE`,
 `PLAYWRIGHT_BROWSERS_PATH` ; le mot de passe vient du coffre.
 
@@ -128,7 +128,7 @@ node:http + headers:{Host:"lauf4.staging.localhost:4609"} sur 127.0.0.1   HTTP 2
 → **le pre-controle doit passer par `node:http` avec l en-tete `Host`, pas par
 `fetch`.** C est dans `scripts/v10/lauf4/ecran/`, qui appartient a K9 ; la mesure
 complete lui a ete envoyee. L autre remede est **une ligne dans
-`C:\Windows\System32\drivers\etc\hosts`** — reglage du systeme, **a Wilfrid** (le
+`C:\Windows\System32\drivers\etc\hosts`** — reglage du systeme, **a le propriétaire** (le
 fichier ne porte aucune ligne active aujourd hui).
 
 **ET UN OBSTACLE AU J0 QUE PERSONNE N AVAIT** : `J0-PLAN.json` n a pas la forme
@@ -144,7 +144,7 @@ recommande : **la coordination joue les 10 avec les primitives de K9.**
 | Phase | Porte de sortie | Etat mesure |
 |---|---|---|
 | A. Le socle | suite complete verte | **NON FERMEE** — `imports-pass` rouge (§3) |
-| B. Le Drehbuch | zero fonction sans amont/aval, liste signee | **FERMEE ET RE-SIGNEE** — porte B OUVERT 0 ; liste **591 lignes mesurees le 15.10** (le « 597 » etait un chiffre relaye jamais remesure, ecart reel d UNE ligne) ; Wilfrid a resigne le 15.10, mot cite : « je resigne  pour la phase B » |
+| B. Le Drehbuch | zero fonction sans amont/aval, liste signee | **FERMEE ET RE-SIGNEE** — porte B OUVERT 0 ; liste **591 lignes mesurees le 15.10** (le « 597 » etait un chiffre relaye jamais remesure, ecart reel d UNE ligne) ; le propriétaire a resigne le 15.10, mot cite : « je resigne  pour la phase B » |
 | C. Le banc des 21 jours | 100 %, 5 522 controles joues | **NON FERMEE, la plus loin** — 57,9 % jouables ; file M4 2 579 FAIL ranges |
 | D. L ecran a blanc | zero ancre manquante, zero recette sans geste | **FERMEE POUR 13 JOURS SUR 28** (jugee par jour, `jours-murs.mjs`) — blocs **2026-12-10 → 12-16 (7 j)**, 12-24 → 12-26 (3 j), 12-31, 01-04, 01-06 ; 696 ancres citees et absentes au global |
 | E. Le J0 relu | staging = instantane du banc au J0 | **OUVERTE, mesuree le 15.10 pour la premiere fois** : 1 clef egale, 16 differentes (schnappschuss --mit-banc, staging du 12.10 contre banc du J0). [Corrige : la ligne d origine citait PHASE-E/RAPPORT-E1..E3 — ce sont les rapports du 30.09 du concept de professionnalisation (0f6e7e4ac), PAS du LAUF 4 ; un sur-credit de la sortante, retire sur sa propre mesure. Le seul document LAUF 4 de la phase E est RAPPORTS/M2-PHASE-E.md.] Aucun instantane de staging tague au J0 n existe encore : il naitra a la fin du J0 joue (mandat §1.2.5) |
@@ -348,7 +348,7 @@ redemander.
   S EN DEDUISAIT PAS : corriger le geste fait disparaitre la cellule. **Le vrai
   chiffre est 413 (13 %), pas 2 316 (73 %)**, et les 1 889 tomberont avec le
   travail au lieu d etre signees. **Les classer « justes » aurait fait signer a
-  Wilfrid une exclusion pour un travail entierement a faire.**
+  le propriétaire une exclusion pour un travail entierement a faire.**
   La regle qui en sort, et elle vise le relais autant que l auteur : UNE
   CELLULE JUSTEMENT NON JOUABLE EN AVAL D UN GESTE EN ECHEC N EST PAS UNE
   EXCLUSION, C EST DU TRAVAIL. Et : on n annonce pas le resultat d un
@@ -376,13 +376,13 @@ redemander.
   ligne, et le destinataire repond « deja fait » en dix secondes.
 - **UN COMPTE MESURE DANS UN ARBRE DE TRAVAIL N EST PAS UN COMPTE DE LA
   CAMPAGNE** (15.10, et c est la faute qui est allee le plus loin : jusqu a la
-  main de Wilfrid). Le « 591 lignes » qu on lui a montre pour sa re-signature
+  main de le propriétaire). Le « 591 lignes » qu on lui a montre pour sa re-signature
   decrivait `Temp/josan-phases`, branche `phases-bcde` — **au socle, a l heure
   ou il a signe, la liste faisait 590**. Le nombre a ensuite ete enregistre
   dans `lignesSignees` comme le nombre SIGNE. Cinq formes d une seule faute ce
   jour-la — **mesurer ici et declarer pour la-bas** — dont celle-ci est la plus
   couteuse parce qu elle a atteint une signature. Remede : un compte qui part
-  vers Wilfrid porte la TETE du socle ou il a ete pris, ou il ne part pas.
+  vers le propriétaire porte la TETE du socle ou il a ete pris, ou il ne part pas.
 - **UN CHIFFRE ABSOLU DANS UNE CLAUSE ACCUSE LE PROCHAIN QUI TOUCHE LE FICHIER
   D UN DEFAUT QUI N EST PAS LE SIEN** (D3, payee sur ses propres clauses :
   « 21 986 lignes comme avant » devenu 22 021, « 1 658 » devenu 1 718). Le
@@ -422,10 +422,10 @@ redemander.
   repond pas a la question posee.
 
   **CE QUE LA CORRECTION CHANGE POUR LA SIGNATURE, ET C EST UN ALLEGEMENT :**
-  rien n a ete substitue sous la main de Wilfrid. Le 591 qu on lui a montre et
+  rien n a ete substitue sous la main de le propriétaire. Le 591 qu on lui a montre et
   le 591 d aujourd hui designent la meme liste ; il ne manque que la FORME
   (l empreinte non donnee), ce que R30 repare dans `5689d7432`. La liste n a
-  pas derive depuis sept trains : **Wilfrid signe une fois sur la tete posee,
+  pas derive depuis sept trains : **le propriétaire signe une fois sur la tete posee,
   et la garde la couvre durablement.** Le soupcon tombe, et il tombe sur une
   mesure.
 - **DEUX ENDROITS QUI FABRIQUENT LE MEME VERDICT FINISSENT TOUJOURS PAR LE
@@ -511,12 +511,12 @@ grep -rniE 'supabase' scripts/v10/lauf4/ | grep -iE 'process\.env'   AUCUNE LIGN
 **AUCUN outil du LAUF 4 ne lit une variable Supabase, sous aucun nom.**
 `SUPABASE_ACCESS_TOKEN` n est lu que par `scripts/v10/balayage/sql-mondes.mjs`,
 hors LAUF 4, dont la cascade de trois (variable, fichier `~/.supabase/access-token`,
-pont Credential Manager) marche sans variable sur le poste de Wilfrid. **Il n y a
+pont Credential Manager) marche sans variable sur le poste de le propriétaire. **Il n y a
 RIEN a poser pour le LAUF 4**, et les relances d E1 sur ce motif etaient sans objet.
 La porte E/F se lit donc : le mot de passe de campagne, le staging qui repond, et
-la machine de Wilfrid — rien d autre.
+la machine de le propriétaire — rien d autre.
 
-## 9. CE QUI ATTEND WILFRID
+## 9. CE QUI ATTEND LE PROPRIÉTAIRE
 
 1. ~~**La ligne de `hosts`** pour `lauf4.staging.localhost`~~ **RETIREE le 15.10 :
    le correctif de K9 (`l4c-k9` `0914ae168`, §5 corrige) rend la ligne `hosts`
@@ -582,7 +582,7 @@ existait **nulle part**, c etait un fichier a ecrire.
 `index-B5qs7fIN` perimee parce que les deux mondes servent le paquet neuf. **Le
 paquet joue est celui du J0, il ne suit pas la production.** Rien n est ecrase, les
 deux dossiers coexistent, la copie neuve est verifiee, **et elle ne se sert pas**
-jusqu a une decision de Wilfrid. Au passage elle a prouve une chose utile : **les
+jusqu a une decision de le propriétaire. Au passage elle a prouve une chose utile : **les
 deux mondes servent la meme empreinte aujourd hui** (`index-Cq6w1Yvn.js` sur
 staging ET production), ce qui est la condition de la decision 2 du concept.
 
@@ -618,7 +618,7 @@ Restent en attente, dans cet ordre :
    ete arretes** ; le prochain poseur les rearme ou relit `origin/l4c-a2`
    a la main.
 2. les quinze Grundloehne (`state:lohnsaetze`), dernier verrou du jour 1 de
-   la phase F. Wilfrid a delegue la decision ; le Vorschlag de la
+   la phase F. le propriétaire a delegue la decision ; le Vorschlag de la
    coordination cloud est de prendre les fixtures pour foi et de nommer la
    direction connue.
 3. K7 a leve les 5 gestes Fuhrpark (`l4c-k7`, `c9f10fd05`) : l'ancre etait
@@ -644,7 +644,7 @@ est une reecriture deguisee en lecture. Le Wortlaut fait foi.
 **UNE ATTENTE FAUSSE SE RETIRE PAR CELUI A QUI LE TEXTE APPARTIENT.** Meme
 forme que les 128 erwartet tranches le matin meme : la ou l attente vivait
 dans un instrument, elle etait a moi ; la ou elle vit dans le concept, elle
-est a Wilfrid. Le poseur mesure et rend la question ; il ne corrige pas la
+est a le propriétaire. Le poseur mesure et rend la question ; il ne corrige pas la
 clause qui le gene.
 
 **UN ARTEFACT DATE S ATTESTE PAR UN COMPTEUR QUE SEULE LA CHOSE REELLE FAIT
@@ -767,7 +767,7 @@ gagne. **UN DELTA ENTRE DEUX COMPTES N EST UN TRANSFERT QUE SI LES COMPTES PARTI
 - **La garde de la signature se denonce elle-meme.** Son texte dit « si la mesure en rend
   un AUTRE NOMBRE … la signature est a redemander ». Elle ne protege pas contre **le meme
   nombre sur une autre liste**. Et ce qu elle imprime n est pas un verdict technique :
-  **c est une declaration a la PREMIERE PERSONNE au nom de Wilfrid, emise sur l egalite
+  **c est une declaration a la PREMIERE PERSONNE au nom de le propriétaire, emise sur l egalite
   de deux entiers** (`liens.mjs:1462`, et de nouveau au sommaire `:6576`).
 - **Une restriction de selecteur n est pas une garde, c est une coincidence.**
   `data-baustelle` : six porteurs dans `src/` non-test, une dizaine de lecteurs, **tous
@@ -780,9 +780,9 @@ gagne. **UN DELTA ENTRE DEUX COMPTES N EST UN TRANSFERT QUE SI LES COMPTES PARTI
   a bouge » alors que la mesure n a pas eu lieu. Trois etats, et le motif voyage avec
   l echec.
 
-### CE QUI ATTEND WILFRID, ET LUI SEUL
+### CE QUI ATTEND LE PROPRIÉTAIRE, ET LUI SEUL
 
-1. ~~**Le J0 de la phase F.**~~ **TRANCHE PAR WILFRID LE 15.10 AU SOIR**, mot pour mot :
+1. ~~**Le J0 de la phase F.**~~ **TRANCHE PAR LE PROPRIÉTAIRE LE 15.10 AU SOIR**, mot pour mot :
    « **Le Jo tu tranche selon tn vorschlag** », delegue a la fenetre de coordination, et
    **confirme directement au poseur** : « oui, j ai delegue le J0 a la fenetre de
    coordination. Verifie l empreinte quand E1 rend et continue. »
@@ -804,9 +804,9 @@ gagne. **UN DELTA ENTRE DEUX COMPTES N EST UN TRANSFERT QUE SI LES COMPTES PARTI
    n avais pas faite) :
    ```
    0a7d854a2  15.10 01:12  Claude   pose  lignesSignees 590 · « je siigne sur exclusion-phase »
-   03a453bdc  15.10 07:48  WILFRID  REMPLACE par 591 · « je resigne  pour la phase B »   -> AU SOCLE
+   03a453bdc  15.10 07:48  LE PROPRIÉTAIRE  REMPLACE par 591 · « je resigne  pour la phase B »   -> AU SOCLE
    ```
-   **Un seul commit retire l une et ecrit l autre, et son auteur est Wilfrid.** Son
+   **Un seul commit retire l une et ecrit l autre, et son auteur est le propriétaire.** Son
    message dit meme pourquoi : la garde `lignesSignees` avait perime la premiere et fait
    redemander la seconde, « elle a fonctionne exactement comme ecrite ». La branche de K1
    portait encore 590 parce qu elle avait ete coupee avant 07:48.
@@ -817,4 +817,4 @@ gagne. **UN DELTA ENTRE DEUX COMPTES N EST UN TRANSFERT QUE SI LES COMPTES PARTI
    C est K1 qui l a mesure et qui a resolu juste : cote du socle verbatim, champ
    `empreinteSignee` pose VIDE (la borne tenue), et il a nomme le piege que personne
    n avait vu — garder les deux apports (591 + l empreinte de 590) aurait fait imprimer a
-   son propre instrument que **Wilfrid a substitue la liste qu il venait de signer.**
+   son propre instrument que **le propriétaire a substitue la liste qu il venait de signer.**

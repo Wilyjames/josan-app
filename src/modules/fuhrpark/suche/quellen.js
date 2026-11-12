@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · LAUF 4, FUHRPARK-SUCHE — LES SOURCES DU FUHRPARK.
-//  Wilfrid : « dans le module fuhrpark tu dois instaurer un systeme de
+//  le propriétaire : « dans le module fuhrpark tu dois instaurer un systeme de
 //  recherche ». Le Fuhrpark est le premier client de <ModulSuche>
 //  (gemeinsam/modulSuche.js) : il déclare ici ses huit catégories, dans
 //  l'ordre du module. Tout vient de `useFuhrpark()` — la même lecture, les

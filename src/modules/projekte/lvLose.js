@@ -1,5 +1,5 @@
 // ============================================================
-//  lv-lose (09.11.2026, Wilfrid) — suivi par POSITIONS LV et par LOS.
+//  lv-lose (09.11.2026, le propriétaire) — suivi par POSITIONS LV et par LOS.
 //
 //  Un projet (Maßnahme, une Vergabe-Nr.) peut avoir plusieurs Lose ; chaque
 //  Los a sa Projekt-Nr., son Zeitraum, son LV (positions : Preis × Menge-LV)
@@ -14,7 +14,7 @@
 //  Alarme : il reste ≤ 25 % (réglable) → « Nachtrag beantragen » ; ≤ 0 →
 //  « LV überschritten ». Logique PURE : aucun accès au stockage ici.
 //
-//  lv-lose L4 (09.11.2026, Wilfrid) — « À chaque fois qu'un LN ET la facture
+//  lv-lose L4 (09.11.2026, le propriétaire) — « À chaque fois qu'un LN ET la facture
 //  équivalente du projet sortent, la somme est défalquée. » Le budget ne
 //  baisse donc QUE par la PAIRE : un Abruf compté (LN + facture écrite et
 //  validée) défalque ses quantités des positions ET le netto de sa facture du

@@ -166,7 +166,7 @@ describe("K14 ④ · l'outil de réparation", () => {
 });
 
 // ------------------------------------------------------------
-//  LE SCRIPT DE VÉRIFICATION (scripts/w532-k14-pruefen.mjs), celui que Wilfrid
+//  LE SCRIPT DE VÉRIFICATION (scripts/w532-k14-pruefen.mjs), celui que le propriétaire
 //  lance après chaque application. Ce qui se mesure ici sans aucun monde : il
 //  ne peut QUE lire, il refuse ce qu'il ne connaît pas, et sa liste de cas est
 //  celle qu'il dit relire.

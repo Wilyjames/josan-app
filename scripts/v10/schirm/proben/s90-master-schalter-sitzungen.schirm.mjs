@@ -6,10 +6,10 @@
 //  SZENARIEN-100-BILANZ-2026-09-04.md, ligne S90).
 //
 //  CE QUE CETTE SONDE MESURE, ET CE QU'ELLE NE FAIT JAMAIS. Le terrain
-//  entier de S90 vit d'un SEUL geste : Wilfrid (master) allume la
+//  entier de S90 vit d'un SEUL geste : le propriétaire (master) allume la
 //  Globale Demo (`app:demoglobal`) pendant que six sessions vivent, puis
 //  l'eteint. C'est un INTERRUPTEUR PARTAGE, non prefixe, hors du sol
-//  P-/KETTE : Wilfrid l'a INTERDIT le 04.09 (16h10, bilan S90) et QUATRE
+//  P-/KETTE : le propriétaire l'a INTERDIT le 04.09 (16h10, bilan S90) et QUATRE
 //  AUTRES VOIES mesurent EN CE MOMENT MEME sur la MEME base — l'allumer
 //  ferait basculer leurs six sessions a elles aussi, en dehors de toute
 //  mesure. Cette sonde ne clique donc JAMAIS "Demo einschalten" /
@@ -67,7 +67,7 @@ export const probe = {
 
     // ---------------------------------------------------------------
     // ACTE 1 — le master atteint System-Health (DiagnoseView), porte de
-    // la Globale Demo (S90, 20:02 : "Wilfrid, et lui seul, allume...").
+    // la Globale Demo (S90, 20:02 : "le propriétaire, et lui seul, allume...").
     // On atteint la porte, on LIT son etat, on ne clique RIEN dessus.
     // ---------------------------------------------------------------
     o.ok(await assurerAdministrator(page, o), "[ACTE 1] le role master est actif (seule identite habilitee a la porte de la Demo globale)");
@@ -150,10 +150,10 @@ export const probe = {
       ["Notifications", "cloche einsatzleiter, reel", "0 cloche nee en demo n'atteint le reel"],
       ["PWA", "Diagnose → Warteschlange", "0 entree demo dans la file reelle du telephone de Krzysztof"],
       ["Chat", "centre de messages reel", "0 message neuf dans le reel"],
-      ["Verlauf", "VerlaufView reel 11.09", "2 lignes : 20:02 ON, 20:30 OFF, auteur = Wilfrid"],
+      ["Verlauf", "VerlaufView reel 11.09", "2 lignes : 20:02 ON, 20:30 OFF, auteur = le propriétaire"],
     ];
     for (const [module, ou, attendu] of cellulesNonJouees) {
-      o.mesure(`s90_cellule_${module.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`, { non_jouee: true, geste_global: "Demo globale interdite par Wilfrid (04.09.2026)", ou, attendu });
+      o.mesure(`s90_cellule_${module.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`, { non_jouee: true, geste_global: "Demo globale interdite par le propriétaire (04.09.2026)", ou, attendu });
     }
     o.ok(true, `[ACTE 3] ${cellulesNonJouees.length} cellules du tableau d'impact necessitent le basculement reel de la Demo globale (geste global interdit, partage entre 5 voies actives) — marquees "non jouee : geste global", pas SANS_MESURE`);
   },

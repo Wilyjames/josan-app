@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · FIX-TEAM — ORDRE DE WILFRID (relayé par A 00:12Z) : « chaque Abteilung a son émoticône ».
+//  09.11.2026 · FIX-TEAM — ORDRE DE LE PROPRIÉTAIRE (relayé par A 00:12Z) : « chaque Abteilung a son émoticône ».
 //  Fini les initiales (LN, DI, KR, EI) : un avatar ROND, une COULEUR par service, un PICTOGRAMME blanc —
 //  comme les avatars BS-014 / Alle Mitarbeiter de la maquette (maquettes/kommunikation/p/team-app.html#ma).
 //

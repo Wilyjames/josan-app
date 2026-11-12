@@ -387,7 +387,7 @@ describe("E · Vertragsart & Lohnsteuerklasse (Bloc 12, n°64)", () => {
     expect(zuschlaegeErlaubt({ vertrag: "vollzeit_168" })).toBe(true);
     expect(zuschlaegeErlaubt(null)).toBe(true);
   });
-  // n°282 : le réglage a été supprimé par Wilfrid (Wortlaut 154). Ce scénario
+  // n°282 : le réglage a été supprimé par le propriétaire (Wortlaut 154). Ce scénario
   // vérifie désormais l'unique règle : l'excédent va au compte, toujours.
   it("E5 · l'Überzeit ne se règle plus : l'excédent va au compte, toujours", () => {
     expect(azkMonat({ soll: 80, ist: 95, vormonat: 0 }).aufbau).toBe(15);

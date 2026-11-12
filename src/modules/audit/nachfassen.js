@@ -2,7 +2,7 @@
 //  LE NACHFASSEN DU QM — pointer, sans ordonner.
 //
 //  LA LOI. Wortlaut 287 fixe la limite du profil : « il propose, il
-//  n'ordonne pas ». §0 bis l.280 (22.10.2026, 21 h 05 heure réelle), Wilfrid,
+//  n'ordonne pas ». §0 bis l.280 (22.10.2026, 21 h 05 heure réelle), le propriétaire,
 //  réponse à la question (1) d'O6 : « nn il ne decident rien mais il dois
 //  lire pour pouvoir voir ce qui n a pas ete vite repondu et pointer cela
 //  pour que ca soit rapidemnt fait ». Le Nachfassen EST cette limite rendue

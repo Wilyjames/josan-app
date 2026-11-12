@@ -1,6 +1,6 @@
 // ============================================================
 //  WORTLAUT 270 ④ — LA QM-FREIGABE DU MODÈLE DE KONTROLLE SE DONNE DANS L'APP.
-//  Wilfrid, le 30.09.2026 au soir, à la question « qui la donne, et où
+//  le propriétaire, le 30.09.2026 au soir, à la question « qui la donne, et où
 //  l'enregistrer » : « teamleiter , geschaftführen , administrateur ».
 //
 //  LE FAIT, mesuré sur 22f33dbd : `lib/kontrolle.js` savait ce qu'une
@@ -67,7 +67,7 @@ const KEY = "05.01-11.01.99|0";
 // 01.10.2026 · Wortlaut 286, reponse 7 : « passe egalment pat lui ». Le
 // Qualitatsmanagement REJOINT les trois profils de la clause 270 point 4 au
 // lieu de les remplacer, parce que retirer un droit deja en ligne demanderait
-// une raison et que Wilfrid n en a donne aucune. Le nom de la constante reste
+// une raison et que le propriétaire n en a donne aucune. Le nom de la constante reste
 // DREI pour les trois que la clause 270 avait nommes, et QM_FREIGABE porte
 // l ensemble d aujourd hui : un ENSEMBLE nomme et jamais un nombre, pour
 // qu un profil ajoute par megarde se voie encore.
@@ -96,7 +96,7 @@ afterEach(() => { setVerlaufAkteur(null); });
 
 // ============================================================
 describe("① la matrice : Teamleiter, Geschäftsführung, Administrator", () => {
-  it("le domaine existe, et ses profils sont ceux que Wilfrid a nommés", () => {
+  it("le domaine existe, et ses profils sont ceux que le propriétaire a nommés", () => {
     expect(Rq.SCHREIB_BEREICHE.qm_freigabe, "le domaine « qm_freigabe »").toBeTruthy();
     expect([...Rq.SCHREIB_BEREICHE.qm_freigabe.standard].sort()).toEqual([...QM_FREIGABE].sort());
     for (const r of QM_FREIGABE) expect(Rq.darfSchreiben("qm_freigabe", r, null), r).toBe(true);
@@ -208,7 +208,7 @@ describe("③ la porte", () => {
   it("les deux valeurs que le Verlauf montre sont une PHRASE, jamais un objet", async () => {
     // 01.10.2026 — mesuré à l'écran du Verlauf, en démo locale : la ligne du
     // retrait affichait `{"version":"2.0","am":"2026-10-01T03:52:40.555Z",
-    // "von":"Wilfrid","rolle":"master"} → —`. Le magasin était juste ; c'est
+    // "von":"le propriétaire","rolle":"master"} → —`. Le magasin était juste ; c'est
     // l'affichage qui l'était si peu qu'il se lisait comme une absence, et la
     // date ISO contredisait la règle de la maison (01.10.2026). `vorher` et
     // `nachher` sont ce que le Verlauf met côte à côte : toute la maison y

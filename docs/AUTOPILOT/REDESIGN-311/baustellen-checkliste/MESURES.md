@@ -47,4 +47,4 @@ Les intervalles du bureau ne se rencontrent pas : A et B ne sont côte à côte 
 
 ## Ce que ces captures ne prouvent pas
 
-Elles ne disent pas si la Checkliste est agréable au pouce, ni si une i suffit à faire trouver une explication. Le jugement revient à Wilfrid.
+Elles ne disent pas si la Checkliste est agréable au pouce, ni si une i suffit à faire trouver une explication. Le jugement revient à le propriétaire.

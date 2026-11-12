@@ -50,7 +50,7 @@ export const probe = {
     //  vivent sur « Lohn (automatisch) » (`lohnauto` → LohnBereich) : la
     //  Freigabe par salarie (LohnBereich l.678-682) et le panneau
     //  MONATSABSCHLUSS (l.633). Les trois entrees de paie restent au menu
-    //  (n°60 du 04.08, Wilfrid) — c'est la SONDE qui doit viser la bonne.
+    //  (n°60 du 04.08, le propriétaire) — c'est la SONDE qui doit viser la bonne.
     //  Banc jumeau : agenten-szenario-s40-tueren-am-richtigen-schirm.test.js
     // ============================================================
     const roleL = await profilWechseln(page, o, "Lohnbuchhaltung");

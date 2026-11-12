@@ -39,7 +39,7 @@ import { homedir } from "node:os";
 import { chromePfad, warten, klickText, menueBereit } from "../gemeinsam.mjs";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 
-// L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid) : un seul Chrome vit a
+// L'ECLUSE DU NAVIGATEUR (29.08, decision de le propriétaire) : un seul Chrome vit a
 // la fois. Nom unique par processus, jeton rendu meme si la sonde meurt mal.
 const MOI_CHROME = `r08-t14-assistent-${process.pid}`;
 for (const ev of ["exit", "SIGINT", "SIGTERM"]) {

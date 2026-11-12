@@ -37,7 +37,7 @@
 //  (LohnBereich.jsx:325) compare la somme des lignes a `A.brutto`, le
 //  montant NON arrondi — les deux camps du meme cote de l'arrondi.
 //
-//  REGLE DE FOND (Wilfrid tranche) : faut-il que l'arrondi 'euro' porte
+//  REGLE DE FOND (le propriétaire tranche) : faut-il que l'arrondi 'euro' porte
 //  la ligne de Lohnart, ou faut-il une ligne de Lohnart d'arrondi ? Ici on
 //  ne repare rien — on MESURE que le fichier ne s'additionne pas.
 // ============================================================
@@ -68,7 +68,7 @@ function monatEuroGerundet() {
 const felder = (csv, i) => csv.split(/\r?\n/)[i].split(";");
 
 describe("R01 · l'arrondi 'euro' et les portes de sortie", () => {
-  // 02.09.2026, REGLE RETENUE PAR WILFRID : arrondir l'Auszahlung SEULEMENT ;
+  // 02.09.2026, REGLE RETENUE PAR LE PROPRIÉTAIRE : arrondir l'Auszahlung SEULEMENT ;
   // Brutto et Abzuege restent au centime ; « Brutto - Abzuege = Auszahlung »
   // tient — la difference que l'arrondi cree porte son propre champ.
   it("l'etalon est bien celui d'un mois arrondi a l'euro", () => {

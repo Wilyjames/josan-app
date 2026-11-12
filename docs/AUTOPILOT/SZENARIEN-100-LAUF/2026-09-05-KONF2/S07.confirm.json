@@ -3,7 +3,7 @@
   "verdikt": "ROUGE",
   "sonde": "scripts/v10/schirm/proben/s07-08-09-konf2-voie3.schirm.mjs",
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S07.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
+  "mandat": "ordre le propriétaire 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
   "akte": [
     {
       "akt": "Genere le PDF Stundenzettel de Marek Nowak (P-KETTE-TZ80) sous le role Lohnbuchhaltung, bouton « PDF (Vorlage) » ; puis lit PROTOKOLL > Verlauf ; puis tente de lire la cloche personnelle de Marek via la vue empruntee Mitarbeiter-Ansicht (master).",

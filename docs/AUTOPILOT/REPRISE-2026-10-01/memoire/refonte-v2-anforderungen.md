@@ -61,7 +61,7 @@ Refonte front-end + back-end. Principe général : **plus aucun tableau statique
 - Tous les profils ont la **vue du Planung général** + les **statistiques**.
 
 ## 9. Einsatzleiter — Baustellenkasten (oubli à corriger)
-- **Suivi du matériel** : entrer le matériel pour chaque Schicht + statut/localisation, conformément au fichier Excel fourni par Wilfrid.
+- **Suivi du matériel** : entrer le matériel pour chaque Schicht + statut/localisation, conformément au fichier Excel fourni par le propriétaire.
 - **Précision du 17.07.2026 : c'est l'Einsatzleiter qui planifie le matériel en première mesure** — il programme le matériel dans l'Einsatz-Tabelle (mosaïque) et dit quel matériel est planifié pour le chantier. Le **Materialwirtschaft** ajoute ensuite les **statuts** et s'occupe du matériel planifié par l'Einsatzleiter selon le chantier.
 
 ## 10. Einsatzplaner — aides à la planification
@@ -76,7 +76,7 @@ Refonte front-end + back-end. Principe général : **plus aucun tableau statique
 ## 11. Transversal (renforce le principe général)
 - **Design premium** : le site doit être aussi professionnel et beau qu'un site très moderne et professionnel (exigé le 17.07.2026).
 - **Chaque info importante** de l'app : aperçu **pro Tag / pro Woche / pro Monat** (et filtrable aussi **par an**).
-- **Tous les exports** retravaillés de façon **très premium** — Wilfrid n'est pas satisfait du rendu actuel.
+- **Tous les exports** retravaillés de façon **très premium** — le propriétaire n'est pas satisfait du rendu actuel.
 - **Verlauf global (audit trail)** : savoir qui a fait quoi dans l'app — accessible par Administrator, Geschäftsführung, chef d'équipe.
 - **Scalabilité : au moins 200 Mitarbeiter** (cache, mémoire, perfs).
 - Tous les Anfragen (peu importe le type) ont un **impact sur les données** : suivi du Anfrage, le Bearbeiter documente de quoi il s'agit à l'acceptation, les nouvelles données updatent dynamiquement toute l'app.
@@ -159,5 +159,5 @@ Refonte front-end + back-end. Principe général : **plus aucun tableau statique
 - La procédure de réception des Anfragen des Mitarbeiter : optimisée et repensée.
 
 ## Statut
-- 16.07.2026 : Wilfrid dicte les exigences, a demandé de **tout enregistrer sans rien implémenter**.
+- 16.07.2026 : le propriétaire dicte les exigences, a demandé de **tout enregistrer sans rien implémenter**.
 - 17.07.2026 : Partie 2 enregistrée. Toujours **rien implémenter** tant que la dictée n'est pas déclarée terminée.

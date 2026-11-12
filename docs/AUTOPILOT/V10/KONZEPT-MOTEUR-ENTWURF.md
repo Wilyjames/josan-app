@@ -9,7 +9,7 @@
 ETAT : le TEXTE reste fige au 27.08 (il ne se reecrit pas au fil de
 l'eau) ; les FAITS, eux, ont avance — le moteur a ete installe, il
 tourne, et les paragraphes que la realite a depasses portent desormais
-leur note datee. Elabore avec Wilfrid le 27.08 ; ses trois dernieres
+leur note datee. Elabore avec le propriétaire le 27.08 ; ses trois dernieres
 decisions, verbatim : « 1 neuf   2oui 3 le neccessaire ». C'est a dire :
 1. la session du navigateur des sondes est un PROFIL V10 NEUF, pose par
    la fenetre de connexion (fenetre-anmeldung.mjs), jamais la session
@@ -21,7 +21,7 @@ decisions, verbatim : « 1 neuf   2oui 3 le neccessaire ». C'est a dire :
    la limite d'usage LUE est la seule borne, et la serie reste un
    worker a la fois.
 La construction du moteur suit ce document. Son INSTALLATION et son
-premier demarrage restent un geste de Wilfrid. Le STOP de la v6 reste
+premier demarrage restent un geste de le propriétaire. Le STOP de la v6 reste
 pose jusqu'a ce geste.
 <!-- 03.09.2026, tick d'adaptation, fait mesure : le geste a eu lieu.
      install-moteur.ps1, stop-moteur.ps1 et status-moteur.ps1 sont
@@ -30,7 +30,7 @@ pose jusqu'a ce geste.
      03.09 a 01h37. Les deux phrases ci-dessus decrivent donc l'AVANT du
      28.08 et se lisent au passe. -->
 ETAT AU 03.09.2026 : le geste a ete fait, le STOP est leve, le moteur
-tourne et se releve seul ; ce qui reste a Wilfrid est ci-dessous au
+tourne et se releve seul ; ce qui reste a le propriétaire est ci-dessous au
 chapitre 7, sans les deux points qu'il a tranches depuis. Ordre
 fondateur, verbatim :
 « le syteme d execution des test doit etre update et doit etre construit
@@ -50,12 +50,12 @@ chapitre 0 est pose au-dessus parce que les faits que le moteur doit
 connaitre ont bouge, et qu'un en-tete qui raconte un etat disparu se
 met a jour.
 
-1. LA NUIT DU 02.09, HORS MOTEUR. Sur ordre de Wilfrid (« lance les
+1. LA NUIT DU 02.09, HORS MOTEUR. Sur ordre de le propriétaire (« lance les
    agents multiples… lance les 32 en 1 fois »), 32 agents de mesure ont
    lu le code de 32 territoires et rapporte 245 defauts, dont 112
    graves, dont 73 GRAVES CONFIRMES par un refutateur (registre
    K-1452..K-1524) ; le dossier des regles K-1525 est clos par K-1542,
-   Wilfrid ayant retenu toutes les recommandations. Puis 45 agents de
+   le propriétaire ayant retenu toutes les recommandations. Puis 45 agents de
    reparation en ont repare la quasi-totalite. Bilan :
    docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md ; listes de travail :
    docs/AUTOPILOT/V10/INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json et
@@ -115,7 +115,7 @@ un verdict.
 
 ## 2. LE CYCLE CONTINU : DEUX RYTHMES ENTRELACES, JAMAIS D'ARRET
 
-Decision de Wilfrid, verbatim : « les test doivent se faire 24h/24 ne
+Decision de le propriétaire, verbatim : « les test doivent se faire 24h/24 ne
 doivent jamais s aretter ». Le moteur tourne donc en continu, ressuscite
 par la tache planifiee s'il meurt, et seul le fichier STOP le couche.
 Deux rythmes s'entrelacent dans la meme boucle serielle :
@@ -164,7 +164,7 @@ l'ecran ne coute rien.
 
 ### 2.1bis Les couloirs : le parallele du zero token, et ses trois goulets
 
-Question de Wilfrid du 27.08 : « ce qui se fait a zero token peu il se
+Question de le propriétaire du 27.08 : « ce qui se fait a zero token peu il se
 faire en parallelle egalement 24h sur 24? ». Reponse : OUI, en
 couloirs. La regle « jamais de parallele » protege la Nutzung : elle
 vaut pour les workers Claude, pas pour les programmes locaux. La ronde
@@ -177,7 +177,7 @@ calcul pur : Vigile, Confronteur, Juge, balayages, couverture du
 Wortlaut, la suite de tests, lecteurs du depot et d'instantanes.
 
 LE COULOIR D, LA VOIE UNIQUE DU CHANGEMENT (nomme le 27.08 sur la
-question de Wilfrid). Les couloirs A, B et C REGARDENT et ne modifient
+question de le propriétaire). Les couloirs A, B et C REGARDENT et ne modifient
 rien : ils peuvent tourner ensemble. Tout ce qui ECRIT passe par une
 seule ecluse, un par un, dans l'ordre : les ecritures de registres, les
 scenarios qui ecrivent a l'ecran, la Porte, et le worker de la serie
@@ -323,7 +323,7 @@ quarante sept d'attente sans rien perdre, porte au continu.
 
 Un seul serveur navigateur persistant, herite de l'acquis v6 : il
 survit a la mort du superviseur, le suivant l'adopte par fichier PID et
-sonde de port. Il porte la session de Wilfrid, entree UNE fois par lui,
+sonde de port. Il porte la session de le propriétaire, entree UNE fois par lui,
 jamais par le systeme. Les sondes SCHIRM y lisent ; les scenarios y
 ecrivent sur semis P-* seulement ; le regime et les documents reels des
 soixante neuf ne sont jamais touches. L'Oeil garde son navigateur
@@ -331,13 +331,13 @@ propre et son serveur local : la matrice ne partage rien avec la
 campagne, c'est deja la regle.
 
 <!-- 03.09.2026 : ce paragraphe s'annoncait « question ouverte » alors
-     que l'en-tete du document porte deja la reponse de Wilfrid du 27.08
+     que l'en-tete du document porte deja la reponse de le propriétaire du 27.08
      (« 1 neuf »). Etat disparu mis a jour, question conservee pour son
      histoire. -->
 Question posee le 27.08, TRANCHEE le meme jour : reutiliser la session
 du serveur navigateur du marathon v6, ou poser un profil v10 neuf par
 la fenetre de connexion existante (fenetre-anmeldung.mjs) ? Les deux
-marchaient ; Wilfrid a repondu « 1 neuf », donc PROFIL V10 NEUF, et la
+marchaient ; le propriétaire a repondu « 1 neuf », donc PROFIL V10 NEUF, et la
 session du marathon n'est plus une option.
 <!-- 03.09.2026, K-0997, fait mesure : deux dossiers parasites, R08/ et
      UserswilfrJosanV10profil/, existent encore a la racine du depot,
@@ -371,7 +371,7 @@ superviseur est reecrit autour du Greffier et du routeur.
 5. La limite d'usage LUE, l'heure de reprise LUE, l'attente exacte
    jusqu'a la fenetre suivante. Les organes locaux, eux, continuent.
 6. Le jeton perdu : detection nommee, drapeau sur le Bureau, reprise
-   seule des que Wilfrid s'est reconnecte.
+   seule des que le propriétaire s'est reconnecte.
 7. Le CLI re-resolu a chaque tick (chemin MSIX d'abord).
 8. La veille de la machine tenue eveillee tant que le moteur vit.
 9. Le serveur navigateur qui survit au superviseur (chapitre 4).
@@ -392,7 +392,7 @@ defaut, sur payer une mecanique coute des tokens, et le premier prix
 est le seul interdit.
 
 
-## 7. CE QUI APPARTIENT A WILFRID DANS CE CONCEPT
+## 7. CE QUI APPARTIENT A LE PROPRIÉTAIRE DANS CE CONCEPT
 
 <!-- 03.09.2026 : le point 1 se lisait encore comme un choix a faire ;
      il est tranche depuis le 27.08 (« 1 neuf »), et le point 5 l'est
@@ -432,19 +432,19 @@ non plus : jamais deux choses en parallele, jamais un sous agent,
 jamais une regle de fond decidee, jamais le Wortlaut ecrit, jamais un
 banc pris pour un verdict. Et une chose de plus, propre au moteur :
 il ne se lancera pas lui meme. Son installation et son premier
-demarrage sont un geste de Wilfrid, apres que ce concept aura ete
+demarrage sont un geste de le propriétaire, apres que ce concept aura ete
 elabore ensemble et fige.
 
 <!-- 03.09.2026 : la nuit du 02.09, 32 agents de mesure puis 45 agents
      de reparation ont tourne EN MEME TEMPS sur cette machine. Lu sans
      note, l'interdit ci-dessus ferait croire que le moteur s'est
      parjure. Fait mesure : ces agents ont ete lances a la main par
-     Wilfrid (« lance les 32 en 1 fois »), par trois orchestrateurs
+     le propriétaire (« lance les 32 en 1 fois »), par trois orchestrateurs
      hors du moteur ; le moteur n'en a lance aucun. -->
 CE QUE L'INTERDIT VEUT DIRE, PRECISE LE 03.09. « Jamais deux choses en
 parallele » et « jamais un sous agent » bornent LE TICK DU MOTEUR : un
 worker de la serie reste seul, en processus separe, et n'engendre
-personne. La regle ne borne pas Wilfrid : la campagne d'agents du
+personne. La regle ne borne pas le propriétaire : la campagne d'agents du
 02.09 (32 mesureurs, 45 reparateurs, chapitre 0) a ete ordonnee et
 conduite par lui, HORS moteur, sans toucher a la production ni a git.
 Le moteur en herite le RESULTAT — des bancs agenten-* et une file de
@@ -454,24 +454,24 @@ travail — jamais le droit de refaire le geste tout seul.
      dans %USERPROFILE%\JosanV10 a 01h37, les journaux de ronde courent
      depuis le 28.08. La derniere phrase decrit un avant. -->
 ETAT DE LA DERNIERE PHRASE : le geste a eu lieu le 28.08. Le concept
-avait ete elabore et fige la veille, Wilfrid a installe et demarre. Ce
+avait ete elabore et fige la veille, le propriétaire a installe et demarre. Ce
 qui reste vrai pour toujours, c'est la regle et non l'attente : le
 moteur ne se REINSTALLE pas lui meme et ne se relance pas apres un
-STOP pose par Wilfrid — seule la tache planifiee le releve d'une mort
+STOP pose par le propriétaire — seule la tache planifiee le releve d'une mort
 subie, jamais d'un arret voulu.
 
 <!-- 03.09.2026 : la nuit du 02 au 03.09 a vu 32 agents de mesure puis
      45 agents de reparation tourner ensemble. Sans cette note, le
      chapitre se lit comme un interdit viole ; il ne l'est pas, la
-     campagne s'est jouee HORS du moteur, sur decision de Wilfrid. -->
+     campagne s'est jouee HORS du moteur, sur decision de le propriétaire. -->
 PRECISION DU 03.09, pour qu'on ne lise pas un interdit viole : la
 campagne du 02.09 (32 agents de mesure, 245 defauts rapportes dont 73
 graves confirmes, registre K-1452..K-1524, puis 45 agents de
-reparation) a tourne HORS du moteur, lancee par Wilfrid lui-meme —
+reparation) a tourne HORS du moteur, lancee par le propriétaire lui-meme —
 bilan dans docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md, listes de
 travail dans INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json et -2.json. La
 regle ci-dessus vise LE MOTEUR : sa serie reste un worker a la fois, et
-un worker ne s'ouvre pas de sous agent. Ce que Wilfrid lance a la main
+un worker ne s'ouvre pas de sous agent. Ce que le propriétaire lance a la main
 a cote ne devient pas la doctrine du moteur.
 
 

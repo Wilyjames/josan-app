@@ -1,7 +1,7 @@
 // ============================================================
 //  AGENT DATEIEN · 03.09.2026 — LE MAGASIN DES PIÈCES ÉCRIVAIT SANS TÉMOIN.
 //
-//  DÉCISION DE WILFRID (« corrige tout », 03.09.2026) : la dette des écritures
+//  DÉCISION DE LE PROPRIÉTAIRE (« corrige tout », 03.09.2026) : la dette des écritures
 //  muettes se vide module par module. Pour `dateien`, la garde n°158 nommait
 //  DEUX portes (src/__tests__/n158-kein-akt-ohne-spur.test.js, liste BEKANNT) :
 //  `statusSetzen` et `fotoHinzufuegen`.

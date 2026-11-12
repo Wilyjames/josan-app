@@ -1148,7 +1148,7 @@
         "evidence/S5-profils/fahrgemeinschaft-25-10.json",
         "RUN/REMESURE-24-10/S5/profile-fahrgemeinschaft.json"
       ],
-      "arbitrage_d2": "25.10.2026, fonte train 17 — FAILED, aligné sur DEP-fahrgemeinschaft-M01 : même cause vue des deux bouts (TRIP-A existe sans ce passager, confirmé S5B 24-25.10). La mesure a joué (0 suggestion ouverte, 9 problèmes lus) : l'environnement n'était pas bloqué, l'objet prescrit par la source manque — un seul écart produit, deux témoins (M01+M02). Ne redevient « variante de fixture acceptée » que sur le mot de Wilfrid."
+      "arbitrage_d2": "25.10.2026, fonte train 17 — FAILED, aligné sur DEP-fahrgemeinschaft-M01 : même cause vue des deux bouts (TRIP-A existe sans ce passager, confirmé S5B 24-25.10). La mesure a joué (0 suggestion ouverte, 9 problèmes lus) : l'environnement n'était pas bloqué, l'objet prescrit par la source manque — un seul écart produit, deux témoins (M01+M02). Ne redevient « variante de fixture acceptée » que sur le mot de le propriétaire."
     },
     {
       "id": "DEP-fahrgemeinschaft-M03",

@@ -7,7 +7,7 @@ n'est déclarée vivante qu'avec sa preuve, jamais sur sa bonne mine.
 
 ## 27.08.2026 : OUVERTURE DU CHANTIER, PHASE A
 
-Wilfrid a dit « construit ». La phase A du concept (le Patrimoine et
+le propriétaire a dit « construit ». La phase A du concept (le Patrimoine et
 l'Œil) est ouverte. Règles de coexistence avec la campagne v6, qui joue
 encore ses tests : la construction ne touche aucun fichier que les
 workers écrivent (registres, file, ledger restent à eux, sauf dépôt de
@@ -41,7 +41,7 @@ construction ne corrige pas l'app elle même.
 Limite assumée de la version 1 : seul l'écran public est couvert. Les
 écrans authentifiés exigeront une session dans le profil propre de l'Œil
 (LOCALAPPDATA JosanV10, distinct de celui de la campagne) ; ce sera une
-connexion unique, faite par Wilfrid, jamais par le système. La dimension
+connexion unique, faite par le propriétaire, jamais par le système. La dimension
 des langues s'ajoutera avec les écrans authentifiés.
 
 ### Pièce 2 : le balayage de la famille (ii), version 1. VIVANTE.
@@ -123,7 +123,7 @@ modèles, qui attend la clôture des cent tests par prudence envers le
 superviseur qui tourne ; puis la phase B (la Porte, le Greffier, la
 Sentinelle).
 
-### Ce qui revient à Wilfrid, sans urgence
+### Ce qui revient à le propriétaire, sans urgence
 
 Les cinq décisions de doctrine du concept (chapitre 15), et un geste :
 la connexion unique du profil de l'Œil, le jour où la matrice s'étendra
@@ -132,7 +132,7 @@ aux écrans authentifiés.
 
 ## 28.08.2026 : LA SÉRIE UNIQUE EST DÉCIDÉE ET SON REGISTRE EXISTE
 
-Trois phrases de Wilfrid, transcrites verbatim au chapitre 18 du concept
+Trois phrases de le propriétaire, transcrites verbatim au chapitre 18 du concept
 et en tête du registre : tout à zéro ; les trois séries en une seule ;
 rien d'oublié, rien d'ignoré. Le chapitre 18 du concept a été réécrit en
 conséquence (la simple absorption des séries est remplacée par la
@@ -152,10 +152,10 @@ Prochaine pièce de construction : les six gardes du registre, en code
 avant le premier dossier joué.
 
 
-## 28.08.2026, suite : LA QUESTION DE WILFRID TROUVE DEUX TROUS, ET LE
+## 28.08.2026, suite : LA QUESTION DE LE PROPRIÉTAIRE TROUVE DEUX TROUS, ET LE
 ## GARDE DE COMPLÉTUDE NAÎT ROUGE
 
-Wilfrid demande : « tu es sure que u na rien oublir? et que tu n as pas
+le propriétaire demande : « tu es sure que u na rien oublir? et que tu n as pas
 simplifier les scenarios? je ne veux pas de simplification..u es sure
 que ta fusion n a rien gater? ». La réponse honnête était non, pas
 encore prouvable, et sa méfiance a découvert deux vrais trous, réparés
@@ -180,14 +180,14 @@ complet. Le garde restera rouge jusque là, et c'est sa fonction.
 ## 28.08.2026, fin de journée : LA V6 EST ARRÊTÉE, ET LA RÉPARTITION EST
 ## VERTE
 
-Décision de Wilfrid, verbatim : « la v6 s arrete des maintenant..on fini
+Décision de le propriétaire, verbatim : « la v6 s arrete des maintenant..on fini
 de construire completement la v10 et elle commence.. » puis « a) toutes
 les corection a faire a la v6 seront faites dabord a la v10 avant le
 debut des test.. ». L'arrêt est exécuté et prouvé : STOP posé (le
 superviseur le respecte par construction), processus abattus, port 8931
 fermé, aucun processus v6 survivant ; la tâche planifiée subsiste faute
 de droits admin et se couche sur STOP à chaque déclenchement ; sa
-suppression est un geste admin de Wilfrid, sans urgence. Le worker 88,
+suppression est un geste admin de le propriétaire, sans urgence. Le worker 88,
 tué en plein chantier Q13, laisse ses modifications dans l'arbre :
 matière d'adoption pour la pré-phase corrections. Acte de clôture en
 tête de RESUME.md.
@@ -204,7 +204,7 @@ contre le ledger et re-route par la table, jamais en silence.
 La suite, dans l'ordre : la RÉDACTION des dossiers de Reviere (citations
 verbatim, loi anti-simplification), la Porte et le Greffier (phase B),
 la PRÉ-PHASE CORRECTIONS (finir toutes les corrections héritées de la
-v6, décision a de Wilfrid), puis l'ouverture de la Campagne Zéro par R1.
+v6, décision a de le propriétaire), puis l'ouverture de la Campagne Zéro par R1.
 
 
 ## 28.08.2026, soir : LES 26 DOSSIERS EXISTENT, R1 EST LE MODÈLE
@@ -242,7 +242,7 @@ figees ; les dossiers pointent, le texte se lit verbatim a la source.
 La suite de la construction, dans l ordre : la Porte (le deploiement
 qui rejoue le patrimoine), le Greffier (le digest et les files), puis
 la PRE-PHASE CORRECTIONS (les lignes OPEN de la file gelee, decision a
-de Wilfrid : toutes les corrections de la v6 finies par la v10 avant
+de le propriétaire : toutes les corrections de la v6 finies par la v10 avant
 la Campagne Zero, l adoption du worker 88 en premier), puis R1 se joue.
 
 
@@ -282,7 +282,7 @@ la Campagne Zéro.
 
 Le Greffier (scripts/v10/greffier/greffier.mjs) compile le DIGEST (l'état
 du chantier en une page calculée : organes, dossiers, pré-phase,
-fichiers de Wilfrid, ordre du chantier) et la VORPHASE (l'inventaire
+fichiers de le propriétaire, ordre du chantier) et la VORPHASE (l'inventaire
 mécanique des lignes OPEN de la file v6 gelée). Premier lauf : 21
 lignes héritées, 4 P2 et 17 P3 : la P1 de la porte du planning avait
 été payée par la v6 avant l'arrêt (n343). L'adoption du worker 88
@@ -296,7 +296,7 @@ premier : examiner ses 6 fichiers, finir le chantier hoch (Wortlaut
 ## 27.08.2026 : LA PRE-PHASE CORRECTIONS EST VIDEE, ET L'ETAT REEL DE LA
 ## CONSTRUCTION EST NOMME
 
-Decision (a) de Wilfrid executee jusqu'au bout : toutes les corrections
+Decision (a) de le propriétaire executee jusqu'au bout : toutes les corrections
 heritees de la v6 sont finies avant que la Campagne Zero ne commence. Les
 vingt et une lignes de la file gelee portent chacune leur etat, et
 dix-neuf defauts ont ete corriges, chacun par la Porte et deploye en
@@ -317,7 +317,7 @@ n354, n355 et n356 ecrivent trois cent quarante valeurs pour les libelles
 que le gardien de couverture ne voit pas, sans elargir le gardien, chaque
 domaine recevant son propre banc.
 
-Les trois regles que Wilfrid a tranchees ensuite. Le n357 fait suivre a
+Les trois regles que le propriétaire a tranchees ensuite. Le n357 fait suivre a
 la cloche de la Disposition la meme union que le Vorschlag et lui fait
 nommer son motif exact, le canal de l'homme restant intact. Le n358 fait
 entendre au score la priorite declaree, si bien que l'en-tete d'un groupe
@@ -335,7 +335,7 @@ se remontre.
 
 Trois lignes ne sont pas des corrections et sont consignees comme telles.
 Le mecanisme de traduction des phrases construites et le format stocke des
-notifications sont une seule et meme decision de doctrine, posee a Wilfrid
+notifications sont une seule et meme decision de doctrine, posee a le propriétaire
 avec ses deux cent quarante-cinq gabarits recenses et ses branches, sans
 qu'une seule ligne de code soit ecrite. La cinquieme porte du plan attend
 son choix entre trois branches, et ecrire le rapport d'import serait deja
@@ -347,7 +347,7 @@ neuf organes du concept, quatre existent et trois seulement sont entiers.
 Le Patrimoine vit mais son routeur de modeles n'existe pas et trois
 familles de defauts sur six ont leur balayage. L'Oeil vit, prouve stable,
 mais il ne couvre qu'UN ecran, l'Anmeldung publique : les ecrans
-authentifies attendent la connexion unique de Wilfrid, et avec eux les
+authentifies attendent la connexion unique de le propriétaire, et avec eux les
 lois des langues, les lois du design et le paquet mobile, qui ne sont pas
 construits. La Porte est entiere. Le Greffier tient le digest et les
 files, mais il n'instruit pas encore les dossiers ni ne propage les
@@ -360,12 +360,12 @@ Ce qui est construit est exactement ce que le concept exige pour que la
 Campagne Zero s'ouvre : la Porte et le Greffier existent, les vingt-six
 dossiers sont rediges, le garde de complétude est vert a 478 sur 478, et
 la pre-phase est vide. Aucun Revier n'a encore ete joue. Le seul vrai
-blocage est la connexion unique de Wilfrid au profil de l'Oeil, sans
+blocage est la connexion unique de le propriétaire au profil de l'Oeil, sans
 laquelle aucun verdict d'ecran authentifie n'existe.
 
 ## 27.08.2026 : LE CHANTIER DE LA CONSTRUCTION TOTALE EST OUVERT, ORDONNE
 
-Deux ordres de Wilfrid, verbatim : « les tests doivent se faire dans le
+Deux ordres de le propriétaire, verbatim : « les tests doivent se faire dans le
 system pas ici » puis « non attention construit dabord totalement la v10
 totalement » et « tu ne dois pas copier completement le system de la
 v6...meme le system de la v6 doit etre update ». Lecture executoire : la
@@ -402,20 +402,20 @@ format et le harnais de simulation.
 
 Phase D, dans l'ordre du concept. Piece D1 : le Confronteur (8), le
 Beweisalter calcule, la tournee, le registre des derives ; les frequences
-de la Beweisrunde appartiennent a Wilfrid (15). Piece D2 : le Vigile (9),
+de la Beweisrunde appartiennent a le propriétaire (15). Piece D2 : le Vigile (9),
 le futur joue sur le vrai moteur, la Morgenlage ; horizon et
-destinataires appartiennent a Wilfrid (15). Piece D3 : le Juge (10.1),
+destinataires appartiennent a le propriétaire (15). Piece D3 : le Juge (10.1),
 le proces des decisions, le livre des jugements ; jamais d'amendement.
 Piece D4 : l'Executeur borne (10.2), le cadre qui refuse tout tant que
-la liste blanche de Wilfrid est vide, les interdits definitifs graves
+la liste blanche de le propriétaire est vide, les interdits definitifs graves
 dans le code.
 
 Le MOTEUR D'EXECUTION, lui, ne se construit pas dans ce chantier.
-Ordre de Wilfrid, verbatim : « le syteme d execution des test doit etre
+Ordre de le propriétaire, verbatim : « le syteme d execution des test doit etre
 update et doit etre construit par rapport a l architecture de la
 v10..donc construit dabord totalement la v10 ..son moteur d execution
 on va elaborer le concept ensemble ». Le concept du moteur sera donc
-ELABORE AVEC WILFRID quand les organes seront debout ; rien n'en est
+ELABORE AVEC LE PROPRIÉTAIRE quand les organes seront debout ; rien n'en est
 ecrit unilateralement. Les onze parades de la v6 restent l'inventaire
 des pannes mesurees dont ce concept commun heritera. Le routeur de
 modeles (4.4) se construit en BIBLIOTHEQUE pure (les regles de
@@ -436,7 +436,7 @@ locaux qui fait foi (le banc prouve fichier par fichier qu'aucune route
 ne mene au vide), et la regle du doute gravee : un art inconnu MONTE au
 modele lourd, jamais ne descend — sous-payer un jugement coute un
 defaut, c'est le seul interdit. Le routeur ne lance rien : la maniere
-dont le moteur le consommera appartient au concept commun avec Wilfrid.
+dont le moteur le consommera appartient au concept commun avec le propriétaire.
 
 Piece A7, les lois du design a l'Oeil (concept 5.3). VIVANTES, stables.
 L5, la palette : l'app se donne 427 couleurs dans ses sources (styles,
@@ -585,13 +585,13 @@ le banc prouve sur la source qu'aucun chemin d'ecriture n'existe chez le
 Juge, et qu'on ne juge pas une regle fantome.
 
 Piece D4, l'Executeur borne (concept 10.2). VIVANT, banc au vert. La
-liste blanche NAIT VIDE (WEISSLISTE.json — elle appartient a Wilfrid,
+liste blanche NAIT VIDE (WEISSLISTE.json — elle appartient a le propriétaire,
 entree par entree) et vide, l'Executeur refuse TOUT : c'est sa preuve de
 vie. Les cinq interdits definitifs sont graves et prouves : argent,
 droits, discipline et notation, Wortlaut, reglages d'exploitation — un
 interdit refuse MEME si la liste le portait, la doctrine prime. Sans
 regle qui fonde, sans chemin de retour, l'acte est refuse ; l'ambigu
-REMONTE a un humain. Le chemin heureux existe pour le jour ou Wilfrid
+REMONTE a un humain. Le chemin heureux existe pour le jour ou le propriétaire
 listera.
 
 LE BANC N298 A PAYE UNE TROISIEME FOIS : mes trois organes neufs avaient
@@ -607,19 +607,19 @@ lignage etat des lieux, questions chiffrees), Confronteur, Vigile, Juge
 et Executeur borne. La suite : 9318 tests sur 618 fichiers, la Porte
 verte, tout deploye.
 
-CE QUI ATTEND, ET QUI : la connexion unique de Wilfrid (les ecrans
+CE QUI ATTEND, ET QUI : la connexion unique de le propriétaire (les ecrans
 authentifies de l'Oeil, les verdicts d'ecran de la pre-phase) ; le
 CONCEPT DU MOTEUR D'EXECUTION, a elaborer ENSEMBLE (son ordre du
 27.08) ; les decisions de doctrine du chapitre 15 (liste blanche,
 frequences de la Beweisrunde, horizon de la Morgenlage, environnement
 d'essai, approbation du referentiel de l'Oeil) et les deux decisions
 posees en route (mecanisme des phrases construites l.253/l.261, import
-de classeur l.264) — toutes sans urgence, toutes chez Wilfrid.
+de classeur l.264) — toutes sans urgence, toutes chez le propriétaire.
 
 ## 27.08.2026, nuit avancee : LE MOTEUR EST CONSTRUIT, ET IL ATTEND LE
-## GESTE DE WILFRID
+## GESTE DE LE PROPRIÉTAIRE
 
-Le concept a ete fige avec les decisions de Wilfrid (« 1 neuf 2oui 3 le
+Le concept a ete fige avec les decisions de le propriétaire (« 1 neuf 2oui 3 le
 neccessaire », « tout doit fonctionner avec opus ... sans multiagent »,
 « les test doivent se faire 24h/24 ne doivent jamais s aretter ») et le
 moteur est construit piece par piece, banc 16/16, Porte verte, deploye.
@@ -659,7 +659,7 @@ d'abord, worker opus en processus separe avec timeout 75 min et
 adoption, sortie classee par le pont moteur-cli.mjs (aucune logique
 recopiee en PowerShell : la verite vit dans logik.mjs, testee), limite
 attendue exactement pendant que la ronde continue, drapeau sur le
-Bureau quand il faut Wilfrid, machine tenue eveillee, journal.
+Bureau quand il faut le propriétaire, machine tenue eveillee, journal.
 
 greffier --naechste : le choix du prochain travail (constats, derives,
 jugements, puis le Revier courant de KAMPAGNE-STAND.json, R01 par
@@ -672,7 +672,7 @@ au centre, les interdits graves, MOTEUR_STATUS en sortie.
 
 install-moteur.ps1, status-moteur.ps1, stop-moteur.ps1 : les gestes
 d'exploitation. L'installation N'EST PAS FAITE : elle est le geste de
-Wilfrid, avec ses deux prealables dits dans le script meme — le profil
+le propriétaire, avec ses deux prealables dits dans le script meme — le profil
 v10 du navigateur (fenetre-anmeldung.mjs, ses identifiants a lui,
 une fois) et le retrait du STOP.
 
@@ -698,7 +698,7 @@ rougir a faux, la ou l'absence les fait sauter proprement avec motif.
 
 La consequence n'est pas locale a R01 : TOUS les Reviere ont leur verdict
 a l'ecran authentifie. La Campagne Zero entiere attend le geste unique de
-Wilfrid, celui que install-moteur.ps1 nomme deja parmi ses prealables :
+le propriétaire, celui que install-moteur.ps1 nomme deja parmi ses prealables :
 node scripts/v10/oeil/fenetre-anmeldung.mjs, se connecter une fois,
 fermer la fenetre. Le moteur, lui, tourne : la ronde a fait ses couloirs
 et la Porte est verte. Il tourne a vide.
@@ -712,7 +712,7 @@ PROPREMENT, code 0. Sa declaration de blocage etait donc classee OK, la
 serie remettait le compteur d'echecs a zero, reprenait le meme dossier
 bloque, et relancait un worker aussitot. Le moteur aurait tourne en rond
 24 h/24 sur un blocage qu'il s'annoncait a lui-meme, sans jamais poser le
-drapeau qui appelle Wilfrid. La famille est celle du declencheur
+drapeau qui appelle le propriétaire. La famille est celle du declencheur
 manquant, prise par l'autre bout : le mot etait ecrit, personne ne le
 lisait.
 
@@ -788,12 +788,12 @@ avant d'en tirer la moindre conclusion. Une sonde SCHIRM rejouable garde
 desormais ce fait (anmeldung-formular, 10 assertions, en production) — et
 elle ne SOUMET rien : une tentative de connexion a chaque ronde userait
 le quota d'authentification du vrai domaine et pourrait fermer la porte
-a Wilfrid lui-meme.
+a le propriétaire lui-meme.
 
 n°364 : UN PROFIL PRESENT N'EST PAS UNE SESSION VIVANTE. Deux portes
 payaient la meme confusion. La fenetre du geste unique annoncait « la
 session vit dans le profil V10 » a toute fermeture et sortait 0, que
-Wilfrid se soit connecte ou non : la campagne attendait un geste dont
+le propriétaire se soit connecte ou non : la campagne attendait un geste dont
 personne ne savait dire s'il avait eu lieu. Et le SCHIRM ne testait que
 la PRESENCE de --profil : une sonde « sitzung » se serait jouee devant
 l'ecran d'accueil et aurait rougi a faux — le tick precedent avait deja
@@ -810,7 +810,7 @@ banc complet, et a l'ecran « profil : session ABSENTE » sur un profil
 vide, aussitot rendu.
 
 Q19 EST POSEE, ET ELLE N'EST PAS TRANCHEE. Puisque le formulaire part,
-la seule chose qui manque est le secret. Deux textes de Wilfrid disent
+la seule chose qui manque est le secret. Deux textes de le propriétaire disent
 deux choses : le code de la V10 ecrit « Le systeme n'entre JAMAIS
 d'identifiants », la liste blanche du superviseur de la v6 autorise
 nommement le worker a appeler le coffre DPAPI, et ce coffre est toujours
@@ -894,7 +894,7 @@ TESTs du scénario, et les branches AUTHENTIFIÉES de A1 (qui ouvre, qui
 lit, qui écrit, qui clôture ; la Lohn-Freigabe verrouillée) attendent une
 session. Elles attendent donc Q19.
 
-ET PENDANT CE TICK, WILFRID A ÉCRIT AU WORTLAUT. L'entrée 176 est
+ET PENDANT CE TICK, LE PROPRIÉTAIRE A ÉCRIT AU WORTLAUT. L'entrée 176 est
 apparue dans l'arbre partagé : « le transversal pousse le scénario
 jusqu'au bout de ses impacts ». Elle vise nommément le R1 — une heure
 jouée au Lohn doit se poursuivre jusque dans le Nachweis, l'AZK, le
@@ -1049,7 +1049,7 @@ CE QUI RESTE, ET CE QUI NE M'APPARTIENT PAS. La migration
 `20260827120000_anon_grants_widerrufen.sql` couvre déjà l'INSERT (son
 `revoke all` le contient) : la découverte n'a pas changé une ligne de
 SQL, seulement ce que le fichier RACONTE. Elle reste ÉCRITE et NON
-APPLIQUÉE — le moteur écrit les migrations, Wilfrid les applique. Le
+APPLIQUÉE — le moteur écrit les migrations, le propriétaire les applique. Le
 geste et son contrôle vivent dans `KAMPAGNE-STAND.json`, sous
 `offene_korrekturen`, et `n366_etat` le dira de lui-même.
 
@@ -1289,7 +1289,7 @@ d'abord, ou se remesure ensuite par un autre chemin.
 ## 27.08.2026 · Reprendre le geste d'un mort sans reprendre sa parole (R01 · PRÉALABLE Wortlaut 174+175)
 
 Sixième tick du jour sur R01, et le premier qui trouve un arbre partagé
-avec un OUVRIER MORT plutôt qu'avec Wilfrid. Avant tout geste, l'adoption
+avec un OUVRIER MORT plutôt qu'avec le propriétaire. Avant tout geste, l'adoption
 (§1 du contrat) : `git status` rendait 368 chemins, mais aucun dans
 `src/`, `lib/`, `modules/` ni `scripts/` — rien à quoi une correction de
 code aurait pu rester accrochée à mi-chemin. Le seul reste attribuable au
@@ -1387,7 +1387,7 @@ TOUTES les sondes du lauf, pas seulement celles qui le demandent.**
 `lohn-ohne-sitzung` (`braucht: "oeffentlich"`) suppose un navigateur
 sans session. Lancée dans le même lauf que les deux sondes `sitzung`
 (même `userDataDir`, donc même profil, donc la session VIVANTE de
-Wilfrid), elle a rougi : le lien profond `/lohn` rendait l'écran de
+le propriétaire), elle a rougi : le lien profond `/lohn` rendait l'écran de
 paie au lieu du formulaire de connexion — pas un défaut de l'app, un
 défaut du LAUF. Reproduit sans `--profil` : `lohn-ohne-sitzung` et
 `netzwerk-ohne-sitzung` restent vertes, comme avant. RETENUE POUR LA
@@ -1518,8 +1518,8 @@ non-Vollzeit). Trois choses ont été apprises, et deux ont été payées.
 écrivait « aucun registre antérieur ne mentionne un réglage volontaire
 de la grille Urlaub ». C'est faux : la campagne du 17.08 l'avait
 constaté, mesuré cellule par cellule, et **laissé en réserve pour
-Wilfrid**, en six endroits de `docs/TEST-ULTIME/` — jusqu'à la phrase
-« RÉSERVE (donnée, pas code) … Décision métier à Wilfrid : voulues (les
+le propriétaire**, en six endroits de `docs/TEST-ULTIME/` — jusqu'à la phrase
+« RÉSERVE (donnée, pas code) … Décision métier à le propriétaire : voulues (les
 garder) ou accidentelles ». Un tick de mesure et un tick de jugement
 ont été dépensés à redécouvrir une porte déjà ouverte, et un numéro de
 défaut a été consommé pour rien.
@@ -1548,7 +1548,7 @@ gardé une seule livraison. **Trois ticks du jour ont commité leur sonde
 en croyant armer la Porte.** Corrigé sous n373 — mais seulement la
 moitié : la marche NOMME désormais les quatre sondes qu'elle saute, et
 le rapport le porte. Brancher le profil, lui, fermerait la Porte sur
-n371, un écart déposé et réservé à Wilfrid ; c'est une question de
+n371, un écart déposé et réservé à le propriétaire ; c'est une question de
 doctrine, elle se pose (Q20) et ne se tranche pas.
 
 **LA RETENUE : un banc qui SAUTE est plus dangereux qu'un banc qui
@@ -1571,7 +1571,7 @@ est un salarié réel**. Il n'a pris aucun jour, et son écran Urlaub dit
 Anspruch 12, genommen 0, Rest 12. La déviation ne retient donc aucun
 euro à personne aujourd'hui : c'est une arme chargée de douze jours sur
 une seule tête, pas une hémorragie. La règle et son sujet sont deux
-faits, et le second change la décision : Wilfrid peut trancher
+faits, et le second change la décision : le propriétaire peut trancher
 calmement, mais avant le premier jour que cette personne prendra.
 
 **LA RETENUE : la datation d'un fait sans auteur se trouve dans les
@@ -2272,7 +2272,7 @@ UN, EXPORT PENDANT UNE COUPURE. Lu dans le code avant d'ecrire la sonde (src/mod
 
 DEUX, ECRITURE PENDANT UNE VRAIE COUPURE RESEAU PUIS RETOUR SANS DOUBLE COMPTE -- le bord le plus interessant. Temoin P-R01-TZ80-OHNE-Z (Grundlohn 17 EUR/h, jamais touche par un semis anterieur pour ce geste). Coupure reelle (`setOfflineMode`, pas un 401 -- src/lib/sitzung-tot.js distingue les deux : une vraie coupure n'est PAS une session morte), ecriture de 18 dans le champ Grundlohn : le bandeau OfflineLeiste dit HONNETEMENT << Kein Netz >> puis << 1 Aenderung wartet >> (une entree par cle, jamais un journal -- src/lib/storage.js `ausstandMerken`). Retour de reseau (`setOfflineMode(false)`) : le bandeau se vide (envoi automatique, `window.addEventListener("online", ausstandSenden)`). Preuve exigee et obtenue : un RECHARGEMENT FRANC ensuite (doctrine TEST53/A2, le miroir local ne prouve rien) montre le SERVEUR portant EXACTEMENT 18 -- ni le 17 d'origine perdu, ni un doublon/concatenation. Sol rendu : restaure a 17 en fin de sonde.
 
-TROIS, ECRITURE PENDANT UN 401 -- TENTE, PAS FERME, ET C'EST DIT TEL QUEL. Le Wortlaut du bord exige un vrai 401. Le jouer sur le profil PARTAGE de la campagne etait exclu d'emblee : `src/supabase.js` `sitzungBeenden()` appelle `supabase.auth.signOut({scope:"local"})` sur un 401 reconnu (`istSitzungTot`, n339) -- un vrai signOut local sur le jeton PARTAGE aurait bloque tout le reste de la campagne jusqu'a ce que Wilfrid se reconnecte. Methode retenue : copier le profil (139 Mo) vers un dossier jetable, lancer un DEUXIEME navigateur Puppeteer separe dessus, jouer le geste risque LA, supprimer la copie a la fin -- jamais le vrai profil touche.
+TROIS, ECRITURE PENDANT UN 401 -- TENTE, PAS FERME, ET C'EST DIT TEL QUEL. Le Wortlaut du bord exige un vrai 401. Le jouer sur le profil PARTAGE de la campagne etait exclu d'emblee : `src/supabase.js` `sitzungBeenden()` appelle `supabase.auth.signOut({scope:"local"})` sur un 401 reconnu (`istSitzungTot`, n339) -- un vrai signOut local sur le jeton PARTAGE aurait bloque tout le reste de la campagne jusqu'a ce que le propriétaire se reconnecte. Methode retenue : copier le profil (139 Mo) vers un dossier jetable, lancer un DEUXIEME navigateur Puppeteer separe dessus, jouer le geste risque LA, supprimer la copie a la fin -- jamais le vrai profil touche.
 
 La copie elle-meme a d'abord echoue deux fois (EPIPE puis EBUSY) : le navigateur PRINCIPAL du meme lauf tient le profil reel ouvert PENDANT la copie, et des fichiers internes de Chrome (BrowserMetrics, puis Default/Network/Cookies) sont verrouilles au moment ou `cpSync` les lit. Aucun des deux n'est necessaire pour rejouer une SESSION (qui vit dans `Local Storage`/`IndexedDB`, cf. `sitzungBefund`) : corrige par un filtre d'exclusion (BrowserMetrics, Crashpad, *ShaderCache, GPUCache, Code Cache, Network/, Sessions/, Service Worker, Singleton*, *.lock) plutot que par une copie qui s'arrete a la premiere EPIPE.
 
@@ -2356,7 +2356,7 @@ RESTE À JOUER POUR R01 : A1 (branche authentifiée), le sous-bord 401 de A7, A8
 
 ## 28.08 nuit (tick de MESURE) — adoption, puis A8 (LES SIX LANGUES) : la moitié qu'on peut jouer sans risquer la production réelle
 
-ADOPTION (contrat, geste 1). L'arbre portait quatre fichiers moteur modifiés, non commités par le tick de jugement qui a fermé K-0042 (n°380, n°381) : `INSTRUIT/R01.md` recompilé par le Greffier à 23:57, la garde des migrations et le calcul d'`WORTLAUT-ABDECKUNG.md` rejoués, et `v10-r01-a13-trace.jpeg` repris par une sonde. Aucun n'est une décision de fond — commit `e0e8138d`. Les fichiers de Wilfrid (`.claude/launch.json`, `package.json`, `package-lock.json`) restent intouchés, comme les nombreuses captures d'écran en vrac à la racine (débris normal d'autres tickets, jamais commités par la campagne).
+ADOPTION (contrat, geste 1). L'arbre portait quatre fichiers moteur modifiés, non commités par le tick de jugement qui a fermé K-0042 (n°380, n°381) : `INSTRUIT/R01.md` recompilé par le Greffier à 23:57, la garde des migrations et le calcul d'`WORTLAUT-ABDECKUNG.md` rejoués, et `v10-r01-a13-trace.jpeg` repris par une sonde. Aucun n'est une décision de fond — commit `e0e8138d`. Les fichiers de le propriétaire (`.claude/launch.json`, `package.json`, `package-lock.json`) restent intouchés, comme les nombreuses captures d'écran en vrac à la racine (débris normal d'autres tickets, jamais commités par la campagne).
 
 LE CHOIX DU TICK. `RESTE À JOUER` citait A1 (structurellement bloqué), le sous-bord 401 de A7 (nécessite une copie de profil jetable, lourd), A8 à A12, A14-A15. A8 (« les écrans du Lohn dans les six langues ») semblait le plus tractable — une recherche a confirmé que `src/modules/lohn/logic.js` (les fabricants de CSV/DATEV) n'importe aucune fonction i18n et n'appelle jamais `tt()`, contrairement à `LohnBereich.jsx` (l'écran) et `export.js` (le PDF), qui, eux, traduisent tout.
 
@@ -2370,7 +2370,7 @@ AUCUN DÉFAUT TROUVÉ. RESTE À JOUER POUR R01 : A1 (branche authentifiée), le 
 
 ## 28.08 nuit (tick de MESURE) — A9 (L'ÉCRAN) : la matrice de l'Œil, jouée en session sur deux écrans du Lohn
 
-ADOPTION (contrat, geste 1). L'arbre était propre : le dernier commit (6c7f8480) correspondait exactement à l'état du dépôt, aucun fichier moteur modifié en suspens. Seuls les fichiers de Wilfrid (.claude/launch.json, package.json, package-lock.json) et le débris habituel d'autres tickets (captures en vrac à la racine) restaient non commités, comme prévu.
+ADOPTION (contrat, geste 1). L'arbre était propre : le dernier commit (6c7f8480) correspondait exactement à l'état du dépôt, aucun fichier moteur modifié en suspens. Seuls les fichiers de le propriétaire (.claude/launch.json, package.json, package-lock.json) et le débris habituel d'autres tickets (captures en vrac à la racine) restaient non commités, comme prévu.
 
 LE CHOIX DU TICK. RESTE À JOUER citait A1 (structurellement bloqué), le sous-bord 401 de A7 (lourd, copie de profil jetable), l'autre moitié d'A8 (bloquée, même risque app:ui qu'ici), A9 à A12, A14-A15. A9 (« matrice de l'Œil sur les écrans du Lohn ») a été choisie : le cadre existait déjà (scripts/v10/oeil/oeil.mjs, les lois L1-L6, la matrice de largeurs) mais ne mesure qu'un seul écran PUBLIC (Anmeldung) sur un build LOCAL — l'app n'a pas de route par écran, donc pas de session possible dans cet outil. Il fallait rejouer la MÊME méthode (les lois, mesurées dans la page) sur des écrans AUTHENTIFIÉS, EN PRODUCTION, via le cadre SCHIRM.
 
@@ -2595,7 +2595,7 @@ défaut neuf avant que R01 puisse prétendre à SEC.
 
 ADOPTION D'ABORD (contrat, geste 1) : l'arbre ne portait qu'un fichier
 compilé attendu (`docs/AUTOPILOT/V10/INSTRUIT/R01.md`, recompilé par le
-Greffier à 04:58) et les fichiers de Wilfrid, jamais touchés. Aucun
+Greffier à 04:58) et les fichiers de le propriétaire, jamais touchés. Aucun
 travail moteur non commité à adopter ni à annuler.
 
 LE CHOIX. Le `RESTE À JOUER` de R01 citait « le reste d'A15 (35, 63,
@@ -2676,7 +2676,7 @@ neuf avant que R01 puisse prétendre à SEC.
 ## 28.08 matin (tick de JUGEMENT) — n°369 clos par la porte que l'app utilise vraiment, et n°387 : trois instruments qui dormaient au lieu de regarder
 
 DOSSIER : le vollzug K-0061, c'est-à-dire la fermeture de l'inscription
-sur le projet de production, exécutée la nuit même sur ordre de Wilfrid.
+sur le projet de production, exécutée la nuit même sur ordre de le propriétaire.
 Un tick de jugement ne re-déclare pas un fait déjà constaté : il juge ce
 qui a changé, et il POUSSE le fait à travers les modules que ses effets
 touchent (Wortlaut 176).
@@ -2761,7 +2761,7 @@ nommé au registre pour qu'il se cherche, et l'outil de la réparation est
 commun, donc disponible à toutes.
 
 
-UN ARBRE PARTAGÉ L'EST ENTRE WORKERS AUSSI, PAS SEULEMENT AVEC WILFRID.
+UN ARBRE PARTAGÉ L'EST ENTRE WORKERS AUSSI, PAS SEULEMENT AVEC LE PROPRIÉTAIRE.
 Tick R11 (MESURE, 28.08 matin) : après avoir reverté à HEAD le code
 non commité d'un n370 jugé dead-worker (App.jsx, backup.js,
 baustelleCascade.js, src/lib/lohnsaetze.js), `src/lib/lohnsaetze.js`
@@ -2785,8 +2785,8 @@ au dossier) tient sur trois portes du Fuhrpark : Zuordnung SOFORT
 (`repository.js#zuordnen`), Zuordnung par période
 (`zuordnungPeriodeSpeichern`) et le protocole de prise en main
 (`protokollAnlegen`, art `uebernahme`, y compris le QR self-service).
-Jouée à l'écran en production sur la première (sélection de « Daniel
-Hebinger », sans permis, comme conducteur immédiat du véhicule libre
+Jouée à l'écran en production sur la première (sélection de « Dorian
+Hellmann », sans permis, comme conducteur immédiat du véhicule libre
 DA-AB 1350) : refus exact, toast nommant l'homme, la lacune et
 l'endroit où la combler, aucune écriture laissée. Les deux autres
 portes n'ont pas été rejouées séparément — mais leur code appelle la
@@ -2816,10 +2816,10 @@ LA DEUXIÈME PORTE DU WORTLAUT 170, REJOUÉE À L'ÉCRAN, PAS SEULEMENT LUE
 AU CODE. Suite directe du tick précédent (ci-dessus) : la porte
 « Neue Periode (von–bis) » (`periodeSpeichern`, `FuhrparkBereich.jsx`
 l.438) a été jouée en production, séparément de la porte SOFORT.
-Geste : sur `DA-AB 1350`, ouvrir « Neue Periode », choisir « Daniel
-Hebinger » dans « Fahrer für Periode » (rendu par l'option
-`⛔ Daniel Hebinger — Kein Führerschein erfasst`), cliquer « ✓ Periode
-speichern ». Résultat lu à l'écran : toast `Daniel Hebinger · Kein
+Geste : sur `DA-AB 1350`, ouvrir « Neue Periode », choisir « Dorian
+Hellmann » dans « Fahrer für Periode » (rendu par l'option
+`⛔ Dorian Hellmann — Kein Führerschein erfasst`), cliquer « ✓ Periode
+speichern ». Résultat lu à l'écran : toast `Dorian Hellmann · Kein
 Führerschein erfasst — Lücke in der Akte — im Fuhrpark unter
 „Führerscheine“ eintragen, dann erneut zuordnen.` — le même gabarit de
 refus que la porte SOFORT (l'homme, le manque, l'endroit où compléter),
@@ -2829,7 +2829,7 @@ apparue) — cohérent avec la lecture de code : `fsRefus(pMa)` rend
 AVANT `zuordnungPeriodeFehler` et avant tout appel à `zuordnenPeriode`.
 Preuve écrite (script `scripts/v10/oeil/r12-periode-fuehrerschein-probe.mjs`,
 sortie `docs/AUTOPILOT/V10/R12-PERIODE-FUEHRERSCHEIN-PROBE.json`,
-capture `l216-A-periode-refus-daniel-hebinger.jpeg` à la racine — non
+capture `l216-A-periode-refus-dorian-hellmann.jpeg` à la racine — non
 committée, comme toutes les captures de la racine).
 
 CE QUI RESTE, NOMMÉMENT : la TROISIÈME porte, le protocole de prise en
@@ -3072,7 +3072,7 @@ le tick précédent (b0db838f, même journée) l'avait laissé : « TEST 74
 qui laisse protokolle/dokumente/fahrzeugAnfragen orphelins) pas rejoué ».
 ADOPTION D'ABORD : l'arbre partagé portait une longue liste de fichiers
 non commités (captures et docs d'autres Reviere/ticks, `.claude/launch.json`,
-`package.json`, `capacitor.config.json` — fichiers de Wilfrid, jamais
+`package.json`, `capacitor.config.json` — fichiers de le propriétaire, jamais
 touchés) et deux diffs triviaux (`R01.md`/`R12.md`, une date de
 compilation du Greffier) : rien d'attribuable à un worker mort pour ce
 dossier, tick joué sur l'arbre tel quel.
@@ -3301,7 +3301,7 @@ pas établie), `KAMPAGNE-STAND.json` R08 complété.
 
 R12 (Fuhrpark), tick MESURE du 28.08 (troisième main du dossier) :
 UNE DICTÉE NON REJOUÉE N'EST PAS UNE DICTÉE NON TENUE. Le dossier R12
-citait verbatim la dictée du 23.07 de Wilfrid sur l'ADAC (« voici les
+citait verbatim la dictée du 23.07 de le propriétaire sur l'ADAC (« voici les
 voitures qui ont déjà ADAC », PDF 155 pages) comme une clause du
 Wortlaut à couvrir — rien dans le texte du dossier ne disait si le code
 la tenait déjà. Avant de la traiter comme un manque, ce tick a
@@ -3374,7 +3374,7 @@ K-0073/R08, avait cru observer).
 RE-VÉRIFICATION D'UN HÉRITAGE DU DOSSIER : le texte de l'entrée 165
 (mesure du 22.08) dit qu'un nom inconnu « passe la porte entièrement ».
 Le code actuel (`darfEingeplantWerden`, commentaire n°343 · Wortlaut
-171 · Wilfrid Q17 branche (c)) REFUSE désormais un nom inconnu — déjà
+171 · le propriétaire Q17 branche (c)) REFUSE désormais un nom inconnu — déjà
 reconfirmé à l'écran aujourd'hui par R08 (K-0073). Le dossier R07 cite
 sa mesure du 22.08 comme point de départ, pas comme verdict ; ce tick
 note l'écart pour le prochain jugement du Wortlaut, sans y toucher
@@ -3436,7 +3436,7 @@ défaut n392 de R01 avec son banc et son correctif ; deux ticks de
 MESURE ayant constaté sans committer, R11 et R07). Adopté et vérifié
 avant de committer (vitest + eslint verts sur le correctif n392),
 `b6945de5` puis `23b802a7` — en laissant explicitement de côté les
-fichiers de Wilfrid (`package.json`, `package-lock.json`,
+fichiers de le propriétaire (`package.json`, `package-lock.json`,
 `capacitor.config.json`, `.claude/launch.json`) et tout artefact sans
 trace au registre. PENDANT ce tick, un `.git/index.lock` a bloqué un
 `git add` en plein milieu — un AUTRE worker (R11, quatrième main,
@@ -3493,7 +3493,7 @@ R01 puisse prétendre à SEC.
 D'AUTRES COULOIRS RESTAIENT ACTIFS SUR CET ARBRE PENDANT CE MÊME TICK
 (R07, R08, R11, R12, `KONSTATE.jsonl`, les fichiers `INSTRUIT/*.md`
 bougeaient en direct) : ce tick n'a touché que ce qui est attribuable à
-R01 — ni les fichiers de Wilfrid, ni les artefacts d'autres dossiers.
+R01 — ni les fichiers de le propriétaire, ni les artefacts d'autres dossiers.
 
 R12, TEST 70 — UNE LECTURE NULLE JUSTE APRÈS LE PREMIER « SPEICHERN »
 DE LA SESSION N'EST PAS UN DÉFAUT, C'EST UNE ATTENTE FIXE TROP COURTE.
@@ -3691,7 +3691,7 @@ et une série de captures/rapports n370 (URTEIL-A, urteil, urteil2,
 MONAT-LOHN) sans AUCUN konstat écrit — ce dernier paquet est une
 investigation JUGEMENT restée sans conclusion, donc adoptée comme
 PREUVE BRUTE seulement, pas comme un verdict. Tout committé en un seul
-geste ADOPTION, à l'écart des fichiers de Wilfrid (`.claude/launch.json`,
+geste ADOPTION, à l'écart des fichiers de le propriétaire (`.claude/launch.json`,
 `package.json`, `package-lock.json`, `capacitor.config.json`,
 la Stellungnahme) et des fichiers en cours d'écriture par un AUTRE
 worker vivant pendant ce même tick (`INSTRUIT/R07.md`, `INSTRUIT/R11.md`,
@@ -3768,7 +3768,7 @@ compte de rôle de test (`master`/`chefin`/`lohn`/`einsatzleiter`/
 `verwaltung`) ni aucun Mitarbeiter `P-*` ne porte d'identifiants de
 connexion. Ni une correction de code ni un contournement (emprunter un
 VRAI compte des 69) n'étaient de mise pour un tick MESURE — le constat
-est écrit, motivé, avec une question FRAGEN pour Wilfrid : la campagne
+est écrit, motivé, avec une question FRAGEN pour le propriétaire : la campagne
 a-t-elle besoin d'un Mitarbeiter `P-*` connectable pour rejouer tout
 écran self-service (Kraftstoff, LN, Tausch, Vorschuss…), pas seulement
 celui-ci ? Konstat K-0110, preuve `docs/AUTOPILOT/V10/
@@ -3977,7 +3977,7 @@ Konstat K-0131.
 
 DEUX LECONS, LA PREMIERE COUTEUSE EN TEMPS DE TICK. `fahrer.mjs#ecran()`
 suppose une session deja posee dans le profil du couloir — vrai pour le
-profil MAITRE (connexion manuelle de Wilfrid, doctrine « le systeme
+profil MAITRE (connexion manuelle de le propriétaire, doctrine « le systeme
 n'entre jamais d'identifiants ») mais PAS pour un couloir `profil-R11`
 dont la session a expire en cours de campagne (401 en console, aucun
 `.side-nav`, formulaire de login rendu) : `menueBereit` echoue en
@@ -3989,7 +3989,7 @@ frappe le MEME mur sur R07/R08 et l'a laisse en ADOPTION, non resolu
 failli etre ecrasee par un fichier de travail homonyme non lu jusqu'au
 bout, restaure par `git checkout` avant de constater). Ce tick a
 reconnecte le couloir avec le compte de role `master` (coffre DPAPI,
-jamais l'identite de Wilfrid) et repose la session sur disque — une
+jamais l'identite de le propriétaire) et repose la session sur disque — une
 sonde future qui trouve `.side-nav` absent doit faire le meme geste
 plutot que de conclure a un defaut applicatif.
 
@@ -4054,7 +4054,7 @@ pour toute la campagne et pas seulement R01, la question que R07 avait
 laissée ouverte (K-0130 : « maître réellement périmé vs machine
 saturée ») — c'est le maître qui est réellement périmé.
 
-LA PORTE SANCTIONNÉE N'A PAS SUFFI, ET C'EST LA DEUXIÈME LEÇON. Wilfrid
+LA PORTE SANCTIONNÉE N'A PAS SUFFI, ET C'EST LA DEUXIÈME LEÇON. le propriétaire
 a décidé (Wortlaut 181) que le moteur se connecte seul ; le coffre
 (`sitzung-coffre.mjs`) existe pour ça. Exécuté sur le profil maître :
 sortie « VERT » (exit 0). Vérification indépendante immédiatement après,
@@ -4132,7 +4132,7 @@ pas du SQL. Le dépouillage l'effaçait donc avec le reste, et la
 recherche du marqueur se faisait ensuite dans le texte dépouillé. ROUGE
 AVANT, mesuré sur les lignes RÉELLES de la porte 4 extraites du `.ps1`
 et rejouées dans `powershell.exe` : une migration destructive PORTANT
-le marqueur de Wilfrid était refusée exactement comme une migration
+le marqueur de le propriétaire était refusée exactement comme une migration
 nue. Conséquence, si personne ne l'avait vu : la seule porte par
 laquelle un ménage autorisé pouvait passer était soudée, le contrat
 interdit nommément au worker de poser le marqueur lui-même, et le
@@ -4204,7 +4204,7 @@ pas sur le rapport d'un autre, même quand ce rapport est bon.
    garde : les lignes RÉELLES de la porte 4 découpées dans le `.ps1` et
    jouées dans `powershell.exe`, sur les DEUX états du fichier. ROUGE
    AVANT (version d'avant `3084fdd4`, sortie par `git show`) : la
-   migration destructive PORTANT le marqueur de Wilfrid était refusée
+   migration destructive PORTANT le marqueur de le propriétaire était refusée
    comme une migration nue. VERT APRÈS : la marquée passe, la nue
    tombe, la bavarde passe. Banc `n398-marqueur-destructif` 5/5, et
    55/55 avec `v10.moteur`.
@@ -4312,7 +4312,7 @@ R01/R07/R08/R12 ce soir — session maître elle-même absente ou non
 persistante), le tick a REMPLI LE FORMULAIRE DE LOGIN directement avec
 un compte de RÔLE du coffre DPAPI (`scripts/v10/oeil/rollen-konten.mjs`,
 `p-rolle-master@josan-test.invalid`, sept rôles disponibles depuis
-K-0108, mot de passe jamais imprimé, jamais l'identité de Wilfrid) :
+K-0108, mot de passe jamais imprimé, jamais l'identité de le propriétaire) :
 onglet « Disposition », champ e-mail, champ mot de passe, bouton
 « Anmelden ». Réussi du premier coup, session reposée sur le disque du
 couloir (`userDataDir` persistant), aucune dépendance à la session
@@ -4346,7 +4346,7 @@ travail en cours d'un tiers.
 
 `sitzung-diagnose.mjs` rejoué en tête de tick : le profil MAÎTRE porte
 toujours **SESSION MORTE**, inchangé depuis K-0133/K-0136 — aucune
-reconnexion de Wilfrid n'a eu lieu. Le dossier R01 attendait ce
+reconnexion de le propriétaire n'a eu lieu. Le dossier R01 attendait ce
 sous-bord d'A7 (écriture pendant un VRAI 401) depuis trois ticks
 successifs, chacun bloqué par la même cause.
 
@@ -4378,7 +4378,7 @@ serveur.
 Reviere différents (R01, R07, R08, R11) ont buté la même soirée sur la
 même « session du maître morte », et quatre ticks différents ont
 indépendamment redécouvert le même contournement plutôt que d'attendre
-une reconnexion de Wilfrid ou une correction de `sitzung-coffre.mjs`.
+une reconnexion de le propriétaire ou une correction de `sitzung-coffre.mjs`.
 La leçon déjà écrite par R11 (BAUJOURNAL, même soir) tient : « un
 dossier bloqué sur la première voie devrait essayer la seconde avant
 de se mettre de côté ». Ce qui manquait encore avant ce tick : la
@@ -4556,7 +4556,7 @@ jouable trouvee dans l'arbre.
 
 R01 — TROISIEME RE-VERIFICATION CONSECUTIVE DU BORD D'A12, MEME
 CONCLUSION (29.08, tick sonnet, MESURE). Arbre verifie propre a
-l'ADOPTION : les seuls fichiers non commites appartenaient a Wilfrid
+l'ADOPTION : les seuls fichiers non commites appartenaient a le propriétaire
 (.claude/launch.json, package.json/lock, Stellungnahme, capacitor.config.json),
 jamais touches ni commites — rien a adopter, ni pour R01 ni ailleurs
 dans l'arbre.
@@ -4841,7 +4841,7 @@ serait decider une regle de fond au passage.
 Dossier instruit compile le 29.08 a 00:26, immediatement apres la
 fermeture du transversal du lieu (K-0202, commit 9cdcca82). Arbre
 verifie propre avant tout geste : les seuls fichiers non commites
-appartiennent a Wilfrid (.claude/launch.json, package.json/lock,
+appartiennent a le propriétaire (.claude/launch.json, package.json/lock,
 Stellungnahme, capacitor.config.json, nul) et aux organes automatiques
 (INSTRUIT/*.md, *-LETZTER-LAUF.json — churn routinier du Greffier/de la
 Porte/de l'Oeil qui a produit ce dossier, rien a adopter comme travail
@@ -4888,7 +4888,7 @@ Dossier instruit recu compile a 00:31, texte identique (memes trois
 restes) a celui qui avait deja ete mesure et clos BLOCKED par le tick
 precedent (commit d67d89b4, 02:30:36, meme journee). Arbre verifie
 avant tout geste : rien d'attribuable a R01 dans les fichiers non
-commites (fichiers de Wilfrid + churn routinier des organes + travail
+commites (fichiers de le propriétaire + churn routinier des organes + travail
 en cours d'autres Reviers -- R07/R08/R11/R12 -- sur ce meme arbre
 partage, comme deja note par le tick precedent).
 
@@ -4905,7 +4905,7 @@ nouveau : ce tick se limite donc a la re-verification et laisse le
 verdict du tick precedent intact plutot que de le reecrire en double.
 La cause du redispatch immediat n'est pas etablie par ce tick (peut-etre
 une file du superviseur qui n'a pas encore vu la cloture precedente) --
-signalee ici pour que Wilfrid la voie, pas tranchee.
+signalee ici pour que le propriétaire la voie, pas tranchee.
 
 R01 reste BLOCKED, meme motif que d67d89b4 : les trois restes sont tous
 une AUTRE MAIN, aucun n'est mur.
@@ -4934,7 +4934,7 @@ plutot qu'a re-verifier en boucle : soit le superviseur redistribue R01
 avant d'avoir lu la cloture BLOCKED precedente, soit rien ne distingue
 encore, cote file, un dossier « mis de cote » d'un dossier « a reprendre ».
 Aucune correction n'est du ressort de ce tick (le mecanisme de dispatch
-n'est pas dans le mandat d'un Revier) -- deposee ici pour Wilfrid.
+n'est pas dans le mandat d'un Revier) -- deposee ici pour le propriétaire.
 
 R01 reste BLOCKED, meme motif que d67d89b4 et 69a62a6d : les trois
 restes sont tous une AUTRE MAIN, aucun n'est mur. Ce tick n'ajoute rien
@@ -4946,7 +4946,7 @@ regard.
 Dossier instruit recu compile a 00:46, texte identique aux trois
 redispatchs precedents de la meme nuit (d67d89b4, 69a62a6d, 19d995c2).
 Arbre verifie avant tout geste : `git status` montre le meme churn que
-les ticks precedents (fichiers de Wilfrid -- `.claude/launch.json`,
+les ticks precedents (fichiers de le propriétaire -- `.claude/launch.json`,
 `package.json`, `package-lock.json`, jamais touches -- et des artefacts
 non commites d'autres Reviers actifs sur le meme arbre partage --
 R07/R08/R11/R12). Rien d'attribuable a R01, rien a adopter.
@@ -4974,7 +4974,7 @@ perimetre PERMANENT du moteur, au meme titre que R5, pour que R01
 puisse pretendre a SEC sans l'attendre). Poser une question de doctrine
 est un geste explicitement permis par le contrat (« une question de
 doctrine se pose au format FRAGEN, elle ne se tranche pas ») -- ce
-tick ne tranche rien, il route enfin la question vers Wilfrid au lieu
+tick ne tranche rien, il route enfin la question vers le propriétaire au lieu
 de la re-mesurer sans fin.
 
 AUCUNE ECRITURE SUR `app:ui` NI AILLEURS EN PRODUCTION CE TICK -- la
@@ -4983,7 +4983,7 @@ elle ne se contourne pas en l'essayant.
 
 R01 reste BLOCKED, memes deux restes structurels (n404, cloture
 retroactive) ; le troisieme (A8) n'est plus un reste identique repete
-mais une question deposee, dans l'attente de la decision de Wilfrid
+mais une question deposee, dans l'attente de la decision de le propriétaire
 (Q24).
 
 
@@ -5040,7 +5040,7 @@ R01.
 
 RE-VERIFICATION DES TROIS RESTES, ZERO CHANGEMENT : n404 (K-0169)
 toujours OUVERT au registre (aucune entree `clot` ne le cite) ; Q24
-toujours OUVERTE en FRAGEN, en attente de la decision de Wilfrid ; la
+toujours OUVERTE en FRAGEN, en attente de la decision de le propriétaire ; la
 cloture retroactive reelle toujours propriete de R5.
 
 CE QUI EST NEUF, ET CE N'EST PAS LE SIGNAL DE LA REPETITION REDIT UNE
@@ -5146,7 +5146,7 @@ LA LECON, POUR LA SERIE : une question laissee ouverte par un tick de
 mesure ne se transmet pas telle quelle quand elle peut se MESURER
 autrement. La lecture a repondu a la moitie factuelle -- ou le poste
 ouvert vit, combien, sur quoi, ce qu'il commande, ou il s'arrete -- et
-n'a laisse a Wilfrid que la moitie qui lui revient vraiment : faut-il
+n'a laisse a le propriétaire que la moitie qui lui revient vraiment : faut-il
 pre-choisir la premiere fonction de la liste ? C'est Q25, trois
 branches, avec ces chiffres dedans plutot qu'une supposition.
 
@@ -5298,14 +5298,14 @@ temps d'etre recontrole -- il ne se declare pas defaut avant.
 Dossier instruit recu, texte inchange depuis les quatorze redispatchs
 precedents. Arbre partage verifie avant tout geste : rien a adopter
 pour R01 -- les fichiers dirty rencontres restent soit les fichiers de
-Wilfrid (hors contrat), soit des ecritures de workers R07/R08/R11
+le propriétaire (hors contrat), soit des ecritures de workers R07/R08/R11
 VIVANTS a la seconde meme (K-0263 appose a 05:58:55Z, une minute avant
 cette verification).
 
 LES TROIS RESTES RE-VERIFIES A LA SOURCE, ZERO CHANGEMENT : n404
 (K-0169/K-0227) toujours OUVERT au registre, aucune entree `art:clot`
 ne le cite ; Q24 (docs/AUTOPILOT/V10/FRAGEN/Q24.md) toujours ETAT
-OUVERTE, aucune reponse de Wilfrid deposee ; R5 n'apparait toujours pas
+OUVERTE, aucune reponse de le propriétaire deposee ; R5 n'apparait toujours pas
 comme cle active dans `revier_stand` -- la cloture retroactive reste
 hors de portee de ce Revier. Toute la batterie (A1-A15) et les neuf
 TESTs du scenario restent clos et verts, verifie par lecture directe
@@ -5318,7 +5318,7 @@ plutot que de la repeter -- verification fraiche et complete faite
 (pas supposee depuis KAMPAGNE-STAND.json), mais l'ecriture reste courte
 et renvoie aux quatorze entrees precedentes pour le detail. Rien n'est
 perdu a raccourcir : le fait qui manque encore (un juge pour n404, une
-reponse de Wilfrid pour Q24, un tick R5 pour la cloture) ne devient pas
+reponse de le propriétaire pour Q24, un tick R5 pour la cloture) ne devient pas
 plus vrai a force d'etre reecrit en entier.
 
 R01 reste BLOCKED, memes trois restes structurels, sans quinzieme
@@ -5433,7 +5433,7 @@ CE QUI N'A PAS ETE TRANCHE, ET POURQUOI. L'Anmeldung est aujourd'hui une
 affiche : photo de rail, marque doree, carte de verre, fond ecrit en
 dur. Faut-il qu'elle suive la preference du systeme, ou reste-t-elle un
 ecran d'image unique dont on retire l'axe ? C'est une regle de fond, et
-elle appartient a Wilfrid. Elle part en Q28, avec ses chiffres et sans
+elle appartient a le propriétaire. Elle part en Q28, avec ses chiffres et sans
 preference.
 
 ## 29.08.2026 (K-0085, JUGEMENT) : UN VERT NE PROUVE RIEN CONTRE UN ROUGE INTERMITTENT, IL FAUT FAIRE REVENIR L'EMPREINTE
@@ -5596,7 +5596,7 @@ inchanges, md5 a l'appui).
 ## 29.08.2026 (R01, MESURE) : REDISPATCHER N'EST PAS REJOUER — LE BALAYAGE COMPLET TROUVE CE QUE LE CONTROLE DES TROIS RESTES NE VOIT JAMAIS
 
 R01 en etait a plus de vingt redispatches identiques d'affilee, chacun
-concluant la meme chose : n404 attend un juge, Q24 attend Wilfrid, R5
+concluant la meme chose : n404 attend un juge, Q24 attend le propriétaire, R5
 est hors mandat, donc BLOCKED, et rien de plus a faire. Chaque tick
 re-verifiait ces trois faits A LA SOURCE (registre, FRAGEN, cles de
 revier_stand) — consciencieusement, mais toujours la MEME chose.
@@ -5717,7 +5717,7 @@ LE SOL, RENDU A L'ECRAN ET NON AU KV. Marqueur de test reste vivant supprime par
 
 ## 29.08.2026 (K-0337, MESURE) : LA MEME RESERVE REDECLINEE VINGT-NEUF FOIS N'EST PAS UNE RESERVE MORTE, C'EST UNE QUESTION JAMAIS POSEE
 
-R11 en etait a son cinquieme redispatch identique d'affilee (apres K-0299, K-0305, K-0317, K-0327), chacun concluant independamment qu'aucune part neuve n'etait jouable. La lecon de Q24 (R01, A8) disait deja que redecliner la meme phrase huit fois n'apprend rien de plus qu'une fois. Ce tick a verifie qu'elle vaut au-dela d'un seul Revier : A14 (le poids, « cent articles, mille unites ») n'est pas propre a R11, elle est ecrite mot pour mot dans les DIX-SEPT dossiers de la battery, et le registre la cite vingt-neuf fois sans qu'aucune de ces citations n'ait jamais pose la question qui la debloquerait. Meme chose pour l.220 (le Fehlschlag qui ne previent personne) : notee depuis le 22.08, redeclinee par quatre ticks R11, jamais formalisee, alors que la ligne elle-meme contient deja la question exacte a poser a Wilfrid.
+R11 en etait a son cinquieme redispatch identique d'affilee (apres K-0299, K-0305, K-0317, K-0327), chacun concluant independamment qu'aucune part neuve n'etait jouable. La lecon de Q24 (R01, A8) disait deja que redecliner la meme phrase huit fois n'apprend rien de plus qu'une fois. Ce tick a verifie qu'elle vaut au-dela d'un seul Revier : A14 (le poids, « cent articles, mille unites ») n'est pas propre a R11, elle est ecrite mot pour mot dans les DIX-SEPT dossiers de la battery, et le registre la cite vingt-neuf fois sans qu'aucune de ces citations n'ait jamais pose la question qui la debloquerait. Meme chose pour l.220 (le Fehlschlag qui ne previent personne) : notee depuis le 22.08, redeclinee par quatre ticks R11, jamais formalisee, alors que la ligne elle-meme contient deja la question exacte a poser a le propriétaire.
 
 LA LECON : une reserve qui revient identique tick apres tick n'est pas forcement une reserve qui attend une autre main de MESURE ou de JUGEMENT — elle peut attendre une DECISION qui n'a jamais ete formellement demandee, cachee dans une phrase de commentaire ecrite une fois puis recopiee sans jamais devenir une question. Le reflexe correct, avant de rejouer un cinquieme redispatch a l'identique, est de relire le "reste_ouvert" des mains precedentes et de se demander laquelle de ces reserves n'a encore JAMAIS ete portee au format FRAGEN — et de la poser, plutot que de la reconfirmer une fois de plus.
 
@@ -5912,13 +5912,13 @@ ces trois bonds ». Elle est vraie et elle induit en erreur. L'origine
 où le test d'acceptation de la v6 a créé volontairement les semaines +2
 ans, +10 ans et +50 ans pour prouver l'exigence des cent ans du Cahier.
 Les semaines lointaines ne sont pas une dérive de l'application : ce sont
-les traces d'une exigence de Wilfrid, tenue et prouvée. Ce que le défaut
+les traces d'une exigence de le propriétaire, tenue et prouvée. Ce que le défaut
 n412 y ajoute, et c'est tout le défaut, c'est qu'un artefact d'essai
 devient l'ancre permanente de l'écran de tout le monde.
 
 CE QUE ÇA CHANGE POUR LA CORRECTION. Sans cette origine, la réparation
 naturelle aurait été de borner `addWeek` autour d'aujourd'hui, c'est à
-dire de reprendre à Wilfrid l'horizon centenaire qu'il a exigé et que la
+dire de reprendre à le propriétaire l'horizon centenaire qu'il a exigé et que la
 v6 a démontré. Avec elle, le point à corriger se réduit à une ligne, un
 OU là où il faudrait un MAX, et la question qui reste (l'entrée 62 du
 Wortlaut prescrit littéralement l'ancre fautive) se pose au format FRAGEN
@@ -6190,7 +6190,7 @@ chiffre lu a l'ecran par K-0498 ; la nouvelle n'en rate aucun. Quand un
 etat sale revient apres avoir ete nettoye, ce n'est pas le nettoyage
 qu'il faut refaire.
 
-## 02.09.2026 (session Wilfrid + Claude, hors tick) : LA LIMITE HEBDOMADAIRE N'ETAIT PAS LUE, ET LE POOL NE REGARDAIT PAS LA MACHINE
+## 02.09.2026 (session le propriétaire + Claude, hors tick) : LA LIMITE HEBDOMADAIRE N'ETAIT PAS LUE, ET LE POOL NE REGARDAIT PAS LA MACHINE
 
 CE QUI A ETE MESURE, AVANT DE TOUCHER A QUOI QUE CE SOIT. Deux audits en lecture seule (Fable 5.1) sur le moteur, le registre et la Porte, puis des comptes refaits a la main sur le registre et les journaux de C:\Users\wilfr\JosanV10.
 
@@ -6200,11 +6200,11 @@ CE QUI A ETE MESURE, AVANT DE TOUCHER A QUOI QUE CE SOIT. Deux audits en lecture
 
 3. Cinq collisions d'id au registre des constats (K-1169, K-1257, K-1266, K-1278, K-1299), toutes nees de deux ecrivains relisant le meme fichier a moins de 20 ms d'ecart. « Relire avant de numeroter » (la lecon apprise deux fois) ne protege pas contre seize ecrivains qui relisent ensemble.
 
-4. La Porte etait ROUGE par calendrier, pas par defaut produit : trois tests dependaient de la date (n248 ecrivait « 2026-09 » en dur comme mois SUIVANT ; fuhrpark ecrivait « 2026-09-01 » comme bis futur ; n316 ancrait un contrat au 1er du mois courant et attendait une echeance DEPASSEE le 1er) et un quatrieme figeait Q20 « OUVERTE » alors que Wilfrid l'a tranchee (Wortlaut 180). Et l'ancre verte de la Porte etait jetee des qu'un lauf etait rouge (porte.mjs seitLetztemGruen) : 472 s d'eslint integral a chaque course, contre 63-97 s le 28.08.
+4. La Porte etait ROUGE par calendrier, pas par defaut produit : trois tests dependaient de la date (n248 ecrivait « 2026-09 » en dur comme mois SUIVANT ; fuhrpark ecrivait « 2026-09-01 » comme bis futur ; n316 ancrait un contrat au 1er du mois courant et attendait une echeance DEPASSEE le 1er) et un quatrieme figeait Q20 « OUVERTE » alors que le propriétaire l'a tranchee (Wortlaut 180). Et l'ancre verte de la Porte etait jetee des qu'un lauf etait rouge (porte.mjs seitLetztemGruen) : 472 s d'eslint integral a chaque course, contre 63-97 s le 28.08.
 
 5. Les quatre sondes de production « rouges » (anmeldung-formular, anmeldung-sprachen, lohn-ohne-sitzung, netzwerk-ohne-sitzung) etaient une panne DNS du 01.09 10:46Z (ERR_NAME_NOT_RESOLVED, et 41 workers « Can't reach the API server »). La ronde du 02.09 10:14Z les rend vertes toutes les quatre — mais la ronde ne clot jamais au vert ce qu'elle a ouvert au rouge.
 
-LA DECISION DE WILFRID, REVISEE SUR MESURE (02.09). Le plafond de 6 reste le plafond. Ce qui change : on ne LANCE un mesureur que s'il pourra ouvrir un ecran. L'ordre de lecture est celui de la lecon K-0183 : compter les navigateurs D'ABORD (deux chrome.exe vivants, on ne lance rien, meme au-dessus du seuil), lire la memoire ENSUITE (1 Go pour la machine, 600 Mo par mesureur ; zero navigateur et au moins 512 Mo, on peut mesurer meme sous le seuil). La regle vit dans logik.mjs (zusatzNachSpeicher), testee a froid ; serie.ps1 ne fait que mesurer et transmettre.
+LA DECISION DE LE PROPRIÉTAIRE, REVISEE SUR MESURE (02.09). Le plafond de 6 reste le plafond. Ce qui change : on ne LANCE un mesureur que s'il pourra ouvrir un ecran. L'ordre de lecture est celui de la lecon K-0183 : compter les navigateurs D'ABORD (deux chrome.exe vivants, on ne lance rien, meme au-dessus du seuil), lire la memoire ENSUITE (1 Go pour la machine, 600 Mo par mesureur ; zero navigateur et au moins 512 Mo, on peut mesurer meme sous le seuil). La regle vit dans logik.mjs (zusatzNachSpeicher), testee a froid ; serie.ps1 ne fait que mesurer et transmettre.
 
 CE QUI A ETE CORRIGE, SANS TOUCHER A L'ARGENT NI AUX REGLES DE FOND.
 - logik.mjs : deuteLimit lit « hit your weekly limit » et l'heure « resets Sep 2, 10pm » ; klassifiziereSortie rend NETZ quand l'API est injoignable ; zusatzNachSpeicher et poolPlan(freiMB, browser).
@@ -6213,7 +6213,7 @@ CE QUI A ETE CORRIGE, SANS TOUCHER A L'ARGENT NI AUX REGLES DE FOND.
 - porte.mjs : l'ancre verte survit a un lauf rouge.
 - Tests : n248, fuhrpark bis, n316 calcules depuis la date ; Q20 lu tel que tranche ; ㉑ et ㊶ reecrits sur la doctrine du jour.
 
-CE QUI RESTE A WILFRID, NOMMEMENT. Les huit clefs argent / regle de fond : R12|a11-kostenmodell (n413), R12|a11-kosten-zuordnung (n414), R12|a5-neue-periode-permis-expire (n408), R12|a3-vehicule-werkstatt (n418), R07-A5|gruppenschulung (n425), R08|n412-ancre-du-futur (Q31), R12|l238-volet-kraftstoff (Q26), schirm|chrome-handy-daumen (Q21/Q22). Et deux choix de doctrine non pris ici : cloturer automatiquement au vert les clefs schirm|*/outil|*/porte|* que la ronde ouvre au rouge (27 clefs de bruit administratif) ; sortir INSTRUIT/*.md de git (l'arbre est sale en permanence, 225 commits « redispatch » depuis le 28.08).
+CE QUI RESTE A LE PROPRIÉTAIRE, NOMMEMENT. Les huit clefs argent / regle de fond : R12|a11-kostenmodell (n413), R12|a11-kosten-zuordnung (n414), R12|a5-neue-periode-permis-expire (n408), R12|a3-vehicule-werkstatt (n418), R07-A5|gruppenschulung (n425), R08|n412-ancre-du-futur (Q31), R12|l238-volet-kraftstoff (Q26), schirm|chrome-handy-daumen (Q21/Q22). Et deux choix de doctrine non pris ici : cloturer automatiquement au vert les clefs schirm|*/outil|*/porte|* que la ronde ouvre au rouge (27 clefs de bruit administratif) ; sortir INSTRUIT/*.md de git (l'arbre est sale en permanence, 225 commits « redispatch » depuis le 28.08).
 
 ## 02.09.2026 (tick de jugement, K-0995) : UNE GARDE QUI PROTEGE UNE SAISIE NE PEUT PAS ETRE INDEXEE SUR LE TOUR D'ECRITURE D'UNE CLE
 
@@ -6248,9 +6248,9 @@ Troisieme forme, apres le declencheur manquant et le garde fou qui cache
 le manque : la garde JUSTE, dont la distance a l'evenement qu'elle garde
 a grandi sous elle sans qu'aucune de ses lignes ne change.
 
-## 02.09.2026, apres-midi (session Wilfrid + Claude, hors tick) : VIDER LE BACKLOG — TRENTE-DEUX CLEFS JUGEES SUR PIECES, SIX DECISIONS DE WILFRID, UNE FAUTE DE GARDE-FOU
+## 02.09.2026, apres-midi (session le propriétaire + Claude, hors tick) : VIDER LE BACKLOG — TRENTE-DEUX CLEFS JUGEES SUR PIECES, SIX DECISIONS DE LE PROPRIÉTAIRE, UNE FAUTE DE GARDE-FOU
 
-LE MANDAT. Wilfrid : « toutes les erreurs, nous allons corriger a fond et vider le systeme », puis « tu dois corriger tous les bugs, et ce que je dois trancher n'hesite pas a me le demander ». Le moteur est reste VIVANT pendant tout ce travail (sa demande : « debloque le moteur, il y a bel et bien le Nutzung » — verifie par une sonde Opus qui a repondu NUTZUNG-OK ; les refus « weekly limit » dataient du 29.08-01.09, pas d'aujourd'hui). Aucun sous-agent apres 13:30 (« ferme tous les agents ») : tout ce qui suit a ete lu, ecrit et prouve a la main, banc par banc.
+LE MANDAT. le propriétaire : « toutes les erreurs, nous allons corriger a fond et vider le systeme », puis « tu dois corriger tous les bugs, et ce que je dois trancher n'hesite pas a me le demander ». Le moteur est reste VIVANT pendant tout ce travail (sa demande : « debloque le moteur, il y a bel et bien le Nutzung » — verifie par une sonde Opus qui a repondu NUTZUNG-OK ; les refus « weekly limit » dataient du 29.08-01.09, pas d'aujourd'hui). Aucun sous-agent apres 13:30 (« ferme tous les agents ») : tout ce qui suit a ete lu, ecrit et prouve a la main, banc par banc.
 
 CE QUI A ETE JUGE ET CORRIGE (chaque clef porte au registre le commit et le banc) :
 - n404, n410 (979f97b0) : la file hors ligne porte la cause ; ce qu'une session morte a refuse ne repart qu'apres ausstandBestaetigen. n404-suite / n410-suite : le bandeau le dit et offre le geste ; le formulaire Verwaltung ne dit plus « gespeichert » quand rien n'est parti.
@@ -6258,16 +6258,16 @@ CE QUI A ETE JUGE ET CORRIGE (chaque clef porte au registre le commit et le banc
 - n419-radar, n411, n412, K-0395 (plafond SCHIRM), Q28 (5e43b7dd) ; n403 et six defauts de R12/R08 (25e96f25 puis fb6b21b3) ; n399, n400, n404-suite, n410-suite (ce commit).
 - Cinq clefs de bruit closes sur piece, n434 (le verrou du registre), l238 superseded par q26.
 
-LES DECISIONS DE WILFRID, POSEES AVEC LES CHIFFRES ET TRANCHEES DANS LA MINUTE : n430 archiver ; n408 le permis vaut sur toute la periode ; n418 autoriser avec avertissement ; n425 « alle » verrouille tous ; n403 scinder la Personalakte (apres que j'ai montre que fermer state:verwaltung casserait cinq ecrans) ; Q28 l'Anmeldung est un ecran d'image unique ; q26 un compte Mitarbeiter de test ; et le fait nouveau : L'EXPLOITATION DEMARRE EN SEPTEMBRE, LES DONNEES DE TEST SERONT EFFACEES (sauf Stammdaten, Mitarbeiter, tout ce qui precede le premier test) — au registre sous moteur|reset-de-production-septembre.
+LES DECISIONS DE LE PROPRIÉTAIRE, POSEES AVEC LES CHIFFRES ET TRANCHEES DANS LA MINUTE : n430 archiver ; n408 le permis vaut sur toute la periode ; n418 autoriser avec avertissement ; n425 « alle » verrouille tous ; n403 scinder la Personalakte (apres que j'ai montre que fermer state:verwaltung casserait cinq ecrans) ; Q28 l'Anmeldung est un ecran d'image unique ; q26 un compte Mitarbeiter de test ; et le fait nouveau : L'EXPLOITATION DEMARRE EN SEPTEMBRE, LES DONNEES DE TEST SERONT EFFACEES (sauf Stammdaten, Mitarbeiter, tout ce qui precede le premier test) — au registre sous moteur|reset-de-production-septembre.
 
 LA FAUTE, ET SA LECON. 25e96f25 est parti sur une suite ROUGE (six bancs) : mon garde-fou lisait les dix premieres lignes de la sortie de vitest, que six echecs ont remplies avant la ligne de bilan. Corrige en avant par fb6b21b3 dans le quart d'heure, rectifie au registre (K-1373). UN GARDE-FOU LIT LE BILAN, JAMAIS UN EXTRAIT. Les six rouges n'etaient pas des defauts de l'app : la clef neuve state:personalakte, non tracee (n158) et lue a nu par le Datencenter.
 
-CE QUI RESTE A WILFRID, NOMMEMENT : (1) appliquer supabase/migrations/20260902140000_n403_personalakte.sql en production — la garde des migrations est ROUGE tant qu'elle ne l'est pas, par construction ; (2) deployer (Porte --deploy) : tout ce qui precede est prouve au banc, la preuve d'ecran en production vient apres ; (3) la ronde doit-elle jouer les sondes authentifiees (--profil) pour que chrome-handy-daumen soit mesure ; (4) la liste nommee de ce qui precede le premier test, avant le reset de septembre ; (5) la regle de fond sous R07|n403-suite : quels roles ecrivent state:verwaltung.
+CE QUI RESTE A LE PROPRIÉTAIRE, NOMMEMENT : (1) appliquer supabase/migrations/20260902140000_n403_personalakte.sql en production — la garde des migrations est ROUGE tant qu'elle ne l'est pas, par construction ; (2) deployer (Porte --deploy) : tout ce qui precede est prouve au banc, la preuve d'ecran en production vient apres ; (3) la ronde doit-elle jouer les sondes authentifiees (--profil) pour que chrome-handy-daumen soit mesure ; (4) la liste nommee de ce qui precede le premier test, avant le reset de septembre ; (5) la regle de fond sous R07|n403-suite : quels roles ecrivent state:verwaltung.
 
 
 ## 02.09.2026, 16:19-16:40 — la migration n403 en production, testée avant, prouvée après
 
-**Demande de Wilfrid** : « applique la migration toi-même », puis « mais les migrations doivent être testées sur l'application et sur la console du browser », puis « tu m'autorises à le faire par l'API ».
+**Demande de le propriétaire** : « applique la migration toi-même », puis « mais les migrations doivent être testées sur l'application et sur la console du browser », puis « tu m'autorises à le faire par l'API ».
 
 **Le banc a rendu son service.** `npm run test:db` (631/631) appliquait la migration UNE fois et la trouvait bonne. Un banc PGlite local en DOUBLE application (`scripts/v10/tmp/_tmp-n403-pglite.mjs`, hors git) a montré qu'à la seconde passe le bloc DO reconstruisait `state:personalakte` depuis un `state:verwaltung` déjà dépouillé et l'écrivait PAR-DESSUS l'existante — la Personalakte se vidait. En production, l'application déployée à 15:57 avait déjà déménagé 50 documents et 7 accès médicaux par `personalakteTrennen` : la première version du SQL les aurait effacés. Corrigée en FUSION (l'existante garde tout, ce que `state:verwaltung` porte encore s'y ajoute, accès réunis par id) — commit `2e97ae70`, 12/12 au banc, 631/631 à `test:db`.
 
@@ -6279,9 +6279,9 @@ CE QUI RESTE A WILFRID, NOMMEMENT : (1) appliquer supabase/migrations/2026090214
 
 **Leçon (doctrine)** : une migration de DONNÉES se prouve en double application sur un état qui porte déjà ce qu'elle déménage — jamais en simple application sur un état vide. `test:db` ne le fait pas ; le banc jetable l'a fait.
 
-**Non fait** : la lecture directe dans le Chrome de Wilfrid (extension Claude in Chrome absente du profil). Reste de la journée : R07|n403-suite (rôles qui ÉCRIVENT `state:verwaltung`, décision de Wilfrid), les 7 sondes lohn-* rouges de R01 (dérive du mois courant vers 2026-09, semis modifiés) à la ronde et aux mesureurs.
+**Non fait** : la lecture directe dans le Chrome de le propriétaire (extension Claude in Chrome absente du profil). Reste de la journée : R07|n403-suite (rôles qui ÉCRIVENT `state:verwaltung`, décision de le propriétaire), les 7 sondes lohn-* rouges de R01 (dérive du mois courant vers 2026-09, semis modifiés) à la ronde et aux mesureurs.
 
-**Complément 17:10 — la lecture directe dans le Chrome de Wilfrid, faite.** Extension installée par Wilfrid, connexion faite par lui dans l'onglet (jamais par moi). « Dokumente & Scheine » et « Medizin. Unterlagen » se rendent ; `state:verwaltung` et `state:personalakte` répondent 200 ; zéro erreur console sur toute la session, rechargement compris. La note « Testunterlage » de l'Arbeitserlaubnis de P-R01-WERKSTUDENT s'affiche — elle vit dans `state:personalakte` : la fusion est verte en production. « Öffnen (protokolliert) » sur la Bahnarzt-Untersuchung du témoin P-R01-VOLLZEIT : Zugriffsprotokoll 7 → 8, relu 8 après rechargement complet (persisté). Fait de produit, pas de défaut : 2 documents sur 60 portent un fichier (1 témoin, 1 personne réelle non ouverte) ; l'Unterlagenkasten n'a jamais offert d'ouverture du fichier joint (vérifié sur git avant/après n403) — seul le médical s'ouvre, par la porte protokolliert.
+**Complément 17:10 — la lecture directe dans le Chrome de le propriétaire, faite.** Extension installée par le propriétaire, connexion faite par lui dans l'onglet (jamais par moi). « Dokumente & Scheine » et « Medizin. Unterlagen » se rendent ; `state:verwaltung` et `state:personalakte` répondent 200 ; zéro erreur console sur toute la session, rechargement compris. La note « Testunterlage » de l'Arbeitserlaubnis de P-R01-WERKSTUDENT s'affiche — elle vit dans `state:personalakte` : la fusion est verte en production. « Öffnen (protokolliert) » sur la Bahnarzt-Untersuchung du témoin P-R01-VOLLZEIT : Zugriffsprotokoll 7 → 8, relu 8 après rechargement complet (persisté). Fait de produit, pas de défaut : 2 documents sur 60 portent un fichier (1 témoin, 1 personne réelle non ouverte) ; l'Unterlagenkasten n'a jamais offert d'ouverture du fichier joint (vérifié sur git avant/après n403) — seul le médical s'ouvre, par la porte protokolliert.
 
 
 ## 02.09.2026, 17:20-18:00 (tick de jugement K-0997) : LA SONDE AVAIT FABRIQUE CE QU'ELLE CROYAIT OBSERVER
@@ -6315,13 +6315,13 @@ CE QUI RESTE A WILFRID, NOMMEMENT : (1) appliquer supabase/migrations/2026090214
 
 ## 02.09.2026, soir — la porte d'écriture se ferme, et huit questions tombent
 
-**n°403 est fini.** La part restante (K-1355) est posée en production : `state:verwaltung` ne s'écrit plus que par les sept rôles qui tiennent un écran d'écriture. Neuf rôles sur seize la perdent. La décision m'a été déléguée par Wilfrid ; je l'ai prise sur inventaire, jamais au jugé : j'ai lu qui écrit, écran par écran, avant de fermer quoi que ce soit. La preuve réseau est non destructive, et son astuce vaut d'être retenue : on tente un INSERT sur une clé qui existe déjà. Refusé dans les deux cas, mais le code dit tout — `42501` la RLS a fermé la porte, `23505` la porte s'est ouverte et seule la clé en double refuse. Aucune ligne touchée.
+**n°403 est fini.** La part restante (K-1355) est posée en production : `state:verwaltung` ne s'écrit plus que par les sept rôles qui tiennent un écran d'écriture. Neuf rôles sur seize la perdent. La décision m'a été déléguée par le propriétaire ; je l'ai prise sur inventaire, jamais au jugé : j'ai lu qui écrit, écran par écran, avant de fermer quoi que ce soit. La preuve réseau est non destructive, et son astuce vaut d'être retenue : on tente un INSERT sur une clé qui existe déjà. Refusé dans les deux cas, mais le code dit tout — `42501` la RLS a fermé la porte, `23505` la porte s'est ouverte et seule la clé en double refuse. Aucune ligne touchée.
 
 **L'outil manquait, il existe maintenant.** La maison savait dire qu'une migration manquait ; elle ne savait pas la poser. Chaque application passait par un script jetable réécrit à la main, du code que personne ne relit. `scripts/v10/balayage/migration-anwenden.mjs` est le frère de la garde : il refuse toute version qui n'est pas un fichier du dépôt, s'arrête si elle est déjà inscrite, compte avant et après, n'imprime aucun secret.
 
 **Huit questions tranchées en une soirée**, toutes sur recommandation chiffrée : Q22 le label qui active fait foi ; Q23 l'Einsatzleitung garde le suivi de la paie, en lecture ; Q24 la bascule de langue se joue ; Q25 le poste ouvert naît sans fonction ; Q27 le TÜV expiré se signale sans jamais refuser ; Q29 A14 se clôt sur l'échelle réelle ; Q30 la Disposition est prévenue, jamais une personne nommée. Les plus vieilles dormaient depuis le 22.08, et sept ticks successifs avaient écarté A8 sans jamais poser la question qui la débloquait. La leçon n'est pas dans les réponses, elle est là : **une question posée avec ses chiffres se tranche en une minute ; une question jamais posée coûte un tick par nuit.**
 
-**Et une neuvième, née d'un œil humain.** Wilfrid a vu la barre des mois sauter d'août à décembre, l'a dit, puis a posé lui-même la bonne hypothèse. Reproduit dans son navigateur : c'était vrai, la barre ne liste que les mois qui portent une Schicht. Le vrai défaut était ailleurs, et personne ne l'avait nommé : on ne pouvait pas ouvrir le mois dans lequel on vit. Il y entre maintenant, aux deux endroits qui construisent cette barre.
+**Et une neuvième, née d'un œil humain.** le propriétaire a vu la barre des mois sauter d'août à décembre, l'a dit, puis a posé lui-même la bonne hypothèse. Reproduit dans son navigateur : c'était vrai, la barre ne liste que les mois qui portent une Schicht. Le vrai défaut était ailleurs, et personne ne l'avait nommé : on ne pouvait pas ouvrir le mois dans lequel on vit. Il y entre maintenant, aux deux endroits qui construisent cette barre.
 
 ## 02.09.2026, nuit (tick de jugement K-1027) : LA PORTE ROUGISSAIT SUR LA TAILLE DE SON PROPRE REGISTRE
 
@@ -6349,22 +6349,22 @@ Trois d'entre eux se ressemblent plus qu'il n'y paraît, et c'est la leçon : **
 
 ## 02.09.2026, 20:00-20:45 — trente-deux agents en une fois
 
-Wilfrid a voulu les agents multiples, ici, tous en même temps, sur Opus 5, pour « détecter toutes les erreurs possibles qui sont encore dans l'application » avant la remise à zéro du quota. Six points centraux (le plan et sa porte, le stockage, les rôles, le moteur de la paie, le temps, la trace) puis les 26 Reviere du programme, sur trois orchestrateurs côte à côte. Chaque agent LIT et PROUVE par un test en `it.fails` ; chaque défaut grave passe devant un refutateur qui cherche la garde en amont ou la décision documentée. Aucun agent ne touche au code, ni à la production, ni à git. La série du moteur dormait pendant ce temps, sinon ses ticks adoptaient les fichiers en cours d'écriture.
+le propriétaire a voulu les agents multiples, ici, tous en même temps, sur Opus 5, pour « détecter toutes les erreurs possibles qui sont encore dans l'application » avant la remise à zéro du quota. Six points centraux (le plan et sa porte, le stockage, les rôles, le moteur de la paie, le temps, la trace) puis les 26 Reviere du programme, sur trois orchestrateurs côte à côte. Chaque agent LIT et PROUVE par un test en `it.fails` ; chaque défaut grave passe devant un refutateur qui cherche la garde en amont ou la décision documentée. Aucun agent ne touche au code, ni à la production, ni à git. La série du moteur dormait pendant ce temps, sinon ses ticks adoptaient les fichiers en cours d'écriture.
 
-Le compte : 245 défauts rapportés, 112 graves, **73 confirmés** (K-1452 à K-1524), 39 réfutés et gardés dans le bilan pour ne pas être redécouverts, 133 moyens et bas laissés aux ticks, **59 questions de règle** en un seul dossier pour Wilfrid (K-1525), 362 mesures « sain », 97 bancs. La suite complète après leur passage : 769 fichiers, 10 210 verts, 469 échecs attendus, zéro régression.
+Le compte : 245 défauts rapportés, 112 graves, **73 confirmés** (K-1452 à K-1524), 39 réfutés et gardés dans le bilan pour ne pas être redécouverts, 133 moyens et bas laissés aux ticks, **59 questions de règle** en un seul dossier pour le propriétaire (K-1525), 362 mesures « sain », 97 bancs. La suite complète après leur passage : 769 fichiers, 10 210 verts, 469 échecs attendus, zéro régression.
 
 **Ce que la nuit apprend.** Le refutateur a coûté un tiers des agents et a évité 39 fausses clefs — soit 39 nuits de tick. Et les 73 confirmés se ressemblent : une écriture sans témoin (le Verlauf muet sur un retrait, un mois de paie, un véhicule, un malus, une délégation), une porte unitaire dont la jumelle de masse ne porte pas la règle, un nom comparé brut là où la maison compare normalisé, une restauration qui superpose au lieu de rendre. Quatre familles pour soixante-treize faits : la prochaine campagne cherchera par famille, pas par territoire.
 
 
 ## 03.09.2026, 01:20-02:15 (tick de jugement, dossier K-1333) — LA PRODUCTION EST ARRÊTÉE, ET L'INVENTAIRE DU RESET DE SEPTEMBRE EST LIVRÉ
 
-**LE FAIT QUI A TOUT DÉPLACÉ.** Le dossier demandait l'inventaire des clefs `app_state` avant le reset de septembre. En allant jouer le recensement à l'écran, la connexion a été refusée — et pas pour un mot de passe. Les huit comptes de rôle essayés un par un contre `/auth/v1/token` rendent tous **HTTP 402 · « Service for this project is restricted due to the following violations: exceed_egress_quota »**. Le même 402 sort de `/auth/v1/health` et de `/rest/v1/app_state`. Le plan de contrôle dit `ACTIVE_HEALTHY` et l'API de gestion lit encore le SQL : c'est la seule raison pour laquelle l'inventaire a pu se faire. `josan-cockpit.de` se charge (Cloudflare sert la page) mais personne ne peut se connecter, lire ni écrire. **L'app est une coquille, et seul Wilfrid peut la relever** (plan supérieur ou retrait du plafond de dépense). Au registre : K-1577.
+**LE FAIT QUI A TOUT DÉPLACÉ.** Le dossier demandait l'inventaire des clefs `app_state` avant le reset de septembre. En allant jouer le recensement à l'écran, la connexion a été refusée — et pas pour un mot de passe. Les huit comptes de rôle essayés un par un contre `/auth/v1/token` rendent tous **HTTP 402 · « Service for this project is restricted due to the following violations: exceed_egress_quota »**. Le même 402 sort de `/auth/v1/health` et de `/rest/v1/app_state`. Le plan de contrôle dit `ACTIVE_HEALTHY` et l'API de gestion lit encore le SQL : c'est la seule raison pour laquelle l'inventaire a pu se faire. `josan-cockpit.de` se charge (Cloudflare sert la page) mais personne ne peut se connecter, lire ni écrire. **L'app est une coquille, et seul le propriétaire peut la relever** (plan supérieur ou retrait du plafond de dépense). Au registre : K-1577.
 
 **CE QUE L'ÉCRAN A RENDU PENDANT CE TEMPS.** « E-Mail oder Passwort falsch. » `anmeldeFehlerText` (`AuthGate.jsx`) trie trois causes et les nomme bien — câble, rate-limit, compte non activé — et le 402 tombe dans le défaut, qui accuse la personne. C'est la famille exacte que le travail du 02.09 avait réparée sur cette même fonction : trois causes nommées, une quatrième restée, et c'est celle qui est live aujourd'hui. Le jour du démarrage, chaque salarié lira qu'il a mal tapé son mot de passe. K-1578, preuve `v10-k1333-anmeldung-402.jpeg`. **Non réparé, avec son motif** : `AuthGate.jsx` et `i18n.js` étaient sous la main d'un autre worker VIVANT pendant le tick (`i18n.js` écrit à 72 s de ma mesure).
 
 **LA LEÇON PAYÉE, ET ELLE VAUT POUR TOUT GESTE DE PURGE À VENIR.** Le premier filtre de tri ne cherchait que `P-*` et `FINALTEST`. Il rendait `state:antraege` à 11 de test sur 14 et donnait les 3 restants comme réels : ils s'appellent `T14-MA-B`, `T14-MA-B` et `T4-MA-STORNO`, cohorte de test de juillet dont le filtre ignorait le nom. **Un geste qui efface par ressemblance laisse derrière lui toutes les cohortes qu'il ne connaît pas.** Le geste doit donc GARDER PAR LISTE NOMMÉE, jamais effacer par ressemblance : on ne demande pas « cet objet a-t-il l'air d'un test », on demande « est-il dans la liste de ce qui reste ». Ce qu'un filtre ne reconnaît pas disparaît, au lieu de survivre.
 
-**CE QUI EST LIVRÉ** (`docs/AUTOPILOT/V10/RESET-SEPTEMBER-INVENTAR.md`, lecture seule de bout en bout, rien d'effacé) : 393 clefs et 4 439 043 octets rangés par nature. Ce qui reste (14 comptes réels nommés, les Stammdaten, 7 clefs de configuration, 137 caches `geo:`/`route:`, la Personalakte) ; ce qui part (`backup:*` 2,18 Mo, `demo:*`, les 29 `plan:*` dont les semaines égarées de n412, `eventlog` + archive 697 Ko, `notifv2` + `notifstatus` 160 Ko, les 8 comptes `p-rolle-*`) ; et surtout **les six clefs où test et réel dorment ensemble**, chiffrées au grain : 76 Mitarbeiter dont 9 de test, 48 véhicules dont 6, 27 articles dont 3, 143 mouvements dont 137, 157 lignes d'audit dont 144. C'est là que tout se joue, et c'est pourquoi aucun geste ne peut se faire clef par clef. Le Werksreset R26 est écarté avec son motif : sa loi est « ce qui se paramètre reste, ce qui se saisit part », or Wilfrid demande de garder des SAISIES que le Werksreset emporterait. **Le geste n'est pas écrit et n'est pas joué : il attend son accord explicite sur la liste**, et cinq questions lui sont posées au §6.
+**CE QUI EST LIVRÉ** (`docs/AUTOPILOT/V10/RESET-SEPTEMBER-INVENTAR.md`, lecture seule de bout en bout, rien d'effacé) : 393 clefs et 4 439 043 octets rangés par nature. Ce qui reste (14 comptes réels nommés, les Stammdaten, 7 clefs de configuration, 137 caches `geo:`/`route:`, la Personalakte) ; ce qui part (`backup:*` 2,18 Mo, `demo:*`, les 29 `plan:*` dont les semaines égarées de n412, `eventlog` + archive 697 Ko, `notifv2` + `notifstatus` 160 Ko, les 8 comptes `p-rolle-*`) ; et surtout **les six clefs où test et réel dorment ensemble**, chiffrées au grain : 76 Mitarbeiter dont 9 de test, 48 véhicules dont 6, 27 articles dont 3, 143 mouvements dont 137, 157 lignes d'audit dont 144. C'est là que tout se joue, et c'est pourquoi aucun geste ne peut se faire clef par clef. Le Werksreset R26 est écarté avec son motif : sa loi est « ce qui se paramètre reste, ce qui se saisit part », or le propriétaire demande de garder des SAISIES que le Werksreset emporterait. **Le geste n'est pas écrit et n'est pas joué : il attend son accord explicite sur la liste**, et cinq questions lui sont posées au §6.
 
 **UN RAPPROCHEMENT, DONNÉ COMME TEL.** 69,4 % du poids d'`app_state` (3 080 851 octets sur 4 439 043) sont des sauvegardes, du demo, des journaux et des notifications — et le quota qui a coupé le service est un quota de trafic SORTANT. Ce n'est pas une mesure de causalité : le coût en octets par écran n'a pas été mesuré. Il se mesure, et il vaut d'être mesuré avant de payer un plan supérieur.
 
@@ -6373,7 +6373,7 @@ Le compte : 245 défauts rapportés, 112 graves, **73 confirmés** (K-1452 à K-
 
 ## 03.09.2026, 02:05-02:30 (tick de jugement, dossier K-1334) — q26 : LE COMPTE QUI EXISTAIT SANS EXISTER, ET LA PORTE QUI NE MESURAIT PLUS RIEN
 
-**LE DOSSIER DISAIT « FAIT », LA BASE DISAIT AUTRE CHOSE.** K-1334 portait la décision de Wilfrid du 02.09 : oui, créer un compte Mitarbeiter de test connectable, pour rejouer enfin l.238. Le câblage existait (`MITARBEITER_KONTEN`, commit deef1878) et le script avait tourné. La production étant sous 402, la seule voie qui répond encore est l'API de gestion, et elle a rendu le fait brut : `auth.users` porte bien `p-rolle-mitarbeiter@josan-test.invalid`, créé le 02.09 à 15:55:29, courriel confirmé, et `public.profiles` porte **zéro ligne** pour cet uid. Une identité sans profil : elle s'authentifie, elle n'est ni `mitarbeiter` ni rattachée à personne, et les écrans que q26 devait ouvrir ne se montent pas davantage qu'avant.
+**LE DOSSIER DISAIT « FAIT », LA BASE DISAIT AUTRE CHOSE.** K-1334 portait la décision de le propriétaire du 02.09 : oui, créer un compte Mitarbeiter de test connectable, pour rejouer enfin l.238. Le câblage existait (`MITARBEITER_KONTEN`, commit deef1878) et le script avait tourné. La production étant sous 402, la seule voie qui répond encore est l'API de gestion, et elle a rendu le fait brut : `auth.users` porte bien `p-rolle-mitarbeiter@josan-test.invalid`, créé le 02.09 à 15:55:29, courriel confirmé, et `public.profiles` porte **zéro ligne** pour cet uid. Une identité sans profil : elle s'authentifie, elle n'est ni `mitarbeiter` ni rattachée à personne, et les écrans que q26 devait ouvrir ne se montent pas davantage qu'avant.
 
 **LA CAUSE, ET LE DIFFÉRENTIEL QUI LA DÉSIGNE.** `profiles.droles` est NOT NULL, défaut `'{}'`. Le script posait, pour ce seul compte, `droles: null` : le POST tombait, le PATCH de secours renvoyait le même `null` et tombait pareil, l'identité restait orpheline. Les sept comptes de rôle passent `droles: [drole]`, non nul, et les sept ont leur profil. Le seul compte qui passe `null` est le seul sans profil : on n'a pas eu à supposer la cause, la base l'a nommée.
 
@@ -6385,7 +6385,7 @@ Le compte : 245 défauts rapportés, 112 graves, **73 confirmés** (K-1452 à K-
 
 **LA LEÇON, ET ELLE TIENT EN UNE PHRASE.** Une porte qui échoue AVANT de mesurer ne dit rien du code, et elle rend muet l'organe qui aurait vu le reste. Deux pannes, dont une qui cachait l'autre, exactement comme le `catch` qui avalait la `ReferenceError` la veille et comme le `x || {}` sur un champ absent. La famille est toujours la même : **ce n'est pas le défaut qui coûte, c'est l'instrument qui répond vert sans avoir regardé.** On mesure donc l'instrument avant de croire son verdict, et un rouge dont le motif ne parle pas du code se répare comme une panne d'instrument, pas comme un rouge de plus.
 
-**CE QUI N'EST PAS PROUVÉ, ET QUI EST DÉPOSÉ (K-1586).** L'écran. Le 402 tient toujours, re-mesuré ce tick et non repris d'un rapport : `/auth/v1/health` et `/rest/v1/app_state` rendent tous deux « exceed_egress_quota », et le script réparé s'arrête dès la liste des comptes. Le profil manquant ne peut donc pas être posé, et l.238 ne peut pas être joué. Les correctifs sont prouvés au banc et sur le schéma réel de production, pas au navigateur, et c'est dit comme tel partout où ils sont inscrits. Le jour où Wilfrid lève le 402, deux gestes suffisent : `node scripts/v10/oeil/rollen-konten.mjs`, puis la sonde d'écran.
+**CE QUI N'EST PAS PROUVÉ, ET QUI EST DÉPOSÉ (K-1586).** L'écran. Le 402 tient toujours, re-mesuré ce tick et non repris d'un rapport : `/auth/v1/health` et `/rest/v1/app_state` rendent tous deux « exceed_egress_quota », et le script réparé s'arrête dès la liste des comptes. Le profil manquant ne peut donc pas être posé, et l.238 ne peut pas être joué. Les correctifs sont prouvés au banc et sur le schéma réel de production, pas au navigateur, et c'est dit comme tel partout où ils sont inscrits. Le jour où le propriétaire lève le 402, deux gestes suffisent : `node scripts/v10/oeil/rollen-konten.mjs`, puis la sonde d'écran.
 
 
 ## 03.09.2026, 02:20-03:00 (tick de jugement, dossier K-1363 · R12/A5) — RÉPARÉ AU DÉPÔT N'EST PAS RÉPARÉ À L'ÉCRAN
@@ -6402,7 +6402,7 @@ Le compte : 245 défauts rapportés, 112 graves, **73 confirmés** (K-1452 à K-
 
 **LA LEÇON DÉJÀ ÉCRITE QUE J'AI REPAYÉE.** La clef neuve `innerhalb der Periode` posée dans `i18n.js` : cinq rouges d'un coup au banc de couverture, qui exige `i18n.auto.js`. Le fichier le dit en toutes lettres, deux fois, à côté du bloc du n°168 et de celui du n°273 — « les traductions vivent dans `i18n.auto.js`, PAS ici ». **Une doctrine écrite dans le fichier ne protège que celui qui lit le fichier avant d'y écrire**, et le banc, lui, a fait son travail.
 
-**CE QUI N'EST PAS PROUVÉ, ET QUI EST DÉPOSÉ.** L'écran. Le correctif est prouvé au banc — rouge avant, vert après — jamais au navigateur, et c'est dit partout où il est inscrit : un banc n'est pas un navigateur. La sonde A5 est à jour, sa restauration vit dans un `finally`, elle rend `ecrituresTotales: 0` et `solRestaure: true` : rien de la production n'a été touché. Elle se rejoue telle quelle le jour où Wilfrid lève le 402, avec un attendu de plus — le refus doit désormais tomber à l'écran, AVANT l'aller-retour, et non plus remonter du dépôt par le `catch`.
+**CE QUI N'EST PAS PROUVÉ, ET QUI EST DÉPOSÉ.** L'écran. Le correctif est prouvé au banc — rouge avant, vert après — jamais au navigateur, et c'est dit partout où il est inscrit : un banc n'est pas un navigateur. La sonde A5 est à jour, sa restauration vit dans un `finally`, elle rend `ecrituresTotales: 0` et `solRestaure: true` : rien de la production n'a été touché. Elle se rejoue telle quelle le jour où le propriétaire lève le 402, avec un attendu de plus — le refus doit désormais tomber à l'écran, AVANT l'aller-retour, et non plus remonter du dépôt par le `catch`.
 
 
 ## 03.09.2026, la nuit et le matin — LA CAMPAGNE SE TERMINE, ET UNE VAGUE MEURT DE L'HEURE QU'IL ÉTAIT
@@ -6415,7 +6415,7 @@ Le compte : 245 défauts rapportés, 112 graves, **73 confirmés** (K-1452 à K-
 
 **LES TROIS VAGUES, ET CE QU'ELLES ONT VRAIMENT RENDU.** 245 défauts mesurés le 02.09 par 32 agents — 112 graves (73 confirmés par un réfutateur, 39 réfutés), 133 moyens et bas. Puis **45 agents de réparation** en ont réparé **194**, et en ont **refusé 37** : scénario sans producteur, personne dans l'app ne peut fabriquer cet état. Ces 37 ne sont pas des défauts qui restent, et ce n'est pas non plus une amnistie — le banc n'est pas effacé, il est **retourné en test SAIN qui fige l'impossibilité**. Puis **42 agents, un par banc**, ont relu chaque preuve : **146 réparées, 39 déclarées saines, 13 laissées debout, 31 questions de règle** remontées. Au registre, **69 des 73 clefs de campagne sont FERMÉES** — non par déclaration, mais par relecture du banc lui-même (`clot-par-preuve.mjs`). **Quatre restent** : K-1462, K-1463, K-1468, K-1469, toutes de la même famille, l'écriture sans témoin. Ce sont les dernières, et elles ne sont pas oubliées : elles sont nommées.
 
-**LES 31 RÈGLES, TRANCHÉES EN UN SEUL MOT.** Wilfrid a répondu en bloc : « toutes les questions ont comme réponse ta recommandation ». Quinze agents d'implémentation, territoires DISJOINTS (`App.jsx` à un seul agent), 111 points posés dans la matinée, plus quatre migrations appliquées (`20260903031700`, `090000`, `091000`, `092000`) — **57 migrations au dépôt, garde verte, référence re-posée**. Et une décision de deux lignes a coûté un codemod : Q26/Q29, la garde obligatoire des deux verrous du mois, a exigé de **signer 113 appels de service dans 17 bancs**. C'est le prix normal, pas un accident : **un banc KETTE épingle l'état d'AVANT une décision, donc chaque décision se paie aussi dans les bancs, en citant la décision.** Sinon le rouge du lendemain se lit comme une régression alors que c'est l'ancienne règle qui proteste.
+**LES 31 RÈGLES, TRANCHÉES EN UN SEUL MOT.** le propriétaire a répondu en bloc : « toutes les questions ont comme réponse ta recommandation ». Quinze agents d'implémentation, territoires DISJOINTS (`App.jsx` à un seul agent), 111 points posés dans la matinée, plus quatre migrations appliquées (`20260903031700`, `090000`, `091000`, `092000`) — **57 migrations au dépôt, garde verte, référence re-posée**. Et une décision de deux lignes a coûté un codemod : Q26/Q29, la garde obligatoire des deux verrous du mois, a exigé de **signer 113 appels de service dans 17 bancs**. C'est le prix normal, pas un accident : **un banc KETTE épingle l'état d'AVANT une décision, donc chaque décision se paie aussi dans les bancs, en citant la décision.** Sinon le rouge du lendemain se lit comme une régression alors que c'est l'ancienne règle qui proteste.
 
 **LA LEÇON QUI A COÛTÉ LE PLUS CHER, ET ELLE N'EST PAS TECHNIQUE.** Une vague lancée dans l'heure qui précède la réinitialisation de la fenêtre de session **meurt entière**. Trente-trois agents perdus à 01:0x pour un reset à 1:20, et le pire n'est pas la perte : ils laissent derrière eux des **fichiers à moitié écrits**, qui ont l'air de travail fait. La fenêtre dure cinq heures et ses bornes sont connues d'avance (1:20, 6:20) : **on regarde l'heure avant de lancer**, et on re-confie les mêmes fichiers à la vague suivante plutôt que de croire ce qu'on trouve dans l'arbre. C'est la même famille que « adopter suppose de vérifier que l'auteur est mort » — sauf qu'ici l'auteur n'est pas mort de sa panne, il est mort de l'horloge.
 
@@ -6423,7 +6423,7 @@ Le compte : 245 défauts rapportés, 112 graves, **73 confirmés** (K-1452 à K-
 
 **CE QUE LE CHIFFRE DES « EXPECTED FAIL » RACONTE.** 469 le 02.09, 98 dans la Porte de 02:55 cette nuit, **7 ce matin** — dans cinq fichiers, qu'on peut désormais nommer au lieu de compter. La convention tient toujours : `it.fails` n'est pas un rouge, et un `it.fails` se **retourne en `it()`** le jour de la réparation. La suite fait maintenant 790 fichiers et ~10 975 tests, et elle tourne en 2 à 3 minutes sur machine libre. **Un instrument réglé sur « une centaine d'expected fail attendus » déclarerait aujourd'hui anormale une suite presque entièrement réparée** : c'est pourquoi ce chiffre se re-mesure et ne se recopie jamais.
 
-**CE QUI N'EST PAS PROUVÉ, ET QUI EST DIT COMME TEL.** L'écran, encore, et pour la même raison qu'aux deux ticks précédents : la production rend **402 « exceed_egress_quota »**. Aucune sonde d'écran authentifié n'a pu juger les 31 règles ; elles sont prouvées au banc, jamais au navigateur. Le VERT SCHIRM du 02.09 15:56 que le DIGEST portait encore ne vaut donc plus rien, et la Porte de 00:46 le montre autrement : P1 à P4 verts — le repli intégral d'eslint a réparé « Die Befehlszeile ist zu lang » — et **P5 rouge avec 4 sondes jouées sur toutes les autres sautées**. Le rouge a déménagé du P1 au P5, et **son motif ne parle toujours pas du code**. Deux gestes de Wilfrid restent devant : lever le 402, et déployer.
+**CE QUI N'EST PAS PROUVÉ, ET QUI EST DIT COMME TEL.** L'écran, encore, et pour la même raison qu'aux deux ticks précédents : la production rend **402 « exceed_egress_quota »**. Aucune sonde d'écran authentifié n'a pu juger les 31 règles ; elles sont prouvées au banc, jamais au navigateur. Le VERT SCHIRM du 02.09 15:56 que le DIGEST portait encore ne vaut donc plus rien, et la Porte de 00:46 le montre autrement : P1 à P4 verts — le repli intégral d'eslint a réparé « Die Befehlszeile ist zu lang » — et **P5 rouge avec 4 sondes jouées sur toutes les autres sautées**. Le rouge a déménagé du P1 au P5, et **son motif ne parle toujours pas du code**. Deux gestes de le propriétaire restent devant : lever le 402, et déployer.
 
 
 ## 03.09.2026, milieu de matinée. UNE BOUCLE QUI NE POUVAIT PAS SORTIR, ET UN FEU VERT QUI A FAILLI MENTIR DEUX FOIS
@@ -6443,7 +6443,7 @@ Le compte : 245 défauts rapportés, 112 graves, **73 confirmés** (K-1452 à K-
 
 ## 03.09.2026, milieu de matinée (tick de MESURE, dossier R08) — UNE LECTURE DE CODE QUI S'ARRÊTE UNE LIGNE TROP TÔT VAUT UNE LECTURE QUI N'A PAS EU LIEU
 
-**LA FENÊTRE ÉTAIT OUVERTE, ET LE PREMIER GESTE A ÉCHOUÉ SUR UN FANTÔME.** Plus aucun `chrome.exe` en vie et 503 Mo libres — la fenêtre que K-1678 attendait. Puppeteer a pourtant refusé d'ouvrir le couloir `profil-R08` : « The browser is already running ». Aucun processus, aucun port en écoute derrière le `DevToolsActivePort` resté au disque — un marqueur de Chrome mort sans successeur vivant pour le réclamer. Le fichier supprimé, le couloir s'est rouvert, mais sur un écran de connexion : le couloir venait d'être régénéré (11:07) et sa session n'avait jamais pris. `sitzung-coffre.mjs` l'a réparée seule, sans réclamer Wilfrid — exactement le geste que le Wortlaut 181/Q19 lui donne. Aucun des deux faits n'est un défaut de l'application ; les deux auraient pu, sans être nommés, faire déclarer la rubrique « pas jouable » une septième fois.
+**LA FENÊTRE ÉTAIT OUVERTE, ET LE PREMIER GESTE A ÉCHOUÉ SUR UN FANTÔME.** Plus aucun `chrome.exe` en vie et 503 Mo libres — la fenêtre que K-1678 attendait. Puppeteer a pourtant refusé d'ouvrir le couloir `profil-R08` : « The browser is already running ». Aucun processus, aucun port en écoute derrière le `DevToolsActivePort` resté au disque — un marqueur de Chrome mort sans successeur vivant pour le réclamer. Le fichier supprimé, le couloir s'est rouvert, mais sur un écran de connexion : le couloir venait d'être régénéré (11:07) et sa session n'avait jamais pris. `sitzung-coffre.mjs` l'a réparée seule, sans réclamer le propriétaire — exactement le geste que le Wortlaut 181/Q19 lui donne. Aucun des deux faits n'est un défaut de l'application ; les deux auraient pu, sans être nommés, faire déclarer la rubrique « pas jouable » une septième fois.
 
 **LA VRAIE PRISE : K-0336 AVAIT SUIVI LE MAUVAIS `catch`.** K-0336 (29.08, mesure de code seule) avait tracé `saveWeekDebounced` → `planungRepository.writeWeek` → `storage.js#sSet`, vu l'estampille synchrone et la garde de 1600 ms, et conclu qu'une coupure transitoire laisserait la cellule posée jusqu'à ce que le filet de 15 s l'écrase **en silence**, le toast d'erreur ayant disparu bien avant (2600 ms). Rejoué à l'écran ce tick, sur un Kasten jetable privé, avec une vraie coupure `setOfflineMode` : **aucun toast n'apparaît jamais**, parce que `sSet`, pour une coupure réseau simple, ne rejette pas — elle appelle `ausstandMerken(key,json,'netz')` et **résout normalement** (storage.js l.377). Le `.catch` de `saveWeekDebounced` que K-0336 avait suivi n'est tout simplement jamais atteint pour ce cas : il ne couvre que la session morte et le refus serveur, pas le tunnel ordinaire. C'est la bannière `.off-leiste`, montée globalement et donc visible sur le Wochenplan aussi, qui porte la vérité pendant toute la coupure (« Kein Netz », puis « Wieder online »), et un reload franc confirme que la saisie **arrive** au serveur — aucune perte, aucun écrasement silencieux.
 
@@ -6451,13 +6451,13 @@ Le compte : 245 défauts rapportés, 112 graves, **73 confirmés** (K-1452 à K-
 
 ## 03.09.2026, midi → soir (session, moteur en STOP) — LE REJEU SUR LE FAIT, LES AXES EN MACHINE, ET L'INSTRUMENT QUI CESSE DE MENTIR
 
-Wilfrid a refusé les verdicts rendus en lisant le code : « tout ce qui a été mis en faux positif doit être rejoué et ré-évalué ». Vingt agents ont rejoué par test fonctionnel les 37 refusés, 39 sains et 32 réfutés de la campagne et les 6 « faux positifs » de n158 : 156 verdicts, 112 sains prouvés (le test reste comme garde), 37 défauts réels que la lecture avait déclarés sains (Belegdatum DATEV deux mois plus loin, retenue carburant sans nom évaporée, photo de clôture détruite, trousseau de l'Administrator à un profil inconnu, Kasten dupliqué qui décale les confirmations, facture scannée deux fois jamais signalée, Abmelden en échec qui désarmait n338). n°159 tranché dans la vague : l'homme de la session signe, jamais le service. Commit b56f3d70.
+le propriétaire a refusé les verdicts rendus en lisant le code : « tout ce qui a été mis en faux positif doit être rejoué et ré-évalué ». Vingt agents ont rejoué par test fonctionnel les 37 refusés, 39 sains et 32 réfutés de la campagne et les 6 « faux positifs » de n158 : 156 verdicts, 112 sains prouvés (le test reste comme garde), 37 défauts réels que la lecture avait déclarés sains (Belegdatum DATEV deux mois plus loin, retenue carburant sans nom évaporée, photo de clôture détruite, trousseau de l'Administrator à un profil inconnu, Kasten dupliqué qui décale les confirmations, facture scannée deux fois jamais signalée, Abmelden en échec qui désarmait n338). n°159 tranché dans la vague : l'homme de la session signe, jamais le service. Commit b56f3d70.
 
 Le démarrage lent avait deux causes, toutes deux dans App.jsx : vingt-cinq clefs lues en série, et un filet de juillet qui rechargeait tout le magasin toutes les quinze secondes dans chaque onglet (261 requêtes en 60 s, un tiers du quota de sortie qui a coupé le projet le matin). Une vague, deux minutes, rien dans un onglet caché. Commit 7910c6e6. Pas de code cassé.
 
 L'instrument : SCHIRM rendait VERT en sautant trente sondes devant un écran indécis avec un jeton vivant (K-1713) — il rend « SANS MESURE » (exit 2), motif vrai, patience 150 s ; les copies de profil faisaient tourner le refresh token et déconnectaient le maître (K-1715) — le couloir part sans session (--ohne-sitzung), le pool ne copie plus le maître, SCHIRM se connecte par le coffre dans sa fenêtre, le maître ne passe jamais par le coffre ; la Porte garde la cause de ses rouges et ne prend plus un port pris pour libre (K-1405/K-1406) ; n398 lance un PowerShell au lieu de quatre. Un ReferenceError dans schirm.mjs (trois let déclarés dans le try, relus après le finally) faisait tomber chaque lauf avant l'écriture du rapport — trouvé au passage.
 
-Puis la batterie des axes, jouée EN MACHINE par vingt-six agents, un par Revier, sur les portes réelles (react-dom/server quand l'écran était nécessaire) : 520 rubriques rendues (490 jouées, 27 à l'écran, 3 sans objet), 97 défauts mesurés, 78 réparés après une vague de treize agents de réparation (Stundenzettel au centime, cascades du retrait d'un Mitarbeiter, Gruppenschulung « alle » à la porte du planning, radar du matériel en jours de Berlin, index des fichiers sous cent dépôts simultanés, une seule demande par Schicht, file hors ligne liée au compte, droit retiré actif sur la session vivante). Chaque dossier porte une section VII (verdicts) et VIII (ce que la réparation a fermé) ; bilan AXES-2026-09-03.md. Environ 170 chaînes posées dans les cinq langues, les chaînes assemblées refondues en parties traduisibles, le pli de tt() sait couper « : », le voile à froid parle six langues. Suite : 1 033 fichiers / 13 819 tests, zéro expected fail. Commits 91497602, 66e32198. Le nettoyage de la production (plan:index 18 → 9 tags, taux « 1 » du témoin) appliqué par Wilfrid, K-1444 close.
+Puis la batterie des axes, jouée EN MACHINE par vingt-six agents, un par Revier, sur les portes réelles (react-dom/server quand l'écran était nécessaire) : 520 rubriques rendues (490 jouées, 27 à l'écran, 3 sans objet), 97 défauts mesurés, 78 réparés après une vague de treize agents de réparation (Stundenzettel au centime, cascades du retrait d'un Mitarbeiter, Gruppenschulung « alle » à la porte du planning, radar du matériel en jours de Berlin, index des fichiers sous cent dépôts simultanés, une seule demande par Schicht, file hors ligne liée au compte, droit retiré actif sur la session vivante). Chaque dossier porte une section VII (verdicts) et VIII (ce que la réparation a fermé) ; bilan AXES-2026-09-03.md. Environ 170 chaînes posées dans les cinq langues, les chaînes assemblées refondues en parties traduisibles, le pli de tt() sait couper « : », le voile à froid parle six langues. Suite : 1 033 fichiers / 13 819 tests, zéro expected fail. Commits 91497602, 66e32198. Le nettoyage de la production (plan:index 18 → 9 tags, taux « 1 » du témoin) appliqué par le propriétaire, K-1444 close.
 
 LEÇONS : un verdict par lecture ne vaut rien, on rejoue ; les bancs A8 épinglent la dette de traduction comme un fait, et rougissent le jour où elle est payée — la consigne doit dire d'avance que la dette se retourne en preuve ; une API 500/529 tue les agents en vol, un message les reprend avec leur contexte ; le savoir du moteur (digest du greffier, contrat) doit suivre le jour même, sinon la série remesure ce qui est prouvé.
 
@@ -6465,12 +6465,12 @@ Le soir : le moteur reste en STOP et des agents jouent son rôle ici — couloir
 
 ## 04.09.2026, nuit (01 h → 06 h) — construire ce qui manquait, puis fermer
 
-Wilfrid a vu à l'écran une demande de carburant tranchée qu'aucun bouton ne permettait de reprendre : « il y a des écrans et des fonctions manquantes, et beaucoup de situations exactement semblables ». Deux audits en lecture (SZENARIEN-100-BILDSCHIRME.md : 86 fonctions sans écran ; ENTSCHEIDUNGEN-OHNE-RUECKWEG-2026-09-04.md : ~175 décisions sans retour) et une règle tranchée sur recommandation : toute décision reste RÉVISABLE par un rôle habilité, avec motif obligatoire, Verlauf avant/après, cloche au demandeur, verrou du mois clos.
+le propriétaire a vu à l'écran une demande de carburant tranchée qu'aucun bouton ne permettait de reprendre : « il y a des écrans et des fonctions manquantes, et beaucoup de situations exactement semblables ». Deux audits en lecture (SZENARIEN-100-BILDSCHIRME.md : 86 fonctions sans écran ; ENTSCHEIDUNGEN-OHNE-RUECKWEG-2026-09-04.md : ~175 décisions sans retour) et une règle tranchée sur recommandation : toute décision reste RÉVISABLE par un rôle habilité, avec motif obligatoire, Verlauf avant/après, cloche au demandeur, verrou du mois clos.
 
-Ronde 6 (commit 045716cc) : sept constructeurs par module + la garde G8 (chaque porte d'écriture doit avoir un appelant d'écran ; 261 portes, 9 rouges) ; 57 écrans et portes de retour, chacun avec son banc (porte sur le magasin en mémoire, refus sans droit, refus mois clos, Verlauf et cloche relus, composant rendu). Ronde 7 (commit 08ee83f2) : neuf constructeurs sur les 82 reliquats nommés (RUNDEN/ronde-6-offen.md), les 9 portes G8, la matrice des droits (ln, einsatz_freigabe, stamm pour le teamleiter), la file hors ligne (abandon tracé, Papierkorb), et deux instruments : l'Œil (cellule handy bistable : la preuve de l'image zéro était lue AVANT le seek ; corrigé, cinq laufs identiques, pixel-diff.mjs au dépôt) et SCHIRM (la sonde du refus clique et lit la boîte au lieu de lire `disabled` au repos). G8 VERT (282 portes). Registre : 8 clefs ouvertes, dont deux qui attendent Wilfrid (compte Mitarbeiter de test, reset).
+Ronde 6 (commit 045716cc) : sept constructeurs par module + la garde G8 (chaque porte d'écriture doit avoir un appelant d'écran ; 261 portes, 9 rouges) ; 57 écrans et portes de retour, chacun avec son banc (porte sur le magasin en mémoire, refus sans droit, refus mois clos, Verlauf et cloche relus, composant rendu). Ronde 7 (commit 08ee83f2) : neuf constructeurs sur les 82 reliquats nommés (RUNDEN/ronde-6-offen.md), les 9 portes G8, la matrice des droits (ln, einsatz_freigabe, stamm pour le teamleiter), la file hors ligne (abandon tracé, Papierkorb), et deux instruments : l'Œil (cellule handy bistable : la preuve de l'image zéro était lue AVANT le seek ; corrigé, cinq laufs identiques, pixel-diff.mjs au dépôt) et SCHIRM (la sonde du refus clique et lit la boîte au lieu de lire `disabled` au repos). G8 VERT (282 portes). Registre : 8 clefs ouvertes, dont deux qui attendent le propriétaire (compte Mitarbeiter de test, reset).
 
-La session a posé 450 traductions et 56 règles CSS, aligné les bancs qui épinglaient l'état d'avant (n297, K-1755, K-1730, n337, R18 A8, familie17, n302, n303, R26 : le Verlauf ne pèse pas dans la photo de sauvegarde), relevé l'encre ambre à la source (K-1902). Suite : 1 126 fichiers / 14 675 tests verts. Une migration ÉCRITE attend le geste de Wilfrid : 20260904120000_r7_kosten_zuordnung_zuruecksetzen.
+La session a posé 450 traductions et 56 règles CSS, aligné les bancs qui épinglaient l'état d'avant (n297, K-1755, K-1730, n337, R18 A8, familie17, n302, n303, R26 : le Verlauf ne pèse pas dans la photo de sauvegarde), relevé l'encre ambre à la source (K-1902). Suite : 1 126 fichiers / 14 675 tests verts. Une migration ÉCRITE attend le geste de le propriétaire : 20260904120000_r7_kosten_zuordnung_zuruecksetzen.
 
 LEÇONS : une ronde de construction laisse toujours une dette de session (i18n, CSS, libellés AKTION, bancs de dette) — la lister d'avance ; un `var(--x)` jamais déclaré passe le lint et n'habille rien : la palette est `${C.x}` ; un scanner de bancs attrape un `frage({` dans un commentaire ; un journal qui grandit à chaque geste ne doit pas peser dans une photo comparée « plus lourde gagne ».
 
-Ensuite : ronde 8 (couloirs A/B/C, Porte, mesure des dernières clefs à l'écran), référentiel de l'Œil, Porte --deploy, puis les 100 scénarios terrain dans l'app, puis le reset (Wilfrid).
+Ensuite : ronde 8 (couloirs A/B/C, Porte, mesure des dernières clefs à l'écran), référentiel de l'Œil, Porte --deploy, puis les 100 scénarios terrain dans l'app, puis le reset (le propriétaire).

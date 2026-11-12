@@ -83,7 +83,7 @@
   },
   "interdits_tenus": "Aucune production, aucun compte staging, aucun deploiement, aucune migration ecrite ni appliquee, aucun coffre, aucun scripts/v10 --help ni option inconnue. Aucun rouge masque : aucune assertion retiree ni affaiblie, aucun skip/todo/it.fails, aucun timeout hausse, aucune valeur de repli qui cache, aucun oracle, fixture, snapshot ou registre regenere, aucun KRITERIEN ni exemption du Gate Sweep touches, src/diagnose non edite. Aucune ligne dans src/lib, src/legacy/App.jsx ou src/styles.js. src/modules/bestaetigung/components/UnbestaetigtBoard.jsx, tenu par la fenetre voisine depuis l'accord du 21.10 12h20, non touche.",
   "bloque": [],
-  "prochaine_action": "Aucune. L ecart a son verdict, le routage est rendu, la branche est poussee. La session se ferme — regle de Wilfrid : pas d agent ouvert sans travail en main.",
+  "prochaine_action": "Aucune. L ecart a son verdict, le routage est rendu, la branche est poussee. La session se ferme — regle de le propriétaire : pas d agent ouvert sans travail en main.",
   "famille_fuhrpark_01": {
     "origine": "ABW-FUHRPARK-01, prouve a l ecran du staging par le train Fuhrpark (trois ecrans), corrige par O6 en 536eb7bf8. Cause : fuhrpark/hooks.js:24-33, l emballage d action rend la main apres avoir seulement DEMANDE une relecture.",
     "critere_applique": "les DEUX moities. (1) un geste d ecriture qui rend la main avant que la relecture de la liste affichee soit faite ; (2) un ECRAN qui enchaine sur ce retour. Et, pour un correctif, une troisieme condition de la maison : un rouge pour la bonne raison, prealable (CONSIGNES §9 point 3).",

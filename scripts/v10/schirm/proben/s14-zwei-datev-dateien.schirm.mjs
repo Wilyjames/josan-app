@@ -156,7 +156,7 @@ export const probe = {
     //  de la paie fabriquent un Blob et le remettent au navigateur — aucune ne
     //  DEPOSE de piece dans la maison. La cellule « Dateien/Postfach : 2
     //  fichiers, pas 4 » n'a donc aucun ecran ou se lire, et ce manque est
-    //  rendu a Wilfrid en `offen` plutot que chasse indefiniment ici.
+    //  rendu a le propriétaire en `offen` plutot que chasse indefiniment ici.
     //  CE QUI EXISTE ET SE LIT : le Verlauf, que le tableau d'impact du
     //  scenario nomme lui aussi (« Verlauf | 3 lignes | domaine lohn |
     //  buero.abgeschlossen · 2 × datev.exportiert avec le nom du fichier »).
@@ -189,7 +189,7 @@ export const probe = {
       bildschirm: "aucun — le seul Postfach de la maison est le Baustellen-Postfach (dossier d'UN chantier)",
       knopf: "n/a",
       gelesen: "les huit portes d'export de la paie remettent un Blob au navigateur ; aucune ne depose de piece dans la maison",
-      verdikt: "non jouee : le lieu n'existe pas — rendu en offen (decision de Wilfrid), pas une navigation ratee",
+      verdikt: "non jouee : le lieu n'existe pas — rendu en offen (decision de le propriétaire), pas une navigation ratee",
     });
 
     o.mesure("s14_akte", akte);

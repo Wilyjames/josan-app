@@ -4,8 +4,8 @@
 
 ## L'ordre, vérifié à la source
 
-`38267cb2f`, §0 bis, 23.10.2026 à 04 h 43 — **mots de Wilfrid** (le texte le dit
-de lui-même : « ORDRE DE WILFRID (ses mots) »), point (1) :
+`38267cb2f`, §0 bis, 23.10.2026 à 04 h 43 — **mots de le propriétaire** (le texte le dit
+de lui-même : « ORDRE DE LE PROPRIÉTAIRE (ses mots) »), point (1) :
 
 > Unterkunft décidée dans le Wochenplan, tâche « chercher le logement » chez le
 > Unterkunft-Manager, « Unterkunft freigegeben » dans les infos du salarié (A15)

@@ -33,7 +33,7 @@ async function spure(e) {
 // retours ouverts (warueck), les cas ouverts (planungsfaelle) et les relances (erinner). Sous
 // cette porte (verwaltung), le serveur REFUSE ces magasins à la Verwaltung (mesure PGlite
 // fix31) : un repli qui les écrit ne sert à rien, et la matrice des droits demanderait de les
-// ouvrir à la Verwaltung — un élargissement, décision de Wilfrid, PAS ici.
+// ouvrir à la Verwaltung — un élargissement, décision de le propriétaire, PAS ici.
 // Le retour ouvert (warueck, revue A1) reste : sa paire (state:warueck, verwaltung) est posée
 // en prod (20261111400000) et la garde des parts le refuse quand même à la Verwaltung.
 // conf2 (la paie) passe D'ABORD, et un refus sur warueck ne l'empêche plus.

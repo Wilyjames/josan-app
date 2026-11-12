@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · UN MOT NE SE COUPE PAS EN DEUX.
 //
-//  13.09.2026, ordre de Wilfrid : « corrige également tous les endroits qui ont
+//  13.09.2026, ordre de le propriétaire : « corrige également tous les endroits qui ont
 //  ce genre de défaut dans l'app », capture à l'appui — la matrice
 //  « ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN », où la pastille de blocage
 //  s'affichait « GESPERR / T FÜR / BÜP ».

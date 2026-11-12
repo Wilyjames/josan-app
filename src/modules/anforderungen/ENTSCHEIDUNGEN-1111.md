@@ -1,4 +1,4 @@
-# Anforderungen — Entscheidungen der Revue vom 11.11.2026 (Delegation von Wilfrid, 10.11)
+# Anforderungen — Entscheidungen der Revue vom 11.11.2026 (Delegation von le propriétaire, 10.11)
 
 Jede Entscheidung folgt der vorsichtigsten Empfehlung: sie ändert am wenigsten, was jedes Profil sieht und tun kann,
 verliert keine Daten und lässt sich mit einem Commit zurücknehmen.
@@ -23,4 +23,4 @@ verliert keine Daten und lässt sich mit einem Commit zurücknehmen.
    (`einreichen`) : nach erfolgreichem Schreiben, best-effort und ohne den Fluss zu blockieren, die offene Anforderung
    gleichen Typs des Mitarbeiters (`team_fuer_dich_lesen().offen`, `typ` = `tankbeleg_anfordern` bzw. `ln_anfordern`,
    älteste Frist zuerst) mit `anforderungenRepository.antworten(id, { beleg: <transaktionId | fileId> })` beantworten.
-   Hinter einem Schalter AUS (`app_config`, Muster docs/schalter/*.md) — POUR WILFRID, wenn er ihn einschalten will.
+   Hinter einem Schalter AUS (`app_config`, Muster docs/schalter/*.md) — POUR LE PROPRIÉTAIRE, wenn er ihn einschalten will.

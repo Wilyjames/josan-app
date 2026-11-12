@@ -1,7 +1,7 @@
 // ============================================================
 //  A4 · LA SAP-NUMMER ET LA SHARE-ID SUR LA FICHE D'INFORMATION DU MA.
 //
-//  Ordre de Wilfrid (23.10, 04 h 43, §0 bis point 3) ; son mot d'origine
+//  Ordre de le propriétaire (23.10, 04 h 43, §0 bis point 3) ; son mot d'origine
 //  (CONSIGNES:276) : « le sap nummer et le share id doivent se retrouver sur
 //  la fiche d info de CHAQUE mitarbeiter » — chaque, donc pas de porte
 //  `nurVoll` : le Helfer les lit comme le Sakra. L'Einsatz les porte déjà
@@ -10,7 +10,7 @@
 //  carte `MaSchichtInfo` les peint : deux lignes nommées, en lecture seule,
 //  libellés existants du dictionnaire (« SAP-Nr. », « Share-ID »).
 //  F2 : une valeur absente se dit absente (« — »), jamais inventée.
-//  Mot de Wilfrid 04 h 38 : le SAP VOYAGE à la copie de semaine, la
+//  Mot de le propriétaire 04 h 38 : le SAP VOYAGE à la copie de semaine, la
 //  Share-ID non (App.jsx:2695, à O1, aucune ligne à changer) — la carte
 //  d'une semaine copiée dit donc SAP gardé, Share « — », clause ④.
 // ============================================================
@@ -86,7 +86,7 @@ describe("A4 · ③ une valeur absente n'est pas peinte (03.11) — jamais inven
   });
 });
 
-describe("A4 · ④ la semaine copiée dit vrai (mot de Wilfrid 04 h 38) : SAP gardé, Share-ID vidée", () => {
+describe("A4 · ④ la semaine copiée dit vrai (mot de le propriétaire 04 h 38) : SAP gardé, Share-ID vidée", () => {
   it("sap présent + shareId vide — la carte montre le SAP, pas de ligne Share (03.11)", () => {
     const html = karte(modellFuer("Hugo Helfer", woche({ shareId: "" })));
     expect(zeile(html, "ma-schicht-sap")).toContain("SAP-4711");

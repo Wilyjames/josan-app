@@ -38,7 +38,7 @@ Revue 48 · périmètre `src/modules/zeitbefund` · bancs neufs dans `src/__test
 | f18b5f769e | n° 2 | 14 h : l'app demande sans bloquer, dans toutes les vues (Sakra compris) ; la porte ne refuse jamais une saisie Sakra/Mitarbeiter (« offen », non payée) |
 | c4492d487d | P032-6 | « Planzeiten übernehmen » saute une Schicht à venir avec son motif, rien n'est écrit |
 
-## Décisions tranchées (délégation de Wilfrid, coordinateur)
+## Décisions tranchées (délégation de le propriétaire, coordinateur)
 
 - **n° 2 :** seuil de vraisemblance d'une Ist = 14 h (`IST_PLAUSIBEL_MAX_MINUTEN`, dans `logic.js`). Au-delà, l'app pose la question et ne bloque pas. Le même seuil vaut pour toutes les saisies.
 - **n° 27 :** D3 et D1, tels qu'écrits dans le tableau ci-dessus.

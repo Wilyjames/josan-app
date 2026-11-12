@@ -503,7 +503,7 @@
 <li>Écran Mitteilungen → le fil se filtre par <span class="k">ROLE_TOPICS[drole] || Object.keys(TOPICS)</span> (roles.js:643-645) — et <span class="k">ROLE_TOPICS.statistiker = []</span>, un tableau VIDE, donc TRUTHY : le repli sur « tous les sujets » ne s'applique jamais à lui (contrairement à un profil totalement inconnu de la table).</li>
 </ol></dd>
 <dt>Ce que voit l'autre côté</dt><dd>Aucun message « allgemein », « problem », « lohn », « kraftstoff », « material » ou « ln » ne lui parvient par ce canal — les cloches <span class="k">notificationsRepository.sende</span> ciblées <span class="k">an:"dispo:statistiker"</span> (Kosten-Zuordnung, Entscheidungen, Wirtschafts-Regeln) restent, elles, un canal complètement distinct et actif.</dd>
-<dt>Et ensuite</dt><dd>Rien — c'est un état stable, documenté comme un choix possible dans le code (« Zéro sujet (comme le Statistiker) reste possible — c'est la seule part que le banc laisse à Wilfrid »).</dd>
+<dt>Et ensuite</dt><dd>Rien — c'est un état stable, documenté comme un choix possible dans le code (« Zéro sujet (comme le Statistiker) reste possible — c'est la seule part que le banc laisse à le propriétaire »).</dd>
 <dt>Bords</dt><dd>Aujourd'hui l'app NE FAIT PAS lire au Statistiker le moindre fil de Mitteilungen par sujet — seul le Showroom (messagerie directe) et les cloches ciblées le relient aux autres profils.</dd>
 <dt>Sources</dt><dd><span class="k">src/lib/roles.js:621-645</span></dd>
 </dl>

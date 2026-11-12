@@ -23,7 +23,7 @@
 //     `name: d.fname || typLabel`) et que la Vorlage d Urlaub affiche
 //     (« 📎 <fname> »). La recette le RETROUVE par lui.
 //
-//   ③ LA SEQUENCE FINALE (levee de l ordre du 13.09 par Wilfrid, 23.09 :
+//   ③ LA SEQUENCE FINALE (levee de l ordre du 13.09 par le propriétaire, 23.09 :
 //     sauvegarde, destructeurs, restauration — staging seulement). Un geste
 //     sans porte de retour s y joue en DEUX TEMPS : `spielen` pose et relit
 //     pendant la fenetre, `nachlesen` relit APRES la restauration que la

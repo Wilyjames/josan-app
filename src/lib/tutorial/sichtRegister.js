@@ -1,6 +1,6 @@
 // ============================================================
 //  TUTORIAL · LE REGISTRE DÉRIVÉ PAR VUE ET PAR MODULE, ET LE DRAPEAU.
-//  (LAUF 4, lot K16, phase 1 ; ordre de Wilfrid du 12.10.2026 : « Ces pages
+//  (LAUF 4, lot K16, phase 1 ; ordre de le propriétaire du 12.10.2026 : « Ces pages
 //  de tutoriel doit etre totalement supprimé de chaque profil et doit etre
 //  remplacer par un tutoriel interactif integrer a chaque ecrant.. » ;
 //  concept docs/KONZEPT-TUTORIAL-INTEGRIERT-2026-10-12.md, sections 2 et 7.)
@@ -26,7 +26,7 @@ export const INTEGRIERT_KEY = "josan:tutorial:integriert";
 
 /** Le drapeau du tutoriel intégré, sur CET appareil.
  *
- *  05.11.2026 · PHASE 2, ordre de Wilfrid : « ça ne doit pas être un module
+ *  05.11.2026 · PHASE 2, ordre de le propriétaire : « ça ne doit pas être un module
  *  séparé mais un tutoriel qui vit sur chaque écran ». LE DRAPEAU EST OUVERT :
  *  l'amorce se montre sur chaque écran de chaque profil. Il ne se FERME que
  *  par un « 0 » écrit exprès sur cet appareil (les joueurs de recette qui
@@ -64,7 +64,7 @@ export function sichtRegister() {
   return out;
 }
 
-/** La carte module → identifiants de chapitres (précision de Wilfrid du
+/** La carte module → identifiants de chapitres (précision de le propriétaire du
  *  12.10 : l'unité d'organisation est le module). Un chapitre sans module
  *  se range sous `(ohne Modul)` au lieu de disparaître. */
 export function modulRegister() {

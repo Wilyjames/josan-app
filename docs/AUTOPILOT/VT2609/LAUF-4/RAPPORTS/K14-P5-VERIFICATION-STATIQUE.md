@@ -1,6 +1,6 @@
 # Porte 3 de F, vérification statique des ouvertures P5
 
-Ordre de Wilfrid relayé par la coordination : pré-vérifier EN STATIQUE les ouvertures « proposées non prouvées » de M3 (P5-A-OUVRIR.json, porte_3), sans navigateur, par le résolveur de cascade et le grep par contenu. M3 joue en vif en parallèle, la convergence se fait via la coordination.
+Ordre de le propriétaire relayé par la coordination : pré-vérifier EN STATIQUE les ouvertures « proposées non prouvées » de M3 (P5-A-OUVRIR.json, porte_3), sans navigateur, par le résolveur de cascade et le grep par contenu. M3 joue en vif en parallèle, la convergence se fait via la coordination.
 
 ## Le périmètre réel
 

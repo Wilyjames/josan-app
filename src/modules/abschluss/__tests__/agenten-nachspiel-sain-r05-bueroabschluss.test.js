@@ -1,7 +1,7 @@
 // ============================================================
 //  R05 · REJEU DES SEPT « SAINS » DU VERROU DU BUREAU
 //
-//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Wilfrid). Sept preuves du
+//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de le propriétaire). Sept preuves du
 //  dossier R05 ont ete declarees saines le 02.09 « par lecture des sources » :
 //  la double pose refusee, le mois mal forme refuse, le treizieme mois refuse,
 //  le mois mal forme qui ne laisse aucune clef derriere lui, le verrou qui

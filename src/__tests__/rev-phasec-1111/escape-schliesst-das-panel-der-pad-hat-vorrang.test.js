@@ -1,5 +1,5 @@
 // ============================================================
-//  REV-PHASEC 2 (11.11.2026) — D1 TRANCHÉ (délégation de Wilfrid du 10.11) :
+//  REV-PHASEC 2 (11.11.2026) — D1 TRANCHÉ (délégation de le propriétaire du 10.11) :
 //  Échap ferme le panneau de la phase C (Akte, Dokument, Checkliste,
 //  Kontrolle) comme « Schließen » ; le pad de signature, une fenêtre ouverte
 //  par-dessus et un champ de saisie gardent la touche.

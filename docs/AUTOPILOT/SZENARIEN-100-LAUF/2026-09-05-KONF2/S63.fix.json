@@ -31,7 +31,7 @@
   "offen": [
     {
       "was": "Faut-il OFFRIR le constat depuis la Präsenz-Kontrolle elle-même (un « ✗ Nicht durchgeführt » avec ses six motifs, sur la ligne de l'homme) au lieu de renvoyer vers « BEENDETE SCHICHTEN » ?",
-      "chiffres": "Je ne l'ai PAS construit, et je dis pourquoi : convertir un `abwesend` en `nicht_durchgefuehrt` exige de CHOISIR un `grundId` parmi les six, et « Krank gemeldet » / « Nicht erschienen (ohne Abmeldung) » sont moralement opposés — S-072 a déjà tranché pour la maison : « nommer n'est pas condamner, encore faut-il que quelqu'un ait nommé » ; la maison ne pose pas une pénalité (−5 à la note, la paie retirée) qu'aucun humain n'a signée. Aujourd'hui le geste coûte : descendre au panneau du dessus, retrouver la ligne, ouvrir le motif. QUESTION POUR WILFRID : dupliquer le bouton (le même appel, la même boîte, le même Pflicht — aucune règle allégée, un raccourci d'écran), ou garder UN seul endroit où l'argent se tranche ? Je recommande de dupliquer le bouton, pas la règle."
+      "chiffres": "Je ne l'ai PAS construit, et je dis pourquoi : convertir un `abwesend` en `nicht_durchgefuehrt` exige de CHOISIR un `grundId` parmi les six, et « Krank gemeldet » / « Nicht erschienen (ohne Abmeldung) » sont moralement opposés — S-072 a déjà tranché pour la maison : « nommer n'est pas condamner, encore faut-il que quelqu'un ait nommé » ; la maison ne pose pas une pénalité (−5 à la note, la paie retirée) qu'aucun humain n'a signée. Aujourd'hui le geste coûte : descendre au panneau du dessus, retrouver la ligne, ouvrir le motif. QUESTION POUR LE PROPRIÉTAIRE : dupliquer le bouton (le même appel, la même boîte, le même Pflicht — aucune règle allégée, un raccourci d'écran), ou garder UN seul endroit où l'argent se tranche ? Je recommande de dupliquer le bouton, pas la règle."
     },
     {
       "was": "Verlauf — les noms d'action attendus par le cahier S63 (`kontrolle_nicht_durchgefuehrt`, `notif_bestaetigt`)",
@@ -43,7 +43,7 @@
     },
     {
       "was": "Le bandeau de clôture promet toujours « … und die Anwesenheiten dieser Schicht werden gesperrt und gehen so in den Lohn »",
-      "chiffres": "Cette phrase existe traduite dans les six langues (i18n.auto.js). Elle n'est vraie QUE PARCE QUE la garde ci-dessus existe désormais : au moment où la clôture passe, tout `abwesend` porte un constat, et c'est le constat qui va au Lohn. Si Wilfrid retire la garde, la phrase redevient un mensonge — et il faudra alors la réécrire (une clé traduite à remplacer dans six langues). Je la laisse telle quelle : réécrire une clé traduite pour la rendre vraie autrement coûterait plus que la garde qui la rend vraie."
+      "chiffres": "Cette phrase existe traduite dans les six langues (i18n.auto.js). Elle n'est vraie QUE PARCE QUE la garde ci-dessus existe désormais : au moment où la clôture passe, tout `abwesend` porte un constat, et c'est le constat qui va au Lohn. Si le propriétaire retire la garde, la phrase redevient un mensonge — et il faudra alors la réécrire (une clé traduite à remplacer dans six langues). Je la laisse telle quelle : réécrire une clé traduite pour la rendre vraie autrement coûterait plus que la garde qui la rend vraie."
     }
   ],
 

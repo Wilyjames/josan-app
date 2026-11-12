@@ -1,7 +1,7 @@
 // ============================================================
 //  ROLLEN · q26 — LE COMPTE MITARBEITER QUI EXISTE SANS EXISTER.
 //
-//  CE QUI L'A FAIT NAÎTRE. K-1334 (décision de Wilfrid, 02.09) : « OUI, créer
+//  CE QUI L'A FAIT NAÎTRE. K-1334 (décision de le propriétaire, 02.09) : « OUI, créer
 //  un compte Mitarbeiter de test connectable », pour rejouer enfin l.238 (le
 //  Stepper Kraftstoff-Anfrage sur un véhicule au TÜV expiré), écran resté
 //  injouable depuis K-0110 faute d'une session Mitarbeiter propre.

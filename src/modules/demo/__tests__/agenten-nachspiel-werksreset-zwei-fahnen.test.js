@@ -4,7 +4,7 @@
 //  (demo/global.js `werksReset`).
 //
 //  POURQUOI CE BANC EXISTE. Le 02-03.09 le cas a été écarté à la LECTURE :
-//  « DiagnoseView grise le bouton tant que `istGlobalDemo()` est vrai ». Wilfrid
+//  « DiagnoseView grise le bouton tant que `istGlobalDemo()` est vrai ». le propriétaire
 //  n'accepte plus un verdict rendu à la lecture. On ne relit donc pas l'écran :
 //  on MET LES DEUX DRAPEAUX EN DÉSACCORD à la main (local levé, serveur baissé —
 //  c'est l'état exact que le scénario décrit) et ON APPELLE `werksReset`. Puis

@@ -1,5 +1,5 @@
 // ============================================================
-//  07.11.2026 · ORDRE DE WILFRID (hotfix prod) — « la modification ne doit
+//  07.11.2026 · ORDRE DE LE PROPRIÉTAIRE (hotfix prod) — « la modification ne doit
 //  pas effacer ce qui avait déjà été envoyé ». Cas Frank (KW46) : plan envoyé
 //  16:30Z, confirmé ; à 16:36Z l'Einsatzleitung retire un AUTRE collègue du
 //  même Kasten → planStand date tout le Kasten-jour → ses 4 Schichten

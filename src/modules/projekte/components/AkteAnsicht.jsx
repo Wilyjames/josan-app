@@ -237,7 +237,7 @@ export default function AkteAnsicht({
   const DURCH_ABFRAGE = { queryKey: ["durchfuehrung"], queryFn: () => sGet(DURCH_KEY, null) };
   const VERLAUF_ABFRAGE = akteVerlaufAbfrage(bund);   // AUD-X-002 (05.11.2026) : la période de l'Akte, pas le journal entier (akteVerlaufAbfrage.js)
   const qualisQ = useQuery({ ...QUALIS_ABFRAGE, enabled: probeBedarf });
-  // LES TROIS DERNIÈRES SOURCES (01.10, ordre de Wilfrid). `undefined` veut
+  // LES TROIS DERNIÈRES SOURCES (01.10, ordre de le propriétaire). `undefined` veut
   // dire PAS ENCORE LU, et chaque ligne de l'examen le dira (n°450).
   const durchQ = useQuery({ ...DURCH_ABFRAGE, enabled: probeBedarf });
   // 12.10.2026 · n°484 — LA FENÊTRE VIVE SE DEMANDE AU LECTEUR. Elle s'écrit

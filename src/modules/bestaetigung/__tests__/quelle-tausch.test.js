@@ -12,7 +12,7 @@
 //   ⑦ et MA-05 ne peut pas rattraper — son clic est refusé :
 //      « Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung ».
 //
-//  La règle du ⑦ est JUSTE (Wilfrid, 11.08). Le défaut n'est pas la porte :
+//  La règle du ⑦ est JUSTE (le propriétaire, 11.08). Le défaut n'est pas la porte :
 //  c'est que personne ne la franchissait à la place du repreneur, alors qu'il
 //  avait dit oui et que l'Einsatzleitung venait précisément d'agir.
 //

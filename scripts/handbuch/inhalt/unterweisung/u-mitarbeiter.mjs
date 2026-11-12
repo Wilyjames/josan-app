@@ -22,7 +22,7 @@ export default {
 
   // ------------------------------------------------------------
   //  11.09.2026 — LA PREUVE N'EST PAS UNE SIGNATURE, C'EST UNE LISTE.
-  //  Wilfrid : « ils ont eu une Fern-Unterweisung, ici les Mitarbeiter ne
+  //  le propriétaire : « ils ont eu une Fern-Unterweisung, ici les Mitarbeiter ne
   //  peuvent pas signer, il y a juste une Bestätigung comme quoi ils ont
   //  suivi la Fern-Unterweisung. » La derniere page de CE document ne porte
   //  donc pas douze lignes vides, mais les quarante-quatre noms de ceux qui

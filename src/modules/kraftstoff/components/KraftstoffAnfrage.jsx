@@ -19,7 +19,7 @@ import { kurzLinkPunkt } from "../../../lib/kartenlink.js";
 import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig, fahrtenBis, tageDerSchicht, wegeSumme, betragFuerFahrten, anfrageFuerSchicht } from "../logic.js";
 // Bloc 17 : validation d'adresse réelle (Nominatim/OSM, Allemagne).
 import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt } from "../../../lib/geo.js";
-// ORDRE DE WILFRID (23.10, §0 bis) : « le systeme doit etre capable de tirer
+// ORDRE DE LE PROPRIÉTAIRE (23.10, §0 bis) : « le systeme doit etre capable de tirer
 // l adresse de ce qui est ecrit ». AUCUNE AUTORITE NEUVE — la proposition
 // (recherche a la sortie du champ/Entrée, jamais à chaque frappe ; le
 // remplacement n'est qu'un geste) est déjà construite et déjà testée par
@@ -27,7 +27,7 @@ import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt } fro
 import { AdressVorschlag } from "../../einsatzsteuerung/components/AdressenErfassen.jsx";
 import { schaetzeRoute } from "../km.js";
 import { useKraftstoff, useFahrzeuge, useMeineSchichten, VERBRAUCH_REGELN_QK } from "../hooks.js";
-// ORDRE DE WILFRID (24.10) — la Weg-Toleranz du Vorschlag : une RÈGLE lue au
+// ORDRE DE LE PROPRIÉTAIRE (24.10) — la Weg-Toleranz du Vorschlag : une RÈGLE lue au
 // repository (même clé de cache que le Leitstand, aucune seconde autorité),
 // appliquée par le fabricant unique (logic.js#betragVorschlag), jamais en dur.
 import { useQuery } from "@tanstack/react-query";
@@ -37,7 +37,7 @@ import { wegToleranzWert, wegToleranzHinweis } from "../wegToleranz.js";
 // qu'avec sa règle lue (vorschlagRegel.js), jamais avant.
 import { vorschlagMitRegel } from "../vorschlagRegel.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
-// DÉCISION n°11 DE WILFRID (05.09.2026) — l'étape ④ ne se contente plus
+// DÉCISION n°11 DE LE PROPRIÉTAIRE (05.09.2026) — l'étape ④ ne se contente plus
 // d'avertir : elle REFUSE un véhicule sans TÜV valable, du même mot et avec
 // la même date que la porte du dépôt (`kraftstoff/repository.js#tuevTor`).
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js"; import { startVorschlag } from "../startVorschlag.js"; import { netzGesperrt } from "../../../lib/demoWeltNetz.js"; // V-12 / V-13
@@ -371,7 +371,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     verbrauchL100: verbrauch, preisEurL: preis, regeln: regelnQ.data }); const vorschlag = mehrfach ? betragFuerFahrten(betragJeFahrt, fahrten) : betragJeFahrt; // cs4n : 1 trajet × N
 
   // ============================================================
-  //  DÉCISION n°11 DE WILFRID (05.09.2026) — LE TÜV REFUSE, IL N'AVERTIT PLUS.
+  //  DÉCISION n°11 DE LE PROPRIÉTAIRE (05.09.2026) — LE TÜV REFUSE, IL N'AVERTIT PLUS.
   //
   //  L'écran disait déjà tout (« ⛔ TÜV abgelaufen — bitte melden », étapes ④
   //  et ⑤) et laissait partir la demande : l'homme lisait un avertissement,
@@ -850,7 +850,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             onKeyDown={adrAbgeschlossen("schicht-ziel")} />
           <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuchSignal["schicht-ziel"] || 0} tt={tt}
             suchen={adresseSuchen} onUebernehmen={(a) => patch({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.manuell })} />
-          {/* Ordre de Wilfrid, 23.10 (§0 bis point 7, A3) : « ca doit proposer
+          {/* Ordre de le propriétaire, 23.10 (§0 bis point 7, A3) : « ca doit proposer
               le treffpunkt qui est lier au chantier ». Un GESTE, jamais un
               remplissage silencieux — comme le bouton « Adresse aus dem
               Profil übernehmen » juste au-dessus. */}

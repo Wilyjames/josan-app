@@ -2,7 +2,7 @@
 
 ## Worum es geht
 Parcours 029 / 030 : die Einsatzleitung öffnet Stammdaten und liest « Sie können hier ändern: Parameter, Mitarbeiter ».
-`src/lib/roles.js` l.279 sagt dagegen (Wilfrid, §0 bis) : « le einsatzleiter doit pouvoir voir les stammdaten » — LECTURE ;
+`src/lib/roles.js` l.279 sagt dagegen (le propriétaire, §0 bis) : « le einsatzleiter doit pouvoir voir les stammdaten » — LECTURE ;
 die Schrift des Registers bleibt beim Bereich « verwaltung ». Ursache : `stammGruppeDarf` (roles.js l.966) gab die Gruppen
 `stamm` (Parameter) und `mitarbeiter` jedem Profil, das den Bereich `plan` schreibt — Spiegel dessen, was der Server annimmt.
 

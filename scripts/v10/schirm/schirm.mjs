@@ -54,7 +54,7 @@
 //      et c'est SCHIRM — pas le couloir — qui ouvre les pages.
 //    · LA CAMPAGNE DES AGENTS EST FINIE : 245 defauts mesures le 02.09,
 //      194 puis 146 preuves reparees, 37 puis 39 devenues SAINES, 31
-//      regles tranchees par Wilfrid (docs/AUTOPILOT/V10/
+//      regles tranchees par le propriétaire (docs/AUTOPILOT/V10/
 //      ENTSCHEIDUNGEN-31-2026-09-03.md, AGENTEN-V10-NACHT-2026-09-03.md).
 //      Base a 57 migrations, garde VERTE. Suite : 790 fichiers, ~10 990
 //      verts et 7 « expected fail » QUI NE SONT PAS DES ROUGES (un defaut
@@ -544,7 +544,7 @@ const ladungenZaehlen = (page, compte) => {
 // appartiennent au `finally`, sinon un lauf qui jette laisse un Chrome
 // orphelin ET l'ecluse tenue jusqu'a la sortie du processus (03.09).
 let navigateur = null;
-// 11.09.2026 — LE POOL DE NAVIGATEURS (ordre de Wilfrid : « chaque fenêtre Chrome ne
+// 11.09.2026 — LE POOL DE NAVIGATEURS (ordre de le propriétaire : « chaque fenêtre Chrome ne
 // doit plus se fermer, toutes les mesures se passent directement sur la fenêtre »).
 // Si `chrome-pool.mjs` est en vie (carte C:\Users\wilfr\JosanV10\chrome-pool.json),
 // le lanceur se CONNECTE au Chrome déjà ouvert de ce profil au lieu d'en lancer un,
@@ -588,7 +588,7 @@ let ohneMessung = false;
 try {
   if (drapeau("--serveur") && !PROD) serveur = await serveurLocal(repo, BASE);
 
-  // L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid) — LE SCHIRM AUSSI.
+  // L'ECLUSE DU NAVIGATEUR (29.08, decision de le propriétaire) — LE SCHIRM AUSSI.
   // C'est le lanceur le plus appele de la maison (dix references : la Porte
   // en P7, la ronde, les laufs). Le cabler ailleurs et pas ici laisserait
   // l'ecluse percee par sa plus grande porte : six mesureurs se relaieraient
@@ -831,7 +831,7 @@ try {
       //  SESSION, DANS LA FENETRE OU IL MESURE.
       //
       //  Depuis §1, la serie fabrique les couloirs du pool avec
-      //  --ohne-sitzung : le maitre de Wilfrid n'est plus copie, donc
+      //  --ohne-sitzung : le maitre de le propriétaire n'est plus copie, donc
       //  plus jamais deconnecte par la rotation du refresh token. Le
       //  mesureur arrive alors DEVANT LE FORMULAIRE — un fait honnete,
       //  mais qui ferait sauter toutes les sondes « sitzung » et
@@ -846,7 +846,7 @@ try {
       //  QUI Y A DROIT est tranche par une fonction PURE et testee
       //  (gemeinsam.mjs, anmeldungImFensterErlaubt) : jamais le profil
       //  MAITRE (il ne porte pas de carte de couloir : sa connexion
-      //  reste le geste de Wilfrid), jamais un couloir qui porte deja
+      //  reste le geste de le propriétaire), jamais un couloir qui porte deja
       //  une copie de session, jamais sans coffre. Et un echec ne
       //  devient PAS un vert : il devient SANS MESURE, avec le motif que
       //  le geste a rendu.

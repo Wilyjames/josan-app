@@ -2,7 +2,7 @@
 //  08.10.2026 · Wortlaut 452 : LA CHECKLISTE ET LA KONTROLLE SUIVENT LE PLAN,
 //  ET LE DERNIER ÉTAT DATÉ EST TRANCHÉ PAR LA FONCTION COMMUNE.
 //  « c est le dernier etat de modification qui est reel et tout doit se
-//  recalculer » (Wilfrid, 08.10.2026).
+//  recalculer » (le propriétaire, 08.10.2026).
 //
 //  Un banc par règle :
 //   ① le plan plus récent que la version rangée : une version neuve est à

@@ -40,7 +40,7 @@ import { useDispoPraesenzKanal, useDispoPraesenz, neuVersuchMs } from "../hooks.
 import { praesenzLeeren, praesenzJetzt } from "../praesenzSpeicher.js";
 import { praesenzNutzlast, PRAESENZ_KANAL } from "../logic.js";
 
-const ich = { email: "master@josan.local", name: "Wilfrid", kontoId: "k-master" };
+const ich = { email: "master@josan.local", name: "le propriétaire", kontoId: "k-master" };
 const profile = { "annie@josan.app": { email: "annie@josan.app", drole: "chefin", name: "Annie" } };   // Zuordnung über den Namen
 const warte = () => new Promise((f) => setTimeout(f, 0));
 const spiele = () => { for (const f of r.effekte.splice(0)) { const a = f(); if (typeof a === "function") r.aufraeumen.push(a); } };
@@ -70,7 +70,7 @@ describe("Dispo-Team · Präsenz über Realtime Presence", () => {
     await warte();
     expect(c.getrackt).toHaveLength(1);
     expect(Object.keys(c.getrackt[0]).sort()).toEqual(["ansicht", "name", "seit"]);
-    expect(c.getrackt[0]).toMatchObject({ name: "Wilfrid", ansicht: "plan" });
+    expect(c.getrackt[0]).toMatchObject({ name: "le propriétaire", ansicht: "plan" });
     expect(JSON.stringify(c.getrackt[0])).not.toContain("@");
     // eine Kollegin tritt bei
     c.state = { "k-annie": [praesenzNutzlast({ email: "annie@josan.app", name: "Annie" }, "lohn", "2026-11-03T08:00:00.000Z")] };

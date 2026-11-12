@@ -41,7 +41,7 @@
 //  chemin — ni `starten`, ni `vorbereiten`, ni `wiederholen` — qui pose un
 //  effet sans ce oui.
 //
-//  LE OUI COLLECTIF ATTEND WILFRID (§16). `SAMMEL_JA_ERLAUBT` vaut `false` :
+//  LE OUI COLLECTIF ATTEND LE PROPRIÉTAIRE (§16). `SAMMEL_JA_ERLAUBT` vaut `false` :
 //  `starten` n'autorise donc QUE l'étape noyau, et les cinq autres passent à
 //  `zu_genehmigen`, chacune avec son propre oui à donner.
 //
@@ -229,7 +229,7 @@ const kRefus = (code, extra) => ({ refus: { code, text: KETTEN_REFUS[code], ...(
  *   `ersatz_planbar` vaut `null` — NON LU, donc bloquant. On ne déclare pas
  *   quelqu'un planifiable parce qu'on n'a pas su demander.
  * `kundenregelGeprueft` : la règle client de l'étape 6 n'existe pas encore
- *   dans la maison (décision ouverte de Wilfrid). Sans jugement humain
+ *   dans la maison (décision ouverte de le propriétaire). Sans jugement humain
  *   explicite, elle vaut `null` : l'étape 6 reste bloquée et NOMME ce qui
  *   manque, au lieu d'envoyer ou de se taire.
  */
@@ -1031,7 +1031,7 @@ const _kettenRoh = {
     const kFrisch = findeK(frisch, id) || k;
     const rang = naechsterRang(kFrisch);
     // ------------------------------------------------------------
-    //  16.10.2026 · BUGS-947 (constat L14, tranché par Wilfrid) — UNE ÉTAPE
+    //  16.10.2026 · BUGS-947 (constat L14, tranché par le propriétaire) — UNE ÉTAPE
     //  DÉFAITE NE SE REJOUAIT PLUS JAMAIS DANS SON DOSSIER.
     //
     //  MESURÉ en écrivant le banc de S066-8. L'aller repose `kette.basis` sur

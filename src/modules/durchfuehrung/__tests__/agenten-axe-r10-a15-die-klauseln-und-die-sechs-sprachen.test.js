@@ -132,7 +132,7 @@ describe("R10 · A15 — les clauses du Wortlaut, jouées une par une", () => {
   });
 
   it("(136) §5.2 — les trois exigences tiennent ENSEMBLE sur un mois fermé", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-09", akteur: "Wilfrid",
+    await abschlussRepository.schliessen({ monat: "2026-09", akteur: "le propriétaire",
       rolle: "master", schnappschuss: {}, notiz: "R10 · banc du Wortlaut" });
     // ① profil autorisé
     await expect(durchfuehrungRepository.setzen({ ...basis, rolle: "mitarbeiter",
@@ -341,7 +341,7 @@ describe("R10 · transversal — les sept frontières, côté Durchführung", ()
   });
 
   it("⑤ R5 (la clôture du mois) — la Durchführung la CONSULTE, elle ne la change pas", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-09", akteur: "Wilfrid",
+    await abschlussRepository.schliessen({ monat: "2026-09", akteur: "le propriétaire",
       rolle: "master", schnappschuss: {}, notiz: "R10 · frontière" });
     const avant = await sGet("state:monatsabschluss", {});
     const k = await korrekturKontext({ schichtDatum: "2026-09-03", rolle: "master",

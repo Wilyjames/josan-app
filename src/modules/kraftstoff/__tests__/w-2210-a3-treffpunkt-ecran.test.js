@@ -1,5 +1,5 @@
 // ============================================================
-//  ORDRE DE WILFRID, 23.10 04 h 43 (§0 bis, point 7, A3) — LE TREFFPUNKT DU
+//  ORDRE DE LE PROPRIÉTAIRE, 23.10 04 h 43 (§0 bis, point 7, A3) — LE TREFFPUNKT DU
 //  CHANTIER SE PROPOSE À L'ÉCRAN DE L'ANFRAGE.
 //
 //  « ca doit donner la possibilite d ubernehmen le treffpunkt quand il s

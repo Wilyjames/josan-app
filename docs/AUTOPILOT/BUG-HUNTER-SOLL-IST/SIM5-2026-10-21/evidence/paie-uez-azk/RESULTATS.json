@@ -267,7 +267,7 @@
     "mentions_texte": []
   },
   "verdict": "AUCUNE_INSTANCE_TROUVEE",
-  "verdict_detail": "Aucun des 5/5 sujets lus avec succes ne porte de journee avec Std > 8h dans les donnees actuellement visibles sur le Nachweis (sujets non lus cette passe : 0). Impossible de prouver ou de refuter la clause ÜZ sans une telle journee -- ne PAS en fabriquer (le role lohn ne saisit pas les Istzeiten, et aucune horloge n'est truquee). A signaler : une ligne Durchfuehrung/bureau doit semer un jour reel >8h si Wilfrid veut cette preuve.",
+  "verdict_detail": "Aucun des 5/5 sujets lus avec succes ne porte de journee avec Std > 8h dans les donnees actuellement visibles sur le Nachweis (sujets non lus cette passe : 0). Impossible de prouver ou de refuter la clause ÜZ sans une telle journee -- ne PAS en fabriquer (le role lohn ne saisit pas les Istzeiten, et aucune horloge n'est truquee). A signaler : une ligne Durchfuehrung/bureau doit semer un jour reel >8h si le propriétaire veut cette preuve.",
   "note_jours_sans_baustelle_lot_a": {
     "rappel": "Lot A a mesure que les journees payees SANS chantier (absences, plancher 8h, Buero) ne remontent pas chez le statistiker -- gap connu, PAS un ecart A17 centime si rencontre ici.",
     "sujets_avec_au_moins_un_jour_sans_baustelle": []

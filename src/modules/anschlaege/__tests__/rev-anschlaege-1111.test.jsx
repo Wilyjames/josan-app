@@ -153,7 +153,7 @@ describe("REVUE anschlaege 1111", () => {
   });
 });
 
-// TRANCHÉ (délégation de Wilfrid du 10.11) — D1 et D2.
+// TRANCHÉ (délégation de le propriétaire du 10.11) — D1 et D2.
 async function bearbeiten(props, felder) {
   let baum = rendern(SchwarzesBrett, props);
   finde(baum, (e) => e.type === "button" && e.props.title === "Bearbeiten").props.onClick();

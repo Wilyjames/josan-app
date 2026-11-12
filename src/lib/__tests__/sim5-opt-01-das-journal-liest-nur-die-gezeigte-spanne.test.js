@@ -3,7 +3,7 @@
 //  UN MOIS.
 //
 //  LE POINT DE DEPART EST ECRIT ET IL EST MESURE AILLEURS QUE CHEZ MOI :
-//  ordre de Wilfrid du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) — « tout
+//  ordre de le propriétaire du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) — « tout
 //  s optimise [...] toute requete > 100 ms vue dans pg_stat_statements du
 //  staging se nomme et se corrige ». La principale a lu, en lecture seule :
 //

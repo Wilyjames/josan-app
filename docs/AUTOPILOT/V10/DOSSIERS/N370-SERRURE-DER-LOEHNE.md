@@ -30,7 +30,7 @@
 > que c est ce qu il disait quand il a ete ecrit, et une piece
 > d instruction qu on reecrit apres coup ne prouve plus rien.
 
-ETAT : INSTRUIT, PRÊT À JOUER. Ordre de Wilfrid du 28.08, verbatim :
+ETAT : INSTRUIT, PRÊT À JOUER. Ordre de le propriétaire du 28.08, verbatim :
 « 2) fai le toi mm ». Claude a mesuré le fait, tranché la VOIE, et
 instruit ce dossier ; il n'a pas joué le chantier lui-même, et le
 motif est écrit plus bas — il touche l'argent de 75 personnes et il

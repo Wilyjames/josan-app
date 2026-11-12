@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · X05 MISSING REASON — LES DOMAINES « lohn » ET « dateien ».
 //
-//  DEMANDE DE WILFRID, 22.10 apres-midi : « etends la regle aux autres
+//  DEMANDE DE LE PROPRIÉTAIRE, 22.10 apres-midi : « etends la regle aux autres
 //  domaines (lohn, dateien, abwesenheit) ». `abwesenheit` est a O3
 //  (PERIMETRES-SIM5.md l.94) : route, pas touche. Restent `lohn` et
 //  `dateien`, qui sont a moi.

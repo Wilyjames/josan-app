@@ -73,7 +73,7 @@ describe("S412 · Teamleiter et le MÉDICAL · S403 · note interne", () => {
 });
 
 describe("S404→S411 · chaque profil hors de son domaine", () => {
-  // 03.09.2026 (Q25, Wilfrid) : la saisie des heures de bureau a son propre
+  // 03.09.2026 (Q25, le propriétaire) : la saisie des heures de bureau a son propre
   // domaine « buero » — quatorze domaines, tous nommes.
   // 03.09.2026, R21 (defaut ④) — LE QUINZIEME : `dateien`. `SCHREIB_BEREICHE`
   // n'avait aucun domaine fichiers/Postfach : `darfSchreiben("dateien", …)`
@@ -103,16 +103,16 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // 13 h (superviseur ABC) : + lohn — la Freigabe du salaire, 20 domaines.
     // 05.09 (S72, nuit des 100 scénarios) : + anschlaege — le Schwarzes Brett
     // est un DROIT réglable, plus un effet de bord d'`allTopics` ; 21 domaines.
-    // 05.09 (09 h 05), ordre de Wilfrid : + berichte_lesen — « les Berichte ne
+    // 05.09 (09 h 05), ordre de le propriétaire : + berichte_lesen — « les Berichte ne
     // peuvent être lus que par ceux qui ont le droit de lire les Berichte » ;
     // la liste `BERICHT_LESER` gravée à côté de la porte entre dans la matrice
     // sans changer d'un nom, et devient réglable ; 22 domaines.
-    // 11.09 (ordre de Wilfrid) : + dokumentation — « chaque Abteilung doit
+    // 11.09 (ordre de le propriétaire) : + dokumentation — « chaque Abteilung doit
     // pouvoir télécharger une documentation de tout ce qui se fait dans son
     // Abteilung … et pouvoir l'envoyer à la Chefin, au Teamleiter ou au
     // Master ». Produire une pièce et la faire SORTIR de la maison est un
     // acte : il se règle et se lit au tableau des droits ; 23 domaines.
-    // 17.09 (ordre de Wilfrid, « GATE SWEEP · REPOSITORY-TORE … tout vert ») :
+    // 17.09 (ordre de le propriétaire, « GATE SWEEP · REPOSITORY-TORE … tout vert ») :
     // + douze. Le balayage du bloc BF a trouvé 267 portes d'écriture qui ne
     // demandaient aucun droit, et douze métiers entiers qui n'avaient AUCUN
     // domaine où le demander : Anträge, Abwesenheiten, Nachrichten, Sakra,
@@ -121,16 +121,16 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // ouvraient déjà l'écran du métier (DISPO_ALLOW) : personne ne gagne ni ne
     // perd un droit ce jour, mais douze métiers deviennent réglables ;
     // 35 domaines ; 23.09 (bloc BE) : + entscheidung_vorschlag, 36 domaines.
-    // 24.09 (bloc BE, decision de Wilfrid) : + tankbeleg_zuordnung — le
+    // 24.09 (bloc BE, decision de le propriétaire) : + tankbeleg_zuordnung — le
     // Kraftstoff pose la Zuordnung que son Leitstand lui offre ; 37 domaines.
-    // 24.09 (bloc BE, decision de Wilfrid, « droit etroit ») : + ln_anforderung
+    // 24.09 (bloc BE, decision de le propriétaire, « droit etroit ») : + ln_anforderung
     // — le Teamleiter reclame un LN, et rien d autre du LN ; 38 domaines.
     // 29.09 (Z1, clause 226) : + zeitbefund. 29.09 (Wortlaut 243, decision de
-    // Wilfrid, « le bouton doit s'afficher pour tout le monde ») : + akte —
+    // le propriétaire, « le bouton doit s'afficher pour tout le monde ») : + akte —
     // ouvrir le dossier d un chantier, pour les quatorze profils ; 40 domaines.
-    // 30.09 (Wortlaut 251, decision de Wilfrid, « oui pour tous les profils ») :
+    // 30.09 (Wortlaut 251, decision de le propriétaire, « oui pour tous les profils ») :
     // + dokument-senden — envoyer un document dans l app aux concernes ; 41.
-    // 30.09 au soir (Wortlaut 270 ④, decision de Wilfrid, « teamleiter ,
+    // 30.09 au soir (Wortlaut 270 ④, decision de le propriétaire, « teamleiter ,
     // geschaftführen , administrateur ») : + qm_freigabe — liberer la version
     // d un modele QM (la Kontrolle), et retirer cette liberation ; 42.
     // 01.10 (mission S5, concept DB R13) : + nichtkonformitaet ; (S3) : + kette ; 44.
@@ -144,7 +144,7 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // 02.10 (S6, fusion de fd2c8a05) : + `erfahrung` — valider, retirer ou
     // rouvrir une lecon de la memoire d experience (master, chefin,
     // teamleiter) ; 48.
-    // 07.10 (lot Q4, ordre de Wilfrid : « Les abweichungen doivent etre
+    // 07.10 (lot Q4, ordre de le propriétaire : « Les abweichungen doivent etre
     // egalement envoyer au Einsatzlleiter...il les recoit et les bearbeiten
     // sous le controle du Qualitätsmanager ») : + nichtkonformitaet_massnahme
     // — poser la mesure immediate, la mesure avec son responsable et son
@@ -155,7 +155,7 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // pour preparer un audit de la DB ») : + audit_mappe — tenir l Audit-Mappe
     // (perimetre, constats a la main, Gleissicherung saisie), aucun effet ;
     // master, chefin, qm ; 50.
-    // 22.10.2026, 21 h 05 (§0 bis, ordre de Wilfrid, ses mots : « le qm doit
+    // 22.10.2026, 21 h 05 (§0 bis, ordre de le propriétaire, ses mots : « le qm doit
     // pouvoir nachfassen », l attente qui se rappelle sans decider) :
     // + nachfassen — relancer une demande restee sans reponse, SANS trancher.
     // Un domaine a part, et c est tout l ordre : la relance n est pas une
@@ -206,7 +206,7 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     expect(darfSchreiben("abschluss", "lohn"), "mais il clôture le mois").toBe(true);
   });
   // ------------------------------------------------------------
-  //  06.09.2026 (03 h 15) · ORDRE DE WILFRID — « l onglet Praesenz doit
+  //  06.09.2026 (03 h 15) · ORDRE DE LE PROPRIÉTAIRE — « l onglet Praesenz doit
   //  egalement etre mieux formate, et CE MODULE DOIT EGALEMENT ETRE VU ET
   //  BEARBEITET PAR LE LOHN ».
   //

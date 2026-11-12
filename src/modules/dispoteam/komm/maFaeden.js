@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 — Wilfrid : « on doit avoir la liste de tous les Mitarbeiter dans Team côté Dispo, on doit pouvoir
+//  09.11.2026 · KOMM-12 — le propriétaire : « on doit avoir la liste de tous les Mitarbeiter dans Team côté Dispo, on doit pouvoir
 //  écrire à n'importe quel Mitarbeiter ; Neue Nachricht doit montrer n'importe quel Mitarbeiter ».
 //  Pur. Le fil Dispo ↔ Mitarbeiter est CELUI de l'ancien écran « Nachrichten » (MsgsView, App.jsx) : les `msgs` de l'app
 //  ({ maId, from: "dispo"|"ma", topic, text, ts, rd, rm }), lus par le Mitarbeiter dans Team › « Disposition ».
@@ -21,14 +21,14 @@ export function maFaden(msgs, maId, themen) {
     .slice().sort((a, b) => String(a.ts || "").localeCompare(String(b.ts || "")));
 }
 
-/** HOTFIX 09.11 (Wilfrid, via A) : un message AUTOMATIQUE du système dans le fil d'un Mitarbeiter — sans auteur humain.
+/** HOTFIX 09.11 (le propriétaire, via A) : un message AUTOMATIQUE du système dans le fil d'un Mitarbeiter — sans auteur humain.
  *  Les messages écrits par la Dispo portent `von` (MaFaden, MsgsView) ; ceux que le système pose n'en ont pas (plan de la
  *  semaine, relance du Wochenplan, décision d'Antrag), ou portent leur marque : avis d'absence (`abw:…`), relance LN (« 📄 »),
  *  drapeau `auto`/`system`, plan (`planTag`). Ce que le Mitarbeiter écrit est toujours humain. Rien n'est effacé : le fil les montre. */
 export function istAutomatisch(m) {
   if (!m) return false;
   const tx = String(m.text || "").trim();
-  // HOTFIX 09.11 (capture de Wilfrid, 21:53) : « ✋ ABSAGE · Lohr Am Main · Freitag … » — le geste « Absagen » du Mitarbeiter
+  // HOTFIX 09.11 (capture de le propriétaire, 21:53) : « ✋ ABSAGE · Lohr Am Main · Freitag … » — le geste « Absagen » du Mitarbeiter
   //  écrit ce texte tout seul (maDesign2/plan/planGesten.js, App.jsx) : un avis, pas une conversation. Le 🚨 NOTFALL reste visible.
   if (m.from === "ma") return /^✋\s*ABSAGE\b/.test(tx);
   // les décisions posées par le système (« ✅ Mitarbeitergespräch — genehmigt », « ❌ … — abgelehnt », « ↩ … — storniert »,

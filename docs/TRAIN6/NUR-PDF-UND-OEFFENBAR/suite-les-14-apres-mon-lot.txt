@@ -16,7 +16,7 @@
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
 
- FAIL  src/__tests__/aucune-source-ne-porte-un-octet-de-commande.test.js > SOURCES · les fins de ligne, comme Wilfrid les a décidées > ④ chaque source de `src/` finit ses lignes en LF, jamais en CRLF
+ FAIL  src/__tests__/aucune-source-ne-porte-un-octet-de-commande.test.js > SOURCES · les fins de ligne, comme le propriétaire les a décidées > ④ chaque source de `src/` finit ses lignes en LF, jamais en CRLF
 AssertionError: fin(s) de ligne CRLF : App.css — 184 fin(s) de ligne en CRLF | index.css — 111 fin(s) de ligne en CRLF | sharepoint.js — 73 fin(s) de ligne en CRLF: expected [ …(3) ] to deeply equal []
 
 - Expected
@@ -434,7 +434,7 @@ AssertionError: 2026-11-26: expected '{\n "tag": "2026-11-26",\n "quelle": …' 
       "BE|lnb|lnb-sakra-kanal"
      ],
 @@ -56270,11 +56270,11 @@
-     "text": "Wilfrid Nya : déménagement idempotent des parts sensibles (fichiers, noms de fichier, notes, accès médicaux) de state:verwaltung vers state:personalakte (verwaltungRepository.personalakteTrennen), passage du geste",
+     "text": "le propriétaire : déménagement idempotent des parts sensibles (fichiers, noms de fichier, notes, accès médicaux) de state:verwaltung vers state:personalakte (verwaltungRepository.personalakteTrennen), passage du geste",
      "rezept": {
       "anker": [
        "master-personalakte-trennen"

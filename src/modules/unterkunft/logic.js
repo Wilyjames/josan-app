@@ -50,7 +50,7 @@ export function belegungAm(u, datum) {
 }
 
 // ------------------------------------------------------------
-//  04.09.2026, ronde ABC — DÉCISION C1 DE WILFRID : LES LITS SE NOMMENT,
+//  04.09.2026, ronde ABC — DÉCISION C1 DE LE PROPRIÉTAIRE : LES LITS SE NOMMENT,
 //  ET L'OCCUPATION SE COMPTE PAR LIT ET PAR NUIT — MAIS ELLE N'INTERDIT
 //  JAMAIS RIEN.
 //
@@ -61,7 +61,7 @@ export function belegungAm(u, datum) {
 //  « Zimmer 2 links » ou « Container A ») — et une Belegung peut dire sur
 //  lequel elle dort.
 //
-//  LA RÈGLE 15 TIENT (« alerte, jamais blocage »), et Wilfrid l'a
+//  LA RÈGLE 15 TIENT (« alerte, jamais blocage »), et le propriétaire l'a
 //  confirmée : un lit déjà pris n'est PAS un refus. Le chantier tourne la
 //  nuit, un homme arrive à 23 h, et une porte qui dit « non » à 23 h
 //  n'aide personne — elle fait saisir le séjour ailleurs, ou pas du tout.
@@ -165,7 +165,7 @@ export function bettKonflikte(u, kandidat, { ausser = null } = {}) {
 //  jour-par-jour de l'Einsatztabelle déménage ; le formulaire
 //  « einquartieren » de la carte, lui, empilait en silence.
 //
-//  RÈGLE 15 TENUE (Wilfrid, 04.09) : ALERTE, JAMAIS BLOCAGE. On n'invente
+//  RÈGLE 15 TENUE (le propriétaire, 04.09) : ALERTE, JAMAIS BLOCAGE. On n'invente
 //  pas un refus — l'homme dort quelque part ce soir, et une porte qui dit
 //  non à 23 h fait saisir le séjour nulle part. On écrit le séjour, et on
 //  DIT le fait, exactement comme `bettKonflikte` le fait pour un lit.
@@ -1703,7 +1703,7 @@ export function aufteilungJeBaustelle({ unterkunft, zuordnungen = [], monat, kos
   //  ne les avait mis, et les 500,00 € non imputés ne se lisaient nulle part.
   //  Un pourcentage qu'on renormalise n'est plus un pourcentage.
   //
-  //  WILFRID A TRANCHÉ (Q24) : `anteilProzent` est un POURCENTAGE ABSOLU du
+  //  LE PROPRIÉTAIRE A TRANCHÉ (Q24) : `anteilProzent` est un POURCENTAGE ABSOLU du
   //  loyer — personne ne l'étire — et une répartition manuelle dont la somme
   //  des parts ne fait pas 100 est REFUSÉE À L'ÉCRITURE (`anteilSummeFehler`,
   //  appelée par le repository). Ce qui resterait non imputé sur des données
@@ -1838,7 +1838,7 @@ export function kuendigungsDeadline(v) {
 //  `ks-beleg-mahnung:…:<stufe>`). Conséquence, vérifiée : `prioritaet` bascule
 //  UNE fois d'« info » à « wichtig » au 14ᵉ jour, ce qui réécrit la cloche ce
 //  jour-là — une fois, pas soixante. Le nombre de marches est une règle de
-//  métier, pas une décision de code : la question est posée à Wilfrid, elle
+//  métier, pas une décision de code : la question est posée à le propriétaire, elle
 //  n'est pas tranchée ici.
 // ------------------------------------------------------------
 export function vertragGlockeTitel(a) {
@@ -1910,7 +1910,7 @@ export function zuordnungFehler(z) {
   return null;
 }
 
-/** 02.09.2026, agents · Q24 — LA RÈGLE DE WILFRID SUR LA RÉPARTITION
+/** 02.09.2026, agents · Q24 — LA RÈGLE DE LE PROPRIÉTAIRE SUR LA RÉPARTITION
  *  « MANUELL » : les parts saisies sont des POURCENTAGES ABSOLUS du loyer, et
  *  une maison dont les parts manuelles ne font pas 100 % ne s'enregistre pas.
  *  Le calcul ne les étire plus (`aufteilungJeBaustelle`) ; c'est donc ICI, à

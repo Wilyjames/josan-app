@@ -3,7 +3,7 @@
   "verdikt": "VERT",
   "sonde": "scripts/v10/schirm/proben/s69-70-71-konf2-voie4.schirm.mjs (phase 1, ecran construit pour repariert[0..2]) + scripts/v10/schirm/proben/s71-jouer-voie4.schirm.mjs (import direct, sonde corrigee, repariert[4]+[5]) + scripts/v10/schirm/proben/s71-supplement-konf2-voie4.schirm.mjs (repariert[6], lecture seule)",
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/71.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 puis 06.09 01h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact",
+  "mandat": "ordre le propriétaire 05.09 19h50 puis 06.09 01h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact",
   "akte": [
     {
       "akt": "repariert[0]+[1]+[2] — le droit d'ecriture « kraftstoff » retire au tableau SCHREIBRECHTE MORD desormais sur les ecrans du Leitstand (LeitstandAnfragen.jsx darfSchreiben avec surcharge, garde repository.js kv.annehmen/ablehnen + facade, hooks.js#useLeitstand qui transporte enfin rolle+schreibRechte)",

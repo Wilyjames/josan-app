@@ -1,11 +1,11 @@
 ---
 name: dokumentation-chronik-konzept
-description: ⭐ POINT DE REPRISE 12.09 : la Dokumentation (189 à 194) se lisait comme un changelog ; concept révisé « chronique d'activité » livré, QUINZE décisions attendues de Wilfrid avant tout code ; rédigé à deux fenêtres (la fenêtre de la campagne « Version de test 3 semaines » + la mienne), fusionné
+description: ⭐ POINT DE REPRISE 12.09 : la Dokumentation (189 à 194) se lisait comme un changelog ; concept révisé « chronique d'activité » livré, QUINZE décisions attendues de le propriétaire avant tout code ; rédigé à deux fenêtres (la fenêtre de la campagne « Version de test 3 semaines » + la mienne), fusionné
 metadata:
   type: project
 ---
 
-Le 12.09.2026 Wilfrid a dit « on ne s'est pas compris » : il ne veut pas la
+Le 12.09.2026 le propriétaire a dit « on ne s'est pas compris » : il ne veut pas la
 documentation de ce qui a été changé mais « la documentation de la vie de
 l'app » (Einsatzleitung : tout ce qui s'est fait au chantier avec tout ce qui
 a été planifié ; Kraftstoff : les carburants traités ; Material : sorties et
@@ -29,7 +29,7 @@ bougé », pas à « qu'est-ce qui s'est passé au chantier » ; Bestätigung et
 Durchführung étaient des Abteilungen séparées, donc le plan et le réalisé ne se
 rencontraient jamais.
 
-**How to apply:** ne rien coder tant que Wilfrid n'a pas tranché les quinze
+**How to apply:** ne rien coder tant que le propriétaire n'a pas tranché les quinze
 questions du §6 du concept (fusion Bestätigung/Durchführung, chats en
 nombres, Lohn sans montants pour le Teamleiter, variante Kunde, production
 mensuelle automatique, seuils, Woche comme période, Jahr condensé,
@@ -41,7 +41,7 @@ le masquage (189 bis) intacts. Voir [[wortlaut-fait-foi]],
 **Annexe technique (fenêtre de la campagne, 12.09 0 h 30)** : `docs/KONZEPT-DOKUMENTATION-2026-09-12-ANHANG-QUELLEN.md` nomme, Abteilung par Abteilung, les calculateurs et magasins que la chronique doit RELIRE (weekEinsaetze, dateien/logic#postfach*, berechneLohnMonat, nachweisMonat, rentabilitaetJeBaustelle, artikelStand…), la date métier de chaque fait, ce qui manque (state:ist vide, date de Tankung, litres), le banc (démo hors ligne + monde VT2609 comme oracle 189 300 / 130 830 / 58 470) et quatre compléments aux dix décisions (euros dans la Baustellen-Chronik, page GF, Mitarbeiter lui-même, images dans le PDF). Le concept reste seul juge du fond.
 
 ## 12.09.2026, 0 h 50 : qui fait quoi
-Wilfrid a tranché ici les quinze décisions (« on suit tes recommandations »,
+le propriétaire a tranché ici les quinze décisions (« on suit tes recommandations »,
 Wortlaut 197) et ajouté 197 bis (vérifier la réception chez GF, Teamleiter,
 Admin). Au moment de coder, la fenêtre de campagne « Version de test 3
 semaines » (local_8d843249) implémentait DÉJÀ le concept dans le même arbre
@@ -103,7 +103,7 @@ Reception 23/24/23, voiles 4/4 SANS exception (.nbell-ov retire), Bautagebuch
 Recette neuve : rz-dok-bautagebuch.schirm.mjs (profil einsatzleiter).
 WORTLAUT 199 a 203 inscrits apres les avoir RECLAMES : la fenetre de campagne
 avait realise cinq ordres sans en inscrire un seul. Le n°200 dit franchement que
-l'ARGUMENT est du pupitre et que la DECISION est de Wilfrid (son mot : « corrige »).
+l'ARGUMENT est du pupitre et que la DECISION est de le propriétaire (son mot : « corrige »).
 Lecon : quand une autre fenetre realise, verifier le Wortlaut avant de mesurer ;
 un correctif non trace vaut un correctif non deploye.
 TROIS FAUTES D'INSTRUMENT de plus, toutes du meme genre (mesure fausse accusant

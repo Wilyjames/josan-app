@@ -1,5 +1,5 @@
 // ============================================================
-//  07.11.2026 · LOT « ln-nur-bestaetigt » — décision de Wilfrid (B w1zj) :
+//  07.11.2026 · LOT « ln-nur-bestaetigt » — décision de le propriétaire (B w1zj) :
 //  un Leistungsnachweis n'est demandé QUE pour une Schicht gearbeitet ET
 //  bestätigt — passée, ou du jour APRÈS Schichtende. Les autres se listent
 //  « nicht möglich » avec leur raison. DONNÉES INVENTÉES (« Berta Muster »).
@@ -7,7 +7,7 @@
 //  ① future → refusée            ② non bestätigt → refusée
 //  ③ du jour avant la fin → refusée, après la fin → acceptée
 //  ④ bestätigt et passée → acceptée
-//  ⑤ Ausfallschicht → refusée (règle de Wilfrid, à confirmer par lui)
+//  ⑤ Ausfallschicht → refusée (règle de le propriétaire, à confirmer par lui)
 //  ⑥ Nachtschicht : finit le lendemain
 //  ⑦ « nicht möglich » : chaque refus avec sa raison lisible ; une pièce déjà
 //     déposée reste dans la liste des Nachweise, pas dans « nicht möglich »

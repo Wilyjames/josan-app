@@ -1,7 +1,7 @@
 // ============================================================
 //  n°452 (24.09.2026) — LE TITRE DE L'EN-TÊTE ÉCRASAIT LA CASE « MONAT: ».
 //
-//  MESURE, sur le PDF que Wilfrid a sorti de l'application et relu par pdfjs
+//  MESURE, sur le PDF que le propriétaire a sorti de l'application et relu par pdfjs
 //  (`Nachweis_Baustelle_M01_Jonas_Weber_2026-10.pdf`, page 1, ligne du haut) :
 //      x=155,3  largeur 198,5  « Stundenzettel – Zusammenstellung · Baustelle »
 //      x=325,0               « Monat: Oktober 2026 »
@@ -60,7 +60,7 @@ const breiteGeschrieben = (titel, r) => {
   return b;
 };
 
-describe("① le cas exact du PDF de Wilfrid", () => {
+describe("① le cas exact du PDF de le propriétaire", () => {
   it("« Stundenzettel – Zusammenstellung · Baustelle » ne mord plus sur « Monat: »", () => {
     const { x, xEnde, xMonat } = mass(doc);
     const titel = `${BASIS.de} · Baustelle`;

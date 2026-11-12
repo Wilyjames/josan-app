@@ -2,7 +2,7 @@
 //  11.08 · DÉFAUT n°72 — LE MONTANT « APRÈS RETENUES » N'EN CONNAISSAIT
 //  QU'UNE SEULE.
 //
-//  Wilfrid, en mesurant S-108 : « que ce soit le carburant ou le Vorschuss ?
+//  le propriétaire, en mesurant S-108 : « que ce soit le carburant ou le Vorschuss ?
 //  où est-ce que c'est coupé ? » — puis sa décision : « on doit voir le
 //  montant général et le montant avec les Abzüge ».
 //

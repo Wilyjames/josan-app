@@ -9,7 +9,7 @@
     "anker": "master-dashboards-zuruecksetzen",
     "funktion": ["BE|master|master-dashboards-zuruecksetzen"],
     "eingabe": {
-      "wer": "Wilfrid Nya",
+      "wer": "le propriétaire",
       "grund": "Ende der Aufbauwoche: die operativen Tabellen des Probelaufs werden geleert, Planung und Stammdaten bleiben"
     },
     "recht": {
@@ -29,7 +29,7 @@
       "erwartet": "refus, ou au moins un avertissement nommé",
       "quelle": "src/lib/backup.js:1022",
       "eingabe": {
-        "wer": "Wilfrid Nya",
+        "wer": "le propriétaire",
         "grund": "Nach dem Monatsabschluss November: operative Tabellen leeren"
       },
       "erklaerung": "la porte n'est PAS au Gate Sweep (voir zweifel) : le code M1 est lu ici dans le code, il n'est pas repris du registre. M2 (« le tore n'écrit ni date ni mois ni montant ») serait faux : elle en EFFACE."
@@ -68,7 +68,7 @@
         "typ": "dashboards_zurueckgesetzt",
         "prioritaet": "hoch",
         "titel": "Dashboards zurückgesetzt",
-        "text": "Wilfrid Nya — <grund> · <n> Bereiche",
+        "text": "le propriétaire — <grund> · <n> Bereiche",
         "id": "reset:admin-reset-<ts>",
         "ziel": { "view": "verlauf" },
         "quelle": "src/lib/backup.js:1126",

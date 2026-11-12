@@ -509,9 +509,9 @@ describe("009 · les suppressions ne nomment plus un acteur fabrique", () => {
     const b = await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",
       menge: 2, baustelle: BAU, wer: "Lager", empfaenger: "Marek", empfaengerId: "ma-marek",
       uebergabeArt: "direkt" });
-    await materialRepository.bewegungLoeschen(b.id, "Wilfrid Josan", "Fehleingabe");
+    await materialRepository.bewegungLoeschen(b.id, "le propriétaire Josan", "Fehleingabe");
     const u = await materialRepository.uebersicht();
     const spur = (u.audit || []).find((x) => x.aktion === "bewegung_geloescht");
-    expect(spur.wer).toBe("Wilfrid Josan");
+    expect(spur.wer).toBe("le propriétaire Josan");
   });
 });

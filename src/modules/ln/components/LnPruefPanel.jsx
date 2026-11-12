@@ -15,7 +15,7 @@ import { euro, clean } from "../../../lib/format.js";
 // Mehrerlöspotenzial comparaient donc des jours décalés d'un cran.
 import { isoDay } from "../../../lib/dates.js";
 import { lnPriorisieren, mehrerloesPotenzial, lnPruefscore, LN_STUFE_WORT, potenzialEingaben } from "../pruefscore.js";
-// 04.09.2026 — RÈGLE (2) DE WILFRID : la forme UNIQUE d'une tuile ouvrable de
+// 04.09.2026 — RÈGLE (2) DE LE PROPRIÉTAIRE : la forme UNIQUE d'une tuile ouvrable de
 // la maison (role="button" + tabIndex + Enter/Espace). Une seule définition,
 // pour que le clavier ne soit jamais oublié dans un coin de l'app.
 import { klickbar } from "../../koordination/logic.js";
@@ -72,7 +72,7 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
     .filter((x) => x.s.unterschiede.length), [liste]);
 
   // ============================================================
-  //  04.09.2026 — RÈGLE (2) DE WILFRID · audit C-4.
+  //  04.09.2026 — RÈGLE (2) DE LE PROPRIÉTAIRE · audit C-4.
   //
   //  CE QUI ÉTAIT MESURÉ : « ≈ 3 480 € » sur une carte de Baustelle, et rien
   //  derrière. Le chiffre est une ESTIMATION composée (heures travaillées ×
@@ -144,7 +144,7 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
           <div className="lbl" style={{ marginTop: 12 }}>{tt("Eingereichte LN — nur die Unterschiede")}</div>
           <div className="kf-liste">
             {/* ============================================================
-                04.09.2026 — RÈGLE (2) DE WILFRID : « si c'est cliquable,
+                04.09.2026 — RÈGLE (2) DE LE PROPRIÉTAIRE : « si c'est cliquable,
                 ouvrable » (audit-kacheln C-3). Ces cartes résument un LN DÉPOSÉ
                 et ses différences, et n'avaient AUCUNE porte : il fallait
                 retrouver de mémoire la ligne correspondante dans le

@@ -1,7 +1,7 @@
 // ============================================================
 //  F1 · 29.09.2026 — LA BETRA SE PREND DANS LE SCHICHT-DETAIL (Wortlaut 247).
 //
-//  « le betra doit tjrs ce prendre dans schicht detail » (Wilfrid). Le fait,
+//  « le betra doit tjrs ce prendre dans schicht detail » (le propriétaire). Le fait,
 //  mesuré sur a54b211d : le Schicht-Detail ne connaissait que trois champs de
 //  texte (« Art der Arbeit », « SiPla », « Unterlagen »), et la Checkliste
 //  écrivait « Betra-Nummern führt die App nicht ».

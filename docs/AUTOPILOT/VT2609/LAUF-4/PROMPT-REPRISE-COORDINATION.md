@@ -13,18 +13,18 @@ compte, et ce document donne le stand exact et tous les outils.
 
 ## LE STAND (au moment de cette écriture — REDATE TOUT à ton premier fetch)
 - MISE À JOUR DU 14.10 AU MATIN (trains 57 à 61, tenus par la session de
-  coordination `session_016aj3Kdo5b6Lyws9y8k2Y6a`, compte de Wilfrid) :
+  coordination `session_016aj3Kdo5b6Lyws9y8k2Y6a`, compte de le propriétaire) :
   ① LES TRENTE FENÊTRES SONT SUR UN AUTRE COMPTE. Depuis ce compte, leurs
   identifiants répondent « not found » : on ne les voit ni ne leur écrit. Leur
   état se lit par leurs branches (`TABLEAU/<lot>.md`). Aucune n'a écrit de ligne
   d'état après le 13.10 13 h 12 ; presque toutes sont RENDUES et attendent une
-  suite. ② K4 ET K2 RECRÉÉES SUR CE COMPTE, sur l'ordre de Wilfrid (Opus 5,
+  suite. ② K4 ET K2 RECRÉÉES SUR CE COMPTE, sur l'ordre de le propriétaire (Opus 5,
   clause 548), chacune sur une branche NEUVE pour ne jamais écrire sur celle de
   l'ancienne : K4 = `session_01VDSMYwbVC43BisvK4RS9Bk` → `lauf4-k4-reprise`
   (rendu déclaré, les six pièces) ; K2 = `session_018d8Zvsh8rbaLXYNSqSts1A` →
   `lauf4-k2-reprise` (instruments, puis rejeu UNIQUE sur la tête fusionnée).
   L'ancienne course de K2 sur `1b082ede4` est tenue pour MORTE. Les deux restent
-  HORS TRAINS jusqu'à leur rendu. Puis, toujours sur l'ordre de Wilfrid :
+  HORS TRAINS jusqu'à leur rendu. Puis, toujours sur l'ordre de le propriétaire :
   K7 = `session_01D8bFZCE2U7M2tJyBBWMXK2` → `lauf4-k7-reprise` (les 163 noms
   de lecteur, en TABLE DE PROPOSITIONS À SIGNER, rien d'appliqué) ;
   CET = `session_01KBPDPaVYmrB2zDsCjsdnLi` → `lauf4-cet-reprise` (seule
@@ -35,7 +35,7 @@ compte, et ce document donne le stand exact et tous les outils.
   PAQUETS verts, qui se posent au fil des trains). AUCUN producteur de
   gabarits relancé : aucune des 383 portes n'est produisible avant la levée
   de son prérequis (PLAN-COMBLEMENT.md). Les fenêtres Sonnet S1, S3–S7
-  restent à la main de Wilfrid. ③ LE RÉSEAU EST OUVERT (14.10) :
+  restent à la main de le propriétaire. ③ LE RÉSEAU EST OUVERT (14.10) :
   `cdn.sheetjs.com` répond, la vraie `xlsx` est installée, la SUITE COMPLÈTE se
   joue enfin ici (après `npm run build`). ④ Clause 549 posée (« ⇄ Übertragen »).
 - Tête : voir `origin/v2-socle` (56 trains posés ; dernier connu ici :
@@ -56,7 +56,7 @@ compte, et ce document donne le stand exact et tous les outils.
   et juge chacune sur CE QU'ELLE PORTE.
 - EN PRODUCTION : le correctif d'urgence du 13.10 est SERVI (Cloudflare
   `f8526c91`, paquet `index-BjmGaFXZ.js`, les deux mondes, posé par
-  `npm run deploy:beide` sur l'ordre de Wilfrid). Il porte :
+  `npm run deploy:beide` sur l'ordre de le propriétaire). Il porte :
   (A) `fichenZuerst` n'emporte plus la saisie sur un refus de droit — TOUS
   les comptes Mitarbeiter et TOUS les Einsatzleiter étaient bloqués (premier
   login, fiches, Schichten) depuis que `read_from.verwaltung` est passé à
@@ -67,10 +67,10 @@ compte, et ce document donne le stand exact et tous les outils.
   un compte dispo relié à une fiche entre dans SA vue salarié, en écriture,
   par « Profil wählen » et « Profil wechseln ». La vue empruntée de
   l'Administrator reste en lecture seule (n°303, intact).
-  VÉRIFIÉ À L'ÉCRAN par Wilfrid le 13.10 au soir : Artem passe son premier
+  VÉRIFIÉ À L'ÉCRAN par le propriétaire le 13.10 au soir : Artem passe son premier
   login ; Arthur voit sa tuile et elle marche. Le staging porte le MÊME
   paquet (`deploy:beide` — le garde refuse la divergence des deux mondes).
-- RELEVÉ OUVERT, pour Wilfrid seul : `liens.mjs` nu sort 1 sur un compteur
+- RELEVÉ OUVERT, pour le propriétaire seul : `liens.mjs` nu sort 1 sur un compteur
   CUIT (`portesEcriture !== 502`, liens.mjs l.6268) alors que le code en
   porte 513 — et le socle 1b082ede4 en portait DÉJÀ 513. L'écart est
   antérieur au train 54 et aucune fonte de ce train ne l'a bougé
@@ -105,7 +105,7 @@ compte, et ce document donne le stand exact et tous les outils.
   attend les corrections de chaînes déjà au socle ; LE CHEMIN CRITIQUE est le
   PREMIER BEWEIS D'ÉCRAN d'un jour entier à blanc, chez « Contrôle Playwright
   dans le cloud » — BLOQUÉE sur les deux variables de staging de son
-  environnement cloud, QUE SEUL WILFRID POSE. M3 est le juge daté de ces
+  environnement cloud, QUE SEUL LE PROPRIÉTAIRE POSE. M3 est le juge daté de ces
   preuves (p5-juger-les-mesures, il annonce richter+tête en en-tête).
   PASS écran = 0 est l'état NORMAL de la préparation : la colonne se remplit
   PAR LE JEU (l'exécuteur de K9 écrit la preuve par geste, valeur relue).
@@ -153,7 +153,7 @@ Arbre d'intégration : `C:\Users\wilfr\AppData\Local\Temp\josan-int` (réutilise
    ⚠ AVANT tout train : les scripts train<N>.sh ouvrent par `git checkout
    -- .` — toute édition de doc NON COMMISE est avalée. Commettre d'abord,
    toujours (payé trois fois le 15.10).
-6 ter. LA CIBLE EST ZERO FAIL (Wilfrid, 15.10 : « on doit avoir 0 fails
+6 ter. LA CIBLE EST ZERO FAIL (le propriétaire, 15.10 : « on doit avoir 0 fails
    partout », avec « toutes mes signatures »). CE QUE CA CHANGE : un FAIL ne
    peut plus rester CONNU. Chacun finit dans UN de trois etats, et aucun
    autre :
@@ -172,7 +172,7 @@ Arbre d'intégration : `C:\Users\wilfr\AppData\Local\Temp\josan-int` (réutilise
    liste qu elle a LUE. L ordre tient : K1 posee, course
    `--porte-b --exclusions` sur la tete posee, UNE signature sur l empreinte
    imprimee par CETTE course. De meme la PRODUCTION reste au guichet sur
-   l ordre expres et nomme de Wilfrid, et UN REFUS DE CLASSIFIEUR SE REMONTE
+   l ordre expres et nomme de le propriétaire, et UN REFUS DE CLASSIFIEUR SE REMONTE
    ET NE SE CONTOURNE JAMAIS.
 6 bis. LE MESSAGE DU TRAIN PORTE DEUX LIGNES QUE K2 ATTEND, et sans elles le
    ticker coute une heure douze par passe au lieu de quelques minutes :
@@ -181,7 +181,7 @@ Arbre d'intégration : `C:\Users\wilfr\AppData\Local\Temp\josan-int` (réutilise
    · LA LISTE DES GESTES OU DES PORTES que la vague emporte — avec elle K2
      DEDUIT les jours a rejouer ; sans elle elle rejoue les 28 ;
    · LE CHIFFRE DE FAIL APRES, avec la tete sur laquelle il est mesure
-     (regime de compte rendu pose avec Wilfrid le 15.10). Le ticker reste
+     (regime de compte rendu pose avec le propriétaire le 15.10). Le ticker reste
      la file de M4, seul instrument, jamais un chiffre nu.
 7. AU JALON (avant tout signal de quittance), en plus de la suite complète :
    `npm run test:m4-avis-les-six` (15.10, décision coordination : le contrôle
@@ -212,7 +212,7 @@ travail » (dispatch, balaye les PUSH avant de répondre — compte précédent 
 si muette, recommissionne avec le tableau comme brief, Opus 5). Gardien des
 invariants : M7 (tour à chaque train). Juge d'écran : M3. Guichet de
 production : « Einsatzleiter manual shift confirmation » (déploie seul, sur
-l'ordre de Wilfrid). UNE SESSION CLOUD NE SE TRANSFÈRE PAS entre comptes :
+l'ordre de le propriétaire). UNE SESSION CLOUD NE SE TRANSFÈRE PAS entre comptes :
 vivante, elle continue et tu la pilotes par son nom ; morte, tu la RECRÉES
 depuis le compte qui a du quota avec ce brief d'une ligne : « Reprends le lot
 <X> du LAUF 4 : lis docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU-DES-FENETRES.md (ta
@@ -222,7 +222,7 @@ deux adjointes » + clause 548 (Sonnet 5/Opus 5, jamais 5.5) + le hash lu chez
 origin à l'instant de la création. Relance ton tour : /loop [apres chaque 10
 minutes resynchronise toi avec tous les agents et donne leur la prochaine etape].
 
-## À LA MAIN DE WILFRID (et de personne d'autre)
+## À LA MAIN DE LE PROPRIÉTAIRE (et de personne d'autre)
 ① Les DEUX VARIABLES DE STAGING de l'environnement cloud de Playwright
   (chemin critique écran). ② LOT 2 : CLOS le 14.10, par la mesure et non
   par un rapport — `66caa31e9` (KoordinationWaechter, la garde sur
@@ -238,9 +238,9 @@ minutes resynchronise toi avec tous les agents et donne leur la prochaine etape]
 
 ## LES INTERDITS (inchangés)
 Jamais le mot de passe de campagne en clair (geheimnisLesen seul) ; staging
-seulement ; production = le guichet sur l'ordre de Wilfrid, un refus de
+seulement ; production = le guichet sur l'ordre de le propriétaire, un refus de
 classifieur se remonte et ne se contourne JAMAIS (ni par une autre fenêtre) ;
-ne pas toucher `C:\Users\wilfr\josan-app` (l'arbre de Wilfrid) ; un compte
+ne pas toucher `C:\Users\wilfr\josan-app` (l'arbre de le propriétaire) ; un compte
 jamais dans deux navigateurs ; données défaites par le Rückweg de l'app ;
 les lots livrent des SOURCES, les artefacts naissent à la pose, la chaîne
 tourne UNE fois par train chez le poseur — et il n'y a qu'UN poseur : toi.

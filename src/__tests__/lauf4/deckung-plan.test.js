@@ -16,7 +16,7 @@
 //  porte et par l'attendu juste, une porte nommée par deckt exige que le
 //  geste l'appelle, un couple profil et menu ne se couvre pas par la lecture
 //  d'un autre profil, une perturbation ne compte que des lieux réels, une
-//  exclusion ne vaut que signée par Wilfrid, une source absente ou illisible
+//  exclusion ne vaut que signée par le propriétaire, une source absente ou illisible
 //  n'est jamais un zéro, une forme de geste inattendue est une faute nommée
 //  et jamais une chute du plan. Relu le 11.10 par une relecture critique qui
 //  avait trouvé quatorze défauts ; chacun a ici son essai.
@@ -183,14 +183,14 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     expect(trou(p2, "modul:bestaetigung")).toBeUndefined();
     expect(trou(p2, "ansicht:plan")).toBeUndefined();
     // une porte exclue (signée) ne laisse pas son module trou pour toujours
-    const p3 = rechne([geste()], { ausschluesse: [{ id: "tor:bestaetigungRepository.liste", motif: "essai", signiert: { von: "Wilfrid", am: "2026-10-12" } }] });
+    const p3 = rechne([geste()], { ausschluesse: [{ id: "tor:bestaetigungRepository.liste", motif: "essai", signiert: { von: "le propriétaire", am: "2026-10-12" } }] });
     expect(trou(p3, "modul:bestaetigung")).toBeUndefined();
   });
 
   it("ausschluesseAusPorte6 · convertit le registre réel (signature unique, `element` pas `id`) sans y toucher", () => {
     const registre = {
       summe: { elemente: 2 },
-      unterschrift_wilfrid: { am: "2026-10-12", wortlaut: "le reste tu decides selon ton vorschlag" },
+      unterschrift_proprietaire: { am: "2026-10-12", wortlaut: "le reste tu decides selon ton vorschlag" },
       elemente: [
         { element: "ansicht:navigation", gesten: ["x"], motif: "le presse-papiers est un geste du navigateur" },
         { element: "tor:x.y", gesten: ["y"], motif: "m" },
@@ -199,15 +199,15 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     const { lignes, ecarts } = ausschluesseAusPorte6(registre);
     expect(ecarts).toEqual([]);
     expect(lignes).toEqual([
-      { id: "ansicht:navigation", motif: "le presse-papiers est un geste du navigateur", signiert: { von: "Wilfrid", am: "2026-10-12" } },
-      { id: "tor:x.y", motif: "m", signiert: { von: "Wilfrid", am: "2026-10-12" } },
+      { id: "ansicht:navigation", motif: "le presse-papiers est un geste du navigateur", signiert: { von: "le propriétaire", am: "2026-10-12" } },
+      { id: "tor:x.y", motif: "m", signiert: { von: "le propriétaire", am: "2026-10-12" } },
     ]);
     // la signature n'est JAMAIS inventée : absente ou mal formée, aucune ligne n'est signée, et c'est un écart nommé, pas une correction.
     const sansSignature = ausschluesseAusPorte6({ summe: { elemente: 1 }, elemente: [{ element: "a:b", motif: "m" }] });
     expect(sansSignature.lignes).toEqual([{ id: "a:b", motif: "m", signiert: {} }]);
-    expect(sansSignature.ecarts[0]).toMatch(/unterschrift_wilfrid\.am/);
+    expect(sansSignature.ecarts[0]).toMatch(/unterschrift_proprietaire\.am/);
     // un compte annoncé qui ne colle pas au registre réel est un écart, jamais réparé en silence.
-    const compteFaux = ausschluesseAusPorte6({ summe: { elemente: 226 }, unterschrift_wilfrid: { am: "2026-10-12" }, elemente: [{ element: "a:b", motif: "m" }] });
+    const compteFaux = ausschluesseAusPorte6({ summe: { elemente: 226 }, unterschrift_proprietaire: { am: "2026-10-12" }, elemente: [{ element: "a:b", motif: "m" }] });
     expect(compteFaux.ecarts[0]).toMatch(/226.*\b1\b/);
     expect(compteFaux.lignes).toHaveLength(1); // l'écart se signale, il ne change pas ce qui est appliqué
     // absent ou mal formé (tableau au lieu de l'objet attendu) : rien à appliquer, rien à inventer.
@@ -298,7 +298,7 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     expect(trou(drei, "tag-profil:2026-11-28|lohn")).toBeUndefined(); // samedi : pas exigé
   });
 
-  it("R6 · une source absente ou illisible n'est pas un zéro ; une exclusion ne vaut que signée par Wilfrid ; un renvoi inconnu se nomme", () => {
+  it("R6 · une source absente ou illisible n'est pas un zéro ; une exclusion ne vaut que signée par le propriétaire ; un renvoi inconnu se nomme", () => {
     const ohne = planBerechnen({ inventar: INVENTAR, gateSweep: GATE_SWEEP, gesten: [geste()], liens: null, profile: null, ketten: KETTEN });
     expect(ohne.fehlendeQuellen).toEqual(["liens", "profile"]);
     expect(ohne.familien.lien.gesamt).toBe(0);
@@ -308,7 +308,7 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     expect(leer.ok).toBe(false);
     expect(planBerechnen({ inventar: INVENTAR, gateSweep: GATE_SWEEP, gesten: [], liens: LIENS, profile: PROFIL, ketten: [] }).fehlendeQuellen).toEqual(["ketten"]);
     const aus = rechne([geste()], { ausschluesse: [
-      { id: "funktion:BE|lohn|lohn-monat", motif: "décision", signiert: { von: "Wilfrid", am: "2026-10-12" } },
+      { id: "funktion:BE|lohn|lohn-monat", motif: "décision", signiert: { von: "le propriétaire", am: "2026-10-12" } },
       { id: "ansicht:plan", motif: "pas encore signé" },
       { id: "ansicht:lohnmonat", motif: "signé par un autre", signiert: { von: "agent K11", am: "demain" } },
     ] });
@@ -317,7 +317,7 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     expect(trou(aus, "ansicht:plan")).toBeTruthy();
     expect(trou(aus, "ansicht:lohnmonat")).toBeTruthy();
     expect(aus.ausschluesse.nichtAngewendet.map((x) => x.id)).toEqual(["ansicht:plan", "ansicht:lohnmonat"]);
-    expect(aus.ausschluesse.nichtAngewendet[1].grund).toMatch(/Wilfrid/);
+    expect(aus.ausschluesse.nichtAngewendet[1].grund).toMatch(/le propriétaire/);
     const faux = rechne([geste({ deckt: ["funktion:n-existe-pas", "klausel:198"] })]);
     expect(faux.unbekannteVerweise).toEqual([{ geste: geste().id, verweis: "funktion:n-existe-pas" }]);
     expect(faux.nichtZuDecken.map((x) => x.key)).toEqual(["klausel:198"]);

@@ -14,7 +14,7 @@ metadata:
 Version ID neufs), j'ai mesuré le build servi **six fois sur quatre minutes** :
 les deux mondes rendaient encore l'ancien, avec `cf-cache=HIT` même sur une URL
 portant une chaîne de requête unique. J'en ai conclu que le déploiement
-n'atteignait personne, j'ai écrit un rapport, et j'ai failli envoyer Wilfrid
+n'atteignait personne, j'ai écrit un rapport, et j'ai failli envoyer le propriétaire
 purger le cache Cloudflare. **Une septième mesure, deux minutes plus tard, a
 tout démenti** : les quatre sondes rendaient le nouveau build.
 

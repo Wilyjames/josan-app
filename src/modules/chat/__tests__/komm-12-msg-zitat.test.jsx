@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 — répondre à un message précis dans le fil Mitarbeiter ↔ Disposition (Wilfrid : « dans Team, pour
+//  09.11.2026 · KOMM-12 — répondre à un message précis dans le fil Mitarbeiter ↔ Disposition (le propriétaire : « dans Team, pour
 //  les Mitarbeiter et pour la Dispo, on doit pouvoir répondre à un message en particulier »).
 //   ① la citation : { id, name, text ≤ 140 } — la Dispo signe (von), le Mitarbeiter est nommé ; rien à citer → null ;
 //   ② une citation reçue est bornée, jamais d'e-mail comme nom ;
@@ -14,7 +14,7 @@ import { dispoNachricht } from "../../maTeamB1/dispoFaden.js";
 
 describe("KOMM-12 · répondre à un message précis (fil MA ↔ Dispo)", () => {
   it("① la citation d'un message", () => {
-    expect(msgZitat({ id: "m1", from: "dispo", von: "Wilfrid", text: "Bitte bis morgen 12:00" })).toEqual({ id: "m1", name: "Wilfrid", text: "Bitte bis morgen 12:00" });
+    expect(msgZitat({ id: "m1", from: "dispo", von: "le propriétaire", text: "Bitte bis morgen 12:00" })).toEqual({ id: "m1", name: "le propriétaire", text: "Bitte bis morgen 12:00" });
     expect(msgZitat({ id: "m2", from: "dispo", text: "x" }).name).toBe("Disposition");
     expect(msgZitat({ id: "m3", from: "ma", name: "Timon", text: "Alles  bereit\n für morgen" }, "Timon Neuber")).toEqual({ id: "m3", name: "Timon Neuber", text: "Alles bereit für morgen" });
     expect(msgZitat({ id: "m4", from: "ma", text: "" })).toBeNull();
@@ -33,8 +33,8 @@ describe("KOMM-12 · répondre à un message précis (fil MA ↔ Dispo)", () => 
   it("③ le message envoyé porte la citation ; sans citation, il est celui d'avant", () => {
     const ma = { id: "ma-13", name: "Timon Neuber" }; const z = { id: "m1", name: "Timon Neuber", text: "Alles bereit" };
     const jetzt = new Date("2026-11-09T18:00:00Z");
-    expect(maNachricht({ ma, text: "Danke", topic: "allgemein", von: "Wilfrid", id: "n1", jetzt, zitat: z }).zitat).toEqual(z);
-    expect(maNachricht({ ma, text: "Danke", topic: "allgemein", von: "Wilfrid", id: "n1", jetzt })).toEqual({ id: "n1", maId: "ma-13", name: "Timon Neuber", from: "dispo", von: "Wilfrid", topic: "allgemein", text: "Danke", ts: "2026-11-09T18:00:00.000Z", rd: true, rm: false });
+    expect(maNachricht({ ma, text: "Danke", topic: "allgemein", von: "le propriétaire", id: "n1", jetzt, zitat: z }).zitat).toEqual(z);
+    expect(maNachricht({ ma, text: "Danke", topic: "allgemein", von: "le propriétaire", id: "n1", jetzt })).toEqual({ id: "n1", maId: "ma-13", name: "Timon Neuber", from: "dispo", von: "le propriétaire", topic: "allgemein", text: "Danke", ts: "2026-11-09T18:00:00.000Z", rd: true, rm: false });
     const n = dispoNachricht({ me: { id: "ma-13" }, name: "Timon Neuber", text: "Mache ich", zitat: { id: "d1", name: "Disposition", text: "Bitte" } });
     expect(n.zitat).toEqual({ id: "d1", name: "Disposition", text: "Bitte" });
     expect("zitat" in dispoNachricht({ me: { id: "ma-13" }, name: "Timon Neuber", text: "Mache ich" })).toBe(false);

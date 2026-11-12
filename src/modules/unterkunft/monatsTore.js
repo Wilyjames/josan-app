@@ -462,7 +462,7 @@ export function loeschenMonate({ belegungen = [], jetzt = "", haus = null, vertr
   return [...monate].sort().reverse();
 }
 
-/** T6-U · porte ⑮ ÉTENDUE AU REPLI — DÉCISION DE WILFRID, 23.10.2026 (« décide
+/** T6-U · porte ⑮ ÉTENDUE AU REPLI — DÉCISION DE LE PROPRIÉTAIRE, 23.10.2026 (« décide
  *  selon ton vorschlag », tranchée par la coordination) : si la suppression
  *  change ce qu'un mois clos RELIRAIT, elle demande ses mois, séjour ou pas.
  *  L'esprit de la porte : le Soll d'un mois clos ne bouge pas en silence. La

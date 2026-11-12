@@ -36,7 +36,7 @@
   ],
   "offen": [
     {
-      "was": "Le tableau d'impact de S54 place le « je Kopf » sur `UnterkunftUebersicht`, tuile je Kopf, à 320,00 € — c'est-à-dire le ratio d'UNE maison (1 600 / 5). L'Übersicht ne porte que des KPI de TOUTE la maison (Kapazität gesamt, Belegung, Miete gesamt/Monat + `pro Mitarbeiter und Nacht`, Leerstand, Fristen) : un ratio d'une seule maison n'y a pas de place, et l'app le rend sur la carte de la maison. Aucun écran n'a été construit : soit le scénario nomme le mauvais écran (lecture du correcteur), soit Wilfrid veut une tuile « je Kopf » globale (Miete gesamt / têtes logées) en plus du `pro Mitarbeiter und Nacht` déjà présent. Décision d'affichage, pas défaut.",
+      "was": "Le tableau d'impact de S54 place le « je Kopf » sur `UnterkunftUebersicht`, tuile je Kopf, à 320,00 € — c'est-à-dire le ratio d'UNE maison (1 600 / 5). L'Übersicht ne porte que des KPI de TOUTE la maison (Kapazität gesamt, Belegung, Miete gesamt/Monat + `pro Mitarbeiter und Nacht`, Leerstand, Fristen) : un ratio d'une seule maison n'y a pas de place, et l'app le rend sur la carte de la maison. Aucun écran n'a été construit : soit le scénario nomme le mauvais écran (lecture du correcteur), soit le propriétaire veut une tuile « je Kopf » globale (Miete gesamt / têtes logées) en plus du `pro Mitarbeiter und Nacht` déjà présent. Décision d'affichage, pas défaut.",
       "wo": "docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md l.2098 (cellule « Unterkunft (KPI) ») vs src/modules/unterkunft/components/UnterkunftUebersicht.jsx (KPI l.435-500) et UnterkunftHaeuser.jsx (pastille bleue)"
     },
     {

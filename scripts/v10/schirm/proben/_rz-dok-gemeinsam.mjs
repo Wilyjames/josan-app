@@ -188,7 +188,7 @@ export const WORTE = Object.freeze({
   spalteAbgerechnet: "Abgerechnet als",
   abschnittEinsatz: "Schichten je Tag",
   abschnittVerlauf: "Verlauf — jeder Vorgang mit Person, Zeit, Grund und Belegen",
-  // 12.09.2026 — la pièce ne dit plus d'où vient le nom (ordre de Wilfrid) :
+  // 12.09.2026 — la pièce ne dit plus d'où vient le nom (ordre de le propriétaire) :
   // ce que la recette attend, c'est le COMPTE des Schichten, pas la règle.
   regelEinsatzDokument: "Schichten im Zeitraum:",
   kpiVorgaenge: "Vorgänge im Verlauf",
@@ -268,7 +268,7 @@ export const WORTE = Object.freeze({
   //  Les trois que `unentziehbar("dokumentation")` protège du coup (roles.js, Q9) :
   //  leurs cases sont `disabled` — une recette qui tenterait de les décocher
   //  mesurerait un clic sans effet.
-  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard de la matrice
+  // 24.10.2026, ORDRE DE LE PROPRIÉTAIRE (hotfix) : le Teamleiter sort du grise-standard de la matrice
   // SCHREIBRECHTE ; `unentziehbar` ne protege plus que master + chefin (roles.js, SCHREIBRECHT_UNENTZIEHBAR).
   // Cette table est une COPIE des libelles de l ecran : elle suit, elle ne decide pas.
   rechteUnentziehbar: ["Administrator", "Geschäftsführung"],

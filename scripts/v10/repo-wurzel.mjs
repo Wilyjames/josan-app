@@ -3,7 +3,7 @@
 //
 //  POURQUOI CE FICHIER EXISTE. Sept outils de la campagne portaient la même
 //  ligne : `const REPO = "C:/Users/wilfr/josan-app"`. Tant que la campagne
-//  ne se jouait que sur le poste de Wilfrid, cette ligne disait vrai. Le
+//  ne se jouait que sur le poste de le propriétaire, cette ligne disait vrai. Le
 //  jour où le bloc BE s'est joué depuis une autre machine, elle a fait
 //  mourir `be-lauf` avant le premier geste, sur un ENOENT qui nommait un
 //  chemin Windows que la machine n'avait jamais eu — un outil qui ne peut
@@ -14,7 +14,7 @@
 //  c'est le même dépôt, quel que soit le poste, quel que soit le dossier
 //  d'où l'outil est lancé (`process.cwd()` n'entre pas en jeu — un outil
 //  lancé depuis `docs/` doit lire les mêmes fichiers que depuis la racine).
-//  Sur le poste de Wilfrid, la valeur rendue est exactement celle qui était
+//  Sur le poste de le propriétaire, la valeur rendue est exactement celle qui était
 //  écrite en dur.
 //
 //  LA VARIABLE JOSAN_V10_REPO prime, pour le cas où un outil doit lire un

@@ -1,6 +1,6 @@
 // ============================================================
 //  10.11.2026 · TEAM CONFORT 1 — le client des listes sans photos (chat/bilderSchlank.js).
-//  Wilfrid : « Photos de groupe : … la liste les renvoie toutes à chaque rafraîchissement. »
+//  le propriétaire : « Photos de groupe : … la liste les renvoie toutes à chaque rafraîchissement. »
 //  ORDRE « lecteur tolérant → écrivain » : le code est en prod AVANT la migration
 //  20261110111000. Le banc joue donc LES DEUX ÉTATS du serveur, par les vrais chemins
 //  (gruppenServer.meine, dispoGruppeRepository.lesen, alleProfilRepository.lesen) :

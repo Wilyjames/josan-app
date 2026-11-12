@@ -29,7 +29,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : la reprise unique de l'ancien Schwarzes Brett (state:brett, state:brettack) dans les Aushänge (state:anschlaege, state:anschlag_lesungen), sans réécrire les clés v1 (anschlaegeRepository.migriereVomLegacy), passage du geste"
+  "text": "le propriétaire : la reprise unique de l'ancien Schwarzes Brett (state:brett, state:brettack) dans les Aushänge (state:anschlaege, state:anschlag_lesungen), sans réécrire les clés v1 (anschlaegeRepository.migriereVomLegacy), passage du geste"
  },
  "varianten": [
   {

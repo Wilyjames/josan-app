@@ -25,8 +25,8 @@ const zeile = (m) => eins(`select status::text, erzwungen, geschlossen_von_name,
 const paritaet = async () => (await eins("select public.kv_spiegel_angleichen('monatsabschluss', false) r")).r.paritaet;
 
 const AUG = { status: "offen", verlauf: [] };
-const SEP = { status: "geschlossen", erzwungen: true, geschlossenVon: "Wilfrid", geschlossenAm: "2026-09-08T09:15:00.000Z",
-  verlauf: [{ id: "v1", aktion: "geschlossen", akteur: "Wilfrid", ts: "2026-09-08T09:15:00.000Z", erzwungen: true }] };
+const SEP = { status: "geschlossen", erzwungen: true, geschlossenVon: "le propriétaire", geschlossenAm: "2026-09-08T09:15:00.000Z",
+  verlauf: [{ id: "v1", aktion: "geschlossen", akteur: "le propriétaire", ts: "2026-09-08T09:15:00.000Z", erzwungen: true }] };
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
@@ -49,7 +49,7 @@ describe("R35 · W2′ — monatsabschluesse suit state:monatsabschluss", () => 
 
   it("③ le rattrapage (angleichen) pose 2026-09 geschlossen, erzwungen, par qui et quand — parité nulle", async () => {
     await eins("select public.kv_spiegel_angleichen('monatsabschluss', true) r");
-    expect(await zeile("2026-09")).toMatchObject({ status: "geschlossen", erzwungen: true, geschlossen_von_name: "Wilfrid" });
+    expect(await zeile("2026-09")).toMatchObject({ status: "geschlossen", erzwungen: true, geschlossen_von_name: "le propriétaire" });
     expect(new Date((await zeile("2026-09")).geschlossen_am).toISOString()).toBe("2026-09-08T09:15:00.000Z");
     expect(await zeile("2026-08")).toMatchObject({ status: "offen", erzwungen: false });
     expect(await paritaet()).toMatchObject({ kv: 2, tabelle: 2, fehlt: 0, abweichend: 0, ueberzaehlig: 0 });
@@ -58,7 +58,7 @@ describe("R35 · W2′ — monatsabschluesse suit state:monatsabschluss", () => 
   it("④ allumé, il suit : rouvrir 2026-09 (avec motif) arrive dans la table, sans erreur", async () => {
     await schalter(true);
     await kv({ "2026-08": AUG, "2026-09": { status: "offen", geschlossenVon: null, geschlossenAm: null, erzwungen: false,
-      wiedergeoeffnetVon: "Wilfrid", wiedergeoeffnetAm: "2026-10-28T10:00:00.000Z", wiedergeoeffnetGrund: "Korrektur" } });
+      wiedergeoeffnetVon: "le propriétaire", wiedergeoeffnetAm: "2026-10-28T10:00:00.000Z", wiedergeoeffnetGrund: "Korrektur" } });
     expect(await zeile("2026-09")).toMatchObject({ status: "offen", erzwungen: false, wiedergeoeffnet_grund: "Korrektur" });
     expect(await paritaet()).toMatchObject({ fehlt: 0, abweichend: 0, fehler_24h: 0 });
   });

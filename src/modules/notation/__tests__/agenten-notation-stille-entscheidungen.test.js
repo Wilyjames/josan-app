@@ -13,7 +13,7 @@
 //  pese sur leur note (`verursacher`). Six mois plus tard, la note est basse
 //  et le journal universel ne sait ni QUI a clos, ni QUAND.
 //
-//  03.09.2026 — WILFRID TRANCHE : « toutes les corrections ». La porte ecrit
+//  03.09.2026 — LE PROPRIÉTAIRE TRANCHE : « toutes les corrections ». La porte ecrit
 //  desormais ancien -> nouveau au Verlauf. Le CHIFFRE de la note n'en sort
 //  pas (Wortlaut 32 : la note reste interne) — on nomme le dossier, pas le
 //  bareme.
@@ -30,7 +30,7 @@ import { notationRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 const affaire = () => notationRepository.stellungnahmeSpeichern({
@@ -43,13 +43,13 @@ const eintraege = async (aktion) =>
 describe("NOTATION · A13 — clore une Stellungnahme", () => {
   it("« erledigt » inscrit ancien -> nouveau au Verlauf, avec le dossier nomme", async () => {
     const s = await affaire();
-    await notationRepository.stellungnahmeStatus({ id: s.id, status: "erledigt", wer: "Wilfrid" });
+    await notationRepository.stellungnahmeStatus({ id: s.id, status: "erledigt", wer: "le propriétaire" });
 
     const [e] = await eintraege("stellungnahme_status_geaendert");
     expect(e, "clore une Stellungnahme ne laisse aucune trace").toBeTruthy();
     // Cahier §1 : QUAND, QUI, ancien -> nouveau.
     expect(e.ts).toMatch(/^\d{4}-\d{2}-\d{2}T/);
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("le propriétaire");
     expect(e.rolle).toBe("Administrator");
     expect(e.vorher, "l'etat d'avant la cloture manque").toBe("offen");
     expect(e.nachher).toBe("erledigt");
@@ -61,8 +61,8 @@ describe("NOTATION · A13 — clore une Stellungnahme", () => {
   it("la trace nomme le DOSSIER, jamais le chiffre de la note (Wortlaut 32)", async () => {
     const s = await affaire();
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
-      entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "Wilfrid" });
-    await notationRepository.stellungnahmeStatus({ id: s.id, status: "erledigt", wer: "Wilfrid" });
+      entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "le propriétaire" });
+    await notationRepository.stellungnahmeStatus({ id: s.id, status: "erledigt", wer: "le propriétaire" });
 
     const [e] = await eintraege("stellungnahme_status_geaendert");
     const texte = JSON.stringify(e.details);
@@ -80,17 +80,17 @@ describe("NOTATION · A13 — clore une Stellungnahme", () => {
     const s = await affaire();
     await notationRepository.stellungnahmeStatus({ id: s.id, status: "erledigt" });
     const [e] = await eintraege("stellungnahme_status_geaendert");
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("le propriétaire");
     expect(e.nachher).toBe("erledigt");
   });
 
   it("REOUVRIR une affaire close se trace aussi — sinon le retour serait muet", async () => {
     const s = await affaire();
     await notationRepository.stellungnahmeStatus({ id: s.id, status: "erledigt", wer: "Anna" });
-    await notationRepository.stellungnahmeStatus({ id: s.id, status: "offen", wer: "Wilfrid" });
+    await notationRepository.stellungnahmeStatus({ id: s.id, status: "offen", wer: "le propriétaire" });
     const alle = await eintraege("stellungnahme_status_geaendert"); // plus recent d'abord
     expect(alle.length, "le retour en arriere ne s'ajoute pas au journal").toBe(2);
-    expect(alle[0]).toMatchObject({ vorher: "erledigt", nachher: "offen", akteur: "Wilfrid" });
+    expect(alle[0]).toMatchObject({ vorher: "erledigt", nachher: "offen", akteur: "le propriétaire" });
     expect(alle[1]).toMatchObject({ vorher: "offen", nachher: "erledigt", akteur: "Anna" });
   });
 

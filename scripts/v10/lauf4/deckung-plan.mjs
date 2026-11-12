@@ -28,7 +28,7 @@
 //    7. les gestes : TOUS les fichiers de LAUF-4/drehbuch/, toutes sources,
 //       par liesDrehbuch (scripts/v10/lauf4/geste-schema.mjs) ;
 //    8. le registre des exclusions (LAUF-4/PORTE-6-AUSSCHLUSS-LISTE.json,
-//       226 éléments signés par délégation de Wilfrid à la coordination le
+//       226 éléments signés par délégation de le propriétaire à la coordination le
 //       12.10 — une signature pour tout le registre, pas ligne par ligne),
 //       qui ne vaut que signé (§12, décision 4) : ausschluesseAusPorte6
 //       convertit sa forme réelle vers celle que le calcul attend.
@@ -99,7 +99,7 @@
 //    R6. Un élément est un trou tant qu'il lui manque le banc ou l'écran. Les
 //        clauses de procédure et les clauses remplacées ne sont pas à couvrir :
 //        elles sont listées à part. Une exclusion n'enlève un trou que signée
-//        par Wilfrid et datée (AAAA-MM-JJ).
+//        par le propriétaire et datée (AAAA-MM-JJ).
 //
 //  Usage :
 //    node scripts/v10/lauf4/deckung-plan.mjs              écrit le plan ; sort 1 tant qu'un trou existe
@@ -156,7 +156,7 @@ export const FAMILIEN = Object.freeze([
 const INVENTAR_ARTEN = ["funktion", "ansicht", "ma-tab", "schirm-p5", "komponente", "klausel"];
 /** Les quinze comptes Mitarbeiter du monde VT2609. */
 /** Le seul qui signe une exclusion (§12, décision 4). */
-export const UNTERZEICHNER = "Wilfrid";
+export const UNTERZEICHNER = "le propriétaire";
 export const KONTEN = Object.freeze(Array.from({ length: 15 }, (_, i) => `M${String(i + 1).padStart(2, "0")}`));
 
 // ---------------------------------------------------------------- outils
@@ -516,7 +516,7 @@ export function planBerechnen({ inventar, gateSweep, gesten = [], drehbuchFehler
     });
   }
 
-  // 5. les exclusions : signées par Wilfrid, datées, seulement
+  // 5. les exclusions : signées par le propriétaire, datées, seulement
   const ausgeschlossen = new Map();
   const unsigniert = [];
   for (const a of liste(ausschluesse)) {
@@ -697,7 +697,7 @@ export const REGELN = Object.freeze([
   "R3 Une lecture couvre la vue ou l'onglet nommé par son schirm, l'écran P5 et le composant qui portent son anker. Une fonction ne se couvre jamais par l'ancre d'une lecture : seulement par le deckt du geste qui la joue.",
   "R4 Un geste couvre une colonne quand ce côté n'est pas déclaré ou l'est par { spielbar: true } ; toute autre forme (false, spielbar en texte) ne la couvre pas et se nomme comme une faute.",
   "R5 Familles déduites : un module quand toutes ses portes non exclues sont couvertes ; un couple profil et menu quand ce profil y joue un geste « ok » (sa porte, une vue de son deckt, une vue qu'il lit lui-même) ou y lit, ou qu'un geste converti de ses renvois v3 le joue ; une tâche quand un geste de ce profil la nomme (aufgabe) ou vient de ses renvois v3 ; un refus relevé quand ce profil essaie la porte, attend « refus » et nomme WRONG ACTOR ; un compte quand il joue ; un jour quand ses gestes stoerung touchent au moins trois lieux de l'inventaire ou du Gate Sweep ; chaque jour ouvré et chaque profil quand ce profil y joue en acteur.",
-  "R6 Un trou est un élément à qui il manque le banc ou l'écran ; procédure et clauses remplacées sont tenues à part ; une exclusion ne vaut que signée par Wilfrid et datée.",
+  "R6 Un trou est un élément à qui il manque le banc ou l'écran ; procédure et clauses remplacées sont tenues à part ; une exclusion ne vaut que signée par le propriétaire et datée.",
 ]);
 
 function resumeSchreiben({ familien, trous, fehlendeQuellen, gesten, drehbuchFehler, unbekannt, nichtZuDecken, ausgeschlossen, unsigniert, aliase, toreAusserhalb, ok }) {
@@ -758,7 +758,7 @@ export function quelleLesen(pfade, zweig, repo = RACINE) {
 }
 
 /** Le registre RÉEL des 226 exclusions signées (PORTE-6-AUSSCHLUSS-LISTE.json, §12 décision 4) :
- *  UNE signature pour tout le registre (`unterschrift_wilfrid.am`, délégation de Wilfrid à la
+ *  UNE signature pour tout le registre (`unterschrift_proprietaire.am`, délégation de le propriétaire à la
  *  coordination selon son vorschlag), pas un `signiert` par ligne, et `element` (pas `id`) pour
  *  la clé de chaque ligne. Convertit vers la forme que `planBerechnen` attend ({ id, motif,
  *  signiert: { von, am } } par ligne), SANS jamais toucher au fichier ni à son contenu : une
@@ -768,11 +768,11 @@ export function quelleLesen(pfade, zweig, repo = RACINE) {
  *  correspond pas à ce qu'il porte) est rendu à part (`ecarts`), jamais réparé. */
 export function ausschluesseAusPorte6(au) {
   if (!au || typeof au !== "object" || Array.isArray(au)) return { lignes: [], ecarts: [] };
-  const sig = au.unterschrift_wilfrid || {};
+  const sig = au.unterschrift_proprietaire || {};
   const dateValide = /^\d{4}-\d{2}-\d{2}$/.test(String(sig.am || ""));
   const elements = Array.isArray(au.elemente) ? au.elemente : [];
   const ecarts = [];
-  if (!dateValide) ecarts.push(`unterschrift_wilfrid.am absente ou pas au format AAAA-MM-JJ : « ${sig.am} »`);
+  if (!dateValide) ecarts.push(`unterschrift_proprietaire.am absente ou pas au format AAAA-MM-JJ : « ${sig.am} »`);
   if (au.summe && typeof au.summe.elemente === "number" && au.summe.elemente !== elements.length) {
     ecarts.push(`summe.elemente annonce ${au.summe.elemente}, le registre en porte ${elements.length}`);
   }
@@ -816,7 +816,7 @@ export function planAusDateien({ repo = RACINE, drehbuchDir = DREHBUCH_DIR } = {
     ketten: { konzepte: [pf.konzept3, pf.konzept4], drehbuchV3: pf.drehbuchV3, anzahl: ketten.length, ...(kettenFehlen.length ? { fehlt: kettenFehlen } : {}) },
     drehbuch: { dossier: rel(drehbuchDir), gesten: gesten.length, fehler: fehler.length },
     ausschluesse: auLignes.length
-      ? { datei: pf.ausschluesse, elemente: auLignes.length, signeAm: (auBrut.unterschrift_wilfrid || {}).am || null, ...(auEcarts.length ? { ecarts: auEcarts } : {}) }
+      ? { datei: pf.ausschluesse, elemente: auLignes.length, signeAm: (auBrut.unterschrift_proprietaire || {}).am || null, ...(auEcarts.length ? { ecarts: auEcarts } : {}) }
       : auEcarts.length ? { datei: pf.ausschluesse, elemente: 0, ecarts: auEcarts } : "aucune",
   };
   return planBerechnen({ inventar: inv, gateSweep: gs, gesten, drehbuchFehler: fehler, liens, profile, ketten: kettenFehlen.length ? [] : ketten, ausschluesse: auLignes, quellen });

@@ -2,7 +2,7 @@
 
 Branche `claude/komm-cablage`, partie de `coord/hotfix-accueil` e8154a83a5. Coordinatrice : A.
 
-## Périmètre (Wilfrid, 08.11, messages directs dans la fenêtre KOMM)
+## Périmètre (le propriétaire, 08.11, messages directs dans la fenêtre KOMM)
 - « dans le module Kommunikation tu ne reprends que l'onglet Team » ;
 - « tu remplaces Showroom, Mitteilungen et Anträge par Team ; le reste, c'est la version actuellement en ligne qui continue » ;
 - « WhatsApp, Durchführung et Abwesenheiten restent comme en production » ; la maquette en porte une autre version : « n'y touche pas, je ne veux pas de cette nouvelle version, concentre-toi juste sur Team ».
@@ -15,7 +15,7 @@ Branche `claude/komm-cablage`, partie de `coord/hotfix-accueil` e8154a83a5. Coor
 | 10-Team : bande Ressort à 5 cartes (Team, WhatsApp, Bestätigungen, Durchführung, Abwesenheiten), Team = « Chats, Mitteilungen und Anträge. » | bande à 7 cartes (msgs, wa, unbest, durchfuehrung, antr, abwesenheiten, showroom) | FAIT (t1) | `go(view)`, même chemin que le menu |
 | Team = le chat seul, pleine page | `TeamChat` (vue `showroom`) | EXISTE | DispoTeamPanel, TeamGruppen, AlleMitarbeiterKanal (lots team-chat, inchangés ici) |
 | Mitteilungen dans Team | vue `msgs` (MitteilungenZentrale, DispoChatFaeden, DispoPosteingang, MsgsView) | FAIT (t1) : onglet « Mitteilungen » de Team | l'écran `msgs` tel quel (aucune ligne changée) |
-| Anträge | vue `antr` (Antraege, SonstigeAntraegeBereich) | RESTE (t1b, Wilfrid 00:42Z) : sa propre carte, écran de prod | l'écran `antr` tel quel (aucune ligne changée) |
+| Anträge | vue `antr` (Antraege, SonstigeAntraegeBereich) | RESTE (t1b, le propriétaire 00:42Z) : sa propre carte, écran de prod | l'écran `antr` tel quel (aucune ligne changée) |
 | Menu : une entrée Kommunikation | déjà ainsi (tête de Zentrale) | EXISTE | `menueZentrale` ; pastille = somme de tous les écrans, msgs et antr compris |
 | team-app : rail Aufgaben, Anforderungen, Status 24 h, sondage/Termin en DM/groupe, modifier/épingler un message | — | HORS PÉRIMÈTRE de KOMM | lots team-chat phase 2 / ma-chat-* (serveur à numéroter par A) |
 | team-app : vue « Mitarbeiter-Handy » | simulation de l'app MA | HORS PÉRIMÈTRE | l'app MA a sa propre mise à jour (ma-v22) |
@@ -95,7 +95,7 @@ Têtes prévues (a), dans l'ordre :
   Aufgaben öffnen » seulement si le profil a `todos`. Porteur = adresse en minuscules (comme la vue `todos` d'App.jsx).
 
 ## PASSATION KOMM-3 → KOMM-DESIGN (08.11, ~01:35Z)
-Méthode changée par Wilfrid : la maquette (coord/uebergabe, maquettes/kommunikation/) transposée TELLE QUELLE, puis branchée.
+Méthode changée par le propriétaire : la maquette (coord/uebergabe, maquettes/kommunikation/) transposée TELLE QUELLE, puis branchée.
 Têtes en relecture (logique seule, non déployées) : claude/komm-cablage fdec110807 (Anträge reste, K1, B1),
 claude/komm-cablage-2 (t1 Anforderungen, t2 Aufgaben ; cette passation par-dessus). Tête 3 non commencée.
 
@@ -133,14 +133,14 @@ Captures : docs/AUTOPILOT/VT2609/LAUF-4/KOMM-DESIGN/team-cote-{1440,390}.png (ma
 Bancs : vitest ciblé 93 fichiers verts ; komm-aller-retour (6 cas) ; 4 bancs d'ancienne mise en page réécrits sur la nouvelle structure (signalés à A).
 Reste : pastilles du rail (Mitteilungen, Postfach, Aufgaben, Anträge, Anforderung) ; Mitteilungen/Postfach dans le rail (aujourd'hui → écran) ;
 panneau droit (info/recherche), menus ⋮, épinglé, vocal, pièce jointe en groupe ; scripts/v10/komm-team-groessen.mjs (attend 2 onglets sous la bande) à refaire.
-Conversion brute (ordre de Wilfrid via A, 08.11) : scripts/maquette/team-app-jsx.mjs (DOM rendu → JSX) → komm/roh/TeamAppRoh.jsx ;
+Conversion brute (ordre de le propriétaire via A, 08.11) : scripts/maquette/team-app-jsx.mjs (DOM rendu → JSX) → komm/roh/TeamAppRoh.jsx ;
 scripts/maquette/team-app-css.mjs (CSS embarqué → kommMaquette.css). Visible en dev : ?dev=dispo&komm=roh. Captures roh-cote-{1440,390}.png.
 Archiv Showroom : jeton A L6136 posé (282deac1b2), banc komm-archiv-showroom.
 
 ## PASSATION KOMM-DESIGN → KOMM-DESIGN-2 (08.11, ~02:20Z) — reprendre ICI
 Tête claude/komm-design (voir git log). Montage prod = KommTeam câblé (A : « TeamChat garde le montage câblé »).
 Brute = komm/roh/TeamAppRoh.jsx (dev seulement : ?dev=dispo&komm=roh).
-PORTE (A/Wilfrid) : `node scripts/maquette/team-porte.mjs /tmp/maq/maquettes/kommunikation <sortie>` → zone Team (iframe .k-team ↔ #komm-maquette),
+PORTE (A/le propriétaire) : `node scripts/maquette/team-porte.mjs /tmp/maq/maquettes/kommunikation <sortie>` → zone Team (iframe .k-team ↔ #komm-maquette),
 écart < 1 % à 1440×900 ET à 390×844, image porte-<w>.png (maquette | app | différences en rouge). Base mesurée : 14,00 % / 16,11 % (seed absent).
 Maquette : git archive origin/coord/uebergabe maquettes/kommunikation | tar -x -C /tmp/maq. Données de démo = le <script> de p/team-app.html
 (PL personnes l.94, CONV fils l.152, M messages l.180+, N cloche l.258, ANTR l.484, AUFG l.693) ; gabarits renderRail/chatRow/msgHtml/renderComposer.
@@ -161,7 +161,7 @@ Maquette : git archive origin/coord/uebergabe maquettes/kommunikation | tar -x -
 4. « Alle Schirme » (bande) = le lien .k-home de la maquette vers son index (artefact de navigation de la maquette) : à confirmer avec A.
 BLOQUÉ chez A (question posée) : lignes Schwarzes Brett (anschlaege), Eingänge (team_eingaenge, NO-06), BS-014/BS-021 (Bau-Faden) avant D10 ?
 « Dispo » et « Einsatzleitung » de la maquette = groupes team_gruppen (CH-06), PAS des Abteilungen : non bloqués.
-Carte : coord/uebergabe cmp/INTERACTIONS.md, lignes KOMM-DESIGN (18). D1, D5, D9, D10, D11 : attendre Wilfrid.
+Carte : coord/uebergabe cmp/INTERACTIONS.md, lignes KOMM-DESIGN (18). D1, D5, D9, D10, D11 : attendre le propriétaire.
 
 ## KOMM-DESIGN-2 — REPRISE sur la PALETTE TEAM (08.11, ~03:45Z)
 Juge = coord/uebergabe maquettes/palette-team/img (dk-* 1400×875, ph-* 390×844), plus team-app.html.
@@ -201,7 +201,7 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (03:30–03:39Z), à exécuter par la suite
    droit schreiben.chat_anheften) ; AU-07 migration 20261108240400 umfragen_termine (0f68c278f4). Lire leurs RPC sur ces branches, brancher affichage
    ET actions sur leurs vrais noms ; seed welt=komm porte les champs ; migration absente = échec propre affiché, aucune écriture de remplacement.
    PDF dans un groupe Dispo = MANQUE SERVEUR (liste blanche dispo_gruppe_senden) : zone d'affichage prête, noté « manque serveur ». Porte mesurée avec ces zones.
-Ordre de Wilfrid : plus d'arrêt sur décision — option recommandée ou la plus réversible, une ligne « DÉCIDÉ : … parce que … » dans le RENDU.
+Ordre de le propriétaire : plus d'arrêt sur décision — option recommandée ou la plus réversible, une ligne « DÉCIDÉ : … parce que … » dans le RENDU.
 Interdits : relever une borne, DELETE, SQL, App.jsx sans jeton, fichiers d'une autre fenêtre, données d'exemple en prod.
 
 ## KOMM-DESIGN-3 — état (08.11, ~05:40Z)
@@ -330,11 +330,11 @@ Chiffres (bandes+tol3 | strict) après cette suite : dk-anforderungen 5,75 ok | 
 dk-profil 8,69 | 10,35 · ph-anforderungen 4,94 | 19,73 · ph-antraege 7,33 | 24,62 ; autres vues inchangées (palette-porte-4-resultats.json).
 Contrôle sans seuil (ordre de A 05:59Z), dans la coque Dispo (barre latérale) — KOMM-DESIGN/coque-4-*.png :
 - Onglets Kommunikation : Team · WhatsApp · Bestätigungen · Durchführung · Anträge · Abwesenheiten — plus d'onglet Showroom ni
-  Mitteilungen (Team les remplace ; Anträge garde sa carte, ordre de Wilfrid). Le sous-sélecteur « Chats | Mitteilungen »
+  Mitteilungen (Team les remplace ; Anträge garde sa carte, ordre de le propriétaire). Le sous-sélecteur « Chats | Mitteilungen »
   (ZentraleBand) est masqué sur Team et réapparaît sur l'écran Mitteilungen ouvert par Brett/Postfach/fil de chantier (retour).
 - 1024 / 1100 / 1150 : liste + fil côte à côte, rail des rubriques coupé à droite (défile), pas de défilement horizontal.
 - 320 × 640 : tout tient sans défilement horizontal (Team déborde de 4 px de chaque côté, masqué) ; fil ouvert serré
-  (≈ 120 px utiles entre coque, rubriques, en-tête, épinglé, saisie et barre du bas) — à l'œil de Wilfrid.
+  (≈ 120 px utiles entre coque, rubriques, en-tête, épinglé, saisie et barre du bas) — à l'œil de le propriétaire.
 - Toast « Aus dem Wochenplan abgeleitet… » : démo de l'app, pas Team.
 Étroit (DÉCIDÉ de A 06:03Z) — sous 400 px, fil ouvert (kommRahmen.css, @media (max-width:399px), .app[data-view="thread"]) :
 rail masqué ; épinglé sur une ligne coupée ; en-tête sur une ligne (nom seul, avatar 36 px) ; + la bande d'onglets Kommunikation
@@ -354,7 +354,7 @@ dans les Anträge). ph-* : tous sous 11 % sauf ph-chat-offen (manques serveur a�
 Pistes non serveur encore ouvertes :
 - dk-mitteilungen : côté liste ≈ 3,4 pts — couleurs d'avatar (jetons), pied plus court que la palette (pas de ligne « Vorschau »,
   DÉCIDÉ validé) ; regarder les bandes 240 et 720 (outil zonen.cjs ci-dessous).
-- Sombre : contraste des puces non pressées et des icônes de rail non actives (lisibles mais pâles) — à l'œil de Wilfrid.
+- Sombre : contraste des puces non pressées et des icônes de rail non actives (lisibles mais pâles) — à l'œil de le propriétaire.
 Outils (scratch, à recréer) : porte = scripts/maquette/team-palette-porte.mjs <palette-team> <sortie> [--nur …] (palette :
 `git archive origin/coord/uebergabe maquettes/palette-team`) ; mesure = ecart-bandes.cjs de origin/claude/ma-design (copie hors dépôt,
 ne jamais fusionner ma-design*) sur les tiers ref|app découpés de l'image porte, args `<ref> <app> <diff> <seuil> 120 60 24 --tolerance 3` ;
@@ -604,7 +604,7 @@ App.jsx 22520 lignes ; jetons L6136/L6139 (non utilisés par KOMM-6).
 - Bancs : vitest dispoteam+demo+todo+ma-chat-termin 538/538 (+1 skip) et modern-browser seul 8/8 ; eslint 0. Pas de changement visuel
   depuis 92e7ba8dc8 (team-taps VERT 0 et porte 16/16 sous le seuil, mesurés là). App.jsx 22520.
 
-## KOMM-DESIGN-7 · tête 5 — synchro A (Wilfrid) : MJ-K2b (C.rel-dt sbjt), ✅ côté client ; 861l déjà dans b74046c7f4
+## KOMM-DESIGN-7 · tête 5 — synchro A (le propriétaire) : MJ-K2b (C.rel-dt sbjt), ✅ côté client ; 861l déjà dans b74046c7f4
 - MJ-K2b : en paysage bas (≤ 520 de haut, ≤ 1000 de large), fil ouvert → la bande d'onglets Kommunikation se retire (comme sous 390 px) :
   teamapp = 100dvh − mainbar, plus de défilement de page (568×320 : scrollHeight 400 → 320). Sous 430 px de haut, le josan-knopf se range
   tant qu'un fil est ouvert (revient avec la liste). team-taps : page défilée jusqu'en bas AVANT d'ouvrir le fil, puis « la page ne défile
@@ -628,7 +628,7 @@ FAIT : API B.k7-s c/b/a/d + e/f/g câblées (kommServer.js, gardes nurLesen ×7)
 appels réels), 260970 (erledigt détecté), ✅ (7 emojis), MJ-K4, MJ-K2b, rel-css K1–K5, 861l (ProfilPanel), fusions hotfix-accueil
 jusqu'à fcb152fd5a. ✅ / « à la pose » : rien à basculer.
 FILE DE A (09:27Z), DANS L'ORDRE — inventaire : origin/coord/inventaire-komm @ b8cddd0ba5,
-docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU/INVENTAIRE-MANQUES-KOMM.md (LE LIRE ; tout se corrige, consigne Wilfrid) :
+docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU/INVENTAIRE-MANQUES-KOMM.md (LE LIRE ; tout se corrige, consigne le propriétaire) :
  0) verdicts de C sur a5844b2180 ; C.rel-cets rro8 (B15) : kommRahmen.css lu par le banc klassen ; .qreact défini ; team.js:282 64px → jeton.
  1) bloquants client : B6–B9 boutons morts (headMenu, leftMenu, chatMenu selon la palette) ; B10 pastilles rouges Alle depuis `dringend`
     (260600) — groupes Team : serveur chez B, afficher dès que le champ existe (comme erledigt) ; B11 seed erledigt:false ; B12 Umfrage
@@ -738,7 +738,7 @@ glisse d'une ligne ; règles et en-tête désormais à la taille de l'image). So
 - E8 : aucun champ (la création ne pose pas details.bezug.konv) → question à A/B.
 Bancs : vitest dispoteam+demo+todo+chat+klassen 949/950 (rouge hérité .mc-frist) ; eslint 0 ; build vert ; App.jsx 22520, roles.js 1901.
 ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la tête 3) — ILS PASSENT AVANT la file ci-dessus :
- 1) MASQUAGE DU BLOC DU HAUT (Wilfrid, message A 10:25:53Z, remplace la barre repliable) : un bouton chevron haut/bas toujours visible
+ 1) MASQUAGE DU BLOC DU HAUT (le propriétaire, message A 10:25:53Z, remplace la barre repliable) : un bouton chevron haut/bas toujours visible
     (ligne de titre « Chats » à côté de nouveau chat et ⋮, ET en-tête d'une conversation ouverte) masque/démasque tout le bloc du haut de
     Team : rail (Chats, cloche, Postfach, Aufgaben, Dokumente, Gesendet, soleil, avatar), bandeau Push, recherche, filtres, ligne Archiviert.
     Masqué par défaut ; localStorage try/catch ; pastille de somme des compteurs cachés (rouge si dringend) ; aria-expanded + aria-controls,
@@ -755,7 +755,7 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
  KommRubriken.jsx sans prévenir A. ATTENTION : la tête 3 (8186283488) a déjà modifié KommRubriken.jsx pour E2 (lead du Postfach) :
  conflit possible à la fusion de komm-design-9 → A décide (garder E2 de la tête 3 ou celui de KOMM-9).
 
-## KOMM-DESIGN-10 · tête 1 (08.11) — masquage du bloc du haut (Wilfrid), U2, N1, N2, QUICK 7, B11, ti4p
+## KOMM-DESIGN-10 · tête 1 (08.11) — masquage du bloc du haut (le propriétaire), U2, N1, N2, QUICK 7, B11, ti4p
 - MASQUAGE : bouton chevron (KommTeam.jsx KopfKnopf ; ligne « Chats » et en-tête du fil) ; masque rail + bandeau Push + recherche + puces
   + « Archiviert » (data-kopf sur .app, kommRahmen.css) ; masqué par défaut, localStorage `komm.team.kopf` (try/catch) ; pastille = somme
   exacte des compteurs cachés (kommAnsicht.js kopfZahlen : rail + Archiviert, Chats une fois), rouge si Dringend non lu ou Anforderung en
@@ -771,7 +771,7 @@ ORDRES DE A REÇUS APRÈS LE RECYCLE (messages 09:46–10:29Z, croisés avec la 
 - BANCS : team-taps 13 géométries VERT ; mutants kopf n1 n2 av css5 t7 t6 css1 → ROUGE ; vitest KOMM 1168 + 1 skip (seul rouge : klassen
   .mc-frist, hérité) ; eslint 0. Porte (ecart-bandes 120/60/24 tol. 3), KOPF=auf : dk anf 5,46 antr 4,71 aufg 2,48 chats 4,52 cockpit 5,79
   einst 3,68 mitt 4,97 post 4,44 profil 6,50 ; ph anf 5,51 antr 6,73 aufg 2,64 chat-offen 8,37 chats 4,94 mitt 4,95 post 5,44.
-  KOPF=zu (dessin de Wilfrid, hors palette) : dk-chats 10,00 cockpit 11,04 ph-chats 21,55 chat-offen 6,14 (les autres = auf).
+  KOPF=zu (dessin de le propriétaire, hors palette) : dk-chats 10,00 cockpit 11,04 ph-chats 21,55 chat-offen 6,14 (les autres = auf).
   Bande du haut (y 0–120) auf/zu : ph-chats 6,9/8,4 % ; dk-chats 2,0/8,9 % ; ph-chat-offen 7,5/29,7 %.
 
 ## KOMM-DESIGN-10 · tête 2 (08.11) — E9, E10, E13–E16 ; QUICK 7 rendu (fusion locale 8af76ac805, non poussée)
@@ -944,14 +944,14 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   31 (avatars oklch : teinte gardée, 4,6:1). Chaque point : section team-taps + mutant ROUGE. audit-knopf déjà vert.
   PORTE (ma tête = train-ecrans-1 + KOMM) : dk 2,80–5,93 · ph 2,81–8,48. team-taps complet VERT, team-k9-ziele VERT, modern-browser ① VERT.
   SIGNALÉ : le mutant k10av de team-taps était VERT déjà avant moi (banc sans dents) ; le banc avatar de KOMM-11 le remplace pour les avatars.
-- KOMM-11 · tête A+B (08.11, Wilfrid 19:26Z + recette finale) — fusion train-ecrans-1 (75132ff4d8 et suite) :
+- KOMM-11 · tête A+B (08.11, le propriétaire 19:26Z + recette finale) — fusion train-ecrans-1 (75132ff4d8 et suite) :
   (B) team.zeile.menue : .rowmenu 44 × 44 au téléphone (encombrement 24 gardé) ; team-taps rowmenu + mutant ROUGE.
   (A) Team plein écran automatique au bureau (≥ 761 × 600, KommVollbild.jsx, <html data-komm-voll>) : barre latérale, Kopfleiste (tablette
   comprise) et bande masquées ; « Zurück » + pastilles cloche / autres modules en tête de la colonne de gauche ; Échap sort sauf menu, fenêtre ou
   bloc du haut ouverts (bloc du haut : preventDefault) ; « Vollbild » revient ; sessionStorage ; téléphone inchangé. team-taps vollbild (1440,
   1280, 768, 390) + mutant ROUGE. Porte : dk-cockpit mesuré dans l'état « Zurück » (l'image dessine la coque) 4,39 ; dk-profil 6,09 (5,93
   avant : la sortie et ses pastilles ne sont pas sur la palette) — SIGNALÉ, borne non touchée.
-  Wilfrid (fil) : renommer un groupe — ⋮ du fil → « Gruppe umbenennen » (Verwalter, absent en lecture seule), fenêtre existante de TeamGruppen
+  le propriétaire (fil) : renommer un groupe — ⋮ du fil → « Gruppe umbenennen » (Verwalter, absent en lecture seule), fenêtre existante de TeamGruppen
   (team_gruppe_umbenennen) ; team-taps umbenennen + mutant ROUGE.
   SIGNALÉ : team-k9-ziele ② « Markieren » au toucher instable (rouge aussi sur eeac3fd701 rejoué, vert 2/2 ensuite).
   Responsive (balayage 761×600 → 3440×1440, renommage 320×568 → 844×390) : sous 1280 la sortie prend sa rangée au-dessus du titre (761 :
@@ -963,7 +963,7 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   avant) ; banc css-mobil/komm-dt-panel-tastatur.mjs + mutant dtkopf ROUGE. dk-profil 5,98 (6,09) : Profil actif sans pastille, légende 2 lignes,
   bouton photo 83 % (4,52:1), pastilles teintées ; team-taps profil + mutant ROUGE. Porte dk 2,92–5,98 · ph 2,79–8,48 ; team-taps 13 tailles VERT.
   SIGNALÉ : css-mobil/team-v39-responsive.mjs ROUGE partout (« kein-team », .dt-tab-rahmen absent) — banc périmé, hors de ces commits.
-- KOMM-11 · Mitteilungen → Team (ORDRE DE WILFRID 08.11 23:52Z, « Mitteilungen löschen partout… Team le remplace ») :
+- KOMM-11 · Mitteilungen → Team (ORDRE DE LE PROPRIÉTAIRE 08.11 23:52Z, « Mitteilungen löschen partout… Team le remplace ») :
   menu (NAVG msgs retirée), Zentrale (carte/onglet msgs retirés, textes « Mitteilungen » ôtés), accueil (KPI + lien « Neue Mitteilungen »
   retirés) ; toute cible {view:"msgs"} (go, cloche, avis, recherche, liens, URL, écran mémorisé) → Team › Postfach (App : setView pendant
   le rendu, ligne `const view=sitzung.ansicht;` intacte) ; l'ancien contenu (semaine, MitteilungenZentrale « Team · Postfach », DispoChatFaeden,
@@ -992,10 +992,10 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   PROFILE-LAUF-4 sans l'entrée msgs (profile.test ② VERT) ; Sprachnachricht/Anhang : composants d'APRÈS-A montés, doublons retirés ;
   Vollbild ⑤ : Ganzes Team relu à l'ouverture et à l'arrivée de l'annuaire. Captures côte à côte maquette | app (412, 1440, monde réel
   et komm) : RAPPORTS/KOMM-11. team-taps 1440/1024/412/390 VERT.
-- 09.11 ~02:45Z · KOMM-11 · PREMIUM (ordre de Wilfrid ~00:20Z, relayé par A 02:12Z) : non-lus avec liseré et fond teinté, heure accentuée ;
+- 09.11 ~02:45Z · KOMM-11 · PREMIUM (ordre de le propriétaire ~00:20Z, relayé par A 02:12Z) : non-lus avec liseré et fond teinté, heure accentuée ;
   lignes Postfach et intertitres Anträge colorés par service (--c) ; titres encre, sous-titres légers ; cartes de rubrique et bulles
   ombrées ; bureau et téléphone, clair et sombre. team-taps 4 tailles VERT, team-v39 14 tailles VERT, bancs komm VERT. Porte palette :
-  dk-mitteilungen 6,13 % ROUGE « écart voulu, ordre de Wilfrid 09.11 ~00:20Z » (aucune borne montée), dk-profil 5,99 %, téléphone ≤ 9,74 %.
+  dk-mitteilungen 6,13 % ROUGE « écart voulu, ordre de le propriétaire 09.11 ~00:20Z » (aucune borne montée), dk-profil 5,99 %, téléphone ≤ 9,74 %.
   Captures avant | après : RAPPORTS/KOMM-11/premium.
 - 09.11 ~02:50Z · KOMM-11 · A 02:31Z : au bureau (≥ 1024), sans choix gardé, le bloc du haut est MONTRÉ (recherche + puces comme la maquette),
   téléphone masqué, choix gardé par appareil prioritaire ; le bilan planFolger « Aus dem Wochenplan abgeleitet … » (data-typ="plan") n'est

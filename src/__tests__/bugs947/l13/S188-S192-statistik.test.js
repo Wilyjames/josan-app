@@ -30,7 +30,7 @@ beforeEach(() => {
   setDemo(true); setGlobalDemo(false);
   Object.keys(MEM).forEach((k) => delete MEM[k]);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Statistiker" });
 });
 
 // ------------------------------------------------------------

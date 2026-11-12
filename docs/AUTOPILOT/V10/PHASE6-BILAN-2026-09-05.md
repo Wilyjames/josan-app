@@ -86,7 +86,7 @@ du bilan des cent portent maintenant leur renvoi daté.
 
 ### 2.1 · § 5.3 — S83, le seul rouge des cent sans banc portant son numéro
 
-Wilfrid a tranché par la **décision n° 17** : un seul droit `material`, qui ferme
+le propriétaire a tranché par la **décision n° 17** : un seul droit `material`, qui ferme
 le Lager **et** la colonne Material du plan. Le rouge de S83 perd sa prémisse —
 il ne disait pas qu'un mécanisme était cassé, il disait qu'une surface promise
 par le récit n'avait pas été trouvée à l'écran.
@@ -157,7 +157,7 @@ l'écriture.
 
 ### 2.4 · Hors bilan des cent — le détail d'une Aufgabe s'ouvre
 
-Demande directe de Wilfrid : « quand on clique sur les Aufgaben qui sont
+Demande directe de le propriétaire : « quand on clique sur les Aufgaben qui sont
 zugewiesen, ça doit s'ouvrir pour qu'on voie le détail de tout ce qui a été
 écrit ». La carte montrait le titre, deux chips, une ligne de méta et la
 description ; le magasin portait déjà — et ne montrait nulle part — qui a donné
@@ -213,7 +213,7 @@ demande une décision ou un balayage plus large que son chantier.
    (a) un retrait par le demandeur tant que rien n'est décidé, (b) une vraie
    modification tracée avant/après, (c) reformuler le refus. Changer le MONTANT
    d'un Vorschuss déposé touche l'interdit ④ du § 7 : **c'est une décision
-   d'argent, elle revient à Wilfrid.**
+   d'argent, elle revient à le propriétaire.**
 2. **`timeline.js:358` — `pruefung` est dans la liste bloquante, et le mandat ne
    le nommait pas.** Il a été rangé là en suivant le CRITÈRE (« encore à
    décider ») et non l'énumération : « In Prüfung » veut dire que quelqu'un le

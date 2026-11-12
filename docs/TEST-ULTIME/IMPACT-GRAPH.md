@@ -155,7 +155,7 @@ Les moteurs de paie (`rateFor`, `berechneLohnMonat`, `kategorienLohn`,
 | `lohn/klaerung.js#offeneFaelleImMonat` (**AUTORITÉ NEUVE**, n°236) | fait métier — « ce mois a-t-il encore un point de paie en discussion ? » | `abschluss/logic.js#abschlussPruefung` (7ᵉ point `klaerung`) **et** `LohnBereich.jsx` (bandeau rouge) | arête créée le 18.08 pour un fait qui n'en avait AUCUNE vers la paie. Les deux consommateurs lisent l'autorité et ne refiltrent pas ; `LohnBereich` partage la queryKey `LOHN_KLAERUNG_QK` de l'onglet Klärung — écran et clôture ne peuvent pas se contredire | `0b25208` |
 | `lohn/klaerung.js#freigeben` (dernier pas du Bloc 13) | commande | `state:lohnklaerung[].status = "für Lohn freigegeben"` → `offeneFaelleImMonat` → clôture du mois + ligne du Lohn | **ARÊTE DE DÉFAUT n236 — RÉSOLUE.** Le statut portait le mot « freigegeben » sans qu'aucune porte de paie ne l'écoute : le mois se déclarait prêt et l'argent restait payable à tous les statuts. Re-mesuré en prod (`index-FnGe9bZ7.js`) : `17 OFFEN` ↔ `16 OFFEN` selon l'état du cas | `0b25208` |
 | `abschluss/logic.js#abschlussPruefung` | porte de clôture | `MonatsAbschluss.jsx` (rendu générique de `punkte`) — **un seul site d'appel**, `LohnBereich.jsx:221` | vérifié au balayage du n°236 : aucun autre appelant ne pouvait recevoir un contrôle amputé. Le point `klaerung` n'entre pas dans `ZIEL` — ses cas vivent sur l'écran où le bloc est déjà rendu, comme `lohnpruefung` ; une flèche vers l'écran courant serait un bouton mort | `0b25208` |
-| `kraftstoff/repository.js#lohnabzugAblehnen` (décision terminale) | **doit** annoncer son issue à | `melde({ an: "ma:" + maId, id: "ks-lohnabzug-ma:"+id })` → `notificationsRepository` → cloche du Mitarbeiter | **ARÊTE DE DÉFAUT n°237 — famille (iii).** L'arête n'existait pas : le refus ne parlait qu'à `dispo:kraftstoff`. Les deux soeurs (`lohnabzugVorschlagen`, `lohnabzugBestaetigen`) la portaient déjà, avec le MÊME id — c'est ce partage d'id qui fait que l'annonce est REMPLACÉE et non empilée. **Arête PARCOURUE à l'écran le 18.08** (chunk `index-CY8XYQjG.js`) : refus de 28,48 € sur `daniel-hebinger` → cloche « Kein Abzug vom Lohn » (`Jetzt`), badge 6 → 6, filtre `Alle` = 0 promesse / 1 issue | `75118a3` (n237 clos) |
+| `kraftstoff/repository.js#lohnabzugAblehnen` (décision terminale) | **doit** annoncer son issue à | `melde({ an: "ma:" + maId, id: "ks-lohnabzug-ma:"+id })` → `notificationsRepository` → cloche du Mitarbeiter | **ARÊTE DE DÉFAUT n°237 — famille (iii).** L'arête n'existait pas : le refus ne parlait qu'à `dispo:kraftstoff`. Les deux soeurs (`lohnabzugVorschlagen`, `lohnabzugBestaetigen`) la portaient déjà, avec le MÊME id — c'est ce partage d'id qui fait que l'annonce est REMPLACÉE et non empilée. **Arête PARCOURUE à l'écran le 18.08** (chunk `index-CY8XYQjG.js`) : refus de 28,48 € sur `dorian-hellmann` → cloche « Kein Abzug vom Lohn » (`Jetzt`), badge 6 → 6, filtre `Alle` = 0 promesse / 1 issue | `75118a3` (n237 clos) |
 | `kraftstoff/repository.js#lohnabzugBestaetigen` | écrit le fait « retenue confirmée » | `S.lohnabzuege[].status = "bestaetigt"` → `lohn/logic.js#abzuegeJeMitarbeiter` → `#mitAbzuegen` → colonnes ABZÜGE/AUSZAHLUNG du Lohn-Monat **et** `csvMonat`, `datevZeilen` (lohnart 2000), `csvDatev` | arête d'ARGENT vérifiée à l'écran le 18.08 : `88,00 € → −6,98 € → 81,02 €`. Le même geste écrit un mouvement compensatoire `+6,98 €` sur le compte carburant (solde 0) : **un seul acte, deux livres, aucun euro créé** | (mesuré au TEST 52, aucun code touché) |
 | `kraftstoff/repository.js#lohnabzugVorschlagen` | promet (`« Die Lohnbuchhaltung prüft; du wirst informiert »`) | les DEUX issues possibles : `lohnabzugBestaetigen` **et** `lohnabzugAblehnen` | arête de PROMESSE : toute porte qui annonce une décision à venir crée une dette de parole que ses deux issues doivent honorer. C'est la lecture qui a trouvé le n°237 — chercher, pour chaque promesse, si TOUTES ses sorties la tiennent | n237 |
 | `abschluss/logic.js#abschlussVermerk` (autorité unique de l'état du mois dans un fichier) | **doit** être lu par | **les CINQ portes d'export** : `lohn/logic.js#csvMonat`, `#csvDatev`, `legacy/App.jsx` (CSV + DATEV) **et** `lohn/buero.js#bueroCsvDatev` | **ARÊTE DE DÉFAUT n°238 — famille (ii)**. Le n°231 n'avait câblé que les quatre premières ; la cinquième, ouverte par le n°143, restait muette. Mesuré : fichier Büro identique octet pour octet avant/après clôture. Toute porte NOUVELLE qui émet un fait de mois doit apparaître ici |
@@ -1293,7 +1293,7 @@ Mesuré aux deux bouts le 20.08 : `NEU(2026-08) = −76` et
 → colonne `ÜZ` du Stundenzettel/CSV/PDF. Le **taux** voyage encore ; les
 **heures** valent `0` partout et pour toujours (aucune ligne n'écrit `z.uez`,
 et `zuschlagBasis.uez` n'est jamais alimenté). Retirer la colonne toucherait le
-document remis au Steuerberater : **`Q2` de `FRAGEN-WILFRID.md`, GELÉ.**
+document remis au Steuerberater : **`Q2` de `FRAGEN-LE PROPRIÉTAIRE.md`, GELÉ.**
 
 ## `n°283` — LA RÉPONSE QUI REVIENT APRÈS LA SAISIE (20.08)
 
@@ -2353,7 +2353,7 @@ identiques mesurés) est un constat enfilé `P3`, hors de cette arête.
 | `material/repository.js#ausgabeStornieren` | ÉCRIT | `state:material` (`bewegungen` + `audit`) puis `lib/verlauf.js#logEreignis` | mesuré au réseau : `PATCH state:material` v.145 + `PATCH state:eventlog`/`eventlog_archiv` |
 | `state:material` | EST LU PAR | `material/logic.js#echtzeitUebersicht` · `#artikelStand` · `#etikettenAnzahl` | les trois lecteurs dont j'ai relu les nombres à l'écran (tableau Echtzeit, carte `6 im Lager · 4 draußen`, `🖨 Etiketten drucken (17)`) |
 | `lib/roles.js#DISPO_ALLOW` | BORNE | l'accès à l'écran, PAS les pouvoirs dedans | `chefin` a `matverfolgung` (elle entre) et n'a pas `diagnose` (elle n'entre pas) ; `teamleiter`/`einsatzleiter`/`material` entrent SANS les outils — arête prouvée au banc ⑬ |
-| `legacy/App.jsx` l.1675 (`DiagnoseView`) | NE LIT PAS | `lib/roles.js#istAdmin` | **arête volontairement absente**, par décision de Wilfrid (Wortlaut 161, LIMITE INCHANGÉE) ; le banc ⑩ interdit qu'elle apparaisse |
+| `legacy/App.jsx` l.1675 (`DiagnoseView`) | NE LIT PAS | `lib/roles.js#istAdmin` | **arête volontairement absente**, par décision de le propriétaire (Wortlaut 161, LIMITE INCHANGÉE) ; le banc ⑩ interdit qu'elle apparaisse |
 
 **NŒUDS NOMMÉS, NON TOUCHÉS** — d'autres portes réservées au Master existent
 (`modules/demo/global.js`, `einsatzsteuerung/saat.js#werksReset`, le Verlust du
@@ -2499,7 +2499,7 @@ seulement, via `lagerInventar`). Ce n'est pas un oubli de graphe : c'est **le d�
 Un changement sur `rueckgabeRadar` / `materialKachel.radar` atteint **un seul écran de production**
 (la tuile GF). Un changement sur `offeneRueckgaben` en atteint **six** (radar, KPI+puce, sentinelle,
 Postfach, Vorschläge, digest) — et, selon `Q8`, les **relances envoyées à de vrais salariés**. C'est
-cette asymétrie qui interdit de « simplement fusionner » sans réponse de Wilfrid (`Q9`).
+cette asymétrie qui interdit de « simplement fusionner » sans réponse de le propriétaire (`Q9`).
 
 ### Preuves de proof-fingerprint touchées
 
@@ -3708,7 +3708,7 @@ donc marquer `STALE` les preuves de ces quatre surfaces.
 **Arêtes confirmées à l'écran** (les trois premières étaient déjà posées par le `n°325`, la quatrième est **neuve**) :
 
 ```
-verwaltung#maPlanbar (régime auch_fehlend, 5 Pflicht — décision de Wilfrid)
+verwaltung#maPlanbar (régime auch_fehlend, 5 Pflicht — décision de le propriétaire)
   -> einsatzsteuerung#darfEingeplantWerden  {erlaubt, gruende}
        -> planungsAssistent#tuerLage        {frei, abgewiesen{name,gruende}}
             -> #kandidatenBefund            {kandidaten, gesperrt{anzahl,personen,nachCode,ohneGrund}}
@@ -4257,7 +4257,7 @@ NŒUD NEUF
     <- APPELÉ PAR src/__tests__/szenario.28-rezeptur.test.js § 1.5
        (second filet, au bout de la suite)
     <- APPELÉ PAR src/__tests__/n340-zwei-fragen-eine-nummer.test.js
-  ==> LIT docs/TEST-ULTIME/FRAGEN-WILFRID.md (table + titres + puces)
+  ==> LIT docs/TEST-ULTIME/FRAGEN-LE PROPRIÉTAIRE.md (table + titres + puces)
 
 ARÊTE ÉTABLIE, ET C'EST ELLE LE DÉFAUT
   Avant le 26.08 cette arête N'EXISTAIT PAS : la meme regle vivait deja dans
@@ -4288,7 +4288,7 @@ RESOLU LE 26.08 (tick RETEST P2 l.8) — la mesure ci-dessus reste telle quelle,
   UN TROISIEME PORTEUR, que la file n'avait pas vu : la clause (108) du
   Wortlaut — « PROJEKTE & NACHTRAGE » (ANFORDERUNGEN-WORTLAUT l.1558) — que
   ~25 sites de src/ et docs/ citent « n°108 » en toute justesse. INTACTE : la
-  numerotation du Wortlaut appartient a Wilfrid, le worker la lit sans jamais
+  numerotation du Wortlaut appartient a le propriétaire, le worker la lit sans jamais
   l'ecrire. La serie n<NNN> et le registre du Wortlaut restent donc deux
   espaces de noms qui se recouvrent — fait mesure, aucune regle inventee.
   81 occurrences mesurees (75 sites) et non 54 : le compte de la file

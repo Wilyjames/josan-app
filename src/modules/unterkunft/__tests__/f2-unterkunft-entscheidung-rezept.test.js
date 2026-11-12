@@ -14,7 +14,7 @@
 //
 //  Les seuils viennent de la clause 224 (400 km, 3 h 00, deux jours, 15 %),
 //  et le banc vérifie AUSSI qu'ils portent leur marque « Vorschlag, von
-//  JOSAN zu bestätigen » : une valeur que Wilfrid n'a pas confirmée ne doit
+//  JOSAN zu bestätigen » : une valeur que le propriétaire n'a pas confirmée ne doit
 //  pas se lire comme une politique.
 //
 //  DEUX ÉTAGES, et le second n'est pas une répétition du premier :

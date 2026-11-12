@@ -3,7 +3,7 @@
   "verdikt": "VERT",
   "sonde": "scripts/v10/schirm/proben/s01-s02-s03-konf2-voie1.schirm.mjs",
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S01.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 (confirmer les seules lignes repariert[], aucun replay du scenario) + ordre 06.09 01h50 (rejouer sur dist/ post-commit d1e284dd, build CN_pofE6)",
+  "mandat": "ordre le propriétaire 05.09 19h50 (confirmer les seules lignes repariert[], aucun replay du scenario) + ordre 06.09 01h50 (rejouer sur dist/ post-commit d1e284dd, build CN_pofE6)",
   "sol": "Kasten P-KETTE-KONF2-S01 (Wochenplan, semaine 31.08-06.09.26), ligne Montag, temoin P-R01-VOLLZEIT (p-rolle-mitarbeiter). Kasten deja pose par une relance anterieure de cette meme sonde ce soir ; aucune ecriture de sol nouvelle necessaire, rejoue tel quel.",
   "akte": [
     {

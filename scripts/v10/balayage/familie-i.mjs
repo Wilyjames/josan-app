@@ -95,7 +95,7 @@
 //  mesurés, 194 réparés, 37 refusés (scénario sans producteur, tests
 //  rendus SAINS), puis 42 agents un par banc (146 preuves reprises, 39
 //  saines, 13 laissées, 31 questions posées et TOUTES tranchées par
-//  Wilfrid le 03.09 au matin, puis posées par 15 agents). 69 des 73 clefs
+//  le propriétaire le 03.09 au matin, puis posées par 15 agents). 69 des 73 clefs
 //  K-1452..K-1524 sont FERMÉES ; quatre restent ouvertes, K-1462, K-1463,
 //  K-1468, K-1469. Les bancs d'agents n'ont pas disparu pour autant —
 //  118 fichiers agenten-*.test.js vivent sous src/ (100 hier) — mais

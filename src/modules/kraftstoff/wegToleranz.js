@@ -1,5 +1,5 @@
 // ============================================================
-//  WEG-TOLERANZ — ORDRE DE WILFRID (24.10.2026, Wortlaut) :
+//  WEG-TOLERANZ — ORDRE DE LE PROPRIÉTAIRE (24.10.2026, Wortlaut) :
 //  « Pour le carburant, tu n'as pas mis la tolérance. La tolérance : quand on
 //    calcule le Verbrauch par rapport au kilomètre et au prix de l'essence,
 //    on peut par exemple ajouter 5% sur le trajet. Et ce n'est pas encore
@@ -21,7 +21,7 @@
 //  ne la leur donne explicitement.
 // ============================================================
 
-/** Le défaut de la maison (le « par exemple 5% » de Wilfrid), tant que le
+/** Le défaut de la maison (le « par exemple 5% » de le propriétaire), tant que le
  *  Kraftstoff-Manager n'a rien réglé. 0 réglé est une VALEUR, pas une
  *  absence : il rend la formule d'hier (leçon S151-7 — le lecteur juge
  *  `== null`, jamais `> 0`, pour qu'un 0 voulu ne redevienne pas le défaut). */

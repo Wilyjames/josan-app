@@ -5,7 +5,7 @@
  "niveau_preuve": "BROWSER_STAGING",
  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
  "t0": "2026-10-25T00:39:28.145Z",
- "ordre": "d2 (25.10) sur ordre de Wilfrid : mesurer le module Lohn contre le Grand scénario n°15 « Lohn complet », docs/ANFORDERUNGEN-WORTLAUT.md:3178",
+ "ordre": "d2 (25.10) sur ordre de le propriétaire : mesurer le module Lohn contre le Grand scénario n°15 « Lohn complet », docs/ANFORDERUNGEN-WORTLAUT.md:3178",
  "tete_annoncee_par_la_coordination": "5dacd70bd (train 12 + hotfix)",
  "build_servi_lu_sur_la_page": "index-BmqQyz9R.js",
  "soll_source": "docs/ANFORDERUNGEN-WORTLAUT.md:3178 (item 20, dictée du 09.08.2026) ; règles de chaque ligne : src/lib/lohn.js:89-98 et :141, src/modules/lohn/logic.js:64 et :186-190, src/lib/funktionen.js:192-203, src/lib/lohn.js:1097-1115 ; ligne ② appuyée par le Wortlaut daté du 18.07.2026 « s'il ne confirme pas, il reste au rouge »",

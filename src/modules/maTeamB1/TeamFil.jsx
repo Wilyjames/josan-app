@@ -17,7 +17,7 @@ import { neuerSendeSchluessel, sendeGelungen, brouillonNachSenden } from "../cha
 import { useReaktionen } from "../chat/useReaktionen.js";
 import ReaktionenUnter from "../chat/components/Reaktionen.jsx";
 import ChatAnhang from "../chat/components/ChatAnhang.jsx";
-import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
+import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (le propriétaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import DateiVorschau from "../../components/DateiVorschau.jsx";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
@@ -145,7 +145,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
         {anzahl ? konv.list.map((m) => {
           const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);   // S099-4 : l'id tranche, le nom n'est qu'un repli
           return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || !!m.zurueckgezogen} rk={rk} tt={tt} spr={spr} onOpen={setVorschau} />;
-        }) : /* FIX-TEAM 09.11 (Wilfrid : fil Einsatzleitung vide, « c'est ça ici pour écrire ? ») : l'état vide de la palette (.mx-tempty), qui montre où écrire */
+        }) : /* FIX-TEAM 09.11 (le propriétaire : fil Einsatzleitung vide, « c'est ça ici pour écrire ? ») : l'état vide de la palette (.mx-tempty), qui montre où écrire */
           <div className="mx-tempty" data-anker="ma-team-b1.fil-leer"><I d={IKONE[art === "abteilung" ? "gruppe" : "bau"]} /><b>{tt("Noch keine Nachrichten")}</b>
             {!gesperrt && <small>{tt("Schreib unten die erste Nachricht") + (titel ? " an " + titel : "") + "."}</small>}</div>}
         <span ref={endRef} />

@@ -5,7 +5,7 @@
 //  TÜV est expiré — « · ⛔ TÜV » et « TÜV abgelaufen — bitte melden »
 //  (KraftstoffAnfrage.jsx). Il se calcule depuis `f.tuevBis`.
 //
-//  RESSERRÉ LE 05.09.2026 — DÉCISION n°11 DE WILFRID : ce n'est plus un
+//  RESSERRÉ LE 05.09.2026 — DÉCISION n°11 DE LE PROPRIÉTAIRE : ce n'est plus un
 //  AVERTISSEMENT, c'est un REFUS (l'étape ④ n'offre plus le véhicule, la porte
 //  du dépôt le rejette). Le contrat que ce banc défend n'en est que plus dur :
 //  sans `tuev_bis` dans la projection, le backend « tables » ne refuserait

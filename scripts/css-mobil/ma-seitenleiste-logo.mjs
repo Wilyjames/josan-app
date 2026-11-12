@@ -1,5 +1,5 @@
 // ============================================================
-//  08.11.2026 · MA-DESIGN-2c (Wilfrid 18:07Z « je garde josan cockpit », A 18:06Z) — le logo au trait « JOSAN COCKPIT »
+//  08.11.2026 · MA-DESIGN-2c (le propriétaire 18:07Z « je garde josan cockpit », A 18:06Z) — le logo au trait « JOSAN COCKPIT »
 //  COMPACT : la liste du menu commence où dk-*.png la met. Protocole de la porte bureau (1285 CSS × DPR 1374/1285) :
 //  le CENTRE de « Heute » à y ≈ 101 px image (± 2), le pas de la liste ≈ 45 px image (la cible 44 CSS = 47 px image
 //  reste le plancher), le logo entier dans l'en-tête (au-dessus de Heute), rien de rogné, en clair et sombre.

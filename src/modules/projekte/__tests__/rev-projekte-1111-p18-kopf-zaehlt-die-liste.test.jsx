@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · REVUE PROJEKTE — P-18 (décision de l'audit, TRANCHÉE selon la
-//  recommandation la plus prudente, délégation de Wilfrid du 10.11).
+//  recommandation la plus prudente, délégation de le propriétaire du 10.11).
 //  « N Nachträge offen » (Kopf, Kennzahl, onglet) comptait aussi ceux des
 //  projets ARCHIVÉS, cachés de la liste : un nombre qu'aucune ligne visible
 //  n'explique. Il compte la liste ; ceux de l'archive restent DITS

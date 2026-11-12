@@ -114,7 +114,7 @@ Les 13 noms ci-dessus ne prendront leur valeur qu'à l'appel :
 **endroits à part** dans l'extraction de K7 (§ ③ : 17, 4 et 3 ancres), donc peut-être du
 paquet d'ANC2 ou d'ANC3. Je ne les touche pas sans attribution.
 
-**Réponse de Wilfrid : les trois fichiers sont à moi.** La pose est en section (d).
+**Réponse de le propriétaire : les trois fichiers sont à moi.** La pose est en section (d).
 
 ## (c) `TodoEcke.jsx` + `BerichtEingang.jsx` — attribués le 15.10, posés le 15.10
 
@@ -136,7 +136,7 @@ Ce que la pose gagne, au compteur de l'outil : **264 → 263** noms au tas côt�
 tas » de chaque côté. **24 citations** que le code porte désormais.
 ## (d) Les trois fichiers d'appel — les 13 noms prennent leur valeur
 
-Attribution donnée par Wilfrid. C'est le **second temps** de la pose décrite par K7
+Attribution donnée par le propriétaire. C'est le **second temps** de la pose décrite par K7
 (« …PUIS `anker="…"` à l'appel »). Chaque appel reçoit son nom stable et l'identité de
 sa ligne, sur la ligne de l'appel : **13 + / 13 −**, aucune ligne n'entre ni ne sort des
 trois fichiers.

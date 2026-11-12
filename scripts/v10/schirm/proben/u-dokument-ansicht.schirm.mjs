@@ -2,7 +2,7 @@
 //  01.10.2026 — CLAUSE 310 · U-SONDE DE L ECRAN « dokument-ansicht ».
 //
 //  « le seitenabdeckung doit etre a 100% verifie les ecran manquant et fait
-//  tt pour etre a 100% » (Wilfrid, clause 310). Les 26 recettes de l ecran
+//  tt pour etre a 100% » (le propriétaire, clause 310). Les 26 recettes de l ecran
 //  DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx, hote
 //  src/modules/phasec/PhaseCSchirme.jsx, branche DOKUMENT) sont nees apres
 //  l Abbildung et n avaient jamais ete jouees. Cette sonde les joue l une
@@ -614,7 +614,7 @@ async function freigabeErsteHaelfte(page, o, ctx) {
   if (d.kopf && d.kopf.freigabe) return { statut: "BLOCKED", grund: "cette version est deja libéree (« Bereit zur Unterschrift ») : dokument.freigeben n a plus lieu d etre ; precondition : une version non libéree avec une Pflichtangabe ouverte", lu };
   if (!pflicht.length) return { statut: "BLOCKED", grund: "aucune Pflichtangabe ouverte sur ce document : precondition absente", lu };
   if (!f.da) return { statut: "FAIL", grund: "dokument.freigeben absent sur un Leistungsnachweis non libéré (l hote cable onFreigeben, le profil ecrit « dateien »)", lu };
-  // WORTLAUT 473, LOT H2 — RECETTE CORRIGEE AU REGISTRE. Decision de Wilfrid du 02.10.2026 (vertrauen.js,
+  // WORTLAUT 473, LOT H2 — RECETTE CORRIGEE AU REGISTRE. Decision de le propriétaire du 02.10.2026 (vertrauen.js,
   // freigabePflichtPruefen) : « des que le LN-Manager freigeben, ca doit etre considere comme complet ».
   // Une Pflichtangabe ouverte ne refuse plus la liberation : le bouton reste ACTIF, la Pflichtangabe reste
   // nommee (« Noch zu ergänzen »), et le clic pose « Bereit zur Unterschrift » avec le nom et l heure.
@@ -645,7 +645,7 @@ async function freigabeRuecknahme(page, o, ctx) {
     return ctx.freigabeRuecknahme;
   }
   return { statut: "BLOCKED", lu: { libere_maintenant: d.kopf && d.kopf.freigabe, bearbeiten: d.knoepfe["dokument.bearbeiten"] },
-    grund: "la recette exige une version libéree PUIS une cellule corrigee et enregistree : deux ecritures non reversibles (decision de libération, valeur « von Hand ») ; « Freigabe zur Unterschrift zurückgenommen » se lit ensuite au Verlauf du systeme (aktionen.js), le Verlauf du document dit « Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert ». Precondition : accord de Wilfrid, ou un document U310 seme et libéré pour cela" };
+    grund: "la recette exige une version libéree PUIS une cellule corrigee et enregistree : deux ecritures non reversibles (decision de libération, valeur « von Hand ») ; « Freigabe zur Unterschrift zurückgenommen » se lit ensuite au Verlauf du systeme (aktionen.js), le Verlauf du document dit « Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert ». Precondition : accord de le propriétaire, ou un document U310 seme et libéré pour cela" };
 }
 
 async function freigabeRuecknahmeJetable(page, d) {
@@ -808,7 +808,7 @@ async function korrekturAnfordernUrteil(page, o, ctx) {
     return w.ok && (d3.korrekturanfragen.length === vorher + 1 || lu.motif_relu) ? { statut: "PASS", lu } : { statut: "FAIL", grund: `la demande posee avec son motif ne se relit pas au dossier (${vorher} → ${d3.korrekturanfragen.length})`, lu };
   }
   return { statut: "BLOCKED", lu,
-    grund: "motif obligatoire RELU, boite annulee sans rien poser ; poser la demande ecrit une decision au dossier de la preparation B01, non reversible (« une decision ne s efface pas »). Precondition : accord de Wilfrid, ou un document U310 seme pour recevoir la demande" };
+    grund: "motif obligatoire RELU, boite annulee sans rien poser ; poser la demande ecrit une decision au dossier de la preparation B01, non reversible (« une decision ne s efface pas »). Precondition : accord de le propriétaire, ou un document U310 seme pour recevoir la demande" };
 }
 
 async function r13(page, o, ctx) {
@@ -873,7 +873,7 @@ async function r14(page, o, ctx) {
     return { statut: "PASS", lu };
   }
   return { statut: "BLOCKED", lu,
-    grund: "le compte baisse d une personne (RELU, puis defait) ; cliquer dokument.app-senden sonnerait chez des personnes reelles de la campagne et poserait « gesendet » : envoi interdit a la sonde. Precondition : accord de Wilfrid pour un envoi, ou un document U310 dont les destinataires sont des comptes de test" };
+    grund: "le compte baisse d une personne (RELU, puis defait) ; cliquer dokument.app-senden sonnerait chez des personnes reelles de la campagne et poserait « gesendet » : envoi interdit a la sonde. Precondition : accord de le propriétaire pour un envoi, ou un document U310 dont les destinataires sont des comptes de test" };
 }
 
 async function r15(page, o, ctx) {

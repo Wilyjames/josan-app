@@ -3,7 +3,7 @@
 //  LEISTUNGSNACHWEIS MANQUAIT SUR L'ÉCRAN DU DOCUMENT.
 //
 //  « On ne peut tjts pas unterschreiben...regarde a l ecran..ce n est pas
-//  possible. Il ya pas d ecran » (Wilfrid, CEO, 08.10.2026, 14 h 56, capture
+//  possible. Il ya pas d ecran » (le propriétaire, CEO, 08.10.2026, 14 h 56, capture
 //  d'un vrai compte Mitarbeiter sur un Tagesnachweis FSG, cinq lignes, le
 //  lecteur en « C », aucune A-Nummer dans le plan, interne Nr. vide).
 //

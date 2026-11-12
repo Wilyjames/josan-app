@@ -79,7 +79,7 @@ describe("410 ① · l'écran dit la source du dernier état et sa date", () => 
 });
 
 // ============================================================
-//  26.10.2026 — WORTLAUT 449 LEVÉ PAR WILFRID : « on doit tjrs pouvoir alles
+//  26.10.2026 — WORTLAUT 449 LEVÉ PAR LE PROPRIÉTAIRE : « on doit tjrs pouvoir alles
 //  vorbereiten dans tout les cas..en ajoutant les infos dans le vorbereitung ».
 //  L'écran DIT toujours que l'original manque — c'est une information qui doit
 //  survivre — mais il n'emporte plus la carte : le dépôt reste offert, et la
@@ -105,7 +105,7 @@ describe("Wortlaut 449 levé · sans original, la Vorbereitung se fait quand mê
     // Ce qui ne change pas : le manque se nomme, a son ancre, et se lit.
     expect(html).toContain('data-anker="lnw.vorlage-fehlt"');
     expect(html).toContain("kein Original-Formular");
-    // Ce que Wilfrid a renversé : le dépôt est OFFERT, et la phrase ne prétend
+    // Ce que le propriétaire a renversé : le dépôt est OFFERT, et la phrase ne prétend
     // plus qu'aucune Vorbereitung n'est créée — elle dit où passe l'original.
     expect(html).toContain("lnwv-anlegen-");
     expect(html).toContain("trotzdem erstellt");

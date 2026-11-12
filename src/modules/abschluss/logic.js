@@ -13,7 +13,7 @@
 //  Le point 2 est le vrai sujet. Un drapeau « clôturé » sans photo ne protège
 //  rien : les chiffres continuent de bouger sous le drapeau.
 //
-//  03.09.2026 — WILFRID TRANCHE (Q49) : le brut de la photo est le brut
+//  03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q49) : le brut de la photo est le brut
 //  EXACT (`summe.brutto`), jamais `summe.bruttoGerundet`. Une seule autorité
 //  pour l'argent du mois, la même que l'Auszahlung, le CSV et le DATEV.
 // ============================================================
@@ -255,7 +255,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
       netMin: summe.netMin || 0,
       grund: r2(summe.grund),
       zuschlaege: r2(summe.zuschlagSum),
-      // 02.09.2026 — décision de Wilfrid, les 245 : UN BRUT ABSENT EST
+      // 02.09.2026 — décision de le propriétaire, les 245 : UN BRUT ABSENT EST
       // INCONNU, PAS ZÉRO. L'ancienne règle — celle que la note de `r2` pose
       // deux paragraphes plus bas, « un montant ABSENT garde le zéro qu'il a
       // toujours eu » — est remplacée ICI, pour le brut de la photo. Sur un
@@ -266,7 +266,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
       // « MonatAbschlussBrutto 0.00 ». Même règle que `abzuege` et
       // `auszahlung` juste en dessous (n°240) : on distingue « rien » de
       // « on n'a pas regardé ».
-      // 03.09.2026 — WILFRID TRANCHE (Q49, renvoi n°10) : LA PHOTO PREND LE
+      // 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q49, renvoi n°10) : LA PHOTO PREND LE
       // BRUT EXACT. `bruttoGerundet` est un chiffre d'AFFICHAGE des
       // Konditionen ; il ne décide plus d'un euro depuis que `mitAbzuegen`
       // fait descendre l'Auszahlung de `summe.brutto` (lohn/logic.js l.596) et
@@ -289,7 +289,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
       abzuege: summe.abzuege != null ? r2(summe.abzuege) : null,
       auszahlung: summe.auszahlung != null ? r2(summe.auszahlung) : null,
       // ------------------------------------------------------------
-      //  03.09.2026 — WILFRID TRANCHE (Q15, la moitié qui restait) : LA PHOTO
+      //  03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q15, la moitié qui restait) : LA PHOTO
       //  PORTE AUSSI LA LIGNE DE CHAQUE HOMME.
       //
       //  L'Einsatzleitung voit les montants STOCKÉS du suivi ; les montants
@@ -366,7 +366,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
  *  faut-il la voir. */
 export function abweichungZumSchnappschuss(snap, lohnRes) {
   if (!snap || !snap.lohn || !lohnRes || !lohnRes.summe) return null;
-  // 03.09.2026 — WILFRID TRANCHE (Q49, renvoi n°10) : LE MÊME BRUT DES DEUX
+  // 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q49, renvoi n°10) : LE MÊME BRUT DES DEUX
   // CÔTÉS DE LA COMPARAISON. La photo prend `summe.brutto` (voir
   // `schnappschuss` ci-dessus) ; « aujourd'hui » le prenait arrondi. Deux
   // autorités pour un seul centime, c'est-à-dire un écart PERMANENT sur tout

@@ -41,7 +41,7 @@ le soupçonne pas. C'est le trou du n°116 du côté que personne ne regardait.
 **Correction** : la table des libellés vit désormais dans `lib/woche.js`, collée
 au catalogue `STATUS` — les deux ne peuvent plus diverger. Un Kasten sans statut
 n'affiche plus aucune pastille. Garde : `src/__tests__/interaktion.status-pastille.test.js`
-(7 tests). Décisions de Wilfrid appliquées : **Storniert reste** (pivot des
+(7 tests). Décisions de le propriétaire appliquées : **Storniert reste** (pivot des
 n°116/40/55/8), le libellé **« Problem » garde son nom**.
 
 Suite : 2904 tests verts (151 fichiers), lint propre, build OK.
@@ -58,7 +58,7 @@ Signalées honnêtement parce qu'elles disent comment mesurer :
 ---
 
 > **État : CONÇU, NON EXÉCUTÉ.** Ce document est le plan. Rien n'est écrit ni
-> corrigé tant que Wilfrid n'a pas donné le signal.
+> corrigé tant que le propriétaire n'a pas donné le signal.
 >
 > **Base** : `docs/INTERAKTIONEN-TIEFE.md` + l'atlas visuel. On teste les ARÊTES
 > du graphe (qui déclenche quoi chez qui), pas les écrans.
@@ -67,7 +67,7 @@ Signalées honnêtement parce qu'elles disent comment mesurer :
 > `docs/CAHIER-2026-07-25.md`. Chaque invariant cite sa clause.
 >
 > **Méthode** : un seul fil, greps ciblés, banc vitest existant (2 760 tests).
-> Pas d'agents — consigne permanente de Wilfrid.
+> Pas d'agents — consigne permanente de le propriétaire.
 
 ---
 
@@ -246,7 +246,7 @@ le générateur strict de la Vorlage existe et fonctionne
 Nachweis — c'est le BLOC 15b, TERMINÉ le 04.08. Ce qui n'a pas été fait, c'est
 la bascule du téléchargement du Mitarbeiterverlauf
 (`mitarbeiterVerlaufDokument`, `lohn/export.js:22`) et de « Lohnabrechnung als
-PDF » (`App.jsx:3855`) sur ce générateur. Or Wilfrid a **retiré** cette
+PDF » (`App.jsx:3855`) sur ce générateur. Or le propriétaire a **retiré** cette
 demande (n°69) : « non c'était bien programmé, ne considère pas ce que j'ai dit
 par rapport au Mitarbeiterverlauf » puis « tout était bon, ne change plus rien,
 c'était mon erreur ». Aucune sonde n'est donc écrite là-dessus, et rien n'est
@@ -306,7 +306,7 @@ corrections profitent aux axes suivants :
 
 - les ~3 200 tests sont verts, `npm run lint` et `npm run build` compris ;
 - les 5 sondes de l'axe 12 sont passées de rouge à verte, ou ont reçu une
-  décision explicite de Wilfrid pour rester ouvertes ;
+  décision explicite de le propriétaire pour rester ouvertes ;
 - chaque défaut trouvé est corrigé **et** re-testé, avec sa trace écrite ;
 - l'audit séparé du §4 a rendu son verdict sur l'autorisation serveur.
 

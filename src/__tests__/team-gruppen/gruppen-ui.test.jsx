@@ -82,12 +82,12 @@ describe("team-gruppen · démonstration et montage", () => {
     expect((await s.lesen(neu)).mitglieder.map((x) => [x.name, x.verwalter])).toEqual([["Ich", true], ["Anna Arndt", false]]);
   });
   it("⑦ l'écran Team monte la bande une fois, dans « Neuer Chat » au-dessus des personnes ; la fenêtre est celle de la maison (.modal-bg), aucun z-index ni position fixe ajoutés", () => {
-    // 08.11.2026 · KOMM-10 (MJ3, A 13:12Z) : TeamChat ne porte plus la messagerie — il monte KommTeam (la maquette de Wilfrid), et la
+    // 08.11.2026 · KOMM-10 (MJ3, A 13:12Z) : TeamChat ne porte plus la messagerie — il monte KommTeam (la maquette de le propriétaire), et la
     // bande des groupes y vit dans le panneau « Neuer Chat » (komm/KommTeam.jsx). Même exigence : une fois, avant la liste des personnes.
     const tc = lies("src/modules/dispoteam/components/TeamChat.jsx");
     expect(tc).toMatch(/<KommTeam\b/);
     expect(tc).not.toMatch(/<TeamGruppen\b/);
-    // 09.11.2026 · KOMM-12 lot ③ (Wilfrid : « créer un nouveau groupe avec les Mitarbeiter de la Dispo qu'on veut ») : la bande cède la
+    // 09.11.2026 · KOMM-12 lot ③ (le propriétaire : « créer un nouveau groupe avec les Mitarbeiter de la Dispo qu'on veut ») : la bande cède la
     // place à « Neue Gruppe » NATIVE (komm/NeueGruppe.jsx, mêmes RPC team_gruppe_kandidaten / team_gruppe_anlegen). Même exigence :
     // une fois, dans « Neuer Chat », avant la liste des personnes ; la gestion d'un groupe reste la fenêtre de la maison (GruppeBearbeiten).
     const kt = lies("src/modules/dispoteam/komm/KommTeam.jsx");

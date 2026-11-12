@@ -5,7 +5,7 @@
 //         [--nur plan,lage] [--breiten 360x740,375x812,412x915]
 //
 //  « L application n est pas responsive lorsque le  telephone est en mode
-//  vertical.. » (Wilfrid, 08.10.2026, 4 h 12). Une seule session de Chrome
+//  vertical.. » (le propriétaire, 08.10.2026, 4 h 12). Une seule session de Chrome
 //  (l'écluse CHROME de la maison), l'app locale par son harnais `?dev=dispo` :
 //  chaque tuile de « Profil wählen » (son écran d'arrivée), chaque entrée du
 //  menu (une fois par vue : la première tuile qui la porte la mesure), puis
@@ -91,7 +91,7 @@ function messen(vue) {
   const raster = document.querySelector(".wm");
   const rasterTop = raster && vis(raster) ? Math.round(raster.getBoundingClientRect().top + scrollY) : null;
   // 502 (08.10.2026) : la rangée des dépliants, repliée, vit AU-DESSUS de la
-  // grille par ordre de Wilfrid (338, 344) ; seul un panneau DÉPLIÉ hors de
+  // grille par ordre de le propriétaire (338, 344) ; seul un panneau DÉPLIÉ hors de
   // la rangée compte encore comme « avant la grille ».
   const avant = rasterTop == null ? [] : [...document.querySelectorAll(".geld-banner, .pa2, .jd-band, .card.ja")]
     .filter((e) => vis(e) && !e.closest(".dispo-falten") && e.getBoundingClientRect().top + scrollY < rasterTop);

@@ -4,7 +4,7 @@
 //
 //  « Au moment de la signature le sakra comme le bauüberwacher doivent
 //  pouvoir voir le leistungsnachweis dans toute sa taille ..il doit pouvoir
-//  bien lire le leistungsnachweis de facon vollständigt » (Wilfrid, CEO).
+//  bien lire le leistungsnachweis de facon vollständigt » (le propriétaire, CEO).
 //
 //  CE QUE CE BANC TIENT :
 //   ① la géométrie du lecteur, pure : les deux zooms, la borne du pinçage,

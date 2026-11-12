@@ -1,6 +1,6 @@
 // ============================================================
 //  AUDIT DU DOMAINE zeitbefund · 11.11.2026 — ① LE DÉCOMPTE LE JOUR DU
-//  CHANGEMENT D'HEURE (suite de SOLL-X18-DST, décision de Wilfrid : « la nuit
+//  CHANGEMENT D'HEURE (suite de SOLL-X18-DST, décision de le propriétaire : « la nuit
 //  du 25.10 compte le temps réellement écoulé, pour le repos et la paie »).
 //
 //  MESURÉ AVANT (rouge sur ee22ef58b5) : le 25.10.2026 dure 1500 minutes et

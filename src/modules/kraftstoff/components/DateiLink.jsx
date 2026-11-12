@@ -24,7 +24,7 @@ export default function DateiLink({ dateiId, name, onOpened }) {
       // PruefFoto côté matériel.
       if (!f) { onOpened && onOpened(null); setBild({ fehlt: true, name: name || "Datei" }); return; }
       onOpened && onOpened(f);
-      //  23.10.2026 · Wortlaut de Wilfrid — PLUS DE REPLI MUET. Un type que
+      //  23.10.2026 · Wortlaut de le propriétaire — PLUS DE REPLI MUET. Un type que
       //  l apercu ne connait pas partait en telechargement silencieux : le
       //  clic ne montrait rien, et personne ne savait pourquoi. `DateiVorschau`
       //  sait deja NOMMER ce cas (« Fuer diesen Dateityp ist keine Vorschau

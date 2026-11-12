@@ -8,7 +8,7 @@ metadata:
   modified: 2026-09-17T01:12:12.521Z
 ---
 
-Ordre de Wilfrid (16/17.09) : « tout ce qui a été fait sur codex doit être
+Ordre de le propriétaire (16/17.09) : « tout ce qui a été fait sur codex doit être
 effacé et le code corrigé ». Exécuté pour la part sans danger, commit
 `819360a6` ; refusé pour la part qui coupe l'application (voir plus bas).
 
@@ -24,7 +24,7 @@ phrase générale** : cinq Edge Functions Supabase, en production ET en staging
 (`admin-accounts`, `backfill`, `konfig`, `notify`, `push-dispatch`). Quatre sont
 appelées par l'app (`App.jsx`, `kontenFehler.js`, `backendFlag.js`, hooks de
 la paie, dépôt des notifications, DiagnoseView). Les effacer = panne des
-comptes, notifications, configuration et paie. Wilfrid a dit « tout, même en
+comptes, notifications, configuration et paie. le propriétaire a dit « tout, même en
 production » ; j'ai refusé d'exécuter ça à l'aveugle et je le lui ai expliqué.
 Seule `push-dispatch` n'a aucun appelant.
 
@@ -35,7 +35,7 @@ manquante) ; **`backfill` en production n'a pas la ligne du correctif du
 12.09** (`slug(titel1 || b.addr)` — commit bb40b8d1, « Le remplissage des
 tables aurait échoué net sur sa première phase »). Staging l'a depuis le
 12.09 12:58. Le déploiement en production est refusé au classificateur →
-commande remise à Wilfrid : `node scripts/v10/balayage/rz-fonction-deployer.mjs production backfill`.
+commande remise à le propriétaire : `node scripts/v10/balayage/rz-fonction-deployer.mjs production backfill`.
 
 **Why:** une dépendance sur un dossier hors dépôt rendait six outils
 injouables sur tout autre poste ; et « un correctif non déployé n'existe pas »

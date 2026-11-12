@@ -1,5 +1,5 @@
 // ============================================================
-//  AUDIT 10.11.2026 · URLAUB B1 — DÉCISION A DE WILFRID : « LE TRAVAIL L'EMPORTE ».
+//  AUDIT 10.11.2026 · URLAUB B1 — DÉCISION A DE LE PROPRIÉTAIRE : « LE TRAVAIL L'EMPORTE ».
 //
 //  Un Urlaub accordé tombe sur un jour où le Mitarbeiter a une Schicht payée
 //  (faite, confirmée) : ce jour-là le congé n'est ni payé

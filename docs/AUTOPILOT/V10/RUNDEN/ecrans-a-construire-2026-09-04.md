@@ -39,7 +39,7 @@ Tiré des listes « offen » des neuf constructeurs de la ronde 7 (74 points), n
 - Chat — `useMaSchichten` sans appelant : brancher ou retirer.
 - lib — baustelleCascade sans rôle (garde = le menu) ; storage : tracer la coupure du rejeu sans remettre l'événement dans la file.
 
-## C. Décisions à trancher (Wilfrid)
+## C. Décisions à trancher (le propriétaire)
 
 1. Unterkunft — occupation PAR LIT et PAR NUIT (S91/S98) : changement de modèle (lits nommés, refus « B3 belegt 14.–18.09 ») ; la règle 15 dit aujourd'hui « alerte, jamais blocage ».
 2. Anträge — faut-il un bouton 🗑 de suppression (corbeille construite, retour branché), ou `entfallen` suffit-il ?

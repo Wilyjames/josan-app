@@ -40,7 +40,7 @@
 //  de la coquille PWA (page.setOfflineMode, injectable sans compte
 //  particulier) pour le fil d'attente. Le scan QR par camera et la
 //  prise de photo par camera restent hors de portee d'une machine —
-//  motif nomme, meme exception que l'ordre de Wilfrid (appareil photo
+//  motif nomme, meme exception que l'ordre de le propriétaire (appareil photo
 //  reel, clavier virtuel).
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
@@ -222,7 +222,7 @@ const s57 = {
       + "de coquille hors-ligne (setOfflineMode) — la file d'attente LIEE AU COMPTE (3 actions, rejeu ordonne, "
       + "horodatage du geste plutot que de la synchro), le second telephone avec un autre compte, le scan QR "
       + "et la photo par camera n'ont pas ete rejoues : hors de portee (compte Mitarbeiter non atteignable "
-      + "par ce mesureur ; camera physique — meme exception que l'ordre de Wilfrid)" });
+      + "par ce mesureur ; camera physique — meme exception que l'ordre de le propriétaire)" });
   },
 };
 

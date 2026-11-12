@@ -304,7 +304,7 @@ une autre table ne rend pas sa lecture moins chère : on paierait les mêmes
 octets, ailleurs. Une fois `app_state` sorti de la publication (§ 1), il ne reste
 à `app_blob` que des gains de **place** — sauvegardes de la base, autovacuum —
 réels mais qui ne sont pas du CPU, pour un routage par préfixe à écrire et 93 Mo
-de données à déplacer en production. Le rapport n'y est pas. Si Wilfrid veut ce
+de données à déplacer en production. Le rapport n'y est pas. Si le propriétaire veut ce
 gain de place un jour, la forme reste celle-ci : table `app_blob` de même forme
 et même garde, hors publication, **routage par préfixe dans `src/lib/storage.js`**
 (un seul endroit décide, les 84 + 52 points d'appel ne bougent pas) — et surtout
@@ -327,7 +327,7 @@ rapport :
    comparer ; un poids rangé à côté rendrait la comparaison à ~1 ms.
 
 **Pourquoi ni l'une ni l'autre n'est faite.** La première EFFACE des sauvegardes :
-c'est destructeur, et en production c'est à Wilfrid. La seconde change ce que
+c'est destructeur, et en production c'est à le propriétaire. La seconde change ce que
 `sicherungAblegen` REND à ses appelants quand elle garde l'ancienne photo
 (`monatOeffnenSicherung` la renvoie à l'écran) : c'est une reprise de contrat
 pour un geste qui se produit quelques fois par an — un coût ponctuel, pas une
@@ -377,7 +377,7 @@ cd C:\Users\wilfr\josan-pose && node scripts/v10/balayage/sql-mondes.mjs product
 À relire ensuite : les trois postes du tableau du haut, et les tailles de valeurs
 par famille de clés (la requête du § 1, sur `production`).
 
-**2. Le déploiement**, qui est à Wilfrid, et dans cet ordre :
+**2. Le déploiement**, qui est à le propriétaire, et dans cet ordre :
 `20261021234500` (déjà au staging) en production → déploiement de l'app aux deux
 mondes → puis, et seulement puis, `20261022000500` (la sortie de la publication)
 aux deux mondes.

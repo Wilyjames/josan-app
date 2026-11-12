@@ -46,7 +46,7 @@ const BELL = lies("src/modules/notifications/components/NotificationBell.jsx");
 const NOW = new Date("2026-09-02T10:00:00.000Z");
 
 /** Ce que le panneau REND vraiment : filtre de période, puis regroupement.
- *  02.09.2026 — RÉPARÉ (Wilfrid : bug franc). Le geste ne pouvait pas vivre
+ *  02.09.2026 — RÉPARÉ (le propriétaire : bug franc). Le geste ne pouvait pas vivre
  *  dans `filterePeriode` : quatre suites hors de ce module fixent sa fenêtre
  *  au jour près (logic.test.js, szenario.17, szenario.27b, lauf500) et la
  *  période reste ce qu'elle est — un rangement de l'HISTOIRE. Le panneau

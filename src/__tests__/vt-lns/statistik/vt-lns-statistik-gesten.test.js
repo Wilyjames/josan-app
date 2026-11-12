@@ -2,7 +2,7 @@ import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der
 // ============================================================
 //  VT-LNS · STATISTIK ② — LES GESTES DU STATISTIKER, LES DEUX SENS
 //
-//  Cahier allégé (docs/AUTOPILOT/VT-LNS/CAHIER.md, Wilfrid, 05.09.2026) :
+//  Cahier allégé (docs/AUTOPILOT/VT-LNS/CAHIER.md, le propriétaire, 05.09.2026) :
 //   §16 — Kosten-Zuordnung (Vorschlag übernehmen · manuell · ablehnen →
 //         pauschal · alle annehmen · Auswahl ablehnen · reset), Simulation,
 //         Wirtschafts-Regeln, Export PDF/Excel/CSV/DATEV ;
@@ -514,7 +514,7 @@ describe("§16 · Export — les totaux du fichier sont ceux de l'écran", () =>
     // Chaque écriture porte son chantier et sa date, et rien n'est à zéro.
     // RESSERRÉ le 06.09.2026 — DÉCISION 33. Une Belegdifferenz NÉGATIVE est un
     // avoir : l'argent revient. La règle du fichier est déjà tranchée (Q50,
-    // Wilfrid) — « un montant négatif sort au DATEV en "H" avec sa valeur
+    // le propriétaire) — « un montant négatif sort au DATEV en "H" avec sa valeur
     // absolue » — et c'est `datevBuchungenCsv` qui l'applique, sur la ligne
     // écrite ; l'écriture intermédiaire, elle, garde son signe. Ce banc tient
     // donc les deux : jamais un zéro, et le FICHIER porte le bon sens.
@@ -756,7 +756,7 @@ describe("§18 · le Statistiker déplace le carburant de B01 vers B02 — la pa
 // ============================================================
 describe("§20 · les neuf critères PASS du cahier", () => {
   it("① Lohn → Nachweis : identique — les six documents le sont (LNS-002, LNS-004 réparés)", () => {
-    // 22.10.2026, ordre de Wilfrid : depuis le Stichtag le Brutto porte AUSSI
+    // 22.10.2026, ordre de le propriétaire : depuis le Stichtag le Brutto porte AUSSI
     // le plancher de 8 h (Lohnart 1006), et le document le NOMME
     // (`lohnkosten.mindest`) — le critère ① s'étend, il ne se tait pas.
     for (const m of DATENSATZ.mitarbeiter) {

@@ -461,7 +461,7 @@ describe("n°323 · SONDE — plus une seule clé `<semaine>_<personne>` brute",
 // ============================================================
 describe("n°323 · l'autorité", () => {
   it("`namensSchluessel` : `clean` PLUS l'abaissement de casse — n°345, Wortlaut 169", () => {
-    // Ce cas gardait « clean, et rien d'autre ». Le 26.08, Wilfrid a tranché
+    // Ce cas gardait « clean, et rien d'autre ». Le 26.08, le propriétaire a tranché
     // Q15 (« q15)a ») : la casse ne distingue jamais deux hommes. L'autorité
     // abaisse désormais, et ce cas garde la NOUVELLE loi.
     expect(namensSchluessel(KANON)).toBe(ZELLE.toLowerCase());

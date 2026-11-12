@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC W7 · LA PORTE DE LA CLASSIFICATION — KETTE (Wortlaut 259, clause 232)
 //
-//  LE WORTLAUT (259, Wilfrid, 30.09.2026) : « oui mais les noms ne sont pas
+//  LE WORTLAUT (259, le propriétaire, 30.09.2026) : « oui mais les noms ne sont pas
 //  encore classé..il va falloir une liste de tout les mitarbeiter classée
 //  avec leur fonction..c est pas encore le cas ». Et la clause 372 : « les
 //  nom des mitarbeiter qui sont proposer doivent etre ceux qui match avec la

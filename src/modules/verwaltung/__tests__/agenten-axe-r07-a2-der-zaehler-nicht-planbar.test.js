@@ -34,7 +34,7 @@ beforeEach(() => {
 describe("R07 · A2 — le compteur « nicht planbar » suivi de bout en bout", () => {
   it("① le chiffre monte a 1, nomme SON motif, redescend a 0 — et la porte du planning dit la meme chose a chaque etape", async () => {
     // ---- 0. Rien au dossier : le compteur est a zero.
-    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (le propriétaire), mot pour mot : « La fonction SAS et
     // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
     // doit pas être un facteur bloquant pour ces trois fonctions-là. »
     // L'homme de ce banc n'a AUCUNE fonction au registre et la Schicht n'en porte pas : la porte le lit Helfer

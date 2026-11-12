@@ -114,7 +114,7 @@ export function qualifikationenFuerProbe({ team = null, qualis = null, zeitraum 
 }
 
 // ============================================================
-//  LES TROIS DERNIÈRES SOURCES (01.10.2026, ordre de Wilfrid :
+//  LES TROIS DERNIÈRES SOURCES (01.10.2026, ordre de le propriétaire :
 //  « branche les trois dernières sources »).
 //
 //  Jusqu'ici l'écran de l'AKTE donnait à l'examen les jours du plan, leur état

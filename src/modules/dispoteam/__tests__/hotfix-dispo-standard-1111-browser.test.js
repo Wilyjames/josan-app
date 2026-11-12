@@ -1,5 +1,5 @@
 // ============================================================
-//  11.11.2026 · HOTFIX « Team Dispo s'ouvre DE FAÇON STANDARD menu caché » (ordre de Wilfrid 14:55Z, fenêtre A.hotfix-dispo).
+//  11.11.2026 · HOTFIX « Team Dispo s'ouvre DE FAÇON STANDARD menu caché » (ordre de le propriétaire 14:55Z, fenêtre A.hotfix-dispo).
 //  Remplace le banc hotfix-dispo-kopf-vollbild-1111 (le Vollbild n'est plus propre au bouton du haut : il vaut pour TOUTE entrée).
 //  Banc NAVIGATEUR (Chromium + vite, monde local ?dev=dispo&welt=komm, Geschäftsführung ; aucun réseau hors 127.0.0.1).
 //  Rouge sur 5f5420910f : après un « Zurück », Team se rouvrait menus visibles (choix gardé en sessionStorage) par le menu

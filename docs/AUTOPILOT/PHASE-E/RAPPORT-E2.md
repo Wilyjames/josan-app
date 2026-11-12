@@ -93,7 +93,7 @@ RECETTE, sept actes. 1. Ouvrir Stundenlöhne en Lohnbuchhaltung : kondition.schi
 
 ## Ce qui reste ouvert
 
-1. Le barème lu à la date, PARTOUT. sdAm existe et les bancs le prouvent, mais aucun consommateur de production ne l'appelle encore. Le faire appeler par lohnVoll, nachweisMonat, la Statistik et le bandeau du plan change le montant de tout mois recalculé après un changement de taux. C'est le but de l'update 10, et c'est une décision de Wilfrid dans sa fenêtre, pas la mienne.
+1. Le barème lu à la date, PARTOUT. sdAm existe et les bancs le prouvent, mais aucun consommateur de production ne l'appelle encore. Le faire appeler par lohnVoll, nachweisMonat, la Statistik et le bandeau du plan change le montant de tout mois recalculé après un changement de taux. C'est le but de l'update 10, et c'est une décision de le propriétaire dans sa fenêtre, pas la mienne.
 2. La date d'effet des Zuschläge et du régime VMA ne vérifie pas que le jour existe. gueltigAbVon (src/lib/lohn.js:160) ne juge que la forme, donc « 2026-13-45 » passe. istEchterTag est écrit, prouvé et disponible ; l'appliquer à vmaRegelSetzen et aux règles de Zuschlag durcirait deux portes que E2 n'a pas mandat de toucher.
 3. Le Zusatz GLOBAL d'un code (sd.funktionsZusaetze) n'a pas de version datée : il n'appartient à personne, et une version par personne le dirait mal. À trancher si la maison veut l'historiser.
 4. Les quatre entrées ne sont pas recâblées : App.jsx est réservé aux intégrateurs, les six changements sont nommés ligne par ligne ci-dessus et dans la section 5 du rapport.

@@ -11,7 +11,7 @@
 //  catégorie, donc aucun classement manuel à tenir à jour, et rien ne peut
 //  diverger de la pièce d'origine.
 //
-//  03.09.2026 — WILFRID TRANCHE (Q28) : un document porte aussi sa DATE DE
+//  03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q28) : un document porte aussi sa DATE DE
 //  VALIDITÉ (`gueltigBis`) quand sa source en connaît une — `ablaufAm` d'un
 //  Mitarbeiter-Dokument, `ablauf` d'un Nachweis, `tuevBis` du véhicule pour un
 //  rapport TÜV. C'est le §12.2 (dateien/qualitaet.js `vollstaendigkeit`) qui
@@ -66,7 +66,7 @@ export const KATEGORIEN = [
   //  toute pièce d'un autre service. Rien ici ne touche la santé ni la paie —
   //  la catégorie n'est donc PAS confidentielle.
   { id: "anschlag",    label: "Schwarzes Brett",        ic: "📌", ord: 85, rollen: ["einsatzleiter"] },
-  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « tout Bericht porte une pièce
+  //  05.09.2026 (09 h 05) · ORDRE DE LE PROPRIÉTAIRE — « tout Bericht porte une pièce
   //  jointe … archivée, jamais détruite ». Le PDF d'une Lage de semaine passait
   //  par la porte de fichiers et n'entrait NULLE PART : aucune source du centre
   //  ne lisait `state:koordination`. Même famille que l'Aushang ci-dessus, même
@@ -97,7 +97,7 @@ export const KATEGORIEN = [
   { id: "ausgangsdokument", label: "Ausgangsdokumente", ic: "📤", ord: 89, rollen: ["teamleiter"] },
   //  08.10.2026 · Wortlaut 451 : LA RUBRIQUE À PART. Une Checkliste ou une
   //  Baustellenkontrolle tirée par l'app sur autre chose que l'original seul de
-  //  Wilfrid (feuille de la maison, ou original suivi d'une « Beiblatt ») n'est
+  //  le propriétaire (feuille de la maison, ou original suivi d'une « Beiblatt ») n'est
   //  plus un document de sa catégorie : elle vit ici, marquée comme telle, et
   //  rien n'est effacé. La règle est dans `lib/dokument/nurOriginal.js`.
   { id: "systemerzeugt", label: "Vom System erzeugt", ic: "⚙️", ord: 89.5, rollen: ["teamleiter"] },
@@ -139,7 +139,7 @@ export function kategorienFuer(drole) {
   // La première ligne disait `!drole ||` : un profil ABSENT recevait les onze
   // catégories — or `drole` vaut "" par défaut (hooks.js, DatencenterView), et
   // un rendu avant que la session ait posé le profil suffisait à ouvrir les
-  // Krankmeldungen et les Lohnabrechnungen de tout le monde. Wilfrid a
+  // Krankmeldungen et les Lohnabrechnungen de tout le monde. le propriétaire a
   // tranché : bug franc. Un profil qu'on ne connaît pas n'obtient pas plus
   // qu'un profil sans domaine propre — il tombe dans le repli du bas, qui
   // refuse déjà la santé et la paie.
@@ -219,7 +219,7 @@ const iso = (x) => {
   return isNaN(d.getTime()) ? null : d.toISOString();
 };
 
-// 03.09.2026 — WILFRID TRANCHE (Q28) : UNE PIÈCE QUI EXPIRE LE DIT.
+// 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q28) : UNE PIÈCE QUI EXPIRE LE DIT.
 //  Le jour jusqu'auquel un document vaut — `ablaufAm` d'un Mitarbeiter-Dokument,
 //  `ablauf` d'un Nachweis, `tuevBis` du véhicule dont on garde le rapport HU.
 //  Ce n'est PAS `iso()` : un JOUR n'est pas un instant, et le reparser en
@@ -264,7 +264,7 @@ const dok = ({ id, dateiId, name, kategorie, bezug, datum, wer, herkunft, startS
   lieferant: clean(lieferant) || "",
   belegNr: clean(belegNr) || "",
   betragCt: Number.isFinite(+betragCt) ? Math.round(+betragCt) : 0,
-  // 03.09.2026 — WILFRID TRANCHE (Q28) : la DATE DE VALIDITÉ de la pièce,
+  // 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q28) : la DATE DE VALIDITÉ de la pièce,
   // quand la pièce en porte une. `null` sinon — et un document sans date reste
   // « vorhanden » au §12.2 : ne rien savoir n'est pas une raison de périmer.
   gueltigBis: gueltigTag(gueltigBis),
@@ -285,7 +285,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   // S62 — `state:anschlaege`.items : les avis du Schwarzes Brett, pour leur
   // pièce jointe (§ 11).
   anschlaege = [],
-  // 05.09.2026 (09 h 05), ordre de Wilfrid — `state:koordination`.berichte :
+  // 05.09.2026 (09 h 05), ordre de le propriétaire — `state:koordination`.berichte :
   // les rapports remontés, pour LEUR pièce jointe (§ 12).
   berichte = [],
   // 05.09.2026 · DÉCISION 28 — `state:lohnexporte`.items : les fichiers de paie
@@ -421,7 +421,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
     const f = (Array.isArray(fp.fahrzeuge) ? fp.fahrzeuge : []).find((x) => x.id === id);
     return f ? `${f.kennzeichen}${f.name ? " · " + f.name : ""}` : "";
   };
-  // 03.09.2026 — WILFRID TRANCHE (Q28), lecture PRUDENTE du cas TÜV. Une pièce
+  // 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q28), lecture PRUDENTE du cas TÜV. Une pièce
   // du Fahrzeugpostfach ne porte AUCUNE date à elle (`fahrzeugDokumentAnlegen`
   // écrit id/fahrzeugId/art/titel/dateiId/dateiName/wer/ts, fuhrpark/repository
   // l.510-514) ; la seule échéance connue de la maison est `fahrzeug.tuevBis`,
@@ -480,7 +480,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       kategorie: "ma_dokument", bezug: maName(d.mitarbeiterId) || d.mitarbeiterId || "",
       datum: d.ausgestelltAm || d.createdAt, wer: "",
       herkunft: { view: "stamm", id: d.mitarbeiterId },
-      // 03.09.2026 — WILFRID TRANCHE (Q28) : `ablaufAm` est LA date qui décide
+      // 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q28) : `ablaufAm` est LA date qui décide
       // si le Schein vaut encore — c'est déjà elle qui bloque la planification
       // à J-30/J-7 (verwaltung/repository.js `dokumentSpeichern`). Le centre la
       // portait nulle part : un BÜP échu s'affichait comme un contrat à durée
@@ -536,7 +536,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       // state:qualis (ZertPflege, MaProfil) ne pose `erstellt` : `iso()`
       // rendait donc null, la pièce entrait sans date et le tri par défaut
       // (datum · desc) la faisait tomber derrière une Lohnabrechnung de 2024.
-      // Wilfrid a tranché : bug franc. Le Nachweis porte la date qui compte —
+      // le propriétaire a tranché : bug franc. Le Nachweis porte la date qui compte —
       // son `ablauf`, celle qui décide s'il est encore valable.
       datum: q.erstellt || q.ablauf,
       // « La colonne Wer d'un Nachweis porte la désignation du certificat, pas
@@ -547,7 +547,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       // `maId` (R22, 03.09.2026) : la provenance porte le porteur, pas seulement
       // la pièce — c'est par elle que l'écran d'origine sait de QUI parler.
       wer: q.von || "", herkunft: { view: "dokumente", id: q.id, maId: q.maId || "" },
-      // 03.09.2026 — WILFRID TRANCHE (Q28) : `ablauf` est la date de validité
+      // 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q28) : `ablauf` est la date de validité
       // du Nachweis (ZertPflege, App.jsx l.8501 : `ablauf:abl||""`). Elle
       // servait déjà de `datum` de repli quelques lignes plus haut (Q40) ; elle
       // dit maintenant ce qu'elle est vraiment. `ablauf:""` (saisi sans date)
@@ -611,7 +611,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   }
 
   // ------------------------------------------------------------
-  //  (12) BERICHTE — la PIÈCE JOINTE d'un rapport remonté (ordre de Wilfrid
+  //  (12) BERICHTE — la PIÈCE JOINTE d'un rapport remonté (ordre de le propriétaire
   //  du 05.09.2026, 09 h 05 : « tout Bericht porte une pièce jointe …
   //  téléversée par la porte de fichiers, origine “Bericht”, ARCHIVÉE jamais
   //  détruite »).
@@ -623,7 +623,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   //
   //  ET IL SURVIT À TOUT : au retrait de la pièce du rapport (`archiviert` :
   //  elle sort de la ligne, elle reste au centre — c'est le sens du mot de
-  //  Wilfrid), et à l'archivage du rapport lui-même. Aucune condition n'est
+  //  le propriétaire), et à l'archivage du rapport lui-même. Aucune condition n'est
   //  posée ici : le centre montre ce qui a existé.
   //
   //  Le STATUT DE DÉPART suit celui du rapport : ce qu'un lecteur a déjà

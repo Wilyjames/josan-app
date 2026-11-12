@@ -95,7 +95,7 @@ import {
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 // 24.09.2026 — la fenetre de la sequence finale (chaine S, argent reel).
 import { fensterPruefen, ketteSLesen, ketteSSchreiben, KETTE_S } from "./_schluss-fenster.mjs";
-// 24.09.2026 (decision de Wilfrid, 14 h, reco n°⑨ de Gate Sweep) — les
+// 24.09.2026 (decision de le propriétaire, 14 h, reco n°⑨ de Gate Sweep) — les
 // semences Kraftstoff portent un justificatif : marque de generation, regle
 // du redepot et garde du Leitstand, dans UN contrat lu aussi par kraftstoff-1
 // et gf-2 (voir son en-tete).
@@ -1185,7 +1185,7 @@ const KS_MARKE = (kette) => `${MARQUE(KS_ANKER)} · BE-KS1-${kette}`;
  *  la marque COMPLETE (« … · BE-KS1-A » n est pas dans « … · BE-KS1-GA »), et
  *  kraftstoff-1 comme gf-2 exigent `(?![\w-])` apres le jeton.
  *
- *  24.09.2026, 14 h — DECISION DE WILFRID (reco n°⑨ de Gate Sweep) : LA
+ *  24.09.2026, 14 h — DECISION DE LE PROPRIÉTAIRE (reco n°⑨ de Gate Sweep) : LA
  *  SEMENCE PORTE UN JUSTIFICATIF. Sans piece, la garde du Leitstand
  *  (`dateiGeprueft`, LeitstandAnfragen.jsx l.77) est levee d office et
  *  « ✓ Annehmen » ne prouve rien d elle. Chaque semence part desormais avec un
@@ -1240,7 +1240,7 @@ async function entwurfZurueck(page, k, alt) {
 
 /** UN depot par le stepper, sous `marque`, relu SANS recharger.
  *
- *  `beleg` (24.09.2026, decision de Wilfrid) : l etiquette du justificatif
+ *  `beleg` (24.09.2026, decision de le propriétaire) : l etiquette du justificatif
  *  que la semence PORTE (`ksBelegEtikett`). Le fichier est ecrit dans le
  *  dossier temporaire, choisi a l etape ⑤ par le champ de la maison
  *  (`.kfs-upl input[type=file]`, KraftstoffAnfrage.jsx), relu dans la liste
@@ -2586,7 +2586,7 @@ export const GESTE = {
     const anker = "mitarbeiter-kraftstoff-beleg";
     // 24.09.2026 — la chaine A porte desormais la generation « -BELEG »
     // (`ksSaatMarke`, contrat ./_ks-beleg.mjs) : les semences NUES d avant la
-    // decision de Wilfrid ne sont plus visees par cette ancre.
+    // decision de le propriétaire ne sont plus visees par cette ancre.
     const markeA = ksSaatMarke("A");
     const b = await kraftstoffBereich(page, o, 0);
     if (!b.ok) return { statut: "BLOCKED", lu: b.schirm || null, grund: b.grund };
@@ -3172,7 +3172,7 @@ async function ksAnfrageStellenS(page, o, { marque, startAdresse, zielAdresse, e
 //  une Anfrage NEUVE seulement si un de leurs decideurs n est pas PASS au
 //  registre (le doute ne fabrique jamais une seconde Freigabe). Le depot passe
 //  par le meme stepper que l ancre, a zero kilometre, ET PORTE SON
-//  JUSTIFICATIF (decision de Wilfrid du 24.09, 14 h). UN rechargement a la fin,
+//  JUSTIFICATIF (decision de le propriétaire du 24.09, 14 h). UN rechargement a la fin,
 //  apres la file videe, et chaque marque doit se relire apres lui. PASS :
 //  toutes les marques relues apres le rechargement (ou deja la en arrivant).
 //
@@ -3257,7 +3257,7 @@ export const SAAT = {
     try {
       for (const kette of fehlen) {
         const m = ksSaatMarke(kette);
-        // 24.09.2026 (decision de Wilfrid, 14 h) — LA SEMENCE PORTE SON
+        // 24.09.2026 (decision de le propriétaire, 14 h) — LA SEMENCE PORTE SON
         // JUSTIFICATIF : sans piece, `dateiGeprueft` est levee d office
         // (`[].every(...)` vaut vrai) et le « ✓ Annehmen » du consommateur ne
         // prouverait rien de la garde.

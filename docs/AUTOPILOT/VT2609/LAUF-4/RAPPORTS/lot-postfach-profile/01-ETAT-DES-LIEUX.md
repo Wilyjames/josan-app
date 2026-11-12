@@ -2,7 +2,7 @@
 
 Tête de départ : `fonte-train13` (9092c96f). Branche : `lot-postfach-profile`.
 Ordre lu : « le Postfach général doit devenir des sous-Postfächer PAR PROFIL et
-PAR MITARBEITER » (Wilfrid, 24.10).
+PAR MITARBEITER » (le propriétaire, 24.10).
 
 ## Ce que j'ai cherché
 Tout ce qui porte Postfach / Posteingang dans `src/`, puis les composants qui

@@ -1,4 +1,4 @@
-// 04.09.2026 (16 h 45), Wilfrid : « WIRTSCHAFTS-ALARME ▸ Öffnen ne marche pas ».
+// 04.09.2026 (16 h 45), le propriétaire : « WIRTSCHAFTS-ALARME ▸ Öffnen ne marche pas ».
 // Le bouton MARCHAIT : il ouvrait la ligne du Pilotage deux blocs plus bas, hors
 // de l'écran, sans un mot. Une ouverture qu'on ne voit pas n'est pas une
 // ouverture. Ce banc lit la source : l'ouverture défile jusqu'à la ligne, la

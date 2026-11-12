@@ -3,7 +3,7 @@
 //  Update 11 du concept ; clause 237 (un Nachweis par Baustelle) ;
 //  clause 232 (les portes) est prouvée par le banc KETTE voisin.
 //
-//  CE QUE CE BANC TIENT, phrase par phrase du concept et de Wilfrid :
+//  CE QUE CE BANC TIENT, phrase par phrase du concept et de le propriétaire :
 //   ① « États ajoutés `entwurf`, `rueckgabe_erhalten`, `in_korrektur`,
 //      `archiviert`, RECONNUS par repositories et consommateurs AVANT
 //      d'être écrits » — `statusBekannt` les connaît, `dossierMeta` les
@@ -108,7 +108,7 @@ describe("E3 ① · les quatre états neufs sont RECONNUS avant d'être écrits"
   });
 });
 
-describe("E3 ② · les trois mensonges que le dossier refuse (Wilfrid, update 11)", () => {
+describe("E3 ② · les trois mensonges que le dossier refuse (le propriétaire, update 11)", () => {
   it("un brouillon jamais envoyé n'est PAS eingereicht", () => {
     expect(dossierStatusVonRec({ phase: "entwurf" })).toBe("entwurf");
     expect(dossierMeta("entwurf").zaehltAlsErledigt).toBe(false);

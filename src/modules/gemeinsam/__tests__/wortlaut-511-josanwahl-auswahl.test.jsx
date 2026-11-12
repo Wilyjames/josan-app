@@ -1,6 +1,6 @@
 // ============================================================
 //  WORTLAUT 511 (08.10.2026, 15 h 12) : « ici beuague je ne peux pas
-//  selectionner le chantier pour le LN-vorbereitung » (Wilfrid, CEO).
+//  selectionner le chantier pour le LN-vorbereitung » (le propriétaire, CEO).
 //
 //  CE QUE LA MESURE A DIT (docs/AUTOPILOT/LN-511/avant-prod-mesure.json,
 //  bureau 1280 x 900, souris, semaines de production de la clause 377) :
@@ -31,7 +31,7 @@ const knopf = (top, hoehe = 44, left = 399, width = 719) => ({ top, bottom: top 
 
 describe("UNIT · blattLage, la loi de la position (511)", () => {
   it("temoin positif : de la place en bas, la feuille se pose sous le bouton, a sa largeur, et ne depasse pas la fenetre", () => {
-    // Le cas de Wilfrid : bouton a y = 572 dans 900 px. Avant, la feuille
+    // Le cas de le propriétaire : bouton a y = 572 dans 900 px. Avant, la feuille
     // allait jusqu a 1040 ; elle s arrete desormais 8 px avant le bas.
     const l = blattLage(knopf(572), 900, false);
     expect(l).toEqual({ left: 399, width: 719, maxHeight: 900 - (572 + 44) - 8, top: 572 + 44 + 4 });

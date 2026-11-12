@@ -1,7 +1,7 @@
 // ============================================================
 //  F1 · 30.09.2026 — LE VRAI PDF, VU AVANT D'ÊTRE TÉLÉCHARGÉ (Wortlaut 258).
 //
-//  CE QUE WILFRID A DIT : « ca doi etre pouvoir visible avant de tellecharger »,
+//  CE QUE LE PROPRIÉTAIRE A DIT : « ca doi etre pouvoir visible avant de tellecharger »,
 //  « en pdf », et « les lnw -vorbereitung doivent pourvoir etre ouvrable dans
 //  l app..et tellechrgeable en pdf ».
 //

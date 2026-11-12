@@ -198,7 +198,7 @@ async function ouvrirKastenBaustelle(page) {
   await stabil(page, { minMs: 400 });
 }
 
-// Q25 (decision de Wilfrid, 02.09.2026) : « + Mitarbeiter » ne PRE-CHOISIT
+// Q25 (decision de le propriétaire, 02.09.2026) : « + Mitarbeiter » ne PRE-CHOISIT
 // plus de fonction. La ligne nait vide — la carte du mosaique affiche
 // « (offen) » et « — » la ou elle affichait « (offen) · 100 SI » (K-0079 avait
 // vu 16 lignes ouvertes dont 14 en 100 SI, une fonction que personne n'avait

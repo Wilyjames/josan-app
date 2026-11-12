@@ -232,10 +232,10 @@ describe("D · le Verlauf global — qui a fait quoi", () => {
     expect((await verlaufListe("material")).some((e) => e.aktion === "nur_planung")).toBe(false);
   });
   it("D3 · l'acteur de SESSION signe automatiquement", async () => {
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "master" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "master" });
     await logEreignis({ domaene: "system", aktion: "einstellung_geaendert" });
     const [e] = await verlaufListe("system");
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("le propriétaire");
     expect(e.rolle).toBe("master");
   });
   it("D4 · sans acteur : la trace vit quand même — jamais muette", async () => {
@@ -265,7 +265,7 @@ describe("D · le Verlauf global — qui a fait quoi", () => {
   it("D8 · l'ARCHIVE est lisible : ce qui sort de la fenêtre vive reste consultable", async () => {
     const { verlaufArchiv, EVENTLOG_ARCHIV_KEY } = await import("../lib/verlauf.js");
     await sSet(EVENTLOG_ARCHIV_KEY, [
-      { id: "a1", ts: "2026-01-05T08:00:00.000Z", domaene: "planung", aktion: "alt_1", akteur: "Wilfrid" },
+      { id: "a1", ts: "2026-01-05T08:00:00.000Z", domaene: "planung", aktion: "alt_1", akteur: "le propriétaire" },
       { id: "a2", ts: "2026-01-06T08:00:00.000Z", domaene: "material", aktion: "alt_2", akteur: "Material" },
     ]);
     const arch = await verlaufArchiv();

@@ -17,7 +17,7 @@
   ],
   "blanc_nomme": [
     { "quoi": "PSA-STOCK-DELIVERED / PSA-COST non vus à l'écran", "cause": "aucun article PSA dans l'inventaire Material actuel (domaine Verwaltung, objet pas encore créé)", "ferme_quand": "une commande PSA est livrée et apparaît dans l'inventaire Material" },
-    { "quoi": "Clause 525 (location de matériel)", "cause": "stade concept seul, jamais construit à l'écran", "ferme_quand": "Wilfrid/coordination tranche construction ou hors périmètre" }
+    { "quoi": "Clause 525 (location de matériel)", "cause": "stade concept seul, jamais construit à l'écran", "ferme_quand": "le propriétaire/coordination tranche construction ou hors périmètre" }
   ],
   "ecarts": [],
   "note_methode": "Aucun fichier src/ ni supabase/ touché. Aucun bouton d'écriture métier cliqué. Script de mesure : scripts/sim5/remesure-24-10-s4b-material.mjs (lecture seule, commité), diagnostics ponctuels _diag-s4b-de-positions*.mjs.",

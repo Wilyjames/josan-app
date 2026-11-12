@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · KOMM-12 — LE RECADRAGE D'UNE PHOTO DE GROUPE (calcul pur).
-//  Wilfrid : « on doit pouvoir bien cropper la photo de profil quand on la choisit,
+//  le propriétaire : « on doit pouvoir bien cropper la photo de profil quand on la choisit,
 //  et pourquoi quand je mets une photo ça la noircit ? »
 //  ① NOIRCIE : compressImage (lib/files.js) sort un JPEG d'un canvas VIDE — un PNG
 //     à fond transparent (logo, image détourée) y devenait noir (JPEG = pas d'alpha,

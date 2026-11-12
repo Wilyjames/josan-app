@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · CHACUN VOIT SA PROPRE UNTERWEISUNG — ET RIEN DE PLUS.
 //
-//  13.09.2026, décision de Wilfrid (« tranche selon tes recommandations »).
+//  13.09.2026, décision de le propriétaire (« tranche selon tes recommandations »).
 //
 //  CE QUI MANQUAIT. Mesuré le 12.09 sur quatre sources concordantes : un
 //  Mitarbeiter ne pouvait voir NULLE PART dans l'app la Sicherheitsunterweisung

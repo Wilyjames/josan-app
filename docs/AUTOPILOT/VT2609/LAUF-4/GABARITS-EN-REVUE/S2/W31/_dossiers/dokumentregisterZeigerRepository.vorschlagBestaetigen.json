@@ -26,7 +26,7 @@
   },
   "eingabe": {
    "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-   "von": "Wilfrid Nya",
+   "von": "le propriétaire",
    "jetzt": "2026-12-04T09:00:00.000Z",
    "basis": {
     "art": "rest",
@@ -50,7 +50,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : confirme une proposition de rattachement (Zeiger) : bestaetigt passe à vrai dans state:dokumentregister_zeiger, la question est retirée de la file (dokumentregisterZeigerRepository.vorschlagBestaetigen), passage du geste"
+  "text": "le propriétaire : confirme une proposition de rattachement (Zeiger) : bestaetigt passe à vrai dans state:dokumentregister_zeiger, la question est retirée de la file (dokumentregisterZeigerRepository.vorschlagBestaetigen), passage du geste"
  },
  "varianten": [
   {

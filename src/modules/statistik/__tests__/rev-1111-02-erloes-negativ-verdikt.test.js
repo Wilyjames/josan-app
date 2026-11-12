@@ -1,4 +1,4 @@
-// rev-statistik D2 (11.11.2026) — TRANCHÉ (délégation de Wilfrid du 10.11) : un
+// rev-statistik D2 (11.11.2026) — TRANCHÉ (délégation de le propriétaire du 10.11) : un
 // chantier dont l'Erlös est NÉGATIF (Gutschrift seule) et qui a des coûts garde
 // son verdict d'aujourd'hui : ni « Defizit », ni « Erlös fehlt », compté « ohne
 // Bewegung » au Cockpit. Le Rentabilität et le GF-Cockpit disent la même chose.

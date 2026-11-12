@@ -3,7 +3,7 @@
 //
 //  « tu doisaussi untersuchen le systeme de notification...et les migration
 //  si tout es ok sinon tu les verbessern et les optimise » (08.10.2026,
-//  Wilfrid, CEO, à 4 h 34).
+//  le propriétaire, CEO, à 4 h 34).
 //
 //  CE QUE CET OUTIL FAIT. Il prend la PHOTO du schéma de chaque monde
 //  (tables, colonnes, index, politiques RLS, fonctions et leurs droits
@@ -17,7 +17,7 @@
 //  CE QU'IL NE FAIT JAMAIS. Il n'écrit dans aucune base : chaque requête
 //  passe par `lire()`, qui REFUSE tout texte qui ne commence pas par
 //  `select` ou `with` et tout texte qui porte un mot d'écriture. La
-//  production est à Wilfrid (décision du 08.08) ; cet outil la regarde.
+//  production est à le propriétaire (décision du 08.08) ; cet outil la regarde.
 //
 //  CE QU'IL NE GARDE PAS. Aucun contenu de `app_state.value`, aucun corps
 //  de fonction, aucune commande cron (une commande cron peut porter une

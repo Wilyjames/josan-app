@@ -1,5 +1,5 @@
 // ============================================================
-//  16.10.2026 · ORDRE DE WILFRID — LE ZWILLING DU KASTEN.
+//  16.10.2026 · ORDRE DE LE PROPRIÉTAIRE — LE ZWILLING DU KASTEN.
 //  « le einsatzleiter veut pouvoir avoir un bouton de reprogrammation, un
 //  zwilling, mais juste pour un baustelle precis soit pour un
 //  baustellenkasten d'un jour ».
@@ -17,7 +17,7 @@ import { readFileSync } from "node:fs";
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 const PANEL = readFileSync(new URL("../modules/einsatzsteuerung/components/PlanungsPanel.jsx", import.meta.url), "utf8");
 
-describe("le Zwilling du Kasten (ordre de Wilfrid, 16.10.2026)", () => {
+describe("le Zwilling du Kasten (ordre de le propriétaire, 16.10.2026)", () => {
   it("① la ligne de la Baustelle porte son bouton, et il appelle la porte sans jour", () => {
     const i = APP.indexOf('data-anker="wochenplan.zwilling"');
     expect(i, "le bouton de la ligne a disparu").toBeGreaterThan(0);

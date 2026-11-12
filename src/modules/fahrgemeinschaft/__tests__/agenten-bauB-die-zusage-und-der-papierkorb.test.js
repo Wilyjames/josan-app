@@ -14,7 +14,7 @@
 //  mémoire (MEM/DEMO), l'état relu après chaque geste, le Verlauf relu, la
 //  corbeille relue, et l'écran RENDU par react-dom/server.
 //
-//  RÈGLE APPLIQUÉE (Wilfrid, 04.09.2026) : motif Pflicht, verrou du mois
+//  RÈGLE APPLIQUÉE (le propriétaire, 04.09.2026) : motif Pflicht, verrou du mois
 //  clos, Verlauf avant → après, cloche à l'équipage — et JAMAIS un filter
 //  sec sur une pièce qui porte une preuve.
 // ============================================================

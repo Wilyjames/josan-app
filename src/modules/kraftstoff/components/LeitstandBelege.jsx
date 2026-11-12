@@ -83,7 +83,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
   const abw = ocrAbweichung(b);
   // n°242 : ce que l'OCR n'a pas su trancher — lu ici, devant la décision.
   const luecken = ocrLuecken(b);
-  // Ordre de Wilfrid, 23.10 (§0 bis point 7, A2) : « si un tankbeleg est
+  // Ordre de le propriétaire, 23.10 (§0 bis point 7, A2) : « si un tankbeleg est
   // doppel ca doit signaler » — le plus sûr d'abord, celui que le
   // gestionnaire doit voir avant de trancher.
   const doppel = doppelbelegSignale(b, anfragen)[0] || null;

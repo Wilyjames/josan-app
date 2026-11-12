@@ -1,9 +1,9 @@
 # ABW-X12-PERSIST-01 — SOLL_TO_DECIDE
 
-**Ligne** : O1 la coque · **Verdict** : SOLL_TO_DECIDE (Wilfrid) · **Reproduit** : oui.
+**Ligne** : O1 la coque · **Verdict** : SOLL_TO_DECIDE (le propriétaire) · **Reproduit** : oui.
 
 La mesure de S5 est **exacte**. Ce n'est pas elle qui est en cause : c'est que
-son Soll et une décision de Wilfrid encore debout disent deux choses
+son Soll et une décision de le propriétaire encore debout disent deux choses
 contraires, et une ligne de correction n'arbitre pas cela toute seule
 (CONSIGNES §2).
 
@@ -62,7 +62,7 @@ Un profil de bureau n'a pas de dossier où ranger sa langue.
 > « Relire après rechargement/nouvelle session et via le consommateur
 > concerné ; **aucune valeur seulement locale.** »
 
-**La décision de Wilfrid**, Wortlaut n°208, 12.09.2026, citée dans
+**La décision de le propriétaire**, Wortlaut n°208, 12.09.2026, citée dans
 `src/lib/ui-schrift.js:161-171` et rappelée par
 `src/__tests__/v10.die-sprache-des-messplatzes-steht-fest.test.js:13` :
 
@@ -80,7 +80,7 @@ Et la raison pour laquelle on ne l'efface pas à la légère
 > « Les effacer, ce n'est pas vider un cache, c'est perdre le choix de
 > quelqu'un — et pour la langue, c'est **le lui reprendre sans le lui dire**. »
 
-## 5. La question posée à Wilfrid
+## 5. La question posée à le propriétaire
 
 **La langue (et les autres réglages d'affichage) d'un profil de BUREAU doit-elle
 appartenir à l'APPAREIL, comme aujourd'hui, ou au DOSSIER de la personne, comme
@@ -99,7 +99,7 @@ arrivant qui lit son app dans la langue du précédent — sans contredire
 Wortlaut 208 ni écrire une ligne sur le serveur. **(b)** est ce que le Soll
 demande, et c'est une décision d'architecture, pas un correctif de passage.
 
-**Aucune des trois n'est à moi.** Tant que Wilfrid n'a pas tranché, rien n'est
+**Aucune des trois n'est à moi.** Tant que le propriétaire n'a pas tranché, rien n'est
 corrigé : ce qui est écrit ici, c'est l'état exact et les deux textes.
 
 ## 6. Un blanc de S5 que je ne peux pas fermer

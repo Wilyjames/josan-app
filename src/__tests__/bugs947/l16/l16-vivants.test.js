@@ -365,7 +365,7 @@ describe("L16 · II — reparations gardees dans legacy/App.jsx et AuthGate.jsx"
   });
 
   it("A#41 — les champs Verbrauch et Preis peuvent se vider", () => {
-    expect(APP.match(/verbrauch:e\.target\.value===""\?"":\+e\.target\.value/g).length).toBe(1);   // 27.10.2026 : un seul éditeur (Wilfrid, « Module Carburant ») — Stammdaten lit seulement
+    expect(APP.match(/verbrauch:e\.target\.value===""\?"":\+e\.target\.value/g).length).toBe(1);   // 27.10.2026 : un seul éditeur (le propriétaire, « Module Carburant ») — Stammdaten lit seulement
     expect(APP.match(/preis:e\.target\.value===""\?"":\+e\.target\.value/g).length).toBe(1);
     expect(APP).not.toContain("verbrauch:+e.target.value||8");
     expect(APP).not.toContain("preis:+e.target.value||2");

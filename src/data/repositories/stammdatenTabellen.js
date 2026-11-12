@@ -721,7 +721,7 @@ export function ficheGleich(a, b) {
  *
  *  PAR LA FONCTION SERVEUR, PAS PAR UN `select`. `mitarbeiter` est lisible
  *  colonne par colonne depuis le 18.07 ; la PIN, la paie et `fiche_version`
- *  n'y sont pas (relevé de Wilfrid au staging, 10.10 : « mitarbeiter
+ *  n'y sont pas (relevé de le propriétaire au staging, 10.10 : « mitarbeiter
  *  permission denied »). `stammdaten_fichen_lesen` (migration 20261010140000)
  *  rend la fiche entière à qui peut l'écrire, et refuse les autres
  *  (`code = "kein_recht"`). Jette en cas d'erreur. */

@@ -157,7 +157,7 @@ describe("T10 · la confirmation du MA ne se renverse plus elle-même", () => {
     expect((await refetch(w)).get(e.id).st, "le ✓ est écrit").toBe("bestaetigt");
     const nach = await rendern(u);
 
-    // Les mots de Wilfrid, 24.10 : « les Baustellen déjà bestätigt redemandent
+    // Les mots de le propriétaire, 24.10 : « les Baustellen déjà bestätigt redemandent
     // une neue Bestätigung ». bestaetigt → pendeln, c'est l'écran qui repose la
     // question — et le carburant avec lui (voir
     // kraftstoff/__tests__/t10-tankanfrage-fragt-nicht-neu.test.js).

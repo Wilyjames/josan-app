@@ -18,7 +18,7 @@
 //  CHANGÉ ICI. La campagne s'est refermée : 245 défauts rapportés (112
 //  graves — 73 confirmés, 39 réfutés), 194 réparés, puis 146 preuves de
 //  plus retournées banc par banc (39 devenues SAINES, 13 debout, 31
-//  questions posées à Wilfrid — toutes tranchées « ta recommandation » et
+//  questions posées à le propriétaire — toutes tranchées « ta recommandation » et
 //  posées le matin même par 15 agents).
 //  Registre : 69 des 73 clefs de campagne sont FERMÉES (K-1452..K-1524) ;
 //  quatre restent OUVERTES — K-1462, K-1463, K-1468, K-1469. La suite
@@ -107,7 +107,7 @@ function geheimnis() {
 }
 
 const pw = geheimnis();
-// L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid) : un seul Chrome vit
+// L'ECLUSE DU NAVIGATEUR (29.08, decision de le propriétaire) : un seul Chrome vit
 // a la fois. La machine a 7,2 Go et six mesureurs n'y tiennent pas ; le
 // worker qui manque de memoire renonce a l'ecran et lit du code a la place.
 {

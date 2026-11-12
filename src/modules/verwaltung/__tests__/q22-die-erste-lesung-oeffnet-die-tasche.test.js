@@ -18,7 +18,7 @@
 //  l'entreprise), jamais annoncé à personne.
 //
 //  CE QUI EST MESURÉ ICI, jamais supposé :
-//   ① la CHAÎNE COMPLÈTE du cas de Wilfrid : Anspruch 24, congé
+//   ① la CHAÎNE COMPLÈTE du cas de le propriétaire : Anspruch 24, congé
 //     28.12.2026 → 08.01.2027, ouverture de la fiche en 2027 → le solde
 //     affiché par les helpers d'affichage de l'écran vaut 18 (et non 20).
 //   ② la reprise n'écrit et ne TRACE qu'une fois — un écran qu'on rafraîchit
@@ -54,7 +54,7 @@ const spurenFuer = async (maId) =>
   (await verlaufListe("verwaltung")).filter((e) => JSON.stringify(e).includes(maId));
 
 // ============================================================
-//  ① LE CAS DE WILFRID, DE BOUT EN BOUT
+//  ① LE CAS DE LE PROPRIÉTAIRE, DE BOUT EN BOUT
 // ============================================================
 describe("Q22 · la fiche ouverte en 2027 porte les jours de janvier", () => {
   it("Anspruch 24, congé 28.12.2026→08.01.2027, ouverture en 2027 : le solde AFFICHÉ vaut 18", async () => {
@@ -95,7 +95,7 @@ describe("Q22 · la fiche ouverte en 2027 porte les jours de janvier", () => {
     expect(anspr.wert).toBe(24);
     expect(gen.effektiv, "les six jours de janvier sont enfin comptés").toBe(6);
     expect(rest.unbekannt).toBe(false);
-    expect(rest.wert, "24 − 6 : le solde que Wilfrid a demandé").toBe(18);
+    expect(rest.wert, "24 − 6 : le solde que le propriétaire a demandé").toBe(18);
     // Rien n'a disparu : l'année quittée garde ses quatre jours par écrit.
     expect(k.genommenJahre["2026"]).toBe(4);
   });

@@ -1,7 +1,7 @@
 // ============================================================
 //  MESUREUR KONF2 · VOIE 2 — CONFIRMATION A L'ECRAN DE S35 / S36 / S37.
 //
-//  Ordre de Wilfrid (05.09, 19h50) : ne PAS rejouer les scenarios, JUSTE
+//  Ordre de le propriétaire (05.09, 19h50) : ne PAS rejouer les scenarios, JUSTE
 //  confirmer a l'ecran les lignes repariert[] des .fix.json. Cette sonde
 //  construit, POUR CHAQUE LIGNE repariert, la situation MINIMALE qui la
 //  declenche, lit la surface, et consigne la valeur REELLEMENT LUE dans
@@ -86,7 +86,7 @@ async function frageAnnulieren(page) {
 export const probe = {
   nom: "s35-s36-s37-konf2-voie2",
   braucht: "sitzung",
-  origine: "KONF2 voie2 — confirmation a l'ecran des repariert[] de S35/S36/S37 (lot du mesureur, ordre de Wilfrid 19h50 : pas de rejeu de scenario)",
+  origine: "KONF2 voie2 — confirmation a l'ecran des repariert[] de S35/S36/S37 (lot du mesureur, ordre de le propriétaire 19h50 : pas de rejeu de scenario)",
   joue: async (page, o) => {
     const BILD = (n) => `docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/voie2-s3537-${n}.png`;
 

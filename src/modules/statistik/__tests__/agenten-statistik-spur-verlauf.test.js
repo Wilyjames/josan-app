@@ -32,7 +32,7 @@ import { statistikRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);                                   // KV en mémoire — I/O seulement
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Statistiker" });
 });
 
 /** La ligne d'un acte, telle que l'écran Verlauf la lit. */
@@ -48,7 +48,7 @@ function formGeprueft(e, { aktion, ref }) {
   expect(e.aktion).toBe(aktion);
   expect(e.ref, "sans référence d'objet").toBe(ref);
   expect(e.ts, "sans horodatage").toMatch(/^\d{4}-\d{2}-\d{2}T/);
-  expect(e.akteur, "sans auteur").toBe("Wilfrid");
+  expect(e.akteur, "sans auteur").toBe("le propriétaire");
   expect(e.rolle, "sans rôle — le cahier exige utilisateur ET rôle").toBe("Statistiker");
 }
 

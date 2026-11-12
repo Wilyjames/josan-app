@@ -1,4 +1,4 @@
-// cs4n (09.11.2026, Wilfrid) — l'écran du MA : « bis wann gilt diese
+// cs4n (09.11.2026, le propriétaire) — l'écran du MA : « bis wann gilt diese
 // Anfrage ? ». Décision nommée : le MA choisit la période parmi SES jours
 // planifiés de la même Schicht ; le montant proposé = 1 trajet × N ; une
 // Schicht d'un seul jour à 1 trajet envoie exactement l'Anfrage d'avant.

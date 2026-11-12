@@ -1,7 +1,7 @@
 // ============================================================
 //  VT2609 · LE POOL DE NAVIGATEURS (11.09.2026).
 //
-//  Ordre de Wilfrid : « chaque fenêtre Chrome ne doit plus se fermer, et
+//  Ordre de le propriétaire : « chaque fenêtre Chrome ne doit plus se fermer, et
 //  toutes les mesures se passent directement sur la fenêtre ». Jusqu'ici le
 //  lanceur (schirm.mjs) ouvrait un Chrome par recette et le refermait :
 //  quinze secondes de lancement et une page de garde par geste, des dizaines
@@ -63,7 +63,7 @@ async function schliessen(profil) {
   return true;
 }
 
-// 11.09.2026, 15 h — ORDRE DE WILFRID : « prends en compte la RAM ». Vingt-six Chrome
+// 11.09.2026, 15 h — ORDRE DE LE PROPRIÉTAIRE : « prends en compte la RAM ». Vingt-six Chrome
 // ouverts à la fois (0,08 Go libre) gelaient les pages et perdaient des écritures. Le
 // pool garde au plus JOSAN_V10_POOL_MAX navigateurs (8) : quand un profil de plus est
 // demandé, le navigateur LIBRE le moins récemment utilisé se ferme d'abord. Un

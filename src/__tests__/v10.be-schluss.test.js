@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · LA SEQUENCE FINALE DU BLOC BE : LE PLAN ET SON CONDUCTEUR.
 //
-//  CE QUI SE JOUE. Wilfrid a leve le 23.09 l ordre du 13.09 (« ne pas
+//  CE QUI SE JOUE. le propriétaire a leve le 23.09 l ordre du 13.09 (« ne pas
 //  effacer les donnees de test ») pour UNE sequence, sur le staging
 //  seulement : photo A, gestes irreversibles ou destructeurs, restauration
 //  de A. Le plan vit dans docs/AUTOPILOT/VT2609/BE-SCHLUSS.json (le
@@ -21,7 +21,7 @@
 //   ⑤ rien ne cite la production : aucune adresse hors du staging, aucune
 //     variable d hote, et le conducteur, be-treiben et _master-gemeinsam
 //     nomment le meme staging ;
-//   ⑥ (24.09, decision de Wilfrid « Oui, staging seul ») les deux
+//   ⑥ (24.09, decision de le propriétaire « Oui, staging seul ») les deux
 //     destructeurs de TABLES se jouent sur le STAGING SEULEMENT : le backfill
 //     en PREMIER destructeur, la sortie d usine en DERNIER, la restauration
 //     juste derriere elle ; armes exactement de leurs deux cles, derriere la
@@ -1223,7 +1223,7 @@ describe("le compte du Verlauf : la trace d une cloche n est pas un geste", () =
   // la cloche qu elle a fait sonner. Deux lignes, un seul geste.
   const keys = {
     "state:eventlog": [
-      { id: "e1", domaene: "system", aktion: "backup_wiederhergestellt", akteur: "Wilfrid",
+      { id: "e1", domaene: "system", aktion: "backup_wiederhergestellt", akteur: "le propriétaire",
         details: { geschrieben: 42, wochen: 3 } },
       { id: "e2", domaene: "notifications", aktion: "notification_gesendet", ref: "nx-1",
         nachher: "Wiederherstellung", details: { typ: "backup_wiederhergestellt", an: "dispo:chefin", prioritaet: "wichtig" } },

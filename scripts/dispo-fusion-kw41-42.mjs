@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 · Wortlaut 377 et 397 — LA FUSION DES KW 41 ET 42, À BLANC.
 //
-//  La règle choisie par Wilfrid, parmi quatre : « Excel fait foi, vécu
+//  La règle choisie par le propriétaire, parmi quatre : « Excel fait foi, vécu
 //  gardé ».
 //    · Un jour présent des deux côtés : l'Excel donne les heures, le client,
 //      l'A-Nummer, le contact, le Treffpunkt, les personnes et le matériel.
@@ -16,7 +16,7 @@
 //
 //  RIEN N'EST ÉCRIT DANS UNE BASE. L'outil rend les deux semaines en forme
 //  COMPACTE (packWeek, la forme que la base garde) et un rapport ; l'écriture
-//  est le geste de la fenêtre qui tient la sauvegarde, après que Wilfrid a vu
+//  est le geste de la fenêtre qui tient la sauvegarde, après que le propriétaire a vu
 //  la liste.
 //  Usage : node scripts/dispo-fusion-kw41-42.mjs <sauvegarde.json> <classeur.xlsx> <sortie-dossier>
 // ============================================================
@@ -153,7 +153,7 @@ function tagFusionieren(A, d, X, xd, log) {
 const sich = JSON.parse(fs.readFileSync(sicherung, "utf8"));
 const excel = dispoLesen(XLSX.read(fs.readFileSync(datei), { type: "buffer" }), { von: "2026-10-05", bis: "2026-10-18" });
 fs.mkdirSync(ausDir, { recursive: true });
-const bericht = { was: "Fusion KW 41/42 à blanc — Excel fait foi, vécu gardé (choix de Wilfrid, 07.10.2026)", wochen: [] };
+const bericht = { was: "Fusion KW 41/42 à blanc — Excel fait foi, vécu gardé (choix de le propriétaire, 07.10.2026)", wochen: [] };
 
 for (const sw of sich.wochen) {
   const app = unpackWeek(tief(sw.week));

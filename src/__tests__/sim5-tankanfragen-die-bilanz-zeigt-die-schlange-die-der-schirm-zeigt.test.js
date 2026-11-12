@@ -86,7 +86,7 @@ describe("Tankanfragen · ce qui NE bouge pas, et sa raison", () => {
     expect(m[1], "et le droit de traiter, nommément").toMatch(/\["master","chefin","kraftstoff"\]/);
   });
 
-  it("⑤ aucun droit d'écriture neuf — la réserve de Wilfrid", () => {
+  it("⑤ aucun droit d'écriture neuf — la réserve de le propriétaire", () => {
     const vue = APP.slice(APP.indexOf("function KraftstoffFuelView(props){"));
     // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ des Inhabers geht vor) : `kann` fragt schreiben.tankbeleg_zuordnung UND schreiben.dateien über darfSchreiben (Rückfall = Schreibmatrix = Katalog, Bank w4-rechte-listen-gleich-katalog) ; Standard daher master, chefin, kraftstoff UND lnb — wie Prod 85caef48e.
     //  « aucun droit neuf » vaut désormais pour le STANDARD : le Inhaber règle le reste dans l'app.

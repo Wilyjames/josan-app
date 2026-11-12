@@ -193,7 +193,7 @@ le même que celui qui, ailleurs, a déjà laissé fuir un verrou rétroactif
 (JOSAN-P1-023, cité dans `bestaetigung/repository.js:141`). `zeitraumZuordnen`
 porte d'ailleurs une décision DATÉE et motivée sur ce point (n°465, 12.10.2026) :
 celle-là est voulue. Pour `kfzKostenLoeschen`, personne ne l'a écrite. **La
-question est pour Wilfrid, pas pour moi.**
+question est pour le propriétaire, pas pour moi.**
 
 ---
 

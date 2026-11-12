@@ -364,7 +364,7 @@ AssertionError: 2026-11-26: expected '{\n "tag": "2026-11-26",\n "quelle": …' 
       "BE|lnb|lnb-sakra-kanal"
      ],
 @@ -56270,11 +56270,11 @@
-     "text": "Wilfrid Nya : déménagement idempotent des parts sensibles (fichiers, noms de fichier, notes, accès médicaux) de state:verwaltung vers state:personalakte (verwaltungRepository.personalakteTrennen), passage du geste",
+     "text": "le propriétaire : déménagement idempotent des parts sensibles (fichiers, noms de fichier, notes, accès médicaux) de state:verwaltung vers state:personalakte (verwaltungRepository.personalakteTrennen), passage du geste",
      "rezept": {
       "anker": [
        "master-personalakte-trennen"

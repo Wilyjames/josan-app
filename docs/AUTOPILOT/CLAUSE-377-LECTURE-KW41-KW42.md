@@ -54,7 +54,7 @@ garde « ACHTUNG MAßNAHME IST NICHT VON JOSAN » s'écrivent au même endroit.
 
 **① Les absences de la KW 41 ne sont lues par personne.** L'onglet porte en tête
 un bloc « Mitarbeiter Abwesendheit » (lignes 3 à 7) : « Boris Mbatchou
-06.10.2026 Bahnarzt », « Franck Manga 06.10.2026 Bahnarzt », « Noute Michel
+06.10.2026 Bahnarzt », « Fabian Manga 06.10.2026 Bahnarzt », « Noute Michel
 06.10.2026 Bahnarzt », chacun avec « 13h » en colonne D et « In frankfurt » en
 colonne E, plus une ligne « Hermann ». `dispoLesen` rend `absenzen: []`. La
 cause est nommée : `ABSENZ_MUSTER` (dispoImport.js ligne 418) n'accepte que la
@@ -66,8 +66,8 @@ seraient donc planifiés sur un chantier si l'on écrivait en l'état.
 **② Le mercredi de la KW 41 est coupé en deux Kästen.** Le Kasten
 « Niederbrechen/Bad Camberg » commence ligne 9 en colonne M, avec son Uhrzeit
 22:00-06:00 et son Auftrag Infrago A837457, et ses cinq premières personnes
-(lignes 10 à 14). À partir de la ligne 15, le même mercredi continue (BÜP Teddy
-Noumsi, BÜP Dylan Rühl, HIBA Yannick Fongang, HIBA, BED Yves Mendoza, HFE Fahad
+(lignes 10 à 14). À partir de la ligne 15, le même mercredi continue (BÜP Timon
+Neuber, BÜP Dylan Rühl, HIBA Yannick Fongang, HIBA, BED Yves Mendoza, HFE Fahad
 Ahmad, HFE Evrey Vaneck Nya, Fahrer Foko Yannick), mais ces lignes tombent dans
 le Kasten ancré sur le MARDI (« ( FSG ) Bf Lambrecht (Pfalz) », ligne 15 colonne
 G). Mesuré dans le rendu du §4 : le Kasten 2 porte un mercredi qui n'est pas le
@@ -103,7 +103,7 @@ Nzoupet : trois personnes perdues » ; « une heure saisie en heure Excel
 ne deviennent pas du matériel » ; « SAP, Share-ID et Projekt Nr finissent en
 remarques au lieu de leurs champs ».
 
-Wilfrid l'avait dit avant nous : le lecteur ne lit pas correctement CE fichier.
+le propriétaire l'avait dit avant nous : le lecteur ne lit pas correctement CE fichier.
 
 **CE QUE CELA FAIT AU §5 DE CE DOCUMENT, ET IL FAUT LE DIRE SANS L'ADOUCIR.**
 Le plan lu au §5 a été produit par CE lecteur, celui-là même. Ce n'est donc plus
@@ -141,7 +141,7 @@ bascules, il attend la seconde.
 ## 3 quater. La nouvelle référence du pas 5, et d'où elle vient
 
 Le lecteur corrigé est vert sur `origin/dispo-dieses-blatt` (`fc3fa6ee`), sous
-la clause 396, qui porte le Wortlaut de Wilfrid : « le probleme c est que le
+la clause 396, qui porte le Wortlaut de le propriétaire : « le probleme c est que le
 lecteur import n etait pas adapter pour ce fichier excel ». Il entre dans la
 bascule FINALE, pas avant.
 
@@ -182,7 +182,7 @@ La recette des sept pertes, elle, se joue par
 sept ont disparu, 1 sinon AVEC son motif, 2 si le classeur n'a pas pu être lu.
 Les deux sont des lectures : aucune n'écrit dans une base.
 
-## 3 bis. La décision de Wilfrid du 07.10 : on supprime, mais on sauvegarde avant
+## 3 bis. La décision de le propriétaire du 07.10 : on supprime, mais on sauvegarde avant
 
 Question posée : la fusion d'un import reconnaît un Kasten par ses titres sur
 les sept jours. Si la production porte déjà, pour les semaines du 05.10 et du
@@ -190,7 +190,7 @@ les sept jours. Si la production porte déjà, pour les semaines du 05.10 et du
 nouvel import ne les fusionnerait pas : il en poserait d'autres à côté, et la
 semaine serait doublée.
 
-Réponse de Wilfrid, mot pour mot : « on supprime mais avant on sauvegarde ».
+Réponse de le propriétaire, mot pour mot : « on supprime mais avant on sauvegarde ».
 
 La marche à suivre, dans cet ordre, et aucun pas ne se saute :
 
@@ -201,12 +201,12 @@ La marche à suivre, dans cet ordre, et aucun pas ne se saute :
 2. COMPTER ce qui va disparaître, et le dire : combien de Kästen, combien de
    personnes posées, et si l'un d'eux porte déjà un acte vécu (une
    confirmation, une Ist-Zeit, un scan). Un Kasten qui porte du VÉCU ne se
-   supprime pas sans que Wilfrid le voie nommé : la clause 375 dit que le vécu
+   supprime pas sans que le propriétaire le voie nommé : la clause 375 dit que le vécu
    ne se copie pas, et il ne s'efface pas davantage par commodité.
 
    L'outil : `node scripts/dispo/gelebtes-nennen.mjs <sauvegarde.json>`. Il
    nomme chaque Kasten et ce qu'il porte, en clair. Codes de sortie : 1 si du
-   vécu est trouvé (la suppression s'arrête et remonte à Wilfrid), 0 si les
+   vécu est trouvé (la suppression s'arrête et remonte à le propriétaire), 0 si les
    cases sont nettes, 2 si le fichier n'est pas lisible.
 
    **AUCUN DE SES CODES NE VEUT DIRE « VAS-Y », ET IL FAUT LE SAVOIR AVANT DE
@@ -239,7 +239,7 @@ La marche à suivre, dans cet ordre, et aucun pas ne se saute :
    et ne prouve rien.
 
    Ignorer LN pour « réparer » l'outil reviendrait à choisir au hasard de
-   perdre la seconde sorte. C'est donc l'outil qui NOMME et Wilfrid qui tranche,
+   perdre la seconde sorte. C'est donc l'outil qui NOMME et le propriétaire qui tranche,
    ce que le pas 2 demande depuis le début — la signature lui donne de quoi
    trancher vite.
 
@@ -341,7 +341,7 @@ Di · ( FSG ) Bf Lambrecht (Pfalz)
 : personnel HELFER : Foko Yannick
 
 Mi 
-: personnel BÜP : Teddy Noumsi
+: personnel BÜP : Timon Neuber
 : personnel BÜP : Dylan Rühl
 : personnel HIBA : Yannick Fongang
 : personnel 400 ATWS B : Yves Mendoza
@@ -397,7 +397,7 @@ Mo
 
 Mi 
 : Treffpunkt Niederbrechen
-: personnel BÜP : Teddy Noumsi
+: personnel BÜP : Timon Neuber
 : personnel BÜP : Dylan Rühl
 
 Fr 
@@ -461,7 +461,7 @@ Di · Lohr Am Main
 : Uhrzeit 21:00 - 07:45 ; Kunde Infrago ; A-Nummer A639419 ; Ansprechpartner Fabian Salomo : +49 1512 740 4444 ; Treffpunkt 49.821501, 9.879288
 : personnel SA : Reza, Ansari
 : personnel SA : Emmanuele Waffo
-: personnel SIPO : Franck Manga Ndi
+: personnel SIPO : Fabian Manga Ndi
 : personnel SIPO : Kamal Soulimani
 : personnel SIPO : Diffo Eya´ane Lili Nidelle
 : personnel SIPO : Aziz Daoudi
@@ -472,7 +472,7 @@ Mi · Lohr Am Main
 : Uhrzeit 21:00 - 07:45 ; Kunde Infrago ; A-Nummer A639419 ; Ansprechpartner Fabian Salomo : +49 1512 740 4444 ; Treffpunkt 49.821501, 9.879288
 : personnel SA : Reza, Ansari
 : personnel SA : Emmanuele Waffo
-: personnel SIPO : Franck Manga Ndi
+: personnel SIPO : Fabian Manga Ndi
 : personnel SIPO : Kamal Soulimani
 : personnel SIPO : Nya Wilfried (abgerechnet als Noute Michel)
 : personnel SIPO : Aziz Daoudi
@@ -483,7 +483,7 @@ Do · Lohr Am Main
 : Uhrzeit 21:00 - 07:45 ; Kunde Infrago ; A-Nummer A639419 ; Ansprechpartner Fabian Salomo : +49 1512 740 4444 ; Treffpunkt 49.821501, 9.879288
 : personnel SA : Reza, Ansari
 : personnel SA : Emmanuele Waffo
-: personnel SIPO : Franck Manga Ndi
+: personnel SIPO : Fabian Manga Ndi
 : personnel SIPO : Kamal Soulimani
 : personnel SIPO : Diffo Eya´ane Lili Nidelle
 : personnel SIPO : Aziz Daoudi
@@ -494,11 +494,11 @@ Do · Lohr Am Main
 
 Mo · Main KORIDOR
 : Uhrzeit 06:00-18:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Teddy Noumsi
+: personnel HIBA : Timon Neuber
 
 Di · Main KORIDOR
 : Uhrzeit 06:00-18:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
-: personnel HIBA : Teddy Noumsi
+: personnel HIBA : Timon Neuber
 
 Mi · Main KORIDOR
 : Uhrzeit 06:00-18:00 ; Kunde Arge Stölting ; Ansprechpartner Mehrabiy 016091197934 ; Treffpunkt BÜ - km 126.591 in Leutesdorf
@@ -565,11 +565,11 @@ Mi · Bf Bad Friedrichshall
 : personnel SA : Juri Karavasileiadis Georgios
 
 Do · Bf Bad Friedrichshall
-: Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A649170 ; Ansprechpartner Daniel Winter : 0151 524 779 45
+: Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A649170 ; Ansprechpartner Dorian Winter : 0151 524 779 45
 : personnel SA : Juri Karavasileiadis Georgios
 
 Fr · Bf Bad Friedrichshall
-: Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A649170 ; Ansprechpartner Daniel Winter : 0151 524 779 45
+: Uhrzeit 08:00 - 17:00 ; Kunde Infrago ; A-Nummer A649170 ; Ansprechpartner Dorian Winter : 0151 524 779 45
 : personnel SA : Juri Karavasileiadis Georgios
 
 Sa · Bf Bad Friedrichshall
@@ -694,7 +694,7 @@ Fr · (FSG) ESTW Landstuhl
 
 Sa · ( FSG ) Karlsruhe
 : Uhrzeit 08:00 - 16:00 ; Kunde FWD ; A-Nummer A832678
-: personnel SA : Franck Nami
+: personnel SA : Fabian Nack
 : personnel SAS : Yves Mendoza
 : personnel HELFER : Noute Michel
 : personnel HELFER : Mbatchou Boris
@@ -702,7 +702,7 @@ Sa · ( FSG ) Karlsruhe
 
 So · ( FSG ) Karlsruhe
 : Uhrzeit 08:00 - 16:00 ; Kunde FWD ; A-Nummer A832678
-: personnel SA : Franck Nami
+: personnel SA : Fabian Nack
 : personnel SAS : Yves Mendoza
 : personnel HELFER : Noute Michel
 : personnel HELFER : Mbatchou Boris
@@ -712,7 +712,7 @@ So · ( FSG ) Karlsruhe
 
 Mi · Kirch Göns
 : Uhrzeit 22:00-05:00 ; Kunde Infrago ; A-Nummer A791657 ; Ansprechpartner Anton Kulesch :01523 7445061
-: personnel SA : Franck Nami
+: personnel SA : Fabian Nack
 : personnel SAS : Medard Keitchoum Nyanda
 : personnel 250 BE : Demeuni Prado Dimitri
 
@@ -757,8 +757,8 @@ Do · Neustadt ( Hessen )
 
 Mi · Lohr Am Main
 : Uhrzeit 22:00-06:00 ; Kunde Infrago ; A-Nummer A639419 ; Ansprechpartner Fabian Salomo : +49 1512 740 4444 ; Treffpunkt https://maps.app.goo.gl/Vph7QvFb3r7uhS1V9
-: personnel SA : Franck Nami
-: personnel SA : Teddy Noumsi
+: personnel SA : Fabian Nack
+: personnel SA : Timon Neuber
 : personnel SIPO : Hononore Nzoupet
 : personnel SIPO : Yves Mendoza
 : personnel SIPO : Fahad Ahmad
@@ -767,8 +767,8 @@ Mi · Lohr Am Main
 
 Do · Lohr Am Main
 : Uhrzeit 22:00-06:00 ; Kunde Infrago ; A-Nummer A639419 ; Ansprechpartner Fabian Salomo : +49 1512 740 4444 ; Treffpunkt https://maps.app.goo.gl/Vph7QvFb3r7uhS1V9
-: personnel SA : Franck Nami
-: personnel SA : Teddy Noumsi
+: personnel SA : Fabian Nack
+: personnel SA : Timon Neuber
 : personnel SIPO : Hononore Nzoupet
 : personnel SIPO : Yves Mendoza
 : personnel SIPO : Fahad Ahmad

@@ -180,7 +180,7 @@ describe("anrufen (B) — glocke_senden nomme le Melder", () => {
 
   it("m6 — glocke_meldungen : le Melder pour le bureau, jamais pour une session MA", async () => {
     await als(MA1);
-    // G39 (Wilfrid 09.11.2026) : la session MA ne lit plus que SES cloches — le témoin va à « ma:* »,
+    // G39 (le propriétaire 09.11.2026) : la session MA ne lit plus que SES cloches — le témoin va à « ma:* »,
     // et la cloche du bureau (m6-buero) ne lui parvient plus.
     await senden([meldung("m6", { dateien: ["f3"] }), meldung("m6-buero", { dateien: ["f3"] })]);
     await db.query("select set_config('request.jwt.claims', '', false)");

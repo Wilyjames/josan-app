@@ -33,7 +33,7 @@ export function offeneUebergaben(bewegungen, meId = "", name = "") {
 }
 
 // Les images : hors Heute, la date SANS « · KW » (plan.png « Mo., 09.11.2026 »).
-// FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 5) : Team porte la MÊME coque que Plan/Stunden — date, cloche, avatar —
+// FIX-TEAM 09.11 · ORDRE DE LE PROPRIÉTAIRE (A 00:31Z, point 5) : Team porte la MÊME coque que Plan/Stunden — date, cloche, avatar —
 // plus son geste à droite ; fini l'en-tête « titre seul » de team.png (écart voulu, consigné ROUGE à la porte pixel).
 export const kopfOhneKw = (datum) => String(datum || "").replace(/\s*·\s*KW\s*\d+.*$/, "");
 

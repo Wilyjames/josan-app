@@ -34,4 +34,4 @@ L'aide qui reste est celle de la section de l'hôte (`Sec` de `src/legacy/App.js
 
 ## Ce qui reste
 
-Au téléphone, le bandeau « Ohne LNW-Typ » répète en boutons les six noms que la liste montre juste dessous (environ 500 px). Les deux portes ouvrent la même fiche ; en retirer une est une décision de conception, laissée à Wilfrid.
+Au téléphone, le bandeau « Ohne LNW-Typ » répète en boutons les six noms que la liste montre juste dessous (environ 500 px). Les deux portes ouvrent la même fiche ; en retirer une est une décision de conception, laissée à le propriétaire.

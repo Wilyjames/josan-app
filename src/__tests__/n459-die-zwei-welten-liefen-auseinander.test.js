@@ -10,7 +10,7 @@
 //  production, `npm run deploy:beide` publie les deux, les deux commandes
 //  vivent côte à côte, et la courte finit toujours par être prise.
 //
-//  ORDRE DE WILFRID le même jour, verbatim : « ca ne doit plus diverger ».
+//  ORDRE DE LE PROPRIÉTAIRE le même jour, verbatim : « ca ne doit plus diverger ».
 //
 //  CE QUE CE BANC TIENT. La porte refuse sur un FAIT et jamais sur une
 //  intention déclarée : soit le staging sert déjà le paquet qu'on s'apprête à

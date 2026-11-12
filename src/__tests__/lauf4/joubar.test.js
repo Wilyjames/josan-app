@@ -109,7 +109,7 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
     expect(ursacheVon("une phrase que le juge n'a jamais dite")).toBe("autre");
   });
 
-  it("⑥ les trois plus gros obstacles sont triés par fautifs, et comptent juste (ordre de Wilfrid relayé)", () => {
+  it("⑥ les trois plus gros obstacles sont triés par fautifs, et comptent juste (ordre de le propriétaire relayé)", () => {
     const top = erste.synthese.topObstacles;
     expect(top.length).toBe(Math.min(3, Object.keys(erste.synthese.ursachen).length));
     for (const o of top) {

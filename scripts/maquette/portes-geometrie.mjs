@@ -59,7 +59,7 @@ export function bureauGeometrie(datei) {
   return { w: BUREAU_CSS, dpr, h: Math.round(hoehe / dpr) };
 }
 
-// ── T-LOGO (décision de Wilfrid 18:07Z, relayée par A : « je garde josan cockpit ») ─────────────────────────────────────
+// ── T-LOGO (décision de le propriétaire 18:07Z, relayée par A : « je garde josan cockpit ») ─────────────────────────────────────
 // Au bureau, le logo de la barre latérale diffère de l'image, et c'est voulu. Masque de CETTE SEULE ZONE : un rectangle,
 // identique dans l'image et dans la capture (pixels de dk-*.png, même échelle que la capture), rempli de la même couleur des
 // deux côtés. Le 390 n'a pas de barre : jamais masqué. Le rapport donne le chiffre BRUT et le chiffre MASQUÉ.

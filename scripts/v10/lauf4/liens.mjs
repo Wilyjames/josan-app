@@ -45,7 +45,7 @@ import { alsTextKompakt, registreLesen } from "./liens-format.mjs";
 
 export const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 export const ZIEL_REL = "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json";
-/** LA LISTE DES EXCLUSIONS DE LA PHASE B, celle que Wilfrid signe (mandat
+/** LA LISTE DES EXCLUSIONS DE LA PHASE B, celle que le propriétaire signe (mandat
  *  LAUF 4, §3, ligne K1 ; concept §8, porte de sortie de la phase B et §13
  *  point 2). Ce n'est pas un artefact de la chaîne : c'est un document à
  *  signer, et il s'écrit par `--porte-b --exclusions` pour qu'aucune de ses
@@ -1356,7 +1356,7 @@ export function notOrte(erg, ankerId) {
  *
  *  Trois issues, et trois seulement, demandées par le mandat du LAUF 4 : la
  *  fonction reçoit son lien, ou son geste au Drehbuch, ou une ligne motivée
- *  dans `EXCLUSIONS-PHASE-B.md` que Wilfrid signe. Pour trancher il faut une
+ *  dans `EXCLUSIONS-PHASE-B.md` que le propriétaire signe. Pour trancher il faut une
  *  preuve et non une impression, et la preuve est la même pour toutes :
  *
  *   · `pousse` — les portes d'écriture que ses unités poussent. VIDE veut dire
@@ -1378,8 +1378,8 @@ export function notOrte(erg, ankerId) {
  *     chez moi : c'est la seule famille qui reste ouverte, et elle est nommée.
  *
  *  Rien n'est tranché par cette fonction : elle range et elle prouve. La
- *  signature de Wilfrid porte sur la liste, pas sur le classement. */
-/** LA SIGNATURE DE WILFRID, PORTÉE PAR LA SOURCE ET NON PAR LE DOCUMENT.
+ *  signature de le propriétaire porte sur la liste, pas sur le classement. */
+/** LA SIGNATURE DE LE PROPRIÉTAIRE, PORTÉE PAR LA SOURCE ET NON PAR LE DOCUMENT.
  *
  *  La liste des exclusions se refait à l'identique par
  *  `--porte-b --exclusions`. Une signature écrite DANS ce fichier serait donc
@@ -1402,7 +1402,7 @@ export function notOrte(erg, ankerId) {
  *  15.10.2026, SECONDE SIGNATURE, ET LE CHIFFRE QU'ELLE CORRIGE. La première
  *  couvrait 590 lignes ; la mesure en rendait une de plus, donc la garde
  *  ci-dessus l'avait périmée, et c'est elle qui a fait redemander la
- *  signature. Wilfrid l'a redonnée. Le document de passation annonçait
+ *  signature. le propriétaire l'a redonnée. Le document de passation annonçait
  *  « 590 → 597 lignes » : ce 597 était un chiffre RELAYÉ et jamais remesuré.
  *  La mesure du jour sur la tête du socle (train 88, b450252e0) rend
  *  371 fonctions à un côté vide sur 765, par classe 4 + 273 + 314, hors
@@ -1410,7 +1410,7 @@ export function notOrte(erg, ankerId) {
  *  précédente était d'UNE ligne, pas de sept. Un chiffre relayé n'est pas un
  *  chiffre publié. */
 export const SIGNATURE_PHASE_B = {
-  qui: "Wilfrid",
+  qui: "le propriétaire",
   jour: "2026-10-15",
   mots: "je resigne  pour la phase B",
   canal: "à la fenêtre de coordination du LAUF 4 (Claude Code), sur la liste remesurée le 15.10.2026 : 591 lignes, porte B OUVERT 0",
@@ -1421,7 +1421,7 @@ export const SIGNATURE_PHASE_B = {
  *
  *  Le mandat du LAUF 4 donne trois issues à une fonction dont un côté est
  *  vide : son lien, son geste au Drehbuch, ou une ligne motivée ici, que
- *  Wilfrid signe. Ce texte porte la troisième. Il est ÉCRIT PAR LA MESURE :
+ *  le propriétaire signe. Ce texte porte la troisième. Il est ÉCRIT PAR LA MESURE :
  *  chaque ligne nomme sa fonction, son côté, sa classe et la preuve qu'on peut
  *  aller voir. Aucune ligne ne se tape à la main, et le document se refait à
  *  l'identique par `node scripts/v10/lauf4/liens.mjs --porte-b --exclusions`.
@@ -1456,7 +1456,7 @@ export function exclusionsAlsText(r) {
     },
   };
   const L = [];
-  L.push("# LAUF 4 · PHASE B · LES EXCLUSIONS, À SIGNER PAR WILFRID");
+  L.push("# LAUF 4 · PHASE B · LES EXCLUSIONS, À SIGNER PAR LE PROPRIÉTAIRE");
   L.push("");
   L.push("> **Ce document est écrit par la mesure, jamais à la main.**  ");
   L.push("> `node scripts/v10/lauf4/liens.mjs --porte-b --exclusions` le refait à l'identique.  ");
@@ -1549,7 +1549,7 @@ export function exclusionsAlsText(r) {
     L.push("> signature n'est pas redonnée, la liste est **à signer** ; la porte B, elle, reste");
     L.push("> fermée tant qu'aucune fonction n'est ouverte.");
   } else {
-    L.push("> Je, Wilfrid, ai lu les " + lignesMesurees
+    L.push("> Je, le propriétaire, ai lu les " + lignesMesurees
       + " lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.");
     L.push(">");
     L.push("> Date : ............................   Signature : ............................");
@@ -6728,7 +6728,7 @@ async function main(argv) {
       for (const e of f.porteB || []) console.log(`${e.classe}\t${nom}\t${e.cote}\t${e.motif}${e.reserve ? " — " + e.reserve : ""}`);
     }
     // --porte-b --exclusions : LA LISTE À SIGNER. Le seul document que ce
-    // relevé écrit hors du registre, et il l'écrit parce que Wilfrid doit le
+    // relevé écrit hors du registre, et il l'écrit parce que le propriétaire doit le
     // SIGNER : une exclusion se signe sur un texte, et un texte tapé à la main
     // cesse d'être la mesure. Il se refait à l'identique par cette commande.
     if (argv.includes("--exclusions")) {

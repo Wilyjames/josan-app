@@ -29,7 +29,7 @@ import { funktionenWirksam as funktionenVon } from "../verwaltung/logic.js";   /
 
 // ============================================================
 //  W7 · LA CELLULE PROPOSE D'ABORD CEUX QUI TIENNENT LA FONCTION
-//  (Wortlaut 372, et la réponse de Wilfrid du 30.09 — Wortlaut 259)
+//  (Wortlaut 372, et la réponse de le propriétaire du 30.09 — Wortlaut 259)
 //
 //  Wortlaut 372 : « les nom des mitarbeiter qui sont proposer doivent etre
 //  ceux qui match avec la fonction voulu..par exemple dans la planification ».

@@ -37,7 +37,7 @@ import { istFaktFaden, darfFaktFadenSchreiben, faktFadenRollen } from "./faktFad
 // (l'id du fil + le registre des Mitarbeiter), testable sans magasin : la
 // porte l'appelle, elle ne la recopie pas (doctrine S-072).
 import { istPrivatFaden, privatEmpfaenger } from "./privatEmpfaenger.js";
-// 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
+// 04.09.2026 (20 h 05) — LE PROPRIÉTAIRE : « les profils ne reçoivent pas de
 // notifications centrales quand ils reçoivent les messages ». Les payloads de
 // la cloche se fabriquent en UN seul endroit, pur et testable sans React : ce
 // module n'en construit plus aucun lui-même (deux fabriques sur le même fait
@@ -76,7 +76,7 @@ function invalidate(konvId) {
 }
 
 // Q31 (« Un envoi rejoué après coupure fabrique un second message »,
-// 02.09.2026, agents — Wilfrid a tranché : bug franc) : le message DÉJÀ posé
+// 02.09.2026, agents — le propriétaire a tranché : bug franc) : le message DÉJÀ posé
 // sous CETTE clé d'envoi, s'il existe. C'est la mémoire du rejeu, côté client :
 // même clé = même message, jamais un second.
 function schonGesendet(store, schluessel) {
@@ -433,7 +433,7 @@ const kv = {
     invalidate(konvId);
     return { msg: neu };
   },
-  // 03.09.2026 — Q8, tranchée par Wilfrid : une LECTURE ne va pas au journal
+  // 03.09.2026 — Q8, tranchée par le propriétaire : une LECTURE ne va pas au journal
   // universel. La quittance vit déjà dans le message (`gelesenVon`), côté
   // tables dans `konversation_teilnehmer.letzte_lesung_am` ; la tracer ici
   // écrirait une entrée par message lu par chacun — un journal noyé n'est
@@ -464,7 +464,7 @@ const kv = {
   //  04.09.2026 — R6 · LA PROMESSE DES 30 MINUTES, TENUE.
   //  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.262 « IRRÉVERSIBLE » ; l.439 :
   //  « soit tenir la promesse des 30 minutes sur le fil de chantier ».
-  //  Wilfrid a tranché : on la TIENT, on ne retire pas la phrase.)
+  //  le propriétaire a tranché : on la TIENT, on ne retire pas la phrase.)
   //
   //  LE TEXTE NE VA PAS AU JOURNAL — même règle que `senden` plus haut : le
   //  Verlauf est lisible par la Disposition entière, un message privé entre
@@ -908,7 +908,7 @@ const tables = {
 const backends = { kv, tables };
 
 /** Q30 (« La lecture seule (vue empruntée R6, fil archivé) n'existe qu'à
- *  l'écran », 02.09.2026, agents — Wilfrid a tranché : bug franc). La garde
+ *  l'écran », 02.09.2026, agents — le propriétaire a tranché : bug franc). La garde
  *  de MaChatSchichten.jsx vit AUSSI ici, donc pour les deux backends et pour
  *  tout appelant (autre écran, rejeu, vue empruntée qui oublie `nurLesen`).
  *  `konvArchiviert` ne rend `true` que sur un id à semaine datable : on ne
@@ -988,13 +988,13 @@ async function raeumeFadenGlocken(konvId, kanal) {
 const _chatRepositoryRoh = {
   async nachrichten(konvId) { return backends[chatBackend()].nachrichten(konvId); },
   /** Q30 (« La lecture seule (vue empruntée R6, fil archivé) n'existe qu'à
-   *  l'écran », 02.09.2026, agents — Wilfrid a tranché : bug franc). La garde
+   *  l'écran », 02.09.2026, agents — le propriétaire a tranché : bug franc). La garde
    *  de MaChatSchichten.jsx vit AUSSI ici, donc pour les deux backends et pour
    *  tout appelant (autre écran, rejeu, vue empruntée qui oublie `nurLesen`).
    *  `konvArchiviert` ne rend `true` que sur un id à semaine datable : on ne
    *  refuse que ce qu'on SAIT fermé. */
   /** 04.09.2026 (20 h 05) — LE CHANTIER ÉCRIT, LE BUREAU L'APPREND.
-   *  C'est le tort exact que Wilfrid a nommé : ce chemin-ci ne prévenait
+   *  C'est le tort exact que le propriétaire a nommé : ce chemin-ci ne prévenait
    *  PERSONNE. Les destinataires sont les profils qui ont le droit d'écrire
    *  sur ce fil (matrice) plus la Teamleitung — moins l'émetteur. */
   async senden(konvId, msg, optionen) {
@@ -1112,7 +1112,7 @@ const _chatRepositoryRoh = {
   // ------------------------------------------------------------
   async dispoSenden(konvId, msg, { drole, schreibRechte, nurLesen, empfaenger } = {}) {
     // ------------------------------------------------------------
-    //  12.09.2026 — LE BUREAU RÉPOND À UN HOMME (ordre de Wilfrid, « et vice
+    //  12.09.2026 — LE BUREAU RÉPOND À UN HOMME (ordre de le propriétaire, « et vice
     //  versa »). Le droit ne se lit pas dans la matrice du plan : c'est le
     //  LIEN DIRECT avec les hommes qui tranche. Un profil Lohn n'a aucun droit
     //  sur le plan et doit pourtant pouvoir répondre à une question de paie.
@@ -1258,7 +1258,7 @@ const _chatRepositoryRoh = {
   //  12.09.2026 — L'ÉCRAN DE RÉCEPTION DE LA DISPOSITION.
   //
   //  « Il doit avoir un écran de réception au niveau de la Disposition »
-  //  (Wilfrid). Un profil y voit les fils que les hommes ont adressés à SON
+  //  (le propriétaire). Un profil y voit les fils que les hommes ont adressés à SON
   //  Abteilung : qui a écrit, quand, le dernier mot, combien de non lus.
   //
   //  D'OÙ VIENNENT LES FILS : `state:chatindex`, l'index que `senden` tient
@@ -1266,7 +1266,7 @@ const _chatRepositoryRoh = {
   //  seconde vérité à faire diverger de la première.
   // ------------------------------------------------------------
   // ------------------------------------------------------------
-  //  12.09.2026 — L'ARCHIVAGE DES ANCIENNES CONVERSATIONS (ordre de Wilfrid :
+  //  12.09.2026 — L'ARCHIVAGE DES ANCIENNES CONVERSATIONS (ordre de le propriétaire :
   //  « un système d'archivage d'ancienne conversation doit également être mis
   //  sur pied »).
   //
@@ -1362,7 +1362,7 @@ const _chatRepositoryRoh = {
       // On le répare maintenant, pour que la SAUVEGARDE le retrouve elle aussi
       // — c'est le second dommage que l'entrée manquante causait, et le plus
       // durable, puisque l'index est le seul chemin du backup vers les blobs.
-      // TRAIN 2 (17.10.2026, Wilfrid) — LA RÉPARATION EST UNE ÉCRITURE, ET
+      // TRAIN 2 (17.10.2026, le propriétaire) — LA RÉPARATION EST UNE ÉCRITURE, ET
       // UNE PORTE QUI ÉCRIT DEMANDE UN DROIT. Le droit est celui du fil même
       // (« vice versa », 12.09) : qui reçoit le courrier de cette Abteilung
       // peut écrire son index — personne d'autre. Un appel par `abteilungIds`

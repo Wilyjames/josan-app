@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX-FLOTTE 11.11 (ordre de Wilfrid, point 5) — LE TREFFPUNKT N'EST ÉCRIT
+//  HOTFIX-FLOTTE 11.11 (ordre de le propriétaire, point 5) — LE TREFFPUNKT N'EST ÉCRIT
 //  QUE PAR UNTERKUNFT + KRAFTSTOFF (+ master / chefin), DERRIÈRE UN
 //  INTERRUPTEUR AUS : read_from["plan:treffpunkt_nur_uk_kraft"] = "an".
 //  Fiche : docs/schalter/plan-treffpunkt-nur-uk-kraft.md.
@@ -42,7 +42,7 @@ describe("Treffpunkt — interrupteur AN", () => {
       expect(treffpunktDarf(p, true)).toBe(TREFFPUNKT_SCHREIBER.includes(p));
     }
   });
-  it("l'Einsatzleitung perd la frappe (le retrait que Wilfrid bascule)", () => {
+  it("l'Einsatzleitung perd la frappe (le retrait que le propriétaire bascule)", () => {
     expect(treffpunktDarf("einsatzleiter", false)).toBe(true);
     expect(treffpunktDarf("einsatzleiter", true)).toBe(false);
   });

@@ -1,6 +1,6 @@
 # VT10F sur 14 jours : la correspondance avec les 21 jours
 
-Rédigé le 10.09.2026 au soir, sur l'ordre de Wilfrid, mot pour mot : « le test sur 21 jours, transforme-le pour un test à 14 jours sans rien perdre en information ; le test doit être un test d'entreprise ; garde la même vision du test de 21 jours ; c'est à faire sur le staging à la fin de ce test qui tourne, ensuite on va le déployer sur le staging ».
+Rédigé le 10.09.2026 au soir, sur l'ordre de le propriétaire, mot pour mot : « le test sur 21 jours, transforme-le pour un test à 14 jours sans rien perdre en information ; le test doit être un test d'entreprise ; garde la même vision du test de 21 jours ; c'est à faire sur le staging à la fin de ce test qui tourne, ensuite on va le déployer sur le staging ».
 
 Ce document dit ce qui ne change pas, pourquoi la fenêtre est celle du 24.09 au 07.10, où chaque fait des 21 jours est allé, comment l'argent a été refermé, et ce qu'il reste à faire pour jouer ce monde sur le staging.
 
@@ -130,7 +130,7 @@ Sondes d'écran : `vt10f-*.schirm.mjs` lisent `orakel.json` et `datensatz.json` 
 
 ## 8. Ce qu'il reste à faire pour jouer ce monde sur le staging
 
-Ordre de Wilfrid : après la fin du test qui tourne, puis déployer sur le staging. Le code de l'application n'a pas changé, seuls le monde et ses bancs ont changé ; le build du staging reste donc valable, il n'y a que le monde à reverser.
+Ordre de le propriétaire : après la fin du test qui tourne, puis déployer sur le staging. Le code de l'application n'a pas changé, seuls le monde et ses bancs ont changé ; le build du staging reste donc valable, il n'y a que le monde à reverser.
 
 1. Fondre la branche `vt10f-14-tage` dans `v2-socle` quand la session qui rejoue les sondes sur le staging a rendu son bilan.
 2. `npx vitest run src/__tests__/vt10f/welt/_semis-export.test.js` : photographie le monde des 14 jours dans `docs/AUTOPILOT/VT10F/WELT-DUMP.json`.

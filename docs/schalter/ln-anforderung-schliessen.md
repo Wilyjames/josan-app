@@ -9,7 +9,7 @@ Schreiben. Bank: `src/__tests__/rev-ln-1111/rev-ln-n15-anforderung-schliessen.te
   Best-effort: ein Fehler lässt den Upload unberührt. Keine Daten werden umgeschrieben.
 
 ```sql
--- EIN (Geste von Wilfrid)
+-- EIN (Geste von le propriétaire)
 update public.app_config set value = value || '{"ln:anforderung_schliessen": "ein"}'::jsonb where key = 'read_from';
 -- AUS
 update public.app_config set value = value - 'ln:anforderung_schliessen' where key = 'read_from';

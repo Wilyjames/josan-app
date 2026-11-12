@@ -365,7 +365,7 @@ describe("S3-K ⑤ l'écran distingue les quatre états, en même temps", () => 
     const r1 = await K.schrittAusfuehren({ ketteId: ID, schritt: "plan_ersetzen", woche: w, ...LAGE });
     await K.schrittAusfuehren({ ketteId: ID, schritt: "bestaetigung_anfordern", woche: r1.woche, ...LAGE });
     // LA RÈGLE CLIENT DU §6 N'EXISTE PAS ENCORE DANS LA MAISON (décision
-    // ouverte de Wilfrid) : sans jugement humain, l'étape 6 se BLOQUE et dit
+    // ouverte de le propriétaire) : sans jugement humain, l'étape 6 se BLOQUE et dit
     // ce qui n'a pas été lu. Elle n'envoie rien, et elle ne se tait pas.
     const r3 = await K.schrittAusfuehren({ ketteId: ID, schritt: "kundeninformation",
       woche: r1.woche, darfEingeplant: () => true });

@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 — le fil Dispo ↔ Mitarbeiter DANS Team (Wilfrid : « on doit pouvoir écrire à n'importe quel
+//  09.11.2026 · KOMM-12 — le fil Dispo ↔ Mitarbeiter DANS Team (le propriétaire : « on doit pouvoir écrire à n'importe quel
 //  Mitarbeiter », « l'ancien système de Nachrichten doit être retiré »). Même source et même envoi que l'ancien écran
 //  MsgsView (App.jsx) : `msgs` de l'app, message { from:"dispo", topic, … }, cloche du Mitarbeiter (mitteilungNotif).
 //  Les thèmes du profil (ROLE_TOPICS) bornent ce qu'on lit et ce qu'on écrit — aucun droit neuf. Balisage des fils Team

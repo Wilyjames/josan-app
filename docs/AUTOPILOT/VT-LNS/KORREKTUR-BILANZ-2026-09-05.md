@@ -19,7 +19,7 @@
 > `npx eslint src` ne rend pas une ligne ; `npm run build` passe.
 
 Deux des quinze n'ont pas été « réparés » au sens d'un calcul faux qu'on redresse : **LNS-005** (le VMA)
-posait une question de fond que le code ne pouvait pas trancher, et **Wilfrid l'a tranchée**
+posait une question de fond que le code ne pouvait pas trancher, et **le propriétaire l'a tranchée**
 (décision 31). Le détail est plus bas, nommé comme tel — un défaut fermé par une décision n'est pas un
 défaut fermé par une correction, et le confondre reviendrait à s'attribuer un arbitrage.
 
@@ -43,7 +43,7 @@ La colonne « preuve » nomme le banc dont l'`it.fails` est tombé **et dont l'a
 | nr | Id | État | Ce qui a été fait | Où | Preuve |
 | ---: | --- | --- | --- | --- | --- |
 | 3 | **LNS-004** | **RÉPARÉ** | Le Stundenzettel coupait le calcul en deux et arrondissait chaque morceau. Il calcule maintenant `(Grundlohn + Zusatz) × heures` **par Einsatz** sur les minutes exactes, somme, et arrondit **une** fois — mot pour mot `logic.js#berechneLohnMonat` (n°230, décision 4). Le panneau **décompose** ce seul arrondi au lieu d'en refaire un second. | `src/modules/lohn/nachweis.js:446-473` | `welt/vt-lns-orakel.test.js::BEFUND LNS-004` · `nachweis/vt-lns-nachweis-abgleich.test.js::BEFUND LNS-004`. NW02 · 2026-10 : **3.367,54 € → 3.367,55 €**, exactement le Brutto du Lohn-Monat. |
-| 4 | **LNS-005** | **TRANCHÉ PAR WILFRID (décision 31), puis câblé** | *Ce n'est pas une correction, c'est un arbitrage.* Les **910,00 €** de Verpflegungsmehraufwand étaient imprimés dans « Lohnkosten-Gesamt » de six documents officiels et ne sortaient par **aucune** porte de la paie. Les deux lectures étaient légitimes (cahier VT-LNS §8 · cahier des 150, S039) ; la maison a désormais un **réglage** `sd.vma.modus` à deux valeurs, avec un « gültig ab » comme les Zuschläge (décision 3) pour qu'un mois clos garde le sien, et sous le **droit des Lohnsätze**. **Décision 31 : le VMA n'est pas payé (lecture B)** — ligne d'information du Nachweis, **hors** du total. Le régime par défaut est donc `hinweis`, et pas un euro ne bouge tant que personne ne coche. | `src/lib/lohn.js:287-331` · `src/lib/lohnarten.js:24` · `src/modules/lohn/logic.js` · `nachweis.js:478-509,553` · `repository.js#vmaRegelSetzen` · `LohnBereich.jsx` | `welt/vt-lns-orakel.test.js::BEFUND LNS-005 — RÉPARÉ · régime par défaut « hinweis »` : aucune ligne DATEV, aucune colonne CSV, `A.vma === 0`, `Auszahlung = Brutto − Abzüge` — et la ligne **s'imprime toujours**, hors total. |
+| 4 | **LNS-005** | **TRANCHÉ PAR LE PROPRIÉTAIRE (décision 31), puis câblé** | *Ce n'est pas une correction, c'est un arbitrage.* Les **910,00 €** de Verpflegungsmehraufwand étaient imprimés dans « Lohnkosten-Gesamt » de six documents officiels et ne sortaient par **aucune** porte de la paie. Les deux lectures étaient légitimes (cahier VT-LNS §8 · cahier des 150, S039) ; la maison a désormais un **réglage** `sd.vma.modus` à deux valeurs, avec un « gültig ab » comme les Zuschläge (décision 3) pour qu'un mois clos garde le sien, et sous le **droit des Lohnsätze**. **Décision 31 : le VMA n'est pas payé (lecture B)** — ligne d'information du Nachweis, **hors** du total. Le régime par défaut est donc `hinweis`, et pas un euro ne bouge tant que personne ne coche. | `src/lib/lohn.js:287-331` · `src/lib/lohnarten.js:24` · `src/modules/lohn/logic.js` · `nachweis.js:478-509,553` · `repository.js#vmaRegelSetzen` · `LohnBereich.jsx` | `welt/vt-lns-orakel.test.js::BEFUND LNS-005 — RÉPARÉ · régime par défaut « hinweis »` : aucune ligne DATEV, aucune colonne CSV, `A.vma === 0`, `Auszahlung = Brutto − Abzüge` — et la ligne **s'imprime toujours**, hors total. |
 | 5 | **LNS-006** | **RÉPARÉ** | La règle ④ du Prüfassistent (« als abwesend geführt, aber Stunden erfasst », sévérité `hoch`, donc **bloquante**) lisait `z.abwesend`, un champ que son unique producteur ne posait **jamais** : morte depuis sa naissance. Le champ se pose désormais **à la source**, en deux gestes : `berechneLohnMonat` garde les **journées** de catégorie (`A.katTage`), et `lohnZeilenAus` pose `abwesend` / `abwesendTage` par un rapprochement de **jours**. Ce qu'est une absence se lit au **catalogue** (`zeitKategorie`), jamais par une liste de libellés recopiée. | `src/modules/lohn/logic.js:390` · `src/modules/lohn/pruefassistent.js:44-48,146-169,295-304` | `welt/vt-lns-orakel.test.js::BEFUND LNS-006 — RÉPARÉ · la règle abwesend_mit_stunden mord enfin`. Non-régression : `modules/lohn/__tests__/agenten-lns-006-abwesend-mit-stunden.test.js` (11 mesures). |
 | 6 | **LNS-L01** | **RÉPARÉ** | `lohnRepository.freigeben` posait trois questions (rôle, mois clos, dossier documentaire) et **aucune** sur les Klärungen ouvertes, pendant que l'écran écrivait l'avertissement en rouge et laissait le bouton vif. La **quatrième** garde est posée, en dernier, juste avant que l'argent ne parte. **Une seule autorité sur le fait** : `offeneFaelleImMonat`, celle que le Monatsabschluss lit déjà — la porte la **demande**, elle ne la recopie pas. Le motif nomme le cas par son numéro de la décision 26b, dans la **même** phrase que le bandeau de l'écran. Le verrou est **par mois** ; reprendre une Freigabe reste permis. | `src/modules/lohn/klaerung.js:182` · `src/modules/lohn/repository.js:225-235,369,394` | `lohn/vt-lns-lohn-klaerung-freigabe.test.js::BEFUND LNS-L01 — RÉPARÉ`. Non-régression : `agenten-lns-l01-klaerung-haelt-die-freigabe.test.js` (quatre blocs). |
 | 7 | **LNS-L03** | **RÉPARÉ** | `exportSchluessel` rangeait une pièce sous (mois, type, **homme**) — le module n'y entrait pas, et le DATEV du bureau **archivait** celui du chantier du même mois. La clef porte maintenant son **canal** : `[monat, typ, mitarbeiter]` plus le canal quand ce n'est pas celui de la maison (le chantier), donc les deux paies de la décision 29 ne se recouvrent plus. | `src/modules/dateien/lohnexport.js:188-193` | `lohn/vt-lns-lohn-datev.test.js::BEFUND LNS-L03`. |
@@ -58,10 +58,10 @@ La colonne « preuve » nomme le banc dont l'`it.fails` est tombé **et dont l'a
 | nr | Id | État | Ce qui a été fait | Où | Preuve |
 | ---: | --- | --- | --- | --- | --- |
 | 13 | **LNS-L02** | **RÉPARÉ** | `gehalteneExporte` avait été écrit pour la décision 28 et **n'avait aucun appelant** : un DATEV déposé par la porte laissait l'avis de clôture à « 0 Dateien ». La clôture compte désormais les **deux moitiés** de la décision 28 — les pièces que la maison **garde** pour ce canal, et les départs que le **journal** a vus — un fichier présent des deux côtés ne comptant qu'une fois (c'est la clef du dépôt qui l'identifie). Un dépôt ou un journal illisible ne fait pas taire la cloche : elle sonne sans le compte. | `src/modules/abschluss/repository.js:264-267` · `src/modules/dateien/lohnexport.js#glockenDateien` | `lohn/vt-lns-lohn-abschluss.test.js::BEFUND LNS-L02`. |
-| 14 | **LNS-007** | **TRANCHÉ PAR WILFRID (05.09, 22 h), puis câblé** | La Defizit-Analyse rangeait sous « Kfz » tout ce qui n'était ni material, ni kraftstoff, ni unterkunft : le Statistiker lisait « Kfz liegt 1300 % über dem Median » sur un chantier **sans un euro de véhicule**. Wilfrid a tranché : « les Eigene Kosten **gardent leur catégorie** dans l'analyse ». « Kfz » se resserre donc sur le **parc** (`KFZ_KATEGORIEN`), un sixième poste porte le reste **sous son nom**, et chaque poste **nomme** les catégories qui le remplissent (`quellen`). La somme des postes reste `row.kosten`, au centime. | `src/modules/statistik/logic.js:795-815` (`KFZ_KATEGORIEN`, `defizitPosten`, `bucheKostenPosition`) | `statistik/vt-lns-statistik-rentabilitaet.test.js::BEFUND LNS-007` — les cinq postes de S59 nommés, `4.000 + 1.000 + 600 + 800 + 3.500 = 9.900`. |
+| 14 | **LNS-007** | **TRANCHÉ PAR LE PROPRIÉTAIRE (05.09, 22 h), puis câblé** | La Defizit-Analyse rangeait sous « Kfz » tout ce qui n'était ni material, ni kraftstoff, ni unterkunft : le Statistiker lisait « Kfz liegt 1300 % über dem Median » sur un chantier **sans un euro de véhicule**. le propriétaire a tranché : « les Eigene Kosten **gardent leur catégorie** dans l'analyse ». « Kfz » se resserre donc sur le **parc** (`KFZ_KATEGORIEN`), un sixième poste porte le reste **sous son nom**, et chaque poste **nomme** les catégories qui le remplissent (`quellen`). La somme des postes reste `row.kosten`, au centime. | `src/modules/statistik/logic.js:795-815` (`KFZ_KATEGORIEN`, `defizitPosten`, `bucheKostenPosition`) | `statistik/vt-lns-statistik-rentabilitaet.test.js::BEFUND LNS-007` — les cinq postes de S59 nommés, `4.000 + 1.000 + 600 + 800 + 3.500 = 9.900`. |
 | 15 | **LNS-010** | **RÉPARÉ** | Le Kosten-Inventar rendait la règle de la **catégorie** sans appliquer la priorité de `wirkungFuer` (« le plus précis gagne ») : 4.500,00 € annoncés « Pauschal auf alle Baustellen » alors que les treize positions partaient en direct et que l'Umlage valait 0,00 €. Le compteur prévu pour avertir (`eigeneRegel`) affichait 0. L'inventaire passe maintenant par `wirkungFuer`, et `eigeneRegel` compte les positions qui **échappent** au réglage. | `src/modules/statistik/logic.js:280-324` | `statistik/vt-lns-statistik-rentabilitaet.test.js::BEFUND LNS-010`. |
 
-**Compte : 15 défauts, 15 fermés.** Douze par une correction de code, trois par une **décision de Wilfrid**
+**Compte : 15 défauts, 15 fermés.** Douze par une correction de code, trois par une **décision de le propriétaire**
 ensuite câblée (LNS-005 · décision 31, LNS-007 · arbitrage du 05.09 22 h, et — hors des quinze — la
 question de la Lohnart 2000, décision 2, dont le §4 ci-dessous rend compte).
 
@@ -155,7 +155,7 @@ collision avec un correcteur encore en vol.
   hors de `tt()`. Il passe par `tt("km")`, la forme que trois autres écrans emploient déjà.
   Banc : `i18n.coverage.test.js`.
 
-**Bancs RESSERRÉS parce qu'une décision de Wilfrid ou une réparation datée a changé la règle (4).**
+**Bancs RESSERRÉS parce qu'une décision de le propriétaire ou une réparation datée a changé la règle (4).**
 Aucun n'a été désarmé : chacun mesure désormais la règle **décidée**, et nomme ce qu'il protège.
 
 - `src/__tests__/szenario200.05-monatsende.test.js:191` — épinglait `gesamt = stdUndZulagen + vma`,
@@ -166,7 +166,7 @@ Aucun n'a été désarmé : chacun mesure désormais la règle **décidée**, et
   ferait rougir ce banc.
 - `src/__tests__/vt-lns/lohn/vt-lns-lohn-abzuege.test.js` et
   `src/__tests__/vt-lns/welt/vt-lns-orakel.test.js:167` — épinglaient « deux retenues, deux lignes
-  2000 » (cahier S52). **Décision 2 de Wilfrid** : « Lohnart 2000 unique au DATEV — une ligne,
+  2000 » (cahier S52). **Décision 2 de le propriétaire** : « Lohnart 2000 unique au DATEV — une ligne,
   doctrine n°113 tient ; **le cahier se corrige** ». Une décision prime le cahier : le **fichier** du
   Steuerberater garde sa ligne unique portant la somme (−325,00 € pour NW01), et ce que S52 protège —
   savoir **laquelle** des deux retenues on conteste — est mesuré là où il vit désormais : sur la ligne
@@ -174,7 +174,7 @@ Aucun n'a été désarmé : chacun mesure désormais la règle **décidée**, et
   Tankbeleg-Differenz KW37 »), donc à l'écran. **L'oracle a été corrigé avec la décision** :
   `ORAKEL-LOHN.json → datev.abzug_zeilen` porte la ligne unique, et un bloc neuf
   `datev.abzug_positionen` porte le détail. C'est le seul endroit de cette passe où un SOLL a bougé,
-  et il a bougé **parce que Wilfrid l'a dit**.
+  et il a bougé **parce que le propriétaire l'a dit**.
 - `src/__tests__/agenten-rollen-lohnsaetze-am-netz.test.js:191` — épinglait `LOHN_FELDER` à **trois**
   noms. Le régime VMA est entré derrière la **même** serrure (`state:lohnsaetze`), et c'est juste : le
   laisser dans `app:stammdaten` aurait donné au rôle `verwaltung`, qui n'a aucun droit sur la paie, le
@@ -249,7 +249,7 @@ refermant les quinze, pas parce qu'ils en font partie.
    campagne**. Le banc le garde à vue et le **nomme** :
    `src/__tests__/vt-lns/lohn/vt-lns-lohn-klaerung-freigabe.test.js`, dernier `it` du bloc BEFUNDE.
    Trancher si un taux manquant doit arrêter l'argent est une règle de conduite : elle appartient à
-   Wilfrid.
+   le propriétaire.
 2. **Le mois à cheval sur deux versions de Zuschlag porte les deux dans la DONNÉE, pas encore sur le
    PAPIER.** `nachweisMonat` rend bien `lohnkosten.zuschlaege.fz.versionen = [{125 %, 7,5 h,
    187,50 €}, {200 %, 7,5 h, 300,00 €}]`, mais le panneau du gabarit n'émet qu'**une** ligne par
@@ -258,7 +258,7 @@ refermant les quinze, pas parce qu'ils en font partie.
    n'a eu. **Deux règles légitimes s'affrontent** : la consigne LNS-N02 (« un mois à cheval imprime
    les deux ») et la grille du gabarit, épinglée deux fois (`nachweisVorlage.test.js:66-73`,
    `vt-lns-nachweis-zwoelf.test.js:378-381`) et qui ne bouge pas. Le monde VT-LNS ne fait pas
-   trancher : son relais tombe pile au 01.10. **Question à Wilfrid** : le gabarit accepte-t-il une
+   trancher : son relais tombe pile au 01.10. **Question à le propriétaire** : le gabarit accepte-t-il une
    ligne de plus quand une majoration a été relayée en cours de mois, ou le document se contente-t-il
    du taux de la dernière version en vigueur ?
 3. **Le régime VMA a sa porte à l'écran, et elle n'a pas été vue à l'œil.** `vmaRegelSetzen` fait le
@@ -283,7 +283,7 @@ refermant les quinze, pas parce qu'ils en font partie.
 > points. Le dépôt entier est vert : **1 434 fichiers, 18 945 mesures, zéro rouge, zéro
 > « expected fail »** ; eslint muet, build vert.
 >
-> Trois fermetures ne sont **pas** des corrections mais des **décisions de Wilfrid**, câblées ensuite :
+> Trois fermetures ne sont **pas** des corrections mais des **décisions de le propriétaire**, câblées ensuite :
 > le VMA (décision 31 — ligne d'information, hors total, régime réglable et daté), la ventilation des
 > Eigene Kosten dans la Defizit-Analyse (05.09, 22 h), et la Lohnart 2000 unique au DATEV (décision 2,
 > qui a fait **corriger l'oracle** et non le fichier).

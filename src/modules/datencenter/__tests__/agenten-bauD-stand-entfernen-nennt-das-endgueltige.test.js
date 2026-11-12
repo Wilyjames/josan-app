@@ -1,7 +1,7 @@
 // ============================================================
 //  04.09.2026 — BANC DE CONSTRUCTION (ronde des audits, territoire D).
 //
-//  RÈGLE (1) DE WILFRID, 04.09.2026 13 h 30 : avant un acte irréversible, la
+//  RÈGLE (1) DE LE PROPRIÉTAIRE, 04.09.2026 13 h 30 : avant un acte irréversible, la
 //  boîte demande « Bist du sicher ? » ET DIT que c'est irréversible.
 //
 //  CE QUI ÉTAIT MESURÉ (audit-bestaetigung-kacheln, A2-38) : `suiviEntfernen`

@@ -4,7 +4,7 @@
 //
 //  POURQUOI. S19 exige de VOIR une session vivante (Irina/Lohnbuchhaltung)
 //  encaisser en direct le retrait d'un droit décidé dans UNE AUTRE session
-//  (Wilfrid/Administrator) — deux sessions simultanées, pas une bascule de
+//  (le propriétaire/Administrator) — deux sessions simultanées, pas une bascule de
 //  profil séquentielle. `browser.createBrowserContext()` ouvre un DEUXIEME
 //  contexte (cookies/local storage isolés) dans le MEME processus Chrome
 //  (donc dans le même budget « un seul Chrome ouvert » de la voie) : la

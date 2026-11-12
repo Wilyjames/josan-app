@@ -25,7 +25,7 @@
 //         motif nomme et sans rien ecrire, et laisse passer un profil du
 //         domaine : le texte que le hook affiche est bien celui-la.
 //
-//  LE MEME JOUR, DECISION DE WILFRID (« droit etroit ») : la porte juge le
+//  LE MEME JOUR, DECISION DE LE PROPRIÉTAIRE (« droit etroit ») : la porte juge le
 //  domaine `ln_anforderung` (« LN anfordern » : `ln` plus le Teamleiter). Le
 //  Teamleiter passe desormais ; le refus se mesure sur l Einsatzleitung, et la
 //  surcharge qui compte est celle de `ln_anforderung`, et non plus celle de

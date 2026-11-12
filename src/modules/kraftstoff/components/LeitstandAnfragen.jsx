@@ -33,7 +33,7 @@ import { tankUnterkunftPruefung, tankTagIso, tankBaustelle, PRUEFUNG_ERGEBNISSE,
   pruefungNotiz, pruefungFehlt, pruefungLabel } from "../../unterkunft/tankgeld.js";
 import { bettFuerBaustelle } from "../../unterkunft/logic.js";
 import { gleicherName } from "../../../lib/format.js";
-// TRAIN 5 (23.10.2026) — ordre de Wilfrid : le QM « lit les Tankanfragen et
+// TRAIN 5 (23.10.2026) — ordre de le propriétaire : le QM « lit les Tankanfragen et
 // ne decide RIEN, il POINTE ce qui traine ». Le pointage est un fait A LUI
 // (`state:nachfassen`, domaine `nachfassen`) : ce fichier ne l ecrit jamais
 // dans la demande, il le LIT pour le decideur et l OFFRE a qui pointe.
@@ -88,7 +88,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   // on le DIT à la carte et dans le formulaire d'Annahme ; rien n'est bloqué (le plan peut être en retard sur la route).
   const ohneFahrzeug = offen && fahrzeugPlan && fahrzeugPlan.geplant === false ? fahrzeugPlan : null;
   const ohneFahrzeugText = ohneFahrzeug ? `${tt("Für diesen Tag ist im Wochenplan kein Fahrzeug eingeplant")} (${datumDeKurz(ohneFahrzeug.datumIso)}) — ${tt("Freigabe trotzdem möglich.")}` : "";
-  // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Wilfrid,
+  // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (le propriétaire,
   // 02 h 40). `offen` commandait TOUT le bloc d'actions : un refus, une fois
   // posé, ne pouvait plus être ni relu ni repris, et le champ « Freigegeben »
   // redevenait un <b> figé. La révision est offerte ici, à côté du motif du
@@ -651,7 +651,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
     setNachfassStand((n) => n + 1);
     return { ...r, gelaeutet };
   };
-  const sortiert = leitstandSortiert(lt.anfragen); const [ordnung, setOrdnung] = useZeitOrdnung("anfragen", "tag");   // HOTFIX bureau (Wilfrid 11.11) : Tag / KW / Monat, le jour de la Schicht
+  const sortiert = leitstandSortiert(lt.anfragen); const [ordnung, setOrdnung] = useZeitOrdnung("anfragen", "tag");   // HOTFIX bureau (le propriétaire 11.11) : Tag / KW / Monat, le jour de la Schicht
   const offen = sortiert.filter((a) => a.status === "eingereicht").length;
   const offeneListe = sortiert.filter((a) => a.status === "eingereicht");
   // S-078 : le plan d'AUJOURD'HUI, contre l'instantané figé au dépôt.
@@ -859,7 +859,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
 // RELECTURE LOT C (23.10) : une fonction neuve se pose APRES la derniere
 // ligne — rien, avant cette ligne, ne change de numero.
 
-/** ORDRE DE WILFRID (23.10 05h05, §0 bis) : « dans la tolerance, liberee
+/** ORDRE DE LE PROPRIÉTAIRE (23.10 05h05, §0 bis) : « dans la tolerance, liberee
  *  SEULE ; hors tolerance, elle attend une main. » Dans la tolerance :
  *  AUCUN geste de plus (comme avant ce correctif). Hors tolerance : la
  *  MEME question que tuAnnehmen/tuAblehnen demandent deja (frage()).

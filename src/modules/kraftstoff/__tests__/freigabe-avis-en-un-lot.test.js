@@ -1,5 +1,5 @@
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « le circuit carburant … doit être
+//  26.10.2026 · ORDRE DE LE PROPRIÉTAIRE — « le circuit carburant … doit être
 //  optimisé ». LU DANS LE CODE : accepter une Anfrage posait QUATRE avis
 //  (le Mitarbeiter, puis chefin / teamleiter / statistiker) par QUATRE
 //  `sende` en série — quatre lectures-écritures de toute la liste

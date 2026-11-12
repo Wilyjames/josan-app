@@ -2,7 +2,7 @@
 //  T6-S (SIM5, 23.10.2026) — UN UPDATE CONDITIONNEL QUI NE TOUCHE AUCUNE
 //  LIGNE N'EST PAS FORCÉMENT UNE COLLISION.
 //
-//  DÉCISION DE WILFRID (23.10, « décide selon ton vorschlag », tranchée par
+//  DÉCISION DE LE PROPRIÉTAIRE (23.10, « décide selon ton vorschlag », tranchée par
 //  la coordination). Le compare-and-swap de `supabase.js#set` envoie
 //  `UPDATE … WHERE key = k AND version = v`. Zéro ligne touchée avait UNE
 //  seule lecture : « quelqu'un a écrit entre-temps ». Il y en a une

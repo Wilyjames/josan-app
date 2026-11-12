@@ -1,11 +1,11 @@
 ---
 name: unterweisungen-quatorze
-description: Quatorze Unterweisungen allemandes livrées le 10.09.2026 ; ce que Wilfrid doit encore trancher
+description: Quatorze Unterweisungen allemandes livrées le 10.09.2026 ; ce que le propriétaire doit encore trancher
 metadata:
   type: project
 ---
 
-Décisions de Wilfrid, 10.09.2026 : une Unterweisung PAR PROFIL (les SEIZE, pas seulement
+Décisions de le propriétaire, 10.09.2026 : une Unterweisung PAR PROFIL (les SEIZE, pas seulement
 le Mitarbeiter), preuve de connaissance par LISTE COLLECTIVE de signatures, format compliance
 court (12 à 17 pages) et non formation complète. Chaîne dans `scripts/handbuch/unterweisung*`,
 documentée dans `docs/handbuch/README.md`.

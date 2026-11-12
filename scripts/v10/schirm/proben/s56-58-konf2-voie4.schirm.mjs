@@ -1,7 +1,7 @@
 // ============================================================
 //  05.09.2026 (KONF2) — voie4 (Sonnet, MESUREUR) · CONFIRMATION A L'ECRAN
 //  des lignes repariert[] de S56 (3 lignes), S57 (4 lignes), S58 (2 lignes)
-//  — ORDRE DE WILFRID (05.09, 19h50) : « je ne veux absolument pas que tu
+//  — ORDRE DE LE PROPRIÉTAIRE (05.09, 19h50) : « je ne veux absolument pas que tu
 //  rejoues les tests — je veux JUSTE que tu confirmes les corrections a
 //  l'ecran ». On NE REJOUE PAS le scenario, on NE LIT PAS le tableau
 //  d'impact entier : chaque acte ci-dessous construit UNIQUEMENT la

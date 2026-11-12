@@ -1,4 +1,4 @@
-// REV-LN 1111 · P072-D2 — TRANCHÉ selon la recommandation (délégation de Wilfrid du 10.11) :
+// REV-LN 1111 · P072-D2 — TRANCHÉ selon la recommandation (délégation de le propriétaire du 10.11) :
 // « Vorschlag ablehnen » et « Zuordnung aufheben » refusent DÈS LE CLIC un profil sans le droit
 // (QM) — avant : la boîte faisait saisir le Grund, puis la porte refusait. Aucun droit ne change.
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";

@@ -1,4 +1,4 @@
-# Revue « assistent » — décisions TRANCHÉES (délégation de Wilfrid du 10.11, 11.11.2026)
+# Revue « assistent » — décisions TRANCHÉES (délégation de le propriétaire du 10.11, 11.11.2026)
 
 - **D1 (audit)** — « Erlauben » quand le stockage refuse : une phrase (`diktat_speicher`), micro fermé. Commit rev-assistent 5. Alternative écartée : ouvrir le micro sans accord enregistré.
 - **D2 (audit)** — dates des listes : lues en **de-DE via `activeLocale()`** (rev-assistent 3, R4), PAS par `sprache`. Raison : depuis le 26.10 l'interface ne parle qu'allemand (`src/i18n.js`) ; passer `sprache` (champ de profil encore en base) afficherait des formats étrangers dans une interface allemande. Alternative écartée : prop `sprache` vers HeuteReiter et AuftraegeListe.

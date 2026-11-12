@@ -129,7 +129,7 @@ describe("planbar — Voraussetzung expirée bloque (miroir mitarbeiter_planbar_
     expect(bloque.alleFunktionen, "rien n'est fermé au-delà de ce que le motif nomme").toBe(false);
   });
   it("n°75 tient pour un Pflicht : expiré, il ferme TOUTES les fonctions", () => {
-    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (le propriétaire), mot pour mot : « La fonction SAS et
     // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
     // doit pas être un facteur bloquant pour ces trois fonctions-là. »
     // Le Pflicht qui ferme tout est donc ici l'Aufenthaltstitel ; le Bahnarzt a son banc juste en dessous.

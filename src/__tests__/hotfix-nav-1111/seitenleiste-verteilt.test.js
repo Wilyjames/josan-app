@@ -1,7 +1,7 @@
 // ============================================================
-//  HOTFIX-NAV (11.11.2026, ordre de Wilfrid) — la barre latérale du bureau des profils SANS « Mitarbeiter-Ansicht ».
+//  HOTFIX-NAV (11.11.2026, ordre de le propriétaire) — la barre latérale du bureau des profils SANS « Mitarbeiter-Ansicht ».
 //  Banc navigateur (feuille réelle de l'app, barre reconstituée avec les classes de App.jsx) :
-//   · lignes de 44 px au moins (complément de Wilfrid ; jamais plus petites qu'en prod), 64 px au plus ;
+//   · lignes de 44 px au moins (complément de le propriétaire ; jamais plus petites qu'en prod), 64 px au plus ;
 //   · 9 entrées à 1366×768 : la liste ne défile pas, le vide sous la liste ≤ une ligne ;
 //   · 9 entrées (Material) à 1920×1080 : pas de vide mort (≤ une ligne), lignes plus hautes que 40 px ;
 //   · avec .mvs-grp (Administrator / Geschäftsführung) : lignes à 40 px, la liste défile comme avant (rien ne change).
@@ -98,7 +98,7 @@ describe("HOTFIX-NAV · la barre latérale occupe sa hauteur (profils sans Mitar
     expect(m.ecart, `écart de ${m.ecart} px entre deux entrées`).toBeLessThanOrEqual(8);
     expect(m.ordnungAbstand, `« Nach Nutzung ordnen » à ${m.ordnungAbstand} px de la dernière entrée`).toBeLessThanOrEqual(24);
   }, 30000);
-  it("capture de Wilfrid : 12 entrées sur une barre de 1330 px — lignes constantes ≤ 52 px, plus d'espace réparti entre les entrées", async (ctx) => {
+  it("capture de le propriétaire : 12 entrées sur une barre de 1330 px — lignes constantes ≤ 52 px, plus d'espace réparti entre les entrées", async (ctx) => {
     if (!page) { ctx.skip(); return; }
     await page.setViewportSize({ width: 1920, height: 1330 }); await page.setContent(seite(12, false));
     const m = await page.evaluate(MESS);

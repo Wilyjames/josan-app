@@ -2,7 +2,7 @@
 //  MOD-PHASEC 3 · 11.11.2026 — LE VOILE NE FERME QUE SUR SON PROPRE CLIC.
 //
 //  LA CAUSE est prouvée à l'écran ailleurs (ABW-FUHRPARK-02, puis la famille
-//  des cinq fonds du Datencenter, corrigée à la demande de Wilfrid) : un
+//  des cinq fonds du Datencenter, corrigée à la demande de le propriétaire) : un
 //  `click` n'est pas dispatché sur la cible du `mousedown` mais sur le PLUS
 //  PROCHE ANCÊTRE COMMUN du `mousedown` et du `mouseup`. Qui sélectionne un
 //  texte dans un champ du panneau (Bemerkung de la Kontrolle, Zeitraum de la

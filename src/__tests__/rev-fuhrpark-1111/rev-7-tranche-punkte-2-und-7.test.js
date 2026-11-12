@@ -1,6 +1,6 @@
 // ============================================================
 //  REV-FUHRPARK 7 · TRANCHÉ (points 2 et 7 du rapport de l'audit, délégation
-//  de Wilfrid du 10.11). DONNÉES INVENTÉES.
+//  de le propriétaire du 10.11). DONNÉES INVENTÉES.
 //  ② La réouverture d'une période (« Bis » vidé) remet quelqu'un au volant :
 //     la serrure « TÜV abgelaufen » (REP.1) y reste. Le chemin de correction
 //     existe sans exception : TÜV d'abord, puis rouvrir. Corriger les bornes

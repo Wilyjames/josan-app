@@ -1,7 +1,7 @@
 // ============================================================
 //  05.09.2026 (soir) — S29/S30/S31 · CONFIRMATION KONF2, voie5.
 //
-//  ORDRE DE WILFRID (19h50) : ne PAS rejouer les scenarios, confirmer
+//  ORDRE DE LE PROPRIÉTAIRE (19h50) : ne PAS rejouer les scenarios, confirmer
 //  SEULEMENT les lignes repariert[] des .fix.json a l'ecran. Cette sonde
 //  construit, pour chaque ligne, la situation MINIMALE qui la declenche.
 //

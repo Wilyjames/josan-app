@@ -29,7 +29,7 @@ lecture. Qui l'ignore lira zéro ancre et croira à un écran mort.
 
 **② Le volet ne lance pas le serveur dans l'arbre de la session.**
 `preview_start` par NOM lit le `launch.json` du checkout principal et lance
-Vite depuis cette racine : le serveur a servi l'`App.jsx` de Wilfrid, pas le
+Vite depuis cette racine : le serveur a servi l'`App.jsx` de le propriétaire, pas le
 mien. Vérifié par marqueur : `kastenFortsetzen`, `WOCHENPLAN_DICHTE_KEY`,
 `uebersetzungenLaden` et `zeilenOrdnen` étaient à zéro occurrence dans ce qui
 était servi sur 5173, et à 2 ou 3 sur 5199. Les deux arbres divergent fort :
@@ -124,7 +124,7 @@ preuve d'une ancre n'a pas à écrire dans le monde.
 La machine était à 0,01 Go libres sur 7,21, dont 1,5 Go pris par vingt quatre
 processus Claude. Un Vite et un Chromium par dessus auraient fait ramer les
 bancs en cours et rendu de faux rouges. Deux routes possibles : fermer des
-fenêtres, ce qui est à Wilfrid, ou jouer ces cinq lectures dans le cloud
+fenêtres, ce qui est à le propriétaire, ou jouer ces cinq lectures dans le cloud
 « Josan LAUF 4 Écran », ce qui est à la coordination.
 
 ---
@@ -297,7 +297,7 @@ n'est pas la phrase imprimée mais le CODE DE SORTIE : avec zéro cas joué,
 lire ; un code de sortie, personne ne le relit, et c'est pourtant lui que lisent
 les scripts, les chaînes et les gardes. Une garde et son verdict doivent compter
 la même chose. Dire « vert à vide »
-serait contestable : les deux chemins existent sur la machine de Wilfrid
+serait contestable : les deux chemins existent sur la machine de le propriétaire
 aujourd'hui, donc son vert y est réel. Le danger est ailleurs et il est certain,
 sur toute autre machine, dans tout worktree neuf, et sur celle là même dès que
 ce dist jetable sera effacé.

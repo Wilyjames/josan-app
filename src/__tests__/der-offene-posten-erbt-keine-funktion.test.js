@@ -1,6 +1,6 @@
 // ============================================================
 //  Q25 — LE POSTE OUVERT N'HÉRITE PLUS D'UNE FONCTION.
-//  Décision de Wilfrid, 02.09.2026.
+//  Décision de le propriétaire, 02.09.2026.
 //
 //  CE QUI L'A FAIT NAÎTRE : K-0079 (R07, 28.08) avait vu paraître, en cliquant
 //  « + Mitarbeiter » sur un Kasten du Wochenplan, un poste ouvert

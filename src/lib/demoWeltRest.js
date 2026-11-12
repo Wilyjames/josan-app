@@ -4,7 +4,7 @@
 // ============================================================
 //  LA DÉMO COUVRE TOUTE L'APP — le semis du reste (11.09.2026, 23 h 50).
 //
-//  ORDRE DE WILFRID : « adapte également les données de démo qu'elles soient
+//  ORDRE DE LE PROPRIÉTAIRE : « adapte également les données de démo qu'elles soient
 //  adaptées à toute l'app ». Mesuré par le banc `demo-welt-deckung.test.js` :
 //  les vingt semis de la démo (App.jsx#useDemo) remplissaient 40 clés et en
 //  laissaient 28 vides — parmi elles les Lohnsätze (le Lohn disait « ohne

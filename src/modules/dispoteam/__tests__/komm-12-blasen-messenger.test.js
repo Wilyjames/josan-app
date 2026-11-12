@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · Wilfrid (via A) : « l'intérieur des messages dans Team Mitarbeiter ou Team Dispo doit être EXACTEMENT comme WhatsApp ».
+//  09.11.2026 · le propriétaire (via A) : « l'intérieur des messages dans Team Mitarbeiter ou Team Dispo doit être EXACTEMENT comme WhatsApp ».
 //  Bancs ciblés (classes, structure) — Dispo (kommRahmen.css §34) et MA (komm12-ma-premium.css §11) :
 //   ① jetons clair ET sombre (envoyé vert clair / reçu blanc ; sombre #005c4b / #202c33) ; les bulles ne lisent que ces jetons ;
 //   ② coins 8 px, queue sur le premier d'une suite, ombre légère, texte sombre ;

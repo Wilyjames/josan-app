@@ -17,7 +17,7 @@ import { koordinationRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -50,11 +50,11 @@ describe("REJEU n°158 · koordination — les dix gestes tracent", () => {
     // les dix lignes restent exigees : on les joue simplement dans l'ordre ou
     // elles ont un sens — proposer, accepter, parler, PUIS rendre compte.
     const gestes = [
-      ["todoOrganisation", () => koordinationRepository.todoOrganisation({ id: t.id, organisationDeadline: "2026-09-04", wer: "Wilfrid" })],
+      ["todoOrganisation", () => koordinationRepository.todoOrganisation({ id: t.id, organisationDeadline: "2026-09-04", wer: "le propriétaire" })],
       ["todoOrganisationAkzeptieren", () => koordinationRepository.todoOrganisationAkzeptieren({ id: t.id })],
-      ["todoNachricht", () => koordinationRepository.todoNachricht({ id: t.id, von: "Wilfrid", text: "los geht's" })],
-      ["todoStatus", () => koordinationRepository.todoStatus({ id: t.id, status: "erledigt", wer: "Wilfrid" })],
-      ["zielStatus", () => koordinationRepository.zielStatus({ id: z.id, status: "erreicht", wer: "Wilfrid" })],
+      ["todoNachricht", () => koordinationRepository.todoNachricht({ id: t.id, von: "le propriétaire", text: "los geht's" })],
+      ["todoStatus", () => koordinationRepository.todoStatus({ id: t.id, status: "erledigt", wer: "le propriétaire" })],
+      ["zielStatus", () => koordinationRepository.zielStatus({ id: z.id, status: "erreicht", wer: "le propriétaire" })],
       ["zielLoeschen", () => koordinationRepository.zielLoeschen(z.id, "Ziel ist hinfaellig")],
       ["berichtLoeschen", () => koordinationRepository.berichtLoeschen(b.id, "Bericht doppelt abgelegt")],
       ["todoLoeschen", () => koordinationRepository.todoLoeschen(t.id, "Aufgabe erledigt sich anders")],

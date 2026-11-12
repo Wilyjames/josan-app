@@ -12,7 +12,7 @@
 //      que cette maison a déjà payée trois fois : si quelqu'un change l'une,
 //      ce banc rougit.
 //
-//   ③ RIEN NE REFUSE AVANT WILFRID. L'interrupteur de la porte a pour défaut
+//   ③ RIEN NE REFUSE AVANT LE PROPRIÉTAIRE. L'interrupteur de la porte a pour défaut
 //      « non posé », et tant qu'il l'est, un constat dur sort en `hinweis` et
 //      JAMAIS en `verweigert`. L'app se comporte comme aujourd'hui.
 //
@@ -131,7 +131,7 @@ describe("G2 ② les deux mesures ne divergent pas", () => {
   });
 });
 
-describe("G2 ③ rien ne refuse avant Wilfrid", () => {
+describe("G2 ③ rien ne refuse avant le propriétaire", () => {
   it("l'interrupteur de la porte a pour défaut « non posé »", () => {
     expect(arbzgEinstellungen(null).torAktiv).toBe(false);
     expect(arbzgEinstellungen({}).torAktiv).toBe(false);
@@ -380,7 +380,7 @@ describe("G2 ⑧ l'ordre des verdicts", () => {
 //  et le témoin ci-dessous le tient pour que la section ne puisse pas devenir
 //  verte en ne mesurant plus rien.
 //
-//  Décision de Wilfrid du 21.10.2026 : la durée se compte en temps écoulé,
+//  Décision de le propriétaire du 21.10.2026 : la durée se compte en temps écoulé,
 //  pour le repos et pour la paie. `ruheVerstoesse` est donc l'arbitre, et les
 //  deux jumelles doivent la suivre.
 // ============================================================

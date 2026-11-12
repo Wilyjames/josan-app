@@ -84,7 +84,7 @@ const BUERO = readFileSync(new URL("../buero.js", import.meta.url), "utf8");
 
 describe("R02 · l'écran du Stundenzettel et la panne de ses sources", () => {
   it("MESURE — les sources du document passent par une seule requête", () => {
-    // 22.10.2026, ordre de Wilfrid (23 h) : les corrections manuelles de l'AZK
+    // 22.10.2026, ordre de le propriétaire (23 h) : les corrections manuelles de l'AZK
     // (state:azkkorrektur) sont la SIXIÈME source de l'écran — même requête,
     // même repli, même règle de panne que les cinq autres.
     for (const k of ["antraege:", "verwaltung:", "merk:", "buero:", "bkonfig:", "azkKorrekturen:"]) {
@@ -95,7 +95,7 @@ describe("R02 · l'écran du Stundenzettel et la panne de ses sources", () => {
 
   // ──────────────────────────────────────────────────────────
   //  02.09.2026 (vague 2, cluster lohn) — LES DEUX PREUVES DE LA PANNE
-  //  SONT RETOURNÉES. Wilfrid a tranché le 02.09 : « corrige les 245 ».
+  //  SONT RETOURNÉES. le propriétaire a tranché le 02.09 : « corrige les 245 ».
   //  Reprise une à une, la panne annoncée ne naît pas : `q.isError` est
   //  STRUCTURELLEMENT inatteignable. Les cinq sources passent toutes par
   //  `sGet` (`lib/storage.js`) — directement, ou par `bueroRepository.liste` /

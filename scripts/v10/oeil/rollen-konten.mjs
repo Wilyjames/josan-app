@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · LES COMPTES DE TEST PAR RÔLE (A1 — LES DROITS DU LIEU).
 //
-//  Ordre de Wilfrid du 28.08 : « ok cree les comptes de test pour les
+//  Ordre de le propriétaire du 28.08 : « ok cree les comptes de test pour les
 //  roles ». Ce que ce script débloque : la branche AUTHENTIFIÉE d'A1,
 //  restée structurellement bloquée depuis le 27.08 — « qui ouvre le
 //  Lohn, qui lit, qui écrit, qui clôture » ne se prouve qu'en jouant
@@ -44,7 +44,7 @@
 //  juge. Ce bloc dit ce qu'ils PROUVENT, jamais ce qu'ils accordent.
 //
 //  ── 03.09.2026, MATIN · LES TROIS MIGRATIONS QUI CHANGENT CE QUE CES
-//  COMPTES PROUVENT (Wilfrid a tranché les 31 règles en bloc) ──
+//  COMPTES PROUVENT (le propriétaire a tranché les 31 règles en bloc) ──
 //   · 20260903031700 (rolle_aus_drole) : `unterkunft`, `fahrgemeinschaft` et
 //     `projektmanager` reçoivent enfin leur RÔLE SERVEUR — le jeton porte le
 //     claim `user_role`. Sans compte de test, personne ne pouvait le voir.
@@ -127,7 +127,7 @@ export const ROLLEN_Q13 = [
     was: "Fahrgemeinschaft (Q13) — les trois memes + la flotte en lecture" },
   { drole: "projektmanager", mail: "p-rolle-projektmanager@josan-test.invalid", neu: true,
     was: "Projektmanager (Q13) — plan+mitarbeiter+rentabilitaet, aucun cout deplace" },
-  // 05.09.2026 (20 h) — ORDRE DE WILFRID : « tu crees les vrais profils qu il faut » pour
+  // 05.09.2026 (20 h) — ORDRE DE LE PROPRIÉTAIRE : « tu crees les vrais profils qu il faut » pour
   // confirmer les corrections a l ecran. Les QUATRE profils Dispo qui n avaient encore
   // aucun compte de mesure : la matrice DISPO_ALLOW en compte quatorze, la campagne
   // n en jouait que dix. Meme coffre, meme mot de passe, meme prefixe.
@@ -140,7 +140,7 @@ export const ROLLEN_Q13 = [
   { drole: "lnb", mail: "p-rolle-lnb@josan-test.invalid", neu: true,
     was: "LN-Management — les Leistungsnachweise, la Rechnung rattachee, jamais le Tankgeld" },
   // 08.10.2026 — LE SEIZIEME PROFIL, POUR LE LAUF 3 (concept du test d entreprise,
-  // §8 voie 6). Wilfrid a lance cette commande le 08.10 pour creer le compte du
+  // §8 voie 6). le propriétaire a lance cette commande le 08.10 pour creer le compte du
   // Qualitaetsmanagement, et rien n est ne : le profil existait dans l app
   // (roles.js#DROLE_ORDER, admin-accounts le connait depuis la clause 328) mais
   // pas dans cette liste. Quatrieme fois qu une liste de profils en oublie un.
@@ -154,7 +154,7 @@ export const ROLLEN_Q13 = [
 export const ALLE_ROLLEN = [...ROLLEN, ...ROLLEN_Q13];
 
 // ============================================================
-//  q26 / K-1334 — LE COMPTE MITARBEITER DE TEST (Wilfrid, 02.09 : « oui cree »).
+//  q26 / K-1334 — LE COMPTE MITARBEITER DE TEST (le propriétaire, 02.09 : « oui cree »).
 //
 //  Un compte de role Dispo ne sert a RIEN pour les ecrans du MITARBEITER : sa
 //  Kraftstoff-Anfrage, ses propres Antraege, sa semaine se jouent depuis

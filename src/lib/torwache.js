@@ -1,7 +1,7 @@
 // ============================================================
 //  LA GARDE DE LA PORTE — le droit d'écrire, jugé DEVANT le magasin.
 //
-//  POURQUOI CE FICHIER EXISTE (17.09.2026, ordre de Wilfrid : « GATE SWEEP ·
+//  POURQUOI CE FICHIER EXISTE (17.09.2026, ordre de le propriétaire : « GATE SWEEP ·
 //  REPOSITORY-TORE doit être corrigé et tout vert »). Le balayage du bloc BF
 //  a posé la même question à 477 portes — « un refus de droit est-il écrit
 //  avant le magasin ? » — et 267 ont répondu non. Pas par négligence : la

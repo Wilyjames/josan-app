@@ -227,7 +227,7 @@ describe("U4 chaîne ② · la feuille est MESURÉE avant d'être écrite, puis 
   //  08.10.2026 · Wortlaut 451 (clause 450 étendue à la Kontrolle) : « pour
   //  ces 3 cathegories de document c est le template que je t ai donné qui
   //  fait foi..pas celui erzeugt par l app ». La pièce est l'ORIGINAL de
-  //  Wilfrid rempli, et rien d'autre : le conflit de version, la portée, les
+  //  le propriétaire rempli, et rien d'autre : le conflit de version, la portée, les
   //  annexes A à D et la liste « Noch zu ergänzen » ne se joignent plus au
   //  PDF. Ils vivent à l'écran (le document les porte, le gabarit les nomme),
   //  et le moteur les rend à l'appelant (`ausserhalb`). Ces cinq bancs disent
@@ -261,7 +261,7 @@ describe("U4 chaîne ② · la feuille est MESURÉE avant d'être écrite, puis 
     const { lu } = await tirer(dok, gabarit);
     const platte = plat(lu.text);
 
-    // 02.10.2026 · Wortlaut 336 — la feuille est l'ORIGINAL de Wilfrid. Il
+    // 02.10.2026 · Wortlaut 336 — la feuille est l'ORIGINAL de le propriétaire. Il
     // imprime six « Bemerkung: » (sections 2, 3, 4, 5, 6 et 8) ; la section 7
     // porte à leur place ses deux phrases de Belehrung. La maison n'y écrit
     // rien : les lignes restent vides. Wortlaut 451 : le manque ne s'imprime

@@ -167,8 +167,8 @@ Nummer ne dépend pas de l'A-Nummer. Clause posée.
 # L'extension écrite du 22.10 à 22 h 38, et les données brutes de la principale
 
 Source vérifiée : `CONSIGNES-SIM5.md` §0 bis, commit `0aedeeca2` du 22.10 à
-22 h 38 (+0200), **« par délégation de Wilfrid », signée « coordinateur
-cloud »**, avec « si Wilfrid dit autrement, sa parole remplace celle-ci ».
+22 h 38 (+0200), **« par délégation de le propriétaire », signée « coordinateur
+cloud »**, avec « si le propriétaire dit autrement, sa parole remplace celle-ci ».
 C'est la forme juste : la décision dit qui l'a prise.
 
 ## Le mot « EUR » — CORRIGÉ, et sans toucher au lecteur de la maison

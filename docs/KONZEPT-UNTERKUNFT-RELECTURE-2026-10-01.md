@@ -1,6 +1,6 @@
 # Relecture du concept Unterkunft, point par point — Wortlaut 322
 
-Wilfrid, le 01.10.2026 au soir, mot pour mot : « peut on chercher le unterkunft du module? du moins quitter de l application pour les site comme booking rbnb..il ya bcp de fonction que u n as pas programmer..relis le concept.. corrige ..tu dois tout programmer le concept..le prüfung se fait automatiquement et selectionne les canditats.. ensuite un examen se fait humainement. »
+le propriétaire, le 01.10.2026 au soir, mot pour mot : « peut on chercher le unterkunft du module? du moins quitter de l application pour les site comme booking rbnb..il ya bcp de fonction que u n as pas programmer..relis le concept.. corrige ..tu dois tout programmer le concept..le prüfung se fait automatiquement et selectionne les canditats.. ensuite un examen se fait humainement. »
 
 Ce document répond à trois choses : **la question de la recherche**, **la liste de ce qui n'est pas programmé** (sans en cacher un seul), et **ce que la dernière phrase tranche**.
 

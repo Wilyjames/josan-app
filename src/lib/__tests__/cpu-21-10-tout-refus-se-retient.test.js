@@ -12,7 +12,7 @@
 //  LA CAUSE CÔTÉ CLIENT. La règle du 13.10 ne retenait qu'UN refus : le 42501.
 //  Tout autre refus repartait au geste suivant, sans mémoire et sans recul.
 //
-//  LA RÈGLE, mot pour mot celle de Wilfrid : tout refus se retient pour la
+//  LA RÈGLE, mot pour mot celle de le propriétaire : tout refus se retient pour la
 //  session, pas seulement `kein_recht`, et avec un recul entre deux essais.
 //
 //  DEUX ÉTAGES, comme le banc voisin `wortlaut-532-kontowechsel-fichen`.

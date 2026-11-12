@@ -1,6 +1,6 @@
 // ============================================================
 //  REV-LN 1111 · P062 (TRANCHÉ selon la recommandation, délégation de
-//  Wilfrid du 10.11) — UNE REPRISE N'ENLÈVE QUE CE QUE L'ACCEPTATION A POSÉ.
+//  le propriétaire du 10.11) — UNE REPRISE N'ENLÈVE QUE CE QUE L'ACCEPTATION A POSÉ.
 //
 //  Mesuré (parcours 062) : un jour « Mo ✓ » (croix du plan posée AVANT tout
 //  dépôt : Excel, WhatsApp, classeur) reçoit un dépôt, l'LN-Management

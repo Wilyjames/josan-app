@@ -64,7 +64,7 @@ mille. Donc :
 ## 5. Ce qui est interdit
 
 - Deployer. `npm run deploy`, `deploy:staging`, `deploy:beide`, `wrangler` :
-  **jamais**. Le deploiement appartient a la fenetre de Wilfrid, a la fin.
+  **jamais**. Le deploiement appartient a la fenetre de le propriétaire, a la fin.
 - Les scripts dangereux : `npm run test:db`, `scripts/db-apply*`,
   `production-factory-reset`, et tout script de `scripts/v10/` qui ecrit, remet a
   zero ou seme (`reset`, `seed`, `write`).

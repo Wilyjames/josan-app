@@ -10,7 +10,7 @@
 //  29.09.2026 · Wortlaut 246 — LA SECTION EST CELLE DE L'AUFTRAG. Ce banc
 //  épinglait la règle d'avant : un article du catalogue en A, un jour
 //  « fremd » en B, ligne par ligne, si bien qu'une fiche remplissait les
-//  deux sections. Wilfrid l'a remplacée : « si le auftrag est de josan tu
+//  deux sections. le propriétaire l'a remplacée : « si le auftrag est de josan tu
 //  remplis le A … si le auftrag est d'une fremdfirma c'est le B ». Le
 //  chantier d'essai est une mesure ÉTRANGÈRE : c'est B qui se remplit, A
 //  dit « entfällt ». La grappe restreinte à une A-Nummer, la Betra et le nom
@@ -242,7 +242,7 @@ describe("U3 · trois semaines, un seul dossier", () => {
   it("la propriété de la mesure se consolide, et la firme étrangère est nommée", () => {
     const b = bund();
     expect(b.eigentum.massnahme).toBe("fremd");
-    // 01.10.2026 · Wilfrid : « si c est une fremdfirma tout es pour la
+    // 01.10.2026 · le propriétaire : « si c est une fremdfirma tout es pour la
     // fremdfirma ». Le personnel suit la Maßnahme, plus sa valeur de jour.
     expect(b.eigentum.personal).toBe("fremd");
     expect(b.eigentum.firmen).toContain(FREMDFIRMA);

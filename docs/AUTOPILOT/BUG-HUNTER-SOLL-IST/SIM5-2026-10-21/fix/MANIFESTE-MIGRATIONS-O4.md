@@ -154,7 +154,7 @@ mesure.
 
 ## 5. Ce que ce manifeste ne couvre pas
 
-- **Les cinq migrations de Wilfrid** qui précèdent sur cette branche
+- **Les cinq migrations de le propriétaire** qui précèdent sur cette branche
   (`20261016090000`, `20261016091000`, `20261016150000`, `20261016170000`,
   `20261018110000`) : elles ne sont pas de moi, je n'en réponds pas, et les
   rejouer pour conclure sur leur compte serait parler à sa place. Le banc les

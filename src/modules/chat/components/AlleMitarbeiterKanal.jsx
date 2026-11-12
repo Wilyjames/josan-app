@@ -21,11 +21,11 @@ import { teamZitatVon, zitateEinmischen } from "../teamZitate.js";   // 09.11 KO
 import { zuZitat } from "../msgZitat.js";
 import { alleProfilRepository } from "../alleProfil.js";   // HOTFIX 10.11 : le nom et la photo du groupe dans l'en-tête du fil, comme dans la liste
 import { teamNamen, nameFuer } from "../../dispoteam/komm/teamNamen.js";
-import WaEmoji from "./WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
-import GeburtstagKarte from "./GeburtstagKarte.jsx";   // 10.11 KOMM-12 (Wilfrid) : l'anniversaire d'un collègue fêté en tête du fil
+import WaEmoji from "./WaEmoji.jsx";   // HOTFIX 10.11 (le propriétaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
+import GeburtstagKarte from "./GeburtstagKarte.jsx";   // 10.11 KOMM-12 (le propriétaire) : l'anniversaire d'un collègue fêté en tête du fil
 import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag, schonGratuliert } from "../geburtstagFeier.js";   // HOTFIX 10.11 : « Vorname Nachname » (112400/112500) au lieu du nom tiré de l'e-mail
 
-// 09.11.2026 (Wilfrid : « le chat doit être premium comme les autres ») : `palette` = le MÊME fil que le chat de chantier
+// 09.11.2026 (le propriétaire : « le chat doit être premium comme les autres ») : `palette` = le MÊME fil que le chat de chantier
 // de Team (.mx-chat/.mx-ch-h/.mx-msgs/.mx-bm/.mx-comp, maTeamB1/TeamFil.jsx) ; mêmes ancres, mêmes gestes, mêmes gardes.
 const P_ALLE = "M18 11v2h4v-2h-4Zm-2 6.6c1 .7 2.2 1.6 3.2 2.4.4-.5.8-1.1 1.2-1.6-1-.8-2.3-1.7-3.2-2.4-.4.5-.8 1.1-1.2 1.6ZM20.4 5.6 19.2 4c-1 .8-2.3 1.7-3.2 2.4.4.5.8 1.1 1.2 1.6.9-.7 2.2-1.6 3.2-2.4ZM4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1v4h2v-4h1l5 3V6L8 9H4Zm11.5 3c0-1.3-.6-2.5-1.5-3.4v6.7c.9-.8 1.5-2 1.5-3.3Z";
 const P_SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
@@ -42,7 +42,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   const [zitat, setZitat] = useState(null); const [gewaehlt, setGewaehlt] = useState(null); const [karte, setKarte] = useState(null);   // la réponse en cours ; la bulle touchée ; { id : citation }
   const box = useRef(null); const eingabe = useRef(null);
   const z = alleKanalZustand(antwort, { nurLesen });
-  // HOTFIX 10.11 (Wilfrid, capture MA : la liste dit « Josan Mitarbeiter » + photo, le fil ouvert « Alle Mitarbeiter » + mégaphone ;
+  // HOTFIX 10.11 (le propriétaire, capture MA : la liste dit « Josan Mitarbeiter » + photo, le fil ouvert « Alle Mitarbeiter » + mégaphone ;
   // l'auteur « ROIDEDIEU », tiré de l'e-mail) : l'en-tête lit le profil du groupe, les auteurs leur nom complet (team_namen_lesen).
   const [prof, setProf] = useState(null); const [volle, setVolle] = useState(null);
   const zahl = z.nachrichten.length;
@@ -90,7 +90,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
     } finally { setLaeuft(false); }
   };
 
-  // 10.11 KOMM-12 (Wilfrid : « un anniversaire doit être célébré dans le groupe où il y a tout le monde ») : la carte de fête
+  // 10.11 KOMM-12 (le propriétaire : « un anniversaire doit être célébré dans le groupe où il y a tout le monde ») : la carte de fête
   // en tête du fil ; « Glückwunsch senden » envoie un vœu ordinaire (même porte que la saisie), un par collègue et par jour.
   const [feier, setFeier] = useState([]); const [ichK, setIchK] = useState(""); const [gebBusy, setGebBusy] = useState(null);
   useEffect(() => { if (!z.mitglied) return undefined; let aus = false; geburtstageHeute().then((l) => { if (!aus) setFeier(l); }); ichSchluessel().then((k) => { if (!aus) setIchK(k); }); return () => { aus = true; }; }, [z.mitglied]);

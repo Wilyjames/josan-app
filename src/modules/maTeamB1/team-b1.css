@@ -16,7 +16,7 @@
 
 /* bandeau « Benachrichtigungen aus » (team.png : une ligne, cloche dans un rond, bouton bleu en pilule, ~52 px) */
 .maapp .mx-team-push{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-1) var(--sp-4) var(--sp-3);padding:calc(var(--sp-2) - calc(var(--sp-1)/4)) calc(var(--sp-2) + calc(var(--sp-1)/2)) calc(var(--sp-2) - calc(var(--sp-1)/4)) var(--sp-2);border-radius:calc(var(--sp-3) + calc(var(--sp-1)/2));background:color-mix(in srgb,var(--st-info) 7%,var(--flaeche));color:var(--tinte);
-  box-shadow:0 0 0 calc(var(--sp-1)/4) color-mix(in srgb,var(--st-info) 18%,transparent)}   /* halo, plus d'ombre intérieure (ordre Wilfrid 06:09Z) */
+  box-shadow:0 0 0 calc(var(--sp-1)/4) color-mix(in srgb,var(--st-info) 18%,transparent)}   /* halo, plus d'ombre intérieure (ordre le propriétaire 06:09Z) */
 .maapp .mx-team-push-ic{width:var(--sp-6);height:var(--sp-6);border-radius:50%;display:grid;place-items:center;background:var(--flaeche);color:var(--st-info);flex:none}
 .maapp .mx-team-push-ic svg{width:calc(var(--sp-4) + calc(var(--sp-1)/2));height:calc(var(--sp-4) + calc(var(--sp-1)/2))}
 .maapp .mx-team-push .mx-tx{flex:1;min-width:0;hyphens:manual}

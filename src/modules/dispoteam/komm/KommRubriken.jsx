@@ -85,7 +85,7 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
   return <>
     <div className="lh"><h1>{tt("Postfach")}</h1></div>
     <div className="pf-role"><span className="sel rolesel"><Ic n="person" /><span>{tt(rolle)}</span></span><small>{tt("Angemeldet als")}</small></div>
-    {/* 09.11 KOMM-12 (Wilfrid : « le Postfach doit être mieux intégré ») : le pavé d'explication se replie, comme « Wer entscheidet was? » des Anträge */}
+    {/* 09.11 KOMM-12 (le propriétaire : « le Postfach doit être mieux intégré ») : le pavé d'explication se replie, comme « Wer entscheidet was? » des Anträge */}
     <p className="rq-lead">{tt("Post der Mitarbeiter an die Abteilungen.")} <button type="button" className="km-post-erkl" aria-expanded={erklAuf} onClick={() => setErklAuf((x) => !x)} data-anker="team.post.erklaerung">{tt(erklAuf ? "Weniger" : "Wer liest mit?")}</button>
       {erklAuf && <span className="rq-hint km-block">{tt(lead)} {tt("Den Posteingang der Mitarbeiter lesen alle Büro-Profile, jede Nachricht mit Thema.")}</span>}</p>
     <div className="list km-rubrik">{gruppen.map((g) => <div key={g.id}>
@@ -191,7 +191,7 @@ function MarkiertListe({ nurLesen = true, onZurueck, toast = null }) {
 
 export function EinstellungenPanel({ foto = null, name, pushStatus, onPush, onPushAus = null, onArchiv, onProfil, wand, setWand, fadenWand = {}, setFadenWand = null, chats = [], nurLesen = true, toast = null }) {
   const [markiert, setMarkiert] = useState(false);
-  const [fadenId, setFadenId] = useState("");   // 09.11 · KOMM-12 (Wilfrid) : le fond d'UNE conversation se choisit ICI, pas dans le fil
+  const [fadenId, setFadenId] = useState("");   // 09.11 · KOMM-12 (le propriétaire) : le fond d'UNE conversation se choisit ICI, pas dans le fil
   if (markiert) return <MarkiertListe nurLesen={nurLesen} onZurueck={() => setMarkiert(false)} toast={toast} />;
   return <>
     <div className="lh"><h1>{tt("Einstellungen")}</h1></div>

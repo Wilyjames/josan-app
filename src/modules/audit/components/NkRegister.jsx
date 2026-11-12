@@ -171,7 +171,7 @@ export default function NkRegister({
   /** Le chemin UNIQUE vers une porte. Un seul endroit qui appelle, un seul
    *  qui lit le refus : c'est ce qui permet que tous les refus se ressemblent
    *  et qu'aucun ne se perde. */
-  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA CLEF DE
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par le propriétaire) — LA CLEF DE
   // L'ENVOI, UNE PAR GESTE OUVERT. Deux portes de ce registre EMPILAIENT sur
   // un second depart du meme clic : `massnahmeHinzufuegen` posait `-M01` ET
   // `-M02` pour une decision (donc deux echeances a tenir pour une promise),

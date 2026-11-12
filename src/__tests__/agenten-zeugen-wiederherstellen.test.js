@@ -1,7 +1,7 @@
 // ============================================================
 //  LE BANC DE `scripts/v10/balayage/zeugen-wiederherstellen.mjs` (05.09.2026).
 //
-//  Décision de Wilfrid du 05.09 : les 9 témoins de mesure reviennent, et
+//  Décision de le propriétaire du 05.09 : les 9 témoins de mesure reviennent, et
 //  restent. L'outil remet leur TRANCHE depuis la photo complète et les
 //  sauvegarades clef-par-clef, sans écraser ce que la base porte. Ce banc
 //  éprouve le plan PUR (`plan`), la lecture des noms de sauvegarde, le choix de

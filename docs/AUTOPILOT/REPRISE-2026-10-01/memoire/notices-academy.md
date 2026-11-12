@@ -1,6 +1,6 @@
 ---
 name: notices-academy
-description: "Collection « JOSAN Cockpit Academy » (docs/handbuch) — 14 profils, tout en FRANÇAIS, tout en CLAIR (Wilfrid n'aime pas le dark mode), HTML responsive + PDF, captures régénérables"
+description: "Collection « JOSAN Cockpit Academy » (docs/handbuch) — 14 profils, tout en FRANÇAIS, tout en CLAIR (le propriétaire n'aime pas le dark mode), HTML responsive + PDF, captures régénérables"
 metadata: 
   node_type: memory
   type: project
@@ -8,7 +8,7 @@ metadata:
   modified: 2026-08-07T09:35:07.866Z
 ---
 
-# Les notices d'utilisation — décisions de Wilfrid (07.08.2026)
+# Les notices d'utilisation — décisions de le propriétaire (07.08.2026)
 
 Livré dans `docs/handbuch/` (31 pages HTML + 31 PDF) avec les scripts de
 régénération dans `scripts/handbuch/` (voir `docs/handbuch/README.md` pour le

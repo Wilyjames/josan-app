@@ -1,7 +1,7 @@
 // ============================================================
 //  09.11.2026 · KOMM-12 · lot ③ — « Neue Gruppe » dans Team (Dispo) : un nom, les membres qu'on coche
 //  (la Dispo d'abord), « Erstellen » — le groupe s'ouvre aussitôt. Comme dans une messagerie.
-//  HOTFIX 10.11 (Wilfrid) : le rond du haut choisit la photo du groupe (recadrage), posée juste après la création.
+//  HOTFIX 10.11 (le propriétaire) : le rond du haut choisit la photo du groupe (recadrage), posée juste après la création.
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";

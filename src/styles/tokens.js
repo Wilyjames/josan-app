@@ -48,7 +48,7 @@ export const C={
      (#5C6AD4, lettre blanche 4,7:1), le bleu-vert du 3e (#3C7B9D, 4,65:1) ; en sombre, la teinte éclaircie sous la
      lettre de nuit (8,44:1 et 9,1:1). */
   avatarNeu:"#5C6AD4", avatarNeuNacht:"#A5AEF0", avatarSee:"#3C7B9D", avatarSeeNacht:"#8CC0DC",
-  /* 08.11.2026, KOMM-DESIGN-6 (décision de A) : les 12 couleurs d'avatar / de nom de la palette Team de Wilfrid
+  /* 08.11.2026, KOMM-DESIGN-6 (décision de A) : les 12 couleurs d'avatar / de nom de la palette Team de le propriétaire
      (maquettes/palette-team, AVC / NAMEC), lues par team-tokens.js (--tm-av-*, --tm-name-*). */
   teamAv0:"#5B8FC7", teamAv1:"#ff8f6b", teamAv2:"#A8822F", teamAv3:"#a791f6", teamAv4:"#D9AE54", teamAv5:"#02a698", teamAv6:"#fd6c96", teamAv7:"#5f9ea0", teamAv8:"#B7832F", teamAv9:"#7b8cde", teamAv10:"#00a5f4", teamAv11:"#9A7BB0",
   /* 08.11.2026, KOMM-DESIGN-8 (inventaire B14/E17) : les 6 fonds de chat de la palette Team (WALLS), lus par team-tokens.js (--tm-wall-*). */

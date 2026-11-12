@@ -12,19 +12,19 @@ export function Ro({ n }) {
 }
 /** `pav` / `cav` de la maquette. */
 export function Av({ z, cls = "" }) {
-  /* KOMM-12 (ordre de Wilfrid : photo de profil de groupe) : la photo remplace le pictogramme ; sans photo, rien ne change. */
+  /* KOMM-12 (ordre de le propriétaire : photo de profil de groupe) : la photo remplace le pictogramme ; sans photo, rien ne change. */
   if (z.art === "grp" && z.bild) return <span className={"av grp km-av-foto " + cls} style={{ "--ab": z.farbe, backgroundImage: "url(" + z.bild + ")" }} role="img" aria-label={tt(z.titel || "Gruppe")} />;
   if (z.art === "grp") return <span className={"av grp " + cls} style={{ "--ab": z.farbe }}><Ic n={z.ikone} /></span>;
   if (z.foto) return <PersonAv foto={z.foto} ab={z.farbe} ini={z.ini} cls={cls} label={z.titel} />;
   return <span className={"av " + cls} style={{ "--ab": z.farbe }}>{z.ini}</span>;
 }
-/** HOTFIX 10.11 (Wilfrid : la photo du profil de l'app doit paraître dans Team) : le rond d'une personne — sa photo si elle
+/** HOTFIX 10.11 (le propriétaire : la photo du profil de l'app doit paraître dans Team) : le rond d'une personne — sa photo si elle
  *  en a une (teamFotos.js), sinon ses initiales sur sa couleur, comme avant. */
 export function PersonAv({ foto = null, ab, ini, cls = "", label = "" }) {
   if (foto) return <span className={"av km-av-foto " + cls} style={{ "--ab": ab, backgroundImage: "url(" + foto + ")" }} role="img" aria-label={tt(label || "Profilfoto")} />;
   return <span className={"av " + cls} style={{ "--ab": ab }}>{ini}</span>;
 }
-/** FIX-TEAM 09.11 (ordre de Wilfrid, relayé par A) : un service = un rond de SA couleur et son pictogramme blanc (src/lib/abteilungIkonen.js), jamais d'initiales. */
+/** FIX-TEAM 09.11 (ordre de le propriétaire, relayé par A) : un service = un rond de SA couleur et son pictogramme blanc (src/lib/abteilungIkonen.js), jamais d'initiales. */
 export function AbtAv({ ik, cls = "" }) {
   return <span className={"av km-abt " + cls} data-ikone={ik.motiv} style={{ "--ab": ik.farbe }}><svg className="i" viewBox="0 0 24 24" aria-hidden="true"><path d={ik.pfad} fill="currentColor" /></svg></span>;
 }
@@ -39,7 +39,7 @@ export function FadenKopfAv({ ik, wurzel }) {
   }, [wurzel]);
   return ziel ? createPortal(<AbtAv ik={ik} cls="sm km-abt-kopf" />, ziel) : null;
 }
-/** 09.11 KOMM-12 (Wilfrid : « même le Postfach doit être mieux intégré… l'ancien système doit disparaître de Team ») : l'en-tête
+/** 09.11 KOMM-12 (le propriétaire : « même le Postfach doit être mieux intégré… l'ancien système doit disparaître de Team ») : l'en-tête
  *  d'un fil Postfach ou Baustelle est CELUI de Team (.chead : retour, avatar, nom, gestes à droite) ; celui de DispoFaden est masqué. */
 export function TeamFadenKopf({ anker, av, titel, unter = "", archiviert = false, onZurueck, children = null }) {
   return <header className="chead km-fk" data-anker={anker}>

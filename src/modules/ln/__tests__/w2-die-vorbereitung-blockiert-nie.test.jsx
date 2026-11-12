@@ -3,7 +3,7 @@
 //
 //  « on doit pouvoir faire le vorbereitung et corriger les erreurs dans la
 //  suite pendant le vorbereitung..il doit plus avoir de blocage » et « on doit
-//  toujours pouvoir alles vorbereiten dans tous les cas » (Wilfrid).
+//  toujours pouvoir alles vorbereiten dans tous les cas » (le propriétaire).
 //
 //  LE CAS DE PRODUCTION : FWD, 20.10.–01.11.2026, « Funktionscode 160 → FWD:
 //  Dieser Code steht in keiner Legende des Musters » et la FA sans mètres sur

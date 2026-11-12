@@ -310,7 +310,7 @@ describe("F2 · CHAÎNE — ce que l'écran refuse, il l'explique", () => {
     // Les fixtures ne portent aucune adresse : le contrôle est donc posé sur
     // ce que l'écran PROMET, la phrase qu'il affiche, et sur les liens.
     expect(HTML).toContain("Die Privatadresse des Mitarbeiters wird nie mitgegeben.");
-    // CONCEPT DU 30.09, §4 : Wilfrid a choisi les services, « des boutons
+    // CONCEPT DU 30.09, §4 : le propriétaire a choisi les services, « des boutons
     // vers Booking, Airbnb ». Un lien externe n'est donc plus interdit ; ce
     // qui reste interdit, c'est un AUTRE domaine, et une personne dans l'URL
     // (ni son nom, ni son adresse, ni son identifiant).

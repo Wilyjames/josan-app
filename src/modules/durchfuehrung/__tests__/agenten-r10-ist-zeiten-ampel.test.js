@@ -17,7 +17,7 @@
 //  `mitZeit` sur `z.von` / `z.bis`. C'étaient donc les heures PRÉVUES qui
 //  répondent à la question « les heures réelles ont-elles été saisies ? ».
 //
-//  02.09.2026 — DÉCISION DE WILFRID, LES 245. Le REFUTATEUR avait écarté ce
+//  02.09.2026 — DÉCISION DE LE PROPRIÉTAIRE, LES 245. Le REFUTATEUR avait écarté ce
 //  défaut (« règle de fond déguisée en bug ; le point rouge PEUT se lever —
 //  une Schicht sans horaire au plan »). Re-vérifié ligne à ligne : c'est vrai,
 //  mais il se levait sur le PLAN, jamais sur le RÉEL — aucune Ist-Zeit
@@ -35,7 +35,7 @@
 //  Restait UNE surface, mesurée ce soir-là : le Wochenplan porte SA propre
 //  Ampel §5.2 et celle-là jugeait encore le réel sur l'horaire du PLAN.
 //
-//  03.09.2026, matin — WILFRID TRANCHE (Q27, docs/AUTOPILOT/V10/
+//  03.09.2026, matin — LE PROPRIÉTAIRE TRANCHE (Q27, docs/AUTOPILOT/V10/
 //  ENTSCHEIDUNGEN-31-2026-09-03.md). La seconde surface est fermée, avec une
 //  DATE DE BASCULE : `export const ISTZEIT_PFLICHT_AB="2026-09-01"` (App.jsx
 //  l.2267). Avant elle, l'ancien contrôle de format survit mot pour mot —
@@ -81,7 +81,7 @@ describe("R10 · A2 — KETTE : d'où vient l'heure que l'Ampel regarde", () => 
     expect(src).not.toMatch(/bis:\s*\(rec/);
   });
 
-  // 02.09.2026 — décision de Wilfrid, les 245. Cette assertion épinglait le
+  // 02.09.2026 — décision de le propriétaire, les 245. Cette assertion épinglait le
   // DÉFAUT : l'Ampel lisait `z.von` / `z.bis`, les heures du PLAN. Elle
   // épingle désormais la règle qui les remplace — l'Ampel va chercher le
   // relevé RÉEL dans `istZeiten`, à la clé `Einsatz.id`.
@@ -109,7 +109,7 @@ describe("R10 · A2 — KETTE : d'où vient l'heure que l'Ampel regarde", () => 
   });
 
   // ------------------------------------------------------------
-  //  DÉFAUT RÉPARÉ — 03.09.2026, WILFRID TRANCHE (Q27). LA MÊME QUESTION,
+  //  DÉFAUT RÉPARÉ — 03.09.2026, LE PROPRIÉTAIRE TRANCHE (Q27). LA MÊME QUESTION,
   //  SECONDE SURFACE, MAINTENANT FERMÉE.
   //  La réparation du 02.09 s'arrêtait à l'écran Durchführung. Le Kasten du
   //  Wochenplan porte SA propre Abschluss-Ampel §5.2 (« ✔ Vollständig »,
@@ -227,7 +227,7 @@ describe("R10 · A2 — KETTE : d'où vient l'heure que l'Ampel regarde", () => 
     expect(z.bis).toBe("15:00");
   });
 
-  // DÉFAUT RÉPARÉ — 02.09.2026, décision de Wilfrid, les 245.
+  // DÉFAUT RÉPARÉ — 02.09.2026, décision de le propriétaire, les 245.
   // Le point ROUGE « Ist-Zeiten fehlen » ne se levait jamais pour une Schicht
   // dont le PLAN portait un horaire, c'est-à-dire pour presque toutes : la
   // clôture se déclarait complète sur des heures que personne n'avait

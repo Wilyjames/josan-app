@@ -15,7 +15,7 @@
 //  contrôle lit. Deux exemplaires de la même pièce, avec deux ids et la même
 //  date d'échéance, se rappellent deux fois quand elle expire.
 //
-//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. le propriétaire a tranché la FORME
 //  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
 //  La porte prend la clef de l'envoi (`src/modules/verwaltung/repository.js:782`) et rend
 //  l'écriture déjà faite quand la clef a déjà été vue — sans erreur rendue à

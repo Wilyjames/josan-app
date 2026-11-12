@@ -17,7 +17,7 @@ Client : câblé par KOMM-7 chez A ; contrat dans `src/__tests__/team-dispo-serv
 1. `20261108270100_team_postfach_aktionen.sql` (B4) — banc `src/__tests__/komm-serveur-2/postfach-aktionen-pglite.test.js`.
    - `team_checkin_protokoll`, `team_checkin_korrigieren` : correction tracée (qui, quand, avant, après, motif), ajout seul ;
      `ma_checkin_status` n'est jamais réécrit ; la dernière correction fait foi ; aucun DELETE, aucun UPDATE de table.
-     **La correction ne nourrit PAS la paie aujourd'hui** (state:anwesen / state:ist non touchés) : un pont vers la paie demande Wilfrid.
+     **La correction ne nourrit PAS la paie aujourd'hui** (state:anwesen / state:ist non touchés) : un pont vers la paie demande le propriétaire.
    - `team_abwesenheit_erfassen` : krank | abwesend, « eingereicht », quelle buero, kanal team_postfach. Le droit est celui
      de r32 (domaine abwesenheit ou zeitbefund : `app_state_feld_halt`) : aucun droit neuf ; un drole sans ce domaine reçoit 42501.
      Chevauchement → konflikt, rien n'est écrit ; version optimiste (PT409).

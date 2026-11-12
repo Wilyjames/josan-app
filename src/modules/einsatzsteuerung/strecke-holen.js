@@ -3,7 +3,7 @@
 //
 //  CE CODE N'EST PAS NEUF. Il vivait dans `GeoLauf.jsx`, à l'intérieur d'un
 //  composant, et il y était le seul endroit de la maison qui sache dire
-//  D'OÙ vient un kilomètre. Wilfrid ayant tranché que le relevé fait depuis
+//  D'OÙ vient un kilomètre. le propriétaire ayant tranché que le relevé fait depuis
 //  l'écran Unterkunft s'enregistre (clause 341), il fallait ce même savoir à
 //  un second endroit. Deux copies du même fait divergent au premier
 //  correctif : il déménage donc ici, et les deux écrans l'appellent.

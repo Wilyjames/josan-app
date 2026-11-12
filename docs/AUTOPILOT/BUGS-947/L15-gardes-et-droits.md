@@ -16,7 +16,7 @@ Les droits d'ecriture de `app_state` ne sont appliques que cote client
 (`torwache.js:78`) ; la RLS de la migration `20261007050000` lignes 55 a 63 ne
 restreint que lohn et verwaltung. Tout le reste passe. Il faut une migration qui
 applique la matrice cote serveur. **Tu ecris la migration, tu ne l'appliques pas**
-a la base : Wilfrid la joue lui-meme.
+a la base : le propriétaire la joue lui-meme.
 
 **5 bugs de la partie D** (MEDIUM 3, LOW 2) **+ 22 constats de la partie B** en annexe.
 

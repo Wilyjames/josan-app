@@ -12,7 +12,7 @@ import { aufschubMerken, aufschubNeu, AUFSCHUB_KEY } from "../../../lib/smart/au
 const AUFGABE = { id: "ln_fehlt:3", stand: "offen", anzahl: 1, schwere: "warn" };
 const EINTRAG = () => aufschubNeu({
   aufgabe: AUFGABE, art: AUFSCHUB_ART.ABGELEHNT, grund: "Nicht so",
-  wer: "Wilfrid", jetzt: "2026-10-16T09:00:00.000Z",
+  wer: "le propriétaire", jetzt: "2026-10-16T09:00:00.000Z",
 });
 
 /** Un stockage dont la lecture echoue, et qui compte ce qu'on lui ecrit. */

@@ -1,6 +1,6 @@
 // ============================================================
 //  10.11.2026 · KOMM-12 · lot ⑦ — « c'est les noms et prénoms qui doivent être dans les chats, pas les coupures d'e-mail »
-//  (Wilfrid, capture du fil Alle : « Roidedieu »). Côté écran :
+//  (le propriétaire, capture du fil Alle : « Roidedieu »). Côté écran :
 //   ① namenAus ne garde que des noms (jamais une adresse, jamais du vide) ; nameFuer retombe sur le nom d'avant ;
 //   ② Alle et les groupes affichent le nom complet du serveur ; dans un groupe, plus seulement le prénom ;
 //   ③ sans migration ou en démo : null — l'écran garde les noms d'avant.

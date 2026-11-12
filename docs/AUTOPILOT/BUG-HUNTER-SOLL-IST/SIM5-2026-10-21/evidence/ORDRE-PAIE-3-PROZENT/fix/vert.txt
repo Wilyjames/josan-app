@@ -64,7 +64,7 @@
 
    MUTATION 2 -- on ARRONDIT au lieu de tronquer  Math.round(n*10)
         9 failed (9)                   -- les neuf clauses tombent, ① la premiere.
-                                          L ordre de Wilfrid (6,59 = 6,5) est tenu
+                                          L ordre de le propriétaire (6,59 = 6,5) est tenu
                                           de bout en bout, pas seulement en surface.
 
    src/lib/lohn.js restaure a l identique apres chaque mutation : 3 pour 3, hunks

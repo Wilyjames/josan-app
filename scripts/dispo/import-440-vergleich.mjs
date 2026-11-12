@@ -1,7 +1,7 @@
 // ============================================================
 //  WORTLAUT 440 : L'IMPORT DE L'ÉCRAN CONTRE LE REMPLACEMENT DE 23 H 28.
 //
-//  Wilfrid, le 07.10.2026 : « n oublie pas aussi d adapter l import du
+//  le propriétaire, le 07.10.2026 : « n oublie pas aussi d adapter l import du
 //  einsatzplannung par rapport au fichier excel que j ai mis ici.. ». La
 //  clause dit aussi que l'import DEPUIS L'ÉCRAN rend pour les KW 41 et 42 les
 //  mêmes Kästen que le remplacement de la clause 433, fait à 23 h 28 par

@@ -26,7 +26,7 @@ import { lnRepository } from "../../../modules/ln/repository.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { sGet } from "../../../lib/storage.js";
 
-const MASTER = "VT10F-Master · Wilfrid Nya";
+const MASTER = "VT10F-Master · le propriétaire";
 const CHEFIN = "VT10F-Chefin · Anke Ludwig";
 
 beforeAll(async () => {

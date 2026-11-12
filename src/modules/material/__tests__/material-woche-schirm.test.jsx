@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · RÉCAPITULATIF DE LA SEMAINE — MATERIAL, l'écran.
-//  HOTFIX-FLOTTE, complément 2 de Wilfrid, point 4. Lecture seule.
+//  HOTFIX-FLOTTE, complément 2 de le propriétaire, point 4. Lecture seule.
 //  TOUTES LES DONNÉES SONT FICTIVES.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";

@@ -1,6 +1,6 @@
 ---
 name: bancs-deux-etages
-description: Exigence Wilfrid 15.08 — tout banc n<NNN> a DEUX étages (UNIT + KETTE) ; la transversalité prime ; campagne v4 avec chaînes K1..K12 et matrice de couverture
+description: Exigence le propriétaire 15.08 — tout banc n<NNN> a DEUX étages (UNIT + KETTE) ; la transversalité prime ; campagne v4 avec chaînes K1..K12 et matrice de couverture
 metadata: 
   node_type: memory
   type: feedback
@@ -8,7 +8,7 @@ metadata:
   modified: 2026-08-16T09:42:46.373Z
 ---
 
-Le 15.08.2026, pendant la campagne TEST-ULTIME, Wilfrid a rejeté un banc
+Le 15.08.2026, pendant la campagne TEST-ULTIME, le propriétaire a rejeté un banc
 qui ne jouait que son module : « le test doit en même temps tester le module
 et en même temps tester son interaction avec les autres modules », puis
 « tout les modules, tout les fonctions doivent être testés, surtout la
@@ -30,9 +30,9 @@ RESERVE écrite. Premier banc conforme, toujours en place :
 src/lib/__tests__/n155-keine-rolle-ohne-sitzung.test.js.
 
 **Où vivent les documents, après la désinstallation du 16.08.2026.** Ce
-jour-là, Wilfrid a fait retirer le paquet AUTOPILOT v5.4 et, dans la foulée,
+jour-là, le propriétaire a fait retirer le paquet AUTOPILOT v5.4 et, dans la foulée,
 toute la documentation de campagne. `docs/TEST-ULTIME/` a été **restauré**
-aussitôt (`git checkout 99ae5a4 -- docs/TEST-ULTIME/`) et Wilfrid a demandé
+aussitôt (`git checkout 99ae5a4 -- docs/TEST-ULTIME/`) et le propriétaire a demandé
 qu'on l'y laisse : SZENARIEN.md (ledger des verdicts TESTS 1..100),
 LECONS-ET-OUTILS.md, ABDECKUNG.md et les autres registres sont en place.
 

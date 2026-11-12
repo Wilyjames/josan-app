@@ -1,5 +1,5 @@
 // ============================================================
-//  VT10F · DEUX MOTS DE WILFRID (10.09.2026, 02 h 30), FIGÉS EN BANC.
+//  VT10F · DEUX MOTS DE LE PROPRIÉTAIRE (10.09.2026, 02 h 30), FIGÉS EN BANC.
 //
 //  « l'application doit pouvoir s'actualiser sans demander l'avis d'un
 //    utilisateur » — cahier §11 CLIENT-UPDATE : la nouvelle version est

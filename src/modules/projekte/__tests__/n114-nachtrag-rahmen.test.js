@@ -130,7 +130,7 @@ describe("n°114 · un avenant accordé élargit le cadre", () => {
 //  LES CONSÉQUENCES — ce qui LISAIT le mauvais cadre.
 // ------------------------------------------------------------
 describe("n°114 bis · plus personne ne réclame un avenant déjà signé", () => {
-  // n°116 (13.08, décision Wilfrid) : le budget a QUITTÉ la liste des
+  // n°116 (13.08, décision le propriétaire) : le budget a QUITTÉ la liste des
   // candidats. Ces trois cas gardent la frontière — l'alerte survit, le
   // bouton « Als Nachtrag erfassen » a disparu.
   it("⑧ le budget ne fabrique plus de candidat, élargi ou pas", () => {

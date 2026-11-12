@@ -15,7 +15,7 @@
 #  11 journal du superviseur, chaque decision ecrite.
 #
 #  Ce script ne s'installe pas lui-meme : install-moteur.ps1 est le
-#  geste de Wilfrid.
+#  geste de le propriétaire.
 #
 #  OU EN EST LA MAISON, AU MATIN DU 03.09.2026, ETAT FINAL (l'en-tete se
 #  met a jour, il ne s'efface pas ; l'etat d'avant est garde entre
@@ -43,12 +43,12 @@
 #  Les modeles ne bougent pas : opus juge, sonnet mesure ; RIEN ici
 #  n'utilise Fable.
 #  03.09 — LES 31 REGLES NE SONT PLUS UNE ATTENTE : ELLES SONT TRANCHEES ET
-#  POSEES. Wilfrid a repondu en bloc (« toutes ont comme reponse ta
+#  POSEES. le propriétaire a repondu en bloc (« toutes ont comme reponse ta
 #  recommandation ») et 15 agents d'implementation les ont cablees ce matin
 #  (ENTSCHEIDUNGEN-31-2026-09-03.md ; migrations 20260903031700, 090000,
 #  091000, 092000 — garde des migrations VERTE a 57, empreinte des droits
 #  e1334423811b). Ce que cela change ICI, et rien de plus : un worker ne
-#  rencontre plus de regle « en attente de Wilfrid », il mesure la regle
+#  rencontre plus de regle « en attente de le propriétaire », il mesure la regle
 #  NOUVELLE ; le tail d'un tick sain peut donc citer ces decisions sans
 #  qu'aucune borne de ce script ne s'y appuie. Un BLOCKED reste un BLOCKED :
 #  la serie le met de cote (Wortlaut 186), jamais en ECHEC.
@@ -103,7 +103,7 @@ function ClaudeCli {
   # l'installation dite « native » (~\.local\bin\claude.exe), que cette
   # fonction ne regardait pas, tandis que les dossiers versionnes de MSIX et
   # de Roaming gardent les anciennes versions cote a cote sans jamais en
-  # recevoir de neuve. Chaque mise a jour faite par Wilfrid aurait donc
+  # recevoir de neuve. Chaque mise a jour faite par le propriétaire aurait donc
   # profite a tout le monde SAUF au moteur, en silence, indefiniment.
   #
   # C'est aussi la seule des trois qui se tient a jour toute seule : les
@@ -142,7 +142,7 @@ function RondeSichern {
 #     L'ERREUR AVANT DE CONTINUER. Rendu possible par le Wortlaut 181
 #     (Q19, le moteur se connecte seul) : quand le profil V10 n'a plus
 #     de session, la serie ne pose plus SEULEMENT le drapeau et
-#     n'attend plus SEULEMENT Wilfrid - elle tente d'abord le coffre.
+#     n'attend plus SEULEMENT le propriétaire - elle tente d'abord le coffre.
 #     Rend { vivante, reparee } - reparee = une session MORTE vient
 #     d'etre reconstruite (donc la retentative peut sauter l'attente) ;
 #     une session DEJA vivante (reparee=false) ne le peut pas, sinon un
@@ -201,7 +201,7 @@ MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null
 $fehlerFolge = 0
 
 # ============================================================
-#  LE POOL DE MESUREURS (Wortlaut 187, 28.08). Decision de Wilfrid :
+#  LE POOL DE MESUREURS (Wortlaut 187, 28.08). Decision de le propriétaire :
 #  « fait donc le parallelisme », « va a 5 woker », « voire 6 worker »,
 #  « je ne veux pas que la limite de la ram soit berucksictigt ».
 #
@@ -365,7 +365,7 @@ function PoolPflegen {
   # DEUX fois : ici, avec le nombre 48 ECRIT EN DUR sous un commentaire qui
   # renvoyait pourtant a MESSUNGEN_JE_TAG_MAX, et dans pool-plan (moteur-cli),
   # qui freine sur la vraie constante avec le compte qu'on lui passe. Deux
-  # plafonds pour un seul fait : le jour ou Wilfrid change la constante, ce
+  # plafonds pour un seul fait : le jour ou le propriétaire change la constante, ce
   # 48-ci ne l'apprend pas et c'est LUI qui decide, puisqu'il decide en
   # premier. Le PowerShell garde ce qu'il sait faire — MESURER le monde — et
   # la decision reste ou vit la logique : on passe le compte, on LIT
@@ -373,7 +373,7 @@ function PoolPflegen {
   # fois par quart d'heure (un frein n'est pas une panne).
   $heute = Get-Date -Format "yyyyMMdd"
   $lancesHeute = @(Get-ChildItem -Path $Maison -Filter "mesureur-*-$heute-*.log" -ErrorAction SilentlyContinue).Count
-  # 02.09 : la machine est LUE avant de lancer (decision de Wilfrid, revisee
+  # 02.09 : la machine est LUE avant de lancer (decision de le propriétaire, revisee
   # sur mesure : 7,2 Go, 5 % libres, 87 % des ticks sans ecran). Les
   # navigateurs d'abord, la memoire ensuite (K-0183) — la regle vit dans
   # logik.mjs (zusatzNachSpeicher), ici on ne fait que mesurer.
@@ -425,7 +425,7 @@ function PoolPflegen {
     if (-not (Test-Path $doss)) { Log "POOL: pas de dossier instruit pour $r - saute (motif ecrit, jamais un silence)."; continue }
     # 2. son couloir de profil, refait a neuf — SANS LA SESSION DU MAITRE.
     # 03.09 (soir) — K-1715 §2 : LE POOL NE DERIVE PLUS LE MAITRE. Chaque
-    # couloir etait une COPIE du profil Chrome de Wilfrid, session vivante
+    # couloir etait une COPIE du profil Chrome de le propriétaire, session vivante
     # comprise ; Supabase fait TOURNER le refresh token (rotation avec
     # detection de reutilisation), donc la premiere copie qui relevait le
     # jeton deconnectait le maitre ET toutes les autres copies. C'est la
@@ -494,7 +494,7 @@ while ($true) {
   $ein = MoteurCli "einlesen" @() $null
   try { $einR = $ein.out | ConvertFrom-Json; if ($einR.versetzt -gt 0) { Log "INGESTION: $($einR.versetzt) fait(s) verses au registre, $($einR.doppelt) doublon(s) absorbes." } } catch { }
 
-  # AUCUNE MESURE NE S'IGNORE (29.08, ordre de Wilfrid). Les mises de
+  # AUCUNE MESURE NE S'IGNORE (29.08, ordre de le propriétaire). Les mises de
   # cote murissent et reviennent SEULES dans la file : sans ce geste,
   # elles y restaient pour toujours (cinq en attente, dont une depuis
   # 4 h 30, avec une condition de reprise que personne ne relisait).
@@ -526,7 +526,7 @@ while ($true) {
     # Le second se signale au Bureau, une seule fois -- le drapeau n'est
     # pas repose a chaque tour, sinon il devient du bruit et on cesse de
     # le lire. Le moteur ne s'arrete PAS : le reset final est la decision
-    # de Wilfrid, pas la sienne.
+    # de le propriétaire, pas la sienne.
     if ($arbeit -and $arbeit.beendet) {
       if (-not $script:FinAnnoncee) {
         Set-Content $Drapeau "CAMPAGNE TERMINEE.`r`n`r`nMotif : $($arbeit.grund)`r`n`r`nPlus aucun Revier ne reste a mesurer et l'epreuve finale des migrations est passee au second tour (SEC).`r`n`r`nLe moteur NE S'ARRETE PAS et ne remet rien a zero : le reset final est ta decision. Il continue a veiller -- si un fait nouveau entre au registre, il le reprendra.`r`n`r`nJournal : $Journal" -Encoding utf8
@@ -704,7 +704,7 @@ while ($true) {
       }
       "BLOCKED" {
         # n363 : le worker s'est declare BLOQUE. Ce n'est pas un echec du
-        # moteur, c'est un fait qui demande WILFRID : le drapeau porte le
+        # moteur, c'est un fait qui demande LE PROPRIÉTAIRE : le drapeau porte le
         # MOTIF, jamais un message general. L'attente croit comme apres un
         # echec (5/15/45) et la ronde continue seule - le 24 h/24 ne
         # s'arrete pas pour un blocage, il se signale.
@@ -747,7 +747,7 @@ while ($true) {
         # n'a pas abouti sort de la file AVEC SON MOTIF, et la serie prend
         # le suivant dans la seconde - plus d'attente 5/15/45 sur un
         # dossier qui reviendrait de toute facon en tete au tick suivant.
-        # Le drapeau reste pose : Wilfrid voit, mais les tests continuent.
+        # Le drapeau reste pose : le propriétaire voit, mais les tests continuent.
         Set-Content $Drapeau "Le moteur a MIS UN DOSSIER DE COTE et a continue.`r`n`r`nMotif : $motif`r`n`r`nRien n'est perdu : le fait reste au registre, visible, et revient dans la file des que sa cause disparait ou que tu reponds.`r`n`r`nJournal du worker : $ausLog" -Encoding utf8
         if ($arbeit.id) {
           # 03.09 : la reponse de « beiseite » etait rangee dans $bs et jamais

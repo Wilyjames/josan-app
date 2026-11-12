@@ -360,7 +360,7 @@ cela se vérifie sans rejouer.
   Propriétaire **M4/K12**.
 - **NOTIFICATION** (12-03:33) : la preuve dit `erwartet: "refus"`, `erhalten: "ok"` — **la porte n'a
   pas refusé**, et l'avis mesuré est l'avis normal d'une demande acceptée. Le refus attendu est
-  nommé par la fiche (« SB-VT 2604 · TÜV abgelaufen seit 03.12.2026 », décision n°11 de Wilfrid) et
+  nommé par la fiche (« SB-VT 2604 · TÜV abgelaufen seit 03.12.2026 », décision n°11 de le propriétaire) et
   `tuevTor` interroge `tuevSperreVon(anfrage.fahrzeugId)`, qui sort sur `if (!fzId) return null`.
   Le geste nomme la voiture par sa **plaque**, jamais par son identifiant. Joué dans les deux sens :
   avec `fahrzeugId` la porte refuse avec le mot exact de la fiche ; avec la seule plaque elle

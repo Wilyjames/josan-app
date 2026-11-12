@@ -120,7 +120,7 @@ export const probe = {
       ["Verlauf (demo)", "VerlaufView demo", "journal demo peuple, >= 6 lignes"],
     ];
     for (const [module, ou, attendu] of cellulesNonJouees) {
-      o.mesure(`s92_cellule_${module.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`, { non_jouee: true, geste_global: "Demo globale interdite par Wilfrid (04.09.2026)", ou, attendu });
+      o.mesure(`s92_cellule_${module.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`, { non_jouee: true, geste_global: "Demo globale interdite par le propriétaire (04.09.2026)", ou, attendu });
     }
     o.ok(true, `[ACTE] ${cellulesNonJouees.length} cellules du tableau d'impact necessitent trois navigateurs EN DEMO avec temps reel entre eux (geste global interdit, partage entre 5 voies actives) — marquees "non jouee : geste global", pas SANS_MESURE`);
   },

@@ -254,7 +254,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               {"Noch bei mir (" + mein.length + ")"}
             </h3>
           </div>
-          {/* 09.11 MA-DESIGN-2c (Wilfrid en prod : « carte creuse ») : rien chez le MA → un état vide soigné, pas une carte creuse. */}
+          {/* 09.11 MA-DESIGN-2c (le propriétaire en prod : « carte creuse ») : rien chez le MA → un état vide soigné, pas une carte creuse. */}
           {!mein.length ? (
             <div className="mxb3-leer" data-anker="ma-material-leer">
               <span className="mx-tic" aria-hidden="true">

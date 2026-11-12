@@ -8,7 +8,7 @@
 //  `fix/ABW-FUHRPARK-02.md`, commit 0c0729ded). Ces cinq-ci ont été trouvés
 //  par la recherche de famille qu'ordonnait le brief d'O6, et la décision du
 //  coordinateur de 14 h 45 (point 7) les avait laissés en candidats.
-//  **Wilfrid a demandé explicitement de les corriger aussi**, ce qui lève ce
+//  **le propriétaire a demandé explicitement de les corriger aussi**, ce qui lève ce
 //  point 7 — « elles sont réversibles d'un mot de lui » (CONSIGNES §0 bis).
 //  Aucun écran n'a montré de perte ici : ce qui est corrigé, c'est une cause
 //  identique, déjà prouvée, sur un motif identique.

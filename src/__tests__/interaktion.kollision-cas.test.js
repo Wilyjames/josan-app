@@ -1,7 +1,7 @@
 // ============================================================
 //  DEUX NAVIGATEURS, UNE SEULE TABLE — le compare-and-swap (06.08.2026).
 //
-//  Wilfrid : « tu peux faire de tel en sorte que même si tout passe par une
+//  le propriétaire : « tu peux faire de tel en sorte que même si tout passe par une
 //  seule table qu'il y ai pas de collision ».
 //
 //  Le défaut : chaque écriture est un cycle LIRE → MODIFIER → ÉCRIRE sur

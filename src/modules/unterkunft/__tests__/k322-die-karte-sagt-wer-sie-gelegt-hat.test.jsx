@@ -6,7 +6,7 @@
 //  celui qu'elle compose, « 5 Tage in Folge … · Ruhezeit … (ArbZG: 11 h) »,
 //  que personne n'aurait tapé —, et l'écran l'étiquetait « von Hand ».
 //
-//  C'EST LE CONTRAIRE DE LA CLAUSE 322. Wilfrid : « le prüfung se fait
+//  C'EST LE CONTRAIRE DE LA CLAUSE 322. le propriétaire : « le prüfung se fait
 //  automatiquement et selectionne les canditats.. ensuite un examen se fait
 //  humainement ». L'examen commence par savoir QUI propose : une fiche posée
 //  par un responsable se discute avec lui, une fiche posée par la machine se

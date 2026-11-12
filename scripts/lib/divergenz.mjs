@@ -8,7 +8,7 @@
 //  qui publie les deux. Le 24.09 quelqu'un a pris la courte : à 14 h 12 la
 //  production servait index-B1m_uECL.js pendant que le staging restait sur
 //  index-CHFQuPkj.js, un paquet de plusieurs heures plus ancien. Ordre de
-//  Wilfrid, le même jour : « ca ne doit plus diverger ».
+//  le propriétaire, le même jour : « ca ne doit plus diverger ».
 //
 //  POURQUOI CELA COMPTE. Un staging en retard ne ment pas seulement sur
 //  lui-même : il ment sur toutes les preuves qu'on y prend. Une porte mesurée

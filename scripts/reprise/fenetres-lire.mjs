@@ -1,5 +1,5 @@
 // Lit les transcriptions des autres sessions de ce projet (JSONL) et en tire :
-// le premier message de Wilfrid, les derniers messages de Wilfrid, le dernier
+// le premier message de le propriétaire, les derniers messages de le propriétaire, le dernier
 // texte de l'assistant, la branche git si elle apparaît. Lecture seule.
 import { readFileSync } from "node:fs";
 const D = "C:/Users/wilfr/.claude/projects/C--Users-wilfr-josan-app/";
@@ -24,11 +24,11 @@ for (const id of IDS) {
   const titre = (msgs.find((m) => m.type === "summary") || {}).summary || "";
   console.log("\n==================== " + id);
   console.log("titre:", titre, "| cwd:", cwd, "| branche:", branche);
-  console.log("de", premier && premier.timestamp, "à", dernier && dernier.timestamp, "|", msgs.length, "lignes,", users.length, "messages de Wilfrid");
+  console.log("de", premier && premier.timestamp, "à", dernier && dernier.timestamp, "|", msgs.length, "lignes,", users.length, "messages de le propriétaire");
   const uTextes = users.map(texte).map((t) => t.replace(/\s+/g, " ").trim()).filter((t) => t && !t.startsWith("<"));
-  console.log("-- PREMIERS messages de Wilfrid :");
+  console.log("-- PREMIERS messages de le propriétaire :");
   uTextes.slice(0, 3).forEach((t) => console.log("   « " + t.slice(0, 260) + " »"));
-  console.log("-- DERNIERS messages de Wilfrid :");
+  console.log("-- DERNIERS messages de le propriétaire :");
   uTextes.slice(-4).forEach((t) => console.log("   « " + t.slice(0, 260) + " »"));
   console.log("-- DERNIER texte de l'assistant :");
   const dt = assist.length ? texte(assist[assist.length - 1]).replace(/\s+/g, " ").trim() : "";

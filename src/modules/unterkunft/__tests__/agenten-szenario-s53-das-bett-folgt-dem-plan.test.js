@@ -28,9 +28,9 @@
 //  periode couvrante d'un AUTRE logement (l'homme a demenage) ». La porte
 //  jour-par-jour demenageait ; le formulaire « einquartieren » empilait.
 //
-//  DOCTRINE TENUE, CITEE : REGLE 15 (Wilfrid, 04.09) — « alerte, jamais
+//  DOCTRINE TENUE, CITEE : REGLE 15 (le propriétaire, 04.09) — « alerte, jamais
 //  blocage ». Le second sejour est ECRIT (①). On ne fabrique pas un refus
-//  que Wilfrid a explicitement ecarte pour le lit doublé ; on donne au
+//  que le propriétaire a explicitement ecarte pour le lit doublé ; on donne au
 //  double loyer la meme phrase, et les memes portes que S98 a ouvertes :
 //    ② le repository REND le conflit avec le sejour,
 //    ③ il l'ECRIT au Verlauf et le SONNE au profil unterkunft,

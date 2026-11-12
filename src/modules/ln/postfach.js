@@ -516,7 +516,7 @@ function dossierAusDokument(kette, { kastenIdx }) {
     freigabe: freigabe ? { am: freigabe.am, von: freigabe.von, version: freigabe.version } : null,
     zuordnungZuletzt: zuordnung,
     // 08.10.2026 · Wortlaut 451 : seule la pièce sortie sur l'original de
-    // Wilfrid est une pièce de ce dossier (`nurOriginal.js`, la règle commune
+    // le propriétaire est une pièce de ce dossier (`nurOriginal.js`, la règle commune
     // aux trois catégories). Une pièce du système reste au magasin, hors de la
     // liste, et le dossier le dit (`ausgabeAusserKategorie`).
     ausgabe: vomSystemErzeugt(dok) ? null : dok.ausgabe,
@@ -1214,7 +1214,7 @@ export function dossierAbgelehnt(d) {
 /**
  *  `einheitRegeln` — LA RÈGLE CLIENT/MODÈLE QUI FIXE L'UNITÉ DU LN, quand
  *  quelqu'un l'a posée : `{ [kunde]: "Schicht" | "Schichtgruppe" | "Zeitraum" }`.
- *  C'est un arbitrage de Wilfrid (§15, « l'unité de LN attendue par
+ *  C'est un arbitrage de le propriétaire (§15, « l'unité de LN attendue par
  *  client/modèle ») : ce fichier ne la décide pas. Tant qu'elle manque, ou
  *  qu'une seule attente confirmée n'a pas de règle, ou qu'une règle parle
  *  d'une autre unité que l'attente, le TAUX reste « nicht gemessen » — « les

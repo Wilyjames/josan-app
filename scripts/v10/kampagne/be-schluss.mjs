@@ -1,12 +1,12 @@
 // ============================================================
 //  LE CONDUCTEUR DE LA SEQUENCE FINALE DU BLOC BE (24.09.2026).
 //
-//  POURQUOI IL EXISTE. Ordre de Wilfrid du 24.09, 04 h 30 : « fais tout pour
+//  POURQUOI IL EXISTE. Ordre de le propriétaire du 24.09, 04 h 30 : « fais tout pour
 //  avoir 100 % de Seitenabdeckung ». Une vingtaine de fonctions des 469 ne
 //  se prouvent qu en detruisant le monde de la campagne VT2609 (restaurer,
 //  vider le Verlauf, remettre les tableaux a zero, liberer le stockage des
 //  LN, rouvrir septembre, basculer la Sperrregel de toute la maison...).
-//  Wilfrid a leve le 23.09 l ordre du 13.09 (« ne pas effacer les donnees
+//  le propriétaire a leve le 23.09 l ordre du 13.09 (« ne pas effacer les donnees
 //  de test ») pour UNE sequence, sur le staging SEULEMENT :
 //
 //      photo A  ->  gestes irreversibles ou destructeurs  ->  restauration de A
@@ -63,7 +63,7 @@
 //      A : ALARME (code 5), et la marche a suivre a la main.
 //
 //   D. LES DESTRUCTEURS DE TABLES, SUR LE STAGING SEULEMENT, SOUS LA PHOTO A
-//      DES TABLES (decision de Wilfrid du 24.09, « Oui, staging seul », photo
+//      DES TABLES (decision de le propriétaire du 24.09, « Oui, staging seul », photo
 //      A avant et restauration apres, jamais en production). La photo A de
 //      l app ne porte que le magasin ; `master-backfill-tables` (PREMIER
 //      destructeur : il lit le magasin entier) et `master-werksreset`
@@ -193,7 +193,7 @@ export const nenntProduktion = (text) => PRODUKTION.test(String(text || "")) || 
 // ------------------------------------------------------------
 export const PHOTO = "master-backup-herunterladen";
 /** Les destructeurs du master, dans l ordre impose : le BACKFILL d abord
- *  (24.09, decision de Wilfrid : il recopie le magasin dans les tables, et
+ *  (24.09, decision de le propriétaire : il recopie le magasin dans les tables, et
  *  il le lit ENTIER avant que les autres ne le vident ; il n ecrit que des
  *  tables, que la photo A des tables rend), puis la reouverture de septembre
  *  et son point de retour (la reouverture exige que le panneau de septembre
@@ -220,7 +220,7 @@ export const KONTROLLE = ["master-lupe-datei"];
  *  reste : une ancre qu aucun retour ne rend y retournerait. */
 export const NIE_ANKER = [];
 /** Les DESTRUCTEURS DE TABLES, que la fenetre joue sur le STAGING SEULEMENT
- *  (decision de Wilfrid du 24.09, « Oui, staging seul », photo A avant et
+ *  (decision de le propriétaire du 24.09, « Oui, staging seul », photo A avant et
  *  restauration apres), sous la photo A des tables (regle D). Sur tout autre
  *  hote, ils sont refuses comme NIE_ANKER. */
 export const NUR_STAGING_ANKER = ["master-backfill-tables", "master-werksreset"];
@@ -249,7 +249,7 @@ export const TABELLEN_SQL = "select public.betriebsdaten_zaehlen() as z";
  *  `nehmen` et `zurueck` ecrivent (au staging seul : les fonctions refusent
  *  tout autre cluster) ; `pruefen` lit. Le conducteur n appelle JAMAIS
  *  `photo_nehmen(true)` (le remplacement d une photo pas rendue dont les
- *  tables ont bouge) : c est un geste de Wilfrid, a la main.
+ *  tables ont bouge) : c est un geste de le propriétaire, a la main.
  *
  *  LE BUDGET DE DUREE, POSE PAR LA REQUETE ELLE MEME. Les trois portes sont
  *  chacune UNE instruction qui touche les 205 tables de la photo (verrous,
@@ -641,7 +641,7 @@ export function planPruefen(schritte, ktx) {
     else if (profilVon.get(s.anker) !== s.profil) f.push(`${w} : l ancre appartient au profil « ${profilVon.get(s.anker)} » dans BE-PLAN.json`);
     if (NIE_ANKER.includes(s.anker)) f.push(`${w} : ${s.anker} ne se joue JAMAIS dans la fenetre de la sequence finale`);
     else if (verb.anker.includes(s.anker)) {
-      f.push(`${w} : ${s.anker} ne se joue que sur le staging (${STAGING_HOST}), JAMAIS sur « ${host || "un hote non dit"} » : decision de Wilfrid du 24.09, staging seulement`);
+      f.push(`${w} : ${s.anker} ne se joue que sur le staging (${STAGING_HOST}), JAMAIS sur « ${host || "un hote non dit"} » : decision de le propriétaire du 24.09, staging seulement`);
     }
     const r = rolleVon(s);
     if (!ROLLEN.includes(r)) f.push(`${w} : role « ${r} » inconnu (${ROLLEN.join(", ")})`);
@@ -1224,7 +1224,7 @@ export function sequenzSpielen(schritte, io, { weiter = false, modus = "voll", l
         }
       }
       const fehlt = io.pupitreFehlt(s);
-      if (fehlt.length) { saute(s, `variable(s) du pupitre absente(s) : ${fehlt.join(", ")} (decision de Wilfrid) : etape non jouee`); continue; }
+      if (fehlt.length) { saute(s, `variable(s) du pupitre absente(s) : ${fehlt.join(", ")} (decision de le propriétaire) : etape non jouee`); continue; }
       if (s.nur_offen && io.schonPass(s)) { saute(s, "deja PASS au registre de son profil (« nur_offen ») : rien a prouver de plus"); continue; }
       // REGLE D ② : devant un destructeur de tables, la porte du conducteur,
       // rejouee a cet instant, la base relue. Fermee, l etape n est pas
@@ -1786,7 +1786,7 @@ if (process.argv[1] && /be-schluss\.mjs$/.test(process.argv[1])) {
     console.error("   1. relire, sans rien ecrire : node scripts/v10/kampagne/be-schluss.mjs --tabellen-lesen");
     console.error("   2. rejouer le retour (et lui seul si le magasin est deja rendu) : node scripts/v10/kampagne/be-schluss.mjs --ja-ich-will <empreinte> --nur-restauration");
     console.error("   NE PAS cliquer « ↶ Stand vor letztem Reset wiederherstellen », NE PAS appeler wiederherstellung_tabellen : elle ne rend pas les tables fidelement (BE-SCHLUSS.md).");
-    console.error("   Un orphelin (23503) nomme la clef et la table : une ligne nee pendant la fenetre, hors de la photo, tient une ligne que le retour retirerait ; c est a Wilfrid d en decider.");
+    console.error("   Un orphelin (23503) nomme la clef et la table : une ligne nee pendant la fenetre, hors de la photo, tient une ligne que le retour retirerait ; c est a le propriétaire d en decider.");
   };
   if (aus.code === 5 && /^TABLES/.test(String(aus.alarm || "")) && aus.restauriert) {
     console.error(`\nALARME : ${aus.alarm}.`);

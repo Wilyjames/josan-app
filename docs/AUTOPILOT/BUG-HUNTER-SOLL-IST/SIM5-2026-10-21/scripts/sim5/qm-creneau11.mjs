@@ -3,7 +3,7 @@
 // s'arrêter si différent d'index-Bm9QYjqY.js ; (2) Soll du chapitre 21-22
 // (reprise rapide : postfach/Checkliste sur A/B/C, abweichungen) ; (3) clause
 // 244 (déjà prouvée en code — confirmation écran si le temps le permet) ;
-// (4) ordre de Wilfrid 21h05 : âge des demandes Urlaub/Tankanfragen visible
+// (4) ordre de le propriétaire 21h05 : âge des demandes Urlaub/Tankanfragen visible
 // pour qm + geste « Nachfassen » — à VÉRIFIER, probablement absent (A14-like,
 // pas encore construit par O6, droits "antr"/"fuel" eux-mêmes en cours
 // d'octroi). Une 503/429/requête pendante -> BLOCKED_ENV avec preuve, on
@@ -76,7 +76,7 @@ const attendre = async (page, timeoutMs = 45000) => {
     out.abweichungen_extrait = (await texte(c.page)).slice(0, 500);
     await c.page.screenshot({ path: join(dir, "2-abweichungen.png"), fullPage: true }).catch(() => {});
 
-    // --- Ordre Wilfrid 21h05 : âge/Nachfassen sur Tankanfragen (/fuel, deja autorise a qm) ---
+    // --- Ordre le propriétaire 21h05 : âge/Nachfassen sur Tankanfragen (/fuel, deja autorise a qm) ---
     const navFuel = await navigieren(c.page, "/fuel");
     out.nav_fuel = navFuel;
     await attendre(c.page, 30000);
@@ -92,7 +92,7 @@ const attendre = async (page, timeoutMs = 45000) => {
     }).catch((e) => ({ erreur: e.message }));
     await c.page.screenshot({ path: join(dir, "3-fuel.png"), fullPage: true }).catch(() => {});
 
-    // --- Ordre Wilfrid 21h05 : acces Urlaub (/antr, PAS dans l'allow qm actuel - a confirmer) ---
+    // --- Ordre le propriétaire 21h05 : acces Urlaub (/antr, PAS dans l'allow qm actuel - a confirmer) ---
     const navAntr = await navigieren(c.page, "/antr");
     out.nav_antr = navAntr;
     await attendre(c.page, 20000);

@@ -128,7 +128,7 @@ import { namensWaechter } from \"../modules/verlauf/baustellenName.js\";
 // Les deux décisions — quel fait, et qui de la cloche ou du journal en
 // dépend — vivent dans schichtZeit.js, avec leur banc.
 import { zeitWaechter, schichtAenderungsPlan } from \"../modules/verlauf/schichtZeit.js\";
-// 05.09.2026 · décision 25 de Wilfrid — la semaine courante manquante se
+// 05.09.2026 · décision 25 de le propriétaire — la semaine courante manquante se
 // CRÉE et l'écran y saute. La règle est pure (elle se mesure sans DOM).
 // 24.09.2026 — L'ÉCRITURE A QUITTÉ CE FICHIER. Elle tenait en six lignes au
 // milieu de l'effet de chargement, et aucun banc ne pouvait la JOUER : ni le
@@ -736,7 +736,7 @@ const LnDossier=faul(()=>import(\"../modules/ln/components/LnDossier.jsx\"));
 const MaChatSchichten=faul(()=>import(\"../modules/chat/components/MaChatSchichten.jsx\"));
 // 04.09.2026, ronde ABC (A ①, S61) — l'autre côté du même fil de chantier.
 const DispoChatFaeden=faul(()=>import(\"../modules/chat/components/DispoChatFaeden.jsx\"));
-// 12.09.2026 — l'écran de réception du courrier des Mitarbeiter (ordre de Wilfrid).
+// 12.09.2026 — l'écran de réception du courrier des Mitarbeiter (ordre de le propriétaire).
 const DispoPosteingang=faul(()=>import(\"../modules/chat/components/DispoPosteingang.jsx\"));
 const BaustellenPostfach=faul(()=>import(\"../modules/dateien/components/BaustellenPostfach.jsx\"));
 const FuhrparkBereich=faul(()=>import(\"../modules/fuhrpark/components/FuhrparkBereich.jsx\"));
@@ -783,7 +783,7 @@ const AufgabeSchirm=faul(()=>import(\"../modules/todo/components/AufgabeSchirm.j
 const StellungnahmeBereich=faul(()=>import(\"../modules/notation/components/StellungnahmeBereich.jsx\"));
 const DiagnoseView=faul(()=>import(\"../modules/diagnose/components/DiagnoseView.jsx\"));
 const VerlaufView=faul(()=>import(\"../modules/verlauf/components/VerlaufView.jsx\")); // n°99
-// 11.09.2026 · ORDRE DE WILFRID — la documentation téléchargeable de CHAQUE Abteilung.
+// 11.09.2026 · ORDRE DE LE PROPRIÉTAIRE — la documentation téléchargeable de CHAQUE Abteilung.
 const DokumentationBereich=faul(()=>import(\"../modules/dokumentation/components/DokumentationBereich.jsx\"));
 const AbwesenheitenView=faul(()=>import(\"../modules/abwesenheit/components/AbwesenheitenView.jsx\")); // n°103
 const ProjekteBereich=faul(()=>import(\"../modules/projekte/components/ProjekteBereich.jsx\")); // n°108
@@ -981,7 +981,7 @@ function StammTextFeld({wert=\"\",anzeigen=(v)=>String(v??\"\"),normalisieren=(v
   return <input {...props} ref={ref} value={text} onChange={e=>setText(e.target.value)} onBlur={speichern}
     onKeyDown={e=>{if(e.key===\"Enter\")e.currentTarget.blur();}}/>;
 }
-// 04.09.2026, règle (2) de Wilfrid — C-2. Une tuile qui RÉSUME un objet doit
+// 04.09.2026, règle (2) de le propriétaire — C-2. Une tuile qui RÉSUME un objet doit
 // s'ouvrir. `Kpi` n'acceptait aucun clic : le chiffre « 7 offene Anträge »
 // restait un chiffre. `onOpen` est facultatif — une KPI sans destination reste
 // exactement ce qu'elle était (pas de curseur menteur, pas de rôle ARIA vide).
@@ -1307,7 +1307,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // `eigeneAkte` / `profilEinstieg`). La fiche que ce compte Disposition porte
   // AUSSI, par `mitarbeiter_id` sinon par e-mail — Dimitri, Nya, Arthur.
   // `null` tant que les fiches ne sont pas là, ou qu'aucune ne répond.
-  // 14.10.2026 · URGENCE (Wilfrid) — UN MONDE PAR SESSION (lib/profil-laden.js,
+  // 14.10.2026 · URGENCE (le propriétaire) — UN MONDE PAR SESSION (lib/profil-laden.js,
   // « DEUX PORTES, DEUX MONDES »). Le monde vient de l'onglet choisi à la porte
   // (AuthGate), à défaut du rôle. La fiche n'existe que dans le monde
   // « Mitarbeiter » : dans la Disposition, ni tuile ni « Profil wechseln » vers

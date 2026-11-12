@@ -17,13 +17,13 @@
     {
       "was": "L'auteur du refus : `wer` part BRUT a `logEreignis`, comme chez `adminProtokolleLoeschen` — c'est lui qui separe la PERSONNE du ROLE (n°159). Le pre-filtrer par `akteurPerson` (premiere ecriture de cette passe) faisait DISPARAITRE « Administrator » au lieu de le ranger dans sa colonne `rolle`.",
       "wo": "src/lib/backup.js, backupAbgelehnt (appel a logEreignis)",
-      "beweis": "bancs ③ et ③ bis : « Wilfrid » → akteur=Wilfrid/rolle=null ; « Administrator » → akteur=System/rolle=Administrator."
+      "beweis": "bancs ③ et ③ bis : « le propriétaire » → akteur=le propriétaire/rolle=null ; « Administrator » → akteur=System/rolle=Administrator."
     }
   ],
   "offen": [
     {
       "was": "S93 attend « Verlauf : 5 lignes » pour la journee du 13.09, dont le backup de 10:00 pris PENDANT la demo globale. Or la demo globale prefixe `state:eventlog` en `demo:state:eventlog` (lib/storage.js `inDemoWelt`, doctrine Wortlaut 68 « ce que la demo a ecrit ne compte pas »). Une fois la demo eteinte, le Verlauf REEL du 13.09 porte donc 4 lignes (1 backup reel a 10:15 + 3 refus), pas 5 : la ligne du backup de demo reste dans le monde de demo. Chiffres : 1 + 3 = 4 lignes reelles, la 5e vit sous prefixe `demo:`.",
-      "pour_qui": "Wilfrid",
+      "pour_qui": "le propriétaire",
       "question": "L'attendu du scenario (5 lignes dans le Verlauf reel) contredit l'isolement de la demo. Faut-il (a) corriger le scenario a 4 lignes reelles, ou (b) faire remonter au reel la trace du geste d'administration pris en demo ? Je ne tranche pas : c'est une regle de fond."
     },
     {

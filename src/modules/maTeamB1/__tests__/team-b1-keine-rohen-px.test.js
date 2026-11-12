@@ -22,7 +22,7 @@ export const rohePx = (css) => ohneKommentar(css).match(/(?<![\w.-])-?[1-9]\d*(?
 describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
   it("① plus un seul px brut dans les règles", () => { expect(rohePx(lies("team-b1.css"))).toEqual([]); });
   it("② styles en ligne : seulement l'objet ENTIER { \"--c\": <teinte> } ou tic(…), dans TOUS les .jsx du module", () => {
-    // MA-13 09.11 (Wilfrid : « multicolore j'ai dit », puis « crée un dégradé ultra premium et translucide ») :
+    // MA-13 09.11 (le propriétaire : « multicolore j'ai dit », puis « crée un dégradé ultra premium et translucide ») :
     // une ligne porte SES DEUX teintes, c et c2 (fadenFarben(r, AB)) — le voile voyage de l'une à l'autre ;
     // la racine d'un fil porte g.farbe, et sa seconde teinte se calcule en CSS.
     const erlaubt = [/^\{\{ "--c": (g\.farbe|r\.farbe) \}\}$/, /^\{\{ "--c": c, "--c2": c2 \}\}$/, /^\{\{ "--c": (g\.farbe|soft \? r\.farbe : AB\[r\.art\] \|\| AB\.gruppe), "--av-bg": (g\.bg|soft \? r\.bg : undefined) \}\}$/, /^tic\([^()]*(\([^()]*\)[^()]*)*\)$/];
@@ -36,7 +36,7 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
     }
     expect(fautifs).toEqual([]);
     expect(lies("TeamFil.jsx")).toMatch(/type="file"[^>]*\bhidden\b/);
-    // FIX-TEAM 09.11 (ordre de Wilfrid : chaque Abteilung a son emoticone) : l en-tete du fil prend la couleur de la table partagee (donnee g.farbe), plus la classe pale mx-team-c-info
+    // FIX-TEAM 09.11 (ordre de le propriétaire : chaque Abteilung a son emoticone) : l en-tete du fil prend la couleur de la table partagee (donnee g.farbe), plus la classe pale mx-team-c-info
     expect(lies("TeamFil.jsx")).toMatch(/abteilungIkone\(/);
     expect(lies("TeamFil.jsx")).toMatch(/style=\{\{ "--c": g\.farbe \}\}/);
   });
@@ -82,7 +82,7 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
     expect(c).toMatch(/\.mx-team\{position:relative;padding-bottom:calc\(var\(--sp-7\)\*2\);/);
     expect(c).toMatch(/\.mx-tseg button\{font-size:clamp\(var\(--mx-fs-13\),4\.2vw,var\(--mx-fs-md\)\);padding-inline:clamp\(var\(--sp-2\),3vw,var\(--sp-3\)\);flex:0 1 auto;min-width:0;justify-content:center;white-space:nowrap\}/);   // 320 à 430 : jamais coupées
     // FIX-TEAM (porte bureau, dk-team.png à 1285 × 1373/1285) : même haut et même bas ; les côtés passent à 22 / 12 px (l'image).
-    // 09.11 (Wilfrid, capture iPhone : l'heure du téléphone sur la date) : le même pas, mais jamais sous l'encoche
+    // 09.11 (le propriétaire, capture iPhone : l'heure du téléphone sur la date) : le même pas, mais jamais sous l'encoche
     expect(c).toMatch(/\.mx-top\[data-tab="chat"\]\{padding-top:max\(calc\(var\(--sp-3\) \+ calc\(var\(--sp-1\)\/2\)\),env\(safe-area-inset-top,0px\)\);padding-bottom:calc\(var\(--sp-1\)\/2\);padding-left:calc\(var\(--sp-4\) \+ var\(--sp-1\)\*1\.5\);padding-right:var\(--sp-3\)\}/);
   });
   it("⑧ bureau (A sn0b) : la coque est bornée à la fenêtre, la zone de contenu ne défile pas, la liste de la palette (.mx-tl) défile ; plus de pile sticky ni de hauteur auto — preuve au vrai défilement : werkzeug/scroll-bureau.cjs", () => {

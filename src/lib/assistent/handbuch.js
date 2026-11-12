@@ -50,7 +50,7 @@ export function handbuchName(stamm) {
 /**
  *  LA DATE D'UN MANUEL, et pourquoi elle voyage avec chaque citation.
  *
- *  02.10.2026, Wilfrid : « ils sont deja vieux.. l app a eu tellement d
+ *  02.10.2026, le propriétaire : « ils sont deja vieux.. l app a eu tellement d
  *  update entre temps », puis « Les manuels ne sont plus adapter a la version
  *  de l app actuelle ». Mesure du jour : dix-huit manuels datent du
  *  09.08.2026, dix-sept du 12.09.2026, et `src/` a reçu 1678 commits depuis

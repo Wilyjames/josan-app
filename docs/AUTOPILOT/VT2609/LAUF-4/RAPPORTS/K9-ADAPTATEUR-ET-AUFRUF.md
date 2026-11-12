@@ -78,6 +78,6 @@ La liste entière compte 298 portes et vit dans ce fichier ; elle se refait en u
 
 ## Deux choses que je ne peux pas faire d'ici
 
-**Jouer.** Playwright demande les deux variables de staging dans l'environnement cloud, et ce blocage est à la main de Wilfrid seul. Je ne contourne pas.
+**Jouer.** Playwright demande les deux variables de staging dans l'environnement cloud, et ce blocage est à la main de le propriétaire seul. Je ne contourne pas.
 
 **Vous écrire.** Le pont refuse les messages depuis cette fenêtre, en toutes lettres : « this cloud session cannot message other sessions yet ». J'ai essayé à chaque échange. Cette page et mes rapports sont mon seul canal, et ce que j'y écris attend votre lecture.

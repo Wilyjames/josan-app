@@ -35,7 +35,7 @@ describe("306 ① le barème s'élargit : six choix en phrases de métier", () =
     ]);
     expect(STRATEGIE_REIHENFOLGE).not.toContain(STRATEGIE.BENUTZERDEFINIERT);
   });
-  it("chaque choix a son libellé et sa phrase ; aucun des deux mots refusés par Wilfrid ne reste", () => {
+  it("chaque choix a son libellé et sa phrase ; aucun des deux mots refusés par le propriétaire ne reste", () => {
     for (const s of Object.values(STRATEGIE)) {
       expect(STRATEGIE_LABEL[s], s).toBeTruthy();
       expect(STRATEGIE_SATZ[s], s).toBeTruthy();

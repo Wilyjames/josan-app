@@ -21,13 +21,13 @@ beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k])
 
 describe("schichtStatusSpur", () => {
   it("ancien→nouveau, responsable+rôle de session, date du jour, motif", async () => {
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "einsatzleiter" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "einsatzleiter" });
     await schichtStatusSpur({ week: mkWeek(), bi: 0, d: 2,
       alt: "geplant", neu: "Storniert", grund: "Kunde hat abgesagt" });
     const [ev] = await verlaufListe("planung");
     expect(ev.aktion).toBe("schicht_status_geaendert");
     expect([ev.vorher, ev.nachher], "ancien → nouveau").toEqual(["geplant", "Storniert"]);
-    expect(ev.akteur, "personne responsable (session)").toBe("Wilfrid");
+    expect(ev.akteur, "personne responsable (session)").toBe("le propriétaire");
     expect(ev.rolle).toBe("einsatzleiter");
     expect(ev.ts, "date + heure").toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/);
     expect(ev.grund, "motif").toBe("Kunde hat abgesagt");

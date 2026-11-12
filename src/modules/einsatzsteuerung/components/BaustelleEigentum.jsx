@@ -60,7 +60,7 @@ export default function BaustelleEigentum({ eigentum = null, onChange, nurLesen 
     catch (err) { setFehler(tt(err && err.message ? err.message : "Unbekannter Fehler")); }
   };
 
-  // 01.10.2026 · Wortlaut 293 — Wilfrid : « laisser le choix a l entete du
+  // 01.10.2026 · Wortlaut 293 — le propriétaire : « laisser le choix a l entete du
   // baustellekaste » puis « la tu as surcharge l entete ». UNE LIGNE, dans
   // l'en-tête du Kasten : le libellé, la pastille d'état, les trois choix, et
   // la firme seulement pour une Fremdfirma. Ce que le choix entraîne

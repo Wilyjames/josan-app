@@ -308,7 +308,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   //  posee `geloescht` etait carrement HORS du `<select>` (BEARB_STATUS,
   //  datencenter/logic.js, n en compte que quatre) — le statut existait, la
   //  case pour en revenir n existait pas. C est le meme mensonge que la
-  //  Kraftstoff-Karte de Wilfrid : un etat qu on peut poser et pas defaire.
+  //  Kraftstoff-Karte de le propriétaire : un etat qu on peut poser et pas defaire.
   //  Le geste porte donc son propre bouton, la ou la piece se voit, et il
   //  appelle la porte NOMMEE — pas l homonyme.
   // ------------------------------------------------------------
@@ -346,7 +346,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       gefahr: true,
       // 04.09.2026, ronde des audits · A2-38 — le code se décrivait lui-même
       // comme TERMINAL (garde G8, rouge), et la boîte ne le disait pas. La
-      // règle de Wilfrid demande les DEUX moitiés : « Bist du sicher ? » ET la
+      // règle de le propriétaire demande les DEUX moitiés : « Bist du sicher ? » ET la
       // phrase qui nomme l'irréversible. `statusEntfernen` n'a pas de
       // corbeille (audit §0.3) : ni le suivi, ni QUI l'avait posé, ni QUAND ne
       // reviennent — seule une nouvelle saisie peut les recréer.

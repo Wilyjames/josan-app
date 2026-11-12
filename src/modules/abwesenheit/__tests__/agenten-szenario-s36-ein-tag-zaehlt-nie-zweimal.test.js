@@ -123,7 +123,7 @@ describe("S36 — un jour ne compte jamais deux fois, et le refus nomme sa péri
   });
 
   // 05.09.2026 · S36, TROISIÈME OUVERTURE — CE BANC SE RESSERRE, IL NE SE
-  // DÉSARME PAS. Le bilan des cent (5.4, point 7) a rendu à Wilfrid ce que
+  // DÉSARME PAS. Le bilan des cent (5.4, point 7) a rendu à le propriétaire ce que
   // cette clause ⑧ ne pouvait pas voir : la garde qu'elle mesure lit l'état
   // REACT du poste qui saisit, et deux postes à trois secondes d'écart la
   // franchissent tous les deux. Décision de la session, sur mandat : la garde

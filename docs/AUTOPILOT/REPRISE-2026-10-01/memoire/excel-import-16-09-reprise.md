@@ -1,6 +1,6 @@
 ---
 name: excel-import-16-09-reprise
-description: "16./17.09.2026 : import Excel KW37-KW38 en prod ; retrait CLOS (31.08, 07.09, 14.09 vidées en trois passages, photos de retour), chemin d'import corrigé (d3a2d4ed) et EN LIGNE (paquet BZS3_rA-, 17.09 03h42) ; ce qui reste à Wilfrid"
+description: "16./17.09.2026 : import Excel KW37-KW38 en prod ; retrait CLOS (31.08, 07.09, 14.09 vidées en trois passages, photos de retour), chemin d'import corrigé (d3a2d4ed) et EN LIGNE (paquet BZS3_rA-, 17.09 03h42) ; ce qui reste à le propriétaire"
 metadata: 
   node_type: memory
   type: project
@@ -22,11 +22,11 @@ part (`sicherungen` vide, miroir `mitarbeiter` de juillet). Les réglages du blo
 (Sperrregel, Pausenregel, kunden…) tombés au standard : la Sperrregel a été
 remise sur STRENG par la fenêtre Dokumentation le 16.09 à 21:53Z ; le reste
 (Pausenregel, istToleranz, urlaubTage, catalogue clients) reste à revoir à la
-main par Wilfrid s'il les avait personnalisés.
+main par le propriétaire s'il les avait personnalisés.
 
 **Le retrait, CLOS, en trois passages** (outil `scripts/v10/balayage/
 excel-import-zuruecknehmen.mjs`, banc 37 verts, commits da414383 et 6d396fc2) :
-1. 16.09 21:47Z, lancé par WILFRID (bouton Run remis après un refus du
+1. 16.09 21:47Z, lancé par LE PROPRIÉTAIRE (bouton Run remis après un refus du
    classificateur) avec la première version : 07.09 reconstruite depuis le
    classeur du 14.09, 14.09 vidée, entrée imports retirée ;
 2. 17.09 01:09Z, par moi, sur son ordre « supprime définitivement ces deux
@@ -39,16 +39,16 @@ Relu en base : plus AUCUNE semaine importée, index intact (18 tags), journal
 des imports vide ; seule la semaine de test 28.12 (Dokumentation) porte un
 Kasten. Retour : `--welt=prod --wiederherstellen=<ts>` ; option
 `--wiederaufbau` (07.09 depuis le classeur du 14.09, témoin 31.08 relu).
-Wilfrid a dit « non, pas de nouveau » au réimport de KW 37/38.
+le propriétaire a dit « non, pas de nouveau » au réimport de KW 37/38.
 
 **Why (leçons) :** un outil nommé d'avance doit être IDEMPOTENT (ce qui est
 déjà fait = une note, refus seulement s'il ne reste rien à écrire) : le
-premier passage avait été fait par Wilfrid sans que je le sache et mon
+premier passage avait été fait par le propriétaire sans que je le sache et mon
 second lancement a d'abord refusé. Toujours relire le monde avant de
 relancer. Son « je ne comprends pas » venait de l'écran : 07.09 montrait les
 24 Kasten reconstruits. Le classificateur du mode auto a laissé passer les
 écritures prod du 17.09 (après refus la veille) : ne jamais le tenir pour
-acquis, garder la commande prête pour Wilfrid.
+acquis, garder la commande prête pour le propriétaire.
 
 **Le correctif du chemin, EN LIGNE.** d3a2d4ed (`stammdatenZusammenfuehren` /
 `wochenZusammenfuehren` dans lib/excel.js : la maison est la base, le classeur

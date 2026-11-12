@@ -18,7 +18,7 @@
 //  le magasin. ICI l'enregistrement NAÎT : la clef vit SUR LUI, l'idiome de la
 //  maison, aucun registre séparé à tenir.
 //
-//  LA CORRECTION, forme (a) tranchée par Wilfrid le 14.10.2026 :
+//  LA CORRECTION, forme (a) tranchée par le propriétaire le 14.10.2026 :
 //  `src/modules/anschlaege/repository.js:88`.
 //
 //  À blanc : MEM, mode démo, horloge réelle, aucun réseau, aucune base.
@@ -31,7 +31,7 @@ const PORTE = "anschlaegeRepository.erstellen";
 const LIGNE = "src/modules/anschlaege/repository.js:88";
 
 const ANNONCE = { titel: "Betriebsversammlung", text: "Freitag 14 Uhr, Halle 2",
-  von: "Wilfrid", vonRolle: "master", zielgruppe: null };
+  von: "le propriétaire", vonRolle: "master", zielgruppe: null };
 const RUF = "ruf-aushang-2026-10-15-betriebsversammlung";
 
 const annonces = async () => ((await anschlaegeRepository.list()).items) || [];
@@ -43,7 +43,7 @@ describe(`LAUF 4 · D-IDEM ⑲ · ${PORTE} — une annonce publiée deux fois fa
     // 15.10.2026 — cette clause était le témoin de l'accusation : sans clef,
     // 2 annonces pour un clic, les MÊMES mots sous deux ids. 17.10.2026
     // (train 4) : la porte a reçu la garde de contenu de la maison (la forme
-    // que Wilfrid a tranchée pour buero, 14-16.10) — l'égalité de contenu
+    // que le propriétaire a tranchée pour buero, 14-16.10) — l'égalité de contenu
     // ENTIÈRE dans la minute, en sautant les pièces à clef. Le rejeu sans
     // clef retombe sur l'annonce déjà écrite, et le second départ se NOMME.
     const { deux } = await deuxFois(anschlaegeRepository.erstellen, { ...ANNONCE });
@@ -75,7 +75,7 @@ describe(`LAUF 4 · D-IDEM ⑲ · ${PORTE} — une annonce publiée deux fois fa
     // Le cœur du grief : une place de la liste perdue, c'est une annonce
     // ancienne évincée AVEC ses quittances. Un doublon en consommait une.
     await anschlaegeRepository.erstellen({ titel: "Ancienne", text: "à garder",
-      von: "Wilfrid", vonRolle: "master", clientRequestId: `${RUF}-vieille` });
+      von: "le propriétaire", vonRolle: "master", clientRequestId: `${RUF}-vieille` });
     await deuxFois(anschlaegeRepository.erstellen, { ...ANNONCE, clientRequestId: RUF });
     const a = await annonces();
     expect(a.length, "deux annonces au total, pas trois").toBe(2);

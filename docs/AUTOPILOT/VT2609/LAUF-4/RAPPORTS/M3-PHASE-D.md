@@ -1,6 +1,6 @@
 # LAUF 4 · lot M3 · PHASE D : l'écran à blanc, premier essai sur la machine
 
-Fait le 12.10.2026 sur le PC de Wilfrid, socle `origin/v2-socle` (c8b34e8bd), joueur d'écran
+Fait le 12.10.2026 sur le PC de le propriétaire, socle `origin/v2-socle` (c8b34e8bd), joueur d'écran
 `origin/lauf4-k9-ecran` (126b1cd10) repris **sans une seule modification**. Rien n'a été écrit
 sur le staging par un geste du test ; une exception mesurée est nommée au point 8.
 
@@ -205,7 +205,7 @@ Ordre du 12.10. Lecture seule, garde posée. **Rien n'a été défait : aucune d
 
 **Le PATCH** touche `state:notifv2` (`repository.js:330`), la copie au magasin réécrite à chaque émission : les `vorher → nachher` ci-dessus **sont** ses valeurs d'avant et d'après. Rien ne restaure une version d'un magasin recalculé — classe M. La navigation ne se défait pas non plus : « Nur Lesen: ein Verlauf wird nie korrigiert », et la rectification offerte **ajoute** une entrée.
 
-**Le dommage réel est irréversible : huit actes datés au 26.11.2026, le J0 du test**, qu'un lecteur prendra pour des actes du LAUF 4. Deux parades, au choix de Wilfrid : que le J0 relève le sol du Verlauf (les huit clés sont ci-dessus), ou rectifier les huit une à une — huit écritures de plus, que je ne fais pas sans son mot.
+**Le dommage réel est irréversible : huit actes datés au 26.11.2026, le J0 du test**, qu'un lecteur prendra pour des actes du LAUF 4. Deux parades, au choix de le propriétaire : que le J0 relève le sol du Verlauf (les huit clés sont ci-dessus), ou rectifier les huit une à une — huit écritures de plus, que je ne fais pas sans son mot.
 
 ## Les dix gestes sous les bons profils
 
@@ -253,7 +253,7 @@ Trois conséquences, et aucune n'annule les mesures de ce rapport :
 
 **Pour reprendre** : `scripts/v10/lauf4/harmonie/` n'y sert pas ; l'épreuve est dans mon scratchpad (`k14-epreuve.mjs`), garde réseau n'autorisant que `rpc/plan_woche_schreiben`, drapeaux `--poser` / `--retirer`, et le choix de cible déjà écrit. Il manque la permission d'écrire sur le staging depuis cette session.
 
-### L'épreuve jouée (coordination, 12.10 vers 7 h 45, sur ordre direct de Wilfrid)
+### L'épreuve jouée (coordination, 12.10 vers 7 h 45, sur ordre direct de le propriétaire)
 
 La cible a été assouplie d'un cran (un jour tenu suffit : le lundi posé n'est
 jamais la dernière Schicht, et le titre du « × » reste la garde), et le script
@@ -271,7 +271,7 @@ mesures se rejoignent ; seize cas verts ; le journal de réparation inchangé
 (289 lignes, 1 passage) : les lignes naissent justes, rien n'a été réparé.
 L'épreuve d'écran du correctif K14 est close.
 
-## L'épreuve d'écran du correctif K14 — jouée (autorisation de Wilfrid, 12.10)
+## L'épreuve d'écran du correctif K14 — jouée (autorisation de le propriétaire, 12.10)
 
 **Le correctif tient : une écriture née du navigateur entre au compte « justes », et zéro ligne ne porte la veille.** Staging réel, compte `p-rolle-einsatzleiter`, horloge au 21.12.2026 08:00 (sans elle `/plan/kw52-2026` rabat sur KW42), garde ne laissant passer que `rpc/plan_woche_schreiben` — tout le reste abandonné, cascade des cloches comprise.
 
@@ -286,13 +286,13 @@ Sortie 0, tous les cas verts dans les deux états : **+2 semaines et +189 Schich
 
 **Le Rückweg de la Baustelle d'essai s'est fait seul, et c'est vérifié.** `M3-ESSAI-K14` a été créée par « ＋ Baustelle » puis nommée ; relue après rechargement, **KW52 porte 0 ligne et le nom n'est nulle part** : une ligne sans contenu ne survit pas. Rien ne restait à retirer, et je n'ai donc pas touché aux deux portes repérées — `kasten.zeile-loeschen` (« Nur diese Zeile löschen ») et `kasten.baustelle-loeschen` (« Baustelle überall löschen: alle Wochen »), dont la seconde aurait été le retour complet.
 
-**Ce qui n'est pas fait : l'heure nominale.** La Schicht posée sur le lundi 21.12 est née « ohne Uhrzeit · Noch niemand eingeplant », et la ligne avait disparu avant que je saisisse 08:00-16:00. Je n'ai pas réessayé : les 462 Schichten justes couvrent déjà `schichten.datum`, et une nouvelle tentative ajouterait des écritures sans apporter de preuve neuve. Si Wilfrid veut l'horaire nominal, `k14-heure.mjs` est prêt.
+**Ce qui n'est pas fait : l'heure nominale.** La Schicht posée sur le lundi 21.12 est née « ohne Uhrzeit · Noch niemand eingeplant », et la ligne avait disparu avant que je saisisse 08:00-16:00. Je n'ai pas réessayé : les 462 Schichten justes couvrent déjà `schichten.datum`, et une nouvelle tentative ajouterait des écritures sans apporter de preuve neuve. Si le propriétaire veut l'horaire nominal, `k14-heure.mjs` est prêt.
 
 **Deux pièges de mesure, pour qui reprendra.** Chercher un bouton par son libellé attrape le menu : « ＋ BAUSTELLE » est une majuscule de CSS que `textContent` ne porte pas, et `hasText: /BAUSTELLE/` a cliqué `menue-eintrag-postfach`. Et la cellule du lundi d'une ligne porte `wm-fach` : `[data-tag='0']` seul attrape `wm-kopf`, l'en-tête de la colonne.
 
 ## L'heure nominale sur le lundi 21.12 : où ça bute, et pourquoi
 
-Demandé par Wilfrid le 12.10. **Elle n'est pas posable sur un Kasten neuf dans cette semaine, et le staging est intact** : vérificateur relancé après chaque essai, `⑪ 8 semaines / 4 justes` et `⑫ 473 / 462 justes`, zéro datée de la veille, sortie 0 — **les mêmes chiffres qu'avant**, quatre fois de suite.
+Demandé par le propriétaire le 12.10. **Elle n'est pas posable sur un Kasten neuf dans cette semaine, et le staging est intact** : vérificateur relancé après chaque essai, `⑪ 8 semaines / 4 justes` et `⑫ 473 / 462 justes`, zéro datée de la veille, sortie 0 — **les mêmes chiffres qu'avant**, quatre fois de suite.
 
 **Le champ existe et je le nomme** : `src/legacy/App.jsx:9972`, `ankerName="kasten-uhrzeit"`, un champ **texte** (pas un `input[type=time]`, ce qui a fait échouer mon premier essai), placeholder `07:00-15:00`, et le format est validé par `/^\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}$/` — donc `08:00-16:00` est bon. Son propre `title` avertit : « sonst zählt die Schicht 0 Stunden (Lohn/Statistik) ».
 
@@ -304,6 +304,6 @@ Demandé par Wilfrid le 12.10. **Elle n'est pas posable sur un Kasten neuf dans 
 
 **La cause est un cercle, et c'est le vrai constat.** Une ligne **sans contenu ne survit pas au rechargement** — mesuré trois fois : `{"ligne":false}` après chaque reload, et c'est aussi ce qui rend le retour inutile (rien à retirer). Or le panneau qui porte l'heure ne se rend que pour un Kasten **déjà en données**. Il faudrait donc l'heure pour que le Kasten persiste, et qu'il persiste pour saisir l'heure.
 
-**La voie qui marcherait**, et c'est celle que j'avais relevée avant l'ordre du 21.12 : poser l'heure sur un Kasten **qui existe déjà**, donc dans une semaine qui porte des chantiers — le lundi **12.10** (KW42) est hors de la fenêtre de campagne et ses cellules offrent `＋ « Tag für diese Baustelle planen »`. Le retrait y est le `×` de la cellule, dont le titre doit être relu avant d'être touché : sur la **dernière** Schicht d'un Kasten il supprime la Baustelle dans toute l'application. Un mot de Wilfrid et je le fais sur KW42.
+**La voie qui marcherait**, et c'est celle que j'avais relevée avant l'ordre du 21.12 : poser l'heure sur un Kasten **qui existe déjà**, donc dans une semaine qui porte des chantiers — le lundi **12.10** (KW42) est hors de la fenêtre de campagne et ses cellules offrent `＋ « Tag für diese Baustelle planen »`. Le retrait y est le `×` de la cellule, dont le titre doit être relu avant d'être touché : sur la **dernière** Schicht d'un Kasten il supprime la Baustelle dans toute l'application. Un mot de le propriétaire et je le fais sur KW42.
 
 `scripts/v10/lauf4/harmonie/k14-heure-nominale.mjs` garde les quatre chemins et leurs verdicts, pour que personne ne les refasse.

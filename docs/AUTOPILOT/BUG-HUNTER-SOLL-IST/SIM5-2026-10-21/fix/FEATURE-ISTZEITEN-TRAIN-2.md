@@ -4,7 +4,7 @@ Demande du coordinateur cloud du 22.10, 18 h 26 (session
 `session_01CDZeM7WKAVjr3981bFWJjz`) : préparer
 `sim5/train-2-istzeiten` = `origin/sim5/train-2-base` (b51cdca9c) +
 `origin/sim5/feature-istzeiten-zentral` (18b4c394d), bancs + voisins,
-manifeste. Départ AU MOT DE WILFRID seulement ; rien n'est intégré ailleurs.
+manifeste. Départ AU MOT DE LE PROPRIÉTAIRE seulement ; rien n'est intégré ailleurs.
 
 ## État de la préparation
 
@@ -165,7 +165,7 @@ zeitbefund 336 — tous verts, --maxWorkers=1, lint zéro.
 mais c'est la correction du **VORMONAT** (l'ANCRE de la chaîne,
 `azkMerkSchreiben` → `state:nachweis`) : elle REMPLACE le solde d'ouverture
 et arrête la remontée automatique. Verlauf `azk_korrektur` avec auteur et
-date : OUI. Ce qui MANQUAIT à l'ordre de Wilfrid (23 h) :
+date : OUI. Ce qui MANQUAIT à l'ordre de le propriétaire (23 h) :
 1. **le motif** — grund facultatif sur le geste existant ;
 2. **le droit** — l'écriture part en `sSet` nu depuis l'écran, aucune
    `torWache`, aucun refus de mois clos ;
@@ -229,7 +229,7 @@ est **BLOCKED_ENV, aucun verdict posé** (COORDINATION.md, créneau rendu
 je prépare, pour que la correction parte dans l'heure qui suit la preuve :
 
 **Inventaire — où l'ÜZ vit aujourd'hui dans le calcul central :**
-- `ueberzeitZuschlagFuer` a été RETIRÉE par le n°282 (Wilfrid 19.08 : « les
+- `ueberzeitZuschlagFuer` a été RETIRÉE par le n°282 (le propriétaire 19.08 : « les
   heures supplementaire vont au compteur ») — aucune majoration ÜZ versée le
   mois même ; l'excédent mensuel (ist > soll du contrat) part en Aufbau AZK
   (`azkMonat`, vertrag.js). C'est l'état que le banc A17 M06-M12 pinne
@@ -290,7 +290,7 @@ quand son rund2 part, et chiffrer ce qui bouge. État vérifié à la source :
 demi-centime exact le binaire rabaisse, l'app paie le centime du dessous) et
 ÉCRIT le candidat (`rund2 = Math.round(Number((x*100).toPrecision(15)))/100`,
 format.js:42) **sans l'appliquer** — le banc n°482 gèle ce bord et la règle
-du demi est une décision qui attend le mot de Wilfrid. Rien à rejouer sur sa
+du demi est une décision qui attend le mot de le propriétaire. Rien à rejouer sur sa
 tête aujourd'hui : aucune source n'y a bougé.
 
 **Pré-mesure chez moi** (mutation JETABLE du candidat dans un worktree
@@ -308,7 +308,7 @@ Conclusion : la mesure d'O4 se confirme depuis ma ligne — le rayon du
 correctif est LE GEL SEUL. Aucun de mes oracles (campagne, M06-M12, plancher,
 AZK, coût par Baustelle) ne vit sur le demi-centime qui tombe.
 
-**REJOUÉ SUR LE RÉEL (22 h 23)** : Wilfrid a tranché (§0 bis 21 h 57,
+**REJOUÉ SUR LE RÉEL (22 h 23)** : le propriétaire a tranché (§0 bis 21 h 57,
 dc12e6590) et O4 a poussé `693955b7b` — le MÊME rund2 que le candidat
 (`toPrecision(15)` avant `Math.round`, format.js:42), avec les gels n°482 et
 S064 (l04) mis à jour de son côté. Rejoué dans un worktree jetable de ma tête
@@ -409,10 +409,10 @@ d'où le 0,00 € d'A17 à l'écran). MAIS la charte écrite de cette session
 l'interdit mot pour mot : « AUCUN compte staging, AUCUN navigateur, AUCUN
 déploiement, jamais la production ». Me connecter serait un DROIT NOUVEAU —
 et la règle de délégation (22.10, 10 h 20) envoie un droit nouveau au
-journal (mot de Wilfrid), pas à l'exécution sur message de coordination.
+journal (mot de le propriétaire), pas à l'exécution sur message de coordination.
 Je ne tiens donc PAS ce créneau ; qu'il soit donné à une ligne qui a le
 droit d'écran (S1-planung, Lohn une fois sa permission rendue, ou le
-terminal de Wilfrid).
+terminal de le propriétaire).
 
 CE QUE JE LIVRE À LA PLACE, sur pièces, pour qui tiendra le créneau :
 
@@ -451,7 +451,7 @@ touchés ici.
 
 **Istzeiten : textes des refus pour O1 — 5bfd57200.**
 
-## A4 (ordre de Wilfrid 04 h 43, point 3) — les fichiers que je mesure, nommés AVANT d'écrire (02 h 50)
+## A4 (ordre de le propriétaire 04 h 43, point 3) — les fichiers que je mesure, nommés AVANT d'écrire (02 h 50)
 
 La fiche d'information du MA est la carte `src/components/MaSchichtInfo.jsx`,
 qui NE DÉCIDE RIEN : elle peint `schichtModell` (`src/lib/planNachricht.js`).
@@ -466,7 +466,7 @@ les peint pas. Je mesure donc, rouge d'abord, dans un banc neuf
   existants du dictionnaire (« SAP-Nr. », « Share-ID », déjà 5/5) ; une
   valeur absente se dit absente (« — »), jamais inventée (F2).
 `App.jsx` (SchichtDetail, et la copie de semaine App.jsx:2695 — SAP gardé,
-Share-ID effacée, mot de Wilfrid 04 h 38, aucune ligne à changer) reste à
+Share-ID effacée, mot de le propriétaire 04 h 38, aucune ligne à changer) reste à
 O1. Aucun de mes deux fichiers n'est cité ligne-à-ligne par LAUF-4
 (vérifié) ; aucune phrase neuve au dictionnaire.
 
@@ -480,7 +480,7 @@ semaine copiée (SAP gardé, Share « — ») sans toucher App.jsx:2695.
 
 **Istzeiten : A4 rendu 0e2592a2d.**
 
-RELECTURE demandée (02 h 54) contre le mot de Wilfrid 04 h 38 : la clause ④
+RELECTURE demandée (02 h 54) contre le mot de le propriétaire 04 h 38 : la clause ④
 gardait déjà la semaine copiée (SAP montré avec sa valeur, Share-ID « — »).
 Renforcée d'un témoin « sans mentir » : la ligne Share ne recopie JAMAIS le
 SAP en secours — une Share-ID vidée par la copie reste dite absente.
@@ -1014,7 +1014,7 @@ par écart.
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
-elle ne part qu'AU MOT DE WILFRID (consigne du coordinateur, 17 h 17). La
+elle ne part qu'AU MOT DE LE PROPRIÉTAIRE (consigne du coordinateur, 17 h 17). La
 règle plancher (volet 4) est DATÉE au 22.10 — avant le Stichtag elle ne
 laisse aucune trace, les sorties d'hier restent à l'octet près (banc
 e2b-octets vert).

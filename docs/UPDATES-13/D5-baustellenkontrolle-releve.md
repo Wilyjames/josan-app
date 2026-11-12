@@ -51,7 +51,7 @@ Dix-neuf champs nommés au total, treize sur la page 1 et six sur la page 2. Les
 
 Six champs préremplissables avec une source qui existe aujourd'hui (`Baustelle`, `Datum`, `Ausführende Firma` pour le cas JOSAN, `Bauüberwacher`, `Sicherungsaufsicht`, `Besonderheiten` partiel), trois qui attendent l'update 2 (`Art der Arbeiten`, `Strecke`, `Fremdfirma`), dix réservés à l'inspecteur.
 
-## 4. Ce qui reste à trancher par Wilfrid
+## 4. Ce qui reste à trancher par le propriétaire
 
 1. Quelle version fait foi, `V3.1` du nom ou `2.0` de l'en-tête ; c'est la décision 30 du concept.
 2. `Bauüberwacher` est-il l'Ansprechpartner du jour de la Dispo, ou une autre personne ; sans réponse, le champ reste blanc.

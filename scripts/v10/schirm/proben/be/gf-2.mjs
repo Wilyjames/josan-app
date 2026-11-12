@@ -228,7 +228,7 @@ import { stagingWache } from "./_master-gemeinsam.mjs";
 // src/__tests__/v10.be-gf-note-korrektur.test.jsx) : la carte d un homme dans
 // NOTEN-ÜBERSICHT, et son « ✎ Bearbeiten ».
 import { notenUebersichtLesen, notenBearbeitenKlicken } from "./_noten-karte.mjs";
-// 24.09.2026 (decision de Wilfrid, 14 h, reco n°⑨ de Gate Sweep) — le contrat
+// 24.09.2026 (decision de le propriétaire, 14 h, reco n°⑨ de Gate Sweep) — le contrat
 // des semences qui PORTENT un justificatif : la generation « -BELEG », et
 // l ouverture OBLIGATOIRE de chaque piece avant « ✓ Annehmen » / « ✕ Ablehnen ».
 import { ksKetteJeton, ksKetteToken, ksSaatMarke, ksBelegeOeffnen, ksVoletWechsel } from "./_ks-beleg.mjs";
@@ -258,7 +258,7 @@ const MARKE = "BE-GF2";
  *  jamais une carte de la campagne, jamais une chaine du Leitstand
  *  (be/kraftstoff-1.mjs : A, R, V — `traegtKette` exige lui aussi le jeton
  *  entier, « BE-KS1-A-BELEG » ne se lit pas dans « BE-KS1-GA-BELEG »). */
-/*  24.09.2026, 14 h — LA GENERATION « -BELEG » (decision de Wilfrid, reco
+/*  24.09.2026, 14 h — LA GENERATION « -BELEG » (decision de le propriétaire, reco
  *  n°⑨). Les deux semences portent desormais « BE-KS1-GA-BELEG » /
  *  « BE-KS1-GR-BELEG » ET un vrai justificatif. Sans piece, la garde
  *  `dateiGeprueft` du Leitstand est levee D OFFICE (`[].every(...)` vaut vrai)
@@ -299,7 +299,7 @@ const gfKetteFehlt = (k, alle, offene) => {
   }
   return tete
     + `AUCUNE carte de cette chaine, tranchee ou non, n est a l ecran : le semoir SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs (SAAT_KETTEN porte « ${k} » ; BE-SEMOIRE.json le declare « fuer » gf et nomme ce geste dans ses consommateurs) n a pas tourne dans ce tour, ou son depot a echoue — son verdict se lit dans PROBE/SAAT-BE-mitarbeiter.jsonl. `
-    + `Il pose, sous m01, une Anfrage « 📦 Material abholen » a 0 km dans le mois de l horloge, Besonderheit « ${ksSaatMarke(k)} », avec un justificatif joint (decision de Wilfrid du 24.09, 14 h)`;
+    + `Il pose, sous m01, une Anfrage « 📦 Material abholen » a 0 km dans le mois de l horloge, Besonderheit « ${ksSaatMarke(k)} », avec un justificatif joint (decision de le propriétaire du 24.09, 14 h)`;
 };
 
 /** 24.09.2026, DECISION N°5 — la variante SANS PAIE : l Urlaub de m01 est
@@ -2319,7 +2319,7 @@ export const GESTE = {
     if (!beleg.ok) {
       return { statut: beleg.statut, lu: { vorher, garde: beleg.lu },
         grund: beleg.ohneBeleg
-          ? `${beleg.grund}. La semence « ${ksSaatMarke("GA")} » de « ${ziel.name} · ${ziel.stempel} » est NUE : elle a ete posee avant la decision de Wilfrid du 24.09, 14 h, ou son depot n a pas porte son justificatif. `
+          ? `${beleg.grund}. La semence « ${ksSaatMarke("GA")} » de « ${ziel.name} · ${ziel.stempel} » est NUE : elle a ete posee avant la decision de le propriétaire du 24.09, 14 h, ou son depot n a pas porte son justificatif. `
             + "Le semoir SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs en pose desormais une qui porte un PNG marque par la recette : c est lui qu il faut rejouer. "
             + "AUCUNE Freigabe n a ete posee ici : liberer de l argent sans avoir pu voir le justificatif est exactement ce que cette decision interdit"
           : beleg.grund };
@@ -2581,7 +2581,7 @@ export const GESTE = {
     }
 
     // LE REFUS AUSSI EXIGE D'AVOIR OUVERT LES JUSTIFICATIFS (24.09.2026, 14 h,
-    // decision de Wilfrid). Comme chez la soeur `chefin-fuel-annehmen`, la
+    // decision de le propriétaire). Comme chez la soeur `chefin-fuel-annehmen`, la
     // boucle d avant tournait ZERO fois sur une semence nue : `[].every(...)`
     // levait la garde d office et « ✕ Ablehnen » etait ouvert sans qu aucune
     // piece ait ete vue. Sans piece : BLOCKED qui nomme la semence — jamais
@@ -2604,7 +2604,7 @@ export const GESTE = {
     if (!beleg.ok) {
       return { statut: beleg.statut, lu: { vorher, garde: beleg.lu },
         grund: beleg.ohneBeleg
-          ? `${beleg.grund}. La semence « ${ksSaatMarke("GR")} » de « ${ziel.name} · ${ziel.stempel} » est NUE : elle a ete posee avant la decision de Wilfrid du 24.09, 14 h, ou son depot n a pas porte son justificatif. `
+          ? `${beleg.grund}. La semence « ${ksSaatMarke("GR")} » de « ${ziel.name} · ${ziel.stempel} » est NUE : elle a ete posee avant la decision de le propriétaire du 24.09, 14 h, ou son depot n a pas porte son justificatif. `
             + "Le semoir SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs en pose desormais une qui porte un PNG marque par la recette : c est lui qu il faut rejouer. "
             + "AUCUN refus n a ete pose ici : le Mitarbeiter serait prevenu d une decision prise sans que le justificatif ait pu etre vu"
           : beleg.grund };

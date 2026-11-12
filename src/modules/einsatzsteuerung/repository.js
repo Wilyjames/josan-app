@@ -96,7 +96,7 @@ const _bareme = {
     // DELIBERE du meme bareme EST un geste, et il se garde — a distance
     // humaine. Mais le meme contenu entier (bareme, auteur, date d'effet,
     // strategie), sans clef, dans la minute, c'est le meme doigt — double
-    // clic, F5, rejeu hors ligne. La forme est celle que Wilfrid a tranchee
+    // clic, F5, rejeu hors ligne. La forme est celle que le propriétaire a tranchee
     // pour buero (14-16.10) ; l'horodatage qu'elle exige est pose sur
     // l'eintrag juste dessous, et les lignes d'avant (sans ts) ne sont
     // jamais prises pour un doublon.

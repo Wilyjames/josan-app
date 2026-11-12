@@ -1,5 +1,5 @@
 // ============================================================
-//  KRAFTSTOFF, 3e REGLE DE WILFRID — LE TREFFPUNKT DU CHANTIER, PROPOSE.
+//  KRAFTSTOFF, 3e REGLE DE LE PROPRIÉTAIRE — LE TREFFPUNKT DU CHANTIER, PROPOSE.
 //
 //  « les adresses des chantier sont pour la plus par les adresse donner dans
 //  le treffpunkt... dans le anfrage de carburant ca doit donner la possibilite
@@ -79,7 +79,7 @@ export function treffpunktAdresse(tp) {
     grund: TREFFPUNKT_GRUND.ohneStrasse };
 }
 
-/** LA PROPOSITION A L'ECRAN DE L'ANFRAGE (ordre de Wilfrid, 23.10, §0 bis
+/** LA PROPOSITION A L'ECRAN DE L'ANFRAGE (ordre de le propriétaire, 23.10, §0 bis
  *  point 7, A3) : « ca doit proposer le treffpunkt qui est lier au
  *  chantier », et « ubernehmen » reste un GESTE du Mitarbeiter, jamais un
  *  remplissage automatique. AUCUNE AUTORITE NEUVE : ceci appelle

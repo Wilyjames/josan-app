@@ -1,5 +1,5 @@
 // ============================================================
-//  02.10.2026 · Wortlaut 371, ORDRE DE WILFRID — « l update de l app doit se faire
+//  02.10.2026 · Wortlaut 371, ORDRE DE LE PROPRIÉTAIRE — « l update de l app doit se faire
 //  automatiquement.. ce n est pas nécessaire que quelqu un l accepte.. ça doit
 //  se faire automatiquement.. »
 //

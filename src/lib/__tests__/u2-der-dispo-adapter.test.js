@@ -219,11 +219,11 @@ describe("UNITÉ · la grille et la découpe", () => {
     }
     // 07.10.2026 : BAE est devenu le sigle officiel de 250 ; la maison le lit
     // elle-même, il sort de la table de la Dispo.
-    // 08.10.2026 : Wortlaut 463 ①, « Absperrposten » est SIPO (Wilfrid : « oui »).
+    // 08.10.2026 : Wortlaut 463 ①, « Absperrposten » est SIPO (le propriétaire : « oui »).
     expect(DISPO_SCHREIBWEISEN).toEqual({ BED: "ATWS BED", ABSPERRPOSTEN: "SIPO" });
     expect(funktionsCode("SIPO"), "Wortlaut 463 ① : Absperrposten = 100").toBe("100");
     // Wortlaut 463 ② puis 464 à 466 : « HFE » mène le Helfer à 425, et
-    // « ATWS » à 200 ARB (Wilfrid : « je crois  que Helfer atws = arbeiter ») ;
+    // « ATWS » à 200 ARB (le propriétaire : « je crois  que Helfer atws = arbeiter ») ;
     // ni 375 HIB (464, 465) ni 400 ATWS BED (465).
     expect(DISPO_HELFER_MIT).toEqual({ "400": "ARB", "425": "HFE" });
     expect(funktionsCode("ARB"), "Wortlaut 466 : Helfer ATWS = Arbeiter, 200").toBe("200");

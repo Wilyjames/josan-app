@@ -126,11 +126,11 @@ export const probe = {
     //  « expected fail » attendus, jamais des rouges) : 17 des 28 phrases
     //  de AuthGate.jsx restent sans traduction en en/tr/pl/ro. La sonde
     //  la CHIFFRE (`lignes_restees_allemandes`) sans en faire un verdict :
-    //  ce n'est pas a l'instrument de decider a la place de Wilfrid.
+    //  ce n'est pas a l'instrument de decider a la place de le propriétaire.
     // ============================================================
     //  03.09.2026, MATIN — LA DETTE EST PAYEE, ET LA MESURE DEVIENT LOI (⑥).
     //
-    //  Wilfrid a tranche Q24 : « le plafond de dette compte ce qui est DU ».
+    //  le propriétaire a tranche Q24 : « le plafond de dette compte ce qui est DU ».
     //  Trois choses ont bouge cette nuit, et elles se lisent a la source, pas
     //  au recit :
     //    · les SEIZE clefs muettes du 02.09 sont posees dans i18n.auto.js —
@@ -152,7 +152,7 @@ export const probe = {
     //  l'allemand.
     //
     //  CE QUI CHANGE POUR L'INSTRUMENT. `lignes_restees_allemandes` etait une
-    //  MESURE parce que la dette etait une decision de Wilfrid en attente. La
+    //  MESURE parce que la dette etait une decision de le propriétaire en attente. La
     //  decision est prise et payee : la mesure devient une ASSERTION (⑥). Une
     //  phrase neuve posee demain a l'ecran sans traduction rougit maintenant
     //  ICI, au navigateur, et plus seulement au banc — c'est le sens de
@@ -328,7 +328,7 @@ export const probe = {
       // Combien de lignes de l'ecran (hors noms de langue, hors nom propre)
       // restent MOT POUR MOT l'allemand une fois la langue changee. C'etait
       // une mesure tant que la dette de R23 · A8 etait une decision en
-      // attente ; Wilfrid a tranche Q24, les seize clefs et les trois phrases
+      // attente ; le propriétaire a tranche Q24, les seize clefs et les trois phrases
       // d'erreur sont posees dans i18n.auto.js, les deux plafonds nommes sont
       // a ZERO. Une dette payee ne se garde pas en mesure : elle se garde en
       // assertion, sinon la prochaine phrase muette rentre sans un bruit —

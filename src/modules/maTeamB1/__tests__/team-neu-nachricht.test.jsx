@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM (Wilfrid, prod : lignes Abteilung vides ; « où écrire un nouveau message ? »).
+// 09.11.2026 · FIX-TEAM (le propriétaire, prod : lignes Abteilung vides ; « où écrire un nouveau message ? »).
 //  ① chatsZeilen : un fil d'Abteilung sans message ni non-lu est `leer` ; avec un message ou un non-lu, non ;
 //  ② la liste (TeamChats) ne montre pas les lignes `leer` ;
 //  ③ la feuille « Neue Nachricht » (neuEmpfaenger) : Meine Baustellen · Disposition · Abteilungen (vides comprises) · Gruppen, sans archivés ;

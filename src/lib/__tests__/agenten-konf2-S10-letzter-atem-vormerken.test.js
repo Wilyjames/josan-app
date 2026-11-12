@@ -250,7 +250,7 @@ describe("S10-KONF2 ② `schreibungVormerken` : le dépôt qui survit à la page
     expect(gelesen && gelesen.satz, "ce qui attend encore de partir est ce que la personne doit revoir (S10)").toBe(18);
   });
 
-  // 22.10.2026 (Wilfrid : « tout doit se faire automatiquement, sans qu'on ne
+  // 22.10.2026 (le propriétaire : « tout doit se faire automatiquement, sans qu'on ne
   // clique sur ok ») : la collision n'attend plus un geste, elle se RÈGLE.
   // La garde du n°428 tient toujours sur le fond : le dépôt ne part pas tel
   // quel par-dessus l'autre, il est relu et fusionné (storage.js, fin).

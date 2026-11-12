@@ -120,7 +120,7 @@ describe("les deux domaines respectent le contrat de la table", () => {
     // Les treize domaines d'avant, avec leur liste exacte : si l'un d'eux
     // change en passant, ce banc le dit — c'est la clause « personne ne perd ».
     const AVANT = {
-      // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) ; il garde la VUE. Clause remplacee 1:1. Les trois domaines ci-dessous perdent son nom ; les douze autres de cette carte ne bougent pas d un profil, et c est ce que la clause garde.
+      // 24.10.2026, ORDRE DE LE PROPRIÉTAIRE (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) ; il garde la VUE. Clause remplacee 1:1. Les trois domaines ci-dessous perdent son nom ; les douze autres de cette carte ne bougent pas d un profil, et c est ce que la clause garde.
       plan: ["master", "chefin", "einsatzleiter"],
       material: ["master", "chefin", "einsatzleiter", "material"],
       fuhrpark: ["master", "chefin", "fuhrpark"],
@@ -188,7 +188,7 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
     // 11.09.2026 — « dokumentation » entre au socle commun de TOUS les profils
     // (Wortlaut 189) : ce n'est pas un gain du Teamleiter, c'est celui de la maison.
     //
-    // 17.09.2026 — « rentab » entre sur DECISION DE WILFRID (« le teamleiter peut
+    // 17.09.2026 — « rentab » entre sur DECISION DE LE PROPRIÉTAIRE (« le teamleiter peut
     // trancher »). Ce garde n'est pas assoupli : il continue d'exiger la liste
     // EXACTE des gains, et c'est bien pour cela qu'il a arrete le premier essai.
     // Le bloc BE avait releve que le domaine « entscheidung » nomme le Teamleiter
@@ -230,7 +230,7 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
 //  « entscheidung » ne bouge pas d un profil : sa fiche de profil lui refuse
 //  de faire avancer une decision. Le Gate Sweep 1f0173cb avait pose la porte
 //  « entscheidung » sur vorschlagen aussi : la proposition, verte le 17.09,
-//  tombait au tour suivant. Decision de droit, dite a Wilfrid.
+//  tombait au tour suivant. Decision de droit, dite a le propriétaire.
 // ============================================================
 describe("④ « entscheidung_vorschlag » : le Statistiker propose et corrige, il ne tranche pas", () => {
   it("le domaine existe, avec EXACTEMENT les trois qui tranchent plus le Statistiker", () => {
@@ -247,7 +247,7 @@ describe("④ « entscheidung_vorschlag » : le Statistiker propose et corrige, 
       expect(darfSchreiben("entscheidung_vorschlag", r), r).toBe(false);
   });
   it("master, chefin indecochables (Q9 resserree) ; le Statistiker ET le Teamleiter se retirent d un clic", () => {
-    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+    // 24.10.2026, ORDRE DE LE PROPRIÉTAIRE (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
     expect(unentziehbar("entscheidung_vorschlag").sort()).toEqual(["chefin", "master"]);
     expect(schreibRechteFehler("entscheidung_vorschlag", ["master", "chefin", "teamleiter"])).toBeNull();
   });

@@ -80,7 +80,7 @@ export const probe = {
       o.ok(rv.toUpperCase().includes(`ERLEDIGTE RÜCKZAHLUNGEN (${nErledigt})`), `l'onglet Rückzahlungen compte ${nErledigt} quittances erledigt (le monde en a ${rueck.length})`);
       for (const a of rueck) o.ok(rv.includes(NAME[a.maId]) && hatBetrag(rv, a.rueckzahlung), `${NAME[a.maId]} : la Rückzahlung de ${eur(a.rueckzahlung)} est quittancée dans l'onglet Rückzahlungen`);
     } else {
-      // 11.09.2026 — décision n°7 de Wilfrid (05.09) : un écart de Beleg n'est JAMAIS une Rückzahlung
+      // 11.09.2026 — décision n°7 de le propriétaire (05.09) : un écart de Beleg n'est JAMAIS une Rückzahlung
       // écrite ; il vit au Kraftstoff-Konto et l'onglet le MONTRE (section BELEGDIFFERENZEN), « offen »
       // tant que le compte est débiteur, « ausgeglichen » quand le Lohn a confirmé la retenue.
       o.ok(!rv.toUpperCase().includes("ERLEDIGTE RÜCKZAHLUNGEN"), "aucune Rückzahlung écrite : la section « ERLEDIGTE RÜCKZAHLUNGEN » ne se rend pas (le monde n'en a aucune)");

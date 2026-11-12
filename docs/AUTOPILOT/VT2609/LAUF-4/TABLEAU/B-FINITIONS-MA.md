@@ -1,4 +1,4 @@
-# B.finitions-ma — finitions MA (nuit du 09.11.2026, ordre de Wilfrid via A q95c ; corrections de A 2bnq/6i9o)
+# B.finitions-ma — finitions MA (nuit du 09.11.2026, ordre de le propriétaire via A q95c ; corrections de A 2bnq/6i9o)
 
 Branche : coord/b-finitions-ma (depuis origin/coord/train-ecrans-1 @ 389210703d). Coordinateur : B.
 Point Tank retiré (fait par 2c, f2fbb51688) : rien touché.

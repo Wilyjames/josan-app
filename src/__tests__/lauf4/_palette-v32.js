@@ -1,5 +1,5 @@
 // ------------------------------------------------------------
-//  PALETTE CANVAS V32 — validée par Wilfrid le 05.11.2026
+//  PALETTE CANVAS V32 — validée par le propriétaire le 05.11.2026
 //  (« uniquement ce que j'ai validé » ; refonte/canvas-v32 @ c32f2cf6).
 //
 //  Les jetons C de src/styles/tokens.js ont été alignés sur la palette du

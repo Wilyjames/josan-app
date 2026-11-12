@@ -1,6 +1,6 @@
 # U14. Les blocs contre les tables
 
-Relevé du 28.09.2026, en lecture seule sur la branche `v2-socle`. Aucun fichier de `src/` ni de `supabase/` n'a été modifié. Ce document répond à une seule question, celle que Wilfrid a posée après les trois correctifs locaux du jour : « les tables n'avaient elles pas été migrées pour éviter les collisions ? »
+Relevé du 28.09.2026, en lecture seule sur la branche `v2-socle`. Aucun fichier de `src/` ni de `supabase/` n'a été modifié. Ce document répond à une seule question, celle que le propriétaire a posée après les trois correctifs locaux du jour : « les tables n'avaient elles pas été migrées pour éviter les collisions ? »
 
 La réponse courte est non. Les tables existent, elles sont nommées, leurs politiques sont écrites, et l'application ne les lit pas. Le détail suit.
 
@@ -12,7 +12,7 @@ Toutes les vingt cinq passent par le même `catch` des lignes 1230 à 1243, et t
 
 > Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.
 
-C'est le message que Wilfrid voit. Il ne distingue pas une saisie réellement perdue d'une projection que l'application sait recalculer toute seule.
+C'est le message que le propriétaire voit. Il ne distingue pas une saisie réellement perdue d'une projection que l'application sait recalculer toute seule.
 
 ## 2. Le tableau, clé par clé
 
@@ -48,7 +48,7 @@ Colonne « table Postgres » : la table créée pour porter la donnée, avec la 
 
 Vingt et une sources de vérité, deux projections, deux vestiges.
 
-## 3. La mesure décisive, celle qui répond à Wilfrid
+## 3. La mesure décisive, celle qui répond à le propriétaire
 
 La migration `20260806000000_app_state_version_cas.sql` a bien ajouté la colonne `version` à `app_state` pour détecter les collisions. La vague du 12.09.2026 a bien créé les vraies tables, une ligne par enregistrement. Mais aucune de ces migrations ne bascule la lecture.
 
@@ -104,13 +104,13 @@ Le classement se fonde sur le nombre de sites d'écriture et sur la banalité du
 | 13 | `state:conf`, `state:fuelwk` | projections | s'écrivent toutes seules à l'affichage ou au calcul | le message est fréquent et il est faux. Ces deux clés partent sans geste explicite de la personne, ce qui explique une part du « à peine on change quelque chose » |
 | 14 | `state:brett`, `state:brettack` | semis de démonstration seul | aucun geste de production | nul |
 
-Les trois clés les plus susceptibles de produire le message que Wilfrid voit sont donc `app:stammdaten`, `state:msgs` et `state:ln`. Mais le message le plus trompeur vient de `state:conf` et `state:fuelwk`, parce qu'il annonce une perte qui n'a pas eu lieu et qu'il se déclenche sans que personne n'ait rien saisi.
+Les trois clés les plus susceptibles de produire le message que le propriétaire voit sont donc `app:stammdaten`, `state:msgs` et `state:ln`. Mais le message le plus trompeur vient de `state:conf` et `state:fuelwk`, parce qu'il annonce une perte qui n'a pas eu lieu et qu'il se déclenche sans que personne n'ait rien saisi.
 
 ## 6. Une observation hors mission, à vérifier avant d'agir
 
 Le registre `tabellen_klassen` de la migration `20260912270000` classe la table `presence` en `system`, avec pour motif « Presence volatile des sessions ». Or la définition de `presence` (`20260717000002`, l. 217) en fait la table des Urlaub, Krank, Schulung et absences, et la migration `20260912210000` la désigne comme destination de `state:antraege`. Deux lectures du même nom coexistent. Je n'ai pas mesuré ce que la sortie d'usine fait des tables classées `system`, donc je ne conclus rien. Le point mérite d'être regardé avant toute bascule du domaine `antraege`.
 
-## Ce qui reste à trancher par Wilfrid
+## Ce qui reste à trancher par le propriétaire
 
 Premièrement, faut il mesurer l'état réel des tables en production ? Compter les lignes de `mitteilungen`, `leistungsnachweise`, `ist_zeiten`, `ma_nachweise` et `presence` dirait si les fonctions de déversement du 12.09 ont été lancées ou non. Tant que ce comptage n'est pas fait, ce point reste inconnu, et aucune bascule ne peut être décidée.
 

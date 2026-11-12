@@ -15,7 +15,7 @@
 //  `import.meta.env.DEV` existait, gardait `?dev=` — et n'était pas lu pour
 //  `?demo=`, son jumeau, deux lignes plus bas.
 //
-//  DEUX ÉTAGES, TOUJOURS (exigence de Wilfrid, 15.08) :
+//  DEUX ÉTAGES, TOUJOURS (exigence de le propriétaire, 15.08) :
 //    UNIT   la règle du module, seule, par sa surface exportée ;
 //    KETTE  l'interaction RÉELLE avec les voisins — qui l'appelle, qui lit
 //           sa sortie, où la valeur atterrit. Les trois familles de défauts

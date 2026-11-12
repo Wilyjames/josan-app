@@ -7,7 +7,7 @@
 //    erreurs de synchro, clés invalides, legacy non migré, incohérences
 //    de rôles. »
 //
-//  24.09.2026 — UN DOUZIÈME S'AJOUTE, décidé par Wilfrid : la MARQUE DE
+//  24.09.2026 — UN DOUZIÈME S'AJOUTE, décidé par le propriétaire : la MARQUE DE
 //  DIVERGENCE. Le concept du 08.08 n'en parlait pas, parce qu'elle n'existait
 //  pas encore ; depuis le 12.09 la maison la pose, et jusqu'à ce jour rien ne
 //  la montrait. Elle ne se répare pas, elle se SIGNE.
@@ -31,7 +31,7 @@ const befund = (pruefung, schwere, text, { art = "keine", betroffen = [], aktion
 
 /**
  * §13.2 — les DOUZE contrôles : les onze du concept du 08.08, plus la marque
- * de divergence (⑫), décidée par Wilfrid le 24.09.2026 parce que la maison la
+ * de divergence (⑫), décidée par le propriétaire le 24.09.2026 parce que la maison la
  * posait sans que rien ne la montre. Chacun reçoit ce qu'il lui faut ; ce qui
  * n'est pas fourni n'est pas contrôlé, et se DIT (« nicht geprüft »)
  * plutôt que de passer pour vert.
@@ -156,7 +156,7 @@ export function diagnose(daten = {}) {
   //  ferait passer une photo pour un direct. `aktionenQuelle` est facultatif :
   //  sans lui, la phrase reste celle d'avant, mot pour mot.
   //
-  //  24.09.2026 — ORDRE DE WILFRID : « toutes les portes doivent être
+  //  24.09.2026 — ORDRE DE LE PROPRIÉTAIRE : « toutes les portes doivent être
   //  mesurées ». Une porte n'est donc plus jamais ÉCARTÉE en silence. Trois
   //  états, et trois seulement : elle trace, elle ne trace pas, ou elle est
   //  DISPENSÉE et la dispense est déclarée avec son motif. Une porte sans
@@ -270,7 +270,7 @@ export function diagnose(daten = {}) {
   // ============================================================
   //  ⑫ LA MARQUE DE DIVERGENCE — la maison la posait, personne ne la voyait.
   //
-  //  DÉCIDÉ PAR WILFRID le 24.09.2026. Mesuré le 17.09 par la porte SQL, sur
+  //  DÉCIDÉ PAR LE PROPRIÉTAIRE le 24.09.2026. Mesuré le 17.09 par la porte SQL, sur
   //  les DEUX mondes : une marque OUVERTE depuis le 12.09, posée par la
   //  migration elle-même, motif « la sortie d'usine et la restauration
   //  n'atteignent aucune table », jamais levée. La fonction qui la révèle,

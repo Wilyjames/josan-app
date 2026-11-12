@@ -469,7 +469,7 @@ const s57 = {
       + "des deux etapes ne reste bloquee sur le sablier indefini precedemment cite (26.json, voie1). NON "
       + "REJOUE : les 3 actions en file (Bestaetigung/Ausgabe QR/photo) hors ligne, le Stepper Kraftstoff hors "
       + "ligne, le scan QR et la photo par camera (hors de portee physique d'une machine — meme exception que "
-      + "l'ordre de Wilfrid)." });
+      + "l'ordre de le propriétaire)." });
   },
 };
 

@@ -1001,7 +1001,7 @@ export const probe = {
     // serait le garde-fou qui cache le manque ; les asserter fermerait la
     // porte du moteur sur une correction qui ne s'applique pas depuis ce
     // dépôt (elle demande la migration 20260827120000_anon_grants_
-    // widerrufen.sql, posée au tableau de bord par Wilfrid). On les
+    // widerrufen.sql, posée au tableau de bord par le propriétaire). On les
     // MESURE donc, en clair, à chaque ronde — et `n366_etat` dira de
     // lui-même le jour où la dette est éteinte.
     const ouvertes = r.lectures.filter((l) => l.statut === 200).map((l) => l.t);

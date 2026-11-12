@@ -155,7 +155,7 @@ export function vmaVertragErlaubt(ma, sd, datum) {
 }
 
 // ---------- Überzeit — UNE seule règle, plus aucun réglage ----------
-//  DÉCISION DE WILFRID, 19.08.2026 (Wortlaut 154), verbatim :
+//  DÉCISION DE LE PROPRIÉTAIRE, 19.08.2026 (Wortlaut 154), verbatim :
 //      « les heures supplementaire vont au compteur »
 //      « et sont considerer le moi d apres »
 //

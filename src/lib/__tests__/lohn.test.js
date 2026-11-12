@@ -139,7 +139,7 @@ describe("rateFor / maByName / lohnVoll", () => {
     expect(rateFor(sd, "inconnu", "100 SI")).toBe(0);
   });
   it("maByName : la casse ne separe plus — n°345, Wortlaut 169", () => {
-    // Ce cas gardait la correspondance EXACTE. Wilfrid a tranche Q15 le
+    // Ce cas gardait la correspondance EXACTE. le propriétaire a tranche Q15 le
     // 26.08 : « Hans Müller » et « hans müller » sont le MEME homme. La
     // recherche par nom suit l autorite ; un nom reellement different
     // reste introuvable.

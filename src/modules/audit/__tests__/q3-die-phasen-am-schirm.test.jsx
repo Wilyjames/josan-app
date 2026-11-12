@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 · Q3 — LES TROIS PHASES À L'ÉCRAN, EN TÊTE DE LA QM-ÜBERSICHT.
 //
-//  ORDRE DE WILFRID : « le QM übersicht doit etre mieux optimiser » et « son
+//  ORDRE DE LE PROPRIÉTAIRE : « le QM übersicht doit etre mieux optimiser » et « son
 //  profil devrait etre orienté en trois phase ».
 //
 //  DEUX ÉTAGES, COMME LA MAISON LE FAIT. UNIT : ce que la bande rend, lu dans
@@ -107,7 +107,7 @@ describe("Q3 · CASCADE — la bande tient trois colonnes là où il y a la plac
 
   it("l'écran du Qualitätsmanagement cesse d'être bridé à 1 080 px sur un grand écran", () => {
     // Sans cela, trois colonnes de 340 px seraient sous la piste minimale et
-    // la bande retomberait à une colonne sur l'écran même où Wilfrid en
+    // la bande retomberait à une colonne sur l'écran même où le propriétaire en
     // demande trois.
     expect(R.px(schirm(1440), "max-width")).toBe(1080);
     expect(R.px(schirm(1500), "max-width")).toBe(1680);

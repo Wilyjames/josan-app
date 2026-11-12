@@ -133,7 +133,7 @@ describe("B) Material : sortie, remise au MA, demande de retour", () => {
 describe("C) Fuhrpark : le conducteur désigné doit l'apprendre", () => {
   it("① l'affectation d'un véhicule est signalée au Mitarbeiter", async () => {
     const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 42", typ: "auto", verbrauch: "7.2" });
-    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // P1-033 (décision le propriétaire 07.08) : la Zuordnung exige un permis
     // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
     await fuhrparkRepository.fuehrerscheinSetzen(MA.id, { nummer: "B-" + String(MA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({

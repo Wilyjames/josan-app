@@ -1,6 +1,6 @@
 {
   "quand_debut": "2026-10-22T20:25:18.006Z",
-  "creneau": "9 (00h00 narratif), Soll + 523 + 4 regles Wilfrid (ABW-KRAFTSTOFF-ZWEITBELEG-01/-FREIGABE-01/-TREFFPUNKT-01/-DOPPELBELEG-01)",
+  "creneau": "9 (00h00 narratif), Soll + 523 + 4 regles le propriétaire (ABW-KRAFTSTOFF-ZWEITBELEG-01/-FREIGABE-01/-TREFFPUNKT-01/-DOPPELBELEG-01)",
   "build_servi_attendu": "index-Bm9QYjqY.js",
   "navigation_racine": {
     "ok": true,
@@ -12,7 +12,7 @@
     "onglet_verbrauch_visible": false,
     "kraftstoffpostfach_dedie_trouve": false
   },
-  "phase2_regles_wilfrid": {
+  "phase2_regles_proprietaire": {
     "anfragen_liste": {
       "nombre_cartes": 0,
       "capture": "02a-anfragen-liste.png"

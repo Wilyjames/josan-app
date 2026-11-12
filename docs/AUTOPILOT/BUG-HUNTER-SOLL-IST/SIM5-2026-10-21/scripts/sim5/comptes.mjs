@@ -44,7 +44,7 @@ async function porteSim5(page, { karte, sekunden } = {}) {
   return connecter(page, { konto: karte.kurz, mail: karte.konto, welt: mondeDuCompte(karte.kurz), sekunden });
 }
 
-// Cloud K9 (mesure du 21.10, lot 0) : le chemin Windows litteral de Wilfrid,
+// Cloud K9 (mesure du 21.10, lot 0) : le chemin Windows litteral de le propriétaire,
 // resolu par `path.resolve` sur un POSIX, n'est PAS refuse par la garde de
 // `stateDir` (son nom commence par « C: », qui passe le test `/^[A-Za-z]:/`
 // prevu pour un DISQUE Windows) — il atterrit comme un dossier au nom
@@ -155,7 +155,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     // suppose un Google Chrome système absent de ce conteneur (mesure du
     // 21.10, lot 0 cloud : « Chromium distribution 'chrome' is not found »).
     // `resoudreCheminChromium()` trouve le binaire déjà là ; `undefined` sur
-    // un poste qui a bien son Chrome (ex. machine de Wilfrid) laisse Playwright
+    // un poste qui a bien son Chrome (ex. machine de le propriétaire) laisse Playwright
     // choisir seul, comme avant.
     const executablePath = resoudreCheminChromium();
     const browser = await chromium.launch(executablePath ? { headless: !flag("visible"), executablePath } : { headless: !flag("visible"), channel: "chrome" });

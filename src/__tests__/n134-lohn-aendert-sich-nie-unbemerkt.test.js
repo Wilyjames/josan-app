@@ -98,7 +98,7 @@ describe("n°134 · une entrée par changement réel, pas une par caractère", (
   });
 });
 
-// n°282 : la huitième porte a été FERMÉE, pas oubliée. Wilfrid a supprimé le
+// n°282 : la huitième porte a été FERMÉE, pas oubliée. le propriétaire a supprimé le
 // réglage ÜZ par Mitarbeiter le 19.08 (Wortlaut 154) — « les heures
 // supplementaire vont au compteur » · « et sont considerer le moi d apres ».
 // Une porte qui n'existe plus ne peut plus laisser de trace ; ce banc vérifie

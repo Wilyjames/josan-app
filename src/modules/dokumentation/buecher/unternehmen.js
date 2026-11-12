@@ -2,7 +2,7 @@
 //  L'UNTERNEHMENSBUCH — le livre de la maison pour la Geschäftsführung
 //  (12.09.2026, décision ⑫). Pur.
 //
-//  En tête, les chiffres tranchés par Wilfrid : Schichten faites et tombées,
+//  En tête, les chiffres tranchés par le propriétaire : Schichten faites et tombées,
 //  heures, carburant en euros, matériel dehors en euros, LN manquants, hommes
 //  freigegeben, Erlös, Kosten et Gewinn du mois, points ouverts par
 //  Abteilung. Puis une page par Abteilung : ses Kennzahlen, ses

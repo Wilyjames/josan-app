@@ -1,6 +1,6 @@
 # LES 100 SCÉNARIOS TERRAIN — josan-app, hors V10
 
-Commandés par Wilfrid le 04.09.2026 à 01 h 45 : « 100 scénarios ultra puissants qui testent chaque module, chaque profil, l'interaction entre les modules, qui simulent l'impact d'un acte dans un module sur tous les autres ; chaque scénario utilise le maximum de modules ; ensemble ils simulent toutes les fonctionnalités de l'application dans son utilisation sur le terrain. » Ils ne sont pas les tests de la V10 : ils se jouent APRÈS sa clôture complète, directement dans l'app, par des agents Sonnet qui regardent l'écran et mesurent, corrigés par des agents Opus, en UN seul passage de confirmation. Quand les 100 passent vient le reset : tout s'efface sauf les Stammdaten, la liste des Lager et ce qui est antérieur au premier test.
+Commandés par le propriétaire le 04.09.2026 à 01 h 45 : « 100 scénarios ultra puissants qui testent chaque module, chaque profil, l'interaction entre les modules, qui simulent l'impact d'un acte dans un module sur tous les autres ; chaque scénario utilise le maximum de modules ; ensemble ils simulent toutes les fonctionnalités de l'application dans son utilisation sur le terrain. » Ils ne sont pas les tests de la V10 : ils se jouent APRÈS sa clôture complète, directement dans l'app, par des agents Sonnet qui regardent l'écran et mesurent, corrigés par des agents Opus, en UN seul passage de confirmation. Quand les 100 passent vient le reset : tout s'efface sauf les Stammdaten, la liste des Lager et ce qui est antérieur au premier test.
 
 Cinq auteurs, cinq thèmes : S01–S20 la chaîne du plan à la paie · S21–S40 les hommes · S41–S60 la logistique du chantier · S61–S80 la communication et le pilotage · S81–S100 le transversal et la coquille. Chaque scénario porte ses profils, ses modules (six au moins), le récit du terrain heure par heure, la table de l'impact module par module — y compris ce qui ne doit PAS changer —, les bords joués, les signatures d'échec, son sol et la porte pour l'agent qui le jouera.
 
@@ -130,7 +130,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 **Chantiers** : `BS-KETTE-NORD` « Hannover-Linden, Gleis 4 » (Kunde KD-NORD, Auftrag AU-2026-0912) · `BS-KETTE-SUED` « Lehrte Ostkopf » (KD-SUED, AU-2026-0918) · `BS-KETTE-NACHT` « Wunstorf Tunnel Nord » (KD-NORD, nur Nachtschichten) · `BS-KETTE-BUERO` (Innendienst Hannover).
 **Objets** : Unterkunft `UK-KETTE-01` « Haus Lindener Markt », 6 lits, 18,00 €/Nacht/lit · Fahrzeuge `H-JS 412` (TÜV 30.11.2026) et `H-JS 907` · Fahrgemeinschaft `FG-2026-0907-NORD` · Material `MAT-KETTE-ATWS-07` (QR `JOS-MAT-000714`), Lager `LAG-HANNOVER` · Tankbeleg `TB-2026-0911-03` (Aral Hannover-Linden, 89,47 €).
 **Regles de la maison en septembre 2026** : Nachtzuschlag 25 % (22:00–06:00, Lohnart 8100) · Sonntagszuschlag 50 % (8101) · Feiertagszuschlag 125 % (8102) · Samstagszuschlag 20 % **inaktiv** (8103) · Abzuege Lohnart 2000 · Rundung (Auszahlung) Lohnart 2001, regime « auf ganze Euro » pour le Baustellen-Monat · Grundlohn Lohnart 1000 · UP 1001 / Krank 1002 / Urlaub 1003 / Feiertag 1004. Tagschicht type : 06:00–16:00, Pause 60 min, **9,00 h netto**. Nachtschicht type : 21:00–05:00, Pause 30 min, **7,50 h netto**.
-**Le cast** : Wilfrid (master) · Frau Josan (chefin) · Nadine Roth (einsatzleiter) · Kevin Braun (teamleiter) · Irina Petrova (lohn) · Tobias Lang (lnb) · Anja Weber (verwaltung) · Murat Öz (kraftstoff) · Dirk Sommer (fuhrpark) · Sven Kloos (material) · Dr. Ulrich Feld (statistiker) · Clara Bergmann (projektmanager) · Rita Halm (unterkunft) · Bogdan Ilie (fahrgemeinschaft).
+**Le cast** : le propriétaire (master) · Frau Josan (chefin) · Nadine Roth (einsatzleiter) · Kevin Braun (teamleiter) · Irina Petrova (lohn) · Tobias Lang (lnb) · Anja Weber (verwaltung) · Murat Öz (kraftstoff) · Dirk Sommer (fuhrpark) · Sven Kloos (material) · Dr. Ulrich Feld (statistiker) · Clara Bergmann (projektmanager) · Rita Halm (unterkunft) · Bogdan Ilie (fahrgemeinschaft).
 
 ---
 
@@ -564,7 +564,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S13 — Ein geschlossener Monat, den man aufbrechen will
 
-- **Profils** : lohn (Irina Petrova) → chefin (Frau Josan) → master (Wilfrid) → einsatzleiter (Nadine Roth) → statistiker (Dr. Ulrich Feld)
+- **Profils** : lohn (Irina Petrova) → chefin (Frau Josan) → master (le propriétaire) → einsatzleiter (Nadine Roth) → statistiker (Dr. Ulrich Feld)
 - **Modules touches** : Abschluss (Monats- et Lohnabschluss) · Lohn-Monat · Wochenplan · Durchfuehrung · DATEV/CSV · Statistik · Verlauf · Notifications · Roles & droits · Backup/Wiederherstellung
 - **Le terrain** :
   - **Lundi 05.10.2026, 09:00**. Irina clique `Monatsabschluss abschliessen` pour `2026-09`. Un **Schnappschuss** est pris : Brutto total, heures totales, nombre d'Einsaetze, rentabilite par chantier.
@@ -574,7 +574,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   - **09:40** — elle tente d'ecrire une Ist-Zeit sur le 24.09 : refus.
   - **10:00** — Frau Josan decide de **modifier la regle** du Nachtzuschlag : 25 % → 30 %, a partir du 01.10.2026. Elle l'applique.
   - **10:05** — le Lohn de **septembre ne doit pas bouger d'un centime** : Elena reste a 985,50 € Brutto (S09). Le Schnappschuss doit le prouver : `abweichungZumSchnappschuss` = **0,00 €**.
-  - **11:00** — Wilfrid (master) **rouvre** septembre pour corriger une faute de Steuerklasse. La reouverture est possible pour lui seul, laisse une trace, et **redemande** la cloture.
+  - **11:00** — le propriétaire (master) **rouvre** septembre pour corriger une faute de Steuerklasse. La reouverture est possible pour lui seul, laisse une trace, et **redemande** la cloture.
   - **11:05** — apres correction, il referme. Le nouveau Schnappschuss doit se comparer a l'ancien et afficher l'ecart.
 - **L impact attendu, module par module** :
 
@@ -588,7 +588,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 | Lohn-Monat septembre | **inchange au centime, et c'est la preuve** | ligne Elena | 985,50 € avant ET apres le passage a 30 % |
 | Lohn-Monat octobre | la nouvelle regle s'applique | apercu `2026-10` | 30 % sur les nuits d'octobre |
 | Schnappschuss | ecart nul puis ecart nomme | `abweichungZumSchnappschuss` | `0,00 €` a 10:05 · apres la correction de Steuerklasse : ecart sur le champ Steuerklasse, **pas** sur le Brutto |
-| Roles & droits | seul `master` rouvre | tentative sous `lohn` et `chefin` | refus explicite pour les deux, autorisation pour Wilfrid |
+| Roles & droits | seul `master` rouvre | tentative sous `lohn` et `chefin` | refus explicite pour les deux, autorisation pour le propriétaire |
 | Verlauf | 4 lignes de serrure | domaine `abschluss` | `monat.geschlossen` · `lohn.geschlossen` · `monat.wieder_geoeffnet` (motif obligatoire) · `monat.geschlossen` (2e) |
 | Notifications | cloches a la cloture et a la reouverture | cloches `chefin`, `lohn`, `statistiker` | la reouverture notifie **plus** de monde que la cloture — c'est l'evenement rare |
 | Statistik | figee sur le Schnappschuss | `Rentabilitaet` septembre | les chiffres de septembre ne suivent pas la regle d'octobre |
@@ -639,7 +639,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S15 — Export unter Beschuss: Loeschung, Konkurrenz, Sprache
 
-- **Profils** : lohn (Irina Petrova) → master (Wilfrid) → verwaltung (Anja Weber) → einsatzleiter (Nadine Roth) → mitarbeiter (Elena Marin)
+- **Profils** : lohn (Irina Petrova) → master (le propriétaire) → verwaltung (Anja Weber) → einsatzleiter (Nadine Roth) → mitarbeiter (Elena Marin)
 - **Modules touches** : DATEV/CSV · Lohn-Monat · Datencenter/Stammdaten · Abschluss · Verlauf · Notifications · Roles & droits · Anmeldung/Sessions · Demo-Modus · Dateien/Postfach · Statistik (voisin)
 - **Le terrain** :
   - **Mardi 06.10.2026, 09:00**. Irina relance l'export DATEV de septembre (le comptable externe a perdu le fichier).
@@ -647,8 +647,8 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   - **09:00:09** — l'export se termine. Il doit contenir Elena **avec ses 985,50 €** : un homme parti a ete paye pour le mois qu'il a travaille. Le fichier ne se coupe pas au milieu.
   - **09:05** — Irina compare l'ancien et le nouveau fichier : **identiques au centime**, meme ordre de lignes, meme Rundung `2001 = 0,49`.
   - **09:20** — Nadine ouvre `Wochenplan` KW39 : Elena y apparait encore en **historique** (les Schichten passees ne s'effacent pas), mais n'est plus **planifiable**.
-  - **09:40** — Irina, en pleine session, se voit **retirer le droit** `lohn.export` par Wilfrid (test). Sa session vivante doit perdre le bouton **immediatement**, sans F5, et l'ecran doit dire lequel.
-  - **10:00** — Wilfrid bascule en **Demo-Modus** et refait l'export : le fichier de demonstration ne doit **jamais** porter les vrais noms ni les vrais euros, et le fichier reel ne doit pas etre ecrase.
+  - **09:40** — Irina, en pleine session, se voit **retirer le droit** `lohn.export` par le propriétaire (test). Sa session vivante doit perdre le bouton **immediatement**, sans F5, et l'ecran doit dire lequel.
+  - **10:00** — le propriétaire bascule en **Demo-Modus** et refait l'export : le fichier de demonstration ne doit **jamais** porter les vrais noms ni les vrais euros, et le fichier reel ne doit pas etre ecrase.
   - **10:15** — Elena, avec sa session encore ouverte sur son telephone en roumain, tente d'ouvrir son Stundenzettel : **session morte**, message dans SA langue.
 - **L impact attendu, module par module** :
 
@@ -756,13 +756,13 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S18 — Die Richtigstellung, die nichts loescht (Garde n158)
 
-- **Profils** : teamleiter (Kevin Braun) → lohn (Irina Petrova) → master (Wilfrid) → chefin (Frau Josan) → mitarbeiter (Marek Nowak)
+- **Profils** : teamleiter (Kevin Braun) → lohn (Irina Petrova) → master (le propriétaire) → chefin (Frau Josan) → mitarbeiter (Marek Nowak)
 - **Modules touches** : Verlauf · Lohn-Monat · Durchfuehrung · Abschluss · Notifications · Roles & droits · Nachweis · Statistik · Dateien/Postfach · Chat
 - **Le terrain** :
   - **Jeudi 08.10.2026, 09:00**. Kevin Braun relit le `Verlauf global` de septembre et trouve une ligne fausse : le **10.09**, la decision `Ist akzeptiert` de S04 porte le motif « Verspaetung Bauzug » mais l'akteur enregistre est `Kevin Braun` alors que c'est **Nadine Roth** qui a decide.
   - **09:05** — il ouvre la ligne et demande une **Richtigstellung**. Regle de la maison : le journal est **append-only**. La ligne fausse **reste**, marquee `richtiggestellt`, et une nouvelle ligne dit `avant: akteur=Kevin Braun` / `apres: akteur=Nadine Roth`, avec l'auteur de la correction et son motif.
   - **09:10** — Kevin tente de **supprimer** la ligne d'origine : refus, meme pour lui.
-  - **09:20** — Wilfrid (master) tente lui aussi : **refus egalement**. Personne n'efface une ligne de Verlauf, y compris l'Administrator.
+  - **09:20** — le propriétaire (master) tente lui aussi : **refus egalement**. Personne n'efface une ligne de Verlauf, y compris l'Administrator.
   - **09:40** — Irina verifie que la correction **n'a pas touche un euro** : Marek reste a 108,67 h et son Brutto de septembre est inchange.
   - **10:00** — Frau Josan exporte le `csvVerlauf` de septembre : la ligne fausse ET sa Richtigstellung y figurent, dans cet ordre.
   - **10:20** — Marek, en polonais, consulte le fil de sa Schicht du 10.09 : il voit la version corrigee, pas les deux, mais un marqueur discret `korrigiert` qu'il peut ouvrir.
@@ -792,16 +792,16 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S19 — Das entzogene Recht mitten in der Lohnwoche
 
-- **Profils** : master (Wilfrid) → lohn (Irina Petrova) → verwaltung (Anja Weber) → teamleiter (Kevin Braun) → mitarbeiter (Hasan Yilmaz)
+- **Profils** : master (le propriétaire) → lohn (Irina Petrova) → verwaltung (Anja Weber) → teamleiter (Kevin Braun) → mitarbeiter (Hasan Yilmaz)
 - **Modules touches** : Roles & droits · Anmeldung/Sessions · Lohn-Monat · Abzuege · Verwaltung/Personalakte · Verlauf · Notifications · Abschluss · Datencenter · Chat · Nachweis (voisin)
 - **Le terrain** :
-  - **Vendredi 09.10.2026, 08:00**. Wilfrid ouvre `Datencenter > Zugaenge` et retire a Irina le droit d'ecrire dans les `Abzuege` (`SCHREIB_BEREICHE` : `lohn.abzuege`), pendant qu'elle prepare **octobre**.
+  - **Vendredi 09.10.2026, 08:00**. le propriétaire ouvre `Datencenter > Zugaenge` et retire a Irina le droit d'ecrire dans les `Abzuege` (`SCHREIB_BEREICHE` : `lohn.abzuege`), pendant qu'elle prepare **octobre**.
   - **08:00:20** — Irina a l'onglet `LohnabzuegeTab` ouvert depuis 09:55 la veille. Sa **session vivante** doit perdre l'ecriture en moins de 5 secondes : champs grises, bouton `Abziehen` retire, message qui **nomme** le droit.
   - **08:01** — elle tente quand meme la coupe d'un Vorschuss d'octobre : refus cote serveur aussi (pas seulement a l'ecran).
   - **08:10** — elle garde la **lecture** : le Lohn-Monat, les Nachweise, les exports restent visibles.
   - **08:30** — Anja Weber, `verwaltung`, n'a jamais eu ce droit : son ecran est identique a celui d'Irina depuis 08:00 — et c'est la preuve que le retrait a bien pose Irina au niveau attendu.
   - **09:00** — Kevin Braun (teamleiter) demande un Vorschuss pour Hasan Yilmaz : la maison doit router la demande vers **la direction**, pas vers Irina (qui ne peut plus rien couper).
-  - **09:30** — Wilfrid rend le droit. La session d'Irina, toujours ouverte, **retrouve** l'ecriture sans deconnexion.
+  - **09:30** — le propriétaire rend le droit. La session d'Irina, toujours ouverte, **retrouve** l'ecriture sans deconnexion.
   - **09:35** — Hasan, en turc, n'a rien vu de tout cela : son ecran est identique avant et apres.
 - **L impact attendu, module par module** :
 
@@ -813,7 +813,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 | Lohn-Monat | **lecture conservee, et c'est la preuve** | `Lohn-Monat 2026-09` et `2026-10` | consultables, exportables si le droit d'export subsiste |
 | Verwaltung | ecran d'Anja identique | comparaison des deux ecrans a 08:30 | meme absence de bouton — la comparaison est la mesure |
 | Antraege | routage vers la direction | demande de Kevin a 09:00 | destinataire `chefin`, jamais `lohn` |
-| Verlauf | 2 lignes de droit | domaine `rechte` | `recht.entzogen` / `recht.erteilt` · avant/apres · akteur `Wilfrid` · motif |
+| Verlauf | 2 lignes de droit | domaine `rechte` | `recht.entzogen` / `recht.erteilt` · avant/apres · akteur `le propriétaire` · motif |
 | Notifications | 2 cloches a Irina, 1 a la chefin | cloches | « Recht entzogen · lohn.abzuege » puis « Recht erteilt » |
 | Abschluss | **inchange, et c'est la preuve** | `Monatsabschluss 2026-09` | reste `geschlossen` ; le droit ne touche pas la serrure |
 | Nachweis | **inchange, et c'est la preuve** | Stundenzettel septembre | rien ne se regenere |
@@ -881,7 +881,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 > *Les hommes du terrain* — **P-A2-MA1 · Adem Kılıç**, 100 SI, Vollzeit, langue **tr**, Haus Nord lit 4,
 > Grundlohn **15,50 €/h** ; **P-A2-MA2 · Grzegorz Wójcik**, 150 SA, Vollzeit, **pl**, permis C1E, conducteur
 > de la Fahrgemeinschaft FG-A2-01, **16,20 €/h** + Funktionszusatz **2,00 €/h** ; **P-A2-MA3 · Ionuț Barbu**,
-> 200 ARB, **Teilzeit 80 %**, **ro**, **14,00 €/h** ; **P-A2-MA4 · Daniel Frei**, 325 BÜP, Vollzeit, **de**, **17,00 €/h** ;
+> 200 ARB, **Teilzeit 80 %**, **ro**, **14,00 €/h** ; **P-A2-MA4 · Dorian Frei**, 325 BÜP, Vollzeit, **de**, **17,00 €/h** ;
 > **P-A2-MA5 · Yusuf Demir**, 300 SAS, **Minijob** (aucun Urlaubsanspruch dérivé), **tr**, **13,80 €/h** ;
 > **P-A2-MA6 · Elena Popa**, 100 SI, Vollzeit, **ro**, embauchée le 07.09.2026.
 > *La Disposition* — **P-A2-MASTER** (master, « Sakra »), **P-A2-CHEFIN** (chefin, Frau Josan),
@@ -969,7 +969,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Le terrain** :
   - **Mardi 08.09.2026, 14 h 20.** P-A2-VW crée dans *Verwaltung → Schulungen* une **Gruppenschulung** « Bahnerder & Signalkunde », destinataire **`*` (alle)**, période **von 21.09 bis 22.09.2026**, Kosten **1 240,00 €**, statut *nicht bezahlt*, lieu Karlsruhe. Elle enregistre.
   - **14 h 21.** La cloche part à toute la troupe : MA1..MA5. Adem la lit en turc, Ionuț en roumain.
-  - **Dimanche 20.09, 20 h 05.** P-A2-EL prépare KW39. Elle tente de poser **Grzegorz Wójcik** sur B-A2-03, Lu **21.09** 08:00–16:00. **Refus** : « in Schulung 21.09–22.09 ». Elle tente **Daniel Frei** sur B-A2-01, Ma **22.09** : **refus**, même motif. Elle pose Daniel sur Mi **23.09** : **accepté**.
+  - **Dimanche 20.09, 20 h 05.** P-A2-EL prépare KW39. Elle tente de poser **Grzegorz Wójcik** sur B-A2-03, Lu **21.09** 08:00–16:00. **Refus** : « in Schulung 21.09–22.09 ». Elle tente **Dorian Frei** sur B-A2-01, Ma **22.09** : **refus**, même motif. Elle pose Dorian sur Mi **23.09** : **accepté**.
   - **20 h 12.** Elle insiste sur Grzegorz du 21.09 en **double-cliquant** : deux refus, aucune Schicht fantôme, une seule ligne de Verlauf `schicht_abgelehnt_schulung`.
   - **Lundi 21.09, 07 h 30.** P-A2-MAT ouvre *Material → Woche KW39* : aucun ATWS n'est réservé pour les 21 et 22 sur B-A2-03 — parce qu'aucune Schicht n'y est posée.
   - **Lundi 21.09, 07 h 35.** P-A2-FUHR constate que le fourgon **KA-JS 412** n'a aucune Übernahme pour les deux jours : rien à préparer.
@@ -1000,10 +1000,10 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Profils** : lohn (P-A2-LOHN) → verwaltung (P-A2-VW) → mitarbeiter (P-A2-MA4) → chefin (P-A2-CHEFIN) → lnb (P-A2-LNB)
 - **Modules touchés** : Lohn (Lohn-Monat, Freigabe, Klärung, DATEV) · Verwaltung (Personalakte, Prüfung) · Nachweis/LN · Durchführung · Abschluss · Notifications · Rôles & droits · Verlauf · Dateien/Postfach
 - **Le terrain** :
-  - **Jeudi 01.10.2026, 09 h 05.** P-A2-LOHN ouvre le *Lohn-Monat 09/2026*. La ligne **Daniel Frei** (325 BÜP, 17,00 €/h) porte **152,00 h** et un cadenas : 🔒 **« Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert) »**, motif nommé : **T2 BÜP-Schein**, déposé le 14.03.2024, `ablaufAm 14.09.2026`, donc **abgelaufen**.
+  - **Jeudi 01.10.2026, 09 h 05.** P-A2-LOHN ouvre le *Lohn-Monat 09/2026*. La ligne **Dorian Frei** (325 BÜP, 17,00 €/h) porte **152,00 h** et un cadenas : 🔒 **« Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert) »**, motif nommé : **T2 BÜP-Schein**, déposé le 14.03.2024, `ablaufAm 14.09.2026`, donc **abgelaufen**.
   - **09 h 06.** Elle clique quand même sur **Freigeben**. Refus, deuxième fois. Aucune ligne DATEV n'est produite.
   - **09 h 08.** Elle envoie la ligne en **Klärung** avec le motif « BÜP-Schein abgelaufen, Verwaltung informiert ». Une cloche part chez P-A2-VW.
-  - **09 h 40.** P-A2-VW appelle Daniel. À **11 h 20**, Daniel photographie son nouveau BÜP-Schein depuis le chantier B-A2-01, sous la pluie, et le dépose dans le *Baustellen-Postfach* de B-A2-01. Fichier `bue-frei-2026.jpg`, 2,1 Mo.
+  - **09 h 40.** P-A2-VW appelle Dorian. À **11 h 20**, Dorian photographie son nouveau BÜP-Schein depuis le chantier B-A2-01, sous la pluie, et le dépose dans le *Baustellen-Postfach* de B-A2-01. Fichier `bue-frei-2026.jpg`, 2,1 Mo.
   - **11 h 35.** P-A2-VW rattache la photo au type **T2** dans la Personalakte, `ablaufAm 14.09.2029`, puis met **geprüft**. Entre le rattachement et le contrôle, elle est déconnectée (**panne réseau, 401**) : rien ne se contrôle tout seul au retour, le document reste `unklar` jusqu'à ce qu'elle reclique.
   - **11 h 52.** Le cadenas tombe. P-A2-LOHN rouvre : la ligne Frei est **freigebbar**. Elle donne la Freigabe : **2 584,00 €** brut de base (152,00 × 17,00).
   - **12 h 10.** P-A2-CHEFIN ferme le **Monatsabschluss 09/2026**. P-A2-LNB vérifie que le LN de B-A2-01 n'a pas bougé d'une minute.
@@ -1137,11 +1137,11 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Profils** : mitarbeiter (P-A2-MA2 demandeur, P-A2-MA4 collègue) → einsatzleiter (P-A2-EL) → teamleiter (P-A2-TL) → material (P-A2-MAT) → unterkunft (P-A2-UK)
 - **Modules touchés** : Anträge (Schichttausch) · Wochenplan · Bestätigung · Verwaltung (maPlanbar des DEUX hommes) · Abwesenheit · Material · Unterkunft · Lohn · Notifications · Verlauf
 - **Le terrain** :
-  - **KW38.** Grzegorz Wójcik (150 SA) tient **B-A2-03**, Ma **15.09** 20:00–04:30 (Nachtschicht, Zuschlag 25 %). Daniel Frei (325 BÜP) tient **B-A2-01**, Ma **15.09** 06:00–14:00.
-  - **Samedi 12.09.2026, 19 h 22.** Grzegorz, en **polonais**, ouvre *Anträge → Schichttausch*, désigne sa Schicht du 15.09 et le collègue **Daniel Frei**. Statut : **`kollege`** — pas `beantragt` : la demande attend la Zusage de Daniel, et l'écran doit le dire.
+  - **KW38.** Grzegorz Wójcik (150 SA) tient **B-A2-03**, Ma **15.09** 20:00–04:30 (Nachtschicht, Zuschlag 25 %). Dorian Frei (325 BÜP) tient **B-A2-01**, Ma **15.09** 06:00–14:00.
+  - **Samedi 12.09.2026, 19 h 22.** Grzegorz, en **polonais**, ouvre *Anträge → Schichttausch*, désigne sa Schicht du 15.09 et le collègue **Dorian Frei**. Statut : **`kollege`** — pas `beantragt` : la demande attend la Zusage de Dorian, et l'écran doit le dire.
   - **19 h 25.** Il **resoumet la même demande** (double clic dans le train) : refus, **« Für diese Schicht läuft schon ein Antrag »**. Une seule demande vit.
-  - **Dimanche 13.09, 08 h 50.** Daniel accepte depuis son téléphone. Statut → `pruefung`. Cloche chez P-A2-EL.
-  - **Dimanche 13.09, 09 h 15.** P-A2-EL examine. **La porte est consultée pour LES DEUX** : Grzegorz est-il planifiable sur B-A2-01 (T1/T3 valables, pas en Schulung, pas en congé) ? Daniel est-il planifiable sur B-A2-03 (T2 valable) ? Les deux passent. Elle **genehmigt** à 09 h 18, puis **tauschUmsetzen** à 09 h 19 : les deux cases changent **ensemble**. Statut final → `umgesetzt`.
+  - **Dimanche 13.09, 08 h 50.** Dorian accepte depuis son téléphone. Statut → `pruefung`. Cloche chez P-A2-EL.
+  - **Dimanche 13.09, 09 h 15.** P-A2-EL examine. **La porte est consultée pour LES DEUX** : Grzegorz est-il planifiable sur B-A2-01 (T1/T3 valables, pas en Schulung, pas en congé) ? Dorian est-il planifiable sur B-A2-03 (T2 valable) ? Les deux passent. Elle **genehmigt** à 09 h 18, puis **tauschUmsetzen** à 09 h 19 : les deux cases changent **ensemble**. Statut final → `umgesetzt`.
   - **09 h 20.** Deux cloches partent : une à chaque homme, chacune dans SA langue.
   - **Lundi 14.09, 07 h.** P-A2-MAT constate que le lot ATWS suit la CASE, pas l'homme : B-A2-03 garde son ATWS. P-A2-UK constate qu'aucun lit ne bouge.
   - **Mardi 15.09.** Les deux confirment leur nouvelle Schicht ; la Durchführung les enregistre à leur nouvelle place.
@@ -1307,7 +1307,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Profils** : master (P-A2-MASTER) → verwaltung (P-A2-VW) → einsatzleiter (P-A2-EL) → fuhrpark (P-A2-FUHR) → fahrgemeinschaft (P-A2-FG) → unterkunft (P-A2-UK) → material (P-A2-MAT) → lohn (P-A2-LOHN) → mitarbeiter (P-A2-MA2)
 - **Modules touchés** : Stammdaten · Verwaltung · Wochenplan · Bestätigung · Anträge · Abwesenheit · Fuhrpark · Fahrgemeinschaft · Unterkunft · Material · Lohn · Notifications · Verlauf
 - **Le terrain** :
-  - **État de départ, lundi 21.09.2026.** Grzegorz Wójcik possède : trois Schichten posées KW40 (B-A2-03, Lu/Ma/Me) ; deux Bestätigungen déjà données ; **un Schichttausch en `pruefung`** (avec Daniel Frei, pour le 30.09) ; **un Urlaubsantrag en attente de Freigabe** (05–09.10) ; le fourgon **KA-JS 412** en Übernahme depuis le 18.09 ; le rôle de **conducteur** de FG-A2-01 ; le lit **Haus Nord n° 7** ; **deux articles Material** sortis à son nom (Handlampe ×2, ausgegeben 15.09) ; **62,50 h déjà travaillées** en septembre au taux 16,20 € + Funktionszusatz 2,00 €.
+  - **État de départ, lundi 21.09.2026.** Grzegorz Wójcik possède : trois Schichten posées KW40 (B-A2-03, Lu/Ma/Me) ; deux Bestätigungen déjà données ; **un Schichttausch en `pruefung`** (avec Dorian Frei, pour le 30.09) ; **un Urlaubsantrag en attente de Freigabe** (05–09.10) ; le fourgon **KA-JS 412** en Übernahme depuis le 18.09 ; le rôle de **conducteur** de FG-A2-01 ; le lit **Haus Nord n° 7** ; **deux articles Material** sortis à son nom (Handlampe ×2, ausgegeben 15.09) ; **62,50 h déjà travaillées** en septembre au taux 16,20 € + Funktionszusatz 2,00 €.
   - **Lundi 21.09, 17 h 30.** Grzegorz démissionne. P-A2-MASTER ouvre *Datencenter → Stammdaten* et clique **Aus dem Datencenter entfernen** sur sa ligne. Une confirmation est demandée — **pas** de suppression au premier clic.
   - **17 h 31.** La cascade s'écrit. Chaque module doit rendre compte SÉPARÉMENT.
   - **17 h 35.** P-A2-EL constate les trois cases KW40 vidées. P-A2-FUHR reçoit le fourgon à reprendre (protocole de Rückgabe **ouvert**, pas fermé de force). P-A2-FG voit FG-A2-01 **sans conducteur** : le trajet n'est pas supprimé, il est marqué *conducteur manquant*. P-A2-UK libère le lit 7 au 21.09. P-A2-MAT voit deux Handlampen **toujours sorties** — un départ ne rend pas le matériel tout seul : la ligne devient un **Fehlschlag à traiter**.
@@ -1323,7 +1323,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 | Wochenplan | trois cases vidées, les autres intactes | Kasten B-A2-03, KW40 | Lu/Ma/Me vides ; Do/Fr des autres inchangés |
 | Bestätigung | les confirmations déjà données restent lisibles | *Bestätigung* KW39 | 2 lignes historiques, non effacées |
 | Anträge | le Tausch tombe avec SON motif | *Anträge → Tausch* | `entfallen` · « Der Mitarbeiter wurde entfernt … » |
-| Anträge (côté collègue) | Daniel est prévenu, pas laissé en attente | cloche MA4 | `antrag_entfallen`, motif « Kollege entfernt » |
+| Anträge (côté collègue) | Dorian est prévenu, pas laissé en attente | cloche MA4 | `antrag_entfallen`, motif « Kollege entfernt » |
 | Abwesenheit | la Freigabe ouverte se clôt sans être un refus | *Freigaben*, ligne 05–09.10 | `entfallen` ⊘, jamais `abgelehnt` ✕ |
 | Fuhrpark | le véhicule redevient à reprendre | *Fuhrpark → KA-JS 412* | Rückgabe **ouverte**, TÜV/protocoles inchangés |
 | Fahrgemeinschaft | le trajet survit sans conducteur | *FG-A2-01* | statut « Fahrer fehlt », passagers conservés |
@@ -1383,7 +1383,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   - **20 h 42.** Elle pose Adem Kılıç (T1 valable depuis S22) sur B-A2-02 Lu 28.09 : **accepté**.
   - **20 h 44.** Elle pose Ionuț Barbu sur B-A2-01 Ma 29.09 : **refusé**. Motif affiché : **T3 Erste-Hilfe, `abgelaufen` depuis le 12.09.2026**. L'**assistant de planification** (`planungsAssistent`) affiche **exactement le même motif** que la porte — pas un mot de plus, pas un mot de moins.
   - **20 h 46.** Elle bascule le régime sur **`auch_fehlend`** (droit `verwaltung`… qu'elle n'a pas) : **refus**, à l'écran et au réseau.
-  - **20 h 50.** Elle appelle P-A2-VW, qui bascule le régime depuis chez elle. Immédiatement, **deux hommes de plus** deviennent non planifiables — ceux à qui il **manque** T4 (G25) : Yusuf Demir et Daniel Frei. Le compteur *Wer ist nicht planbar* passe de **1** à **3**.
+  - **20 h 50.** Elle appelle P-A2-VW, qui bascule le régime depuis chez elle. Immédiatement, **deux hommes de plus** deviennent non planifiables — ceux à qui il **manque** T4 (G25) : Yusuf Demir et Dorian Frei. Le compteur *Wer ist nicht planbar* passe de **1** à **3**.
   - **20 h 55.** Elle passe l'écran en **français** : les trois motifs (`abgelaufen`, `fehlt`, `nicht geprüft`) doivent être traduits, pas laissés en allemand.
   - **21 h 05.** Elle repasse en `nur_abgelaufen`. Le compteur redescend à **1**.
   - **21 h 10.** P-A2-FUHR vérifie qu'un T5 (permis C1E) périmé bloque la **conduite**, pas la Schicht : Grzegorz — s'il était encore là — pourrait travailler mais pas conduire. P-A2-FG le confirme sur FG-A2-01.
@@ -1520,14 +1520,14 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Profils** : verwaltung (P-A2-VW) → master (P-A2-MASTER) → chefin (P-A2-CHEFIN) → lohn (P-A2-LOHN) → statistiker (P-A2-STAT) → mitarbeiter (P-A2-MA4)
 - **Modules touchés** : Verwaltung (medizinisch, DOKUMENT_KATEGORIEN) · Datencenter (Papierkorb) · Rôles & droits · Lohn · Wochenplan · Notifications · Dateien/Postfach · Statistik · Verlauf · Backup/Wiederherstellung
 - **Le terrain** :
-  - **État de départ.** Daniel Frei a au dossier : **T2** BÜP-Schein (renouvelé en S24), **T3** Erste-Hilfe, et **T4 G25-Untersuchung** (catégorie **`medizinisch`**, fichier `g25-frei-2025.pdf`, ablaufAm 04.02.2028).
-  - **Lundi 28.09.2026, 09 h 00.** P-A2-STAT tente d'ouvrir la Personalakte de Daniel, onglet *medizinisch* : **refus** — le médical n'est pas pour lui. Le refus se dit à l'écran ET au réseau.
+  - **État de départ.** Dorian Frei a au dossier : **T2** BÜP-Schein (renouvelé en S24), **T3** Erste-Hilfe, et **T4 G25-Untersuchung** (catégorie **`medizinisch`**, fichier `g25-frei-2025.pdf`, ablaufAm 04.02.2028).
+  - **Lundi 28.09.2026, 09 h 00.** P-A2-STAT tente d'ouvrir la Personalakte de Dorian, onglet *medizinisch* : **refus** — le médical n'est pas pour lui. Le refus se dit à l'écran ET au réseau.
   - **09 h 05.** P-A2-LOHN tente la même chose : **refus**. Elle voit la ligne « ein medizinisches Dokument vorhanden », **sans le contenu** : l'existence est visible, le contenu ne l'est pas.
-  - **09 h 20.** Daniel demande la suppression de sa pièce G25 (droit du salarié). P-A2-VW ouvre la Personalakte, catégorie `medizinisch`, et supprime le document. Une **confirmation** est demandée.
+  - **09 h 20.** Dorian demande la suppression de sa pièce G25 (droit du salarié). P-A2-VW ouvre la Personalakte, catégorie `medizinisch`, et supprime le document. Une **confirmation** est demandée.
   - **09 h 21.** Le document part au **Papierkorb** du Datencenter — pas dans le néant. P-A2-MASTER peut le restaurer ; personne d'autre.
   - **09 h 25.** P-A2-VW purge définitivement. Le fichier `g25-frei-2025.pdf` disparaît aussi du **Postfach** et de l'index des fichiers.
   - **09 h 30.** Vérification cruciale : la **trace de l'existence** subsiste au Verlauf (« ein medizinisches Dokument wurde gelöscht, am 28.09.2026, durch Sabine Reuter ») — **sans le contenu**, sans le nom du fichier médical.
-  - **09 h 35.** Le compteur *nicht planbar* de Daniel : **T4 n'est PAS Voraussetzung** pour 325 BÜP. Il reste **planifiable**. En régime `auch_fehlend`, en revanche, il basculerait — l'agent le vérifie en basculant puis rebasculant.
+  - **09 h 35.** Le compteur *nicht planbar* de Dorian : **T4 n'est PAS Voraussetzung** pour 325 BÜP. Il reste **planifiable**. En régime `auch_fehlend`, en revanche, il basculerait — l'agent le vérifie en basculant puis rebasculant.
   - **10 h 00.** P-A2-CHEFIN lance un **Backup** puis une restauration de contrôle : le document supprimé ne doit **pas** revenir d'une sauvegarde postérieure à la purge.
 - **L'impact attendu, module par module** :
 
@@ -1538,16 +1538,16 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 | Datencenter | le passage par la corbeille avant la purge | *Datencenter → Papierkorb* | présent 09:21, absent 09:25 |
 | Dateien/Postfach | le fichier quitte l'index en même temps | *Postfach* + index des fichiers | 0 occurrence de `g25-frei-2025.pdf` |
 | Rôles & droits | statistiker et lohn voient l'EXISTENCE, pas le contenu | tentative d'ouverture | refus + mention « 1 medizinisches Dokument » |
-| Wochenplan | **inchangé** : Daniel reste planifiable en régime standard | tuile *Wer ist nicht planbar* | Frei absent de la liste |
+| Wochenplan | **inchangé** : Dorian reste planifiable en régime standard | tuile *Wer ist nicht planbar* | Frei absent de la liste |
 | Wochenplan (régime strict) | il basculerait — et redescend au retour | même tuile, `auch_fehlend` puis retour | +1 puis −1 |
 | Lohn | **inchangé, et c'est la preuve** : un papier médical ne paie rien | *Lohn 09/2026*, Frei | montant identique avant/après |
 | Statistik | **inchangé** : aucun coût lié | *Statistik → Kosten* | identique |
-| Notifications | Daniel est informé de la suppression de SA pièce | cloche MA4 | 1 `dokument_geloescht` |
+| Notifications | Dorian est informé de la suppression de SA pièce | cloche MA4 | 1 `dokument_geloescht` |
 | Backup | la purge survit à une restauration postérieure | après *Wiederherstellung* | document toujours absent |
 | Verlauf | l'existence est tracée, le contenu jamais | *Verlauf* 28.09 09:21 / 09:25 | `dokument_in_papierkorb` · `dokument_geloescht` · sans nom de fichier médical |
 
 - **Les bords joués dans le scénario** : (1) **droit refusé aux voisins** — deux profils différents se heurtent au médical ; (2) **corbeille puis purge**, avec restauration testée entre les deux ; (3) **backup/restauration** après la purge — le document ne ressuscite pas ; (4) **aller-retour du régime documentaire** pour prouver que T4 n'est pas une Voraussetzung de 325 BÜP ; (5) **double confirmation** — un second clic sur « löschen » ne détruit pas un deuxième document.
-- **Signatures d'échec** : le statisticien qui lit un G25 ; le contenu médical cité dans le Verlauf ; la disparition sans aucune trace (on ne saurait plus qu'un document a existé) ; le fichier resté dans l'index ; le document qui revient après restauration ; Daniel devenu « nicht planbar » sans raison ; un montant de paie qui bouge ; le second clic qui supprime T3.
+- **Signatures d'échec** : le statisticien qui lit un G25 ; le contenu médical cité dans le Verlauf ; la disparition sans aucune trace (on ne saurait plus qu'un document a existé) ; le fichier resté dans l'index ; le document qui revient après restauration ; Dorian devenu « nicht planbar » sans raison ; un montant de paie qui bouge ; le second clic qui supprime T3.
 - **Sol** : supprime un document `medizinisch` et son fichier, touche le Papierkorb et lance un backup. Rend son sol : restaurer le document depuis le snapshot P-A2-* (pas depuis le backup réel), remettre le fichier dans l'index, purger la notification.
 - **Joué par** : machine — `DOKUMENT_KATEGORIEN`, `istMedizinisch()`, `datencenterRepository.dokumentSetzen({geloescht})`, `istVoraussetzung()`, `maPlanbar()` ; écran — SCHIRM profils verwaltung, master, chefin, lohn, statistiker ; session `mitarbeiter` MA4.
 
@@ -1556,7 +1556,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Profils** : lohn (P-A2-LOHN) → verwaltung (P-A2-VW) → einsatzleiter (P-A2-EL) → lnb (P-A2-LNB) → projektmanager (P-A2-PM) → statistiker (P-A2-STAT) → chefin (P-A2-CHEFIN) → mitarbeiter (P-A2-MA1, P-A2-MA3)
 - **Modules touchés** : Abschluss (Monats-, Lohn-, Büroabschluss) · Lohn · Verwaltung · Abwesenheit · Anträge · Nachweis/LN · Durchführung · Statistik · Rechnungen · Notifications · Rôles & droits · Verlauf
 - **Le terrain** :
-  - **Vendredi 02.10.2026, 08 h 00.** P-A2-LOHN ouvre *Lohn 09/2026*. Cinq hommes P-A2-* y figurent (Grzegorz en ligne orpheline depuis S33/S34). Elle balaie les cadenas : Daniel était bloqué (S24, levé le 01.10), Adem est libre, Ionuț a 5 jours d'Urlaub, Yusuf a deux Abzüge Lohnart 2000.
+  - **Vendredi 02.10.2026, 08 h 00.** P-A2-LOHN ouvre *Lohn 09/2026*. Cinq hommes P-A2-* y figurent (Grzegorz en ligne orpheline depuis S33/S34). Elle balaie les cadenas : Dorian était bloqué (S24, levé le 01.10), Adem est libre, Ionuț a 5 jours d'Urlaub, Yusuf a deux Abzüge Lohnart 2000.
   - **08 h 30.** Elle constate un **trou de Durchführung** : B-A2-01, Ma 22.09, aucun constat. Elle-même a le domaine `durchfuehrung` : elle le comble à **08 h 35** (durchgeführt, Ist 06:00–14:10) — c'est elle qui bute dessus, c'est elle qui répare.
   - **09 h 00.** P-A2-VW confirme qu'aucun document Pflicht n'est en `abgelaufen` ou `unklar` parmi les cinq : plus aucun cadenas.
   - **09 h 30.** P-A2-LNB verrouille les LN des quatre chantiers. P-A2-PM contrôle le Soll/Ist des quatre projets ; A-2403 accuse **−62,50 h** de Soll non consommé après le départ de Grzegorz : il prépare un Nachtrag qu'**il ne décide pas** (seule la Geschäftsführung décide).
@@ -1599,7 +1599,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 **Baustellen** — `P-S41-BAHNHOF-NORD` (Bahnhofstraße 12, 30159 Hannover, Gleis 4) · `P-S41-BRUECKE-SUED` (Am Südufer 3, 31135 Hildesheim) · `P-S41-TUNNEL-OST` (Ostring 88, 38100 Braunschweig, tunnel sans réseau).
 **Mitarbeiter** — `P-MA-KOWALSKI` (Tomasz Kowalski, langue PL, 16,50 €/h, Steuerklasse 1) · `P-MA-YILMAZ` (Emre Yılmaz, TR) · `P-MA-DUMITRU` (Ionuț Dumitru, RO) · `P-MA-BRAUN` (Kai Braun, DE, Führerschein B+C1 n° D-4471-88, gültig bis 12.03.2029) · `P-MA-NOWAK` (Ewa Nowak, PL, **sans compte**) · `P-MA-LEROY` (Michel Leroy, FR, sans permis au dossier).
-**Bureau** — Petra Haas (einsatzleiter) · Rolf Zeidler (teamleiter) · Nadja Ritter (material) · Marek Feld (fuhrpark) · Sabine Krug (kraftstoff) · Britta Sommer (unterkunft) · Lea Marquardt (fahrgemeinschaft) · Uwe Pfaff (lohn) · Silke Adam (verwaltung) · Georg Winter (statistiker) · Hanna Kroll (projektmanager) · Doris Jansen (lnb) · la Chefin (chefin) · Wilfrid (master).
+**Bureau** — Petra Haas (einsatzleiter) · Rolf Zeidler (teamleiter) · Nadja Ritter (material) · Marek Feld (fuhrpark) · Sabine Krug (kraftstoff) · Britta Sommer (unterkunft) · Lea Marquardt (fahrgemeinschaft) · Uwe Pfaff (lohn) · Silke Adam (verwaltung) · Georg Winter (statistiker) · Hanna Kroll (projektmanager) · Doris Jansen (lnb) · la Chefin (chefin) · le propriétaire (master).
 **Fahrzeuge** — `P-FZ-HAN-JS-412` (VW Crafter, TÜV 30.09.2026, km 84 210 au 07.09) · `P-FZ-HAN-JS-207` (Ford Transit, **TÜV 31.08.2026 → expiré**) · `P-FZ-HAN-JS-88` (VW Caddy, TÜV 14.02.2027).
 **Lager** — `P-ART-ROTLICHT` (Rotlicht-Warnleuchte RL-40, unités QR `P-RL-0041`…`P-RL-0048`, 148,50 € l'unité) · `P-ART-WESTE` (Warnweste Kl. 3, 24 pcs, 18,90 €, Mindest 10) · `P-ART-HORN` (Signalhorn MAKROFON-2, 6 pcs, 62,00 €) · `P-ART-LEITER` (Anlegeleiter 3 m, unité `P-LT-03`, 236,00 €, contrôle 12.11.2026).
 **Unterkünfte** — `P-UK-HAUS-LINDEN` (Lindenweg 7, 31135 Hildesheim, 8 lits, Vertrag `V-2026-014`, 1 600,00 €/mois) · `P-UK-HAUS-ROSEN` (Rosenstraße 21, 31139 Hildesheim, 6 lits, 1 200,00 €/mois).
@@ -1752,7 +1752,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S45 — Kein Schein, keine Zuordnung
 
-- **Profils** : fuhrpark (Marek Feld) → verwaltung (Silke Adam) → mitarbeiter (`P-MA-LEROY`) → fahrgemeinschaft (Lea Marquardt) → master (Wilfrid)
+- **Profils** : fuhrpark (Marek Feld) → verwaltung (Silke Adam) → mitarbeiter (`P-MA-LEROY`) → fahrgemeinschaft (Lea Marquardt) → master (le propriétaire)
 - **Modules touchés** : Fuhrpark · Verwaltung/Personalakte · Fahrgemeinschaft · Rollen & droits · Wochenplan · Dateien · Notifications · Verlauf
 - **Le terrain** :
   - **Ven. 04.09.2026, 14:10** — Petra Haas planifie `P-MA-LEROY` sur `P-S41-TUNNEL-OST` pour KW37. Michel Leroy est nouveau : sa Personalakte n'a **aucun** Führerschein.
@@ -1762,7 +1762,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   - **Lun. 07.09, 09:20** — Feld retente la Zuordnung. Refus à nouveau, mais le motif change : « Führerschein abgelaufen seit 30.06.2026 » — **avec sa date**. L'absent refuse comme le périmé, mais ils ne se disent pas pareil.
   - **Lun. 07.09, 10:00** — Lea Marquardt tente de faire de Leroy le **conducteur** de `P-FG-KW37-BAHNHOF`. Même loi, même refus. Elle l'inscrit comme **passager** : accepté sans condition — un passager ne conduit pas.
   - **Mar. 08.09, 08:30** — Adam corrige : nouveau permis `F-9033-26`, gültig bis 14.08.2031. La Zuordnung passe. Une notification part à Leroy en français.
-  - **Mar. 08.09, 08:35** — Wilfrid, en `master`, retire à Silke Adam le droit d'écriture `fuhrpark` **pendant sa session vivante**. Adam, sans se reconnecter, voit le bouton disparaître et le refus s'afficher au réseau aussi.
+  - **Mar. 08.09, 08:35** — le propriétaire, en `master`, retire à Silke Adam le droit d'écriture `fuhrpark` **pendant sa session vivante**. Adam, sans se reconnecter, voit le bouton disparaître et le refus s'afficher au réseau aussi.
 - **L'impact attendu, module par module** :
 
 | Module | Ce qui doit changer | Où on le lit | Valeur attendue |
@@ -1787,13 +1787,13 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S46 — Das Auto geht, die Leiter bleibt
 
-- **Profils** : master (Wilfrid) → fuhrpark (Marek Feld) → material (Nadja Ritter) → statistiker (Georg Winter) → mitarbeiter (`P-MA-BRAUN`)
+- **Profils** : master (le propriétaire) → fuhrpark (Marek Feld) → material (Nadja Ritter) → statistiker (Georg Winter) → mitarbeiter (`P-MA-BRAUN`)
 - **Modules touchés** : Fuhrpark · Material · Fahrgemeinschaft · Kraftstoff · Dateien/Postfach · Statistik/Kosten · Notifications · Verlauf
 - **Le terrain** :
   - **Lun. 21.09.2026, 07:20** — `P-FZ-HAN-JS-412` casse son embrayage à Sarstedt. Braun ouvre `panneMelden` depuis le bord de route, photo du tableau de bord, description « Kupplung durch, Fahrzeug steht ».
   - **Lun. 21.09, 07:55** — Feld ouvre `fzereignis`, saisit l'événement « Panne KW39 », coût atelier attendu 1 480,00 €.
   - **Lun. 21.09, 08:30** — l'échelle `P-ART-LEITER` unité `P-LT-03` est **dans** le fourgon. Ritter ouvre `matverfolgung` : l'échelle est comptée comme matériel draußen au nom de Braun, pas comme accessoire du véhicule. Elle reste inventoriée séparément.
-  - **Mer. 23.09, 10:15** — décision : le fourgon est réformé. Wilfrid, en `master`, ouvre `fzliste` et supprime `P-FZ-HAN-JS-412`. La boîte de confirmation **nomme sa cible en clair** (« VW Crafter P-FZ-HAN-JS-412 ») et jamais un UUID ; elle annonce **ce que la suppression emporte** : 1 protocole, 2 documents, 1 demande de véhicule ouverte.
+  - **Mer. 23.09, 10:15** — décision : le fourgon est réformé. le propriétaire, en `master`, ouvre `fzliste` et supprime `P-FZ-HAN-JS-412`. La boîte de confirmation **nomme sa cible en clair** (« VW Crafter P-FZ-HAN-JS-412 ») et jamais un UUID ; elle annonce **ce que la suppression emporte** : 1 protocole, 2 documents, 1 demande de véhicule ouverte.
   - **Mer. 23.09, 10:16** — la cascade tourne : protocoles, documents et `fahrzeugAnfragen` du véhicule partent avec lui, aucun orphelin.
   - **Mer. 23.09, 10:17** — `P-FG-KW37-BAHNHOF` perd son véhicule : l'équipage bascule en `nicht aktuell` avec motif « Fahrzeug existiert nicht mehr im Fuhrpark », et **personne n'est laissé sans place** : une proposition de report sur `P-FZ-HAN-JS-88` naît, chiffrée et refusable.
   - **Mer. 23.09, 10:20** — l'échelle `P-LT-03` **reste** au nom de Braun : la suppression d'un véhicule n'efface pas du matériel.
@@ -2117,7 +2117,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S55 — Die Glocke des Namenlosen
 
-- **Profils** : unterkunft (Britta Sommer) → master (Wilfrid) → verwaltung (Silke Adam) → mitarbeiter (`P-MA-NOWAK`) → einsatzleiter (Petra Haas)
+- **Profils** : unterkunft (Britta Sommer) → master (le propriétaire) → verwaltung (Silke Adam) → mitarbeiter (`P-MA-NOWAK`) → einsatzleiter (Petra Haas)
 - **Modules touchés** : Unterkunft · Notifications · Verwaltung/Stammdaten · Anmeldung/sessions · Datencenter · Rollen & droits · Statistik/Kosten · Verlauf
 - **Le terrain** :
   - **Lun. 07.09.2026, 10:00** — un renfort arrive : **Ewa Nowak**, embauchée la veille, pas encore de compte dans l'application. Britta Sommer la loge à `P-UK-HAUS-ROSEN`, lit 5, du 07 au 30.09, en saisissant simplement son **nom** (`maId: null`, `name: "Ewa Nowak"`).
@@ -2126,7 +2126,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   - **Lun. 14.09, 09:02** — Adam corrige l'orthographe en « Ewa Nowak ». La cloche ne revient pas : elle est liée à l'occupation, pas à la graphie.
   - **Mar. 15.09, 08:00** — deuxième cas : un second occupant sans compte est saisi à `P-UK-HAUS-LINDEN`. Sommer met **fin au séjour** au 20.09 (`bis` renseigné). **La cloche ne se tait pas** : tant que l'occupation existe, elle sonne. Seuls les gestes qui **retirent** l'occupation la retirent.
   - **Mar. 15.09, 08:05** — Sommer supprime l'occupation : la cloche part, et elle part pour **tous** les destinataires, pas seulement pour celui qui a cliqué.
-  - **Mer. 16.09, 14:00** — Wilfrid supprime la maison `P-UK-HAUS-ROSEN`. La boîte **nomme la maison en clair**. La cloche de l'occupation qui y vivait n'a plus de porte : **elle part avec la maison**, elle ne reste pas orpheline.
+  - **Mer. 16.09, 14:00** — le propriétaire supprime la maison `P-UK-HAUS-ROSEN`. La boîte **nomme la maison en clair**. La cloche de l'occupation qui y vivait n'a plus de porte : **elle part avec la maison**, elle ne reste pas orpheline.
   - **Mer. 16.09, 14:05** — Petra Haas, dont la session est ouverte depuis 07:00, voit la tuile disparaître **sans se reconnecter**.
 - **L'impact attendu, module par module** :
 
@@ -2269,15 +2269,15 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S59 — Das Defizit und das entzogene Recht
 
-- **Profils** : statistiker (Georg Winter) → master (Wilfrid) → chefin (la Chefin) → lohn (Uwe Pfaff) → kraftstoff (Sabine Krug) → projektmanager (Hanna Kroll)
+- **Profils** : statistiker (Georg Winter) → master (le propriétaire) → chefin (la Chefin) → lohn (Uwe Pfaff) → kraftstoff (Sabine Krug) → projektmanager (Hanna Kroll)
 - **Modules touchés** : Statistik/Kosten · Rollen & droits · Anmeldung/sessions · Abschluss · Kraftstoff · Unterkunft · Material · Notifications · Verlauf
 - **Le terrain** :
   - **Ven. 02.10.2026, 08:30** — `P-S41-TUNNEL-OST` est déficitaire : recettes 4 100,00 €, coûts 5 380,20 €, **déficit −1 280,20 €**. Winter ouvre `defizit`.
   - **Ven. 02.10, 08:35** — il décompose : Lohn 3 640,00 € · Unterkunft 800,00 € (part genutzt de la Rosenstraße) · Kraftstoff 214,20 € · Material 62,00 € (Signalhorn cassé) · Kfz 664,00 €.
   - **Ven. 02.10, 08:50** — il propose une **re-Zuordnung** : les 664,00 € de Kfz appartiennent pour moitié au Bahnhof (le fourgon a servi aux deux). Proposition chiffrée, motif écrit, refusable.
-  - **Ven. 02.10, 09:00** — **Wilfrid retire à Winter le droit d'écriture sur `statzuord`, en pleine session.** Winter n'a pas rechargé. Il clique « vorschlagen » : le bouton a disparu, et l'appel réseau **refuse aussi** — le droit ne se garde pas dans l'onglet.
+  - **Ven. 02.10, 09:00** — **le propriétaire retire à Winter le droit d'écriture sur `statzuord`, en pleine session.** Winter n'a pas rechargé. Il clique « vorschlagen » : le bouton a disparu, et l'appel réseau **refuse aussi** — le droit ne se garde pas dans l'onglet.
   - **Ven. 02.10, 09:02** — Winter garde la **lecture** : le déficit reste affiché, les chiffres restent lisibles. Retirer le droit d'écrire n'aveugle pas.
-  - **Ven. 02.10, 09:15** — Wilfrid rend le droit. Winter re-propose ; la Chefin accepte. La ligne du Verlauf porte **deux acteurs** : proposant et décideur.
+  - **Ven. 02.10, 09:15** — le propriétaire rend le droit. Winter re-propose ; la Chefin accepte. La ligne du Verlauf porte **deux acteurs** : proposant et décideur.
   - **Ven. 02.10, 09:40** — Pfaff a fermé le Lohn-Monat 09/2026 la veille. Winter tente de réimputer un coût **de Lohn** sur septembre : refus, mois clos, motif nommé et redirection vers 10/2026.
   - **Ven. 02.10, 09:50** — mais la re-Zuordnung **Kfz** passe : les verrous de la paie ne verrouillent pas les coûts véhicules. Deux serrures distinctes, chacune sur son domaine.
   - **Ven. 02.10, 10:10** — Krug vérifie que le carburant du tunnel (214,20 €) n'a pas bougé d'un centime, et Sommer que les 800,00 € du logement non plus.
@@ -2308,7 +2308,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S60 — Die ganze Woche KW38: vom Lager bis zur Bilanz
 
-- **Profils** : einsatzleiter (Petra Haas) → material (Nadja Ritter) → fuhrpark (Marek Feld) → fahrgemeinschaft (Lea Marquardt) → unterkunft (Britta Sommer) → mitarbeiter (`P-MA-KOWALSKI`, `P-MA-YILMAZ`) → kraftstoff (Sabine Krug) → teamleiter (Rolf Zeidler) → lnb (Doris Jansen) → lohn (Uwe Pfaff) → statistiker (Georg Winter) → verwaltung (Silke Adam) → projektmanager (Hanna Kroll) → chefin → master (Wilfrid)
+- **Profils** : einsatzleiter (Petra Haas) → material (Nadja Ritter) → fuhrpark (Marek Feld) → fahrgemeinschaft (Lea Marquardt) → unterkunft (Britta Sommer) → mitarbeiter (`P-MA-KOWALSKI`, `P-MA-YILMAZ`) → kraftstoff (Sabine Krug) → teamleiter (Rolf Zeidler) → lnb (Doris Jansen) → lohn (Uwe Pfaff) → statistiker (Georg Winter) → verwaltung (Silke Adam) → projektmanager (Hanna Kroll) → chefin → master (le propriétaire)
 - **Modules touchés** : Wochenplan · Bestaetigung · Durchfuehrung · Material · Fuhrpark · Fahrgemeinschaft · Kraftstoff · Unterkunft · Dateien/Postfach · Nachweis/LN · Statistik/Kosten · Lohn · Abschluss · Notifications · Rollen · Demo-Modus · Verlauf
 - **Le terrain** :
   - **Dim. 13.09.2026, 20:00** — Haas boucle KW38 : 4 hommes, `P-S41-BAHNHOF-NORD`, Mo–Fr 06:00–14:30. Woche bestätigt.
@@ -2324,7 +2324,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   - **Lun. 21.09, 00:04 (Berlin)** — la 3ᵉ unité franchit ses 7 jours : le radar tire, la relance part à Yılmaz avec **sa** quantité (1).
   - **Lun. 21.09, 09:00** — Jansen accepte le LN de la semaine. Krug vérifie les Belege. Pfaff prépare 09/2026.
   - **Jeu. 01.10, 09:00** — Winter facture (S58) ; la Chefin décide ; Kroll voit son projet.
-  - **Jeu. 01.10, 11:00** — Wilfrid bascule en **Demo-Modus** et rejoue le même lundi 14.09 : le monde parallèle bouge, le monde réel **ne bouge pas d'un centime**.
+  - **Jeu. 01.10, 11:00** — le propriétaire bascule en **Demo-Modus** et rejoue le même lundi 14.09 : le monde parallèle bouge, le monde réel **ne bouge pas d'un centime**.
 - **L'impact attendu, module par module** :
 
 | Module | Ce qui doit changer | Où on le lit | Valeur attendue |
@@ -2360,9 +2360,9 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 *Chantiers (semis P-\*)* — **P-4101 « Hanau-Nord »** (A-Nr `A-2026-4101`, DB InfraGO, Einsatzzeitraum 01.09→13.09.2026) · **P-4102 « Offenbach Süd »** (`A-2026-4102`, 07.09→20.09.2026) · **P-4103 « Frankfurt Ost Gleis 7 »** (`A-2026-4103`, 14.09→27.09.2026) · **P-4104 « Aschaffenburg Brücke »** (`A-2026-4104`, 21.09→30.09.2026) · **P-4105 « Darmstadt Nachtsperrung »** (`A-2026-4105`, 28.09→04.10.2026, Nachtschicht).
 
-*Hommes du terrain* — **M-201 Kadir Yıldız** (langue `tr`, Sicherungsposten, Sakra de P-4101) · **M-202 Tomasz Wójcik** (`pl`, SIPO) · **M-203 Ionuț Marinescu** (`ro`, SIPO, « mit Auto ») · **M-204 Daniel Hebinger** (`de`, BÜP/Sakra, conducteur JO-SA 214) · **M-205 Ayşe Demir** (`tr`, Teilzeit) · **M-206 Marek Nowak** (`pl`, Absperrposten). Grundlohn : Kadir 14,60 €/h · Tomasz 15,20 €/h · Ionuț 14,60 €/h · Daniel 16,80 €/h (Funktionszusatz Sakra 1,50 €/h) · Ayşe 14,20 €/h · Marek 14,60 €/h.
+*Hommes du terrain* — **M-201 Kadir Yıldız** (langue `tr`, Sicherungsposten, Sakra de P-4101) · **M-202 Tomasz Wójcik** (`pl`, SIPO) · **M-203 Ionuț Marinescu** (`ro`, SIPO, « mit Auto ») · **M-204 Dorian Hellmann** (`de`, BÜP/Sakra, conducteur JO-SA 214) · **M-205 Ayşe Demir** (`tr`, Teilzeit) · **M-206 Marek Nowak** (`pl`, Absperrposten). Grundlohn : Kadir 14,60 €/h · Tomasz 15,20 €/h · Ionuț 14,60 €/h · Dorian 16,80 €/h (Funktionszusatz Sakra 1,50 €/h) · Ayşe 14,20 €/h · Marek 14,60 €/h.
 
-*Le bureau* — master **Wilfrid Nya** · chefin **Sabine Kless** · teamleiter **Jörg Petrak** · einsatzleiter **Nina Brandt** · lohn **Petra Ohm** · lnb **Ralf Kaiser** · verwaltung **Meike Sander** · kraftstoff **Ercan Öz** · fuhrpark **Bernd Lutz** · material **Silke Arndt** · statistiker **Dr. Ana Popa** · projektmanager **Lukas Frei** · unterkunft **Hanna Wolf** · fahrgemeinschaft **Tobias Renn**.
+*Le bureau* — master **le propriétaire** · chefin **Sabine Kless** · teamleiter **Jörg Petrak** · einsatzleiter **Nina Brandt** · lohn **Petra Ohm** · lnb **Ralf Kaiser** · verwaltung **Meike Sander** · kraftstoff **Ercan Öz** · fuhrpark **Bernd Lutz** · material **Silke Arndt** · statistiker **Dr. Ana Popa** · projektmanager **Lukas Frei** · unterkunft **Hanna Wolf** · fahrgemeinschaft **Tobias Renn**.
 
 *Le décor* — véhicules **JO-SA 214** (Transporter) et **JO-SA 307** · Lager **Hanau**, articles `MAT-SIG-118` (Handsignalgeber) et `MAT-WAR-042` (Warnweste) · Unterkunft **Haus Mainblick**, lits 3 et 4 · Rechnungen **RE-2026-0912** (14 280,00 €), **RE-2026-0938** (9 654,30 €), **RE-2026-0951** (21 040,75 €).
 
@@ -2409,7 +2409,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   16 h 21 — l'app calcule les destinataires : 6 Mitarbeiter actifs + les profils Dispo. Une cloche `wichtig` part vers chacun, titre traduit.
   Jeudi 10.09, 05 h 47 — Kadir, en `tr`, ouvre l'onglet **Anschläge** sur son téléphone : le titre s'affiche en turc, le PDF s'ouvre en aperçu, il tape **« Okudum ve anladım »** (le « gelesen und verstanden » de la maison).
   10 h 12 — Tomasz fait de même en `pl`. Ionuț ne le fait pas.
-  Vendredi 11.09, 08 h 30 — Meike ouvre l'Anschlag côté Dispo, colonne **« Wer hat nicht gelesen »** : Ionuț, Daniel, Ayşe, Marek. Elle relance : bouton « Erinnern », une cloche `wichtig` repart **uniquement** aux quatre.
+  Vendredi 11.09, 08 h 30 — Meike ouvre l'Anschlag côté Dispo, colonne **« Wer hat nicht gelesen »** : Ionuț, Dorian, Ayşe, Marek. Elle relance : bouton « Erinnern », une cloche `wichtig` repart **uniquement** aux quatre.
   11 h 05 — Jörg planifie Ionuț sur P-4103 le Lu 14.09 : le Wochenplan lui rappelle en bandeau « Unterweisung nicht bestätigt » — mais **ne bloque pas** la planification.
   Mercredi 16.09, 23 h 59 — l'Anschlag expire (`gueltigBis`). Il quitte le Brett des Mitarbeiter, reste au Datencenter.
 - **L'impact attendu, module par module** :
@@ -2577,15 +2577,15 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S67 — Der LN, der seine Datei mitbringt
 
-- **Profils** : mitarbeiter (Daniel Hebinger) → lnb (Ralf Kaiser) → einsatzleiter (Nina Brandt) → material (Silke Arndt, voisine)
+- **Profils** : mitarbeiter (Dorian Hellmann) → lnb (Ralf Kaiser) → einsatzleiter (Nina Brandt) → material (Silke Arndt, voisine)
 - **Modules touchés** : Dateien/Postfach · LN/Nachweis · Notifications · Chat · Datencenter · Statistik · Durchfuehrung · Verlauf · PWA/hors ligne
 - **Le terrain** :
-  Vendredi 25.09.2026, **P-4103 « Frankfurt Ost Gleis 7 »**, Schicht `06:00–14:00`. Daniel est Sakra. 14 h 12, sur le quai, sous la pluie, il photographie le **Stundenzettel** signé par le chef de chantier DB (4 hommes, 32,00 h au total) et le dépose depuis l'onglet **LN** de son profil mitarbeiter. Le téléphone n'a pas de réseau : la pièce entre dans la file d'attente liée à son compte (`LN_P-4103_2026-09-25.jpg`, 2,1 Mo).
+  Vendredi 25.09.2026, **P-4103 « Frankfurt Ost Gleis 7 »**, Schicht `06:00–14:00`. Dorian est Sakra. 14 h 12, sur le quai, sous la pluie, il photographie le **Stundenzettel** signé par le chef de chantier DB (4 hommes, 32,00 h au total) et le dépose depuis l'onglet **LN** de son profil mitarbeiter. Le téléphone n'a pas de réseau : la pièce entre dans la file d'attente liée à son compte (`LN_P-4103_2026-09-25.jpg`, 2,1 Mo).
   14 h 31 — le réseau revient dans le train. La pièce part. **Une seule fois.**
   14 h 33 — cloche `info` vers `dispo:lnb` : « Neuer Leistungsnachweis — P-4103, 25.09.2026 », `ziel` = LN-Management, **pas** le Wochenplan.
   15 h 05 — Ralf ouvre le LN, compare aux Ist-Zeiten de la Durchführung : la Durchführung dit 32,00 h, le LN dit 32,00 h. Il **accepte**.
-  15 h 06 — l'acceptation coche `LN ✓` sur P-4103 **et** ramène le fichier dans le **Baustellen-Postfach** de P-4103, origine `LN`, propriétaire Daniel.
-  15 h 30 — Daniel, revenu au dépôt, dépose la **même** photo une seconde fois par erreur. Elle entre : mais elle est marquée **doublon économique** (même empreinte, même chantier, même jour), rangée sans dupliquer l'octet, et la cloche du Postfach **ne sonne pas une seconde fois** (id dérivé `postfach-eingang:<baustelleKey>:<fileId>`).
+  15 h 06 — l'acceptation coche `LN ✓` sur P-4103 **et** ramène le fichier dans le **Baustellen-Postfach** de P-4103, origine `LN`, propriétaire Dorian.
+  15 h 30 — Dorian, revenu au dépôt, dépose la **même** photo une seconde fois par erreur. Elle entre : mais elle est marquée **doublon économique** (même empreinte, même chantier, même jour), rangée sans dupliquer l'octet, et la cloche du Postfach **ne sonne pas une seconde fois** (id dérivé `postfach-eingang:<baustelleKey>:<fileId>`).
   16 h 00 — Nina consulte le dossier du chantier : le LN, la photo, et l'annulation du Sa 26.09 y sont tous lisibles.
 - **L'impact attendu, module par module** :
 
@@ -2595,7 +2595,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 | Dateien (dubletten) | le second dépôt reconnu comme doublon | index des fichiers, colonne état | `Dublette` — 1 octet stocké, 2 références |
 | LN/Nachweis | LN P-4103 `akzeptiert`, coché | LN-Management, ligne P-4103 | `LN ✓`, 32,00 h, 25.09 |
 | Durchfuehrung | **inchangée, et c'est la preuve** | écran Durchführung, 25.09 | Ist-Zeiten identiques avant/après acceptation |
-| Notifications | 1 cloche au dépôt, 1 à l'acceptation, **0** au doublon | cloches `lnb` puis Daniel | 2 au total |
+| Notifications | 1 cloche au dépôt, 1 à l'acceptation, **0** au doublon | cloches `lnb` puis Dorian | 2 au total |
 | Chat | **inchangé, et c'est la preuve** | fil de Schicht du 25.09 | le LN n'écrit pas dans le chat |
 | Datencenter | catégorie « Leistungsnachweise », statut `neu` | DatencenterView | 1 entrée, original jamais touché |
 | Statistik | P-4103 quitte « ohne LN » | StatistikBereich, alarme | compteur −1 |
@@ -2606,13 +2606,13 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Les bords joués** : (1) hors ligne puis retour, avec **double** tentative d'envoi de la file → un seul fichier ; (2) répétition volontaire du dépôt à 15 h 30 → doublon économique, pas de seconde cloche ; (3) F5 pendant l'aperçu de la photo chez Ralf → aperçu recalculé, acceptation non perdue ; (4) droit retiré : le droit `ln` de Ralf est retiré à 15 h 04, il tente l'acceptation à 15 h 05 sur sa session vivante → refus, aucun fichier ne migre au Postfach.
 - **Signatures d'échec** : le LN accepté ne ramène pas son fichier au Postfach ; le doublon crée une seconde pièce et une seconde cloche ; l'horodatage du dépôt devient celui de l'envoi ; la cloche du dépôt mène au Wochenplan (où Ralf n'a rien à faire) ; l'acceptation modifie les Ist-Zeiten de la Durchführung ; le Datencenter transforme l'original.
 - **Sol** : 1 LN, 1 fichier + 1 référence doublon, 2 cloches, 1 entrée Datencenter. Rendu : LN dé-accepté et supprimé, les deux références retirées, entrée Datencenter mise à la corbeille puis purgée, cloches retirées, file d'attente vidée.
-- **Joué par** : machine — `lnRepository.einreichen/akzeptieren`, `dateienRepository.statusList/fotosList`, `qualitaet.dubletten`, `postfachEingangNotif`, file d'attente PWA ; écran — SCHIRM onglet **LN** en **mitarbeiter** (Daniel, hors ligne forcé), `BaustellenPostfach` en **lnb** et **einsatzleiter**.
+- **Joué par** : machine — `lnRepository.einreichen/akzeptieren`, `dateienRepository.statusList/fotosList`, `qualitaet.dubletten`, `postfachEingangNotif`, file d'attente PWA ; écran — SCHIRM onglet **LN** en **mitarbeiter** (Dorian, hors ligne forcé), `BaustellenPostfach` en **lnb** et **einsatzleiter**.
 
 ---
 
 ## S68 — Das Datencenter prüft ein Dokument, das ablaufen wird
 
-- **Profils** : verwaltung (Meike Sander) → fuhrpark (Bernd Lutz) → mitarbeiter (Ionuț Marinescu) → master (Wilfrid Nya, voisin)
+- **Profils** : verwaltung (Meike Sander) → fuhrpark (Bernd Lutz) → mitarbeiter (Ionuț Marinescu) → master (le propriétaire, voisin)
 - **Modules touchés** : Datencenter · Verwaltung/Personalakte · Fuhrpark · Notifications · Dateien · Fahrgemeinschaft · Wochenplan · Verlauf · six langues
 - **Le terrain** :
   Lundi 28.09.2026, 08 h 15. Meike ouvre le **Datencenter**, filtre catégorie « Mitarbeiter-Dokumente », tri `datum desc` — le tri et l'ordre des catégories sont **mémorisés** d'une session à l'autre. Elle voit le permis d'Ionuț : `Führerschein Klasse B`, valable jusqu'au **05.10.2026**.
@@ -2648,15 +2648,15 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S69 — Wer hat was getan — der Verlauf über sechs Sprachen
 
-- **Profils** : master (Wilfrid Nya) → lohn (Petra Ohm) → teamleiter (Jörg Petrak) → einsatzleiter (Nina Brandt, voisine)
+- **Profils** : master (le propriétaire) → lohn (Petra Ohm) → teamleiter (Jörg Petrak) → einsatzleiter (Nina Brandt, voisine)
 - **Modules touchés** : Verlauf · Lohn · Abwesenheit · Antraege · Notifications · Koordination · Statistik · Datencenter (voisin) · six langues
 - **Le terrain** :
   Mercredi 30.09.2026, 07 h 50. Petra traite une demande de **Vorschuss** de Kadir : 300,00 €. Elle l'accorde, Lohnart `2000`, sur le Lohn-Monat 09/2026. Verlauf : `vorschuss_gewaehrt`, avant `0,00 €` → après `300,00 €`.
   08 h 05 — Petra pose un **Abzug Kraftstoff** de 78,42 € sur Ionuț (Tankbeleg Aral Hanau-Nord du 16.09). Verlauf : `lohnabzug_bestaetigt`.
   08 h 30 — Jörg ouvre le **Verlauf global**, filtre `jour = 30.09.2026`, domaine `lohn`. Il voit 2 lignes : chacune nomme **qui** (Petra Ohm), **quoi** (le libellé lisible, pas `lohnabzug_bestaetigt` brut), **avant** et **après**, et l'objet (Kadir / Ionuț, montant au centime).
   08 h 45 — Jörg bascule son écran en `pl` : les libellés d'action suivent (`AKTION_LABEL` → `tt()`). Il bascule en `ro`, puis en `tr` : idem. Aucun `lohnabzug bestaetigt` bricolé ne subsiste.
-  09 h 10 — Wilfrid ouvre le Verlauf en `master` et filtre par **semaine** (KW40) puis par **mois** (09/2026) : les mêmes lignes, agrégées, jamais dupliquées.
-  09 h 30 — Wilfrid tente de **corriger** une ligne : impossible. Il peut seulement poser une **Richtigstellung** — une ligne nouvelle qui pointe l'ancienne, marquée `RichtigstellungMarke`. L'ancienne reste.
+  09 h 10 — le propriétaire ouvre le Verlauf en `master` et filtre par **semaine** (KW40) puis par **mois** (09/2026) : les mêmes lignes, agrégées, jamais dupliquées.
+  09 h 30 — le propriétaire tente de **corriger** une ligne : impossible. Il peut seulement poser une **Richtigstellung** — une ligne nouvelle qui pointe l'ancienne, marquée `RichtigstellungMarke`. L'ancienne reste.
   10 h 00 — Petra retire le Vorschuss (erreur de personne) : troisième ligne, `vorschuss_zurueckgezogen`, `300,00 € → 0,00 €`.
 - **L'impact attendu, module par module** :
 
@@ -2721,14 +2721,14 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S71 — Der Kraftstoff-Faden in Echtzeit, und das Recht, das mitten drin fällt
 
-- **Profils** : mitarbeiter (Ionuț Marinescu) → kraftstoff (Ercan Öz) → master (Wilfrid Nya) → statistiker (Dr. Ana Popa, voisine)
+- **Profils** : mitarbeiter (Ionuț Marinescu) → kraftstoff (Ercan Öz) → master (le propriétaire) → statistiker (Dr. Ana Popa, voisine)
 - **Modules touchés** : Chat · Kraftstoff · Notifications · Rôles & droits · Dateien/Postfach · Statistik · Lohn · Verlauf · Datencenter
 - **Le terrain** :
   Mardi 29.09.2026, 05 h 55. Ionuț, « mit Auto » sur P-4105, ouvre le **Stepper KraftstoffAnfrage** : trajet Hanau → Darmstadt, 41 km aller, `fuelModus: tag`. Le tableau **propose** 34,80 €.
   06 h 02 — Ercan ouvre l'écran Kraftstoff, voit la proposition, et **fixe** 30,00 € (pas d'Umweg reconnu). Les deux montants restent visibles : `vorgeschlagen 34,80 €` / `freigegeben 30,00 €`.
   06 h 04 — Ionuț n'est pas d'accord. Le fil de discussion **en temps réel** entre le demandeur et celui qui libère s'ouvre : topic `kraftstoff`. Ionuț écrit en `ro`, Ercan répond en `de`.
   06 h 12 — Ercan cède : il porte à 33,50 €. Verlauf : `kraftstoff_freigabe_geaendert`, `30,00 € → 33,50 €`.
-  06 h 20 — Wilfrid, en `master`, **retire à Ercan** le droit d'écriture `kraftstoff` (audit en cours). Ercan a sa session ouverte.
+  06 h 20 — le propriétaire, en `master`, **retire à Ercan** le droit d'écriture `kraftstoff` (audit en cours). Ercan a sa session ouverte.
   06 h 21 — Ercan tente de porter le montant à 36,00 € : **refus sur la session vivante**, pas au prochain rechargement. Le fil, lui, reste lisible mais devient `nurLesen` pour lui.
   Mercredi 30.09, 19 h 40 — Ionuț dépose le **Tankbeleg** : station Aral Hanau-Nord, 78,42 €. Le montant du beleg dépasse la somme libérée : la différence n'est **pas** réclamée (c'est l'inverse qui se réclame).
 - **L'impact attendu, module par module** :
@@ -2792,39 +2792,39 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S73 — Nichts klingelt zweimal — Push, Serverspiegel, Snooze
 
-- **Profils** : fuhrpark (Bernd Lutz) → mitarbeiter (Daniel Hebinger) → fahrgemeinschaft (Tobias Renn) → kraftstoff (Ercan Öz)
+- **Profils** : fuhrpark (Bernd Lutz) → mitarbeiter (Dorian Hellmann) → fahrgemeinschaft (Tobias Renn) → kraftstoff (Ercan Öz)
 - **Modules touchés** : Notifications · Fuhrpark · PWA/push · Fahrgemeinschaft · Kraftstoff · Wochenplan · Chat (voisin) · Verlauf · Dateien
 - **Le terrain** :
-  Vendredi 18.09.2026, 07 h 00. Le TÜV de **JO-SA 214** expire le **18.11.2026**. La sentinelle du Fuhrpark pose la 1ʳᵉ Meldung (2 mois avant) : cloche `wichtig` vers `dispo:fuhrpark` et vers le conducteur Daniel.
+  Vendredi 18.09.2026, 07 h 00. Le TÜV de **JO-SA 214** expire le **18.11.2026**. La sentinelle du Fuhrpark pose la 1ʳᵉ Meldung (2 mois avant) : cloche `wichtig` vers `dispo:fuhrpark` et vers le conducteur Dorian.
   07 h 00 et 12 s — la sentinelle repasse (recharge de page de Bernd). Elle **ne doit pas** re-sonner : l'id est dérivé (`tuev:JO-SA-214:2026-11-18:2m`), et `sende` rend l'entrée d'origine **avec sa date de naissance**.
-  09 h 15 — Daniel active le **push** (PushOptIn) sur son téléphone. La subscription est enregistrée. La cloche de 07 h 00, déjà lue, **ne se rejoue pas** en push.
-  10 h 30 — Bernd ouvre le protocole d'Übergabe de JO-SA 214 à Daniel, signature sur le téléphone. Nouvelle cloche `info` chez Daniel, **push** cette fois : le titre du push et le titre en app sont **le même fait**.
-  11 h 00 — Daniel met la cloche du TÜV en **snooze** 24 h (action `erinnern`, `stunden: 24`). Elle quitte la liste des non-lues, revient le 19.09 à 11 h 00.
-  14 h 00 — Tobias crée un équipage `FG-4103-0918` avec Daniel conducteur (JO-SA 214). Cloche `info` aux 3 passagers.
+  09 h 15 — Dorian active le **push** (PushOptIn) sur son téléphone. La subscription est enregistrée. La cloche de 07 h 00, déjà lue, **ne se rejoue pas** en push.
+  10 h 30 — Bernd ouvre le protocole d'Übergabe de JO-SA 214 à Dorian, signature sur le téléphone. Nouvelle cloche `info` chez Dorian, **push** cette fois : le titre du push et le titre en app sont **le même fait**.
+  11 h 00 — Dorian met la cloche du TÜV en **snooze** 24 h (action `erinnern`, `stunden: 24`). Elle quitte la liste des non-lues, revient le 19.09 à 11 h 00.
+  14 h 00 — Tobias crée un équipage `FG-4103-0918` avec Dorian conducteur (JO-SA 214). Cloche `info` aux 3 passagers.
   15 h 00 — Ercan libère 28,00 € de carburant pour le même trajet. Une cloche, pas deux (elle ne double pas celle de l'équipage).
-  Samedi 19.09, 09 h 00 — le TÜV est fait et saisi : la sentinelle **retire** sa cloche (`raeumeAuf`), y compris chez Daniel où elle dormait en snooze.
+  Samedi 19.09, 09 h 00 — le TÜV est fait et saisi : la sentinelle **retire** sa cloche (`raeumeAuf`), y compris chez Dorian où elle dormait en snooze.
 - **L'impact attendu, module par module** :
 
 | module | ce qui doit changer | où on le lit | valeur attendue |
 |---|---|---|---|
 | Notifications | 1 cloche TÜV, jamais 2 malgré 6 recharges | NotificationCenter de Bernd | `created_at` = 18.09 07:00 aux 6 passages |
-| Notifications (snooze) | la cloche disparaît puis revient à l'heure dite | liste des non-lues de Daniel | absente 18.09 11:00 → 19.09 11:00, présente après |
-| Notifications (retrait) | la cloche d'un fait **réglé** part, même en snooze | NotificationCenter de Daniel | 0 cloche TÜV le 19.09 à 09 h 01 |
+| Notifications (snooze) | la cloche disparaît puis revient à l'heure dite | liste des non-lues de Dorian | absente 18.09 11:00 → 19.09 11:00, présente après |
+| Notifications (retrait) | la cloche d'un fait **réglé** part, même en snooze | NotificationCenter de Dorian | 0 cloche TÜV le 19.09 à 09 h 01 |
 | Notifications (priorités) | tri `kritisch` → `wichtig` → `info` | `PRIO_RANG`, ordre de liste | TÜV `wichtig` au-dessus d'équipage `info` |
 | PWA/push | 1 subscription, 1 push par **nouveau** fait | PushOptIn, journal des push | 1 push (Übergabe), 0 push rétroactif |
 | PWA (miroir serveur) | ce qui est lu en app est lu côté serveur | miroir `notifications` | même `gelesen_am`, pas de re-sonnerie sur un 2ᵉ appareil |
 | Fuhrpark | protocole d'Übergabe signé, TÜV mis à jour | cockpit Fuhrpark, JO-SA 214 | TÜV `18.11.2026` → `18.11.2028` |
-| Fahrgemeinschaft | équipage `FG-4103-0918`, conducteur Daniel | écran Fahrgemeinschaft | 1 conducteur + 3 passagers |
+| Fahrgemeinschaft | équipage `FG-4103-0918`, conducteur Dorian | écran Fahrgemeinschaft | 1 conducteur + 3 passagers |
 | Kraftstoff | 28,00 € libérés pour le trajet | Leitstand Kraftstoff | 1 ligne, 1 cloche |
 | Wochenplan | **inchangé, et c'est la preuve** | Kasten P-4103 | aucun changement d'affectation |
 | Chat | **inchangé, et c'est la preuve** | fils | 0 message né d'une cloche |
 | Dateien | protocole signé indexé | index des fichiers | 1 PDF, propriétaire `fuhrpark` |
 | Verlauf | `tuev_meldung`, `uebergabe_protokoll`, `notif_snooze`, `tuev_erledigt` | Verlauf, 18.–19.09 | 4 lignes |
 
-- **Les bords joués** : (1) répétition — 6 recharges de la page de Bernd en 3 minutes, la sentinelle repasse 6 fois ; (2) deux appareils — Daniel lit la cloche sur son téléphone, elle doit être lue aussi sur la tablette du dépôt (miroir serveur) ; (3) panne réseau pendant le snooze : au retour, le snooze est respecté, pas annulé ; (4) concurrence — Tobias et Ercan agissent dans la même minute sur le même trajet : deux faits, deux cloches, jamais une fusion ni un doublon.
+- **Les bords joués** : (1) répétition — 6 recharges de la page de Bernd en 3 minutes, la sentinelle repasse 6 fois ; (2) deux appareils — Dorian lit la cloche sur son téléphone, elle doit être lue aussi sur la tablette du dépôt (miroir serveur) ; (3) panne réseau pendant le snooze : au retour, le snooze est respecté, pas annulé ; (4) concurrence — Tobias et Ercan agissent dans la même minute sur le même trajet : deux faits, deux cloches, jamais une fusion ni un doublon.
 - **Signatures d'échec** : la cloche TÜV a 6 exemplaires, ou une date de naissance qui rajeunit à chaque passage ; le push rejoue une cloche déjà lue ; le snooze rend la cloche invisible pour toujours ; le TÜV fait laisse sa cloche sonner (le `zurueckziehen` tombe sur `undefined` en mode `tables`) ; la cloche lue sur un appareil re-sonne sur l'autre ; l'`info` de l'équipage passe devant le `wichtig` du TÜV.
 - **Sol** : 1 véhicule touché, 1 protocole, 1 équipage, 1 libération de carburant, ~6 cloches. Rendu : TÜV remis au `18.11.2026`, protocole supprimé, équipage supprimé, libération annulée, `zurueckziehenAlle` sur toutes les cloches nées, subscription push supprimée.
-- **Joué par** : machine — `notificationsRepository.sende/erinnern/raeumeAuf/zurueckziehenAlle/meldungenVomTyp`, `notifications/push.js`, `aufraeumen.js`, `fuhrparkRepository.protokoll` ; écran — SCHIRM `NotificationCenter` + `PushOptIn` en **mitarbeiter** (Daniel, 2 appareils), cockpit en **fuhrpark**.
+- **Joué par** : machine — `notificationsRepository.sende/erinnern/raeumeAuf/zurueckziehenAlle/meldungenVomTyp`, `notifications/push.js`, `aufraeumen.js`, `fuhrparkRepository.protokoll` ; écran — SCHIRM `NotificationCenter` + `PushOptIn` en **mitarbeiter** (Dorian, 2 appareils), cockpit en **fuhrpark**.
 
 ---
 
@@ -2983,7 +2983,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S78 — Herkunft, Papierkorb und das Original, das niemand anfasst
 
-- **Profils** : verwaltung (Meike Sander) → fuhrpark (Bernd Lutz) → mitarbeiter (Ayşe Demir) → master (Wilfrid Nya)
+- **Profils** : verwaltung (Meike Sander) → fuhrpark (Bernd Lutz) → mitarbeiter (Ayşe Demir) → master (le propriétaire)
 - **Modules touchés** : Datencenter · Dateien · Verwaltung · Fuhrpark · Notifications · Rôles & droits · Verlauf · Demo-Modus · Backup (voisin)
 - **Le terrain** :
   Mardi 06.10.2026, 08 h 00. Cinq pièces entrent le même matin, par cinq portes différentes — le **classement par origine** est le sujet :
@@ -2992,16 +2992,16 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   · 08 h 10 — Kadir dépose une photo de terrain P-4104 → **Baustellen-Fotos** (suivi : Einsatzleitung).
   · 08 h 15 — Ercan charge un Tankbeleg → **Tankbelege**.
   · 08 h 20 — Ralf charge un LN → **Leistungsnachweise**.
-  08 h 30 — Meike ouvre **DatencenterView** en `verwaltung` : elle ne voit **que ses catégories** (`nurMeineKategorien`). Bernd voit les siennes. Wilfrid, en `master`, voit **toute la maison** (`ALLES_ROLLEN`).
+  08 h 30 — Meike ouvre **DatencenterView** en `verwaltung` : elle ne voit **que ses catégories** (`nurMeineKategorien`). Bernd voit les siennes. le propriétaire, en `master`, voit **toute la maison** (`ALLES_ROLLEN`).
   08 h 45 — Meike change l'ordre des catégories et le tri (`name asc`). Elle se déconnecte, revient à 09 h 20 : l'ordre est **mémorisé**.
   09 h 30 — elle met la facture d'atelier à la **corbeille** par erreur (elle a cliqué la mauvaise ligne). Bernd s'en aperçoit : il **restaure**. La pièce revient avec son statut d'avant, son origine, son propriétaire — **l'original n'a jamais été touché**.
-  10 h 00 — Wilfrid bascule en **Demo-Modus** : le Datencenter de démo est **vide de ces cinq pièces**. Il revient au monde réel : les cinq sont là.
+  10 h 00 — le propriétaire bascule en **Demo-Modus** : le Datencenter de démo est **vide de ces cinq pièces**. Il revient au monde réel : les cinq sont là.
 - **L'impact attendu, module par module** :
 
 | module | ce qui doit changer | où on le lit | valeur attendue |
 |---|---|---|---|
 | Datencenter (origine) | 5 pièces, 5 catégories, classement **automatique** | DatencenterView, `zaehleNachKategorie` | `Mitarbeiter-Dokumente 1 · Fahrzeug 1 · Fotos 1 · Tankbelege 1 · LN 1` |
-| Datencenter (visibilité) | chacun ne voit que ses catégories, le master voit tout | 3 écrans | Meike 1 catégorie, Bernd 1, Wilfrid 5 |
+| Datencenter (visibilité) | chacun ne voit que ses catégories, le master voit tout | 3 écrans | Meike 1 catégorie, Bernd 1, le propriétaire 5 |
 | Datencenter (tri) | ordre et tri mémorisés entre deux sessions | après déconnexion/reconnexion | `name asc`, ordre personnalisé retrouvé |
 | Datencenter (corbeille) | mise à la corbeille → restauration → statut d'avant | corbeille → liste | `neu` conservé, pas remis à zéro |
 | Datencenter (statut) | statut de traitement par pièce | badge `bearbStatusVon` | 5 × `neu` au départ |
@@ -3023,7 +3023,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S79 — Der Verlauf, der nichts vergisst — auch nicht den Irrtum
 
-- **Profils** : master (Wilfrid Nya) → teamleiter (Jörg Petrak) → einsatzleiter (Nina Brandt) → lohn (Petra Ohm, voisine)
+- **Profils** : master (le propriétaire) → teamleiter (Jörg Petrak) → einsatzleiter (Nina Brandt) → lohn (Petra Ohm, voisine)
 - **Modules touchés** : Verlauf · Durchfuehrung · Wochenplan · Lohn · Notation · Notifications · Abschluss · Backup/Wiederherstellung · Rôles & droits
 - **Le terrain** :
   Jeudi 08.10.2026, 08 h 00. Nina découvre une erreur du 15.09 : elle avait marqué **Ionuț abwesend** sur P-4103 (cf. S63) alors qu'il était **anwesend** — c'est **Marek** qui manquait. Deux hommes, deux dossiers, une erreur de ligne.
@@ -3033,7 +3033,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   08 h 42 — **la règle du Verlauf** : les deux lignes du 16.09 ne sont **pas** modifiées. Deux **nouvelles** lignes naissent le 08.10, marquées `Richtigstellung` et pointant les anciennes.
   08 h 45 — la Notation suit : l'événement d'absence quitte Ionuț et arrive chez Marek — **par décision**, pas automatiquement : Jörg décide, l'app propose.
   09 h 00 — Petra rouvre le Lohn : Ionuț `+7,92 h × 14,60 € = 115,63 €`, Marek `−7,92 h × 14,60 € = −115,63 €`. Le total du mois est **identique au centime**.
-  09 h 30 — Wilfrid clôt à nouveau le mois. Il lance ensuite un **Backup** et le restaure sur l'instance de test : le Verlauf revient **entier**, rectifications comprises.
+  09 h 30 — le propriétaire clôt à nouveau le mois. Il lance ensuite un **Backup** et le restaure sur l'instance de test : le Verlauf revient **entier**, rectifications comprises.
 - **L'impact attendu, module par module** :
 
 | module | ce qui doit changer | où on le lit | valeur attendue |
@@ -3051,7 +3051,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 | Rôles & droits | seul `abschluss` permet la réouverture | tentative de Nina | refusée, tracée |
 | Backup | le Verlauf survit à un aller-retour de sauvegarde | instance de test | 6 lignes retrouvées, dans l'ordre |
 
-- **Les bords joués** : (1) mois clos au départ — le refus est le premier acte du scénario ; (2) double clic sur « Richtigstellung » → une seule ligne de rectification ; (3) concurrence — Petra recalcule le Lohn à 08 h 41, pendant la correction de Nina : F5 à 08 h 43 lui donne les nouveaux chiffres, pas les anciens ; (4) droit retiré — Wilfrid retire à Jörg le droit `abschluss` à 09 h 29 : la clôture de 09 h 30 est faite par Wilfrid, pas par Jörg, et le Verlauf nomme le bon auteur ; (5) backup/restauration.
+- **Les bords joués** : (1) mois clos au départ — le refus est le premier acte du scénario ; (2) double clic sur « Richtigstellung » → une seule ligne de rectification ; (3) concurrence — Petra recalcule le Lohn à 08 h 41, pendant la correction de Nina : F5 à 08 h 43 lui donne les nouveaux chiffres, pas les anciens ; (4) droit retiré — le propriétaire retire à Jörg le droit `abschluss` à 09 h 29 : la clôture de 09 h 30 est faite par le propriétaire, pas par Jörg, et le Verlauf nomme le bon auteur ; (5) backup/restauration.
 - **Signatures d'échec** : la ligne du 16.09 est écrasée ; la rectification ne pointe pas l'ancienne ; le refus du mois clos ne laisse aucune trace ; le total du Lohn change de quelques centimes (arrondi qui fuit) ; l'événement de Notation migre tout seul, sans décision ; le Verlauf revient tronqué après restauration ; la réouverture du mois sonne chez les 6 Mitarbeiter.
 - **Sol** : 2 constats corrigés, 2 rectifications, 1 réouverture + 1 clôture, 1 migration de note, 2 cloches, 1 backup. Rendu : constats remis dans l'état d'origine par une **seconde** rectification (jamais par effacement), mois re-clos, note remise, cloches retirées, backup de test supprimé. Le Verlauf garde ses 8 lignes : c'est le sol qui ne se rend pas.
 - **Joué par** : machine — `lib/verlauf.js`, `verlauf/aktionen.js`, `components/RichtigstellungMarke.jsx`, `abschlussRepository.oeffnen/schliessen`, `durchfuehrungRepository.korrigieren`, `lib/backup.js` ; écran — SCHIRM `VerlaufView` en **master**, Monatsabschluss en **teamleiter**, Durchführung en **einsatzleiter**.
@@ -3060,16 +3060,16 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S80 — Der Sprachwechsel mitten im Satz — sechs Sprachen bis in den Export
 
-- **Profils** : master (Wilfrid Nya) → lohn (Petra Ohm) → mitarbeiter (Kadir Yıldız, Tomasz Wójcik, Ionuț Marinescu) → einsatzleiter (Nina Brandt, voisine)
+- **Profils** : master (le propriétaire) → lohn (Petra Ohm) → mitarbeiter (Kadir Yıldız, Tomasz Wójcik, Ionuț Marinescu) → einsatzleiter (Nina Brandt, voisine)
 - **Modules touchés** : six langues (i18n) · Notifications · Verlauf · Lohn · Nachweis/AZK · Dateien/Export · Chat · Anschlaege · Anmeldung/sessions · Datencenter
 - **Le terrain** :
-  Lundi 12.10.2026, 07 h 00. Wilfrid ouvre l'écran de **balayage des langues** : il parcourt les six (`de`, `fr`, `en`, `tr`, `pl`, `ro`) sur les mêmes six écrans — cloche, Verlauf, Chat, Anschläge, Stundenzettel, Anträge.
+  Lundi 12.10.2026, 07 h 00. le propriétaire ouvre l'écran de **balayage des langues** : il parcourt les six (`de`, `fr`, `en`, `tr`, `pl`, `ro`) sur les mêmes six écrans — cloche, Verlauf, Chat, Anschläge, Stundenzettel, Anträge.
   07 h 30 — Petra exporte le **Stundenzettel** de Kadir pour 09/2026 : 158,40 h, Brutto `2 312,64 €`, Abzug Vorschuss `0,00 €` (retiré en S69). L'export est demandé en `tr` : les **en-têtes de colonnes** doivent être en turc, les **valeurs** au format `tr-TR`, et le nom du fichier lisible.
   07 h 45 — le même export en `de` : mêmes chiffres, autre langue. La comparaison au centime est le test.
   08 h 00 — Kadir reçoit la cloche « Stundenzettel bereit » **en turc**, avec un lien vers son Nachweis.
   08 h 10 — il ouvre l'app, bascule `tr → en` en plein écran de Nachweis : les colonnes suivent, la valeur `158,40` ne devient pas `158.40` par accident dans un champ de saisie, et le total AZK reste `+12,40 h`.
   08 h 20 — Tomasz (`pl`) et Ionuț (`ro`) font le même geste sur leurs propres Nachweise.
-  09 h 00 — Wilfrid lit le **Verlauf** de ces exports : 3 lignes, libellés lisibles dans **chaque** langue de lecture.
+  09 h 00 — le propriétaire lit le **Verlauf** de ces exports : 3 lignes, libellés lisibles dans **chaque** langue de lecture.
   09 h 30 — session morte volontaire (2 h d'inactivité chez Ionuț) : l'écran de session morte s'affiche en `ro`, le retour ramène **la même langue**, pas `de`.
 - **L'impact attendu, module par module** :
 
@@ -3103,7 +3103,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 *Hommes du terrain* — `P-MA-01` **Osman Yildiz**, Sicherungsposten, langue **tr**, 14,50 €/h, Steuerklasse 1 · `P-MA-02` **Krzysztof Nowak**, SIPO, langue **pl**, 15,20 €/h + Funktionszusatz 1,20 €/h · `P-MA-03` **Andrei Rusu**, Sakra (Sicherungsaufsicht), langue **ro**, 16,00 €/h, permis B · `P-MA-04` **Marlène Fontaine**, Posten, langue **fr**, 14,50 €/h · `P-MA-05` **Dennis Krause**, Fahrer, langue **de**, 15,00 €/h, permis C1 · `P-MA-06` **Ibrahim Demir**, Posten remplaçant, langue **tr**, 14,50 €/h.
 
-*La Disposition* — `P-DP-CH` Sandra Josan (**chefin**) · `P-DP-TL` Tobias Lang (**teamleiter**) · `P-DP-EL` Nadine Berger (**einsatzleiter**) · `P-DP-LO` Petra Ling (**lohn**) · `P-DP-LN` Kemal Arslan (**lnb**) · `P-DP-VW` Ute Sommer (**verwaltung**, Fixgehalt 2.400,00 €) · `P-DP-KR` Marco Bauer (**kraftstoff**) · `P-DP-FP` Jens Krüger (**fuhrpark**) · `P-DP-MW` Silke Ott (**material**) · `P-DP-ST` Ravi Menon (**statistiker**) · `P-DP-PM` Lena Vogt (**projektmanager**) · `P-DP-UK` Bernd Haas (**unterkunft**) · `P-DP-FG` Anja Reuter (**fahrgemeinschaft**) · `P-MASTER` Wilfrid (**master**).
+*La Disposition* — `P-DP-CH` Sandra Josan (**chefin**) · `P-DP-TL` Tobias Lang (**teamleiter**) · `P-DP-EL` Nadine Berger (**einsatzleiter**) · `P-DP-LO` Petra Ling (**lohn**) · `P-DP-LN` Kemal Arslan (**lnb**) · `P-DP-VW` Ute Sommer (**verwaltung**, Fixgehalt 2.400,00 €) · `P-DP-KR` Marco Bauer (**kraftstoff**) · `P-DP-FP` Jens Krüger (**fuhrpark**) · `P-DP-MW` Silke Ott (**material**) · `P-DP-ST` Ravi Menon (**statistiker**) · `P-DP-PM` Lena Vogt (**projektmanager**) · `P-DP-UK` Bernd Haas (**unterkunft**) · `P-DP-FG` Anja Reuter (**fahrgemeinschaft**) · `P-MASTER` le propriétaire (**master**).
 
 *Les objets* — Material `P-MAT-ATWS-07` (Rottenwarnanlage), `P-MAT-WARN-118` (Warnweste), `P-MAT-FUNK-23` (Funkgerät), Lager `P-LAGER-HANAU` · Fuhrpark `P-KFZ-MKK-JS-411` (VW Crafter, TÜV 30.11.2026), `P-KFZ-MKK-JS-208` (Caddy), Leiter `P-LTR-09` (Prüfung 12.10.2026) · Unterkunft `P-UK-HAUS-ROSSDORF`, lits B3/B4, 18,00 €/nuit · Fahrgemeinschaft `P-FG-0912` (Dennis conducteur, 62 km, 0,30 €/km) · Nachweis `P-LN-HANAU-37` · Rechnung `P-RE-2026-0912` (4.812,60 € netto) · Vorschuss Osman 200,00 € du 03.09 · Tankbeleg Aral Hanau-Nord 68,43 € contre 74,00 € freigegeben → Rückforderung **5,57 €** (Lohnart 2000, Monat 09/2026).
 
@@ -3117,7 +3117,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Modules touchés** : Anmeldung/sessions, Verwaltung/Personalakte, Datencenter/Stammdaten, Wochenplan, Bestaetigung, Notifications, Chat, Verlauf, PWA
 - **Le terrain** :
   - Dimanche 06.09.2026, 17:40 — Ute (verwaltung) ouvre `VerwaltungBereich` → Personalakte, crée `P-MA-01` Osman Yildiz, Sprache **tr**, et `P-MA-04` Marlène Fontaine, Sprache **fr**. Elle coche maPlanbar pour les deux.
-  - 17:52 — Wilfrid (master) crée les deux Zugänge dans Zugänge/Datencenter, sans jamais dicter un mot de passe : l'écran de première connexion le demandera.
+  - 17:52 — le propriétaire (master) crée les deux Zugänge dans Zugänge/Datencenter, sans jamais dicter un mot de passe : l'écran de première connexion le demandera.
   - 18:10 — Nadine (einsatzleiter) pose sur `P-BST-HANAU-NORD` la Schicht de lundi 07.09, 22:00–06:00, Osman + Marlène. Les deux cases sont **rouges** (non bestätigt), une cloche part chez Nadine.
   - 18:14 — Osman ouvre l'app sur son téléphone (PWA installée). L'AuthGate est en **allemand par défaut** ; il choisit **Türkçe** au sélecteur de langue AVANT de taper son mot de passe.
   - 18:15 — il se connecte. Le menu, le Wochenplan, le bouton Bestätigen, la cloche : **tout en turc**. Il confirme sa Schicht du 07.09 à 18:16:03.
@@ -3156,7 +3156,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   - 09:07 — Petra se reconnecte. Elle relit son écran : les deux Abzüge sont-ils là ? La réponse doit être **explicite** : ce qui a été refusé par le serveur est **en attente marquée « sitzung »**, jamais silencieusement envoyé par-dessus la reprise.
   - 09:09 — elle confirme la reprise de la file (geste humain, pas automatique) ; les 200,00 € et les 5,57 € partent une fois chacun.
   - 09:20 — elle tente la Freigabe du Lohn-Monat **08/2026** : refusée, Lohnabschluss posé le 05.09 — non, le 08/2026 n'est pas encore clos ce jour-là, elle le referme le 05.09 comme prévu, et à 09:22 elle tente à la place une correction sur le **08/2026 déjà en Monatsabschluss** : refusée avec motif.
-  - 09:30 — Wilfrid (master) et Sandra (chefin) lisent le Verlauf : la mort de session doit y figurer comme événement, pas seulement dans la console.
+  - 09:30 — le propriétaire (master) et Sandra (chefin) lisent le Verlauf : la mort de session doit y figurer comme événement, pas seulement dans la console.
 - **L'impact attendu, module par module** :
 
 | module | ce qui doit changer | où on le lit | valeur attendue |
@@ -3217,13 +3217,13 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Profils** : master (P-MASTER), chefin (P-DP-CH), lohn (P-DP-LO), statistiker (P-DP-ST Ravi)
 - **Modules touchés** : Anmeldung/sessions, Rôles & droits, Lohn, Statistik/Rechnungen, Koordination/Todo, Dateien/Postfach, Notifications, Verlauf, PWA
 - **Le terrain** :
-  - Jeudi 03.09.2026, 14:00 — Wilfrid (master) est en **de**. Il utilise « Profil wechseln » et prend le profil **chefin** : la Startseite doit être celle de la chefin (GfCockpit), pas la sienne.
+  - Jeudi 03.09.2026, 14:00 — le propriétaire (master) est en **de**. Il utilise « Profil wechseln » et prend le profil **chefin** : la Startseite doit être celle de la chefin (GfCockpit), pas la sienne.
   - 14:04 — il bascule vers **lohn** : `LohnBereich` s'ouvre sur le Lohn-Monat 09/2026. Il ne touche à rien.
   - 14:06 — il bascule vers **statistiker** : `WirtschaftCockpit`, Rentabilität de `P-BST-HANAU-NORD`. Il lit 4.812,60 € pour `P-RE-2026-0912`.
   - 14:08 — il change la langue en **ro** pendant qu'il est en statistiker, puis rebascule en master : la question est **de qui est la langue** — la maison a tranché que chaque profil garde SA langue ; on mesure l'aller-retour.
   - 14:12 — pendant ce temps, Ravi (statistiker) est connecté de son côté sur son propre compte : la bascule du master ne doit **rien** changer chez lui.
   - 14:15 — Petra (lohn) reçoit ses Todos du jour dans `TodoEcke` ; la bascule du master ne doit pas avoir écrit une seule Todo à sa place.
-  - 14:20 — retour master. Sandra (chefin) lit le Verlauf : chaque bascule est une ligne, et elle nomme **Wilfrid**, jamais « Administrator ».
+  - 14:20 — retour master. Sandra (chefin) lit le Verlauf : chaque bascule est une ligne, et elle nomme **le propriétaire**, jamais « Administrator ».
 - **L'impact attendu, module par module** :
 
 | module | ce qui doit changer | où on le lit | valeur attendue |
@@ -3235,7 +3235,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 | Koordination/Todo | **inchangé** chez Petra | `TodoEcke` profil lohn | 0 Todo créée par la bascule |
 | Dateien | **inchangé** | Postfach `P-BST-HANAU-NORD` | même index de fichiers |
 | Notifications | aucune cloche envoyée aux profils empruntés | cloche lohn, cloche stat | 0 cloche neuve |
-| Verlauf | 4 lignes « Profil gewechselt », auteur nommé | `VerlaufView` 03.09 | auteur = Wilfrid, 4 lignes |
+| Verlauf | 4 lignes « Profil gewechselt », auteur nommé | `VerlaufView` 03.09 | auteur = le propriétaire, 4 lignes |
 | PWA | la langue du master revient à **de** au retour | header master | de à 14:20 |
 
 - **Les bords joués** : changement de langue au milieu d'une bascule ; session tierce vivante (Ravi) pendant la bascule ; F5 en profil emprunté ; retour au profil d'origine (I3 : on rend le terrain comme on l'a trouvé).
@@ -3351,7 +3351,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Profils** : mitarbeiter (P-MA-03 Andrei), einsatzleiter (P-DP-EL), lnb (P-DP-LN Kemal), master (P-MASTER)
 - **Modules touchés** : PWA/Service Worker, Nachweis/LN, Dateien/Postfach, Bestaetigung, Anmeldung, Chat (Sakra-Kanal), Notifications, Verlauf, Wochenplan
 - **Le terrain** :
-  - Vendredi 11.09.2026, 16:00 — Wilfrid (master) déploie un build neuf. Le Service Worker en installe la version, mais **ne prend pas la main** tant qu'une saisie est en cours.
+  - Vendredi 11.09.2026, 16:00 — le propriétaire (master) déploie un build neuf. Le Service Worker en installe la version, mais **ne prend pas la main** tant qu'une saisie est en cours.
   - 16:02 — au même instant, Andrei (Sakra) est dans `SakraLnBereich` sur son téléphone : il remplit le Leistungsnachweis `P-LN-HANAU-37` de la semaine (5 Schichten, 40,30 h), il a tapé 3 champs sur 5.
   - 16:03 — le bandeau « Nouvelle version disponible » apparaît. **La règle** : la saisie d'Andrei survit ; rien ne se recharge sous ses doigts.
   - 16:05 — il termine, envoie le LN, **puis** accepte la mise à jour. L'app recharge, la version affichée change.
@@ -3421,11 +3421,11 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Le terrain** :
   - Vendredi 11.09.2026, 20:00 — six sessions vivent : master, chefin, einsatzleiter, lohn, un Sakra, et Krzysztof sur son téléphone (langue **pl**).
   - 20:01 — Nadine (einsatzleiter) est **en train** de poser la Schicht du 14.09 sur `P-BST-FULDA-SUED`. Krzysztof est en train de lire son plan.
-  - 20:02 — Wilfrid (master), et **lui seul**, allume la **Globale Demo** depuis `DiagnoseView`. Le drapeau `app:demoglobal` vit dans le **réel**, hors préfixe démo.
+  - 20:02 — le propriétaire (master), et **lui seul**, allume la **Globale Demo** depuis `DiagnoseView`. Le drapeau `app:demoglobal` vit dans le **réel**, hors préfixe démo.
   - 20:02:30 — le cycle temps réel doit faire basculer **les sessions ouvertes** : chaque écran affiche la barre DEMO, chaque profil reste le sien, chaque langue reste la sienne (Krzysztof reste en polonais).
   - 20:03 — Nadine termine sa saisie : elle atterrit **dans la démo**, pas dans le réel. La question dure de ce scénario : ce qu'elle avait commencé avant 20:02 ne doit **pas** être écrit à moitié dans le réel et à moitié dans la démo.
   - 20:05 — Krzysztof confirme une Schicht en démo. Sandra (chefin) ouvre `LohnBereich` en démo et modifie un Grundlohn à 99,00 €/h.
-  - 20:30 — Wilfrid **éteint** la démo. Toutes les sessions rebasculent. Le Grundlohn réel de Krzysztof est **15,20 €/h**, la Schicht du 14.09 est **celle d'avant 20:02**, et l'unique effet réel du passage est la trace du branchement.
+  - 20:30 — le propriétaire **éteint** la démo. Toutes les sessions rebasculent. Le Grundlohn réel de Krzysztof est **15,20 €/h**, la Schicht du 14.09 est **celle d'avant 20:02**, et l'unique effet réel du passage est la trace du branchement.
   - 20:32 — Nadine tente de **rallumer** la démo depuis son profil : **refusé** (seul le master).
 - **L'impact attendu, module par module** :
 
@@ -3439,7 +3439,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 | Notifications | aucune cloche démo n'atteint le réel | cloche einsatzleiter, réel | 0 cloche née en démo |
 | PWA | la file d'attente du téléphone ne mélange pas les mondes | Diagnose → Warteschlange | 0 entrée démo dans la file réelle |
 | Chat | **inchangé** dans le réel | centre de messages réel | 0 message neuf |
-| Verlauf | 2 lignes réelles : allumage et extinction, auteur = Wilfrid | `VerlaufView` réel 11.09 | 20:02 ON, 20:30 OFF |
+| Verlauf | 2 lignes réelles : allumage et extinction, auteur = le propriétaire | `VerlaufView` réel 11.09 | 20:02 ON, 20:30 OFF |
 
 - **Les bords joués** : allumage pendant des sessions vivantes et une saisie en cours ; extinction pendant une visite ; un profil non-master qui tente le branchement ; hors ligne (le téléphone de Krzysztof perd le réseau à 20:20, en démo).
 - **Signatures d'échec** : 99,00 €/h dans le vrai Lohn ; la Schicht de Nadine à moitié écrite dans le réel ; Krzysztof qui repasse en allemand à la bascule ; une cloche née en démo dans la cloche réelle ; Nadine capable d'allumer la démo ; aucune ligne de Verlauf pour le branchement.
@@ -3494,7 +3494,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   - 15:12 — Ravi ouvre `WirtschaftCockpit` en démo, attribue la Rechnung démo au chantier démo, et lit une Rentabilität. Il change un Kostenmodell.
   - 15:20 — au même moment, une septième personne est connectée **au monde réel** (Petra, lohn, qui travaille son 09/2026) : elle ne doit **rien** voir de tout cela — ni Anschlag, ni cloche, ni chiffre.
   - 15:30 — Ibrahim perd le réseau 3 minutes ; au retour, l'Anschlag est toujours là, la lecture n'est pas comptée deux fois.
-  - 16:00 — Wilfrid éteint la démo. Lena, Ravi et Ibrahim rebasculent : le Brett réel n'a **aucun** Anschlag du 12.09.
+  - 16:00 — le propriétaire éteint la démo. Lena, Ravi et Ibrahim rebasculent : le Brett réel n'a **aucun** Anschlag du 12.09.
 - **L'impact attendu, module par module** :
 
 | module | ce qui doit changer | où on le lit | valeur attendue |
@@ -3521,7 +3521,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Profils** : master (P-MASTER), chefin (P-DP-CH), statistiker (P-DP-ST), verwaltung (P-DP-VW)
 - **Modules touchés** : Backup/Wiederherstellung, Demo-Modus, Speicher, Verwaltung/Personalakte, Lohn, Dateien, Notifications, Verlauf, Anmeldung
 - **Le terrain** :
-  - Dimanche 13.09.2026, 10:00 — la démo est **allumée** depuis la veille. Wilfrid (master), dans `DiagnoseView`, prend un **backup** : le fichier JSON descend sur son disque.
+  - Dimanche 13.09.2026, 10:00 — la démo est **allumée** depuis la veille. le propriétaire (master), dans `DiagnoseView`, prend un **backup** : le fichier JSON descend sur son disque.
   - 10:02 — il regarde le fichier : il doit **dire de quel monde il vient**. Une photo prise en démo est estampillée démo, une photo prise dans le réel est estampillée réel.
   - 10:10 — il éteint la démo, revient dans le monde réel, et tente de **restaurer la photo de la démo par-dessus le réel** : **refus explicite**, avec motif nommé — jamais un échec muet, jamais une restauration à moitié faite.
   - 10:15 — il prend une **vraie** photo du réel (`sammleBackup`), datée. Le nom du fichier porte la date.
@@ -3541,11 +3541,11 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 | Lohn | **inchangé** | `LohnBereich` 09/2026 | Brutto identique |
 | Dateien | **inchangés** | index des fichiers | même nombre, mêmes blobs |
 | Notifications | cloche « Backup erstellt » chez chefin | cloche chefin | 2 cloches (10:00, 10:15) |
-| Verlauf | 5 lignes : 2 backups, 3 refus, auteur nommé | `VerlaufView` 13.09 | auteur = Wilfrid, pas « Administrator » |
+| Verlauf | 5 lignes : 2 backups, 3 refus, auteur nommé | `VerlaufView` 13.09 | auteur = le propriétaire, pas « Administrator » |
 
-- **Les bords joués** : monde démo au moment de la photo ; fichier corrompu ; photo du vide contre photo pleine ; répétition (Wilfrid retente le même refus deux fois) ; F5 entre deux tentatives.
+- **Les bords joués** : monde démo au moment de la photo ; fichier corrompu ; photo du vide contre photo pleine ; répétition (le propriétaire retente le même refus deux fois) ; F5 entre deux tentatives.
 - **Signatures d'échec** : une photo sans mention de monde ; le refus qui ne dit pas pourquoi ; la photo du vide qui gagne parce qu'elle a 72 clés vides contre 16 pleines ; la restauration à moitié faite qui laisse la maison entre deux états ; aucune trace des refus dans le Verlauf.
-- **Sol** : deux fichiers sur le disque de Wilfrid, hors application. Rendu : les fichiers sont conservés — **ils servent de photo de référence à S94, S95 et S100** ; rien n'est écrit dans l'application.
+- **Sol** : deux fichiers sur le disque de le propriétaire, hors application. Rendu : les fichiers sont conservés — **ils servent de photo de référence à S94, S95 et S100** ; rien n'est écrit dans l'application.
 - **Joué par** : machine — `src/lib/backup.js` (`sammleBackup`, `backupPruefen`, `backupFormFehler`, `backupGewicht`, `backupWiederherstellen`) ; SCHIRM — `DiagnoseView` en master, fichiers réels sur disque.
 
 ---
@@ -3556,7 +3556,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Modules touchés** : Backup/Wiederherstellung, Speicher, Dateien/Postfach, Nachweis/LN, Projekte, Verwaltung, Abschluss, Notifications, Verlauf
 - **Le terrain** :
   - Lundi 14.09.2026, 08:00 — la maison est dans un état net : Monatsabschluss 08/2026 posé, LN `P-LN-HANAU-37` accepté, Postfach de Hanau avec 3 fichiers (1 photo, 1 LN, 1 Tankbeleg), un projet de Lena sur Kassel Ost, les papiers d'Andrei (Sicherungsposten-Schein, échéance 31.01.2027).
-  - 08:05 — Wilfrid prend la **photo de référence** (`sammleBackup`) : elle contient les blobs des 3 fichiers **et** leurs index.
+  - 08:05 — le propriétaire prend la **photo de référence** (`sammleBackup`) : elle contient les blobs des 3 fichiers **et** leurs index.
   - 08:20 — la maison continue de vivre : Kemal (lnb) accepte un second LN, Ute (verwaltung) ajoute un document à Andrei, Lena renomme son projet, Andrei dépose une 4ᵉ photo.
   - 10:00 — **la panne** : on restaure la photo de 08:05. La règle : ce qui est **né après 08:05 part**, et les **blobs s'écrivent avant leurs index**.
   - 10:01 — au milieu de la restauration, on **coupe** (disque plein simulé : quota localStorage dépassé). La règle : la restauration **dit où elle s'est arrêtée**, elle ne laisse pas la maison muette.
@@ -3591,8 +3591,8 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Modules touchés** : Werksreset/survie (remise à zéro des tableaux), Abwesenheit, Verwaltung/Personalakte, Abschluss, Lohn, Datencenter/Stammdaten, Notifications, Verlauf, Backup
 - **Le terrain** :
   - Mardi 15.09.2026, 09:00 — état avant : Osman a **26 jours** de droit à congé (Urlaubsanspruch), **4 pris**, un Übertrag de **3 jours** de 2025 avec Verfall au **30.03**; ses papiers : Sicherungsposten-Schein (31.01.2027) et Erste-Hilfe (12.06.2027). Monatsabschluss 08/2026 posé. Lohnkonfig : Grundlohn-Bareme, Zuschläge, Vertragsarten, Steuerklassen paramétrés.
-  - 09:05 — Sandra (chefin) demande la **remise à zéro des tableaux** (le bouton « Zurücksetzen », pas la sortie d'usine). Wilfrid l'exécute dans `DiagnoseView`.
-  - 09:05:10 — la porte exige un **motif obligatoire**. Wilfrid laisse le champ **vide** : refus. Il met **trois espaces** : refus aussi. Il écrit « Testlauf V10 S95 » : accepté.
+  - 09:05 — Sandra (chefin) demande la **remise à zéro des tableaux** (le bouton « Zurücksetzen », pas la sortie d'usine). le propriétaire l'exécute dans `DiagnoseView`.
+  - 09:05:10 — la porte exige un **motif obligatoire**. le propriétaire laisse le champ **vide** : refus. Il met **trois espaces** : refus aussi. Il écrit « Testlauf V10 S95 » : accepté.
   - 09:05:20 — avant d'effacer, la maison **prend sa sauvegarde** (« une photo du vide n'écrase jamais une photo pleine »).
   - 09:06 — on lit : les plans de septembre sont partis, les Ist-Zeiten sont parties, les messages sont partis. Mais le **droit à congé** d'Osman et ses **papiers** sont là ; le Monatsabschluss 08/2026 est là ; les barèmes du Lohn sont là.
   - 09:10 — Ute (verwaltung) ouvre la Personalakte d'Osman : 26/4/3, échéances intactes.
@@ -3603,7 +3603,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 | module | ce qui doit changer | où on le lit | valeur attendue |
 |---|---|---|---|
-| Werksreset/tableaux | 2 refus (vide, blancs), 1 exécution avec motif | `DiagnoseView` + audit du reset | motif « Testlauf V10 S95 », auteur = Wilfrid |
+| Werksreset/tableaux | 2 refus (vide, blancs), 1 exécution avec motif | `DiagnoseView` + audit du reset | motif « Testlauf V10 S95 », auteur = le propriétaire |
 | Backup | sauvegarde prise avant l'effacement, non vide | `letztesResetBackup` | photo pleine, datée 09:05:20 |
 | Abwesenheit | **inchangée** — droit à congé conservé | `AbwesenheitenView`, Osman | 26 / 4 pris / 3 Übertrag, Verfall 30.03 |
 | Verwaltung/Personalakte | **inchangée** — papiers conservés | Personalakte Osman | 2 documents, échéances 31.01.2027 / 12.06.2027 |
@@ -3625,10 +3625,10 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Profils** : master (P-MASTER), chefin (P-DP-CH), lohn (P-DP-LO), material (P-DP-MW), fuhrpark (P-DP-FP), unterkunft (P-DP-UK)
 - **Modules touchés** : Werksreset, Lohn (Konditionen), Material (Lager/articles), Fuhrpark (véhicules), Unterkunft (maisons/lits), Datencenter/Stammdaten, Backup, Verlauf, Notifications, Abschluss
 - **Le terrain** :
-  - Dimanche 27.09.2026, 22:00 — **fin de chantier**, et seulement à la fin. Sandra (chefin) et Wilfrid (master) font l'inventaire avant la sortie d'usine.
+  - Dimanche 27.09.2026, 22:00 — **fin de chantier**, et seulement à la fin. Sandra (chefin) et le propriétaire (master) font l'inventaire avant la sortie d'usine.
   - 22:05 — chacun note ce qui doit **rester** : Lohn — barèmes, Zuschläge, Vertragsarten, Steuerklassen, Lohnarten (dont 2000) ; Material — le Lager `P-LAGER-HANAU` et les fiches d'articles ATWS-07 / WARN-118 / FUNK-23 ; Fuhrpark — `P-KFZ-MKK-JS-411`, `P-KFZ-MKK-JS-208`, l'échelle `P-LTR-09` et leurs échéances TÜV/Prüfung ; Unterkunft — la maison `P-UK-HAUS-ROSSDORF` et ses 4 lits ; Datencenter — les 6 Mitarbeiter P-\* et les funktionen.
   - 22:06 — et ce qui doit **partir** : plans de septembre, Bestätigungen, Ist-Zeiten, paies, Antraege, occupations de lits, mouvements de Material, protocoles de véhicules, messages, fichiers, cloches.
-  - 22:10 — Wilfrid prend d'abord une **photo** (`sammleBackup`) et vérifie qu'elle est pleine.
+  - 22:10 — le propriétaire prend d'abord une **photo** (`sammleBackup`) et vérifie qu'elle est pleine.
   - 22:15 — il lance le **Werksreset** avec motif. Le toast doit nommer la **date de la photo qui fait foi**, jamais la clé `backup:werksreset:latest`.
   - 22:16 — il **relance** un second Werksreset (répétition). Le second toast ne doit **pas** répéter la même phrase que le premier si la photo n'a pas bougé : une date d'hier saute aux yeux.
   - 22:30 — les quatre profils métier vérifient chacun leur territoire. Silke compte ses articles, Jens ses véhicules, Bernd ses lits, Petra ses barèmes.
@@ -3646,7 +3646,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 | Datencenter/Stammdaten | mitarbeiter + funktionen restent | `DatencenterView` | 6 Mitarbeiter, funktionen intactes |
 | Abschluss | les mois clos partent (ce sont des saisies) | `MonatsAbschluss` | 0 Abschluss — et la règle est dite à l'écran |
 | Notifications | cloches vidées, 1 cloche de Werksreset | cloche chefin | 1 |
-| Verlauf | ligne de Werksreset, auteur = Wilfrid | `VerlaufView` | 2 lignes (deux exécutions) |
+| Verlauf | ligne de Werksreset, auteur = le propriétaire | `VerlaufView` | 2 lignes (deux exécutions) |
 
 - **Les bords joués** : répétition (deux Werksreset de suite) ; connexion d'un mitarbeiter juste après ; F5 sur chaque écran métier après le reset ; la photo du vide contre la photo pleine.
 - **Signatures d'échec** : le Lager effacé avec ses mouvements ; les échéances TÜV perdues ; un `UnterkunftHaus` réduit à un objet vide par défaut ; le toast qui dit « Backup: backup:werksreset:latest » ; le second reset qui promet une photo qu'il n'a pas prise ; un écran blanc sans phrase chez le Mitarbeiter.
@@ -3668,7 +3668,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   - 19:50 — Krzysztof confirme sa Schicht sur son téléphone, en polonais.
   - 20:00 — Nadine fait un **double clic** sur « Storniert » par erreur sur la case du 15.09 : une seule annulation, une seule cloche vers Marlène.
   - 20:05 — Tobias tente de modifier une case du **31.08** (mois clos) : refusé avec motif.
-  - 20:10 — Wilfrid relit le Verlauf : le conflit y est, avec avant/après.
+  - 20:10 — le propriétaire relit le Verlauf : le conflit y est, avec avant/après.
 - **L'impact attendu, module par module** :
 
 | module | ce qui doit changer | où on le lit | valeur attendue |
@@ -3741,8 +3741,8 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
     6. Osman, **hors ligne** sur son téléphone, confirme une Schicht du 14.09 : elle part en file, et **au retour réseau elle est refusée** — l'écran d'Osman doit le dire, en turc, pas l'avaler.
     7. Osman tente une Ist-Zeit corrective — même refus, même clarté.
     8. Petra tente l'export DATEV **relecture** du 09/2026 — **autorisé** (lire n'est pas écrire).
-    9. Wilfrid ouvre la **démo** et refait le geste (1) : **autorisé en démo**, sans toucher au réel.
-    10. Wilfrid rouvre le mois (geste de master, motif obligatoire), Petra pose les 50,00 €, Wilfrid referme.
+    9. le propriétaire ouvre la **démo** et refait le geste (1) : **autorisé en démo**, sans toucher au réel.
+    10. le propriétaire rouvre le mois (geste de master, motif obligatoire), Petra pose les 50,00 €, le propriétaire referme.
   - 09:00 — on relit tout : un seul montant a bougé, celui du geste (10).
 - **L'impact attendu, module par module** :
 
@@ -3772,13 +3772,13 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Modules touchés** : Anmeldung/sessions, PWA/coquille, Demo-Modus, Backup/Wiederherstellung, Werksreset, Speicher, Wochenplan, Lohn, Material, Dateien/Postfach, Notifications, Verlauf, Abschluss
 - **Le terrain** :
   - Dimanche 27.09.2026, 18:00 — **la nuit de clôture**. État de départ : semaine de Kassel Ost planifiée (5 jours), 2 Bestätigungen, 1 LN, 3 fichiers au Postfach, Material sorti (WARN-118), Lohn 09/2026 ouvert avec 205,57 € d'Abzüge, Monatsabschluss 08/2026 posé.
-  - 18:05 — Wilfrid prend la **photo A** (`sammleBackup`), estampillée monde réel, datée.
+  - 18:05 — le propriétaire prend la **photo A** (`sammleBackup`), estampillée monde réel, datée.
   - 18:20 — **la panne** : le tunnel se coupe pour tout le monde pendant 6 minutes. Nadine était en train d'écrire une case du 22.09 ; Osman confirmait sa Schicht ; Dennis scannait la Rückgabe de WARN-118. Trois files, trois comptes.
   - 18:26 — le réseau revient : les trois files rejouent, une entrée chacune, dans l'ordre, blobs avant index.
   - 18:40 — **la session de Tobias meurt** (jeton refusé) pendant qu'il lit le `TeamleiterBereich` : écran de connexion immédiat, phrase claire, aucune promesse mensongère.
-  - 19:00 — Wilfrid allume la **Globale Demo**. Sandra, Ravi et Osman visitent 30 minutes : plan démo, Rentabilität démo, Material démo, cloche démo.
+  - 19:00 — le propriétaire allume la **Globale Demo**. Sandra, Ravi et Osman visitent 30 minutes : plan démo, Rentabilität démo, Material démo, cloche démo.
   - 19:30 — extinction. Le compteur réseau montre **zéro** écriture réelle pendant la démo.
-  - 20:00 — Wilfrid **restaure la photo A** : tout ce qui est né entre 18:05 et 20:00 part (les trois gestes de 18:20 compris), le mois clos reste.
+  - 20:00 — le propriétaire **restaure la photo A** : tout ce qui est né entre 18:05 et 20:00 part (les trois gestes de 18:20 compris), le mois clos reste.
   - 21:00 — **Werksreset**, motif « Ende Baustelle V10 ». Toast daté. Restent : barèmes, articles, véhicules, lits, Stammdaten. Partent : plans, paies, LN, fichiers, mouvements, cloches, Abschlüsse.
   - 21:30 — Osman se connecte une dernière fois : compte vivant, plan vide, phrase claire, **en turc**.
 - **L'impact attendu, module par module** :
@@ -3799,5 +3799,5 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 - **Les bords joués** : panne réseau simultanée pour trois comptes ; session morte pendant la lecture ; démo allumée puis éteinte sur sessions vivantes ; restauration qui sacrifie l'après ; Werksreset répétable ; langue non allemande jusqu'au dernier écran.
 - **Signatures d'échec** : une entrée de file partie sous le mauvais compte ; Tobias qui garde son cockpit pendant 60 s de 401 ; une écriture réelle pendant la démo ; le mois clos perdu à la restauration ou survivant au Werksreset ; un index de fichier sans blob ; le toast final qui nomme `backup:werksreset:latest` ; l'écran d'Osman en allemand à 21:30.
-- **Sol** : **ce scénario est la fin de la campagne** — il ne laisse que les paramétrages et les Stammdaten P-\*, plus la photo A sur le disque de Wilfrid. Rendu : les 6 Mitarbeiter P-\*, les 2 véhicules, la maison, le Lager et les 3 articles se retirent ensuite un par un, chacun avec sa cascade, et le Verlauf garde la trace de chaque retrait.
+- **Sol** : **ce scénario est la fin de la campagne** — il ne laisse que les paramétrages et les Stammdaten P-\*, plus la photo A sur le disque de le propriétaire. Rendu : les 6 Mitarbeiter P-\*, les 2 véhicules, la maison, le Lager et les 3 articles se retirent ensuite un par un, chacun avec sa cascade, et le Verlauf garde la trace de chaque retrait.
 - **Joué par** : machine — enchaînement `src/lib/storage.js` → `src/lib/sitzung-tot.js` → `src/modules/demo/global.js` → `src/lib/backup.js` → `werksReset`, avec compteur réseau armé du début à la fin ; SCHIRM — six profils, deux téléphones, un navigateur master sur `DiagnoseView` et `VerlaufView`, build de production.

@@ -27,7 +27,7 @@ describe("UNIT · lire un modèle dans une ligne de co-auteur", () => {
   });
 
   it("une absence de ligne est un inconnu, pas un modèle", () => {
-    for (const rien of ["", null, undefined, "Co-Authored-By: Wilfrid <w@e.de>"]) expect(modellVon(rien)).toBeNull();
+    for (const rien of ["", null, undefined, "Co-Authored-By: le propriétaire <w@e.de>"]) expect(modellVon(rien)).toBeNull();
   });
 
   it("ce que 548 permet et ce qu'elle interdit", () => {

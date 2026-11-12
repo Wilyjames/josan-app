@@ -3,7 +3,7 @@
 //
 //  « Les actes que la loi determine entierement s'accomplissent seuls.
 //  Trois conditions absolues : l'acte figure sur une LISTE BLANCHE
-//  decidee par Wilfrid, entree par entree ; il est signe du systeme,
+//  decidee par le propriétaire, entree par entree ; il est signe du systeme,
 //  trace au Verlauf avec la regle qui le fonde, et REVERSIBLE ; tout
 //  cas ambigu remonte a un humain. »
 //
@@ -15,7 +15,7 @@
 //  interdit (concept 13).
 //
 //  LA LISTE BLANCHE NAIT VIDE (WEISSLISTE.json) : elle appartient a
-//  Wilfrid, entree par entree (concept 15). Tant qu'elle est vide,
+//  le propriétaire, entree par entree (concept 15). Tant qu'elle est vide,
 //  l'Executeur refuse TOUT — c'est sa preuve de vie, pas son echec.
 // ============================================================
 
@@ -42,7 +42,7 @@ export function weissliste() {
 
 /** LA DECISION D'EXECUTION — pure, testable, et c'est TOUT ce que ce
  *  cadre decide. Il ne porte AUCUN handler : executer viendra acte par
- *  acte, quand Wilfrid aura liste. Reponse : { erlaubt, grund } ou
+ *  acte, quand le propriétaire aura liste. Reponse : { erlaubt, grund } ou
  *  { erlaubt: false, an_menschen: true, grund } pour l'ambigu. */
 export function darfAusfuehren(akt = {}, liste = weissliste()) {
   if (!akt || !akt.art)
@@ -51,7 +51,7 @@ export function darfAusfuehren(akt = {}, liste = weissliste()) {
     return { erlaubt: false, grund: `categorie interdite (${akt.kategorie}) — definitif, la liste blanche ne peut pas l'autoriser` };
   const eintrag = (liste || []).find((e) => e && e.art === akt.art);
   if (!eintrag)
-    return { erlaubt: false, grund: `hors liste blanche — la liste appartient a Wilfrid, entree par entree` };
+    return { erlaubt: false, grund: `hors liste blanche — la liste appartient a le propriétaire, entree par entree` };
   if (VERBOTENE_KATEGORIEN.includes(eintrag.kategorie))
     return { erlaubt: false, grund: `l'entree de la liste porte une categorie interdite (${eintrag.kategorie}) — la doctrine prime` };
   if (!akt.regel)

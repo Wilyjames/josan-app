@@ -9,7 +9,7 @@
 //       pruef-anfordern-<id>, pruef-speichern, stand-notiz-<id> pour la
 //       sonde SCHIRM »
 //
-//  C'est-à-dire : une promesse faite à une sonde. Or Wilfrid a tranché le
+//  C'est-à-dire : une promesse faite à une sonde. Or le propriétaire a tranché le
 //  05.09 à 11 h 30 — « tout ce qui reste se fait À BLANC […] jamais sur
 //  l'application ». La sonde qui devait lire ces six repères ne sera pas
 //  rejouée. Sans banc, la boîte de S68 n'est donc tenue par RIEN : ni par

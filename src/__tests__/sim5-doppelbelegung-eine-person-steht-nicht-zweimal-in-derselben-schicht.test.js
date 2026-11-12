@@ -2,7 +2,7 @@
 //  SIM5 · RÈGLE DOPPELBELEGUNG — UNE PERSONNE NE S'INSCRIT PAS DEUX FOIS
 //  DANS LA MÊME SCHICHT. (Campagne SIM5, ligne O1, la coque.)
 //
-//  LA RÈGLE, ET D'OÙ ELLE VIENT. Wilfrid, 22.10.2026 18 h 35, ses mots :
+//  LA RÈGLE, ET D'OÙ ELLE VIENT. le propriétaire, 22.10.2026 18 h 35, ses mots :
 //  « deux nom sur la meme personne le meme schicht a la meme heure ».
 //  Portée par CONSIGNES-SIM5 §0 bis : la MÊME personne ne s'inscrit pas
 //  DEUX FOIS sur la MÊME Schicht au même horaire — deux lignes du même
@@ -16,7 +16,7 @@
 //   · `zweitfunktion` est un CHAMP DE LA CELLULE (`pd.zweitfunktion`, lu par
 //     `darfEingeplantWerden` à côté de `funktion` pour UNE cellule), pas une
 //     seconde ligne : « une personne qui tient deux fonctions le même jour »
-//     (décision de Wilfrid du 17.09) ne produit donc AUCUN doublon de ligne ;
+//     (décision de le propriétaire du 17.09) ne produit donc AUCUN doublon de ligne ;
 //   · `blocks[bi].days[d].uhrzeit` est UNIQUE pour tout le Kasten-jour.
 //     « Même Schicht à la même heure » ≡ « même Kasten, même jour ». Il n'y
 //     a pas de créneau plus fin à juger, et il n'y en avait donc pas à
@@ -28,7 +28,7 @@
 //  horaires ignorés — et elle couvre donc DÉJÀ ce cas-ci pour les deux
 //  portes qui la consultent (le Tausch et l'assistant `planTuer`). Ce geste
 //  n'étend ni ne retire cette règle : il ferme la porte qui ne consultait
-//  RIEN, celle du plan À LA MAIN (`setP`), avec la maille que Wilfrid a
+//  RIEN, celle du plan À LA MAIN (`setP`), avec la maille que le propriétaire a
 //  nommée. Le bloc ⑥ tient ce témoin, pour qu'on ne croie pas ce geste plus
 //  large qu'il n'est.
 //
@@ -37,7 +37,7 @@
 //  colonnes, chacune pour soi », cela refuserait d'écrire Adel à côté d'une
 //  ligne où Adel n'est que le nom ANNONCÉ et où quelqu'un d'autre est
 //  décompté — donc à côté d'une ligne où Adel N'EST PAS. Or la maison a
-//  tranché l'inverse, deux fois et par écrit : Wilfrid le 09.10 (« c'est le
+//  tranché l'inverse, deux fois et par écrit : le propriétaire le 09.10 (« c'est le
 //  nom abgerechnet als qui va tatsächlich au chantier […] il n'y a pas
 //  d'alternative ») et les deux autorités existantes de cette question —
 //  `schonEingeplantAmTag` lit `abgerechnet || gemeldet` (« sinon un homme
@@ -47,7 +47,7 @@
 //  als »). On juge donc la personne EFFECTIVE.
 //  ENTRE SOUS-REFUSER ET SUR-REFUSER, LA MAISON PREND LE MOINS DESTRUCTEUR :
 //  sous-refuser laisse un cas étroit passer, sur-refuser CASSE UNE ÉCRITURE
-//  LÉGITIME. Le bloc ③ épingle ce choix NOMMÉMENT — si Wilfrid veut les deux
+//  LÉGITIME. Le bloc ③ épingle ce choix NOMMÉMENT — si le propriétaire veut les deux
 //  colonnes chacune pour soi, c'est une ligne à changer et le banc le dira.
 //
 //  ET LE NOM SE COMPARE PAR LA LOI DE LA MAISON (`gleicherName`, n°319/321),
@@ -165,7 +165,7 @@ describe("SIM5 · Doppelbelegung — une personne ne s'inscrit pas deux fois dan
     });
     it("donc Adel, seulement ANNONCÉ sur l'autre ligne, n'y EST PAS : écrire Adel passe", () => {
       // C'est le choix de ce geste : sous-refuser ce cas étroit plutôt que
-      // sur-refuser et casser une écriture légitime. Si Wilfrid veut les deux
+      // sur-refuser et casser une écriture légitime. Si le propriétaire veut les deux
       // colonnes chacune pour soi, c'est UNE ligne à changer — et cette
       // clause-ci le dira, ce qui est tout l'objet de l'épingler.
       const pers = [zeile(3, { gemeldet: ADEL, abgerechnet: SINAN }), zeile(3, {})];

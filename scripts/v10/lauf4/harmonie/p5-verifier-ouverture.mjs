@@ -86,7 +86,7 @@ const ATTENDU_ENTREE = arg("--attendu-entree", null);
 const MALGRE_LE_MONTAGE = arg("--malgre-le-montage", null);
 // L'ARBRE DE RÉFÉRENCE N'A PAS DE DÉFAUT RAISONNABLE HORS DE CE POSTE.
 //
-// Mon défaut était `C:/Users/wilfr/josan-app`, le checkout principal de Wilfrid.
+// Mon défaut était `C:/Users/wilfr/josan-app`, le checkout principal de le propriétaire.
 // Ailleurs, la garde répondait « l'arbre de référence n'a pas de src/ », et une
 // fenêtre pouvait croire que son SOL était mauvais alors que c'était l'option
 // qui l'était. Un refus doit nommer sa VRAIE cause. Donc : pas de défaut muet,
@@ -115,7 +115,7 @@ const ETATS = arg("--etats", "C:/Users/wilfr/JosanV10/lauf4-state");
  *
  * MAIS CES ÉTATS NE VOYAGENT PAS, et c'est une limite, pas un oubli. Un
  * `storageState` porte des JETONS D'AUTHENTIFICATION : ce sont les identifiants
- * de Wilfrid, pas une ressource de test. Une fenêtre à qui on en prêterait un
+ * de le propriétaire, pas une ressource de test. Une fenêtre à qui on en prêterait un
  * agirait sous son identité, sur une base réelle, hors de sa propre
  * autorisation. Le dossier du cloud a refusé qu'on lui en prête, et ce refus
  * était juste. Ce script NE PRÉVOIT DONC AUCUN TRANSPORT d'état : `--etats`

@@ -2,7 +2,7 @@
 //  LAUF 4 · rappels-push · 06.11.2026 — LE RAPPEL À L'HEURE ET LE PUSH, APRÈS
 //  LA POSE DE TOUS LES LOTS, SOUS UN VRAI POSTGRES (PGlite).
 //
-//  Ordre de Wilfrid (14:52, « corrige ») : un rappel doit sonner à l'heure
+//  Ordre de le propriétaire (14:52, « corrige ») : un rappel doit sonner à l'heure
 //  exacte, envoyé PAR LE SERVEUR, et arriver sur le téléphone. La chaîne
 //  existe (pg_cron « push-uhr » chaque minute → push_uhr_ticken → push-dispatch) ;
 //  l'heure exacte vient de dispoteam-modern (20261106140000, sichtbar_ab) ;

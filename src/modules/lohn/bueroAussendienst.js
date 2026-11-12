@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG ⑦b — DER VMA AUSSENDIENST DER BÜRO-EINTRÄGE (`state:buero`).
-//  Wilfrid (Korrektur 09.11.2026) : « couvre aussi les saisies Büro ». Ein VALIDIERTER Büro-Eintrag an einem als
+//  le propriétaire (Korrektur 09.11.2026) : « couvre aussi les saisies Büro ». Ein VALIDIERTER Büro-Eintrag an einem als
 //  Außendienst markierten Tag (`e.aussendienst === true` oder `sd.aussendienst[maId]`, der Knopf im Büro-Nachweis)
 //  trägt ab dem 01.12.2026 den Satz `vmaAussendienstEur(sd)` (8 €) — einmal je Tag, nur wenn der Vertrag VMA
 //  erlaubt und das VMA-Regime « auszahlung » ist. Der Bürolohn (`betrag`) bleibt UNBERÜHRT : das Geld steht

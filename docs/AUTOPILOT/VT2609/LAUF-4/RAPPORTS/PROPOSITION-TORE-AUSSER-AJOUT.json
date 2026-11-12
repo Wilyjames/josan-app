@@ -1,5 +1,5 @@
 {
-  "_": "Proposition M7, 12.10.2026, demandée par Wilfrid (« fais tout selon tes Vorschlag »). Pas appliquée à TORE-AUSSER-REGISTER.json : le classifieur de permission a refusé l'écriture (motif « Modify Shared Resources »), ce fichier étant sous régénération partagée par la coordination. Ce fragment est prêt à être collé dans tore[], et stand mis à jour comme indiqué.",
+  "_": "Proposition M7, 12.10.2026, demandée par le propriétaire (« fais tout selon tes Vorschlag »). Pas appliquée à TORE-AUSSER-REGISTER.json : le classifieur de permission a refusé l'écriture (motif « Modify Shared Resources »), ce fichier étant sous régénération partagée par la coordination. Ce fragment est prêt à être collé dans tore[], et stand mis à jour comme indiqué.",
   "tore_a_ajouter": [
     {
       "tor": "backup.monatOeffnenSicherung",
@@ -7,7 +7,7 @@
       "genannt_von": [
         "K11 · SCHIRM-DECKUNG-TORE.jsonl l.23 (classe tor-ohne-schirm) ; appel réel : src/modules/abschluss/repository.js:333"
       ],
-      "grund": "Porte de cascade (filet automatique avant réouverture d'un mois clos, src/lib/backup.js:1181) : SON SEUL appelant est abschlussRepository.oeffnen (repository.js:333), déjà balayée (gate-sweep.json) et déjà écrantée (MonatsAbschluss). Le droit est vérifié UNE fois, chez l'appelant (rolleFehler) ; aucun déclencheur utilisateur indépendant n'existe (vérifié : src/ entier grepé, un seul site d'appel réel). Classe neuve (ni etage-ecran, ni domaene-fehlt ne décrit une cascade déjà droit-vérifiée) : type W0 du Gate Sweep. Proposé par M7 le 12.10.2026 (RAPPORTS/VERIF-TORE-AUSSER.md), signé par Wilfrid le même jour : exclusion, pas un écran."
+      "grund": "Porte de cascade (filet automatique avant réouverture d'un mois clos, src/lib/backup.js:1181) : SON SEUL appelant est abschlussRepository.oeffnen (repository.js:333), déjà balayée (gate-sweep.json) et déjà écrantée (MonatsAbschluss). Le droit est vérifié UNE fois, chez l'appelant (rolleFehler) ; aucun déclencheur utilisateur indépendant n'existe (vérifié : src/ entier grepé, un seul site d'appel réel). Classe neuve (ni etage-ecran, ni domaene-fehlt ne décrit une cascade déjà droit-vérifiée) : type W0 du Gate Sweep. Proposé par M7 le 12.10.2026 (RAPPORTS/VERIF-TORE-AUSSER.md), signé par le propriétaire le même jour : exclusion, pas un écran."
     },
     {
       "tor": "global.demoRaumLeeren",
@@ -15,7 +15,7 @@
       "genannt_von": [
         "K11 · SCHIRM-DECKUNG-TORE.jsonl l.181 (classe tor-ohne-schirm) ; appels réels : src/modules/demo/global.js:137 (globalDemoAktivieren) et :571 (werksReset)"
       ],
-      "grund": "Porte de cascade (vidage de l'espace démo, src/modules/demo/global.js:465) : ses deux SEULS appelants sont globalDemoAktivieren (déjà balayée, gate-sweep.json) et werksReset (déjà écrantée, classe K11 « ecran-construit », DiagnoseView.jsx:992). Aucun déclencheur utilisateur indépendant n'existe (vérifié : src/ entier grepé, deux sites d'appel réels, les deux internes au même fichier). Classe neuve (ni etage-ecran, ni domaene-fehlt ne décrit une cascade déjà droit-vérifiée) : type W0 du Gate Sweep. Proposé par M7 le 12.10.2026 (RAPPORTS/VERIF-TORE-AUSSER.md), signé par Wilfrid le même jour : exclusion, pas un écran."
+      "grund": "Porte de cascade (vidage de l'espace démo, src/modules/demo/global.js:465) : ses deux SEULS appelants sont globalDemoAktivieren (déjà balayée, gate-sweep.json) et werksReset (déjà écrantée, classe K11 « ecran-construit », DiagnoseView.jsx:992). Aucun déclencheur utilisateur indépendant n'existe (vérifié : src/ entier grepé, deux sites d'appel réels, les deux internes au même fichier). Classe neuve (ni etage-ecran, ni domaene-fehlt ne décrit une cascade déjà droit-vérifiée) : type W0 du Gate Sweep. Proposé par M7 le 12.10.2026 (RAPPORTS/VERIF-TORE-AUSSER.md), signé par le propriétaire le même jour : exclusion, pas un écran."
     }
   ],
   "stand_a_mettre_a_jour": {

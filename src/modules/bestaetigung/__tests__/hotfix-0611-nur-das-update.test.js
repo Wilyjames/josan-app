@@ -1,7 +1,7 @@
 // ============================================================
 //  06.11.2026 · hotfix Schicht — points b) (m2) et d) (m3) de la coordinatrice.
 //
-//  b) « après un update … ce n'est que l'update qu'on bestätigt » (Wilfrid,
+//  b) « après un update … ce n'est que l'update qu'on bestätigt » (le propriétaire,
 //     06.11, Wortlaut 558). Cas R7 du relecteur : une Schicht en « pendeln »
 //     (le MA a répondu « unsicher »), une autre « geändert ». Le clic
 //     emportait les deux. Une réponse donnée par le MA n'est jamais écrasée

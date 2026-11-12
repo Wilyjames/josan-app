@@ -3,7 +3,7 @@
 //
 //  « tu doisaussi untersuchen le systeme de notification...et les migration
 //  si tout es ok sinon tu les verbessern et les optimise » (08.10.2026,
-//  Wilfrid, CEO, à 4 h 34).
+//  le propriétaire, CEO, à 4 h 34).
 //
 //  Ce banc lit les FICHIERS, sans base et sans réseau. L'effet sur les deux
 //  mondes est mesuré ailleurs, en lecture seule, par

@@ -1,7 +1,7 @@
 // ============================================================
 //  08.11.2026 · B.k5 · lot ma-heute-srv — waechter_uhr.uebernommen reste vide
 //  (migration 20261108250200_waechter_uhr_nichts_uebernommen.sql), PGlite,
-//  toutes les migrations. Décision de Wilfrid (via B, 03:40Z), trou yni5 (C.rel-trig).
+//  toutes les migrations. Décision de le propriétaire (via B, 03:40Z), trou yni5 (C.rel-trig).
 //   ① l'état d'usine passe : une ligne, aktiv=false, uebernommen='{}'
 //   ② le schalter aktiv=true passe (le pouls n'est pas touché)
 //   ③ inscrire 'ks-beleg-mahnung' (ou toute famille) lève 23514 — MUTANT

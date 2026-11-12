@@ -75,7 +75,7 @@ describe("S001 · nouvelle Baustelle, 8 Mitarbeiter, 2 véhicules, Unterkunft", 
       // ⑧ la prestation est LIVRÉE : le projet et la facture la comptent
       projekte: { schichten: 3, ausfaelle: 0 },
       // RECALAGE NOMMÉ (hotfix rouges prod, 07.11.2026) : « un Leistungsnachweis seulement pour une Schicht
-      // gearbeitet ET bestätigt » — décision de Wilfrid, commit da9eb8459d (ln-nur-bestaetigt, dans la prod
+      // gearbeitet ET bestätigt » — décision de le propriétaire, commit da9eb8459d (ln-nur-bestaetigt, dans la prod
       // a19e46998), `lnGrund` → « nicht_bestaetigt ». Ici rien n'est confirmé : aucun LN n'est dû (avant :
       // [true,true,true], l'ancienne règle « seul Storniert sort du circuit »). Le même cas, une fois confirmé,
       // redevient dû : contre-preuve juste après ce `prufe` (S001 · confirmée).
@@ -506,7 +506,7 @@ describe("S001→S025 · les invariants que TOUT scénario de la famille doit te
   }
 
   it("les DROITS d'écriture du plan ne s'ouvrent à personne d'autre", () => {
-    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
+    // 24.10.2026, ORDRE DE LE PROPRIÉTAIRE (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
     expect(rechte("plan")).toEqual(["chefin", "einsatzleiter", "master"]);
   });
   it("un Mitarbeiter ne reçoit jamais la cloche CIBLÉE d'un autre", async () => {

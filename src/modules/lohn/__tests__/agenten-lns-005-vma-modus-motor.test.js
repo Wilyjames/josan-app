@@ -2,7 +2,7 @@ import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : O
 // 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  BEFUND LNS-005 — LE VMA EST IMPRIMÉ ET N'EST VERSÉ PAR AUCUNE PORTE.
-//  Banc du MOTEUR, 05.09.2026 (ordre de Wilfrid, 23 h 15 :
+//  Banc du MOTEUR, 05.09.2026 (ordre de le propriétaire, 23 h 15 :
 //  « programme de telle sorte qu'on puisse choisir soit A soit B »).
 //
 //  CE QUI ÉTAIT MESURÉ (VT-LNS, BEFUNDE.jsonl n°4). `nachweisMonat` calcule le

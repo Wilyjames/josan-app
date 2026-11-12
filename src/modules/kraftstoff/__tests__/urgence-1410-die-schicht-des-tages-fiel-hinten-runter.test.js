@@ -1,5 +1,5 @@
 // ============================================================
-//  14.10.2026 · URGENCE (Wilfrid) — « pour la demande du carburant les
+//  14.10.2026 · URGENCE (le propriétaire) — « pour la demande du carburant les
 //  Schichten planifiées ne sont pas reconnues automatiquement ; le chargement
 //  des Schichten planifiées est un problème dans le compte des Mitarbeiter ».
 //

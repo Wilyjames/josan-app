@@ -8,7 +8,7 @@ metadata:
   modified: 2026-09-17T06:53:01.594Z
 ---
 
-Décision de Wilfrid du 17.09.2026, en réponse à ma proposition, mot pour mot :
+Décision de le propriétaire du 17.09.2026, en réponse à ma proposition, mot pour mot :
 « ein Feld „Zweitfunktion" an der Planzeile. Wochenplan und Nachweis zeigen dann
 „300 SAS / 250 BE". Für den Lohn zählt nur die erste » ; « genau so wie dein
 Vorschlag ». Contexte : la Dispo écrivait « SAS/BAE » (une personne, deux
@@ -30,7 +30,7 @@ Sakra (`isSakraEinsatz`) et PSA (`psaFuer`/`safeFuer`). Kasten : second menu
 vide. Banc : src/__tests__/zweitfunktion-eine-person-zwei-funktionen.test.js (30).
 
 **Why:** la paie et les Sperren lisent la fonction ; une seconde fonction cachée
-dans une note aurait échappé à la porte. Wilfrid a tranché « la première pour le
+dans une note aurait échappé à la porte. le propriétaire a tranché « la première pour le
 Lohn » : ne jamais compter des heures sous la seconde.
 
 **How to apply:** tout affichage d'une fonction de cellule passe par
@@ -55,7 +55,7 @@ icônes, serveur déjà sur 45995, deux timeouts sous charge). La fenêtre Repai
 1d23b2f2 (b9252c25 + manifeste marine) à 11 h 08 : JS inchangé (CvgSCSZC), seuls le
 manifeste et les icônes ont bougé ; la Zweitfunktion reste celle de 10 h 40.
 
-SECOND GESTE, 12 h 55 : Wilfrid, « le fait de choisir la deuxième fonction en bas ne me
+SECOND GESTE, 12 h 55 : le propriétaire, « le fait de choisir la deuxième fonction en bas ne me
 plaît pas trop.. ça sort SA/BE ? » puis « fais selon ton Vorschlag ». Commit 610d3444
 (+ 62bcbad6, gate-sweep.json régénéré) : les PAIRES se règlent dans les Stammdaten,
 section « DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ » (clé `sd.doppelfunktionen`,

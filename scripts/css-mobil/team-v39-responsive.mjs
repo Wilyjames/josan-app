@@ -40,7 +40,7 @@ function messen({ einspaltig, faden }) {
     const imRahmen = rangee && (() => { const ar = rangee.getBoundingClientRect(); return ar.right <= W + 1 && ar.left >= -1; })();
     if (!imRahmen && (r.right > W + 1 || r.left < -1)) { R.push({ art: "hors-ecran", wo: name(e), was: `${Math.round(r.left)}..${Math.round(r.right)}/${W}` }); if (R.length > 30) break; }
     const cs = getComputedStyle(e);
-    // KOMM-11 (A 23:27Z, « l'image prime ») : liste FERMÉE des éléments que la palette Team de Wilfrid (maquettes/palette-team,
+    // KOMM-11 (A 23:27Z, « l'image prime ») : liste FERMÉE des éléments que la palette Team de le propriétaire (maquettes/palette-team,
     // dk-chats / ph-chats / dk-cockpit) dessine coupés sur une ligne : l'aperçu d'une ligne (.pv), le nom d'une ligne (.nm), les membres
     // sous le titre du fil (.chead .who small). Tout autre élément coupé reste rouge.
     if (e.matches("#komm-maquette .row .pv, #komm-maquette .row .nm, #komm-maquette .chead .who small")) continue;

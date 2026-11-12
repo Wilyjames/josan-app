@@ -9,7 +9,7 @@
     "anker": "master-protokolle-leeren",
     "funktion": ["BE|master|master-protokolle-leeren"],
     "eingabe": {
-      "wer": "Wilfrid Nya",
+      "wer": "le propriétaire",
       "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
     },
     "recht": {
@@ -29,7 +29,7 @@
       "erwartet": "refus, ou au moins une réserve nommée sur les mois clos",
       "quelle": "src/lib/backup.js:1275",
       "eingabe": {
-        "wer": "Wilfrid Nya",
+        "wer": "le propriétaire",
         "grund": "Nach dem Monatsabschluss November: Protokolle leeren"
       },
       "erklaerung": "la porte n'est PAS au Gate Sweep (voir zweifel) : le code M1 est lu ici dans le code. M2 serait faux : un journal porte les dates et les montants de ce qui a été fait."

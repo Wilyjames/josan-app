@@ -1,6 +1,6 @@
 # Josan-Assistent, version 4 : le collègue virtuel de chaque profil
 
-Wortlaut 319, 320, 321, 323 et 324 (01.10.2026). Wilfrid : « la reponse doit etre confortables..ecrite et vocale..on doit pouvoir bien lire la reponse..tout doit etre bien chic..que ca soit un assistant reel pour chaque profil...il doit etre commeun assistant , travailleur virtuelle ». Cette version 4 fait foi. Elle garde tout ce que la version 3 pose (dix types de questions dans quatorze domaines, le champ d'action, la veille, la frontière des données) et y ajoute ce qui manquait : la PERSONNE de l'assistant, la FORME de sa réponse, sa VOIX, et son POSTE DE TRAVAIL auprès de chaque profil.
+Wortlaut 319, 320, 321, 323 et 324 (01.10.2026). le propriétaire : « la reponse doit etre confortables..ecrite et vocale..on doit pouvoir bien lire la reponse..tout doit etre bien chic..que ca soit un assistant reel pour chaque profil...il doit etre commeun assistant , travailleur virtuelle ». Cette version 4 fait foi. Elle garde tout ce que la version 3 pose (dix types de questions dans quatorze domaines, le champ d'action, la veille, la frontière des données) et y ajoute ce qui manquait : la PERSONNE de l'assistant, la FORME de sa réponse, sa VOIX, et son POSTE DE TRAVAIL auprès de chaque profil.
 
 ## 1. L'idée : un collègue, pas un champ de recherche
 
@@ -77,7 +77,7 @@ Pour chaque profil : son métier, ce qu'il dit le matin, les trois travaux qu'on
 
 ## 7. Ce qui ne bouge pas
 
-Rien ne sort de la maison ; aucun modèle externe sans décision de Wilfrid. Le droit du profil se juge avant toute lecture et avant tout geste. Trois états partout : non lu, lu et vide, lu ; jamais un zéro inventé. Chaque fait vient de la fonction qui sert déjà l'écran. Un geste passe par une porte, avec sa confirmation et sa trace. L'historique, les favoris et les veilles sont à la personne.
+Rien ne sort de la maison ; aucun modèle externe sans décision de le propriétaire. Le droit du profil se juge avant toute lecture et avant tout geste. Trois états partout : non lu, lu et vide, lu ; jamais un zéro inventé. Chaque fait vient de la fonction qui sert déjà l'écran. Un geste passe par une porte, avec sa confirmation et sa trace. L'historique, les favoris et les veilles sont à la personne.
 
 ## 8. Ce qui se mesure
 

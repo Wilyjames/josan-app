@@ -3,10 +3,10 @@
   "titre": "Ausfall bezahlt: die Fahrt fällt, das Bett bleibt",
   "mesureur": "Sonnet, KONF2 voie1, 2026-09-05/06",
   "source_fix": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/49.fix.json",
-  "ordre": "Ordre de Wilfrid (05.09, 19h30/19h50) : confirmation a l'ecran des seules lignes repariert[], scenario NON rejoue — lecture seule de bout en bout (aucun semis, aucune ecriture).",
+  "ordre": "Ordre de le propriétaire (05.09, 19h30/19h50) : confirmation a l'ecran des seules lignes repariert[], scenario NON rejoue — lecture seule de bout en bout (aucun semis, aucune ecriture).",
   "sonde": "scripts/v10/schirm/proben/s49-konf2-voie1.schirm.mjs (parsing des libelles de colonne « + KW » corrige : format reel DD.MM-DD.MM.AA, l'annee ne suit que la seconde date)",
   "verdikt": "VERT",
-  "motif": "Les trois lignes repariert[] a surface d'ecran (0, 1, 2) sont VRAIES a l'ecran. repariert[3] (statusWirkung/niemandVorOrt) est LU non modifie par le correcteur, sans surface d'ecran atteignable sans reconstruire la cascade Ausfallschicht sur une Schicht reelle — ce que Wilfrid exclut pour ce passage : kein Bildschirm.",
+  "motif": "Les trois lignes repariert[] a surface d'ecran (0, 1, 2) sont VRAIES a l'ecran. repariert[3] (statusWirkung/niemandVorOrt) est LU non modifie par le correcteur, sans surface d'ecran atteignable sans reconstruire la cascade Ausfallschicht sur une Schicht reelle — ce que le propriétaire exclut pour ce passage : kein Bildschirm.",
   "akte": [
     {
       "akt": "repariert[0] — zukunftsWochen : la Wochen-Übersicht propose LES TROUS D'ABORD (a partir d'aujourd'hui), jamais un residu a des annees de distance",
@@ -31,7 +31,7 @@
     },
     {
       "akt": "repariert[3] — statusWirkung(\"Ausfallschicht bezahlt\")/niemandVorOrt : la fahrt tombe (aucun trajet propose) ET le lit reste, dans le meme statut — LU non modifie par le correcteur",
-      "bildschirm": "aucun (exigerait de poser Ausfallschicht bezahlt sur une Schicht reelle puis de verifier Lohn + Fahrgemeinschaft + Unterkunft — reconstruire cette situation reviendrait a rejouer le scenario, exclu par Wilfrid 19h50 pour ce passage)",
+      "bildschirm": "aucun (exigerait de poser Ausfallschicht bezahlt sur une Schicht reelle puis de verifier Lohn + Fahrgemeinschaft + Unterkunft — reconstruire cette situation reviendrait a rejouer le scenario, exclu par le propriétaire 19h50 pour ce passage)",
       "knopf": "—",
       "gelesen": "preuve donnee uniquement par le banc cite dans 49.fix.json (agenten-szenario-49, cellule 10, 3 tests) ; aucun code d'application n'a change de ce cote (fonctions lues, pas touchees).",
       "verdikt": "kein Bildschirm"

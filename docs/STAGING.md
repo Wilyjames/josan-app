@@ -1,6 +1,6 @@
 # Staging — l'environnement de test
 
-*Pour Wilfrid. Créé et mis en service le 08.08.2026.*
+*Pour le propriétaire. Créé et mis en service le 08.08.2026.*
 
 > **Il existe.** Deux mondes séparés, qui ne se touchent jamais.
 

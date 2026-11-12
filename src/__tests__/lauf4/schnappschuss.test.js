@@ -3,7 +3,7 @@
 //  « tout, deux fois, du premier au dernier jour » : avant de rejouer la
 //  fenêtre, l'outil qui en photographie l'état doit lui-même être prouvé,
 //  sur des données d'essai, SANS AUCUN RÉSEAU — le staging reste réservé au
-//  PC de Wilfrid (concept LAUF 4 §12, décision 9 ; mémoire
+//  PC de le propriétaire (concept LAUF 4 §12, décision 9 ; mémoire
 //  rollen-konten-help-ecrit-la-production). Ce banc prouve : le tri stable
 //  d'un instantané (deux constructions identiques rendent le même texte),
 //  le refus de la production (aucune option ne la rouvre), un écart table

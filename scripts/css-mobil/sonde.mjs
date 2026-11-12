@@ -1,7 +1,7 @@
 // ============================================================
 //  06.11.2026 · LOT css-mobile — LA SONDE DU TÉLÉPHONE.
 //
-//  Ordre de Wilfrid (21:14Z, message A 20261106T211436Z-A-B-3hr1) : l'écran
+//  Ordre de le propriétaire (21:14Z, message A 20261106T211436Z-A-B-3hr1) : l'écran
 //  Mitteilungen de la Dispo à 412 px montre six défauts (titre coupé, barre
 //  KW qui recouvre, double défilement, badges irréguliers, bas sous la barre
 //  de navigation, « 99+ » qui déborde), puis tour de tous les écrans

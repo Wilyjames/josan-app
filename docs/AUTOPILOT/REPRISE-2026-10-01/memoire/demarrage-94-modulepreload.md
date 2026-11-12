@@ -1,6 +1,6 @@
 ---
 name: demarrage-94-modulepreload
-description: "FAIT le 14.09.2026 (dbebfaad) sur l'ordre « corrige » de Wilfrid : les 94 modulepreload sont tombés à 3, 95 fichiers à 4, 5 405 ko à 1 406 — l'interdiction du 13.09 est levée"
+description: "FAIT le 14.09.2026 (dbebfaad) sur l'ordre « corrige » de le propriétaire : les 94 modulepreload sont tombés à 3, 95 fichiers à 4, 5 405 ko à 1 406 — l'interdiction du 13.09 est levée"
 metadata: 
   node_type: memory
   type: project
@@ -8,7 +8,7 @@ metadata:
   modified: 2026-09-17T01:11:46.303Z
 ---
 
-**L'interdiction du 13.09 (« ok n'y touche pas ») a été levée par Wilfrid le
+**L'interdiction du 13.09 (« ok n'y touche pas ») a été levée par le propriétaire le
 14.09 (« corrige »), et le chantier est FAIT.** Une session future qui lirait
 encore « NE PAS Y TOUCHER » se tromperait : voir [[chargement-95-morceaux-eager]]
 pour la mesure et le remède détaillés.

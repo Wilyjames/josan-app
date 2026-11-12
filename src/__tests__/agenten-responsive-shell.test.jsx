@@ -1,7 +1,7 @@
 // ============================================================
 //  04.09.2026 (20 h 25) · RONDE RESPONSIVE — LA COQUILLE.
 //
-//  Wilfrid : « rends d'urgence toute l'application mobile responsive, c'est
+//  le propriétaire : « rends d'urgence toute l'application mobile responsive, c'est
 //  très très moche ». La coquille, c'est ce qu'on voit AVANT le contenu : le
 //  tiroir ☰, la barre du haut, le cadre `.content`, les modales, les toasts,
 //  l'écran de choix du profil et celui de connexion.
@@ -81,7 +81,7 @@ describe("le tiroir ☰ (barre latérale sur téléphone)", () => {
   it("le pied du tiroir (profil, déconnexion, langue, thème) reste atteignable", () => {
     expect(APP).toMatch(/side-out side-wechsel/);          // Profil wechseln
     expect(APP).toMatch(/<WarteschlangeFuss /);            // Abmelden
-    // 12.09.2026, ordre de Wilfrid : « la langue dans la nav n'est plus
+    // 12.09.2026, ordre de le propriétaire : « la langue dans la nav n'est plus
     // nécessaire parce que la langue se règle déjà en haut ». Le pied du
     // tiroir garde le profil, la déconnexion, le thème et la POLICE ; la
     // langue vit dans la barre du haut, et le banc du dessous exige qu'elle y

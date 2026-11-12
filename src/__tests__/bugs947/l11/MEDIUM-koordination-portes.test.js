@@ -27,7 +27,7 @@ import { todosFiltern, berichtFehler, zielFehler } from "../../../modules/koordi
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 

@@ -1,6 +1,6 @@
 ---
 name: sicherheitsaudit-12-09
-description: "Audit securite du 12.09 : 5 trous fermes, le staging expose est le plus urgent ; scripts/audit-rls.mjs est rejouable ; ce qui attend Wilfrid au tableau de bord"
+description: "Audit securite du 12.09 : 5 trous fermes, le staging expose est le plus urgent ; scripts/audit-rls.mjs est rejouable ; ce qui attend le propriétaire au tableau de bord"
 metadata: 
   node_type: memory
   type: project
@@ -53,7 +53,7 @@ tableau de bord.
 `createOption` ne sont utilises. Mise a jour = hygiene, pas urgence. Il fallait
 mesurer pour le dire.
 
-**Ce qui attend Wilfrid au tableau de bord :** appliquer la migration
+**Ce qui attend le propriétaire au tableau de bord :** appliquer la migration
 `20260912070000_audit_rls_zwei_tische_und_authenticated.sql` (tant qu elle dort,
 les deux tables restent ouvertes) ; passer la requete de verification du §6 du
 rapport ; porter le plancher du mot de passe a dix cote serveur et activer la
@@ -67,7 +67,7 @@ fenetre avait commite un correctif (n°441, data-URL decodee sur place) qui en
 depend. Les deux sont partis ensemble depuis, voir l addendum en bas de fiche.
 
 Voir [[pages-legales-et-propriete]], [[un-200-ne-prouve-pas-une-page]],
-[[deploiement-arbre-propre]], [[arbre-partage-avec-wilfrid]].
+[[deploiement-arbre-propre]], [[arbre-partage-avec-proprietaire]].
 
 ---
 
@@ -103,7 +103,7 @@ L editeur de xlsx a quitte npm ; la seule version corrigee vit sur son domaine.
    bloque ecrit TOUJOURS une violation en console, et il n y en a aucune. Le
    staging, sous la MEME politique, connecte le temps reel sans erreur.
 
-**Reste a Wilfrid, inchange et par ordre :** fermer le staging, appliquer la
+**Reste a le propriétaire, inchange et par ordre :** fermer le staging, appliquer la
 migration, la requete sur `profiles`, le mot de passe cote serveur plus la
 protection contre les mots de passe divulgues, les policies du bucket `dateien`,
 le second facteur, et la decision sur Nominatim/Photon/OSRM.

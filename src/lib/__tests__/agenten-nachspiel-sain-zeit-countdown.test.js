@@ -8,7 +8,7 @@
 //  carte « nächste Schicht » — l'écran d'un homme qui part travailler. Il l'a
 //  classé SAIN avec ce motif : « aucune source de l'app ne produit une
 //  septième langue — LANGS (i18n.js l.7) est la seule source du sélecteur ».
-//  Le verdict a été rendu en LISANT. Wilfrid ne l'accepte plus.
+//  Le verdict a été rendu en LISANT. le propriétaire ne l'accepte plus.
 //
 //  CE BANC LE REJOUE PAR LA PORTE RÉELLE. `setActiveLang` est le point de
 //  passage UNIQUE de la langue — l'en-tête du n°348 le dit et le vérifie :

@@ -1,5 +1,5 @@
 // ============================================================
-//  16.10.2026 · ORDRE DE WILFRID — LA LOI DES TROIS BANDES.
+//  16.10.2026 · ORDRE DE LE PROPRIÉTAIRE — LA LOI DES TROIS BANDES.
 //
 //  « non Früh c'est 06h-14h, Spät c'est 14h-22h et Nachtschicht c'est
 //  22h-06h » puis « ça doit être la règle même pour les prochains ».
@@ -14,7 +14,7 @@
 import { describe, it, expect } from "vitest";
 import { spurAusUhrzeit } from "../dispoImport.js";
 
-describe("la loi des trois bandes (ordre de Wilfrid, 16.10.2026)", () => {
+describe("la loi des trois bandes (ordre de le propriétaire, 16.10.2026)", () => {
   it("① les trois bandes nommées rendent leur Spur, mot pour mot", () => {
     expect(spurAusUhrzeit("06:00-14:00")).toBe("F");
     expect(spurAusUhrzeit("14:00-22:00")).toBe("S");

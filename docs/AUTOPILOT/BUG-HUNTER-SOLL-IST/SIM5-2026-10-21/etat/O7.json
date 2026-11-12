@@ -142,7 +142,7 @@
     "src/styles.js : jamais ouvert (a O1) ; src/lib/roles.js : jamais ouvert (a O2)",
     "src/diagnose/*.json : jamais edite ; KRITERIEN et exemptions du Gate Sweep : jamais touches",
     "aucune dependance ajoutee : renderToStaticMarkup et QueryObserver sont les outils de la maison",
-    "aucune migration SQL ecrite, donc aucune a appliquer par Wilfrid",
+    "aucune migration SQL ecrite, donc aucune a appliquer par le propriétaire",
     "aucun compte staging, aucun navigateur, aucun serveur, aucun port 4173, aucun deploiement, jamais la production, jamais le coffre, jamais josan-pose",
     "la machine : memoire libre MESUREE avant chaque lancement, attente et remesure sous 1 000 Mo (plusieurs cycles, la fenetre voisine qui conditionne une pose de production passant avant) ; vitest cible, --maxWorkers=1, un seul a la fois ; aucun « Test timed out »",
     "pousse sur sim5/korrektur-o7 seule"

@@ -5189,7 +5189,7 @@
    },
    "fehlerDerApp": [],
    "g40": [
-    "09.11.2026 · G40 (Wilfrid) : « l’Einsatzleitung ne voit en aucun cas les salaires » — menu lohnauto retiré (roles.js DISPO_ALLOW, migration 20261109110000) ; le geste k10-einsatzleiter-lohnauto du 14.12 reste au Drehbuch comme trace."
+    "09.11.2026 · G40 (le propriétaire) : « l’Einsatzleitung ne voit en aucun cas les salaires » — menu lohnauto retiré (roles.js DISPO_ALLOW, migration 20261109110000) ; le geste k10-einsatzleiter-lohnauto du 14.12 reste au Drehbuch comme trace."
    ]
   },
   "lohn": {
@@ -18597,7 +18597,7 @@
     "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
    },
    "fehlerDerApp": [],
-   "notiz": "18.10.2026 : le refus releve sur le domaine sakra (kanalRepository.alsGelesen, vue lage) est RETIRE — decision de Wilfrid du 18.10 (« AJOUTE lnb au domaine sakra, le canal Sakra est son metier ecrit », roles.js + migration 20261018110000) ; la sonde du 11.12 mesure desormais le droit gagne."
+   "notiz": "18.10.2026 : le refus releve sur le domaine sakra (kanalRepository.alsGelesen, vue lage) est RETIRE — decision de le propriétaire du 18.10 (« AJOUTE lnb au domaine sakra, le canal Sakra est son metier ecrit », roles.js + migration 20261018110000) ; la sonde du 11.12 mesure desormais le droit gagne."
   },
   "projektmanager": {
    "drole": "projektmanager",

@@ -160,7 +160,7 @@ L'écran ne touche pas `sd.loehne` : il pose des versions par la porte, et la po
 
 ### 5.4 Ce que la maison doit trancher, pas moi
 
-La suite logique est que le barème soit LU À LA DATE partout où un mois se recalcule : `lohnVoll` recevrait `sdAm(sd, konditionen, e.date)` plutôt que `sd`. Cela touche la paie, le Nachweis, la Statistik et le bandeau du plan, et cela change le montant de tout mois recalculé après un changement de taux, ce qui est exactement le but, et exactement ce qu'on ne fait pas sans que Wilfrid l'ait demandé dans sa fenêtre. Voir « offen ».
+La suite logique est que le barème soit LU À LA DATE partout où un mois se recalcule : `lohnVoll` recevrait `sdAm(sd, konditionen, e.date)` plutôt que `sd`. Cela touche la paie, le Nachweis, la Statistik et le bandeau du plan, et cela change le montant de tout mois recalculé après un changement de taux, ce qui est exactement le but, et exactement ce qu'on ne fait pas sans que le propriétaire l'ait demandé dans sa fenêtre. Voir « offen ».
 
 ---
 
@@ -268,7 +268,7 @@ Recette sous 430 px : les six champs passent en une colonne, l'en-tête colle, l
 
 ## 8. Ce qui reste ouvert
 
-1. **Le barème lu à la date, partout.** `sdAm` existe et les bancs le prouvent, mais aucun consommateur de production ne l'appelle encore. Le faire appeler par `lohnVoll`, `nachweisMonat`, la Statistik et le bandeau du plan change le montant de tout mois recalculé après un changement de taux. C'est le but, et c'est une décision de Wilfrid dans sa fenêtre.
+1. **Le barème lu à la date, partout.** `sdAm` existe et les bancs le prouvent, mais aucun consommateur de production ne l'appelle encore. Le faire appeler par `lohnVoll`, `nachweisMonat`, la Statistik et le bandeau du plan change le montant de tout mois recalculé après un changement de taux. C'est le but, et c'est une décision de le propriétaire dans sa fenêtre.
 2. **La date d'effet des Zuschläge et du VMA ne vérifie pas que le jour existe.** `istEchterTag` est écrit, prouvé et disponible ; l'appliquer à `vmaRegelSetzen` et aux règles de Zuschlag durcirait deux portes que E2 n'a pas mandat de toucher.
 3. **Le Zusatz GLOBAL d'un code** (`sd.funktionsZusaetze`) n'a pas de version datée : il n'appartient à personne, et une version par personne le dirait mal. À trancher si la maison veut l'historiser.
 4. **Le nombre de clics réellement économisé** n'est pas mesuré : il demande une sonde d'écran, pas un banc.

@@ -64,10 +64,10 @@ describe("TRAIN 4 · W1 — les trois portes de backup.js demandent le droit", (
     await sSet("plan:index", ["kw01"]);
     await sSet("plan:week:kw01", { tag: "kw01", blocks: [] });
     const foto = await sammleBackup();
-    const reset = await dashboardsZuruecksetzen({ wer: "Wilfrid", grund: "TRAIN 4, essai", rolle: "master" });
+    const reset = await dashboardsZuruecksetzen({ wer: "le propriétaire", grund: "TRAIN 4, essai", rolle: "master" });
     expect(reset, "la remise a zero du master passe").toBeTruthy();
-    await adminProtokolleLoeschen({ wer: "Wilfrid", grund: "TRAIN 4, essai", rolle: "master" });
-    const r = await backupWiederherstellen(foto, { wer: "Wilfrid", rolle: "master" });
+    await adminProtokolleLoeschen({ wer: "le propriétaire", grund: "TRAIN 4, essai", rolle: "master" });
+    const r = await backupWiederherstellen(foto, { wer: "le propriétaire", rolle: "master" });
     expect(r.wochen, "la restauration du master rend la photo").toBe(1);
   });
 });

@@ -9,7 +9,7 @@
 //  ne pouvait la donner : `freigabe` arrivait toujours `null`, aucun écran ne
 //  la saisissait, aucun magasin ne la portait (revue premium du 30.09).
 //
-//  QUI LA DONNE. Wilfrid, le 30.09 au soir : « teamleiter , geschaftführen ,
+//  QUI LA DONNE. le propriétaire, le 30.09 au soir : « teamleiter , geschaftführen ,
 //  administrateur ». C'est le domaine « qm_freigabe » de la matrice
 //  (lib/roles.js), réglable par la Geschäftsführung comme les autres. Cette
 //  porte ne recopie aucune liste de profils : elle juge par `torWache`.
@@ -53,7 +53,7 @@ export const QM_VORLAGEN = Object.freeze({
   [KONTROLLE_VORLAGE_ID]: Object.freeze({ version: KONTROLLE_INTERNE_VERSION, titel: "Interne Baustellenkontrolle" }),
 });
 
-/** Qui la cloche prévient : les deux profils que Wilfrid a nommés avec
+/** Qui la cloche prévient : les deux profils que le propriétaire a nommés avec
  *  l'Administrator. Celui qui fait le geste ne se prévient pas lui-même. */
 //  01.10.2026 · le Qualitätsmanagement y entre, et c'est une ligne qui compte :
 //  la libération d'un modèle est SA première Aufgabe, et sans ce nom il
@@ -102,7 +102,7 @@ function handelnde(von, drole) {
 /** LA LIBÉRATION TELLE QU'ON LA LIT AU VERLAUF — 01.10.2026.
  *
  *  Mesuré à l'écran du Verlauf ce matin : la ligne du retrait affichait
- *  `{"version":"2.0","am":"2026-10-01T03:52:40.555Z","von":"Wilfrid",
+ *  `{"version":"2.0","am":"2026-10-01T03:52:40.555Z","von":"le propriétaire",
  *  "rolle":"master"} → —`. Le magasin, lui, est juste. C'est l'AFFICHAGE qui
  *  était faux : `vorher` et `nachher` sont les deux valeurs que le Verlauf
  *  montre côte à côte, et toute la maison y écrit une valeur courte et lisible

@@ -29,7 +29,7 @@
 //  s44-creation-precise.schirm.mjs).
 //
 //  CE BANC MESURE DEUX CHOSES, DANS CET ORDRE — la porte d'abord, l'écran
-//  ensuite (règle de Wilfrid) :
+//  ensuite (règle de le propriétaire) :
 //
 //   ① LA PORTE RÉPOND. La charge EXACTE que le formulaire envoie — y compris
 //     l'injection { rolle, schreibRechte } que S45 a posée sur

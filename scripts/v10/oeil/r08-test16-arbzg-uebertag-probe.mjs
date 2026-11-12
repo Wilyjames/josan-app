@@ -38,7 +38,7 @@
 //      ne bubble jamais. La lecon etait deja tiree dans la sonde soeur
 //      r08-test15-baustelle-adresse-prealable.mjs — elle est appliquee ici.
 //
-//  (4) Q25 (tranchee par Wilfrid le 02.09) — « + Mitarbeiter » NE
+//  (4) Q25 (tranchee par le propriétaire le 02.09) — « + Mitarbeiter » NE
 //      PRE-CHOISIT PLUS LA FONCTION. Elle valait `FUNKTIONEN[0]`, soit
 //      « 100 SI » ; `addP` cree desormais une ligne entierement vide (le
 //      <select> nait sur `<option value="">— Funktion —</option>`) et la
@@ -103,7 +103,7 @@ const HEURES_AVANT = "07:00-15:00";
 const HEURES_TEST = "07:00-19:00";
 // 03.09.2026 (7) — Q27 : recopie de `ISTZEIT_PFLICHT_AB` (App.jsx, au-dessus de
 // PlanEdit). Ce fichier ne lit jamais le bundle de l'application : il mesure
-// l'ecran. Si Wilfrid deplace la bascule, cette ligne se corrige ici.
+// l'ecran. Si le propriétaire deplace la bascule, cette ligne se corrige ici.
 const ISTZEIT_PFLICHT_AB = "2026-09-01";
 
 function geheimnis() {

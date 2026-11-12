@@ -97,7 +97,7 @@
 //     dont on a vérifié qu'il porte la ligne du témoin, en reculant (et
 //     désormais en avançant) avec l'outil partagé.
 //
-//  3) Q22, TRANCHÉE PAR WILFRID LE 02.09 — « le label qui active fait
+//  3) Q22, TRANCHÉE PAR LE PROPRIÉTAIRE LE 02.09 — « le label qui active fait
 //     foi ». La loi du pouce se mesurait ici sur la boîte de l'ÉLÉMENT :
 //     un radio natif fait 13x13 dans tous les navigateurs alors que le
 //     <label> qui l'enveloppe et l'active mesurait 321x56 (K-1435). La

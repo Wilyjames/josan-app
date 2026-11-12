@@ -30,7 +30,7 @@ const regeln = (sel) => [...CSS.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
 
 describe("Lot UI · la feuille arrive, et en dernier", () => {
   it("BREITE_FEIN_CSS est la dernière pièce de QUALITAET_CSS", () => {
-    // 05.11.2026 · refonte (K3, go de Wilfrid) : la feuille de la refonte se branche en
+    // 05.11.2026 · refonte (K3, go de le propriétaire) : la feuille de la refonte se branche en
     // DERNIER (point d'accroche 8a8b22ce2) ; BREITE_FEIN_CSS reste la dernière pièce AVANT elle.
     // 07.11.2026 · B.t25 (refusion train 25) : le lot css-mobile (accepté C.rel-css,
     // 7ddbdf0a9) branche MOBIL_FEIN_CSS après la refonte (« le téléphone, en dernier »).

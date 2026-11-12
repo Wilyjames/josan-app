@@ -69,7 +69,7 @@ const rendre = () => renderToStaticMarkup(
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker", drole: "statistiker" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Statistiker", drole: "statistiker" });
   queryClient.clear();
 });
 

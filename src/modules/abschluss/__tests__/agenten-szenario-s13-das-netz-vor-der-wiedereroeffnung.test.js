@@ -39,7 +39,7 @@ const MONAT = "2026-08";
 const ROLLE = "master";
 
 const schliessen = () => abschlussRepository.schliessen({
-  monat: MONAT, akteur: "Wilfrid", rolle: ROLLE,
+  monat: MONAT, akteur: "le propriétaire", rolle: ROLLE,
   schnappschuss: { lohn: { brutto: 985.5, auszahlung: 812.4, mitarbeiter: 6 } },
 });
 
@@ -62,7 +62,7 @@ describe("S13 · le point de restauration avant la reouverture d'un mois clos", 
     await schliessen();
     await abschlussRepository.oeffnen({
       monat: MONAT, grund: "Steuerklasse von P-KETTE Elena korrigieren",
-      akteur: "Wilfrid", rolle: ROLLE,
+      akteur: "le propriétaire", rolle: ROLLE,
     });
     const bk = await vorMonatOeffnenBackup();
     expect(bk, "aucun point de restauration apres la reouverture").toBeTruthy();
@@ -77,7 +77,7 @@ describe("S13 · le point de restauration avant la reouverture d'un mois clos", 
 
   it("③ AU BON MOMENT — dans la photo, le mois est ENCORE clos", async () => {
     await schliessen();
-    await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur", akteur: "Wilfrid", rolle: ROLLE });
+    await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur", akteur: "le propriétaire", rolle: ROLLE });
     const bk = await vorMonatOeffnenBackup();
     const fotoMonat = (bk.keys[ABSCHLUSS_KEY] || {})[MONAT];
     expect(fotoMonat, "le mois n'est pas dans la photo").toBeTruthy();
@@ -89,7 +89,7 @@ describe("S13 · le point de restauration avant la reouverture d'un mois clos", 
   it("④ LA DATE ENTRE DANS LE MOIS ET DANS LA TRACE — jamais la cle technique", async () => {
     await schliessen();
     const neu = await abschlussRepository.oeffnen({
-      monat: MONAT, grund: "Korrektur", akteur: "Wilfrid", rolle: ROLLE });
+      monat: MONAT, grund: "Korrektur", akteur: "le propriétaire", rolle: ROLLE });
     const bk = await vorMonatOeffnenBackup();
     expect(neu.sicherungVorOeffnenVom).toBe(bk.erstelltAm);
     const letzterSchritt = neu.verlauf[neu.verlauf.length - 1];
@@ -110,9 +110,9 @@ describe("S13 · le point de restauration avant la reouverture d'un mois clos", 
 
   it("⑤ REFERMER NE PERD PAS LE CHEMIN DU RETOUR", async () => {
     await schliessen();
-    await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur", akteur: "Wilfrid", rolle: ROLLE });
+    await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur", akteur: "le propriétaire", rolle: ROLLE });
     const vom = (await abschlussRepository.fuerMonat(MONAT)).sicherungVorOeffnenVom;
-    const wieder = await abschlussRepository.schliessen({ monat: MONAT, akteur: "Wilfrid", rolle: ROLLE });
+    const wieder = await abschlussRepository.schliessen({ monat: MONAT, akteur: "le propriétaire", rolle: ROLLE });
     expect(wieder.status).toBe("geschlossen");
     expect(wieder.sicherungVorOeffnenVom).toBe(vom);
     expect(await sGet(VOR_MONAT_OEFFNEN_KEY, null)).toBeTruthy();
@@ -122,9 +122,9 @@ describe("S13 · le point de restauration avant la reouverture d'un mois clos", 
     await schliessen();
     await expect(abschlussRepository.oeffnen({ monat: MONAT, grund: "x", akteur: "Skript" }))
       .rejects.toThrow();
-    await expect(abschlussRepository.oeffnen({ monat: MONAT, grund: "  ", akteur: "Wilfrid", rolle: ROLLE }))
+    await expect(abschlussRepository.oeffnen({ monat: MONAT, grund: "  ", akteur: "le propriétaire", rolle: ROLLE }))
       .rejects.toThrow(/Grund/);
-    await expect(abschlussRepository.oeffnen({ monat: "2026-07", grund: "x", akteur: "Wilfrid", rolle: ROLLE }))
+    await expect(abschlussRepository.oeffnen({ monat: "2026-07", grund: "x", akteur: "le propriétaire", rolle: ROLLE }))
       .rejects.toThrow(/nicht geschlossen/);
     expect(await vorMonatOeffnenBackup()).toBeNull();
   });

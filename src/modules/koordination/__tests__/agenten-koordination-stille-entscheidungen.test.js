@@ -15,7 +15,7 @@
 //                sans quand, sans avant. Or c'est la ligne que la GF relit au
 //                bilan pour juger une Abteilung.
 //
-//  03.09.2026 — WILFRID TRANCHE : « toutes les corrections ». Les deux
+//  03.09.2026 — LE PROPRIÉTAIRE TRANCHE : « toutes les corrections ». Les deux
 //  portes ecrivent desormais au journal universel, ancien -> nouveau, en
 //  gardant leur histoire locale : les deux coexistent, la locale sert le
 //  module, l'universelle est celle que la maison relit.
@@ -32,7 +32,7 @@ import { koordinationRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 const aufgabe = () => koordinationRepository.todoSpeichern({
@@ -69,14 +69,14 @@ describe("KOORDINATION · A13 — la decision de statut d'une Aufgabe", () => {
   it("la VALIDATION FINALE (« geprueft ») nomme son prueferx au Verlauf", async () => {
     const t = await aufgabe();
     await koordinationRepository.todoStatus({ id: t.id, status: "erledigt", wer: "Anna" });
-    await koordinationRepository.todoStatus({ id: t.id, status: "geprueft", wer: "Wilfrid" });
+    await koordinationRepository.todoStatus({ id: t.id, status: "geprueft", wer: "le propriétaire" });
 
     const log = await verlaufListe("koordination");
     const gepr = log.filter((x) => x.aktion === "aufgabe_status_geaendert" && x.ref === t.id)
       .find((x) => x.nachher === "geprueft");
     expect(gepr, "la validation finale reste muette").toBeTruthy();
     expect(gepr.vorher, "l'etat d'avant la validation manque").toBe("erledigt");
-    expect(gepr.details.geprueftVon).toBe("Wilfrid");
+    expect(gepr.details.geprueftVon).toBe("le propriétaire");
   });
 
   it("un statut REFUSE n'ecrit rien — ni au magasin, ni au Verlauf", async () => {
@@ -92,12 +92,12 @@ describe("KOORDINATION · A13 — la decision de statut d'une Aufgabe", () => {
 describe("KOORDINATION · A13 — la decision de statut d'un Ziel", () => {
   it("zielStatus inscrit ancien -> nouveau au Verlauf, avec la periode visee", async () => {
     const z = await ziel();
-    await koordinationRepository.zielStatus({ id: z.id, status: "erreicht", wer: "Wilfrid" });
+    await koordinationRepository.zielStatus({ id: z.id, status: "erreicht", wer: "le propriétaire" });
 
     const log = await verlaufListe("koordination");
     const e = log.find((x) => x.aktion === "ziel_status_geaendert" && x.ref === z.id);
     expect(e, "un objectif declare atteint sans une ligne au Verlauf").toBeTruthy();
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("le propriétaire");
     expect(e.vorher).toBe("offen");
     expect(e.nachher).toBe("erreicht");
     expect(e.details).toMatchObject({ titel: "TUEV-Quote 100 % in dieser Woche",
@@ -117,7 +117,7 @@ describe("KOORDINATION · A13 — la decision de statut d'un Ziel", () => {
     await koordinationRepository.zielStatus({ id: z.id, status: "verfehlt" });
     const e = (await verlaufListe("koordination"))
       .find((x) => x.aktion === "ziel_status_geaendert" && x.ref === z.id);
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("le propriétaire");
     expect(e.rolle, "le role du Ziel ne remplace pas celui de la session").toBe("Administrator");
     expect(e.nachher).toBe("verfehlt");
   });

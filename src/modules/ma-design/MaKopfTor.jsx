@@ -123,7 +123,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   // Menü »), pour l'écran comme pour le lecteur d'écran — le salut, lui, ne dit que le prénom.
   const menuWort = [String(name || "").trim(), tt("Menü")].filter(Boolean).join(" · ");
   const kopfWort = [tt("Kopfzeile"), String(name || "").trim()].filter(Boolean).join(" · ");
-  // Hors Heute : le titre de l'écran (date sans KW) ; Team aussi, avec son geste à droite (ordre de Wilfrid 09.11).
+  // Hors Heute : le titre de l'écran (date sans KW) ; Team aussi, avec son geste à droite (ordre de le propriétaire 09.11).
   const titel = kopfTitel(tab);
   return (<>
     <header className="mx-top" data-anker="ma-kopf" data-tab={tab || undefined} aria-label={kopfWort}>

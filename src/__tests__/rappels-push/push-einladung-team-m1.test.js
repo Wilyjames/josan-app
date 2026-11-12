@@ -9,7 +9,7 @@
 //  de l'accueil) ; VERT sur l'union (RAPPELS-PUSH/PushEinladung.union.jsx.txt).
 //
 //  07.11.2026 · train 24 (décision de A, bus 20261107T005313Z-A_t24-B-rieo, point 4 ;
-//  attribution B 20261107T005403Z-B-A_t24-muc1) : Wilfrid a retiré PushEinladung
+//  attribution B 20261107T005403Z-B-A_t24-muc1) : le propriétaire a retiré PushEinladung
 //  (et PushAufsHandy) de la Lage Dispo (hotfix-accueil 230b15964), et l'union à 3
 //  n'est PAS prise. Il n'y a donc plus de « fenêtre Team » qui monte l'invite.
 //  Le 1er cas SUIT ce retrait. Le risque M1 (un écran Dispo qui écrit la clé de
@@ -39,7 +39,7 @@ const R = await import("../../modules/notifications/einladungRhythmus.js");
 beforeEach(() => speicher.clear());
 
 describe("M1 : la fenêtre Team affichée ne touche pas la clé de l'accueil", () => {
-  it("retrait Wilfrid : aucun écran Dispo ne monte l'invite, donc rien ne touche la clé de l'accueil hors de l'accueil MA", () => {
+  it("retrait le propriétaire : aucun écran Dispo ne monte l'invite, donc rien ne touche la clé de l'accueil hors de l'accueil MA", () => {
     const SRC = join(process.cwd(), "src");
     const dateien = [];
     const gehen = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); const st = statSync(p);
@@ -51,8 +51,8 @@ describe("M1 : la fenêtre Team affichée ne touche pas la clé de l'accueil", (
     //  Le seul endroit qui monte l'invite est l'accueil du Mitarbeiter (« Heute »).
     expect(montiert, "un écran monte de nouveau PushEinladung : la question M1 (clé de l'accueil) se rouvre").toEqual(["modules/smart/components/LageMitarbeiter.jsx"]);
     const lage = readFileSync(join(SRC, "modules/smart/components/Lage.jsx"), "utf8");
-    expect(/<PushEinladung\b/.test(lage), "la Lage Dispo ne monte plus l'invite (hotfix Wilfrid)").toBe(false);
-    expect(/<PushAufsHandy\b/.test(lage), "la Lage Dispo ne monte plus la carte QR (hotfix Wilfrid)").toBe(false);
+    expect(/<PushEinladung\b/.test(lage), "la Lage Dispo ne monte plus l'invite (hotfix le propriétaire)").toBe(false);
+    expect(/<PushAufsHandy\b/.test(lage), "la Lage Dispo ne monte plus la carte QR (hotfix le propriétaire)").toBe(false);
     for (const p of dateien.filter((x) => x.includes(join("modules", "dispoteam")))) {
       expect(/PushEinladung/.test(readFileSync(p, "utf8")), relative(SRC, p) + " (fenêtre Team) ne monte pas l'invite").toBe(false);
     }

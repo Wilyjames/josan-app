@@ -1,12 +1,12 @@
 // ============================================================
-//  04.09.2026 (13 h 25), session — CONSTAT DE WILFRID A L ECRAN :
+//  04.09.2026 (13 h 25), session — CONSTAT DE LE PROPRIÉTAIRE A L ECRAN :
 //  « les Berichte des Abteilungen ne sont pas lisibles, il n y a pas de
 //  bouton pour les lire ». GfCockpit > Berichte : la tuile « dernier rapport
 //  par Abteilung » ne montrait que le titre, et aucune ligne de la liste ne
 //  portait un bouton d ouverture — le texte d un rapport n avait pas de
 //  porte de lecture. Desormais : « 📖 Lesen » sur la tuile ET sur la ligne.
 //
-//  04.09.2026 (13 h 30) — REGLE DE WILFRID : « avant d effacer quelque chose
+//  04.09.2026 (13 h 30) — REGLE DE LE PROPRIÉTAIRE : « avant d effacer quelque chose
 //  on doit pouvoir lui demander s il est sur, et dire que c est irreversible ».
 //  Le 🗑 de cette liste effacait au PREMIER clic. Quatrieme it() ci-dessous :
 //  la question de la maison, en danger, passe avant `berichtLoeschen`.
@@ -70,7 +70,7 @@ describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
     expect(tab).toMatch(/onStatus=\{setzeStatus\}/);
     expect(tab).toMatch(/onAnlageNachreichen=\{ko\.berichtAnlageNachreichen/);
     expect(tab).toMatch(/onAufgabeNeu=\{ko\.todoSpeichern/);
-    // 05.09.2026 (09 h 05) · ORDRE DE WILFRID — « “gelesen von <nom> le
+    // 05.09.2026 (09 h 05) · ORDRE DE LE PROPRIÉTAIRE — « “gelesen von <nom> le
     // <date>” trace, accuse visible chez l auteur ». OUVRIR, C EST LIRE : la
     // marque se pose a l ouverture, donc `lesen` reste `async` — et elle est
     // BEST-EFFORT, parce que c est l ecriture qui est gardee, pas le regard.
@@ -142,7 +142,7 @@ describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
   });
 
   // ============================================================
-  //  04.09.2026 (14 h 30) · WILFRID — « le Bericht doit etre ouvrable et
+  //  04.09.2026 (14 h 30) · LE PROPRIÉTAIRE — « le Bericht doit etre ouvrable et
   //  CLIQUABLE ». Le bouton existait ; la carte, elle, restait inerte. On
   //  cliquait le rapport, rien ne s ouvrait, et l oeil devait trouver le seul
   //  pixel qui repondait. Ici : la TUILE et la LIGNE sont la porte, au clic
@@ -197,7 +197,7 @@ describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
   });
 
   // ============================================================
-  //  04.09.2026 (14 h 32) · WILFRID — « le Bericht doit aussi etre
+  //  04.09.2026 (14 h 32) · LE PROPRIÉTAIRE — « le Bericht doit aussi etre
   //  ARCHIVABLE ». Ranger n est pas effacer : pas de question de danger, et
   //  un retour possible. Le 🗂 vient AVANT le 🗑, qui reste le seul sans retour.
   // ============================================================
@@ -218,7 +218,7 @@ describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
   });
   it("le bloc « Archiv » se replie, compte, et rend chaque archive LISIBLE et RESTAURABLE avec un motif", () => {
     const tab = berichteTab();
-    // 05.09.2026 (09 h 05), ordre de Wilfrid : l archive se lit par la MEME
+    // 05.09.2026 (09 h 05), ordre de le propriétaire : l archive se lit par la MEME
     // fonction que la boite (`berichteEingang`, drapeau `archiv`) — un rapport
     // range garde son Abteilung, sa recherche et son tri, et il perd son
     // filtre d ETAT (un archive n a plus d etat courant : `berichtStatus` rend

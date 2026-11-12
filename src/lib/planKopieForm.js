@@ -4,7 +4,7 @@
 //  « la modification ne doit pas effacer ce qui avait deja ete envoyer
 //  anterieurement... tant que la modification n es pas envoyer... ce qui a ete
 //  envoyer anterieurement reste valide... et le plan senden n envoie que la
-//  modification » (Wilfrid, 07.11.2026).
+//  modification » (le propriétaire, 07.11.2026).
 //
 //  Le jour d'un Kasten porte, à l'index 17 de sa forme compacte (packWeek),
 //  `gesendet` : une carte nom → ce que CET homme a reçu pour CETTE Schicht.

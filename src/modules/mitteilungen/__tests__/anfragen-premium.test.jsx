@@ -1,7 +1,7 @@
 // ============================================================
 //  09.11.2026 · ANFR-1 — « au niveau des Anträge le css et texte doit être
 //  plus premium.. ça doit être mieux sortiert et mieux dargestellt. »
-//  (Wilfrid, propriétaire, pour Team Dispo › Anfragen.)
+//  (le propriétaire, propriétaire, pour Team Dispo › Anfragen.)
 //
 //  Ce banc verrouille le NOUVEAU rendu voulu, aussi strictement que l'ancien :
 //   · MIEUX TRIÉ : la file se lit en trois bandes — Dringend, Diese Woche,
@@ -12,7 +12,7 @@
 //     reste toujours là ;
 //   · MIEUX PRÉSENTÉ : l'âge de la demande s'écrit court (« 20 Tage ») et la
 //     phrase entière reste pour le lecteur d'écran ;
-//   · palette BLEU NUIT + OR (consigne de Wilfrid pour Team Dispo), clair ET
+//   · palette BLEU NUIT + OR (consigne de le propriétaire pour Team Dispo), clair ET
 //     sombre, bureau ET téléphone ;
 //   · aucune perte de fonction : mêmes gestes (Antworten / Archivieren /
 //     Öffnen), mêmes ancres, même recherche.

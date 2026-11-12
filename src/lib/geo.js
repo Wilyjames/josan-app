@@ -282,7 +282,7 @@ export async function geoCacheVorladen(adressen){
   return n;}
 
 // ============================================================
-//  SIM5 · 23.10.2026 — ORDRE DE WILFRID (ses mots) : « si on ecrit par exemple
+//  SIM5 · 23.10.2026 — ORDRE DE LE PROPRIÉTAIRE (ses mots) : « si on ecrit par exemple
 //  darmstadt hbf (le systeme doit connaitre l adresse en cherchant sur le
 //  net).. si on ecrit fulda hbf.. le systeme cherche l adresse tout seule..
 //  bref le systeme doit etre capable de tirer l adresse de ce qui est ecrit ».

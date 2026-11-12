@@ -1,7 +1,7 @@
 // ============================================================
 //  Z9 · 07.10.2026 — LA KONTROLLE DE LA DÉMO SE SIGNE.
 //
-//  Wilfrid : « de même pour les Checklisten et la Baustellenkontrolle… et
+//  le propriétaire : « de même pour les Checklisten et la Baustellenkontrolle… et
 //  rassure-toi que tous les écrans existent ». La démo ne portait aucune
 //  Kontrolle ; la première, semée avec les documents, naissait AVANT la
 //  QM-Freigabe de son modèle et sa zone SA restait en attente.

@@ -1,7 +1,7 @@
 // ============================================================
 //  RevisionKnopf — 04.09.2026 (ronde 7).
 //
-//  RÈGLE POSÉE PAR WILFRID (04.09) : toute décision tranchée reste RÉVISABLE
+//  RÈGLE POSÉE PAR LE PROPRIÉTAIRE (04.09) : toute décision tranchée reste RÉVISABLE
 //  par un rôle habilité, avec un MOTIF obligatoire. Le module en compte
 //  désormais sept (Anfrage, Freigabe, Lohnabzug, Prüfung, Buchung,
 //  Belegverlust, Rückzahlung) et la ronde 6 en a fixé la forme :

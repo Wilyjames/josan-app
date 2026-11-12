@@ -1,7 +1,7 @@
 // ============================================================
 //  R24 · LES TROIS « RÉFUTÉS » DU 02.09 REJOUÉS DANS UNE VRAIE COQUILLE.
 //
-//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Wilfrid). Trois graves de
+//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de le propriétaire). Trois graves de
 //  R24 ont été écartés en LISANT `public/sw.js` :
 //   · « la garde `fehlgeleitet` n'a pas de jumelle en LECTURE : hors ligne,
 //     un script absent reçoit index.html » — réfuté (« le mécanisme existe

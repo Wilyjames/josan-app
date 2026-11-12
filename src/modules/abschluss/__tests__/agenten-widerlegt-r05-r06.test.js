@@ -13,7 +13,7 @@
 //          reglage — aux deux etages » — refus : « la surcharge n'existe
 //          nulle part dans l'app ».
 //
-//  Wilfrid n'accepte plus un verdict rendu a la lecture. Chaque etat est ici
+//  le propriétaire n'accepte plus un verdict rendu a la lecture. Chaque etat est ici
 //  REJOUE : le depot reel `abschlussRepository` sur le magasin memoire, la
 //  fonction reelle `schnappschuss`, et les portes reelles de `lib/roles.js`
 //  (`droleListe`, `ansichtenVon`, `istAdmin`, `schreibRollen`, `darfSchreiben`)

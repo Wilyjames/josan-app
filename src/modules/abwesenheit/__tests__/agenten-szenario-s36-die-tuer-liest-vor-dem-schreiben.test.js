@@ -1,7 +1,7 @@
 // ------------------------------------------------------------
 //  S36 · TROISIÈME OUVERTURE — « la garde définitive vit dans la porte ».
 //
-//  D'OÙ ELLE VIENT. Le bilan des cent scénarios la rend à Wilfrid, section
+//  D'OÙ ELLE VIENT. Le bilan des cent scénarios la rend à le propriétaire, section
 //  5.4, point 7 : la garde du chevauchement est une garde d'ÉCRAN ; elle lit
 //  l'état React du poste qui saisit ; deux postes à trois secondes d'écart la
 //  franchissent tous les deux, et le décompte des jours peut alors compter

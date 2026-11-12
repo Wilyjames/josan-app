@@ -9,11 +9,11 @@
 //  copiees dans une seconde autorite), les faits ouverts des registres
 //  qui le concernent, l'etat des organes. Un seul fichier, pret.
 //
-//  propageEntscheidung(nnn) : une decision de Wilfrid tombe (entree
+//  propageEntscheidung(nnn) : une decision de le propriétaire tombe (entree
 //  Wortlaut nnn) — qui doit etre rejoue ? Le Revier qui revendique la
 //  clause, les dossiers qui la citent, les bancs qui la portent. La
 //  liste est DRESSEE, jamais executee : executer appartient au moteur,
-//  dont le concept s'elabore avec Wilfrid.
+//  dont le concept s'elabore avec le propriétaire.
 //
 //  ETAT AU 03.09.2026 (matin) — l'en-tete se met a jour, il ne s'efface
 //  pas. LA CAMPAGNE EST FINIE. Le 02.09, hors du moteur, 32 agents de
@@ -22,7 +22,7 @@
 //  par K-1542) ; 45 agents en ont repare 194 et refuse 37 faute de
 //  producteur (bancs devenus SAINS) ; puis 42 agents, un par banc, ont
 //  rendu 146 preuves reparees, 39 saines, 13 laissees debout et 31
-//  questions de regle. Wilfrid a repondu EN BLOC — « toutes ont comme
+//  questions de regle. le propriétaire a repondu EN BLOC — « toutes ont comme
 //  reponse ta recommandation » — et 15 agents d'implementation ont pose
 //  les 31 regles ce matin. Registre : 69 des 73 clefs de campagne closes,
 //  4 ouvertes (K-1462, K-1463, K-1468, K-1469).
@@ -108,7 +108,7 @@ export const LAGE_DER_SUITE = [
   "",
   "### LES 31 REGLES SONT TRANCHEES ET POSEES — MESURE LA NOUVELLE",
   "",
-  "Wilfrid a repondu en bloc (« toutes ont comme reponse ta recommandation ») et",
+  "le propriétaire a repondu en bloc (« toutes ont comme reponse ta recommandation ») et",
   "15 agents les ont posees ce matin. Verbatim et chiffres : ENTSCHEIDUNGEN-31-2026-09-03.md.",
   "Les pieges les plus surs pour une sonde qui daterait d'hier :",
   "",
@@ -324,7 +324,7 @@ export function vorbefund(schluessel, { max = 10, ausser = null } = {}) {
 //  apres la vague des 42 et les 15 agents des regles, ils sont 118
 //  fichiers src/**/__tests__/agenten-*.test.js au disque ce matin (mesure
 //  du 03.09), une part JAMAIS commitee. La propagation d'une decision de
-//  Wilfrid etait donc aveugle PRECISEMENT aux bancs qui portent les
+//  le propriétaire etait donc aveugle PRECISEMENT aux bancs qui portent les
 //  faits de cette nuit — elle rendait « 3 fichiers » la ou il y en a
 //  peut-etre trente, et personne ne voit un resultat qui manque.
 //  Deuxieme faute reparee au passage : `git grep "Wortlaut 170"` en

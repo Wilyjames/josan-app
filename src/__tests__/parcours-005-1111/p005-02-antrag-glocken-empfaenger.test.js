@@ -13,7 +13,7 @@
 //     seul, sous l'id `antrag:<id>` (la clé que la maison réserve à la Verwaltung, antraege/logic.js:386).
 //   · Mitarbeitergespräch (envoyé hors ligne, rejoué au retour du réseau) — même promesse ; cloche :
 //     `dispo:verwaltung` seule, titrée « Neu: Antrag » (le mot du type manque).
-//  La règle existe pourtant : décision de Wilfrid du 09.11 (chat/einreichenZiel.js EINREICHEN_EMPFAENGER,
+//  La règle existe pourtant : décision de le propriétaire du 09.11 (chat/einreichenZiel.js EINREICHEN_EMPFAENGER,
 //  « le menu ET le routage disent la même chose »), appliquée par antragGlockenEmpfaenger
 //  (antraege/logic.js:378) — que le chemin Vorschuss/Tausch (antraege/repository.js:436) suit déjà, et
 //  que la ligne d'App.jsx n'a jamais reprise.

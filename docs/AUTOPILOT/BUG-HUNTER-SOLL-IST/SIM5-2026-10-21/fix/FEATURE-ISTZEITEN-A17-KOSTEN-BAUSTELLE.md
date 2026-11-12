@@ -1,6 +1,6 @@
 # A17 · exigence (2) — le coût salarial par Baustelle et période, depuis le calcul central
 
-Règle de Wilfrid, 22.10 21 h 12, vérifiée à la source (CONSIGNES-SIM5.md §0
+Règle de le propriétaire, 22.10 21 h 12, vérifiée à la source (CONSIGNES-SIM5.md §0
 bis l.280-282, `origin/sim5/kampagne`) : exigence (2) « TOUS LES COÛTS
 REMONTENT — la somme des coûts par Baustelle = la somme des paies + frais sur
 la période (banc de rapprochement, rouge d'abord) », correction nommée
@@ -28,7 +28,7 @@ centime), que le banc de rapprochement de lot A lira au lieu de recalculer. »
   fichiers que le banc d'O4. Mesure : **AUCUN ÉCART**, 10/10 au premier
   passage vert (32 800 · 38 800 · 18 400 centimes).
 
-## Les décisions (délégation de Wilfrid, 22.10 10 h 20)
+## Les décisions (délégation de le propriétaire, 22.10 10 h 20)
 
 1. **Une PROJECTION, pas un second calcul.** La fonction passe chaque
    Einsatz par LES MÊMES arbitres que `berechneLohnMonat` : `zaehltMit`
@@ -46,7 +46,7 @@ centime), que le banc de rapprochement de lot A lira au lieu de recalculer. »
    en silence.** Les absences/catégories payées (décision 29/n°277 : une
    absence n'a pas de Baustelle) → `ohneBaustelle.kategorien` ; le plancher
    8 h (décision du volet 4 : l'Aufstockung n'est PAS attribuée par chantier
-   tant que Wilfrid n'a pas tranché) → `ohneBaustelle.mindest`.
+   tant que le propriétaire n'a pas tranché) → `ohneBaustelle.mindest`.
 4. **La formation UP du site B : l'attribution appartient au LECTEUR qui la
    sait.** Le modèle de la maison ne porte pas de chantier sur une
    catégorie ; la fixture, elle, attache TRAIN-M03 au site B. La fonction

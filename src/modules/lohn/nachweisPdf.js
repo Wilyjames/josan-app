@@ -62,7 +62,7 @@ const monatLang = (m) => {
 //  le tableau journalier, dix lignes plus bas, affichait « Gesamt 77,5 ».
 //  Deux chiffres qui se contredisent sur la même page.
 //
-//  03.09.2026 — WILFRID TRANCHE (Q10) : LA CASE « (offen) » S'IMPRIME AUSSI.
+//  03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q10) : LA CASE « (offen) » S'IMPRIME AUSSI.
 //  Même panne, même page, autre case. Une Schicht 06:45–15:20, 485 min
 //  nettes, SANS code de fonction (une saisie ordinaire depuis Q25) :
 //  « Gesamt 8,08 » dans le tableau journalier, 0,00 h partout au damier du
@@ -70,7 +70,7 @@ const monatLang = (m) => {
 //  l'écran leur donne une colonne ; le papier, lui, les perdait. « (offen) »
 //  prend la case libre sous Büro — et seulement quand elle porte des heures :
 //  `nachweisVorlageDaten` ne la produit pas à zéro, et `damierGitter` rend
-//  alors la case VIDE, exactement comme avant. Le gabarit de Wilfrid reste
+//  alors la case VIDE, exactement comme avant. Le gabarit de le propriétaire reste
 //  intact dans le cas normal.
 const GRID = [
   ["100", "225", "325", "425", "Krank", "AZK Aufbau (-)"],
@@ -94,7 +94,7 @@ export function damierGitter(damier) {
   //  règle que « (offen) » : une case seulement quand elle porte des heures,
   //  posée dans une case libre du gabarit, et une ligne de plus quand les
   //  cases libres manquent. Sans fonction maison, la grille est celle de
-  //  Wilfrid, à la cellule près.
+  //  le propriétaire, à la cellule près.
   // 29.09.2026 — WORTLAUT 229 : « les nouvelles fonctions ajoutées qui sont
   //  actives doivent être également dans le nachweis template ». Une fonction
   //  de la maison a donc sa case TOUJOURS, comme les treize du gabarit — à
@@ -116,7 +116,7 @@ export function damierGitter(damier) {
 // ============================================================
 //  n°452 (24.09.2026) — LE TITRE ÉCRASAIT LA CASE « MONAT: ».
 //
-//  MESURE, sur le PDF que Wilfrid a sorti de l'application
+//  MESURE, sur le PDF que le propriétaire a sorti de l'application
 //  (`Nachweis_Baustelle_M01_Jonas_Weber_2026-10.pdf`, relu par pdfjs) :
 //    x=155,3  largeur 198,5  « Stundenzettel – Zusammenstellung · Baustelle »
 //    x=325,0               « Monat: Oktober 2026 »
@@ -270,10 +270,10 @@ export function zeichneSeite(doc, autoTable, d) {
   //  3b. Le panneau Lohnkosten — l'ordre du gabarit, ligne vide avant le bloc
   //  AZK, totaux en pied.
   //
-  //  BÜRO Y FIGURE — décision de Wilfrid du 09.08, en test final. La Vorlage
+  //  BÜRO Y FIGURE — décision de le propriétaire du 09.08, en test final. La Vorlage
   //  fournie (n°98) n'a pas de ligne Büro : le compteur en était donc exclu, et
   //  le PDF ne montrait pas ce que l'écran montrait. C'est le document de
-  //  Wilfrid, il tranche. La ligne prend sa place naturelle, juste après
+  //  le propriétaire, il tranche. La ligne prend sa place naturelle, juste après
   //  Feiertag et avant le bloc AZK — l'ordre que `nachweisVorlageDaten`
   //  produit déjà, et celui de l'écran.
   //

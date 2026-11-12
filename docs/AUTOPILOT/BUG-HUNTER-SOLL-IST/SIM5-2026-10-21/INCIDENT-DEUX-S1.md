@@ -2,10 +2,10 @@
 
 **Écrit par** la session cloud `session_013YAtN32yViXcWMYYXptfJY` (modèle réel :
 **Opus 5**), lancée comme « S1 (reprise) » le 21.10.2026 vers 12 h 00.
-**Pour** la fenêtre de coordination et Wilfrid. Un seul écrivain sur ce fichier.
+**Pour** la fenêtre de coordination et le propriétaire. Un seul écrivain sur ce fichier.
 
 > ## ✅ TRANCHÉ — voir `ARBITRAGE-DEUX-S1.md` (coordination, ~13 h 10),
-> confirmé par Wilfrid dans cette session vers 12 h 50
+> confirmé par le propriétaire dans cette session vers 12 h 50
 >
 > **L'autre session S1 (`session_01MmXZ4hmX1hETMtABBaC79F`, `claude-sonnet-5`)
 > garde les dix comptes et enchaîne les chapitres. Cette session-ci ne touche
@@ -57,7 +57,7 @@ se gênent :
   deux Baustellen A, deux B, deux C ; `WELT-SIM5.json` ne pourrait plus dire
   quel objet est *le* bon, et les quatre autres lignes mesurent sur ce fichier ;
 - **les écritures sont réelles et sur le staging en ligne** : c'est irréversible
-  sans un nettoyage à la main, par Wilfrid ;
+  sans un nettoyage à la main, par le propriétaire ;
 - **chaque mesure de l'autre session serait faussée** par mes déconnexions, et
   inversement — des `FAILED` qui ne seraient le défaut de personne.
 
@@ -143,4 +143,4 @@ Si la coordination me laisse vivante mais sans les comptes :
    `RUN/ist/kapitel-NN.json` avec ses deux colonnes) **sans l'exécuter**, prêt à
    être repris par la session qui tiendra les comptes.
 3. Rien d'autre. Je ne relis pas le code en adversaire : l'ordre du jour de
-   Wilfrid l'écarte tant qu'aucun écran n'a montré d'écart.
+   le propriétaire l'écarte tant qu'aucun écran n'a montré d'écart.

@@ -1,7 +1,7 @@
 // ============================================================
 //  DECISION INHABER (lot kraftstoff-rest, 07.11.2026) — LE RESTE.
 //  « le reste c est l argent qu il a recu - l argent qu il a reellement
-//  depense pour la transaction dont il a fait l Anfrage » (Wilfrid).
+//  depense pour la transaction dont il a fait l Anfrage » (le propriétaire).
 //  Avant : Rest = Schaetzung - Ausgezahlt (Schicht). Desormais :
 //  Rest = somme (ausgezahlt - Tankbeleg) des Anfragen PAYEES de la semaine ;
 //  une payee sans Beleg se dit « Tankbeleg fehlt » et n entre pas dans la somme.

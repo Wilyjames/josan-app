@@ -1,5 +1,5 @@
 {
-  "titel": "PORTE 6 · les éléments que seuls des gestes morts couvrent — liste à signer par Wilfrid",
+  "titel": "PORTE 6 · les éléments que seuls des gestes morts couvrent — liste à signer par le propriétaire",
   "regel": "concept §12 décision 4 et §2 précision 3 : une exclusion n'existe que signée, ligne par ligne avec son motif ; l'autre chemin est de rendre un geste jouable à ces éléments",
   "gemessen": "2026-10-13T00:49",
   "quelle": "liesDrehbuch sur la tête courante ; mort = banc.spielbar ET ecran.spielbar faux",
@@ -14,10 +14,10 @@
       "tor": 2
     }
   },
-  "unterschrift_wilfrid": {
+  "unterschrift_proprietaire": {
     "am": "2026-10-12",
     "wortlaut": "le reste tu decides selon ton vorschlag",
-    "rahmen": "Délégation donnée par Wilfrid après présentation de la liste (226 éléments, chacun avec son motif) dans le rapport du soir ; la coordination signe selon sa recommandation : les éléments restent exclus TANT QU AUCUN geste vivant ne les couvre, chaque ligne garde son motif, et une ligne SORT de la liste sans nouvelle signature dès qu un lot rend un geste jouable qui la couvre (le chemin préféré du plan F1 reste la conversion)."
+    "rahmen": "Délégation donnée par le propriétaire après présentation de la liste (226 éléments, chacun avec son motif) dans le rapport du soir ; la coordination signe selon sa recommandation : les éléments restent exclus TANT QU AUCUN geste vivant ne les couvre, chaque ligne garde son motif, et une ligne SORT de la liste sans nouvelle signature dès qu un lot rend un geste jouable qui la couvre (le chemin préféré du plan F1 reste la conversion)."
   },
   "elemente": [
     {

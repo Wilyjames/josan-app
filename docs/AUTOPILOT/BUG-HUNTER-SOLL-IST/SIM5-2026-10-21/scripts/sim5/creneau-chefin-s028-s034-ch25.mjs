@@ -1,6 +1,6 @@
 // SIM5 S1-bureau : creneau de relais (chefin), ordre du coordinateur cloud :
 // S028 (verrou deja connu, probablement NOT_RUN -- depend d'une approbation
-// Wilfrid/dokumentRegel hors de mon mandat, cf COORDINATION.md ~20h50-21h00),
+// le propriétaire/dokumentRegel hors de mon mandat, cf COORDINATION.md ~20h50-21h00),
 // S034 (UnbestaetigtBoard, reponse stellvertretend REVERSIBLE), puis
 // chapitre 25 (A17 : ligne couts sans chantier chez le statistiker ; A18 :
 // Erlos 2541 = 2499,36 EUR en Statistik ET Rentabilitaet).
@@ -69,7 +69,7 @@ async function main() {
         o28["mentionne_" + nom] = (o28.texte_ecran || "").includes(nom);
       }
       await c.page.screenshot({ path: join(DIR, "s028-plan.png"), fullPage: true }).catch(() => {});
-      o28.verdict = "A classer selon les options vues ci-dessus : si aucun M01-M05 n'apparait comme option reelle (dependance de monde deja relevee par Fahrgemeinschaft/QM : approbation Wilfrid/dokumentRegel en attente), S028 reste NOT_RUN -- pas un BLOCKED_ENV de mon cote, pas un ecart d'application, cause deja connue et partagee.";
+      o28.verdict = "A classer selon les options vues ci-dessus : si aucun M01-M05 n'apparait comme option reelle (dependance de monde deja relevee par Fahrgemeinschaft/QM : approbation le propriétaire/dokumentRegel en attente), S028 reste NOT_RUN -- pas un BLOCKED_ENV de mon cote, pas un ecart d'application, cause deja connue et partagee.";
     } catch (e) { o28.erreur = String((e && e.message) || e); }
     r.S028 = o28;
 

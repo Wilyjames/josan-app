@@ -2,7 +2,7 @@
 //  CLAUSE 480 — LE JOURNAL NE REECRIT PLUS TOUTE SON ARCHIVE A CHAQUE ACTE.
 //  BANC A DEUX ETAGES : on MESURE l'ancienne forme, puis la nouvelle.
 //
-//  LA CLAUSE. Wilfrid, 08.10.2026 : « je ne veux plus que tu surcharges l'app
+//  LA CLAUSE. le propriétaire, 08.10.2026 : « je ne veux plus que tu surcharges l'app
 //  de nouvelles donnees, Supabase me dit que l'app running out du disque ».
 //  Les deux bases ne pesent que 85 Mo (staging) et 42 Mo (production) : le
 //  volume STOCKE n'explique pas l'alerte. Le volume ECRIT, lui, l'explique.

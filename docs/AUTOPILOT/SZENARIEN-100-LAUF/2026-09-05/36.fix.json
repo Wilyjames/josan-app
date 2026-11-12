@@ -18,23 +18,23 @@
     {
       "was": "PRÉMISSE DU SCÉNARIO CONTRE UNE DOCTRINE ÉCRITE — qui décide un Antrag Urlaub. Le scénario fait cliquer P-A2-EL (Einsatzleiterin) et attend au Verlauf « antrag_genehmigt · Katrin Böhm ». Le code porte la doctrine n°96 (src/legacy/App.jsx l.6943-6949) : « la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master en secours). Exception : la KRANKMELDUNG reste décidable par l'Einsatzleitung ». Deux lectures possibles, toutes deux cohérentes avec le tableau d'impact : (a) le scénario parle du board « EINSATZ FREIGEBEN » (Abwesenheiten), où l'Einsatzleitung EST la décideuse (EINSATZ_FREIGABE_ROLLEN = einsatzleiter, master, chefin) — c'est ce que dit la colonne « où on le lit » : *Freigaben*, ligne 05–09.10 ; (b) le scénario veut vraiment que l'EL genehmige l'Antrag, et alors n°96 est à rouvrir. Je ne tranche pas : n°96 est une décision de maison, elle vaut pour les 66 Mitarbeiter réels.",
       "chiffres": "darfEntscheiden(urlaub) = [chefin, teamleiter, master] ; darfEntscheiden(krank) = + einsatzleiter ; darfEinsatzFreigabe = [einsatzleiter, master, chefin]",
-      "fuer": "Wilfrid"
+      "fuer": "le propriétaire"
     },
     {
       "was": "LA SECONDE PORTE DU MÊME JOUR — « Genehmigen » sur un Antrag qui chevauche un congé DÉJÀ approuvé. Mesuré en S25 (05.09) : un second Antrag chevauchant 17–19.09 passe à GENEHMIGT sans un mot, l'invariant de fond tenant seul (genommen reste à 11, jamais 16). J'ai posé la garde sur la porte que le tableau d'impact de S36 nomme (« message de la saisie bureau ») et PAS sur la décision : refuser sèchement l'approbation d'une demande qu'un Mitarbeiter a lui-même déposée l'abandonnerait sans issue à l'écran, et le geste juste (refuser avec motif ? avertir et laisser passer ? renvoyer en Rückfrage ?) est une décision de maison, pas une correction. La porte pure `abwesenheitUeberschneidung(antraege, a, { ignoriereId: a.id })` est prête à être branchée là en une ligne le jour où c'est tranché.",
       "chiffres": "S25 : Antrag 14–18.09 genehmigt puis Antrag 17–19.09 genehmigt ; 2 lignes à l'écran, genommen 11 (correct) ; 0 message de conflit",
-      "fuer": "Wilfrid"
+      "fuer": "le propriétaire"
     },
     {
       "was": "CONCURRENCE LITTÉRALE À TROIS SECONDES D'ÉCART (Promise.all, deux sessions) — non rejouée par le mesureur (un seul Chrome sur la voie), et la garde que je pose est une garde D'ÉCRAN : elle lit l'état React `antraege` du poste qui saisit. Deux postes qui écrivent à 3 s d'écart peuvent donc encore franchir la garde tous les deux si le second n'a pas encore reçu l'écriture du premier. La garde définitive d'une écriture concurrente vit dans une porte de repository (`state:antraege`) avec relecture-avant-écriture, comme `verwaltungRepository` le fait ailleurs — c'est un chantier de porte, pas une retouche d'écran, et il touche l'argent (décompte de congés).",
       "chiffres": "S36 terrain : 11:03:00 saisie ouverte · 11:03:04 Freigabe · 11:03:07 Speichern",
-      "fuer": "Wilfrid"
+      "fuer": "le propriétaire"
     }
   ],
   "faux_rouges": [
     {
       "rouge_du_mesureur": "« Qui clique Freigeben sur l'Antrag — sous Einsatzleitung aucun bouton »",
-      "verdikt": "FAUX ROUGE de lecture (écran) + question de fond renvoyée à Wilfrid",
+      "verdikt": "FAUX ROUGE de lecture (écran) + question de fond renvoyée à le propriétaire",
       "warum": "La sonde a cherché « Freigeben » dans KOMMUNIKATION > Anträge. Le bouton que le scénario nomme s'appelle « ✓ Freigeben — er geht aus der Schicht » et vit dans PERSONAL/Abwesenheiten, section « EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT » (src/modules/abwesenheit/components/AbwesenheitenView.jsx l.183-240) — exactement l'endroit que la colonne « où on le lit » du tableau d'impact désigne (*Freigaben*, ligne 05–09.10). L'Einsatzleitung y a le droit (darfEinsatzFreigabe, src/modules/verwaltung/repository.js l.194-199). Aucune app à corriger de ce côté ; la part « et si le scénario voulait vraiment la décision de l'Antrag ? » part en offen."
     },
     {

@@ -2,7 +2,7 @@
 //  01.10.2026 · CLAUSE 305 (mission MENU-305) : LE BANC DE GARDE.
 //  CHAQUE SOURCE DE LA FILE A SON PRODUCTEUR, NOMMÉ PAR SA FONCTION.
 //
-//  Wilfrid : « les menus c est incomplet..les notifications st manquantes ».
+//  le propriétaire : « les menus c est incomplet..les notifications st manquantes ».
 //  Vingt-huit sources, et dix-huit n'avaient aucun producteur : une règle
 //  juste que rien n'appelle ne donne jamais de pastille (doctrine « le
 //  déclencheur manquant »).

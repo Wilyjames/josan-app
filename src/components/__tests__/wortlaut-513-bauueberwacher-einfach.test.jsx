@@ -3,7 +3,7 @@
 //  POSSIBLE.
 //
 //  « la signature du  bauüberwacher doit etre le plus simple possible...
-//  corrige stp et integre tout.. » (Wilfrid, CEO, 08.10.2026, 16 h 40).
+//  corrige stp et integre tout.. » (le propriétaire, CEO, 08.10.2026, 16 h 40).
 //
 //  MESURÉ AVANT au téléphone (390 x 844, docs/AUTOPILOT/LN-513/vorher) : huit
 //  taps, six écrans, 4 728 px à dérouler jusqu'à la zone, le nom tapé au

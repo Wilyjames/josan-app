@@ -2,7 +2,7 @@
 //  24.09.2026 · BLOC BE, teamleiter-ln-anfordern — LA RECETTE LIT LE REFUS,
 //  ET NOMME LE PAQUET QUAND IL EST ANTERIEUR AU CORRECTIF.
 //
-//  Depuis la decision de Wilfrid (« droit etroit »), la porte des boutons
+//  Depuis la decision de le propriétaire (« droit etroit »), la porte des boutons
 //  « LN anfordern » juge `ln_anforderung`. Un refus de droit n est plus une
 //  question ouverte : son MOTIF dit CE QU IL PEUT DIRE, et le verdict s arrete
 //  exactement la — la ou deux etats du monde rendent le meme texte, il les

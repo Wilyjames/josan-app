@@ -220,7 +220,7 @@ describe("Szenario 13B — entre Mitarbeiter : l'échange de Schicht", () => {
 
     // ③ bis — DÉCISION DU 11.08 : BERND ACCEPTE D'ABORD.
     //
-    // Wilfrid : « il doit accepter d'abord ». Jusqu'à ce jour, le bureau
+    // le propriétaire : « il doit accepter d'abord ». Jusqu'à ce jour, le bureau
     // accordait sans que Bernd — celui qui allait prendre la Schicht — ait
     // été consulté ni même prévenu. Le scénario le disait pourtant lui-même
     // (« un échange se valide, il ne se décide pas entre eux ») ; ce qui

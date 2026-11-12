@@ -276,7 +276,7 @@ Les deux « assertions réelles » sont elles-mêmes des courses :
 `planung` attend un journal via `vi.waitFor`, et `n166` ⑧ lisait l'état laissé par
 son frère ⑦ qui venait de **timeouter** — cascade, pas défaut.
 
-**Cause probable identifiée le jour même** : Wilfrid installait Capacitor pendant la
+**Cause probable identifiée le jour même** : le propriétaire installait Capacitor pendant la
 campagne (9 paquets `@capacitor/*` apparus dans `package.json` en cours de tick). Un
 `npm install` concurrent affame le disque, et les bancs qui **scannent tout l'arbre
 source** (`design.schrift`, `n91-euro`, `stammdaten`, `n163-glocke`) dépassent la

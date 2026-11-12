@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 · Wortlaut 410 ① — LE PLAN DATE CHAQUE SCHICHT QU'IL CHANGE.
 //
-//  « c est le dernier etat modifier qui prime » (Wilfrid, 07.10.2026). Pour
+//  « c est le dernier etat modifier qui prime » (le propriétaire, 07.10.2026). Pour
 //  que la Leistungsnachweis-Vorbereitung sache si le Wochenplan a bougé APRÈS
 //  la correction du Leistungsnachweis-Manager, chaque Schicht porte la date de
 //  son dernier changement : `day.stand = { am, von }`.

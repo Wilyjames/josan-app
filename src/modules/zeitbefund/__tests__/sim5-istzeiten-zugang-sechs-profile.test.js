@@ -1,5 +1,5 @@
 // ============================================================
-//  22.10.2026 · ORDRE DE WILFRID (15 h 05) — LES ACCÈS (volet 2, son mot,
+//  22.10.2026 · ORDRE DE LE PROPRIÉTAIRE (15 h 05) — LES ACCÈS (volet 2, son mot,
 //  hors réserve « droit ») : « LN-Manager, Lohnmanager, Einsatzleiter,
 //  Geschäftsführung, Teamleiter, Administrator peuvent LIRE et CORRIGER les
 //  Istzeiten » — par les rôles EXISTANTS (roles.js / torWache), jamais une

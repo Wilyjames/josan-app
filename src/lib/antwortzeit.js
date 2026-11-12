@@ -2,7 +2,7 @@
 //  LE TEMPS DE RÉPONSE DE LA MAISON — l'âge d'une demande ouverte.
 //
 //  POURQUOI CE FICHIER EXISTE. 22.10.2026, §0 bis l.280 (21 h 05, heure
-//  réelle), Wilfrid répond à la question (1) d'O6 sur le droit du QM :
+//  réelle), le propriétaire répond à la question (1) d'O6 sur le droit du QM :
 //  « nn il ne decident rien mais il dois lire pour pouvoir voir ce qui n a
 //  pas ete vite repondu et pointer cela pour que ca soit rapidemnt fait ».
 //  Le QM ne décide rien ; sa lecture a un but, et ce but a besoin d'un
@@ -53,7 +53,7 @@
 import { BERLIN_TZ } from "./dates.js";
 import { antragOffen } from "../modules/antraege/logic.js";
 
-/** Le seuil, en heures OUVRÉES — LE SEUL RÉGLAGE NOMMÉ. Wilfrid peut le
+/** Le seuil, en heures OUVRÉES — LE SEUL RÉGLAGE NOMMÉ. le propriétaire peut le
  *  changer : il n'existe qu'ici, et rien ne le recopie. */
 export const ANTWORT_FRIST_WERKSTUNDEN = 48;
 

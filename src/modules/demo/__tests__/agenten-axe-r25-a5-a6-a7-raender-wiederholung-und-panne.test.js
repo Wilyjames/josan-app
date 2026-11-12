@@ -23,7 +23,7 @@ import {
 } from "../global.js";
 
 const ADMIN = "Administrator";
-const MASTER_A = "Wilfrid";
+const MASTER_A = "le propriétaire";
 const MASTER_B = "Zweiter Master";
 
 async function echteWelt() {

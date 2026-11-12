@@ -87,7 +87,7 @@ describe("A · le parc et le TÜV", () => {
 describe("B · la Zuordnung Auto ↔ Mitarbeiter", () => {
   it("B1 · des périodes précises — une seule ouverte à la fois par véhicule", async () => {
     const fz = await auto();
-    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // P1-033 (décision le propriétaire 07.08) : la Zuordnung exige un permis
     // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
     await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({

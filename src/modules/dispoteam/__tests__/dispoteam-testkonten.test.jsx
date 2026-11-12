@@ -1,6 +1,6 @@
 // ============================================================
 //  06.11.2026 · DISPO-TEAM — KEIN TESTKONTO DER PRODUKTION IN DER
-//  NACHRICHTENWELT (Regel Wilfrid, vorrangig). @josan-test.invalid :
+//  NACHRICHTENWELT (Regel le propriétaire, vorrangig). @josan-test.invalid :
 //  in keiner Liste, kein Empfänger, kein Push, kein « schreibt… » ; wer als
 //  Testkonto angemeldet ist, sieht niemanden. Rot auf d8731a556.
 //  Die Adressen sind ERFUNDEN ; nur die Domain ist die der Testkonten.

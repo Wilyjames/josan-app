@@ -2,7 +2,7 @@
 //  M1 · 30.09.2026 — LA SA, LA SAKRA OUVRE ET SIGNE LE DOCUMENT DEPUIS SA
 //  MAPPE.  Wortlaut 260 ; Wortlaut 263 ④⑤⑥ ; concept clause 219 §5 n°16.
 //
-//  CE QUE WILFRID A DIT. Wortlaut 260 : « chaque signataire (Einsatzleitung,
+//  CE QUE LE PROPRIÉTAIRE A DIT. Wortlaut 260 : « chaque signataire (Einsatzleitung,
 //  SA, Lagerist, Sakra) signe depuis son propre compte, d'un trait au doigt ou
 //  à la souris, daté ; le client peut signer sur l'appareil du Sakra ».
 //  Wortlaut 263 ④⑤ : « celui qui le reçoit (le Sakra ou qui de droit) fait

@@ -111,7 +111,7 @@ export async function anfang(page, o) {
   // deja au lanceur : la session nait DANS la fenetre qui mesure, par le
   // coffre des comptes de campagne, horloge remise a l heure vraie le temps de
   // la connexion. Seulement pour un profil qui porte une carte de campagne
-  // (JOSAN-VT2609.json) ; jamais pour le profil maitre de Wilfrid, qui n en
+  // (JOSAN-VT2609.json) ; jamais pour le profil maitre de le propriétaire, qui n en
   // porte pas. Le secret ne sort jamais de `anmeldenVt2609ImFenster`.
   if (!maison.ok && /formulaire de connexion/.test(String(maison.grund || ""))) {
     anfang.zweiteChance = await zweiteChance(page);

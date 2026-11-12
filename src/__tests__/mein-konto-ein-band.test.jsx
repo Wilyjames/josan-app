@@ -1,6 +1,6 @@
 // ============================================================
 //  08.11.2026 · MEIN KONTO — UN SEUL BANDEAU NAVY, ET AUCUNE FONCTION MANQUANTE
-//  (B, DÉCIDÉ ; règle de Wilfrid ; RENDU C.rel-css).
+//  (B, DÉCIDÉ ; règle de le propriétaire ; RENDU C.rel-css).
 //  Deux bandeaux navy s'empilaient : l'onglet « Mein Konto » de la Kopfleiste (la
 //  bande de la Ressort TEAM, en-tête gelé : il reste) puis la bande .zentrale de
 //  l'écran. La bande de l'écran perd son fond navy et son titre en double ; ses

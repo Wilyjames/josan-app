@@ -12,7 +12,7 @@ Le 17.09.2026, sur l'ordre « prends tout ce qu'il y a de Claude », un `git add
 
 **Ce que la mesure a dit (Repair, sans rien imprimer) :** aucune clef `sb-<ref>-auth-token`, aucun `refresh_token`, cookies et mots de passe chiffrés DPAPI et inertes hors du poste. Exposition faible, pas nulle.
 
-**Ce qui a été fait :** commit de retrait `606fc2e0` en avance rapide (la pointe est propre), et `.gitignore` par MOTIF : `*-WORTBRUCH/`, `outputs/`, `**/Default/Network/Cookies`, `**/Default/Local Storage/`, `**/Default/Login Data*`, `**/Default/Session Storage/`. Le push forcé qui réécrirait l'historique a été REFUSÉ à ma session et je ne l'ai pas contourné : c'est le geste de Wilfrid (commande donnée dans la conversation du 17.09).
+**Ce qui a été fait :** commit de retrait `606fc2e0` en avance rapide (la pointe est propre), et `.gitignore` par MOTIF : `*-WORTBRUCH/`, `outputs/`, `**/Default/Network/Cookies`, `**/Default/Local Storage/`, `**/Default/Login Data*`, `**/Default/Session Storage/`. Le push forcé qui réécrirait l'historique a été REFUSÉ à ma session et je ne l'ai pas contourné : c'est le geste de le propriétaire (commande donnée dans la conversation du 17.09).
 
 **Why :** un ordre de tout prendre ne dispense pas de regarder ce qu'on prend. Le classificateur a aussi refusé, à raison, que je lise le contenu des cookies dans les objets git.
 

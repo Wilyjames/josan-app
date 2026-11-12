@@ -6,7 +6,7 @@
 //  Baustellen-Postfach et sur la qualité des documents ont été rendus en
 //  LISANT le code (`expect(SOURCE).toMatch(...)`, relecture ligne à ligne,
 //  fonctions pures appelées avec des objets écrits à la main). Ordre de
-//  Wilfrid, 03.09 : « tout ce qui a été mis en faux positif doit être REJOUÉ
+//  le propriétaire, 03.09 : « tout ce qui a été mis en faux positif doit être REJOUÉ
 //  et RÉ-ÉVALUÉ ». Un verdict sans test exécuté est interdit.
 //
 //  CE QUI CHANGE ICI : rien n'est fabriqué à la main quand une porte existe.
@@ -307,7 +307,7 @@ describe("NACHSPIEL R21/A11 — les doublons, depuis le producteur réel du Date
   });
 
   it("④ DÉFAUT RÉPARÉ (03.09) : l'empreinte n'exclut plus — les deux exemplaires sont rapprochés", () => {
-    // 03.09.2026 — REJEU DES RÉFUTÉS (R21, ordre de Wilfrid). Cette mesure
+    // 03.09.2026 — REJEU DES RÉFUTÉS (R21, ordre de le propriétaire). Cette mesure
     // fixait `toEqual([])` et le disait sans détour : sans `fname`, les DEUX
     // exemplaires portent le nom auto « Tankbeleg 62,40 € », le même `bezug` et
     // le même jour — tout ce que le niveau ④ demande — et ils n'étaient

@@ -1063,7 +1063,7 @@ await erwarte("… et plus de colonne zuweisung_id",
      and table_name = 'whatsapp_rueckmeldungen' and column_name = 'zuweisung_id'`, [], "0");
 await erwarteFehler("une Rückmeldung qui dit autre chose que oui ou non est refusée",
   `insert into public.whatsapp_rueckmeldungen (woche_tag, namens_schluessel, antwort, empfangen_am)
-     values ('2026-08-03', 'hebinger', 'offen', now())`, [], "rueckmeldung_antwort_zweiwertig");
+     values ('2026-08-03', 'hellmann', 'offen', now())`, [], "rueckmeldung_antwort_zweiwertig");
 {
   const SRC = path.join(ROOT, "src");
   const dateien = (await readdir(SRC, { recursive: true }))
@@ -2520,7 +2520,7 @@ const ZUb = await wert(`select id from public.kosten_zuordnungen where kosten_po
 await erwarte("coût global → Vorschlag = Pauschal (vorschlag_baustelle null)",
   `select vorschlag_baustelle_id is null from public.kosten_zuordnungen where id = $1`, [ZUb], "true");
 await als("statistiker", U.stat);
-// 03.09.2026 — WILFRID TRANCHE (renvoi #26) : la RPC prend désormais du TEXTE
+// 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (renvoi #26) : la RPC prend désormais du TEXTE
 // (migration 20260903092000_renvoi26_kosten_zuordnung_manuell_text.sql). L'appel
 // ci-dessous est INCHANGÉ, et c'est là la mesure : les deux uuid partent d'ici
 // en paramètres non typés — donc en texte — et la fonction les reconnaît puis
@@ -2642,7 +2642,7 @@ await alsServer();
 
 // CE QUI EST FERMÉ : la paie, pour qui n'a pas lohn.select.
 //
-// Q23, tranchée par Wilfrid le 02.09.2026 — `einsatzleiter` A QUITTÉ CETTE
+// Q23, tranchée par le propriétaire le 02.09.2026 — `einsatzleiter` A QUITTÉ CETTE
 // LISTE, et ce n'est pas un relâchement : le Bloc 15 (mission 48) du Wortlaut
 // lui promet le suivi de la paie mot pour mot, et l'écran le lui montrait déjà
 // en lecture seule pendant que la base lui fermait la porte. Il LIT désormais,
@@ -2737,7 +2737,7 @@ await alsServer();
 // ===========================================================================
 // Y. LES TROIS MIGRATIONS DU 03.09.2026 — Q13, Q15, RENVOI #26.
 //
-// 03.09.2026 — WILFRID TRANCHE : « toutes les questions ont comme réponse ta
+// 03.09.2026 — LE PROPRIÉTAIRE TRANCHE : « toutes les questions ont comme réponse ta
 // recommandation … et tu implémentes tout ». Trois fichiers sont nés :
 //   · 20260903090000_q13_drei_profile_rechte.sql
 //   · 20260903091000_q15_lohnsatz_select.sql
@@ -2819,7 +2819,7 @@ await db.query(`insert into public.app_state (key, value) values
    ('state:lohnsaetze', '{"stundensatz":{"m1":18.50}}')
  on conflict (key) do update set value = excluded.value`);
 
-// 01.10 (20261001120200, ordre de Wilfrid) : le Qualitaetsmanagement s'y ajoute.
+// 01.10 (20261001120200, ordre de le propriétaire) : le Qualitaetsmanagement s'y ajoute.
 // 27.10.2026 (W4 030300, Rollen-Prüfung A5, coordination citant l'Inhaber :
 // « QM nur lesend ohne € ») : il en ressort — les taux restent aux trois rôles.
 await erwarte("Q15 — lohnsatz.select : les trois rôles (QM retiré le 27.10, A5)",

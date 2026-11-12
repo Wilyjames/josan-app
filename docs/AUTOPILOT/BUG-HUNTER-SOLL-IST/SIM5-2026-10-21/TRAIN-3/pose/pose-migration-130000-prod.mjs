@@ -1,4 +1,4 @@
-// PRODUCTION, train 2 (mot de pose de Wilfrid donne d'avance, §0 bis 22.10 22 h 43) : pose 20261022130000
+// PRODUCTION, train 2 (mot de pose de le propriétaire donne d'avance, §0 bis 22.10 22 h 43) : pose 20261022130000
 // (plan_woche_lesen/schreiben en une requete + index mitarbeiter_namens_schluessel_idx), lue DANS L'ARBRE DE POSE (tete cc61e6dc6).
 // La migration porte ses propres auto-controles (elle leve si elle n'est pas celle du fichier).
 import { execFileSync } from "node:child_process";

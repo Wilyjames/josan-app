@@ -2,7 +2,7 @@
 //  06.09.2026 — MESUREUR KONF2 · VOIE 5 — CONFIRMATION A L'ECRAN DU
 //  REGISTRE KORREKTUREN-REGISTER.json, LOT K001-K016 (territoire "vert").
 //
-//  Ordre de Wilfrid (05.09) : confirmer a l'ecran, pas rejouer un scenario
+//  Ordre de le propriétaire (05.09) : confirmer a l'ecran, pas rejouer un scenario
 //  entier. Pour chaque ligne du registre : comprendre la surface qu'elle
 //  porte, construire la situation MINIMALE qui la declenche, lire la
 //  surface, consigner. Une ligne sans surface d'ecran (banc, import,
@@ -11,7 +11,7 @@
 //  l'appelant (StructuredOutput) a partir de akte[]/o.mesure().
 //
 //  TEMOIN D'ECRITURE UNIQUE : P-R01-VOLLZEIT (mitarbeiterId w3a8s42) — un
-//  des 9 "instruments de mesure" que Wilfrid a explicitement exclus des
+//  des 9 "instruments de mesure" que le propriétaire a explicitement exclus des
 //  comptes reels ("restaurer les 9 temoins, definitivement ... ce sont des
 //  instruments de mesure ... exclus des comptes reels — pas des donnees",
 //  zeugen-wiederherstellen.mjs). C'est le SEUL Mitarbeiter connecte par son
@@ -104,7 +104,7 @@ async function atteindre(page, o, cle, groupe, entree, role) {
 
 // ============================================================
 //  06.09.2026 · TROUVE EN JOUANT (premier lauf, ROUGE d'instrument) — le
-//  compte du coffre (Wilfrid, wilfried_r@yahoo.fr) rend la porte "Profil
+//  compte du coffre (le propriétaire, wilfried_r@yahoo.fr) rend la porte "Profil
 //  wählen" EN FRANCAIS ("Sélectionnez un profil", tuile "👑 Administrateur"),
 //  pas en allemand : `assurerAdministrator` (_a9-navi.mjs) cherche le mot
 //  "Administrator" au clavier des tuiles et NE LE TROUVE PAS. La langue de
@@ -117,7 +117,7 @@ async function atteindre(page, o, cle, groupe, entree, role) {
 //  (DROLE_IC, langue-independante), (2) forcer `select.lang-sel` sur "de"
 //  DES l'arrivee sur la coquille, avant toute navigation, (3) RENDRE la
 //  langue trouvee au depart, en toute fin de sonde (aucune trace laissee
-//  sur le compte partage de Wilfrid).
+//  sur le compte partage de le propriétaire).
 // ============================================================
 async function administrateurEtAllemandForce(page, o) {
   const langueLue = await page.evaluate(() => {

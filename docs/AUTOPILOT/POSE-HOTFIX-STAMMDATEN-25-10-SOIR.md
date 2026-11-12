@@ -1,6 +1,6 @@
 # POSE · HOTFIX STAMMDATEN — 25.10.2026, 21:44 UTC (23:44 Berlin)
 
-Posé aux DEUX mondes sur ordre direct de Wilfrid, deux fois dit, créneau immédiat.
+Posé aux DEUX mondes sur ordre direct de le propriétaire, deux fois dit, créneau immédiat.
 
 ## Tête posée
 
@@ -84,7 +84,7 @@ citation par numéro ne se décale. Zéro migration SQL.
 ## Ce qui n'a PAS été tenu, et je le dis
 
 * **La synchronisation préalable de la règle du 24.10 n'a pas eu lieu.**
-  L'annonce dans la boîte de d2 a échoué sur une erreur d'outil, et Wilfrid a
+  L'annonce dans la boîte de d2 a échoué sur une erreur d'outil, et le propriétaire a
   redit « fait le rapidement ». Aucun train n'était annoncé (`pose-train26`
   n'avait pas bougé depuis 15:51), mais la règle n'est pas tenue sur ce coup.
 * **Le banc complet (574 fichiers) n'a pas rendu avant la pose.** Trois bancs

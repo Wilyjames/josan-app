@@ -1,7 +1,7 @@
 // ============================================================
 //  11.08 · LE SCHICHTTAUSCH — « ET LE SCHICHTAUSTAUSCH, AS-TU TESTÉ ? »
 //
-//  Wilfrid, en trois questions : « comment l'application gère cela ? lorsque
+//  le propriétaire, en trois questions : « comment l'application gère cela ? lorsque
 //  c'est accepté, est-ce que ça se change automatiquement dans le tableau ?
 //  ou ça émet le Vorschlag et l'Einsatzleiter bestätigt ? »
 //
@@ -21,7 +21,7 @@
 //
 //  Et S-016 (« les deux confirmations ») portait `—` au journal : jamais joué.
 //
-//  Décisions de Wilfrid, 11.08 : le collègue accepte D'ABORD ; l'accord
+//  Décisions de le propriétaire, 11.08 : le collègue accepte D'ABORD ; l'accord
 //  produit un VORSCHLAG que l'Einsatzleitung confirme ; le Mitarbeiter
 //  désigne SA Schicht.
 // ============================================================

@@ -51,7 +51,7 @@
   "id": "K009",
   "phase": "phase1-3",
   "territoire": "vert",
-  "was": "(b) DECISION 22 (« deux Fristen : l'acceptee est opposable ») : le banc s64 disait en toutes lettres « decision de fond : elle appartient a Wilfrid ». Tranchee — la Frist acceptee (21.09) rend la tache en retard ; contre-epreuve ajoutee (une date seulement PROPOSEE n'oppose rien)."
+  "was": "(b) DECISION 22 (« deux Fristen : l'acceptee est opposable ») : le banc s64 disait en toutes lettres « decision de fond : elle appartient a le propriétaire ». Tranchee — la Frist acceptee (21.09) rend la tache en retard ; contre-epreuve ajoutee (une date seulement PROPOSEE n'oppose rien)."
  },
  {
   "id": "K010",
@@ -63,7 +63,7 @@
   "id": "K011",
   "phase": "phase1-3",
   "territoire": "vert",
-  "was": "(b) ORDRE DE WILFRID 05.09 09 h 05 (berichte_lesen) : la matrice passe de 21 a 22 domaines ; 4 bancs resserres, avec les deux ecrans qui rendent les Berichte (`berichte` pour la GF, `koord` pour le Teamleiter) — la clause « nul n'ecrit un domaine sans en voir l'ecran » tient."
+  "was": "(b) ORDRE DE LE PROPRIÉTAIRE 05.09 09 h 05 (berichte_lesen) : la matrice passe de 21 a 22 domaines ; 4 bancs resserres, avec les deux ecrans qui rendent les Berichte (`berichte` pour la GF, `koord` pour le Teamleiter) — la clause « nul n'ecrit un domaine sans en voir l'ecran » tient."
  },
  {
   "id": "K012",
@@ -117,13 +117,13 @@
   "id": "K020",
   "phase": "phase1-3",
   "territoire": "antraege & abwesenheit — decision 9 (un Vorschuss par jour) et decision 15 (l'Antrag cheva",
-  "was": "DECISION 9 — la constante etait deja passee a 24 h dans timeline.js par la vague coupee ; ce qui manquait etait sa PREUVE. Le banc S10 existant mesure la fenetre AVEC la constante (« juste avant ça rapproche, juste apres ça passe ») : cette clause reste verte si quelqu'un remet dix minutes, et la decision de Wilfrid disparaitrait sans qu'un banc rougisse. Banc neuf qui epingle le CHIFFRE (24 h pile, borne fermee a la seconde), rejoue le double clic de 19:41, rejoue ce que dix minutes laissaient passer (11 min, 1 h, 6 h, 18 h, 23 h), verifie que le LENDEMAIN un besoin identique passe (« un par jour », pas « un par mois »), et cite la ligne 9 du tableau des decisions mot pour mot."
+  "was": "DECISION 9 — la constante etait deja passee a 24 h dans timeline.js par la vague coupee ; ce qui manquait etait sa PREUVE. Le banc S10 existant mesure la fenetre AVEC la constante (« juste avant ça rapproche, juste apres ça passe ») : cette clause reste verte si quelqu'un remet dix minutes, et la decision de le propriétaire disparaitrait sans qu'un banc rougisse. Banc neuf qui epingle le CHIFFRE (24 h pile, borne fermee a la seconde), rejoue le double clic de 19:41, rejoue ce que dix minutes laissaient passer (11 min, 1 h, 6 h, 18 h, 23 h), verifie que le LENDEMAIN un besoin identique passe (« un par jour », pas « un par mois »), et cite la ligne 9 du tableau des decisions mot pour mot."
  },
  {
   "id": "K021",
   "phase": "phase1-3",
   "territoire": "antraege & abwesenheit — decision 9 (un Vorschuss par jour) et decision 15 (l'Antrag cheva",
-  "was": "DEFAUT S37 — migration ecrite : supabase/migrations/20260905130000_s37_sonstiger_antrag_typ_sonstige.sql ouvre `public.sonstiger_antrag_typ` a une troisieme valeur 'sonstige'. Forme idempotente (`add value if not exists`), zero ligne touchee, aucun grant, aucune policy, aucun alter table. NON APPLIQUEE (geste de Wilfrid)."
+  "was": "DEFAUT S37 — migration ecrite : supabase/migrations/20260905130000_s37_sonstiger_antrag_typ_sonstige.sql ouvre `public.sonstiger_antrag_typ` a une troisieme valeur 'sonstige'. Forme idempotente (`add value if not exists`), zero ligne touchee, aucun grant, aucune policy, aucun alter table. NON APPLIQUEE (geste de le propriétaire)."
  },
  {
   "id": "K022",
@@ -165,7 +165,7 @@
   "id": "K028",
   "phase": "phase1-3",
   "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
-  "was": "DÉCISION 11 — L'EN-TÊTE CONTRAIRE EST CORRIGÉ. `fahrzeugNutzungssperre` disait depuis le 289 « on BLOQUE la Zuordnung et ON AVERTIT à la sélection dans la Kraftstoff-Anfrage » — c'est la doctrine que 44.fix.json opposait au cahier. Elle cite maintenant la décision de Wilfrid. LA SERRURE ELLE-MÊME N'A PAS BOUGÉ D'UN CARACTÈRE (banc n°331, traduite ×6)."
+  "was": "DÉCISION 11 — L'EN-TÊTE CONTRAIRE EST CORRIGÉ. `fahrzeugNutzungssperre` disait depuis le 289 « on BLOQUE la Zuordnung et ON AVERTIT à la sélection dans la Kraftstoff-Anfrage » — c'est la doctrine que 44.fix.json opposait au cahier. Elle cite maintenant la décision de le propriétaire. LA SERRURE ELLE-MÊME N'A PAS BOUGÉ D'UN CARACTÈRE (banc n°331, traduite ×6)."
  },
  {
   "id": "K029",
@@ -237,7 +237,7 @@
   "id": "K040",
   "phase": "phase1-3",
   "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
-  "was": "QUATRE BANCS VOISINS RESSERRÉS, jamais désarmés, chacun citant la décision : `messung-r12-l238-tuev-warnung-bedingung` (il exigeait l'avertissement et INTERDISAIT le refus — il exige maintenant une source unique, la date, et le bouton inerte) ; `projektion-fahrzeuge` (il pinnait `tuevInfo(f.tuevBis)` dans l'écran — il suit désormais la chaîne écran → serrure → projection `tuev_bis`) ; `agenten-szenario-s46-…` (il figeait « la demande n'est comptable d'aucun véhicule » en disant que la question était remontée à Wilfrid — elle est redescendue) ; `n390-das-auto-ging-die-papiere-blieben` (sa clause devient la DISTINCTION du champ : la demande générale traverse la cascade, et reste OUVERTE)."
+  "was": "QUATRE BANCS VOISINS RESSERRÉS, jamais désarmés, chacun citant la décision : `messung-r12-l238-tuev-warnung-bedingung` (il exigeait l'avertissement et INTERDISAIT le refus — il exige maintenant une source unique, la date, et le bouton inerte) ; `projektion-fahrzeuge` (il pinnait `tuevInfo(f.tuevBis)` dans l'écran — il suit désormais la chaîne écran → serrure → projection `tuev_bis`) ; `agenten-szenario-s46-…` (il figeait « la demande n'est comptable d'aucun véhicule » en disant que la question était remontée à le propriétaire — elle est redescendue) ; `n390-das-auto-ging-die-papiere-blieben` (sa clause devient la DISTINCTION du champ : la demande générale traverse la cascade, et reste OUVERTE)."
  },
  {
   "id": "K041",
@@ -399,7 +399,7 @@
   "id": "K067",
   "phase": "phase1-3",
   "territoire": "Kommunikation, Notation & Klärung — décisions 20 / 22 / 26b finies, deux écarts d'Abbildun",
-  "was": "DÉCISION 20, le schéma : migration `20260905150000_e20_noten_vorschlag_vor_der_note.sql` — table `ma_noten_vorschlaege` (AUCUN trigger : une ligne posée là ne touche jamais `mitarbeiter.zuverlaessigkeit`, c'est toute la décision), enum `notenvorschlag_status`, index unique PARTIEL `(quelle, ref_id)` pour qu'un check-in rejoué ne se propose pas deux fois, plus `stellungnahme_antworten` (S65 avait la porte, pas la table). Aucun grant, aucune policy, aucune ligne déplacée. NON APPLIQUÉE (geste de Wilfrid)."
+  "was": "DÉCISION 20, le schéma : migration `20260905150000_e20_noten_vorschlag_vor_der_note.sql` — table `ma_noten_vorschlaege` (AUCUN trigger : une ligne posée là ne touche jamais `mitarbeiter.zuverlaessigkeit`, c'est toute la décision), enum `notenvorschlag_status`, index unique PARTIEL `(quelle, ref_id)` pour qu'un check-in rejoué ne se propose pas deux fois, plus `stellungnahme_antworten` (S65 avait la porte, pas la table). Aucun grant, aucune policy, aucune ligne déplacée. NON APPLIQUÉE (geste de le propriétaire)."
  },
  {
   "id": "K068",
@@ -453,7 +453,7 @@
   "id": "K076",
   "phase": "phase1-3",
   "territoire": "Wochenplan, Material & cascade — A BLANC : reprise des vagues coupées (S02/S03, S43), corr",
-  "was": "DÉCISION 25 DE WILFRID CÂBLÉE (« Semaine courante absente du plan : créer la semaine courante et y sauter »). Règle PURE dans src/lib/ladeplan.js (`laufendeWocheFehlt` l.110, `indexMitWoche` l.131, `montagVon`), écriture dans src/legacy/App.jsx l.819 : quand `weekIndexForDate` rend −1, `wi` restait à 0 — la semaine la PLUS ANCIENNE de la fenêtre (−240 jours). C'est la cause, lue dans le code par le mesureur de S100, du « Kasten semé puis introuvable » de S99/S100 et du « ＋ Baustelle cliqué, aucune Baustelle apparue » de S53. Deux bords tenus : monde entièrement vide → `leerStarten` garde la main (n°105) ; semaine existante hors fenêtre de chargement → jamais écrasée par une jumelle vide. L'o"
+  "was": "DÉCISION 25 DE LE PROPRIÉTAIRE CÂBLÉE (« Semaine courante absente du plan : créer la semaine courante et y sauter »). Règle PURE dans src/lib/ladeplan.js (`laufendeWocheFehlt` l.110, `indexMitWoche` l.131, `montagVon`), écriture dans src/legacy/App.jsx l.819 : quand `weekIndexForDate` rend −1, `wi` restait à 0 — la semaine la PLUS ANCIENNE de la fenêtre (−240 jours). C'est la cause, lue dans le code par le mesureur de S100, du « Kasten semé puis introuvable » de S99/S100 et du « ＋ Baustelle cliqué, aucune Baustelle apparue » de S53. Deux bords tenus : monde entièrement vide → `leerStarten` garde la main (n°105) ; semaine existante hors fenêtre de chargement → jamais écrasée par une jumelle vide. L'o"
  },
  {
   "id": "K077",
@@ -609,7 +609,7 @@
   "id": "K102",
   "phase": "phase5",
   "territoire": "S62 — « Erinnern » atteint enfin les profils de bureau : une seule fonction de resolution ",
-  "was": "BANC RESSERRE (jamais desarme) agenten-bau7-aushang-korrigierbar.test.jsx — les deux mesures qui epinglaient « aucune Disposition dans cette liste » citent la decision du 05.09 et disent maintenant la verite ENTIERE : la liste rend `[\"Ahmet Y\", \"Administrator\"]`, adresses `[\"ma:ahmet-y\", \"dispo:master\"]`, natures `[\"ma\", \"dispo\"]` — les deux populations sont nommees et ne se confondent toujours pas. Et « personne ne manque » exige desormais que le bureau ait signe lui aussi (`d:wilfrid` + annuaire) avant que la liste se vide."
+  "was": "BANC RESSERRE (jamais desarme) agenten-bau7-aushang-korrigierbar.test.jsx — les deux mesures qui epinglaient « aucune Disposition dans cette liste » citent la decision du 05.09 et disent maintenant la verite ENTIERE : la liste rend `[\"Ahmet Y\", \"Administrator\"]`, adresses `[\"ma:ahmet-y\", \"dispo:master\"]`, natures `[\"ma\", \"dispo\"]` — les deux populations sont nommees et ne se confondent toujours pas. Et « personne ne manque » exige desormais que le bureau ait signe lui aussi (`d:proprietaire` + annuaire) avant que la liste se vide."
  },
  {
   "id": "K103",
@@ -783,7 +783,7 @@
   "id": "K131",
   "phase": "phase5",
   "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
-  "was": "Le commentaire de src/__tests__/agenten-szenario-s77-die-kaskade-die-noch-arbeitete.test.js disait « ce desaccord part a Wilfrid » : il est mis a jour, la decision est citee et il renvoie au banc de la moitie documents."
+  "was": "Le commentaire de src/__tests__/agenten-szenario-s77-die-kaskade-die-noch-arbeitete.test.js disait « ce desaccord part a le propriétaire » : il est mis a jour, la decision est citee et il renvoie au banc de la moitie documents."
  },
  {
   "id": "K132",
@@ -861,7 +861,7 @@
   "id": "K144",
   "phase": "phase5",
   "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
-  "was": "DÉCISION 29 · La cloche du BUREAU, neuve, dans `bueroRepository.monatSchliessen` (src/modules/lohn/buero.js:543) : mêmes deux destinataires nommés par Wilfrid, même texte `abschlussMeldungText` (« <N> Dateien · <N> Personen »), son compte à elle (`kanal: \"buero\"` pour les fichiers, `foto.lohn.mitarbeiter` pour les personnes), `typ: \"buero_monat_geschlossen\"`, titre `tt(\"Büromonat geschlossen\") — <monat>` (clef déjà au dictionnaire, c'est l'AKTION_LABEL du même code). Identifiant déterministe par mois ET par canal : `buero-monat-geschlossen:<monat>:<an>` — un rejeu remplace SON avis, jamais celui du chantier. Aucun geste lié, et une cloche en panne ne retient jamais la clôture."
+  "was": "DÉCISION 29 · La cloche du BUREAU, neuve, dans `bueroRepository.monatSchliessen` (src/modules/lohn/buero.js:543) : mêmes deux destinataires nommés par le propriétaire, même texte `abschlussMeldungText` (« <N> Dateien · <N> Personen »), son compte à elle (`kanal: \"buero\"` pour les fichiers, `foto.lohn.mitarbeiter` pour les personnes), `typ: \"buero_monat_geschlossen\"`, titre `tt(\"Büromonat geschlossen\") — <monat>` (clef déjà au dictionnaire, c'est l'AKTION_LABEL du même code). Identifiant déterministe par mois ET par canal : `buero-monat-geschlossen:<monat>:<an>` — un rejeu remplace SON avis, jamais celui du chantier. Aucun geste lié, et une cloche en panne ne retient jamais la clôture."
  },
  {
   "id": "K145",
@@ -939,7 +939,7 @@
   "id": "K157",
   "phase": "phase5",
   "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
-  "was": "(b) `state:kaskade_journal` inscrit dans STATE_KEYS (src/lib/backup.js:103-112) : dans la portee du RESET (un Werksreset ne doit pas laisser une cascade fantome se rejouer a la premiere ouverture) et donc aussi dans la portee de SAUVEGARDE — decision 24 de Wilfrid, « une restauration est un retour dans le temps, la purge se rejoue apres ». Le balayage de `interaktion.backup-portee.test.js` confirme que la clef y etait exigee."
+  "was": "(b) `state:kaskade_journal` inscrit dans STATE_KEYS (src/lib/backup.js:103-112) : dans la portee du RESET (un Werksreset ne doit pas laisser une cascade fantome se rejouer a la premiere ouverture) et donc aussi dans la portee de SAUVEGARDE — decision 24 de le propriétaire, « une restauration est un retour dans le temps, la purge se rejoue apres ». Le balayage de `interaktion.backup-portee.test.js` confirme que la clef y etait exigee."
  },
  {
   "id": "K158",

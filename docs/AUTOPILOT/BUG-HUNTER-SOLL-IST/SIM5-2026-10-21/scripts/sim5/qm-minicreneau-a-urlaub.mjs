@@ -4,7 +4,7 @@
 // (1) recharger une fois avant tout contrôle (le Service Worker peut
 // servir l'ancien bundle jusqu'à 4 min) ; (2) build_servi EXACT =
 // index-6_SYAMZ3.js, sinon arrêt propre ; (3) Urlaub lisible sous qm
-// (droit nouveau de Wilfrid) ; (4) Tankanfragen = juste noter l'état
+// (droit nouveau de le propriétaire) ; (4) Tankanfragen = juste noter l'état
 // (connu : écran sans la file, train 3), pas de creusage.
 import { chromium } from "@playwright/test";
 import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mjs";

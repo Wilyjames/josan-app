@@ -34,7 +34,7 @@
     {
       "was": "« Semis d'une Schicht non confirmée pour Yusuf Demir — la saisie disparaît après fermeture du panneau et après F5 », rendu ecran_manquant=false, cause non tranchée.",
       "verdikt": "FAUX ROUGE — défaut d'instrument, pas de l'app.",
-      "warum": "Après le RESET du 04.09 la base ne porte que les 66 Mitarbeiter réels ; « Yusuf Demir » n'existe dans aucune fiche. `setP` (App.jsx:4668) appelle `zellenEntscheidung` → `darfEingeplantWerden`, qui REFUSE tout nom que les Stammdaten ne connaissent pas (défaut n°343, tranché par Wilfrid en Q17 branche (c) : « la porte SAVAIT, la porte le DISAIT — elle devient un REFUS »). Le refus n'est pas muet : `zellenRefusText` produit « ⛔ Yusuf Demir kann nicht eingeplant werden — … » et `setP` le passe à `toast(…, \"err\")`. Le champ (StabilesFeld) garde le texte tapé le temps de la frappe puis rend la cellule à sa valeur réelle : c'est exactement ce que la sonde a lu comme « la ligne disparaît ». Ni `nurLesen` (teamleiter et chefin ont le domaine `plan`, DISPO_PLAN_SCHREIBT) ni `monatSperrt` (qui toaste en nommant le mois) n'entrent ici.",
+      "warum": "Après le RESET du 04.09 la base ne porte que les 66 Mitarbeiter réels ; « Yusuf Demir » n'existe dans aucune fiche. `setP` (App.jsx:4668) appelle `zellenEntscheidung` → `darfEingeplantWerden`, qui REFUSE tout nom que les Stammdaten ne connaissent pas (défaut n°343, tranché par le propriétaire en Q17 branche (c) : « la porte SAVAIT, la porte le DISAIT — elle devient un REFUS »). Le refus n'est pas muet : `zellenRefusText` produit « ⛔ Yusuf Demir kann nicht eingeplant werden — … » et `setP` le passe à `toast(…, \"err\")`. Le champ (StabilesFeld) garde le texte tapé le temps de la frappe puis rend la cellule à sa valeur réelle : c'est exactement ce que la sonde a lu comme « la ligne disparaît ». Ni `nurLesen` (teamleiter et chefin ont le domaine `plan`, DISPO_PLAN_SCHREIBT) ni `monatSperrt` (qui toaste en nommant le mois) n'entrent ici.",
       "was_der_messer_tun_muss": "Semer d'abord la FICHE dans Stammdaten sous préfixe P-KETTE (ou reprendre la troupe de la tête du document), puis poser le nom au plan. Un nom qui ne désigne personne ne peut pas entrer dans la paie — c'est la doctrine, pas un défaut."
     },
     {
@@ -48,7 +48,7 @@
       "was": "CSS — un bouton `.btn-ghost` désactivé ne se distingue PAS d'un bouton actif.",
       "wo": "src/styles.js — `.btn-ghost` (l.71-72, 932-933) n'a aucune règle `:disabled` ; son `:hover` continue même de le soulever. Comparer `.btn-prim:disabled{opacity:.45}` (l.74), `.bst-ok:disabled{opacity:.5}` (l.2023), `.btn:disabled{opacity:.45;cursor:default}` (l.3453).",
       "folge": "Le refus de S38 se lit au `title`, au message de section et au réseau — mais l'ŒIL ne voit pas que le bouton est fermé. Sur téléphone, où il n'y a pas de survol, il ne reste que le message de section.",
-      "vorschlag": "`.btn-ghost:disabled{opacity:.45;transform:none;cursor:not-allowed}` et neutraliser `:hover` par `:not(:disabled)`. Le correcteur n'édite pas src/styles.js (interdit) — rendu ici pour Wilfrid.",
+      "vorschlag": "`.btn-ghost:disabled{opacity:.45;transform:none;cursor:not-allowed}` et neutraliser `:hover` par `:not(:disabled)`. Le correcteur n'édite pas src/styles.js (interdit) — rendu ici pour le propriétaire.",
       "art": "css_manquant"
     },
     {
@@ -57,9 +57,9 @@
       "warum": "La réparation ouvre la porte ; elle ne fabrique pas la donnée. Ces cellules se lisent une fois la troupe P-KETTE semée (fiche Mitarbeiter D'ABORD, puis Kasten, puis Schicht non confirmée)."
     },
     {
-      "was": "ARGENT — la ligne Lohn du scénario n'a pas pu être vérifiée, et le chiffre écrit dans le document mérite l'œil de Wilfrid.",
+      "was": "ARGENT — la ligne Lohn du scénario n'a pas pu être vérifiée, et le chiffre écrit dans le document mérite l'œil de le propriétaire.",
       "zahlen": "S38 annonce « 8,08 h ≈ 8,08 × 13,80 = 111,50 € ». 8,08 × 13,80 = 111,504 → 111,50 € à l'arrondi commercial : le chiffre du document est cohérent. Mais l'Ist du scénario est 08:00–16:05, soit 8 h 05 = 8,0833 h — arrondi à 8,08 h. Le taux 13,80 €/h n'est celui d'aucun des 66 Mitarbeiter réels (personnage P-A2 de la première vague).",
-      "warum_offen": "Le correcteur ne tranche pas une règle d'argent : si la maison paie sur l'Ist arrondi au centième d'heure (8,08) ou sur les minutes exactes (8,0833 → 111,55 €), l'écart est de 5 centimes par Schicht. À décider par Wilfrid avant que S38 soit rejoué en vert."
+      "warum_offen": "Le correcteur ne tranche pas une règle d'argent : si la maison paie sur l'Ist arrondi au centième d'heure (8,08) ou sur les minutes exactes (8,0833 → 111,55 €), l'écart est de 5 centimes par Schicht. À décider par le propriétaire avant que S38 soit rejoué en vert."
     }
   ],
   "fichiers": [

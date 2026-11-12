@@ -24,7 +24,7 @@
 //  Le scénario tout entier tient sur une seule promesse — « 07 h 55 : la
 //  Chefin ajoute `teamleiter` ; 07 h 57 : le Teamleiter confirme » — et cette
 //  promesse ne pouvait PAS être tenue : le réglage était décoratif. C'est
-//  exactement le défaut que Wilfrid a tranché le 02.09 pour le domaine
+//  exactement le défaut que le propriétaire a tranché le 02.09 pour le domaine
 //  `abschluss` (MonatsAbschluss.jsx l.83-89 : « elle rendait la matrice
 //  réglable pour rien ») ; il vivait encore dans la Bestätigung.
 //

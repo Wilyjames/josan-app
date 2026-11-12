@@ -36,7 +36,7 @@
 //  s'évaporer. C'est le seul endroit où une répartition peut perdre de
 //  l'argent en silence.
 //
-//  RÉFÉRENCE : décision de Wilfrid du 03.09.2026 (Q23), et l'en-tête de
+//  RÉFÉRENCE : décision de le propriétaire du 03.09.2026 (Q23), et l'en-tête de
 //  `calcFuelWeek` qui en énonce le contrat — jamais son implémentation.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";

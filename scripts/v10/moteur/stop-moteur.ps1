@@ -66,7 +66,7 @@ if ($Reprendre) {
   $tache = Get-ScheduledTask -TaskName "Josan Moteur v10" -ErrorAction SilentlyContinue
   if ($null -eq $tache) {
     Write-Host "MAIS la tache planifiee 'Josan Moteur v10' n'est PAS installee : RIEN ne relevera la serie."
-    Write-Host "  -> powershell -File scripts/v10/moteur/install-moteur.ps1  (geste de Wilfrid)"
+    Write-Host "  -> powershell -File scripts/v10/moteur/install-moteur.ps1  (geste de le propriétaire)"
   } elseif ("$($tache.State)" -eq "Disabled") {
     Write-Host "MAIS la tache 'Josan Moteur v10' est DESACTIVEE : RIEN ne relevera la serie."
   } else {

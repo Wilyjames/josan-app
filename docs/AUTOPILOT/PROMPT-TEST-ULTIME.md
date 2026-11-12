@@ -70,7 +70,7 @@ BOOT { # runs on EVERY wake, before anything else. no exceptions.
 }
 
 AUTH {
-  RULE  : this program NEVER types a credential. not Wilfrid's, not any,
+  RULE  : this program NEVER types a credential. not le propriétaire's, not any,
           not once, not "just this time". non-negotiable, not routable.
   PROBE : navigate(target). app renders a profile -> proceed. all 14 Dispo
           profiles are reachable via "Profil wechseln" WITHOUT a password.
@@ -87,7 +87,7 @@ AUTH {
 }
 
 DECIDE { # the rule that replaces every question
-  once launched, ask Wilfrid NOTHING. when a call must be made:
+  once launched, ask le propriétaire NOTHING. when a call must be made:
     1. the Wortlaut decides if it speaks — quoted verbatim ;
     2. else the app's OWN convention decides — the neighbor that already
        does it right (this codebase almost always has a correct sibling
@@ -233,7 +233,7 @@ INVARIANTS {
   I6  a new German UI string ships with its 5 translations.
   I7  a written lesson protects nothing unless re-read: before each axis,
       re-read the LECON lines of the ledgers.
-  I8  no Agent, no Workflow. single thread, unless Wilfrid explicitly
+  I8  no Agent, no Workflow. single thread, unless le propriétaire explicitly
       orders otherwise.
   I9  never report progress and stop. the report IS the ledger line.
   I10 the campaign spec is loaded VERBATIM, unit by unit. paraphrase is

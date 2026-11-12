@@ -18,7 +18,7 @@
 //  part ne le lisait. C'est la famille du déclencheur manquant : la règle est
 //  juste, elle s'écrit, et personne ne l'appelle quand le fait arrive.
 //
-//  DÉCISION DE WILFRID, 24.09.2026 (« corrige ») : un DOUZIÈME contrôle entre
+//  DÉCISION DE LE PROPRIÉTAIRE, 24.09.2026 (« corrige ») : un DOUZIÈME contrôle entre
 //  au §13.2, qui en déclarait onze depuis le 08.08. Ce n'était pas à moi de le
 //  décider — ajouter un contrôle change le concept, pas seulement le code.
 //

@@ -409,7 +409,7 @@ describe("R14 · A15 — clauses 113 et 170, lues a la source et tenues par le c
     const t = WORTLAUT();
     expect(t).toContain("[→ (170) PAS DE ZUORDNUNG SANS PERMIS AU DOSSIER — L'ABSENT REFUSE");
     for (const clause of [
-      "COMME LE PÉRIMÉ. Réponse de Wilfrid à Q16 : branche (a), qui",
+      "COMME LE PÉRIMÉ. Réponse de le propriétaire à Q16 : branche (a), qui",
       "LA RÈGLE : un salarié dont le permis n'est PAS au dossier ne reçoit",
       "La Fahrgemeinschaft, seule exception mesurée, s'ALIGNE :",
       "personne ne conduit pour l'entreprise sans permis au dossier.]",

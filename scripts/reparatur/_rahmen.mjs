@@ -131,18 +131,18 @@ export const zeitstempel = () => new Date().toISOString().replace(/[:.]/g, "-");
 //  06.11.2026 (coordinateur) — LE PROFIL QUI PORTE UNE ÉCRITURE DE
 //  RÉPARATION EST NOMMÉ, JAMAIS CHOISI. Avant : « le premier profil
 //  disposition/master actif », ce qui pouvait être un compte de test que
-//  Wilfrid va désactiver. Maintenant --akteur=<uuid> est obligatoire ; refus
+//  le propriétaire va désactiver. Maintenant --akteur=<uuid> est obligatoire ; refus
 //  s'il manque, si le profil n'existe pas ou n'est pas actif, ou si c'est un
 //  compte de test (@josan-test.invalid).
 // ------------------------------------------------------------
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function akteurArg(argOf) {
   const a = argOf("akteur");
-  if (!a) refus("REFUS : --akteur=<uuid> est obligatoire pour écrire (le profil de Wilfrid, donné au lancement). Rien n'est lu ni écrit.");
+  if (!a) refus("REFUS : --akteur=<uuid> est obligatoire pour écrire (le profil de le propriétaire, donné au lancement). Rien n'est lu ni écrit.");
   if (!UUID.test(a)) refus(`REFUS : --akteur=${a} n'est pas un uuid. Rien n'est lu ni écrit.`);
   return a.toLowerCase();
 }
-//  06.11 (Wilfrid) : « utiliser n'importe quel profil, il y a les profils test
+//  06.11 (le propriétaire) : « utiliser n'importe quel profil, il y a les profils test
 //  également ». Un compte de test est admis SEULEMENT avec --testkonto-erlaubt,
 //  et c'est dit ; sans le drapeau, la règle du coordinateur tient.
 export async function akteurPruefen(porte, id, { testErlaubt = false } = {}) {
@@ -150,7 +150,7 @@ export async function akteurPruefen(porte, id, { testErlaubt = false } = {}) {
   if (r.length !== 1) refus(`REFUS : aucun profil ${id}. Rien n'est écrit.`);
   if (r[0].aktiv !== true) refus(`REFUS : le profil ${id} n'est pas actif. Rien n'est écrit.`);
   const test = /@josan-test\.invalid$/i.test(String(r[0].email || "").trim());
-  if (test && testErlaubt) { console.log(`  ⚠ le profil ${id} est un compte de test (@josan-test.invalid), admis par --testkonto-erlaubt (décision de Wilfrid, 06.11)`); return id; }
+  if (test && testErlaubt) { console.log(`  ⚠ le profil ${id} est un compte de test (@josan-test.invalid), admis par --testkonto-erlaubt (décision de le propriétaire, 06.11)`); return id; }
   if (test) refus(`REFUS : le profil ${id} est un compte de test (@josan-test.invalid) ; une réparation ne le porte pas sans --testkonto-erlaubt. Rien n'est écrit.`);
   console.log(`  écriture portée par le profil ${id} (actif)`);
   return id;

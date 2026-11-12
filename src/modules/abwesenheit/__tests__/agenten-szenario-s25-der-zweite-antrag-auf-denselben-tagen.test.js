@@ -85,7 +85,7 @@ describe("S25 — la seconde demande sur des jours déjà posés se refuse, avec
     expect(corps, "l'accord interroge la même règle que la saisie bureau")
       .toContain("abwesenheitUeberschneidung(antraege,");
     expect(corps, "sans se refuser à lui-même").toContain("ignoriereId:a.id");
-    // 05.09.2026 — DÉCISION n°15 DE WILFRID (S36) : « Rückfrage : décision
+    // 05.09.2026 — DÉCISION n°15 DE LE PROPRIÉTAIRE (S36) : « Rückfrage : décision
     // suspendue, l'homme est interrogé ». Ce n'est plus un refus sec, et la
     // règle a quitté l'écran pour une porte PURE du module antraege
     // (`ueberschneidungVerdikt`) — la clause ne se desserre pas d'un cran :

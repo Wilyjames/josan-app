@@ -1,6 +1,6 @@
 # Attribution des tables, reprise à zéro (12.09.2026)
 
-> Ordre de Wilfrid : « il faut que chaque prossessus a sa propre table », « il ne
+> Ordre de le propriétaire : « il faut que chaque prossessus a sa propre table », « il ne
 > doit plus avoir de probleme de collision », « refait l attribution de tout les
 > chemin..il ya eu bcp d update entre temp », « recommence l attribution des
 > tables a zero..sans rien oublier », puis « reverifie profondement ton
@@ -11,7 +11,7 @@
 
 ## 0. Ce que la première version de ce document avait oublié
 
-Il faut le dire avant tout le reste, parce que Wilfrid a eu raison de faire
+Il faut le dire avant tout le reste, parce que le propriétaire a eu raison de faire
 revérifier. Ma première passe ne cherchait qu'une seule famille de clefs, celle
 qui commence par `state:`. Or le magasin en porte SEPT. Les semaines du plan,
 les conversations, les fichiers, les photos, les réglages et le miroir de

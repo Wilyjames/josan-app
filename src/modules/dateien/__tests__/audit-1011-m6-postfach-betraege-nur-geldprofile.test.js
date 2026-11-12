@@ -1,5 +1,5 @@
 // ============================================================
-//  Audit métier 10.11.2026 · écrans M6 — décision de Wilfrid (10.11) : dans le Baustellen-Postfach, les montants en €
+//  Audit métier 10.11.2026 · écrans M6 — décision de le propriétaire (10.11) : dans le Baustellen-Postfach, les montants en €
 //  (Rechnung, Kraftstoff & Tankbelege, Unterkunft) ne s'affichent qu'aux profils argent — la règle du bloc 04 de la
 //  Wochenbilanz (GF, Statistiker, Kraftstoff, Fuhrpark) plus le Lohn. Les autres lisent les messages, pas les montants
 //  (« ••• »). ROUGE sur b3166c1009 (aucune règle), VERT après.
@@ -11,7 +11,7 @@ import { postfachStueckeBauen } from "../components/BaustellenPostfach.jsx";
 
 const src = readFileSync(new URL("../components/BaustellenPostfach.jsx", import.meta.url), "utf8");
 
-describe("décision Wilfrid 10.11 — les montants du Postfach aux profils argent", () => {
+describe("décision le propriétaire 10.11 — les montants du Postfach aux profils argent", () => {
   it("profils argent : master, chefin, statistiker, kraftstoff, fuhrpark (bloc 04) + lohn", () => {
     for (const d of ["master", "chefin", "statistiker", "kraftstoff", "fuhrpark", "lohn"]) expect(postfachBetraegeSichtbar(d), d).toBe(true);
   });

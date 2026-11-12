@@ -5,7 +5,7 @@
 # bad:  [b51cdca9c26c8c3fd894553b66194e878ef40eaa] SIM5 liens : la chaine du LAUF 4 relancee par son outil — 436 liens ajoutes, AUCUN rature
 # good: [f7c4044bd7d0992f8df5d802830495b6c3ab4205] Wortlaut 555, suite : les vingt-cinq libelles de l onglet Lager-Abgleich parlent les cinq langues
 git bisect start 'b51cdca9c' 'f7c4044bd'
-# good: [ccf4bcc8a00ad37f3339eb345a76cb1cea50f37f] CPU 2210 · ABW-CPU-SIGNAL-FANOUT : correctif ECRIT, NON VERIFIE — chantier GELE par Wilfrid (17 h)
+# good: [ccf4bcc8a00ad37f3339eb345a76cb1cea50f37f] CPU 2210 · ABW-CPU-SIGNAL-FANOUT : correctif ECRIT, NON VERIFIE — chantier GELE par le propriétaire (17 h)
 git bisect good ccf4bcc8a00ad37f3339eb345a76cb1cea50f37f
 # bad:  [877d188a00ef52f12badc9e10c8eef5a0a1d129c] SIM5 repose de nuit : le complement du lot A (f11bcce75) sur la ligne 735, la 736 epinglee reste intacte
 git bisect bad 877d188a00ef52f12badc9e10c8eef5a0a1d129c

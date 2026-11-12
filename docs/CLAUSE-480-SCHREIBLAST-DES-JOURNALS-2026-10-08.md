@@ -1,8 +1,8 @@
-# Le journal du Verlauf, ce qu'il écrit, et les deux décisions qui reviennent à Wilfrid
+# Le journal du Verlauf, ce qu'il écrit, et les deux décisions qui reviennent à le propriétaire
 
 Écrit le 08.10.2026, lauf 3, clause 480. Mesures en lecture seule sur les deux mondes, par l'API Supabase (`pg_stat_user_tables`, `pg_database_size`, `length(value::text)`, et le contenu des entrées par `jsonb_array_elements`). Aucune écriture, aucune suppression, aucune purge.
 
-Wilfrid, 08.10 : « je ne veux plus que tu surcharges l'app de nouvelles données, Supabase me dit que l'app running out du disque, donc soit on erase complètement le staging pour resemer à zéro, soit tu fais le concept en utilisant tous les semis qui sont déjà là et tu ne resèmes que les updates ».
+le propriétaire, 08.10 : « je ne veux plus que tu surcharges l'app de nouvelles données, Supabase me dit que l'app running out du disque, donc soit on erase complètement le staging pour resemer à zéro, soit tu fais le concept en utilisant tous les semis qui sont déjà là et tu ne resèmes que les updates ».
 
 ## 1. Ce que l'alerte de Supabase ne pouvait pas vouloir dire
 

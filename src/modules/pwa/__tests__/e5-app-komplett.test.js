@@ -53,7 +53,7 @@ describe("retour de mise à jour", () => {
     expect(m).toMatch(/vorNeuladenMerken\(e\.data\.build\);[^\n]*\n\s*nachDerEingabe\(\(\) => saisieLaeuftIrgendwo\(\), \(\) => window\.location\.reload\(\)\);/);
     expect(m).toContain("const e5Start = () => { updateHinweisZeigen(); };");
   });
-  it("08.11 Wilfrid : aucun glissé du doigt ne recharge l'app (ni geste maison, ni geste natif)", () => {
+  it("08.11 le propriétaire : aucun glissé du doigt ne recharge l'app (ni geste maison, ni geste natif)", () => {
     const m = fs.readFileSync("src/main.jsx", "utf8");
     expect(m).not.toMatch(/ziehenZumAktualisierenInstallieren\(/);
     expect(m).not.toMatch(/from "\.\/modules\/pwa\/ziehenZumAktualisieren\.js"/);

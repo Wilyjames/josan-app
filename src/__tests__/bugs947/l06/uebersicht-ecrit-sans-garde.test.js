@@ -73,7 +73,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true); setGlobalDemo(false);
   _resetDemo();
-  // TRAIN 2 (17.10.2026, Wilfrid : « une porte qui écrit demande un droit ») :
+  // TRAIN 2 (17.10.2026, le propriétaire : « une porte qui écrit demande un droit ») :
   // le semis d'`uebersicht` demande désormais le droit du domaine `material`,
   // lu sur l'acteur de SESSION — les cas de persistance jouent donc avec un
   // `drole` ayant droit (MATERIAL_SCHREIBT), et le cas ⑧ joue l'autre côté.
@@ -134,7 +134,7 @@ describe("JOSAN-V2-015 · LE COMPTE DES PIECES — l'ecriture n'est plus perdue"
     expect(vue.inventar.length, "la vue du croisement est pleine aussi").toBeGreaterThan(1);
   });
 
-  // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1. Ils sont DEUX desormais a voir `material` sans l ecrire, et la raison de ne PAS poser la garde n en est que plus forte : la garde rendrait au Teamleiter un ecran VIDE, alors que l ordre lui promet « il peut voir sans ecrire ». Mesure refaite : `uebersicht` ne porte aucun `torWache("material")`, la lecture reste entiere.
+  // 24.10.2026, ORDRE DE LE PROPRIÉTAIRE (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1. Ils sont DEUX desormais a voir `material` sans l ecrire, et la raison de ne PAS poser la garde n en est que plus forte : la garde rendrait au Teamleiter un ecran VIDE, alors que l ordre lui promet « il peut voir sans ecrire ». Mesure refaite : `uebersicht` ne porte aucun `torWache("material")`, la lecture reste entiere.
   it("⑤ et pourquoi la garde n'a PAS ete posee : `teamleiter` et `qm` lisent `material` sans l'ecrire", () => {
     // La seule mesure qui tranche entre les deux sorties. Si un profil VOIT
     // `material` sans pouvoir l'ECRIRE, alors `torWache("material")` devant

@@ -68,7 +68,7 @@ import { darfEingeplantWerden, sperrText, SPERRE } from "../../einsatzsteuerung/
 const src = (rel) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
 
 /** Le regime EFFECTIF de la production le 22.08 : un document exige et jamais
- *  depose bloque, lui aussi. Decision de Wilfrid du 24.07 — ce banc ne la
+ *  depose bloque, lui aussi. Decision de le propriétaire du 24.07 — ce banc ne la
  *  juge pas, il s'en sert comme du terrain reel. */
 const REGIME = { dokumentRegel: "auch_fehlend" };
 

@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 — Wilfrid : « rien ne doit être redondant… corrige tous les
+//  27.10.2026 — le propriétaire : « rien ne doit être redondant… corrige tous les
 //  bugs ». Une absence se pose par DEUX portes : la Zeiterfassung (bureau,
 //  `zeitbefundRepository.abwesenheitEintragen`) et le formulaire des Anträge
 //  (téléphone et bureau, App.jsx). Mesuré : elles n'appliquaient pas la même

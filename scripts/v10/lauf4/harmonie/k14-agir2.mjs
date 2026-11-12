@@ -1,5 +1,5 @@
 // ============================================================
-//  K14 · L'ÉPREUVE D'ÉCRAN (autorisée par Wilfrid, 12.10).
+//  K14 · L'ÉPREUVE D'ÉCRAN (autorisée par le propriétaire, 12.10).
 //
 //  --etape creer-poser : crée la Baustelle d'essai en KW52, pose l'heure du
 //                        lundi 21.12, et laisse l'app écrire.

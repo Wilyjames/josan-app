@@ -12,7 +12,7 @@
 // COULEURS : les valeurs EXACTES de Material/MaterialQr/Kraftstoff.dc.html, posées UNE fois en jetons
 // locaux bornés aux racines (modèle side.js) ; le sombre reprend la palette de LageDunkel.dc.html
 // (planche 04, la référence du sombre du canvas). Tailles de texte : les px EXACTS des planches (décision
-// de Wilfrid, « px exacts partout ») ; un jeton --fs-* ne reste que sur un élément propre à l'app, sans
+// de le propriétaire, « px exacts partout ») ; un jeton --fs-* ne reste que sur un élément propre à l'app, sans
 // pendant dans la planche ; rayons, marges et hauteurs : px de la planche. Le régime « cartes » des tableaux au téléphone (≤ 620 px) garde
 // le dernier mot : la tête et les cellules de tableau ne sont touchées qu'au-dessus.
 
@@ -208,7 +208,7 @@ ${alle(".sec .btn-ghost,.plan-toolbar .btn-ghost,.kf-lt-akt .btn-ghost,.kf-item 
 }
 /* ---- fin ANKER-css-seite-kraftstoff ---- */
 
-/* 09.11.2026, Wilfrid : la bascule « Leitstand / Auswertung » se place SOUS le bloc du module (tête + Bereiche),
+/* 09.11.2026, le propriétaire : la bascule « Leitstand / Auswertung » se place SOUS le bloc du module (tête + Bereiche),
    pas entre l'en-tête et ce bloc. Sans toucher au JSX : le cadre .kf-lt se fond dans .rf-kraft (display:contents)
    et l'ordre déjà posé (tête -2, Bereiche -1) laisse la bascule juste dessous. Même écart (14 px). */
 .shell .rf-kraft:has(>.ks-ansicht+.kf-lt){display:flex;flex-direction:column;gap:14px}

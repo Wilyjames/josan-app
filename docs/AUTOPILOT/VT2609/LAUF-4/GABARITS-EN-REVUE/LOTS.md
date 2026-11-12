@@ -414,7 +414,7 @@ Un lot fait par une autre fenêtre ne rend pas la session d'origine confirmée :
 
 | Session | Id | Lots d'origine | État de la session |
 |---|---|---|---|
-| S1 | session_01QsPGFFptWHQCrXszesbBZb | W21-W23 | JAMAIS CONFIRMÉE PAR L'UTILISATEUR — bloquée depuis son lancement (13.10, 01:16 Berlin), attend la confirmation d'authenticité de Wilfrid ; ses lots ont été réattribués à S2 sans que la question soit tranchée |
+| S1 | session_01QsPGFFptWHQCrXszesbBZb | W21-W23 | JAMAIS CONFIRMÉE PAR L'UTILISATEUR — bloquée depuis son lancement (13.10, 01:16 Berlin), attend la confirmation d'authenticité de le propriétaire ; ses lots ont été réattribués à S2 sans que la question soit tranchée |
 | S2 | session_013eQac4bwswE6U2yuCpQLcv | W24-W26 | a accepté son brief au lancement ; active (W21 à W26 rendus ; sur les 3 renvoyés, puis W27 à W29) |
 | S3 | session_019bpqJPCAhQXBE7FTSBkuha | W27-W29 | JAMAIS CONFIRMÉE PAR L'UTILISATEUR — bloquée depuis son lancement (13.10, 01:18 Berlin) ; ses lots ont été donnés à S2 sans que la question soit tranchée |
 | S4 | session_0184JM5BDtujELYeDRXxagXt | W30-W32 | JAMAIS CONFIRMÉE PAR L'UTILISATEUR — bloquée depuis son lancement (13.10, 01:18 Berlin) |
@@ -422,14 +422,14 @@ Un lot fait par une autre fenêtre ne rend pas la session d'origine confirmée :
 | S6 | session_013ozgdGvjoNQkFyz756zmWS | W36-W38, FAM | JAMAIS CONFIRMÉE PAR L'UTILISATEUR — bloquée depuis son lancement (13.10, 01:18 Berlin) |
 | S7 | session_01V4A9gdgixoGjaSnUoS3VyP | R1, R2 | JAMAIS CONFIRMÉE PAR L'UTILISATEUR — bloquée depuis son lancement (13.10, 01:26 Berlin) |
 
-CET n'archive une session que sur un mot de Wilfrid ; à l'archivage, son état reste écrit « jamais confirmée par l'utilisateur », jamais « lots repris ailleurs ». Quand S2 se libère, elle prend le lot suivant de la file, dans l'ordre de ce fichier, sur décision de la coordination, et CET l'écrit ici.
+CET n'archive une session que sur un mot de le propriétaire ; à l'archivage, son état reste écrit « jamais confirmée par l'utilisateur », jamais « lots repris ailleurs ». Quand S2 se libère, elle prend le lot suivant de la file, dans l'ordre de ce fichier, sur décision de la coordination, et CET l'écrit ici.
 
 **LA FILE EST VIDE, ET C'EST POUR CELA QUE CE FICHIER N'EST PLUS L'OUTIL DE TRAVAIL (CET, 14.10).** Tous les lots
 de ce tableau — W21 à W38, R1, R2, FAM — sont rendus, relus et posés ou actés. Il ne reste AUCUN lot attribuable :
 les 378 portes à combler ne se découpent plus en lots de douze, parce qu'aucune n'est libre. Le plan qui les porte
 est `PLAN-COMBLEMENT.md`, groupé par PRÉREQUIS et non par lots, et c'est lui qu'il faut lire pour savoir ce qui se
 produit et quand. Ce fichier-ci garde deux rôles et deux seulement : l'HISTOIRE de ce qui a été produit, et l'ÉTAT
-DES SESSIONS ci-dessous, qui reste ouvert tant que Wilfrid n'a pas tranché.
+DES SESSIONS ci-dessous, qui reste ouvert tant que le propriétaire n'a pas tranché.
 
 La forme « douze portes, un lot, une fenêtre » reprendra telle quelle LE JOUR OÙ UN PRÉREQUIS TOMBE — c'est la
 leçon de R1 (19 portes écrites en un paquet le jour de l'interpolation de K9) et celle de `rechte.schreibrechtSetzen`

@@ -1,6 +1,6 @@
 ---
-name: arbre-partage-avec-wilfrid
-description: "Wilfrid ET les workers freres editent/commitent dans le MEME arbre pendant un tick : les numeros de ligne bougent, et un frere qui fait `git add docs/` emporte tes fichiers deja stages dans SON commit"
+name: arbre-partage-avec-proprietaire
+description: "le propriétaire ET les workers freres editent/commitent dans le MEME arbre pendant un tick : les numeros de ligne bougent, et un frere qui fait `git add docs/` emporte tes fichiers deja stages dans SON commit"
 metadata: 
   node_type: memory
   type: feedback
@@ -9,7 +9,7 @@ metadata:
 ---
 
 Le 27.08.2026, pendant un tick marathon, `docs/TEST-ULTIME/RETEST-QUEUE.md` a
-gagne 8 lignes entre le boot et l ecriture du verdict : deux commits de Wilfrid
+gagne 8 lignes entre le boot et l ecriture du verdict : deux commits de le propriétaire
 (`ffd4e08d`, `6133cb51`) tranchant Q10 a Q17 sont arrives sur `v2-socle` depuis
 sa session interactive, dans le meme repertoire de travail. Tous les numeros de
 ligne ont glisse de 6, puis de 8, et le curseur est passe d une `P3` a une `P1`.
@@ -32,7 +32,7 @@ les deux). Editer par index de ligne aurait ferme la mauvaise ligne de file.
 
 Voir [[test-final-termine]], [[banc-nest-pas-navigateur]], [[wortlaut-fait-foi]].
 
-**Ce n est pas que Wilfrid (29.08.2026).** Des workers freres de la meme serie
+**Ce n est pas que le propriétaire (29.08.2026).** Des workers freres de la meme serie
 tournent en parallele dans cet arbre. Pendant la cloture de K-0082, j avais
 stage `BAUJOURNAL.md` et `KAMPAGNE-STAND.json` ; un tick R12 concurrent a fait
 un `git add docs/` large et les a emportes dans SON commit (`cbee7bf3`) avant
@@ -68,7 +68,7 @@ non suivis.
   (voir [[deploiement-arbre-propre]]) : c est la que la verification (banc +
   build) dit la verite sur TON seul changement. L ancien refuge permanent
   `Temp/vt2609-deploy` (fige a 3c2b134d, a moitie demonte) a ete SUPPRIME le
-  23.09 sur ordre de Wilfrid : un arbre de deploiement qui survit a sa bascule
+  23.09 sur ordre de le propriétaire : un arbre de deploiement qui survit a sa bascule
   devient un piege, un redeploiement depuis lui remet l ancien paquet en ligne.
   On le cree pour la bascule, on le retire apres (jonction `node_modules` d abord) ;
 - `git push origin HEAD:v2-socle` pousse AUSSI les commits locaux des autres fenêtres

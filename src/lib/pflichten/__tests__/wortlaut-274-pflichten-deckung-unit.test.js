@@ -67,7 +67,7 @@ describe("① les sept résultats sont ceux du §5, mot pour mot", () => {
 
   it("le concept lu est bien la VERSION 1, et il porte son §5", () => {
     // Un banc qui lirait une « version 2 » serait vert pour un texte que
-    // Wilfrid a refusé. On vérifie donc l'en-tête AVANT de comparer.
+    // le propriétaire a refusé. On vérifie donc l'en-tête AVANT de comparer.
     expect(texte, "ce fichier n'annonce pas la version 1").toContain("Version 1.");
     expect(texte).toContain("## 5. Le registre des obligations et la couverture");
   });
@@ -366,7 +366,7 @@ describe("⑥ une exigence bloquante ne disparaît pas derrière un bon pourcent
     expect(s.unbekannt, "l'Unterweisung non cherchée reste une inconnue").toBe(1);
     expect(s.blockierend.anzahl, "le document échu bloque, et l'app l'a décidé").toBe(1);
     expect(s.blockierend.offen).toHaveLength(1);
-    // Et les champs que le §16 laisse à Wilfrid sont comptés à part.
+    // Et les champs que le §16 laisse à le propriétaire sont comptés à part.
     expect(s.blockierend.nichtEntschieden.length).toBeGreaterThan(0);
   });
 

@@ -40,7 +40,7 @@ import {
 import { verwaltungRepository, VERWALTUNG_KEY } from "../../modules/verwaltung/repository.js";
 import { materialRepository, MATERIAL_KEY } from "../../modules/material/repository.js";
 
-const AKTEUR = "VT2609 · Wilfrid Nya";
+const AKTEUR = "VT2609 · le propriétaire";
 /** LA CLEF DE L'ENVOI, frappée par l'émetteur : opaque, jamais dérivée d'une
  *  horloge ni d'un contenu qui peut se répéter. */
 const ruf = (n) => `ruf-gs1-${n}`;

@@ -26,7 +26,7 @@
 //
 //  ------------------------------------------------------------------
 //  MISE À JOUR 03.09.2026 (tick d'adaptation œil-93 ; nuit du 02→03.09,
-//  registre K-1452..K-1524, dossier des règles clos par K-1542 — Wilfrid a
+//  registre K-1452..K-1524, dossier des règles clos par K-1542 — le propriétaire a
 //  retenu toutes les recommandations). CE QUI A CHANGÉ SOUS LA SONDE :
 //
 //  · Q27 EST TRANCHÉE ET POSÉE. Le bonus « l.237 » ci-dessus décrivait un

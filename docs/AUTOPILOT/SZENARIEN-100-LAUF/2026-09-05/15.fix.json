@@ -27,15 +27,15 @@
   ],
   "offen": [
     {
-      "was": "L'ARGENT DEJA DECLARE. Avant cette reparation, TOUT mois recalcule APRES le depart d'un homme valait 0,00 € pour lui — et versait un NEGATIF si une retenue (Vorschuss, Kraftstoff) restait a son nom. La production ne porte que 66 Mitarbeiter reels depuis le reset du 04.09, mais le registre `sd.austritte` n'existe que depuis S34 (04.09) : tout depart ANTERIEUR n'a ni taux ni Personalnummer conserves, et son mois se recalculera toujours a zero. Question de fond pour Wilfrid, pas une decision d'agent : faut-il rejouer les tirages DATEV des mois ou un homme est parti, et sur quelle source de taux pour les departs d'avant le registre ?",
+      "was": "L'ARGENT DEJA DECLARE. Avant cette reparation, TOUT mois recalcule APRES le depart d'un homme valait 0,00 € pour lui — et versait un NEGATIF si une retenue (Vorschuss, Kraftstoff) restait a son nom. La production ne porte que 66 Mitarbeiter reels depuis le reset du 04.09, mais le registre `sd.austritte` n'existe que depuis S34 (04.09) : tout depart ANTERIEUR n'a ni taux ni Personalnummer conserves, et son mois se recalculera toujours a zero. Question de fond pour le propriétaire, pas une decision d'agent : faut-il rejouer les tirages DATEV des mois ou un homme est parti, et sur quelle source de taux pour les departs d'avant le registre ?",
       "zahlen": "mesure sur le mois de S15 : 1 050,00 € bruts / 1 036,00 € verses deviennent 0,00 € / −14,00 € — un ecart de 1 050,00 € par homme et par mois, du mauvais cote du zero."
     },
     {
-      "was": "LE TABLEAU D'IMPACT DE S15 NE S'ADDITIONNE PAS. Il annonce « Elena presente · 985,50 € · 2001;0.49 ». Un arrondi de 0,49 € au regime « euro » suppose un net de 985,51 € (arrondi a 986,00), pas 985,50 € (qui donnerait 0,50). Le banc joue donc le MECANISME avec ses propres chiffres (1 050,00 € bruts, Vorschuss 14,49 €, net 1 035,51 €, verse 1 036,00 €, Rundung 0,49 €) et la cellule « 2001 = 0,49 » est tenue. Le couple exact du document reste a trancher par Wilfrid.",
+      "was": "LE TABLEAU D'IMPACT DE S15 NE S'ADDITIONNE PAS. Il annonce « Elena presente · 985,50 € · 2001;0.49 ». Un arrondi de 0,49 € au regime « euro » suppose un net de 985,51 € (arrondi a 986,00), pas 985,50 € (qui donnerait 0,50). Le banc joue donc le MECANISME avec ses propres chiffres (1 050,00 € bruts, Vorschuss 14,49 €, net 1 035,51 €, verse 1 036,00 €, Rundung 0,49 €) et la cellule « 2001 = 0,49 » est tenue. Le couple exact du document reste a trancher par le propriétaire.",
       "zahlen": "985,50 € + 0,49 € ≠ 986,00 € ; 985,51 € + 0,49 € = 986,00 €."
     },
     {
-      "was": "CELLULE DEMO-MODUS — non jouee, non reparee : geste GLOBAL, interdit par Wilfrid le 04.09. Ni le mesureur ni le correcteur n'ont bascule la Demo. L'etancheite du monde parallele (« le fichier de demonstration ne porte jamais les vrais noms ni les vrais euros, le fichier reel n'est pas ecrase ») reste NON MESUREE.",
+      "was": "CELLULE DEMO-MODUS — non jouee, non reparee : geste GLOBAL, interdit par le propriétaire le 04.09. Ni le mesureur ni le correcteur n'ont bascule la Demo. L'etancheite du monde parallele (« le fichier de demonstration ne porte jamais les vrais noms ni les vrais euros, le fichier reel n'est pas ecrase ») reste NON MESUREE.",
       "zahlen": "—"
     },
     {

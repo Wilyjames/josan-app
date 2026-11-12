@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-**Ordre de Wilfrid, 24.09 vers 15 h 30 (via Dokumentation) : « ça ne doit plus
+**Ordre de le propriétaire, 24.09 vers 15 h 30 (via Dokumentation) : « ça ne doit plus
 diverger ».** La production servait `index-B1m_uECL.js` (fd4ef6b1, 14h12) et
 le staging `index-CHFQuPkj.js`, un paquet bien plus ancien. Consequence
 mesuree : le tour 10 de la Seitenabdeckung (399/469, 12h45-15h30) a ete joue

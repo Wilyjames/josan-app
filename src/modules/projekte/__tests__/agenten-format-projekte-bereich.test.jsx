@@ -1,7 +1,7 @@
 // ============================================================
 //  04.09.2026, 17 h 20 — RONDE « FORMATAGE » · TERRITOIRE PROJEKTE.
 //
-//  Wilfrid, capture de production sous les yeux : « PROJEKTE & NACHTRÄGE (8)
+//  le propriétaire, capture de production sous les yeux : « PROJEKTE & NACHTRÄGE (8)
 //  doit être mieux formaté. » Ce que l'écran montrait, huit fois :
 //
 //      📁 P-TEST8-A Netzabriss  [P-TEST8]          0 Schichten · 0.0 h
@@ -86,7 +86,7 @@ describe("① les heures sortent en allemand — le point décimal a disparu", (
     const html = rendre();
     expect(html).toContain("12,5 h");
     expect(html).toContain("0,0 h");           // le projet sans Ist
-    expect(html, "c'est exactement ce que Wilfrid a photographié")
+    expect(html, "c'est exactement ce que le propriétaire a photographié")
       .not.toMatch(/\d\.\d\s*h\b/);
   });
 

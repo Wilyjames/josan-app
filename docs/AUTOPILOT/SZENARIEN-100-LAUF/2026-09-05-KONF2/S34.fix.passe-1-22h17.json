@@ -42,7 +42,7 @@
       "reste": "À reprendre au prochain passage écran (la sonde peut jouer le chemin ci-dessus de bout en bout avec les seuls profils Dispo)."
     },
     {
-      "was": "RÈGLE D'ARGENT À TRANCHER PAR WILFRID — faut-il une CLOCHE, et pas seulement une boîte, un toast et une trace ?",
+      "was": "RÈGLE D'ARGENT À TRANCHER PAR LE PROPRIÉTAIRE — faut-il une CLOCHE, et pas seulement une boîte, un toast et une trace ?",
       "detail": "Le compte part avec l'écran : qui clique le lit, personne n'est réveillé le lendemain. Chiffré sur le témoin de S33/S34 : 5 Schichten × 7,5 h net × 18,20 €/h ≈ 682,50 € qui n'entrent nulle part tant que personne ne les inscrit — et plus rien, après le retrait, ne rappelle qu'elles existent. La maison a déjà le destinataire (`dispo:einsatzleiter`, celui de la Klärung) et le motif traduit.",
       "reste": "Proposition : une cloche par départ dont le compte est > 0, texte « N Schichten nicht bestätigt — Lohn vorläufig », cible `dispo:einsatzleiter` + `dispo:lohn`. NON CONSTRUITE : une cloche neuve est une décision d'argent, pas un correctif d'agent (même raison que le n°236 opposé à un montant dans la Klärung)."
     },

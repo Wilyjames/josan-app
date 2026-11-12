@@ -436,7 +436,7 @@ celui de ce brief : la version complète est sur `claude/lauf4-m3-phase-d-d97f3c
 
 ## 13. Hors de ce poste : trois options, et une limite qui ne se comble pas
 
-Trois chemins de la machine de Wilfrid étaient codés en dur et empêchaient la
+Trois chemins de la machine de le propriétaire étaient codés en dur et empêchaient la
 passe de démarrer ailleurs. Deux sont devenus des options ; la troisième est une
 limite, et elle doit être **pesée et écrite**, pas comblée.
 
@@ -469,7 +469,7 @@ désormais cette commande.
 ### Les états de session ne voyagent pas, et c'est une limite assumée
 
 Un `storageState` porte des **jetons d'authentification**. Ce sont les
-identifiants de Wilfrid, **pas une ressource de test** : une fenêtre à qui on en
+identifiants de le propriétaire, **pas une ressource de test** : une fenêtre à qui on en
 prêterait un agirait sous son identité, sur une base réelle, hors de sa propre
 autorisation. **Le dossier du cloud a refusé qu'on lui en prête, et ce refus
 était juste.** Ce brief ne prévoit donc **aucun transport d'état**, et

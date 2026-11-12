@@ -1,5 +1,5 @@
 // 09.11.2026 · FIX-TEAM — AUDIT DE PARITÉ B3 (A 00:35Z) : « Mein Status » (ancien MaChatSchichten.jsx:248, ChatStatus.MeinStatus →
-// statusRepository.setzen) était absent de Team. Décision (ordre de Wilfrid : on tranche) : en tête de « Für dich », le coin du MA.
+// statusRepository.setzen) était absent de Team. Décision (ordre de le propriétaire : on tranche) : en tête de « Für dich », le coin du MA.
 //  ① Für dich rend le statut en tête ; ② TeamMaB1 lui passe le MeinStatus de l'ancien écran (même composant → même RPC) ;
 //  ③ MeinStatus garde ses gardes : Nur-Ansicht → rien ; sans compte MA (RPC muette, dev local) → rien (comme avant).
 import { describe, it, expect } from "vitest";

@@ -6,7 +6,7 @@ train 3.**
 ## La décision, et elle renverse la mienne
 
 Consignes §0 bis, 23.10.2026 à 02 h 37 — **coordinateur cloud, par délégation**
-(et non les mots de Wilfrid : la distinction compte, et je l'avais déjà manquée
+(et non les mots de le propriétaire : la distinction compte, et je l'avais déjà manquée
 une fois dans l'autre sens aujourd'hui) :
 
 > tout mois dont une **nuit**, un **loyer** ou un **montant** change se demande
@@ -155,7 +155,7 @@ rouge d'abord.
 ## Ce que la porte faisait, et c'était déjà mieux que ses voisines
 
 Son commentaire du train 4 (`repository.js:681-684`, 18.10.2026, réparation
-ordonnée par Wilfrid sur `BEFUNDE-M4 « freigeben (Auszug) écrit le bis d'un
+ordonnée par le propriétaire sur `BEFUNDE-M4 « freigeben (Auszug) écrit le bis d'un
 séjour dans un mois CLOS sans refus »`) demandait **les deux bornes** — « celui
 de la fin qu'on écrit, et celui de la fin qu'elle remplace ». La plupart de ses
 voisines n'en demandent qu'une.
@@ -627,7 +627,7 @@ B** le prouve : `kaution` ajoutée aux champs d'argent, **① et ⑥ rougissent*
 
 ## LE GEL, ET CE QUI RESTE ÉCRIT POUR LA SUITE
 
-Ordre du coordinateur cloud reçu à 06 h 42 (mot de Wilfrid, peu d'usage
+Ordre du coordinateur cloud reçu à 06 h 42 (mot de le propriétaire, peu d'usage
 restant) : **arrêter après la porte en cours**, ne faire que **A15 ①** (les trois
 chaînes neuves dans les cinq langues) pour que la branche soit verte, puis
 s'arrêter.
@@ -866,7 +866,7 @@ propriétaire de la cascade (remonter le refus, ou une cloche).
 
 # PORTE ⑮ ÉTENDUE AU REPLI — `unterkunft.loeschen`, séjour ou pas (T6-U)
 
-**23.10.2026, campagne SIM5 lot T6-U, volet A.** DÉCISION DE WILFRID (« décide
+**23.10.2026, campagne SIM5 lot T6-U, volet A.** DÉCISION DE LE PROPRIÉTAIRE (« décide
 selon ton vorschlag », tranchée par la coordination) sur ce que la porte ⑮
 avait nommé sans l'élargir : on interdit aussi. L'esprit de la porte est « le
 Soll d'un mois clos ne bouge pas en silence » ; si la suppression change ce
@@ -928,7 +928,7 @@ août relisait son repli, la décision la refuse ; pour garder ce qu'elle mesura
 
 # CASCADE ⑯ — LE REFUS SE PROPAGE (T6-U)
 
-**23.10.2026, campagne SIM5 lot T6-U, volet B.** DÉCISION DE WILFRID (« décide
+**23.10.2026, campagne SIM5 lot T6-U, volet B.** DÉCISION DE LE PROPRIÉTAIRE (« décide
 selon ton vorschlag », tranchée par la coordination) sur ce que la porte ⑯
 avait nommé sans le toucher : le retrait d'un Mitarbeiter dont un séjour touche
 un mois clos est **refusé avec son motif** (le mois nommé), comme les portes

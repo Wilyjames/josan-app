@@ -155,11 +155,11 @@ describe("② Abzüge · la retenue mord sur le versement, jamais sur le coût",
 // ============================================================
 //  ③ LOHNART 2000 — UNE LIGNE PAR HOMME AU FICHIER, LE DÉTAIL À L'ÉCRAN
 //
-//  06.09.2026 — RESSERRÉ PAR LA DÉCISION 2 DE WILFRID : « Lohnart 2000 unique
+//  06.09.2026 — RESSERRÉ PAR LA DÉCISION 2 DE LE PROPRIÉTAIRE : « Lohnart 2000 unique
 //  au DATEV — une ligne, doctrine n°113 tient ; LE CAHIER SE CORRIGE »
 //  (docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md). Ce bloc mesurait la
 //  lecture du cahier S52 — « deux retenues, deux lignes 2000 » — sur laquelle
-//  une passe du 05.09 avait câblé le code. C'est la MÊME question que Wilfrid
+//  une passe du 05.09 avait câblé le code. C'est la MÊME question que le propriétaire
 //  avait tranchée le matin même sur S30, dans l'autre sens ; une décision
 //  prime le cahier, et l'oracle a été corrigé avec elle (ORAKEL-LOHN.json,
 //  `datev.abzug_zeilen`).

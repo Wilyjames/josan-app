@@ -1,5 +1,5 @@
 // ============================================================
-//  07.11.2026 · T2-a ÉTAPE 3 — Wilfrid v29/v30 (B 7z9i) et Team v28 / MA-App v10.
+//  07.11.2026 · T2-a ÉTAPE 3 — le propriétaire v29/v30 (B 7z9i) et Team v28 / MA-App v10.
 //  ① Baustellen d'abord, Abteilungen ensuite
 //  ② feuille « Anträge & Belege » : « Schicht & Baustelle », « Weitere Anträge » ;
 //     destinataire lu par einreichenAbteilungLabel ; « Hier im Chat » depuis un fil
@@ -53,7 +53,7 @@ describe("T2-a étape 3 · écran Team MA", () => {
     const ids = EINREICHEN_GRUPPEN.flatMap((g) => g.ids);
     expect([...ids].sort()).toEqual(EINREICHEN.map((e) => e.id).sort());
     const html = renderToStaticMarkup(<EinreichenBlatt onWahl={() => {}} />);
-    // Wilfrid 09.11.2026 (③) : un libellé à plusieurs destinataires porte « & » — échappé « &amp; » dans le HTML rendu.
+    // le propriétaire 09.11.2026 (③) : un libellé à plusieurs destinataires porte « & » — échappé « &amp; » dans le HTML rendu.
     for (const e of EINREICHEN) expect(html).toContain("→ " + einreichenAbteilungLabel(e.id).replace(/&/g, "&amp;"));
     expect(html).toContain("ton-verwaltung");
     expect(lies("../components/MaEinreichen.jsx")).not.toMatch(/ABTFORM|"→ (Verwaltung|Lohnbuchhaltung|Kraftstoff)"/);

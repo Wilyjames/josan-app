@@ -56,7 +56,7 @@
 //  ouvrir un Fall, ou seulement rester un avertissement de cellule ? Le
 //  n°149 a tranché de NOMMER sans CONDAMNER (« un logement peut
 //  légitimement servir deux chantiers voisins »). Faire du fait un cas
-//  à traiter est une décision de sens — Wilfrid tranche. Ce qui se
+//  à traiter est une décision de sens — le propriétaire tranche. Ce qui se
 //  mesure ici sans supposer : le compteur qui prétend dire combien de
 //  cas de logement sont ouverts ne regarde qu'UNE des trois formes du
 //  manque.

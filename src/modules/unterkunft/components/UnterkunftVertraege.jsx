@@ -312,7 +312,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 {/* ---- §5D : l'échéancier de CE contrat ---- */}
                 {eigene.length > 0 &&
                   <div className="table-scroll" style={{ marginTop: 8 }}>
-                    {/* 05.09.2026, ronde PREMIUM (loi L2 de Wilfrid) — SIX
+                    {/* 05.09.2026, ronde PREMIUM (loi L2 de le propriétaire) — SIX
                         COLONNES DONT QUATRE GESTES D'ARGENT. Sous 620 px
                         l'echeance devient une carte par mois
                         (`.tbl-karten`), chaque montant nomme par son

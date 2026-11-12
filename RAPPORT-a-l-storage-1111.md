@@ -34,10 +34,10 @@ Fichiers touchés : src/lib/storage.js, bancs neufs, 5 bancs existants portant s
 - S-INDEX-16 part src/supabase.js → A.l-supakv (`window.storage.schluesselPraefix`, clés seules).
 - F23/F27 signal pour `kv.readWeek` (src/data/repositories/planung.js) → A.l-f19 : `sGetStand().gefallen` (son `leseFehlerFuer` ne voit pas le 401).
 
-## Tranché sans Wilfrid (PROTOCOLE §5)
+## Tranché sans le propriétaire (PROTOCOLE §5)
 - P091-2 : relecture de fond (une lecture `app_state` par clé primaire par écriture du plan par la porte D9) plutôt qu'une fonction SQL neuve qui rendrait la version KV : aucune migration, aucun geste serveur. Par analogie avec EXT-19 (« valeur et version viennent ensemble du serveur »). Reste fermé en cas d'échec : un AUTRE qui écrit après la relecture → la saisie reste garée (cas ⑤) ; relecture tombée → rien ne part à l'aveugle (cas ⑥).
 - Limite connue, dite : si la page s'en va AVANT que la relecture de fond ait répondu, le dépôt part sans attente et se gare encore (fenêtre = un aller-retour réseau au lieu de toute la durée jusqu'à la lecture suivante). La fermer tout à fait demande que `plan_woche_schreiben_zeile` rende la version KV écrite (fonction SQL, schéma : décision de A).
-- PR-off-c-01 : H2-ter · 1 gare l'entrée au retour du compte parce que « sans `erw`, la valeur du collègue est écrasée sans regard » (PLAN H2-TER point 1). Avec `erw`, l'envoi conditionnel et la fusion protègent comme pour toute saisie hors ligne : elle repart seule (ordre de Wilfrid 16.10 / 22.10 cité dans OfflineLeiste.jsx:282-293 : « tout doit se faire automatiquement »). Rien n'est retiré à H2-ter pour les entrées sans version.
+- PR-off-c-01 : H2-ter · 1 gare l'entrée au retour du compte parce que « sans `erw`, la valeur du collègue est écrasée sans regard » (PLAN H2-TER point 1). Avec `erw`, l'envoi conditionnel et la fusion protègent comme pour toute saisie hors ligne : elle repart seule (ordre de le propriétaire 16.10 / 22.10 cité dans OfflineLeiste.jsx:282-293 : « tout doit se faire automatiquement »). Rien n'est retiré à H2-ter pour les entrées sans version.
 - PR-verw-c-09 : porte annoncée par le module (par analogie avec `zeilenTuerSetzen`), fermée en cas d'échec ; « Prüfen & senden » reste la sortie (la personne décide).
 - PR-off-l-01 : fonction avant lenteur (voir ligne 9).
 - F27 : lecture sœur plutôt que `sGet` qui lève (36 appels de `getFile`, la plupart sans `catch`).

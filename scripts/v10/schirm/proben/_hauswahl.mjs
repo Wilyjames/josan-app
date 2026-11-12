@@ -1,7 +1,7 @@
 // ============================================================
 //  08.10.2026 — LAUF 3 · LE SÉLECTEUR DE LA MAISON, POUR LES SONDES.
 //
-//  CE QUE WILFRID A DEMANDÉ, ET CE QUE LA MESURE A DIT. Clause 459 : « les
+//  CE QUE LE PROPRIÉTAIRE A DEMANDÉ, ET CE QUE LA MESURE A DIT. Clause 459 : « les
 //  listes de choix natives ne paraissent plus dans l'app ». Depuis, une
 //  liste de choix est une JosanWahl (src/modules/gemeinsam/JosanWahl.jsx) :
 //  un bouton `.jw-knopf` qui porte l'ancre, et une feuille `role="listbox"`

@@ -1,5 +1,5 @@
 // ============================================================
-//  R5 (06.11.2026, demande de Wilfrid relayée par le coordinateur) — LES
+//  R5 (06.11.2026, demande de le propriétaire relayée par le coordinateur) — LES
 //  COMPTES DISPO SANS NOM. « Tous ceux de dispo doivent avoir au moins un
 //  prénom. » Le fichier des noms (HORS dépôt, donné au lancement) :
 //  [{ profilId, email, name }].

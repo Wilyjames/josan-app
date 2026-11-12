@@ -7,7 +7,7 @@ ici. À relire avant chaque chaîne et chaque axe (I7).
 
 ---
 
-## RÈGLE (Wilfrid, 15.08) — vaut pour TOUT banc
+## RÈGLE (le propriétaire, 15.08) — vaut pour TOUT banc
 
     Deux étages dans le même fichier, sinon le banc ne ferme rien :
     UNIT (le module seul) + KETTE (les vrais voisins importés, une assertion
@@ -40,7 +40,7 @@ l'écrase.
 OUTIL ⭐ vue Mitarbeiter = sidebar master, groupe MITARBEITER-ANSICHT, cliquer
 le nom. AUCUNE SORTIE : on en ressort en rechargeant. Employé de test avec de
 vraies données : T4-MA-STORNO (KW 33 + KW 07/2027, 9 mouvements matériel,
-collègue Daniel Hebinger le dimanche). Onboarding : 62/69 salariés sont encore
+collègue Dorian Hellmann le dimanche). Onboarding : 62/69 salariés sont encore
 en premier lancement (`setupOk` absent) → Annie Begue le montre sans rien
 fabriquer.
 
@@ -72,7 +72,7 @@ Menus = `.side-grp-items button` ; écran actif = celui qui porte `.on`.
 ## Écran de connexion
 
 Le formulaire de connexion vit sous l'onglet **Disposition** de
-`https://josan-cockpit.de` (dit par Wilfrid le 15.08, **CONFIRMÉ à l'écran le
+`https://josan-cockpit.de` (dit par le propriétaire le 15.08, **CONFIRMÉ à l'écran le
 15.08** : un seul `<form>`, un seul champ `input[type=email]`
 `autocomplete=username` (placeholder « E-Mail ») et un seul
 `input[type=password]` `autocomplete=current-password` (placeholder
@@ -164,13 +164,13 @@ Le 15.08 j'ai écrit que le worker n'avait pas le droit d'exécuter
    créé**. Le coffre DPAPI est vide depuis le début.
 
 `setup-josan-credentials.ps1` appelle `Get-Credential` : une fenêtre Windows
-interactive. **Wilfrid seul peut la remplir** — le contrat m'interdit d'avoir le
+interactive. **le propriétaire seul peut la remplir** — le contrat m'interdit d'avoir le
 mot de passe dans mon contexte, et rien ne se contourne ici.
 
 LEÇON 35 — **« refusé » n'est pas un diagnostic.** Un message de permission
 arrête l'enquête trop tôt : j'ai signalé un droit manquant, et le droit était
 là. Tant qu'on n'a pas fait s'exécuter la commande, on ne sait pas ce qui
-bloque — et on fait attendre Wilfrid sur la mauvaise action.
+bloque — et on fait attendre le propriétaire sur la mauvaise action.
 
 ---
 
@@ -229,7 +229,7 @@ modifier chez elles.
     TEST 9 : dans les Stammdaten, 24 numéros sur 29 dorment encore au format
     `00…` et 5 au format `49…`. La porte (`waLink`) les rattrape tous, donc
     rien n'est cassé — mais le magasin reste mélangé. Le nettoyer toucherait
-    la donnée de personnes réelles : à décider avec Wilfrid, pas seul.
+    la donnée de personnes réelles : à décider avec le propriétaire, pas seul.
 
 ---
 

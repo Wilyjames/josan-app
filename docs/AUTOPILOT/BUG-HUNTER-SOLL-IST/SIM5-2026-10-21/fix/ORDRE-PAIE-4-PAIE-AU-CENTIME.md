@@ -1,7 +1,7 @@
 # ORDRE PAIE n°4 — « le calcul du lohn doit etre precis »
 
 **Ligne** O4 (paie et administration) · **branche** `sim5/korrektur-o4` · **22.10.2026**
-**Regle de Wilfrid**, 22 h 15, verifiee a la source : `CONSIGNES-SIM5.md` §0 bis l.272,
+**Regle de le propriétaire**, 22 h 15, verifiee a la source : `CONSIGNES-SIM5.md` §0 bis l.272,
 branche `sim5/kampagne`, commit `59a1a0f5c`. Exigence (1) de l'entree, citee :
 « **LA PAIE EST EXACTE AU CENTIME** […] toute difference, meme d'un centime, est un
 ECART (jamais arrondie dans l'autre sens). »
@@ -32,7 +32,7 @@ Et la somme : 980,00 € de brut pour les cinq (`GROSS-ALL`), 2 880 minutes paye
 **Un verdict « pas d'ecart » ne vaut que si le banc pouvait rougir.** C'est pourquoi le §3
 de la preuve existe : cinq mutations jetables du code de la maison, cinq rouges cibles,
 dont le seul qui compte vraiment — **un centime de trop dans le brut d'une Schicht fait
-rougir seize clauses**. La regle de Wilfrid est donc mesuree, pas supposee.
+rougir seize clauses**. La regle de le propriétaire est donc mesuree, pas supposee.
 
 ---
 
@@ -188,7 +188,7 @@ changement risque — c'est un changement qui demande un mot.
 **Ma clause ⑫ est VERTE et dit la verite** : elle mesure l'**ecart** (`toBe(1)` centime) au
 lieu de faire du defaut une loi. Le jour ou la decision tombe, elle rougit et pointe droit
 sur ce paragraphe ; on la passe alors a zero. Je n'ai cree aucun rouge sans un mot de
-Wilfrid, comme sa regle du 23.10 00 h 05 le demande.
+le propriétaire, comme sa regle du 23.10 00 h 05 le demande.
 
 ---
 
@@ -205,9 +205,9 @@ Aucune dependance ajoutee. Aucun droit touche. Aucune source de production modif
 
 ---
 
-## 7. L'ECART EST FERME — decision de Wilfrid, et les chiffres
+## 7. L'ECART EST FERME — decision de le propriétaire, et les chiffres
 
-**BLANC-O4-PAIE-04 est tranche.** Regle de Wilfrid du 21 h 12, citee dans la decision :
+**BLANC-O4-PAIE-04 est tranche.** Regle de le propriétaire du 21 h 12, citee dans la decision :
 « *la paie est exacte au centime ; toute difference, meme d'un centime, est un ECART,
 jamais arrondie dans l'autre sens* » — portee au §0 bis le 22.10 a 21 h 57 (`dc12e6590`),
 qui ouvre `src/lib/format.js` a O4 au titre du §9. Verifiee a la source avant d'y toucher.

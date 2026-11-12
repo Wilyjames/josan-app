@@ -99,7 +99,7 @@ dernière réponse réseau qui écrase les autres) et toutes les preuves dans
 de l'instrument : le rythme rejoué (quelques centaines de ms entre deux
 champs) est plausible pour une saisie humaine rapide ou une connexion lente.
 L'arbitrage (corriger vs. documenter comme limite connue) revient à
-Wilfrid/à la coordination.
+le propriétaire/à la coordination.
 
 Détail dans `ist/chapitre-05.json`.
 
@@ -158,7 +158,7 @@ viewport de `/antr`), commit dédié poussé séparément du reste. Comme pour
 le précédent du coordinateur, **l'historique n'est pas réécrit** (pas de
 force-push/rewrite sur une branche partagée sans mandat explicite) — les
 anciens blobs restent accessibles via `git log --all`/les commits
-antérieurs ; à signaler à d2/Wilfrid pour arbitrage si un nettoyage
+antérieurs ; à signaler à d2/le propriétaire pour arbitrage si un nettoyage
 d'historique est jugé nécessaire.
 
 ## Chapitre 8 — bilan (25 instances, S037-S041)
@@ -239,7 +239,7 @@ type ; une AU jointe verrouille la décision tant qu'elle n'a pas été ouverte
   message dans le formulaire). Deux sujets distincts, même résultat. Les
   exigences transverses « droits effectifs, pas un menu seul » et « erreurs
   visibles » sont l'une et l'autre en défaut, que l'intention soit de donner
-  ce droit au Teamleiter ou non — arbitrage à Wilfrid/la coordination.
+  ce droit au Teamleiter ou non — arbitrage à le propriétaire/la coordination.
   S044-M01/M03 restent NOT_RUN de ce fait (aucune décision Teamleiter
   démontrable) ; **M02** NOT_RUN (aucun cas préparé).
 
@@ -522,7 +522,7 @@ Reads ».** Aucun geste de connexion n'a donc pu être rejoué — ni pour
 mesurer, ni même pour reproduire le mur que d2 décrivait. Cette session ne
 peut pas, en l'état, ouvrir un compte sur `josan-app-staging.josan-cockpit.workers.dev` :
 c'est un réglage du conteneur, pas un défaut de Josan ni un refus de ma part.
-À lever à la coordination (ou par Wilfrid) avant toute reprise de mesure
+À lever à la coordination (ou par le propriétaire) avant toute reprise de mesure
 écran sur cette branche.
 
 ## Ce qui est livré ici, en attendant
@@ -611,7 +611,7 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
      /urlaubverw) avant tout geste, pas seulement avant toute capture.
    - Candidat de défaut chapitre 9 (Teamleiter : formulaire actif, écriture
      refusée en silence par le serveur — « Keine Berechtigung » capturée en
-     console, jamais montrée à l'écran) : à faire arbitrer par Wilfrid/la
+     console, jamais montrée à l'écran) : à faire arbitrer par le propriétaire/la
      coordination — pas à corriger de ma propre initiative.
    - Chapitre 8 : S037.P02/P03/P04 à rejouer par sujet (M02-M05, pas
      seulement Alice) ; S038-M01/M02/M03 (dépôt self-service frais) ; toute
@@ -621,7 +621,7 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
      une pièce jointe et un vrai aller-retour Chat.
    - Candidat de défaut chapitre 8 (dépôt Vorlage Urlaub qui ne persiste
      jamais, voir bilan du chapitre 8) : à faire arbitrer par
-     Wilfrid/la coordination — pas à corriger de ma propre initiative.
+     le propriétaire/la coordination — pas à corriger de ma propre initiative.
    - Chapitre 7 (S034/S035/S036) : à rejouer dès qu'un Wochenplan KW45
      existe pour M01-M05 dans ce staging (à vérifier avant de rejouer).
    - S023.P02/N02 : rattacher une vraie Baustelle du plan à l'un des trois
@@ -633,7 +633,7 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
      plus loin dans la campagne (dépendance du Wortlaut source lui-même).
    - Candidat de défaut (écritures rapprochées qui s'écrasent sur
      `app_state`, voir bilan du chapitre 5) : à faire arbitrer par
-     Wilfrid/la coordination — pas à corriger de ma propre initiative.
+     le propriétaire/la coordination — pas à corriger de ma propre initiative.
    - S017/S019 : contre-épreuve du motif de silence partagé (capture juste
      après Speichern, lire le DOM du formulaire au moment du remplissage).
    - S013/S014 (M03-M05), S016 (par instance), S022 : dépendent de S017 ou

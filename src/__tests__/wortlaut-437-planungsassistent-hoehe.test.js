@@ -1,5 +1,5 @@
 // ============================================================
-//  WORTLAUT 437 (07.10.2026, Wilfrid) : « le plannungsassistant ne doit pas
+//  WORTLAUT 437 (07.10.2026, le propriétaire) : « le plannungsassistant ne doit pas
 //  etre long en fonction des données.il doit avoir une taille normal..pour
 //  resoudre le probleme on peut scroller...faut pas que les infos le rende
 //  extrement long ».

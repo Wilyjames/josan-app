@@ -18,7 +18,7 @@
 //      Fahrgemeinschaft — tous écrits avant elle. Refuser là, c'était laisser
 //      tout cela à moitié fait.
 //
-//  DÉCISION DE WILFRID, 23.10.2026 (« décide selon ton vorschlag », tranchée
+//  DÉCISION DE LE PROPRIÉTAIRE, 23.10.2026 (« décide selon ton vorschlag », tranchée
 //  par la coordination, campagne SIM5 lot T6-U, volet B) : le retrait d'un
 //  Mitarbeiter dont un séjour touche un mois clos est REFUSÉ avec son motif
 //  (le mois nommé), comme les portes ⑬⑭⑮ — « tout ou rien », « un refus

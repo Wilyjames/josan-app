@@ -4,7 +4,7 @@
 //  POURQUOI CE BANC EXISTE. Les trois cas rejoues ici avaient ete ECARTES le
 //  02-03.09 par LECTURE du code (« aucun appelant ne peut le declencher »,
 //  « q.isError est structurellement inatteignable », « la garde est en
-//  amont »). Wilfrid n'accepte plus un verdict rendu a la lecture : chaque
+//  amont »). le propriétaire n'accepte plus un verdict rendu a la lecture : chaque
 //  etat denonce est ici REJOUE par les portes REELLES de l'app (repositories,
 //  logic, normaliseurs d'import) sur le magasin memoire, et le verdict est ce
 //  que la mesure rend — pas ce que le code semble promettre.

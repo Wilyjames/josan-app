@@ -8,7 +8,7 @@
 > apparence et fausse en réalité.
 >
 > **Source.** Les workflows sont dérivés de `docs/ANFORDERUNGEN-WORTLAUT.md`
-> (texte dicté par Wilfrid, document d'autorité). Aucun n'est inventé : chacun
+> (texte dicté par le propriétaire, document d'autorité). Aucun n'est inventé : chacun
 > renvoie à une exigence.
 >
 > **Colonne « Prüfung ».** État réel de la vérification au 24.07.2026 :

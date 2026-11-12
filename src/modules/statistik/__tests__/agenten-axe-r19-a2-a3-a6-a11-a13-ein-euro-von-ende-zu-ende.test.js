@@ -66,13 +66,13 @@ const gesamtKosten = (res) => Math.round(
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Statistiker" });
 });
 
 describe("R19 · A2 — un chiffre suivi de bout en bout (étalon n°286)", () => {
   it("les 1 200 € de la facture arrivent au chantier, à la ligne, à la somme et au CSV — le MÊME nombre", async () => {
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_A, akteur: "Wilfrid" });
+      baustelle: BAU_A, akteur: "le propriétaire" });
     const { zuordnungen } = await statistikRepository.uebersicht();
     // 1) la file du Statistiker
     const liste = kostenZuordnungListe({ kostenPositionen: [RECHNUNG], decisions: zuordnungen });
@@ -113,14 +113,14 @@ describe("R19 · A3 — le cycle de vie d'une facture (155, 34, étalon n°274)"
   });
 
   it("bestätigt puis re-zugeordnet : l'ancien chantier REND exactement ce que le nouveau REÇOIT", async () => {
-    await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "bestaetigt", akteur: "Wilfrid" });
+    await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "bestaetigt", akteur: "le propriétaire" });
     const avant = rechne((await statistikRepository.uebersicht()).zuordnungen);
     expect(zeile(avant, BAU_A).sonstige).toBe(1200);
     expect(zeile(avant, BAU_B).sonstige).toBe(0);
 
     // Le geste de l'étalon n°274 : la même facture change de chantier.
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_B, akteur: "Wilfrid" });
+      baustelle: BAU_B, akteur: "le propriétaire" });
     const apres = rechne((await statistikRepository.uebersicht()).zuordnungen);
     expect(zeile(apres, BAU_A).sonstige, "l'ancien chantier garde un euro qui ne lui appartient plus").toBe(0);
     expect(zeile(apres, BAU_B).sonstige).toBe(1200);
@@ -132,11 +132,11 @@ describe("R19 · A3 — le cycle de vie d'une facture (155, 34, étalon n°274)"
   it("archivée : la position supprimée emporte sa décision — aucun orphelin ne survit (A10)", async () => {
     const neu = await statistikRepository.eigeneKostenSpeichern({
       kategorie: "material", bezeichnung: "Kabel", betrag: 300, datum: "2026-07-09",
-      verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Wilfrid" });
+      verteilungsregel: "direkt", baustelle: BAU_A, akteur: "le propriétaire" });
     await statistikRepository.zuordnungSetzen({ kostenId: neu.id, status: "manuell",
-      baustelle: BAU_B, akteur: "Wilfrid" });
+      baustelle: BAU_B, akteur: "le propriétaire" });
     expect((await statistikRepository.uebersicht()).zuordnungen[neu.id]).toBeTruthy();
-    await statistikRepository.eigeneKostenLoeschen(neu.id, "Wilfrid", { grund: "Doppelt erfasst" });
+    await statistikRepository.eigeneKostenLoeschen(neu.id, "le propriétaire", { grund: "Doppelt erfasst" });
     const S = await statistikRepository.uebersicht();
     expect(S.eigeneKosten.find((x) => x.id === neu.id)).toBeFalsy();
     expect(S.zuordnungen[neu.id], "une décision sans son coût est un orphelin").toBeUndefined();
@@ -146,9 +146,9 @@ describe("R19 · A3 — le cycle de vie d'une facture (155, 34, étalon n°274)"
 describe("R19 · A11 — l'argent : ce territoire LIT, il ne CRÉE rien", () => {
   it("un coût refusé n'est pas perdu : il redevient pauschal, et la somme se conserve au centime", async () => {
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_A, akteur: "Wilfrid" });
+      baustelle: BAU_A, akteur: "le propriétaire" });
     const direkt = rechne((await statistikRepository.uebersicht()).zuordnungen);
-    await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "abgelehnt", akteur: "Wilfrid" });
+    await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "abgelehnt", akteur: "le propriétaire" });
     const abgelehnt = rechne((await statistikRepository.uebersicht()).zuordnungen);
     // même total, autre chemin : 1 200 € répartis au lieu d'être imputés
     expect(gesamtKosten(abgelehnt)).toBe(gesamtKosten(direkt));
@@ -178,22 +178,22 @@ describe("R19 · A11 — l'argent : ce territoire LIT, il ne CRÉE rien", () => 
 describe("R19 · A13 — la trace : chaque déplacement d'argent porte son homme (étalon n°273)", () => {
   it("les deux Zuordnungen successives laissent DEUX lignes, avec l'état d'avant et celui d'après", async () => {
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_A, akteur: "Wilfrid" });
+      baustelle: BAU_A, akteur: "le propriétaire" });
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_B, akteur: "Wilfrid" });
+      baustelle: BAU_B, akteur: "le propriétaire" });
     const log = (await verlaufListe("statistik")).filter((e) => e.aktion === "kosten_zuordnung");
     expect(log, "deux mouvements, deux lignes").toHaveLength(2);
     const deux = log.find((e) => String(e.nachher).includes(BAU_B));
     expect(deux.vorher, "le journal doit dire D'OÙ l'argent vient").toContain(BAU_A);
     expect(deux.nachher).toContain(BAU_B);
-    expect(deux.akteur).toBe("Wilfrid");
+    expect(deux.akteur).toBe("le propriétaire");
     expect(deux.rolle).toBe("Statistiker");
     expect(deux.ref).toBe("kp-1");
     expect(deux.ts).toMatch(/^\d{4}-\d{2}-\d{2}T/);
   });
 
   it("régler le modèle de coûts — un geste qui déplace une CATÉGORIE entière — se journalise aussi", async () => {
-    await statistikRepository.kostenmodellSetzen({ kategorie: "frei", wirkung: "pauschal_umsatz", akteur: "Wilfrid" });
+    await statistikRepository.kostenmodellSetzen({ kategorie: "frei", wirkung: "pauschal_umsatz", akteur: "le propriétaire" });
     const e = (await verlaufListe("statistik")).find((x) => x.aktion === "kostenmodell_gesetzt");
     expect(e).toBeTruthy();
     expect(e.vorher).toBeNull();
@@ -218,9 +218,9 @@ describe("R19 · A13 — la trace : chaque déplacement d'argent porte son homme
 describe("R19 · A6 et TRANSVERSAL-répétition — le même geste deux fois", () => {
   it("zuordner DEUX FOIS le même chantier : un seul état, un seul euro — jamais deux", async () => {
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_A, akteur: "Wilfrid" });
+      baustelle: BAU_A, akteur: "le propriétaire" });
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_A, akteur: "Wilfrid" });
+      baustelle: BAU_A, akteur: "le propriétaire" });
     const S = await statistikRepository.uebersicht();
     expect(Object.keys(S.zuordnungen), "155 : UNE facture, UNE autorité").toEqual(["kp-1"]);
     const res = rechne(S.zuordnungen);
@@ -236,10 +236,10 @@ describe("R19 · A6 et TRANSVERSAL-répétition — le même geste deux fois", (
   it("la même facture saisie deux fois reste DEUX positions distinctes — la fusion serait une perte", async () => {
     const a = await statistikRepository.eigeneKostenSpeichern({ kategorie: "frei",
       kategorieFrei: "Rechnungen", bezeichnung: "Rechnung R-0155", betrag: 500, datum: "2026-07-08",
-      verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Wilfrid" });
+      verteilungsregel: "direkt", baustelle: BAU_A, akteur: "le propriétaire" });
     const b = await statistikRepository.eigeneKostenSpeichern({ kategorie: "frei",
       kategorieFrei: "Rechnungen", bezeichnung: "Rechnung R-0155", betrag: 500, datum: "2026-07-08",
-      verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Wilfrid" });
+      verteilungsregel: "direkt", baustelle: BAU_A, akteur: "le propriétaire" });
     expect(a.id).not.toBe(b.id);
     const S = await statistikRepository.uebersicht();
     expect(S.eigeneKosten).toHaveLength(2);
@@ -278,7 +278,7 @@ describe("R19 · TRANSVERSAL — concurrence et intégrité (155 sous la course)
 
   it("intégrité : la décision écrite au magasin et le chiffre du tableau disent la MÊME Baustelle", async () => {
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_B, akteur: "Wilfrid" });
+      baustelle: BAU_B, akteur: "le propriétaire" });
     const S = await statistikRepository.uebersicht();
     const gespeichert = S.zuordnungen["kp-1"].baustelle;
     const gerechnet = kostenZuordnungListe({ kostenPositionen: [RECHNUNG], decisions: S.zuordnungen })[0].zielBaustelle;

@@ -207,7 +207,7 @@ describe("S66 ③ le Vorschlag confirme porte l'Erloes sur LA BONNE Baustelle", 
 //  ON NE TRANCHE PAS ICI. Couper la supposition par A-Nummer, ou la faire
 //  taire sur un refus, deplacerait de l'argent REEL sur la Rentabilitaet, le
 //  GfCockpit et l'export DATEV de toute la maison : c'est une regle de fond,
-//  elle revient a Wilfrid (rendue dans `offen`, avec ces chiffres). Le banc
+//  elle revient a le propriétaire (rendue dans `offen`, avec ces chiffres). Le banc
 //  n'affirme donc pas que c'est juste — il EPINGLE ce qui se passe, pour que
 //  la decision, quand elle viendra, se voie ici en rouge.
 // ============================================================

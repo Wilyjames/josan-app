@@ -10,7 +10,7 @@ et `LANCEMENT-CLOUD-LAUF-4.md` §5. Ce skill en est la forme courte : ne relis p
 longs documents à chaque train.
 
 ## Avant
-- Il n'y a qu'UNE poseuse : toi. Jamais la production (guichet, ordre de Wilfrid seul).
+- Il n'y a qu'UNE poseuse : toi. Jamais la production (guichet, ordre de le propriétaire seul).
 - Ne fusionne que ce que l'assistante de contrôle a dit « BON POUR TRAIN ».
 - UN BON SANS `devant` ET `derrière` N'EST PAS UN BON. Deux nombres, une commande :
   `git rev-list --left-right --count origin/v2-socle...<branche>` (gauche = `derrière`,
@@ -67,14 +67,14 @@ longs documents à chaque train.
 - Une branche qui fait tourner un rejeu (K2) ne monte pas.
 - **DEUX VALEURS D'UN MÊME CHAMP NE SONT PAS DEUX OPINIONS TANT QU'ON N'A PAS LU LEUR
   CHRONOLOGIE.** Avant de traiter un conflit comme un désaccord — et surtout avant de
-  l'escalader à Wilfrid — `git log -S'<la valeur>' --all -- <fichier>` : qui l'a écrite,
+  l'escalader à le propriétaire — `git log -S'<la valeur>' --all -- <fichier>` : qui l'a écrite,
   quand, et est-ce que l'une REMPLACE l'autre. **ESCALADER AU PROPRIÉTAIRE UNE DÉCISION
   QU'IL A DÉJÀ PRISE, C'EST LUI DEMANDER DE TRANCHER ENTRE LUI-MÊME ET UNE VERSION PÉRIMÉE
   DE LUI-MÊME.**
   (15.10 : deux fenêtres, moi compris, ont présenté `SIGNATURE_PHASE_B` comme deux
-  attestations concurrentes de Wilfrid — 590 / « je siigne sur exclusion-phase » contre
+  attestations concurrentes de le propriétaire — 590 / « je siigne sur exclusion-phase » contre
   591 / « je resigne  pour la phase B » — et l'ont portée chez lui. Mesure : `0a7d854a2`
-  à 01:12 pose 590 ; `03a453bdc` à **07:48, AUTEUR Wilfrid, au socle**, la REMPLACE, et
+  à 01:12 pose 590 ; `03a453bdc` à **07:48, AUTEUR le propriétaire, au socle**, la REMPLACE, et
   son propre message dit pourquoi — la garde `lignesSignees` avait périmé la première et
   fait redemander la seconde, « elle a fonctionné exactement comme écrite ». Une branche
   qui portait encore 590 avait seulement été coupée avant 07:48. **J'avais lu les deux
@@ -162,7 +162,7 @@ longs documents à chaque train.
      LA RÉSOLUTION         591 + champ vide         -> sans-empreinte, aucune accusation
      LE RÉFLEXE DE FUSION  591 + empreinte de 590   -> LISTE SUBSTITUÉE
      ```
-     Le troisième aurait fait imprimer à l'instrument que **Wilfrid a substitué la liste
+     Le troisième aurait fait imprimer à l'instrument que **le propriétaire a substitué la liste
      qu'il venait de signer** — une fausse accusation née de la résolution, portée par
      aucune des deux versions.
    - **CLASSE LES CONFLITS PAR LEURS STAGES, PAS A L'OEIL** — `git merge-tree --write-tree`
@@ -263,7 +263,7 @@ Il porte, en peu de lignes :
 - les rouges qui restent et leur propriétaire ;
 - le thermomètre en TRIPLET : `JOUBAR <n>/<total> (<%>) ; tête : ce commit (socle mesuré
   <hash>) ; instrument scripts/v10/lauf4/joubar.mjs` ;
-- « PRODUCTION : au guichet, sur l'ordre de Wilfrid seul. »
+- « PRODUCTION : au guichet, sur l'ordre de le propriétaire seul. »
 
 ## Économie
 - Ne jamais afficher un JSON fabriqué entier : une ligne par `tail -1` ou `node -e`.

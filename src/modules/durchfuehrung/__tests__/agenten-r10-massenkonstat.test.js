@@ -98,14 +98,14 @@ describe("R10 · A13 — le constat de masse commande la paie de trois personnes
   // cette règle-là. Ce que le défaut voulait — la trace nomme la personne, son
   // rôle et SA Schicht — se mesure ici sous la règle en vigueur.
   it("RÉPARÉ — et la trace nomme QUI a validé et QUELLE Schicht", async () => {
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "einsatzleiter" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "einsatzleiter" });
     try {
       await durchfuehrungRepository.alleDurchgefuehrt({
         tag: TAG, eintraege: drei, akteur: "Einsatzleitung" });
       const anna = (await durchEintraege())
         .find((e) => e.ref && e.ref.schichtKey === "b0:t0:p0");
       expect(anna).toBeTruthy();
-      expect(anna.akteur, "n°159 : la personne, pas le rôle").toBe("Wilfrid");
+      expect(anna.akteur, "n°159 : la personne, pas le rôle").toBe("le propriétaire");
       expect(anna.rolle, "et le rôle dans SA colonne").toBe("einsatzleiter");
       expect(anna.nachher).toBe("durchgefuehrt");
     } finally { setVerlaufAkteur(null); }

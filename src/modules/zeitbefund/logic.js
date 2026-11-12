@@ -432,7 +432,7 @@ export const tagInDerZukunft = (tag, heute) => {
 };
 /** P092-2 — LE SEUIL DE VRAISEMBLANCE D'UNE IST-ZEIT, en minutes brutes
  *  (de « von » à « bis », nuit comprise). DÉCISION n° 2 (coordinateur, sur
- *  ordre de Wilfrid, 11.11) : 14 h ; au-delà l'app POSE LA QUESTION avant
+ *  ordre de le propriétaire, 11.11) : 14 h ; au-delà l'app POSE LA QUESTION avant
  *  d'accepter, elle ne bloque pas ; le MÊME seuil pour toutes les saisies
  *  (bureau, Sakra, Mitarbeiter). Les profils du bureau confirment par
  *  `langBestaetigt` ; la saisie du Sakra et du Mitarbeiter n'est jamais

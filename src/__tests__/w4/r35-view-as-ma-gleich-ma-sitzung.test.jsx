@@ -124,7 +124,7 @@ async function schirm(w, reiter, extra = {}) {
   const props = {
     data: { weeks: [unpackWeek(w[WOCHE])], stammdaten: normSd(w["app:stammdaten"]) },
     name: NAME, wi: 0, hinweise: {}, conf: {}, lohn: [], qualis: [], ist: {}, verf: {}, ui: {},
-    //  06.11.2026, ordre de Wilfrid (hotfix Schicht) : la Schicht n'existe pour le Mitarbeiter qu'ENVOYÉE (state:wa).
+    //  06.11.2026, ordre de le propriétaire (hotfix Schicht) : la Schicht n'existe pour le Mitarbeiter qu'ENVOYÉE (state:wa).
     waState: { [`KW44_${NAME.toLowerCase()}`]: "2026-01-01T00:00:00.000Z" },
     antraege: [], msgs: [], anwesen: {}, psaq: {}, lnState: {},
     toast: noop, setWi: noop, updateWeek: noop, setAntraege: noop, setConf: noop, setMsgs: noop, setStammdaten: noop,

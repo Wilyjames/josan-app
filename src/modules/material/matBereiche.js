@@ -13,7 +13,7 @@ export const MAT_BEREICHE = Object.freeze([
   { id: "lager", icon: "box", titel: "Lager & Bestand", unter: "Bestand, Radar und der Abgleich mit dem Lager.", segs: ["bestand", "abgleich"] },
   { id: "analyse", icon: "chart", titel: "Lage & Verbrauch", unter: "Wo das Material ist, was verbraucht wird, was es kostet.", segs: ["verbrauch", "lage"] },
   { id: "verfolgung", icon: "qr", titel: "QR-Verfolgung & Verlauf", unter: "Scans, Bewegungen und der Verlauf jeder Position.", segs: ["verfolgung", "verlauf"] },
-  // 10.11.2026 · Wilfrid : « le matériel qu'on prend parfois ne nous appartient pas » — le matériel LOUÉ,
+  // 10.11.2026 · le propriétaire : « le matériel qu'on prend parfois ne nous appartient pas » — le matériel LOUÉ,
   // ses coûts et son retour au loueur (miete.js). Un Bereich NEUF ; aucun des huit Reiter ne bouge.
   { id: "miete", icon: "vertrag", titel: "Mietmaterial", unter: "Gemietetes Material: Kosten, Nutzungsdauer und Rückgabe an den Vermieter.", segs: ["miete"] },
 ]);

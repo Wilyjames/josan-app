@@ -2,7 +2,7 @@
 //  DÉFAUT n°463 — L'INVITATION N'AVAIT PAS DE CHEMIN DE RETOUR, ET LA
 //  VERWALTUNG TENAIT LE DOSSIER SANS LA CLÉ.
 //
-//  Wortlaut 390 (07.10.2026, Wilfrid) : « tu update les droit du profil
+//  Wortlaut 390 (07.10.2026, le propriétaire) : « tu update les droit du profil
 //  verwaltung .. il doit avoir la possibilité d inviter les mitarbeiter ...
 //  seleulement les mitarbeiters..pas les gerants des profils ».
 //  Wortlaut 391, le même jour : « ca c est bloquer parceque j ai invité

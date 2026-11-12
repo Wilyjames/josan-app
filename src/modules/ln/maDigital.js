@@ -1,7 +1,7 @@
 // ============================================================
 //  REV-LN 1111 · P002-4 — « digital erfasst ✓ » du Mitarbeiter.
 //
-//  DÉCISION n° 5 (ordre de Wilfrid, 11.11) : « digital » est ADMIS. La porte
+//  DÉCISION n° 5 (ordre de le propriétaire, 11.11) : « digital » est ADMIS. La porte
 //  serveur (app_state_ln_ma_inhalt_garde) l'admet dès que les migrations
 //  20261111306000 + 20261111306100 sont posées, sauf frein
 //  `read_from["ln_ma_digital"] = "aus"`. Avant la pose (porte absente) ou

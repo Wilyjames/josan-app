@@ -2,7 +2,7 @@
 //  CLAUSES 416 ET 419 . LOT A A D, LA LOGIQUE PURE.
 //  « le repere general c est l estimation de la consommation pour le woche
 //  qui s update en temps reels..et chaque montant envoyé se defalque sur
-//  l estimation du woche pour avoir un suivie reel » (Wilfrid, CEO, 07.10.2026)
+//  l estimation du woche pour avoir un suivie reel » (le propriétaire, CEO, 07.10.2026)
 // ============================================================
 import { describe, it, expect } from "vitest";
 import {

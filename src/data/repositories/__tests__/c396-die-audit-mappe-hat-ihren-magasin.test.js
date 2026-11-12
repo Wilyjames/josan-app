@@ -2,7 +2,7 @@
 //  08.10.2026 · CLAUSE 396 — LE MAGASIN DE L'AUDIT-MAPPE, ET Q7 DANS LA
 //  PRÉPARATION.
 //
-//  Wilfrid : « non inclues les lots Les lots Q5, Q6 et Q7 dans ce deploiement
+//  le propriétaire : « non inclues les lots Les lots Q5, Q6 et Q7 dans ce deploiement
 //  ci ». Restaient l'écran de l'Audit-Mappe et son magasin, et le branchement
 //  de Q7 dans la préparation. Ce banc garde le magasin et le branchement :
 //   ① la Mappe se garde (clé, forme vide, sauvegarde et sortie d'usine) ;

@@ -23,7 +23,7 @@
 //  forme (a) est la bonne ici : elle sépare le même envoi livré deux fois de
 //  deux envois voulus.
 //
-//  LA CORRECTION, forme (a) tranchée par Wilfrid le 14.10.2026 : la porte prend
+//  LA CORRECTION, forme (a) tranchée par le propriétaire le 14.10.2026 : la porte prend
 //  la clef de l'envoi (`src/modules/fuhrpark/repository.js:1070`) et rend la
 //  demande déjà écrite quand la clef a déjà été vue — sans erreur rendue à
 //  l'appelant, sans seconde cloche. Le premier envoi fait foi.

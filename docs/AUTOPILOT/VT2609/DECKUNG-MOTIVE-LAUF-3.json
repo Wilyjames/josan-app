@@ -1562,7 +1562,7 @@
  {
   "id": "klausel:196",
   "art": "klausel",
-  "titel": "LE VERLAUF EST REMIS À ZÉRO. Wilfrid, le 12.09.2026 : « VERLAUF — WER HAT WAS GETAN - zurucksetzen ce verlauf ». L'écran Verlauf lit deux clés, `state:eventlog` (fenêtre vive) et `state:eventlog_archiv` (archives) ; la r",
+  "titel": "LE VERLAUF EST REMIS À ZÉRO. le propriétaire, le 12.09.2026 : « VERLAUF — WER HAT WAS GETAN - zurucksetzen ce verlauf ». L'écran Verlauf lit deux clés, `state:eventlog` (fenêtre vive) et `state:eventlog_archiv` (archives) ; la r",
   "motif": "ausgeschlossen",
   "decision": "concept §11 point 5",
   "texte": "Le Verlauf remis à zéro. Le geste existe sous la Diagnose du Master (« Alle System- und Materialprotokolle endgültig leeren »), mais l'effacer pendant le lauf DÉTRUIRAIT le journal des actes que le lauf produit, et qui est sa preuve. Comme le Werksreset et le cleanup, il reste hors du lauf. La LECTURE du Verlauf, elle, est jouée en T14 ⑥."
@@ -1608,14 +1608,14 @@
  {
   "id": "klausel:210",
   "art": "klausel",
-  "titel": "LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE WILFRID. C'est le « mot » que le n°209 exigeait. Comme son accord porte sur une RECOMMANDATION, celle-ci est écrite ici, sans quoi la clause ne dirait pas ce à quoi il a d",
+  "titel": "LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE LE PROPRIÉTAIRE. C'est le « mot » que le n°209 exigeait. Comme son accord porte sur une RECOMMANDATION, celle-ci est écrite ici, sans quoi la clause ne dirait pas ce à quoi il a d",
   "motif": "prozess",
   "texte": "Ordre de remettre le sol du staging à zéro en septembre. Le LAUF 3 fait l'inverse par la clause 480 (aucune nouvelle donnée) : rien à jouer."
  },
  {
   "id": "klausel:210bis",
   "art": "klausel",
-  "titel": "L'ACTE A PRÉCÉDÉ LE MOT, ET CELA SE CONSIGNE. Le semis du staging a été LANCÉ avant que l'accord de Wilfrid (n°210) ne parvienne à la fenêtre qui réalise. Elle l'avait déduit d'une phrase de lui, « crée le contexte pour ",
+  "titel": "L'ACTE A PRÉCÉDÉ LE MOT, ET CELA SE CONSIGNE. Le semis du staging a été LANCÉ avant que l'accord de le propriétaire (n°210) ne parvienne à la fenêtre qui réalise. Elle l'avait déduit d'une phrase de lui, « crée le contexte pour ",
   "motif": "prozess",
   "texte": "Seconde marque de la clause 210 : l'acte a précédé le mot, et cela se consigne. Un constat de méthode sur un semis de septembre."
  },
@@ -1650,7 +1650,7 @@
  {
   "id": "klausel:214",
   "art": "klausel",
-  "titel": "LE SEMIS COUVRE TOUS LES ASPECTS, PAS SEULEMENT CE QU'ON A SOUS LA MAIN. La question de Wilfrid corrige une vue trop étroite : j'avais compté les quatre-vingt-dix clefs « state: » et rien d'autre. Mesuré le même jour, le",
+  "titel": "LE SEMIS COUVRE TOUS LES ASPECTS, PAS SEULEMENT CE QU'ON A SOUS LA MAIN. La question de le propriétaire corrige une vue trop étroite : j'avais compté les quatre-vingt-dix clefs « state: » et rien d'autre. Mesuré le même jour, le",
   "motif": "prozess",
   "texte": "Le semis couvre tous les couloirs, pas seulement les clefs state: — une règle de semis."
  },
@@ -1685,7 +1685,7 @@
  {
   "id": "klausel:217",
   "art": "klausel",
-  "titel": "LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX DÉCISIONS DE WILFRID DU 12.09.2026. AVERTISSEMENT SUR LA FORME. Ces deux décisions ne sont pas une dictée. La question a été posée par écrit, avec deux ré",
+  "titel": "LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX DÉCISIONS DE LE PROPRIÉTAIRE DU 12.09.2026. AVERTISSEMENT SUR LA FORME. Ces deux décisions ne sont pas une dictée. La question a été posée par écrit, avec deux ré",
   "motif": "ausgeschlossen",
   "decision": "217",
   "texte": "La sortie d'usine : irréversible, jamais jouée en test ([[werksreset-portee]]). Le geste existe à l'écran sous la Diagnose du Master et reste BLOCKED avec ce motif."
@@ -1815,7 +1815,7 @@
  {
   "id": "klausel:288",
   "art": "klausel",
-  "titel": "IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y EN A JAMAIS EU. La demande de Wilfrid était, et reste, une seule chose : QUELLES RÉFORMES FAIRE DANS L'APP pour tenir les dix-neuf points. Rien d'autre.",
+  "titel": "IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y EN A JAMAIS EU. La demande de le propriétaire était, et reste, une seule chose : QUELLES RÉFORMES FAIRE DANS L'APP pour tenir les dix-neuf points. Rien d'autre.",
   "motif": "prozess",
   "texte": "Il n'y a aucune déclaration à envoyer à la Deutsche Bahn : la phase G produit des réformes de code, pas une lettre."
  },
@@ -1887,12 +1887,12 @@
   "art": "klausel",
   "titel": "LE PUSH VIT DANS LES DEUX MONDES, ET LES DEUX MONDES SONT STRICTEMENT IDENTIQUES, CODE ET SCHÉMA. Trois choses en découlent. ① La chaîne push et son horloge se posent dans les deux mondes, dans cet ordre et par la main d",
   "motif": "prozess",
-  "texte": "La chaîne push et son horloge se posent dans les deux mondes, par la main de Wilfrid : une migration et un déploiement."
+  "texte": "La chaîne push et son horloge se posent dans les deux mondes, par la main de le propriétaire : une migration et un déploiement."
  },
  {
   "id": "klausel:301",
   "art": "klausel",
-  "titel": "TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON LA PROPOSITION DE LA FENÊTRE 1 ; LE TRAVAIL NE S'ARRÊTE PLUS POUR ATTENDRE WILFRID ; ET LES COMMANDES SUR LES MONDES SONT LA MAIN DE LA FENÊTRE 1. Trois ",
+  "titel": "TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON LA PROPOSITION DE LA FENÊTRE 1 ; LE TRAVAIL NE S'ARRÊTE PLUS POUR ATTENDRE LE PROPRIÉTAIRE ; ET LES COMMANDES SUR LES MONDES SONT LA MAIN DE LA FENÊTRE 1. Trois ",
   "motif": "prozess",
   "texte": "Toute question ouverte se tranche selon la proposition de la fenêtre 1 : une règle de décision."
  },
@@ -1935,7 +1935,7 @@
  {
   "id": "klausel:311",
   "art": "klausel",
-  "titel": "TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À L'ORDINATEUR ET AU TÉLÉPHONE. Le jugement est de Wilfrid et il porte sur tout : les écrans programmés depuis lundi sont laids aux deux largeurs. Ce ne son",
+  "titel": "TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À L'ORDINATEUR ET AU TÉLÉPHONE. Le jugement est de le propriétaire et il porte sur tout : les écrans programmés depuis lundi sont laids aux deux largeurs. Ce ne son",
   "motif": "prozess",
   "texte": "Tout ce qui est né depuis le 28.09 est redessiné d'urgence : un ordre de travail, dont le résultat est mesuré par la passe d'expérience de l'acte 3."
  },
@@ -1970,7 +1970,7 @@
  {
   "id": "klausel:321",
   "art": "klausel",
-  "titel": "LE CONCEPT DU JOSAN-ASSISTENT PASSE EN VERSION 2, ÉCRITE EN PROFONDEUR, POUR TOUS LES PROFILS. Ici la version 2 est demandée par Wilfrid lui-même, donc la clause 274 ne la refuse pas : c'est elle qui fait foi. Elle ne re",
+  "titel": "LE CONCEPT DU JOSAN-ASSISTENT PASSE EN VERSION 2, ÉCRITE EN PROFONDEUR, POUR TOUS LES PROFILS. Ici la version 2 est demandée par le propriétaire lui-même, donc la clause 274 ne la refuse pas : c'est elle qui fait foi. Elle ne re",
   "motif": "teil-von",
   "cible": "klausel:319",
   "texte": "La version 2 du concept de l'Assistant : ce qu'elle produit à l'écran est le module Assistent et sa couche, joués par la chaîne T12."
@@ -2030,7 +2030,7 @@
   "art": "klausel",
   "titel": "LE SERVEUR SMTP DE LA PRODUCTION SE CORRIGE, POUR QUE LES COURRIELS PARTENT.",
   "motif": "prozess",
-  "texte": "Le serveur SMTP de la production se corrige : un réglage de production, à la main de Wilfrid."
+  "texte": "Le serveur SMTP de la production se corrige : un réglage de production, à la main de le propriétaire."
  },
  {
   "id": "klausel:340",
@@ -2183,9 +2183,9 @@
  {
   "id": "klausel:388",
   "art": "klausel",
-  "titel": "WILFRID DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI.",
+  "titel": "LE PROPRIÉTAIRE DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI.",
   "motif": "prozess",
-  "texte": "Wilfrid dort, le travail continue jusqu'à la fin : une autorisation de travail."
+  "texte": "le propriétaire dort, le travail continue jusqu'à la fin : une autorisation de travail."
  },
  {
   "id": "klausel:392",
@@ -2197,9 +2197,9 @@
  {
   "id": "klausel:394",
   "art": "klausel",
-  "titel": "AUCUNE COMMANDE N'EST LAISSÉE À WILFRID : CETTE FENÊTRE CORRIGE TOUT ELLE-MÊME ET DÉPLOIE. WILFRID EST CONNECTÉ ET APPROUVE D'UN CLIC CE QUI DOIT L'ÊTRE.",
+  "titel": "AUCUNE COMMANDE N'EST LAISSÉE À LE PROPRIÉTAIRE : CETTE FENÊTRE CORRIGE TOUT ELLE-MÊME ET DÉPLOIE. LE PROPRIÉTAIRE EST CONNECTÉ ET APPROUVE D'UN CLIC CE QUI DOIT L'ÊTRE.",
   "motif": "prozess",
-  "texte": "Aucune commande n'est laissée à Wilfrid, la fenêtre corrige et déploie : un déploiement."
+  "texte": "Aucune commande n'est laissée à le propriétaire, la fenêtre corrige et déploie : un déploiement."
  },
  {
   "id": "klausel:398",
@@ -2213,7 +2213,7 @@
   "art": "klausel",
   "titel": "LA VERWALTUNG INVITE LES MITARBEITER, ET LE SERVEUR L'ACCEPTE.",
   "motif": "prozess",
-  "texte": "La Verwaltung invite et le SERVEUR l'accepte : ce qui manque est le DÉPLOIEMENT de la fonction serveur admin-accounts, geste réservé à Wilfrid (concept §11). L'écran, lui, est joué par le geste des comptes (clauses 390 et 391)."
+  "texte": "La Verwaltung invite et le SERVEUR l'accepte : ce qui manque est le DÉPLOIEMENT de la fonction serveur admin-accounts, geste réservé à le propriétaire (concept §11). L'écran, lui, est joué par le geste des comptes (clauses 390 et 391)."
  },
  {
   "id": "klausel:415",
@@ -2225,7 +2225,7 @@
  {
   "id": "klausel:426",
   "art": "klausel",
-  "titel": "LE WOCHENPLAN RAFFINÉ EST ACCEPTÉ PAR WILFRID. La finition des clauses 421 à 425 (bandeau par ligne, contrôles discrets, un seul liseré rouge, jours vides sans cadre, émojis gardés, outils dans le Kasten) est le niveau d",
+  "titel": "LE WOCHENPLAN RAFFINÉ EST ACCEPTÉ PAR LE PROPRIÉTAIRE. La finition des clauses 421 à 425 (bandeau par ligne, contrôles discrets, un seul liseré rouge, jours vides sans cadre, émojis gardés, outils dans le Kasten) est le niveau d",
   "motif": "teil-von",
   "cible": "klausel:425",
   "texte": "Le Wochenplan raffiné est accepté : la finition elle-même (clauses 421 à 425) est mesurée par la passe d'expérience."
@@ -2275,7 +2275,7 @@
  {
   "id": "klausel:445",
   "art": "klausel",
-  "titel": "L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE WILFRID : ELLE PORTE LA VIE DIVINE ; CEUX QUI SONT EN CONTACT AVEC ELLE DOIVENT GUÉRIR ET ÊTRE TOUCHÉS PAR LA LUMIÈRE DU CHRIST ; LE SAINT-ESPRIT DE JÉSUS-",
+  "titel": "L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE LE PROPRIÉTAIRE : ELLE PORTE LA VIE DIVINE ; CEUX QUI SONT EN CONTACT AVEC ELLE DOIVENT GUÉRIR ET ÊTRE TOUCHÉS PAR LA LUMIÈRE DU CHRIST ; LE SAINT-ESPRIT DE JÉSUS-",
   "motif": "ausgeschlossen",
   "decision": "446 ②",
   "texte": "La consécration de l'application. La clause 446 ② tranche : AUCUNE parole ni signe à l'écran. Il n'y a donc rien à jouer, et c'est la décision elle-même qui le dit."
@@ -2425,9 +2425,9 @@
  {
   "id": "klausel:491",
   "art": "klausel",
-  "titel": "LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES PROFILS, ET LES VIDÉOS SONT REMISES À WILFRID ICI, EN TÉLÉCHARGEMENT.",
+  "titel": "LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES PROFILS, ET LES VIDÉOS SONT REMISES À LE PROPRIÉTAIRE ICI, EN TÉLÉCHARGEMENT.",
   "motif": "prozess",
-  "texte": "Le film du Mitarbeiter ne va PAS dans l'app : il est retiré des profils et remis à Wilfrid en téléchargement. La clause ÔTE un écran au lieu d'en poser un ; il n'y a donc rien à jouer, et c'est la clause elle-même qui le dit."
+  "texte": "Le film du Mitarbeiter ne va PAS dans l'app : il est retiré des profils et remis à le propriétaire en téléchargement. La clause ÔTE un écran au lieu d'en poser un ; il n'y a donc rien à jouer, et c'est la clause elle-même qui le dit."
  },
  {
   "id": "klausel:492",
@@ -2460,15 +2460,15 @@
  {
   "id": "klausel:498",
   "art": "klausel",
-  "titel": "L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR WILFRID : « C est top ».",
+  "titel": "L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR LE PROPRIÉTAIRE : « C est top ».",
   "motif": "teil-von",
   "cible": "klausel:495",
-  "texte": "L'écran Mitarbeiter au téléphone redessiné est VALIDÉ par Wilfrid (« C est top »). La validation n'est pas un acte de plus : l'écran lui-même est la clause 495, mesurée par la passe d'expérience de l'acte 3 (téléphone vertical à 375 px)."
+  "texte": "L'écran Mitarbeiter au téléphone redessiné est VALIDÉ par le propriétaire (« C est top »). La validation n'est pas un acte de plus : l'écran lui-même est la clause 495, mesurée par la passe d'expérience de l'acte 3 (téléphone vertical à 375 px)."
  },
  {
   "id": "klausel:499",
   "art": "klausel",
-  "titel": "LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET IL SERT À L UNTERWEISUNG DES MITARBEITER PAR WHATSAPP.",
+  "titel": "LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À LE PROPRIÉTAIRE ICI EN TÉLÉCHARGEMENT, ET IL SERT À L UNTERWEISUNG DES MITARBEITER PAR WHATSAPP.",
   "motif": "prozess",
   "texte": "Le film n'est dans aucune chaîne, il n'entre pas dans l'app et sert à l'Unterweisung par WhatsApp : un ordre de diffusion, hors de l'app."
  },
@@ -2518,7 +2518,7 @@
  {
   "id": "klausel:506",
   "art": "klausel",
-  "titel": "LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE WILFRID ; 505 EST LEVÉE.",
+  "titel": "LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE LE PROPRIÉTAIRE ; 505 EST LEVÉE.",
   "motif": "prozess",
   "texte": "Le film se fait par un agent Fable 5.1 piloté depuis la coordination, et 505 est levée : une coordination d'agents."
  },
@@ -2562,8 +2562,8 @@
  {
   "id": "klausel:517",
   "art": "klausel",
-  "titel": "LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN.",
+  "titel": "LA SEITENABDECKUNG CONTINUE, PUIS LE PROPRIÉTAIRE TESTE SUR L ÉCRAN.",
   "motif": "prozess",
-  "texte": "La Seitenabdeckung continue, puis Wilfrid teste à l'écran : un ordre de travail et une vérification humaine, pas un geste du lauf."
+  "texte": "La Seitenabdeckung continue, puis le propriétaire teste à l'écran : un ordre de travail et une vérification humaine, pas un geste du lauf."
  }
 ]

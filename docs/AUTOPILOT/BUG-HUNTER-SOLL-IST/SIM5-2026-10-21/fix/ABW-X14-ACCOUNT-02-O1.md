@@ -2,7 +2,7 @@
 
 **Ligne :** O1 (la coque) · **branche :** `sim5/korrektur-o1` · **le :** 22.10.2026
 **Reçu de :** O2, par `ROUTAGE.jsonl` (deux entrées, recettes exactes, posées le 22.10)
-**Décision qui commande :** Wilfrid, 21.10.2026 au soir, **lecture (c)** — `josan:anzeige`
+**Décision qui commande :** le propriétaire, 21.10.2026 au soir, **lecture (c)** — `josan:anzeige`
 et `josan:navigation` se cloisonnent **par compte, sur l'appareil**.
 
 ---

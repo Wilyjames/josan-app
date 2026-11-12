@@ -70,14 +70,14 @@ async function zeigerPose() {
   await dokumentregisterRepository.ablegen({ wurzel: WURZEL, titel: "Mesure GS-0", art: "rechnung" }, { von: "GS-0" });
   const r = await dokumentregisterZeigerRepository.zeigerSetzen(
     { wurzel: WURZEL, ziel: { art: "kasten", id: "VT2609-B01" }, rolle: "weistNach", herkunft: "hand" },
-    { von: "Wilfrid Nya" });
+    { von: "le propriétaire" });
   expect(r.refus).toBe(undefined);
   return r.id;
 }
 const fermer = (id) => dokumentregisterZeigerRepository.zeigerSchliessen(id,
-  { von: "Wilfrid Nya", grund: "LAUF 4, essai : zuordnung zurückgenommen" });
+  { von: "le propriétaire", grund: "LAUF 4, essai : zuordnung zurückgenommen" });
 const ouvrir = (id) => dokumentregisterZeigerRepository.zeigerWiederOeffnen(id,
-  { von: "Wilfrid Nya", grund: "LAUF 4, essai : wieder geöffnet" });
+  { von: "le propriétaire", grund: "LAUF 4, essai : wieder geöffnet" });
 
 beforeEach(async () => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];

@@ -79,7 +79,7 @@ level security`, `security definer`, `app_state_bereich_standard`, `app_state_sc
 | 3 · `20261023040000` (korrektur-perf) | **aucune dans le corps SQL** — une première version en posait un (`grant execute` sur sa propre fonction), retiré avant cette livraison (T2, Istzeiten) : une fonction de déclencheur n'en a pas besoin, Postgres l'invoque pour son propre compte | — (le déclencheur neuf ne crée, ne change ni ne retire aucune policy ; le prédicat RLS existant `app_state_schreibbar` continue seul de juger l'écriture de la clé) | — (la fonction est `security definer`, comme le déclencheur-précédent `app_state_override_uebernehmen` du même fichier de départ ; aucun profil ne gagne ni ne perd un domaine — elle REFUSE un geste qu'un profil pouvait faire avant, elle ne lui en donne aucun) | **libre** — prouvé sur le TEXTE du fichier (cas ⑨ du banc), pas sur les privilèges par défaut de Postgres |
 
 **Les trois sont donc libres au sens de cette condition : aucune n'a besoin d'un mot de
-Wilfrid sur un droit de profil**, contrairement à la n° 7 du train 3 (QM/Nachfassen). La n° 3
+le propriétaire sur un droit de profil**, contrairement à la n° 7 du train 3 (QM/Nachfassen). La n° 3
 RESSERRE un geste (elle ajoute un refus là où il n'y en avait aucun) plutôt que d'en ouvrir un ;
 sa nature est inverse de celle des migrations de matrice du train 3, et c'est voulu : c'est une
 garde de sécurité, pas une ouverture de fonctionnalité.

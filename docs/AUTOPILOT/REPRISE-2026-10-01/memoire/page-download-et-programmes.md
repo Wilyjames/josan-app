@@ -33,11 +33,11 @@ versionen.json et se REMPLACE si la version est plus haute et l'empreinte juste.
 .exe + versionen.json ensemble, déployer. **Nouvel APK** (après [[google-play-build]]) :
 copier en `public/download/JosanCockpit.apk`, relancer bauen.ps1 `-AndroidVersion N`.
 
-**Décisions de Wilfrid, 24.09** : design « premium » navy/or (titres serif avec un mot
+**Décisions de le propriétaire, 24.09** : design « premium » navy/or (titres serif avec un mot
 doré en italique, cartes à structure unique, appareils en titane montrant l'app réelle,
 menu des langues à drapeaux ronds). Captures = écran de connexion PUBLIC seulement :
 jamais l'intérieur de l'app sur une page publique (données de salariés).
-**Mac .dmg et app iPhone : expliqué, Wilfrid « d'accord »** : sans compte Apple
+**Mac .dmg et app iPhone : expliqué, le propriétaire « d'accord »** : sans compte Apple
 Developer (99 $/an, idéalement au nom de Josan, D-U-N-S existant) macOS bloque tout
 programme non notarisé et iOS n'installe rien hors App Store/TestFlight. À proposer
 aussi : signature du .exe (ex. Microsoft Trusted Signing) pour ôter l'avertissement
@@ -47,7 +47,7 @@ SmartScreen « Der Computer wurde durch Windows geschützt ».
 (encadrés intérieurs → filets), héros centré avec le nom sur UNE ligne (10.6vw), un seul
 bouton doré puis « Alle Versionen » en lien, appareils visibles aussi sur téléphone
 (`.held-text{display:contents}` + `order`), chiffres en 3 colonnes. Le lien du pied
-d'AuthGate reste visible dans l'app installée (6ddfb6ca) : Wilfrid le cherchait dans son APK.
+d'AuthGate reste visible dans l'app installée (6ddfb6ca) : le propriétaire le cherchait dans son APK.
 
 **Fin de journée 24.09 (8fd3f022 en ligne 16 h 14 par Repair ; 7fd56937 poussé,
 attend la bascule suivante)** : écran de connexion à une seule échelle sur téléphone
@@ -66,9 +66,9 @@ téléphones, bandeau non collant, raffinement téléphone (bloc @media 640 px e
 tout un cran plus fin et plus aéré, bureau intact), droit Teamleiter 7f5a99f1. Portage par
 moi au créneau ouvert 17:33 par la Seitenabdeckung, deploy:beide entier (témoin
 deploy-zeuge), suite complète 21 387 verts + 1 rouge environnemental (EADDRINUSE 45995,
-rejoué seul 29/29). Reste chez Wilfrid : dire ce qu'il veut encore de « plus premium ».
+rejoué seul 29/29). Reste chez le propriétaire : dire ce qu'il veut encore de « plus premium ».
 
-**Soirée du 24.09, l'image du téléphone** : « Profil wählen » REFUSÉ par Wilfrid, retour
+**Soirée du 24.09, l'image du téléphone** : « Profil wählen » REFUSÉ par le propriétaire, retour
 à l'écran de connexion (51939cca, « remets l'écran du login, c'est mieux »). Trois voies
 mesurées pour une capture de l'intérieur : (1) production = AUCUNE Schicht dans aucune
 semaine (sonde couloir, 12 semaines parcourues) ; (2) le monde de démonstration local

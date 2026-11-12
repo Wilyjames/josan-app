@@ -1,7 +1,7 @@
 // ============================================================
 //  05.09.2026 (soir) — voie3 · KONF2, LOT S07/S08/S09.
 //
-//  ORDRE DE WILFRID (19h50) : « je ne veux absolument pas que tu rejoues
+//  ORDRE DE LE PROPRIÉTAIRE (19h50) : « je ne veux absolument pas que tu rejoues
 //  les tests — je veux JUSTE que tu confirmes les corrections a l'ecran,
 //  c'est tout. » Cette sonde ne rejoue AUCUN scenario et ne relit AUCUN
 //  tableau d'impact : elle prend, ligne par ligne, le tableau repariert[]
@@ -77,7 +77,7 @@ const IMG = (n) => `docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/${n}`;
 export const probe = {
   nom: "s07-08-09-konf2-voie3",
   braucht: "sitzung",
-  origine: "KONF2 voie3, lot S07/S08/S09 — CONFIRMATION ECRAN des repariert[] SEULEMENT (ordre Wilfrid 19h50, 05.09.2026)",
+  origine: "KONF2 voie3, lot S07/S08/S09 — CONFIRMATION ECRAN des repariert[] SEULEMENT (ordre le propriétaire 19h50, 05.09.2026)",
   joue: async (page, o) => {
     if (!(await preambule(page, o, "k2v3"))) return;
 
@@ -455,7 +455,7 @@ export const probe = {
 
     // ============================================================
     //  (G) S09 repariert[0] — un BANC VITEST, aucun ecran. Ordre de
-    //  Wilfrid : aucune replay de test. « kein Bildschirm » se pose ici
+    //  le propriétaire : aucune replay de test. « kein Bildschirm » se pose ici
     //  sans un seul geste de navigateur.
     // ============================================================
     o.mesure("s09_k1_kein_bildschirm", {

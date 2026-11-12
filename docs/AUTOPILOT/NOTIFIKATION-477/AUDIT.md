@@ -1,6 +1,6 @@
 # Audit du système de notification (Wortlaut 477, 08.10.2026)
 
-Ordre de Wilfrid : « tu dois aussi untersuchen le systeme de notification ... si tout es ok sinon tu les verbessern et les optimise ». Ce document est l'audit du lot « notifications ». Les migrations sont tenues par un autre agent.
+Ordre de le propriétaire : « tu dois aussi untersuchen le systeme de notification ... si tout es ok sinon tu les verbessern et les optimise ». Ce document est l'audit du lot « notifications ». Les migrations sont tenues par un autre agent.
 
 Branche `w477-notifikationen`, partie de `origin/v2-socle` à `4c06e43cc`. Rien n'a été écrit en production. Les lignes citées sont celles de la branche après correction, sauf mention « avant ».
 
@@ -89,7 +89,7 @@ Serveur, lu le 08.10 par `node scripts/v10/balayage/push-uhr-stellen.mjs staging
 
 Production : la lecture a été refusée à l'agent par le classifieur. Dernier état connu (mémoire du 02.10) : clés VAPID posées, `push-dispatch` en v3 sans la porte `push_dispatch_tor`, interrupteur bas, aucun appareil.
 
-Ce qui reste à Wilfrid, commande par commande, depuis `C:\Users\wilfr\josan-app` :
+Ce qui reste à le propriétaire, commande par commande, depuis `C:\Users\wilfr\josan-app` :
 
 1. Lire l'état réel : `node scripts/v10/balayage/push-uhr-stellen.mjs production`
 2. Si la ligne « fonction » ne dit pas « porte push_dispatch_tor servie » : `npx supabase functions deploy push-dispatch --project-ref uvtruhrykxkvjutbzkup --no-verify-jwt`

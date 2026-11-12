@@ -1,4 +1,4 @@
-// 08.11.2026 · KOMM-DESIGN-3 — voie 1b (ordre de A) : la palette Team de Wilfrid sans aucun « important ».
+// 08.11.2026 · KOMM-DESIGN-3 — voie 1b (ordre de A) : la palette Team de le propriétaire sans aucun « important ».
 // Usage : node scripts/maquette/team-sans-important.mjs <palette-team>/files/team-komponenten.css [src/styles/team.js]
 // Chaque déclaration marquée sort de sa règle et est réémise, SANS marque, dans une règle jumelle placée juste APRÈS,
 // dans le même @media. Le premier `.teamapp` de chaque sélecteur est répété (1+K) fois : K est le même pour toutes les
@@ -67,7 +67,7 @@ texte = texte.replace(/\/\*[\s\S]*?\*\//g, (c) => c.split(MARQUE).join("(marque 
 const reste = (texte.match(new RegExp(MARQUE, "g")) || []).length;
 if (reste) throw new Error("il reste " + reste + " marques");
 if (texte.includes("`") || texte.includes("${")) throw new Error("caractère de gabarit JS dans la feuille");
-const entete = `// 08.11.2026 · KOMM-DESIGN-2/3 — la feuille Team de Wilfrid (coord/uebergabe, maquettes/palette-team/files/team-komponenten.css,
+const entete = `// 08.11.2026 · KOMM-DESIGN-2/3 — la feuille Team de le propriétaire (coord/uebergabe, maquettes/palette-team/files/team-komponenten.css,
 // fichier principal, sans dégradés). Tout sous .teamapp. FABRIQUÉ par scripts/maquette/team-sans-important.mjs (voie 1b de A) :
 // ${avant} déclarations à priorité forcée réémises en règles jumelles renforcées (.teamapp ×${1 + K}). Ne pas éditer à la main.
 export const TEAM_CSS = \``;

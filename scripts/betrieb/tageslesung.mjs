@@ -1,5 +1,5 @@
 // =============================================================================
-// scripts/betrieb/tageslesung.mjs — G4 / G42 (décision de Wilfrid 09.11.2026,
+// scripts/betrieb/tageslesung.mjs — G4 / G42 (décision de le propriétaire 09.11.2026,
 // audit Business K4 question 3, réponse a) : « l'agent de déploiement lit chaque
 // jour des COMPTES seulement ».
 // =============================================================================

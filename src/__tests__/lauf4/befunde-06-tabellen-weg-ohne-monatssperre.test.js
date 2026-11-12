@@ -29,8 +29,8 @@
 //  LA FACE SERVEUR SE JOUERA À L'ÉCRAN, en phase D/F du LAUF 4, contre le
 //  staging : ce banc ne prétend pas la remplacer, et il le dit.
 //
-//  CE BANC JOUE LE CONSTAT, IL NE LE RÉPARE PAS. Décision de Wilfrid du
-//  12.10.2026 : une migration appartient à Wilfrid, et toucher celle-ci
+//  CE BANC JOUE LE CONSTAT, IL NE LE RÉPARE PAS. Décision de le propriétaire du
+//  12.10.2026 : une migration appartient à le propriétaire, et toucher celle-ci
 //  change ce que l'app refuse sur de l'argent. Traité après le LAUF 4.
 //
 //  CLAUSE 546 — LA LIGNE D'AUJOURD'HUI. Le constat cite la ligne 411 : c'est
@@ -75,7 +75,7 @@ const KORPER = (() => {
 beforeEach(() => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];
   GESENDET.length = 0;
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 // ------------------------------------------------------------
@@ -152,7 +152,7 @@ describe("② n°467 · le serveur garde quatre choses, et pas le mois", () => {
 describe("③ n°467 · le chemin KV accepte le mois clos, comme le serveur — et il le note", () => {
   it("zeitraumZuordnen écrit une période qui commence dans le mois clos, avec le Vermerk", async () => {
     await S.sSet(ABSCHLUSS_KEY, { [MONAT_ZU]: { monat: MONAT_ZU, status: "geschlossen",
-      von: "Wilfrid", ts: "2026-12-03T17:00:00.000Z" } });
+      von: "le propriétaire", ts: "2026-12-03T17:00:00.000Z" } });
     expect(await abschlussRepository.istGeschlossen(MONAT_ZU)).toBe(true);
     const { zuordnung } = await rechnungRepository.zeitraumZuordnen({
       keys: [KASTEN_NOV], nr: NR, betrag: 4800,

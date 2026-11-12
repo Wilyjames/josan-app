@@ -1,6 +1,6 @@
 # Josan-Assistent, version 3 : comprendre, savoir, agir, veiller, pour toute la maison
 
-Wortlaut 319, 320, 321 et 323 (01.10.2026). Wilfrid : « erweitern et rend le konzept josan-assistanz plus efficasse..erweitern les question qu on peut poser... erweitern le champ d action ..rend le concept a une autre dimension ». Cette version 3 fait foi ; elle garde tout ce que la version 2 pose (sept capacités, seize profils, frontière des données) et l'étend sur trois axes : ce qu'on peut DEMANDER, ce que l'assistant peut FAIRE, et ce qu'il fait SANS QU'ON LE DEMANDE.
+Wortlaut 319, 320, 321 et 323 (01.10.2026). le propriétaire : « erweitern et rend le konzept josan-assistanz plus efficasse..erweitern les question qu on peut poser... erweitern le champ d action ..rend le concept a une autre dimension ». Cette version 3 fait foi ; elle garde tout ce que la version 2 pose (sept capacités, seize profils, frontière des données) et l'étend sur trois axes : ce qu'on peut DEMANDER, ce que l'assistant peut FAIRE, et ce qu'il fait SANS QU'ON LE DEMANDE.
 
 ## 1. L'autre dimension
 
@@ -72,7 +72,7 @@ Dictée après accord, lecture locale, mode chantier (dicter, entendre, confirme
 
 ## 7. Ce qui ne bouge pas
 
-Rien ne sort de la maison, aucun modèle externe sans décision de Wilfrid (la place est réservée étage par étage). Le droit du profil se juge avant toute lecture et avant tout geste. Un geste passe par une porte, avec sa garde, sa confirmation et sa trace. Trois états, jamais un zéro inventé. L'historique et les veilles personnelles sont à la personne.
+Rien ne sort de la maison, aucun modèle externe sans décision de le propriétaire (la place est réservée étage par étage). Le droit du profil se juge avant toute lecture et avant tout geste. Un geste passe par une porte, avec sa garde, sa confirmation et sa trace. Trois états, jamais un zéro inventé. L'historique et les veilles personnelles sont à la personne.
 
 ## 8. Les lots
 

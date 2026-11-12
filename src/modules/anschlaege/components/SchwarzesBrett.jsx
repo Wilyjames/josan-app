@@ -174,13 +174,13 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   };
 
   // ============================================================
-  //  04.09.2026 — RÈGLE (1) DE WILFRID · EFFACER UN AUSHANG.
+  //  04.09.2026 — RÈGLE (1) DE LE PROPRIÉTAIRE · EFFACER UN AUSHANG.
   //  (audit A2-35 : « ni phrase, ni motif ».) La question existait mais
   //  réduite au titre : elle ne disait pas que l'annonce ne revient pas.
   //
   //  UN POINT DE L'AUDIT EST REFUSÉ ICI, PIÈCE EN MAIN. Il écrit « l'annonce
   //  et ses Lesebestätigungen partent ». Le dépôt dit l'inverse depuis la
-  //  décision de Wilfrid du 02.09 (les 245), et le code l'applique :
+  //  décision de le propriétaire du 02.09 (les 245), et le code l'applique :
   //  `anschlaegeRepository.loeschen` GARDE `state:anschlag_lesungen` et
   //  compte les signatures laissées debout dans son entrée de Verlauf
   //  (`signaturenBehalten: true`). Écrire dans la boîte que les signatures
@@ -341,7 +341,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                 // Test final 11.08 · DÉFAUT n°61 — L'ACCUSÉ DE LECTURE NE
                 // POUVAIT PAS DIRE « SUR COMBIEN ».
                 //
-                // Wilfrid : « le Lesebestätigung est obsolète ». Il l'était.
+                // le propriétaire : « le Lesebestätigung est obsolète ». Il l'était.
                 // L'ancien calcul lisait `zielgruppe.includes("mitarbeiter")`
                 // — un test de TABLEAU — alors que le sélecteur produit une
                 // CHAÎNE. « Alle Mitarbeiter », le cas le plus courant,

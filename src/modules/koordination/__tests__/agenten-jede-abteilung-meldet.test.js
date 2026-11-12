@@ -1,5 +1,5 @@
 // ============================================================
-//  04.09.2026 (14 h 20), ordre de WILFRID : « verifie enfin que CHAQUE
+//  04.09.2026 (14 h 20), ordre de LE PROPRIÉTAIRE : « verifie enfin que CHAQUE
 //  Abteilung (profil) peut envoyer son Bericht ».
 //
 //  LA CHAINE COMPLETE, profil par profil, et rien de moins :
@@ -60,7 +60,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 const glockeDispo = (drole) => notificationsRepository.list({ art: "dispo", drole });
@@ -93,7 +93,7 @@ describe("① Le coin todo — monte pour les quatorze profils", () => {
 // ============================================================
 describe("② Le formulaire « Bericht an die Leitung » — rendu pour tous, signe du profil", () => {
   it("`BerichtBox` est monte dans TodoEcke SANS condition de role : aucun profil n en est prive", () => {
-    // 05.09.2026 (09 h 05), ordre de Wilfrid : la boite porte en plus l AUTEUR
+    // 05.09.2026 (09 h 05), ordre de le propriétaire : la boite porte en plus l AUTEUR
     // (`akteur`) — « l auteur voit toujours SES Berichte » et « accuse visible
     // chez l auteur » demandent tous deux de savoir QUI ecrit. Le banc se
     // RESSERRE : le montage reste SANS condition de role, et il signe.
@@ -191,7 +191,7 @@ describe("④ Les rapports sont LUS — GF, Administrator, Teamleiter", () => {
     expect(DISPO_ALLOW.teamleiter).not.toContain("berichte");
     expect(DISPO_ALLOW.teamleiter).toContain("koord");
     // Le bloc existe, et il est MONTE dans le cockpit (pas seulement ecrit).
-    // 05.09.2026 (09 h 05), ordre de Wilfrid : le bloc porte en plus le PROFIL
+    // 05.09.2026 (09 h 05), ordre de le propriétaire : le bloc porte en plus le PROFIL
     // qui lit (`drole`, qui retombe sur `akteur` — App.jsx passe le profil sous
     // ce nom depuis toujours), parce que la lecture est desormais gardee par
     // `berichte_lesen` et que « gelesen von … » doit nommer quelqu un. Le banc
@@ -243,7 +243,7 @@ describe("④ Les rapports sont LUS — GF, Administrator, Teamleiter", () => {
       .not.toMatch(/details: lesenText\(b\)/);
     expect(bloc, "le bouton « Schliessen » d une boite de lecture est encore la")
       .not.toMatch(/okLabel: tt\("Schließen"\)/);
-    // 05.09.2026 (09 h 05) · ORDRE DE WILFRID — « “gelesen von <nom> le
+    // 05.09.2026 (09 h 05) · ORDRE DE LE PROPRIÉTAIRE — « “gelesen von <nom> le
     // <date>” trace, accuse visible chez l auteur ». OUVRIR, C EST LIRE : la
     // lecture pose la marque a l ouverture, donc `lesen` reste `async`, et
     // elle est BEST-EFFORT — une porte muette n empeche jamais de lire.
@@ -271,7 +271,7 @@ describe("④ Les rapports sont LUS — GF, Administrator, Teamleiter", () => {
     expect(bloc).toMatch(/↩ \{tt\("Wiederherstellen"\)\}/);
   });
 
-  it("Wilfrid, 14 h 30 : la LIGNE ENTIERE s ouvre au clic — et chaque bouton stoppe la propagation", () => {
+  it("le propriétaire, 14 h 30 : la LIGNE ENTIERE s ouvre au clic — et chaque bouton stoppe la propagation", () => {
     const bloc = TLBEREICH.slice(TLBEREICH.indexOf("function BerichteBlock("),
       TLBEREICH.indexOf("function KoordCockpit("));
     // Deux listes (les rapports, puis l archive) : les DEUX sont cliquables.
@@ -299,7 +299,7 @@ describe("④ Les rapports sont LUS — GF, Administrator, Teamleiter", () => {
 });
 
 // ============================================================
-//  ⑤ LES TROIS CLOCHES (Wilfrid, 14 h 25)
+//  ⑤ LES TROIS CLOCHES (le propriétaire, 14 h 25)
 // ============================================================
 describe("⑤ La cloche — « au Teamleiter, a la Geschaeftsfuehrung ou a l Admin »", () => {
   it("les trois lecteurs sont nommes une seule fois, et leur ecran de lecture avec", () => {
@@ -344,7 +344,7 @@ describe("⑤ La cloche — « au Teamleiter, a la Geschaeftsfuehrung ou a l Adm
   });
 
   it("l id est DETERMINISTE et l Abteilung n est pas devinee : sans id ni Abteilung, aucune cloche", () => {
-    // 05.09.2026 (09 h 05) · ORDRE DE WILFRID — « les Berichte ne peuvent etre
+    // 05.09.2026 (09 h 05) · ORDRE DE LE PROPRIÉTAIRE — « les Berichte ne peuvent etre
     // lus QUE PAR CEUX QUI ONT LE DROIT DE LIRE LES BERICHTE ». La liste des
     // destinataires ne vit plus a cote de la porte : elle EST le domaine
     // `berichte_lesen` de la matrice, reglable par la Geschaeftsfuehrung. Le
@@ -379,7 +379,7 @@ describe("⑤ La cloche — « au Teamleiter, a la Geschaeftsfuehrung ou a l Adm
 });
 
 // ============================================================
-//  ⑥ L ARCHIVE (Wilfrid, 14 h 32) — ranger n est pas effacer
+//  ⑥ L ARCHIVE (le propriétaire, 14 h 32) — ranger n est pas effacer
 // ============================================================
 describe("⑥ Archivieren / Wiederherstellen — le rapport sort des listes et ne perd RIEN", () => {
   it("qui range : les trois lecteurs, et personne d autre", () => {
@@ -393,7 +393,7 @@ describe("⑥ Archivieren / Wiederherstellen — le rapport sort des listes et n
 
   it("archive : le rapport quitte la liste et la tuile, garde TOUT, et se relit dans l archive", async () => {
     const b = await melden("kraftstoff", { kennzahlen: { liter: 812, kosten: 1490 } });
-    await koordinationRepository.berichtArchivieren({ id: b.id, akteur: "Wilfrid Nya", rolle: "teamleiter" });
+    await koordinationRepository.berichtArchivieren({ id: b.id, akteur: "le propriétaire", rolle: "teamleiter" });
 
     const { berichte } = await koordinationRepository.uebersicht();
     expect(berichteVon(berichte, "kraftstoff"), "un rapport archive reste dans la liste courante").toEqual([]);
@@ -404,7 +404,7 @@ describe("⑥ Archivieren / Wiederherstellen — le rapport sort des listes et n
     expect(a, "le rapport archive est introuvable").toBeTruthy();
     expect(a.archiviert).toBe(true);
     expect(a.archiviertAm).toMatch(/^\d{4}-\d{2}-\d{2}T/);
-    expect(a.archiviertVon).toBe("Wilfrid Nya");
+    expect(a.archiviertVon).toBe("le propriétaire");
     // RIEN n est perdu : c est toute la difference avec la suppression.
     expect(a.titel).toBe(b.titel);
     expect(a.text).toBe(b.text);
@@ -414,19 +414,19 @@ describe("⑥ Archivieren / Wiederherstellen — le rapport sort des listes et n
 
   it("la trace n158 dit le passage, dans les deux sens, et NOMME le motif du retour", async () => {
     const b = await melden("lnb");
-    await koordinationRepository.berichtArchivieren({ id: b.id, akteur: "Wilfrid Nya", rolle: "chefin" });
+    await koordinationRepository.berichtArchivieren({ id: b.id, akteur: "le propriétaire", rolle: "chefin" });
     const [ea] = (await verlaufListe("koordination"))
       .filter((x) => x.aktion === "bericht_archiviert" && x.ref === b.id);
     expect(ea, "l archivage est muet").toBeTruthy();
     expect(ea.vorher).toBe("aktiv");
     expect(ea.nachher).toBe("archiviert");
-    expect(ea.akteur, "n159 : la personne dans « qui »").toBe("Wilfrid Nya");
+    expect(ea.akteur, "n159 : la personne dans « qui »").toBe("le propriétaire");
     expect(ea.rolle, "n159 : le profil dans SA colonne").toBe("chefin");
     expect(ea.details.abteilung).toBe("lnb");
 
     await koordinationRepository.berichtWiederherstellen({ id: b.id,
       grund: "Von der GF fuer die Quartalsauswertung zurueckgeholt.",
-      akteur: "Wilfrid Nya", rolle: "chefin" });
+      akteur: "le propriétaire", rolle: "chefin" });
     const [ew] = (await verlaufListe("koordination"))
       .filter((x) => x.aktion === "bericht_wiederhergestellt" && x.ref === b.id);
     expect(ew, "la restauration est muette").toBeTruthy();

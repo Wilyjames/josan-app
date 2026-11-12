@@ -2,7 +2,7 @@
  "nr": "K009",
  "lot": "K001-K016 (territoire phase1-3 · vert)",
  "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
- "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K009 (decision 22 de Wilfrid, S64 « Zwei Fristen »)",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K009 (decision 22 de le propriétaire, S64 « Zwei Fristen »)",
  "verdikt": "VERT",
  "motif": "La ligne promet que la Frist OPPOSABLE d'une Aufgabe est celle ACCEPTEE par les deux parties (`massgeblicheFrist` : la date du porteur si `organisationStatus==='akzeptiert'`, sinon celle du demandeur), et que c'est ELLE qui commande le retard (`istUeberfaellig`) et le tri — pas la date d'origine du demandeur. Construit et lu EN DIRECT, sur une Aufgabe P-KETTE creee pour l'occasion : Frist du demandeur 16.09.2026 (future), Organisation proposee par le porteur (LN-Management) au 01.09.2026 (deja passee). AVANT acceptation par le demandeur (Geschäftsführung) : la carte, sur KOORDINATION > Überwachung, ne porte AUCUN chip « überfällig » — la Frist du demandeur (future) tient seule, comme la doctrine le veut tant que l'organisation n'est que « vorgeschlagen ». Le VRAI clic sur « Organisation akzeptieren » pose ensuite `organisationStatus='akzeptiert'` : la MEME carte, relue immediatement apres, porte DESORMAIS le chip « ⏰ überfällig », alors que la Frist du demandeur (16.09) n'a evidemment pas bouge et reste future — la seule chose qui a change est l'acceptation d'une date PASSEE. C'est exactement ce que `massgeblicheFrist` doit produire : avant=false, apres=true, lu a l'ecran aux deux instants.",
  "akte": [

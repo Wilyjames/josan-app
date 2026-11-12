@@ -1,4 +1,4 @@
-// HOTFIX BUREAU (Wilfrid 11.11 13:45Z) — le sélecteur Tag / KW / Monat du
+// HOTFIX BUREAU (le propriétaire 11.11 13:45Z) — le sélecteur Tag / KW / Monat du
 // Leitstand Kraftstoff. Le choix est un confort de l'écran : gardé par poste
 // (localStorage, sous try/catch), jamais une donnée.
 import { tt } from "../../../i18n.js";

@@ -2,7 +2,7 @@
 
 Mesuré le 08.10.2026, branche w502-dispo-oben, Vite local sur le port 5264, harnais `?dev=dispo`, première tuile de profil qui porte le Wochenplan (Geschäftsführer, démo KW 41), Chrome headless par `scripts/handbuch/dispo-502-messen.mjs`, facteur 3, clair et sombre. Les chiffres sont dans `messung.json`, les captures à côté.
 
-## L'ordre de Wilfrid
+## L'ordre de le propriétaire
 
 « Qui t a demander de mettre ceci en bas du plannung  dans la version mobile? Ca doit etre en haut du tel » (08.10.2026, 10 h 45, deux captures du téléphone). Les clauses 338, 344 et 348 le disaient déjà. Le lot 474 avait rangé au téléphone : Nur-Lesen, recherche, grille, gestes de la semaine, rangée des dépliants.
 
@@ -23,7 +23,7 @@ Ce qui vit au-dessus de la grille à 375 x 812 : la tête de l'app et la barre d
 
 ## Décision (456)
 
-La clause 502 veut la grille dans le premier écran et demi, les dépliants repliés. Mesuré : 1,48 écran à 375 x 812, 1,21 à 412 x 915. C'est dans la borne. La ligne reste donc à 48 px (la cible du pouce de la maison, clauses 443 et 444) et il n'y a pas de geste « Zum Plan ». Motif : une rangée de 40 px gagnerait 88 px sur onze lignes en rognant la cible du pouce sous 44 px, et un raccourci vers la grille ferait sauter ce que Wilfrid veut voir en premier. Si une semaine réelle porte les treize lignes (Zwilling et Saat en plus), la rangée fait 626 px et la grille arrive vers 1 300 px à 375 x 812, un écran et six dixièmes : encore un seul défilement du pouce. Ce qui pèse le plus au-dessus de la grille n'est pas la rangée mais les gestes de la semaine (390 px) ; les replier serait un autre lot, que Wilfrid n'a pas demandé.
+La clause 502 veut la grille dans le premier écran et demi, les dépliants repliés. Mesuré : 1,48 écran à 375 x 812, 1,21 à 412 x 915. C'est dans la borne. La ligne reste donc à 48 px (la cible du pouce de la maison, clauses 443 et 444) et il n'y a pas de geste « Zum Plan ». Motif : une rangée de 40 px gagnerait 88 px sur onze lignes en rognant la cible du pouce sous 44 px, et un raccourci vers la grille ferait sauter ce que le propriétaire veut voir en premier. Si une semaine réelle porte les treize lignes (Zwilling et Saat en plus), la rangée fait 626 px et la grille arrive vers 1 300 px à 375 x 812, un écran et six dixièmes : encore un seul défilement du pouce. Ce qui pèse le plus au-dessus de la grille n'est pas la rangée mais les gestes de la semaine (390 px) ; les replier serait un autre lot, que le propriétaire n'a pas demandé.
 
 ## Ce qui suit l'ordre
 

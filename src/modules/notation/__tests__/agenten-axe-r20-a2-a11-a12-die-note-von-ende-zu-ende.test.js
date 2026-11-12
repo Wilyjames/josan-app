@@ -92,7 +92,7 @@ describe("R20 · A2 — UN CHIFFRE SUIVI DE BOUT EN BOUT", () => {
       mitarbeiterId: MA, quelle: "manuell", delta: -20, notiz: "Einschaetzung Teamleiter",
     });
     const eig = ereignisseVon(MA);
-    // 05.09.2026 — DECISION n°20 DE WILFRID (S65), ≠ recommandation : la
+    // 05.09.2026 — DECISION n°20 DE LE PROPRIÉTAIRE (S65), ≠ recommandation : la
     // ponctualite « quitte AUTO_QUELLEN », elle devient une proposition qu'un
     // homme accepte. La clause d'etalon ne se desserre pas : l'objectif ne
     // compte QUE ce que personne n'a decide — donc la quote de confirmation

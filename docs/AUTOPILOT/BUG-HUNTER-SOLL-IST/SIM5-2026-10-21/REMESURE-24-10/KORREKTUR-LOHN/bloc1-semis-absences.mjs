@@ -162,7 +162,7 @@ try {
   const resultat = {
     schema: "sim5-korrektur-lohn-bloc1-semis-absences-v1", ligne: "KORREKTUR-LOHN", konto: "p-rolle-lohn",
     niveau_preuve: "BROWSER_STAGING", staging: STAGING, t0: new Date().toISOString(), build_servi: build,
-    ordre: "Wilfrid, 25.10 : « u peux semer ds le staging pour faire tes test » + « u as ma signature ». Bloc 1 = le semis DÉJÀ EN TERRE, qui ne demande aucun compte d'une autre ligne",
+    ordre: "le propriétaire, 25.10 : « u peux semer ds le staging pour faire tes test » + « u as ma signature ». Bloc 1 = le semis DÉJÀ EN TERRE, qui ne demande aucun compte d'une autre ligne",
     source_du_semis: "origin/sim5-remesure-s1 — docs/.../ist/semis-absences.json (S1-bureau, 22.10), explicitement laissé « à vérifier par le train Lohn » et jamais consommé",
     semis_a_verifier: {
       "INC-B-LEAVE": { sujet: "Cem Muster (M03)", type: "Urlaub", jour: "2026-11-10", attendus: ["le jour n'apparaît PAS en heures travaillées", "le solde Urlaubskonto affiche un jour de moins (Genommen)", "aucune ligne de Lohn négative ce jour-là"] },

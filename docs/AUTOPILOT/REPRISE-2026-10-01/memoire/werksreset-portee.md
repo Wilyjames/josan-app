@@ -1,6 +1,6 @@
 ---
 name: werksreset-portee
-description: "La règle qui partage ce que la sortie d'usine efface et ce qu'elle garde — décidée le 08.08.2026, étendue sur ordre de Wilfrid"
+description: "La règle qui partage ce que la sortie d'usine efface et ce qu'elle garde — décidée le 08.08.2026, étendue sur ordre de le propriétaire"
 metadata: 
   node_type: memory
   type: project
@@ -16,7 +16,7 @@ plan debout — ce **n'est pas** une sortie d'usine. La vraie est `werksReset`
 (`modules/demo/global.js`).
 
 Portée arrêtée le 08.08.2026 après confrontation aux 60 clés réelles de la
-production, puis **étendue sur ordre de Wilfrid** le même jour :
+production, puis **étendue sur ordre de le propriétaire** le même jour :
 
 - **Restent** : `*_regeln`, `*konfig`, `kundenkataloge`, `dispoprofiles`,
   `qualis`, `lohnkonfig`, `psaArtikel`, l'inventaire du Lager, la flotte, les

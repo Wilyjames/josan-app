@@ -29,7 +29,7 @@
 //    L1 · le corps de page ne défile jamais horizontalement ;
 //    L2 · au téléphone, toute cible interactive fait ≥ 44 px sur sa
 //         cible EFFECTIVE (le <label> qui active, sinon l'élément —
-//         Q22, tranchée par Wilfrid le 02.09) ;
+//         Q22, tranchée par le propriétaire le 02.09) ;
 //    L3 · un tableau plus large que son cadre défile dans un ancêtre à
 //         overflow-x, jamais dans le corps de page.
 //  Puis, nommément, les QUATRE cibles que la rubrique désigne : elles

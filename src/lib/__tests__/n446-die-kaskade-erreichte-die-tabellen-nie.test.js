@@ -98,7 +98,7 @@ describe("n°446 ① — l'identifiant de cascade n'est pas une clef de passage"
 describe("n°446 ② — la branche ouvre un passage et transmet SON identifiant", () => {
   it("elle demande d'abord le passage, puis supprime avec l'uuid qu'elle a reçu", async () => {
     await baustelleSidecarsLoeschen(plan(),
-      { wer: "Wilfrid", grund: "banc n°446", drole: "master" },
+      { wer: "le propriétaire", grund: "banc n°446", drole: "master" },
     ).catch(() => { /* le reste de la cascade n'est pas l'objet de ce banc */ });
 
     const ouvertures = globalThis.__rpcAppels.filter((a) => a.nom === "baustellen_loeschlauf_oeffnen");
@@ -121,7 +121,7 @@ describe("n°446 ② — la branche ouvre un passage et transmet SON identifiant
   it("③ si le passage ne s'ouvre pas, RIEN n'est supprimé au second étage", async () => {
     globalThis.__rpcPanne = "baustellen_loeschlauf_oeffnen";
     await baustelleSidecarsLoeschen(plan(),
-      { wer: "Wilfrid", grund: "banc n°446", drole: "master" },
+      { wer: "le propriétaire", grund: "banc n°446", drole: "master" },
     ).catch(() => {});
     const suppressions = globalThis.__rpcAppels.filter((a) => a.nom === "baustelle_tabellen_loeschen" && a.args.p_trocken === false);   // tour 5 : la passe à blanc ne supprime rien
     expect(suppressions.length,

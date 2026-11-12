@@ -11,7 +11,7 @@
 //  Wortlaut 347 : le concept du Tutorial, version 1. Wortlaut 363 : le point
 //  « Tutorial » du menu doit être mieux présenté.
 //
-//  05.11.2026 · PHASE 2, ordre de Wilfrid : « le système de tutorium doit être
+//  05.11.2026 · PHASE 2, ordre de le propriétaire : « le système de tutorium doit être
 //  actualisé... ça ne doit pas être un module séparé mais un tutoriel qui vit
 //  sur chaque écran et qui peut être activable sur chaque écran ».
 //   · LE DRAPEAU EST OUVERT (`integriertAktiv`, seul un « 0 » le ferme) ;

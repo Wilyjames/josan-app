@@ -1,7 +1,7 @@
 // ============================================================
-//  LES TROIS GABARITS VIDES, FAITS DES GABARITS DE WILFRID.
+//  LES TROIS GABARITS VIDES, FAITS DES GABARITS DE LE PROPRIÉTAIRE.
 //
-//  01.10.2026, Wilfrid : « tu dois d abord creer la version vide de ces 3
+//  01.10.2026, le propriétaire : « tu dois d abord creer la version vide de ces 3
 //  gabaris », puis « enleve encore les petit carrer vide qui avait les numro
 //  et enleve egalement les couleur illustrative...le ln doit etre vraiment
 //  vide ».
@@ -74,8 +74,8 @@ const GABARITE = [
     ziel: "Vorlage_LNW_DB_Infrago_LEER.pdf",
     // Les regles qui suivent restent ECRITES et ne sont plus JOUEES : elles
     // disent comment la reconstruction se faisait, au cas ou il faudrait un
-    // jour repartir de la source. C est le vierge de Wilfrid qui fait foi.
-    nichtNeuBauen: "le vierge pose vient du classeur de Wilfrid (01.10, « Vorlage LNW _Infrago-Josan_leer.xls »),"
+    // jour repartir de la source. C est le vierge de le propriétaire qui fait foi.
+    nichtNeuBauen: "le vierge pose vient du classeur de le propriétaire (01.10, « Vorlage LNW _Infrago-Josan_leer.xls »),"
       + " pas de cette reconstruction. Le reconstruire effacerait son fichier.",
     zonen: [
       { nom: "titre de l exemple", yVon: 552, yBis: 600 },
@@ -95,7 +95,7 @@ const GABARITE = [
     ],
   },
   {
-    // 01.10.2026, Wilfrid : « pour fwd ca doit etre exactement comme
+    // 01.10.2026, le propriétaire : « pour fwd ca doit etre exactement comme
     // LNW_Tagesnachweis_Protokoll_Personal_TEMPLATE_LEER.pdf ». Le FWD n a
     // donc pas a etre reconstruit : ce formulaire nu EST le sien, et le
     // depot le porte deja. On le copie, sans y toucher.
@@ -119,7 +119,7 @@ const GABARITE = [
     // LE FSG EST LE MEME IMPRIME, et le nu ne porte aucun nom d entreprise :
     // « FSG GmbH » s ecrit au REMPLISSAGE, dans la case Auftragnehmer, comme
     // « Josan GmbH » pour le FWD. Le meme formulaire nu sert donc aux deux.
-    // Si ce n est pas ce que veut Wilfrid, c est cette ligne qui change.
+    // Si ce n est pas ce que veut le propriétaire, c est cette ligne qui change.
     nackt: "docs/UPDATES-13/vorlagen/LNW_Tagesnachweis_Protokoll_Personal_TEMPLATE_LEER.pdf",
     datei: "Vorlage_LNW_FSG.pdf",
     tableau: { xVon: 18, xBis: 830, yVon: 105, yBis: 302 },
@@ -141,7 +141,7 @@ const GABARITE = [
 const nah = (a, b, t) => Math.abs(a - b) < (t || 2.5);
 
 /**
- *  UNE VALEUR N EST PAS UN POINT, ET C EST LA FAUTE QUE WILFRID A VUE.
+ *  UNE VALEUR N EST PAS UN POINT, ET C EST LA FAUTE QUE LE PROPRIÉTAIRE A VUE.
  *  Mes premieres regles designaient chaque valeur d en-tete par la position de
  *  son DEBUT. Or chaque glyphe est une operation separee, posee a sa propre
  *  place : seul le premier tombait sur le point designe. Il restait donc
@@ -332,7 +332,7 @@ function schneiden(flux, g, ankerBlanc) {
         }
       } else if (o !== "n" && chemin.length) {
         // UN ROND EST COURBE ET A PEU PRES CARRE, et c est la correction que
-        // Wilfrid a demandee : ma premiere regle prenait TOUT petit trace pose
+        // le propriétaire a demandee : ma premiere regle prenait TOUT petit trace pose
         // pres d un numero, segments de grille compris, et elle a efface des
         // lignes du formulaire. Un trait, lui, n a aucune courbe et sa boite
         // est plate : une de ses deux dimensions est presque nulle.
@@ -386,7 +386,7 @@ function schneiden(flux, g, ankerBlanc) {
 /**
  *  LES VERTICALES QUI MANQUENT DANS LE TABLEAU, RECONSTRUITES.
  *
- *  01.10.2026, Wilfrid : « recontruit maintenant les lignes manquante..les
+ *  01.10.2026, le propriétaire : « recontruit maintenant les lignes manquante..les
  *  ligne horizontale et verticalles qui ont ete effacer », puis « je t ai
  *  demander de les redessiner ».
  *
@@ -441,16 +441,16 @@ function fehlendeSenkrechte(segments, zone) {
 
 // ------------------------------------------------------------
 for (const g of GABARITE) {
-  // 02.10.2026 — UN GABARIT QUE WILFRID A FOURNI NE SE RECONSTRUIT PLUS.
+  // 02.10.2026 — UN GABARIT QUE LE PROPRIÉTAIRE A FOURNI NE SE RECONSTRUIT PLUS.
   // Mesure du jour : le vierge pose dans le depot pour l InfraGO ne vient pas
   // d ici. Il vient du classeur « Vorlage LNW _Infrago-Josan_leer.xls » que
-  // Wilfrid a donne le 01.10, converti en PDF, et il REMPLACE la
+  // le propriétaire a donne le 01.10, converti en PDF, et il REMPLACE la
   // reconstruction que ce script faisait (mon propre commit 15391798 le dit :
   // « il vaut mieux qu elle : douze lignes, la rangee SUMME, les legendes,
   // rien d invente »). La preuve que ce n est plus le meme document : la
   // source porte « Datum, Unterschrift: » a 595/420,7 et le vierge pose le
   // porte a 542,4/472,4, avec une date residuelle que la source n a pas.
-  // Lance sans ce garde, le script ecrasait en silence le fichier de Wilfrid
+  // Lance sans ce garde, le script ecrasait en silence le fichier de le propriétaire
   // par la reconstruction qu il a ecartee. Il ne l ecrase plus, et il DIT
   // pourquoi.
   if (g.nichtNeuBauen) {

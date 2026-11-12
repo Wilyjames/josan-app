@@ -8,7 +8,7 @@
 //  était déjà pris par « un jour ne compte qu'une fois ». Un numéro de banc se
 //  tire de la série des bancs, jamais du registre des exigences.
 //
-//  DÉCISION DE WILFRID, 12.09.2026, et sa raison, qui sort des murs de la
+//  DÉCISION DE LE PROPRIÉTAIRE, 12.09.2026, et sa raison, qui sort des murs de la
 //  maison : « un compteur remis à zéro redistribue un numéro déjà parti sur du
 //  papier, et une documentation remise à un client, à un assureur ou à une
 //  administration se retrouve avec un second exemplaire portant le même

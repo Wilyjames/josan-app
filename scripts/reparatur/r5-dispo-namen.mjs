@@ -1,5 +1,5 @@
 // ============================================================
-//  R5 — LES COMPTES DISPO SANS NOM (06.11.2026, demande de Wilfrid relayée
+//  R5 — LES COMPTES DISPO SANS NOM (06.11.2026, demande de le propriétaire relayée
 //  par le coordinateur). Décision : src/lib/reparatur/r5DispoNamen.js.
 //  Cadre : ./_rahmen.mjs.
 //
@@ -78,7 +78,7 @@ async function r5(argv, { sqlTuer = null, freigabe = false, schlaf = warten } = 
   const ts = zeitstempel(), photoKey = `${PHOTO_PREFIX}r5:${ts}`;
   const am = new Date().toISOString();
   await vorDemSchreiben(porte, { hatFlag, freigabe }, photoKey, { werkzeug: WERKZEUG, am, welt: weltKurz, von: akteurId, version: Number(b[0].version),
-    grund: "R5 : comptes Dispo sans nom, name posé seulement s'il est vide (demande de Wilfrid, 06.11)",
+    grund: "R5 : comptes Dispo sans nom, name posé seulement s'il est vide (demande de le propriétaire, 06.11)",
     faelle: zu.map((f) => ({ profilId: f.profilId, email: f.email, key: f.key, art: f.art, vorher: f.vorher, nachher: f.nachher })) });
   //  Le blob n'a pas bougé depuis le plan : sinon arrêt (la porte le revérifie par entrée).
   const jetzt = await porte.abfrage("jetzt", BLOB);
@@ -120,7 +120,7 @@ async function r5(argv, { sqlTuer = null, freigabe = false, schlaf = warten } = 
   //  et au staging read_from.verlauf = tables — le Verlauf se lit dans event_log ;
   //  verlauf_anhaengen, au nom du profil --akteur, la ligne relue. Manque : ÉCHEC rc 1.
   await verlaufAnhaengen(porte, akteurId, { id: `r5-dispo-namen-${Date.parse(am)}`, ts: am, domaene: "zugaenge", aktion: "dispo_namen_gesetzt",
-    rolle: "Werkzeug · r5-dispo-namen", grund: "comptes Dispo sans nom (demande de Wilfrid, 06.11)", ref: JSON.stringify({ profile: zu.map((f) => f.profilId) }),
+    rolle: "Werkzeug · r5-dispo-namen", grund: "comptes Dispo sans nom (demande de le propriétaire, 06.11)", ref: JSON.stringify({ profile: zu.map((f) => f.profilId) }),
     details: `${zu.length} nom(s) posé(s) là où le nom était vide ; aucun autre champ ; photo ${photoKey}` },
   { schonGetan: `Les noms SONT posés. Photo ${photoKey}.` });
   console.log(`\nFait : ${zu.length} nom(s). Relecture : ${relecture("r5-dispo-namen.mjs", weltKurz, ts)}`);

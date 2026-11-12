@@ -1,6 +1,6 @@
 // ============================================================
 //  05.09.2026 (soir) — voie5, PASSAGE DE CONFIRMATION KONF2, lot S13/S14/S15.
-//  ORDRE DE WILFRID (19h30/19h50) : retester A L'ECRAN les correctifs du
+//  ORDRE DE LE PROPRIÉTAIRE (19h30/19h50) : retester A L'ECRAN les correctifs du
 //  jour, sans rejouer les scenarios ni leur tableau d'impact entier — SEULES
 //  les lignes repariert[] de 13.fix.json comptent ici.
 //

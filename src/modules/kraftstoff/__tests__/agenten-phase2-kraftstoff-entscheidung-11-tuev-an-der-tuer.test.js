@@ -1,5 +1,5 @@
 // ============================================================
-//  DÉCISION n°11 DE WILFRID — 05.09.2026, ENTSCHEIDUNGEN-26 (§A, ligne 11) :
+//  DÉCISION n°11 DE LE PROPRIÉTAIRE — 05.09.2026, ENTSCHEIDUNGEN-26 (§A, ligne 11) :
 //
 //    « Kraftstoff-Anfrage sur véhicule sans TÜV (S44/S50) → REFUSER la
 //      demande à la porte, avec motif. ≠ reco — Q27 (“signaler sans refuser”)
@@ -16,7 +16,7 @@
 //  TÜV ». Colonne Verlauf : « refus tracé pour -207 ».
 //  Notifications : « au Fuhrpark + Direction, PAS au Mitarbeiter ».
 //
-//  CE QUI ÉTAIT MESURÉ AVANT (44.fix.json, `offen` ①, remonté à Wilfrid) :
+//  CE QUI ÉTAIT MESURÉ AVANT (44.fix.json, `offen` ①, remonté à le propriétaire) :
 //  `einreichen` n'avait AUCUNE garde TÜV — l'écran avertissait deux fois sur
 //  la même ligne (« ⛔ TÜV abgelaufen — bitte melden »), le véhicule restait
 //  choisissable, et la demande partait.

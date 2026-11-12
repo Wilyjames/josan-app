@@ -3,12 +3,12 @@
 //  GESTE, HORS DÉMO.
 //
 //  « il ya pas les ecrans neccessaire pour la signature...ca existe seulement
-//  dans la demo..mais pas en production » (Wilfrid, CEO, 08.10.2026, 13 h 05).
+//  dans la demo..mais pas en production » (le propriétaire, CEO, 08.10.2026, 13 h 05).
 //
 //  CE QUE CE BANC TIENT : avec le plan de la maison (demoData : semaines et
 //  Stammdaten, AUCUN semis de documents) et une doublure de porte qui ne fait
 //  que compter, `planFolgen` dérive un Leistungsnachweis sur l'original de
-//  Wilfrid et une Checkliste pour les grappes qui le permettent, passe les
+//  le propriétaire et une Checkliste pour les grappes qui le permettent, passe les
 //  autres en le disant, ne crée jamais par `entwurfAnlegen` ni ne libère par
 //  `freigeben`, et ne rend « né » que ce qui est né (une version reliée en
 //  silence ne fait pas de toast). Et l'hôte : App.jsx l'appelle pour le
@@ -45,7 +45,7 @@ describe("① ce que le plan dérive, sans rien écrire", () => {
     expect(ab.some((a) => a.ln.length > 0)).toBe(true);
     expect(ab.some((a) => a.checkliste)).toBe(true);
   });
-  it("le Leistungsnachweis dérivé est sur l'original de Wilfrid, pas une pièce du système (449, 451)", () => {
+  it("le Leistungsnachweis dérivé est sur l'original de le propriétaire, pas une pièce du système (449, 451)", () => {
     for (const g of grappen) {
       for (const v of planAbleiten(data, g).ln) {
         expect(istLeistungsnachweisVorlage(v.entwurf.vorlage), v.entwurf.vorlage).toBe(true);

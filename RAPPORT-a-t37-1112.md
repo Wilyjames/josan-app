@@ -20,7 +20,7 @@ Branche `a/t37-1112`, base prod 33a @bcf6e6d236.
   `arbzg_ausnahme_setzen` (drole `chefin` seul). Aucun DELETE, aucune fonction qui retire une trace.
 - Interrupteur : `read_from["planung:arbzg_streng"] = "an"`, Standard AUS, client et serveur.
 
-## Décisions (Wilfrid absent)
+## Décisions (le propriétaire absent)
 - Wortlaut (08.10, l.8534) avait annulé « la porte ArbZG à l'écriture du plan » ; T37 est validé par le
   propriétaire le 12.11 07:30Z, ordre postérieur : il l'emporte, et tout reste derrière AUS.
 - « Exception GF » = drole `chefin` seule (ni master ni teamleiter) : texte de T37, et `arbzgAusnahme`

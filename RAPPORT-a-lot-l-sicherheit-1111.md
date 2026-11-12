@@ -3,7 +3,7 @@
 Branche `a/lot-l-sicherheit-1111`. Tenue par **M1.lot-l1** (poste n°21, première moitié ; seule fenêtre qui écrit
 sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. Chef : M1.chef-lots.
 
-## RENDU « MIG lot L » (11.11 11:46Z) — train 32 = train des migrations (ordre de Wilfrid, bus a8dg)
+## RENDU « MIG lot L » (11.11 11:46Z) — train 32 = train des migrations (ordre de le propriétaire, bus a8dg)
 
 - Merge (pas de rebase) de origin/coord/train-ecrans-5 @d39850566f (train 31, prod) → 730ac9c265 : 0 derrière, 29 devant ;
   `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` code 0 (propre). Le train avait retiré L (ca9c91d7b4) :
@@ -102,7 +102,7 @@ EN COURS / RESTE
    1 sauté) ; tranche 2/6 en cours ; 3–6 et build à suivre.
 2. RENDU L 17/17 à A (bus URGENT/RENDU + M2).
 
-## POINT D'ARRÊT précédent (transmission à M2, ordre de Wilfrid 09:59Z) — M1.lot-l1 s'arrête ici
+## POINT D'ARRÊT précédent (transmission à M2, ordre de le propriétaire 09:59Z) — M1.lot-l1 s'arrête ici
 
 FAIT (relève)
 - `git merge origin/m1/lot-l2-1111` @31cfc3221e → 82d15a1a9, sans conflit. Message bus nr6o acquitté (7s5l l'était déjà).

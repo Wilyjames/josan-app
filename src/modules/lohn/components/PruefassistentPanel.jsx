@@ -157,7 +157,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
           <div className="kf-zahl"><b className={"tnum " + (blocker.ohneSatz > 0 ? "red" : "")}>
             {blocker.ohneSatz}</b>
             <span>{tt("Null-Euro-Schicht")}</span></div>
-          {/* n°72 — Wilfrid : « on doit voir le montant général ET le montant
+          {/* n°72 — le propriétaire : « on doit voir le montant général ET le montant
               avec les Abzüge ». Les deux retenues se coupent au même endroit
               (onglet Abzüge) : elles se montrent donc ensemble, chacune
               nommée, et le total après retenues paraît dès qu'il en existe

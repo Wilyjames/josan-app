@@ -1,5 +1,5 @@
 // REV-LN 1111 · P062 — les deux constats « à trancher » du parcours 062,
-// TRANCHÉS selon la recommandation la plus prudente (délégation de Wilfrid du 10.11).
+// TRANCHÉS selon la recommandation la plus prudente (délégation de le propriétaire du 10.11).
 //  ① Dépôt par le LN-Management sur une box : le rec portait von/bis/tage mais
 //     pas `zeitraum` — les autres jours de la box restaient « Ohne LN ». Le dépôt
 //     porte désormais sa période comme celui du Sakra : ces jours sont COUVERTS.

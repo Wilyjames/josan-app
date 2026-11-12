@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG ⑦b — DER KNOPF « AUSSENDIENST » IN DER TAGESZEILE DES NACHWEISES.
-//  Wilfrid (Korrektur 09.11.2026) : « un BOUTON pour marquer un jour Außendienst, là où le Lohn-Manager voit le
+//  le propriétaire (Korrektur 09.11.2026) : « un BOUTON pour marquer un jour Außendienst, là où le Lohn-Manager voit le
 //  jour du Mitarbeiter ». Steht an jeder 999-Zeile (Baustelle) und jeder Büro-Zeile ab dem 01.12.2026 ; schaltet
 //  den Tag in `sd.aussendienst[maId]` um (lnOptimierung.js#aussendienstUmschalten) und schreibt den Verlauf.
 //  Ein Einsatz mit `aussendienst: true` ist schon markiert : der Knopf zeigt es, er schaltet es nicht ab.

@@ -7,7 +7,7 @@ Agent Opus 5, arbre `worktree-wf_e99eb3be-59e-1`, tête `25c13890`, fusionné da
 ### 8f189e71 — WIP W3 — le noyau de la liste des noms et son champ, à reprendre, pas à refaire
 
 LE FAIT. En tapant un nom dans le Kasten, la maison faisait trois fautes que
-Wilfrid nomme dans la clause 241 : la liste ne proposait pas le nom
+le propriétaire nomme dans la clause 241 : la liste ne proposait pas le nom
 correspondant, la frappe ne passait pas, et le blur criait une erreur sur un
 nom qu'on était en train d'écrire ou qu'on avait écrit dans l'autre ordre.
 

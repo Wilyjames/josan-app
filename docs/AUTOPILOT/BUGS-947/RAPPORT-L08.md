@@ -235,7 +235,7 @@ disent maintenant.
 
 ## Le rouge de base routé
 
-Consigne de Wilfrid : « LES ROUGES D AVANT DOIVENT EGALEMENT ETRE corriger ».
+Consigne de le propriétaire : « LES ROUGES D AVANT DOIVENT EGALEMENT ETRE corriger ».
 
 **`src/components/__tests__/band-nennt-was-wartet-n404-suite.test.js`** était
 rouge sur `origin/bugs947/base`, et le code accusé tombe dans mon périmètre. Le
@@ -454,7 +454,7 @@ aussi**. Trois options, une seule incohérente :
 | | effet | sort |
 |---|---|---|
 | **(a) `heruntergeladen` blue** | les deux situations à réserve s'accordent ; `naechsteAktion` continue de dire « senden » | **tranchée, livrée** |
-| **(b) les deux en amber** | cohérent également, mais **change la couleur d'un état existant que des gens lisent déjà** — décision de charte, pas un correctif de campagne ; aucun banc de la maison n'y est attaché (vérifié) | **portée à Wilfrid** par la coordination ; une ligne dans `DIM_FARBE`, posée sur demande |
+| **(b) les deux en amber** | cohérent également, mais **change la couleur d'un état existant que des gens lisent déjà** — décision de charte, pas un correctif de campagne ; aucun banc de la maison n'y est attaché (vérifié) | **portée à le propriétaire** par la coordination ; une ligne dans `DIM_FARBE`, posée sur demande |
 | **(c) `heruntergeladen` amber seul** | deux réserves identiques dans deux classes : **l'écran se contredit lui-même** | écartée |
 
 **Le routage vers L05 est enregistré** : `src/lib/dokument/textIndex.js`,

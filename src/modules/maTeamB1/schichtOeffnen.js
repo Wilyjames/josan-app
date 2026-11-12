@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM (prod 23:21Z, Wilfrid : « Team Mitarbeiter a beaucoup de problèmes ») — l'ouverture d'un fil Baustelle.
+// 09.11.2026 · FIX-TEAM (prod 23:21Z, le propriétaire : « Team Mitarbeiter a beaucoup de problèmes ») — l'ouverture d'un fil Baustelle.
 // Avant : `schichtKonvId({ id: z.konvId, ...ligne })` — la ligne de chatsZeilen porte `id: "bau:<konvId>"`, qui ÉCRASAIT l'id :
 // le fil ouvert était « bau:b_… », vide (« Noch keine Nachrichten. »), et l'envoi partait dans un fil que personne ne lit
 // (kv : clé chat:konv:bau:… ; tables : konvUuid ne résout pas « bau:… »). Et le héros (sans titre) ouvrait un fil sans nom.

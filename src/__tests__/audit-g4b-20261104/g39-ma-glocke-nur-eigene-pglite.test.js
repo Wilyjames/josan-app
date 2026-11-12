@@ -1,5 +1,5 @@
 // ============================================================
-//  G39 · DÉCISION DE WILFRID (09.11.2026, audit Business) : la session
+//  G39 · DÉCISION DE LE PROPRIÉTAIRE (09.11.2026, audit Business) : la session
 //  Mitarbeiter ne lit que ce qui est à elle.  Migration : 20261109110400.
 //
 //  ① glocke_meldungen rend à la MA SES cloches seulement (ma:*, ma:<son id>,

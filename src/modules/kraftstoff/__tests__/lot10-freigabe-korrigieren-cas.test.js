@@ -11,7 +11,7 @@
 //  B écrivait par-dessus A ; le montant de A disparaissait, et le Mitarbeiter
 //  recevait deux cloches contradictoires.
 //
-//  DÉCISION (coordinateur, délégation de Wilfrid) : une garde CAS. L'écran
+//  DÉCISION (coordinateur, délégation de le propriétaire) : une garde CAS. L'écran
 //  passe le `stand` qu'il a lu (`freigabeStand`, logic.js) ; un `stand` qui
 //  ne correspond plus est refusé avec une collision nommée. Sans `stand`,
 //  l'ancien comportement reste (appelants qui ne lisent pas de version).

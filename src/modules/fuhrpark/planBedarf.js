@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX-FLOTTE · F-BEDARF (ordre de Wilfrid, 11.11.2026) — LE PLAN DEMANDE LA VOITURE.
+//  HOTFIX-FLOTTE · F-BEDARF (ordre de le propriétaire, 11.11.2026) — LE PLAN DEMANDE LA VOITURE.
 //
 //  « Quand le planificateur coche « Auto » pour un collaborateur dans le
 //  Wochenplan, le Fuhrpark-Manager reçoit une notification : ce collaborateur a
@@ -189,7 +189,7 @@ export function bedarfGlockeText(b, datumFmt = (d) => d) {
 }
 
 /** Interrupteur des cloches « braucht ein Fahrzeug » : elles ajoutent du travail
- *  au Fuhrpark-Manager → Standard AUS (règle de la maison) ; A/Wilfrid basculent
+ *  au Fuhrpark-Manager → Standard AUS (règle de la maison) ; A/le propriétaire basculent
  *  `read_from["fuhrpark:bedarf_glocke"] = "an"`. L'écran, lui, est visible tout de suite. */
 export const BEDARF_GLOCKE_SCHALTER = "fuhrpark:bedarf_glocke";
 export const BEDARF_GLOCKE_TYP = "fz_bedarf";
@@ -213,7 +213,7 @@ export function bedarfGlocken(bedarf = [], datumFmt = (d) => d) {
   return { lot, soll };
 }
 
-/** L'ADRESSE DU CHANTIER = le TREFFPUNKT (complément de Wilfrid, 11.11). La résolution est celle de la
+/** L'ADRESSE DU CHANTIER = le TREFFPUNKT (complément de le propriétaire, 11.11). La résolution est celle de la
  *  fonction centrale `lib/baustellenOrt.js` (A.chef-lib, asynchrone : lien de carte → point → adresse),
  *  appelée par l'écran. Ici, seulement ce qu'elle lit : le Treffpunkt du jour (`tp`) et l'adresse de base
  *  enregistrée (`adresse`, stammdaten.baustellenAdr). Aucun juge du Treffpunkt dans ce fichier. */
@@ -224,7 +224,7 @@ export const ortSchluessel = (o) => `${(o && o.baustelle) || ""}|${(o && o.tp) |
 
 const inWoche = (tag, montag) => !!tag && tag >= montag && tag <= plusTage(montag, 6);
 
-/** RÉCAPITULATIF DE LA SEMAINE Fuhrpark (complément 2 de Wilfrid, 11.11) : besoins couverts / ouverts,
+/** RÉCAPITULATIF DE LA SEMAINE Fuhrpark (complément 2 de le propriétaire, 11.11) : besoins couverts / ouverts,
  *  véhicules utilisés avec km et coûts (Kraftstoff-Anfragen genehmigt + Kfz-Kosten datées de la semaine),
  *  échéances TÜV (≤ 30 jours après la fin de semaine ou dépassé) et permis des MA du besoin, véhicules libres.
  *  Pur ; `anfragen` = Kraftstoff-Anfragen (Leitstand), `kfzKosten` = fp.kfzKosten. */

@@ -66,7 +66,7 @@ describe("lv-lose · Mengen par position", () => {
 });
 
 describe("lv-lose · Budget par factures", () => {
-  // L4 (09.11.2026, Wilfrid) — « à chaque fois qu'un LN ET la facture équivalente sortent, la somme
+  // L4 (09.11.2026, le propriétaire) — « à chaque fois qu'un LN ET la facture équivalente sortent, la somme
   // est défalquée » : le budget ne baisse que par la PAIRE (LN compté + sa facture). Ces deux bancs
   // tenaient avant « toute facture du Los défalque » ; ils nomment maintenant la règle de la paire.
   const paar = (over = {}) => los({ abrufe: [

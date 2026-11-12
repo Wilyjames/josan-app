@@ -16,7 +16,7 @@ disait l'inverse de ce qui est fait ici :
 > passe en écart s'il est VU à l'écran […]. Seul ABW-FUHRPARK-02, prouvé, est
 > corrigé (0c0729ded).
 
-**Wilfrid a demandé explicitement de corriger ces cinq-là** (« fais pareil pour
+**le propriétaire a demandé explicitement de corriger ces cinq-là** (« fais pareil pour
 les 5 fonds de datencenter et dateien »). CONSIGNES §0 bis le prévoit :
 les décisions de la coordination « sont réversibles d'un mot de lui ». Le
 point 7 est donc levé **pour ces cinq fonds**, et pour eux seuls : les douze

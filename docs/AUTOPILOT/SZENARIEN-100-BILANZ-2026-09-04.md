@@ -130,7 +130,7 @@
 | S87 | Die Kamera im Regen: QR, Material und Fahrzeug | ANNULE | — | L'acte central du scenario (scanner un QR sous la pluie avec un appareil photo REEL, echec puis reussite de capture, photo de l'echelle) exige une camera physique et un bridage reseau reel … |
 | S88 | Der Service Worker wechselt den Boden unter der Hand | ROUGE | VERT | L'acte central (un build NEUF s'installe pendant une saisie en cours, activation DIFFEREE du Service Worker, F5 apres activation) exige un second deploiement declenche EN DIRECT pendant la … |
 | S89 | Die Warteschlange spielt zurück, und der Tunnel bricht mittendrin | SANS_MESURE | — | L'acte central (rejeu de file INTERROMPU au milieu par une coupure reseau reelle survenant PENDANT l'envoi, 0 doublon, marquage 'netz') exige un bridage reseau declenchable au milieu d'un e… |
-| S90 | Der Master legt den Schalter um, während sechs Sitzungen leben | SANS_MESURE | — | L'acte central (allumer/eteindre app:demoglobal, la 'Globale Demo') N'A PAS ETE DECLENCHE, par refus delibere : Wilfrid a interdit la Globale Demo (04.09 16h10, « la demo n'est pas toujours… |
+| S90 | Der Master legt den Schalter um, während sechs Sitzungen leben | SANS_MESURE | — | L'acte central (allumer/eteindre app:demoglobal, la 'Globale Demo') N'A PAS ETE DECLENCHE, par refus delibere : le propriétaire a interdit la Globale Demo (04.09 16h10, « la demo n'est pas toujours… |
 | S91 | Ein ganzer Tag im Parallelmonde | SANS_MESURE | — | Le terrain repose integralement sur la Demo globale allumee pendant deux heures (5 profils dedans, compteur reseau). C'est un INTERRUPTEUR PARTAGE, non prefixe (app:demoglobal) : ecriture e… |
 | S92 | Zwei Besucher im Parallelmonde sehen sich | SANS_MESURE | — | Meme doctrine que S91 : le terrain exige la Demo globale allumee avec trois navigateurs dedans et un temps reel entre eux — interrupteur PARTAGE, ecriture non prefixee, interdite au mesureu… |
 | S93 | Kein Foto der Demo kommt je ins Echte | SANS_MESURE | — | La couverture reelle atteinte ici est la plus large des cinq scenarios de ce lot — mais reste incomplete au regard de la table d'impact complete, qui exige d'avoir REELLEMENT allume la Demo… |
@@ -139,7 +139,7 @@
 | S96 | Werksausgang: was sich einstellt bleibt, was sich einträgt geht | SANS_MESURE | — | L'EXECUTION du Werksreset (werksReset, src/modules/demo/global.js) est une ecriture GLOBALE non prefixee sur la base de PRODUCTION reelle (66/68 Mitarbeiter reels, 44 vehicules reels, 24 ar… |
 | S97 | Zwei Hände auf derselben Zelle | SANS_MESURE | — | Le coeur du scenario — deux mains ecrivant la meme case du Wochenplan a quelques secondes d'intervalle depuis DEUX PROFILS DISTINCTS (einsatzleiter Nadine, teamleiter Tobias) — n'a pas ete … |
 | S98 | Dasselbe Bett, derselbe Antrag | SANS_MESURE | — | Le coeur du scenario (double attribution du lit B3, refus motive, les deux Antraege Schichttausch miroirs relies/refuses, le covoiturage a 4,65 €/personne, le compteur de conges 26→23) exig… |
-| S99 | Der geschlossene Monat, überall zugleich | SANS_MESURE | — | Les dix portes essayees par six profils distincts sur un mois clos (Petra/lohn, Kemal/lnb, Marco/kraftstoff, Nadine/einsatzleiter, Osman/mitarbeiter hors-ligne, Wilfrid/master en demo puis … |
+| S99 | Der geschlossene Monat, überall zugleich | SANS_MESURE | — | Les dix portes essayees par six profils distincts sur un mois clos (Petra/lohn, Kemal/lnb, Marco/kraftstoff, Nadine/einsatzleiter, Osman/mitarbeiter hors-ligne, le propriétaire/master en demo puis … |
 | S100 | Die ganze Nacht: Panne, Demo, Foto, Werksausgang | SANS_MESURE | — | Scenario de cloture de campagne : panne reseau simultanee sur trois comptes, mort de session de Tobias (compte teamleiter absent des onze p-rolle-*), 30 min de Globale Demo avec compteur re… |
 
 ## 4. Ce qui reste ROUGE ou ANNULÉ, par module
@@ -165,7 +165,7 @@ Trois familles de bords restent hors de portée du cadre actuel, nommées par pl
 2. **La machine à années** (S22 J−60/−30/−7, S26 J+3/J+7/J+14, S27 le 30.03) — aucune horloge pilotée n'est exposée à l'écran ; prouvé au banc, jamais à l'écran.
 3. **Le mois réel en cours.** Personne n'a cliqué « Monat schließen » sur septembre 2026 : c'est le mois réel des 66 salariés réels, et le fermer aurait bloqué la saisie de toute la maison. Décision de sécurité assumée et déclarée (S13), pas un ANNULÉ.
 
-## 5. Ce qui attend Wilfrid
+## 5. Ce qui attend le propriétaire
 
 1. **Semer la troupe, une fois, pour tout le monde.** C'est le verrou unique. Tant que `P-KETTE-*` / `BS-KETTE-*` / la semaine KW37 n'existent pas, 72 scénarios ne peuvent rendre que SANS MESURE, quel que soit le nombre de voies. Cinq voies ont redécouvert le même sol vide, chacune de leur côté. **Un passage dédié au seul semis, en amont et en commun**, changerait le rendement de tout le reste. Trois voies le recommandent indépendamment.
 2. **Rejouer S01 à S05.** Ils n'ont aucun rendu et ce sont eux qui posent le sol. Ils sont le premier travail du prochain tour, avant tout autre.

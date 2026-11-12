@@ -44,7 +44,7 @@
 //  verts, 7 « expected fail »). On met à jour, on n'efface pas.
 //
 //  · LE « 0,00 € » DU MOIS VIDE RESTE UNE LOI — ET Q11 EST TRANCHÉE.
-//    L'EN-TÊTE DISAIT « tant qu'il n'a pas répondu » : Wilfrid A RÉPONDU
+//    L'EN-TÊTE DISAIT « tant qu'il n'a pas répondu » : le propriétaire A RÉPONDU
 //    (en bloc, ce matin — « toutes les questions ont comme réponse ta
 //    recommandation »). Q11 : un homme sans AUCUNE heure du mois mais
 //    qu'une retenue vise OUVRE sa ligne — Brutto 0,00 €, Abzüge 300,00 €,
@@ -55,7 +55,7 @@
 //    CONCERNÉ, et c'est mesuré, pas deviné : src/modules/lohn/nachweis.js
 //    ne connaît AUCUNE retenue (zéro occurrence de `abzug` dans le
 //    fichier) — le panneau Lohnkosten du Stundenzettel additionne des
-//    heures et des catégories, jamais des coupes. La décision de Wilfrid a
+//    heures et des catégories, jamais des coupes. La décision de le propriétaire a
 //    déplacé l'écran D'À CÔTÉ (Lohn-Monat), pas celui-ci : le 0,00 € reste
 //    la réponse juste ici, et il redevient une assertion pleine.
 //
@@ -322,7 +322,7 @@ export const probe = {
           `la lecture porte bien sur ${monatLokal} (lu: ${etat && etat.monatCourant})`);
         // 03.09.2026 — CE 0,00 € RESTE UNE LOI, ET Q11 NE LA DÉPLACE PAS : le
         // Stundenzettel ne connaît aucune retenue (nachweis.js n'a pas une
-        // seule occurrence de `abzug`). La règle tranchée par Wilfrid ce matin
+        // seule occurrence de `abzug`). La règle tranchée par le propriétaire ce matin
         // (Q11 : un mois sans heures MAIS avec une coupe ouvre sa ligne à
         // Brutto 0,00 € / Auszahlung négative) vit dans `mitAbzuegen`
         // (logic.js) — donc au Lohn-Monat, au CSV et au DATEV, pas dans ce

@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 · ORDRE DE WILFRID — « rien ne doit être redondant » ; choix du
+//  27.10.2026 · ORDRE DE LE PROPRIÉTAIRE — « rien ne doit être redondant » ; choix du
 //  jour pour les Berichte : « un composant, deux places ». La boîte vit chez
 //  la GF (GfCockpit › Berichte) et chez le Teamleiter (Koordination) — deux
 //  copies, et elles avaient DÉJÀ divergé : BUGS-947 S141-6 (« la personne

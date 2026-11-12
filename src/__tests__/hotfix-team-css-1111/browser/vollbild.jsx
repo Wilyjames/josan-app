@@ -3,7 +3,7 @@
 //  la sortie RÉELLE du plein écran (VollbildLeiste, KommVollbild.jsx) devant le titre RÉEL d'une rubrique
 //  (AufgabenPanel, KommRubriken.jsx), dans le cadre de KommTeam (#komm-maquette.teamapp › #app › #left),
 //  feuilles RÉELLES (styles.js + les feuilles du module). Données ERFUNDEN, aucun réseau.
-//  `?voll=aus` : on a quitté le plein écran — le geste lit « ⤢ Vollbild » (l'état de la capture de Wilfrid).
+//  `?voll=aus` : on a quitté le plein écran — le geste lit « ⤢ Vollbild » (l'état de la capture de le propriétaire).
 //  11.11 (hotfix « Team standard menu caché ») : plus de mémoire de session ; « aus » = un clic sur « Zurück » au montage.
 //  Sans paramètre : plein écran — le geste lit « ⤡ Zurück ». La faute est la même dans les deux.
 // ============================================================

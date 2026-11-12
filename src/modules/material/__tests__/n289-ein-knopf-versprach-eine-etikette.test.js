@@ -138,7 +138,7 @@ describe("n°289 · UNIT — combien d'étiquettes cette sélection produit-elle
   // Q56 (02.09.2026, agents) — « l'imprimeuse produit des numéros d'unité que
   // le comptoir refusera toujours » : `qrAnzahl: 10` sur un Bestand de 3
   // imprimait Nr. 1-10, dont sept qu'aucune Ausgabe ne pouvait booker.
-  // Wilfrid a tranché « bug franc » : `qrAnzahl` prime toujours sur le switch
+  // le propriétaire a tranché « bug franc » : `qrAnzahl` prime toujours sur le switch
   // de CATÉGORIE — il dit COMBIEN d'étiquettes on tire — mais le BESTAND
   // reste le plafond, la règle que la clause ① tenait déjà pour l'autre
   // branche (« 0 Bestand → 0 étiquette »). Les deux branches l'appliquent.

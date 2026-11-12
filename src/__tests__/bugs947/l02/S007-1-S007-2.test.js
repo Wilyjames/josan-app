@@ -9,7 +9,7 @@
 //  et ne sait plus laquelle est vraie.
 //
 //  S007-2 — `setNewPassword()` sort GLOBALEMENT, à dessein : c'est la
-//  décision de Wilfrid du 24.09, écrite dans le fichier. Qui réinitialise son
+//  décision de le propriétaire du 24.09, écrite dans le fichier. Qui réinitialise son
 //  mot de passe l'a perdu, ou craint qu'un autre le connaisse, donc toute
 //  session ouverte avec l'ANCIEN mot de passe doit tomber avec lui. Quand
 //  `signOut({ scope: "global" })` est rejeté — verrou de navigateur tenu par
@@ -110,7 +110,7 @@ describe("② S007-2 — un faux « tout est fermé » ne part plus", () => {
   });
 
   it("ce que la réparation ne devait pas toucher : la sortie reste GLOBALE", () => {
-    // Décision de droit, donc celle de Wilfrid (24.09) : on ne la déplace pas
+    // Décision de droit, donc celle de le propriétaire (24.09) : on ne la déplace pas
     // en réparant la phrase qui la raconte.
     expect(setNew).toContain('supabase.auth.signOut({ scope: "global" })');
     expect(setNew).toContain("if (sortFehler) absichtFallenLassen(abmeldungGewollt);");

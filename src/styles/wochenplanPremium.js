@@ -1,7 +1,7 @@
 // ============================================================
 //  05.11.2026 · WOCHENPLAN PREMIUM — la vue « Detail » (et « Normal »).
 //
-//  Auftrag des Inhabers (Wilfrid, capture KW 45, bureau ≈ 1540 px) :
+//  Auftrag des Inhabers (le propriétaire, capture KW 45, bureau ≈ 1540 px) :
 //  « comment peux-tu optimiser ce tableau ? le rendre bien plus premium,
 //  hyper méga beau, confortable à la planification ».
 //

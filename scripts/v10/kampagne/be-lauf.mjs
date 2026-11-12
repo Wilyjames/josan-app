@@ -1,7 +1,7 @@
 // ============================================================
 //  LE LAUF DU BLOC BE : jouer les 469 fonctions des 191 pages, une par une.
 //
-//  POURQUOI CE LANCEUR EXISTE (ordre de Wilfrid, 14.09.2026 : « SEITEN-
+//  POURQUOI CE LANCEUR EXISTE (ordre de le propriétaire, 14.09.2026 : « SEITEN-
 //  ABDECKUNG · 191 SEITEN doit etre tout vert et joue »). Le registre des
 //  191 pages se colorait avec les gestes du Drehbuch des quatorze jours.
 //  Ce Drehbuch raconte une entreprise qui tourne ; il ne visite pas les 469
@@ -186,7 +186,7 @@ export function gesteVon(z, tag, profil) {
 //  ou BLOCKED honnete sinon (dernier verdict gagne). Il ne garantit pas
 //  l idempotence : c est la recette du semoir qui relit sans reposer, ou
 //  repose et retire ; la table le dit entree par entree (« idempotent »). Et
-//  il n agit que sur les entrees « prouvé » que Wilfrid n a pas mises hors
+//  il n agit que sur les entrees « prouvé » que le propriétaire n a pas mises hors
 //  service (« aktiv »: false) ; « à confirmer » documente, n agit pas.
 //
 //  La liste « saat » (semoirs HORS des 469) est celle du conducteur : voir

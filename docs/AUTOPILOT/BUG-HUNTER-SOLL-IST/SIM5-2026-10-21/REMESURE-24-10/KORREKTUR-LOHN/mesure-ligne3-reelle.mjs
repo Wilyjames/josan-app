@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · KORREKTUR-LOHN · ⑦ LA LIGNE ③ MESURÉE SUR LES DONNÉES RÉELLES
 //
-//  Décision de Wilfrid du 25.10 (source primaire : branche
+//  Décision de le propriétaire du 25.10 (source primaire : branche
 //  `d2-decision-ligne3` @ 1ae75edb8, DECISIONS/LIGNE-3-….md, verbatim) : une
 //  Schicht confirmée non réalisée se résout TOUJOURS en l'un de TROIS états —
 //  storniert : 0 · Ausfallschicht unbezahlt : 0 · Ausfallschicht bezahlt :
@@ -10,7 +10,7 @@
 //  POURQUOI JE NE MESURE PAS CE QUE LA SECTION « CONSÉQUENCES » DE CE
 //  DOCUMENT DEMANDE, TEL QUEL. Elle dit : « le comportement actuel de
 //  statusWirkung — payer PLEIN une Schicht confirmée non réalisée restée dans
-//  son état brut — est un ÉCART ». Cette phrase n'est pas de Wilfrid (son
+//  son état brut — est un ÉCART ». Cette phrase n'est pas de le propriétaire (son
 //  verbatim ne parle pas de code) : c'est une conséquence tirée de MON
 //  RENDU — et de la phrase que j'y avais écrite PUIS RÉTRACTÉE. Mesurer un
 //  « statusWirkung qui paie plein une Schicht non réalisée » serait mesurer
@@ -154,8 +154,8 @@ try {
   const resultat = {
     schema: "sim5-korrektur-lohn-ligne3-reelle-v1", ligne: "KORREKTUR-LOHN", konto: "p-rolle-lohn",
     niveau_preuve: "BROWSER_STAGING", staging: STAGING, t0: new Date().toISOString(), build_servi: build,
-    decision_source_primaire: "origin/d2-decision-ligne3 @ 1ae75edb8 — DECISIONS/LIGNE-3-SCHICHT-CONFIRMEE-NON-REALISEE.md (verbatim de Wilfrid, 25.10 ~08h05 UTC)",
-    ce_que_je_ne_mesure_pas_et_pourquoi: "la section « Conséquences » de ce document demande de mesurer « statusWirkung paie PLEIN une Schicht confirmée non réalisée ». Cette phrase n'est pas de Wilfrid et elle est bâtie sur une affirmation de MON RENDU que j'ai RÉTRACTÉE : la règle existe, en amont, dans la Durchführung (woche.js:835-847 + NICHT_DURCHGEFUEHRT, woche.js:59, Wortlaut 24.07). Mesurer cela serait mesurer un fantôme.",
+    decision_source_primaire: "origin/d2-decision-ligne3 @ 1ae75edb8 — DECISIONS/LIGNE-3-SCHICHT-CONFIRMEE-NON-REALISEE.md (verbatim de le propriétaire, 25.10 ~08h05 UTC)",
+    ce_que_je_ne_mesure_pas_et_pourquoi: "la section « Conséquences » de ce document demande de mesurer « statusWirkung paie PLEIN une Schicht confirmée non réalisée ». Cette phrase n'est pas de le propriétaire et elle est bâtie sur une affirmation de MON RENDU que j'ai RÉTRACTÉE : la règle existe, en amont, dans la Durchführung (woche.js:835-847 + NICHT_DURCHGEFUEHRT, woche.js:59, Wortlaut 24.07). Mesurer cela serait mesurer un fantôme.",
     ecart_reformule: "une Schicht confirmée, passée, SANS constat (durchfuehrungStatus rend « offen », woche.js:53) et SANS statut est payée PLEIN, Zuschläge compris — alors que la décision dit « se résout TOUJOURS en l'un des trois ». La règle n'est pas absente : la RÉSOLUTION n'est pas forcée. Famille déjà connue de la maison : woche.js:837-845 raconte un garde-fou du Prüfassistent dormant depuis sa naissance, qui laissait « un mois plein d'heures jamais constatées se clôturer sans un mot ».",
     arrivee: arr,
     pruefassistent_octobre: pruef,

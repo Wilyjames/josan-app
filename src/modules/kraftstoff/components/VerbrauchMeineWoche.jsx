@@ -1,7 +1,7 @@
 // ============================================================
 //  CLAUSE 419 ⑤ (07.10.2026) . LA LIGNE DU MITARBEITER, SUR SON PROFIL.
 //  « chaque mitarbeiter doit avoir une estimation de sa consommation de la
-//  semaine » (Wilfrid, CEO, clause 416). Sa semaine en cours : l estimation,
+//  semaine » (le propriétaire, CEO, clause 416). Sa semaine en cours : l estimation,
 //  ce qui a ete decaisse pour ses Schichten, le reste, et le hors planning.
 //  Meme lecture que le Leitstand (`useVerbrauchsWochen`), jamais une seconde.
 // ============================================================

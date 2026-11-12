@@ -8,7 +8,7 @@
 //  de l'import ; l'import PROPOSE, il ne tranche pas. Tout écart entre les
 //  sources doit être VISIBLE, jamais résolu en silence. »
 //
-//  Et, ajouté par Wilfrid le 19.08 à 14:35 (commit 3e02298d) : « nn c est
+//  Et, ajouté par le propriétaire le 19.08 à 14:35 (commit 3e02298d) : « nn c est
 //  normal il ya pas encore de baustelle fait..ca sera fait quand l app entrera
 //  en reel production » — donc la preuve se joue sur des objets `P-*`.
 //

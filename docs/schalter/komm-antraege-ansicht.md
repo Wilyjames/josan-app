@@ -15,7 +15,7 @@ roles.js ANSICHT_BRAUCHT) : « kein sichtbarer Menüpunkt ohne Recht ».
   der Faden « Eingänge » öffnet sie nicht mehr. Profile mit `antr` : unverändert. Ohne Ansichtenliste (älterer Aufruf,
   DEV-Welt) : unverändert. Keine Daten werden gelöscht, kein Recht am Server ändert sich.
 
-Das versteckt etwas vor einem Profil : **Entscheidung des Inhabers** (Wilfrid), deshalb AUS geliefert.
+Das versteckt etwas vor einem Profil : **Entscheidung des Inhabers** (le propriétaire), deshalb AUS geliefert.
 
 ## Einschalten
 

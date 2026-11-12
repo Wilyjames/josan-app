@@ -35,7 +35,7 @@
 //  (c'est `korrekturFreigabe` qui l'exige, §5.2 / n°239) — donc `grund`
 //  restait vide, donc la garde refusait, donc PERSONNE ne pouvait plus
 //  écrire « abwesend » sur un mois clos. Or le n°239 et la décision 16 de
-//  Wilfrid disent exactement l'inverse : un mois clos SE corrige, avec un
+//  le propriétaire disent exactement l'inverse : un mois clos SE corrige, avec un
 //  motif et un nom. Et le `return grund || true` de la ligne 2, posé le
 //  matin même, n'était jamais atteint depuis cette porte : du code mort
 //  derrière un refus. « kein Bildschirm » était la lecture juste d'un

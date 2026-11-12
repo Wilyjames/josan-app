@@ -1,7 +1,7 @@
 // ============================================================
 //  UN MOT COUPE EN DEUX SE MESURE, IL NE SE DEVINE PAS.
 //
-//  13.09.2026, ordre de Wilfrid : « corrige également tous les endroits qui ont
+//  13.09.2026, ordre de le propriétaire : « corrige également tous les endroits qui ont
 //  ce genre de défaut dans l'app », capture à l'appui — la matrice des documents
 //  affichait « GESPERR / T FÜR / BÜP ».
 //

@@ -1,6 +1,6 @@
 // ============================================================
 //  BUGS-947 · lot L04 — `src/lib/smart/dossierBestand.js`, PERIMETRE ETENDU
-//  (Wilfrid, 16.10.2026). LE REPORT ECHU SE MESURAIT PAR UNE COMPARAISON DE
+//  (le propriétaire, 16.10.2026). LE REPORT ECHU SE MESURAIT PAR UNE COMPARAISON DE
 //  CHAINES, et sans aucun fuseau.
 //
 //  `txt(d.aufschub.bis) <= now` rangeait deux dates dans l'ordre de

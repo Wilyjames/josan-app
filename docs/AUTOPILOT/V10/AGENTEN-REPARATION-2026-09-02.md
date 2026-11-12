@@ -1,13 +1,13 @@
 # LA VAGUE DE CORRECTION — RAPPORT (02→03.09.2026)
 
-Ordre de Wilfrid : « utilise fabie ultracode pour corriger toutes les erreurs »,
+Ordre de le propriétaire : « utilise fabie ultracode pour corriger toutes les erreurs »,
 « tu dois corriger tous les 245 défauts », « les multiagents doivent avoir opus 5 »,
 puis « lance la vague 2 maintenant ». Ce rapport lui était dû et ne lui avait pas
 été rendu : le voici, avec les chiffres tirés des sorties des trois vagues.
 
 Ce que ces agents corrigeaient : les 245 défauts rapportés par les 32 agents de
 mesure (dont 73 graves confirmés par réfutateur, registre K-1452..K-1524), et les
-59 questions de règle tranchées par Wilfrid en bloc — « toutes tes recommandations
+59 questions de règle tranchées par le propriétaire en bloc — « toutes tes recommandations
 sont justes » (K-1525 close par K-1542).
 
 ## Les trois vagues
@@ -55,7 +55,7 @@ Les motifs reviennent :
   redécouvre le faux défaut dans six semaines ;
 - **la sortie annoncée n'est produite nulle part** — le fait de code est exact,
   mais aucun écran ne lit la donnée en cause ;
-- **hors consigne** — la règle tranchée par Wilfrid ne couvrait pas ce cas.
+- **hors consigne** — la règle tranchée par le propriétaire ne couvrait pas ce cas.
 
 ## Les 32 renvois
 
@@ -81,7 +81,7 @@ Encore ouverts, les plus lourds :
 - Q18, la relecture des droits avant chaque écriture, et la phrase de l'écran ;
 - `kosten_zuordnung_manuell` attend des uuid que l'application KV n'a pas.
 
-## Une question d'argent, pour Wilfrid seul
+## Une question d'argent, pour le propriétaire seul
 
 La photo de clôture prend encore `summe.bruttoGerundet` (`abschluss/logic.js`
 l.183 et 229). Un renvoi demande `summe.brutto` au nom de Q49. C'est de la paie et

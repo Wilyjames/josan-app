@@ -240,7 +240,7 @@ describe("④ Deux clics sur le même bouton", () => {
     expect(etat.wert).toHaveLength(2);
     expect(etat.wert[0].text).toBe(etat.wert[1].text);
     expect(etat.wert[0].id).not.toBe(etat.wert[1].id);
-    // La forme de l'identité d'un geste est la décision de Wilfrid en attente
+    // La forme de l'identité d'un geste est la décision de le propriétaire en attente
     // (recommandation : un `clientRequestId` par envoi, le second ignoré) et
     // le lot D-IDEM la pose. D2 ne l'invente pas ici.
   });

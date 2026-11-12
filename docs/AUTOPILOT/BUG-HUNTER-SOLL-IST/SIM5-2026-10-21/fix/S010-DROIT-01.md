@@ -19,7 +19,7 @@ selon la recommandation posee par O4 en `SOLL-TO-DECIDE-S010-DROIT-01`
 `verwaltung`, exactement comme hier : la matrice (`SCHREIB_BEREICHE.verwaltung`)
 n'est pas touchee, `DISPO_ALLOW` non plus, aucune porte de repository non plus.
 La decision ne retire ni n'accorde rien a personne — c'est ce qui la garde hors
-de la reserve « droit » de Wilfrid. **Ce qui change est l'ECRAN.**
+de la reserve « droit » de le propriétaire. **Ce qui change est l'ECRAN.**
 
 **Ce lot ne ferme PAS S010.** La cause racine de S010 (garde vs file de
 storage, les deux candidats de `fix/ABW-S010-1.md` §4) n'est pas ici : elle

@@ -1,5 +1,5 @@
 // ============================================================
-//  24.10.2026 · ORDRE DE WILFRID — « si un mitarbeiter a déjà reçu le
+//  24.10.2026 · ORDRE DE LE PROPRIÉTAIRE — « si un mitarbeiter a déjà reçu le
 //  planning, ça ne doit plus envoyer à ce mitarbeiter-là. Ça ne doit
 //  envoyer qu'à ceux qui n'ont pas reçu. Et le chiffre entre parenthèses
 //  doit dire cela. »
@@ -70,7 +70,7 @@ describe("tout commence par Plan senden : la semaine à venir n'existe pas pour 
   }] };
   const WELT = { stammdaten: STAMM, weeks: [ZUKUNFT] };
 
-  //  06.11.2026 · ORDRE DE WILFRID (hotfix prod) — LES DEUX DÉCISIONS DU 24.10
+  //  06.11.2026 · ORDRE DE LE PROPRIÉTAIRE (hotfix prod) — LES DEUX DÉCISIONS DU 24.10
   //  SONT REMPLACÉES (98aaa386f : « semaine commencée → visible » ;
   //  60e28611c : « il navigue, mais il ne confirme pas encore »). Mot pour mot :
   //  « Un Mitarbeiter ne voit SA planification (et une Schicht ajoutée) QUE
@@ -86,12 +86,12 @@ describe("tout commence par Plan senden : la semaine à venir n'existe pas pour 
   });
 
   //  ----------------------------------------------------------------
-  //  RE-VISÉE DU 24.10.2026 — CETTE CLAUSE ÉPINGLAIT UN ÉCRAN QUE WILFRID A
+  //  RE-VISÉE DU 24.10.2026 — CETTE CLAUSE ÉPINGLAIT UN ÉCRAN QUE LE PROPRIÉTAIRE A
   //  DEPUIS DÉCIDÉ AUTREMENT, et elle a coûté la navigation à 86 personnes.
   //
   //  Elle exigeait que les cases du Mitarbeiter soient VIDÉES dans une
   //  semaine à venir non envoyée (`toEqual({})`). Elle appliquait le
-  //  QUATRIÈME ordre de Wilfrid, qui nommait trois choses d'un seul souffle :
+  //  QUATRIÈME ordre de le propriétaire, qui nommait trois choses d'un seul souffle :
   //  « La confirmation, la notification et même le fait que la Schicht
   //  apparaisse dans le compte du Mitarbeiter : il faut d'abord qu'on appuie
   //  sur Plan senden. »

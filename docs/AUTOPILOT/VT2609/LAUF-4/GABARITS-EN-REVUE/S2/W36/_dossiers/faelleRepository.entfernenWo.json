@@ -54,7 +54,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : les fils de réponse des Planungs-Fälle dont la clé satisfait le prédicat, retirés avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON (faelleRepository.entfernenWo), passage du geste"
+  "text": "le propriétaire : les fils de réponse des Planungs-Fälle dont la clé satisfait le prédicat, retirés avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON (faelleRepository.entfernenWo), passage du geste"
  },
  "varianten": [
   {

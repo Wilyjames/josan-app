@@ -59,16 +59,16 @@ import {
   darfZielPruefen,
   // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
   darfOrganisationZuruecknehmen,
-  // 04.09.2026 (14 h 25) - Wilfrid : un Bericht remonte « au Teamleiter, a la
+  // 04.09.2026 (14 h 25) - le propriétaire : un Bericht remonte « au Teamleiter, a la
   // Geschaeftsfuehrung ou a l Admin ». Il les LIT donc ici, dans son cockpit :
   // l ecran `berichte` n appartient qu a la GF et a l Admin (roles.js).
   letzteBerichte, klickbar,
-  // 04.09.2026 (17 h 45) - Wilfrid : « un rapport soit journalier soit de la
+  // 04.09.2026 (17 h 45) - le propriétaire : « un rapport soit journalier soit de la
   // semaine ». Ce que COUVRE un rapport se lit par la seule autorite - et
   // depuis le 29.09 (D3) c est `BerichtLeser` qui l appelle, pas cet ecran :
   // l en-tete de lecture ne s ecrit plus ici. `BerichtChips` porte toujours
   // la paire periode / temps couvert sur chaque ligne de la liste.
-  // 05.09.2026 (09 h 05), ordre de Wilfrid - LA BOITE DES BERICHTE RECUS se
+  // 05.09.2026 (09 h 05), ordre de le propriétaire - LA BOITE DES BERICHTE RECUS se
   // classe, se trie, se filtre, se cherche. MEME fonction que chez la GF
   // (`berichteEingang` porte aussi le drapeau `archiv`) : deux ecrans, un
   // seul tri — c est la raison d etre de `klickbar` juste au-dessus.
@@ -162,7 +162,7 @@ export function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen, w
 //  ① Koordination-Cockpit
 // ============================================================
 // ============================================================
-//  04.09.2026 (14 h 25) · WILFRID — « le Bericht d'une Abteilung remonte au
+//  04.09.2026 (14 h 25) · LE PROPRIÉTAIRE — « le Bericht d'une Abteilung remonte au
 //  TEAMLEITER, à la Geschäftsführung ou à l'Admin ».
 //
 //  CE QUI ÉTAIT MESURÉ. `TodoEcke` (le coin todo de chaque profil) remonte
@@ -313,7 +313,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
             {tt("Keine Berichte.")}
           </div>}
         <div className="kf-liste koo-liste">
-          {/* Wilfrid, 14 h 30 : « le Bericht doit être ouvrable et cliquable » —
+          {/* le propriétaire, 14 h 30 : « le Bericht doit être ouvrable et cliquable » —
               la LIGNE ENTIÈRE ouvre la lecture, souris et clavier. Chaque bouton
               stoppe la propagation, sinon la boîte s'ouvrirait deux fois. */}
           {zeigen.map((b) => (
@@ -552,7 +552,7 @@ function AufgabeFormular({ start, onSave, onClose, akteur, toast = null }) {
           <JosanWahl className="inp" value={f.prioritaet} onChange={(e) => patch({ prioritaet: e.target.value })}>
             {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
           </JosanWahl></label>
-        {/* 04.09 (18 h 20), Wilfrid : « là où il y a les dates, il y a trop
+        {/* 04.09 (18 h 20), le propriétaire : « là où il y a les dates, il y a trop
             d'espace ». Une date se lit en 12 caractères — largeur NOMMÉE
             (`.inp.w-datum`), jamais une colonne pleine largeur. */}
         <label className="lbl">{tt("Deadline")}
@@ -620,7 +620,7 @@ function AufgabeFormular({ start, onSave, onClose, akteur, toast = null }) {
 }
 
 // ------------------------------------------------------------
-//  04.09.2026 (20 h 00) · WILFRID — « ÇA DOIT ÊTRE PAREIL QUAND UNE AUFGABE
+//  04.09.2026 (20 h 00) · LE PROPRIÉTAIRE — « ÇA DOIT ÊTRE PAREIL QUAND UNE AUFGABE
 //  EST DONNÉE ». La boîte du renvoi, exportée pour la même raison que ses
 //  deux sœurs des Ziele : une règle qu'on ne peut pas atteindre ne se met pas
 //  à l'épreuve. Texte OBLIGATOIRE (`pflicht`) — rendre une tâche sans dire ce
@@ -673,7 +673,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
   // 04.09.2026 — R6 : le motif de la levée d'Endabnahme, saisi avant le geste.
   const [pruefungOffen, setPruefungOffen] = useState(false);
   const [pruefGrund, setPruefGrund] = useState("");
-  // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-23). Lever une Endabnahme
+  // 04.09.2026 — RÈGLE (1) DE LE PROPRIÉTAIRE (audit A1-23). Lever une Endabnahme
   // DÉFAIT une décision déjà tranchée : le validateur avait dit « geprüft ».
   // Le motif était devant le geste, la QUESTION manquait. Décision révisable
   // (elle se repose) → pas de mot d'irréversible.
@@ -736,7 +736,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
     try { await ko.todoSpeichern(aufgabeTeil(t, { unteraufgaben: liste })); }   // 11.11.2026 (mod-koordination 11) : le champ changé, pas la tâche entière d'un écran peut-être périmé
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
-  // 04.09.2026 (18 h 15/18 h 20), ronde FORMATAGE — WILFRID : « ALLE AUFGABEN,
+  // 04.09.2026 (18 h 15/18 h 20), ronde FORMATAGE — LE PROPRIÉTAIRE : « ALLE AUFGABEN,
   // redesign, c'est grossier » puis « là où il y a les dates, il y a trop
   // d'espace ». La tâche n'est plus une CARTE de six étages : c'est UNE LIGNE
   // de la maison (`.drow`) — jeton d'état à largeur fixe à gauche (`.w150
@@ -823,7 +823,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
         {t.status !== "erledigt" && t.status !== "geprueft" && t.status !== "storniert" &&
           <button className="btn-ghost sm" onClick={() => setStatus("erledigt")}>✓ {tt("Erledigt")}</button>}
         {/* Bloc 26 : la VALIDATION FINALE — erledigt → geprüft, avec prüfer.
-            04.09.2026 (20 h 00), WILFRID : « le même cycle de suivi ». Une
+            04.09.2026 (20 h 00), LE PROPRIÉTAIRE : « le même cycle de suivi ». Une
             tâche rendue « erledigt » est une RÜCKMELDUNG ; celui qui l'a
             donnée a donc DEUX réponses, pas une : clore, ou rendre AVEC ce
             qui reste à faire. « Wieder öffnen » restait le seul retour, et il
@@ -839,7 +839,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           <button className="btn-ghost sm" onClick={() => setStatus("geprueft")}>✓ {tt("Abschließen (geprüft)")}</button>}
         {t.status !== "storniert" && t.status !== "geprueft" &&
           <button className="btn-ghost sm" onClick={async () => {
-            // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-21). « Rien du tout,
+            // 04.09.2026 — RÈGLE (1) DE LE PROPRIÉTAIRE (audit A1-21). « Rien du tout,
             // et aucun bouton de cet écran ne ramène depuis `storniert` :
             // statut sans issue. » L'irréversible est ici une vérité D'ÉCRAN,
             // pas de base — la boîte doit le dire tel quel, sans promettre plus.
@@ -950,7 +950,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   const [fFristVon, setFFristVon] = useState("");
   const [fFristBis, setFFristBis] = useState("");
   const [fVon, setFVon] = useState("");
-  // 04.09.2026, ronde FORMATAGE — la barre de filtres nommée par Wilfrid porte
+  // 04.09.2026, ronde FORMATAGE — la barre de filtres nommée par le propriétaire porte
   // aussi la SOURCE (`quelle`, un filtre que `todosFiltern` accepte déjà) et
   // une recherche libre sur le titre. Rien d'autre n'a bougé.
   const [fQuelle, setFQuelle] = useState("");
@@ -1004,7 +1004,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   return (
     <div data-anker="todosall" className="kf-lt ko-schirm ko-aufgaben">
       <section className="sec" data-anker="teamleiter-aufgabe-statut">
-        {/* 04.09.2026 (18 h 15), WILFRID — « ALLE AUFGABEN : redesign, c'est
+        {/* 04.09.2026 (18 h 15), LE PROPRIÉTAIRE — « ALLE AUFGABEN : redesign, c'est
             grossier ». L'en-tête de la maison : l'icône, le titre, UN jeton de
             compte, puis les actions dans `.sec-act` (jamais une marge écrite à
             la main). Le compte est celui de TOUTES les tâches, comme avant. */}
@@ -1045,7 +1045,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
           {form && <AufgabeFormular start={form} onSave={save} onClose={() => setForm(null)} akteur={akteur} toast={toast} />}
           {/* UNE rangée de filtres qui replie ; chaque champ porte son étiquette
               VISIBLE (`.lbl`) et une largeur nommée. Les dates gardent la
-              largeur d'une date (`.w-datum`) — Wilfrid, 18 h 20. */}
+              largeur d'une date (`.w-datum`) — le propriétaire, 18 h 20. */}
           <div className="taa-filter no-print">
             <div className="taa-f"><span className="lbl">{tt("Abteilung")}</span>
               <JosanWahl className="inp sm" aria-label={tt("Abteilung")} value={fRolle} onChange={(e) => setFRolle(e.target.value)}>
@@ -1154,7 +1154,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
 const LEER_ZIEL = { periode: "tag", datum: isoDay(new Date()), titel: "", beschreibung: "", rolle: "" };
 
 // ------------------------------------------------------------
-//  04.09.2026 (19 h 55) · WILFRID — LA PRÜFUNG DE CELUI QUI A POSÉ.
+//  04.09.2026 (19 h 55) · LE PROPRIÉTAIRE — LA PRÜFUNG DE CELUI QUI A POSÉ.
 //  « Ensuite celui qui a fixé le Ziel doit pouvoir prüfen et complètement
 //  abschließen, ou dire que c'est insuffisant, avec les choses à compléter. »
 //
@@ -1280,7 +1280,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                   {darfUrteilen && z.status !== "erreicht" && z.status !== "gemeldet" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "erreicht")} data-wert="erreicht">✓ {tt("erreicht")}</button>}
                   {darfUrteilen && z.status !== "verfehlt" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "verfehlt")} data-wert="verfehlt">✗ {tt("verfehlt")}</button>}
                   {darfUrteilen && z.status !== "offen" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "offen")} data-wert="offen">↺ {tt("offen")}</button>}
-                  {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-22 : « Rien du
+                  {/* 04.09.2026 — RÈGLE (1) DE LE PROPRIÉTAIRE (audit A1-22 : « Rien du
                       tout »). Un Ziel est l'objectif du jour ou de la semaine
                       d'un service : il disparaît définitivement, et avec lui la
                       trace de ce qui avait été visé. Le patron est celui du 🗑
@@ -1449,7 +1449,7 @@ export function OrganisationRuecknahme({ todo, akteur, onZurueck }) {
       {/* 04.09.2026 — AUDIT DES CHAMPS, fautes (b) + (e) : idem l.449. */}
       <input className="inp sm w-text" aria-label={tt("Begründung")} placeholder={tt("Begründung")}
         value={grund} onChange={(e) => setGrund(e.target.value)} />
-      {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-24). Le bouton était déjà
+      {/* 04.09.2026 — RÈGLE (1) DE LE PROPRIÉTAIRE (audit A1-24). Le bouton était déjà
           verrouillé tant que le motif manquait (§D le cite en exemple), mais
           il DÉFAIT une acceptation déjà tranchée sans rien demander. Décision
           révisable → la question, pas le mot d'irréversible. */}
@@ -1499,7 +1499,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
   const [fileRolle, setFileRolle] = useState("");
   const gewaehlt = fileRolle ? abt.jeRolle.get(fileRolle) : null;
   // ============================================================
-  //  04.09.2026 — RÈGLE (2) DE WILFRID · audit C-16.
+  //  04.09.2026 — RÈGLE (2) DE LE PROPRIÉTAIRE · audit C-16.
   //
   //  CE QUI ÉTAIT MESURÉ : « ÜBERWACHUNG — ALLE ABTEILUNGEN » aligne une
   //  LIGNE PAR ABTEILUNG avec quatre compteurs (offen / überfällig / kritisch
@@ -1579,7 +1579,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
       // validation FINALE) tombait dans « offen » ; une `storniert` ou une
       // `verworfen` aussi, alors qu'elles ne sont ni faites ni ouvertes ; et le
       // retard se lisait sur `deadline` au lieu de la Frist OPPOSABLE — la
-      // décision 22 de Wilfrid, qui nomme expressément l'Überwachung.
+      // décision 22 de le propriétaire, qui nomme expressément l'Überwachung.
       // `todoZusammenfassung` porte les trois familles et la décision 22 en un
       // seul endroit : c'est elle, l'autorité, ici comme ailleurs.
       const proRolle = new Map();

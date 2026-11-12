@@ -3,7 +3,7 @@
 // HOTFIX-TEAM-CSS/RAPPORT.md (branche de travail m2/hotfix-team-css-1111).
 // ROUGE VOULU : dans Team › Aufgaben, « Für meine Abteilung übernehmen » est collé au bord gauche de la colonne (x = 0, la ligne commence à 8, son texte à 92), sans air — à verdir par HOTFIX-TEAM-CSS/1-dispoteam-aufgaben-uebernehmen.patch (src/modules/dispoteam/komm/kommRubriken.css, règle ajoutée en fin de fichier)
 // ============================================================
-//  HOTFIX-TEAM-CSS-1 (Wilfrid, 11.11.2026 : « hotfix css Team dispo (computer et tel) c'est une catastrophe ») —
+//  HOTFIX-TEAM-CSS-1 (le propriétaire, 11.11.2026 : « hotfix css Team dispo (computer et tel) c'est une catastrophe ») —
 //  banc NAVIGATEUR (Chromium, Vite), scène browser/aufgaben.jsx (panneau réel, feuilles réelles, aucun réseau).
 //  Vu dans l'app (build de prod local, monde de banc, Einsatzleitung, 1900×980 / 1440×900 / 390×844 / 360×740) :
 //  bouton à x = 0, 283 × 38 (44 au téléphone), ligne à x = 8, texte de la ligne à x = 92.

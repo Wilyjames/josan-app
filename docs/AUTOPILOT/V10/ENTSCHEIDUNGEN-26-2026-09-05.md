@@ -1,6 +1,6 @@
 # Les 26 décisions du 05.09.2026 (matin, ~05 h 40)
 
-Questions laissées à Wilfrid par les correcteurs des deux vagues de scénarios terrain (04→05.09 et remesure du 05.09), posées en QCM avec les chiffres, tranchées en bloc. « (reco) » = la recommandation de la session a été suivie ; « ≠ reco » = Wilfrid a tranché autrement — c'est sa règle qui vaut.
+Questions laissées à le propriétaire par les correcteurs des deux vagues de scénarios terrain (04→05.09 et remesure du 05.09), posées en QCM avec les chiffres, tranchées en bloc. « (reco) » = la recommandation de la session a été suivie ; « ≠ reco » = le propriétaire a tranché autrement — c'est sa règle qui vaut.
 
 ## A. Argent
 
@@ -45,7 +45,7 @@ Questions laissées à Wilfrid par les correcteurs des deux vagues de scénarios
 | 26b | Numéro de cas lisible « K-2026-09-014 » (S12) | **Oui, construire** : compteur par mois, champ neuf, reprise des cas existants. (reco) |
 | 26c | « abgelaufen seit 30.06.2026 » (S45), « vorläufig » (S12), alias `lohnklaerung_freigegeben` (S24), « Rest 15 → 10 » (S25) | **La maison partout, sauf la date en clair** : `fuehrerscheinSperrText` dit « abgelaufen seit 30.06.2026 » (quatre portes) ; le reste se corrige dans le cahier. (reco) |
 
-## D. Gestes de Wilfrid (le classifieur les refuse à la session)
+## D. Gestes de le propriétaire (le classifieur les refuse à la session)
 
 27. `node scripts/v10/balayage/zeugen-wiederherstellen.mjs --sol --anwenden` — taux canoniques des témoins R01, salissure « 150 SA » retirée de P-R01-GERING36.
 28. `npx supabase functions deploy admin-accounts` — la fonction répond 401 au master (S32).
@@ -72,7 +72,7 @@ Restent quatre chantiers, sans décision à prendre : S77 (les pièces d'un chan
 |---|---|---|
 | 31 | VMA (Verpflegungsmehraufwand, 14 € par jour à partir de 8 h nettes en déplacement) — Befund LNS-005 du test allégé : imprimé sur six Nachweise dans « Lohnkosten-Gesamt », versé par aucune porte | **B — Josan ne paie pas le VMA.** Le Nachweis ne l'affiche plus comme un montant versé : il reste une ligne d'information (« VMA — Hinweis, nicht ausgezahlt »), exclue de « Lohnkosten-Gesamt ». Un **réglage** `vma.modus` existe dans les Konditionen de la paie (défaut `hinweis` = B ; `auszahlung` = A : Lohnart steuerfrei, DATEV, Auszahlung, Statistik), avec « gültig ab », trace et cloche — un mois clos garde son régime ; rien ne change sans un geste humain de la GF ou du Lohn. |
 
-## Décisions 32 à 44 du 06.09 (02 h 30) — tranchées par la session sur mandat de Wilfrid (« de toutes les questions, tranche selon ta recommandation »)
+## Décisions 32 à 44 du 06.09 (02 h 30) — tranchées par la session sur mandat de le propriétaire (« de toutes les questions, tranche selon ta recommandation »)
 
 | # | Sujet | Décision |
 |---|---|---|

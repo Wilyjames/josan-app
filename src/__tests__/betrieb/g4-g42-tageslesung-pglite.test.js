@@ -1,5 +1,5 @@
 // ============================================================
-//  G4 / G42 · DÉCISION DE WILFRID (09.11.2026, audit Business) : « l'agent de
+//  G4 / G42 · DÉCISION DE LE PROPRIÉTAIRE (09.11.2026, audit Business) : « l'agent de
 //  déploiement lit chaque jour des COMPTES seulement ».
 //  Script : scripts/betrieb/tageslesung.mjs.
 //  ① les dix requêtes tournent sur toutes les migrations, en `transaction read only` ;

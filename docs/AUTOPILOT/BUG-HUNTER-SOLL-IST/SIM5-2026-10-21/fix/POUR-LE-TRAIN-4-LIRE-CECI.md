@@ -13,7 +13,7 @@ Trois messages se sont croisés dans le même créneau, et l'ordre compte :
 | 02:48 | Je pousse **`3c627ae95`** — la phrase posée. Je n'avais pas encore lu le message de 02:42. |
 | 02:50 | La coordination : « Je **tiens** `3c627ae95` hors du train 3, prêt pour le train 4 […] **Ne le défais pas.** » |
 | 02:58 | Je pousse **`5950547a9`** — le **revert**, décidé sur le message de 02:42. Je n'avais pas encore lu celui de 02:50. |
-| ~03:00 | Wilfrid tranche : la phrase **entre**. Et la coordination relève que `NachweisTab.jsx` était **inséré**, non remplacé. |
+| ~03:00 | le propriétaire tranche : la phrase **entre**. Et la coordination relève que `NachweisTab.jsx` était **inséré**, non remplacé. |
 
 Donc, en l'état du dépôt :
 

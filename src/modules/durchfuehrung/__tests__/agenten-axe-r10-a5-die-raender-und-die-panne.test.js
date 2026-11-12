@@ -41,7 +41,7 @@ const basis = { tag: TAG, name: "Ida Roth", maId: MA, schichtKey: "b0:t0:p0",
 const spuren = async () =>
   (await sGet(EVENTLOG_KEY, [])).filter((x) => x && x.domaene === "durchfuehrung");
 const augustSchliessen = () => abschlussRepository.schliessen({ monat: "2026-08",
-  akteur: "Wilfrid", rolle: "master", schnappschuss: {}, notiz: "R10 · banc des bords" });
+  akteur: "le propriétaire", rolle: "master", schnappschuss: {}, notiz: "R10 · banc des bords" });
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];

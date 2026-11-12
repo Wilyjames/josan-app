@@ -28,7 +28,7 @@
 //   ⑥ ligne repariert (2) — verrou du mois clos : PAS DECLENCHEE. Le
 //      constat est fait honnetement (voir notes) — la construire exigerait
 //      de fermer un mois de paie reel (geste global, hors mandat d'un
-//      mesureur, doctrine « argent -> Wilfrid ») ou d'attendre qu'un mois
+//      mesureur, doctrine « argent -> le propriétaire ») ou d'attendre qu'un mois
 //      se ferme entre l'octroi et la coupe (impossible en un seul lauf).
 //  SOL RENDU dans un `finally` : l'e-mail quitte la fiche P-KETTE-MA2-V5.
 // ============================================================

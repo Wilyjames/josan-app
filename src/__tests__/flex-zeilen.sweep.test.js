@@ -1,7 +1,7 @@
 // ============================================================
 //  LE BANC DU BALAYAGE DES RANGÉES FLEX — 01.10.2026 (Wortlaut 308).
 //
-//  Wilfrid : « il y a tellement d endroit dans l app avec le meme defaut...
+//  le propriétaire : « il y a tellement d endroit dans l app avec le meme defaut...
 //  c est deprimant ». La ligne de la capture est corrigée ; ce banc répond à
 //  « tellement d endroits » : il ÉPINGLE la dette du jour, composant par
 //  composant, et il ne la laisse que DESCENDRE.
@@ -10,7 +10,7 @@
 //   ① il régénère le registre `src/diagnose/flex-zeilen.json` ;
 //   ② il refuse qu'un composant empire — une fusion qui ajoute une rangée
 //     sans plancher rougit, le jour même, au lieu de se découvrir sur le
-//     téléphone de Wilfrid six mois plus tard ;
+//     téléphone de le propriétaire six mois plus tard ;
 //   ③ il vérifie que l'INSTRUMENT voit encore ce qu'il doit voir, par un
 //     témoin fabriqué : un instrument qu'on ne calibre pas finit par rendre
 //     zéro et personne ne s'en aperçoit.

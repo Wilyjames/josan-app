@@ -1,7 +1,7 @@
 // ============================================================
 //  05.09.2026 (KONF2) — voie4 (Sonnet, MESUREUR) · CONFIRMATION A L'ECRAN
 //  des lignes repariert[] de S41 (4 lignes), S42 (3 lignes), S43 (7 lignes)
-//  — ordre de Wilfrid (05.09 19h50) : on NE REJOUE PAS le scenario, on NE
+//  — ordre de le propriétaire (05.09 19h50) : on NE REJOUE PAS le scenario, on NE
 //  LIT PAS le tableau d'impact entier. Chaque acte construit UNIQUEMENT la
 //  situation minimale qui declenche LA ligne reparee, et lit LA cellule
 //  qu'elle promet.
@@ -273,7 +273,7 @@ const EMPFAENGER = "P-MA-KOWALSKI";
 export const probe = {
   nom: "s41-s42-s43-konf2-voie4",
   braucht: "sitzung",
-  origine: "S41.fix.json + S42.fix.json + 43.fix.json (2026-09-05, dossier SZENARIEN-100-LAUF/2026-09-05) — confirmation a l'ecran des lignes repariert[], ordre de Wilfrid 19h50 (ne pas rejouer le scenario, ne pas lire le tableau d'impact entier)",
+  origine: "S41.fix.json + S42.fix.json + 43.fix.json (2026-09-05, dossier SZENARIEN-100-LAUF/2026-09-05) — confirmation a l'ecran des lignes repariert[], ordre de le propriétaire 19h50 (ne pas rejouer le scenario, ne pas lire le tableau d'impact entier)",
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
     const maison = await aufDerMaison(page, o);

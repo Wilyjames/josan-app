@@ -18,7 +18,7 @@ Migrations : AUCUNE. Aucun déploiement, aucune donnée supprimée, aucun droit 
 | R5 | mineure | src/modules/pwa/ziehenZumAktualisieren.js:44,58,74,80,83 | glissé surtout horizontal → rechargement → aucun (geste non posé depuis le 08.11) | c5ca6e3ad1 |
 | PW1 | mineure | src/main.jsx:132 (1 ligne remplacée) | hors ligne → `reg.update()` + avertissement chaque minute → rien hors ligne | 770415b2a0 |
 
-## Décisions tranchées (délégation de Wilfrid du 10.11 / ordre 00:25Z)
+## Décisions tranchées (délégation de le propriétaire du 10.11 / ordre 00:25Z)
 - D1 : texte tapé puis quitté retient la mise à jour, plafond 10 min (ENTWURF_MS) — écarté : ne protéger que le champ au focus.
 - D2 : champ lecture seule / désactivé / range / color au focus n'est pas une saisie — écarté : le compter (mise à jour gelée).
 

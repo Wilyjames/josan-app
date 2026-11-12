@@ -82,7 +82,7 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 
 describe("QCM LOS-R1B · C3 b · die EL ohne Lohn je Person", () => {
-  // 09.11.2026 · G40 (Wilfrid, migration 20261109110000) REMPLACE C3 b pour l'Einsatzleitung :
+  // 09.11.2026 · G40 (le propriétaire, migration 20261109110000) REMPLACE C3 b pour l'Einsatzleitung :
   // « l'Einsatzleitung ne voit EN AUCUN CAS les salaires ». Elle n'a plus lohn.select :
   // elle ne lit plus RIEN des clés de paie — ni la part sans euros (C3 b), ni les sommes.
   it("① G40 : die EL liest keine Lohnschlüssel mehr — weder Zeile noch Part", async () => {
@@ -120,7 +120,7 @@ describe("QCM LOS-R1B · C3 b · die EL ohne Lohn je Person", () => {
     }
   }, 120000);
 
-  it("⑤ G40 : die EL verliert lohn.select (Entscheid Wilfrid 09.11), bekommt kein lohn.betraege_lesen", async () => {
+  it("⑤ G40 : die EL verliert lohn.select (Entscheid le propriétaire 09.11), bekommt kein lohn.betraege_lesen", async () => {
     expect(await hat("einsatzleiter", "lohn.select"), "G40 : retiré sur décision explicite").toBe(false);
     expect(await hat("einsatzleiter", "lohn.betraege_lesen")).toBe(false);
     const halter = (await q("select string_agg(rolle::text, ',' order by rolle::text) r from public.role_permissions where permission = 'lohn.betraege_lesen'"))[0].r;

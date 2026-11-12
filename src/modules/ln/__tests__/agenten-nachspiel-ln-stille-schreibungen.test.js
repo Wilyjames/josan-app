@@ -4,7 +4,7 @@
 //  ITEM ECARTE, mot pour mot : « ln — 2 ecritures muettes (einreichen,
 //  entfernen) / Reparation due a l'agent du module ; aucun cluster « ln »
 //  dans la liste de travail — la garde la nomme desormais. »
-//  Verdict rendu en LISANT le texte de la source. Wilfrid : « tout ce qui a
+//  Verdict rendu en LISANT le texte de la source. le propriétaire : « tout ce qui a
 //  ete mis en faux positif doit etre REJOUE ». On rejoue donc le GESTE.
 //
 //  L'etat denonce : un Leistungsnachweis entre (ou sort) du magasin
@@ -31,7 +31,7 @@ const KEY = "2026-09-01|0|1"; // clef v1 : tag|bi|d
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 describe("REJEU · ln — le depot et le retrait d'un Leistungsnachweis", () => {

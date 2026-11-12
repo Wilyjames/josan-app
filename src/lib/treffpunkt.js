@@ -1,7 +1,7 @@
 // ------------------------------------------------------------
 //  Test final 11.08 · DÉFAUT n°64 — LE LIEN DE TREFFPUNKT DÉBORDAIT PARTOUT.
 //
-//  Wilfrid : « quand le Einsatzleiter met le lien pour le Treffpunkt, comme
+//  le propriétaire : « quand le Einsatzleiter met le lien pour le Treffpunkt, comme
 //  c'est très long, ça se montre partout de façon disharmonieuse ».
 //
 //  Le Treffpunkt est un champ LIBRE, affiché tel quel à six endroits (carte du

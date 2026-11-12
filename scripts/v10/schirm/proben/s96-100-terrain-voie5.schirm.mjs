@@ -298,7 +298,7 @@ export const probe = {
       o.mesure("s99_bouton_abschluss_sur_lohn_automatisch", dansLohnMonat);
       o.ok(dansLohnMonat, `S99 — un mot lie a la cloture du mois ("Abschluss"/"schließen") est visible sur "Lohn (automatisch)" : ${dansLohnMonat}`);
       await page.screenshot({ path: "s99-01-lohn-automatisch-abschluss.jpeg", type: "jpeg", quality: 70 }).catch(() => {});
-      o.ohneMessung("S99 — les dix portes essayees par six profils distincts (Petra/Kemal/Marco/Nadine/Osman hors-ligne/Wilfrid demo) exigent les comptes lnb/kraftstoff dedies (kraftstoff EXISTE, lnb N'EXISTE PAS parmi les onze) et une troupe P-KETTE-S99 sur septembre deja close : non rejouees ici");
+      o.ohneMessung("S99 — les dix portes essayees par six profils distincts (Petra/Kemal/Marco/Nadine/Osman hors-ligne/le propriétaire demo) exigent les comptes lnb/kraftstoff dedies (kraftstoff EXISTE, lnb N'EXISTE PAS parmi les onze) et une troupe P-KETTE-S99 sur septembre deja close : non rejouees ici");
     }
     {
       const nav = await naviZu(page, o, "PROTOKOLL", "Verlauf (wer hat was getan)");

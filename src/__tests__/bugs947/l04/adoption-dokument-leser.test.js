@@ -1,6 +1,6 @@
 // ============================================================
 //  BUGS-947 · lot L04 — `src/lib/dokument/leser.js`, PERIMETRE ETENDU
-//  (Wilfrid, 16.10.2026). Trois choses y ont change, et elles ne sont PAS de
+//  (le propriétaire, 16.10.2026). Trois choses y ont change, et elles ne sont PAS de
 //  la meme nature : il faut le dire, sinon le rapport mentirait.
 //
 //  ① UNE VRAIE REPARATION, mesurable : `tagIso`. Le JOUR d'un horodatage

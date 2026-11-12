@@ -44,7 +44,7 @@ import { rueckRepository, CONF_KEY } from "../repository.js";
 // il commande, et la commande porte les sept étapes.
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
 import { useUnbestaetigt } from "../hooks.js"; import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js";
-import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx";   // HOTFIX 10.11.2026 (Wilfrid) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
+import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx";   // HOTFIX 10.11.2026 (le propriétaire) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || "Einsatz"}${e.funktion ? ` · ${e.funktion}` : ""}`;   // PR-dispo-f-02 (11.11.2026) : deux fonctions le même jour → deux lignes distinctes
@@ -90,7 +90,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   //  argument. La Geschäftsführung ajoutait `teamleiter` au domaine dans
   //  Stammdaten → Schreibrechte ; ici, rien ne changeait, ni après le F5 ni
   //  après une reconnexion. Le réglage était décoratif. C'est le défaut que
-  //  Wilfrid a tranché le 02.09 pour `abschluss` (MonatsAbschluss.jsx l.83) :
+  //  le propriétaire a tranché le 02.09 pour `abschluss` (MonatsAbschluss.jsx l.83) :
   //  « elle rendait la matrice réglable pour rien ».
   //
   //  ② ET LE REFUS ÉTAIT MUET. `{darf && <button …>}` : pour qui n'a pas le
@@ -345,7 +345,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
 
   // ---- 2) Erfassen du retour WhatsApp, appliqué tout de suite
   // ------------------------------------------------------------
-  //  12.10.2026 — Wilfrid, en urgence : « quand l'Einsatzleiter veut bestätigen
+  //  12.10.2026 — le propriétaire, en urgence : « quand l'Einsatzleiter veut bestätigen
   //  manuellement la Schicht, on lui demande d'attendre la décision de
   //  l'Einsatzleitung ». La saisie posait le retour dans la file et
   //  répondait « wartet auf Validierung durch die Einsatzleitung » — à
@@ -384,7 +384,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           // §3.4 : sur une Schicht passée le motif vaut pour un accord comme
           // pour un refus — il dit pourquoi c'est inscrit après coup.
           grund: grund.trim() || null, quelle, erfasstVon: wer }),
-        // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchée par Wilfrid) — LA
+        // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchée par le propriétaire) — LA
         // CLEF DE CETTE TRANSCRIPTION. `neueRueckmeldung` frappe un id NEUF à
         // chaque appel : deux transcriptions de la même parole posaient deux
         // retours dans la file de l'Einsatzleitung, chacun se laissant
@@ -473,7 +473,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     } catch (e) { toast(tt(e.message), "err"); } finally { setBusy(false); }
   };
   // ============================================================
-  //  RÈGLE DE WILFRID, 04.09.2026 · audit A1-20.
+  //  RÈGLE DE LE PROPRIÉTAIRE, 04.09.2026 · audit A1-20.
   //  « ✕ Verwerfen » jetait la réponse d'un Mitarbeiter — recueillie par
   //  téléphone ou par WhatsApp, souvent la seule trace de ce qu'il a dit —
   //  sur un seul clic, sans un mot. Le retour n'est PAS restaurable : le
@@ -505,7 +505,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   };
 
   // ============================================================
-  //  12.10.2026 — Wilfrid : « le chemin retour doit pouvoir se faire ».
+  //  12.10.2026 — le propriétaire : « le chemin retour doit pouvoir se faire ».
   //  Une décision de l'Einsatzleitung (validée ici ou saisie par
   //  « Rückmeldung erfassen ») se reprend : les Schichten retrouvent leur état
   //  d'avant. Même question que pour valider — un acte positif, révisable,
@@ -591,7 +591,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           demander — et pour qu'un droit accordé se VOIE sans recharger. */}
       {!darf && <div className="hint">⛔ {tt(REFUS_BEST)}
         {inhaber ? ` · ${tt("Bestätigungen (stellvertretend)")}: ${inhaber}` : ""}</div>}
-      {/* 12.10.2026 — Wilfrid : « quand c'est déjà long dans certains
+      {/* 12.10.2026 — le propriétaire : « quand c'est déjà long dans certains
           contextes il faut pouvoir scroller ». Les trois listes du board
           défilent dans `.feed-scroll` (la boîte que le fil et la boîte de
           réception emploient déjà) au lieu d'allonger la page sans fin. */}
@@ -743,7 +743,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
               {alleVon(z.name).map((e) => {
                 const nach = vergangen(e);
                 const sperre = busy || (nach && fehltGrund);
-                // 12.10.2026 — MESURÉ EN PRODUCTION (Wilfrid : « même l'écran
+                // 12.10.2026 — MESURÉ EN PRODUCTION (le propriétaire : « même l'écran
                 // ne montre rien ») : six confirmations de suite sur le
                 // mercredi d'un homme, mercredi DÉJÀ vert, pendant que jeudi,
                 // vendredi et samedi restaient « offen ». La liste offrait le
@@ -773,7 +773,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       </div>
     </section>
 
-    {/* ---------- 1b) Entschieden — 12.10.2026, Wilfrid : « la proposition
+    {/* ---------- 1b) Entschieden — 12.10.2026, le propriétaire : « la proposition
         traitée par l'Einsatzleiter ne doit pas paraître comme si elle était
         non traitée », « on doit voir les bestätigt et les non bestätigt »,
         « le chemin retour doit pouvoir se faire ». Ce que l'Einsatzleitung a

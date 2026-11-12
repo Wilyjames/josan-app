@@ -1,5 +1,5 @@
 // ============================================================
-//  24.09.2026 — ORDRE DE WILFRID (« fais tout pour avoir 100 % de
+//  24.09.2026 — ORDRE DE LE PROPRIÉTAIRE (« fais tout pour avoir 100 % de
 //  Seitenabdeckung ») : LE DEMANDEUR NE POUVAIT PAS RETIRER SA PROPRE
 //  DEMANDE.
 //

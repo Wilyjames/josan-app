@@ -1,8 +1,8 @@
 // ============================================================
-//  25.10.2026 · HOTFIX (Wilfrid) — LA SAP-NUMMER ET LA SHARE-ID VIENNENT DU
+//  25.10.2026 · HOTFIX (le propriétaire) — LA SAP-NUMMER ET LA SHARE-ID VIENNENT DU
 //  WOCHENPLAN, PAS DES STAMMDATEN.
 //
-//  Mot de Wilfrid, 25.10 : « le SAP Nummer et le Share-ID doivent être pris du
+//  Mot de le propriétaire, 25.10 : « le SAP Nummer et le Share-ID doivent être pris du
 //  Wochenplan, pas de Stammdaten ».
 //
 //  CE QUE CE FICHIER DISAIT AVANT, ET POURQUOI C'ETAIT FAUX. Le train 5

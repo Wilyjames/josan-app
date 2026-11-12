@@ -1,5 +1,5 @@
 // ============================================================
-//  22.10.2026 — TROISIÈME ORDRE DE WILFRID, MOT POUR MOT :
+//  22.10.2026 — TROISIÈME ORDRE DE LE PROPRIÉTAIRE, MOT POUR MOT :
 //   « je t ai dit que je ne veux plus voir ces bandes jaunes. tout doit se
 //     faire automatiquement, sans qu on ne clique sur ok »
 //  (sur la capture « Wieder online · 1 Änderung wartet · 1 wartet auf dein OK
@@ -165,7 +165,7 @@ describe("urgence 22.10 · la file règle seule ce qu'elle retenait derrière un
   //  La clause ④ ci-dessus entre par `sSet` : le refus y est déjà classé
   //  `verweigert` AVANT le rejeu, donc la file est garée (`HALTEGRUENDE`) et
   //  c'est le chemin de la l.1351 qui la règle. Elle ne touche JAMAIS le corps
-  //  de la boucle. Le chemin que Wilfrid a écrit pour CE cas-ci — une saisie
+  //  de la boucle. Le chemin que le propriétaire a écrit pour CE cas-ci — une saisie
   //  du tunnel (motif `netz`) que le serveur refuse au RETOUR du réseau — est
   //  la l.1424 (`ausstandSelbstErledigen(…,{schonAbgelehnt:true})`), et il
   //  n'est jamais exécuté : trois lignes plus haut, la l.1421 `continue`.

@@ -1,7 +1,7 @@
 // ============================================================
 //  LES TABLES PORTENT-ELLES VRAIMENT CE QUE L'APP ÉCRIT ? — LECTURE SEULE.
 //
-//  12.09.2026, ordre de Wilfrid : « il faut que chaque processus ait sa propre
+//  12.09.2026, ordre de le propriétaire : « il faut que chaque processus ait sa propre
 //  table, il ne doit plus y avoir de problème de collision », puis « commence
 //  la vérification dans l'app et sur la console des tables ».
 //

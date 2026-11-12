@@ -1,5 +1,5 @@
 // ============================================================
-//  06.09.2026 (03 h 15) · ORDRE DE WILFRID — « L ONGLET PRAESENZ DOIT
+//  06.09.2026 (03 h 15) · ORDRE DE LE PROPRIÉTAIRE — « L ONGLET PRAESENZ DOIT
 //  EGALEMENT ETRE MIEUX FORMATE ».
 //
 //  CE QUI ETAIT MESURE, dans la feuille et dans la source : `.pkx-row`

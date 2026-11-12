@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11 · MA-DESIGN-2c — DÉCISION CHANGÉE par Wilfrid (prod, via A 08.11 23:58Z) : « Stunden : impossible de passer
+//  09.11 · MA-DESIGN-2c — DÉCISION CHANGÉE par le propriétaire (prod, via A 08.11 23:58Z) : « Stunden : impossible de passer
 //  d'un mois à l'autre … doit marcher mois précédent ET suivant, monde réel et vide ». Remplace le n°44 du 08.11 (flèche
 //  « Nächster Monat » éteinte sur le mois courant) : avec la liste des seuls mois à heures, le monde réel et le monde vide
 //  n'avaient que le mois courant — les deux flèches éteintes.
@@ -34,7 +34,7 @@ const rendern = (data) => renderToStaticMarkup(createElement(QueryClientProvider
 const palette = () => { const w = stundenPalette(); return { weeks: w.weeks, stammdaten: { mitarbeiter: [w.mitarbeiter] } }; };
 const leer = () => ({ weeks: [], stammdaten: { mitarbeiter: [] } });
 
-describe("MA-DESIGN-2c · Stunden : mois précédent ET suivant (Wilfrid 09.11)", () => {
+describe("MA-DESIGN-2c · Stunden : mois précédent ET suivant (le propriétaire 09.11)", () => {
   it("① palette et vide : les deux flèches actives sur le mois courant", () => {
     for (const html of [rendern(palette()), rendern(leer())]) {
       const n = knopf(html, "Nächster Monat"); const v = knopf(html, "Vormonat");

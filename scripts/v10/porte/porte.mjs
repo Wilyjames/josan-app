@@ -33,20 +33,20 @@
 //  graves — 73 CONFIRMÉS par un réfutateur (registre K-1452..K-1524),
 //  39 RÉFUTÉS —, 133 moyens ou bas ; 194 réparés, 37 refusés (scénario
 //  sans producteur : leurs preuves sont devenues des tests SAINS), 32
-//  renvoyés. Le dossier de règles K-1525 était clos par K-1542, Wilfrid
+//  renvoyés. Le dossier de règles K-1525 était clos par K-1542, le propriétaire
 //  ayant retenu toutes les recommandations de CETTE vague-là.
 //
 //  ET LA NUIT DU 02 AU 03.09 A REMIS UNE COUCHE (42 agents, un par banc
 //  — AGENTEN-98-PREUVES-2026-09-03.md, AGENTEN-V10-NACHT-2026-09-03.md) :
 //  146 preuves de plus réparées, 39 rendues SAINES, 13 laissées debout,
-//  et 31 RÈGLES POSÉES À WILFRID. Registre : 69 des 73 clefs de campagne
+//  et 31 RÈGLES POSÉES À LE PROPRIÉTAIRE. Registre : 69 des 73 clefs de campagne
 //  sont FERMÉES ; 4 restent ouvertes — K-1462, K-1463, K-1468, K-1469.
 //
 //  03.09 AU MATIN — LES 31 SONT TRANCHÉES, ET CE PARAGRAPHE DISAIT LE
 //  CONTRAIRE. Il portait « encore sans réponse », et la règle qui suivait
-//  (« tant que Wilfrid n'a pas répondu, ces 31 points se nomment en
+//  (« tant que le propriétaire n'a pas répondu, ces 31 points se nomment en
 //  attente de décision ») commandait donc à la Porte et aux sondes de
-//  ménager un état qui n'existe plus. Wilfrid a répondu EN BLOC — « toutes
+//  ménager un état qui n'existe plus. le propriétaire a répondu EN BLOC — « toutes
 //  les questions ont comme réponse ta recommandation » — et 15 agents
 //  d'implémentation les ont POSÉES le matin même (ENTSCHEIDUNGEN-31-
 //  2026-09-03.md). La conséquence pour l'instrument tient en une phrase,
@@ -129,7 +129,7 @@
 //  LA LIGNE « SUSPENDUE » NE L'EST PLUS (03.09, matin). Ce paragraphe
 //  finissait sur une exception : les trois profils rendus par la
 //  migration avaient un rôle et ZÉRO permission, donc authorize() leur
-//  rendait faux, « c'est la question Q13, posée à Wilfrid ». Q13 est
+//  rendait faux, « c'est la question Q13, posée à le propriétaire ». Q13 est
 //  TRANCHÉE et POSÉE : la migration 20260903090000 leur donne leurs
 //  permissions MIROIR — exactement ce que DISPO_ALLOW leur montrait
 //  déjà, jamais un euro de paie. Il n'y a donc plus rien de suspendu
@@ -170,7 +170,7 @@
 //  qui expirent (Q28) ; la trace de clôture nomme le profil RÉEL (Q30) ;
 //  un Stundenlohn orphelin se retire à la main (Q31). Et Q49 : la photo
 //  de clôture prend `summe.brutto`, jamais `summe.bruttoGerundet`
-//  (abschluss/logic.js) — c'est de l'argent, Wilfrid l'a tranché.
+//  (abschluss/logic.js) — c'est de l'argent, le propriétaire l'a tranché.
 //
 //  Aucune de ces gardes ne s'appelle d'ici : elles vivent dans la suite,
 //  et P2 les joue toutes.
@@ -955,13 +955,13 @@ const P4_BODEN_GRUND = "P4 ne prend plus de sol (K-1803) : l'Œil monte le sien 
 //  « aucun --profil fourni » ; K-1761 §3 fait de tout lauf a sondes
 //  sautees un « OHNE MESSUNG » (exit 2) ; `etape` ne passe que sur 0.
 //  P5 etait donc ROUGE A CHAQUE LAUF DE CONTROLE, structurellement, et le
-//  --deploy de Wilfrid est tombe dessus.
+//  --deploy de le propriétaire est tombe dessus.
 //
 //  LA REPARATION, ET POURQUOI ELLE NE PREND PAS LA SESSION DU MAITRE.
 //  P5 fabrique son couloir comme le couloir A (K-1787) :
 //  `profil-couloir.mjs PORTE-P5 --ohne-sitzung` rend un dossier de profil
 //  Chrome NEUF, sans porteur de session — donc le refresh_token du maitre
-//  de Wilfrid reste intact (K-1715 : une copie de session le tue par
+//  de le propriétaire reste intact (K-1715 : une copie de session le tue par
 //  rotation Supabase). La session ne se copie pas, elle NAIT dans la
 //  fenetre : schirm voit un couloir dont la carte dit `sitzung_kopiert:
 //  false` et un coffre pose, ouvre alors une fenetre REELLE (K-1787 :

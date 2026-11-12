@@ -8,7 +8,7 @@
 //  et M1 ② ③ ④ restaient sans mesure. Ce n est ni l app ni la sonde : c est
 //  le monde de campagne.
 //
-//  CE QUI L AUTORISE : Wilfrid, 01.10, « corrige fait tt le neccessaire pour
+//  CE QUI L AUTORISE : le propriétaire, 01.10, « corrige fait tt le neccessaire pour
 //  tt corriger » (Wortlaut 292), en reponse au point M1 nommement.
 //
 //  CE QU ELLE FAIT, PAR LES PORTES DE L APP ET PAR RIEN D AUTRE : elle ouvre

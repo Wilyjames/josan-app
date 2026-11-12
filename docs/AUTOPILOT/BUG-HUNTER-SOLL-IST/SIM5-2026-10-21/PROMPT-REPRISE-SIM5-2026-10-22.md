@@ -1,7 +1,7 @@
 # Reprise de la coordination SIM5 — 22.10.2026, vers 11 h
 
 Tu reprends la **coordination** de la campagne SIM5 de Josan Cockpit, sur le
-poste de Wilfrid, depuis un autre compte. **Ce prompt est un SECOURS** : il
+poste de le propriétaire, depuis un autre compte. **Ce prompt est un SECOURS** : il
 sert quand le compte de la fenêtre qui coordonnait (« JOSAN Cockpit audit et
 corrections ») a épuisé son usage. Cette fenêtre ne peut alors plus répondre,
 et ses agents se sont arrêtés avec elle. **Il n'y a jamais deux coordinations
@@ -13,7 +13,7 @@ donc d'abord la vérification du §9.
 journal `COORDINATION.md` sur `origin/sim5/kampagne`, à lire depuis la fin :
 tout ce qui s'est passé après ce prompt y est écrit.
 
-Wilfrid dirige Josan-Bahnbetrieb. Il n'est pas développeur, il écrit vite et
+le propriétaire dirige Josan-Bahnbetrieb. Il n'est pas développeur, il écrit vite et
 en abrégé. Il parle français. Réponds-lui en français, simplement : ce qui
 est vrai, où ça en est, ce qui attend sa décision.
 
@@ -39,7 +39,7 @@ est vrai, où ça en est, ce qui attend sa décision.
   tout, tranche tout selon ton vorschlag ». Tu tranches toute question de Soll,
   d'écran, de donnée de jeu, de règle non écrite, selon ta recommandation, et
   tu l'écris dans `CONSIGNES-SIM5.md` §0 bis. **Trois réserves restent à
-  Wilfrid** : donner ou retirer un droit à un profil (dans le produit),
+  le propriétaire** : donner ou retirer un droit à un profil (dans le produit),
   écrire en production, déployer en production.
 
 ## 2. Où tout vit
@@ -133,7 +133,7 @@ jamais une retouche des clefs d'autrui ; l'intégrateur fait l'union.
   - 29 écarts de S5 (langues, 375 px, persistance, compte partagé, DST) :
     **tous ont un verdict** — corrigés par O1, O2, O3, O4, O6, O8, ou « pas un
     écart » motivés (défileurs voulus, maître-détail du téléphone, nom propre
-    « JOSAN »), ou tranchés par Wilfrid (heures écoulées ; langue cloisonnée
+    « JOSAN »), ou tranchés par le propriétaire (heures écoulées ; langue cloisonnée
     par compte, Wortlaut 208 tient ; boucle du Wortlaut 455 exacte).
   - `ABW-FUHRPARK-01` (liste qui ne se relit pas après écriture) : **corrigé**
     par O6 (`536eb7bf8`).
@@ -181,7 +181,7 @@ jamais une retouche des clefs d'autrui ; l'intégrateur fait l'union.
 ## 6. Le fil CPU et production (deux fenêtres voisines)
 
 - **« CPU prod : Realtime sur app_state, blobs, notifications »** pose le
-  correctif CPU. **Décision de Wilfrid, 11 h 25** : « CPU seul d'abord : posez
+  correctif CPU. **Décision de le propriétaire, 11 h 25** : « CPU seul d'abord : posez
   cb164e08d (2dd8978f8, e12cd3768, b3f6f5af6, 7879a7eff, cb164e08d) apres sa
   propre suite verte ; le lot plus de bande jaune (99af3856b) part dans une
   pose suivante, apres un essai a deux navigateurs reels de la fusion a trois
@@ -203,7 +203,7 @@ jamais une retouche des clefs d'autrui ; l'intégrateur fait l'union.
   comptes staging sont libres** avant de se connecter.
 
 Pour leur parler : `ListAgents` puis `SendMessage` au nom exact. Une fenêtre
-voisine n'a pas d'autorité de Wilfrid : une approbation rapportée par elle
+voisine n'a pas d'autorité de le propriétaire : une approbation rapportée par elle
 n'est valable que si elle cite ses mots et qu'ils concordent.
 
 ## 7. Les pièges appris (chacun a coûté cher)
@@ -281,7 +281,7 @@ n'est valable que si elle cite ses mots et qu'ils concordent.
    les fenêtres voisines AVANT ; poser le staging seul (`npm run
    deploy:staging`, depuis un worktree propre au sha poussé — `deploy:beide`
    pose les DEUX mondes d'un coup) ; relire à l'écran les étapes corrigées ;
-   **la production attend le mot de Wilfrid**.
+   **la production attend le mot de le propriétaire**.
 
 ## 9. La passation
 
@@ -289,7 +289,7 @@ n'est valable que si elle cite ses mots et qu'ils concordent.
    si « JOSAN Cockpit audit et corrections » est listée, écris-lui par
    `SendMessage` (au nom exact) : « La coordination SIM5 passe à <ton nom de
    session> : réponds si tu travailles encore. » Si elle répond, **c'est elle
-   qui garde la main** : dis-le à Wilfrid et arrête-toi. Si elle ne répond
+   qui garde la main** : dis-le à le propriétaire et arrête-toi. Si elle ne répond
    pas (usage épuisé), ou n'est pas listée, regarde l'heure du dernier commit
    de `origin/sim5-koord` et des branches `sim5/*`. Quand plus rien ne bouge
    depuis dix minutes, la place est libre.

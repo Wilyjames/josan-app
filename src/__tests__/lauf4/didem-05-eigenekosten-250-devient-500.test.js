@@ -15,7 +15,7 @@
 //  Statistiker. 250 € de trop ne se voient pas sur une ligne : ils se voient
 //  sur une marge.
 //
-//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. le propriétaire a tranché la FORME
 //  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
 //  La porte prend la clef de l'envoi (`src/modules/statistik/repository.js:606`) et rend
 //  l'écriture déjà faite quand la clef a déjà été vue — sans erreur rendue à

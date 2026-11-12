@@ -62,7 +62,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
 
   if (an.liste.length === 0) return null;
 
-  // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A2-36 : « motif via `eingabe`,
+  // 04.09.2026 — RÈGLE (1) DE LE PROPRIÉTAIRE (audit A2-36 : « motif via `eingabe`,
   // pas de phrase ; efface une signature déjà posée »). Le titre n'était même
   // pas une QUESTION, et rien ne disait ce qu'on retire : « gelesen &
   // verstanden ✓ » est une signature (n°302), pas une case à cocher.

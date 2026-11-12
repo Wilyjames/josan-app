@@ -83,7 +83,7 @@ Les 12 bancs qui lisent ZahlFeld sont dans la série des lecteurs ci-dessous.
   App.jsx:2381 (A.u-app2). Déposer sans cette garde serait PIRE (une copie non fusionnée resterait en file) : rien fait seul.
 - D-2 — `dispo/wocheErsetzenPlan.js:356` (outil d'import du classeur, scripts/dispo/woche-ersetzen.mjs) : avec UN seul
   candidat, un seul mot commun de 4 lettres suffit (« Thomas Becker » → relié à « Thomas Schmidt »). Non touché : la règle
-  « une seule fiche proche → reliée » est la clause 528 tranchée par Wilfrid le 09.10 ; la resserrer (exiger tous les mots,
+  « une seule fiche proche → reliée » est la clause 528 tranchée par le propriétaire le 09.10 ; la resserrer (exiger tous les mots,
   comme `alleWoerter` le fait à plusieurs candidats) est une décision.
 - D-3 — douteux, sans appelant fautif trouvé, non touchés : schichtStand.js:26 (« 2026-02-30T… » accepté), sollBesetzung.js:33
   (« 1,5 » fait tomber la ligne), stammdaten.js:248 (« 2026-02-31 »), versionsWache.js:71 (l'arrêt de `nachDerEingabe` jeté),

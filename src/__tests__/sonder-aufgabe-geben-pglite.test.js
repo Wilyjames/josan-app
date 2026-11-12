@@ -1,6 +1,6 @@
 // ============================================================
 //  07.11.2026 · sonder.aufgabe_geben (20261108210000) — BANC SERVEUR.
-//  Décision de Wilfrid (8ost, 2) : « Aufgabe geben » est un vrai droit serveur.
+//  Décision de le propriétaire (8ost, 2) : « Aufgabe geben » est un vrai droit serveur.
 //  Relecteur : C.aud-droits. OBJET D'ACCÈS NEUF : la garde de
 //  dispo_nachricht_senden sur l'art « aufgabe ».
 //

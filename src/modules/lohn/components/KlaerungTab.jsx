@@ -13,7 +13,7 @@ import { monthKey, monthLabel, berlinZeit, berlinDatum } from "../../../lib/date
 // une liste recopiée : même service et même domaine qu'au Monatsabschluss, car
 // c'est ce mois-là que la Freigabe débloque.
 import { rechteDienst } from "../../../lib/dienste.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js";
-// 04.09.2026 — RÈGLE (1) DE WILFRID : « für Lohn freigeben » débloque la
+// 04.09.2026 — RÈGLE (1) DE LE PROPRIÉTAIRE : « für Lohn freigeben » débloque la
 // clôture du mois entier et partait au premier clic (audit A1-3, § E point 2).
 import { frage } from "../../../lib/frage.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";

@@ -238,7 +238,7 @@ existe.
 
 Le constat veut rendre `rolle` obligatoire sur `zielStatus`. **Sonde :** je
 l'ai fait, et 33 mesures sont tombees dans 9 fichiers de bancs. La raison est
-ecrite dans le depot : decision de Wilfrid du 03.09 (banc SPUR A13), « `wer`
+ecrite dans le depot : decision de le propriétaire du 03.09 (banc SPUR A13), « `wer`
 est ACCEPTE ici, jamais exige », etendue a `rolle` le 04.09. La porte juge le
 droit QUAND l'appelant nomme sa capacite, et ne le DEVINE pas — c'est la meme
 doctrine que `aufgabeStatusFehler` (« la garde de role, quand une rolle est
@@ -457,7 +457,7 @@ par les bancs existants du module (seuls des LOW).
 | S144-4 | LOW | CORRIGE | f17368f53 | MEDIUM-koordination-portes.test.js |
 | S144-5 | LOW | CORRIGE | f17368f53 | MEDIUM-koordination-portes.test.js |
 | S144-6 | LOW | REJETE | inatteignable : `zielFehler` EXIGE `periode` et `datum` en tete de la porte, donc l edition partielle leve avant la liste blanche ; la ligne gardee est INERTE (preuve en place, commit 400a39591) | MEDIUM-koordination-portes.test.js |
-| S144-7 | LOW | REJETE | decision documentee de Wilfrid (A13, 03.09 : « `wer` est ACCEPTE ici, jamais exige », etendue a `rolle` le 04.09) ; sonde : exiger `rolle` casse 33 mesures dans 9 bancs (preuve en place, commit f17368f53) | banc de module |
+| S144-7 | LOW | REJETE | decision documentee de le propriétaire (A13, 03.09 : « `wer` est ACCEPTE ici, jamais exige », etendue a `rolle` le 04.09) ; sonde : exiger `rolle` casse 33 mesures dans 9 bancs (preuve en place, commit f17368f53) | banc de module |
 | S180-6 | LOW | CORRIGE | b3c23eba4 | notifications-LOW-S180-S181.test.js |
 | S180-8 | LOW | CORRIGE | b3c23eba4 | notifications-LOW-S180-S181.test.js |
 | S181-2 | LOW | CORRIGE | b3c23eba4 | notifications-LOW-S180-S181.test.js |
@@ -672,7 +672,7 @@ seize. Liste des 34, ordre propose et remede durable : section 11 de
 La coordination m'a rapporte que la fenetre de bureau attribue a mon correctif
 le passage de cette cellule a `gruen`. Mesure : non. La garde `clientRequestId`
 d'`erstellen` est **dans la base**, datee « 15.10.2026 (LAUF 4, D-IDEM — forme
-(a), tranchee par Wilfrid) » ; `gate-sweep.json` a ete engendre le 15.10 a
+(a), tranchee par le propriétaire) » ; `gate-sweep.json` a ete engendre le 15.10 a
 14:27 UTC et n'a pas bouge sur ma branche ; mon premier commit est du 16.10 a
 01:46 UTC. Mon seul changement dans `anschlaege/repository.js` est
 `seedeDemoAnschlaege`, pas `erstellen`. C'est precisement pourquoi j'ai REJETE

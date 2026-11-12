@@ -10,7 +10,7 @@ Banc : `src/modules/verwaltung/__tests__/sim5-schulung-avis-ort-und-datum.test.j
 
 ## 0. L'ordre, et ce que la mesure avait trouvé
 
-Ordre de Wilfrid §0 bis (`780b40e76`) : « quand un schulung est pris pour un
+Ordre de le propriétaire §0 bis (`780b40e76`) : « quand un schulung est pris pour un
 mitarbeiter il doit etre benacherichtigt.. et le jour du schulung il ne doit
 paspouvoir etre planifier ».
 

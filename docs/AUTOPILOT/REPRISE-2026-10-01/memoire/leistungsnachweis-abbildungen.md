@@ -8,13 +8,13 @@ metadata:
   modified: 2026-09-29T11:51:44.908Z
 ---
 
-Le 29.09.2026 Wilfrid a validé et fait pousser (39acac5a, v2-socle) les six Abbildungen
+Le 29.09.2026 le propriétaire a validé et fait pousser (39acac5a, v2-socle) les six Abbildungen
 `docs/handbuch/leistungsnachweis/lnw-{infrago,fwd,fsg}-{mitarbeiter,cockpit}.pdf`,
 fabriquées par `scripts/handbuch/leistungsnachweis.mjs`. « Prend pour cockpit » : la
 version Cockpit, avec sa page « Zuordnung der Felder », est la spécification du
 remplissage automatique du Leistungsnachweis par l'app.
 
-**Règles décidées (Wortlaut de Wilfrid, 29.09) :**
+**Règles décidées (Wortlaut de le propriétaire, 29.09) :**
 - Kunde Infrago → gabarit Infrago ; Kunde FWD ou FSG → gabarit DB Tagesnachweis/Protokoll ;
   pour FSG l'Auftragnehmer est FSG GmbH, sinon Josan GmbH. Les gabarits ne se modifient jamais.
 - Datum = seulement le jour (« 15. » Infrago, « MO 15 » FWD) ; Monat/Jahr dans l'en-tête.

@@ -15,9 +15,9 @@
 //  CE QU'ELLE MESURE, SANS RIEN ÉCRIRE. La liste des destinataires offerte au
 //  salarié, à l'écran : elle doit porter les DIX services que le code nomme
 //  (`chat/logic.js#CHAT_ABTEILUNGEN`) et surtout ELLE NE DOIT PAS porter les
-//  trois que Wilfrid a exclus — Statistiker, Teamleiter, Projektmanager — ni la
+//  trois que le propriétaire a exclus — Statistiker, Teamleiter, Projektmanager — ni la
 //  Koordination. La règle négative est la plus importante : une liste trop
-//  large ouvre une porte que Wilfrid a fermée, et personne ne le remarque tant
+//  large ouvre une porte que le propriétaire a fermée, et personne ne le remarque tant
 //  que personne ne l'emprunte.
 //
 //  POURQUOI ELLE N'ÉCRIT PAS. Envoyer un message laisserait un fil sur le
@@ -35,7 +35,7 @@ import { warten } from "./_rz-dok-gemeinsam.mjs";
 /** Les dix services que le code ouvre au salarié (chat/logic.js). */
 const ERLAUBT = ["Einsatzleitung", "Lohnbuchhaltung", "Kraftstoff", "Materialwirtschaft",
   "Fuhrpark", "Verwaltung", "LN-Management", "Unterkunft", "Fahrgemeinschaft", "Geschäftsführung"];
-/** Ceux que Wilfrid a nommément exclus, plus la Koordination. */
+/** Ceux que le propriétaire a nommément exclus, plus la Koordination. */
 const VERBOTEN = ["Statistiker", "Teamleiter", "Projektmanager", "Koordination"];
 
 /** Tout ce que l'écran du salarié porte, et la liste des destinataires. */
@@ -114,6 +114,6 @@ export const probe = {
     const verboten = VERBOTEN.filter(treffer);
     o.mesure("verbotene_gefunden", verboten);
     o.ok(verboten.length === 0,
-      `aucun des profils que Wilfrid a exclus n'est offert — Statistiker, Teamleiter, Projektmanager, Koordination (trouvés : ${JSON.stringify(verboten)})`);
+      `aucun des profils que le propriétaire a exclus n'est offert — Statistiker, Teamleiter, Projektmanager, Koordination (trouvés : ${JSON.stringify(verboten)})`);
   },
 };

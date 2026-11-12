@@ -1,5 +1,5 @@
 // ============================================================
-//  05.09.2026 · DÉCISION 15 DE WILFRID — LA MOITIÉ QUI MANQUAIT.
+//  05.09.2026 · DÉCISION 15 DE LE PROPRIÉTAIRE — LA MOITIÉ QUI MANQUAIT.
 //
 //  docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md, ligne 15 :
 //      « Antrag qui chevauche un congé approuvé (S36) : RÜCKFRAGE — décision

@@ -1,7 +1,7 @@
 // ============================================================
 //  TRAIN 9 · lot rueckzug-sagt-sich-dem-ma — LE RETOUR SE DIT AU MITARBEITER.
 //
-//  LA PLAINTE (un Mitarbeiter, relayée par Wilfrid le 24.10.2026), mot pour mot :
+//  LA PLAINTE (un Mitarbeiter, relayée par le propriétaire le 24.10.2026), mot pour mot :
 //
 //    « Quand je confirme le Schicht sa prend Apres sa remet Non confirmer »
 //

@@ -210,7 +210,7 @@ describe("Dispo-Team · dispo_team_konten (20261106140100)", () => {
     expect((await un("select has_function_privilege('anon', 'public.dispo_team_konten()', 'EXECUTE') as x")).x).toBe(false);
   });
 
-  // 06.11 (Regel Wilfrid, vorrangig) : kein Testkonto der Produktion (@josan-test.invalid).
+  // 06.11 (Regel le propriétaire, vorrangig) : kein Testkonto der Produktion (@josan-test.invalid).
   it("ein Testkonto wird nicht gelesen — und ein angemeldetes Testkonto liest niemanden", async () => {
     const TK = "00000000-0000-4000-8000-0000000000e4";
     await alsServer();

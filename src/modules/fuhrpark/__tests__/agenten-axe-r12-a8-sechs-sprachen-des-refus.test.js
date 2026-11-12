@@ -25,7 +25,7 @@ import {
 } from "../logic.js";
 
 const tag = (t) => new Date(Date.now() + t * 86400000).toISOString().slice(0, 10);
-// RESSERRÉ 05.09.2026 — DÉCISION DE WILFRID n°26c-date (ENTSCHEIDUNGEN-26 §C) :
+// RESSERRÉ 05.09.2026 — DÉCISION DE LE PROPRIÉTAIRE n°26c-date (ENTSCHEIDUNGEN-26 §C) :
 // « la date en clair », `fuehrerscheinSperrText` dit « abgelaufen seit
 // 30.06.2026 ». La clause de ⑥ (« la date ne se traduit pas — elle se cite »)
 // est inchangée ; ce qui change est la forme citée.

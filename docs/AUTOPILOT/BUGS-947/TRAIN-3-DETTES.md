@@ -7,7 +7,7 @@ la coordinatrice cloud et des mesures de la fenêtre du bureau.
 
 ## 1 · Zeiterfassung : le repli du jour masque une garde — JOUÉE le 16.10 au soir
 
-**Sortie du registre le soir même, sur ordre de Wilfrid (« corrige ») :** le
+**Sortie du registre le soir même, sur ordre de le propriétaire (« corrige ») :** le
 repli est supprimé (`heuteIso = clean(heute)`), les cinq montages passent le
 jour, et le témoin `z5-le-jour-vient-de-l-hote` tient les trois termes — la
 source sans repli, chaque montage de production avec `heute=`, et le chemin
@@ -40,7 +40,7 @@ PLUS une garde inatteignable dans la cinquième.** Pas urgent — aucune
 
 ## 2 · Les citations d'adresse restées ambiguës après la passe du 16.10 — JOUÉE le 17.10
 
-**Sortie du registre le 17.10 (train 3, ordre de Wilfrid « le 3 ») :** les onze
+**Sortie du registre le 17.10 (train 3, ordre de le propriétaire « le 3 ») :** les onze
 tranchées en lisant leur contexte. Les 4 `veraltet` d'`auditMappe.js:130` et
 les 5 comportements de `befunde.js` (:122, :201, :240, :269, :298) étaient
 JUSTES — la phrase vit aussi ailleurs, mais la ligne citée la porte. Deux
@@ -95,7 +95,7 @@ verwaltung, material, notation, phasec, projekte, …) restent de la dette
 nommée au balayage du 17.10 : même remède quand leur lot s'ouvre.
 
 **17.10, suite et FIN : les fenêtres hors périmètres sont jouées aussi.**
-Sur l'ordre de Wilfrid (« 3 », puis « continue »), le même critère a couvert
+Sur l'ordre de le propriétaire (« 3 », puis « continue »), le même critère a couvert
 TOUT le dépôt : bugs947 l01 (35) et l02-l15 (39), lauf4 (14), la racine des
 bancs (21+34), lib (23) et les modules hors L11/L13 (66) — 232 fenêtres
 dérivées en tout, l'outil commun `src/__tests__/_fenster.js` portant la loi
@@ -118,5 +118,5 @@ Détail d'origine :
   (`materialRepository.uebersicht`, `chatRepository.abteilungPosteingang`) —
   « une porte qui écrit demande un droit ».
 - `"J-" + n` construit hors `tt()` dans `VerwaltungBereich.jsx` (hors banc).
-- Dix noms du KW42 sans fiche sûre : décision de Wilfrid, pas une dette de
+- Dix noms du KW42 sans fiche sûre : décision de le propriétaire, pas une dette de
   code.

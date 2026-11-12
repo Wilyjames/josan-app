@@ -1,7 +1,7 @@
 {
   "nr": "S56",
   "titre": "Das Baustellen-Postfach im September",
-  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN des lignes repariert[] (ordre de Wilfrid 05.09 19h50 : ne pas rejouer le scenario, ne pas lire le tableau d'impact entier ; ordre du 05.09 19h30 : retester meme les correctifs deja verts)",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN des lignes repariert[] (ordre de le propriétaire 05.09 19h50 : ne pas rejouer le scenario, ne pas lire le tableau d'impact entier ; ordre du 05.09 19h30 : retester meme les correctifs deja verts)",
   "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S56.fix.json (repariert[0..2], correcteur Opus)",
   "verdikt": "VERT",
   "motif": "Les 3 lignes repariert[] sont VRAIES a l'ecran, construites sur DEUX Kasten frais a moi seul (P-KETTE-S56K2V4-BAHNHOF/BRUECKE, jamais utilises par une autre voie) : la porte fotoVerschieben deplace reellement une photo entiere (motif obligatoire, trace au Verlauf datee et signee de mon motif exact), le bouton « ↪ verschieben » absent au lauf d'origine est present et ouvre un choix de destination + une boite qui nomme les deux chantiers, et la boite de suppression nomme desormais nom+date+auteur (3 parties) au lieu du seul nom. Un seul point d'instrument note pour memoire, non contraire a la promesse : la vue du Postfach SOURCE, restee ouverte depuis avant le geste, ne s'est pas repeinte seule (compteur lu a 1 au lieu de 0) — fermer puis rouvrir ce meme Kasten a immediatement montre 0, le chiffre correct existe et se lit, seule une vue deja montee ne se rafraichit pas d'elle-meme.",

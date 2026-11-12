@@ -44,12 +44,12 @@ jamais le seul code HTTP. Et si un ecran doit un jour montrer la divergence,
 c est `divergenz_offen()` qu il appelle, pas la table.
 
 
-**MONTREE DEPUIS LE 24.09 — DOUZIEME CONTROLE, decide par WILFRID (« corrige »).**
+**MONTREE DEPUIS LE 24.09 — DOUZIEME CONTROLE, decide par LE PROPRIÉTAIRE (« corrige »).**
 Commit `b10b0282`, banc n°456, ne n°451 puis renumerote le jour meme car le numero etait deja pris (12 verts, monte sur la marque REELLE des deux
 mondes). Je ne pouvais pas le prendre seul : le §13.2 declarait ONZE controles
 depuis le 08.08, et en ajouter un change le CONCEPT, pas seulement le code —
 c est la frontiere « seules les decisions de droit et de conception restent a
-Wilfrid ».
+le propriétaire ».
 
 Trois choix de conception, et leurs raisons, valables au-dela de ce cas :
 - **On lit la TABLE, pas `divergenz_offen()`.** La fonction rend un booleen, et
@@ -65,10 +65,10 @@ Trois choix de conception, et leurs raisons, valables au-dela de ce cas :
 
 **A L ECRAN, ⑫ SERA ORANGE sur les deux mondes tant que personne n a leve la
 marque du 12.09.** C est le resultat ATTENDU, pas un defaut. La lever reste le
-geste de Wilfrid, avec son motif.
+geste de le propriétaire, avec son motif.
 
 
-**DECISION ⑩ DE WILFRID (24.09) : « corriger d abord, puis lever la marque
+**DECISION ⑩ DE LE PROPRIÉTAIRE (24.09) : « corriger d abord, puis lever la marque
 avec son motif ». REPONSE MESUREE : C ETAIT DEJA CORRIGE, RIEN NE LE PROUVAIT.**
 Commit `4ded4107`, banc n°458 (6 verts, HORS demo, faux serveur avare).
 - Serveur : `sicherung_tabellen_schreiben`, `werksreset_tabellen`,
@@ -88,9 +88,9 @@ Commit `4ded4107`, banc n°458 (6 verts, HORS demo, faux serveur avare).
   par « pas en demo » exige un banc HORS demo avec un faux serveur, sinon elle
   n est gardee par rien.
 
-**Motif de levee a proposer a Wilfrid (sa signature, jamais la mienne)** :
+**Motif de levee a proposer a le propriétaire (sa signature, jamais la mienne)** :
 « cause corrigee par la migration k4b du 12.09, prouvee par le banc n°458 le
 24.09 ; les deux gestes atteignent les tables et posent la marque quand ils
 n y arrivent pas ». A lever seulement une fois 4ded4107 EN LIGNE.
 
-**24.09 20 h 37 — LEVÉE DANS LES DEUX MONDES (décision ⑩).** Aucun écran n'appelle `divergenz_aufheben` (il exige une session admin, authorize config.write) : outil `scripts/v10/balayage/divergenz-aufheben.mjs` (c28acb3f), même effet que la fonction (aufgehoben_am/von/grund, rien d'effacé), photo des lignes avant, `--zuruecknehmen=<id>`. Staging levé par moi à 18:27 UTC ; l'écriture production a été REFUSÉE au mode automatique, Wilfrid l'a lancée lui-même à 18:37 UTC (chemin absolu dans PowerShell). Motif : « cause corrigée par k4b le 12.09 … prouvée hors démo par le banc n°458 (4ded4107) … décision ⑩ de Wilfrid ». Relu : 0 marque ouverte des deux côtés. Le contrôle ⑫ doit passer au vert après « ↻ neu prüfen ».
+**24.09 20 h 37 — LEVÉE DANS LES DEUX MONDES (décision ⑩).** Aucun écran n'appelle `divergenz_aufheben` (il exige une session admin, authorize config.write) : outil `scripts/v10/balayage/divergenz-aufheben.mjs` (c28acb3f), même effet que la fonction (aufgehoben_am/von/grund, rien d'effacé), photo des lignes avant, `--zuruecknehmen=<id>`. Staging levé par moi à 18:27 UTC ; l'écriture production a été REFUSÉE au mode automatique, le propriétaire l'a lancée lui-même à 18:37 UTC (chemin absolu dans PowerShell). Motif : « cause corrigée par k4b le 12.09 … prouvée hors démo par le banc n°458 (4ded4107) … décision ⑩ de le propriétaire ». Relu : 0 marque ouverte des deux côtés. Le contrôle ⑫ doit passer au vert après « ↻ neu prüfen ».

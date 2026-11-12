@@ -237,7 +237,7 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
     //  producteur — le pendant exact des « valeurs sans consommateur » que
     //  ce test final trouve partout.
     //
-    //  Décision du 09.08, Wilfrid : « un refus exige son motif ». Elle vit
+    //  Décision du 09.08, le propriétaire : « un refus exige son motif ». Elle vit
     //  ICI, dans la commande, et pas seulement dans le formulaire : un
     //  garde-fou que l'écran est seul à tenir n'en est pas un (S-098).
     // ============================================================

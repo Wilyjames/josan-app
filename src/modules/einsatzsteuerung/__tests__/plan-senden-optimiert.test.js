@@ -1,5 +1,5 @@
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « le bouton Plan senden … ça doit être
+//  26.10.2026 · ORDRE DE LE PROPRIÉTAIRE — « le bouton Plan senden … ça doit être
 //  optimisé ». Trois défauts lus dans le fabricant (planSenden.js) :
 //
 //  ① LA CLOCHE SONNAIT CHEZ TOUT LE MONDE. En « nurNeue » (le bouton du

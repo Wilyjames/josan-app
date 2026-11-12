@@ -1,6 +1,6 @@
 // ============================================================
 //  24.09.2026 (bloc BE, tour 6c) — LE KRAFTSTOFF POSE LA ZUORDNUNG QUE SON
-//  LEITSTAND LUI OFFRE. Decision de Wilfrid : « corrige et fait selon ton
+//  LEITSTAND LUI OFFRE. Decision de le propriétaire : « corrige et fait selon ton
 //  vorschlag » — ouvrir la porte, pas retirer les boutons.
 //
 //  Mesure a l ecran (ancre kraftstoff-zuordnung-manuell) : « ✓ Zuordnen »
@@ -19,7 +19,7 @@
 //  Grund — une proposition de la machine devient comptable sans Freigabe, une
 //  Zuordnung du LN-Management change de chantier. Le journal le dit depuis ce
 //  jour (`vorher`, `nachher`, `details.ersetzt`). Le refuser a un profil hors
-//  `ln` est une question de droit posee a Wilfrid, pas une regle de ce banc.
+//  `ln` est une question de droit posee a le propriétaire, pas une regle de ce banc.
 //
 //  DEUX ETAGES (n°303 : ni jsdom ni testing-library ici) :
 //   UNIT  — la vraie porte, sous l acteur de session de chaque profil.
@@ -212,7 +212,7 @@ describe("lnManagementRepository.tankbelegZuordnen · qui pose, qui est refuse",
   it("⑩e MESURE, PAS PROMESSE : la breche ne date pas de ce jour — `tankbelegMehrfachZuordnen` (domaine `dateien`) remplacait deja une proposition de la machine, pour l Einsatzleitung aussi, qui est refusee a `tankbelegZuordnen`", async () => {
     // Aucun ecran ne l offre sur un Beleg deja rattache (le Postfach ne
     // l appelle que sur un Beleg qu il vient de creer) : c est la porte seule
-    // qui le permet. La question posee a Wilfrid couvre donc DEUX portes.
+    // qui le permet. La question posee a le propriétaire couvre donc DEUX portes.
     await sSet(TANKBELEG_ZUORDNUNG_KEY, { [BELEG]: { ...KASTEN, automatisch: true, status: "vorschlag",
       note: "Vorschlag aus der Prüfung — bitte freigeben", von: "Kraftstoff", ts: "2026-09-24T06:05:00.000Z" } });
     als("einsatzleiter", "Nina");

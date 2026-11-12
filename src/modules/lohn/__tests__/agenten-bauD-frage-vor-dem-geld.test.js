@@ -1,7 +1,7 @@
 // ============================================================
 //  BAU-D · 04.09.2026 — « BIST DU SICHER ? » DEVANT L'ARGENT.
 //
-//  RÈGLE DE WILFRID (04.09.2026, 13 h 30), moitié 1 :
+//  RÈGLE DE LE PROPRIÉTAIRE (04.09.2026, 13 h 30), moitié 1 :
 //    « Avant d'effacer quelque chose, on doit pouvoir demander à la personne
 //      si elle est sûre ; avant un acte qui peut être très important, on doit
 //      demander si elle est sûre ET dire que c'est irréversible. »

@@ -1,5 +1,5 @@
 // ============================================================
-//  07.11.2026 · TEAM — le bandeau des notifications (règle de Wilfrid) :
+//  07.11.2026 · TEAM — le bandeau des notifications (règle de le propriétaire) :
 //  visible seulement tant qu'elles sont désactivées sur CET appareil.
 //  Ce n'est PAS l'invite de l'accueil MA : pas de rythme, pas de « Später » enregistré,
 //  aucune clé écrite (banc push-einladung-team-m1). « × » le cache pour la

@@ -469,7 +469,7 @@ const _roh = {
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const I = (await sGet("state:ist", {})) || {};
-    const vorher = I[k] || null; if (erwartet && (clean(vorher && vorher.von) !== istUhrzeit(erwartet.von) || clean(vorher && vorher.bis) !== istUhrzeit(erwartet.bis) || ((vorher && vorher.pause) ?? null) !== (erwartet.pause ?? null))) throw new Error(tt(IST_INZWISCHEN_GEAENDERT)); const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Wilfrid 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
+    const vorher = I[k] || null; if (erwartet && (clean(vorher && vorher.von) !== istUhrzeit(erwartet.von) || clean(vorher && vorher.bis) !== istUhrzeit(erwartet.bis) || ((vorher && vorher.pause) ?? null) !== (erwartet.pause ?? null))) throw new Error(tt(IST_INZWISCHEN_GEAENDERT)); const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de le propriétaire 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
     const v = istUhrzeit(von), b = istUhrzeit(bis); istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId);   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
     const wert = (!v && !b) ? null : {
       ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
@@ -505,7 +505,7 @@ const _roh = {
     // 06.11.2026 · ZF-04 — une Ist-Zeit écrite « offen » (Sakra, Einsatzleitung sans Freigabe) sonne
     // l'Einsatzleitung depuis LA PORTE, plus seulement depuis `saveIst` (App.jsx) : même id que lui
     // (`ist-abweichung:<case>`), une cloche par case. Best-effort.
-    if (wert && wert.st === "offen" && !ma) {   // TRANCHÉ (P002-3, délégation de Wilfrid du 10.11) : la cloche du Mitarbeiter part de saveIst seul (tolérance jugée là)
+    if (wert && wert.st === "offen" && !ma) {   // TRANCHÉ (P002-3, délégation de le propriétaire du 10.11) : la cloche du Mitarbeiter part de saveIst seul (tolérance jugée là)
       try {
         await notificationsRepository.sende({
           an: "dispo:einsatzleiter", typ: "ist_abweichung", prioritaet: "wichtig",
@@ -562,7 +562,7 @@ const _roh = {
     // S206-8 : chaque mois que la période traverse, pas seulement le premier.
     await abschlussWacheZeitraum({ von: v, bis: b, rolle, grund });
 
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX ABSENCES.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par le propriétaire) — UN DOUBLE ENVOI N'EST PAS DEUX ABSENCES.
     // Mesure du banc rouge : deux departs du meme clic posaient 2 absences
     // `status: "genehmigt"` sur la MEME periode pour la meme personne — deux
     // conges accordes pour un seul demande.
@@ -679,7 +679,7 @@ const _roh = {
     if (kFehler) throw new Error(kFehler); kategorie = korrekturKategorieAus(kategorie);   // P062-2/P012-4 : on range l'identifiant, jamais le texte tapé
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX CORRECTIONS.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par le propriétaire) — UN DOUBLE ENVOI N'EST PAS DEUX CORRECTIONS.
     // Mesure du banc rouge : deux departs du meme clic posaient 2 corrections identiques
     // sur le meme Zeitbefund, et la chefin voyait deux fois la meme remarque a
     // viser (`korrekturAlsGelesen` en demande une par ligne).
@@ -1018,7 +1018,7 @@ const _roh = {
     await abschlussWachePruefen(kontext);
     if (kontext && kontext.monatUnlesbar) throw new Error(`${MONAT_UNLESBAR} — ein Nachtrag gilt nur für einen sicher abgeschlossenen Monat.`); if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN);   // H3 · tour 2 : illisible n'ouvre pas la porte du Nachtrag
 
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX NACHTRAEGE. ET CELUI-CI PORTE DE L'ARGENT.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par le propriétaire) — UN DOUBLE ENVOI N'EST PAS DEUX NACHTRAEGE. ET CELUI-CI PORTE DE L'ARGENT.
     // Mesure du banc rouge : deux departs du meme clic posaient 2 Nachtraege sur le meme
     // Zeitbefund — donc les MEMES minutes payees deux fois, au tarif
     // `satzCentProStunde`, dans un mois DEJA CLOS que personne ne relira.
@@ -1370,13 +1370,13 @@ export const zeitbefundRepository = seriellesRepository(ZEITBEFUND_KEY, _roh, {
   wache: torWache("zeitbefund"),
 });
 
-// 27.10.2026 · ORDRE DE WILFRID — « rien ne doit être redondant ». La saisie
+// 27.10.2026 · ORDRE DE LE PROPRIÉTAIRE — « rien ne doit être redondant ». La saisie
 // téléphonique des Anträge (App.jsx, `telErfassen`) pose une absence DÉJÀ
 // accordée sans regarder le verrou du mois, que cette porte-ci applique. Le
 // même verrou, exposé tel quel : une règle, deux portes qui la demandent.
 export const abwesenheitMonatsWache = (args) => abschlussWacheZeitraum(args);
 
-// 27.10.2026 — Wilfrid : « rien ne doit être redondant ». La règle de l'heure
+// 27.10.2026 — le propriétaire : « rien ne doit être redondant ». La règle de l'heure
 // réelle (S119-4) ne vivait que dans la Präsenz-Kontrolle : la porte écrivait
 // « abc » pour tout autre appelant. Une heure vide reste « effacer ».
 function istUhrzeit(x) {
@@ -1431,7 +1431,7 @@ export { tageZwischen as _tageZwischen };
 /** rev-zeitbefund 1111 — les refus d'une Ist-Zeit qui ne peut pas être vraie,
  *  AVANT toute écriture : 0 h (P062-3/P012-2), un jour à venir (P092-1), une
  *  plage invraisemblable non confirmée (P092-2 ; profils du bureau seulement,
- *  seuil provisoire — décision de Wilfrid ; une plage déjà enregistrée telle
+ *  seuil provisoire — décision de le propriétaire ; une plage déjà enregistrée telle
  *  quelle n'est pas redemandée). Effacer (deux bornes vides) reste permis. */
 function istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }) {
   if (v && b && v === b) throw new Error(tt(IST_DAUER_NULL));
@@ -1442,7 +1442,7 @@ function istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }) {
     throw new Error(tt(IST_UNPLAUSIBEL_LANG));
 }
 
-/** P015-F4 — TRANCHÉ selon l'avenant 8 (délégation de Wilfrid) : un Urlaub
+/** P015-F4 — TRANCHÉ selon l'avenant 8 (délégation de le propriétaire) : un Urlaub
  *  « genehmigt » doit se décompter du compte de congés ; le profil qui n'a
  *  pas le droit `urlaubkonto` (le Teamleiter) ne peut pas le décompter. Son
  *  Urlaub part donc « eingereicht » (une demande que Lohn/Verwaltung

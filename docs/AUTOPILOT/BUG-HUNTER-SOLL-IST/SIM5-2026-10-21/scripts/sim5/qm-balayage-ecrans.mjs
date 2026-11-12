@@ -1,5 +1,5 @@
 // SIM5-2026-10-21 · TRAIN QM (reprise) · balayage large de tous les ecrans
-// accessibles au profil qm (ordre de Wilfrid : chaque module, chaque profil
+// accessibles au profil qm (ordre de le propriétaire : chaque module, chaque profil
 // touche). Un seul login, navigation interne par URL (adresseBauen : /<seg>).
 // Pour chaque ecran : accessible oui/non, extrait de texte, alerte visible,
 // build_servi. Pas de profondeur : un passage, pas un test complet.

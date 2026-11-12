@@ -10,7 +10,7 @@
   "offen": [
     "Le TABLEAU D'IMPACT de S76 (KostenInventar 4 decisions, doppelVerdacht, Kostenmodell +241,93 EUR, Sigma(jours 09) = monat, Defizit -1 225,82 EUR, cloche wichtig chez la chefin) reste NON MESURE : la base d'exploitation a ete remise a zero le 04.09 au soir — aucun Lohn 09/2026, aucun Kraftstoff, aucune Unterkunft, aucun Material, aucun chantier P-4101..4105. La sonde n'a pu faire que de la reconnaissance d'ecran. Il faut un semis complet (P-KETTE-4101..4105 + Lohn-Monat 09 clos + 33,50 EUR de Kraftstoff + 96,00 EUR d'Unterkunft + 214,80 EUR de Material) pour que ces cellules soient lisibles ; ce semis n'entre pas dans la reparation du rouge rendu.",
     "Les bords (1) double clic sur la meme proposition -> un seul `kostenId`, (2) mois clos, (4) droit retire en session vivante, (5) hors ligne : non joues par la sonde (meme cause — pas de matiere en base). Ils ne sont ni verts ni rouges a ce jour.",
-    "L'ANCRE (`anker`) n'est deliberement PAS memorisee : le bord (3) de S76 nomme la periode, et elle seule. Un ancrage qui ressusciterait une semaine passee apres un F5 serait un autre comportement, non demande — a trancher si Wilfrid le veut."
+    "L'ANCRE (`anker`) n'est deliberement PAS memorisee : le bord (3) de S76 nomme la periode, et elle seule. Un ancrage qui ressusciterait une semaine passee apres un F5 serait un autre comportement, non demande — a trancher si le propriétaire le veut."
   ],
   "fichiers": [
     "C:/Users/wilfr/josan-app/src/modules/statistik/logic.js",

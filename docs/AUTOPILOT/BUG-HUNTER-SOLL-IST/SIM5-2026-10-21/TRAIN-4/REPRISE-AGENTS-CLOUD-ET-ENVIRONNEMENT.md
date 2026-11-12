@@ -4,7 +4,7 @@
 
 ## 1. Les sessions cloud ne passent PAS d'un compte à l'autre
 
-Les vingt sessions (dix-neuf agents + ce coordinateur) appartiennent au compte de Wilfrid. Un autre compte ne les voit pas et ne peut pas leur écrire. **Il faut lancer de nouvelles sessions** sur le nouveau compte, chacune avec son ancien rôle, et leur dire de reprendre depuis leur branche ci-dessous et leur fichier `etat/*.json`.
+Les vingt sessions (dix-neuf agents + ce coordinateur) appartiennent au compte de le propriétaire. Un autre compte ne les voit pas et ne peut pas leur écrire. **Il faut lancer de nouvelles sessions** sur le nouveau compte, chacune avec son ancien rôle, et leur dire de reprendre depuis leur branche ci-dessous et leur fichier `etat/*.json`.
 
 ## 2. Le travail est dans le dépôt — sauf deux exceptions
 
@@ -44,7 +44,7 @@ Périmètres détaillés : `PERIMETRES-SIM5.md`. Règles : `CONSIGNES-SIM5.md` (
 
 **PAS dans le dépôt — à refaire dans l'environnement cloud du nouveau compte (menu de l'environnement → Edit) :**
 - l'accès réseau vers le staging et Supabase (sans lui, aucune mesure d'écran ni pose) ;
-- la variable `JOSAN_V10_KAMPAGNE_PASSWORT` (mot de passe des comptes de campagne `p-sim5-*` / `p-rolle-*`) — sa VALEUR n'est écrite nulle part dans le dépôt, Wilfrid la ressaisit ;
+- la variable `JOSAN_V10_KAMPAGNE_PASSWORT` (mot de passe des comptes de campagne `p-sim5-*` / `p-rolle-*`) — sa VALEUR n'est écrite nulle part dans le dépôt, le propriétaire la ressaisit ;
 - les accès de pose (Supabase, worker Cloudflare du staging et de la production) dont se sert la coordination principale — voir ses scripts `TRAIN-3/pose/`.
 - Chromium est déjà dans l'image (`/opt/pw-browsers`) ; ne jamais lancer `npx playwright install`.
 

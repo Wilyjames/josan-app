@@ -8,7 +8,7 @@
 //  du Papierkorb (ausstandWiederherstellen → ausstandSenden).
 //  Hors d'App.jsx (montée par DiagnoseView). Aucune phrase allemande neuve :
 //  chaque libellé ci-dessous existe déjà dans l'application (le registre du
-//  Wortlaut est le document de Wilfrid, lui seul le numérote).
+//  Wortlaut est le document de le propriétaire, lui seul le numérote).
 //  Logique : ../warteschlange.js · Banc : src/__tests__/h2bis/h2bis-6-warteschlange-diagnose.test.js
 // ============================================================
 import { memo, useState } from "react";

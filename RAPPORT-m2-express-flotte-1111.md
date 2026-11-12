@@ -82,7 +82,7 @@ Artefacts fabriqués (gate-sweep.json, *.kontrolle.json, LAUF-4/*.json) **non co
 ## 6. Interrupteurs (tous AUS dans ce candidat ; personne n'a basculé)
 | interrupteur | porteur | effet sous « an » |
 |---|---|---|
-| `plan:treffpunkt_nur_uk_kraft` | ici (App.jsx) | Treffpunkt écrit seulement par master/chefin/unterkunft/kraftstoff — **bascule : Wilfrid** |
+| `plan:treffpunkt_nur_uk_kraft` | ici (App.jsx) | Treffpunkt écrit seulement par master/chefin/unterkunft/kraftstoff — **bascule : le propriétaire** |
 | `fuhrpark:bedarf_glocke` | F-BEDARF | cloche « <MA> braucht ein Fahrzeug » (dispo:fuhrpark + chefin) |
 | `kraftstoff:anforderung_schliessen` | c-kraft (wagon 32) | — voir RAPPORT c-kraft |
 | `kraftstoff:geld_einsatzleitung_maske` | c-kraft | — voir RAPPORT c-kraft |
@@ -109,4 +109,4 @@ Manifeste `vergleich` = 0 écart ; « seulement dans pglite » : **2026111130500
 2. Décider des commits « hors hotfix » de c-kraft (§5).
 3. Poser 400500, 308000 et 305000 sur staging ; relancer m02 / vergleich ; puis prod. Relire le manifeste de prod.
 4. Monter l'express depuis `m2/express-flotte-1111` (chaîne du train : artefacts refabriqués), deploy.
-5. Ne basculer aucun interrupteur sans le mot de Wilfrid (Treffpunkt : après preuve staging).
+5. Ne basculer aucun interrupteur sans le mot de le propriétaire (Treffpunkt : après preuve staging).

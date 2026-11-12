@@ -6,7 +6,7 @@ ta ligne, puis `RUN.md`. Tout chemin ci-dessous part de
 
 ## 0. L'ordre du jour, qui commande tout le reste
 
-Wilfrid, 21.10.2026 : **« la campagne doit être axée directement sur la preuve à
+le propriétaire, 21.10.2026 : **« la campagne doit être axée directement sur la preuve à
 l'écran avant la correction, ensuite directe du Abweichung et du blanc en même
 temps ».**
 
@@ -37,11 +37,11 @@ existe. Un blanc qu'on laisse derrière soi se lit plus tard comme un vert : c'e
 exactement ce que cette campagne cherche à éviter.
 
 Ce qui ne peut pas se fermer tout de suite — une date pas encore venue, une
-décision de Wilfrid, un acte externe — reste ouvert **nommé**, dans
+décision de le propriétaire, un acte externe — reste ouvert **nommé**, dans
 `RUN/BLANCS.jsonl` (`{"id":"…","ligne":"S3","cause":"…","ferme_quand":"…"}`), et
 la ligne continue sur ce qui ne dépend pas de lui.
 
-**Et il en découle ceci, dit par Wilfrid le même jour : « les Opus ne commencent
+**Et il en découle ceci, dit par le propriétaire le même jour : « les Opus ne commencent
 le travail que quand il va falloir corriger ».** Les sept lignes de correction
 ne font **aucune relecture de code, aucune liste de candidats, aucun correctif
 d'avance**. Elles se posent, vérifient qu'elles savent lancer un test, puis
@@ -64,7 +64,7 @@ l'ordre du jour écarte.
 
 **21.10 au soir — un ordre donné puis repris dans la même demi-heure : les sept
 lignes restent FERMÉES, et le temps réel se joue autrement.** Le premier mot de
-Wilfrid : « lance deja les opus qui corrige les fehler en temps reel ». Le
+le propriétaire : « lance deja les opus qui corrige les fehler en temps reel ». Le
 second, qui tranche : « non ce n est pas une bonne idee les opus en veille il
 vont consommer le nutzung pour rien ». Ce qui reste du premier ordre, c'est le
 **temps réel** ; ce que le second retire, c'est la **veille payante**. La règle
@@ -89,12 +89,12 @@ finale :
 
 Il a existé ce matin deux sessions par ligne, et `ARBITRAGE-DEUX-S1.md`
 demandait aux reprises de se retirer. **Elles l'ont fait, et c'est allé trop
-loin** : Wilfrid avait entre-temps fermé les sessions d'origine, si bien que
+loin** : le propriétaire avait entre-temps fermé les sessions d'origine, si bien que
 plus personne ne bâtissait le monde. La campagne est restée deux heures à
 l'arrêt, aucun chapitre joué.
 
 **Tu es la seule session de ta ligne. Ne te retire pas, ne cède ta ligne à
-personne, va travailler.** Wilfrid l'a confirmé avant chaque lancement.
+personne, va travailler.** le propriétaire l'a confirmé avant chaque lancement.
 
 La règle de fond tient toujours : **un compte n'appartient qu'à une seule
 ligne**, et tu n'ouvres jamais celui d'une autre. Mais ne t'arrête que sur une
@@ -153,7 +153,7 @@ page.** L'annonce de 12 h 40 n'a pas eu lieu, celle de 13 h 15 est partie à
    > porte aucun Kostenmodell ni aucune Pauschale, donc il n'y a rien à
    > ré-appliquer.
    >
-   > **⚠⚠ ET CETTE EXEMPTION A UNE DATE DE PÉREMPTION, fixée par Wilfrid le
+   > **⚠⚠ ET CETTE EXEMPTION A UNE DATE DE PÉREMPTION, fixée par le propriétaire le
    > 21.10 : « dans le jeu il doit avoir les coûts, tout doit être simulé ».**
    > Le monde du jeu ne reste pas sans coûts : **le chapitre 25 les crée.**
    > S121 fait saisir une dépense manuelle par la Verwaltung, S122 fait entrer
@@ -201,7 +201,7 @@ dépassement de 20 s sous charge qui passait en 883 ms au calme, et le rouge du
 DNS. **Deux des quatre ne parlaient pas de l'application mais de l'atelier.**
 
 Le lot est parti avec **un rouge assumé** — le banc du DNS — sur décision de
-Wilfrid, le banc intact et la raison écrite. Les annonces de 12 h 40, 13 h 15,
+le propriétaire, le banc intact et la raison écrite. Les annonces de 12 h 40, 13 h 15,
 18 h 05, 18 h 20 et 18 h 40 n'ont pas eu lieu : **crois le `build_servi` que tu
 lis sur ta page, jamais une heure annoncée.**
 
@@ -267,15 +267,15 @@ et reprends-le sur le build stable. Après chaque bascule, la coordination fond
 la nouvelle tête dans `sim5/kampagne` : `git fetch origin && git merge
 origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
-## 0 bis. Les décisions de Wilfrid, déjà tranchées
+## 0 bis. Les décisions de le propriétaire, déjà tranchées
 
-**22.10, 15 h 12 — complement de Wilfrid au chantier Istzeiten (ses mots) : « si on change les uhrzeit dans un chantier les mitarbeiter planifier n ont pas besoin de neuebestätigen ».** Regle produit : un changement d'Uhrzeit sur un chantier/une Schicht n'invalide PAS les confirmations des Mitarbeiter deja planifies — aucune nouvelle Bestaetigung demandee, la confirmation existante tient (meme famille que la clause 553 : l'empreinte de confirmation ne doit pas se perimer sur un champ d'horaire). Le Mitarbeiter VOIT le nouvel horaire (notification/miroir dans son compte, coherent avec le chantier Istzeiten), il n'a juste rien a re-signer. Porte par le meme chantier sim5/feature-istzeiten-zentral.
+**22.10, 15 h 12 — complement de le propriétaire au chantier Istzeiten (ses mots) : « si on change les uhrzeit dans un chantier les mitarbeiter planifier n ont pas besoin de neuebestätigen ».** Regle produit : un changement d'Uhrzeit sur un chantier/une Schicht n'invalide PAS les confirmations des Mitarbeiter deja planifies — aucune nouvelle Bestaetigung demandee, la confirmation existante tient (meme famille que la clause 553 : l'empreinte de confirmation ne doit pas se perimer sur un champ d'horaire). Le Mitarbeiter VOIT le nouvel horaire (notification/miroir dans son compte, coherent avec le chantier Istzeiten), il n'a juste rien a re-signer. Porte par le meme chantier sim5/feature-istzeiten-zentral.
 
-**22.10, 15 h 05 — ORDRE DE CONSTRUCTION DE WILFRID (ses mots, cites) : le systeme Istzeiten/Durchfuehrung se centralise, et la paie porte un plancher de 8 heures.** « le module durchfuhrung doit etre optimiser... le module qui recele les istzeiten.. ca doit etre mieux konzipiert et centraliser... il y a un systeme de durchführung au lohn, au leistungsnachweis et ce n est pas centraliser.. le systeme doit etre centraliser.. avec les acces pour le LN-manager, le Lohnmanager, le Einsatzleiter ainsi que le Geschäftfuhrung, teamleiter, administrator... et lorsqu on corrige le Istzeiten d un mitarbeiter ca doit se voir dans le compte du mitarbeiter... pour le lohn tu dois comprendre que on bezahlt tjr 8 stunden (pour toutes les stunden inferieur ou egale a 8 stunden).. donc pour le payement les stunden qui sont inferieur a 8 doivent etre majorer automatiquement a 8.. mais on doit avoir un reglage manuel pour manuellement parametrer les sonderfall... programme ceci urgemment » ; puis : « toutes les istzeiten doivent etre wiederspiegel et corriger dans le compte des mitarbeiter ».
+**22.10, 15 h 05 — ORDRE DE CONSTRUCTION DE LE PROPRIÉTAIRE (ses mots, cites) : le systeme Istzeiten/Durchfuehrung se centralise, et la paie porte un plancher de 8 heures.** « le module durchfuhrung doit etre optimiser... le module qui recele les istzeiten.. ca doit etre mieux konzipiert et centraliser... il y a un systeme de durchführung au lohn, au leistungsnachweis et ce n est pas centraliser.. le systeme doit etre centraliser.. avec les acces pour le LN-manager, le Lohnmanager, le Einsatzleiter ainsi que le Geschäftfuhrung, teamleiter, administrator... et lorsqu on corrige le Istzeiten d un mitarbeiter ca doit se voir dans le compte du mitarbeiter... pour le lohn tu dois comprendre que on bezahlt tjr 8 stunden (pour toutes les stunden inferieur ou egale a 8 stunden).. donc pour le payement les stunden qui sont inferieur a 8 doivent etre majorer automatiquement a 8.. mais on doit avoir un reglage manuel pour manuellement parametrer les sonderfall... programme ceci urgemment » ; puis : « toutes les istzeiten doivent etre wiederspiegel et corriger dans le compte des mitarbeiter ».
 
-Ce que cela pose : (1) UN systeme central d'Istzeiten (aujourd'hui eclate entre durchfuehrung/zeitbefund, le Lohn et le Leistungsnachweis), avec acces pour LN-Manager, Lohnmanager, Einsatzleiter, Geschaeftsfuehrung, Teamleiter, Administrator — l'acces aux six profils est ICI le mot de Wilfrid lui-meme, donc hors de la reserve « droit » ; (2) toute correction d'une Istzeit d'un Mitarbeiter SE VOIT dans le compte du Mitarbeiter, et toutes ses Istzeiten s'y REFLETENT et s'y corrigent ; (3) PAIE : plancher de 8 heures — toute journee travaillee de 8 h ou moins se paie 8 h (majoration automatique), au-dela on paie le reel, avec un REGLAGE MANUEL par cas pour les Sonderfaelle. **Consequence pour les lignes de mesure (train Lohn surtout) : ce plancher devient le Soll des que le chantier est livre et sert i— un montant « releve a 8 h » ne sera alors PAS un ecart.** Avant la livraison, l'ancien comportement reste le mesure. Le chantier part sur sa propre branche (sim5/feature-istzeiten-zentral, Opus 5, cloud), base sur sim5/integration, concept d'abord, §9 ensuite ; il rejoint la campagne par l'integration, jamais directement la production.
+Ce que cela pose : (1) UN systeme central d'Istzeiten (aujourd'hui eclate entre durchfuehrung/zeitbefund, le Lohn et le Leistungsnachweis), avec acces pour LN-Manager, Lohnmanager, Einsatzleiter, Geschaeftsfuehrung, Teamleiter, Administrator — l'acces aux six profils est ICI le mot de le propriétaire lui-meme, donc hors de la reserve « droit » ; (2) toute correction d'une Istzeit d'un Mitarbeiter SE VOIT dans le compte du Mitarbeiter, et toutes ses Istzeiten s'y REFLETENT et s'y corrigent ; (3) PAIE : plancher de 8 heures — toute journee travaillee de 8 h ou moins se paie 8 h (majoration automatique), au-dela on paie le reel, avec un REGLAGE MANUEL par cas pour les Sonderfaelle. **Consequence pour les lignes de mesure (train Lohn surtout) : ce plancher devient le Soll des que le chantier est livre et sert i— un montant « releve a 8 h » ne sera alors PAS un ecart.** Avant la livraison, l'ancien comportement reste le mesure. Le chantier part sur sa propre branche (sim5/feature-istzeiten-zentral, Opus 5, cloud), base sur sim5/integration, concept d'abord, §9 ensuite ; il rejoint la campagne par l'integration, jamais directement la production.
 
-**22.10, 14 h 45 — sept décisions du COORDINATEUR CLOUD (délégation de Wilfrid, hors des trois réserves : aucun droit ne bouge, rien en production, aucun déploiement), sur les questions laissées ouvertes dans les états des lignes. Signé « coordinateur cloud ».**
+**22.10, 14 h 45 — sept décisions du COORDINATEUR CLOUD (délégation de le propriétaire, hors des trois réserves : aucun droit ne bouge, rien en production, aucun déploiement), sur les questions laissées ouvertes dans les états des lignes. Signé « coordinateur cloud ».**
 
 1. **S028 N'EST PAS POSÉ, et la cause n'est pas l'application.** S1-planung (`sim5/kap-06-planung`, 1d4821e0a) a écrit `scripts/sim5/dokumentregel-standard.mjs` mais ne l'a PAS joué : le classificateur de permissions de SA session a refusé le geste (« Modify Shared Resources »). Elle a eu raison de ne pas le contourner. Le déblocage appartient à la coordination locale (entrée « À LA COORDINATION LOCALE » de `COORDINATION.md`, 14 h 45). **Toutes les lignes qui guettent S028 continuent à le guetter** — et ne le croient posé que sur une preuve poussée (`evidence/DOKUMENTREGEL-STANDARD/*.json` puis `kapitel-06.json` S028 PASS), jamais sur une annonce.
 2. **« Rouvrir octobre ou dater sur KW48+ ? » (S1-planung) : ni l'un ni l'autre.** La campagne joue la KW45 (02-06.11.2026, décision du 22.10 07 h 30 point 1) : novembre n'est pas clos. Octobre RESTE clos — il a servi à mesurer X04, et l'écart X04 est corrigé par O1. Aucune ligne ne rouvre octobre, aucune ne date un geste sur la KW48.
@@ -287,9 +287,9 @@ Ce que cela pose : (1) UN systeme central d'Istzeiten (aujourd'hui eclate entre 
 
 Et deux fermetures : **BLANC-S1bis-002** (einsatzleiter « kein_netz ») passe à NON REPRODUIT — plus de vingt-cinq connexions réussies sur deux passes ; il se rouvre au premier refus, bandeau lu en entier. **Le Verlauf « qui a clos octobre »** : S1-bureau relance la recherche avec la bascule `mitArchiv` (la fenêtre vive est plafonnée, `VERLAUF_FENSTER_MAX`) ; sans résultat, le blanc se ferme « clôture antérieure à SIM5, auteur hors de portée », sans plus.
 
-**22.10, 14 h 45 — Wilfrid elargit et presse (ses mots) : les tests touchent TOUS les modules et TOUS les profils ; s'ajoutent les tests Urlaub/absences et leur impact Lohn, Statistik au maximum, Material, le circuit LN complet (vorbereitet, signe par le Bauueberwacher, et le Sakra), la Baustellen-Checkliste ; les semis se preparent pour chacun ; 7 nouvelles Baustellen (H-N) et 7 nouveaux Mitarbeiter (M06-M12) s'ajoutent aux 4 (D-G) deja ordonnees.** Lancements de 14 h 40-14 h 50 (cloud, Sonnet 5) : train Lohn (p-rolle-lohn), train LN+Statistik (projektmanager/statistiker/lnb), train Material (p-rolle-material), train QM+Checkliste (p-rolle-qm). S1-planung (master) porte le reglage dokumentRegel, S028, puis D-G et H-N + M06-M12 ; S1-bureau (verwaltung/chefin/teamleiter) porte les semis d'absences (chapitre 8, fixture INC-B-LEAVE et INC-B-SICK). Chaque nouveau brief porte les deux reserves d'Umgebung cloud et l'ordre « chaque module, chaque profil ». Les comptes restent exclusifs : fuhrpark, kraftstoff, unterkunft, fahrgemeinschaft et les p-sim5-m0X restent libres pour la vague suivante (S028 pose).
+**22.10, 14 h 45 — le propriétaire elargit et presse (ses mots) : les tests touchent TOUS les modules et TOUS les profils ; s'ajoutent les tests Urlaub/absences et leur impact Lohn, Statistik au maximum, Material, le circuit LN complet (vorbereitet, signe par le Bauueberwacher, et le Sakra), la Baustellen-Checkliste ; les semis se preparent pour chacun ; 7 nouvelles Baustellen (H-N) et 7 nouveaux Mitarbeiter (M06-M12) s'ajoutent aux 4 (D-G) deja ordonnees.** Lancements de 14 h 40-14 h 50 (cloud, Sonnet 5) : train Lohn (p-rolle-lohn), train LN+Statistik (projektmanager/statistiker/lnb), train Material (p-rolle-material), train QM+Checkliste (p-rolle-qm). S1-planung (master) porte le reglage dokumentRegel, S028, puis D-G et H-N + M06-M12 ; S1-bureau (verwaltung/chefin/teamleiter) porte les semis d'absences (chapitre 8, fixture INC-B-LEAVE et INC-B-SICK). Chaque nouveau brief porte les deux reserves d'Umgebung cloud et l'ordre « chaque module, chaque profil ». Les comptes restent exclusifs : fuhrpark, kraftstoff, unterkunft, fahrgemeinschaft et les p-sim5-m0X restent libres pour la vague suivante (S028 pose).
 
-**22.10, 14 h 30 — WILFRID LIBERE LE VERROU DES QUALIFICATIONS (ses mots : « libere le verou des qualification, considere pour le test que c est pas pflicht et continu »).** Le mecanisme exact, lu au code : la porte `darfEingeplantWerden` juge les documents par `maPlanbar` (`src/modules/verwaltung/logic.js:271`), dont la regle est REGLABLE (`dokumentRegel`, decision maison du 24.07) : `nur_abgelaufen` (STANDARD : seul un document PRESENT ET PERIME bloque ; un document jamais depose ne bloque PAS) ou `auch_fehlend` (strict : un manquant bloque aussi). Le refus mesure par S1-planung (« Prufungsschein ... (fehlt) ») prouve que le STAGING est sur `auch_fehlend` — un reste de campagne anterieure, comme l'octobre clos. **Decision (ordre de Wilfrid, donc hors de toute reserve)** : S1-planung remet SUR LE STAGING le reglage STANDARD `nur_abgelaufen` (ecran des Einstellungen, sous master), en NOTANT la valeur d'avant pour pouvoir la rendre, motif « ordre de Wilfrid 22.10 14h30, le test considere la qualification non Pflicht ». **S028 est deverrouille** : l'interdiction de 13 h 50 (« ne touche pas S028 ») est LEVEE pour S1-planung des que le reglage est pose. BLANC-S1-chap3-005 (les quatre creations muettes sous Verwaltung) reste un ECART REEL a corriger (O4, S1-bureau) — il n'est simplement plus le verrou de la campagne. Toute ligne en attente de S028 (S1-ma, Kraftstoff, LN 17-19, Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, QM, Lohn S081/S082) guette desormais la pose de S028 sur origin/sim5/kap-06-planung.
+**22.10, 14 h 30 — LE PROPRIÉTAIRE LIBERE LE VERROU DES QUALIFICATIONS (ses mots : « libere le verou des qualification, considere pour le test que c est pas pflicht et continu »).** Le mecanisme exact, lu au code : la porte `darfEingeplantWerden` juge les documents par `maPlanbar` (`src/modules/verwaltung/logic.js:271`), dont la regle est REGLABLE (`dokumentRegel`, decision maison du 24.07) : `nur_abgelaufen` (STANDARD : seul un document PRESENT ET PERIME bloque ; un document jamais depose ne bloque PAS) ou `auch_fehlend` (strict : un manquant bloque aussi). Le refus mesure par S1-planung (« Prufungsschein ... (fehlt) ») prouve que le STAGING est sur `auch_fehlend` — un reste de campagne anterieure, comme l'octobre clos. **Decision (ordre de le propriétaire, donc hors de toute reserve)** : S1-planung remet SUR LE STAGING le reglage STANDARD `nur_abgelaufen` (ecran des Einstellungen, sous master), en NOTANT la valeur d'avant pour pouvoir la rendre, motif « ordre de le propriétaire 22.10 14h30, le test considere la qualification non Pflicht ». **S028 est deverrouille** : l'interdiction de 13 h 50 (« ne touche pas S028 ») est LEVEE pour S1-planung des que le reglage est pose. BLANC-S1-chap3-005 (les quatre creations muettes sous Verwaltung) reste un ECART REEL a corriger (O4, S1-bureau) — il n'est simplement plus le verrou de la campagne. Toute ligne en attente de S028 (S1-ma, Kraftstoff, LN 17-19, Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, QM, Lohn S081/S082) guette desormais la pose de S028 sur origin/sim5/kap-06-planung.
 
 **22.10, 12 h 40 — une écriture confirmée qui ne persiste pas est un ÉCART
 candidat, jamais un « fait d'environnement ».** S1-planung a mesuré au
@@ -365,17 +365,17 @@ la validation. Deux causes, deux gestes :
    bien la surcharge, elle remet sur le STAGING la règle STANDARD de la maison
    pour la Verwaltung dans son domaine, sous chefin, en notant l'avant/après
    (pour pouvoir la rendre), puis rejoue S010, S013, S017, S019, S020.
-   **Pourquoi ce n'est pas la réserve « droit » de Wilfrid** : la règle du
+   **Pourquoi ce n'est pas la réserve « droit » de le propriétaire** : la règle du
    produit ne bouge pas (elle accorde déjà ce droit) ; on réaligne une donnée
    de test du staging sur la règle standard, exactement comme le catalogue
    des fonctions ce matin. La production n'est pas touchée.
 
-**22.10, 10 h 20 — Wilfrid, une troisième fois : « corrige tout, tranche tout
+**22.10, 10 h 20 — le propriétaire, une troisième fois : « corrige tout, tranche tout
 selon ton vorschlag ».** La délégation est donc complète et durable pour cette
 campagne : toute question de Soll, d'écran, de donnée de jeu ou de règle que
 le texte ne tranche pas est tranchée par la coordination selon sa
 recommandation, écrite ici, et appliquée sans attendre. **Trois réserves
-restent au mot de Wilfrid, parce qu'il les a posées lui-même** : un droit qu'on
+restent au mot de le propriétaire, parce qu'il les a posées lui-même** : un droit qu'on
 retire ou qu'on donne à un profil, une écriture en production, un déploiement
 de production. Tout le reste avance. Et « corrige tout » veut dire : chaque
 écart prouvé à l'écran reçoit un correctif, un verdict « pas un écart »
@@ -389,7 +389,7 @@ suite complète se joue dans un créneau annoncé, quand les navigateurs se
 taisent.
 
 **22.10, 07 h 30 — trois décisions de la coordination (délégation de
-Wilfrid), sur trois faits que les lignes ont rendus ce matin.**
+le propriétaire), sur trois faits que les lignes ont rendus ce matin.**
 
 1. **Le calendrier est celui de la fixture, figé : personne ne le
    choisit.** `paket/03-FIXTURE-5-MA.json#calendar` : semaine financière du
@@ -421,11 +421,11 @@ Wilfrid), sur trois faits que les lignes ont rendus ce matin.**
    mesure est poussée et la coordination tranche.
 
 **22.10, 07 h — `SOLL-TO-DECIDE-S010-DROIT-01` tranché par la coordination
-selon la recommandation d'O4** (délégation de Wilfrid : « si il y a quelque
+selon la recommandation d'O4** (délégation de le propriétaire : « si il y a quelque
 chose tu décides selon ton vorschlag »). **Aucun droit ne bouge** : créer un
 Dokumenttyp reste à master, chefin et verwaltung, comme aujourd'hui — la
 décision ne retire ni n'accorde rien à personne, ce qui la garde hors de la
-réserve « droit » de Wilfrid. Ce qui change est l'ÉCRAN : (b)
+réserve « droit » de le propriétaire. Ce qui change est l'ÉCRAN : (b)
 `VerwaltungBereich` interroge lui-même la garde qu'il pousse
 (`torWache('verwaltung')`) au lieu d'offrir « + Typ » et « Speichern » à
 tout profil qui voit l'écran, et un refus s'affiche **à demeure, en toutes
@@ -439,11 +439,11 @@ remesure sur `[data-testid="toast"]` avant que quiconque corrige la cause :
 les trois refus possibles portent chacun un mot exact, un seul relevé dira
 lequel a joué.
 
-**22.10 au matin — Wilfrid : « decide tt selon tn vorschlag », « va y jusqu'à
+**22.10 au matin — le propriétaire : « decide tt selon tn vorschlag », « va y jusqu'à
 la fin », « s'il y a des écrans manquants tu corriges et construis »,
 « maximise les agents Sonnet 5 pour mesure et Opus 5 pour correction ».**
 La coordination tranche donc selon sa recommandation — sauf production, droit
-et déploiement, qui restent au mot de Wilfrid. Tranché ce matin :
+et déploiement, qui restent au mot de le propriétaire. Tranché ce matin :
 
 1. **Le monde se bâtit en trois lignes, plus en une.** Les dix comptes de S1
    se partagent, chaque compte à une seule ligne : **S1-bureau** (verwaltung,
@@ -487,7 +487,7 @@ et déploiement, qui restent au mot de Wilfrid. Tranché ce matin :
    panneau de détail). Le sélecteur fermé `jw-wert` suit la même règle : il
    peut couper une DONNÉE si la liste ouverte la montre entière.
 
-**21.10, 22 h 20 — Wilfrid délègue : « decide tt selon tn vorschlag ». Deux
+**21.10, 22 h 20 — le propriétaire délègue : « decide tt selon tn vorschlag ». Deux
 décisions tombent, selon les recommandations qui lui étaient posées :**
 
 1. **La boucle du Wortlaut 455 se réécrit** (`src/lib/lohn.js:655-667`) pour
@@ -511,7 +511,7 @@ polonais à marque unique) restent posées telles quelles, le doute écrit dans
 les fix : une relecture par locuteur est un blanc nommé, pas un bloqueur.
 
 **La nuit du changement d'heure se compte en heures ÉCOULÉES — tranché par
-Wilfrid le 21.10 au soir.** Son mot : « Tranche en heures écoulées : la nuit du
+le propriétaire le 21.10 au soir.** Son mot : « Tranche en heures écoulées : la nuit du
 25.10 compte le temps réellement écoulé (la nuit fait 9 h de présence réelle),
 pour le repos et la paie. Écris-le au Soll et fais faire les trois gestes. »
 Cela ferme `SOLL-TO-DECIDE-X18-DST-01` (le dossier complet — les deux lectures
@@ -572,7 +572,7 @@ C contesté puis corrigé — alors que les trois sont chez **un même client** 
 que, dans Josan, le type de LNW est un champ **du client**
 (`lnwTypFuerKunde`, `src/lib/kunden.js`), pas du chantier.
 
-Mot de Wilfrid : « un seul client, un seul type de LNW, et le scan papier de B
+Mot de le propriétaire : « un seul client, un seul type de LNW, et le scan papier de B
 comme choix manuel à l'envoi ».
 
 Donc : **une seule fiche client `KUNDE-MUSTER`, un seul `lnwTyp`**, et aucune
@@ -618,11 +618,11 @@ Jamais la suite complète : c'est la coordination qui la joue.
 | `RUN/paket/03-FIXTURE-5-MA.json` | les identités, dates, montants, objets, variantes |
 | `RUN/SOLL-RECALCUL.json` | les 56 oracles recalculés depuis la seule fixture, 56/56 concordants |
 | `RUN/paket/00-SOURCE-SIMULATION.pdf` | la source humaine |
-| `docs/ANFORDERUNGEN-WORTLAUT.md` | les exigences au mot de Wilfrid |
+| `docs/ANFORDERUNGEN-WORTLAUT.md` | les exigences au mot de le propriétaire |
 
 **Tu ne réécris jamais le Soll d'après ce que fait le code.** Une contradiction
 entre la fixture et une règle documentée de Josan se rend en `SOLL_TO_DECIDE`,
-avec les deux textes cités. Wilfrid tranche lui-même toute règle d'argent, de
+avec les deux textes cités. le propriétaire tranche lui-même toute règle d'argent, de
 droit ou de rémunération. Les montants du jeu sont des choix de banc semés dans
 un monde d'exercice : ce ne sont pas des règles d'entreprise à changer.
 
@@ -773,7 +773,7 @@ cinq rouges.
 certains rouges du Prüfstand sont des constats tenus ouverts exprès.
 
 Une migration SQL peut s'écrire (`supabase/migrations/`) mais **ne s'applique
-nulle part** : c'est Wilfrid qui la joue. Dis-le quand tu en écris une.
+nulle part** : c'est le propriétaire qui la joue. Dis-le quand tu en écris une.
 
 Une fonctionnalité acceptée mais absente se classe **NON-IMPLÉMENTATION** : ne
 transforme pas l'audit en conception d'un module sans contrat.
@@ -784,7 +784,7 @@ pas : écris-le dans `RUN/ROUTAGE.jsonl`
 
 ## 10. Le rythme, et comment on se parle
 
-Une session cloud **ne peut pas écrire à la fenêtre de Wilfrid**. Git est le seul
+Une session cloud **ne peut pas écrire à la fenêtre de le propriétaire**. Git est le seul
 canal : commite et pousse **après chaque chapitre ou chaque correction**, sur **ta
 branche à toi** (`PERIMETRES-SIM5.md`), jamais sur celle d'une autre, jamais sur
 `bugs947/integration`.
@@ -845,12 +845,12 @@ ensuite en production.
 
 Un seul navigateur par session, trois contextes au plus.
 
-**22.10, 14 h 15 — Wilfrid reaffirme la portee complete de la mission (ses mots) :**
+**22.10, 14 h 15 — le propriétaire reaffirme la portee complete de la mission (ses mots) :**
 « tout le test sim5 doit etre realise, tout le Wortlauf doit etre seme a
 l'ecran et tout doit etre corrige, le gate sweep doit etre a 100% partout,
 tout doit etre corrige meme les ecrans manquants. » Ceci n'est PAS une portee
 nouvelle — c'est §0 au mot : « aucun [ecart] ne reste sans verdict a la fin »
-— mais Wilfrid le redit pour lever tout doute : **les 29 chapitres, les 144
+— mais le propriétaire le redit pour lever tout doute : **les 29 chapitres, les 144
 etapes, chaque Wortlauf cite par le texte source, se jouent reellement a
 l'ecran, jusqu'au dernier.** Un ecran ABSENT (une fonctionnalite non livree,
 pas seulement un defaut) est du BLANC a fermer comme un ecart : nomme, route
@@ -858,5 +858,5 @@ vers la ligne du perimetre concerne, et si son contrat existe dans le texte
 source, il doit etre CONSTRUIT, pas seulement constate. Le Gate Sweep doit
 finir a `summe.rot = 0` sur TOUTES les portes, pas seulement celles que les
 lignes de correction ont deja touchees. Rien de ceci ne change les trois
-reserves de Wilfrid (droit, production, deploiement) : un ecran manquant qui
+reserves de le propriétaire (droit, production, deploiement) : un ecran manquant qui
 toucherait un droit ou la production reste a son mot.

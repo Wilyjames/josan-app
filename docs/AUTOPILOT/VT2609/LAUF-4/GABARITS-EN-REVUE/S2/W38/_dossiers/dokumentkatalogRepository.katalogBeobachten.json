@@ -29,7 +29,7 @@
     "anforderungen": [],
     "fehlendeQuellen": []
    },
-   "von": "Wilfrid Nya",
+   "von": "le propriétaire",
    "jetzt": "2026-11-30T10:00:00.000Z",
    "basis": {
     "art": "rest",
@@ -49,7 +49,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : l'histoire du catalogue des exigences (state:dokumentkatalog) : une ligne notant la version du catalogue vue avant une décision (dokumentkatalogRepository.katalogBeobachten), passage du geste"
+  "text": "le propriétaire : l'histoire du catalogue des exigences (state:dokumentkatalog) : une ligne notant la version du catalogue vue avant une décision (dokumentkatalogRepository.katalogBeobachten), passage du geste"
  },
  "varianten": [
   {

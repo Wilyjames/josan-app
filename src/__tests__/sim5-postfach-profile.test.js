@@ -85,7 +85,7 @@ async function postKleben() {
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false); // le chemin KV : celui qui tourne en production
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
   _resetDemo && _resetDemo();
   await postKleben();
 });

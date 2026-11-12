@@ -1,7 +1,7 @@
 // ============================================================
 //  LE BANC DE LA MISE A L HEURE (scripts/v10/balayage/push-uhr-stellen.mjs).
 //
-//  24.09.2026, decision de Wilfrid (« Construire la chaine »). L outil pose
+//  24.09.2026, decision de le propriétaire (« Construire la chaine »). L outil pose
 //  l adresse de push-dispatch dans UN monde, fait une sonde, et ne leve
 //  l interrupteur que si la sonde revient. CE BANC NE TOUCHE AUCUNE BASE : la
 //  porte SQL et l API de gestion sont des faux qui retiennent chaque requete.

@@ -1,5 +1,5 @@
 // ============================================================
-//  10.11.2026 · KOMM-12 · lot ⑥ — MODIFIER UN MESSAGE (Wilfrid : « Dispo : modifier un message »), l'écran de la
+//  10.11.2026 · KOMM-12 · lot ⑥ — MODIFIER UN MESSAGE (le propriétaire : « Dispo : modifier un message »), l'écran de la
 //  migration 20261109112200. Ganzes Team ('dispo_gruppe'), Alle Mitarbeiter ('alle'), groupes Team ('gruppe') :
 //   · « Bearbeiten » dans le menu de MA bulle : l'auteur seul, un texte (pas un sondage, un audio, une Aufgabe…),
 //     15 minutes après l'envoi au plus — le même juge que team_nachricht_bearbeiten ; le serveur a le dernier mot ;

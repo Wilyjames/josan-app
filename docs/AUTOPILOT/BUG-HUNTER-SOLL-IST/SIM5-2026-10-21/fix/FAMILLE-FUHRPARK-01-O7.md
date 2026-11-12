@@ -240,4 +240,4 @@ existante affaiblie.
   même famille, mais **dans un écran**, pas dans l'emballage : le correctif
   minimal est à la cause, et la cause ici est le composant. Aucun écran ne l'a
   montré ; je le nomme sans y toucher.
-- **Aucune migration SQL écrite**, donc aucune à appliquer par Wilfrid.
+- **Aucune migration SQL écrite**, donc aucune à appliquer par le propriétaire.

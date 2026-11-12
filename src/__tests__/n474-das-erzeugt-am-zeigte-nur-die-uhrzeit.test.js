@@ -5,7 +5,7 @@
 //  Trouvé le 12.10.2026 en contrôlant l'héritage du lot K8 (constat VT2609
 //  n°81). La maison avait DÉJÀ rencontré ce défaut le 13.09.2026 et l'avait
 //  réparé dans son coin : la Statistik explique en commentaire que `tsLabel`
-//  omet la date quand le dépôt est du jour même, et que Wilfrid avait lu
+//  omet la date quand le dépôt est du jour même, et que le propriétaire avait lu
 //  « Erzeugt am 10:29 » comme un 29 octobre. Mais la réparation du 13.09 a
 //  RECOPIÉ le formateur à la main au lieu d'appeler celui de la maison, et le
 //  tableau du Gate Sweep, lui, est resté sur `tsLabel` : deux cartouches
@@ -76,7 +76,7 @@ describe("n°474 · un libellé qui promet une date en reçoit une", () => {
     expect(src, "plus de formateur recopié")
       .not.toMatch(/toLocaleString\("de-DE",\s*\n?\s*\{ timeZone: BERLIN_TZ/);
     expect(src, "et le relevé du 13.09 reste lisible dans le code")
-      .toContain("que Wilfrid a lu comme un 29 octobre");
+      .toContain("que le propriétaire a lu comme un 29 octobre");
   });
 
   it("⑤ `tsLabel` garde son raccourci là où il vit — rien ne lui est retiré", () => {

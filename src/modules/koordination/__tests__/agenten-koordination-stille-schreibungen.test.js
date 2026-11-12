@@ -21,7 +21,7 @@
 //  rien ; c'est le n°158 mot pour mot : « une ecriture qui ne laisse rien
 //  derriere elle n'a pas eu lieu ».
 //
-//  03.09.2026 — WILFRID : « corrige tout ». Les six portes ecrivent
+//  03.09.2026 — LE PROPRIÉTAIRE : « corrige tout ». Les six portes ecrivent
 //  desormais au journal universel, apres l'ecriture reussie, jamais avant.
 //
 //  Ce banc ne lit PAS le texte des sources : il joue le repository sur le
@@ -36,7 +36,7 @@ import { koordinationRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 const spuren = async (aktion, ref = null) =>
@@ -60,7 +60,7 @@ describe("KOORDINATION · todoSpeichern ecrit au Verlauf", () => {
     expect(rest, "la creation est ecrite deux fois").toEqual([]);
     // Cahier §1 : QUAND, QUI (la personne de la session, n°159), et le rele.
     expect(e.ts).toMatch(/^\d{4}-\d{2}-\d{2}T/);
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("le propriétaire");
     expect(e.rolle).toBe("Administrator");
     expect(e.vorher, "rien n'existait avant une creation").toBeNull();
     expect(e.nachher).toBe("Sprinter aus der Werkstatt zurueckholen");
@@ -133,7 +133,7 @@ describe("KOORDINATION · todoOrganisationAkzeptieren ecrit au Verlauf", () => {
     await koordinationRepository.todoOrganisationAkzeptieren({ id: t.id });
     const [e] = await spuren("aufgabe_organisation_akzeptiert", t.id);
     expect(e, "l'acceptation de l'organisation reste muette").toBeTruthy();
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("le propriétaire");
     expect(e.vorher).toBe("vorgeschlagen");
     expect(e.nachher).toBe("akzeptiert");
     expect(e.details.organisationDeadline).toBe("2026-09-16");
@@ -176,7 +176,7 @@ describe("KOORDINATION · todoNachricht ecrit au Verlauf", () => {
     // SESSION reprend la colonne, et le role reste dans `details.von`.
     await koordinationRepository.todoNachricht({ id: t.id, von: "teamleiter", text: "Bis Mittwoch." });
     const [e] = await spuren("aufgabe_nachricht_gesendet", t.id);
-    expect(e.akteur, "un role a pris la place de la personne").toBe("Wilfrid");
+    expect(e.akteur, "un role a pris la place de la personne").toBe("le propriétaire");
     expect(e.details.von, "…et le role expediteur est perdu").toBe("teamleiter");
   });
 
@@ -210,7 +210,7 @@ describe("KOORDINATION · zielSpeichern ecrit au Verlauf", () => {
       datum: "2026-09-01", rolle: "fuhrpark", titel: "TUEV-Quote 100 % in dieser Woche" });
     const [e] = await spuren("ziel_angelegt", z.id);
     expect(e, "la creation d'un Ziel n'atteint pas le Verlauf").toBeTruthy();
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("le propriétaire");
     expect(e.vorher).toBeNull();
     expect(e.nachher).toBe("TUEV-Quote 100 % in dieser Woche");
     // Le tort repare chez `zielLoeschen` ne revient pas : on nomme les champs

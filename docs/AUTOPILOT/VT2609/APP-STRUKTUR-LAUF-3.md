@@ -1,6 +1,6 @@
 # La structure de toute l'app, pour le LAUF 3
 
-Écrit le 08.10.2026 sur l'ordre de Wilfrid : « dans le test de simulation il doit y avoir toutes les nouvelles fonctions, structure toute l'app et vérifie si tu n'as rien oublié ».
+Écrit le 08.10.2026 sur l'ordre de le propriétaire : « dans le test de simulation il doit y avoir toutes les nouvelles fonctions, structure toute l'app et vérifie si tu n'as rien oublié ».
 
 La liste complète est machine : `docs/AUTOPILOT/VT2609/APP-STRUKTUR-LAUF-3.json`, produite par `node scripts/v10/kampagne/app-struktur.mjs --abdeckung origin/w473-abdeckung-100`. Elle lit l'app elle-même dans six sources indépendantes, pour qu'un oubli dans l'une se voie dans une autre. Ce document en donne la carte et dit ce que le concept du lauf 3 avait oublié.
 
@@ -47,7 +47,7 @@ Chacun des 1 300 éléments reçoit, dans le Drehbuch du lauf 3, l'une de deux c
 | Wochenplan en lignes | une Baustelle par ligne, Früh Spät Nacht sur la même ligne, porte « Rund um die Uhr », recherche à côté de la grille, Anfang et Ende, clic sur le seul jour, miniatures de même taille qui défilent, outils du Baustellenkasten, Tag duplizieren, effacer une ligne ou une Baustelle | 374 à 379, 399 à 406, 411, 418, 420 à 426, 435, 469 |
 | « Abgerechnet als » | la cloche va à l'abgerechnet, vide vaut gemeldet, le remplaçant s'y écrit, toutes les indications (heures, repos, plus de 10 h) se fondent sur lui | 241, 242, 245, 376, 378, 436 |
 | Import Excel de la Dispo | Import-Vorschau puis import réel : Absperrposten = SIPO 100, Helfer ATWS et ATWS Helfer = 200 ARB, BED = 400 ATWS-Bediener | 250, 397, 434, 440, 463 à 466 |
-| Documents sur le template de Wilfrid | signature dans l'app sur le Leistungsnachweis, version unique du template, pas de Beiblatt, Checkliste et Kontrolle sur leur template, les trois connectés au Wochenplan en temps réel, lecture en pleine taille avant de signer, Arbeiter absent du LN mais présent au Lohn, plusieurs statuts de matériel par jour | 337, 410, 413, 448 à 452, 467, 475 |
+| Documents sur le template de le propriétaire | signature dans l'app sur le Leistungsnachweis, version unique du template, pas de Beiblatt, Checkliste et Kontrolle sur leur template, les trois connectés au Wochenplan en temps réel, lecture en pleine taille avant de signer, Arbeiter absent du LN mais présent au Lohn, plusieurs statuts de matériel par jour | 337, 410, 413, 448 à 452, 467, 475 |
 | Documents qui sortent | PDF vu avant téléchargement, quatre sorties, envoi ouvert à tous, au Sakra de la Schicht, rendu au manager par qui l'a reçu, annexe Personal dans l'ordre du temps | 248, 251, 252, 255, 256, 258, 312 |
 | Akte et LN-Management | Akte anlegen pour tous, le LN-Management ouvre l'Akte avec un guide | 243, 408 |
 | Comptes et session | la Verwaltung invite (fonction serveur admin-accounts), l'invitation se rouvre après un envoi groupé, session fermée après 25 minutes d'inactivité, mise à jour de l'app sans perte de saisie | 371, 390, 391, 395, 409 |

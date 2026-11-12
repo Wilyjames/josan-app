@@ -4,7 +4,7 @@
 //  452 : « tout ces document doivent etre connecter et update en echtzeit
 //  avec tout modifcation dans le wochenplan..ou par celui qui fait la derniere
 //  modification..c est le dernier etat de modification qui est reel »
-//  (Wilfrid, CEO, 08.10.2026).
+//  (le propriétaire, CEO, 08.10.2026).
 //
 //  CE QUE CE FICHIER DIT, ET RIEN DE PLUS. Pour un Leistungsnachweis, la
 //  fonction commune du lot 410 (`lnwStand.js#dokumentLetzterStand`) tranche

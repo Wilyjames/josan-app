@@ -50,7 +50,7 @@ import { eintraegeZahl, nullVermerk, fensterVoll } from "../zaehler.js";
 // 03.09.2026 · K-1676 — le nom lisible d'une action (table + familles).
 import { aktionLabel as aktionText } from "../aktionen.js";
 // 06.09.2026 — QUI : le NOM devant, l'adresse dessous et en petit (ordre de
-// Wilfrid, 03 h 40). Hors de l'écran, comme `csv.js` : une règle enfermée
+// le propriétaire, 03 h 40). Hors de l'écran, comme `csv.js` : une règle enfermée
 // dans un composant qui ne montre ses lignes qu'après deux effets
 // asynchrones n'a pour preuve possible que « code lu ».
 import { werName, werMail } from "../wer.js"; import { bereichName, bereichIcon, bereichsAuswahl, bereichFiltern } from "../bereiche.js";

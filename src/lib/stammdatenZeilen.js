@@ -201,7 +201,7 @@ const registerVon = (sd) => (sd && sd.austritte && typeof sd.austritte === "obje
  *  `uebernahme_stammdaten()` ecrit, pour que le deversement rejoue ne change
  *  rien. Si le registre ne le nomme pas, ON NE TOUCHE PAS LA LIGNE : effacer
  *  en aveugle une ligne de `mitarbeiter` emporterait tout ce qui la
- *  reference, et « qui a decide ? » est une question de Wilfrid, pas une
+ *  reference, et « qui a decide ? » est une question de le propriétaire, pas une
  *  consequence d'un diff. Ces ids sont rendus dans `verschwunden`. */
 export async function zeilenZuerstSchreiben({
   altSd, neuSd, altLs = null, neuLs = null, darfLohn = false,

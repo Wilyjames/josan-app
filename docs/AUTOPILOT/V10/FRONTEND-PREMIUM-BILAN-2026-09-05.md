@@ -1,6 +1,6 @@
 # FRONT-END PREMIUM — BILAN DU VÉRIFICATEUR (05.09.2026)
 
-> Ordre de Wilfrid, 05.09.2026, 08 h : « les couleurs sont déjà bonnes, mais le
+> Ordre de le propriétaire, 05.09.2026, 08 h : « les couleurs sont déjà bonnes, mais le
 > rendu doit être plus premium partout ; tout doit être plus raffiné, plus
 > luxueux — et mobile responsive. »
 >
@@ -294,7 +294,7 @@ de la Klärung sans libellé, « + Baustelle » sans garde anti-double-clic.
 
 ---
 
-## 6. LES ÉCRANS À REGARDER À L'ŒIL — WILFRID
+## 6. LES ÉCRANS À REGARDER À L'ŒIL — LE PROPRIÉTAIRE
 
 L'ordre est celui du risque : ce qui a le plus changé, ou ce qui n'a jamais
 été mesuré, d'abord. **Chaque ligne se regarde dans les deux thèmes** (clair et

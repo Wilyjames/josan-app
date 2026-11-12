@@ -37,7 +37,7 @@
 //  CANDIDAT à instruire, pas un condamné.
 //
 //  ÉTAT MESURÉ (03.09.2026, après les 15 agents qui ont posé les 31 règles
-//  tranchées par Wilfrid ; mesure refaite, pas recopiée) : 293 fichiers de
+//  tranchées par le propriétaire ; mesure refaite, pas recopiée) : 293 fichiers de
 //  production, 8 promesses dont le nombre ne vit ni dans le code du
 //  fichier ni dans celui de son dossier, 143 textes « automatisch » en
 //  annexe. Les règles du matin ont posé des PHRASES d'écran (Q1 « Datum

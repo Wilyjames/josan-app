@@ -17,7 +17,7 @@
 //  LE GESTE QUI LES DOUBLE : le même envoi livré deux fois — double clic, F5
 //  pendant l'envoi, rejeu de la file hors-ligne.
 //
-//  LA CORRECTION, forme (a) tranchée par Wilfrid le 14.10.2026. Elle passe par
+//  LA CORRECTION, forme (a) tranchée par le propriétaire le 14.10.2026. Elle passe par
 //  UN SEUL endroit, `aendern` (:845), qui apprend le « rien à refaire » :
 //  quand la clef est déjà au dossier, le dossier n'est pas réécrit, la trace
 //  ne repart pas, la cloche ne resonne pas, et l'appelant reçoit ce qui est

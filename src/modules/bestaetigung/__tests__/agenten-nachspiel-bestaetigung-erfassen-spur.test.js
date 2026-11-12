@@ -3,7 +3,7 @@
 //
 //  ITEM ECARTE, mot pour mot : « bestaetigung — 1 ecriture muette
 //  (erfassen) / Reparation due a l'agent du module (cluster bestaetigung,
-//  1 item). » Verdict rendu sans jouer le geste. Wilfrid : « tout ce qui a
+//  1 item). » Verdict rendu sans jouer le geste. le propriétaire : « tout ce qui a
 //  ete mis en faux positif doit etre REJOUE et RE-EVALUE ».
 //
 //  L'ETAT DENONCE : quelqu'un ecrit une reponse A LA PLACE d'un Mitarbeiter
@@ -32,7 +32,7 @@ const RUECK = {
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 describe("REJEU · bestaetigung — la saisie d'un retour a la place de quelqu'un", () => {

@@ -2,7 +2,7 @@
 
 Accordées par le coordinateur (session_016ocQJaH35WqXWHrxctauHm), message du 06.11.2026 ~19:16 (UTC+1), en
 réponse au plan `350bfaf31`. Le Wortlaut (`docs/ANFORDERUNGEN-WORTLAUT.md`) n'est pas touché : il ne consigne
-que les exigences reçues de Wilfrid (décision du coordinateur de 16:03).
+que les exigences reçues de le propriétaire (décision du coordinateur de 16:03).
 
 | Cause (`geparkt.ursache`) | Phrase | Où |
 |---|---|---|

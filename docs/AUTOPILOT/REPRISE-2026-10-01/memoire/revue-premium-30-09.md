@@ -1,6 +1,6 @@
 ---
 name: revue-premium-30-09
-description: "30.09 soir : revue premium des 20 écrans nés depuis le 28.09 (110 clichés, planche) et 9 défauts corrigés (b2ee814b, 40d78908, 22f499e2, non poussés) ; ce qui reste à Wilfrid et à la voisine"
+description: "30.09 soir : revue premium des 20 écrans nés depuis le 28.09 (110 clichés, planche) et 9 défauts corrigés (b2ee814b, 40d78908, 22f499e2, non poussés) ; ce qui reste à le propriétaire et à la voisine"
 metadata:
   node_type: memory
   type: project
@@ -26,7 +26,7 @@ metadata:
 **Fusionné** par la voisine dans v2-socle (161302b1, sans conflit). Elle a aussi corrigé les deux jours ISO de la vue Mitarbeiter. La clause 269 est laissée à la fenêtre « Module Unterkunft et Tankgeld ».
 
 **Ouvert :**
-- À Wilfrid : les onglets des LN sur cinq lignes à 375 ; le champ de fichier natif du Bericht-Leser ; les libellés coupés de la mobbar ; la QM-Freigabe de la Kontrolle, qui ne se saisit nulle part.
+- À le propriétaire : les onglets des LN sur cinq lignes à 375 ; le champ de fichier natif du Bericht-Leser ; les libellés coupés de la mobbar ; la QM-Freigabe de la Kontrolle, qui ne se saisit nulle part.
 - À la voisine (M1) : les jours ISO de la vue Mitarbeiter (SakraMappe.jsx l.80, App.jsx l.15165).
 
 Voir [[en-colonne-la-base-devient-hauteur]], [[sticky-colle-au-contenu-du-defileur]], [[captures-masquage]].

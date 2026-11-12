@@ -82,7 +82,7 @@ export async function seede(l) {
 // ============================================================
 //  02.10.2026 — UN LEISTUNGSNACHWEIS LIBÉRÉ, À FAIRE SIGNER.
 //
-//  Wilfrid veut voir le Bauüberwacher signer sur le template, depuis le
+//  le propriétaire veut voir le Bauüberwacher signer sur le template, depuis le
 //  téléphone de la Sakra. La démo ne portait AUCUN LN préparé : le geste ne
 //  pouvait pas se montrer. Et il ne pouvait pas se montrer non plus en le
 //  créant à la main côté Disposition, puis en ouvrant la session de la Sakra :

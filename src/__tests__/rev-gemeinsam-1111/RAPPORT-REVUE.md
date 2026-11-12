@@ -52,8 +52,8 @@ Aucun commit annulé ; aucun droit touché ; aucun fichier à invariant touché.
 - `git diff --numstat` App.jsx / styles.js / roles.js : vide (22520 / 21440 / 1901)
 
 ## (f) Décisions
-1. **Tranché (pour information de Wilfrid)** : D1 de l'audit (74c614e0c6) — la KW gardée par module ne vaut que pendant sa semaine, puis le module rouvre sur la semaine en cours. Décision maintenue.
-2. **TRANCHÉ selon la recommandation (délégation de Wilfrid du 10.11)** — 431b502ce5 : les bancs navigateur de gemeinsam (audit + revue) ÉCHOUENT avec un message clair si Chromium manque, au lieu de passer sans rien prouver. hotfix4/ext11 non touchés (hors périmètre).
+1. **Tranché (pour information de le propriétaire)** : D1 de l'audit (74c614e0c6) — la KW gardée par module ne vaut que pendant sa semaine, puis le module rouvre sur la semaine en cours. Décision maintenue.
+2. **TRANCHÉ selon la recommandation (délégation de le propriétaire du 10.11)** — 431b502ce5 : les bancs navigateur de gemeinsam (audit + revue) ÉCHOUENT avec un message clair si Chromium manque, au lieu de passer sans rien prouver. hotfix4/ext11 non touchés (hors périmètre).
 3. Les trois fautes « sans cas réel » sont corrigées (R6, R7, R8). Rien de connu ne reste dans le périmètre.
 4. H1 (src/lib/maSuche.js:19) : routée par le chef de groupe, non touchée ici.
 

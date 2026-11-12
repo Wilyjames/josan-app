@@ -6,7 +6,7 @@
 Routé vers O1 par O3 (`ROUTAGE.jsonl`, `sim5/korrektur-o3`), qui avait posé le
 paramètre et branché ses trois appelants de modules.
 
-## 1. La décision, et elle est de Wilfrid
+## 1. La décision, et elle est de le propriétaire
 
 21.10 au soir, reprise dans `CONSIGNES-SIM5.md` §0 bis : « Tranche en heures
 écoulées : la nuit du 25.10 compte le temps réellement écoulé (la nuit fait 9 h
@@ -14,7 +14,7 @@ de présence réelle), pour le repos et la paie. »
 
 Le Soll est donc : **une vacation qui enjambe un changement d'heure se compte en
 temps réellement écoulé.** Ce n'est pas une lecture de cette ligne, c'est une
-règle d'argent et de droit, et elle appartient à Wilfrid seul.
+règle d'argent et de droit, et elle appartient à le propriétaire seul.
 
 ## 2. Ce qui manquait
 

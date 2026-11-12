@@ -173,10 +173,10 @@ describe("R25 · A12 — le temps du monde parallele", () => {
     await echteWelt();
     await globalDemoAktivieren(ADMIN, "master");
     const an = (await globalDemoStatus()).ts;
-    await globalDemoDeaktivieren("Wilfrid", "master");
+    await globalDemoDeaktivieren("le propriétaire", "master");
     const aus = MEM[GLOBAL_DEMO_KEY];
     expect(aus.aktiv, "① eteint").toBe(false);
-    expect(aus.von, "② par qui").toBe("Wilfrid");
+    expect(aus.von, "② par qui").toBe("le propriétaire");
     expect(Date.parse(aus.ts) >= Date.parse(an), "③ apres le branchement").toBe(true);
   });
 });
@@ -205,10 +205,10 @@ describe("R25 · A13 — le branchement se trace dans le REEL, les gestes demo j
 
   it("A13 · la ligne du branchement dit QUI, QUAND et COMBIEN — un temoin qu'on peut croire (42)", async () => {
     await echteWelt();
-    await globalDemoAktivieren("Wilfrid", "master");
+    await globalDemoAktivieren("le propriétaire", "master");
     const ev = log()[0];
     expect(ev.aktion).toBe("demo_global_an");
-    expect(ev.akteur, "① qui").toBe("Wilfrid");
+    expect(ev.akteur, "① qui").toBe("le propriétaire");
     expect(Number.isFinite(Date.parse(ev.ts)), "② quand").toBe(true);
     expect(ev.details.kopiert > 0, "③ combien de magasins la photographie a emportes").toBe(true);
     expect(typeof ev.details.dateien, "④ et combien de pieces jointes").toBe("number");

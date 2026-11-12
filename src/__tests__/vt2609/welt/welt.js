@@ -362,7 +362,7 @@ export async function weltBauen() {
         }, AKTEURE.unterkunft.name);
         ids.unterkunftZuordnungen.push(z.id);
       }
-      // 11.09.2026, ordre de Wilfrid (« les logements, il faut que ça marche »)
+      // 11.09.2026, ordre de le propriétaire (« les logements, il faut que ça marche »)
       //  — DES LITS OCCUPÉS, PAS SEULEMENT DES LOYERS RÉPARTIS. Le sol posait les
       //  quatre logements et leurs parts par chantier, mais aucun homme n'y
       //  dormait : la campagne n'a pu jouer ni un séjour, ni un conflit de lit,

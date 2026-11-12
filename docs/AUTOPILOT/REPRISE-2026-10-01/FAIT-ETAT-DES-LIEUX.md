@@ -1,6 +1,6 @@
 # Ce qui est déjà fait — l'état des lieux de l'app au 01.10.2026 (04h50)
 
-Ordre de Wilfrid (01.10, vers 04h45) : « le dossier de reprise doit aussi prendre en compte ce qui a déjà été fait ». Ce document rassemble, avec leurs sources dans le dépôt, tout ce qui est construit, prouvé et en ligne. Les chiffres sont lus dans les registres du dépôt à la tête c855d4a6 ; rien n'est estimé.
+Ordre de le propriétaire (01.10, vers 04h45) : « le dossier de reprise doit aussi prendre en compte ce qui a déjà été fait ». Ce document rassemble, avec leurs sources dans le dépôt, tout ce qui est construit, prouvé et en ligne. Les chiffres sont lus dans les registres du dépôt à la tête c855d4a6 ; rien n'est estimé.
 
 ## 1. Ce qui est en ligne
 
@@ -51,7 +51,7 @@ Les dix-huit updates du concept et leur état : `UPDATES-18-ETAT.md`.
 | 30.09 | Revue premium des écrans : 110 clichés, neuf défauts corrigés | | `docs/AUTOPILOT/REVUE-PREMIUM-30-09/index.html` |
 | 01.10 | Chaîne complète verte et bascule des deux mondes | 1 777 fichiers, 25 067 cas | ce dossier |
 
-Le cadre de ces campagnes : `docs/TEST-ULTIME/` (couverture, lignée des données, événements et effets, bancs instables, questions à Wilfrid), `docs/AUTOPILOT/PROMPT-TEST-ULTIME.md`, `KONZEPT-V10.md`, `LOOP-V4.1.md`, `MARATHON-V6.md`.
+Le cadre de ces campagnes : `docs/TEST-ULTIME/` (couverture, lignée des données, événements et effets, bancs instables, questions à le propriétaire), `docs/AUTOPILOT/PROMPT-TEST-ULTIME.md`, `KONZEPT-V10.md`, `LOOP-V4.1.md`, `MARATHON-V6.md`.
 
 ## 5. Les livrables hors code
 
@@ -68,7 +68,7 @@ Le cadre de ces campagnes : `docs/TEST-ULTIME/` (couverture, lignée des donnée
 
 ## 6. Les règles de la maison apprises à force de défauts
 
-Les 168 fichiers de `memoire/` (index `MEMORY.md`) : chacun est une leçon datée (un faux vert, un piège de banc, une règle de fusion, une décision de Wilfrid). Les plus structurantes : le Wortlaut fait foi mot pour mot ; un banc n'est pas un navigateur ; un refus exige son motif ; `x || {}` cache un manque ; `null` n'est pas `[]` ; une file par clé pour tous les écrivains ; un rouge se corrige sans demander, le droit et la conception se demandent ; déployer depuis un arbre propre, puis vérifier l'empreinte servie, puis attendre plus de quatre minutes ; les deux mondes ne divergent plus ; tout en fonction de la RAM.
+Les 168 fichiers de `memoire/` (index `MEMORY.md`) : chacun est une leçon datée (un faux vert, un piège de banc, une règle de fusion, une décision de le propriétaire). Les plus structurantes : le Wortlaut fait foi mot pour mot ; un banc n'est pas un navigateur ; un refus exige son motif ; `x || {}` cache un manque ; `null` n'est pas `[]` ; une file par clé pour tous les écrivains ; un rouge se corrige sans demander, le droit et la conception se demandent ; déployer depuis un arbre propre, puis vérifier l'empreinte servie, puis attendre plus de quatre minutes ; les deux mondes ne divergent plus ; tout en fonction de la RAM.
 
 ## 7. Ce qui n'est PAS fait (pour ne pas le confondre avec le reste)
 
@@ -76,7 +76,7 @@ Voir `REPRISE-2026-10-01.md` §5 : la preuve d'écran sur staging de ce qui est 
 
 ## 8. Ce que la matinée du 01.10 a ajouté (de 05h15 à 07h15, fenêtre 1 rouverte, clauses 278 à 285)
 
-Tout ce qui suit est fusionné dans `v2-socle` et poussé. **Rien n'est en ligne** : la tête servie est encore 98efbcb1 de 04h13, et la mise en ligne attend l'autorisation de Wilfrid (décision 1 de la liste ouverte). Un travail fusionné n'est pas un travail en service.
+Tout ce qui suit est fusionné dans `v2-socle` et poussé. **Rien n'est en ligne** : la tête servie est encore 98efbcb1 de 04h13, et la mise en ligne attend l'autorisation de le propriétaire (décision 1 de la liste ouverte). Un travail fusionné n'est pas un travail en service.
 
 | Quoi | Qui | Preuve |
 |---|---|---|
@@ -92,4 +92,4 @@ Tout ce qui suit est fusionné dans `v2-socle` et poussé. **Rien n'est en ligne
 | Deux instruments réparés : ils visaient le dépôt principal en dur et rendaient un vert qui parlait d'un autre fichier | fenêtre 1, sur la mesure de l'agent I1 | les deux annoncent désormais ce qu'ils mesurent |
 | Missions écrites : QM1, F3, B1, G2 à G5 | fenêtres 1 et 5 | `REPRISE-2026-10-01/missions/` |
 
-Ce que la matinée n'a PAS obtenu, et qui ne doit pas se confondre avec le reste : aucune mise en ligne ; les six gestes de M1 et L2 sans preuve d'écran (il n'existe aucun Leistungsnachweis préparé sur staging, et personne ne sèmera sans Wilfrid) ; les cinq recettes du Postfach pour la même raison ; dix décisions qui attendent sa réponse.
+Ce que la matinée n'a PAS obtenu, et qui ne doit pas se confondre avec le reste : aucune mise en ligne ; les six gestes de M1 et L2 sans preuve d'écran (il n'existe aucun Leistungsnachweis préparé sur staging, et personne ne sèmera sans le propriétaire) ; les cinq recettes du Postfach pour la même raison ; dix décisions qui attendent sa réponse.

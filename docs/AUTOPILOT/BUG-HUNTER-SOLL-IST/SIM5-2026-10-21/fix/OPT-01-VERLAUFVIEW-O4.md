@@ -101,7 +101,7 @@ période et filtrait après avoir tout lu : `dokumentation/repository.js:557`.
 C'est déjà rendu.
 
 Ce choix appartient à qui tient l'écran (**O7**, `PERIMETRES-SIM5.md:98`) ou à
-Wilfrid. Je l'ai mesuré pour qu'il se décide sur des chiffres ; je ne le prends
+le propriétaire. Je l'ai mesuré pour qu'il se décide sur des chiffres ; je ne le prends
 pas à leur place.
 
 ## 3 bis. ⚠ LE TROISIÈME PIÈGE : les dépendances « correctes » relisent TOUT DEUX FOIS

@@ -25,7 +25,7 @@ import { adresseAusText } from "../../../lib/geo.js";
 import { ADRESS_MOTIV_WORT, vorschlagLage } from "../adressVorschlag.js";
 
 // ============================================================
-//  SIM5 · 23.10.2026 — ORDRE DE WILFRID (ses mots) : « si on ecrit par exemple
+//  SIM5 · 23.10.2026 — ORDRE DE LE PROPRIÉTAIRE (ses mots) : « si on ecrit par exemple
 //  darmstadt hbf (le systeme doit connaitre l adresse en cherchant sur le
 //  net).. bref le systeme doit etre capable de tirer l adresse de ce qui est
 //  ecrit ». Sous chaque champ d adresse, une fois le champ quitte (jamais a

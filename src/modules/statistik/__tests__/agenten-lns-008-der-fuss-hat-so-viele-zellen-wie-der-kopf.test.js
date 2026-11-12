@@ -23,7 +23,7 @@
 //  C'est en n'en comptant qu'une qu'on laisse le trou se rouvrir — et il s'est
 //  rouvert une fois déjà.
 //
-//  06.09.2026 (ordre de Wilfrid, 03 h 35 · « le tableau des Kosten ») — IL EN
+//  06.09.2026 (ordre de le propriétaire, 03 h 35 · « le tableau des Kosten ») — IL EN
 //  MANQUAIT UN SIXIÈME : L'ÉCRAN. Le banc tenait les deux exports et laissait
 //  le HTML libre de se décaler, alors que c'est l'écran qu'on regarde pour
 //  vérifier les exports. Les tests ⑦ et ⑧ le comptent à leur tour, et ⑧
@@ -146,7 +146,7 @@ describe("LNS-008 · les cinq listes du tableau de rentabilité ont la même lon
   });
 
   // ============================================================
-  //  06.09.2026 · ORDRE DE WILFRID (03 h 35) — « le tableau des Kosten ».
+  //  06.09.2026 · ORDRE DE LE PROPRIÉTAIRE (03 h 35) — « le tableau des Kosten ».
   //  LE BANC SE RESSERRE : il ne mesurait que les DEUX EXPORTS. Le troisième
   //  lecteur du même tableau — l'ÉCRAN — n'était compté nulle part, alors que
   //  c'est lui qu'on regarde pour vérifier les deux autres. Le décalage

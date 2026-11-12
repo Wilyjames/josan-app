@@ -24932,13 +24932,13 @@ stderr | src/lib/ketten/__tests__/s3-kette-ersatz-vorbereiten.test.js > S3-K ⑥
 ···········stderr | src/lib/__tests__/n342-der-abgewiesene-kanal.test.js > n°342 — KETTE : les vrais abonnements lisent le statut, et leurs consommateurs le reçoivent > Ⓒ AMONT — le VRAI `subscribeBroadcast` nomme son lecteur par son topic
 [realtime] plan:2026-35 : Kanal abgewiesen (TIMED_OUT) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz 
 
-················································································································································································································································································································stderr | src/data/__tests__/sim5-plan-magazin-standard-ohne-flag.test.js > Wilfrid 23.10 · ABW-PLAN-MAGAZIN-STANDARD-01 · la saisie d un navigateur neuf va aux tables > ① la lecture de la décision TOMBE (session pas ouverte, réseau) : le fait des deux mondes vaut, l écriture part aux tables, le motif se dit, et la question se REPOSE au geste suivant
+················································································································································································································································································································stderr | src/data/__tests__/sim5-plan-magazin-standard-ohne-flag.test.js > le propriétaire 23.10 · ABW-PLAN-MAGAZIN-STANDARD-01 · la saisie d un navigateur neuf va aux tables > ① la lecture de la décision TOMBE (session pas ouverte, réseau) : le fait des deux mondes vaut, l écriture part aux tables, le motif se dit, et la question se REPOSE au geste suivant
 [planung] Team-Entscheidung nicht gelesen — Standard 'tables' gilt: FetchError: Failed to fetch
 
-stderr | src/data/__tests__/sim5-plan-magazin-standard-ohne-flag.test.js > Wilfrid 23.10 · ABW-PLAN-MAGAZIN-STANDARD-01 · la saisie d un navigateur neuf va aux tables > ① la lecture de la décision TOMBE (session pas ouverte, réseau) : le fait des deux mondes vaut, l écriture part aux tables, le motif se dit, et la question se REPOSE au geste suivant
+stderr | src/data/__tests__/sim5-plan-magazin-standard-ohne-flag.test.js > le propriétaire 23.10 · ABW-PLAN-MAGAZIN-STANDARD-01 · la saisie d un navigateur neuf va aux tables > ① la lecture de la décision TOMBE (session pas ouverte, réseau) : le fait des deux mondes vaut, l écriture part aux tables, le motif se dit, et la question se REPOSE au geste suivant
 [planung] Team-Entscheidung nicht gelesen — Standard 'tables' gilt: FetchError: Failed to fetch
 
-·stderr | src/data/__tests__/sim5-plan-magazin-standard-ohne-flag.test.js > Wilfrid 23.10 · ABW-PLAN-MAGAZIN-STANDARD-01 · la saisie d un navigateur neuf va aux tables > ② la décision ne répond JAMAIS : la borne tombe, la réponse est « tables », jamais « kv » en silence
+·stderr | src/data/__tests__/sim5-plan-magazin-standard-ohne-flag.test.js > le propriétaire 23.10 · ABW-PLAN-MAGAZIN-STANDARD-01 · la saisie d un navigateur neuf va aux tables > ② la décision ne répond JAMAIS : la borne tombe, la réponse est « tables », jamais « kv » en silence
 [planung] Team-Entscheidung nicht gelesen — Standard 'tables' gilt: FetchError: Failed to fetch
 
 ····························································································································································stderr | src/__tests__/szenario.15-grenzfaelle.test.js > 15F — les garde-fous : ce qui doit résister à tout > aucun réglage ne peut verrouiller l'application ni ouvrir les secrets
@@ -27046,7 +27046,7 @@ stderr | src/__tests__/sim5-x04-die-tueren-des-assistenten-bekommen-ihren-monat.
 
 ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
 
- FAIL  src/__tests__/aucune-source-ne-porte-un-octet-de-commande.test.js > SOURCES · les fins de ligne, comme Wilfrid les a décidées > ④ chaque source de `src/` finit ses lignes en LF, jamais en CRLF
+ FAIL  src/__tests__/aucune-source-ne-porte-un-octet-de-commande.test.js > SOURCES · les fins de ligne, comme le propriétaire les a décidées > ④ chaque source de `src/` finit ses lignes en LF, jamais en CRLF
 AssertionError: fin(s) de ligne CRLF : App.css — 184 fin(s) de ligne en CRLF | index.css — 111 fin(s) de ligne en CRLF | sharepoint.js — 73 fin(s) de ligne en CRLF: expected [ …(3) ] to deeply equal []
 
 - Expected
@@ -27485,7 +27485,7 @@ AssertionError: 2026-11-26: expected '{\n "tag": "2026-11-26",\n "quelle": …' 
       "BE|lnb|lnb-sakra-kanal"
      ],
 @@ -56270,11 +56270,11 @@
-     "text": "Wilfrid Nya : déménagement idempotent des parts sensibles (fichiers, noms de fichier, notes, accès médicaux) de state:verwaltung vers state:personalakte (verwaltungRepository.personalakteTrennen), passage du geste",
+     "text": "le propriétaire : déménagement idempotent des parts sensibles (fichiers, noms de fichier, notes, accès médicaux) de state:verwaltung vers state:personalakte (verwaltungRepository.personalakteTrennen), passage du geste",
      "rezept": {
       "anker": [
        "master-personalakte-trennen"

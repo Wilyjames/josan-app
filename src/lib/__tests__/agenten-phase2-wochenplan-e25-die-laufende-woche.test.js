@@ -1,5 +1,5 @@
 // ============================================================
-//  05.09.2026 · DÉCISION 25 DE WILFRID — « Semaine courante absente du plan
+//  05.09.2026 · DÉCISION 25 DE LE PROPRIÉTAIRE — « Semaine courante absente du plan
 //  (S99/S100) : CRÉER LA SEMAINE COURANTE ET Y SAUTER. » (reco suivie)
 //  docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md, ligne 25.
 //
@@ -9,7 +9,7 @@
 //  semé avec « ＋ Baustelle » — P-BST-HANAU-NORD, puis P-BST-KASSEL-OST —
 //  était confirmé présent juste après le geste, et INTROUVABLE à la
 //  relecture sur la semaine par défaut du Wochenplan. Le correcteur de S100
-//  a lu la cause dans le code et l'a rendue à Wilfrid, chiffres compris :
+//  a lu la cause dans le code et l'a rendue à le propriétaire, chiffres compris :
 //
 //    « App.jsx:509 (wi = 0) · App.jsx:782 (if (t >= 0) setWi(t) — sinon
 //      reste 0) · woche.js:538 (−1 quand aujourd'hui n'est dans aucune

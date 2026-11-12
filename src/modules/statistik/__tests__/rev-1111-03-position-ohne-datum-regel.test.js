@@ -1,4 +1,4 @@
-// rev-statistik D4 (11.11.2026) — TRANCHÉ (ordre de Wilfrid, 00:25Z) : une position
+// rev-statistik D4 (11.11.2026) — TRANCHÉ (ordre de le propriétaire, 00:25Z) : une position
 // de coût SANS date garde la règle d'aujourd'hui : elle compte dans chaque période
 // (aucun montant ne disparaît d'un écran). La date doit venir du collecteur
 // (sammler.js, lot J — H1 de l'audit). Ce banc fige la règle pour qu'un changement

@@ -1,7 +1,7 @@
 // ============================================================
 //  QM3 · 01.10.2026 — L'ÜBERSICHT DU QUALITÄTSMANAGER, À DEUX ÉTAGES.
 //
-//  CE QUE WILFRID A DEMANDÉ, le 01.10 : « Il manque un module dans ce profil
+//  CE QUE LE PROPRIÉTAIRE A DEMANDÉ, le 01.10 : « Il manque un module dans ce profil
 //  qui guide le Qualitatsmanager a avoir un übersicht general de tt ce qu il a
 //  a faire…il doit avoir en quelque sorte un Qm assistant ..qui le guide dans
 //  son analyse ». L'écran ne calcule rien de neuf : il RANGE la file unique
@@ -162,10 +162,10 @@ describe("⑧ aucun espace du concept ne reste hors de portée du Qualitätsmana
   //  des écrans ne porte AUCUNE ancre de lecture d un rapport ailleurs. Lui
   //  poser une vue de repli fabriquerait une ancre, donc un geste qui ne mène
   //  nulle part. Ouvrir un écran de lecture pour lui est une décision de
-  //  Wilfrid ; le jour où elle sera prise, cette liste se videra.
+  //  le propriétaire ; le jour où elle sera prise, cette liste se videra.
   //  07.10.2026 — LA LISTE S'EST VIDÉE, ET C'EST CE PARAGRAPHE QUI L'AVAIT
   //  ANNONCÉ : « Ouvrir un écran de lecture pour lui est une décision de
-  //  Wilfrid ; le jour où elle sera prise, cette liste se videra. » Elle a été
+  //  le propriétaire ; le jour où elle sera prise, cette liste se videra. » Elle a été
   //  prise le 07.10 : le lot Q1 ouvre `berichte` au Qualitätsmanagement, avec
   //  le droit `berichte_lesen` qui va avec, parce que son Aufgabe 8 est le
   //  Qualitätsbericht à la Geschäftsführung. `bericht_kritisch` arrive donc

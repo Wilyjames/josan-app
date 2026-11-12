@@ -112,7 +112,7 @@ describe("die Schichtkarte des MA-Plans : Rot und Gold, premium (r363.8)", () =>
   it("heute/morgen : der Verlauf von damals an Ort und Stelle zu tiefem Bordeaux vertieft, nicht mehr von Nachtblau überdeckt", async () => {
     const { css } = await import("../styles.js");
     const { MA_START_CSS } = await import("../styles/ma-start.js");
-    expect(css).toContain(".next-card.d1,.next-card.today{background:linear-gradient(155deg,#7A1A1A,#8E2A2A)}"); // palette canvas v32 validée par Wilfrid le 05.11.2026 : C.red = #8E2A2A // 01.11 Inhaber « où est le rouge » : wieder das Rot von damals (C.red) // ${C.bordeaux} : gleich viele Farben in dur (Plafond 1746)
+    expect(css).toContain(".next-card.d1,.next-card.today{background:linear-gradient(155deg,#7A1A1A,#8E2A2A)}"); // palette canvas v32 validée par le propriétaire le 05.11.2026 : C.red = #8E2A2A // 01.11 Inhaber « où est le rouge » : wieder das Rot von damals (C.red) // ${C.bordeaux} : gleich viele Farben in dur (Plafond 1746)
     expect(css).not.toContain("linear-gradient(135deg,#7A1A1A,");
     expect(css).toMatch(/\.next-card\.d3\{background:linear-gradient\(135deg,#9A4E17,/);
     const held = MA_START_CSS.slice(MA_START_CSS.indexOf(".maapp .next-card,.maapp .next-card:is(.today,.d1,.d3){"));

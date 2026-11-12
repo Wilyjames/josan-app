@@ -1,7 +1,7 @@
 // ============================================================
 //  WORTLAUT 454 · 08.10.2026 — LE SYSTÈME DES DOSSIERS : LE DOSSIER EST UNE
 //  CHOSE QUI DURE.
-//  (« Le system des dossier doit etre programmer.. », Wilfrid, CEO, avec la
+//  (« Le system des dossier doit etre programmer.. », le propriétaire, CEO, avec la
 //  capture du téléphone en production : « Dossier geschlossen · Der Fakt
 //  steht nicht mehr in der Liste », et plus rien.)
 //

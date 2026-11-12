@@ -18,7 +18,7 @@
 //
 //  POURQUOI LA GÉOMÉTRIE ET PAS LE TEXTE. « À côté de » est une position, pas
 //  un mot : deux boutons peuvent se suivre dans le code et se retrouver l'un
-//  au-dessus de l'autre à 320 px. C'est ce que Wilfrid a vu quand il a écrit
+//  au-dessus de l'autre à 320 px. C'est ce que le propriétaire a vu quand il a écrit
 //  « c'est horrible ».
 //
 //    JOSAN_V10_SCHIRM_RAPPORT=RZ-EINGANGSTUER.json
@@ -26,7 +26,7 @@
 // ============================================================
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Les mots que Wilfrid a fait retirer de cet écran. */
+/** Les mots que le propriétaire a fait retirer de cet écran. */
 const VERBANNT = [
   { mot: "lokal", muster: /(^|[^a-zä])lokal([^a-zä]|$)/i },
   { mot: "Team-Modus", muster: /team[- ]modus/i },

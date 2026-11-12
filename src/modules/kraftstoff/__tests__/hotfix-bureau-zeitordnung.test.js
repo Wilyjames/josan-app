@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX BUREAU (Wilfrid 11.11 13:45Z) — la règle de rangement Tag / KW /
+//  HOTFIX BUREAU (le propriétaire 11.11 13:45Z) — la règle de rangement Tag / KW /
 //  Monat des trois listes du Leitstand Kraftstoff. Données fictives.
 // ============================================================
 import { describe, it, expect } from "vitest";

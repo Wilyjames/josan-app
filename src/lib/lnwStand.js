@@ -2,13 +2,13 @@
 //  07.10.2026 · Wortlaut 410 ① à ③ — LA VORBEREITUNG PREND LE DERNIER ÉTAT
 //  MODIFIÉ, ET ELLE DIT LEQUEL.
 //
-//  CE QUE WILFRID A DIT : « le leistungsnachweisvorbereitung doit prendre le
+//  CE QUE LE PROPRIÉTAIRE A DIT : « le leistungsnachweisvorbereitung doit prendre le
 //  dernier etat modifier...(que ca soit modifier par le leistungsnachweis
 //  manager ou par un changement dans le wochenplannung)..c est le dernier etat
 //  modifier qui prime..et meme lorsqu on modifie un materiel..la ligne dans
 //  bemerkung doit suivre...le remplissage du leistungsnachweis doit etre
 //  interconnecter avec lesmodifications...si on change une info tout doit se
-//  recalculer selon les anforderungen » (07.10.2026, Wilfrid, CEO).
+//  recalculer selon les anforderungen » (07.10.2026, le propriétaire, CEO).
 //
 //  CE QUE « LE DERNIER ÉTAT MODIFIÉ » VEUT DIRE ICI, EXACTEMENT.
 //  Deux sources écrivent le contenu d'un Leistungsnachweis, et deux seulement :
@@ -40,18 +40,18 @@ import { inhaltGesperrt, istEingefroren, Z_ENTWURF, Z_ZU_ERGAENZEN } from "./dok
 import { originalSchluessel, ORIGINAL_LNW_FWD, ORIGINAL_LNW_INFRAGO } from "./dokument/original/tabelle.js";
 
 // ============================================================
-//  08.10.2026 · Wortlaut 449 — SEUL L'ORIGINAL DE WILFRID COMPTE.
+//  08.10.2026 · Wortlaut 449 — SEUL L'ORIGINAL DE LE PROPRIÉTAIRE COMPTE.
 //  « la version du leistungsnachweis est uniquement celui du template que j
 //  ai donné...les template du leistungnacweis fait par le systeme lui meme
-//  dit etre ignorer » (Wilfrid, 08.10.2026, 0 h 26).
+//  dit etre ignorer » (le propriétaire, 08.10.2026, 0 h 26).
 //  Une Vorbereitung ne se prépare, ne se dépose et ne se rattrape que sur un
-//  gabarit qui sort sur un formulaire ORIGINAL remis par Wilfrid
+//  gabarit qui sort sur un formulaire ORIGINAL remis par le propriétaire
 //  (`lib/dokument/original/tabelle.js`). Un Leistungsnachweis dont le modèle
 //  n'a pas d'original n'est jamais une source du dernier état, ni une cible.
 // ============================================================
 const LNW_ORIGINALE = Object.freeze([ORIGINAL_LNW_FWD, ORIGINAL_LNW_INFRAGO]);
 
-/** L'original remis par Wilfrid pour ce modèle de Leistungsnachweis, ou
+/** L'original remis par le propriétaire pour ce modèle de Leistungsnachweis, ou
  *  `null` : ce modèle a été fait par le système, il est ignoré. */
 export function lnwOriginal(vorlage) {
   const id = txt(vorlage && typeof vorlage === "object" ? vorlage.id : vorlage);
@@ -354,7 +354,7 @@ export function abgelegteVorbereitung(dokumente, periode, baustelleKey = null) {
   const liste = Array.isArray(dokumente) ? dokumente : [];
   // Une Checkliste du même Zeitraum n'est pas une Vorbereitung, et un
   // Leistungsnachweis sur un modèle du système non plus (Wortlaut 449) :
-  // seul un modèle qui sort sur l'original de Wilfrid concourt.
+  // seul un modèle qui sort sur l'original de le propriétaire concourt.
   // DEFAUTS S072-7 et S072-8 — « PAS DE LISTE » N EST PAS « TOUTES LES
   // BAUSTELLEN ». Le filtre tenait `!Array.isArray(d.baustellen)` pour un
   // accord : un document ancien, sans tableau `baustellen`, concourait donc
@@ -381,7 +381,7 @@ export function abgelegteVorbereitung(dokumente, periode, baustelleKey = null) {
 //  « tout ces document doivent etre connecter et update en echtzeit avec tout
 //  modifcation dans le wochenplan..ou par celui qui fait la derniere
 //  modification..c est le dernier etat de modification qui est reel et tout
-//  doit se recalculer » (Wilfrid, 08.10.2026, 0 h 34).
+//  doit se recalculer » (le propriétaire, 08.10.2026, 0 h 34).
 //
 //  `dokumentLetzterStand` est LA porte pure que le Leistungsnachweis, la
 //  Checkliste et la Baustellenkontrolle appellent. Elle reçoit le brouillon

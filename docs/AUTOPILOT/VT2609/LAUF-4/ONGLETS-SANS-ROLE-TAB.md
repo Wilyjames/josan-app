@@ -25,7 +25,7 @@ D'autres familles du dépôt suivent la même forme correcte (relevé en passant
 
 ## Ce que ça veut dire
 
-Pas une ancre manquante (le data-anker existe, le clic fonctionne) : une inégalité de forme — un onglet qui ne se dit pas onglet au lecteur d'écran, dans deux écrans sur un total où la forme correcte est la norme majoritaire mesurée. Décision de correction (ajouter `role="tablist"`/`role="tab"`/`aria-selected`) hors du périmètre de ce relevé — elle revient, comme les 33 « sans ancre », à la décision groupée de Wilfrid.
+Pas une ancre manquante (le data-anker existe, le clic fonctionne) : une inégalité de forme — un onglet qui ne se dit pas onglet au lecteur d'écran, dans deux écrans sur un total où la forme correcte est la norme majoritaire mesurée. Décision de correction (ajouter `role="tablist"`/`role="tab"`/`aria-selected`) hors du périmètre de ce relevé — elle revient, comme les 33 « sans ancre », à la décision groupée de le propriétaire.
 
 ## Ce qui n'a pas été vérifié
 

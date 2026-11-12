@@ -1,7 +1,7 @@
 // ============================================================
 //  LA FAHRZEUGAKTE — le parc, véhicule par véhicule (12.09.2026). Pur.
 //
-//  ORDRE DE WILFRID (Wortlaut 195) : « pour le Fuhrpark etc. ». Concept §4.4 :
+//  ORDRE DE LE PROPRIÉTAIRE (Wortlaut 195) : « pour le Fuhrpark etc. ». Concept §4.4 :
 //  l'objet est le FAHRZEUG. Sa page commence par ses Stammdaten, puis raconte
 //  la période : Zuordnungen (Soll : von/bis ; Ist : Übergabe et Abgabe
 //  protokolliert, km), Ereignisse, Kfz-Kosten, Fahrzeug-Anfragen, Dokumente

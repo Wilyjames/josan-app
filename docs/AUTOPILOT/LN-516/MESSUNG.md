@@ -1,6 +1,6 @@
 # Wortlaut 516 · en production, sur les vraies données, il n'y avait toujours pas d'écran pour signer (08.10.2026)
 
-Les mots de Wilfrid, 17 h 25 : « ouvre le server...tume montre comment unterschreiben..il ya pasl ecran....ce que u vois n est que pour la demo.. » puis « montre moicomment on signe ».
+Les mots de le propriétaire, 17 h 25 : « ouvre le server...tume montre comment unterschreiben..il ya pasl ecran....ce que u vois n est que pour la demo.. » puis « montre moicomment on signe ».
 
 Ce que la coordination a vu sur le serveur local relié à la production, session Disposition : écran Leistungsnachweise, KW 42, 35 Schichten, bandeau « 35 Schicht(en) OHNE Leistungsnachweis », « 35 OHNE LN », « 0/35 KOMPLETT », onglet Dateien « Keine LN-Dateien gespeichert ».
 

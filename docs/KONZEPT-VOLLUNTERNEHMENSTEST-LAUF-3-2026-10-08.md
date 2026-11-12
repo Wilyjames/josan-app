@@ -1,12 +1,12 @@
 # Vollunternehmenstest, troisième lauf : la vie de l'entreprise sur 14 jours, sur l'app d'aujourd'hui
 
-Écrit le 08.10.2026 sur la demande de Wilfrid : « tu te rappelles du dernier test qui simulait la vie de l'entreprise sur 2 semaines ? dès que tout sera planifié on va le lancer, mais avant on doit l'adapter aux nouveaux updates de l'app et utiliser tout ce qui est déjà semé dans le staging, le Gate Sweep et la Seitenabdeckung. Élabore donc sur cette même base un concept de test qui simule toute la vie de l'entreprise sur l'app sur 2 semaines comme la dernière fois. Le test doit être le plus optimisé possible. Le but c'est tester tout, également la transversalité de toutes les fonctions, les interactions, la Richtigkeit des chiffres etc. »
+Écrit le 08.10.2026 sur la demande de le propriétaire : « tu te rappelles du dernier test qui simulait la vie de l'entreprise sur 2 semaines ? dès que tout sera planifié on va le lancer, mais avant on doit l'adapter aux nouveaux updates de l'app et utiliser tout ce qui est déjà semé dans le staging, le Gate Sweep et la Seitenabdeckung. Élabore donc sur cette même base un concept de test qui simule toute la vie de l'entreprise sur l'app sur 2 semaines comme la dernière fois. Le test doit être le plus optimisé possible. Le but c'est tester tout, également la transversalité de toutes les fonctions, les interactions, la Richtigkeit des chiffres etc. »
 
 Ce document est un concept. Il ne déclare aucune fonction livrée. Il dit ce qu'on rejoue, ce qu'on ajoute, ce qu'on ne refait pas, et comment on juge. Le cahier de référence reste `docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md` (Run-ID VT2609-V10-360-14T) ; la mécanique reste celle de `docs/AUTOPILOT/VT2609/KAMPAGNE.md` et de `REZEPTE.md`. Ce lauf s'appelle **LAUF 3** (les deux premiers sont ceux des 10 et 11.09.2026).
 
 ## 0. Le résumé en dix lignes
 
-1. Même entreprise fictive qu'en septembre : les quinze Mitarbeiter M01 à M15, les sept Baustellen B01 à B07, huit véhicules, quatre logements, huit articles, l'oracle 91 500 / 130 830 / 189 300 / 58 470 € (30,89 %). Tout cela est déjà sur le staging et n'est pas resemé. Décision de Wilfrid du 08.10 : aucune nouvelle donnée n'entre, seuls les compléments des mises à jour (quelques kilo-octets) ; le disque est mesuré au §2 bis.
+1. Même entreprise fictive qu'en septembre : les quinze Mitarbeiter M01 à M15, les sept Baustellen B01 à B07, huit véhicules, quatre logements, huit articles, l'oracle 91 500 / 130 830 / 189 300 / 58 470 € (30,89 %). Tout cela est déjà sur le staging et n'est pas resemé. Décision de le propriétaire du 08.10 : aucune nouvelle donnée n'entre, seuls les compléments des mises à jour (quelques kilo-octets) ; le disque est mesuré au §2 bis.
 2. Nouvelle fenêtre de 14 jours, du jeudi 26.11 au mercredi 09.12.2026, en temps compressé par l'horloge de test. Le mois change au sixième jour, novembre se clôt pendant le lauf. Le pourquoi est au §3.
 3. Le Drehbuch de septembre (714 gestes) est régénéré sur la nouvelle fenêtre, puis enrichi de tout ce qui est né depuis le 11.09 : trente-deux écrans, 175 recettes du registre, seize profils au lieu de quinze, et quatorze chaînes transversales nommées au §6.
 4. La couverture se prouve avant de jouer : chaque fonction du registre des 644 (Seitenabdeckung) a un geste dans le Drehbuch et une recette câblée, ou le lauf ne démarre pas.
@@ -15,7 +15,7 @@ Ce document est un concept. Il ne déclare aucune fonction livrée. Il dit ce qu
 7. Six voies de navigateur sur le pool de huit Chrome, un pupitre qui ouvre et ferme la journée, un rouge corrigé le jour même, déployé sur les deux mondes avant le lendemain.
 8. À la fin : Seitenabdeckung régénérée à 644 sur 644, Gate Sweep à zéro rouge, oracle à 100 %, même paquet servi par staging et production (clauses 428 et 429).
 9. Ce qui n'est pas refait : le semis du J0, les recettes qui existent (684 fichiers), les contrôles de portes au banc, les fonctions déjà vertes par ancre sur un écran que personne n'a touché depuis le 11.09 (une seule passe de régression).
-10. Les décisions sont prises au §11, selon ma proposition et sur l'ordre de Wilfrid du 08.10.
+10. Les décisions sont prises au §11, selon ma proposition et sur l'ordre de le propriétaire du 08.10.
 
 ## 1. Ce que le LAUF 2 a laissé, et ce qui a changé depuis
 
@@ -56,7 +56,7 @@ Inventaire en lecture seule du 08.10 (`staging-sol.mjs` et une lecture des clefs
 
 ### 2 bis. Le disque : rien de nouveau n'entre, et le lest peut sortir
 
-Wilfrid, 08.10 : « je ne veux plus que tu surcharges l'app de nouvelles données, Supabase me dit que l'app running out du disque, donc soit on erase complètement le staging pour resemer à zéro, soit tu fais le concept en utilisant tous les semis qui sont déjà là et tu ne resèmes que les updates ». Le concept prend la seconde voie, et la mesure du 08.10 (lecture seule, `pg_database_size`, `pg_ls_waldir`, `pg_replication_slots`, `pg_stat_user_tables`) dit pourquoi effacer ne rapporterait presque rien :
+le propriétaire, 08.10 : « je ne veux plus que tu surcharges l'app de nouvelles données, Supabase me dit que l'app running out du disque, donc soit on erase complètement le staging pour resemer à zéro, soit tu fais le concept en utilisant tous les semis qui sont déjà là et tu ne resèmes que les updates ». Le concept prend la seconde voie, et la mesure du 08.10 (lecture seule, `pg_database_size`, `pg_ls_waldir`, `pg_replication_slots`, `pg_stat_user_tables`) dit pourquoi effacer ne rapporterait presque rien :
 
 | Mesure | Staging | Production |
 |---|---|---|
@@ -69,12 +69,12 @@ Wilfrid, 08.10 : « je ne veux plus que tu surcharges l'app de nouvelles donnée
 | Slots de réplication retenant du WAL | aucun | aucun |
 | Lignes mortes `app_state` | 122 | 20 |
 
-Le monde du test pèse 6 Mo ; le lest pèse 86 Mo et ce sont des photos de sauvegarde et des fichiers de sonde. Les deux bases ensemble font moins de 160 Mo : l'alerte de Supabase ne vient pas du volume stocké. Elle vient plus vraisemblablement du **débit d'écriture** (chaque acte réécrit des clefs entières : `state:notifv2` 765 Ko, `state:eventlog` 250 Ko, `state:eventlog_archiv` 3,5 Mo ; constat de classe B de septembre dans `BEFUNDE.jsonl`), que le palier gratuit mesure en budget d'entrées et sorties disque. Le texte exact de l'alerte, et le projet qu'elle nomme, restent à lire chez Wilfrid.
+Le monde du test pèse 6 Mo ; le lest pèse 86 Mo et ce sont des photos de sauvegarde et des fichiers de sonde. Les deux bases ensemble font moins de 160 Mo : l'alerte de Supabase ne vient pas du volume stocké. Elle vient plus vraisemblablement du **débit d'écriture** (chaque acte réécrit des clefs entières : `state:notifv2` 765 Ko, `state:eventlog` 250 Ko, `state:eventlog_archiv` 3,5 Mo ; constat de classe B de septembre dans `BEFUNDE.jsonl`), que le palier gratuit mesure en budget d'entrées et sorties disque. Le texte exact de l'alerte, et le projet qu'elle nomme, restent à lire chez le propriétaire.
 
 Trois règles en découlent pour ce lauf :
 
 1. **Aucun nouveau monde n'entre.** Les seuls semis sont les quatre compléments du tableau ci-dessus (Kunden, Projekte, taux datés, contrats), quelques kilo-octets, fusionnés dans des clefs qui existent. Pas de `WELT-D0-DUMP`, pas de monde U310 supplémentaire, pas de fichiers de sonde : les pièces jointes du lauf sont des images d'un kilo-octet. Tout le reste s'écrit par l'écran, comme la vie réelle l'écrirait.
-2. **Le lest sort sur l'ordre de Wilfrid, jamais seul.** Les 286 `backup:*` du staging (60 Mo) sont les photos des semis et des sondes de juillet à octobre ; les plus récentes (`kw41-42-ersetzen`, `semis-staging` du 10.09) gardent un chemin de retour, les autres n'en gardent plus. Un outil `lest-lesen.mjs` (lecture seule) les liste par âge et par poids ; la suppression se fait par SQL staging après son accord, les deux dernières photos de chaque famille gardées. Les 182 `file:*` se jugent de même. La production n'est pas touchée.
+2. **Le lest sort sur l'ordre de le propriétaire, jamais seul.** Les 286 `backup:*` du staging (60 Mo) sont les photos des semis et des sondes de juillet à octobre ; les plus récentes (`kw41-42-ersetzen`, `semis-staging` du 10.09) gardent un chemin de retour, les autres n'en gardent plus. Un outil `lest-lesen.mjs` (lecture seule) les liste par âge et par poids ; la suppression se fait par SQL staging après son accord, les deux dernières photos de chaque famille gardées. Les 182 `file:*` se jugent de même. La production n'est pas touchée.
 3. **Le volume écrit devient une mesure du lauf.** `tag.mjs` relève au début et à la fin de chaque jour la taille de `app_state` et le nombre de versions écrites ; le bilan dit combien de méga-octets quatorze jours de vie d'entreprise coûtent, et quelles clefs réécrivent le plus. La réécriture entière de `state:eventlog_archiv` (3,5 Mo à chaque acte sur le staging) est à corriger avant le J0 : elle est la première candidate à l'alerte.
 
 Le staging sert aujourd'hui le même paquet que la production (clauses 428 et 429, constaté le 07.10). Le lauf démarre sur ce paquet ou sur le suivant que la coordination déploie ; jamais sur un paquet que la production n'a pas.
@@ -135,14 +135,14 @@ Les recettes à écrire ou à câbler, par écran nouveau, avec le profil et le 
 | machbarkeit | 3 | projektmanager | 28.11 | Un Auftrag à planifier avant l'acte 2 |
 | bericht-leser, menue, mobbar | 4 + 3 + 2 | teamleiter, mitarbeiter | 26.11 | Le premier Bericht ; le menu et la barre se lisent sous 430 px au téléphone |
 | Einsatzleiter BE (44 FAIL) : cockpit, Unbestätigt-Board, Durchführung, Präsenz, Anträge, Freigaben, FG, Brett, Postfach, Aufgaben | recettes existantes `rz-el-*`, `rz-be-einsatzleiter` | einsatzleiter | selon le Drehbuch | Ces fonctions ont des recettes : le FAIL du 02.10 est un câblage ou un sol vide, à juger une à une par `grep origine:` avant d'écrire |
-| Master (19 FAIL) : einladen, rollen, passwort-reset, aktivieren, compte supprimer, schreibrecht, sperrregel, backups, werksreset, mois rouvrir | `rz-be-master`, nouvelles pour admin-accounts | master | 26.11 et 09.12 | Les gestes de compte exigent la fonction serveur `admin-accounts` déployée sur le staging (clause 409, sur le mot de Wilfrid) ; le Werksreset ne se joue PAS (décision 217, [[werksreset-portee]]) et reste BLOCKED avec son motif |
+| Master (19 FAIL) : einladen, rollen, passwort-reset, aktivieren, compte supprimer, schreibrecht, sperrregel, backups, werksreset, mois rouvrir | `rz-be-master`, nouvelles pour admin-accounts | master | 26.11 et 09.12 | Les gestes de compte exigent la fonction serveur `admin-accounts` déployée sur le staging (clause 409, sur le mot de le propriétaire) ; le Werksreset ne se joue PAS (décision 217, [[werksreset-portee]]) et reste BLOCKED avec son motif |
 | Kraftstoff (9 FAIL), LNB (lnb-rechnung-abgleich, lnb-tankbeleg), Lohn (abzuege-kraftstoff, abschluss), Teamleiter praesenz, Verwaltung sperrregel, Material entfernt, Statistiker zuruecksetzen, GF | existantes | selon profil | selon le Drehbuch | Idem : juger le câblage avant d'écrire |
 
 Les familles de septembre (Schicht, Bestätigung, Durchführung, absences, Büro, Material, Kraftstoff, Vorschuss, Kfz-Kosten, Rechnungen, couche vivante) se rejouent par leurs recettes sans changement, sauf celles dont l'écran a changé : la recette `rz-el-schicht` et `rz-ma-schicht` lisent la nouvelle grille (ancres `wm-zl`, `kasten.spur-F/T/S/N`, `kasten.tag-duplizieren`), `rz-el-durchfuehrung` relit l'Ist dans la Zeiterfassung, `rz-lnb-ln` passe par le Postfach et la signature.
 
 ### 5 bis. La structure de toute l'app : 1 300 éléments, chacun un geste ou un motif
 
-Wilfrid, 08.10 : « dans le test de simulation il doit y avoir toutes les nouvelles fonctions, structure toute l'app et vérifie si tu n'as rien oublié ». La couverture des 644 fonctions ne suffit pas : elle ne connaît que ce qu'on lui a déclaré. L'outil `scripts/v10/kampagne/app-struktur.mjs` lit l'app dans six sources indépendantes (vues du menu par profil, onglets du Mitarbeiter, registre P5 des écrans, fonctions de la couverture, composants d'écran, clauses depuis la 195) et écrit `docs/AUTOPILOT/VT2609/APP-STRUKTUR-LAUF-3.json`. Le 08.10 : 1 300 éléments, dont 68 vues, 15 onglets, 51 écrans du registre, 688 fonctions, 183 composants et 295 clauses ; 661 portes au Gate Sweep.
+le propriétaire, 08.10 : « dans le test de simulation il doit y avoir toutes les nouvelles fonctions, structure toute l'app et vérifie si tu n'as rien oublié ». La couverture des 644 fonctions ne suffit pas : elle ne connaît que ce qu'on lui a déclaré. L'outil `scripts/v10/kampagne/app-struktur.mjs` lit l'app dans six sources indépendantes (vues du menu par profil, onglets du Mitarbeiter, registre P5 des écrans, fonctions de la couverture, composants d'écran, clauses depuis la 195) et écrit `docs/AUTOPILOT/VT2609/APP-STRUKTUR-LAUF-3.json`. Le 08.10 : 1 300 éléments, dont 68 vues, 15 onglets, 51 écrans du registre, 688 fonctions, 183 composants et 295 clauses ; 661 portes au Gate Sweep.
 
 La règle : chaque élément reçoit dans le Drehbuch un geste (champ `deckt`) ou un motif écrit dans une liste fermée (`prozess`, `banc`, `ausgeschlossen`, `teil-von`). `deckung-plan.mjs` refuse le départ tant qu'un élément n'a ni l'un ni l'autre. La carte, et la liste de ce que ce concept avait oublié (dix-neuf écrans, une centaine de fonctions nées de clauses sans écran inscrit, des vues du menu), est dans `docs/AUTOPILOT/VT2609/APP-STRUKTUR-LAUF-3.md`. Trois ajouts en découlent : la semaine du 30.11 entre dans le Wochenplan par l'import Excel d'un classeur tiré du monde ; une passe d'expérience par profil à l'acte 3 (téléphone vertical, mode sombre, police à 140 %) ; la session de 25 minutes testée une fois au temps réel.
 
@@ -213,7 +213,7 @@ L'ordre des dépendances dans la journée, hérité de `tag.mjs` et complété :
 7. **Vague Statistiker**, après la voie 4 : les Kfz-Kosten posés le jour même s'affectent après qu'ils existent (leçon §7.18 du LAUF 2).
 8. Le pupitre ferme la journée : bilan de `tag.mjs`, jalons d'oracle (30.11, 05.12, 09.12), chaque rouge instruit (geste mal joué, à rejouer ; défaut, à corriger au banc, déployé sur les deux mondes avant le lendemain ; monde, à réécrire dans le générateur).
 
-Le pupitre est un agent Opus, les voies des agents Sonnet, comme en septembre, sous l'exception explicite de Wilfrid du 10.09 à [[pas-d-agents]] ; sans cette exception renouvelée, tout se joue en série depuis cette fenêtre. Une seule suite complète à la fois sur la machine, annoncée avant (clause 387).
+Le pupitre est un agent Opus, les voies des agents Sonnet, comme en septembre, sous l'exception explicite de le propriétaire du 10.09 à [[pas-d-agents]] ; sans cette exception renouvelée, tout se joue en série depuis cette fenêtre. Une seule suite complète à la fois sur la machine, annoncée avant (clause 387).
 
 ## 9. Le déroulé, en six phases
 
@@ -221,10 +221,10 @@ Le pupitre est un agent Opus, les voies des agents Sonnet, comme en septembre, s
 
 1. Fenêtre tranchée (§3). Générateur sur les nouvelles constantes, `loesung.json` supprimé, les cinq commandes de `WELT.md`, banc maître vert, `orakel.json` re-dérivé et fermé au centime.
 2. Compléments de stock (Kunden, Projekte, taux datés, contrats, TÜV) dans le générateur, exportés par `_semis-export.test.js` en `WELT-D0-ERGAENZUNG.json`, fusionnés sur le staging par `semis-staging.mjs --welt … --anwenden`, sauvegarde automatique. Rien d'autre n'est semé.
-3. Drehbuch régénéré, enrichi des quatorze chaînes et des 40 gestes rendus jouables. `DREHBUCH-14-TAGE.json` version 3, `.md` relu par Wilfrid s'il le souhaite.
+3. Drehbuch régénéré, enrichi des quatorze chaînes et des 40 gestes rendus jouables. `DREHBUCH-14-TAGE.json` version 3, `.md` relu par le propriétaire s'il le souhaite.
 4. `deckung-plan.mjs` : zéro fonction sans geste, zéro geste sans famille, zéro famille sans recette. Puis `spielen.mjs --trocken` sur les 14 jours et les 16 profils : zéro frei.
 5. Recettes nouvelles et câblages (§5), chacune prouvée une fois sur le staging sur un objet U310 ou du passé, puis rangée ; sondes d'oracle nouvelles (§7) prouvées sur le monde de septembre encore présent.
-6. Compte et profil `p-rolle-qm` ; fonction serveur `admin-accounts` sur le staging (sur le mot de Wilfrid, clause 409) ; reconnexion des 30 profils Chrome ; vérification du paquet servi (staging = production).
+6. Compte et profil `p-rolle-qm` ; fonction serveur `admin-accounts` sur le staging (sur le mot de le propriétaire, clause 409) ; reconnexion des 30 profils Chrome ; vérification du paquet servi (staging = production).
 7. Le J0, mercredi 25.11 à l'horloge de test : Diagnose D0 (`_vt2609-schnappschuss.mjs`, lecture seule), lecture des semaines 12.10 et 19.10, clôture d'octobre sous Lohn (Lohn et Büro), registre ouvert.
 
 **Phase 1, les 14 jours** par `tag.mjs --von 2026-11-26 --bis 2026-12-09`, trois actes, pupitre, un rouge ne passe pas la nuit. Les durées du LAUF 2 (15 à 40 minutes par jour, jours 1 à 14) donnent l'ordre de grandeur : les quatorze jours tiennent en une journée de travail sans les rouges.
@@ -237,7 +237,7 @@ Le pupitre est un agent Opus, les voies des agents Sonnet, comme en septembre, s
 
 **Phase 5, le déploiement** du paquet sorti du lauf sur les deux mondes, par la coordination seule, suite complète verte, arbre propre, `&&` seulement ([[deploiement-toujours-moi]], [[un-point-virgule-deploie-l-ancienne-tete]]).
 
-**Phase 6, après** : le cleanup VT2609-* n'est PAS joué sans l'ordre de Wilfrid ([[donnees-de-test-ne-pas-effacer]]) ; la mémoire ; les décisions qui restent, listées pour lui.
+**Phase 6, après** : le cleanup VT2609-* n'est PAS joué sans l'ordre de le propriétaire ([[donnees-de-test-ne-pas-effacer]]) ; la mémoire ; les décisions qui restent, listées pour lui.
 
 ## 10. Ce qui fait « le plus optimisé possible »
 
@@ -254,7 +254,7 @@ Le pupitre est un agent Opus, les voies des agents Sonnet, comme en septembre, s
 
 ## 11. Les critères de fin, et les décisions
 
-Le lauf est fini quand les sept lignes suivantes sont vraies, ou qu'un BLOCKED porte un motif accepté par Wilfrid :
+Le lauf est fini quand les sept lignes suivantes sont vraies, ou qu'un BLOCKED porte un motif accepté par le propriétaire :
 
 | Critère | Mesure |
 |---|---|
@@ -266,16 +266,16 @@ Le lauf est fini quand les sept lignes suivantes sont vraies, ou qu'un BLOCKED p
 | Les quatorze chaînes sont closes | une ligne par chaîne au KAMPAGNE §10 : maillons PASS, maillon rompu, défaut ou geste |
 | Les deux mondes servent le même paquet | témoin de build, versions lues sur staging et production |
 
-Les décisions, prises le 08.10 selon ma proposition. Wilfrid : « tu dois lancer les agents Sonnet 5 et Opus 5 pour le test, le maxi qu'il te faut », puis « s'il y a des décisions à prendre tu les prends selon ton Vorschlag ». Chacune porte son motif pour pouvoir se défaire en une phrase.
+Les décisions, prises le 08.10 selon ma proposition. le propriétaire : « tu dois lancer les agents Sonnet 5 et Opus 5 pour le test, le maxi qu'il te faut », puis « s'il y a des décisions à prendre tu les prends selon ton Vorschlag ». Chacune porte son motif pour pouvoir se défaire en une phrase.
 
 1. **La fenêtre : du 26.11 au 09.12.2026.** Motif au §3 : la seule qui garde le changement de mois sans mêler les résidus du LAUF 2 à l'oracle d'un mois.
 2. **Les agents : oui, Sonnet 5 pour le mécanique, Opus 5 pour le jugement.** Lancés par un Workflow (l'outil Agent ne sait pas choisir Opus 5), chacun dans son worktree. Leur nombre est commandé par la mémoire libre ([[tout-en-fonction-de-la-ram]]) : deux agents locaux à la fois, jamais sous 500 Mo, et aucun agent pendant qu'un jeu d'écran mesure. Les preuves d'écran se jouent en série, un seul jeu à la fois sur la machine.
-3. **Le Statistiker reçoit le coût AGRÉGÉ de la main d'œuvre par chantier**, sans accès aux fiches de paie individuelles : une porte serveur étroite qui ne rend que la somme par Baustelle et par mois. Motif : c'est le seul chiffre dont son métier a besoin, et l'écran disait jusqu'ici 77 % de marge au lieu de 30,89 %. Elle se construit et se prouve sur le staging ; la migration en production suit la chaîne habituelle, par la coordination et sur le mot de Wilfrid, parce qu'elle touche au droit d'accès à la paie.
+3. **Le Statistiker reçoit le coût AGRÉGÉ de la main d'œuvre par chantier**, sans accès aux fiches de paie individuelles : une porte serveur étroite qui ne rend que la somme par Baustelle et par mois. Motif : c'est le seul chiffre dont son métier a besoin, et l'écran disait jusqu'ici 77 % de marge au lieu de 30,89 %. Elle se construit et se prouve sur le staging ; la migration en production suit la chaîne habituelle, par la coordination et sur le mot de le propriétaire, parce qu'elle touche au droit d'accès à la paie.
 4. **Le gel du paquet.** Le lauf part sur le paquet que la coordination sert au J0 sur les deux mondes. Un lot qui n'y est pas est exclu de la couverture de ce lauf, nommé dans `DECKUNG-PLAN-LAUF-3.json` avec son motif ; un lot qui atterrit pendant le lauf entre par la chaîne du pupitre, comme un correctif.
 5. **La fin.** Les données du lauf restent sur le staging après le bilan. Le cleanup VT2609 n'est pas joué.
-6. **Le lest n'est PAS supprimé.** Motif : supprimer est irréversible, le test n'en a pas besoin (§2 bis), et l'alerte de Supabase ne vient pas du volume. Il reste à Wilfrid, avec le texte exact de l'alerte.
+6. **Le lest n'est PAS supprimé.** Motif : supprimer est irréversible, le test n'en a pas besoin (§2 bis), et l'alerte de Supabase ne vient pas du volume. Il reste à le propriétaire, avec le texte exact de l'alerte.
 
-Ce qui reste à la main de Wilfrid, parce que ce sont des gestes sur des comptes ou sur la production : créer le compte de test `p-rolle-qm` (`node scripts/v10/oeil/rollen-konten.mjs --staging`), déployer la fonction serveur `admin-accounts` sur le staging (clause 409), et la migration de production du point 3.
+Ce qui reste à la main de le propriétaire, parce que ce sont des gestes sur des comptes ou sur la production : créer le compte de test `p-rolle-qm` (`node scripts/v10/oeil/rollen-konten.mjs --staging`), déployer la fonction serveur `admin-accounts` sur le staging (clause 409), et la migration de production du point 3.
 
 ## 12. Les documents de ce lauf, et où ils vivent
 

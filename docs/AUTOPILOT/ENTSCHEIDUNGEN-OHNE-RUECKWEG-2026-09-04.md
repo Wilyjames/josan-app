@@ -6,7 +6,7 @@ Chaque verdict porte un `fichier:ligne` relu. Aucune impression.
 
 ---
 
-## La question de Wilfrid — 04.09.2026, 02 h 40, à l'écran
+## La question de le propriétaire — 04.09.2026, 02 h 40, à l'écran
 
 > Une demande de carburant TRANCHÉE (carte « T4-MA-STORNO — ABGELEHNT », Vorschlag 6,98 €,
 > Freigegeben « — », Ablehnungsgrund) ne peut plus être reprise : aucun bouton pour rouvrir,
@@ -533,7 +533,7 @@ et **l'annotation ne remonte jamais sur l'écran qui porte la valeur démentie**
 défaut n°160 que ce mécanisme avait été écrit pour clore
 (`src/lib/__tests__/n160-die-richtigstellung-erreicht-den-schirm.test.js`).
 
-C'est la même maladie que celle de Wilfrid, un étage plus haut : **la porte existe, l'écran ne la
+C'est la même maladie que celle de le propriétaire, un étage plus haut : **la porte existe, l'écran ne la
 montre pas.** Monter `RichtigstellungMarke` partout où une décision d'argent, de note ou de sécurité
 s'affiche est le correctif au meilleur rapport — il ne demande aucune porte nouvelle, et il rend
 lisible, sur la carte elle-même, tout ce qui a été repris.

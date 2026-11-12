@@ -1,5 +1,5 @@
 // ============================================================
-//  G31 · DÉCISION DE WILFRID (09.11.2026, audit Business) : « dernière
+//  G31 · DÉCISION DE LE PROPRIÉTAIRE (09.11.2026, audit Business) : « dernière
 //  activité gardée sur l'appareil ; au-delà de 25 min, déconnexion même après
 //  rechargement ».
 //

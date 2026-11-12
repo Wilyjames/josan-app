@@ -8,20 +8,20 @@ metadata:
   modified: 2026-09-17T06:02:49.925Z
 ---
 
-Commande de Wilfrid (14 au 17.09.2026) : l'Anlage allemande qui répond aux deux lignes
+Commande de le propriétaire (14 au 17.09.2026) : l'Anlage allemande qui répond aux deux lignes
 « JOSAN Cockpit » du Verzeichnis der Anlagen du Hauptdokument DB du 13.09.2026
 (`C:\Users\wilfr\Downloads\JOSAN_Hauptdokument_DB_Nachforderung_13-09-2026.pdf`).
 
 LIVRÉ le 17.09 vers 08 h : `Josan-Anlage-Cockpit-Nachweise-2026-09-17.pdf` (copie dans
 Downloads ; source HTML + banc PDF dans le scratchpad `…/d1678267-…/scratchpad/db-anlage/
 anlage/`, images dans `db-anlage/bilder/`). Contenu : Dokumente & Scheine en PRODUCTION
-avec SEULES les colonnes Prüfungsschein, Psychologische, Bahnarzt (ordre de Wilfrid),
+avec SEULES les colonnes Prüfungsschein, Psychologische, Bahnarzt (ordre de le propriétaire),
 Sperrregel STRENG, puis la Nachweiskette jouée sur un Testmitarbeiter en production
 (fehlt → noch nicht kontrolliert → unklar avec motif Ril → geprüft → abgelaufen →
 funktionsbezogen), les refus de la porte du Wochenplan (toasts), >10H et <11H Ruhe sur la
 Baustelle de test KW 53, le Verlauf filtré Verwaltung/Tag. Aucune liste à puces ni tiret.
 
-DÉCISIONS DE WILFRID EN ROUTE : pas de Demo-Modus ; KW 37/38 d'abord importées puis
+DÉCISIONS DE LE PROPRIÉTAIRE EN ROUTE : pas de Demo-Modus ; KW 37/38 d'abord importées puis
 « non, pas de nouveau » (les semaines 31.08, 07.09, 14.09 ont été VIDÉES en prod par la
 fenêtre « Supprimer 2 semaines », journal des imports vide) ; doubles fonctions = la
 première pour le Lohn ; ASP = SIPO ; BAE = 250 BE, HELFER = 200 ARB, BED = 400 ATWS B ;
@@ -62,7 +62,7 @@ thèmes ouverts »).
    istToleranz 15, urlaubTage 25, zielStunden 40, schreibrechte non posé,
    77 Mitarbeiter. LE VERLAUF DE LA PRODUCTION NE PEUT PAS DIRE CE QU'ILS
    ÉTAIENT AVANT : event_log s'arrête au 13.09 et ne porte aucun domaine
-   « stammdaten ». Donc rien à restaurer automatiquement ; seul Wilfrid peut
+   « stammdaten ». Donc rien à restaurer automatiquement ; seul le propriétaire peut
    confirmer les trois nombres (pause, tolérance, jours de congé).
 3. LE PRÜFUNGSSCHEIN DE 450 FLAPO. Banc n°451 (9 cas, commit 1072eac3) : le
    mécanisme est COMPLET, seul le réglage manque. Les onze types standard sont
@@ -79,7 +79,7 @@ thèmes ouverts »).
 1, 2, 3 »).
 1. LA FICHE DE PAIE DU SALARIÉ. La migration `meine_lohnabrechnungen()` est
    POSÉE sur staging ET production (par la fenêtre Seitenabdeckung à 08 h 00,
-   avec l'accord de Wilfrid dans sa fenêtre ; mon propre essai avait été refusé
+   avec l'accord de le propriétaire dans sa fenêtre ; mon propre essai avait été refusé
    par ma couche de permission, une écriture base de données). Relu par moi,
    indépendamment, dans les deux mondes : la fonction existe, security definer,
    search_path public/pg_temp, execute = postgres, service_role, authenticated
@@ -88,7 +88,7 @@ thèmes ouverts »).
 2. LES RÉGLAGES. Staging et production portent des valeurs IDENTIQUES et
    conformes au standard de la maison (pausenregel 5/30 · 9/45 · 10/60,
    istToleranz 15, urlaubTage 25, zielStunden 40, verbrauch 8, preis 2,
-   dokumentRegel auch_fehlend). Rien n'est à demi posé ; seul Wilfrid peut dire
+   dokumentRegel auch_fehlend). Rien n'est à demi posé ; seul le propriétaire peut dire
    s'il avait des valeurs propres avant le 16.09, car rien ne les enregistre.
 3. LE PRÜFUNGSSCHEIN DE 450 FLAPO : CRÉÉ EN PRODUCTION le 24.09 à 11 h 43, à
    l'écran (profil db-anlage, pas un profil de campagne), accord du voisin pour
@@ -104,7 +104,7 @@ Jurij 4, Ngankam Hendji Valery 2, Herrman Ngaleu 1, Rochenel Nguhla Tedjou 1).
 Créer leur fiche sans téléphone, point de départ ni contrat ferait des dossiers
 à moitié : cela attend son mot.
 
-24.09.2026, 13 h 46 — LES NOMS DE LA DISPO SONT CLOS. Wilfrid : « oui ce sont
+24.09.2026, 13 h 46 — LES NOMS DE LA DISPO SONT CLOS. le propriétaire : « oui ce sont
 des vrais personnes il faut les anlegen ». Les NEUF fiches manquantes sont
 créées en production, à l'écran (profil db-anlage, accord du voisin) : Blend
 Lushaku, Medard Keitchoum Nyanda, Nabil Laamimach, Gette Jurij, Ngankam Hendji
@@ -117,7 +117,7 @@ téléphone (il fait le PIN), point de départ, contrat — la fiche ne porte qu
 nom.
 LE PIÈGE ÉTAIT DANS LA SONDE, PAS DANS L'ÉCRAN — et je m'étais trompé en
 l'écrivant. J'avais noté « avec 80 fiches la ligne met plus de 3 s à paraître »
-et dit à Wilfrid que l'écran était devenu lent. FAUX. Mesuré ensuite DANS la
+et dit à le propriétaire que l'écran était devenu lent. FAUX. Mesuré ensuite DANS la
 page (MutationObserver, un seul aller-retour) : l'écran porte 2 355 champs sur
 7 tableaux et 231 lignes, et la ligne neuve paraît en 39 ms. Les secondes
 venaient de ma sonde, qui demandait leur valeur à 820 champs UN PAR UN par le

@@ -1,7 +1,7 @@
 # ABW-CHECKLISTE-A14 — la case OK se coche, et c'est une PERSONNE qui coche
 
 **Clause.** Wortlaut, **note 29**, amendée le 22.10.2026. L'amendement est posé
-sur la parole de Wilfrid, **donnée directement dans cette session**, mot pour
+sur la parole de le propriétaire, **donnée directement dans cette session**, mot pour
 mot :
 
 > « oui, la personne qui a contrôlé peut cocher elle-même dans l'app avec son

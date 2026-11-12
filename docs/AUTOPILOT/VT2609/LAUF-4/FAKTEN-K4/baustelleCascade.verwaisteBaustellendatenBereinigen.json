@@ -1,7 +1,7 @@
 {
   "baustelleCascade.verwaisteBaustellendatenBereinigen": {
     "tag": "2026-11-27",
-    "tagBeleg": "DREHBUCH-14-TAGE.md:189 : Couverture · Diagnose (2/2), VT2609 Master (Wilfrid Nya), 27.11.2026 (vendredi) — « ... ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen [master-baustellen-waisen] ; ... »",
+    "tagBeleg": "DREHBUCH-14-TAGE.md:189 : Couverture · Diagnose (2/2), VT2609 Master (le propriétaire), 27.11.2026 (vendredi) — « ... ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen [master-baustellen-waisen] ; ... »",
     "akteur": "master",
     "ansicht": "diagnose",
     "objekt": "Calcule la liste des noms de Baustelle qui apparaissent dans AU MOINS UN des magasins KV listés par QUELLEN_FUER_WAISEN (= BACKUP_KEYS moins les magasins de trace : Verlauf, son archive, le journal de cascade, l'audit des suppressions, les chroniques — Wortlaut 310/334) MAIS n'ont plus aucun Einsatz dans les semaines `weeks` passées en argument (`aktiveBaustellenNamen(weeks)`). Pour CHAQUE nom ainsi trouvé « orphelin », prend un backup complet (réversible, AUTO_RESET_BACKUP_KEY), puis appelle baustelleSidecarsLoeschen qui PURGE ce nom dans la quasi-totalité des magasins métier de l'app en une seule cascade best-effort par branche : state:material, state:ln, state:rechnungzuordnung, state:baustellenfotos, state:dateien_status, state:elkontrolle, state:hinweise, state:tankbelegzuordnung, state:conf2, state:conf, state:durchfuehrung, state:chatindex, state:lnklaerung, state:ist, state:anwesen, state:psaq, state:wa, state:erinner, state:warueck, state:fuelreq, state:sonstige_antraege, state:koordination, state:fahrgemeinschaft, state:eventlog, state:planungsfaelle, state:dispomsgs, state:msgs, state:antraege, state:showroom, state:lohn, state:finanzen, state:verwaltung, state:statistik, state:fuhrpark, app:stammdaten, state:notation, state:notifv2, state:notifstatus, PLUS les Kästen des semaines `weeks` qui référencent ce nom (retirés du plan et réécrits par planungRepository.writeWeek) et les fichiers/documents attachés archivés. — DANGER NOMMÉ PAR LE FICHIER LUI-MÊME (commentaire l.1711-1735, S-150, défaut n°122) : « actif » se définit UNIQUEMENT par rapport aux semaines passées en `weeks` par l'appelant. L'incident mesuré en production : avec seulement 2 semaines chargées à l'écran, 215 VRAIS chantiers (Frankfurt Hbf, Mainz, Saarbrücken, Koblenz, Würzburg…) ont été classés « orphelins » et auraient été purgés, un seul des 215 noms étant un artefact de test. Le correctif posé (verwaisteBaustellenFinden, lecture seule, pour que l'écran montre la liste et son compte AVANT de demander le mot LÖSCHEN) rend l'ampleur VISIBLE à l'humain ; il ne change PAS la définition d'« actif », qui dépend toujours entièrement de ce que l'appelant passe comme `weeks`.",
@@ -10,7 +10,7 @@
     "funktion": ["BE|master|master-baustellen-waisen"],
     "eingabe": {
       "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
-      "wer": "Wilfrid Nya"
+      "wer": "le propriétaire"
     },
     "recht": {
       "art": "eigen",

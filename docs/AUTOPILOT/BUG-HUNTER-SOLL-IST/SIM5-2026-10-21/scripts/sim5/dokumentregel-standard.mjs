@@ -1,9 +1,9 @@
 // ============================================================
-//  SIM5-2026-10-21 · 22.10 14h30 — WILFRID LEVE LE VERROU DES QUALIFICATIONS.
+//  SIM5-2026-10-21 · 22.10 14h30 — LE PROPRIÉTAIRE LEVE LE VERROU DES QUALIFICATIONS.
 //
 //  CONSIGNES-SIM5.md §0bis (22.10 14h30) : le staging porte dokumentRegel=
 //  "auch_fehlend" (strict, reste d'une campagne anterieure) au lieu du
-//  standard "nur_abgelaufen". Decision de Wilfrid : remettre le STANDARD,
+//  standard "nur_abgelaufen". Decision de le propriétaire : remettre le STANDARD,
 //  sous master, Stammdaten (/stamm), Sec "NACHWEISE — SPERRREGEL FUR DIE
 //  PLANUNG" (darfDokRegel), radio data-anker="verwaltung.dokumentregel.<r>".
 //  Le changement passe par une confirmation (frage(), `.frage-bg button.

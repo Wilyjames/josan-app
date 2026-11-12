@@ -3,7 +3,7 @@
   "verdikt": "ROUGE",
   "sonde": "scripts/v10/schirm/proben/s10-11-12-konf2-voie4.schirm.mjs",
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/11.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
+  "mandat": "ordre le propriétaire 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
   "akte": [
     {
       "akt": "repariert[1] — LE FORMULAIRE D'AJOUT DE VEHICULE (FahrzeugFormular) montrait ses refus dans un toast qui s'efface. Situation minimale construite : FUHRPARK > Fahrzeugliste > « ＋ Fahrzeug hinzufügen », formulaire VIDE, clic direct sur « Fahrzeug speichern » — AUCUN vehicule cree, le refus lui-meme est le test minimal.",

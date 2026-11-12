@@ -2,7 +2,7 @@
 //  EXT-10 · 28.10.2026 — « DOKUMENTE & BEFÄHIGUNGEN » DISAIT PLANBAR, LE
 //  WOCHENPLAN REFUSAIT.
 //
-//  Constat (staging, types d'exercice laissés tels quels — ordre de Wilfrid) :
+//  Constat (staging, types d'exercice laissés tels quels — ordre de le propriétaire) :
 //  la matrice ne jugeait que les fonctions INSCRITES d'un homme
 //  (`nichtPlanbar` → `maPlanbar(docs, typen, <registre>)`), la porte du plan
 //  juge la fonction DEMANDÉE (`darfEingeplantWerden` → `maPlanbar(…,

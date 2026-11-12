@@ -21,7 +21,7 @@
     "grund": "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque"
   },
   "jeton_apres": "aucune cle sb-<ref>-auth-token portant un access_token non vide",
-  "texte_ecran": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mail und Passwort. © 2026 · Entwickelt von Romuald Wilfrid Nya",
+  "texte_ecran": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mail und Passwort. © 2026 · Entwickelt von Romuald le propriétaire",
   "netz": [],
   "konsole": []
 }

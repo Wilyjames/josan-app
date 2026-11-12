@@ -112,9 +112,9 @@ RECETTE 6 — ce qui manque ne se tait pas :
 Gestes : ouvrir le panneau d'un Kasten sans Vorlage, sans Kunde et sans période de matériel.
 Ce qui doit se lire : nw-vorschau-offen liste, pastille ambre par ligne, « vorlage », « kunde », « sakra », « tag », « material.zeitraum », chacun avec sa phrase ; la colonne « Pause » dit « nicht gemessen » et non « 0 » ; chaque champ vide dit « zu ergänzen » et jamais un tiret.
 
-RECETTE 7 — les deux valeurs qui attendent Wilfrid (clause 230) :
+RECETTE 7 — les deux valeurs qui attendent le propriétaire (clause 230) :
 Gestes : ouvrir nw-kopf, puis ajouter un matériel GS/SR.
-Ce qui doit se lire : sous nw-kopf-interneNr, l'explication dit que sa forme est encore à clarifier par Wilfrid ; sous nw-material-offen<i>, « GS/SR : ce que recouvre l'abréviation reste à clarifier par Wilfrid ». Les deux champs EXISTENT et ne s'inventent pas.
+Ce qui doit se lire : sous nw-kopf-interneNr, l'explication dit que sa forme est encore à clarifier par le propriétaire ; sous nw-material-offen<i>, « GS/SR : ce que recouvre l'abréviation reste à clarifier par le propriétaire ». Les deux champs EXISTENT et ne s'inventent pas.
 
 RECETTE 8 — le rendu (clause 228) :
 Gestes : à 375 px puis à 1280 px, en clair puis en sombre, replier et déplier chaque section par sa tête.
@@ -125,7 +125,7 @@ Ce qui doit se lire : une seule colonne sous 430 px, chaque tête de section et 
 
 2. L'ORDRE DES POSTES DANS LA REMARQUE EST UNE DÉCISION, PAS UNE RÈGLE ÉCRITE. Les deux manuels montrent deux ordres DIFFÉRENTS pour le même matériel (FWD : « 2 x Sh2, 350 m FA, 2 x EG, 1 x WGH » ; InfraGO : « 1 x GS/SR, 1 x WGH, 2 x EG, 1 x EB, 2 x Sh2, 350 m FA »), et aucun des deux ne suit l'ordre des colonnes de son propre formulaire. Faute de règle, l'aperçu garde l'ordre dans lequel la commande a été saisie : le seul ordre que quelqu'un a voulu. Si L1 trouve la règle, elle prime.
 
-3. DEUX VALEURS RESTENT CHEZ WILFRID (clause 230), et les champs le DISENT : ce que recouvre « GS/SR » sur le formulaire InfraGO, et la forme de l'« interne Nr. / Objektnr. » du FWD (« sera donnée dans le panneau du Wochenplan »). Rien ne s'y range tout seul, et aucun autre article du catalogue ne vise la colonne GS/SR.
+3. DEUX VALEURS RESTENT CHEZ LE PROPRIÉTAIRE (clause 230), et les champs le DISENT : ce que recouvre « GS/SR » sur le formulaire InfraGO, et la forme de l'« interne Nr. / Objektnr. » du FWD (« sera donnée dans le panneau du Wochenplan »). Rien ne s'y range tout seul, et aucun autre article du catalogue ne vise la colonne GS/SR.
 
 4. LA PERSONALNUMMER N'A PAS DE SOURCE CÂBLÉE. Le modèle et l'écran la LISENT (`personen[].personalnummer`) et ne la stockent jamais. src/lib/lnw.js reçoit aujourd'hui une table `personalnummern` en paramètre ; personne ne dit encore d'où elle vient. Tant que l'intégrateur ne la passe pas, la colonne affiche « zu ergänzen », ce qui est juste, mais la question de sa source reste entière.
 

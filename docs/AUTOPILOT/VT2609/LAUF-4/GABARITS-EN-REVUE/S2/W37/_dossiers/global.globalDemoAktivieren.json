@@ -20,7 +20,7 @@
    "konto": "p-rolle-master"
   },
   "eingabe": {
-   "akteur": "Wilfrid Nya",
+   "akteur": "le propriétaire",
    "rolle": "master"
   },
   "erwartet": {
@@ -32,7 +32,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : Brancher la démo globale : photographie PROFONDE du monde réel entier (BACKUP_KEYS, app:stammdaten, plan:index et chaque semaine, chats, fichiers, photos de Mitarbeiter ET d'accès Dispo, tranches du journal archivé) vers l'espace demo:, puis le drapeau app:demoglobal passe à aktiv:true. Dès cet instant, CHAQUE navigateur bascule seul (boot + temps réel) : toutes les lectures et écritures de toute l'app visent la copie demo:, le monde réel devient inatteignable par l'écran tant que le drapeau tient. Rien n'est détruit dans le réel ; la copie est une vraie copie profonde (JSON.parse/stringify), pas une référence partagée, un champ muté dans la démo ne peut plus se répercuter sur le réel (corrigé R25 03.09.2026). (global.globalDemoAktivieren), passage du geste"
+  "text": "le propriétaire : Brancher la démo globale : photographie PROFONDE du monde réel entier (BACKUP_KEYS, app:stammdaten, plan:index et chaque semaine, chats, fichiers, photos de Mitarbeiter ET d'accès Dispo, tranches du journal archivé) vers l'espace demo:, puis le drapeau app:demoglobal passe à aktiv:true. Dès cet instant, CHAQUE navigateur bascule seul (boot + temps réel) : toutes les lectures et écritures de toute l'app visent la copie demo:, le monde réel devient inatteignable par l'écran tant que le drapeau tient. Rien n'est détruit dans le réel ; la copie est une vraie copie profonde (JSON.parse/stringify), pas une référence partagée, un champ muté dans la démo ne peut plus se répercuter sur le réel (corrigé R25 03.09.2026). (global.globalDemoAktivieren), passage du geste"
  },
  "varianten": [
   {

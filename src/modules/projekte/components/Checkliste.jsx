@@ -42,7 +42,7 @@
 //
 //  ============================================================
 //  22.10.2026 · LA CASE OK SE COCHE — PAR UNE PERSONNE. Note 29 du Wortlaut,
-//  amendée sur la parole de Wilfrid, donnée directement : « oui, la personne
+//  amendée sur la parole de le propriétaire, donnée directement : « oui, la personne
 //  qui a contrôlé peut cocher elle-même dans l'app avec son nom et l'heure ».
 //
 //  CE QUI CHANGE : la colonne OK n'est plus une image inerte. Qui détient le
@@ -223,7 +223,7 @@ function Wert({ v, fett = false }) {
 }
 
 /** LA CASE OK D'UNE LIGNE. Note 29 du Wortlaut, amendée le 22.10.2026 sur la
- *  parole de Wilfrid : « oui, la personne qui a contrôlé peut cocher elle-même
+ *  parole de le propriétaire : « oui, la personne qui a contrôlé peut cocher elle-même
  *  dans l'app avec son nom et l'heure ».
  *
  *  L'ÉTAT NE VIENT QUE DES CONTRÔLES POSÉS (`pruefungen`), jamais d'un défaut :

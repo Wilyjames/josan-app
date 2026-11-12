@@ -1,9 +1,9 @@
 // ============================================================
-//  23.10.2026 · Wortlaut de Wilfrid — UN CLIC QUI DIT « OUVRIR » DOIT OUVRIR.
+//  23.10.2026 · Wortlaut de le propriétaire — UN CLIC QUI DIT « OUVRIR » DOIT OUVRIR.
 //
 //  « tout ce qui est upload dans l app doit pouvoir etre visible
 //  etreouvrable..lorsquon clik dessus..par la dispo ou par le mitarbeiter »
-//  (Wilfrid, 23.10.2026).
+//  (le propriétaire, 23.10.2026).
 //
 //  ------------------------------------------------------------
 //  CE QUI ÉTAIT MESURÉ. La maison a la bonne visionneuse depuis longtemps

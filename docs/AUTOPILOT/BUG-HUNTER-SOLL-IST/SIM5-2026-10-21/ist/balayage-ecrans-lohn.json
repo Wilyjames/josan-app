@@ -1,6 +1,6 @@
 {
   "schema": "sim5-balayage-v1",
-  "mission": "TRAIN LOHN, mission 4 (22.10 apres-midi) — ordre de Wilfrid : chaque ecran, chaque profil est touche. Balayage de tous les ecrans accessibles au profil p-rolle-lohn (src/lib/roles.js:354, STATS_BASE compris) qui n'etaient PAS deja mesures en profondeur par les missions 1-3 de cette passe (lohnauto, loehne, antr, abwesenheiten : voir ist/kapitel-02.json et ist/absences-paie-lohn.json).",
+  "mission": "TRAIN LOHN, mission 4 (22.10 apres-midi) — ordre de le propriétaire : chaque ecran, chaque profil est touche. Balayage de tous les ecrans accessibles au profil p-rolle-lohn (src/lib/roles.js:354, STATS_BASE compris) qui n'etaient PAS deja mesures en profondeur par les missions 1-3 de cette passe (lohnauto, loehne, antr, abwesenheiten : voir ist/kapitel-02.json et ist/absences-paie-lohn.json).",
   "compte": "p-rolle-lohn",
   "quand": "2026-10-22T13:17:43.177Z (balayage initial) a 2026-10-22T15:3x (retraitement /lage)",
   "build_servi_pendant_tout_le_balayage": "index-DDW1eYaE.js (verifie encore apres coup, aucune bascule de build n'a eu lieu cote staging au moment de la cloture de cette mission ; voir avertissement COORDINATION.md 22.10 15h35 : une bascule EST annoncee pour tres bientot — tout chapitre qui l'enjambe devra etre rejoue).",

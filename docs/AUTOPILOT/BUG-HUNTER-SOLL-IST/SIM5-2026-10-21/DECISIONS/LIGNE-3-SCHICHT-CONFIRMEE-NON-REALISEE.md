@@ -1,10 +1,10 @@
-# Décision de Wilfrid — ligne ③ « Schicht confirmée non réalisée »
+# Décision de le propriétaire — ligne ③ « Schicht confirmée non réalisée »
 
 Donnée le 25.10.2026 (~08h05 UTC), par écrit, à la coordination d2, en réponse
 à la question ouverte du dossier KORREKTUR-LOHN (RENDU.md § « Le trou de la
 ligne ③, nommé sans être déclaré »).
 
-## Le mot de Wilfrid (verbatim, fautes de frappe comprises)
+## Le mot de le propriétaire (verbatim, fautes de frappe comprises)
 
 > Pour les schichtd confirmées non réalisées, il y a 3 cas. Il y a trois cas.
 > Lorsque le schicht est storniert, le mitarbeiter ne reçoit pas d'argent.

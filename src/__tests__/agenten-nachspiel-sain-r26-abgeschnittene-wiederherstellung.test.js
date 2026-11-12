@@ -2,7 +2,7 @@
 //  R26 ⒣ · REJEU — « UNE RESTAURATION INTERROMPUE APRES LES INDEX LAISSE
 //  DES REFERENCES MORTES »
 //
-//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Wilfrid). Le cas ⒣ a ete
+//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de le propriétaire). Le cas ⒣ a ete
 //  ecarte le 03.09 avec un argument juste — `backupWiederherstellen` trie son
 //  plan (`schreibOrdnung`) — mais avec une preuve qui NE COUPAIT RIEN : elle
 //  captait l'ordre des ecritures, puis le REJOUAIT a la main sur une base vide

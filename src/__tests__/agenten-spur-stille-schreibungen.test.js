@@ -18,7 +18,7 @@
 //
 //  Aucun reseau, aucune ecriture : ce banc ne fait que LIRE des fichiers.
 //
-//  02.09.2026 — decision de Wilfrid, les 245 : le perimetre est REPARE. La
+//  02.09.2026 — decision de le propriétaire, les 245 : le perimetre est REPARE. La
 //  clause ⑦ du n°158 ouvre desormais le dossier modules/ et nomme la dette
 //  des VINGT-TROIS repositories ; le dernier banc de ce fichier ne mesure
 //  plus un defaut, il monte la garde sur ce perimetre elargi.
@@ -36,9 +36,9 @@
 //    positifs, dont verwaltung.psaBestellungLoeschen qui tracait deja.
 //  · A13, les DECISIONS : DEBOUT. Dix-huit, nommees dans le banc ; quatre
 //    touchent a une retenue sur salaire et deux sont des helpers prives —
-//    question posee a Wilfrid.
+//    question posee a le propriétaire.
 //
-//  03.09.2026, MATIN — WILFRID TRANCHE : « toutes les corrections », et Q8
+//  03.09.2026, MATIN — LE PROPRIÉTAIRE TRANCHE : « toutes les corrections », et Q8
 //  pour les deux helpers prives. A13 se retourne : la preuve `it.fails` des
 //  decisions muettes devient une GARDE verte.
 //    · SIX decisions du territoire nomment desormais leur ancien et leur
@@ -114,7 +114,7 @@ const platt = () => Object.entries(STUMM).flatMap(([mod, fns]) => fns.map((f) =>
 //  Le detecteur d'abord : un banc qui ne mesure rien ne prouve rien.
 // ------------------------------------------------------------
 describe("SPUR · le balayage lui-meme", () => {
-  // 02.09.2026 — decision de Wilfrid, les 245 : ce banc se calait sur DEUX
+  // 02.09.2026 — decision de le propriétaire, les 245 : ce banc se calait sur DEUX
   // dettes vivantes (material.bewegungBuchen, verwaltung.urlaubSpeichern) pour
   // prouver que le detecteur voit. Cette regle-la se retourne contre elle-meme :
   // le jour ou un module RENDIT sa trace — verwaltung.urlaubSpeichern ecrit
@@ -214,7 +214,7 @@ describe("SPUR · A10 — une suppression sans proces verbal", () => {
 //  A13 · LA TRACE — ce qui DECIDE sans temoin.
 // ------------------------------------------------------------
 describe("SPUR · A13 — une decision sans temoin", () => {
-  // 03.09.2026 — WILFRID TRANCHE : « toutes les questions ont comme reponse ta
+  // 03.09.2026 — LE PROPRIÉTAIRE TRANCHE : « toutes les questions ont comme reponse ta
   // recommandation », et Q8 pour les deux helpers prives. La dette du 02.09
   // etait de DIX-HUIT decisions muettes, toutes verifiees sur la source, dans
   // leur propre corps. Ce qui en reste et pourquoi :
@@ -231,7 +231,7 @@ describe("SPUR · A13 — une decision sans temoin", () => {
   //  · EXCLUS PAR Q8, et pour toujours — notifications._setStatus et
   //    notifications._setStatusErstmals sont les deux helpers PRIVES du
   //    statut lu/accuse d'une cloche (souligne en tete = hors surface).
-  //    Wilfrid tranche : ILS NE TRACENT PAS ; la trace se pose chez leurs
+  //    le propriétaire tranche : ILS NE TRACENT PAS ; la trace se pose chez leurs
   //    appelants (bestaetigen, ablehnen). Les tracer ici ecrirait une ligne
   //    de Verlauf par cloche LUE — le journal deviendrait illisible, donc
   //    inutile, exactement le contraire de ce que le n°158 protege.
@@ -292,7 +292,7 @@ describe("SPUR · A13 — une decision sans temoin", () => {
         .toMatch(new RegExp(`^ {2}async ${oeffentlich}\\(`, "m"));
   });
 
-  // 02.09.2026 — decision de Wilfrid, les 245 : REPARE. Le module tenait un
+  // 02.09.2026 — decision de le propriétaire, les 245 : REPARE. Le module tenait un
   // historique prive (`verlauf: [...]` dans son propre enregistrement) et
   // n'atteignait jamais l'ecran Verlauf. Il importe et appelle desormais
   // logEreignis. Le banc garde ses DEUX mesures mot pour mot et cesse d'etre
@@ -338,7 +338,7 @@ describe("SPUR · la garde du n°158 et son perimetre", () => {
     expect(G).toContain("BEKANNT_VERWALTUNG");
   });
 
-  // 02.09.2026 — decision de Wilfrid, les 245 : la garde ⑦ du n°158 balaie
+  // 02.09.2026 — decision de le propriétaire, les 245 : la garde ⑦ du n°158 balaie
   // desormais TOUS les repositories de src/modules. Ce banc mesurait le
   // perimetre trop court ; il tient maintenant le perimetre ELARGI, et
   // rougira si quelqu'un le retrecit. Il remplace la regle du 15.08 qui ne

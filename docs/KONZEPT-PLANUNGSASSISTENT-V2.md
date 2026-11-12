@@ -1,6 +1,6 @@
 # Planungsassistent, version 2 : de la liste de candidats au plan proposé
 
-Wortlaut 306, 328 et 332 (01.10.2026). Wilfrid : « le planningsassistant nest pas optimiser et moderne...u dois l enmener ds une nouvelle dimension ». Cette version 2 fait foi dès qu'elle est acceptée. Elle garde tout ce que le moteur sait déjà faire (le classement des candidats, la porte qui interdit, la mesure du repos, la matrice des distances, la simulation) et change ce qu'on en voit et ce qu'on en fait.
+Wortlaut 306, 328 et 332 (01.10.2026). le propriétaire : « le planningsassistant nest pas optimiser et moderne...u dois l enmener ds une nouvelle dimension ». Cette version 2 fait foi dès qu'elle est acceptée. Elle garde tout ce que le moteur sait déjà faire (le classement des candidats, la porte qui interdit, la mesure du repos, la matrice des distances, la simulation) et change ce qu'on en voit et ce qu'on en fait.
 
 ## 1. Le constat, sur la capture du 01.10 à 19h14
 

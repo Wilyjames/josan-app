@@ -2,7 +2,7 @@
   "nr": "S90",
   "titre": "Der Master legt den Schalter um, während sechs Sitzungen leben",
   "verdikt": "VERT",
-  "motif": "Le terrain entier depend d'un geste GLOBAL interdit (basculer app:demoglobal, Wilfrid 04.09.2026 16h10) sur une base partagee avec 4 autres voies de mesure actives : ce geste n'a pas ete joue. Conformement a la regle 4 de cette vague (un scenario qui exige un reglage global se joue integralement pour le reste, cellule par cellule), deux actes reels ont ete joues a l'ecran sans jamais toucher au drapeau : (1) la porte 'Globale Demo' existe pour le master sur System-Health et son etat actuel est LU — 'Demo einschalten' visible, PAS 'AUSSCHALTEN' (drapeau OFF, sol conforme) ; (2) le bord nomme par le terrain a 20:32 ('Nadine tente de rallumer la demo : refuse, seul le master') a ete rejoue en VRAI sur le profil non-master 'chefin' (Geschaeftsfuehrung) : le groupe de menu SYSTEM (seule porte vers System-Health et la Demo globale) est ABSENT de son menu — refus mesure par absence de porte, jamais par simulation. Les 9 cellules du tableau d'impact qui decrivent l'effet du basculement lui-meme (les 6 sessions, Bestaetigung/Lohn intacts pendant le cycle, la trace de Verlauf 20:02/20:30, etc.) sont marquees non jouee : geste global, cellule par cellule, dans akte — aucune n'est SANS_MESURE pour le scenario entier.",
+  "motif": "Le terrain entier depend d'un geste GLOBAL interdit (basculer app:demoglobal, le propriétaire 04.09.2026 16h10) sur une base partagee avec 4 autres voies de mesure actives : ce geste n'a pas ete joue. Conformement a la regle 4 de cette vague (un scenario qui exige un reglage global se joue integralement pour le reste, cellule par cellule), deux actes reels ont ete joues a l'ecran sans jamais toucher au drapeau : (1) la porte 'Globale Demo' existe pour le master sur System-Health et son etat actuel est LU — 'Demo einschalten' visible, PAS 'AUSSCHALTEN' (drapeau OFF, sol conforme) ; (2) le bord nomme par le terrain a 20:32 ('Nadine tente de rallumer la demo : refuse, seul le master') a ete rejoue en VRAI sur le profil non-master 'chefin' (Geschaeftsfuehrung) : le groupe de menu SYSTEM (seule porte vers System-Health et la Demo globale) est ABSENT de son menu — refus mesure par absence de porte, jamais par simulation. Les 9 cellules du tableau d'impact qui decrivent l'effet du basculement lui-meme (les 6 sessions, Bestaetigung/Lohn intacts pendant le cycle, la trace de Verlauf 20:02/20:30, etc.) sont marquees non jouee : geste global, cellule par cellule, dans akte — aucune n'est SANS_MESURE pour le scenario entier.",
   "sonde": "scripts/v10/schirm/proben/s90-master-schalter-sitzungen.schirm.mjs",
   "akte": [
     {
@@ -23,7 +23,7 @@
       "akt": "cellule tableau d'impact : Demo-Modus (drapeau ON a 20:02, OFF a 20:30)",
       "bildschirm": "DiagnoseView + barre DEMO",
       "knopf": "-",
-      "gelesen": "non jouee : geste global — la Demo globale est interdite (Wilfrid, 04.09.2026), interrupteur partage avec 4 autres voies actives",
+      "gelesen": "non jouee : geste global — la Demo globale est interdite (le propriétaire, 04.09.2026), interrupteur partage avec 4 autres voies actives",
       "verdikt": "non joue : geste global"
     },
     {
@@ -76,7 +76,7 @@
       "verdikt": "non joue : geste global"
     },
     {
-      "akt": "cellule tableau d'impact : Verlauf (2 lignes 20:02 ON / 20:30 OFF, auteur Wilfrid)",
+      "akt": "cellule tableau d'impact : Verlauf (2 lignes 20:02 ON / 20:30 OFF, auteur le propriétaire)",
       "bildschirm": "VerlaufView reel 11.09",
       "knopf": "-",
       "gelesen": "non jouee : geste global",

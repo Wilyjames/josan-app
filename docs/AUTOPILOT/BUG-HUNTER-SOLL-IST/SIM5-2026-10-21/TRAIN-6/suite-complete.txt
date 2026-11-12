@@ -290,7 +290,7 @@ INCIDENTS, DANS L'ORDRE OÙ ILS SONT TOMBÉS
    ai signalés sans les trancher, parce que leur propriétaire n'est pas cette
    session de vérification et qu'un artefact n'est cohérent qu'à la tête depuis
    laquelle il a été engendré.
-   SUITE DONNÉE (ordre de Wilfrid, 21:10Z) : les DEUX artefacts de fond ont été
+   SUITE DONNÉE (ordre de le propriétaire, 21:10Z) : les DEUX artefacts de fond ont été
    RÉGÉNÉRÉS PAR LEUR OUTIL sur cette tête, jamais à la main, et committés
    (3fb16f77e) :
      docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
@@ -326,7 +326,7 @@ chaîne (étape c), jamais à la main — 13+/13− au total :
   JOUBAR-TABELLE.json, LESEPLAN-P5.json, LIENS-LAUF-4.json, LIENS-PLAN.json,
   PORTES-TABLES-LAUF-4.json, PROFIL-TAGE.json
 Aucune source, aucun test, aucun oracle, aucun réglage de serrure.
-Puis, sur ordre de Wilfrid (commit 3fb16f77e) : WORTLAUT-ABDECKUNG.md et
+Puis, sur ordre de le propriétaire (commit 3fb16f77e) : WORTLAUT-ABDECKUNG.md et
 src/diagnose/flex-zeilen.json, régénérés par leur outil (incident 5).
 
-PRODUCTION : au guichet, sur l'ordre de Wilfrid seul.
+PRODUCTION : au guichet, sur l'ordre de le propriétaire seul.

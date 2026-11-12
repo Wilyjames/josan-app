@@ -1,10 +1,10 @@
 # L'étalon du redessin (clause 311)
 
-Wilfrid, le 01.10.2026 : « tout ce qui a ete programmer depui lundi est tellement moche en design que ca soit sur l ordinateur ou sur e tel..tout ca doit etre redesigner d urgence... ».
+le propriétaire, le 01.10.2026 : « tout ce qui a ete programmer depui lundi est tellement moche en design que ca soit sur l ordinateur ou sur e tel..tout ca doit etre redesigner d urgence... ».
 
 Cette page dit ce qui fait qu'un écran de cette maison est beau, de façon **vérifiable**. Elle ne remplace pas `docs/DESIGN-PREMIUM.md`, qui reste la charte : elle en tire ce qui se décide en dessinant, et elle y ajoute ce que les écrans nés depuis lundi ont réellement raté, mesuré et non supposé.
 
-Deux choses la fondent. La charte, et **un écran que Wilfrid a approuvé aujourd'hui au navigateur** (« c top ») : l'en-tête du Baustellenkasten refait par la fenêtre 6 (`k2-head`, `482237e1`). Quand une règle ci-dessous est illustrée par cet écran, c'est dit.
+Deux choses la fondent. La charte, et **un écran que le propriétaire a approuvé aujourd'hui au navigateur** (« c top ») : l'en-tête du Baustellenkasten refait par la fenêtre 6 (`k2-head`, `482237e1`). Quand une règle ci-dessous est illustrée par cet écran, c'est dit.
 
 ---
 
@@ -94,7 +94,7 @@ Mesuré quatre fois le 01.10, par deux fenêtres :
 
 Sur le dernier, **deux** boutons pleine largeur coupaient en trois une rangée de onze, et la bornée a rendu **104 px de hauteur** à l'écran (269 → 165).
 
-**La décision (01.10) : on ne touche PAS la racine, on borne écran par écran.** Le prix d'un changement de racine, pour que Wilfrid puisse le peser : quinze écrans s'en servent à bon droit, et il faudrait les relire un par un. Le geste local tient en une ligne :
+**La décision (01.10) : on ne touche PAS la racine, on borne écran par écran.** Le prix d'un changement de racine, pour que le propriétaire puisse le peser : quinze écrans s'en servent à bon droit, et il faudrait les relire un par un. Le geste local tient en une ligne :
 
 ```css
 .ma-rangee > .btn-prim { width: auto; padding-left: var(--sp-4); padding-right: var(--sp-4); }

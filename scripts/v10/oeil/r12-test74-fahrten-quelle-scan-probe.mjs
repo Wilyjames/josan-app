@@ -19,7 +19,7 @@
 //     uppercase du CSS, et l'en-tete se lit « QUELLE ». La sonde soeur
 //     r12-test74-rejeu-lecture-probe.mjs avait deja paye cette lecon ; celle-ci
 //     la portait encore. La comparaison se fait desormais SANS CASSE.
-//  2) L'ECLUSE DU NAVIGATEUR (decision de Wilfrid du 29.08) manquait : ce
+//  2) L'ECLUSE DU NAVIGATEUR (decision de le propriétaire du 29.08) manquait : ce
 //     lanceur figurait a la liste gelee LANCEURS-SANS-ECLUSE.json parce qu'il
 //     est ne avant la regle. Cette liste "ne doit que retrecir" — il prend
 //     l'ecluse comme les lanceurs neufs, et la rend TOUJOURS (finally).

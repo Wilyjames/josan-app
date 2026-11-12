@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 — Wilfrid : « rien ne doit être redondant… corrige tous les
+//  27.10.2026 — le propriétaire : « rien ne doit être redondant… corrige tous les
 //  bugs ». L'Ist-Zeit se pose sur TROIS écrans — la Zeiterfassung, la
 //  Präsenz-Kontrolle (Durchführung, Lohn) et le Cockpit (bestätigen /
 //  ablehnen) — et ils passent tous par UNE porte, `istSetzen`. Mesuré : la

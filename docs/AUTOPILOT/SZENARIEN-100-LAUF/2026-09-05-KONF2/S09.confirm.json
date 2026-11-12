@@ -4,13 +4,13 @@
   "motif": "kein Bildschirm",
   "sonde": null,
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/09.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact ; ET « je ne veux absolument pas que tu rejoues les tests »",
+  "mandat": "ordre le propriétaire 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact ; ET « je ne veux absolument pas que tu rejoues les tests »",
   "akte": [
     {
       "akt": "Lecture du fichier de repariert[0] au depot (sans execution) : localisation et existence verifiees par lecture directe.",
       "bildschirm": "aucun — le « wo » de repariert[0] nomme uniquement src/modules/lohn/__tests__/agenten-szenario-S09-cent-sonntagabend.test.js, un banc VITEST (15 cas), jamais un composant ni une sonde SCHIRM (S09 n'est pas dans la liste des scenarios « sonde corrigee » S13/S14/S20/S21/S47/S48/S52/S54/S55/S64/S66/S67/S70/S71/S73/S75/S86/S94/S100)",
       "knopf": "aucun",
-      "gelesen": "le fichier existe au depot a l'emplacement nomme (confirme par lecture directe du systeme de fichiers). Le fix.json lui-meme (notes) dit : « Aucun fichier de src/ n'a ete modifie : la chaine de la paie de S09 est saine et le correcteur n'a pas trouve de defaut a reparer dedans. Ce qui a ete produit est un INSTRUMENT. » Aucun fichier de src/ n'a ete touche par cette correction — rien n'a pu changer a l'ecran, et l'ordre de Wilfrid interdit de rejouer le test pour verifier ses 15 cas.",
+      "gelesen": "le fichier existe au depot a l'emplacement nomme (confirme par lecture directe du systeme de fichiers). Le fix.json lui-meme (notes) dit : « Aucun fichier de src/ n'a ete modifie : la chaine de la paie de S09 est saine et le correcteur n'a pas trouve de defaut a reparer dedans. Ce qui a ete produit est un INSTRUMENT. » Aucun fichier de src/ n'a ete touche par cette correction — rien n'a pu changer a l'ecran, et l'ordre de le propriétaire interdit de rejouer le test pour verifier ses 15 cas.",
       "verdikt": "kein Bildschirm"
     }
   ],

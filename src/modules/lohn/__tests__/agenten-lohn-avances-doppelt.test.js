@@ -1,9 +1,9 @@
 // ============================================================
 //  Q5 · LE BANC DE L'INSTRUMENT QUI LIT LES AVANCES PARTIES DEUX FOIS.
 //
-//  03.09.2026 — WILFRID TRANCHE (Q5) : « aucun mois clos n'est retouche
+//  03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q5) : « aucun mois clos n'est retouche
 //  automatiquement ; les avances versees deux fois se LISENT par l'outil
-//  scripts/v10/balayage/avances-doppelt.mjs et Wilfrid tranche cas par cas ».
+//  scripts/v10/balayage/avances-doppelt.mjs et le propriétaire tranche cas par cas ».
 //  L'outil est ne le meme matin. Il n'avait AUCUN banc : un instrument de
 //  lecture sans banc est une opinion, et une opinion sur l'argent d'un homme
 //  n'a pas le droit de se dire preuve.
@@ -69,7 +69,7 @@ function sicherung({ antraege = [], kraftstoff = [], abschluss = {}, mitarbeiter
 const geschlossen = (abzuege) => ({
   status: "geschlossen",
   geschlossenAm: "2026-09-01T08:00:00.000Z",
-  geschlossenVon: "Wilfrid",
+  geschlossenVon: "le propriétaire",
   schnappschuss: { lohn: { abzuege } },
 });
 

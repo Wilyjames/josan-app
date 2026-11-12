@@ -195,7 +195,7 @@ describe("poser depuis le cloud · la chaine", () => {
   it("⑧ la production est une invocation separee, et le script ne pretend pas "
     + "verifier l'ordre", () => {
     //  On ne passe pas une autorisation en argument : la seule garde qui vaille
-    //  est l'ordre de Wilfrid dans la fenetre qui execute, et un script qui
+    //  est l'ordre de le propriétaire dans la fenetre qui execute, et un script qui
     //  ferait semblant de le verifier fabriquerait une fausse securite.
     const chaine = lire(CHAINE);
     expect(chaine).toMatch(/pruefen\|staging\|produktion/);

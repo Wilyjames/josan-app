@@ -153,7 +153,7 @@ describe("W4 · lecture des clés personnelles", () => {
     // (schreiben.abschluss ; notation : schreiben.durchfuehrung) ; les autres lisent la projection Dispo (non nulle).
     const RECHT = { "state:notation": "notation.daten_lesen", "state:fuhrpark": "fuhrpark.daten_lesen", "state:verwaltung": "verwaltung.daten_lesen" };
     for (const d of DISPO) for (const k of SCHLUESSEL) {
-      // DROITS-FUITES B2 (06.11.2026, décision de Wilfrid) : state:verwaltung ENTIÈRE seulement avec dokumente.medizinisch.select.
+      // DROITS-FUITES B2 (06.11.2026, décision de le propriétaire) : state:verwaltung ENTIÈRE seulement avec dokumente.medizinisch.select.
       const rechte = k === "state:notation" ? [RECHT[k], "schreiben.abschluss", "schreiben.durchfuehrung"]
         : k === "state:verwaltung" ? ["dokumente.medizinisch.select"] : [RECHT[k], "schreiben.abschluss"];
       const soll = k === "state:fuelreq" ? LEITSTAND.includes(d)

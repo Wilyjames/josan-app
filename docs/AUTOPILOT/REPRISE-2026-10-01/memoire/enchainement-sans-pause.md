@@ -14,7 +14,7 @@ tests — les wakes doivent être automatiques. »**
 **Why:** le contrat `#!josan-test-ultime` dit « exactly ONE tick per wake » et
 `ScheduleWakeup{delaySeconds: 90}`. Appliqué à la lettre, cela insère 90 s de
 temps mort entre chaque unité — sur les ~83 TESTs restants, c'est plusieurs
-heures d'attente pour rien, et Wilfrid voit la campagne s'arrêter au lieu
+heures d'attente pour rien, et le propriétaire voit la campagne s'arrêter au lieu
 d'avancer.
 
 **How to apply:** enchaîner les unités **dans le même tour** — clore un TEST

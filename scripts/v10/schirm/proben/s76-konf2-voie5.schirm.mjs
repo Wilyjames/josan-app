@@ -1,5 +1,5 @@
 // ============================================================
-//  06.09.2026 (nuit) — S76 · CONFIRMATION KONF2 (voie5). Ordre de Wilfrid
+//  06.09.2026 (nuit) — S76 · CONFIRMATION KONF2 (voie5). Ordre de le propriétaire
 //  (05.09, 19h50) : confirmer LA correction a l'ecran, pas rejouer le
 //  scenario ni lire son tableau d'impact entier.
 //
@@ -8,7 +8,7 @@
 //  STATISTIK > Rentabilität je Baustelle survit desormais a un
 //  rechargement complet — sessionStorage `PERIODE_MERK_KEY`
 //  (src/modules/statistik/logic.js + StatistikBereich.jsx). Deja confirme
-//  VERT une fois (2026-09-04/S76.confirm.json, voie4, 17/17). Wilfrid
+//  VERT une fois (2026-09-04/S76.confirm.json, voie4, 17/17). le propriétaire
 //  demande de RETESTER MEME les correctifs deja confirmes : ce passage
 //  rejoue la situation MINIMALE qui declenche cette ligne — rien de plus
 //  (aucune reconnaissance des ecrans voisins du tableau d'impact).
@@ -33,7 +33,7 @@ const lirePeriodSwitch = `() => {
 export const probe = {
   nom: "s76-konf2-voie5-confirmation",
   braucht: "sitzung",
-  origine: "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/S76.fix.json — confirmation KONF2, ordre de Wilfrid 19h50 (situation minimale de l'UNIQUE ligne repariert, pas le tableau d'impact)",
+  origine: "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/S76.fix.json — confirmation KONF2, ordre de le propriétaire 19h50 (situation minimale de l'UNIQUE ligne repariert, pas le tableau d'impact)",
   joue: async (page, o) => {
     if (!(await preambule(page, o, "S76-KONF2"))) return;
 

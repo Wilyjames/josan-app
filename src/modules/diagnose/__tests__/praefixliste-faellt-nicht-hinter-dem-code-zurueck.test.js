@@ -51,7 +51,7 @@ function quellDateien(dir, aus = []) {
  *  Cette expression cherchait « localStorage.setItem( », c'est à dire un
  *  NOM. Deux modules reçoivent leur magasin en PARAMÈTRE et écrivent
  *  « speicher.setItem(MERK_KEY, …) » ; ils étaient invisibles, et leurs
- *  clés sont ressorties sur l'écran de Wilfrid en « Schlüssel außerhalb
+ *  clés sont ressorties sur l'écran de le propriétaire en « Schlüssel außerhalb
  *  des Schemas ». Un garde qui surveille un nom se contourne sans le
  *  vouloir, par une bonne pratique : injecter son magasin rend un module
  *  testable, et le rendait muet ici.

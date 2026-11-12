@@ -107,7 +107,7 @@ export function selbstAntwortErlaubt(e, monday, now = new Date()) {
 }
 
 // ------------------------------------------------------------
-//  02.09.2026 — décision de Wilfrid, les 245 : LE MÊME JUGE À LA PORTE DE LA
+//  02.09.2026 — décision de le propriétaire, les 245 : LE MÊME JUGE À LA PORTE DE LA
 //  SEMAINE.
 //
 //  Ce que cela remplace : « la règle rétroactive du §3.4 vit UNIQUEMENT dans
@@ -322,7 +322,7 @@ export function legacyProjektion(week, name, statusMap) {
 /** Einsätze du MA encore à répondre (offen/pendeln) — « Ganze Woche
  *  bestätigen » ne prend QUE ceux-là (aligné sur la RPC woche_bestaetigen :
  *  un Schicht geändert se re-confirme individuellement, en connaissance). */
-//  07.11.2026 (hotfix Wilfrid) : une Schicht visible en lecture seule (semaine
+//  07.11.2026 (hotfix le propriétaire) : une Schicht visible en lecture seule (semaine
 //  passée non envoyée, ou datée depuis l'envoi) n'entre dans aucune liste du geste.
 const nurLesen = (week) => new Set((week && week.nurLesenIds) || []);
 export const offeneVon = (week, name, statusMap) => { const nl = nurLesen(week);

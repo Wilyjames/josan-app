@@ -113,9 +113,9 @@ describe("S48 · UNIT — « Führerschein abgelaufen seit <date> »", () => {
     const sp = fuehrerscheinSperre(fuehrerscheinStatus(SCHEIN_BRAUN, PARKPLATZ));
     expect(sp.grund).toBe("Führerschein abgelaufen");
     expect(sp.hinweis).toBe("Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.");
-    // RESSERRÉ 05.09.2026 — DÉCISION DE WILFRID n°26c-date (ENTSCHEIDUNGEN-26
+    // RESSERRÉ 05.09.2026 — DÉCISION DE LE PROPRIÉTAIRE n°26c-date (ENTSCHEIDUNGEN-26
     // §C). Le S48 avait corrigé l'ÉCRAN et laissé le DÉPÔT en ISO, en le disant
-    // ici. Wilfrid a tranché l'autre moitié : les quatre portes du dépôt disent
+    // ici. le propriétaire a tranché l'autre moitié : les quatre portes du dépôt disent
     // « abgelaufen seit <JJ.MM.AAAA> ». Le S48 est donc entier, et le même
     // homme lit la même date sur les deux surfaces.
     const txt = fuehrerscheinSperrText(SCHEIN_BRAUN, "Kai Braun", PARKPLATZ);
@@ -156,7 +156,7 @@ describe("S48 · ÉCRAN — le sheet du QR et la FÜHRERSCHEIN-DATENBANK", () =>
   // le toast APPELLE `fuehrerscheinDatumLabel(akte.gueltigBis)` — c'est-à-dire
   // qu'il recompose la date LUI-MÊME. Le mesureur KONF2 a lu ce que cette
   // recomposition produit : « Führerschein abgelaufen (30.06.2026) », alors que
-  // la décision de Wilfrid n°26c fixe « abgelaufen SEIT 30.06.2026 » et que le
+  // la décision de le propriétaire n°26c fixe « abgelaufen SEIT 30.06.2026 » et que le
   // dépôt la dit depuis le matin. Une date lisible ne suffit donc pas : il faut
   // LA phrase décidée, et une seule source pour les deux refus que le même
   // homme lit sur le même écran. L'attente est plus forte, pas plus faible.

@@ -5,7 +5,7 @@
  "niveau_preuve": "BROWSER_STAGING",
  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
  "t0": "2026-10-24T21:46:25.267Z",
- "ordre": "Wilfrid, 24.10 : « prouve la piste O3, les deux saisies rapprochées »",
+ "ordre": "le propriétaire, 24.10 : « prouve la piste O3, les deux saisies rapprochées »",
  "build_servi_pendant_cette_preuve": "index-Biw7pYda.js",
  "avertissement_bascule": "le staging a basculé pendant ma passe : contre-épreuve / geste / re-mesure du matin sur « index-Cj1OXjO1.js », cette preuve sur « index-Biw7pYda.js ». Le verdict ci-dessous ne vaut que pour ce dernier code.",
  "etat_de_la_donnee_a_la_fin": "RENDUE AU SOLL — catalogue 100 SI = 1, 150 SA = 2, les 5 sujets PASS",

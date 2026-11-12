@@ -248,7 +248,7 @@
           ],
           "K028": [
             {
-              "akt": "L'EN-TETE CONTRAIRE EST CORRIGE — `fahrzeugNutzungssperre` cite desormais la decision de Wilfrid ; LA SERRURE ELLE-MEME N'A PAS BOUGE D'UN CARACTERE (dixit le correcteur)",
+              "akt": "L'EN-TETE CONTRAIRE EST CORRIGE — `fahrzeugNutzungssperre` cite desormais la decision de le propriétaire ; LA SERRURE ELLE-MEME N'A PAS BOUGE D'UN CARACTERE (dixit le correcteur)",
               "bildschirm": "n/a — commentaire de code (src/modules/fuhrpark/logic.js, doctrine de `fahrzeugNutzungssperre`)",
               "knopf": "n/a",
               "gelesen": "ligne du registre : « LA SERRURE ELLE-MÊME N'A PAS BOUGÉ D'UN CARACTÈRE » — aucun comportement neuf distinct de K026/027/030 (deja lus a l'ecran ci-dessus)",

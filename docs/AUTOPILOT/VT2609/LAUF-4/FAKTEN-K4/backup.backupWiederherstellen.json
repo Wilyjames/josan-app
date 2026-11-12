@@ -11,9 +11,9 @@
       "BE|master|master-backup-mois-reouvert"
     ],
     "eingabe": {
-      "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
+      "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"le propriétaire\", keys: { … } }",
       "optionen": {
-        "wer": "Wilfrid Nya",
+        "wer": "le propriétaire",
         "schnappschuss": true
       }
     },
@@ -31,7 +31,7 @@
       "eingabe": {
         "obj": "une photo du 2026-11-30 (novembre encore ouvert), clé backup:admin_reset:latest ou un fichier téléchargé le 30.11",
         "optionen": {
-          "wer": "Wilfrid Nya",
+          "wer": "le propriétaire",
           "schnappschuss": true
         }
       },
@@ -71,7 +71,7 @@
         "typ": "backup_wiederhergestellt",
         "prioritaet": "wichtig",
         "titel": "Wiederherstellung",
-        "text": "{n} Schlüssel · {wochen} Wochen — Stand vom {erstelltAm} [— {k} Löschung(en) auf Wunsch sind wieder da und müssen erneut ausgeführt werden] — Wilfrid Nya",
+        "text": "{n} Schlüssel · {wochen} Wochen — Stand vom {erstelltAm} [— {k} Löschung(en) auf Wunsch sind wieder da und müssen erneut ausgeführt werden] — le propriétaire",
         "ziel": {
           "view": "verlauf"
         },
@@ -83,7 +83,7 @@
         "typ": "backup_wiederherstellung_abgebrochen",
         "prioritaet": "kritisch",
         "titel": "Wiederherstellung abgebrochen",
-        "text": "bei „{key}\" — {geschrieben} von {gesamt} Schlüsseln geschrieben — Wilfrid Nya",
+        "text": "bei „{key}\" — {geschrieben} von {gesamt} Schlüsseln geschrieben — le propriétaire",
         "ziel": {
           "view": "verlauf"
         },

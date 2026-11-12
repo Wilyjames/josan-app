@@ -3,7 +3,7 @@
 <!-- 03.09.2026 · nuit du 02-03.09, registre K-1452..K-1524 : 32 agents
      de mesure ont rapporte 245 defauts (73 graves confirmes), puis
      45 agents de reparation en ont repare la quasi-totalite. Le dossier
-     des regles K-1525 est clos par K-1542 (Wilfrid a retenu toutes les
+     des regles K-1525 est clos par K-1542 (le propriétaire a retenu toutes les
      recommandations). L'entree (43) du Wortlaut dit « SANS AGENTS » et
      reste VERBATIM : elle parlait des agents qui JOUENT la recette a la
      place de la mesure. Les agenten-* de cette nuit sont l'inverse —
@@ -59,7 +59,7 @@ la loi de METHODE : heritee par la doctrine du concept et les gardes de la v10, 
 (84) APRÈS LES PROFILS : 100 SCÉNARIOS « VIE QUOTIDIENNE » EN PLUS.
 (86) LA CAMPAGNE 27b S'ENCHAÎNE SANS S'ARRÊTER, JUSQU'À LA FIN.
 (87) BUDGET TOKENS SERRÉ — L'AUDIT CONTINUE EN MODE ÉCONOME.
-(88) LA NUIT DE L'AUDIT : TOUT FINIR PENDANT QUE WILFRID DORT.
+(88) LA NUIT DE L'AUDIT : TOUT FINIR PENDANT QUE LE PROPRIÉTAIRE DORT.
 (89) 100 % DES ANFORDERUNGEN, AUCUNE FONCTION INVISIBLE.
 (90) L'APP ENTRE EN UTILISATION DEMAIN — TOUT DOIT ÊTRE PRÊT AU RÉVEIL.
 (91) APRÈS TOUT LE RESTE : 100 SCÉNARIOS « RETRANCHEMENTS » DE PLUS.

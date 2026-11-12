@@ -6189,7 +6189,7 @@
         ]
       },
       "ohneVerriegelung": {
-        "was": "le geste passe POUR DE BON dans le mois clos, écriture prouvée, et aucune règle ne le prévoit : constat pour la liste de Wilfrid",
+        "was": "le geste passe POUR DE BON dans le mois clos, écriture prouvée, et aucune règle ne le prévoit : constat pour la liste de le propriétaire",
         "pforten": [
           "bestaetigung",
           "planung"
@@ -6306,7 +6306,7 @@
     ]
   },
   "monatsverriegelung": {
-    "_": "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire. Depuis le 28.10.2026 (Inhaber-Entscheid, EXT-05b) : une facture se rattache, se détache et se refuse AUSSI dans un mois de paie clos — la facture ne change aucun salaire — et la Zuordnung le note (`nach_abschluss`, Verlauf « nach Abschluss zugeordnet »).",
+    "_": "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de le propriétaire : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire. Depuis le 28.10.2026 (Inhaber-Entscheid, EXT-05b) : une facture se rattache, se détache et se refuse AUSSI dans un mois de paie clos — la facture ne change aucun salaire — et la Zuordnung le note (`nach_abschluss`, Verlauf « nach Abschluss zugeordnet »).",
     "datum": "2026-12-16",
     "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-16.woche3.json",
     "vorher": {

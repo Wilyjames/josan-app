@@ -8,7 +8,7 @@
 //  « Dimitri Deumeni » (fiche Stammdaten 0pufre4) et l'Excel écrit
 //  « Demeuni Prado Dimitri » ; la fusion a posé l'écriture de l'Excel. Sous ce
 //  nom, la paie, le Nachweis et la Doppelschicht ne retrouvent pas la fiche.
-//  Wilfrid, dans la boîte de question du 07.10 au soir : « Écrire « Dimitri
+//  le propriétaire, dans la boîte de question du 07.10 au soir : « Écrire « Dimitri
 //  Deumeni », le nom de sa fiche ».
 //
 //  CE QUE FAIT L'OUTIL, ET RIEN D'AUTRE : dans UNE semaine d'UN monde, chaque
@@ -134,7 +134,7 @@ async function main() {
       const eintrag = verlaufEintrag({
         aktion: "plan_name_korrigiert", ref: { tag: woche, maId: maId || null },
         details: `${treffer.length} Zelle(n) : « ${von} » → « ${nach} »`,
-        grund: "Wortlaut 414, relecture de la fusion — décision de Wilfrid du 07.10.2026",
+        grund: "Wortlaut 414, relecture de la fusion — décision de le propriétaire du 07.10.2026",
         vorher: von, nachher: nach,
       });
       const { neu } = eventlogAnhaengen(Array.isArray(jsonOderNull(log.value)) ? jsonOderNull(log.value) : [], eintrag);

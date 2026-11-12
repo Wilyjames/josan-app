@@ -2,7 +2,7 @@
 //  05.09.2026 (KONF2, voie1) — CONFIRMATION A L'ECRAN des correctifs S01,
 //  S02, S03 (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/{S01,S02,S03}.fix.json).
 //
-//  Ordre de Wilfrid (19 h 50) : ne PAS rejouer les scenarios, seulement
+//  Ordre de le propriétaire (19 h 50) : ne PAS rejouer les scenarios, seulement
 //  confirmer chaque ligne `repariert[]` a l'ecran. Ce fichier construit,
 //  pour chaque ligne, la situation MINIMALE qui la declenche :
 //

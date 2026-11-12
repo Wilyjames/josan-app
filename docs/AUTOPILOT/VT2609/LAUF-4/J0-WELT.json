@@ -8,7 +8,7 @@
     {
       "id": "fiches-120-vs-18",
       "classe": "M",
-      "fait": "Le bloc app:stammdaten (et la table mitarbeiter, qui lui est synchronisee) porte 120 fiches actives au lieu des 18 du monde VT2609 ; l'import FIT ELBA a ete joue le 09.10.2026 (journal : 102 'mitarbeiter_angelegt' le 2026-10-09 par Wilfrid ; photos backup:fit-elba-import 12:21 UTC et backup:fit-elba-nachtrag 13:19 UTC), mais la coordination mesure 104 lignes de mitarbeiter dont le created_at SQL vaut 2026-10-10 (requete rejouee le 12.10, cf. echeances_fiches_etrangeres.methode_de_mesure) ; nettoyees (20 retraits) seulement en PRODUCTION le soir du 09.10, jamais sur le staging.",
+      "fait": "Le bloc app:stammdaten (et la table mitarbeiter, qui lui est synchronisee) porte 120 fiches actives au lieu des 18 du monde VT2609 ; l'import FIT ELBA a ete joue le 09.10.2026 (journal : 102 'mitarbeiter_angelegt' le 2026-10-09 par le propriétaire ; photos backup:fit-elba-import 12:21 UTC et backup:fit-elba-nachtrag 13:19 UTC), mais la coordination mesure 104 lignes de mitarbeiter dont le created_at SQL vaut 2026-10-10 (requete rejouee le 12.10, cf. echeances_fiches_etrangeres.methode_de_mesure) ; nettoyees (20 retraits) seulement en PRODUCTION le soir du 09.10, jamais sur le staging.",
       "mesure": { "fiches_avant_import": 18, "fiches_aujourdhui": 120, "fiches_creees_par_import_created_at_10_10": 104, "ecart_non_instrui_par_ce_lot": "18+104=122 ne reconcilie pas exactement avec les 120 actives mesurees par K15 ; ecart de 2, cause non instruite" },
       "source": "SCHNAPPSCHUSS-STAGING-2026-10-12.json#tabellen.fiches (bloc:120, gilt:kv) ; D0-LAUF-4.json#monde_bouge_depuis_le_j0 (18 -> 120, journal 102 mitarbeiter_angelegt 2026-10-09) ; correction du 12.10 par la coordination (requete SELECT sur mitarbeiter.created_at, staging, lecture seule) : 104 lignes, pas 102, created_at du 10.10 pas du 09.10",
       "ecran_a_le_droit_de": "afficher les 120 fiches dans toute liste ou selecteur de personnel qui lit le bloc/la table sans filtrer par affectation reelle au monde VT2609 ; ce n'est PAS un defaut de l'app si ces 102 personnes apparaissent dans un selecteur de candidats."
@@ -39,7 +39,7 @@
     "classe": "M",
     "quoi": "Parmi les 104 fiches etrangeres au monde VT2609 (mitarbeiter.created_at du 2026-10-10), celles dont au moins une piece (state:verwaltung.maDokumente) a son ablaufAm dans la fenetre 2026-11-26 a 2026-12-16 : chacune produira une alerte/avis de cloche 'dokument_ablauf' que l'oracle du LAUF 4 doit attendre, sans quoi elle sera lue comme un defaut de l'app.",
     "mesure_precedente_M2": "M2-PHASE-E.md (11.10.2026) donnait une borne non itemisee : '7 pieces de ces nouvelles personnes expirent dans la fenetre'.",
-    "statut": "MESURE — debloque le 12.10.2026 par la session de coordination (local_40eb6e90), sur ordre explicite de Wilfrid (« joue les deux SELECT toi meme »). Lecture seule depuis le checkout principal (C:\\Users\\wilfr\\josan-app, .env deja present), staging uniquement, rien ecrit. La borne de M2 (« au moins 7 ») est confirmee EXACTE par cette mesure.",
+    "statut": "MESURE — debloque le 12.10.2026 par la session de coordination (local_40eb6e90), sur ordre explicite de le propriétaire (« joue les deux SELECT toi meme »). Lecture seule depuis le checkout principal (C:\\Users\\wilfr\\josan-app, .env deja present), staging uniquement, rien ecrit. La borne de M2 (« au moins 7 ») est confirmee EXACTE par cette mesure.",
     "compte_exact": 7,
     "fiches_distinctes": 7,
     "toutes_etrangeres_au_monde_vt2609": true,
@@ -55,7 +55,7 @@
     ],
     "forme_de_l_anonymisation": { "fiche": "fiche-f01..f07 (identifiant sequentiel ANONYME, jamais le mitarbeiterId/source_key reel ni un nom)", "type_piece": "le nom lu au catalogue dokumentTypen (jamais une valeur personnelle)", "echeance": "AAAA-MM-JJ (ablaufAm)" },
     "methode_de_mesure": {
-      "qui_et_quand": "session de coordination (local_40eb6e90), 12.10.2026, sur ordre de Wilfrid",
+      "qui_et_quand": "session de coordination (local_40eb6e90), 12.10.2026, sur ordre de le propriétaire",
       "ou": "checkout principal C:\\Users\\wilfr\\josan-app (deja .env) ; staging uniquement ; deux SELECT en lecture seule + un filtre Node, rien ecrit sur aucune base",
       "requete_jouee": [
         "-- 1) les fiches etrangeres au monde VT2609, par la bonne fenetre de created_at :",

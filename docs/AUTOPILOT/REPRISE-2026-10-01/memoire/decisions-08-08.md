@@ -1,6 +1,6 @@
 ---
 name: decisions-08-08
-description: Les quatre arbitrages de Wilfrid du 08.08.2026 qui closent les questions ouvertes de la campagne des 500 scénarios
+description: Les quatre arbitrages de le propriétaire du 08.08.2026 qui closent les questions ouvertes de la campagne des 500 scénarios
 metadata: 
   node_type: memory
   type: project

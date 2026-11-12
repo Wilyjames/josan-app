@@ -3,7 +3,7 @@
 //  R04 · REJEU DES « SAINS » — CE QUE LA LECTURE AVAIT CONCLU, LA MESURE
 //  LE REJOUE PAR LES PORTES REELLES.
 //
-//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Wilfrid). Trois cas de R04
+//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de le propriétaire). Trois cas de R04
 //  ont ete ecartes le 02-03.09 en LISANT le code : « scenario sans
 //  producteur », « premisse fausse », « le controle dit desormais l'inverse ».
 //  Un verdict rendu a la lecture n'est pas un verdict : chaque cas est ici

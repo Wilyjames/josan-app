@@ -1,6 +1,6 @@
 # Canal EXT-05 (Rechnungen / Abgleich / Erlös) — branche `claude/festive-johnson-l4o7yc`
 
-Agent de correction lancé depuis le second compte de Wilfrid, base `integration/r34` (`0440fc7d9`).
+Agent de correction lancé depuis le second compte de le propriétaire, base `integration/r34` (`0440fc7d9`).
 Ce fichier n'existe que parce que GitHub refuse un draft PR sans commit : il ne contient aucun code.
 
 ## Ligne d'état

@@ -3,7 +3,7 @@
 //  POSSIBLE.
 //
 //  « la signature du  bauüberwacher doit etre le plus simple possible...
-//  corrige stp et integre tout.. » (Wilfrid, CEO, 08.10.2026, 16 h 40).
+//  corrige stp et integre tout.. » (le propriétaire, CEO, 08.10.2026, 16 h 40).
 //
 //  CE QUE CE FICHIER EST. La loi pure du geste direct : quelle zone du
 //  document est celle du Bauüberwacher, ce qu'elle porte déjà, le motif

@@ -202,12 +202,12 @@ describe("269 · UNIT — le contrôle AVANT l'Überweisung, et sa trace", () =>
     expect(pruefungFehlt(p, "")).toBeNull();
   });
 
-  it("⑭ les seuils sont les exemples de la Chefin, tranchés par Wilfrid (Wortlaut 273) ; JOSAN peut les changer", () => {
+  it("⑭ les seuils sont les exemples de la Chefin, tranchés par le propriétaire (Wortlaut 273) ; JOSAN peut les changer", () => {
     expect(TANK_PRUEFUNG_STANDARD.tankAufmerksamkeitAbEuro).toBe(150);
     expect(TANK_PRUEFUNG_STANDARD.tankAufmerksamkeitAbTagen).toBe(2);
     // Wortlaut 273 ① : « Ils ne portent plus la marque Vorschlag ».
     expect(tankParameterMarken(null).every((m) => m.marke === "bestaetigt")).toBe(true);
-    expect(tankParameterMarken(null)[0].text).toBe("Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)");
+    expect(tankParameterMarken(null)[0].text).toBe("Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273)");
     const regeln = { tankAufmerksamkeitAbEuro: 500, bestaetigtAm: "2099-10-01", bestaetigtVon: "P-269-GF" };
     expect(tankParameter(regeln).tankAufmerksamkeitAbEuro).toBe(500);
     expect(tankParameterMarken(regeln)[0].text).toContain("P-269-GF");

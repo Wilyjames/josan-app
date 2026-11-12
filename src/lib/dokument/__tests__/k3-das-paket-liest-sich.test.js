@@ -51,7 +51,7 @@ const EINTRAG = {
 const manifestVon = (extra = {}) => nachweisPaketManifest({
   eintraege: [EINTRAG], ziel: ZIEL, ziele: [ZIEL, KASTEN],
   zeitraum: { von: "2026-10-05", bis: "2026-10-11" },
-  erstelltAm: "2026-10-07T01:30:00.000Z", erstelltVon: "Romuald Wilfrid Nya",
+  erstelltAm: "2026-10-07T01:30:00.000Z", erstelltVon: "Romuald le propriétaire",
   empreinten: { "f-1": { sha256: "a".repeat(64), stand: "geprueft" } },
   stand: { quelle: "datencenter", leserVersion: 3, gelesenAm: "2026-10-07T01:29:00.000Z", fehlendeQuellen: [] },
   ...extra,
@@ -66,7 +66,7 @@ describe("n°K3 · le document porte le manifeste, sans rien perdre", () => {
     expect(dok.untertitel).toContain("05.10.2026"); // R34 : la période se rend lisible, comme « Erstellt am »
     const meta = Object.fromEntries(dok.meta);
     expect(meta["Prüfsumme des Manifests"]).toBe("b".repeat(64));
-    expect(meta["Erstellt von"]).toBe("Romuald Wilfrid Nya");
+    expect(meta["Erstellt von"]).toBe("Romuald le propriétaire");
     expect(meta["Erstellt am"], "une date ISO se rend lisible").toBe("07.10.2026 03:30");
   });
 

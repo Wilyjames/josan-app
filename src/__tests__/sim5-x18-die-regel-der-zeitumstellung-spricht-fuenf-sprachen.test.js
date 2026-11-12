@@ -2,7 +2,7 @@
 //  SIM5 · ABW-X18-DST-01 · geste ③ — LA RÈGLE DU CHANGEMENT D'HEURE
 //  SE DIT EN SIX LANGUES, ET LE NOMBRE N'ENTRE PAS DANS LA CLEF.
 //
-//  CE QUI L'A FAIT NAÎTRE. Wilfrid a tranché le 21.10 au soir : la nuit
+//  CE QUI L'A FAIT NAÎTRE. le propriétaire a tranché le 21.10 au soir : la nuit
 //  du changement d'heure se compte en temps RÉELLEMENT ÉCOULÉ — la nuit
 //  du 24 au 25.10.2026 dure 25 heures, celle de fin mars 23, et cela
 //  vaut pour le repos comme pour la paie. Le geste ② (O1) écrit cette

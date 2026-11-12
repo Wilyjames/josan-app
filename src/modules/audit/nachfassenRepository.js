@@ -2,7 +2,7 @@
 //  LE MAGASIN DE LA RELANCE DU QM — `state:nachfassen`.
 //
 //  POURQUOI UN MAGASIN À PART, ET NON UN CHAMP DANS LA DEMANDE. C'est le
-//  cœur du lot, et ce n'est pas un détail de rangement. Wilfrid a donné au
+//  cœur du lot, et ce n'est pas un détail de rangement. le propriétaire a donné au
 //  QM la LECTURE des deux files et le droit de POINTER (§0 bis l.280,
 //  21 h 05) — pas celui d'écrire les demandes. Or écrire `nachgefasstAm`
 //  DANS un Antrag ou DANS une Tankanfrage, c'est écrire dans `state:antraege`

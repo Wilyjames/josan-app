@@ -152,7 +152,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
   );
 }
 
-/** RÉCAPITULATIF DE LA SEMAINE (complément 2 de Wilfrid) : semaine courante (faits) et suivante (besoin anticipé).
+/** RÉCAPITULATIF DE LA SEMAINE (complément 2 de le propriétaire) : semaine courante (faits) et suivante (besoin anticipé).
  *  Les € suivent P023-D1 (kfGeldMaske : interrupteur AUS ; AN, l'Einsatzleitung lit « ••• »). */
 function WochenRueckblick({ wochen, bedarf, data, fp, mitarbeiter, drole = "" }) {
   const lt = useLeitstand({ enabled: true });

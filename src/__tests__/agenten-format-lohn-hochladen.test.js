@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC · FORMATAGE — « LOHNABRECHNUNG HOCHLADEN » (04.09.2026, 17 h 20)
 //
-//  Wilfrid, en regardant l'ecran : « LOHNABRECHNUNG HOCHLADEN : la date
+//  le propriétaire, en regardant l'ecran : « LOHNABRECHNUNG HOCHLADEN : la date
 //  n'entre pas dans le cadre. »
 //
 //  Ce qui etait pose : `.lohn-form` etait une grille FIGEE a quatre

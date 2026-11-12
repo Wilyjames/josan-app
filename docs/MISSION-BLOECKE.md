@@ -1,4 +1,4 @@
-# MISSION EN 28 BLOCS — texte de Wilfrid, 04.08.2026 (Wortlaut 48)
+# MISSION EN 28 BLOCS — texte de le propriétaire, 04.08.2026 (Wortlaut 48)
 
 > Archivé TEL QUEL. Cette mission définit la MÉTHODE de travail :
 > un bloc à la fois, inspection d'abord, preuve avant d'avancer,
@@ -149,7 +149,7 @@ Chaque Verlauf doit contenir une date et une heure complètes.
 
 ## Permissions
 
-> AMENDEMENT du 04.08.2026 (Wortlaut 52, ordre de Wilfrid) : « non tu
+> AMENDEMENT du 04.08.2026 (Wortlaut 52, ordre de le propriétaire) : « non tu
 > modifie cette partie..tu dois considerer tout les module qui sont dans
 > l application meme le statistiker , unterkunft , etc..tout les
 > modules..au minimum u respecte tout les modules »
@@ -906,7 +906,7 @@ Termine et teste ce bloc avant le bloc 16.
 
 # BLOC 15b — TEMPLATES / PDF DU NACHWEIS (ajouté le 04.08.2026, Wortlaut 66)
 
-> Texte de Wilfrid, mot à mot : « voici par exemple un template pour un
+> Texte de le propriétaire, mot à mot : « voici par exemple un template pour un
 > mitarbeiter..c est comme ca que ca doit etre rempli..comprend cela en
 > profondeur prceque tu dois le remplir de cette facon.. ajoute un block
 > uniquement pour les template..pdf..t dois vraiment comprendre comment le
@@ -1354,10 +1354,10 @@ Termine et teste ce bloc avant le bloc 28.
 
 # BLOC 27b — OPTIMISATION DE CHAQUE MODULE (Wortlaut 58, repositionné par Wortlaut 59 : à la fin, avant le bloc final ; précisé par Wortlaut 79)
 
-> Texte de Wilfrid, mot à mot : « et ajoute comme block sivant  l optimisation
+> Texte de le propriétaire, mot à mot : « et ajoute comme block sivant  l optimisation
 > de chaque module. en frontend comme backend »
 
-> Précision de Wilfrid du 05.08.2026, mot à mot (Wortlaut 79) : « pour
+> Précision de le propriétaire du 05.08.2026, mot à mot (Wortlaut 79) : « pour
 > optimiser chaque menu tu connais le concept general de l app..tu connais
 > tout les anforderung en detail de chaque module..tu dois optimiser et te
 > rassurer que tout les modules fonctionnent normalement..s il ya pas de
@@ -1385,7 +1385,7 @@ Termine et teste ce bloc avant le bloc 28 (le bloc final).
 
 # BLOC 27c — GLOBALE DEMO : LE SITE ENTIER, SANS TRACE (ajouté le 04.08.2026, Wortlaut 68)
 
-> Texte de Wilfrid, mot à mot : « ajouteun autre block dans le globale demo
+> Texte de le propriétaire, mot à mot : « ajouteun autre block dans le globale demo
 > lesite doit fonctionner comme si cetait normal..mais les changement ne
 > zahlen que innerhalb la demo. le globale demo doit servir a tester tout le
 > site dansles conditions normales..juste que les changements ne seront pas
@@ -1513,7 +1513,7 @@ Commence maintenant par le BLOC 1 uniquement.
 
 # BLOC 29 — PDF DU MITARBEITERVERLAUF (ajouté le 04.08.2026)
 
-> Wortlaut de Wilfrid, mot à mot :
+> Wortlaut de le propriétaire, mot à mot :
 
 « dans mitarbeiterverlauf je t ai dit que tu devais changer le template..lorsque l on tellecharge le pdf du lohn d un mitarbeiter ca doit utiliser ce template ci..tu doit comprendre comment le remplir....ca doit correspondre a la planification »
 

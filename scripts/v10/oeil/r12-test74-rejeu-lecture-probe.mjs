@@ -53,7 +53,7 @@ import { chromePfad, klickText, wartenAufMenue, warten } from "../gemeinsam.mjs"
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
 
-// L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid) manquait a CETTE sonde :
+// L'ECLUSE DU NAVIGATEUR (29.08, decision de le propriétaire) manquait a CETTE sonde :
 // elle est nee 19 minutes APRES la regle (banc src/__tests__/v10.ecluse-navigateur.test.js,
 // commit ebaf1bdd 14:20 ; cette sonde ed3682d4 14:39), donc hors du gel des 70
 // lanceurs anciens — le banc l'a nommee, et la suite entiere rougissait avec elle,

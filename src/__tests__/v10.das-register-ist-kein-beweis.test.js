@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · LE REGISTRE DE MIGRATIONS N'EST PAS UNE PREUVE.
 //
-//  12.09.2026, ordre de Wilfrid : « avant ça je voudrais d'abord faire toutes
+//  12.09.2026, ordre de le propriétaire : « avant ça je voudrais d'abord faire toutes
 //  les migrations des tables ».
 //
 //  CE QUE LA MESURE A TROUVÉ. La garde des migrations disait « 2 migrations du

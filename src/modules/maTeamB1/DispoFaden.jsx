@@ -17,7 +17,7 @@ import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js";
 import I from "./Ikon.jsx"; import { activeLocale } from "../../i18n.js";
 import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut
 import TeamVollbildKnopf from "./TeamVollbild.jsx"; import { useTeamEntwurf } from "./teamEntwurf.js";
-import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
+import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (le propriétaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 import { msgZitat, zitatLesen, zuZitat } from "../chat/msgZitat.js";   // 09.11 KOMM-12 : répondre à un message précis
 import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
@@ -74,7 +74,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     <div className="mx-chat mx-team-dispo" data-anker="ma-team-b1.dispo" style={{ "--c": g.farbe }}>
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" aria-label={tt("Zurück")} onClick={onZurueck}><I d={ZURUECK} /></button>
-        {/* FIX-TEAM 09.11 (ordre de Wilfrid : une émoticône par Abteilung, plus d'initiales) : la Disposition de la table partagée */}
+        {/* FIX-TEAM 09.11 (ordre de le propriétaire : une émoticône par Abteilung, plus d'initiales) : la Disposition de la table partagée */}
         <span className="mx-cav lg" data-ikone={g.motiv} style={{ "--c": g.farbe }}><I d={g.pfad} /></span>
         <span className="mx-tx"><b>{tt("Disposition")}</b><small>{tt(TOPICS[topic])}</small></span>
         {vb && <TeamVollbildKnopf {...vb} tt={tt} stelle="fil" />}
@@ -85,7 +85,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
             minute des 30 min, droits, langue). Les gestes des bulles ne lisent que cela. Banc : __tests__/lot-m-dispo-frappe.test.jsx */}
         {useMemo(() => (faden.length ? faden.map((m, i) => (
           <Fragment key={m.id}>
-          {/* 09.11 (Wilfrid : « plus premium ») : un séparateur par jour, et « Disposition » une fois par série, pas sur chaque bulle */}
+          {/* 09.11 (le propriétaire : « plus premium ») : un séparateur par jour, et « Disposition » une fois par série, pas sur chaque bulle */}
           {tagVon(m.ts) !== (i ? tagVon(faden[i - 1].ts) : "") && <div className="mx-tag-trenner" data-anker="ma-team-b1.dispo-tag">{tagWort(m.ts, jetzt)}</div>}
           <div className={m.from === "ma" ? "mx-bm me mx-me" : "mx-bm"} data-m={m.id}>
             {m.from === "dispo" && (i === 0 || faden[i - 1].from !== "dispo" || tagVon(faden[i - 1].ts) !== tagVon(m.ts)) && <span className="mx-who">{tt("Disposition")}</span>}

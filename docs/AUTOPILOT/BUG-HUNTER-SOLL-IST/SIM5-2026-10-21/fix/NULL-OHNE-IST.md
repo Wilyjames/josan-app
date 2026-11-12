@@ -129,11 +129,11 @@ Le verdict sujet par sujet, sur les pièces de Lohn, est dans
 
 ---
 
-## 23.10, fin : WILFRID A TRANCHÉ, ET LA PHRASE EST REPOSÉE
+## 23.10, fin : LE PROPRIÉTAIRE A TRANCHÉ, ET LA PHRASE EST REPOSÉE
 
 La question de doctrine que je laissais ouverte ci-dessus — *faut-il encore payer
 sur le plan quand le relevé obligatoire manque ?* — est **fermée**. Mot de
-Wilfrid, relayé par la principale :
+le propriétaire, relayé par la principale :
 
 > « Oui : sans Istzeit, la journée se paie sur le plan, avec l'avertissement
 > "Istzeit manquante" sur le Stundenzettel. »

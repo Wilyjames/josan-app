@@ -1,6 +1,6 @@
 // ============================================================
 //  28.10.2026 · EXT-15 — migration 20261030150000 : BÜRO-PERSONAL AUCH FÜR LOHN
-//  (ordre Wilfrid 28.10 « oui, même au lohn » ; Koordinator PR #25 09:44Z).
+//  (ordre le propriétaire 28.10 « oui, même au lohn » ; Koordinator PR #25 09:44Z).
 //
 //  Rot ohne die Migration (EXT15_OHNE=1 spielt sie nicht, die Erwartungen
 //  bleiben dieselben) : lohn legt eine

@@ -6,7 +6,7 @@
 //  les TROIS lignes de `repariert[]`, pour UNE seule et même cause — aucun
 //  Antrag Vorschuss du témoin n'a pu être déposé (le compte du témoin
 //  P-KETTE-MA2-V5 n'a jamais existé : `admin-accounts` a répondu 400 puis 401,
-//  défaut déjà nommé et déjà réservé à Wilfrid, décision 28). Précondition
+//  défaut déjà nommé et déjà réservé à le propriétaire, décision 28). Précondition
 //  d'écran inatteignable — pas une valeur fausse lue. Les trois mécanismes du
 //  fix du 04.09 tiennent toujours AU BANC : `agenten-szenario-s30-vorschuss-
 //  tor-und-monat.test.js`, 12/12 verts au moment de ce passage. Ce banc-ci ne

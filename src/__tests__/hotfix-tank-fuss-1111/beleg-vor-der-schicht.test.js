@@ -1,4 +1,4 @@
-// HOTFIX 11.11 (Wilfrid, capture 14:42) : Anfrage « angenommen », 85,00 € freigegeben et ausgezahlt, Schicht DEMAIN (Do 12.11) —
+// HOTFIX 11.11 (le propriétaire, capture 14:42) : Anfrage « angenommen », 85,00 € freigegeben et ausgezahlt, Schicht DEMAIN (Do 12.11) —
 // la feuille Detail n'offrait plus « Beleg senden » : belegNochNichtFaellig rendait belegFehlt faux, donc belegModus null.
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { belegModus } from "../../modules/maB3/tankBeleg.js";

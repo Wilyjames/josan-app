@@ -52,7 +52,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 const journal = () => verlaufListe("kraftstoff");
@@ -258,7 +258,7 @@ describe("R03 · A13 — les quatre portes d'argent du territoire laissent leur 
       const { tx } = await bisZurSchuld();
       const bw = await kraftstoffRepository.vorschussFehlend(
         { transaktionId: tx.id, grund: "Schicht storniert, Geld nicht zurueck" },
-        "Wilfrid", "kraftstoff");
+        "le propriétaire", "kraftstoff");
       expect(bw.betrag, "la dette doit etre NEGATIVE au compte de l'homme").toBe(-40); // 27.10.2026 (audit défaut 1) : le Beleg de 40 € a déjà porté −10 € — seul le reste (−40) s'écrit, la dette totale vaut les 50 € reçus
       const e = await eintragVon("vorschuss_fehlend", tx.id);
       expect(e, "50,00 EUR portes au debit sans une ligne").toBeTruthy();
@@ -270,10 +270,10 @@ describe("R03 · A13 — les quatre portes d'argent du territoire laissent leur 
     async () => {
       const { tx } = await bisZurSchuld();
       await expect(kraftstoffRepository.belegverlustErfassen(
-        { transaktionId: tx.id, grund: "" }, "Wilfrid", "kraftstoff"))
+        { transaktionId: tx.id, grund: "" }, "le propriétaire", "kraftstoff"))
         .rejects.toThrow(/Grund ist Pflicht/);
       const v = await kraftstoffRepository.belegverlustErfassen(
-        { transaktionId: tx.id, grund: "Bon im Regen zerstoert" }, "Wilfrid", "kraftstoff");
+        { transaktionId: tx.id, grund: "Bon im Regen zerstoert" }, "le propriétaire", "kraftstoff");
       const e = await eintragVon("belegverlust", tx.id);
       expect(e, "une perte reconnue sans ligne de journal").toBeTruthy();
       expect(e.grund).toBe("Bon im Regen zerstoert");

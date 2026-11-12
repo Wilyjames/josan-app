@@ -1,6 +1,6 @@
 // ============================================================
 //  LAUF 4 · TÉMOIN — TROIS PORTES RÉAPPRENNENT LE VERROU DU MOIS
-//  (18.10.2026, train 4, colonne PRÜFSTAND, ordre de Wilfrid : « répare les 5
+//  (18.10.2026, train 4, colonne PRÜFSTAND, ordre de le propriétaire : « répare les 5
 //  verrous du mois troués maintenant, avec témoins et mesure »).
 //
 //  L'INSTRUCTION DES CINQ a rendu trois vrais trous et deux fausses

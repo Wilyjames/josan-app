@@ -34,7 +34,7 @@
 //
 //  CE QUE CE BANC NE TOUCHE PAS. Le verrou du mois ne juge que le DÉBUT de la
 //  période (constat n°466) : réparer cela resserre un refus d'argent et
-//  appartient à Wilfrid, pas à ce banc. Ici, rien n'est refusé de plus et
+//  appartient à le propriétaire, pas à ce banc. Ici, rien n'est refusé de plus et
 //  rien n'est permis de plus : une donnée utilisée est écrite.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
@@ -89,7 +89,7 @@ const lotZuordnen = (extra = {}) => rechnungRepository.zeitraumZuordnen({
 beforeEach(() => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];
   GESENDET.length = 0;
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 // ------------------------------------------------------------
@@ -213,7 +213,7 @@ describe("④ Ce que la correction ne doit PAS changer", () => {
   });
 
   // 28.10.2026 · EXT-05b — CLAUSE ADAPTÉE, datée. Le constat n°466 a été
-  // tranché par Wilfrid (Inhaber-Entscheid du 28.10.2026, Koordinator PR #6) :
+  // tranché par le propriétaire (Inhaber-Entscheid du 28.10.2026, Koordinator PR #6) :
   // plus de verrou, un Vermerk qui lit le début, la FIN et le Kasten. Ce que
   // cette clause gardait reste vrai : la correction D2 (le Zeitraum du lot)
   // ne touche pas à la règle du mois. Avant : trois appels de

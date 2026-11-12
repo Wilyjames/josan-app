@@ -1,6 +1,6 @@
 // ============================================================
 //  BANC n°486 — LE GARDE QUI N'ÉTAIT ARMÉ QU'AU DÉPLOIEMENT.
-//  Lot K8 du LAUF 4, 12.10.2026, ordre de Wilfrid (« corrige »).
+//  Lot K8 du LAUF 4, 12.10.2026, ordre de le propriétaire (« corrige »).
 //
 //  CE QUI A ÉTÉ MESURÉ. `scripts/githooks/pre-commit` est le crochet du n°298
 //  et du n°340 : il refuse un numéro en doublon dans les registres du Wortlaut
@@ -187,7 +187,7 @@ describe("n°486 · l'armage vit DANS le dépôt, plus seulement dans la chaîne
     //  c'est pour ça qu'elle rougissait chez l'une et restait verte chez
     //  l'autre. Elle exigeait la CHAÎNE `"scripts/githooks"`, alors que
     //  `git config --get core.hooksPath` rend selon la machine un chemin
-    //  ABSOLU — chez Wilfrid `C:\Users\wilfr\josan-app\scripts\githooks`.
+    //  ABSOLU — chez le propriétaire `C:\Users\wilfr\josan-app\scripts\githooks`.
     //  Le dépôt y est pourtant armé exactement pareil. Un banc qui rougit
     //  chez quiconque travaille en worktree, ou sous un autre système, ne
     //  mesure plus le dépôt : il accuse un lot innocent.

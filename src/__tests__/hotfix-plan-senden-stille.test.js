@@ -1,7 +1,7 @@
 // ============================================================
 //  HOTFIX · LA PLANIFICATION NE SONNE PLUS, LE BOUTON SONNE UNE FOIS.
 //
-//  Ordre de Wilfrid, 24.10.2026, verbatim : « pour le bouton c'est urgent ça
+//  Ordre de le propriétaire, 24.10.2026, verbatim : « pour le bouton c'est urgent ça
 //  doit changer en production le plus rapidement possible... et ensuite comment
 //  activer ça ? comment activer la planification sans notif et ensuite envoyer
 //  par ce bouton... ça doit être clair pour le einsatzleiter c'est un hotfix ».
@@ -154,7 +154,7 @@ describe("HOTFIX ③ — le compteur dit vrai", () => {
   //  et cette autorité-là répond STRICTEMENT PLUS : `zuSenden = offen +
   //  veraltet`. `offen` = n'a jamais reçu — c'est tout ce que calcule
   //  `offeneEmpfaenger`. `veraltet` = A REÇU, PUIS LE PLAN A BOUGÉ, et c'est
-  //  le troisième ordre de Wilfrid sur ce même geste : « il doit avoir un
+  //  le troisième ordre de le propriétaire sur ce même geste : « il doit avoir un
   //  système d'assistance qui lui rappelle qu'une modification qu'il a faite
   //  n'a pas encore été envoyée. »
   //

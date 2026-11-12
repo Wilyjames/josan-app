@@ -23,7 +23,7 @@
 //  CE QUE CE BANC NE PRETENDAIT PAS, ET QUI A ETE TRANCHE DEPUIS :
 //  `fahrzeugAnfragen` ne portait aucun `fahrzeugId` (voir n390) — la « 1
 //  demande de vehicule » du tableau d'impact n'etait donc comptable d'aucun
-//  vehicule. La question, remontee a Wilfrid le 05.09 au matin, est
+//  vehicule. La question, remontee a le propriétaire le 05.09 au matin, est
 //  redescendue le meme jour : la demande peut nommer sa voiture, et celle qui
 //  la nomme est comptee (`offeneAnfragen`) puis FERMEE avec le motif
 //  « Fahrzeug entfernt » — jamais detruite. Voir le dernier test de ce
@@ -72,7 +72,7 @@ const kopie = () => JSON.parse(JSON.stringify(ETAT));
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
   await sSet(FUHRPARK_KEY, kopie());
 });
 
@@ -143,7 +143,7 @@ describe("S46 — annonce et trace ne peuvent plus se contredire", () => {
     // Ce que l'homme lit avant de taper LOESCHEN.
     const angekuendigt = fahrzeugKaskadeUmfang(kopie(), "FZ-412");
 
-    await fuhrparkRepository.loeschen("FZ-412", "Wilfrid", { grund: "Banc: geprüfte Löschung" });
+    await fuhrparkRepository.loeschen("FZ-412", "le propriétaire", { grund: "Banc: geprüfte Löschung" });
 
     const log = await verlaufListe();
     const zeile = log.find((l) => l.aktion === "fahrzeug_geloescht");
@@ -155,24 +155,24 @@ describe("S46 — annonce et trace ne peuvent plus se contredire", () => {
     expect(g.fahrzeuge).toBe(1);
     // n°129 : la suppression NOMME son objet ET son auteur.
     expect(g.kennzeichen).toBe("P-FZ-HAN-JS-412");
-    expect(zeile.akteur).toBe("Wilfrid");
+    expect(zeile.akteur).toBe("le propriétaire");
   });
 
   it("la cible reste nommee en clair, jamais un UUID (le VERT mesure a l'ecran tient)", async () => {
-    await fuhrparkRepository.loeschen("FZ-412", "Wilfrid", { grund: "Banc: geprüfte Löschung" });
+    await fuhrparkRepository.loeschen("FZ-412", "le propriétaire", { grund: "Banc: geprüfte Löschung" });
     const zeile = (await verlaufListe()).find((l) => l.aktion === "fahrzeug_geloescht");
     expect(zeile.vorher).toBe("P-FZ-HAN-JS-412");
   });
 
   it("un id inconnu n'annonce rien et ne touche rien", async () => {
-    const r = await fuhrparkRepository.loeschen("FZ-NICHT-DA", "Wilfrid", { grund: "Banc: geprüfte Löschung" });
+    const r = await fuhrparkRepository.loeschen("FZ-NICHT-DA", "le propriétaire", { grund: "Banc: geprüfte Löschung" });
     expect(r.geloescht).toBe(false);
     expect(fahrzeugKaskadeZeilen(fahrzeugKaskadeUmfang(kopie(), "FZ-NICHT-DA"))).toEqual([]);
   });
 
   // RESSERRE LE 05.09.2026 — LA QUESTION DE FOND EST REVENUE TRANCHEE. Ce banc
   // figeait un EMPECHEMENT (« une Anfrage n'a pas de fahrzeugId ») en disant
-  // lui-meme que la question etait remontee a Wilfrid. Elle est redescendue :
+  // lui-meme que la question etait remontee a le propriétaire. Elle est redescendue :
   // voie (a) du rendu 46.fix.json — une demande peut NOMMER son vehicule ;
   // celle qui le nomme est comptee dans la boite et FERMEE a la suppression.
   // La clause defendue ici ne se desarme pas, elle se durcit :

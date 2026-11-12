@@ -14,7 +14,7 @@
 //      ORIGINAUX INTACTS |
 //
 //  et il range, tout aussi verbatim, parmi ses SIGNATURES D'ÉCHEC : « les
-//  pièces classées disparaissent avec le chantier ». La décision de Wilfrid
+//  pièces classées disparaissent avec le chantier ». La décision de le propriétaire
 //  du 05.09 (16 h) la tranche en un mot : « S77 — les pièces d'un chantier
 //  supprimé passent `archiviert` au Datencenter ».
 //
@@ -270,7 +270,7 @@ describe("S77 · les pièces d'un chantier supprimé passent archiviert, elles n
     // (App.jsx, `clearWeeks`) est un autre geste : une remise à zéro de
     // l'import, dont la boîte promet en toutes lettres que les Dateien partent
     // et qui exige le mot écrit. On ne retourne pas cette promesse dans le dos
-    // de celui qui l'a lue — la question part à Wilfrid.
+    // de celui qui l'a lue — la question part à le propriétaire.
     await sol();
     const p = baustellenLoeschplan([mkWeek()], { alles: true });
     const audit = await baustelleSidecarsLoeschen(p, { wer: "Administration", grund: "Gesamte Einsatzplanung entfernt" });

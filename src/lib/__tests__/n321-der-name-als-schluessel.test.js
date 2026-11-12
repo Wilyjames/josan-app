@@ -61,7 +61,7 @@
 //  strictement inchangée (`clean`) : aucune règle métier inventée.
 //
 //  CE QU'IL NE FAIT PAS : la CASSE reste distincte. L'élargir serait une
-//  décision de Wilfrid — c'est la question `Q15`, ouverte et gelée. Ce banc
+//  décision de le propriétaire — c'est la question `Q15`, ouverte et gelée. Ce banc
 //  ASSERTE ce gel (⑬), comme le n°320 avant lui.
 //
 //  Invariants : TIME (onze semaines d'heures rendues invisibles), IDENTITY
@@ -337,7 +337,7 @@ describe("n°321 · UNIT ⑥⑦ — le Lohn-Monat : UNE ligne, et l'argent au ce
   });
 
   it("⑬ L'ANCIENNE LIMITE EST TOMBÉE : une casse, UN homme, UNE ligne de paie (n°345, Wortlaut 169)", () => {
-    // Ce cas assertait « la casse reste distincte ». Wilfrid a tranché le
+    // Ce cas assertait « la casse reste distincte ». le propriétaire a tranché le
     // 26.08 (Q15, branche a) : les deux écritures fusionnent en UNE ligne,
     // et l'argent ne se coupe plus en deux.
     expect(namensSchluessel("t14-ma-b"), "169 : même clé").toBe(namensSchluessel(KANON));

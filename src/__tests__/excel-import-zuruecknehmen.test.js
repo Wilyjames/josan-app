@@ -4,7 +4,7 @@
 //
 //  UNIT : signature d'une semaine, plan du retrait, refus, photo, Verlauf.
 //  KETTE : le monde mesuré en production le 16.09 (forme réduite) traverse
-//  le plan de bout en bout — par DÉFAUT (l'ordre de Wilfrid) les deux
+//  le plan de bout en bout — par DÉFAUT (l'ordre de le propriétaire) les deux
 //  semaines sont vidées, l'entrée d'import retirée, les rappels et retours
 //  WhatsApp de ces semaines partis ; sous --wiederaufbau, 07.09 revient du
 //  classeur du 14.09, le témoin 31.08 est relu identique, et 07.09 garde ses
@@ -94,7 +94,7 @@ describe("wochenSignatur — la semaine telle que le magasin la stocke", () => {
   });
 });
 
-describe("rueckbauPlan — KETTE par DÉFAUT : l'ordre de Wilfrid, les deux semaines vidées", () => {
+describe("rueckbauPlan — KETTE par DÉFAUT : l'ordre de le propriétaire, les deux semaines vidées", () => {
   const plan = rueckbauPlan(weltGemessen());
   it("ne refuse rien, et ne relit pas le témoin (rien n'est reconstruit)", () => {
     expect(plan.verweigert).toEqual([]);
@@ -271,9 +271,9 @@ describe("la photo, le Verlauf, les drapeaux", () => {
       schluessel: { "plan:week:07.09-13.09.26": { value: "{…}", version: 24 }, "app:stammdaten": { value: "{}", version: 2092 } } });
     expect(() => photoBauen({ welt: "prod", grund: "t", schluessel: ["state:x"], gelesen })).toThrow(/state:x n'a pas été lue/);
   });
-  it("l'entrée du Verlauf a la forme de logEreignis, acteur Wilfrid, domaine plan", () => {
+  it("l'entrée du Verlauf a la forme de logEreignis, acteur le propriétaire, domaine plan", () => {
     const e = verlaufEintrag({ aktion: "excel_import_zurueckgenommen", ref: IMPORT_NAME, details: { tags: TAGS }, vorher: 58, nachher: 0, grund: "ordre", jetzt: new Date("2026-09-16T21:00:00Z"), id: "x" });
-    expect(e).toEqual({ id: "x", ts: "2026-09-16T21:00:00.000Z", domaene: "plan", aktion: "excel_import_zurueckgenommen", akteur: "Wilfrid",
+    expect(e).toEqual({ id: "x", ts: "2026-09-16T21:00:00.000Z", domaene: "plan", aktion: "excel_import_zurueckgenommen", akteur: "le propriétaire",
       rolle: "Werkzeug · excel-import-zuruecknehmen", vorher: 58, nachher: 0, grund: "ordre", ref: IMPORT_NAME, details: { tags: TAGS }, demo: false });
   });
   it("la fenêtre vive du journal garde les 500 dernières et rend le débordement", () => {

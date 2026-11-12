@@ -15,7 +15,7 @@
 | P5 affichage SW (vibration, pastille, kritisch persistant) | sw.js:196 | existe |
 | P6 clic → `/?notif=<id>` | sw.js:263 ; NotificationBell.jsx:48, :130 | **partiel** : la cloche s'ouvre, l'avis désigné n'est ni ouvert ni mis en avant (id ignoré) ; le résumé pousse `quelle_id` au lieu de l'id de ligne (push-dispatch sammelPayload) |
 | P7 mise à jour du SW / de l'app | sw.js:325 | **cassé** : `if (url.searchParams.has("frisch")) return;` est DANS le commentaire de la ligne → la Versionswache (versionsWache.js:62) peut recevoir la copie en cache : un téléphone garde l'ancien code de notification |
-| M  e-mail | aucune (admin-accounts = invitation / mot de passe seulement) | **manque pour tous les types** — décision Wilfrid (hors code tant que non tranché) |
+| M  e-mail | aucune (admin-accounts = invitation / mot de passe seulement) | **manque pour tous les types** — décision le propriétaire (hors code tant que non tranché) |
 
 ## Type × maillon (familles ; émetteurs : 76 fichiers, 161 appels)
 Légende : ✓ existe · ✗ manque · ⚠ cassé/partiel. Colonnes : Év.→E1 | E2 | E3 | P(push) | Clic | Mail
@@ -50,14 +50,14 @@ Aucun type « sans cloche » trouvé : chaque domaine nommé émet. Les défauts
 | P6 clic | ⚠ cloche ouverte, id ignoré | ✓ l'avis désigné s'ouvre comme sous un clic ; absent → cloche ouverte | p6-tieflink-oeffnet-die-meldung (6) |
 | P7 SW `?frisch` | ⚠ garde dans un commentaire | ✓ garde exécuté | p7-sw-frisch (4) |
 | E2' kv `dispo` nu | diverge | en attente de Q1 (comptages) | — |
-| Mail | ✗ | ✗ (décision Wilfrid) | — |
+| Mail | ✗ | ✗ (décision le propriétaire) | — |
 Dans la matrice par famille, les colonnes P et Clic passent de ⚠ à ✓ pour toutes les familles. La colonne Mail reste ✗.
 Mutants : 10 sur 10 tués (P7 ×3, P6 ×3, P3 ×4). Limite : l'effet P6 est tenu par la fonction pure et la source, car il n'y a pas de DOM dans le dépôt.
 
 ## Décision e-mail (tranchée par le lot, règle d'autonomie du 06.11)
 Pas d'e-mail pour les avis, et pas de lot à part. Raisons, tirées du Wortlaut :
 - Aucune clause ne demande l'e-mail pour les avis. « À l'extérieur de l'app », c'est le téléphone : 526 (« aucune notification ne fonctionne dans l'app »), 531 (« la cloche bouge »), et la chaîne push du 24.09.
-- L'envoi d'e-mails a été remis à plus tard par Wilfrid (335, 01.10, 23h33 : « on va travailler sur le serveur des mail une autres fois »). Le domaine expéditeur n'a ni SPF, ni DKIM, ni DMARC : des avis par e-mail finiraient dans les spams.
+- L'envoi d'e-mails a été remis à plus tard par le propriétaire (335, 01.10, 23h33 : « on va travailler sur le serveur des mail une autres fois »). Le domaine expéditeur n'a ni SPF, ni DKIM, ni DMARC : des avis par e-mail finiraient dans les spams.
 - Un e-mail par avis doublerait le push, contre la règle E5 « pas de spam ».
 À rouvrir le jour où la clause 335 est reprise.
 

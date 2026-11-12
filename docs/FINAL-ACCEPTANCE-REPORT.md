@@ -144,7 +144,7 @@ lohn · geschaeftsfuehrung · administrator    lisent lohn ET nachweis
 un mitarbeiter qui écrit state:lohn          0 ligne touchée, valeur intacte
 ```
 
-Production, après application par Wilfrid dans le SQL Editor :
+Production, après application par le propriétaire dans le SQL Editor :
 
 | Contrôle | Résultat |
 |---|---|
@@ -1374,7 +1374,7 @@ au Wortlaut du Bloc 13 (« Frage an die Einsatzleitung ») et cela évite qu'une
 question reste bloquée sur un absent — mais sur une Schicht donnée, c'est
 l'Einsatzleiter **de cette Schicht** qui sait, et l'envoi au groupe dilue la
 responsabilité. **Ajouter un destinataire nominatif est un choix métier**, pas
-une correction technique : il attend l'arbitrage de Wilfrid.
+une correction technique : il attend l'arbitrage de le propriétaire.
 
 ---
 
@@ -1455,7 +1455,7 @@ famille « une valeur que personne ne lit » — puis j'ai lu les quatre lignes
 au-dessus du tableau.
 
 **Le Wortlaut fait foi.** Réintroduire la colonne aurait annulé une décision de
-Wilfrid pour satisfaire un test. Aucune modification n'a été faite.
+le propriétaire pour satisfaire un test. Aucune modification n'a été faite.
 **Arbitrage attendu :** soit le TEST 32 accepte que « Gesamt » n'existe pas
 (et la clause tombe), soit le n°143 est révisé — mais c'est un choix métier,
 et il n'appartient pas à cette campagne de le trancher seule.
@@ -2058,7 +2058,7 @@ reprise**, avant même l'Umbuchung.
 
 ### TEST 42 — l'observation est tranchée : c'est la lecture (1), et le lien existe
 
-Question de Wilfrid : « l'Umbuchung se joue dans le Wochenplan, ça veut dire
+Question de le propriétaire : « l'Umbuchung se joue dans le Wochenplan, ça veut dire
 quoi ? » — ma formulation précédente était une **déduction** (le catalogue
 `MAT_STATUS` vit dans `lib/woche.js`, donc j'ai supposé le Wochenplan). Mesuré
 maintenant, `App.jsx:2932` :
@@ -2100,7 +2100,7 @@ Standort `T12-B` + statut `umgebucht` et mesurer les clauses restantes
 ### TEST 42 — RECTIFICATION : l'Umbuchung existe, elle s'appelle `transferBuchen`
 
 **J'ai écrit deux fois que l'Umbuchung se jouait au Wochenplan. C'est faux.**
-Wilfrid a insisté (« regarde le umbuchung c'est très wichtig »), et il avait
+le propriétaire a insisté (« regarde le umbuchung c'est très wichtig »), et il avait
 raison de le faire.
 
 La cause de mon erreur est exactement le piège **P5 — « not found » ≠
@@ -2180,7 +2180,7 @@ sortie » est visible à l'œil :
 Le sélecteur d'Empfänger porte même un **✓** devant les Mitarbeiter *planifiés
 sur la Baustelle cible* — `empfaengerGeplant` rendu visible, avant le choix.
 
-### TEST 42 — vérifié jusqu'au COMPTE DU MITARBEITER (exigence de Wilfrid)
+### TEST 42 — vérifié jusqu'au COMPTE DU MITARBEITER (exigence de le propriétaire)
 
 « Tu dois vérifier l'Umbuchung même au niveau des comptes Mitarbeiter pour dire
 que ça passe. » — c'est la bonne exigence : le transfert a désigné
@@ -2217,7 +2217,7 @@ Et il garde son geste de sortie : « ↩ Ins Lager zurückbringen ».
 **L'Umbuchung est donc complète sur les quatre niveaux** : stock du lager,
 plan (Mosaik), journal d'audit, et compte du Mitarbeiter.
 
-### TEST 42 — deux défauts trouvés PAR WILFRID, après le PASS
+### TEST 42 — deux défauts trouvés PAR LE PROPRIÉTAIRE, après le PASS
 
 Le test était clos. Deux questions l'ont rouvert, et les deux étaient justes.
 
@@ -2235,7 +2235,7 @@ Famille (i) : une porte de trop annule la règle en amont.
 **n°143 — « c'est une faute, pourquoi c'est à Bericht ? ».**
 Le seul geste qui déplace du matériel vivait sous « BERICHT JE BAUSTELLE (für
 Teamleitung & Geschäftsführung) » — un écran de lecture — sous un « ⇄ » sans
-libellé. *La preuve que c'était une faute :* Wilfrid, qui a conçu l'app,
+libellé. *La preuve que c'était une faute :* le propriétaire, qui a conçu l'app,
 cherchait l'Umbuchung dans « Bedarf aus der Historie » ; et moi, code sous les
 yeux, j'avais conclu qu'aucun bouton n'existait (`grep umbuch` ne rend rien —
 la fonction s'appelle `transferBuchen`). Le formulaire est extrait et rendu
@@ -3045,7 +3045,7 @@ Einsatzplanung et Fuhrpark. »
 
 **Terrain construit, pas emprunté.** Le 14.08 personne n'était planifié ; le
 dimanche 16.08, T10-BAU-CONFIRM portait une Schicht confirmée. J'y ai ajouté
-un second Mitarbeiter (Daniel Hebinger) pour satisfaire « plusieurs
+un second Mitarbeiter (Dorian Hellmann) pour satisfaire « plusieurs
 Mitarbeiter », puis créé la Fahrgemeinschaft sur ce jour-là.
 
 **Les six champs, joués et mesurés :**
@@ -3053,7 +3053,7 @@ Mitarbeiter », puis créé la Fahrgemeinschaft sur ce jour-là.
 | Wortlaut | Mesure à l'écran |
 |---|---|
 | conducteur | `👤 Fahrer: T4-MA-STORNO` |
-| passagers | `🧑‍🤝‍🧑 noch niemand` → `🧑‍🤝‍🧑 Daniel Hebinger` + `↩` pour descendre |
+| passagers | `🧑‍🤝‍🧑 noch niemand` → `🧑‍🤝‍🧑 Dorian Hellmann` + `↩` pour descendre |
 | véhicule | `🚙 DA-AB 1100` |
 | places disponibles | `4 PLATZ/PLÄTZE FREI` → **`3`** à l'embarquement |
 | Baustelle | `🚗 T10-BAU-CONFIRM` |

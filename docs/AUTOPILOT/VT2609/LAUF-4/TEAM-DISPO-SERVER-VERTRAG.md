@@ -18,7 +18,7 @@ Porte commune : membre actif de la Disposition (`dispo_gruppe_mitglied` : actif,
 | 240400 `team_dispo_umfragen_termine` | 5 · Umfrage et Termin en DM et dans le groupe Dispo | **B.k7**, après 220300/220400 ; suit ce contrat |
 | 240000 `team_dispo_anheften` | 1 · épingler | écrite, verte (banc 8/8 + mutant) ; posée en DERNIER (ordre A kvcf) |
 
-Points 2 (Bearbeiten) et 8 (types Frage/Aufgabe/Erinnerung/Dringend) : NON faits, en attente de Wilfrid.
+Points 2 (Bearbeiten) et 8 (types Frage/Aufgabe/Erinnerung/Dringend) : NON faits, en attente de le propriétaire.
 
 ## 240100 · sourdine des DM
 

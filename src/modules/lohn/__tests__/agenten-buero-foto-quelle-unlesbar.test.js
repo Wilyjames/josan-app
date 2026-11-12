@@ -6,7 +6,7 @@
 //  code (« R02 — L'ecran imprime un Stundenzettel officiel sur des sources
 //  illisibles (401 / hors-ligne), sans un mot » : REFUTE, motif « q.isError
 //  est structurellement inatteignable : les cinq sources passent par sGet …
-//  et sGet attrape »). Wilfrid n'accepte plus un verdict rendu à la lecture.
+//  et sGet attrape »). le propriétaire n'accepte plus un verdict rendu à la lecture.
 //  On rejoue donc le fait par les PORTES RÉELLES — et ce que « sGet attrape »
 //  ne referme pas le dossier : ça l'ouvre. Une lecture tombée ne remonte pas
 //  d'erreur, elle rend le REPLI (`src/lib/storage.js:162-169` — miroir, sinon

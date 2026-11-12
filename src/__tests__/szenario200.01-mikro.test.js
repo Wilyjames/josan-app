@@ -1,7 +1,7 @@
 // ============================================================
 //  LES 200 SCÉNARIOS — ① L'INFINIMENT PETIT (1 à 40)
 //
-//  Demande de Wilfrid (07.08) : « 200 scénarios qui simulent tous les
+//  Demande de le propriétaire (07.08) : « 200 scénarios qui simulent tous les
 //  workflows de tous les modules et fonctions — de l'action infiniment
 //  petite à l'infiniment grande ».
 //
@@ -231,7 +231,7 @@ describe("① l'infiniment petit — un geste, un champ, une valeur limite", () 
 
   // ---------- Le Kasten : la brique de la planification ----------
   it("039 · le catalogue des statuts ne contient QUE ceux décidés", () => {
-    // Wilfrid le 06.08 : « les seuls statuts sont Erfolgreich, Ausfallschicht
+    // le propriétaire le 06.08 : « les seuls statuts sont Erfolgreich, Ausfallschicht
     // bezahlt, Ausfallschicht unbezahlt, Storniert et Problem ».
     expect(STATUS).toEqual(["", "Erfolgreich", "Ausfallschicht bezahlt",
       "Ausfallschicht unbezahlt", "Storniert", "Problem"]);

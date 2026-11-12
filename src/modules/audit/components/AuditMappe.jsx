@@ -1,7 +1,7 @@
 // ============================================================
 //  08.10.2026 · CLAUSE 396 — L'ÉCRAN DE L'AUDIT-MAPPE.
 //
-//  ORDRE DE WILFRID (Q6, 07.10) : « il doi avoir tout les outils necessaires
+//  ORDRE DE LE PROPRIÉTAIRE (Q6, 07.10) : « il doi avoir tout les outils necessaires
 //  pour preparer un audit de la DB. ( et ence moment cette preparation est
 //  tres mediocre et pas conforfortable) ». Clause 396 : les lots Q5, Q6 et Q7
 //  entrent ensemble ; restaient « l'écran de l'Audit-Mappe et son magasin, et

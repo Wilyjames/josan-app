@@ -1,7 +1,7 @@
 // ============================================================
 //  06.11.2026 · LOT css-mobile — LE TÉLÉPHONE, ÉCRAN MITTEILUNGEN ET COQUE.
 //
-//  Ordre de Wilfrid (21:14Z) : « le CSS doit être corrigé ». Capture d'un
+//  Ordre de le propriétaire (21:14Z) : « le CSS doit être corrigé ». Capture d'un
 //  Android à ~412 px, Mitteilungen de la Dispo. Six défauts, mesurés au
 //  navigateur par la sonde scripts/css-mobil/sonde.mjs (ROUGE avant, VERT
 //  après), à 360 / 390 / 412 px, clair et sombre :

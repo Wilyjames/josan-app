@@ -6,7 +6,7 @@
 //  entière de cas graves en LISANT le code : « le scénario n'existe pas »,
 //  « la sortie fausse ne se produit pas », « la prémisse est fausse ». Ces
 //  verdicts étaient adossés à des `expect(source).toMatch(...)` — on
-//  mesurait le TEXTE des fichiers, pas le comportement. Ordre de Wilfrid,
+//  mesurait le TEXTE des fichiers, pas le comportement. Ordre de le propriétaire,
 //  03.09 : « tout ce qui a été mis en faux positif doit être REJOUÉ et
 //  RÉ-ÉVALUÉ ». Un verdict sans test exécuté est interdit.
 //
@@ -272,7 +272,7 @@ describe("NACHSPIEL R18/A6 — la garde du pointage, sur des check-ins réels", 
     expect(schonEingecheckt(checkins, `${TAG}:0:${DO}:${ANNA}`)).toBe(false);
     expect(schonEingecheckt(null, checkinRef)).toBe(false);
     // Et la chaîne aval n'a reçu qu'un delta, une seule fois.
-    // 05.09.2026 — décision n°20 de Wilfrid (S65) : ce delta est PROPOSÉ, la
+    // 05.09.2026 — décision n°20 de le propriétaire (S65) : ce delta est PROPOSÉ, la
     // note ne bouge qu'après un OK humain. Le rejeu du pointage ne fait
     // toujours qu'une écriture — c'est la clause de ce banc, et elle tient.
     const { bewertungEreignisse, notenVorschlaege } = await notationRepository.uebersicht();
@@ -411,7 +411,7 @@ describe("NACHSPIEL R18/A5-A12 — les bords du magasin, joués par le magasin",
   // 05.09.2026 — LE COMPTEUR SE MESURE SUR DEUX HOMMES, ET C'EST PLUS JUSTE.
   // Ce banc-ci pèse le COMPTEUR du décideur, pas la règle du doublon : il
   // demandait deux avances à Anna le même jour, ce que la décision 9 de
-  // Wilfrid (« un Vorschuss par jour », jugée à la porte depuis le 05.09)
+  // le propriétaire (« un Vorschuss par jour », jugée à la porte depuis le 05.09)
   // refuse désormais. Bodo dépose la seconde. Ce qui est mesuré ne bouge pas
   // d'un chiffre : une demande accordée attend encore la coupe et reste
   // comptée, une demande refusée avec son motif sort du compte.

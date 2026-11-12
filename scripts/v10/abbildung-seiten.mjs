@@ -1,7 +1,7 @@
 // ============================================================
 //  LA PAGE DE CHAQUE FONCTION DANS LE PDF DE 191 PAGES.
 //
-//  POURQUOI CE FICHIER EXISTE (ordre de Wilfrid, 11.09.2026). Le bloc BE du
+//  POURQUOI CE FICHIER EXISTE (ordre de le propriétaire, 11.09.2026). Le bloc BE du
 //  cahier V10 demande, pour chaque fonction des 191 pages, une ligne de
 //  couverture dont le PREMIER champ est « PDF : page 118 ». Le document est
 //  docs/AUTOPILOT/V10/ABBILDUNG-JOSAN-COCKPIT-2026-09-05.pdf : c'est le seul

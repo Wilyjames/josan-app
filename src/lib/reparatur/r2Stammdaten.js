@@ -18,7 +18,7 @@
 //     foi ; les deux, aucun, ou pas de ligne : INDÉCIDABLE ;
 //   · tous les champs du même côté : l'autre côté reçoit la fiche entière de
 //     ce côté-là ; un champ indécidable, ou des champs de côtés différents :
-//     la fiche est MISE DE CÔTÉ pour Wilfrid ;
+//     la fiche est MISE DE CÔTÉ pour le propriétaire ;
 //   · une ligne ne porte pas un nom vide (la porte le refuse) : un blob sans
 //     nom qui ferait foi met la fiche de côté ;
 //   · les fiches sans nom ne sont PAS sautées (fichenAbgleichen les saute,

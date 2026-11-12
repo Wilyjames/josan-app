@@ -1,5 +1,5 @@
 // ============================================================
-//  LAUF 4 · F2 · LE TABLEAU DES JOUABLES (ordre de Wilfrid du 12.10.2026).
+//  LAUF 4 · F2 · LE TABLEAU DES JOUABLES (ordre de le propriétaire du 12.10.2026).
 //
 //  La phase F (jeu d'écran) exige « jouables = tous » au juge de K9
 //  (scripts/v10/lauf4/ecran/pruefen.mjs) sur les 28 jours du Drehbuch.
@@ -199,7 +199,7 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
   const gesamt = summe("gesamt"), spielbar = summe("spielbar");
   const prozent = gesamt ? Math.round((spielbar / gesamt) * 1000) / 10 : 0;
 
-  // Les trois plus gros obstacles (ordre de Wilfrid relayé le 12.10, via une
+  // Les trois plus gros obstacles (ordre de le propriétaire relayé le 12.10, via une
   // session sœur) : pour que la coordination redistribue sans chercher, on
   // nomme la cause, le nombre de jours qu'elle touche et ses fautifs, triés
   // par fautifs (le poids réel), à jours égal par nombre de jours.

@@ -65,7 +65,7 @@ describe("R02 · A15 — les clauses du Wortlaut, une par une", () => {
     expect(storno.needsLn).toBe(false);
     expect(ausfall.nachweisPflichtig, "l Ausfallschicht sortait du circuit LN").toBe(true);
     expect(ausfall.needsLn).toBe(true);
-    // 07.11 ln-nur-bestaetigt (recalage nommé, décision Wilfrid B w1zj) : côté Sakra/MA, l'Ausfall
+    // 07.11 ln-nur-bestaetigt (recalage nommé, décision le propriétaire B w1zj) : côté Sakra/MA, l'Ausfall
     // n'est plus réclamée (pas travaillée). La liste du LN-Management ci-dessus N'EST PAS touchée par ce lot.
     const keys = lnEintraege(mkData(), "Ben", {}).map((e) => e.d);
     expect(keys).not.toContain(3);

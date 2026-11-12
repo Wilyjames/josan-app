@@ -1416,7 +1416,7 @@ function fuehrerscheinDarfSchreiben(zeile) {
 
 /** LA PRECONDITION DES QUATRE ANCRES DE ZUORDNUNG : le conducteur du lot a un
  *  permis valable. Sans lui la porte refuse — et elle a raison (decision de
- *  Wilfrid du 07.08, JOSAN-P1-033).
+ *  le propriétaire du 07.08, JOSAN-P1-033).
  *
  *  Le permis pose ici est LAISSE en place : il est le papier d un homme du
  *  monde, pas un brouillon, et le defaire dans un chemin de sortie sur deux

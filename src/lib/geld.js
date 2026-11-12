@@ -562,7 +562,7 @@ export function buildGeld(data,fin,opts){
   return{all,valid,erloes,lohnBy,lohnNicht,zuBy,netBy,rateBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt,gutschriften:gut.liste,erloesQuellen,rechnungen,sd};}   // `sd` voyage (aligné sur L-M7 : mindestAusGeld lit sd.mindestAus…)
 
 // ------------------------------------------------------------
-//  03.09.2026 — WILFRID TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE
+//  03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE
 //  SE LIT AUSSI JOUR PAR JOUR.
 //
 //  MESURE D'AVANT. `calcFuelWeek` ne rendait qu'un TOTAL DE SEMAINE

@@ -14,7 +14,7 @@
 //   · PLAFOND : UNE invite par jour, tous endroits confondus (invite de la Lage
 //     ou de l'accueil MA, ligne « blockiert », carte QR). Le même endroit peut
 //     se remontrer le jour même (rechargement), un autre attend le lendemain.
-//   · D5 (ma-erreichbarkeit, Wilfrid 06.11 : « au plus une fois par jour ») :
+//   · D5 (ma-erreichbarkeit, le propriétaire 06.11 : « au plus une fois par jour ») :
 //     une invite MONTRÉE se tait le reste du jour (einladungMerken = un pas).
 //   · P2 : navigateur bloqué → une ligne, une fois tous les 14 jours.
 //  Tout est local à l'appareil (localStorage) et ne jette jamais (fenêtre privée).

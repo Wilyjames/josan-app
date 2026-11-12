@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM · ORDRE DE WILFRID (A 00:17Z / 00:31Z) : la carte verte du haut de Team est TOUJOURS là —
+// 09.11.2026 · FIX-TEAM · ORDRE DE LE PROPRIÉTAIRE (A 00:17Z / 00:31Z) : la carte verte du haut de Team est TOUJOURS là —
 // « c'est ce qui rendait Team beau ». Sans Einsatz aujourd'hui : « Heute kein Einsatz », le prochain Einsatz s'il y en a un,
 // et le Chat de la Disposition. Son pied dit toujours où il en est : offene Punkte, sinon Anträge en attente, sinon rien d'ouvert.
 // Pur : aucune lecture, aucune écriture.
@@ -29,7 +29,7 @@ export function heldFuss({ offen = 0, ueberfaellig = 0, antraegeOffen = 0, unbek
   return { zahl: 0, text: "Keine offenen Punkte", ueberfaellig: 0 };
 }
 
-// FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6) : au bureau le volet droit ne reste pas vide — il ouvre UNE fois,
+// FIX-TEAM 09.11 · ORDRE DE LE PROPRIÉTAIRE (A 00:31Z, point 6) : au bureau le volet droit ne reste pas vide — il ouvre UNE fois,
 // à l'arrivée, le fil du chantier du jour ; sans Einsatz, il garde l'accueil (qui reprend la carte : jour + prochain Einsatz).
 // A 01:04Z (décision) : sans Einsatz, le fil Disposition s'ouvre d'office (la carte y mène déjà) ; l'accueil ne reste que
 // si le MA n'a AUCUN fil (ni message ni non-lu).

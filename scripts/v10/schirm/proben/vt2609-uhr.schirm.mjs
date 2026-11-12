@@ -10,7 +10,7 @@ import { anfang } from "./_vt2609-gemeinsam.mjs";
 export const probe = {
   nom: "vt2609-uhr",
   braucht: "sitzung",
-  origine: "VT2609 · horloge de test (KAMPAGNE.md, temps compressé décidé par Wilfrid le 10.09 au soir)",
+  origine: "VT2609 · horloge de test (KAMPAGNE.md, temps compressé décidé par le propriétaire le 10.09 au soir)",
   joue: async (page, o) => {
     if (!(await anfang(page, o))) return;
     const ziel = (process.env.JOSAN_V10_UHR || "").trim();

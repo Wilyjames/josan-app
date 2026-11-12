@@ -25,7 +25,7 @@
 //  Deux juges, deux verdicts, sur qui peut travailler.
 //
 //  LE CORRECTIF ne touche pas au serveur (une migration est la main de
-//  Wilfrid) et n'invente aucune règle : il rend VRAIE la phrase sur laquelle
+//  le propriétaire) et n'invente aucune règle : il rend VRAIE la phrase sur laquelle
 //  le serveur compte déjà, en la faisant tenir par les portes plutôt que par
 //  leurs appelants. `normCodes` ramène chaque graphie sur le libellé du
 //  catalogue, sans doublon, triée par numéro.
@@ -112,7 +112,7 @@ describe("n°473 · ce qui part au miroir porte le code que le miroir sait lire"
   });
 
   it("⑤ ce que le catalogue ne reconnaît pas est NOMMÉ au Verlauf, et la fiche vit", async () => {
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "verwaltung" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "verwaltung" });
     await typLegen(["HIBA", "Kranführer"]);
     const t = await typLesen();
     expect(t, "une ligne illisible ne condamne pas la fiche").toBeTruthy();

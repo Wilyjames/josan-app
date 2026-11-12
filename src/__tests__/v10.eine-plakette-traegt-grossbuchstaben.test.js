@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · UNE PASTILLE EST EN CAPITALES, ET ON LA COMPARAIT EN MINUSCULES.
 //
-//  12.09.2026, ordre de Wilfrid : « repare deja toi meme ces erreur..rend les
+//  12.09.2026, ordre de le propriétaire : « repare deja toi meme ces erreur..rend les
 //  vert ».
 //
 //  CE QUE LA MESURE A TROUVÉ. Le rejeu du 29.09 a rendu ce FAIL :

@@ -51,7 +51,7 @@ import { DISPO_ALLOW, DROLE_LABEL } from "../../roles.js";
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
 const EVENTLOG_MAX = 500;   // fenêtre vive (lectures rapides, temps réel)
-// 02.09.2026 — décision de Wilfrid, les 245 : SEUIL D'ALERTE, plus une
+// 02.09.2026 — décision de le propriétaire, les 245 : SEUIL D'ALERTE, plus une
 // guillotine. Au-delà, les archives continuent de tout garder et le journal
 // s'écrit à lui-même une entrée « verlauf_archiv_grenze_ueberschritten ».
 const ARCHIV_MAX = 4000;    // ce qui sort de la fenêtre part aux archives — rien n'est jeté en douce
@@ -128,7 +128,7 @@ export function akteurPerson(a) {
   // textuel, mesuré deux fois en production et cité dans l'en-tête du n°159.
   // Il n'est pas quelqu'un : il s'efface au profit de l'acteur de session.
   if (/^\[object [A-Za-z]+\]$/.test(s)) return null;
-  // Q10 (02.09.2026, agents ; tranché par Wilfrid : « bug franc ») — un
+  // Q10 (02.09.2026, agents ; tranché par le propriétaire : « bug franc ») — un
   // IDENTIFIANT BRUT (0c5fz6o, p99mdwp) est nommé au n°159 parmi ce qui n'est
   // PAS une personne. Sa forme est celle de `rid()` / `uid()` : minuscules et
   // chiffres mêlés, sans espace ni ponctuation. Aucun nom ne s'écrit ainsi.
@@ -176,7 +176,7 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
       }
       const vorher = Array.isArray(archiv) ? archiv : [];
       const zusammen = [...vorher, ...ueberlauf];
-      // 02.09.2026 — décision de Wilfrid, les 245 : RIEN N'EST JETÉ EN DOUCE,
+      // 02.09.2026 — décision de le propriétaire, les 245 : RIEN N'EST JETÉ EN DOUCE,
       // au second seuil comme au premier. Ce qui est remplacé :
       // `[...archiv, ...ueberlauf].slice(-ARCHIV_MAX)` — la borne coupait par
       // la TÊTE, donc à 4000 archives la doyenne quittait la maison sans

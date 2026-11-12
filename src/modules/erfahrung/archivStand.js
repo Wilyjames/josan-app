@@ -1,6 +1,6 @@
 // ============================================================
 //  rev-erfahrung (11.11.2026) — « ARCHIV LADEN » : OÙ EN EST LA LECTURE.
-//  TRANCHÉ selon la recommandation (délégation de Wilfrid du 10.11), D2 de
+//  TRANCHÉ selon la recommandation (délégation de le propriétaire du 10.11), D2 de
 //  l'audit mod-erfahrung.
 //
 //  Le clic lance la lecture COMPLÈTE (fenêtre + archive). `erfahrungsQuellenLesen`

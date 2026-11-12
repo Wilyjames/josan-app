@@ -49,7 +49,7 @@ export {
   // 04.09.2026 — l'archive d'un rapport, ses lecteurs, et leurs cloches.
   istArchiviert, archivierteBerichte, BERICHT_LESER, BERICHT_ZIEL,
   darfBerichtArchivieren, berichtGemeldetNotifs,
-  // 05.09.2026 (09 h 05), ordre de Wilfrid — LA BOÎTE DES BERICHTE REÇUS :
+  // 05.09.2026 (09 h 05), ordre de le propriétaire — LA BOÎTE DES BERICHTE REÇUS :
   // le droit qui la garde, son classement, l'accusé de réception et la
   // pièce jointe (archivée, jamais détruite).
   darfBerichteLesen, berichtLeser, sichtbareBerichte,

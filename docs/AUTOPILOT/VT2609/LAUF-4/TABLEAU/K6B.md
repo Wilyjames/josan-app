@@ -543,7 +543,7 @@ touché en amont)** :
      porte de l'hôte... Un même contenu ne déclenche qu'une fois ».
    - `src/lib/__tests__/wortlaut-452-checkliste-kontrolle-folgen-dem-plan.test.js`
      (`b077b8e4c`) : banc SPÉCIFIQUEMENT dédié à ce mécanisme, daté
-     08.10.2026, citant Wilfrid en tête de fichier : « c'est le dernier état
+     08.10.2026, citant le propriétaire en tête de fichier : « c'est le dernier état
      de modification qui est réel et tout doit se recalculer ». Le §④ cite
      littéralement le texte source de la ligne 139 (`if (!aktuellesDokument
      || !schonDa.some(...))`) et de la ligne de dédoublonnage
@@ -588,7 +588,7 @@ verrait jamais) sans qu'aucun second clic ne le répare, puisqu'aucun bouton
 « rafraîchir » distinct n'existe dans cet écran : le seul autre appelant de
 `onVorbereiten` est le bouton principal (ligne ~184), qui route par LA MÊME
 porte idempotente. C'est précisément le défaut que Wortlaut 452 a été écrit
-pour fermer, à la demande directe de Wilfrid (« tout doit se recalculer »).
+pour fermer, à la demande directe de le propriétaire (« tout doit se recalculer »).
 
 **Reste à charge, nommé** (ne renverse pas le verdict, hors du périmètre de
 cette mesure) : je n'ai pas trouvé de banc qui MONTE réellement
@@ -858,7 +858,7 @@ gisement (767 fichiers) pour la suite.**
   fichier : « LA DECISION EST PRISE »)
 - **Sonde** : `scripts/v10/schirm/proben/be/kraftstoff-2.mjs:1229-1243` —
   l'écran offrait le geste au Kraftstoff, la porte le lui refusait ; décision
-  de Wilfrid du 24.09, « corrige selon ton vorschlag ».
+  de le propriétaire du 24.09, « corrige selon ton vorschlag ».
 - **Ancre src/** : `src/lib/roles.js:1304` (domaine `tankbeleg_zuordnung`) et
   `src/modules/ln/managementRepository.js:1119` (`je: {...
   tankbelegZuordnen: "tankbeleg_zuordnung" }`).

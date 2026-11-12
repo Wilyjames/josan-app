@@ -1,6 +1,6 @@
 // ============================================================
 //  BLOC BE · MASTER · CE QUE LES QUATRE LOTS master-*.mjs PARTAGENT POUR LA
-//  SEQUENCE DE FIN (23.09.2026, levee de l ordre du 13.09 par Wilfrid, pour
+//  SEQUENCE DE FIN (23.09.2026, levee de l ordre du 13.09 par le propriétaire, pour
 //  le staging SEULEMENT) : la photo A d abord, les destructeurs ensuite, la
 //  restauration de A pour finir.
 //

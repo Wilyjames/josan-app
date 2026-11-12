@@ -113,7 +113,7 @@ RENDU final unique à la coordinatrice : liste des commits depuis 073e02c4c, pat
 ### Où en est-on
 - Relecture finale de cf745b585 : **REJETÉE** (preuve `origin/coord/preuves-dt-final` @ 24ace66a4, PREUVE-FINAL.md + sondes/). Corrections EN COURS au-dessus de cf745b585, sur `coord/dispoteam-modern`.
 - Coordination = session **`session_016ocQJaH35WqXWHrxctauHm`** (send_message ; RENDU / BLOQUÉ / RECYCLE ≤ 12 lignes, pas d'accusé).
-- Clause 548 levée par Wilfrid (via coordination) : opus-5-5 admis.
+- Clause 548 levée par le propriétaire (via coordination) : opus-5-5 admis.
 
 ### Fait au-dessus de cf745b585 (poussé)
 - f37071660 **MJ-A** : 150100 sur place — `dispo_anzeige_vorname(name, email)` = LA règle des noms du client (personName) pour le titre du push du groupe ; jamais un e-mail. Banc pglite groupe (rouge d'abord), mutants 2/2.

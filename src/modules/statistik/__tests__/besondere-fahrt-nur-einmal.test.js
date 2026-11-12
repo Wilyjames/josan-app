@@ -1,5 +1,5 @@
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « corrige tout le module Statistik …
+//  26.10.2026 · ORDRE DE LE PROPRIÉTAIRE — « corrige tout le module Statistik …
 //  surtout si tous les Kosten remontent ». INVENTAIRE MESURÉ (démo) : le
 //  carburant d'une Besondere Fahrt entrait DEUX FOIS dans la rentabilité.
 //    · `kostenAusKraftstoff` (sammler.js) range toute Anfrage genehmigt — la

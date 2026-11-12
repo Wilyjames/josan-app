@@ -47,7 +47,7 @@ describe("komm-rubriken · lecture", () => {
       .toEqual({ monat: "NOV", tag: "14", zeile: "Sa., 14. Nov. · 07:00 Uhr · Halle 1", zusagen: "3 Zusagen" });
     expect(terminAnzeige({ beginn: "kaputt" })).toBeNull();
   });
-  // HOTFIX 09.11 (décision de Wilfrid, via A) : les côtés Dispo puis Mitarbeiter, jamais mélangés ; « Eingänge von Mitarbeitern »
+  // HOTFIX 09.11 (décision de le propriétaire, via A) : les côtés Dispo puis Mitarbeiter, jamais mélangés ; « Eingänge von Mitarbeitern »
   //  (flux d'avis automatiques) n'est plus une ligne de chat — ce banc figeait l'ancien rendu, il dit le nouveau.
   it("D10 : Ganzes Team du côté Dispo ; Alle et Schwarzes Brett épinglés du côté Mitarbeiter ; plus de ligne Eingänge ; Archiv Showroom sous « Archiviert »", () => {
     const z = chatZeilen({ brett: [{ titel: "Unterweisung", von: "MA-1", ts: iso(7, 30) }], eingaenge: [{ art: "urlaub", wer: "MA-17", ts: iso(6, 58) }], jetzt: JETZT, archiv: false });

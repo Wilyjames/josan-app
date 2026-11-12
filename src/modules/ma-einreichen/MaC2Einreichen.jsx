@@ -1,7 +1,7 @@
 // AUTO — scripts/maquette/extraire.mjs scripts/maquette/ecrans/ma-c2-einreichen.json (conversion brute)
 // Source : maquettes/team.html#ma, 8 vues, conteneur #wsheet.
 import DatumFeld from "../../components/DatumFeld.jsx"; import { useState } from "react"; import { useC2Escape, dateiName, dateiLeeren } from "./c2Tasten.js";
-import { tippe, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js"; import { einreichenAbteilungLabel } from "../chat/einreichenZiel.js"; import { antragEntscheiderWort } from "../antraege/logic.js";   // Wilfrid 09.11.2026 : le menu dit le routage (une seule table)
+import { tippe, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js"; import { einreichenAbteilungLabel } from "../chat/einreichenZiel.js"; import { antragEntscheiderWort } from "../antraege/logic.js";   // le propriétaire 09.11.2026 : le menu dit le routage (une seule table)
 
 export function C2Menu({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
   return (

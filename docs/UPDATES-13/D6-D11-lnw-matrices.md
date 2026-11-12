@@ -519,7 +519,7 @@ Conséquence directe : aujourd'hui, remplir `Sh2` ou `EG` depuis JOSAN reviendra
 
 ---
 
-## Ce qui reste à trancher par Wilfrid
+## Ce qui reste à trancher par le propriétaire
 
 1. Les cinq codes JOSAN sans correspondance FWD. `175 SA W`, `225 ARB W`, `275 MO LF`, `300 SAS` et `425 WS HFE` n'ont aucune lettre sûre sur l'imprimé FWD. Tant que ces cinq lignes ne sont pas tranchées, aucun Leistungsnachweis FWD portant l'une de ces fonctions ne peut être finalisé. Faut-il les faire reconnaître par DB Fahrwegdienste, ou les rabattre sur une lettre existante en acceptant la perte d'information ?
 

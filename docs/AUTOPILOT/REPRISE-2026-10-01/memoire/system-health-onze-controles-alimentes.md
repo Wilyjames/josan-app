@@ -1,6 +1,6 @@
 ---
 name: system-health-onze-controles-alimentes
-description: "24.09 (fcadf2fb, banc n°448) : ⑤ Meldungen et ⑥ Aktionen enfin alimentes, les ONZE controles du §13.2 ont leurs donnees ; ordre de Wilfrid « toutes les portes doivent etre mesurees » → constat neuf tore_ohne_messung"
+description: "24.09 (fcadf2fb, banc n°448) : ⑤ Meldungen et ⑥ Aktionen enfin alimentes, les ONZE controles du §13.2 ont leurs donnees ; ordre de le propriétaire « toutes les portes doivent etre mesurees » → constat neuf tore_ohne_messung"
 metadata:
   type: project
 ---
@@ -21,7 +21,7 @@ tableau, et chacune porte son adresse. **La vue globale existait, elle n etait
 pas demandee.** Lecon generale : un « impossible » ecrit dans un commentaire
 decrit souvent une API, pas le monde.
 
-**ORDRE DE WILFRID, 24.09 : « toutes les portes doivent etre mesurees ».**
+**ORDRE DE LE PROPRIÉTAIRE, 24.09 : « toutes les portes doivent etre mesurees ».**
 Ma premiere version de ⑥ ECARTAIT les sept portes dont le controle AUDIT du
 Gate Sweep vaut « ohne ». Les ecarter, c est faire disparaitre la question au
 lieu d y repondre. Desormais trois etats et trois seulement : elle trace, elle
@@ -30,7 +30,7 @@ NEUF, `tore_ohne_messung`, rougit sur toute porte sans verdict ni dispense
 ecrite. Aucune dans le registre du jour, mais le trou est ferme.
 
 **QUI A FIXE LES DISPENSES** (sa question, et la reponse est dans le depot) :
-la liste `BEKANNT` du banc n°158, et deux d entre elles par WILFRID lui-meme
+la liste `BEKANNT` du banc n°158, et deux d entre elles par LE PROPRIÉTAIRE lui-meme
 (Q8 : une LECTURE ne va pas au Verlauf universel). Il avait deja serre cette
 vis le 11.09 (« tout doit etre documentable ») en sortant deux noms de la
 liste. Codes : P0 liste BEKANNT, P2 quittance de lecture (Q8), P3 cloche sans

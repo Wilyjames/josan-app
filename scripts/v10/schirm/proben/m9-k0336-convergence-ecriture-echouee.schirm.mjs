@@ -1,7 +1,7 @@
 // ============================================================
 //  04.09.2026 — RONDE 9 (mesureur) · R08 / K-1678, rubrique A7/K-0336.
 //
-//  MANDAT TECHNIQUE DE LA SESSION (pas une decision de Wilfrid) : jouer en
+//  MANDAT TECHNIQUE DE LA SESSION (pas une decision de le propriétaire) : jouer en
 //  mode EQUIPE REEL (jamais MEM/DEMO — sinon `window.storage` n'existe meme
 //  pas, src/lib/storage.js) sur le build LOCAL, avec un semis P-*, apres
 //  avoir neutralise TOUTES les coutures d'ecriture sortantes de la page.
@@ -219,7 +219,7 @@ export const probe = {
       + " si le filet valait vraiment 15 s comme le dit K-0379, la convergence serait DEJA arrivee ici ; elle ne l'est pas");
 
     // ============================================================
-    //  10.09.2026 — DOCTRINE B, tranchee par Wilfrid (« vas-y pour B »).
+    //  10.09.2026 — DOCTRINE B, tranchee par le propriétaire (« vas-y pour B »).
     //  Apres une ecriture ECHOUEE, l'ecran GARDE la saisie et la barre
     //  hors-ligne (OfflineLeiste) le DIT ; la file reessaie toute seule
     //  (10 s) ; reseau revenu, c'est le SERVEUR qui converge vers la valeur

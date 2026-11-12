@@ -2,10 +2,10 @@
 //  W5 · 30.09.2026 — « Wortlaut 245 » : LE NOM DE TOUS LES GABARITS VIENT DE
 //  LA COLONNE « abgerechnet als ».
 //
-//  Wilfrid (Wortlaut 245) : « les noms des mitarbeiter pour tout les template
+//  le propriétaire (Wortlaut 245) : « les noms des mitarbeiter pour tout les template
 //  ( leistungsnachweise , checkliste , baustellenkontrole ) se prend dans le
 //  spalte abgerechnet als ».
-//  Wilfrid (Wortlaut 242) : « oui abgerechnet vide = wie gemeldet ».
+//  le propriétaire (Wortlaut 242) : « oui abgerechnet vide = wie gemeldet ».
 //
 //  LES DEUX CLAUSES ENSEMBLE font UNE règle : la personne effective d'une
 //  ligne est `abgerechnet` quand la colonne est remplie, `gemeldet` sinon —
@@ -17,7 +17,7 @@
 //  n'est à corriger — mais rien ne l'ÉPINGLAIT : un jour où quelqu'un
 //  écrirait `pd.gemeldet` dans l'un des trois, le Leistungsnachweis porterait
 //  le nom du déclaré et la paie celui du facturé, sans qu'une ligne rougisse.
-//  Une règle que Wilfrid a dite deux fois mérite un banc qui la cite.
+//  Une règle que le propriétaire a dite deux fois mérite un banc qui la cite.
 //
 //  Deux étages : UNIT (la règle elle-même, sur la cellule) et KETTE (les
 //  gabarits, sur une semaine inventée). Fixtures inventées, aucune donnée

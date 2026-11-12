@@ -76,7 +76,7 @@ describe("LOHNKERN · l'arrondi à l'euro et le montant à virer", () => {
   });
 
   // DÉFAUT — la soustraction ne se vérifie pas sur la ligne du fichier.
-  // 02.09.2026 — RÈGLE RETENUE PAR WILFRID (Q49) : arrondir l'Auszahlung
+  // 02.09.2026 — RÈGLE RETENUE PAR LE PROPRIÉTAIRE (Q49) : arrondir l'Auszahlung
   // seulement ; Brutto et Abzüge restent au centime ; la ligne s'additionne.
   // La différence de l'arrondi n'est plus muette : elle a sa colonne.
   it("régime euro : sur chaque ligne du CSV, Brutto − Abzuege + Rundung = Auszahlung", () => {

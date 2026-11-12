@@ -9,10 +9,10 @@
 //  reste desactive tant que rien n a change, le renvoi au manager). Les deux
 //  sondes sont ecrites depuis ce matin et n ont rien a regarder.
 //
-//  CE QUI L AUTORISE, ET RIEN D AUTRE. Wilfrid, le 01.10 : « ok appuie toi
+//  CE QUI L AUTORISE, ET RIEN D AUTRE. le propriétaire, le 01.10 : « ok appuie toi
 //  meme ». Une fenetre avait ete bloquee par sa propre garde et avait REFUSE
 //  de demander a une autre main de le faire a sa place ; elle avait raison, et
-//  c est pour cela que l autorisation vient de Wilfrid et pas d une fenetre.
+//  c est pour cela que l autorisation vient de le propriétaire et pas d une fenetre.
 //
 //  CE QU IL FAIT, ET CE QU IL NE FAIT PAS. Il clique « Vorbereitung anlegen »
 //  dans le volet LNW-Vorbereitung, c est-a-dire la porte que l app offre deja
@@ -24,7 +24,7 @@
 //
 //  LE RESIDU EST ASSUME ET NOMME. La piece RESTE sur le staging : il n existe
 //  aujourd hui aucun ecran pour retirer un Leistungsnachweis de la
-//  circulation, et c est la decision 26 de la liste de Wilfrid. Le semis ne
+//  circulation, et c est la decision 26 de la liste de le propriétaire. Le semis ne
 //  pretend donc pas nettoyer derriere lui, et il le dit ici plutot que de
 //  laisser quelqu un le decouvrir.
 //
@@ -107,7 +107,7 @@ const MESURE = `(() => {
 export const probe = {
   nom: "p-saat-lnw",
   braucht: "sitzung",
-  origine: "SEMIS autorise par Wilfrid le 01.10 (« ok appuie toi meme ») — fabriquer UNE preparation de Leistungsnachweis sur le staging, par la porte de l app, pour que les six gestes de M1 et L2 cessent d etre sans mesure",
+  origine: "SEMIS autorise par le propriétaire le 01.10 (« ok appuie toi meme ») — fabriquer UNE preparation de Leistungsnachweis sur le staging, par la porte de l app, pour que les six gestes de M1 et L2 cessent d etre sans mesure",
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
     const maison = await aufDerMaison(page, o);

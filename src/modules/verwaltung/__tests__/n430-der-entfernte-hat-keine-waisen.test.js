@@ -10,7 +10,7 @@
 //  à (1) pour toujours, aucun écran n'y mène plus, et la suppression du
 //  Dokumenttyp est REFUSÉE (n°70 compte les documents vivants).
 //
-//  DÉCISION DE WILFRID (02.09) : archiver — deletedAt comme dokumentLoeschen,
+//  DÉCISION DE LE PROPRIÉTAIRE (02.09) : archiver — deletedAt comme dokumentLoeschen,
 //  et une ligne au Verlauf par document. Rien n'est détruit.
 // ------------------------------------------------------------
 import { describe, it, expect, beforeEach } from "vitest";
@@ -55,7 +55,7 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
     expect(ev.details).toEqual({ mitarbeiterId: "ma-430", typId: t.id });
   });
 
-  // 02.09.2026 — décision de Wilfrid, les 245 : la cascade du retrait atteint
+  // 02.09.2026 — décision de le propriétaire, les 245 : la cascade du retrait atteint
   // désormais AUSSI les Nachweise (`state:qualis`), archivés comme les
   // Dokumente. Le geste rend donc deux comptes, `archiviert` ET `nachweise` —
   // ce `toEqual` protégeait la forme d'avant. Il est adapté, pas supprimé :
@@ -93,7 +93,7 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
 });
 
 // ------------------------------------------------------------
-//  02.09.2026 — DÉCISION DE WILFRID, LES 245 : LA CASCADE VA AUSSI AUX
+//  02.09.2026 — DÉCISION DE LE PROPRIÉTAIRE, LES 245 : LA CASCADE VA AUSSI AUX
 //  NACHWEISE (`state:qualis`).
 //
 //  CE QUE CELA REMPLACE : la doctrine du n°168, écrite au-dessus du `del` des

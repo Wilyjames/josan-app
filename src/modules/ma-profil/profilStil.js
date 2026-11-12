@@ -35,7 +35,7 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-fg small{color:var(--tx-muted);font-size:var(--fs-sm);overflow-wrap:anywhere}
 .maapp .mx-prof-foot{display:flex;flex-direction:column;gap:var(--r-s);align-items:center;padding:var(--sp-3) var(--sp-4) var(--sp-4);font-size:var(--fs-md);color:var(--tx-muted)}
 
-/* Responsive (Wilfrid, 14 tailles) : deux boutons côte à côte dans .mx-fg-a ne
+/* Responsive (le propriétaire, 14 tailles) : deux boutons côte à côte dans .mx-fg-a ne
    sont jamais coupés — même geste que la palette pour .mx-sh-f>.mx-btn. */
 .maapp .mx-prof-page .mx-fg-a .mx-btn{white-space:normal;line-height:1.15;text-align:center}
 /* Verfügbarkeit (C.rel-css M1, fyz4) : 7 colonnes qui peuvent rétrécir sous leur contenu (minmax(0,1fr)),

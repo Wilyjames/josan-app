@@ -2,7 +2,7 @@
 //  DÉFAUT n°359 — LA CLOCHE « BELEGUNG OHNE MITARBEITER-KONTO » NE SE
 //  TAIT QUE QUAND L'OCCUPATION DISPARAÎT.
 //
-//  Wortlaut 168 (décision de Wilfrid, 26.08, verbatim « q14)b ») :
+//  Wortlaut 168 (décision de le propriétaire, 26.08, verbatim « q14)b ») :
 //  SEULS les gestes qui retirent l'occupation (`loeschen`, `tagSetzen`
 //  qui vide la journée) retirent la cloche ; `freigeben` et
 //  `belegungAendern` (fin de séjour) ne la retirent PAS — une

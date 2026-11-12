@@ -1,5 +1,5 @@
 // ============================================================
-//  DOKUMENTATION · L'ASSEMBLAGE, AU BANC (ordre de Wilfrid, 11.09.2026).
+//  DOKUMENTATION · L'ASSEMBLAGE, AU BANC (ordre de le propriétaire, 11.09.2026).
 //
 //  Aucun réseau, aucune écriture, aucun navigateur : `logic.js` est pur, et
 //  c'est précisément ce qui rend ces mesures possibles. Ce que ce banc exige :
@@ -98,7 +98,7 @@ describe("② Rechte — chacun SON Abteilung, la direction toutes", () => {
   it("le domaine `dokumentation` existe dans la matrice, et il est réglable", () => {
     expect(SCHREIB_BEREICHE.dokumentation).toBeTruthy();
     // Q9 : ceux qui règlent les droits gardent le leur là où le standard les porte.
-    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+    // 24.10.2026, ORDRE DE LE PROPRIÉTAIRE (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
     expect(unentziehbar("dokumentation").sort()).toEqual(["chefin", "master"]);
   });
 
@@ -146,7 +146,7 @@ describe("② Rechte — chacun SON Abteilung, la direction toutes", () => {
 //  ③ EINSATZLEITUNG — « abgerechnet als » SEULEMENT
 // ------------------------------------------------------------
 // ------------------------------------------------------------
-//  12.09.2026 — LA RÈGLE RELUE, SUR REPRISE DE WILFRID.
+//  12.09.2026 — LA RÈGLE RELUE, SUR REPRISE DE LE PROPRIÉTAIRE.
 //
 //  L'ordre du 11.09 dit : « La documentation dans l'Abteilung Einsatzleitung
 //  ne doit prendre en compte que le Mitarbeiter qui est sur "abgerechnet
@@ -154,7 +154,7 @@ describe("② Rechte — chacun SON Abteilung, la direction toutes", () => {
 //  dont la case portait un texte.
 //
 //  Mesuré sur la démo le 12.09 : le Bautagebuch rendait ZÉRO chantier, quand
-//  les vues voisines en montraient treize sur les mêmes données. Wilfrid a
+//  les vues voisines en montraient treize sur les mêmes données. le propriétaire a
 //  tranché : l'écran écrit « wie gemeldet » DANS cette case quand elle est
 //  vide — vide ne dit pas « pas facturé », vide dit « facturé comme déclaré ».
 //
@@ -412,7 +412,7 @@ describe("⑦ Einsatzleitung — le nom écarté ne revient pas par le Verlauf",
     expect(texte, "l'acteur du geste reste lisible : sans lui, plus de « qui a fait quoi »")
       .toContain("Nina Kessler");
     expect(texte).toContain("Marek Nowak");
-    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
+    // 12.09.2026, ordre de le propriétaire : « ça ne doit pas sortir sur le document PDF
     // ou sur un commentaire que tu as pris le nom dans la colonne "abgerechnet
     // als" ». La pièce nomme les hommes ; elle n'explique pas d'où vient le nom.
     expect(texte, "la pièce ne cite pas la règle").not.toContain("Anordnung vom 11.09.2026");
@@ -468,7 +468,7 @@ describe("⑧ Verlaufs-Archiv — le document dit d'où vient son journal", () =
 });
 
 // ------------------------------------------------------------
-//  ⑨ L'ANNÉE RÉSUME, ET ELLE LE DIT — décision de Wilfrid du 11.09.2026,
+//  ⑨ L'ANNÉE RÉSUME, ET ELLE LE DIT — décision de le propriétaire du 11.09.2026,
 //     16 h 35.
 //
 //  « Une documentation ANNUELLE (Zeitraum = Jahr) rend le journal en RÉSUMÉ
@@ -623,7 +623,7 @@ describe("⑨ Jahr — der Verlauf als Zusammenfassung je Aktion und Person", ()
       .not.toContain("Dorian Hellmann");
     expect(texte, "l'acteur du geste reste lisible : sans lui, plus de « qui a fait quoi »")
       .toContain("Nina Kessler");
-    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
+    // 12.09.2026, ordre de le propriétaire : « ça ne doit pas sortir sur le document PDF
     // ou sur un commentaire que tu as pris le nom dans la colonne "abgerechnet
     // als" ». La pièce nomme les hommes ; elle n'explique pas d'où vient le nom.
     expect(texte, "la pièce ne cite pas la règle").not.toContain("Anordnung vom 11.09.2026");

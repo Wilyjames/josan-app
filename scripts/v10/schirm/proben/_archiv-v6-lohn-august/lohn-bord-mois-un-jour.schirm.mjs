@@ -50,7 +50,7 @@
 //     journal AZK ; le bloc a glissé, la règle n'a pas bougé.)
 //
 //  03.09.2026, MATIN — ÉTAT FINAL DE LA CAMPAGNE ET Q1. Les 31 règles sont
-//  tranchées et posées (Wilfrid a répondu en bloc), 69 des 73 clefs sont
+//  tranchées et posées (le propriétaire a répondu en bloc), 69 des 73 clefs sont
 //  fermées (restent K-1462, K-1463, K-1468, K-1469), la suite compte 790
 //  fichiers, ~10 975 tests verts et 7 « expected fail ». Pour CE bord, une
 //  seule conséquence : l'option de VALEUR VIDE que tolère le repérage du

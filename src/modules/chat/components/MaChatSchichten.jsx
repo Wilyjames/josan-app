@@ -104,7 +104,7 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
   const [aktiv, setAktiv] = useState(null); // { art, konvId, schicht, partner?, archiviert }
 
   // ============================================================
-  //  12.09.2026 — ÉCRIRE À UNE ABTEILUNG (ordre de Wilfrid).
+  //  12.09.2026 — ÉCRIRE À UNE ABTEILUNG (ordre de le propriétaire).
   //  Un fil par Abteilung, toujours ouvert : l'homme n'a rien à créer, il
   //  choisit à qui il parle. Le fil vide se montre quand même — c'est
   //  l'adresse qui compte, pas l'historique.
@@ -248,7 +248,7 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
       <MeinStatus tt={tt} nurLesen={nurLesen} />
       <MaEinreichen tt={tt} nurLesen={nurLesen} onWahl={oeffneEinreichen}
         onMeineAntraege={einreichen ? () => einreichen({ tab: "antr" }) : null} />
-      {/* 07.11 · T2-a étape 3 (Wilfrid v29, B 7z9i a) : « Meine Baustellen » d'abord, les Abteilungen ensuite. */}
+      {/* 07.11 · T2-a étape 3 (le propriétaire v29, B 7z9i a) : « Meine Baustellen » d'abord, les Abteilungen ensuite. */}
       {schichten.length === 0 ? (
         <div className="hint" style={{ marginTop: 12 }}>
           {tt("Du bist derzeit auf keinem Schicht eingeplant — sobald du im Plan stehst, öffnet sich hier automatisch der Chat deines Schichts.")}
@@ -461,7 +461,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     if (r && r.verboten) { sageRefus(r.verboten); return; }
     setBearbeite(null); setEntwurf(""); setHinweis(null); setUmfrageFehlerText("");
   };
-  // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-29). Le 🗑 d'une bulle partait
+  // 04.09.2026 — RÈGLE (1) DE LE PROPRIÉTAIRE (audit A1-29). Le 🗑 d'une bulle partait
   // sans un mot. Le geste est ATTÉNUÉ — le message reste visible, marqué
   // « Gelöscht », c'est le bon patron cité en §D de l'audit — donc pas de mot
   // d'irréversible ici : ce serait mentir dans l'autre sens. Mais un pouce

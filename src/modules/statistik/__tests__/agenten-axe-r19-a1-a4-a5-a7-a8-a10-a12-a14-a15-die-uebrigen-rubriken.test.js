@@ -39,7 +39,7 @@ const EINSAETZE = [
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Statistiker" });
 });
 
 // ------------------------------------------------------------
@@ -87,11 +87,11 @@ describe("R19 · A4 — les déclencheurs : une décision propage, un panneau co
       { id: "kp-2", kategorie: "frei", betrag: 200, datum: "2026-07-09", baustelle: BAU_B },
     ];
     expect(offeneVorschlaege(positionen, {})).toBe(2);
-    await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "bestaetigt", akteur: "Wilfrid" });
+    await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "bestaetigt", akteur: "le propriétaire" });
     let S = await statistikRepository.uebersicht();
     expect(offeneVorschlaege(positionen, S.zuordnungen)).toBe(1);
     // Défaire ramène la question : le compteur ne se fige pas à la baisse.
-    await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "vorschlag", akteur: "Wilfrid" });
+    await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "vorschlag", akteur: "le propriétaire" });
     S = await statistikRepository.uebersicht();
     expect(offeneVorschlaege(positionen, S.zuordnungen)).toBe(2);
   });
@@ -176,7 +176,7 @@ describe("R19 · A7 et TRANSVERSAL-panne — la coupure, et rien compté deux fo
   it("la saisie tient à la coupure : ce qui est écrit se relit tel quel après un redémarrage à froid", async () => {
     const neu = await statistikRepository.eigeneKostenSpeichern({
       kategorie: "material", bezeichnung: "Schienenklemmen", betrag: 749.5,
-      datum: "2026-07-08", verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Wilfrid" });
+      datum: "2026-07-08", verteilungsregel: "direkt", baustelle: BAU_A, akteur: "le propriétaire" });
     // « la coupure » : on jette tout ce qui est en RAM d'application et on
     // relit le magasin par la porte brute, comme au redémarrage.
     const roh = await sGet(STATISTIK_KEY, null);
@@ -190,12 +190,12 @@ describe("R19 · A7 et TRANSVERSAL-panne — la coupure, et rien compté deux fo
   it("l'import interrompu puis REJOUÉ ne compte rien deux fois — la reprise porte le même id", async () => {
     const eins = await statistikRepository.eigeneKostenSpeichern({
       kategorie: "material", bezeichnung: "Lieferung 4711", betrag: 300,
-      datum: "2026-07-08", verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Wilfrid" });
+      datum: "2026-07-08", verteilungsregel: "direkt", baustelle: BAU_A, akteur: "le propriétaire" });
     // La reprise renvoie la MÊME position (même id) : c'est une mise à jour,
     // pas une seconde ligne. Sans cet id, le rejeu doublerait la facture.
     await statistikRepository.eigeneKostenSpeichern({
       id: eins.id, kategorie: "material", bezeichnung: "Lieferung 4711", betrag: 300,
-      datum: "2026-07-08", verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Wilfrid" });
+      datum: "2026-07-08", verteilungsregel: "direkt", baustelle: BAU_A, akteur: "le propriétaire" });
     const S = await statistikRepository.uebersicht();
     expect(S.eigeneKosten).toHaveLength(1);
     const res = rentabilitaetJeBaustelle({ einsaetze: EINSAETZE, erloes: { e1: 1000 },
@@ -209,7 +209,7 @@ describe("R19 · A7 et TRANSVERSAL-panne — la coupure, et rien compté deux fo
 
   it("une saisie REFUSÉE n'écrit rien du tout — un magasin à moitié écrit serait pire qu'un refus", async () => {
     await expect(statistikRepository.eigeneKostenSpeichern({
-      kategorie: "material", betrag: -5, datum: "2026-07-08", akteur: "Wilfrid" })).rejects.toThrow();
+      kategorie: "material", betrag: -5, datum: "2026-07-08", akteur: "le propriétaire" })).rejects.toThrow();
     const S = await statistikRepository.uebersicht();
     expect(S.eigeneKosten).toEqual([]);
     expect(await verlaufListe("statistik")).toEqual([]);
@@ -223,14 +223,14 @@ describe("R19 · A10 — le chantier supprimé et ce que ce territoire en garde 
   it("côté R8 : la cascade emporte les Kosten du Statistiker ET leurs décisions", async () => {
     await statistikRepository.eigeneKostenSpeichern({ kategorie: "material",
       bezeichnung: "Kabel", betrag: 300, datum: "2026-07-08",
-      verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Wilfrid" });
+      verteilungsregel: "direkt", baustelle: BAU_A, akteur: "le propriétaire" });
     const bleibt = await statistikRepository.eigeneKostenSpeichern({ kategorie: "material",
       bezeichnung: "Muffen", betrag: 120, datum: "2026-07-08",
-      verteilungsregel: "direkt", baustelle: BAU_B, akteur: "Wilfrid" });
+      verteilungsregel: "direkt", baustelle: BAU_B, akteur: "le propriétaire" });
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-fremd", status: "manuell",
-      baustelle: BAU_A, akteur: "Wilfrid" });
+      baustelle: BAU_A, akteur: "le propriétaire" });
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-anders", status: "manuell",
-      baustelle: BAU_B, akteur: "Wilfrid" });
+      baustelle: BAU_B, akteur: "le propriétaire" });
 
     await baustelleSidecarsLoeschen({ baustelle: BAU_A, refs: [], maps: new Map() },
       { wer: "Disposition", grund: "Baustelle geloescht" });
@@ -303,7 +303,7 @@ describe("R19 · A12 — le temps : l'Einsatzzeitraum (entrée 18) et les mois c
 
   it("frontière R5 — une période CLOSE se relit à l'identique : la lecture ne réécrit rien", async () => {
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_A, akteur: "Wilfrid" });
+      baustelle: BAU_A, akteur: "le propriétaire" });
     const avant = JSON.stringify(await sGet(STATISTIK_KEY, null));
     const a = rentabilitaetJeBaustelle({ einsaetze: EINSAETZE, erloes: { e1: 1000 },
       periode: "monat", ankerIso: "2026-07-15" });
@@ -364,9 +364,9 @@ describe("R19 · A14 — le poids : une année entière de factures", () => {
 describe("R19 · A15 — les charnières du Wortlaut, jouées et non résumées", () => {
   it("155 — UNE facture, UN chantier : le moteur ne connaît qu'une seule cible effective", async () => {
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_A, akteur: "Wilfrid" });
+      baustelle: BAU_A, akteur: "le propriétaire" });
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_B, akteur: "Wilfrid" });
+      baustelle: BAU_B, akteur: "le propriétaire" });
     const S = await statistikRepository.uebersicht();
     expect(Object.keys(S.zuordnungen)).toEqual(["kp-1"]);
     expect(S.zuordnungen["kp-1"].baustelle).toBe(BAU_B);
@@ -391,7 +391,7 @@ describe("R19 · A15 — les charnières du Wortlaut, jouées et non résumées"
   it("105/106 — l'app est la source, et la saisie tient : elle se relit avec sa règle et son heure", async () => {
     const neu = await statistikRepository.eigeneKostenSpeichern({ kategorie: "leasing",
       bezeichnung: "Bagger", betrag: 1500, datum: "2026-07-08",
-      rhythmus: "monatlich", akteur: "Wilfrid" });
+      rhythmus: "monatlich", akteur: "le propriétaire" });
     const roh = await sGet(STATISTIK_KEY, null);
     const wieder = roh.eigeneKosten.find((x) => x.id === neu.id);
     expect(wieder.betrag).toBe(1500);
@@ -422,7 +422,7 @@ describe("R19 · A15 — les charnières du Wortlaut, jouées et non résumées"
 
   it("26 — le panneau qui règle la répartition règle VRAIMENT, et la garde n°84 juge sur la règle effective", async () => {
     await statistikRepository.kostenmodellSetzen({ kategorie: "material",
-      wirkung: "aufteilen", akteur: "Wilfrid" });
+      wirkung: "aufteilen", akteur: "le propriétaire" });
     const S = await statistikRepository.uebersicht();
     const modell = kostenmodell(S.einstellungen);
     expect(modell.material).toBe("aufteilen");

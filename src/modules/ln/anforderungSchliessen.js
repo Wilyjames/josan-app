@@ -1,5 +1,5 @@
 // ============================================================
-//  REV-LN 1111 · décision n° 15 (anforderungen D2, ordre de Wilfrid) —
+//  REV-LN 1111 · décision n° 15 (anforderungen D2, ordre de le propriétaire) —
 //  UNE ANFORDERUNG « LEISTUNGSNACHWEIS SENDEN » SE FERME AU DÉPÔT.
 //
 //  Après un dépôt RÉUSSI (`lnRepository.einreichen`), la demande ouverte

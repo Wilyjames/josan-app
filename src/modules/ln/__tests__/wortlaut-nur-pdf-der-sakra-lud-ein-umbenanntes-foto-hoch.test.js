@@ -1,9 +1,9 @@
 // ============================================================
-//  23.10.2026 · Wortlaut de Wilfrid — LE SAKRA DÉPOSAIT UN JPEG RENOMMÉ, ET
+//  23.10.2026 · Wortlaut de le propriétaire — LE SAKRA DÉPOSAIT UN JPEG RENOMMÉ, ET
 //  LA MAISON L'APPELAIT LEISTUNGSNACHWEIS.
 //
 //  « les leistungsnachweis uploade par les sakra doivent uniquement et
-//  exclusivement etre en pdf » (Wilfrid, 23.10.2026).
+//  exclusivement etre en pdf » (le propriétaire, 23.10.2026).
 //
 //  ------------------------------------------------------------
 //  CE QUI ÉTAIT MESURÉ AVANT LE CORRECTIF. Les DEUX chemins par lesquels un

@@ -48,7 +48,7 @@ export const REST_LESBAR = [
   "state:wa",
   "state:dispomsgs", // 03.11.2026 Dispo-Team : écrit sans porte, comme le Showroom — aucun droit nouveau (Inhaber)
 ];
-/** G41 (Wilfrid 09.11.2026, 20261109110100) : les deux journaux quittent le repli
+/** G41 (le propriétaire 09.11.2026, 20261109110100) : les deux journaux quittent le repli
  *  lesbar ; ils sont jugés par la table des lacunes et écrits en ajout seul
  *  (banc g41-planwoche-journale-pglite). */
 export const G41_JOURNALE = ["state:admin_reset_audit", "state:kaskade_journal"];

@@ -9,7 +9,7 @@ la page, jamais supposé).
 **Comptes** : `p-rolle-lohn`, `p-rolle-lnb` (et **aucun autre**).
 `p-rolle-qm` a été retiré en cours de passe par la coordination (d2,
 message reçu ~17h51 UTC) — repris par la nouvelle ligne S2B sur ordre de
-Wilfrid ; je n'ai jamais ouvert ce compte cette passe, rien à fermer de mon
+le propriétaire ; je n'ai jamais ouvert ce compte cette passe, rien à fermer de mon
 côté. Les 15 instances QM (chapitre 21-22) et ses 5 contrôles DEP sortent
 donc de mon périmètre (`BLANC-S2-REMESURE-SCOPE-QM-01`).
 

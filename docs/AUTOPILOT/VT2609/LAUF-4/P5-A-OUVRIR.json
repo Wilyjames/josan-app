@@ -2632,7 +2632,7 @@
     "anker_alle": [
      "unterkunft.seg-entscheidung"
     ],
-    "chemin": "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché)",
+    "chemin": "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que le propriétaire n'a pas tranché)",
     "wirt": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
     "komponente": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
     "ancres_du_panneau": [
@@ -2646,7 +2646,7 @@
     "portes": [
      {
       "sicht": "unterkunft",
-      "weg": "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché)",
+      "weg": "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que le propriétaire n'a pas tranché)",
       "anker": [
        "unterkunft.seg-entscheidung"
       ]

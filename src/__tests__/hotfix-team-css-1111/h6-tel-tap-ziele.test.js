@@ -5,7 +5,7 @@
 // la sortie du plein écran (90 × 36), le menu d'une ligne de Chats (24 × 20) et les boutons ronds de la tête de liste,
 // de l'en-tête de fil et du rail (40 px de large) — à verdir par HOTFIX-TEAM-CSS/6-dispoteam-tel-tap-ziele.patch
 // ============================================================
-//  HOTFIX-TEAM-CSS-6 (Wilfrid, 11.11.2026 : « hotfix css Team dispo (computer et TEL) ») — le tour des 7 onglets au téléphone.
+//  HOTFIX-TEAM-CSS-6 (le propriétaire, 11.11.2026 : « hotfix css Team dispo (computer et TEL) ») — le tour des 7 onglets au téléphone.
 //  Relevé dans l'app bâtie (monde de banc, Einsatzleitung, 390×844 et 360×740, les 7 onglets, plein écran) :
 //    · 0 élément qui sort du cadre, 0 texte coupé sans ellipse, aucune page qui défile en travers — de ce côté Team tient ;
 //    · mais la SORTIE du plein écran fait 90 × 36 sur les 7 onglets, aux deux tailles — et au téléphone c'est le SEUL geste
@@ -45,7 +45,7 @@ afterAll(async () => { if (browser) await browser.close(); if (server) await ser
 const CIBLES = '#komm-maquette :is(.km-voll-knopf, #clist .row .rowmenu, :is(#left>.lh,#chead,#rail) .ib, #form .crow>:is(#emoBtn,#attBtn,#camBtn,.typtog))';
 // Ce que le banc NE juge PAS, et c'est voulu : les filtres de rubrique (.chip, 32 px — kommRahmen.css l. 1570) et les pastilles
 // de la rangée des types (#typeRow>button, 32 px l. 860, mesurées 30) sont des décisions du propriétaire, prises sur la plainte
-// de Wilfrid « cette rangée est très grosse ». On les signale dans le RAPPORT, on ne les renverse pas.
+// de le propriétaire « cette rangée est très grosse ». On les signale dans le RAPPORT, on ne les renverse pas.
 
 async function messen(width, height) {
   // Au doigt partout ; `isMobile` seulement sous 700 px — une tablette n'est pas un téléphone (même choix que l'instrument).
@@ -73,7 +73,7 @@ async function messen(width, height) {
 }
 
 describe("HOTFIX-TEAM-CSS-6 · Team au doigt : aucune cible sous la règle du doigt (--tap : 44 px)", () => {
-  // Les deux tailles de téléphone de l'ordre de Wilfrid, et les quatre tailles de tablette demandées par A pour l'express 31b.
+  // Les deux tailles de téléphone de l'ordre de le propriétaire, et les quatre tailles de tablette demandées par A pour l'express 31b.
   for (const [w, h] of [[390, 844], [360, 740], [744, 1133], [820, 1180], [1024, 768], [1180, 820]]) {
     it(`${w}×${h} : la sortie du plein écran, le menu d'une ligne et les boutons ronds font au moins 44 × 44`, async () => {
       const m = await messen(w, h);

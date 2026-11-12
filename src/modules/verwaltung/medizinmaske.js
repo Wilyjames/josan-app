@@ -120,7 +120,7 @@ export function sperrGruendeMaskiert(gruende, opt = {}) {
  *  Wortlaut 286, réponse 9 : le masque s'applique au Qualitätsmanagement. Les
  *  profils qui tiennent le dossier du personnel voient les pièces en clair
  *  (c'est leur métier) ; tout profil ajouté ici plus tard doit l'être par une
- *  parole de Wilfrid, parce qu'ouvrir une donnée de santé ne se déduit pas. */
+ *  parole de le propriétaire, parce qu'ouvrir une donnée de santé ne se déduit pas. */
 export const MEDIZIN_MASKE_FUER = Object.freeze(["qm"]);
 
 /** Ce profil lit-il les pièces masquées ? `false` pour tout ce qui n'est pas

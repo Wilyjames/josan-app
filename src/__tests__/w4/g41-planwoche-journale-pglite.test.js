@@ -1,5 +1,5 @@
 // ============================================================
-//  G41 · DÉCISION DE WILFRID (09.11.2026, audit Business) : « plan:week:*
+//  G41 · DÉCISION DE LE PROPRIÉTAIRE (09.11.2026, audit Business) : « plan:week:*
 //  exige plan.write ; journaux en ajout seul ».
 //  Migration : 20261109110100_g41_planwoche_recht_journale_anhaengen.sql.
 //

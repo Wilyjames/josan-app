@@ -525,7 +525,7 @@ export const probe = {
       }
 
       o.mesure("s30_ligne2_constat",
-        "ligne repariert (2) — verrou du mois de paie clos : NON DECLENCHEE au geste. La construire exigerait de fermer un mois de paie reel (geste global, doctrine « argent -> Wilfrid ») ou un delai entre l'octroi et la coupe impossible en un lauf. Verrou tenu au banc.");
+        "ligne repariert (2) — verrou du mois de paie clos : NON DECLENCHEE au geste. La construire exigerait de fermer un mois de paie reel (geste global, doctrine « argent -> le propriétaire ») ou un delai entre l'octroi et la coupe impossible en un lauf. Verrou tenu au banc.");
     } catch (e) {
       o.mesure("exception", String((e && e.stack) || e).slice(0, 600));
       o.ok(false, `Nachmessung S30 — exception : ${String(e).slice(0, 200)}`);

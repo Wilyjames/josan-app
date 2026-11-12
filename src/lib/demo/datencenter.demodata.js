@@ -68,7 +68,7 @@ export async function seede(l) {
 
   // LA PHRASE DIT AUSSI CE QUI MANQUE. Un semis qui n'annonce que ses succès
   // laisse croire à une démonstration complète là où une source n'a pas
-  // répondu, et c'est l'écran de Wilfrid qui le découvre.
+  // répondu, et c'est l'écran de le propriétaire qui le découvre.
   const manque = [];
   if (bericht && bericht.quellen && Array.isArray(bericht.quellen.fehlende)
     && bericht.quellen.fehlende.length) {

@@ -3,11 +3,11 @@
 //
 //  « quand on veut ecrire un nom au spalte abgerechnet als ca met directement
 //  l erreur.. au lieu d attendre que l on finisse d ecrirele nom et que ca
-//  propose le dit nom sur sa liste deroulante.. » (29.09.2026, Wilfrid, CEO,
+//  propose le dit nom sur sa liste deroulante.. » (29.09.2026, le propriétaire, CEO,
 //  capture du Wochenplan KW 40 : cinq refus « f / r / a / r / r kann nicht
 //  eingeplant werden — Kein Mitarbeiter mit diesem Namen » pendant la frappe)
 //  « et il ya bcp derreur de ce genre dans le planning et dans tout l
-//  app..ces erreurs doivent etre toutes corriger » (29.09.2026, Wilfrid, CEO)
+//  app..ces erreurs doivent etre toutes corriger » (29.09.2026, le propriétaire, CEO)
 //
 //  LE MÉCANISME DU DÉFAUT : un champ CONTRÔLÉ dont le `onChange` passe par une
 //  porte (droit, verrou du mois, catalogue, format) qui refuse et `return`
@@ -413,7 +413,7 @@ describe("LE RELEVÉ — toute l'app, lue à la source (Wortlaut 249)", () => {
   //
   //  Tant que la liste blanche portait cinq entrées, le banc disait « ce qui
   //  crie est nommé » — une phrase vraie, et qui n'était PAS la clause 249.
-  //  Wilfrid a dit « ces erreurs doivent etre toutes corriger ». Les dix-sept
+  //  le propriétaire a dit « ces erreurs doivent etre toutes corriger ». Les dix-sept
   //  saisies d'App.jsx sont remplacées ; la liste est vide, et la clause peut
   //  enfin s'écrire telle qu'elle a été dite.
   //

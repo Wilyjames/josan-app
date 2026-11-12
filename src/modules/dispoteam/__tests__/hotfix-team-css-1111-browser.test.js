@@ -1,5 +1,5 @@
 // ============================================================
-//  11.11.2026 · HOTFIX TEAM CSS (ordre de Wilfrid : « hotfix css Team dispo (computer et tel) c est une catastrophe »).
+//  11.11.2026 · HOTFIX TEAM CSS (ordre de le propriétaire : « hotfix css Team dispo (computer et tel) c est une catastrophe »).
 //  Wagon M1.t-dispoteam, train express 30b. Banc NAVIGATEUR (Chromium + vite, monde local ?dev=dispo&welt=komm,
 //  Geschäftsführung ; aucun réseau hors 127.0.0.1). Mesuré sur la candidate 2a8b95bc09 AVANT la correction :
 //   ① 1440×900, après « ← Zurück » : document 957 px pour 900 (Team gardait la hauteur du plein écran ; faute 6hw7) ;

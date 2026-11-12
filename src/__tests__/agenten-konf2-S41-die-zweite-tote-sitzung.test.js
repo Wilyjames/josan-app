@@ -81,7 +81,7 @@ const LEISTE = readFileSync(new URL("../components/OfflineLeiste.jsx", import.me
 const SPEICHER = readFileSync(new URL("../lib/storage.js", import.meta.url), "utf8");
 
 /** Le mot du bandeau — celui du n°410-suite, inchangé depuis le 02.09. */
-// 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
+// 14.10.2026, le propriétaire : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
 
 /** La VRAIE session morte, telle que le serveur l'a rendue le 22.08 (n°339). */
 const ERR_ABGELAUFEN = {

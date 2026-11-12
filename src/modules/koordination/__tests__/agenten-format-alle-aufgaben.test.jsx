@@ -1,5 +1,5 @@
 // ============================================================
-//  RONDE « FORMATAGE » · 04.09.2026 (18 h 15 / 18 h 20) — WILFRID, écran
+//  RONDE « FORMATAGE » · 04.09.2026 (18 h 15 / 18 h 20) — LE PROPRIÉTAIRE, écran
 //  master : « 📋 ALLE AUFGABEN — ALLE ABTEILUNGEN : redesign, c'est
 //  grossier », puis « là où il y a les dates, il y a trop d'espace — c'est
 //  trop large et grossier ».
@@ -142,7 +142,7 @@ describe("ALLE AUFGABEN · les filtres, étiquetés et serrés", () => {
       "six champs nommés + trois dates = neuf").toBeGreaterThanOrEqual(9);
   });
 
-  it("les six étiquettes de Wilfrid sont VISIBLES (`.lbl`), pas des placeholders", () => {
+  it("les six étiquettes de le propriétaire sont VISIBLES (`.lbl`), pas des placeholders", () => {
     const html = rendre();
     for (const l of ["Abteilung", "Status", "Quelle", "Priorität", "Mitarbeiter", "Suche"]) {
       expect(html, `l'étiquette « ${l} » manque`).toContain(`<span class="lbl">${l}</span>`);

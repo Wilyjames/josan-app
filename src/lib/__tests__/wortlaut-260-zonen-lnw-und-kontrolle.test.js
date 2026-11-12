@@ -2,7 +2,7 @@
 //  Wortlaut 260 (30.09.2026) — LES ZONES DE SIGNATURE DU LEISTUNGSNACHWEIS ET
 //  DE LA BAUSTELLENKONTROLLE PORTENT LEUR AYANT DROIT.
 //
-//  CE QUE WILFRID A DIT : « Oui, tous » — Checkliste, Kontrolle et LNW ;
+//  CE QUE LE PROPRIÉTAIRE A DIT : « Oui, tous » — Checkliste, Kontrolle et LNW ;
 //  Einsatzleitung, SA, Lagerist et Sakra signent chacun depuis leur compte, le
 //  client sur l'appareil de la Sakra — puis « mais on doit aussi pouvoir signer
 //  sur la version papier ».

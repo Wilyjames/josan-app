@@ -2,7 +2,7 @@
 //  05.09.2026 (KONF2, voie1) — CONFIRMATION A L'ECRAN des correctifs S16,
 //  S17, S18 (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/{S16,17,18}.fix.json).
 //
-//  Ordre de Wilfrid (19 h 50) : ne PAS rejouer les scenarios, seulement
+//  Ordre de le propriétaire (19 h 50) : ne PAS rejouer les scenarios, seulement
 //  confirmer chaque ligne `repariert[]` a l'ecran, dans la situation
 //  MINIMALE qui la declenche. Ce fichier construit DEUX Kasten P-KETTE :
 //
@@ -318,7 +318,7 @@ async function poseStatus(page, o, valeur, motif) {
 export const probe = {
   nom: "s16-17-18-konf2-voie1",
   braucht: "sitzung",
-  origine: "S16.fix.json + S17.fix.json + S18.fix.json (2026-09-05) — CONFIRMATION A L'ECRAN, ordre de Wilfrid 19h50 (lignes repariert[] uniquement, lot voie1)",
+  origine: "S16.fix.json + S17.fix.json + S18.fix.json (2026-09-05) — CONFIRMATION A L'ECRAN, ordre de le propriétaire 19h50 (lignes repariert[] uniquement, lot voie1)",
   joue: async (page, o) => {
     const bilan = { s16: {}, s17: {}, s18: {} };
     await page.goto(o.base, { waitUntil: "networkidle2" });

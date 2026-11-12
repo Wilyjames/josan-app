@@ -1,6 +1,6 @@
 # Clause 305 : les trois sources du menu que personne ne produisait
 
-Fenêtre 2, le 01.10.2026. Wilfrid, clause 305, mot pour mot : « les menus n'ont pas de notification ».
+Fenêtre 2, le 01.10.2026. le propriétaire, clause 305, mot pour mot : « les menus n'ont pas de notification ».
 
 Ce document est une **remise**, pas une correction : les lignes ci dessous appartiennent à `src/legacy/App.jsx`, qui est à la fenêtre intégratrice. La couche pure, elle, est posée et mesurée (`c9984590` puis le commit de ce document).
 
@@ -130,6 +130,6 @@ La correction, dans la même ancre de texte :
 
 ## 5. Ce que je n'ai pas fait, et pourquoi
 
-Je n'ai pas touché `App.jsx` : il est à toi, et quatre fenêtres écrivent dedans ce soir. Je n'ai pas câblé les trois sources moi même, donc **le tiret du menu est encore là** : la couche pure est prête et mesurée, l'écran ne l'est pas. Tant que les lignes du § 3 ne sont pas posées, rien de visible n'a changé pour Wilfrid, et il faut le dire ainsi.
+Je n'ai pas touché `App.jsx` : il est à toi, et quatre fenêtres écrivent dedans ce soir. Je n'ai pas câblé les trois sources moi même, donc **le tiret du menu est encore là** : la couche pure est prête et mesurée, l'écran ne l'est pas. Tant que les lignes du § 3 ne sont pas posées, rien de visible n'a changé pour le propriétaire, et il faut le dire ainsi.
 
 Mesure de ma part : 119 fichiers, 1 553 cas verts sur `src/modules/unterkunft` et `src/modules/kraftstoff`, eslint muet.

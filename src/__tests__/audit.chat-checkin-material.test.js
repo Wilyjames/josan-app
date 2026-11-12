@@ -142,7 +142,7 @@ describe("B) check-in : l'heure réelle alimente la note", () => {
     expect(c.minuten).toBeGreaterThan(30);
     expect(c.stufe).not.toBe("puenktlich");
 
-    // 05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation :
+    // 05.09.2026 — DÉCISION n°20 DE LE PROPRIÉTAIRE (S65), ≠ recommandation :
     // « Ponctualité : proposition puis décision humaine. » Le retard arrive
     // toujours entier — chiffré, une seule fois, jamais à la hausse — mais il
     // arrive comme PROPOSITION : la note ne bouge qu'après un OK humain.

@@ -1,7 +1,7 @@
 // ============================================================
 //  LA CHAINE PUSH « HORLOGE », SOUS UN VRAI POSTGRES (PGlite, en memoire).
 //
-//  24.09.2026, decision de Wilfrid : « Construire la chaine ». Ce banc joue
+//  24.09.2026, decision de le propriétaire : « Construire la chaine ». Ce banc joue
 //  les DEUX migrations du depot, telles qu elles sont ecrites
 //  (supabase/migrations/20260925090000_push_kette_zustellung.sql puis
 //  20260925090100_push_kette_die_uhr.sql), sur un decor minimal qui reproduit

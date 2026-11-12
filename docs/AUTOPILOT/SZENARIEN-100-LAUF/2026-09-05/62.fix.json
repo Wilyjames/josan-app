@@ -40,19 +40,19 @@
       "frage": "« Erinnern » ne relance QUE les Mitarbeiter — jamais les profils de bureau, qui figurent pourtant au dénominateur.",
       "fait": "`offeneLeser` (anschlaege/logic.js) filtre `adressen.startsWith(\"ma:\")` et `erinnern` (hooks.js) n'envoie qu'à `ma:<id>`. Sur la base réelle d'aujourd'hui : 88 ouvriers relançables, 14 profils de bureau jamais relancés — alors qu'ils reçoivent bien la cloche de PUBLICATION et qu'ils peuvent désormais signer. Le bouton affiche « N ohne Lesebestätigung » en ne comptant que les 88.",
       "doktrin": "n°54 sépare volontairement les deux populations (« les profils de bureau ont leur compte à part »). Étendre la relance aux `dispo:` est un choix, pas une évidence : je ne tranche pas.",
-      "fuer": "Wilfrid"
+      "fuer": "le propriétaire"
     },
     {
       "frage": "Un Anschlag SUPPRIMÉ emporte-t-il son PDF hors du Datencenter ?",
       "fait": "Le centre agrège les sources : l'avis supprimé quitte `state:anschlaege`, donc son document quitte le centre. Or `anschlaegeRepository.loeschen` prend soin de poser `archiviert` sur ce fichier, au nom de S72 (« le PDF joint reste au Datencenter, statut archiviert », l.2764) — un statut qui ne se voit plus nulle part. Deux exigences écrites s'opposent : « le centre n'est qu'un miroir de ses sources » et « la pièce survit à l'avis ». Le faire survivre demanderait une pierre tombale de l'avis supprimé (donc conserver la trace d'un avis effacé, avec ce que cela implique pour une purge).",
       "doktrin": "S62 n'exige que la survie à l'EXPIRATION (réparée et prouvée). La survie à la SUPPRESSION est du ressort de S72.",
-      "fuer": "Wilfrid"
+      "fuer": "le propriétaire"
     },
     {
       "frage": "Le bandeau « Unterweisung nicht bestätigt » du Wochenplan : avertir sans bloquer — la maison ne sait aujourd'hui que BLOQUER.",
       "fait": "S62 : « le Wochenplan lui rappelle en bandeau “Unterweisung nicht bestätigt” — mais NE BLOQUE PAS la planification » ; signature d'échec : « le bandeau bloque (nommer n'est pas condamner) ». Ce qui existe : `SPERRE.SCHULUNG` (einsatzsteuerung/logic.js l.265, 477-480) — une Schulung EMPÊCHE la planification. Il n'existe ni avertissement non bloquant sur la ligne d'un homme, ni marque `Lesebestätigung Pflicht` sur un Anschlag (tous en demandent une implicitement) : rien ne dit donc QUELS avis devraient déclencher ce bandeau.",
       "doktrin": "Construire un avertissement inter-modules (Wochenplan lisant `state:anschlag_lesungen`) sur une règle non écrite serait deviner. Le mesureur avait marqué cette cellule « non lue » (aucune Schulung semée), pas « écran manquant ».",
-      "fuer": "Wilfrid"
+      "fuer": "le propriétaire"
     }
   ],
   "fichiers": [

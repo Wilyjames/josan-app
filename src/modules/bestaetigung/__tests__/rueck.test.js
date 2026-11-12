@@ -253,7 +253,7 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
     // 02.09.2026, agents — DEUX relances, donc deux INSTANTS. Les deux appels
     // partaient sans `jetzt` et retombaient dans la même milliseconde : depuis
     // que le rejeu du même geste ne pose plus qu'un rappel (règle retenue par
-    // Wilfrid), ce banc mesurait le double-clic, pas la relance du lendemain.
+    // le propriétaire), ce banc mesurait le double-clic, pas la relance du lendemain.
     // Ce qu'il veut prouver — deux relances RÉELLES escaladent jusqu'à 3 —
     // s'écrit avec les deux horodatages qu'elles ont dans la vie.
     await rueckRepository.erinnern(w.tag, ["Fabian Nack", "Timon Neuber"], new Date(2026, 6, 15, 12, 0));

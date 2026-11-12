@@ -1,4 +1,4 @@
-// BUGS-947 / L03 — LES DEUX TRANCHES RENDUES PAR WILFRID LE 16.10.2026.
+// BUGS-947 / L03 — LES DEUX TRANCHES RENDUES PAR LE PROPRIÉTAIRE LE 16.10.2026.
 //
 // Q1 · `arbzgPruefung` ne lisait QUE le jour d ARRIVEE d un creux de repos.
 //   Un jour dont la Schicht du soir ne laisse que huit heures avant le
@@ -12,7 +12,7 @@
 //
 // Q3 · LES MINUTES D UN POSTE QUI FRANCHIT MINUIT. L audit decrivait
 //   l imputation au jour de DEBUT comme la seconde moitie de S032-3. Je
-//   n avais pas voulu trancher en silence ; Wilfrid m a rendu la main en
+//   n avais pas voulu trancher en silence ; le propriétaire m a rendu la main en
 //   demandant la tranche ET son motif. La regle est donc ECRITE, dans le code
 //   et ici : LES MINUTES SONT CELLES DU JOUR OU LE POSTE COMMENCE.
 //   Ce banc ne corrige rien — il EPINGLE une decision pour que personne ne

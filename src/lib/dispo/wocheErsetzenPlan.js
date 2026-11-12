@@ -1,7 +1,7 @@
 // ============================================================
 //  WORTLAUT 527 : UNE SEULE SEMAINE REMPLACÉE PAR LE CLASSEUR DE LA DISPO.
 //
-//  L'ORDRE, MOT POUR MOT. Wilfrid, CEO, 09.10.2026 vers 13 h 20, avec le
+//  L'ORDRE, MOT POUR MOT. le propriétaire, CEO, 09.10.2026 vers 13 h 20, avec le
 //  classeur « Einsatzplanung Dispo 2026 (7).xlsx » : « dsponieren ce plan dans
 //  le KW 42. adapte et n oublie aucune info..,,le kw42 doit a 100% entprechen
 //  ce plan », puis « corrige ».
@@ -11,11 +11,11 @@
 //
 //  CE QUE « ADAPTER » VEUT DIRE ICI, ET RIEN DE PLUS. Le contenu de la semaine
 //  est celui du classeur, case pour case. Deux gestes seulement s'ajoutent, et
-//  tous deux sont déjà des décisions de Wilfrid ou des liens que l'écran garde :
+//  tous deux sont déjà des décisions de le propriétaire ou des liens que l'écran garde :
 //    ① LES NOMS DÉJÀ TRANCHÉS (`NAMEN_ENTSCHIEDEN`). La clause 432 a décidé
 //       que « Demeuni Prado Dimitri » s'écrit « Dimitri Deumeni », le nom de sa
 //       fiche (0pufre4). Le classeur écrit encore l'ancien : sans ce geste, le
-//       remplacement défairait une décision de Wilfrid.
+//       remplacement défairait une décision de le propriétaire.
 //    ② L'IDENTIFIANT DE LA SCHICHT (`sid`) GARDÉ quand la même Schicht existe
 //       déjà dans la base : même jour, même Baustelle, même A-Nummer, même
 //       heure. Les Leistungsnachweise et Checklisten dérivés (clause 516) se
@@ -29,15 +29,15 @@ import { unpackWeek } from "../woche.js"; import { standardFunktion } from "../f
 const t = (v) => String(v == null ? "" : v).trim();
 const norm = (v) => t(v).toLowerCase().replace(/\s+/g, " ");
 
-/** Les noms que Wilfrid a déjà tranchés. `von` est l'écriture du classeur. */
+/** Les noms que le propriétaire a déjà tranchés. `von` est l'écriture du classeur. */
 //  09.10.2026 · clause 528 : à la question « Six noms du classeur sont
 //  incomplets, et chacun a une seule fiche proche. Je les relie à cette
-//  fiche ? », Wilfrid répond « Oui, les six ». Les identifiants sont ceux que
+//  fiche ? », le propriétaire répond « Oui, les six ». Les identifiants sont ceux que
 //  le plan joué sur la production a imprimés (sauvegarde 11-49-37).
 export const NAMEN_ENTSCHIEDEN = Object.freeze([
   //  Clause 432 (09.10.2026) : « Demeuni Prado Dimitri » → « Dimitri Deumeni »
-  //  (fiche 0pufre4). 06.11.2026, décision du coordinateur (Wilfrid absent,
-  //  « gère tout seul »), sur l'essai à blanc d'octobre : Wilfrid a dit le
+  //  (fiche 0pufre4). 06.11.2026, décision du coordinateur (le propriétaire absent,
+  //  « gère tout seul »), sur l'essai à blanc d'octobre : le propriétaire a dit le
   //  06.11 « demeuni c'est kounge », et la fiche 0pufre4 n'existe plus en
   //  production. L'entrée vise désormais « Prado Koungoue » (uv0sq6l).
   Object.freeze({ von: "Demeuni Prado Dimitri", nach: "Prado Koungoue", maId: "uv0sq6l", klausel: 432, am: "2026-11-06" }),
@@ -49,18 +49,18 @@ export const NAMEN_ENTSCHIEDEN = Object.freeze([
   Object.freeze({ von: "Tchouami Brice", nach: "Brice Tchouami Yaho", maId: "eci14so", klausel: 528 }),
   Object.freeze({ von: "Mbatchou Boris", nach: "Boris Kevin Mbatchou Tchenko", maId: "e1ht2ha", klausel: 528 }),
   Object.freeze({ von: "Keitchoum Lutrin", nach: "Lutrin Keitchoum Nzouabet", maId: "ijjn63x", klausel: 528 }),
-  //  06.11.2026 · OKT-ENTSCHEIDUNGEN — décisions du coordinateur (Wilfrid
+  //  06.11.2026 · OKT-ENTSCHEIDUNGEN — décisions du coordinateur (le propriétaire
   //  absent : « gère tout seul »), prises sur l'essai à blanc d'octobre.
   Object.freeze({ von: "Dimitri Deumeni", nach: "Prado Koungoue", maId: "uv0sq6l", am: "2026-11-06" }),
   Object.freeze({ von: "Arten Zuntin", nach: "Artem Zuentin", maId: "artem-zuentin", am: "2026-11-06" }),
-  Object.freeze({ von: "Franck Manga Ndi", nach: "Franck Manga", maId: "v7entnk", am: "2026-11-06" }),
+  Object.freeze({ von: "Fabian Manga Ndi", nach: "Fabian Manga", maId: "v7entnk", am: "2026-11-06" }),
   Object.freeze({ von: "Medard Keitchoum", nach: "Medard Nyanda", maId: "ioucze1", am: "2026-11-06" }),
   Object.freeze({ von: "Medard Keitchoum Nyanda", nach: "Medard Nyanda", maId: "ioucze1", am: "2026-11-06" }),
   Object.freeze({ von: "Josan und Bezad", nach: "Behzad Khairi", maId: "80ziq1g", am: "2026-11-06" }),
 ]);
 
 //  09.10.2026 · clause 528 : « Frau von Juri » (Abgerechnet als, Pforzheim,
-//  jeudi) ne désigne aucune fiche. Wilfrid : « anlegen un compte au nom de
+//  jeudi) ne désigne aucune fiche. le propriétaire : « anlegen un compte au nom de
 //  Frau von Juri ». La fiche naît comme l'écran la fait naître
 //  (`neuerMitarbeiterMitSpur`, App.jsx) : un identifiant, le nom, start, tel
 //  et email vides. Aucun accès de connexion n'est créé ici : un compte de
@@ -72,7 +72,7 @@ export const FICHES_ANLEGEN = Object.freeze([Object.freeze({ name: "Frau von Jur
 
 // ------------------------------------------------------------
 //  06.11.2026 · OKT-ENTSCHEIDUNGEN — LES NOMS QUI RESTENT SANS FICHE.
-//  Décision du coordinateur (Wilfrid absent : « gère tout seul ») sur l'essai
+//  Décision du coordinateur (le propriétaire absent : « gère tout seul ») sur l'essai
 //  à blanc d'octobre. Pour ces textes, AUCUNE fiche n'est créée ni reliée,
 //  même égale ou proche : la case reste telle que le classeur l'écrit, et
 //  l'outil la liste. Liste littérale et gelée, comme KEINE_NAMEN.
@@ -142,7 +142,7 @@ export function materialAnwenden(week, liste = MATERIAL_ENTSCHIEDEN) {
 //  disait justement qu'il n'y a pas de commande.
 //
 //  LA LISTE EST LITTÉRALE ET GELÉE : on ne devine pas une famille (« Kein… »
-//  pourrait commencer un vrai nom). Un texte s'ajoute ici quand Wilfrid le
+//  pourrait commencer un vrai nom). Un texte s'ajoute ici quand le propriétaire le
 //  nomme, comme pour `NAMEN_ENTSCHIEDEN`.
 //
 //  CE QUE FAIT LA GARDE, et pas plus : aucune fiche n'est créée pour ces
@@ -238,7 +238,7 @@ export function schichtenVergleich(alt, neu) {
 // ============================================================
 //  ③ LES NOMS RATTACHÉS À LEUR FICHE, SELON LA RÈGLE DE L'APPLICATION.
 //
-//  Wilfrid, 09.10.2026 : « u dois le faire selon les aufforderung de l app ».
+//  le propriétaire, 09.10.2026 : « u dois le faire selon les aufforderung de l app ».
 //  La règle de la maison : un nom du plan désigne une fiche s'il lui est
 //  ÉGAL, casse mise à part (`namensSchluessel`, n°321 et n°345) ; sinon la
 //  porte du planning le refuse (n°343, « Kein Mitarbeiter mit diesem Namen »)
@@ -251,7 +251,7 @@ export function schichtenVergleich(alt, neu) {
 //      même geste, et la ligne est imprimée comme « réordonné » ;
 //    · sinon RIEN n'est inventé : le nom reste tel que le classeur l'écrit,
 //      sans identifiant, et l'outil le liste avec les fiches qui partagent un
-//      mot avec lui, pour que Wilfrid tranche. Deviner une faute de frappe
+//      mot avec lui, pour que le propriétaire tranche. Deviner une faute de frappe
 //      serait poser un homme sur la Schicht d'un autre.
 // ============================================================
 const woerter = (v) => t(v).toLowerCase().replace(/[,;]/g, " ").split(/\s+/).filter(Boolean);
@@ -313,13 +313,13 @@ export function namenZuordnen(week, mitarbeiter) {
 }
 
 // ============================================================
-//  09.10.2026 · KW 42 depuis le classeur (8). Wilfrid : « tu dois prendre
+//  09.10.2026 · KW 42 depuis le classeur (8). le propriétaire : « tu dois prendre
 //  tous les noms... tu dois écrire les noms avant de mettre la fonction pour
 //  que ça ne bloque pas... rassure-toi que tu as tout mis ».
 //
 //  Après le rattachement par la règle (égal, réordonné), il restait des noms
 //  « unbekannt » écrits SANS fiche : la porte du planning et la paie ne les
-//  retrouvent pas. Cette passe les résout TOUS, dans l'ordre que Wilfrid a
+//  retrouvent pas. Cette passe les résout TOUS, dans l'ordre que le propriétaire a
 //  déjà tranché le 09.10 pour six noms (clause 528, « Oui, les six ») :
 //    · UNE seule fiche proche (un nom incomplet) → reliée à cette fiche ;
 //    · AUCUNE fiche proche → une fiche est créée, comme l'écran la crée,

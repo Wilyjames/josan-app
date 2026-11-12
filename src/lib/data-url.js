@@ -9,7 +9,7 @@
 //  n°441 la mesure au meme endroit qu'avant.
 // ============================================================
 // ---------------------------------------------------------------------------
-//  12.09.2026 — « corrige » (Wilfrid) : L'APERÇU DEMANDAIT AU RÉSEAU CE QU'IL
+//  12.09.2026 — « corrige » (le propriétaire) : L'APERÇU DEMANDAIT AU RÉSEAU CE QU'IL
 //  AVAIT DÉJÀ EN MAIN.
 //
 //  MESURÉ EN PRODUCTION (build CGclL3Mh, recette rz-fixed-im-rahmen) :

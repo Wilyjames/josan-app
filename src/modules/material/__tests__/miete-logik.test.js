@@ -1,6 +1,6 @@
 // ============================================================
 //  10.11.2026 · MIETMATERIAL — LE BANC DE LA LOGIQUE ET DES PORTES.
-//  Wilfrid : « le prix, les costings, le temps d'utilisation […] la
+//  le propriétaire : « le prix, les costings, le temps d'utilisation […] la
 //  Buchhaltung du matériel et le suivi du retour ».
 //   ① la durée et les coûts (jour, semaine commencée, forfait, frais annexes,
 //     Kaution hors coûts), la part de chaque mois ;

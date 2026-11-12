@@ -134,7 +134,7 @@ describe("Décision 29 · deux clôtures, deux cloches, deux comptes", () => {
     ]);
     // Et un REJEU du même geste rend le MÊME identifiant : l'avis se remplace,
     // il ne s'empile pas.
-    await bueroRepository.monatOeffnen(MONAT, "Korrektur einer Bürostunde", "Wilfrid", "master");
+    await bueroRepository.monatOeffnen(MONAT, "Korrektur einer Bürostunde", "le propriétaire", "master");
     gesendet.length = 0;
     await bueroRepository.monatSchliessen(MONAT, "Uwe Pfaff", "lohn");
     expect(gesendet.map((n) => n.id)).toEqual([

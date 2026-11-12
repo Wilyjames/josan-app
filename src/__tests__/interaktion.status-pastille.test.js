@@ -1,5 +1,5 @@
 // ============================================================
-//  LE STATUT AFFICHÉ EST LE STATUT RÉEL — n°116, et la question de Wilfrid
+//  LE STATUT AFFICHÉ EST LE STATUT RÉEL — n°116, et la question de le propriétaire
 //  du 06.08 : « je ne sais pas d'où sort le statut geplant ? ».
 //
 //  Défaut trouvé AU NAVIGATEUR le 06.08, sur l'app en marche : le Wochenplan

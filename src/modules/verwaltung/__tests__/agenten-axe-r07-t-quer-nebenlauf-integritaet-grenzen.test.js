@@ -85,7 +85,7 @@ describe("R07 · TRANSVERSAL — INTEGRITE ET CASCADES", () => {
   });
 
   it("② LA CASCADE VERS LA PLANBARKEIT : les surfaces qui disent « gesperrt » sont d'accord entre elles (n334)", async () => {
-    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (le propriétaire), mot pour mot : « La fonction SAS et
     // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
     // doit pas être un facteur bloquant pour ces trois fonctions-là. »
     // L'homme de ce banc n'a aucune fonction au registre et la Schicht n'en porte pas (la porte le lit Helfer,

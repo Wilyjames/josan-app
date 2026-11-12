@@ -8,7 +8,7 @@
   "sondes": [
     {
       "nom": "vt2609-uhr",
-      "origine": "VT2609 · horloge de test (KAMPAGNE.md, temps compressé décidé par Wilfrid le 10.09 au soir)",
+      "origine": "VT2609 · horloge de test (KAMPAGNE.md, temps compressé décidé par le propriétaire le 10.09 au soir)",
       "verdict": "UEBERSPRUNGEN",
       "assertions": [],
       "mesures": {},
@@ -53,7 +53,7 @@
   "anmeldung_im_fenster": {
     "ja": false,
     "code": "kein_couloir",
-    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de le propriétaire (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
     "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03\\JOSAN-COULOIR.json absent)"
   },
   "profilwahl": {

@@ -40,7 +40,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 const BASIS = {
@@ -124,7 +124,7 @@ describe("R15 · A5 — les bords du lieu", () => {
     expect(betragDerAnfrage(MEM[FUELREQ_KEY].anfragen.find((x) => x.id === a.id))).toBe(0);
     // ce que le zero laisse : un Tankbeleg « fehlt » sur une transaction a 0 €.
     // Le fait est CONSTATE ici — la question « une acceptation a 0 € doit-elle
-    // rester possible ? » appartient a Wilfrid (R15/D2, regle_metier).
+    // rester possible ? » appartient a le propriétaire (R15/D2, regle_metier).
     const bel = MEM[FUELREQ_KEY].belege.find((b) => b.betragGesendet === 0);
     expect(bel).toBeTruthy();
     expect(bel.status).toBe("fehlt");

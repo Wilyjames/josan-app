@@ -5,7 +5,7 @@ la fixture (`paket/03-FIXTURE-5-MA.json`) suppose, la règle que Josan applique
 vraiment est relue dans le CODE (fichier:ligne) et dans
 `docs/ANFORDERUNGEN-WORTLAUT.md`, puis jugée CONCORDE ou SOLL_TO_DECIDE. Le
 Soll n'est **jamais** réécrit d'après le code : toute contradiction devient
-SOLL_TO_DECIDE, à trancher par Wilfrid, jamais corrigée silencieusement ici.
+SOLL_TO_DECIDE, à trancher par le propriétaire, jamais corrigée silencieusement ici.
 Le détail machine-lisible est dans `PARAMETRES-GELES.json` ; ce fichier en est
 la version à lire.
 
@@ -29,7 +29,7 @@ La fixture utilise `150 SA`, `100 SI`, `250 BE`, `300 SAS`, `400 ATWS B`
 
 Le catalogue officiel (`src/lib/funktionen.js:70-83`, treize lignes) les
 porte tous les quatre codes utilisés par le jeu, avec un piège de **date** :
-le 21.10.2026 — **le jour même de cette simulation** — Wilfrid a fait
+le 21.10.2026 — **le jour même de cette simulation** — le propriétaire a fait
 renommer les *sigles* de deux codes (Wortlaut 552, commentaire
 `src/lib/funktionen.js:66-69`) :
 
@@ -196,7 +196,7 @@ composables automatiquement ; clause 257 (commentaire de
 pas un des trois ; le choix humain reste ouvert sinon, parmi les trois
 seulement. »
 
-**Verdict : SOLL_TO_DECIDE, à trancher par Wilfrid avant le chapitre 17
+**Verdict : SOLL_TO_DECIDE, à trancher par le propriétaire avant le chapitre 17
 (S084-S091), jamais par cette session.** Deux lectures possibles, ni l'une
 ni l'autre n'étant un bug :
 

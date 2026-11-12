@@ -4,7 +4,7 @@
 //  (cluster DB).
 //
 //  POURQUOI CE BANC EXISTE. Le 02.09 le cas a ete rendu en « nicht » avec ce
-//  motif : « Q23 est la decision de Wilfrid, ne pas toucher ». Personne ne l'a
+//  motif : « Q23 est la decision de le propriétaire, ne pas toucher ». Personne ne l'a
 //  REJOUE. Or entre-temps la migration Q15 (20260903091000_q15_lohnsatz_select)
 //  a coupe la paie en deux etages — et la seule preuve de ce decoupage vit
 //  dans `scripts/db-test.mjs`, que `npx vitest run` (la commande de reference

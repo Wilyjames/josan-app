@@ -21,7 +21,7 @@ A5 les bords (zero, vide, enorme, negatif, la masse generative)
 A6 la repetition (double clic, F5, rejouer le meme geste)
 A7 la panne (hors ligne, 401, cle vide, session morte)
 A8 les six langues (de, fr, en, tr, pl, ro — signes compris)
-   MANDAT DE A8, tranche par Wilfrid le 02.09.2026 (Q24). La bascule de
+   MANDAT DE A8, tranche par le propriétaire le 02.09.2026 (Q24). La bascule de
    langue SE JOUE en production. Elle s'ecartait depuis le 27.08 avec la
    meme phrase, dans treize entrees du BAUJOURNAL et sept ticks distincts,
    parce que `app:ui` est un blob SERVEUR unique, partage par toute la
@@ -29,7 +29,7 @@ A8 les six langues (de, fr, en, tr, pl, ro — signes compris)
    de la mesure. Trois regles rendent ce geste licite, et il n'est licite
    qu'a ces trois conditions :
      1. il se joue sur le PROFIL DE CAMPAGNE (compte de role du coffre
-        DPAPI), jamais sur le compte de Wilfrid ;
+        DPAPI), jamais sur le compte de le propriétaire ;
      2. la valeur d'origine est RELUE avant, et REMISE dans un bloc
         `finally` quoi qu'il arrive — c'est deja ce que font
         r07-a8-sechs-sprachen-probe.mjs et r08-a8-sechs-sprachen-probe.mjs,
@@ -40,7 +40,7 @@ A8 les six langues (de, fr, en, tr, pl, ro — signes compris)
    coute un tick par nuit. Celle-ci a coute sept ticks avant d'etre posee.
 A9 l ecran (responsive 3 largeurs, 2 themes, la loi du pouce, contraste)
    LA LOI DU POUCE SE MESURE SUR LE LABEL QUI ACTIVE, tranche par
-   Wilfrid le 02.09.2026 (Q22) : le doigt vise la surface qui declenche
+   le propriétaire le 02.09.2026 (Q22) : le doigt vise la surface qui declenche
    (un label de 321x56), jamais la seule case de 13x13. Toute sonde qui
    compte des cibles sous 44 px compte ainsi — sinon elle rend rouge un
    ecran que le pouce atteint tres bien.
@@ -71,7 +71,7 @@ A14 le poids (cent articles, mille unites : le lieu reste vif sous la
    concurrence ne pouvait pas la trouver.
 A15 ses clauses du Wortlaut (les charnieres du lieu, VERBATIM a la
    source)
-   Q29, tranchee par Wilfrid le 02.09.2026 : A14 SE CLOT SUR L ECHELLE
+   Q29, tranchee par le propriétaire le 02.09.2026 : A14 SE CLOT SUR L ECHELLE
    REELLE MESUREE. 26 articles mesures, rien de lent ; aucun semis en
    volume avant le reset de septembre, et la rubrique se rouvre le jour
    ou le stock grandit. Elle paraissait mot pour mot dans dix-sept
@@ -108,7 +108,7 @@ graves (73 CONFIRMES par un refutateur, 39 REFUTES et gardes au bilan
 pour ne pas etre redecouverts) ; 133 moyens et bas restent a
 juger par les ticks, et 59 questions de regle sont remontees. Les 73
 graves sont au registre sous K-1452..K-1524. Le dossier des regles
-K-1525 est clos par K-1542 : Wilfrid a retenu TOUTES les
+K-1525 est clos par K-1542 : le propriétaire a retenu TOUTES les
 recommandations.
 
 <!-- 03.09.2026, matin · AGENTEN-98-PREUVES / ENTSCHEIDUNGEN-31 · le
@@ -122,7 +122,7 @@ LES TROIS VAGUES, DANS L ORDRE, ET CE QU ELLES ONT RENDU :
      sont devenues des tests SAINS, pas des rouges.
   3. 42 agents, UN PAR BANC (03.09 au matin) — 146 preuves reparees,
      39 declarees SAINES, 13 laissees en l etat, et 31 QUESTIONS DE
-     REGLE posees a Wilfrid : ce sont les 31 de la section 5.
+     REGLE posees a le propriétaire : ce sont les 31 de la section 5.
 
 LE REGISTRE DE CAMPAGNE EST QUASI CLOS : 69 des 73 clefs de campagne
 sont FERMEES par RELECTURE DU BANC — on clot sur la preuve qui s est
@@ -271,7 +271,7 @@ boucle sans borne (le recul dans les mois est borne a 14 ou 20 pas).
   Un numero seul ne suffit donc jamais : on cite la DATE avec lui.
 
 <!-- 03.09.2026, matin · section NEUVE. Les 31 questions laissees par la
-     vague des 42 ont ete tranchees EN BLOC par Wilfrid (« toutes les
+     vague des 42 ont ete tranchees EN BLOC par le propriétaire (« toutes les
      questions ont comme reponse ta recommandation ») puis posees dans
      le code par 15 agents d implementation, territoires disjoints. Une
      sonde qui mesure encore l ancienne regle rend ROUGE une app qui
@@ -297,7 +297,7 @@ AUJOURD HUI, et nomme le Revier qui la joue.
       langues). Le CHIFFRE ne change pas : c est un affichage.
   Q5  (R3) AUCUN mois clos n est retouche ; les avances versees deux
       fois se LISENT par l outil scripts/v10/balayage/avances-doppelt.mjs
-      et Wilfrid tranche cas par cas.
+      et le propriétaire tranche cas par cas.
   Q6  (R1) l etalon du n230 devient le BRUTTO : la sentinelle S3 ne
       somme que les Lohnarten BRUTES et ignore 2000 et 2001
       (src/lib/sentinelle.js). Une sonde qui somme TOUTES les lignes et
@@ -535,7 +535,7 @@ Chaque test se lit VERBATIM a ses lignes sources avant d etre joue.
    AZK, alors que l ecran avait deja recu la case conditionnelle. Le
    PDF l ajoute desormais QUAND ELLE PORTE DES HEURES — le damier
    redevient la somme des lignes, comme docs/VORLAGE-NACHWEIS.md §2
-   l exige. C est la seule entorse consentie au template de Wilfrid, et
+   l exige. C est la seule entorse consentie au template de le propriétaire, et
    elle est conditionnelle.
 
 PREREQUIS : un Mitarbeiter P-* jouable (dependance R7) et une Baustelle
@@ -586,9 +586,9 @@ Chaque test se lit VERBATIM a ses lignes sources avant d etre joue.
 5. AUCUN MOIS CLOS N EST RETOUCHE (Q5, 03.09.2026). Depuis la nuit, une
    avance dont le nom etait saisi avec une casse ou une espace
    differente de celle des Stammdaten EST retenue — elle passait a la
-   trappe, donc l argent etait verse DEUX FOIS. Wilfrid a tranche : on
+   trappe, donc l argent etait verse DEUX FOIS. le propriétaire a tranche : on
    NE repasse PAS les mois deja clotures. Un OUTIL DE LECTURE liste les
-   cas — scripts/v10/balayage/avances-doppelt.mjs — et Wilfrid decide
+   cas — scripts/v10/balayage/avances-doppelt.mjs — et le propriétaire decide
    cas par cas. Une sonde de ce dossier ne corrige donc jamais un mois
    clos : elle le LIT et le nomme.
 6. LA TRACE PORTE LE MONTANT (Q7, 03.09.2026) : les quatre decisions
@@ -982,7 +982,7 @@ l ecran ET pour l ecriture, et chaque refus porte son motif.
    MEME jour, n emet AUCUNE notification « Neue Schicht zugewiesen » —
    il n a jamais cesse d etre planifie ce jour-la (la clef de pose
    ignore la ligne : `weekTag:bi:d:maId`). Une sonde qui attend la
-   cloche attend un avis que Wilfrid a decide de ne pas envoyer.
+   cloche attend un avis que le propriétaire a decide de ne pas envoyer.
 
 PREREQUIS : la fin ouverte heritee l.230 le dit crument : DEPLACER UN
 SALARIE REEL EST INJOUABLE tant que les 69 sont bloques par les
@@ -1123,7 +1123,7 @@ lits d une journee annulee). Une frontiere se prouve des deux cotes.
 ## II. LE SCENARIO
 
 Le plus grand heritage de la maison (43 elements) et le territoire le
-plus dense en decisions de Wilfrid : quatre entrees du Wortlaut (160,
+plus dense en decisions de le propriétaire : quatre entrees du Wortlaut (160,
 163, 164, 166) y font loi, toutes nees de la campagne.
 
 1. TEST 60, QR et etiquettes : chaque unite numerotee est un OBJET, pas
@@ -1421,7 +1421,7 @@ deux cotes.
    `lohnabzugAblehnen` et `aufrechnungFreischalten` n ecrivaient RIEN
    au Verlauf. Elles y ecrivent desormais la decision ET le montant en
    euros — le cahier §1 n enumerait que « ancien et nouveau statut ;
-   motif », Wilfrid a ajoute l euro. La preuve se lit au Verlauf (R22)
+   motif », le propriétaire a ajoute l euro. La preuve se lit au Verlauf (R22)
    et la dette part en R3.
 
 PREREQUIS : un Mitarbeiter P-* avec compte et Schicht confirmee
@@ -1526,7 +1526,7 @@ bruit, notifications actionnables.
    deux cotes, la fonction Edge redeployee et sa version verifiee.
 <!-- 03.09.2026, matin · Q21, Q8, Q12 · une FORME D ADRESSE NEUVE, et
      deux silences declares licites. Une sonde qui reclame une cloche
-     la ou Wilfrid a decide le silence rend rouge une app saine. -->
+     la ou le propriétaire a decide le silence rend rouge une app saine. -->
 7. LA CINQUIEME FORME D ADRESSE (Q21, 03.09.2026) : la cloche ne savait
    viser qu un PROFIL, jamais un COMPTE — on ne pouvait donc pas
    prevenir la personne dont on venait de retirer un droit. Elle vise
@@ -1859,7 +1859,7 @@ l herite et l etend.
    IMAGE UNIQUE. Elle ne suit AUCUN theme ; les vues anmeldung.*.dunkel
    sont sorties du referentiel OEIL-MANIFEST.json et n424 se clot
    dessus. Une sonde qui reclame ici un theme sombre reclame un ecran
-   que Wilfrid a decide de ne pas avoir.
+   que le propriétaire a decide de ne pas avoir.
 3. TEST 10, les Zugaenge : les comptes de connexion, leur creation
    (frontiere R6 pour les droits qu ils portent), le compte desactive
    qui n entre plus (motif), le mot de passe change qui invalide ou
@@ -1914,7 +1914,7 @@ matrice et ses lois L1 a L4 sont le socle de chaque preuve.
    mecanique ici).
 
 PREREQUIS : le profil mobile emule de l Oeil pour chaque build ;
-l appareil reel aux jalons (le geste de Wilfrid, dit au concept).
+l appareil reel aux jalons (le geste de le propriétaire, dit au concept).
 
 ## IV. LE TRANSVERSAL DU LIEU
 
@@ -2012,7 +2012,7 @@ vide par defaut.
 5. Les menus d avant restaures (entree 60 : la consolidation
    annulee) : la garde de regression sur la structure des menus.
 <!-- 03.09.2026, matin · Q3 · l ecran Diagnose portait DEUX boutons
-     destructeurs et DEUX doctrines opposees sur le motif. Wilfrid a
+     destructeurs et DEUX doctrines opposees sur le motif. le propriétaire a
      tranche pour la plus exigeante ; le differentiel de ce dossier se
      joue desormais sur les deux, pas sur un seul. -->
 6. LES DEUX BOUTONS DESTRUCTEURS DE DIAGNOSE (Q3, 03.09.2026) : « Alle
@@ -2027,7 +2027,7 @@ vide par defaut.
 
 PREREQUIS : un environnement de restauration P-* (le backup se
 restaure a cote, jamais par-dessus le reel) ; le Werksreset ne se joue
-EN VRAI qu a la fin du chantier (41) et sur decision de Wilfrid.
+EN VRAI qu a la fin du chantier (41) et sur decision de le propriétaire.
 
 ## IV. LE TRANSVERSAL DU LIEU
 

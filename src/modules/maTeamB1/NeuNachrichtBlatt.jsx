@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM (Wilfrid, prod) — « Neue Nachricht » (team.html#ma, feuille 'neu') : à qui écrire, en un geste.
+// 09.11.2026 · FIX-TEAM (le propriétaire, prod) — « Neue Nachricht » (team.html#ma, feuille 'neu') : à qui écrire, en un geste.
 // Même cadre que « Anträge & Belege » (ma-einreichen : .ma-c2-hote, .mx-sheet, en-tête collé) ; un choix ouvre le fil par
 // `onWahl(zeile)` (TeamMaB1.oeffne : Baustelle, Disposition, Abteilung, Gruppe). Rien n'est écrit ici.
 import { ABTEILUNG_IKONE_LEER } from "../../lib/abteilungIkonen.js";

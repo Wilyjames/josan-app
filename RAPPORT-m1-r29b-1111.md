@@ -19,7 +19,7 @@ Pas de PR, pas de force-push, pas de stash, aucune migration, aucun geste prod/s
 | r29b-2 | majeur, serveur | `funktionenRepository.js` (bestätigen + zurücknehmen) | `sSet` rend `false` (403 RLS, collision n°428) et la porte l'ignorait : Zuordnung nachgezogen, Verlauf « funktionen_bestaetigt », cloche « Funktionen bestätigt », `geaendert: true` pour une fiche inchangée → refus nommé « Funktionen nicht gespeichert — der Server hat die Änderung abgelehnt… », rien d'autre n'est écrit | `7f6aa22c1e` | `…/r29b-funktionen-server-lehnt-ab.test.js` |
 | r29b-3 | majeur | `nachweisUebernahme.js` | type né d'un Nachweis (identifiant fixe) au Papierkorb + nouveau Nachweis du même nom → type recréé sous le même identifiant ; l'entrée du Papierkorb n'a plus d'issue (« ist bereits wiederhergestellt » / « noch aktiv ») → refus « Dokumenttyp „…“ ist im Papierkorb — erst wiederherstellen, dann übernehmen » (phrase de la maison, par analogie avec P044-3) | `ae0d57ee59` | `…/r29b-nachweis-typ-im-papierkorb.test.js` |
 
-Décisions prises seul (Wilfrid absent) : r29b-3 refuse au lieu de restaurer d'office — restaurer exige un motif et un rôle (`rueckwegGrundWache`, `rueckwegRolleWache`) ; aucun droit ne bouge. Le refus ne joue que sur l'identifiant fixe (un type homonyme créé à la main reste traité comme avant).
+Décisions prises seul (le propriétaire absent) : r29b-3 refuse au lieu de restaurer d'office — restaurer exige un motif et un rôle (`rueckwegGrundWache`, `rueckwegRolleWache`) ; aucun droit ne bouge. Le refus ne joue que sur l'identifiant fixe (un type homonyme créé à la main reste traité comme avant).
 
 ## Revue (fonction / serveur / lenteur / collisions / CSS) — sans faute trouvée
 

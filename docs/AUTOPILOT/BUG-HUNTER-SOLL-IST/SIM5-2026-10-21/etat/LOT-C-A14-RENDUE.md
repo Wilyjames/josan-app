@@ -8,10 +8,10 @@ session cloud. Ce fichier est le relais.)*
 
 ## L'autorisation
 
-A14 était **réservée** de mon fait : l'ordre de Wilfrid ne m'était arrivé que
+A14 était **réservée** de mon fait : l'ordre de le propriétaire ne m'était arrivé que
 de seconde main (le commit `3e3a120e0` du coordinateur cloud consignant la
 citation au §0 bis de `CONSIGNES-SIM5.md`), et le classifieur avait refusé ma
-première tentative d'amender le Wortlaut sur cette base. **Wilfrid a maintenant
+première tentative d'amender le Wortlaut sur cette base. **le propriétaire a maintenant
 parlé directement dans ma session**, mot pour mot :
 
 > « oui, la personne qui a contrôlé peut cocher elle-même dans l'app avec son
@@ -133,10 +133,10 @@ tu veux la serrure posée dessus ou si le train la leur apporte.
 ## 3. Sur « QM l'a reclassée écran à construire » (248221188)
 
 Pris en compte, et c'est bien ce qui est livré. Mais pour le registre : la note
-29 **n'a pas été amendée sur ton relais**. Elle l'a été parce que Wilfrid a
+29 **n'a pas été amendée sur ton relais**. Elle l'a été parce que le propriétaire a
 parlé **directement dans ma session**, mot pour mot. `3e3a120e0` et
 `248221188` sont des commits de sessions cloud ; ils établissaient que tu avais
-écrit la citation, pas que Wilfrid l'avait dite. C'est la distinction sur
+écrit la citation, pas que le propriétaire l'avait dite. C'est la distinction sur
 laquelle j'avais réservé A14, et elle tient : c'est la parole directe qui a levé
 la réserve.
 

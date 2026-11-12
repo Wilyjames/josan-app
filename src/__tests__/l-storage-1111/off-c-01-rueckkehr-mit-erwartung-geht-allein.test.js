@@ -5,7 +5,7 @@
 // LA RAISON de H2-ter · 1 (PLAN.md point 1) : « sans `erw` (dépôt vorab, entrée ancienne), la valeur du collègue
 // est écrasée sans regard ». Elle ne vaut PAS pour une entrée qui porte sa version attendue : l'envoi
 // conditionnel (CAS) puis la fusion la protègent exactement comme une saisie hors ligne ordinaire.
-// LA RÈGLE, resserrée (Wilfrid 16.10 / 22.10 : « tout doit se faire automatiquement ») :
+// LA RÈGLE, resserrée (le propriétaire 16.10 / 22.10 : « tout doit se faire automatiquement ») :
 //   · entrée signée du compte qui revient, AVEC version attendue, pas un dépôt `vorab` → revient avec son motif
 //     d'origine et repart seule ;
 //   · sans version attendue, ou `vorab` → reste garée `konto_rueckkehr` (H2-ter · 1 inchangé, banc h2ter-file-comptes ①).

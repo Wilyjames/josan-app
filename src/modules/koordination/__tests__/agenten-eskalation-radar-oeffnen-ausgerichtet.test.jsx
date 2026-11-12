@@ -1,5 +1,5 @@
 // ============================================================
-//  05.09.2026 (20 h 30) · URGENCE DE WILFRID — « dans Koordination, corrige
+//  05.09.2026 (20 h 30) · URGENCE DE LE PROPRIÉTAIRE — « dans Koordination, corrige
 //  maintenant Eskalation et Radar : les « Öffnen » ne sont pas alignés ».
 //
 //  LA CAUSE, lue dans la feuille : la liste « ESKALATIONEN & RADAR » du

@@ -250,7 +250,7 @@ function gueltigAm(e, stichtag) {
 //    · `offen`       elle n'a pas encore tranché (« unklar », « ungeprueft ») ;
 //    · `unbekannt`   personne ne dit qui a contrôlé, ou une AUTRE autorité l'a
 //                    fait, ou l'exigence n'a pas d'autorité nommée (§15 ⑤ :
-//                    c'est une décision de Wilfrid, pas une case par défaut).
+//                    c'est une décision de le propriétaire, pas une case par défaut).
 //  Seule la première ouvre la couverture. Les trois autres laissent « à
 //  vérifier » ou « refusé », jamais « couvert ».
 // ------------------------------------------------------------
@@ -521,7 +521,7 @@ export function deckungFuerObjekt(anforderungen, eintraege, { ziel = null, stich
  *  `dokumentRegel(einstellungen)` dans `modules/verwaltung/logic.js`, avec son
  *  défaut `nur_abgelaufen` et ses deux valeurs. L'appelant le lit là-bas et le
  *  passe ; écrire un second défaut ici, c'est fabriquer deux vérités qui
- *  divergeront le jour où Wilfrid changera la sienne.
+ *  divergeront le jour où le propriétaire changera la sienne.
  *
  *  ET LE CATALOGUE N'INVENTE TOUJOURS RIEN : un type qui n'est ni `pflicht`
  *  ni exigé pour une fonction n'est pas une exigence et ne sort pas d'ici.

@@ -219,7 +219,7 @@ Source : rendus des mesureurs (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04 et 2
   - INSTRUMENT (kein App-Fehler): die Sonde las den TOAST als Beweis und einmal zu frueh. Sie wartet jetzt bis zu 30 s auf ein Urteil und liest die DAUERHAFTE Zeile der Karte; zusaetzlich prueft sie, dass KEIN technischer Schluessel (backup:werksreset:latest, stat
   - INSTRUMENT (kein App-Fehler): die zweite Messung des Sitzungstods (nach vollem Reload, 9154 ms ohne den exakten Satz) verlangte etwas, das die Doktrin des Hauses ausdruecklich VERWEIGERT. src/lib/profil-laden.js:86-90 (abmeldungAnzeige): « if(!sitzungWarDa) re
   - INSTRUMENT (kein App-Fehler): « kein teamleiter-Konto unter den elf p-rolle-* » ist als Konto-Aussage richtig, als Grenze aber falsch. teamleiter ist ein DROLE der Disposition (src/lib/roles.js:13 DROLE_ORDER, :175 Rechte), den dieselbe Sitzung traegt und den 
-  - INSTRUMENT (kein App-Fehler, aber ein FUND fuer Wilfrid — siehe offen): der in S99 UND S100 wiederholte Befund « Kasten nach dem Saeen bestaetigt, spaeter unauffindbar » hat eine im Code lesbare Ursache und ist KEIN Datenverlust. App.jsx:782 setzt die angezeig
+  - INSTRUMENT (kein App-Fehler, aber ein FUND fuer le propriétaire — siehe offen): der in S99 UND S100 wiederholte Befund « Kasten nach dem Saeen bestaetigt, spaeter unauffindbar » hat eine im Code lesbare Ursache und ist KEIN Datenverlust. App.jsx:782 setzt die angezeig
 
 ## S11 — Der Tankbeleg, der zur Lohnart 2000 wird · ROUGE
 
@@ -460,7 +460,7 @@ _(aucune ligne rouge)_
 ## S28 — Schichttausch : zwei Männer, zwei Schichten, ein einziger Griff · SANS_MESURE (1re vague)
 
 - ✗ **La poignee de main a deux Mitarbeiter (kollege -> Zusage), atomicite de l'echange, ecart de document beantragt/pruefung** — _MaSonstigeAntraege (demandeur) + MaSonstigeAntraege (collegue), puis Wochenplan (Einsatzleitung)_
-  attendu : kollege -> pruefung ou beantragt (a trancher par Wilfrid selon 28.fix.json) -> genehmigt -> umgesetzt, les DEUX cases changees ensemble · lu : non atteignable — toujours un seul temoin Mitarbeiter de test provisionne pour cette phase (impossible de jouer un second acteur reel sans y engager un des 66 employes reels, interdit) ; le fix preten
+  attendu : kollege -> pruefung ou beantragt (a trancher par le propriétaire selon 28.fix.json) -> genehmigt -> umgesetzt, les DEUX cases changees ensemble · lu : non atteignable — toujours un seul temoin Mitarbeiter de test provisionne pour cette phase (impossible de jouer un second acteur reel sans y engager un des 66 employes reels, interdit) ; le fix preten
 
   **Réparé :**
   - ROUGE 1 (ecran_manquant=true) — « L'ecran de travail du Mitarbeiter apres connexion » restait sur « Lädt … » pour toujours. Cause lue dans le code : le routeur d'entree d'App.jsx ne posait une session QUE s'il retrouvait la fiche (`if(m){setSession(...)}`) ; u
@@ -605,7 +605,7 @@ _(aucune ligne rouge)_
 
 ## S39 — Das Medizinische ist löschbar — und alles andere bleibt · ROUGE
 
-- ✗ **Suppression reelle du document T4 (medizinisch) de Daniel Frei, avec confirmation demandee** — _Personalakte Frei → medizinisch (role Verwaltung)_
+- ✗ **Suppression reelle du document T4 (medizinisch) de Dorian Frei, avec confirmation demandee** — _Personalakte Frei → medizinisch (role Verwaltung)_
   attendu : 0 document apres suppression, une confirmation est demandee au clic · lu : non jouee : geste destructeur non tente ce passage, par prudence sur le temps disponible pour une restauration exacte
 - ✗ **Passage par le Papierkorb puis purge definitive** — _Datencenter → Papierkorb_
   attendu : document present juste apres suppression, absent apres purge · lu : non lue : aucune suppression n'a ete faite cette session, rien a observer dans la corbeille
@@ -615,11 +615,11 @@ _(aucune ligne rouge)_
   attendu : T2 geprueft, T3 geprueft, avant et apres · lu : tentative de lecture brouillee par un chevauchement avec la liste Mitarbeiter-Ansicht sur le meme ecran — non concluant, a rejouer avec un selecteur plus precis (defaut d'instrument, pas d'ecran)
 - ✗ **Verlauf — la trace de l'existence sans le contenu ni le nom du fichier medical** — _Verlauf, 28.09 09:21 / 09:25_
   attendu : dokument_in_papierkorb, dokument_geloescht, sans nom de fichier medical · lu : non lue : aucune suppression n'a eu lieu, donc aucune ecriture a verifier
-- ✗ **Wochenplan — Daniel Frei reste planifiable en regime standard ; il basculerait en auch_fehlend puis reviendrait** — _tuile « Wer ist nicht planbar », regime standard puis auch_fehlend puis retour_
+- ✗ **Wochenplan — Dorian Frei reste planifiable en regime standard ; il basculerait en auch_fehlend puis reviendrait** — _tuile « Wer ist nicht planbar », regime standard puis auch_fehlend puis retour_
   attendu : Frei absent de la liste en standard ; +1 puis -1 en aller-retour de regime · lu : non lue : le texte « nicht planbar » n'a pas ete trouve sur l'ecran Wochenplan tel qu'atteint (peut-etre porte par un autre onglet/vue non explore, ex. Wochen-Übersicht) — a rejouer
 - ✗ **Lohn/Statistik — inchanges par la suppression d'un papier medical** — _Lohn 09/2026 (Frei) ; Statistik → Kosten_
   attendu : montants identiques avant/apres · lu : non lue : aucune comparaison avant/apres possible sans le geste de suppression
-- ✗ **Notifications — Daniel Frei informe de la suppression de SA piece** — _cloche du compte MA4_
+- ✗ **Notifications — Dorian Frei informe de la suppression de SA piece** — _cloche du compte MA4_
   attendu : 1 notification dokument_geloescht · lu : non lue : aucune suppression n'a eu lieu
 - ✗ **Backup/Wiederherstellung — la purge survit a une restauration de controle posterieure** — _System-Health, bouton backup/sicherung puis restauration_
   attendu : le document reste absent apres restauration · lu : non lue : le bouton de backup n'a pas ete identifie de facon fiable ce passage (faux-positif d'instrument sur le mot « Versicherung ») et aucune suppression n'existait a proteger
@@ -891,7 +891,7 @@ _(aucune ligne rouge)_
 - ✗ **3 actions en file (Bestätigung, Ausgabe QR, photo) videes dans l'ordre, une seule fois chacune, horodatage du geste** — _indicateur de file cote Mitarbeiter, puis Verlauf_
   attendu : 3 entrees -> 3 ecritures, ts = heure du geste · lu : non mesure (session Mitarbeiter hors de portee de cette sonde)
 - ✗ **Scan QR et photo par camera** — _MaterialMaBereich, camera du telephone_
-  attendu : geste joue physiquement · lu : hors de portee d'une machine — meme exception que l'ordre de Wilfrid
+  attendu : geste joue physiquement · lu : hors de portee d'une machine — meme exception que l'ordre de le propriétaire
 
   **Réparé :**
   - RÉPARÉ — LE TUNNEL AVAIT UNE ENTRÉE ET PAS DE SORTIE. Mesuré à l'écran par la sonde S57 (réseau réellement coupé par `page.setOfflineMode(true)`, puis rechargement, session locale valide) : aucun formulaire de connexion — cette moitié de la promesse PWA tenait
@@ -1303,8 +1303,8 @@ _(aucune ligne rouge)_
   attendu : meme nombre, memes blobs · lu : non lue : ecran non atteint dans cette passe, faute de temps
 - ✗ **cellule 'Notifications' — cloche chefin** — _cloche du compte chefin (P-DP-CH / Sandra)_
   attendu : 2 cloches (10:00, 10:15) · lu : non lue : bascule de profil chefin non jouee faute de temps (seule la cloche du compte courant/master a ete regardee, vide)
-- ✗ **cellule 'Verlauf' — detail exact (5 lignes, auteur = Wilfrid pas Administrator)** — _VerlaufView 13.09_
-  attendu : 5 lignes : 2 backups, 3 refus, auteur nomme = Wilfrid · lu : partiellement lue : la presence du mot Backup/Sicherung est prouvee ; le compte exact de lignes et le nom d'auteur affiche n'ont pas ete verifies au caractere pres, faute de temps
+- ✗ **cellule 'Verlauf' — detail exact (5 lignes, auteur = le propriétaire pas Administrator)** — _VerlaufView 13.09_
+  attendu : 5 lignes : 2 backups, 3 refus, auteur nomme = le propriétaire · lu : partiellement lue : la presence du mot Backup/Sicherung est prouvee ; le compte exact de lignes et le nom d'auteur affiche n'ont pas ete verifies au caractere pres, faute de temps
 
   **Réparé :**
   - Le REFUS d'une restauration ne laissait aucune ligne de Verlauf. Nouvelle porte `backupAbgelehnt({ grund, datei, wer, obj })` : domaine `system`, code `backup_wiederherstellung_abgelehnt`, motif EXACT dans `grund` (la colonne que VerlaufView affiche en clair, 

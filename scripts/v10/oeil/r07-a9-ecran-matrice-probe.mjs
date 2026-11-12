@@ -5,7 +5,7 @@
 //
 //  CONTOURNEMENT ASSUME (K-0130) : le couloir profil-R07 (session
 //  persistee, JOSAN_V10_PROFIL) est SANS SESSION depuis le 27.08 14:26 --
-//  seul Wilfrid peut le reparer (fenetre-anmeldung.mjs sur le profil
+//  seul le propriétaire peut le reparer (fenetre-anmeldung.mjs sur le profil
 //  MAITRE, jamais par ce moteur). Ce script ne touche NI le couloir NI
 //  le maitre : il fait sa PROPRE connexion directe (email+mdp du compte
 //  de role "master", coffre DPAPI) dans un contexte EPHEMERE, exactement

@@ -42,12 +42,12 @@
 //  POURQUOI CETTE SONDE NE BASCULE TOUJOURS PAS LA LANGUE — ET CE QUI A
 //  CHANGÉ AU-DESSUS D'ELLE. L'en-tête d'avant disait « le contrat
 //  interdit d'assumer ce risque ». CE N'EST PLUS L'ÉTAT DU DROIT :
-//  Wilfrid a tranché le 02.09.2026 (Q24) que la bascule SE JOUE en
+//  le propriétaire a tranché le 02.09.2026 (Q24) que la bascule SE JOUE en
 //  production, à trois conditions écrites au MANDAT DE A8 de
 //  docs/AUTOPILOT/V10/TESTPROGRAMM.md et gardées par
 //  src/__tests__/v10.das-mandat-von-a8-steht-geschrieben.test.js :
 //    1. sur le PROFIL DE CAMPAGNE (compte de rôle du coffre DPAPI),
-//       jamais sur le compte de Wilfrid ;
+//       jamais sur le compte de le propriétaire ;
 //    2. la valeur d'origine RELUE avant, REMISE dans un `finally` quoi
 //       qu'il arrive — ce que font déjà scripts/v10/oeil/r07- et
 //       r08-a8-sechs-sprachen-probe.mjs (K-0219 / K-0228) ;

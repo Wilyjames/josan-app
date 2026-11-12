@@ -1,5 +1,5 @@
 // ============================================================
-//  AUDIT FONCTIONS 09.11 ③ · DÉCISION DE WILFRID (relayée par A o72v/nuu5) :
+//  AUDIT FONCTIONS 09.11 ③ · DÉCISION DE LE PROPRIÉTAIRE (relayée par A o72v/nuu5) :
 //  « le menu ET le routage disent la même chose » —
 //   Gespräch et Sonstiges → Verwaltung + Geschäftsführung + Einsatzleitung ;
 //   Krankmeldung → Verwaltung + Lohn ; Tausch reste à la Disposition (texte corrigé).
@@ -16,7 +16,7 @@ import process from "node:process";
 import { einreichenAbteilung, einreichenAbteilungLabel, einreichenEmpfaenger } from "../einreichenZiel.js";
 import { antragGlockenEmpfaenger, antragZiel } from "../../antraege/logic.js";
 
-describe("③ · les destinataires des demandes MA (Wilfrid 09.11.2026)", () => {
+describe("③ · les destinataires des demandes MA (le propriétaire 09.11.2026)", () => {
   it("① table : Krank → Verwaltung + Lohn ; Gespräch/Sonstiges → Verwaltung + GF + EL ; le fil reste Verwaltung", () => {
     expect(einreichenEmpfaenger("krank")).toEqual(["verwaltung", "lohn"]);
     expect(einreichenEmpfaenger("gespraech")).toEqual(["verwaltung", "chefin", "einsatzleitung"]);

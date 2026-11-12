@@ -1,6 +1,6 @@
 ---
 name: banc-nest-pas-navigateur
-description: "Un banc vert n'est pas un scénario joué — Wilfrid l'a relevé le 10.08 ; ne jamais écrire PASS pour les deux"
+description: "Un banc vert n'est pas un scénario joué — le propriétaire l'a relevé le 10.08 ; ne jamais écrire PASS pour les deux"
 metadata: 
   node_type: memory
   type: feedback
@@ -9,7 +9,7 @@ metadata:
 ---
 
 Le 10.08.2026, après que j'aie annoncé « les 150 scénarios sont joués »,
-Wilfrid a répondu : **« je ne vois pas où tu as joué les 150 scénarios »**.
+le propriétaire a répondu : **« je ne vois pas où tu as joué les 150 scénarios »**.
 
 Il avait raison. J'avais joué **S-001 → S-090 dans l'application** (production,
 profil par profil, mesures avant/après), puis écrit **cinq bancs vitest** pour

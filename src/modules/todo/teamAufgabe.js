@@ -1,6 +1,6 @@
 // ============================================================
 //  07.11.2026 · TEAM-CHAT PHASE 2 · T2-n — UNE AUFGABE ATTRIBUÉE DANS TEAM
-//  EST UNE AUFGABE DU MODULE (Wilfrid, v22 ; Abteilungen, v23).
+//  EST UNE AUFGABE DU MODULE (le propriétaire, v22 ; Abteilungen, v23).
 //
 //  · LA PORTE RESTE `todoFehler` (koordination/logic.js) : ce fichier ne fait
 //    que BÂTIR la tâche ; tout refus (titre vide, rôle inconnu, date

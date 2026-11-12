@@ -1,7 +1,7 @@
 // ============================================================
 //  LE TANKBUCH — la chaîne d'un Vorgang Kraftstoff (12.09.2026). Pur.
 //
-//  ORDRE DE WILFRID (Wortlaut 195) : « pour le Kraftstoff c'est la
+//  ORDRE DE LE PROPRIÉTAIRE (Wortlaut 195) : « pour le Kraftstoff c'est la
 //  documentation des carburants qui ont été traités ». Concept §4.2 : l'objet
 //  est le VORGANG, groupé par Mitarbeiter, lisible par véhicule et par
 //  chantier ; il se raconte sur UNE ligne, de bout en bout : Anfrage ·

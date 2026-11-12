@@ -1,6 +1,6 @@
 // ============================================================
 //  06.09.2026 (nuit) — S73/S75/S77 · CONFIRMATION KONF2 (voie5). Ordre de
-//  Wilfrid (19h50) : « je ne veux pas que tu rejoues les tests — je veux
+//  le propriétaire (19h50) : « je ne veux pas que tu rejoues les tests — je veux
 //  JUSTE que tu confirmes les corrections a l'ecran ». On NE rejoue donc PAS
 //  S73/S75/S77, on NE lit PAS leur tableau d'impact entier : cette sonde
 //  construit, pour CHAQUE ligne repariert[] dont le "wo" est un fichier SRC
@@ -595,7 +595,7 @@ export const probe = {
   nom: "s73-75-77-konf2-voie5-confirmation",
   braucht: "sitzung",
   origine: "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/73.fix.json (lignes 1-2) et 2026-09-05/S77.fix.json (ligne 1) "
-    + "— confirmation KONF2, ordre de Wilfrid 19h50 (confirmer les corrections a l'ecran, ne pas rejouer le scenario). "
+    + "— confirmation KONF2, ordre de le propriétaire 19h50 (confirmer les corrections a l'ecran, ne pas rejouer le scenario). "
     + "S75 (4 lignes) et S73 ligne 3 sont confirmees en jouant les sondes existantes s75-voie5-terrain.schirm.mjs et "
     + "s73-jouer-voie4.schirm.mjs telles quelles, dans une invocation separee — pas dans ce fichier. Ce fichier "
     + "porte AUSSI le menage des residus que ces deux sondes-la ont laisses (leur propre sol-rendu a echoue au lauf) : "

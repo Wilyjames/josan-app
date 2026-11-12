@@ -3,7 +3,7 @@
 //  docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json
 //  (territoire « phase1-3 · kraftstoff & fuhrpark »).
 //
-//  ORDRE DE WILFRID (06.09, 01h50) : le build servi (dist/, index-CN_pofE6.js)
+//  ORDRE DE LE PROPRIÉTAIRE (06.09, 01h50) : le build servi (dist/, index-CN_pofE6.js)
 //  est compile a 01:50 depuis le commit d1e284dd (391 fichiers) — NE PAS
 //  RECOMPILER, servir tel quel. Chaque ligne du registre est verifiee a
 //  l'ecran ; « kein Bildschirm » seulement si la ligne ne decrit aucune
@@ -833,7 +833,7 @@ export const probe = {
     //  BOUGE (dit le correcteur lui-meme). Verifie en SOURCE, aucune
     //  surface d'ecran distincte de K026/027/030 ci-dessus.
     // ============================================================
-    noter("K028", "L'EN-TETE CONTRAIRE EST CORRIGE — `fahrzeugNutzungssperre` cite desormais la decision de Wilfrid ; LA SERRURE ELLE-MEME N'A PAS BOUGE D'UN CARACTERE (dixit le correcteur)",
+    noter("K028", "L'EN-TETE CONTRAIRE EST CORRIGE — `fahrzeugNutzungssperre` cite desormais la decision de le propriétaire ; LA SERRURE ELLE-MEME N'A PAS BOUGE D'UN CARACTERE (dixit le correcteur)",
       "n/a — commentaire de code (src/modules/fuhrpark/logic.js, doctrine de `fahrzeugNutzungssperre`)", "n/a",
       "ligne du registre : « LA SERRURE ELLE-MÊME N'A PAS BOUGÉ D'UN CARACTÈRE » — aucun comportement neuf distinct de K026/027/030 (deja lus a l'ecran ci-dessus)",
       "ANNULE — kein Bildschirm : cette ligne ne decrit qu'une correction de commentaire/doctrine dans le source, sans aucune surface d'ecran qui lui soit propre (le comportement observable, lui, est celui de K026/027/030, deja mesure separement)");

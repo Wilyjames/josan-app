@@ -21,7 +21,7 @@
 //
 //  Le banc etait ne en `it.fails` : la mesure PASSAIT parce que l'assertion
 //  echouait. Les sept portes denoncees ont ete reparees dans le code de
-//  l'app (02.09, agents ; Q37 tranchee par Wilfrid pour la trace du retrait),
+//  l'app (02.09, agents ; Q37 tranchee par le propriétaire pour la trace du retrait),
 //  les preuves ont ete retournees en `it(...)` — mais leurs TITRES annonçaient
 //  encore le defaut, alors que les assertions, elles, epinglaient deja la
 //  regle reparee. Un titre qui raconte un etat disparu est un mensonge de
@@ -222,7 +222,7 @@ describe("R21 · state:baustellenfotos — retrait, repetition, trace", () => {
   // chantier disparaissait, plus rien dans l'application ne disait qui l'avait
   // retiree.
   // REGLE METIER : la maison doit dire si le Verlauf des photos est du.
-  // TRANCHE — Q37 (02.09.2026), Wilfrid : « bug franc, reparer comme la
+  // TRANCHE — Q37 (02.09.2026), le propriétaire : « bug franc, reparer comme la
   // recommandation de la page des 59 ». REPARE : la signature prend `wer`
   // (repository.js l.95), l'ecran le passe (BaustellenPostfach.jsx l.586, le
   // MEME `akteur` que les trois autres suppressions du panneau) et le retrait

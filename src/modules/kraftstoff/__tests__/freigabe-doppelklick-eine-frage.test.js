@@ -1,5 +1,5 @@
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « le circuit carburant … doit être
+//  26.10.2026 · ORDRE DE LE PROPRIÉTAIRE — « le circuit carburant … doit être
 //  optimisé ». LU DANS LE CODE : au Leitstand, « Annehmen » et « Ablehnen »
 //  ne prenaient leur verrou (`setBusy(true)`) qu'APRÈS la boîte de
 //  confirmation. Un double clic rapide ouvrait donc deux boîtes sur la même

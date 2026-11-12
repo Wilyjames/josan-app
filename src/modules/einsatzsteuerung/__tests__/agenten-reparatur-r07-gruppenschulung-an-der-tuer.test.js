@@ -9,7 +9,7 @@
 //  formation pendant que `darfEingeplantWerden` le laissait entrer. Meme
 //  famille que K-0274, prise a l'autre bord.
 //
-//  DECISION n°425 (Wilfrid, 02.09) : « alle » = TOUS. La porte lit desormais
+//  DECISION n°425 (le propriétaire, 02.09) : « alle » = TOUS. La porte lit desormais
 //  la regle EXACTEMENT comme la Verwaltung — la Schulung nominative d'abord
 //  (elle NOMME son theme), la Gruppenschulung ensuite : l'ordre de
 //  `inSchulung`, pour que le motif affiche soit le meme des deux cotes.

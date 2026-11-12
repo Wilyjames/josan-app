@@ -145,7 +145,7 @@ export function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id, ve
         <input className="inp" value={werte.kontakt} onChange={f("kontakt")} /></label>
       <label>{tt("Eigentümer")}
         <input className="inp" value={werte.eigentuemer} onChange={f("eigentuemer")} /></label>
-      {/* 04.09.2026, règle (3) de Wilfrid · audit des champs, territoire 3 :
+      {/* 04.09.2026, règle (3) de le propriétaire · audit des champs, territoire 3 :
           le `f2` annonce la DOUBLE largeur d'un champ où l'on écrit une
           remarque — il lui manquait la hauteur. Une remarque de logement
           (« Schlüssel beim Nachbarn, Heizung defekt ») n'est pas un mot. */}
@@ -299,7 +299,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       //  le 04.09 (décision C1) : c'est l'ÉCRAN qui avalait le fait. Un
       //  avertissement que l'auteur du geste ne voit pas ne l'avertit pas.
       //
-      //  Règle 15 (Wilfrid, 04.09) tenue : ALERTE, JAMAIS BLOCAGE. Le séjour
+      //  Règle 15 (le propriétaire, 04.09) tenue : ALERTE, JAMAIS BLOCAGE. Le séjour
       //  est écrit, il n'est pas refusé — on le DIT, en `warn`, pour que les
       //  deux gestes cessent de se ressembler.
       // ============================================================
@@ -466,7 +466,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     plus aucun écran ne peut renseigner après la création. Une
                     maison à 3 000 €/Monat par contrat n'affichait donc AUCUN
                     montant ici, pendant que le KPI en annonçait 3 000. */}
-                {/* 02.09.2026 — décision de Wilfrid, les 245 : sans tête, la
+                {/* 02.09.2026 — décision de le propriétaire, les 245 : sans tête, la
                     carte n'affiche PAS « je Kopf ». Elle imprimait « 800,00
                     €/Monat · 800,00 € je Kopf » sur une maison où personne ne
                     dort — sa SEULE garde était `miete > 0`, rien ne regardait
@@ -514,7 +514,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     conflit dure cinq nuits. Il se lit donc ICI, après F5,
                     pour qui rouvre la carte trois jours plus tard.
                     ============================================================ */}
-                {/* 05.09.2026, ronde PREMIUM (loi L2 de Wilfrid) — CINQ
+                {/* 05.09.2026, ronde PREMIUM (loi L2 de le propriétaire) — CINQ
                     COLONNES DONT DEUX CHAMPS DE DATE DANS UNE CARTE DE
                     350 px. Le sejour devient une carte par occupant sous
                     620 px (`.tbl-karten`), chaque cellule nommee par son
@@ -726,7 +726,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     // Verträge le dit lui-même : « Ein Vertrag wird nie
                     // gelöscht ». Un dialogue qui promet une destruction qui
                     // n'a pas lieu est aussi faux que l'inverse.
-                    // 04.09.2026, règle (1) de Wilfrid · audit A2-18 : la
+                    // 04.09.2026, règle (1) de le propriétaire · audit A2-18 : la
                     // boîte nommait ce qui part, jamais le fait qu'on ne
                     // peut pas revenir. `unterkunftRepository.loeschen`
                     // n'a AUCUN Papierkorb (audit §0.3) — la maison, ses

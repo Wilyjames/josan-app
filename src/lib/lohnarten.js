@@ -28,7 +28,7 @@ export const VMA_LOHNART = 1005;
 export const VMA_BEZEICHNUNG = "Verpflegungsmehraufwand (VMA)";
 
 // ============================================================
-//  22.10.2026 · ORDRE DE WILFRID (15 h 05, chantier Istzeiten) — LE PLANCHER
+//  22.10.2026 · ORDRE DE LE PROPRIÉTAIRE (15 h 05, chantier Istzeiten) — LE PLANCHER
 //  DE PAIE : « on bezahlt tjr 8 stunden … les stunden qui sont inferieur a 8
 //  doivent etre majorer automatiquement a 8 ». L'Aufstockung est une LIGNE
 //  PROPRE du bloc 1000 (1006, premier numero libre apres le VMA), jamais une

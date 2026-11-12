@@ -254,7 +254,7 @@ describe("4.4 · Emojis und Reaktionen", () => {
 
 // ------------------------------------------------------------
 describe("4.5 · schreibt…, Antworten, Tage — kein Bearbeiten, kein Löschen", () => {
-  // Der 2. Nov. 2026 ist ein Montag (Wilfrids Beispiel « Mo., 3. Nov. » war 2025).
+  // Der 2. Nov. 2026 ist ein Montag (des Inhabers Beispiel « Mo., 3. Nov. » war 2025).
   it("« schreibt » : höchstens eine Meldung je 3 s, erloschen nach 6 s", () => {
     vi.useFakeTimers();
     const gesendet = [];

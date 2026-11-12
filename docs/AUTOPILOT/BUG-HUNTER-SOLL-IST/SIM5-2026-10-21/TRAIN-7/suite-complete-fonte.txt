@@ -132,7 +132,7 @@ SECOND CONSTAT — UN ARTEFACT HORS CHAÎNE PÉRIMÉ PAR LE LOT
   la tête depuis laquelle il est engendré, et cette tête DOIT changer puisqu'elle
   porte un rouge. Régénérer maintenant ajouterait une version à jeter. La
   régénération se fait par son outil, à la tête corrigée, en même temps que le
-  remède du rouge — c'est la conduite que Wilfrid a ordonnée plus tôt le 23.10
+  remède du rouge — c'est la conduite que le propriétaire a ordonnée plus tôt le 23.10
   pour ce même fichier.
 
 CONTRÔLES DE DÉRIVE
@@ -167,4 +167,4 @@ AVERTISSEMENT DE LECTURE
   fichier. Vérification :
      git diff --stat 82cf20809 <tête> → une seule ligne, ce document.
 
-PRODUCTION : au guichet, sur l'ordre de Wilfrid seul.
+PRODUCTION : au guichet, sur l'ordre de le propriétaire seul.

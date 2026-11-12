@@ -2,7 +2,7 @@
 //  V10 · R12 — LA DEUXIÈME PORTE DU WORTLAUT 170, REJOUÉE À L'ÉCRAN.
 //
 //  Le BAUJOURNAL du 28.08 (tick R12 mort avant de committer) a joué la
-//  porte Zuordnung SOFORT (refus vert, Daniel Hebinger sans permis, sur
+//  porte Zuordnung SOFORT (refus vert, Dorian Hellmann sans permis, sur
 //  DA-AB 1350) et laissé EXPLICITEMENT comme reste : « les deux autres
 //  portes n'ont pas été rejouées séparément […] une preuve d'écran sur
 //  UNE porte […] reste moins qu'une preuve d'écran par porte ». Cette
@@ -11,7 +11,7 @@
 //  fsRefus que la porte SOFORT (l.440) — mais ne l'avait encore jamais
 //  été observée en train de refuser, à l'écran, en production.
 //
-//  Geste : sélectionner Daniel Hebinger (sans permis au dossier) comme
+//  Geste : sélectionner Dorian Hellmann (sans permis au dossier) comme
 //  « Fahrer für Periode » sur DA-AB 1350, cliquer « Periode speichern »,
 //  lire le toast, et compter les écritures réseau non-GET déclenchées —
 //  fsRefus rend AVANT tout appel à zuordnenPeriode : zéro écriture
@@ -30,8 +30,8 @@
 //    qui parle, et la sonde rendait ROUGE une porte qu'elle n'avait jamais
 //    atteinte. Elle DISTINGUE désormais les trois refus et rend NON CONCLUANT
 //    quand une autre porte s'est fermée avant celle qu'elle mesure.
-//  · LA PRÉMISSE NE SE VÉRIFIAIT PAS. Toute la mesure suppose que Daniel
-//    Hebinger est sans permis valable. `fahrerOptionLabel` l'écrit dans
+//  · LA PRÉMISSE NE SE VÉRIFIAIT PAS. Toute la mesure suppose que Dorian
+//    Hellmann est sans permis valable. `fahrerOptionLabel` l'écrit dans
 //    l'option elle-même (« ⛔ Nom — motif »). La sonde le lit d'abord : sans
 //    ce ⛔, le fixture a changé et il n'y a rien à prouver — NON CONCLUANT.
 //  · LE TOAST ÉTAIT MAL LU. `querySelector(".toast, [class*=toast]")`
@@ -59,7 +59,7 @@ const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const KENNZEICHEN = "DA-AB 1350";
-const FAHRER_TEXTE = "Daniel Hebinger";
+const FAHRER_TEXTE = "Dorian Hellmann";
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
@@ -160,7 +160,7 @@ try {
   rapport.optionSelectionnee = selection.optionTexte;
   // 03.09.2026 — LA PRÉMISSE SE VÉRIFIE AVANT LE GESTE. `fahrerOptionLabel`
   // (src/modules/fuhrpark/logic.js) préfixe « ⛔ » l'option d'un conducteur
-  // dont le permis bloque. Sans ce ⛔, Daniel Hebinger n'est plus le fixture
+  // dont le permis bloque. Sans ce ⛔, Dorian Hellmann n'est plus le fixture
   // que la sonde croit tenir : il n'y a RIEN à mesurer, et surtout rien à
   // accuser. On ne rougit pas d'un fixture qui a changé.
   rapport.optionPorteLeBlocage = /⛔/.test(selection.optionTexte || "");
@@ -186,7 +186,7 @@ try {
     })));
   const dernier = toasts.length ? toasts[toasts.length - 1] : null;
   const toastTexte = dernier ? dernier.texte : null;
-  await page.screenshot({ path: join(repo, "l216-A-periode-refus-daniel-hebinger.jpeg"), type: "jpeg", quality: 85 });
+  await page.screenshot({ path: join(repo, "l216-A-periode-refus-dorian-hellmann.jpeg"), type: "jpeg", quality: 85 });
 
   rapport.toast = toastTexte;
   rapport.toastType = dernier ? dernier.type : null;

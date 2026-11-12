@@ -131,7 +131,7 @@ export function feldSchritt(z, ereignis, opt = {}) {
     const nach = { ...z, text, refus: "", hinweis: "", getippt: true };
     // Choix DANS la liste : la valeur tapée est une proposition entière, la
     // frappe est finie, la porte juge tout de suite. C'est la seconde moitié
-    // de la phrase de Wilfrid — proposer, puis accepter le choix.
+    // de la phrase de le propriétaire — proposer, puis accepter le choix.
     if (vorschlaege.length && istVollstaendigeWahl(vorschlaege, text)) return abschliessen(nach, text, pruefen);
     return nach;
   }

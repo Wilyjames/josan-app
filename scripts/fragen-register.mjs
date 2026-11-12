@@ -5,13 +5,13 @@
 //  La règle d'unicité des numéros existait, elle était juste, et elle
 //  était armée d'un déclencheur — mais SUR UN SEUL REGISTRE. Le n°298
 //  l'a posée pour `docs/ANFORDERUNGEN-WORTLAUT.md` ; personne ne l'a
-//  jamais appelée sur `docs/TEST-ULTIME/FRAGEN-WILFRID.md`, qui numérote
-//  pourtant lui aussi, et dont les numéros sont ce que Wilfrid CITE quand
+//  jamais appelée sur `docs/TEST-ULTIME/FRAGEN-LE PROPRIÉTAIRE.md`, qui numérote
+//  pourtant lui aussi, et dont les numéros sont ce que le propriétaire CITE quand
 //  il tranche. Famille (iii) : la règle est écrite, elle est correcte,
 //  rien ne l'appelle quand le fait arrive.
 //
 //  CE QUE LE DOUBLON COÛTE ICI, et c'est pire qu'au Wortlaut : une réponse
-//  de Wilfrid citée « Q12 » devient inapplicable sans deviner de quel
+//  de le propriétaire citée « Q12 » devient inapplicable sans deviner de quel
 //  sujet il parle, et appliquée au mauvais sujet elle DÉGÈLE une question
 //  qu'il n'a pas tranchée.
 //
@@ -43,7 +43,7 @@ export const FORMEN = [
 
 /**
  * Lit le registre des questions et dit s'il porte un doublon.
- * @param {string} text contenu de docs/TEST-ULTIME/FRAGEN-WILFRID.md
+ * @param {string} text contenu de docs/TEST-ULTIME/FRAGEN-LE PROPRIÉTAIRE.md
  * @returns {{gesamt:number, nummern:number[], vorkommen:Array<{nummer:number, zeile:number, form:string}>,
  *            doublons:Array<{nummer:number, vorkommen:Array<{zeile:number, form:string}>}>,
  *            hoechste:number, luecken:number[], ok:boolean}}
@@ -126,7 +126,7 @@ function lisEntree(chemin) {
 }
 
 export function main(argv) {
-  const chemin = argv[2] || "docs/TEST-ULTIME/FRAGEN-WILFRID.md";
+  const chemin = argv[2] || "docs/TEST-ULTIME/FRAGEN-LE PROPRIÉTAIRE.md";
   let text;
   try {
     text = lisEntree(chemin);

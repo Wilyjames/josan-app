@@ -1,5 +1,5 @@
 // ============================================================
-//  22.10.2026 · ORDRE DE WILFRID (15 h 05) — CENTRALISER (volet 1) :
+//  22.10.2026 · ORDRE DE LE PROPRIÉTAIRE (15 h 05) — CENTRALISER (volet 1) :
 //  « rassemble TOUTES les Istzeiten dans UNE source de vérité, et tous les
 //  lecteurs s'y branchent ». La paie lit déjà par la carte des Befunds
 //  (App.jsx:2499). Le LN, lui, ne recevait que le magasin brut `ist` :

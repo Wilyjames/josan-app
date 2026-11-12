@@ -46,7 +46,7 @@ Le défaut est **« non renseigné »**, qui n'est ni oui ni non. Donc `undefine
 ### Le code est déjà à moitié prêt, et il faut le savoir avant d'écrire
 - Les **sept** paramètres sont nommés : `VORSCHLAG_FELDER` dans `entscheidung.js` l. 107 (`kandidatAbKm`, `kandidatAbMinuten`, `mindestTageInFolge`, `empfehlungAbErsparnisProzent`, `zimmerTeilenErlaubt`, `maxProNachtEuro`, `entscheidungsVorlaufTage`).
 - Les deux champs de la confirmation **existent déjà** dans `ENTSCHEIDUNG_PARAMETER_STANDARD` : `bestaetigtAm: ""` et `bestaetigtVon: ""`.
-- L'affichage « Vorschlag » **fonctionne déjà** : mesuré à l'écran le 01.10 sur le staging, le panneau rend les sept avec leur marque, et les quatre seuils du Tankgeld avec « Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273) ».
+- L'affichage « Vorschlag » **fonctionne déjà** : mesuré à l'écran le 01.10 sur le staging, le panneau rend les sept avec leur marque, et les quatre seuils du Tankgeld avec « Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273) ».
 - La porte d'écriture existe : `unterkunftEntscheidungRegelnRepository.parameterSetzen(patch, akteur)` (`repository.js` l. 1852).
 
 **Il ne manque donc que le GESTE.** C'est une bonne nouvelle : la décision se pose presque entièrement en écran.
@@ -64,7 +64,7 @@ Mais attention : si quelqu'un « normalisait » un jour `parameterMitStandard` p
 
 ### Ce que le banc doit prouver
 - Sans `bestaetigtAm`, les sept portent la marque « Vorschlag » ; avec, ils portent le jour et le nom.
-- Les **quatre** seuils du Tankgeld ne sont PAS concernés : ils sont tranchés par le Wortlaut 273 et portent déjà « Entschieden von Wilfrid ». Les confondre avec les sept serait la faute que j'ai failli commettre le 01.10 au matin, quand ma sonde a cru voir un « Vorschlag » sur les seuils du Tankgeld alors qu'il venait des sept de la clause 224.
+- Les **quatre** seuils du Tankgeld ne sont PAS concernés : ils sont tranchés par le Wortlaut 273 et portent déjà « Entschieden von le propriétaire ». Les confondre avec les sept serait la faute que j'ai failli commettre le 01.10 au matin, quand ma sonde a cru voir un « Vorschlag » sur les seuils du Tankgeld alors qu'il venait des sept de la clause 224.
 - La confirmation **survit** à `parameterSetzen` (le piège ci dessus), et le Verlauf porte une entrée.
 - Le nom écrit est un nom de personne et non l'un des quatorze libellés de `DROLE_LABEL` (`src/lib/roles.js` l. 19).
 

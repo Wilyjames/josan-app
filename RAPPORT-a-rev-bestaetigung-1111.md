@@ -5,8 +5,8 @@
 
 **Prochaine étape (hors fenêtre) :**
 1. Le coordinateur joue la migration 20261111310000 en staging.
-2. Wilfrid prend les décisions ci-dessous.
-3. La prod passe sur la phrase de Wilfrid.
+2. le propriétaire prend les décisions ci-dessous.
+3. La prod passe sur la phrase de le propriétaire.
 
 ## Corrections (périmètre `src/modules/bestaetigung`)
 | id | ce qui change pour l'utilisateur | hash |
@@ -18,7 +18,7 @@
 | L1 | eslint du module à 0 (2 erreurs qui existaient déjà). | 4c02274546 |
 | D7 TRANCHÉ | Le motif d'un refus reste écrit tant que la porte ne l'a pas accepté. | 1562022a46 |
 | D1 TRANCHÉ | Au board, « ✕ » après un « ✓ » dont la validation a échoué inscrit bien le refus (`sendeSchluessel.js`). | da4ef61aa8 |
-| D2 POUR WILFRID | « Ganze Woche abgelehnt » ne retire plus les heures des Schichten déjà travaillées (derrière un interrupteur AUS). | 09b9d7d314 |
+| D2 POUR LE PROPRIÉTAIRE | « Ganze Woche abgelehnt » ne retire plus les heures des Schichten déjà travaillées (derrière un interrupteur AUS). | 09b9d7d314 |
 | A1 | Après le renommage d'un Mitarbeiter, un retour WhatsApp en attente se valide sur ses Schichten (repli client). | b10b2767aa |
 | F30 | Le renommage côté serveur emporte retours et cas ouverts et recopie les relances ; le repli client fait de même. | 195d637474 |
 
@@ -42,7 +42,7 @@ Deux bancs existants ont été réécrits, aussi stricts qu'avant :
 ## Interrupteurs
 - `read_from["bestaetigung:woche_ablehnung_kommend"]` : **AUS** par défaut. Runbook : `docs/schalter/bestaetigung-woche-ablehnung.md`.
 
-## Décisions POUR WILFRID
+## Décisions POUR LE PROPRIÉTAIRE
 1. D2 : allumer `bestaetigung:woche_ablehnung_kommend` ? Ma recommandation : AN.
 2. F30 : donner à la Verwaltung la part « bestaetigung » sur `state:warueck`, ou laisser la garde des parts faire passer `mitarbeiter_umbenennen` ? C'est élargir un droit. Sans cela, un renommage fait par la Verwaltung laisse les retours WhatsApp en attente sous l'ancien nom.
 

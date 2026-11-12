@@ -1,6 +1,6 @@
 // ============================================================
 //  FORME — « VERLAUF — WER HAT WAS GETAN : retravaille le texte, la police »
-//  (Wilfrid, 06.09.2026, 03 h 40).
+//  (le propriétaire, 06.09.2026, 03 h 40).
 //
 //  CE QUE CE BANC JUGE, et que le banc voisin `agenten-format-verlauf-view`
 //  ne jugeait pas : celui-là fige le CONTRAT des sondes (quelles cellules
@@ -16,7 +16,7 @@
 //   ② L'HEURE CRIAIT (800), L'ACTE CHUCHOTAIT (700). L'horodatage situe ;
 //      le verbe est le seul mot fort de la ligne.
 //   ③ DEUX INTERLETTRAGES restaient dans ce territoire (.vlf-akt : .1px ;
-//      .vlf-korrigiert : .2px), alors que Wilfrid les a fait retirer le
+//      .vlf-korrigiert : .2px), alors que le propriétaire les a fait retirer le
 //      05.09 (« les textes sont moches »).
 //   ④ LE « QUI » POUVAIT N'ÊTRE QU'UNE ADRESSE. Le banc n°128 en garde la
 //      preuve écrite : `personText({name:"wilfried_r@yahoo.fr"})` rend

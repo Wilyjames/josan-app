@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · LA COUVERTURE HÉRITE SON VERDICT, ELLE NE L'INVENTE PAS.
 //
-//  12.09.2026, ordre de Wilfrid : « tout ce qui est nicht gespielt doit se
+//  12.09.2026, ordre de le propriétaire : « tout ce qui est nicht gespielt doit se
 //  jouer et tout ce qui est fail doit se corriger… et qu'on soit vert à
 //  100 % ».
 //

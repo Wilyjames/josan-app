@@ -9,7 +9,7 @@
 //  restent chez les appelants : une decision qui lit l'heure elle-meme
 //  ne se teste pas.
 //
-//  Decisions de Wilfrid portees ici, verbatim « 1 neuf 2oui 3 le
+//  Decisions de le propriétaire portees ici, verbatim « 1 neuf 2oui 3 le
 //  neccessaire » et « tout doit fonctionner avec opus ... sans
 //  multiagent » : le worker est TOUJOURS claude-opus-5, un seul a la
 //  fois, jamais d'agent.
@@ -19,11 +19,11 @@
 //  Le 02.09 au soir, HORS du moteur : 32 agents de mesure ont depose 245
 //  defauts (112 graves : 73 CONFIRMES par refutateur, 39 refutes ; 133
 //  moyens/bas), registre K-1452..K-1524 ; le dossier des 59 regles K-1525
-//  est clos par K-1542, Wilfrid ayant retenu toutes les recommandations.
+//  est clos par K-1542, le propriétaire ayant retenu toutes les recommandations.
 //  Puis 45 agents de reparation : 194 reparees, 37 REFUSEES (scenario sans
 //  producteur — la preuve devient un test SAIN), 32 renvoyees. Puis, dans la
 //  nuit du 02 au 03, 42 agents, un par banc : 146 preuves de plus reparees,
-//  39 rendues SAINES, 13 laissees debout, 31 questions posees a Wilfrid.
+//  39 rendues SAINES, 13 laissees debout, 31 questions posees a le propriétaire.
 //  Au registre, 69 des 73 clefs de campagne sont FERMEES ; quatre restent
 //  ouvertes : K-1462, K-1463, K-1468, K-1469.
 //  (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md,
@@ -63,7 +63,7 @@
 //
 // ---- Le calibrage (Wortlaut 178, decision du 27.08 au soir) ----
 //  Le MODELE suit la NATURE du travail, la CHARGE suit la DIFFICULTE
-//  du cas, et l'un ne compense jamais l'autre. Verbatim de Wilfrid :
+//  du cas, et l'un ne compense jamais l'autre. Verbatim de le propriétaire :
 //  « ok calibre ca », apres l'echange complet sur le budget. Cette
 //  decision fait EVOLUER « tout doit fonctionner avec opus » du matin :
 //  Opus reste le SEUL juge ; la mesure, elle, ne juge pas.
@@ -223,7 +223,7 @@ export function warteBisMs(wiederUm, jetzt) {
 // ---- L'ordre de relevee de la serie (concept v10, chapitre 11) ----
 //  Les constats de la ronde et de la Sentinelle, puis les derives du
 //  Confronteur, puis les jugements echus, puis les questions en
-//  souffrance ne se relevent pas (elles sont a Wilfrid), puis le
+//  souffrance ne se relevent pas (elles sont a le propriétaire), puis le
 //  Revier courant de la Campagne Zero.
 export function naechsteArbeit({ konstate = [], deriven = [], urteileFaellig = [], revier = null } = {}) {
   if (konstate.length) return { typ: "konstat", eintrag: konstate[0] };
@@ -310,7 +310,7 @@ export function wartezeitNachFehler(anzahlFehlerInFolge) {
 // ============================================================
 //  LE PARALLELISME DE LA MESURE (Wortlaut 187, 28.08).
 //
-//  Decision de Wilfrid : « fait donc le parallelisme le maxi de revier
+//  Decision de le propriétaire : « fait donc le parallelisme le maxi de revier
 //  possible », « va a 5 woker..je vais travailler sur une autre
 //  machine », « voire 6 worker ». La machine devient dediee au moteur.
 //
@@ -327,7 +327,7 @@ export function wartezeitNachFehler(anzahlFehlerInFolge) {
 //  couloirs en parallele depuis le premier jour.
 // ============================================================
 
-export const WORKER_MAX = 6;              // le plafond dit par Wilfrid
+export const WORKER_MAX = 6;              // le plafond dit par le propriétaire
 
 //  LES FAMILLES : deux Reviere de la MEME famille ne se jouent jamais
 //  ensemble, parce qu'ils traversent la meme matiere et se fausseraient
@@ -350,7 +350,7 @@ export const FAMILIEN = {
 //  mesure fausse garantie.
 export const ALLEIN = new Set(["R26", "R6", "R22", "R23", "R25"]);
 
-/** Combien de workers : TOUJOURS le plafond de Wilfrid. Decision du
+/** Combien de workers : TOUJOURS le plafond de le propriétaire. Decision du
  *  28.08, verbatim : « je ne veux pas que la limite de la ram soit
  *  berucksictigt fai tjrs 6 revier e meme temps » — la machine est
  *  dediee au moteur, elle porte ce qu'on lui donne. Le premier jet
@@ -359,7 +359,7 @@ export function wieVieleWorker(_freiMB, { max = WORKER_MAX } = {}) {
   return max;
 }
 
-//  LA BORNE MEMOIRE, RETABLIE (02.09) — decision de Wilfrid, REVISEE sur
+//  LA BORNE MEMOIRE, RETABLIE (02.09) — decision de le propriétaire, REVISEE sur
 //  mesure. Sur 24 h : 142 ticks de mesure, 124 « memoire sous le seuil,
 //  aucun ecran », 135 « redispatch identique » ; 7,2 Go de RAM, 5 % libres,
 //  et la machine n'est pas dediee (Brave 1,3 Go). Le plafond de 6 reste le
@@ -436,7 +436,7 @@ export function poolPlan({
   freiMB = null,           // 02.09 : la memoire libre lue par la serie (null = non lue)
   browser = null,          // 02.09 : les chrome.exe vivants, comptes par la serie
 } = {}) {
-  const nWorker = wieVieleWorker(freiMB, { max });   // le plafond de Wilfrid, inchange
+  const nWorker = wieVieleWorker(freiMB, { max });   // le plafond de le propriétaire, inchange
   let platz = nWorker - laufende.length;
   const starten = [];
   if (platz < 1) return { nWorker, platz: 0, starten };
@@ -473,7 +473,7 @@ export function poolPlan({
 // ============================================================
 //  LA REPRISE AUTOMATIQUE (29.08) — AUCUNE MESURE NE S'IGNORE.
 //
-//  Ordre de Wilfrid, verbatim : « est ce que les mesures rater st
+//  Ordre de le propriétaire, verbatim : « est ce que les mesures rater st
 //  recorriger? ocune mesures ne doit etre ignorer ». Mesure qui l'a
 //  motive : CINQ mises de cote en attente, dont une depuis 4 h 30, et
 //  AUCUN mecanisme pour les reprendre — les seuls appels a
@@ -527,13 +527,13 @@ export function istRevierSchluessel(k) {
   return REVIER_SCHLUESSEL.test(String(k ?? "").trim());
 }
 
-// L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid). Un Chrome de mesure
+// L'ECLUSE DU NAVIGATEUR (29.08, decision de le propriétaire). Un Chrome de mesure
 // pese plusieurs centaines de mega-octets ; six mesureurs en parallele n'y
 // tiennent pas sur une machine de 7,2 Go, et le worker qui manque de memoire
 // renonce a l'ecran pour lire du code. Mesure du 29.08 : NEUF rubriques ont
 // ainsi ete rendues « vertes » sans avoir jamais ete jouees.
 //
-// La regle de Wilfrid ne bouge pas : SIX Reviere tournent toujours. Ce qui
+// La regle de le propriétaire ne bouge pas : SIX Reviere tournent toujours. Ce qui
 // se serialise, c'est le seul objet qui ne supporte pas d'etre six fois la.
 // Le plafond est court a dessein : un tick qui garde le navigateur plus de
 // 25 minutes affame les cinq autres, et c'est alors lui l'anomalie.

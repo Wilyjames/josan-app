@@ -118,7 +118,7 @@ describe("R22 · A9 — la colonne « Wer » nomme quelqu'un", () => {
 //  s'il est encore valable.
 //
 //  ÉTAT DEPUIS LE 02.09.2026 — RÉPARÉ (logic.js § 8) :
-//  `datum: q.erstellt || q.ablauf` (Q40, décision de Wilfrid « bug franc »).
+//  `datum: q.erstellt || q.ablauf` (Q40, décision de le propriétaire « bug franc »).
 // ------------------------------------------------------------
 describe("R22 · A12 — un document du centre porte une date", () => {
   it("le Nachweis a une date", () => {
@@ -146,7 +146,7 @@ describe("R22 · A12 — un document du centre porte une date", () => {
 //  `qualis.filter(q=>q.maId===maId)` ; l. 8124 : le sélecteur est peuplé
 //  par `sd.mitarbeiter.map`).
 //
-//  SCÉNARIO, la sentinelle du n°168 rejouée sur une autre table : Wilfrid
+//  SCÉNARIO, la sentinelle du n°168 rejouée sur une autre table : le propriétaire
 //  retire un Mitarbeiter. Ses maDokumente sont archivés (n°430) et
 //  disparaissent du centre — c'est juste. Ses Nachweise, eux, restent :
 //  la pièce s'affiche toujours dans « Mitarbeiter-Dokumente », sa
@@ -194,7 +194,7 @@ describe("R22 · A10 — le retrait atteint TOUTES les tables qui portent l'homm
 
   // 02.09.2026 — réparé HORS de ce module : `verwaltungRepository`
   // (`mitarbeiterEntfernt`) archive désormais aussi les Nachweise, décision de
-  // Wilfrid « les 245 ». La preuve est retournée ici parce que le banc vit
+  // le propriétaire « les 245 ». La preuve est retournée ici parce que le banc vit
   // dans le Datencenter, mais le geste appartient à la Verwaltung.
   it("le retrait d'un homme atteint aussi ses Nachweise (state:qualis)", () => {
     expect(VERWALTUNG_REPO + APP, "aucun geste de retrait ne nomme state:qualis")

@@ -30,7 +30,7 @@
 //    · "materialweg:<nom>" (15.10.2026) une ligne de matériel que le jour
 //                         source N'A PLUS, nommée en minuscules.
 //
-//  15.10.2026, Wilfrid : « même une Löschung doit être übertragbar : si je
+//  15.10.2026, le propriétaire : « même une Löschung doit être übertragbar : si je
 //  lösche quelque chose, un Mitarbeiter, un Material ou quoi que ce soit, je
 //  dois pouvoir l'übertragen ». Un poste VIDE sur le jour source et porté par
 //  un autre jour planifié est donc proposé comme « gelöscht » ; coché, il
@@ -254,7 +254,7 @@ export function aenderungUebertragen(block, von, nach, { posten = [], modus = UE
         bericht.personen.push(pi);
         continue;
       }
-      // 15.10.2026, Wilfrid : « si on met une Funktion sans nom, et qu'ensuite
+      // 15.10.2026, le propriétaire : « si on met une Funktion sans nom, et qu'ensuite
       // on ajoute le nom, on doit pouvoir übertragen le nom ». En « Nur leere
       // Felder ergänzen », une cellule qui ne porte qu'une Funktion n'a
       // PERSONNE : le nom la remplit. Seul un homme déjà planifié la garde.

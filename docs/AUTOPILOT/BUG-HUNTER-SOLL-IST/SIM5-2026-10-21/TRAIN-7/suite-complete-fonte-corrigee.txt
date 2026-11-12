@@ -124,4 +124,4 @@ AVERTISSEMENT DE LECTURE
   fichier. Vérification :
      git diff --stat f180ee04c <tête> → une seule ligne, ce document.
 
-PRODUCTION : au guichet, sur l'ordre de Wilfrid seul.
+PRODUCTION : au guichet, sur l'ordre de le propriétaire seul.

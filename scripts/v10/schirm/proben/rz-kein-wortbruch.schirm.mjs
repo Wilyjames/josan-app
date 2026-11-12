@@ -1,7 +1,7 @@
 // ============================================================
 //  AUCUN ÉCRAN NE COUPE UN MOT EN DEUX.
 //
-//  13.09.2026, ordre de Wilfrid, capture à l'appui : la matrice
+//  13.09.2026, ordre de le propriétaire, capture à l'appui : la matrice
 //  « ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN » affichait
 //  « GESPERR / T FÜR / BÜP ».
 //
@@ -36,7 +36,7 @@ const LARGEURS = [
 export const probe = {
   nom: "rz-kein-wortbruch",
   braucht: "sitzung",
-  origine: "Aucun écran ne coupe un mot en deux (ordre de Wilfrid du 13.09, capture « GESPERR / T FÜR / BÜP »)",
+  origine: "Aucun écran ne coupe un mot en deux (ordre de le propriétaire du 13.09, capture « GESPERR / T FÜR / BÜP »)",
   joue: async (page, o) => {
     if (!(await anfang(page, o))) return;
 

@@ -1,7 +1,7 @@
 // ============================================================
 //  eingabePorten — LIRE LA SOURCE ET DIRE QUELLE SAISIE CRIE.
 //
-//  Wortlaut 249 (29.09.2026, Wilfrid) : « quand on veut ecrire un nom au
+//  Wortlaut 249 (29.09.2026, le propriétaire) : « quand on veut ecrire un nom au
 //  spalte abgerechnet als ca met directement l erreur.. au lieu d attendre
 //  que l on finisse d ecrirele nom et que ca propose le dit nom sur sa liste
 //  deroulante.. » puis « et il ya bcp derreur de ce genre dans le planning et

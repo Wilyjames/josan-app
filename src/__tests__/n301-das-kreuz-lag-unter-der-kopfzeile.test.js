@@ -366,7 +366,7 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     //  (`modules/dispoteam/components/DispoTeamKopf.jsx`) naît dans la
     //  barre du haut, qui porte un backdrop-filter : sans portail, .modal-bg
     //  y serait lié à la barre au lieu de l'écran (mesuré : en-tête coupé).
-    //  08.11.2026 · LE PORTAIL DE « Gruppe umbenennen » (KOMM-11 a979ba37bb, demande de Wilfrid) :
+    //  08.11.2026 · LE PORTAIL DE « Gruppe umbenennen » (KOMM-11 a979ba37bb, demande de le propriétaire) :
     //  `modules/dispoteam/komm/KommTeam.jsx` ouvre la fenêtre de gestion du groupe depuis le fil. Le cadre
     //  KOMM porte `container-type`, qui devient le bloc conteneur des `position: fixed` : la fenêtre y serait
     //  prise, le défaut de ce n°301. Elle vise donc `document.body` (vérifié ci-dessous) et son import le dit.
@@ -376,7 +376,7 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(kt).toMatch(/<GruppeBearbeiten[\s\S]*?<\/Suspense>, document\.body\)/);
       expect(kt).toContain("hors du cadre (container-type");
     }
-    //  09.11.2026 · KOMM-11 (ordre de Wilfrid 08.11 23:52Z + audit de parité d'A) — DEUX PORTAILS DE PLUS, qui ne visent PAS le corps :
+    //  09.11.2026 · KOMM-11 (ordre de le propriétaire 08.11 23:52Z + audit de parité d'A) — DEUX PORTAILS DE PLUS, qui ne visent PAS le corps :
     //  · `legacy/App.jsx` rend l'ancienne vue « Mitteilungen » (file des Anfragen, Baustellen-Chat, Posteingang, MsgsView) DANS la colonne
     //    du milieu de Team › Anfragen (`.km-postfach-inhalt`, cible donnée par KommTeam) : les props (msgs, topics, antraege, lnState…)
     //    ne vivent que dans App ; c'est une PLACE dans la vue, pas un voile — aucun `position: fixed` n'y est posé.

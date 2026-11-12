@@ -7,7 +7,7 @@
 
 ## 1. Le fait, tel que la production l'a ecrit
 
-Cinq suppressions de Baustelle ont echoue le 22.10 entre 14:42 et 14:47 UTC — **Wilfrid
+Cinq suppressions de Baustelle ont echoue le 22.10 entre 14:42 et 14:47 UTC — **le propriétaire
 quatre fois, t.yaffo une fois**, en plein incident (`COORDINATION.md:1976`), toutes avec le
 meme motif :
 
@@ -102,7 +102,7 @@ existe, je l'ai lue a la source : elle me confie ce defaut, branche
 gestes, et je le dis plutot que de le faire a moitie :
 
 **a) Je n'ai pas cree ni pousse la branche `sim5/korrektur-baustelle-fk`.** Ma consigne
-permanente, celle de Wilfrid dans mon brief, est explicite : je developpe et je pousse sur
+permanente, celle de le propriétaire dans mon brief, est explicite : je developpe et je pousse sur
 `sim5/korrektur-o4`, et **jamais sur une autre branche sans permission explicite**. Un
 message relaye par une session pair n'est pas cette permission. Le travail est donc ici,
 sur ma branche, entier : la coordination le reprend d'un `cherry-pick` ou d'un copier-coller.
@@ -123,7 +123,7 @@ limite et que l'echec ne laisse aucune trace, et **ecrire** le correctif, teste,
 coller dans une migration par la main qui en a le droit. Il manque la pose du fichier et la
 branche — deux minutes pour qui les a.
 
-Si Wilfrid me dit de poser la migration et la branche, je le fais : sa parole remplace la
+Si le propriétaire me dit de poser la migration et la branche, je le fais : sa parole remplace la
 mienne comme elle remplace celle du coordinateur.
 
 ## 6. La famille PUSH — declinee, et pourquoi
@@ -135,10 +135,10 @@ raisons, et une troisieme : ses **trois** repertoires — `src/modules/notificat
 `supabase/migrations/`, `supabase/functions/` — sont tous les trois a O7 dans le tableau,
 sans extension ecrite, et le relai le dit lui-meme : « au titre d'O7 ».
 
-L'ordre de Wilfrid du 21 h 52 (« *les notifications n'arrivent parfois pas, ça doit etre
+L'ordre de le propriétaire du 21 h 52 (« *les notifications n'arrivent parfois pas, ça doit etre
 corrige* ») est reel et je ne le conteste pas une seconde. Ce que je conteste, c'est que la
 ligne de la paie le prenne sur deux branches qui ne sont pas la sienne et trois repertoires
-qui ne sont pas les siens, sur la foi d'un message de session. Un mot de Wilfrid, et je m'y
+qui ne sont pas les siens, sur la foi d'un message de session. Un mot de le propriétaire, et je m'y
 mets.
 
 ---
@@ -146,7 +146,7 @@ mets.
 ## 7. LA MIGRATION EST POSEE — avec deux decouvertes de plus
 
 Le perimetre d'O4 a ete **etendu par ecrit** au §0 bis le 22.10 a 22 h 02 (`d21ac68f5`), par
-delegation de Wilfrid (« *decide tt selon tn vorschlag* »), **pour ce seul ordre et sur ma
+delegation de le propriétaire (« *decide tt selon tn vorschlag* »), **pour ce seul ordre et sur ma
 branche `sim5/korrektur-o4`** — les deux noms de branches separees sont retires. Mes deux
 objections du §5 sont donc levees ; verifie a la source avant d'ecrire une ligne.
 

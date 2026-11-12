@@ -1,5 +1,5 @@
 // ============================================================
-//  03.09.2026 — LES TROIS DÉCISIONS DE WILFRID SUR L'ÉCRAN DE LA PAIE.
+//  03.09.2026 — LES TROIS DÉCISIONS DE LE PROPRIÉTAIRE SUR L'ÉCRAN DE LA PAIE.
 //  (territoire « lohn-schirm » ; Wortlaut du matin : « toutes les questions
 //  ont comme réponse ta recommandation … et tu implémentes tout ».)
 //

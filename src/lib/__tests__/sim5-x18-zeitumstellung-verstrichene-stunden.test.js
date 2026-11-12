@@ -2,7 +2,7 @@ import "../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orak
 // ============================================================
 //  SIM5 · X18 — UNE NUIT DE CHANGEMENT D'HEURE SE COMPTE EN TEMPS ÉCOULÉ.
 //
-//  DÉCISION DE WILFRID, 21.10.2026 au soir, qui ferme
+//  DÉCISION DE LE PROPRIÉTAIRE, 21.10.2026 au soir, qui ferme
 //  `SOLL-TO-DECIDE-X18-DST-01` : « la nuit du 25.10 compte le temps
 //  réellement écoulé (la nuit fait 9 h de présence réelle), pour le repos
 //  ET la paie ». La lecture déjà écrite dans `ruheVerstoesse`

@@ -23,7 +23,7 @@ const AN = "ma:dorian-hellmann";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false);                       // chemin KV : celui de la production
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
   if (_resetDemo) _resetDemo();
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });

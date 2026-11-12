@@ -1,4 +1,4 @@
-// 09.11 · KOMM-12 — Wilfrid : « l'intégration des Anfragen est très mauvaise … ça doit être une partie intégrante de Team ;
+// 09.11 · KOMM-12 — le propriétaire : « l'intégration des Anfragen est très mauvaise … ça doit être une partie intégrante de Team ;
 // dans Team tout l'ancien système doit disparaître ; tout ce qui est communication passe par Team ».
 // Et : « changer la photo de “Alle Mitarbeiter” et le renommer » ; « quand on met le Vollbild, à un moment ça bugue ».
 import { describe, it, expect } from "vitest";
@@ -33,9 +33,9 @@ describe("Team › Anfragen natif", () => {
     expect(u).toContain("export function useQuellen(");
     expect(u).toContain("anfragenWarteschlange({ drole, ansichten, schreibRechte, quellen, mitarbeiter, topics })");
   });
-  it("Wilfrid (09.11) : « Anfragen reste juste avec les Anfragen des Mitarbeiter » — plus de Nachrichten dans la file de Team, ni ligne ni puce ; une rubrique Anfragen s'ouvre sur la FILE", () => {
+  it("le propriétaire (09.11) : « Anfragen reste juste avec les Anfragen des Mitarbeiter » — plus de Nachrichten dans la file de Team, ni ligne ni puce ; une rubrique Anfragen s'ouvre sur la FILE", () => {
     const u = lies("../../mitteilungen/useAnfragen.js");
-    // 09.11 (Wilfrid : Nachrichten → Postfach ; capture « Unterkunft prüfen » : le besoin d'Unterkunft vient du plan, pas d'un Mitarbeiter)
+    // 09.11 (le propriétaire : Nachrichten → Postfach ; capture « Unterkunft prüfen » : le besoin d'Unterkunft vient du plan, pas d'un Mitarbeiter)
     expect(u).toContain('export const NICHT_IN_TEAM = new Set(["nachricht", "unterkunft"]);');
     expect(u).toContain('const zeilen = useMemo(() => schlange.zeilen.filter((x) => !NICHT_IN_TEAM.has(x.art)), [schlange.zeilen]);');
     expect(u).toContain('const arten = useMemo(() => schlange.arten.filter((a) => !NICHT_IN_TEAM.has(a)), [schlange.arten]);');

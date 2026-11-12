@@ -2,7 +2,7 @@
 //  RONDE DES AUDITS · 04.09.2026 — LA CLOCHE, LE BRETT ET LE CHAT
 //  DEMANDENT AVANT D'EMPORTER.
 //
-//  RÈGLE (1) DE WILFRID (04.09.2026, 13 h 30) : avant un acte irréversible —
+//  RÈGLE (1) DE LE PROPRIÉTAIRE (04.09.2026, 13 h 30) : avant un acte irréversible —
 //  ou simplement très important — la boîte de la maison demande « Bist du
 //  sicher ? » et DIT que c'est irréversible. Une corbeille restaurable
 //  demande, mais NE dit PAS le mot : promettre l'irréversible là où tout se
@@ -26,7 +26,7 @@
 //
 //  UN POINT DE L'AUDIT EST REFUSÉ, PIÈCE EN MAIN — et ce banc le fige :
 //  A2-35 écrit « l'annonce et ses Lesebestätigungen partent ». C'est faux
-//  depuis la décision de Wilfrid du 02.09 (les 245) :
+//  depuis la décision de le propriétaire du 02.09 (les 245) :
 //  `anschlaegeRepository.loeschen` GARDE les signatures et le dit dans son
 //  Verlauf (`signaturenBehalten: true`). La boîte doit donc dire ce qui part
 //  ET ce qui reste — écrire l'inverse aurait été la faute même du n°145.

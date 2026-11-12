@@ -2087,7 +2087,7 @@
    "anker": "teamleiter-aufgabe-statut",
    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
    "zeile": 1006,
-   "element": "<section className=\"sec\"> {/* 04.09.2026 (18 h 15), WILFRID — « ALLE AUFGABEN : redesign, c'est grossier …",
+   "element": "<section className=\"sec\"> {/* 04.09.2026 (18 h 15), LE PROPRIÉTAIRE — « ALLE AUFGABEN : redesign, c'est grossier …",
    "bedingung": [],
    "dynamisch": false,
    "gabarit": null,

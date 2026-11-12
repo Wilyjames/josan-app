@@ -25,7 +25,7 @@
 //  RESTE OUVERT, non tranche ici (voir `offen`) : le tri est stocke dans une
 //  clef PARTAGEE (state:datencenter), donc un clic de colonne change l'ordre
 //  pour tout le monde. C'est une question de portee de la preference, pas de
-//  trace — elle appartient a Wilfrid, pas a ce banc.
+//  trace — elle appartient a le propriétaire, pas a ce banc.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
@@ -35,7 +35,7 @@ import { datencenterRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 describe("REJEU · datencenter — l'unique porte d'ecriture du centre", () => {

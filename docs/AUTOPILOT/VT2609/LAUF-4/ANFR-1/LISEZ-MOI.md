@@ -1,6 +1,6 @@
 # ANFR-1 · Team Dispo › Anfragen — plus premium, mieux trié, mieux présenté
 
-Wilfrid (09.11.2026) : « au niveau des Anträge le css et texte doit être plus
+le propriétaire (09.11.2026) : « au niveau des Anträge le css et texte doit être plus
 premium.. ça doit être mieux sortiert et mieux dargestellt. »
 
 Captures du **monde de démo** (`?dev=dispo&welt=komm`, profil Administrator,

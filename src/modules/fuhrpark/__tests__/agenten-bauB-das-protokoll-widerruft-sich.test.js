@@ -13,7 +13,7 @@
 //  (MEM/DEMO), l'attribution du véhicule relue APRÈS le retrait, le Verlauf
 //  relu, la cloche relue, et l'écran RENDU par react-dom/server.
 //
-//  RÈGLE APPLIQUÉE (Wilfrid, 04.09.2026) : motif Pflicht, rôle habilité,
+//  RÈGLE APPLIQUÉE (le propriétaire, 04.09.2026) : motif Pflicht, rôle habilité,
 //  verrou du mois clos, Verlauf avant → après, cloche au concerné, et
 //  JAMAIS une suppression — le PV reste, marqué.
 // ============================================================

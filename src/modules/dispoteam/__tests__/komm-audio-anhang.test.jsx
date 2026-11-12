@@ -1,5 +1,5 @@
 // 09.11.2026 · APRÈS-A (repris de KOMM-11, deux BLOQUANTS) — KOMM Team : Sprachnachricht (enregistrer, écouter) et pièce jointe ouvrable.
-// Critère de Wilfrid : le MÊME chemin serveur que l'ancien Dispo-Team.
+// Critère de le propriétaire : le MÊME chemin serveur que l'ancien Dispo-Team.
 //  · Sprachnachricht : audioSpeichern (Storage) → audioNachricht → dispoNachrichtenRepository.senden (1:1) /
 //    dispoGruppeRepository.senden (Ganzes Team), art « audio » — comme DispoTeamPanel.jsx:414 et DispoGruppe.jsx:79.
 //  · Anhang : la carte .doc devient un bouton qui ouvre par useDateiAnsicht → DateiVorschau (ancien : ChatAnhang → DateiVorschau).

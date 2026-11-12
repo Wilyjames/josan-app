@@ -22,7 +22,7 @@
 //    · `istMonat` (logic.js) — le treizieme mois et le mois 00 ne se posent
 //      plus, ni par `abschlussFehler`, ni par le depot (3 preuves) ;
 //    · `zukunftFehler` (repository.js) — un mois FUTUR est refuse, le mois
-//      COURANT reste fermable : la regle Q15, tranchee par Wilfrid (1) ;
+//      COURANT reste fermable : la regle Q15, tranchee par le propriétaire (1) ;
 //    · `logEreignis` (repository.js) — poser et lever un verrou ecrivent enfin
 //      au Verlauf universel, comme le voisin Buero le faisait deja (1) ;
 //    · l'heritage de la photo (repository.js) — refermer sans photo n'efface
@@ -139,7 +139,7 @@ describe("R05 A12 — le mois du verrou n'est pas verifie comme un mois", () => 
     expect(await abschlussRepository.istGeschlossen("2026-13")).toBe(false);
   });
 
-  it("un mois qui n'a pas encore eu lieu ne se ferme pas (REGLE : Wilfrid tranche)", async () => {
+  it("un mois qui n'a pas encore eu lieu ne se ferme pas (REGLE : le propriétaire tranche)", async () => {
     // Scenario : 2062 frappe pour 2026. Le verrou se pose sur un mois a
     // trente-six ans d'ici. Toute correction de ce mois sera refusee par
     // durchfuehrung/repository.js (korrekturKontext), et personne n'ira
@@ -149,7 +149,7 @@ describe("R05 A12 — le mois du verrou n'est pas verifie comme un mois", () => 
   });
 
   it("le passage d'annee ne melange pas deux verrous : decembre et janvier sont distincts", async () => {
-    // REGLE de Wilfrid (02.09.2026) : un mois FUTUR ne se ferme pas. Les deux
+    // REGLE de le propriétaire (02.09.2026) : un mois FUTUR ne se ferme pas. Les deux
     // mois de ce passage d'annee sont donc pris DERRIERE nous — le fait
     // mesure reste le meme : deux verrous voisins ne se confondent pas.
     await abschlussRepository.schliessen({ rolle: "master", monat: "2025-12", akteur: "Chefin" });
@@ -172,7 +172,7 @@ describe("R05 A12 — le mois du verrou n'est pas verifie comme un mois", () => 
 //  A2 / A11 · L'ARGENT — la photo, et ce qui l'efface
 // ------------------------------------------------------------
 describe("R05 A2/A11 — la photo, ce que la re-cloture lui fait", () => {
-  // REPARE le 02.09.2026 (decision de Wilfrid, les 245). L'ancienne ligne
+  // REPARE le 02.09.2026 (decision de le propriétaire, les 245). L'ancienne ligne
   // `schnappschuss: schnappschuss || null` ecrasait la photo heritee des que
   // l'appelant n'en fournissait pas, alors que l'en-tete du depot promet
   // « Rouvrir n'efface pas la photo ». Le depot herite desormais
@@ -230,7 +230,7 @@ describe("R05 A2/A11 — la photo, ce que la re-cloture lui fait", () => {
 });
 
 describe("R05 A11 — la photo ne fabrique plus un brut a ZERO sans calcul de paie", () => {
-  // REPARE le 02.09.2026 (decision de Wilfrid, les 245). `brutto: r2(...)` sur
+  // REPARE le 02.09.2026 (decision de le propriétaire, les 245). `brutto: r2(...)` sur
   // un `summe` vide rendait 0, alors que les deux lignes juste en dessous
   // (n°240) posent la regle inverse : « `null` — et non zero — […] on
   // distingue "rien n'a ete retenu" de "on n'a pas regarde" ». Le brut a

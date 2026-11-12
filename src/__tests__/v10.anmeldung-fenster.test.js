@@ -3,7 +3,7 @@
 //  PROPRE RÉSULTAT.
 //
 //  `fenetre-anmeldung.mjs` ouvre la fenêtre, attend qu'elle se ferme et
-//  sort 0 — que Wilfrid se soit connecté ou non. Le tick du 27.08 a
+//  sort 0 — que le propriétaire se soit connecté ou non. Le tick du 27.08 a
 //  mesuré le prix : un profil PRÉSENT mais SANS session fait rougir à
 //  faux toutes les sondes « sitzung », et un profil absent bloque la
 //  campagne entière sans que personne sache si le geste a été fait.

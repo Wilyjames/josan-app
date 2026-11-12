@@ -225,7 +225,7 @@ async function porteDerFreigabe(page, o) {
  *  blocs se designent par leur ANCRE (l app parle six langues) et se
  *  lisent sur textContent (innerText depend de la mise en page). */
 const MESURE_ENTSCHEIDUNG = `(() => {
-  // Les QUATRE seuils tranches par Wilfrid le 30.09 (Wortlaut 273 ①). Les
+  // Les QUATRE seuils tranches par le propriétaire le 30.09 (Wortlaut 273 ①). Les
   // noms viennent de TANK_PRUEFUNG_STANDARD (tankgeld.js) : si l un d eux
   // change de nom, la sonde ne le trouve plus et le dit, au lieu de rendre
   // vert sur une liste vide.

@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · LE SOLL RECALCULE DEPUIS LA FIXTURE SEULE.
 //
-//  Ordre de Wilfrid du 21.10.2026 : « recalcul le soll ... mais recalcul
+//  Ordre de le propriétaire du 21.10.2026 : « recalcul le soll ... mais recalcul
 //  bien le soll ». Ce script ne lit JAMAIS les valeurs attendues du contrat
 //  pour les calculer : il part des entrees de 03-FIXTURE-5-MA.json (taux,
 //  minutes, km, prix, quantites, couts d'origine), applique les regles de

@@ -22,7 +22,7 @@
 //  Rechnung absente du registre, Baustelle absente de la semaine) — jamais
 //  deviné, toujours lu.
 //
-//  Nettoyage : Wilfrid a demandé un geste D'ESSAI, annulé ensuite (storno/
+//  Nettoyage : le propriétaire a demandé un geste D'ESSAI, annulé ensuite (storno/
 //  löschen) si l'écran le permet. Une Rechnung tout juste rattachée PAR CETTE
 //  RECETTE est donc « aufheben »-ée en fin de geste ; une Rechnung DÉJÀ là au
 //  début (semée par le monde) n'est jamais touchée — seul ce qu'on a soi-même

@@ -1,5 +1,5 @@
 // ============================================================
-//  WORTLAUT 444 (08.10.2026, Wilfrid) : « le compte  mitarbeiter et dispo
+//  WORTLAUT 444 (08.10.2026, le propriétaire) : « le compte  mitarbeiter et dispo
 //  doit etre egalement etre  redesigner ...version mobile comme dektop..tout
 //  doit etre premium chic et beau...les tailles , polices couleurs , beautée
 //  doivent etre uniforme dans tout l app ». Avec 447 (aerer au telephone),
@@ -31,8 +31,8 @@ const sansCommentaires = bloc.replace(/\/\*[\s\S]*?\*\//g, "");
 // place : .lbl, .kl, .daychip, .k2-name, .k2-span, .k2-ic, .k2-dn, .k2-close,
 // .mp-l, .sakra-chip, .psa-fn, .kf-chip, .ma-punkt).
 const PLAFOND_900 = 135;
-const PLAFOND_HEX = 3902; // 05.11.2026 · refonte K3 : +59 = les 64 valeurs de la palette canvas v32 validée par Wilfrid, déclarées UNE fois (--rfp-*, refonte/index.js) — base 3838
-const PLAFOND_RGB = 608; // 05.11.2026 · refonte K3 : les 15 ombres/voiles rgba de la palette canvas v32 validée par Wilfrid, déclarés UNE fois (--rfp-a-*) — base 593
+const PLAFOND_HEX = 3902; // 05.11.2026 · refonte K3 : +59 = les 64 valeurs de la palette canvas v32 validée par le propriétaire, déclarées UNE fois (--rfp-*, refonte/index.js) — base 3838
+const PLAFOND_RGB = 608; // 05.11.2026 · refonte K3 : les 15 ombres/voiles rgba de la palette canvas v32 validée par le propriétaire, déclarés UNE fois (--rfp-a-*) — base 593
 
 describe("Wortlaut 444 · la Dispo et l uniformite", () => {
   it("le bloc existe et vient apres celui de 437", () => {

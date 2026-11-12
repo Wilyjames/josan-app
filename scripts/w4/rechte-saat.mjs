@@ -24,11 +24,11 @@ export const STANDARD_NACH_W4 = Object.freeze({
   "ansicht.todosall": { neu: ["einsatzleiter"], migration: "20261031150000_qcm_r1_rechte.sql" },     // C5 b
   "ansicht.urlaubverw": { neu: ["lohn"], migration: "20261031150000_qcm_r1_rechte.sql" },            // B7 b
   "sonder.antrag_urlaub": { neu: ["verwaltung"], migration: "20261031150000_qcm_r1_rechte.sql" },    // B7 b
-  // 09.11.2026 · G40 (décision EXPLICITE de Wilfrid) : un Standard de la W4 PERD un profil après elle — `weg`.
+  // 09.11.2026 · G40 (décision EXPLICITE de le propriétaire) : un Standard de la W4 PERD un profil après elle — `weg`.
   //  Le bloc W4 reste byte-égal (il est rejoué AVEC ce profil) ; le retrait et la ligne de catalogue sont
   //  portés par la migration nommée, et `standardNachW4Fehlt` reste rouge si elle ne nomme pas le droit.
   "ansicht.lohnauto": { neu: [], weg: ["einsatzleiter"], migration: "20261109110000_g40_einsatzleitung_ohne_lohn.sql" },
-  // 11.11.2026 · HOTFIX-FLOTTE (Wilfrid : « quand le PLANIFICATEUR coche Auto ») : + les rôles de schreiben.plan.
+  // 11.11.2026 · HOTFIX-FLOTTE (le propriétaire : « quand le PLANIFICATEUR coche Auto ») : + les rôles de schreiben.plan.
   "sonder.plan_mit_auto": { neu: ["master", "chefin", "einsatzleiter"], migration: "20261111400500_a_plan_mit_auto_planer.sql" },
   "sonder.plan_lohnschaetzung": { neu: [], weg: ["einsatzleiter"], migration: "20261109110000_g40_einsatzleitung_ohne_lohn.sql" },
 });
@@ -56,7 +56,7 @@ export function saatFehlt(katalog = rechteKatalog(), migrationen = fs.readdirSyn
 }
 /** Droits serveur déjà semés par leurs migrations : on ne les ressème pas. */
 export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write", "schreiben.chat_gruppen",   // 07.11.2026 · semé par 20261108203200 (team_gruppen, ghbb)
-  "sonder.aufgabe_geben",   // 07.11.2026 : semé par 20261108210000 (Wilfrid 8ost, 2)
+  "sonder.aufgabe_geben",   // 07.11.2026 : semé par 20261108210000 (le propriétaire 8ost, 2)
   "lohn.vertragsstunden_pflegen",   // 27.10.2026 : semé par 20261028040000 (Stundenkonto)
   "sonder.doku_schwellen", "sonder.papierkorb_lesen", "baustellen.adresse_bearbeiten", "schreiben.erloes_zuordnung", "sonder.baustelle_ueberall_loeschen", "sonder.kontrolle_vorbereiten", "sonder.lohnsperren_baustelle", "lohn.saetze_pflegen", "lohn.zuschlaege_bearbeiten"]);   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010 · 30.10.2026 K1 : baustellen.adresse_bearbeiten semé par 20261031146100  +  30.10.2026 QCM A1 (K1-ERLOES) : schreiben.erloes_zuordnung semé par 20261031099910 ;   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010  +  QCM LOS-R2 (30.10.2026) : semés par 20261031137000   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010
 

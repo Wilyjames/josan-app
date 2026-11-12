@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC W7 · LA CLASSIFICATION, MESURÉE — UNIT (Wortlaut 259, Wortlaut 372)
 //
-//  LE WORTLAUT, mot pour mot. Clause 259 (Wilfrid, 30.09.2026), à la
+//  LE WORTLAUT, mot pour mot. Clause 259 (le propriétaire, 30.09.2026), à la
 //  question « la liste déroulante de la cellule doit-elle ne proposer que
 //  les noms qualifiés pour la fonction de la ligne, les autres visibles mais
 //  marqués ? » : « oui mais les noms ne sont pas encore classé..il va
@@ -231,7 +231,7 @@ describe("⑤ la liste entière — la réponse à la clause 259", () => {
       ["Mitte Elias", "Nord Alma", "Ost Bruno", "Süd Carla", "West Dorin"]);
   });
 
-  it("« nicht eingeordnet » se compte, et c'est le manque que Wilfrid décrit (Wortlaut 259)", () => {
+  it("« nicht eingeordnet » se compte, et c'est le manque que le propriétaire décrit (Wortlaut 259)", () => {
     // Quatre sur cinq : seule Nord Alma porte une fonction sur sa fiche.
     expect(liste.zahl.nichtEingeordnet).toBe(4);
     expect(zeile(liste, "Nord Alma").nichtEingeordnet).toBe(false);

@@ -15,7 +15,7 @@ elle s'exécute **en premier**. Le Werksreset final ne rend son sens qu'avec ell
 
 ## 0.1 — Les comptes (§7)
 
-Ces dix-sept scénarios sont **exécutés par Wilfrid** : créer un compte et saisir
+Ces dix-sept scénarios sont **exécutés par le propriétaire** : créer un compte et saisir
 un mot de passe ne sont pas des actes que je pose à sa place. Je mesure le SOLL.
 
 Écran : `stamm` → *Konten & Zugänge* → *Neues Konto*.

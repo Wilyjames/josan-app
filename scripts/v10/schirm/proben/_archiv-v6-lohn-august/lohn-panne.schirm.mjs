@@ -30,7 +30,7 @@
 //  ADAPTATION DE LA NUIT DU 02→03.09.2026 (tick « probe-lohn-panne »).
 //  Contexte mesuré ce soir HORS du moteur : 32 agents de mesure, 245
 //  défauts rapportés dont 73 graves confirmés (registre K-1452..K-1524),
-//  dossier des règles K-1525 clos par K-1542 (Wilfrid a retenu toutes les
+//  dossier des règles K-1525 clos par K-1542 (le propriétaire a retenu toutes les
 //  recommandations), puis 45 agents de réparation. Les défauts s'y prouvent
 //  par `it.fails(...)` dans src/**\/__tests__/agenten-<territoire>-*.test.js
 //  — un « expected fail » est un test QUI PASSE tant que le défaut vit,

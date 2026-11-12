@@ -1,5 +1,5 @@
 // ============================================================
-//  BANC — LES RÈGLES DE WILFRID DU 04.09.2026 DANS LE FUHRPARK
+//  BANC — LES RÈGLES DE LE PROPRIÉTAIRE DU 04.09.2026 DANS LE FUHRPARK
 //
 //  Trois ordres, un seul écran de parc :
 //    (1) 13 h 30 — « avant d'effacer quelque chose, on doit pouvoir demander

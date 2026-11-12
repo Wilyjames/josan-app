@@ -11,7 +11,7 @@
 //     rendu : « elle exige un Antrag Tausch déposé depuis la propre session
 //     d'un Mitarbeiter » et « le témoin dédié P-KETTE-MA2-V5 n'a pas pu
 //     recevoir de compte : Einladen refusé 400 puis 401 par admin-accounts »
-//     (décision 28 — geste réservé à Wilfrid).
+//     (décision 28 — geste réservé à le propriétaire).
 //
 //  CE BANC NE REJOUE PAS LA LIGNE (1). Il mord sur la (2), et sur la RAISON
 //  pour laquelle elle n'a pas pu être lue. Les trois causes sont

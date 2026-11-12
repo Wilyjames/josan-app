@@ -523,7 +523,7 @@ export function verwaltungsPauschale({ zeilen = [], regeln = null, monat = "",
 //
 //  CE QUE LE 07.08 AVAIT DÉJÀ, ET CE QUI MANQUAIT. Le bloc du haut sait
 //  répartir, classer, prévoir et simuler. Il lui manquait la chose que
-//  Wilfrid demande d'abord : dire de quoi il PARLE quand il parle d'argent.
+//  le propriétaire demande d'abord : dire de quoi il PARLE quand il parle d'argent.
 //  Quatre manques mesurés sur la tête de branche, le 30.09 :
 //
 //   ① UN ZÉRO MUET. `row.erloes` vaut 0 aussi bien pour un chantier
@@ -546,7 +546,7 @@ export function verwaltungsPauschale({ zeilen = [], regeln = null, monat = "",
 //
 //   ④ LE MOT « DÉFICIT » ARRIVE AVANT LA COMPLÉTUDE. Rien n'empêche
 //      aujourd'hui d'appeler « defizit » un chantier dont la seule facture
-//      n'est pas encore rentrée. Wilfrid : « signaler le niveau de
+//      n'est pas encore rentrée. le propriétaire : « signaler le niveau de
 //      complétude avant d'appeler cela un déficit ».
 //
 //  CE BLOC RÉPOND AUX QUATRE, EN LOGIQUE PURE. Il ne lit aucun magasin, ne
@@ -738,7 +738,7 @@ export function erloesStufen({ rechnungen = [], erbracht = [] } = {}) {
 /* ------------------------------------------------------------
  *  ③ LA COMPLÉTUDE AVANT TOUT MOT DE DÉFICIT.
  *
- *  Wilfrid : « signaler le niveau de complétude avant d'appeler cela un
+ *  le propriétaire : « signaler le niveau de complétude avant d'appeler cela un
  *  déficit ». Trois lacunes SUFFISENT à retirer le mot : une facture qui
  *  manque, un montant inconnu, une donnée non affectée. Les autres pèsent
  *  sur le pourcentage sans interdire le mot.
@@ -1190,7 +1190,7 @@ export function szenarioRechnen({ erloes = 0, kosten = 0, szenarien = [],
 /* ------------------------------------------------------------
  *  ⑨ CAUSE CONFIRMÉE, HYPOTHÈSE, ET LA TÂCHE QUI EN SORT.
  *
- *  Wilfrid : « distinguer cause confirmée de hypothèse, sans déduire la
+ *  le propriétaire : « distinguer cause confirmée de hypothèse, sans déduire la
  *  causalité de la seule corrélation ». La règle est dure et tient en une
  *  ligne : ce qui vient d'une COMPARAISON est une hypothèse, toujours.
  *  Une cause confirmée exige au moins un acte NOMMÉ — une facture, un LN,
@@ -1446,7 +1446,7 @@ export function lueckenJeBaustelle({ zeile = null, stufen = null, vergleich = nu
   return out;
 }
 
-// 27.10.2026 · ORDRE DE WILFRID — « rien ne doit être redondant » : l'ancienne
+// 27.10.2026 · ORDRE DE LE PROPRIÉTAIRE — « rien ne doit être redondant » : l'ancienne
 // Defizitanalyse (`DefizitTab`) quitte l'écran Wirtschaft qu'elle doublait.
 // La Baustelle que « Analysieren » de la Rentabilität a choisie était lue par
 // elle SEULE : la clé vit désormais ici, et l'écran Wirtschaft la lit.

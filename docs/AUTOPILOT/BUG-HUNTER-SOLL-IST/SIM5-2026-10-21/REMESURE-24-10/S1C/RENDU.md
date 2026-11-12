@@ -58,13 +58,13 @@ re-mesure en lecture). Chaque ligne ci-dessous dit explicitement ce qui a
 ## ÉCARTS (preuve d'écran)
 
 **Aucun écart tranché.** Un point reste ouvert, instruit le 25.10 sur
-autorisation explicite de d2 (coordinatrice), relayée par Wilfrid — voir
+autorisation explicite de d2 (coordinatrice), relayée par le propriétaire — voir
 « S063 instruit » ci-dessous : les deux lectures possibles y sont rendues
-avec ma recommandation, le tranchage reste à d2/Wilfrid.
+avec ma recommandation, le tranchage reste à d2/le propriétaire.
 
 ### S063 instruit — « Problem melden » (Unterkunft) proposé sans logement assigné
 
-**Contexte** : Wilfrid a demandé de vérifier avec d2 avant toute écriture
+**Contexte** : le propriétaire a demandé de vérifier avec d2 avant toute écriture
 sur Unterkunft. d2 a répondu le 25.10 (message reçu par `ReadNotifications`,
 canal `send_message` — ma propre tentative de la joindre en retour a échoué,
 « elevated_session_untrusted_device ») en autorisant deux temps sur
@@ -164,5 +164,5 @@ lui-même.
    (hors de mon périmètre de comptes) si les deux dossiers de mesure créés
    le 25.10 sur M04 sont bien arrivés, nommés, au registre Unterkunft — et
    si oui, trancher laquelle des deux lectures (écart ou choix assumé)
-   d2/Wilfrid retient. Le défaut de déduplication au double clic (X07/X08)
+   d2/le propriétaire retient. Le défaut de déduplication au double clic (X07/X08)
    peut se corriger indépendamment du verdict sur le fond.

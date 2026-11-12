@@ -5,7 +5,7 @@
 //  CE QUE CE MAGASIN TIENT, ET POURQUOI IL N'EST PAS LE CENTRE DE DÉCISION.
 //  `entscheidungen.js` (§J/§K du 07.08) porte les DÉCISIONS : un problème,
 //  une mesure, un responsable, huit statuts, une Wirkung mesurée. Un Befund
-//  est la marche d'AVANT, et Wilfrid la nomme précisément : « Une suggestion
+//  est la marche d'AVANT, et le propriétaire la nomme précisément : « Une suggestion
 //  crée ou lie une tâche avec propriétaire, délai, preuve de correction ;
 //  `cause confirmée` distincte d'`hypothèse`, jamais de causalité déduite
 //  d'une corrélation. » Trois choses qu'une décision ne sait pas dire :
@@ -68,7 +68,7 @@ const invalidiere = () => {
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[statistik/befunde] notification", e); }
-} export const BEFUND_GLOCKE_OHNE_BETRAG = "v2:befund_glocke_ohne_betrag"; const glockeOhneBetrag = () => { try { return typeof localStorage !== "undefined" && localStorage.getItem(BEFUND_GLOCKE_OHNE_BETRAG) === "1"; } catch { return false; } };   // POUR WILFRID (mod-statistik H6) : interrupteur AUS par défaut — allumé, la cloche du porteur ne porte plus le montant
+} export const BEFUND_GLOCKE_OHNE_BETRAG = "v2:befund_glocke_ohne_betrag"; const glockeOhneBetrag = () => { try { return typeof localStorage !== "undefined" && localStorage.getItem(BEFUND_GLOCKE_OHNE_BETRAG) === "1"; } catch { return false; } };   // POUR LE PROPRIÉTAIRE (mod-statistik H6) : interrupteur AUS par défaut — allumé, la cloche du porteur ne porte plus le montant
 
 /** LE VERROU DU MOIS DE PAIE. Un Befund porte un montant et un mois : il
  *  entre dans le tableau économique que la clôture fige. Une date inconnue

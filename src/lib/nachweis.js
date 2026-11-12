@@ -100,7 +100,7 @@
 //  LES DEUX QUESTIONS OUVERTES SONT CLOSES.
 //
 //  La premiere etait la forme de l'« interne Nr. / Objektnr. » du gabarit FWD.
-//  Clause 250 (3), Wilfrid le 29.09 au soir : « 3 texte libre..on va l ecrire
+//  Clause 250 (3), le propriétaire le 29.09 au soir : « 3 texte libre..on va l ecrire
 //  pendant la planification ». Il n'y a donc PAS de forme a respecter, pas de
 //  catalogue et pas de controle : c'est un TEXTE LIBRE, saisi pendant la
 //  planification dans le Schicht-Detail (panneau du Nachweis, section
@@ -881,7 +881,7 @@ export function vorlageHatPersonalnummer(vorlage) {
 }
 
 // ============================================================
-//  01.10.2026 · Wortlaut 293 · Wilfrid — LE MATÉRIEL DU NACHWEIS VIENT DU PLAN.
+//  01.10.2026 · Wortlaut 293 · le propriétaire — LE MATÉRIEL DU NACHWEIS VIENT DU PLAN.
 //
 //  « il ya bcp d information qui devait etre diectement übernomen dans le
 //  planning comme les mitarbeiter , le materiel usw...pourquoi faire une

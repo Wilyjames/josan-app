@@ -9,7 +9,7 @@
 //  « Wer ist nicht planbar » regardaient chaque exemplaire séparément
 //  (trouvé par la sonde lohn-a1-freigabe-gesperrt sur staging).
 //
-//  DÉCISION DE WILFRID (10.09.2026) : fusionner comme décrit, et
+//  DÉCISION DE LE PROPRIÉTAIRE (10.09.2026) : fusionner comme décrit, et
 //  « Aufenthaltstitel und Arbeitserlaubnis » reste NON Pflicht.
 //
 //  CE QUE CE BANC PROUVE, par la porte réelle
@@ -108,7 +108,7 @@ describe("Verwaltung · les doublons du catalogue des types se fondent en un seu
     expect(S.dokumentTypen.some((t) => t.id === "psy-1")).toBe(false);
   });
 
-  it("④ décision de Wilfrid : « Aufenthaltstitel und Arbeitserlaubnis » reste NON Pflicht — un type fusionné n'est Pflicht que si tous ses exemplaires l'étaient", async () => {
+  it("④ décision de le propriétaire : « Aufenthaltstitel und Arbeitserlaubnis » reste NON Pflicht — un type fusionné n'est Pflicht que si tous ses exemplaires l'étaient", async () => {
     await sSet(VERWALTUNG_KEY, PROD_ARTIG());
     await verwaltungRepository.dokumentTypenDublettenZusammenfuehren();
     const S = await sGet(VERWALTUNG_KEY, null);

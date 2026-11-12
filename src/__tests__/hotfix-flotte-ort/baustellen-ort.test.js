@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC HOTFIX-FLOTTE — `src/lib/baustellenOrt.js`.
 //
-//  L'ORDRE MESURÉ ICI (Wilfrid, 11.11.2026, spec bus …eeih §3) : « Partout
+//  L'ORDRE MESURÉ ICI (le propriétaire, 11.11.2026, spec bus …eeih §3) : « Partout
 //  (Fuhrpark, Kraftstoff, Unterkunft, Fahrgemeinschaft, distances), l'adresse
 //  du chantier est celle du Treffpunkt de ce chantier … UNE SEULE fonction
 //  centrale … Elle prend le Treffpunkt du jour, sinon celui de la Baustelle,

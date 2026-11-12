@@ -1,5 +1,5 @@
 // ============================================================
-//  A — 26.10.2026 · AUDIT LOHN : le plancher de 8 h (ordre de Wilfrid du
+//  A — 26.10.2026 · AUDIT LOHN : le plancher de 8 h (ordre de le propriétaire du
 //  22.10, `mindestJeTag`) entrait dans la PAIE mais pas dans `buildGeld` :
 //  Statistik (export DATEV-Lohn compris) et GF-Cockpit additionnaient les
 //  `lohnBy` d'Einsatz, et l'Aufstockung — une ligne par homme et par jour,

@@ -3,7 +3,7 @@
 //  Le carré valait « largeur − 64 » alors que son cadre en coûte 68 (voile 16 + 16, fenêtre 18 + 18) :
 //  à 360 px la fenêtre mesurait 332 px pour 328 de place — marge 16 à gauche, 12 à droite, et 4 px de
 //  contenu hors du voile (relevé Chromium : scrollWidth 364 pour 360). Voulu : 16 px de chaque côté.
-//  La décision de Wilfrid (« le carré suit l'écran », 240 → 440 px) reste entière.
+//  La décision de le propriétaire (« le carré suit l'écran », 240 → 440 px) reste entière.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buendeln, chromiumOeffnen } from "./_chromium.js";

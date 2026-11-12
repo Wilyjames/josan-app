@@ -5,7 +5,7 @@
   "motif": "Les CINQ lignes repariert[] de S94.fix.json (correcteur, 05.09.2026) : la ligne 5 (« Sonde korrigiert dans l'instrument, pas dans l'app ») est VRAIE a l'ecran, rejouee reellement ce soir sans aucun faux vert. Les lignes 1 a 4 (cloche de restauration chez dispo:chefin, bandeau de coupure dans DiagnoseView, nettoyage du blob ne apres la photo, `wer` explicite dans le Verlauf) decrivent toutes un effet qui n'existe QU'AU MOMENT ou une restauration reelle de sauvegarde (backupWiederherstellen) tourne sur la base — un GESTE GLOBAL. La mission du 06.09 l'interdit sans exception (« aucun Werksreset, aucune restauration globale, aucune remise a zero des Dashboards ») ; le fix.json le confirme lui-meme mot pour mot dans 'offen' (« TERRAIN — les 9 cellules non jouees a l'ecran de S94 restent non jouees ... interdit au mesureur sur la base d'EXPLOITATION »), sa propre preuve pour ces quatre lignes etant deja rendue en MACHINE (banc agenten-szenario-94-wiederherstellung-glocke-et-abbruch.test.js, 4/4 VERT), jamais a l'ecran. Aucune ligne n'est contredite : verdikt VERT sur la seule ligne mesurable a l'ecran ce soir, kein Bildschirm pour les quatre autres (elles ne comptent ni vert ni rouge).",
   "sonde": "scripts/v10/schirm/proben/s94-96-konf2-voie2.schirm.mjs (sonde neuve, voie2) — rejoue A L'IDENTIQUE le repere que le correcteur a ajoute a scripts/v10/schirm/proben/s94-gebautes-foto-platte-voll.schirm.mjs (lignes 134-159 : naviZu(STEUERUNG, « Monat & Statistik ») puis lecture du panneau .sec portant MONATSABSCHLUSS) ; jouee reellement ce soir — docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2.json, verdict VERT, 12/12 assertions, 0 erreur console — captures docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/s94-96-konf2-voie2-01-monatsabschluss.jpeg",
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S94.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact ; ordre Wilfrid 06.09 01h50 — le build servi dist/ (commit d1e284dd, build CN_pofE6) est la reference, NON recompile",
+  "mandat": "ordre le propriétaire 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact ; ordre le propriétaire 06.09 01h50 — le build servi dist/ (commit d1e284dd, build CN_pofE6) est la reference, NON recompile",
   "akte": [
     {
       "akt": "repariert[0] — cloche de restauration (backup.js `wiederherstellungGlocke()`, dispo:chefin uniquement, jamais dispo:master — regle n°59) sur succes ET sur coupure",
@@ -32,7 +32,7 @@
       "akt": "repariert[3] — `backupWiederherstellen(obj, { schnappschuss, wer })` nomme desormais explicitement l'acteur (DiagnoseView passe `wer: adminName()`), lu ensuite dans la ligne Verlauf `backup_wiederhergestellt`",
       "bildschirm": "aucune surface atteignable sans restauration reelle (Verlauf, ligne `backup_wiederhergestellt`)",
       "knopf": "n/a",
-      "gelesen": "non joue : meme geste global interdit. Preuve du correcteur : meme banc, en machine (akteur = « Wilfrid Nya », jamais « System »).",
+      "gelesen": "non joue : meme geste global interdit. Preuve du correcteur : meme banc, en machine (akteur = « le propriétaire », jamais « System »).",
       "verdikt": "kein Bildschirm"
     },
     {

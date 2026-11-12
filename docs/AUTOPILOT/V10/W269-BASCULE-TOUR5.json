@@ -45,7 +45,7 @@
         },
         {
           "ok": true,
-          "phrase": "273 ① — aucun des quatre seuils du Tankgeld ne porte la marque « Vorschlag » (fautifs : [] ; marques lues : [\"Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)\",\"Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)\",\"Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)\",\"Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)\"])"
+          "phrase": "273 ① — aucun des quatre seuils du Tankgeld ne porte la marque « Vorschlag » (fautifs : [] ; marques lues : [\"Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273)\",\"Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273)\",\"Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273)\",\"Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273)\"])"
         },
         {
           "ok": true,
@@ -262,25 +262,25 @@
             {
               "feld": "tankAufmerksamkeitAbEuro",
               "wert": "150",
-              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "marke": "Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273)",
               "pastille": "wchip green"
             },
             {
               "feld": "tankAufmerksamkeitAbTagen",
               "wert": "2",
-              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "marke": "Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273)",
               "pastille": "wchip green"
             },
             {
               "feld": "tankHochAbEuro",
               "wert": "400",
-              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "marke": "Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273)",
               "pastille": "wchip green"
             },
             {
               "feld": "ruheHinweisAbTagenInFolge",
               "wert": "5",
-              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "marke": "Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273)",
               "pastille": "wchip green"
             }
           ],
@@ -288,25 +288,25 @@
             {
               "feld": "tankAufmerksamkeitAbEuro",
               "wert": "150",
-              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "marke": "Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273)",
               "pastille": "wchip green"
             },
             {
               "feld": "tankAufmerksamkeitAbTagen",
               "wert": "2",
-              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "marke": "Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273)",
               "pastille": "wchip green"
             },
             {
               "feld": "tankHochAbEuro",
               "wert": "400",
-              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "marke": "Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273)",
               "pastille": "wchip green"
             },
             {
               "feld": "ruheHinweisAbTagenInFolge",
               "wert": "5",
-              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "marke": "Entschieden von le propriétaire am 30.09.2026 (Wortlaut 273)",
               "pastille": "wchip green"
             }
           ],
@@ -1535,7 +1535,7 @@
   "anmeldung_im_fenster": {
     "ja": false,
     "code": "kein_couloir",
-    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de le propriétaire (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
     "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
   },
   "profilwahl": {

@@ -33,7 +33,7 @@
   },
   "eingabe": {
    "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-   "wer": "Wilfrid Nya",
+   "wer": "le propriétaire",
    "grund": "LAUF 4, essai : falsche Baustelle gemeint",
    "rolle": "master",
    "zeit": "2026-11-27T10:20:00.000Z",
@@ -59,7 +59,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : écarte une proposition de mot, avec son motif : l'entrée passe « abgelehnt » ; la Disposition est avertie (woerterbuchRepository.ablehnen), passage du geste"
+  "text": "le propriétaire : écarte une proposition de mot, avec son motif : l'entrée passe « abgelehnt » ; la Disposition est avertie (woerterbuchRepository.ablehnen), passage du geste"
  },
  "varianten": [
   {

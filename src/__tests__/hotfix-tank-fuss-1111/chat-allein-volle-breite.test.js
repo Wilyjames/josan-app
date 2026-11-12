@@ -1,4 +1,4 @@
-// HOTFIX 11.11 (Wilfrid, capture 14:33) : feuille Detail d'une Anfrage « abgelehnt » au téléphone — le pied n'a que
+// HOTFIX 11.11 (le propriétaire, capture 14:33) : feuille Detail d'une Anfrage « abgelehnt » au téléphone — le pied n'a que
 // « Nachrichten zum Tankbeleg » ; la grille R5 (1fr 1fr) le mettait dans une demi-colonne et le texte (nowrap) débordait.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";

@@ -27,7 +27,7 @@
 //     ne regardait que les objets et laissait passer « [object Object] » — la
 //     chaine meme qui fut mesuree DEUX FOIS en production (en-tete de
 //     verlauf.js) — ainsi qu'un identifiant brut (0c5fz6o).
-//     REPARE le 02.09.2026 (`akteurPerson`, Q10 tranchee par Wilfrid).
+//     REPARE le 02.09.2026 (`akteurPerson`, Q10 tranchee par le propriétaire).
 //
 //  Ce banc n'ecrit rien en production : KV en memoire (setDemo), aucun reseau.
 // ============================================================
@@ -45,13 +45,13 @@ const NETT = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 /** Une entree de journal deja formee, telle qu'elle vit dans le KV. */
 const eintrag = (i, extra = {}) => ({
   id: "e" + i, ts: "2026-0" + (1 + (i % 9)) + "-01T08:00:00.000Z",
-  domaene: "plan", aktion: "a" + i, akteur: "Wilfrid", rolle: "Administrator",
+  domaene: "plan", aktion: "a" + i, akteur: "le propriétaire", rolle: "Administrator",
   ref: null, details: null, demo: false, ...extra,
 });
 
@@ -90,7 +90,7 @@ describe("SPUR · A14 — le journal sous son propre poids", () => {
       "et l'ancienne clef unique n'a pas ete reecrite").toBe(0);
   });
 
-  // 02.09.2026 — decision de Wilfrid, les 245 : rien n'est jete en douce, au
+  // 02.09.2026 — decision de le propriétaire, les 245 : rien n'est jete en douce, au
   // second seuil comme au premier. Ce que cela remplace : le CHOIX documente
   // \`ARCHIV_MAX = 4000\` comme borne qui coupe par la tete — il devient un
   // SEUIL D'ALERTE, et le franchissement laisse sa propre entree.
@@ -264,7 +264,7 @@ describe("SPUR · A13 — qui a agi, et ce qui se fait passer pour quelqu'un", (
     expect(ev.akteur, "un objet mort passe pour quelqu'un").toBe("System");
   });
 
-  // 02.09.2026 — REPARE dans lib/verlauf.js (Q10, tranchee par Wilfrid :
+  // 02.09.2026 — REPARE dans lib/verlauf.js (Q10, tranchee par le propriétaire :
   // « bug franc »). Titre mis a jour le 03.09, la preuve etait deja retournee.
   it("REPARE — un identifiant brut ne passe plus pour une personne (0c5fz6o, mesure au n°159)", async () => {
     setVerlaufAkteur(null);

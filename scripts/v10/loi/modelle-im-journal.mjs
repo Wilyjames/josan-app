@@ -12,7 +12,7 @@
 //  CE QUE CETTE MESURE PROUVE, ET CE QU'ELLE NE PROUVE PAS. La ligne
 //  « Co-Authored-By » d'un commit nomme le modèle qui a écrit ce commit.
 //  C'est une trace, pas une déclaration d'intention : elle dit ce qui a
-//  tourné, jamais ce que Wilfrid croyait lancer. Un commit sans la ligne
+//  tourné, jamais ce que le propriétaire croyait lancer. Un commit sans la ligne
 //  n'est pas une faute, c'est un inconnu, et il se compte comme tel.
 //  L'heure retenue est celle de l'AUTEUR (quand le travail a été écrit),
 //  pas celle du commit, qu'une fusion réécrit.

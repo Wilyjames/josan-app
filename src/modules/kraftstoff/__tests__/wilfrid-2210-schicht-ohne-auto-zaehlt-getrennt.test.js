@@ -1,5 +1,5 @@
 // ============================================================
-//  ORDRE DE WILFRID, 22.10.2026 (ses mots, dits a la ligne Kraftstoff, puis
+//  ORDRE DE LE PROPRIÉTAIRE, 22.10.2026 (ses mots, dits a la ligne Kraftstoff, puis
 //  confies au coordinateur cloud) :
 //  « et les autres demandes..ceux que le einsatzleiter n a pas cocher mit
 //  auto est egalement a part ».
@@ -56,7 +56,7 @@ const basis = {
 };
 const zeile = (w, maId) => w.zeilen.find((z) => z.maId === maId);
 
-describe("Wilfrid 22.10 · une Schicht sans « Auto » compte a part, jamais sur l estimation", () => {
+describe("le propriétaire 22.10 · une Schicht sans « Auto » compte a part, jamais sur l estimation", () => {
   it("Bert : le Tankgeld de lundi (Auto) se defalque, celui de mardi (sans Auto) compte a part", () => {
     const anfragen = [
       { id: "b1", maId: "ma-2", name: "Bert Ohneauto", status: "angenommen", schichtId: "KW41-2026_0_0_1", betragFreigegeben: 6 },

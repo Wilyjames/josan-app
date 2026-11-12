@@ -6,7 +6,7 @@
 //  officiel sur des sources illisibles (401 / hors-ligne), sans un mot » a
 //  ete ecarte le 02.09 en LISANT le code : « les cinq sources de la queryFn
 //  (NachweisTab.jsx:43-53) passent toutes par sGet […] q.isError est
-//  structurellement inatteignable ». Wilfrid, le 03.09 : ce qui n'a pas ete
+//  structurellement inatteignable ». le propriétaire, le 03.09 : ce qui n'a pas ete
 //  joue n'a pas ete juge.
 //
 //  CE BANC NE LIT AUCUN FICHIER. Il monte le vrai mode EQUIPE (`window.storage`
@@ -51,7 +51,7 @@ const teamModus = (get) => {
 
 // Le MIROIR du navigateur (`spiegel:<cle>` dans localStorage, storage.js l.72)
 // est la moitie de la doctrine « dernier etat connu » : sans lui, on mesurerait
-// un banc de laboratoire et non l'appareil de Wilfrid. On le monte donc, comme
+// un banc de laboratoire et non l'appareil de le propriétaire. On le monte donc, comme
 // le fait deja n166 pour la file d'attente.
 const echterSpeicher = globalThis.localStorage;
 const spiegelMonter = () => {

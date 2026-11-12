@@ -213,7 +213,7 @@ describe("SPEICHER · la file hors ligne face a ce qu'un autre a enregistre", ()
     // disparaitre sous une saisie plus vieille que lui, et surtout pas en
     // silence. C'est exactement ce que le compare-and-swap existe pour
     // empecher — la file le porte desormais (03.09 : `o[key].erw`).
-    // 22.10.2026 (Wilfrid : « tout automatiquement, sans OK ») : la collision
+    // 22.10.2026 (le propriétaire : « tout automatiquement, sans OK ») : la collision
     // ne RETIENT plus la saisie derrière un geste, elle se RÈGLE — et la règle
     // garde le principe de cet essai : la décision la plus RÉCENTE gagne. Le
     // 19 du bureau (08h30) est postérieur au 20 du tunnel (08h13) : il reste.

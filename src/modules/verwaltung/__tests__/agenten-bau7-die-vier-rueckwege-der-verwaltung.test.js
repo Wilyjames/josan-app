@@ -16,7 +16,7 @@
 //   · Kostenposition — « l'argent quitte la rentabilité sans retour »,
 //     Zuordnung du Statistiker purgée avec elle.
 //
-//  LA RÈGLE DE WILFRID (04.09), jouée sur CHAQUE porte :
+//  LA RÈGLE DE LE PROPRIÉTAIRE (04.09), jouée sur CHAQUE porte :
 //   ① un rôle habilité ② un MOTIF obligatoire ③ une ligne de Verlauf
 //   avant → après (n°158) ④ la cloche ⑤ le verrou du mois clos qui REFUSE.
 //

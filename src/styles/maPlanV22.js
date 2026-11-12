@@ -4,7 +4,7 @@
 //  Maquette : en-tête semaine → bandeau de confirmation → liste par jour. La
 //  prod (mise en page du 03.11) ouvrait sur « Deine Woche » + la carte « Heute ·
 //  nächste Schicht », la liste venait après. Décision de B (maquette = l'ordre
-//  le plus récent de Wilfrid) : RIEN ne disparaît, les blocs sont DÉPLACÉS —
+//  le plus récent de le propriétaire) : RIEN ne disparaît, les blocs sont DÉPLACÉS —
 //  « Deine Woche » (kopf + 7 jours), la carte nächste Schicht, Wecker et
 //  Hinweise passent SOUS la liste. Feuille injectée par un module (lib/maPlanV22.js),
 //  scopée `.maapp`, un seul interrupteur : retirer la ligne d'import de main.jsx

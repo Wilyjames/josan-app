@@ -1,6 +1,6 @@
 # Schalter der Revue projekte (11.11.2026)
 
-Regel (Wilfrid, 11.11.2026, 00:25Z): Was das, was ein Profil sieht oder tun kann, VERRINGERT, wird hinter einem Schalter ausgeliefert, der standardmäßig AUS ist.
+Regel (le propriétaire, 11.11.2026, 00:25Z): Was das, was ein Profil sieht oder tun kann, VERRINGERT, wird hinter einem Schalter ausgeliefert, der standardmäßig AUS ist.
 Beide Schalter liegen im Client (`schalterAn`, `src/data/backendFlag.js`), im Mechanismus `app_config.read_from`. Es gibt keine Migration, und Geldbeträge ändern sich nicht.
 
 | Schalter | Wirkung bei „an“ | Bei AUS (Standard) |

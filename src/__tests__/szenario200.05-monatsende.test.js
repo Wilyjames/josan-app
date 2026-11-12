@@ -190,13 +190,13 @@ describe("⑤ le Stundenzettel de Dorian — août 2026", () => {
   });
 
   // ============================================================
-  //  06.09.2026 — RESSERRÉ (BEFUND LNS-005 · décision 31 de Wilfrid).
+  //  06.09.2026 — RESSERRÉ (BEFUND LNS-005 · décision 31 de le propriétaire).
   //
   //  CE BANC ÉPINGLAIT LA RÈGLE D'AVANT : `gesamt = stdUndZulagen + vma`,
   //  toujours. C'est précisément ce que le défaut LNS-005 a mis au jour —
   //  910,00 € de Verpflegungsmehraufwand annoncés dans « Lohnkosten-Gesamt »
   //  de six documents officiels, et versés par AUCUNE porte : ni Lohn-Monat,
-  //  ni DATEV, ni CSV. Wilfrid a tranché (décision 31, lecture B) : le VMA est
+  //  ni DATEV, ni CSV. le propriétaire a tranché (décision 31, lecture B) : le VMA est
   //  une LIGNE D'INFORMATION du Stundenzettel, hors du total, tant que le
   //  régime `hinweis` court — et un réglage `auszahlung` daté, réservé à qui
   //  tient les taux, le fait entrer dans la paie ET dans le total.

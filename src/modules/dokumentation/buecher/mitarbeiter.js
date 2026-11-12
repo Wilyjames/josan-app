@@ -5,7 +5,7 @@
 //  Le livre que le salarié tirait lui-même (« Mein Buch », décision ⑬) est
 //  RETIRÉ le 12.09.2026 : « la documentation des Mitarbeiter ne doit pas être
 //  visible chez le Mitarbeiter, mais chez le Teamleiter, l'Admin (master) et
-//  la Geschäftsführerin » (Wilfrid).
+//  la Geschäftsführerin » (le propriétaire).
 //
 //  Un homme documente sa propre vie dans l'app et rien d'autre : ses
 //  Schichten (prévues, confirmées, faites), ses heures et sa paie, ses

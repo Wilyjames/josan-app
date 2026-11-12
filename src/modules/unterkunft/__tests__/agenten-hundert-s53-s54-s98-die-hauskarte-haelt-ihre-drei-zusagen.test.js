@@ -1,7 +1,7 @@
 // ============================================================
 //  05.09.2026 · SUPERVISEUR DES CENT — CONFIRMATION À BLANC.
 //
-//  RÈGLE DE WILFRID DU 05.09 : « un correctif est confirmé quand un banc
+//  RÈGLE DE LE PROPRIÉTAIRE DU 05.09 : « un correctif est confirmé quand un banc
 //  PROUVE ce qu'il prétend ». Les cent scénarios ont été joués à l'écran les
 //  04 et 05.09 ; la confirmation, elle, se fait désormais au banc.
 //

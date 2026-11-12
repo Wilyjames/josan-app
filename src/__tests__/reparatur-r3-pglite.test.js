@@ -135,8 +135,8 @@ describe("R3 · fiches écrasées, v2 reposée", { timeout: 600000 }, () => {
     expect(b.text).toMatch(/journal .* : 2 ligne\(s\) \(administrator\)/);
     expect(b.text).toMatch(/\+ dok-a : v2 absente en ligne/);
     expect(b.text).toMatch(/= dok-b : la ligne ausgangsdokumente porte déjà la v2/);
-    expect(b.text).toMatch(/! dok-c : MISE DE CÔTÉ pour Wilfrid/);
-    expect(b.text).toMatch(/! dok-d : MISE DE CÔTÉ pour Wilfrid .*coupée/);
+    expect(b.text).toMatch(/! dok-c : MISE DE CÔTÉ pour le propriétaire/);
+    expect(b.text).toMatch(/! dok-d : MISE DE CÔTÉ pour le propriétaire .*coupée/);
     expect(b.text).not.toMatch(/dok-e/);
     const daten = {};
     for (const [k, q] of Object.entries(r3Abfragen(VON, BIS))) daten[k] = await sql(null, q);

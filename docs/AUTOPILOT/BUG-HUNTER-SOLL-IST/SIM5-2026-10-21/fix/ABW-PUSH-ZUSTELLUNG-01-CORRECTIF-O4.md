@@ -29,7 +29,7 @@ un uuid.
 
 ⚠ **Ma première version acceptait les DEUX formes. La coordination principale a
 tranché pour UNE — l'uuid — et elle a raison.** Décision du 22.10 à 23 h 29
-(`COORDINATION.md:3659`, délégation ; Wilfrid informé, libre de renverser) :
+(`COORDINATION.md:3659`, délégation ; le propriétaire informé, libre de renverser) :
 « UNE convention de `konto:` (UUID, `empfaenger_id` toujours posé) ». Deux
 conventions sont exactement ce qui a produit ce défaut : la bonne réponse n'est
 pas d'en tolérer une seconde, c'est de n'en garder qu'une **et de corriger le
@@ -57,7 +57,7 @@ C'était **BLANC-O4-PUSH-02**, que j'avais refusé de trancher seul. **Tranché*
 par la coordination principale le 22.10 à 23 h 29 (`COORDINATION.md:3659`) :
 
 > « ALIGNER L'ÉMETTEUR SUR LE LECTEUR. Qui a le droit de lire un avis doit le
-> recevoir ; les droles sont des droits déjà donnés par Wilfrid, le correctif
+> recevoir ; les droles sont des droits déjà donnés par le propriétaire, le correctif
 > n'en ajoute ni n'en retire aucun, il livre ce que la lecture permet déjà.
 > Interdit : restreindre le lecteur. »
 
@@ -168,7 +168,7 @@ Journaux : `evidence/ABW-PUSH-ZUSTELLUNG/{constat.txt,rouge.txt,vert.txt}`.
 J'avais refusé de le trancher seul, parce qu'élargir l'émetteur enverrait des
 avis de la Disposition à des salariés et que restreindre le lecteur rendrait
 invisibles des avis déjà écrits. La coordination principale a tranché
-(`COORDINATION.md:3659`, délégation ; Wilfrid informé, libre de renverser) :
+(`COORDINATION.md:3659`, délégation ; le propriétaire informé, libre de renverser) :
 **aligner l'émetteur sur le lecteur**, jamais l'inverse. C'est fait (§1①bis), et
 la clause ⑤ en exige les **deux** moitiés — celui qui porte le drole lit et
 reçoit, celui qui ne le porte pas ne fait ni l'un ni l'autre. La seconde moitié
@@ -195,7 +195,7 @@ jeter après que le serveur a commité ses lignes ferait croire à l'émetteur q
 **tout** a échoué, alors qu'une partie est passée. **Ma recommandation** : ne
 pas jeter ; remonter `ohne_empfaenger` et l'afficher là où l'émetteur regarde
 (« 2 avis n'ont atteint personne : <ids> »), et montrer `push_ergebnis` sur la
-fiche d'un avis. Je ne prends pas cette décision à la place de Wilfrid.
+fiche d'un avis. Je ne prends pas cette décision à la place de le propriétaire.
 
 ## 5. Voisinage
 

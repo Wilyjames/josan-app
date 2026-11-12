@@ -1,7 +1,7 @@
 // ============================================================
 //  Notices Josan Cockpit — masquage avant prise de vue.
 //
-//  Exigence de Wilfrid (10.09.2026) : certaines informations ne doivent
+//  Exigence de le propriétaire (10.09.2026) : certaines informations ne doivent
 //  JAMAIS partir dans un document qui circule.
 //    · les colonnes « Gemeldet als » et « Abgerechnet als » du Wochenplan,
 //      qui nomment qui a travaille sous quel nom et sous quel nom c'est

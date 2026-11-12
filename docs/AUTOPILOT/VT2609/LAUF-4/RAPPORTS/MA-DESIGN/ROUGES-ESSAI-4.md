@@ -1,4 +1,4 @@
-# Rouges de l'essai 4 — tableau (ordre de Wilfrid 14:00Z)
+# Rouges de l'essai 4 — tableau (ordre de le propriétaire 14:00Z)
 
 Essai 4 = `coord/essai-train-ma-4` @ 809a9c4462 : 0b072c4552 + lots déjà fondus dans 44776d081c (komm-design-9/10,
 komm-serveur-2, k5 ma-heute-srv, c1, c2, b3, 2b, ma 10789cc699) + ma 50680e65f6 + B1 fdd44550ee.

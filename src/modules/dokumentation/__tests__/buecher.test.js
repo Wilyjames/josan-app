@@ -107,7 +107,7 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     expect(regeln).toContain("Ausfall ohne Grund");
     expect(regeln).toContain("Leistungsnachweis fehlt");
     expect(regeln, "plus de règle sur une case vide : vide vaut „wie gemeldet“").not.toContain("Schicht ohne „Abgerechnet als“");
-    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
+    // 12.09.2026, ordre de le propriétaire : « ça ne doit pas sortir sur le document PDF
     // ou sur un commentaire que tu as pris le nom dans la colonne "abgerechnet
     // als" ». La pièce nomme les hommes ; elle n'explique pas d'où vient le nom.
     expect(buch.hinweise.join(" "), "aucun mot de la règle dans la pièce").not.toMatch(/Abgerechnet als|abgerechnet|gemeldet/i);
@@ -408,7 +408,7 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
 
   it("la Mitarbeiter-Chronik remplace « Mein Buch » : plus de porte chez le salarié", async () => {
     // ============================================================
-    //  12.09.2026, ordre de Wilfrid : « même la documentation des Mitarbeiter
+    //  12.09.2026, ordre de le propriétaire : « même la documentation des Mitarbeiter
     //  ne doit pas être visible chez le Mitarbeiter, mais chez le Teamleiter,
     //  l'Admin (master) et la Geschäftsführerin ; enlève ça chez le
     //  Mitarbeiter, il n'en a pas besoin ; mais crée plutôt une documentation
@@ -619,7 +619,7 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
     // la reprise du 12.09, une case vide vaut « wie gemeldet » — toutes les
     // Schichten entrent, sous le nom déclaré.
     expect(ke["Schichten geplant"]).toBe(erwartet);
-    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
+    // 12.09.2026, ordre de le propriétaire : « ça ne doit pas sortir sur le document PDF
     // ou sur un commentaire que tu as pris le nom dans la colonne "abgerechnet
     // als" ». La pièce nomme les hommes ; elle n'explique pas d'où vient le nom.
     const t = texte(el.dok);

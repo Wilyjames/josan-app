@@ -5,7 +5,7 @@
 //         [--breiten 375x812,412x915] [--out docs/AUTOPILOT/DISPO-502]
 //
 //  « Qui t a demander de mettre ceci en bas du plannung  dans la version
-//  mobile? Ca doit etre en haut du tel » (Wilfrid, 08.10.2026, 10 h 45).
+//  mobile? Ca doit etre en haut du tel » (le propriétaire, 08.10.2026, 10 h 45).
 //  Une seule session de Chrome (l'écluse CHROME de la maison), l'app locale
 //  par son harnais `?dev=dispo`, la première tuile de profil qui porte le
 //  Wochenplan. À chaque largeur, clair puis sombre, facteur 3 :

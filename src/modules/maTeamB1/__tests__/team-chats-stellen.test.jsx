@@ -19,8 +19,8 @@ const EIN = {
 describe("Team MA · Sakra-Kanal, Qualitätsstelle, Schwarzes Brett", () => {
   const z = chatsZeilen(EIN);
   const titel = z.map((r) => r.titel);
-  // FIX-TEAM 09.11 · ORDRE DE WILFRID : les conversations par dernier message (Sakra 08:20, Brett 07:30, QM 07:12), la Dispo sans message en dernier
-  it("par dernier message (ordre de Wilfrid) : Sakra-Kanal, Schwarzes Brett, Qualitätsstelle, Disposition", () => {
+  // FIX-TEAM 09.11 · ORDRE DE LE PROPRIÉTAIRE : les conversations par dernier message (Sakra 08:20, Brett 07:30, QM 07:12), la Dispo sans message en dernier
+  it("par dernier message (ordre de le propriétaire) : Sakra-Kanal, Schwarzes Brett, Qualitätsstelle, Disposition", () => {
     expect(titel).toEqual(["Sakra-Kanal", "Schwarzes Brett", "Qualitätsstelle", "Disposition"]);
   });
   it("Sakra-Kanal : dernier message « MA-20: … », heure, non lus du lecteur", () => {
@@ -37,12 +37,12 @@ describe("Team MA · Sakra-Kanal, Qualitätsstelle, Schwarzes Brett", () => {
   });
   it("rendu : bouclier sur --mx-team-sakra (coque A1), punaise sur --lila", () => {
     const h = renderToStaticMarkup(<TeamChats zeilen={z} />);
-    // MA-13 09.11 (Wilfrid : « multicolore j'ai dit ») : la teinte d'un fil est posée DEUX fois — sur la
+    // MA-13 09.11 (le propriétaire : « multicolore j'ai dit ») : la teinte d'un fil est posée DEUX fois — sur la
     // rangée (le voile et son filet la lisent) et sur son disque. Pas une de plus : deux exactement.
     expect((h.match(/--c:var\(--mx-team-sakra\)/g) || []).length).toBe(2);   // Sakra-Kanal : rangée + disque
     // FIX-TEAM 09.11 (A 01:32Z, passe sombre) : --mx-avatar-neu tombait à 2,1:1 en sombre ; le Brett prend sa couleur de la table partagée
     expect((h.match(new RegExp("--c:" + ABTEILUNG_IKONEN.brett.farbe, "g")) || []).length).toBeGreaterThanOrEqual(1);
-    // FIX-TEAM 09.11 (ordre de Wilfrid) : Qualitätsstelle = son emoticone de la table partagee (bouclier, sa couleur), plus le jeton pale
+    // FIX-TEAM 09.11 (ordre de le propriétaire) : Qualitätsstelle = son emoticone de la table partagee (bouclier, sa couleur), plus le jeton pale
     expect((h.match(new RegExp("--c:" + ABTEILUNG_IKONEN.qualitaet.farbe, "g")) || []).length).toBe(4);   // sa conversation + sa ligne d annuaire, rangée et disque chacune
     expect(h).toContain('data-ikone="Schild"');
   });

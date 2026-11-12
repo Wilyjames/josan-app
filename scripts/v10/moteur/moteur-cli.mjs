@@ -297,7 +297,7 @@ if (geste === "schleuse-pruefe") {
       art: "zurueckgestellt", schluessel: e.schluessel, defekt: e.defekt || "",
       grund: motif,
       was_weiter: "une entree art:'wiederaufnahme' le remet dans la file — quand la cause nommee ci-dessus a disparu, "
-        + "ou quand Wilfrid a repondu. Le fait reste VRAI et reste visible (zurueckgestellteEintraege) ; il n'est pas clos.",
+        + "ou quand le propriétaire a repondu. Le fait reste VRAI et reste visible (zurueckgestellteEintraege) ; il n'est pas clos.",
       was: `MIS DE COTE par la serie apres un tick qui n'a pas abouti (Wortlaut 186 : le moteur ne bloque plus). Motif : ${motif}`,
     });
     console.log(JSON.stringify({ beiseite: true, schluessel: e.schluessel, unterSchleuse: d.genommen === true }));

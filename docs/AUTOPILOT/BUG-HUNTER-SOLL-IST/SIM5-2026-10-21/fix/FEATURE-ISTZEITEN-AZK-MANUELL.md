@@ -1,11 +1,11 @@
 # ORDRE 1 (22.10, 23 h) — le réglage manuel de l'AZK par le Lohnmanager
 
-Ordre de Wilfrid, 23 h, ses mots (CONSIGNES-SIM5.md:290-295, vérifié sur
+Ordre de le propriétaire, 23 h, ses mots (CONSIGNES-SIM5.md:290-295, vérifié sur
 `origin/sim5/kampagne` 92f40c023) : « le lohnmanager peut pouvoir einstellen
 le Azk manuellement ». Répartition du coordinateur cloud (23 h 20) : une
 LIGNE DE CORRECTION motivée, visible, journalisée au Verlauf, jamais
 d'effacement de l'historique ; solde = Istzeiten + corrections ; le droit
-est le mot de Wilfrid (torWache("lohn")) ; conçu Gate-Sweep-ready dès la
+est le mot de le propriétaire (torWache("lohn")) ; conçu Gate-Sweep-ready dès la
 porte (leçon de sonderfall.aufheben).
 
 ## Ce qui est construit
@@ -43,7 +43,7 @@ porte (leçon de sonderfall.aufheben).
   gestes, `fehlendeFakten` vide ; registre `gate-sweep.json` réécrit PAR LE
   BANC : 679 portes, « rot » : 0, les trois portes azk au registre.
 
-## Décisions (délégation du 22.10, 10 h 20 — les mots de Wilfrid ne couvrent pas)
+## Décisions (délégation du 22.10, 10 h 20 — les mots de le propriétaire ne couvrent pas)
 
 1. **Mois clos refusé dans les DEUX sens** : le compte-temps nourrit la paie
    (gabarit maison « Der Monat … ist geschlossen. Monat wieder öffnen »).

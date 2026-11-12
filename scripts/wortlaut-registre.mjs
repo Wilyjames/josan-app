@@ -15,7 +15,7 @@
 //  fait) et la recette § 1.4 (au bout de la suite) — pour qu'ils ne
 //  puissent jamais diverger.
 //
-//  IL MESURE, IL NE DÉCIDE RIEN. Le Wortlaut est le document de Wilfrid :
+//  IL MESURE, IL NE DÉCIDE RIEN. Le Wortlaut est le document de le propriétaire :
 //  ce script ne l'écrit pas, ne le corrige pas, ne propose aucun numéro à
 //  sa place. Il constate un doublon et cite les lignes.
 // ============================================================
@@ -109,7 +109,7 @@ export function pruefeRegister(text) {
 
 /** Le message rendu à l'humain. Il cite ce qui est mesuré — le numéro,
  *  ses lignes, le plus haut numéro du registre — et RIEN de plus : quel
- *  numéro poser à la place est une décision de Wilfrid. */
+ *  numéro poser à la place est une décision de le propriétaire. */
 export function formatiereBefund(befund) {
   if (befund.ok) return `registre du Wortlaut : ${befund.registre.length} numeros, aucun doublon (le plus haut : ${befund.hoechste}).`;
   const lignes = befund.doublons.map(

@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 · ORDRE DE WILFRID — « rien ne doit être redondant » ;
+//  27.10.2026 · ORDRE DE LE PROPRIÉTAIRE — « rien ne doit être redondant » ;
 //  choix du jour : « Retirer l'ancien ». L'écran Wirtschaft (vue `defizit`)
 //  montrait sous lui l'ancienne Defizitanalyse (`DefizitTab`) : deux
 //  diagnostics de la même Baustelle. L'ancien n'est plus monté.

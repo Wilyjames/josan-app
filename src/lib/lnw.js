@@ -8,7 +8,7 @@
 //
 //  `docs/handbuch/leistungsnachweis/lnw-infrago-cockpit.html`,
 //  `lnw-fwd-cockpit.html`, `lnw-fsg-cockpit.html`, dans leur version corrigée
-//  par Wilfrid et régénérée au commit 3fd8085b. Ils PRIMENT sur le relevé
+//  par le propriétaire et régénérée au commit 3fd8085b. Ils PRIMENT sur le relevé
 //  `docs/UPDATES-13/D6-D11-lnw-matrices.md` et sur ce que la première écriture
 //  de ce fichier avait déduit des pièces. Clause 240 : « le système se
 //  programme sur ces manuels corrigés, pas sur leur version d'avant ».
@@ -24,7 +24,7 @@
 //  ① UN NACHWEIS PAR BAUSTELLE, POUR TOUT SON LEISTUNGSZEITRAUM (clause 237).
 //     Ce fichier découpait en périodes : « 1 à 7 jours = un brouillon, plus
 //     long = un LN par semaine ISO », avec une périodicité réglable chez le
-//     Kunde (demi-mois, mois). Wilfrid : « c est 1 par baustelle...si le
+//     Kunde (demi-mois, mois). le propriétaire : « c est 1 par baustelle...si le
 //     baustelle est sur plusieurs jours..c est 1 leistungsnachweis ». Il n'y a
 //     donc plus de découpe : `lnwPerioden` rend LE Leistungszeitraum, une
 //     seule entrée. Le réglage `periodizitaet` d'un Kunde se relit encore —
@@ -105,7 +105,7 @@ import { DAYS_S, isoDay, isoWeek, revDate } from "./dates.js";
 import { istEinsatz, zuschlaegeFuer, zuschlagPflicht, zuschlagRegelnAm, statusWirkung, ZUSCHLAG_DEF } from "./lohn.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. `leser.js` est pur :
 // ce fichier reste sans I/O, comme son en-tête le promet.
-import { karteOder } from "../modules/zeitbefund/leser.js"; /** 26.10.2026 · Wilfrid : « le ln se fait avec les heures qui sont sur le wochenplan..les istzeiten c est pour le lohn ». Le Leistungsnachweis ne lit plus l'Ist (ni `ist`, ni la carte du Zeitbefund) : ses heures sont celles du Wochenplan, à l'écran comme dans le planFolger. Les paramètres `ist`/`befund` restent acceptés et sont ignorés. */ export const LNW_LIEST_IST = false; /** 26.10.2026 — le réglage du Kunde qui relie le LN aux Istzeiten (désactivé par défaut). */ export const lnwMitIstzeiten = (kunde) => !!(kunde && kunde.lnwMitIstzeiten === true);
+import { karteOder } from "../modules/zeitbefund/leser.js"; /** 26.10.2026 · le propriétaire : « le ln se fait avec les heures qui sont sur le wochenplan..les istzeiten c est pour le lohn ». Le Leistungsnachweis ne lit plus l'Ist (ni `ist`, ni la carte du Zeitbefund) : ses heures sont celles du Wochenplan, à l'écran comme dans le planFolger. Les paramètres `ist`/`befund` restent acceptés et sont ignorés. */ export const LNW_LIEST_IST = false; /** 26.10.2026 — le réglage du Kunde qui relie le LN aux Istzeiten (désactivé par défaut). */ export const lnwMitIstzeiten = (kunde) => !!(kunde && kunde.lnwMitIstzeiten === true);
 import { funktionsCode } from "./funktionen.js";
 import { ZU_ERGAENZEN_TEXT, zuErgaenzenEintrag } from "./dokument/objekt.js";
 import {
@@ -146,7 +146,7 @@ export const HELFER_MARKE = "Arbeiter/Helfer: nicht im Leistungsnachweis";
 /** 08.10.2026 · Wortlaut 514 — LES HEURES DU PLAN AVERTISSENT, ELLES NE
  *  FERMENT PLUS LA PORTE. « tjrs presque la meme notification a chaque
  *  fois... je ne comprend pas ce qe ca veut dire » puis « corrige ca blok bcp »
- *  (Wilfrid, CEO, 08.10.2026). L'ancienne phrase (« Ein so markierter Entwurf
+ *  (le propriétaire, CEO, 08.10.2026). L'ancienne phrase (« Ein so markierter Entwurf
  *  geht nicht an den Auftraggeber ») disait un refus que personne n'avait
  *  demandé ; dans la ligne de la décision du 02.10 (une Pflichtangabe ouverte
  *  ne refuse plus la libération) et de la règle « refuser ou avertir », le
@@ -386,7 +386,7 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
   // c'est `zeitbefund/adapter.js#eKey` qui en est l'autorité depuis l'update
   // 17, et elle seule (n°323 : deux fabricants d'une clé finissent toujours
   // par diverger).
-  const mitIst = lnwMitIstzeiten(kunde); const istRec = mitIst ? karteOder(befund, { ist }).istFuer(e) : null; // 26.10.2026 — Wilfrid : « le Ln-vorbereitung doit suivre les heures mit ds le wochenplan..mais le ln manager peut les changer a sa guise...le istzeiten n a erstmal rien avoir avec..on doit peut etre ds la mesure du possible avoir un parametre qui verbunden ca avec les istzeit si on veut » — l'Ist n'entre que si le Kunde le demande (Kundenstammdaten)
+  const mitIst = lnwMitIstzeiten(kunde); const istRec = mitIst ? karteOder(befund, { ist }).istFuer(e) : null; // 26.10.2026 — le propriétaire : « le Ln-vorbereitung doit suivre les heures mit ds le wochenplan..mais le ln manager peut les changer a sa guise...le istzeiten n a erstmal rien avoir avec..on doit peut etre ds la mesure du possible avoir un parametre qui verbunden ca avec les istzeit si on veut » — l'Ist n'entre que si le Kunde le demande (Kundenstammdaten)
   const { e: eff, ist: istTranche } = istEinsatz(e, istRec);
 
   // — les heures —
@@ -395,7 +395,7 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
   // LEISTUNGSNACHWEIS. « la fonction Helfer ( correspondant a arbeiter (arb)
   // ne doit jamais entrer ou etre note...le mitarbeiter qui est arbeiter ou
   // helfer ne doit pas sortir dans le leistungsnachweis..son payement est deja
-  // pauschal et n est plus taxer » (Wilfrid). La règle se juge sur le CODE de
+  // pauschal et n est plus taxer » (le propriétaire). La règle se juge sur le CODE de
   // la première fonction (200 ARB, 225 ARB W), jamais sur un libellé, et elle
   // l'emporte sur la lettre posée à la main sur la Schicht : « jamais » est le
   // mot. La ligne ne bloque rien et ne demande rien : elle est hors du papier.
@@ -624,7 +624,7 @@ export function lnwZeilen(einsaetze, opt = {}) {
  *  montre le compte, le bouton le porte, le clic demande une confirmation,
  *  et le document garde sa marque `geplant` ligne par ligne pour le lecteur.
  *  Jusqu'au 08.10.2026 cette porte rendait `ok: false` avec la phrase
- *  « Ein so markierter Entwurf geht nicht an den Auftraggeber » ; Wilfrid :
+ *  « Ein so markierter Entwurf geht nicht an den Auftraggeber » ; le propriétaire :
  *  « corrige ca blok bcp ». */
 export const PLANZEITEN_STUFE = Object.freeze({ WARNEN: "warnen", FREI: "frei" });
 
@@ -689,7 +689,7 @@ function materialAnhang(material) {
  *  Wochenplan, `befund` pour une Ist-Zeit tranchée). Une valeur sans couche ne
  *  vaut pas preuve, et `feldSetzen` refuserait une couche inconnue.
  */
-// 22.10.2026 · ordre de Wilfrid (15 h 05, volet 1 — CENTRALISER) : `befund`
+// 22.10.2026 · ordre de le propriétaire (15 h 05, volet 1 — CENTRALISER) : `befund`
 // (la carte des Befunds) traverse jusqu'à `lnwZeile`, qui la consommait déjà
 // (Z3) sans jamais la recevoir d'ici. Le décompte du Lohn-Manager atteint
 // ainsi la feuille LNW — « le décompte commande … la feuille LNW … par

@@ -37,7 +37,7 @@ describe("note objective (composantes auto seulement)", () => {
     { quelle: "stellungnahme", delta: -5 },// ignoré par la note objective
   ];
   // ============================================================
-  //  05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation :
+  //  05.09.2026 — DÉCISION n°20 DE LE PROPRIÉTAIRE (S65), ≠ recommandation :
   //  « Ponctualité : PROPOSITION puis décision humaine. `puenktlichkeit`
   //  quitte AUTO_QUELLEN. »
   //

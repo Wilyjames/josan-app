@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX-FLOTTE · BUCHHALTUNG KRAFTSTOFF (complement 2 de Wilfrid, 12:15Z).
+//  HOTFIX-FLOTTE · BUCHHALTUNG KRAFTSTOFF (complement 2 de le propriétaire, 12:15Z).
 //  « un recapitulatif de TOUTES les depenses de carburant, avec analyse » :
 //  par semaine, mois, Mitarbeiter, Baustelle, vehicule et type (plan /
 //  punktuell / nicht zugeordnet) ; pour chaque semaine prevision + tolerance,

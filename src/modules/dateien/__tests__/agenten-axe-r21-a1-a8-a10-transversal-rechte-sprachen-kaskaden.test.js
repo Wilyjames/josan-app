@@ -73,7 +73,7 @@ describe("A1 · les droits du lieu", () => {
     }
     // Reglable comme les quatorze autres, et Q9 protege les trois qui reglent.
     expect(darfSchreiben("dateien", "material", { dateien: ["material"] })).toBe(true);
-    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1. Le Teamleiter GARDE son ecriture sur `dateien` (la cloture de sa reclamation LN en depend, roles.js l.1190-1196) — ce n est que sa case qui se decoche.
+    // 24.10.2026, ORDRE DE LE PROPRIÉTAIRE (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1. Le Teamleiter GARDE son ecriture sur `dateien` (la cloture de sa reclamation LN en depend, roles.js l.1190-1196) — ce n est que sa case qui se decoche.
     expect(unentziehbar("dateien")).toEqual(["master", "chefin"]);
     expect(darfSchreiben("dateien", "teamleiter"), "il ecrit toujours").toBe(true);
     expect(schreibRechteFehler("dateien", ["master", "chefin", "teamleiter", "lnb"])).toBe(null);
@@ -162,7 +162,7 @@ describe("A9 · ce que l'ecran tient deja, mesure sur sa source (le reste va a l
     // vérifiée nommément juste en dessous.
     //
     // 04.09.2026, RONDE DES AUDITS — TROISIÈME FORME, MÊME GARANTIE, ET ELLE
-    // EST PLUS FORTE. Règle de Wilfrid du 04.09 (13 h 30) : « avant un acte
+    // EST PLUS FORTE. Règle de le propriétaire du 04.09 (13 h 30) : « avant un acte
     // irréversible ou très important, la boîte demande "Bist du sicher ?" ET
     // DIT que c'est irréversible ». Les trois retraits qui n'avaient que leur
     // titre (audit A2-11, A2-12, A2-13) ont reçu texte, détail et okLabel — la
@@ -248,7 +248,7 @@ describe("A10 · orphelins et cascades", () => {
     // est trace.
     //
     // 05.09.2026 — CE BANC SE RESSERRE, IL NE SE DESARME PAS. La decision de
-    // Wilfrid du 05.09 (16 h) sur S77 (« Wenn eine Baustelle verschwindet »)
+    // le propriétaire du 05.09 (16 h) sur S77 (« Wenn eine Baustelle verschwindet »)
     // tranche la question que ce banc-ci ne posait pas : « les pieces d'un
     // chantier supprime passent `archiviert` au Datencenter ». Le tableau
     // d'impact du scenario l'ecrit deux fois — « 8 pieces lisibles, NON

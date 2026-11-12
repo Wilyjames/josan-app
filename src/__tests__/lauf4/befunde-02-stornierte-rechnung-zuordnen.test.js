@@ -180,7 +180,7 @@ describe("③ La porte `bestaetigen`, poussée avec une Rechnungs-Nr stornée", 
   it("TÉMOIN CONTRAIRE : la porte SAIT juger le mois clos — elle le note", async () => {
     const { abschlussRepository, ABSCHLUSS_KEY } = await import("../../modules/abschluss/repository.js");
     await S.sSet(ABSCHLUSS_KEY, { "2026-08": { monat: "2026-08", status: "geschlossen",
-      von: "Wilfrid", ts: new Date().toISOString() } });
+      von: "le propriétaire", ts: new Date().toISOString() } });
     expect(await abschlussRepository.istGeschlossen("2026-08")).toBe(true);
     const r = await rechnungRepository.bestaetigen({
       key: KASTEN, nr: NR, betrag: 337.80, akteur: AKTEUR, baustelle: BAUSTELLE,

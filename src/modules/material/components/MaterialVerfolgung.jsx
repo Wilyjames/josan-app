@@ -198,13 +198,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // ============================================================
   //  14.08 · DÉFAUT n°143 — LE TRANSFERT ÉTAIT ENFERMÉ DANS UN RAPPORT.
   //
-  //  Relevé par Wilfrid : « c'est une faute, pourquoi c'est à Bericht ? »
+  //  Relevé par le propriétaire : « c'est une faute, pourquoi c'est à Bericht ? »
   //  Le seul geste qui déplace physiquement du matériel d'un chantier à
   //  l'autre vivait sous « BERICHT JE BAUSTELLE (für Teamleitung &
   //  Geschäftsführung) » — un écran de LECTURE pour la direction — sous un
   //  « ⇄ » de deux pixels, sans libellé, collé à une puce de comptage.
   //
-  //  La preuve que c'était une faute : Wilfrid lui-même, qui a conçu l'app,
+  //  La preuve que c'était une faute : le propriétaire lui-même, qui a conçu l'app,
   //  cherchait l'Umbuchung dans « Bedarf aus der Historie ». Quand le
   //  propriétaire ne trouve pas sa propre fonction, elle est au mauvais endroit.
   //
@@ -779,7 +779,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       okLabel: tt("Weiter") });
     if (!a) return;
     // ============================================================
-    //  05.09.2026, S43 — L'ÉCRAN PROPOSE LE PORTEUR (ordre de Wilfrid).
+    //  05.09.2026, S43 — L'ÉCRAN PROPOSE LE PORTEUR (ordre de le propriétaire).
     //
     //  La perte ne nommait personne : le stock était soldé, l'homme restait
     //  comptable — ou, pire, c'est un AUTRE porteur de la même position que la
@@ -1520,7 +1520,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               // Le site de POSITION (l. ~305, n°261) tranche déjà
                               // ainsi, mot pour mot.
                               if(!(rueck>0))return toast&&toast(tt("Nichts mehr draußen — bereits zurückgebucht"),"warn");
-                              // 04.09.2026 (règle 1 de Wilfrid) — audit A2-34 :
+                              // 04.09.2026 (règle 1 de le propriétaire) — audit A2-34 :
                               // « Grund des Stornos? » ne POSAIT PAS de
                               // question de confirmation ; on demandait un
                               // motif pour un geste jamais annoncé. Le titre

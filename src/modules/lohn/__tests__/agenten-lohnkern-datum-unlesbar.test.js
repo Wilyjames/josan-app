@@ -2,7 +2,7 @@
 //  AGENT LOHNKERN · 03.09.2026 — LA SCHICHT DONT LA DATE NE SE LIT PAS
 //  N'ÉTAIT VUE PAR PERSONNE.
 //
-//  WILFRID TRANCHE (Q1) : « un Einsatz dont la date est ILLISIBLE (monday
+//  LE PROPRIÉTAIRE TRANCHE (Q1) : « un Einsatz dont la date est ILLISIBLE (monday
 //  cassé, tag absent) n'est plus invisible : il apparaît dans Lohn ▸ Klärung
 //  avec la mention "Datum unlesbar", pour que ses heures et ses euros soient
 //  vus par quelqu'un. La garde des dates (lib/dates.js rend null) reste telle

@@ -203,7 +203,7 @@ describe("S066-8 · une etape defaite ne garde pas son ancien oui", () => {
     //  evidente aurait re-valide la lage en silence. Je l avais donc mesure TEL
     //  QU IL ETAIT, en ecrivant : « le jour ou la maison change ce
     //  comportement, ce cas rougit et on vient le lire — c est voulu. »
-    //  **Wilfrid a tranche le 16.10.2026 : c est ce jour-la.** Les deux cas
+    //  **le propriétaire a tranche le 16.10.2026 : c est ce jour-la.** Les deux cas
     //  portent maintenant la regle.
     //
     //  LE CUL-DE-SAC : l aller reposait `kette.basis` sur la lage d APRES le

@@ -41,7 +41,7 @@ Vérifié sur six de ses couples, par le résolveur :
 | `.fns > .lbl` | absent, donc `auto` | la protection de CSS |
 | `.nc-rueck > .inp.nc-rueck-g` | `0` | le défaut, celui que les deux voient |
 
-**Le point qui tranche est le premier.** Son critère accuse encore `.drow > .grow`, c'est-à-dire exactement la ligne que Wilfrid a photographiée le matin même et que le Wortlaut 308 a réparée en lui posant un plancher. Un instrument qui ne voit pas qu'une réparation a eu lieu rougira éternellement sur du travail fait, et la seule façon de le faire taire serait de retirer le plancher.
+**Le point qui tranche est le premier.** Son critère accuse encore `.drow > .grow`, c'est-à-dire exactement la ligne que le propriétaire a photographiée le matin même et que le Wortlaut 308 a réparée en lui posant un plancher. Un instrument qui ne voit pas qu'une réparation a eu lieu rougira éternellement sur du travail fait, et la seule façon de le faire taire serait de retirer le plancher.
 
 ## Mes six, et pourquoi ce sont des candidats
 

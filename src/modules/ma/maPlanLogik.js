@@ -69,7 +69,7 @@ export function startZeit(uhrzeit) {
  *  geaendert (neu zu bestätigen) · ok (alles bestätigt) · leer (keine Schicht).
  * @returns {{art:string, anzahl:number, text:string, knopf:string|null}}
  */
-//  06.11.2026 · ORDRE DE WILFRID — « ça doit être eindeutig… compréhensible… ça doit être
+//  06.11.2026 · ORDRE DE LE PROPRIÉTAIRE — « ça doit être eindeutig… compréhensible… ça doit être
 //  Wochenplan bestätigen » : UN libellé, toujours le même. Et « après un update, en cliquant
 //  sur ce bouton, ce n'est que l'update qu'on bestätigt ». L'état « geändert » ne renvoie plus
 //  à « Ansehen » (03.11, 0b60cc9f6) : le même bouton confirme la ou les Schichten mises à jour

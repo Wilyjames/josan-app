@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · REVUE PROJEKTE — P-15 (décision de l'audit, TRANCHÉE selon la
-//  recommandation la plus prudente, délégation de Wilfrid du 10.11).
+//  recommandation la plus prudente, délégation de le propriétaire du 10.11).
 //  Aucun écran ne saisit `projekt.erloes`. Un Nachtrag de 500 € accordé et
 //  10 000 € consommés : « Marge gesichert: −9.500,00 € » en rouge — un chiffre
 //  faux présenté comme un fait. Tant que l'Erlös du projet n'est pas saisi :

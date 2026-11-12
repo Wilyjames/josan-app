@@ -1,7 +1,7 @@
 // ============================================================
 //  AGENT LN · 03.09.2026 — LE DÉPÔT D'UN NACHWEIS N'ENTRAIT PAS AU JOURNAL.
 //
-//  DÉCISION DE WILFRID (« corrige tout », 03.09.2026). La garde n°158 nommait
+//  DÉCISION DE LE PROPRIÉTAIRE (« corrige tout », 03.09.2026). La garde n°158 nommait
 //  DEUX portes pour ce module (liste BEKANNT) : `einreichen` et `entfernen`.
 //
 //  ÉTAT MESURÉ CE MATIN. `entfernen` a reçu sa trace au banc SPUR (A10, les

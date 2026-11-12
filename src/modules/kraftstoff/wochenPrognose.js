@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX-FLOTTE · LOT K-PROGNOSE (ordre de Wilfrid, 11.11.2026 ~12:05Z).
+//  HOTFIX-FLOTTE · LOT K-PROGNOSE (ordre de le propriétaire, 11.11.2026 ~12:05Z).
 //
 //  « le Kraftstoff-Manager anticipe la consommation previsible de la
 //  semaine » ; « par defaut, l adresse de la Baustelle = l adresse du

@@ -61,7 +61,7 @@ describe("team-3css · « Alle Mitarbeiter » monté dans l'onglet Team de la Di
     expect((src.match(/<KommTeam\b/g) || []).length).toBe(1);
     expect(src).toMatch(/<KommTeam[^>]*nurLesen=\{!!nurLesen\}/);
     expect(src).not.toMatch(/<AlleMitarbeiterKanal\b/);
-    // 09.11 (KOMM-12, Wilfrid : Postfach natif dans Team) : setMsgs n'est plus qu'un RELAIS vers KommTeam (paramètre + une prop),
+    // 09.11 (KOMM-12, le propriétaire : Postfach natif dans Team) : setMsgs n'est plus qu'un RELAIS vers KommTeam (paramètre + une prop),
     // jamais appelé ici ; toujours aucune diffusion (notificationsRepository, alleSenden) dans TeamChat.
     expect(src).not.toMatch(/notificationsRepository|alleSenden/);
     expect((src.match(/setMsgs/g) || []).length).toBe(3);

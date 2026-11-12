@@ -28,7 +28,7 @@ App.jsx 22520, styles.js 21440, roles.js 1901 lignes.
 `20261111111000`, `…1100`, `…1200`, `…1300`, `…1400`, `…1500`, `…1600`, `…1700`, `…1800`, `…1900`, `…1910`,
 `…1920` (P009-03 / P010-2), `…1930`, `…1940`, `…1950` + `…1960` (P082-1, à poser ensemble), `…1970` (P085-3).
 
-## Interrupteurs (tous AUS) — POUR WILFRID
+## Interrupteurs (tous AUS) — POUR LE PROPRIÉTAIRE
 
 `stammdaten_ma_fremd_ohne`, `verlauf_richtigstellung_recht`, `datei_name_eindeutig`, `stunden_ohne_plan_write`,
 `antraege_daten_nur_ansicht`, `ln_einreichen_streng`, `dispoprofile_fremd_fest`, `inaktiv_ohne_identitaet`,

@@ -30,7 +30,7 @@
 //     `DispoChatFaeden`) qui le recoivent mot pour mot. La prop retombait donc
 //     sur son defaut `null`, `darfSchreiben("kosten", drole, null)` sur la
 //     liste GRAVEE (roles.js : master, chefin, statistiker) — et la matrice de
-//     Stammdaten etait DECORATIVE sur ces quatre ecrans, quoi que Wilfrid y
+//     Stammdaten etait DECORATIVE sur ces quatre ecrans, quoi que le propriétaire y
 //     decoche. C'est la cellule « le droit retire agit A L'ECRAN » du tableau
 //     d'impact, et c'est aussi pourquoi le mesureur a lu neuf selecteurs armes
 //     ET zero chip « ↺ » : `nbResetChips=0` n'etait pas la preuve du retrait,
@@ -74,7 +74,7 @@ const KI = readFileSync(
  *  ici pour que le banc juge la VALEUR qui voyage, pas seulement le texte. */
 const ausApp = (data) => (data && data.stammdaten && data.stammdaten.schreibrechte) || null;
 
-// La surcharge que Wilfrid pose en decochant « statistiker » sur la ligne
+// La surcharge que le propriétaire pose en decochant « statistiker » sur la ligne
 // « Kosten-Zuordnung » : master + chefin restent (unentziehbar, Q9).
 const OHNE_STATISTIKER = { kosten: ["master", "chefin"] };
 
@@ -105,7 +105,7 @@ const rendu = (schreibRechte) => renderToStaticMarkup(createElement(KostenInvent
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 // ============================================================
@@ -138,7 +138,7 @@ describe("① S59 — le seul hote de StatistikBereich passe les Schreibrechte",
 //  ② LA VALEUR QUI VOYAGE — ce que l'ecran fait de ce que l'hote lui donne
 // ============================================================
 describe("② S59 — la prop est le SEUL arbitre entre la liste gravee et la matrice", () => {
-  it("l'expression d'App.jsx rend la surcharge quand Wilfrid l'a posee, `null` sinon", () => {
+  it("l'expression d'App.jsx rend la surcharge quand le propriétaire l'a posee, `null` sinon", () => {
     expect(ausApp({ stammdaten: { schreibrechte: OHNE_STATISTIKER } })).toEqual(OHNE_STATISTIKER);
     // Aucune surcharge enregistree : la maison retombe sur son standard —
     // jamais sur « personne » (doctrine de la porte voisine).

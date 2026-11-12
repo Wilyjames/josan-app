@@ -2,7 +2,7 @@
 //  F1 · 30.09.2026 — ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER
 //  (Wortlaut 260).
 //
-//  CE QUE WILFRID A DIT : « Oui, tous (Recommandé) » — Checkliste, Kontrolle
+//  CE QUE LE PROPRIÉTAIRE A DIT : « Oui, tous (Recommandé) » — Checkliste, Kontrolle
 //  et LNW ; Einsatzleitung, SA, Lagerist et Sakra signent chacun depuis leur
 //  compte, le client sur l'appareil de la Sakra — puis « mais on doit aussi
 //  pouvoir signer sur la version papier ».

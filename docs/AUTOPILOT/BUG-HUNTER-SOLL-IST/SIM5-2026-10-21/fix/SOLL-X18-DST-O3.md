@@ -2,7 +2,7 @@
 
 **Ligne** O3 (Opus 5) · **branche** `sim5/korrektur-o3` · **21.10.2026, 22 h 10 (Berlin)**
 Répond aux **deux entrées `ROUTAGE.jsonl` d'O2 vers O3**, nées de la décision de
-Wilfrid (`CONSIGNES-SIM5.md` §0 bis) qui ferme `SOLL-TO-DECIDE-X18-DST-01` — le
+le propriétaire (`CONSIGNES-SIM5.md` §0 bis) qui ferme `SOLL-TO-DECIDE-X18-DST-01` — le
 dossier que cette ligne avait rendu sans écrire une ligne de code.
 
 > « Tranche en heures écoulées : la nuit du 25.10 compte le temps réellement

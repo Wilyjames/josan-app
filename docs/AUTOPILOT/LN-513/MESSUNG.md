@@ -1,6 +1,6 @@
 # Wortlaut 513 · la signature du Bauüberwacher la plus simple possible (08.10.2026)
 
-Les mots de Wilfrid, 16 h 40 : « la signature du  bauüberwacher doit etre le plus simple possible...corrige stp et integre tout.. ». Lu avec 448, 475 (le document en pleine taille au moment de signer), 507 (le défilement au téléphone, le lecteur) et 510 (le geste de signature toujours visible, la ligne du Mitarbeiter).
+Les mots de le propriétaire, 16 h 40 : « la signature du  bauüberwacher doit etre le plus simple possible...corrige stp et integre tout.. ». Lu avec 448, 475 (le document en pleine taille au moment de signer), 507 (le défilement au téléphone, le lecteur) et 510 (le geste de signature toujours visible, la ligne du Mitarbeiter).
 
 ## Le banc
 
@@ -49,7 +49,7 @@ i18n : neuf phrases en cinq langues (scripts/smart/i18n-lot-513.json, par i18n-e
 
 ## Décisions (456), avec leur motif
 
-Ce qui reste du mode client : la session figée, le verrou de l'appareil pendant le pad (un rechargement retombe sur `KundenModusSperre`, pas sur la Mappe), le masquage (le lecteur est un voile plein écran, opaque aussi au bureau), l'écriture par la même porte avec « auf dem Gerät des Sakra ». Ce qui part du chemin : l'écran du Kundenmodus avec ses trois choix et la sortie par mot de passe. Motif : la Sakra est à côté, le geste dure un trait, et c'est cette sortie que Wilfrid a nommée trop longue ; le ✕ du lecteur rend l'appareil sans signature. « Korrektur anfordern » et « Auf Papier » restent des gestes de la Sakra sur son écran (ils y existent déjà). L'écran KundenModus.jsx et le verrou après rechargement restent en place.
+Ce qui reste du mode client : la session figée, le verrou de l'appareil pendant le pad (un rechargement retombe sur `KundenModusSperre`, pas sur la Mappe), le masquage (le lecteur est un voile plein écran, opaque aussi au bureau), l'écriture par la même porte avec « auf dem Gerät des Sakra ». Ce qui part du chemin : l'écran du Kundenmodus avec ses trois choix et la sortie par mot de passe. Motif : la Sakra est à côté, le geste dure un trait, et c'est cette sortie que le propriétaire a nommée trop longue ; le ✕ du lecteur rend l'appareil sans signature. « Korrektur anfordern » et « Auf Papier » restent des gestes de la Sakra sur son écran (ils y existent déjà). L'écran KundenModus.jsx et le verrou après rechargement restent en place.
 
 Aucun Ansprechpartner connu : le champ est vide, le bouton « Fertig » dit « Zuerst den Namen des Bauüberwachers eintragen », rien n'est inventé. L'Ansprechpartner du Kasten n'est pas tenu pour le Bauüberwacher (KONTROLLE_GRUENDE le dit) : il est PROPOSÉ et le nom enregistré est celui du champ au moment de « Fertig ».
 

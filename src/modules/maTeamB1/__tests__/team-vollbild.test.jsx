@@ -1,4 +1,4 @@
-// MA-13 · 09.11.2026 — TEAM MA EN PLEIN ÉCRAN AU BUREAU (Wilfrid : « il faut également le vollbild modus »).
+// MA-13 · 09.11.2026 — TEAM MA EN PLEIN ÉCRAN AU BUREAU (le propriétaire : « il faut également le vollbild modus »).
 //  ① au bureau (≥ 1024), le geste existe dans la liste ET dans l'en-tête du fil ; il pose <html data-ma-team-voll> ;
 //  ② Échap sort ; une feuille ouverte prend la touche d'abord (jamais de sortie surprise) ;
 //  ③ le choix tient pour la session de l'onglet (sessionStorage), pas au-delà ;

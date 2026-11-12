@@ -1,5 +1,5 @@
 // ============================================================
-//  G1 · DÉCISION DE WILFRID (09.11.2026) : « Lohn/Büro importe le
+//  G1 · DÉCISION DE LE PROPRIÉTAIRE (09.11.2026) : « Lohn/Büro importe le
 //  Rechnungsausgang chaque mois ».
 //  ① le geste du module Lohn : même lecteur, même question de remplacement
 //    (EXT-05) que FinanzenView ; un « non » n'écrit rien ; un classeur vide

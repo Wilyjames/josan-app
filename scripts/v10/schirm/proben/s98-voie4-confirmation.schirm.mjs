@@ -8,7 +8,7 @@
 //
 //  CE QUE LE CORRECTEUR A REPARE (repository.js, befehle.metier.js,
 //  UnterkunftHaeuser.jsx, logic.js) — DOCTRINE C1 CONFIRMEE (04.09,
-//  Wilfrid) : un lit deja pris n'est PAS un refus, c'est une ALERTE. Donc :
+//  le propriétaire) : un lit deja pris n'est PAS un refus, c'est une ALERTE. Donc :
 //    · le toast du 2e geste devient un toast DISTINCT (type 'warn'),
 //      nommant le lit, les dates et QUI dort deja la ;
 //    · une colonne « 🛏 Bett » neuve porte une puce rouge « ⚠ N doppelt »

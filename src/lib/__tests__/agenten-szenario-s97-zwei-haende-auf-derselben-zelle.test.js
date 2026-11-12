@@ -33,7 +33,7 @@
 //  CE QUE LE BANC NE PROUVE PAS, et le scénario le demandait : L'AUTEUR.
 //  `app_state` porte key/value/version/updated_at et aucune colonne d'auteur
 //  (baseline 20260717000000, l.97). Nommer « qui a écrit » exige une
-//  migration — un geste de Wilfrid. Rendu dans `offen`, pas maquillé.
+//  migration — un geste de le propriétaire. Rendu dans `offen`, pas maquillé.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -75,7 +75,7 @@ describe("① S97 · le conflit se dit en phrases, jamais en clefs de magasin", 
       expect(satz.split(" ").length, `« ${g} » : au moins cinq mots`).toBeGreaterThan(4);
     }
     // Le conflit nomme le fait — quelqu'un d'autre a écrit — et, depuis le
-    // 22.10 (Wilfrid : « tout automatiquement, sans OK »), ce qui va se passer :
+    // 22.10 (le propriétaire : « tout automatiquement, sans OK »), ce qui va se passer :
     // la saisie est fusionnée et envoyée seule. C'est la cellule « dit en clair ».
     expect(haltGrundSatz("kollision")).toMatch(/gespeichert/);
     expect(haltGrundSatz("kollision")).toMatch(/automatisch zusammengeführt und gesendet/);

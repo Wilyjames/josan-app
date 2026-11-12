@@ -72,7 +72,7 @@ async function spure(e) {
 // ============================================================
 //  05.09.2026 · S45 — « LE DROIT RETIRÉ AGIT SUR LA SESSION VIVANTE,
 //  ÉCRAN **ET** RÉSEAU ». La cellule « Rollen & droits » du scénario, mot
-//  pour mot : « Wilfrid, en master, retire à Silke Adam le droit d'écriture
+//  pour mot : « le propriétaire, en master, retire à Silke Adam le droit d'écriture
 //  `fuhrpark` PENDANT SA SESSION VIVANTE. Adam, sans se reconnecter, voit le
 //  bouton disparaître et le refus s'afficher AU RÉSEAU AUSSI. » Valeur
 //  attendue : « bouton absent + refus serveur ».
@@ -313,7 +313,7 @@ const kv = {
         ? `Fahrzeug wurde inzwischen ${wer} zugeordnet — bitte neu laden und erneut wählen`
         : "Fahrzeug wurde inzwischen freigegeben — bitte neu laden und erneut wählen");
     }
-    // DÉCISION WILFRID 07.08 (JOSAN-P1-033) : pas de Zuordnung sans permis
+    // DÉCISION LE PROPRIÉTAIRE 07.08 (JOSAN-P1-033) : pas de Zuordnung sans permis
     // valable — même verrou que la Zuordnung par période et que la remise
     // des clés. Retirer (neuId null) reste toujours permis.
     if (neuId) {
@@ -411,7 +411,7 @@ const kv = {
     if (fehler) throw new Error(fehler);
     const f = S.fahrzeuge.find((x) => x.id === fahrzeugId);
     if (!f) throw new Error("Fahrzeug nicht gefunden");
-    // DÉCISION WILFRID 07.08 (JOSAN-P1-033) — le point avait été posé puis
+    // DÉCISION LE PROPRIÉTAIRE 07.08 (JOSAN-P1-033) — le point avait été posé puis
     // retiré, et lui soumis : il a tranché « oui ». La Zuordnung est donc
     // BLOQUÉE quand le permis manque, a expiré ou n'est pas fahrbereit —
     // même verrou que la remise des clés (`protokollSpeichern`, uebernahme).
@@ -648,7 +648,7 @@ const kv = {
         meldungVon: clean(ereignis.meldungVon) || clean(ereignis.wer) || null,
         meldungMaId: ereignis.meldungMaId || null }
       : {};
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par le propriétaire) — UN DOUBLE
     // ENVOI N'EST PAS DEUX EVENEMENTS DE VEHICULE. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
     // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux declarations d'une panne a 450 EUR posaient 2 evenements, 900 EUR, au recap du vehicule.
@@ -747,7 +747,7 @@ const kv = {
     // 17.09.2026 (Gate Sweep (7)) — la meme ligne de cout, reposee telle
     // quelle, n'est pas un second cout : ni ecriture, ni ligne de Verlauf.
     if (alt && JSON.stringify({ ...alt, ...felder }) === JSON.stringify(alt)) return alt;
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par le propriétaire) — UN DOUBLE
     // ENVOI N'EST PAS DEUX COUTS, ET LA GARDE DU DESSUS NE POUVAIT PAS LE DIRE.
     // Elle est armee par l'id : elle tient sur une MODIFICATION rejouee et reste
     // inerte sur une CREATION, le seul chemin qu'un double clic emprunte. Mesure
@@ -827,7 +827,7 @@ const kv = {
       versicherungsnummer:clean(v.versicherungsnummer),von:v.von||null,bis:v.bis||null,
       beitrag:Number(v.beitrag)||0,status:clean(v.status)||"aktiv",beitragBisJanuar:Number(v.beitragBisJanuar)||0,
       statusBisJanuar:clean(v.statusBisJanuar)||null,quelle:clean(v.quelle)||"App"};
-    // 15.10.2026 · D-IDEM, forme (a) tranchee par Wilfrid le 14.10.2026 — UNE
+    // 15.10.2026 · D-IDEM, forme (a) tranchee par le propriétaire le 14.10.2026 — UNE
     //  POLICE ENVOYEE DEUX FOIS EST UNE SEULE POLICE.
     //
     //  CE QUE CA COUTAIT, ET C'EST DE L'ARGENT : `beitrag` est la PRIME, et la
@@ -1093,7 +1093,7 @@ const kv = {
     await fuehrerscheinInsZiel(maId, neu); await sSet(FUHRPARK_KEY, { ...S, fuehrerscheine: { ...(S.fuehrerscheine || {}), [maId]: neu } });   // 27.10 : d'abord AU LIEU (sonder.fuehrerschein_pflegen) ; l'ancienne fiche suit, lisible
     // 03.09.2026 — dette des écritures muettes (n°158). CE champ est le verrou
     // de tout le module : `zuordnen`, la Zuordnung par période et la remise des
-    // clés refusent sur lui (décision Wilfrid 07.08, JOSAN-P1-033). Repousser
+    // clés refusent sur lui (décision le propriétaire 07.08, JOSAN-P1-033). Repousser
     // `gueltigBis` d'un an, c'est rouvrir ces trois portes — la date d'avant,
     // celle d'après et QUI a contrôlé le papier doivent rester lisibles.
     await spure({ aktion: "fuehrerschein_gesetzt", ref: maId,
@@ -1120,7 +1120,7 @@ const kv = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!fahrzeugId || !S.fahrzeuge.some((f) => f.id === fahrzeugId)) throw new Error("Fahrzeug wählen");
     if (!dateiId) throw new Error("Datei ist Pflicht");
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX PIECES AU DOSSIER.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par le propriétaire) — UN DOUBLE ENVOI N'EST PAS DEUX PIECES AU DOSSIER.
     // Mesure du banc rouge : deux departs du meme depot posaient 2 lignes dans `dokumente`
     // pour UN seul fichier, et le dossier du vehicule montrait la piece deux fois.
     // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
@@ -1183,7 +1183,7 @@ const kv = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX DEMANDES DE VEHICULE.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par le propriétaire) — UN DOUBLE ENVOI N'EST PAS DEUX DEMANDES DE VEHICULE.
     // Mesure du banc rouge : deux departs du meme clic posaient 2 demandes et faisaient sonner
     // le `dispo:fuhrpark` DEUX FOIS pour une seule voiture reclamee.
     // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
@@ -1288,7 +1288,7 @@ const kv = {
     // l'uebernahme ; la Ruckgabe n'en avait aucune, et la l. « mitarbeiterId:
     // ... : null » liberait le vehicule sans une question. Un tiers scannait le
     // QR (self-service, sans le Fuhrpark-Manager) et la voiture changeait de
-    // main au dossier. DECISION WILFRID : « seul le conducteur courant ou le
+    // main au dossier. DECISION LE PROPRIÉTAIRE : « seul le conducteur courant ou le
     // role Fuhrpark peut signer la Rueckgabe » — appliquee mot pour mot.
     if (p.art === "rueckgabe" && fz.mitarbeiterId
       && !schreibRollen("fuhrpark", null).includes(clean(p.rolle))   // W4 · 27.10.2026 : `schreiben.fuhrpark` vivant
@@ -1441,7 +1441,7 @@ const kv = {
     const fz = S.fahrzeuge.find((f) => f.id === fahrzeugId);
     if (!fz) throw new Error("Fahrzeug wählen");
     if (!clean(beschreibung)) throw new Error("Beschreibung der Panne ist Pflicht");
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX PANNES.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par le propriétaire) — UN DOUBLE ENVOI N'EST PAS DEUX PANNES.
     // Mesure du banc rouge : deux departs du meme signalement posaient 2 evenements dans
     // `ereignisse` — donc deux cycles qui finissent chacun par une facture.
     // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi

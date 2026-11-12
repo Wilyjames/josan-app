@@ -1,6 +1,6 @@
 // ============================================================
 //  06.11.2026 · Fenêtre DESIGN — « Profil wählen » (concept validé par
-//  Wilfrid, maquettes 4). ① chaque rôle de la matrice a son icône au trait,
+//  le propriétaire, maquettes 4). ① chaque rôle de la matrice a son icône au trait,
 //  l'émoji reste le repli ; ② le dernier mot du titre en or, sans mot
 //  nouveau ; ③ ProfilWahl porte le logo, les icônes, le titre, la feuille —
 //  et RIEN N'EST ENLEVÉ (familles, Akte, Abmelden sur onHome, animation).

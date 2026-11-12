@@ -22,7 +22,7 @@ import { EVENTLOG_KEY, logEreignis, verlaufListe, verlaufArchiv, setVerlaufAkteu
   from "../../../lib/verlauf.js";
 import { VERLAUF_FENSTER_MAX, eintraegeAnzeige, fensterVoll } from "../zaehler.js";
 
-const MASTER = { name: "Wilfrid", rolle: "master" };
+const MASTER = { name: "le propriétaire", rolle: "master" };
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];

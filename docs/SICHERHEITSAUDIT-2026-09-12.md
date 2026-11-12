@@ -1,6 +1,6 @@
 # Audit de sécurité, 12.09.2026
 
-Demande de Wilfrid : « prüfen tout les lücke de l application, faire un audit complet
+Demande de le propriétaire : « prüfen tout les lücke de l application, faire un audit complet
 pour rendre l'application inhackable, fermer tout ce qui la rendrait pénétrable ».
 
 Un mot de cadrage avant tout. « Inhackable » n'est pas un état qui existe. Ce
@@ -93,7 +93,7 @@ le montage sanctionné par le tribunal régional de Munich I le 20.01.2022
 (3 O 17493/20). Sur un outil ouvert chaque matin par soixante-neuf personnes, la
 répétition compte autant que le principe.
 
-Correctif, sur décision de Wilfrid : la police est hébergée sur notre domaine,
+Correctif, sur décision de le propriétaire : la police est hébergée sur notre domaine,
 version variable, deux alphabets, 133 Ko au total. Mesure après déploiement sur
 le staging : Inter chargée, **zéro requête vers Google ou gstatic**, aucune
 violation de CSP.
@@ -257,8 +257,8 @@ colonne du rôle, l'escalade de privilège est possible.
 
 | Constat | Correctif | Où il en est |
 | --- | --- | --- |
-| 3.1 Deux tables sans RLS | Migration écrite | **Attend l'application par Wilfrid** |
-| 3.2 Privilèges par défaut | Même migration | **Attend l'application par Wilfrid** |
+| 3.1 Deux tables sans RLS | Migration écrite | **Attend l'application par le propriétaire** |
+| 3.2 Privilèges par défaut | Même migration | **Attend l'application par le propriétaire** |
 | 3.3 En-têtes absents | `public/_headers` | En production, huit en-têtes vérifiées |
 | 3.4 Police chez Google | Hébergement local | En production, zéro requête tierce |
 | 3.5 Mot de passe à six | Plancher à dix | En production côté écran |

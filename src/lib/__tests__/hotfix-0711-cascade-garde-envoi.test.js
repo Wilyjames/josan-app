@@ -1,5 +1,5 @@
 // ============================================================
-//  07.11.2026 · ORDRE DE WILFRID (hotfix prod) — « la modification sans
+//  07.11.2026 · ORDRE DE LE PROPRIÉTAIRE (hotfix prod) — « la modification sans
 //  Plan senden ne doit pas enlever ce qui était déjà là au préalable ».
 //  Constat prod : le 06.11 au soir, une modification de Baustelle (cascade)
 //  a effacé les 24 envois de la KW45 (state:wa) → la semaine en cours a

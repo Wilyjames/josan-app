@@ -55,7 +55,7 @@ export const RECHT_ART = Object.freeze({ FUNKTION: "funktion", PROFIL: "profil",
 //  08.10.2026 · Wortlaut 510 — LA LIGNE DU MITARBEITER EST UNE ZONE.
 //
 //  « On ne peut tjts pas unterschreiben...regarde a l ecran..ce n est pas
-//  possible. Il ya pas d ecran » (Wilfrid, CEO, 14 h 56, capture d'un vrai
+//  possible. Il ya pas d ecran » (le propriétaire, CEO, 14 h 56, capture d'un vrai
 //  compte Mitarbeiter en production, sur un Tagesnachweis FSG).
 //
 //  LA CAUSE MESURÉE (banc wortlaut-510, l'état de la capture reproduit sur le
@@ -349,7 +349,7 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
       empfangAm: schon.empfangAm || null, name: schon.name || null,
     });
   }
-  // 02.10.2026 — DÉCISION DE WILFRID : « tout ne doit pas être complet pour
+  // 02.10.2026 — DÉCISION DE LE PROPRIÉTAIRE : « tout ne doit pas être complet pour
   // aller faire signer… dès que le LN-Manager freigeben, ça doit être
   // considéré comme complet ». Une obligation encore ouverte bloque donc la
   // signature TANT QUE la version n'est pas libérée ; libérée, c'est le

@@ -189,7 +189,7 @@ export function lagerwert(material = {}) {
  *  rendu 40,00 €. Les positions portaient quand même 100,00 € chacune —
  *  65,00 € facturés à deux chantiers et déjà rentrés en caisse.
  *
- *  DÉCISION DE WILFRID (05.09, 22 h) : « quand un Beleg est contrôlé, c'est le
+ *  DÉCISION DE LE PROPRIÉTAIRE (05.09, 22 h) : « quand un Beleg est contrôlé, c'est le
  *  montant CONTRÔLÉ (le Beleg accepté, plus ou moins la Belegdifferenz —
  *  décision 7) qui descend au chantier ; sans Beleg contrôlé, l'avance reste
  *  la valeur provisoire et le dit. »

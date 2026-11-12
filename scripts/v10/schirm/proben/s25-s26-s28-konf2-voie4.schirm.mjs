@@ -1,7 +1,7 @@
 // ============================================================
 //  05.09.2026 (KONF2) — voie4 (Sonnet, MESUREUR) · CONFIRMATION A L'ECRAN
 //  des lignes repariert[] de S25 (2 lignes), S26 (2 lignes ecran + 1 sans
-//  surface), S28 (2 lignes ecran + 1 sans surface) — ordre de Wilfrid
+//  surface), S28 (2 lignes ecran + 1 sans surface) — ordre de le propriétaire
 //  (05.09 19h50) : on NE REJOUE PAS le scenario, on NE LIT PAS le tableau
 //  d'impact entier. Chaque acte ci-dessous construit UNIQUEMENT la
 //  situation minimale qui declenche LA ligne reparee, et lit LA cellule
@@ -40,7 +40,7 @@
 //    · Un Antrag Tausch de MA2-V4 nommant MA4-V4 (S28 item 2).
 //  Troupe/comptes NON rendus en fin de sonde (partages, doctrine de la
 //  vague — meme regle que s25-27-36-voie2-jouer.schirm.mjs et consorts) ;
-//  note precise dans bilan_voie4 de ce qui reste a nettoyer si Wilfrid le
+//  note precise dans bilan_voie4 de ce qui reste a nettoyer si le propriétaire le
 //  veut. p-rolle-mitarbeiter n'est QUE lu (jamais ecrit, jamais relie).
 // ============================================================
 import { readFileSync } from "node:fs";
@@ -307,7 +307,7 @@ async function seConnecterComme(page, o, cle, email, motDePasse) {
 export const probe = {
   nom: "s25-s26-s28-konf2-voie4",
   braucht: "sitzung",
-  origine: "Ordre Wilfrid 05.09 19h50 — confirmation ecran des lignes repariert[] de S25.fix.json (2026-09-05/25.fix.json), S26.fix.json (2026-09-04/S26.fix.json), 28.fix.json (2026-09-04/28.fix.json). Lot voie4.",
+  origine: "Ordre le propriétaire 05.09 19h50 — confirmation ecran des lignes repariert[] de S25.fix.json (2026-09-05/25.fix.json), S26.fix.json (2026-09-04/S26.fix.json), 28.fix.json (2026-09-04/28.fix.json). Lot voie4.",
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
     const maison = await aufDerMaison(page, o);

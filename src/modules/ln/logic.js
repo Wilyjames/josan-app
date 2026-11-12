@@ -131,12 +131,12 @@ export function lnFehltGesamt({ weeks = [], heute = new Date() } = {}) {
 }
 
 // ============================================================
-//  07.11.2026 · LOT « ln-nur-bestaetigt » — DÉCISION DE WILFRID (via B.design
+//  07.11.2026 · LOT « ln-nur-bestaetigt » — DÉCISION DE LE PROPRIÉTAIRE (via B.design
 //  8hnv / 1bq3 / eii0, B w1zj) : un Leistungsnachweis n'est demandé QUE pour
 //  une Schicht GEARBEITET ET BESTÄTIGT. Remplace, pour le LN seulement :
 //    · Wortlaut 55 (04.08) « seul Storniert sort du circuit LN » — l'Ausfall
 //      (bezahlt, unbezahlt, offen) en sort aussi : elle n'a pas été
-//      travaillée (règle de Wilfrid ; À CONFIRMER par lui, RENDU) ;
+//      travaillée (règle de le propriétaire ; À CONFIRMER par lui, RENDU) ;
 //    · la CORRECTION 08.08 « unbestaetigt reste dedans » — une Schicht non
 //      confirmée n'est plus demandée : elle se liste « nicht möglich » avec
 //      sa raison, et revient d'elle-même dès qu'elle est confirmée.

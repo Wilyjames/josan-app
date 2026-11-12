@@ -31,7 +31,7 @@
 //
 //  Dans la nuit du 02 au 03.09, 32 agents de mesure ont relevé 245
 //  défauts (73 graves confirmés, registre K-1452..K-1524 ; le dossier des
-//  règles K-1525 est clos par K-1542, Wilfrid ayant retenu toutes les
+//  règles K-1525 est clos par K-1542, le propriétaire ayant retenu toutes les
 //  recommandations), puis 45 agents de réparation en ont réparé la
 //  quasi-totalité — le bilan est dans docs/AUTOPILOT/V10/AGENTEN-BILAN-
 //  2026-09-02.md. Cette sonde ne figurait dans aucune de leurs listes :

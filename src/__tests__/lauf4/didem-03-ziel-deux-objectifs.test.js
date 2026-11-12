@@ -14,7 +14,7 @@
 //  compte les objectifs de la période. Un objectif posé deux fois pèse deux
 //  fois dans ce taux : atteint une fois, il montre 50 % au lieu de 100 %.
 //
-//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. le propriétaire a tranché la FORME
 //  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
 //  La porte prend la clef de l'envoi (`src/modules/koordination/repository.js:835`) et rend
 //  l'écriture déjà faite quand la clef a déjà été vue — sans erreur rendue à

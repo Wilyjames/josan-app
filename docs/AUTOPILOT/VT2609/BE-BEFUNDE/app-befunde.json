@@ -322,7 +322,7 @@
  {
   "profil": "verwaltung",
   "datei": "src/legacy/App.jsx:1979-1981 et 3442-3443 (EIGENE_VERLAUF_DOMAENEN)",
-  "befund": "Le journal filtre de la Verwaltung ne porte que verwaltung, antraege et dateien. Ses deux ecritures les plus lourdes de consequence — « Mitarbeiter entfernt » (irreversible, cascade sur six modules) et « Sperrregel geaendert » (peut bloquer tout un effectif d un clic) — vivent dans le domaine stammdaten et ne lui sont donc JAMAIS relisibles : seul le Verlauf global, qu elle n a pas, les montrerait. Un profil ne peut pas relire ce qu il vient de faire de plus grave. Le document le range en « Bords » ; c est un manque de conception, pas un defaut de code, et il appartient a Wilfrid."
+  "befund": "Le journal filtre de la Verwaltung ne porte que verwaltung, antraege et dateien. Ses deux ecritures les plus lourdes de consequence — « Mitarbeiter entfernt » (irreversible, cascade sur six modules) et « Sperrregel geaendert » (peut bloquer tout un effectif d un clic) — vivent dans le domaine stammdaten et ne lui sont donc JAMAIS relisibles : seul le Verlauf global, qu elle n a pas, les montrerait. Un profil ne peut pas relire ce qu il vient de faire de plus grave. Le document le range en « Bords » ; c est un manque de conception, pas un defaut de code, et il appartient a le propriétaire."
  },
  {
   "profil": "verwaltung",

@@ -21,7 +21,7 @@
    "konto": "p-rolle-master"
   },
   "eingabe": {
-   "akteur": "Wilfrid Nya",
+   "akteur": "le propriétaire",
    "rolle": "master",
    "basis": {
     "art": "rest",
@@ -41,7 +41,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : Débrancher la démo globale : le drapeau app:demoglobal retombe à aktiv:false et chacun retrouve aussitôt le monde RÉEL, resté intact (la démo n'a jamais écrit que des clés demo:, jamais le réel). L'espace demo: n'est PAS vidé ici : il reste en place, prêt à être rephotographié au prochain branchement (le vidage véritable vit dans demoRaumLeeren, appelé seulement par werksReset). Rien n'est supprimé par ce geste ; il arrête seulement de rediriger les lectures/écritures vers la copie. (global.globalDemoDeaktivieren), passage du geste"
+  "text": "le propriétaire : Débrancher la démo globale : le drapeau app:demoglobal retombe à aktiv:false et chacun retrouve aussitôt le monde RÉEL, resté intact (la démo n'a jamais écrit que des clés demo:, jamais le réel). L'espace demo: n'est PAS vidé ici : il reste en place, prêt à être rephotographié au prochain branchement (le vidage véritable vit dans demoRaumLeeren, appelé seulement par werksReset). Rien n'est supprimé par ce geste ; il arrête seulement de rediriger les lectures/écritures vers la copie. (global.globalDemoDeaktivieren), passage du geste"
  },
  "varianten": [
   {

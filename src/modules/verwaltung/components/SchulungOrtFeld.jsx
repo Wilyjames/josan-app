@@ -1,7 +1,7 @@
 // ============================================================
 //  23.10.2026 · LE LIEU D'UNE SCHULUNG — un champ facultatif, et il voyage.
 //
-//  Ordre de Wilfrid §0 bis (780b40e76) : l'avis au Mitarbeiter porte « la
+//  Ordre de le propriétaire §0 bis (780b40e76) : l'avis au Mitarbeiter porte « la
 //  date, LE LIEU et l'intitulé ». Ma mesure (e8e323d2d) avait trouvé que le
 //  modèle ne portait NI lieu NI heure : l'avis ne pouvait donc pas annoncer un
 //  lieu, faute d'un endroit où l'écrire.

@@ -43,7 +43,7 @@ import { ABLEHNUNG_GRUENDE, grundLabel } from "../../modules/ln/management.js";
 import { istLeistungsnachweisVorlage, istLnwVorlage, LNW_VORLAGE_ID } from "../lnwVordruck.js";
 
 /** Les six derniers — le nombre du §4. C'est un PARAMÈTRE, pas une loi :
- *  Wilfrid peut le changer (rapport S6, `offen`). */
+ *  le propriétaire peut le changer (rapport S6, `offen`). */
 export const FENSTER = 6;
 /** En dessous, l'app compte et ne conclut pas (mission S6, ②). */
 export const MINDEST_FAELLE = 3;

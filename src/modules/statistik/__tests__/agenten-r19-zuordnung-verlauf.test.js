@@ -23,7 +23,7 @@
 //  ET UNE SECONDE FUITE, mesurée dans le même texte : sous `dualSchreiben()`,
 //  la Zuordnung MANUELLE partait au serveur sans son chantier — le nom choisi
 //  par l'homme n'atteignait jamais la RPC. RÉPARÉE le 02.09.2026 (décision de
-//  Wilfrid, les 245) : le repository envoie désormais `r.baustelle`, ce que le
+//  le propriétaire, les 245) : le repository envoie désormais `r.baustelle`, ce que le
 //  KV vient d'écrire. La garde de régression ④ est donc un `it` ordinaire.
 //
 //  CE QUI EST MESURÉ ICI : le TEXTE de la source (test de CHAÎNE), parce que
@@ -86,7 +86,7 @@ describe("R19 · la porte Statistik et son journal (étalon n°273)", () => {
     expect(fn).toContain("logEreignis");
   });
 
-  // ---------- RÉPARÉ — 02.09.2026, décision de Wilfrid, les 245 ----------
+  // ---------- RÉPARÉ — 02.09.2026, décision de le propriétaire, les 245 ----------
   it("④ la Zuordnung manuelle part au serveur AVEC sa Baustelle", () => {
     const rpcRegion = region(REPO, 'rpc("kosten_zuordnung_manuell"', "return r;");
     // L'homme a choisi « Karlsruhe Gbf » : la RPC reçoit ce que le KV vient

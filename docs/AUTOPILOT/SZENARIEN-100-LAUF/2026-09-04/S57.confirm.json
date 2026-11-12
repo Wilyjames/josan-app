@@ -23,6 +23,6 @@
   "console": "4 erreurs console absorbees (net::ERR_INTERNET_DISCONNECTED sur /rest/v1/profiles) — consequence ATTENDUE du setOfflineMode(true) pose par la sonde elle-meme pour rejouer le veilleur, jamais un defaut produit (meme lecture que S57 d'origine et que S85.confirm.json)",
   "gesaet": [],
   "sol_rendu": "aucun semis, aucune ecriture serveur. La sonde se deconnecte (Abmelden) en sortant, pour rendre le couloir de profil propre a un lauf suivant.",
-  "non_rejoue": "les 3 actions en file (Bestaetigung/Ausgabe QR/photo) hors ligne, le Stepper Kraftstoff hors ligne, le scan QR et la photo par camera — hors de portee physique d'une machine (meme exception que l'ordre de Wilfrid)",
+  "non_rejoue": "les 3 actions en file (Bestaetigung/Ausgabe QR/photo) hors ligne, le Stepper Kraftstoff hors ligne, le scan QR et la photo par camera — hors de portee physique d'une machine (meme exception que l'ordre de le propriétaire)",
   "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-VOIE3.json"
 }

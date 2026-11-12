@@ -14,7 +14,7 @@
 //  n°86 — le repli « parts égales » (gesamtTage = 0 → 1/n, n = 1) lui donnait
 //         100 % des frais généraux de la période.
 //
-//  12.08, DÉCISION DE WILFRID : « pas forcément en parts égales, mais divisés
+//  12.08, DÉCISION DE LE PROPRIÉTAIRE : « pas forcément en parts égales, mais divisés
 //  PROPORTIONNELLEMENT ». Ma première correction ne répartissait plus rien dès
 //  que les Einsatztage manquaient — trop large. La règle est : toujours au
 //  prorata, la clé demandée d'abord, sinon la première base qui existe
@@ -157,7 +157,7 @@ describe("n°86 bis · le bandeau compte les Baustellen qui reçoivent vraiment"
 });
 
 // ============================================================
-//  LA RÈGLE DE WILFRID, 12.08 : « pas forcément en parts égales, mais
+//  LA RÈGLE DE LE PROPRIÉTAIRE, 12.08 : « pas forcément en parts égales, mais
 //  divisés PROPORTIONNELLEMENT ».
 //
 //  Ce que ces bancs gardent : dès qu'une base se mesure, le pool se répartit

@@ -41,7 +41,7 @@
 //  maison : c'est exactement le faux rouge que le suffixe empêche.
 //
 //  La règle d'argent du scénario (« la porte refuse ») reste NON TRANCHÉE
-//  et part à Wilfrid : ce banc ne la referme pas, il interdit seulement
+//  et part à le propriétaire : ce banc ne la referme pas, il interdit seulement
 //  qu'on la referme sans décision.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -191,7 +191,7 @@ describe("S58/KONF2 · l'instrument, réparé dans la sonde et dit", () => {
 
   it("⑧ la règle d'argent n'est pas refermée en passant : la sonde nomme, elle ne refuse pas", () => {
     // La sonde continue d'exiger que la saisie RESTE posée. Le jour où
-    // Wilfrid tranchera pour le refus, cette assertion devra être
+    // le propriétaire tranchera pour le refus, cette assertion devra être
     // réécrite — c'est son métier.
     expect(SONDE).toContain("o.ok(pose2.valeur === RECHNR,");
     expect(SONDE).toContain("attendu_par_le_scenario: \"la porte refuse et dit pourquoi ; facture affectee entierement au Bahnhof\"");

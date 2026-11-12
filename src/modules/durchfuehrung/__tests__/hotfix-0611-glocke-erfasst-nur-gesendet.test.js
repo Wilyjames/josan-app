@@ -4,7 +4,7 @@
 //  constat `durchgefuehrt`) n'était pas filtrée par l'envoi. Scénario : une
 //  Schicht de la semaine en cours importée par Excel, jamais envoyée, la
 //  Kontrolle la marque « durchgeführt » → « Deine Schicht … wurde als
-//  durchgeführt erfasst » au-dessus d'un Plan vide. Ordre de Wilfrid du 06.11 :
+//  durchgeführt erfasst » au-dessus d'un Plan vide. Ordre de le propriétaire du 06.11 :
 //  « un Mitarbeiter ne voit SA planification QUE lorsque l'Einsatzleiter
 //  clique Plan senden. Aucune exception. » (Wortlaut 558 ①, la cloche).
 //  Même juge que le portail : envoyée (state:wa) — ou semaine entièrement

@@ -1,7 +1,7 @@
 // ============================================================
 //  06.09.2026 — VOIE 2 · CONFIRMATION KONF2, lot S62/S63/S64.
 //
-//  Ordre de Wilfrid (19h50, rappele 06.09) : ne PAS rejouer le scenario,
+//  Ordre de le propriétaire (19h50, rappele 06.09) : ne PAS rejouer le scenario,
 //  ne PAS relire son tableau d'impact entier — confirmer A L'ECRAN,
 //  ligne par ligne, UNIQUEMENT ce que repariert[] de chaque *.fix.json
 //  affirme avoir corrige. Cette sonde construit, pour chaque ligne, la
@@ -921,7 +921,7 @@ async function jouerS63(page, o) {
 export const probe = {
   nom: "s62-s63-s64-konf2-voie2",
   braucht: "sitzung",
-  origine: "62.fix.json + 63.fix.json + 64.fix.json/S64.fix.json — confirmation KONF2 (ordre Wilfrid 19h50 : repariert[] seulement), voie2",
+  origine: "62.fix.json + 63.fix.json + 64.fix.json/S64.fix.json — confirmation KONF2 (ordre le propriétaire 19h50 : repariert[] seulement), voie2",
   joue: async (page, o) => {
     await jouerS62(page, o);
     await jouerS63(page, o);

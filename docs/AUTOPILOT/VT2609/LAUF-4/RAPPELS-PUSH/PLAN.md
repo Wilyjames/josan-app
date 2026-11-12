@@ -93,7 +93,7 @@ Propositions, AUCUNE codée avant ton accord, par effet attendu :
 - **P4 (serveur, migration réservée 150350)** :
   - une glocke « Benachrichtigungen fehlen auf deinem Handy » une fois par semaine pour chaque compte actif sans abonnement, dans la cloche seulement (pas de push, par construction) ;
   - plus un compteur dans la carte « Benachrichtigungen » de l'admin : X sur Y comptes ont le push (A, B, F).
-- **P5 (geste)** : Wilfrid demande aux Dispo d'activer le push sur leur téléphone. Q4 suit le résultat jour par jour.
+- **P5 (geste)** : le propriétaire demande aux Dispo d'activer le push sur leur téléphone. Q4 suit le résultat jour par jour.
 - Ma recommandation : P1 (déjà décidé) puis P3 et P4 ; P2 aussi : un refus du navigateur ne se mesure pas côté serveur.
 
 ## 4 quater. Relancer l'invite chez les Dispo : proposition chiffrée (rien codé avant accord)
@@ -121,7 +121,7 @@ Constat (§4 bis) :
 - Refus du navigateur : une seule ligne explicative (P2), 1 fois tous les 14 jours, sans bouton qui insiste.
 
 **Ce qui monte le nombre d'abonnés** (objectifs à vérifier par Q4, pas des prévisions) :
-- J+7 : au moins 10 sur 29 ; J+28 : au moins 20 sur 29, avec le geste P5 de Wilfrid.
+- J+7 : au moins 10 sur 29 ; J+28 : au moins 20 sur 29, avec le geste P5 de le propriétaire.
 - Q1 dira combien des 29 se connectent vraiment ; l'objectif se rapporte à ceux-là.
 
 **Coût** :
@@ -142,7 +142,7 @@ Constat (§4 bis) :
 - Ordre de pose : 140000 AVANT le client dispoteam ; sinon la cloche échoue.
 - Le vrai levier reste humain : faire activer le push (rappel déjà dans §10 « faire activer le push par les 12 comptes Dispo »).
 
-## 7. P3 et P4 LIVRÉS (ordre de Wilfrid dans cette fenêtre, 06.11 : « ok fait p3 et p4 »)
+## 7. P3 et P4 LIVRÉS (ordre de le propriétaire dans cette fenêtre, 06.11 : « ok fait p3 et p4 »)
 **P4, côté serveur** : migration `20261106150350_rappels_push_abdeckung.sql`, NON posée.
 - `push_abdeckung()` :
   - chacun lit SES appareils : le nombre, et s'il y a un téléphone ;

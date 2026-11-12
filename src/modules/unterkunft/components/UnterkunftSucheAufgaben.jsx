@@ -1,7 +1,7 @@
 // ============================================================
 //  A15 ② — « LE UNTERKUNFT MANAGER VOIT QU'IL DOIT CHERCHER LE LOGEMENT ».
 //
-//  Ordre de Wilfrid, 22.10 à 21 h 00, repris dans sa liste de construction du
+//  Ordre de le propriétaire, 22.10 à 21 h 00, repris dans sa liste de construction du
 //  23.10 à 04 h 43 (§0 bis 38267cb2f, ses mots) : « et quand c'est fait le
 //  unterkunft manager voit qu'il doit chercher le logement ».
 //

@@ -10,7 +10,7 @@
 //     (`materialName.js:168`) : elle ajoute « metern », « pcs », « stck »,
 //     « Boxen », « Rollen », « Sets », « Satz »…
 //
-//  `lagerBedarf.js` — l'alerte du Lager, écrite sur l'ordre de Wilfrid du
+//  `lagerBedarf.js` — l'alerte du Lager, écrite sur l'ordre de le propriétaire du
 //  21.10 (Wortlaut 555 : « que le lagariste sache exactement ce qui manque »)
 //  — compare par FAMILLE. Deux autres lecteurs du MÊME besoin comparaient par
 //  `normEinheit` :

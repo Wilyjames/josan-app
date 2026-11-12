@@ -1,7 +1,7 @@
 // ============================================================
 //  13.10.2026 — LE PLAN DE LA SEMAINE EN UNE SEULE PHOTO, POUR WHATSAPP.
 //
-//  Wilfrid, dans l'ordre : « qu'ils reçoivent plutôt une image avec tout » ;
+//  le propriétaire, dans l'ordre : « qu'ils reçoivent plutôt une image avec tout » ;
 //  « tu peux faire ça en calendrier » ; « l'agenda ne doit pas montrer les
 //  jours vides » ; « la photo doit être premium, le titre c'est Josan-Cockpit,
 //  personnalisée au Mitarbeiter » ; puis, le 13.10 : « les jours du
@@ -52,7 +52,7 @@ export const BILD_BREITE = 1800;
  *  presque toujours bien en dessous. */
 export const MAX_VERHAELTNIS = 1.05;
 /** De la plus aérée à la plus serrée. La feuille garde la première qui tient.
- *  Le plancher est HAUT : plus serré, on ne lirait plus bien, et Wilfrid a dit
+ *  Le plancher est HAUT : plus serré, on ne lirait plus bien, et le propriétaire a dit
  *  qu'on devait très bien lire. */
 export const DICHTEN = [1, 0.94, 0.88, 0.82];
 
@@ -60,7 +60,7 @@ const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif, '
 const F = (px, gewicht = 400) => `${gewicht} ${Math.round(px)}px ${FONT}`;
 const zeilenHoehe = (px) => Math.round(px * 1.34);
 /** L'interligne du texte courant : large, parce qu'une liste tassée ne se lit
- *  pas (Wilfrid, 13.10 : « c'est trop serré »). */
+ *  pas (le propriétaire, 13.10 : « c'est trop serré »). */
 const weit = (px) => Math.round(px * 1.5);
 
 export const FARBEN = {
@@ -124,7 +124,7 @@ export function kartenRubriken(e, T, wer = "Du") {
   // BUGS-947 / S076-6 — DEFAUT REFUSE, ET LE MOTIF RESTE ICI.
   // L'audit demande d'ajouter `paar(T("Route"), e.route)` : la carte oublierait
   // la route que le texte WhatsApp donne. C'est une OMISSION VOULUE, decidee
-  // le 12.10.2026 par Wilfrid — « un texte lunaire qui n'a rien a voir » : les
+  // le 12.10.2026 par le propriétaire — « un texte lunaire qui n'a rien a voir » : les
   // routes en longues URL noyaient l'image. Le banc `plan-als-bild` le tient
   // mot pour mot : « ni l'image ni sa legende ne portent d'URL », et il
   // interdit jusqu'au libelle « Route » sur la carte. L'image porte le plan,

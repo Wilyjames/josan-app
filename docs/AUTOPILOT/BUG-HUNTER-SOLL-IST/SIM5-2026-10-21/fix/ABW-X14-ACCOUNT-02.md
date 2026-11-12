@@ -1,6 +1,6 @@
 # ABW-X14-ACCOUNT-02 — SOLL_TO_DECIDE
 
-**Ligne** : O1 la coque · **Verdict** : SOLL_TO_DECIDE (Wilfrid) · **Reproduit** : oui.
+**Ligne** : O1 la coque · **Verdict** : SOLL_TO_DECIDE (le propriétaire) · **Reproduit** : oui.
 
 S5 l'a dit elle-même, et elle a raison : « C'est le même fait que
 ABW-X12-PERSIST-01 vu de l'autre côté ». **Une seule décision ferme les deux**,
@@ -49,7 +49,7 @@ défaut.
 
 `josan:navigation` (`src/lib/navigation/merkliste.js:20`) survit elle aussi :
 les **récents et les favoris** du premier compte sont dans le menu du second.
-Même nature, même question, même décision — je la verse ici pour que Wilfrid
+Même nature, même question, même décision — je la verse ici pour que le propriétaire
 tranche **une fois** et non deux. Elle ne porte aucun droit (une adresse n'en
 est pas un : `merkliste.js:16-17`, l'ouverture repasse par `go`), mais elle
 porte le **titre** des écrans que la personne d'avant a regardés.

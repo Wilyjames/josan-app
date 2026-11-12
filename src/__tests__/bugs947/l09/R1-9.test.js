@@ -92,7 +92,7 @@ describe("R1-9 · écrire puis relire : l'acceptation reste visible", () => {
 
   it("DÉFAUT · après akzeptieren, la lecture tables rend « geprueft »", async () => {
     await lnManagementRepository.akzeptieren({ key: KEY, rec: MEM[LN_KEY][KEY],
-      akteur: "Wilfrid", baustelle: "Kaiserslautern Hbf", wer: "Sakra" });
+      akteur: "le propriétaire", baustelle: "Kaiserslautern Hbf", wer: "Sakra" });
     const liste = await listeAusTabellen();
     expect(liste[KEY].st).toBe("geprueft");
     expect(TABELLE.ln[0].status).toBe("akzeptiert");
@@ -100,7 +100,7 @@ describe("R1-9 · écrire puis relire : l'acceptation reste visible", () => {
 
   it("DÉFAUT · après ablehnen, la lecture tables rend « abgelehnt » et son motif", async () => {
     await lnManagementRepository.ablehnen({ key: KEY, rec: MEM[LN_KEY][KEY],
-      grundId: "unleserlich", note: "Seite 2 fehlt", akteur: "Wilfrid",
+      grundId: "unleserlich", note: "Seite 2 fehlt", akteur: "le propriétaire",
       baustelle: "Kaiserslautern Hbf", wer: "Sakra", maId: null, sprache: "de" });
     const liste = await listeAusTabellen();
     expect(liste[KEY].st).toBe("abgelehnt");
@@ -110,7 +110,7 @@ describe("R1-9 · écrire puis relire : l'acceptation reste visible", () => {
 
   it("SAIN · le KV reste la vérité qu'il était", async () => {
     await lnManagementRepository.akzeptieren({ key: KEY, rec: MEM[LN_KEY][KEY],
-      akteur: "Wilfrid", baustelle: "Kaiserslautern Hbf", wer: "Sakra" });
+      akteur: "le propriétaire", baustelle: "Kaiserslautern Hbf", wer: "Sakra" });
     expect(MEM[LN_KEY][KEY].st).toBe("geprueft");
   });
 });

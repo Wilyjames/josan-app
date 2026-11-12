@@ -1,6 +1,6 @@
 # Ce qui change, écran par écran
 
-Pour Wilfrid. Écrit le 08.11.2026 à partir du train `coord/train-ecrans-1` (tête 776a7526b9)
+Pour le propriétaire. Écrit le 08.11.2026 à partir du train `coord/train-ecrans-1` (tête 776a7526b9)
 et des branches `claude/ma-design*` et `claude/komm-design*` qu'il contient.
 Les personnes sont nommées MA-1, MA-2… : aucun vrai nom, aucune vraie donnée.
 

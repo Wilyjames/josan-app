@@ -8306,10 +8306,10 @@
           },
           {
             "was": "état final",
-            "wert": "le fait est clos une seule fois, avec la main et le motif du premier (Wilfrid Nya) ; la seconde écriture, rejouée sur l'état frais, voit l'id déjà au registre et est refusée",
+            "wert": "le fait est clos une seule fois, avec la main et le motif du premier (le propriétaire) ; la seconde écriture, rejouée sur l'état frais, voit l'id déjà au registre et est refusée",
             "orakel": null,
             "orakelDokument": null,
-            "soll": "le fait est clos une seule fois, avec la main et le motif du premier (Wilfrid Nya) ; la seconde écriture, rejouée sur l'état frais, voit l'id déjà au registre et est refusée"
+            "soll": "le fait est clos une seule fois, avec la main et le motif du premier (le propriétaire) ; la seconde écriture, rejouée sur l'état frais, voit l'id déjà au registre et est refusée"
           }
         ]
       },
@@ -15741,10 +15741,10 @@
           },
           {
             "was": "état final",
-            "wert": "le report est retiré une seule fois, avec le motif et la main du premier (Wilfrid Nya) ; la seconde écriture, rejouée sur l'état frais, retrouve la ligne déjà zurueckgezogen et la rend sans écrire : une ligne de Verlauf, une cloche",
+            "wert": "le report est retiré une seule fois, avec le motif et la main du premier (le propriétaire) ; la seconde écriture, rejouée sur l'état frais, retrouve la ligne déjà zurueckgezogen et la rend sans écrire : une ligne de Verlauf, une cloche",
             "orakel": null,
             "orakelDokument": null,
-            "soll": "le report est retiré une seule fois, avec le motif et la main du premier (Wilfrid Nya) ; la seconde écriture, rejouée sur l'état frais, retrouve la ligne déjà zurueckgezogen et la rend sans écrire : une ligne de Verlauf, une cloche"
+            "soll": "le report est retiré une seule fois, avec le motif et la main du premier (le propriétaire) ; la seconde écriture, rejouée sur l'état frais, retrouve la ligne déjà zurueckgezogen et la rend sans écrire : une ligne de Verlauf, une cloche"
           }
         ]
       },
@@ -18373,7 +18373,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (dokumentregisterZeigerRepository.zeigerSchliessen ne remet pas l'état d'avant : state:dokumentregister_zeiger[0].geschlossenAm : null → \"<zeit>\" ; state:dokumentregister_zeiger[0].geschlossenVon : null → \"Wilfrid Nya\" ; state:dokumentregister_zeiger[0].grund : null → \"LAUF 4, essai R2 : semis annulé\")"
+        "motif": "contrôle(s) en échec : RÜCKWEG (dokumentregisterZeigerRepository.zeigerSchliessen ne remet pas l'état d'avant : state:dokumentregister_zeiger[0].geschlossenAm : null → \"<zeit>\" ; state:dokumentregister_zeiger[0].geschlossenVon : null → \"le propriétaire\" ; state:dokumentregister_zeiger[0].grund : null → \"LAUF 4, essai R2 : semis annulé\")"
       },
       "ecran": null,
       "orakel": {

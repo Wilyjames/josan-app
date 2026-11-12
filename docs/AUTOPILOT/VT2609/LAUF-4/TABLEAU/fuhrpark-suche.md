@@ -1,7 +1,7 @@
 # fuhrpark-suche — ligne d'état
 
 Fenêtre FUHRPARK-SUCHE (coordinateur A). Branche `claude/fuhrpark-suche`, base `origin/coord/train-ecrans-5` @ 5780c899cc.
-Wilfrid, mot pour mot : « dans le module fuhrpark tu dois instaurer un systeme de recherche » ; élargi (A, 15:0xZ) :
+le propriétaire, mot pour mot : « dans le module fuhrpark tu dois instaurer un systeme de recherche » ; élargi (A, 15:0xZ) :
 « dans les modules où il y a beaucoup de données tu dois mettre un système de recherche ».
 
 | Date (Berlin) | État | Quoi |

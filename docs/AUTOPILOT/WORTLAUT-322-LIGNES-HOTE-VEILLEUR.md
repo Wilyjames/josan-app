@@ -1,6 +1,6 @@
 # Wortlaut 322 : la ligne d'hôte du veilleur de l'Unterkunft
 
-Wilfrid, mot pour mot : « le prüfung se fait automatiquement et selectionne les canditats.. ensuite un examen se fait humainement..en hintergrund ».
+le propriétaire, mot pour mot : « le prüfung se fait automatiquement et selectionne les canditats.. ensuite un examen se fait humainement..en hintergrund ».
 
 Remise de la fenêtre 2 à la fenêtre intégratrice. `src/legacy/App.jsx` n'est pas à moi ; la ligne est écrite telle quelle, prête à poser.
 

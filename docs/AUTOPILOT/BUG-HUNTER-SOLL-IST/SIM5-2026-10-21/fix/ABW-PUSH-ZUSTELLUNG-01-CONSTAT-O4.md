@@ -97,7 +97,7 @@ lui laisse lire l'avis — sans jamais en recevoir un.** Mesuré, clause ③.
 ⚠ **Je ne corrige PAS celui-ci, et je dis pourquoi** : les deux lectures sont
 défendables, et choisir mal n'est pas neutre. Élargir l'émetteur enverrait des
 avis de la Disposition à des salariés ; restreindre le lecteur rendrait
-invisibles des avis déjà écrits. C'est une décision de Wilfrid, pas une
+invisibles des avis déjà écrits. C'est une décision de le propriétaire, pas une
 substitution. → `BLANC-O4-PUSH-02`.
 
 ## 5. Au tic, trois portes qui se referment sans rien dire

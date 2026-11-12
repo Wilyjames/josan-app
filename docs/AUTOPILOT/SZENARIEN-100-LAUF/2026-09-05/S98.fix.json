@@ -33,7 +33,7 @@
     {
       "was": "« Speicher/concurrence — le second geste sur B1 ne doit pas passer », attendu « refus explicite »",
       "urteil": "FAUX ROUGE de l'ATTENDU, pas de la sonde. Le scenario S98 contredit une doctrine ecrite et datee.",
-      "doktrin": "src/modules/unterkunft/logic.js l.31-49 (04.09.2026, ronde ABC, decision C1 de Wilfrid) : « LA REGLE 15 TIENT (alerte, jamais blocage), et Wilfrid l'a confirmee : un lit deja pris n'est PAS un refus. Le chantier tourne la nuit, un homme arrive a 23 h, et une porte qui dit non a 23 h n'aide personne — elle fait saisir le sejour ailleurs, ou pas du tout. Ce qui manquait n'etait pas un verrou : c'etait la PHRASE. » Repete verbatim dans repository.js §belegen.",
+      "doktrin": "src/modules/unterkunft/logic.js l.31-49 (04.09.2026, ronde ABC, decision C1 de le propriétaire) : « LA REGLE 15 TIENT (alerte, jamais blocage), et le propriétaire l'a confirmee : un lit deja pris n'est PAS un refus. Le chantier tourne la nuit, un homme arrive a 23 h, et une porte qui dit non a 23 h n'aide personne — elle fait saisir le sejour ailleurs, ou pas du tout. Ce qui manquait n'etait pas un verrou : c'etait la PHRASE. » Repete verbatim dans repository.js §belegen.",
       "gemacht": "Aucun verrou pose. La PHRASE, elle, manquait vraiment a l'ecran : c'est ce qui est repare. Le banc ① grave la doctrine (les deux sejours coexistent, le second ne jette pas) pour qu'un correcteur suivant ne pose pas le verrou par erreur."
     },
     {
@@ -48,13 +48,13 @@
       "was": "Cellule « Unterkunft (cloche) : relance 168 h armee pour B3/B4 seulement, B1/B2 muets »",
       "wo": "UnterkunftUebersicht",
       "stand": "non mesuree par la sonde (« non lue, faute de temps »), donc non instruite ici. Le module porte une cloche 168 h (`uk-belegt-namenlos`, Wortlaut 168) mais elle est PAR OCCUPATION SANS COMPTE, pas PAR LIT. Aucun code ne lie une relance a un lit nomme.",
-      "frage_an_wilfrid": "La relance 168 h doit-elle devenir par LIT (donc muette pour un lit vide, comme S98 l'attend) ou rester par OCCUPATION (Wortlaut 168, « la cloche suit l'occupation ») ? Les deux lectures existent noir sur blanc et se contredisent ; je ne tranche pas."
+      "frage_an_proprietaire": "La relance 168 h doit-elle devenir par LIT (donc muette pour un lit vide, comme S98 l'attend) ou rester par OCCUPATION (Wortlaut 168, « la cloche suit l'occupation ») ? Les deux lectures existent noir sur blanc et se contredisent ; je ne tranche pas."
     },
     {
       "was": "Cellules Antraege (1 Schichttausch vivant, 1 doublon refuse, 1 Urlaub), Abwesenheit (26 → 23), Fahrgemeinschaft (4,65 €/pers.), Lohn inchange, PWA (1 entree en file), Notifications (5 cloches), Verlauf (7 lignes)",
       "wo": "SonstigeAntraegeBereich / AbwesenheitenView / FahrgemeinschaftBereich / LohnBereich / Diagnose / VerlaufView",
       "stand": "NON LUES par la sonde — les ecrans ont ete atteints, les gestes n'ont pas ete rejoues. Aucun defaut nomme, donc rien a reparer : un correcteur ne repare pas ce que personne n'a mesure.",
-      "frage_an_wilfrid": "Ces sept cellules demandent une remesure S98 complete (double tap sur Envoyer cote mobile, deux Antraege miroirs, equipage P-FG-0912 a 4 personnes). Elles restent OUVERTES."
+      "frage_an_proprietaire": "Ces sept cellules demandent une remesure S98 complete (double tap sur Envoyer cote mobile, deux Antraege miroirs, equipage P-FG-0912 a 4 personnes). Elles restent OUVERTES."
     }
   ],
   "fichiers": [
@@ -83,5 +83,5 @@
     { "de": "belegt", "fr": "occupé", "en": "occupied", "tr": "dolu", "pl": "zajęte", "ro": "ocupat" }
   ],
   "css_manquant": [],
-  "notes": "Deux rouges confirmes reduits a UN SEUL defaut reel, et repare a la source : la PHRASE du conflit de lit n'atteignait jamais l'auteur du geste. Le second rouge (compteur 0/4) est un faux rouge de date. L'attendu « refus » du scenario contredit la decision C1 de Wilfrid du 04.09 (regle 15, alerte jamais blocage) — non tranche, doctrine gravee au banc."
+  "notes": "Deux rouges confirmes reduits a UN SEUL defaut reel, et repare a la source : la PHRASE du conflit de lit n'atteignait jamais l'auteur du geste. Le second rouge (compteur 0/4) est un faux rouge de date. L'attendu « refus » du scenario contredit la decision C1 de le propriétaire du 04.09 (regle 15, alerte jamais blocage) — non tranche, doctrine gravee au banc."
 }

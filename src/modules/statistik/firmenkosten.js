@@ -1,5 +1,5 @@
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « corrige tout le module Statistik …
+//  26.10.2026 · ORDRE DE LE PROPRIÉTAIRE — « corrige tout le module Statistik …
 //  surtout si tous les Kosten remontent ».
 //
 //  LE FAIT MESURÉ (démo, inventaire du jour) : quatre sommes que la maison
@@ -158,7 +158,7 @@ export function mitFirmenKosten(res, seaue = {}) {
 }
 
 // ============================================================
-//  26.10.2026 · DÉCISION DE WILFRID — « le GF-Cockpit lit l'année en cours,
+//  26.10.2026 · DÉCISION DE LE PROPRIÉTAIRE — « le GF-Cockpit lit l'année en cours,
 //  par la même fonction que la Statistik "Jahr" ». Avant : le Cockpit
 //  additionnait SES propres sources, sans période (`lohnBy + fuelBy + Kfz +
 //  Verwaltung`, depuis toujours) — ni Unterkunft, ni Material, ni carburant
@@ -277,7 +277,7 @@ export function mitLohnAgregat(roh, agregate) {
 }
 
 // ============================================================
-//  27.10.2026 — LISTE DES MODULES DE WILFRID, n°6 : « la rentabilité vit
+//  27.10.2026 — LISTE DES MODULES DE LE PROPRIÉTAIRE, n°6 : « la rentabilité vit
 //  seulement dans la Statistik ». Kosten & Erlöse (Finanzen) et le Cockpit
 //  calculaient chacun LEUR Gewinn (Einnahmen − Lohn − Kraftstoff [− Ausgaben]),
 //  sans Material, Unterkunft, Kfz, Pauschal-Umlage ni seaux « ohne Baustelle »

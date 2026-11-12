@@ -68,7 +68,7 @@ Aucun modèle externe, aucun texte qui part. Le droit du profil se juge avant to
 
 ## 8. Ce qui se mesure
 
-Bancs à deux étages sur le monde inventé de S8, un cas par famille et par langue, plus les trente questions mal écrites du corpus de test (dont la question exacte de Wilfrid, « Wer am von 02.october 2026 »). Registre des écrans avec l'entrée `assistent` et ses recettes, sonde de la clause 310, captures de la clause 311. Un indicateur : la part des questions reconnues parmi celles posées sur l'appareil, lisible dans la Diagnose.
+Bancs à deux étages sur le monde inventé de S8, un cas par famille et par langue, plus les trente questions mal écrites du corpus de test (dont la question exacte de le propriétaire, « Wer am von 02.october 2026 »). Registre des écrans avec l'entrée `assistent` et ses recettes, sonde de la clause 310, captures de la clause 311. Un indicateur : la part des questions reconnues parmi celles posées sur l'appareil, lisible dans la Diagnose.
 
 ## 9. Les étapes
 

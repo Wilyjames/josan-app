@@ -23,7 +23,7 @@
 //    · SON TARIF : la ligne AUSGANGSWERT (FUNKTIONSZUSATZ) est lisible
 //      et numerique pour les 13 codes (aucun code ne rend une cellule
 //      cassee) — valeurs relevees en mesure, jamais jugees (reglage de
-//      Wilfrid, pas une donnee du code) ;
+//      le propriétaire, pas une donnee du code) ;
 //    · SON EFFET SUR LA PAIE : sur UN temoin sans aucun bareme propre
 //      (P-R01-GERING36, deja etabli par TEST 43 comme "temoin" pour le
 //      code 375 — verifie ici pour les 13), le taux herite

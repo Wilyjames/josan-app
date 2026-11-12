@@ -1,6 +1,6 @@
 {
  "klausel": "500",
- "wortlaut": "« Nn le seitenabdeckung ne pourra pas ette 100% puisqu il ya le test qui a besoin des semi qui sont sur le stagin..donc » (Wilfrid, CEO, 08.10.2026, 10 h 56)",
+ "wortlaut": "« Nn le seitenabdeckung ne pourra pas ette 100% puisqu il ya le test qui a besoin des semi qui sont sur le stagin..donc » (le propriétaire, CEO, 08.10.2026, 10 h 56)",
  "regel": "Une recette « braucht Staging (500) » n'est ni PASS ni FAIL : sa précondition vit dans les semis du staging (monde de démo trop mince sans geste d'écran qui la pose, ou donnée qui n'existe que sur le staging) et ne se rejoue pas honnêtement en local. Elle sort du compte du jouable en local, avec la clause 500 et son motif. Le banc refuse une ligne sans motif, sans clause, en double, déjà laissée (497) ou devenue PASS.",
  "brauchtStaging": [
   { "anker": "baustellen-checkliste-r2", "klausel": "500", "motif": "Un chantier sans AKTE, porté par le chantier semé U310 du staging (docs/AUTOPILOT/SEITENABDECKUNG-310/U310-WELT.json) ; dans la démo locale chaque Baustelle a son AKTE et aucun geste d écran n en retire une (aktenRepository n a pas de suppression)." },

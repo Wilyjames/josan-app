@@ -1,7 +1,7 @@
 // ============================================================
 //  n°444 — LES FORFAITS DE COÛTS RESTENT, LES FACTURES ET LES DÉPENSES PARTENT.
 //
-//  DÉCISION DE WILFRID, 12.09.2026, prise sur dossier : « les forfaits de
+//  DÉCISION DE LE PROPRIÉTAIRE, 12.09.2026, prise sur dossier : « les forfaits de
 //  coûts restent ». La question lui a été posée parce que les deux réponses se
 //  défendaient, et parce qu'une fois le vidage des tables écrit, un clic sur
 //  « sortie d'usine » aurait tranché à sa place.

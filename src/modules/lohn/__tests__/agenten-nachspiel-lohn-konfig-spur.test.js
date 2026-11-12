@@ -3,7 +3,7 @@
 //
 //  ITEM ECARTE, mot pour mot : « lohn — 1 ecriture muette (konfigSetzen) /
 //  Reparation due a l'agent du module (cluster lohn, 3 items). Reglage de
-//  paie change sans temoin. » Verdict rendu en lisant la source. Wilfrid :
+//  paie change sans temoin. » Verdict rendu en lisant la source. le propriétaire :
 //  « tout ce qui a ete mis en faux positif doit etre REJOUE ».
 //
 //  L'ETAT DENONCE est le plus cher de la liste : une case de l'ecran
@@ -31,7 +31,7 @@ import { lohnRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 describe("REJEU · lohn — le reglage qui deplace la paie de toute la maison", () => {
@@ -72,7 +72,7 @@ describe("REJEU · lohn — le reglage qui deplace la paie de toute la maison", 
   //  avant que le journal n'ait pu regarder la session.
   //  REPARATION (repository.js, konfigSetzen) : l'ORDRE seul change — la
   //  personne de la session passe devant le nom de la porte, qui reste le
-  //  dernier recours. Rien n'est tranche a la place de Wilfrid : le banc
+  //  dernier recours. Rien n'est tranche a la place de le propriétaire : le banc
   //  voisin agenten-lohnkern-konfig-spur.test.js (« sans acteur nomme, le
   //  temoin nomme quand meme la PORTE ») joue SANS session, lit toujours
   //  « Lohnbüro », reste vert et n'a pas ete touche — c'est ②bis ici.
@@ -83,7 +83,7 @@ describe("REJEU · lohn — le reglage qui deplace la paie de toute la maison", 
     await lohnRepository.konfigSetzen({ ausfallBezahltZuschlaege: !alt.ausfallBezahltZuschlaege });
     const ev = (await verlaufListe("lohn")).find((e) => e.aktion === "lohn_konfig_geaendert");
     expect(ev, "l'absence d'acteur ne doit jamais faire disparaitre l'acte").toBeTruthy();
-    expect(ev.akteur, "n°159 : un service n'est pas un auteur").toBe("Wilfrid");
+    expect(ev.akteur, "n°159 : un service n'est pas un auteur").toBe("le propriétaire");
     expect(ev.akteur).not.toBe("Lohnbüro");
     expect(ev.rolle).toBe("Administrator");
     expect(ev.domaene).toBe("lohn");

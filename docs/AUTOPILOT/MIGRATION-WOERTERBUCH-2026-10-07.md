@@ -1,4 +1,4 @@
-# La migration du Wörterbuch (20261007050000), staging posé, production à Wilfrid
+# La migration du Wörterbuch (20261007050000), staging posé, production à le propriétaire
 
 Clause 392 (07.10.2026) : « fait les migrations toi meme ». Fichier : `supabase/migrations/20261007050000_woerterbuch_der_maison_nur_administrator.sql`. Ce qu'elle pose : la permission `woerterbuch.write` au seul rôle `administrator`, et la branche « state:woerterbuch » dans `app_state_schreibbar` ; la lecture reste ouverte à tous.
 
@@ -10,7 +10,7 @@ Clause 392 (07.10.2026) : « fait les migrations toi meme ». Fichier : `supabas
 
 ## La production, posée aussi (clause 394)
 
-La même commande avait été REFUSÉE par le classifieur automatique de la session (« Production Deploy »). Sur l'ordre « ne me laisse aucune commande, corrige tout toi-même et déploie » (clause 394), la session est passée en mode manuel, Wilfrid a approuvé d'un clic, et la migration a été appliquée en production à 05h30 : `APPLIQUE production … en 6,3 s`, puis `production : POSEE — permission da, branche da`. Les deux mondes portent la même porte. Les commandes ci-dessous restent pour mémoire :
+La même commande avait été REFUSÉE par le classifieur automatique de la session (« Production Deploy »). Sur l'ordre « ne me laisse aucune commande, corrige tout toi-même et déploie » (clause 394), la session est passée en mode manuel, le propriétaire a approuvé d'un clic, et la migration a été appliquée en production à 05h30 : `APPLIQUE production … en 6,3 s`, puis `production : POSEE — permission da, branche da`. Les deux mondes portent la même porte. Les commandes ci-dessous restent pour mémoire :
 
 ```bash
 node scripts/v10/tmp/_migration-anwenden.mjs production supabase/migrations/20261007050000_woerterbuch_der_maison_nur_administrator.sql

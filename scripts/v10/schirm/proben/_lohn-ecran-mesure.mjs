@@ -12,7 +12,7 @@ export const MESURE_ECRAN = (estMobile) => `(() => {
     const s = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
   });
-  // Q22 (tranchee par Wilfrid le 02.09.2026, K-1435) — LA LOI DU POUCE SE
+  // Q22 (tranchee par le propriétaire le 02.09.2026, K-1435) — LA LOI DU POUCE SE
   // MESURE SUR CE QUE LE DOIGT VISE. Un radio ou une case natifs font 13x13
   // dans tous les navigateurs ; quand ils vivent DANS leur <label>, c'est le
   // label qui les active sur toute sa surface (321x56 mesures dans les

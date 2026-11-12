@@ -11,7 +11,7 @@
 //  sans lui » — gardait donc un homme dans ses Schichten pendant un congé
 //  DÉJÀ approuvé, sans qu'aucun rôle, GF comprise, puisse revenir dessus.
 //
-//  LA RÈGLE POSÉE PAR WILFRID LE 04.09, jouée ici aux cinq conditions :
+//  LA RÈGLE POSÉE PAR LE PROPRIÉTAIRE LE 04.09, jouée ici aux cinq conditions :
 //   ① un rôle habilité (le décideur ou plus haut) ;
 //   ② un MOTIF obligatoire ;
 //   ③ une ligne de Verlauf avant → après avec `akteur` et `grund` (n°158) ;
@@ -34,7 +34,7 @@ const MA = { id: "ma-rueckweg", name: "Piotr Zielinski" };
 const freigabeAus = async () =>
   (await verwaltungRepository.einsatzFreigaben()).find((f) => f.antragId === ANTRAG) || null;
 
-/** La demande, puis la décision — l'état exact que Wilfrid a eu à l'écran. */
+/** La demande, puis la décision — l'état exact que le propriétaire a eu à l'écran. */
 async function entschiedeneFreigabe(status = "abgelehnt", von = "2026-06-01") {
   await verwaltungRepository.einsatzFreigabeAnfordern({
     antragId: ANTRAG, maId: MA.id, maName: MA.name, von, bis: von,

@@ -1,7 +1,7 @@
 // ============================================================
 //  12.10.2026 — L'EINSATZLEITER QUI CONFIRME N'ATTEND PAS SA PROPRE DÉCISION.
 //
-//  Wilfrid, en urgence : « quand l'Einsatzleiter veut bestätigen manuellement
+//  le propriétaire, en urgence : « quand l'Einsatzleiter veut bestätigen manuellement
 //  la Schicht, on lui demande d'attendre la décision de l'Einsatzleitung ».
 //  `erfasse` posait le retour dans la file et répondait « Rückmeldung erfasst
 //  — wartet auf Validierung durch die Einsatzleitung » ; le nom restait rouge.

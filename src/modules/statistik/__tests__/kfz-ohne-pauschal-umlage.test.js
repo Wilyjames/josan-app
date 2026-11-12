@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 · DÉCISION DE WILFRID — « sépare le Kfz ».
+//  27.10.2026 · DÉCISION DE LE PROPRIÉTAIRE — « sépare le Kfz ».
 //  Le poste « Kfz » portait le parc ET la Pauschal-Umlage (LNS-007, l.1231
 //  de logic.js) : un forfait de logement ou de matériel réparti sur les
 //  chantiers se lisait « Kfz ». Désormais « Kfz » est le PARC seul, et la

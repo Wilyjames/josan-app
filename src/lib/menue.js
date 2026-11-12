@@ -61,7 +61,7 @@
 //  porte AUCUNE navigation réussie : `go()` n'écrit que ses REFUS
 //  (`zugriff_verweigert`), et c'est voulu — une ligne par écran ouvert serait
 //  exactement l'écriture muette que la règle n°158 interdit, et une lecture
-//  n'est pas un acte (Q8, tranché par Wilfrid).
+//  n'est pas un acte (Q8, tranché par le propriétaire).
 //
 //  Ce que le Verlauf porte vraiment, c'est chaque ACTE avec son `domaene` et la
 //  `rolle` de qui l'a posé. C'est une mesure d'usage plus étroite que le
@@ -170,7 +170,7 @@ export function menueZaehler(ansicht, file, alt) {
 export function zaehlerAnzeige(z) {
   if (z == null) return null;
   const o = typeof z === "object" ? z : { zahl: z };
-  // 01.10.2026 · Wortlaut 294 · Wilfrid, en production : « les notifications sur les menus
+  // 01.10.2026 · Wortlaut 294 · le propriétaire, en production : « les notifications sur les menus
   // ne fonctionnent plus », toutes les pastilles. La barre ne lit pas les
   // sources de huit modules (Plan, Dokumente, Material…) ; leur « — » gris
   // restait donc allumé EN PERMANENCE sur ces menus et sur leurs groupes, et

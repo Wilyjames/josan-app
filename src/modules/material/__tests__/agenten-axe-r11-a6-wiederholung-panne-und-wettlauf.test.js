@@ -43,7 +43,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   resetNotifications();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
   MEM[MATERIAL_KEY] = {
     inventar: [{ id: ID, name: "P-R11 Leitkegel", kategorie: "absperrung",
       einheit: "Stück", bestand: 10, mindest: 0, preis: 12.5, qrAnzahl: 10 }],

@@ -403,7 +403,7 @@ describe("A18 ⑪ les vingt-cinq formes de période du vrai classeur", () => {
 //  A18 ⑫ · 23.10.2026 — LES DEUX PERIODES ILLISIBLES N'ARRIVAIENT SOUS
 //  AUCUN OEIL.
 //
-//  ORDRE DE WILFRID DU 23.10, 04 h 43 (CONSIGNES-SIM5.md:273, point (14),
+//  ORDRE DE LE PROPRIÉTAIRE DU 23.10, 04 h 43 (CONSIGNES-SIM5.md:273, point (14),
 //  38267cb2f) : « les 27 periodes du Rechnungsausgang ».
 //
 //  MESURE D'ABORD, AVANT DE CONSTRUIRE QUOI QUE CE SOIT. Les 27 CELLULES

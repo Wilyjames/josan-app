@@ -91,7 +91,7 @@ describe("n°93 · une facture ferme la box, par l'une ou l'autre porte", () => 
 // ============================================================
 //  LA SUITE, MESURÉE LE MÊME JOUR — ET CELLE-CI ÉTAIT DE MOI.
 //
-//  Question de Wilfrid : « que se passe-t-il si on enlève le Rechnungsausgang ?
+//  Question de le propriétaire : « que se passe-t-il si on enlève le Rechnungsausgang ?
 //  les Zuordnungen faites disparaissent-elles ? parfois on doit pouvoir mettre
 //  la version à jour sans que la Zuordnung saute ».
 //

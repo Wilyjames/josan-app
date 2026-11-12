@@ -6,7 +6,7 @@
 //  `grund: "Urlaubsantrag"` relisait ensuite « Termin hat sich erledigt » :
 //  le motif d'origine était perdu, sans trace sur la ligne.
 //
-//  DÉCISION (coordinateur, délégation de Wilfrid) : un champ séparé
+//  DÉCISION (coordinateur, délégation de le propriétaire) : un champ séparé
 //  `zurueckGrund` ; l'ancien `grund` n'est JAMAIS écrasé ni effacé. Les
 //  lecteurs lisent `zurueckGrund`, avec repli sur l'ancien comportement pour
 //  les Anträge déjà retirés (le motif y est dans `grund`) — sans réécrire la

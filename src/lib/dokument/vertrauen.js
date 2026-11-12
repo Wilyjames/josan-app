@@ -110,14 +110,14 @@ export const FREIGABE_PRUEFUNGEN = Object.freeze([
 export function freigabePflichtPruefen(dokument, gabarit) {
   const d = normDokument(dokument);
   if (!d) return refus("unbekanntes_dokument");
-  // 02.10.2026 — DÉCISION DE WILFRID : « tout ne doit pas être complet pour
+  // 02.10.2026 — DÉCISION DE LE PROPRIÉTAIRE : « tout ne doit pas être complet pour
   // aller faire signer… dès que le LN-Manager freigeben, ça doit être
   // considéré comme complet ».
   //
   // Une Pflichtangabe ouverte REFUSAIT ici la libération. La signature, elle,
   // exige une version complète OU libérée (`darfZoneUnterschreiben`). Les deux
   // ensemble faisaient qu'un LN incomplet ne pouvait jamais être ni libéré ni
-  // signé : la décision de Wilfrid serait restée lettre morte.
+  // signé : la décision de le propriétaire serait restée lettre morte.
   //
   // Les Pflichtangaben ouvertes ne refusent donc plus la libération : c'est le
   // LN-Manager qui en prend la responsabilité, et sa décision est tracée. Elles

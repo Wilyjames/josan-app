@@ -23,7 +23,7 @@ Poste : `src/styles.js` + `src/styles/` (seule fenêtre qui y écrit) — P061-5
 - Non prises (pas dans mes fichiers) : P007-3 (exige OfflineLeiste.jsx + ma-shell.css du module ; la part CSS seule ne suffit pas), P029-5 (UnterkunftHaeuser.jsx).
 - Bancs du lot : `npx vitest run` des 60 fichiers qui lisent ma-app / refonte / scrollFein / nwahl-refus + u-styles-1111/ → 61 fichiers, 331 verts, code 0. eslint des bancs : 0. Suite complète non rejouée.
 
-## Hotfix Team CSS (ordre de Wilfrid) — branche À PART a/u-styles-hotfix-1111 @6d5f61e32d
+## Hotfix Team CSS (ordre de le propriétaire) — branche À PART a/u-styles-hotfix-1111 @6d5f61e32d
 - Point 1 (« Für meine Abteilung übernehmen ») : src/styles/team.js:1161, règle `.teamapp .au-prow+.btn{…}` à la suite ; banc src/__tests__/u-styles-hotfix-1111/p1-… 5 rouges → 5 verts (1440/820/390/360). Mesuré sur squelette (le monde local n'a pas de tâche « übernehmbar »).
 - Points 2, 3, 4 : règles dans src/modules/dispoteam/komm/ (kommRahmen.css:70-75, KommTeam.jsx:1187, .km-voll) → M1.t-dispoteam (INFO + RENDU FAUTE sur le bus).
 - Téléphone 390/360, 7 onglets rejoués en local : aucun défilement de page ; 2 défauts du module routés (Anfragen `.pv` sans ellipse, `km-geb-pv` à 360).

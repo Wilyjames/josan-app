@@ -235,7 +235,7 @@ describe("S289 · Todo créé depuis notification · S290 · depuis le Chat", ()
   it("un Todo sans titre n'existe pas", () => {
     expect(todoFehler({ besitzerRolle: "lohn" })).toBe("Titel ist Pflicht");
   });
-  // 04.09.2026 (20 h 00), WILFRID : « ça doit être pareil quand une Aufgabe est
+  // 04.09.2026 (20 h 00), LE PROPRIÉTAIRE : « ça doit être pareil quand une Aufgabe est
   // donnée : le même cycle de suivi ». La liste reste FERMÉE — c'est ce que ce
   // test garde — et elle compte un état de plus : `unzureichend`, la tâche
   // rendue à son porteur avec ce qui reste à faire, entre la Rückmeldung

@@ -58,7 +58,7 @@ node -e "const d=require('./src/diagnose/gate-sweep.json');console.log(d.summe, 
 | Contrôles sans objet (`ohne`) | 3289 |
 | Verts perdus à cette mesure | **aucun** (`verlusteDieserMessung: []`) |
 
-L'ordre de Wilfrid du 17.10 était « il doit avoir 0 rouges », zéro vert perdu.
+L'ordre de le propriétaire du 17.10 était « il doit avoir 0 rouges », zéro vert perdu.
 Les deux tiennent.
 
 ---
@@ -155,7 +155,7 @@ formes sont gardées par des témoins dans `banc-spielen.test.js`.
 
 ---
 
-## 5. Ce qui attend une décision de Wilfrid
+## 5. Ce qui attend une décision de le propriétaire
 
 Aucune n'est prise, et aucune ne sort du mandat d'un lot.
 
@@ -179,7 +179,7 @@ Aucune n'est prise, et aucune ne sort du mandat d'un lot.
 
 - **La Seitenabdeckung est en retard.** Son registre date du 16.10 à 08h49 UTC,
   avant les six vagues du train 4 : il mesure un autre programme que celui de
-  l'arbre. Wilfrid l'a remise à plus tard le 18.10 au matin, après la clôture
+  l'arbre. le propriétaire l'a remise à plus tard le 18.10 au matin, après la clôture
   du Gate-Sweep et le déploiement.
 - **Les 1900 décors de banc** de la partie 4.
 
@@ -226,7 +226,7 @@ qu'ajoute la sœur née à la vague 6.
 
 ## 8. Le déploiement
 
-Wilfrid a levé le gel de production le 18.10 vers 01h40 : « clos d'abord le
+le propriétaire a levé le gel de production le 18.10 vers 01h40 : « clos d'abord le
 gatesweep et déploie ». Le Gate-Sweep clos, le sceau vert, la tête poussée, les
 deux mondes sont partis ensemble par `npm run deploy:beide`, depuis
 `c2d14e203`, code de sortie 0.

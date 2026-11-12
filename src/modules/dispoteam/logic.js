@@ -73,7 +73,7 @@ export const DM_GLOCKE_TYP = "dispo_nachricht";
 
 const clean = (s) => String(s == null ? "" : s).trim();
 export const em = (e) => clean(e).toLowerCase();
-/** 06.11.2026 (Regel Wilfrid, vorrangig) : ein Testkonto der Produktion
+/** 06.11.2026 (Regel le propriétaire, vorrangig) : ein Testkonto der Produktion
  *  (@josan-test.invalid) erscheint NIRGENDS in der Nachrichtenwelt — Liste,
  *  Empfänger, Gruppe, Haken, « schreibt… », Glocke/Push. EINE Prüfung ; die SQL-
  *  Schwester heißt public.ist_testkonto (20261106140100). */
@@ -796,7 +796,7 @@ export function verweisOeffnen(ziel) {
 
 /** Das Fenster öffnen — von überall (Leiste, Glocke). Die Kopfleiste hört zu. */
 export const OEFFNEN_EREIGNIS = "dispoteam:oeffnen";
-let dtAusstehend = null; export function dtAusstehendNehmen() { const e = dtAusstehend; dtAusstehend = null; return e; }   /* 09.11 Wilfrid : la cible attend l'écran Team (KommTeam la prend au montage) */ export function dispoTeamOeffnen(email = "") {
+let dtAusstehend = null; export function dtAusstehendNehmen() { const e = dtAusstehend; dtAusstehend = null; return e; }   /* 09.11 le propriétaire : la cible attend l'écran Team (KommTeam la prend au montage) */ export function dispoTeamOeffnen(email = "") {
   dtAusstehend = em(email) || null; try {
     if (typeof window !== "undefined" && typeof CustomEvent === "function")
       window.dispatchEvent(new CustomEvent(OEFFNEN_EREIGNIS, { detail: { email: em(email) } }));

@@ -1,7 +1,7 @@
 // ============================================================
 //  LAUF 4 · K9 · LA GARDE RÉSEAU DU JEU À BLANC (Wortlaut 540, Wortlaut 541).
 //
-//  MESURE DU LOT M3, 12.10.2026, sur la machine de Wilfrid : le jeu à blanc
+//  MESURE DU LOT M3, 12.10.2026, sur la machine de le propriétaire : le jeu à blanc
 //  n'écrivait rien de son propre chef, et le staging RECEVAIT quand même trois
 //  écritures à la première passe — POST /rest/v1/rpc/glocke_senden,
 //  POST /rest/v1/rpc/glocke_zurueckziehen, PATCH /rest/v1/app_state. Ce ne

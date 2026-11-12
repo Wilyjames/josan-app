@@ -1,7 +1,7 @@
 // ============================================================
 //  05.09.2026 (KONF2, voie1) — CONFIRMATION A L'ECRAN de 48.fix.json
 //  repariert[] (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/48.fix.json).
-//  Ordre de Wilfrid : on NE rejoue PAS le scenario entier, UNIQUEMENT les
+//  Ordre de le propriétaire : on NE rejoue PAS le scenario entier, UNIQUEMENT les
 //  lignes repariert[].
 //
 //  repariert[0] — colonne « Gültig bis » (FuehrerscheinPanel) en clair,
@@ -13,7 +13,7 @@
 //    lu au toast de refus de tuZuordnen.
 //  repariert[3] — fahrbereitAm/fgAktualitaet, LUS non modifies par le
 //    correcteur, preuve UNIQUEMENT par banc : kein Bildschirm (aucune
-//    ligne d'app touchee, et Wilfrid interdit de rejouer le scenario
+//    ligne d'app touchee, et le propriétaire interdit de rejouer le scenario
 //    pour construire l'equipage P-FG-* au 10.09 que cela exigerait).
 //  repariert[4] — Sonde korrigiert — wieder gespielt : _s48-action-voie3.mjs
 //    (optionDesFahrers isole l'<option> DANS LE DOM, jamais par proximite
@@ -87,7 +87,7 @@ async function changerGueltigBis(page, o, cle, iso) {
 export const probe = {
   nom: "s48-konf2-voie1",
   braucht: "sitzung",
-  origine: "KONF2 voie1 — SZENARIEN-100-LAUF/2026-09-05/48.fix.json repariert[] (ordre de Wilfrid, 05.09 19h30/19h50)",
+  origine: "KONF2 voie1 — SZENARIEN-100-LAUF/2026-09-05/48.fix.json repariert[] (ordre de le propriétaire, 05.09 19h30/19h50)",
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
     const maison = await aufDerMaison(page, o);
@@ -252,7 +252,7 @@ export const probe = {
     o.mesure("s48k_repariert3_kein_bildschirm",
       "src/modules/fahrgemeinschaft/logic.js (fahrbereitAm, fgAktualitaet §14) — LUS, NON MODIFIES par le correcteur ; "
       + "preuve donnee UNIQUEMENT par banc (agenten-szenario-s48 etage 3, cellules 11-14). Le mecanisme suppose un "
-      + "equipage P-FG-* pose au 10.09 (futur) : le construire reviendrait a rejouer le scenario, que Wilfrid a "
+      + "equipage P-FG-* pose au 10.09 (futur) : le construire reviendrait a rejouer le scenario, que le propriétaire a "
       + "explicitement exclu pour ce passage (19h50 : « je ne veux JUSTE que tu confirmes les corrections a l'ecran »). "
       + "kein Bildschirm — aucun code d'app n'a change de ce cote.");
   },

@@ -1,6 +1,6 @@
 # La documentation de la vie de l'app : concept révisé (12.09.2026)
 
-> Statut : DÉCIDÉ. Wilfrid, le 12.09.2026 : « avant de programmer ça, améliore
+> Statut : DÉCIDÉ. le propriétaire, le 12.09.2026 : « avant de programmer ça, améliore
 > d'abord le concept. Dis-moi comment on peut améliorer ce concept-là ». Ce
 > document est la réponse. Puis, le même jour, sur les quinze décisions du
 > chapitre 8 : « pour ce qui est a trancher on suit tes recommendations »
@@ -15,7 +15,7 @@
 
 ## 0. Ses mots, et ce que j'en comprends
 
-Verbatim (12.09.2026, Wilfrid, CEO) :
+Verbatim (12.09.2026, le propriétaire, CEO) :
 
 « on ne s est pascompris enceque concerne la documentation.. je ne veux psla
 documentation de ce qui a ete changer..je veuxla documentation de la vie de
@@ -469,7 +469,7 @@ le mois et l'année ont chacun leur forme). Bestätigung et Durchführung comme
 documentations séparées (sous réserve de la décision 1). Le filtre de période
 sur la date de saisie (remplacé par la date métier).
 
-## 8. Les décisions qui reviennent à Wilfrid
+## 8. Les décisions qui reviennent à le propriétaire
 
 1. Bestätigung et Durchführung dans la chronique de l'Einsatzleitung, comme
    colonnes de la même ligne, avec deux vues dérivées pour le Teamleiter et la

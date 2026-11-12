@@ -91,7 +91,7 @@ identifiant sur 11 sites).
    son motif, avancement en secondes restantes. Banc `dette1-geo-takt` :
    **8 cas, à sec** — c'est l'appelant qui parle au réseau (F7 le vérifie sur
    la source).
-   ⚠️ **Le brancher reste une décision de Wilfrid** : ça veut dire des
+   ⚠️ **Le brancher reste une décision de le propriétaire** : ça veut dire des
    centaines d'appels à un service public gratuit et des écritures en
    production. Le code est prêt et prouvé ; le geste ne m'appartient pas.
 

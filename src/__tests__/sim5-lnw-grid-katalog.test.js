@@ -19,7 +19,7 @@
 //  bougent pas : c'est le code qui porte la paie, les taux et le Nachweis ».
 //  Le jour où un code OFFICIEL change ou disparaît du catalogue, la GRID
 //  continuerait d'imprimer l'ancien sur le document officiel — une colonne
-//  qui ne correspond plus à rien, sur le papier que Wilfrid signe. Ce banc
+//  qui ne correspond plus à rien, sur le papier que le propriétaire signe. Ce banc
 //  rend ce jour-là ROUGE, et nommément.
 //
 //  CE QU'IL NE FAIT PAS, DÉLIBÉRÉMENT. Il ne casse QUE dans un sens : si la
@@ -32,7 +32,7 @@
 //
 //  La GRID n'est pas exportée (et ne doit pas l'être pour un banc). On la lit
 //  par la seule porte publique, `damierGitter`, appelée sans damier : elle
-//  rend alors le gabarit de Wilfrid à la cellule près — « (offen) » vidée,
+//  rend alors le gabarit de le propriétaire à la cellule près — « (offen) » vidée,
 //  aucune fonction maison ajoutée — et les codes y sont intacts.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -49,7 +49,7 @@ describe("#15 la GRID du PDF et le catalogue des fonctions disent les mêmes cod
   it("la grille se lit bien, et elle porte des codes (sinon ce banc ne mesure rien)", () => {
     expect(Array.isArray(gitter) && gitter.every(Array.isArray),
       "damierGitter([]) rend bien une grille de lignes").toBe(true);
-    expect(gitter.length, "les quatre lignes du gabarit de Wilfrid").toBe(4);
+    expect(gitter.length, "les quatre lignes du gabarit de le propriétaire").toBe(4);
     expect(new Set(gitter.map((l) => l.length)), "six cases par ligne").toEqual(new Set([6]));
     expect(gridCodes.length, "le gabarit cite des codes à trois chiffres").toBeGreaterThan(0);
     expect(katalog.length, "le catalogue en porte aussi").toBeGreaterThan(0);

@@ -132,7 +132,7 @@ fait `on conflict do nothing`, et le `delete` du 24.10 appliqué. Résultat :
 > écriture que le réseau refuse ». **Il n'en est rien.** Sur la tête posée,
 > `src/lib/roles.js` porte `MATERIAL_SCHREIBT=["master","chefin","einsatzleiter",`
 > `"material"]` — **le Teamleiter n'y est pas**, et la ligne dit pourquoi en propre :
-> « *24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l'écriture ici* ».
+> « *24.10.2026, ORDRE DE LE PROPRIÉTAIRE (hotfix) : le Teamleiter PERD l'écriture ici* ».
 > Le commit `12b30f83e` du lot T11 avait **rendu** `material` au Teamleiter en effaçant
 > cette ligne ; l'ordre du 24.10 l'a révisé, et la ligne de `roles.js` est désormais la
 > trace écrite de cet ordre.
@@ -180,7 +180,7 @@ corrigé avant la mesure et non après.**
 > était posée « au staging seulement ». **C'est faux.** Mesure des deux mondes :
 > **0 ligne des deux côtés**, empreinte des droits `109bf6c5…` identique. Le
 > correctif a été posé **en production le 24.10 à 20 h 45 UTC**, sur le mot direct
-> de Wilfrid.
+> de le propriétaire.
 >
 > **D'où venait mon erreur, et elle se retient :** du message du commit `73690aba`,
 > « POSEE AU STAGING SEULEMENT ». Il était **vrai à l'heure où il a été écrit**, et

@@ -192,7 +192,7 @@ describe("S-100 · rouge, et sans issue par le Nachtrag", () => {
   //  cliquer — et un projet à 80 h sur 100 se retrouvait proposé à la
   //  facturation alors que rien n'était au-dessus du Soll.
   //
-  //  Décision de Wilfrid le 13.08 : l'alerte informe, elle ne propose plus.
+  //  Décision de le propriétaire le 13.08 : l'alerte informe, elle ne propose plus.
   //  L'information ne se perd pas — elle change de place et de nature.
   //  Encore un cas où un banc vert cachait ce que l'écran montrait.
   // ------------------------------------------------------------

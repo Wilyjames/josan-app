@@ -10,11 +10,11 @@ und 727 ; altes MaPlan `App.jsx` l. 21082). Der Knopf schreibt `st: "digital"` i
 `app_state_ln_ma_inhalt_garde` (20261107192500) lässt für eine Mitarbeiter-Sitzung nur `hochgeladen` durch →
 42501 bei **jedem** Tipp.
 
-## Entscheidung Nr. 5 (Koordinator auf Anweisung von Wilfrid, 11.11): « digital » ist ZUGELASSEN
+## Entscheidung Nr. 5 (Koordinator auf Anweisung von le propriétaire, 11.11): « digital » ist ZUGELASSEN
 
 Migration `20261111306100_ln_ma_digital_admis.sql`: ohne Eintrag ist `digital` erlaubt; `read_from["ln_ma_digital"] = "aus"` ist die Notbremse. Der Abschnitt darunter beschreibt den ersten Stand (Schalter AUS), den 306100 ablöst.
 
-## Erster Stand (TRANCHÉ, Delegation von Wilfrid vom 10.11)
+## Erster Stand (TRANCHÉ, Delegation von le propriétaire vom 10.11)
 
 Die vorsichtigste, umkehrbare Lösung: die Wache **kann** `digital` zulassen (ein Einreichen, keine Prüfung — das
 LN-Management prüft danach), aber nur bei Schalter EIN. Standard AUS: der Server bleibt wie heute, und der Client
@@ -23,7 +23,7 @@ bietet den Knopf **nicht** an (`lnMaDigitalErlaubt()` = false, auch wenn die Mig
 Offen bei den Fenstern von maDesign2 und App.jsx (außerhalb des Bereichs ln): den Knopf nur zeigen, wenn
 `await lnMaDigitalErlaubt()` true ist.
 
-## Reihenfolge (POUR WILFRID)
+## Reihenfolge (POUR LE PROPRIÉTAIRE)
 
 Code (maDesign2 + App.jsx lesen `lnMaDigitalErlaubt`) in Produktion → Migration Staging → Migration Produktion →
 Schalter EIN → Beobachtung. Jeder Zwischenstand ist sicher: ohne Migration oder bei AUS ist der Knopf weg.
@@ -45,7 +45,7 @@ setzt nur das LN-Management ; `anzahlAblehnungen` bleibt Geschichte. Keine Daten
 
 ## Stand nach Entscheidung Nr. 5
 
-Reihenfolge: Code (Plan.jsx / App.jsx lesen `lnMaDigitalErlaubt()`) → 20261111306000 + 20261111306100 auf Staging (Koordinator) → Produktion (Wilfrid). Kein Schalter zu setzen. Notbremse:
+Reihenfolge: Code (Plan.jsx / App.jsx lesen `lnMaDigitalErlaubt()`) → 20261111306000 + 20261111306100 auf Staging (Koordinator) → Produktion (le propriétaire). Kein Schalter zu setzen. Notbremse:
 
 ```sql
 update public.app_config set value = value || '{"ln_ma_digital": "aus"}'::jsonb where key = 'read_from';

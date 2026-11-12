@@ -1,6 +1,6 @@
 // ============================================================
 //  05.09.2026 (soir) — MESUREUR voie5 · CONFIRMATION KONF2 des scenarios
-//  S59, S60, S61 (lot voie5). ORDRE DE WILFRID (19 h 50) : « je ne veux
+//  S59, S60, S61 (lot voie5). ORDRE DE LE PROPRIÉTAIRE (19 h 50) : « je ne veux
 //  absolument pas que tu rejoues les tests — je veux JUSTE que tu
 //  confirmes les corrections a l'ecran ». Ce fichier NE rejoue donc PAS
 //  les scenarios entiers : il construit, pour CHAQUE ligne repariert[]

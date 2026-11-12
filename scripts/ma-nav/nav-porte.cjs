@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ============================================================
-//  08.11.2026 · LAUF 4 · B2 — PORTE PIXELS de la navigation MA (palette de Wilfrid).
+//  08.11.2026 · LAUF 4 · B2 — PORTE PIXELS de la navigation MA (palette de le propriétaire).
 //  Compare la navigation montée seule (scripts/ma-nav/nav-vorschau.jsx : feuille de
 //  la maison, qui porte la palette MA de A1, et le seed de la palette) avec les captures
 //  de référence coord/uebergabe · maquettes/palette/ecrans :

@@ -8,11 +8,11 @@ metadata:
   modified: 2026-09-23T19:03:08.959Z
 ---
 
-23.09.2026, accord de Wilfrid : « oui fais-le après le tour BE ».
+23.09.2026, accord de le propriétaire : « oui fais-le après le tour BE ».
 
 **Fait :** `e32e85e4` (règle `.side` du bloc 820 px) EN LIGNE index-bhP0ixiH ; `b7ef0a57` (règle `.side` du bloc 1020 px) et `24121be7` (onze règles : A1 A2 A4 A5 A6 du bloc 820, B1 B2 B3 B4 B5 B7 du bloc 1020) poussés. La fenêtre BE construit la tête et fait UNE bascule pour tout ; elle doit me rendre l'heure et le hash servi. À vérifier ensuite : le CSS servi ne contient plus `.side-grp-l{display:none}` ni `.side-out{border:none;padding:8px}`.
 
-**Restent, vivantes :** `.side-nav button{…min-width:58px}` (820, donne min-width aux en-têtes `.side-grp-h`) et `.side-foot{display:flex;flex-direction:row;align-items:center;…}` (1020 ; seul flex-direction:row sous 820 px depuis le retrait d'A5 : A5 n'était morte QUE parce que B6 posait la même valeur). Hors périmètre, décision de Wilfrid : `.main{padding-bottom:86px}`, `.content{padding-bottom:96px}` et le 96px de `.content` (820).
+**Restent, vivantes :** `.side-nav button{…min-width:58px}` (820, donne min-width aux en-têtes `.side-grp-h`) et `.side-foot{display:flex;flex-direction:row;align-items:center;…}` (1020 ; seul flex-direction:row sous 820 px depuis le retrait d'A5 : A5 n'était morte QUE parce que B6 posait la même valeur). Hors périmètre, décision de le propriétaire : `.main{padding-bottom:86px}`, `.content{padding-bottom:96px}` et le 96px de `.content` (820).
 
 **Le banc (réutilisable)** : `<scratchpad a36463ca>/tiroir-banc/` : `generer.mjs` écrit `index.html` (CSS réel + balisage du tiroir recopié d'App.jsx + positions des candidates DANS leur bloc) ; `banc.js` rend chaque variante dans des iframes par largeur, compare toutes les propriétés calculées, ::before/::after, rectangles. Trois pièges mesurés :
 1. le navigateur intégré refuse `file://` : servir par une entrée TEMPORAIRE de `.claude/launch.json` (fichier SUIVI : la retirer après) avec `python -m http.server 8791 --bind 127.0.0.1 --directory …` ;

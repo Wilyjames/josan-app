@@ -1,7 +1,7 @@
 // ============================================================
 //  05.11.2026 · LAUF 4, Gate Sweep — LA BASCULE PFLICHT ACCEPTE SA CIBLE.
 //
-//  Décision : SYNC GO coordinateur 05.11.2026 15:10, délégation Wilfrid.
+//  Décision : SYNC GO coordinateur 05.11.2026 15:10, délégation le propriétaire.
 //  Mesuré au banc (26.11) : DOUBLE CLICK et IDEMPOTENCE FAIL sur
 //  `verwaltungRepository.dokumentTypPflichtUmschalten` — deux clics en vol
 //  donnaient deux bascules, la seconde défaisant la première.

@@ -8,7 +8,7 @@ metadata:
   modified: 2026-09-23T17:35:13.541Z
 ---
 
-11.09.2026 : Wilfrid a demandé de retirer `.side{position:fixed;bottom:0;…}` du bloc
+11.09.2026 : le propriétaire a demandé de retirer `.side{position:fixed;bottom:0;…}` du bloc
 `@media(max-width:820px)` de `src/styles.js` avec une preuve HORS LIGNE (« lecture de
 styles.js, pas de navigateur »). Un banc `cascade-check.mjs` (~250 lignes, écrit dans le
 scratchpad de la session, à réécrire au besoin) a fait la preuve en quelques secondes :

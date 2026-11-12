@@ -6,7 +6,7 @@ pour la part qui tombe dans `src/lib`.
 
 ## La décision
 
-Wilfrid, 21.10.2026 au soir, cité au mot (`CONSIGNES-SIM5.md` §0 bis) :
+le propriétaire, 21.10.2026 au soir, cité au mot (`CONSIGNES-SIM5.md` §0 bis) :
 
 > « Tranche en heures écoulées : la nuit du 25.10 compte le temps réellement
 > écoulé (la nuit fait 9 h de présence réelle), pour le repos et la paie.
@@ -31,7 +31,7 @@ d'exactement une heure.
 
 La lecture écoulée est la bonne, et elle était déjà **délibérée** : le commentaire
 de `ruheVerstoesse` nomme cette nuit-là depuis le 02.09.2026. La décision de
-Wilfrid en fait la loi de la maison ; les trois jumelles s'alignent dessus.
+le propriétaire en fait la loi de la maison ; les trois jumelles s'alignent dessus.
 
 **Et le sens de mars est le plus coûteux.** Mesuré, pas raisonné : un repos
 samedi 28.03 21:00 → dimanche 29.03 08:00 dure **réellement dix heures** (la nuit
@@ -86,7 +86,7 @@ en `ROUTAGE.jsonl`.
 `src/lib/lohn.js:655-667` porte le **Wortlaut 455** du 08.10.2026 : l'attribution
 du **jour** des majorations, en jours du calendrier, et il nomme déjà le
 25.10.2026 comme jour de 25 h. Mon brief me l'interdit nommément, et la décision
-de Wilfrid porte la **durée**, pas l'attribution du jour. Il n'y a **pas une ligne**
+de le propriétaire porte la **durée**, pas l'attribution du jour. Il n'y a **pas une ligne**
 de moi dedans.
 
 Il en reste un résidu, **mesuré et nommé** plutôt que laissé derrière :
@@ -96,7 +96,7 @@ de Sonntagszuschlag = 93,75 € ; **après** 8,000 h + 6,000 h = 100,00 € ; la
 présence de nuit réelle vaut 8,250 h. Le lot **améliore** le chiffre et ne le casse
 pas ; il reste un quart d'heure de majoration sous le compte pour cette seule nuit.
 La fermer demanderait de réécrire la boucle du Wortlaut 455 — donc une parole de
-Wilfrid, pas un geste de correcteur.
+le propriétaire, pas un geste de correcteur.
 
 ## Le banc G2, qui ne voyait rien
 

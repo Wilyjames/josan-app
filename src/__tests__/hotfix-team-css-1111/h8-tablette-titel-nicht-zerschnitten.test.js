@@ -4,7 +4,7 @@
 // ROUGE VOULU AVANT CORRECTION : à 744×1133 (iPad mini en portrait), le titre de la liste « Chats » est coupé en plusieurs
 // lignes — 34×57 en plein écran, 15×142 hors plein écran (une lettre par ligne) — à verdir par HOTFIX-TEAM-CSS-8.
 // ============================================================
-//  HOTFIX-TEAM-CSS-8 (T2 rendu par A.hotfix-bureau, bus az51, sur l'ordre de Wilfrid ~10:20Z : « vérifie que l'application
+//  HOTFIX-TEAM-CSS-8 (T2 rendu par A.hotfix-bureau, bus az51, sur l'ordre de le propriétaire ~10:20Z : « vérifie que l'application
 //  s'adapte bien à tous les écrans et est responsive, notamment même pour les tablettes et les iPad ») —
 //  banc NAVIGATEUR (Chromium, Vite), scène browser/team.jsx (l'écran Team RÉEL, feuilles réelles, aucun réseau).
 //
@@ -23,7 +23,7 @@
 //  Le banc mesure la hauteur rendue du titre contre son interligne : plus d'une ligne = la place manque.
 //
 //  LES TAILLES : celles que A a demandées pour l'express 31b (744×1133, 820×1180, 1024×768, 1180×820) et, en TÉMOIN, les deux
-//  tailles de téléphone de l'ordre de Wilfrid — là, la barre sur la rangée du titre est voulue et ne doit PAS changer.
+//  tailles de téléphone de l'ordre de le propriétaire — là, la barre sur la rangée du titre est voulue et ne doit PAS changer.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";

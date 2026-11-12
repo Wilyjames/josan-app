@@ -162,11 +162,11 @@ describe("Szenario 12A — Administrator : la maintenance, seul", () => {
     expect(qrMat).not.toBe(qrFz);
 
     // ⑮ purge des journaux d'administration — SANS toucher au métier
-    // 03.09.2026 — WILFRID TRANCHE (Q3) : la purge exige désormais un MOTIF
+    // 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q3) : la purge exige désormais un MOTIF
     // (blancs compris refusés) et le nom RÉEL de la personne, comme la remise
     // à zéro globale. Le scénario les fournit ; ce qu'il mesure ici — « la
     // purge n'emporte aucune donnée métier » — ne change pas.
-    await adminProtokolleLoeschen({ rolle: "master",  wer: "Romuald Wilfrid Nya", grund: "Ende der Abnahme" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Romuald le propriétaire", grund: "Ende der Abnahme" });
     const lnNachPurge = await lnRepository.list();
     expect(lnNachPurge[`${TAG}|0|0`], "⑮ la purge n'emporte AUCUNE donnée métier").toBeTruthy();
     const wochen = await sGet(`plan:week:${TAG}`, null);
@@ -245,7 +245,7 @@ describe("Szenario 12B — Administrator × Mitarbeiter : réparer", () => {
     // ⑬ purge des binaires anciens — les données métier restent
     await sSet("file:alt-1", { data: "x", ts: "2020-01-01" });
     // Q3 (03.09) : motif obligatoire et nom réel — voir ⑮ plus haut.
-    await adminProtokolleLoeschen({ rolle: "master",  wer: "Romuald Wilfrid Nya", grund: "Ende der Abnahme" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Romuald le propriétaire", grund: "Ende der Abnahme" });
     lnState = await lnRepository.list();
     expect(lnState[`${TAG}|0|1`].fileId, "⑬ la purge épargne le métier").toBe("f-ln-14");
 

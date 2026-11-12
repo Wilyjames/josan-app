@@ -9,7 +9,7 @@
 //  pures, jouables sans navigateur.
 //
 //  CE QUE L'INDICATEUR EST, ET CE QU'IL N'EST PAS. Il compte CET APPAREIL, et
-//  il le dit : `quelle: "geraet"`. La fenêtre 1 porte à Wilfrid la question
+//  il le dit : `quelle: "geraet"`. La fenêtre 1 porte à le propriétaire la question
 //  d'un indicateur de MAISON, qui exigerait une clef de magasin, une classe de
 //  données et un droit de lecture. Tant que cette décision n'est pas prise, un
 //  chiffre présenté comme celui de la maison serait faux, et un chiffre faux
@@ -33,7 +33,7 @@ export const RUECKMELDUNG_KEY = "josan:assistent:rueckmeldung";
 export const RUECKMELDUNG_MAX = 200;
 
 /** Les deux jugements, et rien entre les deux : « peut-être » ne se mesure
- *  pas, et une échelle à cinq crans demande une décision de Wilfrid. */
+ *  pas, et une échelle à cinq crans demande une décision de le propriétaire. */
 export const URTEIL = Object.freeze({ HILFREICH: "hilfreich", NICHT: "nicht_hilfreich" });
 export const URTEILE = Object.freeze([URTEIL.HILFREICH, URTEIL.NICHT]);
 
@@ -176,7 +176,7 @@ export function rueckmeldungKennzahl(liste, { profil = null } = {}) {
   return {
     // CE CHIFFRE COMPTE CET APPAREIL, et il le dit lui-même : un indicateur de
     // maison exige une clef de magasin, une classe de données et un droit de
-    // lecture, et cette décision appartient à Wilfrid.
+    // lecture, et cette décision appartient à le propriétaire.
     quelle: "geraet",
     gesamt: mein.length,
     hilfreich,

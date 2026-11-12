@@ -1,4 +1,4 @@
-> **MISSION ABANDONNÉE le 01.10.2026, clause 290.** Wilfrid est revenu aux SEPT dimensions du concept smart, celles de la version 1 ; les dix dimensions ajoutées au soir du 30.09 tombent, et cette mission avec elles. Elle n'a jamais été lancée. Le fichier reste au dépôt pour que personne ne la réécrive un jour sans savoir qu'elle avait été écartée. Ne pas l'exécuter.
+> **MISSION ABANDONNÉE le 01.10.2026, clause 290.** le propriétaire est revenu aux SEPT dimensions du concept smart, celles de la version 1 ; les dix dimensions ajoutées au soir du 30.09 tombent, et cette mission avec elles. Elle n'a jamais été lancée. Le fichier reste au dépôt pour que personne ne la réécrive un jour sans savoir qu'elle avait été écartée. Ne pas l'exécuter.
 
 # Mission S11 — Dimensions 11 et 13 du concept smart : le radar des clients et des Aufträge (« Kunden-Radar ») et le compas de l'argent (« Finanz-Kompass »)
 

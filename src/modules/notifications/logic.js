@@ -19,7 +19,7 @@ export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 
 // ------------------------------------------------------------
 //  n°344 — LE MOT `hoch` PORTE LE DEVOIR D'UN `wichtig` (Wortlaut 173,
-//  réponse de Wilfrid à Q13 : branche (a)).
+//  réponse de le propriétaire à Q13 : branche (a)).
 //
 //  Mesuré à l'écran le 27.08 sur `index-YOTPyCnD.js`, cloche de
 //  l'Administrator, période « Alle » : CINQ « Dokument ABGELAUFEN »
@@ -30,7 +30,7 @@ export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 //
 //  Le n°313 avait donné à `hoch` son HABIT (`prioKlasse` → `p-wichtig`)
 //  et disait, à raison, qu'un habit n'est pas un rang : le DEVOIR est
-//  resté ouvert jusqu'à ce que Wilfrid le tranche. C'est fait.
+//  resté ouvert jusqu'à ce que le propriétaire le tranche. C'est fait.
 //
 //  On traduit à la LECTURE, pas à la source : les producteurs continuent
 //  d'écrire `hoch` (Wortlaut 173, « INCHANGÉ ») et le mot a désormais un
@@ -57,7 +57,7 @@ export function prioNorm(p) {
 //  0 avis sur 142 lui étaient adressés, et aucune diffusion `an:'dispo'` non
 //  plus. Sa cloche ne pouvait donc rien afficher, jamais.
 //
-//  Décision de Wilfrid (11.08) : l'Administrator VOIT TOUT. C'est cohérent avec
+//  Décision de le propriétaire (11.08) : l'Administrator VOIT TOUT. C'est cohérent avec
 //  ce qu'il est déjà — le seul profil qui a accès à tous les écrans. On ne
 //  l'adresse pas pour autant : aucun émetteur ne change, aucun autre profil ne
 //  perd quoi que ce soit. C'est une règle de LECTURE, pas d'émission.
@@ -85,7 +85,7 @@ export function istDispoZiel(an) {
 }
 
 // ------------------------------------------------------------
-//  03.09.2026 — WILFRID TRANCHE (Q21) : LA CLOCHE SAIT VISER UN COMPTE.
+//  03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q21) : LA CLOCHE SAIT VISER UN COMPTE.
 //
 //  LE FAIT MESURÉ, épinglé le 03.09 par le banc R06/A12 (preuve ③) :
 //  « `passtZuWho` ne connaît que 'dispo', 'dispo:<drole>', 'ma:*' et
@@ -456,7 +456,7 @@ export function zaehleUngelesen(list) {
 }
 
 /** Q32 — « le badge compte ce que son propre panneau cache » (02.09.2026,
- *  agents ; Wilfrid tranche : bug franc, on répare). La fenêtre de période
+ *  agents ; le propriétaire tranche : bug franc, on répare). La fenêtre de période
  *  range l'HISTOIRE ; elle n'a pas le droit de cacher ce que la cloche
  *  promet ENCORE. On rend donc la liste filtrée AUGMENTÉE des cloches que le
  *  badge compte et que la fenêtre a laissées dehors — un Baustellen-Hinweis
@@ -582,7 +582,7 @@ export function wendeStatusAn(list, status) {
 }
 
 // ============================================================
-//  24.09.2026 — LE LIEN DU PUSH (chaîne push, décision de Wilfrid).
+//  24.09.2026 — LE LIEN DU PUSH (chaîne push, décision de le propriétaire).
 //
 //  `public/sw.js` ouvre « /?notif=<id> » quand le doigt touche la
 //  notification du téléphone, et AUCUN code ne lisait ce paramètre : l'app

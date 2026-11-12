@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · B.finitions-ma (ordre de Wilfrid via A, q95c ; ajout de A 2bnq/6i9o) — Profil MA :
+//  09.11.2026 · B.finitions-ma (ordre de le propriétaire via A, q95c ; ajout de A 2bnq/6i9o) — Profil MA :
 //   ① au téléphone (412), la page se resserre : monde vide < 4450 px de document (avant : 4618), monde réel < 4850 (avant : 4991),
 //      sans débordement horizontal à 360 et 412 ;
 //   ② « Schriftart » est une pilule de la palette (coin ≥ moitié de la hauteur, ▾ texte effacé, ≥ 44 px, contraste ≥ 4,5:1), à 412 ET 1440 ;

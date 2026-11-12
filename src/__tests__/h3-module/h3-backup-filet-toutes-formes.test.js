@@ -51,7 +51,7 @@ async function photoAlt() { const p = await sammleBackup(); p.keys["state:projek
 describe("H3 tour 4 · le filet, toutes ses formes", () => {
   it("① maison saine avec une tranche du journal : la restauration passe, AVEC retour", async () => {
     LAGER.set("state:eventlog_tag_2026-11-05", JSON.stringify([{ id: "e1", ts: "2026-11-05T08:00:00.000Z" }]));
-    const r = await backupWiederherstellen(await photoAlt(), { rolle: "master", wer: "Wilfrid Nya" });
+    const r = await backupWiederherstellen(await photoAlt(), { rolle: "master", wer: "le propriétaire" });
     expect(r.rueckwegVerloren).toBe(null);
     const filet = await vorWiederherstellungVoll();
     expect(filet.keys["state:eventlog_tag_2026-11-05"]).toBeTruthy();
@@ -61,7 +61,7 @@ describe("H3 tour 4 · le filet, toutes ses formes", () => {
   it("② la tranche du journal relue après un oubli de version (rechargement) : passe aussi", async () => {
     LAGER.set("state:eventlog_archiv_tag_2026-10-02", JSON.stringify([{ id: "a1", ts: "2026-10-02T08:00:00.000Z" }]));
     versionVergessen("state:eventlog_archiv_tag_2026-10-02");
-    const r = await backupWiederherstellen(await photoAlt(), { rolle: "master", wer: "Wilfrid Nya" });
+    const r = await backupWiederherstellen(await photoAlt(), { rolle: "master", wer: "le propriétaire" });
     expect(r.rueckwegVerloren).toBe(null);
   });
 
@@ -69,7 +69,7 @@ describe("H3 tour 4 · le filet, toutes ses formes", () => {
     it(`${nr} ${titel} lue en échec pendant la photo d'avant : refus nommé, rien n'est écrit`, async () => {
       const photo = await photoAlt();
       delete MEM[key]; KAPUTT.add(key); GESCHRIEBEN = [];
-      const e = await backupWiederherstellen(photo, { rolle: "master", wer: "Wilfrid Nya" }).then(() => null, (x) => x);
+      const e = await backupWiederherstellen(photo, { rolle: "master", wer: "le propriétaire" }).then(() => null, (x) => x);
       KAPUTT.clear();
       expect(e && e.verweigert).toBe(true);
       expect(e.message).toContain(key);
@@ -83,7 +83,7 @@ describe("H3 tour 4 · le filet, toutes ses formes", () => {
   it("⑤ session morte (401) sur une clé de la photo : refus, rien n'est écrit", async () => {
     const photo = await photoAlt();
     delete MEM["app:ui"]; versionVergessen("app:ui"); KAPUTT_STATUS = 401; KAPUTT.add("app:ui"); GESCHRIEBEN = [];
-    const e = await backupWiederherstellen(photo, { rolle: "master", wer: "Wilfrid Nya" }).then(() => null, (x) => x);
+    const e = await backupWiederherstellen(photo, { rolle: "master", wer: "le propriétaire" }).then(() => null, (x) => x);
     KAPUTT.clear();
     expect(e && e.verweigert).toBe(true);
     expect(GESCHRIEBEN.filter((k) => PHOTO_KEYS(photo).includes(k))).toEqual([]);

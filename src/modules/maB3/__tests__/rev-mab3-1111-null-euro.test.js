@@ -1,4 +1,4 @@
-// rev-mab3 · n° 12 TRANCHÉ (délégation de Wilfrid, 11.11) : un PREMIER Tankbeleg à 0 € partait sans un mot — tout l'argent envoyé
+// rev-mab3 · n° 12 TRANCHÉ (délégation de le propriétaire, 11.11) : un PREMIER Tankbeleg à 0 € partait sans un mot — tout l'argent envoyé
 // devenait une Differenz à la charge du compte. Maintenant : le premier tap demande « Wirklich 0 € ? Der ganze Betrag wird deinem Konto
 // belastet. », le bouton dit « Ja, 0 € senden », le second tap envoie (calcul inchangé). Changer le Betrag retire la question.
 // Echter TankBlattBeleg im Chromium (Bühne des Audits).

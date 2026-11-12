@@ -172,7 +172,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         await refetch();
         return r;
       },
-      // 02.09.2026 — décision de Wilfrid, les 245 : le retrait d'un Aushang
+      // 02.09.2026 — décision de le propriétaire, les 245 : le retrait d'un Aushang
       // écrit au Verlauf. Un journal qui dit « System » ne répond pas à la
       // question pour laquelle il existe ; on lui passe donc la personne qui
       // a cliqué, comme `erstellen` le fait déjà pour l'auteur.

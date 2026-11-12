@@ -35,7 +35,7 @@ import { istEinstieg } from "../moteur/einstieg.mjs";
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 
-/** PROPOSITION de frequences — la decision appartient a Wilfrid
+/** PROPOSITION de frequences — la decision appartient a le propriétaire
  *  (concept 15 : « les frequences se reglent par la valeur et par le
  *  risque, et appartiennent a la direction »). Proposee le 27.08. */
 export const REGELN_VORSCHLAG = {

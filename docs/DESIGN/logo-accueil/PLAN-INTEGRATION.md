@@ -1,9 +1,9 @@
 # Plan d'intégration — logo au trait et page d'accueil (06.11.2026)
 
-Maquettes validées par Wilfrid : https://claude.ai/artifact/5rdCAFH44wzBCsFYr8Pmnv
+Maquettes validées par le propriétaire : https://claude.ai/artifact/5rdCAFH44wzBCsFYr8Pmnv
 Après validation, il a demandé deux ajouts pour la barre de navigation : un peu d'or dans le logo (l'arc, le pare-brise et le rail du bas) et « JOSAN COCKPIT » écrit sous le logo.
 
-**Règle de Wilfrid : on ne retire rien.** Tout ce qui entoure le logo et le formulaire reste en place, avec les mêmes classes et les mêmes mots :
+**Règle de le propriétaire : on ne retire rien.** Tout ce qui entoure le logo et le formulaire reste en place, avec les mêmes classes et les mêmes mots :
 - le bandeau `NetzBand` ;
 - le message d'erreur et le message d'info ;
 - l'œil du mot de passe et « Passwort vergessen? » ;
@@ -48,8 +48,8 @@ Le bouton de connexion garde le texte « Anmelden » dans les deux onglets. « D
 - **l.1129** `<img src={LOGO_GOLD}>` → `<LinienLogo farbe="gold" breite={260} animiert className="jg-in"/>`.
 - **l.1130-1145** : le titre, « Willkommen zurück. » et la ligne de slogan sont gardés tels quels. Ajout du reflet doré sur « Josan ».
 - **l.1146-1170**, le formulaire : style de la carte (`formStyle` l.1191), style du bouton (`btnStyle`), étiquettes visibles « E-Mail » et « Passwort » (mots déjà traduits). Les champs, l'œil, `err`/`info`, « vergessen » et `jg-hinweis` ne bougent pas.
-- **l.1171-1174**, `jg-desktop-credit` : **gardé mot pour mot et à sa place**, juste sous la carte de connexion (pas en bas de page, consigne de Wilfrid), avec le nom, Impressum, Datenschutz et App installieren.
-- Transparence de la carte : celle de la première maquette (verre clair, validée par Wilfrid ; une version opaque a été refusée).
+- **l.1171-1174**, `jg-desktop-credit` : **gardé mot pour mot et à sa place**, juste sous la carte de connexion (pas en bas de page, consigne de le propriétaire), avec le nom, Impressum, Datenschutz et App installieren.
+- Transparence de la carte : celle de la première maquette (verre clair, validée par le propriétaire ; une version opaque a été refusée).
 - CSS l.185-280 : nouvelles règles ajoutées. Les classes existantes ne sont pas renommées.
 - **Mots nouveaux** dans la maquette : « EINSATZPLANUNG · BAHNBETRIEB » au-dessus du titre et « RUND UM DIE BAHN » dans le pied de page. Il faut les traduire en passant par `tt()`, ou bien les abandonner. **Par défaut, je les abandonne**, pour ne créer aucun mot nouveau.
 
@@ -68,7 +68,7 @@ Le bouton de connexion garde le texte « Anmelden » dans les deux onglets. « D
 ## Jetons App.jsx demandés
 l.31 (import), l.3036 (boot-logo), l.5263 (side-brand), plus en option l.19791 (mahead). Ce ne sont que des remplacements purs, sur une ligne chacun.
 
-## 4. « Profil wählen » — concept validé par Wilfrid (06.11, maquettes 4)
+## 4. « Profil wählen » — concept validé par le propriétaire (06.11, maquettes 4)
 - App.jsx `ProfilWahl` l.3532-3576 (jetons à demander) :
   - le logo au trait or (LinienLogo, 132 px) dans `pw-kopf` ;
   - « Abmelden » en haut à droite sur ordinateur, en bas et toujours visible sur téléphone (`pw-out` gardé) ;

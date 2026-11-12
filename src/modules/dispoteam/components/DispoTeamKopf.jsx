@@ -29,7 +29,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
   useDispoPraesenzKanal(email ? ich : null, { ansicht: view || "", dispoProfiles });
   const praesenz = useDispoPraesenz();
   const [offen, setOffen] = useState(null);   // null = zu ; "" = Team ; "<email>" = Gespräch
-  // HOTFIX 11.11 (Wilfrid) : le bouton de la barre du haut ouvre Team EN VOLLBILD. Depuis 14:55Z toute ouverture de Team part en
+  // HOTFIX 11.11 (le propriétaire) : le bouton de la barre du haut ouvre Team EN VOLLBILD. Depuis 14:55Z toute ouverture de Team part en
   // Vollbild (KommVollbild.jsx) ; ici reste le cas « Team déjà ouvert, menus visibles » au bureau : le clic rend le Vollbild.
   const kopfKlick = () => {
     if (typeof go !== "function") { setOffen(""); return; }
@@ -37,7 +37,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
     go(TEAM_KOPF);
   };
   useEffect(() => {
-    const f = (e) => { if (typeof go === "function") { go(TEAM_KOPF); return; } setOffen(em(e && e.detail && e.detail.email)); };   // 09.11 Wilfrid : « c'est l'écran Team qu'on doit avoir », plus la fenêtre
+    const f = (e) => { if (typeof go === "function") { go(TEAM_KOPF); return; } setOffen(em(e && e.detail && e.detail.email)); };   // 09.11 le propriétaire : « c'est l'écran Team qu'on doit avoir », plus la fenêtre
     window.addEventListener(OEFFNEN_EREIGNIS, f);
     return () => window.removeEventListener(OEFFNEN_EREIGNIS, f);
   }, [go]);

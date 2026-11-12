@@ -1,6 +1,6 @@
 # KONZEPT V10 : LE BETRIEB PROUVABLE
 
-Rédigé le 27.08.2026 à la demande de Wilfrid, pendant que la campagne v6
+Rédigé le 27.08.2026 à la demande de le propriétaire, pendant que la campagne v6
 joue ses derniers tests. Décision de cadrage, dictée par lui le même jour :
 on passe directement de la v6 à la v10, sans versions intermédiaires. Tout
 ce qui aurait pu s'appeler v7, v8 ou v9 est absorbé ici comme organe de la
@@ -63,14 +63,14 @@ demain, et que la loi elle même rend des comptes.
 ## 2. LES INVARIANTS, NON NÉGOCIABLES
 
 Tout ce qui suit respecte, sans exception, les règles que la campagne a
-établies et que Wilfrid a confirmées :
+établies et que le propriétaire a confirmées :
 
 1. Un seul processus, strictement sériel. Aucun sous agent, aucun
    parallélisme, jamais (confirmé le 27.08 : rien en parallèle, la
    Nutzung est la ressource rare). Tout ce qu'un programme local sait
    faire à zéro token doit être fait par un programme local.
 2. Le Wortlaut est en lecture seule pour le système. Seule une session en
-   conversation directe avec Wilfrid y transcrit ses mots. Une question
+   conversation directe avec le propriétaire y transcrit ses mots. Une question
    de fond gèle son sujet jusqu'à sa réponse.
 3. Un banc n'est pas un navigateur. Le verdict final se lit à l'écran de
    production, en chiffres. Une projection, un banc ou un miroir ne sont
@@ -82,7 +82,7 @@ Tout ce qui suit respecte, sans exception, les règles que la campagne a
 6. Nommer n'est pas condamner. Aucun automate n'accuse un homme ; écrire
    à un salarié reste une décision humaine.
 7. Les décisions de fond (argent, droits, obligations, plan comptable,
-   règles d'exploitation) appartiennent à Wilfrid seul.
+   règles d'exploitation) appartiennent à le propriétaire seul.
 8. Pas d'environnement d'essai vivant. S'il en faut un, il est jetable,
    régénéré mécaniquement depuis la production, et un banc miroir prouve
    l'égalité (code au hash près, schéma, données, réglages) avant de
@@ -134,7 +134,7 @@ script rejouable (Playwright, commité dans le dépôt à côté du banc), qui
 refait le geste exact, lit les mêmes chiffres aux mêmes endroits, et rend
 vert ou rouge. Une re-mesure qui coûtait un tick d'API entier coûte
 désormais des minutes de machine locale et presque zéro token. Quand une
-décision de Wilfrid change une règle, le Greffier calcule quelles preuves
+décision de le propriétaire change une règle, le Greffier calcule quelles preuves
 deviennent périmées et la suite SCHIRM les rejoue toutes : les preuves
 STALE se repaient seules.
 
@@ -171,7 +171,7 @@ non pas plus de workers, mais plus de travail par token.
 
 ## 5. L'ŒIL : LE FRONT END PROUVÉ
 
-Exigence dictée par Wilfrid le 27.08 : le front end doit être testé, le
+Exigence dictée par le propriétaire le 27.08 : le front end doit être testé, le
 design, le mobile responsive. L'Œil est l'organe qui le fait, et la
 campagne lui a déjà fourni ses précédents : la modale piégée par une
 animation (n301), les diacritiques turques et roumaines perdues, le
@@ -254,7 +254,7 @@ workers de la v6 payaient en tokens : tenir l'index et les curseurs,
 compiler le digest d'orientation (l'état du système en une page calculée,
 plus dix minutes de relecture de registres), collecter les preuves
 (captures, journaux réseau, extraits), propager les conséquences d'une
-décision de Wilfrid à travers le graphe d'impact et dresser la liste
+décision de le propriétaire à travers le graphe d'impact et dresser la liste
 exacte de ce qui doit être rejoué, tenir les files et préparer chaque
 dossier. Le magistrat ne cherche plus : il reçoit.
 
@@ -296,7 +296,7 @@ Le protocole des questions demeure (clauses verbatim, mesure, branches
 opposées, aucune préférence), et gagne un membre : le prix. La machine de
 simulation qui existe déjà dans l'Einsatzsteuerung joue chaque branche
 sur les données réelles des derniers mois et chiffre ses conséquences.
-Wilfrid a déjà tranché une fois avec un différentiel mesuré après coup
+le propriétaire a déjà tranché une fois avec un différentiel mesuré après coup
 (quatre cent cinq euros ramenés à cent soixante cinq sur un décembre) ;
 désormais le chiffre précède la décision au lieu de la suivre.
 
@@ -394,7 +394,7 @@ Les actes que la loi détermine entièrement s'accomplissent seuls :
 relancer un document selon l'échelle décidée, réclamer le scan d'une
 tournée, préparer l'export DATEV aux numéros figés, proposer les
 affectations que la porte accepte. Trois conditions absolues : l'acte
-figure sur une liste blanche décidée par Wilfrid, entrée par entrée ;
+figure sur une liste blanche décidée par le propriétaire, entrée par entrée ;
 il est signé du système, tracé au Verlauf avec la règle qui le fonde, et
 réversible ; tout cas ambigu remonte à un humain. Les interdits sont
 définitifs : jamais d'argent, jamais de droits, jamais de message
@@ -448,7 +448,7 @@ jamais l'argent ni les droits. Elle n'accusera jamais un homme. Elle ne
 lancera jamais deux choses en parallèle ni un sous agent. Elle ne
 prendra jamais un banc, une projection, une matrice ou un miroir pour un
 verdict : le verdict reste l'écran de production. Une version qui
-déciderait à la place de Wilfrid ne serait pas un progrès mais une
+déciderait à la place de le propriétaire ne serait pas un progrès mais une
 faute : la pyramide s'arrête exactement où commence le législateur.
 
 
@@ -482,7 +482,7 @@ Juge, puis l'Exécuteur, dans cet ordre, chacun avec son banc à deux
 Betrieb prouvable.
 
 
-## 15. CE QUI REVIENT À WILFRID
+## 15. CE QUI REVIENT À LE PROPRIÉTAIRE
 
 Cinq décisions de doctrine, aucune ligne de code : la liste blanche de
 l'Exécuteur, actes nommés un par un ; les fréquences de la Beweisrunde ;
@@ -536,11 +536,11 @@ d'être touchés. Ses règles rendent des comptes à leurs promesses. Ses
 actes déterminés s'accomplissent seuls, signés et réversibles. Et au
 sommet demeure un seul rôle, intact et enfin dégagé de tout le reste :
 écrire la loi, juger les exceptions, décider avec des chiffres. C'est le
-métier de Wilfrid ; tout le reste est le métier de la machine.
+métier de le propriétaire ; tout le reste est le métier de la machine.
 
 ## 18. LA SÉRIE UNIQUE : TOUT À ZÉRO (DÉCISION DU 28.08)
 
-Wilfrid, le 28.08.2026, verbatim : « je veux que la v10 reprend tout a
+le propriétaire, le 28.08.2026, verbatim : « je veux que la v10 reprend tout a
 zero » puis « ou idealement optimes les 3 test en 1 seul », et sa
 confirmation dictée dans la foulée : « oui la v10 doit optimiser tout
 les 3 test en 1 seul..donc a partir des 100 text , les traverseau et

@@ -1,7 +1,7 @@
 // ============================================================
 //  Z6 · 02.10.2026 — CE QUI ATTEND SA SIGNATURE, QUEL QUE SOIT LE JOUR.
 //
-//  LE FAIT, signalé par Wilfrid : « celui qui reçoit le Leistungsnachweis
+//  LE FAIT, signalé par le propriétaire : « celui qui reçoit le Leistungsnachweis
 //  a-t-il un écran pour gérer et pour signer ? », puis « même checkliste
 //  n existe pas chez franknami ».
 //

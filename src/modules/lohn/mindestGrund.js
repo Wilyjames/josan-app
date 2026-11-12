@@ -1,7 +1,7 @@
 // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG ⑨ — DAS IST DES LOHN-MANAGERS UNTER DEM 8-H-MINIMUM BRAUCHT EINEN GRUND.
 //
-//  Wilfrid (QCM, 09.11.2026) : « sa saisie gagne, MAIS il faut un RAPPEL et un MOTIF OBLIGATOIRE pour que ça passe ».
+//  le propriétaire (QCM, 09.11.2026) : « sa saisie gagne, MAIS il faut un RAPPEL et un MOTIF OBLIGATOIRE pour que ça passe ».
 //  Ein Decompte (Abrechnung / Nachtrag) UNTER 8 h für einen Tag, der den 8-h-Boden öffnen würde (Baustelle — nicht
 //  Code 999 —, kein Minijob, mehr als 0 Minuten), braucht einen eigenen Grund — ab dem 09.11.2026, wie der Boden
 //  selbst (MINDEST_V2_AB, in Prod) : der Rappel mit Pflicht-Grund ist das, was den Boden schützt (Entscheid A, 09.11.

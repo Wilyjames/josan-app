@@ -44,7 +44,7 @@ Fonctions posées, **lues dans la fixture, pas inventées**
 **C'est un succès, pas un écart** — et mon banc a cru le contraire.
 
 `250 BE` ressort en `250 BAE`. Ce n'est pas une mutation sauvage : c'est une
-**décision de Wilfrid du 07.10.2026**, citée mot pour mot dans
+**décision de le propriétaire du 07.10.2026**, citée mot pour mot dans
 `src/lib/funktionen.js` — « BE ( Bahnerder ) doit etre BAE ». Le **code** (250)
 ne bouge pas, seul le sigle change, et les anciens sigles restent lus
 (`ALTE_SCHREIBWEISEN`). L'application a donc fait exactement ce qu'elle doit :

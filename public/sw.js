@@ -141,7 +141,7 @@ const VORRAT_FRIST_MS = 15000;   // échéance d'UN fichier
 // les fichiers restants sont nommés, rien n'est retiré, le prochain passage reprend où l'on s'est arrêté.
 const VORRAT_BUDGET_MS = 60000;
 // m-3 (relecture T1) : le vorrat ne retarde plus `install` ni donc `skipWaiting` — une mise à jour reste
-// immédiate (décision du 06.09 et Wilfrid le 14.10 : « quand on fait un update pendant que quelqu'un
+// immédiate (décision du 06.09 et le propriétaire le 14.10 : « quand on fait un update pendant que quelqu'un
 // travaille, ça le déconnecte », voir `activate`). Il part au premier `fetch` de la page servi par ce worker (FetchEvent.waitUntil le garde en
 // vie), après VORRAT_VERZUG_MS : le démarrage de la page passe d'abord, et les fichiers qu'elle a déjà
 // mis au cache ne sont pas retéléchargés. Pas dans `activate` : tant qu'il n'est pas résolu, les `fetch`
@@ -230,7 +230,7 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   seitLetztemSchnitt = 0;
   await self.clients.claim();
 
-  // 14.10.2026, Wilfrid : « quand on fait un update pendant que quelqu'un
+  // 14.10.2026, le propriétaire : « quand on fait un update pendant que quelqu'un
   // travaille, ça le déconnecte ». `client.navigate` rechargeait CHAQUE fenêtre
   // à l'instant même, saisie en cours ou pas, renouvellement de jeton en vol ou
   // pas. Le worker ne recharge plus rien : il ANNONCE la nouvelle version, et
@@ -403,7 +403,7 @@ self.addEventListener("fetch", (e) => {
   // correspond pas à ce qui était demandé n'a rien à faire dans le cache.
   const istSkript = /\.(js|mjs|css)$/i.test(url.pathname);
   try { vorratAnstossen(e); } catch { /* m-1 : jamais au prix de la requête */ }   // 06.11 FAUL-HORS-LIGNE (m-3) : les écrans du MA, après le démarrage, réseau présent seulement
-  // 02.09.2026 — décision de Wilfrid, les 245 : la garde `fehlgeleitet`
+  // 02.09.2026 — décision de le propriétaire, les 245 : la garde `fehlgeleitet`
   // reçoit sa JUMELLE EN LECTURE. La règle écrite juste au-dessus ne valait
   // que pour l'ÉCRITURE — « une réponse dont le TYPE ne correspond pas à ce
   // qui était demandé n'a rien à faire dans le cache » — et le repli hors

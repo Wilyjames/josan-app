@@ -1,6 +1,6 @@
 // ============================================================
 //  05/06.09.2026 (nuit) — S38 · CONFIRMATION KONF2, voie3, VAGUE 2 (apres
-//  le correcteur, S38.fix.json dans 2026-09-05-KONF2). Ordre de Wilfrid
+//  le correcteur, S38.fix.json dans 2026-09-05-KONF2). Ordre de le propriétaire
 //  (19h50) : ne PAS rejouer le scenario, construire la situation MINIMALE
 //  qui declenche les 4 lignes repariert[] du correcteur (procuration
 //  tauschAnwenden : stellvertretend+erfasstVon ecrits, akteurPerson jamais

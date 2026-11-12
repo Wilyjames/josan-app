@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 · Wortlaut 410 ① — LA DATE DU DERNIER CHANGEMENT D'UNE SCHICHT.
 //
-//  CE QUE WILFRID A DIT : « le leistungsnachweisvorbereitung doit prendre le
+//  CE QUE LE PROPRIÉTAIRE A DIT : « le leistungsnachweisvorbereitung doit prendre le
 //  dernier etat modifier...(que ca soit modifier par le leistungsnachweis
 //  manager ou par un changement dans le wochenplannung)..c est le dernier etat
 //  modifier qui prime ».

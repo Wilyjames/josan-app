@@ -1,9 +1,9 @@
 // ============================================================
 //  01.10.2026 · Wortlaut 336 et 337 — L'OUTIL QUI ÉCRIT SUR UN PDF ORIGINAL.
 //
-//  « ils doivent remplir surle pdf original » (Wilfrid). La Baustellen-
+//  « ils doivent remplir surle pdf original » (le propriétaire). La Baustellen-
 //  Checkliste, la Baustellenkontrolle et les Leistungsnachweise ne sont plus
-//  REDESSINÉS par la maison : le fichier de Wilfrid est chargé tel quel, et la
+//  REDESSINÉS par la maison : le fichier de le propriétaire est chargé tel quel, et la
 //  maison y écrit, à ses emplacements, ce qu'elle sait.
 //
 //  CE FICHIER NE CONNAÎT AUCUN FORMULAIRE. Il porte les gestes communs :

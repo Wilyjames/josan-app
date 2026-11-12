@@ -1,5 +1,5 @@
 // ============================================================
-//  G9 · DÉCISION DE WILFRID (09.11.2026, audit Business) : « App ET serveur,
+//  G9 · DÉCISION DE LE PROPRIÉTAIRE (09.11.2026, audit Business) : « App ET serveur,
 //  avec blocage des doublons ».  Migration : 20261109110300.
 //
 //  ① le même fait (type + objet) passé deux fois au serveur ne sonne qu'une fois ;

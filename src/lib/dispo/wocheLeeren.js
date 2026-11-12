@@ -1,5 +1,5 @@
 // ============================================================
-//  SEPTEMBRE VIDÉ (06.11.2026, ordre de Wilfrid relayé par le coordinateur) —
+//  SEPTEMBRE VIDÉ (06.11.2026, ordre de le propriétaire relayé par le coordinateur) —
 //  LA PARTIE PURE DE `scripts/dispo/woche-leeren.mjs`.
 //
 //  « Vider septembre » : SEULEMENT LE PLAN. Les Kästen et les Schichten des

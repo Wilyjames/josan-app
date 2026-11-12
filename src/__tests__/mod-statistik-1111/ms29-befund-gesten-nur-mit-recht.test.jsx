@@ -2,7 +2,7 @@
 // « Befund anlegen », « Aufgabe anlegen » et « Abschließen » s'affichaient à tout profil qui voit l'écran
 // Wirtschaft ; la porte (`torWache("kosten")`) refusait ensuite : un bouton qui ne rend qu'un refus. Les gestes
 // inverses (BefundRueckwege) demandaient déjà le droit. AUCUN droit ne change, RIEN n'est caché (délégation du
-// 10.11 : cacher à un profil ce qu'il voit reste chez Wilfrid) : les boutons restent, grisés, avec leur raison.
+// 10.11 : cacher à un profil ce qu'il voit reste chez le propriétaire) : les boutons restent, grisés, avec leur raison.
 // Rendu réel de l'écran ; monde inventé.
 import { describe, it, expect, beforeEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";

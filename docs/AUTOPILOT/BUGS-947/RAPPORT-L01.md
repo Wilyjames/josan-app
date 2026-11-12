@@ -177,7 +177,7 @@ que j'etends par remplacement, qui ne deplace rien). Le texte exact de la ligne 
 est epingle par **deux bancs hors de mon perimetre** : c'est a toi de faire bouger les
 ancres. Dis-moi quand, je remplace la ligne dans la minute.
 
-### 6. Le constat de L05 sur `dayCount` : il tient, mais la question a porter a Wilfrid n'est pas celle qu'on croit
+### 6. Le constat de L05 sur `dayCount` : il tient, mais la question a porter a le propriétaire n'est pas celle qu'on croit
 
 *(Reponse a la session « Correction bugs application », 16.10.2026. `SendMessage`
 refuse toujours : « this cloud session cannot message other sessions yet ». **Je
@@ -189,7 +189,7 @@ pose a `:10667` ; la pastille ambre sort a `:10748` et lit
 `dayCount[pd.gemeldet+"|"+d]`.
 
 **① Est-ce voulu ? Oui — et pas seulement « voulu ».** Le choix de `gemeldet` est
-declare trois fois, dont une **par Wilfrid lui-meme** :
+declare trois fois, dont une **par le propriétaire lui-meme** :
 
 1. `lib/woche.js:770` : « Name = ABGERECHNET ALS ueberall - **Ausnahme:
    Doppelschicht = GEMELDET ALS** ».
@@ -252,7 +252,7 @@ pour une regle neuve pourrirait avant un an) — donc chez **L04**, pas chez moi
 rend plusieurs pastilles (`App.jsx:10761`), donc la nouvelle y entre **par
 remplacement** de cette ligne et ma regle de nombre de lignes n'est pas un obstacle.
 
-**③ Ce qu'il faut porter a Wilfrid** — pas « changeons la pastille du Doppel », il a
+**③ Ce qu'il faut porter a le propriétaire** — pas « changeons la pastille du Doppel », il a
 tranche cela ; mais ceci, qui est neuf pour lui :
 
 > « Rien n'avertit quand la MEME personne est decomptee deux fois sur le meme jour,
@@ -555,7 +555,7 @@ derivation est **rouge sur la base**, ce que l'ancienne ancre ne savait pas fair
 
 ### ⑦ `s58` ⑤ : la frappe est plus libre qu'avant, et il y a UNE porte neuve que je declare
 
-Le commentaire du cas prevoyait ce moment mot pour mot (« le jour ou Wilfrid
+Le commentaire du cas prevoyait ce moment mot pour mot (« le jour ou le propriétaire
 tranchera pour le refus, ce banc devra etre REECRIT »). Deux choses ont change, **et
 une seule est un refus** :
 
@@ -569,7 +569,7 @@ une seule est un refus** :
 
 **Ce que la nouvelle forme garde** : aucune question, aucun toast d'erreur greffe sur
 le champ, la frappe jamais interrompue, et le **storno** toujours seule porte qui
-refuse un NUMERO pour ce qu'il est. **A TRANCHER PAR WILFRID**, puisque le cas la
+refuse un NUMERO pour ce qu'il est. **A TRANCHER PAR LE PROPRIÉTAIRE**, puisque le cas la
 nomme : si elle refuse cette porte, c'est une ligne ici et une ligne dans `App.jsx`.
 
 ### Et les teeth des cinq derivations, mesurees plutot qu'affirmees
@@ -1670,7 +1670,7 @@ c'est un POINTEUR, et il a bouge.**
 historique de la ref origin/bugs947/base :
   c3462c6ea  16.10 03:25  Rectification : la base des lots est la VRAIE tete, …
   e551f9635  16.10 03:12  Campagne BUGS-947 : le rapport d audit decoupe en seize lots
-  76b259d1c  15.10 22:32  Le J0 est tranche par Wilfrid, …
+  76b259d1c  15.10 22:32  Le J0 est tranche par le propriétaire, …
 
 j'ai branche sur e551f9635 ; la ref vaut aujourd'hui c3462c6ea
 → origin/bugs947/base N'EST PAS ancetre de ma tete
@@ -1693,7 +1693,7 @@ Diffee contre la ref telle qu'elle vaut aujourd'hui, ma branche rend :
 3  12  docs/AUTOPILOT/BUGS-947/README.md
 ```
 
-**Douze lignes otees : ma branche a l'air de DEFAIRE la rectification de Wilfrid.**
+**Douze lignes otees : ma branche a l'air de DEFAIRE la rectification de le propriétaire.**
 Je n'ai jamais touche ce fichier — `git log origin/bugs947/base..HEAD --
 docs/AUTOPILOT/BUGS-947/README.md` rend **0 commit de moi**. Ma branche est
 seulement **anterieure** a la rectification. Et il n'y a pas de danger reel, je
@@ -1865,7 +1865,7 @@ s'etend au-dela de ce fichier. La section suivante le dit un par un.
 
 ---
 
-## DECISION QUI APPARTIENT A WILFRID — defaut 47
+## DECISION QUI APPARTIENT A LE PROPRIÉTAIRE — defaut 47
 
 `exportSeedApp` fabriquait le fichier HTML remis aux employes (« an die Mitarbeiter
 weitergeben ») avec `window.__SEED__ = {...data.stammdaten, dispoPin:"x…"}` : seul le

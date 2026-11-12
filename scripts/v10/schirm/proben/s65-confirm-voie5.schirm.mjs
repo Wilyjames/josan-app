@@ -5,7 +5,7 @@
 //  quatre defauts REELS en aval de ce garde (reponse a la Stellungnahme
 //  desormais tracee, statut qui se ferme quand plus personne n'est
 //  attendu, ligne de Verlauf stellungnahme_beantwortet, cloches 2/jamais
-//  4) et laisse plusieurs REGLES DE FOND ouvertes pour Wilfrid (la note
+//  4) et laisse plusieurs REGLES DE FOND ouvertes pour le propriétaire (la note
 //  suit-elle la decision pour la ponctualite, ou reste-t-elle une
 //  composante objective appliquee d'emblee ; le bareme -4 vs -5 ; le
 //  canal de la reponse mitarbeiter). Ce fichier seme le dossier Pflicht
@@ -239,7 +239,7 @@ export const probe = {
 
     o.mesure("s65_bilan", {
       dossierTomasz, miseEnEquipeTomasz, tomaszDansDurchfuehrung,
-      motif: "Le dossier Pflicht de Tomasz a ete seme (meme porte que S63) et le garde documentaire laisse desormais passer sa mise en equipe sur P-4103 (Di, meme crenau que S63). L'ACTE CENTRAL DU RECIT (constat d'un retard 07:38-15:00/38 min en Durchführung, evenement -4 propose, decision d'annulation de Jörg, note 96->100, reponse pl a la Stellungnahme) N'A PAS ete rejoue au geste : il exige de saisir/corriger un check-in reel (Antrag > checkinKorrigieren, cascade puenktlichkeitBuchen) et le correcteur (65.fix.json, « offen ») a laisse OUVERTES deux regles de fond que Wilfrid n'a pas tranchees — (a) la ponctualite reste-t-elle une composante OBJECTIVE appliquee d'emblee au check-in, ou devient-elle une PROPOSITION en attente de decision comme l'exige S65 ? les portes notationRepository.ereignisVorschlagen/entscheiden que le scenario nomme N'EXISTENT PAS encore ; (b) le bareme standard n'a pas de palier -4 (bonus +1, leger -2, fort -5). Rejouer l'acte central aurait donc mesure un chemin que la maison n'a pas encore construit selon la doctrine S65, plutot qu'un defaut d'ecran — les cellules qui en dependent (Notation, Durchführung Ist-Zeiten specifiques, Stellungnahme statut/reponse, cloches 2, Lohn 112,02€, Verlauf des 3 lignes datees) sont marquees NON JOUEES, motif regle de fond non tranchee, pas SANS_MESURE.",
+      motif: "Le dossier Pflicht de Tomasz a ete seme (meme porte que S63) et le garde documentaire laisse desormais passer sa mise en equipe sur P-4103 (Di, meme crenau que S63). L'ACTE CENTRAL DU RECIT (constat d'un retard 07:38-15:00/38 min en Durchführung, evenement -4 propose, decision d'annulation de Jörg, note 96->100, reponse pl a la Stellungnahme) N'A PAS ete rejoue au geste : il exige de saisir/corriger un check-in reel (Antrag > checkinKorrigieren, cascade puenktlichkeitBuchen) et le correcteur (65.fix.json, « offen ») a laisse OUVERTES deux regles de fond que le propriétaire n'a pas tranchees — (a) la ponctualite reste-t-elle une composante OBJECTIVE appliquee d'emblee au check-in, ou devient-elle une PROPOSITION en attente de decision comme l'exige S65 ? les portes notationRepository.ereignisVorschlagen/entscheiden que le scenario nomme N'EXISTENT PAS encore ; (b) le bareme standard n'a pas de palier -4 (bonus +1, leger -2, fort -5). Rejouer l'acte central aurait donc mesure un chemin que la maison n'a pas encore construit selon la doctrine S65, plutot qu'un defaut d'ecran — les cellules qui en dependent (Notation, Durchführung Ist-Zeiten specifiques, Stellungnahme statut/reponse, cloches 2, Lohn 112,02€, Verlauf des 3 lignes datees) sont marquees NON JOUEES, motif regle de fond non tranchee, pas SANS_MESURE.",
     });
   },
 };

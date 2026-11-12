@@ -1,6 +1,6 @@
 // ============================================================
 //  rev-tutorial-1111 · R4 — ÉCHAP QUITTE LE LECTEUR MÊME APRÈS UN TOUCHER SUR LE VOILE.
-//  TRANCHÉ selon la recommandation (délégation de Wilfrid, 11.11.2026).
+//  TRANCHÉ selon la recommandation (délégation de le propriétaire, 11.11.2026).
 //
 //  Le lecteur écoute Échap sur sa carte (pas sur le document : la touche
 //  reste aux fenêtres de l'app). Un toucher sur le voile sortait le focus de

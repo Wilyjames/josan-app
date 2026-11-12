@@ -92,12 +92,12 @@
 //  compte SANS `lohnsatz.select`, tout le § 1 rougit — « la section
 //  STUNDENLÖHNE est rendue », les deux catalogues, les cinq lignes du semis
 //  — et ces rougeurs accuseraient l'app d'un défaut alors qu'elle
-//  appliquerait exactement la décision de Wilfrid. Un instrument qui ne sait
+//  appliquerait exactement la décision de le propriétaire. Un instrument qui ne sait
 //  pas de QUI il regarde l'écran ne mesure pas un produit, il mesure un
 //  droit. La sonde nomme donc son compte et sa lecture des taux AVANT de
 //  juger quoi que ce soit (`profil_sieht_lohnsaetze`), et dit en toutes
 //  lettres, dans la phrase du verdict, que l'absence des taux peut être Q15
-//  et non un défaut. Elle ne DÉCIDE rien à la place de Wilfrid : c'est un
+//  et non un défaut. Elle ne DÉCIDE rien à la place de le propriétaire : c'est un
 //  compte de mesure qui doit porter le bon rôle, pas une règle à plier.
 //
 //  ET LES LIGNES DE NachweisTab.jsx ONT GLISSÉ (Q4/Q11 y sont passées) :

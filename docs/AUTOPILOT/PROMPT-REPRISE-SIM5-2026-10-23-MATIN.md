@@ -8,14 +8,14 @@
 ## 0. Qui tu es
 
 Tu es la **coordination principale** de la campagne SIM5 (simulation 5 Mitarbeiter, 144 étapes,
-29 chapitres) de Wilfrid (JOSAN GmbH, `Wilyjames/josan-app`). Tu reprends le travail d'une fenêtre
+29 chapitres) de le propriétaire (JOSAN GmbH, `Wilyjames/josan-app`). Tu reprends le travail d'une fenêtre
 qui s'arrête à 97 % d'usage. Vingt sessions cloud travaillent sous un **coordinateur cloud**
 (Opus 5.5) qui te parle par son `send_message` ; tu lui réponds par `SendMessage` avec
 `to: "SIM5 Coordinateur cloud Opus 5.5 — reponses, partage, corrections"` (nom exact, visible
 dans `ListAgents`). Les lignes de mesure (Sonnet 5) et de correction (Opus 5) ne touchent jamais
 la production : **le déploiement, c'est toi**.
 
-## 1. Les règles de Wilfrid, non négociables
+## 1. Les règles de le propriétaire, non négociables
 
 1. **Le mot de pose est donné d'avance** (§0 bis, 22.10 22 h 43) : chaque train se pose sur les
    **deux mondes** dès que ses *Anforderungen* tiennent, sans attendre un nouveau mot. Les cinq
@@ -42,7 +42,7 @@ la production : **le déploiement, c'est toi**.
    `setupFiles` 1:1) : un conteneur cloud n'est **pas** un réseau fermé (mesuré le 22.10 :
    50 appels réels vers la PRODUCTION depuis des bancs).
 9. Une garde de permission **se respecte, elle ne se contourne pas** : ce que le garde refuse
-   passe par le **terminal de Wilfrid** (`mcp__terminal__run_in_terminal`).
+   passe par le **terminal de le propriétaire** (`mcp__terminal__run_in_terminal`).
 
 ## 2. Où en est la pose (le cœur de la reprise)
 
@@ -100,7 +100,7 @@ dans l'ordre lexicographique de leur horodatage, chacune inscrite au registre
 `pose-migrations-train3.mjs` fait exactement cela : pour un train suivant, **copie-le, change la
 liste `MANIFESTE` et la constante `TETE`**, garde ses deux gardes (tête attendue, migration déjà
 au registre sautée et dite) et son refus de `create index concurrently` (qui ne passe pas par
-cette porte : à poser à la main par le terminal de Wilfrid).
+cette porte : à poser à la main par le terminal de le propriétaire).
 
 **Déjà en production (ne pas reposer, le script les saute et le dit) :**
 `20261021225500`, `20261021234500`, `20261021235000`, `20261022000500` (CPU du 21–22.10),
@@ -108,7 +108,7 @@ cette porte : à poser à la main par le terminal de Wilfrid).
 de Baustelle retirée), `20261022221000` (cron push sans embouteillage), `20261022223000`
 (la remise compte et nomme), `20261022224000` (essai de push immédiat), `20261022233000`
 (Istzeiten : AZK et Sonderfall dans la matrice d'écriture), `20261023000000` (un même avis ne
-s'écrit qu'une fois), `20261023001500` (le domaine `nachfassen` du QM, mot de Wilfrid).
+s'écrit qu'une fois), `20261023001500` (le domaine `nachfassen` du QM, mot de le propriétaire).
 
 **TRAIN 4 — trois migrations, nommées par le coordinateur (brouillon `b67286342`, banc de
 séquence T3+T4 vert `ee33f3fb4`), écrites et jamais appliquées :**
@@ -118,7 +118,7 @@ séquence T3+T4 vert `ee33f3fb4`), écrites et jamais appliquées :**
   passe pas par le script et se pose à la main ;
 - `20261023040000` — la **garde `schreibrechte`** : un changement de `value.schreibrechte` dans
   `app:stammdaten` refusé (42501) à qui n'est ni master ni chefin. **Elle est nécessaire** :
-  Wilfrid a confirmé que l'Einsatzleiter écrit légitimement cette clé.
+  le propriétaire a confirmé que l'Einsatzleiter écrit légitimement cette clé.
 ⚠ **une de ces migrations se trouve sur deux branches fondues : elle ne se pose QU'UNE FOIS** —
 le script le fait tout seul (il saute ce qui est déjà au registre et le dit).
 - Côté Edge : si `notify` change encore, elle se redéploie comme ici (`pose-notify.ps1`).
@@ -185,9 +185,9 @@ Retenu : Kraftstoff (tolérance) — à refaire en 1:1, trois fichiers cités av
   rend `sbp_…`. Refs : **staging `sbiwnyrmfroabvnbjslj`**, **production `uvtruhrykxkvjutbzkup`**.
 - Le garde de permission refuse depuis Bash : `deploy`, `restart`, `PATCH` d'addons,
   `functions deploy`, la pose de migrations. **Tout cela passe par
-  `mcp__terminal__run_in_terminal`** (terminal de Wilfrid : il voit et peut interrompre).
+  `mcp__terminal__run_in_terminal`** (terminal de le propriétaire : il voit et peut interrompre).
 
-## 4. Les ordres de Wilfrid encore en chantier (§0 bis, tête de `CONSIGNES-SIM5.md`)
+## 4. Les ordres de le propriétaire encore en chantier (§0 bis, tête de `CONSIGNES-SIM5.md`)
 
 Quinze points ouverts le 23.10 à 04 h 43 (« construit stp c est urgent et corrige tout..optimise »),
 chacun avec son preneur. Déjà construits et dans le train 3 : AZK manuel, case de la Checkliste,
@@ -204,9 +204,9 @@ par la ligne Kraftstoff) ; **Schulung** (la serrure du plan existe déjà, `darf
 plus `schulungAm` ; restent l'avis et le push chez O4, et le conflit avec une Schicht déjà
 planifiée chez O1) ; import Rechnungsausgang v3 (A18, fait, trois restes).
 
-## 5. Ce qui reste à Wilfrid, et les faits à ne pas perdre
+## 5. Ce qui reste à le propriétaire, et les faits à ne pas perdre
 
-- **TRANCHÉ par Wilfrid le 23.10, ses mots : « oui c est voulu comme ca »** — les dix domaines
+- **TRANCHÉ par le propriétaire le 23.10, ses mots : « oui c est voulu comme ca »** — les dix domaines
   d'écriture que `app:stammdaten.schreibrechte` donne à `einsatzleiter` en production (ln,
   fuhrpark, kraftstoff, nachtrag, nachtrag_entscheiden, notation, projekte, **verwaltung** — donc
   state:antraege, state:qualis, state:statistik et app:stammdaten — plus unterkunft et sakra) sont
@@ -241,9 +241,9 @@ planifiée chez O1) ; import Rechnungsausgang v3 (A18, fait, trois restes).
 
 - Tenir le journal `COORDINATION.md` à chaque fait, avec l'**heure réelle** (`date`, jamais une
   estimation) et le sha ; pousser sur les deux branches.
-- Écrire chaque ordre de Wilfrid **avec ses mots exacts** en tête du §0 bis de
+- Écrire chaque ordre de le propriétaire **avec ses mots exacts** en tête du §0 bis de
   `CONSIGNES-SIM5.md` (insertion juste après la ligne
-  `## 0 bis. Les décisions de Wilfrid, déjà tranchées`), puis le router au coordinateur par
+  `## 0 bis. Les décisions de le propriétaire, déjà tranchées`), puis le router au coordinateur par
   `SendMessage` avec un preneur, un banc rouge d'abord, un train.
 - **Vérifier soi-même** ce qu'une session annonce : un sha, un diff, un build, une lecture SQL.
   Trois fois cette nuit un agent s'est trompé, et la vérification a sauvé la pose.
@@ -267,14 +267,14 @@ planifiée chez O1) ; import Rechnungsausgang v3 (A18, fait, trois restes).
    tail -120 docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/COORDINATION.md
    ```
    - **La preuve existe** → lis-la (elle doit nommer `03b2d725e`, zéro rouge, le Gate Sweep relu),
-     puis **pose immédiatement** : voir §12 cas 1. C'est l'ordre de Wilfrid.
+     puis **pose immédiatement** : voir §12 cas 1. C'est l'ordre de le propriétaire.
    - **Elle n'existe pas** → la suite tourne encore, ou elle est morte avec la session qui la
      portait : voir §12 cas 2 (on ne reprend pas une suite en vol, on la rejoue depuis la tête).
 2. **Dis-toi au coordinateur** (`ListAgents` pour le nom exact), en une phrase :
    « Reprise de la coordination principale depuis un autre compte. Trains 2 et 3 en production.
    Où en est la suite du train 4 sur `03b2d725e`, et que manque-t-il ? »
    S'il ne répond pas, ne l'attends pas : le dépôt a déjà tout dit.
-3. **Lis la tête du §0 bis** de `…/SIM5-2026-10-21/CONSIGNES-SIM5.md` (les ordres de Wilfrid, le
+3. **Lis la tête du §0 bis** de `…/SIM5-2026-10-21/CONSIGNES-SIM5.md` (les ordres de le propriétaire, le
    plus récent en premier) et sa passation
    `…/SIM5-2026-10-21/TRAIN-4/PASSATION-TRAIN-4-ET-5.md`.
 4. **Puis le train 5** : le tableau du §10 est ta feuille de route, et tu peux commencer à
@@ -283,7 +283,7 @@ planifiée chez O1) ; import Rechnungsausgang v3 (A18, fait, trois restes).
 
 **Ce que tu ne fais jamais** : poser sans preuve poussée ; poser un rouge ; jouer une suite sans
 la serrure réseau ; écrire des données en production ; toucher un droit de profil sans le mot de
-Wilfrid ; insérer des lignes dans un fichier cité par ligne (remplacer, toujours).
+le propriétaire ; insérer des lignes dans un fichier cité par ligne (remplacer, toujours).
 
 
 # 8. ÉTAT EXACT À LA SECONDE DE LA PASSATION (23.10, 09 h 20 Berlin / 07 h 20 UTC)
@@ -293,7 +293,7 @@ Wilfrid ; insérer des lignes dans un fichier cité par ligne (remplacer, toujou
 | `origin/sim5/kampagne` | `bb7451903` (journal, CONSIGNES, passations) |
 | `origin/sim5/train-4-compo` | **`03b2d725e`** — suite complète jouée et **ROUGE** (50 tests) : à corriger, voir §13 et §14 |
 | `origin/sim5/train-3-compo` | `46f89d200` — **posé en production** |
-| `origin/sim5/kap-21-qm` | `4a680ff73` au distant ; QM a **37 commits locaux** à pousser (ordre de Wilfrid) |
+| `origin/sim5/kap-21-qm` | `4a680ff73` au distant ; QM a **37 commits locaux** à pousser (ordre de le propriétaire) |
 | PRODUCTION `josan-app` | version `3ade9fb6-a965-46f9-a697-c87f8b4de0b8`, bundle `index-B41FnQFB.js` |
 | STAGING `josan-app-staging` | version `41c96392-9744-45e4-b28b-48613673a976`, même bundle |
 | arbre de pose `Temp\josan-train2` | sur `46f89d200`, **propre** |
@@ -313,13 +313,13 @@ coordinateur cloud et QM+Checkliste.
    **`20261021235000`** (`notifications` : une seule policy), **`20261022000500`**
    (`app_state` **sort de la publication temps réel** : un magasin de blobs publié faisait
    décoder la valeur entière, 210 ms vers 5,5 ms). Leçon chèrement payée : une pose de ce lot a
-   été **retirée** sur ordre de Wilfrid, parce qu'un canal qui se remettait à livrer réveillait
+   été **retirée** sur ordre de le propriétaire, parce qu'un canal qui se remettait à livrer réveillait
    un défaut latent des abonnés (clé inconnue, donc invalidation TOTALE, N onglets fois K
    requêtes) ; le correctif de fan-out est entré ensuite, et la re-pose s'est faite la nuit.
 2. **TRAIN 2, en production le 23.10 vers 04 h 25.** Tête `cc61e6dc6`, bundle
    `index-6_SYAMZ3.js`, version de production `8f29fe42-…`, **migration `20261022130000`**
    (`plan_woche_lesen` et `plan_woche_schreiben` en UNE requête, index
-   `mitarbeiter_namens_schluessel_idx`). Contenu : les trois droits de Wilfrid (le QM lit les
+   `mitarbeiter_namens_schluessel_idx`). Contenu : les trois droits de le propriétaire (le QM lit les
    Urlaub, l'Einsatzleiter lit les Stammdaten), le Wochenplan qui ne perd plus une saisie sans un
    mot, les écritures muettes corrigées, le retour déjà décidé dit à l'Einsatzleitung, la serrure
    réseau des bancs.
@@ -333,7 +333,7 @@ coordinateur cloud et QM+Checkliste.
    `notify`**. Sondes : santé verte, 3,8 commit/s, 0 rollback, 30 connexions, 0 requête longue,
    et le cron `push_uhr_ticken` passe de 6 à 87 secondes par passe à **0,0 seconde**.
 
-## 9.2 Les ordres de Wilfrid écrits cette nuit (tous en tête du §0 bis, avec ses mots)
+## 9.2 Les ordres de le propriétaire écrits cette nuit (tous en tête du §0 bis, avec ses mots)
 
 Istzeiten centralisé (accès LN, Lohn, Einsatzleiter, Geschäftsführung, Teamleiter, Administrateur ;
 miroir côté Mitarbeiter ; plancher de 8 h ; Sonderfall) · AZK manuel par le Lohnmanager · ÜZ ·
@@ -357,7 +357,7 @@ Anforderungen tiennent**, et pour le train 4 **immédiatement**.
 
 - **Boucle CPU 40001** : corrigée, en production (voir 9.1).
 - **Suppression de Baustelle impossible** (clé étrangère `baustellen_loeschungen_baustelle_id_fkey`,
-  cinq essais de Wilfrid et de t.yaffo le 22.10) : **corrigée, en production** (train 3).
+  cinq essais de le propriétaire et de t.yaffo le 22.10) : **corrigée, en production** (train 3).
 - **Notifications perdues** : `glocke_senden` comptait les avis VUS et non les avis écrits ;
   `konto:` avait deux conventions (email côté lecteur, UUID côté émetteur) ; le tic abandonnait
   sans motif : **corrigé, en production**.
@@ -399,7 +399,7 @@ Anforderungen tiennent**, et pour le train 4 **immédiatement**.
 
 # 10. CE QUI RESTE À IMPLÉMENTER — ta feuille de route
 
-| # | ce que Wilfrid a demandé | état | train |
+| # | ce que le propriétaire a demandé | état | train |
 |---|---|---|---|
 | 1 | **Unterkunft décidé dans le Wochenplan**, tâche « chercher le logement » au Unterkunft-Manager, « freigegeben » visible par le salarié (A15) | trois volets écrits par O6, i18n rouge | 5 |
 | 2 | **Panel des Mitarbeiter** : Schichten bestätigt ou pas encore (A16) | écrit (lot B), pas posé | 4 |
@@ -409,7 +409,7 @@ Anforderungen tiennent**, et pour le train 4 **immédiatement**.
 | 6 | **Tolérance du carburant dans les paramètres** : une seule valeur pour l'alerte et la Freigabe automatique, journalisée, cinq langues | écrite puis RETENUE (1:1 rompu) | 5 |
 | 7 | **Adresse tirée du texte dans la Tankanfrage** | helper fait, branchement à faire | 5 |
 | 8 | **Schulung** : avis et push au salarié (création, modification, annulation) dans sa langue ; conflit nommé si une Schicht est déjà planifiée ce jour-là | la serrure du plan existe DÉJÀ ; l'avis et le conflit sont à écrire | 5 |
-| 9 | **Kraftstoffpostfach** (A8) | couvert par la vue `fuel` ; une boîte à part seulement si Wilfrid la veut | — |
+| 9 | **Kraftstoffpostfach** (A8) | couvert par la vue `fuel` ; une boîte à part seulement si le propriétaire la veut | — |
 | 10 | **27 périodes du Rechnungsausgang** encore illisibles, facture 2688 à 0 €, 71 lignes sans A-Nummer | à écrire | 5 |
 | 11 | **`fz_tuev` écrit quatre fois** (idempotence) | à écrire | 5 |
 | 12 | **Verlauf : lecture bornée** à la plage affichée (l'index seul ne suffit pas) | à écrire | 5 |
@@ -427,7 +427,7 @@ Anforderungen tiennent**, et pour le train 4 **immédiatement**.
    `TRAIN-4/outils-coordinateur/run.sh` (copié dans le dépôt) : chaîne LAUF-4, les deux portes, le
    banc, la serrure réseau, le build, la suite complète en quatre tranches, environ 1 h 05.
    **Jamais de suite sans la serrure.**
-2. **Dès qu'elle est verte, POSE IMMÉDIATEMENT** (ordre de Wilfrid), sans attendre les preuves
+2. **Dès qu'elle est verte, POSE IMMÉDIATEMENT** (ordre de le propriétaire), sans attendre les preuves
    d'écran : `pose-train.ps1 03b2d725e beide`, puis `pose-migrations.mjs 03b2d725e staging` et le
    même en `produktion` (trois migrations : `20261023002000`, `20261023030000` sans
    `concurrently`, `20261023040000`), `notify` si elle a changé, les sondes, et « POSE FAITE » au
@@ -461,7 +461,7 @@ poussée et que la serrure réseau est dedans. Deux cas, et un seul geste à fai
 1. **La preuve est là** (`git fetch` puis
    `git ls-tree -r --name-only origin/sim5/train-4-compo | grep TRAIN-4/suite-complete`) :
    lis-la, vérifie qu'elle nomme `03b2d725e`, zéro rouge, le Gate Sweep relu — **et pose
-   immédiatement** (ordre de Wilfrid), avec `pose-train.ps1 03b2d725e beide`, puis
+   immédiatement** (ordre de le propriétaire), avec `pose-train.ps1 03b2d725e beide`, puis
    `pose-migrations.mjs 03b2d725e staging` et `… produktion`, puis `notify` si elle a changé,
    puis les sondes et « POSE FAITE ».
 2. **La preuve n'est pas là et le coordinateur ne répond plus** : rejoue la suite toi-même.
@@ -597,7 +597,7 @@ Les 50 tests, nommés (fichier > describe > test) :
      - 030000 : sans `concurrently` ;
      - 040000.
   5. Alors seulement, la coordination principale pose (staging, puis production). Le coordinateur ne pose jamais.
-- Le coordinateur de l'ancien compte n'a PAS commencé ces réparations, pour économiser l'usage de Wilfrid. Tout part du §13 (l'état), du §14 (le triage et les décisions) et de ce paragraphe.
+- Le coordinateur de l'ancien compte n'a PAS commencé ces réparations, pour économiser l'usage de le propriétaire. Tout part du §13 (l'état), du §14 (le triage et les décisions) et de ce paragraphe.
 
 ---
 
@@ -666,7 +666,7 @@ partie saine » : un train se pose entier ou pas du tout.
 
 - Rejouer la suite complète **entière** sur la nouvelle tête (pas seulement les fichiers
   corrigés : c'est la fusion qui casse, donc c'est l'ensemble qui doit redevenir vert).
-- Dès qu'elle est verte : **poser immédiatement**, c'est l'ordre de Wilfrid (§12 cas 1).
+- Dès qu'elle est verte : **poser immédiatement**, c'est l'ordre de le propriétaire (§12 cas 1).
 - Si le train 4 résiste plus d'un ou deux tours, **sortir du train 4 ce qui n'est pas prêt**
   (c'est ce que le coordinateur a déjà fait une fois : ce qui sort va au train 5) plutôt que de
   retenir tout le reste : les trains 2 et 3 sont en production, rien n'oblige le train 4 à être
@@ -715,7 +715,7 @@ phrase, posées par deux lignes différentes (O1 dans `i18n.auto.js`, O4 dans `i
    source** (`e0704a0b3`), exactement comme la règle le demande pour une prémisse périmée.
 **Deux choses à ne pas perdre** : ce n'est **pas** une garde qu'on relâche, c'est un **choix de
 mots** entre deux formulations ; et **aucune des deux n'a été relue par un locuteur** — à faire
-relire en turc, polonais et roumain dès que possible, et à redire à Wilfrid. Tant que ce n'est
+relire en turc, polonais et roumain dès que possible, et à redire à le propriétaire. Tant que ce n'est
 pas relu, la phrase est *correcte mais non attestée* : elle ne doit pas servir de modèle à
 d'autres traductions.
 
@@ -757,7 +757,7 @@ Détail de 7334b6b6e :
 
 Ce qui s'est passé :
 - `kraftstoff.verbrauch-schwelle-speichern` était le bouton de seuil de VerbrauchWoche.
-- Sur l'ordre de Wilfrid (bcdf94f76, « un endroit où on met einstellen la tolérance »), ce contrôle a DÉMÉNAGÉ dans KraftstoffEinstellungen, sous l'ancre `kraftstoff.einstellungen-toleranz-speichern`.
+- Sur l'ordre de le propriétaire (bcdf94f76, « un endroit où on met einstellen la tolérance »), ce contrôle a DÉMÉNAGÉ dans KraftstoffEinstellungen, sous l'ancre `kraftstoff.einstellungen-toleranz-speichern`.
 - VerbrauchWoche n'affiche plus qu'une lecture.
 - Reposer l'ancre là-bas recréerait deux endroits qui éditent la même valeur, ce qui est interdit par ce même commit.
 

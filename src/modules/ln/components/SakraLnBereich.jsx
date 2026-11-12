@@ -9,13 +9,13 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { dateLabel, DAYS_S } from "../../../lib/dates.js";
-// 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
+// 23.10.2026 · Wortlaut de le propriétaire — « tout ce qui est upload dans l app doit
 // pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le clic sur un
 // Nachweis deja depose TELECHARGEAIT en silence : le Sakra ne revoyait jamais
 // la piece qu il avait envoyee. Le geste est celui de la maison, une fois.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-// 23.10.2026 · Wortlaut de Wilfrid — « uniquement et exclusivement en pdf ».
+// 23.10.2026 · Wortlaut de le propriétaire — « uniquement et exclusivement en pdf ».
 // L'autorite du format est unique ; cet ecran ne recopie pas la regle.
 import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js";
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
@@ -246,7 +246,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
         })}</section>)}
       </div>
 
-      {/* 07.11 « ln-nur-bestaetigt » (Wilfrid, Team v27 / MA-App v9) : un LN seulement pour une Schicht gearbeitet
+      {/* 07.11 « ln-nur-bestaetigt » (le propriétaire, Team v27 / MA-App v9) : un LN seulement pour une Schicht gearbeitet
           ET bestätigt. Les autres se DISENT, avec leur raison — jamais un bouton qui échoue. */}
       {!laedt && nichtMoeglich.length > 0 &&
         <section className="kf-gruppe" data-anker="ln-sakra.nicht-moeglich">

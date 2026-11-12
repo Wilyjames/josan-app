@@ -39,7 +39,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true); setGlobalDemo(false);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Master" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Master" });
 });
 
 /** Une écriture du module EN VOL : elle a lu le magasin dans la file, et
@@ -71,7 +71,7 @@ describe("Audit n°13 · la cascade et la purge écrivent le magasin DANS sa fil
       bewegungen: [aus("b-weg-aus", WEG, "2026-10-26T06:00:00.000Z"), rueck("b-weg-rueck", WEG, "2026-10-26T14:00:00.000Z")] });
     const flug = ausgabeImFlug(aus("b-nachbar-aus", NACHBAR, "2026-10-27T06:00:00.000Z"));
     const plan = baustellenLoeschplan(weeks, { weekTag: TAG, bi: 0 });
-    const kaskade = baustelleSidecarsLoeschen(plan, { wer: "Wilfrid", grund: "Audit n°13" });
+    const kaskade = baustelleSidecarsLoeschen(plan, { wer: "le propriétaire", grund: "Audit n°13" });
     await Promise.race([kaskade.catch(() => {}), warten(300)]);
     flug.auf();
     await flug.lauf;
@@ -87,7 +87,7 @@ describe("Audit n°13 · la cascade et la purge écrivent le magasin DANS sa fil
       bewegungen: [aus("b-alt", NACHBAR, "2026-10-26T06:00:00.000Z")],
       audit: [{ id: "a-alt", aktion: "ausgabe_gebucht", ts: "2026-10-26T06:00:00.000Z" }] });
     const flug = ausgabeImFlug(aus("b-neu", NACHBAR, "2026-10-27T06:00:00.000Z"));
-    const purge = adminProtokolleLoeschen({ rolle: "master", wer: "Wilfrid", grund: "Audit n°13" });
+    const purge = adminProtokolleLoeschen({ rolle: "master", wer: "le propriétaire", grund: "Audit n°13" });
     await Promise.race([purge.catch(() => {}), warten(300)]);
     flug.auf();
     await flug.lauf;

@@ -3,7 +3,7 @@
 //
 //  « un panel visuel a sa disposition ou il choisie plutot les jour ou le
 //    mitarbeiter qui travaille au buro n etait pas la..comme ca c est plus
-//    rapide » (29.09.2026, Wilfrid, CEO).
+//    rapide » (29.09.2026, le propriétaire, CEO).
 //
 //  CE QUE CET ÉCRAN EST. Le mois d'UN salarié de bureau, une case par jour,
 //  prérempli par la règle de son contrat et par les jours fériés de la

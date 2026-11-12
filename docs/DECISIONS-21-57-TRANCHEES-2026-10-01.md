@@ -1,10 +1,10 @@
-# Les décisions 21 à 57, tranchées le 01.10.2026 sur délégation de Wilfrid
+# Les décisions 21 à 57, tranchées le 01.10.2026 sur délégation de le propriétaire
 
-« de 21 a 57 tu tranche selon ton vorschlag » (01.10.2026, Wilfrid, CEO).
+« de 21 a 57 tu tranche selon ton vorschlag » (01.10.2026, le propriétaire, CEO).
 
 Trente-sept décisions, chacune avec la raison qui l'a emportée et le prix d'un retour en arrière. Aucune n'est irréversible, et chacune se renverse d'un mot. Quand deux réponses se valaient, c'est le principe de la maison qui a tranché : une porte refuse en nommant, un inconnu ne se montre jamais comme un fait, une règle sans déclencheur ne vaut rien, et l'app ne décide pas à la place de l'humain.
 
-Les décisions marquées **ARGENT** ou **DROIT** engagent de l'argent ou une exposition juridique. Elles sont tranchées comme les autres, puisque la délégation est explicite, mais elles sont signalées pour que Wilfrid puisse les renverser en les lisant seules.
+Les décisions marquées **ARGENT** ou **DROIT** engagent de l'argent ou une exposition juridique. Elles sont tranchées comme les autres, puisque la délégation est explicite, mais elles sont signalées pour que le propriétaire puisse les renverser en les lisant seules.
 
 ---
 
@@ -23,7 +23,7 @@ Retour en arrière : immédiat, c'est un drapeau dans la porte.
 Retour en arrière : sans objet, rien n'est fermé qui était ouvert.
 
 ### 24. Les échéances et destinataires des relances
-**Aucune relance n'est écrite, et le défaut est « non choisi ».** Inventer un délai de trois jours serait inventer une règle de la maison. Le réglage existe, il porte la valeur « non fixé », et l'écran affiche « aucune relance n'est paramétrée » au lieu d'un silence. Le jour où Wilfrid pose un délai, le mécanisme est déjà là.
+**Aucune relance n'est écrite, et le défaut est « non choisi ».** Inventer un délai de trois jours serait inventer une règle de la maison. Le réglage existe, il porte la valeur « non fixé », et l'écran affiche « aucune relance n'est paramétrée » au lieu d'un silence. Le jour où le propriétaire pose un délai, le mécanisme est déjà là.
 Retour en arrière : sans objet.
 
 ### 25. La vérification serrée des comptes par profil avant la libération
@@ -63,7 +63,7 @@ Retour en arrière : une ligne d'import.
 ## Argent et règles de la maison
 
 ### 33. **ARGENT** Le plafond par nuit de l'Unterkunft
-**Aucun plafond fixe, et le prix de bascule de chaque dossier fait la limite.** C'est déjà ce que Wilfrid a tranché pour le Tankgeld le 01.10 (clause 273) : un dépassement est possible avec motif écrit, et il se voit. Un plafond unique sur toute l'Allemagne serait faux à Francfort comme à Darmstadt. L'écran continue d'écrire « kein Deckel » et montre le prix de bascule du dossier.
+**Aucun plafond fixe, et le prix de bascule de chaque dossier fait la limite.** C'est déjà ce que le propriétaire a tranché pour le Tankgeld le 01.10 (clause 273) : un dépassement est possible avec motif écrit, et il se voit. Un plafond unique sur toute l'Allemagne serait faux à Francfort comme à Darmstadt. L'écran continue d'écrire « kein Deckel » et montre le prix de bascule du dossier.
 Retour en arrière : le paramètre existe, il suffit de poser une valeur.
 
 ### 34. Le service de recherche externe et l'accès partenaire
@@ -87,7 +87,7 @@ Retour en arrière : sans objet.
 Retour en arrière : une colonne du catalogue, article par article.
 
 ### 39. **ARGENT** Une quantité confirmée inférieure à la commande
-**Les manuels font foi, donc la quantité COMMANDÉE descend dans le document, et l'écart est signalé.** Facturer moins que commandé est une décision d'argent que je ne prends pas en silence, et les manuels Cockpit que Wilfrid a corrigés lui-même en septembre sont la spécification du remplissage. Ce qui change : quand le confirmé est inférieur au commandé, l'écran le dit avant l'envoi, nommément, avec les deux nombres. Celui qui envoie sait ce qu'il envoie.
+**Les manuels font foi, donc la quantité COMMANDÉE descend dans le document, et l'écart est signalé.** Facturer moins que commandé est une décision d'argent que je ne prends pas en silence, et les manuels Cockpit que le propriétaire a corrigés lui-même en septembre sont la spécification du remplissage. Ce qui change : quand le confirmé est inférieur au commandé, l'écran le dit avant l'envoi, nommément, avec les deux nombres. Celui qui envoie sait ce qu'il envoie.
 Retour en arrière : une ligne, le jour où le client conteste.
 
 ### 40. **ARGENT** Le rattrapage après la clôture du mois
@@ -145,7 +145,7 @@ Retour en arrière : une ligne.
 ### 52. Les deux entrées de menu « Material » et « Material-QR »
 **RENVERSÉE PAR LA MESURE, le 01.10 à 12h40, avant d'être exécutée : les deux entrées RESTENT.** J'avais tranché la fusion en croyant que les deux entrées rendaient le même écran. Mesuré dans `App.jsx` : « Material » rend `MaterialView`, qui porte DÉJÀ le QR comme un de ses six segments (« QR-Verfolgung ») ; « Material-QR » rend `MatVerfolgungStandalone`, c'est-à-dire ce segment seul, en porte directe. Ce n'est pas deux portes pour une pièce, c'est une porte vers la pièce et une porte vers l'une de ses pièces. Et la porte directe est le chemin DOCUMENTÉ et SONDÉ de la maison : douze sondes de staging (les recettes BE `material-2` à `material-4`, `gf-3`, et les sondes S41, S42, S46 à S50, S56 à S60) atteignent cet écran par « PLANUNG › Material-QR », une cloche du module Material et une vue de la Koordination visent `matverfolgung`, la recherche globale y renvoie, et les fiches de l'Abbildung décrivent ce chemin. Retirer l'entrée aurait rendu douze sondes rouges sur un sol qui n'a rien, et contredit l'Abbildung, pour un gain de hauteur de menu. La fenêtre 4 avait signalé le premier de ces coûts (les trois lignes de `roles.js`) en me rendant la décision ; les onze autres sont venus de la mesure.
 Ce qui reste vrai et qui ne demande rien : la vue `matverfolgung` reste joignable par les trois profils de `roles.js` qui la nomment, et aucun code ne change.
-Retour en arrière : sans objet. Si Wilfrid veut quand même la fusion, elle emporte douze sondes, une cloche, une vue et les fiches de l'Abbildung, et c'est ce prix là qu'il faut décider, pas une ligne du menu.
+Retour en arrière : sans objet. Si le propriétaire veut quand même la fusion, elle emporte douze sondes, une cloche, une vue et les fiches de l'Abbildung, et c'est ce prix là qu'il faut décider, pas une ligne du menu.
 
 ### 53. Le menu de bureau, accordéon ou tous les groupes ouverts
 **Tous les groupes ouverts, comme aujourd'hui.** Un accordéon fait gagner de la hauteur et coûte un clic à chaque changement de groupe, plusieurs centaines de fois par jour. Au bureau la hauteur ne manque pas.
@@ -164,7 +164,7 @@ Retour en arrière : chaîne par chaîne.
 Retour en arrière : chaque étage s'ouvre séparément, et aucun n'est fermé définitivement.
 
 ### 57. Les dix-sept dimensions du concept smart, ou sept
-**LES SEPT. Renversé par Wilfrid le 01.10 à 11h30, clause 290, et ma réponse d'origine était fausse.**
+**LES SEPT. Renversé par le propriétaire le 01.10 à 11h30, clause 290, et ma réponse d'origine était fausse.**
 
 J'avais répondu « les dix-sept » en écrivant que la version 1 en portait dix-sept. Elle n'en porte que sept. Le fichier du concept s'annonce lui-même comme une version 2 dès son titre, et sa section « 3 bis » ajoute les dix autres au soir du 30.09. J'avais invoqué la clause 274 pour justifier exactement ce qu'elle interdit : construire sur une version 2. La vérification tenait en une ligne, le titre du fichier, et je ne l'ai pas faite.
 
@@ -176,7 +176,7 @@ Retour en arrière : sans objet. Les huit missions qui restent sont toutes dans 
 
 ---
 
-## Les questions ouvertes du 01.10, tranchées sur l'absence de Wilfrid (clause 301)
+## Les questions ouvertes du 01.10, tranchées sur l'absence de le propriétaire (clause 301)
 
 Tranchées à 13h00 par la fenêtre 1, sur l'ordre « tranche tout selon tes Vorschlag… le travail ne doit plus s'arrêter ». Même forme que les trente-sept : la décision, sa raison, le geste du retour.
 
@@ -217,7 +217,7 @@ Retour : sans objet.
 Retour : l'interrupteur `push_uhr.aktiv`, par le même outil.
 
 ### Q-barre mobile (14h03). Les mots de la barre du bas se coupent au milieu à 375 px
-**Trois boutons plus « Mehr », coupure au trait d'union seulement, et un cran de taille pour toute la barre sous 340 px.** Mesuré par la fenêtre 4 : à 375 px chaque bouton reçoit 71 px, « Baustellen-Postfach » (116), « Entscheidungen » (93) et « Zahlen-Cockpit » (89) cassent au milieu d'un mot (le n°303), et aucune césure CSS n'opère (`hyphens:auto` avec et sans préfixe, `keep-all` : rien). Les trois issues chiffrées : raccourcir les libellés (réservé à Wilfrid, règle n°60), réduire la taille (deux tailles dans un même menu, refusé par la décision 49), ou passer à trois boutons plus « Mehr » (94 px chacun). La troisième, avec « Berichte » sous « Mehr » parce que c'est l'entrée la moins fréquente de la barre ; les libellés composés se coupent à LEUR trait d'union et nulle part ailleurs (« Baustellen- / Postfach » est un libellé entier, ce que la 270 ③ exige) ; et sous 340 px la barre entière passe d'un cran, tous ses boutons ensemble, ce qui n'est pas deux tailles dans un menu. Le banc : à 375 et 320, aucun mot plus large que son bouton, aucune ellipse.
+**Trois boutons plus « Mehr », coupure au trait d'union seulement, et un cran de taille pour toute la barre sous 340 px.** Mesuré par la fenêtre 4 : à 375 px chaque bouton reçoit 71 px, « Baustellen-Postfach » (116), « Entscheidungen » (93) et « Zahlen-Cockpit » (89) cassent au milieu d'un mot (le n°303), et aucune césure CSS n'opère (`hyphens:auto` avec et sans préfixe, `keep-all` : rien). Les trois issues chiffrées : raccourcir les libellés (réservé à le propriétaire, règle n°60), réduire la taille (deux tailles dans un même menu, refusé par la décision 49), ou passer à trois boutons plus « Mehr » (94 px chacun). La troisième, avec « Berichte » sous « Mehr » parce que c'est l'entrée la moins fréquente de la barre ; les libellés composés se coupent à LEUR trait d'union et nulle part ailleurs (« Baustellen- / Postfach » est un libellé entier, ce que la 270 ③ exige) ; et sous 340 px la barre entière passe d'un cran, tous ses boutons ensemble, ce qui n'est pas deux tailles dans un menu. Le banc : à 375 et 320, aucun mot plus large que son bouton, aucune ellipse.
 Retour en arrière : « Berichte » remonte d'une ligne ; le cran de taille est une règle CSS.
 
 **Corrigé à 14h27 par la mesure de la fenêtre 4 : le cran de taille est RETIRÉ.** À 320 px, trois boutons plus « Mehr » donnent 80 px bruts par case, 76 utiles, et « Entscheidungen » en demande 93 : il faudrait descendre à 9,4 px, ce qui n'est pas un cran de la charte mais une seconde charte, que la décision 49 refuse. À la place : sous 340 px la barre passe à DEUX entrées plus « Mehr », trois cases de 107 px bruts, 103 utiles, et aucune taille ne change. L'argument `anzahl` de `mobbarAnsichten` devient fonction de la largeur, 3 à partir de 340 px, 2 en dessous, posé par la fenêtre 1 dans App.jsx ; la fenêtre 4 le confirme au navigateur aux deux largeurs, 375 et 320. Retour en arrière : le seuil est une ligne.
@@ -238,14 +238,14 @@ Retour en arrière : chaque point est une ligne de l'instrument ou de `ablage.js
 ### Q-B1b (15h22). Ce que la mission B1b a mesuré contre la décision Q-B1, et ce qui reste ouvert
 Le Gate Sweep rend 625 portes et zéro rouge après la fusion de B1b (ba057b24) : six défauts réels corrigés dans `ablage.js`, dix-sept angles morts fermés par trois marques vérifiées (`@feststellung`, `@leser`, `@recht-folgt-tatsache`) et trois formes générales, aucune porte nommée dans l'instrument, aucun verdict changé hors `dokumentAblage`.
 **Une mesure contredit ce que Q-B1 disait** : la Sakra-Mappe ne lit PAS la libération (`freigabeStand`) ; seuls le Postfach et la DokumentAnsicht la lisent. La phrase « la libération est lue par la Mappe et le Postfach » était une déduction. Elle est corrigée ici : Postfach et DokumentAnsicht.
-**Ouvert à Wilfrid (droit)** : `anManagerZurueck` accepte tout porteur de l'app dès que le document est signé ; le code ne vérifie pas que l'appelant est le receveur ou un signataire. Le Wortlaut 263 ⑥ dit « pas de domaine » sans dire qui. Prix d'une restriction : une condition dans `rueckmeldungVorbereiten`.
+**Ouvert à le propriétaire (droit)** : `anManagerZurueck` accepte tout porteur de l'app dès que le document est signé ; le code ne vérifie pas que l'appelant est le receveur ou un signataire. Le Wortlaut 263 ⑥ dit « pas de domaine » sans dire qui. Prix d'une restriction : une condition dans `rueckmeldungVorbereiten`.
 **Tranché (clause 301)** : la règle `ln_korrektur_angefordert` lit une source que rien n'alimente ; elle rejoint la liste des sources sans producteur de la clause 305, avec les `ln*` du Postfach, et se ferme par une fonction pure plus une ligne d'hôte. La Mappe montrera « Bereit zur Unterschrift » quand la préparation est libérée : c'est ce que la clause 229 attend du Mitarbeiter, et c'est une lecture, pas un droit.
 Retour en arrière : chaque point est une ligne.
 
 ### Q-310 (16h45). Les cinq questions du plan des 42 fonctions rouges de la Seiten-Abdeckung
 Le plan est `docs/AUTOPILOT/SEITENABDECKUNG-310/PLAN-42.md` : une fiche par fonction, sept étapes. Huit fonctions se jouent après de simples corrections de recette ; vingt-trois attendent une correction de recette ou du conducteur avant la séquence finale ; deux demandent une correction d'application sûre (le backfill phase par phase, les orphelins de la cascade) ; neuf demandaient une décision. Tranché (clause 301), chacune réversible :
 **Invitations (six fonctions).** Sur le STAGING SEUL, la fonction `admin-accounts` crée le compte sans envoyer de courriel pour les adresses `@josan-test.invalid`, derrière une variable posée sur le staging seulement, avec son banc. Aucun courriel ne sort de la maison, aucun compte réel n'est créé. La production ne reçoit pas cette variable et son comportement ne change pas. Retour : retirer la variable.
-**Push (une fonction).** Les clés se posent dans les deux mondes et la marche 3 suit, staging d'abord (déjà tranché en Q-push). C'est une commande de monde : elle passe par la porte des mondes, et si la session de la fenêtre 1 la refuse, elle revient à Wilfrid, jamais à une autre fenêtre.
+**Push (une fonction).** Les clés se posent dans les deux mondes et la marche 3 suit, staging d'abord (déjà tranché en Q-push). C'est une commande de monde : elle passe par la porte des mondes, et si la session de la fenêtre 1 la refuse, elle revient à le propriétaire, jamais à une autre fenêtre.
 **Mois prêt (une fonction).** Dans la séquence finale, un mois futur qui ne porte qu'un Kasten d'essai entièrement traité, fermé pour de vrai puis rendu par la photo A. Avant de le jouer : vérifier que `state:dokumentationen` et les PDF du livre sont dans la photo.
 **Personalakte (une fonction).** Une semence de vérification marquée P-* dépose une pièce à l'ancien format pour une personne d'essai, la migration la déplace, la purge la retire. L'application ne change pas.
 **Bouton « Auswahl zurücksetzen » de la Kosten-Zuordnung.** Non : la séquence finale suffit.
@@ -257,4 +257,4 @@ Question : faut-il que `planSignal` exige lui-même un trajet long pour la famil
 
 Tranché par la fenêtre 1 (clause 317) : non, pas maintenant. La garde reste du côté de la SÉLECTION automatique (clause 322) : le veilleur n'inscrit un candidat au logement que si la question a un objet, par l'un des trois faits que la maison mesure déjà, sans aucun seuil neuf. `planSignal`, le repère du Wochenplan et la Freigabe ne changent pas : l'écran continue de tout montrer, c'est l'inscription automatique qui se tait. Un homme dont le domicile est inconnu n'est pas inscrit ; il est nommé « Wohnort unbekannt » dans le compte rendu du tour, pour que le manque se voie.
 
-Motif : changer `planSignal` toucherait un seuil tranché par la clause 273 et deux écrans hors de la région de la fenêtre 2. Si Wilfrid veut que le repère lui-même exige un trajet long, c'est une ligne, et il le dira.
+Motif : changer `planSignal` toucherait un seuil tranché par la clause 273 et deux écrans hors de la région de la fenêtre 2. Si le propriétaire veut que le repère lui-même exige un trajet long, c'est une ligne, et il le dira.

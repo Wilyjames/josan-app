@@ -587,7 +587,7 @@ raison de le demander dans cet ordre) :
 
 ### LE REJEU DES 55 VERDICTS PRÉSUMÉS — **55 CONFIRMÉES, 0 INFIRMÉE** (15.10.2026)
 
-> **« Rejoue les 55 verdicts présumés. »** — Wilfrid, 15.10.2026.
+> **« Rejoue les 55 verdicts présumés. »** — le propriétaire, 15.10.2026.
 
 Cette file portait **55 causes marquées PRÉSUMÉ** — 49 sous `D-IDEM-CREATION`,
 6 sous `D-AVIS-SANS-IDENTITE-AUTRES` — classées **par lecture de source**, jamais
@@ -682,10 +682,10 @@ la chaîne du jour les tranche.
 > vu »**. C'est tout ce qu'il fait, et c'est pour cela qu'il fallait le faire :
 > D-IDEM va écrire du code sur ces lignes.
 
-### LA FORME DU CORRECTIF D'IDEMPOTENCE — **TRANCHÉE PAR WILFRID LE 15.10.2026**
+### LA FORME DU CORRECTIF D'IDEMPOTENCE — **TRANCHÉE PAR LE PROPRIÉTAIRE LE 15.10.2026**
 
 > **« Forme (a) : un `clientRequestId` par envoi, le second ignoré. Transmets-le
-> à D-IDEM pour les 12 + 1 portes. »** — Wilfrid, 15.10.2026, transmis par COORD.
+> à D-IDEM pour les 12 + 1 portes. »** — le propriétaire, 15.10.2026, transmis par COORD.
 
 C'est la recommandation de M4, retenue. **D-IDEM n'attend plus rien** : il a reçu
 la décision de COORD et peut poser, pour les **12 portes du patron** +
@@ -694,7 +694,7 @@ la décision de COORD et peut poser, pour les **12 portes du patron** +
 pas d'idiome neuf à inventer. **La règle du mandat tient entière : banc ROUGE
 d'abord, puis la correction, puis le banc vert.**
 
-La mention « en attente de Wilfrid » est retirée de cette page et de
+La mention « en attente de le propriétaire » est retirée de cette page et de
 `TABLEAU/M4.md`. Les deux autres formes, **(b)** fenêtre de dédoublonnage et
 **(c)** règle métier par porte, restent écrites dans
 `RAPPORTS/M4-DOUBLE-CLICK.md` ② comme **non retenues le 15.10.2026**.
@@ -709,7 +709,7 @@ La mention « en attente de Wilfrid » est retirée de cette page et de
 | **`D-LECTURE-NEGATION`** | **300** | **K2** · `leser.mjs:312-353` | une attente de lecture **NÉGATIVE** (« aucun avis de ce geste », 235 fois ; « l'état d'avant le passage », 35) est cherchée **comme un état à trouver** : `zeileSuchen` découpe l'attente en mots et exige que chaque mot soit dans la ligne. Une absence ne peut donc **jamais** être satisfaite. Le lecteur doit juger l'absence comme une absence. |
 | **`D-CONTROLE-SUR-REFUS`** | **153** | **K2** · `pruefer.mjs` | un contrôle rendu **FAIL** sur un geste que la porte a **REFUSÉ**. Un refus n'écrit rien : le contrôle juge le vide. **Mesuré sur les contrôles non-PASS portés par un geste refusé : 0 ligne au journal, 0 avis parti, 0 monde bougé.** La clause existe **déjà** pour GOOD ACTOR (`pruefer.mjs:259`) et manque aux autres. **169 au push précédent : 16 en sont sortis — voir `D-GOOD-ACTOR-SANS-ROLE` et `D-REGISTRE-BON-ACTEUR`, et la réserve ci-dessous.** |
 | **`D-GOOD-ACTOR-SANS-ROLE`** | **9** | **K2** · `objet-exposition.mjs` | la porte juge le rôle de son **ARGUMENT** — `darfSchreiben("material", clean(rolle), …)` (`material/repository.js:156`), `darfSchreiben("fuhrpark", clean(rolle), …)` (`fuhrpark/repository.js:1208`) — et l'appel n'en portait pas. `clean(undefined)` rend `""`, et le refus **NOMME le profil qui vient de jouer** : « Nur die Materialverwaltung darf… » sous le profil `material`. D'où une apparence de contradiction qui n'est qu'un appel à vide. **Quatre portes de `projekte` l'écrivent elles-mêmes : « (ohne Rolle) ».** |
-| **`D-REGISTRE-BON-ACTEUR`** | **7** | **K4** · le registre | le registre a déduit le **BON ACTEUR** du **module où vit la porte**, pas du **domaine que sa garde juge**, carte `je` appliquée — et la matrice confirme le refus. `kanalRepository.senden` vit dans `modules/ln/` et reçoit `lnb` ; sa garde juge `sakra` (standard : master, chefin, teamleiter, einsatzleiter). **Même racine que `D-TORBEREICH` : le banc et le registre DEVINENT un domaine au lieu de le lire.** Deux des sept portent en plus une question de fond, pour Wilfrid. |
+| **`D-REGISTRE-BON-ACTEUR`** | **7** | **K4** · le registre | le registre a déduit le **BON ACTEUR** du **module où vit la porte**, pas du **domaine que sa garde juge**, carte `je` appliquée — et la matrice confirme le refus. `kanalRepository.senden` vit dans `modules/ln/` et reçoit `lnb` ; sa garde juge `sakra` (standard : master, chefin, teamleiter, einsatzleiter). **Même racine que `D-TORBEREICH` : le banc et le registre DEVINENT un domaine au lieu de le lire.** Deux des sept portent en plus une question de fond, pour le propriétaire. |
 | **`D-LANGUE-D-ECRAN`** | **157** | **K2** · `aufrufer.mjs` | le banc appelle `sonstigeAntraegeRepository.checkinBuchen` en langue d'écran : sa clef d'idempotence n'arrive jamais. **L'app est innocente** (`RAPPORTS/M4-DOUBLE-CLICK.md` ③). |
 | **`D-AUDIT-FUSION`** | **145** | **K4** · le registre | `planungRepository.writeWeekZusammengefuehrt` ne trace que la **FUSION**, pas la pose. Le registre a le mot exact — **INJOUABLE** — et dit « gruen ». **62 % de la famille AUDIT.** |
 | **`D-AUDIT-LIBELLE`** | **78** | **K2** · `pruefer.mjs` | le contrôle compare un **libellé de compte** à un **nom de personne** : c'est le même homme, et l'app a raison. |
@@ -762,7 +762,7 @@ eux décrivent un métier, pas un défaut d'outil :
 2. **L'Einsatzleitung ne peut pas poser une Sofortmaßnahme.** Une mesure
    immédiate est le geste de celui qui est sur le chantier. **Ma recommandation :
    ici c'est la MATRICE qui mérite la question.** Elle n'est pas de mon lot, et
-   je ne la tranche pas. **Pour Wilfrid, par la coordination.**
+   je ne la tranche pas. **Pour le propriétaire, par la coordination.**
 
 ### ET LE VERROU TIENT — on sait maintenant POURQUOI
 
@@ -977,14 +977,14 @@ range chez D1, D2 ou D3 :
   banc PEUT faire, il les a faites, et elles sont jugées ici.
 - ~~**Les verdicts marqués PRÉSUMÉ**~~ — **il n'y en a plus.** Les 55 causes
   classées par lecture de source ont été **REJOUÉES une à une le 15.10** sur
-  ordre de Wilfrid : **55 CONFIRMÉES, 0 infirmée, 0 non atteinte**. Voir §LE
+  ordre de le propriétaire : **55 CONFIRMÉES, 0 infirmée, 0 non atteinte**. Voir §LE
   REJEU DES 55 VERDICTS PRÉSUMÉS et `BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl`.
 - **La garde de concurrence de l'app — 189 contrôles, 0 mesure.** Voir la §TROU.
   Ce n'est pas que la file ne la mesure pas : c'est que **le banc ne peut pas**
   (`setDemo(true)` contre `if(!DEMO && istTeamModus())`). C'est la seule famille
   de contrôle dont la couverture est NULLE, et elle a sa propre classe pour que
   ce zéro ne se lise jamais comme un vert.
-- **Deux questions de fond, pour Wilfrid** (§C, `D-REGISTRE-BON-ACTEUR`) : le
+- **Deux questions de fond, pour le propriétaire** (§C, `D-REGISTRE-BON-ACTEUR`) : le
   Qualitätsmanagement peut-il clore une non-conformité qu'il a évaluée ?
   l'Einsatzleitung peut-elle poser une Sofortmaßnahme ? Corriger le registre les
   ferait disparaître sans qu'elles aient été posées.

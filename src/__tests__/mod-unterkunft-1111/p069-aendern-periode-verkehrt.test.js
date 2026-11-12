@@ -1,5 +1,5 @@
 // P069-03 · porte « Ändern » — TRANCHÉ selon la recommandation (délégation de
-// Wilfrid du 10.11) : une correction qui laisse le bail inversé se refuse
+// le propriétaire du 10.11) : une correction qui laisse le bail inversé se refuse
 // avant d'écrire ; une correction qui ne touche pas les dates passe toujours.
 import { describe, it, expect } from "vitest";
 import { vertragsPeriodeFehler, hausAenderungPatch } from "../../modules/unterkunft/anlegenMitVertrag.js";

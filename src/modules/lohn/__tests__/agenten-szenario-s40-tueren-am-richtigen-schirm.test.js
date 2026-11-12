@@ -13,7 +13,7 @@
 //          vivent sur `lohnauto` (« Lohn (automatisch)», App.jsx l.2498 →
 //          `LohnBereich`) : la Freigabe par salarié (l.678-682) et le
 //          panneau `MonatsAbschluss` (l.633). LES TROIS ENTRÉES DE PAIE
-//          RESTENT — c'est le n°60 du 04.08 (Wilfrid : « restaure tout ..
+//          RESTENT — c'est le n°60 du 04.08 (le propriétaire : « restaure tout ..
 //          meme les menu lohn d avant .. tout les 3 menu lohn d avant »).
 //          Ce banc fixe donc SUR QUEL ÉCRAN les portes se trouvent, pour
 //          qu'aucune mesure ne les cherche plus ailleurs.

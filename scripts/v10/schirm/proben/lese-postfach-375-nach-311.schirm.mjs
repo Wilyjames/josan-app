@@ -2,7 +2,7 @@
 //  01.10.2026 — LA PREUVE EN PRODUCTION : LE TEXTE DU BAUSTELLEN-POSTFACH
 //  NE S'ÉCRIT PLUS À LA VERTICALE À 375 PX.
 //
-//  CE QUE WILFRID A VU, capture de son téléphone à 17h02 : « les ecriture
+//  CE QUE LE PROPRIÉTAIRE A VU, capture de son téléphone à 17h02 : « les ecriture
 //  s ecrive a la verticale ». La cause était UNE ligne de la feuille
 //  (`.drow .grow{min-width:0}` avec `flex:1`), corrigée par la fenêtre 3 et
 //  mise en ligne à 17h45 avec `index-KhYyBfGT.js`.
@@ -63,7 +63,7 @@ const MESURE = `
 export const probe = {
   nom: "lese-postfach-375-nach-311",
   braucht: "sitzung",
-  origine: "Clause 311 — preuve EN PRODUCTION que le texte du Baustellen-Postfach ne s ecrit plus a la verticale a 375 px (capture de Wilfrid du 01.10 a 17h02), en LECTURE SEULE",
+  origine: "Clause 311 — preuve EN PRODUCTION que le texte du Baustellen-Postfach ne s ecrit plus a la verticale a 375 px (capture de le propriétaire du 01.10 a 17h02), en LECTURE SEULE",
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
     const maison = await aufDerMaison(page, o);
@@ -94,7 +94,7 @@ export const probe = {
     // Le masque des noms AVANT la capture : les donnees de demonstration
     // portent des noms de personnes reelles (etalon 311, septieme preuve).
     const masques = await page.evaluate(() => {
-      const NOMS = ["Daniel Hebinger", "Franck Nami", "Teddy Noumsi", "Mesut Akbas", "Bertan Bogazkaya"];
+      const NOMS = ["Dorian Hellmann", "Fabian Nack", "Timon Neuber", "Milan Alder", "Bertil Bornemann"];
       const ERS = NOMS.map((_, i) => "Person " + "ABCDE"[i]);
       let n = 0;
       const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

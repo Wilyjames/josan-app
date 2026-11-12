@@ -1,6 +1,6 @@
 // ============================================================
 //  A17 · LE RAPPROCHEMENT DES COUTS — « TT LES KOSTEN DOIVENT BIEN REMONTER
-//  … AU STATISTIKER » (regle de Wilfrid, 22 h 15 / 22 h 20).
+//  … AU STATISTIKER » (regle de le propriétaire, 22 h 15 / 22 h 20).
 //
 //  CE QUE CE BANC MESURE, et que rien ne mesurait : pour la periode de la
 //  fixture, la somme des COUTS PAR BAUSTELLE telle que les ecrans du

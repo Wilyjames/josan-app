@@ -4,7 +4,7 @@
 //  `zuordnungPeriodeSpeichern` : deux appels en vol (double clic) ou un
 //  rejeu (file hors-ligne, F5 pendant l'envoi) posaient une SECONDE période
 //  pour le même geste — la seconde fermait la première à son `von` et se
-//  posait derrière. Décision (coordinateur, délégation de Wilfrid) : clé
+//  posait derrière. Décision (coordinateur, délégation de le propriétaire) : clé
 //  d'envoi `clientRequestId`, l'idiome de la maison (`panneMelden`,
 //  `ereignisSpeichern`) — le second appel rend le résultat du premier sans
 //  rien ajouter. Deux envois DÉLIBÉRÉS portent deux clés.
@@ -34,7 +34,7 @@ const spuren = async () => (await verlaufListe("fuhrpark") || [])
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
   await sSet(FUHRPARK_KEY, basis());
 });
 

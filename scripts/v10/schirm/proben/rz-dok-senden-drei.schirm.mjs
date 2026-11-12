@@ -1,7 +1,7 @@
 // ============================================================
 //  RECETTE · L'ENVOI AUX TROIS DESTINATAIRES (Wortlaut 197 bis, 12.09.2026).
 //
-//  ORDRE DE WILFRID (12.09.2026) : « et vérifie aussi la réception de la
+//  ORDRE DE LE PROPRIÉTAIRE (12.09.2026) : « et vérifie aussi la réception de la
 //  documentation lorsqu'elle est envoyée au gf, au teamleiter ou à l'admin ».
 //  Cette recette fabrique les trois cloches ; rz-dok-empfang (jouée ensuite
 //  sous chacun des trois profils) les lit et ouvre la pièce.

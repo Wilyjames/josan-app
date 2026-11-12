@@ -49,18 +49,18 @@ describe("kontrollStatus — les six états suggérés, dérivés des faits", ()
 
 describe("kontrolleRepository — la décision, horodatée et tracée", () => {
   it("bestätigen puis abschließen : entrée écrite + Verlauf ancien→nouveau, acteur, rôle, motif", async () => {
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "einsatzleiter" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "einsatzleiter" });
     await kontrolleRepository.setzen({ tag: "T", bi: 0, d: 2, status: "bestaetigt",
-      wer: "Wilfrid", baustelle: "Speyer Bf" });
+      wer: "le propriétaire", baustelle: "Speyer Bf" });
     await kontrolleRepository.setzen({ tag: "T", bi: 0, d: 2, status: "abgeschlossen",
-      wer: "Wilfrid", bemerkung: "Alles geklärt", baustelle: "Speyer Bf" });
+      wer: "le propriétaire", bemerkung: "Alles geklärt", baustelle: "Speyer Bf" });
     const S = await sGet(KONTROLLE_KEY, {});
     expect(S[kontrollKey("T", 0, 2)].status).toBe("abgeschlossen");
     expect(S[kontrollKey("T", 0, 2)].ts, "date+heure complètes").toMatch(/^\d{4}-\d{2}-\d{2}T/);
     const v = await verlaufListe("durchfuehrung");
     const ab = v.find((x) => x.aktion === "kontrolle_abgeschlossen");
     expect([ab.vorher, ab.nachher]).toEqual(["bestaetigt", "abgeschlossen"]);
-    expect(ab.akteur).toBe("Wilfrid");
+    expect(ab.akteur).toBe("le propriétaire");
     expect(ab.rolle, "le rôle vient de la session").toBe("einsatzleiter");
     expect(ab.grund).toBe("Alles geklärt");
   });

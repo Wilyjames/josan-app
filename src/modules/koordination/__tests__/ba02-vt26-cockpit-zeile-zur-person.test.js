@@ -1,6 +1,6 @@
 // ============================================================
 //  M1.ba-02 · VT2609 #26 — la ligne Mitarbeiter du Zahlen-Cockpit ouvre le
-//  profil de CETTE personne (règle (2) de Wilfrid, 04.09.2026 : « ligne par
+//  profil de CETTE personne (règle (2) de le propriétaire, 04.09.2026 : « ligne par
 //  Mitarbeiter … → le profil complet du Mitarbeiter »). Avant : `oeffne("stamm")`
 //  sans but, les Stammdaten s'ouvraient sur la liste entière.
 // ============================================================

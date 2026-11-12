@@ -1,7 +1,7 @@
 // ============================================================
 //  LEVER LA MARQUE DE DIVERGENCE, AVEC SON MOTIF — et rien d'autre.
 //
-//  24.09.2026 — DÉCISION ⑩ DE WILFRID (« décide tout selon ton vorschlag ») :
+//  24.09.2026 — DÉCISION ⑩ DE LE PROPRIÉTAIRE (« décide tout selon ton vorschlag ») :
 //  « corriger d'abord (la sortie d'usine et la restauration doivent atteindre
 //  les tables), puis lever la marque avec son motif ». La correction existait
 //  (k4b, 12.09) ; elle est PROUVÉE par le banc n°458 (4ded4107, en ligne dans
@@ -36,7 +36,7 @@ const anwenden = argv.includes("--anwenden");
 const weltArg = get("welt");
 const grund = get("grund");
 const zurueck = get("zuruecknehmen");
-const wer = get("wer") || "Wilfrid (Entscheidung ⑩ vom 24.09.2026, per SQL ausgeführt)";
+const wer = get("wer") || "le propriétaire (Entscheidung ⑩ vom 24.09.2026, per SQL ausgeführt)";
 if (weltArg && !WELTEN[weltArg]) throw new Error(`--welt= accepte « prod » ou « staging »`);
 if ((anwenden || zurueck) && !weltArg) throw new Error("--anwenden et --zuruecknehmen exigent --welt=prod ou --welt=staging");
 if (anwenden && (!grund || grund.trim().length < 20)) throw new Error("--anwenden exige un --grund écrit (20 caractères au moins)");

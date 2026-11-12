@@ -4,7 +4,7 @@
 // motif d'un refus. Un fichier à lui : un module de composants n'exporte que
 // des composants (rafraîchissement à chaud).
 //
-// 17.10.2026, Wilfrid : « le Leistungsnachweis a 2 possibilités — un qu'on
+// 17.10.2026, le propriétaire : « le Leistungsnachweis a 2 possibilités — un qu'on
 // peut signer sur papier, et un qu'on peut vorbereiten sur l'app et signer
 // digitalement … ce qui compte c'est le LN zugeordnet par le LN-Manager ».
 // Cette lecture passait `klassisch: null` (« sans le flux classique ») : le

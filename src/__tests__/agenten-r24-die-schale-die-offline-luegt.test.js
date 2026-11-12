@@ -188,10 +188,10 @@ describe("R24 · ce qui ENTRE dans le cache hors ligne", () => {
 // ---------------------------------------------------------------------------
 describe("R24 · ce qui SORT du cache quand le reseau manque", () => {
   it("④ hors ligne, un script absent ne recoit JAMAIS index.html — la jumelle en lecture de `fehlgeleitet`", async () => {
-    // 02.09.2026 — decision de Wilfrid, les 245 : REPARE dans `public/sw.js`.
+    // 02.09.2026 — decision de le propriétaire, les 245 : REPARE dans `public/sw.js`.
     // Le refutateur avait ecarte le fait au motif que l'effet etait
     // « transitoire, borne a la duree du hors-ligne » — il reconnaissait
-    // pourtant que « le mecanisme decrit existe ». Wilfrid a tranche : la
+    // pourtant que « le mecanisme decrit existe ». le propriétaire a tranche : la
     // garde `fehlgeleitet`, qui ne valait que pour l'ECRITURE, a desormais sa
     // JUMELLE EN LECTURE (`istDatei`). Le repli SPA ne sert plus que les
     // PAGES ; une URL de fichier absente du cache recoit un 504 honnete.
@@ -207,7 +207,7 @@ describe("R24 · ce qui SORT du cache quand le reseau manque", () => {
   });
 
   it("⑤ le repli ne s'applique plus a une IMAGE : la photo manquante ne devient pas une page HTML", async () => {
-    // 02.09.2026 — decision de Wilfrid, les 245 : meme geste que ④. Avant, il
+    // 02.09.2026 — decision de le propriétaire, les 245 : meme geste que ④. Avant, il
     // n'y avait AUCUN filtre sur la destination : `/foto-1234.png` absent du
     // cache rendait `index.html`. Une balise <img> affichait alors un cadre
     // casse, et une lecture de blob (export PDF, apercu de photo de chantier)
@@ -306,7 +306,7 @@ describe("R24 · TWA Android — ce que la maison declare et ce qu'elle construi
   });
 
   it("⑪ le paquet verifie par assetlinks est declare par la maison", () => {
-    // 02.09.2026 — decision de Wilfrid, les 245 : REPARE dans
+    // 02.09.2026 — decision de le propriétaire, les 245 : REPARE dans
     // `public/manifest.webmanifest`. Le refutateur invoquait un CHOIX
     // DOCUMENTE — docs/AUTOPILOT/KONZEPT-V10.md §5.5 « Le paquet mobile » :
     // « L'application vit aussi en paquet Android (TWA, validé sur
@@ -324,7 +324,7 @@ describe("R24 · TWA Android — ce que la maison declare et ce qu'elle construi
   });
 
   it("⑫ le manifeste declare l'application liee — l'installation web et l'app Android se connaissent", () => {
-    // 02.09.2026 — decision de Wilfrid, les 245 : meme geste que ⑪. Sans
+    // 02.09.2026 — decision de le propriétaire, les 245 : meme geste que ⑪. Sans
     // `related_applications`, Android ne savait pas que le site et l'app sont
     // la meme chose : l'utilisateur pouvait installer les DEUX et se retrouver
     // avec deux icones, deux sessions, deux etats hors ligne.
@@ -387,7 +387,7 @@ describe("R24 · l'icone installee et les six langues", () => {
     // qui installe l'app depuis son telephone en langue turque obtient une
     // icone nommee « Josan Cockpit — Einsatzplanung » et une fiche d'app en
     // allemand. REGLE : faut-il negocier le manifeste par `Accept-Language`,
-    // ou assumer un nom de produit unique ? Wilfrid tranche.
+    // ou assumer un nom de produit unique ? le propriétaire tranche.
     expect(MANIFEST.lang, "un manifeste fige en `de` ne suit pas la langue du lecteur").not.toBe("de");
   });
 

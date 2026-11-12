@@ -13,4 +13,4 @@ La PWA et son Service Worker (`src/modules/pwa/`, `public/`), la file de réessa
 4. Bancs à deux étages (avec doublures `window` du banc, `atob`/`btoa` si besoin) : lecture sans réseau, geste en file, synchronisation propre, conflit nommé ; aucune donnée d'un autre Mitarbeiter sur l'appareil.
 
 ## Règles
-Arbre séparé, jamais `git push`, commits fréquents en français, WIP nommé ; tu ne touches PAS `src/legacy/App.jsx` ; aucune donnée personnelle ; gardes jamais affaiblies ; `x || {}` interdit ; Gate Sweep zéro rouge ; bancs ciblés. Rapport : branche, sha, fichiers, bancs, api, offen (ce que Wilfrid décide : durée de rétention sur l'appareil, pièces gardées), resume.
+Arbre séparé, jamais `git push`, commits fréquents en français, WIP nommé ; tu ne touches PAS `src/legacy/App.jsx` ; aucune donnée personnelle ; gardes jamais affaiblies ; `x || {}` interdit ; Gate Sweep zéro rouge ; bancs ciblés. Rapport : branche, sha, fichiers, bancs, api, offen (ce que le propriétaire décide : durée de rétention sur l'appareil, pièces gardées), resume.

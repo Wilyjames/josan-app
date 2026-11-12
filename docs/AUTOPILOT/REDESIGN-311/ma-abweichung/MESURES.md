@@ -33,7 +33,7 @@ Aucun défilement horizontal de la page, aucun conteneur dont le contenu débord
 
 ## Ce que ces mesures ne prouvent pas
 
-Elles ne disent pas si la porte se tient bien au pouce d'un homme debout sur une voie, ni si quatre champs sont le bon nombre. Elles disent ce qui a été mesuré. Le jugement revient à Wilfrid.
+Elles ne disent pas si la porte se tient bien au pouce d'un homme debout sur une voie, ni si quatre champs sont le bon nombre. Elles disent ce qui a été mesuré. Le jugement revient à le propriétaire.
 
 Et elles ont été prises en LOCAL. La bascule du 01.10 au soir est partie avant la pose des lignes d'hôte : ni le staging ni la production ne servent encore cet écran. La mesure en ligne reste due, après la bascule suivante.
 

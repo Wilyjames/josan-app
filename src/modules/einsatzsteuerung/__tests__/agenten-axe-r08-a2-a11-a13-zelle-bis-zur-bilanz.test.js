@@ -203,7 +203,7 @@ describe("A11 · R08 — l'argent : la cellule posee est la MERE de la paie, une
 });
 
 describe("A13 · R08 — la trace : qui a pose, qui a retire (garde n158)", () => {
-  beforeEach(() => { leereMem(); setDemo(true); setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Einsatzleitung" }); });
+  beforeEach(() => { leereMem(); setDemo(true); setVerlaufAkteur({ name: "le propriétaire", rolle: "Einsatzleitung" }); });
   afterEach(() => { setVerlaufAkteur(null); setDemo(false); leereMem(); });
 
   it("la porte NOMME celui qu'on affecte et celui qu'on deplace — de quoi ecrire la trace sans la deviner", () => {
@@ -229,7 +229,7 @@ describe("A13 · R08 — la trace : qui a pose, qui a retire (garde n158)", () =
     const liste = await verlaufListe("plan");
     expect(liste).toHaveLength(1);
     expect(liste[0].aktion).toBe("schicht_zugewiesen");
-    expect(liste[0].akteur, "une trace nomme une PERSONNE, pas un role (n130/n159)").toBe("Wilfrid Nya");
+    expect(liste[0].akteur, "une trace nomme une PERSONNE, pas un role (n130/n159)").toBe("le propriétaire");
     expect(liste[0].rolle).toBe("Einsatzleitung");
     expect(liste[0].details).toEqual({ woche: TAG, block: 0, tag: 0, pi: 0 });
   });

@@ -1,6 +1,6 @@
 {
  "genere_le": "2026-10-12T09:30:00.000Z",
- "par": "LAUF 4, M4 (inventaire initial) puis coordination (connexions du 12.10, ordre direct de Wilfrid : « fais les connexions »)",
+ "par": "LAUF 4, M4 (inventaire initial) puis coordination (connexions du 12.10, ordre direct de le propriétaire : « fais les connexions »)",
  "base": "http://lauf4.staging.localhost:4609 (copie figee locale, umgebung=staging via src/lib/umgebung.js)",
  "dossier_etats": "C:UserswilfrJosanV10lauf4-state (hors depot ; defaut de scripts/v10/lauf4/ecran/konten.mjs#stateDir)",
  "comptes_attendus": 30,
@@ -221,5 +221,5 @@
    "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
   }
  ],
- "historique_12_10": "Deux coureurs ont couru en parallèle sans se voir (M4 sur ordre direct de Wilfrid dans sa fenêtre, la coordination sur ordre direct dans la sienne) ; collision détectée sur m02 (échec M4, repris par la coordination), M4 a arrêté son processus à l'alerte. Provenance finale : M4 = 10 p-rolle + m01, m03-m09 ; coordination = m02, m10-m15 (m11-m14 réécrits plus frais par le coureur, les états de M4 n'étant pas perdus mais remplacés par plus récent). Règle actée : un seul coureur de connexions à la fois, orchestré par la coordination."
+ "historique_12_10": "Deux coureurs ont couru en parallèle sans se voir (M4 sur ordre direct de le propriétaire dans sa fenêtre, la coordination sur ordre direct dans la sienne) ; collision détectée sur m02 (échec M4, repris par la coordination), M4 a arrêté son processus à l'alerte. Provenance finale : M4 = 10 p-rolle + m01, m03-m09 ; coordination = m02, m10-m15 (m11-m14 réécrits plus frais par le coureur, les états de M4 n'étant pas perdus mais remplacés par plus récent). Règle actée : un seul coureur de connexions à la fois, orchestré par la coordination."
 }

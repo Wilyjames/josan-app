@@ -1,9 +1,9 @@
-# VT10F — CONTRAT D'EXÉCUTION (10.09.2026, Wilfrid)
+# VT10F — CONTRAT D'EXÉCUTION (10.09.2026, le propriétaire)
 
 Source : `C:\Users\wilfr\Downloads\Josan_V10_FAST_Staging_AutoFix_Prod_Test.pdf` (résumé ici — NE PAS relire le PDF).
 Run-Präfix : **VT10F**. Tout objet semé porte `VT10F-` dans son id ou son nom.
 
-## 0. Refonte sur 14 jours (10.09.2026, soir — ordre de Wilfrid)
+## 0. Refonte sur 14 jours (10.09.2026, soir — ordre de le propriétaire)
 « Le test sur 21 jours, transforme-le pour un test à 14 jours sans rien perdre en information ; le test doit être un test d'entreprise ; garde la même vision du test de 21 jours. » Le monde vit désormais du 24.09 au 07.10.2026 (14 jours), mêmes six hommes, mêmes quatre chantiers, mêmes quinze profils, mêmes 28 modules et six chaînes, MÊMES cibles d'argent (§7–§8) ; chaque fait nommé des 21 jours a sa date dans `14-TAGE.md`. Les Grundlöhne ont monté d'environ moitié pour que dix jours ouvrés rendent les 24 000 € du contrat ; l'oracle a été re-dérivé par les moteurs (`_orakel-ableiten.test.js`).
 
 ## 1. Le moule : VT-LNS (05.09) — copier le pattern, pas le réinventer

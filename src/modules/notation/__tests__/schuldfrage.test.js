@@ -1,5 +1,5 @@
 // ============================================================
-//  LA SCHULDFRAGE SE TRANCHE À LA MAIN — décision Wilfrid 08.08.2026 :
+//  LA SCHULDFRAGE SE TRANCHE À LA MAIN — décision le propriétaire 08.08.2026 :
 //  « on doit manuellement trancher si c'est notre Mitarbeiter qui a eu
 //  tort et dans ce cas sa note diminue. »
 //
@@ -215,10 +215,10 @@ describe("Schuldfrage — la décision passe par le Verlauf universel", () => {
     const s = await anlegen();
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
       entscheidung: "verschuldet", begruendung: "Weste im Auto gelassen",
-      entschiedenVon: "Wilfrid Nya" });
+      entschiedenVon: "le propriétaire" });
     const [ev] = await spuren();
     expect(ev, "la décision qui fait bouger une note doit s'écrire au Verlauf").toBeTruthy();
-    expect(ev.akteur).toBe("Wilfrid Nya");
+    expect(ev.akteur).toBe("le propriétaire");
     expect(ev.ts, "le cahier §1 : chaque événement est précisément daté").toBeTruthy();
     expect(ev.grund).toBe("Weste im Auto gelassen");
     expect(ev.vorher).toBe("offen");
@@ -236,10 +236,10 @@ describe("Schuldfrage — la décision passe par le Verlauf universel", () => {
     const s = await anlegen();
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
       entscheidung: "verschuldet", begruendung: "Weste im Auto gelassen",
-      entschiedenVon: "Wilfrid Nya" });
+      entschiedenVon: "le propriétaire" });
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
       entscheidung: "offen", begruendung: "Zeuge widerspricht",
-      entschiedenVon: "Wilfrid Nya" });
+      entschiedenVon: "le propriétaire" });
     const alle = await spuren();
     expect(alle).toHaveLength(2);
     const rueck = alle[0]; // verlaufListe rend le plus récent d'abord

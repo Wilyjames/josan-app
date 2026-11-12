@@ -14,7 +14,7 @@
 //  CE QUI ÉTAIT MESURÉ ICI, jamais supposé — ET CE QU'IL EN EST AUJOURD'HUI.
 //  03.09.2026, agent de réparation R04 : les sept mesures ont été relues UNE À
 //  UNE contre les sources. Six sont RÉPARÉES (le code porte la correction, la
-//  preuve est retournée) ; la septième a été TRANCHÉE PAR WILFRID et posée,
+//  preuve est retournée) ; la septième a été TRANCHÉE PAR LE PROPRIÉTAIRE et posée,
 //  mais elle laissait une poche que personne n'ouvrait — voir ⑦bis, tranché à
 //  son tour le 03.09 (Q22) et refermé.
 //   ① la correction MANUELLE du compteur (Anspruch / Genommen / Übertrag)
@@ -28,7 +28,7 @@
 //     en écrit une pour un simple fichier. RÉPARÉ — repository.js l.612
 //     (`urlaub_verbucht`) et l.769 (`urlaub_storniert`).
 //   ③ le Verfall du 30.03 (Wortlaut 144) — MESURE RETIRÉE le 02.09.2026
-//     (décision de Wilfrid, les 245) : les deux bords annoncés ici (un compte
+//     (décision de le propriétaire, les 245) : les deux bords annoncés ici (un compte
 //     sans `jahr` dont le report ne périrait jamais ; un compte resté sur
 //     l'année d'avant dont le report mourrait au 1er janvier) n'ont pas de
 //     porte dans le code. Le bloc ③ ci-dessous les rejoue en bancs SAINS qui
@@ -45,7 +45,7 @@
 //     qui n'est pas un nombre — « 12,5 », la virgule allemande. RÉPARÉ —
 //     logic.js l.720 nomme le vrai empêchement AVANT de parler de signe.
 //   ⑦ un congé à cheval sur le 31.12 se décomptait ENTIÈREMENT sur le compte
-//     de l'année en cours (A5/A12). RÈGLE TRANCHÉE PAR WILFRID (02.09, les
+//     de l'année en cours (A5/A12). RÈGLE TRANCHÉE PAR LE PROPRIÉTAIRE (02.09, les
 //     245) : on COUPE AU 31.12. RÉPARÉ — repository.js l.588-608.
 //   ⑦bis — CE QUE LA COUPE AVAIT LAISSÉ OUVERT, mesuré le 03.09.2026 au
 //     matin : les jours de l'autre année étaient mis de côté dans
@@ -53,7 +53,7 @@
 //     cette année-là », et RIEN ne les reprenait — aucune lecture de ce champ
 //     n'existait dans tout `src/`, ni `urlaubRest`, ni un passage d'année. Six
 //     jours de congé PRIS restaient invisibles au solde : de l'argent.
-//     03.09.2026 — WILFRID TRANCHE (Q22) : le passage d'année OUVRE la poche.
+//     03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q22) : le passage d'année OUVRE la poche.
 //     RÉPARÉ — logic.js `jahresUebergang` (pure) ; repository.js
 //     `urlaubSpeichern` (la porte du formulaire) et `urlaubJahrUebernehmen`
 //     (la porte de première lecture), chacune avec sa ligne
@@ -62,7 +62,7 @@
 //     `src/__tests__/agenten-spur-stille-schreibungen.test.js` :
 //     `medizinischOeffnen` (journal DSGVO des accès) et `funktionenSetzen`
 //     (pilote le blocage `planbar`) écrivaient durablement sans logEreignis.
-//     WILFRID TRANCHE : la trace se pose (vorher/nachher). RÉPARÉ —
+//     LE PROPRIÉTAIRE TRANCHE : la trace se pose (vorher/nachher). RÉPARÉ —
 //     repository.js ; le bloc ⑧ ci-dessous monte la garde, et vérifie que la
 //     trace médicale ne fait PAS fuiter le contenu (Art. 9 DSGVO, n°403).
 //
@@ -173,7 +173,7 @@ describe("R04 · A13 — l'approbation et le storno face au Verlauf", () => {
 // ============================================================
 //  ③ LE VERFALL DU 30.03 — CE QUE LA MESURE CROYAIT OUVERT, ET CE QUI L'EST.
 //
-//  02.09.2026 — décision de Wilfrid, les 245. Ce bloc portait trois `it.fails`
+//  02.09.2026 — décision de le propriétaire, les 245. Ce bloc portait trois `it.fails`
 //  qui décrivaient un Übertrag immortel (compte sans `jahr`) et un Übertrag
 //  évaporé au 1er janvier (compte resté sur l'année d'avant). Les DEUX
 //  scénarios reposent sur une prémisse fausse — le code ne peut pas les
@@ -362,7 +362,7 @@ describe("R04 · A5 — ce que `urlaubFehler` répond aux bords", () => {
 });
 
 // ============================================================
-//  ⑦ LE CONGÉ À CHEVAL SUR L'ANNÉE — RÈGLE TRANCHÉE PAR WILFRID : ON COUPE
+//  ⑦ LE CONGÉ À CHEVAL SUR L'ANNÉE — RÈGLE TRANCHÉE PAR LE PROPRIÉTAIRE : ON COUPE
 //    AU 31.12. Le droit de l'année du compte ne porte que SES jours ; les
 //    autres partent dans `konto.genommenJahre` (repository.js l.588-608).
 //    ⑦bis mesure ce que cette poche est devenue.
@@ -376,7 +376,7 @@ describe("R04 · A12 — une absence à cheval sur le 31.12", () => {
     expect(r.tage).toBe(10);
   });
 
-  it("RÉPARÉ (règle de Wilfrid) — le droit 2026 ne porte que ses quatre jours de décembre", async () => {
+  it("RÉPARÉ (règle de le propriétaire) — le droit 2026 ne porte que ses quatre jours de décembre", async () => {
     // `urlaubKonto[maId]` est UN seul enregistrement : `jahr` n'est qu'une
     // étiquette, jamais une clé. Un congé du 28.12.2026 au 08.01.2027 retirait
     // ses DIX jours du droit 2026, dont six qui appartiennent à 2027.
@@ -400,7 +400,7 @@ describe("R04 · A12 — une absence à cheval sur le 31.12", () => {
   // écriture, et AUCUNE lecture n'existait dans tout `src/`). Le Mitarbeiter
   // avait pris 10 jours ; son solde disait 20 sur 24 en 2026, puis 24 sur 24
   // en 2027. C'était de l'argent, et la règle du passage d'année n'était pas
-  // tranchée. 03.09.2026 — WILFRID TRANCHE (Q22) : la poche se replie au
+  // tranchée. 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q22) : la poche se replie au
   // passage d'année. La preuve se retourne en `it`.
   it("RÉPARÉ (Q22) — les six jours mis de côté ouvrent le compte 2027 à genommen 6", async () => {
     const r = await verwaltungRepository.urlaubVerbuchen({
@@ -483,7 +483,7 @@ describe("R04 · A12 — une absence à cheval sur le 31.12", () => {
 //  `agenten-spur-stille-schreibungen` nommait dix-huit décisions sans témoin ;
 //  deux appartiennent à ce module — `medizinischOeffnen` (qui écrit le journal
 //  DSGVO des accès) et `funktionenSetzen` (qui pilote le blocage `planbar`).
-//  WILFRID TRANCHE : la trace se pose. Ces bancs montent la garde.
+//  LE PROPRIÉTAIRE TRANCHE : la trace se pose. Ces bancs montent la garde.
 // ============================================================
 describe("R04 · A13 — les deux écritures muettes de la Verwaltung", () => {
   it("Q-muet — `funktionenSetzen` dit ce qu'il retire, et à qui", async () => {

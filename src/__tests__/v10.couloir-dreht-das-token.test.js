@@ -152,7 +152,7 @@ describe("K-1715 · un couloir n'emporte plus la session du maître en silence",
 // ------------------------------------------------------------
 //  K-1715 §1 — QUI OUVRE LE MAÎTRE, ET QUI N'OUVRE AUCUN PROFIL.
 //  Le constat demande que les sondes AUTHENTIFIÉES portant la session de
-//  Wilfrid (SCHIRM, Œil, P7) ouvrent le profil MAÎTRE sous l'écluse
+//  le propriétaire (SCHIRM, Œil, P7) ouvrent le profil MAÎTRE sous l'écluse
 //  CHROME, qui les sérialise déjà — au lieu d'une copie qui fait tourner
 //  le jeton. On le REJOUE au lieu de l'affirmer : la dérivation du profil
 //  est une fonction réelle et exportée, on l'appelle.
@@ -198,7 +198,7 @@ describe("K-1715 §1 · le profil que les sondes authentifiées ouvrent", () => 
       process.env.JOSAN_V10_PROFIL = join(heim, "JosanV10", "couloirs", "profil-R7");
       // Le fait REJOUÉ : c'est bien un couloir que la fenêtre ouvrirait —
       // un dossier que profil-couloir.mjs refait à neuf au lancement
-      // suivant, donc une session de Wilfrid perdue et un maître resté vide.
+      // suivant, donc une session de le propriétaire perdue et un maître resté vide.
       expect(profilPfad()).not.toBe(join(heim, "JosanV10", "profil"));
     } finally {
       if (avant === undefined) delete process.env.JOSAN_V10_PROFIL;

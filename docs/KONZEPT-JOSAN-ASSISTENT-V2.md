@@ -1,6 +1,6 @@
 # Josan-Assistent, version 2 : une couche de la maison qui aide chaque profil
 
-Wortlaut 319, 320 et 321 (01.10.2026). Demandée par Wilfrid (« Je veux une version 2 ...enmene ca ds une nouvelle dimension », « Qu il puisse aider non seulement le einsatzleiter mais tout les autres profil », « verbessern le concept..touche le en profondeur »). Cette version 2 fait foi ; la version 1 reste la base technique (ses étages purs et ses étapes A à C) et s'exécute d'abord.
+Wortlaut 319, 320 et 321 (01.10.2026). Demandée par le propriétaire (« Je veux une version 2 ...enmene ca ds une nouvelle dimension », « Qu il puisse aider non seulement le einsatzleiter mais tout les autres profil », « verbessern le concept..touche le en profondeur »). Cette version 2 fait foi ; la version 1 reste la base technique (ses étages purs et ses étapes A à C) et s'exécute d'abord.
 
 ## 1. La nouvelle dimension en une phrase
 
@@ -56,12 +56,12 @@ Dictée par la reconnaissance de l'appareil, offerte quand l'appareil la porte e
 
 ## 7. La frontière des données, et le modèle
 
-Version 2 reste sans modèle de langage externe : compréhension par motifs et catalogue, formulation déterministe. C'est la décision 56 et elle tient tant que Wilfrid ne l'a pas changée. Si un jour un modèle entre, il n'entrera que pour l'étage « comprendre » et « formuler », jamais pour les faits, avec un contrat de sous-traitance, une analyse d'impact et l'accord des salariés ; les faits, les droits et les gestes restent ceux de la maison. Le concept réserve la place (une interface par étage) sans l'ouvrir.
+Version 2 reste sans modèle de langage externe : compréhension par motifs et catalogue, formulation déterministe. C'est la décision 56 et elle tient tant que le propriétaire ne l'a pas changée. Si un jour un modèle entre, il n'entrera que pour l'étage « comprendre » et « formuler », jamais pour les faits, avec un contrat de sous-traitance, une analyse d'impact et l'accord des salariés ; les faits, les droits et les gestes restent ceux de la maison. Le concept réserve la place (une interface par étage) sans l'ouvrir.
 
 ## 8. Ce qui se mesure
 
 1. La part des questions reconnues parmi les questions posées (sur l'appareil, puis agrégée sans texte dans la Diagnose).
-2. Un corpus de questions réelles mal écrites, par profil et par langue, rejoué au banc à chaque commit (la question de Wilfrid du 01.10 en est la première).
+2. Un corpus de questions réelles mal écrites, par profil et par langue, rejoué au banc à chaque commit (la question de le propriétaire du 01.10 en est la première).
 3. Les bancs à deux étages par famille, le registre des écrans, la sonde de la clause 310, les captures de la clause 311.
 4. Le retour « hilfreich » par famille.
 

@@ -20,7 +20,7 @@
 //     planifiables, et aucun des cinq n'en était averti : il l'apprenait le
 //     matin même, sur un chantier où il n'est plus posé.
 //
-//   ② LE TROISIÈME LECTEUR DU n°425. Décision de Wilfrid (02.09) : une
+//   ② LE TROISIÈME LECTEUR DU n°425. Décision de le propriétaire (02.09) : une
 //     Schulung sans Mitarbeiter nommé vaut pour TOUT LE MONDE.
 //     `schulungsSperren` l'applique depuis le 02.09, `schulungAm` (la porte du
 //     planning) depuis le 03.09 — `belegteTageAusFakten`, lui, comparait

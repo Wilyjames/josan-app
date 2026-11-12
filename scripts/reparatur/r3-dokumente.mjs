@@ -167,7 +167,7 @@ async function r3(argv, { sqlTuer = null, freigabe = false } = {}) {
   const ver = await porte.abfrage("version", Q.version);
   const plan = r3Entscheiden(ausFakten(await porte.abfrage("fakten", Q.fakten)));
   console.log(`\nR3 · monde « ${weltKurz} » · ${KEY} version ${ver[0] ? ver[0].version : "absente"} · journal ${von} → ${bis} : ${ereignisse.length} ligne(s) (${[...new Set(ereignisse.map((e) => e.rolle || "?"))].join(", ") || "aucune"}) · décision sur FAITS`);
-  for (const f of plan) console.log(`  ${{ reposer: "+", rien: "=", beiseite: "!" }[f.art]} ${f.id} : ${f.art === "beiseite" ? "MISE DE CÔTÉ pour Wilfrid — " : ""}${f.grund}${f.pfade ? ` [${f.pfade.join(", ")}]` : ""}`);
+  for (const f of plan) console.log(`  ${{ reposer: "+", rien: "=", beiseite: "!" }[f.art]} ${f.id} : ${f.art === "beiseite" ? "MISE DE CÔTÉ pour le propriétaire — " : ""}${f.grund}${f.pfade ? ` [${f.pfade.join(", ")}]` : ""}`);
   for (const e of ereignisse) console.log(`    journal ${e.am instanceof Date ? e.am.toISOString() : e.am} · ${e.rolle || "?"} · ${e.eintraege} écrasement(s)`);
   const erwartet = argOf("erwartet");
   //  06.11 (essai prod) : une fenêtre mal posée rendait 0 ligne. Zéro ligne

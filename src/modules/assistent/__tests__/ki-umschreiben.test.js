@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 — L'IA DU JOSAN-ASSISTENT. Choix de Wilfrid : « Cloudflare
+//  27.10.2026 — L'IA DU JOSAN-ASSISTENT. Choix de le propriétaire : « Cloudflare
 //  Workers AI » (gratuit ; Mistral n'a pas de plan gratuit pour lui), « Répondre + proposer ».
 //
 //  Ce que le banc tient :
@@ -48,7 +48,7 @@ describe("② le contrat", () => {
     const a = kiAnfrage({ frage: "Wer ⟦P1⟧?", sprache: "fr", heute: "2026-10-27T10:00:00Z" });
     expect(Object.keys(a).sort()).toEqual(["beispiele", "frage", "heute", "sprache"]);
     expect(a.heute).toBe("2026-10-27");
-    for (const b of KI_BEISPIELE) expect(b).not.toMatch(/Alain|Nguemnang|Wilfrid/);
+    for (const b of KI_BEISPIELE) expect(b).not.toMatch(/Alain|Nguemnang|le propriétaire/);
   });
   it("un jeton que la question ne portait pas, une phrase vide ou trop longue : refusés", () => {
     expect(kiAntwortLesen({ art: "umschreibung", satz: "Erinnere ⟦P2⟧." }, "erinnere ⟦P1⟧")).toBeNull();

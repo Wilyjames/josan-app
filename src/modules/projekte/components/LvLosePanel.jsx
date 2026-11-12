@@ -1,5 +1,5 @@
 // ============================================================
-//  lv-lose L2 (09.11.2026, Wilfrid) — « LV & Lose » d'un projet.
+//  lv-lose L2 (09.11.2026, le propriétaire) — « LV & Lose » d'un projet.
 //  Un bloc par Los : positions (LV + NT, abgerechnet, offen, Rest), deux
 //  jauges (nach LN-Mengen / nach Rechnungen), alarme à 25 % de reste,
 //  saisie d'un Leistungsnachweis (Mengen + Rechnungs-Nr.), et

@@ -2,7 +2,7 @@
 
 **Ligne O1 (la coque), branche `sim5/korrektur-o1`, 22.10.2026.**
 Chantier transmis par le coordinateur cloud (`session_01CDZeM7WKAVjr3981bFWJjz`),
-règle produit de Wilfrid du 22.10 17 h 35, **marquée « à confirmer »** par la
+règle produit de le propriétaire du 22.10 17 h 35, **marquée « à confirmer »** par la
 coordination elle-même.
 
 > La règle relayée : « on ne doit pas pouvoir planifier 2 personnes sur le même
@@ -14,7 +14,7 @@ coordination elle-même.
 L'ordre imposé était : **mesurer d'abord**, et **s'arrêter** si le code ou
 l'écran racontent un autre découpage que (a)/(b). Ils en racontent un autre.
 **Aucune ligne de code n'a été écrite.** La question est posée dans
-`COORDINATION.md` (entrée « QUESTION À WILFRID — Doppelbelegung »).
+`COORDINATION.md` (entrée « QUESTION À LE PROPRIÉTAIRE — Doppelbelegung »).
 
 ---
 
@@ -81,7 +81,7 @@ la pastille `⏱ x.x h` (titre « Ruhezeit unter 11 h zwischen zwei Schichten �
 Referenz ArbZG §5 »). Le drapeau est **jeté**.
 
 C'est la famille **(ii) — une valeur que personne ne lit**, que ce même fichier
-nomme trois fois. La règle d'horaires que Wilfrid demande est donc déjà
+nomme trois fois. La règle d'horaires que le propriétaire demande est donc déjà
 **mesurée**, et elle ne **bloque** rien.
 
 ### ③ Et la porte du plan À LA MAIN ne consulte AUCUNE des trois
@@ -201,12 +201,12 @@ six lignes, **aucune** ne touche le doublon, l'écriture du plan ni ces portes.
 ne compte que `gemeldet`, la porte lit `abgerechnet || gemeldet` »), jugé dans
 mon périmètre et indépendant de la règle non confirmée. J'ai mesuré avant de
 coder. **Mon §4 était faux comme écart : la divergence est une DÉCISION, nommée,
-de Wilfrid, et deux bancs l'épinglent.**
+de le propriétaire, et deux bancs l'épinglent.**
 
 ### Ce que j'avais manqué
 
 `src/__tests__/abgerechnet-traegt-die-zahlen-09-10.test.js` s'ouvre sur les mots
-mêmes de Wilfrid, **09.10.2026** :
+mêmes de le propriétaire, **09.10.2026** :
 
 > « c'est le nom **abgerechnet als** qui va tatsächlich au chantier, c'est lui
 > qui est payé… **tout sauf la Doppelschicht** se calcule avec abgerechnet als,
@@ -241,7 +241,7 @@ est la même et elle est à moi : **un candidat déduit n'est pas un écart.** L
 divergence est réelle, mais elle est voulue, et la changer serait un changement
 de **règle produit** — pas une correction. Aucune ligne n'a été écrite.
 
-### Ce qui RESTE, et qui ne touche pas la décision de Wilfrid
+### Ce qui RESTE, et qui ne touche pas la décision de le propriétaire
 
 La décision du 09.10 porte sur **quelle colonne** compte (`gemeldet`, pas
 `abgerechnet`). Elle ne dit rien de deux autres points, que j'ai mesurés :
@@ -274,7 +274,7 @@ l'écran** ». Dans la **même fonction** d'`App.jsx`, les trois cartes voisines
 **le cinquième lecteur**, et le seul resté à la concaténation brute.
 
 **L'OBSTACLE, et pourquoi je ne le code pas seul :** `namensSchluessel(pd.gemeldet)`
-garde la décision de Wilfrid intacte (c'est toujours `gemeldet`, jamais
+garde la décision de le propriétaire intacte (c'est toujours `gemeldet`, jamais
 `abgerechnet`) mais **casse les trois regex ci-dessus**, qui épinglent la
 concaténation littérale et non la propriété qu'elles énoncent. Ces deux bancs ne
 sont **pas les miens**. Je ne réécris pas l'assertion d'un autre lot pour faire
@@ -304,7 +304,7 @@ sémantique de cette puce** (Wortlaut 436, L05) : je ne la change pas d'autorit�
 | point | verdict |
 |---|---|
 | la règle (a)/(b) de 17 h 35 | **question posée**, plus faible que la règle en vigueur — rien écrit |
-| mon §4 « gemeldet vs abgerechnet » | **RÉTRACTÉ** — décision de Wilfrid du 09.10, deux bancs l'épinglent |
+| mon §4 « gemeldet vs abgerechnet » | **RÉTRACTÉ** — décision de le propriétaire du 09.10, deux bancs l'épinglent |
 | ① clef non normalisée (n°321 / n°393, cinquième lecteur) | **écart réel**, correctif connu, **bloqué par trois regex de bancs qui ne sont pas les miens** |
 | ② Schicht annulée comptée (n°185 / `niemandVorOrt`) | **candidat réel**, sémantique de la puce déjà légiférée deux fois — à trancher, pas à deviner |
 
@@ -318,7 +318,7 @@ annulée n'occupe personne, ici comme à la porte ».
 
 ## 7. LA RÈGLE EST TRANCHÉE, ET ELLE EST CODÉE (22.10, 18 h 35 → 19 h 20)
 
-Wilfrid, ses mots : « **deux nom sur la meme personne le meme schicht a la
+le propriétaire, ses mots : « **deux nom sur la meme personne le meme schicht a la
 meme heure** ». CONSIGNES §0 bis : la **même** personne ne s'inscrit pas **deux
 fois** sur la **même** Schicht au même horaire → refusé **avant** l'écriture,
 motif à l'écran, à toutes les portes du plan. **Deux personnes différentes =
@@ -338,12 +338,12 @@ jour » (décision du 17.09) ne produit aucun doublon de ligne. Rien à remonter
 « le même nom (gemeldet ou abgerechnet) ». Lu comme « les deux colonnes, chacune
 pour soi », cela refuserait d'écrire Adel à côté d'une ligne où Adel n'est que le
 nom **annoncé** et où quelqu'un d'autre est décompté — donc à côté d'une ligne où
-Adel **n'est pas**. La maison a tranché l'inverse deux fois : Wilfrid le 09.10
+Adel **n'est pas**. La maison a tranché l'inverse deux fois : le propriétaire le 09.10
 (« c'est le nom abgerechnet als qui va tatsächlich au chantier […] il n'y a pas
 d'alternative »), `schonEingeplantAmTag` qui lit `abgerechnet || gemeldet`, et le
 registre de notification d'`App.jsx` qui lit `effektiveZelle`. **Entre
 sous-refuser et sur-refuser, on prend le moins destructeur** : sur-refuser casse
-une écriture légitime. La clause ③ du banc épingle ce choix — si Wilfrid veut les
+une écriture légitime. La clause ③ du banc épingle ce choix — si le propriétaire veut les
 deux colonnes chacune pour soi, c'est **une ligne** à changer et le banc le dira.
 
 L'identifiant prime, le nom suit (`gleicherName`, jamais l'octet) : deux
@@ -425,7 +425,7 @@ lecteur, le seul resté brut.
 **Cinq remplacements 1:1**, aucune ligne ajoutée : la pose (`7801`) et les
 quatre relectures (`10131`, `10183`, `10773` ×2, `10854`).
 
-**La décision de Wilfrid du 09.10 est intacte**, et le bloc ④ la tient
+**La décision de le propriétaire du 09.10 est intacte**, et le bloc ④ la tient
 négativement : aucune lecture de `dayCount`/`dayWo` ne mentionne `abgerechnet`
 ni `effektiveZelle`, et la carte se range toujours sur `e.gm`, jamais sur
 `e.name`.

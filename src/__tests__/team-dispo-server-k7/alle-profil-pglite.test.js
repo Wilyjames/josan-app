@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · LAUF 4 · KOMM-12 — 20261109110700 : « Alle Mitarbeiter » a un NOM, une DESCRIPTION
-//  et une PHOTO (Wilfrid : « on doit pouvoir changer ce groupe photo de profil et même le renommer »).
+//  et une PHOTO (le propriétaire : « on doit pouvoir changer ce groupe photo de profil et même le renommer »).
 //   ① au départ « Alle Mitarbeiter », sans photo ; tout compte connecté le lit (Mitarbeiter compris) ;
 //   ② un Verwalter (sonder.betriebsregeln, droit EXISTANT) change nom, description, photo ;
 //   ③ sans le droit (Dispo ou Mitarbeiter) : 42501, rien n'a bougé ; anonyme : 42501 à la lecture ;

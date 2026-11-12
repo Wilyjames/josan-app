@@ -11,7 +11,7 @@
 //  — « ohne Durchführungs-Nachweis » et « nicht bestätigt » — envoyaient donc
 //  la Lohnbuchhaltung dans le vide.
 //
-//  Wilfrid : « durchfuhrung doit aussi etre vue et bearbeitet par le lohn
+//  le propriétaire : « durchfuhrung doit aussi etre vue et bearbeitet par le lohn
 //  manager », puis « oui le lohn doit voir tout ça ».
 //
 //  Ce banc tient la règle générale, pas le cas d'espèce : *quiconque reçoit un

@@ -17,7 +17,7 @@
 //  la cloche relue, et l'écran RENDU par react-dom/server. Rien n'est
 //  supposé.
 //
-//  RÈGLE APPLIQUÉE (Wilfrid, 04.09.2026) : motif Pflicht, rôle habilité,
+//  RÈGLE APPLIQUÉE (le propriétaire, 04.09.2026) : motif Pflicht, rôle habilité,
 //  verrou du mois clos, Verlauf avant → après, cloche au concerné.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";

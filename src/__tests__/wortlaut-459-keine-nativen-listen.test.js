@@ -1,7 +1,7 @@
 // ============================================================
 //  WORTLAUT 459 : PLUS DE LISTE DÉROULANTE NATIVE.
 //
-//  Wilfrid a vu deux fois, en photo, le grand panneau gris d'Android posé
+//  le propriétaire a vu deux fois, en photo, le grand panneau gris d'Android posé
 //  par-dessus l'app (« Partt dans l app ou c est comme ca doit etre
 //  rapidement corriger »). Un `<select>` natif ouvre la liste du SYSTÈME et
 //  aucune feuille de style n'y change rien. Toute la source passe donc par

@@ -10,7 +10,7 @@
 //  heures viennent du plan.
 //
 //  Cette ligne-ci ne juge pas la pièce et ne la change pas : la pièce GARDE
-//  ses Planzeiten, comme Wilfrid l'a voulu. Elle dit l'état, et ce qu'on peut
+//  ses Planzeiten, comme le propriétaire l'a voulu. Elle dit l'état, et ce qu'on peut
 //  faire — le bouton « Auf den letzten Stand bringen » est déjà là, deux
 //  lignes plus haut, quand le plan a bougé.
 //

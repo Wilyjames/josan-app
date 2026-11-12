@@ -1,6 +1,6 @@
 ---
 name: redaction-sans-tirets
-description: Wilfrid interdit les tirets « — » et les listes à « - » dans TOUTE rédaction (signature IA) ; ponctuation classique obligatoire
+description: le propriétaire interdit les tirets « — » et les listes à « - » dans TOUTE rédaction (signature IA) ; ponctuation classique obligatoire
 metadata: 
   node_type: memory
   type: feedback
@@ -8,7 +8,7 @@ metadata:
   modified: 2026-08-21T09:36:35.951Z
 ---
 
-Wilfrid a exigé deux fois (21.08.2026, dossier DB) : **aucun tiret dans la rédaction** —
+le propriétaire a exigé deux fois (21.08.2026, dossier DB) : **aucun tiret dans la rédaction** —
 ni listes à puces « - », ni tirets longs « — » au milieu des phrases. « On saura que tu as
 rédigé avec l'IA. » Le texte doit être naturel.
 

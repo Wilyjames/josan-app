@@ -164,7 +164,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
   //  MESURÉ (S10.confirm.json, repariert[0]) : un Vorschuss déposé depuis cet
   //  écran, le verrou d'envoi confirmé actif — et ZÉRO ligne des deux côtés,
   //  ni chez l'homme ni chez la gestion. La porte avait raison : la décision 9
-  //  de Wilfrid (« un Vorschuss par homme et par jour ») refusait le dépôt,
+  //  de le propriétaire (« un Vorschuss par homme et par jour ») refusait le dépôt,
   //  parce qu'un premier Vorschuss du même homme, du même jour, attendait
   //  encore une décision. Le refus est NOMMÉ (montant, heure de Berlin) — mais
   //  il ne vivait que dans un toast qui s'efface tout seul.
@@ -407,7 +407,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
     finally { setAntwortet(null); }
   };
   // ============================================================
-  //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LE DEMANDEUR
+  //  24.09.2026 — ORDRE DE LE PROPRIÉTAIRE (100 % Seitenabdeckung) : LE DEMANDEUR
   //  RETIRE SA PROPRE DEMANDE, AVANT TOUTE DÉCISION.
   //
   //  « MEINE TAUSCHANTRÄGE » (plus bas) n'affichait la carte que pour la
@@ -455,7 +455,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
       {/* 11.08 — CE QU'ON DEMANDE À *MOI*. `antraegeVon` ne liste que mes
           PROPRES demandes : celui qu'on voulait faire travailler à la place
           d'un autre ne voyait donc rien, et son nom servait seulement à
-          décorer l'écran de la Disposition. Wilfrid : « il doit accepter
+          décorer l'écran de la Disposition. le propriétaire : « il doit accepter
           d'abord ». Sans cette section, il n'a nulle part où le faire. */}
       {ansicht === "tausch" && anMich.length > 0 &&
         <section className="sec">

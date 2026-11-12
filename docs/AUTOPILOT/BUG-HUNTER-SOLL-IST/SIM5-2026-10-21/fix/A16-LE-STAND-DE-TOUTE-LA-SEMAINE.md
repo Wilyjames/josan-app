@@ -2,7 +2,7 @@
 
 **Lot** B (intégration) · **branche** `sim5/korrektur-a16-stand` · base
 `a751e1457` (train 3) · 23.10.2026
-**Ordre** CONSIGNES-SIM5 §0 bis, commit `38267cb2f`, **auteur Wilfrid**,
+**Ordre** CONSIGNES-SIM5 §0 bis, commit `38267cb2f`, **auteur le propriétaire**,
 23.10 04 h 43, point (2) : « panel des Mitarbeiter : Schichten bestätigt /
 pas encore ». Source primaire lue avant d'agir, pas prise sur relais.
 **Extension de périmètre** écrite par la coordination (O3 inactive), pour un

@@ -1,5 +1,5 @@
 // ============================================================
-//  04.09.2026 (20 h 25), Wilfrid : « rends d'urgence toute l'application
+//  04.09.2026 (20 h 25), le propriétaire : « rends d'urgence toute l'application
 //  mobile responsive, c'est très très moche ».
 //
 //  LE TERRITOIRE JUGÉ ICI — les six modules du groupe KOMMUNIKATION et leurs

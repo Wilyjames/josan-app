@@ -127,6 +127,6 @@ describe("KOMM · aller-retour Team (Dispo) ↔ app Mitarbeiter, sur les mêmes 
     expect(gesendetAnsicht([{ ...eingang, status: "pruefung" }], eigen)[0].st).toBe(1);
     const fertig = gesendetAnsicht([{ ...eingang, status: "genehmigt" }], eigen)[0];
     expect(fertig.st).toBe(2);
-    expect(fertig.schritte[0]).toBe("Gesendet");   // 1re étape « Gesendet » : décision de Wilfrid 08.11 (MA-DESIGN-B1 127482178d)
+    expect(fertig.schritte[0]).toBe("Gesendet");   // 1re étape « Gesendet » : décision de le propriétaire 08.11 (MA-DESIGN-B1 127482178d)
   });
 });

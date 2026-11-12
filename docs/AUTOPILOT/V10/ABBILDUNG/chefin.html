@@ -264,7 +264,7 @@
 <article class="fn" id="chefin-vorschuss">
 <h4>Anträge › Vorschuss genehmigen / ablehnen</h4>
 <dl>
-<dt>Quand</dt><dd>Un Mitarbeiter a demandé une avance sur salaire (Vorschuss) ; le mot de Wilfrid (06.08) : « c'est la Geschäftsführerin ou le Teamleiter qui tranche ».</dd>
+<dt>Quand</dt><dd>Un Mitarbeiter a demandé une avance sur salaire (Vorschuss) ; le mot de le propriétaire (06.08) : « c'est la Geschäftsführerin ou le Teamleiter qui tranche ».</dd>
 <dt>Avant</dt><dd><code>kannBearbeiten(drole,typ)</code> — <code>chefin</code>/<code>master</code>/<code>teamleiter</code> peuvent traiter les DEUX types (Tausch et Vorschuss) ; les autres profils compétents par défaut (<code>zustaendigFuer("vorschuss")=["chefin","teamleiter"]</code>) n'incluent PAS <code>lohn</code>, qui ne fait que voir.</dd>
 <dt>Etapes</dt><dd><ol>
 <li>Écran Anträge (<code>antr</code>) → onglet Vorschuss → décision « genehmigt » ou « abgelehnt » (<code>ANTRAG_STATUS</code>, avec les états intermédiaires pruefung/rueckfrage possibles avant).</li>
@@ -280,7 +280,7 @@
 <article class="fn" id="chefin-fuel-annehmen">
 <h4>Kraftstoff › Anfrage freigeben (« Annehmen »)</h4>
 <dl>
-<dt>Quand</dt><dd>Un Mitarbeiter a soumis une demande de carburant (Kraftstoff-Anfrage) — le cas concret que Wilfrid nomme dans l'ordre du 05.09. Depuis le 08.08, la GF entre elle-même dans le domaine <code>kraftstoff</code> (« elle ne pouvait pas répondre à une demande un jour où le Kraftstoff-Manager est absent »).</dd>
+<dt>Quand</dt><dd>Un Mitarbeiter a soumis une demande de carburant (Kraftstoff-Anfrage) — le cas concret que le propriétaire nomme dans l'ordre du 05.09. Depuis le 08.08, la GF entre elle-même dans le domaine <code>kraftstoff</code> (« elle ne pouvait pas répondre à une demande un jour où le Kraftstoff-Manager est absent »).</dd>
 <dt>Avant</dt><dd><code>darfSchreiben("kraftstoff", drole, schreibRechte)</code> — standard <code>["master","chefin","kraftstoff"]</code>, réglable au tableau des Schreibrechte. L'Anfrage doit être au statut <code>eingereicht</code> ; le mois de la Schicht ne doit pas être clos (<code>monatsTor</code>).</dd>
 <dt>Etapes</dt><dd><ol>
 <li>Écran Kraftstoff (<code>fuel</code>) → carte de l'Anfrage → « ✓ Annehmen » (actif seulement après vérification du justificatif, <code>dateiGeprueft</code>).</li>

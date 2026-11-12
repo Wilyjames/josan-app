@@ -1,7 +1,7 @@
 # Relais gate-sweep → K2 (05.11.2026)
 
 Branche : `claude/epic-hamilton-bfiuy1`. Tout est poussé, rien n'est resté hors du dépôt.
-Le mandat du propriétaire (Wilfrid) : tout vert. Cela veut dire :
+Le mandat du propriétaire (le propriétaire) : tout vert. Cela veut dire :
 
 - Gate Sweep à 0 rouge, avec seulement des `ohne` motivés ;
 - Seiten-Abdeckung à 100 % ;

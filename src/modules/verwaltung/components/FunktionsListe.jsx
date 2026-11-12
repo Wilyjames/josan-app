@@ -2,7 +2,7 @@
 //  W7 · FunktionsListe — LA LISTE DE TOUS LES MITARBEITER, CLASSÉS PAR
 //  FONCTION (Wortlaut 259 · rendu premium clause 228 · saisie clause 249)
 //
-//  LE WORTLAUT, mot pour mot (Wilfrid, 30.09.2026) : « oui mais les noms ne
+//  LE WORTLAUT, mot pour mot (le propriétaire, 30.09.2026) : « oui mais les noms ne
 //  sont pas encore classé..il va falloir une liste de tout les mitarbeiter
 //  classée avec leur fonction..c est pas encore le cas ». Cet écran EST
 //  cette liste, et il ne fait rien d'autre.
@@ -176,7 +176,7 @@ export default function FunktionsListe({
 
   // ⑤ LE CHOIX À LA MAIN : la même porte, le motif dit d'où vient la fonction.
   //
-  //  08.10.2026 · CLAUSE 521, WILFRID : « On doit pouvoir zuordnen plusieurs
+  //  08.10.2026 · CLAUSE 521, LE PROPRIÉTAIRE : « On doit pouvoir zuordnen plusieurs
   //  fonctions a un meme mitarbeiter ». L'écran savait déjà en PORTER
   //  plusieurs, et chaque clic en AJOUTAIT une ; mais il fallait trois
   //  gestes pour trois fonctions, choisir, valider, recommencer. « Pouvoir

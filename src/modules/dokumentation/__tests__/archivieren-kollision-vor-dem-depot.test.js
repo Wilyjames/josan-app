@@ -147,7 +147,7 @@ describe("D3 · collision du carnet : refus ET fileindex inchangé", () => {
     U.saeen(CARNET, { eintraege: [], zaehler: {} });
     const { dokumentationRepository: doku } = await import("../repository.js");
     kollisionNachErsterLesung(U, ABTEILUNGEN.map((a) => a.id));
-    const r = await doku.monatArchivieren({ monat: "2026-11", akteur: "Wilfrid Nya", drole: "master", jetzt: JETZT });
+    const r = await doku.monatArchivieren({ monat: "2026-11", akteur: "le propriétaire", drole: "master", jetzt: JETZT });
     expect(r.fehler.map((f) => f.fehler), "le refus est nommé").toContain(KOLLISION_MELDUNG);
     const benannt = new Set((U.lies(CARNET).eintraege || []).map((e) => e.dateiId).filter(Boolean));
     const { fileindexIds } = await import("../../../lib/fileindex.js");

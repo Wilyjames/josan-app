@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · KORREKTUR-LOHN · S028 (1/n) — LA CARTE DU TERRAIN, AVANT D'ÉCRIRE
 //
-//  ORDRE. Wilfrid, 25.10, confirmé une seconde fois par d2 (verbatim relayé :
+//  ORDRE. le propriétaire, 25.10, confirmé une seconde fois par d2 (verbatim relayé :
 //  « Oui il doit faire le s028 au staging ») : poser S028 sur STAGING, puis
 //  semer les huit situations sur un MÊME Mitarbeiter, puis jouer les lignes une
 //  par une contre la règle gravée de la ligne ③. Staging uniquement, chaque
@@ -137,7 +137,7 @@ try {
   const resultat = {
     schema: "sim5-korrektur-lohn-s028-01-carte-du-terrain-v1", ligne: "KORREKTUR-LOHN",
     konto_ouvert: COMPTE, konto_habituel: "p-rolle-lohn",
-    ordre: "Wilfrid, 25.10, confirmé une 2e fois via d2 : « Oui il doit faire le s028 au staging ». Staging uniquement, chaque écriture consignée, poussée après chaque bloc",
+    ordre: "le propriétaire, 25.10, confirmé une 2e fois via d2 : « Oui il doit faire le s028 au staging ». Staging uniquement, chaque écriture consignée, poussée après chaque bloc",
     niveau_preuve: "BROWSER_STAGING", staging: STAGING, t0: new Date().toISOString(),
     soll_de_S028_lu_a_la_source: {
       fichier: "docs/.../SIM5-2026-10-21/paket/02-SOLL-144-ETAPES.json",

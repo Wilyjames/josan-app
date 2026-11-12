@@ -42,7 +42,7 @@ export function bestaetigungErneutNoetig({ alt, neu } = {}) {
     // « geändert » — pour un champ que personne n'avait jamais confirmé.
     if (a === undefined) continue;
     if (String(a ?? "") === String(n ?? "")) continue;
-    if (feld === "u" || normFeld(feld, a) === normFeld(feld, n)) { unwesentlich.push(FELD_WORT[feld]); continue; } // 22.10.2026, ordre de Wilfrid (15 h 12) : l'Uhrzeit qui change se DIT, mais ne se re-signe pas (famille clause 553).
+    if (feld === "u" || normFeld(feld, a) === normFeld(feld, n)) { unwesentlich.push(FELD_WORT[feld]); continue; } // 22.10.2026, ordre de le propriétaire (15 h 12) : l'Uhrzeit qui change se DIT, mais ne se re-signe pas (famille clause 553).
     gruende.push({ feld, wort: FELD_WORT[feld], alt: a ?? "", neu: n ?? "" });
   }
   return { noetig: gruende.length > 0, gruende, unwesentlich };

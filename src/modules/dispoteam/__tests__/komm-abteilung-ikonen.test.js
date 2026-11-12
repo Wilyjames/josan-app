@@ -1,4 +1,4 @@
-// 09.11.2026 · KOMM-11 — FIX-TEAM (ordre de Wilfrid relayé par A) : côté Dispo, un service = son rond de couleur et son pictogramme
+// 09.11.2026 · KOMM-11 — FIX-TEAM (ordre de le propriétaire relayé par A) : côté Dispo, un service = son rond de couleur et son pictogramme
 // (src/lib/abteilungIkonen.js, table partagée, jamais recopiée) — plus d'initiales. Le rendu est mesuré par
 // scripts/maquette/komm-abteilung-ikonen.mjs ; ici, les lignes de données qui le portent.
 import { describe, it, expect } from "vitest";
@@ -27,7 +27,7 @@ describe("KOMM-11 · icônes de service côté Dispo", () => {
     expect(r).toContain('<AbtAv ik={z.abtIk} cls="sm" />');
     expect(r).not.toContain(": z.kuerzel}");
     const t = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
-    // 09.11 (Wilfrid : « même le Postfach doit être mieux intégré ») : l'icône du service est dans l'en-tête de TEAM (TeamFadenKopf), plus en portail
+    // 09.11 (le propriétaire : « même le Postfach doit être mieux intégré ») : l'icône du service est dans l'en-tête de TEAM (TeamFadenKopf), plus en portail
     expect(t).toMatch(/<TeamFadenKopf anker="team\.postfach\.kopf" av=\{<AbtAv ik=\{dienstIkone\(postFaden\.abteilungId/);
     for (const src of [r, t, readFileSync("src/modules/dispoteam/komm/kommTeile.jsx", "utf8")]) expect(src).not.toMatch(/#B91C1C|#1D4ED8|#C2410C/i);
   });

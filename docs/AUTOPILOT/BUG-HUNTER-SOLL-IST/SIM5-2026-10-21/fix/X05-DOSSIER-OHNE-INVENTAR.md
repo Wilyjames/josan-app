@@ -2,9 +2,9 @@
 
 **O4** · 22.10.2026 · `sim5/korrektur-o4`
 **Décision** : `CONSIGNES-SIM5.md` §0 bis, entrée « 22.10 — BLANC-O4-X05-04 », signée
-coordinateur cloud au titre de la délégation de Wilfrid, hors des trois réserves
+coordinateur cloud au titre de la délégation de le propriétaire, hors des trois réserves
 (aucun droit, rien en production, aucun déploiement) — `sim5/kampagne` `12cf954ff`.
-L'entrée se subordonne elle-même : *« si Wilfrid dit autrement, sa parole remplace
+L'entrée se subordonne elle-même : *« si le propriétaire dit autrement, sa parole remplace
 celle-ci »*. Ce fix est donc **révocable d'un mot**.
 
 ## §1 · Pourquoi j'avais d'abord refusé de coder, et pourquoi je code maintenant

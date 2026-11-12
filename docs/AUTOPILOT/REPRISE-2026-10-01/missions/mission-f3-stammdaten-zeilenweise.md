@@ -22,7 +22,7 @@ La section F3 le dit en une phrase : « Ce qui manque encore avant le drapeau : 
 
 ## Ce qui n'est pas à toi
 
-**La production.** Aucune migration, aucun déversement, aucun drapeau sur le monde de production : ce sont des commandes de Wilfrid, et le classifieur de cette machine les refuse de toute façon. Tu prépares, tu prouves sur staging, tu écris les deux commandes exactes dans ton rapport, et tu t'arrêtes là.
+**La production.** Aucune migration, aucun déversement, aucun drapeau sur le monde de production : ce sont des commandes de le propriétaire, et le classifieur de cette machine les refuse de toute façon. Tu prépares, tu prouves sur staging, tu écris les deux commandes exactes dans ton rapport, et tu t'arrêtes là.
 
 **`src/legacy/App.jsx`** si tu n'es pas l'intégrateur de ta vague : les lignes à poser vont dans ton rapport, mesurées, avant et après, et la fenêtre 1 les pose. Si ta vague te nomme intégrateur, tu restes dans la région des Stammdaten et tu ne reformates rien autour (les agents I1 et I2 travaillent dans les régions Lohn, LN, Material et Verwaltung du même fichier).
 
@@ -34,4 +34,4 @@ Arbre séparé, jamais `git push`, jamais `git add -A` (`git add` explicite), co
 
 ## Rapport (structuré, en français)
 
-branche, sha, fichiers, bancs, api, offen (les deux commandes de production à passer par Wilfrid, et toute décision de conception), resume. Plus : l'état remesuré de la table et du déversement, les lignes posées ou à poser dans `App.jsx` mesurées, et le compte des lignes avant et après les deux passages du déversement.
+branche, sha, fichiers, bancs, api, offen (les deux commandes de production à passer par le propriétaire, et toute décision de conception), resume. Plus : l'état remesuré de la table et du déversement, les lignes posées ou à poser dans `App.jsx` mesurées, et le compte des lignes avant et après les deux passages du déversement.

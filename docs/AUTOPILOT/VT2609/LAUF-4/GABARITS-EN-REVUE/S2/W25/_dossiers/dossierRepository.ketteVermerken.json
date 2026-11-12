@@ -24,7 +24,7 @@
   },
   "eingabe": {
    "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-   "wer": "Wilfrid Nya",
+   "wer": "le propriétaire",
    "rolle": "master",
    "jetzt": "2026-11-28T10:00:00.000Z",
    "ketteId": "<id de la chaîne du fait beleg_fehlt:VT2609-B04>"
@@ -38,7 +38,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : la chaîne ouverte depuis le dossier est notée sur le dossier (ketten) ; la navigation est le geste (dossierRepository.ketteVermerken), passage du geste"
+  "text": "le propriétaire : la chaîne ouverte depuis le dossier est notée sur le dossier (ketten) ; la navigation est le geste (dossierRepository.ketteVermerken), passage du geste"
  },
  "varianten": [
   {

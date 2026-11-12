@@ -1,6 +1,6 @@
 # Demande d'accès partenaire Booking et Airbnb
 
-Préparée le 01.10.2026 pour Wilfrid Nya, JOSAN GmbH. C'est vous qui envoyez ces demandes : elles engagent l'entreprise, pas moi.
+Préparée le 01.10.2026 pour le propriétaire, JOSAN GmbH. C'est vous qui envoyez ces demandes : elles engagent l'entreprise, pas moi.
 
 ## 1. Pourquoi cette demande
 

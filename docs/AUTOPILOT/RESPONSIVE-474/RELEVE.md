@@ -1,6 +1,6 @@
 # Wortlaut 474 · le téléphone en portrait, relevé avant et après
 
-« C est quoi ca? L application n est pas responsive lorsque le  telephone est en mode vertical.. » (Wilfrid, 08.10.2026, 4 h 12, capture du Wochenplan KW 42 en production, sombre).
+« C est quoi ca? L application n est pas responsive lorsque le  telephone est en mode vertical.. » (le propriétaire, 08.10.2026, 4 h 12, capture du Wochenplan KW 42 en production, sombre).
 
 ## Comment on a mesuré
 

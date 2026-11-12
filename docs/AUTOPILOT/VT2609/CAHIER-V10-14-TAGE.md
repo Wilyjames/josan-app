@@ -1029,7 +1029,7 @@ Le cleanup utilise le manifeste de tous les objets VT2609-* ; il ne repose pas s
 
 ## Annexe C. Le passage de 21 à 14 jours
 
-Ordre de Wilfrid du 10.09.2026, mot pour mot : « le test sur 21 jours, transforme-le pour un test à 14 jours sans rien perdre en information ; le test doit être un test d'entreprise ; garde la même vision du test de 21 jours ; il s'agit du test de 21 jours pas simplifié, sa version originale, sa forme la plus dense ». Ce qui suit est la liste exhaustive de ce qui change ; tout ce qui n'y figure pas est identique au cahier du 05.09.2026.
+Ordre de le propriétaire du 10.09.2026, mot pour mot : « le test sur 21 jours, transforme-le pour un test à 14 jours sans rien perdre en information ; le test doit être un test d'entreprise ; garde la même vision du test de 21 jours ; il s'agit du test de 21 jours pas simplifié, sa version originale, sa forme la plus dense ». Ce qui suit est la liste exhaustive de ce qui change ; tout ce qui n'y figure pas est identique au cahier du 05.09.2026.
 
 | Élément | Cahier du 05.09 (21 jours) | Ce cahier (14 jours) |
 |---|---|---|

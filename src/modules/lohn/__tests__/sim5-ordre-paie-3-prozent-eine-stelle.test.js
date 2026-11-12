@@ -1,5 +1,5 @@
 // ============================================================
-//  SIM5 · ORDRE PAIE n°3 DE WILFRID — UN POURCENTAGE DE PAIE A UNE SEULE
+//  SIM5 · ORDRE PAIE n°3 DE LE PROPRIÉTAIRE — UN POURCENTAGE DE PAIE A UNE SEULE
 //  DECIMALE, TRONQUEE.
 //  O4, 22.10.2026. CONSIGNES §0 bis, 23 h 20 (sim5/kampagne a5339c116), qui
 //  cite ses mots : « le calcul des prozent doit etre a 1 chiffre apres la
@@ -9,7 +9,7 @@
 //
 //  C'EST UNE REGLE D'ARGENT, PAS D'AFFICHAGE. `lib/lohn.js:669` compose
 //  `eur: h*rate*(+r.proz)/100` : tronquer le taux DEPLACE un montant. Le
-//  chiffre avant/apres est dans la clause ⑦, pour que Wilfrid le voie.
+//  chiffre avant/apres est dans la clause ⑦, pour que le propriétaire le voie.
 //
 //  LE PIEGE BINAIRE N'EST PAS THEORIQUE, IL EST MESURE. La troncature naive
 //  `Math.trunc(x*10)/10` echoue sur un pourcentage CALCULE : 29/100*100 vaut
@@ -39,7 +39,7 @@ const SD = (proz) => ({
 const ligne = (proz) => zuschlaegeFuer(SD(proz), EINSATZ, EINSATZ.date, SATZ).list
   .find((z) => z.name === "Sonntagszuschlag");
 
-describe("ORDRE PAIE n°3 · la loi, sur les chiffres de Wilfrid", () => {
+describe("ORDRE PAIE n°3 · la loi, sur les chiffres de le propriétaire", () => {
   it("① ses quatre cas, mot pour mot", () => {
     expect(prozentSatz(6.59)).toBe(6.5);
     expect(prozentSatz(6.50)).toBe(6.5);
@@ -51,7 +51,7 @@ describe("ORDRE PAIE n°3 · la loi, sur les chiffres de Wilfrid", () => {
   });
 
   it("② un taux negatif perd sa decimale VERS ZERO", () => {
-    // Wilfrid n a pas parle des negatifs ; « tronquer » se dit vers zero
+    // le propriétaire n a pas parle des negatifs ; « tronquer » se dit vers zero
     // (Math.trunc), pas vers l infini bas. Un taux negatif perd donc en
     // VALEUR ABSOLUE, ce qui est le choix prudent sur une retenue.
     expect(prozentSatz(-6.59)).toBe(-6.5);
@@ -108,7 +108,7 @@ describe("ORDRE PAIE n°3 · tous les lecteurs branches sur la MEME source", () 
       .toBeCloseTo(a.h * SATZ * 6.5 / 100, 12);
   });
 
-  it("⑦ CE QUE CA DEPLACE EN ARGENT — le chiffre que Wilfrid doit voir", () => {
+  it("⑦ CE QUE CA DEPLACE EN ARGENT — le chiffre que le propriétaire doit voir", () => {
     const avant = ligne(6.59).h * SATZ * 6.59 / 100;   // l ancien calcul, au taux brut
     const apres = ligne(6.59).eur;                      // le nouveau, au taux tronque
     expect(apres).toBeLessThan(avant);
@@ -129,7 +129,7 @@ describe("ORDRE PAIE n°3 · tous les lecteurs branches sur la MEME source", () 
   // pour TOUT taux sous 0,1 % — il n y a pas d arrondi pour faire remonter
   // 0,09 a 0,1. Deux effets, et le premier porte de l argent : la majoration
   // tombe a 0,00 EUR, puis la garde de lohn.js:651, qui juge desormais le taux
-  // tronque, retire la ligne. Dit a Wilfrid dans
+  // tronque, retire la ligne. Dit a le propriétaire dans
   // fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md §4a, pour qu il puisse poser un
   // plancher s il veut que ces centimes survivent.
   it("⑨ un taux sous 0,1 % ne verse plus rien, et sa ligne disparait", () => {

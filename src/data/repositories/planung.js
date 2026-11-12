@@ -313,7 +313,7 @@ export function weekToRows(week) {
           // une régression, c'est une limite du chemin des tables, et le
           // chemin KV (`packWeek`) la couvre.
           ...(nachweisNormalisieren(b.nachweis) ? { nw: nachweisNormalisieren(b.nachweis) } : {}),
-          // 01.10.2026 · Wortlaut 293 — Wilfrid : « quand on choisi josan ca ne
+          // 01.10.2026 · Wortlaut 293 — le propriétaire : « quand on choisi josan ca ne
           // se choisi tjrs po ». LA MARQUE D'EIGENTUM DU KASTEN NE TRAVERSAIT
           // PAS CE CHEMIN : `packWeek` la portait (clé `e`), ces lignes non. La
           // semaine relue depuis les tables revenait sans elle, et le choix

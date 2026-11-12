@@ -33,4 +33,4 @@ Le compte des ancres est inchangé : le composant portait un `data-anker` avant 
 
 ## Ce que ces captures ne prouvent pas
 
-Elles ne disent pas si l'écran est agréable au pouce, ni si la hiérarchie se lit du premier coup d'œil. Elles disent ce qui a été mesuré. Le jugement revient à Wilfrid.
+Elles ne disent pas si l'écran est agréable au pouce, ni si la hiérarchie se lit du premier coup d'œil. Elles disent ce qui a été mesuré. Le jugement revient à le propriétaire.

@@ -1,10 +1,10 @@
 // ============================================================
 //  TRAIN 8 · lot bedarf-vom-plan — LE PLAN DEMANDE LE LOGEMENT.
 //
-//  Wilfrid, 22.10.2026 à 21 h 00 : « le unterkunft doit etre decider
+//  le propriétaire, 22.10.2026 à 21 h 00 : « le unterkunft doit etre decider
 //  egalement ds le wochenplannung… et quand c est fait le unterkunft manager
 //  voit qu il doit chercher le logement ».
-//  Wilfrid, 24.10.2026 : « est ce que quand le einsatzleiter coche le
+//  le propriétaire, 24.10.2026 : « est ce que quand le einsatzleiter coche le
 //  unterkunft dans le planning est ce que le unterkunft manager le voit dans
 //  la console et cherche le logement etc..? » puis « il doit y avoir la
 //  détection automatique des candidats à l'unterkunft et l'affectation

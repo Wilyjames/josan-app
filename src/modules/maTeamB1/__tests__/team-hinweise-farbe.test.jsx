@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM — ORDRE DE WILFRID (A 00:31Z, point 7 « plus de couleur ») : dans Für dich › Hinweise, chaque avis
+// 09.11.2026 · FIX-TEAM — ORDRE DE LE PROPRIÉTAIRE (A 00:31Z, point 7 « plus de couleur ») : dans Für dich › Hinweise, chaque avis
 // prend la couleur et le pictogramme de la Stelle dont il parle (LA table partagée src/lib/abteilungIkonen.js), la cloche
 // bleue ne reste que pour l'inconnu. Sonde 412 (dorian) : Schicht → Disposition, Brett, LN, Lohn, Tank → Kraftstoff.
 import { describe, it, expect } from "vitest";

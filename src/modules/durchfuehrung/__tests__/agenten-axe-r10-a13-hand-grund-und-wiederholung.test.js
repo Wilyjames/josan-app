@@ -39,7 +39,7 @@ const spuren = async () =>
 
 /** Ferme le mois d'août 2026, par la porte réelle. */
 const augustSchliessen = async () => {
-  await abschlussRepository.schliessen({ monat: "2026-08", akteur: "Wilfrid",
+  await abschlussRepository.schliessen({ monat: "2026-08", akteur: "le propriétaire",
     rolle: "master", schnappschuss: {}, notiz: "R10 · banc de la batterie" });
 };
 
@@ -53,12 +53,12 @@ beforeEach(() => {
 // ------------------------------------------------------------
 describe("R10 · A13 — chaque constat porte sa main et son motif", () => {
   it("① la ligne nomme QUI, QUOI, D'OÙ VERS OÙ, et POURQUOI", async () => {
-    setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "einsatzleiter" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "einsatzleiter" });
     try {
       await durchfuehrungRepository.setzen({ ...basis,
         status: "nicht_durchgefuehrt", grundId: "krank", notiz: "SMS um 06:12" });
       const [e] = await spuren();
-      expect(e.akteur, "une PERSONNE, pas un rôle (n°159)").toBe("Wilfrid Nya");
+      expect(e.akteur, "une PERSONNE, pas un rôle (n°159)").toBe("le propriétaire");
       expect(e.rolle).toBe("einsatzleiter");
       expect(e.vorher).toBe("offen");
       expect(e.nachher).toBe("nicht_durchgefuehrt");
@@ -104,7 +104,7 @@ describe("R10 · A13 — chaque constat porte sa main et son motif", () => {
     await durchfuehrungRepository.setzen({ ...basis, status: "offen" });
     for (const st of ["bestaetigt", "abgeschlossen", "offen"])
       await kontrolleRepository.setzen({ tag: TAG, bi: 0, d: 1, status: st,
-        wer: "Wilfrid", bemerkung: "banc", schichtDatum: "2026-08-04" });
+        wer: "le propriétaire", bemerkung: "banc", schichtDatum: "2026-08-04" });
     const codes = [...new Set((await sGet(EVENTLOG_KEY, []))
       .filter((x) => x && x.domaene === "durchfuehrung").map((x) => x.aktion))];
     expect(codes.length, "au moins les six codes du territoire").toBeGreaterThanOrEqual(6);
@@ -256,7 +256,7 @@ describe("R10 · transversal — deux mains au même instant", () => {
     await Promise.all([
       durchfuehrungRepository.setzen({ ...basis, status: "durchgefuehrt" }),
       kontrolleRepository.setzen({ tag: TAG, bi: 0, d: 1, status: "abgeschlossen",
-        wer: "Wilfrid", bemerkung: "kontrolliert", schichtDatum: "2026-08-04" }),
+        wer: "le propriétaire", bemerkung: "kontrolliert", schichtDatum: "2026-08-04" }),
     ]);
     const D = await sGet(DURCH_KEY, {});
     const K = await sGet(KONTROLLE_KEY, {});

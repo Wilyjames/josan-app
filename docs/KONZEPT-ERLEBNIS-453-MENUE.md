@@ -48,7 +48,7 @@ Une règle qui ne se mesure pas n'entre pas dans cette section. Chaque point don
 
 ## 3. Ce que cette section ne tranche pas
 
-La largeur de la colonne au cran 100 % est un choix de dessin qui appartient à Wilfrid. La clause 447 dit le menu trop serré, ce qui autorise à l'élargir ; le chiffre exact se décide sur une mesure faite après la correction des deux défauts de structure du point 1, parce qu'une partie du manque de place venait d'eux et non de la largeur.
+La largeur de la colonne au cran 100 % est un choix de dessin qui appartient à le propriétaire. La clause 447 dit le menu trop serré, ce qui autorise à l'élargir ; le chiffre exact se décide sur une mesure faite après la correction des deux défauts de structure du point 1, parce qu'une partie du manque de place venait d'eux et non de la largeur.
 
 La forme visible de la consécration de la clause 445 ne relève pas de cette section et n'est pas proposée ici.
 
@@ -73,4 +73,4 @@ Ce compte est la mesure de départ du lot, et il ne peut que descendre. Un banc 
 
 ## 4. Le lot de code qui suit cette section
 
-Dans l'ordre, chacun mesuré avant d'être posé : ramener les couches à une seule et passer les onze couleurs en jetons, sans changer une valeur rendue, ce qui se prouve par une mesure identique avant et après ; puis corriger les espacements au titre du 2.7 et la respiration des entrées ; puis trancher la largeur du cran 100 % avec Wilfrid sur un avant et un après ; puis les points 2.9 à 2.11, qui sont la finition proprement dite.
+Dans l'ordre, chacun mesuré avant d'être posé : ramener les couches à une seule et passer les onze couleurs en jetons, sans changer une valeur rendue, ce qui se prouve par une mesure identique avant et après ; puis corriger les espacements au titre du 2.7 et la respiration des entrées ; puis trancher la largeur du cran 100 % avec le propriétaire sur un avant et un après ; puis les points 2.9 à 2.11, qui sont la finition proprement dite.

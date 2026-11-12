@@ -347,7 +347,7 @@ const _roh = {
     for (const m of anlegenMonate({ von, bis })) await monatSperrePruefen(m, "Belegung anlegen", ZEITRAUM_RAT); const b = { id: rid(), clientRequestId: ruf, maId: maId || null, name: name || "", // TRAIN 5 · DÉCISION DÉLÉGUÉE : un mois clos l'est pour TOUTES les portes — une période qui le touche est refusée, nommée, avec quoi faire ; APRÈS le rejeu (un non-geste ne se demande pas)
       von, bis, bett: clean(bett) || "" };
     // ============================================================
-    //  04.09.2026, ronde ABC — DÉCISION C1 DE WILFRID, ET LA RÈGLE 15.
+    //  04.09.2026, ronde ABC — DÉCISION C1 DE LE PROPRIÉTAIRE, ET LA RÈGLE 15.
     //  L'occupation se compte désormais PAR LIT ET PAR NUIT. Un lit déjà pris
     //  sur les mêmes nuits ne REFUSE PAS le séjour — « alerte, jamais
     //  blocage » : le chantier tourne, l'homme est là ce soir, et une porte
@@ -694,7 +694,7 @@ const _roh = {
     if (ende < tagVon(b)) throw new Error("Ende liegt vor dem Beginn.");
     // 18.10.2026 · train 4, colonne PRÜFSTAND (BEFUNDE-M4 « freigeben (Auszug)
     // écrit le bis d'un séjour dans un mois CLOS sans refus », réparation
-    // ordonnée par Wilfrid) — LA PORTE DE SORTIE DEMANDE LE MOIS, comme sa
+    // ordonnée par le propriétaire) — LA PORTE DE SORTIE DEMANDE LE MOIS, comme sa
     // voisine zahlungLoeschen (l.628) et comme le retour belegungWiederOeffnen
     // (l.702) le font déjà : une fin de séjour déplace des nuits, donc la
     // vacance, donc les euros répartis à la Statistik — dans un mois qui peut
@@ -996,7 +996,7 @@ async function meldeBelegungMa(u, b, titel) {
 
 /** ============================================================
  *  n°359 — LA CLOCHE « BELEGUNG OHNE MITARBEITER-KONTO » NE SE TAIT QUE
- *  QUAND L'OCCUPATION DISPARAÎT (Wortlaut 168, décision de Wilfrid du
+ *  QUAND L'OCCUPATION DISPARAÎT (Wortlaut 168, décision de le propriétaire du
  *  26.08, verbatim « q14)b »).
  *
  *  SEULS les gestes qui RETIRENT l'occupation retirent la cloche :
@@ -1245,7 +1245,7 @@ const _zuordnungen = {
       anteilProzent: daten.anteilProzent != null ? +daten.anteilProzent : null,
       quelle: daten.quelle === "einsatzplanung" ? "einsatzplanung" : "manuell",
       notiz: daten.notiz || "", beendet: false, ts: new Date().toISOString() };
-    // Q24 — 02.09.2026, agents · WILFRID A TRANCHÉ : les parts « manuell »
+    // Q24 — 02.09.2026, agents · LE PROPRIÉTAIRE A TRANCHÉ : les parts « manuell »
     // sont des pourcentages ABSOLUS du loyer, et une maison dont elles ne font
     // pas 100 % ne s'enregistre pas. Le calcul ne les étire plus ; sans ce
     // refus, la moitié d'un loyer resterait non imputée sans décision.
@@ -1603,7 +1603,7 @@ const _vertraege = {
     const ruf = clean(clientRequestId) || null;
     if (v && ruf && v.storniertClientRequestId === ruf) return v;
     if (!clean(grund)) throw new Error("Grund der Stornierung ist Pflicht.");
-    if (v) for (const m of anlegenMonate({ von: v.von, bis: v.bis })) await monatSperrePruefen(m, "Vertrag stornieren"); // TRAIN 32 (r28) : le verrou des sept autres portes du bail — le mois COURANT se clôt (abschluss, règle de Wilfrid), donc un bail qui commence plus tard dans ce mois a déjà un mois clos, et le storno retire son Soll (vertragAktivAm) ; derrière le motif, comme « Zahlung löschen »
+    if (v) for (const m of anlegenMonate({ von: v.von, bis: v.bis })) await monatSperrePruefen(m, "Vertrag stornieren"); // TRAIN 32 (r28) : le verrou des sept autres portes du bail — le mois COURANT se clôt (abschluss, règle de le propriétaire), donc un bail qui commence plus tard dans ce mois a déjà un mois clos, et le storno retire son Soll (vertragAktivAm) ; derrière le motif, comme « Zahlung löschen »
     const fehler = vertragStornoFehler(v, heuteIso(), await _zahlungenNeu.liste());
     if (fehler) throw new Error(fehler);
     const nv = { ...v, status: VERTRAG_STORNIERT, storniertAm: heuteIso(), storniertGrund: clean(grund),
@@ -2278,7 +2278,7 @@ export const unterkunftEntscheidungRepository =
 // ------------------------------------------------------------
 //  F2 — LES PARAMÈTRES DE LA CLAUSE 224, ET LEUR MARQUE.
 //
-//  400 km, 3 h 00, deux jours, 15 % : Wilfrid les a corrigés le 29.09 et il a
+//  400 km, 3 h 00, deux jours, 15 % : le propriétaire les a corrigés le 29.09 et il a
 //  dit lui-même ce qu'ils valent, « valeurs proposées … elles entrent comme
 //  réglages datés, marqués vorläufig jusqu'à confirmation explicite ». Cette
 //  porte les règle et DATE leur confirmation ; tant que `bestaetigtAm` est
@@ -2292,7 +2292,7 @@ export const unterkunftEntscheidungRepository =
 const _entscheidungRegeln = {
   async lesen() {
     const p = parameterMitStandard(await sGet(UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY, null));
-    // ORDRE DE WILFRID (24.10, suite) : la Weg-Toleranz du Tankgeld s'applique
+    // ORDRE DE LE PROPRIÉTAIRE (24.10, suite) : la Weg-Toleranz du Tankgeld s'applique
     // aussi au comparatif « logement contre navette ». La règle vit au module
     // KRAFTSTOFF (verbrauchRegeln.wegToleranzProzent) et est INJECTÉE ici à
     // CHAQUE lecture — jamais stockée dans ce magasin (pas de jumeau, pas de

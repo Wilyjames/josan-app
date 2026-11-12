@@ -136,7 +136,7 @@ const lireDok = (page) => page.evaluate(async (nomCible, typCible) => {
   // On cherche le type qui CONTIENT le mot, on PRÉFÈRE l'exemplaire Pflicht (le
   // seul que `nichtPlanbar` et le verrou de Freigabe regardent), et on rend son nom entier.
   // 10.09.2026 (soir) — LE VERROU NE REGARDE QUE LES TYPES PFLICHT. Décision de
-  // Wilfrid : « Aufenthaltstitel und Arbeitserlaubnis » n'est PAS Pflicht — le
+  // le propriétaire : « Aufenthaltstitel und Arbeitserlaubnis » n'est PAS Pflicht — le
   // faire expirer ne bloque donc rien, et c'est juste. La sonde mesure le
   // MÉCANISME du blocage, pas un type : elle prend le document du témoin dont le
   // type est Pflicht — celui qui porte `typCible` s'il l'est, sinon le premier

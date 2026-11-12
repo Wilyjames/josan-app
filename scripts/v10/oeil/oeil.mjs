@@ -343,7 +343,7 @@ const MESURE_LOIS = (estMobile) => `(() => {
     const s = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
   });
-  // Q22 (tranchée par Wilfrid le 02.09.2026, appliquée ici le 03.09) —
+  // Q22 (tranchée par le propriétaire le 02.09.2026, appliquée ici le 03.09) —
   // LA LOI DU POUCE SE MESURE SUR LE LABEL QUI ACTIVE. Une case à cocher
   // ou un radio natif fait 13x13 dans tous les navigateurs ; quand il vit
   // DANS son <label>, c'est le label qui l'active sur toute sa surface, et
@@ -553,7 +553,7 @@ async function fermerNavigateur() {
   catch (e) { console.error(`OEIL: le navigateur a refuse de se fermer (${e && e.message}) — dit, jamais avale.`); }
 }
 async function jouer() {
-  // L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid). Meme regle que
+  // L'ECLUSE DU NAVIGATEUR (29.08, decision de le propriétaire). Meme regle que
   // pour le pilote : six mesureurs tournent, un seul Chrome vit. L'Oeil
   // n'y echappe pas -- deux navigateurs pesent plus d'un giga-octet, et
   // la machine en a 0,17 de libre quand le pool est plein. Un Oeil qui
@@ -583,7 +583,7 @@ async function jouer() {
 
   for (const ecran of ECRANS) {
     for (const l of LARGEURS) {
-      // Q28, TRANCHEE PAR WILFRID le 02.09 : l'Anmeldung est un ecran
+      // Q28, TRANCHEE PAR LE PROPRIÉTAIRE le 02.09 : l'Anmeldung est un ecran
       // d'image unique (fond ecrit en dur, video de rail) — l'axe des themes
       // n'y change rien (K-0084 : six cellules declarees, trois images). Un
       // ecran `einzelbild` ne se multiplie plus par un axe qu'il n'a pas.

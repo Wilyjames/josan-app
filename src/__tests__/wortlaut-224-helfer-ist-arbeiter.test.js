@@ -4,7 +4,7 @@
 //
 //  Les 38 fiches réelles de la Checkliste écrivent « Helfer (9) », la Dispo
 //  écrit « HELFER/BAE ». Jusqu'ici le mot seul rendait `null` et la ligne
-//  disparaissait (Wortlaut 04.08 : une fonction sans code s'efface). Wilfrid a
+//  disparaissait (Wortlaut 04.08 : une fonction sans code s'efface). le propriétaire a
 //  tranché le 29.09 : Helfer = 200. « HELFER FA » reste 375 comme avant, et la
 //  paire HELFER/BAE de la Dispo reste 200/250.
 // ============================================================

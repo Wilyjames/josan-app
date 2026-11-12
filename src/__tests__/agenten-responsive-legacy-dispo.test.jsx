@@ -1,6 +1,6 @@
 // ============================================================
 //  RONDE RESPONSIVE — 04.09.2026, 20 h 25.
-//  Wilfrid : « rends d'urgence toute l'application mobile responsive,
+//  le propriétaire : « rends d'urgence toute l'application mobile responsive,
 //  c'est tres tres moche ».
 //
 //  CE BANC JUGE LES VUES DE LA DISPOSITION qui vivent encore dans

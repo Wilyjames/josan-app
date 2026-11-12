@@ -6,7 +6,7 @@ harnais existant `scripts/ln-dokumente/lauf.sh` (refuse un dossier de travail da
 
 Contexte : un rapprochement antérieur (LN-ABGLEICH, 05.11.2026, `docs/LN-ABGLEICH/KONFORMITAET.md`)
 a déjà rejoué 141 feuilles et aligné l'app « ab 01.09.2026 ». Ce lot le REJOUE sur la livraison de
-Wilfrid du 06.11 (147 fichiers) avec la tête actuelle, pour voir si l'alignement tient.
+le propriétaire du 06.11 (147 fichiers) avec la tête actuelle, pour voir si l'alignement tient.
 
 Stichtage : chaque règle LN porte son champ (`src/lib/lnAbgleich.js`, `LN_ABGLEICH_FELDER`),
 standard 01.09.2026, « aus » = jamais. Le rejeu pose `setLnAbgleichStandard("2025-01-01")` pour

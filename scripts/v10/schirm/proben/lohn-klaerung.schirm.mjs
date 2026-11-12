@@ -87,7 +87,7 @@
 //  fichiers, ~10 975 tests verts, 7 « expected fail »). On met à jour, on
 //  n'efface pas.
 //
-//  · Q1 EST TRANCHÉE, ET ELLE VIT ICI. Wilfrid a répondu en bloc (« toutes
+//  · Q1 EST TRANCHÉE, ET ELLE VIT ICI. le propriétaire a répondu en bloc (« toutes
 //    les questions ont comme réponse ta recommandation ») : un Einsatz dont
 //    la DATE ne se lit pas n'est plus invisible — il remonte dans CET onglet,
 //    en tête de « Kandidaten aus dem Plan », avec la mention « Datum
@@ -444,7 +444,7 @@ export const probe = {
     if (!surKlaerung) return;
 
     // ---------- 2bis. Q1 : LE FILET DES DATES ILLISIBLES ----------
-    // 03.09.2026 — décision de Wilfrid. Cette liste ramasse désormais ce que
+    // 03.09.2026 — décision de le propriétaire. Cette liste ramasse désormais ce que
     // les portes de la paie refusaient en SILENCE. La sonde ne peut pas semer
     // un tel Einsatz (la garde de `dayDate` refuse une date illisible à la
     // naissance) : elle COMPTE ce que la production porte. Zéro candidat

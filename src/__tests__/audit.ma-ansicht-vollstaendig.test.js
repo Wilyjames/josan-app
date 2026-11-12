@@ -1,7 +1,7 @@
 // ============================================================
 //  11.08 · DÉFAUT n°67 — LA MITARBEITER-ANSICHT N'EN MONTRAIT QUE DIX-NEUF.
 //
-//  Wilfrid : « à mitarbeiteransicht on ne voit pas tout les mitarbeiter ».
+//  le propriétaire : « à mitarbeiteransicht on ne voit pas tout les mitarbeiter ».
 //
 //  La liste les contenait TOUS — `MaViewSwitch` reçoit
 //  `data.stammdaten.mitarbeiter` sans le moindre filtre. Le défaut vivait

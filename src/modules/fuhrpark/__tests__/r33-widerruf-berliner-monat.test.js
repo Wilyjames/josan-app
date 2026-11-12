@@ -24,19 +24,19 @@ const welt = () => ({
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "master" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "master" });
   await sSet(FUHRPARK_KEY, welt());
   vi.useFakeTimers();
   vi.setSystemTime(new Date(2027, 1, 3, 9, 0));
   const a = await abschlussRepository.schliessen({ monat: "2026-11", schnappschuss: {},
-    akteur: "Wilfrid", rolle: "master", notiz: "banc r33" });
+    akteur: "le propriétaire", rolle: "master", notiz: "banc r33" });
   expect(a.status).toBe("geschlossen");
 });
 afterEach(() => vi.useRealTimers());
 
 describe("R33 — der Widerruf prüft den Berliner Monat", () => {
   it("ein PV vom 01.12. 00:30 (Berlin) ist ein Dezember-PV : November geschlossen hindert nicht", async () => {
-    const r = await fuhrparkRepository.protokollWiderrufen("P1", "Irrtum", "Wilfrid", { rolle: "master" });
+    const r = await fuhrparkRepository.protokollWiderrufen("P1", "Irrtum", "le propriétaire", { rolle: "master" });
     expect(r.widerrufen).toBeTruthy();
   });
 });

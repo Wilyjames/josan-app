@@ -3,7 +3,7 @@
 //  unterkunft, fragment 1/4 de « Konflikt de Belegung, Auszug, Auszug
 //  zurücknehmen ; Problem Mitarbeiter »). UnterkunftHaeuser.jsx.
 //
-//  RÈGLE 15 DE WILFRID (04.09.2026, logic.js#bettKonflikte,
+//  RÈGLE 15 DE LE PROPRIÉTAIRE (04.09.2026, logic.js#bettKonflikte,
 //  repository.js#belegen, befehle.metier.js#unterkunftZuordnen) : un lit déjà
 //  pris N'EST JAMAIS REFUSÉ — « alerte, jamais blocage ». Cette recette pose
 //  donc bien les DEUX séjours (le second s'écrit) et le PASS se lit sur

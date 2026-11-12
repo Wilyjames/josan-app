@@ -1,7 +1,7 @@
 // ============================================================
 //  09.11.2026 · SUCHE-MODULE, lot L1 — LES SOURCES DE RECHERCHE DE PERSONAL.
 //
-//  Demande de Wilfrid : « dans les modules où il y a beaucoup de données tu
+//  Demande de le propriétaire : « dans les modules où il y a beaucoup de données tu
 //  dois mettre un système de recherche ». Ce fichier ne dessine rien : il dit
 //  au composant partagé de recherche (src/modules/gemeinsam, posé par
 //  FUHRPARK-SUCHE) CE QUE Personal sait chercher. Pour chaque source :

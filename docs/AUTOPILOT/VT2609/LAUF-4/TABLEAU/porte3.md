@@ -109,7 +109,7 @@ Il est dans la voie de M3, qui itère dessus ; je ne l'ai pas touché.
   (reading 'startsWith')`. Un garde qui plante n'est pas un garde qui refuse.
   Correctif minimal : `if (!chemin) return;` en tête de `lire`, et prendre
   l'entrée du `<script type="module" src="…">` quel que soit son chemin.
-- **Son `--selbsttest` rend un VERT À VIDE hors de la machine de Wilfrid.** Ses
+- **Son `--selbsttest` rend un VERT À VIDE hors de la machine de le propriétaire.** Ses
   deux cas pointent des chemins Windows (`C:/Users/wilfr/…`) ; absents, la
   boucle fait `continue`, `fautes` reste à 0, et il imprime « Les deux cas
   tiennent : la garde VOIT le bon paquet et se TAIT sur l'ancien » avec sortie

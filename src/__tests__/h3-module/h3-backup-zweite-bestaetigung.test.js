@@ -44,8 +44,8 @@ afterEach(() => {
 });
 
 const photoAlt = async () => { const p = await sammleBackup(); p.keys["state:projekte"] = [{ id: "pr0", name: "P-PRJ-ALT" }]; return p; };
-const lauf = (photo) => () => backupWiederherstellen(photo, { rolle: "master", wer: "Wilfrid Nya" });
-const ohne = (photo) => () => backupWiederherstellen(photo, { rolle: "master", wer: "Wilfrid Nya", ohneRueckweg: true });
+const lauf = (photo) => () => backupWiederherstellen(photo, { rolle: "master", wer: "le propriétaire" });
+const ohne = (photo) => () => backupWiederherstellen(photo, { rolle: "master", wer: "le propriétaire", ohneRueckweg: true });
 
 describe("H3 backup · la seconde confirmation", () => {
   it("① le filet tombe → la question de l'audit est posée ; OUI → la restauration passe sans filet, et la perte est nommée", async () => {
@@ -57,7 +57,7 @@ describe("H3 backup · la seconde confirmation", () => {
     expect(fragen[0].wort).toBeTruthy();
     expect(r && r.rueckwegVerloren).toBeTruthy();
     expect(JSON.parse(LAGER.get("state:projekte"))).toEqual([{ id: "pr0", name: "P-PRJ-ALT" }]);
-    expect((await verlorenerRueckweg() || {}).wer).toBe("Wilfrid Nya");
+    expect((await verlorenerRueckweg() || {}).wer).toBe("le propriétaire");
   });
   it("② NON → rien n'est écrit de la maison, aucune marque de perte", async () => {
     const photo = await photoAlt();

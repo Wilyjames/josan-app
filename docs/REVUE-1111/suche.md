@@ -29,7 +29,7 @@ Rien hors périmètre, aucun droit touché, fichiers à invariant intacts.
 - P010-5 (titre « urlaub » au lieu de « Urlaubsantrag », src/components/MaSearch.jsx:77) : déjà CORRIGÉE par la fenêtre propriétaire, rev-components f5293b0f01 ; non dupliquée ici (collision). La feuille de production (MaC2Suche) appelle la même `maSuchTreffer` et en profite.
 - P082-3 REFUSÉE hors périmètre : propriétaire = fenêtre « lib » (src/lib/globalSuche.js). Faute vérifiée l.209-214 : les Anträge d'autrui sont ajoutés pour tout profil, le verrou ne fait que griser. Correction à livrer par lib DERRIÈRE UN INTERRUPTEUR AUS, l.209 :
   `for (const a of (allow.includes("antr") || !<interrupteur AN> ? antraege : [])) {` ;
-  banc src/__tests__/parcours-082-1111/suche-zeigt-fremde-antraege.rouge.test.js à reprendre sans `.rouge`, vert avec l'interrupteur AN. POUR WILFRID (cache une ligne visible aujourd'hui).
+  banc src/__tests__/parcours-082-1111/suche-zeigt-fremde-antraege.rouge.test.js à reprendre sans `.rouge`, vert avec l'interrupteur AN. POUR LE PROPRIÉTAIRE (cache une ligne visible aujourd'hui).
 - À surveiller au train : rev-components réécrit aussi `ma-c2-suche.test.jsx` ② (lignes différentes de ④).
 
 ## (d) Bancs (`--maxWorkers=4`)
@@ -41,4 +41,4 @@ Rien hors périmètre, aucun droit touché, fichiers à invariant intacts.
 
 ## (f) Décisions
 
-Aucune dans le périmètre. Hors périmètre : P082-3 pour Wilfrid (bascule de l'interrupteur côté lib).
+Aucune dans le périmètre. Hors périmètre : P082-3 pour le propriétaire (bascule de l'interrupteur côté lib).

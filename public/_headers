@@ -67,7 +67,7 @@
 #  13.09.2026 — UN FICHIER QUI PORTE SON EMPREINTE DANS SON NOM NE SE REVALIDE
 #  PAS A CHAQUE VISITE.
 #
-#  Wilfrid : « l'application en production fait longtemps dans wird geladen ».
+#  le propriétaire : « l'application en production fait longtemps dans wird geladen ».
 #  Mesure a l'ecran : ecran de connexion apres 3,7 s sur un chargement neuf,
 #  99 ressources demandees. Et chacune revenait avec l'en-tete par defaut de la
 #  plateforme :

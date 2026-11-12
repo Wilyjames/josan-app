@@ -48,7 +48,7 @@ describe("Wortlaut 474 ① — l'ordre des blocs, une seule source", () => {
     expect(blockReihenfolge(false)).toEqual(["werkzeug", "hinweis", "dispo", "suche", "plan"]);
   });
   it("au téléphone (502), la Dispo repliée AVANT la grille, la recherche collée à la grille", () => {
-    // Le lot 474 rangeait la grille avant la Dispo ; Wilfrid le 08.10.2026 à
+    // Le lot 474 rangeait la grille avant la Dispo ; le propriétaire le 08.10.2026 à
     // 10 h 45 : « Ca doit etre en haut du tel » (502, déjà dit par 338 et 344).
     const o = blockReihenfolge(true);
     expect(o).toEqual(["hinweis", "werkzeug", "dispo", "suche", "plan"]);

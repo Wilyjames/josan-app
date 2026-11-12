@@ -16,10 +16,10 @@ E4 (le Lohn-Manager réajuste les heures) :
 5. `saetzeCent` arrive aux quatre montages (l'écart s'affiche en euros, plus seulement en minutes).
 6. La file unique reçoit la source `lohnAbrechnungUngesehen` (`welt.lohnAbrechnungUngesehen`, règle `lohn_abrechnung_ungesehen` de src/lib/entscheidungen.js ; le banc d4 la nomme déjà) : l'hôte de la file dans App.jsx la pose depuis `ungeseheneAbrechnungen` (src/modules/zeitbefund/abrechnung.js).
 7. La clôture du mois LISTE les écarts non vus sans bloquer (le regard ne bloque pas : concept, mot pour mot) : branche `ungeseheneAbrechnungen` dans le panneau de clôture (zeiterfassung.js `abschlussHindernis` ou src/modules/abschluss — choisis, nomme pourquoi).
-8. Ce que E4 laisse ouvert et qui est une DÉCISION (la pièce justificative par le dépôt de documents, le rattrapage après clôture) : tu ne le fais pas, tu le nommes dans `offen` pour Wilfrid.
+8. Ce que E4 laisse ouvert et qui est une DÉCISION (la pièce justificative par le dépôt de documents, le rattrapage après clôture) : tu ne le fais pas, tu le nommes dans `offen` pour le propriétaire.
 
 Vérification : les bancs de src/modules/lohn, src/modules/zeitbefund, src/modules/koordination, src/lib/__tests__/d1-*, les bancs de source qui épinglent App.jsx (S01, n423, rezepte-dokumentation, u5 ⑥, p2.phasec-anker : s'ils rougissent, c'est TON câblage qui a bougé sous eux → étends-les honnêtement, ne les affaiblis pas), i18n ×5 pour chaque mot neuf, S38, `node scripts/v10/gardes/gate-sweep.mjs --rot` à zéro, `npx eslint` sur tes fichiers, `npx vite build` vert. RAM courte : bancs ciblés, pas la suite complète.
 
-RAPPORT (retour structuré) : branche, sha, fichiers, bancs, api (chaque ligne d'App.jsx changée, avec son numéro et son avant/après), offen (décisions pour Wilfrid), resume.
+RAPPORT (retour structuré) : branche, sha, fichiers, bancs, api (chaque ligne d'App.jsx changée, avec son numéro et son avant/après), offen (décisions pour le propriétaire), resume.
 
 Règles : arbre séparé, jamais `git push` ; aucune donnée personnelle ; les gardes existants ne s'affaiblissent jamais ; `x || {}` interdit, `null ≠ []` ; commits fréquents, WIP nommé « à reprendre, pas à refaire » si une limite approche. Une autre mission (I2) édite App.jsx en même temps dans les régions LN, Material et Verwaltung : reste dans les régions Lohn / Zeiterfassung / Koordination / Abschluss, et n'y reformate rien.

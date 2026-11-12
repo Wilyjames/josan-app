@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · LA FENÊTRE DU GESTE UNIQUE. Ouvre une vraie fenêtre Chrome sur
 //  josan-cockpit.de avec le PROFIL PROPRE de la V10 (jamais celui de la
-//  campagne v6, jamais celui de tous les jours). Wilfrid s'y connecte
+//  campagne v6, jamais celui de tous les jours). le propriétaire s'y connecte
 //  UNE fois, ferme la fenêtre, et la session persiste dans le profil :
 //  les sondes SCHIRM et la matrice de l'Œil des écrans authentifiés
 //  tournent ensuite avec --profil, sans jamais toucher un mot de passe.
@@ -52,9 +52,9 @@ mkdirSync(PROFIL, { recursive: true });
 // ============================================================
 //  03.09.2026 — K-1715 §4 · UNE SESSION NÉE DANS UN COULOIR EST PERDUE
 //  D'AVANCE. `profilPfad()` rend JOSAN_V10_PROFIL dès que la série l'a
-//  posée : le geste unique de Wilfrid tombait alors dans un couloir du
+//  posée : le geste unique de le propriétaire tombait alors dans un couloir du
 //  pool — un dossier que `profil-couloir.mjs` REFAIT À NEUF au lancement
-//  suivant. Wilfrid se connectait, et le maître restait sans session.
+//  suivant. le propriétaire se connectait, et le maître restait sans session.
 //  C'est l'un des chemins par lesquels « se reconnecter deux fois par
 //  jour » est devenu la routine.
 //  On ne touche PAS au choix du profil — la leçon du matin est qu'il n'y
@@ -66,12 +66,12 @@ if (PROFIL !== MAITRE) {
   console.log("ATTENTION (K-1715) : ce n'est PAS le profil maître, c'est un COULOIR — " + PROFIL);
   console.log("        Un couloir est refait à neuf au prochain profil-couloir.mjs : la session née ici sera perdue,");
   console.log("        et le profil maître (" + MAITRE + ") restera sans session.");
-  console.log("        Pour le geste de Wilfrid : relance SANS JOSAN_V10_PROFIL dans l'environnement.");
+  console.log("        Pour le geste de le propriétaire : relance SANS JOSAN_V10_PROFIL dans l'environnement.");
 }
 
 console.log("FENÊTRE V10 : connecte-toi une fois, puis ferme la fenêtre.");
 console.log("Profil : " + PROFIL);
-// L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid) : un seul Chrome vit
+// L'ECLUSE DU NAVIGATEUR (29.08, decision de le propriétaire) : un seul Chrome vit
 // a la fois. La machine a 7,2 Go et six mesureurs n'y tiennent pas ; le
 // worker qui manque de memoire renonce a l'ecran et lit du code a la place.
 {
@@ -114,7 +114,7 @@ const battement = setInterval(async () => {
 // 03.09.2026 (midi) — LE VERT SE TAISAIT MAL. La fenetre sortait a l'instant
 // ou l'utilisateur la fermait ; Chrome n'avait pas fini de mourir, et le crochet
 // de sortie de puppeteer (taskkill /T /F sur l'arbre) frappait des processus
-// deja partis : deux lignes FEHLER de Windows apres un « VERT », et Wilfrid
+// deja partis : deux lignes FEHLER de Windows apres un « VERT », et le propriétaire
 // relancait un geste reussi. On attend la fin du processus, cinq secondes au
 // plus, avant de rendre la main.
 const prozessZuEnde = (ms) => new Promise((r) => {

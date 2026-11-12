@@ -1,5 +1,5 @@
 // ============================================================
-//  AUDIT gemeinsam 11.11.2026 · D1 — TRANCHÉ (délégation de Wilfrid du 10.11) : LA KW GARDÉE VAUT POUR SA SEMAINE.
+//  AUDIT gemeinsam 11.11.2026 · D1 — TRANCHÉ (délégation de le propriétaire du 10.11) : LA KW GARDÉE VAUT POUR SA SEMAINE.
 //  Un module dont le standard est « heute » (Unterkunft Woche / Bedarf, Kraftstoff) gardait sa KW sur
 //  l'appareil sans limite : ouvert le jeudi de la KW 46 sur la KW 46, rouvert le lundi suivant, il
 //  montrait encore la KW 46 — la semaine PASSÉE, sans rien qui le dise que le bouton « Heute ».

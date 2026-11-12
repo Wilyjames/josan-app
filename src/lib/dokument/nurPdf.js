@@ -1,9 +1,9 @@
 // ============================================================
-//  23.10.2026 · Wortlaut de Wilfrid : LE LEISTUNGSNACHWEIS D'UN SAKRA EST
+//  23.10.2026 · Wortlaut de le propriétaire : LE LEISTUNGSNACHWEIS D'UN SAKRA EST
 //  UN PDF, ET RIEN D'AUTRE.
 //
 //  « les leistungsnachweis uploade par les sakra doivent uniquement et
-//  exclusivement etre en pdf » (Wilfrid, 23.10.2026).
+//  exclusivement etre en pdf » (le propriétaire, 23.10.2026).
 //
 //  CE QUE CE FICHIER TRANCHE, ET LUI SEUL. Les quatre étages du dépôt d'un
 //  Nachweis (l'attribut `accept` de l'écran, le choix du fichier, le hook qui

@@ -1,7 +1,7 @@
 // ============================================================
 //  AUDIT 10.11.2026 · LOHN M3 — le texte de l'AZK-Entscheid annonçait
 //  « Aufbau wird im Folgemonat ausgezahlt » pour tous les mois. Règle réelle
-//  (Wilfrid 09.11, ①) : dès 12.2026, vortragen par défaut ; auszahlen si réglé
+//  (le propriétaire 09.11, ①) : dès 12.2026, vortragen par défaut ; auszahlen si réglé
 //  ainsi pour le MA. ROUGE sur b3166c1009.
 // ============================================================
 import { describe, it, expect } from "vitest";

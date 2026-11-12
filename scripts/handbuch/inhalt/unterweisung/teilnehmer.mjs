@@ -1,7 +1,7 @@
 // ============================================================
 //  La Fern-Unterweisung du 10.09.2026 et ceux qui l'ont suivie.
 //
-//  Wilfrid, 11.09.2026 : « ils ont eu une Fern-Unterweisung, ici les
+//  le propriétaire, 11.09.2026 : « ils ont eu une Fern-Unterweisung, ici les
 //  Mitarbeiter ne peuvent pas signer, il y a juste une Bestätigung comme
 //  quoi ils ont suivi la Fern-Unterweisung. » La derniere page des hefts
 //  concernes ne porte donc pas douze lignes vides, mais les noms de ceux
@@ -38,7 +38,7 @@ export const FERN_TEILNEHMER = [
   "Epraim, Okbai",
   "Fahad, Ahmad",
   "Flaubert, Ngogang Patio",
-  "Franck-Victor, Nami Tatchou",
+  "Fabian-Victor, Nack Tatchou",
   "Garcia Lontsi",
   "Georgios, Karavasileiadis",
   "Hayreddin, Öztürk Diyarbakis",
@@ -54,13 +54,13 @@ export const FERN_TEILNEHMER = [
   "Mustafa Ahmed Zaki, Al-Baroodi",
   "Nasri Mohamed, Obsiye",
   "Roman, Sayeedi",
-  "Romuald Wilfrid, Nya",
+  "Romuald le propriétaire, Nya",
   "Rudolf Danton, Sihombing",
   "Saad, Mohammed",
   "Thierry, Kaka Yaffo",
-  "Tobie Franck, Manga Ndi",
+  "Tobie Fabian, Manga Ndi",
   "Yannick, Fongang Ngomo",
   "Yasser, Bervary",
-  "Yvan Teddy, Noumsi Kamgne",
+  "Yvan Timon, Neuber Kamgne",
   "Yves Mendoza, Nganwoua Nanwa",
 ];

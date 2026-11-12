@@ -79,7 +79,7 @@ export default function PlanungsPanel({
   // Wortlaut 455, lot F : ce que l'onglet Einstellungen lit et les portes
   // qu'il peut ouvrir. `null` : l'onglet dit ce qu'il ne lit pas.
   einstellungen = null,
-  //  16.10.2026, ordre de Wilfrid — LE ZWILLING : la grille appelle la porte
+  //  16.10.2026, ordre de le propriétaire — LE ZWILLING : la grille appelle la porte
   //  que ce panneau enregistre ici ({ bi, d|null, baustelle }). Meme brouillon,
   //  perimetre d une Baustelle ou d un jour d un Kasten ; rien ne s ecrit
   //  sans le oui. Un ref et pas un etat : l ordre est un GESTE, il se
@@ -92,7 +92,7 @@ export default function PlanungsPanel({
   // <DispoFalten> la lit, sur l'élément ; le panneau n'en fait rien.
   telefon = false,
 }) {
-  //  06.11.2026 · ORDRE DE WILFRID (hotfix) — « le Zwilling ne s'arrête QUE
+  //  06.11.2026 · ORDRE DE LE PROPRIÉTAIRE (hotfix) — « le Zwilling ne s'arrête QUE
   //  quand on désactive la fonction ». Le panneau qui se remonte (retour d'un
   //  autre écran, rechargement) RETROUVE le brouillon d'un Zwilling encore
   //  actif sur cette semaine (zwillingBlase.js), au lieu de repartir vide.
@@ -172,7 +172,7 @@ export default function PlanungsPanel({
     const L = week ? zeilenBilden(week).find((x) => x.kaesten.some((k) => k.bi === bi)) : null;
     return L ? L.kaesten.map((k) => k.bi) : [bi];
   };
-  //  16.10.2026 · ORDRE DE WILFRID — LE ZWILLING DU KASTEN. Le bouton vit sur
+  //  16.10.2026 · ORDRE DE LE PROPRIÉTAIRE — LE ZWILLING DU KASTEN. Le bouton vit sur
   //  la ligne et sur la carte du jour (WochenboardGrid) ; la grille appelle la
   //  porte enregistrée ici, et c'est le MÊME brouillon que « Woche
   //  vorschlagen », sur le périmètre demandé : les autres chantiers ne sont

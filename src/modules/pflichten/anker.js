@@ -30,7 +30,7 @@ export const PFLICHTEN_ANKER = Object.freeze([
   "pflichten.kopf",        // le titre et le score (périmètre, inconnues, blocages)
   "pflichten.liste",       // la liste des obligations
   "pflichten.grenzen",     // les limites de la lecture (source muette, catalogue absent)
-  "pflichten.offen",       // les décisions que le §16 laisse à Wilfrid
+  "pflichten.offen",       // les décisions que le §16 laisse à le propriétaire
   "pflichten.nicht-gemessen", // la ligne qui remplace la liste quand rien n'a répondu
 ]);
 

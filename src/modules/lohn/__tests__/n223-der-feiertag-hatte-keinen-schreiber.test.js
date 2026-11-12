@@ -12,7 +12,7 @@
 //  ⚠ RETRACTÉ CÔTÉ CHANTIER PAR LE n°272 (19.08.2026, Wortlaut 152).
 //  Le constat du n°223 — « rien ne faisait du férié une journée » — reste
 //  vrai, et sa place (le pont `kategorienAusDaten`) reste la bonne. Mais la
-//  journée qu'il écrivait était FAUSSE : Wilfrid a tranché que le férié ne se
+//  journée qu'il écrivait était FAUSSE : le propriétaire a tranché que le férié ne se
 //  paie qu'au travail RÉELLEMENT FAIT au chantier, le Büro gardant sa règle
 //  propre. Ce banc encodait la règle inverse ; il est RETOURNÉ ici, et la
 //  règle complète (les trois cas et leurs deux discriminants) est prouvée par

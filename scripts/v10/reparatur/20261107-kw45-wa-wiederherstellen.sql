@@ -1,5 +1,5 @@
 -- =============================================================================
---  07.11.2026 · ORDRE DE WILFRID « répare en base sans notification ».
+--  07.11.2026 · ORDRE DE LE PROPRIÉTAIRE « répare en base sans notification ».
 --  Le 06.11 à 23:20:26Z, la cascade d'une modification de Baustelle a retiré
 --  de state:wa les 24 envois de la KW45 (02.11-08.11.26), posés le 01.11.
 --  Effet : la semaine en cours a disparu du portail de tous les Mitarbeiter.

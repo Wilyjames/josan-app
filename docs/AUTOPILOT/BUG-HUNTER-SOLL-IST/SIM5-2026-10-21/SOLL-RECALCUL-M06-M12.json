@@ -1,5 +1,5 @@
 {
-  "_": "A17 · M06-M12 — LES ORACLES RECALCULÉS À LA MAIN, règle de Wilfrid du 22.10.2026, 21 h 12 (CONSIGNES-SIM5.md §0 bis l.280) : « LA PAIE EST EXACTE AU CENTIME […] ET pour les nouveaux M06-M12 ; toute différence, même d'un centime, est un ÉCART ». Chaque nombre de ce fichier est DÉRIVÉ EN TOUTES LETTRES dans sa ligne, depuis les paramètres de la fixture du banc (sim5-a17-paie-au-centime-m06-m12.test.js) — JAMAIS relu dans l'app. Les cinq premiers salariés (M01-M05) ont leurs oracles dans SOLL-RECALCUL.json, mesurés par O4 (sim5-ordre-paie-4-paie-au-centime, 3bc036eec, AUCUN ÉCART) ; ce fichier couvre les dimensions restantes.",
+  "_": "A17 · M06-M12 — LES ORACLES RECALCULÉS À LA MAIN, règle de le propriétaire du 22.10.2026, 21 h 12 (CONSIGNES-SIM5.md §0 bis l.280) : « LA PAIE EST EXACTE AU CENTIME […] ET pour les nouveaux M06-M12 ; toute différence, même d'un centime, est un ÉCART ». Chaque nombre de ce fichier est DÉRIVÉ EN TOUTES LETTRES dans sa ligne, depuis les paramètres de la fixture du banc (sim5-a17-paie-au-centime-m06-m12.test.js) — JAMAIS relu dans l'app. Les cinq premiers salariés (M01-M05) ont leurs oracles dans SOLL-RECALCUL.json, mesurés par O4 (sim5-ordre-paie-4-paie-au-centime, 3bc036eec, AUCUN ÉCART) ; ce fichier couvre les dimensions restantes.",
   "schema": "sim5-soll-recalcul-m06-m12-v1",
   "erzeugt": "2026-10-22",
   "monat": "2026-11",
@@ -7,7 +7,7 @@
     "pausen": "règle maison PAUSENREGEL : ≥ 5 h → 30 min, ≥ 9 h → 45 min, ≥ 10 h → 60 min, retranchées des minutes brutes",
     "zuschlaege": "NZ 25 % fenêtre 22:00-06:00 · SZ 50 % dimanche · FZ 125 % férié (2026-11-18 posé) — minutes majorées = minutes de la FENÊTRE × (net/fenêtre), plafonné à 1 (défauts S073-5/7)",
     "plancher": "MINDEST_PFLICHT_AB 2026-10-22 : journée travaillée < 480 min nettes → Aufstockung (480 − net) min au taux LE PLUS HAUT du jour, ligne Lohnart 1006 ; Sonderfall marqué → aucune",
-    "uez": "n°282 (Wilfrid 19.08) : l'excédent va au COMPTEUR (Aufbau), aucune majoration ÜZ versée le mois même — l'ordre 2 du 22.10 (ÜZ reconnu) n'est PAS encore parti (preuve d'écran attendue) ; quand il part, l'oracle se met à jour en le nommant",
+    "uez": "n°282 (le propriétaire 19.08) : l'excédent va au COMPTEUR (Aufbau), aucune majoration ÜZ versée le mois même — l'ordre 2 du 22.10 (ÜZ reconnu) n'est PAS encore parti (preuve d'écran attendue) ; quand il part, l'oracle se met à jour en le nommant",
     "absences": "Urlaub/Krank au Grundlohn du jour ; Krank d'un Teilzeit NON payé (n°64), heures documentées"
   },
   "lignes": [

@@ -21,7 +21,7 @@ import { REFONTE_VERWALTUNG_CSS } from "./verwaltung.js";
 import { REFONTE_MAAPP_CSS } from "./maapp.js";
 import { telefonZiel, TELEFON_QUER_CSS } from "./telefonZiel.js";
 import { REFONTE_TELEFON_KLEBEND_CSS } from "./telefonKlebend.js";
-// 05.11.2026 · « px exacts partout » (Wilfrid) SANS casser le réglage « Schriftgröße » de chaque
+// 05.11.2026 · « px exacts partout » (le propriétaire) SANS casser le réglage « Schriftgröße » de chaque
 // personne (lib/ui-schrift.js recalcule --fs-* selon son pourcentage) : chaque taille exacte d'une
 // planche devient « N px × le facteur de l'utilisateur », lu sur --fs-5xl (30 px à 100 %).
 // À 100 % au bureau le rendu est EXACTEMENT la planche ; à 120 % tout grandit comme avant.

@@ -1,16 +1,16 @@
 # RAPPORT — A.hotfix-bureau · HOTFIX-NAV (barre latérale du bureau, 11.11)
 
-Ordre de Wilfrid (relayé par A, 13:23Z) : pour les profils autres qu'Administrator et Geschäftsführung, la barre latérale
+Ordre de le propriétaire (relayé par A, 13:23Z) : pour les profils autres qu'Administrator et Geschäftsführung, la barre latérale
 est mal répartie (grand vide entre la liste et le pied) ; elle doit occuper sa hauteur, sans vide mort ni défilement
 inutile, sans toucher au rendu Admin/GF.
 Branche : a/hotfix-nav-1111 depuis origin/coord/train-ecrans-5 @eadc4e6a19.
 
-## Correction (v3 : complément de Wilfrid 13:23Z + sonde M2 nav-hoehe) — un seul fichier d'app
+## Correction (v3 : complément de le propriétaire 13:23Z + sonde M2 nav-hoehe) — un seul fichier d'app
 `src/styles/refonte/side.js` (fin de REFONTE_SIDE_CSS). Portée `.side.no-print:not(:has(.mvs-grp))` : Admin et GF portent seuls
 « Mitarbeiter-Ansicht » (`.mvs-grp`), aucune règle neuve ne les atteint. Bureau seulement (≥ 1021 px) ; tiroir ☰ inchangé.
 App.jsx (22520) et styles.js (21440) non touchés.
 - groupes du menu en `display:contents` : chaque entrée VISIBLE est une ligne souple de la liste (flex colonne) ;
-- hauteur de ligne = place ÷ nombre d'entrées, bornée 44 px (minimum, complément de Wilfrid ; jamais plus petite que les
+- hauteur de ligne = place ÷ nombre d'entrées, bornée 44 px (minimum, complément de le propriétaire ; jamais plus petite que les
   40 px de la prod) à 64 px (plafond) ; au-delà du plafond l'espace se répartit entre les lignes ; « Nach Nutzung ordnen »
   reste la dernière ligne de la liste ; le pied ne bouge pas ;
 - quand 44 px par entrée ne tiennent pas, la liste DÉFILE comme en prod (on ne comprime pas : décision prise après la sonde
@@ -20,7 +20,7 @@ App.jsx (22520) et styles.js (21440) non touchés.
 
 ## Mesures — HOTFIX-NAV/mesures/tableau-avant-apres.md (9 rôles × 7 tailles, chiffres par profil)
 Outil HOTFIX-NAV/outils/nav.mjs (app bâtie, PGlite, comptes p-rolle-*, hors 127.0.0.1 coupé : 0 appel).
-- Cas de la capture de Wilfrid (12 entrées, barre 1330 px) : vide 415 → 24 px, lignes 40 → 64 px, police 13,5 → 15.
+- Cas de la capture de le propriétaire (12 entrées, barre 1330 px) : vide 415 → 24 px, lignes 40 → 64 px, police 13,5 → 15.
 - Vide sous la liste : 14-24 px partout où la liste tient (avant : jusqu'à 651 px à 2560×1440).
 - Lignes : 44-64 px partout (avant : 40). Défilement restant (listes longues, 44 px ne tiennent pas) : Einsatzleitung 147 px
   à 1366×768 (prod 255), Teamleiter 235 (prod 339), Verwaltung 59 (171) ; à 1440×900 Einsatzleitung 127 (prod 123) et
@@ -39,4 +39,4 @@ Sonde M2 : Admin/GF identiques à la référence prod. Au doigt, Admin/GF garden
 - 272 fichiers de bancs qui lisent la feuille → 0 (3824/3824). eslint → 0.
 
 ## POINT D'ARRÊT
-v3 fusionnée avec la prod 31g @90577fdbdc : sonde M2 code 0 (30/30), bancs verts, RENDU envoyé. Ouvert (décision d'A/Wilfrid) : Admin/GF au doigt ; listes longues qui défilent à ≤ 1080 px.
+v3 fusionnée avec la prod 31g @90577fdbdc : sonde M2 code 0 (30/30), bancs verts, RENDU envoyé. Ouvert (décision d'A/le propriétaire) : Admin/GF au doigt ; listes longues qui défilent à ≤ 1080 px.

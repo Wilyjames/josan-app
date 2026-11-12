@@ -16,7 +16,7 @@
 //  LA CAUSE, ET ELLE EST DANS LA MAISON, PAS DANS LA MESURE. La base porte
 //  encore, du passage du MATIN, un Vorschuss de P-R01-VOLLZEIT laissé
 //  « WARTET AUF ENTSCHEIDUNG » (10.json, champ `sol` : « laissés en l'état
-//  faute de temps »). La DÉCISION 9 de Wilfrid — un Vorschuss par homme et
+//  faute de temps »). La DÉCISION 9 de le propriétaire — un Vorschuss par homme et
 //  par jour civil de Berlin — a donc REFUSÉ le dépôt du soir, À LA PORTE,
 //  et elle a eu raison : c'est le même homme, le même jour. Zéro ligne
 //  neuve est le comportement JUSTE, pas une écriture perdue.

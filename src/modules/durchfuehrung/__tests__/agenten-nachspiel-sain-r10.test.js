@@ -2,7 +2,7 @@
 //  03.09.2026 — NACHSPIEL DES « SAINS » (R10 · massenkonstat + ist-zeiten).
 //
 //  POURQUOI CE BANC EXISTE. Six entrées de la campagne du 02-03.09 ont été
-//  classées SAINES sur ces deux bancs. Wilfrid n'accepte plus un verdict
+//  classées SAINES sur ces deux bancs. le propriétaire n'accepte plus un verdict
 //  rendu en LISANT le code : chaque cas est REJOUÉ ici par les portes réelles
 //  — `durchfuehrungRepository.alleDurchgefuehrt` / `.setzen`,
 //  `abschlussRepository.schliessen`, `arbeitsliste`, `abschlussDatenJeSchicht`,

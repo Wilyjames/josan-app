@@ -5,7 +5,7 @@
 //  POURQUOI CE BANC EXISTE. Le 02.09 le cas a été écarté à la LECTURE : « la
 //  garde amont `aktionenFuer` ne propose "Erinnerung" qu'à une notification
 //  `istOffen` ou NON LUE — celle qui porte son propre `gelesen_am` n'a pas de
-//  bouton à cliquer ». Wilfrid n'accepte plus un verdict rendu sans banc. On ne
+//  bouton à cliquer ». le propriétaire n'accepte plus un verdict rendu sans banc. On ne
 //  relit donc pas la garde : on CLIQUE. Le backend KV réel (`_kvBackend`, celui
 //  qui tourne en production) sur un magasin en mémoire ; on émet, on lit, on
 //  demande à `aktionenFuer` ce qu'elle offre, on appelle `erinnern`, puis on

@@ -1,6 +1,6 @@
 # Inventaire AVANT du redessin — région de la fenêtre 2 (clause 311)
 
-Wilfrid, clause 311 : « tout ce qui a ete programmer depui lundi est tellement moche en design que ca soit sur l ordinateur ou sur e tel..tout ca doit etre redesigner d urgence... ».
+le propriétaire, clause 311 : « tout ce qui a ete programmer depui lundi est tellement moche en design que ca soit sur l ordinateur ou sur e tel..tout ca doit etre redesigner d urgence... ».
 
 Relevé le 01.10.2026 au soir, **sans navigateur** : la machine était à 485 Mo libres et le plancher convenu pour mesurer un écran est de 900. Ce document ne dit donc **rien** de l'allure des écrans. Il dit ce que l'étalon demande de savoir **avant** d'y toucher : où sont les prises, et où en sont les interdits. Les captures et les mesures de largeur viendront dans le même dossier, en `avant/` et `apres/`.
 

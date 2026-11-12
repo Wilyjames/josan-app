@@ -9,7 +9,7 @@
 //  puis la Zuweisung d'un Mitarbeiter sur ce Kasten ce jour-là : ACCEPTÉE
 //  sans un mot. schulungsSperren sautait toute Schulung sans mitarbeiterId.
 //
-//  DÉCISION DE WILFRID (02.09) : « alle » veut dire tout le monde.
+//  DÉCISION DE LE PROPRIÉTAIRE (02.09) : « alle » veut dire tout le monde.
 // ------------------------------------------------------------
 import { describe, it, expect } from "vitest";
 import { schulungsSperren, inSchulung, ALLE } from "../logic.js";

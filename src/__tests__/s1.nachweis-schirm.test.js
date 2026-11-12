@@ -387,7 +387,7 @@ describe("⑧ l'explication de chaque champ : « Wozu » et « Landet auf »", (
   // 01.10.2026 · Wortlaut 293 — les champs du Kopf se saisissent au Kasten,
   // et leur explication les y a suivis (banc kasten-auftrag-01-10). Ici ils se
   // LISENT : chaque numéro est nommé, la valeur ou « zu ergänzen ».
-  // 01.10.2026 · Wortlaut 293 — Wilfrid : « c est la bas que tu devais mettre
+  // 01.10.2026 · Wortlaut 293 — le propriétaire : « c est la bas que tu devais mettre
   // les infos complementaires ». Les numéros du donneur d'ordre se SAISISSENT
   // au Schicht-Detail (bloc `kasten-auftrag`, section `nw-kasten`), chacun avec
   // son explication ; l'A-Nummer s'y saisit aussi et s'écrit dans le plan.
@@ -396,7 +396,7 @@ describe("⑧ l'explication de chaque champ : « Wozu » et « Landet auf »", (
       expect(html).toContain('data-anker="kasten-auftrag.kopf.' + f + '"');
       expect(html).toContain('data-anker="kasten-auftrag.erkl.' + f + '"');
     }
-    expect(html, "plus aucun champ ne renvoie à Wilfrid").not.toContain("Wilfrid");
+    expect(html, "plus aucun champ ne renvoie à le propriétaire").not.toContain("le propriétaire");
   });
 
   it("l'A-Nummer du PLAN se lit ; avec sa porte, elle se SAISIT et garde la valeur du plan", () => {
@@ -431,7 +431,7 @@ describe("⑧ l'explication de chaque champ : « Wozu » et « Landet auf »", (
 // ============================================================
 //  ⑨ Wortlaut 257 — LE NOM DU KUNDE NOMME SON GABARIT, ICI AUSSI.
 //
-//  Wilfrid, 30.09 07h54 : « quand c est infrago c est infrago
+//  le propriétaire, 30.09 07h54 : « quand c est infrago c est infrago
 //  leistungsnachweis , quand c est fwd c est fwd leistungsnachweis....quand
 //  c est fsg c est fasg leistungsnachweis.. pour le reste on doit pouvoir
 //  choisir entre 3 pour l instant ».

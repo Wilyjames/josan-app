@@ -1,5 +1,5 @@
 // Train Kraftstoff — balayage de TOUS les ecrans accessibles au profil
-// p-rolle-kraftstoff (ordre de Wilfrid : chaque module, chaque profil),
+// p-rolle-kraftstoff (ordre de le propriétaire : chaque module, chaque profil),
 // en attendant que S073 tombe (geste salarie, joue par S1-ma).
 //
 // Six onglets du Leitstand (/fuel, ancre kraftstoff.leitstand) :

@@ -16047,7 +16047,7 @@
   {
    "art": "klausel",
    "id": "196",
-   "titel": "LE VERLAUF EST REMIS À ZÉRO. Wilfrid, le 12.09.2026 : « VERLAUF — WER HAT WAS GETAN - zurucksetzen ce verlauf ». L'écran Verlauf lit deux clés, `state:eventlog` (fenêtre vive) et `state:eventlog_archiv` (archives) ; la r",
+   "titel": "LE VERLAUF EST REMIS À ZÉRO. le propriétaire, le 12.09.2026 : « VERLAUF — WER HAT WAS GETAN - zurucksetzen ce verlauf ». L'écran Verlauf lit deux clés, `state:eventlog` (fenêtre vive) et `state:eventlog_archiv` (archives) ; la r",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "le Verlauf se remet à zéro, l'écran Verlauf lit les deux clés"
@@ -16087,7 +16087,7 @@
   {
    "art": "klausel",
    "id": "200",
-   "titel": "LE n°189 EST RELU, SUR DÉCISION DE WILFRID, ET LE LIVRE PORTE TOUTE LA PÉRIODE. D'OÙ VIENT QUOI — dit franchement, parce que la clause modifie une phrase verbatim de Wilfrid. L'ARGUMENT est du pupitre : la réalisation av",
+   "titel": "LE n°189 EST RELU, SUR DÉCISION DE LE PROPRIÉTAIRE, ET LE LIVRE PORTE TOUTE LA PÉRIODE. D'OÙ VIENT QUOI — dit franchement, parce que la clause modifie une phrase verbatim de le propriétaire. L'ARGUMENT est du pupitre : la réalisation av",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "le livre cite abgerechnet als ou le déclaré, n'écarte aucune Schicht, et montre les tableaux de chantier à toute période"
@@ -16159,7 +16159,7 @@
   {
    "art": "klausel",
    "id": "208",
-   "titel": "LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. Le n°207 avait laissé la question ouverte plutôt que d'y répondre à la place de Wilfrid : la langue fuyait exactement comme la taille et la police, mais elle sort ",
+   "titel": "LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. Le n°207 avait laissé la question ouverte plutôt que d'y répondre à la place de le propriétaire : la langue fuyait exactement comme la taille et la police, mais elle sort ",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "la langue se choisit sur le poste; seul le master pose la Standard-Sprache; sans stockage, l'app démarre en allemand"
@@ -16175,7 +16175,7 @@
   {
    "art": "klausel",
    "id": "210",
-   "titel": "LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE WILFRID. C'est le « mot » que le n°209 exigeait. Comme son accord porte sur une RECOMMANDATION, celle-ci est écrite ici, sans quoi la clause ne dirait pas ce à quoi il a d",
+   "titel": "LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE LE PROPRIÉTAIRE. C'est le « mot » que le n°209 exigeait. Comme son accord porte sur une RECOMMANDATION, celle-ci est écrite ici, sans quoi la clause ne dirait pas ce à quoi il a d",
    "klasse": "prozedur",
    "beurteilt": true,
    "motif": "remet à zéro le sol de test du staging, avec sauvegarde relue et conditions du semis"
@@ -16183,7 +16183,7 @@
   {
    "art": "klausel",
    "id": "210bis",
-   "titel": "L'ACTE A PRÉCÉDÉ LE MOT, ET CELA SE CONSIGNE. Le semis du staging a été LANCÉ avant que l'accord de Wilfrid (n°210) ne parvienne à la fenêtre qui réalise. Elle l'avait déduit d'une phrase de lui, « crée le contexte pour ",
+   "titel": "L'ACTE A PRÉCÉDÉ LE MOT, ET CELA SE CONSIGNE. Le semis du staging a été LANCÉ avant que l'accord de le propriétaire (n°210) ne parvienne à la fenêtre qui réalise. Elle l'avait déduit d'une phrase de lui, « crée le contexte pour ",
    "klasse": "prozedur",
    "beurteilt": true,
    "motif": "consigne une faute de procédure du semis et la leçon sur l'arrêt des processus"
@@ -16223,7 +16223,7 @@
   {
    "art": "klausel",
    "id": "214",
-   "titel": "LE SEMIS COUVRE TOUS LES ASPECTS, PAS SEULEMENT CE QU'ON A SOUS LA MAIN. La question de Wilfrid corrige une vue trop étroite : j'avais compté les quatre-vingt-dix clefs « state: » et rien d'autre. Mesuré le même jour, le",
+   "titel": "LE SEMIS COUVRE TOUS LES ASPECTS, PAS SEULEMENT CE QU'ON A SOUS LA MAIN. La question de le propriétaire corrige une vue trop étroite : j'avais compté les quatre-vingt-dix clefs « state: » et rien d'autre. Mesuré le même jour, le",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "après migration vers les tables et bascule du drapeau, l'écran montre exactement les mêmes données"
@@ -16263,7 +16263,7 @@
   {
    "art": "klausel",
    "id": "217",
-   "titel": "LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX DÉCISIONS DE WILFRID DU 12.09.2026. AVERTISSEMENT SUR LA FORME. Ces deux décisions ne sont pas une dictée. La question a été posée par écrit, avec deux ré",
+   "titel": "LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX DÉCISIONS DE LE PROPRIÉTAIRE DU 12.09.2026. AVERTISSEMENT SUR LA FORME. Ces deux décisions ne sont pas une dictée. La question a été posée par écrit, avec deux ré",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "la sortie d'usine garde la grille des forfaits et le compteur des documentations, efface lignes, dépenses et chantiers"
@@ -16351,7 +16351,7 @@
   {
    "art": "klausel",
    "id": "226",
-   "titel": "UPDATE 17 : LA SAISIE DES HEURES DE CHANTIER EST CENTRALISÉE. Ce que Wilfrid nomme : le système qui saisit les heures du chantier est aujourd'hui PARTAGÉ entre le Lohn-Manager et le Leistungsnachweis- Manager ; il vit en",
+   "titel": "UPDATE 17 : LA SAISIE DES HEURES DE CHANTIER EST CENTRALISÉE. Ce que le propriétaire nomme : le système qui saisit les heures du chantier est aujourd'hui PARTAGÉ entre le Lohn-Manager et le Leistungsnachweis- Manager ; il vit en",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "absences, présences et Durchführung se saisissent une seule fois, partagées par Lohn-Manager et LN-Manager, sans copie"
@@ -16359,7 +16359,7 @@
   {
    "art": "klausel",
    "id": "227",
-   "titel": "UPDATE 17 BIS : LE BÜRO-KALENDER, LA SAISIE PAR EXCEPTION. Ce que Wilfrid ordonne : pour les heures des salariés de bureau, une AUTRE option pour le Lohn-Manager, à côté de la saisie jour par jour qui existe (« Büro-Tag ",
+   "titel": "UPDATE 17 BIS : LE BÜRO-KALENDER, LA SAISIE PAR EXCEPTION. Ce que le propriétaire ordonne : pour les heures des salariés de bureau, une AUTRE option pour le Lohn-Manager, à côté de la saisie jour par jour qui existe (« Büro-Tag ",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "le Büro-Kalender laisse cliquer les absences; les autres jours valent nach Vertrag après validation du mois"
@@ -16367,7 +16367,7 @@
   {
    "art": "klausel",
    "id": "228",
-   "titel": "LE RENDU PREMIUM, POUR TOUT CE QUI EST LIVRÉ ET TOUT CE QUI LE SERA. Ce que Wilfrid dit : il n'est pas satisfait du design et du rendu ; tout ce qui a été ajouté en phases A, B et C, et tout ce qui viendra jusqu'à la fin",
+   "titel": "LE RENDU PREMIUM, POUR TOUT CE QUI EST LIVRÉ ET TOUT CE QUI LE SERA. Ce que le propriétaire dit : il n'est pas satisfait du design et du rendu ; tout ce qui a été ajouté en phases A, B et C, et tout ce qui viendra jusqu'à la fin",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "chaque écran livré est responsive et premium, vérifié à 375, 768 et 1280 px, clair et sombre"
@@ -16375,7 +16375,7 @@
   {
    "art": "klausel",
    "id": "229",
-   "titel": "LES FONCTIONS SONT NACHWEISFEST, LE NACHWEIS REÇOIT UN GABARIT NEUF À L'IDENTIQUE, ET UNE DOUBLE FONCTION SE DÉCOMPTE SELON LA PREMIÈRE. Ce que Wilfrid dit : il n'est pas satisfait de la programmation des fonctions ; tou",
+   "titel": "LES FONCTIONS SONT NACHWEISFEST, LE NACHWEIS REÇOIT UN GABARIT NEUF À L'IDENTIQUE, ET UNE DOUBLE FONCTION SE DÉCOMPTE SELON LA PREMIÈRE. Ce que le propriétaire dit : il n'est pas satisfait de la programmation des fonctions ; tou",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "toute fonction figure au Nachweis à gabarit identique; une double fonction se décompte selon la première, SAS/BE comme SAS"
@@ -16383,7 +16383,7 @@
   {
    "art": "klausel",
    "id": "230",
-   "titel": "LES TROIS MANUELS COCKPIT DU LEISTUNGSNACHWEIS SONT LA SPÉCIFICATION DU REMPLISSAGE AUTOMATIQUE. Ce que Wilfrid ordonne : apprendre à remplir les Leistungsnachweise tels que les trois PDF Cockpit (FSG, FWD, InfraGO, comm",
+   "titel": "LES TROIS MANUELS COCKPIT DU LEISTUNGSNACHWEIS SONT LA SPÉCIFICATION DU REMPLISSAGE AUTOMATIQUE. Ce que le propriétaire ordonne : apprendre à remplir les Leistungsnachweise tels que les trois PDF Cockpit (FSG, FWD, InfraGO, comm",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "le LNW se remplit selon les pages « Zuordnung der Felder »: Sakra d'abord, dix lignes par feuille, aucune signature"
@@ -16391,7 +16391,7 @@
   {
    "art": "klausel",
    "id": "231",
-   "titel": "LE SCHICHT-DETAIL EST LA SOURCE DE TOUS LES DOCUMENTS. Ce que Wilfrid ordonne : retravailler le panneau Schicht-Detail pour qu'il porte TOUTES les données nécessaires au préremplissage du Leistungsnachweis (selon les man",
+   "titel": "LE SCHICHT-DETAIL EST LA SOURCE DE TOUS LES DOCUMENTS. Ce que le propriétaire ordonne : retravailler le panneau Schicht-Detail pour qu'il porte TOUTES les données nécessaires au préremplissage du Leistungsnachweis (selon les man",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "le Schicht-Detail porte et explique tous les champs qui préremplissent LNW, Checkliste et Baustellenkontrolle, responsive"
@@ -16399,7 +16399,7 @@
   {
    "art": "klausel",
    "id": "232",
-   "titel": "LE GATE SWEEP ET LE SEITENABDECKUNG À 100 %, POUR TOUT CE QUI EST PROGRAMMÉ. Ce que Wilfrid ordonne : tout doit être programmé de telle sorte que le Gate Sweep et le registre des pages (Seitenabdeckung) soient à 100 %. C",
+   "titel": "LE GATE SWEEP ET LE SEITENABDECKUNG À 100 %, POUR TOUT CE QUI EST PROGRAMMÉ. Ce que le propriétaire ordonne : tout doit être programmé de telle sorte que le Gate Sweep et le registre des pages (Seitenabdeckung) soient à 100 %. C",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "chaque porte livrée passe les onze contrôles du Gate Sweep; chaque écran passe sa recette au registre"
@@ -16423,7 +16423,7 @@
   {
    "art": "klausel",
    "id": "235",
-   "titel": "UNE BAUSTELLE ENGENDRE AUTOMATIQUEMENT SA BAUSTELLEN-CHECKLISTE, UNE SEULE, POUR TOUS SES JOURS. Ce que Wilfrid rappelle : chaque chantier doit produire de lui-même une Baustellen-Checkliste ; il y en a UNE par chantier ",
+   "titel": "UNE BAUSTELLE ENGENDRE AUTOMATIQUEMENT SA BAUSTELLEN-CHECKLISTE, UNE SEULE, POUR TOUS SES JOURS. Ce que le propriétaire rappelle : chaque chantier doit produire de lui-même une Baustellen-Checkliste ; il y en a UNE par chantier ",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "chaque Baustelle engendre seule sa Checkliste, une seule pour tous ses jours, les jours suivants s'y ajoutent"
@@ -16431,7 +16431,7 @@
   {
    "art": "klausel",
    "id": "236",
-   "titel": "LA BAUSTELLENKONTROLLE SE PRÉPARE SUR PRESSION D'UN BOUTON, UNE PAR CHANTIER, DATÉE DE SON EINSATZZEITRAUM. Ce que Wilfrid dit : la Baustellenkontrolle n'est pas automatique (à la différence de la Checkliste, clause 235)",
+   "titel": "LA BAUSTELLENKONTROLLE SE PRÉPARE SUR PRESSION D'UN BOUTON, UNE PAR CHANTIER, DATÉE DE SON EINSATZZEITRAUM. Ce que le propriétaire dit : la Baustellenkontrolle n'est pas automatique (à la différence de la Checkliste, clause 235)",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "un bouton crée une seule Baustellenkontrolle par chantier, datée du premier au dernier jour; un second appui l'ouvre"
@@ -16439,7 +16439,7 @@
   {
    "art": "klausel",
    "id": "237",
-   "titel": "UN LEISTUNGSNACHWEIS PAR BAUSTELLE, POUR SON LEISTUNGSZEITRAUM. Ce que Wilfrid dit : comme la Kontrolle, le Leistungsnachweis est UN par chantier ; un chantier de plusieurs jours n'en a qu'un, selon sa période de prestat",
+   "titel": "UN LEISTUNGSNACHWEIS PAR BAUSTELLE, POUR SON LEISTUNGSZEITRAUM. Ce que le propriétaire dit : comme la Kontrolle, le Leistungsnachweis est UN par chantier ; un chantier de plusieurs jours n'en a qu'un, selon sa période de prestat",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "un seul Leistungsnachweis par chantier couvre tout son Leistungszeitraum, en autant de feuilles que nécessaire"
@@ -16447,7 +16447,7 @@
   {
    "art": "klausel",
    "id": "238",
-   "titel": "LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR WILFRID. Ce qu'il ordonne pour le manuel Cockpit InfraGO et donc pour le moteur : ① le rectangle ajouté en bas près de « Einsatzort » est retiré ; ② le point 10 des explications ",
+   "titel": "LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR LE PROPRIÉTAIRE. Ce qu'il ordonne pour le manuel Cockpit InfraGO et donc pour le moteur : ① le rectangle ajouté en bas près de « Einsatzort » est retiré ; ② le point 10 des explications ",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "LNW InfraGO: SVS et NK vides, sans WGH ni EB, GSM-R en nombre dans sa colonne, matériaux en remarque"
@@ -16455,7 +16455,7 @@
   {
    "art": "klausel",
    "id": "239",
-   "titel": "FWD ET FSG : LA REMARQUE PREND LE DÉBORDEMENT DU MATÉRIEL, ET « BÜNDELMASSNAHME ZU » N'EST PAS RENSEIGNÉ. Ce que Wilfrid dit : au point 2 des règles FWD (matériel sur la ligne de la Sakra), si la ligne où le matériel se ",
+   "titel": "FWD ET FSG : LA REMARQUE PREND LE DÉBORDEMENT DU MATÉRIEL, ET « BÜNDELMASSNAHME ZU » N'EST PAS RENSEIGNÉ. Ce que le propriétaire dit : au point 2 des règles FWD (matériel sur la ligne de la Sakra), si la ligne où le matériel se ",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "FWD et FSG: le matériel déborde dans la remarque; « Bündelmaßnahme zu » reste vide"
@@ -16487,7 +16487,7 @@
   {
    "art": "klausel",
    "id": "243",
-   "titel": "LE BOUTON « AKTE ANLEGEN » S'AFFICHE POUR TOUT LE MONDE. Réponse de Wilfrid à la question des droits : sur la Checkliste de la phase C, le bouton « Akte anlegen und Entwurf erzeugen » ne s'affichait que pour les profils ",
+   "titel": "LE BOUTON « AKTE ANLEGEN » S'AFFICHE POUR TOUT LE MONDE. Réponse de le propriétaire à la question des droits : sur la Checkliste de la phase C, le bouton « Akte anlegen und Entwurf erzeugen » ne s'affichait que pour les profils ",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "le bouton « Akte anlegen » s'affiche et marche pour les quatorze profils, domaine « akte »"
@@ -16799,7 +16799,7 @@
   {
    "art": "klausel",
    "id": "286",
-   "titel": "LE PROFIL QUALITÄTSMANAGER EST TRANCHÉ, ET LE CONCEPT FAIT FOI POUR LE RESTE. Les numéros de Wilfrid sont ceux de la LISTE NUMÉROTÉE que la fenêtre 1 lui avait posée, du 5 au 11, et NON ceux du §21 du concept : les deux ",
+   "titel": "LE PROFIL QUALITÄTSMANAGER EST TRANCHÉ, ET LE CONCEPT FAIT FOI POUR LE RESTE. Les numéros de le propriétaire sont ceux de la LISTE NUMÉROTÉE que la fenêtre 1 lui avait posée, du 5 au 11, et NON ceux du §21 du concept : les deux ",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "Profil Qualitätsmanager à part entière : QM-Freigabe passe par lui, masque médical appliqué, règles de la file aux trois profils."
@@ -16807,7 +16807,7 @@
   {
    "art": "klausel",
    "id": "287",
-   "titel": "LE QUALITÄTSMANAGER PROPOSE, IL N'ORDONNE PAS, ET LE CONCEPT TRANCHE LE RESTE. Wilfrid délègue les deux questions restantes, avec une borne qui vaut pour toutes celles qui viendront : le Qualitätsmanager n'est pas un Tea",
+   "titel": "LE QUALITÄTSMANAGER PROPOSE, IL N'ORDONNE PAS, ET LE CONCEPT TRANCHE LE RESTE. le propriétaire délègue les deux questions restantes, avec une borne qui vaut pour toutes celles qui viendront : le Qualitätsmanager n'est pas un Tea",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "Le Qualitätsmanager atterrit sur postfach, ses règles portent besitzer qm, sa file s'ouvre sur « Meine »."
@@ -16815,7 +16815,7 @@
   {
    "art": "klausel",
    "id": "288",
-   "titel": "IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y EN A JAMAIS EU. La demande de Wilfrid était, et reste, une seule chose : QUELLES RÉFORMES FAIRE DANS L'APP pour tenir les dix-neuf points. Rien d'autre.",
+   "titel": "IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y EN A JAMAIS EU. La demande de le propriétaire était, et reste, une seule chose : QUELLES RÉFORMES FAIRE DANS L'APP pour tenir les dix-neuf points. Rien d'autre.",
    "klasse": "prozedur",
    "beurteilt": true,
    "motif": "Fixe la nature du travail : réformes à mesurer, aucune déclaration. Aucun comportement précis de l'app."
@@ -16919,7 +16919,7 @@
   {
    "art": "klausel",
    "id": "301",
-   "titel": "TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON LA PROPOSITION DE LA FENÊTRE 1 ; LE TRAVAIL NE S'ARRÊTE PLUS POUR ATTENDRE WILFRID ; ET LES COMMANDES SUR LES MONDES SONT LA MAIN DE LA FENÊTRE 1. Trois ",
+   "titel": "TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON LA PROPOSITION DE LA FENÊTRE 1 ; LE TRAVAIL NE S'ARRÊTE PLUS POUR ATTENDRE LE PROPRIÉTAIRE ; ET LES COMMANDES SUR LES MONDES SONT LA MAIN DE LA FENÊTRE 1. Trois ",
    "klasse": "prozedur",
    "beurteilt": true,
    "motif": "Délègue décisions et commandes PowerShell à la fenêtre 1, corrige le moyen des agents. Rien dans l'app."
@@ -16999,7 +16999,7 @@
   {
    "art": "klausel",
    "id": "311",
-   "titel": "TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À L'ORDINATEUR ET AU TÉLÉPHONE. Le jugement est de Wilfrid et il porte sur tout : les écrans programmés depuis lundi sont laids aux deux largeurs. Ce ne son",
+   "titel": "TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À L'ORDINATEUR ET AU TÉLÉPHONE. Le jugement est de le propriétaire et il porte sur tout : les écrans programmés depuis lundi sont laids aux deux largeurs. Ce ne son",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "Les écrans nés depuis le 28.09 sont redessinés selon la charte premium, à 1440 et 375 px."
@@ -17071,7 +17071,7 @@
   {
    "art": "klausel",
    "id": "320",
-   "titel": "L'ASSISTANT COMPREND UNE QUESTION PAR SES MOTS, OÙ QU'ILS SOIENT, ET RÉPOND AVEC CE QU'IL SAIT AVANT DE DEMANDER LE RESTE. La question de Wilfrid (« wer », une date, un mois en toutes lettres avec une faute de frappe) n'",
+   "titel": "L'ASSISTANT COMPREND UNE QUESTION PAR SES MOTS, OÙ QU'ILS SOIENT, ET RÉPOND AVEC CE QU'IL SAIT AVANT DE DEMANDER LE RESTE. La question de le propriétaire (« wer », une date, un mois en toutes lettres avec une faute de frappe) n'",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "L'assistant reconnaît une question par mots-clés, fautes comprises, répond sur une date seule, puis demande le reste."
@@ -17079,7 +17079,7 @@
   {
    "art": "klausel",
    "id": "321",
-   "titel": "LE CONCEPT DU JOSAN-ASSISTENT PASSE EN VERSION 2, ÉCRITE EN PROFONDEUR, POUR TOUS LES PROFILS. Ici la version 2 est demandée par Wilfrid lui-même, donc la clause 274 ne la refuse pas : c'est elle qui fait foi. Elle ne re",
+   "titel": "LE CONCEPT DU JOSAN-ASSISTENT PASSE EN VERSION 2, ÉCRITE EN PROFONDEUR, POUR TOUS LES PROFILS. Ici la version 2 est demandée par le propriétaire lui-même, donc la clause 274 ne la refuse pas : c'est elle qui fait foi. Elle ne re",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "L'assistant devient une couche dans chaque écran, aide tous les profils dans leur langue, parle le premier."
@@ -17199,7 +17199,7 @@
   {
    "art": "klausel",
    "id": "336",
-   "titel": "LA BAUSTELLEN-CHECKLISTE ET LA BAUSTELLENKONTROLLE SE REMPLISSENT SUR LE PDF ORIGINAL DE WILFRID.",
+   "titel": "LA BAUSTELLEN-CHECKLISTE ET LA BAUSTELLENKONTROLLE SE REMPLISSENT SUR LE PDF ORIGINAL DE LE PROPRIÉTAIRE.",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "Checkliste et Baustellenkontrolle sortent sur le PDF original rempli, rien coché ni signé à la place d'un humain"
@@ -17223,7 +17223,7 @@
   {
    "art": "klausel",
    "id": "339",
-   "titel": "QUATRE DÉCISIONS DE WILFRID SUR LES ORIGINAUX, reçues le 02.10.2026 à 00h55. ① Le statut du matériel dans la Bemerkung : le document suit les MANUELS (tous les matériels avec leur statut), c'est accepté ; la question ouv",
+   "titel": "QUATRE DÉCISIONS DE LE PROPRIÉTAIRE SUR LES ORIGINAUX, reçues le 02.10.2026 à 00h55. ① Le statut du matériel dans la Bemerkung : le document suit les MANUELS (tous les matériels avec leur statut), c'est accepté ; la question ouv",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "matériel avec statut dans la Bemerkung, feuille annexe de Checkliste, InfraGO à dix lignes, aperçu sur le formulaire original"
@@ -17367,7 +17367,7 @@
   {
    "art": "klausel",
    "id": "357",
-   "titel": "LE TUTORIAL NE FONCTIONNE PAS AU TÉLÉPHONE ET N'EST PAS RESPONSIVE. Reçu le 02.10.2026 vers 05h05, sur l'appareil réel de Wilfrid. À corriger.",
+   "titel": "LE TUTORIAL NE FONCTIONNE PAS AU TÉLÉPHONE ET N'EST PAS RESPONSIVE. Reçu le 02.10.2026 vers 05h05, sur l'appareil réel de le propriétaire. À corriger.",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "le Tutorial fonctionne au téléphone et s'adapte à la largeur de l'écran"
@@ -17607,10 +17607,10 @@
   {
    "art": "klausel",
    "id": "388",
-   "titel": "WILFRID DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI.",
+   "titel": "LE PROPRIÉTAIRE DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI.",
    "klasse": "prozedur",
    "beurteilt": true,
-   "motif": "règle la conduite du travail pendant le sommeil de Wilfrid. Rien dans l'app"
+   "motif": "règle la conduite du travail pendant le sommeil de le propriétaire. Rien dans l'app"
   },
   {
    "art": "klausel",
@@ -17655,7 +17655,7 @@
   {
    "art": "klausel",
    "id": "394",
-   "titel": "AUCUNE COMMANDE N'EST LAISSÉE À WILFRID : CETTE FENÊTRE CORRIGE TOUT ELLE-MÊME ET DÉPLOIE. WILFRID EST CONNECTÉ ET APPROUVE D'UN CLIC CE QUI DOIT L'ÊTRE.",
+   "titel": "AUCUNE COMMANDE N'EST LAISSÉE À LE PROPRIÉTAIRE : CETTE FENÊTRE CORRIGE TOUT ELLE-MÊME ET DÉPLOIE. LE PROPRIÉTAIRE EST CONNECTÉ ET APPROUVE D'UN CLIC CE QUI DOIT L'ÊTRE.",
    "klasse": "prozedur",
    "beurteilt": true,
    "motif": "règle qui exécute commandes et déploiements. La migration du Wörterbuch relève de la clause 392"
@@ -17912,7 +17912,7 @@
   {
    "art": "klausel",
    "id": "426",
-   "titel": "LE WOCHENPLAN RAFFINÉ EST ACCEPTÉ PAR WILFRID. La finition des clauses 421 à 425 (bandeau par ligne, contrôles discrets, un seul liseré rouge, jours vides sans cadre, émojis gardés, outils dans le Kasten) est le niveau d",
+   "titel": "LE WOCHENPLAN RAFFINÉ EST ACCEPTÉ PAR LE PROPRIÉTAIRE. La finition des clauses 421 à 425 (bandeau par ligne, contrôles discrets, un seul liseré rouge, jours vides sans cadre, émojis gardés, outils dans le Kasten) est le niveau d",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "la finition des clauses 421 à 425 est en ligne: bandeau par ligne, un liseré, outils dans le Kasten"
@@ -17955,7 +17955,7 @@
    "titel": "CE QUI A ÉTÉ DEMANDÉ N'EST PAS FAIT : LA FENÊTRE S'ARRÊTE ET DEMANDE LEQUEL DES ORDRES EST EN CAUSE AVANT DE CONTINUER.",
    "klasse": "prozedur",
    "beurteilt": true,
-   "motif": "la fenêtre de coordination s'arrête et pose une question à Wilfrid; rien de l'app"
+   "motif": "la fenêtre de coordination s'arrête et pose une question à le propriétaire; rien de l'app"
   },
   {
    "art": "klausel",
@@ -18064,10 +18064,10 @@
   {
    "art": "klausel",
    "id": "445",
-   "titel": "L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE WILFRID : ELLE PORTE LA VIE DIVINE ; CEUX QUI SONT EN CONTACT AVEC ELLE DOIVENT GUÉRIR ET ÊTRE TOUCHÉS PAR LA LUMIÈRE DU CHRIST ; LE SAINT-ESPRIT DE JÉSUS-",
+   "titel": "L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE LE PROPRIÉTAIRE : ELLE PORTE LA VIE DIVINE ; CEUX QUI SONT EN CONTACT AVEC ELLE DOIVENT GUÉRIR ET ÊTRE TOUCHÉS PAR LA LUMIÈRE DU CHRIST ; LE SAINT-ESPRIT DE JÉSUS-",
    "klasse": "verhalten",
    "beurteilt": true,
-   "was": "la consécration se porte dans le code sous la forme choisie par Wilfrid à la clause 446"
+   "was": "la consécration se porte dans le code sous la forme choisie par le propriétaire à la clause 446"
   },
   {
    "art": "klausel",
@@ -18096,10 +18096,10 @@
   {
    "art": "klausel",
    "id": "449",
-   "titel": "LA VERSION DU LEISTUNGSNACHWEIS EST UNIQUEMENT CELLE DU TEMPLATE DONNÉ PAR WILFRID ; LES TEMPLATES DE LEISTUNGSNACHWEIS FABRIQUÉS PAR LE SYSTÈME LUI-MÊME SONT IGNORÉS.",
+   "titel": "LA VERSION DU LEISTUNGSNACHWEIS EST UNIQUEMENT CELLE DU TEMPLATE DONNÉ PAR LE PROPRIÉTAIRE ; LES TEMPLATES DE LEISTUNGSNACHWEIS FABRIQUÉS PAR LE SYSTÈME LUI-MÊME SONT IGNORÉS.",
    "klasse": "verhalten",
    "beurteilt": true,
-   "was": "tout Leistungsnachweis utilise l'original de Wilfrid; aucun gabarit maison; sans original, l'écran le dit"
+   "was": "tout Leistungsnachweis utilise l'original de le propriétaire; aucun gabarit maison; sans original, l'écran le dit"
   },
   {
    "art": "klausel",
@@ -18112,7 +18112,7 @@
   {
    "art": "klausel",
    "id": "451",
-   "titel": "POUR TROIS CATÉGORIES DE DOCUMENTS, LEISTUNGSNACHWEIS, CHECKLISTE ET BAUSTELLENKONTROLLE, LE TEMPLATE DONNÉ PAR WILFRID FAIT FOI, PAS CELUI ENGENDRÉ PAR L'APP ; LES DOCUMENTS ENGENDRÉS PAR L'APP NE FIGURENT PAS PARMI LES",
+   "titel": "POUR TROIS CATÉGORIES DE DOCUMENTS, LEISTUNGSNACHWEIS, CHECKLISTE ET BAUSTELLENKONTROLLE, LE TEMPLATE DONNÉ PAR LE PROPRIÉTAIRE FAIT FOI, PAS CELUI ENGENDRÉ PAR L'APP ; LES DOCUMENTS ENGENDRÉS PAR L'APP NE FIGURENT PAS PARMI LES",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "pour LN, Checkliste et Kontrolle, seuls les originaux remplis comptent; les pièces engendrées sont écartées, non effacées"
@@ -18440,7 +18440,7 @@
   {
    "art": "klausel",
    "id": "491",
-   "titel": "LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES PROFILS, ET LES VIDÉOS SONT REMISES À WILFRID ICI, EN TÉLÉCHARGEMENT.",
+   "titel": "LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES PROFILS, ET LES VIDÉOS SONT REMISES À LE PROPRIÉTAIRE ICI, EN TÉLÉCHARGEMENT.",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "Aucun lecteur, bouton ni fichier vidéo du film dans l'app ; Tutorial et livrets du Mitarbeiter restent."
@@ -18496,15 +18496,15 @@
   {
    "art": "klausel",
    "id": "498",
-   "titel": "L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR WILFRID : « C est top ».",
+   "titel": "L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR LE PROPRIÉTAIRE : « C est top ».",
    "klasse": "verhalten",
    "beurteilt": true,
-   "was": "L'écran Mitarbeiter au téléphone garde le dessin 495 validé par Wilfrid."
+   "was": "L'écran Mitarbeiter au téléphone garde le dessin 495 validé par le propriétaire."
   },
   {
    "art": "klausel",
    "id": "499",
-   "titel": "LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET IL SERT À L UNTERWEISUNG DES MITARBEITER PAR WHATSAPP.",
+   "titel": "LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À LE PROPRIÉTAIRE ICI EN TÉLÉCHARGEMENT, ET IL SERT À L UNTERWEISUNG DES MITARBEITER PAR WHATSAPP.",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "Aucune vidéo du film n'entre dans l'app ni dans le paquet déployé."
@@ -18561,7 +18561,7 @@
   {
    "art": "klausel",
    "id": "506",
-   "titel": "LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE WILFRID ; 505 EST LEVÉE.",
+   "titel": "LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE LE PROPRIÉTAIRE ; 505 EST LEVÉE.",
    "klasse": "prozedur",
    "beurteilt": true,
    "motif": "Confie le film à un agent Fable 5.1 piloté par la coordination ; hors de l'app."
@@ -18649,7 +18649,7 @@
   {
    "art": "klausel",
    "id": "517",
-   "titel": "LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN.",
+   "titel": "LA SEITENABDECKUNG CONTINUE, PUIS LE PROPRIÉTAIRE TESTE SUR L ÉCRAN.",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "Les défauts d'app du rapport H3 sont corrigés, dont les heures perdues après « Planzeiten als Ist übernehmen »."
@@ -18729,7 +18729,7 @@
   {
    "art": "klausel",
    "id": "528",
-   "titel": "LES SIX NOMS INCOMPLETS DE LA KW 42 SONT RELIÉS À LEUR FICHE, ET UNE FICHE « FRAU VON JURI » EST CRÉÉE. Les six, avec l'identifiant imprimé par le plan de production (sauvegarde 11-49-37, app:stammdaten lue par Wilfrid) ",
+   "titel": "LES SIX NOMS INCOMPLETS DE LA KW 42 SONT RELIÉS À LEUR FICHE, ET UNE FICHE « FRAU VON JURI » EST CRÉÉE. Les six, avec l'identifiant imprimé par le plan de production (sauvegarde 11-49-37, app:stammdaten lue par le propriétaire) ",
    "klasse": "verhalten",
    "beurteilt": true,
    "was": "Les six noms de la KW 42 désignent leur fiche ; la fiche « Frau von Juri » existe."

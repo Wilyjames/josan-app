@@ -29,7 +29,7 @@
   },
   "eingabe": {
    "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-   "von": "Wilfrid Nya",
+   "von": "le propriétaire",
    "jetzt": "2026-12-04T09:20:00.000Z",
    "grund": "LAUF 4, essai : Zuordnung zum falschen Kasten",
    "basis": {
@@ -54,7 +54,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : clôt un rattachement (Zeiger) avec son motif : le lien ne s'efface pas, il porte la date, la main et le motif de sa clôture (dokumentregisterZeigerRepository.zeigerSchliessen), passage du geste"
+  "text": "le propriétaire : clôt un rattachement (Zeiger) avec son motif : le lien ne s'efface pas, il porte la date, la main et le motif de sa clôture (dokumentregisterZeigerRepository.zeigerSchliessen), passage du geste"
  },
  "varianten": [
   {

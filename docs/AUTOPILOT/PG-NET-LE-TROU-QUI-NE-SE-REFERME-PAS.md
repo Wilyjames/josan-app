@@ -81,7 +81,7 @@ ce que `postgres` ne peut pas faire davantage : ni propriétaire, ni porteur de 
    fermée une seconde fois même avec le droit, car l'event trigger ci dessus nomme `net` en
    dur et échouerait pendant le `create extension`, faisant échouer l'installation entière.
 3. **Une demande au support Supabase.** C'est la seule porte qui reste ouverte, et elle
-   n'est pas à une fenêtre : elle est à Wilfrid. Ce qu'il y aurait à demander est précis, et
+   n'est pas à une fenêtre : elle est à le propriétaire. Ce qu'il y aurait à demander est précis, et
    c'est le point 7.
 
 ## 5. La portée réelle du trou, mesurée et non supposée
@@ -135,7 +135,7 @@ dépôt, et les fichiers de travail qui le portaient ont été effacés.
 Ce secret signe les jetons du staging. La production n'est pas concernée : son endpoint n'a
 pas été appelé.
 
-1. À la main de Wilfrid : faire tourner le `JWT secret` du staging depuis le tableau de bord
+1. À la main de le propriétaire : faire tourner le `JWT secret` du staging depuis le tableau de bord
    du projet, s'il juge que la transcription d'une session est un endroit où un secret ne
    doit pas rester.
 2. Posé dans le code, pour que cela ne se reproduise pas : l'outil n'extrait que `db_schema`
@@ -143,7 +143,7 @@ pas été appelé.
    l'appel. Le banc ⑦ de `push-uhr-stellen.test.js` tient la garde : son faux monde porte un
    `jwt_secret` de la bonne forme, et le banc vérifie qu'il ne ressort nulle part.
 
-## 7. La décision, qui est à Wilfrid
+## 7. La décision, qui est à le propriétaire
 
 Le garde de `push-uhr-stellen.mjs` refuse aujourd'hui sur cette ligne :
 
@@ -156,7 +156,7 @@ Il mesure `has_schema_privilege('authenticated', 'net', 'usage')`. Les points 1 
 qu'aucun travail de la maison ne pourra jamais lever : il ne dit plus « répare ceci », il dit
 « abandonne ». Un refus exige son motif, et celui ci n'en a plus de réparable.
 
-Trois issues, et le choix revient à Wilfrid parce qu'il engage le droit et la conception :
+Trois issues, et le choix revient à le propriétaire parce qu'il engage le droit et la conception :
 
 1. **Avertir au lieu de refuser, sans rien mesurer de plus.** Le plus court. Le risque est
    que l'avertissement devienne un meuble que personne ne lit.
@@ -170,7 +170,7 @@ Trois issues, et le choix revient à Wilfrid parce qu'il engage le droit et la c
    **POSÉ LE 02.10, sur ordre.** `scripts/v10/balayage/push-uhr-stellen.mjs` et son banc
    `src/__tests__/push-uhr-stellen.test.js`, quinze cas verts. Joué en lecture contre le
    staging : code 0, plus aucun refus, l'avertissement dit. Il ne reste que `--anwenden`,
-   qui est une écriture, donc à Wilfrid.
+   qui est une écriture, donc à le propriétaire.
 
    **UNE TROISIÈME CONDITION A ÉTÉ ÉCARTÉE PAR LA MESURE**, et il faut le dire parce que je
    l'avais d'abord proposée : « aucun rôle avec `rolcanlogin` hors `authenticator` n'est

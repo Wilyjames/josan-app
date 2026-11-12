@@ -1,5 +1,5 @@
 // ============================================================
-//  SIM5-2026-10-21 · S1-MA · BALAYAGE large (mission de Wilfrid, relayee par
+//  SIM5-2026-10-21 · S1-MA · BALAYAGE large (mission de le propriétaire, relayee par
 //  la coordination : "chaque module, chaque profil touche") — lecture seule,
 //  pour UN compte a la fois, de chaque onglet accessible a un salarie
 //  (Heute, Plan, Stunden, Chat, Material, Anträge, Profil) + le Tutorial.

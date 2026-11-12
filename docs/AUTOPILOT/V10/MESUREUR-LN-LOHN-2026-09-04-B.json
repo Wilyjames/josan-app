@@ -101,7 +101,7 @@
           "Büro"
         ],
         "lohn_ligne_p_trouvee": "aucune ligne « P- » disponible parmi 1 lignes du mois ouvert (Februar 2027) — noms lus : [\"T4-MA-STORNO\"]",
-        "lohn_geste_sans_mesure": "aucune ligne « P- » disponible dans le mois ouvert pour jouer le geste d'écriture réelle (①②③) — MODE NORMAL interdit d'écrire sur un salarié réel ; fabriquer un salarié de paie complet (Grundlohn + Schicht du mois) est un SCÉNARIO, hors du périmètre fixé par Wilfrid le 04.09 (10h20). L'écran, le bouton (présence pour master, absence pour Einsatzleitung) restent MESURÉS ci-dessus.",
+        "lohn_geste_sans_mesure": "aucune ligne « P- » disponible dans le mois ouvert pour jouer le geste d'écriture réelle (①②③) — MODE NORMAL interdit d'écrire sur un salarié réel ; fabriquer un salarié de paie complet (Grundlohn + Schicht du mois) est un SCÉNARIO, hors du périmètre fixé par le propriétaire le 04.09 (10h20). L'écran, le bouton (présence pour master, absence pour Einsatzleitung) restent MESURÉS ci-dessus.",
         "mois_clos_trouve": {
           "reculs": 4,
           "moisClosLabel": "August 2026",
@@ -259,7 +259,7 @@
   "anmeldung_im_fenster": {
     "ja": true,
     "code": "ja",
-    "grund": "couloir « MESLNLOHN2 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "grund": "couloir « MESLNLOHN2 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de le propriétaire n'est pas touche (K-1715 §2)",
     "karte": "carte de couloir « MESLNLOHN2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T13:15:24.778Z (session copiee : non)",
     "versucht": true,
     "geste": "angemeldet",

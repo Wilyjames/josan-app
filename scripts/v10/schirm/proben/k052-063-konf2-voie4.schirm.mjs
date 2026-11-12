@@ -3,8 +3,8 @@
 //  (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json),
 //  territoire « phase1-3 · verwaltung, documents & berichte ».
 //
-//  ORDRE DE WILFRID (05.09, 19 h 30) : retester A L'ECRAN, meme les
-//  correctifs deja verts. ORDRE DE WILFRID (05.09, 09 h 05) : la boite des
+//  ORDRE DE LE PROPRIÉTAIRE (05.09, 19 h 30) : retester A L'ECRAN, meme les
+//  correctifs deja verts. ORDRE DE LE PROPRIÉTAIRE (05.09, 09 h 05) : la boite des
 //  Berichte recus (tri/filtre/recherche, "gelesen von <nom> le <date>",
 //  piece jointe, droit `berichte_lesen`).
 //
@@ -172,7 +172,7 @@ export const probe = {
   nom: "k052-063-konf2-voie4",
   braucht: "sitzung",
   origine: "KORREKTUREN-REGISTER.json K052..K063 — territoire verwaltung/documents/berichte "
-    + "(ordre de Wilfrid 05.09 09h05 : boite des Berichte recus, piece jointe, gelesen von, "
+    + "(ordre de le propriétaire 05.09 09h05 : boite des Berichte recus, piece jointe, gelesen von, "
     + "droit berichte_lesen ; ordre du 05.09 19h30 : retester a l'ecran, meme les correctifs deja verts)",
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });

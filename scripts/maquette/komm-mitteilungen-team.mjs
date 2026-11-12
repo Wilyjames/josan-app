@@ -1,4 +1,4 @@
-// 09.11.2026 · KOMM-11 — ORDRE DE WILFRID 08.11 23:52Z : « Mitteilungen löschen partout… Team le remplace » ; AUDIT DE PARITÉ d'A (09.11) :
+// 09.11.2026 · KOMM-11 — ORDRE DE LE PROPRIÉTAIRE 08.11 23:52Z : « Mitteilungen löschen partout… Team le remplace » ; AUDIT DE PARITÉ d'A (09.11) :
 // rien ne se perd — la file des Anfragen (réponse sur place), le Baustellen-Chat (DispoChatFaeden), le Posteingang des Abteilungen
 // (DispoPosteingang), les Nachrichten MA↔Dispo (MsgsView) et le Schwarzes Brett (création) vivent dans Team › Anfragen, rubrique du rail.
 // Le banc (app locale, ?dev=dispo&welt=komm, Geschäftsführung) :

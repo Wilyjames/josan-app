@@ -165,7 +165,7 @@ try {
   const resultat = {
     schema: "sim5-korrektur-lohn-scenario15-v2", ligne: "KORREKTUR-LOHN", konto: "p-rolle-lohn",
     niveau_preuve: "BROWSER_STAGING", staging: STAGING, t0: new Date().toISOString(),
-    ordre: "d2 (25.10) sur ordre de Wilfrid : mesurer le module Lohn contre le Grand scénario n°15, docs/ANFORDERUNGEN-WORTLAUT.md:3178",
+    ordre: "d2 (25.10) sur ordre de le propriétaire : mesurer le module Lohn contre le Grand scénario n°15, docs/ANFORDERUNGEN-WORTLAUT.md:3178",
     tete_annoncee_par_la_coordination: "5dacd70bd (train 12 + hotfix)",
     correction_de_ma_premiere_passe: "la passe 05 a mesuré /lohnmonat (écran legacy LOHN-GRUNDLAGE, sans détail) ; les lignes du scénario vivent sur /lohnauto, écran à onglets. Ce n'était pas un écart de l'app : c'était ma mauvaise porte.",
     arrivee: arr, tete,

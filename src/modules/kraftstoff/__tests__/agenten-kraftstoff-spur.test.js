@@ -42,7 +42,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 /** Le lecteur REEL de l ecran Verlauf, filtre sur le domaine du module. */
@@ -56,7 +56,7 @@ function formGeprueft(e, aktion) {
   expect(e.domaene, "le domaine du module").toBe("kraftstoff");
   expect(e.aktion).toBe(aktion);
   expect(e.ts, "sans horodatage").toMatch(/^\d{4}-\d{2}-\d{2}T/);
-  expect(e.akteur, "sans auteur").toBe("Wilfrid");
+  expect(e.akteur, "sans auteur").toBe("le propriétaire");
   expect(e.rolle, "sans role — le cahier exige utilisateur ET role").toBe("Administrator");
   expect(e.ref, "sans reference d objet").toBeTruthy();
 }
@@ -119,7 +119,7 @@ describe("SPUR · kraftstoff — le geste du Mitarbeiter laisse sa ligne", () =>
     async () => {
       const { beleg } = await kraftstoffRepository.tankbelegDirektAnlegen({
         dateiId: "f-postfach", belegBetrag: 88.5, note: "Aral A61",
-        akteur: "Wilfrid", von: "2026-09-01", bis: "2026-09-02" });
+        akteur: "le propriétaire", von: "2026-09-01", bis: "2026-09-02" });
 
       const e = await eintragVon("tankbeleg_direkt_angelegt", beleg.id);
       formGeprueft(e, "tankbeleg_direkt_angelegt");
@@ -127,7 +127,7 @@ describe("SPUR · kraftstoff — le geste du Mitarbeiter laisse sa ligne", () =>
       expect(e.nachher).toBe("eingereicht");
       expect(e.details.betrag).toBe("88,50 €");
       expect(e.details.quelle).toBe("postfach");
-      expect(e.details.wer, "qui a depose la piece").toBe("Wilfrid");
+      expect(e.details.wer, "qui a depose la piece").toBe("le propriétaire");
       expect(e.dateien).toContain("f-postfach");
     });
 });
@@ -152,12 +152,12 @@ describe("SPUR · kraftstoff — la relance, le fil et la proposition de retenue
     async () => {
       const { tx } = await bisZumFehlendenBeleg();
       await kraftstoffRepository.chatSenden({ transaktionId: tx.id, von: "kraftstoff",
-        name: "Wilfrid", text: "Abweichung von 10 € — bitte den zweiten Bon nachreichen." });
+        name: "le propriétaire", text: "Abweichung von 10 € — bitte den zweiten Bon nachreichen." });
 
       const e = await eintragVon("nachricht_gesendet", tx.id);
       formGeprueft(e, "nachricht_gesendet");
       expect(e.details.von).toBe("kraftstoff");
-      expect(e.details.name).toBe("Wilfrid");
+      expect(e.details.name).toBe("le propriétaire");
       expect(e.details.auszug, "l extrait qui dit de quoi on parlait")
         .toContain("bitte den zweiten Bon nachreichen");
       expect(e.details.mitarbeiter, "…et a qui").toBe(ANNA.id);

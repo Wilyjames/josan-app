@@ -12,7 +12,7 @@
 //
 //  POURQUOI L'ÉCRAN OUVRE OÙ IL OUVRE : la barre des mois ne porte que les
 //  mois qui comptent une Schicht planifiée, et l'atterrissage suit les
-//  données. Wilfrid l'a vu de lui-même le 02.09 (« ca spingen d aout a
+//  données. le propriétaire l'a vu de lui-même le 02.09 (« ca spingen d aout a
 //  decembre ») et a tranché — K-1417 : le mois COURANT y entre TOUJOURS. Il
 //  n'a jamais été tranché que l'écran ouvre sur AOÛT : une sonde qui compte
 //  là-dessus compte sur un hasard.

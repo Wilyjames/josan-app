@@ -3,7 +3,7 @@
 // HOTFIX-TEAM-CSS/RAPPORT.md (branche de travail m2/hotfix-team-css-1111).
 // ROUGE VOULU : pour un profil SANS bande Kommunikation (Statistiker, Kraftstoff, Fuhrpark, Material, LN, Projektmanager), la Kopfleiste du Dispo est quand même posée en absolu, sans fond, encre ivoire, PAR-DESSUS Team : recherche, cloche et sortie blanc sur blanc, sur l'en-tête du fil — à verdir par HOTFIX-TEAM-CSS/2-dispoteam-kopfleiste-ohne-bande.patch (src/modules/dispoteam/komm/kommRahmen.css l. 70–76)
 // ============================================================
-//  HOTFIX-TEAM-CSS-2 (Wilfrid, 11.11.2026, capture : trois boutons ronds presque invisibles en haut à droite) —
+//  HOTFIX-TEAM-CSS-2 (le propriétaire, 11.11.2026, capture : trois boutons ronds presque invisibles en haut à droite) —
 //  banc NAVIGATEUR (Chromium, Vite), scène browser/kopfleiste.jsx (coque + feuilles réelles, aucun réseau).
 //  Vu dans l'app (build de prod local, monde de banc, 1900×980, hors Vollbild) : pour 6 profils sur 15, `.zentrale`
 //  n'existe pas ; `.mainbar` = 1742,0,158×57 en absolu, fond transparent, sur `#komm-maquette` (qui commence à y = 0).

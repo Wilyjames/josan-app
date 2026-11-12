@@ -1,6 +1,6 @@
 // ============================================================
 //  05.11.2026 · TUTORIAL INTÉGRÉ, PHASE 2 — la feuille de l'amorce et de la
-//  visite sur place (modules/tutorial-integriert/). Ordre de Wilfrid : « un
+//  visite sur place (modules/tutorial-integriert/). Ordre de le propriétaire : « un
 //  tutoriel qui vit sur chaque écran et qui peut être activable sur chaque
 //  écran ».
 //  ① L'AMORCE prend la forme de ses voisines de la barre (cloche, loupe) :

@@ -1,5 +1,5 @@
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « le circuit Unterkunft qui commence du
+//  26.10.2026 · ORDRE DE LE PROPRIÉTAIRE — « le circuit Unterkunft qui commence du
 //  plan … doit être optimisé ». MESURÉ en démo : une décision festgehalten
 //  depuis le plan sonne pour TROIS profils (`UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER`
 //  = unterkunft, verwaltung, einsatzleiter) — mais les trois avis portaient le

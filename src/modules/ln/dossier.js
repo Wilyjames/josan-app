@@ -18,7 +18,7 @@
 //  le jour où la porte s'ouvrira. `statusBekannt()` est cette promesse, et
 //  son banc la tient.
 //
-//  LES TROIS MENSONGES QUE CE FICHIER REFUSE (Wilfrid, update 11) :
+//  LES TROIS MENSONGES QUE CE FICHIER REFUSE (le propriétaire, update 11) :
 //    · « un brouillon jamais envoyé n'est pas `eingereicht` » ;
 //    · « un document envoyé n'est pas `akzeptiert` » — et donc `planX` ne
 //      fabrique plus d'`akzeptiert` : la croix du plan dit « le bureau a vu
@@ -73,7 +73,7 @@ export const LN_STATUS_ALT = ["angefordert", "eingereicht", "abgelehnt", "akzept
 /**
  *  Libellé allemand, couleur de la maison, pictogramme, et la PHRASE qui dit
  *  ce que l'état affirme. La phrase n'est pas décorative : c'est elle qui
- *  empêche le contresens que Wilfrid nomme (« envoyé » lu comme « accepté »).
+ *  empêche le contresens que le propriétaire nomme (« envoyé » lu comme « accepté »).
  *  `endgueltig` : l'état ne se quitte plus sans une reprise motivée.
  *  `zaehltAlsErledigt` : le Nachweis n'est plus dû (la bannière se tait).
  */
@@ -190,7 +190,7 @@ export function uebergangErlaubt(von, nach) {
 // ------------------------------------------------------------
 /**
  *  L'état v2 étendu d'un rec, pour le DOSSIER. Trois différences avec
- *  `mapStatus` (logic.js), et chacune répond à une phrase de Wilfrid :
+ *  `mapStatus` (logic.js), et chacune répond à une phrase de le propriétaire :
  *
  *   ① `planX` NE FABRIQUE PLUS D'`akzeptiert`. `mapStatus` rend
  *      « akzeptiert » dès que la croix du plan est posée et qu'aucun rec

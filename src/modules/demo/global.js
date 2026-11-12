@@ -98,7 +98,7 @@ export async function globalDemoAktivieren(akteur, rolle) {   // QCM F9 / FEHLER
   //  réelle pendant que le drapeau SERVEUR dit « démo » (c'est le défaut A7,
   //  refermé plus bas dans `globalDemoDeaktivieren`).
   // ============================================================
-  // 03.09.2026 — WILFRID TRANCHE (Q2). Le second clic NE REFAIT RIEN tant que
+  // 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q2). Le second clic NE REFAIT RIEN tant que
   // le drapeau DURABLE dit deja « aktiv » : la demo en cours continue, ce qui a
   // ete saisi dedans survit, et une seule trace part au journal reel. Le
   // drapeau lu est celui du SERVEUR, pas le local : c est lui qui dit ce que
@@ -274,7 +274,7 @@ export async function globalDemoDeaktivieren(akteur, rolle) {
   nurMaster(rolle);
   // ============================================================
   //  R25 A6/A13 (03.09.2026, batterie) — ÉTEINDRE DEUX FOIS ÉCRIVAIT DEUX
-  //  FOIS DANS LE VERLAUF RÉEL. L'allumage est idempotent depuis Q2 (Wilfrid,
+  //  FOIS DANS LE VERLAUF RÉEL. L'allumage est idempotent depuis Q2 (le propriétaire,
   //  03.09) ; l'extinction ne l'était pas. Deux masters qui éteignent en même
   //  temps, ou un seul qui reclique sur un écran lent, posaient DEUX lignes
   //  `demo_global_aus` pour une seule extinction, et le `von`/`ts` du drapeau
@@ -678,7 +678,7 @@ export async function werksReset(akteur, rolle, grund) {
       + "Ein nur teilweise geleerter Verlauf bliebe in einem Betrieb stehen, der sich neu nennt.");
   }
 
-  // 1bis) Q44 (Wilfrid, 02.09) : « tout ce que j'ai mis fictivement pour tester
+  // 1bis) Q44 (le propriétaire, 02.09) : « tout ce que j'ai mis fictivement pour tester
   //  doit être effacé » (Wortlaut 41) — le monde démo part avec.
   //  R25 A10 (03.09.2026, batterie) — CE MÉNAGE ÉTAIT LE DERNIER, IL DOIT ÊTRE
   //  LE PREMIER. `demoRaumLeeren` atteint les blobs `demo:file:*`,
@@ -777,7 +777,7 @@ export async function werksReset(akteur, rolle, grund) {
   //  12.09.2026 — LE CARNET À SOUCHES DES DOCUMENTATIONS : SES LIGNES PARTENT,
   //  SON COMPTEUR RESTE (Wortlaut n°217 ②).
   //
-  //  LA DÉCISION DE WILFRID, et sa raison : « un compteur remis à zéro
+  //  LA DÉCISION DE LE PROPRIÉTAIRE, et sa raison : « un compteur remis à zéro
   //  redistribue un numéro déjà parti sur du papier, et une documentation
   //  remise à un client, à un assureur ou à une administration se retrouve
   //  avec un second exemplaire portant le même numéro. Cela ne se rattrape pas
@@ -806,7 +806,7 @@ export async function werksReset(akteur, rolle, grund) {
   //  (KOMPLETT_LEEREN). Un numéro d'AKTE sort de la maison sur une Checkliste,
   //  une Kontrolle ou un LNW ; un compteur remis à zéro en redistribuerait un
   //  déjà parti.
-  // 12.09.2026 — DECISION DE WILFRID : « les forfaits de couts restent, les
+  // 12.09.2026 — DECISION DE LE PROPRIÉTAIRE : « les forfaits de couts restent, les
   //  factures et les depenses partent ». Le tiroir des finances etait jusqu'ici
   //  vide EN ENTIER, et la grille des forfaits partait avec le reste — non
   //  parce qu'on l'avait juge, mais parce qu'elle partageait un tiroir avec des
@@ -962,7 +962,7 @@ export async function werksReset(akteur, rolle, grund) {
 //  `logEreignis`-Türen). Die Reihenfolge ist gewollt:
 //    1. nur der Master (`nurMaster`);
 //    2. eine LAUFENDE Demo bleibt unberührt — wer zweimal klickt, zerstört
-//       nichts (Q2, Wilfrid 03.09.2026);
+//       nichts (Q2, le propriétaire 03.09.2026);
 //    3. erst DANN diese Sperre, also vor jeder Fotografie.
 //  Eine schon laufende Demo wird damit nie durch eine Umstellung des
 //  Lesewegs abgewürgt; sie wird nur nicht NEU eingeschaltet.

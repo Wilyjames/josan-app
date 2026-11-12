@@ -222,7 +222,7 @@ describe("n°190 · KETTE — les compteurs et les listes voient enfin la même 
   it("⑬ ⭐ les appelants qui CALCULENT n'ont pas été touchés", () => {
     // Zahlen-Cockpit (1692/1697) et Verlauf (8642) appellent sans options.
     expect(CODE.includes("computeWeek(w).net/60"), "le Zahlen-Cockpit").toBe(true);
-    // n°321 (21.08) puis 22.10.2026, ORDRE DE WILFRID (15 h 05, volet 3 du
+    // n°321 (21.08) puis 22.10.2026, ORDRE DE LE PROPRIÉTAIRE (15 h 05, volet 3 du
     // chantier ISTZEITEN) — CE PIN A ÉTÉ AJUSTÉ DEUX FOIS, ET SON INTENTION
     // EST INTACTE. Il épinglait `computeWeek(w).perMA[name]`, puis
     // `perMA[namensSchluessel(name)]` (l'espace finale du n°321). Depuis le

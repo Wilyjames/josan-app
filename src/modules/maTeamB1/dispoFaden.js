@@ -55,7 +55,7 @@ export function aendernGeste(msgs, setMsgs, fn) {
 }
 
 // rev-mateam (P007-4) : hors ligne, le message est GARDÉ et partira plus tard — le toast ne promet pas « sieht es sofort »
-// (texte TRANCHÉ selon la recommandation du parcours 007, délégation de Wilfrid du 10.11). Même forme que GESENDET_AN_STELLE.
+// (texte TRANCHÉ selon la recommandation du parcours 007, délégation de le propriétaire du 10.11). Même forme que GESENDET_AN_STELLE.
 export const GESPEICHERT_OFFLINE = "Gespeichert ({thema}) — wird gesendet, sobald wieder Netz da ist";
 export const offline = (nav = typeof navigator !== "undefined" ? navigator : null) => !!nav && nav.onLine === false;
 // t-mateam · PR-ma-c-02 (11.11) : setMsgs de l'hôte rend le verdict de state:msgs (App.jsx, W1-f).

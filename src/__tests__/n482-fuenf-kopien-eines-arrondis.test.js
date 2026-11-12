@@ -42,7 +42,7 @@
 //  sur 1 440 720 (0,756 %) étaient dans ce cas, tous d'un centime, tous au
 //  détriment du salarié.
 //
-//  TRANCHÉ PAR WILFRID (sa règle du 21 h 12 : « la paie est exacte au centime ;
+//  TRANCHÉ PAR LE PROPRIÉTAIRE (sa règle du 21 h 12 : « la paie est exacte au centime ;
 //  toute différence, même d'un centime, est un écart, jamais arrondie dans
 //  l'autre sens » ; décision portée au §0 bis le 22.10 à 21 h 57) : `rund2`
 //  applique sa règle écrite, le bruit binaire nettoyé avant l'arrondi.

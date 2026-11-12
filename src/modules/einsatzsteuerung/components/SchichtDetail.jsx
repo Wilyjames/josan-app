@@ -141,7 +141,7 @@ export default function SchichtDetail({
   // plan (`day.ap`) : « Noch kein Kontakt hinterlegt » se lisait sous une
   // Schicht qui en portait un. Il se montre ici, en lecture, avec sa source.
   planAp = "",
-  // 01.10.2026 · Wilfrid : « il doit avoir l espace pour le Anummer ». La
+  // 01.10.2026 · le propriétaire : « il doit avoir l espace pour le Anummer ». La
   // porte du jour : l'A-Nummer saisie ici s'écrit dans `day.anr`.
   onAnrAendern, onKundeAendern, kundenNamen = [],
   // PHASE C · 29.09.2026 (clause 219) — la cle du chantier, `${week.tag}|${bi}`,
@@ -497,7 +497,7 @@ export default function SchichtDetail({
       </div>
 
       {/* ---------------- EIGENTUM DER MASSNAHME ----------------
-          01.10.2026 · Wilfrid : « quand on choisi eigentum der maßnahme ca ne
+          01.10.2026 · le propriétaire : « quand on choisi eigentum der maßnahme ca ne
           fnctionne pas » et « si le eigentum der maßnahme est josan...tout doit
           aller chez josan ( personal , material , leistung usw..) si c est une
           fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place ».

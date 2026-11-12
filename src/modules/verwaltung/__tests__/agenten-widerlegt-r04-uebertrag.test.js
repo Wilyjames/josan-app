@@ -5,7 +5,7 @@
 //
 //  MOTIF DU REFUS (rendu a la LECTURE) : « le compte SANS jahr n'est pas
 //  atteignable — aucune porte ne peut poser un `uebertrag > 0` sans `jahr` ».
-//  Wilfrid n'accepte plus un verdict lu. On ESSAIE donc, par les DEUX portes
+//  le propriétaire n'accepte plus un verdict lu. On ESSAIE donc, par les DEUX portes
 //  reelles qui touchent un compte d'Urlaub, sur le magasin memoire :
 //    · `verwaltungRepository.urlaubSpeichern` — la saisie manuelle ;
 //    · `verwaltungRepository.urlaubVerbuchen` — le decompte automatique d'un

@@ -36,7 +36,7 @@ describe("speichern — ajout & édition", () => {
     await expect(fuhrparkRepository.speichern({ kennzeichen: "gg-js  42", typ: "bus" }))
       .rejects.toThrow(/bereits vergeben/);
     // édition de soi-même : ok, et la Zuordnung existante est conservée
-    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // P1-033 (décision le propriétaire 07.08) : la Zuordnung exige un permis
     // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
     await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });

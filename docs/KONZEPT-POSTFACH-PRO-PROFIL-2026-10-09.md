@@ -1,6 +1,6 @@
 # KONZEPT Un Postfach par profil, les extensions du Datencenter
 
-Version du 09.10.2026, 1 h 30, écrite par la coordination sur l'ordre de Wilfrid (clauses 523 ③, 524 et 525). Les capacités décrites ci-dessous sont des propositions de conception ; rien n'est en ligne tant qu'un lot ne l'a pas posé et qu'une chaîne ne l'a pas déployé.
+Version du 09.10.2026, 1 h 30, écrite par la coordination sur l'ordre de le propriétaire (clauses 523 ③, 524 et 525). Les capacités décrites ci-dessous sont des propositions de conception ; rien n'est en ligne tant qu'un lot ne l'a pas posé et qu'une chaîne ne l'a pas déployé.
 
 ## 0 Le Wortlaut qui fait foi
 
@@ -115,7 +115,7 @@ La cloche de la maison (notifications, push) reste le canal de l'instant : « il
 
 Chaque lot est petit : il déclare des sources, il n'écrit pas d'écran de boîte.
 
-## 8 Les questions à trancher par Wilfrid, en QCM
+## 8 Les questions à trancher par le propriétaire, en QCM
 
 1. La place du Postfach dans chaque profil.
    a) Première entrée du menu du profil, avec le compteur « zu erledigen » (recommandé).
@@ -145,7 +145,7 @@ Chaque lot est petit : il déclare des sources, il n'écrit pas d'écran de boî
 
 7. L'ordre des lots après Kraftstoff et Material.
    a) Lohn, Unterkunft, Fuhrpark, Verwaltung, Dispo, QM (recommandé : la paie d'abord, c'est le mois qui presse).
-   b) Un autre ordre, que Wilfrid donne.
+   b) Un autre ordre, que le propriétaire donne.
 
 8. Le Lohn-Postfach et les demandes « qui touchent la paie ». Mesuré par la fenêtre QM : rien dans le dépôt ne marque une demande comme touchant la paie ; le calcul de la paie ne lit que les demandes approuvées de type Urlaub et Krank (antragTage, règle n°111).
    a) Urlaub et Krank seulement, tant qu'un Antrag ne porte pas une marque « lohnwirksam » décidée par la paie (recommandé : rien n'entre dans la boîte de la paie que personne n'a décidé).

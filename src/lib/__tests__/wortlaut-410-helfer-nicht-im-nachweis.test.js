@@ -5,7 +5,7 @@
 //  « dans le leistungsnachweis la fonction Helfer ( correspondant a arbeiter
 //  (arb) ne doit jamais entrer ou etre note...le mitarbeiter qui est arbeiter
 //  ou helfer ne doit pas sortir dansle leistungsnachweis..son payement est
-//  deja pauschal et n est plus taxer.. » (Wilfrid, 07.10.2026).
+//  deja pauschal et n est plus taxer.. » (le propriétaire, 07.10.2026).
 //
 //  Ce que ce banc défend : la règle se juge sur le CODE (200, 225), pas sur un
 //  libellé ; elle l'emporte sur la lettre posée à la main ; la ligne exclue ne

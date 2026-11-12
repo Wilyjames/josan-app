@@ -1,7 +1,7 @@
 // ============================================================
 //  04.09.2026, ronde ABC — BANC DE CONSTRUCTION · UNTERKUNFT
 //
-//  ① DÉCISION C1 DE WILFRID — L'OCCUPATION SE COMPTE PAR LIT ET PAR NUIT.
+//  ① DÉCISION C1 DE LE PROPRIÉTAIRE — L'OCCUPATION SE COMPTE PAR LIT ET PAR NUIT.
 //     Le module comptait des PLACES (`plaetze`, un nombre) : « six places »
 //     ne dit pas QUI dort où. Les lits se nomment désormais (B1…Bn par
 //     défaut, ou les noms de la maison), et une Belegung dit sur lequel elle

@@ -3,12 +3,12 @@
 //  05.09.2026 · SZENARIO S52 — « Rückzahlung, Lohnart 2000 und der
 //  geschlossene Monat » (docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md).
 //
-//  06.09.2026 — CE BANC A ÉTÉ REPOINTÉ PAR LA DÉCISION 2 DE WILFRID.
+//  06.09.2026 — CE BANC A ÉTÉ REPOINTÉ PAR LA DÉCISION 2 DE LE PROPRIÉTAIRE.
 //
 //  Le cahier de S52 réclame « 2 postes 2000, deux transactions, deux motifs,
 //  jamais fondues en une », et sa signature d'échec dit « les deux retenues
 //  se fondent en une ligne 2000 sans motif distinguable ». La passe du 05.09
-//  a lu cela comme une exigence du FICHIER DATEV et l'y a câblée. Or Wilfrid
+//  a lu cela comme une exigence du FICHIER DATEV et l'y a câblée. Or le propriétaire
 //  avait tranché la même question le matin même, sur S30 :
 //
 //    « 2 · Lohnart 2000 unique au DATEV — UNE LIGNE, doctrine n°113 tient ;

@@ -1,5 +1,5 @@
 -- 07.11.2026 · coordinateur A — Notschalter des rappels MA serveur (D4) RALLUMÉ.
--- Décision Wilfrid 07.11 ~06:50Z : « oui rallumer ». Posé APRÈS les migrations mae
+-- Décision le propriétaire 07.11 ~06:50Z : « oui rallumer ». Posé APRÈS les migrations mae
 -- 20261106120600 / 20261106150200 (posées sous « aus ») et leur relecture.
 -- Idempotent ; ne touche aucune autre clé de read_from ; aucun DELETE.
 do $$

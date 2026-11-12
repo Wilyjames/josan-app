@@ -1,6 +1,6 @@
 // ============================================================
 //  MA-13 · 09.11.2026 — LE TEXTE D'UN MESSAGE DE TEAM MA, RENDU EN REACT (jamais en HTML).
-//  Wilfrid, sur sa capture du fil « Disposition · Allgemein » au bureau : « ça a l'air vraiment
+//  le propriétaire, sur sa capture du fil « Disposition · Allgemein » au bureau : « ça a l'air vraiment
 //  très très touffu ». C'était le plan de semaine de la Dispo, en texte brut de téléphone.
 //
 //  Ce composant prend ce texte tel qu'il arrive et l'habille :

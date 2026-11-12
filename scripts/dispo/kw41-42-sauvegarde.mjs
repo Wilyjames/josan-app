@@ -1,7 +1,7 @@
 // ============================================================
 //  LE PAS 1 DE LA CLAUSE 377 — LA SAUVEGARDE, AVANT TOUT LE RESTE.
 //
-//  « on supprime mais avant on sauvegarde » (Wilfrid, 07.10.2026). Ce script
+//  « on supprime mais avant on sauvegarde » (le propriétaire, 07.10.2026). Ce script
 //  est le « avant ». Il lit l'état d'un monde pour les deux semaines du 05.10
 //  et du 12.10, l'écrit dans un fichier daté hors de l'application, le RELIT
 //  depuis ce fichier et compte ce qu'il a relu. Une sauvegarde qu'on n'a pas
@@ -257,7 +257,7 @@ async function main() {
   console.log(JSON.stringify({ welt, sauvegarde: ziel, wochen: zeilen, probleme }, null, 2));
   console.log([
     "",
-    "LA SIGNATURE DE CHAQUE SEMAINE, qui décide de la forme de la question à Wilfrid :",
+    "LA SIGNATURE DE CHAQUE SEMAINE, qui décide de la forme de la question à le propriétaire :",
     ...zeilen.map((z) => z.kaesten == null
       ? `  · ${z.tag} : pas de semaine à juger (${z.stand})`
       : `  · ${z.tag} : ${z.kaestenMitIdentifikator} Kasten sur ${z.kaesten} portent un identifiant Mitarbeiter — ${z.vonDerDispoUnberuehrt ? "personne n'a travaillé dans l'écran sur cette semaine" : "quelqu'un a travaillé dans l'écran : à montrer nommément"}`),

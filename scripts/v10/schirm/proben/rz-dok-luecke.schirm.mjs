@@ -2,7 +2,7 @@
 //  VT2609 · LE GAP À L'ÉCRAN — la Dokumentation face au concept du 12.09.2026.
 //  (lecture seule ; aucune écriture au monde, aucun téléchargement)
 //
-//  ORDRE DE WILFRID (12.09.2026, vers 1 h) : « tu devais pas vérifier le gap
+//  ORDRE DE LE PROPRIÉTAIRE (12.09.2026, vers 1 h) : « tu devais pas vérifier le gap
 //  à l'écran ? ». Le concept validé (docs/KONZEPT-DOKUMENTATION-2026-09-12.md,
 //  quinze décisions suivies sur recommandation, Wortlaut 195 et 197) décrit le
 //  livre de bord de chaque Abteilung. Cette recette LIT ce que l'écran

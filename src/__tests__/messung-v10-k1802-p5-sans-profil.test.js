@@ -14,7 +14,7 @@
 //  LE FAIT REPARE (04.09, correcteur d'instrument) : P5 fabrique son
 //  couloir `PORTE-P5 --ohne-sitzung` (profil-couloir.mjs) et le passe en
 //  --profil. La session ne se COPIE pas — le refresh_token du maitre de
-//  Wilfrid reste intact (K-1715) — elle NAIT dans la fenetre : schirm
+//  le propriétaire reste intact (K-1715) — elle NAIT dans la fenetre : schirm
 //  voit une carte de couloir `sitzung_kopiert:false` et un coffre pose,
 //  ouvre une fenetre REELLE (K-1787 : headless ne lit pas le
 //  presse-papiers de Windows) et colle le coffre.

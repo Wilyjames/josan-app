@@ -428,7 +428,7 @@ describe("⑥ pourquoi la contre-épreuve passe par le contrôle et non par un d
   });
 
   it("marquer l'exemplaire valable « ungültig » ferme — le Bahnarzt nomme la fonction (10.11.2026), un autre Pflicht n'en nomme aucune", () => {
-    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (le propriétaire), mot pour mot : « La fonction SAS et
     // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
     // doit pas être un facteur bloquant pour ces trois fonctions-là. »
     // Le Bahnarzt (AUSNAHME_TYP), rendu « ungültig », ferme toujours le Sipo, mais en le NOMMANT, et il laisse passer

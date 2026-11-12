@@ -67,7 +67,7 @@ describe("H3 backup · sans filet, la restauration s'arrête", () => {
     photo.keys["state:projekte"] = [{ id: "pr0", name: "P-PRJ-ALT" }];
     VERWEIGERT = VOR_WIEDERHERSTELLUNG_KEY;
     GESCHRIEBEN = [];
-    const e = await backupWiederherstellen(photo, { rolle: "master", wer: "Wilfrid Nya" }).then(() => null, (x) => x);
+    const e = await backupWiederherstellen(photo, { rolle: "master", wer: "le propriétaire" }).then(() => null, (x) => x);
     expect(e, "la restauration s'arrête").toBeTruthy();
     expect(typeof WIEDERHERSTELLUNG_OHNE_RUECKWEG, "le refus est exporté").toBe("string");
     expect(String(e && e.message)).toContain(WIEDERHERSTELLUNG_OHNE_RUECKWEG);
@@ -79,14 +79,14 @@ describe("H3 backup · sans filet, la restauration s'arrête", () => {
   it("② seconde confirmation explicite (`ohneRueckweg: true`) → elle passe, et la perte est nommée comme avant", async () => {
     const photo = await sammleBackup();
     VERWEIGERT = VOR_WIEDERHERSTELLUNG_KEY;
-    const r = await backupWiederherstellen(photo, { rolle: "master", wer: "Wilfrid Nya", ohneRueckweg: true });
+    const r = await backupWiederherstellen(photo, { rolle: "master", wer: "le propriétaire", ohneRueckweg: true });
     expect(r.geschrieben).toBeGreaterThan(0);
     expect(r.rueckwegVerloren).toBeTruthy();
-    expect((await verlorenerRueckweg() || {}).wer).toBe("Wilfrid Nya");
+    expect((await verlorenerRueckweg() || {}).wer).toBe("le propriétaire");
   });
   it("③ témoin : le filet se pose → la restauration passe, sans rien demander de plus", async () => {
     const photo = await sammleBackup();
-    const r = await backupWiederherstellen(photo, { rolle: "master", wer: "Wilfrid Nya" });
+    const r = await backupWiederherstellen(photo, { rolle: "master", wer: "le propriétaire" });
     expect(r.geschrieben).toBeGreaterThan(0);
     expect(r.rueckwegVerloren).toBe(null);
     expect(await vorWiederherstellungBackup()).toBeTruthy();
@@ -94,13 +94,13 @@ describe("H3 backup · sans filet, la restauration s'arrête", () => {
   it("④ tour 2 : une pose NEUVE coupée en route laisse le filet d'AVANT entier — le retour précédent reste, et le refus dit vrai", async () => {
     const photo1 = await sammleBackup();
     photo1.keys["state:projekte"] = [{ id: "pr0", name: "P-PRJ-ALT" }];
-    await backupWiederherstellen(photo1, { rolle: "master", wer: "Wilfrid Nya" });   // filet 1 = la maison d'origine (pr1)
+    await backupWiederherstellen(photo1, { rolle: "master", wer: "le propriétaire" });   // filet 1 = la maison d'origine (pr1)
     const filet1 = await vorWiederherstellungVoll();
     expect(filet1.keys["state:projekte"]).toEqual([{ id: "pr1", name: "P-PRJ-KASSEL-OST" }]);
     const photo2 = await sammleBackup();
     const teile = JSON.parse(LAGER.get(VOR_WIEDERHERSTELLUNG_KEY)).teile;   // le DERNIER morceau du filet neuf est refusé : tous les autres sont déjà écrits
     VERWEIGERT = (k) => k.startsWith("backup:vor_wiederherstellung:") && k !== VOR_WIEDERHERSTELLUNG_KEY && k.endsWith(":t:" + teile[teile.length - 1]);
-    const e = await backupWiederherstellen(photo2, { rolle: "master", wer: "Wilfrid Nya" }).then(() => null, (x) => x);
+    const e = await backupWiederherstellen(photo2, { rolle: "master", wer: "le propriétaire" }).then(() => null, (x) => x);
     expect(String(e && e.message)).toContain(WIEDERHERSTELLUNG_OHNE_RUECKWEG);
     VERWEIGERT = null;
     const filet = await vorWiederherstellungVoll();
@@ -111,11 +111,11 @@ describe("H3 backup · sans filet, la restauration s'arrête", () => {
   it("④ bis : l'INDEX neuf est refusé — l'ancien index nomme encore des morceaux intacts (on ne vide qu'APRÈS la bascule)", async () => {
     const photo1 = await sammleBackup();
     photo1.keys["state:projekte"] = [{ id: "pr0", name: "P-PRJ-ALT" }];
-    await backupWiederherstellen(photo1, { rolle: "master", wer: "Wilfrid Nya" });
+    await backupWiederherstellen(photo1, { rolle: "master", wer: "le propriétaire" });
     const filet1 = await vorWiederherstellungVoll();
     const photo2 = await sammleBackup();
     VERWEIGERT = VOR_WIEDERHERSTELLUNG_KEY;
-    const e = await backupWiederherstellen(photo2, { rolle: "master", wer: "Wilfrid Nya" }).then(() => null, (x) => x);
+    const e = await backupWiederherstellen(photo2, { rolle: "master", wer: "le propriétaire" }).then(() => null, (x) => x);
     expect(String(e && e.message)).toContain(WIEDERHERSTELLUNG_OHNE_RUECKWEG);
     VERWEIGERT = null;
     expect((await vorWiederherstellungVoll()).keys).toEqual(filet1.keys);
@@ -126,7 +126,7 @@ describe("H3 backup · sans filet, la restauration s'arrête", () => {
     delete MEM["state:projekte"];                 // ce poste ne l'a jamais écrite : pas de copie
     KAPUTT_LESEN.add("state:projekte");
     GESCHRIEBEN = [];
-    const e = await backupWiederherstellen(photo, { rolle: "master", wer: "Wilfrid Nya" }).then(() => null, (x) => x);
+    const e = await backupWiederherstellen(photo, { rolle: "master", wer: "le propriétaire" }).then(() => null, (x) => x);
     expect(String(e && e.message)).toContain(WIEDERHERSTELLUNG_OHNE_RUECKWEG);
     expect(String(e && e.message)).toMatch(/nicht vollständig lesbar \(state:projekte\)/);
     expect(GESCHRIEBEN.filter((k) => k === "state:projekte" || k === "plan:week:KW38" || k === "plan:index"), "rien de la maison").toEqual([]);
@@ -138,43 +138,43 @@ describe("H3 backup · sans filet, la restauration s'arrête", () => {
     for (const k of Object.keys(MEM)) if (k.startsWith("backup:")) delete MEM[k];
     const alt = await vorWiederherstellungVoll();
     expect(alt.keys["state:projekte"]).toEqual([{ id: "pr9", name: "P-PRJ-FORME-T1" }]);
-    await backupWiederherstellen(await sammleBackup(), { rolle: "master", wer: "Wilfrid Nya" });
+    await backupWiederherstellen(await sammleBackup(), { rolle: "master", wer: "le propriétaire" });
     expect(LAGER.get("backup:vor_wiederherstellung:t:state:projekte"), "le morceau d'avant est vidé après la bascule (ce faux magasin garde « null »)").toBe("null");
     expect((await vorWiederherstellungVoll()).keys["state:projekte"]).toEqual([{ id: "pr1", name: "P-PRJ-KASSEL-OST" }]);
   });
   it("⑦ le BALAYEUR : les morceaux d'une pose coupée ne restent pas au serveur après la pose suivante", async () => {
-    await backupWiederherstellen(await sammleBackup(), { rolle: "master", wer: "Wilfrid Nya" });
+    await backupWiederherstellen(await sammleBackup(), { rolle: "master", wer: "le propriétaire" });
     const teile = JSON.parse(LAGER.get(VOR_WIEDERHERSTELLUNG_KEY)).teile;
     VERWEIGERT = (k) => k.startsWith("backup:vor_wiederherstellung:g:") && k.endsWith(":t:" + teile[teile.length - 1]);
-    await backupWiederherstellen(await sammleBackup(), { rolle: "master", wer: "Wilfrid Nya" }).catch(() => null);
+    await backupWiederherstellen(await sammleBackup(), { rolle: "master", wer: "le propriétaire" }).catch(() => null);
     VERWEIGERT = null;
     const gens = () => new Set([...LAGER].filter(([k, v]) => k.startsWith("backup:vor_wiederherstellung:g:") && v != null && v !== "null").map(([k]) => k).map((k) => k.split(":")[3]));
     expect(gens().size, "la pose coupée a laissé des orphelins").toBe(2);
-    await backupWiederherstellen(await sammleBackup(), { rolle: "master", wer: "Wilfrid Nya" });
+    await backupWiederherstellen(await sammleBackup(), { rolle: "master", wer: "le propriétaire" });
     const gen = JSON.parse(LAGER.get(VOR_WIEDERHERSTELLUNG_KEY)).gen;
     expect([...gens()], "une seule génération reste : celle que l'index nomme").toEqual([gen]);
   });
   it("⑧ photo CREUSE puis seconde confirmation : la restauration passe, et AUCUN retour n'est offert (ni vers le filet d'avant, ni un retour qui effacerait)", async () => {
-    await backupWiederherstellen(await sammleBackup(), { rolle: "master", wer: "Wilfrid Nya" });   // un filet d'avant existe
+    await backupWiederherstellen(await sammleBackup(), { rolle: "master", wer: "le propriétaire" });   // un filet d'avant existe
     expect(await vorWiederherstellungBackup()).toBeTruthy();
     const photo = await sammleBackup();
     photo.keys["state:projekte"] = [{ id: "pr0", name: "P-PRJ-ALT" }];
     delete MEM["state:projekte"]; KAPUTT_LESEN.add("state:projekte");
-    const r = await backupWiederherstellen(photo, { rolle: "master", wer: "Wilfrid Nya", ohneRueckweg: true });
+    const r = await backupWiederherstellen(photo, { rolle: "master", wer: "le propriétaire", ohneRueckweg: true });
     KAPUTT_LESEN.clear();
     expect(r.rueckwegVerloren, "la perte est nommée").toBeTruthy();
     expect(await vorWiederherstellungBackup(), "aucun index : aucun retour n'est offert").toBe(null);
-    const e = await letzteWiederherstellungRueckgaengig({ wer: "Wilfrid Nya", grund: "Bank", rolle: "master" }).then(() => null, (x) => x);
+    const e = await letzteWiederherstellungRueckgaengig({ wer: "le propriétaire", grund: "Bank", rolle: "master" }).then(() => null, (x) => x);
     expect(e, "le retour refuse").toBeTruthy();
     expect(JSON.parse(LAGER.get("state:projekte")), "rien n'est effacé").toEqual([{ id: "pr0", name: "P-PRJ-ALT" }]);
   });
   it("⑧ l'index d'avant ne tombe pas : la restauration sans filet ne passe pas non plus, rien n'est écrit", async () => {
-    await backupWiederherstellen(await sammleBackup(), { rolle: "master", wer: "Wilfrid Nya" });
+    await backupWiederherstellen(await sammleBackup(), { rolle: "master", wer: "le propriétaire" });
     const photo = await sammleBackup();
     photo.keys["state:projekte"] = [{ id: "pr0", name: "P-PRJ-ALT" }];
     VERWEIGERT = (k) => k.startsWith("backup:vor_wiederherstellung");   // ni morceau neuf ni index
     GESCHRIEBEN = [];
-    const e = await backupWiederherstellen(photo, { rolle: "master", wer: "Wilfrid Nya", ohneRueckweg: true }).then(() => null, (x) => x);
+    const e = await backupWiederherstellen(photo, { rolle: "master", wer: "le propriétaire", ohneRueckweg: true }).then(() => null, (x) => x);
     VERWEIGERT = null;
     expect(e, "refusé").toBeTruthy();
     expect(GESCHRIEBEN.filter((k) => k === "state:projekte"), "rien de la maison").toEqual([]);

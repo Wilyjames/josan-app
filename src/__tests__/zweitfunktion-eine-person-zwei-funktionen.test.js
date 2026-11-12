@@ -1,7 +1,7 @@
 // ============================================================
 //  17.09.2026 — ZWEITFUNKTION : une personne, deux fonctions le même jour.
 //
-//  Décision de Wilfrid (17.09.2026), mot pour mot : « ein Feld „Zweitfunktion"
+//  Décision de le propriétaire (17.09.2026), mot pour mot : « ein Feld „Zweitfunktion"
 //  an der Planzeile. Wochenplan und Nachweis zeigen dann „300 SAS / 250 BAE".
 //  Für den Lohn zählt nur die erste » ; et, du 16.09 : « c'est 1 personne
 //  qui a 2 fonctions en même temps ». La Dispo écrivait « SAS/BAE ».

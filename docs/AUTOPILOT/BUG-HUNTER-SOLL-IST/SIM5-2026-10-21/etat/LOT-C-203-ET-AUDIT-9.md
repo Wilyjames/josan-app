@@ -159,7 +159,7 @@ quelque chose » serait toucher un module non attribué sans défaut à réparer
 
 1. l'outil `couverture-wortlaut.mjs` branché sur `kompiliere({ schreiben:
    false })`, une seule source — je le fais tout de suite ;
-2. **A14** : toujours en attente du mot de Wilfrid, parce que bâtir le
+2. **A14** : toujours en attente du mot de le propriétaire, parce que bâtir le
    handler absent du `.ckl-box` est une fonctionnalité neuve et non la
    réparation d'un défaut nommé. Je lui ai reposé la question.
 3. ma suite complète (train 2 + la correction 203) tourne encore ; je
@@ -170,7 +170,7 @@ quelque chose » serait toucher un module non attribué sans défaut à réparer
 Ta spec : « la case `.ckl-box` de la Baustellen-Checkliste doit se cocher :
 un gestionnaire, le Verlauf, 5 langues ». J'ai lu avant d'écrire, et cette
 case n'est pas un oubli : **son inertie est une décision, écrite à trois
-niveaux, dont un de la main de Wilfrid.**
+niveaux, dont un de la main de le propriétaire.**
 
 **① Le code le dit**, `projekte/components/Checkliste.jsx` l. 164 :
 
@@ -222,7 +222,7 @@ renseigner, **il ne devine pas** ».
 corrigée là-dessus pour 203, et j'ai pris 203 sans attendre. A14 est
 différente : **la livrer reviendrait à renverser une phrase du Wortlaut en
 supprimant le banc qui la garde.** Ni toi ni moi ne pouvons ouvrir ça. Il
-faut le mot de Wilfrid, et une question posée droit :
+faut le mot de le propriétaire, et une question posée droit :
 
 > « La case OK de la Baustellen-Checkliste doit-elle pouvoir être cochée DANS
 > l'app par la personne qui a fait le contrôle sur place (avec son nom, la
@@ -239,5 +239,5 @@ Si sa réponse est « sur le papier », alors A14 n'est pas un défaut : c'est
 une observation juste (la case ne se coche pas) avec une conclusion fausse,
 et elle se classe comme telle.
 
-Je l'ai posée à Wilfrid. En attendant je ne touche ni au composant, ni au
+Je l'ai posée à le propriétaire. En attendant je ne touche ni au composant, ni au
 banc, ni à la note.

@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · UN MONTANT NE SE COMPARE JAMAIS PAR `includes`.
 //
-//  12.09.2026, ordre de Wilfrid : « corrige tout les erreus au fur et a mesure ».
+//  12.09.2026, ordre de le propriétaire : « corrige tout les erreus au fur et a mesure ».
 //
 //  CE QUE LA MESURE A TROUVÉ. Au rejeu du 29.09, l'Anfrage nr 22 de M07 rendait
 //  BLOCKED « l'Anfrage n'a pas été déposée ». Sa carte, relue à l'écran, disait :

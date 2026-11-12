@@ -155,7 +155,7 @@ expliquent la même mesure, construis le cas qui les sépare.
 
 ```
 <invariants priorite="absolue">
-  I1  Jamais creer de compte, jamais saisir d'identifiant — ni ceux de Wilfrid,
+  I1  Jamais creer de compte, jamais saisir d'identifiant — ni ceux de le propriétaire,
       ni d'autres. Session perdue -> le dire et attendre, ne pas maquiller
       l'attente en resultat.
   I2  Les comptes Disposition sont de vraies personnes : ne rien reinitialiser,
@@ -172,7 +172,7 @@ expliquent la même mesure, construis le cas qui les sépare.
       reellement atterri.
   I9  Une lecon deja ecrite ne protege que si on la relit : avant chaque axe,
       relire les entrees du journal marquees LECON.
-  I10 Pas de sous-agent, pas de workflow, sauf demande explicite de Wilfrid.
+  I10 Pas de sous-agent, pas de workflow, sauf demande explicite de le propriétaire.
 </invariants>
 
 <discipline-ecriture>
@@ -690,7 +690,7 @@ posé · l'effet sur plan, Lohn, Nachweis · la notification.
 Pose un congé.
 
 Teste : le solde · le refus avec motif · le congé à cheval sur deux mois · la
-remise à zéro au 30.03 (tranché par Wilfrid 17.08) · un jour ne compte jamais deux fois.
+remise à zéro au 30.03 (tranché par le propriétaire 17.08) · un jour ne compte jamais deux fois.
 
 ---
 
@@ -1019,7 +1019,7 @@ fait établi (refus), l'absent est une lacune de dossier (dit, avec l'endroit
 où compléter).
 
 > GLOSE CADUQUE (28.08.2026) : la parenthese « absent = dit, pas refus »
-> etait une glose de campagne, pas une phrase de Wilfrid. Sa decision du
+> etait une glose de campagne, pas une phrase de le propriétaire. Sa decision du
 > 26.08 (« Q16)a », Wortlaut 170) confirme celle du 07.08 : L ABSENT
 > REFUSE COMME LE PERIME, au Fuhrpark ET a la Fahrgemeinschaft, la porte
 > nommant la lacune et l endroit ou completer. Executee au n°347.

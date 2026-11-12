@@ -20,7 +20,7 @@ App.jsx = 22520 lignes à chaque commit (on remplace, on n'insère pas).
 
 ### Décisions tranchées (PROTOCOLE §5)
 - **P055-F1 sans le wagon M1.c-antraege** : `antraegeZuEntscheiden` (m1/c-antraege-1111 @5a8f506388) n'est pas au train. Je pose la formule avec les exports déjà au train (kannBearbeiten, antragOffen, useSonstigeAntraege), pour que mon wagon ne dépende pas de l'ordre des trains.
-- **Sonstige comptés par `antragOffen`** (et non par antragWartetAufEntscheidung) : n°69 (antraege/logic.js l.85-102, Wilfrid « c'est une erreur ») dit qu'un Vorschuss genehmigt attend encore sa retenue et qu'un Tausch genehmigt attend son inscription. Écart signalé à M1.c-antraege (bus …2sye).
+- **Sonstige comptés par `antragOffen`** (et non par antragWartetAufEntscheidung) : n°69 (antraege/logic.js l.85-102, le propriétaire « c'est une erreur ») dit qu'un Vorschuss genehmigt attend encore sa retenue et qu'un Tausch genehmigt attend son inscription. Écart signalé à M1.c-antraege (bus …2sye).
 - **La pastille ne se réduit pas** (tranché M1.chef-routeurs, bus …lo28) : la part state:antraege reste au droit « voir ». On ne fait qu'AJOUTER `sonstigeOffen`. Aucun interrupteur nécessaire : rien n'est retiré.
 - **openA inchangé** : épinglé mot pour mot par r32-abwesenheit-eine-wirkung et menue-pastillen-stichtag-0411 (au train). Le banc .rouge P025-F4 du parcours exige une autre forme (sonstige DANS openA) : les épingles du train priment, sa copie est retirée. La **Lage** (l.5683, épinglée par design-0311/lage-real ; le Lot C la réécrit et déplace l'épingle en d2a4ee2d95) recevra les sonstige avec le Lot C (openAEnt), à l'étape 2.
 - **P095-F4** : date formatée en ligne, sans nom extérieur. Le banc 095 joue le corps de `antragAblehnen` seul.

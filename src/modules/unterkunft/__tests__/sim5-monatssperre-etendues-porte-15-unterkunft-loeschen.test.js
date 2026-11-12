@@ -13,7 +13,7 @@
 //  caché (fix/MONATSSPERRE-ETENDUES.md, porte ⑮, « Ce que je n'ai pas
 //  élargi ») : une maison SANS séjour dont un mois clos relit le repli
 //  `kostenMonat` (porte ⑭) partait — c'était la clause ⑥ de ce banc, qui
-//  MESURAIT ce comportement. DÉCISION DE WILFRID, 23.10.2026 (« décide selon
+//  MESURAIT ce comportement. DÉCISION DE LE PROPRIÉTAIRE, 23.10.2026 (« décide selon
 //  ton vorschlag », tranchée par la coordination, campagne SIM5 lot T6-U,
 //  volet A) : on interdit aussi. L'esprit de la porte est « le Soll d'un mois
 //  clos ne bouge pas en silence » ; si la suppression change ce qu'un mois

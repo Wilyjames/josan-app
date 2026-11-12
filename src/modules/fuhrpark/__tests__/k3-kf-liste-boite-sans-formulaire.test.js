@@ -1,4 +1,4 @@
-// K3 · 06.11.2026 — la boîte qui défile de la liste Fuhrpark (Wilfrid : « 48 véhicules ne
+// K3 · 06.11.2026 — la boîte qui défile de la liste Fuhrpark (le propriétaire : « 48 véhicules ne
 // doivent plus allonger la page ») ne doit JAMAIS enfermer le formulaire véhicule
 // (FuhrparkBereich.jsx : le formulaire s'ouvre DANS .kf-liste, en création comme en édition ;
 // en boîte, « Fahrzeug speichern » sortait de la vue), ni une liste `.ganz`
@@ -22,7 +22,7 @@ describe("K3 · Fuhrpark : la boîte de .kf-liste épargne le formulaire et .gan
   const R = regles(REFONTE_FUHRPARK_CSS);
   const enBoite = R.flatMap((r) => (boite(r.decl) ? visantListe(r.sel) : []));
 
-  it("① la liste des véhicules est bien en boîte (la demande de Wilfrid tient)", () => {
+  it("① la liste des véhicules est bien en boîte (la demande de le propriétaire tient)", () => {
     expect(enBoite.length).toBeGreaterThan(0);
   });
   it("② aucune règle de boîte n'atteint une .kf-liste qui porte le formulaire véhicule", () => {

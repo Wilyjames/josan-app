@@ -129,7 +129,7 @@ comme « checkpoint d'exercice séparé de FIN-* ; ne pas les additionner au
 contrôle financier ». BASE et C-EXTENSION ne s'additionnent pas non plus :
 C-EXTENSION est l'état APRÈS extension, pas un supplément à ajouter à BASE.
 
-Repères de Wilfrid, retrouvés tels quels dans la mesure au moteur :
+Repères de le propriétaire, retrouvés tels quels dans la mesure au moteur :
 BASE `GROSS-ALL` = 98000 ct = **980 €** pour `PAID-MINUTES` = 2880 min = **48 h**,
 `COMPANY-RESULT` = 26000 ct = **260 €** ; après extension C,
 `FINAL-GROSS-ALL` = 102600 ct = **1 026 €** pour 3000 min = **50 h**,

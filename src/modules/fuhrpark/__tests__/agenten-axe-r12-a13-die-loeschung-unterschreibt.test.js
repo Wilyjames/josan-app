@@ -114,7 +114,7 @@ describe("R12 · A13 — la suppression du vehicule signe de sa propre main", ()
   });
 
   it("⑥ le protocole SIGNE porte le nom du signataire, pas la session", async () => {
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
     await fuhrparkRepository.protokollAnlegen({
       fahrzeugId: "F1", maId: "MA-EINS", maName: "Anna", art: "rueckgabe",
       km: 180000, tank: "voll", zustand: "gut", unterschriftId: "sig-1",

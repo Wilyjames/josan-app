@@ -70,7 +70,7 @@ describe("R20 · le cycle Organisation ecrit sans laisser de trace", () => {
     });
     const ok = await koordinationRepository.todoOrganisationAkzeptieren({ id: t.id });
     expect(ok.organisationStatus).toBe("akzeptiert");
-    // Q34, tranchee par Wilfrid le 02.09.2026 : la porte REFUSE une
+    // Q34, tranchee par le propriétaire le 02.09.2026 : la porte REFUSE une
     // re-proposition sur une organisation acceptee tant qu'elle n'est pas
     // retiree explicitement — et le refus dit son motif. L'assertion suit
     // la regle retenue : le banc mesurait les deux issues possibles

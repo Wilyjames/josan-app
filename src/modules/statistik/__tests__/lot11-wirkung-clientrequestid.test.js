@@ -6,7 +6,7 @@
 //  `seriellesRepository`) ou un rejeu ajoutaient une SECONDE ligne
 //  « Korrektur » au verlauf — ou, pour une première mesure, refusaient le
 //  second envoi comme une correction sans motif. Décision (coordinateur,
-//  délégation de Wilfrid) : clé d'envoi `clientRequestId`, l'idiome de la
+//  délégation de le propriétaire) : clé d'envoi `clientRequestId`, l'idiome de la
 //  maison ; le second appel rend le résultat du premier sans rien ajouter.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";

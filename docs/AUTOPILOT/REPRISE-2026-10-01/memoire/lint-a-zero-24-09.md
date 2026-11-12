@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-**Ordre de Wilfrid, 24.09.2026 : « corrige tout, tout doit etre vert ».**
+**Ordre de le propriétaire, 24.09.2026 : « corrige tout, tout doit etre vert ».**
 Fait, commit `b313d75a`. `npx eslint .` ne dit plus rien du tout. Suite
 complete sur ce code : 20 790 verts / 20 795, 4 sautes.
 

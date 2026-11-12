@@ -1,5 +1,5 @@
 // ============================================================
-//  SIM5-2026-10-21 · S1-BUREAU · NOUVELLE PRIORITE (Wilfrid, 22.10 14h30
+//  SIM5-2026-10-21 · S1-BUREAU · NOUVELLE PRIORITE (le propriétaire, 22.10 14h30
 //  relayee par la coordination) : « insister dans les tests sur les Urlaub,
 //  absences et leur impact dans le Lohn — cree des semis qui testent cela ».
 //

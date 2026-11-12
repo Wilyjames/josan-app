@@ -85,7 +85,7 @@ import { ausstandStempel, neuZurueckgehalten, haltGrundSatz } from "../../../lib
 
 
 /** Le mot du bandeau — celui du n°410-suite, inchangé depuis le 02.09. */
-// 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
+// 14.10.2026, le propriétaire : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
 const MOT_SITZUNG = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.";
 /** La VRAIE session morte, telle que le serveur l'a rendue le 22.08 (n°339). */
 const ERR_ABGELAUFEN = {

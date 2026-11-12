@@ -1,6 +1,6 @@
 // ============================================================
 //  BLOC BE · LA FENETRE DE LA SEQUENCE FINALE, VUE DES LOTS QUI NE SONT PAS
-//  master NI verwaltung (24.09.2026, ordre de Wilfrid « fais tout pour avoir
+//  master NI verwaltung (24.09.2026, ordre de le propriétaire « fais tout pour avoir
 //  100 % » ; levee du 23.09 de l ordre du 13.09, staging SEULEMENT).
 //
 //  Ce fichier ne joue aucune ancre (un fichier qui commence par `_` n est pas

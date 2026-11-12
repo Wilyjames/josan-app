@@ -13,7 +13,7 @@
 //  pas divergeer en silence. C'est la seule protection contre la quatrième
 //  copie d'un même calcul.
 //
-//  RIEN NE REFUSE AVANT WILFRID, ET C'EST ÉCRIT DANS LE CODE. La porte a un
+//  RIEN NE REFUSE AVANT LE PROPRIÉTAIRE, ET C'EST ÉCRIT DANS LE CODE. La porte a un
 //  interrupteur (`torAktiv`) dont le défaut n'est pas « vrai » : tant qu'il
 //  n'est pas posé, chaque constat dur sort en `hinweis` et jamais en
 //  `verweigert`. L'app se comporte donc exactement comme aujourd'hui, et le
@@ -277,7 +277,7 @@ export function arbzgMessung(woche, name, vorwoche = null, { einsaetze = null } 
   //  qu'elle ne l'etait nulle part : l'audit decrivait l'imputation au jour
   //  de debut comme la seconde moitie de S032-3, et je n'avais pas voulu
   //  trancher en silence (« inventer une regle legale sans l'ecrire est ce
-  //  que ce lot combat »). Wilfrid m'a rendu la main en demandant la tranche
+  //  que ce lot combat »). le propriétaire m'a rendu la main en demandant la tranche
   //  ET son motif. Le motif est une MESURE, pas une opinion : couper les
   //  minutes a 00:00 rend un poste long INVISIBLE au plafond de dix heures.
   //
@@ -522,7 +522,7 @@ export function arbzgPruefung({
   // ③ Le repos, sur TOUTE lacune dont ce jour est un BORD — celle qui le
   //    precede, et celle qui en PART.
   //
-  //    TRANCHE Q1 du 16.10.2026, posee par Wilfrid et portee par la
+  //    TRANCHE Q1 du 16.10.2026, posee par le propriétaire et portee par la
   //    coordination. Jusqu'ici la porte ne lisait que `l.tag`, le jour
   //    d'ARRIVEE : un jour dont la Schicht du soir ne laisse qu'une heure de
   //    repos passait « frei », alors qu'il est la MOITIE d'une infraction.

@@ -64,7 +64,7 @@ export function ordneNachIndex(idx, weeks) {
 }
 
 // ============================================================
-//  05.09.2026 · DÉCISION 25 DE WILFRID — « Semaine courante absente du
+//  05.09.2026 · DÉCISION 25 DE LE PROPRIÉTAIRE — « Semaine courante absente du
 //  plan (S99/S100) : CRÉER LA SEMAINE COURANTE ET Y SAUTER. »
 //
 //  CE QUI ÉTAIT MESURÉ, et c'est un constat de code autant que d'écran. Le

@@ -50,7 +50,7 @@ describe("PLAN · A13 — la trace de ce qui est retire", () => {
   });
 
   it("SAIN — meldeEntfernt documente la cascade quand la Schicht etait confirmee", () => {
-    // 03.09.2026 — WILFRID TRANCHE (renvoi (b) de la vague 3) : ON PREVIENT
+    // 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (renvoi (b) de la vague 3) : ON PREVIENT
     // PAR IDENTIFIANT, PLUS PAR NOM. `meldeEntfernt` prend un 5e argument
     // (`altId`) et `maByName` n'est plus qu'un repli pour les cellules
     // historiques sans `maId`. Le banc epinglait la forme d'AVANT ; il

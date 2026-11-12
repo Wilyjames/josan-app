@@ -84,7 +84,7 @@ describe("S076-5 — une semaine sans aucun Einsatz garde une hauteur reelle", (
 });
 
 // S076-6 est REFUSE, et le motif est dans le code (planBild.js, rubrique du
-// lieu) : l'omission de la route sur l'image est une decision de Wilfrid du
+// lieu) : l'omission de la route sur l'image est une decision de le propriétaire du
 // 12.10.2026, tenue par le banc `plan-als-bild` (« ni l'image ni sa legende
 // ne portent d'URL »). Le banc ci-dessous ne fait que CONSTATER la decision,
 // pour qu'une relecture future ne la reprenne pas pour un oubli.

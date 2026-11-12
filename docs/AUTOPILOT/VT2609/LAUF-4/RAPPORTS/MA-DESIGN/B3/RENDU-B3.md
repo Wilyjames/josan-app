@@ -1,4 +1,4 @@
-# RENDU B3 — Tank + Material (palette Wilfrid) — branche claude/ma-design-b3, coque f34eb327dd fusionnée (une fois)
+# RENDU B3 — Tank + Material (palette le propriétaire) — branche claude/ma-design-b3, coque f34eb327dd fusionnée (une fois)
 
 ## Mesures brutes (ecart-baender.cjs ; STRICT · TOL3 · BANDES+TOL3) — images : rendu-app-*, rendu-palette-*, rendu-ecart-*
 | écran | 390 px | bureau (×1/1,083) |

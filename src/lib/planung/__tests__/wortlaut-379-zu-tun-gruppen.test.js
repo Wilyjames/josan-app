@@ -1,6 +1,6 @@
 // ============================================================
 //  07.10.2026 · Wortlaut 379 — la liste « Zu tun » du Planungsassistent reste
-//  confortable même longue. Le cas de la capture de Wilfrid : seize points,
+//  confortable même longue. Le cas de la capture de le propriétaire : seize points,
 //  dont treize postes ouverts sur deux Baustellen le mardi 13.10.
 // ============================================================
 import { describe, it, expect } from "vitest";

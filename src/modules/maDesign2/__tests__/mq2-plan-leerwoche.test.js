@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11 · MA-DESIGN-2c — Wilfrid en prod (via A 08.11 23:53Z) : la semaine SANS Einsatz montrait une carte seule puis
+//  09.11 · MA-DESIGN-2c — le propriétaire en prod (via A 08.11 23:53Z) : la semaine SANS Einsatz montrait une carte seule puis
 //  un grand vide (« c'est trop moche »). Elle reste une SEMAINE :
 //   ① source : résumé court (Leer, en forme compacte quand LeerKw donne la KW) (« KW n · keine Einsätze », « Meine Verfügbarkeit » vers le Profil), les 7 jours au
 //      dessin des jours libres du Plan (mx-pd free), aujourd'hui marqué (td), l'absence, la Verfügbarkeit du Profil

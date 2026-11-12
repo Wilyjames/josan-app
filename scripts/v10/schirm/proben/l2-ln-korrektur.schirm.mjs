@@ -31,7 +31,7 @@
 //  « Verwerfen », qui vide la Map. « Änderungen speichern », « Senden »,
 //  « Zurück an Manager » et les telechargements ne sont JAMAIS cliques.
 //
-//  CE QU ELLE NE JUGE PAS. Cinq points de L2 sont des decisions de Wilfrid
+//  CE QU ELLE NE JUGE PAS. Cinq points de L2 sont des decisions de le propriétaire
 //  et ne se tranchent pas a l ecran : le mot « konform », la Blockschrift de
 //  l Auftraggeber, l Ablage hors Gate Sweep, le fil M1, le n° 12. Si la
 //  sonde les croise, elle les RELEVE en mesure et ne rend aucun verdict.
@@ -141,8 +141,8 @@ const MESURE_KORREKTUR = `(() => {
     zurueck_an_manager: [...document.querySelectorAll('[data-anker="dokument.zurueck-an-manager"]')]
       .map((b) => ({ texte: (b.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 50),
         off: !!b.disabled, titre: (b.getAttribute("title") || "").slice(0, 160), boite: boite(b) })),
-    // Les cinq points qui appartiennent a Wilfrid : releves, jamais juges.
-    decisions_de_wilfrid: {
+    // Les cinq points qui appartiennent a le propriétaire : releves, jamais juges.
+    decisions_de_proprietaire: {
       konform: /konform/i.test(document.body.textContent || ""),
       blockschrift: /Blockschrift/i.test(document.body.textContent || ""),
     },
@@ -334,7 +334,7 @@ export const probe = {
         + " document : 263 ⑥ n a pas d objet ici. Ce n est pas un vert — il se peut que ce document ne soit pas"
         + " dans l etat qui l offre, et c est ce qu il faut aller voir.");
     }
-    // Les cinq points de Wilfrid : releves, jamais juges.
-    o.mesure("l2_decisions_de_wilfrid", fin.decisions_de_wilfrid);
+    // Les cinq points de le propriétaire : releves, jamais juges.
+    o.mesure("l2_decisions_de_proprietaire", fin.decisions_de_proprietaire);
   },
 };

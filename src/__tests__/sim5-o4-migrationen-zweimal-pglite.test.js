@@ -36,7 +36,7 @@
 //  CE QUE CE BANC NE DIT PAS. Il tourne sur PGlite, donc sur le schéma, pas
 //  sur le staging ni sur la production : il prouve qu'une migration se rejoue
 //  et ne touche aucun droit, PAS qu'elle est sans effet sur des données
-//  réelles. Et il ne rejoue PAS les cinq migrations de Wilfrid qui précèdent
+//  réelles. Et il ne rejoue PAS les cinq migrations de le propriétaire qui précèdent
 //  sur cette branche (20261016*, 20261018*) : elles ne sont pas de moi, je
 //  n'en réponds pas, et les rejouer pour conclure sur leur compte serait
 //  parler à sa place.

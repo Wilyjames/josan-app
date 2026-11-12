@@ -2,7 +2,7 @@
 //  R2 — app:stammdaten FACE À LA TABLE mitarbeiter : le côté que le journal
 //  dit le plus récent fait foi, l'autre le reçoit par la porte de l'app
 //  (stammdaten_fiche_schreiben, CAS par fiche_version ; ou le blob, CAS sur
-//  sa version). Indécidable : mis de côté pour Wilfrid. Les fiches sans nom
+//  sa version). Indécidable : mis de côté pour le propriétaire. Les fiches sans nom
 //  ne sont pas sautées. Décision : src/lib/reparatur/r2Stammdaten.js.
 //  Les VALEURS ne s'impriment pas (données personnelles) : ids et champs.
 //

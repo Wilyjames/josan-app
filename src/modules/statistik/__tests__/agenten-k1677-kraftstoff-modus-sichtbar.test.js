@@ -1,6 +1,6 @@
 // ============================================================
 //  03.09.2026 · K-1677 — REJEU FONCTIONNEL : « aucun écran ne lit
-//  `fuelModus` ». Le constat avait été rendu EN LISANT le code ; Wilfrid
+//  `fuelModus` ». Le constat avait été rendu EN LISANT le code ; le propriétaire
 //  n'accepte plus un verdict sans test exécuté. Ce banc tente donc de
 //  PRODUIRE l'état dénoncé avec les portes réelles de l'app.
 //

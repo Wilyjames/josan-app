@@ -643,7 +643,7 @@
    "src/modules/antraege/hooks.js:45"
   ],
   "modul": "antraege",
-  "constat": "aucun appelant d'écran trouvé dans tout src/ (recherche élargie) — le hook useSonstigeAntraege l'exporte (hooks.js:45), rien ne l'invoque. Même famille que les 33 « sans ancre », mais hors du périmètre figé par Wilfrid : signalé, non reclassé."
+  "constat": "aucun appelant d'écran trouvé dans tout src/ (recherche élargie) — le hook useSonstigeAntraege l'exporte (hooks.js:45), rien ne l'invoque. Même famille que les 33 « sans ancre », mais hors du périmètre figé par le propriétaire : signalé, non reclassé."
  },
  "sonstigeAntraegeRepository.antragWiederherstellen": {
   "etat": "CHAINE_NON_RESOLUE",

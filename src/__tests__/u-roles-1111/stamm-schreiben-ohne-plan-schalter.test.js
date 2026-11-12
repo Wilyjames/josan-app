@@ -2,7 +2,7 @@
 //  U-ROLES 11.11.2026 · P029 / P030 — STAMMDATEN : LESEN FÜR DEN, DER NUR DEN
 //  PLAN SCHREIBT. HINTER EINEM SCHALTER, STANDARD AUS.
 //
-//  roles.js l.279 (Wilfrid, §0 bis) : « le einsatzleiter doit pouvoir voir les
+//  roles.js l.279 (le propriétaire, §0 bis) : « le einsatzleiter doit pouvoir voir les
 //  stammdaten » — LECTURE ; die Schrift des Registers bleibt beim Bereich
 //  « verwaltung ». `stammGruppeDarf` (l.966) gab die Gruppen « stamm » und
 //  « mitarbeiter » aber jedem, der den `plan` schreibt.

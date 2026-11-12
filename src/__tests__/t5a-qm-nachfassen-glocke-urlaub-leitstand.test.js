@@ -2,7 +2,7 @@
 //  TRAIN 5 · VOLET KRAFTSTOFF/QM — LE NACHFASSEN QUI ATTEINT LE DECIDEUR.
 //  23.10.2026
 //
-//  L ORDRE DE WILFRID : « le QM lit les Tankanfragen et les Urlaub et ne
+//  L ORDRE DE LE PROPRIÉTAIRE : « le QM lit les Tankanfragen et les Urlaub et ne
 //  decide RIEN, il POINTE ce qui traine (Nachfassen) ».
 //
 //  CE QUI EXISTAIT, MESURE AVANT D ECRIRE (base 7334b6b6e) :

@@ -21,7 +21,7 @@
 //  mentir en l'attendant. L'écriture réelle reste à l'ouverture de la fiche.
 //
 //  CE QUI EST MESURÉ ICI, jamais supposé :
-//   ① le cas de Wilfrid : Anspruch 24, congé 28.12.2026 → 08.01.2027 ; en 2027
+//   ① le cas de le propriétaire : Anspruch 24, congé 28.12.2026 → 08.01.2027 ; en 2027
 //     le solde affiché vaut 18 AVANT que la fiche n'ait été ouverte une fois.
 //   ② la lecture n'ÉCRIT rien : ni le compte du magasin, ni une ligne de
 //     Verlauf — cent affichages ne font pas un fait.
@@ -54,7 +54,7 @@ beforeEach(() => {
 const spurenFuer = async (maId) =>
   (await verlaufListe("verwaltung")).filter((e) => JSON.stringify(e).includes(maId));
 
-/** Le compte de Wilfrid, construit par les VRAIES portes du dépôt : compte
+/** Le compte de le propriétaire, construit par les VRAIES portes du dépôt : compte
  *  2026 ouvert avec le droit du contrat, congé 28.12 → 08.01 décompté. */
 async function kontoDesFalls(maId) {
   await verwaltungRepository.urlaubSpeichern(maId, { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2026 }, "Verwaltung");
@@ -64,7 +64,7 @@ async function kontoDesFalls(maId) {
 }
 
 // ============================================================
-//  ① LE CAS DE WILFRID — SANS OUVRIR LA FICHE
+//  ① LE CAS DE LE PROPRIÉTAIRE — SANS OUVRIR LA FICHE
 // ============================================================
 describe("Q22 affichage · le tableau général dit 18 avant toute ouverture de fiche", () => {
   it("Anspruch 24, congé 28.12.2026→08.01.2027 : en 2027 le solde AFFICHÉ vaut 18", async () => {

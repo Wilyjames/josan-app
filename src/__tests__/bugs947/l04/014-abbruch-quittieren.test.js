@@ -24,7 +24,7 @@ import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 const COUPURE = {
   ts: "2026-10-14T08:12:00.000Z", schluessel: "state:fileindex",
   geschrieben: 12, verbleibend: 3, gesamt: 15, erstelltAm: "2026-10-13T22:00:00.000Z",
-  welt: "demo", wer: "Wilfrid Nya", meldung: "Kollision (veraltet): state:fileindex",
+  welt: "demo", wer: "le propriétaire", meldung: "Kollision (veraltet): state:fileindex",
 };
 
 beforeEach(async () => {
@@ -49,9 +49,9 @@ describe("BUGS-947 L04 · 014 · l accuse de lecture se signe, et n efface pas l
   });
 
   it("② sans acteur nomme, c est la personne de la session qui signe", async () => {
-    setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Administrator" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
     await wiederherstellungAbbruchQuittieren();
-    expect((await quittierterAbbruch()).quittiert.wer).toBe("Wilfrid Nya");
+    expect((await quittierterAbbruch()).quittiert.wer).toBe("le propriétaire");
   });
 
   it("③ il ne REFUSE rien et ne reclame aucun motif : une lecture n est pas une garde", async () => {

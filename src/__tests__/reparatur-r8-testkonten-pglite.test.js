@@ -74,8 +74,8 @@ beforeAll(async () => {
   for (const f of migrationsListe()) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
-  await roh("insert into auth.users (id, email) values ($1, 'wilfrid@probe.invalid')", [MASTER]);
-  await roh("insert into public.profiles (id, email, role, drole, aktiv) values ($1, 'wilfrid@probe.invalid', 'disposition', 'master', true)", [MASTER]);
+  await roh("insert into auth.users (id, email) values ($1, 'proprietaire@probe.invalid')", [MASTER]);
+  await roh("insert into public.profiles (id, email, role, drole, aktiv) values ($1, 'proprietaire@probe.invalid', 'disposition', 'master', true)", [MASTER]);
   await roh("insert into public.mitarbeiter (name, source_key) values ('Probe Fiche', 'R8-FICHE')");
   for (const p of P) {
     await roh("insert into auth.users (id, email) values ($1, $2)", [id(p.n), p.mail]);
@@ -101,8 +101,8 @@ describe("R8 · lectures", () => {
     const r = await jouer(["--welt=prod", "--erwartet=3"]);
     expect(r.code, r.text).toBe(0);
     expect(r.text).toContain("à archiver : 3");
-    expect(r.text).toContain("communs master/chefin (exclus, geste de Wilfrid) : 2");
-    expect(r.text).toContain("liés à une fiche (exclus, décision de Wilfrid) : 1");
+    expect(r.text).toContain("communs master/chefin (exclus, geste de le propriétaire) : 2");
+    expect(r.text).toContain("liés à une fiche (exclus, décision de le propriétaire) : 1");
     expect(r.text).not.toMatch(/@josan-test\.invalid|@probe\.invalid/);
     expect(await aktiv()).toEqual(vor);
     const plan = r8Plan({ konten: await sql(null, R8_ABFRAGEN.konten), bindungen: await sql(null, R8_ABFRAGEN.bindungen) });

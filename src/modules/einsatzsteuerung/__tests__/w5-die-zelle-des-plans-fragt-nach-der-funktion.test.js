@@ -112,7 +112,7 @@ describe("② la conduite de la liste ainsi demandée (Wortlaut 372 + 259)", () 
   const liste = namenEintraege(SD, { funktion: "300 SAS", maFunktionen: MA_FUNKTIONEN });
 
   it("personne n'est retiré — les cinq sont là", () => {
-    // C'est la seconde phrase de Wilfrid qui l'exige : tant que la maison
+    // C'est la seconde phrase de le propriétaire qui l'exige : tant que la maison
     // n'a pas fini de classer, un filtre qui RETIRE viderait la cellule.
     expect(noms(liste).sort()).toEqual(
       ["Alma Muster", "Alman Muster", "Almar Muster", "Almo Muster", "Almut Muster"]);

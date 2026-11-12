@@ -4,7 +4,7 @@
 //  La porte 4 de scripts/marathon/migration-supabase.ps1 refuse toute
 //  migration destructive (DROP/TRUNCATE/DELETE FROM) tant qu'elle ne
 //  porte pas le marqueur explicite « -- MARATHON-OK-DESTRUCTIF », que
-//  Wilfrid seul a le droit de poser — le contrat du worker le lui
+//  le propriétaire seul a le droit de poser — le contrat du worker le lui
 //  interdit nommement.
 //
 //  CE QUI S'ETAIT PASSE. Le 28.08 a 11:06, la migration 20260828120000
@@ -88,7 +88,7 @@ function refusees(fixtures) {
 }
 
 const DESTRUCTIVE = "drop table public.alte_tabelle;\n";
-const MARQUEE = "-- MARATHON-OK-DESTRUCTIF\n-- Wilfrid a autorise ce menage.\n" + DESTRUCTIVE;
+const MARQUEE = "-- MARATHON-OK-DESTRUCTIF\n-- le propriétaire a autorise ce menage.\n" + DESTRUCTIVE;
 const INOFFENSIVE_BAVARDE =
   "-- Elle ne DROP rien, ne TRUNCATE rien, aucun DELETE FROM.\n" +
   "update public.app_state set value = '{}' where key = 'x';\n";
@@ -154,7 +154,7 @@ describe("n398 · la porte 4 des migrations : motifs et marqueur ne se lisent pa
   // ----------------------------------------------------------------
   const BUDGET_POWERSHELL = 120000;
 
-  siWindows("le marqueur de Wilfrid ouvre la porte a une migration destructive", () => {
+  siWindows("le marqueur de le propriétaire ouvre la porte a une migration destructive", () => {
     expect(refusees({ "a_marquee.sql": MARQUEE }),
       "un menage EXPLICITEMENT autorise doit passer ; c'est la seule porte, et le worker n'a pas le droit de la poser lui-meme")
       .toEqual([]);

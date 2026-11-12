@@ -48,7 +48,7 @@ import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : O
 //  carburant d'une semaine (« tag » ou « woche »), et le remboursement,
 //  lui, nait de la DIFFERENCE DU TANKBELEG (entree 24 du Wortlaut). Le
 //  meme euro, une autre origine. Ce banc joue l'origine ECRITE et laisse
-//  le plafond a Wilfrid (voir `offen` du rendu S11).
+//  le plafond a le propriétaire (voir `offen` du rendu S11).
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
@@ -87,7 +87,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 /** La paie de Piotr : SIX journees de 9 h en semaine, 08:00-17:00 — donc

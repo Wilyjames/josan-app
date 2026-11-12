@@ -256,7 +256,7 @@ describe("③ LES SIX, NOMMEMENT — et ce que le type change VRAIMENT", () => {
     // montre qu'il aurait trouve quelque chose s'il y en avait.
     const STYLES = readFileSync(join(RACINE, "..", "styles.js"), "utf8");
     expect(STYLES, "la regle du refus rouge existe").toMatch(/\.toast\.err\{background:\$\{C\.red\}\}/);
-    expect(readFileSync(join(RACINE, "..", "styles", "tokens.js"), "utf8"), "et le rouge est une vraie couleur").toMatch(/red:\s*"#8E2A2A"/); // palette canvas v32 validée par Wilfrid le 05.11.2026 // 26.10.2026 · P18 : la palette vit dans styles/tokens.js
+    expect(readFileSync(join(RACINE, "..", "styles", "tokens.js"), "utf8"), "et le rouge est une vraie couleur").toMatch(/red:\s*"#8E2A2A"/); // palette canvas v32 validée par le propriétaire le 05.11.2026 // 26.10.2026 · P18 : la palette vit dans styles/tokens.js
     const APP = readFileSync(join(RACINE, "..", "legacy", "App.jsx"), "utf8");
     const m = APP.match(/export const TOAST_MS=\{ok:(\d+),warn:(\d+),err:(\d+)\}/);
     expect(m, "les trois durees sont nommees").toBeTruthy();

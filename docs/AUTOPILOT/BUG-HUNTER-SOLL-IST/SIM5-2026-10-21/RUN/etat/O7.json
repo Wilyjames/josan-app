@@ -66,7 +66,7 @@
   },
 
   "gardes_que_je_me_suis_posees": {
-    "migrations": "une migration SQL s ecrit dans supabase/migrations/ mais NE S APPLIQUE NULLE PART : c est Wilfrid qui la joue, staging puis production. Jamais db-apply, jamais de migration distante. Je le dirai explicitement chaque fois que j en ecris une.",
+    "migrations": "une migration SQL s ecrit dans supabase/migrations/ mais NE S APPLIQUE NULLE PART : c est le propriétaire qui la joue, staging puis production. Jamais db-apply, jamais de migration distante. Je le dirai explicitement chaque fois que j en ecris une.",
     "remplacer_jamais_inserer": "VERIFIE : les DIX modules de mon perimetre sont cites par numero de ligne dans les artefacts de docs/AUTOPILOT/VT2609/LAUF-4/ (koordination 64 fichiers, todo 47, chat 97, anschlaege 63, notifications 55, verlauf 39, assistent 14, smart 46, ketten 13, erfahrung 11). La regle s applique donc a TOUS mes fichiers sans exception : je garde le meme nombre de lignes en reecrivant des lignes existantes, ou je recale les citations dans le meme geste. C est le tort du 21.10 au matin (dix lignes ajoutees dans verwaltung/repository.js, cinq rouges).",
     "befunde_m4": "docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl existe (6 lignes) : a relire AVANT tout correctif, certains rouges du Pruefstand sont tenus ouverts expres.",
     "scripts_v10": "je n execute jamais un script de scripts/v10 'pour voir', ni avec --help. gate-sweep.mjs a ete lu en en-tete et dans son main() avant le premier appel : il est statique et sans cible reseau.",
@@ -85,7 +85,7 @@
 
   "ce_qui_est_bloque": [],
 
-  "ce_que_je_n_ai_pas_fait_et_pourquoi": "aucune relecture de code, aucune liste de candidats, aucun correctif d avance. Ordre de Wilfrid du 21.10 : « les Opus ne commencent le travail que quand il va falloir corriger ». Chercher des defauts avant que l ecran en ait montre un remplirait la campagne de suspicions que personne n a vues.",
+  "ce_que_je_n_ai_pas_fait_et_pourquoi": "aucune relecture de code, aucune liste de candidats, aucun correctif d avance. Ordre de le propriétaire du 21.10 : « les Opus ne commencent le travail que quand il va falloir corriger ». Chercher des defauts avant que l ecran en ait montre un remplirait la campagne de suspicions que personne n a vues.",
 
   "prochaine_action": "ATTENDRE. Je ne repars que quand un ecart CONFIRME ET PROUVE A L ECRAN (niveau BROWSER_STAGING), contre-verifie par S2, tombe dans mon perimetre — publie dans RUN/ist/*.json sur origin/sim5/kampagne ou sur sim5/mesure-s2..s5, et contre-verifie dans RUN/ist/contre-*.json. A ce moment : git fetch origin, rebase sur origin/sim5/kampagne, les bloquants d abord, puis pour chacun la boucle du point 9 sans en sauter une etape — et le blanc qui accompagne l ecart se ferme dans le meme geste, sinon il est nomme dans RUN/BLANCS.jsonl.",
 

@@ -15,7 +15,7 @@ Poser un plancher ici reviendrait à défaire cette décision sans la discuter. 
 · la clause 270 ③, citée par l'étalon en faute n°10, dit qu'un **nom de vue ne se coupe pas et ne reçoit pas d'ellipse** ;
 · la décision écrite dans `App.jsx` dit que l'ellipse reste et que le `title` la rachète.
 
-Les deux ne peuvent pas être vraies en même temps. Cela se tranche entre la fenêtre qui a écrit la décision, celle qui tient l'étalon et Wilfrid. Je laisse le cas dans le registre, nommé, et je n'y touche pas.
+Les deux ne peuvent pas être vraies en même temps. Cela se tranche entre la fenêtre qui a écrit la décision, celle qui tient l'étalon et le propriétaire. Je laisse le cas dans le registre, nommé, et je n'y touche pas.
 
 ## ② `k2-strip > fns` — une phrase qui doit prendre sa ligne
 

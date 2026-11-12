@@ -124,7 +124,7 @@ describe("R7 · state:ist sans maId : le maId de la cellule, là où c'est sûr"
     expect(falsch.text).toMatch(/2 case\(s\) sûre\(s\), --erwartet=3/);
     //  mB2 (relecture) : --akteur absent ou pas un uuid — refus AVANT toute requête, motif nommé.
     for (const [argv, motif] of [[[], /REFUS : --akteur=<uuid> est obligatoire pour écrire.*Rien n'est lu ni écrit/],
-      [["--akteur=Wilfrid"], /REFUS : --akteur=Wilfrid n'est pas un uuid\. Rien n'est lu ni écrit/],
+      [["--akteur=le propriétaire"], /REFUS : --akteur=le propriétaire n'est pas un uuid\. Rien n'est lu ni écrit/],
       [["--akteur=00000000-0000-4000-8000-00000000d70"], /n'est pas un uuid/]]) {
       const journal = [];
       const x = await jouer(["--welt=staging", "--erwartet=2", "--anwenden", ...argv], { sqlTuer: async (w, q) => { journal.push(q); return sql(w, q); }, freigabe: true });

@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 · lot ③ — « Neue Gruppe » NATIVE dans Team (Wilfrid : « créer un nouveau groupe
+//  09.11.2026 · KOMM-12 · lot ③ — « Neue Gruppe » NATIVE dans Team (le propriétaire : « créer un nouveau groupe
 //  avec les Mitarbeiter de la Dispo qu'on veut »). Logique pure : le tri des candidats et la vérification
 //  avant l'envoi. Les candidats viennent du serveur (team_gruppe_kandidaten → { id, name, seite }) ;
 //  le groupe est créé par team_gruppe_anlegen (droit schreiben.chat_gruppen, contrôlé côté serveur).

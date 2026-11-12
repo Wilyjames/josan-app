@@ -1,7 +1,7 @@
 // ============================================================
 //  LOT I (11.11.2026) — LA MIGRATION 20261110112000, SUR UNE VRAIE BASE.
 //
-//  Décision du propriétaire (Wilfrid, 10.11.2026), mot pour mot : « La fonction
+//  Décision du propriétaire (le propriétaire, 10.11.2026), mot pour mot : « La fonction
 //  SAS et Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho…
 //  ça ne doit pas être un facteur bloquant pour ces trois fonctions-là. » Un
 //  homme SANS fonction se lit Helfer POUR CETTE EXEMPTION, et pour rien d'autre.

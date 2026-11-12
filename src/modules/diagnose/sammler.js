@@ -106,7 +106,7 @@ export const ERLAUBTE_PREFIXE = [
   // (modules/notifications/warteschlange.js, WS_KEY). La clé s'ajoute à la liste, jamais l'inverse.
   "josan.glocke.warteschlange", // file locale des cloches hors réseau (A5)
   // ============================================================
-  //  QUATRIÈME RÉCIDIVE, 08.10.2026, VUE PAR WILFRID SUR SON ÉCRAN :
+  //  QUATRIÈME RÉCIDIVE, 08.10.2026, VUE PAR LE PROPRIÉTAIRE SUR SON ÉCRAN :
   //  « 🟠 2 Schlüssel außerhalb des Schemas — josan:navigation,
   //  josan:tutorial:angeboten ».
   //
@@ -120,7 +120,7 @@ export const ERLAUBTE_PREFIXE = [
   //  MESURE DU JOUR, après avoir cherché le geste et non le nom : 38
   //  rangements lui échappaient, sous quatre noms injectés (speicher, s,
   //  lager, magazin), et QUINZE clés vivaient hors schéma. L'écran de
-  //  Wilfrid n'en montrait que deux parce qu'il ne juge que les clés
+  //  le propriétaire n'en montrait que deux parce qu'il ne juge que les clés
   //  réellement présentes sur SON appareil : les treize autres attendaient
   //  leur tour chez quelqu'un d'autre. Deux des quinze sont de l'ancien
   //  format (josan_demo, josan_tutorial, préfixe « josan_ ») et ne se
@@ -425,7 +425,7 @@ export function gueltigeZieleFuerDiagnose({ mitarbeiter, konten }) {
  * vient et de quand — un écran qui tairait la date ferait passer une photo
  * pour un direct.
  *
- * 24.09.2026 — ORDRE DE WILFRID : « toutes les portes doivent être mesurées ».
+ * 24.09.2026 — ORDRE DE LE PROPRIÉTAIRE : « toutes les portes doivent être mesurées ».
  * La première version de cette fonction ÉCARTAIT les portes dont le contrôle
  * AUDIT est « ohne » — sept ce jour-là, des quittances de lecture, une cloche
  * et trois primitives de stockage. Les écarter revenait à faire disparaître la
@@ -435,7 +435,7 @@ export function gueltigeZieleFuerDiagnose({ mitarbeiter, konten }) {
  * dispense écrite. Aucune porte ne sort plus du compte en silence.
  *
  * Les dispenses ne sont pas les miennes : elles viennent de la liste BEKANNT
- * du banc n°158, et deux d'entre elles ont été tranchées par Wilfrid lui-même
+ * du banc n°158, et deux d'entre elles ont été tranchées par le propriétaire lui-même
  * (Q8 : une LECTURE ne va pas au Verlauf universel). Ce collecteur ne les
  * accorde pas, il les TRANSMET avec leur code, pour qu'elles restent lisibles
  * et contestables.
@@ -479,7 +479,7 @@ export function aktionenQuelleFuerDiagnose(registre) {
  * signé par un humain, par conception du serveur : c'est un humain qui
  * affirme que les deux étages se sont rejoints, jamais un programme.
  *
- * 24.09.2026, DÉCISION DE WILFRID. Mesuré le 17.09 par la porte SQL sur les
+ * 24.09.2026, DÉCISION DE LE PROPRIÉTAIRE. Mesuré le 17.09 par la porte SQL sur les
  * DEUX mondes : une marque OUVERTE depuis le 12.09, posée par la migration
  * elle-même, jamais levée — et `divergenz_offen()`, la fonction qui la
  * révèle, ouverte à tout compte connecté mais appelée par AUCUN fichier de

@@ -73,7 +73,7 @@ describe("J-LOHN-BLOCK ② — la porte que le bandeau appelle sait résoudre le
     const [e] = S.ausstehendeSchreibungen();
     expect(e.grund).toBe("verweigert");
     //  24.10.2026 — cette ligne attendait `true` et disait « le bandeau se
-    //  lève ». Il ne se lève plus : `99af3856b` applique l'ordre que Wilfrid a
+    //  lève ». Il ne se lève plus : `99af3856b` applique l'ordre que le propriétaire a
     //  donné trois fois (14.10, 16.10, 22.10) — « je ne veux plus voir ces
     //  bandes jaunes. tout doit se faire automatiquement, sans qu'on ne clique
     //  sur ok ». Un refus de droit part à la corbeille de la file, récupérable,
@@ -145,7 +145,7 @@ describe("J-LOHN-BLOCK ② — le bandeau offre la sortie, à côté de « Prüf
     //  laissait le bandeau se lever en ligne dès qu'une saisie attendait
     //  (`!wartend && !nichtGesendet && ... && !meldung`). La nouvelle le ferme
     //  SANS CONDITION : en ligne, il ne se lève JAMAIS. Épingler l'ancienne
-    //  chaîne, c'était exiger le retour de la bande jaune que Wilfrid a
+    //  chaîne, c'était exiger le retour de la bande jaune que le propriétaire a
     //  interdite trois fois. On mesure donc la règle neuve, et on interdit
     //  explicitement le retour de l'ancienne.
     expect(LEISTE, "en ligne, le bandeau ne se lève JAMAIS — ordre du 16.10 puis du 22.10")

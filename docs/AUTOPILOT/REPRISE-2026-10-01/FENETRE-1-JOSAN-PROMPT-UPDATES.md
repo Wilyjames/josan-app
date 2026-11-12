@@ -1,7 +1,7 @@
 # Fenêtre 1 — « JOSAN prompt updates » (l'intégrateur)
 
 ## Description
-La fenêtre d'origine, en boucle (`/loop aussi longtemps que tu n as pas fini ton plan de travail ne t arrete pas...`). Elle inscrit chaque ordre de Wilfrid mot pour mot dans `docs/ANFORDERUNGEN-WORTLAUT.md`, écrit les missions, lance les agents (Opus 5, `model: 'claude-opus-5'`, arbres séparés, jamais de push), fusionne leurs branches et celles des fenêtres voisines dans `v2-socle`, rejoue les bancs et les instruments, pousse, déploie les deux mondes par la chaîne, vérifie l'empreinte servie. Elle seule fusionne, pousse et déploie.
+La fenêtre d'origine, en boucle (`/loop aussi longtemps que tu n as pas fini ton plan de travail ne t arrete pas...`). Elle inscrit chaque ordre de le propriétaire mot pour mot dans `docs/ANFORDERUNGEN-WORTLAUT.md`, écrit les missions, lance les agents (Opus 5, `model: 'claude-opus-5'`, arbres séparés, jamais de push), fusionne leurs branches et celles des fenêtres voisines dans `v2-socle`, rejoue les bancs et les instruments, pousse, déploie les deux mondes par la chaîne, vérifie l'empreinte servie. Elle seule fusionne, pousse et déploie.
 
 ## Branche et tête
 `v2-socle`, poussée. En ligne depuis le 01.10 à 04h13 : 98efbcb1, bundle `index-BNljQriY.js`, sur josan-cockpit.de, www et le staging `https://josan-app-staging.josan-cockpit.workers.dev` (voir REPRISE-2026-10-01.md §1).

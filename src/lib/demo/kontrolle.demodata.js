@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 — UNE BAUSTELLENKONTROLLE, POUR QUE SA SIGNATURE SE MONTRE.
 //
-//  Wilfrid : « de même pour les Checklisten et la Baustellenkontrolle… et
+//  le propriétaire : « de même pour les Checklisten et la Baustellenkontrolle… et
 //  rassure-toi que tous les écrans existent ». La signature sur la feuille de
 //  la Kontrolle (page 2) était écrite et tenue par son banc, mais la démo ne
 //  portait AUCUNE Kontrolle : le geste ne pouvait pas se montrer.

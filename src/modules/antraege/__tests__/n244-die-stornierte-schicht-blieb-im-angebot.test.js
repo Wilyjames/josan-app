@@ -266,7 +266,7 @@ describe("n°244 · KETTE aval — ce que la sélection laisse entrer dans le ma
 //  un cran plus loin dans le même geste.
 //
 //  06.09.2026 · DÉCISION 37 (S29) — CE BLOC SE RESSERRE, IL NE SE DÉSARME PAS.
-//  Wilfrid a tranché : « Le dépôt exige Grund ET Schicht — la porte
+//  le propriétaire a tranché : « Le dépôt exige Grund ET Schicht — la porte
 //  `antragFehler` s'aligne sur `tauschUmsetzbarFehler` ». Le « ou » que ce
 //  bloc éprouvait n'existe plus : ce qui reste vrai, et ce qu'il mesure
 //  désormais, c'est que la clé du <select> ne vaut TOUJOURS pas une

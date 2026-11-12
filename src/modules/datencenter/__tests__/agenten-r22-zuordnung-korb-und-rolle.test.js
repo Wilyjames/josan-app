@@ -21,7 +21,7 @@
 //  CE QUE CE BANC NE TRANCHE PAS : QUI doit voir quoi. Le module écrit que
 //  le routage « n'est PAS une restriction de sécurité » (l. 26-28) et pose
 //  pourtant une liste VERTRAULICH (l. 49). Laquelle des deux phrases est la
-//  règle de la maison est une décision de Wilfrid, pas du banc ; ce qui est
+//  règle de la maison est une décision de le propriétaire, pas du banc ; ce qui est
 //  mesuré, c'est seulement que les deux ne peuvent pas être vraies en même
 //  temps pour un profil vide.
 // ============================================================
@@ -87,7 +87,7 @@ describe("R22 · garde-fou du banc — on mesure bien la bonne source", () => {
 //  `filtereDokumente` cherche dans `bezug`, chercher l'homme par son nom ne
 //  ramène jamais sa pièce.
 //
-//  SCÉNARIO : Wilfrid ouvre le Datencenter et tape « Hans Müller » pour
+//  SCÉNARIO : le propriétaire ouvre le Datencenter et tape « Hans Müller » pour
 //  retrouver son certificat G25. Le certificat est là, la ligne existe,
 //  elle s'appelle « Zeugnis.pdf » et sa Zuordnung dit « fv4sfx5 ».
 //  Zéro résultat. TEST 42, clause « chercher par nom » : non tenue.
@@ -131,7 +131,7 @@ describe("R22 · A9/TEST 42 — la pièce d'une personne se cherche par son nom"
 //  du bandeau se mettent donc à décrire la corbeille.
 //
 //  SCÉNARIO : une pièce, retirée hier. Le Datencenter affiche « 0 à
-//  traiter ». Wilfrid clique sur 🗑 pour vérifier ce qu'il y a dedans : le
+//  traiter ». le propriétaire clique sur 🗑 pour vérifier ce qu'il y a dedans : le
 //  bandeau passe à « Neu 1 » et le badge à 1. Rien n'est arrivé, aucune
 //  pièce n'attend — le chiffre décrit une poubelle.
 // ------------------------------------------------------------

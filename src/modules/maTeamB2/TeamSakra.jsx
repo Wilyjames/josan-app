@@ -6,7 +6,7 @@
 // ============================================================
 import { Fragment } from "react";
 import { TeamB2Icon as I } from "./teamB2Icons.jsx";
-import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
+import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (le propriétaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 // MA-13 · 09.11.2026 : le MÊME rendu de message que les autres fils de Team MA
 import NachrichtText from "../maTeamB1/NachrichtText.jsx";
 

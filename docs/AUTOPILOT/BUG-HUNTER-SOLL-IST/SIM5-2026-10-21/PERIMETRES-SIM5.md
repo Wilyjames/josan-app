@@ -127,7 +127,7 @@ vide :
 
 - **S1** finit la connexion du harnais, gèle les paramètres
   (`RUN/PARAMETRES-GELES.json`), puis enchaîne les chapitres.
-  **S1 est le semeur du monde** (mot de Wilfrid du 21.10 au soir : « il doit
+  **S1 est le semeur du monde** (mot de le propriétaire du 21.10 au soir : « il doit
   avoir un agent qui seme le monde qui nexiste pas encore ») : priorité absolue
   aux gestes qui créent les objets de jeu, les transversaux fins passent après,
   et un push après chaque chapitre pour que les quatre autres lignes se
@@ -167,7 +167,7 @@ vide :
 - **S5** relève les six langues et le 375 px sur les écrans de bureau déjà
   accessibles, et écrit `RUN/FORMES-BASE.md`.
 - **O1 à O7 : les sept sessions de correction sont FERMÉES, et seront rouvertes
-  à la demande.** Ordre de Wilfrid du 21.10 : « les Opus ne commencent le travail
+  à la demande.** Ordre de le propriétaire du 21.10 : « les Opus ne commencent le travail
   que quand il va falloir corriger », puis « ferme tout ce qui n'est pas utile ».
   Attendre ne coûtait rien en théorie ; en pratique plusieurs lignes se sont
   occupées d'elles-mêmes — l'une a rejoué 269 fichiers de tests sans qu'aucun

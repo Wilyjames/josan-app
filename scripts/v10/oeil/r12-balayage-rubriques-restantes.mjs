@@ -33,7 +33,7 @@
 //   · A7 a EU son instrument : scripts/v10/oeil/r12-a7-upload-hors-ligne-
 //     probe.mjs (panne reseau simulee par setOfflineMode). « Hors du
 //     budget de ce tick » est de l'histoire, plus un reste a faire.
-//   · Q27 (decision de Wilfrid, 02.09 ; src/modules/fuhrpark/logic.js,
+//   · Q27 (decision de le propriétaire, 02.09 ; src/modules/fuhrpark/logic.js,
 //     `fahrzeugAuswahlLabel`) : les <option> des <select> Kfz-Kosten /
 //     Versicherung / Ereignisse portent « — ⚠ TÜV abgelaufen » quand le
 //     TUEV est depasse — un signal, jamais un refus. Ce balayage le
@@ -163,7 +163,7 @@ try {
   // ---- A8 : le selecteur de six langues (select.mbt-lang, App.jsx l.1617)
   // existe et change le texte (Fuhrpark) — un <select>, jamais un bouton :
   // page.select(), pas klick(). ----
-  // ---- Q27 (decision de Wilfrid, 02.09) : le TUEV depasse se DIT aussi
+  // ---- Q27 (decision de le propriétaire, 02.09) : le TUEV depasse se DIT aussi
   // la ou personne ne conduit — `fahrzeugAuswahlLabel` colle « — ⚠ TÜV
   // abgelaufen » derriere le nom du vehicule dans les <select> Kfz-Kosten,
   // Versicherung et Ereignisse. Lecture seule : on COMPTE les <option> qui

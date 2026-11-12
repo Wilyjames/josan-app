@@ -1,9 +1,9 @@
 # TEAM-CHAT — écarts prototype ↔ dépôt, phase 1 livrée, phase 2 proposée
 
 Lot `team-chat` · B.dispo · 07.11.2026 · branche `coord/team-chat` (depuis `coord/hotfix-accueil` d813a7632).
-**Phase 1 = HOTFIX** (décision de Wilfrid, bus 07:02Z) : front seul, aucune migration, aucune règle d'accès changée ; le déploiement est décidé par A.
+**Phase 1 = HOTFIX** (décision de le propriétaire, bus 07:02Z) : front seul, aucune migration, aucune règle d'accès changée ; le déploiement est décidé par A.
 Prototype : v6, puis v7 (canal « Alle Mitarbeiter », §1 ligne 49 et §1bis).
-Source : prototype B.design v6 validé par Wilfrid (artefact privé, données d'exemple MA-1 … MA-12, BS-0xx).
+Source : prototype B.design v6 validé par le propriétaire (artefact privé, données d'exemple MA-1 … MA-12, BS-0xx).
 Base mesurée : la messagerie Dispo-Team en prod (lot dispoteam-modern ec72fab80 + migrations 20261106140000 … 150400).
 
 Légende de la colonne **Où** :
@@ -11,7 +11,7 @@ Légende de la colonne **Où** :
 - **FAIT (P1)** : ajouté dans ce lot, interface seule.
 - **UI** : faisable sans serveur (affichage, ou réglage gardé sur CET appareil) — pas encore fait, lot P1b.
 - **SERVEUR** : demande une table, une colonne, une RPC ou un stockage → phase 2, migrations à numéroter par A.
-- **DÉCISION** : une règle déjà tranchée s'y oppose ; il faut A / C (et Wilfrid) avant tout code.
+- **DÉCISION** : une règle déjà tranchée s'y oppose ; il faut A / C (et le propriétaire) avant tout code.
 
 ## 1. Écarts fonction par fonction
 
@@ -62,7 +62,7 @@ Légende de la colonne **Où** :
 | 43 | Fond du fil au choix | UI | CET appareil. |
 | 44 | Cloche : tous les messages reçus | EXISTE (mesuré) · SERVEUR (sourdine) | DM : chaque message, toutes les sortes, part à la cloche de chaque destinataire (`nachrichtenRepository.js:49-55` → `dmGlocke`, `logic.js` ; seule exclusion : un compte de test). Groupe : chaque message, pour chaque membre sauf l'auteur (`20261106150100` l.187-193, `notification_upsert`) — **sauf un membre qui a mis le groupe en sourdine** : il n'a alors ni push NI ligne de cloche. Pour que la cloche reçoive tout même en sourdine, il faut changer `dispo_gruppe_senden` (SQL → hors hotfix, P2-11). |
 | 45 | Cloche : filtres Alle / Ungelesen / Aufgaben | UI (module notifications) | Hors `dispoteam` : lot à part sur la cloche. « Erwähnungen » → P2-7. |
-| 46 | Bandeau « activer les notifications » seulement s'il est désactivé | FAIT (P1) — à confirmer par C | `TeamPushHinweis.jsx` (pas PushEinladung) : visible si `getPushStatus()` = « inaktiv » (bouton Aktivieren, `subscribeToPush`) ou « verweigert » (où l'autoriser) ; caché dès « aktiv », et quand l'appareil ne peut pas (pas de support, pas de service worker, chaîne pas prête). Pas de « Später » enregistré : « × » cache pour la séance ; **aucune clé écrite** → la clé de l'accueil MA reste intouchée (le risque M1 que garde `push-einladung-team-m1`). Le banc M1 (`push-einladung-team-m1`, sur le train) refuse le MOT « PushEinladung » dans tout fichier de `modules/dispoteam` : les commentaires de TeamChat.jsx et TeamPushHinweis.jsx ne le contiennent plus (MJ-T1, verdict C.rel-dt 20261107T072329Z) ; il est vert sur la tête -t24. C a ADMIS le bandeau (verdict 072329Z) : l'esprit « aucun écran Dispo ne monte l'invite » cède à la demande plus récente de Wilfrid. |
+| 46 | Bandeau « activer les notifications » seulement s'il est désactivé | FAIT (P1) — à confirmer par C | `TeamPushHinweis.jsx` (pas PushEinladung) : visible si `getPushStatus()` = « inaktiv » (bouton Aktivieren, `subscribeToPush`) ou « verweigert » (où l'autoriser) ; caché dès « aktiv », et quand l'appareil ne peut pas (pas de support, pas de service worker, chaîne pas prête). Pas de « Später » enregistré : « × » cache pour la séance ; **aucune clé écrite** → la clé de l'accueil MA reste intouchée (le risque M1 que garde `push-einladung-team-m1`). Le banc M1 (`push-einladung-team-m1`, sur le train) refuse le MOT « PushEinladung » dans tout fichier de `modules/dispoteam` : les commentaires de TeamChat.jsx et TeamPushHinweis.jsx ne le contiennent plus (MJ-T1, verdict C.rel-dt 20261107T072329Z) ; il est vert sur la tête -t24. C a ADMIS le bandeau (verdict 072329Z) : l'esprit « aucun écran Dispo ne monte l'invite » cède à la demande plus récente de le propriétaire. |
 | 47 | Appels audio / vidéo | — | Retirés du prototype : rien à faire. |
 | 49 | Canal « Alle Mitarbeiter » (v7 : tous les MA, Dispo ET Baustelle, épinglé au-dessus de « Ganzes Team », « N Dispo · M Baustelle · alle sehen alles ») | ABSENT — DROITS (phase 2) | Mesuré (§1bis) : aujourd'hui un MA Baustelle n'a AUCUN accès à Dispo-Team. Le back-end existant ne le permet pas sans changer de droit → **pas montré dans le hotfix**. |
 | 48 | Ancien fil Showroom (`state:showroom`) | DÉCISION | Une fois l'onglet remplacé, les anciens posts ne sont plus affichés (données gardées). Options : lecture seule en archive, ou import dans « Ganzes Team » (serveur). |

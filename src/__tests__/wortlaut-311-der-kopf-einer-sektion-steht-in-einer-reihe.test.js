@@ -1,7 +1,7 @@
 // ============================================================
 //  WORTLAUT 311 · 01.10.2026 — L'EN-TÊTE D'UNE SECTION TIENT SUR SA RANGÉE.
 //
-//  CE QUE WILFRID A ÉCRIT, mot pour mot : « tout ce qui a ete programmer
+//  CE QUE LE PROPRIÉTAIRE A ÉCRIT, mot pour mot : « tout ce qui a ete programmer
 //  depui lundi est tellement moche en design que ca soit sur l ordinateur ou
 //  sur e tel..tout ca doit etre redesigner d urgence... ».
 //

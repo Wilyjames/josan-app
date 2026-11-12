@@ -1,6 +1,6 @@
 # LA LANGUE DE DESIGN PREMIUM DE LA MAISON — 05.09.2026
 
-> Ordre de Wilfrid, 05.09.2026, 08 h : « les couleurs sont déjà bonnes, mais le
+> Ordre de le propriétaire, 05.09.2026, 08 h : « les couleurs sont déjà bonnes, mais le
 > rendu doit être plus premium partout ; tout doit être plus raffiné, plus
 > luxueux — et mobile responsive ».
 

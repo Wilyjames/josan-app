@@ -2,7 +2,7 @@
 //  WORTLAUT 515 (08.10.2026) : LA PARTIE PURE DE « SUPPRIMER TOUTE LA
 //  PLANIFICATION DE LA KW 41 ».
 //
-//  Wilfrid, CEO, 08.10.2026 à 17 h 00 : « supprime completement toute la
+//  le propriétaire, CEO, 08.10.2026 à 17 h 00 : « supprime completement toute la
 //  planification du kw41..suoprime complement tout les baustelle tout tout
 //  ce qui s y refere pour le kw41 ».
 //
@@ -37,7 +37,7 @@
 //  LA RÈGLE DE PRUDENCE DE LA CLAUSE : un document déjà SIGNÉ (`unterschriften`
 //  non vide) ou déjà ENVOYÉ au client (`zustand` « gesendet ») est listé à
 //  part et NON supprimé ; il tient lieu de preuve envers le client. Seule
-//  l'option `auchSignierte` (un oui séparé de Wilfrid) le retire.
+//  l'option `auchSignierte` (un oui séparé de le propriétaire) le retire.
 //
 //  CE QUE LE PLAN GARDE, ET POURQUOI : `plan:index` (les étiquettes restent,
 //  comme après « Gesamte Einsatzplanung entfernen ») ; `plan:praesenz:<tag>`
@@ -226,7 +226,7 @@ function familie(key, geste, extra = {}) {
 /**
  *  Le plan complet. `werte` : `{ [key]: valeur parsée }` (absente = non lue
  *  ou inexistante) ; `unpack` : `unpackWeek` de la maison ; `auchSignierte` :
- *  le oui séparé de Wilfrid pour les documents protégés.
+ *  le oui séparé de le propriétaire pour les documents protégés.
  *  Rend `{ merkmale, woche, familien }` ; chaque famille porte `key`, `geste`
  *  (`vider` | `entfernen` | `behalten` | `unveraendert`), `vorher`, `entfernt`,
  *  `bleibt`, `apart` (listé à part, gardé), `neu` (la valeur à écrire quand

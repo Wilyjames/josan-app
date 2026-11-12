@@ -3,7 +3,7 @@
 //  (Campagne SIM5, ligne O1, la coque. Route par O6, a1b2988b9 ; blocage
 //  signale par le coordinateur cloud.)
 //
-//  CE QUI NE MARCHAIT PAS : Wilfrid a donne au QM l'acces aux Tankanfragen
+//  CE QUI NE MARCHAIT PAS : le propriétaire a donne au QM l'acces aux Tankanfragen
 //  (§0 bis du 22.10 a 23 h 20 ; `roles.js` fait au train 2, et la matrice
 //  porte bien « fuel » pour `qm`). Mais `KraftstoffFuelView`
 //  (App.jsx:15020) jugeait sur UNE LISTE DE PROFILS RECOPIEE —

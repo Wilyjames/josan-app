@@ -6,7 +6,7 @@
 //  existe déjà (CHAT_ABTEILUNGEN, logic.js), avec un début de message.
 //  Les ponts réels (LN, Tankbeleg, Abwesenheit, Anträge) sont le lot T2-e.
 //
-//  Routage v16 (Wilfrid, 07.11) :
+//  Routage v16 (le propriétaire, 07.11) :
 //    Urlaub, Krank, Gespräch, Sonstiges → Verwaltung
 //    Vorschuss                          → Lohnbuchhaltung
 //    Material anfordern (info seule)    → Materialwirtschaft
@@ -75,7 +75,7 @@ export const einreichenHaeufig = () =>
   EINREICHEN_HAEUFIG.map((id) => EINREICHEN.find((e) => e.id === id)).filter(Boolean);
 
 // ------------------------------------------------------------
-//  07.11.2026 · T2-a étape 3 (Wilfrid v29/v30, B 7z9i b) — la feuille
+//  07.11.2026 · T2-a étape 3 (le propriétaire v29/v30, B 7z9i b) — la feuille
 //  « Anträge & Belege » se lit en DEUX groupes : « Schicht & Baustelle » et
 //  « Weitere Anträge ». Ouverte depuis un chat d'Abteilung, elle commence
 //  par « Hier im Chat · <Abteilung> » : les entrées que CETTE Abteilung

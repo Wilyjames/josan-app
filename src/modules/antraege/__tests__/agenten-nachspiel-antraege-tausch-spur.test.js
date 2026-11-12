@@ -6,7 +6,7 @@
 //  1 item). `checkinBuchen` a ete repare pendant ma passe. »
 //  Le verdict venait d'un DETECTEUR DE TEXTE — celui-la meme dont l'en-tete
 //  du banc SPUR reconnait qu'il coupait mal les corps de methodes et a
-//  accuse `tauschUmsetzen` a tort. Wilfrid : « tout ce qui a ete mis en faux
+//  accuse `tauschUmsetzen` a tort. le propriétaire : « tout ce qui a ete mis en faux
 //  positif doit etre REJOUE ». On ne relit donc pas la source : on JOUE le
 //  circuit complet du Schichttausch sur le magasin de la maison.
 //
@@ -32,7 +32,7 @@ const SCHICHT = { weekTag: "2026-09-07", block: 0, tag: 1, label: "Mo · Gleis N
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 /** Le circuit tel que les ecrans le jouent, jusqu'a « genehmigt ». */

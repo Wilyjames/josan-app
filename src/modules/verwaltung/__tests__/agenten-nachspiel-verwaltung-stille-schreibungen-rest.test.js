@@ -29,7 +29,7 @@ import { verwaltungRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -49,13 +49,13 @@ function ligneGeprueft(neu, name) {
 describe("REJEU n°158 · verwaltung — le CONGÉ : poser le compte, décompter, annuler", () => {
   it("urlaubSpeichern : ajuster à la main le droit à congé s'écrit", async () => {
     ligneGeprueft((await gespielt(() => verwaltungRepository.urlaubSpeichern(
-      "ma-1", { anspruch: 30, uebertrag: 5, genommen: 0 }, "Wilfrid"))).neu, "urlaubSpeichern");
+      "ma-1", { anspruch: 30, uebertrag: 5, genommen: 0 }, "le propriétaire"))).neu, "urlaubSpeichern");
   });
 
   it("urlaubVerbuchen : décompter un congé approuvé s'écrit, avec ses jours", async () => {
-    await verwaltungRepository.urlaubSpeichern("ma-2", { anspruch: 30, uebertrag: 0, genommen: 0 }, "Wilfrid");
+    await verwaltungRepository.urlaubSpeichern("ma-2", { anspruch: 30, uebertrag: 0, genommen: 0 }, "le propriétaire");
     const { res, neu } = await gespielt(() => verwaltungRepository.urlaubVerbuchen(
-      { maId: "ma-2", antragId: "a-1", von: "2026-09-14", bis: "2026-09-18", akteur: "Wilfrid" }));
+      { maId: "ma-2", antragId: "a-1", von: "2026-09-14", bis: "2026-09-18", akteur: "le propriétaire" }));
     expect(res.tage, "aucun jour décompté — le banc ne mesurerait rien").toBeGreaterThan(0);
     ligneGeprueft(neu, "urlaubVerbuchen");
     expect(JSON.stringify(neu[0]), "le décompte ne dit pas combien de jours")
@@ -63,11 +63,11 @@ describe("REJEU n°158 · verwaltung — le CONGÉ : poser le compte, décompter
   });
 
   it("urlaubStornieren : rendre les jours d'un congé annulé s'écrit", async () => {
-    await verwaltungRepository.urlaubSpeichern("ma-3", { anspruch: 30, uebertrag: 0, genommen: 0 }, "Wilfrid");
+    await verwaltungRepository.urlaubSpeichern("ma-3", { anspruch: 30, uebertrag: 0, genommen: 0 }, "le propriétaire");
     await verwaltungRepository.urlaubVerbuchen(
-      { maId: "ma-3", antragId: "a-2", von: "2026-10-05", bis: "2026-10-07", akteur: "Wilfrid" });
+      { maId: "ma-3", antragId: "a-2", von: "2026-10-05", bis: "2026-10-07", akteur: "le propriétaire" });
     ligneGeprueft((await gespielt(() => verwaltungRepository.urlaubStornieren(
-      { maId: "ma-3", antragId: "a-2", akteur: "Wilfrid", grund: "Banc: geprüfte Löschung" }))).neu, "urlaubStornieren");
+      { maId: "ma-3", antragId: "a-2", akteur: "le propriétaire", grund: "Banc: geprüfte Löschung" }))).neu, "urlaubStornieren");
   });
 });
 
@@ -114,7 +114,7 @@ describe("REJEU n°158 · verwaltung — l'ACCÈS MÉDICAL (Art. 9 DSGVO)", () =
   it("medizinischOeffnen : l'ouverture s'écrit — QUI, QUAND, SUR QUI", async () => {
     const { dok } = await medizinischesDokument();
     const { neu } = await gespielt(() => verwaltungRepository.medizinischOeffnen(
-      { dokumentId: dok.id, akteur: "Wilfrid" }));
+      { dokumentId: dok.id, akteur: "le propriétaire" }));
     ligneGeprueft(neu, "medizinischOeffnen");
     expect(JSON.stringify(neu[0]), "la ligne ne dit pas SUR QUI l'accès a eu lieu")
       .toContain("ma-5");
@@ -123,7 +123,7 @@ describe("REJEU n°158 · verwaltung — l'ACCÈS MÉDICAL (Art. 9 DSGVO)", () =
   it("…et elle ne recrache PAS le contenu médical dans le journal de la maison", async () => {
     const { dok } = await medizinischesDokument();
     const { neu } = await gespielt(() => verwaltungRepository.medizinischOeffnen(
-      { dokumentId: dok.id, akteur: "Wilfrid" }));
+      { dokumentId: dok.id, akteur: "le propriétaire" }));
     const texte = JSON.stringify(neu[0]);
     expect(texte, "le nom du fichier médical est parti au journal universel")
       .not.toContain("attest.pdf");
@@ -139,7 +139,7 @@ describe("REJEU n°158 · verwaltung — l'ACCÈS MÉDICAL (Art. 9 DSGVO)", () =
         dateiId: "v-1", dateiName: "vertrag.pdf" });
     const vor = (await verlaufListe()).length;
     await expect(verwaltungRepository.medizinischOeffnen(
-      { dokumentId: dok.id, akteur: "Wilfrid" })).rejects.toThrow();
+      { dokumentId: dok.id, akteur: "le propriétaire" })).rejects.toThrow();
     expect((await verlaufListe()).length, "un refus a laissé une ligne").toBe(vor);
   });
 });

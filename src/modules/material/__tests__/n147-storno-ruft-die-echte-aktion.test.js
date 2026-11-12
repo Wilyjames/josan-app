@@ -149,7 +149,7 @@ describe("n°147 · ce que l'action métier garantit, et qui devient enfin attei
   });
 
   it("⑨ et l'écran peut l'afficher : le chip existe déjà", () => {
-    // 06.09.2026 (Wilfrid : « storniert ne se voit pas bien ») — le jeton a quitte la colonne
+    // 06.09.2026 (le propriétaire : « storniert ne se voit pas bien ») — le jeton a quitte la colonne
     // Dokumentation pour la colonne AKTION et porte son nom (`mv-storno` rouge plein, `mv-fehl`
     // ambre) ; le chip existe toujours — RESSERRE ici, jamais desarme.
     expect(VERF).toMatch(/\{b\.storniert && <span className="wchip red mv-storno"/);

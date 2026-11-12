@@ -1,7 +1,7 @@
 // ============================================================
 //  ORDRE PAIE n°4 — « LE CALCUL DU LOHN DOIT ETRE PRECIS »
 //
-//  Regle de Wilfrid, 22.10.2026 22 h 15 (ses mots), verifiee a la source :
+//  Regle de le propriétaire, 22.10.2026 22 h 15 (ses mots), verifiee a la source :
 //  CONSIGNES-SIM5.md §0 bis, branche sim5/kampagne, commit 59a1a0f5c.
 //  Exigence (1) de cette entree, citee : « LA PAIE EST EXACTE AU CENTIME :
 //  chaque montant de la paie d un Mitarbeiter se recalcule a la main depuis
@@ -484,7 +484,7 @@ describe("ORDRE PAIE n°4 \u246a sept profils d epreuve, oracles faits a la main
 describe("ORDRE PAIE n°4 \u246b LE DEFAUT QUE CES PROFILS ONT TROUVE -- ET FERME", () => {
   // ------------------------------------------------------------
   //  BLANC-O4-PAIE-04 — AU DEMI-CENTIME, LA LIGNE PAYAIT LE CENTIME DU
-  //  DESSOUS. TRANCHE PAR WILFRID ET FERME LE 22.10 A 21 h 57.
+  //  DESSOUS. TRANCHE PAR LE PROPRIÉTAIRE ET FERME LE 22.10 A 21 h 57.
   //
   //  MESURE (expression de la maison, `grund = eff.net/60*rate`, lohn.js:777,
   //  arrondie par geldLinie) : sur les 1 440 720 couples taux x minutes pour
@@ -500,7 +500,7 @@ describe("ORDRE PAIE n°4 \u246b LE DEFAUT QUE CES PROFILS ONT TROUVE -- ET FERM
   //  src/lib/format.js, hors de mon perimetre, et le banc n°482 GELAIT ce
   //  bord — un gel pose pour prouver qu un remaniement ne changeait rien, PAS
   //  pour trancher la regle du demi. Trancher etait une decision.
-  //  ELLE EST TOMBEE : Wilfrid, par sa regle du 21 h 12 (« la paie est exacte
+  //  ELLE EST TOMBEE : le propriétaire, par sa regle du 21 h 12 (« la paie est exacte
   //  au centime ; toute difference, meme d un centime, est un ECART, jamais
   //  arrondie dans l autre sens »), portee au §0 bis le 22.10 a 21 h 57.
   //  rund2 applique desormais sa regle ecrite (format.js:42, bruit binaire
@@ -520,7 +520,7 @@ describe("ORDRE PAIE n°4 \u246b LE DEFAUT QUE CES PROFILS ONT TROUVE -- ET FERM
     // AVANT (mesure du 22.10, avant la decision) : 7716. La ligne payait un
     // centime de moins que la regle ecrite, au detriment du salarie.
     expect(7716, "ce que la ligne payait AVANT").toBe(7716);
-    // APRES la decision de Wilfrid (§0 bis 21 h 57) : rund2 applique sa regle
+    // APRES la decision de le propriétaire (§0 bis 21 h 57) : rund2 applique sa regle
     // ecrite, et la ligne paie ce que le calcul a la main donne.
     expect(app, "ce que la ligne paie MAINTENANT").toBeCloseTo(7717, EXACT);
     expect(main, "ce que la regle ecrite donne").toBe(7717);

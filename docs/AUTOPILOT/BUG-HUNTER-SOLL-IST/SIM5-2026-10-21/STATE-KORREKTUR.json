@@ -16,11 +16,11 @@
     },
     {
       "quand": "775f1d707 (sim5/kampagne)",
-      "fait": "Wilfrid tranche l'ordre du jour : preuve d'écran avant correction, blanc traité avec l'écart, les Opus n'avancent rien avant un écart prouvé — aucune relecture adverse, aucune liste de candidats, aucun correctif d'avance."
+      "fait": "le propriétaire tranche l'ordre du jour : preuve d'écran avant correction, blanc traité avec l'écart, les Opus n'avancent rien avant un écart prouvé — aucune relecture adverse, aucune liste de candidats, aucun correctif d'avance."
     },
     {
       "quand": "8430e14ac (sim5/kampagne)",
-      "fait": "Wilfrid retire NOMMÉMENT le brief de rapprochement des règles donné à O2 (et la relecture adverse donnée à O1/O3/O4) : 'il n'appartient à aucun correcteur', il reste porté par S1 (SOLL-ABGLEICH.md, PARAMETRES-GELES.json). SOLL-ABGLEICH-CODE.md annoté en conséquence (retiré du périmètre, gardé comme trace technique, non autoritaire) ; je n'en écris plus et n'en tire aucun correctif."
+      "fait": "le propriétaire retire NOMMÉMENT le brief de rapprochement des règles donné à O2 (et la relecture adverse donnée à O1/O3/O4) : 'il n'appartient à aucun correcteur', il reste porté par S1 (SOLL-ABGLEICH.md, PARAMETRES-GELES.json). SOLL-ABGLEICH-CODE.md annoté en conséquence (retiré du périmètre, gardé comme trace technique, non autoritaire) ; je n'en écris plus et n'en tire aucun correctif."
     },
     {
       "quand": "après 8430e14ac",
@@ -32,7 +32,7 @@
     },
     {
       "quand": "4978778f9 → eec3621ad (sim5/kampagne), 21.10 ~12 h 20-12 h 35",
-      "fait": "Trois consignes nouvelles lues et appliquées : (1) ne jamais forcer sa branche — je passe du rebase au merge ; (2) Wilfrid tranche le modèle LNW en lecture (b), un seul client et le scan de B en refus manuel à l'envoi ; (3) journal des bascules — la bascule annoncée ~12 h 40 (clause 554, 95034b32a) touche la forme de la ligne Material, les Sollbesetzungen sous ancien sigle, et le Gewinn par Baustelle si une Pauschale porte un ancien sigle. Consigne retenue : un montant de rentabilité qui bouge sans geste s'explique d'abord par le build_servi, pas par un écart. Aucun de ces commits ne touche src/lib."
+      "fait": "Trois consignes nouvelles lues et appliquées : (1) ne jamais forcer sa branche — je passe du rebase au merge ; (2) le propriétaire tranche le modèle LNW en lecture (b), un seul client et le scan de B en refus manuel à l'envoi ; (3) journal des bascules — la bascule annoncée ~12 h 40 (clause 554, 95034b32a) touche la forme de la ligne Material, les Sollbesetzungen sous ancien sigle, et le Gewinn par Baustelle si une Pauschale porte un ancien sigle. Consigne retenue : un montant de rentabilité qui bouge sans geste s'explique d'abord par le build_servi, pas par un écart. Aucun de ces commits ne touche src/lib."
     }
   ],
   "etape": "posé, en attente d'un écart prouvé",

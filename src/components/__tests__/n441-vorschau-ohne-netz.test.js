@@ -1,7 +1,7 @@
 // ============================================================
 //  n°441 — L'APERÇU D'UNE PIÈCE NE DEMANDE RIEN AU RÉSEAU.
 //
-//  ORDRE DE WILFRID (12.09.2026) : « corrige », sur deux défauts mesurés en
+//  ORDRE DE LE PROPRIÉTAIRE (12.09.2026) : « corrige », sur deux défauts mesurés en
 //  production par la recette rz-fixed-im-rahmen. Celui-ci : l'aperçu faisait
 //  `fetch(file.data)` sur une data-URL, ce que le navigateur traite comme une
 //  requête réseau. Notre `connect-src` (public/_headers) ne permet pas `data:`,

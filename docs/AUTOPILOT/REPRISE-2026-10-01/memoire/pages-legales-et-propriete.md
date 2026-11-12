@@ -1,6 +1,6 @@
 ---
 name: pages-legales-et-propriete
-description: Impressum et Datenschutz en ligne (12.09) ; DSB = Olivier Begue ; la propriete du logiciel n est ecrite NULLE PART et Wilfrid est salarie -> §69b UrhG joue contre lui par defaut
+description: Impressum et Datenschutz en ligne (12.09) ; DSB = Olivier Begue ; la propriete du logiciel n est ecrite NULLE PART et le propriétaire est salarie -> §69b UrhG joue contre lui par defaut
 metadata: 
   node_type: memory
   type: project
@@ -13,14 +13,14 @@ metadata:
 authentification, liees depuis le pied de l ecran de connexion (`jg-recht` dans
 AuthGate, libelle traduit dans les cinq langues). Commit `2ec398ee`.
 
-**Les donnees de la societe** (lettre a en-tete fournie par Wilfrid) : Josan GmbH,
+**Les donnees de la societe** (lettre a en-tete fournie par le propriétaire) : Josan GmbH,
 Werner-von-Siemens-Str. 2, 64319 Pfungstadt. Geschaftsfuhrerin Frau Annie Begue
 Kouam. Amtsgericht Darmstadt HRB 101236. USt-IdNr. DE339864137. Tel. +49 6157
 9848081, info@josan-gmbh.de. **La Steuernummer et le numero EORI ne se publient
 jamais** : ils sont sur la lettre mais exclus des pages.
 
-**Datenschutzbeauftragter : Herr Olivier Begue** (decision de Wilfrid le 12.09).
-Wilfrid voulait d abord se designer lui-meme ; je l ai ecarte et il a suivi :
+**Datenschutzbeauftragter : Herr Olivier Begue** (decision de le propriétaire le 12.09).
+le propriétaire voulait d abord se designer lui-meme ; je l ai ecarte et il a suivi :
 l art. 38(6) DSGVO et le §6 Abs. 5 BDSG interdisent le conflit d interets, et
 celui qui a concu, developpe et administre le systeme ne peut pas le controler.
 Meme reserve a verifier pour Olivier Begue : il porte le nom de la
@@ -30,7 +30,7 @@ Datenschutz (un alias `datenschutz@` serait plus propre).
 
 **LA PROPRIETE DU LOGICIEL N EST ECRITE NULLE PART.** Mesure du 12.09 : pas de
 fichier LICENSE, pas de champ `author` dans package.json, README encore celui du
-gabarit Vite. Faits donnes par Wilfrid : il est **salarie** de Josan, et le
+gabarit Vite. Faits donnes par le propriétaire : il est **salarie** de Josan, et le
 developpement **n a pas ete fait dans le cadre de ses fonctions**, c est son idee
 propre. Le §69b UrhG donne a l employeur l exclusivite des droits d exploitation
 pour un logiciel cree « in Wahrnehmung seiner Aufgaben » ; le critere est la
@@ -43,11 +43,11 @@ elle l obtiendrait. L enjeu reel est de garder le droit d en faire autre chose
 ailleurs, et cela se regle par un ecrit, pas par des preuves.
 
 La ligne de l Impressum dit volontairement « Urheber und Entwicklung : Romuald
-Wilfrid Nya » et **aucun symbole de copyright** : la qualite d auteur reste
+le propriétaire » et **aucun symbole de copyright** : la qualite d auteur reste
 acquise en toute hypothese, la titularite des droits d exploitation n est pas
 tranchee, et la page n avait pas a preempter.
 
-**Reste ouvert, et c est a Wilfrid :**
+**Reste ouvert, et c est a le propriétaire :**
 1. la Klarstellungs- und Lizenzvereinbarung d une page, a signer AVANT que
    l entreprise ne depende de l outil pour payer les salaires ;
 2. l autorite de tutelle a nommer dans l Impressum si Josan detient une

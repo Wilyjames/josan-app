@@ -2,7 +2,7 @@
 // ============================================================
 //  13.08 · DÉFAUT n°113 — LE MOIS DE PAIE S'ARRÊTAIT AU BRUTTO.
 //
-//  Wilfrid, le 11.08 : « on doit voir le montant SANS Abzüge, après le
+//  le propriétaire, le 11.08 : « on doit voir le montant SANS Abzüge, après le
 //  montant AVEC Abzüge » — et « ça doit être dans Lohn ».
 //
 //  Le n°72 a répondu… dans le seul Mitarbeiter-Verlauf, qui ne montre QU'UN
@@ -102,7 +102,7 @@ describe("n°113 · ce qui a été coupé du mois se retrouve dans le mois", () 
     expect(s.auszahlung).toBe(rund(s.brutto - s.abzuege));
   });
 
-  // Q49, 02.09.2026 — RÈGLE RETENUE PAR WILFRID : « arrondir l'Auszahlung
+  // Q49, 02.09.2026 — RÈGLE RETENUE PAR LE PROPRIÉTAIRE : « arrondir l'Auszahlung
   // seulement ; Brutto et Abzüge restent au centime ; Brutto − Abzüge =
   // Auszahlung tient ». Le n°113 avait fait de `bruttoGerundet` l'autorité de
   // la soustraction : le CSV du mois publiait alors un Brutto au centime à
@@ -138,7 +138,7 @@ describe("n°113 bis · les cinq sorties disent la même chose", () => {
 
   // 06.09.2026 · S52 / DÉCISION 2 — LE n°113 EST REMIS DANS SA FORME.
   // Une passe du 05.09 avait ouvert une ligne 2000 PAR retenue et ce banc
-  // avait suivi (trois montants distincts dans le fichier). Wilfrid a tranché
+  // avait suivi (trois montants distincts dans le fichier). le propriétaire a tranché
   // l'inverse le matin même : « 2 · Lohnart 2000 unique au DATEV — une ligne,
   // doctrine n°113 tient ; le cahier se corrige. » Le fichier du Steuerberater
   // reprend donc EXACTEMENT sa forme du 13.08 : une seule ligne, la SOMME des

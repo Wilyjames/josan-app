@@ -28,7 +28,7 @@ déconnecte : tout passe par `supabase.auth.signOut`.
 |---|---|---|---|
 | A | `supabase.js:404` | `local` | la session est déclarée MORTE : un 401 d'une lecture, puis un `refreshSession()` **refusé** (4xx, ou motif portant « refresh token »/« session »). Un refus temporaire (5xx, réseau) ne ferme rien. Émet ensuite `josan:sitzung-tot`. |
 | B | `AuthGate.jsx:939` (fonction `signOut`, l.857) | `local` | le départ VOULU : les boutons « Abmelden » (l.1120, l.1135), « Abbrechen » (l.1095) — **et le refus de monde** (`weltVerweigern`, l.528-531). |
-| C | `AuthGate.jsx:1024` | `global` | fin d'un changement de mot de passe (lien d'invitation / réinitialisation). Décision de Wilfrid du 24.09 : cette sortie-là reste globale. |
+| C | `AuthGate.jsx:1024` | `global` | fin d'un changement de mot de passe (lien d'invitation / réinitialisation). Décision de le propriétaire du 24.09 : cette sortie-là reste globale. |
 
 **LE PIÈGE DE CETTE ENQUÊTE, et il faut le dire avant le reste :** un POST
 `/auth/v1/logout` observé ne prouve PAS un départ global. `_signOut` de auth-js
@@ -110,7 +110,7 @@ l'app, pas un défaut d'application.
    porte date du 14.09 : l'écart est un écart de versions, pas de lieu.
 
 Corollaire pour la poseuse : **cela se reproduira à l'identique sur la machine
-de Wilfrid**, en cloud comme hors cloud, tant que la porte ne choisit pas
+de le propriétaire**, en cloud comme hors cloud, tant que la porte ne choisit pas
 d'onglet. Si elle mesure le contraire hors cloud, c'est que son profil Chrome
 porte un monde MÉMORISÉ d'avant (`weltErinnert`, par e-mail) — la session y
 naît déjà du bon côté, et c'est la seule divergence que le code autorise.
@@ -123,7 +123,7 @@ naît déjà du bon côté, et c'est la seule divergence que le code autorise.
    `MITARBEITER_KONTEN` pour trancher par défaut.
 2. La même porte : lire aussi le motif HORS `.jg-err` (le `div` de l.1093/1203),
    pour qu'un refus ne se rende plus jamais comme « sans message d'erreur ».
-3. Côté app, si Wilfrid le veut un jour : donner `role="alert"` à ce `div`.
+3. Côté app, si le propriétaire le veut un jour : donner `role="alert"` à ce `div`.
    C'est une phrase qui annonce un échec à l'écran, et un lecteur d'écran ne
    l'annonce pas aujourd'hui. **Aucune urgence pour la mesure** : les deux
    premiers points suffisent, et ils ne touchent qu'un instrument.

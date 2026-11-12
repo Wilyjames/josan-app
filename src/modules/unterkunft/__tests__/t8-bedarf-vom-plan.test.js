@@ -1,7 +1,7 @@
 // ============================================================
 //  TRAIN 8 · lot bedarf-vom-plan — LE PLAN DEMANDE LE LOGEMENT, LE MANAGER LE CHERCHE.
 //
-//  ORDRES DE WILFRID, mot pour mot :
+//  ORDRES DE LE PROPRIÉTAIRE, mot pour mot :
 //  · 22.10.2026, 21 h 00 (déjà au dossier, planFreigabe.js en tête) :
 //    « le unterkunft doit etre decider egalement ds le wochenplannung… et
 //    quand c est fait le unterkunft manager voit qu il doit chercher le
@@ -76,7 +76,7 @@ const dossierAus = (m, { block = kasten(), tag = "2026-11-04", akteur = "Einsatz
   m.bedarfDossierVomPlan({ maId: "m10", name: "Tobias Kern", baustelle: "VT2609-B03", tag, akteur,
     ...m.bedarfTageImKasten({ block, monday: MONTAG, name: "Tobias Kern", baustelle: "VT2609-B03" }) });
 
-describe("T8 · le plan demande le logement, le manager le cherche (Wilfrid, 22.10 et 24.10)", () => {
+describe("T8 · le plan demande le logement, le manager le cherche (le propriétaire, 22.10 et 24.10)", () => {
   it("① le producteur existe et la cellule 🏠 du Kasten l'appelle", async () => {
     const m = await modul();
     expect(m, "src/modules/unterkunft/planBedarf.js manque : aucun producteur côté plan").not.toBe(null);

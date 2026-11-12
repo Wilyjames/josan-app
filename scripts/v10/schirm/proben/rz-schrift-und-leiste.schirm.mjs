@@ -142,7 +142,7 @@ const fussLesen = (page) => page.evaluate(() => {
   };
 });
 
-/** Les mots que Wilfrid a fait retirer de l'écran. */
+/** Les mots que le propriétaire a fait retirer de l'écran. */
 const VERBANNT = ["lokal", "Team-Modus", "Team Modus"];
 
 export const probe = {

@@ -1,5 +1,5 @@
 // ============================================================
-//  G25 · DÉCISION DE WILFRID (09.11.2026, audit Business) : « Nachträge
+//  G25 · DÉCISION DE LE PROPRIÉTAIRE (09.11.2026, audit Business) : « Nachträge
 //  genehmigt/abgerechnet ARCHIVÉS, jamais supprimés ; statut par RPC
 //  nachtrag_entscheiden ».  Migration : 20261109110200 (trg_18b).
 //

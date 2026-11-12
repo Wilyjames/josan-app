@@ -99,7 +99,7 @@ describe("UNITÉ · ③ le relais est préparé, et il ne part pas tout seul", (
     const auftrag = relaisAlsAuftrag(vorschlag);
     expect(auftrag.schritte[0].porte).toBe("sende");
     const lauf = await auftragAusfuehren(auftrag, {
-      akteur: { name: "Wilfrid Nya", rolle: "material" }, tueren, speicher: null, frage: "Prüfe den Monat.",
+      akteur: { name: "le propriétaire", rolle: "material" }, tueren, speicher: null, frage: "Prüfe den Monat.",
     });
     expect(lauf.ok).toBe(true);
     expect(rufe).toHaveLength(1);

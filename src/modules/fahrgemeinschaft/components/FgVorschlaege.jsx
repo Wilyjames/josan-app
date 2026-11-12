@@ -303,7 +303,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     {m.startQuelle === "unterkunft" ? " 🏠" : ""}</span>))}
               </div>
               {/* ============================================================
-                  05.09.2026 — DÉCISION n°12 DE WILFRID (S47) : « Depuis le
+                  05.09.2026 — DÉCISION n°12 DE LE PROPRIÉTAIRE (S47) : « Depuis le
                   départ réel du conducteur (95,6 km), détour compté ET
                   AFFICHÉ. »
 
@@ -349,7 +349,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
               <div className="uk-akt kf-lt-akt no-print">
                 {!darfIchSchreiben ? <span className="hint" data-testid="fg.nur-lesen">{tt(FG_NUR_LESEN)}</span> : bestForm && bestForm.vorschlagId === v.id
                   ? <>
-                    {/* 04.09.2026, règle (3) de Wilfrid · audit des champs,
+                    {/* 04.09.2026, règle (3) de le propriétaire · audit des champs,
                         territoire 3 : deux largeurs en px réinventées et un
                         placeholder qui servait d'étiquette — il disparaît dès
                         qu'on tape, et le champ ne dit plus ce qu'il est. Les
@@ -613,7 +613,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       } catch (e) { toast && toast(e.message, "err"); }
                     }}>⚠ {tt("Problem melden")}</button>}
                   {/* ============================================================
-                      04.09.2026, règle (1) de Wilfrid · audit A1-36 — LE SEUL
+                      04.09.2026, règle (1) de le propriétaire · audit A1-36 — LE SEUL
                       BOUTON MUET D'UNE RANGÉE OÙ TOUS LES AUTRES DEMANDENT.
 
                       Ses quatre voisins de ce même fichier (l.170, `mitGrund`)

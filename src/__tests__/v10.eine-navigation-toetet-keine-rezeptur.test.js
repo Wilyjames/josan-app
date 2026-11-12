@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · UNE NAVIGATION NE TUE PLUS UNE RECETTE.
 //
-//  12.09.2026, ordre de Wilfrid : « repare deja toi meme ces erreur..rend les
+//  12.09.2026, ordre de le propriétaire : « repare deja toi meme ces erreur..rend les
 //  vert ».
 //
 //  CE QUE LA MESURE A TROUVÉ. Au rejeu des 28 et 29.09, une seule phrase revient

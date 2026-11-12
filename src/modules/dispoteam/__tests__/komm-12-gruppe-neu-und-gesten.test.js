@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 · lot ③ (Wilfrid : « créer un nouveau groupe avec les Mitarbeiter de la Dispo qu'on veut ;
+//  09.11.2026 · KOMM-12 · lot ③ (le propriétaire : « créer un nouveau groupe avec les Mitarbeiter de la Dispo qu'on veut ;
 //  les fonctionnalités d'une messagerie, à part l'appel, côté Dispo ») :
 //   ① « Neue Gruppe » native : tri des candidats (Dispo d'abord), vérification avant l'envoi ;
 //   ② quitter un groupe (démo = serveur : le dernier Verwalter ne part pas seul) ;

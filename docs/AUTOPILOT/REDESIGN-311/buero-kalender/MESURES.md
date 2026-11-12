@@ -49,4 +49,4 @@ Un écran de 320 px donne une carte d'environ 276 px, au-dessus de la borne de 2
 
 ## Ce que ces captures ne prouvent pas
 
-Elles ne montrent pas un mois réel avec des absences cliquées (la démonstration n'a pas de Soll-Stunden pour cette personne, d'où « Soll fehlt » partout), ni l'effet au pouce du pied collant. Le jugement revient à Wilfrid.
+Elles ne montrent pas un mois réel avec des absences cliquées (la démonstration n'a pas de Soll-Stunden pour cette personne, d'où « Soll fehlt » partout), ni l'effet au pouce du pied collant. Le jugement revient à le propriétaire.

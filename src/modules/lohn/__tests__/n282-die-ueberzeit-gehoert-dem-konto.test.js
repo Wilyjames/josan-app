@@ -2,7 +2,7 @@
 //  DÉFAUT n°282 — LE RÉGIME « ÜZ AUSBEZAHLT » PAYAIT L'HEURE
 //  SUPPLÉMENTAIRE ET LA FAISAIT DISPARAÎTRE DU COMPTE.
 //
-//  DÉCISION DE WILFRID, 19.08.2026 (Wortlaut 154), verbatim :
+//  DÉCISION DE LE PROPRIÉTAIRE, 19.08.2026 (Wortlaut 154), verbatim :
 //      « les heures supplementaire vont au compteur »
 //      « et sont considerer le moi d apres »
 //
@@ -162,7 +162,7 @@ describe("n282 KETTE — aval : ce que les consommateurs reçoivent", () => {
   });
 
   it("③ LE MOIS SUIVANT : le NEU devient le Vormonat, sans une saisie humaine", () => {
-    // Wilfrid : « et sont considerer le moi d apres ». C'est le report du
+    // le propriétaire : « et sont considerer le moi d apres ». C'est le report du
     // compteur qui l'exécute — la chaîne remonte les mois toute seule.
     const vormonatSeptembre = azkVormonatAuto({
       monat: "2026-09", name: "P-N282-UEZ", sd: SD, einsaetze: EINSAETZE,

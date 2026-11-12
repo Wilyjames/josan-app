@@ -1,7 +1,7 @@
 /* 08.11.2026 · KOMM-DESIGN-2 — le cadre de l'écran Team. La feuille de Team elle-même est la palette
-   de Wilfrid (src/styles/team.js, TEAM_CSS sous .teamapp). Ici, seulement la place que Team prend :
+   de le propriétaire (src/styles/team.js, TEAM_CSS sous .teamapp). Ici, seulement la place que Team prend :
    la zone de contenu sous la Kopfleiste, avec une hauteur définie (exigence de la palette).
-   La barre latérale et la Kopfleiste de l'app restent comme elles sont (ordre de Wilfrid, 08.11).
+   La barre latérale et la Kopfleiste de l'app restent comme elles sont (ordre de le propriétaire, 08.11).
    Ces règles n'agissent QUE lorsque l'écran Team est ouvert (:has(.teamapp)). */
 #komm-maquette.teamapp{display:block;position:relative;width:auto;height:calc(100dvh - 113px);margin:-22px -26px 0;overflow:hidden}
 /* D3 : le seul !important de la feuille — les .content du téléphone posent leur padding en !important (styles.js). */
@@ -196,11 +196,11 @@
   #komm-maquette.teamapp .banner .t button{margin-top:0;font-size:var(--fs-md);line-height:1.2}
 }
 
-/* 08.11 KOMM-DESIGN-10 · DEMANDE DE WILFRID : tout l'écran au chat. Le bloc du haut (rail des rubriques, bandeau Push, recherche,
+/* 08.11 KOMM-DESIGN-10 · DEMANDE DE LE PROPRIÉTAIRE : tout l'écran au chat. Le bloc du haut (rail des rubriques, bandeau Push, recherche,
    puces, ligne « Archiviert ») se masque d'un bouton toujours visible (ligne « Chats » et en-tête du fil) : masqué par défaut,
    mémorisé par appareil (KommTeam.jsx, data-kopf). Le bloc rendu glisse en place (court ; rien si prefers-reduced-motion). */
 #komm-maquette.teamapp .km-kopf{display:contents}
-@media (max-width:1023px){#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:none}}   /* 09.11 · A (a), capture de Wilfrid : au bureau (≥ 1024) le rail reste */
+@media (max-width:1023px){#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:none}}   /* 09.11 · A (a), capture de le propriétaire : au bureau (≥ 1024) le rail reste */
 #komm-maquette.teamapp .app[data-kopf="zu"] .km-kopf,
 #komm-maquette.teamapp .app[data-kopf="zu"] #clist>.arch{display:none}
 #komm-maquette.teamapp .km-kopfknopf{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);width:auto;min-width:var(--tap);height:var(--tap);padding:0 var(--sp-2);border-radius:var(--tap);box-sizing:border-box}
@@ -339,7 +339,7 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .btn.pri:not(:disabled){backg
 #komm-maquette.teamapp .sel .jw-knopf{border:0;background:transparent;box-shadow:none;padding-left:0;min-height:var(--tap)}
 #komm-maquette.teamapp .dt-feld .jw-knopf{padding:0 var(--sp-3);min-height:var(--tap)}
 
-/* KOMM-10 · charte premium (A 15:05Z, ordre de Wilfrid) : le formulaire « Anforderung an Mitarbeiter » prend le champ de la palette
+/* KOMM-10 · charte premium (A 15:05Z, ordre de le propriétaire) : le formulaire « Anforderung an Mitarbeiter » prend le champ de la palette
    (team-komponenten.css .fld : 46 de haut, rayon 12, liseré --linie-stark, fond --flaeche, focus vert), jamais l'aspect natif ; les cases
    à cocher sont celles de la palette (.pk : carrées, vert coché, coche dessinée). */
 #komm-maquette.teamapp .dt-anf-neu{gap:var(--sp-3)}
@@ -418,7 +418,7 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .btn.pri:not(:disabled){backg
 /* KOMM-11 · inventaire 31 : les avatars étaient mélangés vers la nuit (color-mix --tm-nacht) — la teinte tournait (saumon → terre cuite,
    lavande → violet foncé). Désormais la teinte et la saturation de la palette sont GARDÉES (oklch relatif) ; seule la luminosité descend,
    juste assez pour 4,6:1 sous le blanc (AA). Valeurs L calculées une fois par teinte (--tm-av-0…11), mêmes dans kommRubriken.css. */
-/* KOMM-11 · TEAM EN PLEIN ÉCRAN AUTOMATIQUE AU BUREAU (Wilfrid 19:26Z ; KommVollbild.jsx pose <html data-komm-voll> au bureau seul,
+/* KOMM-11 · TEAM EN PLEIN ÉCRAN AUTOMATIQUE AU BUREAU (le propriétaire 19:26Z ; KommVollbild.jsx pose <html data-komm-voll> au bureau seul,
    ≥ 761 × 600). Barre latérale, Kopfleiste et bande Kommunikation masquées (montées : leurs compteurs restent lus) ; Team prend toute la
    fenêtre. La sortie « Zurück » est posée dans la rangée de titre de la colonne de gauche (le titre se décale d'autant : rien ne pousse
    la liste). Téléphone : l'attribut n'est jamais posé. */
@@ -442,8 +442,8 @@ html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:non
 [data-theme=dark] #komm-maquette.teamapp .km-voll-pille{background:color-mix(in srgb,var(--akzent) 22%,var(--flaeche));color:var(--tm-auf-nacht)}
 [data-theme=dark] #komm-maquette.teamapp .km-voll-pille.k{background:color-mix(in srgb,var(--tm-auf-nacht) 14%,var(--flaeche));color:var(--tm-auf-nacht)}
 [data-theme=dark] #komm-maquette.teamapp .km-voll-knopf{background:color-mix(in srgb,var(--tm-auf-nacht) 12%,transparent);color:var(--tm-auf-nacht)}
-/* HOTFIX-TEAM-CSS-11 · le point 4 de Wilfrid EN PLEIN ÉCRAN AU BUREAU : la zone réservée au geste ne laissait que --sp-2
-   (8 px) entre lui et le titre — le même 8 px que Wilfrid a montré du doigt pour « + Vollbild ». Elle passe à --sp-3 (12 px),
+/* HOTFIX-TEAM-CSS-11 · le point 4 de le propriétaire EN PLEIN ÉCRAN AU BUREAU : la zone réservée au geste ne laissait que --sp-2
+   (8 px) entre lui et le titre — le même 8 px que le propriétaire a montré du doigt pour « + Vollbild ». Elle passe à --sp-3 (12 px),
    le token que M1.t-dispoteam a lui-même retenu pour détacher le geste d'entrée (§55, `margin-right:var(--sp-3)`). Une seule
    valeur, déjà celle de la maison. On NE LUI MET PAS de bord ni de fond : la l. 1356 écrit noir sur blanc que « la sortie du
    plein écran reste lisible, SANS pastille grise » — c'est une décision du propriétaire, et 12 px d'air suffisent à ce que
@@ -460,12 +460,12 @@ html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:non
   #komm-maquette.teamapp .chead .who .km-min0>b{white-space:normal;overflow:visible;overflow-wrap:break-word;hyphens:manual;line-height:1.15}
   #komm-maquette.teamapp .chead .who>.av{display:none}   /* ~48 px rendus au titre : il tient sur une ou deux lignes, sans césure */
 }
-/* Mitteilungen → Team (ordre de Wilfrid 08.11 23:52Z) : l'ancien écran Mitteilungen (Anfragen der Mitarbeiter, courrier MA, fils de
+/* Mitteilungen → Team (ordre de le propriétaire 08.11 23:52Z) : l'ancien écran Mitteilungen (Anfragen der Mitarbeiter, courrier MA, fils de
    chantier) s'ouvre dans la colonne du milieu de Team, rubrique Postfach. App le rend par un portail dans .km-postfach-inhalt. */
 #komm-maquette.teamapp .km-postfach-voll{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;background:var(--flaeche)}
 #komm-maquette.teamapp .km-postfach-voll>.lh{flex:none}
 #komm-maquette.teamapp .km-postfach-inhalt{flex:1 1 auto;min-height:0;overflow:auto;padding:var(--sp-3) var(--sp-4) var(--sp-5);overscroll-behavior:contain}
-/* 09.11 · FIX-TEAM (ordre de Wilfrid, relayé par A) : un service = son rond de couleur (--ab, table src/lib/abteilungIkonen.js) et son
+/* 09.11 · FIX-TEAM (ordre de le propriétaire, relayé par A) : un service = son rond de couleur (--ab, table src/lib/abteilungIkonen.js) et son
    pictogramme blanc ; dans l'en-tête du fil ouvert (Postfach), le rond prend la place du 💬 de DispoFaden. */
 #komm-maquette.teamapp .av.km-abt>.i{width:58%;height:58%}
 #komm-maquette.teamapp .km-postfach-voll .sec-n:has(>.km-abt-kopf){font-size:0;padding:0 var(--sp-1);display:inline-flex;align-items:center}
@@ -490,7 +490,7 @@ html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:non
 #komm-maquette.teamapp :is(button.refcard,.km-verweis-link):disabled{cursor:default;opacity:.7}
 
 /* ============================================================
-   09.11 · KOMM-11 — « BIEN PLUS PREMIUM, COLORÉ » (ordre de Wilfrid ~00:20Z, relayé par A : prime sur la porte palette,
+   09.11 · KOMM-11 — « BIEN PLUS PREMIUM, COLORÉ » (ordre de le propriétaire ~00:20Z, relayé par A : prime sur la porte palette,
    écart consigné « voulu »). Accents sur les non-lus, couleur du service, typographie fine, fonds de cartes subtils —
    bureau et téléphone, clair et sombre. Aucune règle de mise en page : seulement couleur, graisse, fond, ombre.
    ============================================================ */
@@ -554,7 +554,7 @@ body:has(#komm-maquette.teamapp) .toasts>.toast[data-typ="plan"]{display:none}
 
 /* ============================================================
    09.11.2026 · KOMM-12 — TEAM DISPO : VOLLBILD CORRIGÉ + « INONDÉ DE COULEUR ».
-   Ordres de Wilfrid, en direct (09.11) :
+   Ordres de le propriétaire, en direct (09.11) :
      « il y a encore des problèmes avec le vollbild » ;
      « waouhhh c'est trop beau … au niveau des messages … l'intérieur des messages et couleur » ;
      « en fait ça doit être multicolore / quand on ouvre la messagerie on doit être inondé de couleur /
@@ -578,7 +578,7 @@ body:has(#komm-maquette.teamapp) .toasts>.toast[data-typ="plan"]{display:none}
    DÉCIDÉ : la couleur du fil et de l'auteur (--c, table --tm-name-*) ne sert plus de simple liseré,
    elle PORTE l'écran — nappes en dégradé derrière le fil, barre des rubriques arc-en-ciel, lignes de
    la liste lavées de leur couleur, bulles en dégradé, en-tête à quatre temps. MES bulles gardent le
-   bleu nuit (ce que Wilfrid a retenu), enrichi d'un dégradé violet-nuit.
+   bleu nuit (ce que le propriétaire a retenu), enrichi d'un dégradé violet-nuit.
    Clair ET sombre, bureau ET téléphone, Vollbild ET normal. Encre ≥ 4,5:1, traits ≥ 3:1.
    ============================================================ */
 
@@ -607,7 +607,7 @@ body:has(#komm-maquette.teamapp) .toasts>.toast[data-typ="plan"]{display:none}
 
 /* ---- 2 · VOLLBILD ① : le rail tenait dans la SEULE colonne de gauche — 551 px de boutons pour 458 de
    place, à 1280 comme à 1920 : trois rubriques, l'engrenage et le profil sortaient du cadre, il fallait
-   faire défiler une barre d'icônes (c'est l'icône coupée au bord gauche de la capture de Wilfrid).
+   faire défiler une barre d'icônes (c'est l'icône coupée au bord gauche de la capture de le propriétaire).
    En plein écran la barre prend toute la fenêtre, sur sa propre rangée. ---- */
 html[data-komm-voll] #komm-maquette.teamapp .app{row-gap:10px}
 html[data-komm-voll] #komm-maquette.teamapp #rail{grid-column:1 / -1;grid-row:1;overflow-x:visible;margin:0;border-radius:20px;border:1px solid var(--kp-hair)}
@@ -719,7 +719,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
     linear-gradient(168deg,color-mix(in srgb,var(--kp-c1) 3%,transparent) 0%,transparent 55%,color-mix(in srgb,var(--kp-c2) 3%,transparent) 100%);
 }
 
-/* ---- 10 · l'INTÉRIEUR DES MESSAGES — ce que Wilfrid a retenu (« waouhhh c'est trop beau … au niveau
+/* ---- 10 · l'INTÉRIEUR DES MESSAGES — ce que le propriétaire a retenu (« waouhhh c'est trop beau … au niveau
    des messages … l'intérieur des messages et couleur »), poussé au dégradé. MES bulles : bleu nuit
    relevé de violet. Celles des autres : la couleur de leur auteur, en lavis, liseré conservé. ---- */
 #komm-maquette.teamapp #msgs .bub{border-radius:18px;line-height:1.52;letter-spacing:.002em}
@@ -775,7 +775,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp #msgs .m:not(.me) .bub>.chev{width:34px;background:linear-gradient(90deg,transparent,var(--flaeche) 46%)}
 #komm-maquette.teamapp #msgs .m.me .bub>.chev{width:34px;background:linear-gradient(90deg,transparent,var(--kp-nuit) 46%);color:color-mix(in srgb,var(--kp-auf-nuit) 70%,transparent)}
 
-/* ---- 16 · LA COLONNE DES CHATS porte la même nappe que le fil (Wilfrid, capture de la liste :
+/* ---- 16 · LA COLONNE DES CHATS porte la même nappe que le fil (le propriétaire, capture de la liste :
    « ici il doit avoir des gradient degradé mixé multicolore presque transparet »). Quatre teintes
    de l'annuaire (bleu, violet, sarcelle, or) se mêlent derrière TOUTE la colonne, à peine posées ;
    l'en-tête, le bloc du haut et la liste deviennent transparents pour la laisser passer, et chaque
@@ -806,11 +806,11 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 @media (max-width:720px),(max-height:520px) and (max-width:1000px){
   #komm-maquette.teamapp #left{background-size:100% 100vh}
 }
-/* ---- 17 · KOMM-12 (ordre de Wilfrid) : la PHOTO de profil d'un groupe remplace le pictogramme, dans la
+/* ---- 17 · KOMM-12 (ordre de le propriétaire) : la PHOTO de profil d'un groupe remplace le pictogramme, dans la
    liste comme dans l'en-tête du fil. Le rond garde sa taille et son liseré ; l'image couvre sans se déformer. ---- */
 #komm-maquette.teamapp .av.km-av-foto{background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent}
 #komm-maquette.teamapp .av.km-av-foto>*{display:none}
-/* ---- 18 · KOMM-12, 2e jour (Wilfrid : « l'or … doit être à 97 % transparent », « tendre vers le blanc ») :
+/* ---- 18 · KOMM-12, 2e jour (le propriétaire : « l'or … doit être à 97 % transparent », « tendre vers le blanc ») :
    les règles KOMM-11 posaient encore un FOND CRÈME/DORÉ plein sous les lignes (non lues : --km-akz-fl, or 9 % ;
    ouverte : la couleur du fil à 17 %, en !important). Nos lavis ne réglaient que l'image de fond : la couleur de
    fond d'avant restait dessous. On la rend transparente — c'est la nappe de la colonne (≤ 5 %) qui se voit. ---- */
@@ -818,7 +818,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp #clist .row.km-dienst.unread{background-color:transparent}
 #komm-maquette.teamapp #clist .row[aria-current="true"]{background-color:transparent!important}
 [data-theme=dark] #komm-maquette.teamapp #clist .row[aria-current="true"]{background-color:transparent!important}
-/* ---- 19 · KOMM-12 (Wilfrid 09.11, capture de prod 412 : « lorsqu'on défile les messages, il y a une fixation …
+/* ---- 19 · KOMM-12 (le propriétaire 09.11, capture de prod 412 : « lorsqu'on défile les messages, il y a une fixation …
    la zone que j'ai entourée est fixée — la fixation doit être enlevée », puis « je ne veux plus que quelque chose
    reste figé. Tout doit défiler ») : au téléphone, seule la liste (.list{overflow-y:auto} de la palette) défilait ;
    la barre des rubriques, le titre « Chats », la recherche et les filtres restaient figés en haut et la première
@@ -840,7 +840,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
   #komm-maquette.teamapp:not([data-fluid]) #left>#clist{flex:none;min-height:auto;overflow:visible}
 }
 
-/* ---- 20 · 09.11.2026 · KOMM-12 — TÉLÉPHONE, capture de prod de Wilfrid (train 2) :
+/* ---- 20 · 09.11.2026 · KOMM-12 — TÉLÉPHONE, capture de prod de le propriétaire (train 2) :
    ① les icônes du rail portaient un CADRE CARRÉ (anneau inset sur une pastille à rayon 0 — retiré au §5) ;
    ② la rangée était COUPÉE à droite (585 px de rubriques pour 410, overflow visible) : elle défile, fondu au bord ;
    ③ elle COLLAIT à la barre d'état : 8 px au-dessus, 8 px sur les côtés ;
@@ -880,7 +880,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
    barre passe sur sa propre rangée. AUCUNE valeur nouvelle, aucune règle nouvelle, et rien ne change pour un téléphone —
    portrait (≤ 720) comme paysage (≤ 520 de haut et ≤ 1000 de large), les deux bras sont ceux de la mise en page. ---- */
 @media (max-width:720px),(max-height:520px) and (max-width:1000px){
-  /* HOTFIX-TEAM-CSS-10 · le point 4 de Wilfrid AU TÉLÉPHONE (« + Vollbild collé au titre ») : le §55 de M1.t-dispoteam le règle
+  /* HOTFIX-TEAM-CSS-10 · le point 4 de le propriétaire AU TÉLÉPHONE (« + Vollbild collé au titre ») : le §55 de M1.t-dispoteam le règle
      au bureau (bord, fond, 12 px d'air sur « + Vollbild »), mais au téléphone la sortie reste POSÉE sur la rangée du titre, à
      8 px devant lui et en texte nu (l. 1362 lui retire bord et fond) : « ← Zurück  Chats » se lit comme un seul titre, et le
      titre perd le bord gauche de sa colonne (le rembourrage de la rangée, --team-voll-breite + 8 px, le pousse de 87 px).
@@ -893,7 +893,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
   #komm-maquette.teamapp .km-voll[data-telefon] .km-voll-knopf{min-height:36px;padding:0 var(--sp-3) 0 var(--sp-2);font-size:.86rem}
 }
 
-/* ---- 21 · 09.11.2026 · KOMM-12 — NON-LUS (Wilfrid : « ce surlignement des messages non lus est trop moche ») :
+/* ---- 21 · 09.11.2026 · KOMM-12 — NON-LUS (le propriétaire : « ce surlignement des messages non lus est trop moche ») :
    la barre de 3 px collée au bord d'une ligne ARRONDIE se tordait en croissant (les « lignes brisées »). Remplacée par
    un fin liseré de la couleur du fil (§7) et un point lumineux dans la marge gauche, centré sur l'avatar. ---- */
 /* Partout dans Team Dispo (Chats, Benachrichtigungen, Postfach ; la ligne ouverte aussi) — sauf la file Anfragen (.rq-row, ANFR-1). */
@@ -911,12 +911,12 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 
 /* ---- 22 · 09.11.2026 · KOMM-12 — la BARRE D'AUTEUR des bulles (bureau, capture 1440) : posée en ombre inset 4 px sur une
    bulle arrondie, elle épousait l'arrondi et se tordait aux deux bouts (les « lignes brisées », cette fois dans le fil).
-   Gardée — c'est l'intérieur des bulles que Wilfrid a aimé — mais en trait DROIT, arrondi, posé à l'intérieur. ---- */
+   Gardée — c'est l'intérieur des bulles que le propriétaire a aimé — mais en trait DROIT, arrondi, posé à l'intérieur. ---- */
 #komm-maquette.teamapp #msgs .m:not(.me) .bub[style*="--c"]{position:relative;box-shadow:var(--kp-o1),0 12px 26px -20px color-mix(in srgb,var(--c) 55%,transparent);padding-left:calc(var(--sp-3) + 4px)}
 #komm-maquette.teamapp #msgs .m:not(.me) .bub[style*="--c"]::before{content:"";display:block;position:absolute;left:6px;right:auto;top:9px;bottom:9px;width:3px;height:auto;border:0;border-radius:3px;box-shadow:none;transform:none;pointer-events:none;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 80%,var(--tm-nacht)))}
 
-/* ---- 23 · 09.11.2026 · KOMM-12 — QUI EST ONLINE (Wilfrid : « on doit également voir qui est online dans le Team Dispo » ;
+/* ---- 23 · 09.11.2026 · KOMM-12 — QUI EST ONLINE (le propriétaire : « on doit également voir qui est online dans le Team Dispo » ;
    puis « design ça encore mieux ») : une carte de verre presque blanche (voile multicolore ≤ 5 %), un en-tête vivant
    (point qui respire + nombre en pastille), des avatars cerclés de LEUR couleur (anneau dégradé) avec la pastille verte ;
    la même pastille sur l'avatar de chaque chat direct de qui est là. Source : la présence (praesenzSpeicher.js). ---- */
@@ -953,7 +953,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 [data-theme=dark] #komm-maquette.teamapp :is(.km-on-p,.km-on-n){color:color-mix(in srgb,var(--tm-auf-nacht,#fff) 82%,transparent)}
 [data-theme=dark] #komm-maquette.teamapp .km-online-t b{color:var(--tm-nacht,#1b2537)}
 
-/* ---- 24 · 09.11.2026 · KOMM-12 — BUREAU HORS VOLLBILD (captures de prod 2000 px de Wilfrid) :
+/* ---- 24 · 09.11.2026 · KOMM-12 — BUREAU HORS VOLLBILD (captures de prod 2000 px de le propriétaire) :
    ① le rail tient dans la colonne de gauche (556 px de rubriques pour 458) : il était COUPÉ net à droite → il défile,
       fondu au bord, sans barre de défilement ;
    ② sur très grand écran, le fil et la saisie s'étalaient sur 1 400 px : même colonne de lecture qu'en Vollbild (§3). ---- */
@@ -965,14 +965,14 @@ html:not([data-komm-voll]) #komm-maquette.teamapp #rail .rb{flex:none}
   #komm-maquette.teamapp #msgs,#komm-maquette.teamapp .comp{padding-inline:max(var(--sp-4),(100% - 1240px) / 2)}
 }
 
-/* ---- §25 · KOMM-12 (Wilfrid, 09.11) : le fond d'UNE conversation se choisit dans les Einstellungen (rien dans le fil) ---- */
+/* ---- §25 · KOMM-12 (le propriétaire, 09.11) : le fond d'UNE conversation se choisit dans les Einstellungen (rien dans le fil) ---- */
 #komm-maquette.teamapp .km-einst-faden{display:grid;gap:var(--sp-2);margin-top:var(--sp-3)}
 #komm-maquette.teamapp .km-einst-faden .sel{display:flex;align-items:center;gap:var(--sp-2)}
 #komm-maquette.teamapp .km-einst-faden .wsw button.km-wsw-std{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--tm-nacht) 6%,var(--flaeche)) 0 6px,var(--flaeche) 6px 12px)}
 [data-theme=dark] #komm-maquette.teamapp .km-einst-faden .wsw button.km-wsw-std{background:repeating-linear-gradient(135deg,color-mix(in srgb,#fff 8%,var(--flaeche)) 0 6px,var(--flaeche) 6px 12px)}
 #komm-maquette.teamapp .km-einst-faden .wsw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--flaeche),0 0 0 4px var(--akzent)}
 
-/* ---- §26 · KOMM-12 (Wilfrid, 09.11) : « Neuer Chat » montre TOUS les Mitarbeiter ; leur fil vit dans Team ---- */
+/* ---- §26 · KOMM-12 (le propriétaire, 09.11) : « Neuer Chat » montre TOUS les Mitarbeiter ; leur fil vit dans Team ---- */
 #komm-maquette.teamapp .km-neu-ma{display:grid;gap:var(--sp-2);margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid color-mix(in srgb,var(--tm-nacht) 7%,transparent)}
 #komm-maquette.teamapp .km-neu-ma-kopf{display:flex;align-items:baseline;gap:var(--sp-2);padding:0 var(--sp-3)}
 #komm-maquette.teamapp .km-neu-ma-kopf b{font-size:var(--fs-md,1rem);font-weight:700}
@@ -986,7 +986,7 @@ html:not([data-komm-voll]) #komm-maquette.teamapp #rail .rb{flex:none}
 [data-theme=dark] #komm-maquette.teamapp .km-neu-ma-kopf small{color:color-mix(in srgb,var(--tm-name-3) 45%,#fff);background:color-mix(in srgb,var(--tm-name-3) 22%,transparent)}
 #komm-maquette.teamapp .m.me .bub .km-ma-thema{color:inherit;opacity:.72}
 
-/* ---- §27 · KOMM-12 (Wilfrid : « bien plus que Schulung ») : les gestes rapides d'un Mitarbeiter, en tuiles multicolores très légères ---- */
+/* ---- §27 · KOMM-12 (le propriétaire : « bien plus que Schulung ») : les gestes rapides d'un Mitarbeiter, en tuiles multicolores très légères ---- */
 #komm-maquette.teamapp .km-akte-schnell{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-2);margin:var(--sp-1) 0 var(--sp-3)}
 #komm-maquette.teamapp .km-akte-schnell .km-as{--k:var(--tm-name-3);display:flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:var(--sp-2) var(--sp-3);border:0;border-radius:14px;
   font:inherit;font-size:var(--fs-sm,.85rem);font-weight:600;color:inherit;text-decoration:none;text-align:left;cursor:pointer;
@@ -1003,7 +1003,7 @@ html:not([data-komm-voll]) #komm-maquette.teamapp #rail .rb{flex:none}
 [data-theme=dark] #komm-maquette.teamapp .km-akte-schnell .km-as{background:linear-gradient(140deg,color-mix(in srgb,var(--k) 12%,var(--flaeche)),var(--flaeche))}
 [data-theme=dark] #komm-maquette.teamapp .km-akte-schnell .km-as svg{color:color-mix(in srgb,var(--k) 55%,#fff)}
 
-/* ---- §28 · KOMM-12 (captures de Wilfrid : « problèmes de CSS ») ----
+/* ---- §28 · KOMM-12 (captures de le propriétaire : « problèmes de CSS ») ----
    ① le fil Baustelle / Postfach (DispoFaden) ouvert DANS Team : pleine hauteur, plus de petite carte centrée ; bulles et saisie au rendu Team */
 #komm-maquette.teamapp .km-postfach-voll>.sec.dispo-chat,#komm-maquette.teamapp .km-postfach-voll .sec.dispo-chat{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;width:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
 #komm-maquette.teamapp .km-postfach-voll .dispo-chat>.sec-h{flex:none;display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;padding:var(--sp-3) var(--sp-4);border-bottom:1px solid color-mix(in srgb,var(--tm-nacht) 7%,transparent);
@@ -1050,11 +1050,11 @@ html:not([data-komm-voll]) #komm-maquette.teamapp #rail .rb{flex:none}
 #komm-maquette.teamapp .km-postfach-voll .dispo-chat>.sec-h>.kf-chip{flex:none}
 #komm-maquette.teamapp .km-postfach-voll .dispo-chat>.sec-sub{flex:none;padding:var(--sp-2) var(--sp-4);font-size:var(--fs-sm,.82rem);opacity:.8}
 
-/* ---- §29 · KOMM-12 (Wilfrid : « quand on met le Vollbild, à un moment ça bugue ») : en plein écran, rien ne défile en travers ---- */
+/* ---- §29 · KOMM-12 (le propriétaire : « quand on met le Vollbild, à un moment ça bugue ») : en plein écran, rien ne défile en travers ---- */
 html[data-komm-voll],html[data-komm-voll] body,html[data-komm-voll] .shell,html[data-komm-voll] .shell>.main,html[data-komm-voll] .content:has(>#komm-maquette.teamapp){overflow-x:clip}
 html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.teamapp .app{overflow-x:clip}
 
-/* ---- §30 · KOMM-12 (Wilfrid : « Anfragen doit être une partie intégrante de Team ») : la file au dessin de Team ---- */
+/* ---- §30 · KOMM-12 (le propriétaire : « Anfragen doit être une partie intégrante de Team ») : la file au dessin de Team ---- */
 #komm-maquette.teamapp .km-anf-dringend{margin-left:auto;padding:2px 10px;border-radius:999px;font-size:var(--fs-xs,.72rem);font-weight:700;
   color:color-mix(in srgb,var(--tm-bordeaux) 85%,var(--tm-nacht));background:color-mix(in srgb,var(--tm-bordeaux) 10%,transparent)}
 #komm-maquette.teamapp .km-anf-chips .chip{--kc:var(--akzent);border-radius:999px}
@@ -1092,7 +1092,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 [data-theme=dark] #komm-maquette.teamapp .km-anf-band small{background:color-mix(in srgb,#fff 8%,transparent)}
 #komm-maquette.teamapp .km-anf-detail .chead .av{color:#fff;background:var(--ab)}
 
-/* ---- §31 · KOMM-12 (Wilfrid : « même le Postfach doit être mieux intégré … l'ancien système doit disparaître de Team ») ----
+/* ---- §31 · KOMM-12 (le propriétaire : « même le Postfach doit être mieux intégré … l'ancien système doit disparaître de Team ») ----
    Les fils Postfach et Baustelle prennent l'en-tête de Team (TeamFadenKopf) ; celui de DispoFaden (‹ Zurück, 💬, aktiv, ligne des membres) se retire. */
 #komm-maquette.teamapp .km-postfach-voll:has(>.km-fk) .dispo-chat>:is(.sec-h,.sec-sub){display:none}
 #komm-maquette.teamapp .km-postfach-voll>.km-fk{flex:none}
@@ -1127,7 +1127,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 @container komm (min-width:721px) and (max-width:900px){
   #komm-maquette.teamapp .app>#right.right{grid-column:auto;grid-row:auto;width:min(var(--km-rechts-max),calc(100% - var(--sp-4) * 2))}
 }
-/* ⑤ Wilfrid, capture de prod (téléphone, 09.11 18:20) : en défilant la liste, la carte blanche s'arrêtait à la hauteur de l'écran et
+/* ⑤ le propriétaire, capture de prod (téléphone, 09.11 18:20) : en défilant la liste, la carte blanche s'arrêtait à la hauteur de l'écran et
       les chats continuaient DESSOUS, hors de la carte. La grille de .app (vue liste, une colonne) plafonnait sa 2ᵉ rangée à la
       hauteur de .app — même en auto / max-content. Au téléphone, en vue LISTE, seule #left est montrée (rail, fil et panneau sont
       masqués) : .app y redevient un bloc, et la carte suit toute la liste. */
@@ -1135,7 +1135,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
   #komm-maquette.teamapp:not([data-fluid]) .app[data-view="list"]{display:block}
 }
 
-/* ---- §33 · KOMM-12 (Wilfrid : « répondre à un message en particulier ») : le fil Mitarbeiter ↔ Dispo dans Team ----
+/* ---- §33 · KOMM-12 (le propriétaire : « répondre à un message en particulier ») : le fil Mitarbeiter ↔ Dispo dans Team ----
    la citation dans la bulle se touche (le message cité revient à l'écran et brille) ; « Antworten » apparaît au survol
    (bureau) ou quand on touche la bulle (téléphone) ; le bandeau « Antwort an … » est celui des fils Dispo (#replyBar). */
 #komm-maquette.teamapp button.km-zitat{width:100%;font:inherit;text-align:left;color:inherit;background-color:color-mix(in srgb,currentColor 7%,transparent);border-top:0;border-right:0;border-bottom:0;border-radius:var(--r-s,8px);cursor:pointer}
@@ -1148,17 +1148,17 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette.teamapp .m .bub>.km-antw[data-zeigen]{display:flex;width:max-content}
 @media (hover:hover){#komm-maquette.teamapp .m:is(:hover,:focus-within) .bub>.km-antw{display:flex;width:max-content}}
 #komm-maquette.teamapp #chead[data-anker="team.ma.kopf"] .who>.av.sm{color:#fff;background:var(--ab);box-shadow:none;border-color:transparent}
-/* 09.11 KOMM-12 (capture de Wilfrid : « la photo est bien mise, mais la miniature n'est pas la même ») : le dégradé de l'en-tête
+/* 09.11 KOMM-12 (capture de le propriétaire : « la photo est bien mise, mais la miniature n'est pas la même ») : le dégradé de l'en-tête
    (#chead .who>.av, l.689, `background:` raccourci) remettait background-size à auto — la photo du groupe s'affichait à sa
    taille réelle, on n'en voyait qu'un coin. La miniature reprend le cadrage de Gruppeninfo. */
 #komm-maquette.teamapp #chead .who>.av.km-av-foto,#komm-maquette.teamapp .chead .who>.av.km-av-foto{background-color:var(--flaeche);background-size:cover;background-position:center;background-repeat:no-repeat}
-/* HOTFIX 09.11 (Wilfrid, via A) : la liste des chats en DEUX côtés titrés — « Disposition » puis « Mitarbeiter » ; jamais mélangés. */
+/* HOTFIX 09.11 (le propriétaire, via A) : la liste des chats en DEUX côtés titrés — « Disposition » puis « Mitarbeiter » ; jamais mélangés. */
 #komm-maquette.teamapp #clist .km-seite{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-3) var(--sp-2) var(--sp-1);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
 #komm-maquette.teamapp #clist .km-seite::after{content:"";flex:1;height:1px;background:var(--kp-hair)}
 #komm-maquette.teamapp #clist .km-seite:first-child{margin-top:var(--sp-1)}
 
 /* ============================================================
-   §34 · 09.11.2026 — L'INTÉRIEUR DU FIL COMME UNE MESSAGERIE (Wilfrid, via A : « exactement comme WhatsApp »).
+   §34 · 09.11.2026 — L'INTÉRIEUR DU FIL COMME UNE MESSAGERIE (le propriétaire, via A : « exactement comme WhatsApp »).
    Envoyé vert clair à droite, reçu blanc à gauche, petite queue sur le premier d'une suite, coins 8 px, ombre légère,
    texte sombre ; heure et coches DANS la bulle en bas à droite (bleues si lu) ; réactions en pastille posée sur le bord ;
    citation à barre colorée ; vocal rond play + onde + durée, sans carte ni légende ; séparateurs et bandeau discrets ;
@@ -1241,7 +1241,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette.teamapp .km-postfach-voll .dispo-chat .bub .rk-zeile:has(.rk-chip){width:max-content;margin:4px 0 -14px;padding:1px 4px;gap:0;border-radius:999px;background:var(--wa-pille);border:1px solid var(--wa-pille-rand);box-shadow:var(--wa-schatten);position:relative;z-index:1}
 #komm-maquette#komm-maquette.teamapp .km-postfach-voll .dispo-chat .bub .rk-zeile .rk-chip{min-height:22px;padding:0 4px;border:0;background:none;font-size:12px;color:var(--wa-meta)}
 #komm-maquette#komm-maquette.teamapp #msgs .bub:has(>.chev)>[data-kaudio-blase]{padding-right:22px}
-/* §34 suite · la saisie comme la référence de Wilfrid : un champ blanc en pilule (émoji à gauche, trombone à droite, DANS la pilule),
+/* §34 suite · la saisie comme la référence de le propriétaire : un champ blanc en pilule (émoji à gauche, trombone à droite, DANS la pilule),
    puis le bouton rond vert — le micro quand le champ est vide, la flèche quand il y a du texte. */
 #komm-maquette#komm-maquette.teamapp .comp .crow{align-items:flex-end;gap:6px;background:var(--wa-leiste);padding:6px 8px}
 #komm-maquette#komm-maquette.teamapp .comp .crow>.typtog{order:1;color:var(--wa-meta)}
@@ -1279,7 +1279,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 .km-weiter-fenster .km-weiter-ziel input{width:20px;height:20px;accent-color:#00a884}
 .km-weiter-fenster .km-weiter-zahl{margin-right:auto;align-self:center;font-size:var(--fs-sm);opacity:.7}
 
-/* §37 · KOMM-12 ⑤ — « Nachrichteninfo » : une PAGE comme celle de la messagerie (capture de Wilfrid). Sous body : ses propres jetons. */
+/* §37 · KOMM-12 ⑤ — « Nachrichteninfo » : une PAGE comme celle de la messagerie (capture de le propriétaire). Sous body : ses propres jetons. */
 .km-ni{--ni-grund:#fff;--ni-tx:#111b21;--ni-meta:#667781;--ni-titel:#008069;--ni-linie:#e9edef;--ni-fond:#ece5dd;--ni-blase:#dcf8c6;--ni-lu:#53bdeb;--ni-kopf:#fff;
   position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--ni-grund);color:var(--ni-tx);font-family:inherit}
 [data-theme=dark] .km-ni{--ni-grund:#0b141a;--ni-tx:#e9edef;--ni-meta:#8696a0;--ni-titel:#00a884;--ni-linie:#222d34;--ni-fond:#0b141a;--ni-blase:#005c4b;--ni-kopf:#0b141a}
@@ -1309,7 +1309,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 .km-ni-wer small{color:var(--ni-meta);font-size:.9rem}
 .km-ni-rest,.km-ni-leer{margin:0;padding:var(--sp-3) var(--sp-4);color:var(--ni-meta)}
 
-/* §38 · KOMM-12 ⑥ — LES DIMENSIONS D'UNE MESSAGERIE (capture de référence de Wilfrid, 1832 px à 125 % : « voici comment doit être
+/* §38 · KOMM-12 ⑥ — LES DIMENSIONS D'UNE MESSAGERIE (capture de référence de le propriétaire, 1832 px à 125 % : « voici comment doit être
    le chat en termes de dimension… enlève les couleurs qu'on a mises, elles doivent être à 98 % transparentes… respecte bien les
    espaces… là ça donne mal aux yeux »). Tout ce qui portait un dégradé ou un voile de couleur (rail, liste, en-têtes, lignes,
    saisie) passe à UN voile plat à 2 % ; les lignes de la liste sont plates (72 px, avatar 49, nom 16, aperçu 14, heure 12),
@@ -1388,7 +1388,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row.unread:is([aria-current="true"],:hover) .tm{color:var(--wa-knopf)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .ics{min-height:20px;align-items:center}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .rowmenu{width:24px;height:20px;min-width:0;min-height:0;margin:0;padding:0;color:var(--wa-meta)}
-/* — le HAUT (Wilfrid : « redesign en haut, rends tout plus premium, inspire-toi de la messagerie ») : un titre net, des boutons ronds
+/* — le HAUT (le propriétaire : « redesign en haut, rends tout plus premium, inspire-toi de la messagerie ») : un titre net, des boutons ronds
    sans fond (icône grise), UN bouton vert « nouveau chat » ; la sortie du plein écran reste lisible, sans pastille grise. — */
 #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#left>.lh,#chead,#rail) .ib{width:40px;height:40px;min-width:40px;border:0;border-radius:50%;background:none;background-image:none;box-shadow:none;color:var(--wa-meta)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#left>.lh,#chead,#rail) .ib:hover{background:var(--km-hover)}
@@ -1402,12 +1402,12 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb{height:36px}
 #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#left>.lh,#chead) .ib.km-kopfknopf{width:auto;padding:0 8px;border-radius:20px;gap:4px}
 
-/* §39 · KOMM-12 ⑦ — LE MENU DU HAUT (Wilfrid : « regarde les menus d'en haut, trouve une solution… vraiment c'est trop moche ») :
+/* §39 · KOMM-12 ⑦ — LE MENU DU HAUT (le propriétaire : « regarde les menus d'en haut, trouve une solution… vraiment c'est trop moche ») :
    avant, seule la rubrique ouverte disait son nom, les autres n'étaient qu'une icône et un chiffre. Maintenant CHAQUE rubrique
    est un onglet : son icône, son NOM dessous, son compteur accroché à l'icône ; la rubrique ouverte porte une pastille douce
    derrière l'icône (comme la barre d'onglets d'une messagerie). Et toutes les rubriques de la colonne de gauche prennent les
    lignes plates de la liste des chats (plus de cartes bordées).
-   Wilfrid, 10.11 : « les espaces entre les icônes ne sont pas stables » — chaque onglet a la MÊME largeur (88 px depuis « trop espacé » — la cloche
+   le propriétaire, 10.11 : « les espaces entre les icônes ne sont pas stables » — chaque onglet a la MÊME largeur (88 px depuis « trop espacé » — la cloche
    s'y nomme « Meldungen » ; le nom le plus long y tient) : les icônes tombent à pas régulier, quel que soit le nom dessous. Puis (capture de nuit) « je ne suis pas satisfait
    de ça » : la barre était pâle et menue — elle prend la tenue d'une barre d'onglets de messagerie : icônes de 24 dans une pastille
    de 64×32, noms en TEXTE PLEIN (plus de gris), onglet ouvert en pastille verte et nom gras, compteur net sur l'icône. */
@@ -1442,7 +1442,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .chip[aria-pressed="true"]{background:var(--km-an);border-color:var(--km-an-linie);color:var(--km-an-tx);font-weight:500}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .badge:empty{min-width:10px;width:10px;height:10px;padding:0}
 
-/* §40 · KOMM-12 ⑧ — « ANFORDERUNGEN › verwalten » (Wilfrid, 10.11, capture : « arrange ceci… chaque écran doit être premium ») :
+/* §40 · KOMM-12 ⑧ — « ANFORDERUNGEN › verwalten » (le propriétaire, 10.11, capture : « arrange ceci… chaque écran doit être premium ») :
    l'écran gardait les cartes beiges bordées de rouge, un bouton brun et un bandeau or. Il prend la langue de la liste des chats :
    lignes plates de 72 px (titre 16, sous-titre 14, délai en pastille), le retard se dit par la pastille seule — plus de liseré ;
    UN bouton vert « Neue Anforderung », des filtres en pastilles fines, le rappel groupé en bande douce ; la ligne ouverte se pose
@@ -1484,7 +1484,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 @media (pointer:coarse){#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-chip{height:auto;min-height:var(--tap)}
   #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn{height:auto;min-height:var(--tap)}}
 
-/* §41 · KOMM-12 ⑨ — LES RESTES BRUNS ET OR (Wilfrid : « chaque écran doit être premium ») : dans Team, le bouton principal est
+/* §41 · KOMM-12 ⑨ — LES RESTES BRUNS ET OR (le propriétaire : « chaque écran doit être premium ») : dans Team, le bouton principal est
    VERT partout (« Foto hochladen », « Senden », « Neue Anforderung »…) — un vert assez profond pour porter du texte blanc
    (#008069, 4,9:1 ; la nuit : #00a884 sous un texte sombre, 6:1) ; le fond d'écran choisi et la coche du statut passent au vert ;
    le bloc photo du Profil se pose sur le voile, sans bande grise. */
@@ -1502,7 +1502,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .c{color:var(--km-prim-tx)}
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .c[data-r="1"]{background:#f15c6d;color:var(--km-prim-tx)}
 
-/* §43 · KOMM-12 ⑪ — LES ÉCRANS DE DÉTAIL (Wilfrid : « chaque écran doit être premium ») : le fil du Postfach et le panneau d'info
+/* §43 · KOMM-12 ⑪ — LES ÉCRANS DE DÉTAIL (le propriétaire : « chaque écran doit être premium ») : le fil du Postfach et le panneau d'info
    du groupe gardaient le beige et l'or de l'ancienne charte. Fil du Postfach : en-tête et saisie sur le même voile que le chat,
    bandeaux d'aide en pastille discrète (comme « Sonntag »), envoi en rond vert. Panneau d'info : en-tête et fond sur le voile,
    sections blanches séparées d'un liseré fin, actions (« Suchen », « Name & Bild ») en vert sur fond neutre. */
@@ -1522,7 +1522,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button:hover{background:var(--km-hover)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button span,#komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button:is(div,small){color:var(--wa-tx)}
 
-/* §45 · KOMM-12 ⑬ — EN PLEIN ÉCRAN, LES MESURES DE WHATSAPP WEB (Wilfrid, 10.11 : « dans le Vollbild, arrange-toi que les
+/* §45 · KOMM-12 ⑬ — EN PLEIN ÉCRAN, LES MESURES DE WHATSAPP WEB (le propriétaire, 10.11 : « dans le Vollbild, arrange-toi que les
    dimensions soient comme celles de WhatsApp » — ce qui cloche : la largeur de la liste et les en-têtes). La liste suit les
    paliers de WhatsApp Web : 30 % de la fenêtre au-delà de 1300 px, 35 % de 1025 à 1300, 40 % en dessous — jamais moins de
    340 px. En-têtes : liste et chat à 64 px, avatar du chat à 40, bandeau épinglé à 48. */
@@ -1536,13 +1536,13 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #pinned{
 html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp .km-postfach-voll>.chead{min-height:64px;height:64px}
 html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .rh{height:64px}
 
-/* §46 · KOMM-12 ⑭ — LE MENU REVIENT EN HAUT (Wilfrid, 10.11 : « la façon dont le menu s'ausblendet est très nulle, mieux tu
+/* §46 · KOMM-12 ⑭ — LE MENU REVIENT EN HAUT (le propriétaire, 10.11 : « la façon dont le menu s'ausblendet est très nulle, mieux tu
    remets en haut ») : la colonne de gauche et son apparition au survol sont retirées ; la barre d'onglets du haut (§39 : icône,
    nom, compteur, pas régulier) revient à toutes les largeurs. Le bouton ⌃ « Bereiche ausblenden » la masque aussi au bureau
-   (Wilfrid voulait pouvoir masquer le menu) ; le même bouton, avec le total des compteurs, la rend. */
+   (le propriétaire voulait pouvoir masquer le menu) ; le même bouton, avec le total des compteurs, la rend. */
 @media (min-width:1024px){#komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:none}}
 
-/* §47 · KOMM-12 ⑭c — LE MENU AU TÉLÉPHONE (capture de Wilfrid, 412 px : « Ben… Pos… Auf… », le 224 sur l'icône voisine) :
+/* §47 · KOMM-12 ⑭c — LE MENU AU TÉLÉPHONE (capture de le propriétaire, 412 px : « Ben… Pos… Auf… », le 224 sur l'icône voisine) :
    sous 760 px les sept onglets ne tiennent pas côte à côte — ils ne rétrécissent plus : 80 px chacun, nom entier, et la barre
    défile du doigt (sans barre de défilement visible), l'onglet ouvert ramené à l'écran (KommTeam, E9). */
 @media (max-width:760px){
@@ -1558,7 +1558,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 #komm-maquette#komm-maquette#komm-maquette.teamapp .km-bearb-bar .thumb{color:var(--km-prim)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .km-bearb-bar small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* §49 · Wilfrid, 10.11 (capture du fil « D Deumeni ») : « améliore la police, rends le design plus raffiné » —
+/* §49 · le propriétaire, 10.11 (capture du fil « D Deumeni ») : « améliore la police, rends le design plus raffiné » —
    « les écritures sont trop grossières ». Inter RESTE (une seule police dans toute l'app : design.schrift-einheitlich) ;
    on l'affine, à l'intérieur de Team seulement :
    · le lissage fin (macOS / iOS) et les chiffres tabulaires d'Inter (tnum) pour les heures ;
@@ -1597,7 +1597,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 #komm-maquette#komm-maquette#komm-maquette.teamapp #app :is(#clist .row:not(.unread) .nm,#clist .row .tm,#msgs .bub .meta,#chead .who small){font-variation-settings:"wght" 390}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #app #msgs .m .bub .txt :is(b,strong,.mention,.km-weiter-marke){font-variation-settings:normal}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #app #left>.lh h1{font-weight:560}
-/* HOTFIX 10.11 (Wilfrid, capture téléphone hors Vollbild : « même ici pb de css ») : la rangée des puces défilait sans le dire —
+/* HOTFIX 10.11 (le propriétaire, capture téléphone hors Vollbild : « même ici pb de css ») : la rangée des puces défilait sans le dire —
    collée au bord droit, le haut des puces rogné, « Gerade niemand online » collé dessous. Au téléphone : de l'air en haut et en bas,
    un fondu à droite (la rangée continue), des puces un cran plus compactes, et la ligne « online » détachée. */
 @media (max-width:760px){
@@ -1613,7 +1613,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 #komm-maquette.teamapp #msgs .m .bub .km-sender-link:hover,#komm-maquette.teamapp #msgs .m .bub .km-sender-link:focus-visible{text-decoration:underline;text-underline-offset:2px}
 #komm-maquette.teamapp #msgs .m .km-sender-av{border:0;padding:0;cursor:pointer;font:inherit}
 
-/* §50 · HOTFIX Wilfrid, 10.11 (capture : « Meldu… Postfach Aufgab… Anford… Anfrag… ») — « la taille des icônes est très grande ».
+/* §50 · HOTFIX le propriétaire, 10.11 (capture : « Meldu… Postfach Aufgab… Anford… Anfrag… ») — « la taille des icônes est très grande ».
    Hors plein écran, au bureau, la barre d'onglets n'a que la largeur de la colonne des chats (≈ 410 px) : sept onglets de 88 px
    y étaient écrasés à 42 px, icônes de 24 et noms coupés. Ici : icônes plus fines (22 partout, 20 dans la colonne), pastille
    plus basse, et dans la colonne des onglets de 72 px qui gardent leur nom entier — la barre défile du doigt ou de la molette,
@@ -1632,7 +1632,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
   html:not([data-komm-voll]) #komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail .rb.sm{flex:0 0 auto}
 }
 
-/* §51 · HOTFIX Wilfrid, 10.11 (capture au téléphone : « le Vollbild dans le tel n'est pas ok ») — au téléphone, en plein écran,
+/* §51 · HOTFIX le propriétaire, 10.11 (capture au téléphone : « le Vollbild dans le tel n'est pas ok ») — au téléphone, en plein écran,
    la barre d'onglets et la liste des chats restaient deux CARTES arrondies posées sur le fond (marges, coins de 20, bord) :
    la barre débordait à droite (« Ant… » rogné contre son coin) et, quand la liste est courte, le fond beige paraissait dessous.
    Ici, comme une messagerie : bord à bord, sans coins ni marges ; la barre garde l'encoche (safe-area) et un filet dessous ;
@@ -1643,15 +1643,15 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
   html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #app[data-view="list"]{background-color:var(--km-flach)}
 }
 
-/* §52 · HOTFIX Wilfrid, 10.11 — « le profil de Team ne prend pas la photo » : la photo du profil de l'app (foto:d:<email>,
+/* §52 · HOTFIX le propriétaire, 10.11 — « le profil de Team ne prend pas la photo » : la photo du profil de l'app (foto:d:<email>,
    teamFotos.js) remplit désormais le rond des personnes (liste, en-tête, Kontaktinfo, online, bulles, « Du »). Dans la liste,
    la règle du rond (fond en raccourci) remettait la taille et la position à zéro : la photo tombait en coin, répétée. */
 #komm-maquette#komm-maquette#komm-maquette.teamapp .av.km-av-foto{background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent}
 
-/* §53 · KOMM-12 (Wilfrid, 10.11 : un anniversaire fêté dans « Alle Mitarbeiter ») — l'aperçu de la ligne du fil le dit. */
+/* §53 · KOMM-12 (le propriétaire, 10.11 : un anniversaire fêté dans « Alle Mitarbeiter ») — l'aperçu de la ligne du fil le dit. */
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv .km-geb-pv{color:var(--akzent,var(--km-prim));font-weight:600}
 
-/* §54 · HOTFIX Wilfrid, 10.11 (téléphone : « quand on ouvre Team Disposition ça doit prendre tout l'écran… il ne doit y avoir
+/* §54 · HOTFIX le propriétaire, 10.11 (téléphone : « quand on ouvre Team Disposition ça doit prendre tout l'écran… il ne doit y avoir
    que Team ») — au téléphone, en plein écran, la barre du bas de l'app (Team · Datencenter · Mehr) se retire aussi : il ne
    reste que Team. La sortie est « ← Zurück » en tête de la liste (KommVollbild) : elle rend l'en-tête et la barre du bas. */
 @media (max-width:760px){
@@ -1663,7 +1663,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .geb-karte .geb-knopf[data-ok]{background:color-mix(in srgb,var(--km-prim) 14%,var(--flaeche,transparent));color:var(--km-prim);box-shadow:none}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .geb-karte{white-space:normal}
 
-/* §55 · HOTFIX Wilfrid, 10.11 (« que cette zone ressemble vraiment à WhatsApp en tout point… même en dark mode ») — la saisie
+/* §55 · HOTFIX le propriétaire, 10.11 (« que cette zone ressemble vraiment à WhatsApp en tout point… même en dark mode ») — la saisie
    comme WhatsApp : UNE pilule (🙂 à gauche, le texte, 📎 et 📷 à droite DANS la pilule) et, à côté, le rond vert du micro
    (ou de ➤ dès qu'on écrit ; le 📷 se retire alors, comme WhatsApp). 📎 ouvre la feuille « Anhängen » : des ronds de
    couleur (Dokument, Kamera, Galerie, Anforderung an Mitarbeiter), le nom dessous. Clair et sombre : les mêmes --wa-*. */
@@ -1698,12 +1698,12 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 #komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang [data-k="galerie"]{--km-anh-c:#007bfc}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang [data-k="anforderung"]{--km-anh-c:#02a698}
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang{background:#233138;box-shadow:0 4px 18px color-mix(in srgb,#000 50%,transparent)}
-/* §56 · HOTFIX Wilfrid, 10.11 (« mettre une photo dans un groupe qu'on vient de créer ne marche pas ») — « Neue Gruppe » :
+/* §56 · HOTFIX le propriétaire, 10.11 (« mettre une photo dans un groupe qu'on vient de créer ne marche pas ») — « Neue Gruppe » :
    le rond du haut se touche pour choisir la photo (📷, puis la photo recadrée). */
 #komm-maquette#komm-maquette#komm-maquette.teamapp .km-ng-kopf .km-ng-bild{cursor:pointer;flex:none}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .km-ng-kopf .km-ng-bild:hover{filter:brightness(1.06)}
 
-/* §57 · HOTFIX Wilfrid, 10.11 (capture du téléphone : « corrige le css ») —
+/* §57 · HOTFIX le propriétaire, 10.11 (capture du téléphone : « corrige le css ») —
    (1) sans message épinglé, la bande de l'épinglé (#pinned, 48 px en plein écran) restait vide sous l'en-tête : elle se retire ;
    (2) la Sprachnachricht : 64 barres × (2 px + 2 px) = 256 px ne tenaient pas dans la bulle du téléphone (≈ 185 px) et l'onde
        passait sous « 0:05 » et « 1× ». Les barres s'amincissent (1 px d'écart, 1 px minimum) et l'onde ne déborde plus. */
@@ -1712,7 +1712,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .bub [data-kaudio-blase] .dta-welle i{min-width:1px;max-width:3px}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .bub [data-kaudio-blase] .dta-meta{flex:0 0 auto;white-space:nowrap}
 
-/* §58 · HOTFIX Wilfrid, 10.11 (capture : la zone de saisie entourée, « corrige, c'est pas premium ») — au téléphone :
+/* §58 · HOTFIX le propriétaire, 10.11 (capture : la zone de saisie entourée, « corrige, c'est pas premium ») — au téléphone :
    (1) en plein écran, fil ouvert, le rond « J » de Josan flottait à côté du micro (la barre du bas qui le portait est
        retirée, §54) et serrait la pilule : il se range tant qu'un fil est ouvert (il revient avec la liste) ;
    (2) les sortes de message (Nachricht, Frage, Aufgabe…) : de petites pastilles de verre, fines et alignées, la rangée
@@ -1730,7 +1730,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 #komm-maquette#komm-maquette#komm-maquette.teamapp #form .types>button[aria-pressed="true"] svg{color:var(--km-an-tx)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #form .types>button.urgb[aria-pressed="true"]{background:color-mix(in srgb,var(--st-gefahr,#d93025) 14%,var(--wa-feld));color:var(--st-gefahr,#d93025)}
 
-/* §59 · HOTFIX Wilfrid, 10.11 (capture « Nachrichteninfo » : « arrange également ça ») — sans heure, une ligne faisait la
+/* §59 · HOTFIX le propriétaire, 10.11 (capture « Nachrichteninfo » : « arrange également ça ») — sans heure, une ligne faisait la
    hauteur du rond (46 px) : les ronds se touchaient d'une ligne à l'autre, et les tailles en rem grossissaient tout au
    téléphone. Comme la messagerie : lignes de 64 px, rond de 40 px centré, nom 16 px, heure 13 px, titres de section en vert
    14 px, filet qui commence après le rond. */
@@ -1746,7 +1746,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 .km-ni .km-ni-wer small{font-size:13px;line-height:18px}
 .km-ni .km-ni-rest,.km-ni .km-ni-leer{padding:8px 16px 14px;font-size:14px}
 
-/* §60 · HOTFIX Wilfrid, 10.11 (« quand on zoome… il faut faire le hotfix également ») — au zoom, la pilule prenait toute la
+/* §60 · HOTFIX le propriétaire, 10.11 (« quand on zoome… il faut faire le hotfix également ») — au zoom, la pilule prenait toute la
    largeur, le 🙂 était coupé à gauche et le rond vert sortait de l'écran.
    (1) Le texte de la saisie passe à 16 px : sous 16 px, Safari (iPhone, iPad) zoome tout seul la page quand on touche le
        champ, et la rangée sort alors de l'écran — c'est l'effet vu. 16 px, c'est aussi la taille de la messagerie.
@@ -1764,7 +1764,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
   #komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#camBtn{margin:0 4px 4px -44px}
 }
 
-/* §59 · TEAM CONFORT 2 (Wilfrid, 10.11 : « Bouton Josan : au téléphone, il est masqué tant qu'une conversation est ouverte.
+/* §59 · TEAM CONFORT 2 (le propriétaire, 10.11 : « Bouton Josan : au téléphone, il est masqué tant qu'une conversation est ouverte.
    C'est voulu, mais on n'y a plus accès pendant qu'on écrit. ») — le rond flottant reste masqué (il ne recouvre ni la saisie
    ni le clavier), et l'en-tête du fil porte une petite entrée « Josan » (team.kopf.josan, 44 px) qui ouvre le MÊME tiroir.
    Elle n'est montrée QUE là où le rond est masqué : les deux règles ci-dessous reprennent, média pour média, celles de
@@ -1777,7 +1777,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
   html[data-komm-voll] body:has([data-anker="josan-knopf"]):has(#komm-maquette .app[data-view="thread"]) #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-josan-kopf{display:inline-flex}
 }
 
-/* §55 · HOTFIX Team CSS 11.11 (Wilfrid : « hotfix css Team dispo (computer et tel) c est une catastrophe ») — wagon M1.t-dispoteam.
+/* §55 · HOTFIX Team CSS 11.11 (le propriétaire : « hotfix css Team dispo (computer et tel) c est une catastrophe ») — wagon M1.t-dispoteam.
    Le point 1 (« Für meine Abteilung übernehmen ») est porté par A.u-styles dans src/styles/team.js (.au-prow+.btn) : pas ici.
    Point 3 : Aufgaben / Anträge / Anforderungen n'ouvrent rien dans la colonne du fil (data-ohne-faden, KommTeam.jsx) ; au bureau la
    liste prend toute la largeur, sans fil sans rapport à côté. Au téléphone (une colonne) rien ne change. */
@@ -1805,7 +1805,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
   #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-kopfknopf{width:40px;padding:0}
 }
 
-/* ---- HOTFIX-TEAM-CSS-6 (11.11.2026 · tour des 7 onglets au téléphone, ordre de Wilfrid « hotfix css Team dispo (computer et tel) ») ----
+/* ---- HOTFIX-TEAM-CSS-6 (11.11.2026 · tour des 7 onglets au téléphone, ordre de le propriétaire « hotfix css Team dispo (computer et tel) ») ----
    Au doigt, trois cibles de Team restaient sous la règle de la maison (--tap : 44 px) sur TOUS les onglets, à 390 comme à 360 :
    · la SORTIE du plein écran, 90 × 36 — et au téléphone c'est le seul geste pour sortir (KOMM-12) : l. 851 et 1362 écrasent
      le min-height:var(--tap) que la règle de base lui donne pourtant (l. 434) ;
@@ -1822,7 +1822,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
   /* HOTFIX-TEAM-CSS-9 · T3 rendu par A.hotfix-bureau (bus az51), mesuré à 744×1133 : les quatre ronds de la rangée de saisie
      (Emoji, Anhängen, Kamera, « Art der Nachricht ») sont à 40 px de large (l. 1643, le redessin façon messagerie). La maison
      leur donnait pourtant var(--tap) l. 288 ; le redessin l'a écrasé pour l'allure. Au DOIGT seulement, on revient à 44 : à la
-     souris l'allure du redessin est intacte, et 44 au doigt est plus près de la messagerie dont Wilfrid a demandé l'allure. */
+     souris l'allure du redessin est intacte, et 44 au doigt est plus près de la messagerie dont le propriétaire a demandé l'allure. */
   #komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>:is(#emoBtn,#attBtn,#camBtn,.typtog){width:var(--tap);height:var(--tap);min-width:var(--tap)}
   /* HOTFIX-TEAM-CSS-12 · le champ de recherche de la colonne de gauche (celui d'Anfragen, AnfragenTeam.jsx:28, et celui de la
      liste quand le bloc du haut est ouvert) fait 40 px : la l. 1331 lui pose une hauteur FIXE, donc un min-height seul ne le
@@ -1832,7 +1832,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
      OUI par M2 le 11.11 à 12:24Z : je ne l'avais pas prise de ma seule autorité.) */
   #komm-maquette#komm-maquette#komm-maquette.teamapp #left .search{height:var(--tap);min-height:var(--tap)}}
 
-/* ---- HOTFIX TEAM RUBRIKEN (11.11.2026 · ordre de Wilfrid, capture du bureau, josan-cockpit.de, profil Dispo, Team ouvert :
+/* ---- HOTFIX TEAM RUBRIKEN (11.11.2026 · ordre de le propriétaire, capture du bureau, josan-cockpit.de, profil Dispo, Team ouvert :
    « quand on ouvre Team, version desktop, version Dispo, ça s'ouvre avec les menus cachés » — en montrant CE menu, la barre de
    rubriques du haut : Chats, Meldungen, Postfach, Aufgaben, Anträge, Anforderung, Anfragen) ----
    Le repli lui-même est celui de KOMM-DESIGN-10 (data-kopf="zu", l. 203–205 et §46 l. 1540) : rien de neuf à peindre, c'est

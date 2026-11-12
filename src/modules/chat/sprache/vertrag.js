@@ -12,7 +12,7 @@ export const SPRACHE_MAX_BYTES = 1000000;
 export const SPRACHE_MIMES = Object.freeze(["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/ogg", "audio/mp4", "audio/mpeg"]);
 export const SPRACHE_KANDIDATEN = Object.freeze(["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"]);
 export const WELLE_MAX = 64;
-// 08.11.2026 · B.ma2 · vocaux 90 jours (Wilfrid, option a ; migration 20261108220400) : passé ce délai,
+// 08.11.2026 · B.ma2 · vocaux 90 jours (le propriétaire, option a ; migration 20261108220400) : passé ce délai,
 // le serveur ne sert plus le son (ma_chat_sprache_lesen) ; l'écran le dit sans le demander.
 export const SPRACHE_FRIST_TAGE = 90;
 /** Vrai si le message (son horodatage ts, ISO) a plus de 90 jours. Sans date lisible : pas échu (le serveur juge). */

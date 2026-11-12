@@ -77,7 +77,7 @@ async function spaetEingecheckt() {
 
 describe("DIGNITÉ — un check-in faux se corrige, et la note suit", () => {
   // ============================================================
-  //  05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation : « le
+  //  05.09.2026 — DÉCISION n°20 DE LE PROPRIÉTAIRE (S65), ≠ recommandation : « le
   //  retard mesuré au check-in devient une PROPOSITION d'événement, la note
   //  ne bouge qu'après un OK humain ». La cascade de la correction n'a pas
   //  changé de nature — elle retire ce que le faux pointage avait laissé —

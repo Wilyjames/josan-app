@@ -36,7 +36,7 @@
 //  plus la question de FOND que S77 pose au Datencenter — « les pièces
 //  classées passent `archiviert`, elles ne sont pas détruites » — parce que
 //  le Wortlaut 40, réaffirmé le 04.08 et cité dans `delB` même, semblait dire
-//  le contraire ; le désaccord était parti à Wilfrid.
+//  le contraire ; le désaccord était parti à le propriétaire.
 //  05.09.2026, 16 h — IL EST TRANCHÉ, ET DANS LE SENS DU TABLEAU D'IMPACT :
 //  « les pièces d'un chantier supprimé passent `archiviert` au Datencenter ».
 //  Wortlaut 40 n'est pas contredit — ce qui survit n'est pas une donnée de

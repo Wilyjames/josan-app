@@ -1,7 +1,7 @@
 // ============================================================
 //  CHACUN LIT SES PROPRES UNTERWEISUNGEN — ET RIEN DE PLUS.
 //
-//  13.09.2026, décision de Wilfrid (« tranche selon tes recommandations »).
+//  13.09.2026, décision de le propriétaire (« tranche selon tes recommandations »).
 //
 //  CE QUI MANQUAIT. Un Mitarbeiter ne voyait NULLE PART la Sicherheits-
 //  unterweisung qu'il a reçue : l'écran Anträge n'ouvre pas cette porte,

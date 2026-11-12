@@ -406,7 +406,7 @@ const s90 = {
     }
 
     // (2) LE DRAPEAU N'EST PAS BASCULE ICI. « La Globale Demo est
-    // INTERDITE » (Wilfrid, 04.09 16h10 : « la demo n'est pas toujours
+    // INTERDITE » (le propriétaire, 04.09 16h10 : « la demo n'est pas toujours
     // identique a l'app ») — et app:demoglobal (S90) est PRECISEMENT ce
     // meme mecanisme (DiagnoseView, GLOBAL_DEMO_KEY), au sens propre du
     // scenario lui-meme : « le cycle temps reel fait basculer LES
@@ -417,7 +417,7 @@ const s90 = {
     // « action explicitement interdite »). Le bouton est donc CONSTATE,
     // jamais clique.
     o.mesure("s90_demo_non_declenchee", "app:demoglobal (Globale Demo/Demo-Modus) NON bascule — interdiction "
-      + "explicite de Wilfrid (04.09 16h10), et le drapeau est REEL/PARTAGE entre les cinq voies mesureurs en "
+      + "explicite de le propriétaire (04.09 16h10), et le drapeau est REEL/PARTAGE entre les cinq voies mesureurs en "
       + "cours au meme instant : un clic ici aurait fait basculer leurs sessions en meme temps que la mienne. "
       + "Seule la PRESENCE de la porte (bouton nomme « Demo ») est mesuree.");
 
@@ -430,7 +430,7 @@ const s90 = {
     await atteindre(page, o, "s90_verlauf", "PROTOKOLL", "Verlauf (wer hat was getan)", "Administrator");
 
     o.mesure("s90_bilan", { motif: "reconnaissance d'ecran SANS bascule du drapeau (interdiction expresse de "
-      + "Wilfrid sur la Globale Demo, drapeau reel partage avec les quatre autres voies en cours — voir la "
+      + "le propriétaire sur la Globale Demo, drapeau reel partage avec les quatre autres voies en cours — voir la "
       + "mesure s90_demo_non_declenchee). System-Health/Diagnose atteint sous master, la porte de la Demo est "
       + "NOMMEE (bouton present ou absent, dit tel quel), Lohn-Monat reel relu inchangé. Les six sessions "
       + "vivantes simultanees, la bascule reelle ON/OFF, la conservation de la langue de Krzysztof et les deux "

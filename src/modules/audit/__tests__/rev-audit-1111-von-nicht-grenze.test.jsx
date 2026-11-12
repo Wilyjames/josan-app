@@ -1,5 +1,5 @@
 // ============================================================
-//  11.11.2026 · REV-AUDIT 9 — TRANCHÉ (délégation de Wilfrid) : la chaîne de
+//  11.11.2026 · REV-AUDIT 9 — TRANCHÉ (délégation de le propriétaire) : la chaîne de
 //  preuve d'un chantier mesure TOUS ses jours passés jusqu'au Stichtag, même
 //  ceux d'avant le « Von » de la période de la Mappe (point 11 de l'audit).
 //  Le « Von » choisit les CHANTIERS (umfangWaehlen), il ne coupe pas leurs

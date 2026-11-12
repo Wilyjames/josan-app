@@ -18,7 +18,7 @@
 //   · une saisie tapée dans le tunnel (motif `netz`) que le serveur refuse au
 //     retour du réseau GARDAIT `netz` — donc `wartetAufBestaetigung: false`,
 //     et EN LIGNE le bandeau ne se lève plus pour une file purement
-//     automatique (ordre de Wilfrid du 16.10, OfflineLeiste.jsx:209) ;
+//     automatique (ordre de le propriétaire du 16.10, OfflineLeiste.jsx:209) ;
 //   · `automatischSenden` la renvoyait toutes les dix secondes, refus après
 //     refus, sans un mot ;
 //   · une saisie que la personne avait relâchée (« Prüfen & senden » →
@@ -35,7 +35,7 @@
 //  (`abbruchGrund: "verweigert"`) comme la collision nomme le sien. Aucune
 //  phrase neuve : celle du bandeau existe dans les cinq langues.
 //
-//  RE-VISÉE DU 24.10.2026 (d2, sur l'ordre de Wilfrid dit trois fois : « rien
+//  RE-VISÉE DU 24.10.2026 (d2, sur l'ordre de le propriétaire dit trois fois : « rien
 //  n'attend un OK, aucune bande jaune en ligne », posé par 99af3856b) : un
 //  refus de droit au rejeu ne RESTE plus en file à attendre un geste — il est
 //  mis de côté, À LA CORBEILLE (`verweigertBeiseitelegen`, spure
@@ -45,7 +45,7 @@
 //  ci-dessous épinglent CE comportement-là ; l'ancien (« RETENUE + bandeau »)
 //  était celui d'avant la règle. Voir aussi urgence-2210-nichts-wartet-auf-ok.
 //
-//  LOT CORBEILLE 1424 (24.10.2026, ordre nominatif de Wilfrid « oui pour le
+//  LOT CORBEILLE 1424 (24.10.2026, ordre nominatif de le propriétaire « oui pour le
 //  lot corbeille ») — LA RE-VISÉE CI-DESSUS AVAIT ÉTÉ FAITE SUR DU CODE MORT.
 //  Le chemin de `99af3856b` pour le refus essuyé AU REJEU (storage.js l.1424)
 //  n'était pas exécuté : la l.1421, posée ici même le 23.10 à 12:54, `continue`
@@ -53,7 +53,7 @@
 //  retenue un tour, puis mise de côté au tour suivant par le chemin des
 //  `HALTEGRUENDE` (l.1351) — et non le geste écrit. Preuve par mutation : un
 //  `throw` dans la l.1424 laissait ce banc et urgence-2210 entièrement verts.
-//  La l.1421 porte désormais le geste de Wilfrid d'abord et ne retombe sur
+//  La l.1421 porte désormais le geste de le propriétaire d'abord et ne retombe sur
 //  celui de SIM5 que si la mise de côté n'aboutit pas ; les clauses mesurent
 //  l'un ET l'autre.
 // ============================================================
@@ -139,7 +139,7 @@ describe("① un refus essuyé AU REJEU prend le motif que sSet lui donne déjà
       //  de plus — retenue 1, `abbruchGrund: "verweigert"` — et c'était le
       //  chemin des `HALTEGRUENDE` (l.1351) qui la mettait de côté AU TOUR
       //  SUIVANT. Mesuré sur la tête d'avant (40455466) : corbeille au tour 2,
-      //  deux envois au serveur. Le chemin de Wilfrid rétabli, la mise de côté
+      //  deux envois au serveur. Le chemin de le propriétaire rétabli, la mise de côté
       //  se fait au MÊME tour : il n'y a plus d'état intermédiaire à mesurer,
       //  donc plus de retenue ni de coupure annoncée pour un refus que la file
       //  règle seule. La raison d'être du `continue` d'ABW-REFUS-MUET-
@@ -257,7 +257,7 @@ describe("② rien d'autre ne change", () => {
     //  précisément ce que la règle du 22.10 a changé (`99af3856b`, storage.js
     //  l.1415) : au rejeu, la collision est relue puis FUSIONNÉE à trois voies
     //  (`ausstandSelbstErledigen`) et elle REPART SEULE. Plus rien ne reste
-    //  derrière « Prüfen & senden » — c'est l'ordre de Wilfrid, dit trois fois.
+    //  derrière « Prüfen & senden » — c'est l'ordre de le propriétaire, dit trois fois.
     //  Garder l'ancienne exigence, c'était exiger le retour de l'attente.
     //
     //  CE QUI NE CHANGE PAS ET RESTE MESURÉ : une collision est toujours

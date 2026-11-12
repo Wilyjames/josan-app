@@ -34,7 +34,7 @@
    "id": "ln_fehlt:VT2609-B02",
    "bis": "2026-12-01",
    "grund": "Der Lieferschein wird erst am Montag erwartet",
-   "wer": "Wilfrid Nya",
+   "wer": "le propriétaire",
    "regel": "ln_fehlt",
    "sid": null,
    "baustelle": "VT2609-B02",
@@ -63,7 +63,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : un report daté d'un fait de la file au registre entscheidungAufschuebe (art vertagt, bis, grund, abdruck) : le fait reste dans la file, le Kompass le range à part jusqu'à la date (koordinationRepository.entscheidungVertagen), passage du geste"
+  "text": "le propriétaire : un report daté d'un fait de la file au registre entscheidungAufschuebe (art vertagt, bis, grund, abdruck) : le fait reste dans la file, le Kompass le range à part jusqu'à la date (koordinationRepository.entscheidungVertagen), passage du geste"
  },
  "varianten": [
   {

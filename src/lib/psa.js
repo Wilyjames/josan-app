@@ -6,7 +6,7 @@ export const PSA={"100 SI":[...PSA_BASE,"Schutzhelm","Rottenwarnhorn / Signalmit
 "175 SA W":[...PSA_BASE,"Schutzhelm","Funkgerät","Sicherungsplan (aktuell)","Wetterschutz"],
 "200 HELFER":[...PSA_BASE,"Schutzhelm","Schutzhandschuhe","Gehörschutz"],
 "250 BAE":[...PSA_BASE,"Schutzhelm","Funkgerät"],
-"300 SAS":[...PSA_BASE,"Schutzhelm","Funkgerät","Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)","Telefon / Funk für die Zentralschaltstelle (geladen, Nummer geprüft)"],   // 14.10.2026, Wilfrid : SAS = Schaltantragsteller
+"300 SAS":[...PSA_BASE,"Schutzhelm","Funkgerät","Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)","Telefon / Funk für die Zentralschaltstelle (geladen, Nummer geprüft)"],   // 14.10.2026, le propriétaire : SAS = Schaltantragsteller
 "325 BÜP":[...PSA_BASE,"Signalflagge / Warnhorn","Handlampe (Dämmerung/Nacht)","Warnweste zusätzlich sichtbar"],
 "375 HIB":[...PSA_BASE,"Schutzhelm","Schutzhandschuhe"]};
 export const SAFE_BASE=["Sicherheit geht vor Pünktlichkeit — im Zweifel Arbeit einstellen und melden","0,0 ‰ — kein Alkohol, keine Drogen","Ausgeruht zur Schicht erscheinen","Fluchtweg VOR Arbeitsbeginn festlegen"];
@@ -14,7 +14,7 @@ export const SAFE={"100 SI":["Gleisbereich nur mit Freigabe betreten","Ständige
 "150 SA":["Sicherungsplan vor Schichtbeginn prüfen","Einweisung aller Kräfte dokumentieren","Kommunikationskette testen",...SAFE_BASE],
 "175 SA W":["Sicherungsplan prüfen","Wetterlage laufend beobachten",...SAFE_BASE],
 "200 HELFER":["Nur im gesicherten Bereich arbeiten","Werkzeuge sichern",...SAFE_BASE],
-"300 SAS":["Schaltantrag nur bei der zuständigen Zentralschaltstelle stellen","Erst nach Rückmeldung „ausgeschaltet und geerdet“ die Arbeit freigeben","Bahnerdung nur durch den Bahnerder, Sichtkontrolle beider Erdungen","Vor dem Wiedereinschalten: alle Erdungen entfernt, alle Kräfte außerhalb der Gefahrenzone","Abstand zur Oberleitung mindestens 1,5 m, bis die Erdung bestätigt ist",...SAFE_BASE],   // 14.10.2026, Wilfrid : SAS = Schaltantragsteller
+"300 SAS":["Schaltantrag nur bei der zuständigen Zentralschaltstelle stellen","Erst nach Rückmeldung „ausgeschaltet und geerdet“ die Arbeit freigeben","Bahnerdung nur durch den Bahnerder, Sichtkontrolle beider Erdungen","Vor dem Wiedereinschalten: alle Erdungen entfernt, alle Kräfte außerhalb der Gefahrenzone","Abstand zur Oberleitung mindestens 1,5 m, bis die Erdung bestätigt ist",...SAFE_BASE],   // 14.10.2026, le propriétaire : SAS = Schaltantragsteller
 "325 BÜP":["BÜ erst nach Bestätigung sichern","Straßenverkehr durchgehend im Blick","Technikausfall sofort melden",...SAFE_BASE],
 "375 HIB":["Anweisungen der Aufsicht strikt folgen",...SAFE_BASE]};
 export function psaFor(sd,fn){fn=normFunktion(fn)||fn;const c=sd&&sd.psa&&sd.psa[fn];if(c&&c.k&&c.k.length)return c.k;return PSA[fn]||PSA_BASE;}

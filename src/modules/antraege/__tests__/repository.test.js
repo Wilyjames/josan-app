@@ -42,7 +42,7 @@ describe("Anträge — dépôt & traitement", () => {
 });
 
 // ============================================================
-//  05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation :
+//  05.09.2026 — DÉCISION n°20 DE LE PROPRIÉTAIRE (S65), ≠ recommandation :
 //  « Ponctualité : PROPOSITION puis décision humaine. Le retard mesuré au
 //  check-in devient une proposition d'événement, la note ne bouge qu'après
 //  un OK humain, comme la Schuldfrage. »

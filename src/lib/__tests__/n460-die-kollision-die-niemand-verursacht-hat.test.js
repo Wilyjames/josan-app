@@ -2,7 +2,7 @@
 //  28.09.2026 — DÉFAUT n°460 : « EIN ANDERES GERÄT WAR SCHNELLER »
 //  QUAND PERSONNE D'AUTRE N'A TOUCHÉ À RIEN.
 //
-//  LE FAIT, mot pour mot (Wilfrid, 28.09.2026) : « a chaque fois qu on change
+//  LE FAIT, mot pour mot (le propriétaire, 28.09.2026) : « a chaque fois qu on change
 //  quelque chose dans l app..on dit tjrs ein anderer gerate war schneller,,,
 //  "deine anderung war nicht gespeichert.."a peine on change quelque choses
 //  dans l app il ya ce genre d erreur ».

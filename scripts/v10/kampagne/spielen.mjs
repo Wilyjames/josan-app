@@ -268,7 +268,7 @@ export const FAMILIEN = [
     ] },
   // ------------------------------------------------------------------
   //  12.09.2026 — TROIS GESTES QUI N'AVAIENT AUCUNE RECETTE.
-  //  Ordre de Wilfrid : « sme les recette ». Les trois recettes sont ecrites ;
+  //  Ordre de le propriétaire : « sme les recette ». Les trois recettes sont ecrites ;
   //  deux d'entre elles rendront BLOCKED tant qu'un fait AMONT manque dans le
   //  monde, et c'est voulu : un BLOCKED qui nomme son manque vaut infiniment
   //  mieux qu'un FREI que personne ne regarde. Le detail de chaque manque est
@@ -289,7 +289,7 @@ export const FAMILIEN = [
   { profil: "verwaltung", re: /^Schulung de (M\d\d) enregistrée \(([\d,]+) h\)/, familie: "vw-schulung",
     pas: (g, m) => [{ profil: "verwaltung", rezept: "rz-vw-schulung", params: { maId: m[1].toLowerCase(), stunden: Number(m[2].replace(",", ".")) } }] },
   { profil: "material", re: /^Ausgabe par QR : (\d+) × (VT2609 .+?) → (VT2609-B\d\d) [^,]+, destinataire (M\d\d)/, familie: "mat-ausgabe",
-    // 11.09.2026 — ordre de Wilfrid (« le scan par caméra, arrange-toi à y mettre ») : la
+    // 11.09.2026 — ordre de le propriétaire (« le scan par caméra, arrange-toi à y mettre ») : la
     // sortie de matériel se joue par la CAMÉRA (rz-mat-ausgabe-qr : caméra factice de
     // Chrome nourrie d'un vrai QR, BarcodeDetector polyfillé par jsqr, l'app scanne
     // elle-même). La recette manuelle rz-mat-ausgabe reste le repli explicite (`--rezept`).
@@ -487,7 +487,7 @@ export const FAMILIEN = [
 //
 //  CE QUI EST RESERVE AU PUPITRE LE RESTE. Le geste du 07.10 du master porte
 //  le nettoyage par le manifeste VT2609 ; `rz-frei-master` rend BLOCKED pour
-//  lui sans toucher a la page (verifie avant ce cablage). Wilfrid a demande
+//  lui sans toucher a la page (verifie avant ce cablage). le propriétaire a demande
 //  que les donnees de test ne soient pas effacees : ce recours ne le permet
 //  pas davantage qu'avant.
 // ============================================================

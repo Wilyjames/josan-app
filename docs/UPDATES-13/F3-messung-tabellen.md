@@ -64,6 +64,6 @@ Le verdict est cohérent avec `read_from` : puisque les dix neuf domaines lisent
 
 Une divergence est relevée au passage, hors question posée. En production, le bloc `app:stammdaten` porte 86 Mitarbeiter et la table `mitarbeiter` en porte 64. Les deux sources du même fait ne disent pas la même chose, et c'est le bloc, celui que l'application lit, qui en porte le plus. Sur le staging l'écart est inverse, 16 dans le bloc contre 79 dans la table, ce qui s'explique par la vie d'un monde d'essai. Le cas de la production, lui, ne s'explique pas par les mesures faites ici.
 
-## Ce qui reste à trancher par Wilfrid
+## Ce qui reste à trancher par le propriétaire
 
 La classe de la table `presence`, décision 21 : elle doit passer de `system` à `betrieb` ou `gemischt` avant toute bascule des Anträge et des Abwesenheiten, sinon ces données ne seront ni sauvegardées ni remises à zéro. Le sens de l'écart de 22 Mitarbeiter en production, entre le bloc `app:stammdaten` et la table `mitarbeiter` : laquelle des deux fait foi, et faut il aligner avant de déverser. L'ordre de lancement réel des déversements en production, sachant qu'il n'y a de donnée à déverser que dans les Stammdaten, et que le staging seul porte de quoi prouver l'égalité à l'écran.

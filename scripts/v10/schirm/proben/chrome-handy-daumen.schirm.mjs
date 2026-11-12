@@ -229,7 +229,7 @@ const MESURE = (familles) => `(() => {
     }
     return out.join(" < ").slice(0, 110);
   };
-  // Q22 (tranchee par Wilfrid le 02.09.2026) — LA LOI DU POUCE SE MESURE SUR
+  // Q22 (tranchee par le propriétaire le 02.09.2026) — LA LOI DU POUCE SE MESURE SUR
   // CE QUE LE DOIGT VISE. Une case a cocher ou un bouton radio natif fait
   // 13x13 dans tous les navigateurs ; quand il vit DANS son <label>, c'est le
   // label qui l'active sur toute sa surface, et c'est donc le label qu'on
@@ -343,12 +343,12 @@ export const probe = {
   // 05.09 (S32, nuit des 100 scenarios) : la fonction serveur `admin-accounts`
   // repond 401 a un master dont la session lit et ecrit app_state sans faute —
   // cause SERVEUR (supabase/functions/admin-accounts), redeploiement = geste
-  // de Wilfrid. L'ecran ne ment plus (la liste des acces n'est plus videe),
+  // de le propriétaire. L'ecran ne ment plus (la liste des acces n'est plus videe),
   // mais le navigateur journalise toute reponse non-2xx : ce 401 est ATTENDU
   // ici, et compte pour un, jamais plus.
   konsoleErwartet: {
     muster: [/Failed to load resource.*status of 401.*admin-accounts|admin-accounts.*401/],
-    warum: "S32 : admin-accounts repond 401 (cause serveur, a redeployer par Wilfrid) — l'ecran le porte sans mentir",
+    warum: "S32 : admin-accounts repond 401 (cause serveur, a redeployer par le propriétaire) — l'ecran le porte sans mentir",
     hoechstens: 1,
   },
   joue: async (page, o) => {

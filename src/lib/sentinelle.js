@@ -16,7 +16,7 @@
 //       des semaines trop tard) ;
 //   S3  la paie au centime : la somme des lignes DATEV d'un homme
 //       diverge de son Brutto (doctrine du n°230 et du TEST 48).
-//       03.09.2026 — WILFRID TRANCHE (Q6) : l'étalon de cette porte est
+//       03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q6) : l'étalon de cette porte est
 //       le BRUTTO, donc S3 ne somme que les Lohnarten BRUTES et laisse
 //       dehors les deux Lohnarten de retenue (2000 Abzüge, 2001
 //       Rundung) — voir `ABZUG_LOHNARTEN` plus bas.
@@ -219,7 +219,7 @@ export function meldePlanbarkeit({ gesperrt, gesamt, quelle = "" }) {
 }
 
 // ---- S3 : la paie au centime ----
-// 03.09.2026 — WILFRID TRANCHE (Q6) : l'étalon de la porte DATEV reste le
+// 03.09.2026 — LE PROPRIÉTAIRE TRANCHE (Q6) : l'étalon de la porte DATEV reste le
 // BRUTTO, donc S3 ne compare que ce qui FAIT le Brutto. Les deux Lohnarten
 // de retenue sortent de la somme : 2000 « Abzuege (Vorschuss/Kraftstoff) »
 // et 2001 « Rundung (Auszahlung) » — elles ne montent pas le brut, elles

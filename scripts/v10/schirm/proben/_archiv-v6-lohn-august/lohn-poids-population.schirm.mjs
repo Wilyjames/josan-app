@@ -31,7 +31,7 @@
 //  DÉSACTIVÉ dès l'ouverture parce que « août 2026 est le premier mois »
 //  de `monateVerfuegbar` (logic.js l.110-114). Deux faits l'ont défait :
 //
-//   · K-1417 (décision de Wilfrid, 02.09) — LE MOIS COURANT EST TOUJOURS
+//   · K-1417 (décision de le propriétaire, 02.09) — LE MOIS COURANT EST TOUJOURS
 //     DANS LA BARRE, même vide : `LohnBereich.jsx` l.157-167 ajoute
 //     `monthKey(new Date())` à `monateVerfuegbar(einsaetze)` (qui, elle,
 //     reste pure). La barre n'est donc plus la seule liste des mois qui
@@ -39,7 +39,7 @@
 //   · Le même fichier (l.169-171) fixe l'ATTERRISSAGE : le mois courant
 //     s'il porte des données, SINON le DERNIER mois qui en porte. Le mois
 //     d'arrivée n'est donc ni forcément le premier, ni forcément le mois
-//     courant — et il peut être POSTÉRIEUR à aujourd'hui (Wilfrid l'a vu
+//     courant — et il peut être POSTÉRIEUR à aujourd'hui (le propriétaire l'a vu
 //     le 02.09 : « ca spingen d aout a decembre », puis février 2027).
 //
 //  Conséquences sur l'instrument, corrigées ici :

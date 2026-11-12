@@ -7,7 +7,7 @@
 //  ET medizinischZugriffe (Art. 9 DSGVO) — alors que le menu ne lui propose ni
 //  « Dokumente & Scheine » ni « Medizin. Unterlagen ».
 //
-//  DÉCISION DE WILFRID (02.09) : scinder. La part sensible d'un document (le
+//  DÉCISION DE LE PROPRIÉTAIRE (02.09) : scinder. La part sensible d'un document (le
 //  fichier, son nom, la note, le motif de contrôle) et le journal des accès
 //  médicaux vivent dans state:personalakte, fermée par RLS ; state:verwaltung
 //  garde ce qui sert à planifier. Les cinq écrans qui lisent maDokumente pour

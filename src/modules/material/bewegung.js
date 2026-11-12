@@ -522,7 +522,7 @@ export function planBedarf(positionen, { regelJeArtikel = null } = {}) {
     }
     const g = gruppen.get(k);
     g.zeilen += 1;
-    //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
+    //  16.10.2026, ordre de le propriétaire — « le einsatzleiter doit pouvoir dire que
     //  c'est le meme materiel qui laufen sur le reste du chantier ou pas » :
     //  la ligne du Kasten porte sa regle. « taeglich » domine : il suffit
     //  qu'une ligne du groupe le dise pour que la semaine se COMPTE par jour.
@@ -1024,7 +1024,7 @@ export function stornoGrundFehler({ grund } = {}) {
 //  ATTEIGNABLE PAR UNE PORTE, pas seulement par le plan : `verbrauchBuchen`
 //  accepte une `einheit` de l'appelant (`repository.js:390`), donc un
 //  Verbrauch peut porter « Stück » pour un article dont la fiche dit « m » ;
-//  et le conflit naît aussi du PLAN contre le geste (ordre de Wilfrid du
+//  et le conflit naît aussi du PLAN contre le geste (ordre de le propriétaire du
 //  16.10 : « 60 Meter au plan s'abgleicht avec 60 + Meter »).
 //
 //  LA GARDE. `offen` vaut `null` quand la ligne porte deux unités. Les cinq

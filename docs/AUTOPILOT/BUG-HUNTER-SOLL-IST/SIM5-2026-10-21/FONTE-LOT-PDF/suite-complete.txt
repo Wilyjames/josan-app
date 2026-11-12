@@ -26,7 +26,7 @@ VÉRIFIÉ AVANT DE JOUER, au lieu d'être cru
   · 31b1c260d (train 8, tête en ligne ET v2-socle depuis ce matin) : ANCÊTRE.
   · 0a0004829 (le lot PDF, 26 commits) : ANCÊTRE.
   · AUCUNE migration ajoutée par la fonte (0 fichier de migration au diff).
-  · Les DEUX exigences de Wilfrid sont présentes et de la taille annoncée :
+  · Les DEUX exigences de le propriétaire sont présentes et de la taille annoncée :
       src/lib/dokument/nurPdf.js        177 lignes
       src/components/dateiAnsicht.js    103 lignes
   · Il est 09h20 Berlin : la fenêtre interdite 00h–02h annoncée par la session
@@ -38,7 +38,7 @@ UN POINT MESURÉ PLUS FINEMENT QUE L'ANNONCE
   accept="image/*" dans le dépôt — MaterialMaBereich.jsx,
   MaterialAktionSheet.jsx, MaAbweichungMelden.jsx, BaustellenPostfach.jsx,
   legacy/App.jsx et un banc. AUCUNE n'est le dépôt LN, donc l'annonce tient
-  telle qu'elle est écrite. Mais si l'exigence de Wilfrid est « plus d'image là
+  telle qu'elle est écrite. Mais si l'exigence de le propriétaire est « plus d'image là
   où on attend un document », ces sept sont la question suivante et cette fonte
   ne la tranche pas. Je le signale sans le compter comme un défaut.
 
@@ -214,5 +214,5 @@ AVERTISSEMENT DE LECTURE
   fichier. Vérification :
      git diff --stat 4b412bff1 <tête> → une seule ligne, ce document.
 
-RIEN NE SE POSE SANS LE MOT DE WILFRID, ET JAMAIS SUR UN ROUGE.
-PRODUCTION : au guichet, sur l'ordre de Wilfrid seul.
+RIEN NE SE POSE SANS LE MOT DE LE PROPRIÉTAIRE, ET JAMAIS SUR UN ROUGE.
+PRODUCTION : au guichet, sur l'ordre de le propriétaire seul.

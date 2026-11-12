@@ -60,7 +60,7 @@ describe("M4 · les pastilles de statut restaient claires en sombre", () => {
   it("LE CLAIR NE BOUGE PAS D'UN POINTILLÉ : les jetons valent les constantes", async () => {
     for (const mod of MODS) {
       const clair = await peinture(mod, "hell");
-      // palette canvas v32 validée par Wilfrid le 05.11.2026 : la constante
+      // palette canvas v32 validée par le propriétaire le 05.11.2026 : la constante
       // d'avant, portée dans la palette validée (_palette-v32.js).
       expect(clair.color.nachher.wert.toUpperCase(), `${mod} : encre claire`)
         .toBe(nachPalette(clair.color.vorher.wert.toUpperCase()));
@@ -84,7 +84,7 @@ describe("M4 · les pastilles de statut restaient claires en sombre", () => {
 });
 
 describe("M3 · `.linkbtn` rendait 3,75 sur les fonds dorés pâles, en clair", () => {
-  const FONDS = ["#F8EFD8", "#EEEAE1"]; // palette canvas v32 validée par Wilfrid le 05.11.2026
+  const FONDS = ["#F8EFD8", "#EEEAE1"]; // palette canvas v32 validée par le propriétaire le 05.11.2026
 
   it("le lien passe AA sur les deux fonds pâles où il était sous le seuil", async () => {
     const [l] = await avantApres({

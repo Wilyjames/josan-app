@@ -470,7 +470,7 @@ describe("R23 · TRANSVERSAL", () => {
 // ============================================================
 //  A13 — LA TRACE. Le tick du 02.09 laissait la question ouverte
 //  (« une session tombee n ecrit rien au Verlauf : defaut ou decision ? »).
-//  Ce banc ne tranche pas a la place de Wilfrid : il MESURE le fait, pour
+//  Ce banc ne tranche pas a la place de le propriétaire : il MESURE le fait, pour
 //  que la question cesse d etre une impression.
 // ============================================================
 describe("R23 · A13 — ce que la trace porte, et ce qu elle ne porte pas", () => {
@@ -487,7 +487,7 @@ describe("R23 · A13 — ce que la trace porte, et ce qu elle ne porte pas", () 
     // reinitialisations ne laissent AUCUNE ligne. La garde n158 n est pas
     // violee — elle porte sur les ecritures de DECISION, et R23 n en fait
     // aucune : il ne pose pas d etat metier, il ouvre et ferme une porte.
-    // Ce que cela coute reste une question pour Wilfrid (voir `offen`).
+    // Ce que cela coute reste une question pour le propriétaire (voir `offen`).
     expect(traceurs, "si une trace apparait ici, la question A13 est tranchee et ce test doit changer").toEqual([]);
   });
 

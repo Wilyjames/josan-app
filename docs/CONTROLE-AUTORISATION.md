@@ -1,6 +1,6 @@
 # Contrôle de l'autorisation — RÉPONDU LE 07.08 : la base était déjà protégée
 
-> **VERDICT.** Wilfrid a lancé le diagnostic dans son SQL Editor le 07.08.
+> **VERDICT.** le propriétaire a lancé le diagnostic dans son SQL Editor le 07.08.
 > Résultat : `rls_aktiv = true`, `anzahl_policies = 1`, et une sonde anonyme
 > depuis l'extérieur (clé publiable, sans session) ne récupère **aucune ligne**
 > (`Content-Range: */0`). **La porte anonyme est fermée.** JOSAN-P0-001 n'était
@@ -12,7 +12,7 @@
 > aujourd'hui. Mais si la RLS était un jour désactivée, la table s'ouvrirait
 > instantanément en lecture ET en écriture. C'est précisément ce que retire la
 > ligne `revoke` de `supabase/migrations/20260807000000_app_state_rls.sql` —
-> une ceinture en plus de la bretelle. Wilfrid a choisi de l'appliquer plus
+> une ceinture en plus de la bretelle. le propriétaire a choisi de l'appliquer plus
 > tard, en même temps que la migration CAS. Rien ne presse.
 
 ---
@@ -150,7 +150,7 @@ ne modifie rien.*
 
 ---
 
-## DÉCISION DU 07.08 — Wilfrid a dit « oui, faisons ça »
+## DÉCISION DU 07.08 — le propriétaire a dit « oui, faisons ça »
 
 La migration est écrite et prête :
 **`supabase/migrations/20260807000000_app_state_rls.sql`**.

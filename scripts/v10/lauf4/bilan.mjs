@@ -103,7 +103,7 @@ export const STATUTS = Object.freeze({
 });
 
 // ------------------------------------------------------------------
-//  Le texte : ni tiret long, ni ligne de liste à tiret (règle de Wilfrid).
+//  Le texte : ni tiret long, ni ligne de liste à tiret (règle de le propriétaire).
 // ------------------------------------------------------------------
 
 /** Rend un texte venu d'une source sur une ligne, sans tiret long, coupé à `max`. */
@@ -952,7 +952,7 @@ function blockaden(modell, z, tage) {
   const og = ohneGeste(modell.quellen.deckung);
   if (tage.length > 1 && og && og.gesamt) b.push(`le plan de couverture compte ${plural(og.gesamt, "trou", "trous")}, élément${og.gesamt > 1 ? "s" : ""} sans geste jouable au banc ou à l'écran`);
   const nonSignees = ausschluesse(modell.quellen.deckung).filter((x) => !x.signiert).length;
-  if (tage.length > 1 && nonSignees) b.push(`${plural(nonSignees, "exclusion attend", "exclusions attendent")} la signature de Wilfrid`);
+  if (tage.length > 1 && nonSignees) b.push(`${plural(nonSignees, "exclusion attend", "exclusions attendent")} la signature de le propriétaire`);
   return b;
 }
 
@@ -1020,7 +1020,7 @@ function orakelZelle(o) {
   return `${o.gleich} sur ${o.geprueft}${prozent(o.gleich, o.geprueft)}${o.geschlossen ? ", fermé" : ", ouvert"}`;
 }
 
-/** Les dix lignes de tête : ce que Wilfrid doit savoir. */
+/** Les dix lignes de tête : ce que le propriétaire doit savoir. */
 function zehnZeilen(modell, z, tage) {
   const k = ketten(modell, tage);
   const kGruen = k.filter((x) => x.gruen).length;
@@ -1334,7 +1334,7 @@ export function bilanTagMd(modell, tag, { erzeugt = new Date() } = {}) {
   const L = [];
   L.push(`# LAUF 4 : bilan du ${jourLisible(tag)}`, "");
   L.push(`Rendu par \`scripts/v10/lauf4/bilan.mjs\` le ${erzeugt.toISOString().slice(0, 16).replace("T", " ")} (UTC). Forme : \`BILAN-VORLAGE.md\`. Un geste sans preuve n'est jamais vert ; un inconnu se dit inconnu.`, "");
-  L.push("## 1. Ce que Wilfrid doit savoir", "");
+  L.push("## 1. Ce que le propriétaire doit savoir", "");
   L.push(...zehnZeilen(modell, z, tage), "");
   L.push("## 2. La journée de chaque profil", "");
   const jp = journeesParProfil(z);
@@ -1375,7 +1375,7 @@ export function bilanLaufMd(modell, { erzeugt = new Date(), voll = false } = {})
   const L = [];
   L.push(`# LAUF 4 : ${titreLauf(tage)}`, "");
   L.push(`Rendu par \`scripts/v10/lauf4/bilan.mjs\` le ${erzeugt.toISOString().slice(0, 16).replace("T", " ")} (UTC). Forme : \`BILAN-VORLAGE.md\`. Chaque jour a son bilan, \`BILAN-<jour>.md\`, qui porte la journée entière de chaque profil. Un geste sans preuve n'est jamais vert ; un inconnu se dit inconnu.`, "");
-  L.push("## 1. Ce que Wilfrid doit savoir", "");
+  L.push("## 1. Ce que le propriétaire doit savoir", "");
   L.push(...zehnZeilen(modell, z, tage), "");
   L.push("## 2. Les trois semaines de chaque profil", "");
   const jp = journeesParProfil(z);

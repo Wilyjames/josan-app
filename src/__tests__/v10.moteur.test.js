@@ -272,7 +272,7 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     expect(serie, "la serie ingere les boites avant de choisir").toContain('MoteurCli "einlesen"');
   });
 
-  it("⑭ l'installation est le geste de Wilfrid, la tache est IgnoreNew", () => {
+  it("⑭ l'installation est le geste de le propriétaire, la tache est IgnoreNew", () => {
     const inst = SRC("scripts/v10/moteur/install-moteur.ps1");
     expect(inst).toContain("IgnoreNew");
     expect(inst).toContain("fenetre-anmeldung");
@@ -509,7 +509,7 @@ describe("v10 · moteur KETTE — l'instruction sert le deja-vu (n372)", () => {
 //  SA MESURE. La Porte appelle SCHIRM sans --profil : les sondes
 //  d'ecran authentifie (toute la paie) sont SAUTEES, pas rouges, et la
 //  marche s'appelait « verdict production ». Le correctif ne branche
-//  pas le profil (ce serait trancher n371, reserve a Wilfrid : Q20) —
+//  pas le profil (ce serait trancher n371, reserve a le propriétaire : Q20) —
 //  il NOMME ce que la marche ne mesure pas.
 //
 //  AMENDE LE 29.08 (K-0087), SANS RIEN RETIRER. Le releve de n373
@@ -549,14 +549,14 @@ describe("v10 · moteur KETTE — la Porte nomme ce qu'elle ne mesure pas (n373)
     expect(porte, "le mot trop grand a disparu de la marche").not.toContain("P7 SCHIRM (verdict production)");
   });
 
-  // 02.09 (f967935e) : Q20 est TRANCHEE par Wilfrid depuis le Wortlaut 180 (28.08),
+  // 02.09 (f967935e) : Q20 est TRANCHEE par le propriétaire depuis le Wortlaut 180 (28.08),
   // et son etiquette a ete rectifiee ce jour. Un test qui la figeait « OUVERTE »
   // aurait rendu la Porte ROUGE pour une decision deja prise : il verifie
   // desormais que le dossier existe, cite la decision, et nomme toujours
   // la marche et l ecart en cause.
   it("㉒ la question de doctrine Q20 existe, cite sa decision et nomme ce qu elle tranche", () => {
     const q20 = SRC("docs/AUTOPILOT/V10/FRAGEN/Q20.md");
-    expect(q20, "l etat est TRANCHEE, pas OUVERTE").toContain("ETAT : TRANCHEE PAR WILFRID");
+    expect(q20, "l etat est TRANCHEE, pas OUVERTE").toContain("ETAT : TRANCHEE PAR LE PROPRIÉTAIRE");
     expect(q20, "la decision est citee du Wortlaut, jamais interpretee").toContain("Wortlaut, entree n°180");
     expect(q20, "elle nomme la marche en cause").toContain("--profil");
     expect(q20, "elle nomme l'ecart reserve").toContain("n371");
@@ -569,13 +569,13 @@ describe("v10 · moteur KETTE — la Porte nomme ce qu'elle ne mesure pas (n373)
 //  la mesure se parallelise, le jugement reste seriel.
 // ============================================================
 describe("v10 · moteur UNIT — le parallelisme (Wortlaut 187)", () => {
-  it("㉑ le plafond reste celui de Wilfrid (6) — et depuis le 02.09 la memoire borne ce qu'on AJOUTE", async () => {
+  it("㉑ le plafond reste celui de le propriétaire (6) — et depuis le 02.09 la memoire borne ce qu'on AJOUTE", async () => {
     const { wieVieleWorker, WORKER_MAX, zusatzNachSpeicher, SOCKEL_MB, WORKER_MB, BROWSER_MAX } =
       await import("../../scripts/v10/moteur/logik.mjs");
     expect(WORKER_MAX).toBe(6);
     // Le plafond ne bouge pas avec la memoire : c'est une borne, pas une mesure.
     for (const frei of [0, 1300, 5200, 7200, 64000]) expect(wieVieleWorker(frei)).toBe(6);
-    // Decision du 28.08 (« ignorer la RAM, toujours 6 ») REVISEE par Wilfrid
+    // Decision du 28.08 (« ignorer la RAM, toujours 6 ») REVISEE par le propriétaire
     // le 02.09 sur mesure : 7,2 Go, 5 % libres, 124 ticks sur 142 sans ecran
     // faute de memoire. Ce qu'on AJOUTE au pool se borne par la memoire libre,
     // dans l'ordre de la lecon K-0183 : les navigateurs d'abord, la memoire ensuite.
@@ -873,7 +873,7 @@ describe("v10 · les attentes vivent, et un dossier trop gros se met de cote (28
 describe("v10 · le decoupage automatique par la main qui tient (Wortlaut 188)", () => {
   it("㊵ le contrat oblige a decouper : jouer une part, deposer le reste, sortir OK", () => {
     const c = readFileSync(join(RACINE, "docs/AUTOPILOT/V10/PROMPT-MOTEUR.md"), "utf8").replace(/\s+/g, " ");
-    // Wilfrid a choisi que le WORKER decoupe (voie « a »), pas un decoupeur
+    // le propriétaire a choisi que le WORKER decoupe (voie « a »), pas un decoupeur
     // aveugle. Sans cette regle au contrat, un dossier trop gros mourait
     // au timeout et se faisait marteler — la file passait de 20 a 51.
     expect(c).toContain("TROP GROS POUR UN TICK");

@@ -10,7 +10,7 @@
 //      journée — c'est le coût réel du jeu, et il ne se lit nulle part ailleurs ;
 //    · QUELLES COLONNES D'ÉCRAN SE REMPLISSENT PAR LE JEU, et lesquelles
 //      attendent la porte D EN LE NOMMANT (R8) ;
-//    · CE QUI MANQUE, ligne par ligne, en séparant ce qui est pose de Wilfrid
+//    · CE QUI MANQUE, ligne par ligne, en séparant ce qui est pose de le propriétaire
 //      (la clef du staging) de ce qui est travail d'un lot.
 //
 //  LE BLOC N'EST PAS UN LITTÉRAL. Par défaut c'est LE PLUS LONG bloc de jours

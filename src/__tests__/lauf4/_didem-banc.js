@@ -13,7 +13,7 @@
 //
 //  CE QUE CES BANCS NE FONT PAS : ils ne posent AUCUNE forme d'idempotence.
 //  La forme du correctif (clef d'appelant `clientRequestId`, fenêtre de
-//  dédoublonnage, ou règle métier par porte) est à la main de Wilfrid
+//  dédoublonnage, ou règle métier par porte) est à la main de le propriétaire
 //  (LANCEMENT-CLOUD-LAUF-4.md §6 point 2). Tant que sa décision n'est pas
 //  arrivée, D-IDEM mesure et ne corrige rien.
 // ============================================================
@@ -23,7 +23,7 @@ import { torZeile } from "../../../scripts/v10/lauf4/banc/tore.mjs";
 
 /** Le monde à blanc, et l'acteur de la session. Un banc l'appelle en
  *  `beforeEach` : deux bancs ne se parlent jamais par le magasin. */
-export async function monde(akteur = { name: "Wilfrid", rolle: "Administrator" }) {
+export async function monde(akteur = { name: "le propriétaire", rolle: "Administrator" }) {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   setVerlaufAkteur(akteur);

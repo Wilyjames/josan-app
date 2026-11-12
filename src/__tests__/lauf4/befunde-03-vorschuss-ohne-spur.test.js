@@ -59,7 +59,7 @@ const vorschussBeantragen = () => sonstigeAntraegeRepository.antragStellen({
 beforeEach(() => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];
   GESENDET.length = 0;
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 
 // ------------------------------------------------------------

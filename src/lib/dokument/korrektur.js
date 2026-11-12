@@ -1,7 +1,7 @@
 // ============================================================
 //  LA CORRECTION À LA MAIN DU LEISTUNGSNACHWEIS — 30.09.2026 · Wortlaut 263 ②.
 //
-//  CE QUE WILFRID A DIT : « apres le leistungsnachweis soit vorbeireiten dans
+//  CE QUE LE PROPRIÉTAIRE A DIT : « apres le leistungsnachweis soit vorbeireiten dans
 //  l application , le Leistungsnachweismanager avant l envoie au Sakra ( ou a
 //  qui de droit ) peut le modifier manuellement ou l ajuster selon la realite
 //  sur le terrain », puis « une fois que le leistungsnachweis a ete vorbereitet

@@ -8,7 +8,7 @@ Preuves : `evidence/X05-ZWEI-STILLE-VERWEIGERUNGEN/{rouge.txt,vert.txt}`.
 **Périmètre :** extension **écrite** (`CONSIGNES-SIM5.md` §0 bis, `8aff7d93a`,
 23.10 à 04 h 38) — `src/lib/lohnsaetze.js` et `src/lib/storage.js`, **pour ces
 deux écarts seulement**. C'est une décision **déléguée**, et le texte le dit
-lui-même : « non mot de Wilfrid ». Vérifiée à la source, diff lu. Écarts
+lui-même : « non mot de le propriétaire ». Vérifiée à la source, diff lu. Écarts
 routés par O1.
 
 ---

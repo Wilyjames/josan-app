@@ -1,7 +1,7 @@
 {
   "schema": "sim5-etat-ligne-v1",
   "ligne": "CHANTIER ISTZEITEN",
-  "titre": "Istzeiten zentral — ordre de Wilfrid du 22.10 (15 h 05 et 15 h 12)",
+  "titre": "Istzeiten zentral — ordre de le propriétaire du 22.10 (15 h 05 et 15 h 12)",
   "modele": "claude-opus-5 (cloud)",
   "branche": "sim5/feature-istzeiten-zentral",
   "base": "origin/sim5/integration",
@@ -48,7 +48,7 @@
     "Pauses LN (30/60) et pauses paie (Pausenregel) restent distinctes — regle de facturation vs regle de paie (concept §2).",
     "Plancher 8 h : regle DATEE au 22.10.2026 (motif BESTAETIGUNG_PFLICHT_AB / E2b) ; taux de l'Aufstockung = le plus haut du jour ; la journee compte des que w.lohn porte des minutes (Ausfall bezahlt compris, Buero et categories non) ; ligne d'argent propre Lohnart 1006, jamais une falsification des minutes ; Statistik au reel ; LNW (facturation) hors plancher.",
     "Sonderfall : magasin state:lohnsonderfall, garde torWache(lohn) — Bereich existant, aucun droit nouveau.",
-    "Miroir : fonction pure spiegelFuer, meme arbitre que la paie ; releve offen reste au plan dans les totaux (le OK de la paie sur la declaration n'est pas le OK interdit par Wilfrid — qui vise une confirmation du Mitarbeiter sur une correction) ; carte absente = plan + gemessen:false.",
+    "Miroir : fonction pure spiegelFuer, meme arbitre que la paie ; releve offen reste au plan dans les totaux (le OK de la paie sur la declaration n'est pas le OK interdit par le propriétaire — qui vise une confirmation du Mitarbeiter sur une correction) ; carte absente = plan + gemessen:false.",
     "Lectures brutes ist[e.id] restantes : tolerees par la transition ALTE_LESER — les debrancher est un chantier Z4, pas le plus petit fix coherent de cet ordre."
   ],
   "bancs": {
@@ -73,7 +73,7 @@
   "contraintes_tenues": "REMPLACER JAMAIS INSERER : App.jsx a nombre de lignes constant (volet 4 : 15+/15- ; volet 3 : 24+/24-, chaque hunk 1:1) ; woche.js/versionierung.js/logic.js/lohn.js/nachweis.js/LnwTab/LnwVorbereitung/LnManagementView : lignes citees realignees ou memes-lignes ; lnw.js et spiegel.js/sonderfall.js hors citation. Aucune dependance ajoutee. Aucune migration SQL necessaire (aucun schema touche — les magasins existants portent tout). Vitest cible --maxWorkers=1, jamais la suite complete.",
   "ordre_1_azk_manuell_22_10_23h": {
     "statut": "FAIT",
-    "ordre": "Wilfrid, 22.10 23 h (CONSIGNES-SIM5.md:290-295, origin/sim5/kampagne 92f40c023) : « le lohnmanager peut pouvoir einstellen le Azk manuellement »",
+    "ordre": "le propriétaire, 22.10 23 h (CONSIGNES-SIM5.md:290-295, origin/sim5/kampagne 92f40c023) : « le lohnmanager peut pouvoir einstellen le Azk manuellement »",
     "resume": "Porte azkKorrekturRepository (modules/lohn/azk.js, magasin state:azkkorrektur append-only, torWache(lohn), grund PFLICHT dans les deux sens, mois clos refuse, borne ±744 h, garde de contenu du train 4 contre le double clic) ; pli UNIQUE dans nachweisMonat (azk.korrektur, neu etendu, azkKette etendu) relu par la chaine, le journal (mouvements korrektur-zeile, Bloc 12) et la serie PDF ; ecran Nachweis : panneau AZK-Korrektur (Hand), pose + reprise motivee par frage(), ancre lohn-nachweis-azk-korrektur ; Verlauf azk_korrektur_gesetzt/_zurueckgenommen + i18n x5 ; deux fiches FAKTEN, generateur 3212 gestes, registre gate-sweep rot:0.",
     "banc": "src/modules/lohn/__tests__/sim5-azk-manuelle-korrektur.test.js (9, rouge d'abord — evidence azk-manuell/fix/rouge.txt puis vert.txt)",
     "fix_doc": "fix/FEATURE-ISTZEITEN-AZK-MANUELL.md",
@@ -83,13 +83,13 @@
   },
   "a17_centime_m06_m12": {
     "statut": "FAIT — AUCUN ECART",
-    "ordre": "Wilfrid 22.10 21 h 12 (CONSIGNES:280) : la paie exacte au centime, M06-M12 en plus des cinq de la fixture",
+    "ordre": "le propriétaire 22.10 21 h 12 (CONSIGNES:280) : la paie exacte au centime, M06-M12 en plus des cinq de la fixture",
     "resume": "SOLL-RECALCUL-M06-M12.json (24 oracles derives a la main) + banc sim5-a17-paie-au-centime-m06-m12 (14 clauses, rouge d'abord, adaptateurs d'O4/3bc036eec — aucun second calcul) : nuit/dimanche/ferie, UeZ (etat n°282, l'ordre 2 attend sa preuve d'ecran), absences n°64, plancher 8 h + Sonderfall, Tankgeld, Unterkunft (cout, pas retenue — pince), mois composite berechneLohnMonat. Quatorze clauses au centime du premier coup : rien a corriger, pas de AVANT/APRES.",
     "fix_doc": "fix/FEATURE-ISTZEITEN-A17-CENTIME-M06-M12.md"
   },
   "a17_kosten_je_baustelle": {
     "statut": "FAIT — AUCUN ECART",
-    "ordre": "Wilfrid 22.10 21 h 12 (CONSIGNES:280, exigence 2 « tous les couts remontent », correction « Istzeiten (calcul central) ») ; demande coordination 21 h 58 : UNE fonction cout salarial par Baustelle et periode, lue par le banc de rapprochement de lot A",
+    "ordre": "le propriétaire 22.10 21 h 12 (CONSIGNES:280, exigence 2 « tous les couts remontent », correction « Istzeiten (calcul central) ») ; demande coordination 21 h 58 : UNE fonction cout salarial par Baustelle et periode, lue par le banc de rapprochement de lot A",
     "resume": "lohnkostenJeBaustelle (fin de src/modules/lohn/logic.js, append pur — aucune ligne citee LAUF-4 ne bouge) : PROJECTION de berechneLohnMonat (memes arbitres zaehltMit/lohnEinsatz/karteOder/mindestJeTag/kategorienLohn), groupee par e.baustelle, periode vonMonat..bisMonat ; plancher 8 h et absences payees en SEAUX NOMMES ohneBaustelle (jamais repartis en silence) ; clause de cloture : somme Baustellen + seaux = somme Brutto de la paie, au centime ; arrondi n°230 (geldLinie une fois par ligne publiee)",
     "banc": "src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js — 10 clauses, rouge d'abord (evidence/FEATURE-ISTZEITEN/a17-kosten-baustelle/fix/rouge.txt), oracles WAGES-A/B/C + UP-M03 de la campagne sur paket/03-FIXTURE-5-MA.json : 32800 / 38800 (= SIM-B 31200 + UP 7600, attribution nommee au lecteur) / 18400",
     "doc": "fix/FEATURE-ISTZEITEN-A17-KOSTEN-BAUSTELLE.md (8 decisions, frontiere Q15 tenue)",
@@ -113,5 +113,5 @@
     "f01cc46de (vt-lns plancher)",
     "ORDRE 1 : voir git log"
   ],
-  "reste": "ORDRE 2 en attente de la preuve d'ecran de la ligne Lohn ; rebranchement ORDRE 3 quand la fonction d'O4 existe. Ouvert pour la coordination : debrancher une a une les lectures brutes ist[e.id] (transition ALTE_LESER, chantier Z4) ; attribution de l'Aufstockung par Baustelle si Wilfrid la veut un jour (Statistik volontairement au reel)."
+  "reste": "ORDRE 2 en attente de la preuve d'ecran de la ligne Lohn ; rebranchement ORDRE 3 quand la fonction d'O4 existe. Ouvert pour la coordination : debrancher une a une les lectures brutes ist[e.id] (transition ALTE_LESER, chantier Z4) ; attribution de l'Aufstockung par Baustelle si le propriétaire la veut un jour (Statistik volontairement au reel)."
 }

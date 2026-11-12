@@ -14,7 +14,7 @@
 //  L'hôte ne donne aucun droit : le rôle d'exercice est celui du profil, et
 //  le monde d'exercice n'écrit rien vers le serveur.
 //
-//  05.11.2026 · PHASE 2 (ordre de Wilfrid : « ça ne doit pas être un module
+//  05.11.2026 · PHASE 2 (ordre de le propriétaire : « ça ne doit pas être un module
 //  séparé mais un tutoriel qui vit sur chaque écran et qui peut être
 //  activable sur chaque écran »). Hors du monde d'exercice, OUVRIR NE MONTRE
 //  PLUS LA PAGE D'ACCUEIL : l'entrée « Tutorial » du menu, le 🎓 du

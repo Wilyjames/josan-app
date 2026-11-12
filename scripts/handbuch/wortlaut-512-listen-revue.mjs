@@ -1,6 +1,6 @@
 // ============================================================
 //  WORTLAUT 512 (08.10.2026, 16 h 25) : « regarde les erreur c est a
-//  corriger....il ya bcp d erreur comme ca dans l application » (Wilfrid,
+//  corriger....il ya bcp d erreur comme ca dans l application » (le propriétaire,
 //  CEO, avec une capture du Wochenplan en production : la liste des semaines
 //  ouverte, ses lignes rendues dans une colonne de quelques pixels, les
 //  caracteres empiles). Deuxieme capture a 16 h 35 : la modale
@@ -204,7 +204,7 @@ async function vue(page, id) {
 
 /** Les listes qui ne vivent que dans une MODALE : la recette qui l ouvre. */
 const MODALE = [
-  { name: "soll-bogen", titel: "Wochenplan, modale Sollbesetzung, « Funktion hinzufügen » (capture 2 de Wilfrid)",
+  { name: "soll-bogen", titel: "Wochenplan, modale Sollbesetzung, « Funktion hinzufügen » (capture 2 de le propriétaire)",
     hin: async (page) => {
       await tuilen(page);
       await tuile(page, /Administrator/);

@@ -101,7 +101,7 @@ RECETTE DE L ECRAN (a rejouer a la main).
 
 4. LES DEUX SURFACES ANCIENNES QUE JE N AI PAS CORRIGEES, VOLONTAIREMENT. WirtschaftCockpit.jsx ligne 661 ecrit toujours « Erloese fakturiert » au dessus de row.erloes, qui est l encaisse ; et logic.js#defizitAnalyse compare toujours des montants absolus a la mediane et pose toujours les leviers qui se recouvrent. Les deux appartiennent a la vue « rentab » et a l ancien onglet, qui restent en place par la regle « anciens liens, noms, droits et exports preserves ». Le nouvel ecran les supersede sans les casser. Les reparer sur place est un acte d integrateur : erloesStufenJeBaustelle et beitragsRangliste sont pretes a les remplacer ligne pour ligne.
 
-5. AUCUNE MIGRATION SQL. Le magasin des Befunde est la cle KV state:statistik_befunde, versionnee par sSet comme tous ses voisins. Aucun fichier sous supabase/ n a ete ecrit et node scripts/db-apply.mjs n a pas ete appele. Un miroir en table est une decision de Wilfrid.
+5. AUCUNE MIGRATION SQL. Le magasin des Befunde est la cle KV state:statistik_befunde, versionnee par sSet comme tous ses voisins. Aucun fichier sous supabase/ n a ete ecrit et node scripts/db-apply.mjs n a pas ete appele. Un miroir en table est une decision de le propriétaire.
 
 6. src/diagnose/gate-sweep.json a ete regenere par son propre banc et contient donc aussi des decalages de lignes venus de la fusion avec origin/v2-socle (module dokumentation). C est l artefact normal du banc, il compte 506 portes et zero rouge ; si une autre fenetre le regenere de son cote, la fusion se resout en le rejouant.
 
@@ -115,7 +115,7 @@ CE QUI EXISTE MAINTENANT. La Defizitanalyse devient l ecran Wirtschaft. Un moteu
 
 LES QUATRE DEFAUTS MESURES, ET CE QUI LES REMPLACE. Un zero muet servait pour quatre situations differentes : un zero mesure dit maintenant « 0 € real », et l inconnu, le non affecte et la facture en attente sont trois etats qui n entrent dans aucun total. Le libelle « Erloese fakturiert » du cockpit nommait l encaisse, parce que buildGeld n alloue que r.eingNetto : les deux stufes existent desormais cote a cote, et un monde de banc montre 11 500 € factures pour 9 000 € encaisses. La somme des leviers de defizitAnalyse depassait le trou reel parce que le meme euro de Fremdleistung etait reclame deux fois : un contributeur declare ce qu il recouvre, et le second ne compte plus tout en restant visible avec son motif. Enfin le mot « deficit » arrivait avant la completude : il est desormais verrouille, et une facture qui manque donne « Defizit vermutet », jamais « bestaetigt ».
 
-LA DEUXIEME REGLE DURE DE WILFRID EST TENUE. Une corrélation n est jamais une cause. Ce qui vient d une comparaison reste une hypothese meme avec des belege, et la porte le retranche a un ecran qui pretendrait le contraire.
+LA DEUXIEME REGLE DURE DE LE PROPRIÉTAIRE EST TENUE. Une corrélation n est jamais une cause. Ce qui vient d une comparaison reste une hypothese meme avec des belege, et la porte le retranche a un ecran qui pretendrait le contraire.
 
 LES PREUVES. 80 bancs verts sur 80 dans les trois fichiers e1 (UNIT, KETTE, rendu). Les six points de la recette du concept sont joues un par un. 1 032 bancs verts dans le voisinage touche. Lint a zero sur les huit fichiers. Build vert. Gate Sweep --tor pour chaque porte et --rot sur tout le depot : zero rouge, 506 portes.
 

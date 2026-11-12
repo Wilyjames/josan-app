@@ -1,5 +1,5 @@
 // =============================================================================
-// HOTFIX-FLOTTE (ordre de Wilfrid 11.11 ~12:05Z, point 5) — QUI ÉCRIT LE TREFFPUNKT.
+// HOTFIX-FLOTTE (ordre de le propriétaire 11.11 ~12:05Z, point 5) — QUI ÉCRIT LE TREFFPUNKT.
 // « SEULS le Unterkunft-Manager et le Tank-Manager peuvent modifier le Treffpunkt. »
 // (+ master / chefin, qui écrivent tout).
 //
@@ -10,7 +10,7 @@
 // AUS = le comportement d'aujourd'hui, byte-gleich : cette fonction répond `true`
 // et les gardes existantes (darfSchreiben("plan"), mois clos) décident seules.
 // Retour : retirer la valeur (le cache read_from se relit toutes les 5 minutes).
-// Fiche : docs/schalter/plan-treffpunkt-nur-uk-kraft.md. Bascule : Wilfrid.
+// Fiche : docs/schalter/plan-treffpunkt-nur-uk-kraft.md. Bascule : le propriétaire.
 // =============================================================================
 import { schalterAn } from "../data/backendFlag.js";
 

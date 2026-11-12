@@ -1,6 +1,6 @@
 # A17 · M06-M12 — la paie exacte au centime (les dimensions après M01-M05)
 
-Règle de Wilfrid, 22.10 21 h 12, vérifiée à la source (CONSIGNES-SIM5.md §0
+Règle de le propriétaire, 22.10 21 h 12, vérifiée à la source (CONSIGNES-SIM5.md §0
 bis l.280, `origin/sim5/kampagne` f47d3d9eb) : « LA PAIE EST EXACTE AU
 CENTIME […] pour les cinq salariés de la fixture ET pour les nouveaux
 M06-M12 ; toute différence, même d'un centime, est un ÉCART ». Consigne du
@@ -41,7 +41,7 @@ M01-M05 : AUCUN ÉCART via lohnVoll), pas de second calcul.
 
 Les quatorze clauses tombent au centime du premier coup de l'app — comme
 pour M01-M05 chez O4, la mesure est l'ouvrage. AUCUNE source de paie n'a été
-modifiée ; il n'y a donc pas de chiffres AVANT/APRÈS à donner à Wilfrid : le
+modifiée ; il n'y a donc pas de chiffres AVANT/APRÈS à donner à le propriétaire : le
 AVANT est déjà le APRÈS.
 
 Deux erreurs DE MA DÉRIVATION (pas de l'app), corrigées et instructives :

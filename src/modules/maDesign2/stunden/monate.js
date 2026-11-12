@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · MA-DESIGN-2c (Wilfrid en prod, via A 23:58Z) — « Stunden : impossible de passer d'un mois à l'autre ».
+//  09.11.2026 · MA-DESIGN-2c (le propriétaire en prod, via A 23:58Z) — « Stunden : impossible de passer d'un mois à l'autre ».
 //  Avant : la liste des mois ne gardait que ceux où le compte avait des Einsätze dans la période de paie, sans avenir
 //  (n°44) — dans le monde réel (peu de données) et vide, il ne restait que le mois courant : les deux flèches éteintes.
 //  Maintenant : une suite CONTINUE de mois, du plus ancien entre « 11 mois avant » et le premier mois avec des données,

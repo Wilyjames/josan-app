@@ -24,7 +24,7 @@
 /* R5 : « Chat Kraftstoff » (Fuß der Konto-Feuille) bleibt eine Zeile ; die zwei Knöpfe teilen sich die Breite zu gleichen Teilen */
 .maapp .mx-sh-f:has(>.mx-btn[data-a="chatOpen"]){display:grid;grid-template-columns:1fr 1fr}
 .maapp .mx-sh-f>.mx-btn[data-a="chatOpen"]{white-space:nowrap;min-width:0;padding-inline:var(--sp-2)}
-/* HOTFIX 11.11 (Wilfrid, capture 14:33) : seul dans le pied (Anfrage abgelehnt ou sans Beleg ouvert, donc sans « Beleg senden »), « Nachrichten zum Tankbeleg » restait dans UNE des deux colonnes de la grille R5 et son texte sans retour débordait des deux côtés du bouton. Seul, il prend toute la largeur et peut passer à la ligne. */
+/* HOTFIX 11.11 (le propriétaire, capture 14:33) : seul dans le pied (Anfrage abgelehnt ou sans Beleg ouvert, donc sans « Beleg senden »), « Nachrichten zum Tankbeleg » restait dans UNE des deux colonnes de la grille R5 et son texte sans retour débordait des deux côtés du bouton. Seul, il prend toute la largeur et peut passer à la ligne. */
 .maapp .mx-sh-f>.mx-btn[data-a="chatOpen"]:only-child{grid-column:1/-1;white-space:normal}
 /* FIX-TANK 08.11 : le pied de tkDet (« Nachrichten zum Tankbeleg » + « Beleg senden ») ne tient pas sur deux colonnes sous 1024 px
    (texte de 204 px dans 173 à 390, déborde de 320 à 480) : les deux boutons s'empilent, pleine largeur, l'action d'abord (comme .mx-sh-f.stk) */
@@ -81,7 +81,7 @@
 /* FIX-TANK 08.11 (n°17) : MaterialMaBereich — l'icône au trait (secIkone) remplace 📦 / 📷 ; dans le sur-titre « Mein Material » elle reste en ligne */
 .maapp .ma-mat-eyebrow{display:inline-flex;align-items:center;gap:var(--sp-1)}
 .maapp .ma-mat-eyebrow .sec-ic{display:inline-flex;width:auto;height:auto;background:none;box-shadow:none;margin:0}
-/* 09.11 MA-DESIGN-2c (Wilfrid en prod : « où sont les finitions ? ») — « Neue Kraftstoff-Anfrage », étape ① :
+/* 09.11 MA-DESIGN-2c (le propriétaire en prod : « où sont les finitions ? ») — « Neue Kraftstoff-Anfrage », étape ① :
    · le cadre d'aide « Keine anstehende Schicht gefunden … » : marge intérieure, rien de coupé (la liste rogne : overflow) ;
    · la carte « Schicht » : l'icône dans sa tuile à gauche, titre et ligne alignés à gauche, toute la largeur ;
    · les quatre motifs hors plan : une grille de deux colonnes égales, libellé centré. */
@@ -95,7 +95,7 @@
 .maapp .mxb3-nk .kfs-motive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .maapp .mxb3-nk .kfs-motive-t{grid-column:1 / -1}
 .maapp .mxb3-nk .kfs-motiv{width:100%;justify-content:center;text-align:center}
-/* 09.11 MA-DESIGN-2c (Wilfrid en prod) — Material, « Noch bei mir (0) » : un état vide soigné (tuile, phrase, geste). */
+/* 09.11 MA-DESIGN-2c (le propriétaire en prod) — Material, « Noch bei mir (0) » : un état vide soigné (tuile, phrase, geste). */
 .maapp .mxb3-leer{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-1) var(--sp-4) var(--sp-4);padding:var(--sp-3) var(--sp-4);border-radius:var(--sp-4);background:var(--grund);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie-weich)}
 .maapp .mxb3-leer .mx-tic{flex:none;display:grid;place-items:center;width:calc(var(--sp-7) + var(--sp-1));height:calc(var(--sp-7) + var(--sp-1));border-radius:var(--sp-3);background:var(--mx-hover);color:var(--mx-gold-tief)}
 .maapp .mxb3-leer-t{display:flex;flex-direction:column;gap:calc(var(--sp-1) / 2);min-width:0}

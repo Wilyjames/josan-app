@@ -1,6 +1,6 @@
 // ============================================================
 //  REV-DATENCENTER 1111 · R2 — TRANCHÉ selon la recommandation (délégation
-//  de Wilfrid du 10.11) : une Rechnung confirmée par son NUMÉRO seul
+//  de le propriétaire du 10.11) : une Rechnung confirmée par son NUMÉRO seul
 //  (Ausgangstabelle, Vorschlag 1:1 — `rechnungRepository.bestaetigen` ne
 //  demande pas de fichier) n'est plus « nicht verwendbar — die Datei lässt
 //  sich nicht lesen » dans la Prüfung : il n'y a pas de fichier à lire, et

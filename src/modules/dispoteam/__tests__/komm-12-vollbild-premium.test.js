@@ -1,12 +1,12 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 — le plein écran de Team (Dispo) et la couleur voulue par Wilfrid.
+//  09.11.2026 · KOMM-12 — le plein écran de Team (Dispo) et la couleur voulue par le propriétaire.
 //
 //  Trois défauts du Vollbild, MESURÉS en local (Playwright, monde ?dev=dispo&welt=komm) avant la
 //  correction, à 1280, 1440 et 1920 :
 //   ① le rail des rubriques tenait dans la SEULE colonne de gauche — 551 px de boutons pour 458 de
 //     place (clientWidth 458 / scrollWidth 551, aux trois largeurs) : trois rubriques, l'engrenage
 //     et le profil sortaient du cadre, il fallait faire défiler une barre d'icônes. C'est l'icône
-//     coupée au bord gauche de la capture de prod de Wilfrid ;
+//     coupée au bord gauche de la capture de prod de le propriétaire ;
 //   ② à 1920 le fil s'étalait sur 1406 px (bulles de 560) pendant que la liste restait à 460 ;
 //   ③ le rond « J » de l'assistant (.jd-knopf, position fixe) se posait sur le coin droit de la
 //     saisie — relevé à 1848×1008 pour une saisie de 487…1893 × 963…1065 (1920), et 1208×728 pour
@@ -58,7 +58,7 @@ describe("KOMM-12 · plein écran au TÉLÉPHONE aussi", () => {
     const v = readFileSync("src/modules/dispoteam/komm/KommVollbild.jsx", "utf8");
     expect(v).toContain("const an = voll;");
     expect(v).not.toContain("const an = voll && bureau;");
-    // 09.11 (Wilfrid : « il n'y a pas un bouton Zurück pour sortir du Vollbild sur le tel ») : la sortie est rendue PARTOUT,
+    // 09.11 (le propriétaire : « il n'y a pas un bouton Zurück pour sortir du Vollbild sur le tel ») : la sortie est rendue PARTOUT,
     // marquée data-telefon au téléphone ; la cloche reste au bureau ; la CSS la place en tête de la liste au téléphone.
     expect(v).not.toContain("if (!bureau) return null;");
     expect(v).toMatch(/data-telefon=\{bureau \? undefined : ""\}/);
@@ -82,7 +82,7 @@ describe("KOMM-12 · plus rien de figé dans la liste", () => {
   });
 });
 
-describe("KOMM-12 · la couleur voulue par Wilfrid", () => {
+describe("KOMM-12 · la couleur voulue par le propriétaire", () => {
   // les LAVIS de surface du bloc : color-mix(<teinte d'identité> N%,transparent) dans une déclaration
   // de fond. Hors du compte : les pilules PLEINES (un état choisi garde son contraste — filtre, sorte
   // de message, rubrique ouverte, envoi), le reflet blanc de leur haut, et le fondu du ⌄ d'une bulle.

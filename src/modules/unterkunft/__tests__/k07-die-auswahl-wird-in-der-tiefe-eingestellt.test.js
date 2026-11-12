@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 — LA SÉLECTION DES CANDIDATS SE RÈGLE EN PROFONDEUR.
 //
-//  WILFRID : « dans le module Unterkunft on doit pouvoir paramétrer en
+//  LE PROPRIÉTAIRE : « dans le module Unterkunft on doit pouvoir paramétrer en
 //  profondeur les paramètres qui sélectionnent les candidats... corrige et
 //  optimise ».
 //

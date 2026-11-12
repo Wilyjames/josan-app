@@ -1,7 +1,7 @@
 // ============================================================
 //  23.10.2026 · TRAIN 5 — LA FONCTION MAISON EST ENCADRÉE, PAS SEULEMENT CRÉÉE.
 //
-//  L'ORDRE, mot pour mot (Wilfrid, 23.10.2026) : « j'ai également ajouté la
+//  L'ORDRE, mot pour mot (le propriétaire, 23.10.2026) : « j'ai également ajouté la
 //  fonction scheibensteller..vérifie que ça sort également dans le nachweis et
 //  mets également tout ce qu'il faut pour encadrer cette fonction ».
 //

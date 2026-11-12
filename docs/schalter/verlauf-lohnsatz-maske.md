@@ -1,6 +1,6 @@
 # Schalter `verlauf:lohnsatz_maske` — Runbook
 
-Stand 11.11.2026, rev-verlauf-1111, Entscheidung n° 26 (Koordinator, auf Anweisung von Wilfrid).
+Stand 11.11.2026, rev-verlauf-1111, Entscheidung n° 26 (Koordinator, auf Anweisung von le propriétaire).
 **Nur der Deploy-Agent schaltet.** Erst Staging `S`, dann Prod `P`. Standard: **AUS** (Schlüssel fehlt).
 
 ## Was der Schalter schließt

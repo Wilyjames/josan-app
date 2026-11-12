@@ -28,7 +28,7 @@ const WOERTER = {
   personen: ["Alain Nguemnang"], funktionen: ["SA", "BÜP"],
 };
 const JETZT = "2026-10-07T09:00:00.000Z";
-const AKTEUR = { name: "Wilfrid Nya", rolle: "chefin" };
+const AKTEUR = { name: "le propriétaire", rolle: "chefin" };
 const lire = (t) => lesen(t, { woerter: WOERTER, jetzt: new Date(JETZT) });
 
 /** Un appareil de banc : une mémoire, et rien d'autre. */
@@ -136,7 +136,7 @@ describe("UNITÉ · ② la boucle fermée : la trace porte la tâche résolue", 
     const letzte = spuren[spuren.length - 1];
     expect(letzte.ref.aufgabe).toBe("todo-42");
     expect(letzte.ref.auftrag).toBe(lauf.auftragId);
-    expect(letzte.akteur).toBe("Wilfrid Nya");
+    expect(letzte.akteur).toBe("le propriétaire");
   });
 
   it("sans porte de journal, l'ordre passe mais la trace est dite absente", async () => {

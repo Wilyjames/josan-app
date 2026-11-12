@@ -3,7 +3,7 @@
 //
 //  Périmètre : étendu par écrit à `src/data/repositories/planung.js`
 //  (CONSIGNES-SIM5.md §0 bis, 32711a067, 23.10 à 00 h 46, par délégation de
-//  Wilfrid), pour KASTEN-01 seulement, et après que j'aie refusé de le
+//  le propriétaire), pour KASTEN-01 seulement, et après que j'aie refusé de le
 //  prendre sur une simple relance (f0a35a5da). Vérifié à la source.
 //
 //  LE SIGNALEMENT : l'écran de `unterkunft` est vide alors que les tables

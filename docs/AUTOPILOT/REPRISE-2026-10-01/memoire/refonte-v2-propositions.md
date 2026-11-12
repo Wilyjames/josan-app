@@ -1,6 +1,6 @@
 ---
 name: refonte-v2-propositions
-description: "Résultat de l'audit multi-agents du 17.07.2026 — trous du concept, améliorations proposées, bonus, 10 questions à trancher, noms de profils proposés (en attente des décisions de Wilfrid)"
+description: "Résultat de l'audit multi-agents du 17.07.2026 — trous du concept, améliorations proposées, bonus, 10 questions à trancher, noms de profils proposés (en attente des décisions de le propriétaire)"
 metadata: 
   node_type: memory
   type: project
@@ -16,7 +16,7 @@ Audit : 6 lecteurs code + 6 lentilles d'idéation + synthèse (62 idées consoli
 - **Pas de vraies tables métier, pas de RLS par domaine** : les droits (DISPO_ALLOW etc.) ne sont que des masques d'affichage React — tout compte authentifié peut lire/écrire n'importe quelle clé (y compris Löhne).
 - **Realtime naïf** : un seul channel qui fait tout recharger à chaque écriture → O(N²) à 200 Mitarbeiter. La refonte doit éclater app_state en tables métier + realtime ciblé + event log (Verlauf).
 
-## Trous du concept identifiés (à trancher par Wilfrid)
+## Trous du concept identifiés (à trancher par le propriétaire)
 1. Deadline de Bestätigung + comportement à expiration.
 2. Règle de priorité conflit app↔WhatsApp (horodatage, trace).
 3. Tankbeleg jamais uploadé (blocage après X jours ?) / Beleg > montant envoyé (remboursement ?).
@@ -44,7 +44,7 @@ Note de fiabilité objective (auto-calculée) ; PWA hors-ligne (zones blanches) 
 - Profil admin RH+véhicules : **Verwaltung** (recommandé), Personalbüro, Innendienst.
 - Chef d'équipe : **Teamleiter/Teamleitung** (recommandé), Dispo-Leiter, Koordinator.
 
-## Décisions de Wilfrid (17.07.2026)
+## Décisions de le propriétaire (17.07.2026)
 **Retenu :**
 - Design : site aussi beau/moderne/professionnel qu'un site très moderne — exigence forte.
 - Planification : Bestätigung versionnée (modif après confirmation → coche saute, re-confirmation) ; relances escaladantes auto + vue « qui n'a pas répondu » avec relance groupée ; alertes documents J-30/J-7.
@@ -54,14 +54,14 @@ Note de fiabilité objective (auto-calculée) ; PWA hors-ligne (zones blanches) 
 - Bonus retenus : digest matinal Chefin/GF ; note de fiabilité objective ; prévision carburant hebdo ; Baustellen-Postfach ; check-in « je suis sur place » sans GPS.
 - Noms : **Verwaltung** (admin RH+véhicules) et **Teamleiter** (chef d'équipe).
 
-**Non retenus (pas mentionnés dans sa sélection) :** signature électronique LN, appels WebRTC v2 explicites, consommation par véhicule réel (Wilfrid garde Auto/Bus programmable du cahier des charges initial — à re-proposer éventuellement à l'implémentation).
+**Non retenus (pas mentionnés dans sa sélection) :** signature électronique LN, appels WebRTC v2 explicites, consommation par véhicule réel (le propriétaire garde Auto/Bus programmable du cahier des charges initial — à re-proposer éventuellement à l'implémentation).
 - **OCR des Tankbelege : réintégré le 17.07.2026** — lecture automatique du montant sur la photo, mais **uniquement en Vorschlag validé par le gestionnaire Kraftstoff** (jamais auto-appliqué). Inscrit au PLAN-V2.md §2.3 + phase P3.
 
 ## Décisions finales (17.07.2026, via questionnaire)
 - **Migration : migrer l'existant** — toutes les données actuelles reprises dans la v2.
 - **Rechnung : cas simple auto (1 RE = 1 Baustelle) + file manuelle** pour multi-chantiers/Storno/avoirs.
 - **Note Mitarbeiter visible par : Dispo + direction** (Einsatzplaner/-leiter, Teamleiter, GF, Admin, Chefin) — pas par le Mitarbeiter.
-- **Tankbeleg manquant : rappel après délai** (corrigé par Wilfrid le 17.07.2026) — relances automatiques après un délai configurable, **pas de blocage automatique** ; le gestionnaire Kraftstoff décide au cas par cas.
+- **Tankbeleg manquant : rappel après délai** (corrigé par le propriétaire le 17.07.2026) — relances automatiques après un délai configurable, **pas de blocage automatique** ; le gestionnaire Kraftstoff décide au cas par cas.
 
 ## Défauts proposés (acceptés sauf objection future)
 - Deadline Bestätigung : 24 h configurable → rappel → escalade Einsatzplaner.
@@ -74,4 +74,4 @@ Note de fiabilité objective (auto-calculée) ; PWA hors-ligne (zones blanches) 
 ## Statut
 - 17.07.2026 : concept validé, toutes les questions structurantes tranchées.
 - 17.07.2026 : **Plan directeur v1.0 écrit dans le dépôt : `C:/Users/wilfr/josan-app/PLAN-V2.md`** (document de référence unique — schéma de données, RLS/14 profils, frontend strangler-fig + design tokens, notifications/pg_cron, migration KV→tables par domaine en double-écriture, phasage P0–P8 sur 5–6 mois). Produit par workflow 3 architectes + critique de couverture (15 manques, 10 contradictions corrigés). Décisions techniques clés : tables `zuweisungen`/`event_log`, Realtime Broadcast privé (jamais postgres_changes), Chefin = rôle geschaeftsfuehrung, Sakra = fonction dérivée pas un rôle, RPC `woche_bestaetigen`, fichiers → Storage/R2, gate DSGVO avant P5, passage Supabase Pro dès P2.
-- En attente : validation du plan et du phasage par Wilfrid avant de démarrer P0 (staging + socle strangler-fig).
+- En attente : validation du plan et du phasage par le propriétaire avant de démarrer P0 (staging + socle strangler-fig).

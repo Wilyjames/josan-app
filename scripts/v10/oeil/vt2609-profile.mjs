@@ -60,7 +60,7 @@ export function geheimnisLesen() {
   //  l environnement (jamais dans le depot, jamais sur une ligne de
   //  commande, jamais dans une conversation). Elle est essayee D ABORD
   //  parce qu un poste qui la porte l a posee EXPRES ; sur le poste de
-  //  Wilfrid elle est absente et rien ne change : le coffre DPAPI reste
+  //  le propriétaire elle est absente et rien ne change : le coffre DPAPI reste
   //  le chemin normal.
   //
   //  LES GARDES NE BOUGENT PAS : le secret ne quitte pas cette fonction

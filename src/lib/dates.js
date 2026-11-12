@@ -612,7 +612,7 @@ export function zukunftsWochen({ vorhandeneTags = [], ab = new Date(), anker = n
 // ============================================================
 //  S49 (05.09.2026) — LE MOIS OÙ L'ON VIT DOIT S'OUVRIR, AU LOHN AUSSI.
 //
-//  Décision de Wilfrid du 02.09 (K-1417), déjà tenue par « Monat & Statistik »
+//  Décision de le propriétaire du 02.09 (K-1417), déjà tenue par « Monat & Statistik »
 //  (App.jsx, MonatView) : le mois courant entre TOUJOURS dans la barre, même
 //  vide — sinon on ne peut pas ouvrir le mois où l'on est, ni y lire le zéro
 //  qui est la réponse juste. Le Lohn-Monat, lui, ne l'avait jamais reçue :
@@ -632,7 +632,7 @@ export function monatsLeiste(monateMitDaten = [], heute = new Date()) {
 }
 
 // ============================================================
-//  21.10.2026 · DÉCISION DE WILFRID — UNE NUIT DE CHANGEMENT D'HEURE SE
+//  21.10.2026 · DÉCISION DE LE PROPRIÉTAIRE — UNE NUIT DE CHANGEMENT D'HEURE SE
 //  COMPTE EN TEMPS RÉELLEMENT ÉCOULÉ, POUR LE REPOS ET POUR LA PAIE.
 //
 //  « la nuit du 25.10 compte le temps réellement écoulé (la nuit fait 9 h de

@@ -1,6 +1,6 @@
 // ============================================================
 //  VT2609 · LAUF 3 · LA STRUCTURE DE TOUTE L'APP, LUE DANS L'APP.
-//  (Wilfrid, 08.10.2026 : « dans le test de simulation il doit y avoir toutes
+//  (le propriétaire, 08.10.2026 : « dans le test de simulation il doit y avoir toutes
 //  les nouvelles fonctions, structure toute l'app et vérifie si tu n'as rien
 //  oublié ».)
 //

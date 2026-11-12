@@ -28,7 +28,7 @@ ici. C'est le même piège qu'un inconnu montré comme un fait.
 
 | Clause | Pourquoi elle reste sans preuve |
 |---|---|
-| Clause 265 | « Tout ce qui est fait et vert se déploie » : au 01.10 à 05h45, la tête en ligne est encore 98efbcb1. La chaîne sur 16bcff1c a fini rouge (trois fichiers), rien n'a été déployé, et la mise en ligne elle-même attend l'autorisation de Wilfrid dans cette fenêtre. Tant que la tête servie n'a pas changé, cette clause n'est pas tenue, et aucun dossier ne doit dire le contraire |
+| Clause 265 | « Tout ce qui est fait et vert se déploie » : au 01.10 à 05h45, la tête en ligne est encore 98efbcb1. La chaîne sur 16bcff1c a fini rouge (trois fichiers), rien n'a été déployé, et la mise en ligne elle-même attend l'autorisation de le propriétaire dans cette fenêtre. Tant que la tête servie n'a pas changé, cette clause n'est pas tenue, et aucun dossier ne doit dire le contraire |
 | Clauses 261, 266, 268, 272 et 274 | Elles attendent le code ou la décision qui les porteront : la sauvegarde Supabase en pause, le Leistungsnachweis-Postfach (agent L3, WIP en cours), l'app smart à dix-sept dimensions (missions S9 à S12, non lancées), le temps de trajet qui n'est pas du temps de travail, et le refus des versions 2 |
 
 ## Complément du 01.10 après-midi : les clauses de procédure 285 à 307

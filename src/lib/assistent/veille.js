@@ -2,7 +2,7 @@
 //  LOT I · 02.10.2026 — LES VEILLES ET LES RELANCES DU JOSAN-ASSISTENT.
 //  (Concept v4, §5 points 4 et 5 ; §7 « trois états partout » ; §8.)
 //
-//  Wilfrid, dans le concept : « Il veille. "Sag mir, wenn der LN von Hanau da
+//  le propriétaire, dans le concept : « Il veille. "Sag mir, wenn der LN von Hanau da
 //  ist." Il surveille et vient chercher la personne par la cloche. » Et :
 //  « Il relance. Un travail préparé et pas confirmé depuis un jour revient
 //  dans le briefing. »

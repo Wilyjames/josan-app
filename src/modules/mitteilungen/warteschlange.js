@@ -101,7 +101,7 @@ export function wartetSeitText(seit, jetzt = new Date()) {
   return tage === 1 ? "seit 1 Tag" : `seit ${tage} Tagen`;
 }
 
-/** ANFR-1 (09.11.2026 · Wilfrid : « le texte doit être plus premium… mieux
+/** ANFR-1 (09.11.2026 · le propriétaire : « le texte doit être plus premium… mieux
  *  dargestellt ») : DIE DAUER ALLEIN, für die Zeile — « eben », « 12 Min. »,
  *  « 3 Std. », « 1 Tag », « 20 Tage ». Der ganze Satz (`wartetSeitText`)
  *  bleibt im `aria-label` : kürzer im Auge, gleich für den Schirmleser. */
@@ -295,7 +295,7 @@ export function sortiereWarteschlange(zeilen) {
 }
 
 /**
- * ANFR-1 : DIE BÄNDER DER SCHLANGE — « mieux sortiert » (Wilfrid, 09.11.2026).
+ * ANFR-1 : DIE BÄNDER DER SCHLANGE — « mieux sortiert » (le propriétaire, 09.11.2026).
  * Die Disposition liest von oben nach unten : was überfällig ist, dann was
  * diese Woche fällig wird, dann das Neue. Die Reihenfolge INNERHALB eines
  * Bandes bleibt die der Schlange (das Älteste vorn) — nichts wird umgestellt,

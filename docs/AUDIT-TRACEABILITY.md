@@ -74,7 +74,7 @@ chemin d'exécution du code.
 | n°30 | Assistant de planification : candidats filtrés par fonction (« 🧠 Assistent »). |
 | n°32 | La note reste interne : absente de l'app Mitarbeiter (6 onglets vérifiés). |
 | n°36 | Baustellen-Postfach structuré : LN & Rechnung, Tankbelege, équipe, ajout par période. |
-| n°37 | Grundlohn individuel réglable par Mitarbeiter (écran Stundenlöhne). Posé pour Daniel. |
+| n°37 | Grundlohn individuel réglable par Mitarbeiter (écran Stundenlöhne). Posé pour Dorian. |
 | n°40 | Cascade sur ~35 magasins, audit de suppression conservé, écritures parallélisées. |
 | n°42 | Démo globale réservée au master (`nurMaster`), préfixe `demo:` sur 7 familles de clés. |
 | n°45 | Colonne 🏠 Unterkunft dans le tableau des personnes. |
@@ -214,7 +214,7 @@ Reste ouvert, nommé et non dissimulé :
   **fonction en lecture seule** (`PraesenzKontrolle.jsx:89`). La clause liste
   pourtant « les fonctions réellement exercées » et « les changements de rôle ».
   Aujourd'hui l'écart se raconte par une Klärung, et c'est l'Einsatzleiter qui
-  corrige le plan — d'où le Lohn suit. **Décision attendue de Wilfrid** : est-ce
+  corrige le plan — d'où le Lohn suit. **Décision attendue de le propriétaire** : est-ce
   suffisant, ou faut-il un champ « fonction réelle » qui agisse directement sur
   le Funktionszusatz ? Je ne tranche pas seul : cela touche la paie ;
 - **JOSAN-P0-001** — l'autorisation `app_state`, qui se lit dans la base et non

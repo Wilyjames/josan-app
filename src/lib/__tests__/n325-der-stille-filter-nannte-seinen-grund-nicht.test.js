@@ -16,7 +16,7 @@
 //  pour 69 Mitarbeiter et 17 documents seulement.
 //
 //  CE QUI N'EST PAS LE DEFAUT. Le regime `auch_fehlend` et les cinq Pflicht
-//  sont une decision de Wilfrid. Ce banc ne la juge pas et ne la change pas.
+//  sont une decision de le propriétaire. Ce banc ne la juge pas et ne la change pas.
 //
 //  LE DEFAUT EST LE SILENCE — famille (ii), une valeur que personne ne lit.
 //  L'information EXISTE : `darfEingeplantWerden` rend `{erlaubt, gruende}`
@@ -139,7 +139,7 @@ describe("UNIT · la porte repond, et sa reponse ne se jette plus sur le pas", (
     // montrait, lui, sous « 🔒 Nicht verfügbar ». Fermer un silence en en
     // ouvrant un autre ne ferme rien. Le groupe rare passe donc devant : c'est
     // le seul que le planificateur puisse traiter autrement.
-    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (le propriétaire), mot pour mot : « La fonction SAS et
     // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
     // doit pas être un facteur bloquant pour ces trois fonctions-là. »
     // La question est posée SANS fonction : la porte lit alors ces trois hommes (aucune fonction au registre) comme

@@ -47,10 +47,10 @@
 //  de `INVARIANTEN-LAUF-4.json` (lot M7, les invariants du soir que le moteur
 //  évalue). Deux documents voisins par le nom et différents par la nature — ici
 //  l'héritage DÉCRIT, là le juge EXÉCUTÉ — se confondent à la lecture comme au
-//  tri alphabétique. Renommé sur demande de Wilfrid, dans la famille de son
+//  tri alphabétique. Renommé sur demande de le propriétaire, dans la famille de son
 //  frère `HERITAGE-LAUF-4.json` et de ce banc.
 //  Fenêtre : les 21 jours (26.11 au 16.12.2026) et les sept jours d'hiver
-//  ciblés (décision de Wilfrid du 11.10.2026 au soir), lus dans le schéma.
+//  ciblés (décision de le propriétaire du 11.10.2026 au soir), lus dans le schéma.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
@@ -66,7 +66,7 @@ const LECONS = lies("LECONS-ECRAN-LAUF-4.json");
 const ENTSCHEIDUNGEN = ["histoire", "element", "geste", "ecarte"];
 const MOTIFS = ["perime", "doublon", "instrument", "monde", "question", "hors-app", "retire"];
 // Les verdicts du contrôle dans le code. « defaut-a-jouer » est celui des
-// constats que l'exécution a confirmés et que Wilfrid a décidé de traiter
+// constats que l'exécution a confirmés et que le propriétaire a décidé de traiter
 // après le LAUF 4 : le test les JOUE, il ne les répare pas.
 const VERDICTS = ["corrige", "present", "partiel", "disparu", "pas-un-defaut-de-l-app", "indecis", "defaut-a-jouer"];
 // 12.10.2026 (cas ⑫) : le registre de la série n, lu pour que le numéro
@@ -253,7 +253,7 @@ describe("LAUF 4 · héritage des tests passés (Wortlaut 543 et 546)", () => {
   });
 
   it("⑫ le champ korrektur : un défaut corrigé dans l'app nomme son numéro, son banc, et ce qui a été fait", () => {
-    // 12.10.2026 — Wilfrid a levé l'interdiction de toucher `src` pour les
+    // 12.10.2026 — le propriétaire a levé l'interdiction de toucher `src` pour les
     // défauts encore présents. Le verdict du 11.10 n'est PAS réécrit : il
     // reste le constat de ce jour-là. Ce champ-ci dit ce qui a été fait
     // depuis, et il est gardé comme le verdict : un correctif annoncé sans
@@ -287,7 +287,7 @@ describe("LAUF 4 · héritage des tests passés (Wortlaut 543 et 546)", () => {
     // 12.10.2026 · n°485 — CE QUI REMPLACE « LA LISTE OUVERTE N'EST PAS VIDE ».
     // Cette ligne exigeait `offen.length > 0`, c'est-à-dire qu'il RESTE quelque
     // chose : elle est devenue fausse le soir où le dernier défaut a été
-    // corrigé (ordre de Wilfrid, « corrige les 3 défauts restants aussi »), et
+    // corrigé (ordre de le propriétaire, « corrige les 3 défauts restants aussi »), et
     // elle ne gardait rien de ce qu'on voulait garder. Ce qu'on veut garder est
     // qu'AUCUN défaut constaté présent ne disparaisse en silence : chacun porte
     // son correctif, ou il est NOMMÉ comme laissé ouvert. Les `defaut-a-jouer`

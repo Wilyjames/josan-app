@@ -1,7 +1,7 @@
 // ============================================================
 //  W7 · LA PORTE DE LA CLASSIFICATION — clause 259, clause 232.
 //
-//  LE WORTLAUT (259, Wilfrid, 30.09.2026) : « il va falloir une liste de
+//  LE WORTLAUT (259, le propriétaire, 30.09.2026) : « il va falloir une liste de
 //  tout les mitarbeiter classée avec leur fonction..c est pas encore le
 //  cas ». Classer, c'est ÉCRIRE — et tout ce qui s'écrit dans cette maison
 //  passe par une porte qui a un droit, une trace, une cloche et un retour.

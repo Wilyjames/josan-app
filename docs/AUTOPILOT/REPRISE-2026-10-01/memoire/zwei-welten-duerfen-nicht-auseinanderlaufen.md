@@ -1,6 +1,6 @@
 ---
 name: zwei-welten-duerfen-nicht-auseinanderlaufen
-description: "ORDRE de Wilfrid du 24.09 : « ca ne doit plus diverger ». Production et staging partagent UN build ; npm run deploy ne publie que la production, et la commande courte a été prise. Coût mesuré : trois heures de campagne (399 verdicts) jouées contre le paquet périmé. Porte posée : 1b45ffba + 72302c5d, banc n°459."
+description: "ORDRE de le propriétaire du 24.09 : « ca ne doit plus diverger ». Production et staging partagent UN build ; npm run deploy ne publie que la production, et la commande courte a été prise. Coût mesuré : trois heures de campagne (399 verdicts) jouées contre le paquet périmé. Porte posée : 1b45ffba + 72302c5d, banc n°459."
 metadata:
   node_type: memory
   type: feedback
@@ -15,7 +15,7 @@ ancien. Depuis le 10.09 un SEUL build sert pourtant les deux mondes : le même
 d'hôte. La cause n'est donc pas technique, elle est ergonomique. Deux commandes
 vivent côte à côte, `npm run deploy` qui ne publie QUE la production et
 `npm run deploy:beide` qui publie les deux, et la courte finit par être prise.
-Ordre de Wilfrid, verbatim : **« ca ne doit plus diverger »**.
+Ordre de le propriétaire, verbatim : **« ca ne doit plus diverger »**.
 
 **Why:** un staging en retard ne ment pas seulement sur lui-même, il ment sur
 toutes les preuves qu'on y prend. Coût mesuré le jour même : la fenêtre

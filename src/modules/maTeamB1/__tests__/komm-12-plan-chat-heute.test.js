@@ -1,4 +1,4 @@
-// 09.11.2026 · KOMM-12 — Wilfrid : « ceux qui sont planifiés, on doit pouvoir cliquer sur leur nom et ça mène à un chat dans Team ;
+// 09.11.2026 · KOMM-12 — le propriétaire : « ceux qui sont planifiés, on doit pouvoir cliquer sur leur nom et ça mène à un chat dans Team ;
 // et dans Team, le Baustelle du jour doit être mis en exergue ».
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";

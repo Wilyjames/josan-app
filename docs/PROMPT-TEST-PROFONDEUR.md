@@ -194,7 +194,7 @@ quand cet axe a cessé de rendre des défauts.
 </preuve>
 
 <invariants priorite="absolue">
-  I1  Jamais creer de compte, jamais saisir d'identifiant — ni ceux de Wilfrid,
+  I1  Jamais creer de compte, jamais saisir d'identifiant — ni ceux de le propriétaire,
       ni d'autres. Session perdue -> le dire et attendre, ne pas maquiller
       l'attente en resultat.
   I2  Les comptes Disposition sont de vraies personnes : ne rien reinitialiser,
@@ -211,7 +211,7 @@ quand cet axe a cessé de rendre des défauts.
       reellement atterri.
   I9  Une lecon deja ecrite ne protege que si on la relit : avant chaque axe,
       relire les entrees du journal marquees LECON.
-  I10 Pas de sous-agent, pas de workflow, sauf demande explicite de Wilfrid.
+  I10 Pas de sous-agent, pas de workflow, sauf demande explicite de le propriétaire.
 </invariants>
 
 <discipline-ecriture>

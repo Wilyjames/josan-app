@@ -1,7 +1,7 @@
 // ============================================================
 //  01.10.2026 — LE TEMPS DE RÉCUPÉRATION, concept §2 et §8.
 //
-//  WILFRID : « il ya bcp de fonction que u n as pas programmer..relis le
+//  LE PROPRIÉTAIRE : « il ya bcp de fonction que u n as pas programmer..relis le
 //  concept.. corrige ..tu dois tout programmer le concept ».
 //
 //  LA FONCTION QUI MANQUAIT. Le concept range dans la famille « Conduite et

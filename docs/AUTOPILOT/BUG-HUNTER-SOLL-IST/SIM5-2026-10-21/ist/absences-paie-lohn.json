@@ -2,7 +2,7 @@
   "schema": "sim5-mesure-v1",
   "run_id": "SIM5-2026-10-21",
   "ligne": "Lohn (TRAIN LOHN, 22.10 apres-midi)",
-  "mission": "Ordre de Wilfrid, relaye par la coordination : tester la paie au maximum, en particulier l'impact des conges et absences (ABSENCES -> PAIE)",
+  "mission": "Ordre de le propriétaire, relaye par la coordination : tester la paie au maximum, en particulier l'impact des conges et absences (ABSENCES -> PAIE)",
   "compte": "p-rolle-lohn, AUCUN autre",
   "mesure_le": "2026-10-22T14:49:00+02:00",
   "build_servi": "index-DDW1eYaE.js",

@@ -3,7 +3,7 @@
   "verdikt": "VERT",
   "sonde": "scripts/v10/schirm/proben/s69-70-71-konf2-voie4.schirm.mjs (phase 4, import direct) -> scripts/v10/schirm/proben/s70-trois-langues-voie4.schirm.mjs (sonde corrigee, rejouee TELLE QUELLE, aucune copie ni modification)",
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/70.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 puis 06.09 01h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact. JOUEE EN DERNIER de mon lot (aller simple : deconnecte l'Administrator, se reconnecte p-rolle-mitarbeiter).",
+  "mandat": "ordre le propriétaire 05.09 19h50 puis 06.09 01h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact. JOUEE EN DERNIER de mon lot (aller simple : deconnecte l'Administrator, se reconnecte p-rolle-mitarbeiter).",
   "akte": [
     {
       "akt": "repariert[0] — la porte d'entree a un filet : login attrape le rejet, un veilleur rend le formulaire quand la porte se tait (src/AuthGate.jsx + src/lib/anmelde-stille.js)",

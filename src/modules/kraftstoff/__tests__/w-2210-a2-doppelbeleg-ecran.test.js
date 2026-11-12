@@ -1,5 +1,5 @@
 // ============================================================
-//  ORDRE DE WILFRID, 23.10 04 h 43 (§0 bis, point 7, A2) — LE DOPPELBELEG
+//  ORDRE DE LE PROPRIÉTAIRE, 23.10 04 h 43 (§0 bis, point 7, A2) — LE DOPPELBELEG
 //  DÉTECTÉ, SIGNALÉ À L'ÉCRAN DE LA PRÜFUNG.
 //
 //  « l application doit avoir un systeme pour reconnaitre les doppelbeleg..

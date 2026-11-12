@@ -1,5 +1,5 @@
 // ============================================================
-//  04.09.2026 (17 h 45) · WILFRID — « ça doit être un rapport soit
+//  04.09.2026 (17 h 45) · LE PROPRIÉTAIRE — « ça doit être un rapport soit
 //  JOURNALIER soit de la SEMAINE ».
 //
 //  TROIS écrans doivent le dire : le formulaire qui l'envoie (todo ▸
@@ -21,7 +21,7 @@
 //  `dim` : dans le bloc ARCHIV, tout est gris — ce qui est rangé ne réclame
 //  plus l'œil. Le texte, lui, ne change pas d'un iota.
 // ============================================================
-//  05.09.2026 (09 h 05) · ORDRE DE WILFRID — LE CLASSEMENT SE VOIT SUR LA
+//  05.09.2026 (09 h 05) · ORDRE DE LE PROPRIÉTAIRE — LE CLASSEMENT SE VOIT SUR LA
 //  LIGNE. « neu → gelesen → in Bearbeitung → erledigt » : un lecteur qui
 //  reçoit onze rapports doit voir, SANS OUVRIR, lesquels il n'a pas ouverts.
 //  Le chip d'état rejoint donc la paire période/temps — au même endroit, par

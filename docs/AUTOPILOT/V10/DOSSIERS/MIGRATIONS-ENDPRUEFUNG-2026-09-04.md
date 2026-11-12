@@ -352,7 +352,7 @@ constate, la série les juge.
   `role_permissions` — et donc s'accorder `lohn.select`,
   `lohnsatz.select`, `personal.select` ou `verwaltung.write`. **Toutes
   les serrures de Q15, Q23, n370 et n403 sont ouvrables par cette clé.**
-  C'est une décision de fond : elle appartient à Wilfrid.
+  C'est une décision de fond : elle appartient à le propriétaire.
 - **5 tables sont sous RLS sans aucune policy** (`agg_kosten_baustelle`,
   `agg_kraftstoff`, `agg_ma_stunden`, `event_idempotenz`, `geo_cache`) :
   deny-by-default assumé, conforme.

@@ -3,7 +3,7 @@
 //
 //  CE QUI ÉTAIT MESURÉ. La Sentinelle (S1, « schreiben_beim_laden », famille
 //  i) constate les écritures nées du seul CHARGEMENT, avant le premier geste.
-//  L'une d'elles venait de la décision 25 de Wilfrid (05.09) : au boot, si la
+//  L'une d'elles venait de la décision 25 de le propriétaire (05.09) : au boot, si la
 //  semaine courante manque au plan, l'app la crée. Six lignes d'App.jsx
 //  faisaient alors DEUX choses en parallèle, et non l'une après l'autre :
 //
@@ -33,7 +33,7 @@
 //  ici — la leçon du n°447 (« le faux du banc était plus généreux que le
 //  vrai ») est prise au mot.
 //
-//  CE QUI N'EST PAS TRANCHÉ ICI, et qui appartient à Wilfrid : un profil sans
+//  CE QUI N'EST PAS TRANCHÉ ICI, et qui appartient à le propriétaire : un profil sans
 //  droit continue de TENTER la création à chaque boot. L'empêcher en amont
 //  serait un choix de conception, pas la correction d'un défaut.
 //
@@ -116,7 +116,7 @@ describe("① LE DÉFAUT — un profil sans droit sur le plan", () => {
 
     const { neuW, geschrieben } = await bootPlan();
 
-    // La DÉCISION tire — c'est voulu, et Wilfrid ne l'a pas retirée.
+    // La DÉCISION tire — c'est voulu, et le propriétaire ne l'a pas retirée.
     expect(neuW && neuW.tag, "la semaine courante manque bien au plan").toBe(TAG_HEUTE);
     // LES FAITS DU MONDE D'ABORD, la valeur de retour ensuite : un banc qui
     // juge d'abord ce que la fonction DIT d'elle-même ne mesure qu'elle.

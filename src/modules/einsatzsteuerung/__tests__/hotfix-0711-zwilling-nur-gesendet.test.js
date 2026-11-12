@@ -1,5 +1,5 @@
 // ============================================================
-//  07.11.2026 · ORDRE DE WILFRID (hotfix prod) — « je n'avais pas cliqué sur
+//  07.11.2026 · ORDRE DE LE PROPRIÉTAIRE (hotfix prod) — « je n'avais pas cliqué sur
 //  Plan senden ; j'ai mis une Schicht, puis j'ai démarré le Zwilling, changé
 //  la Schicht, Zwilling fertig : j'ai reçu une notification alors que je ne
 //  pouvais pas voir le plan. »

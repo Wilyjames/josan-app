@@ -239,7 +239,7 @@ Conséquence directe et vérifiable par lecture. La tuile « überfällig » aff
 
 ---
 
-## Ce qui reste à trancher par Wilfrid
+## Ce qui reste à trancher par le propriétaire
 
 1. **Le lecteur de Bericht remplace-t-il la petite boîte partout, ou seulement chez la Geschäftsführung ?** Le code de lecture est écrit deux fois, aux lignes `GfCockpit.jsx:515` et `TeamleiterBereich.jsx:153`. Refaire un seul des deux laisserait deux lectures différentes du même rapport.
 2. **Un Bericht doit-il porter un chantier et une Schicht ?** L'objet ne les a pas aujourd'hui. Les ajouter est une migration de forme sur tous les rapports existants, et l'énoncé de l'update 6 les demande dans le lecteur.

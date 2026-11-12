@@ -289,7 +289,7 @@ export default function PflichtenDeckung({
 
       {/* LES DÉCISIONS QUI MANQUENT NE SONT PAS DES MANQUEMENTS. §16 :
           « Obligations : nommer les autorités, échéances, exigences bloquantes
-          et exceptions autorisées » est une décision de Wilfrid. Elle se montre
+          et exceptions autorisées » est une décision de le propriétaire. Elle se montre
           à part, pour que personne ne la lise comme une faute de la maison. */}
       {offen.gemessen && (!!offen.autoritaet.length || !!offen.frist.length
         || !!offen.blockierend.length) && (

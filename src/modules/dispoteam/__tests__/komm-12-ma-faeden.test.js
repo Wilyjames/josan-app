@@ -1,4 +1,4 @@
-// 09.11 · KOMM-12 — Wilfrid : « liste de tous les Mitarbeiter dans Team côté Dispo, écrire à n'importe quel Mitarbeiter ;
+// 09.11 · KOMM-12 — le propriétaire : « liste de tous les Mitarbeiter dans Team côté Dispo, écrire à n'importe quel Mitarbeiter ;
 // Neue Nachricht montre n'importe quel Mitarbeiter ; le Baustelle-Chat intégré dans Team ».
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";

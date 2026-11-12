@@ -1,5 +1,5 @@
 // ============================================================
-//  Q28 · UN DOCUMENT QUI EXPIRE LE DIT — 03.09.2026, WILFRID TRANCHE.
+//  Q28 · UN DOCUMENT QUI EXPIRE LE DIT — 03.09.2026, LE PROPRIÉTAIRE TRANCHE.
 //
 //  CE QUI L'A FAIT NAÎTRE. `vollstaendigkeit` (dateien/qualitaet.js) sait
 //  juger un `gueltigBis` depuis le 02.09, et le sait même en heure LOCALE

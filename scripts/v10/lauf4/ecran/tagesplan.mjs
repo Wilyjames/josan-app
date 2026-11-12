@@ -97,7 +97,7 @@ export function fensterTage() {
  * les outils de l'écran balaient quand aucun `--tag` n'est donné. Sans elle,
  * `pruefen.mjs` jugeait 21 jours sur 28 et les sept derniers ne pouvaient pas
  * être « déclarés fermés comme les autres » (plan F1 §4 point 5, décision de
- * Wilfrid du 11.10 au soir après la clause 546).
+ * le propriétaire du 11.10 au soir après la clause 546).
  *
  * Le J0 (`FENSTER.j0`, la veille) n'en fait pas partie : il précède la
  * fenêtre et se joue par son propre dossier (`--tag 2026-11-25 --drehbuch

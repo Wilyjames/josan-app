@@ -232,7 +232,7 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
       for (const n of reihe.filter((x) => x.bereich === "baustelle")) {
         const A = W.monat[n.kopf.monat].rows.find((x) => x.maId === m.id);
         std[m.id][n.kopf.monat] = E2(n.lohnkosten.stdUndZulagen);
-        // 22.10, ordre de Wilfrid (15 h 05) : le plancher 8 h est une ligne
+        // 22.10, ordre de le propriétaire (15 h 05) : le plancher 8 h est une ligne
         // d'argent propre (Lohnart 1006) — le delta se mesure donc avec elle,
         // le même terme que la clause du banc et que VT-LNS §20 ①.
         delta = Math.max(delta, Math.abs(E2(n.lohnkosten.stdUndZulagen + (n.lohnkosten.mindest || 0) - A.brutto)));
@@ -696,7 +696,7 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(tz.tage["2026-11-30"].buero.kumuliert, "et quinze Bürotage").toBe(15);
 
     // 13.10.2026 · LAUF 4 — LA SEMAINE DE 2027 ET SON ZÉRO EURO (étage 2). Garde de la décision
-    // que Wilfrid a confirmée : le nouvel Auftrag se planifie dans la fenêtre, se travaille en 2027.
+    // que le propriétaire a confirmée : le nouvel Auftrag se planifie dans la fenêtre, se travaille en 2027.
     o.woche2027 = await woche2027Messen(W);
     const w27 = o.woche2027;
     expect(w27.inhalt.existiert, "la semaine du nouvel Auftrag est écrite dans la planification").toBe(true);
@@ -721,7 +721,7 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     // 13.10.2026 · LAUF 4 — LA FAMILLE ENTIÈRE DU VERROU DU MOIS, sur les portes qui écrivent de
     // l'argent (ordre de la coordination du 13.10). Monde JETABLE : chaque porte est appelée avec
     // un geste daté dans novembre, clos depuis le 03.12. Ce qui passe est un constat à trancher,
-    // pas une faute de la porte, et Wilfrid décide sur la liste entière.
+    // pas une faute de la porte, et le propriétaire décide sur la liste entière.
     const WF = await mondeMitLohn(DATENSATZ.periode.bis);
     o.verriegelungFamilie = await verriegelungFamilieMessen(WF);
     const fam = o.verriegelungFamilie;
@@ -774,13 +774,13 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
       expect(g.grund, `${g.id} : chaque geste trouvé dit pourquoi il contredit`).toBeTruthy();
     }
     // 12.10.2026 au soir — la décision S'EXÉCUTE : K7 a bougé ses gestes B03, il ne reste que B08
-    // (dont le plan définitif du 14.12, confirmé par Wilfrid : « je confirme le geste de K7 »).
+    // (dont le plan définitif du 14.12, confirmé par le propriétaire : « je confirme le geste de K7 »).
     // L'égalité stricte disait « les deux chantiers, et eux seuls » ; la loi vraie est le
     // SOUS-ENSEMBLE des chantiers que la décision nomme — zéro restera juste aussi.
     for (const b of Object.keys(kk.jeBaustelle))
       expect(DATENSATZ.woche3.k7Entscheidung.zuBewegen.baustellen, `${b} : un chantier que la décision ne nomme pas`).toContain(b);
     // 12.10.2026 au soir — ET CE QUI JOUE LE SOL AU LIEU DE LE CONTREDIRE : les gestes de plan dont
-    // la semaine tombe hors de la fenêtre. Wilfrid a confirmé celui du 14.12 (porte 5, §1) : il
+    // la semaine tombe hors de la fenêtre. le propriétaire a confirmé celui du 14.12 (porte 5, §1) : il
     // reste CONNU, mais rangé pour ce qu'il est, avec la semaine mesurée dans son propre champ.
     for (const g of kk.ausserhalb) {
       expect(g.wirktAb > DATENSATZ.periode.bis, `${g.id} : sa semaine devrait être hors fenêtre`).toBe(true);
@@ -815,7 +815,7 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     // `aufheben` juge le mois du KASTEN (rechnungKeyVerriegelt) — le retrait
     // d'un rattachement de novembre CLOS refuse. C'est le motif ⑫ déjà
     // consigné au n°466 (le retour mieux gardé que l'aller : bestaetigen à
-    // deux bornes passe encore, décision de Wilfrid — constat tenu ouvert
+    // deux bornes passe encore, décision de le propriétaire — constat tenu ouvert
     // jusqu'à la fin du LAUF 4). Le rattachement du ③ reste donc au dépôt.
     // 28.10.2026 · EXT-05b — ASSERTIONS ADAPTÉES, datées : Inhaber-Entscheid du 28.10.2026
     // (Koordinator PR #6) — « erlauben, aber verfolgen ». Une facture ne change aucun salaire :

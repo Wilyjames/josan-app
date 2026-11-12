@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 · lot ⑤a — « voir qui a vu le message dans le groupe » (Wilfrid), Ganzes Team, sans migration :
+//  09.11.2026 · KOMM-12 · lot ⑤a — « voir qui a vu le message dans le groupe » (le propriétaire), Ganzes Team, sans migration :
 //   ① gruppeInfo range les membres (hors l'auteur) en Gelesen von / Zugestellt an / Noch nicht, avec l'heure ;
 //   ② câblage : « Info » sur MES bulles de Ganzes Team, la fenêtre dans le portail unique, le texte du message
 //      n'est PAS écrasé par le résumé de gruppeInfo (défaut vu à l'écran, corrigé) ; lecture seule = rien.

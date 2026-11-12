@@ -12,7 +12,7 @@
     {
       "was": "ANNONCE ET TRACE NE PEUVENT PLUS SE CONTREDIRE. Le décompte n'existait qu'APRÈS le geste, dans le Verlauf (details.geloescht, n°390/n°129), recopié à la main dans le repository. La boîte, elle, n'avait rien à lire. Les deux lisent maintenant la MÊME fonction pure : ce qui est annoncé avant est exactement ce qui est emporté après. Un écart entre les deux serait un mensonge signé — il est désormais impossible sans casser un banc.",
       "wo": "src/modules/fuhrpark/repository.js:556 loeschen(id, akteur) — le compteur inline (`zaehle`) est remplacé par fahrzeugKaskadeUmfang(S, id), importé de ./logic.js",
-      "beweis": "Même banc, « ce que la boite annonce AVANT est exactement ce que le Verlauf compte APRES » : le décompte lu avant le geste est comparé clé par clé à details.geloescht relu par verlaufListe(), plus g.kennzeichen === « P-FZ-HAN-JS-412 » et zeile.akteur === « Wilfrid » (n°129 : la suppression nomme son objet ET son auteur). Le banc voisin agenten-spur-fahrzeug-loeschung.test.js reste vert (cascade réelle sur les sept collections)."
+      "beweis": "Même banc, « ce que la boite annonce AVANT est exactement ce que le Verlauf compte APRES » : le décompte lu avant le geste est comparé clé par clé à details.geloescht relu par verlaufListe(), plus g.kennzeichen === « P-FZ-HAN-JS-412 » et zeile.akteur === « le propriétaire » (n°129 : la suppression nomme son objet ET son auteur). Le banc voisin agenten-spur-fahrzeug-loeschung.test.js reste vert (cascade réelle sur les sept collections)."
     },
     {
       "was": "Le VERT mesuré à l'écran est figé, pas seulement constaté : la cible reste nommée en clair, jamais un UUID (première signature d'échec du scénario).",
@@ -29,7 +29,7 @@
     {
       "was": "LA « 1 DEMANDE DE VÉHICULE » DU TABLEAU D'IMPACT N'EST RATTACHABLE À AUCUN VÉHICULE — question de fond, pas tranchée.",
       "chiffres": "Le scénario attend que la boîte annonce « 1 protocole, 2 documents, 1 demande » et que la cascade emporte les fahrzeugAnfragen du véhicule. Or une Fahrzeug-Anfrage s'écrit { id, maId, maName, grund, status, createdAt } (src/modules/fuhrpark/repository.js:702 fahrzeugAnfrageStellen) : ZÉRO champ fahrzeugId. C'est la demande d'UN véhicule en général, pas d'un véhicule donné. Le banc n390-das-auto-ging-die-papiere-blieben.test.js fige explicitement cette exclusion (« ce que le constat a EXCLU »). La boîte annonce donc 2 des 3 postes attendus, et ne peut pas annoncer le troisième sans mentir.",
-      "entscheidung": "Deux voies, l'une ou l'autre à trancher par Wilfrid : (a) ajouter un fahrzeugId OPTIONNEL à la Fahrzeug-Anfrage quand elle vise un véhicule précis, et alors la compter et la fermer avec motif à la suppression ; (b) tenir que l'attente du scénario est fausse et la corriger dans SZENARIEN-100-TERRAIN.md. Je n'ai pas tranché : changer la forme d'une demande touche l'écran du Mitarbeiter et le Verlauf de trois méthodes."
+      "entscheidung": "Deux voies, l'une ou l'autre à trancher par le propriétaire : (a) ajouter un fahrzeugId OPTIONNEL à la Fahrzeug-Anfrage quand elle vise un véhicule précis, et alors la compter et la fermer avec motif à la suppression ; (b) tenir que l'attente du scénario est fausse et la corriger dans SZENARIEN-100-TERRAIN.md. Je n'ai pas tranché : changer la forme d'une demande touche l'écran du Mitarbeiter et le Verlauf de trois méthodes."
     },
     {
       "was": "LE VÉHICULE SUPPRIMÉ LAISSE SES DEMANDES DE CARBURANT ORPHELINES — défaut réel, non mesuré à l'écran, décision d'ARGENT.",

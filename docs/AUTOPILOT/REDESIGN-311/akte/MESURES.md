@@ -52,4 +52,4 @@ Les deux intervalles restants ne se rencontrent pas sur un appareil réel, et c'
 
 ## Ce que ces captures ne prouvent pas
 
-Elles ne disent pas si l'écran est agréable, ni si la hiérarchie se lit du premier coup d'œil. Le jugement revient à Wilfrid.
+Elles ne disent pas si l'écran est agréable, ni si la hiérarchie se lit du premier coup d'œil. Le jugement revient à le propriétaire.

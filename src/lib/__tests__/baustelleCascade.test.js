@@ -74,7 +74,7 @@ describe("Baustelle cascade", () => {
     expect(await sGet("state:ist",{})).toEqual({"KW1_1_0_0":{von:"08:00"}});
     expect(await sGet("state:anwesen",{})).toEqual({"KW1_1_0_0":{st:"spaet"}});
     expect(await sGet("state:psaq",{})).toEqual({"KW1_1_0_0":{name:"Eva"}});
-    expect(await sGet("state:wa",{})).toEqual({"KW1_Max":"2026-07-20"});   // 07.11 (Wilfrid) : la cascade ne retire plus l'envoi
+    expect(await sGet("state:wa",{})).toEqual({"KW1_Max":"2026-07-20"});   // 07.11 (le propriétaire) : la cascade ne retire plus l'envoi
     expect(await sGet("state:erinner",{})).toEqual({});
     expect(await sGet("state:warueck",[])).toEqual([{id:"wr2",tag:"KW9",name:"Eva"}]);
     expect(await sGet("state:finanzen",{})).toEqual({rechnungen:[{id:"fr2",baustelle:"Sued"}],ausgaben:[{id:"fa1",notiz:"allgemein"}]});
@@ -207,7 +207,7 @@ describe("cascade — state:dispomsgs suit la garde 150400 (MJ-C)", () => {
 });
 
 // ============================================================
-//  04.08 (question de Wilfrid : « si on loeschen manuellement un baustelle
+//  04.08 (question de le propriétaire : « si on loeschen manuellement un baustelle
 //  ques ce qui se passe? tout doit etre exclu ») — deux magasins nés APRÈS
 //  la cascade y échappaient : Klärungen (glissement d'index !) et
 //  Fahrgemeinschaft (trajets vers le chantier supprimé).

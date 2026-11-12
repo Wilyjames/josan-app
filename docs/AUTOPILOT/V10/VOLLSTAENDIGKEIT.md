@@ -166,12 +166,12 @@ d'agents de cette nuit**, dont le registre parle en clefs `K-…`, jamais en
 | graves **CONFIRMÉS** par le réfutateur | 73 | registre `K-1452`..`K-1524` |
 | graves réfutés | 39 | idem |
 | moyens et bas, à juger par les ticks | 133 | idem |
-| questions de RÈGLE posées à Wilfrid (1re vague) | 59 | dossier `K-1525`, **clos par `K-1542`** |
+| questions de RÈGLE posées à le propriétaire (1re vague) | 59 | dossier `K-1525`, **clos par `K-1542`** |
 | agents de réparation (1re vague) | 45 | `AGENTEN-REPARATION-2026-09-02.md` |
 | — preuves réparées / refusées / renvoyées | 194 / 37 / 32 | idem (les 37 refusées sont devenues des tests SAINS) |
 | agents de réparation (2e vague, un par banc) | 42 | `AGENTEN-98-PREUVES-2026-09-03.md` |
 | — preuves réparées / rendues SAINES / laissées debout | 146 / 39 / 13 | idem |
-| questions de RÈGLE encore OUVERTES chez Wilfrid | **31** | idem + page publiée |
+| questions de RÈGLE encore OUVERTES chez le propriétaire | **31** | idem + page publiée |
 | clefs de campagne FERMÉES | **69 / 73** | `K-1452`..`K-1524` |
 | clefs de campagne encore OUVERTES | **4** | `K-1462`, `K-1463`, `K-1468`, `K-1469` |
 | fichiers `agenten-*.test.js` présents ce tick | **100** | comptés sous `src/` ce tick |
@@ -286,7 +286,7 @@ disparu — aucun n'est mesuré par les quatre gardes :
   (l'Einsatzleitung lit la paie).
   **ATTENTION** : ces trois profils ont un rôle et **ZÉRO permission**
   (`role_permissions` ne les connaît pas), donc `authorize()` leur rend
-  encore faux. C'est la **question Q13 posée à Wilfrid, pas un défaut à
+  encore faux. C'est la **question Q13 posée à le propriétaire, pas un défaut à
   mesurer**.
 - **K-0997** : un profil Chrome se donne TOUJOURS en chemin **ABSOLU** sous
   `~/JosanV10/couloirs` — les chemins relatifs ont fabriqué `R08/` et
@@ -299,10 +299,10 @@ disparu — aucun n'est mesuré par les quatre gardes :
 <!-- 03.09.2026 : section NEUVE. Les 59 questions de la première vague sont
      closes (K-1542) ; la seconde en a posé 31 NOUVELLES, qui ne le sont
      pas. Sans cette section, la prochaine lecture de complétude compte en
-     défauts des points sur lesquels Wilfrid n'a pas encore parlé. -->
+     défauts des points sur lesquels le propriétaire n'a pas encore parlé. -->
 
 **Les trente et une règles sont tranchées et posées** (03.09, matin).
-Wilfrid a répondu en bloc : « toutes ont comme réponse ta recommandation ».
+le propriétaire a répondu en bloc : « toutes ont comme réponse ta recommandation ».
 Quinze agents d'implémentation les ont posées le matin même, avec leurs bancs,
 et les migrations 20260903090000 (Q13), 20260903091000 (Q15) et
 20260903092000 (renvoi 26) sont appliquées en production — garde à 57.
@@ -328,5 +328,5 @@ repris au passage d'année, et le carburant rangé jour par jour.
   jamais par un verdict d'exécution : lancer la suite complète est hors du
   budget de ce tick.
 - Lesquelles des **11** preuves encore debout sont un défaut ouvert et
-  lesquelles attendent une décision de Wilfrid ne se lit pas depuis le seul
+  lesquelles attendent une décision de le propriétaire ne se lit pas depuis le seul
   texte des bancs.

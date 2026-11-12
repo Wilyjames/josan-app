@@ -426,7 +426,7 @@ export function lohnSimulation({ zeilen = [], anomalien = [], vormonatBrutto = n
   // 11.08 · DÉFAUT n°72 — LE MONTANT « APRÈS RETENUES » N'EN CONNAISSAIT
   // QU'UNE SEULE.
   //
-  // Wilfrid : « que ce soit le carburant ou le Vorschuss ? où est-ce que
+  // le propriétaire : « que ce soit le carburant ou le Vorschuss ? où est-ce que
   // c'est coupé ? » Les deux sont coupés au MÊME endroit — l'onglet Abzüge —
   // et `lohnZeilenAus` construit bien les deux (`vorschussOffen`,
   // `kraftstoffAbzugOffen`). Mais la ligne d'à côté ne déduisait que le

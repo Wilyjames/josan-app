@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 — LISTE DES MODULES DE WILFRID, n°6. Choix de Wilfrid :
+//  27.10.2026 — LISTE DES MODULES DE LE PROPRIÉTAIRE, n°6. Choix de le propriétaire :
 //  « Statistik seule » — la rentabilité vit seulement dans la Statistik.
 //
 //  Mesuré avant : trois Gewinn pour la même période.

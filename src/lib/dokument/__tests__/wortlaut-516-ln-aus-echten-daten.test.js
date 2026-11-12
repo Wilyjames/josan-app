@@ -4,7 +4,7 @@
 //
 //  « ouvre le server...tume montre comment unterschreiben..il ya pasl
 //  ecran....ce que u vois n est que pour la demo.. » puis « montre moicomment
-//  on signe » (Wilfrid, CEO, 08.10.2026, 17 h 25).
+//  on signe » (le propriétaire, CEO, 08.10.2026, 17 h 25).
 //
 //  LA LOI : au chargement, chaque Schicht du plan copié de la production a
 //  son Leistungsnachweis ; une précondition qui manque (Kunde sans LNW-Typ,

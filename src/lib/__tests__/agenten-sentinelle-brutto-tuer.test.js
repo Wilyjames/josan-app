@@ -1,6 +1,6 @@
 // ============================================================
 //  AGENTS · SENTINELLE — « la porte DATEV se mesure au BRUTTO »
-//  (Q6, tranché par Wilfrid le 03.09.2026).
+//  (Q6, tranché par le propriétaire le 03.09.2026).
 //
 //  LE FAIT MESURÉ AVANT : S3 confrontait le Brutto d'un homme à la somme
 //  de TOUTES ses lignes DATEV, retenues comprises. Un mois d'Urlaub 10 h

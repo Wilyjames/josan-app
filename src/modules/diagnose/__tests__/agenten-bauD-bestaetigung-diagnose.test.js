@@ -1,6 +1,6 @@
 // ============================================================
 //  BANC — TERRITOIRE DIAGNOSE · « ON DIT QUE C'EST IRRÉVERSIBLE »
-//  (règle 1 de Wilfrid, 04.09.2026, 13 h 30)
+//  (règle 1 de le propriétaire, 04.09.2026, 13 h 30)
 //
 //  L'audit du 04.09 (audit-bestaetigung-kacheln-2026-09-04.md, §0.2) a compté
 //  les trois phrases qui valent « irréversible » — `unwiderruflich`,

@@ -1260,7 +1260,7 @@ export const GESTE = {
   //  Quand : bouton « 💶 Vorschuss » (« Eigener Bereich ») →
   //  MaSonstigeAntraege ansicht="vorschuss". Avant : le montant est Pflicht ;
   //  un double envoi rapide du meme montant est reconnu, et surtout la
-  //  decision 9 de Wilfrid tient la porte — UN Vorschuss ouvert par homme et
+  //  decision 9 de le propriétaire tient la porte — UN Vorschuss ouvert par homme et
   //  PAR JOUR (repository.js l.309-310). Ce refus-la nomme le Vorschuss du
   //  jour, son montant et son heure de Berlin, et il RESTE ecrit.
   //  Etapes : montant € + motif → « Antrag senden ». Cloches a
@@ -1303,7 +1303,7 @@ export const GESTE = {
     // n est pas « eviter un refus », c est ne pas rejouer le geste. Mesure au
     // registre : PASS du 23.09 18:14Z sur BE-VORSCH-MU55GHEV, pastille
     // « kf-chip gruen ». Le verdict ne change pas ici (choix de conception,
-    // a Wilfrid) ; le rapport cesse de le taire.
+    // a le propriétaire) ; le rapport cesse de le taire.
     const tagestuer = (k) => (k.farbe === "gruen"
       ? "NON : « gruen » = genehmigt — la porte du jour (`offenerVorschussAmTag`, VORSCHUSS_UNENTSCHIEDEN = beantragt · pruefung · rueckfrage) ne le compte pas, un nouveau depot serait accepte ; ce PASS relit un depot DECIDE, il ne rejoue pas le geste"
       : `seulement s il a ete depose le meme jour de Berlin que l horloge de la page (« ${k.farbe} » = ${k.farbe === "blau" ? "pruefung" : "beantragt ou rueckfrage"}) — la carte ne montre pas sa date de depot, et la marque porte l heure de la MACHINE (${k.abgegebenAm || "illisible"}), pas celle de la page`);
@@ -1422,7 +1422,7 @@ export const GESTE = {
         };
       return {
         statut: "BLOCKED", lu: { absage: issue.absage, betrag: BETRAG, meine: jetzt.map(karteNennen) },
-        grund: `le magasin refuse le depot et le DIT : « ${issue.absage} » (decision 9 de Wilfrid : un Vorschuss ouvert par homme et par jour, repository.js l.309), mais « MEINE VORSCHÜSSE » ne montre aucun Vorschuss ouvert de cet homme : le refus et l ecran ne disent pas la meme chose. Rejouer l ancre a un autre jour (--uhr 2026-10-08T10:00:00+02:00) ou sous un homme sans Vorschuss ouvert`,
+        grund: `le magasin refuse le depot et le DIT : « ${issue.absage} » (decision 9 de le propriétaire : un Vorschuss ouvert par homme et par jour, repository.js l.309), mais « MEINE VORSCHÜSSE » ne montre aucun Vorschuss ouvert de cet homme : le refus et l ecran ne disent pas la meme chose. Rejouer l ancre a un autre jour (--uhr 2026-10-08T10:00:00+02:00) ou sous un homme sans Vorschuss ouvert`,
       };
     }
 

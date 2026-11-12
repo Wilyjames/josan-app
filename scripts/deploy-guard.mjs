@@ -164,7 +164,7 @@ console.log(`✓ Deux clefs distinctes présentes (${[...porteurs].join(", ")}) 
 //  staging index-CHFQuPkj.js, un paquet de plusieurs heures plus ancien. Un
 //  SEUL build sert pourtant les deux mondes depuis le 10.09. La cause n'est
 //  pas technique : `npm run deploy` ne publie que la production, et la
-//  commande courte finit toujours par être prise. ORDRE DE WILFRID, verbatim :
+//  commande courte finit toujours par être prise. ORDRE DE LE PROPRIÉTAIRE, verbatim :
 //  « ca ne doit plus diverger ».
 //
 //  Un staging en retard ne ment pas seulement sur lui-même : il ment sur

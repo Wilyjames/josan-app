@@ -4,11 +4,11 @@ Colle ce qui suit tel quel dans la nouvelle session (checkout `C:\Users\wilfr\jo
 
 ---
 
-## ORDRE EN COURS (Wilfrid, 17.10.2026)
+## ORDRE EN COURS (le propriétaire, 17.10.2026)
 
 **« il doit avoir 0 rouges »** au Gate-Sweep, et **« ne t'arrête que quand tout est terminé »**. Le registre est `src/diagnose/gate-sweep.json`, régénéré par `TZ=Europe/Berlin npx vitest run src/__tests__/gate-sweep.test.js` (38 clauses, toutes vertes). Zéro vert perdu, jamais : `verlusteDieserMessung` doit rester `[]`.
 
-⛔ **GEL DE PROD du 16.10 au soir** : on committe et on pousse (`git push origin bugs947/integration`), on ne déploie RIEN sans le mot de Wilfrid.
+⛔ **GEL DE PROD du 16.10 au soir** : on committe et on pousse (`git push origin bugs947/integration`), on ne déploie RIEN sans le mot de le propriétaire.
 
 ## OÙ ON EN EST (18.10, ~00h)
 
@@ -23,7 +23,7 @@ Parcours du jour : **44 → 6 rouges**, en quatre vagues poussées + une vague s
 
 ## ✅ 18.10, ~01h30 : **ROT 0 ATTEINT** (vague 6, commitée avec ce fichier)
 
-Le registre dit : **673 portes · 4114 gruen · 0 rot · pertes []**. Les six dernières sont tombées comme prévu ci-dessous (la sœur `antwortZuruecknehmen` est NÉE : porte + fiche de faits dans kontrollen.mjs + bloc `rueckweg` sur les fiches d'antworten et de globalDemoAktivieren — règle apprise : TOUTE porte nouvelle du registre exige sa fiche, sinon le générateur rend « 0 gestes sur 0 jours »). Suite lauf4 133/133. RESTE pour clore la campagne : le sceau complet (en cours ou à relancer), les fixtures BLOCKED du banc (familles A/B/C/G de la coordinatrice), la Seitenabdeckung (course de nuit), le rapport de clôture, et le déploiement SEULEMENT quand Wilfrid lève le gel.
+Le registre dit : **673 portes · 4114 gruen · 0 rot · pertes []**. Les six dernières sont tombées comme prévu ci-dessous (la sœur `antwortZuruecknehmen` est NÉE : porte + fiche de faits dans kontrollen.mjs + bloc `rueckweg` sur les fiches d'antworten et de globalDemoAktivieren — règle apprise : TOUTE porte nouvelle du registre exige sa fiche, sinon le générateur rend « 0 gestes sur 0 jours »). Suite lauf4 133/133. RESTE pour clore la campagne : le sceau complet (en cours ou à relancer), les fixtures BLOCKED du banc (familles A/B/C/G de la coordinatrice), la Seitenabdeckung (course de nuit), le rapport de clôture, et le déploiement SEULEMENT quand le propriétaire lève le gel.
 
 ## LES 6 DERNIERS ROUGES, DÉJÀ ANALYSÉS (fermés le 18.10 — gardé pour mémoire)
 
@@ -39,21 +39,21 @@ Après chaque porte : rejouer gate-sweep.test (régénère le json), vérifier `
 ## APRÈS 0 ROUGE (pour clore la campagne BUGS-947)
 
 1. Il restera des cellules **banc BLOCKED** (fixtures, pas des gardes) : gabarits au lieu d'ids (zeitbefund ×2), gestes refusés en amont, parc sans logement (problemMelden), déclaration `kontrollParameter`. La coordinatrice cloud a la liste par famille (A/B/C/D/E/F/G).
-2. **Seitenabdeckung** à régénérer (machinerie pupitre, course de nuit — à coordonner avec Wilfrid).
+2. **Seitenabdeckung** à régénérer (machinerie pupitre, course de nuit — à coordonner avec le propriétaire).
 3. **Rapport de clôture BUGS-947** (1007 défauts, 16 lots).
 4. Sceau final : `TZ=Europe/Berlin npx vitest run` complet en arrière-plan, arbre AU REPOS pendant le sceau (plancher : 2724 verts ; i18n.coverage réparé au passage de la vague 4), sortie `grep -E "^ (FAIL|Test Files|Tests)"` vers `docs/AUTOPILOT/SUITE-<tete>.txt`.
-5. Déploiement `npm run deploy:beide` SEULEMENT quand Wilfrid lève le gel.
+5. Déploiement `npm run deploy:beide` SEULEMENT quand le propriétaire lève le gel.
 
 ## RÈGLES QUI ONT COÛTÉ CHER (ne pas réapprendre)
 
 - **L'arbre REPOSE pendant une suite/un sceau** : aucune édition pendant qu'un banc tourne, sinon verdict jeté et on rejoue.
 - **Heredoc bash mange les antislashs sur cette machine, même quoté** : tout contenu à antislashs passe par Edit/Write ou un script python/node en fichier.
-- **Écritures prod** : wrapper .mjs au scratchpad, DEUX commandes (à blanc + `--anwenden`), lancées par Wilfrid dans le Terminal, lues via read_terminal. Jamais depuis ma fenêtre.
+- **Écritures prod** : wrapper .mjs au scratchpad, DEUX commandes (à blanc + `--anwenden`), lancées par le propriétaire dans le Terminal, lues via read_terminal. Jamais depuis ma fenêtre.
 - **Zéro vert perdu** : chaque assouplissement d'instrument porte témoin + piège au banc épinglé (38 clauses aujourd'hui) et son mot dans REGEL_GEAENDERT.
 - **Un banc retourné se retourne PAR LA MESURE, daté** (modèle : didem-13 ①, banc-doublon ①, R07 A6 ④) — jamais rafistolé.
 - **Les façades d'une ligne** : le registre nomme parfois la façade (`async x(a){return kv.x(a);}`) ; la garde se pose au CORPS réel.
 - **La coordinatrice cloud** (session « BUGS-947 · Coordinatrice cloud des seize lots », joignable par SendMessage) recoupe chaque poussée : lui annoncer chaque commit poussé, elle rend « tombés · restent · APPARUS ». APPARUS doit rester 0.
-- Dire à Wilfrid, dans le rapport final, la distinction qu'elle a nommée : sur les 44, une partie **réparée** (gardes écrites), une partie **requalifiée** (lectures d'instrument plus justes, rot→ohne) — le registre les distingue (`gruen` vs `ohne`).
+- Dire à le propriétaire, dans le rapport final, la distinction qu'elle a nommée : sur les 44, une partie **réparée** (gardes écrites), une partie **requalifiée** (lectures d'instrument plus justes, rot→ohne) — le registre les distingue (`gruen` vs `ohne`).
 
 ## COMMANDES DE MESURE
 

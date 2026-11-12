@@ -1,4 +1,4 @@
-// cs4n (09.11.2026, Wilfrid) — le Manager n'accorde qu'une partie (jours ou
+// cs4n (09.11.2026, le propriétaire) — le Manager n'accorde qu'une partie (jours ou
 // trajets) ; le montant suit ; le MA apprend pour quels jours. Par la vraie
 // porte `annehmen` (MEM/DEMO). Décisions nommées :
 //   · annehmen ÉCRIT TOUJOURS fahrtenFreigegeben pour une Anfrage multi-jours
@@ -25,7 +25,7 @@ const MGR = { notiz: "geprüft", bearbeiter: "Kraftstoff-Manager", rolle: "kraft
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true); gesendet.length = 0;
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
 });
 const ein = (extra = {}) => K.einreichen({ ...MA, zielAdresse: "Speyer Hbf", schichtId: sid(0), betragVorschlag: 13.5, ...extra });
 const lies = async (id) => (await K.uebersicht(MA.maId)).anfragen.find((x) => x.id === id);

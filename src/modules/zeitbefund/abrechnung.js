@@ -2,7 +2,7 @@
 //  LE DÉCOMPTE DU LOHN-MANAGER — LA SECONDE VALEUR, ET SON ÉCART.
 //  30.09.2026 · update 16 du concept (Wortlaut 219), clauses 222 et 223.
 //
-//  CE QUE WILFRID A DIT, MOT POUR MOT.
+//  CE QUE LE PROPRIÉTAIRE A DIT, MOT POUR MOT.
 //   (222) « le lohn manager doit egalement avoir la possibilite de reajuster
 //   les heures de tout le monde. il doitavoir ce que le systeme propose et ce
 //   que lui il abrechnen aufinal..mais quand il s eloigne de ce que le systeme
@@ -234,7 +234,7 @@ export function abrechnungRolleFehler(rolle) {
 //  recopiait une valeur que personne n'avait jamais posée. Aucun écrivain
 //  n'a jamais écrit « ok ».
 //
-//  CE QUE CELA CASSAIT, ET QUE WILFRID A VU : la marque « geplant » ne
+//  CE QUE CELA CASSAIT, ET QUE LE PROPRIÉTAIRE A VU : la marque « geplant » ne
 //  tombait JAMAIS, donc AUCUN Leistungsnachweis ne pouvait partir au
 //  donneur d'ordre, quoi qu'on change. Changer le statut d'une Schicht n'y
 //  faisait rien, et c'est normal : le statut n'entre pas dans ce calcul.
@@ -242,7 +242,7 @@ export function abrechnungRolleFehler(rolle) {
 //  — der Nachweis nimmt die Planzeit » : l'état était prévu, le geste qui
 //  en sort ne l'était pas. La règle était juste, rien ne l'appelait.
 //
-//  QUI LIBÈRE, décision de Wilfrid du 02.10 : « le zeiterfassung est posé
+//  QUI LIBÈRE, décision de le propriétaire du 02.10 : « le zeiterfassung est posé
 //  par le LN manager et le Lohnmanager. L admin, Geschäftsführer. » La
 //  liste est donc celle du décompte PLUS le LN-Management, et elle est
 //  DÉRIVÉE d'elle au lieu d'être retapée : un quatrième nom écrit à la main
@@ -279,7 +279,7 @@ export function blickRolleFehler(rolle) {
 //
 //  21.10.2026 · SOLL-X18-DST — CE PLAFOND N'EST PAS HAUSSÉ, IL EST CALCULÉ.
 //
-//  Décision de Wilfrid (CONSIGNES-SIM5.md §0 bis) : « la nuit du 25.10
+//  Décision de le propriétaire (CONSIGNES-SIM5.md §0 bis) : « la nuit du 25.10
 //  compte le temps réellement écoulé, pour le repos et la paie ».
 //
 //  CE QUE LE PLAFOND PROTÈGE, et qui ne bouge pas d'un cran : une saisie

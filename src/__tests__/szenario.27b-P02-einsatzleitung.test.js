@@ -140,13 +140,13 @@ describe("A · la semaine et les statuts de Schicht", () => {
     expect(istStornoStatus("Erfolgreich")).toBe(false);
   });
   it("A5 · CHAQUE changement de statut trace au Verlauf : qui, quoi, quand, pourquoi (Bloc 3)", async () => {
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "einsatzleiter" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "einsatzleiter" });
     const week = macheWoche();
     await schichtStatusSpur({ week, bi: 0, d: 2, alt: "geplant", neu: "Storniert", grund: "Kunde hat abgesagt" });
     const [ev] = await verlaufListe("planung");
     expect(ev.aktion).toBe("schicht_status_geaendert");
     expect([ev.vorher, ev.nachher]).toEqual(["geplant", "Storniert"]);
-    expect(ev.akteur).toBe("Wilfrid");
+    expect(ev.akteur).toBe("le propriétaire");
     expect(ev.rolle).toBe("einsatzleiter");
     expect(ev.grund).toBe("Kunde hat abgesagt");
     expect(ev.ref.baustelle).toBe("Speyer Bf");
@@ -261,7 +261,7 @@ describe("B · la porte de Bestätigung", () => {
     await bestaetigungRepository.zuruecknehmen(TAG, DARIO.name, "Bestätigung war ein Irrtum");
     expect((await statusKarte(week)).get(mo.id).st).not.toBe("bestaetigt");
   });
-  it("B7 · Bestätigung VERSIONNÉE : l'heure change après le vert → la coche TIENT (ordre de Wilfrid du 22.10, 15 h 12)", async () => {
+  it("B7 · Bestätigung VERSIONNÉE : l'heure change après le vert → la coche TIENT (ordre de le propriétaire du 22.10, 15 h 12)", async () => {
     // Avant le 22.10 la coche sautait (« sinon Anna se présente à la
     // mauvaise heure »). L'ordre (famille clause 553, volet 5 Istzeiten) :
     // l'Uhrzeit ne périme plus — Anna voit le nouvel horaire au miroir,

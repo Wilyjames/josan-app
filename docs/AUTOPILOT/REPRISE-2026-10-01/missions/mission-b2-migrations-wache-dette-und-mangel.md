@@ -1,6 +1,6 @@
 # Mission B2 — La garde des migrations : séparer la DETTE du MANQUE, et réparer la cause
 
-Écrite le 01.10.2026 sur l'ordre de Wilfrid (« écris la mission pour migrations-wache »), par la fenêtre 3, après avoir LU le code de la garde et l'avoir FAIT TOURNER contre les deux mondes. Le code « B2 » suit B1 (faire voir au balayage les portes de `dokumentAblage`) parce que c'est le même sujet : un instrument qui ne mesure pas ce qu'il prétend mesurer. La fenêtre intégratrice peut le renommer.
+Écrite le 01.10.2026 sur l'ordre de le propriétaire (« écris la mission pour migrations-wache »), par la fenêtre 3, après avoir LU le code de la garde et l'avoir FAIT TOURNER contre les deux mondes. Le code « B2 » suit B1 (faire voir au balayage les portes de `dokumentAblage`) parce que c'est le même sujet : un instrument qui ne mesure pas ce qu'il prétend mesurer. La fenêtre intégratrice peut le renommer.
 
 ## Ce qui fait foi
 
@@ -44,7 +44,7 @@ Dans `wacheVerdikt` (`scripts/v10/balayage/migrations-wache.mjs`), la DETTE DE R
 La garde compare le dépôt à un monde ; personne ne compare les deux mondes. Vingt-six versions du 12.09 sont au staging et pas en production. Ajoute la comparaison, ou délègue-la à `scripts/v10/balayage/schema-vergleich.mjs` (01.10, lecture seule, trois codes de sortie) qui compare déjà tables, classes, tables sans classe et `read_from` — et dans ce cas la garde le DIT, pour que personne ne croie qu'elle le fait.
 
 ### ⑤ Le dossier de la chaîne push, ouvert et nommé
-`20260925090000` est à 2/19, et `20260925090100` (son horloge, pg_cron et pg_net) est UNBEKANNT. Mesure ce que chacune pose, dis si la chaîne push doit être posée ou si elle a été abandonnée, et **ne la pose pas toi-même** : la production appartient à Wilfrid, et l'horloge installe des extensions. Le livrable est un constat avec sa recommandation, pas une pose.
+`20260925090000` est à 2/19, et `20260925090100` (son horloge, pg_cron et pg_net) est UNBEKANNT. Mesure ce que chacune pose, dis si la chaîne push doit être posée ou si elle a été abandonnée, et **ne la pose pas toi-même** : la production appartient à le propriétaire, et l'horloge installe des extensions. Le livrable est un constat avec sa recommandation, pas une pose.
 
 ### ⑥ Ce qui doit RESTER tel quel
 Les quatre états et la lecture des objets dans le fichier : c'est le meilleur de cette garde. L'UNBEKANNT des quatre migrations qui n'écrivent que des lignes (`20260925090100`, `20260929001000`, `20260929003000`, `20260929005000`) : une migration de lignes ne se lit pas dans le catalogue système, et la transformer en vert serait affirmer une mesure jamais faite. Et `--ziel` qui ne réécrit pas la référence : viser un autre monde est une lecture, et la référence suit la production.

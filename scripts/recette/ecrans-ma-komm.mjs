@@ -193,7 +193,7 @@ async function maGestes(pa, ecran) {
     for (const t of ["Woche", "Monat", "Tag"]) await versuche(g, `vue ${t}`, async () => { const b = await knopf(pa, new RegExp(`^\\s*${t}\\s*$`)); if (!b) return false; await b.click(); await pa.waitForTimeout(500); });
     await versuche(g, "Urlaub beantragen ouvre", async () => { const b = await knopf(pa, /Urlaub beantragen/); if (!b) return false; await b.click(); await pa.waitForTimeout(800); await escape(pa); });
   } else if (ecran === "chat") {
-    // FIX-TEAM 09.11 (Wilfrid : « Mitteilungen löschen partout ») : la pilule Mitteilungen n'existe plus ; ses lignes sont dans Für dich.
+    // FIX-TEAM 09.11 (le propriétaire : « Mitteilungen löschen partout ») : la pilule Mitteilungen n'existe plus ; ses lignes sont dans Für dich.
     for (const t of ["Für dich", "Chats"]) await versuche(g, `rubrique ${t}`, async () => { const b = await knopf(pa, new RegExp(`^\\s*${t}`)); if (!b) return false; await b.click(); await pa.waitForTimeout(600); });
     if (MA_W === "palette") {
       await versuche(g, "fil BS-014 : ouvrir", async () => { const b = await knopf(pa, /BS-014 Nordring/); if (!b) return false; await b.click(); await pa.waitForTimeout(900); });

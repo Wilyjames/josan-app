@@ -5,7 +5,7 @@
 //  est née le 11.09.2026 DANS le banc (src/__tests__/gate-sweep.test.js).
 //  Elle y était prisonnière : pour savoir ce que le balayage voit d'une
 //  porte, il fallait relancer vitest sur toute la maison et lire un JSON de
-//  450 ko. Le 17.09, l'ordre de Wilfrid — « GATE SWEEP · REPOSITORY-TORE
+//  450 ko. Le 17.09, l'ordre de le propriétaire — « GATE SWEEP · REPOSITORY-TORE
 //  doit être corrigé et tout vert » — a demandé de regarder porte par porte,
 //  des centaines de fois. Une mesure qu'on ne peut pas INTERROGER se corrige
 //  à l'aveugle, et corriger à l'aveugle, c'est fabriquer du faux vert.
@@ -1223,7 +1223,7 @@ export const GRUENDE = {
   P5: "Speicher-Primitiv der Datenschicht: jede Datei, die es ruft, schreibt ihren Akt selbst ins Verlauf (dieselbe Domäne — beim Plan: schicht_zugewiesen, schicht_entfernt, schicht_geaendert, woche_angelegt …). Eine Zeile pro Speichern (alle 400 ms beim Tippen) verdoppelte jede Geste und füllte das Journal mit Nicht-Ereignissen",
   P0: "Die Hausordnung nimmt dieses Tor ausdrücklich aus: es steht in der BEKANNT-Liste der Bank Nr. 158 (dort steht auch, warum — meist eine Lesequittung, die kein Akt ist)",
   P3: "Das Tor schreibt nichts in den Speicher: es LÄUTET nur (Glocken mit fester Kennung). Eine Glocke ist kein Akt fürs Verlauf — und eine Zeile bei jedem Bildschirm-Aufbau wäre genau das stumme Schreiben, das Regel Nr. 158 verbietet",
-  P2: "Lesequittung: eine LESUNG geht nicht ins universelle Verlauf (Q8, von Wilfrid entschieden) — sie ist beim Leser datiert, und eine Zeile je geöffnetem Aushang machte das Journal unlesbar",
+  P2: "Lesequittung: eine LESUNG geht nicht ins universelle Verlauf (Q8, von le propriétaire entschieden) — sie ist beim Leser datiert, und eine Zeile je geöffnetem Aushang machte das Journal unlesbar",
   N1: "Das Tor entscheidet und benachrichtigt niemanden",
   N6: "Das Tor lehnt einen MASCHINEN-VORSCHLAG ab: nichts wird zugeordnet, niemandes Stand ändert sich (bestaetigt: false) — es gibt keinen Leser, dem eine Nachricht geschuldet wäre (Bank S16 ⑧: „le refus d'un Vorschlag ne sonne PAS — rien n'a été attribué“); der Grund steht im Verlauf",
   N4: "Das Tor ANTWORTET auf eine Glocke: es zieht die zurück, die gefragt hat (§11.1 — der Absender zieht zurück), und stellt keine neue — wer gefragt wurde, liest die Antwort daran, dass die Frage verschwindet",
@@ -1840,7 +1840,7 @@ export function kontrollenVon(tor) {
       //  vrais rouges du meme constat (`fgProblemRepository.geklaert`,
       //  `fuhrparkRepository.fahrzeugAnfrageErledigen`) RESTENT rouges.
       //  C'est le test d'une exemption : perdre les faux sans perdre les
-      //  vrais. Posee sur l'accord de Wilfrid, parce qu'elle ABAISSE un
+      //  vrais. Posee sur l'accord de le propriétaire, parce qu'elle ABAISSE un
       //  compte de rouges — la seule direction dont l'erreur se paie en
       //  defaut vivant.
       // ============================================================
@@ -2302,7 +2302,7 @@ export function felderVon(korpus) {
  *  les nomme (src/__tests__/n158-kein-akt-ohne-spur.test.js, `BEKANNT`). Ce
  *  balayage ne s'invente pas de dispense : il LIT celle qui existe, écrite,
  *  motivée et gardée par un autre banc — une quittance de lecture (Q8,
- *  tranchée par Wilfrid), une normalisation qui se répare elle-même, un faux
+ *  tranchée par le propriétaire), une normalisation qui se répare elle-même, un faux
  *  positif déclaré. Deux listes auraient divergé au premier correctif.
  *  Rend un jeu de « modul.methode ». */
 export function ohneSpurBekannt(wurzel = SRC) {

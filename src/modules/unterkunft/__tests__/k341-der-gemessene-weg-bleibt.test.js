@@ -1,7 +1,7 @@
 // ============================================================
 //  02.10.2026 — WORTLAUT 341 : CE QU'UN HOMME RELÈVE À L'ÉCRAN S'ENREGISTRE.
 //
-//  La question était restée ouverte le 02.10 au matin, et Wilfrid a répondu
+//  La question était restée ouverte le 02.10 au matin, et le propriétaire a répondu
 //  « oui » : le relevé fait par « Entfernung berechnen » ne vivait que dans
 //  l'état du composant, donc le veilleur d'arrière-plan — qui ne lit que des
 //  magasins — ne le voyait JAMAIS. Un homme lisait 78 km sur un dossier que

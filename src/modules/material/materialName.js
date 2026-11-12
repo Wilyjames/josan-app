@@ -1,5 +1,5 @@
 // ============================================================
-//  21.10.2026 · Wortlaut 555 · Wilfrid — UN MATÉRIEL, UN NOM ; UNE UNITÉ,
+//  21.10.2026 · Wortlaut 555 · le propriétaire — UN MATÉRIEL, UN NOM ; UNE UNITÉ,
 //  UNE FAMILLE.
 //
 //  « Uniformise egalement tout les mot qui se ressemble partout...she
@@ -19,7 +19,7 @@
 //  pluriel allemand courant tombe (Scheiben = Scheibe, Baken = Bake), et les
 //  sigles de la maison se rangent sous leur mot (EG = Erdungsgarnitur,
 //  Feste Absperrung = FA, GSM-R = GMSR, El6 Tafel = EL6 Signal : règle de
-//  Wilfrid du 16.10, `scripts/dispo/kw43-material-artikel.mjs`).
+//  le propriétaire du 16.10, `scripts/dispo/kw43-material-artikel.mjs`).
 //
 //  JAMAIS DEVINER. Un nom ne se rattache qu'à UN SEUL article : l'identifiant
 //  posé d'abord, le nom exact ensuite, puis la clé, puis le début de la clé

@@ -41,11 +41,11 @@
 //
 //  RÈGLE DE FOND : la maison est-elle « 800 € pour personne » (un
 //  Leerstand, ce que `verschwendung` sait déjà dire) ou un `je Kopf`
-//  indéfini ? C'est une question de SENS — Wilfrid tranche. Ce qui se
+//  indéfini ? C'est une question de SENS — le propriétaire tranche. Ce qui se
 //  mesure ici, et qui n'est pas une question, c'est que DEUX fonctions
 //  du même fichier répondent différemment à la même question.
 //
-//  LA RÉPONSE — 02.09.2026, décision de Wilfrid, les 245 : « sans tête, la
+//  LA RÉPONSE — 02.09.2026, décision de le propriétaire, les 245 : « sans tête, la
 //  carte n'affiche pas « je Kopf » : elle affiche le loyer entier avec le
 //  mot « Miete » ou un tiret, jamais un ratio sur zéro. » Les deux fonctions
 //  gardent donc chacune sa phrase — la facture d'un côté, le ratio indéfini
@@ -87,8 +87,8 @@ describe("R13 · je Kopf sur une maison vide", () => {
     expect(f.text, "et il ne prononce JAMAIS « je Kopf » ici").not.toContain("je Kopf");
   });
 
-  // ---- CE QUE WILFRID A TRANCHÉ, ET CE QUI EST DONC RÉPARÉ ----
-  //  02.09.2026 — décision de Wilfrid, les 245 : « sans tête, la carte
+  // ---- CE QUE LE PROPRIÉTAIRE A TRANCHÉ, ET CE QUI EST DONC RÉPARÉ ----
+  //  02.09.2026 — décision de le propriétaire, les 245 : « sans tête, la carte
   //  n'affiche pas « je Kopf » : elle affiche le loyer entier avec le mot
   //  « Miete » ou un tiret, jamais un ratio sur zéro. » La question de SENS
   //  posée plus haut est donc répondue, et elle ne l'est PAS en changeant

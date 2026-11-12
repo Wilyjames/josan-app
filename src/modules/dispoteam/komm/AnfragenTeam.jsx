@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 — « Anfragen » DANS Team, au dessin de Team (Wilfrid : « ça n'a vraiment pas de sens, ça doit être
+//  09.11.2026 · KOMM-12 — « Anfragen » DANS Team, au dessin de Team (le propriétaire : « ça n'a vraiment pas de sens, ça doit être
 //  une partie intégrante de Team … dans Team tout l'ancien système doit disparaître ; même si le vrai traitement reste dans
 //  d'autres modules, tout ce qui est communication ne doit plus utiliser l'ancien système »).
 //  La file est la même (useAnfragen → warteschlange.js : mêmes sources, mêmes droits). Les gestes :

@@ -147,7 +147,7 @@
 //      Jamais de rechargement : une page qui ecrit encore perd son ecriture.
 //
 //    ③ ON POSAIT UN FAIT SANS VERIFIER SA PORTE DE RETOUR, ET LE MONDE EST
-//      RESTE CASSE (regle F de Wilfrid). `kostenWiederherstellen`
+//      RESTE CASSE (regle F de le propriétaire). `kostenWiederherstellen`
 //      (repository.js:2479) et `psaLieferungStornieren` (repository.js:2713)
 //      passent par `monatsWache` sur la DATE DE LA PIECE ; le mois 2026-10 a
 //      ete clos par un autre lot PENDANT le balayage, entre l aller et le

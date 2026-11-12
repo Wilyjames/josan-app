@@ -29,7 +29,7 @@
 //  CE QU'IL NE PEUT PAS DIRE, et il ne fait pas semblant : L'AUTEUR. La table
 //  `app_state` porte `key`, `value`, `version`, `updated_at` — et aucune
 //  colonne d'auteur (migration 20260717000000, l.97). Nommer « qui » exige
-//  une colonne et une migration, c'est-à-dire un geste de Wilfrid : la
+//  une colonne et une migration, c'est-à-dire un geste de le propriétaire : la
 //  cellule reste donc rendue à l'heure et à la valeur, et le manque est dit
 //  dans `offen`, pas maquillé par un « jemand » qui aurait l'air d'un nom.
 // ============================================================

@@ -1,5 +1,5 @@
 // ============================================================
-//  cs4n (09.11.2026, Wilfrid) — le Manager n'accorde qu'une partie.
+//  cs4n (09.11.2026, le propriétaire) — le Manager n'accorde qu'une partie.
 //  Une Anfrage couvrant plusieurs jours (ou plusieurs trajets) : le Manager
 //  coche les jours et règle le nombre de trajets accordés (jamais plus que
 //  demandés). Le montant proposé SUIT : betragJeFahrt × Σ accordés, ou, pour

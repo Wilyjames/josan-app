@@ -14,7 +14,7 @@
 //  ZÉRO avec un « abgerechnet ». La recette balayait donc huit jours pour
 //  trouver un tableau qui ne pouvait pas exister.
 //
-//  DÉCISION DE WILFRID (11.09.2026, 17 h 40, deux fois) : « la personne
+//  DÉCISION DE LE PROPRIÉTAIRE (11.09.2026, 17 h 40, deux fois) : « la personne
 //  effective se lit sur la colonne abgerechnet als ». Aucun repli sur
 //  « gemeldet », ni dans l'application ni dans la mesure. La conséquence est
 //  celle-ci : ce n'est pas au document de se rabattre sur autre chose, c'est à
@@ -400,7 +400,7 @@ export const probe = {
   nom: "rz-dok-einsatzleiter",
   braucht: "sitzung",
   origine: "Wortlaut n°189 (11.09.2026) · preuves 3 et 4, reprise du soir : la colonne « Abgerechnet als » posée à l'écran"
-    + " par l'Einsatzleitung, puis relue dans le PDF — décision de Wilfrid du 11.09 à 17 h 40, aucun repli sur « gemeldet »"
+    + " par l'Einsatzleitung, puis relue dans le PDF — décision de le propriétaire du 11.09 à 17 h 40, aucun repli sur « gemeldet »"
     + " · oracle de la pièce aligné le 08.10.2026, tranché par la fenêtre du lauf : Wortlaut 200/201 et décision ⑦ du 12.09"
     + " font foi (le Buch de l'Einsatzleitung, colonne « Mitarbeiter », aucune « Abgerechnet als »)",
   joue: async (page, o) => {

@@ -1,5 +1,5 @@
 // ============================================================
-//  03.09.2026 — LES DECISIONS DE WILFRID POSEES DANS src/legacy/App.jsx :
+//  03.09.2026 — LES DECISIONS DE LE PROPRIÉTAIRE POSEES DANS src/legacy/App.jsx :
 //  Q23 (le carburant se range par JOUR) et les trois renvois restes ouverts
 //  de la vague 3 — (b) prevenir par ID, (c) relire les Nachweise apres le
 //  retrait d'un homme, (d) la branche ambre morte de l'inventaire.
@@ -69,7 +69,7 @@ describe("Q23 · le carburant se range par jour, pas par le lundi", () => {
 
   // LA MESURE DE LA DECISION. La regle d'agregation ecrite dans l'ecran est
   // « le mois d'un jour est `cle.slice(0,7)` » : on la rejoue sur la semaine
-  // exactement citee par Wilfrid.
+  // exactement citee par le propriétaire.
   it("MESURE — 31.08→06.09.2026 : 1 jour en aout, 6 en septembre, et la somme est intacte", () => {
     const proTag = {
       "2026-08-31": { km: 100, l: 8, eur: 14 },
@@ -175,7 +175,7 @@ describe("renvoi (c) · state:qualis est relu apres le retrait d'un Mitarbeiter"
 //  RENVOI (d) — LA BRANCHE AMBRE MORTE DE « VERFUEGBAR ».
 //
 //  Elle disait `a.verfuegbar<0 ? C.amber : undefined` — un disponible NEGATIF
-//  peint en ambre. Le 02.09, Wilfrid a tranche l'inverse dans
+//  peint en ambre. Le 02.09, le propriétaire a tranche l'inverse dans
 //  modules/material/logic.js : « un depot n'a pas de stock negatif ». Le
 //  plancher est 0 des deux cotes de la fonction : la condition ne pouvait plus
 //  etre vraie. Une condition qui ne peut pas se declencher n'avertit

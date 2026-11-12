@@ -110,7 +110,7 @@ describe("BUGS-947 L11 · Q1① — rejouer le meme fait ne sonne pas deux fois"
     // `demo`, qui a son propre magasin. Le Waechter, lui, parle a la facade.
     setDemo(false);
     if (_resetDemo) _resetDemo();
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "Administrator" });
   });
   afterEach(() => { setVerlaufAkteur(null); });
 

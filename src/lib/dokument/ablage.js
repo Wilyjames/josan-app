@@ -312,7 +312,7 @@ async function pdfAblegen(gabarit, dok, { von = null, plan = null, pruefungen = 
       empreinte: empreinte || null,
       // 08.10.2026 · Wortlaut 451 : sur quel papier la pièce est sortie. Sans
       // ces deux champs, une pièce rangée ne dit pas si elle est l'original de
-      // Wilfrid seul (`nurOriginal.js#ausgabeStand`).
+      // le propriétaire seul (`nurOriginal.js#ausgabeStand`).
       original: original || null, beiblattSeiten: Number(beiblattSeiten || 0),
     },
   };
@@ -766,7 +766,7 @@ const _ablageRoh = {
    *
    *  « le Leistungsnachweismanager avant l'envoi au Sakra ( ou a qui de
    *  droit ) peut le modifier manuellement ou l'ajuster selon la realite sur
-   *  le terrain … il peut modifier manuellement toutes les infos » (Wilfrid).
+   *  le terrain … il peut modifier manuellement toutes les infos » (le propriétaire).
    *
    *  POURQUOI UN LOT ET PAS UNE CASE À LA FOIS. Un écran de correction change
    *  vingt cases avant d'enregistrer. Vingt appels feraient vingt versions du
@@ -981,7 +981,7 @@ const _ablageRoh = {
    *
    *  L'agent L3 avait déjà posé `freigeben` : « la libération est une DÉCISION
    *  posée sur la version, avec son auteur, sa date et son motif — un fait que
-   *  le Postfach lit, et que le jour où Wilfrid tranchera un mot d'état on
+   *  le Postfach lit, et que le jour où le propriétaire tranchera un mot d'état on
    *  pourra traduire sans rien perdre ». Tout cela reste, mot pour mot : AUCUN
    *  huitième état n'entre dans `DOKUMENT_ZUSTAENDE`, la décision va dans
    *  `entscheidungen`, et un second appel sur la même version rend
@@ -1301,7 +1301,7 @@ const _ablageRoh = {
    *  30.09.2026 · Wortlaut 263 ⑥ — LE LN SIGNÉ REVIENT AU MANAGER.
    *
    *  « Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et
-   *  egalement renvoyer par pdf au leistungsnachweis manager » (Wilfrid).
+   *  egalement renvoyer par pdf au leistungsnachweis manager » (le propriétaire).
    *
    *  Rend `{ refus }` ou `{ dateiId, gemeldet, dokument, datei, plan }`.
    *
@@ -1316,7 +1316,7 @@ const _ablageRoh = {
    *  porte refuse tant que le document ne porte aucune signature
    *  (`rueckmeldungVorbereiten`).
    *
-   *  01.10.2026 · Wortlaut 312 — QUI PEUT RENDRE. Wilfrid a tranché (« fait
+   *  01.10.2026 · Wortlaut 312 — QUI PEUT RENDRE. le propriétaire a tranché (« fait
    *  selon ton vorschlag ») : celui qui a REÇU le document (il l'a ouvert, la
    *  circulation le nomme), celui qui l'a SIGNÉ, ou un profil qui tient les
    *  documents de la maison (la garde du domaine, celle de `freigeben`).
@@ -1380,7 +1380,7 @@ const _ablageRoh = {
    *  DEUX POSTFÄCHER.
    *
    *  « si le zuordnung est fait ds l un des 2 module..le sortierung se fait
-   *  automatiquement dans lautre » (Wilfrid). C'est possible d'UNE façon :
+   *  automatiquement dans lautre » (le propriétaire). C'est possible d'UNE façon :
    *  qu'il n'y ait qu'un rangement. Aucun des deux écrans ne possède un champ
    *  à lui ; les deux appellent CETTE porte, et les deux relisent la même
    *  fiche. Le tri des deux côtés en découle, sans double saisie.
@@ -1862,7 +1862,7 @@ const _ablageRoh = {
   /**
    *  30.09.2026 · Wortlaut 248 et 251 — L'ENVOI DANS L'APP : UN ACTE, UN DROIT.
    *
-   *  « oui pour tous les profils, continue » (Wilfrid). La porte fait l'acte
+   *  « oui pour tous les profils, continue » (le propriétaire). La porte fait l'acte
    *  entier, sous le SEUL domaine « dokument-senden » (ALLE_PROFILE, retirable
    *  par la Geschäftsführung) : juger la règle du modèle, tirer le PDF et le
    *  ranger au magasin d'octets, sonner chez chaque personne qui a accès à

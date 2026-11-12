@@ -115,7 +115,7 @@ describe("S59 · le déficit se décompose avec les mots du cahier", () => {
     // que le sac de Kfz avalait (fremdleistung, verwaltung, ausbildung…).
     // La promesse de S59 — « leur somme EST le coût » — vaut sur les six.
     expect(POSTEN.map((p) => p.key))
-      .toEqual(["lohn", "unterkunft", "kraftstoff", "material", "kfz", "pauschal", "sonstige"]);   // 27.10.2026 · Wilfrid « sépare le Kfz » : la Pauschal-Umlage, poste à son nom
+      .toEqual(["lohn", "unterkunft", "kraftstoff", "material", "kfz", "pauschal", "sonstige"]);   // 27.10.2026 · le propriétaire « sépare le Kfz » : la Pauschal-Umlage, poste à son nom
     expect(row.lohn).toBe(3640);
     expect(row.unterkunft, "les 800,00 € du logement tombaient dans « Sonstige »").toBe(800);
     expect(row.kraftstoff).toBe(214.2);

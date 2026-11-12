@@ -1,5 +1,5 @@
 // ============================================================
-//  24.10.2026 (hotfix de production) · ORDRE DE WILFRID — LA PLANIFICATION
+//  24.10.2026 (hotfix de production) · ORDRE DE LE PROPRIÉTAIRE — LA PLANIFICATION
 //  DEVIENT SILENCIEUSE, L'ENVOI DEVIENT UN GESTE.
 //
 //  « comment activer la planification sans notif et ensuite envoyer par ce

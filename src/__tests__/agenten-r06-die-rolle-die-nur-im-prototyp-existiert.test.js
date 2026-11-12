@@ -42,7 +42,7 @@
 //  trie ou pousse dans le tableau reçu modifie la matrice du module pour
 //  toute la session. Une porte de droits ne se prête pas.
 //
-//  RÈGLE MÉTIER — non : rien ici ne demande à Wilfrid de trancher qui a
+//  RÈGLE MÉTIER — non : rien ici ne demande à le propriétaire de trancher qui a
 //  le droit de quoi. La règle est déjà écrite ; c'est sa garde qui ne
 //  tient pas.
 // ============================================================

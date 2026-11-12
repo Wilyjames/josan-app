@@ -39,7 +39,7 @@ export const ANTRAG_TIMELINE_WORT = {
  *
  *  11.08 — LE SCHICHTTAUSCH GAGNE SES DEUX ÉTAPES MANQUANTES.
  *
- *  Wilfrid : « lorsque c'est accepté, est-ce que ça se change automatiquement
+ *  le propriétaire : « lorsque c'est accepté, est-ce que ça se change automatiquement
  *  dans le tableau ? ou ça émet le Vorschlag et l'Einsatzleiter bestätigt ? »
  *  La réponse mesurée était : **ni l'un ni l'autre**. L'accord changeait un
  *  statut, prévenait le demandeur, et s'arrêtait là — le plan devait être
@@ -283,10 +283,10 @@ export function vorschussRest(antrag, schonAbgezogen = []) {
 // ------------------------------------------------------------
 /** La fenêtre du geste répété.
  *
- *  05.09.2026 — DÉCISION 9 DE WILFRID (ENTSCHEIDUNGEN-26-2026-09-05.md,
+ *  05.09.2026 — DÉCISION 9 DE LE PROPRIÉTAIRE (ENTSCHEIDUNGEN-26-2026-09-05.md,
  *  « Fenêtre anti-doublon des Vorschüsse (S10) : UN PAR JOUR »). La borne
  *  posée par défaut le 05.09 valait dix minutes — le double clic et le retry
- *  réseau, rien de plus — et le correcteur de S10 l'avait rendue à Wilfrid
+ *  réseau, rien de plus — et le correcteur de S10 l'avait rendue à le propriétaire
  *  comme une règle d'ARGENT qu'il n'avait pas écrite (10.fix.json, offen ②).
  *  Il a tranché : la même demande (même homme, même montant, même motif,
  *  encore à décider) déposée DANS LA MÊME JOURNÉE est le même besoin.
@@ -410,7 +410,7 @@ export function vorschussHeuteSchonText(alt) {
  * Mesuré à l'écran : 450,12 € retenus sur un mois qui produit 333,28 €, et un
  * versement de **−116,84 €**. Arithmétiquement juste, pratiquement impossible.
  *
- * Décision de Wilfrid : *« refuse la coupe qui dépasse … reporte le reste au
+ * Décision de le propriétaire : *« refuse la coupe qui dépasse … reporte le reste au
  * mois suivant. »* On ne renonce donc à rien — on étale. Le Mitarbeiter doit
  * toujours la somme entière ; simplement, aucun mois ne le met à découvert.
  *

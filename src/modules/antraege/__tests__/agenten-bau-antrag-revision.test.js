@@ -13,7 +13,7 @@
 //    · « **Coupe du Vorschuss sur la paie** » → IRRÉVERSIBLE, « argent,
 //      montant non corrigeable après écriture ».
 //
-//  RÈGLE POSÉE PAR WILFRID (04.09) : toute décision tranchée reste RÉVISABLE
+//  RÈGLE POSÉE PAR LE PROPRIÉTAIRE (04.09) : toute décision tranchée reste RÉVISABLE
 //  par un rôle habilité, avec MOTIF obligatoire, Verlauf avant/après (n°158),
 //  cloche au demandeur, et refus sur mois clos.
 //

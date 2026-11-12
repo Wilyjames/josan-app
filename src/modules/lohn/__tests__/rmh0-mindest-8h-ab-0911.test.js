@@ -1,4 +1,4 @@
-// rmh0 (Wilfrid, 09.11.2026) — « MINIMUM 8 H PAR JOUR TRAVAILLÉ ».
+// rmh0 (le propriétaire, 09.11.2026) — « MINIMUM 8 H PAR JOUR TRAVAILLÉ ».
 // Décision nommée : à partir de MINDEST_V2_AB (09.11.2026, jour du
 // déploiement) le plancher du 22.10 revient, PAR-DESSUS LN-KONFORMITÄT
 // (mindestAusAb, qui l'éteignait depuis le 01.09) ; un jour TRAVAILLÉ seulement
@@ -61,7 +61,7 @@ describe("rmh0 · le Lohn-Monat paie la ligne 1006, minutes réelles intactes", 
   });
 });
 
-// rmh0 L2 — décision nommée (choix provisoire de A, dit à Wilfrid) : l'Ist du
+// rmh0 L2 — décision nommée (choix provisoire de A, dit à le propriétaire) : l'Ist du
 // Lohn-Manager (décompte, istEinsatz → abrechnung) l'emporte sur le plancher,
 // même sous 8 h ; une seule constante (LOHN_MANAGER_IST_VOR_BODEN) bascule.
 import { LOHN_MANAGER_IST_VOR_BODEN } from "../logic.js";
@@ -88,7 +88,7 @@ describe("rmh0 L2 · le décompte du Lohn-Manager est final", () => {
 
 // j1r1 (A, mesuré sur les 117 Nachweise réels) — deux gardes nommées :
 //  MINDEST_NUR_BAUSTELLE : seule une Schicht de CHANTIER (code ≠ 999) ouvre le plancher ;
-//  MINDEST_OHNE_MINIJOB : un contrat geringfügig n'a pas de plancher (603 €), tant que Wilfrid n'a pas tranché.
+//  MINDEST_OHNE_MINIJOB : un contrat geringfügig n'a pas de plancher (603 €), tant que le propriétaire n'a pas tranché.
 import { MINDEST_NUR_BAUSTELLE, MINDEST_OHNE_MINIJOB, mindestZeileIstBuero, mindestIstMinijob } from "../logic.js";
 describe("rmh0 · j1r1 · Büro 999 et Minijob", () => {
   it("les constantes sont posées", () => { expect(MINDEST_NUR_BAUSTELLE).toBe(true); expect(MINDEST_OHNE_MINIJOB).toBe(true); });

@@ -1,7 +1,7 @@
 // ============================================================
 //  KastenAuftrag — LE KUNDE, LA VORLAGE ET LES NUMÉROS DU DONNEUR D'ORDRE.
 //
-//  01.10.2026 · Wortlaut 293 · Wilfrid : « Nummer der auftragsgeber , materiel
+//  01.10.2026 · Wortlaut 293 · le propriétaire : « Nummer der auftragsgeber , materiel
 //  der baustelle , teamdes tages doivent etre prise dan le baustellekaste ( la
 //  ou on einplannen...pas etre ecrit une deuxieme fois dans schichtsdetail) »,
 //  puis, le même jour : « c est la bas [au Schicht-Detail] que tu devais mettre
@@ -32,7 +32,7 @@ import {
 import { KOPF_LABEL, vorlageDesKastens } from "../kastenAuftrag.js";
 import { lnwTypAusName } from "../../../lib/kunden.js";
 
-/** 01.10.2026 · Wilfrid : « on doit pouvoir mettre nous meme le kunde...(
+/** 01.10.2026 · le propriétaire : « on doit pouvoir mettre nous meme le kunde...(
  *  Infrago , Fwd , Fsg ou sonstiges et nous meme on entre...) ». Les trois
  *  Kunden qui ont leur gabarit, et le nom écrit quand aucune fiche des
  *  Stammdaten ne porte déjà ce gabarit. */
@@ -71,7 +71,7 @@ export default function KastenAuftrag({
   // Les Kunden et les A-Nummern du plan, tels que le Kasten les écrit.
   planKunden = [], planAnrs = [],
   kundeAkte = null, nurLesen = false, onNachweisAendern,
-  // 01.10.2026 · Wilfrid : « il doit avoir l espace pour le Anummer ». Quand
+  // 01.10.2026 · le propriétaire : « il doit avoir l espace pour le Anummer ». Quand
   // l'hôte passe cette porte, l'A-Nummer se SAISIT ici, et elle s'écrit dans
   // le jour du plan (`day.anr`) : une seule valeur, celle que le Kasten, la
   // Checkliste et le Nachweis lisent déjà, jamais une copie qui divergerait.

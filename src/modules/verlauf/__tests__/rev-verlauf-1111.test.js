@@ -79,7 +79,7 @@ describe("V4 · la correction écrite après la période marque encore sa ligne"
   beforeEach(() => {
     for (const k of Object.keys(MEM)) delete MEM[k];
     setDemo(true);
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "master" });
+    setVerlaufAkteur({ name: "le propriétaire", rolle: "master" });
   });
   afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -99,9 +99,9 @@ describe("V4 · la correction écrite après la période marque encore sa ligne"
   it("de bout en bout (journal du poste) : « Monat 10/2026 » montre la ligne d'octobre corrigée le 05.11", async () => {
     // Deux tranches de jour passées, telles que la rotation n°484 les range.
     const orig = { id: "o-okt", ts: "2026-10-10T08:00:00.000Z", domaene: "lohn", aktion: "stunden_geaendert",
-      akteur: "Wilfrid", rolle: "master", vorher: "8", nachher: "9", ref: null, details: null, demo: true };
+      akteur: "le propriétaire", rolle: "master", vorher: "8", nachher: "9", ref: null, details: null, demo: true };
     const korr = { id: "k-nov", ts: "2026-11-05T08:00:00.000Z", domaene: "lohn", aktion: "eintrag_richtiggestellt",
-      akteur: "Wilfrid", rolle: "master", grund: "Tippfehler", vorher: "9", nachher: null,
+      akteur: "le propriétaire", rolle: "master", grund: "Tippfehler", vorher: "9", nachher: null,
       ref: { korrigiert: "o-okt" }, details: { art: "korrektur", korrigiert: "o-okt" }, demo: true };
     await sSet(liveTagKey(orig.ts), [orig]);
     await sSet(liveTagKey(korr.ts), [korr]);

@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX BUREAU ③ (Wilfrid 11.11 13:45Z) — « Ausgabe / Rückgabe » par JOUR,
+//  HOTFIX BUREAU ③ (le propriétaire 11.11 13:45Z) — « Ausgabe / Rückgabe » par JOUR,
 //  par SEMAINE et par MOIS (avant : la KW seule). Une période choisie
 //  (◀ ▶, « Heute ») et, dedans, le niveau en dessous : un Tag par Baustelle,
 //  une Woche par Tag, un Monat par KW — chaque groupe avec son compte.

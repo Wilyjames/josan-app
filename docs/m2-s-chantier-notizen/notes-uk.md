@@ -21,7 +21,7 @@ Bancs neufs (src/__tests__/m2-s-chantier/) — joués, codes de sortie nus :
 
 ### Corrections proposées (texte)
 
-uk-01 — migration neuve (AUS : scharf = false, bascule = geste de Wilfrid) :
+uk-01 — migration neuve (AUS : scharf = false, bascule = geste de le propriétaire) :
 ```sql
 insert into public.app_state_listen_wache (grundschluessel, teil, pfad, form, id_feld, scharf) values
   ('state:unterkunft_vertraege',      '',               '{vertraege}',      'liste', 'id', false),

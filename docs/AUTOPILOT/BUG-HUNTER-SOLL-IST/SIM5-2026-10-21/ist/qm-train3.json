@@ -228,7 +228,7 @@
       "constat_mesure": "Deux liens « 📎 AU-Bescheinigung herunterladen » sont ACTIFS sur l'/antr du qm. Une AU-Bescheinigung est une donnée médicale, et le profil qm se voit refuser /medizinisch (mesuré : refus + motif).",
       "non_suivi": "Télécharger une donnée médicale dépasse la mesure et aucun document de la campagne ne l'autorise.",
       "question": "Le profil QM doit-il pouvoir télécharger une AU-Bescheinigung ? A5 lui ouvre « les demandes d'Urlaub » et ne dit rien des certificats médicaux qui y sont attachés.",
-      "route_proposee": "Wilfrid (c'est un droit)",
+      "route_proposee": "le propriétaire (c'est un droit)",
       "evidence": [
         "evidence/LOT-QM-TRAIN3/RELEVE-DETAIL.json"
       ]

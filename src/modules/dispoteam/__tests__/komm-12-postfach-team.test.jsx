@@ -1,11 +1,11 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 — le Postfach et le Baustellen-Chat au dessin de Team (Wilfrid : « même le Postfach doit être mieux
+//  09.11.2026 · KOMM-12 — le Postfach et le Baustellen-Chat au dessin de Team (le propriétaire : « même le Postfach doit être mieux
 //  intégré … dans Team tout l'ancien système doit disparaître »).
 //   ① l'en-tête d'un fil est celui de Team (TeamFadenKopf : retour, avatar, nom, gestes) ; celui de DispoFaden se retire ;
 //   ② l'en-tête du fil Postfach porte les gestes de la personne : Anrufen, Nachricht (son fil dans Team), Aktionen ;
 //   ③ Nur-Ansicht : ni Nachricht ni Aktionen (absents, jamais grisés) ;
 //   ④ le pavé d'explication du Postfach se replie derrière « Wer liest mit? » ;
-//   ⑥ capture de Wilfrid (Kraftstoff, 2 non lus qui restent) : on COMPTE avec l'id qui MARQUE lu — Postfach et Baustelle.
+//   ⑥ capture de le propriétaire (Kraftstoff, 2 non lus qui restent) : on COMPTE avec l'id qui MARQUE lu — Postfach et Baustelle.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -43,7 +43,7 @@ describe("KOMM-12 · Postfach et Baustelle dans Team", () => {
     expect(KR).toMatch(/data-anker="team\.post\.erklaerung">\{tt\(erklAuf \? "Weniger" : "Wer liest mit\?"\)\}/);
     expect(KR).toMatch(/\{erklAuf && <span className="rq-hint km-block">\{tt\(lead\)\} \{tt\("Den Posteingang der Mitarbeiter lesen alle Büro-Profile, jede Nachricht mit Thema\."\)\}/);
   });
-  it("⑤ capture de prod de Wilfrid (téléphone) : en vue liste, .app est un bloc — la carte suit toute la liste, plus de chats sous la carte", () => {
+  it("⑤ capture de prod de le propriétaire (téléphone) : en vue liste, .app est un bloc — la carte suit toute la liste, plus de chats sous la carte", () => {
     expect(CSS).toContain('@media (max-width:720px),(max-height:520px) and (max-width:1000px){\n  #komm-maquette.teamapp:not([data-fluid]) .app[data-view="list"]{display:block}\n}');
   });
   it("⑥ ouvrir un fil fait tomber ses non-lus : le compte et la quittance portent le même id (dispoIch), en KV comme en tables", () => {
@@ -54,14 +54,14 @@ describe("KOMM-12 · Postfach et Baustelle dans Team", () => {
     // DispoFaden (Postfach ET Baustelle) marque lu avec me.id = lesId
     expect(KT.split("me={{ id: (postIch && postIch.id) || ich.kontoId || null").length - 1).toBe(2);
     // le mécanisme : la quittance sous l'id A ne solde rien compté sous l'id B (le mutant d'avant)
-    const messages = [{ id: "1", vonId: "ma-1", gelesenVon: ["dp-wilfrid"] }, { id: "2", vonId: "ma-1", gelesenVon: ["dp-wilfrid"] }];
-    expect(chatBilanz({ messages }, "dp-wilfrid").ungelesen).toBe(0);
+    const messages = [{ id: "1", vonId: "ma-1", gelesenVon: ["dp-proprietaire"] }, { id: "2", vonId: "ma-1", gelesenVon: ["dp-proprietaire"] }];
+    expect(chatBilanz({ messages }, "dp-proprietaire").ungelesen).toBe(0);
     expect(chatBilanz({ messages }, "uuid-konto").ungelesen).toBe(2);
     // mode tables : le Postfach lit le miroir KV — la quittance s'y pose aussi
     const R = readFileSync("src/modules/chat/repository.js", "utf8");
     expect(R).toMatch(/if \(error\) throw new Error\("alsGelesen: " \+ error\.message\);\n[^\n]*\n {4}await kv\.alsGelesen\(konvId, michId\)\.catch/);
   });
-  it("⑦ capture de Wilfrid (Josan Gmbh Buro) : la miniature de l'en-tête garde le cadrage de la photo (cover), malgré le dégradé raccourci", () => {
+  it("⑦ capture de le propriétaire (Josan Gmbh Buro) : la miniature de l'en-tête garde le cadrage de la photo (cover), malgré le dégradé raccourci", () => {
     expect(CSS).toContain("#komm-maquette.teamapp #chead .who>.av{background:linear-gradient(");
     const i = CSS.indexOf("#komm-maquette.teamapp #chead .who>.av.km-av-foto,");
     expect(i).toBeGreaterThan(CSS.indexOf("#komm-maquette.teamapp #chead .who>.av{background:linear-gradient("));

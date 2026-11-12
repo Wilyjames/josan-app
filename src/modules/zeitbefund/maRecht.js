@@ -1,6 +1,6 @@
 // ============================================================
 //  EXT-20 · Hotfix 3.5.2 (28.10.2026) — CE QUE LE MITARBEITER ÉCRIT DANS LA
-//  ZEITERFASSUNG. ORDRE DE WILFRID, deux phrases, mot pour mot :
+//  ZEITERFASSUNG. ORDRE DE LE PROPRIÉTAIRE, deux phrases, mot pour mot :
 //
 //   « le mitarbeiter a le droit d'écrire son Zeiterfassung mais ce serait
 //     geprüft par le Lohn-Manager qui peut le modifier à sa guise »

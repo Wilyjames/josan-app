@@ -1,7 +1,7 @@
 // ============================================================
 //  05.09.2026 (KONF2, voie1) — CONFIRMATION A L'ECRAN de 49.fix.json
 //  repariert[] (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/49.fix.json).
-//  Ordre de Wilfrid : on NE rejoue PAS le scenario, UNIQUEMENT les lignes
+//  Ordre de le propriétaire : on NE rejoue PAS le scenario, UNIQUEMENT les lignes
 //  repariert[]. LECTURE SEULE DE BOUT EN BOUT — rien n'est seme, rien
 //  n'est ecrit, rien n'est detruit : les trois premieres lignes repariert
 //  se lisent sur des ecrans qui n'exigent aucun geste d'ecriture pour
@@ -19,7 +19,7 @@
 //  repariert[3] — statusWirkung/niemandVorOrt, LUS non modifies par le
 //    correcteur, preuve UNIQUEMENT par banc : kein Bildschirm (aucune
 //    ligne d'app touchee ; construire la situation qui l'exercerait
-//    reviendrait a rejouer le scenario, exclu par Wilfrid pour ce passage).
+//    reviendrait a rejouer le scenario, exclu par le propriétaire pour ce passage).
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { klickText } from "../../gemeinsam.mjs";
@@ -37,7 +37,7 @@ async function profilWechseln(page, o, roleLabel) {
 export const probe = {
   nom: "s49-konf2-voie1",
   braucht: "sitzung",
-  origine: "KONF2 voie1 — SZENARIEN-100-LAUF/2026-09-05/49.fix.json repariert[] (ordre de Wilfrid, 05.09 19h30/19h50)",
+  origine: "KONF2 voie1 — SZENARIEN-100-LAUF/2026-09-05/49.fix.json repariert[] (ordre de le propriétaire, 05.09 19h30/19h50)",
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
     const maison = await aufDerMaison(page, o);
@@ -155,7 +155,7 @@ export const probe = {
       "src/lib/lohn.js statusWirkung + src/lib/woche.js niemandVorOrt — LUS, NON MODIFIES par le correcteur "
       + "(le calcul du scenario etait deja juste) ; preuve donnee UNIQUEMENT par banc (agenten-szenario-49, cellule 10, "
       + "3 tests). Construire une situation d'ecran qui l'exercerait (Ausfallschicht bezahlt sur une Schicht reelle, "
-      + "puis verifier Lohn + Fahrgemeinschaft + Unterkunft) reviendrait a rejouer le scenario — exclu par Wilfrid "
+      + "puis verifier Lohn + Fahrgemeinschaft + Unterkunft) reviendrait a rejouer le scenario — exclu par le propriétaire "
       + "pour ce passage (19h50). kein Bildschirm — aucun code d'app n'a change de ce cote.");
   },
 };

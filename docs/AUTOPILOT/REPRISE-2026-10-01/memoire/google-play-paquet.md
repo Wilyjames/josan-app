@@ -7,7 +7,7 @@ metadata:
 
 L'app va sur Android en **TWA** (le PWA de josan-cockpit.de emballé), pas en natif.
 
-**Décisions arrêtées le 18.08.2026** — après que Wilfrid ait dit craindre de perdre le contrôle en mettant le nom de la société :
+**Décisions arrêtées le 18.08.2026** — après que le propriétaire ait dit craindre de perdre le contrôle en mettant le nom de la société :
 - **Compte personnel**, pas organisation. Le D-U-N-S de Josan GmbH existe pourtant (fiche « Parent/Headquarters », Werner-von-Siemens-Str. 2, 64319 Pfungstadt, HRB 101236 Darmstadt) — écarté volontairement.
 - **Piste « Test interne » seulement** : jusqu'à 100 employés, aucun contrôle Google, **dispensé du formulaire Data safety**, pas de fiche publique, pas de classification, pas de règle des 12 testeurs (elle ne verrouille que la production).
 - Réversible plus tard par conversion du compte **ou** par transfert de l'app (installs, notes et avis suivent).

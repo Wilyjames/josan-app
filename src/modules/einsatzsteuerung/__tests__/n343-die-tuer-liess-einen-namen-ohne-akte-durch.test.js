@@ -1,7 +1,7 @@
 // ============================================================
 //  27.08 · DÉFAUT n°343 — LA PORTE LAISSAIT PASSER UN NOM SANS DOSSIER.
 //
-//  WORTLAUT (171), verbatim — réponse de Wilfrid à Q17, branche (c) :
+//  WORTLAUT (171), verbatim — réponse de le propriétaire à Q17, branche (c) :
 //
 //      « un nom qui ne désigne aucun salarié enregistré NE PASSE PLUS la
 //        porte du planning — la cellule refuse, avec son motif, comme elle

@@ -54,7 +54,7 @@ const KW43 = { tag: "19.10-25.10.26", monday: "2026-10-18T22:00:00.000Z" };
 const frei = (w, heute, waState = {}) =>
   schichtFreigegeben({ tag: w.tag, monday: w.monday, name: "Anna Muster", waState, heute });
 
-//  06.11.2026 · ORDRE DE WILFRID (hotfix prod) — LA FRONTIÈRE DU LUNDI N'OUVRE
+//  06.11.2026 · ORDRE DE LE PROPRIÉTAIRE (hotfix prod) — LA FRONTIÈRE DU LUNDI N'OUVRE
 //  PLUS RIEN. L'urgence KW44 réparait une porte qui s'ouvrait un jour trop tôt
 //  (le dimanche) ; l'ordre du 06.11 supprime la porte elle-même : « Un
 //  Mitarbeiter ne voit SA planification (et une Schicht ajoutée) QUE lorsque
@@ -111,7 +111,7 @@ describe("① aucune semaine ne s'ouvre sans envoi — ni à son lundi, ni aprè
       const monde = weltFuerMa(data, "Anna Muster", {}, tag);
       expect(monde.weeks[0].blocks[0].pers[0].perDay[0]).toEqual({});
     }
-    //  Décision de Wilfrid du 06.11 sur le passé (variante b) : une fois la
+    //  Décision de le propriétaire du 06.11 sur le passé (variante b) : une fois la
     //  semaine ENTIÈREMENT passée, la case jamais envoyée se relit (lecture
     //  seule) — la porte de la Bestätigung, elle, reste fermée.
     expect(weltFuerMa(data, "Anna Muster", {}, "2026-11-06").weeks[0].blocks[0].pers[0].perDay[0].gemeldet).toBe("Anna Muster");

@@ -2,7 +2,7 @@
 //  RECETTE · LE RÉGLAGE D'AFFICHAGE NE DESCEND PAS CHEZ LES AUTRES
 //  (Wortlaut n°207 et n°207 bis, 12.09.2026).
 //
-//  ORDRE DE WILFRID : « la selection de la taille ou du fond ne doit agir que
+//  ORDRE DE LE PROPRIÉTAIRE : « la selection de la taille ou du fond ne doit agir que
 //  sur la session locale et pas influencer tout le monde qui se connecte… »,
 //  « chacun doit etre libre de selectionner le fond ou l taille pour sa propre
 //  session..ca ne serait que valable pour sa propre session », « mais l admin
