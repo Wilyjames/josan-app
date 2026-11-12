@@ -8,16 +8,13 @@
 //      aucune requête DELETE, jamais ;
 //   ③ secrets manquants → refus qui NOMME les secrets sans montrer de valeur ; point d'accès hors UE refusé ;
 //   ④ la règle du compartiment (taeglich ≤ 30 j ∪ 1re du mois ≤ 12 mois) = aufbewahrung.mjs, sur 2 ans ;
-//   ⑤ le workflow : éteint sans vars.SICHERUNG_AN == 'ein', 02:17 Berlin été comme hiver, lecture seule,
-//      secrets seulement par ${{ secrets.X }}, aucune valeur, aucun effacement, fichier détruit à la fin ;
-//      chiffré → relu (--pruefen) → envoyé ;
+//   ⑤ RÉÉCRIT 14:24Z : le workflow GitHub est retiré (voie C, Worker workers/sicherung) ;
 //   ⑥ la preuve R2 (13:07Z) : l'objet du jour est RELU sur R2 (GET) et sa somme rendue ; un objet
-//      altéré sur R2 → erreur, aucune somme ; le workflow confirme la preuve PUIS vide les photos
-//      archivées prouvées, dans cet ordre, sans DELETE.
+//      altéré sur R2 → erreur, aucune somme (l'ordre preuve → sortie : banc du Worker).
 //  ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import fs, { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { signieren, hochladen, imFach, schluesselFuer } from "../../../scripts/sicherung/hochladen.mjs";
 import { aufbewahrung } from "../../../scripts/sicherung/aufbewahrung.mjs";
@@ -105,27 +102,17 @@ describe("T18 · R2", () => {
     expect(g.length).toBeLessThanOrEqual(30 + 12);
   });
 
-  it("⑤ le workflow : éteint sans GO, 02:17 Berlin, lecture seule, secrets par référence, rien effacé à distance", () => {
-    const y = readFileSync(".github/workflows/sicherung-taeglich.yml", "utf8");
-    const ohne = y.split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
-    expect(ohne).toMatch(/if: \$\{\{ vars\.SICHERUNG_AN == 'ein' \}\}/);
-    expect(ohne).toMatch(/- cron: "17 0 \* \* \*"/);
-    expect(ohne).toMatch(/- cron: "17 1 \* \* \*"/);
-    expect(ohne).toMatch(/TZ=Europe\/Berlin date \+%H/);
-    expect(ohne).toMatch(/"\$STUNDE" != "02"/);
-    expect(ohne).toMatch(/permissions:\s*\n\s*contents: read/);
-    const secrets = [...ohne.matchAll(/(\w+): \$\{\{ secrets\.(\w+) \}\}/g)].map((m) => [m[1], m[2]]);
-    expect(secrets.map(([a, b]) => a === b)).toEqual(secrets.map(() => true));
-    expect(secrets.map(([a]) => a).sort()).toEqual(["SICHERUNG_DB_URL", "SICHERUNG_R2_BUCKET", "SICHERUNG_R2_ENDPOINT", "SICHERUNG_R2_KEY_ID", "SICHERUNG_R2_SECRET", "SICHERUNG_SCHLUESSEL"]);
-    expect(ohne).not.toMatch(/SICHERUNG_\w+:\s*["']?[A-Za-z0-9+/=]{20,}/);         // aucune valeur écrite
-    expect(ohne).not.toMatch(/echo\s+"?\$SICHERUNG_/);                              // aucun secret affiché
-    expect(ohne).not.toMatch(/\bdelete\b|DELETE|rm -rf|aws s3 rm|truncate/i);
-    expect(ohne).toMatch(/exportieren\.mjs --aus[\s\S]*wiederherstellen\.mjs --datei "\$DATEI" --pruefen[\s\S]*hochladen\.mjs --datei "\$DATEI"/);
-    expect(ohne).toMatch(/shred -u "\$DATEI"/);
-    expect(ohne).toMatch(/umask 077/);
+  it("⑤ RÉÉCRIT (décision du propriétaire 14:08Z, OK M2 14:24Z) : le workflow GitHub est RETIRÉ — la nuit est le Worker workers/sicherung", () => {
+    // Avant : ce test lisait .github/workflows/sicherung-taeglich.yml (éteint sans GO, 02:17 Berlin, secrets par
+    // référence). Le workflow est abandonné pour la voie (C) ; ses garanties sont reprises par le Worker et son banc
+    // (t18-worker-nacht-pglite ⑧ : pas de secret, pas de route, cron, liaisons, aucun effacement).
+    expect(fs.existsSync(".github/workflows/sicherung-taeglich.yml")).toBe(false);
+    const wf = fs.existsSync(".github/workflows") ? fs.readdirSync(".github/workflows") : [];
+    for (const f of wf) expect(fs.readFileSync(`.github/workflows/${f}`, "utf8"), f).not.toMatch(/SICHERUNG_|scripts\/sicherung/);
+    expect(fs.existsSync("workers/sicherung/wrangler.toml")).toBe(true);
   });
 
-  it("⑥ la preuve R2 : relu sur R2 ; objet altéré → aucune somme ; le workflow confirme PUIS vide, sans DELETE", async () => {
+  it("⑥ la preuve R2 (hochladen.mjs, outil manuel) : relu sur R2 ; objet altéré ou absent → aucune somme", async () => {
     const f = fach();
     const a = Buffer.from("JOSAN-SICHERUNG-1 jour un");
     const r = await hochladen({ datei: a, tag: "2026-12-01", env: ENV, holen: f.holen });
@@ -138,15 +125,7 @@ describe("T18 · R2", () => {
     const leer = fach();
     const kaputt = async (url, o) => (o.method === "GET" ? { status: 404 } : leer.holen(url, o));
     await expect(hochladen({ datei: a, tag: "2026-12-02", env: ENV, holen: kaputt })).rejects.toThrow(/keine R2-Bestätigung/);
-    // le workflow : envoi → preuve → sortie, dans cet ordre ; la sortie ne prend que les archivées prouvées
-    const y = readFileSync(".github/workflows/sicherung-taeglich.yml", "utf8");
-    const ohne = y.split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
-    const i = (re) => ohne.search(re);
-    expect(i(/hochladen\.mjs --datei/)).toBeGreaterThan(0);
-    expect(i(/sicherung_r2_bestaetigen\(:'tag'::date, :'summe'\)/)).toBeGreaterThan(i(/hochladen\.mjs --datei/));
-    expect(i(/sicherung_archiv_leeren\(id, r2_pruefsumme\)/)).toBeGreaterThan(i(/sicherung_r2_bestaetigen/));
-    expect(ohne).toMatch(/archiviert_am is not null and r2_geprueft_am is not null and geleert_am is null/);
-    expect(ohne).toMatch(/\^\[0-9a-f\]\{64\}\$/);                      // somme vérifiée avant psql
-    expect(i(/sicherung_taeglich\(:'tag'::date\)/)).toBeLessThan(i(/sicherung_export_buendel/));
+    // RÉÉCRIT (14:24Z) : la partie « ordre dans le workflow » est retirée avec le workflow ; l'ordre envoi → relecture
+    // → preuve → sortie est maintenant celui de workers/sicherung/src/nacht.js (banc t18-worker-nacht-pglite ①③④).
   });
 });

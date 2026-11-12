@@ -1,3 +1,7 @@
+> **REMPLACÉ (12.11.2026, 14:08Z)** : le lanceur GitHub Actions est abandonné (voie C). La nuit est le Worker
+> `workers/sicherung` ; ce que le propriétaire règle : `docs/sicherung/WORKER-EINRICHTUNG.md`. Le § 1 (compartiment,
+> verrou, cycle de vie) reste valable ; les §§ 2 à 6 (secrets GitHub, variable SICHERUNG_AN) ne s'appliquent plus.
+
 # T18 — Réglage de Cloudflare R2 (UE) et du lanceur quotidien
 
 Choix du propriétaire (12.11.2026, via M2) : **R2 juridiction UE, verrouillage des objets, 30 quotidiennes +

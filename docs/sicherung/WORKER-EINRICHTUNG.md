@@ -9,7 +9,8 @@ commit ou un message. **Rien n'est déployé** tant que le propriétaire n'a pas
 
 ## 0. Avant tout (lecture seule, A) — préalables de l'étude
 1. Taille de l'export en prod : `select octet_length(public.sicherung_export_buendel()::text);`
-   Le Worker s'ARRÊTE au-delà de 64 Mo, avec un message (« nach Tabellen teilen ») : au-delà, il faudra découper par table.
+   Le Worker mesure cette taille EN SQL avant de transférer quoi que ce soit, et s'ARRÊTE au-delà de **24 Mo** avec
+   un message (« nach Tabellen teilen »), sans rien transférer. Au-delà, l'export par table devient OBLIGATOIRE.
 2. Le plan Workers du compte (le temps CPU des tâches planifiées en dépend).
 3. R2 et l'app sur **le même compte** Cloudflare (sinon pas de liaison native).
 
@@ -20,7 +21,8 @@ commit ou un message. **Rien n'est déployé** tant que le propriétaire n'a pas
 - L'outil imprime la **clé publique** (une ligne JSON). C'est la seule clé que le Worker reçoit.
 
 ## 2. Le compartiment R2
-- Nom : `josan-sicherung`, **juridiction UE**, sur le même compte que l'app.
+- Nom : `josan-sicherung`, **juridiction UE**, sur le même compte que l'app. La liaison porte `jurisdiction = "eu"`
+  (sans elle, le compartiment UE est introuvable).
 - Verrou (Bucket lock rules) et cycle de vie (Object lifecycle rules) : 30 jours pour `taeglich/`, 12 mois pour
   `monatlich/`. Ce sont les mêmes règles que dans `docs/sicherung/R2-EINRICHTUNG.md` § 1.
 - **Aucun jeton S3** : le Worker écrit par la liaison `SICHERUNG` (wrangler.toml).
@@ -33,7 +35,9 @@ commit ou un message. **Rien n'est déployé** tant que le propriétaire n'a pas
   Aucune table. Au plus 2 connexions, requête bornée à 10 min.
 
 ## 4. La liaison Postgres (Hyperdrive)
-- `wrangler hyperdrive create josan-sicherung-db` avec la connexion de l'utilisateur `sicherung_robot`.
+- `wrangler hyperdrive create josan-sicherung-db --caching-disabled` avec la connexion de l'utilisateur `sicherung_robot`.
+  **Cache ARRÊTÉ, obligatoirement** : sinon une ancienne photo pourrait être resservie depuis le cache. Le Worker
+  refuse de toute façon un export qui date de plus de 15 minutes.
 - L'**identifiant** que rend la commande remplace `HYPERDRIVE_ID_A_REMPLACER` dans `workers/sicherung/wrangler.toml`.
   Ce n'est pas un secret. Tant qu'il n'est pas remplacé, le déploiement échoue : c'est voulu.
 

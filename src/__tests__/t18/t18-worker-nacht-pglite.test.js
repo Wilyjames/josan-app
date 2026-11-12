@@ -9,11 +9,13 @@
 //   ② la même nuit rejouée : rien d'écrasé, preuve inchangée ; le lendemain : la mensuelle reste ;
 //   ③ R2 rend un objet altéré → erreur, AUCUNE preuve ;
 //   ④ bout à bout : une photo prouvée, archivée par la rétention, est vidée une nuit suivante (UPDATE) ;
-//   ⑤ export au-delà de la borne → la nuit s'arrête, rien sur R2, aucune preuve ;
+//   ⑤ export au-delà de la borne (24 Mo, mesurée EN SQL) → la nuit s'arrête, la base ne rend PAS le texte,
+//     rien sur R2, aucune preuve ; un export PÉRIMÉ (cache Hyperdrive) → arrêt, aucune preuve ;
 //   ⑥ une clé PRIVÉE donnée au Worker → refus avant tout geste ;
 //   ⑦ le robot : aucune table, aucune autre fonction T18, aucun rôle ; rien de plus que PUBLIC + 3 fonctions ;
 //   ⑧ les fichiers du Worker : pas de secret, pas de route HTTP, cron UTC 01:17, liaisons R2 (UE) et Hyperdrive,
-//     aucun effacement ; l'outil de clés refuse un chemin dans le dépôt.
+//     aucun effacement ; l'outil de clés refuse un chemin dans le dépôt ;
+//   ⑨ la relecture R2 hachée EN FLUX (crypto.DigestStream, comme dans le Worker) donne la même somme.
 //  ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
@@ -23,7 +25,7 @@ import os from "node:os";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "../../../scripts/lib/migrations-bootstrap.mjs";
-import { nacht, berlinTag } from "../../../workers/sicherung/src/nacht.js";
+import { nacht, berlinTag, GRENZE } from "../../../workers/sicherung/src/nacht.js";
 import { schluesselpaarErzeugen, hybridEntschluesseln, istHybrid } from "../../../scripts/sicherung/hybrid.mjs";
 import { lesen } from "../../../scripts/sicherung/wiederherstellen.mjs";
 import { buendelPruefen } from "../../../scripts/sicherung/buendel.mjs";
@@ -120,10 +122,23 @@ describe("T18 (C) · la nuit du Worker", () => {
     expect((await q1("select geleert_am is null g from public.sicherungen where source_key = 'taeglich|2026-11-16'")).g).toBe(true);
   });
 
-  it("⑤ export au-delà de la borne → arrêt, rien sur R2, aucune preuve", async () => {
-    const f = fach();
-    await expect(nacht({ abfrage: alsRobot, fach: f, oeffentlichJwk: paar.oeffentlich, jetzt: new Date("2026-11-17T01:17:00Z"), grenze: 10 })).rejects.toThrow(/Grenze 10 — nach Tabellen teilen, nichts gesendet/);
+  it("⑤ borne 24 Mo mesurée en SQL : au-delà, la base ne rend pas le texte ; export périmé → arrêt", async () => {
+    expect(GRENZE).toBe(24 * 1024 * 1024);
+    const f = fach(), gesehen = [];
+    const spion = async (sql, p) => { const r = await alsRobot(sql, p); gesehen.push({ sql, r }); return r; };
+    await expect(nacht({ abfrage: spion, fach: f, oeffentlichJwk: paar.oeffentlich, jetzt: new Date("2026-11-17T01:17:00Z"), grenze: 10 }))
+      .rejects.toThrow(/> Grenze 10 — nach Tabellen teilen, nichts übertragen, nichts gesendet/);
+    const ex = gesehen.find((g) => /sicherung_export_buendel/.test(g.sql));
+    expect(ex.sql).toMatch(/with e as materialized \(select public\.sicherung_export_buendel\(\)::text t\) select octet_length\(t\)::bigint n, case when octet_length\(t\) <= \$1 then t end t from e/);
+    expect(ex.r[0].t).toBeNull();                                               // rien de l'export n'a quitté la base
+    expect(Number(ex.r[0].n)).toBeGreaterThan(10);
     expect(f.o.size).toBe(0);
+    expect((await q1("select r2_geprueft_am is null leer from public.sicherungen where source_key = 'taeglich|2026-11-17'")).leer).toBe(true);
+    // un export servi d'un cache (erstellt_am vieux d'une heure à l'horloge du Worker) → arrêt, aucune preuve
+    const g = fach();
+    await expect(nacht({ abfrage: alsRobot, fach: g, oeffentlichJwk: paar.oeffentlich, jetzt: new Date("2026-11-17T01:17:00Z"), uhr: () => Date.now() + 3600_000 }))
+      .rejects.toThrow(/Export nicht frisch .* Hyperdrive-Cache\? nichts gesendet/);
+    expect(g.o.size).toBe(0);
     expect((await q1("select r2_geprueft_am is null leer from public.sicherungen where source_key = 'taeglich|2026-11-17'")).leer).toBe(true);
   });
 
@@ -165,6 +180,8 @@ describe("T18 (C) · la nuit du Worker", () => {
     const ohne = toml.split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
     expect(ohne).toMatch(/^crons = \["17 1 \* \* \*"\]$/m);
     expect(ohne).toMatch(/\[\[r2_buckets\]\]\nbinding = "SICHERUNG"\nbucket_name = "josan-sicherung"\njurisdiction = "eu"/);
+    expect(toml).toMatch(/CACHE ARRÊTÉ \(création avec --caching-disabled\)/);
+    expect(fs.readFileSync("docs/sicherung/WORKER-EINRICHTUNG.md", "utf8")).toMatch(/hyperdrive create josan-sicherung-db --caching-disabled/);
     expect(ohne).toMatch(/\[\[hyperdrive\]\]\nbinding = "DB"\nid = "HYPERDRIVE_ID_A_REMPLACER"/);
     expect(ohne).toMatch(/^workers_dev = false/m);
     expect(ohne).not.toMatch(/password|passwort|secret|token|postgres(ql)?:\/\/|"d"\s*:|BEGIN .*PRIVATE/i);
@@ -177,5 +194,32 @@ describe("T18 (C) · la nuit du Worker", () => {
     expect(() => zielPruefen("docs/privat.jwk")).toThrow(/nicht im Repo/);
     const tmp = path.join(os.tmpdir(), `t18-${process.pid}-schon.jwk`); fs.writeFileSync(tmp, "{}");
     try { expect(() => zielPruefen(tmp)).toThrow(/existiert schon/); } finally { fs.rmSync(tmp); }
+  });
+
+  it("⑨ relecture hachée EN FLUX (DigestStream du Worker) : même somme que le tampon", async () => {
+    const subtle = globalThis.crypto.subtle;
+    class DigestStream extends WritableStream {   // le DigestStream des Workers, imité pour Node
+      constructor(alg) {
+        const teile = [];
+        let fertig; const digest = new Promise((r) => { fertig = r; });
+        super({ write: (c) => { teile.push(c); }, close: async () => { fertig(await subtle.digest(alg, await new Blob(teile).arrayBuffer())); } });
+        this.digest = digest;
+      }
+    }
+    const f = fach();
+    const vorher = Object.getOwnPropertyDescriptor(globalThis.crypto, "DigestStream");
+    Object.defineProperty(globalThis.crypto, "DigestStream", { value: DigestStream, configurable: true });
+    const holen = f.get;
+    let strom = 0;
+    f.get = async (k) => { const o = await holen(k); if (!o) return o; const b = new Uint8Array(await o.arrayBuffer()); strom++; return { ...o, body: new Blob([b]).stream(), arrayBuffer: async () => { throw new Error("tampon interdit : le flux doit servir"); } }; };
+    try {
+      const r = await nacht({ abfrage: alsRobot, fach: f, oeffentlichJwk: paar.oeffentlich, jetzt: new Date("2026-11-19T01:17:00Z") });
+      expect(strom).toBe(1);
+      const { sha256Hex } = await import("../../../scripts/sicherung/hybrid.mjs");
+      expect(r.r2Pruefsumme).toBe(await sha256Hex(f.o.get("taeglich/josan-sicherung-2026-11-19.jsc").b));
+      expect(r.bestaetigt).toBe(1);
+    } finally {
+      if (vorher) Object.defineProperty(globalThis.crypto, "DigestStream", vorher); else delete globalThis.crypto.DigestStream;
+    }
   });
 });
