@@ -991,6 +991,18 @@
       "koerper:app_state_sakrakanal_zurueck_nur_autor()",
       "trigger:app_state.trg_17_sakrakanal_zurueck_nur_autor",
       "trigger:dokumente_wache_probe.probe_trg_17_sakrakanal_zurueck_nur_autor"
+    ],
+    "20261112418510": [
+      "funktion:fuhrpark_protokoll_datum()",
+      "funktion:fuhrpark_protokoll_datum_an()",
+      "funktion:fuhrpark_protokoll_wann(x jsonb)",
+      "funktion:fuhrpark_protokoll_zeit_fehler(p_neu jsonb, p_liste jsonb, p_jetzt timestamp with time zone)",
+      "koerper:fuhrpark_protokoll_datum()",
+      "koerper:fuhrpark_protokoll_datum_an()",
+      "koerper:fuhrpark_protokoll_wann(x jsonb)",
+      "koerper:fuhrpark_protokoll_zeit_fehler(p_neu jsonb, p_liste jsonb, p_jetzt timestamp with time zone)",
+      "trigger:app_state.trg_17_fuhrpark_protokoll_datum",
+      "trigger:dokumente_wache_probe.probe_trg_17_fuhrpark_protokoll_datum"
     ]
   },
   "jamais": {
