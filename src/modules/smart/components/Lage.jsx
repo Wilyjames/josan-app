@@ -47,6 +47,7 @@ import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
 import AuftraegeListe from "../../assistent/components/AuftraegeListe.jsx";
 import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
+import { vorwarnenFuer, VORWARN_TEXT } from "../vorwarnen.js";   // JOSAN JA7 · 12.11.2026 (PLAN-SMART-1112 §5) : Vorwarnungen chez le profil qui doit agir, interrupteur josan.vorwarnen (AUS = rien de neuf)
 // 07.10.2026 · lot I (fenêtre « Tâches manquantes ») — LA HERKUNFT : chaque
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
@@ -200,7 +201,7 @@ export default function Lage({
   lage, drole, name = "", jetzt = undefined,
   onGehZu = null, onSpaeter = null, onVertagen = null,
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
-  dossiers = null, onDossiers = null, heute = null, erledigen = null,
+  dossiers = null, onDossiers = null, heute = null, erledigen = null, vorwarnen = null,
 }) {
   const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
   const [alleAuf, setAlleAuf] = useState(false);
@@ -214,6 +215,7 @@ export default function Lage({
   const gruppen = startKacheln(k, 5);
   const offen = k && k.gelesen ? k.aufgaben.length : null;
   const geh = onGehZu ? (a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : null;
+  const vw = vorwarnen ? vorwarnenFuer(drole, vorwarnen, { jetzt: jetzt ? String(jetzt) : null }) : null;   // JA7 : null quand josan.vorwarnen est AUS
   const zeilen = Array.isArray(erledigen) ? erledigen : [];
   const kw = startKw(zeit);
   const planTuer = onGehZu ? () => onGehZu({ view: "plan", anker: null }) : null;
@@ -248,6 +250,8 @@ export default function Lage({
           {zeilen.length ? <Erledigen zeilen={zeilen} onGehZu={onGehZu} /> : null}
         </div>
       ) : null}
+
+      {vw && vw.saetze.length ? <Vorwarnungen saetze={vw.saetze} onGehZu={onGehZu} /> : null}
 
       <section className="start-aufgaben sx-karte sx-aufgaben" data-anker="start.aufgaben" aria-labelledby="sx-auf-t">
         <div className="sx-karte-kopf">
@@ -369,6 +373,22 @@ export default function Lage({
       </section>
         </div>
       </details>
+    </section>
+  );
+}
+
+
+/** JOSAN JA7 — les Vorwarnungen du profil : chaque phrase dit « Woher? » sous « Warum? ». */
+function Vorwarnungen({ saetze, onGehZu }) {
+  return (
+    <section className="sx-karte sx-vorwarnen" data-anker="lage.vorwarnen" aria-labelledby="sx-vw-t">
+      <div className="sx-karte-kopf">
+        <h3 className="sx-h" id="sx-vw-t"><StartIcon name="blitz" />{tt(VORWARN_TEXT.TITEL)}</h3>
+        <span className="sx-zaehler" data-anker="lage.vorwarnen.zahl">{saetze.length}</span>
+      </div>
+      <ul className="jd-saetze" data-anker="lage.vorwarnen.liste">
+        {saetze.map((s) => <JosanSatz key={s.id} s={s} onGehZu={onGehZu ? (a) => onGehZu({ view: a.view, anker: a.anker || null }) : null} />)}
+      </ul>
     </section>
   );
 }

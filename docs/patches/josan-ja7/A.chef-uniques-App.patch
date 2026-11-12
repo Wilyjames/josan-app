@@ -1,0 +1,34 @@
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index b1cbdd1ae6..f7ed21f792 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -429,7 +429,7 @@ import { reTageDesBlocks, boxKey } from "../modules/ln/management.js"; import {
+ // 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
+ // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
+ import { radarQuellenFuerSchale } from "../modules/verwaltung/radarSchale.js"; import { useDokumentAuffaelligkeiten } from "../modules/datencenter/veilleQuelle.js"; import { useLnMenueQuellen } from "../modules/ln/postfachLage.js"; import { useQmQuellen } from "../hooks/useQmQuellen.js";/* AUD-D15-003 */ import { LN_MENUE_QUELLEN } from "../modules/ln/menueQuellen.js"; import { brauchtQuelle } from "../lib/entscheidungen.js"; import { pflichtVorEinsatzFuerSchale } from "../modules/datencenter/deckungLage.js"; /* AUD-D19-G1-014 */ import { maPlanSignatur } from "../lib/dokument/maPlanSig.js";
+-import { useNkQuellen } from "../lib/audit/nkLage.js";
++import { useNkQuellen } from "../lib/audit/nkLage.js"; import { vorwarnReihen, bandMitVorwarnen } from "../modules/smart/vorwarnen.js";   /* JOSAN JA7 (12.11.2026, PLAN-SMART §5) : Vorwarnungen — AUS (josan.vorwarnen absent) = rien de neuf */
+ import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/material/hooks.js";
+ // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
+ // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
+@@ -5213,9 +5213,9 @@ function Dispo(props){
+   // Wortlaut 474 : le Beifahrer de la bande, lu une fois ; la coque le montre
+   // en tête d écran, ou le passe au Wochenplan au téléphone (`bandUnten`).
+   const bandUnten=bandInDerReihe(telefonHoch,view);
+-  const beifahrerJetzt=()=>beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,hierOffen:view==="antr"?openA:0,
++  const vorwarnQuellen={reihen:vorwarnReihen(data&&data.weeks)};const beifahrerJetzt=()=>bandMitVorwarnen(beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,hierOffen:view==="antr"?openA:0,
+     // lot J partie 2 : le Beifahrer du plan (sur le plan seulement) et les leçons de l'Erfahrung.
+-    planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen});const josanBeifahrer=beifahrerJetzt();
++    planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen}),drole,view,vorwarnQuellen);const josanBeifahrer=beifahrerJetzt();
+   return(<div className="shell">
+     {/* ============================================================
+         PHASE C · 29.09.2026 (clause 219) — L'HÔTE DES QUATRE ÉCRANS.
+@@ -5694,7 +5694,7 @@ function Dispo(props){
+         onAuftragAnnehmen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.ERLEDIGT);setSmartAufschubTick(t=>t+1);}}
+         onAuftragVerwerfen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.VERWORFEN,"Verworfen");setSmartAufschubTick(t=>t+1);}}
+         dossiers={dossierUebersicht} onDossiers={(k)=>{setSmartDossier(null);setDossierStapel(k);}}
+-        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}/></div>}/>}
++        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} vorwarnen={vorwarnQuellen}/></div>}/>}
+         {/* 01.10.2026 · QM3 (fenêtre 5) — L ÜBERSICHT DU QUALITÄTSMANAGER.
+             Wilfrid, le 01.10 : « il manque un module dans ce profil
+             qui guide le Qualitatsmanager a avoir un übersicht general de tt ce
