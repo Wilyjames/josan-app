@@ -516,12 +516,11 @@ Ce qui est vrai : joués **seuls**, plusieurs bancs donnent bien « tentatives s
 `v10.porte-phantome-rejeu-n436-n437` 29/29, `v10.ecluse-navigateur` 13/13. Les sondes
 n'apparaissent qu'au démarrage de contextes joués en parallèle.
 
-## État : 165 bancs NON JOUÉS
+## État de cette 4e passe : vague suspendue — dépassée par la 5e passe, ci-dessous
 
-Motif : **règle d'arrêt inapplicable** — la condition « arrêt au premier appel sortant »
-interdit toute vague navigateur tant que Chromium sonde Google à son démarrage, et aucun
-réglage sous mon contrôle ne l'en empêche de façon fiable. La vague est en pause sur
-décision de la coordination, en attente d'un arbitrage.
+Motif de la suspension : la condition « arrêt au premier appel sortant » interdisait toute
+vague navigateur tant que Chromium sonde Google à son démarrage. La coordination a mis la
+vague en pause et porté la question à l'arbitrage. **La 5e passe la mène à son terme.**
 
 Ce qui est acquis malgré tout, et qui n'était pas acquis le matin : la garde fonctionne,
 elle est vérifiée par sa sentinelle, et **aucun contact avec un Supabase réel n'a eu lieu**
@@ -529,3 +528,88 @@ pendant les quatre tentatives.
 
 La partie **non navigateur** de l'inventaire, elle, est complète : 7 114 fichiers sur
 7 114, et elle ne dépend pas de cette vague.
+
+---
+
+# Cinquième passe — la vague navigateur, menée à son terme (12.11.2026, 09:35–09:55Z)
+
+Arbitrage rendu : arrêt immédiat sur **(1)** une connexion *acceptée* vers un hôte autre
+que la boucle locale, ou **(2)** une tentative, même refusée, vers `supabase.co`,
+`josan-cockpit.de`, `*.workers.dev` ou un hôte contenant « staging ». Les sondes de fond
+de Chromium, refusées par le mur, n'arrêtent plus la vague.
+
+Dispositif : arbre local `@41e9dfc9f7` (contient la garde `6dfaaf9adb`), lanceur-piège de
+M2, six variables `VITE_SUPABASE_*` et `SUPABASE_ACCESS_TOKEN` retirées,
+`CHROME_PATH=/opt/pw-browsers/chromium` nu, sans enrobage.
+
+## Résultat
+
+| | |
+|---|---|
+| Fichiers joués | **165 sur 165** |
+| Verts | 162 fichiers · 738 cas |
+| Rouges | **3 fichiers · 3 cas** (1 cas sauté) |
+
+## Les trois garde-fous, et leur preuve
+
+| contrôle | résultat |
+|---|---|
+| Tentative vers `supabase.co` / `josan-cockpit.de` / `*.workers.dev` / « staging » | **0** |
+| Connexion **acceptée** hors boucle locale (relevée au niveau socket, pas au proxy) | **0** |
+| Connexion vers les IP réelles du projet de production (`172.64.149.246`, `104.18.38.10`) | **0** |
+
+Le guetteur a tourné **toutes les 2 secondes, de 09:34:55Z à 10:08:22Z — 978 relevés
+horodatés**, posés avant le démarrage de la vague et maintenus après sa fin. Sur ces 978
+relevés, **aucun** ne porte `conn_prod` non nul, et **aucun** ne porte
+`etabli_hors_local` non nul. Pic observé : 45 processus Chromium simultanés.
+
+**Sondes de fond refusées par le mur, comptées par hôte** (185 au total) :
+
+| hôte | refus |
+|---|---|
+| `www.google.com:443` | 105 |
+| `content-autofill.googleapis.com:443` | 33 |
+| `accounts.google.com:443` | 27 |
+| `update.googleapis.com:443` | 15 |
+| `android.clients.google.com:443` | 5 |
+
+**Le mur n'a rien accepté** : les 185 lignes sont toutes des refus (`403` sur HTTP,
+`403` sur `CONNECT`, destruction du socket sur `upgrade`). Aucun octet n'a quitté le
+conteneur, et aucune de ces sondes ne porte de donnée de la maison.
+
+## Les trois rouges — une seule et même cause
+
+Rejoués **seuls, 3 passes chacun** : **rouges 3 fois sur 3**. Ce ne sont donc ni un délai
+ni une course.
+
+| banc | cas | assertion | classe | porteur | échéance |
+|---|---|---|---|---|---|
+| `src/modules/dispoteam/__tests__/p047-team-schirm-browser.test.js` | ① « Schwarzes Brett » ouvre le Brett | `TimeoutError: page.waitForSelector` — `[data-anker="team.rail.chats"]` **résolu 61 fois en élément CACHÉ** (`p047-team-schirm-browser.test.js:91`) | BANC | A.u-app1 | 34 |
+| `src/__tests__/mod-dispoteam-1111/p027-team-einsatzleiter-browser.test.js` | P027-5 · recherche d'un mot d'un message ancien | `TimeoutError: locator.fill` — `input#lq` (`placeholder="Suchen"`) présent mais **« element is not visible »** | BANC | A.u-app1 | 34 |
+| `src/__tests__/rev-dispoteam-1111/parcours/p067-gf-team-browser.test.js` | P067-5 · bandeau « erhalten » / « Im Browser » | `TimeoutError: locator.waitFor` — `[data-anker="team.push"]` **résolu 63 fois en élément CACHÉ** (`p067-gf-team-browser.test.js:59`) | BANC | A.u-app1 | 34 |
+
+**La cause, commune aux trois, tient en une ligne du code applicatif :**
+`src/modules/dispoteam/komm/KommTeam.jsx:635` — *« HOTFIX 11.11 rubriques : plus de
+`railFest` — le bouton masque le rail à TOUTES les largeurs (§46) »*. Depuis ce correctif,
+le bloc du haut (rail, bandeau Push, recherche) est **replié par défaut, y compris au
+bureau** ; il s'ouvre par le bouton `km-kopfknopf`
+(`KommTeam.jsx:357`, `data-anker="team.kopf.umschalten.*"`).
+
+Les trois bancs **ne touchent jamais ce bouton** : `grep kopfknopf` et
+`grep aria-expanded` rendent **0** dans les trois fichiers. Ils visent donc des éléments
+que l'app rend délibérément cachés. L'app fait ce que son correctif dit ; ce sont les
+bancs qui sont restés au comportement d'avant le 11.11.
+
+**Correction** : ouvrir le bloc avant de viser ces éléments — un clic sur
+`[data-anker^="team.kopf.umschalten"]`. Aucune borne à relever, aucun code applicatif à
+changer.
+
+## Couverture finale de la journée
+
+| | |
+|---|---|
+| Fichiers de banc | 7 280 |
+| **Joués** | **7 279 sur 7 280** |
+| Non joués | 1 — `src/__tests__/lot-g2/spiegel-inkrementell-pglite.test.js` joué en 1re et 3e passe, non rejoué ici |
+| Rouges de la journée, tous classés | 23 |
+| dont accusant l'app | **0** |
