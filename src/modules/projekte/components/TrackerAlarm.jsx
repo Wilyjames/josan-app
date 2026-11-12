@@ -7,17 +7,23 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
-import { alarmZentrale, handlungsbedarf, trackerAn, STATUS } from "../alarmZentrale.js";
+import { alarmZentrale, handlungsbedarf, trackerAn, STATUS, HANDLUNG } from "../alarmZentrale.js";
 
 const de = (x, n = 1) => (x == null ? "–" : (Math.round((+x || 0) * 10 ** n) / 10 ** n).toFixed(n).replace(".", ","));
 const deTag = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "–");
 const CHIP = { [STATUS.ERSCHOEPFT]: "rot", [STATUS.ALARM]: "rot", [STATUS.ACHTUNG]: "orange", [STATUS.OK]: "grau", [STATUS.STRICH]: "grau" };
+/** F7 (M1, 12.11 ; §7.2) : la Handlung en couleur — JETZT / nachfassen rouge plein, Prognose ocre, beobachten bleu. */
+const HANDLUNG_CHIP = { [HANDLUNG.JETZT]: "rot", [HANDLUNG.NACHFASSEN]: "rot", [HANDLUNG.EINPLANEN]: "orange", [HANDLUNG.BEOBACHTEN]: "blau" };
+/** F7 : l'action d'une ligne. `onAktion({ art, losId, nr })` est fourni par l'hôte (LvLosePanel) : « beantragen » ouvre la
+ *  demande du Los, « nachfassen » la liste des Nachträge. Sans `onAktion` (ou sans le droit), aucun bouton. */
+const AKTION = { [HANDLUNG.JETZT]: ["beantragen", "NT beantragen"], [HANDLUNG.NACHFASSEN]: ["nachfassen", "Nachträge öffnen"] };
 const BADGE = { "NT beantragen": "rot", "NT nachfassen": "orange", "NT einplanen": "orange", "Zahlung prüfen": "orange", OK: "grau" };
 /** Le marquage du tableur (§7.2) : rouge / ocre par les pastilles de la maison, sans couleur en ligne. */
 const Mark = ({ rot, ocker, children }) => (rot ? <span className="kf-chip rot">{children}</span> : ocker ? <span className="kf-chip orange">{children}</span> : children);
 
-/** `daten` = { reg, zuordnung, nachtraege } (lvCockpitLesen) ; `heute` = jour de Berlin (ISO). `an` : pour les bancs. */
-export default function TrackerAlarm({ projekt, daten = {}, heute, an = undefined }) {
+/** `daten` = { reg, zuordnung, nachtraege } (lvCockpitLesen) ; `heute` = jour de Berlin (ISO). `an` : pour les bancs.
+ *  `onAktion` / `darf` : le bouton d'action d'une ligne (F7) — absent, la vue reste en lecture seule. */
+export default function TrackerAlarm({ projekt, daten = {}, heute, an = undefined, onAktion = null, darf = false }) {
   const ein = an === undefined ? trackerAn() : !!an;
   if (!ein || !projekt || !Array.isArray(projekt.lose) || !projekt.lose.length) return null;
   const ctx = { reg: daten.reg || [], zuordnung: daten.zuordnung || {}, nachtraege: daten.nachtraege || [], heute };
@@ -55,8 +61,12 @@ export default function TrackerAlarm({ projekt, daten = {}, heute, an = undefine
                     <td className="tnum"><Mark rot={z.rot.erschoepft}>{deTag(z.erschoepft)}</Mark></td>
                     <td className="r tnum"><Mark rot={z.rot.ntVorschlag}>{z.ntVorschlag || "–"}{z.ntVorschlag ? ` · ${euro(z.ntVorschlag * z.preis)}` : ""}</Mark></td>
                     <td className="r tnum"><Mark rot={z.rot.ntBedarf}>{z.ntBedarf || "–"}</Mark></td>
-                    <td className="r tnum">{z.ntBeantragt || "–"}</td>
-                    <td>{tt(z.handlung)}</td>
+                    <td className="r tnum">{z.ntBeantragt || "–"}{z.ntInPruefung > 0 && <div className="fns" data-testid="tracker-alarm-pruefung">{tt("in Prüfung")}: {z.ntInPruefung}</div>}</td>
+                    <td data-testid="tracker-alarm-handlung">{HANDLUNG_CHIP[z.handlung] ? <span className={"kf-chip " + HANDLUNG_CHIP[z.handlung]}>{tt(z.handlung)}</span> : tt(z.handlung)}
+                      {onAktion && darf && AKTION[z.handlung] && (
+                        <button type="button" className="btn-ghost sm" style={{ minHeight: 44, marginLeft: 6 }} data-testid="tracker-alarm-aktion" data-art={AKTION[z.handlung][0]}
+                          onClick={() => onAktion({ art: AKTION[z.handlung][0], losId: lz.id, nr: z.nr })}>{tt(AKTION[z.handlung][1])}</button>
+                      )}</td>
                   </tr>
                 ))}
               </tbody></table>
