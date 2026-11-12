@@ -179,6 +179,20 @@
       "koerper:chantier_ln_anfrage_empfaenger_an()",
       "policy:ln_anfragen.ln_anfragen_select"
     ],
+    "20261112418600": [
+      "constraint:app_state_datei_segment.app_state_datei_segment_pkey",
+      "constraint:app_state_datei_segment.app_state_datei_segment_quelle_fkey",
+      "index:app_state_datei_segment_pkey",
+      "koerper:app_state_datei_kommt_vor(p_quelle text, p_id text)",
+      "koerper:app_state_datei_kommt_vor_wert(p_quelle text, p_id text)",
+      "koerper:app_state_datei_vorkommen_bauen(p_key text)",
+      "recht:app_state_datei_segment anon",
+      "recht:app_state_datei_segment authenticated",
+      "recht:app_state_datei_segment service_role",
+      "spalte:app_state_datei_segment.quelle",
+      "spalte:app_state_datei_segment.segment",
+      "tabelle:app_state_datei_segment"
+    ],
     "20261112418610": [
       "funktion:chantier_ln_gf_pruefen_an()",
       "funktion:ln_pruefen_darf()",
