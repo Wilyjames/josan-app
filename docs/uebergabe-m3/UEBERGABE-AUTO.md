@@ -1,48 +1,71 @@
-# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 08:19Z)
+# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 08:28Z)
 
 Prod : coord/train-ecrans-5 @ed6b4c7ad0
 
 ## Têtes poussées des branches m3/* (les plus récentes d'abord)
 | branche | tête | dernier push | devant/derrière prod | dernier commit |
 |---|---|---|---|---|
-| m3/perf-mesure-1111 | d1c215c2ab | 8 seconds ago | 27/135 | WIP base34 : l1 verwaltung stamm |
-| m3/css-balayage-1111 | 43d74633f8 | 18 seconds ago | 51/435 | chef-css : point d'arrêt 08:19Z (admin validé, couverture 5 profils envoyée) |
-| m3/audit-ma-1111 | a608311bd3 | 2 minutes ago | 14/135 | m3-audit-ma : masquage refondu @2bdbb4f645 rejoue sans navigateur — porte-deux-regimes 1 |
-| m3/audit-admin-1111 | 677677397d | 4 minutes ago | 20/135 | m3-audit-admin: les 12 voiles non mesures et le chemin qu'il leur faudrait, ecrits DANS le |
-| m3/audit-dispo-1111 | dfde2e14ce | 4 minutes ago | 16/135 | audit-dispo : chaine rejouee avec la refonte du masquage @2bdbb4f645 |
-| m3/t34-1112 | d9e5e46d75 | 6 minutes ago | 5/3 | T34 : rejeu des bancs navigateur sous lanceur-piège, N=0 |
-| m3/css-navfaden-1112 | b556b96d7e | 6 minutes ago | 1/0 | W8-navfaden : RAPPORT + POINT D'ARRET, base @ed6b4c7ad0, outils @ff64088383 |
-| m3/uebergabe-1112 | d7d4bfb5a5 | 6 minutes ago | 5/0 | PASSATION : partie auto régénérée 08:12Z |
-| m3/t33-1112 | 72ee1719a6 | 7 minutes ago | 3/0 | Merge remote-tracking branch 'origin/coord/train-ecrans-5' into m3/t33-1112 |
-| m3/t45-1112 | bb21303e31 | 12 minutes ago | 4/3 | T45 : POINT D'ARRÊT après RENDU |
-| m3/t27-1112 | 80b2064f98 | 13 minutes ago | 7/0 | T27 : POINT D'ARRET — tete a jour, fichiers pris |
-| m3/audit-gf-1111 | 19cfa7d3f5 | 14 minutes ago | 11/135 | M3.audit-gf : passe complete refaite avec la sonde corrigee — 2920/2920 cases, 0 erreur, |
-| m3/css-fuhrpark-kw-1111 | cb223dcf32 | 16 minutes ago | 7/0 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-fuhrpark-kw-1111 |
-| m3/css-styles-1111 | 93824e8d42 | 16 minutes ago | 6/0 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-styles-1111 |
-| m3/css-cibles-2-1111 | f112ce1c71 | 16 minutes ago | 12/0 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-cibles-2-1111 |
-| m3/css-cibles-app-1111 | 4a63be3cf8 | 16 minutes ago | 6/0 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-cibles-app-1111 |
-| m3/css-divers-2-1111 | 67003bf473 | 16 minutes ago | 5/0 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-divers-2-1111 |
-| m3/t35-1112 | 4afafe2a99 | 16 minutes ago | 4/0 | merge 33b prod @ed6b4c7ad0 |
-| m3/t39-1112 | ec55cdbe01 | 16 minutes ago | 4/0 | merge 33b prod @ed6b4c7ad0 |
-| m3/t28-1112 | aaec781365 | 17 minutes ago | 11/0 | WIP T28 : prod 33b fusionnée, POINT D'ARRÊT à jour |
-| m3/audit-buero-1111 | b36a8e4af1 | 18 minutes ago | 10/135 | m3-audit-buero : cible<44 comptee en quatre seuils (outil ff64088383), sans remesure |
-| m3/sondes-garde-1111 | 64ef023690 | 20 minutes ago | 40/0 | Merge commit 'ed6b4c7ad0' into m3/sondes-garde-1111 |
-| m3/perf-double-1111 | d0b2722f29 | 20 minutes ago | 10/0 | Merge commit 'ed6b4c7ad0' into m3/perf-double-1111 |
-| m3/perf-rendu-1111 | 581592e6cd | 20 minutes ago | 9/0 | Merge commit 'ed6b4c7ad0' into m3/perf-rendu-1111 |
-| m3/perf-plan-1111 | 76e8b59bcc | 20 minutes ago | 11/0 | Merge commit 'ed6b4c7ad0' into m3/perf-plan-1111 |
-| m3/perf-team-1111 | 5d85b82050 | 20 minutes ago | 10/0 | Merge commit 'ed6b4c7ad0' into m3/perf-team-1111 |
-| m3/t29-1112 | 6f02f1fb4e | 21 minutes ago | 4/0 | T29 : POINT D'ARRET a jour apres la fusion de @ed6b4c7ad0 (commande exacte de rejeu, verif |
-| m3/has-invalidation-1111 | 7a9f2a8717 | 22 minutes ago | 17/0 | m3/has-invalidation : fusion de l'express 33b @ed6b4c7ad0 (merge) |
-| m3/t30-1112 | 73cfbb827f | 26 minutes ago | 2/3 | T30 : POINT D ARRET a jour pour la passation (branche poussee, commandes exactes, FAUTE ou |
+| m3/t46-1112 | a8d438e4f8 | 35 seconds ago | 3/0 | T46 : le document de couverture du Wortlaut est remis au vrai par sa commande |
+| m3/css-navfaden-1112 | 42b7636f99 | 54 seconds ago | 3/0 | W8-navfaden : RAPPORT — banc ROUGE/VERT, les trois bornes, ce qui grossit et de combien |
+| m3/perf-mesure-1111 | 0e8542e5c3 | 59 seconds ago | 33/135 | WIP base34 vite-dev : l1 einsatzleiter stamm |
+| m3/audit-dispo-1111 | 19917a1a6e | 5 minutes ago | 19/135 | audit-dispo : correction — rm -rf dist passe finalement, et dist revient en cours de ses |
+| m3/uebergabe-1112 | 6f3d81912e | 9 minutes ago | 6/0 | PASSATION : partie auto régénérée 08:19Z |
+| m3/css-balayage-1111 | 43d74633f8 | 9 minutes ago | 51/435 | chef-css : point d'arrêt 08:19Z (admin validé, couverture 5 profils envoyée) |
+| m3/audit-ma-1111 | a608311bd3 | 11 minutes ago | 14/135 | m3-audit-ma : masquage refondu @2bdbb4f645 rejoue sans navigateur — porte-deux-regimes 1 |
+| m3/audit-admin-1111 | 677677397d | 12 minutes ago | 20/135 | m3-audit-admin: les 12 voiles non mesures et le chemin qu'il leur faudrait, ecrits DANS le |
+| m3/t34-1112 | d9e5e46d75 | 15 minutes ago | 5/3 | T34 : rejeu des bancs navigateur sous lanceur-piège, N=0 |
+| m3/t33-1112 | 72ee1719a6 | 16 minutes ago | 3/0 | Merge remote-tracking branch 'origin/coord/train-ecrans-5' into m3/t33-1112 |
+| m3/t45-1112 | bb21303e31 | 21 minutes ago | 4/3 | T45 : POINT D'ARRÊT après RENDU |
+| m3/t27-1112 | 80b2064f98 | 22 minutes ago | 7/0 | T27 : POINT D'ARRET — tete a jour, fichiers pris |
+| m3/audit-gf-1111 | 19cfa7d3f5 | 23 minutes ago | 11/135 | M3.audit-gf : passe complete refaite avec la sonde corrigee — 2920/2920 cases, 0 erreur, |
+| m3/css-fuhrpark-kw-1111 | cb223dcf32 | 25 minutes ago | 7/0 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-fuhrpark-kw-1111 |
+| m3/css-styles-1111 | 93824e8d42 | 25 minutes ago | 6/0 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-styles-1111 |
+| m3/css-cibles-2-1111 | f112ce1c71 | 25 minutes ago | 12/0 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-cibles-2-1111 |
+| m3/css-cibles-app-1111 | 4a63be3cf8 | 25 minutes ago | 6/0 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-cibles-app-1111 |
+| m3/css-divers-2-1111 | 67003bf473 | 25 minutes ago | 5/0 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-divers-2-1111 |
+| m3/t35-1112 | 4afafe2a99 | 25 minutes ago | 4/0 | merge 33b prod @ed6b4c7ad0 |
+| m3/t39-1112 | ec55cdbe01 | 25 minutes ago | 4/0 | merge 33b prod @ed6b4c7ad0 |
+| m3/t28-1112 | aaec781365 | 26 minutes ago | 11/0 | WIP T28 : prod 33b fusionnée, POINT D'ARRÊT à jour |
+| m3/audit-buero-1111 | b36a8e4af1 | 27 minutes ago | 10/135 | m3-audit-buero : cible<44 comptee en quatre seuils (outil ff64088383), sans remesure |
+| m3/sondes-garde-1111 | 64ef023690 | 29 minutes ago | 40/0 | Merge commit 'ed6b4c7ad0' into m3/sondes-garde-1111 |
+| m3/perf-double-1111 | d0b2722f29 | 29 minutes ago | 10/0 | Merge commit 'ed6b4c7ad0' into m3/perf-double-1111 |
+| m3/perf-rendu-1111 | 581592e6cd | 29 minutes ago | 9/0 | Merge commit 'ed6b4c7ad0' into m3/perf-rendu-1111 |
+| m3/perf-plan-1111 | 76e8b59bcc | 29 minutes ago | 11/0 | Merge commit 'ed6b4c7ad0' into m3/perf-plan-1111 |
+| m3/perf-team-1111 | 5d85b82050 | 29 minutes ago | 10/0 | Merge commit 'ed6b4c7ad0' into m3/perf-team-1111 |
+| m3/t29-1112 | 6f02f1fb4e | 30 minutes ago | 4/0 | T29 : POINT D'ARRET a jour apres la fusion de @ed6b4c7ad0 (commande exacte de rejeu, verif |
+| m3/has-invalidation-1111 | 7a9f2a8717 | 31 minutes ago | 17/0 | m3/has-invalidation : fusion de l'express 33b @ed6b4c7ad0 (merge) |
+| m3/t30-1112 | 73cfbb827f | 35 minutes ago | 2/3 | T30 : POINT D ARRET a jour pour la passation (branche poussee, commandes exactes, FAUTE ou |
 | m3/css-planung-1111 | 83f8429924 | 2 hours ago | 0/390 | css-planung : import planungLesbar.css posé sur la ligne d'import existante de PlanKonfli |
 | m3/perf-stamm-1111 | 134cb54a35 | 2 hours ago | 6/135 | stamm-oeffnen : clés PROD bidon au build (règle navigateur …8eg9) |
-| m3/css-cibles-modules-1111 | 9cf262fa10 | 7 hours ago | 9/393 | css-cibles W5b · RAPPORT : contrôles |
+| m3/css-cibles-modules-1111 | 9cf262fa10 | 8 hours ago | 9/393 | css-cibles W5b · RAPPORT : contrôles |
 | m3/css-cibles-1111 | b26f00f934 | 8 hours ago | 12/393 | css-cibles W5 · RAPPORT : contrôles, sonde 1347 → 909, prod d191601795 fusionnée |
 | m3/css-ma-1111 | ff23b4da2d | 9 hours ago | 1/393 | FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, p |
 | m3/css-team-1111 | 8af49d0499 | 9 hours ago | 0/393 | W1-team ⑪ : les compteurs de la barre de rubriques (3,03 → 4,99 en clair) |
 | m3/css-divers-1111 | 9e431060ac | 9 hours ago | 0/385 | css-divers W4 G3 · mesuré : ⓘ 3,05 → 6,99 (sombre), catalogue 2,58 → 4,51 (clair)  |
 
 ## POINT D'ARRÊT de chaque branche (extrait de RAPPORT-*.md à sa tête)
+
+### m3/t46-1112 — RAPPORT-m3-t46-1112.md
+## POINT D'ARRÊT
+T46 est RENDU. Les deux lignes de la fenêtre (T33 puis T46) sont rendues à A.
+
+### m3/css-navfaden-1112 — RAPPORT-m3-css-navfaden-1112.md
+## 6. POINT D'ARRÊT
+
+- **Fait** : banc ROUGE, correctif, banc VERT, lecteurs de NavFaden verts.
+- **En cours** : rien.
+- **Commande exacte à relancer** :
+  `rm -rf dist && PIEGE_LOG=/tmp/piege.log <outils>/lanceur-sur.sh npx vitest run src/__tests__/css-navfaden-1112/navfaden-cibles.test.js --reporter=verbose --silent=false`
+  (outils = `scripts/m3-css` @ff64088383 ; `lanceur-sur.sh` et `proxy-piege.mjs` doivent être côte à côte).
+- **Prochaine étape** : RENDU au chef et sur le bus.
+- **Messages bus en attente** : aucun.
+
+## 7. Règles tenues
+
+`styles.js`, `src/legacy/App.jsx`, `src/lib/roles.js`, `src/lib/**` : **pas touchés**.
+Aucun `:has` ajouté. Aucune classe neuve (`design.klassen-existieren` reste vert sans retouche).
+`dist/` supprimé après chaque reprise de session (le hook de démarrage le recrée) et après le build.
+Pas de PR, pas de force-push, pas de `git stash`, rien sur `main`.
 
 ### m3/perf-mesure-1111 — RAPPORT-m3-perf-mesure-1111.md
 ## POINT D'ARRÊT
@@ -105,6 +128,67 @@ Prod = la 33a @bcf6e6d236 (garde @6dfaaf9adb dedans). Train 34 en montage : A.ch
 Brief des fenêtres T : docs/m3-perf-mesure-1111/outils/bloc-fenetres-T.md, plus le concept.
 
 ### Intérim (après les lignes T)
+
+### m3/audit-dispo-1111 — RAPPORT-m3-audit-dispo-1111.md
+## POINT D'ARRÊT (12.11, 07:56Z) — passation M3 → M2
+
+### Fait, et commité
+| commit | quoi |
+|---|---|
+| `897f0d5d0a` | `docs/audit-css-1111/dispo.json` — remesure complète avec les outils `@f6df498425` : **1460/1460**, 0 erreur, 0 manquante, 73 vues |
+| `62e4950180` | `scripts/m3-css/vocabulaire-app-selecteurs.diff` — l'exemption « vocabulaire de l'app » dans les sélecteurs, pour la refonte d'audit-admin. **À ne pas appliquer seul** (cf. plus bas) |
+| `c606b2fa47` | mes trois outils de porte, versés en amont par le chef `@ff16e45c53` |
+
+La mesure lancée par `node` (06:51–07:12Z) et celle lancée sous vitest avec les outils `@ee0b24ae22`
+(07:15–07:26Z) sont **toutes deux annulées** : la première enfreignait A …1mqz, la seconde tournait avec une
+sonde antérieure à `@5ddac4a119` qui ratait 16 vues. Les RENDU de 07:13Z et 07:37Z sont retirés.
+
+### Arbre d'audit et base
+- Worktree : `/tmp/claude-0/-home-user-josan-app/c1639f63-573a-5627-8909-1ddeee91b9d4/scratchpad/audit`
+- Base : **`@4fa6c6d13c`** (prod `@8ccb1e3112` + fusions locales + garde navigateur `@6dfaaf9adb`) + `PATCH-App.jsx` dans l'arbre. Jamais poussée.
+- Outils communs installés dedans : `m3/css-balayage-1111` **`@f6df498425`**. `dist/` est retiré du dépôt à chaque reprise de session (le `rm -rf` est refusé par le classeur local : le dossier est **déplacé** vers `…/scratchpad/ecarte/`).
+
+### Commandes exactes à relancer
+
+Les trois instruments ne tournent que par vitest (A …1mqz). Depuis la racine du worktree d'audit :
+
+```
+scripts/m3-css/lanceur-sur.sh env \
+  M3_INSTRUMENT=scripts/m3-css/sonde.mjs \
+  M3_ARGS='["--profils","dispo","--themes","hell,dunkel","--onglets","--parallel","3","--out","<S>/dispo2.jsonl"]' \
+  M3_PREUVE=<S>/dispo2.preuve.txt \
+  npx vitest run --project baenke scripts/m3-css/instrument.test.js
+```
+Les deux autres ne changent que les trois variables :
+`M3_INSTRUMENT=scripts/m3-css/pilote-modales.mjs`, `M3_ARGS='["--mode","mesurer","--plan","<S>/plan-modales.json","--out","<S>/dispo2.jsonl","--parallel","3"]'` ;
+`M3_INSTRUMENT=scripts/m3-css/verif-oeil.mjs`, `M3_ARGS='["/home/user/josan-app/docs/audit-css-1111/dispo.json","<S>/photos4","10"]'`.
+Puis, sans navigateur :
+`node scripts/m3-css/audit-json.mjs dispo <S>/dispo-neuf.json <S>/dispo2.jsonl --racine <S>/audit`
+→ `node scripts/m3-css/masquer.mjs <S>/dispo-neuf.json <S>/audit`
+→ `node scripts/m3-css/porte-deux-regimes.mjs <S>/dispo-neuf.json <S>/audit`
+→ `node scripts/m3-css/porte.mjs <S>/dispo-neuf.json <S>/audit`
+→ `node scripts/m3-css/porte.mjs --texte <fichier> <S>/audit` sur le RAPPORT et le RÉSUMÉ.
+
+### Passes de banc, codes nus et preuve
+
+| passe | début → fin (UTC) | durée | vitest | piège |
+|---|---|---|---|---|
+| sonde `@f6df498425` | 07:39:24 → 07:47:13 | 467,15 s | `Test Files 1 passed (1)` · `Tests 1 passed (1)` | `tentatives sortantes : 0` |
+| modales | 07:47:35 → 07:48:42 | 65 s | `Tests 1 passed (1)` | `tentatives sortantes : 0` |
+| photos (1re) | 07:49:36 → 07:51:01 | 83 s | `Tests 1 passed (1)` | `tentatives sortantes : 0` |
+| photos (2e, repère redessiné) | 07:52:41 → … | ~85 s | | |
+
+Preuve, identique dans `dispo2.preuve.txt`, `modales3.preuve.txt`, `photos3.preuve.txt` :
+
+```
+GARDE-OK (6dfaaf9adb ancêtre de 4fa6c6d13c)
+env : aucune adresse Supabase réelle (VITE_SUPABASE_URL_PRODUKTION, VITE_SUPABASE_URL_STAGING, VITE_SUPABASE_URL)
+clés bidon vérifiées (7 variables Supabase à 127.0.0.1:9 / bidon)
+monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau
+requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)
+```
+
+### « cible<44 » relue au plancher de la souris (outils @ff64088383)
 
 ### m3/css-balayage-1111 — RAPPORT-m3-css-balayage-1111.md
 ## POINT D'ARRÊT (08:06Z, 12.11) — complément
@@ -286,67 +370,6 @@ entrée — le mode mesure l'exige, et sans lui les cases s'appellent `<écran>�
 En les versant, la porte **s'est refusée à elle-même** : la moitié générique du compte de
 démonstration mettait un mot courant sous surveillance jusque dans le code de la porte. J'ai donc
 
-### m3/audit-dispo-1111 — RAPPORT-m3-audit-dispo-1111.md
-## POINT D'ARRÊT (12.11, 07:56Z) — passation M3 → M2
-
-### Fait, et commité
-| commit | quoi |
-|---|---|
-| `897f0d5d0a` | `docs/audit-css-1111/dispo.json` — remesure complète avec les outils `@f6df498425` : **1460/1460**, 0 erreur, 0 manquante, 73 vues |
-| `62e4950180` | `scripts/m3-css/vocabulaire-app-selecteurs.diff` — l'exemption « vocabulaire de l'app » dans les sélecteurs, pour la refonte d'audit-admin. **À ne pas appliquer seul** (cf. plus bas) |
-| `c606b2fa47` | mes trois outils de porte, versés en amont par le chef `@ff16e45c53` |
-
-La mesure lancée par `node` (06:51–07:12Z) et celle lancée sous vitest avec les outils `@ee0b24ae22`
-(07:15–07:26Z) sont **toutes deux annulées** : la première enfreignait A …1mqz, la seconde tournait avec une
-sonde antérieure à `@5ddac4a119` qui ratait 16 vues. Les RENDU de 07:13Z et 07:37Z sont retirés.
-
-### Arbre d'audit et base
-- Worktree : `/tmp/claude-0/-home-user-josan-app/c1639f63-573a-5627-8909-1ddeee91b9d4/scratchpad/audit`
-- Base : **`@4fa6c6d13c`** (prod `@8ccb1e3112` + fusions locales + garde navigateur `@6dfaaf9adb`) + `PATCH-App.jsx` dans l'arbre. Jamais poussée.
-- Outils communs installés dedans : `m3/css-balayage-1111` **`@f6df498425`**. `dist/` est retiré du dépôt à chaque reprise de session (le `rm -rf` est refusé par le classeur local : le dossier est **déplacé** vers `…/scratchpad/ecarte/`).
-
-### Commandes exactes à relancer
-
-Les trois instruments ne tournent que par vitest (A …1mqz). Depuis la racine du worktree d'audit :
-
-```
-scripts/m3-css/lanceur-sur.sh env \
-  M3_INSTRUMENT=scripts/m3-css/sonde.mjs \
-  M3_ARGS='["--profils","dispo","--themes","hell,dunkel","--onglets","--parallel","3","--out","<S>/dispo2.jsonl"]' \
-  M3_PREUVE=<S>/dispo2.preuve.txt \
-  npx vitest run --project baenke scripts/m3-css/instrument.test.js
-```
-Les deux autres ne changent que les trois variables :
-`M3_INSTRUMENT=scripts/m3-css/pilote-modales.mjs`, `M3_ARGS='["--mode","mesurer","--plan","<S>/plan-modales.json","--out","<S>/dispo2.jsonl","--parallel","3"]'` ;
-`M3_INSTRUMENT=scripts/m3-css/verif-oeil.mjs`, `M3_ARGS='["/home/user/josan-app/docs/audit-css-1111/dispo.json","<S>/photos4","10"]'`.
-Puis, sans navigateur :
-`node scripts/m3-css/audit-json.mjs dispo <S>/dispo-neuf.json <S>/dispo2.jsonl --racine <S>/audit`
-→ `node scripts/m3-css/masquer.mjs <S>/dispo-neuf.json <S>/audit`
-→ `node scripts/m3-css/porte-deux-regimes.mjs <S>/dispo-neuf.json <S>/audit`
-→ `node scripts/m3-css/porte.mjs <S>/dispo-neuf.json <S>/audit`
-→ `node scripts/m3-css/porte.mjs --texte <fichier> <S>/audit` sur le RAPPORT et le RÉSUMÉ.
-
-### Passes de banc, codes nus et preuve
-
-| passe | début → fin (UTC) | durée | vitest | piège |
-|---|---|---|---|---|
-| sonde `@f6df498425` | 07:39:24 → 07:47:13 | 467,15 s | `Test Files 1 passed (1)` · `Tests 1 passed (1)` | `tentatives sortantes : 0` |
-| modales | 07:47:35 → 07:48:42 | 65 s | `Tests 1 passed (1)` | `tentatives sortantes : 0` |
-| photos (1re) | 07:49:36 → 07:51:01 | 83 s | `Tests 1 passed (1)` | `tentatives sortantes : 0` |
-| photos (2e, repère redessiné) | 07:52:41 → … | ~85 s | | |
-
-Preuve, identique dans `dispo2.preuve.txt`, `modales3.preuve.txt`, `photos3.preuve.txt` :
-
-```
-GARDE-OK (6dfaaf9adb ancêtre de 4fa6c6d13c)
-env : aucune adresse Supabase réelle (VITE_SUPABASE_URL_PRODUKTION, VITE_SUPABASE_URL_STAGING, VITE_SUPABASE_URL)
-clés bidon vérifiées (7 variables Supabase à 127.0.0.1:9 / bidon)
-monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau
-requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)
-```
-
-### « cible<44 » relue au plancher de la souris (outils @ff64088383)
-
 ### m3/t34-1112 — RAPPORT-m3-t34-1112.md
 ## POINT D'ARRÊT
 - Tête : voir `git log -1 origin/m3/t34-1112`. Reprendre par : lire la réponse de A à la FAUTE T34 ; si appliquée,
@@ -366,31 +389,6 @@ requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)
 
 ## POINT D'ARRÊT (final)
 - Ligne rendue. Attendre le VERDICT de A sur la FAUTE T34 (…aan4) ; ensuite merger le train (jamais rebase), poser le banc de branchement (faute-m3/), rejouer, wagon final. Fenêtre à archiver.
-
-### m3/css-navfaden-1112 — RAPPORT-m3-css-navfaden-1112.md
-## 2. POINT D'ARRÊT
-
-- **Fait** : branche créée @ed6b4c7ad0 ; `dist/` supprimé après la reprise de session
-  (le hook de démarrage le recrée) ; lecture du porteur et de la cascade.
-- **En cours** : banc de mesure (3 classes × 360/412/768/1180/1280/1920 × clair/sombre),
-  ROUGE avant correction.
-- **Commande exacte à relancer** : voir § 5 dès que le banc est écrit.
-- **Arbre d'audit** : `scratchpad/audit2` (détaché @a14a223f9b) — plus utilisé par ce poste.
-- **Prochaine étape** : banc ROUGE, puis feuille de module, puis banc VERT.
-- **Codes nus** : aucun encore.
-- **Messages bus en attente** : aucun.
-
-## 3. Cascade (relevé, pas supposé)
-
-La feuille de l'app (`#josan-app-stil`, chaîne `styles.js` + `QUALITAET_CSS`) est posée
-**après** les feuilles de module empaquetées. Une règle de module doit donc être
-**plus spécifique** que celle qu'elle corrige — c'est déjà le parti de
-`src/modules/einsatzsteuerung/planungLesbar.css` (wagon M3.css-planung).
-
-## 4. Contraintes tenues
-
-`styles.js`, `src/legacy/App.jsx`, `src/lib/roles.js`, `src/lib/**` : pas touchés.
-Pas de `:has` ajouté. Pas de chunk de plus. Aucune taille obtenue par la police.
 
 ### m3/t33-1112 — RAPPORT-m3-t33-1112.md
 ## POINT D'ARRÊT
