@@ -1,4 +1,6 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 18:04Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 19:10Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 19:10Z — 35 : fusion SMART 416dae6978 relue : NON tel quel, OUI avec a/chef-uniques-t35-verbunden-1112 @650bd61df4 (épingle verbunden-acht person → StammdatenSchirm, déclarée) ; rollen-inventar rouge = ba-09 a20e7cfaac (chat OHNE_MA_DIREKT), pas SMART. 36 : LnDossier @f08fbf775c OUI, jeton revenu ; MaPlan @cf0220160b NON (2 lecteurs LN wortlaut). Outils : $S/build.sh (vite build, adresses bank factices, sortie scratchpad) et $S/imports.mjs. File jeton App.jsx : u-app1-a ensuite ; l.3470 u-app3-a.
 
 ## MISE À JOUR 18:04Z — 35 : ba07 pris par smart-f1 (je n y touche plus), T36 @7a3ad26362 0 rouge, 16 NAV m3t2 verts. 36 : liste des lots envoyée à M2 (bus 18:04Z). VERDICT MaPlan @550e9e2295 BON hors NAV (20 NAV chez chef-preuves). Jeton App.jsx : l.3470 u-app3-a, l.14813–14838 reste-non-fait (LnDossier), dark mode offert à reste-partiel ; smart-f3 à venir.
 
