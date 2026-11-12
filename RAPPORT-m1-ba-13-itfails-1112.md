@@ -18,7 +18,7 @@ Accord : A.chef-lib (OUI sous conditions), partage M1 (A et B à ba-13, C en att
   - uk-08 : rouge une fois l'interrupteur `read_from["unterkunft:monat_garde"]="an"` allumé (AssertionError : expected '42501' to be 'ok'), sortantes 0. Sans interrupteur, la garde dort (AUS par défaut).
 - Worktree retiré, dist/ supprimé.
 
-## Stabilité des contrôles perf ln-06 (demande M1, 12:58Z)
+## Stabilité des contrôles perf ln-06 (mesurée le 12.11.2026, 13:00–13:20Z, demande M1 12:58Z ; décision M1 13:20Z : GARDÉ retourné)
 Ratios t(×4)/t(×1), banc ln-kv-schreiben-perf-pglite, 5 passages sous le piège, journal par fichier (sonde temporaire, retirée, non committée).
 - À vide : ln 16.59 / 15.22 / 11.91 / 14.09 / 15.84 (min 11.91, max 16.59) ; rz 16.46 / 13.84 / 14.37 / 10.56 / 12.09 (min 10.56, max 16.46). 5/5 verts, sortantes 0.
 - Sous charge (liste propre complète en tranches de 400, en parallèle, load average 8.4 sur 4 cœurs) : ln 15.80 / 17.99 / 16.28 / 16.58 / 12.82 (min 12.82, max 17.99) ; rz 14.12 / 15.15 / 14.33 / 12.88 / 10.14 (min 10.14, max 15.15). 5/5 verts, sortantes 0.
@@ -33,3 +33,6 @@ Ratios t(×4)/t(×1), banc ln-kv-schreiben-perf-pglite, 5 passages sous le pièg
 
 ## POINT D'ARRÊT
 Catégorie A finie et poussée. Rien d'autre en cours. Prochain geste : B si M2 l'attribue.
+
+## Si ln-06 rougit un jour
+Mesuré le 12.11.2026 : ratio t(×4)/t(×1) entre 10.14 (min, rz, sous charge) et 17.99 (max, ln, sous charge). Seuil 8. Un rouge sur l'un des deux contrôles S-CHANTIER-02 du monde SANS 421200 tombe d'abord sur la marge du dénominateur (rz500, environ 100 ms). Les deux CONSTAT voisins (l.111, l.122) portent le même seuil et rougiront en même temps : c'est la machine, pas un défaut. On ne monte pas la borne.
