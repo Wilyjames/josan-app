@@ -256,3 +256,23 @@ Suites : antraege + maDesign2 + zeitbefund + lohn : 521 fichiers / 4630 verts ; 
 - EXPRESS2 `m1/ba-01-ma-express2-1111` @a97b2e8c09 (Vorschüsse : ce qui est retenu et quand ; Stunden : les heures en attente de constat). RENDU envoyé à A.chef-train et A à 02:51Z.
 - Suite complète sur la tête du wagon : 16 fichiers rouges. 15 sont déjà rouges sur prod 32q (vérifiés sur un worktree prod). Le 16e, ext21/papierkorb-stufe2, est vert seul : il échoue sous la charge. 0 rouge introduit. Résultat envoyé à 03:54Z.
 - Ensuite : attendre « TRAIN 33a en prod ». Alors git merge, puis rejeu au banc LOCAL du pointer hors ligne et de Ganze Woche bestätigen.
+
+## 22. TRAIN 33 en prod @8ccb1e3112 — 33a (04:38Z)
+- Les deux branches express sont fusionnées avec 8ccb1e3112 (git merge, sans conflit, aucun banc réécrit) et poussées :
+  - `m1/ba-01-ma-express2-1111` @38b434b077 : bancs antraege, maDesign2, ma, zeitbefund 575/575 verts ;
+  - `m1/ba-01-zeit-offline-1111` @fc5d2885ef : bancs zeitbefund 47/47 verts.
+- RENDU envoyé à A.chef-train à 04:38Z, copie à A.
+- Rejeu au banc LOCAL (vite + Playwright, monde de banc inventé) sur une tête locale non poussée, ffbe8d7621 = les deux têtes fusionnées :
+
+| Geste | Verdict | Détail |
+|---|---|---|
+| Ganze Woche bestätigen | MARCHE | « 2 Schichten warten » → « ✓✓ Ganze Woche bestätigen » → « Alle offenen Schichten bestätigt ✓ » ; la bande disparaît et ne revient pas après rechargement. Capture `t33-ganze-woche-nach.png` |
+| Pointer hors ligne | MARCHE (saisie) / PARTIEL (reconnexion) | Hors ligne : Ist enregistré, « Noch nicht gesendet — wird übertragen ». En ligne : `state:zeitbefunde` passe en version 2 et l'entrée d'un collègue reste. Reste le faux « 1 Eingabe vom Server abgelehnt — Verlauf » (state:eventlog 403) : c'est BA01-LIB-1, pris par A.chef-lib, non couvert par le TRAIN 33. Capture `t33-pointer-offline.png` |
+| Stunden | MARCHE | « zählt erst nach Prüfung +8:00 h » ; la Schicht de nuit du 10.11 est marquée et n'est pas comptée dans le net (10:57 h). Capture `t33-stunden.png` |
+| Meine Vorschüsse | MARCHE | « ✂ 226,81 € abgezogen (11.2026) · 73,19 € offen — fällig 15.12.2026 ». Capture `t33-vorschuss.png` |
+
+## POINT D'ARRÊT (04:50Z)
+33a rendu, rejeu local fait. Ouvert chez d'autres : LIB-1 (A.chef-lib), APP-2 et APP-3 (A). J'attends le prochain train.
+- Fusion de 8ccb1e3112 dans `m1/ba-01-ma-1111` : un conflit dans `src/modules/maDesign2/plan/planGesten.js`. Le TRAIN 33 porte sa propre version de PR-ma-c-03/04 (commits zero 96fa4c97ed et 022f1e2c99) ; ba-01 1 en avait une autre.
+  - Résolution : la structure de la prod est gardée (verrou horodaté, `urteil` avec try/catch), et j'y remets ce que vérifie le banc ba-01 : avis « NICHT gespeichert » (err) ; Kann nicht qui se rouvre avec le texte tapé ; filet de 20 s (STANDORT_SPERRE_MS 60000 → 20000, et `timeout: 15000` sur getCurrentPosition).
+  - Aucun banc n'est affaibli : les bancs ba01-meldung-verrou-verdict, pr-ma-c-03 et pr-ma-c-04 sont tous verts sans changer leurs expect ; maDesign2 donne 69 fichiers / 250 tests verts.

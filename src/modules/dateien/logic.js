@@ -23,6 +23,7 @@ import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
+import { schreibWacheFehler } from "../verwaltung/components/schreibWache.js";
 import { dayDate } from "../../lib/dates.js";
 import { lnRecMitInhalt, lnRecAkzeptiert } from "../ln/logic.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
@@ -509,6 +510,14 @@ export async function dateiLaden(laden, fileId, online = true) {
   return { datei: null, fehler: online === false ? DATEI_OFFLINE : geworfen ? DATEI_NICHT_LADBAR : DATEI_FEHLT };
 }
 
+/** 016-F5 : la marque « ln = X » du plan n'est posée que si la porte du plan l'accepte (Teamleiter : non).
+ *  Le dépôt du LN au Postfach suit la garde `dateien` ; le plan, sa propre porte. postfachLn lit state:ln,
+ *  la marque n'est pas nécessaire à la lecture. Rend true si la marque est posée. */
+export function lnPlanMarkeSetzen(updateWeek, z) {
+  if (typeof updateWeek !== "function" || !z || schreibWacheFehler("plan", "lnMarke")) return false;
+  updateWeek(z.wi, (ww) => { const b = ww.blocks[z.bi]; if (!b) return; z.tage.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; }); });
+  return true;
+}
 // ------------------------------------------------------------
 //  11.11.2026 · BA-06 T1 — UN JOUR DÉJÀ GEPRÜFT NE FAIT PLUS ÉCHOUER LE DÉPÔT.
 //  La porte `lnHochladen` (ln/managementRepository.js, rev-ln P092-3) refuse
