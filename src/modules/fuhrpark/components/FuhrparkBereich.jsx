@@ -82,6 +82,7 @@ import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, 
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Baustellen-Postfach : un seul comportement, un seul journal.
 import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import FuhrparkSuche from "../suche/FuhrparkSuche.jsx"; import ListenFilter from "../../gemeinsam/ListenFilter.jsx"; import { listePasst } from "../../gemeinsam/modulSuche.js"; import { useFuhrparkFilter } from "../suche/useFuhrparkFilter.js"; import { fahrzeugFelder, postfachFelder, ereignisFelder, protokollFelder, fuehrerscheinFelder, versicherungFelder, kostenFelder, fahrtenFelder } from "../suche/listenFelder.js"; import { rufSchluessel } from "../rufSchluessel.js";
+import "./fuhrparkZiele.css";   // M3.css-cibles (12.11.2026, wagon W5b-cibles-modules)
 
 const lKm = (v) => `${String(v).replace(".", ",")} l/100 km`;
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
