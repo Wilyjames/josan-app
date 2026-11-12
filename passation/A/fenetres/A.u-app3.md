@@ -49,3 +49,4 @@ Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3
 - A.u-app3 muette depuis 11:03Z → main prise à 12:03Z (INFO …rfbr à M2, …lg8m à A.chef-uniques).
 - Têtes inchangées (ls-remote 12:00Z). Jetons : aucun. Worktree offl03 perdu (local) → à refaire sur a/train34-1112 @35505011a9.
 - Relance M2.fautes-app (…e3zv) pour af8b2cc582 isolé. Puis : refusion des wagons sur prod @5c0d490e0d avant RENDU.
+- 12:20Z : PASSÉ reçu (@4794af4a19, 12:03Z). Main confirmée (INFO à M2 et A.chef-uniques). Worktree offl03 sur a/u-app3-offl03-1112 @4794af4a19. Attente : M2.fautes-app (af8b2cc582 isolé). Prod @5c0d490e0d ≠ train34 seulement par public/ et desktop/ (11 fichiers) : fusion au RENDU.
