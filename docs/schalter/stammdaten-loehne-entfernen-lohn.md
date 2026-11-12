@@ -57,3 +57,25 @@ die Geschäftsführung « ganz » verlieren ; mit 428900 EIN darf sie `loehne` t
 ## Andere Voie (nicht unsere)
 Voie 1 — `loehne` einmal aus dem Blob der Prod entfernen (Purge per service_role) — ist eine Geste von A, nicht unsere.
 Danach gibt es nichts mehr zu entfernen, und der Schalter wird gegenstandslos (bleibt harmlos).
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Clé `app_config.read_from["stammdaten.loehne_entfernen_lohn"]`, valeur lue par le code : **`"ein"`** (toute autre valeur = AUS).
+
+Comptage (lecture seule) :
+```sql
+select coalesce((select value ->> 'stammdaten.loehne_entfernen_lohn' from public.app_config where key = 'read_from'), '(absent = AUS)') as schalter;
+select count(*) filter (where value ~ '^\s*\{' and value::jsonb ? 'loehne') as blob_mit_loehne
+  from public.app_state where key = 'app:stammdaten';
+```
+EIN :
+```sql
+update public.app_config set value = value || '{"stammdaten.loehne_entfernen_lohn": "ein"}'::jsonb where key = 'read_from';
+```
+RETOUR :
+```sql
+update public.app_config set value = value - 'stammdaten.loehne_entfernen_lohn' where key = 'read_from';
+```
+Contrôle staging : après EIN, la Lohnbuchhaltung change un Stundensatz → `state:lohnsaetze` 200 et `app:stammdaten` passe ; les autres champs du blob jugés comme avant.
+
+Droit retiré : aucun droit retiré : la Lohnbuchhaltung GAGNE le retrait de la clé `loehne` du blob.

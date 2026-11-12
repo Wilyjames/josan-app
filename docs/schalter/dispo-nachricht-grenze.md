@@ -45,3 +45,23 @@ Den Körper von `dispo_nachricht_senden` aus der Migration davor wieder einspiel
 `perform public.dispo_nachricht_grenze_pruefen(p_msg);`), dann
 `drop function public.dispo_nachricht_grenze_pruefen(jsonb); drop function public.dispo_nachricht_grenze_an();`
 und `drop function public.dispo_gruppe_reagieren(text, text, boolean);`.
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Clé `app_config.read_from["dispo:nachricht_grenze"]`, valeur lue par le code : **`"an"`** (toute autre valeur = AUS).
+
+Comptage (lecture seule) :
+```sql
+select coalesce((select value ->> 'dispo:nachricht_grenze' from public.app_config where key = 'read_from'), '(absent = AUS)') as schalter;
+```
+EIN :
+```sql
+update public.app_config set value = value || '{"dispo:nachricht_grenze": "an"}'::jsonb where key = 'read_from';
+```
+RETOUR :
+```sql
+update public.app_config set value = value - 'dispo:nachricht_grenze' where key = 'read_from';
+```
+Contrôle staging : après EIN, un message Dispo normal s'envoie ; un envoi de plus de 65 536 octets ou daté de plus de 10 min dans le futur → 22023.
+
+Droit retiré : aucun droit retiré ; seuls les envois hors bornes (taille, date) sont refusés. Rien d'autre à compter : la règle porte sur les envois futurs.

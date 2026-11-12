@@ -25,3 +25,26 @@ Die App korrigiert / zieht nur EIGENE Nachrichten zurück (`chat/repository.js`,
 Beim EINFÜGEN in `nachrichten` bleiben `von_name`, `von_rolle`, `von_ma_id`, `created_at`, `gepinnt` frei wählbar (RAPPORT, S-KOMM-13 Rest) ; deaktivierte Konten bleiben Teilnehmer (`ist_teilnehmer` prüft `aktiv` nicht).
 
 Bank: `src/__tests__/m2-s-komm/lot3-chat-tabellen-pglite.test.js`.
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Clé `app_config.read_from["chat:tabellen_schutz"]`, valeur lue par le code : **`"an"`** (toute autre valeur = AUS).
+
+Comptage (lecture seule) :
+```sql
+select coalesce((select value ->> 'chat:tabellen_schutz' from public.app_config where key = 'read_from'), '(absent = AUS)') as schalter;
+select (select count(*) from public.nachrichten) as nachrichten,
+       (select count(*) from public.nachrichten where zurueckgezogen) as zurueckgezogen,
+       (select count(*) from public.konversation_teilnehmer) as teilnehmer_zeilen;
+```
+EIN :
+```sql
+update public.app_config set value = value || '{"chat:tabellen_schutz": "an"}'::jsonb where key = 'read_from';
+```
+RETOUR :
+```sql
+update public.app_config set value = value - 'chat:tabellen_schutz' where key = 'read_from';
+```
+Contrôle staging : avant EIN, un participant change par REST le texte du message d'un AUTRE → passe ; après EIN → refusé ; corriger son propre message, épingler, lire (`letzte_lesung_am`) → passent.
+
+Droit retiré : le participant perd : modifier le message d'un autre (sauf `gepinnt`), changer l'identité d'un message, changer `konversation_id` de sa ligne de participant. Aucun droit nommé ne change ; l'app n'emprunte pas ces gestes.

@@ -47,3 +47,24 @@ update public.app_config set value = value - 'paie_spiegel_nur_server' where key
 
 ## Rollback complet de la migration
 `drop policy s_paie_07_ins / s_paie_07_upd / s_paie_07_del` sur les trois tables ; `drop function public.s_paie_spiegel_rest_offen();`
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Clé `app_config.read_from["paie_spiegel_nur_server"]`, valeur lue par le code : **`"ein"`** (toute autre valeur = AUS).
+
+Comptage (lecture seule) :
+```sql
+select coalesce((select value ->> 'paie_spiegel_nur_server' from public.app_config where key = 'read_from'), '(absent = AUS)') as schalter;
+select count(*) as ist_zeiten from public.ist_zeiten;
+```
+EIN :
+```sql
+update public.app_config set value = value || '{"paie_spiegel_nur_server": "ein"}'::jsonb where key = 'read_from';
+```
+RETOUR :
+```sql
+update public.app_config set value = value - 'paie_spiegel_nur_server' where key = 'read_from';
+```
+Contrôle staging : voir plus haut.
+
+Droit retiré : voir le tableau plus haut (ist_zeiten : modifier / supprimer).

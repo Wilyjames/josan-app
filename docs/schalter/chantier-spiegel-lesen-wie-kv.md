@@ -47,3 +47,7 @@ drop policy dokumentationen_schreiben_loeschen on public.dokumentationen;
 -- dokumentationen_schreiben wie in 20261111421300 (bzw. ohne Schalter : using/with check (select public.authorize('dokumentation.write')))
 drop function if exists public.chantier_spiegel_lesen_wie_kv_an();
 ```
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Contrôle staging : avant EIN, comparer pour un compte Dispo et un MA la lecture du miroir et du KV ; après EIN, mêmes lignes, même nombre. Retour : la ligne « zurück » plus haut.

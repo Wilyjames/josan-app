@@ -27,3 +27,24 @@ update public.app_config set value = value - 'kraftstoff:server_eingang' where k
 Le retour AUS laisse les champs posés (`eingegangenAm`, `createdAtGeraet`) : ils sont inertes pour le client actuel.
 Preuve : `npx vitest run src/__tests__/m2-s-flotte/s-flotte-10-anfrage-server-zeit-pglite.test.js` (5 tests).
 Côté écran (montrer l'heure du téléphone si elle diffère) : FAUTE à M1.c-kraft.
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Clé `app_config.read_from["kraftstoff:server_eingang"]`, valeur lue par le code : **`"an"`** (toute autre valeur = AUS).
+
+Comptage (lecture seule) :
+```sql
+select coalesce((select value ->> 'kraftstoff:server_eingang' from public.app_config where key = 'read_from'), '(absent = AUS)') as schalter;
+select count(*) as fuelreq_schluessel from public.app_state where public.app_state_grundschluessel(key) = 'state:fuelreq';
+```
+EIN :
+```sql
+update public.app_config set value = value || '{"kraftstoff:server_eingang": "an"}'::jsonb where key = 'read_from';
+```
+RETOUR :
+```sql
+update public.app_config set value = value - 'kraftstoff:server_eingang' where key = 'read_from';
+```
+Contrôle staging : voir plus haut.
+
+Droit retiré : aucun droit retiré ; la date d'arrivée d'une Anfrage neuve est posée par le serveur.

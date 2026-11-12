@@ -52,3 +52,18 @@ Wirkt beim nächsten Aufruf (die Funktion liest den Schalter bei jedem Aufruf, k
 - Der Schalter betrifft nur die Edge-Funktion. Die RPC `backfill_woche_ersetzen` selbst (M2.s-chantier / A.mig) bleibt,
   wie sie ist.
 - Bereits durch frühere Läufe geschriebene Konto-Bewegungen (Marke `[kv:…]` in `notiz`) bleiben stehen.
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Ligne propre de `app_config` (clé `edge_backfill_streng`, pas dans `read_from`) ; mots EIN lus par la fonction : `"ein"`, `"an"`, `true`… (voir plus haut).
+
+Comptage (lecture seule) :
+```sql
+select coalesce((select value::text from public.app_config where key = 'edge_backfill_streng'), '(absent = AUS)') as schalter;
+select count(*) as konto_bewegungen from public.ma_konto_bewegungen;
+```
+EIN et RETOUR : les deux blocs plus haut.
+
+Contrôle staging : voir « Prüfen » plus haut.
+
+Droit retiré : la Geschäftsführung / l'Administrator perdent la suppression par le backfill et l'écriture des Konto-Bewegungen (voir plus haut).

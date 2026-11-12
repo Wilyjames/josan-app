@@ -43,3 +43,24 @@ Client : das Wagen `m2/zero-pr-gf-c-12-1111` richtet den Bildschirm aus ; er lie
 - Zurück sofort : `update public.app_config set value = value - 'stammdaten.adresse_nur_recht' where key = 'read_from';`
 - Zurück ganz : `app_state_feld_halt` aus 20261111400200 neu einspielen, dann
   `drop function if exists public.app_state_stammdaten_adresse_nur_recht_an(), public.app_state_stammdaten_adresse_recht_offen();`
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Clé `app_config.read_from["stammdaten.adresse_nur_recht"]`, valeur lue par le code : **`"ein"`** (toute autre valeur = AUS).
+
+Comptage (lecture seule) :
+```sql
+select coalesce((select value ->> 'stammdaten.adresse_nur_recht' from public.app_config where key = 'read_from'), '(absent = AUS)') as schalter;
+select rolle::text, count(*) from public.role_permissions where permission = 'baustellen.adresse_bearbeiten' group by 1 order by 1;
+```
+EIN :
+```sql
+update public.app_config set value = value || '{"stammdaten.adresse_nur_recht": "ein"}'::jsonb where key = 'read_from';
+```
+RETOUR :
+```sql
+update public.app_config set value = value - 'stammdaten.adresse_nur_recht' where key = 'read_from';
+```
+Contrôle staging : voir plus haut.
+
+Droit retiré : voir plus haut (un rôle sans `baustellen.adresse_bearbeiten` perd l'adresse).

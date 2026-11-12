@@ -36,3 +36,24 @@ update public.app_config set value = value || '{"material.ma_nicht_erhalten":"ei
 ```sql
 update public.app_config set value = value - 'material.ma_nicht_erhalten' where key = 'read_from';
 ```
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Clé `app_config.read_from["material.ma_nicht_erhalten"]`, valeur lue par le code : **`"ein"`** (toute autre valeur = AUS).
+
+Comptage (lecture seule) :
+```sql
+select coalesce((select value ->> 'material.ma_nicht_erhalten' from public.app_config where key = 'read_from'), '(absent = AUS)') as schalter;
+select count(*) filter (where role = 'mitarbeiter' and aktiv is not false) as mitarbeiter_aktiv from public.profiles;
+```
+EIN :
+```sql
+update public.app_config set value = value || '{"material.ma_nicht_erhalten": "ein"}'::jsonb where key = 'read_from';
+```
+RETOUR :
+```sql
+update public.app_config set value = value - 'material.ma_nicht_erhalten' where key = 'read_from';
+```
+Contrôle staging : voir plus haut.
+
+Droit retiré : aucun : le Mitarbeiter GAGNE le signalement ; personne ne perd (voir plus haut).

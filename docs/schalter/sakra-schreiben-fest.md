@@ -36,3 +36,25 @@ drop policy sakra_kanal_lesungen_eigene on public.sakra_kanal_lesungen;
 create policy sakra_kanal_lesungen_eigene on public.sakra_kanal_lesungen for insert to authenticated with check (leser_id = (select auth.uid()));
 drop function if exists public.sakra_schreiben_fest_an();
 ```
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Clé `app_config.read_from["sakra:schreiben_fest"]`, valeur lue par le code : **`"an"`** (toute autre valeur = AUS).
+
+Comptage (lecture seule) :
+```sql
+select coalesce((select value ->> 'sakra:schreiben_fest' from public.app_config where key = 'read_from'), '(absent = AUS)') as schalter;
+select count(*) as nachrichten, count(*) filter (where gepinnt) as gepinnt from public.sakra_kanal_nachrichten;
+select count(*) as lesungen from public.sakra_kanal_lesungen;
+```
+EIN :
+```sql
+update public.app_config set value = value || '{"sakra:schreiben_fest": "an"}'::jsonb where key = 'read_from';
+```
+RETOUR :
+```sql
+update public.app_config set value = value - 'sakra:schreiben_fest' where key = 'read_from';
+```
+Contrôle staging : après EIN, un compte avec `ln.bearbeiten` épingle → passe ; un Mitarbeiter crée un message épinglé → refusé ; « lu » sur un message qu'on ne lit pas → refusé.
+
+Droit retiré : sans `ln.bearbeiten` : créer un message déjà épinglé ; marquer lu un message qu'on ne peut pas lire.

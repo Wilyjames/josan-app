@@ -28,3 +28,23 @@ Ergebnis > 0 → an M2.s-komm melden (Reparatur über die App-Regel, nicht per S
 Nur wer verwalten darf (Dispo-Konto mit `schreiben.chat_gruppen`): er kann die Gruppe nicht mehr ohne wirksamen Verwalter zurücklassen. Mitarbeiter: nichts.
 
 Bank: `src/__tests__/m2-s-komm/lot1-gruppen-pglite.test.js` (S-KOMM-06).
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Clé `app_config.read_from["team:verwalter_wirksam"]`, valeur lue par le code : **`"an"`** (toute autre valeur = AUS).
+
+Comptage (lecture seule) :
+```sql
+select coalesce((select value ->> 'team:verwalter_wirksam' from public.app_config where key = 'read_from'), '(absent = AUS)') as schalter;
+```
+EIN :
+```sql
+update public.app_config set value = value || '{"team:verwalter_wirksam": "an"}'::jsonb where key = 'read_from';
+```
+RETOUR :
+```sql
+update public.app_config set value = value - 'team:verwalter_wirksam' where key = 'read_from';
+```
+Contrôle staging : après EIN, retirer le dernier Verwalter qui a `schreiben.chat_gruppen` d'une Team-Gruppe → 22023 ; avec un autre Verwalter valable → passe.
+
+Droit retiré : aucun droit retiré ; un geste refusé : laisser une Team-Gruppe sans Verwalter qui peut gérer.

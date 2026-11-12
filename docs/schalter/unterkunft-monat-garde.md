@@ -35,3 +35,9 @@ Danach in der App (Staging) : eine Zahlung eines geschlossenen Monats « In Klä
 ```sql
 update public.app_config set value = value - 'unterkunft:monat_garde' where key = 'read_from';
 ```
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Droit retiré : les 6 écrivains du Wohnen perdent le changement d'argent et de dates d'un mois clos HORS des chemins de l'app (l'app le refuse déjà) ; « In Klärung » reste permis.
+
+Contrôle staging : fermer un mois de test, EIN, réécrire par REST un montant de ce mois (profil lnb) → 42501 ; « In Klärung » → passe ; RETOUR.

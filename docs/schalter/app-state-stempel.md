@@ -44,3 +44,26 @@ Immédiat, sans deploy. Les versions déjà montées restent (elles ne gênent r
 - Une clé supprimée puis recréée repart à la version donnée par l'insertion (pas de mémoire de l'ancienne version).
 - Un saut de version vers le haut reste accepté (seul le recul est corrigé).
 - Banc `hygiene-base/c-eventlog` ⑤ : `app_state` passe de 72 à 73 déclencheurs (à mettre à jour par le lot L avec sa migration).
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Clé `app_config.read_from["app_state:stempel"]`, valeur lue par le code : **`"server"`** (toute autre valeur = AUS).
+
+Comptage (lecture seule) :
+```sql
+select coalesce((select value ->> 'app_state:stempel' from public.app_config where key = 'read_from'), '(absent = AUS)') as schalter;
+select count(*) as kv_zeilen,
+       count(*) filter (where updated_at > now() + interval '5 minutes') as zeit_in_der_zukunft
+  from public.app_state;
+```
+EIN :
+```sql
+update public.app_config set value = value || '{"app_state:stempel": "server"}'::jsonb where key = 'read_from';
+```
+RETOUR :
+```sql
+update public.app_config set value = value - 'app_state:stempel' where key = 'read_from';
+```
+Contrôle staging : avant EIN, écrire une clé avec une version qui ne monte pas → la version reste ; après EIN → elle monte de 1 et `updated_at` = heure du serveur ; une écriture normale de l'app passe.
+
+Droit retiré : aucun droit retiré ; le serveur corrige `version` / `updated_at` (une écriture périmée devient visible : `kv_kollision_zaehler` peut monter brièvement).

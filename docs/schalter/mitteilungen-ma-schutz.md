@@ -19,3 +19,26 @@ Ein: Wert setzen, sofort wirksam. Aus: Wert entfernen. Keine Daten werden geänd
 Beim EINFÜGEN kann ein Mitarbeiter weiterhin `von_name`, `gelesen_dispo`, `created_by`, `gesendet_am` frei setzen (RAPPORT, S-KOMM-09 Rest).
 
 Bank: `src/__tests__/m2-s-komm/lot2-glocke-pglite.test.js` (S-KOMM-09).
+
+
+## Pour A — contrôle avant d'allumer (12.11.2026, M2.t-urgent)
+Clé `app_config.read_from["mitteilungen:ma_schutz"]`, valeur lue par le code : **`"an"`** (toute autre valeur = AUS).
+
+Comptage (lecture seule) :
+```sql
+select coalesce((select value ->> 'mitteilungen:ma_schutz' from public.app_config where key = 'read_from'), '(absent = AUS)') as schalter;
+select count(*) filter (where richtung = 'dispo') as an_mitarbeiter,
+       count(*) filter (where richtung = 'ma') as vom_mitarbeiter
+  from public.mitteilungen;
+```
+EIN :
+```sql
+update public.app_config set value = value || '{"mitteilungen:ma_schutz": "an"}'::jsonb where key = 'read_from';
+```
+RETOUR :
+```sql
+update public.app_config set value = value - 'mitteilungen:ma_schutz' where key = 'read_from';
+```
+Contrôle staging : après EIN, un Mitarbeiter marque lue une Mitteilung reçue → passe ; il change son texte ou `von_name` par REST → 42501 ; le bureau (`mitteilungen.write`) inchangé.
+
+Droit retiré : le Mitarbeiter (sans `mitteilungen.write`) perd : modifier le texte / l'expéditeur d'une Mitteilung reçue, poser `gelesen_dispo`.
