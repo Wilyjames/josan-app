@@ -4532,7 +4532,7 @@
     "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -4612,7 +4612,7 @@
     "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -4716,7 +4716,7 @@
     "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -6670,9 +6670,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2739)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2825)",
    "tor": "materialRepository.inventarFeld",
-   "torOrt": "src/modules/material/repository.js:2739",
+   "torOrt": "src/modules/material/repository.js:2825",
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
@@ -6732,7 +6732,7 @@
      "porte": "materialRepository.inventarFeld",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6815,9 +6815,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2739)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2825)",
    "tor": "materialRepository.inventarFeld",
-   "torOrt": "src/modules/material/repository.js:2739",
+   "torOrt": "src/modules/material/repository.js:2825",
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
@@ -6852,7 +6852,7 @@
      "porte": "materialRepository.inventarFeld",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben",
@@ -6896,9 +6896,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2739)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2825)",
    "tor": "materialRepository.inventarFeld",
-   "torOrt": "src/modules/material/repository.js:2739",
+   "torOrt": "src/modules/material/repository.js:2825",
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "preis",
@@ -6984,9 +6984,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2738)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2824)",
    "tor": "materialRepository.inventarSpeichern",
-   "torOrt": "src/modules/material/repository.js:2738",
+   "torOrt": "src/modules/material/repository.js:2824",
    "eingabe": {
     "name": "VT2609 Testartikel LAUF 4",
     "kategorie": "werkzeug",
@@ -7051,7 +7051,7 @@
      "porte": "materialRepository.inventarSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -7141,9 +7141,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2738)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2824)",
    "tor": "materialRepository.inventarSpeichern",
-   "torOrt": "src/modules/material/repository.js:2738",
+   "torOrt": "src/modules/material/repository.js:2824",
    "eingabe": {
     "name": "VT2609 Testartikel LAUF 4",
     "kategorie": "werkzeug",
@@ -7183,7 +7183,7 @@
      "porte": "materialRepository.inventarSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben",
@@ -7234,9 +7234,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2738)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2824)",
    "tor": "materialRepository.inventarSpeichern",
-   "torOrt": "src/modules/material/repository.js:2738",
+   "torOrt": "src/modules/material/repository.js:2824",
    "eingabe": {
     "name": "VT2609 Testartikel LAUF 4 bis",
     "kategorie": "werkzeug",
@@ -7334,9 +7334,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2806)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2895)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2806",
+   "torOrt": "src/modules/material/repository.js:2895",
    "eingabe": {
     "id": "{id de la Rückgabe en Prüfung de M03 (3 × VT2609 Absperrmaterial, B01)}",
     "status": "akzeptiert",
@@ -7402,7 +7402,7 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -7515,9 +7515,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2806)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2895)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2806",
+   "torOrt": "src/modules/material/repository.js:2895",
    "eingabe": {
     "id": "{id de la Rückgabe en Prüfung de M03 (3 × VT2609 Absperrmaterial, B01)}",
     "status": "akzeptiert",
@@ -7553,7 +7553,7 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
@@ -7604,9 +7604,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2806)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2895)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2806",
+   "torOrt": "src/modules/material/repository.js:2895",
    "eingabe": {
     "id": "{id de la Rückgabe}",
     "status": "abgelehnt",
@@ -7700,9 +7700,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2788)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2874)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2788",
+   "torOrt": "src/modules/material/repository.js:2874",
    "eingabe": {
     "id": "{id de la Rückgabe décidée akzeptiert}",
     "status": "abgelehnt",
@@ -7776,9 +7776,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2788)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2874)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2788",
+   "torOrt": "src/modules/material/repository.js:2874",
    "eingabe": {
     "id": "{id de la Rückgabe décidée akzeptiert}",
     "status": "abgelehnt",
@@ -7843,7 +7843,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -7948,9 +7948,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2788)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2874)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2788",
+   "torOrt": "src/modules/material/repository.js:2874",
    "eingabe": {
     "id": "{id de la Rückgabe décidée akzeptiert}",
     "status": "abgelehnt",
@@ -7986,7 +7986,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
@@ -8036,9 +8036,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2788)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2874)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2788",
+   "torOrt": "src/modules/material/repository.js:2874",
    "eingabe": {
     "id": "{id de la Rückgabe}",
     "status": "abgelehnt",
@@ -8131,9 +8131,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2765)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2851)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2765",
+   "torOrt": "src/modules/material/repository.js:2851",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "vonBaustelle": "VT2609-B03 Karlsruhe",
@@ -8213,9 +8213,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2765)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2851)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2765",
+   "torOrt": "src/modules/material/repository.js:2851",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "vonBaustelle": "VT2609-B03 Karlsruhe",
@@ -8285,7 +8285,7 @@
      "porte": "materialRepository.transferBuchen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8374,9 +8374,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2765)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2851)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2765",
+   "torOrt": "src/modules/material/repository.js:2851",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "vonBaustelle": "VT2609-B03 Karlsruhe",
@@ -8418,7 +8418,7 @@
      "porte": "materialRepository.transferBuchen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
@@ -8468,9 +8468,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2765)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2851)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2765",
+   "torOrt": "src/modules/material/repository.js:2851",
    "eingabe": {
     "artikelId": "vt2609-art-verbrauch",
     "vonBaustelle": "VT2609-B02 Mannheim",
@@ -8569,9 +8569,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2777)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2863)",
    "tor": "materialRepository.vorschlagEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2777",
+   "torOrt": "src/modules/material/repository.js:2863",
    "eingabe": {
     "vorschlag": {
      "key": "nachbestellen|vt2609-art-atws",
@@ -8639,7 +8639,7 @@
      "porte": "materialRepository.vorschlagEntscheiden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8730,9 +8730,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2777)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2863)",
    "tor": "materialRepository.vorschlagEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2777",
+   "torOrt": "src/modules/material/repository.js:2863",
    "eingabe": {
     "vorschlag": {
      "key": "nachbestellen|vt2609-art-atws",
@@ -8775,7 +8775,7 @@
      "porte": "materialRepository.vorschlagEntscheiden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
@@ -8825,9 +8825,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2777)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2863)",
    "tor": "materialRepository.vorschlagEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2777",
+   "torOrt": "src/modules/material/repository.js:2863",
    "eingabe": {
     "vorschlag": {
      "key": "nachbestellen|vt2609-art-atws",
@@ -17636,7 +17636,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:308 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -17804,7 +17804,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:88 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -18054,7 +18054,7 @@
     "anker": [
      "mitarbeiter-tausch-antwort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:467 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
@@ -19345,7 +19345,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:686 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -19434,7 +19434,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:686 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -19760,7 +19760,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:686 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -20689,7 +20689,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:686 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -26137,7 +26137,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -27758,9 +27758,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2798)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2884)",
    "tor": "materialRepository.annahmeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2798",
+   "torOrt": "src/modules/material/repository.js:2884",
    "eingabe": {
     "bewegungId": "{id d'une Ausgabe du 26.11 déjà répondue « voll » par son Empfänger}",
     "annahme": "abgelehnt",
@@ -27798,7 +27798,7 @@
      "porte": "materialRepository.annahmeKorrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -27846,9 +27846,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2772)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2858)",
    "tor": "materialRepository.ausgabeStornieren",
-   "torOrt": "src/modules/material/repository.js:2772",
+   "torOrt": "src/modules/material/repository.js:2858",
    "eingabe": {
     "id": "{id de l'Ausgabe 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, posée par 2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle}",
     "wer": "Tim Reuter",
@@ -27883,7 +27883,7 @@
      "porte": "materialRepository.ausgabeStornieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -27933,9 +27933,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2741)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2827)",
    "tor": "materialRepository.bewegungBuchen",
-   "torOrt": "src/modules/material/repository.js:2741",
+   "torOrt": "src/modules/material/repository.js:2827",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "typ": "ausgabe",
@@ -27977,7 +27977,7 @@
      "porte": "materialRepository.bewegungBuchen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -28029,9 +28029,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2761)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2847)",
    "tor": "materialRepository.bewegungenLeeren",
-   "torOrt": "src/modules/material/repository.js:2761",
+   "torOrt": "src/modules/material/repository.js:2847",
    "eingabe": {
     "wer": "Tim Reuter",
     "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
@@ -28065,7 +28065,7 @@
      "porte": "materialRepository.bewegungenLeeren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -28114,9 +28114,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2760)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2846)",
    "tor": "materialRepository.bewegungLoeschen",
-   "torOrt": "src/modules/material/repository.js:2760",
+   "torOrt": "src/modules/material/repository.js:2846",
    "eingabe": {
     "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
     "wer": "Tim Reuter",
@@ -28151,7 +28151,7 @@
      "porte": "materialRepository.bewegungLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -28201,9 +28201,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2797)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2883)",
    "tor": "materialRepository.bewegungMengeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2797",
+   "torOrt": "src/modules/material/repository.js:2883",
    "eingabe": {
     "id": "{id de l'Ausgabe a01 : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, 26.11}",
     "menge": 4,
@@ -28241,7 +28241,7 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -28289,9 +28289,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2775)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2861)",
    "tor": "materialRepository.fehlschlagAufheben",
-   "torOrt": "src/modules/material/repository.js:2775",
+   "torOrt": "src/modules/material/repository.js:2861",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
     "wer": "Tim Reuter",
@@ -28326,7 +28326,7 @@
      "porte": "materialRepository.fehlschlagAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -28374,9 +28374,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2773)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2859)",
    "tor": "materialRepository.fehlschlagVerbuchen",
-   "torOrt": "src/modules/material/repository.js:2773",
+   "torOrt": "src/modules/material/repository.js:2859",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
     "wer": "Tim Reuter",
@@ -28411,7 +28411,7 @@
      "porte": "materialRepository.fehlschlagVerbuchen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -28459,9 +28459,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2739)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2825)",
    "tor": "materialRepository.inventarFeld",
-   "torOrt": "src/modules/material/repository.js:2739",
+   "torOrt": "src/modules/material/repository.js:2825",
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
@@ -28496,7 +28496,7 @@
      "porte": "materialRepository.inventarFeld",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -28538,9 +28538,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2740)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2826)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2740",
+   "torOrt": "src/modules/material/repository.js:2826",
    "eingabe": {
     "id": "{id de l'article de test créé par inventarSpeichern (jamais un article semé vt2609-art-*)}",
     "grund": "LAUF 4, essai : article de test supprimé",
@@ -28575,7 +28575,7 @@
      "porte": "materialRepository.inventarLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -28624,9 +28624,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2738)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2824)",
    "tor": "materialRepository.inventarSpeichern",
-   "torOrt": "src/modules/material/repository.js:2738",
+   "torOrt": "src/modules/material/repository.js:2824",
    "eingabe": {
     "name": "VT2609 Testartikel LAUF 4",
     "kategorie": "werkzeug",
@@ -28666,7 +28666,7 @@
      "porte": "materialRepository.inventarSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -28715,9 +28715,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2754)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2840)",
    "tor": "materialRepository.nichtErhaltenMelden",
-   "torOrt": "src/modules/material/repository.js:2754",
+   "torOrt": "src/modules/material/repository.js:2840",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "block": 0,
@@ -28760,7 +28760,7 @@
      "porte": "materialRepository.nichtErhaltenMelden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -28805,9 +28805,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2755)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2841)",
    "tor": "materialRepository.nichtErhaltenZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2755",
+   "torOrt": "src/modules/material/repository.js:2841",
    "eingabe": {
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "LAUF 4, essai : méprise, l'équipement était là",
@@ -28836,7 +28836,7 @@
      "porte": "materialRepository.nichtErhaltenZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -28876,9 +28876,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2776)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2862)",
    "tor": "materialRepository.qrEinzelKategorieSetzen",
-   "torOrt": "src/modules/material/repository.js:2776",
+   "torOrt": "src/modules/material/repository.js:2862",
    "eingabe": {
     "kategorie": "werkzeug",
     "aktiv": true,
@@ -28913,7 +28913,7 @@
      "porte": "materialRepository.qrEinzelKategorieSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -28961,9 +28961,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2779)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2865)",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "torOrt": "src/modules/material/repository.js:2779",
+   "torOrt": "src/modules/material/repository.js:2865",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -29004,7 +29004,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -29053,9 +29053,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2806)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2895)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2806",
+   "torOrt": "src/modules/material/repository.js:2895",
    "eingabe": {
     "id": "{id de la Rückgabe en Prüfung de M03 (3 × VT2609 Absperrmaterial, B01)}",
     "status": "akzeptiert",
@@ -29091,7 +29091,7 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -29140,9 +29140,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2788)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2874)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2788",
+   "torOrt": "src/modules/material/repository.js:2874",
    "eingabe": {
     "id": "{id de la Rückgabe décidée akzeptiert}",
     "status": "abgelehnt",
@@ -29178,7 +29178,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -29226,9 +29226,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2799)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2885)",
    "tor": "materialRepository.stornoAufheben",
-   "torOrt": "src/modules/material/repository.js:2799",
+   "torOrt": "src/modules/material/repository.js:2885",
    "eingabe": {
     "id": "{id de l'Ausgabe stornée 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, rendue par 2026-11-26|material|passage|materialRepository.ausgabeStornieren#kontrolle}",
     "grund": "LAUF 4, essai : mauvaise ligne stornée, la marchandise est bien sur le chantier",
@@ -29265,7 +29265,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -29314,9 +29314,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2765)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2851)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2765",
+   "torOrt": "src/modules/material/repository.js:2851",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "vonBaustelle": "VT2609-B03 Karlsruhe",
@@ -29358,7 +29358,7 @@
      "porte": "materialRepository.transferBuchen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -29406,9 +29406,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2763)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2849)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2763",
+   "torOrt": "src/modules/material/repository.js:2849",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
     "maName": "Camille Perrin",
@@ -29444,7 +29444,7 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -29493,9 +29493,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2747)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2833)",
    "tor": "materialRepository.verbrauchBuchen",
-   "torOrt": "src/modules/material/repository.js:2747",
+   "torOrt": "src/modules/material/repository.js:2833",
    "eingabe": {
     "artikelId": "vt2609-art-verbrauch",
     "name": "VT2609 Verbrauchsmaterial",
@@ -29541,7 +29541,7 @@
      "porte": "materialRepository.verbrauchBuchen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -29586,9 +29586,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2759)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2845)",
    "tor": "materialRepository.verbrauchsartSetzen",
-   "torOrt": "src/modules/material/repository.js:2759",
+   "torOrt": "src/modules/material/repository.js:2845",
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "verbrauchbar",
@@ -29626,7 +29626,7 @@
      "porte": "materialRepository.verbrauchsartSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -29668,9 +29668,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2748)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2834)",
    "tor": "materialRepository.verbrauchZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2748",
+   "torOrt": "src/modules/material/repository.js:2834",
    "eingabe": {
     "id": "{id du Verbrauch confirmé par verbrauchBuchen}",
     "grund": "LAUF 4, essai : Verbrauch confirmé par erreur",
@@ -29707,7 +29707,7 @@
      "porte": "materialRepository.verbrauchZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -29749,9 +29749,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2801)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2887)",
    "tor": "materialRepository.verlustBuchen",
-   "torOrt": "src/modules/material/repository.js:2801",
+   "torOrt": "src/modules/material/repository.js:2887",
    "eingabe": {
     "artikelId": "vt2609-art-funk",
     "art": "verlust",
@@ -29793,7 +29793,7 @@
      "porte": "materialRepository.verlustBuchen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -29834,7 +29834,7 @@
    }
   },
   {
-   "id": "2026-11-30|material|recht-entzogen|materialRepository.vorschlagEntscheiden#kontrolle",
+   "id": "2026-11-30|material|recht-entzogen|materialRepository.verlustFeststellen#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T20:30",
    "akteur": {
@@ -29842,9 +29842,183 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2777)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustFeststellen (src/modules/material/repository.js:2889)",
+   "tor": "materialRepository.verlustFeststellen",
+   "torOrt": "src/modules/material/repository.js:2889",
+   "eingabe": {
+    "artikelId": "vt2609-art-signal",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "menge": 1,
+    "grund": "LAUF 4, essai : une Signalleuchte manque au recomptage, la Baustelle est déjà fermée",
+    "wer": "Tim Reuter",
+    "rolle": "material",
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "matverfolgung",
+     "anker": "material-verlust-melden",
+     "ort": "QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden »)"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "materialRepository.verlustFeststellen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/material/repository.js:2904",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "material",
+     "bereich": "material"
+    }
+   ],
+   "deckt": [
+    "kontrolle:materialRepository.verlustFeststellen|LIVE RIGHT REMOVED",
+    "tor:materialRepository.verlustFeststellen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Tim Reuter, droit retiré dans la même session, tente materialRepository.verlustFeststellen : refus",
+   "rezept": {
+    "schirm": "matverfolgung",
+    "anker": [
+     "material-verlust-melden"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
+   },
+   "funktion": [
+    "BE|material|material-verlust-melden"
+   ],
+   "nach": [
+    "2026-11-30|master|rechte-entzug|material|material#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
+  },
+  {
+   "id": "2026-11-30|material|recht-entzogen|materialRepository.verlustNachtraeglichStornieren#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T20:30",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustNachtraeglichStornieren (src/modules/material/repository.js:2890)",
+   "tor": "materialRepository.verlustNachtraeglichStornieren",
+   "torOrt": "src/modules/material/repository.js:2890",
+   "eingabe": {
+    "id": "{id du Verlust nachträglich de Tim Reuter du 26.11 : 1 × Signalleuchte, VT2609-B03 Karlsruhe}",
+    "wer": "Tim Reuter",
+    "grund": "LAUF 4, essai : la Signalleuchte a été retrouvée, perte stornée",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "matverfolgung",
+     "anker": "material-verlust-storno",
+     "ort": "QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "materialRepository.verlustNachtraeglichStornieren",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/material/repository.js:2904",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "material",
+     "bereich": "material"
+    }
+   ],
+   "deckt": [
+    "kontrolle:materialRepository.verlustNachtraeglichStornieren|LIVE RIGHT REMOVED",
+    "tor:materialRepository.verlustNachtraeglichStornieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Tim Reuter, droit retiré dans la même session, tente materialRepository.verlustNachtraeglichStornieren : refus",
+   "rezept": {
+    "schirm": "matverfolgung",
+    "anker": [
+     "material-verlust-storno"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:115 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+   },
+   "funktion": [
+    "BE|material|material-verlust-melden"
+   ],
+   "nach": [
+    "2026-11-30|master|rechte-entzug|material|material#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
+  },
+  {
+   "id": "2026-11-30|material|recht-entzogen|materialRepository.vorschlagEntscheiden#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T20:31",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2863)",
    "tor": "materialRepository.vorschlagEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2777",
+   "torOrt": "src/modules/material/repository.js:2863",
    "eingabe": {
     "vorschlag": {
      "key": "nachbestellen|vt2609-art-atws",
@@ -29887,7 +30061,7 @@
      "porte": "materialRepository.vorschlagEntscheiden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -29929,7 +30103,7 @@
   {
    "id": "2026-11-30|master|rechte-rueckgabe|material|material#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:30",
+   "uhr": "2026-11-30T20:31",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -30002,13 +30176,15 @@
     "2026-11-30|material|recht-entzogen|materialRepository.verbrauchsartSetzen#kontrolle",
     "2026-11-30|material|recht-entzogen|materialRepository.verbrauchZuruecknehmen#kontrolle",
     "2026-11-30|material|recht-entzogen|materialRepository.verlustBuchen#kontrolle",
+    "2026-11-30|material|recht-entzogen|materialRepository.verlustFeststellen#kontrolle",
+    "2026-11-30|material|recht-entzogen|materialRepository.verlustNachtraeglichStornieren#kontrolle",
     "2026-11-30|material|recht-entzogen|materialRepository.vorschlagEntscheiden#kontrolle"
    ]
   },
   {
    "id": "2026-11-30|master|rechte-entzug|verlauf|teamleiter#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:31",
+   "uhr": "2026-11-30T20:32",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -30058,7 +30234,7 @@
   {
    "id": "2026-11-30|teamleiter|recht-entzogen|verlaufRepository.richtigstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:31",
+   "uhr": "2026-11-30T20:32",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -30145,7 +30321,7 @@
   {
    "id": "2026-11-30|master|rechte-rueckgabe|verlauf|teamleiter#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:32",
+   "uhr": "2026-11-30T20:33",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -30198,7 +30374,7 @@
   {
    "id": "2026-11-30|lohn|ohne-grund|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:32",
+   "uhr": "2026-11-30T20:33",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -30276,7 +30452,7 @@
   {
    "id": "2026-11-30|lohn|passage|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:33",
+   "uhr": "2026-11-30T20:34",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -30480,7 +30656,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:33",
+   "uhr": "2026-11-30T20:34",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -30570,7 +30746,7 @@
   {
    "id": "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:34",
+   "uhr": "2026-11-30T20:35",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -30671,7 +30847,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-grund|fahrgemeinschaftenRepository.ablehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:34",
+   "uhr": "2026-11-30T20:35",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -30763,7 +30939,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|fahrgemeinschaftenRepository.ablehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:35",
+   "uhr": "2026-11-30T20:36",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -30876,7 +31052,7 @@
   {
    "id": "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:35",
+   "uhr": "2026-11-30T20:36",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -30995,7 +31171,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-grund|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:36",
+   "uhr": "2026-11-30T20:37",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -31070,7 +31246,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:36",
+   "uhr": "2026-11-30T20:37",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -31157,7 +31333,7 @@
   {
    "id": "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:37",
+   "uhr": "2026-11-30T20:38",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -31255,7 +31431,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-grund|fuhrparkRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:37",
+   "uhr": "2026-11-30T20:38",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -31330,7 +31506,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|fuhrparkRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:38",
+   "uhr": "2026-11-30T20:39",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -31417,7 +31593,7 @@
   {
    "id": "2026-11-30|gf|veraltet|fuhrparkRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:38",
+   "uhr": "2026-11-30T20:39",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -31511,7 +31687,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-grund|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:39",
+   "uhr": "2026-11-30T20:40",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -31585,7 +31761,7 @@
   {
    "id": "2026-11-30|fuhrpark|passage|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:39",
+   "uhr": "2026-11-30T20:40",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -31744,7 +31920,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|falscher-akteur|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:40",
+   "uhr": "2026-11-30T20:41",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -31830,7 +32006,7 @@
   {
    "id": "2026-11-30|gf|veraltet|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:40",
+   "uhr": "2026-11-30T20:41",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -31923,7 +32099,7 @@
   {
    "id": "2026-11-30|lohn|ohne-g5|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:41",
+   "uhr": "2026-11-30T20:42",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -31987,7 +32163,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:41",
+   "uhr": "2026-11-30T20:42",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -32074,7 +32250,7 @@
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:42",
+   "uhr": "2026-11-30T20:43",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -32172,7 +32348,7 @@
   {
    "id": "2026-11-30|lohn|ohne-grund|kraftstoffRepository.lohnabzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:42",
+   "uhr": "2026-11-30T20:43",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -32249,7 +32425,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.lohnabzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:43",
+   "uhr": "2026-11-30T20:44",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -32338,7 +32514,7 @@
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:43",
+   "uhr": "2026-11-30T20:44",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -32438,7 +32614,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-grund|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:44",
+   "uhr": "2026-11-30T20:45",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -32504,7 +32680,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1436 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -32513,7 +32689,7 @@
   {
    "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:44",
+   "uhr": "2026-11-30T20:45",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -32655,7 +32831,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1436 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -32668,7 +32844,7 @@
   {
    "id": "2026-11-30|statistiker|falscher-akteur|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:45",
+   "uhr": "2026-11-30T20:46",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -32736,7 +32912,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1436 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -32755,7 +32931,7 @@
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:45",
+   "uhr": "2026-11-30T20:46",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -32837,7 +33013,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1436 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -32849,7 +33025,7 @@
   {
    "id": "2026-11-30|lnb|ohne-grund|lnManagementRepository.dateiLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:46",
+   "uhr": "2026-11-30T20:47",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -32924,7 +33100,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -32933,7 +33109,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|lnManagementRepository.dateiLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:46",
+   "uhr": "2026-11-30T20:47",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -33010,7 +33186,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -33029,7 +33205,7 @@
   {
    "id": "2026-11-30|gf|veraltet|lnManagementRepository.dateiLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:47",
+   "uhr": "2026-11-30T20:48",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33120,7 +33296,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -33132,15 +33308,15 @@
   {
    "id": "2026-11-30|material|ohne-grund|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:47",
+   "uhr": "2026-11-30T20:48",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2772)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2858)",
    "tor": "materialRepository.ausgabeStornieren",
-   "torOrt": "src/modules/material/repository.js:2772",
+   "torOrt": "src/modules/material/repository.js:2858",
    "eingabe": {
     "id": "{id de l'Ausgabe 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, posée par 2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle}",
     "wer": "Tim Reuter",
@@ -33211,15 +33387,15 @@
   {
    "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:48",
+   "uhr": "2026-11-30T20:49",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2772)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2858)",
    "tor": "materialRepository.ausgabeStornieren",
-   "torOrt": "src/modules/material/repository.js:2772",
+   "torOrt": "src/modules/material/repository.js:2858",
    "eingabe": {
     "id": "{id de l'Ausgabe 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, posée par 2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle}",
     "wer": "Marco Lenz",
@@ -33254,7 +33430,7 @@
      "porte": "materialRepository.ausgabeStornieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
@@ -33300,15 +33476,15 @@
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:48",
+   "uhr": "2026-11-30T20:49",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2772)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2858)",
    "tor": "materialRepository.ausgabeStornieren",
-   "torOrt": "src/modules/material/repository.js:2772",
+   "torOrt": "src/modules/material/repository.js:2858",
    "eingabe": {
     "id": "{id de l'Ausgabe a08}",
     "wer": "Bettina Rau",
@@ -33395,15 +33571,15 @@
   {
    "id": "2026-11-30|material|ohne-grund|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:49",
+   "uhr": "2026-11-30T20:50",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2740)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2826)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2740",
+   "torOrt": "src/modules/material/repository.js:2826",
    "eingabe": {
     "id": "{id de l'article de test créé par inventarSpeichern (jamais un article semé vt2609-art-*)}",
     "grund": "",
@@ -33473,15 +33649,15 @@
   {
    "id": "2026-11-30|material|passage|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:49",
+   "uhr": "2026-11-30T20:50",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2740)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2826)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2740",
+   "torOrt": "src/modules/material/repository.js:2826",
    "eingabe": {
     "id": "{id de l'article de test créé par inventarSpeichern (jamais un article semé vt2609-art-*)}",
     "grund": "LAUF 4, essai : article de test supprimé",
@@ -33541,7 +33717,7 @@
      "porte": "materialRepository.inventarLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33643,15 +33819,15 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:50",
+   "uhr": "2026-11-30T20:51",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2740)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2826)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2740",
+   "torOrt": "src/modules/material/repository.js:2826",
    "eingabe": {
     "id": "{id de l'article de test créé par inventarSpeichern (jamais un article semé vt2609-art-*)}",
     "grund": "LAUF 4, essai : article de test supprimé",
@@ -33686,7 +33862,7 @@
      "porte": "materialRepository.inventarLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben",
@@ -33731,15 +33907,15 @@
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:50",
+   "uhr": "2026-11-30T20:51",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2740)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2826)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2740",
+   "torOrt": "src/modules/material/repository.js:2826",
    "eingabe": {
     "id": "{id d'un second article de test}",
     "grund": "LAUF 4, essai : second onglet, second article",
@@ -33825,7 +34001,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-grund|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:51",
+   "uhr": "2026-11-30T20:52",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -33893,7 +34069,7 @@
   {
    "id": "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:51",
+   "uhr": "2026-11-30T20:52",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -34047,7 +34223,7 @@
   {
    "id": "2026-11-30|einsatzleiter|falscher-akteur|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:52",
+   "uhr": "2026-11-30T20:53",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -34127,7 +34303,7 @@
   {
    "id": "2026-11-30|mitarbeiter|veraltet|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:52",
+   "uhr": "2026-11-30T20:53",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -34222,7 +34398,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-grund|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:53",
+   "uhr": "2026-11-30T20:54",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -34284,7 +34460,7 @@
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:53",
+   "uhr": "2026-11-30T20:54",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -34441,7 +34617,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:54",
+   "uhr": "2026-11-30T20:55",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -34513,7 +34689,7 @@
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:54",
+   "uhr": "2026-11-30T20:55",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -34585,7 +34761,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-grund|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:55",
+   "uhr": "2026-11-30T20:56",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -34647,7 +34823,7 @@
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:55",
+   "uhr": "2026-11-30T20:56",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -34805,7 +34981,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:56",
+   "uhr": "2026-11-30T20:57",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -34877,7 +35053,7 @@
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:56",
+   "uhr": "2026-11-30T20:57",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -34949,7 +35125,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-grund|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:57",
+   "uhr": "2026-11-30T20:58",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -35011,7 +35187,7 @@
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:57",
+   "uhr": "2026-11-30T20:58",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -35168,7 +35344,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:58",
+   "uhr": "2026-11-30T20:59",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -35240,7 +35416,7 @@
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:58",
+   "uhr": "2026-11-30T20:59",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35312,7 +35488,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-grund|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:59",
+   "uhr": "2026-11-30T21:00",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -35392,7 +35568,7 @@
   {
    "id": "2026-11-30|statistiker|passage|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:59",
+   "uhr": "2026-11-30T21:00",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -35564,7 +35740,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:00",
+   "uhr": "2026-11-30T21:01",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -35656,7 +35832,7 @@
   {
    "id": "2026-11-30|gf|veraltet|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:00",
+   "uhr": "2026-11-30T21:01",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35762,7 +35938,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-grund|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:01",
+   "uhr": "2026-11-30T21:02",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -35840,7 +36016,7 @@
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:01",
+   "uhr": "2026-11-30T21:02",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -36031,7 +36207,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:02",
+   "uhr": "2026-11-30T21:03",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -36119,7 +36295,7 @@
   {
    "id": "2026-11-30|gf|veraltet|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:02",
+   "uhr": "2026-11-30T21:03",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -36218,7 +36394,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-grund|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:03",
+   "uhr": "2026-11-30T21:04",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -36296,7 +36472,7 @@
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:03",
+   "uhr": "2026-11-30T21:04",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -36475,7 +36651,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:04",
+   "uhr": "2026-11-30T21:05",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -36563,7 +36739,7 @@
   {
    "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:04",
+   "uhr": "2026-11-30T21:05",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -36658,7 +36834,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-grund|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:05",
+   "uhr": "2026-11-30T21:06",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -36736,7 +36912,7 @@
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:05",
+   "uhr": "2026-11-30T21:06",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -36899,7 +37075,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:06",
+   "uhr": "2026-11-30T21:07",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -36989,7 +37165,7 @@
   {
    "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:06",
+   "uhr": "2026-11-30T21:07",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -37086,7 +37262,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-grund|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:07",
+   "uhr": "2026-11-30T21:08",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -37161,7 +37337,7 @@
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:07",
+   "uhr": "2026-11-30T21:08",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -37331,7 +37507,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:08",
+   "uhr": "2026-11-30T21:09",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -37418,7 +37594,7 @@
   {
    "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:08",
+   "uhr": "2026-11-30T21:09",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -37512,7 +37688,7 @@
   {
    "id": "2026-11-30|teamleiter|ohne-grund|verlaufRepository.richtigstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:09",
+   "uhr": "2026-11-30T21:10",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -37589,7 +37765,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|verlaufRepository.richtigstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:09",
+   "uhr": "2026-11-30T21:10",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -37678,7 +37854,7 @@
   {
    "id": "2026-11-30|teamleiter|ohne-s3|verlaufRepository.richtigstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:10",
+   "uhr": "2026-11-30T21:11",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -37755,7 +37931,7 @@
   {
    "id": "2026-11-30|gf|ohne-grund|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:10",
+   "uhr": "2026-11-30T21:11",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -37831,7 +38007,7 @@
   {
    "id": "2026-11-30|gf|passage|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:11",
+   "uhr": "2026-11-30T21:12",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -37993,7 +38169,7 @@
   {
    "id": "2026-11-30|lohn|falscher-akteur|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:11",
+   "uhr": "2026-11-30T21:12",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -38081,7 +38257,7 @@
   {
    "id": "2026-11-30|verwaltung|veraltet|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:12",
+   "uhr": "2026-11-30T21:13",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -38176,7 +38352,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-grund|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:12",
+   "uhr": "2026-11-30T21:13",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -38251,7 +38427,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:13",
+   "uhr": "2026-11-30T21:14",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -38338,7 +38514,7 @@
   {
    "id": "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:13",
+   "uhr": "2026-11-30T21:14",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -38436,7 +38612,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-grund|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:14",
+   "uhr": "2026-11-30T21:15",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -38505,7 +38681,7 @@
   {
    "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:14",
+   "uhr": "2026-11-30T21:15",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -38650,7 +38826,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:15",
+   "uhr": "2026-11-30T21:16",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -38740,7 +38916,7 @@
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:15",
+   "uhr": "2026-11-30T21:16",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -38840,7 +39016,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|lnManagementRepository.dateiWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:16",
+   "uhr": "2026-11-30T21:17",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -38924,7 +39100,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -38943,7 +39119,7 @@
   {
    "id": "2026-11-30|gf|veraltet|lnManagementRepository.dateiWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:16",
+   "uhr": "2026-11-30T21:17",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -39041,7 +39217,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -39053,15 +39229,15 @@
   {
    "id": "2026-11-30|material|ohne-grund|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:17",
+   "uhr": "2026-11-30T21:18",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2799)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2885)",
    "tor": "materialRepository.stornoAufheben",
-   "torOrt": "src/modules/material/repository.js:2799",
+   "torOrt": "src/modules/material/repository.js:2885",
    "eingabe": {
     "id": "{id de l'Ausgabe stornée 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, rendue par 2026-11-26|material|passage|materialRepository.ausgabeStornieren#kontrolle}",
     "grund": "",
@@ -39133,15 +39309,15 @@
   {
    "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:17",
+   "uhr": "2026-11-30T21:18",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2799)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2885)",
    "tor": "materialRepository.stornoAufheben",
-   "torOrt": "src/modules/material/repository.js:2799",
+   "torOrt": "src/modules/material/repository.js:2885",
    "eingabe": {
     "id": "{id de l'Ausgabe stornée 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, rendue par 2026-11-26|material|passage|materialRepository.ausgabeStornieren#kontrolle}",
     "grund": "LAUF 4, essai : mauvaise ligne stornée, la marchandise est bien sur le chantier",
@@ -39178,7 +39354,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
@@ -39223,15 +39399,15 @@
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:18",
+   "uhr": "2026-11-30T21:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2799)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2885)",
    "tor": "materialRepository.stornoAufheben",
-   "torOrt": "src/modules/material/repository.js:2799",
+   "torOrt": "src/modules/material/repository.js:2885",
    "eingabe": {
     "id": "{id de l'Ausgabe stornée}",
     "grund": "LAUF 4, essai : second onglet, même levée",
@@ -39319,7 +39495,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-grund|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:18",
+   "uhr": "2026-11-30T21:19",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -39397,7 +39573,7 @@
   {
    "id": "2026-11-30|mitarbeiter|passage|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:19",
+   "uhr": "2026-11-30T21:20",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -39549,7 +39725,7 @@
   {
    "id": "2026-11-30|mitarbeiter|falscher-akteur|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:19",
+   "uhr": "2026-11-30T21:20",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m02"
@@ -39641,7 +39817,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-s3|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:20",
+   "uhr": "2026-11-30T21:21",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -39719,7 +39895,7 @@
   {
    "id": "2026-11-30|einsatzleiter|ohne-r2|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:20",
+   "uhr": "2026-11-30T21:21",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -39803,7 +39979,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.aendern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:21",
+   "uhr": "2026-11-30T21:22",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -39894,7 +40070,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:21",
+   "uhr": "2026-11-30T21:22",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -39970,7 +40146,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-r2|fuhrparkRepository.einstellungenSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:22",
+   "uhr": "2026-11-30T21:23",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -40045,7 +40221,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-r2|fuhrparkRepository.zuordnungPeriodeBearbeiten#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:22",
+   "uhr": "2026-11-30T21:23",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -40128,7 +40304,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-r2|fuhrparkRepository.zuordnungPeriodeSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:23",
+   "uhr": "2026-11-30T21:24",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -40217,7 +40393,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.ausgabeKlassieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:23",
+   "uhr": "2026-11-30T21:24",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -40302,7 +40478,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:24",
+   "uhr": "2026-11-30T21:25",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -40390,7 +40566,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.wegToleranzSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:24",
+   "uhr": "2026-11-30T21:25",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -40471,7 +40647,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.wochenBegruendungSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:25",
+   "uhr": "2026-11-30T21:26",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -40556,7 +40732,7 @@
   {
    "id": "2026-11-30|lohn|ohne-r2|lohnRepository.konfigSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:25",
+   "uhr": "2026-11-30T21:26",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -40641,7 +40817,7 @@
   {
    "id": "2026-11-30|lohn|ohne-r2|lohnRepository.nachweisErzeugt#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:26",
+   "uhr": "2026-11-30T21:27",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -40717,7 +40893,7 @@
   {
    "id": "2026-11-30|lohn|ohne-r2|lohnRepository.vmaRegelSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:26",
+   "uhr": "2026-11-30T21:27",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -40806,15 +40982,15 @@
   {
    "id": "2026-11-30|material|ohne-r2|materialRepository.inventarFeld#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:27",
+   "uhr": "2026-11-30T21:28",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2739)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2825)",
    "tor": "materialRepository.inventarFeld",
-   "torOrt": "src/modules/material/repository.js:2739",
+   "torOrt": "src/modules/material/repository.js:2825",
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
@@ -40885,15 +41061,15 @@
   {
    "id": "2026-11-30|material|ohne-r2|materialRepository.vorschlagEntscheiden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:27",
+   "uhr": "2026-11-30T21:28",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2777)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2863)",
    "tor": "materialRepository.vorschlagEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2777",
+   "torOrt": "src/modules/material/repository.js:2863",
    "eingabe": {
     "vorschlag": {
      "key": "nachbestellen|vt2609-art-atws",
@@ -40986,7 +41162,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-r2|notificationsRepository.markGelesen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:28",
+   "uhr": "2026-11-30T21:29",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -41068,7 +41244,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-r2|notificationsRepository.raeumeAuf#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:28",
+   "uhr": "2026-11-30T21:29",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -41139,7 +41315,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-r2|statistikRepository.zuordnungSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:29",
+   "uhr": "2026-11-30T21:30",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -41227,7 +41403,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r2|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:29",
+   "uhr": "2026-11-30T21:30",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -41315,7 +41491,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r2|unterkunftRegelnRepository.setzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:30",
+   "uhr": "2026-11-30T21:31",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -41402,7 +41578,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r2|unterkunftVertragRepository.aendern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:30",
+   "uhr": "2026-11-30T21:31",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -41471,7 +41647,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r0|unterkunftVertragRepository.stornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:31",
+   "uhr": "2026-11-30T21:32",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -41543,7 +41719,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r2|unterkunftZahlungRepository.erfassen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:31",
+   "uhr": "2026-11-30T21:32",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -41638,7 +41814,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.fahrerWechseln#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:32",
+   "uhr": "2026-11-30T21:33",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -41722,7 +41898,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r0|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:32",
+   "uhr": "2026-11-30T21:33",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -41786,7 +41962,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1436 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -41803,7 +41979,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-r2|notificationsRepository.bestaetigen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:33",
+   "uhr": "2026-11-30T21:34",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -41885,7 +42061,7 @@
   {
    "id": "2026-11-30|gf|ohne-r0|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:33",
+   "uhr": "2026-11-30T21:34",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -41967,7 +42143,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r0|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:34",
+   "uhr": "2026-11-30T21:35",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -42042,7 +42218,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-r2|notificationsRepository.markUngelesen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:34",
+   "uhr": "2026-11-30T21:35",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -42125,15 +42301,15 @@
   {
    "id": "2026-11-30|material|rueckweg|materialRepository.transferBuchen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:35",
+   "uhr": "2026-11-30T21:36",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2765)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2851)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2765",
+   "torOrt": "src/modules/material/repository.js:2851",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "vonBaustelle": "VT2609-B05 Darmstadt",
@@ -42200,7 +42376,7 @@
   {
    "id": "2026-11-30|unterkunft|rueckweg|unterkunftVertragRepository.anlegen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:35",
+   "uhr": "2026-11-30T21:36",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42269,7 +42445,7 @@
   {
    "id": "2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.planen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:36",
+   "uhr": "2026-11-30T21:37",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"

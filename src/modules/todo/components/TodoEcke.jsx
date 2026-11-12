@@ -868,7 +868,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           <div className="kf-lt-betraege" style={{ marginBottom: 10 }}>
             <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("offen")}</span><b>{zus.offen}</b></div>
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("überfällig")}</span>
-              <b style={{ color: zus.ueberfaellig ? "var(--rot,#b3261e)" : undefined }}>{zus.ueberfaellig}</b></div>
+              <b style={{ color: zus.ueberfaellig ? "var(--st-gefahr)" : undefined }}>{zus.ueberfaellig}</b></div>
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("kritisch")}</span><b>{zus.kritisch}</b></div>
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("erledigt")}</span><b>{zus.erledigt}</b></div>
           </div>
