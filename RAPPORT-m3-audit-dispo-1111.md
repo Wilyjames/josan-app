@@ -11,7 +11,7 @@ Plus aucun navigateur, aucun vite, aucun vitest, aucun Playwright ne tourne sur 
 
 Ce qui est prêt et n'attend que le feu vert :
 1. base d'audit montée (worktree local `@a9909c2fb9` + `PATCH-App.jsx-has-invalidation.diff` appliqué dans l'arbre) ;
-2. sonde partagée reprise `@444a8ce680` **et corrigée** (identité stable des onglets, § « Correction de sonde ») ;
+2. sonde partagée reprise `@71a27ead9a` (avec l'abri commun) **et corrigée** (identité stable des onglets, § « Correction de sonde ») ;
 3. pilote de modales écrit et vérifié syntaxiquement (§ « Pilote de modales ») ;
 4. liste des écrans, des onglets et des modales candidates établie **depuis le code** (§ « Inventaire »).
 
@@ -30,7 +30,11 @@ Cette machine porte les **vraies** clés Supabase dans son environnement — nom
 `SUPABASE_ACCESS_TOKEN`. Ni `VITE_SUPABASE_URL`, ni `VITE_SUPABASE_KEY`, ni `VITE_SUPABASE_ANON_KEY` n'y sont posées : `src/supabase.js`
 retombe donc sur l'adresse de prod cuite si on ne force rien. vite lit cet environnement.
 
-1. **Sonde** : reprise `@444a8ce680`. Elle force les 7 variables Supabase à `http://127.0.0.1:9` / `bidon` AVANT `createServer`,
+0. **Abri commun** (ordre du chef, 06:29Z) : tous les instruments navigateur de `scripts/m3-css` passent désormais par
+   `abri.mjs` (`origin/m3/css-balayage-1111` @71a27ead9a) — `pruefe(server)` après `listen()`, `abriter(ctx, fremd)`
+   **avant** `newPage`. Mon pilote de modales l'importe (il ne recopie plus les gardes), et ma sonde est celle de
+   @71a27ead9a **plus** la correction des onglets. `foto.mjs` durci repris aussi.
+1. **Sonde** : reprise `@444a8ce680`, puis `@71a27ead9a`. Elle force les 7 variables Supabase à `http://127.0.0.1:9` / `bidon` AVANT `createServer`,
    retire `SUPABASE_ACCESS_TOKEN`, et s'arrête (code 3) si vite a lu une vraie adresse. Première ligne attendue :
    « clés bidon vérifiées » ; dernière ligne attendue : « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) ».
 2. **Tout autre processus** (pilote de modales, `foto.mjs`, vitest, build) se lance sous :
@@ -74,10 +78,14 @@ onglets-là gardent une clef distincte par semaine. Deux onglets de même étiqu
 
 **Preuve** : au lancement 3 la sonde corrigée écrit `lage›Heute` et `lage›Diese Woche` — sans compteur, sans doublon.
 
-Diff complet (sur `scripts/m3-css/sonde.mjs` @444a8ce680) :
+Diff COMPLET, tel que `diff -u` le rend, de `scripts/m3-css/sonde.mjs` **contre @444a8ce680** :
 
 ```diff
-@@ bloc --onglets de lauf() @@
+--- a/scripts/m3-css/sonde.mjs   (origin/m3/css-balayage-1111 @444a8ce680)
++++ b/scripts/m3-css/sonde.mjs   (correction M3.audit-dispo)
+@@ -127,22 +127,43 @@
+   const neu = async () => { try { await ctx.close(); } catch { /* déjà fermé */ } ({ ctx, page } = await oeffnen(profil, theme, touch)); };
+   // --onglets : les onglets internes de l'écran ([role=tab] hors menu latéral et barre MA), un par un → case « écran›onglet »
    const ONGLETS_SEL = '[role="tab"]:not(.side *):not([data-anker^="ma-tab-"])';
 +  // 12.11 (M3.audit-dispo) — L'IDENTITÉ D'UN ONGLET N'EST PAS SON TEXTE PEINT. Beaucoup d'onglets portent un
 +  // COMPTEUR VIVANT dans un <span> (sm-chip, dc-zahl…) : « Heute5 » devient « Heute6 » dès que les données
@@ -87,7 +95,11 @@ Diff complet (sur `scripts/m3-css/sonde.mjs` @444a8ce680) :
 +  // l'ÉTIQUETTE (texte sans le compteur) sert à le nommer. Aucun chiffre n'est retiré d'un libellé qui n'a pas
 +  // de puce de compteur (« KW 45 » reste « KW 45 »).
    for (const view of views) {
-     ...
+     const fait = new Set();
+     let onglets = [];
+     try {
+       await page.setViewportSize({ width: basisB, height: 900 });
+       if (!(await gehe(page, profil, view))) { for (const breite of breiten) schreib.write(JSON.stringify({ profil, theme, view, breite, touch, fehler: "introuvable" }) + "\n"); continue; }
 -      if (ONGLETS) onglets = await page.evaluate((sel) => [...new Set([...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30)).filter(Boolean))], ONGLETS_SEL);
 +      if (ONGLETS) onglets = await page.evaluate((sel) => {
 +        const CHIP = "[class*='chip'],[class*='badge'],[class*='zaehler'],[class*='zahl'],[class*='pill'],[class*='count'],sup";
@@ -103,15 +115,81 @@ Diff complet (sur `scripts/m3-css/sonde.mjs` @444a8ce680) :
      for (const o of onglets) {
 -      const name = `${view}›${o}`;
 +      const name = `${view}›${o.n}`;
-       ...
+       const f2 = new Set();
+       try {
+         await page.setViewportSize({ width: basisB, height: 900 });
+         if (!(await gehe(page, profil, view))) throw new Error("écran introuvable");
 -        const ok = await page.evaluate(([sel, o]) => { const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30) === o); if (!el) return false; el.click(); return true; }, [ONGLETS_SEL, o]);
 +        const ok = await page.evaluate(([sel, k]) => {
-+          /* mêmes CHIP / etikett / clef qu'au-dessus */
++          const CHIP = "[class*='chip'],[class*='badge'],[class*='zaehler'],[class*='zahl'],[class*='pill'],[class*='count'],sup";
++          const etikett = (e) => { const voll = (e.textContent || "").replace(/\s+/g, " ").trim(); const c = e.cloneNode(true); let ote = false; for (const x of c.querySelectorAll(CHIP)) { x.remove(); ote = true; } const t = ote ? (c.textContent || "").replace(/\s+/g, " ").trim() : voll; return (t || e.getAttribute("aria-label") || voll).replace(/\s+/g, " ").trim().slice(0, 30); };
++          const clef = (e) => { const a = e.getAttribute("data-anker") || e.getAttribute("data-testid") || e.getAttribute("data-a") || ""; const d = e.getAttribute("data-horizont") || e.getAttribute("data-stapel") || e.getAttribute("data-v") || e.getAttribute("data-gruppe") || e.getAttribute("data-periode") || e.getAttribute("data-woche") || e.getAttribute("data-code") || ""; return (a || d) ? a + "|" + d : "txt|" + etikett(e); };
 +          const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && clef(e) === k);
 +          if (!el) return false; el.click(); return true;
 +        }, [ONGLETS_SEL, o.k]);
          if (!ok) throw new Error("onglet introuvable");
+         await page.waitForTimeout(700);
+         await messeAlle(name, f2);
 ```
+
+Le bloc des onglets n'a pas bougé dans l'abri commun : contre **@71a27ead9a** le diff est le même au caractère
+près, seul l'en-tête de position change (`@@ -113,22 +113,43 @@` au lieu de `@@ -127,22 +127,43 @@` — les
+14 lignes que `abri.mjs` a retirées du haut du fichier). Il s'applique donc tel quel sur la tête courante :
+
+```diff
+--- a/scripts/m3-css/sonde.mjs   (origin/m3/css-balayage-1111 @71a27ead9a)
++++ b/scripts/m3-css/sonde.mjs   (correction M3.audit-dispo)
+@@ -113,22 +113,43 @@
+   const neu = async () => { try { await ctx.close(); } catch { /* déjà fermé */ } ({ ctx, page } = await oeffnen(profil, theme, touch)); };
+   // --onglets : les onglets internes de l'écran ([role=tab] hors menu latéral et barre MA), un par un → case « écran›onglet »
+   const ONGLETS_SEL = '[role="tab"]:not(.side *):not([data-anker^="ma-tab-"])';
++  // 12.11 (M3.audit-dispo) — L'IDENTITÉ D'UN ONGLET N'EST PAS SON TEXTE PEINT. Beaucoup d'onglets portent un
++  // COMPTEUR VIVANT dans un <span> (sm-chip, dc-zahl…) : « Heute5 » devient « Heute6 » dès que les données
++  // arrivent. Pris dans le nom, ce chiffre DÉDOUBLE la case (lage›Heute5 ET lage›Heute6, chacune à moitié
++  // mesurée) et rend l'onglet introuvable à la reprise (« onglet introuvable », 34 cases perdues au 1er essai).
++  // On sépare donc : la CLEF (data-anker + clef de données, le texte seulement à défaut) sert à le retrouver,
++  // l'ÉTIQUETTE (texte sans le compteur) sert à le nommer. Aucun chiffre n'est retiré d'un libellé qui n'a pas
++  // de puce de compteur (« KW 45 » reste « KW 45 »).
+   for (const view of views) {
+     const fait = new Set();
+     let onglets = [];
+     try {
+       await page.setViewportSize({ width: basisB, height: 900 });
+       if (!(await gehe(page, profil, view))) { for (const breite of breiten) schreib.write(JSON.stringify({ profil, theme, view, breite, touch, fehler: "introuvable" }) + "\n"); continue; }
+-      if (ONGLETS) onglets = await page.evaluate((sel) => [...new Set([...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30)).filter(Boolean))], ONGLETS_SEL);
++      if (ONGLETS) onglets = await page.evaluate((sel) => {
++        const CHIP = "[class*='chip'],[class*='badge'],[class*='zaehler'],[class*='zahl'],[class*='pill'],[class*='count'],sup";
++        const etikett = (e) => { const voll = (e.textContent || "").replace(/\s+/g, " ").trim(); const c = e.cloneNode(true); let ote = false; for (const x of c.querySelectorAll(CHIP)) { x.remove(); ote = true; } const t = ote ? (c.textContent || "").replace(/\s+/g, " ").trim() : voll; return (t || e.getAttribute("aria-label") || voll).replace(/\s+/g, " ").trim().slice(0, 30); };
++        const clef = (e) => { const a = e.getAttribute("data-anker") || e.getAttribute("data-testid") || e.getAttribute("data-a") || ""; const d = e.getAttribute("data-horizont") || e.getAttribute("data-stapel") || e.getAttribute("data-v") || e.getAttribute("data-gruppe") || e.getAttribute("data-periode") || e.getAttribute("data-woche") || e.getAttribute("data-code") || ""; return (a || d) ? a + "|" + d : "txt|" + etikett(e); };
++        const vu = new Set(), out = [];
++        for (const e of document.querySelectorAll(sel)) { if (!e.getClientRects().length) continue; const k = clef(e), n = etikett(e); if (!n || vu.has(k)) continue; vu.add(k); out.push({ k, n }); }
++        const zahl = {}; for (const o of out) { zahl[o.n] = (zahl[o.n] || 0) + 1; if (zahl[o.n] > 1) o.n += " #" + zahl[o.n]; }
++        return out;
++      }, ONGLETS_SEL);
+       await messeAlle(view, fait);
+     } catch (e) { fehlt(view, fait, e); await neu(); }
+     for (const o of onglets) {
+-      const name = `${view}›${o}`;
++      const name = `${view}›${o.n}`;
+       const f2 = new Set();
+       try {
+         await page.setViewportSize({ width: basisB, height: 900 });
+         if (!(await gehe(page, profil, view))) throw new Error("écran introuvable");
+-        const ok = await page.evaluate(([sel, o]) => { const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30) === o); if (!el) return false; el.click(); return true; }, [ONGLETS_SEL, o]);
++        const ok = await page.evaluate(([sel, k]) => {
++          const CHIP = "[class*='chip'],[class*='badge'],[class*='zaehler'],[class*='zahl'],[class*='pill'],[class*='count'],sup";
++          const etikett = (e) => { const voll = (e.textContent || "").replace(/\s+/g, " ").trim(); const c = e.cloneNode(true); let ote = false; for (const x of c.querySelectorAll(CHIP)) { x.remove(); ote = true; } const t = ote ? (c.textContent || "").replace(/\s+/g, " ").trim() : voll; return (t || e.getAttribute("aria-label") || voll).replace(/\s+/g, " ").trim().slice(0, 30); };
++          const clef = (e) => { const a = e.getAttribute("data-anker") || e.getAttribute("data-testid") || e.getAttribute("data-a") || ""; const d = e.getAttribute("data-horizont") || e.getAttribute("data-stapel") || e.getAttribute("data-v") || e.getAttribute("data-gruppe") || e.getAttribute("data-periode") || e.getAttribute("data-woche") || e.getAttribute("data-code") || ""; return (a || d) ? a + "|" + d : "txt|" + etikett(e); };
++          const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && clef(e) === k);
++          if (!el) return false; el.click(); return true;
++        }, [ONGLETS_SEL, o.k]);
+         if (!ok) throw new Error("onglet introuvable");
+         await page.waitForTimeout(700);
+         await messeAlle(name, f2);
+```
+
+Vérifié : `node --check` passe sur les deux sondes corrigées. Celle que je lancerai au feu vert est
+**@71a27ead9a + cette correction**.
 
 ## Inventaire (établi depuis le code et depuis les essais déjà mesurés)
 
@@ -184,11 +262,13 @@ Il appelle la **même** fonction `messen` que la sonde (`scripts/m3-css/messen.j
 //  node pilote-modales.mjs --mode decouvrir [--views a,b] [--out plan.json]
 //  node pilote-modales.mjs --mode mesurer --plan plan.json --out dispo.jsonl [--parallel 4]
 //
-//  SÉCURITÉ (règle M3 …1k45, alerte A du 12.11 : vraies clés Supabase dans l'environnement) :
-//  les 7 variables Supabase sont forcées à 127.0.0.1:9 / bidon AVANT vite, SUPABASE_ACCESS_TOKEN
-//  est retiré, on s'arrête si vite a lu une vraie adresse ; page.route ET ctx.routeWebSocket
-//  coupent tout ce qui n'est pas 127.0.0.1/localhost. Jamais de dist/ servi.
+//  SÉCURITÉ (règle M3 …1k45, alerte A du 12.11 : vraies clés Supabase dans l'environnement) : tout passe par
+//  L'ABRI COMMUN scripts/m3-css/abri.mjs (@71a27ead9a) — importé AVANT vite, il force les 7 variables Supabase
+//  à 127.0.0.1:9 / bidon et retire SUPABASE_ACCESS_TOKEN dès l'import ; pruefe(server) arrête (code 3) si vite
+//  a lu une vraie adresse ; abriter(ctx, fremd) coupe HTTP ET WebSocket hors 127.0.0.1/localhost sur TOUT le
+//  contexte, avant newPage. Jamais de dist/ servi (vite preview interdit), jamais un domaine prod ou staging.
 // =============================================================================
+import { pruefe, abriter } from "./abri.mjs";   // AVANT vite : il pose les clés bidon à l'import
 import { createServer } from "vite";
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -208,20 +288,9 @@ const TOUCH_MAX = 1180;
 const URL_DISPO = "/?dev=dispo&welt=komm";
 const WAHL = "Einsatzleitung";
 
-// ------------------------------------------------------------------ clés bidon
-const BIDON = "http://127.0.0.1:9";
-for (const k of ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_URL"]) process.env[k] = BIDON;
-for (const k of ["VITE_SUPABASE_KEY_PRODUKTION", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_KEY", "VITE_SUPABASE_ANON_KEY"]) process.env[k] = "bidon";
-delete process.env.SUPABASE_ACCESS_TOKEN;
-
 const server = await createServer({ configFile: "vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
 await server.listen();
-{
-  const e = server.config.env || {};
-  const faux = Object.entries(e).filter(([k, v]) => /SUPABASE_URL/.test(k) && v !== BIDON);
-  if (faux.length) { console.error("ARRÊT : vite a lu une vraie adresse Supabase (" + faux.map(([k]) => k).join(", ") + ")"); process.exit(3); }
-  console.log("clés bidon vérifiées (" + Object.keys(e).filter((k) => /SUPABASE/.test(k)).length + " variables Supabase à 127.0.0.1:9 / bidon)");
-}
+pruefe(server);
 const basis = "http://127.0.0.1:" + server.httpServer.address().port;
 const browser = await chromium.launch();
 const fremd = [];
@@ -233,10 +302,9 @@ async function oeffnen(theme, touch) {
     window.__cls = 0;
     try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* pas de layout-shift */ }
   }, theme === "dunkel");
-  await ctx.routeWebSocket(/.*/, (ws) => { let h = ""; try { h = new URL(ws.url()).hostname; } catch { /* url illisible */ } if (h === "127.0.0.1" || h === "localhost") ws.connectToServer(); else { fremd.push("ws:" + ws.url()); ws.close(); } });
+  await abriter(ctx, fremd);                     // HTTP + WebSocket coupés hors 127.0.0.1, AVANT newPage
   const page = await ctx.newPage();
   page.setDefaultTimeout(30000);
-  await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.hostname === "localhost" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + URL_DISPO);
   await page.getByText(WAHL, { exact: true }).first().click({ timeout: 120000 });
   await page.waitForSelector(".side [data-view]", { state: "attached", timeout: 120000 });
