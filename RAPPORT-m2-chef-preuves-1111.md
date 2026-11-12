@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-12.11 05:25Z — prod 8ccb1e3112 (TRAIN 33) rejouée en entier (DELTA-33.md, liste scratchpad/b33.txt, res33.tsv) : 404 PROUVÉES / 0 ROUVERTE / 42 pas dans ce train / 17 non tranchables / 80 ouvertes (dont PRÊTE-AUS) / 13 décisions = 556. Seul vivant : le chef. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet sur b33.txt, comparer à res33.tsv). BANK_TMP neuf par banc. Attention : p025-ein-tage dépend du jour de la semaine.
+12.11 05:25Z — prod 8ccb1e3112 (TRAIN 33) rejouée en entier (DELTA-33.md, liste scratchpad/b33.txt, res33.tsv) : 404 PROUVÉES / 0 ROUVERTE / 42 pas dans ce train / 17 non tranchables / 80 ouvertes (dont PRÊTE-AUS) / 13 décisions = 556. Seul vivant : le chef. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet sur b33.txt, comparer à res33.tsv). BANK_TMP neuf par banc. Attention : p025-ein-tage dépend du jour de la semaine. ARRÊT NAVIGATEUR (alerte A …mr93, 06:04Z) : plus aucun banc *-browser tant que l’env porte VITE_SUPABASE_*_PRODUKTION (le build de banc sur 127.0.0.1 vise la prod, le websocket realtime n’est pas coupé).
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -362,3 +362,8 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - +57 PROUVÉES (45 de « pas dans ce train », 11 ouvertes, 1 décision).
 - Signalés à M2 : p047-team-schirm-browser rouge (rail Team caché, comme P027) ; faute neuve c-stat-08 (boutons à 35 px au bureau, pour A), hors compte.
 - Compte : 404 / 0 / 42 / 17 / 80 / 13 = 556.
+
+## ALERTE A …mr93 (06:04Z) — navigateur vers le realtime de la prod
+- Mes bancs *-browser du rejeu 33 (04:35Z–05:17Z, 29 bancs) et deux rejeux seuls (≈05:20Z et ≈05:23Z) avaient VITE_SUPABASE_URL/KEY_PRODUKTION dans l'env. Le build de banc (boot-bank l.60) ne remplace que _STAGING ; sur 127.0.0.1, umgebungVonHost donne « produktion ». Les deltas 32c à 32q ont le même piège.
+- Aucun navigateur entre 05:30Z et 06:05Z. Réponse à M2 à 06:08Z.
+- Mesure : plus aucun banc navigateur jusqu'à la règle de A.
