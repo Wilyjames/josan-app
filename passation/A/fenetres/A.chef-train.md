@@ -1,4 +1,4 @@
-# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 11:55Z
+# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 12:05Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -58,6 +58,15 @@
   - t34 les fusionnera dans le 34, avec notif-anon et la prod.
   - Rouge de plus dans le 34 : rollen-inventar-wache ① (T37, arbzgSchreiben.js:30). Correctif de registre proposé par A.chef-lib (a/t37b-inventar-1112 @08b82cb0fb, sur t37b), décision M2.
   - t34 joue la suite complète par LISTE POSITIVE (7203 fichiers, 5 tranches de 1500). --exclude est inopérant (vite.config.js:198-200), et node reste muet au-delà de ~2000 arguments.
+- 12:05Z — PASSATION À M2 (ordre du propriétaire, 12:00Z). Je ne réponds plus qu'à M2, par le bus (adresse « A »).
+  - PAQUET GO 34 envoyé à M2 (…j25k) :
+    - lauf4 : 10 rouges classés (1 déjà en prod, 2 levés par instrument, 7 = FAKTEN) ;
+    - k1676, s-flotte-03, rollen-inventar-wache, avec un choix (a)/(b) à trancher par M2.
+    - J'attends la branche M2 sur 35505011a9.
+  - Fusions à faire par t34 après la suite (liste positive, 19 lots) : Sipo a/express-sipo425-1112 @148140c1e5 → rafale m2/ist-glocke-sammeln-1112 @2ea59353f2 → contrôle d'ancêtre de 5c0d490e0d → notif-anon @fb10a623dd.
+  - Puis : pièce M2 → kontrollen.mjs (sans drapeau), --pruefen → liens.mjs --plan → kontrollen 10/10, lauf4, k1676, s-flotte-03, rollen-inventar → assets, wc, sig → GO à M2 avec le nouveau hash.
+  - 35 : acte c-eventlog à poser UNE fois au montage, sur la liste finale des wagons (82 + trg_00_pruefer_schreibsperre, trg_15z, trg_41b, trg_17_fuhrpark_protokoll_datum, trg_15c…).
+  - Points de friction du 35 : MaterialVerfolgung.jsx (c, ba-05-suite, u-app3-h), w4-reihenfolge (garder tous les NACH_32.push), App.jsx (u-app3-g/h), FuhrparkBereich.jsx (union par segments). Outils de t35 : a/t35-outils-union-1112 (garde sur les actes de registre).
 - Historique : tête pré-figée @8b9df83d49.
   - Ordre de montage :
     1. w1 enveloppe-sondes @67ef97400f ; w2 lauf4-zero @841920dc50 ; w3 l-refus-9b-34 @d74bcfc506 ; w4 ersatz2 @509bbfcd03 ; w5 rot-p047 @4abd4751e5 ; w6 perf-rendu @3747d25894 ; w7 terrain-dokumente @77e718d4b9 ; w8 terrain-tausch @9cbd8d93b5 ;
