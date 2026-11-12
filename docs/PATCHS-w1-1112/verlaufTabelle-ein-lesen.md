@@ -1,4 +1,10 @@
-# PATCH W1 → A.chef-lib : `src/lib/verlaufTabelle.js` (une seule lecture du Verlauf au Wochenplan)
+# PATCH W1 v2 → A.chef-lib : `src/lib/verlaufTabelle.js` (une seule lecture du Verlauf au Wochenplan)
+
+**v2 (12.11.2026, demande A.chef-lib bus …2nsx) : même code, même comportement, nouvelle FORME.** Les lignes
+existantes sont modifiées sur place (lignes 1-288 : 17 « − » / 17 « + », aucun décalage) ; tout le code neuf
+(LARGE_IM_FLUG, PORTE_BRUT_FEHLT, eineLesungAn, porteAbsente, largeQuiCouvre, ausLarge, kopie, eigeneLesung,
+tabelleLesenW1) est en FIN de fichier (+62). `tabelleLesen` garde ses 12 lignes : `return tabelleLesenW1(arg);`
+puis des lignes de commentaire.
 
 Fichier : `verlaufTabelle-ein-lesen.patch` (git apply, base origin/coord/train-ecrans-5 @41e9dfc9f7).
 Interrupteur : `read_from["verlauf.ein_lesen"] = "an"` (AUS par défaut = comportement d'aujourd'hui).
