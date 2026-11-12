@@ -1,0 +1,118 @@
+{
+ "rolle": "fuhrpark",
+ "breite": 390,
+ "wann": "2026-11-11T09:13:00.535Z",
+ "log": [
+  {
+   "k": "leer",
+   "v": {
+    "toasts": [
+     "Kennzeichen ist Pflicht",
+     "Kennzeichen ist Pflicht"
+    ],
+    "schreib": [],
+    "formOffen": 1
+   }
+  },
+  {
+   "k": "verbrauch tippe abc → feld",
+   "v": "abc"
+  },
+  {
+   "k": "verbrauch tippe -5 → feld",
+   "v": "-5"
+  },
+  {
+   "k": "verbrauch tippe 0 → feld",
+   "v": "0"
+  },
+  {
+   "k": "verbrauch tippe 75 → feld",
+   "v": "75"
+  },
+  {
+   "k": "verbrauch 0",
+   "v": {
+    "toasts": [
+     "Kennzeichen ist Pflicht\nVerbrauch muss größer 0 sein",
+     "Kennzeichen ist Pflicht",
+     "Verbrauch muss größer 0 sein"
+    ],
+    "schreib": [],
+    "formOffen": 1
+   }
+  },
+  {
+   "k": "valide",
+   "v": {
+    "toasts": [
+     "Kennzeichen ist Pflicht",
+     "Verbrauch muss größer 0 sein",
+     "Kennzeichen bereits vergeben"
+    ],
+    "schreib": [],
+    "formOffen": 1
+   }
+  },
+  {
+   "k": "liste",
+   "v": [
+    "FUHRPARK — FAHRZEUGE (2)",
+    " KA-BK 1",
+    " KA-BK 2 · VW Caddy Bank"
+   ]
+  },
+  {
+   "k": "doublon (minuscules)",
+   "v": {
+    "toasts": [
+     "Verbrauch muss größer 0 sein",
+     "Kennzeichen bereits vergeben",
+     "Kennzeichen bereits vergeben"
+    ],
+    "schreib": [],
+    "formOffen": 1
+   }
+  },
+  {
+   "k": "einstellung abc",
+   "v": {
+    "toasts": [
+     "Kennzeichen bereits vergeben",
+     "Kennzeichen bereits vergeben",
+     "✓ Einstellungen gespeichert"
+    ],
+    "schreib": [
+     "200 PATCH app_state?key=eq.state%3Afuhrpark&version=eq.3&sel",
+     "200 POST rpc/app_state_schreibbar",
+     "200 POST rpc/app_state_eigen_viele_lesen",
+     "200 POST rpc/verlauf_anhaengen"
+    ],
+    "wert": ""
+   }
+  },
+  {
+   "k": "db",
+   "v": [
+    {
+     "key": "state:fuhrpark",
+     "drin": true,
+     "d2": true,
+     "n": 761
+    }
+   ]
+  },
+  {
+   "k": "nach reload",
+   "v": [
+    "Auto l/100 km",
+    "Bus l/100 km",
+    "FUHRPARK — FAHRZEUGE (2)",
+    " KA-BK 1",
+    " 8 l/100 km (Standard)",
+    " KA-BK 2 · VW Caddy Bank",
+    " 7,5 l/100 km"
+   ]
+  }
+ ]
+}

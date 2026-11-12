@@ -1,0 +1,59 @@
+{
+ "rolle": "material",
+ "breite": 1440,
+ "quand": "2026-11-11T10:36:40.065Z",
+ "onglets": {
+  "Lager & Bestand": {
+   "gesten": {
+    "vide": {
+     "ouvreur": "+ Artikel",
+     "envoye": "Speichern",
+     "ecritures": [],
+     "valeurs": [],
+     "meldung": [
+      "Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung.",
+      "Name ist Pflicht",
+      "Name ist Pflicht"
+     ],
+     "ungueltig": 0,
+     "urteil": "refusé, dit"
+    },
+    "invalide": {
+     "ouvreur": "+ Artikel",
+     "rempli": 9,
+     "envoye": "Speichern",
+     "ecritures": [],
+     "valeurs": [],
+     "meldung": [
+      "Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung.",
+      "Name ist Pflicht",
+      "Name ist Pflicht"
+     ],
+     "ungueltig": 0,
+     "urteil": "refusé, dit"
+    },
+    "valide": {
+     "ouvreur": "+ Artikel",
+     "rempli": 9,
+     "envoye": "Speichern",
+     "ecritures": [
+      "PATCH app_state?key=eq.state%3Amaterial&version=eq.1&select=version → 200"
+     ],
+     "valeurs": [],
+     "meldung": [
+      "2 Treffer",
+      "Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung."
+     ],
+     "ungueltig": 0,
+     "urteil": "ok"
+    }
+   },
+   "atteint": true,
+   "url": "/material/kw46-2026",
+   "ouvreurs": [
+    "+ Artikel",
+    "⚖️ Lager-Abgleich"
+   ]
+  }
+ }
+}

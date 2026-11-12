@@ -1,0 +1,192 @@
+{
+ "rolle": "material",
+ "breite": 1440,
+ "wann": "2026-11-11T09:12:33.294Z",
+ "log": [
+  {
+   "k": "url",
+   "v": "http://bank.staging.localhost:4611/material/kw46-2026"
+  },
+  {
+   "k": "neu sichtbar/aktiv",
+   "v": {
+    "n": 1,
+    "aktiv": true
+   }
+  },
+  {
+   "k": "leer: speichern aktiv ?",
+   "v": false
+  },
+  {
+   "k": "leer: fehler",
+   "v": "Die Bezeichnung des Mietmaterials fehlt"
+  },
+  {
+   "k": "form css",
+   "v": {
+    "ueberlauf": false,
+    "hors": 0,
+    "klein": 11,
+    "kleinListe": [
+     {
+      "wo": "div.mat-mod > div.fsearch.msuche.no-print > div.fsearch-bar > input",
+      "txt": "Material durchsuchen",
+      "fs": 15
+     },
+     {
+      "wo": "div.sec-b > div.mat-miete-felder > label.lbl > input.inp",
+      "txt": "z. B. Minibagger 1,7 t",
+      "fs": 13.5
+     },
+     {
+      "wo": "div.sec-b > div.mat-miete-felder > label.lbl > input.inp",
+      "txt": "1",
+      "fs": 13.5
+     },
+     {
+      "wo": "div.sec-b > div.mat-miete-felder > label.lbl > input.inp",
+      "txt": "",
+      "fs": 13.5
+     },
+     {
+      "wo": "div.sec-b > div.mat-miete-felder > label.lbl > input.inp",
+      "txt": "",
+      "fs": 13.5
+     },
+     {
+      "wo": "div.sec-b > div.mat-miete-felder > label.lbl > input.inp",
+      "txt": "",
+      "fs": 13.5
+     },
+     {
+      "wo": "div.sec-b > div.mat-miete-felder > label.lbl > input.inp",
+      "txt": "",
+      "fs": 13.5
+     },
+     {
+      "wo": "div.mat-miete-felder > label.lbl > span.datum-feld > input",
+      "txt": "2026-11-11",
+      "fs": 13.5
+     }
+    ],
+    "z32": 6
+   }
+  },
+  {
+   "k": "menge -2: fehler",
+   "v": "Die Menge muss größer als 0 sein"
+  },
+  {
+   "k": "geplant vor beginn: fehler",
+   "v": "Die geplante Rückgabe liegt vor dem Beginn"
+  },
+  {
+   "k": "speichern aktiv ?",
+   "v": false
+  },
+  {
+   "k": "preis abc: fehler",
+   "v": "Der Preis muss eine Zahl ab 0 sein"
+  },
+  {
+   "k": "valide: fehler",
+   "v": ""
+  },
+  {
+   "k": "valide: speichern aktiv ?",
+   "v": true
+  },
+  {
+   "k": "nach speichern: requests",
+   "v": [
+    "200 GET app_state?select=value%2Cversion%2Cupdated_at&key=eq.state%3Amonatsabschluss",
+    "200 POST rpc/app_state_eigen_lesen",
+    "200 PATCH app_state?key=eq.state%3Amaterial&version=eq.6&select=version",
+    "200 POST rpc/app_state_schreibbar",
+    "200 POST rpc/verlauf_anhaengen",
+    "200 GET app_state?select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Amaterial%2Cstate%3A"
+   ]
+  },
+  {
+   "k": "form noch offen ?",
+   "v": 0
+  },
+  {
+   "k": "liste zeigt eintrag ?",
+   "v": true
+  },
+  {
+   "k": "db",
+   "v": "[{\"key\":\"state:material\",\"n\":9167,\"drin\":true}]"
+  },
+  {
+   "k": "reload url",
+   "v": "http://bank.staging.localhost:4611/lage"
+  },
+  {
+   "k": "nach reload: eintrag ?",
+   "v": true
+  },
+  {
+   "k": "rückgabe: bestätigen aktiv ?",
+   "v": true
+  },
+  {
+   "k": "rückgabe: dialog",
+   "v": "? | Rückgabe bestätigen | × | Rüttelplatte Bank → Bank-Verleih · zurückgegeben am 11.11.2026 | Nutzungsdauer: 2 Tage | Endkosten: 142,00 € | Bestätigt von: P-Rolle-Material | Abbrechen | Rückgabe bestätigen"
+  },
+  {
+   "k": "rückgabe: requests",
+   "v": [
+    "200 GET app_state?select=value%2Cversion%2Cupdated_at&key=eq.state%3Amonatsabschluss ",
+    "200 POST rpc/app_state_eigen_lesen {\"p_key\":\"state:monatsabschluss\"}",
+    "200 PATCH app_state?key=eq.state%3Amaterial&version=eq.7&select=version {\"value\":\"{\\\"inventar\\\":[],\\\"bewegungen\\\":[],\\\"rueckgaben\\\":[],\\\"verbrauch\\\":[],",
+    "200 POST rpc/app_state_schreibbar {\"p_key\":\"state:eventlog\"}",
+    "200 POST rpc/verlauf_anhaengen {\"p_eintraege\":[{\"id\":\"bf91669f-4174-4bf5-928d-8890b27209e3\",\"ts\":\"2026-11-11T09",
+    "200 GET app_state?select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Amaterial%2Cstate%3A ",
+    "200 POST rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"state:lnklaerung\",\"state:notifstatus\"]}",
+    "200 GET app_state?select=value%2Cversion%2Cupdated_at&key=eq.state%3Ahinweise "
+   ]
+  },
+  {
+   "k": "rückgabe: toast",
+   "v": [
+    "Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung.",
+    "Rückgabe bestätigt",
+    "Rückgabe bestätigt"
+   ]
+  },
+  {
+   "k": "rückgabe: panel noch offen ?",
+   "v": 0
+  },
+  {
+   "k": "nach rückgabe: kennzahl",
+   "v": "2 offen · 3 zurückgegeben"
+  },
+  {
+   "k": "buchhaltung css",
+   "v": {
+    "ueberlauf": false,
+    "hors": 0,
+    "klein": 1
+   }
+  },
+  {
+   "k": "buchhaltung text",
+   "v": [
+    "2 offen · 3 zurückgegeben",
+    "offen",
+    "284,00 €",
+    "5 Vorgänge · 710,00 €",
+    "Rüttelplatte Bank\tBank-Verleih\tKARLSRUHE GBF\t10.11.2026 → 11.11.2026\t2\tZurückgegeben · P-Rolle-Material\t35,50 € pro Tag je Stück\t0,00 €\t142,00 €",
+    "Rüttelplatte Bank\tBank-Verleih\tKARLSRUHE GBF\t10.11.2026 → 11.11.2026\t2\tZurückgegeben · P-Rolle-Material\t35,50 € pro Tag je Stück\t0,00 €\t142,00 €",
+    "Rüttelplatte Bank\tBank-Verleih\tKARLSRUHE GBF\t10.11.2026 → 11.11.2026\t2\tZurückgegeben · P-Rolle-Material\t35,50 € pro Tag je Stück\t0,00 €\t142,00 €",
+    "Rüttelplatte Bank\tBank-Verleih\tKARLSRUHE GBF\t10.11.2026 → 20.11.2026 (geplant)\t2\tIm Einsatz\t35,50 € pro Tag je Stück\t0,00 €\t142,00 €",
+    "Rüttelplatte Bank\tBank-Verleih\tKARLSRUHE GBF\t10.11.2026 → 20.11.2026 (geplant)\t2\tIm Einsatz\t35,50 € pro Tag je Stück\t0,00 €\t142,00 €",
+    "710,00 €"
+   ]
+  }
+ ]
+}

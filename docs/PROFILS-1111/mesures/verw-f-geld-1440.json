@@ -1,0 +1,263 @@
+{
+ "quoi": "argent/paie visible par rôle, 1440, chaque menu + onglets internes (verw-f-geld.mjs)",
+ "base": "2a8b95bc09",
+ "roles": {
+  "material": [
+   {
+    "wo": "monat",
+    "n": 5,
+    "ex": [
+     "NETTO-STUNDEN",
+     "LOHNSUMME",
+     "MITARBEITER\tEINSÄTZE\tNETTO H"
+    ]
+   },
+   {
+    "wo": "bilanz",
+    "n": 2,
+    "ex": [
+     "NETTO-STUNDEN",
+     "MITARBEITER\tFUNKTIONEN\tEINSÄTZE\tNETTO H"
+    ]
+   }
+  ],
+  "fuhrpark": [
+   {
+    "wo": "monat",
+    "n": 5,
+    "ex": [
+     "NETTO-STUNDEN",
+     "LOHNSUMME",
+     "MITARBEITER\tEINSÄTZE\tNETTO H"
+    ]
+   },
+   {
+    "wo": "plan",
+    "n": 5,
+    "ex": [
+     "2.856,00 €",
+     "6.426,00 €",
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "plan › Zu tun",
+    "n": 5,
+    "ex": [
+     "2.856,00 €",
+     "6.426,00 €",
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "plan › Nach Zeitraum",
+    "n": 5,
+    "ex": [
+     "2.856,00 €",
+     "6.426,00 €",
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "plan › Deckung",
+    "n": 5,
+    "ex": [
+     "2.856,00 €",
+     "6.426,00 €",
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "plan › Eingang",
+    "n": 5,
+    "ex": [
+     "2.856,00 €",
+     "6.426,00 €",
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "bilanz",
+    "n": 3,
+    "ex": [
+     "NETTO-STUNDEN",
+     "MITARBEITER\tFUNKTIONEN\tEINSÄTZE\tNETTO H",
+     "Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × 8 l/100 (Bus 12 l/100) · Kosten = Liter × 2,00 € · Start je"
+    ]
+   },
+   {
+    "wo": "postfach",
+    "n": 5,
+    "ex": [
+     "2.856,00 €",
+     "6.426,00 €",
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "postfach › Zu tun",
+    "n": 5,
+    "ex": [
+     "2.856,00 €",
+     "6.426,00 €",
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "postfach › Nach Zeitraum",
+    "n": 5,
+    "ex": [
+     "2.856,00 €",
+     "6.426,00 €",
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "postfach › Deckung",
+    "n": 5,
+    "ex": [
+     "2.856,00 €",
+     "6.426,00 €",
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "postfach › Eingang",
+    "n": 5,
+    "ex": [
+     "2.856,00 €",
+     "6.426,00 €",
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "fzereignis",
+    "n": 1,
+    "ex": [
+     "Kosten gesamt: 0,00 € · Eine Reparatur, die unter Kfz-Kosten diesem Ereignis zugeordnet ist, zählt in der Statistik nur einmal"
+    ]
+   },
+   {
+    "wo": "fzfahrten",
+    "n": 1,
+    "ex": [
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "fzversicherung",
+    "n": 1,
+    "ex": [
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "fzkosten",
+    "n": 1,
+    "ex": [
+     "0,00 €"
+    ]
+   }
+  ],
+  "verwaltung": [
+   {
+    "wo": "monat",
+    "n": 5,
+    "ex": [
+     "NETTO-STUNDEN",
+     "LOHNSUMME",
+     "MITARBEITER\tEINSÄTZE\tNETTO H"
+    ]
+   },
+   {
+    "wo": "bilanz",
+    "n": 2,
+    "ex": [
+     "NETTO-STUNDEN",
+     "MITARBEITER\tFUNKTIONEN\tEINSÄTZE\tNETTO H"
+    ]
+   },
+   {
+    "wo": "unterkunft",
+    "n": 1,
+    "ex": [
+     "Fahrtregel: Tankgeld mit den Werten aus Kraftstoff (8 l/100 km × 2,00 €/l) · Wortlaut 273"
+    ]
+   },
+   {
+    "wo": "fzversicherung",
+    "n": 1,
+    "ex": [
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "fzkosten",
+    "n": 1,
+    "ex": [
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "dokumente",
+    "n": 1,
+    "ex": [
+     "Personalkosten."
+    ]
+   },
+   {
+    "wo": "schulungen",
+    "n": 2,
+    "ex": [
+     "Personalkosten.",
+     "Kosten gesamt: 0,00 € · fließt in die Statistik (Statistiker, Gewinn je Baustelle)davon allgemein: 0,00 € · davon Baustellen: 0,00 €"
+    ]
+   },
+   {
+    "wo": "urlaubverw",
+    "n": 1,
+    "ex": [
+     "Personalkosten."
+    ]
+   },
+   {
+    "wo": "bestaetigungen",
+    "n": 1,
+    "ex": [
+     "Personalkosten."
+    ]
+   },
+   {
+    "wo": "kosten",
+    "n": 2,
+    "ex": [
+     "Personalkosten.",
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "psakleidung",
+    "n": 3,
+    "ex": [
+     "Personalkosten.",
+     "0,00 €"
+    ]
+   },
+   {
+    "wo": "medizinisch",
+    "n": 1,
+    "ex": [
+     "Personalkosten."
+    ]
+   },
+   {
+    "wo": "stamm",
+    "n": 2,
+    "ex": [
+     "Eigene Stufen: „ab X Std Arbeit → Y Min Pause\". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung",
+     "Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60\" = 11:00 Netto. Änderungen wirken sofort."
+    ]
+   }
+  ]
+ }
+}
