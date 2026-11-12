@@ -15,7 +15,7 @@
 | T10 | M1 | normale | LIBRE | — | concepts/T10.md — Unterkunft : Kaution, clés, état des lieux |
 | T11 | M1 | basse | LIBRE | — | concepts/T11.md — Chat d'une Baustelle terminée : écrire encore 30 jours |
 | T12 | M2 | haute | LIBRE | — | concepts/T12.md — État cible des interrupteurs de sécurité + alarme de dérive |
-| T13 | M2 | URGENT | LIBRE | — | concepts/T13.md — Compte désactivé : fermer vraiment l'accès |
+| T13 | M2 | URGENT | PRIS par M2.t-urgent @07:36Z | — | concepts/T13.md — Compte désactivé : fermer vraiment l'accès |
 | T14 | M2 | URGENT | LIBRE | — | concepts/T14.md — Mois clos du planning bloqué côté serveur |
 | T15 | M2 | haute | LIBRE | — | concepts/T15.md — Anträge et « Woche abrechnen » vérifiés par le serveur |
 | T16 | M2 | haute | LIBRE | — | concepts/T16.md — Mois clos de l'Unterkunft côté serveur |
