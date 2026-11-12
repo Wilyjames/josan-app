@@ -538,7 +538,7 @@ td.r,th.r{white-space:nowrap}
 .fsearch-bar{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid ${C.line};border-radius:12px;padding:4px 12px;box-shadow:var(--sh)}
 .fsearch-bar:focus-within{border-color:${C.prim};box-shadow:0 0 0 3px rgba(185,154,86,.15)}
 .fsearch-ic{font-size:var(--fs-lg);flex-shrink:0}
-.fsearch-bar input{flex:1;border:none;background:transparent;font-size:var(--fs-lg);color:${C.ink};outline:none;font-weight:600;min-width:0}
+.fsearch-bar input{flex:1;border:none;background:transparent;font-size:var(--fs-lg);color:${C.ink};outline:none;font-weight:600;min-width:0;min-height:44px}
 .fsearch-bar input::placeholder{color:${C.slate2};font-weight:500}
 .fsearch-fbtn{background:${C.lineSoft};border:1px solid ${C.line};color:var(--tx-body);font-size:var(--fs-sm);font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .fsearch-fbtn.on{background:${C.primPale};border-color:${C.primSoft};color:var(--tx-gold)}
