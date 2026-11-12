@@ -1,0 +1,7 @@
+{
+ "cible<44 souris (> 1180)|button[data-anker=\"nav.faden-gruppe\"].nav-faden-teil": "confirmé (photo 01) — lien de fil d'Ariane réel, 124×18 px, cliquable",
+ "cible<44 souris (> 1180)|button[data-anker=\"nav.favorit\"].nav-faden-stern": "confirmé (photo 02) — étoile de favori de la même barre, 28×18 px",
+ "contraste|tr > td.r > span": "confirmé (photo 07) — ✓ vert d'état sur fond sombre, lisible seulement de près",
+ "cible<44 souris (> 1180)|button[data-anker=\"nav.link-kopieren\"].nav-faden-link": "confirmé (photo 09) — bouton « copier le lien » réel, 97×18 px",
+ "texte-deborde|div[data-anker=\"einsatzleiter-plan-semaine-naviguer\"].wp > button": "photo 08 agrandie : le chevron « ‹ » est entièrement peint et centré dans son bouton de 32×32, rien n'est coupé ni masqué. Les 6 px sont la boîte en ligne du glyphe, pas du texte perdu."
+}

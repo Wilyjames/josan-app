@@ -1,0 +1,34 @@
+[
+ {
+  "view": "lage",
+  "ouvreur": {
+   "a": "schale-suche-oeffnen",
+   "nom": ""
+  },
+  "nom": "recherche-globale"
+ },
+ {
+  "view": "datencenter",
+  "ouvreur": {
+   "a": "datencenter.fiche.oeffnen",
+   "nom": ""
+  },
+  "nom": "fiche-document"
+ },
+ {
+  "view": "plan",
+  "ouvreur": {
+   "a": "einsatzleiter-plan-schicht-supprimer",
+   "nom": ""
+  },
+  "nom": "frage-supprimer"
+ },
+ {
+  "view": "fzliste",
+  "ouvreur": {
+   "a": "",
+   "nom": "GG-JS 305 · Opel CorsaTÜV in 2"
+  },
+  "nom": "fahrzeug-frage"
+ }
+]

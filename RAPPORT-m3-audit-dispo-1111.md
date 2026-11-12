@@ -61,6 +61,27 @@ monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau
 requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)
 ```
 
+### Ce qui est dans la branche pour la reprise (ordre du propriétaire, 07:56Z)
+
+| fichier | quoi |
+|---|---|
+| `scripts/m3-css/pilote-modales.mjs` | mon pilote de modales, prêt pour vitest (refus hors VITEST, arguments par `globalThis.__M3_ARGS`, résultat par `__M3_ERGEBNIS`, aucun `process.exit`) |
+| `scripts/m3-css/verif-oeil.mjs` | les photos de vérification, avec le redessin du repère avant la prise |
+| `scripts/m3-css/sonder-ancres.mjs` | la sonde d'ancres qui dit quelles ancres sont vraiment dans le DOM d'un écran et laquelle ouvre un calque |
+| `scripts/m3-css/resume-m3-audit-dispo.mjs` | le générateur du RÉSUMÉ |
+| `docs/audit-css-1111/reprise/plan-modales.json` | les 4 modales mesurées, avec leur ouvreur |
+| `docs/audit-css-1111/reprise/verifications.json` | les verdicts de la vérification à l'œil, clés = « critère affiché \| sélecteur » |
+| `scripts/m3-css/vocabulaire-app-selecteurs.diff` | le diff de l'exemption, **à ne pas appliquer seul** |
+
+**Les `.jsonl` bruts ne sont PAS poussés** : la porte des noms les refuse (278 restes, code 1). C'est le repli
+prévu par l'ordre — seul le JSON masqué part au dépôt. Le `.jsonl` vit dans le bloc-notes de session,
+`…/scratchpad/dispo2.jsonl` (1 460 lignes) ; il disparaîtra avec le conteneur. Pour le refaire : relancer la
+sonde et le pilote de modales avec les commandes exactes ci-dessus, ~9 min de machine.
+
+**`dist/` :** le hook de démarrage le reconstruit à chaque reprise de session. Vérifié à cette reprise, écarté
+du dépôt avant tout lancement. Le `rm -rf` est refusé par le classeur local ; le dossier est **déplacé** vers
+`…/scratchpad/ecarte/`. À refaire à chaque reprise, avant toute mesure.
+
 ### Messages de bus en attente
 - `20261112T073734Z-M3_audit-dispo-M3_chef-css-gong` — RENDU de 07:37Z, **retiré** (mesure avec outils trop anciens). À remplacer, pas à accuser.
 - `20261112T074030Z-M3_audit-dispo-M3_audit-admin-nnrx` — constat sur le masquage des sélecteurs + SHA des portes. Sans réponse à cette heure.
