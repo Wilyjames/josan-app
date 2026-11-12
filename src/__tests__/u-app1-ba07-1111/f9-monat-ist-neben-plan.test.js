@@ -14,8 +14,8 @@ const istAusdruck = /const istH=useMemo\(\(\)=>(.*?),\[list,ist,befund\]\);/.exe
 const zelle = MONAT.find((l) => l.includes('data-anker="monat.ist-h"'));
 
 const LIST = [   // deux Schichten d'une même personne : l'une avec Ist confirmé, l'autre sans
-  { id: "e1", name: "Erfunden Eins", date: "2026-11-09", net: 8 * 60, start: "06:00", end: "14:00", pause: 0 },
-  { id: "e2", name: "Erfunden Eins", date: "2026-11-10", net: 8 * 60, start: "06:00", end: "14:00", pause: 0 },
+  { id: "e1", name: "Erfunden Eins", date: "2026-11-09", net: 8 * 60, von: "06:00", bis: "14:00" },
+  { id: "e2", name: "Erfunden Eins", date: "2026-11-10", net: 8 * 60, von: "06:00", bis: "14:00" },
 ];
 
 describe("BA07-F9 — l'Ist à côté du plan dans Monat & Statistik", () => {
@@ -25,10 +25,11 @@ describe("BA07-F9 — l'Ist à côté du plan dans Monat & Statistik", () => {
   });
   it("istH est calculé par le module, sur la même liste que le plan", () => {
     expect(istAusdruck).toBe("istStundenJeMitarbeiter(list,istVonQuelle(befund,ist))");
-    const ist = { e1: { status: "bestaetigt", start: "06:00", end: "17:00", pause: 0 } };
+    const ist = { e1: { abrechnung: { minuten: 657 } } };   // décompte du Lohn-Manager : 10:57 h
     const r = ausfuehren(`return ${istAusdruck};`, { istStundenJeMitarbeiter, istVonQuelle, list: LIST, ist, befund: null });
     expect(r).toEqual(istStundenJeMitarbeiter(LIST, istVonQuelle(null, ist)));
     expect(r.ohneIst).toBe(1);
+    expect(Object.values(r.perMA)).toEqual([{ plan: 960, ist: 657 + 480, mitIst: 1, ohneIst: 1 }]);
   });
   it("la colonne « Ist h » existe, à côté de « Netto h »", () => {
     expect(MONAT.join("\n")).toContain('<th className="r">{tt("Netto h")}</th><th className="r">{tt("Ist h")}</th>');
