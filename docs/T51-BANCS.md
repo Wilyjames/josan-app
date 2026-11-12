@@ -247,7 +247,9 @@ B-KACH-1, détail : sans LN 013-2, P2 a I = 500, K = 1 500, M = 75 %, donc OK ; 
 | B-HB4-012 | 012 | « Rechnung RE-012-1 (012-1) » · « Zahlung prüfen » · « 10.710,00 € brutto · LN vom 10.03.2026 · Zahlung der `<Firma>` ausstehend · **+1 weitere** » |
 | B-HB4-011 / 013 | 011, 013 | « Keine offenen Rechnungen » · « OK » · « Alle gestellten Rechnungen sind von der `<Firma>` bezahlt ». En 011, les Doppelt ne sont **pas** des RE offen. |
 
-À trancher : la SPEC n'écrit pas ce qu'affiche « +n weitere » quand n = 0. Je propose de ne rien écrire.
+| B-HB4-N0 | 010 (une seule RE offen, n = 0) | le détail se termine par « … Zahlung der `<Firma>` ausstehend », **sans** « · +0 weitere » ni séparateur final ; dès n ≥ 1 : « · +n weitere » (B-HB4-012) |
+
+Décision M1 (12.11, 09:00Z) : quand n = 0, « +n weitere » n'est **pas** affiché.
 
 ---
 
@@ -354,7 +356,7 @@ Le paiement de RE-010-1 tombe en avril (15.04), et non en mars, mois du LN-Datum
 ---
 
 ## 11. Points ouverts pour A (relecture, point d'arrêt 1)
-1. **Tri de l'Alarm-Zentrale** (§5.2) : les positions sans quantité sont triées à 0 % et passent devant les vraies alarmes d'un LV clairsemé. Je propose de les exclure du tri, comme écart DÉCLARÉ.
-2. **« +n weitere » quand n = 0** (§5.3) : la SPEC ne dit rien. Je propose de ne rien afficher.
-3. **Budget et positions divergent** (013 P3 Erschöpft alors que le budget du Los est presque à 25 %, et 010 SUMME ≠ KPI) : c'est le comportement voulu de la SPEC (factures contre quantités). Les bancs le figent tel quel.
+1. **Tri de l'Alarm-Zentrale** (§5.2) : les positions sans quantité sont triées à 0 % et passent devant les vraies alarmes d'un LV clairsemé. Recommandation : les exclure du tri, en écart DÉCLARÉ. **En attente de la décision du propriétaire** (liste des écarts de M1) ; d'ici là, les bancs B-AZ-TRI-* gardent le comportement du tableur.
+2. **« +n weitere » quand n = 0** (§5.3) : **décidé**, rien ne s'affiche (banc B-HB4-N0).
+3. **Budget et positions divergent** (013 P3 Erschöpft alors que le budget du Los est presque à 25 %, et 010 SUMME ≠ KPI) : c'est le comportement voulu de la SPEC (factures contre quantités). **Décidé** : figé tel quel par les bancs.
 4. **NT-Vorschlag** : l'approximation de l'auteur est conservée (B-NTV-7). La part réelle après NT est inférieure à Ziel.
