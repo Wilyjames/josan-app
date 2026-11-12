@@ -46,6 +46,6 @@
 | T41 | A.chef-lib | normale | LIBRE | — | concepts/T41.md — LN signé : signataire identifié par son compte |
 | T42 | M1 | normale | LIBRE | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
 | T43 | A.chef-lib | haute | LIBRE | — | concepts/T43.md — Recherche globale : Anträge selon les droits |
-| T44 | A.chef-lib | normale | LIBRE | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens |
+| T44 | A.chef-lib | normale | LIBRE | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens | (+ alertes d'échéance des documents, App.jsx:1425, ajout 07:40Z)
 | T45 | M3 | basse | PRIS par M3.t34-45 @07:35Z | — | concepts/T45.md — Écran des indicateurs « entreprise vivante » et des responsabilités |
 | T46 | M3 | basse | PRIS par M3.t33-46 @07:35Z | — | concepts/T46.md — Tutoriel intégré, phase 2 (après le 16.12) |

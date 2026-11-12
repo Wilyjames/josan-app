@@ -169,3 +169,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 07:19Z A : PROPRIÉTAIRE — Smart + Josan Assistant = M2 de bout en bout. A garde le train, la pose des migrations et l'allumage des interrupteurs.
 - 07:25Z A : PROPRIÉTAIRE a validé l'inventaire. 46 concepts dans travail/FILE.md : M1 12 (T01-T11,T42), M2 8 (T12-T17,T22,T38) + SMART, M3 12, A.chef-lib 13, A.chef-uniques 1 (T36). A.mig relit, A.chef-train monte au fil de l'eau.
 - 07:34Z A : contrôle 15 min après EIN material : 0 erreur prod en 18 min, aucune écriture state:material depuis (pas d'usage encore). Interrupteur maintenu EIN.
+- 07:36Z A : prod lue — lohn:buero_korrektur_uhr=an, suche:antraege_nur_antr=an (rouges M2 = autre cause). Express 33b = BA06-B2 ① demandé à A.chef-train. Tausch : brancher MaFuerDich sur la route qui marche. Alertes docs → T44. FZ minuit + Bautagebuch → propriétaire.
