@@ -21,6 +21,23 @@
   },
   "ausstehend": {
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22).",
+    "20261111429920": [
+      "constraint:kv_spiegel_fehler_alarm_stand.kv_spiegel_fehler_alarm_stand_id_check",
+      "constraint:kv_spiegel_fehler_alarm_stand.kv_spiegel_fehler_alarm_stand_pkey",
+      "funktion:kv_spiegel_fehler_alarm()",
+      "index:kv_spiegel_fehler_alarm_stand_pkey",
+      "koerper:kv_spiegel_fehler_alarm()",
+      "recht:kv_spiegel_fehler_alarm_stand anon",
+      "recht:kv_spiegel_fehler_alarm_stand authenticated",
+      "recht:kv_spiegel_fehler_alarm_stand service_role",
+      "spalte:kv_spiegel_fehler_alarm_stand.id",
+      "spalte:kv_spiegel_fehler_alarm_stand.letzte_alarm_am",
+      "spalte:kv_spiegel_fehler_alarm_stand.letzte_alarm_quelle",
+      "spalte:kv_spiegel_fehler_alarm_stand.letzte_anzahl",
+      "spalte:kv_spiegel_fehler_alarm_stand.letzte_id",
+      "spalte:kv_spiegel_fehler_alarm_stand.letzter_lauf",
+      "tabelle:kv_spiegel_fehler_alarm_stand"
+    ],
     "20261105030100": [
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
