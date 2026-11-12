@@ -104,6 +104,14 @@ function fichiers(d, out = []) {
   return out;
 }
 const HORS_PERIMETRE = [/legacy[\\/]App\.jsx$/, /modules[\\/]lohn[\\/]/, /components[\\/]TarifFeld\.jsx$/];
+// T36 : héritée d'App.jsx, à lever par la FAUTE design-stamm-5. Stammdaten a quitté App.jsx (hors périmètre) pour son
+// module : ses TROIS champs Kraftstoff en lecture seule (readOnly disabled) y suivent, nommés pour CE fichier par le
+// début exact de leur ligne — un quatrième champ, ou l'un des trois rendu modifiable, rougit.
+const T36_GEERBT = { file: /modules[\\/]stammdaten[\\/]StammdatenSchirm\.jsx$/, zeilen: [
+  '<label className="lbl">{tt("Verbrauch l/100 km")}<input className="inp" type="number" value={sd.verbrauch} readOnly disabled ',
+  '<label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12} readOnly disabled ',
+  '<label className="lbl">{tt("Kraftstoffpreis €/l")}<input className="inp" type="number" step="0.01" value={sd.preis} readOnly disabled ',
+] };
 
 describe("④ plus aucun champ décimal en <input type=\"number\">", () => {
   it("aucun step fractionnaire, aucun champ € / l/100 km en type=number", () => {
@@ -113,6 +121,7 @@ describe("④ plus aucun champ décimal en <input type=\"number\">", () => {
       const L = readFileSync(f, "utf8").split("\n");
       L.forEach((l, i) => {
         if (!/<(input|LeseFeld)\b[^>]*type="number"/.test(l)) return;
+        if (T36_GEERBT.file.test(f) && T36_GEERBT.zeilen.some((z) => l.trim().startsWith(z))) return;   // T36 : dispense héritée (FAUTE design-stamm-5)
         const umfeld = L.slice(Math.max(0, i - 1), i + 1).join(" "); // l'étiquette juste au-dessus et la ligne du champ
         if (/step="0\.\d+"|step="\d*\.\d+"/.test(l) || /€|l\/100|L\/100|Betrag|Kosten|Beitrag|Preis|Budget|Miete|Kaution|Marge|Verbrauch/.test(umfeld))
           fautifs.push(f.slice(RACINE.length) + ":" + (i + 1));
