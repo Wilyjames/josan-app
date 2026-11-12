@@ -186,3 +186,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 08:24Z A : archivage de semaine = 402100 (T21) ; 429970 sort (doublon). M2 et M1 se servent eux-mêmes dans leurs réserves de numéros (NUMEROS.md). 418300 T01 OUI (A.mig). FILE-34 @b2b0dd9e16 (21 migrations).
 - 08:34Z A : PROPRIÉTAIRE — T51 : module Projekte & Nachtrag sur le modèle exact du tableur Nachtrag-Tracker (4 Lose) + projet identifié dans le Wochenplan → M1 fait tout (analyse comprise), A contrôle (SPEC + carte avant code). Le fichier est remis par le propriétaire à M1 (pas sur le bus : noms et montants réels).
 - 08:49Z A : numéros T06/T01/T48 ; conf2 contenu refusé aussi ; incidents navigateur 07:33–08:31Z contrôlés (0 dégât, 1 session iPhone réelle) ; READ_FROM prod publié pour M2 ; M2 passation lue (account_id inutile).
+- 08:51Z A : PROPRIÉTAIRE — komm:antraege_ansicht : les 8 profils gardent leurs propres Anträge → M2 adapte avant EIN.

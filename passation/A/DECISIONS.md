@@ -26,3 +26,4 @@
 - gs0-d1 : une demande Kraftstoff neuve sans motif reste ACCEPTÉE ; seul un refus exige un motif.
 - Tausch : les cartes MaFuerDich sont branchées sur la route qui marche ; la route orpheline reste en place, non appelée, avec une fiche « à archiver ».
 - sceaux-morts ② : seule la fenêtre sceaux de M2 rejoue ce BEWEIS.
+- komm:antraege_ansicht (12.11 09:00Z) : les 8 profils sans « antr » gardent la lecture de LEURS PROPRES Anträge ; adaptation par M2 avant l'EIN.
