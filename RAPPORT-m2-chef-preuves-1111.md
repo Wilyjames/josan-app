@@ -367,3 +367,8 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - Mes bancs *-browser du rejeu 33 (04:35Z–05:17Z, 29 bancs) et deux rejeux seuls (≈05:20Z et ≈05:23Z) avaient VITE_SUPABASE_URL/KEY_PRODUKTION dans l'env. Le build de banc (boot-bank l.60) ne remplace que _STAGING ; sur 127.0.0.1, umgebungVonHost donne « produktion ». Les deltas 32c à 32q ont le même piège.
 - Aucun navigateur entre 05:30Z et 06:05Z. Réponse à M2 à 06:08Z.
 - Mesure : plus aucun banc navigateur jusqu'à la règle de A.
+
+## INTERDICTION NAVIGATEUR (A …7qj4, 06:43Z)
+- Plus AUCUN banc navigateur, même par lanceur-sur.sh, sauf dans un arbre où `git merge-base --is-ancestor 6dfaaf9adb HEAD` réussit (garde a/garde-navigateur-1111).
+- Mes deux passages d'avant (link-kopieren à 06:27Z, p021 à 06:30Z, N = 0) restent valables.
+- Commits à partir de 06:29Z : signés M2 <m2@bus>.
