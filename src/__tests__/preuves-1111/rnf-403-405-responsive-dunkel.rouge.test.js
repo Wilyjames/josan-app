@@ -185,11 +185,37 @@ async function tactile(drole) {
   expect(fautes.map((f) => `${f.modus} ${f.breite}px ${f.schrift}% ${f.eintrag}`), "écrans fautifs (tactile)").toEqual([]);
 }
 
+/** 12.11 (reste-non-fait, après …ma3) : 405 SEUL, sombre par le vrai bouton, 375 et 1280 px, avec la lecture
+ *  color(srgb …), le « fond non mesuré » et le blanc en dur avec sa chaîne de fond. RNF_NUR=405 ; JSON rnf-405-<profil>. */
+async function nurDunkel(drole) {
+  const page = await W.anmelden(drole, drole === "mitarbeiter" ? { width: 375, height: 812 } : { width: 1280, height: 800 });
+  await warten(3000);
+  const liste = await eintraege(page, drole);
+  expect(liste.length, "témoin : le menu a des entrées").toBeGreaterThan(0);
+  expect(await dunkelSchalten(page, drole), "témoin : le vrai bouton allume le sombre").toBe("dark");
+  const fautes = [];
+  for (const breite of [375, 1280]) {
+    await page.setViewportSize({ width: breite, height: breite < 600 ? 812 : 800 }); await warten(600);
+    for (const e of liste) {
+      await oeffnen(page, drole, e);
+      const m = await page.evaluate(messen, { modus: "405", telefon: breite < 600 }).catch((x) => ({ fehler: String(x).slice(0, 120) }));
+      if (m.fehler || (m.kontrast && m.kontrast.length) || (m.weiss && m.weiss.length) || (m.fondNonMesure && m.fondNonMesure.length))
+        fautes.push({ profil: drole, eintrag: e, pfad: await page.evaluate(() => location.pathname), modus: "405", breite, schrift: 100, ...m });
+    }
+  }
+  fs.writeFileSync(path.join(AUS, `rnf-405-${drole}.json`), JSON.stringify({ profil: drole, eintraege: liste, fautes }, null, 1));
+  const z = (f) => fautes.filter(f).length;
+  console.log(`RNF-405 ${drole} : ${liste.length} entrées | contraste ${z((f) => f.kontrast && f.kontrast.length)} · blanc ${z((f) => f.weiss && f.weiss.length)} · fond non mesuré ${z((f) => f.fondNonMesure && f.fondNonMesure.length)} | erreurs ${z((f) => f.fehler)}`);
+  expect(W.fremd, "aucune requête hors de la machine").toEqual([]);
+  expect(fautes.filter((f) => f.fehler || (f.kontrast && f.kontrast.length) || (f.weiss && f.weiss.length)).map((f) => `405 ${f.breite}px ${f.eintrag}`), "écrans fautifs (405)").toEqual([]);
+}
+
 describe("Wortlaut 403 / 405 · chaque profil, chaque entrée du menu", () => {
   for (const drole of PROFILE) {
     it(`profil ${drole}`, async () => {
       const tel = { width: 375, height: 812 };
       if (process.env.RNF_NUR === "tactile") return tactile(drole);
+      if (process.env.RNF_NUR === "405") return nurDunkel(drole);
       const page = await W.anmelden(drole, drole === "mitarbeiter" ? tel : { width: 1280, height: 800 });
       await warten(3000);
       const liste = await eintraege(page, drole);
