@@ -105,7 +105,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   // n°139 : une Anfrage peut porter PLUSIEURS documents. Le patron est celui
   // des Belege (`LeitstandBelege:81`) : la liste si elle existe, sinon le
   // fichier unique des anciennes demandes.
-  const alleDateien = (a.dateiIds && a.dateiIds.length ? a.dateiIds : [a.dateiId].filter(Boolean));
+  const alleDateien = [...(a.dateiIds && a.dateiIds.length ? a.dateiIds : [a.dateiId].filter(Boolean)), ...((a.nachtraeglich && a.nachtraeglich.dateiIds) || [])];   // T04 (12.11) : le ticket d'une Notfall-Tankung s'ouvre avant la décision, comme toute pièce ; sans Notfall, la même liste
   // …et la garde « ouvrir avant de décider » compte TOUS les documents. Ne
   // surveiller que le premier l'aurait rendue décorative dès le deuxième
   // ticket : on libère un montant sans avoir vu ce qui le justifie.
@@ -317,6 +317,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               {tt(p.grund)}</span>))}
         </div>}
       <div className="kf-item-g">
+        {a.nachtraeglich && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-nachtraeglich">⚠ {tt("Nachträglich, zu prüfen")}: {euro(a.nachtraeglich.betrag)} · {String(a.nachtraeglich.liter).replace(".", ",")} l{a.nachtraeglich.getanktAm ? " · " + a.nachtraeglich.getanktAm : ""} </span>}{a.belegVerlustGemeldet && !a.belegVerlust && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-verlust-gemeldet">⚠ {tt("Beleg verloren gemeldet")}: „{a.belegVerlustGemeldet.grund}“ </span>}{a.zurueckgezogen && <span className="kf-chip grau" data-anker="kraftstoff.anfrage-zurueckgezogen">{tt("Vom Mitarbeiter zurückgezogen")} </span>}
         {a.besonderheit
           ? <>⭐ {tt("Besonderheit")}: „{a.besonderheitGrund}“</>
           : <>🛠 {tt("Schicht")}: {(a.schichtInfo && `${a.schichtInfo.baustelle} · ${tt(a.schichtInfo.tagLabel || "")} ${a.schichtInfo.datum || ""} · ${a.schichtInfo.uhrzeit || ""}`) || "—"}</>}
