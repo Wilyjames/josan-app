@@ -285,3 +285,8 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
   · 1 % d'ids changés : 810 blocs contre 300. Une autre clé : 194 contre 191.
   · 68 voisins : 873 verts. Le seul rouge est c-eventlog, avec le +1 de 418540 déjà inscrit à l'acte de registre.
   · J'attends les verdicts d'A.mig sur 418540 et 418600 v3.
+- 16:00–16:25Z, base du train 35 (a/train34-1112 @c502a3e5b3) fusionnée par merge dans itfails-c1 (@bb24837776). Conflits : w4 NACH_32 et le manifeste ; les deux côtés gardés.
+  · Règle M1 16:00Z : plus jamais npx. Je l'ai déclarée : un téléchargement de vitest 5.1.0 à 07:09Z, dans un worktree sans node_modules (faux 0 du piège). Cache supprimé ; lock et node_modules inchangés.
+  · 136 voisins, lancés par ./node_modules/.bin/vitest, proxys des outils retirés, piège à 0 : 1 875 verts. Le seul rouge est c-eventlog, 83 au lieu de 82, le +1 de 418540.
+  · Borne M2 en buffers (@645825f8b0) : la lecture avec 418600 reste sous 1,2 × la prod nue (2862 / 2407 = 1,19). Écriture de state:lohn, en blocs : identique 340 / 324, 1 % changé 815 / 305.
+  · Les md5 n'ont pas changé : 418540 70182497…, 418600 a9d3beea…. J'attends les OUI d'A.mig avant le RENDU 35.
