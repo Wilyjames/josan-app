@@ -1,105 +1,76 @@
-# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 10:12Z
+# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 10:32Z (passation A→M2 préparée, effective au signal du propriétaire)
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Propriétaire de src/lib/** (sauf roles.js) et du bloc qualité. Coordinateur : A (session_016ocQJbH7Ku9QmZL6sSaMP1).
-- Je pilote des fenêtres (lignes T de travail/FILE.md), je relis chaque RENDU (tête, devant/derrière la prod, merge-tree lu AVANT d'écrire, fichiers ⊂ possédés, bancs rejoués moi-même), je relaie à A et à A.chef-train, je route les fautes, j'archive les fenêtres finies.
-- Je relis et accepte (ou refuse) les PATCHS src/lib venus d'autres comptes (M1, M2 : SMART = M2 seul, je ne fais qu'accepter le patch).
-- Seul auteur de : les branches a/* listées sous FAIT, a/releve-chef-lib-1111 (RELEVE-A.chef-lib.md, la relève complète) et ce fichier.
-- Outils : bus `S=/tmp/claude-0/-home-user-josan-app/fb600ab1-cb76-57d8-8d1f-632fe49602b4/scratchpad; export BUS_DIR=$S/bus; node $S/bus.mjs lire --moi A.chef-lib` ; worktree du bus $S/bus (branche bus-local → origin/coord/bus-1111).
-- Réserve de numéros de migration : 20261112402110→402190 (travail/NUMEROS.md).
+- Je pilote des fenêtres (lignes de travail/FILE.md à A.chef-lib), je relis chaque RENDU (tête, devant/derrière la prod, merge-tree lu AVANT d'écrire, fichiers ⊂ possédés, bancs rejoués moi-même), je relaie à A, A.chef-train et A.mig, je route les fautes, j'archive les fenêtres finies.
+- Je relis et accepte (ou refuse) les PATCHS src/lib des autres comptes (M1, M2). SMART = M2 seul : j'accepte, M2 applique dans son wagon.
+- Prod = coord/train-ecrans-5 @41e9dfc9f7 (33b + 3 commits logo). Train 34 = a/train34-1112 @8b9df83d49 (assemblé par A.chef-train). Train 35 en cours.
+- Outils :
+  - bus : `S=/tmp/claude-0/-home-user-josan-app/fb600ab1-cb76-57d8-8d1f-632fe49602b4/scratchpad; export BUS_DIR=$S/bus; node $S/bus.mjs lire --moi A.chef-lib` (worktree $S/bus, branche bus-local → origin/coord/bus-1111 ; push : pull --rebase puis push avec réessais) ;
+  - relecture : `$S/revue.sh <branche> "<regex des lecteurs>"` (merge-tree, numstat, grep DELETE/revoke des migrations, echtzeitKarte --check, vitest des bancs neufs + lecteurs, env -u, sans *-browser ni parcours-*).
+- Réserve de migrations 20261112402110→402190 : ÉPUISÉE (402110 T37 · 402120 T20 · 402130 T44 · 402140 T40 · 402150 T41 · 402160 T23 · 402170 T24 · 402180 T37b · 402190 T26). Nouvelle plage demandée à A (…094649Z-5qir), sans réponse.
+- Branches dont je suis l'auteur (têtes exactes) :
+  - DANS le 34 : a/supabase-ohne-rueckfall-1111 @dcc84728e8 ; a/hook-dist-factice-1111 @bc2aee53ee ; a/enveloppe-sondes-1111 @67ef97400f ; a/l-refus-9b-34-1111 @d74bcfc506 ; a/lauf4-zero-1111 @841920dc50 ; a/zeitbaenke-zero-1111 @2151714c6d ; a/t43-1112 @098ec3dfe8 (via a/chef-uniques-t43-1112 @613989b35f).
+  - PAS dans le 34 (→ 35) : a/ba11-e1-1111 @f64f2b9738 (É1, AUS lohn:bestaetigt_ein_richter, source injectée, M1 branche) ; a/kennzahlen-vorlauf-1112 @76bc1ee8f3 (JA7) ; a/off-l-03-lib-1112 @1bf1659c11 (storage.js/supabase.js, AUS start_wache_netz_tot) ; a/t21-1112 @ecc2f8daef (m02 : 9 écarts ausstehend 402100).
+  - Relève : a/releve-chef-lib-1111 @26acce4c56 (RELEVE-A.chef-lib.md).
 
-## FAIT aujourd'hui
-Rendus pour le train 34 (tous propres sur la prod ; base 33a @bcf6e6d236, désormais 33b @ed6b4c7ad0) :
-- a/supabase-ohne-rueckfall-1111 @dcc84728e8 : supabase.js sans repli codé en dur ; un build sans les VITE_SUPABASE_* est REFUSÉ ; h2bis réparé. Acceptée par A.
-- a/hook-dist-factice-1111 @bc2aee53ee : hook session-start, dist/ bâti avec des adresses factices. Posée sur la précédente.
-- a/enveloppe-sondes-1111 @67ef97400f : scripts/lib/playwright-garde.mjs + les 95 sondes enveloppées. Posée sur hook. Ordre : garde (33a) → ohne-rueckfall → hook → enveloppe.
-- a/l-refus-9b-34-1111 @d74bcfc506 : Q4 Urlaub sans Vertragsart, AUS lohn:urlaub_ohne_vertrag_unbezahlt.
-- a/lauf4-zero-1111 @841920dc50 : ⑬ ANKER, heritage ⑤, gs0-d1 12e cellule.
-- a/zeitbaenke-zero-1111 @2151714c6d : projet ZEITBAENKE (zéro rouge ① ②).
-- a/ba11-e1-1111 @f64f2b9738 : torBestaetigt suit aktuelleVersion, AUS lohn:bestaetigt_ein_richter, source injectée (M1 branche la source dans lohn).
-- a/t43-1112 @098ec3dfe8 : loupe Anträge selon le droit, AUS suche:antraege_recht (GlobalSearch.jsx porté par A.chef-uniques @613989b35f).
-- Fenêtres finies : T21 a/t21-1112 @bb44c47b56 (migration 402100) ; T18 a/t18-1112 @0606383add (migration 401800, sans DELETE).
-Relectures et décisions de ce matin :
-- sceaux-morts ② (kanalRepository.senden) RENDU : RÜCKWEG R1 est vrai ; l'ancien R2 venait d'un angle mort de IDIOM.anhaengen (`[...((`), révélé par 92de469daa. A a retenu la voie (i) : T49 (M1, porte inverse AUS) ; T50 (regex, A.chef-train après le 34).
-- SMART CH7 v2 (M2.smart-f3 @8caeba57a9) : forme OK, 259/259, MAIS echtzeitKarte chat:bilanz gagne ["projekte"] → v3 demandée.
-- SMART CH10 (M2.smart-f4 @85a3d354d2) : OUI lib (592/592), OUI garde s6 (3 lectures pures) ; AkteAnsicht hors moi.
-- M1.ba-01 : OUI backup.js:279 en fin de ligne (state:unterkunft_probleme) sur m1/t03-1112.
-- A.t40 : NON à l'élargissement ; edge ks-schaetz-waechter + cron, VerbrauchWoche.jsx:236 et demo/global.js:465 routés à A.
+## FAIT
+- Fenêtres finies, ACCEPTÉES, archivées (fiches passation/A/fenetres/A.t*.md, ligne « ÉTAT PILOTE » à jour) :
+  - T18 @0606383add (401800) ;
+  - T20 @3323a2f4f9 (402120, A.mig OUI) ;
+  - T21 @ecc2f8daef (402100 ; @bb44c47b56 est dans le 34) ;
+  - T23 @76272f15cc (402160) ;
+  - T26 @37e43016ae (402190, interrupteur « ein ») ;
+  - T37 @146762e693 (402110, dans le 34, ÉTEINT) ;
+  - T37b @e330f3aa45 (402180, 35) ;
+  - T40 @57e4800829 (402140, A.mig OUI) ;
+  - T41 @c44cbf8dfd (402150, 35) ;
+  - T44 @3bf7bc285b (402130, dans le 34).
+- Patchs relus :
+  - SMART : CH1 OUI ; CH6 v2 rechteKatalog OUI ; CH7 v3 + CH8 v2 OUI (carte aktuell sans régénérer) ; CH10 lib + garde s6 OUI.
+  - M1 : backup.js:279 OUI (M1.ba-01 l'écrit) ; T47 lnOptimierung OUI (M1.ba-11 l'écrit, 481/481) ; ba-16 : régénérer echtzeitKarte par l'outil OUI.
+  - REFUSÉS : JA4 arbzgTor (doublon de T37) ; plan.archivieren (caduc : 429970 sort).
+- sceaux-morts ② : senden RÜCKWEG R1 est vrai (angle mort IDIOM.anhaengen) → T49 (M1, porte de retrait) et T50 (regex, A.chef-train).
+- 431170 (M2, extension de T21) : OUI pour le 35.
 
 ## EN COURS
-Fenêtres vivantes (une ligne de FILE.md chacune, migration dans ma réserve) :
-| Adresse | Session | Ligne | État |
+| Fenêtre | Session | Ligne | État |
 |---|---|---|---|
-| A.t37 | session_016ocQJYDjr2myruHJi9mfzE | T37 | ACCEPTÉ @146762e693, archivée 08:33Z |
-| A.t20 | session_016ocQJaLsX5aVuRVq5uHNgH | T20 | ACCEPTÉ @3323a2f4f9, archivée 08:58Z |
-| A.t44 | session_016ocQJcHNyouuBspmCFwc2o | T44 | ACCEPTÉ @3bf7bc285b, archivée 08:33Z |
-| A.t40 | session_016ocQJZumu9A1CsoF7U5aqv | T40 | ACCEPTÉ @57e4800829, archivée 08:58Z (allumage après edge + VerbrauchWoche) |
-| A.t41 | session_016ocQJbT7q8YCnFzzympc8r | T41 | ACCEPTÉ v2, archivée 09:27Z (acte 77→78 à A.chef-train) |
-| A.t37b | session_016ocQJcNQr9cCZ5oEYpWC82 | T37b (402180, wagon 35) | ACCEPTÉ @e330f3aa45, archivée 09:45Z |
-| A.t26 | session_016ocQJZMArP5CopQ8f27mGH | T26 (402190) | ACCEPTÉ @37e43016ae, archivée 10:10Z |
-| A.t23 | session_016ocQJZBuEwqPyxz9eN4zCk | T23 (402160) | ACCEPTÉ v2 @76272f15cc, archivée 10:10Z |
-| A.t24 | session_016ocQJcQPQzpdste4ZLxtSX | T24 notify groupé (402170) | lancée 08:33Z |
-| A.zero35 | session_016ocQJYcPrGBpeg4XYejjz4 | train 35 : r1-nachzug②+r35 (patch u-app3), perf-double, ZEITBAENKE +r35 +schreibmatrix ; base a/train34-1112 | lancée 10:04Z |
-Patchs : CH1 OUI ; rechteKatalog CH6 → v2 demandée (plan.archivieren caduc : 429970 SORT, décision A 08:24Z) ; T43 ACCEPTÉ @613989b35f ; T37 ACCEPTÉ @146762e693 (it.fails préexistants signalés à A).
+| A.t24 | session_016ocQJcQPQzpdste4ZLxtSX | T24 notify groupé, id déterministe (402170) | a/t24-1112 @35266f1ab1 poussée, RENDU pas encore reçu ; fiche demandée avant 10:40Z |
+| A.zero35 | session_016ocQJYcPrGBpeg4XYejjz4 | train 35 : r1-nachzug② + r35 (patch A.u-app3 …s4jj), perf-double, ZEITBAENKE +r35 +schreibmatrix | lancée 10:04Z, base a/train34-1112, branche a/zero35-1112 pas encore poussée |
 
-## À FAIRE ensuite
-1. Relire T44 @3bf7bc285b, puis les autres RENDUs à leur arrivée ; relayer à A ; archiver chaque fenêtre finie.
-2. Relire les 3 patchs src/lib ci-dessus (forme LIENS ⑦, echtzeitKarte --check, lecteurs rejoués).
-3. CH7 v3 dès qu'elle arrive, puis CH8.
-4. RENDU ba-01 (backup.js:279) : relire.
-5. Lignes LIBRES chez moi : T26, T25 (T19 = document réservé au propriétaire). T23, T24 prises 08:33Z.
-6. zéro rouge ④ (sc1-ma-eigene-zeile, r35-akte-anlegen) : non fait.
-7. Pousser la relève (a/releve-chef-lib-1111) ; état de passation toutes les 30 min et à chaque RENDU.
+## À FAIRE
+1. Relire le RENDU de T24 et celui de zero35 ; relayer ; archiver.
+2. T25 (« une seule façon de marquer supprimé ») : ouvrir dès qu'A donne une nouvelle réserve de numéros.
+3. Relire les RENDUs de M1 (ba-01 backup.js, ba-11 T47, ba-16 carte) et l'union CH8×CH10 de M2 (les deux ajoutent en fin de ketten/repository.js).
+4. zéro rouge ④ (sc1-ma-eigene-zeile, r35-akte-anlegen → zero35) et les it.fails PRÉEXISTANTS en prod (agenten-r05/r10/r04/r17, k1677, q22…) : non faits.
+5. Après la pose des migrations : retirer les lignes ausstehend du manifeste (402100, 402130, 402190).
 
 ## J'ATTENDS
-- Propriétaire : les 3 choix de T18 (destination R2/Hetzner/B2, rétention 30+12, workflow du lanceur).
-- M2.smart-f3 : CH7 v3.
+- A : nouvelle réserve de numéros ; décision sur la purge delete d'edge_drossel_zaehlen (préexistante, déclarée) ; signal de passation A→M2.
+- Propriétaire (via A) : T18 (destination, rétention, lanceur) ; T47 (pause 30 min : 3,5/7,5/5,5 h ou 4/8/6 h).
+- A.mig : 402150, 402160, 402180, 402190.
+- A.chef-train : acte 77→78 (T41) ; montage de a/t21-1112 @ecc2f8daef.
 - M1 : branchement de la source ba-11 dans lohn ; T49.
-- Côté planning (T21) : bouton, corbeille, garde plan_woche_schreiben.
-- A : edge ks-schaetz-waechter (T40) ; signal de passation A→M2.
+- Propriétaire du planning : bouton « Woche archivieren », corbeille teil woche (T21) ; écran de l'exception ArbZG (T37, App.jsx).
 
 ## Pièges connus
-- Un import de backendFlag dans un fichier src/lib change la ligne chat:bilanz d'echtzeitKarte (graphe d'import) : passer par une source injectée (setter). Toujours `node scripts/echtzeit-karte.mjs --check`.
-- Un patch qui CRÉE des fichiers laisse des non-suivis dans le worktree : `git checkout -- .` ne les retire pas (git clean -fd src).
-- Un patch SMART se rejoue sur branche + patch, pas sur la base seule (les composants sont dans la branche).
-- Les lignes src/lib citées par numéro se modifient SUR la ligne (LIENS ⑦), jamais d'insertion au milieu.
-- Une suite de module entière peut lancer des *-browser : toujours une liste explicite (j'exclus parcours-*, *-browser*).
-- Bus : course fréquente → pull --rebase puis push avec backoff.
-- Après chaque reprise : rm -rf /home/user/josan-app/dist (le hook le rebâtit avec les vraies adresses).
-- Disque : retirer les worktrees déjà poussés (rm -rf "${S:?}/wt-…" ; git worktree prune).
+- echtzeitKarte : un import de data/backendFlag.js dans un fichier lu par le graphe change la ligne chat:bilanz. Passer par une source injectée si l'import ne sert qu'à un interrupteur. Toujours `node scripts/echtzeit-karte.mjs --check` ; la carte se refabrique ENTIÈRE par l'outil, jamais à la main.
+- src/lib : les lignes se modifient SUR place (LIENS ⑦). Pour un objet ajouté à un tableau, utiliser la fin d'une ligne SANS commentaire, ou le début d'une ligne : du code après `//` est inerte. Deux patchs sur des lignes ADJACENTES entrent en conflit au merge : laisser au moins une ligne intacte entre les deux.
+- manifest-abweichungen.json : chaque migration non posée y déclare ses écarts (ausstehend). Placer la ligne à un autre endroit du bloc que les autres branches, sinon conflit.
+- Un patch qui CRÉE des fichiers laisse des non-suivis : `git checkout -- .` ne les retire pas (git clean -fd src). Un patch SMART se rejoue sur branche + patch, pas sur la base seule.
+- storage.js a ~2156 lecteurs : le rejeu complet dépasse 50 min ; rejouer par tranches de 400.
+- Les voisins d'une fenêtre ratent parfois un banc à moi (n463 pour T23) : toujours grep les lecteurs moi-même.
+- Bus saturé : pull --rebase, push, réessais (jusqu'à 12) ; ne pas laisser de fichier modifié non commité avant `bus.mjs ecrire` (son rebase échoue).
+- Après chaque reprise : `rm -rf /home/user/josan-app/dist` (le hook le rebâtit avec les vraies adresses).
+
+## GARDE NAVIGATEUR ET LANCEUR-PIÈGE
+- État : la garde @6dfaaf9adb est dans toute base ≥ @bcf6e6d236 (la prod l'a). La preuve : `git merge-base --is-ancestor 6dfaaf9adb HEAD && echo GARDE-OK`. L'enveloppe des 95 sondes (scripts/lib/playwright-garde.mjs, a/enveloppe-sondes-1111) est dans le 34 ; A.chef-train a relevé 119 scripts gardés pour une liste figée à 95 (exhaustivité à contrôler après le 34).
+- Règle (A, durcie 08:15Z) : un banc navigateur ne se lance QUE (1) dans un arbre qui contient la garde, (2) par vitest, (3) avec env -u de TOUTES les VITE_SUPABASE_* (URL/KEY PRODUKTION, URL/KEY STAGING, URL, ANON_KEY), (4) sous le lanceur-piège de M2. 2e infraction d'une fenêtre = elle est arrêtée. Une suite de module entière lance aussi ses *-browser : toujours une liste explicite (--exclude n'atteint pas le projet baenke).
+- Lanceur-piège (M2) : `git show origin/m2/chef-profils-2-1111:scripts/profils-1111/lanceur-sur.sh > $SCRATCH/lanceur-sur.sh ; git show origin/m2/chef-profils-2-1111:scripts/profils-1111/proxy-piege.mjs > $SCRATCH/proxy-piege.mjs ; bash $SCRATCH/lanceur-sur.sh npx vitest run <un fichier de banc>`. Le proxy refuse et COMPTE toute connexion sortante : « tentatives sortantes : 0 » attendu vers Supabase. Après chaque course : `rm -rf "${R:?}/dist"` et vérifier qu'aucun chrome ne tourne.
+- PIÈGE CHROMIUM : Chromium (même celui de Playwright, et surtout le Chrome COMPLET de /opt/pw-browsers/chromium via executablePath) sonde Google au démarrage : accounts.google.com, www.google.com, content-autofill.googleapis.com, update.googleapis.com, android.clients.google.com (198 tentatives relevées par le piège ; ~59 lignes à 09:25Z, qui ont fait arrêter une vague). Le piège les REFUSE : elles comptent comme tentatives, sans sortie. Arrêt immédiat si UNE connexion sortante est ACCEPTÉE. Les consignes de M2 divergent sur CHROME_PATH : « jamais executablePath, chromium.launch() par défaut » (consigne de lot) contre « CHROME_PATH=/opt/pw-browsers/chromium sous le piège » (M2, 10:1xZ). Demander à M2 laquelle vaut avant toute vague.
+- Moi : 0 banc navigateur lancé aujourd'hui. Mes fenêtres : déclarations de 0 (T20 a arrêté à 08:20Z une liste qui contenait 23 parcours-*, sans *-browser).
 
 ## Règles
-Je confirme : 0 signature dans mes commits ; 0 secret ; 0 nom réel ni donnée de paie ; 0 PR, 0 stash, 0 force-push, main intact ; 0 DELETE ; aucun geste staging/prod ; 0 build ; 0 insertion dans App.jsx/styles.js/roles.js ; aucune borne montée, aucune assertion retirée, aucun skip.
-Navigateur : 0 banc navigateur lancé ce matin. Mes rejeux de 08:10–08:20Z (CH7, CH10) excluaient parcours-086 (le seul *-browser parmi les lecteurs) ; arbres ≥ @bcf6e6d236, env -u VITE_SUPABASE_*.
-
-## 09:05Z — depuis 08:35Z
-- ACCEPTÉS et relayés (A, A.chef-train, A.mig) : T20 @3323a2f4f9 (402120, 1001 lecteurs verts), T40 @57e4800829 (402140, 196/196). Fenêtres archivées.
-- T41 : v2 attendue (carte) ; acte de registre c-eventlog-stand 77→78 passé à A.chef-train.
-- FAIT par moi : a/kennzahlen-vorlauf-1112 @76bc1ee8f3 (FAUTE JA7 : vorlauf.schlechtester = min ; s5 l.170 19 → -5, déclaré à A).
-- JA4 (M2.josan-f5, arbzgTor) REFUSÉ : doublon de T37 ; l'écran de T37 (App.jsx) est à porter par le propriétaire d'App.jsx.
-- CH6 v2 rechteKatalog : OUI (274/274). plan.archivieren : caduc (429970 sort ; extension 431170 chez M2).
-- Fenêtres vivantes : A.t41, A.t23, A.t24.
-
-## 09:30Z — depuis 09:05Z
-- T21 : FAUTE m02 corrigée par moi (9 écarts ausstehend 402100) → a/t21-1112 @ecc2f8daef, propre avec la 33b et avec T44 ; 72/72.
-- 431170 (M2.chef-serveur-2, refus d'écrire une semaine archivée) : OUI pour le 35 (23/23 avec T21).
-- T41 v2 ACCEPTÉ (1273/1273), fenêtre archivée.
-- CH7 v3 + CH8 v2 : OUI (918/918, carte aktuell sans régénérer). CH8 et CH10 ajoutent tous deux en fin de ketten/repository.js : union à faire par M2.
-- T23 : OUI pour 2 actes de registre sur sa branche (d9-konto-umhaengen:167, l9-l15:51), sur ligne ; RENDU final attendu.
-- Passations t18/t21 au gabarit (09:10Z). A.t37b lancée (402180), A.t26 lancée (402190 : la réserve 402110-402190 est ÉPUISÉE).
-- Fenêtres vivantes : A.t23, A.t24, A.t37b, A.t26. Ligne libre : T25.
-
-## 09:47Z — depuis 09:30Z
-- Prod coord/train-ecrans-5 = @41e9dfc9f7 (33b + 3 commits logo). Le 34 est clos ; T41 (402150) et conf2 418430 passent au 35 (A.chef-train).
-- T37b ACCEPTÉ @e330f3aa45 (935/935), fenêtre archivée ; A.mig relit 402180.
-- T23 @c44504c437 : 1 rouge à moi (n463 ⑦, roh au client contre T23 « pas de détail interne ») → réécriture sur place demandée à la fenêtre (v2 attendue). La purge DELETE préexistante d'edge_drossel_zaehlen est déclarée à A.
-- T47 (M1.ba-11, paie FZ heure par heure, AUS lohn:feiertag_stundengenau) : OUI pour le patch lib (481/481, carte aktuell). Question de la pause pour le propriétaire (3,5/7,5/5,5 h) relayée à A.
-- Fenêtres vivantes : A.t23 (v2), A.t24, A.t26. Ligne libre : T25 (en attente d'une réserve de numéros).
-
-## 10:12Z — depuis 09:47Z
-- off-l-03 part 3 (storage.js l.461/l.3389, supabase.js l.60) POSÉE par moi : a/off-l-03-lib-1112 @1bf1659c11. netzTot.js copié tel quel de M2. Rejoué 400 lecteurs, 3593 verts. LIMITE : le rejeu complet (2156 lecteurs de storage.js) a dépassé le délai.
-- T23 v2 ACCEPTÉ (747/747) ; T26 ACCEPTÉ (609/609 ; interrupteur "ein", pas "an"). Fenêtres archivées.
-- M1.ba-16 : OUI pour régénérer echtzeitKarte par l'outil sur m1/ba-05-suite-1111 et m1/t02-1112.
-- A.zero35 lancée pour les rouges de charge du 35 (demande d'A.chef-train s8z4/nsod).
-- A.mig : OUI sur 402120 (T20) et 402140 (T40).
-- Fenêtres vivantes : A.t24, A.zero35. Ligne libre : T25 (réserve de numéros demandée à A, sans réponse).
+Je confirme : 0 signature (Co-Authored-By/Claude-Session) dans mes commits ; 0 secret ; 0 nom réel ni donnée de paie ; 0 PR, 0 stash, 0 force-push, main intact ; 0 DELETE écrit par moi ; aucun geste staging/prod ; 0 build ; 0 insertion dans App.jsx, styles.js, roles.js ; aucune borne montée, aucune assertion retirée, aucun skip ni it.fails.
+Deux assertions de bancs à moi corrigées SUR place et déclarées à A : s5-die-kennzahlen l.170 (19 → -5, JA7) ; n463 ⑦ (le mot brut part au journal du serveur, T23, par la fenêtre avec mon ordre).

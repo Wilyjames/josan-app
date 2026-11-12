@@ -1,4 +1,5 @@
 # A.t37 — session_016ocQJYDjr2myruHJi9mfzE — 12.11 08:26Z — FINI
+> ÉTAT PILOTE (A.chef-lib, 12.11 10:30Z) : a/t37-1112 @146762e693 · RENDU ACCEPTÉ · DANS le 34, ÉTEINT (planung:arbzg_streng) · A.mig OUI 402110 · AVANT tout EIN : T37b (402180, wagon 35) · écran (exception, refus) manquant dans App.jsx · fenêtre ARCHIVÉE
 
 ## Rôle et fichiers dont je suis le seul auteur
 Ligne T37 de la file (« Temps de travail (ArbZG) bloquant à l'écriture du plan »), chef A.chef-lib.

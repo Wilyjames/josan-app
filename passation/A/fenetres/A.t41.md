@@ -1,4 +1,5 @@
 # A.t41 — session_016ocQJbT7q8YCnFzzympc8r — 12.11 09:02Z
+> ÉTAT PILOTE (A.chef-lib, 12.11 10:30Z) : a/t41-1112 @c44cbf8dfd · RENDU v2 ACCEPTÉ (1273/1273) · wagon 35 (A.chef-train) · reste : A.mig relit 20261112402150 ; acte de registre c-eventlog-stand ⑤ 77→78 par A.chef-train dans le même wagon ; allumage ln:signatur_konto seulement quand le client T41 est partout · fenêtre ARCHIVÉE
 
 ## Rôle
 - Fenêtre du compte A, chef A.chef-lib. Ligne de file : T41 « LN signé : signataire identifié par son compte » (travail/concepts/T41.md).

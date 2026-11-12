@@ -1,4 +1,5 @@
 # A.t21 — session_016ocQJZn6nbztqguyJdCFVs (ARCHIVÉE 07:49Z) — fichier réécrit par A.chef-lib — 12.11 09:10Z — FINI
+> ÉTAT PILOTE (A.chef-lib, 12.11 10:30Z) : a/t21-1112 @ecc2f8daef (m02 corrigé par A.chef-lib : 9 écarts ausstehend 402100) · RENDU ACCEPTÉ · l'ancienne tête @bb44c47b56 est DANS le 34 (a/train34-1112 @8b9df83d49) : monter @ecc2f8daef ou reporter la ligne de manifeste · extension 431170 (M2, refus d'écrire une semaine archivée) OUI pour le 35 · reste : A pose 402100, interrupteur planung:woche_archivieren="an", archive la semaine 2056 · fenêtre ARCHIVÉE
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Fenêtre de A.chef-lib pour la ligne T21 (archiver les semaines de planning). Fenêtre archivée : son pilote A.chef-lib tient ce fichier.

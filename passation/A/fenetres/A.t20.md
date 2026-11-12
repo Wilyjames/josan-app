@@ -1,4 +1,5 @@
 # A.t20 — session_016ocQJaLsX5aVuRVq5uHNgH — 12.11 08:20Z
+> ÉTAT PILOTE (A.chef-lib, 12.11 10:30Z) : a/t20-1112 @3323a2f4f9 · RENDU ACCEPTÉ (1001 lecteurs verts) · A.mig OUI sur 20261112402120 · PAS dans le 34 → 35 · reste : A pose 402120, copie, auslagern() à blanc, interrupteur verlauf:archiv_tabelle="an", vérifier le Verlauf, auslagern(true) · fenêtre ARCHIVÉE
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Fenêtre du compte A, chef A.chef-lib. Ligne T20 de la file : « Journal Verlauf : sortir les archives du stockage général » (travail/concepts/T20.md).

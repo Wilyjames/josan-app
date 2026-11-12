@@ -1,4 +1,5 @@
 # A.t26 — session_016ocQJZMArP5CopQ8f27mGH — 12.11 09:41Z
+> ÉTAT PILOTE (A.chef-lib, 12.11 10:30Z) : a/t26-1112 @37e43016ae · RENDU ACCEPTÉ (609/609) · wagon 35 · reste : A.mig relit 20261112402190 ; interrupteur statistik:regeln_lesen = "ein" (PAS « an ») · fenêtre ARCHIVÉE
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Fenêtre de A.chef-lib pour la ligne T26 (seuils de rentabilité invisibles aux salariés).

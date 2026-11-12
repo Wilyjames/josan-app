@@ -1,4 +1,5 @@
 # A.t18 — session_016ocQJaiuqC3bGdMbgx7qqB (ARCHIVÉE 08:04Z) — fichier réécrit par A.chef-lib — 12.11 09:10Z — FINI
+> ÉTAT PILOTE (A.chef-lib, 12.11 10:30Z) : a/t18-1112 @0606383add · RENDU ACCEPTÉ par A.chef-lib · PAS dans le 34 · reste : A.mig relit 20261112401800 (hors réserve, inscrit tel quel), A pose staging (WIEDERHERSTELLUNG.md §5) puis prod · J'ATTENDS le propriétaire : destination (R2/Hetzner/B2), rétention 30+12, workflow du lanceur d'export · fenêtre ARCHIVÉE
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Fenêtre de A.chef-lib pour la ligne T18 (sauvegardes automatiques et hors de la base). Fenêtre archivée : son pilote A.chef-lib tient ce fichier.

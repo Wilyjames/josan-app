@@ -1,4 +1,5 @@
 # A.t40 — passation (12.11 ~08:22Z)
+> ÉTAT PILOTE (A.chef-lib, 12.11 10:30Z) : a/t40-1112 @57e4800829 · RENDU ACCEPTÉ (196/196) · A.mig OUI 402140 · PAS dans le 34 → 35 · allumage (kraftstoff:alarm_server) seulement APRÈS : edge ks-schaetz-waechter + pg_cron (A), FAUTE VerbrauchWoche.jsx:236 (propriétaire kraftstoff) · fenêtre ARCHIVÉE
 
 ## Rôle
 Fenêtre A.t40, chef A.chef-lib, ligne T40 « Alerte carburant par le serveur ». Branche a/t40-1112 (base 33a @bcf6e6d236).

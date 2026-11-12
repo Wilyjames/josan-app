@@ -1,4 +1,5 @@
 # A.t44 — passation (12.11 08:22Z)
+> ÉTAT PILOTE (A.chef-lib, 12.11 10:30Z) : a/t44-1112 @3bf7bc285b · RENDU ACCEPTÉ (69/69) · DANS le 34 · A.mig OUI 402130 · reste : A pose, allume notify:auto_taeglich="an" ; retirer la ligne ausstehend 402130 du manifeste après la pose · fenêtre ARCHIVÉE
 
 ## Rôle et fichiers dont je suis le seul auteur
 Fenêtre de la campagne, chef A.chef-lib. Ligne T44 : notifications automatiques au salarié + rappels quotidiens + alertes de documents.

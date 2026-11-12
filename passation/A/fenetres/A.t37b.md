@@ -1,4 +1,5 @@
 # A.t37b — session_016ocQJcNQr9cCZ5oEYpWC82 — 12.11, pilotée par A.chef-lib
+> ÉTAT PILOTE (A.chef-lib, 12.11 10:30Z) : a/t37b-1112 @e330f3aa45 · RENDU ACCEPTÉ (935/935) · wagon 35 · reste : A.mig relit 20261112402180 (+ vérifier qu'aucune écriture utilisateur ne passe par un déclencheur, exemptée par pg_trigger_depth()>0) · fenêtre ARCHIVÉE
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Fenêtre du wagon T37b (train 35, décision d'A) : extension de la porte ArbZG T37 avant tout EIN.
