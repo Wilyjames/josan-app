@@ -1,14 +1,12 @@
 [
- { "view": "plan", "nom": "Schicht-Detail", "pas": [{ "texte": "Schicht-Details" }] },
- { "view": "plan", "nom": "Tag-duplizieren", "pas": [{ "clic": "[data-anker=\"kasten.tag-duplizieren\"]" }] },
- { "view": "plan", "nom": "Sollbesetzung", "pas": [{ "clic": "[data-anker=\"kasten.soll\"]" }] },
- { "view": "plan", "nom": "Aenderungen-uebertragen", "pas": [{ "clic": "[data-anker=\"kasten.tag-uebertragen\"]" }] },
- { "view": "fzliste", "nom": "Fahrzeug-Bereich", "pas": [{ "clic": "[data-anker=\"fp.fahrzeug-bearbeiten\"]" }] },
+ { "view": "plan", "nom": "Schicht-Detail", "pas": [{ "clic": "[data-anker=\"wochenplan.karte\"]" }] },
+ { "view": "plan", "nom": "Tag-duplizieren", "pas": [{ "clic": "[data-anker=\"wochenplan.duplizieren\"]" }] },
+ { "view": "plan", "nom": "Sollbesetzung", "pas": [{ "clic": "[data-anker=\"wochenplan.soll\"]" }] },
+ { "view": "plan", "nom": "Zwilling-uebertragen", "pas": [{ "clic": "[data-anker=\"wochenplan.zwilling\"]" }] },
  { "view": "fzprotokoll", "nom": "Uebergabe-Protokoll", "pas": [{ "clic": "[data-anker=\"fuhrpark-protokoll-unterschreiben\"]" }] },
- { "view": "matverfolgung", "nom": "Material-Aktion", "pas": [{ "clic": "[data-anker=\"material-ausgeben-direkt\"]" }] },
+ { "view": "matverfolgung", "nom": "Material-Aktion", "pas": [{ "texte": "Journal & Artikel" }, { "clic": "[data-anker=\"material.verfolgung-tab-artikel\"]" }, { "clic": "[data-anker=\"material-ausgeben-direkt\"]" }] },
  { "view": "datencenter", "nom": "Dokument-Ansicht", "pas": [{ "clic": "[data-anker=\"datencenter.fiche.oeffnen\"]" }] },
  { "view": "postfach", "nom": "Datei-Vorschau", "pas": [{ "clic": "button.pf-foto.klickbar" }] },
- { "view": "showroom", "nom": "Team-Gruppen", "pas": [{ "texte": "Gruppen" }] },
  { "view": "konto", "nom": "Passwort-aendern", "pas": [{ "texte": "Passwort ändern" }] },
  { "view": "lage", "nom": "Recherche-globale", "pas": [{ "touche": "Control+k" }] }
 ]
