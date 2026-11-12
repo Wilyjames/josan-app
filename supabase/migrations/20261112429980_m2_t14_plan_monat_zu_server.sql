@@ -319,8 +319,7 @@ begin
              'kaesten', '[]'::jsonb, 'zeilen', '[]'::jsonb,
              'woche', v_l -> 'woche', 'gelesen', v_l -> 'gelesen');
   end;
-end;
-$$;
+end $$;
 revoke execute on function public.plan_woche_schreiben(text, jsonb, jsonb) from public, anon;
 grant execute on function public.plan_woche_schreiben(text, jsonb, jsonb) to authenticated, service_role;
 
