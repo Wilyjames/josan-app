@@ -1,0 +1,104 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "verwaltung",
+   "ev": {
+    "bootAn": 1254,
+    "bootAus": 2591,
+    "txt": "P | Guten Morgen, P-Rolle-Verwaltung 👋 | JOSAN | COCKPIT | Suchen … | Ctrl K | Tutorial | Assistenz | Controlling | D",
+    "menue": 2591,
+    "ruhe": 4131
+   },
+   "menue_ms": 2591,
+   "req_bis_menue": 18,
+   "kb_bis_menue": 377,
+   "statik_kb_gz_bis_menue": 0,
+   "statik_n_bis_menue": 117,
+   "req_bis_ruhe": 32,
+   "kb_bis_ruhe": 384,
+   "db_ms": 550,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "160-410 POST token",
+    "770-1034 rechte_katalog",
+    "777-1065 role_permissions 60KB",
+    "785-1066 role_permissions 50KB",
+    "869-1124 profiles",
+    "1258-1512 (app:demoglobal,plan:index)",
+    "1263-1517 plan_wochen",
+    "1267-1519 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1527-1846 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 81KB",
+    "1550-1870 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1574-1828 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1578-2109 POST rpc/plan_wochen_lesen 70KB",
+    "1833-2097 POST rpc/app_state_eigen_viele_lesen[app:stammdaten]",
+    "1854-2117 POST rpc/app_state_eigen_viele_lesen[state:antraege+state:conf2+state:dispoprofiles]",
+    "2105-2359 (app:stammdaten)",
+    "2126-2391 (state:antraege,state:dispoprofiles)",
+    "2380-2637 (state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen)",
+    "2387-2642 state:verwaltung"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:stamm"
+    ],
+    "ms_klick_bis_letztes": 2828,
+    "statik_kb_gz_gesamt": 0,
+    "statik_kb_gz_schirm": 0,
+    "statik_schirm": [
+     "/src/modules/lohn/components/zahlLesbar.js 0",
+     "/src/modules/lohn/components/bueroPersonalSchirm.js 0",
+     "/src/modules/verlauf/lohnMaske.js 0",
+     "/src/modules/verlauf/zeitraum.js 0",
+     "/src/modules/verlauf/repository.js 0",
+     "/src/modules/verlauf/csv.js 0",
+     "/src/modules/verlauf/sicht.js 0",
+     "/src/modules/verlauf/zaehler.js 0",
+     "/src/modules/verlauf/aktionen.js 0",
+     "/src/modules/verlauf/wer.js 0",
+     "/src/modules/verlauf/bereiche.js 0"
+    ],
+    "req_schirm": 7,
+    "kb_schirm": 4,
+    "doppelt": [],
+    "req_liste": [
+     "POST /functions/v1/admin-accounts 0KB",
+     "POST rpc/kv_tabellen_lesen[state:fuelreq] 0KB",
+     "(state:buerokonfig,state:dispoprofiles) 0KB",
+     "POST rpc/app_state_eigen_viele_lesen[state:dispoprofiles] 2KB",
+     "POST rpc/verlauf_seite 0KB",
+     "state:eventlog_archiv_stand 0KB",
+     "POST rpc/app_state_eigen_viele_lesen[state:buerokonfig+state:dispoprofiles] 2KB"
+    ],
+    "knoten": 1760,
+    "titel": "Funktionen der Mitarbeiter",
+    "lt_n": 10,
+    "lt_max": 466,
+    "lt_summe": 1632
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 2,
+    "gesamt": 3,
+    "req_gesamt": 40,
+    "schluessel": 4
+   }
+  }
+ ]
+}
