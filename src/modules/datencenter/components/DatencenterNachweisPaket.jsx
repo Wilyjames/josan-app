@@ -24,6 +24,7 @@ import { nachweisPaketHerunterladen } from "../../../lib/dokument/geraet.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
+import { kastenZeitraumHinweis } from "../paketZeitraum.js";   // BA06-B4
 
 export default function DatencenterNachweisPaket({ weeks = null, drole = null, akteur = null, einstellungen = null }) {
   const kaesten = useMemo(() => (kaestenAusWochen(weeks) || []).filter((k) => k.titel), [weeks]);
@@ -89,6 +90,10 @@ export default function DatencenterNachweisPaket({ weeks = null, drole = null, a
         </button>
       </div>
       {fehler && <div className="akt-hinweis">{fehler}</div>}
+      {(() => { const h = kastenZeitraumHinweis(gewaehlt, von, bis); return h ? (   /* BA06-B4 : un Kasten est une semaine — la période réellement couverte est dite */
+        <div className="akt-hinweis" role="status" data-anker="datencenter.nachweis-paket.zeitraum-hinweis">
+          {tt("Der Kasten deckt nur")} {berlinDatum(h.von)} – {berlinDatum(h.bis)}: {tt("das Paket enthält nur diese Tage.")}
+        </div>) : null; })()}
       {m && (
         <div className="akt-klein akt-quelle" data-anker="datencenter.nachweis-paket.stand">
           {tt("Nachweis-Paket vorbereitet")}: {m.anzahl} {tt("Dokument(e)")}
