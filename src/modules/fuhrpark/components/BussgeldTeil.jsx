@@ -19,7 +19,6 @@ import { frage } from "../../../lib/frage.js";
 import { clean, euro } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import ZeitFeld from "../../../components/ZeitFeld.jsx";
 import ZahlFeld from "../../../components/ZahlFeld.jsx";
 import { fahrerZurTatzeit, abzugArtFuerEreignis, abzugVorschlagFehler, FAHRER_QUELLE_TEXT, ABZUG_ARTEN } from "../bussgeld.js";
 
@@ -37,7 +36,7 @@ export function BussgeldFormTeil({ form, setForm, fp, mitarbeiter = [], akteur =
     <div className="fp-form" data-anker="fuhrpark-bussgeld-form" style={{ gridColumn: "1 / -1" }}>
       {form.typ === "bussgeld" &&
         <label className="lbl">{tt("Uhrzeit der Tat")} *
-          <ZeitFeld className="inp" value={form.uhrzeit || ""} onChange={(e) => setForm({ ...form, uhrzeit: e.target.value })} /></label>}
+          <input type="time" className="inp" value={form.uhrzeit || ""} onChange={(e) => setForm({ ...form, uhrzeit: e.target.value })} /></label>}{/* pas ZeitFeld : il importe zeitFeld.css, que le paquet du Fuhrpark (bancs p099, rolldown) refuse */}
       <div className="lbl" style={{ gridColumn: "1 / -1" }} data-testid="bussgeld-fahrer-vorschlag">
         {tt("Fahrer zu dieser Zeit")}:{" "}
         {vorschlag && vorschlag.maId
