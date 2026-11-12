@@ -1,0 +1,3304 @@
+{
+ "familles": [
+  {
+   "n": 1,
+   "nom": "marque LN/RE",
+   "sel": "td[data-l=\"LN\"] span, td[data-l=\"RE\"] span",
+   "seuil": 4.5,
+   "audit": "2,34:1",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 6,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.37,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 6,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.37,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 6,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.37,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 6,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.37,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 6,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 9.7,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 7.52,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 9.7,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 6,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 9.7,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 7.52,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 9.7,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 6,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.95,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 6,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.95,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      }
+     ]
+    }
+   ],
+   "fautes": 0,
+   "vus": 48,
+   "emojis": 0
+  },
+  {
+   "n": 2,
+   "nom": "date d'un élément kf",
+   "sel": ".kf-item-h > .kf-item-d",
+   "seuil": 4.5,
+   "audit": "2,64:1",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "07.11.2026 11:58",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "10.11.2026 13:58",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "11.11.2026 16:58",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "07.11.2026 11:58",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "10.11.2026 13:58",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "11.11.2026 16:58",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "07.11.2026 11:58",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "10.11.2026 13:58",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "11.11.2026 16:58",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "07.11.2026 11:58",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "10.11.2026 13:58",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "11.11.2026 16:58",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "07.11.2026 11:58",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "10.11.2026 13:58",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "11.11.2026 16:58",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "07.11.2026 11:58",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "10.11.2026 13:58",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "11.11.2026 16:58",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "07.11.2026 11:58",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "10.11.2026 13:58",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "11.11.2026 16:58",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "07.11.2026 11:58",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "10.11.2026 13:58",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "11.11.2026 16:58",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      }
+     ]
+    }
+   ],
+   "fautes": 0,
+   "vus": 56,
+   "emojis": 0
+  },
+  {
+   "n": 3,
+   "nom": "pastille « offen »",
+   "sel": ".wax-tagz > .wax-tagst.st-offen",
+   "seuil": 4.5,
+   "audit": "2,76:1 / 3,7:1",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "offen",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(248,239,216)",
+       "ratio": 5.56,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(248,239,216)",
+       "ratio": 5.56,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(248,239,216)",
+       "ratio": 5.56,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "offen",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(248,239,216)",
+       "ratio": 5.56,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(248,239,216)",
+       "ratio": 5.56,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(248,239,216)",
+       "ratio": 5.56,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "offen",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(248,239,216)",
+       "ratio": 5.56,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(248,239,216)",
+       "ratio": 5.56,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(248,239,216)",
+       "ratio": 5.56,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "offen",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(248,239,216)",
+       "ratio": 5.56,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(248,239,216)",
+       "ratio": 5.56,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(248,239,216)",
+       "ratio": 5.56,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "offen",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(46,34,19)",
+       "ratio": 6.74,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(46,34,19)",
+       "ratio": 6.74,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(46,34,19)",
+       "ratio": 6.74,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "offen",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(46,34,19)",
+       "ratio": 6.74,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(46,34,19)",
+       "ratio": 6.74,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(46,34,19)",
+       "ratio": 6.74,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "offen",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(46,34,19)",
+       "ratio": 6.74,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(46,34,19)",
+       "ratio": 6.74,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(46,34,19)",
+       "ratio": 6.74,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "offen",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(46,34,19)",
+       "ratio": 6.74,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(46,34,19)",
+       "ratio": 6.74,
+       "emoji": false
+      },
+      {
+       "t": "offen",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(46,34,19)",
+       "ratio": 6.74,
+       "emoji": false
+      }
+     ]
+    }
+   ],
+   "fautes": 0,
+   "vus": 24,
+   "emojis": 0
+  },
+  {
+   "n": 4,
+   "nom": "tiret « vide » de présence",
+   "sel": ".pk-z.pk-real > .fns.pk-leer",
+   "seuil": 4.5,
+   "audit": "2,64:1 / 3,86:1",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 29,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "—",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 29,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "—",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 29,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "—",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 29,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "—",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 29,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "—",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 6.86,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 6.86,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 6.86,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 29,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "—",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 6.86,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 6.86,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 6.86,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 29,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "—",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 6.86,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 6.86,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 6.86,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 29,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "—",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 6.86,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 6.86,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 6.86,
+       "emoji": false
+      }
+     ]
+    }
+   ],
+   "fautes": 0,
+   "vus": 232,
+   "emojis": 0
+  },
+  {
+   "n": 5,
+   "nom": "chiffre de tuile",
+   "sel": ".kpi-row > .kv",
+   "seuil": 3,
+   "audit": "2,5:1",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 5,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "2/14",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      },
+      {
+       "t": "1",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      },
+      {
+       "t": "3",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 5,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "2/14",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      },
+      {
+       "t": "1",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      },
+      {
+       "t": "3",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 9,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "5",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      },
+      {
+       "t": "19",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      },
+      {
+       "t": "3",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 9,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "5",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      },
+      {
+       "t": "19",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      },
+      {
+       "t": "3",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 5,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "2/14",
+       "encre": "rgb(241,231,205)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 12.98,
+       "emoji": false
+      },
+      {
+       "t": "1",
+       "encre": "rgb(241,231,205)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 12.98,
+       "emoji": false
+      },
+      {
+       "t": "3",
+       "encre": "rgb(241,231,205)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 12.98,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 5,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "2/14",
+       "encre": "rgb(241,231,205)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 12.98,
+       "emoji": false
+      },
+      {
+       "t": "1",
+       "encre": "rgb(241,231,205)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 12.98,
+       "emoji": false
+      },
+      {
+       "t": "3",
+       "encre": "rgb(241,231,205)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 12.98,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 9,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "5",
+       "encre": "rgb(241,231,205)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 12.98,
+       "emoji": false
+      },
+      {
+       "t": "19",
+       "encre": "rgb(241,231,205)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 12.98,
+       "emoji": false
+      },
+      {
+       "t": "3",
+       "encre": "rgb(241,231,205)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 12.98,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 9,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "5",
+       "encre": "rgb(241,231,205)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 12.98,
+       "emoji": false
+      },
+      {
+       "t": "19",
+       "encre": "rgb(241,231,205)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 12.98,
+       "emoji": false
+      },
+      {
+       "t": "3",
+       "encre": "rgb(241,231,205)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 12.98,
+       "emoji": false
+      }
+     ]
+    }
+   ],
+   "fautes": 0,
+   "vus": 56,
+   "emojis": 0
+  },
+  {
+   "n": 6,
+   "nom": "pastille d'icône de modale",
+   "sel": ".modal-h > .antrag-ic",
+   "seuil": 4.5,
+   "audit": "2,36:1",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "🔑",
+       "encre": "rgb(255,255,255)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 2.36,
+       "emoji": true
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "🔑",
+       "encre": "rgb(255,255,255)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 2.36,
+       "emoji": true
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "🔑",
+       "encre": "rgb(255,255,255)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 2.36,
+       "emoji": true
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "🔑",
+       "encre": "rgb(255,255,255)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 2.36,
+       "emoji": true
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "🔑",
+       "encre": "rgb(255,255,255)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 2.36,
+       "emoji": true
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "🔑",
+       "encre": "rgb(255,255,255)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 2.36,
+       "emoji": true
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "🔑",
+       "encre": "rgb(255,255,255)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 2.36,
+       "emoji": true
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "🔑",
+       "encre": "rgb(255,255,255)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 2.36,
+       "emoji": true
+      }
+     ]
+    }
+   ],
+   "fautes": 0,
+   "vus": 8,
+   "emojis": 8
+  },
+  {
+   "n": 7,
+   "nom": "chiffres du postfach LN",
+   "sel": ".lnp-zahlen > .lnp-zahl, .lnp-zahl > b",
+   "seuil": 4.5,
+   "audit": "1,1:1",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 11,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "1",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      },
+      {
+       "t": "20Leistungsnachweise",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      },
+      {
+       "t": "20",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 14.86,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 11,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "1",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      },
+      {
+       "t": "20Leistungsnachweise",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      },
+      {
+       "t": "20",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 14.86,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 11,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "1",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      },
+      {
+       "t": "20Leistungsnachweise",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      },
+      {
+       "t": "20",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 14.86,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 11,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "1",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 16.34,
+       "emoji": false
+      },
+      {
+       "t": "20Leistungsnachweise",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      },
+      {
+       "t": "20",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 14.86,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 11,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "1",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 13.21,
+       "emoji": false
+      },
+      {
+       "t": "20Leistungsnachweise",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 14.56,
+       "emoji": false
+      },
+      {
+       "t": "20",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 14.56,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 11,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "1",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 13.21,
+       "emoji": false
+      },
+      {
+       "t": "20Leistungsnachweise",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 14.56,
+       "emoji": false
+      },
+      {
+       "t": "20",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 14.56,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 11,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "1",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 13.21,
+       "emoji": false
+      },
+      {
+       "t": "20Leistungsnachweise",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 14.56,
+       "emoji": false
+      },
+      {
+       "t": "20",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 14.56,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 11,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "1",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 13.21,
+       "emoji": false
+      },
+      {
+       "t": "20Leistungsnachweise",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 14.56,
+       "emoji": false
+      },
+      {
+       "t": "20",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 14.56,
+       "emoji": false
+      }
+     ]
+    }
+   ],
+   "fautes": 0,
+   "vus": 88,
+   "emojis": 0
+  },
+  {
+   "n": 8,
+   "nom": "préparation LNW (trouvée par ressemblance)",
+   "sel": ".lnwb b, .lnwb span, .lnwb td",
+   "seuil": 4.5,
+   "audit": "non audité",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 0,
+     "pire": null,
+     "exemples": []
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 0,
+     "pire": null,
+     "exemples": []
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 0,
+     "pire": null,
+     "exemples": []
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 0,
+     "pire": null,
+     "exemples": []
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 0,
+     "pire": null,
+     "exemples": []
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 0,
+     "pire": null,
+     "exemples": []
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 0,
+     "pire": null,
+     "exemples": []
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 0,
+     "pire": null,
+     "exemples": []
+    }
+   ],
+   "fautes": 0,
+   "vus": 0,
+   "emojis": 0,
+   "cibleAbsente": true,
+   "nonRencontree": true
+  },
+  {
+   "n": 9,
+   "nom": "ligne de tâche du postfach LN",
+   "sel": "[data-anker=\"ln-postfach.aufgabe\"]",
+   "seuil": 4.5,
+   "audit": "2,76:1",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 5,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "Priorität hochVerhin",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "Priorität normalRück",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "Priorität normalRück",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 5,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "Priorität hochVerhin",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "Priorität normalRück",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "Priorität normalRück",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 5,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "Priorität hochVerhin",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "Priorität normalRück",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "Priorität normalRück",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 5,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "Priorität hochVerhin",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "Priorität normalRück",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "Priorität normalRück",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 6,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "Priorität hochVerhin",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "Priorität hochVerhin",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "Priorität normalRück",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 6,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "Priorität hochVerhin",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "Priorität hochVerhin",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "Priorität normalRück",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 6,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "Priorität hochVerhin",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "Priorität hochVerhin",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "Priorität normalRück",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 6,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "Priorität hochVerhin",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "Priorität hochVerhin",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "Priorität normalRück",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      }
+     ]
+    }
+   ],
+   "fautes": 0,
+   "vus": 44,
+   "emojis": 0
+  },
+  {
+   "n": 10,
+   "nom": "pastille WhatsApp (teinte de marque)",
+   "sel": ".ca-btn.ca-wa",
+   "seuil": 3,
+   "audit": "2,50:1",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 2,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "💬",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      },
+      {
+       "t": "💬",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 2,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "💬",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      },
+      {
+       "t": "💬",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 2,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "💬",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      },
+      {
+       "t": "💬",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 2,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "💬",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      },
+      {
+       "t": "💬",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 2,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "💬",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      },
+      {
+       "t": "💬",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 2,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "💬",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      },
+      {
+       "t": "💬",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 2,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "💬",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      },
+      {
+       "t": "💬",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 2,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "💬",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      },
+      {
+       "t": "💬",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      }
+     ]
+    }
+   ],
+   "fautes": 0,
+   "vus": 16,
+   "emojis": 0
+  },
+  {
+   "n": 11,
+   "nom": "« ⓘ » du champ de décision",
+   "sel": ".ef-info",
+   "seuil": 4.5,
+   "audit": "3,05:1 (rnf A.5)",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "ⓘ",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "ⓘ",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "ⓘ",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "ⓘ",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "ⓘ",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 6.99,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "ⓘ",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 6.99,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "ⓘ",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 6.99,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 1,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "ⓘ",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 6.99,
+       "emoji": false
+      }
+     ]
+    }
+   ],
+   "fautes": 0,
+   "vus": 8,
+   "emojis": 0
+  },
+  {
+   "n": 12,
+   "nom": "sous-titre de bandeau de module",
+   "sel": ".mod-bereich-unter, .ln-bereich-unter",
+   "seuil": 4.5,
+   "audit": "1,31:1 (rnf A.1, sombre, 1280)",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 5,
+     "pire": {
+      "t": "Den LN seinem Leistu",
+      "encre": "rgb(185,194,208)",
+      "fond": "rgb(246,244,238)",
+      "ratio": 1.63,
+      "emoji": false
+     },
+     "exemples": [
+      {
+       "t": "Was zurückkommt: öff",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      },
+      {
+       "t": "Den LN seinem Leistu",
+       "encre": "rgb(185,194,208)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 1.63,
+       "emoji": false
+      },
+      {
+       "t": "LN vorbereiten, an S",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 5,
+     "pire": {
+      "t": "Den LN seinem Leistu",
+      "encre": "rgb(185,194,208)",
+      "fond": "rgb(246,244,238)",
+      "ratio": 1.63,
+      "emoji": false
+     },
+     "exemples": [
+      {
+       "t": "Was zurückkommt: öff",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      },
+      {
+       "t": "Den LN seinem Leistu",
+       "encre": "rgb(185,194,208)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 1.63,
+       "emoji": false
+      },
+      {
+       "t": "LN vorbereiten, an S",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 5,
+     "pire": {
+      "t": "Den LN seinem Leistu",
+      "encre": "rgb(185,194,208)",
+      "fond": "rgb(246,244,238)",
+      "ratio": 1.63,
+      "emoji": false
+     },
+     "exemples": [
+      {
+       "t": "Was zurückkommt: öff",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "Den LN seinem Leistu",
+       "encre": "rgb(185,194,208)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 1.63,
+       "emoji": false
+      },
+      {
+       "t": "LN vorbereiten, an S",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 5,
+     "pire": {
+      "t": "Den LN seinem Leistu",
+      "encre": "rgb(185,194,208)",
+      "fond": "rgb(246,244,238)",
+      "ratio": 1.63,
+      "emoji": false
+     },
+     "exemples": [
+      {
+       "t": "Was zurückkommt: öff",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "Den LN seinem Leistu",
+       "encre": "rgb(185,194,208)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 1.63,
+       "emoji": false
+      },
+      {
+       "t": "LN vorbereiten, an S",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 5,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "Was zurückkommt: öff",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 6.99,
+       "emoji": false
+      },
+      {
+       "t": "Den LN seinem Leistu",
+       "encre": "rgb(185,194,208)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 9.81,
+       "emoji": false
+      },
+      {
+       "t": "LN vorbereiten, an S",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 6.99,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 5,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "Was zurückkommt: öff",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 6.99,
+       "emoji": false
+      },
+      {
+       "t": "Den LN seinem Leistu",
+       "encre": "rgb(185,194,208)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 9.81,
+       "emoji": false
+      },
+      {
+       "t": "LN vorbereiten, an S",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 6.99,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 5,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "Was zurückkommt: öff",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "Den LN seinem Leistu",
+       "encre": "rgb(185,194,208)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 9.81,
+       "emoji": false
+      },
+      {
+       "t": "LN vorbereiten, an S",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 5,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "Was zurückkommt: öff",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      },
+      {
+       "t": "Den LN seinem Leistu",
+       "encre": "rgb(185,194,208)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 9.81,
+       "emoji": false
+      },
+      {
+       "t": "LN vorbereiten, an S",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.34,
+       "emoji": false
+      }
+     ]
+    }
+   ],
+   "fautes": 4,
+   "vus": 40,
+   "emojis": 0
+  },
+  {
+   "n": 13,
+   "nom": "pastille de nombre d'un bandeau LN",
+   "sel": ".ln-bereich-zahl",
+   "seuil": 4.5,
+   "audit": "1,53:1 (rnf A.3)",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "3",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      },
+      {
+       "t": "5",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 6.92,
+       "emoji": false
+      },
+      {
+       "t": "6",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "3",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      },
+      {
+       "t": "5",
+       "encre": "rgb(28,32,39)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 6.92,
+       "emoji": false
+      },
+      {
+       "t": "6",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(246,244,238)",
+       "ratio": 5.26,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "3",
+       "encre": "rgb(34,26,8)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 7.3,
+       "emoji": false
+      },
+      {
+       "t": "5",
+       "encre": "rgb(34,26,8)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 7.3,
+       "emoji": false
+      },
+      {
+       "t": "6",
+       "encre": "rgb(34,26,8)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 7.3,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "3",
+       "encre": "rgb(34,26,8)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 7.3,
+       "emoji": false
+      },
+      {
+       "t": "5",
+       "encre": "rgb(34,26,8)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 7.3,
+       "emoji": false
+      },
+      {
+       "t": "6",
+       "encre": "rgb(34,26,8)",
+       "fond": "rgb(201,164,76)",
+       "ratio": 7.3,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 3,
+     "pire": {
+      "t": "5",
+      "encre": "rgb(228,234,242)",
+      "fond": "rgb(212,188,133)",
+      "ratio": 1.53,
+      "emoji": false
+     },
+     "exemples": [
+      {
+       "t": "3",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 6.99,
+       "emoji": false
+      },
+      {
+       "t": "5",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(212,188,133)",
+       "ratio": 1.53,
+       "emoji": false
+      },
+      {
+       "t": "6",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 6.99,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 3,
+     "pire": {
+      "t": "5",
+      "encre": "rgb(228,234,242)",
+      "fond": "rgb(212,188,133)",
+      "ratio": 1.53,
+      "emoji": false
+     },
+     "exemples": [
+      {
+       "t": "3",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 6.99,
+       "emoji": false
+      },
+      {
+       "t": "5",
+       "encre": "rgb(228,234,242)",
+       "fond": "rgb(212,188,133)",
+       "ratio": 1.53,
+       "emoji": false
+      },
+      {
+       "t": "6",
+       "encre": "rgb(154,164,178)",
+       "fond": "rgb(20,25,34)",
+       "ratio": 6.99,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "3",
+       "encre": "rgb(34,26,8)",
+       "fond": "rgb(212,188,133)",
+       "ratio": 9.29,
+       "emoji": false
+      },
+      {
+       "t": "5",
+       "encre": "rgb(34,26,8)",
+       "fond": "rgb(212,188,133)",
+       "ratio": 9.29,
+       "emoji": false
+      },
+      {
+       "t": "6",
+       "encre": "rgb(34,26,8)",
+       "fond": "rgb(212,188,133)",
+       "ratio": 9.29,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 3,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "3",
+       "encre": "rgb(34,26,8)",
+       "fond": "rgb(212,188,133)",
+       "ratio": 9.29,
+       "emoji": false
+      },
+      {
+       "t": "5",
+       "encre": "rgb(34,26,8)",
+       "fond": "rgb(212,188,133)",
+       "ratio": 9.29,
+       "emoji": false
+      },
+      {
+       "t": "6",
+       "encre": "rgb(34,26,8)",
+       "fond": "rgb(212,188,133)",
+       "ratio": 9.29,
+       "emoji": false
+      }
+     ]
+    }
+   ],
+   "fautes": 2,
+   "vus": 24,
+   "emojis": 0
+  },
+  {
+   "n": 14,
+   "nom": "étiquette de carte LN",
+   "sel": ".ln-card-tag",
+   "seuil": 4.5,
+   "audit": "2,99:1 (rnf A.3)",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 23,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "🗓 09.11.26 – 11.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "🗓 09.11.26",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "🗓 10.11.26 – 12.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 23,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "🗓 09.11.26 – 11.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "🗓 09.11.26",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "🗓 10.11.26 – 12.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 23,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "🗓 09.11.26 – 11.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "🗓 09.11.26",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "🗓 10.11.26 – 12.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 23,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "🗓 09.11.26 – 11.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "🗓 09.11.26",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      },
+      {
+       "t": "🗓 10.11.26 – 12.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 5.78,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 23,
+     "pire": {
+      "t": "🗓 14.11.26",
+      "encre": "rgb(95,102,114)",
+      "fond": "rgb(21,27,36)",
+      "ratio": 2.99,
+      "emoji": false
+     },
+     "exemples": [
+      {
+       "t": "🗓 09.11.26 – 11.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 2.99,
+       "emoji": false
+      },
+      {
+       "t": "🗓 09.11.26",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 2.99,
+       "emoji": false
+      },
+      {
+       "t": "🗓 10.11.26 – 12.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 2.99,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 23,
+     "pire": {
+      "t": "🗓 14.11.26",
+      "encre": "rgb(95,102,114)",
+      "fond": "rgb(21,27,36)",
+      "ratio": 2.99,
+      "emoji": false
+     },
+     "exemples": [
+      {
+       "t": "🗓 09.11.26 – 11.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 2.99,
+       "emoji": false
+      },
+      {
+       "t": "🗓 09.11.26",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 2.99,
+       "emoji": false
+      },
+      {
+       "t": "🗓 10.11.26 – 12.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 2.99,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 23,
+     "pire": {
+      "t": "🗓 14.11.26",
+      "encre": "rgb(95,102,114)",
+      "fond": "rgb(21,27,36)",
+      "ratio": 2.99,
+      "emoji": false
+     },
+     "exemples": [
+      {
+       "t": "🗓 09.11.26 – 11.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 2.99,
+       "emoji": false
+      },
+      {
+       "t": "🗓 09.11.26",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 2.99,
+       "emoji": false
+      },
+      {
+       "t": "🗓 10.11.26 – 12.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 2.99,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 23,
+     "pire": {
+      "t": "🗓 14.11.26",
+      "encre": "rgb(95,102,114)",
+      "fond": "rgb(21,27,36)",
+      "ratio": 2.99,
+      "emoji": false
+     },
+     "exemples": [
+      {
+       "t": "🗓 09.11.26 – 11.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 2.99,
+       "emoji": false
+      },
+      {
+       "t": "🗓 09.11.26",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 2.99,
+       "emoji": false
+      },
+      {
+       "t": "🗓 10.11.26 – 12.11.",
+       "encre": "rgb(95,102,114)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 2.99,
+       "emoji": false
+      }
+     ]
+    }
+   ],
+   "fautes": 4,
+   "vus": 184,
+   "emojis": 0
+  },
+  {
+   "n": 15,
+   "nom": "« ✓ » « — » du Postfach (Geschäftsführung)",
+   "sel": "td span",
+   "seuil": 4.5,
+   "audit": "1,79 à 2,72:1 (rnf A.2)",
+   "cases": [
+    {
+     "breite": 360,
+     "theme": "hell",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.37,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "hell",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.37,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "hell",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.37,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "hell",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(122,90,18)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.37,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(42,107,69)",
+       "fond": "rgb(255,255,255)",
+       "ratio": 6.39,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 360,
+     "theme": "dunkel",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 9.7,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 7.52,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 9.7,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 412,
+     "theme": "dunkel",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 9.7,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 7.52,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(21,27,36)",
+       "ratio": 9.7,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 768,
+     "theme": "dunkel",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.95,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      }
+     ]
+    },
+    {
+     "breite": 1280,
+     "theme": "dunkel",
+     "noeuds": 7,
+     "pire": null,
+     "exemples": [
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      },
+      {
+       "t": "—",
+       "encre": "rgb(217,160,91)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 6.95,
+       "emoji": false
+      },
+      {
+       "t": "✓",
+       "encre": "rgb(143,209,158)",
+       "fond": "rgb(27,34,45)",
+       "ratio": 8.97,
+       "emoji": false
+      }
+     ]
+    }
+   ],
+   "fautes": 0,
+   "vus": 56,
+   "emojis": 0
+  }
+ ],
+ "fautes": 10,
+ "lightDark": {
+  "hell": {
+   "supporte": true,
+   "colorScheme": "normal",
+   "theme": "light",
+   "resolu": "rgb(1, 2, 3)",
+   "bascule": false
+  },
+  "dunkel": {
+   "supporte": true,
+   "colorScheme": "dark",
+   "theme": "dark",
+   "resolu": "rgb(250, 251, 252)",
+   "bascule": true
+  }
+ },
+ "resume": [
+  "f1 marque LN/RE : 0 fautes, 48 nœuds vus",
+  "f2 date d'un élément kf : 0 fautes, 56 nœuds vus",
+  "f3 pastille « offen » : 0 fautes, 24 nœuds vus",
+  "f4 tiret « vide » de présence : 0 fautes, 232 nœuds vus",
+  "f5 chiffre de tuile : 0 fautes, 56 nœuds vus",
+  "f6 pastille d'icône de modale : 0 fautes, 8 nœuds vus (8 émojis écartés)",
+  "f7 chiffres du postfach LN : 0 fautes, 88 nœuds vus",
+  "f8 préparation LNW (trouvée par ressemblance) : 0 fautes, 0 nœuds vus — CIBLE ABSENTE",
+  "f9 ligne de tâche du postfach LN : 0 fautes, 44 nœuds vus",
+  "f10 pastille WhatsApp (teinte de marque) : 0 fautes, 16 nœuds vus",
+  "f11 « ⓘ » du champ de décision : 0 fautes, 8 nœuds vus",
+  "f12 sous-titre de bandeau de module : 4 fautes, 40 nœuds vus · pire 1.63:1 (audit : 1,31:1 (rnf A.1, sombre, 1280))",
+  "f13 pastille de nombre d'un bandeau LN : 2 fautes, 24 nœuds vus · pire 1.53:1 (audit : 1,53:1 (rnf A.3))",
+  "f14 étiquette de carte LN : 4 fautes, 184 nœuds vus · pire 2.99:1 (audit : 2,99:1 (rnf A.3))",
+  "f15 « ✓ » « — » du Postfach (Geschäftsführung) : 0 fautes, 56 nœuds vus"
+ ]
+}
