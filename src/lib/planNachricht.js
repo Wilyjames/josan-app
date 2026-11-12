@@ -287,7 +287,7 @@ export function schichtModell(e, { week, eins = [], name, sd, wi, hinweise, datu
         ...(mm.artikelId ? { artikelId: mm.artikelId } : {}), ...(mm.boxen != null ? { boxen: mm.boxen } : {}),
         tagesStatus: materialStatusDesTages(blk, mm, tagIso, wochen), standort: mm.standort || "" })),
     kritisch: !!e.kritisch,
-    hinweis: nurVoll((hinweise && hinweise[`${wi}_${e.block}`]) || ""),
+    hinweis: nurVoll(hinweisFuer(hinweise, { tag: week && week.tag, wi, bi: e.block })),   // L-REFUS-7 · A#5/X5
     artDerArbeit: nurVoll(z.artDerArbeit || ""), betra: nurVoll(z.betra || ""), sipla: nurVoll(z.sipla || ""),
     unterlagen: nurVoll(z.unterlagen || ""),
     kontakte: !voll ? [] : (z.kontakte || []).map((k) => ({ art: KONTAKT_LABEL[k.art] || "Kontakt",
@@ -521,3 +521,4 @@ export function planNachrichtenAlle(week, eins, wi, hinweise, sd, wochen = null)
     .map((n) => planNachricht(n, week, eins, wi, hinweise, sd, { sprache: spracheVon(sd, n), wochen }))
     .join(PLAN_TRENNER);
 }
+import { hinweisFuer } from "./woche.js";   // L-REFUS-7 · A#5/X5 (import en fin de module : les lignes citées ne bougent pas)

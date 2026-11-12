@@ -1285,11 +1285,11 @@ function verlaufGemerkt(e, lauf) {
   // L'id est frappé HORS du try : le registre suit l'écriture même quand le
   // disque refuse la ligne — sans lui, un rejet que personne n'attend
   // remonterait en « unhandled rejection ».
-  if (verlaufRejeu) return lauf();   // revue 11.11 (l-revue-d V3) : un REJEU n'est pas redéposé — sa ligne est déjà sur le disque sous son id, et son vrai résultat revient à `verlaufNachholen`
+  if (verlaufRejeu) return verlaufOffline() ? Promise.reject(verlaufOfflineFehler()) : lauf();   // revue 11.11 (l-revue-d V3) : un REJEU n'est pas redéposé — sa ligne est déjà sur le disque sous son id, et son vrai résultat revient à `verlaufNachholen`
   const id = verlaufSpurId();
   let gemerkt = false; try { gemerkt = verlaufVormerken({ id, e }) !== false; }
   catch (err) { console.warn("[verlauf] ligne non déposée sur le disque", err); }
-  const p = lauf();
+  const p = gemerkt && verlaufOffline() ? Promise.reject(verlaufOfflineFehler()) : lauf();   // L-REFUS-7 · BA01-LIB-1 : hors ligne, la ligne attend dans la file DU JOURNAL (verlaufNachholen), jamais dans la file KV de storage (rejouée en écriture directe de state:eventlog → 403 → « abgelehnt … Papierkorb »)
   verlaufBeobachten(id, p).then((ok) => { if (ok) verlaufNachholenBald(); });   // la file suit l'écriture RÉELLE : la ligne reste sur le disque jusqu'au vrai envoi · revue 11.11 (l-revue-d V1) : une écriture qui aboutit prouve réseau ET session — c'est le moment d'emmener ce qui attend
   return p.catch((err) => { if (gemerkt && netzFehler((err && err.cause) || err)) return eintragBauen({ ...e, id: e.id || id, ts: e.ts || new Date().toISOString() }); throw err; });   // revue 11.11 (P084-05) : hors ligne, le geste ne tombe pas pour une trace déjà gardée
 }
@@ -1761,3 +1761,22 @@ async function mitTabelleLesen() {
   if (DEMO || !istTeamModus()) return false;
   return !(await kvJournalOffenSicher());
 }
+
+// ============================================================
+//  L-REFUS-7 · BA01-LIB-1 (11.11.2026, TERRAIN) — HORS LIGNE, LE VERLAUF ATTEND DANS SA PROPRE FILE.
+//  Un Mitarbeiter dépose une Krankmeldung hors ligne. Le verdict « journal KV fermé à ce compte » (S1,
+//  kvJournalOffen) ne se demande pas sans réseau : il valait « ouvert », l'écriture de state:eventlog
+//  partait dans la file KV de storage, et à la reconnexion elle était rejouée en écriture DIRECTE → 403 →
+//  verweigertBeiseitelegen → « 1 Eingabe vom Server abgelehnt … Papierkorb » — alors que sa demande était
+//  enregistrée. Désormais, hors ligne (navigator.onLine === false, mode équipe), une ligne DÉJÀ déposée
+//  sur le disque (verlaufVormerken) n'est pas tentée : elle attend, le geste ne tombe pas (P084-05), et
+//  `verlaufNachholen` la rejoue au retour du réseau (événement `online`), en ligne — là où le verdict se
+//  demande et où la table (verlauf_anhaengen, idempotente par l'id) la reçoit si le KV est fermé.
+//  Une ligne que le disque n'a pas prise suit le chemin d'avant (rien ne se perd).
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro.
+// ============================================================
+function verlaufOffline() {
+  try { return !DEMO && istTeamModus() && typeof navigator !== "undefined" && navigator && navigator.onLine === false; }
+  catch { return false; }
+}
+function verlaufOfflineFehler() { return new Error("network offline — die Verlauf-Zeile wartet auf dem Gerät (verlaufNachholen)"); }

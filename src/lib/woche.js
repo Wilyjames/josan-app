@@ -1341,7 +1341,7 @@ export function buildICS(name,data,hinweise){
   items.forEach((e)=>{const[von,bis]=splitUhrzeit(e.uhrzeit);const s=new Date(e.start);
     const en=new Date(s);const ab=von?null:abZeit(e.uhrzeit),tb=parseHM(bis||"16:00"),tv=parseHM(von||"07:00");
     if(ab)en.setMinutes(en.getMinutes()+540);else{en.setHours(Math.floor(tb/60),tb%60,0,0);if(tb<=tv%1440)en.setDate(en.getDate()+1);}   // audit 11.11 (mod-lib M1/M2) : « ab HH:MM » garde les 9 h du défaut depuis SON heure ; « 24:00-06:00 » ne finit plus un jour trop tard
-    const hw=(hinweise||{})[`${e.wi}_${e.block}`]||"";
+    const hw=hinweisFuer(hinweise,{tag:((data&&data.weeks&&data.weeks[e.wi])||{}).tag,wi:e.wi,bi:e.block});   // L-REFUS-7 · A#5/X5 : clé stable `tag|bi`, repli `wi_bi`
     // n°270 · 2e occurrence de la meme famille que planNachricht : le fichier
     // calendrier est l autre document qui dit au salarie « sois la ». Il naissait
     // de `nextShifts` -> `geplanteSchicht` -> `wirk.zaehlt`, donc VRAI pour un
@@ -1374,3 +1374,28 @@ export function buildICSAltBereinigung(name,data){
   const items=nextShifts(data,name,new Date(0),true);let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
   items.forEach((e,i)=>{ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(new Date(e.start))}\r\nSTATUS:CANCELLED\r\nSUMMARY:Alter Eintrag (ersetzt)\r\nEND:VEVENT\r\n`;});
   return ics+"END:VCALENDAR\r\n";}
+
+// ------------------------------------------------------------
+//  L-REFUS-7 · A#5/X5 (12.11.2026) — LA NOTE DE KASTEN GLISSAIT DE SEMAINE.
+//  Les Hinweise étaient rangés sous `${wi}_${bi}` : `wi` est le RANG de la
+//  semaine dans la liste. Ajouter, copier ou supprimer une semaine décale les
+//  rangs, et la note passait sur la semaine voisine (WhatsApp, ICS, Kaskade).
+//  Clé stable : `${week.tag}|${bi}` (même forme que les clés de Kasten).
+//  Lecture : la clé stable d'abord ; si elle n'existe pas, l'ancienne `wi_bi`
+//  (données déjà stockées). Rien n'est effacé.
+// ------------------------------------------------------------
+const hinweisTag=(tag)=>String(tag==null?"":tag).trim();
+export function hinweisSchluessel(tag,bi){const t=hinweisTag(tag);return t?`${t}|${bi}`:null;}
+export function hinweisFuer(hinweise,{tag,wi,bi}={}){
+  const h=hinweise&&typeof hinweise==="object"?hinweise:{};const s=hinweisSchluessel(tag,bi);
+  if(s&&Object.prototype.hasOwnProperty.call(h,s))return h[s]==null?"":h[s];
+  if(wi!=null&&wi>=0){const a=h[`${wi}_${bi}`];if(a!=null)return a;}
+  return "";}
+/** Ajoute la clé stable de chaque ancienne clé `wi_bi`, lue dans l'ordre ACTUEL
+ *  des semaines. À passer avant tout geste qui décale les rangs. Les anciennes
+ *  clés restent (rien n'est effacé) ; une clé stable déjà posée n'est pas écrasée. */
+export function hinweiseStabilisieren(hinweise,weeks){
+  const h=hinweise&&typeof hinweise==="object"?hinweise:{};const out={...h};const w=Array.isArray(weeks)?weeks:[];
+  for(const [k,v] of Object.entries(h)){const m=/^(\d+)_(\d+)$/.exec(k);if(!m)continue;
+    const s=hinweisSchluessel((w[+m[1]]||{}).tag,+m[2]);if(s&&!Object.prototype.hasOwnProperty.call(out,s))out[s]=v;}
+  return out;}
