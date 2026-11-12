@@ -317,7 +317,7 @@ pendant la passe ; la base de mesure est restée `bcf6e6d236`, sur consigne.
 | `src/__tests__/qcm/r1-nachzug-szenen.test.js` | ② die Handszenen an den Türen des Bereichs « urlaubkonto » folgen dem Code (Refus nur, wo er zu ist) | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
 | `src/__tests__/srv-app-state-declencheurs/schreibmatrix-dispomsgs-pglite.test.js` | le code dérive bien la paire (sinon cette migration n'aurait pas lieu d'être) | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
 | `src/modules/phasec/__tests__/p2.phasec-rendu.test.js` | chaque cible PEINTE atteint 44 px à 375 px, dans les deux thèmes | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
-| `src/__tests__/ext03/dokumente-je-tuer-pglite.test.js` | 2000 documents : la garde reste linéaire (R3.4 : le MA signait sous le délai du serveur) | (non relevée : la moitié a été coupée avant son récapitulatif) | **Délai ou course** — vert dès qu'il est joué seul. | NON DÉTERMINISTE — vert seul vert 3/3 | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
+| `src/__tests__/ext03/dokumente-je-tuer-pglite.test.js` | 2000 documents : la garde reste linéaire (R3.4 : le MA signait sous le délai du serveur) | (non relevée : la moitié a été coupée avant son récapitulatif) | **Délai ou course** — vert dès qu'il est joué seul. | NON DÉTERMINISTE — vert seul vert 3/3 | A.chef-lib | Non signalé comme corrigé | 34 |
 | `src/__tests__/r3638/verlauf-maske-grenze-pglite.test.js` | ② Leistung : Seite mit 200 Einträgen je Form, alt (560300) gegen neu (Median aus 5) | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
 | `src/__tests__/k3dok/torwache-zitat-aufloesbar.test.js` | AUCUNE porte de la maison ne tombe sur `undefined` — ni les miennes, ni les autres | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
 | `src/__tests__/lauf4/waechter-bank-parameter-an-toren.test.js` | ① aucune porte appelée en signature ne retombe en silence sur modus:objet | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | A.chef-lib | Non signalé comme corrigé | 34 |
@@ -387,14 +387,14 @@ Le verdict est net : **sept sur huit sont verts seuls**, un seul est reproductib
 
 | banc | cas | 3 passes seul | durée seul / sous charge | classe | cause (fichier:ligne) | porteur | corrigé dans le 34 ? |
 |---|---|---|---|---|---|---|---|
-| `src/modules/phasec/__tests__/p2.phasec-rendu.test.js` | chaque cible PEINTE atteint 44 px à 375 px | vert 3/3 | 24 s / 21,5 s | NON DÉTERMINISTE — **délai** | `vite.config.js:170` (`testTimeout: 20000`) : sous deux tranches concurrentes le fichier franchit l'échéance | A.chef-lib (proposé) | non signalé |
-| `src/__tests__/k3dok/torwache-zitat-aufloesbar.test.js` | AUCUNE porte ne tombe sur `undefined` | vert 3/3 | **9 s** / 22,0 s | NON DÉTERMINISTE — **délai** | idem ; seul il tient en 9 s, soit plus de deux fois sous l'échéance | A.chef-lib (proposé) | non signalé |
+| `src/modules/phasec/__tests__/p2.phasec-rendu.test.js` | chaque cible PEINTE atteint 44 px à 375 px | vert 3/3 | 24 s / 21,5 s | NON DÉTERMINISTE — **délai** | `vite.config.js:170` (`testTimeout: 20000`) : sous deux tranches concurrentes le fichier franchit l'échéance | A.chef-lib | non signalé |
+| `src/__tests__/k3dok/torwache-zitat-aufloesbar.test.js` | AUCUNE porte ne tombe sur `undefined` | vert 3/3 | **9 s** / 22,0 s | NON DÉTERMINISTE — **délai** | idem ; seul il tient en 9 s, soit plus de deux fois sous l'échéance | A.chef-lib | non signalé |
 | `src/__tests__/lauf4/liens.test.js` | ④ aucune porte d'écriture du Gate Sweep n'est oubliée | vert 3/3 | **218 s** / 24,9 s | NON DÉTERMINISTE — **délai** | banc d'analyse statique qui lit l'arbre des sources ; 218 s seul, il ne tient que parce qu'aucune de ses assertions n'a d'échéance propre | A.chef-lib | non signalé |
-| `src/__tests__/qcm-los-r2/c8-kaskade-im-gate-sweep.test.js` | ③ WRONG ACTOR / LIVE RIGHT REMOVED verts sur `darfKaskade(drole)` | vert 3/3 | 15 s / 25,8 s | NON DÉTERMINISTE — **délai** | `vite.config.js:170` | A.chef-lib (proposé) | non signalé |
-| `src/__tests__/r3638/verlauf-maske-grenze-pglite.test.js` | ② Leistung : 200 entrées par forme, ancien contre nouveau | vert 3/3 | 19 s / 29,8 s | NON DÉTERMINISTE — **délai** | banc chronométré (médiane sur 5) non déclaré dans `ZEITBAENKE` : il se joue en parallèle d'autres fichiers | A.chef-lib (proposé) | non signalé |
-| `src/__tests__/srv-app-state-declencheurs/schreibmatrix-dispomsgs-pglite.test.js` | le code dérive bien la paire | vert 3/3 | **150 s** / 32,7 s | NON DÉTERMINISTE — **délai** | 150 s seul : la marge sous l'échéance est nulle dès qu'un autre fichier partage les workers | A.chef-lib (proposé) | non signalé |
+| `src/__tests__/qcm-los-r2/c8-kaskade-im-gate-sweep.test.js` | ③ WRONG ACTOR / LIVE RIGHT REMOVED verts sur `darfKaskade(drole)` | vert 3/3 | 15 s / 25,8 s | NON DÉTERMINISTE — **délai** | `vite.config.js:170` | A.chef-lib | non signalé |
+| `src/__tests__/r3638/verlauf-maske-grenze-pglite.test.js` | ② Leistung : 200 entrées par forme, ancien contre nouveau | vert 3/3 | 19 s / 29,8 s | NON DÉTERMINISTE — **délai** | banc chronométré (médiane sur 5) non déclaré dans `ZEITBAENKE` : il se joue en parallèle d'autres fichiers | A.chef-lib | non signalé |
+| `src/__tests__/srv-app-state-declencheurs/schreibmatrix-dispomsgs-pglite.test.js` | le code dérive bien la paire | vert 3/3 | **150 s** / 32,7 s | NON DÉTERMINISTE — **délai** | 150 s seul : la marge sous l'échéance est nulle dès qu'un autre fichier partage les workers | A.chef-lib | non signalé |
 | `src/__tests__/lauf4/waechter-bank-parameter-an-toren.test.js` | ① aucune porte en signature ne retombe sur `modus:objet` | vert 3/3 | 22 s / 36,8 s | NON DÉTERMINISTE — **délai** | `vite.config.js:170` | A.chef-lib | non signalé |
-| `src/__tests__/qcm/r1-nachzug-szenen.test.js` | ② les scènes aux portes de « urlaubkonto » suivent le code | **ROUGE 3/3** | 28 s / 59,3 s | **BANC** | `src/__tests__/qcm/r1-nachzug-szenen.test.js:83` — `schreibRollen("urlaubkonto")` est recalculé **à chaque tour** de la boucle ouverte l. 78, alors que son argument est constant ; le cas dépasse seul les 20 000 ms et rend `Test timed out`, sans qu'aucune assertion soit démentie | A.chef-lib (proposé) — si `src/lib/roles.js` s'est alourdi, la cause est partagée ; **non mesuré ici** | non signalé |
+| `src/__tests__/qcm/r1-nachzug-szenen.test.js` | ② les scènes aux portes de « urlaubkonto » suivent le code | **ROUGE 3/3** | 28 s / 59,3 s | **BANC** | `src/__tests__/qcm/r1-nachzug-szenen.test.js:83` — `schreibRollen("urlaubkonto")` est recalculé **à chaque tour** de la boucle ouverte l. 78, alors que son argument est constant ; le cas dépasse seul les 20 000 ms et rend `Test timed out`, sans qu'aucune assertion soit démentie | A.chef-lib — si `src/lib/roles.js` s'est alourdi, la cause est partagée ; **non mesuré ici** | non signalé |
 
 **Ce que ces huit disent ensemble.** Aucun n'accuse l'app. Sept tombent sur la même
 cause unique — l'échéance globale de 20 s de `vite.config.js:170`, franchie sous charge
@@ -460,3 +460,72 @@ partagent la machine — un cas que `vite.config.js` dit lui-même ne pas couvri
 Tout le reste des rouges de la journée est soit un artefact en retard, soit un gabarit de
 banc périmé, soit un cas vert dès qu'il est joué seul. **Aucun n'accuse l'app.**
 Le seul angle mort qui demeure est celui des 165 bancs à navigateur.
+
+---
+
+# Quatrième passe — la vague navigateur : quatre tentatives, mise en pause (12.11.2026)
+
+Base : `coord/train-ecrans-5` @ `41e9dfc9f7`, qui **contient** la garde `6dfaaf9adb`
+(vérifié par `git merge-base --is-ancestor`). Toutes les tentatives sous le lanceur-piège
+de M2 (`scripts/profils-1111/lanceur-sur.sh`, récupéré sans être commité), avec les
+**six** variables `VITE_SUPABASE_*` retirées, plus `SUPABASE_ACCESS_TOKEN`.
+
+## La garde a d'abord été vérifiée, pas supposée
+
+Sa sentinelle `src/__tests__/banc-ohne-prod/garde-navigateur.test.js` passe **8 cas sur 8**,
+dont « le chargement de l'app ne joint aucun `*.supabase.co` ; un fetch et un WebSocket
+forcés sont COUPÉS et notés ». Elle ferme les deux trous mesurés le matin même :
+l'adresse de production est rendue morte **même absente** — le repli codé en dur de
+`src/supabase.js` ne sert plus — et les WebSocket sont coupés, pas seulement le HTTP.
+
+## Pourquoi la vague n'a pas pu aller au bout
+
+La condition d'arrêt posée était : **au premier appel réseau sortant, tout s'arrête**.
+Or Chromium sonde des services Google au démarrage de certains contextes. La vague s'est
+donc arrêtée à chaque fois entre le 3ᵉ et le 4ᵉ fichier sur 165.
+
+| tentative | binaire | fichiers joués | lignes sortantes |
+|---|---|---|---|
+| 1 | `/usr/bin/google-chrome` (`CHROME_PATH` du conteneur) | 4 | 8 |
+| 2 | `/opt/pw-browsers/chromium` | 3 | 9 |
+| 3 | idem, avec capture des binaires vivants | 3 | 10 processus, **tous** `/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` |
+| 4 | idem, arrêt restreint aux hôtes de la maison | 4 | 56 |
+
+**Les hôtes, toutes tentatives confondues** : `www.google.com` (44),
+`accounts.google.com` (7), `update.googleapis.com` (4),
+`content-autofill.googleapis.com` (3), `android.clients.google.com` (1).
+
+**`supabase.co`, `josan-cockpit.de`, `*.workers.dev`, tout hôte « staging » : ZÉRO.**
+Le guetteur indépendant posté sur les adresses IP réelles du projet de production
+(`172.64.149.246`, `104.18.38.10`) n'a relevé **aucune** connexion, sur aucune tentative.
+Toutes ces lignes sont des **refus** du proxy-piège : rien n'a quitté le conteneur.
+
+## Deux pistes essayées, toutes deux fausses — elles sont écrites pour qu'on ne les refasse pas
+
+1. **« C'est Google Chrome, retirez-le des conteneurs. »** Faux. La capture des binaires
+   vivants à l'instant de la détection montre que tous les processus sont le Chromium de
+   **Playwright**. Changer `CHROME_PATH` ne supprime pas les sondes.
+2. **« Il suffit des fanions de silence. »** Faux, et contre-productif. Un enrobage posant
+   `--disable-background-networking --disable-component-update --no-first-run` et un
+   `--disable-features=…` fait passer la sentinelle de **0 à 13** sorties : le
+   `--disable-features` écrase celui que Playwright pose lui-même. Posés à la main, ces
+   fanions aggravent.
+
+Ce qui est vrai : joués **seuls**, plusieurs bancs donnent bien « tentatives sortantes : 0 »
+— sentinelle 8/8, `v10.be-passwort-ausnahme` 44/44, `v10.ladewache-echter-geste` 21/21,
+`v10.porte-phantome-rejeu-n436-n437` 29/29, `v10.ecluse-navigateur` 13/13. Les sondes
+n'apparaissent qu'au démarrage de contextes joués en parallèle.
+
+## État : 165 bancs NON JOUÉS
+
+Motif : **règle d'arrêt inapplicable** — la condition « arrêt au premier appel sortant »
+interdit toute vague navigateur tant que Chromium sonde Google à son démarrage, et aucun
+réglage sous mon contrôle ne l'en empêche de façon fiable. La vague est en pause sur
+décision de la coordination, en attente d'un arbitrage.
+
+Ce qui est acquis malgré tout, et qui n'était pas acquis le matin : la garde fonctionne,
+elle est vérifiée par sa sentinelle, et **aucun contact avec un Supabase réel n'a eu lieu**
+pendant les quatre tentatives.
+
+La partie **non navigateur** de l'inventaire, elle, est complète : 7 114 fichiers sur
+7 114, et elle ne dépend pas de cette vague.
