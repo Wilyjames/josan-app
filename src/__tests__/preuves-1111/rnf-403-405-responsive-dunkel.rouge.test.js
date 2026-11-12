@@ -1,0 +1,158 @@
+// @vitest-environment node
+// ROUGE VOULU tant qu'un écran fautif existe : la liste des écrans fautifs EST le rendu (fichier JSON, RNF_AUS).
+// ============================================================
+//  WORTLAUT 403 / 405 (12.11.2026, demande de M2.reste-non-fait, passée par M2.chef-preuves) — banc NAVIGATEUR.
+//  L'app GEBAUTE + monde PGlite de toutes les migrations (p057-_welt.mjs), un compte par profil, aucun réseau.
+//  Chaque profil, chaque entrée du menu (menu latéral [data-view] ; au téléphone MA : [data-anker^="ma-tab-"]).
+//  ① 403 : 375 / 1024 / 1280 px, police 100 % et 160 % (le cran ≥ 150 % de SCHRIFT_STUFEN ; 150 tombe sur 140),
+//     posée comme le fait l'administrateur (app:ui.standard.fsProzent) puis rechargement :
+//     débordement horizontal de la page, texte coupé dans les titres / onglets / têtes de groupe, et au téléphone
+//     (375) les cibles < 44 px.
+//  ② 405 : sombre par le VRAI bouton (« Hell / Dunkel » de l'en-tête ; MA : Profil › « Dunkel »), 375 et 1280 px :
+//     contraste texte / fond < 4,5:1 (3:1 gros texte), fond blanc en dur visible.
+//  Limites dites : seuls les écrans d'entrée du menu (pas les onglets intérieurs) ; le fond est la première
+//  couleur de fond opaque des ancêtres (une image de fond n'est pas lue) ; les éléments désactivés sont exclus.
+//  Profil choisi par le filtre -t (un profil par passage).
+// ============================================================
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { weltStarten } from "./p057-_welt.mjs";
+
+const PROFILE = ["mitarbeiter", "einsatzleiter", "teamleiter", "chefin", "lohn", "kraftstoff", "unterkunft", "material", "verwaltung"];
+const AUS = process.env.RNF_AUS || path.join(os.tmpdir(), "rnf-403-405");
+const warten = (ms) => new Promise((r) => setTimeout(r, ms));
+let W;
+
+beforeAll(async () => { W = await weltStarten(); fs.mkdirSync(AUS, { recursive: true }); }, 600000);
+afterAll(async () => { if (W) await W.stoppen(); });
+
+/** Mesure dans la page. `modus` : "403" ou "405". */
+function messen({ modus, telefon }) {
+  const sichtbar = (e) => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false;
+    if (r.bottom <= 0 || r.right <= 0 || r.left >= innerWidth) return false;
+    const s = getComputedStyle(e); return s.visibility !== "hidden" && s.display !== "none" && Number(s.opacity) > 0.05; };
+  const name = (e) => { let s = e.tagName.toLowerCase(); const a = e.getAttribute("data-anker"); if (a) return s + `[data-anker="${a}"]`;
+    if (e.id) return s + "#" + e.id; const c = typeof e.className === "string" ? e.className.trim().split(/\s+/).filter(Boolean).slice(0, 2) : [];
+    return s + (c.length ? "." + c.join(".") : ""); };
+  const txt = (e) => (e.innerText || e.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 40);
+  const out = {};
+  if (modus === "403") {
+    const d = document.documentElement; const ueber = Math.max(d.scrollWidth, document.body.scrollWidth) - d.clientWidth;
+    out.ueberlauf = ueber > 1 ? ueber : 0;
+    out.gekappt = [];
+    for (const e of document.querySelectorAll("h1,h2,h3,h4,[role=tab],.tab,.tabs button,.side-grp-h,.kopf-titel,th")) {
+      if (!sichtbar(e)) continue; const s = getComputedStyle(e);
+      if (e.scrollWidth > e.clientWidth + 1 && (s.overflowX !== "visible" || s.textOverflow === "ellipsis" || s.whiteSpace === "nowrap"))
+        out.gekappt.push(name(e) + " «" + txt(e) + "»");
+    }
+    if (telefon) {
+      out.klein = [];
+      for (const e of document.querySelectorAll("button,a[href],[role=button],[role=tab],input[type=checkbox],input[type=radio],select")) {
+        if (!sichtbar(e) || e.disabled) continue; const r = e.getBoundingClientRect();
+        if (r.height < 44 || r.width < 44) out.klein.push(name(e) + " " + Math.round(r.width) + "×" + Math.round(r.height) + " «" + txt(e) + "»");
+      }
+    }
+  } else {
+    const rgba = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s || ""); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+    const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const fond = (e) => { const schichten = []; for (let x = e; x; x = x.parentElement) { const c = rgba(getComputedStyle(x).backgroundColor); if (c && c[3] > 0) { schichten.push(c); if (c[3] >= 0.99) break; } }
+      let f = [255, 255, 255]; for (const c of schichten.reverse()) f = [0, 1, 2].map((i) => c[i] * c[3] + f[i] * (1 - c[3])); return f; };
+    out.kontrast = []; out.weiss = [];
+    const gesehen = new Set();
+    for (const e of document.querySelectorAll("body *")) {
+      if (!sichtbar(e)) continue;
+      const s = getComputedStyle(e);
+      const bg = rgba(s.backgroundColor);
+      if (bg && bg[3] >= 0.99 && bg[0] === 255 && bg[1] === 255 && bg[2] === 255) { const r = e.getBoundingClientRect(); if (r.width * r.height >= 16) out.weiss.push(name(e) + " «" + txt(e).slice(0, 25) + "»"); }
+      const eigen = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 0);
+      if (!eigen || e.closest("[disabled],[aria-disabled=true]")) continue;
+      const fg = rgba(s.color); if (!fg) continue;
+      const b = fond(e); const f = [0, 1, 2].map((i) => fg[i] * fg[3] + b[i] * (1 - fg[3]));
+      const l1 = lum(f), l2 = lum(b); const k = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      const px = parseFloat(s.fontSize); const gross = px >= 24 || (px >= 18.66 && Number(s.fontWeight) >= 700);
+      if (k < (gross ? 3 : 4.5)) { const n = name(e) + " " + k.toFixed(2) + ":1"; if (!gesehen.has(n)) { gesehen.add(n); out.kontrast.push(n + " «" + txt(e).slice(0, 25) + "»"); } }
+    }
+  }
+  return out;
+}
+
+async function eintraege(page, drole) {
+  if (drole === "mitarbeiter") return page.evaluate(() => [...new Set([...document.querySelectorAll('[data-anker^="ma-tab-"]')].map((e) => e.getAttribute("data-anker")).filter((a) => !/-badge$/.test(a)))]);
+  const views = new Set();
+  const koepfe = await page.evaluate(() => [...document.querySelectorAll('.side-nav [data-anker^="menue-gruppe-kopf-"]')].map((e) => e.getAttribute("data-anker")));
+  for (const k of [null, ...koepfe]) {
+    if (k) { await page.evaluate((k) => { const e = document.querySelector(`[data-anker="${k}"]`); const g = e && e.closest(".side-grp"); if (e && g && !g.classList.contains("gopen")) e.click(); }, k); await warten(250); }
+    for (const v of await page.evaluate(() => [...document.querySelectorAll(".side-nav [data-view]")].map((e) => e.getAttribute("data-view")))) views.add(v);
+  }
+  return [...views];
+}
+
+async function oeffnen(page, drole, eintrag) {
+  if (drole === "mitarbeiter") { await page.evaluate((a) => { const e = document.querySelector(`[data-anker="${a}"]`); if (e) e.click(); }, eintrag); }
+  else await page.evaluate((p) => { history.pushState({ josanOrt: p }, "", p); dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: p } })); }, "/" + eintrag);
+  await warten(1800);
+}
+
+async function dunkelSchalten(page, drole) {
+  if (drole === "mitarbeiter") {
+    await page.evaluate(() => { const e = document.querySelector('[data-anker="ma-tab-profil"]'); if (e) e.click(); }); await warten(1500);
+    await page.evaluate(() => { const b = [...document.querySelectorAll(".mx-seg button")].find((x) => x.innerText.trim() === "Dunkel"); if (b) b.click(); });
+  } else await page.evaluate(() => { const b = document.querySelector('button[title="Hell / Dunkel"]'); if (b) b.click(); });
+  await warten(800);
+  return page.evaluate(() => document.documentElement.dataset.theme);
+}
+
+async function hellSchalten(page, drole) {
+  if (drole === "mitarbeiter") {
+    await page.evaluate(() => { const e = document.querySelector('[data-anker="ma-tab-profil"]'); if (e) e.click(); }); await warten(1500);
+    await page.evaluate(() => { const b = [...document.querySelectorAll(".mx-seg button")].find((x) => x.innerText.trim() === "Hell"); if (b) b.click(); });
+  } else await page.evaluate(() => { if (document.documentElement.dataset.theme === "dark") { const b = document.querySelector('button[title="Hell / Dunkel"]'); if (b) b.click(); } });
+  await warten(800);
+  return page.evaluate(() => document.documentElement.dataset.theme);
+}
+
+async function schriftSetzen(prozent) {
+  const r = await W.db.query("select value from public.app_state where key = 'app:ui'");
+  const alt = r.rows.length ? (typeof r.rows[0].value === "string" ? JSON.parse(r.rows[0].value) : r.rows[0].value) : {};
+  const neu = { ...(alt || {}), standard: { ...((alt && alt.standard) || {}), fsProzent: prozent } };
+  await W.db.query("insert into public.app_state (key, value, version) values ('app:ui', $1, 1) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1", [JSON.stringify(neu)]);
+}
+
+describe("Wortlaut 403 / 405 · chaque profil, chaque entrée du menu", () => {
+  for (const drole of PROFILE) {
+    it(`profil ${drole}`, async () => {
+      await schriftSetzen(100);
+      const tel = { width: 375, height: 812 };
+      const page = await W.anmelden(drole, drole === "mitarbeiter" ? tel : { width: 1280, height: 800 });
+      await warten(3000);
+      const liste = await eintraege(page, drole);
+      expect(liste.length, "témoin : le menu a des entrées").toBeGreaterThan(0);
+      const fautes = [];
+      const lauf = async (modus, breite, schrift) => {
+        await page.setViewportSize({ width: breite, height: breite < 600 ? 812 : 800 }); await warten(600);
+        for (const e of liste) {
+          await oeffnen(page, drole, e);
+          const m = await page.evaluate(messen, { modus, telefon: breite < 600 }).catch((x) => ({ fehler: String(x).slice(0, 120) }));
+          const hat = m.fehler || m.ueberlauf || (m.gekappt && m.gekappt.length) || (m.klein && m.klein.length) || (m.kontrast && m.kontrast.length) || (m.weiss && m.weiss.length);
+          if (hat) fautes.push({ profil: drole, eintrag: e, pfad: await page.evaluate(() => location.pathname), modus, breite, schrift, ...m });
+        }
+      };
+      for (const b of [375, 1024, 1280]) await lauf("403", b, 100);
+      const th = await dunkelSchalten(page, drole);
+      expect(th, "témoin : le vrai bouton allume le sombre").toBe("dark");
+      for (const b of [375, 1280]) await lauf("405", b, 100);
+      expect(await hellSchalten(page, drole), "témoin : retour au clair").toBe("light");
+      await schriftSetzen(160);
+      await page.reload({ waitUntil: "domcontentloaded" }); await warten(5000);
+      expect(await page.evaluate(() => document.documentElement.dataset.fsProzent), "témoin : la police de l'administrateur est posée").toBe("160");
+      for (const b of [375, 1024, 1280]) await lauf("403", b, 160);
+      fs.writeFileSync(path.join(AUS, `rnf-${drole}.json`), JSON.stringify({ profil: drole, eintraege: liste, fautes }, null, 1));
+      const z = (f) => fautes.filter(f).length;
+      console.log(`RNF ${drole} : ${liste.length} entrées | 403 débordement ${z((f) => f.ueberlauf)} · coupé ${z((f) => f.gekappt && f.gekappt.length)} · <44px ${z((f) => f.klein && f.klein.length)} | 405 contraste ${z((f) => f.kontrast && f.kontrast.length)} · blanc ${z((f) => f.weiss && f.weiss.length)} | erreurs ${z((f) => f.fehler)}`);
+      expect(W.fremd, "aucune requête hors de la machine").toEqual([]);
+      expect(fautes.map((f) => `${f.modus} ${f.breite}px ${f.schrift}% ${f.eintrag}`), "écrans fautifs").toEqual([]);
+    }, 3600000);
+  }
+});
