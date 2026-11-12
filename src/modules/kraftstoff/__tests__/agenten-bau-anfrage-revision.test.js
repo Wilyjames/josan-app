@@ -37,11 +37,12 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import LeitstandAnfragen from "../components/LeitstandAnfragen.jsx";
+import { berlinTag } from "../../../lib/dates.js";
 
 // L'identité et l'euro mesurés à l'écran par Wilfrid le 04.09.2026.
 const MA = { id: "t4-ma-storno", name: "T4-MA-STORNO" };
 const VORSCHLAG = 6.98;
-const MONAT = new Date().toISOString().slice(0, 7);
+const MONAT = berlinTag(new Date()).slice(0, 7);  //  mois/jour de Berlin, comme le code (bancs datés, A.q-waechter)
 const MOTIF = "Beleg nachgereicht — die Ablehnung war ein Irrtum";
 
 const txt = (n) => (n.titel || "") + " " + (n.text || "");

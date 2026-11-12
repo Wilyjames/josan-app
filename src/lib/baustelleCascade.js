@@ -2008,9 +2008,9 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
 
   // Une adresse de chantier dans les Stammdaten n'a plus de raison de vivre
   // lorsque ce chantier n'existe plus dans l'Einsatzplanung.
-  const stammdaten = lese("app:stammdaten", {});
+  const stammdaten = lese("app:stammdaten", {}); const adresseBehalten = adresseNurRechtGesperrt();   // L-REFUS-6 · W4 : sans baustellen.adresse_bearbeiten sous EIN de stammdaten.adresse_nur_recht, l'adresse reste (le serveur la refuserait : 42501, tout le lot tombait)
   const baustellenAdr = Object.fromEntries(Object.entries(stammdaten?.baustellenAdr || {})
-    .filter(([name]) => !istBaustelle(name, plan)));
+    .filter(([name]) => adresseBehalten || !istBaustelle(name, plan)));
   // ============================================================
   //  n°370 · LE PIÈGE LE PLUS VICIEUX DES QUATRE.
   //
@@ -2555,7 +2555,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
     vollstaendig: gescheitert.length === 0 && tabellenZeilen !== null && !teilReprise,
     // R08 (03.09.2026, K-1690) : traversé mais IDENTIQUE, donc jamais envoyé —
     // et `geschrieben`, le nombre de magasins réellement partis sur le réseau.
-    unveraendert, geschrieben: zuSchreiben.length,
+    unveraendert, geschrieben: zuSchreiben.length, adresseBehalten,   // L-REFUS-6 · W4 : « adresse conservée » (sans le droit, sous EIN)
     // S33 bord (2) : l'identifiant de la cascade, et si le journal a pu être
     // tenu. `journalGefuehrt:false` = l'intention n'a pas pu s'écrire, donc
     // cette cascade-ci n'est PAS rattrapable — l'audit le dit au lieu de
@@ -3162,3 +3162,24 @@ export function auditIdFrei(liste, id) {
   while (da.has(`${id}-${n}`)) n += 1;
   return `${id}-${n}`;
 }
+
+// ============================================================
+//  L-REFUS-6 · W4 (11.11.2026) — LA CASCADE NE TOUCHE À L'ADRESSE QU'AVEC LE DROIT.
+//  Préalable à l'EIN de 20261111428800 (read_from["stammdaten.adresse_nur_recht"] = "ein") : sous EIN, le
+//  serveur n'ouvre `app:stammdaten / baustellen_adresse` que par baustellen.adresse_bearbeiten. La suppression
+//  d'une Baustelle retirait son adresse du carnet (l. 2012-2026) : pour un profil sans le droit (chefin,
+//  einsatzleiter à qui l'administrateur l'a retiré), 42501 — et avec le lot, toute la cascade échouait
+//  (l. 2406, zweigFiel). Verrou : sans le droit ET sous EIN, l'adresse reste (`adresseBehalten: true` dans le
+//  rendu), le reste de la cascade passe. Avec le droit, ou sous AUS : comme avant, mot pour mot.
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro (lauf4/liens ⑦, preuve gf-c-12).
+// ============================================================
+export const ADRESSE_NUR_RECHT_SCHALTER = "stammdaten.adresse_nur_recht";
+export function adresseNurRechtGesperrt({ karte = null, darf = null } = {}) {
+  let k = karte;
+  if (!k) { try { k = readFromKarte(); } catch { k = {}; } }
+  if (!k || k[ADRESSE_NUR_RECHT_SCHALTER] !== "ein") return false;
+  let recht = darf;
+  if (typeof recht !== "boolean") { try { recht = hatRecht("baustellen.adresse_bearbeiten"); } catch { recht = true; } }
+  return !recht;
+}
+import { readFromKarte } from "../data/backendFlag.js";   // L-REFUS-6 · W4 : import en bas — les lignes du haut sont citées par numéro
