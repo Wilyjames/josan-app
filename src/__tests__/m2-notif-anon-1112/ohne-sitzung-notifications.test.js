@@ -41,12 +41,12 @@ describe("garde sans session · /rest/v1/notifications", () => {
     expect(echt).toHaveBeenCalledTimes(1);
   });
 
-  it("③ les autres chemins ne sont pas touchés (auth, app_config, notification_gelesen)", async () => {
+  it("③ les autres chemins ne sont pas touchés (auth, app_config) ; notifications_archiv est retenue (garde large, 12.11 A.chef-lib : RÉÉCRITURE DÉCLARÉE, avant 3 appels sortants)", async () => {
     const echt = vi.fn(async () => new Response("[]", { status: 200 }));
     const f = ohneSitzungFetch(() => echt);
     await f("https://p.supabase.co/auth/v1/token?grant_type=refresh_token", { headers: ANON() });
     await f(P + "app_config?select=key", { headers: ANON() });
     await f(P + "notifications_archiv?select=id", { headers: ANON() });
-    expect(echt).toHaveBeenCalledTimes(3);
+    expect(echt).toHaveBeenCalledTimes(2);   // avant (garde étroite) : 3 — notifications_archiv partait ; elle n'a aucun grant anon
   });
 });
