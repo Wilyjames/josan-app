@@ -33,7 +33,7 @@ afterAll(async () => { if (W) await W.db.close(); });
 
 describe("ketten_der_ids à la taille de la prod : le chemin et le coût d'un appel MA", () => {
   it("mesure (e16_01 AUS puis EIN) et décompose", async () => {
-    const { q, rpc, schalte, als } = W;
+    const { q, rpc, schalte } = W;
     const [st] = await q(`select octet_length(a.value) l, a.version,
         (select n from public.dokumente_kopf_stand s where s.key = $1 and s.version = a.version and s.je_fiche and s.gueltig and s.eindeutig is true) kopf_n,
         exists (select 1 from public.dokumente_zeilen_stand z where z.key = $1 and z.version = a.version and z.am is not distinct from a.updated_at and z.laenge = octet_length(a.value)) zeilen
