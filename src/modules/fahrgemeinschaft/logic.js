@@ -1532,11 +1532,11 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = 
   //  recompose depuis les km et la règle affichée, ARRONDIE UNE FOIS (le Q25
   //  « l'écran se recompose toujours ») ; sans elle, la lecture d'avant.
   // ============================================================
-  if (regeln) {
-    const R = fgRegelnMitStandard(regeln);
-    for (const t of [st.geschaetzt, st.bestaetigtReal]) {
-      t.liter = R1(t.km * (+R.verbrauchL100 || 0) / 100);
-      t.betrag = R2(t.liter * (+R.kraftstoffPreis || 0));
+  if (regeln) {   // BA-05 · G-07b (décision M1, 12.11.2026) : la tuile = la SOMME DES CARTES affichées (chaque carte arrondie comme elle s'affiche, `ersparnisAnzeige`), ce que la GF et le Büro vérifient à la main — plus « arrondie une fois »
+    const karten = (fahrgemeinschaften || []).filter((f) => f && f.status === "Bestätigt" && f.kmErsparnis != null).map((f) => ({ real: !!f.durchgefuehrt, k: ersparnisAnzeige(f, regeln) }));
+    for (const [t, nurReal] of [[st.geschaetzt, false], [st.bestaetigtReal, true]]) {
+      t.liter = R1(karten.filter((x) => !nurReal || x.real).reduce((s, x) => s + (x.k.liter || 0), 0));
+      t.betrag = R2(karten.filter((x) => !nurReal || x.real).reduce((s, x) => s + (x.k.betrag || 0), 0));
     }
   }
   return st;
