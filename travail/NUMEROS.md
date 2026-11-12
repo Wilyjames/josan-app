@@ -27,6 +27,8 @@
 | 20261112431170 | M2.chef-serveur-2 (extension 402100) | plan_woche_schreiben refuse une semaine archivée — proposé à A.chef-lib, inscrit par M2 |
 | 20261112431180 | M2.reste-partiel (komm:antraege_ansicht eigene) | 8 profils sans antr : leurs propres Anträge seulement (décision propriétaire …bo4s) — inscrit par M2 |
 | 20261112431190 | M2.fautes-serveur (app_state 412, rouges de charge) | réservé si la cause est une lenteur serveur — inscrit par M2 ; dernier numéro de la réserve 4311xx |
+| 20261112431200 → 431290 | M2 | NOUVELLE réserve M2 hors SMART (posée par le coordinateur en chef, 12.11 10:30Z) |
+| 20261112431200 | M2.t-serveur (W1 vitesse, reprise M3) | verlauf_seite rend aussi le domaine brut — inscrit par M2 |
 | 20261112418440 | M1.ba-12 | T11 garde chat après la fin |
 | 20261112418450 | M1.ba-02 | T06 Urlaub accordé : raccourcir/annuler (garde trg_15v, AUS abwesenheit:aenderung_nach_genehmigung) |
 | 20261112418460 | M1.ba-04 | T01 Arbeitsunfall (remplace 20261111418300, jamais attribué) |
