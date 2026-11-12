@@ -29,7 +29,9 @@ Branche : a/t20-1112, depuis la prod 33a @bcf6e6d236.
   ④ cron déclaré, aucun DELETE/TRUNCATE dans la migration.
 - Rouge sans correctif : migration absente → beforeAll tombe (5 sautés, fichier en échec) ;
   migration présente mais verlauf.js de la prod → ② rouge (lecture après geste incomplète).
-- Voisins : voir plus bas.
+- Voisins : 1107 lecteurs de src/lib/verlauf.js (grep), liste explicite SANS *-browser ni parcours-* (23 retirés),
+  env -u VITE_SUPABASE_* : 12 171 tests, 12 168 verts, 3 sautés (préexistants), **0 rouge**.
+- Écart déclaré : un premier jeu (08:14Z) contenait 23 parcours-* ; arrêté à 08:20Z, relancé sans eux.
 
 ## Mesure attendue en prod (à faire par A, à blanc)
 `select public.eventlog_kv_tage_auslagern();` rend auslagerbar, octets_vorher (≈ 40 Mo selon 20261106150310),
@@ -44,5 +46,8 @@ Limites connues : sous AN après le geste, `archivScheiben()` (sauvegarde / sort
 (la donnée reste dans archiv.eventlog_kv_tage) ; `archivStandLesen` ne sème plus par comptage (il ne sème que si
 le compteur manque, et personne n'écrit plus le KV du journal, condition du geste).
 
+## Merge-tree
+`git merge-tree --write-tree ed6b4c7ad0 HEAD` (33b) : eab5082d18, sans conflit (lu avant le RENDU).
+
 ## POINT D'ARRÊT
-en cours : voisins en jeu.
+fini.
