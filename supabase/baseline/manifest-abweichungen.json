@@ -311,6 +311,12 @@
     "20261112418401": [
       "funktion:material_verlust_nachtraeglich(p_eintrag jsonb, p_audit jsonb)",
       "koerper:material_verlust_nachtraeglich(p_eintrag jsonb, p_audit jsonb)"
+    ],
+    "20261112418430": [
+      "funktion:conf2_stellvertretend_ad5_garde()",
+      "koerper:conf2_stellvertretend_ad5_garde()",
+      "trigger:app_state.trg_15z_conf2_ad5_stellvertretend",
+      "trigger:dokumente_wache_probe.probe_trg_15z_conf2_ad5_stellvertretend"
     ]
   },
   "jamais": {
