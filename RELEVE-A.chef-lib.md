@@ -428,3 +428,6 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 ## 02:35Z
 - ba-07 F7 rejeu M1 (zxz3) : la Wirtschafts-Alarme se taisait au-dessus du seuil de qualité. Corrigé sur a/ba07-05-lohn-vorlaeufig-1111 @c47c497242 (alarme lohn_vorlaeufig, banc ⑦ rouge sans, vert avec ; statistik 966 tests verts). Propre sur la prod ; CONFLIT préexistant avec candidat-2 (squash rev-statistik) signalé à chef-train. RENDU à A, chef-train, M1, M1.ba-07.
 - Pas encore de retour de chef-train sur p030-5 ni lnw:884 ; pas de RENDU rechteKatalogEinmal.
+
+## 02:52Z
+- chef-train (07f5) : ba07-05 @c47c497242 donné à A pour la 33a. Résolution pour le 33 : a/ba07-fusion-33-1111 @3611b8fd5e (candidat-2 @29c4aa1ff7 + c47c497242, union P038-1 + lohnZaehlt). statistik 997 verts ; propre sur le candidat @78b54ab96f. Rendu.
