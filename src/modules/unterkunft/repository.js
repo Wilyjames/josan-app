@@ -344,7 +344,7 @@ const _roh = {
       return { ...schon, bettKonflikte: kSchon, bettWarnung: bettWarnungText(schon.bett, kSchon),
         hausKonflikte: hSchon, hausWarnung: hausWarnungText(hSchon), doppelt: true };
     }
-    for (const m of anlegenMonate({ von, bis })) await monatSperrePruefen(m, "Belegung anlegen", ZEITRAUM_RAT); const b = { id: rid(), clientRequestId: ruf, maId: maId || null, name: name || "", // TRAIN 5 · DÉCISION DÉLÉGUÉE : un mois clos l'est pour TOUTES les portes — une période qui le touche est refusée, nommée, avec quoi faire ; APRÈS le rejeu (un non-geste ne se demande pas)
+    await monateSperrePruefen(anlegenMonate({ von, bis }), "Belegung anlegen", ZEITRAUM_RAT); const b = { id: rid(), clientRequestId: ruf, maId: maId || null, name: name || "", // TRAIN 5 · DÉCISION DÉLÉGUÉE : un mois clos l'est pour TOUTES les portes — une période qui le touche est refusée, nommée, avec quoi faire ; APRÈS le rejeu (un non-geste ne se demande pas)   // S-CHANTIER uk-06 (12.11, M1.ba-13) : le verrou de TOUTE la période se lit UNE fois (monateSperrePruefen, fin de fichier) — même ordre, même refus
       von, bis, bett: clean(bett) || "" };
     // ============================================================
     //  04.09.2026, ronde ABC — DÉCISION C1 DE WILFRID, ET LA RÈGLE 15.
@@ -2504,3 +2504,26 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
 //  Il vit maintenant dans le cache de React Query (`UNTERKUNFT_LAUF_QK`,
 //  pruefung.js), posé par le veilleur et lu par l'écran.
 // ============================================================
+
+// ============================================================
+//  S-CHANTIER uk-06 (12.11.2026, M1.ba-13) — LE VERROU D'UNE PÉRIODE, EN UNE LECTURE.
+//  `belegen` demandait `monatSperrePruefen` mois par mois : chaque appel relisait le magasin ENTIER
+//  state:monatsabschluss (abschlussRepository.istGeschlossen → fuerMonat → sGet) — 12 lectures pour une
+//  année, un aller-retour serveur chacune en mode équipe. Ici : UNE lecture (abschlussRepository.list),
+//  puis chaque mois jugé comme istGeschlossen (status « geschlossen » sous la clé du mois), dans l'ordre
+//  donné. Au premier mois clos, la main passe à `monatSperrePruefen` lui-même : le refus est LE MÊME
+//  (texte, `monatGeschlossen`, conseil `sperrRat`). Un magasin illisible vaut ouvert, comme là-haut.
+//  En fin de fichier : ce fichier est cité par numéro de ligne (Gate Sweep, befunde-01).
+// ============================================================
+async function monateSperrePruefen(monate, was, rat) {
+  const liste = [...new Set([...(monate || [])].map((x) => String(x || "").slice(0, 7)).filter((m) => /^\d{4}-\d{2}$/.test(m)))];
+  if (!liste.length) return;
+  let stand;
+  try { stand = (await abschlussRepository.list()) || {}; }
+  catch { return; }
+  for (const m of liste) {
+    const a = stand[m];
+    if (a && a.status === "geschlossen") return rat ? monatSperrePruefen(m, was, rat) : monatSperrePruefen(m, was);
+  }
+}
+
