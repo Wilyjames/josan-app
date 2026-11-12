@@ -1,0 +1,16 @@
+src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js
+src/__tests__/droits-fuites/ajouts-3-6-pglite.test.js
+src/__tests__/audit-e4/e4-dokument-setzen-messung-pglite.test.js
+src/__tests__/ext-domaenen/e-eintraege-setzen-pglite.test.js
+src/__tests__/cpu-21-10-publikation-und-glocken-pglite.test.js
+src/__tests__/audit-g6/g6-datei-meta-pglite.test.js
+src/__tests__/k1/umzug-u4-material-pglite.test.js
+src/__tests__/k4/k4-notif-kv-messung-pglite.test.js
+src/__tests__/ext-domaenen/f2-legacy-pglite.test.js
+src/__tests__/w2/r2-daten-fichen-backup-pglite.test.js
+src/__tests__/zero-p059-1-1111/faille-370-loehne-nur-entfernen-pglite.test.js
+src/__tests__/w4/r33-dokument-setzen-client-pglite.test.js
+src/__tests__/audit-g4b-20261104/aud-d14-001-006-nachtrag-server-pglite.test.js
+src/__tests__/droits-fuites/matrix-16-pglite.test.js
+src/__tests__/fix-spiegel/kaskaden-offen-ohne-kv-pglite.test.js
+src/__tests__/audit-entscheid-20261104/q11-nachtrag-entscheiden-el-pglite.test.js
