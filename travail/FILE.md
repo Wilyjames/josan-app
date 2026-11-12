@@ -19,7 +19,7 @@
 | T14 | M2 | URGENT | LIBRE | — | concepts/T14.md — Mois clos du planning bloqué côté serveur |
 | T15 | M2 | haute | LIBRE | — | concepts/T15.md — Anträge et « Woche abrechnen » vérifiés par le serveur |
 | T16 | M2 | haute | LIBRE | — | concepts/T16.md — Mois clos de l'Unterkunft côté serveur |
-| T17 | M2 | haute | LIBRE | — | concepts/T17.md — Tables miroir et création de clé sans droit |
+| T17 | M2 | haute | PRIS par M2.t-serveur @07:38Z | — | concepts/T17.md — Tables miroir et création de clé sans droit |
 | T18 | A.chef-lib | URGENT | PRIS par A.t18 (session_016ocQJaiuqC3bGdMbgx7qqB) @07:33Z | — | concepts/T18.md — Sauvegardes automatiques et hors de la base |
 | T19 | A.chef-lib | haute | LIBRE | — | concepts/T19.md — RGPD : concept d'effacement des salariés partis (DOCUMENT seulement) |
 | T20 | A.chef-lib | haute | LIBRE | — | concepts/T20.md — Journal Verlauf : sortir les archives du stockage général |
