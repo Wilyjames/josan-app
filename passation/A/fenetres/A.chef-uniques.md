@@ -1,4 +1,13 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 16:35Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 17:03Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 17:03Z — M2.chef-uniques-a (prime sur tout le reste)
+- Hotfix LN papier : PAS besoin d'App.jsx (chef-lib-a, modules @92499c14d7). Réserve levée.
+- Jeton App.jsx, ordre jusqu'à 18:00Z : (1) reste-partiel, dark mode, l.7794/7837/7844 et voisines (offert …-llhe, j'attends PATCH ou plage) ; (2) t-urgent, refusion design-stamm-5 (M2 a levé le jeton pour UN commit, imports 316–318, m2/design-stamm5-refus-1112). Remplacement seul, 22520.
+- ba07-07 reposé pour smart-f1 : a/chef-uniques-ba07-c502-1112 @9c03195c94 (base union c502 @968ad0d216, 1 ligne, vert). Union pas encore fusionnée à 17:02Z.
+- Train 35 : T36 = a/t36-35-1112 @7a3ad26362 (u-app1-a : mon union @81a1752953 + c502 ; 1072 lecteurs, 0 rouge). Rendu par u-app1-a.
+- chef-preuves : les 16 NAV m3t/m3t2 sur @c863bb125b = 16/16 verts sous piège (…-5k6c). Incident navigateur CLOS ; INFO à A.chef-train.
+- A.mig : smart @2f9a8eeb88 = FILE-35 v3 ; 402180 à compléter de 4 objets au remesurage du manifeste de prod.
+- J'attends : RENDU fzteam (u-app3-a), MaPlan (iv)-(v) (u-app1-a), reste-partiel.
 
 ## MISE À JOUR 16:35Z — M2.chef-uniques-a (prime sur tout le reste)
 - PROD = coord/train-ecrans-5 @c502a3e5b3 (le 34 est en prod).
