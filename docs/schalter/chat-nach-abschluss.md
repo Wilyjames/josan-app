@@ -40,8 +40,8 @@ On écrit jusqu'à J + N inclus, puis le fil passe en lecture seule. Pour N = 30
 - `src/modules/chat/__tests__/t11-nach-abschluss.test.jsx` (client et écran) : J lu comme `konvArchiviert`, AUS, J+29/J+30/J+31, réglage, bandeau, TeamFil AUS/EIN.
 
 ## Registre des déclencheurs
-`trg_15c_chat_nach_abschluss` fait passer app_state de 77 à 78 déclencheurs. C'est un acte de registre au banc
-`src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js` ⑤, tenu par A.chef-train. Le patch lui a été envoyé.
+`trg_15c_chat_nach_abschluss` ajoute **+1 déclencheur** sur app_state. C'est un acte de registre au banc
+`src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js` ⑤, tenu par A.chef-train. L'acte est COMBINÉ avec T08 et T02 ; il est demandé par M1.
 
 ## Basculer (A seul, staging d'abord)
 ```sql

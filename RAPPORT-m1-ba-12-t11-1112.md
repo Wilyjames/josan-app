@@ -22,7 +22,7 @@ Branche : `m1/ba-12-t11-1112`. Elle se fusionne par git merge, sans rebase.
 | `src/__tests__/t11-1112/t11-chat-nach-abschluss-pglite.test.js` (6, serveur) | ① sans la migration, J+31 PASSE au serveur (la faute, mesurée) | 6/6 VERT avec la migration provisoire (locale, non commitée) |
 | voisins : `src/modules/chat`, `src/modules/maTeamB1`, 41 fichiers qui lisent TeamFil ou le dépôt chat | — | 171 fichiers et 1588 tests VERTS (5 ignorés : déjà ignorés sur la prod) |
 | sondes et déclencheurs : lotb-wachen-probe, lotb-nachzug, werkstatt-termin, wache-sonden-t26, dat-dokumente-tueren, s-index-03, migrationen-versionen, 429305 | — | VERTS avec la migration |
-| `hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js` ⑤ (registre des déclencheurs, A.chef-train) | — | ROUGE avec la migration : 77 → 78. Acte de registre DEMANDÉ à A.chef-train avec le patch (08:19Z). À poser à l'entrée du wagon |
+| `hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js` ⑤ (registre des déclencheurs, A.chef-train) | — | ROUGE avec la migration : +1 déclencheur. Acte de registre COMBINÉ (T11, T08, T02), demandé à A.chef-train par M1. À poser à l'entrée du wagon |
 
 ## Migration
 Fichier NEUF `<numéro>_t11_chat_nach_abschluss.sql`. Il pose `chat_nach_abschluss_garde()` et `trg_15c_chat_nach_abschluss`, puis réaligne la sonde. Il est rejouable et a un ROLLBACK (déclencheur, puis sonde, puis fonction). Aucun DELETE, aucune donnée. Le texte attend dans le scratchpad de la session.
@@ -30,5 +30,5 @@ Fichier NEUF `<numéro>_t11_chat_nach_abschluss.sql`. Il pose `chat_nach_abschlu
 ## POINT D'ARRÊT (12.11 ~08:20Z)
 - Poussé : `m1/ba-12-t11-1112` (client, banc client et écran, fiche, ce rapport).
 - En local seulement : la migration et le banc PGlite (`attente/`), qui attendent le numéro de A.
-- Suite : le numéro → poser le fichier, committer le banc, le rejouer, demander la relecture à A.mig → RENDU WAGON avec la demande de registre 77 → 78.
+- Suite : le numéro → poser le fichier, committer le banc, le rejouer, demander la relecture à A.mig → RENDU WAGON avec « +1 déclencheur » (acte de registre combiné).
 - Le RENDU T04 passe avant : ordre de M1.
