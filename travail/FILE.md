@@ -49,3 +49,5 @@
 | T44 | A.chef-lib | normale | LIBRE | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens | (+ alertes d'échéance des documents, App.jsx:1425, ajout 07:40Z)
 | T45 | M3 | basse | PRIS par M3.t34-45 @07:35Z | — | concepts/T45.md — Écran des indicateurs « entreprise vivante » et des responsabilités |
 | T46 | M3 | basse | PRIS par M3.t33-46 @07:35Z | — | concepts/T46.md — Tutoriel intégré, phase 2 (après le 16.12) |
+| T47 | M1 | haute | LIBRE | — | concepts/T47.md — FZ : heures pendant le férié, coupure à minuit |
+| T48 | M1 | haute | LIBRE | — | concepts/T48.md — Bautagebuch de chantier (Sakra + Einsatzleitung, client après validation) |
