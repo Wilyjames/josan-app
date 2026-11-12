@@ -38,10 +38,11 @@ describe("SICHT-03 · « Mes Anträge » sans l'homonyme (ma:antraege_per_id), m
     expect(PER_ID).toBeTruthy();
     expect(MEINE).toBeTruthy();
     expect(APP.filter((l) => l.includes("const antraegeAlle=antraege;")).length).toBe(1);
-    expect(APP.some((l) => l.startsWith("function MaAntraege({onTeam,antraege,name,meId=null,"))).toBe(true);
-    expect(APP.filter((l) => l.includes('nur={tab==="tank"?"kraftstoff":null} ' + ID)).length).toBe(1);
+    expect(APP.some((l) => l.startsWith("function MaAntraege({onTeam,antraege,name,") && l.includes(",oeffne,meId=null,zurSchicht,"))).toBe(true);
+    expect(APP.filter((l) => l.includes("<MaAntraege onTeam={zuTeam} ") && l.includes("nurLesen={nurLesen} " + ID)).length).toBe(1);
     expect(APP.filter((l) => l.includes("<MaC2SucheTor ersatz={MaSearch} data={data} name={name} antraege={antraege} onClose={()=>setMaSuche(false)} " + ID)).length).toBe(1);
-    expect(APP.filter((l) => l.includes("<SakraLnBereich ") && l.includes("antraege={antraegeAlle}")).length).toBe(1);
+    const i = APP.indexOf(MEINE);
+    expect(APP[i + 1].trimStart().startsWith("antraege=antraegeAlle;")).toBe(true);
   });
   it("AN : ma ligne et la ligne sans id ; l'homonyme sort ; antraegeAlle garde tout", () => {
     const r = spiele({ an: true, antraege: ANTRAEGE, name: NAME, meId: "ma-1" });

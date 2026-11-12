@@ -1,7 +1,7 @@
 # Interrupteur `ma:antraege_per_id` — « Mes Anträge » par l'id du Mitarbeiter, pas par son nom (SICHT-03)
 
 12.11.2026 · audit ba-14, FAUTE-SICHT-03 (homonymes). Client seul. Aucune migration.
-- Moitié App.jsx (M2.audit-lib) : `src/legacy/App.jsx` l.20023 et l.20059 (les montages de `MaAntraege` et de la recherche MA reçoivent `meId`), l.21467 (`MaAntraege` accepte `meId`), l.21476 (les lignes portant l'id d'un autre sortent avant le filtre « meine »), l.21501 (`SakraLnBereich` garde la liste entière). La ligne « meine » (l.21477) reste mot pour mot : elle est épinglée par un banc (r33).
+- Moitié App.jsx (M2.audit-lib) : `src/legacy/App.jsx` l.20023 et l.20059 (les montages de `MaAntraege` et de la recherche MA reçoivent `meId`), l.21467 (`MaAntraege` accepte `meId`), l.21476 (les lignes portant l'id d'un autre sortent avant le filtre « meine »), l.21478 (la liste entière revient juste après « meine », pour `SakraLnBereich` l.21501, inchangée). La ligne « meine » (l.21477) reste mot pour mot : elle est épinglée par un banc (r33).
 - Moitié `src/components/MaSearch.jsx` (`maSuchTreffer`, meId optionnel) : M1.ba-14, même interrupteur.
 
 **Position par défaut : AUS.** La correction réduit ce qu'un Mitarbeiter voit (la ligne de l'homonyme) : A l'allume après la preuve.
