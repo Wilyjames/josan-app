@@ -30,6 +30,7 @@ import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
+import { zurUnterschriftSenden } from "../lnOrdre.js";
 import { clean } from "../../../lib/format.js";
 // `dateLabel` est LE formateur de date de la maison, et il vit dans dates.js :
 // l'importer depuis format.js passait sous vitest (export absent lu comme
@@ -360,7 +361,8 @@ export default function LnwTab({
     const gab = dok ? gabaritFuerDokument(dok) : null;
     if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
     const leute = dokumentEmpfaenger((Array.isArray(ziele) ? ziele : []).map((n) => ({ name: n })), sd);
-    const r = await dokumentAblage.versenden(id, gab, { empfaenger: leute, von: von || akteur });
+    // W5 (b) : sous `ln:ordre_unterschrift`, libérer puis envoyer en un geste ; AUS : versenden seul, comme hier
+    const r = await zurUnterschriftSenden({ ablage: dokumentAblage, id, gabarit: gab, empfaenger: leute, von: von || akteur });
     frisch();
     return r;
   };
