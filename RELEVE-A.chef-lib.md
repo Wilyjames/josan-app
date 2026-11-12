@@ -457,3 +457,12 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - À faire : voisins en cours (bq9ecyzdx) ; branche express à part a/garde-navigateur-1111, depuis la prod ; puis au 34, le repli codé en dur de supabase.js retiré et un build sans variables qui échoue.
 - Ce conteneur porte lui aussi 4 variables VITE_SUPABASE_* : lancer chaque banc avec env -u.
 - 06:37Z GARDE NAVIGATEUR RENDUE EN EXPRESS : a/garde-navigateur-1111 @6dfaaf9adb, propre sur la prod 33, sentinelle 8/8 (2 rouges sans la garde), voisins 79/80 (rouge de charge, vert seul). RENDU zs81 et gn57, message direct à A. Reste au 34 : retirer le repli codé en dur de supabase.js, et un build sans variables qui échoue.
+
+## 06:58Z TRAIN 34
+- supabase sans repli en dur (A 06:45Z) + h2bis réparé (wk9t) : a/supabase-ohne-rueckfall-1111 @dcc84728e8 = garde + 1 commit, propre sur 8ccb1e3112. Sentinelle build-ohne-variablen : 17/17 (17 rouges sans). Voisins 900 tests verts après réparation. RENDU 2qa2 + chef-train nmji. npm run build sans les 4 variables : REFUSÉ (voulu). Worktree $S/wt-sr.
+- Q4 Urlaub sans Vertragsart (c8sp) : a/l-refus-9b-34-1111 @d74bcfc506 (remplace l-refus-9b @57c3cbfdff, qui lisait une variable de build), app_config lu au calcul, AUS, 10/10, voisins 3886 verts, propre. RENDU ws09 / kx2d. Worktree $S/wt-9b.
+- heritage ⑤ : a/lauf4-zero-1111 @324e248085 (n15/n26 renommés), propre ; lauf4 : 2 rouges en attente de décision (gs0-d1 ② règle chez A, sceaux-morts ② BEWEIS). RENDU 8yp9.
+- echtzeitKarte (u-app3 h @d7479ab4a9) : OUI (606p).
+- FZ (00d1, lvq6) : lecture confiée à M1 par A ; rien chez moi tant que M1 n'a pas rendu.
+- Encore non acquittées, du 11.11 : RENDUs de fautes (BA06-B1 woche.js, P098-2/P099-04/P032-4, F99, P100-08 AuthGate, transfert l-revue-d). À trier.
+- Chaîne send_later : trig_01MYPKAh9Wmfoy8de2bwbB9X (07:01Z).
