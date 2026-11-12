@@ -66,3 +66,10 @@
 - 18:1xZ (PROPRIÉTAIRE) : hotfix LN — un LN déposé par le LN-Manager VAUT acceptation (st whatsapp, pruefer = celui qui dépose ; le papier fait foi). Effets : « LN fehlen » de la clôture se lève ; facture « LN ok, RE fehlt ». Aucun montant de paie ne change. Fiche corrigée dans la phase 2 (express).
 - 18:0xZ (M2) : hotfix LN @92499c14d7 + preuve @c2742d1187 AU 35 (N mobile vert). Phase 2 @b68b545efb (④ AUS = c502) en express. ETAT-CIBLE SMART @70d6ad657f au 35.
 - 18:28Z (M2) : G10 429910 (m2/zero-g10-verlauf-maske-1111) ARCHIVÉE, ne JAMAIS poser — couverte par 431350.
+
+## 19:12Z — Train 35
+- Limite des têtes 19:30Z STRICTE ; gel ~20:00Z ; GO ~21:30Z. Wagon sans tête verte = revert déclaré, migration sortie (VC par A.mig).
+- Wagon manifeste-35 (A.mig) : OUI, un commit par migration, m02 2/2.
+- ETAT-CIBLE-35 : @06b9ac68cc (komm-propre reste). FILE : V-B provisoire.
+## 19:15Z — M3.ln-ordre
+- Zone LN (LnManagementView.jsx) libérée pour le 36 ; jeton src/styles/lnModul.js donné à M3.ln-ordre ; pile W à refusionner sur phase 2 @361c6f4f88.

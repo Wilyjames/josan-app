@@ -33,3 +33,9 @@ Une fenêtre archivée ne reçoit plus de message. Son chef (A.chef-lib ou A.che
 - 18:21Z ARCHIVÉE M2.t-serveur (session_01CJuqpo8PJtHixPGBFv8Sif) — T18 @2c794a57a5, T40 v2 @febb072902 (relecture chef-lib-a, 36). M2 fait lui-même le contrôle de l'express.
 - À réattribuer au 36 : ma-l-04 (mesure @ed3e88b203 de t-urgent), si t-urgent est archivé.
 - 18:28Z ARCHIVÉE M2.smart-f4 (session_01CJuqpnihHJL57VzDkpgeRa) — RENDU 431350 @15fa3ab089 (OUI A.mig ; express). À rejouer sur la FILE-35 finale posée : banc m2-verlauf-lohn-1112 (AUDIT_DF_DIR, VL_OHNE_431350=1). G10 429910 : ARCHIVÉE, jamais posée (couverte par 431350, buero_konditionen).
+
+## Archivages 19:15Z (ordre du propriétaire 18:17Z : fenêtre sans travail, têtes poussées)
+- chef-profils-2 (session_01CJuqpngVaKXwjTw3YmvMUh) : rendu permis TL/EL vert, rien à pousser.
+- reste-non-fait (session_01CJuqpnodSy4ji9ZfvwjGXv) : abschluss-ln-box m2/abschluss-ln-box-1112 @7fc238842f ; ln-dossier-props @f08fbf775c prouvé.
+- josan-f5 (session_01CJuqpo6Xwd9DP3n4NEC4Bz) : m2/baseline-bancs-1112 @cd4ab94f5f (banc 6 rouge voulu, attend la décision EL).
+- chef-lib-a (session_01CJuqppr2coTXnZZ6YaCbSr) : T25 a/t25-gate35-1112 @082b23b463 ; verdict T40 v2 OUI.
