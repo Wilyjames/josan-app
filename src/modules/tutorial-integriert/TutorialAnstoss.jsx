@@ -41,8 +41,8 @@ import { tt } from "../../i18n.js";
 import { integriertAktiv, sichtKapitel, seiteId } from "../../lib/tutorial/sichtRegister.js";
 // T46 · 12.11.2026, phase 2 : l'invitation de la première fois, DERRIÈRE son
 // interrupteur, éteint. Éteint, `einladungStand` rend null et rien ne change.
-import { phase2Aktiv, einladungStand, einladungMerken } from "../tutorial/phase2.js";
-import TutorialEinladung from "../tutorial/TutorialEinladung.jsx";
+import { phase2Aktiv, einladungStand, einladungMerken } from "./phase2.js";
+import TutorialEinladung from "./TutorialEinladung.jsx";
 import { fortschrittLesen, profilStand, kapitelStand } from "../../lib/tutorial/lauf.js";
 import { seiteAngeboten, seiteAngebotenMerken } from "../../lib/tutorial/seiten.js";
 import { fortsetzenVormerken } from "../../lib/tutorial/fortsetzen.js";

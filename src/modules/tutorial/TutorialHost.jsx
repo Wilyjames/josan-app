@@ -36,7 +36,7 @@ import { auftragSetzen, profilVon, sichtAnker } from "../../lib/tutorial/welt.js
 import { sichtKapitel } from "../../lib/tutorial/sichtRegister.js";
 // T46 · 12.11.2026, phase 2 : l'anneau PAR MODULE, derrière son interrupteur,
 // éteint. Éteint, `modulRinge` rend une liste vide et la page ne change pas.
-import { phase2Aktiv, modulRinge } from "./phase2.js";
+import { phase2Aktiv, modulRinge } from "../tutorial-integriert/phase2.js";
 import SeitenFuehrung from "../tutorial-integriert/SeitenFuehrung.jsx";
 import { sitzung, tutorialAuftrag, tutorialBeenden } from "./sitzung.js";
 import { sichtOeffnen, fuehrungsAngebot } from "./hostGesten.js";

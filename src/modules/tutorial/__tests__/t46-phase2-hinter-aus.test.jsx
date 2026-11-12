@@ -23,9 +23,9 @@ import path from "node:path";
 import process from "node:process";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { PHASE2_KEY, phase2Aktiv, modulRinge, einladungStand, einladungMerken } from "../phase2.js";
+import { PHASE2_KEY, phase2Aktiv, modulRinge, einladungStand, einladungMerken } from "../../tutorial-integriert/phase2.js";
 import { ModulRingReihe } from "../TutorialStart.jsx";
-import TutorialEinladung from "../TutorialEinladung.jsx";
+import TutorialEinladung from "../../tutorial-integriert/TutorialEinladung.jsx";
 import TutorialAnstoss from "../../tutorial-integriert/TutorialAnstoss.jsx";
 import { integriertAktiv, INTEGRIERT_KEY } from "../../../lib/tutorial/sichtRegister.js";
 import { ANGEBOTEN_KEY } from "../../../lib/tutorial/welt.js";
@@ -172,10 +172,10 @@ describe("T46 · le manque que ce lot comble (rouge mot pour mot sur la base @bc
   });
   it("l'invitation est montée sur l'amorce d'écran, et elle porte son ancre", () => {
     expect(lesen("src/modules/tutorial-integriert/TutorialAnstoss.jsx")).toContain("<TutorialEinladung");
-    expect(lesen("src/modules/tutorial/TutorialEinladung.jsx")).toContain('data-anker="tutorial.einladung"');
+    expect(lesen("src/modules/tutorial-integriert/TutorialEinladung.jsx")).toContain('data-anker="tutorial.einladung"');
   });
   it("l'interrupteur de la phase 2 a son fichier", () => {
-    expect(fs.existsSync(path.resolve(WURZEL, "src/modules/tutorial/phase2.js"))).toBe(true);
+    expect(fs.existsSync(path.resolve(WURZEL, "src/modules/tutorial-integriert/phase2.js"))).toBe(true);
   });
 });
 
