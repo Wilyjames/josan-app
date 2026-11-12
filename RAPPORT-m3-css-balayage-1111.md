@@ -19,10 +19,16 @@
 | W5-cibles | menu latéral + tête (App.jsx/styles.js) | — | 112 | plus tard (jeton A) |
 | exclu | kf-lt-* (hotfix A), material/kraftstoff (M1.zero-responsive) | 9 | 8 | constat au porteur |
 
-## POINT D'ARRÊT (23:40Z)
-- EXPRESS 33a (décision A …csdq) : W1-team @8af49d0499, W2-planung @9e75e80e2f, W3-ma @db0d002a68 (PAS ff23b4da2d), W4-divers @9e431060ac. Têtes GELÉES. Si le train 33 passe avant : merge de sa tête + nouvelle tête au bus.
-- W6-fuhrpark-kw rendu à A (m3/css-fuhrpark-kw-1111 @deb3c00c12), verdict attendu.
-- APRÈS LE 33 : (a) demander le jeton styles.js à A pour FAUTE css-divers F1–F4 (+ maPremium.js:126, refonte/kommunikation.js:176) ; (b) envoyer FAUTE ma-gold (ma-app.js:738 + générateur, patch dans m3/css-ma-1111@ff23b4da2d) à A.chef-uniques — porteur : M3.chef-css.
-- W5-cibles en cours (M3.css-divers, m3/css-cibles-1111) ; patchs side.js contre l'arbre prod + m3/has-invalidation-1111.
-- NE PAS TOUCHER : z-index Schicht-Details (BLOQUANT terrain porté par A.chef-uniques).
-- Fenêtres archivées : M3.css-team, M3.css-ma, M3.css-planung. Vivante : M3.css-divers.
+## POINT D'ARRÊT (00:57Z, 12.11)
+Tous les wagons sont rendus ; toutes les fenêtres archivées (branches poussées).
+| wagon | branche @tête | état |
+|---|---|---|
+| W1-team | m3/css-team-1111 @8af49d0499 | express 33a (gelée) |
+| W2-planung | m3/css-planung-1111 @9e75e80e2f | express 33a (gelée) |
+| W3-ma | m3/css-ma-1111 @db0d002a68 (PAS le bout ff23b4da2d) | express 33a (gelée) |
+| W4-divers | m3/css-divers-1111 @9e431060ac | express 33a (gelée) |
+| W5-cibles | m3/css-cibles-1111 @b26f00f934 | rendu, verdict attendu |
+| W5b-cibles-modules | m3/css-cibles-modules-1111 @9cf262fa10 | rendu, verdict attendu |
+| W6-fuhrpark-kw | m3/css-fuhrpark-kw-1111 @deb3c00c12 | rendu, verdict attendu |
+APRÈS LE TRAIN 33 : (a) si le 33 passe avant l'express 33a : merge de sa tête dans les têtes gelées (par moi, fenêtres archivées) + têtes au bus ; (b) demander le jeton styles.js à A : FAUTE css-divers F1–F4 + maPremium.js:126 + refonte/kommunikation.js:176 ; (c) FAUTE ma-gold (ma-app.js:738 + générateur, patch dans m3/css-ma-1111@ff23b4da2d) à A.chef-uniques.
+Restes (constats, fichiers pris ou à A) : postfach ✓ (BaustellenPostfach), st-nav (StatistikBereich), ln wchip (LnManagementView), lohnmonat .mp/.chk (LohnBereich), monat .mp et stamm 1180 tactile (App.jsx), .amp-info (AuditMappe, M2), hauteur visible 44 du menu au bureau (lot :has de M3), Kraftstoff/Material (M1.zero-responsive).
