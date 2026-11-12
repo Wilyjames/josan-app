@@ -449,7 +449,7 @@ const _lnManagementRepositoryRoh = {
     if (!grund || !String(grund).trim()) throw new Error(ttFor("de", "Grund ist Pflicht"));
     if (!key) throw new Error("LN nicht gefunden");
     const ln0 = await sGet(LN_KEY, {});
-    const alt = rec || ln0[key] || null;
+    await inzwischenEntschieden(key, rec); const alt = ln0[key] || rec || null;   // AUDIT ba-13 ln-05 : P062-1, et le stock passe avant l'écran
     if (!alt || alt.st !== "geprueft") throw new Error(ttFor("de", "Dieser LN ist nicht akzeptiert"));
     // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung)
     const lz = await lnLohnMonatFuer(monat, key); // le mois clos se NOTE (« nach Abschluss »)
