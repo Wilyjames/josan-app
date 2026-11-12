@@ -3,7 +3,7 @@
 > M2.fautes-serveur, lot gs0-d1, 12.11.2026, branche `m2/motiv-pflicht-1112` (base prod `ed7fbec01e`).
 > Décision du propriétaire (12.11.2026 14:30Z) : « Une NOUVELLE demande Kraftstoff sans motif est REFUSÉE,
 > avec un message clair en allemand. Seules les demandes neuves sont touchées ; les anciennes ne bougent pas. »
-> Migration `20261112431330_m2_kraftstoff_motiv_pflicht.sql` (numéro à confirmer par A.mig).
+> Migration `20261112431330_m2_kraftstoff_motiv_pflicht.sql` (numéro confirmé par A.mig, …9rcp).
 > **Ce document ne bascule rien.** Seul A bascule : staging d'abord, puis prod.
 
 ## 1. Aujourd'hui
