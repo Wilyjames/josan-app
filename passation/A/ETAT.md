@@ -33,5 +33,13 @@
 - Plan Smart : la branche m2/plan-smart-1112 existe (b28ad9eb8b). C'est à lire.
 - Fichiers des fenêtres : seul A.chef-train suit le gabarit complet. Les autres ont été relancés à 08:15Z.
 
+## Nouveautés 08:55Z
+- Fichiers de passation : 14/17 sont conformes au gabarit. t18, t21 et t35 ont été relancés.
+- M2 a lu la passation (« PASSATION LUE »). Il lui faut CLOUDFLARE_API_TOKEN, SUPABASE_ACCESS_TOKEN et les 4 VITE_SUPABASE_* (CLOUDFLARE_ACCOUNT_ID n’est pas nécessaire).
+- Interrupteurs prod : prod/READ_FROM.md.
+- Express à venir : H-MAT-VERLUST (M1.ba-05 @5f180ef696, 418401, relu en priorité par A.mig), H-CSS-POSTFACH (M3.chef-css).
+- Le lot D entre au 34 (registre vide en staging et en prod). T37 et T44 vont au 35, sauf relecture avant le FIGÉ.
+- Question au propriétaire : komm:antraege_ansicht retire la rubrique Anträge à 8 profils. On attend sa réponse avant l’EIN.
+
 ## Rappels programmés dans la session d'A (ils disparaissent avec elle)
 - Une photo de passation toutes les 30 min (mise à jour de ce fichier).
