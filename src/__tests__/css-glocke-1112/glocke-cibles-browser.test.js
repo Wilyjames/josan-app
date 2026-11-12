@@ -101,7 +101,18 @@ function messen() {
   // il suffirait de repeindre un fond en dégradé pour que le contraste cesse d'être vérifié. On lit
   // donc TOUS ses arrêts de couleur et on garde le PIRE — si le texte tient sur l'arrêt le plus
   // défavorable, il tient partout sur le bouton.
-  const arretsDe = (img) => { const m = String(img).match(/rgba?\([^)]+\)/g); return m && m.length ? m.map((x) => rgb(x)) : null; };
+  // UN ARRÊT DE DÉGRADÉ A UNE ALPHA, ET « transparent » VAUT rgba(0,0,0,0) — c'est-à-dire du NOIR
+  // si on jette l'alpha. C'est exactement ce que faisait ce banc : le voile décoratif de .app-bg
+  // (`radial-gradient(…,rgba(194,154,75,.09),transparent 60%)`) était lu comme un fond noir, et un
+  // titre parfaitement lisible ressortait à 1,11:1. Le signe qui m'a mis la puce à l'oreille : le
+  // ratio EMPIRAIT quand l'opacité du groupe montait, ce qui est physiquement impossible.
+  // On garde donc l'alpha de chaque arrêt, et on APLATIT les arrêts sur le fond opaque de leur
+  // propre élément avant de juger quoi que ce soit.
+  const arretsDe = (img) => { const m = String(img).match(/rgba?\([^)]+\)/g); return m && m.length ? m.map((x) => ({ c: rgb(x), a: alpha(x) })) : null; };
+  const aplatir = (stops, dessous) => stops.map((s) => (s.a >= 0.999 ? s.c : s.c.map((v, i) => v * s.a + dessous[i] * (1 - s.a))));
+  // un dégradé ne COUVRE que si son élément porte aussi un fond opaque, ou si tous ses arrêts le sont.
+  const couvrant = (stops, cs) => alpha(cs.backgroundColor) > 0.95 || stops.every((s) => s.a >= 0.95);
+  const surFond = (stops, cs) => aplatir(stops, alpha(cs.backgroundColor) > 0.95 ? rgb(cs.backgroundColor) : [255, 255, 255]);
   const opaciteCumulee = (e) => { let o = 1; for (let x = e; x; x = x.parentElement) { const v = parseFloat(getComputedStyle(x).opacity); if (Number.isFinite(v)) o *= v; } return o; };
   // qui estompe ? on nomme l'ancêtre, sinon on corrige à l'aveugle
   const quiEstompe = (e) => { const l = []; for (let x = e; x; x = x.parentElement) { const v = parseFloat(getComputedStyle(x).opacity); if (Number.isFinite(v) && v < 0.99) l.push(x.tagName.toLowerCase() + "." + String(x.className).split(/\s+/).join(".") + "@" + v); } return l.join(" < "); };
@@ -118,7 +129,12 @@ function messen() {
       if (e === el || el.contains(e)) continue;
       const cs = getComputedStyle(e);
       if (opaciteCumulee(e) < 0.95) continue;
-      if (cs.backgroundImage && cs.backgroundImage !== "none") return arretsDe(cs.backgroundImage) || [[255, 255, 255]];
+      if (cs.backgroundImage && cs.backgroundImage !== "none") {
+        const st = arretsDe(cs.backgroundImage);
+        if (st && couvrant(st, cs)) return surFond(st, cs);
+        if (st) continue;                           // un voile translucide ne fait pas un fond : on passe dessous
+        return [[255, 255, 255]];
+      }
       if (alpha(cs.backgroundColor) > 0.95) return [rgb(cs.backgroundColor)];
     }
     return null;   // rien de peint sous l'élément : il est hors de la fenêtre, on ne juge pas
@@ -145,8 +161,11 @@ function messen() {
       const dedans = !!groupe && groupe.contains(e);
       const cs = getComputedStyle(e);
       const nom = e.tagName.toLowerCase() + (e.className ? "." + String(e.className).split(/\s+/).join(".") : "");
-      if (cs.backgroundImage && cs.backgroundImage !== "none")
-        return { arrets: arretsDe(cs.backgroundImage) || [rgb(cs.backgroundColor) || [255, 255, 255]], verlauf: true, quelle: (dedans ? "groupe-degrade:" : "peinture-degrade:") + nom, dehors: !dedans };
+      if (cs.backgroundImage && cs.backgroundImage !== "none") {
+        const st = arretsDe(cs.backgroundImage);
+        if (st && couvrant(st, cs)) return { arrets: surFond(st, cs), verlauf: true, quelle: (dedans ? "groupe-degrade:" : "peinture-degrade:") + nom, dehors: !dedans };
+        if (st) continue;                           // voile translucide : il ne cache pas ce qui est derrière
+      }
       // dans le groupe, l'alpha se lit SEUL ; derrière, il se lit multiplié par l'opacité cumulée.
       const couvre = dedans ? alpha(cs.backgroundColor) : alpha(cs.backgroundColor) * opaciteCumulee(e);
       if (couvre > 0.95) return { arrets: [rgb(cs.backgroundColor)], verlauf: false, quelle: (dedans ? "groupe:" : "peinture:") + nom, dehors: !dedans };
@@ -180,7 +199,7 @@ function messen() {
       texte: (el.textContent || "").trim().slice(0, 20), fg: cs.color, bg: cs.backgroundColor, quelle: "hors-fenetre",
       opac: +o.toFixed(3), horsFenetre: true, kontrast: null };
     const brut = cs.backgroundImage && cs.backgroundImage !== "none"
-      ? { arrets: arretsDe(cs.backgroundImage) || [rgb(cs.backgroundColor) || [255, 255, 255]], verlauf: true, quelle: "propre-degrade" }
+      ? (() => { const st = arretsDe(cs.backgroundImage); return st && couvrant(st, cs) ? { arrets: surFond(st, cs), verlauf: true, quelle: "propre-degrade" } : fond(el); })()
       : (alpha(cs.backgroundColor) > 0.95 ? { arrets: [rgb(cs.backgroundColor)], verlauf: false, quelle: "propre" } : fond(el));
     const base = dessous && dessous.length ? dessous[0] : [255, 255, 255];
     const fg = o < 0.99 ? composer(rgb(cs.color), base, o) : rgb(cs.color);
@@ -348,16 +367,19 @@ describe("W10-glocke — les actions du panneau de notifications sont atteignabl
             // même règle que la mesure d'écran : le fond se lit PAR LA PEINTURE, jamais par la
             // parenté du DOM, et l'opacité des ancêtres est appliquée.
             const opac = (e) => { let o = 1; for (let x = e; x; x = x.parentElement) { const v = parseFloat(getComputedStyle(x).opacity); if (Number.isFinite(v)) o *= v; } return o; };
-            const arretsDe = (img) => { const m = String(img).match(/rgba?\([^)]+\)/g); return m && m.length ? m.map((x) => rgb(x)) : null; };
+            // même correction que la mesure d'écran : l'alpha des arrêts compte, et « transparent »
+            // n'est pas du noir.
+            const arretsDe = (img) => { const m = String(img).match(/rgba?\([^)]+\)/g); return m && m.length ? m.map((x) => ({ c: rgb(x), a: alpha(x) })) : null; };
+            const surFond = (st, c2) => st.map((s) => (s.a >= 0.999 ? s.c : s.c.map((v, i) => v * s.a + (alpha(c2.backgroundColor) > 0.95 ? rgb(c2.backgroundColor) : [255, 255, 255])[i] * (1 - s.a))));
             let arrets = null, verlauf = cs.backgroundImage && cs.backgroundImage !== "none";
-            if (verlauf) arrets = arretsDe(cs.backgroundImage) || [rgb(cs.backgroundColor) || [255, 255, 255]];
+            if (verlauf) { const st = arretsDe(cs.backgroundImage); arrets = st ? surFond(st, cs) : [rgb(cs.backgroundColor) || [255, 255, 255]]; }
             else if (alpha(cs.backgroundColor) * opac(b) > 0.95) arrets = [rgb(cs.backgroundColor)];
             if (!arrets) {
               const rr = b.getBoundingClientRect();
               for (const e of document.elementsFromPoint(Math.round(rr.left + rr.width / 2), Math.round(rr.top + rr.height / 2))) {
                 if (e === b) continue;
                 const c = getComputedStyle(e);
-                if (c.backgroundImage && c.backgroundImage !== "none") { arrets = arretsDe(c.backgroundImage) || [rgb(c.backgroundColor) || [255, 255, 255]]; verlauf = true; break; }
+                if (c.backgroundImage && c.backgroundImage !== "none") { const st = arretsDe(c.backgroundImage); arrets = st ? surFond(st, c) : [rgb(c.backgroundColor) || [255, 255, 255]]; verlauf = true; break; }
                 if (alpha(c.backgroundColor) * opac(e) > 0.95) { arrets = [rgb(c.backgroundColor)]; break; }
               }
             }
