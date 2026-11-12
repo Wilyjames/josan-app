@@ -38,7 +38,10 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../i18n.js";
-import { integriertAktiv, sichtKapitel, seiteId } from "../../lib/tutorial/sichtRegister.js";
+import { integriertAktiv, seiteId } from "../../lib/tutorial/sichtRegister.js";
+// T33 · 12.11.2026 : les chapitres d'un écran viennent du registre ÉLARGI (maison +
+// un chapitre par grand domaine). L'amorce d'un écran de bureau n'est donc plus muette.
+import { sichtKapitelAlle as sichtKapitel } from "../tutorial/kapitel/index.js";
 import { fortschrittLesen, profilStand, kapitelStand } from "../../lib/tutorial/lauf.js";
 import { seiteAngeboten, seiteAngebotenMerken } from "../../lib/tutorial/seiten.js";
 import { fortsetzenVormerken } from "../../lib/tutorial/fortsetzen.js";

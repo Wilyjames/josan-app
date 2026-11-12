@@ -30,10 +30,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import TutorialStart from "./TutorialStart.jsx";
 import TutorialSpieler from "./TutorialSpieler.jsx";
-import { kapitelFuer, kapitelNach, PROFIL_TEXT, PROFILE } from "../../lib/tutorial/kapitel/index.js";
+// T33 · 12.11.2026 : le registre ÉLARGI (modules/tutorial/kapitel/index.js) — les
+// chapitres de la maison, PUIS un chapitre par grand domaine du profil. Le registre
+// de `lib` reste intact : ce module ajoute, il ne remplace pas.
+import { kapitelFuerAlle as kapitelFuer, kapitelNachAlle as kapitelNach, PROFIL_TEXT, PROFILE } from "./kapitel/index.js";
 import { fortschrittLesen, fortschrittMerken } from "../../lib/tutorial/lauf.js";
 import { auftragSetzen, profilVon, sichtAnker } from "../../lib/tutorial/welt.js";
-import { sichtKapitel } from "../../lib/tutorial/sichtRegister.js";
+import { sichtKapitelAlle as sichtKapitel } from "./kapitel/index.js";
 import SeitenFuehrung from "../tutorial-integriert/SeitenFuehrung.jsx";
 import { sitzung, tutorialAuftrag, tutorialBeenden } from "./sitzung.js";
 import { sichtOeffnen, fuehrungsAngebot } from "./hostGesten.js";
