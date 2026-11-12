@@ -21,6 +21,12 @@
   },
   "ausstehend": {
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22).",
+    "20261111429943": [
+      "funktion:abschluss_journal_nur_anfuegen_an()",
+      "koerper:abschluss_journal_nur_anfuegen_an()",
+      "policy:buero_abschluss_verlauf.buero_abschluss_verlauf_nur_anfuegen",
+      "policy:monatsabschluss_verlauf.monatsabschluss_verlauf_nur_anfuegen"
+    ],
     "20261105030100": [
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
