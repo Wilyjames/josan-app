@@ -1,7 +1,7 @@
 {
  "profil": "dispo",
  "base": "4fa6c6d13c + PATCH-App.jsx (arbre)",
- "genere": "2026-11-12T08:00:51.395Z",
+ "genere": "2026-11-12T08:11:52.399Z",
  "matrice": {
   "ecrans": [
    "abweichungen",
@@ -1568,7 +1568,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -1698,7 +1698,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -1820,7 +1820,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -1926,7 +1926,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -2032,7 +2032,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -2138,7 +2138,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -2428,7 +2428,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -2558,7 +2558,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -2680,7 +2680,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -2786,7 +2786,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -2892,7 +2892,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -2998,7 +2998,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -3418,7 +3418,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -3548,7 +3548,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -3670,7 +3670,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -3776,7 +3776,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -3882,7 +3882,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -3988,7 +3988,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -4278,7 +4278,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied.an",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -4310,7 +4310,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"teamleiter-antrag-urlaub\"].antrag-row > div.antrag-btns > button.btn-ghost.sm",
-     "mesure": "« → in [masqué] » 101x32 (souris)",
+     "mesure": "« [masqué] » 101x32 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx"
@@ -4408,7 +4408,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied.an",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -4440,7 +4440,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"teamleiter-antrag-urlaub\"].antrag-row > div.antrag-btns > button.btn-ghost.sm",
-     "mesure": "« → in [masqué] » 101x32 (souris)",
+     "mesure": "« [masqué] » 101x32 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx"
@@ -4530,7 +4530,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied.an",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -4562,7 +4562,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"teamleiter-antrag-urlaub\"].antrag-row > div.antrag-btns > button.btn-ghost.sm",
-     "mesure": "« → in [masqué] » 101x32 (souris)",
+     "mesure": "« [masqué] » 101x32 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx"
@@ -4636,7 +4636,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied.an",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -4668,7 +4668,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"teamleiter-antrag-urlaub\"].antrag-row > div.antrag-btns > button.btn-ghost.sm",
-     "mesure": "« → in [masqué] » 101x32 (souris)",
+     "mesure": "« [masqué] » 101x32 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx"
@@ -4742,7 +4742,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied.an",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -4774,7 +4774,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"teamleiter-antrag-urlaub\"].antrag-row > div.antrag-btns > button.btn-ghost.sm",
-     "mesure": "« → in [masqué] » 101x32 (souris)",
+     "mesure": "« [masqué] » 101x32 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx"
@@ -4848,7 +4848,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied.an",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -4880,7 +4880,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"teamleiter-antrag-urlaub\"].antrag-row > div.antrag-btns > button.btn-ghost.sm",
-     "mesure": "« → in [masqué] » 101x32 (souris)",
+     "mesure": "« [masqué] » 101x32 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx"
@@ -12984,7 +12984,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« [masqué][masqué]0[masqué] offen: 1 » 686x40 (tactile)",
+     "mesure": "« [masqué] » 686x40 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13024,7 +13024,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Baustelle[masqué] Bf1 » 686x36 (tactile)",
+     "mesure": "« [masqué] » 686x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13040,7 +13040,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-61 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-demo-61 » 686x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13048,7 +13048,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-ln71 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-demo-ln71 » 686x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13056,7 +13056,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-za1 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-demo-za1 » 686x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13064,7 +13064,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-zb1 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-demo-zb1 » 686x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13072,7 +13072,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-zm1 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-demo-zm1 » 686x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13090,7 +13090,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« [masqué][masqué]0[masqué] offen: 1 » 686x40 (tactile)",
+     "mesure": "« [masqué] » 686x40 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13130,7 +13130,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Baustelle[masqué] Bf1 » 686x36 (tactile)",
+     "mesure": "« [masqué] » 686x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13146,7 +13146,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-61 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-demo-61 » 686x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13154,7 +13154,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-ln71 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-demo-ln71 » 686x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13162,7 +13162,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-za1 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-demo-za1 » 686x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13170,7 +13170,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-zb1 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-demo-zb1 » 686x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13178,7 +13178,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-zm1 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-demo-zm1 » 686x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13196,7 +13196,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« [masqué][masqué]0[masqué] offen: 1 » 738x40 (tactile)",
+     "mesure": "« [masqué] » 738x40 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13236,7 +13236,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Baustelle[masqué] Bf1 » 738x36 (tactile)",
+     "mesure": "« [masqué] » 738x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13252,7 +13252,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-61 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-demo-61 » 738x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13260,7 +13260,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-ln71 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-demo-ln71 » 738x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13268,7 +13268,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-za1 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-demo-za1 » 738x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13276,7 +13276,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-zb1 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-demo-zb1 » 738x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13284,7 +13284,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-zm1 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-demo-zm1 » 738x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13302,7 +13302,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« [masqué][masqué]0[masqué] offen: 1 » 738x40 (tactile)",
+     "mesure": "« [masqué] » 738x40 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13342,7 +13342,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Baustelle[masqué] Bf1 » 738x36 (tactile)",
+     "mesure": "« [masqué] » 738x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13358,7 +13358,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-61 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-demo-61 » 738x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13366,7 +13366,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-ln71 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-demo-ln71 » 738x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13374,7 +13374,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-za1 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-demo-za1 » 738x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13382,7 +13382,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-zb1 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-demo-zb1 » 738x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13390,7 +13390,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-zm1 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-demo-zm1 » 738x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13432,7 +13432,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« [masqué][masqué]0[masqué] offen: 1 » 794x40 (tactile)",
+     "mesure": "« [masqué] » 794x40 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13472,7 +13472,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Baustelle[masqué] Bf1 » 794x36 (tactile)",
+     "mesure": "« [masqué] » 794x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13488,7 +13488,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-61 » 794x36 (tactile)",
+     "mesure": "« Belegkfb-demo-61 » 794x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13496,7 +13496,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-ln71 » 794x36 (tactile)",
+     "mesure": "« Belegkfb-demo-ln71 » 794x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13538,7 +13538,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« [masqué][masqué]0[masqué] offen: 1 » 794x40 (tactile)",
+     "mesure": "« [masqué] » 794x40 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13578,7 +13578,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Baustelle[masqué] Bf1 » 794x36 (tactile)",
+     "mesure": "« [masqué] » 794x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13594,7 +13594,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-61 » 794x36 (tactile)",
+     "mesure": "« Belegkfb-demo-61 » 794x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -13602,7 +13602,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-[masqué]-ln71 » 794x36 (tactile)",
+     "mesure": "« Belegkfb-demo-ln71 » 794x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/datencenter/anker.js, src/modules/datencenter/components/DatencenterDossiers.jsx"
@@ -17082,7 +17082,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -17224,7 +17224,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -17366,7 +17366,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -17484,7 +17484,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -17602,7 +17602,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -17720,7 +17720,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -18014,7 +18014,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -18156,7 +18156,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -18298,7 +18298,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -18416,7 +18416,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -18534,7 +18534,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -18652,7 +18652,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -18946,7 +18946,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -19088,7 +19088,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -19230,7 +19230,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -19348,7 +19348,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -19466,7 +19466,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -19584,7 +19584,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21006,7 +21006,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21030,7 +21030,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21136,7 +21136,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21160,7 +21160,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21258,7 +21258,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21282,7 +21282,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21322,7 +21322,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -21364,7 +21364,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21388,7 +21388,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21428,7 +21428,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -21470,7 +21470,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21494,7 +21494,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21534,7 +21534,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -21576,7 +21576,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21600,7 +21600,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21640,7 +21640,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -21920,7 +21920,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -21944,7 +21944,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -22050,7 +22050,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -22074,7 +22074,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -22172,7 +22172,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -22196,7 +22196,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -22236,7 +22236,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -22278,7 +22278,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -22302,7 +22302,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -22342,7 +22342,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -22384,7 +22384,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -22408,7 +22408,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -22448,7 +22448,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -22490,7 +22490,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -22514,7 +22514,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -22554,7 +22554,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -22960,7 +22960,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -22984,7 +22984,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23090,7 +23090,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23114,7 +23114,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23212,7 +23212,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23236,7 +23236,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23276,7 +23276,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -23318,7 +23318,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23342,7 +23342,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23382,7 +23382,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -23424,7 +23424,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23448,7 +23448,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23488,7 +23488,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -23530,7 +23530,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23554,7 +23554,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23594,7 +23594,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -23820,7 +23820,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23844,7 +23844,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied.an",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23950,7 +23950,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -23974,7 +23974,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied.an",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24072,7 +24072,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24096,7 +24096,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied.an",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24136,7 +24136,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -24178,7 +24178,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24202,7 +24202,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied.an",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24242,7 +24242,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -24284,7 +24284,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24308,7 +24308,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied.an",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24348,7 +24348,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -24390,7 +24390,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24414,7 +24414,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied.an",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24454,7 +24454,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -24680,7 +24680,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24704,7 +24704,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24810,7 +24810,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24834,7 +24834,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24932,7 +24932,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24956,7 +24956,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -24996,7 +24996,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -25038,7 +25038,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -25062,7 +25062,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -25102,7 +25102,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -25144,7 +25144,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -25168,7 +25168,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -25208,7 +25208,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -25250,7 +25250,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -25274,7 +25274,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -25314,7 +25314,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -25636,7 +25636,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -25660,7 +25660,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -25772,7 +25772,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -25796,7 +25796,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -25900,7 +25900,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -25924,7 +25924,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -25964,7 +25964,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -26012,7 +26012,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -26036,7 +26036,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -26076,7 +26076,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -26124,7 +26124,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -26148,7 +26148,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -26188,7 +26188,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -26236,7 +26236,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -26260,7 +26260,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -26300,7 +26300,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -26730,7 +26730,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -26754,7 +26754,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -26860,7 +26860,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -26884,7 +26884,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -26982,7 +26982,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -27006,7 +27006,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -27046,7 +27046,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -27088,7 +27088,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -27112,7 +27112,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -27152,7 +27152,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -27194,7 +27194,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -27218,7 +27218,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -27258,7 +27258,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -27300,7 +27300,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -27324,7 +27324,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -27364,7 +27364,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -28172,7 +28172,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -28196,7 +28196,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -28302,7 +28302,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -28326,7 +28326,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -28424,7 +28424,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -28448,7 +28448,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -28488,7 +28488,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -28530,7 +28530,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -28554,7 +28554,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -28594,7 +28594,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -28636,7 +28636,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -28660,7 +28660,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -28700,7 +28700,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -28742,7 +28742,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -28766,7 +28766,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -28806,7 +28806,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -29032,7 +29032,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -29056,7 +29056,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -29162,7 +29162,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -29186,7 +29186,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -29284,7 +29284,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -29308,7 +29308,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -29348,7 +29348,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -29390,7 +29390,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -29414,7 +29414,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -29454,7 +29454,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -29496,7 +29496,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -29520,7 +29520,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -29560,7 +29560,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -29602,7 +29602,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -29626,7 +29626,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -29666,7 +29666,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -30042,7 +30042,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -30066,7 +30066,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -30172,7 +30172,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -30196,7 +30196,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -30294,7 +30294,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -30318,7 +30318,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -30358,7 +30358,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -30400,7 +30400,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -30424,7 +30424,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -30464,7 +30464,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -30506,7 +30506,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -30530,7 +30530,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -30570,7 +30570,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -30612,7 +30612,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -30636,7 +30636,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -30676,7 +30676,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -31052,7 +31052,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -31076,7 +31076,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -31182,7 +31182,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -31206,7 +31206,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -31304,7 +31304,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -31328,7 +31328,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -31368,7 +31368,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -31410,7 +31410,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -31434,7 +31434,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -31474,7 +31474,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -31516,7 +31516,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -31540,7 +31540,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -31580,7 +31580,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -31622,7 +31622,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -31646,7 +31646,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -31686,7 +31686,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -32062,7 +32062,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -32086,7 +32086,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -32192,7 +32192,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -32216,7 +32216,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -32314,7 +32314,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -32338,7 +32338,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -32378,7 +32378,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -32420,7 +32420,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -32444,7 +32444,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -32484,7 +32484,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1025x34 (souris)",
+     "mesure": "« [masqué] » 1025x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -32526,7 +32526,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -32550,7 +32550,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -32590,7 +32590,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -32632,7 +32632,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -32656,7 +32656,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
+     "mesure": "« [masqué] » 105x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -32696,7 +32696,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.msuche > div.fsearch-bar > input",
-     "mesure": "« [masqué] durchsuchen » 1485x34 (souris)",
+     "mesure": "« [masqué] » 1485x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -40316,7 +40316,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -40458,7 +40458,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -40600,7 +40600,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -40718,7 +40718,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -40836,7 +40836,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -40954,7 +40954,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -41332,7 +41332,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.sec-b > div.kf-lt-akt.no-print > button.btn-addp",
-     "mesure": "« + [masqué] » 79x33 (tactile)",
+     "mesure": "« [masqué] » 79x33 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/stammdaten/stammFelderZiele.css"
@@ -41422,7 +41422,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.sec-b > div.kf-lt-akt.no-print > button.btn-addp",
-     "mesure": "« + [masqué] » 79x33 (tactile)",
+     "mesure": "« [masqué] » 79x33 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/stammdaten/stammFelderZiele.css"
@@ -41516,7 +41516,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -41658,7 +41658,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -41800,7 +41800,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -41918,7 +41918,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -42036,7 +42036,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -42154,7 +42154,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -42530,7 +42530,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -42672,7 +42672,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -42814,7 +42814,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -42932,7 +42932,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -43050,7 +43050,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -43168,7 +43168,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -43954,7 +43954,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -44096,7 +44096,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -44238,7 +44238,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -44356,7 +44356,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -44474,7 +44474,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -44592,7 +44592,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -45308,7 +45308,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -45450,7 +45450,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -45592,7 +45592,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -45710,7 +45710,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -45828,7 +45828,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -45946,7 +45946,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -46338,7 +46338,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -46480,7 +46480,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -46622,7 +46622,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -46740,7 +46740,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -46858,7 +46858,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -46976,7 +46976,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -47400,7 +47400,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -47542,7 +47542,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -47684,7 +47684,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -47802,7 +47802,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -47920,7 +47920,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -48038,7 +48038,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -48446,7 +48446,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -48588,7 +48588,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -48730,7 +48730,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -48848,7 +48848,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -48966,7 +48966,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -49084,7 +49084,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied.an",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -49552,7 +49552,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -49608,7 +49608,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.modnav > div.fsearch-bar > input",
-     "mesure": "« [masqué], Nummer/QR, Baustelle, [masqué] suchen » 856x34 (souris)",
+     "mesure": "« [masqué] » 856x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -49682,7 +49682,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -49738,7 +49738,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.modnav > div.fsearch-bar > input",
-     "mesure": "« [masqué], Nummer/QR, Baustelle, [masqué] suchen » 856x34 (souris)",
+     "mesure": "« [masqué] » 856x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -49804,7 +49804,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -49860,7 +49860,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.modnav > div.fsearch-bar > input",
-     "mesure": "« [masqué], Nummer/QR, Baustelle, [masqué] suchen » 1016x34 (souris)",
+     "mesure": "« [masqué] » 1016x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -49910,7 +49910,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -49966,7 +49966,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.modnav > div.fsearch-bar > input",
-     "mesure": "« [masqué], Nummer/QR, Baustelle, [masqué] suchen » 1016x34 (souris)",
+     "mesure": "« [masqué] » 1016x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -50016,7 +50016,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -50072,7 +50072,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.modnav > div.fsearch-bar > input",
-     "mesure": "« [masqué], Nummer/QR, Baustelle, [masqué] suchen » 1476x34 (souris)",
+     "mesure": "« [masqué] » 1476x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -50122,7 +50122,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.material.material\"].zentrale-glied",
-     "mesure": "« Material[masqué]ung, Lager, Analyse, Verfolg » 67x34 (souris)",
+     "mesure": "« [masqué] » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -50178,7 +50178,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.fsearch.modnav > div.fsearch-bar > input",
-     "mesure": "« [masqué], Nummer/QR, Baustelle, [masqué] suchen » 1476x34 (souris)",
+     "mesure": "« [masqué] » 1476x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -68253,7 +68253,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.plan-toolbar > div.fsearch-bar > input",
-     "mesure": "« Mit[masqué] suchen » 236x34 (souris)",
+     "mesure": "« Mitarbeiter suchen » 236x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -68383,7 +68383,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.plan-toolbar > div.fsearch-bar > input",
-     "mesure": "« Mit[masqué] suchen » 236x34 (souris)",
+     "mesure": "« Mitarbeiter suchen » 236x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -68505,7 +68505,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.plan-toolbar > div.fsearch-bar > input",
-     "mesure": "« Mit[masqué] suchen » 236x34 (souris)",
+     "mesure": "« Mitarbeiter suchen » 236x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -68603,7 +68603,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.plan-toolbar > div.fsearch-bar > input",
-     "mesure": "« Mit[masqué] suchen » 236x34 (souris)",
+     "mesure": "« Mitarbeiter suchen » 236x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -68701,7 +68701,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.plan-toolbar > div.fsearch-bar > input",
-     "mesure": "« Mit[masqué] suchen » 236x34 (souris)",
+     "mesure": "« Mitarbeiter suchen » 236x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -68799,7 +68799,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.plan-toolbar > div.fsearch-bar > input",
-     "mesure": "« Mit[masqué] suchen » 236x34 (souris)",
+     "mesure": "« Mitarbeiter suchen » 236x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/legacy/App.jsx, src/modules/datencenter/datencenterZiele.css"
@@ -68965,7 +68965,7 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -68977,13 +68977,13 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -69021,7 +69021,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » 101x42 (tactile)",
+     "mesure": "« [masqué] » 101x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69037,7 +69037,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » 116x42 (tactile)",
+     "mesure": "« [masqué] » 116x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69053,7 +69053,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » 127x42 (tactile)",
+     "mesure": "« [masqué] » 127x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69113,7 +69113,7 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -69125,13 +69125,13 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -69169,7 +69169,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » 101x42 (tactile)",
+     "mesure": "« [masqué] » 101x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69185,7 +69185,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » 116x42 (tactile)",
+     "mesure": "« [masqué] » 116x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69201,7 +69201,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » 127x42 (tactile)",
+     "mesure": "« [masqué] » 127x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69261,7 +69261,7 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -69273,13 +69273,13 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -69317,7 +69317,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » 101x42 (tactile)",
+     "mesure": "« [masqué] » 101x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69333,7 +69333,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » 116x42 (tactile)",
+     "mesure": "« [masqué] » 116x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69349,7 +69349,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » 127x42 (tactile)",
+     "mesure": "« [masqué] » 127x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69409,7 +69409,7 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -69421,13 +69421,13 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -69465,7 +69465,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » 101x42 (tactile)",
+     "mesure": "« [masqué] » 101x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69481,7 +69481,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » 116x42 (tactile)",
+     "mesure": "« [masqué] » 116x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69497,7 +69497,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » 127x42 (tactile)",
+     "mesure": "« [masqué] » 127x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69557,7 +69557,7 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -69569,13 +69569,13 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -69613,7 +69613,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » 101x42 (tactile)",
+     "mesure": "« [masqué] » 101x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69629,7 +69629,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » 116x42 (tactile)",
+     "mesure": "« [masqué] » 116x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69645,7 +69645,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » 127x42 (tactile)",
+     "mesure": "« [masqué] » 127x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69705,7 +69705,7 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -69717,13 +69717,13 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -69761,7 +69761,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » 101x42 (tactile)",
+     "mesure": "« [masqué] » 101x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69777,7 +69777,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » 116x42 (tactile)",
+     "mesure": "« [masqué] » 116x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69793,7 +69793,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » 127x42 (tactile)",
+     "mesure": "« [masqué] » 127x42 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
@@ -69841,19 +69841,19 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -69995,19 +69995,19 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -70149,19 +70149,19 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -70279,19 +70279,19 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -70409,19 +70409,19 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -70539,19 +70539,19 @@
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-9[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-11[masqué] » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
-     "mesure": "« MA-7[masqué]atzleitung » +4px (boite)",
+     "mesure": "« [masqué] » +4px (boite)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx"
     },
     {
@@ -70844,31 +70844,31 @@
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     }
@@ -70890,31 +70890,31 @@
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     }
@@ -70936,31 +70936,31 @@
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     }
@@ -70982,31 +70982,31 @@
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     }
@@ -71046,31 +71046,31 @@
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     }
@@ -71110,31 +71110,31 @@
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/legacy/App.jsx"
     }
@@ -71151,7 +71151,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"nav.faden-gruppe\"].nav-faden-teil",
-     "mesure": "« [masqué] & System » 120x18 (souris)",
+     "mesure": "« [masqué] » 120x18 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/modules/navigation/NavFaden.jsx, src/styles.js"
@@ -71175,7 +71175,7 @@
     {
      "critere": "cible<44",
      "selecteur": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
-     "mesure": "« Mit[masqué] » 94x30 (souris)",
+     "mesure": "« Mitarbeiter » 94x30 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/components/Bestaetigen.jsx, src/components/DateiVorschau.jsx"
@@ -71281,7 +71281,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"nav.faden-gruppe\"].nav-faden-teil",
-     "mesure": "« [masqué] & System » 120x18 (souris)",
+     "mesure": "« [masqué] » 120x18 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/modules/navigation/NavFaden.jsx, src/styles.js"
@@ -71305,7 +71305,7 @@
     {
      "critere": "cible<44",
      "selecteur": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
-     "mesure": "« Mit[masqué] » 94x30 (souris)",
+     "mesure": "« Mitarbeiter » 94x30 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/components/Bestaetigen.jsx, src/components/DateiVorschau.jsx"
@@ -71411,7 +71411,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"nav.faden-gruppe\"].nav-faden-teil",
-     "mesure": "« [masqué] & System » 140x18 (souris)",
+     "mesure": "« [masqué] » 140x18 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/modules/navigation/NavFaden.jsx, src/styles.js"
@@ -71427,7 +71427,7 @@
     {
      "critere": "cible<44",
      "selecteur": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
-     "mesure": "« Mit[masqué] » 94x30 (souris)",
+     "mesure": "« Mitarbeiter » 94x30 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/components/Bestaetigen.jsx, src/components/DateiVorschau.jsx"
@@ -71517,7 +71517,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"nav.faden-gruppe\"].nav-faden-teil",
-     "mesure": "« [masqué] & System » 140x18 (souris)",
+     "mesure": "« [masqué] » 140x18 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/modules/navigation/NavFaden.jsx, src/styles.js"
@@ -71533,7 +71533,7 @@
     {
      "critere": "cible<44",
      "selecteur": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
-     "mesure": "« Mit[masqué] » 94x30 (souris)",
+     "mesure": "« Mitarbeiter » 94x30 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/components/Bestaetigen.jsx, src/components/DateiVorschau.jsx"
@@ -71623,7 +71623,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"nav.faden-gruppe\"].nav-faden-teil",
-     "mesure": "« [masqué] & System » 140x18 (souris)",
+     "mesure": "« [masqué] » 140x18 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/modules/navigation/NavFaden.jsx, src/styles.js"
@@ -71639,7 +71639,7 @@
     {
      "critere": "cible<44",
      "selecteur": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
-     "mesure": "« Mit[masqué] » 94x30 (souris)",
+     "mesure": "« Mitarbeiter » 94x30 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/components/Bestaetigen.jsx, src/components/DateiVorschau.jsx"
@@ -71729,7 +71729,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"nav.faden-gruppe\"].nav-faden-teil",
-     "mesure": "« [masqué] & System » 140x18 (souris)",
+     "mesure": "« [masqué] » 140x18 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/modules/navigation/NavFaden.jsx, src/styles.js"
@@ -71745,7 +71745,7 @@
     {
      "critere": "cible<44",
      "selecteur": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
-     "mesure": "« Mit[masqué] » 94x30 (souris)",
+     "mesure": "« Mitarbeiter » 94x30 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/components/Bestaetigen.jsx, src/components/DateiVorschau.jsx"
@@ -73127,7 +73127,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mit[masqué] » 220x38 (tactile)",
+     "mesure": "« Mitarbeiter » 220x38 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/components/Bestaetigen.jsx"
@@ -73209,7 +73209,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mit[masqué] » 220x38 (tactile)",
+     "mesure": "« Mitarbeiter » 220x38 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/components/Bestaetigen.jsx"
@@ -73339,7 +73339,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mit[masqué] » 180x38 (souris)",
+     "mesure": "« Mitarbeiter » 180x38 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/components/Bestaetigen.jsx"
@@ -73469,7 +73469,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mit[masqué] » 180x38 (souris)",
+     "mesure": "« Mitarbeiter » 180x38 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/components/Bestaetigen.jsx"
@@ -73591,7 +73591,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mit[masqué] » 180x38 (souris)",
+     "mesure": "« Mitarbeiter » 180x38 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/components/Bestaetigen.jsx"
@@ -73697,7 +73697,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mit[masqué] » 180x38 (souris)",
+     "mesure": "« Mitarbeiter » 180x38 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/components/Bestaetigen.jsx"
@@ -73803,7 +73803,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mit[masqué] » 180x38 (souris)",
+     "mesure": "« Mitarbeiter » 180x38 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/components/Bestaetigen.jsx"
@@ -73909,7 +73909,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mit[masqué] » 180x38 (souris)",
+     "mesure": "« Mitarbeiter » 180x38 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/components/Bestaetigen.jsx"
@@ -74211,7 +74211,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -74353,7 +74353,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -74495,7 +74495,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -74613,7 +74613,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -74731,7 +74731,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -74849,7 +74849,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -75061,7 +75061,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"unterkunft-entscheidung.kandidat-neu\"].uke-neu > summary.chip-pick",
-     "mesure": "« Kandidat von [masqué] eintragen » 207x36 (tactile)",
+     "mesure": "« [masqué] » 207x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/lib/tutorial/kapitel/unterkunft.js, src/modules/unterkunft/anker.js"
@@ -75127,7 +75127,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"unterkunft-entscheidung.kandidat-neu\"].uke-neu > summary.chip-pick",
-     "mesure": "« Kandidat von [masqué] eintragen » 207x36 (tactile)",
+     "mesure": "« [masqué] » 207x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/lib/tutorial/kapitel/unterkunft.js, src/modules/unterkunft/anker.js"
@@ -75193,7 +75193,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"unterkunft-entscheidung.kandidat-neu\"].uke-neu > summary.chip-pick",
-     "mesure": "« Kandidat von [masqué] eintragen » 207x36 (tactile)",
+     "mesure": "« [masqué] » 207x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/lib/tutorial/kapitel/unterkunft.js, src/modules/unterkunft/anker.js"
@@ -75259,7 +75259,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"unterkunft-entscheidung.kandidat-neu\"].uke-neu > summary.chip-pick",
-     "mesure": "« Kandidat von [masqué] eintragen » 207x36 (tactile)",
+     "mesure": "« [masqué] » 207x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/lib/tutorial/kapitel/unterkunft.js, src/modules/unterkunft/anker.js"
@@ -75349,7 +75349,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"unterkunft-entscheidung.kandidat-neu\"].uke-neu > summary.chip-pick",
-     "mesure": "« Kandidat von [masqué] eintragen » 207x36 (tactile)",
+     "mesure": "« [masqué] » 207x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/lib/tutorial/kapitel/unterkunft.js, src/modules/unterkunft/anker.js"
@@ -75455,7 +75455,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"unterkunft-entscheidung.kandidat-neu\"].uke-neu > summary.chip-pick",
-     "mesure": "« Kandidat von [masqué] eintragen » 207x36 (tactile)",
+     "mesure": "« [masqué] » 207x36 (tactile)",
      "tactile": true,
      "sous24": false,
      "porteur": "src/lib/tutorial/kapitel/unterkunft.js, src/modules/unterkunft/anker.js"
@@ -76749,7 +76749,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -76773,7 +76773,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wa\"].wax.rf-komm > div.wax-bar.no-print > button.btn-dark",
-     "mesure": "« 📨 [masqué] an alle senden » 193x40 (souris)",
+     "mesure": "« [masqué] » 193x40 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/assets/vorlagen/baustellen-checkliste.pdf"
@@ -76909,7 +76909,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -76933,7 +76933,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wa\"].wax.rf-komm > div.wax-bar.no-print > button.btn-dark",
-     "mesure": "« 📨 [masqué] an alle senden » 191x40 (souris)",
+     "mesure": "« [masqué] » 191x40 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/assets/vorlagen/baustellen-checkliste.pdf"
@@ -77069,7 +77069,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -77093,7 +77093,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wa\"].wax.rf-komm > div.wax-bar.no-print > button.btn-dark",
-     "mesure": "« 📨 [masqué] an alle senden » 193x40 (souris)",
+     "mesure": "« [masqué] » 193x40 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/assets/vorlagen/baustellen-checkliste.pdf"
@@ -77205,7 +77205,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -77229,7 +77229,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wa\"].wax.rf-komm > div.wax-bar.no-print > button.btn-dark",
-     "mesure": "« 📨 [masqué] an alle senden » 191x40 (souris)",
+     "mesure": "« [masqué] » 191x40 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/assets/vorlagen/baustellen-checkliste.pdf"
@@ -77341,7 +77341,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -77365,7 +77365,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wa\"].wax.rf-komm > div.wax-bar.no-print > button.btn-dark",
-     "mesure": "« 📨 [masqué] an alle senden » 193x40 (souris)",
+     "mesure": "« [masqué] » 193x40 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/assets/vorlagen/baustellen-checkliste.pdf"
@@ -77477,7 +77477,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/modules/dispoteam/komm/kommRahmen.css, src/modules/gemeinsam/ZentraleBand.jsx"
@@ -77501,7 +77501,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wa\"].wax.rf-komm > div.wax-bar.no-print > button.btn-dark",
-     "mesure": "« 📨 [masqué] an alle senden » 191x40 (souris)",
+     "mesure": "« [masqué] » 191x40 (souris)",
      "tactile": false,
      "sous24": false,
      "porteur": "src/AuthGate.jsx, src/assets/vorlagen/baustellen-checkliste.pdf"

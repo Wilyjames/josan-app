@@ -99,6 +99,32 @@ sonde et le pilote de modales avec les commandes exactes ci-dessus, ~9 min de ma
 du dépôt avant tout lancement. Le `rm -rf` est refusé par le classeur local ; le dossier est **déplacé** vers
 `…/scratchpad/ecarte/`. À refaire à chaque reprise, avant toute mesure.
 
+### Refonte du masquage rejouée (outils @2bdbb4f645, 08:12Z) — FAIT
+
+Chaîne rejouée **sans navigateur** sur le `.jsonl` gardé, outils pris par
+`git checkout origin/m3/css-balayage-1111 -- scripts/m3-css` dans l'arbre d'audit, jamais depuis une copie du
+bloc-notes (une ancienne copie de `masquer.mjs` y portait des noms dans ses commentaires ; elle est supprimée).
+Couverture inchangée : **1460/1460**, 0 erreur, 0 manquante. Les deux portes : code 0.
+
+| | avant | après | visé |
+|---|---|---|---|
+| moignons | 398 | **60** | 0 |
+| sélecteurs abîmés | 3 (80 défauts) | **2** (50 défauts) | 0 |
+| porteurs abîmés | 0 | **0** | 0 |
+| textes masqués en entier | 222 | **494** | ≈ 620 |
+
+**Ce qui n'est pas arrivé à zéro, et pourquoi** — mesuré étape par étape, pas supposé :
+- les 60 moignons sortent de `masquer.mjs` lui-même (66 juste après lui ; `porte-deux-regimes` en retire 6, elle n'en crée aucun). Ils se ramènent à **cinq formes**, toutes de la même sorte : un nom **collé** à un suffixe. La règle du texte remplacé en entier ne couvre donc pas les formes collées — elle ne se déclenche que sur un nom isolé ;
+- les 2 sélecteurs restants portent chacun un mot qui est une ancre de l'app : l'exemption « vocabulaire de l'app » n'est pas dans cette version. Le troisième, celui de la marque, a bien disparu : la lecture de `brand.js` fait son travail.
+
+**Contrôle de la liste réduite.** Elle passe de 128 à 101 noms (moitiés génériques écartées), et les deux
+portes partagent désormais la même liste : elles ne peuvent plus se contredire, donc elles ne peuvent plus se
+rattraper. J'ai cherché à part, dans les textes peints du JSON livré, les formes « Mot Mot » — la forme d'un
+nom de personne. Il y en a **9**. Huit sont des libellés de l'app, présents tels quels dans `src` hors données
+de démonstration. La neuvième n'existe nulle part dans `src` : composée à l'affichage. Son premier mot
+n'apparaît dans **aucun** champ de nom, son second est une chaîne banale employée 477 fois dans `src`. Ce
+n'est pas une personne. **Aucune fuite introduite par la réduction de la liste**, pour ce profil.
+
 ### À REJOUER quand la refonte du masquage est versée (ordre du chef, 08:05Z)
 
 Mesuré sur `dispo.json` @`5d16283441`, celui qui est livré et validé :

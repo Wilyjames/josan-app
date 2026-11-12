@@ -1,6 +1,6 @@
 # Audit CSS — profil Dispo (Einsatzleitung)
 
-Base d'audit : `4fa6c6d13c + PATCH-App.jsx (arbre)` · généré le 2026-11-12T08:00:51.395Z. Mesure seule.
+Base d'audit : `4fa6c6d13c + PATCH-App.jsx (arbre)` · généré le 2026-11-12T08:11:52.399Z. Mesure seule.
 Matrice : 73 écrans/onglets/modales × 10 largeurs (320, 360, 390, 412, 768, 820, 1180, 1280, 1440, 1920) × 2 thèmes (dunkel, hell). Tactile simulé jusqu'à 1180 px, souris au-delà.
 
 ## Couverture
@@ -113,10 +113,23 @@ Les 1 168 ne sont pas une propagation : `var-non-definie` n'est relevée qu'à l
 passe**. Vérifié sur les données plutôt que supposé — `--slate` apparaît 292 fois = 73 vues × 4 passes
 (hell et dunkel, tactile et souris). Quatre variables × 292 = 1 168.
 
-## Un mot sur trois sélecteurs
+## Ce que le masquage abîme encore
 
-Trois sélecteurs distincts (80 défauts sur 8 430) portent un `[masqué]` au milieu d'une ancre : le masqueur
-commun masque aussi dans les sélecteurs, et deux de ces ancres contiennent le nom du produit, qui figure dans
-la liste des noms surveillés. La mesure reste juste ; c'est l'élément qui est plus dur à retrouver. Le chef a
-tranché : le nom du produit sort de la liste, et l'exemption « vocabulaire de l'app » entre dans la refonte
-commune. Le diff est sur cette branche, `scripts/m3-css/vocabulaire-app-selecteurs.diff`.
+Mesuré après la refonte du masquage commun (`@2bdbb4f645`, texte entier masqué, marque lue dans `brand.js`) :
+
+| | avant | après |
+|---|---|---|
+| moignons (`[masqué]` collé à des lettres) | 398 | **60** |
+| sélecteurs abîmés | 3 (80 défauts) | **2** (50 défauts) |
+| porteurs abîmés | 0 | **0** |
+| textes masqués en entier | 222 | **494** |
+
+La refonte fait le gros du chemin et rien ne fuit — les deux portes sont vertes. Ce qui reste tient en deux
+points, dits ici pour que personne ne les redécouvre : les 60 moignons se ramènent à **cinq formes**, toutes
+de la même sorte, un nom collé à un suffixe (un chiffre, un mot) ; la règle du texte remplacé en entier ne
+s'applique donc pas aux formes collées. Et les deux sélecteurs restants portent chacun un mot qui est une
+ancre de l'app : l'exemption « vocabulaire de l'app » n'est pas dans cette version. Le diff est sur cette
+branche, `scripts/m3-css/vocabulaire-app-selecteurs.diff`.
+
+Une mesure dont le texte est masqué en entier se lit comme « masqué » et ne trompe personne. Un moignon, lui,
+se lit comme une mesure et ne dit plus rien : c'est pour ça qu'on les compte.
