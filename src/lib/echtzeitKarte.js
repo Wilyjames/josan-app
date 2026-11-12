@@ -25,6 +25,7 @@ export const ECHTZEIT_KARTE = {
   "foto:foto-demo-1": [["anschlaege"],["dateien"],["datencenter"]],
   "ln:anforderung_schliessen": [["ln"]],
   "lohn:azk_lesefehler_sperre": [["abschluss"],["antraege"],["nachweis"],["verwaltung"]],
+  "lohn:bestaetigt_ein_richter": [["abschluss"],["alle-profil"],["anschlaege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dokumente"],["durchfuehrung"],["erfahrung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["kraftstoff"],["lehren"],["ln"],["nachweis"],["nichtkonformitaeten"],["projekte"],["sonstige_antraege"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "lohn:buero_freigabe_tueren": [["erloeszuordnung"],["lohn"],["lohnkosten"],["statistik"],["verwaltung"]],
   "lohn:buero_korrektur_uhr": [["erloeszuordnung"],["lohn"],["lohnkosten"],["statistik"],["verwaltung"]],
   "lohn:freigabe_sperre_lesefehler": [["lohn"]],
