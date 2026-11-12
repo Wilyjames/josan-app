@@ -26,7 +26,6 @@
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
 import { useEffect, useRef, useState } from "react"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
-import { lernenAn, lernenLesen, lernenMerken, lernenZuruecksetzen, beispieleOrdnen, weniger as lernenWeniger, LERNEN_SCHWELLE } from "../lernenRepository.js";   // SMART JA8 (12.11) : Josan apprend des refus (josan.lernen ; AUS : rien)
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
@@ -58,6 +57,7 @@ import {
 } from "../../../lib/assistent/rueckmeldung.js";
 import AuftraegeListe from "./AuftraegeListe.jsx";
 import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx";
+import { lernenAn, lernenLesen, lernenMerken, lernenZuruecksetzen, beispieleOrdnen, weniger as lernenWeniger, LERNEN_SCHWELLE } from "../lernenRepository.js";   // SMART JA8 (12.11) : Josan apprend des refus (josan.lernen ; AUS : rien)
 import { gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js";
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
