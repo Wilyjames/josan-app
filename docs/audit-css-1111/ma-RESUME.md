@@ -1,8 +1,11 @@
 # Audit CSS 1111 — profil **Mitarbeiter** (code sonde `ma`) — RÉSUMÉ
 
-Base d'audit : worktree local **e5cf6541b9 + `PATCH-App.jsx` (arbre)** (= prod @8ccb1e3112 + têtes livrées
-W1…W7, has-invalidation, ma-gold). Mesure seule, local (vite DEV + Chromium, réseau coupé hors 127.0.0.1,
-clés Supabase bidon, monde `staging` vérifié à chaque chargement). Données brutes : `ma.json`.
+Base d'audit : worktree local **4962005cec + `PATCH-App.jsx` (arbre)** = prod @8ccb1e3112 + têtes livrées
+(W1…W7, has-invalidation, ma-gold) + **garde navigateur @6dfaaf9adb** — `GARDE-OK`, fusion locale, jamais
+poussée. Mesure seule, local. Données brutes : `ma.json`.
+
+Tout a été mesuré **sous vitest** (décision A …1mqz : un navigateur ne se lance que par vitest, jamais par
+`node`), sous le lanceur-piège, dans le monde **produktion** sans bandeau de test. Détail de la chaîne au § 7.
 
 ## 1. Couverture
 
@@ -18,47 +21,29 @@ clés Supabase bidon, monde `staging` vérifié à chaque chargement). Données 
 | Cases sans défaut | 188 |
 
 Tactile simulé (`hasTouch`, `pointer:coarse`) ≤ 1180 px, souris au-delà. Chaque case figure dans `ma.json`,
-même sans défaut. Tout a été mesuré avec la même chaîne d'outils (§ 7).
+même sans défaut.
 
 ## 2. Écrans, onglets et modales mesurés
 
 **Le profil Mitarbeiter a 6 écrans + 1 modale de tête**, pas 7.
 
-**Écrans (6)** — lus à l'exécution dans la barre `[data-anker^="ma-tab-"]` :
-`heute` · `plan` · `stunden` · `chat` (Team) · `tank` · `material`.
-Le 7e bouton, `profil`, **n'ouvre pas un écran** mais la feuille de tête : `maTabbar/MaNav.jsx:38-39`,
-`.mx-me[data-anker="ma-tab-profil"]` fait `kopfMenuOeffnen() || setTab("profil")`. Sa case s'appelle donc
-`profil⧉menu-tete` et compte parmi les modales (correctif porté dans la sonde partagée par M3.chef-css,
-@d9c838bf1a). Les ancres `ma-tab-antr`, `ma-tab-fl`, `ma-tab-fremd` existent dans les sources mais ne sont
-pas rendues (`MA_NAV_TABS`).
+**Écrans (6)** : `heute` · `plan` · `stunden` · `chat` (Team) · `tank` · `material`.
+Le 7e bouton de la barre, `profil`, n'ouvre pas un écran mais la feuille de tête (`maTabbar/MaNav.jsx:38-39`
+fait `kopfMenuOeffnen() || setTab("profil")`) : sa case s'appelle `profil⧉menu-tete` et compte parmi les
+modales. Les ancres `ma-tab-antr`, `ma-tab-fl`, `ma-tab-fremd` existent dans les sources mais ne sont pas
+rendues (`MA_NAV_TABS`).
 
-**Onglets internes : AUCUN.** Vérifié deux fois — `--onglets` de la sonde (`[role="tab"]`) et un balayage
-bien plus large (`[role="tablist"]`, `.seg`, `.pills`, `.chips`, `.segmented`, `[data-anker*="tab"]`).
+**Onglets internes : AUCUN**, vérifié par `--onglets` (`[role="tab"]`) et par un balayage plus large
+(`[role="tablist"]`, `.seg`, `.pills`, `.chips`, `.segmented`, `[data-anker*="tab"]`).
 
-**Modales et tiroirs mesurés (10, aux 10 largeurs × 2 thèmes = 200 cases, toutes à 20/20)**
+**Modales mesurées (10, chacune 20/20)** : `profil⧉menu-tete` (sonde) · `heute⧉abweichung-melden` ·
+`chat⧉antraege-belege` · `chat⧉neue-nachricht` · `stunden⧉urlaub-beantragen` · `stunden⧉glocke` ·
+`tank⧉neue-anfrage` · `tank⧉kraftstoff-konto` · `material⧉qr-scannen` · `material⧉stueck-detail`.
 
-| case | ouvreur | source |
-|---|---|---|
-| `profil⧉menu-tete` | bouton `profil` de la barre MA | `maTabbar/MaNav.jsx:38` |
-| `heute⧉abweichung-melden` | `[data-anker="heute.abweichung"]` | `ma-design/MaHeute.jsx:510` |
-| `chat⧉antraege-belege` | `[data-anker="ma-team-b1.antraege"]` | `maTeamB1/AntraegeKnopf.jsx:12` → `ma-einreichen/MaC2Einreichen.jsx:10` |
-| `chat⧉neue-nachricht` | `.mx-team-fab` | `maTeamB1/NeuNachrichtBlatt.jsx:21` |
-| `stunden⧉urlaub-beantragen` | `[data-anker="ma-stunden-urlaub"]` | `maDesign2/stunden/Stunden.jsx:295` |
-| `stunden⧉glocke` | `[data-anker="schale-glocke-knopf"]` | `notifications/components/NotificationBell.jsx:273` → `.nbell-panel` |
-| `tank⧉neue-anfrage` | « Neue Anfrage » | `maB3/TankBlattNeu.jsx` |
-| `tank⧉kraftstoff-konto` | « Mein Konto » | `maB3/TankBlattBeleg.jsx` |
-| `material⧉qr-scannen` | `[data-anker="ma-material-scan"]` | `material/components/MaterialScan.jsx` |
-| `material⧉stueck-detail` | `.mx-mtc` (carte d'un article) | `material/components/MaterialAktionSheet.jsx` |
-
-**Quatre calques repérés puis ÉCARTÉS, avec la raison** (ils ne sont pas des modales de ce profil) :
-- `heute⧉menu-tete` — **doublon** : c'est la même feuille que `profil⧉menu-tete`. L'ouvreur change seulement
-  de place selon le gabarit (`ma-kopf-menu` dans l'en-tête ≤ 1023 px, `ma-tab-profil` dans `.mx-side` au-delà).
-- `plan⧉verfuegbarkeit` — **ce n'est pas un calque** : `maDesign2/plan/Plan.jsx:317` appelle `onProfil()`,
-  donc une navigation. Mesuré : aucun nœud fixe peint après le clic, aux 10 largeurs × 2 thèmes.
-- `plan⧉schicht-detail` — **rien à ouvrir dans l'état de démo** : la semaine du Mitarbeiter du harnais est
-  vide (« KW 46 · keine Einsätze »), il n'existe aucune carte de Schicht à déplier.
-- `chat⧉gespraech` — **plein écran sous 1180 px** : ouvrir une conversation ne peint aucun calque en tactile
-  (0/14 cases, deux passages indépendants) ; ce n'est une couche qu'au-delà. Pas une modale du profil.
+**Quatre calques repérés puis écartés, raison mesurée** : `heute⧉menu-tete` (doublon de `profil⧉menu-tete` —
+même feuille, ouvreur déplacé selon le gabarit) · `plan⧉verfuegbarkeit` (`Plan.jsx:317` appelle `onProfil()`,
+c'est une navigation : aucun calque peint) · `plan⧉schicht-detail` (semaine vide dans l'état de démo, rien à
+ouvrir) · `chat⧉gespraech` (plein écran ≤ 1180 px, aucun calque).
 
 ## 3. Défauts par critère (320 cases)
 
@@ -71,78 +56,91 @@ bien plus large (`[role="tablist"]`, `.seg`, `.pills`, `.chips`, `.segmented`, `
 | `sticky-transparent` | 100 | **100 (toutes)** |
 | `sombre-casse` | 4 | 0 |
 | `texte-deborde` | 2 | 0 |
+| `CLS > 0,1` | **2** | 0 |
 | `chevauchement` | **0** | — |
 | défilement horizontal de page | **0** | — |
-| `CLS > 0,1` | **0** | — (CLS maximum relevé : **0,000**) |
 
-Aucune cible sous 44 px en **tactile** : les 102 sont toutes à la souris, où la maison descend sous 44.
+Aucune cible sous 44 px en **tactile** : les 102 sont toutes à la souris.
 
-## 4. Les défauts les plus répandus (les 10 premiers, tous vérifiés à l'œil)
+## 4. Les plus graves, et les plus répandus
+
+**À corriger en premier — `stunden⧉glocke`, thème sombre, 20 cases :**
+`button[data-anker="glocke.aktion-bestaetigen"]` — « ✓ Neu bestätigen » à **1,08:1** (rgb(34,26,8) sur
+rgb(27,34,45), 15 px, 125×44). Le bouton d'action principal du panneau de notifications est **illisible**.
+**CONFIRMÉ à l'œil** (photo sous vitest, sans bandeau). Porteur : `src/styles.js` (**fichier unique, compte A**).
+
+**Deuxième — `chat⧉neue-nachricht`, thème sombre, 320 px et 412 px : CLS 0,216 et 0,221**, soit le double du
+seuil. La feuille « Neue Nachricht » se replace après son ouverture, sur les deux largeurs de téléphone les
+plus étroites. 2 cases.
+
+**Les 10 défauts les plus répandus** (tous vérifiés à l'œil ou à la source) :
 
 | # | cases | vue | critère | sélecteur | pire mesure | porteur probable | à l'œil |
 |---|---|---|---|---|---|---|---|
-| 1 | 70 | `tank⧉neue-anfrage` | contraste | `button[data-anker="kraftstoff.schicht"] .kfs-sd > em` | « [jour] » **2,54:1** — rgb(95,101,111) sur blanc, 10 px/800 | `modules/kraftstoff` · `maB3/ma-b3.css` | **CONFIRMÉ** (photo v1) |
-| 2 | 60 | `tank⧉neue-anfrage` | contraste | `button[data-anker="kraftstoff.schicht"] .kfs-sm > span` | « [horaire] » **2,54:1** — même gris sur blanc | idem | **CONFIRMÉ** (photo v1) |
-| 3 | 60 | `tank⧉neue-anfrage` | contraste | `button[data-anker="kraftstoff.schicht"] .kf-chip.rot` | « nicht bestätigt » **2,96:1** — rgb(162,51,47) sur blanc | idem | **CONFIRMÉ** (photo v1) |
-| 4 | 50 | `stunden⧉glocke` | contraste | `.nc-main > .nc-meta > .nc-zeit` | « 2 Std. » **2,64:1** — rgb(154,160,168) sur blanc, 12 px/700 | `notifications/components/NotificationCenter.jsx`, `styles.js` | **CONFIRMÉ** (photo v2) |
-| 5 | 30 | `tank⧉neue-anfrage` | contraste | `button[data-anker="kraftstoff.schicht"] .kfs-sd > b` | « [date] » **4,35:1** (seuil 4,5) — juste sous la barre | idem | **CONFIRMÉ** (photo v1) |
-| 6 | 28 | 6 écrans | var-non-definie | `--slate` | sans repli, dans `.fuss-fremd` | `src/styles.js` (**fichier unique, compte A**) | **réel en feuille, aucun nœud peint** |
-| 7 | 28 | 6 écrans | var-non-definie | `--t-basis` | sans repli, dans `.ze-abr-vor b, .ze-abr-end b` | `src/styles.js` | **réel en feuille, aucun nœud peint** |
-| 8 | 28 | 6 écrans | var-non-definie | `--line-soft` | sans repli, dans `.vb-kopf:hover` | `src/styles.js:18249` | **réel en feuille, aucun nœud peint** |
-| 9 | 28 | 6 écrans | var-non-definie | `--st-err` | sans repli, dans `.macontent[data-ma-tab] .cak-ic.ton-kraftstoff` | `src/styles/maPremium.js:126` | **réel en feuille, aucun nœud peint** |
-| 10 | 24 | `tank⧉neue-anfrage` | cible<44 | `.kfs > .kfs-head > button.kfs-dot` | « [étape] » **92×42** (souris) | `kraftstoff/components/KraftstoffAnfrage.jsx`, `maB3/ma-b3.css` | **CONFIRMÉ** (photo v5) |
+| 1 | 70 | `tank⧉neue-anfrage` | contraste | `[data-anker="kraftstoff.schicht"] .kfs-sd > em` | **2,54:1** rgb(95,101,111) sur blanc, 12 px/800 | `modules/kraftstoff`, `maB3/ma-b3.css` | **CONFIRMÉ** |
+| 2 | 60 | `tank⧉neue-anfrage` | contraste | `[data-anker="kraftstoff.schicht"] .kfs-sm > span` | **2,54:1**, même gris sur blanc | idem | **CONFIRMÉ** |
+| 3 | 60 | `tank⧉neue-anfrage` | contraste | `[data-anker="kraftstoff.schicht"] .kf-chip.rot` | **2,96:1** rgb(162,51,47) sur blanc, 12 px/600 | idem | **CONFIRMÉ** |
+| 4 | 50 | `stunden⧉glocke` | contraste | `.nc-main > .nc-meta > .nc-zeit` | **2,64:1** rgb(154,160,168), 12 px/700 | `notifications/components/NotificationCenter.jsx`, `styles.js` | **CONFIRMÉ** |
+| 5 | 30 | `tank⧉neue-anfrage` | contraste | `[data-anker="kraftstoff.schicht"] .kfs-sd > b` | **4,35:1** — juste sous le seuil | idem | **CONFIRMÉ** |
+| 6 | 28 | 6 écrans | var-non-definie | `--slate` | sans repli, dans `.fuss-fremd` | `src/styles.js` (**fichier unique, A**) | réel en feuille, **aucun nœud peint** |
+| 7 | 28 | 6 écrans | var-non-definie | `--t-basis` | sans repli, dans `.ze-abr-vor b, .ze-abr-end b` | `src/styles.js` | réel en feuille, **aucun nœud peint** |
+| 8 | 28 | 6 écrans | var-non-definie | `--line-soft` | sans repli, dans `.vb-kopf:hover` | `src/styles.js:18249` | réel en feuille, **aucun nœud peint** |
+| 9 | 28 | 6 écrans | var-non-definie | `--st-err` | sans repli, dans `.macontent[data-ma-tab] .cak-ic.ton-kraftstoff` | `src/styles/maPremium.js:126` | réel en feuille, **aucun nœud peint** |
+| 10 | 24 | `tank⧉neue-anfrage` | cible<44 | `.kfs > .kfs-head > button.kfs-dot` | **92×42** (souris) — 2 px trop court | `kraftstoff/components/KraftstoffAnfrage.jsx`, `maB3/ma-b3.css` | **CONFIRMÉ** |
 
-**Le plus grave n'est pas le plus répandu** — à lire en premier :
+Les quatre variables (n° 6 à 9) : aucune définition dans l'arbre mesuré (`git grep` hors tests), aucun repli
+— la déclaration tombe. **Portée réelle nulle sur ce profil** : aucun nœud `.fuss-fremd`, `.ze-abr-vor`,
+`.vb-kopf` ni `.cak-ic.ton-kraftstoff` n'est peint sur les 6 écrans ni dans les 10 modales (compté à zéro).
+La règle `.cak-ic.ton-kraftstoff` est pourtant bien dans une feuille chargée : défaut réel en feuille,
+invisible à l'écran. Les quatre sont déjà corrigées sur `m3/css-styles-1111` @e2e8eaedbb, branche **non
+fondue, absente de la base d'audit** (`--st-err` → `var(--st-gefahr)`, `--line-soft` → `var(--linie-weich)`,
+toutes deux définies ; `--slate` et `--t-basis` : usages supprimés).
 
-| cases | vue | mesure | à l'œil |
-|---|---|---|---|
-| 20 | `stunden⧉glocke` (**sombre**) | `button[data-anker="glocke.aktion-bestaetigen"]` : « ✓ Neu bestätigen » **1,08:1** — rgb(34,26,8) sur rgb(27,34,45) | **CONFIRMÉ, illisible** (photo v3) : le bouton d'action le plus important du panneau disparaît dans le fond |
-
-Les 4 variables (n° 6 à 9) : aucune définition dans l'arbre mesuré (`git grep` hors tests), aucun repli — la
-déclaration tombe. Leur portée réelle est **nulle sur ce profil** : aucun nœud `.fuss-fremd`, `.ze-abr-vor`,
-`.vb-kopf` ni `.cak-ic.ton-kraftstoff` n'est peint sur les 6 écrans ni dans les 10 modales (compté à zéro,
-écran par écran). La règle `.cak-ic.ton-kraftstoff` est pourtant bien dans une feuille chargée (relevée
-telle quelle dans le DOM) : le défaut est réel en feuille, invisible à l'écran. Les quatre sont déjà
-corrigées sur `m3/css-styles-1111` @e2e8eaedbb, branche **non fondue, absente de la base d'audit**
-(`--st-err` → `var(--st-gefahr)`, `--line-soft` → `var(--linie-weich)`, les deux bien définies ; `--slate`
-et `--t-basis` : usages supprimés).
-
-Autres défauts réels, moins répandus : cibles du panneau de notifications à la souris (« Heute » 51×27,
-« Woche » 57×27, « ✕ » 26×26, « Alle als gelesen markieren » 188×22) ; `sombre-casse` sur
-`[data-anker="material-ma-rueckgabe-einreichen"]` (fond rgb(228,234,242) conservé en thème sombre pendant
-que la feuille de détail est ouverte, 4 cases) ; `texte-deborde` de 11 px sur `.kfs-sm > span`
-(`tank⧉neue-anfrage`, 2 cases).
+**Autres défauts réels, moins répandus** : cibles du panneau de notifications à la souris (« Heute » 51×27,
+« Woche » 57×27, fermeture « ✕ » 26×26, « tout marquer comme lu » 188×22) ; `sombre-casse` sur
+`[data-anker="material-ma-rueckgabe-einreichen"]` (fond clair rgb(228,234,242) conservé en thème sombre
+pendant que la feuille de détail est ouverte, 4 cases) ; `texte-deborde` de 11 px sur `.kfs-sm > span`.
 
 ## 5. Faux positifs — nommés, avec la raison
 
-1. **Bandeau de test du harnais — 150 occurrences de `contraste`, ÉCARTÉES de `ma.json`.**
-   `src/main.jsx:37-45` : si `IST_STAGING`, l'app injecte une pastille fixe « ⚠ STAGING · TEST » (blanc sur
-   ambre, 3,64:1). Or `IST_STAGING = UMGEBUNG !== "produktion"` (`supabase.js:54`) et c'est
-   `scripts/m3-css/abri.mjs` qui pose `VITE_UMGEBUNG=staging` pour nous couper de la prod. **Sur l'app d'un
-   vrai Mitarbeiter ce nœud n'existe pas.** C'était, en nombre, le premier « défaut » de tout le profil :
-   il aurait faussé le classement des cinq profils. Signalé à M3.chef-css pour l'outil partagé.
-2. **`sticky-transparent` sur les couches de modale — 100 occurrences, MARQUÉES dans `ma.json`** (champ
-   `fauxPositif`, gardées comme mesure). Cinq familles : l'hôte `.ma-c2-hote.ma-c2-fix` (fond transparent,
-   simple conteneur de position) et les voiles `.mx-scrim.on` / `.modal-bg.mx-q-ub-bg` (alpha 0,38 à 0,72).
+1. **`sticky-transparent` sur les couches de modale — 100 occurrences, 5 familles, MARQUÉES dans `ma.json`**
+   (champ `fauxPositif`, mesure conservée) : l'hôte `.ma-c2-hote.ma-c2-fix` (fond transparent, simple
+   conteneur de position) et les voiles `.mx-scrim.on` / `.modal-bg.mx-q-ub-bg` (**alpha 0,38 à 0,72**).
    Le critère vise une barre collante sous laquelle on lit du contenu ; un voile de modale assombrit le fond
-   **exprès**, et la feuille qu'il porte est pleine et lisible (photo v4). À répercuter aux 4 autres pilotes.
-3. **Écartées par l'outil, pas des défauts** : `--wallc`, `--text`, `--menue-oben`, `--tc`, `--dg-soft` sont
-   définies dans `src` hors tests ; `audit-json.mjs` @647bc3367a les écarte déjà.
+   **exprès**, et la feuille qu'il porte est pleine et lisible. À répercuter aux 4 autres pilotes.
+2. **Écartées par l'outil, pas des défauts** : `--wallc`, `--text`, `--menue-oben`, `--tc`, `--dg-soft` sont
+   définies dans `src` hors tests ; `audit-json.mjs` les écarte déjà.
 
 ## 6. Masquage
 
-`ma.json` est passé par le masquage puis par une **porte** qui refuse le fichier s'il reste une forme :
-76 formes tirées de `src/lib/demoData.js` de l'arbre mesuré (collègues, prénoms et noms pris séparément,
-lieux, fichiers), **20 remplacements** par « [masqué] », sélecteurs et mesures chiffrées conservés.
-Contrôle final : **aucune forme de la démo** dans `ma.json`, `ma-RESUME.md` ni `RAPPORT-m3-audit-ma-1111.md`.
-Les textes des écrans de paie (`lohn*`, `loehne`, `lohnauto`, `lohnmonat`, `vorschuss`) sont remplacés en
-entier. Aucune photo n'est commitée.
+`masquer.mjs` puis `porte.mjs` (outils communs @b23ed8d7f4), sur l'arbre mesuré : **128 noms surveillés**,
+60 textes nettoyés, et la porte rend **code 0** — « 0 nom de personne, 0 contact, 0 texte de paie en clair ».
+La porte texte (`porte.mjs --texte`) est passée sur ce résumé et sur le RAPPORT. Aucune photo n'est commitée,
+et l'identifiant du harnais MA n'apparaît dans aucun fichier.
 
-## 7. Comment c'est mesuré (pour que le chiffre soit relisable)
+**Une limite du masqueur commun, à dire** : son motif « téléphone » (`\b0\d{2,4}[\s/-]?\d{3,10}\b`)
+attrape les décimales d'une couleur `color(srgb …)` — une suite de chiffres commençant par zéro, juste après
+le point. Les mesures `sticky-transparent` portent donc des composantes remplacées par « [masqué] » : la
+teinte du voile est perdue. **L'alpha, lui, est conservé** (0,38 et 0,72) — et c'est la seule valeur dont le
+critère se sert, donc le jugement « faux positif » tient. Signalé à M3.chef-css pour l'outil commun : un
+`(?<![\d.])` devant le motif suffirait, et ce masquage touchera les 5 profils dès qu'un voile est mesuré.
 
-Sonde partagée `scripts/m3-css/sonde.mjs` @d9c838bf1a et pilote de modales à moi (code dans le RAPPORT),
-tous deux sur `scripts/m3-css/abri.mjs` @ee0b24ae22 : clés Supabase forcées à `127.0.0.1:9` avant vite,
-`SUPABASE_ACCESS_TOKEN` retiré, arrêt code 3 si vite lit une vraie adresse, `VITE_UMGEBUNG=staging`,
-`weltPruefen(page)` après **chaque** `goto`, HTTP **et** WebSocket coupés hors 127.0.0.1 sur tout le
-contexte. Chaque lancement a rapporté **0 requête hors 127.0.0.1, dont 0 WebSocket**. Sortie agrégée par
-`audit-json.mjs` @647bc3367a avec `--racine` sur le worktree d'audit.
+## 7. Comment c'est mesuré
+
+Une course par instrument, depuis la racine du worktree gardé :
+
+```
+PIEGE_LOG=… scripts/m3-css/lanceur-sur.sh env M3_MID=… M3_PREUVE=… \
+  M3_INSTRUMENT=scripts/m3-css/sonde.mjs \
+  M3_ARGS='["--profils","ma","--themes","hell,dunkel","--onglets","--parallel","3","--out","…/ma.jsonl"]' \
+  npx vitest run --project baenke scripts/m3-css/instrument.test.js
+```
+
+Sonde partagée @b23ed8d7f4 pour les 6 écrans + `profil⧉menu-tete` ; pilote de modales (code dans le
+RAPPORT, non commité, au même moule) pour les 9 autres calques. Chaque course a fini par
+**« Tests 1 passed » + « tentatives sortantes : 0 »**, et son fichier de preuve porte :
+`GARDE-OK (6dfaaf9adb ancêtre de 4962005cec)` · `env : aucune adresse Supabase réelle` ·
+`clés bidon vérifiées (7 variables Supabase à 127.0.0.1:9 / bidon)` ·
+`monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau` ·
+**`requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)`**.
+Agrégation par `audit-json.mjs --racine <arbre gardé>`, puis `masquer.mjs`, puis `porte.mjs` (code 0).

@@ -1,7 +1,7 @@
 {
  "profil": "ma",
- "base": "e5cf6541b9 + PATCH-App.jsx (arbre)",
- "genere": "2026-11-12T07:11:33.165Z",
+ "base": "4962005cec + PATCH-App.jsx (arbre)",
+ "genere": "2026-11-12T07:47:41.889Z",
  "matrice": {
   "ecrans": [
    "chat",
@@ -50,25 +50,17 @@
   "parCritere": {
    "var-non-definie": 112,
    "sticky-transparent": 100,
+   "cls": 2,
    "sombre-casse": 4,
    "contraste": 310,
    "cible<44": 102,
    "texte-deborde": 2
   },
-  "ecartesFauxPositif": {
-   "bandeauDeTestDuHarnais": {
-    "occurrences": 150,
-    "parCritere": {
-     "contraste": 150
-    },
-    "source": "src/main.jsx:37-45 (IST_STAGING), posé par scripts/m3-css/abri.mjs"
-   }
-  },
   "fauxPositifsMarques": {
    "stickyTransparentSurCouchesDeModale": {
     "occurrences": 100,
     "familles": 5,
-    "raison": "hôte .ma-c2-hote.ma-c2-fix (fond transparent, simple conteneur de position) et voile .mx-scrim (alpha .38 à .72, assombrissement voulu) — ni l un ni l autre n est une barre sticky/fixed sous laquelle on lit du contenu"
+    "raison": "hote transparent de modale et voiles d assombrissement : le critere vise une barre sticky/fixed, pas une couche de modale"
    }
   }
  },
@@ -366,14 +358,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -390,14 +382,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -414,14 +406,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -438,14 +430,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -462,14 +454,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -486,14 +478,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -510,14 +502,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -534,14 +526,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -558,14 +550,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -582,14 +574,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -606,14 +598,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -630,14 +622,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -654,14 +646,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -678,14 +670,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -702,14 +694,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -726,14 +718,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -750,14 +742,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -774,14 +766,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -798,14 +790,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -822,14 +814,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -846,14 +838,20 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+    },
+    {
+     "critere": "cls",
+     "selecteur": "chat⧉neue-nachricht",
+     "mesure": "CLS 0.216",
+     "porteur": ""
     }
    ]
   },
@@ -870,14 +868,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -894,14 +892,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -918,14 +916,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -942,14 +940,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -966,14 +964,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -990,14 +988,20 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+    },
+    {
+     "critere": "cls",
+     "selecteur": "chat⧉neue-nachricht",
+     "mesure": "CLS 0.221",
+     "porteur": ""
     }
    ]
   },
@@ -1014,14 +1018,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -1038,14 +1042,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -1062,14 +1066,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -1086,14 +1090,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -1110,14 +1114,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -1134,14 +1138,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -1158,14 +1162,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -1182,14 +1186,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -1206,14 +1210,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -1230,14 +1234,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -1254,14 +1258,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -1278,14 +1282,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -1302,14 +1306,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale (hôte transparent ou voile voulu), pas une barre collante : le contenu sous elle est masqué exprès — photo v4"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -2726,7 +2730,7 @@
    "largeur": 320,
    "theme": "dunkel",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "defauts",
    "defauts": [
     {
@@ -2760,7 +2764,7 @@
    "largeur": 320,
    "theme": "hell",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "defauts",
    "defauts": [
     {
@@ -2794,7 +2798,7 @@
    "largeur": 360,
    "theme": "dunkel",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2803,7 +2807,7 @@
    "largeur": 360,
    "theme": "hell",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2812,7 +2816,7 @@
    "largeur": 390,
    "theme": "dunkel",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2821,7 +2825,7 @@
    "largeur": 390,
    "theme": "hell",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2830,7 +2834,7 @@
    "largeur": 412,
    "theme": "dunkel",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2839,7 +2843,7 @@
    "largeur": 412,
    "theme": "hell",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2848,7 +2852,7 @@
    "largeur": 768,
    "theme": "dunkel",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2857,7 +2861,7 @@
    "largeur": 768,
    "theme": "hell",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2866,7 +2870,7 @@
    "largeur": 820,
    "theme": "dunkel",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2875,7 +2879,7 @@
    "largeur": 820,
    "theme": "hell",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2884,7 +2888,7 @@
    "largeur": 1180,
    "theme": "dunkel",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2893,7 +2897,7 @@
    "largeur": 1180,
    "theme": "hell",
    "tactile": true,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2902,7 +2906,7 @@
    "largeur": 1280,
    "theme": "dunkel",
    "tactile": false,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "defauts",
    "defauts": [
     {
@@ -2936,7 +2940,7 @@
    "largeur": 1280,
    "theme": "hell",
    "tactile": false,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "defauts",
    "defauts": [
     {
@@ -2970,7 +2974,7 @@
    "largeur": 1440,
    "theme": "dunkel",
    "tactile": false,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2979,7 +2983,7 @@
    "largeur": 1440,
    "theme": "hell",
    "tactile": false,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2988,7 +2992,7 @@
    "largeur": 1920,
    "theme": "dunkel",
    "tactile": false,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -2997,7 +3001,7 @@
    "largeur": 1920,
    "theme": "hell",
    "tactile": false,
-   "pfad": "/ma/plan",
+   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
@@ -4344,9 +4348,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4361,9 +4365,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4378,9 +4382,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4395,9 +4399,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4412,9 +4416,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4429,9 +4433,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4446,9 +4450,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4463,9 +4467,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4480,9 +4484,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4497,9 +4501,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4514,9 +4518,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4531,9 +4535,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4548,9 +4552,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4565,9 +4569,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4582,9 +4586,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4599,9 +4603,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4616,9 +4620,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4633,9 +4637,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4650,9 +4654,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -4667,9 +4671,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "voile de modale (.modal-bg, alpha .38) : assombrissement voulu, pas une barre collante"
+     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
     }
    ]
   },
@@ -5250,7 +5254,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -5280,7 +5284,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -5414,7 +5418,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -5444,7 +5448,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -5578,7 +5582,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -5608,7 +5612,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -5742,7 +5746,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -5772,7 +5776,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -5906,7 +5910,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -5936,7 +5940,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -6070,7 +6074,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -6100,7 +6104,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -6234,7 +6238,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -6264,7 +6268,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -6458,7 +6462,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -6488,7 +6492,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -6682,7 +6686,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -6712,7 +6716,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -6906,7 +6910,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -6936,7 +6940,7 @@
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
-     "mesure": "« BÜ [masqué] » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
+     "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
