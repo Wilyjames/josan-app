@@ -58,11 +58,30 @@ Vues de la matrice hors domaine : **0 sur 68**.
 - VERT sur la branche : `npx vitest run src/modules/tutorial/__tests__/t33-ein-kapitel-je-domaene.test.js`
   → **15 passed**, code nu 0.
 
+### 6. Lecteurs rejoués (08:20Z)
+- `src/modules/tutorial src/modules/tutorial-integriert src/lib/tutorial src/__tests__/mod-tutorial-1111
+  src/__tests__/rev-tutorial-1111 src/__tests__/mod-rev-ma-design-1111 src/modules/ma-design`
+  → **83 fichiers, 371 tests, tous verts**, code nu 0.
+- eslint sur les deux modules touchés : **0**, code nu 0.
+
 ## POINT D'ARRÊT
-- **Fait** : module complet, branchement, banc vert, rouge de la base prouvé.
-- **En cours** : la relecture des lecteurs des fichiers touchés et la suite du module.
-  Commande à relancer :
-  `npx vitest run src/modules/tutorial src/modules/tutorial-integriert src/lib/tutorial src/__tests__/mod-tutorial-1111 src/__tests__/rev-tutorial-1111`
-- **Prochaine étape** : gate-sweep, `src/modules/diagnose`, `wortlaut-*`, `v10.loi`,
-  `design.klassen-existieren`, `hotfix-*` ; `npm run build` puis `rm -rf dist` ; eslint à 0 ;
+- **Fait** : module complet, branchement, banc vert, rouge de la base prouvé, 371 bancs
+  lecteurs verts, eslint 0.
+- **En cours** : les gardiens transverses. Commande à relancer :
+  `npx vitest run $(ls src/__tests__/gate-sweep.* | tr '\n' ' ') src/__tests__/design.klassen-existieren.test.js src/modules/diagnose $(ls src/__tests__/ | grep -iE "^v10|hotfix" | sed 's#^#src/__tests__/#' | tr '\n' ' ')`
+  Rouge déjà vu, PRÉEXISTANT et non lié : `src/__tests__/v10.oeil-sol-propre-port-libre.test.js`
+  (3 rouges) — cause : « dist/ absent et `npm run build` a echoue (statut 1) ». Rejoué sur la
+  base @bcf6e6d236 dans un worktree : **même rouge, code nu 1**. Il tombe dès que `dist/` est là.
+- **Prochaine étape** : `npm run build` puis rejouer ce banc, puis `rm -rf dist` ;
   RENDU WAGON à A (copie M3). Puis ligne 2 : T46 sur `m3/t46-1112`.
+
+## T46 — ce qui est déjà lu sur la base (avant d'ouvrir la branche)
+- `App.jsx:615` dit « sous drapeau FERMÉ … Fermé, elle rend null partout ». **Ce commentaire est
+  périmé** : `src/lib/tutorial/sichtRegister.js:36` (phase 2, 05.11.2026) rend l'interrupteur
+  `josan:tutorial:integriert` OUVERT par défaut — seul un « 0 » le ferme. Le concept T46 se fonde
+  sur ce commentaire. Preuve à rendre à A.
+- La vue « Alle Profile » **existe déjà** : `TutorialStart.jsx` (Wortlaut 360), ancres
+  `tutorial.alle-profile` et `tutorial.profil-gruppe`.
+- L'anneau existe, mais **global** (composant `Ring`), pas par module : le manque est réel.
+- L'invitation de la première fois : la mécanique est dans `lib/tutorial/welt.js`
+  (`schonAngeboten`, `angebotenMerken`) mais **aucun composant ne l'appelle** : manque réel.
