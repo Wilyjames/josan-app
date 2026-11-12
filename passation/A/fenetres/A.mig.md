@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 10:14Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 10:36Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL sur PG16 local (et PGlite) AVANT toute pose. Je PRÉPARE : listes, sondes, verdicts. A et A.chef-train POSENT. Aucun geste staging/prod de ma part.
@@ -118,6 +118,18 @@ Ordre de pose = ordre numérique ci-dessous. Les 28 fichiers sont identiques oct
 - SMART v2 ;
 - T06 ;
 - croisement 429100×429940 (motif préfixe, repris par M2).
+
+### Passation et infraction (10:36Z)
+- Passation EFFECTIVE depuis 10:12Z : M2 est le coordinateur en chef et c'est lui qui pose. Mes verdicts et questions partent par le BUS à « A » (M2 lit cette boîte), avec copie à la session d'A.
+- **NAVIGATEUR, 1re infraction, déclarée (bus …5w57).** Le point 8 de ma fiche …brph disait « aucun » : c'était faux. Trois passes vitest ont lancé des bancs navigateur sans lanceur-piège et sans env -u :
+  - conf2, vers 09:57Z et 10:01Z : a7-und-verlust-browser, p047-team-schirm-browser, perf-rendu-1111-zentraleband-browser, h2bis-tour8-sw ;
+  - SMART, vers 10:28Z : ziele-44-browser.
+  Gardes actives : bancOhneProd, netzsperre. Contrôle prod d'A en lecture seule : aucun dégât. À la 2e infraction, la fenêtre est arrêtée.
+- Correction : rev.sh exclut tout banc playwright/chromium/puppeteer, et vitest tourne avec env -u VITE_SUPABASE_URL -u VITE_SUPABASE_KEY plus chaque VITE_SUPABASE_* présent.
+- **OUI FINAL du 34** sur a/train34-1112 @35505011a9 (28/28 md5 ; origine 835a2b2897 du lot D levée), bus …76kq.
+- **SMART FINAL @35113683e6** : OUI ×6, md5 inchangés, 738/738 sans navigateur (…lxz9).
+- **429860** (2aa740bb…) : OUI. IMMUTABLE → STABLE sans dépendant ; 23/23.
+- **431130 v2** (f73748dd…) et **431170** (241c404a…) : pose et bancs verts (69/69 et 13/13). Lecture des droits faite (l'enveloppe garde l'ACL ; _monat_vorher est réservée à service_role). Verdict à envoyer.
 
 ## EN COURS
 - Rien en cours de pose. Les demandes de relecture arrivent par le bus.
