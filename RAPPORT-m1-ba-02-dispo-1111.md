@@ -118,6 +118,10 @@ Observations :
   - page 390/390 ; seul défilement propre : la bande ZentraleBand, voulue ; 0 erreur
   - « 4 Erfolgreich · 1 Kritisch » sur 7 Schichten = statut de Durchführung. Ce n'est pas la confirmation (« 1/5 bestätigt » dans le Wochenplan), donc pas de contradiction.
 
+- Rundgang refait sur 33 + lot (12.11 ~05:00Z), einsatzleiter et teamleiter à 390 et 820 :
+  - 51 et 53 vues ; 0 requête ≥ 400, 0 erreur JS, 0 débordement de page, 0 écran vide, 0 texte non allemand
+  - einsatzleiter à 390 : « PLANUNG › » et « Baustellen-Postfach » marqués non ouverts par le walker. Rejoué en geste direct, le Postfach s'ouvre (Karlsruhe Gbf · KW 46). C'est l'ordre de clic du walker, pas une faute.
+
 ## 4. Corrections
 ### F-BA02-01 · MAJEUR · le Planungsassistent dit « nichts offen » quand la Sollbesetzung n'est pas atteinte
 - Vu : Wochenplan KW 46 à 390 px (einsatzleiter). Le plan affiche « ⛔ 7 Schichten unvollständig », et le Planungsassistent « Zu tun 0 · Für diese Woche ist nichts offen. ».
