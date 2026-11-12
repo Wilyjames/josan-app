@@ -1,5 +1,5 @@
 diff --git a/src/lib/entscheidungen.js b/src/lib/entscheidungen.js
-index a324adec28..98232c309a 100644
+index a324adec28..299f5b82ab 100644
 --- a/src/lib/entscheidungen.js
 +++ b/src/lib/entscheidungen.js
 @@ -92,7 +92,7 @@ import { DAYS } from "./dates.js";
@@ -65,7 +65,7 @@ index a324adec28..98232c309a 100644
  }
  
  /** R3.4 · 28.10.2026 (perf boot) — ce profil lit-il au moins UNE de ces
-@@ -1524,3 +1524,56 @@ export const ENTSCHEIDUNG_AKTIONEN = Object.freeze({
+@@ -1524,3 +1524,63 @@ export const ENTSCHEIDUNG_AKTIONEN = Object.freeze({
    DELEGIERT: "entscheidung_delegiert",
    GESCHLOSSEN: "entscheidung_geschlossen",
  });
@@ -121,6 +121,13 @@ index a324adec28..98232c309a 100644
 +function schalterRegelVon(code) {
 +  const c = String(code || "");
 +  return SCHALTER_REGELN.find((r) => r.regel === c) || null;
++}
++
++/** Un interrupteur SMART lu sur la carte read_from : « an » seulement ; carte
++ *  illisible = AUS. Exporté pour lage.js (qui n'importe pas backendFlag.js
++ *  lui-même : la carte temps réel statique reste celle d'avant). */
++export function smartSchalterAn(name) {
++  try { return (readFromKarte() || {})[name] === "an"; } catch { return false; }
 +}
 diff --git a/src/lib/ketten/__tests__/kette-kompass.test.js b/src/lib/ketten/__tests__/kette-kompass.test.js
 new file mode 100644
@@ -552,7 +559,7 @@ index e149c4cec5..12d9c29a3e 100644
 +  kette_schritt_wartet: DIMENSION.KETTE,
 +});
 diff --git a/src/lib/smart/lage.js b/src/lib/smart/lage.js
-index 37324f1367..8445505ccc 100644
+index 37324f1367..210e898656 100644
 --- a/src/lib/smart/lage.js
 +++ b/src/lib/smart/lage.js
 @@ -143,7 +143,7 @@ export function lageFuer(profil, welt, opt = {}) {
@@ -582,7 +589,7 @@ index 37324f1367..8445505ccc 100644
  }
  
  // ============================================================
-@@ -228,3 +228,35 @@ export function lageQuellenAus({ ketten = undefined, projekte = undefined } = {}
+@@ -228,3 +228,34 @@ export function lageQuellenAus({ ketten = undefined, projekte = undefined } = {}
      : projekte;
    return { ketten: offeneKetten, varianten: offeneVarianten };
  }
@@ -594,11 +601,10 @@ index 37324f1367..8445505ccc 100644
 +//  lignes au-dessus sont citées par numéro) ; les imports sont hissés.
 +// ============================================================
 +import { kettenSchritteWartend, kettenLage } from "../ketten/ketteKompass.js";
-+import { KETTE_KOMPASS_SCHALTER } from "../entscheidungen.js";
-+import { readFromKarte } from "../../data/backendFlag.js";
++import { KETTE_KOMPASS_SCHALTER, smartSchalterAn } from "../entscheidungen.js";
 +
 +function schalterAnLage(name) {
-+  try { return (readFromKarte() || {})[name] === "an"; } catch { return false; }
++  return smartSchalterAn(name);
 +}
 +
 +/** EIN et chaînes lues (ou muettes) : la source des étapes en attente entre

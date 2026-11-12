@@ -407,10 +407,10 @@ index 7b45369b12..181ceea102 100644
 +// au-dessus ne bougent pas.
 +import { ERNEUERUNG_KETTEN, ERNEUERUNG_AUFGABEN_KETTEN } from "./erneuerung.js";
 diff --git a/src/lib/smart/lage.js b/src/lib/smart/lage.js
-index 8445505ccc..191556f4c5 100644
+index 210e898656..c82bbf621e 100644
 --- a/src/lib/smart/lage.js
 +++ b/src/lib/smart/lage.js
-@@ -258,5 +258,14 @@ function lageMitSmart(profil, welt, q, jetzt, basis) {
+@@ -257,5 +257,14 @@ function lageMitSmart(profil, welt, q, jetzt, basis) {
    return {
      ...basis,
      ...(ketteKompassAktiv(welt, q) ? { ketten: kettenLage(profil, q.ketten) } : null),
