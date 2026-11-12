@@ -571,6 +571,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "ma:arbeitsunfall",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ma-arbeitsunfall.md",
+   "migration": "20261112418460_t01_arbeitsunfall_verbandbuch.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "material:miete_zeilen",
    "prod": null,
    "staging": null,
