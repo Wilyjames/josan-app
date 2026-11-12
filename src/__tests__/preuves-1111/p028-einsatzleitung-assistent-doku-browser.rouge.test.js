@@ -1,6 +1,6 @@
 /* global process */
 // ROUGE VOULU : le Josan-Assistent dit « Ausgeführt … Den Schirm öffnen — durchgeführt » sans rien ouvrir, et la Dokumentation écrit « 1 Auffälligkeiten » — à verdir par la correction dans src/lib/assistent/auftragKatalog.js (l.163/174/206) + src/legacy/App.jsx (l.4735) et src/modules/dokumentation/components/DokumentationBereich.jsx (l.377-381)
-// RÉÉCRITURE DÉCLARÉE 12.11 (M2.chef-preuves) : témoin Lohn — le retour popstate est silencieux (P040-03, 70bdcc54d4, App.jsx:4830) ; le refus nommé est vérifié via l'assistant. 12 expect avant, 15 après. P028-1 : le compte rendu est capté à son apparition (MutationObserver, window.__berichte) ; précondition et assertions inchangées.
+// RÉÉCRITURE DÉCLARÉE 12.11 (M2.chef-preuves) : témoin Lohn — le retour popstate est silencieux (P040-03, 70bdcc54d4, App.jsx:4830) ; le refus nommé est vérifié via l'assistant. 12 expect avant, 15 après. P028-1 : le compte rendu est capté à son apparition (MutationObserver, window.__berichte) ; précondition et assertions inchangées. Puis (M2 08:43Z) la précondition « compte rendu affiché » devient « l'écran visé s'est ouvert » ; 15 → 16 expect.
 // ============================================================
 //  PARCOURS 028 (11.11.2026) — Einsatzleitung · Statistik, Dokumentation,
 //  Bücher — AU NAVIGATEUR.
@@ -151,7 +151,11 @@ describe("Parcours 028 · Einsatzleitung au navigateur — Assistent et Dokument
   it("P028-1 · « Ja, ausführen » sur « Öffnen und zeigen » : « durchgeführt » veut dire que l'écran s'est ouvert", async () => {
     const r = await fragenUndJa("Was verdient Dorian Hellmann?");   // l'ordre le plus faible : ouvrir le plan (vue permise à l'EL)
     expect(r.ja, "l'ordre « Öffnen und zeigen » est proposé (précondition)").toBe(true);
-    expect(r.bericht, "précondition : le compte rendu est affiché").toMatch(/Den Schirm öffnen/);
+    // RÉÉCRITURE DÉCLARÉE 12.11 (M2 08:43Z, PRÉCONDITION seulement) : un ordre GEH_ZU ouvre l'écran voulu, et l'écran EST
+    // le compte rendu — AuftragKarte.jsx:80 n'écrit « Ausgeführt » que pour un lauf qui reste sur la carte.
+    // L'ordre « Öffnen und zeigen » vise zielVon(l) (auftragKatalog.js:213) : une personne → « stamm », sinon « plan ».
+    expect(r.pfad, "précondition : l'écran visé s'est ouvert (plus /assistent)").not.toBe("/assistent");
+    expect(r.pfad.split("/")[1], "précondition : c'est le bon écran (plan ou stamm, zielVon)").toMatch(/^(plan|stamm)$/);
     expect(/durchgeführt/.test(r.bericht) ? r.pfad : "rien annoncé",
       `compte rendu « ${r.bericht.replace(/\s+/g, " ")} » mais l'écran est resté sur /assistent`).not.toBe("/assistent");
   }, 60000);
