@@ -224,6 +224,14 @@ export function dbFehlerAntwort(wo: string, fehler: { message?: string } | null 
   console.error("admin-accounts: Datenbank", wo, String(fehler?.message || fehler || ""));
   return { error: "Datenbankfehler — Details im Server-Protokoll.", grund: "datenbank" };
 }
+// G38 (12.11.2026, migration 20261111429880, interrupteur konto.eine_fiche_ein_konto) :
+// la garde trg_08_g38_eine_fiche_ein_konto refuse en 23505 (hint « akte_hat_konto »)
+// un 2e compte actif et ouvert sur une fiche. Ce refus est un MOTIF, pas une panne :
+// il rend le même 409 lisible que la vérification de l'edge, au lieu du 500 neutre.
+export const AKTE_HAT_KONTO_ANTWORT = { error: "Diese Personalakte hat bereits ein Konto — erst jenes Konto lösen oder löschen.", grund: "akte_hat_konto" };
+export function istAkteHatKonto(fehler: { code?: unknown; hint?: unknown } | null | undefined): boolean {
+  return !!fehler && String(fehler.code ?? "") === "23505" && String(fehler.hint ?? "") === "akte_hat_konto";
+}
 // AUS-03 (audit serveur 11.11.2026) : le texte brut d'Auth / de Postgres
 // (`error.message`, `roh`) partait encore au client par quelques sorties
 // restées hors S-EDGE-10. Il va au journal du serveur ; la réponse porte un
@@ -989,6 +997,7 @@ const behandeln = async (req: Request): Promise<Response> => {
       // lignes écrites ; aucune → 404, comme setRole.
       const { data: vorKonto } = await admin.from("profiles").select("aktiv,email").eq("id", userId).maybeSingle();
       const { data: geschrieben, error } = await admin.from("profiles").update({ aktiv: aktiv === true }).eq("id", userId).select("id");
+      if (istAkteHatKonto(error)) return json(AKTE_HAT_KONTO_ANTWORT, 409);   // G38 : refus de la garde 429880
       if (error) return json(dbFehlerAntwort("setActive", error), 500);
       if (!Array.isArray(geschrieben) || geschrieben.length === 0)
         return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
@@ -1103,6 +1112,7 @@ const behandeln = async (req: Request): Promise<Response> => {
           grund: "akte_hat_konto" }, 409);
       const { data: geschrieben, error: schreibFehler } = await admin.from("profiles")
         .update({ mitarbeiter_id: ziel }).eq("id", userId).select("id,mitarbeiter_uuid");
+      if (istAkteHatKonto(schreibFehler)) return json(AKTE_HAT_KONTO_ANTWORT, 409);   // G38 : refus de la garde 429880
       if (schreibFehler) return json(dbFehlerAntwort("kontoUmhaengen", schreibFehler), 500);
       if (!Array.isArray(geschrieben) || geschrieben.length === 0)
         return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);

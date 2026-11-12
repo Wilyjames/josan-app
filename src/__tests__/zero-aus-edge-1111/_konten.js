@@ -39,6 +39,7 @@ export function welt({ schalter = {} } = {}) {
   w.tabellen = {
     profiles: async (a) => {
       if (w.profilFehler && a.op !== "select") return { error: { message: w.profilFehler } };
+      if (w.profilFehlerObj && a.op === "update") return { data: null, error: w.profilFehlerObj };   // G38 : l'erreur Postgres telle que PostgREST la rend
       const t = profiles.filter((r) => a.filter.every((f) => passt(r, f)));
       if (a.op === "select") return { data: t.map((r) => ({ ...r })) };
       if (a.op === "update") { t.forEach((r) => Object.assign(r, a.daten)); return { data: a.zurueck ? t.map((r) => ({ ...r })) : null }; }
