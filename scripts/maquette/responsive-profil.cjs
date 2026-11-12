@@ -1,4 +1,5 @@
-const { chromium } = require('playwright');
+require("../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+const { chromium } = require("../lib/playwright-garde.mjs");
 const tailles = [[320,568],[360,740],[375,667],[390,844],[412,915],[414,896],[428,926],[600,960],[768,1024],[820,1180],[1024,768],[1280,800],[1440,900],[1920,1080],[1050,800],[1100,800],[1150,800],[1200,800]];
 (async()=>{const b=await chromium.launch();
 for (const [w,h] of tailles) {

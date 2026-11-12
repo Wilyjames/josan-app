@@ -1,0 +1,874 @@
+{
+ "version": 1,
+ "base": "coord/train-ecrans-5 @bcf6e6d236 (prod 33a)",
+ "regle": "Valeur VOULUE de chaque garde serveur, en prod et sur le staging. Absente de read_from/kv_spiegel = null (= AUS). Une bascule par A = une ligne changée ici, dans le même train, avec sa preuve. Écrit par M2.t-serveur (T12) ; valeurs de départ = défaut du dépôt (migrations + seed), A les confirme au premier passage de la sonde. · 12.11 (train 34) : +18 gardes read_from à leur état AUS (null = clé absente) ; « valeur_ein » = la valeur exacte qui les allume, lue dans leur migration.",
+ "confirme_par_A": false,
+ "eintraege": [
+  {
+   "quelle": "c15",
+   "cle": "e16",
+   "prod": false,
+   "staging": false,
+   "fiche": null,
+   "migration": "20261031160100_c15_e16_ma_lesung_dispo_interna.sql"
+  },
+  {
+   "quelle": "c15",
+   "cle": "e16_01",
+   "prod": false,
+   "staging": false,
+   "fiche": null,
+   "migration": "20261101566000_r3638_dokumente_ma_lesen.sql"
+  },
+  {
+   "quelle": "c15",
+   "cle": "e18",
+   "prod": false,
+   "staging": false,
+   "fiche": null,
+   "migration": "20261031160200_c15_e18_schreibmatrix_luecken.sql"
+  },
+  {
+   "quelle": "c15",
+   "cle": "e19",
+   "prod": false,
+   "staging": false,
+   "fiche": null,
+   "migration": "20261031160500_c15_e19_chat_abteilungen.sql"
+  },
+  {
+   "quelle": "c15",
+   "cle": "e20",
+   "prod": false,
+   "staging": false,
+   "fiche": null,
+   "migration": "20261031160300_c15_e20_finanzen_rentabilitaet.sql"
+  },
+  {
+   "quelle": "c15",
+   "cle": "e21",
+   "prod": false,
+   "staging": false,
+   "fiche": null,
+   "migration": "20261031160600_c15_e21_server_entscheiden.sql"
+  },
+  {
+   "quelle": "c15",
+   "cle": "e22_12",
+   "prod": true,
+   "staging": true,
+   "fiche": null,
+   "migration": "20261031160400_c15_e22_12_ki_recht.sql"
+  },
+  {
+   "quelle": "c15",
+   "cle": "e22_14",
+   "prod": false,
+   "staging": false,
+   "fiche": null,
+   "migration": "20261031160700_c15_e22_14_struktur_nur_dispo.sql"
+  },
+  {
+   "quelle": "c15",
+   "cle": "e42_40",
+   "prod": false,
+   "staging": false,
+   "fiche": "docs/schalter/konto-gueltig.md",
+   "migration": "20261111424000_m2_droits_konto_gueltig.sql"
+  },
+  {
+   "quelle": "c15",
+   "cle": "e42_42",
+   "prod": false,
+   "staging": false,
+   "fiche": "docs/schalter/spiegel-nur-trigger.md",
+   "migration": "20261111424200_m2_droits_spiegel_nur_trigger.sql"
+  },
+  {
+   "quelle": "c15",
+   "cle": "e42_43",
+   "prod": false,
+   "staging": false,
+   "fiche": "docs/schalter/einfuegen-nur-lesbar.md",
+   "migration": "20261111424300_m2_droits_einfuegen_nur_lesbar.sql"
+  },
+  {
+   "quelle": "schreib_zeile",
+   "cle": "akten",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261031171100_u2_akten_schreib_zeile.sql"
+  },
+  {
+   "quelle": "schreib_zeile",
+   "cle": "dokumente",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261031171000_u2_dokumente_schreib_zeile.sql"
+  },
+  {
+   "quelle": "schreib_zeile",
+   "cle": "dossiers",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261031171500_u2_mehr_eintrag_regeln.sql"
+  },
+  {
+   "quelle": "schreib_zeile",
+   "cle": "lohnsaetze",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261031560110_r3637_u3l_lohnsaetze_zeile_sperrfolge.sql"
+  },
+  {
+   "quelle": "schreib_zeile",
+   "cle": "plan_index",
+   "prod": "ein",
+   "staging": "ein",
+   "fiche": "docs/schalter/umzug-u9.md",
+   "migration": "20261031510000_umzug_d6_zeilen_ziele.sql"
+  },
+  {
+   "quelle": "schreib_zeile",
+   "cle": "plan_week",
+   "prod": "ein",
+   "staging": "ein",
+   "fiche": "docs/schalter/umzug-u9.md",
+   "migration": "20261031540300_d9_plan_woche_zeile.sql"
+  },
+  {
+   "quelle": "lies_zeile",
+   "cle": "dokumente",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261103171100_lotb_dokumente_blob_nachzug.sql"
+  },
+  {
+   "quelle": "kv_spiegel",
+   "cle": "dokumente",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261031010100_ext28_dokument_lesen.sql"
+  },
+  {
+   "quelle": "kv_spiegel",
+   "cle": "lohnsaetze",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261031070000_ext_e_lohnsaetze_form.sql"
+  },
+  {
+   "quelle": "kv_spiegel",
+   "cle": "material",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261111101000_lot_a_miete_zeilen.sql"
+  },
+  {
+   "quelle": "kv_spiegel",
+   "cle": "monatsabschluss",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261031091000_ext_f1_monatsabschluss_lesen.sql"
+  },
+  {
+   "quelle": "kv_spiegel",
+   "cle": "verwaltung_dokumente",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261027030400_kvs_verwaltung_dokumente.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "antraege.form_check",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/antraege-form-check.md",
+   "migration": "20261111429850_e8_antraege_form_check.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "antraege.tausch_nur_entscheider",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/antraege-tausch-nur-entscheider.md",
+   "migration": "20261111429840_tausch_nur_entscheider.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "antraege.vorschuss_nicht_selbst",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/antraege.vorschuss_nicht_selbst.md",
+   "migration": "20261111429100_s2_vorschuss_nicht_selbst.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "antraege_daten_nur_ansicht",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "migration": "20261111111970_lot_l_antraege_daten_nur_mit_ansicht.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "antraege_eigen_strikt",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-antraege-eigen-strikt.md",
+   "migration": "20261111419500_lot_l_antraege_eigen_nur_mit_id.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "app_state.key_unveraenderlich",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/app-state-key-unveraenderlich.md",
+   "migration": "20261111429000_m2_app_state_key_unveraenderlich.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "app_state.lesbar_ohne_else",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/app-state-lesbar-ohne-else.md",
+   "migration": "20261111429500_aus06_lesbar_ohne_else.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "app_state:stempel",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/app-state-stempel.md",
+   "migration": "20261111426000_s_rt_app_state_stempel_server.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "berliner_tag",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/berliner-tag.md",
+   "migration": "20261111400100_a_q_waechter_berliner_tag.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "bestaetigung.stellvertretend_nur_app",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/bestaetigung-stellvertretend-nur-app.md",
+   "migration": "20261111429700_ad5_bestaetigung_stellvertretend.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "bestaetigung:erinnerung_ep_server",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261107180100_ps03_einsatzplanung_bestaetigung_erinnerung.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "bestaetigung:erinnerung_server",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261106120600_lauf4_bestaetigung_erinnerung.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "chantier:spiegel_fest",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/chantier-spiegel-fest.md",
+   "migration": "20261111421300_s_chantier_spiegel_schreiben_fest_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "chantier:spiegel_lesen_wie_kv",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/chantier-spiegel-lesen-wie-kv.md",
+   "migration": "20261111421500_s_chantier_spiegel_lesen_wie_kv_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "chat_nebendaten",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/chat-nebendaten.md",
+   "migration": "20261111208000_chat_faeden_nebendaten_verschieben.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "datei_kopf",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/datei-kopf.md",
+   "migration": "20261111106100_lot_f_datei_kopf.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "datei_name_eindeutig",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-antraege-eigen-strikt.md",
+   "migration": "20261111111940_lot_l_datei_namensrueckfall_nur_eindeutig.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "dispo:nachricht_grenze",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/dispo-nachricht-grenze.md",
+   "migration": "20261111423420_s_chantier_dispo_senden_grenze_reagieren_an.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "dispoprofile_fremd_fest",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "migration": "20261111111500_lot_l_dispoprofile_fremde_eintraege_fest.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "dokumente:blob",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261103171100_lotb_dokumente_blob_nachzug.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "dokumente:cas",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/dokumente-cas-fiche-runbook.md",
+   "migration": "20261031022000_ext28_d2_cas_je_fiche.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "dokumente:fristen_server",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261105040000_audit_e6_dokument_ablauf_ma_glocken.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "dokumente:ma_direkt",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261105060000_audit_e7_dokument_ma_direkt.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "eigen_eintrag",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/eigen-eintrag.md",
+   "migration": "20261111102000_lot_b_ma_eigen_schreiben_je_eintrag.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "eigen_lesen_viele",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/eigen-lesen-viele.md",
+   "migration": "20261111106300_lot_f_eigen_lesen_viele_eintraege.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "eigen_zeile",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/eigen-eintrag.md",
+   "migration": "20261110120000_ma_eigen_schreiben_nur_eigene_zeile.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "einreichen_garde_ohne_claim",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "migration": "20261111111200_lot_l_einreichen_garde_ohne_claim.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark.rf2_archiv",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/fuhrpark-rf2-archiv.md",
+   "migration": "20261111429420_m2_fuhrpark_rf2_archiv.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "glocke:team_alle",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261111428000_hotfix_team_glocke.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "glocke:team_gruppe",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261111428000_hotfix_team_glocke.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "glocke_fremde_fest",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "migration": "20261111111800_lot_l_glocke_server_fest_notify_drossel.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "inaktiv_ohne_identitaet",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "migration": "20261111111600_lot_l_inaktives_konto_ohne_identitaet.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff.beleg_geldfelder_fest",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/kraftstoff-beleg-geldfelder-fest.md",
+   "migration": "20261111429400_m2_kraftstoff_beleg_geldfelder_fest.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff.ma_doppel_lesen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/kraftstoff-ma-doppel-lesen.md",
+   "migration": "20261111429410_m2_kraftstoff_ma_doppel_lesen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:geld_einsatzleitung_maske",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/kraftstoff-geld-einsatzleitung-maske.md",
+   "migration": "20261111422100_s_flotte_kraftstoff_geld_einsatzleitung_maske.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:server_eingang",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/kraftstoff-server-eingang.md",
+   "migration": "20261111422300_s_flotte_kraftstoff_anfrage_server_zeit.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kvs:dokumente",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/d2-runbook.md",
+   "migration": "20261031021000_ext28_d2_dokument_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kvs:lohnsaetze",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261103120200_perf_lese_form_cache.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:unterschrift_server",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261105040200_audit_e6_ln_unterschrift_erinnerung.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln_einreichen_streng",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "migration": "20261111111200_lot_l_einreichen_garde_ohne_claim.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln_ma_digital",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/ln-ma-digital.md",
+   "migration": "20261111306000_ln_ma_digital_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn.abzug_folgemonat",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/lohn-abzug-folgemonat.md",
+   "migration": "20261111429430_m2_lohnabzug_folgemonat_buchen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn.monat_geschlossen_serveur",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/lohn-monat-geschlossen-serveur.md",
+   "migration": "20261111429810_m2_lohn_monat_nachweis_garde_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn.monat_schluessel_zuerst",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/lohn-monat-schluessel-zuerst.md",
+   "migration": "20261111429944_lohnmonat_geschlossen_schluessel_zuerst.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn.monatsabschluss_garde",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/lohn-monatsabschluss-garde.md",
+   "migration": "20261111429942_monatsabschluss_oeffnen_garde.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:freigabe_monat_garde",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lohn-freigabe-monat-garde.md",
+   "migration": "20261111420900_s_lohn_freigabe_monat_garde_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material:miete_zeilen",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/material-miete-zeilen.md",
+   "migration": "20261111101000_lot_a_miete_zeilen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material:verlust_nachtraeglich",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/material-verlust-nachtraeglich.md",
+   "migration": "20261112418401_material_verlust_nachtraeglich.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material_stueck_ganz",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261111307000_material_rueckgabe_stueck_ganz.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "med_maske_nicht_direkt",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "migration": "20261111111400_lot_l_med_maske_nicht_direkt.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "mitarbeiter.delete_zu",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/mitarbeiter-delete-zu.md",
+   "migration": "20261111429200_m2_mitarbeiter_delete_zu_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "nachrichten_nur_eigene",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "migration": "20261111111100_lot_l_nachrichten_nur_eigene_aendern.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notation:vorschlag_null_weglassen",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261111309000_rev33_notation_ma_vorschlag_null_weglassen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notify:auto_taeglich",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261112402130_t44_notify_auto_taeglich.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "nummern_server",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/nummern-server.md",
+   "migration": "20261111107000_lot_g_nummer_ziehen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "paie_spiegel_nur_server",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/paie-spiegel-nur-server.md",
+   "migration": "20261111420200_s_paie_07_spiegel_nur_server_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "personalakte_datei_folgt",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "migration": "20261111111900_lot_l_personalakte_datei_folgt_der_zeile.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "planung",
+   "prod": "kv",
+   "staging": "kv",
+   "fiche": null,
+   "migration": "20261031540300_d9_plan_woche_zeile.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "planung:arbzg_streng",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261112402110_t37_arbzg_streng.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "planung:woche_archivieren",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261112402100_t21_plan_woche_archivieren.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "push:abo_erinnerung",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261106150350_rappels_push_abdeckung.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "rls_namensfang_fest",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "migration": "20261111111000_lot_l_rls_namensfang_sakra_kanal_ln_mahnungen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "sakra:empfaenger_nur",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/sakra-empfaenger-nur.md",
+   "migration": "20261111111000_lot_l_rls_namensfang_sakra_kanal_ln_mahnungen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "sakra:schreiben_fest",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/sakra-schreiben-fest.md",
+   "migration": "20261111421800_s_chantier_sakra_schreiben_fest_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "schicht:nach_versand_streng",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261111430000_schicht_nach_versand_auch_vergangen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "stammdaten.adresse_nur_recht",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/stammdaten-adresse-nur-recht.md",
+   "migration": "20261111428800_m2_baustellen_adresse_nur_recht.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "stammdaten.loehne_entfernen_lohn",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/stammdaten-loehne-entfernen-lohn.md",
+   "migration": "20261111428900_m2_loehne_entfernen_durch_lohn.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "stammdaten.schreiben_ohne_plan",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/stammdaten-schreiben-ohne-plan.md",
+   "migration": "20261111400200_stammdaten_schreiben_ohne_plan.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "stammdaten_ma_fremd_ohne",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "migration": "20261111111920_lot_l_stammdaten_ma_ohne_fremde_noten.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "stunden_ohne_plan_write",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "migration": "20261111111950_lot_l_stunden_schreiben_nicht_mit_plan_write_allein.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "unterkunft:fristen_server",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261105010200_audit_e3_unterkunft_fristen_glocken.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "unterkunft:monat_garde",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/unterkunft-monat-garde.md",
+   "migration": "20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "unterweisung:fristen_server",
+   "prod": null,
+   "staging": null,
+   "fiche": null,
+   "migration": "20261105040100_audit_e6_unterweisung_faellig_glocken.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "verlauf",
+   "prod": "kv",
+   "staging": "kv",
+   "fiche": "docs/schalter/d2.md",
+   "migration": "20261031161200_u1_eventlog_schreib_zeile.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "verlauf:lohnsatz_maske",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/verlauf-lohnsatz-maske.md",
+   "migration": "20261111304000_rev_verlauf_h1_lohnsatz_maske_helfer.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "verlauf_richtigstellung_recht",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "migration": "20261111111930_lot_l_verlauf_richtigstellung_nur_wer_alles_liest.sql"
+  },
+  {
+   "quelle": "ma_schalter",
+   "cle": "feld_scharf",
+   "prod": true,
+   "staging": true,
+   "fiche": null,
+   "migration": null
+  },
+  {
+   "quelle": "ma_schalter",
+   "cle": "lesen_scharf",
+   "prod": true,
+   "staging": true,
+   "fiche": null,
+   "migration": null
+  },
+  {
+   "quelle": "ma_schalter",
+   "cle": "scharf",
+   "prod": true,
+   "staging": true,
+   "fiche": null,
+   "migration": null
+  },
+  {
+   "quelle": "ma_schalter",
+   "cle": "teil_scharf",
+   "prod": true,
+   "staging": true,
+   "fiche": null,
+   "migration": null
+  },
+  {
+   "quelle": "ma_schalter",
+   "cle": "unbekannt_sperren",
+   "prod": true,
+   "staging": true,
+   "fiche": null,
+   "migration": null
+  },
+  {
+   "quelle": "matrix_schalter",
+   "cle": "scharf",
+   "prod": true,
+   "staging": true,
+   "fiche": null,
+   "migration": null
+  },
+  {
+   "quelle": "matrix_schalter",
+   "cle": "schreiben_scharf",
+   "prod": true,
+   "staging": true,
+   "fiche": null,
+   "migration": null
+  }
+ ]
+}
