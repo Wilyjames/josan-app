@@ -60,7 +60,7 @@ export async function weltStarten({ weltOptionen = {}, vorbereiten = null } = {}
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const APP = `http://bank.staging.localhost:${server.address().port}/`;
   const { chromium } = await import("playwright");
-  const browser = await chromium.launch({ executablePath: CHROME, args: ["--headless", "--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
+  const browser = await chromium.launch({ args: ["--headless", "--no-sandbox", "--disable-default-apps", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 
   const welt = { db, rest, browser, APP, KONTEN, PASSWORT, echtzeit: true, fremd: [], sitzungen: [], versionen: new Map() };
 
