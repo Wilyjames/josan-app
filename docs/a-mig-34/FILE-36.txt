@@ -1,0 +1,18 @@
+FILE-36 — ordre de pose (A.mig, 13.11.2026 00:05Z). Tête a/train36-1112 @10c98f6409, base a5949920d9 (= VC39).
+Prod AVANT = VC39 + 431340 + 431220 (registre), app_state 94, corps CRLF : 5 ln_* + event_log_partition_anlegen.
+1. 20261112418420_m1_unterkunft_probleme_fall.sql 54efc83f37a264e9147b4d1e45b48389
+2. 20261112418460_t01_arbeitsunfall_verbandbuch.sql 04b5b8b668639cbf7496e189a0ad436b
+3. 20261112418470_t48_bautagebuch_eintrag.sql a19f5aa5f6e5620b8c69292803aaf741
+4. 20261112418640_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql 1062f70422ed784069c1d77b5d79124c
+5. 20261112431350_m2_verlauf_lohn_verdeckt.sql 984850e484ec07474be69f3b8af2b429
+6. 20261112431410_verlauf_lohn_maske_anwenden_crlf.sql dde45bb1c042ae42c21e2bd3a8d362c8
+7. 20261112418650_m2_verlauf_antraege_wie_bildschirm.sql ef8ff1e672ce432ed17fe25332ccfb06
+8. 20261112420600_smart_ki_schalter.sql 32b14b6ed5a1ddfc7c8a2bd070308453
+9. 20261112420800_smart_konto_pt409.sql 82793f5a919803c09ed49455084a2499
+10. 20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql 3def8246dc7e5d17160db9b84d0da3b5
+11. 20261112431420_m2_dokumente_ketten_einmal_vorher.sql e2f3056ccf1a0b9087c6994a47e6b5f5
+12. 20261112432100_ln_ordre_umlauf_natur.sql 59bdbebe264ec37555292948a0c2c628
+13. 20261112432110_ln_ordre_w6_porte_ln.sql d0236208404ea33c18c1185ab94ae6ad
+-- fichier seul, DÉJÀ EN PROD, ne pas rejouer : 20261112431220_m2_dokument_version_archivieren_ohne_warten.sql 477c1639ec09c4df893975e16cd18830
+Règles : 431410 après 431350 ; 418640 après 418460 ; 432110 après 432100 ; 431420 après 431340 (posée). Allumage verlauf:lohn_verdeckt seulement après 431410.
+Sonde : docs/a-mig-34/sondes-36.sql (AVANT 0 écart, APRÈS 0 écart, registre 13/13, app_state 94 → 95).
