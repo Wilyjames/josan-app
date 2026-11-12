@@ -8490,7 +8490,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .pk-kopf{border-bottom-color:#6E5628}
 [data-theme=dark] .pk-kopf>span{color:#96A2B2}
 [data-theme=dark] .pk-grund{color:#9AA6B4}
-[data-theme=dark] .pk-leer{color:#6C7889}
+[data-theme=dark] .pk-leer{color:var(--tx-muted)}
 [data-theme=dark] .pkx-row.pk-fehlt{background:#2C1A1A;box-shadow:inset 3px 0 0 #E39A96}
 /* Sous 640 px la ligne se stacke : l en-tete disparait, chaque cellule reprend
    son etiquette par data-l, et le doigt garde ses 44 px. */
