@@ -49,20 +49,33 @@ const istAlarm = (s) => /ALARM|ERSCHÖPFT/i.test(s || "");
 /** §4.4 — la Handlung, dans cet ordre. */
 export const HANDLUNG = Object.freeze({ NACHFASSEN: "NT läuft – nachfassen", JETZT: "➜ NT jetzt beantragen", EINPLANEN: "Prognose: NT einplanen", BEOBACHTEN: "beobachten", NICHTS: "–" });
 export function handlung(z) {
-  if (istAlarm(z.status) && z.ntBeantragt > 0) return HANDLUNG.NACHFASSEN;
+  if (istAlarm(z.status) && (z.ntBeantragt > 0 || z.ntInPruefung > 0)) return HANDLUNG.NACHFASSEN;   // F8 (M1, 12.11) : un NT en Prüfung compte comme en cours
   if (istAlarm(z.status)) return HANDLUNG.JETZT;
   if (z.ntBedarf > 0) return HANDLUNG.EINPLANEN;
   if (/ACHTUNG/i.test(z.status || "")) return HANDLUNG.BEOBACHTEN;
   return HANDLUNG.NICHTS;
 }
 
+/** F8 (M1, 12.11 ; audit ba-13) : Σ Menge des Nachträge du Los encore « in Prüfung » (ref lv:<losId>), par position.
+ *  Le registre du tableur les range en Entwurf (trackerStatus, W3) : ils n'entrent pas dans « NT beantragt » ; mais
+ *  l'Alarm-Zentrale ne doit plus dire « jetzt beantragen » quand un NT est déjà en route (sinon : doublon). */
+export function ntInPruefung(losId, nachtraege = []) {
+  const aus = {};
+  (Array.isArray(nachtraege) ? nachtraege : []).forEach((n) => {
+    if (!n || clean(n.ref) !== `lv:${losId}` || clean(n.status) !== "pruefung") return;
+    (Array.isArray(n.positionen) ? n.positionen : []).forEach((p) => { const k = nrKey(p && p.nr), m = +(p && p.menge) || 0; if (k && m > 0) aus[k] = (aus[k] || 0) + m; });
+  });
+  return aus;
+}
+
 /** Un bloc de l'Alarm-Zentrale à partir d'un Los de tracker.js (`tl`) et du Los de l'app (`los`). */
-function block(tl, los, par) {
+function block(tl, los, par, nachtraege = []) {
+  const pruef = ntInPruefung(los.id, nachtraege);
   const einheit = new Map((los.positionen || []).filter(Boolean).map((p) => [nrKey(p.nr), p.einheit || ""]));
   const zeilen = tl.positionen.map((p) => {
     const z = { nr: p.nr, kurztext: p.kurztext, einheit: einheit.get(p.nr) || "", preis: p.preis, gesamt: p.gesamt, bezahlt: p.mengeBezahlt,
       rest: p.rest, restQuote: p.restAnteil, status: p.status, verbrauch: p.verbrauch, reichweite: p.reichweite, erschoepft: p.erschoepftAm,
-      ntVorschlag: p.ntVorschlag, ntBedarf: p.ntBedarf, ntBeantragt: p.ntBeantragt, zeile: p.zeile, schluessel: p.restAnteil + p.zeile / 1e6 };
+      ntVorschlag: p.ntVorschlag, ntBedarf: p.ntBedarf, ntBeantragt: p.ntBeantragt, ntInPruefung: pruef[p.nr] || 0, zeile: p.zeile, schluessel: p.restAnteil + p.zeile / 1e6 };
     z.handlung = handlung(z);
     z.rot = { restQuote: p.gesamt > 0 && p.restAnteil <= par.alarm + 1e-12, erschoepft: !!p.erschoepftVorEnde, ntVorschlag: p.ntVorschlag > 0, ntBedarf: p.ntBedarf > 0 };
     z.ocker = { restQuote: p.gesamt > 0 && p.restAnteil > par.alarm + 1e-12 && p.restAnteil <= par.warn + 1e-12 };
@@ -87,7 +100,7 @@ export function alarmZentrale(projekt, ctx = {}) {
   if (!lose.length) return [];
   const par = azParameter(projekt);
   const st = trackerStand(projekt, { reg: ctx.reg || [], zuordnung: ctx.zuordnung || {}, nachtraege: ctx.nachtraege || [] }, { heute: tag(ctx.heute) || "" });
-  return lose.map((l, i) => block(st.lose[i], l, par));
+  return lose.map((l, i) => block(st.lose[i], l, par, ctx.nachtraege || []));
 }
 
 /** L'Alarm-Zentrale d'UN Los (calculée sur tout le projet : le doublon de Rechnungs-Nr. se cherche sur tous les Lose, E1). */
@@ -103,7 +116,7 @@ export function handlungsbedarf(lz) {
     const score = p[1] * 10 + (1 - Math.min(1, Math.max(0, z.restQuote))) + z.zeile / 1e5;
     const teile = [`Rest ${pct(z.restQuote)}`];
     if (p[1] === 2) teile.push(`Prognose: Bedarf von ${deZ(z.ntBedarf, 0)} bis Projektende nicht gedeckt`);
-    else { if (z.erschoepft) teile.push(`voraussichtlich erschöpft am ${deDatum(z.erschoepft)}`); if (z.ntBeantragt > 0) teile.push(`NT ${deZ(z.ntBeantragt, 0)} beantragt`); }
+    else { if (z.erschoepft) teile.push(`voraussichtlich erschöpft am ${deDatum(z.erschoepft)}`); if (z.ntBeantragt > 0) teile.push(`NT ${deZ(z.ntBeantragt, 0)} beantragt`); if (z.ntInPruefung > 0) teile.push(`NT ${deZ(z.ntInPruefung, 0)} in Prüfung`); }
     return { score, zeile1: `${z.nr} ${clean(z.kurztext)}`, badge: p[2], zeile2: teile.join(" · "), nr: z.nr };
   }).filter((k) => k && k.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
   const positionen = kandidaten.length ? kandidaten
@@ -139,7 +152,7 @@ export function lvAlarmeTracker(projekte = [], ctx = {}) {
       const alarm = lz.zeilen.filter((z) => istAlarm(z.status));
       const budgetAlarm = istAlarm(lz.budget.status);
       const kopf = `${clean(p.titel)} · Los ${clean(lz.projektNr)}`;
-      const zeile = (z) => `${z.nr} ${clean(z.kurztext)}: Rest ${pct(z.restQuote)}${z.ntBeantragt > 0 ? ` · NT ${deZ(z.ntBeantragt, 0)} beantragt` : ""}`;
+      const zeile = (z) => `${z.nr} ${clean(z.kurztext)}: Rest ${pct(z.restQuote)}${z.ntBeantragt > 0 ? ` · NT ${deZ(z.ntBeantragt, 0)} beantragt` : ""}${z.ntInPruefung > 0 ? ` · NT ${deZ(z.ntInPruefung, 0)} in Prüfung` : ""}`;
       const erschoepft = alarm.some((z) => z.status === STATUS.ERSCHOEPFT) || lz.budget.status === STATUS.ERSCHOEPFT;
       if (alarm.length || budgetAlarm) {
         const jetzt = budgetAlarm || alarm.some((z) => z.handlung === HANDLUNG.JETZT);
