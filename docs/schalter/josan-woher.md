@@ -45,7 +45,7 @@ jusqu'à la question suivante.
 
 ## Banc
 
-- `src/lib/assistent/__tests__/woher-jede-zahl.test.js` — 16 profils × 7 questions : 100 % des réponses
+- `src/modules/assistent/__tests__/woher-jede-zahl.test.js` — 16 profils × 7 questions : 100 % des réponses
   chiffrées sourcées (table, date, filtre avec le profil) ; source muette rendue non lue ; refus sans
   bouton ; AUS = même référence ; rendu de l'écran (briefing) avec et sans l'interrupteur.
   Rouge avant (20 assertions), vert après (24/24).

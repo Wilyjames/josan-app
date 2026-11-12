@@ -14,12 +14,12 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { frageStellen } from "../faktenraum.js";
-import { formulieren } from "../formulierung.js";
-import { welt as basisWelt, MALIK } from "./s8-welt.js";
+import { frageStellen } from "../../../lib/assistent/faktenraum.js";
+import { formulieren } from "../../../lib/assistent/formulierung.js";
+import { welt as basisWelt, MALIK } from "../../../lib/assistent/__tests__/s8-welt.js";
 
-const modul = await import("../../../modules/assistent/woher.js").catch(() => null);
-const schalter = await import("../../../modules/assistent/josanSchalter.js").catch(() => null);
+const modul = await import("../woher.js").catch(() => null);
+const schalter = await import("../josanSchalter.js").catch(() => null);
 const mitWoher = modul ? modul.mitWoher : (_e, f) => f;
 const hatZahl = modul ? modul.hatZahl
   : (f) => !!f && f.art === "antwort" && f.saetze.some((s) => /\d/.test(String(s.text || "")));
@@ -141,7 +141,7 @@ describe("JA3 · AUS : l'assistant est au bit près celui d'avant", () => {
 
 describe("JA3 · l'écran montre « Woher? » (rendu de AssistentFrage, briefing)", () => {
   const html = async () => {
-    const { default: AssistentFrage } = await import("../../../modules/assistent/components/AssistentFrage.jsx");
+    const { default: AssistentFrage } = await import("../components/AssistentFrage.jsx");
     const w = WELT();
     return renderToStaticMarkup(createElement(AssistentFrage, {
       kontext: kontextFuer("einsatzleiter"), welt: w, sprache: "de", gross: true, jetzt: w.jetzt, speicher: null,
