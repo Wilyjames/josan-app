@@ -31,5 +31,13 @@ Aucune classe neuve, aucun :has().
 - npm run build : code 0 ; `ls dist/assets | wc -l` = 134 (= prod 33, aucun chunk de plus : les deux composants hôtes sont importés statiquement, les règles tombent dans App-*.css / geteilt-*.css). eslint : 0.
 - merge-tree sur train-ecrans-5 : propre ; aussi propre avec m3/css-cibles-modules-1111, m3/css-cibles-1111, m1/ba-04-chantier-1111.
 
+## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
+
+- Fait : W7 fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @be39682bd9).
+- Bancs du wagon + LECTEURS (43) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 943 passed (943), code 0. Build (adresses factices) code 0, dist/assets 135.
+- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
+- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
+- Rouges : aucun.
+
 ## POINT D'ARRÊT
 Wagon fini et rendu à M3.chef-css. Plus rien à faire sauf INFO « TRAIN n en prod » (merge) ou VERDICT.
