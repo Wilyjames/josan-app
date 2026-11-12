@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-12.11 23:53Z — prod a6d314d568 (express 32o + 32p) rejouée (DELTA-32p.md) : 347 PROUVÉES / 0 ROUVERTE / 87 pas dans ce train / 17 non tranchables / 91 ouvertes (dont PRÊTE-AUS) / 14 décisions = 556. Seul vivant : le chef. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet : liste scratchpad/b32p_full.txt, comparer à res32p.tsv). Un BANK_TMP neuf PAR banc ; banc à interrupteur allumé = PRÊTE-AUS.
+12.11 00:02Z — prod d191601795 (express 32q) rejouée (DELTA-32q.md ; dernier complet : DELTA-32p.md) : 347 PROUVÉES / 0 ROUVERTE / 87 pas dans ce train / 17 non tranchables / 91 ouvertes (dont PRÊTE-AUS) / 14 décisions = 556. Seul vivant : le chef. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet : liste scratchpad/b32p_full.txt, comparer à res32p.tsv). Un BANK_TMP neuf PAR banc ; banc à interrupteur allumé = PRÊTE-AUS.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -350,3 +350,8 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - +16 PROUVÉES : P011-1, P018-D1, P078-F1..F5, 031-F5, 031-F6, P073-F5, P073-F7, P081-1, P095-F1, 050-F1, P075-3, P040-03.
 - 031-F2 reste PRÊTE-AUS (part paie). P076-F3 reste PDCT (banc d'origine rouge).
 - Compte : **347 / 0 / 87 / 17 / 91 / 14 = 556**.
+
+## Express 32q EN PROD (d191601795) — 00:02Z
+
+- Rejeu ciblé de 13 bancs (DELTA-32q.md) : aucun changement de couleur, 0 régression ; banc entré 2/2.
+- Compte inchangé : **347 / 0 / 87 / 17 / 91 / 14 = 556**.
