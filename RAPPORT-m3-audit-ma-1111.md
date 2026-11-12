@@ -189,31 +189,143 @@ async function oeffneModale(page, m) {                       // m = {tab, nom, a
 `OVERLAY = '.modal-bg, [role="dialog"], [aria-modal="true"], .blatt, .tiroir, .sheet, .drawer, .mx-blatt'`.
 Le détecteur est **déjà corrigé** dans le pilote (diff ci-dessus).
 
+## Ce qui a été mesuré au feu vert (12.11, 06:47Z → 07:1xZ)
+
+| lancement | début→fin (UTC) | sortie réseau |
+|---|---|---|
+| sonde `--views profil` → `profil⧉menu-tete` (20 cases) | 06:47:30 → 06:47:53 | 0 / dont WebSocket 0 |
+| pilote de modales, 13 calques | 06:48:14 → 06:52:04 (229 s) | 0 / 0 |
+| pilote de modales, reprise de 5 calques | 06:56:29 → 06:58:12 (102 s) | 0 / 0 |
+| pilote de modales, reprise de 2 calques | 06:59:09 → 07:00:43 (93 s) | 0 / 0 |
+| pilote de modales, reprise de `material⧉stueck-detail` | 86 s | 0 / 0 |
+| sonde, **les 6 écrans rejoués avec la chaîne actuelle** | 46 s | 0 / 0 |
+| pilotes de diagnostic, de photo et de contrôle `.cak-ic` | — | 0 / 0 |
+
+Chacun affiche « clés bidon vérifiées (7 variables…) », « monde vérifié : staging @ 127.0.0.1:9 » et
+« requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) ».
+
+**Pourquoi les 6 écrans ont été rejoués** : leurs 120 premières cases dataient de la sonde @444a8ce680,
+qui ne posait pas encore `VITE_UMGEBUNG=staging` ; les modales, elles, ont été mesurées après `abri.mjs`.
+Les deux moitiés n'étaient donc pas dans le même état (cf. le bandeau, plus bas). Tout a été remesuré avec
+la même chaîne pour que le chiffre soit homogène.
+
+## Résultat
+
+**16 vues** (6 écrans + 10 modales) × 10 largeurs × 2 thèmes = **320/320 cases, 0 erreur, 0 manquante.**
+132 cases portent au moins un défaut. Par critère : contraste 310, var-non-definie 112, cible<44 102
+(toutes à la souris, **0 en tactile**), sticky-transparent 100 (**toutes marquées faux positif**),
+sombre-casse 4, texte-deborde 2 ; chevauchement 0, défilement horizontal 0, CLS > 0,1 : 0 (max 0,000).
+
+Le plus grave : `glocke.aktion-bestaetigen` en thème sombre, **1,08:1** — « ✓ Neu bestätigen » est illisible
+(confirmé à l'œil). Le plus répandu : les libellés de `kraftstoff.schicht` dans `tank⧉neue-anfrage`, 2,54:1.
+Les 10 défauts les plus répandus ont tous été vérifiés à l'œil (photos, non commitées). Détail, porteurs,
+faux positifs et masquage : `docs/audit-css-1111/ma-RESUME.md`.
+
+## UN FAUX POSITIF QUI VENAIT DE NOTRE PROPRE OUTIL (signalé à M3.chef-css pour les 5 profils)
+
+`abri.mjs` pose `VITE_UMGEBUNG=staging` ; `src/main.jsx:37-45` injecte alors une pastille fixe
+« ⚠ STAGING · TEST » (blanc sur ambre, 3,64:1). Elle sortait **premier défaut du profil, 150 occurrences**,
+devant tout le reste — et elle n'existe pas sur l'app d'un vrai Mitarbeiter (`UMGEBUNG === "produktion"`).
+Écartée de `ma.json` par `ecarter-bandeau.mjs` (scratchpad, non commité), avec le compte gardé dans
+`resume.ecartesFauxPositif`. Correctif proposé au chef : neutraliser le bandeau dans `abri.mjs` juste après
+`weltPruefen`, plutôt que de l'ignorer dans `messen.js` — il n'appartient pas à l'écran audité.
+
+## Calques écartés, et pourquoi (mesuré, pas supposé)
+
+- `heute⧉menu-tete` : doublon de `profil⧉menu-tete` — même feuille, ouvreur déplacé selon le gabarit.
+- `plan⧉verfuegbarkeit` : `Plan.jsx:317` appelle `onProfil()` — navigation, aucun calque peint (20 cases).
+- `plan⧉schicht-detail` : semaine vide dans l'état de démo, aucune carte à ouvrir.
+- `chat⧉gespraech` : plein écran ≤ 1180 px, aucun calque (0/14 en tactile, deux passages).
+
+## Le pilote de modales (non commité — son code, comme demandé)
+
+Trois pilotes de mesure (`pilote-modale.mjs`, `pilote-entdeckung.mjs`, `pilote-sichtpruefung.mjs`) plus
+trois de contrôle (`pilote-diag.mjs`, `pilote-photo.mjs`, `pilote-cakic.mjs`), tous sur `abri.mjs` :
+
+```js
+import { pruefe, abriter, weltPruefen } from "./abri.mjs";          // AVANT createServer
+const server = await createServer({ configFile: "vite.config.js", logLevel: "error",
+  server: { port: 0, host: "127.0.0.1", hmr: false } });
+await server.listen();
+pruefe(server);                                    // code 3 si vite a lu une vraie adresse
+const ctx = await browser.newContext({ /* … */ });
+await abriter(ctx, fremd);                         // AVANT newPage : HTTP + WebSocket
+const page = await ctx.newPage();
+await page.goto(basis + "/?dev=ma&mid=<ma-du-harnais>&welt=ma");
+await weltPruefen(page);                           // code 3 si la page ne parle pas au monde bidon
+```
+
+L'ouverture d'un calque, et les trois corrections qu'il a fallu pour passer de 13 calques bancals à
+10 calques à 20/20 :
+
+```js
+const OVERLAY = '.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), '
+  + '[aria-modal="true"]:not([aria-hidden="true"]), .datei-vorschau-bg, .phc-voile, .kmo-voile, '
+  + '.k2-modal, .pa2-schleier, .tut-schleier, .nbell-panel';
+const SEL = '.macontent button, .macontent [role="button"], .macontent a[href], .mx-main button, header button';
+
+/** Recharge la page MA et attend sa barre d'onglets : chaque case repart d'un écran nu. */
+async function frisch(page) {
+  await page.goto(basis + "/?dev=ma&mid=<ma-du-harnais>&welt=ma");
+  await weltPruefen(page);
+  await page.waitForSelector('[data-anker^="ma-tab-"]', { state: "attached", timeout: 120000 });
+  await page.waitForTimeout(1200);
+}
+
+async function oeffneModale(page, m) {                       // m = {tab, nom, anker, klasse, texte}
+  await page.evaluate((v) => document.querySelector(`[data-anker="ma-tab-${v}"]`)?.click(), m.tab);
+  await page.waitForTimeout(900);
+  // (a) l'ouvreur se cherche sur TOUT le document, par ancre d'abord : elle survit au changement de
+  //     gabarit, alors qu'un ouvreur cherché dans .macontent/header disparaît quand l'en-tête passe
+  //     dans .mx-side au-dessus de 1024 px ; puis par classe, puis par libellé.
+  const chercher = ([sel, anker, klasse, texte]) => { /* … même règle … */ };
+  // (b) il peut arriver APRÈS le premier rendu : on l'attend jusqu'à 6 s au lieu d'une pause fixe.
+  const args = [SEL, m.anker || "", m.klasse || "", m.texte || ""];
+  for (let i = 0; i < 12 && !(await page.evaluate(chercher, args)); i++) await page.waitForTimeout(500);
+  const ok = await page.evaluate(/* clic sur l'élément trouvé */, args);
+  if (!ok) throw new Error("ouvreur introuvable");
+  await page.waitForTimeout(900);
+  // (c) ouvert seulement si .on / .modal-bg / [aria-modal] ET plus de 80 px de haut.
+  const da = await page.evaluate((o) => [...document.querySelectorAll(o)]
+    .some((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && r.height > 80; }), OVERLAY);
+  if (!da) throw new Error("calque non peint");
+}
+// par thème et par passe (tactile ≤ 1180 / souris au-delà), pour chaque calque et chaque largeur :
+//   setViewportSize → frisch(page) → oeffneModale → window.__cls = 0 → messen → une ligne
+//   {profil:"ma", theme, view:`${tab}⧉${nom}`, pfad, breite, touch, cls, ...mes}
+// une largeur en erreur s'écrit quand même, avec sa raison : la couverture reste prouvée.
+```
+
+Les trois corrections, et ce qu'elles ont donné : (a) ancre sur tout le document → `chat⧉antraege-belege`
+et `stunden⧉glocke` passent de 6/20 et 0/20 à 20/20 ; (b) attente de l'ouvreur → `material⧉stueck-detail`
+passe de 11/20 à 20/20 ; (c) `.on` + hauteur > 80 px → fin des faux « ouvert » sur `.mx-sheet.mx-q-blatt`,
+que `maDesign2/Blatt.jsx:43` monte en permanence (13 px fermé).
+
+### Le détecteur de calque (diff pour les 4 autres pilotes)
+
+```diff
+-const OVERLAY = '.modal-bg, [role="dialog"], [aria-modal="true"], .blatt, .tiroir, .sheet, .drawer, .mx-blatt';
++const OVERLAY = '.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), '
++  + '[aria-modal="true"]:not([aria-hidden="true"]), .datei-vorschau-bg, .phc-voile, .kmo-voile, '
++  + '.k2-modal, .pa2-schleier, .tut-schleier, .nbell-panel';
+-    .some((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && r.height > 40; })
++    .some((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && r.height > 80; })
+```
+
+## Masquage et porte
+
+`masquer.mjs` (scratchpad, non commité) tire 76 formes de `src/lib/demoData.js` **de l'arbre mesuré**
+(collègues, prénoms et noms séparés, lieux, fichiers), remplace par « [masqué] » dans `selecteur` et
+`mesure`, vide les textes cités des écrans de paie, puis **refuse le fichier (code 4)** s'il reste une
+forme. Dernier passage : 20 remplacements, porte verte. Le masquage se fait **après** chaque agrégation,
+jamais avant : régénérer `ma.json` réintroduit les textes.
+
 ## POINT D'ARRÊT
 
-**En attente du feu vert navigateur** (garde d'A.chef-lib + feu vert de M3.chef-css). Aucun navigateur,
-aucun vite, aucun vitest, aucun build lancé depuis 06:29Z — `ps` vide, vérifié.
+**Poste terminé.** Mesure seule, aucune correction de source. Livré sur `m3/audit-ma-1111` :
+`docs/audit-css-1111/ma.json` (320 cases, chacune présente), `docs/audit-css-1111/ma-RESUME.md`, ce rapport.
+Rien d'autre n'est commité (ni scripts, ni sources, ni photos).
 
-**Masquage contrôlé** : aucune des 39 formes de `src/lib/demoData.js` (collègues, lieux, fichiers)
-n'apparaît dans `ma.json`, le résumé, le RAPPORT ni les `.jsonl` bruts — 0 occurrence, `grep -F -f` sur
-toutes les formes. Attendu : les seuls défauts retenus sont des `var-non-definie`, qui ne portent que des
-sélecteurs CSS. Le masquage sera à faire sur les modales, qui relèveront du texte de page.
-
-Fait et poussé : base d'audit, sonde complète (140/140, 0 erreur, 0 manquante), `docs/audit-css-1111/ma.json`,
-`docs/audit-css-1111/ma-RESUME.md`, repérage des 10 modales, contrôle à l'œil des 7 écrans, les trois pilotes.
-
-Préparé **sans navigateur** depuis l'arrêt : la liste des 13 modales établie DANS LE CODE
-(`role="dialog" aria-modal="true"` des modules `ma-*`, `maB3`, `maTeamB1/B2`, `maDesign2`, `material`),
-avec ouvreur, calque attendu et fichier:ligne — elle est dans `ma-RESUME.md` et dans `liste-modales.json`
-(scratchpad, non commité) ; la correction du détecteur de calque (diff plus haut) ; et le passage des trois pilotes sur `abri.mjs`.
-
-Au feu vert, dans cet ordre :
-1. `pilote-modale.mjs` sur les 13 modales (10 largeurs × 2 thèmes = 260 cases), même `.jsonl` ;
-2. rejouer les cases en erreur par `--views` jusqu'à 0 erreur et 0 manquante ;
-3. vérifier à l'œil `--st-err` sur `.cak-ic.ton-kraftstoff` (couleur réellement peinte) ;
-4. agréger **`ma-ecrans.jsonl`** (le premier balayage SANS les lignes `view="profil"`, déjà filtré) **et**
-   `ma-2.jsonl` : `audit-json.mjs --racine $S/audit ma docs/audit-css-1111/ma.json $S/ma-ecrans.jsonl $S/ma-2.jsonl` ;
-5. compléter `ma-RESUME.md` (couverture et défauts, modales comprises) ; retirer le mot « À VÉRIFIER »
-   d'un défaut seulement une fois sa photo prise ;
-6. RENDU à M3.chef-css (session + bus) : branche, tête, base `e5cf6541b9`, couverture en chiffres nus,
-   défauts par critère, écrans/onglets/modales comptés, durée, « dont WebSocket : 0 », aucun diff de sonde.
+Ce qu'un successeur reprendrait, s'il fallait aller plus loin : les 4 calques écartés au § « Calques
+écartés » (ils demandent un état de démo différent, pas un outil différent), et la vérification à l'œil des
+défauts au-delà des 10 plus répandus.
