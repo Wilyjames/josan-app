@@ -1,4 +1,4 @@
-# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 15:24Z
+# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 15:53Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -217,3 +217,9 @@
 - M2 pose : staging + sondes → build et déploiement → prod + sondes → 3 URL → err24.
 - T47 m1/ba-11-t47-1112 @17b84586b9 vérifié pour le 35 (11 commits Claude/noreply tolérés, 0 sig, 0 modèle, merge propre).
 - Prochaine étape : file ordonnée du 35 → t34-a, en local sur c502a3e5b3.
+
+## 15:53Z
+- 34 : M2 a vérifié le GO sur origin ; la pose attend le OUI du PROPRIÉTAIRE (demandé par M2). Prod toujours ed7fbec01e. Sonde tenue prête : docs/a-mig-34/sondes-34.sql @b362cf194.
+- 35 phase 1 (t34-a, local, rien poussé) : wagons 1 outils v2 → f8fd13909a ; 2 charge-rouges → c538fb6c49 (assertion ms → appels comptés, 18 → 18, ACCEPTÉ) ; 3 supabase-repli → 1dcc29f3a3 ; 4 garde /rest/v1/ → 41ec31ad7d (--theirs déclaré : il contient la garde notif-anon ; témoin app_config prouvé, rest-ohne-sitzung.test.js:48-52). Écart t34-a : une fusion pendant les lecteurs, passage jeté et rejoué.
+- FILE-35 demandée à A.mig (…8d3f). Actes M1 à inclure (OUI M2) : c-eventlog ⑤ +418540 ; w4-reihenfolge NACH_32 +418550 +418600 ; plus trg_15c (T11, ba-12) et trg_14 (G20, ba-15), dans l'acte UNIQUE mesuré au montage.
+- Tri josan-f5 répondu (…m7v0).
