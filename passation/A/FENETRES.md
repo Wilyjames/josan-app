@@ -23,3 +23,9 @@ Une fenêtre archivée ne reçoit plus de message. Son chef (A.chef-lib ou A.che
 - M1 : 9 fenêtres (ba-01, ba-02, ba-04, ba-05, ba-11, ba-12, ba-13, ba-14, ba-15). File T01–T11, T42, T47, T48, T49, T51 (Nachtrag-Tracker, M1 fait tout), H-MAT-VERLUST (au 34). Réserve de numéros 418510-418590.
 - M2 : 12 actives (chef-preuves, chef-serveur-2, smart-f1…f4, josan-f5, reste-partiel, reste-non-fait, fautes-app, fautes-serveur, t-urgent, t-serveur) ; chef-profils-2 au FEU VERT sous conditions. SMART 420500-420990, M2 431100-431190.
 - M3 : chef-css, chef-perf, audit-dispo, audit-buero, audit-admin ; audit-gf ARRÊTÉE pour faute (elle le reste). Réserve 432100-432190.
+
+## Archivages (ordre du propriétaire 18:17Z : fenêtre sans travail = archivée)
+- 18:19Z ARCHIVÉE M2.smart-f2 (session_01CJuqpkuXM4MvREcynVsDZc) — têtes poussées ; plan Q6 sur le bus (…tj7v), à reprendre au 36.
+- 18:19Z ARCHIVÉE M2.u-app3-a (session_01CJuqppAhk25zjnpFCGfUNU) — fzteam2 @e88cab1776 rendu (36) ; jetons rendus ; rejeu des 2 bancs passé à u-app1-a.
+- reste-non-fait : archivage refusé par l'outil ; nouveau lot donné (abschluss-ln-box, 36), donc gardé.
+- Prévus : smart-f1 au gel (~19:45Z) ; smart-f3 dès sa confirmation ; chef-serveur-2 après le staging du permis ; t-serveur après le contrôle de l'express ; t34-a, chef-train-a et mig-a après la pose et l'express.
