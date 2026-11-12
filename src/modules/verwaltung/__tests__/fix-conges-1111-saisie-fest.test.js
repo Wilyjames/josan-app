@@ -72,7 +72,7 @@ describe("fix congés · ① la saisie égale au défaut reste un nombre", () =>
     EIN();
     expect(anspruchZumSpeichern(24, 24)).toBe(24);
     expect(anspruchZumSpeichern("", 24)).toBe("");
-    expect(anspruchHinweis(MA)).toBe("Leer = aus Vertrag (24)");
+    expect(anspruchHinweis(MA)).toBe("Leer = nicht erfasst (kein Wert aus dem Vertrag)");   // RÉÉCRITURE DÉCLARÉE (décision 12.11) : sous EIN le contrat ne donne plus de défaut — était « Leer = aus Vertrag (24) »
   });
 
   it("EIN : un \"\" déjà au compte n'est pas réécrit par une réservation ni par un storno", async () => {

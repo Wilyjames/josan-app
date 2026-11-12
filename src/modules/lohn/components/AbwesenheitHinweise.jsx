@@ -7,7 +7,7 @@
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
-import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
+import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js"; import { urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../../verwaltung/urlaubSaisieFest.js";   // « nicht erfasst » (12.11)
 import { krankAbSiebterWoche, urlaubKuerzungUnbezahlt } from "../abwesenheitHinweise.js";
 import { urlaubUnbezahlt } from "../../abwesenheit/regeln.js";
 import { gleicherName } from "../../../lib/format.js";
@@ -27,9 +27,9 @@ export default function AbwesenheitHinweise({ antraege = null, sd = null, monat,
     for (const ma of (sd && sd.mitarbeiter) || []) {
       if (!(antraege || []).some((a) => urlaubUnbezahlt(a) && gleicherName(a.name, ma.name))) continue;
       const roh = ma.urlaubTage;
-      const anspruch = roh == null || String(roh).trim() === "" ? urlaubsAnspruchStandard(ma) : +roh;
+      const anspruch = roh == null || String(roh).trim() === "" ? (urlaubSaisieFestAn() ? urlaubAnspruchStandardFest(ma) : urlaubsAnspruchStandard(ma)) : +roh;   // EIN : rien saisi = null — aucun 24/12 du contrat
       const k = urlaubKuerzungUnbezahlt({ antraege, name: ma.name, jahr, anspruch });
-      if (k.kuerzung > 0) out.push({ name: ma.name, ...k });
+      if (k.kuerzung > 0 || (k.anspruch == null && k.tage > 0 && urlaubSaisieFestAn())) out.push({ name: ma.name, ...k });   // EIN : droit non saisi → la ligne dit « nicht erfasst », rien n'est compté
     }
     return out;
   }, [antraege, sd, monat]);
@@ -42,7 +42,7 @@ export default function AbwesenheitHinweise({ antraege = null, sd = null, monat,
         </div>))}
       {kuerzung.map((k) => (
         <div key={"u" + k.name} data-anker="lohn-urlaub-kuerzung-unbezahlt" data-id={k.name}>
-          ℹ <b>{k.name}</b> · {tt(UNBEZAHLT_KUERZUNG_TEXT)}: {k.tage} {tt("Werktage")} → −{zahl(k.kuerzung)} {tt("Tage")} ({zahl(k.anspruchNachher)} {tt("statt")} {zahl(k.anspruch)})
+          ℹ <b>{k.name}</b> · {tt(UNBEZAHLT_KUERZUNG_TEXT)}: {k.tage} {tt("Werktage")} → {k.anspruch == null ? <span data-anker="lohn-urlaub-anspruch-nicht-erfasst">{tt("Urlaubsanspruch")} {tt(URLAUB_NICHT_ERFASST)}</span> : <>−{zahl(k.kuerzung)} {tt("Tage")} ({zahl(k.anspruchNachher)} {tt("statt")} {zahl(k.anspruch)})</>}
         </div>))}
     </div>
   );

@@ -54,3 +54,25 @@ export async function urlaubAnspruchAusFiche(maId, urlaubTage, akteur = null) {
     basis: { anspruch: k.anspruch ?? "", genommen: +k.genommen || 0, uebertrag: +k.uebertrag || 0 },
   }, akteur);
 }
+
+// ============================================================
+//  12.11.2026 · DÉCISION DU PROPRIÉTAIRE — « NICHT ERFASST ». Sous EIN, quand
+//  rien n'est saisi, le droit s'affiche « nicht erfasst » et le reste « — » :
+//  plus de 24/12 tiré du contrat par défaut, et rien n'est compté. AUS = prod.
+//  Saisi = le droit du compte (`urlaubKonto.anspruch`) ou « Urlaub/J. » de la
+//  fiche (`ma.urlaubTage`). Le contrat n'est pas une saisie.
+//  Banc : verwaltung/__tests__/banc-conges-1111-nicht-erfasst.test.js.
+// ============================================================
+import { urlaubsAnspruchStandard } from "../../lib/vertrag.js";
+
+/** Le mot affiché (Verwaltung, Büro, B5, App) — toujours par `tt(…)`. */
+export const URLAUB_NICHT_ERFASST = "nicht erfasst";
+
+/** Le « standard » que les écrans passent à urlaubAnspruchAnzeige /
+ *  urlaubRestAnzeige / urlaubGenehmigungVorschau. AUS : `urlaubsAnspruchStandard`
+ *  (Urlaub/J., sinon Vollzeit 24 · Teilzeit 12). EIN : la saisie « Urlaub/J. »
+ *  seule — `null` sans saisie, jamais le contrat. */
+export function urlaubAnspruchStandardFest(ma) {
+  if (!urlaubSaisieFestAn()) return urlaubsAnspruchStandard(ma);
+  return urlaubsAnspruchStandard({ urlaubTage: ma ? ma.urlaubTage : null });
+}

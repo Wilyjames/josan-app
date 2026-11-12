@@ -64,7 +64,7 @@ import { kalenderVorschlag, ausnahmeSetzen, eintraegeAus } from "../../lohn/buer
 import { bueroRepository } from "../../lohn/buero.js";
 import { halbtageVerbuchen } from "../../lohn/bueroUrlaubHalbtag.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
-import { URLAUB_SAISIE_FEST_SCHALTER, urlaubSaisieFestAn } from "../urlaubSaisieFest.js";
+import { URLAUB_SAISIE_FEST_SCHALTER, urlaubSaisieFestAn, urlaubAnspruchStandardFest } from "../urlaubSaisieFest.js";   // 12.11 « nicht erfasst » : les écrans passent par urlaubAnspruchStandardFest (AUS = urlaubsAnspruchStandard)
 
 // Horloge tenue : le banc est daté du 11.11.2026, il ne doit pas rougir au 01.01.2027.
 beforeAll(() => { vi.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] }); });
@@ -108,7 +108,7 @@ async function formularSpeichern(eingabeAnspruch, wer = VERWALTUNG) {
   setVerlaufAkteur(wer);
   const jahr = new Date().getFullYear();
   const k = (await kontoLesen()) || { anspruch: "", genommen: "", uebertrag: "", jahr };
-  const std = urlaubsAnspruchStandard(MA);
+  const std = urlaubAnspruchStandardFest(MA);
   const entwurf = { anspruch: eingabeAnspruch, genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "",
     jahr: k.jahr || jahr, std,
     basis: { anspruch: k.anspruch ?? "", genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "" } };
@@ -165,12 +165,12 @@ const SCHIRME = {
   // VerwaltungBereich.jsx:2059-2082 — le tableau général (replie la poche en lecture).
   "Verwaltung (tableau)": (kRoh, f) => {
     const now = new Date(); const k = urlaubKontoAnzeige(kRoh, now).konto;
-    const std = urlaubsAnspruchStandard(MA);
+    const std = urlaubAnspruchStandardFest(MA);
     return zeile(urlaubAnspruchAnzeige(k, std), urlaubRestAnzeige(k, now, std, belegtFuer(k, f)));
   },
   // VerwaltungBereich.jsx:1953-1989 — la fiche (dossier) d'UN Mitarbeiter.
   "fiche MA (dossier Verwaltung)": (k, f) => {
-    const now = new Date(); const std = urlaubsAnspruchStandard(MA);
+    const now = new Date(); const std = urlaubAnspruchStandardFest(MA);
     return zeile(urlaubAnspruchAnzeige(k, std), urlaubRestAnzeige(k, now, std, belegtFuer(k, f)));
   },
   // roles.js:354 — Lohn ouvre la MÊME vue « urlaubverw » : même tableau.
@@ -178,13 +178,13 @@ const SCHIRME = {
   // maDesign2/stunden/Stunden.jsx:197-207 — l'app MA (MQ2.stunden = true).
   "app MA (Stunden)": (kRoh, f) => {
     const now = new Date(); const konto = urlaubKontoAnzeige(kRoh, now).konto;
-    const std = urlaubsAnspruchStandard(MA || {});
+    const std = urlaubAnspruchStandardFest(MA || {});
     return zeile(urlaubAnspruchAnzeige(konto, std), urlaubRestAnzeige(konto, now, std, belegtFuer(konto, f)));
   },
   // legacy/App.jsx:21328-21346 — MaStunden, l'écran de repli de l'app MA.
   "app MA ancienne (MaStunden)": (kRoh, f) => {
     const now = new Date(); const konto = urlaubKontoAnzeige(kRoh, now).konto;
-    const std = urlaubsAnspruchStandard(MA || {});
+    const std = urlaubAnspruchStandardFest(MA || {});
     return zeile(urlaubAnspruchAnzeige(konto, std), urlaubRestAnzeige(konto, now, std, belegtFuer(konto, f)));
   },
 };
@@ -250,7 +250,7 @@ for (const MODUS of ["AUS", "EIN"]) {
         await formularSpeichern(24, VERWALTUNG);
         const k = await kontoLesen();
         const v = urlaubGenehmigungVorschau({ antrag: antrag("eingereicht"), konto: k,
-          standard: urlaubsAnspruchStandard(MA), feiertage: feiertageZeitraum(SD, VON, BIS),
+          standard: urlaubAnspruchStandardFest(MA), feiertage: feiertageZeitraum(SD, VON, BIS),
           belegtDurch: belegtFuer(k, { antraege: [antrag("eingereicht")] }) });
         expect({ vorher: v.vorher, tage: v.tage, nachher: v.nachher }).toEqual({ vorher: 24, tage: 2, nachher: 22 });
       });
@@ -335,9 +335,10 @@ for (const MODUS of ["AUS", "EIN"]) {
         expect(await partout()).toEqual(MODUS === "AUS" ? ueberall(12, 12) : ueberall(24, 24));
       });
 
-      it("rien saisi, Eintritt au 01.07 : le défaut du contrat n'est pas proratisé (Vollzeit 24)", async () => {
-        neuerMa({ eintritt: "2026-07-01" });
-        expect(await partout()).toEqual(ueberall(24, 24));
+      it(MODUS === "AUS" ? "rien saisi, Eintritt au 01.07 : le défaut du contrat n'est pas proratisé (Vollzeit 24)"
+        : "EIN (décision 12.11) : rien saisi, Eintritt au 01.07 → « nicht erfasst » / « — » partout, aucun 24 du contrat", async () => {   // RÉÉCRITURE DÉCLARÉE : sous EIN l'attente était 24/24
+        neuerMa({ eintritt: "2026-07-01" }); expect(urlaubAnspruchStandardFest(MA)).toBe(MODUS === "AUS" ? urlaubsAnspruchStandard(MA) : null);
+        expect(await partout()).toEqual(MODUS === "AUS" ? ueberall(24, 24) : ueberall(null, null));
       });
 
       it("une absence « Unbezahlt frei » ne réduit ni le droit ni le reste sur les quatre écrans", async () => {

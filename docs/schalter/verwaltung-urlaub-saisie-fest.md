@@ -19,8 +19,8 @@ Warum ein Datum NEU: `zugeordnetAm` des Kontos bewegt sich bei jeder Buchung (Ve
 ## Was nicht angefasst wird
 
 - Bestehende `""` im Konto bleiben `""` — keine Migration, nichts wird erfunden.
-- Der Standard 24/12, wenn nichts eingegeben ist (Entscheidung n°64).
-- Der Hinweis „Urlaubsanspruch anteilig gekürzt“ im Lohn-Monat (Entscheidung B5).
+- Bei AUS: der Standard 24/12, wenn nichts eingegeben ist (Entscheidung n°64). Bei EIN gilt seit 12.11 „nicht erfasst“ (Abschnitt unten).
+- Bei AUS: der Hinweis „Urlaubsanspruch anteilig gekürzt“ im Lohn-Monat (Entscheidung B5). Bei EIN: siehe unten.
 
 ## Grenzen (bekannt)
 
@@ -47,3 +47,16 @@ npx vitest run src/modules/verwaltung/__tests__/fix-conges-1111-saisie-fest.test
 ```
 
 Jeder Block setzt den echten Schalter (`_readFromFuerBank`) und prüft, dass er so gelesen wird. Die drei Fehler der Prod stehen im Block [AUS] als « AUS : comportement prod (faute connue) » (12 · 24 · 22), im Block [EIN] als Regel (24 · 23,5 · 24).
+
+## 12.11.2026 — „nicht erfasst“ (Entscheidung des Inhabers)
+
+Bei EIN: ist nichts eingegeben (weder `urlaubKonto.anspruch` noch „Urlaub/J.“ der Fiche), zeigt jeder Schirm den Anspruch **„nicht erfasst“** und den Rest **„—“**. Kein 24/12 mehr aus dem Vertrag, und nichts wird gerechnet (kein Rest, keine Tage von einem Standard abgezogen). Bei AUS: Prod, unverändert.
+
+- Ein Wort, eine Konstante: `URLAUB_NICHT_ERFASST` (`urlaubSaisieFest.js`), immer über `tt(…)`.
+- Ein Standard für alle Schirme: `urlaubAnspruchStandardFest(ma)` — AUS = `urlaubsAnspruchStandard(ma)`; EIN = nur „Urlaub/J.“, sonst `null`.
+- Schirme: Verwaltung (Tabelle, Dossier, Formular-Hinweis und Platzhalter, Kopf-Hinweis), Büro-Personal (Spalte und Feld „Urlaub/J.“), App MA (`maDesign2/stunden/Stunden.jsx`), Antragskarte (`useUrlaubVorschau.js` → „Rest unbekannt“), B5 im Lohn-Monat (`AbwesenheitHinweise.jsx`: „… N Werktage → Urlaubsanspruch nicht erfasst“, keine Kürzung aus dem Vertrag).
+- `src/legacy/App.jsx` (Stammdaten-Spalte, MaStunden) liegt bei A.u-app1.
+
+```
+npx vitest run src/modules/verwaltung/__tests__/banc-conges-1111-nicht-erfasst.test.js
+```
