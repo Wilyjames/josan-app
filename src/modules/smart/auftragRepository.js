@@ -20,7 +20,7 @@
 //  RIEN NE SE PERD, RIEN NE PASSE D'UN COMPTE À L'AUTRE :
 //   · la copie de l'appareil est rangée PAR COMPTE (`<clef>@konto:<id>`) ;
 //   · deux appareils qui écrivent en même temps : le serveur refuse le
-//     second (40001, `stand` périmé), on relit, on FUSIONNE, on réécrit ;
+//     second (PT409 depuis 420800 ; 40001 avant — `stand` périmé), on relit, on FUSIONNE, on réécrit ;
 //   · la fusion est une union (un ordre soldé ne redevient jamais ouvert) ;
 //   · la vieille liste de l'appareil (clef sans compte) n'est reprise
 //     qu'UNE fois, par le premier compte qui l'ouvre avec EIN (marque
@@ -127,7 +127,7 @@ export function kontoSpeicher({ lokal, rpc, konto, melden = () => {} } = {}) {
           const r = await rpc("smart_konto_schreiben", { p_art: art, p_wert: neu, p_stand: stand[art] });
           stand[art] = Number(r && r.stand) || 0;
         } catch (e) {
-          if (e && e.code === "40001") continue;         // un autre appareil a écrit : relire, fusionner
+          if (e && (e.code === "PT409" || e.code === "40001")) continue;   // un autre appareil a écrit : relire, fusionner (PT409 depuis 20261112420800, règle CPU 21.10 ; 40001 = serveur d'avant)
           throw e;
         }
       }
