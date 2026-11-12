@@ -1,8 +1,10 @@
-# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 10:13Z (passation à M2)
+# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 10:39Z (passation à M2 ; M2 coordinateur en chef)
 ## Rôle et fichiers dont je suis le seul auteur
 2e fenêtre App.jsx (chef : A.chef-uniques). Remplacements seuls dans src/legacy/App.jsx (wc 22520 ; styles 21440 ; roles 1901).
 Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3-f-1111/, u-app3-g-1111/, u-app3-h-1111/, u-app3-archiv-1112/ ; RAPPORT-a-u-app3-*.md ; docs/schalter/lohn-ma-uuid-eindeutig-app.md.
 ## FAIT aujourd'hui
+- T51 W1 a/u-app3-t51w1-1112 @1f3e342e65 (prod 41e9dfc9f7 + m1/t51-w1-1112 @acd5e5c2ce, +16/-0) : FAUTE F1-F6 de M1.ba-14 posée (l.620, 6525, 6531, 10284, 11933, 11942), wc 22520, eslint 0 erreur. Banc u-app3-t51w1-1112 : 7 rouges / 10 avant, 10/10 après. 209 lecteurs sans navigateur verts. Interrupteur projekte:nachtrag_tracker (fiche de M1). RENDU 10:39Z (bus …jiv5), POINT D'ARRÊT.
+- FICHE 10 points à « A » (bus …sbu2, 10:24Z).
 - Bancs navigateur (ordre retiré à 10:10Z) : 09:53Z–10:10Z sur la prod 41e9dfc9f7 (worktree fus détaché), garde 6dfaaf9adb, env -u ×6, SANS le piège de M2. Lots 0 à 2 joués (57 fichiers), lot 3 tué. 1 rouge, P027-5 (connu de la prod). 0 tentative Supabase relevée ; un appel Google de Chromium n'aurait pas été vu. STOP 10:10:54Z, dist/ supprimés. Logs : scratchpad/nav/.
 - Charge (diagnostic, prod 0ff68935e1) : r35 « Matrix = Code » (calcul de la matrice à la collecte) et r1-nachzug-szenen ② (une mémoire par porte), 25,8 s → 5,9 s, 0 rouge / 49, expect et délais inchangés. Hors App.jsx : FAUTE + patch au chef (bus …s4jj), patch dans scratchpad/FAUTE-charge-r35-r1nachzug.patch.
 - SONDE pré-fusion du 34 (locale, non poussée) : a/u-app3-prefusion34-1112 @4691961429, dans le worktree scratchpad/fus. 1 conflit (App.jsx:11214-11215, perfplan × h, union). 1264 lecteurs : seul rouge, mon banc g, corrigé. Rendu 09:18Z (bus …vq67).
@@ -14,19 +16,21 @@ Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3
 - g a/u-app3-g-1111 @797de48837 — 477-7.3 kontoId dans 4 kontext + ein.relais, sur 33a (l-refus-8). 609/609. PAS rendu (voir J'ATTENDS).
 - Avant : wagon 7 @b3bcb45c76, b @26d529dc2f, d @98336c0623, marge @104d431ce2 (rendus).
 ## EN COURS
-- Rien d'actif. Aucun banc ne tourne, aucun navigateur, dist/ supprimé à la reprise (10:13Z). J'attends la prochaine tâche du chef.
-- Branches poussées (têtes vérifiées sur origin à 10:13Z) : 1111 @b3bcb45c76 (wagon 7), b @26d529dc2f, c @838c19044a, d @98336c0623, e @d9e3283c89, f @0dbc1186ec, g @797de48837 (en attente), h @f5705af256, marge @104d431ce2, archiv-1112 @b5907b8f46 (en attente), t34t45-1112 @443ac5906f.
-- Livrés (rendus) : 7, b, c, d, e, f, h, marge, T34/T45, sonde pré-fusion, FAUTE de charge. En cours ou en attente : g, archiv.
+- T51 W1 rendu : j'attends le verdict du chef. Aucun banc ni navigateur actif.
+- Signalé pour M2 : parcours-082-1111/kasten-felder-nur-lesen.rouge.test.jsx (rouge dormant, hors règle) et 2 it.fails dans la prod (w4/luecke-g20, umzug-u6/d6-zeilen).
+- dist/ reconstruit par le hook à 10:21:59Z, supprimé à 10:39Z.
 
 ## À FAIRE ensuite
 1. (fait : T34/T45 rendu.) 2. Archivage : fusionner la branche d'A.chef-lib (plan.archivieren) et celle de M2 (droit serveur), puis RENDU. 3. g : RENDU quand les composants passent konto. 4. Plus tard : A#5, 025-F4, L27.
 
 ## J'ATTENDS
+- A.chef-uniques : verdict T51 W1 (depuis 10:39Z), et les FAUTES T51 suivantes.
 - A.chef-lib : `plan.archivieren` au catalogue (standard ["master"]) — décision (a) du chef 07:50Z. Et M2 : droit lu côté serveur à la place de 'administrator' (rollen-inventar-wache). Pour l'archivage.
 - Porteur (demandé à A par le chef, ~06:45Z) : AssistentFrage.jsx:534 et PlanungsPanel.jsx:283 passent `konto` à relaisVorschlagen. Pour g.
 - M1 : régénérer les artefacts de m1/ba-05-suite (kontrollen ①, leser-anker ⑬, liens ⑦⑨, carte echtzeit), routé par le chef depuis le RENDU de c 09:05Z.
 ## Pièges connus
 - NAVIGATEUR : plus jamais sous la seule garde. Seulement sous le lanceur-piège de M2 (CHROME_PATH=/opt/pw-browsers/chromium, guetteur IP prod), décision (b) de A à 09:31Z. Les bancs navigateur sont chez zero (A.chef-train).
+- Navigateur : s'il est un jour autorisé, ce sera seulement avec CHROME_PATH=/opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell, sous le lanceur-piège de M2, un fichier à la fois. Pour l'instant AUCUN (dernier avertissement).
 - La sonde pré-fusion a/u-app3-prefusion34-1112 est une branche LOCALE du worktree scratchpad/fus, à ne pas pousser ; fus est détaché sur 0ff68935e1.
 - Le hook .claude/hooks/session-start.sh reconstruit dist/ à chaque reprise, AVEC les clés prod : supprimer "${W:?}/dist" d'abord. Ne jamais construire dist/ (repli prod en dur dans src/supabase.js) : v10.oeil est un rouge attendu.
 - Navigateur seulement dans un arbre qui contient la garde 6dfaaf9adb (`git merge-base --is-ancestor 6dfaaf9adb HEAD`).
