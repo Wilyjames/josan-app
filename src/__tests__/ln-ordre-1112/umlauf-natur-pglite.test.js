@@ -1,5 +1,5 @@
 // ============================================================
-//  LN-ORDRE · UMLAUF-NATUR + W6 (20261112990100, numéro provisoire) — banc.
+//  LN-ORDRE · UMLAUF-NATUR (20261112432100) + W6 (20261112432110) — banc.
 //  Droits de PROD (daten/rollenrechte-prod-1112.json, paires rôle → permission).
 //  ① fuite v_umlauf : AUS = aujourd'hui ; EIN (dokumente:umlauf_natur) : refusée, part par part.
 //  ② W6 (ln:ordre_entscheid_ln) : sur un LN, Annehmen / Korrektur (manager) = droit « ln ».
@@ -15,8 +15,8 @@ import { r32Base, PROFILE } from "../w4/_r32.js";
 
 vi.mock("../../supabase.js", () => ({ supabase: null, IST_STAGING: false, UMGEBUNG: "test", sitzungOertlichSchliessen: () => {} }));
 
-const MIGF = "20261112990100_ln_ordre_umlauf_natur.sql";
-const MIG = `supabase/migrations/${MIGF}`;
+const MIGFS = ["20261112432100_ln_ordre_umlauf_natur.sql", "20261112432110_ln_ordre_w6_porte_ln.sql"];
+const MIGTEXT = () => MIGFS.map((f) => fs.readFileSync(`supabase/migrations/${f}`, "utf8")).join("\n");
 const PROD = JSON.parse(fs.readFileSync("src/__tests__/ln-ordre-1112/daten/rollenrechte-prod-1112.json", "utf8"));
 const ROLLE = { master: "administrator", chefin: "geschaeftsfuehrung", lnb: "ln_manager", material: "materialwirtschaft", qm: "qualitaetsmanagement" };
 const hatPerm = (d, perm) => PROD.zeilen.some(([r, p]) => r === (ROLLE[d] || d) && p === perm);
@@ -86,7 +86,7 @@ const ohnePerm = async (db, d, perm, fn) => {
 let db, roh;
 beforeAll(async () => {
   db = await r32Base(); await prodRechte(db);
-  roh = await r32Base({ ohne: [MIGF] }); await prodRechte(roh);
+  roh = await r32Base({ ohne: MIGFS }); await prodRechte(roh);
 }, 480000);
 
 describe("① fuite v_umlauf (dokumente:umlauf_natur)", () => {
@@ -175,12 +175,12 @@ describe("⑤ retour exact, anon, fonctions", () => {
   const fn = async (x) => (await x.query("select p.oid::regprocedure::text n, md5(p.prosrc) m from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' order by 1")).rows;
   it("aucune fonction changée ni ajoutée (md5 de prosrc identiques à la base sans la migration)", async () => {
     expect(await fn(db)).toEqual(await fn(roh));
-    const sql = fs.readFileSync(MIG, "utf8").replace(/--.*$/gm, "");
+    const sql = MIGTEXT().replace(/--.*$/gm, "");
     expect(sql).not.toMatch(/create\s+(or\s+replace\s+)?(function|trigger)/i);
   });
   it("rejouable : un second passage ne change rien", async () => {
     const vor = await regeln(db);
-    await db.exec(fs.readFileSync(MIG, "utf8"));
+    for (const f of MIGFS) await db.exec(fs.readFileSync(`supabase/migrations/${f}`, "utf8"));
     expect(await regeln(db)).toEqual(vor);
   });
   it("anon → 42501", async () => {
@@ -192,7 +192,7 @@ describe("⑤ retour exact, anon, fonctions", () => {
     expect(code).toBe("42501");
   });
   it("le ROLLBACK de la migration rend les règles exactes d'avant (md5)", async () => {
-    const rb = fs.readFileSync(MIG, "utf8").split("\n").filter((l) => l.startsWith("-- RB| ")).map((l) => l.slice(7));
+    const rb = MIGTEXT().split("\n").filter((l) => l.startsWith("-- RB| ")).map((l) => l.slice(7));
     const sql = rb.join("\n").split(";").map((s) => s.trim()).filter((s) => /^(update|delete)\s/i.test(s));
     expect(sql.length).toBe(3);
     for (const s of sql) await db.exec(s);

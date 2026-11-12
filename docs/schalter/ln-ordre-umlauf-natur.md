@@ -1,7 +1,7 @@
 # Schalter `read_from["dokumente:umlauf_natur"]` — Umlauf-Teile von state:dokumente : nur « korrektur_angefordert »
 
 M3.ln-ordre, 12.11.2026. Fuite de droits v_umlauf (VERDICT M2 …5wsq ; lecture chef-serveur-2 …caxc).
-Migration `20261112990100_ln_ordre_umlauf_natur.sql` (NUMÉRO PROVISOIRE, demandé à A.mig).
+Migrations `20261112432100_ln_ordre_umlauf_natur.sql` (①) puis `20261112432110_ln_ordre_w6_porte_ln.sql` (② W6) — numéros A.mig …grz4, train 36.
 Bank : `src/__tests__/ln-ordre-1112/umlauf-natur-pglite.test.js`.
 
 ## Was der Schalter tut

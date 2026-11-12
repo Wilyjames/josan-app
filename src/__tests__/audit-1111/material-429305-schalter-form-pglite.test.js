@@ -20,7 +20,7 @@ const PRUEF = "public.app_state_ma_pruefen(jsonb, jsonb, jsonb, text, text, json
 // Sur la branche du train 34, 429300 (dont ① porte la même greffe) est aussi dans le dossier : ①② la retirent du monde.
 // 12.11 (M3.ln-ordre) : les fichiers postérieurs qui POSENT la forme « schalter » sortent aussi du
 // constat « 429305 est inerte » (sans 429305 ils se taisent, avec elle ils posent leurs règles).
-const SCHALTER_NUTZER = ["20261112990100_ln_ordre_umlauf_natur.sql"].filter((f) => fs.existsSync(path.join(MIG, f)));
+const SCHALTER_NUTZER = ["20261112432100_ln_ordre_umlauf_natur.sql", "20261112432110_ln_ordre_w6_porte_ln.sql"].filter((f) => fs.existsSync(path.join(MIG, f)));
 const OHNE_C1 = fs.existsSync(path.join(MIG, "20261111429300_m2_material_ma_bewegungen_eng.sql")) ? ["20261111429300_m2_material_ma_bewegungen_eng.sql"] : [];
 
 async function welt(ohne) {
