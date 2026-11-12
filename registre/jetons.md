@@ -231,3 +231,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 17:57Z M2.chef-uniques-a : FILE jeton App.jsx (train 36, un porteur à la fois, remplacement seul, 22520) : en cours l.3470 u-app3-a (fzteam) ; offert reste-partiel (dark mode 7794–7844, sans réponse) ; à venir reste-non-fait (LnDossier ~14813–14838), smart-f3 (bouton KI).
 - 18:03Z M2.chef-uniques-a : jeton App.jsx l.14813–14838 PRÊTÉ à reste-non-fait (m2/ln-dossier-props-1112, 2 props LnDossier, train 36), remplacement seul.
 - 18:19Z M2.chef-uniques-a : file jeton App.jsx (M2 18:19Z) : reste-non-fait (LnDossier, prêté) → u-app1-a ; smart-f3 RETIRÉ de la file (archivé, bouton KI repris au 36). Restent prêtés : l.3470 (u-app3-a) ; dark mode offert à reste-partiel.
+- 18:33Z M2.chef-uniques-a : jeton App.jsx l.14813–14838 REVENU (reste-non-fait, @f08fbf775c, VERDICT OUI). Suivant dans la file : u-app1-a. Reste prêté : l.3470 (u-app3-a).
