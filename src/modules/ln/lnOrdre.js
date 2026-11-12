@@ -130,6 +130,21 @@ export function lnOrdreProfilAn() {
   try { return schalterAn(LN_ORDRE_PROFIL_SCHALTER) === true; } catch { return false; }
 }
 
+// ------------------------------------------------------------
+//  WAGON W7 — LA FEUILLE DU MODULE (D4). `read_from["ln:ordre_css"] = "an"`,
+//  AUS par défaut. À AN : l'écran porte `data-ln-css="an"`, et les règles de
+//  src/modules/ln/ln-ordre.css (toutes bornées à cet attribut) s'appliquent.
+//  Runbook : docs/schalter/ln-ordre-css.md.
+// ------------------------------------------------------------
+export const LN_ORDRE_CSS_SCHALTER = "ln:ordre_css";
+let CSS_ERZWUNGEN;
+/** Banc seulement : true/false force, null rend la main à la carte read_from. */
+export function lnOrdreCssSetzen(an) { CSS_ERZWUNGEN = an == null ? undefined : !!an; }
+export function lnOrdreCssAn() {
+  if (CSS_ERZWUNGEN !== undefined) return CSS_ERZWUNGEN;
+  try { return schalterAn(LN_ORDRE_CSS_SCHALTER) === true; } catch { return false; }
+}
+
 /** Les quatre groupes. Même forme que LN_BEREICHE (LnBereiche.jsx les lit tels quels). */
 export const LN_ORDRE_GRUPPEN = Object.freeze([
   { id: "zutun", icon: "inbox", ic: "📥", titel: "Zu tun",
