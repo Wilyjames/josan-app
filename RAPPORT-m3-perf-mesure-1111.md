@@ -81,3 +81,15 @@ Suite de M3.chef-perf : VERDICTS de A ; à chaque fonte, remesure de l'écran su
 ## RÈGLE NAVIGATEUR (M3, 12.11 …8eg9) — appliquée
 Clés Supabase bidon au build (URL/KEY STAGING = bank.supabase.co, PRODUKTION et VITE_SUPABASE_URL = http://127.0.0.1:9 / bidon), toute requête non locale coupée (route → abort, compteur `fremd`), tout WebSocket intercepté (routeWebSocket), et garde : le banc refuse de servir un build qui porte un hôte Supabase réel.
 Constat honnête : les builds du 11.11 (21:52–23:25Z) avaient la vraie URL PROD dans le bundle (prise dans l'environnement de la machine) ; elle n'a jamais servi : l'app tournait sous bank.staging.localhost (config staging = bank.supabase.co), `fremd` = 0 sur les 30 courses, WebSocket interceptés. Builds effacés le 12.11 ~06:15Z. Aucun navigateur lancé par M3.chef-perf ni ses fenêtres après 04:25Z.
+
+## FEU VERT NAVIGATEUR (A …dtsn / M3 …8swk), 12.11 06:47–06:55Z — preuves
+Arbres de test LOCAUX (garde fusionnée, jamais poussée) ; env -u VITE_SUPABASE_* + bidon ; un fichier à la fois.
+- prod 8ccb1e3112 + garde = 6dfaaf9adb : `git merge-base --is-ancestor 6dfaaf9adb HEAD && echo GARDE-OK` → GARDE-OK 6dfaaf9adb
+- m3/perf-team-1111 + garde → GARDE-OK 3d67c9de4c
+- m3/perf-stamm-1111 + garde → GARDE-OK a0b9cacdd2 ; + FAUTE perf-stamm-01 → GARDE-OK ec8185ea93
+- m3/perf-rendu-1111 + garde → GARDE-OK 6f26bd3411
+Résultats :
+- p047-team-schirm-browser : prod+garde 1 rouge (①) / 2 ; perf-team+garde 1 rouge (①) / 2, même message. → rouge PRÉEXISTANT en prod, pas causé par le wagon. Cause : à l'ouverture de Team (bureau 1366×768, Verwaltung), `[data-anker=team.rail.chats]` est dans le DOM, aria-current, mais caché pendant 30 s au premier passage ; vu au second.
+- stamm-oeffnen-browser : wagon seul 5 rouges / 9 (le banc mesure la FAUTE App.jsx) ; wagon + FAUTE perf-stamm-01 : 9/9. → banc de FAUTE ; il voyage déjà avec elle sur a/chef-uniques-perfstamm-1111 (qui contient le wagon).
+- perf-rendu-1111-zentraleband-browser : 2/2.
+Aucun processus chrome restant après chaque course.
