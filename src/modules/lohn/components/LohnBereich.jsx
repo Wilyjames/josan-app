@@ -20,7 +20,7 @@ import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIko
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte } from "../../../data/backendFlag.js"; // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
 import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Wilfrid 09.11.2026)
 import { clean, euroTausend as euro, fmtH, gleicherName, namensSchluessel, rund2 } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum } from "../../../lib/dates.js";
@@ -2775,7 +2775,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           </>}
           <button className={seg === "buero" ? "on" : ""} onClick={() => setSeg("buero")}>{tt("Büro")}</button>
           {!nurSuivi && <>
-            <button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
+            {lohnPostfachAn(readFromKarte()) && <button className={seg === "postfach" ? "on" : ""} data-anker="lohn.reiter-postfach" onClick={() => setSeg("postfach")}>📥 {tt("Postfach")}</button>}<button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
             <button className={seg === "klaerung" ? "on" : ""} onClick={() => setSeg("klaerung")}>{tt("Klärung")}</button>
             <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button> <button className={seg === "azk" ? "on" : ""} onClick={() => setSeg("azk")} data-testid="lohn-azk-einstellungen-tab">{tt("AZK-Einstellungen")}</button>
           </>}
@@ -2798,7 +2798,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           finissent toujours par ne plus dire pareil. */}
       {seg === "abzuege" && <LohnabzuegeTab bearbeiter={abzugBearbeiter(wer)} toast={toast} suche={suche}
         einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} befund={befund} kategorienJeMaFuer={kategorienJeMaFuer} sonderfaelle={sonderfaelle} />}
-      {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
+      {seg === "postfach" && !nurSuivi && lohnPostfachAn(readFromKarte()) && <LohnPostfach onSeg={setSeg} />}{seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
       {/* BEFUND LNS-005 : le régime VMA passe par une PORTE gardée — l'onglet
           lui donne donc le profil de la session, comme les boutons d'export. */}
       {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} drole={drole} goto={goto} />}{seg === "azk" && <AzkEinstellungen sd={sd} toast={toast} drole={drole} />}{seg === "azk" && <AzkModusJeMa sd={sd} setStammdaten={setStammdaten} toast={toast} drole={drole} />}{/* 30.10.2026 · K1-AZK : les réglages de l'AZK, « gültig ab », par le Lohnmanager (porte : lohn/azkEinstellungen.js). */}

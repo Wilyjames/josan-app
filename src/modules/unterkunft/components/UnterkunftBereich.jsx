@@ -9,7 +9,7 @@
 //  🏠 vit dans l'Einsatztabelle (App.jsx), le bloc « Meine Unterkunft »
 //  chez le Mitarbeiter (sans finances).
 // ============================================================
-import { useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { unterkunftSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L3 */ import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { UK_BEREICHE, UK_REITER_LABEL } from "../ukBereiche.js";
+import { useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { unterkunftSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L3 */ import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { UK_BEREICHE, UK_REITER_LABEL } from "../ukBereiche.js"; import UnterkunftPostfach from "./UnterkunftPostfach.jsx"; import { ukPostfachAn } from "../unterkunftPostfach.js"; import { readFromKarte } from "../../../data/backendFlag.js"; // M2.reste-non-fait 12.11 : Wortlaut 525 Unterkunft-Postfach (collé)
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { unterkunftRepository, unterkunftZuordnungRepository,
@@ -294,7 +294,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
             d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché où
             l'on atterrit, parce que déplacer un atterrissage sans le dire
             ferait passer un choix pour une conséquence. */}
-        <button className={seg === "entscheidung" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-entscheidung" onClick={() => setSeg("entscheidung")}>🧭 {tt("Entscheidung")}</button>
+        {ukPostfachAn(readFromKarte()) && <button className={seg === "postfach" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-postfach" onClick={() => setSeg("postfach")}>📥 {tt("Postfach")}</button>}<button className={seg === "entscheidung" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-entscheidung" onClick={() => setSeg("entscheidung")}>🧭 {tt("Entscheidung")}</button>
         <button className={seg === "uebersicht" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-uebersicht" onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
         <button className={seg === "haeuser" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-haeuser" onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
         <button className={seg === "zuordnungen" ? "on" : ""} data-gruppe="baustellen" data-anker="unterkunft.seg-zuordnungen" onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
@@ -308,7 +308,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           <div className="skel skel-z kurz" />
         </div>}
 
-      {alleGeladen && seg === "entscheidung" &&
+      {seg === "postfach" && ukPostfachAn(readFromKarte()) && <UnterkunftPostfach qZahlungen={qZa} qVertraege={qV} qEntscheidungen={qEnt} unterkuenfte={unterkuenfte} onSeg={setSeg} />/* M2.reste-non-fait : Wortlaut 525, AUS postfach:unterkunft */}{alleGeladen && seg === "entscheidung" &&
         <UnterkunftEntscheidung faelle={mitElBerechtigung(faelleMitVerbund, { marken: qEl.isSuccess ? qEl.data : null, dossiers: qEnt.isSuccess ? qEnt.data : null })} unterkuenfte={unterkuenfte}
           messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
           mitarbeiterNamen={baustellenPersonal(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
