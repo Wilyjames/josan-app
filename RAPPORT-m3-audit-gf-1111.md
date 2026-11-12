@@ -116,7 +116,10 @@ Le pilote retiendra les 5 à 10 plus utilisées de cette liste après sa passe d
 - [x] 43 onglets internes relevés ; instabilité de nommage des onglets signalée au chef.
 - [x] 14 modales / tiroirs du profil GF recensées **par le code** ; pilote écrit.
 - [x] `$S/gf.jsonl` partiel conservé (1 376 lignes, 109 cases, 20 erreurs).
-- [x] Garde « monde » proposée et patchée dans mon arbre (§9.3), non essayée.
+- [x] Garde « monde » proposée… puis **RETIRÉE par moi** : elle fausserait les 5 audits (§9.3). Correctif envoyé au chef et au bus.
+- [x] Outils repris à @b3013eee4d ; mes deux patches de sonde abandonnés au profit des versions partagées (§9.4).
+- [x] Pilote de modales porté sur `abri.mjs` et sur le sélecteur de calque commun (§11).
+- [x] Les 3 scripts de masquage livrés en entier pour les 5 profils (§12).
 - [ ] **BLOQUÉ** : sonde complète GF — reprise au feu vert, même `.jsonl` (la dernière mesure gagne).
 - [ ] **BLOQUÉ** : découverte puis mesure des modales.
 - [ ] `docs/audit-css-1111/gf.json` (chaque case, même vide, même en erreur) ; viser 0 erreur, 0 manquante.
@@ -184,46 +187,69 @@ cd $S/audit && node scripts/m3-css/audit-json.mjs gf /home/user/josan-app/docs/a
 
 `base` vaudra alors `60ffc07bdf` et le porteur sera cherché dans les sources réellement mesurées. Le fichier arrive quand même sur ma branche. **Raison** : un audit qui se date d'une tête qu'il n'a pas mesurée n'est pas relisible. À signaler au chef pour les 4 autres profils.
 
-### 9.3 La garde par les clés ne suffit pas — ce que dit le code, et une garde par construction
+### 9.3 J'ai proposé une garde qui fausse l'audit, et je la retire
 
-Lecture de code seule, aucun navigateur. Trois faits :
+**Ce que j'avais proposé** (et que le chef a posé dans l'outil commun `scripts/m3-css/abri.mjs` @ee0b24ae22) : sortir du monde « produktion » par `VITE_UMGEBUNG=staging`, parce que le repli CUIT vers la prod de `src/supabase.js:43` n'existe que de ce côté-là.
 
-**a) vite dev sur 127.0.0.1 se croit en « produktion ».** `src/lib/umgebung.js`, `umgebungVonHost` : si `import.meta.env.DEV` est vrai, le monde est `VITE_UMGEBUNG === "staging" ? "staging" : "produktion"`. Sans `VITE_UMGEBUNG`, un serveur de dev local est donc **produktion**.
+Le constat de départ est juste. **Le remède était mauvais**, et je ne l'avais pas vérifié sur ce qui est PEINT. Deux effets, trouvés par lecture de code et calcul, sans rien lancer :
 
-**b) Le repli en dur n'existe que du côté produktion, et la garde ne le couvre pas.** `src/supabase.js:41-45` : `WELTEN.produktion.url = VITE_SUPABASE_URL_PRODUKTION || VITE_SUPABASE_URL || "<adresse de prod cuite, l. 43>"` (je ne la recopie pas). `WELTEN.staging` (l. 47-49) retombe sur `""`. Et la garde l. 56-58 est `if (IST_STAGING && (!welt.url || !welt.key)) throw` : en dev, `IST_STAGING` est **faux**, donc elle ne se déclenche jamais. Côté produktion, il n'y a aucun garde-fou.
+**a) Un bandeau fixe apparaît sur tout écran, et il déclenche deux critères sur CHAQUE case.**
+`src/main.jsx:37-48` : `if (IST_STAGING && document)` injecte un `<div>` `position:fixed; right:8px; bottom:8px; z-index:30; background:rgba(122,90,18,.88); color:#fff; font:700 10px/16px; opacity:.78; pointer-events:none`, texte `⚠ STAGING · TEST`. En local la branche n'était **jamais** prise (`umgebungVonHost` rend « produktion » pour 127.0.0.1) ; avec `VITE_UMGEBUNG=staging` elle l'est partout.
 
-**c) Une garde contre le temps réel existe déjà, et dans nos sondes elle mord.** `src/supabase.js` : `if (netzGesperrt()) supabase.realtime.connect = () => {};`, et `src/lib/demoWeltNetz.js:27-31` `harnischOhneNetz()` est vrai dès que `import.meta.env.DEV` et que `location.search` porte `dev=` ou `demo=`. Nos sondes chargent `/?dev=dispo&welt=komm` : la garde s'applique. C'est ce que j'ai observé — `[realtime] app_state_rt : Kanal abgewiesen (TIMED_OUT)`, un canal qui **expire** au lieu de se connecter, donc `connect` bien neutralisé.
+| critère | ce que la sonde relèverait | portée |
+|---|---|---|
+| `sticky-transparent` | `position:fixed` porteur de texte, fond alpha **0,88** < 0,9 | **chaque case**, 2 thèmes, 10 largeurs, 5 profils |
+| `contraste` | blanc à `opacity .78` sur `rgba(122,90,18,.88)` = **3,64:1** sur fond clair (seuil 4,5 à 10 px gras) | **chaque case en thème hell** — en dunkel 5,18:1, donc artefact **asymétrique**, qui fausserait en plus la comparaison hell/dunkel |
+| `chevauchement`, `cls` | posé en bas à droite, `max-width:calc(100vw - 16px)` : peut recouvrir du texte aux largeurs étroites et peser sur le CLS | largeurs étroites |
 
-**Piste sur l'origine du HeadlessChrome vu sur le realtime de prod** (piste, pas verdict — je n'ai pas le droit de l'essayer et ce n'est pas mon lot) : `harnischOhneNetz()` lit `location.search` au chargement du module, donc la garde tombe pour toute page ouverte **sans** `?dev=`/`?demo=` — un banc qui va à la racine, une redirection qui perd la query, un `goto(basis)` nu ; et sous **vitest**, où `location.search` est vide. « HeadlessChrome » désigne un banc **navigateur**, donc je regarderais d'abord les bancs Playwright qui chargent l'app sans `?dev=`.
+(Calcul refait sur la vraie valeur `C.amber = #7A5A12`, `src/styles/tokens.js` — ma première estimation partait d'un ambre inventé, elle ne valait rien.) Aucun effet sur `cible<44` : c'est un `div` en `pointer-events:none`.
 
-**Garde proposée — sortir du monde produktion au lieu d'énumérer des variables.** Forcer les 7 clés laisse le code choisir `WELTEN.produktion` : on reste à une variable oubliée du vrai monde, le repli en dur juste derrière. En posant `VITE_UMGEBUNG=staging` (+ `VITE_SUPABASE_URL_STAGING=http://127.0.0.1:9`, `VITE_SUPABASE_KEY_STAGING=bidon`), `welt = WELTEN.staging`, dont l'URL n'a **aucun** repli : l'adresse de prod devient inatteignable par construction, et un oubli **lève une exception** au lieu de parler silencieusement à la prod. Puis on vérifie ce que la page a réellement choisi : `src/supabase.js:63-69` pose `window.__JOSAN_WELT__ = {umgebung, projekt}` exprès (« rien de secret : la clé n'y est pas »).
+**b) Le profil MA ne rendrait plus la même interface.** `src/lib/maSchlank.js:34-41` : sans `VITE_MA_SCHLANK`, `umgebung === "staging"` court-circuite `istProdHost(host)` (l. 38) et rend `u !== "aus"` avec `u = null` → **`MA_SCHLANK_AN = true`**, alors qu'en « produktion » sur 127.0.0.1 il vaut **false**. L'écran allégé n'est pas celui de la prod. `src/lib/diagBackfillSchalter.js:13-14` suit le même motif.
 
-Patch préparé dans mon arbre d'audit, **non commité, non essayé** (`node --check` seul) — 12 lignes ajoutées, à la suite du patch 9.1 :
+**Correctif envoyé au chef et au bus (BLOQUE …4v0q), 2 lignes dans `abri.mjs`** : ne pas poser `VITE_UMGEBUNG`, et laisser la garde porter sur la seule chose qui compte, l'adresse **réellement retenue** par la page :
 
 ```diff
- delete process.env.SUPABASE_ACCESS_TOKEN;
-+process.env.VITE_UMGEBUNG = "staging";
-...
-+  const welt = await page.evaluate(() => window.__JOSAN_WELT__ || null);
-+  if (!welt || welt.umgebung !== "staging" || !/^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(String(welt.projekt || "")))
-+    throw new Error("ARRÊT monde : __JOSAN_WELT__ = " + JSON.stringify(welt) + " (attendu umgebung=staging, projekt sur 127.0.0.1)");
+-process.env.VITE_UMGEBUNG = "staging";
+```
+```diff
+-  if (!w || w.umgebung !== "staging" || !String(w.projekt || "").startsWith(BIDON)) {
++  if (!w || !String(w.projekt || "").startsWith(BIDON)) {
 ```
 
-Quatre serrures au lieu d'une : le monde, les clés, `page.route`, `ctx.routeWebSocket`. Le diff complet des deux patches (9.1 + 9.3) fait 55 lignes ; il est chez le chef, à lui de décider pour les 5 profils. **Je ne l'essaierai qu'au feu vert**, et un échec de la vérification de monde arrêtera la sonde avant toute mesure.
+Si une variable est oubliée, `window.__JOSAN_WELT__.projekt` vaut l'adresse de prod cuite et `weltPruefen` arrête en code 3 **avant toute mesure** : aussi sûr que le changement de monde, et rien ne change à ce qui est peint. Restent les clés bidon, `abriter()` (HTTP **et** WebSocket) et le `?dev=` qui neutralise le temps réel.
 
-## 10. Code du pilote de modales (non commité)
+**Leçon que je retiens pour ce poste** : une garde qui touche l'exécution de l'app doit être jugée sur ce qu'elle change à l'écran, pas seulement sur ce qu'elle empêche sur le réseau. Un audit CSS mesure ce qui est peint.
+
+### 9.4 Mes deux patches de sonde sont abandonnés
+
+Le chef a corrigé les deux points dans l'outil partagé, mieux que moi :
+
+- **onglets** : clef par attributs stables (`data-anker`, `data-testid`, `data-horizont|stapel|v|gruppe|periode|woche|code`), sinon libellé sans puce de compteur ni chiffres **collés**, `#2` pour les doublons, repli par rang. Ma variante `\s*\d+$` aurait coupé « KW 46 » → « KW » : c'est un vrai défaut, j'en avais signalé le risque sans le résoudre. **Patch retiré.**
+- **base d'audit** : `audit-json.mjs` prend désormais `--racine <worktree>` (@647bc3367a), qui lit base, porteur et variables définies dans l'arbre mesuré. **Mon contournement est retiré** au profit de l'option.
+
+Outils repris dans mon arbre d'audit à `origin/m3/css-balayage-1111 @b3013eee4d` (`abri.mjs`, `sonde.mjs`, `messen.js`, `audit-json.mjs`, `foto.mjs`, `explore.mjs`).
+
+## 10. Décisions du chef appliquées à ce résumé
+
+1. **`cible<44`** : la mesure reste à 44 partout (Wortlaut 185) ; le RÉSUMÉ comptera à part **« cible<44 tactile (≤ 1180) »** et **« cible<44 souris (> 1180) »**.
+2. **`--slate`, `--t-basis`, `--line-soft`, `--st-err`** : déjà corrigées par `m3/css-styles-1111 @e2e8eaedbb` (non fondu, absent de la base d'audit) → marquées **« corrigé par m3/css-styles-1111 (non fondu) »** ; les autres `var` mortes restent ouvertes.
+3. **Calque des modales** : sélecteur commun des 5 pilotes, `.mx-sheet.on` (et non `.on` seul, qui marque un choix dans `styles.js`), plus les voiles maison sans `aria-modal` relevés par M3.audit-admin — **et peint, et hauteur > 80 px**.
+4. **Fichier `.jsonl` NEUF** à la reprise, pas le partiel : la clef des onglets a changé, un mélange casserait la couverture. Le partiel est gardé à part pour comparer les défauts.
+
+## 11. Le pilote de modales (non commité)
 
 ```js
 // =============================================================================
 //  M3.audit-gf · 12.11.2026 — PILOTE DES MODALES ET TIROIRS (profil gf).
-//  Non commité (le poste ne commite que docs/audit-css-1111/* et son RAPPORT) ; son code est dans le RAPPORT.
-//  Même fonction messen() que la sonde, mêmes 10 largeurs × 2 thèmes, même format de ligne,
-//  view = « <écran>⧉<modale> ». Mêmes garde-fous réseau que la sonde @444a8ce680 :
-//  clés Supabase bidon forcées AVANT vite, page.route ET ctx.routeWebSocket hors 127.0.0.1.
+//  Non commité (ce poste ne commite que docs/audit-css-1111/* et son RAPPORT) ; son code vit dans le RAPPORT.
+//  Même messen() que la sonde, mêmes 10 largeurs × 2 thèmes, même forme de ligne, view = « <écran>⧉<modale> ».
+//  Réseau : l'ABRI COMMUN scripts/m3-css/abri.mjs (clés bidon + arrêt code 3 + HTTP ET WebSocket coupés
+//  hors 127.0.0.1) — importé AVANT createServer, abriter(ctx) AVANT newPage, weltPruefen(page) après chaque goto.
 //
 //  node scripts/m3-css/pilote-modales.mjs --decouvrir --out <carte.json>
 //  node scripts/m3-css/pilote-modales.mjs --carte <carte.json> --themes hell,dunkel --out <gf.jsonl>
 // =============================================================================
+import { pruefe, abriter, weltPruefen } from "./abri.mjs";       // AVANT createServer : il pose l'environnement
 import { createServer } from "vite";
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -240,23 +266,15 @@ const nurViews = liste("views", "");
 const HOEHE = (b) => (b < 500 ? 780 : b < 900 ? 1024 : b < 1300 ? 820 : 900);
 const TOUCH_MAX = 1180;
 const PROFIL = "gf", WAHL = "Geschäftsführung", URL = "/?dev=dispo&welt=komm";
-// la modale, le tiroir Josan, la feuille : tout ce qui se pose PAR-DESSUS l'écran
-const MODAL_SEL = '[role="dialog"], [aria-modal="true"], .modal, .jd-tiroir';
+
+// Le CALQUE, sélecteur commun des 5 pilotes (M3.chef-css 06:39Z) : `.mx-sheet.on` — PAS `.on` seul, qui marque
+// un choix dans styles.js (puces, onglets) — plus les voiles maison relevés par M3.audit-admin, sans aria-modal.
+const MODAL_SEL = '.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), [aria-modal="true"]:not([aria-hidden="true"]), .datei-vorschau-bg, .phc-voile, .kmo-voile, .k2-modal, .pa2-schleier, .tut-schleier';
 const fremd = [];
 
-// --- garde-fous réseau (règle M3 …1k45) : vite ne doit JAMAIS lire une vraie adresse Supabase
-const BIDON = "http://127.0.0.1:9";
-for (const k of ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_URL"]) process.env[k] = BIDON;
-for (const k of ["VITE_SUPABASE_KEY_PRODUKTION", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_KEY", "VITE_SUPABASE_ANON_KEY"]) process.env[k] = "bidon";
-delete process.env.SUPABASE_ACCESS_TOKEN;
 const server = await createServer({ configFile: "vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
 await server.listen();
-{
-  const e = server.config.env || {};
-  const faux = Object.entries(e).filter(([k, v]) => /SUPABASE_URL/.test(k) && v !== BIDON);
-  if (faux.length) { console.error("ARRÊT : vite a lu une vraie adresse Supabase (" + faux.map(([k]) => k).join(", ") + ")"); process.exit(3); }
-  console.log("clés bidon vérifiées (" + Object.keys(e).filter((k) => /SUPABASE/.test(k)).length + " variables Supabase à 127.0.0.1:9 / bidon)");
-}
+pruefe(server);
 const basis = "http://127.0.0.1:" + server.httpServer.address().port;
 const browser = await chromium.launch();
 
@@ -267,12 +285,11 @@ async function oeffnen(theme, touch) {
     window.__cls = 0;
     try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* pas de layout-shift */ }
   }, theme === "dunkel");
-  // les WebSocket échappent à page.route : on les coupe ici, hors 127.0.0.1, AVANT newPage
-  await ctx.routeWebSocket(/.*/, (ws) => { let h = ""; try { h = new URL(ws.url()).hostname; } catch { /* url illisible */ } if (h === "127.0.0.1" || h === "localhost") ws.connectToServer(); else { fremd.push("ws:" + ws.url()); ws.close(); } });
+  await abriter(ctx, fremd);                                      // HTTP + WebSocket, AVANT newPage
   const page = await ctx.newPage();
   page.setDefaultTimeout(30000);
-  await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + URL);
+  await weltPruefen(page);                                        // le monde réellement retenu, sinon arrêt code 3
   await page.getByText(WAHL, { exact: true }).first().click({ timeout: 120000 });
   await page.waitForSelector(".side [data-view]", { state: "attached", timeout: 120000 });
   await page.waitForTimeout(1500);
@@ -287,40 +304,41 @@ const gehe = async (page, view) => {
   await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
   return ok;
 };
-const zu = async (page) => {                                     // referme ce qui est ouvert
+// « ouvert » = peint ET haut de plus de 80 px (règle commune) : un voile replié ou un dialogue vide ne compte pas
+const offen = (page) => page.evaluate((s) => {
+  const e = [...document.querySelectorAll(s)].find((x) => { const r = x.getBoundingClientRect(); return r.height > 80 && r.width > 0 && getComputedStyle(x).visibility !== "hidden"; });
+  return e ? { ja: true, titre: (e.getAttribute("aria-label") || (e.textContent || "").replace(/\s+/g, " ").trim()).slice(0, 40) } : { ja: false };
+}, MODAL_SEL);
+const zu = async (page) => {
   await page.keyboard.press("Escape").catch(() => {});
   await page.waitForTimeout(350);
-  const reste = await page.evaluate((s) => [...document.querySelectorAll(s)].some((e) => e.getClientRects().length), MODAL_SEL);
-  if (reste) { await page.evaluate((s) => { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length); const b = e && (e.querySelector('[data-anker$="-zu"],.modal-x,[aria-label*="chließ"],[title*="chließ"]')); if (b) b.click(); }, MODAL_SEL); await page.waitForTimeout(350); }
-  return !(await page.evaluate((s) => [...document.querySelectorAll(s)].some((e) => e.getClientRects().length), MODAL_SEL));
+  if ((await offen(page)).ja) {
+    await page.evaluate((s) => { const e = [...document.querySelectorAll(s)].find((x) => x.getBoundingClientRect().height > 80); const b = e && e.querySelector('[data-anker$="-zu"],.modal-x,[aria-label*="chließ"],[title*="chließ"]'); if (b) b.click(); }, MODAL_SEL);
+    await page.waitForTimeout(350);
+  }
+  return !(await offen(page)).ja;
 };
-// les ouvreurs plausibles d'un écran : bouton visible, hors menu latéral, au libellé de création / détail / filtre
 const OUVREURS = /neu|anleg|hinzu|erstell|filter|detail|bearbeit|ändern|andern|öffnen|oeffnen|zuweis|planen|buchen|melden|eintrag|senden|export|einstell|wählen|waehlen|^\+$|^…$/i;
-
-async function ouvreurVon(page) {
-  return page.evaluate(([re, sel]) => {
-    const rx = new RegExp(re, "i");
-    const aus = [];
-    for (const el of document.querySelectorAll('button,[role="button"],a[href]')) {
-      if (el.closest(".side") || el.closest(sel) || el.disabled) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width < 4 || r.height < 4 || r.top > window.innerHeight * 2) continue;
-      const t = (el.textContent || "").replace(/\s+/g, " ").trim() || el.getAttribute("aria-label") || el.getAttribute("title") || "";
-      if (!t || t.length > 30 || !rx.test(t)) continue;
-      if (!aus.some((x) => x.t === t)) aus.push({ t, anker: el.getAttribute("data-anker") || "" });
-    }
-    return aus.slice(0, 8);
-  }, [OUVREURS.source, MODAL_SEL]);
-}
+const ouvreurVon = (page) => page.evaluate(([re, sel]) => {
+  const rx = new RegExp(re, "i"); const aus = [];
+  for (const el of document.querySelectorAll('button,[role="button"],a[href]')) {
+    if (el.closest(".side") || el.closest(sel) || el.disabled) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4 || r.top > window.innerHeight * 2) continue;
+    const t = (el.textContent || "").replace(/\s+/g, " ").trim() || el.getAttribute("aria-label") || el.getAttribute("title") || "";
+    if (!t || t.length > 30 || !rx.test(t)) continue;
+    if (!aus.some((x) => x.t === t)) aus.push({ t, anker: el.getAttribute("data-anker") || "" });
+  }
+  return aus.slice(0, 8);
+}, [OUVREURS.source, MODAL_SEL]);
 const klick = (page, t) => page.evaluate(([t, sel]) => {
   const el = [...document.querySelectorAll('button,[role="button"],a[href]')].find((e) => !e.closest(".side") && !e.closest(sel) && e.getClientRects().length &&
     (((e.textContent || "").replace(/\s+/g, " ").trim() || e.getAttribute("aria-label") || e.getAttribute("title") || "") === t));
   if (!el) return false; el.click(); return true;
 }, [t, MODAL_SEL]);
-const offen = (page) => page.evaluate((s) => { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length); return e ? { ja: true, titre: (e.getAttribute("aria-label") || (e.textContent || "").replace(/\s+/g, " ").trim()).slice(0, 40) } : { ja: false }; }, MODAL_SEL);
 
-// ------------------------------------------------------------------ DÉCOUVERTE
 if (DECOUVRIR) {
+  // ---------------------------------------------------------------- DÉCOUVERTE : quel bouton ouvre vraiment un calque
   const { ctx, page } = await oeffnen("hell", false);
   let views = await page.evaluate(() => [...new Set([...document.querySelectorAll(".side [data-view]")].map((e) => e.getAttribute("data-view")))]);
   if (nurViews.length) views = views.filter((v) => nurViews.includes(v));
@@ -359,7 +377,7 @@ if (DECOUVRIR) {
       try {
         for (const breite of br) {
           await page.setViewportSize({ width: breite, height: HOEHE(breite) });
-          // la modale est rouverte À CHAQUE largeur : elle est posée à la taille où on la mesure
+          // la modale est ROUVERTE à chaque largeur : une modale posée à 1440 puis rétrécie n'est pas une modale ouverte à 360
           if (!(await gehe(page, m.view))) throw new Error("écran introuvable");
           await zu(page);
           if (!(await klick(page, m.ouvreur))) throw new Error("ouvreur introuvable");
@@ -384,6 +402,103 @@ if (DECOUVRIR) {
   console.log(`modales mesurées : ${carte.length} × ${themes.length} thèmes × ${breiten.length} largeurs`);
 }
 await browser.close(); await server.close();
-console.log(`requêtes hors 127.0.0.1 : ${fremd.length} (dont WebSocket : ${fremd.filter((u) => u.startsWith("ws:")).length})`);
+console.log(`requêtes hors 127.0.0.1 : ${fremd.length} (dont WebSocket : ${fremd.filter((u) => String(u).startsWith("ws:")).length})`);
 process.exit(0);
 ```
+
+## 12. Les trois scripts de masquage (non commités — le chef les verse dans `scripts/m3-css/` pour les 5 profils)
+
+Rappel de la raison : `src/lib/demoData.js` l. 369-374 dit que seules les adresses et les numéros ont été rendus fictifs en août, et que **les NOMS sont restés** — ce sont ceux de vrais collègues.
+
+### 12.1 `masquer.mjs`
+
+```js
+// M3.audit-gf — MASQUAGE AVANT COMMIT (règle permanente : aucune donnée de paie, aucun nom de personne dans le dépôt).
+// node masquer.mjs <gf.json> <racine-du-worktree>
+// 1. Écran de paie (lohn*, loehne, lohnauto, lohnmonat, y compris ses onglets et modales) → TOUT texte « … » devient « [masqué] ».
+// 2. Partout ailleurs → tout nom propre de personne de la démo (prénom, nom, « Prénom Nom », id « prenom-nom ») devient [masqué].
+// Le sélecteur et la mesure chiffrée sont conservés intacts.
+import fs from "node:fs";
+const [cible, racine] = process.argv.slice(2);
+const a = JSON.parse(fs.readFileSync(cible, "utf8"));
+
+// --- la liste nominative, lue dans les données de démo du worktree
+const src = ["src/lib/demoData.js", "src/lib/demoWeltNetz.js", "src/lib/demoWeltOktober.js", "src/lib/demoWeltRest.js", "src/lib/demoSchichtenDev.js"]
+  .map((f) => `${racine}/${f}`).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, "utf8")).join("\n");
+const voll = new Set();                                    // « Dorian Hellmann »
+for (const m of src.matchAll(/id\s*:\s*"([a-zäöüß]+-[a-zäöüß]+)"\s*,\s*name\s*:\s*"([^"]+)"/g)) voll.add(m[2]);
+for (const m of src.matchAll(/name:"([A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ][a-zäöüß]+)"/g)) voll.add(m[1]);
+ for (const m of src.matchAll(/\bid\s*:\s*"([a-zäöüß]+-[a-zäöüß]+)"/g)) voll.add(m[1].split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "));
+const teile = new Set();                                   // « Dorian », « Hellmann », « dorian-hellmann »
+for (const n of voll) { for (const w of n.split(/\s+/)) if (w.length > 2) teile.add(w); teile.add(n.toLowerCase().replace(/\s+/g, "-")); }
+const alle = [...voll, ...teile].sort((x, y) => y.length - x.length).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+const RE_NOM = alle.length ? new RegExp("(?<![\\w-])(?:" + alle.join("|") + ")(?![\\w-])", "gi") : null;
+const PAIE = /^(lohn|loehne)/;                             // lohn, lohnauto, lohnmonat, loehne + leurs onglets/modales
+const nomsHors = (s) => (RE_NOM ? String(s).replace(RE_NOM, "[masqué]") : String(s));
+// « … » est le texte relevé par la sonde ; c'est le SEUL endroit où un texte d'écran entre dans le .json
+const texteHors = (s) => String(s).replace(/«[^»]*»/g, "« [masqué] »");
+
+let nPaie = 0, nNoms = 0;
+for (const c of a.cases) {
+  const paie = PAIE.test(c.ecran);
+  for (const d of c.defauts) {
+    for (const k of ["mesure", "selecteur"]) {
+      const av = d[k];
+      let ap = paie && k === "mesure" ? texteHors(av) : av;
+      ap = nomsHors(ap);
+      if (ap !== av) { d[k] = ap; if (paie && k === "mesure") nPaie++; else nNoms++; }
+    }
+  }
+}
+fs.writeFileSync(cible, JSON.stringify(a, null, 1) + "\n");
+console.log(`masquage : ${voll.size} personnes connues ; ${nPaie} mesures d'écran de paie masquées ; ${nNoms} occurrences de nom masquées hors paie.`);
+console.log("personnes reconnues : " + voll.size);
+```
+
+### 12.2 `verif.mjs` — la porte : elle refuse la poussée
+
+```js
+// M3.audit-gf — VÉRIFICATION AVANT POUSSÉE : aucun nom de personne, aucun texte d'écran de paie en clair.
+import fs from "node:fs";
+const [cible, racine] = process.argv.slice(2);
+const src = ["src/lib/demoData.js", "src/lib/demoWeltNetz.js", "src/lib/demoWeltOktober.js", "src/lib/demoWeltRest.js", "src/lib/demoSchichtenDev.js"]
+  .map((f) => `${racine}/${f}`).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, "utf8")).join("\n");
+const voll = new Set();
+for (const m of src.matchAll(/id\s*:\s*"([a-zäöüß]+-[a-zäöüß]+)"\s*,\s*name\s*:\s*"([^"]+)"/g)) voll.add(m[2]);
+const j = fs.readFileSync(cible, "utf8");
+let reste = 0;
+for (const n of voll) for (const w of [n, ...n.split(/\s+/)]) {
+  const re = new RegExp("(?<![\\w-])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\w-])", "i");
+  if (re.test(j)) { console.log("RESTE :", w); reste++; }
+}
+console.log(reste ? `ÉCHEC du masquage (${reste})` : `OK : aucun nom de la liste ne subsiste (${voll.size} personnes vérifiées)`);
+const a = JSON.parse(j);
+let fuite = 0;
+for (const c of a.cases) if (/^(lohn|loehne)/.test(c.ecran)) for (const d of c.defauts)
+  if (/«(?!\s*\[masqué\]\s*»)/.test(d.mesure)) { if (fuite < 3) console.log("texte de paie en clair :", d.mesure.slice(0, 60)); fuite++; }
+console.log(fuite ? `ÉCHEC paie (${fuite})` : "OK : aucun texte d'écran de paie en clair");
+process.exit(reste || fuite ? 1 : 0);
+```
+
+### 12.3 `candidats.mjs` — le filet : un nom que la démo n'aurait pas déclaré
+
+```js
+// repère, dans le .json AVANT masquage, les suites « Mot Mot » capitalisées : candidats « nom de personne »
+import fs from "node:fs";
+const a = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+const connus = new Set(JSON.parse(fs.readFileSync(process.argv[3], "utf8")));
+const c = new Map();
+for (const x of a.cases) for (const d of x.defauts) {
+  for (const m of String(d.mesure).matchAll(/«\s*([^»]*)\s*»/g)) {
+    for (const n of m[1].matchAll(/\b([A-ZÄÖÜ][a-zäöüß]{2,})\s+([A-ZÄÖÜ][a-zäöüß]{2,})\b/g)) {
+      const s = n[1] + " " + n[2];
+      if (connus.has(s)) continue;
+      c.set(s, (c.get(s) || 0) + 1);
+    }
+  }
+}
+console.log([...c].sort((x, y) => y[1] - x[1]).slice(0, 60).map(([s, n]) => `${n}× ${s}`).join("\n"));
+console.log("---", c.size, "suites distinctes hors liste connue");
+```
+
+Sur mes 1 356 cases mesurées : **14 suites « Mot Mot » hors liste, toutes des libellés allemands ordinaires** (`Diese Eintragung`, `Neues Projekt`, `Alle Mitarbeiter`, `Mein Konto`…), **aucun nom de personne**. Le contrôle sera rejoué sur les données complètes et toute suite nouvelle sera traitée comme un nom.
