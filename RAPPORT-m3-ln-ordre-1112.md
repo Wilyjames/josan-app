@@ -49,3 +49,10 @@ Livrables :
 - RENDU …arnk (A.chef-train), …iyfb (M2), …b145 (M3) ; bancs navigateur …5kjv (aucun à moi).
 - En attente : nouveau OUI de chef-serveur-2 ; choix de la pile par M2 (-3 ou -2) ; si la tête finale du 35 bouge, re-appliquer les diffs.
 - À nettoyer par une personne : 8 fichiers vides /apply-w*.err (créés par erreur à la racine, la suppression a été refusée par la garde).
+
+## POINT D ARRÊT · 12.11 22:19Z
+- chef-serveur-2 a dit OUI sur umlauf-natur v2 (…i5c9).
+- Pile -3 fusionnée sur la tête du 35 @cc162b7bda : umlauf-natur-3 @1d89f96efb, w9-zone @9354ce86c8, W5b-3 @4d4b8aa244 (W2-3 56f540c913, W1-3 1676e3c529, W3a-3 7c783a2c9d, W6-3 dce9198db3, W5-3 7c95a828f0, W4a-3 f6aeff6ac4, W7-3 9146c469fe).
+- Série LN 4267/4267 ; umlauf 26/26.
+- RENDU …s3eg (A.chef-train), …54fc (M2), …0otc (M3).
+- En attente : la tête FINALE du 35, puis le choix -3 ou -2 par M2.
