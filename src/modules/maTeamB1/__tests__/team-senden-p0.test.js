@@ -13,6 +13,12 @@ import { abteilungKonvId, sortNachrichten } from "../../chat/logic.js";
 import { chatsZeilen } from "../chatsZeilen.js";
 import { schichtZumOeffnen } from "../schichtOeffnen.js";
 import { neuEmpfaenger } from "../neuEmpfaenger.js";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de novembre 2026 ;
+//  sans horloge tenue il rougit dès le 25.11 / 01.12.2026 / 01.01.2027 (rejeu daté). Tenue dès le chargement
+//  (le monde du banc peut se calculer à la collecte), rendue à la fin. Mêmes assertions, à date fixe.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 
 const MA = { id: "dorian-hellmann", name: "Dorian Hellmann" };
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); });

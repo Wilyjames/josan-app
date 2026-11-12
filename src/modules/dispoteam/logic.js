@@ -271,7 +271,10 @@ export function teamGruppen({ team = {}, msgs = [], ich = null, suche = "", prof
   const aktiv = aktiveAdressen(konten);
   const weg = (k) => !!aktiv && !!k.email && !aktiv.has(k.email);
   const on = liste(team.online).filter((k) => !weg(k)), off = liste(team.offline);
-  const alle = [...on, ...off];
+  // AUDIT-1111 komm D3 : un compte désactivé ENCORE en ligne passe aussi par la boucle
+  // (sinon son fil disparaît alors que ses non-lus restent comptés) ; il y devient « Ehemalige ».
+  const alle = [...on, ...off, ...liste(team.online).filter((k) => weg(k))];
+  const schonEhemalig = new Set();
   const dringend = new Set();
   const letzte = letzteNachrichten(msgs, ich, [...liste(team.online), ...off], jetzt, dringend);
   const gespraeche = [], online = [], rest = [], ehemalige = [];
@@ -281,6 +284,8 @@ export function teamGruppen({ team = {}, msgs = [], ich = null, suche = "", prof
     // ein Faden mit ihm bleibt lesbar (« Ehemalige », nur lesen).
     if (weg(k)) {
       const m = letzte.get(k.email);
+      if (schonEhemalig.has(k.email)) continue;
+      schonEhemalig.add(k.email);
       if (m && suchePasst(k, suche, profilName)) ehemalige.push({ ...k, online: false, ehemalig: true, letzte: nachrichtVorschau(m, ich) });
       continue;
     }
