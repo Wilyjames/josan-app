@@ -1,4 +1,6 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 17:30Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 18:04Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 18:04Z — 35 : ba07 pris par smart-f1 (je n y touche plus), T36 @7a3ad26362 0 rouge, 16 NAV m3t2 verts. 36 : liste des lots envoyée à M2 (bus 18:04Z). VERDICT MaPlan @550e9e2295 BON hors NAV (20 NAV chez chef-preuves). Jeton App.jsx : l.3470 u-app3-a, l.14813–14838 reste-non-fait (LnDossier), dark mode offert à reste-partiel ; smart-f3 à venir.
 
 ## MISE À JOUR 17:30Z — rien de neuf depuis 17:03Z : union c502 toujours @968ad0d216 sans ba07 @9c03195c94 (smart-f1 relancé) ; reste-partiel, fzteam, MaPlan : pas de réponse.
 
