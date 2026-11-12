@@ -16,3 +16,4 @@
 | 20261112420300 | M2.smart-f2 (SMART CH4) | attribué par A 08:45Z |
 | 20261112420400 | M2.smart-f2 (SMART CH12) | attribué par A 08:45Z |
 | 20261112420500 → 420990 | M2 SMART | réserve SMART (à prendre dans l'ordre et à inscrire ici) |
+| 20261112418440 | M1.ba-12 | T11 garde chat après la fin |

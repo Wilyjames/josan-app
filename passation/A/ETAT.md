@@ -1,4 +1,4 @@
-# ÉTAT D'A — 2026-11-12T07:43Z (photo tenue toutes les 30 min)
+# ÉTAT D'A — 2026-11-12T08:16Z (photo tenue toutes les 30 min)
 
 ## Prod
 - coord/train-ecrans-5 @ed6b4c7ad0 (33b = 33a + BA06-B2 ①), bundle index-_OnAG91x, déployé 08:05Z, 3 URL OK, journaux propres. (33a @bcf6e6d236 index-CafIKff6 à 07:20Z.)
@@ -23,6 +23,15 @@
 6. HOTFIX H-MAT-VERLUST : M1.ba-05, express dès le RENDU vert.
 7. Semaine 2056 : on l'archive dès que T21 a rendu le geste (RPC plan_woche_archivieren), staging d'abord.
 8. M2 (…vsif) : les rouges p052-1, p082 et p085 ont une autre cause que la bascule (cause demandée avant tout code) ; ils se rejoignent avec T43.
+
+## Nouveautés de cette photo (08:15Z)
+- HOTFIX H-CSS-POSTFACH (Baustellen-Postfach sur téléphone, trop grossier) : PRIS par M3.chef-css @08:08Z, branche m3/h-css-postfach-1112, express. A le déploie dès le GO.
+- RENDUS en pré-qualification t35 (A.chef-train) : T21 (402100 OUI A.mig), T43, T12, T17, T07 (@ecbd0c08eb), T22 étapes 3-5 (m2/t22-1112 @4a64486034), T33, T34, T45, SMART (CH1, CH3, CH6, CH7, CH11, CH14, JA1, JA2, JA3, JA9 ; 420100/420200 OUI A.mig), zeitbaenke, fautes-serveur.
+- Numéros : travail/NUMEROS.md. SMART : 420300 et 420400, réserve 420500-990. M1 : T11 = 418440 ; M1 se sert désormais lui-même dans sa réserve.
+- sceaux-morts ② : rejouer sur le staging est INTERDIT. A.chef-lib répond (…1ch8) ; c'est à lire et à trancher au prochain battement.
+- Incidents navigateur 07:56–08:14Z (M2.smart-f1, fautes-app, reste-non-fait, M1.ba-14) : prod contrôlée en lecture seule, 0 dégât. Règle durcie : 2e infraction = la fenêtre est arrêtée.
+- Plan Smart : la branche m2/plan-smart-1112 existe (b28ad9eb8b). C'est à lire.
+- Fichiers des fenêtres : seul A.chef-train suit le gabarit complet. Les autres ont été relancés à 08:15Z.
 
 ## Rappels programmés dans la session d'A (ils disparaissent avec elle)
 - Une photo de passation toutes les 30 min (mise à jour de ce fichier).
