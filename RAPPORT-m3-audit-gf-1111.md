@@ -155,7 +155,7 @@ C'est aussi la démonstration que le dispositif d'A fait ce qu'on lui demande : 
 | écrans / onglets / calques | 66 / 43 / 12 |
 | défauts | 13 252, en 523 familles |
 
-Par critère : `cible<44` 9 916 (dont 8 737 souris, 1 179 tactile), `var-non-definie` 1 688 (4 familles), `contraste` 991, `texte-deborde` 642, `sombre-casse` 9, `chevauchement` 6, `hscroll` 0, `sticky-transparent` 0, `cls` 0.
+Par critère : `cible<44` 9 916 (dont **8 092 souris** et **1 824 tactile**), `var-non-definie` 1 688 (4 familles), `contraste` 991, `texte-deborde` 642, `sombre-casse` 9, `chevauchement` 6, `hscroll` 0, `sticky-transparent` 0, `cls` 0.
 
 **Vérification à l'œil des 10 défauts les plus répandus : 0 faux positif.** Six vérifiés par photo ET par géométrie (boîte, label, `::before`/`::after` absolus, padding, min-width/min-height du parent) ; quatre — les `var(--x)` — vérifiés dans les sources, ce qu'aucune photo ne peut faire. Détail et verdicts dans le RÉSUMÉ §3.
 
