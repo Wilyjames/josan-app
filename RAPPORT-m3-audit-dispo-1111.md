@@ -121,9 +121,16 @@ Couverture inchangée : **1460/1460**, 0 erreur, 0 manquante. Les deux portes : 
 portes partagent désormais la même liste : elles ne peuvent plus se contredire, donc elles ne peuvent plus se
 rattraper. J'ai cherché à part, dans les textes peints du JSON livré, les formes « Mot Mot » — la forme d'un
 nom de personne. Il y en a **9**. Huit sont des libellés de l'app, présents tels quels dans `src` hors données
-de démonstration. La neuvième n'existe nulle part dans `src` : composée à l'affichage. Son premier mot
-n'apparaît dans **aucun** champ de nom, son second est une chaîne banale employée 477 fois dans `src`. Ce
+de démonstration. La neuvième n'existe nulle part dans `src` d'un seul tenant, mais ses deux mots y sont
+chacun de leur côté (12 et 388 fichiers) : ce sont **deux libellés voisins recollés par la sonde** dans un
+même texte mesuré, sur l'écran `dokumentation`. Son premier mot n'apparaît dans **aucun** champ de nom. Ce
 n'est pas une personne. **Aucune fuite introduite par la réduction de la liste**, pour ce profil.
+
+M3.audit-admin a passé ce même témoin sur son profil : 14 formes, 12 libellés, 2 à regarder — et l'une des
+deux est **la même chaîne que la mienne, sur le même écran**. Deux profils, deux jeux de données, le même
+artefact : ce n'est pas une particularité de dispo, c'est la sonde qui colle deux libellés voisins. J'avais
+écrit « composée à l'affichage » ; c'est plus précis que ça, et la nuance compte — un nom composé à
+l'affichage serait un vrai risque de fuite, deux libellés recollés n'en sont pas un.
 
 ### À REJOUER quand la refonte du masquage est versée (ordre du chef, 08:05Z)
 
