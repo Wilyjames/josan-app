@@ -294,6 +294,29 @@ d'ancre de l'app, l'exemption le laisserait passer là. Le chef a tranché : un 
 `ma:` n'est **jamais** couvert par l'exemption du vocabulaire de l'app, et la refonte portera un
 témoin pour ce cas.
 
+### La porte tourne sur ses propres outils — étape de la chaîne
+
+J'ai écrit au chef qu'« une porte ne doit jamais épeler ce qu'elle surveille, même pour
+l'expliquer ». Une heure plus tard, en rédigeant la règle qui condamne cette faute, je l'ai refaite :
+le numéro de démonstration et une adresse mail en clair dans un témoin, le numéro dans un
+commentaire de la porte, et deux valeurs de la liste épelées par mon filtre à gares. Les trois ont
+été attrapés — **par la porte elle-même**, parce que je la passais sur mes propres fichiers.
+
+La leçon n'est pas qu'il faut mieux s'en souvenir. C'est qu'une consigne qu'on se répète finit par
+être oubliée, et qu'un contrôle qui tourne ne l'est pas. Le chef l'a adoptée comme étape commune.
+Elle est dans la chaîne, avant tout push d'outil :
+
+```
+for f in scripts/m3-css/*.mjs scripts/m3-css/*.js; do
+  node <worktree>/scripts/m3-css/porte.mjs --texte "$f" <worktree>
+done
+node scripts/m3-css/temoins-porte.mjs <worktree>     # 11 témoins, 4 points, positif ET négatif
+```
+
+Les valeurs que les témoins doivent contenir — un numéro, une adresse — sont **assemblées à
+l'exécution** (`["0170", "5551212"].join(" ")`), jamais écrites d'un seul tenant : aucun motif ne
+les trouve dans la source, et le témoin cesse d'être la fuite qu'il prétend empêcher.
+
 ### Masqueur et porte versés (@7cd03ad8d6)
 
 `scripts/m3-css/porte-deux-regimes.mjs` et `noms.mjs`, à l'octet près ce qui a masqué `admin.json`.
