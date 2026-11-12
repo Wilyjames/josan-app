@@ -22,6 +22,15 @@ L'encre devient `var(--akzent-tinte)` (#221A08), l'encre que la maison destine �
 7 lignes sont remplacées sur place, en 2 commits (un par fichier) ; aucune ligne n'est ajoutée ni retirée.
 Il n'y a pas d'interrupteur : c'est du CSS de lisibilité, comme pour W9.
 
+## Cascade revérifiée (13:30Z, sur toute la feuille calculée et les .css des modules)
+
+- `.km-kopfzahl` : aucune autre règle de couleur. Le correctif agit (c'est l'élément mesuré à 2,04:1).
+- Deux des six pastilles de team.js sont redéfinies par des règles `#komm-maquette` plus fortes, dans l'app Team du module :
+  - `.badge` en SOMBRE : `[data-theme=dark] #komm-maquette.teamapp .badge:not(.dot):not(.urg){color:var(--tm-nacht)}` ;
+  - `.rb .c` : `#komm-maquette.teamapp #rail .rb .c{color:#fff}` (et sa variante sombre `--km-prim-tx`), avec son propre fond.
+  Là, mon remplacement est sans effet, sans danger. Il agit partout où la règle de base s'applique (par exemple `.badge` en
+  clair, 3,56:1 → 4,83:1). La mesure navigateur de chef-preuves (…ft3s) tranchera sur l'écran réel.
+
 ## Bancs
 
 - `src/__tests__/css-team-kopfzahl-1112/badge-kontrast.test.js`, statique, sans navigateur. Il résout `color-mix` et les
