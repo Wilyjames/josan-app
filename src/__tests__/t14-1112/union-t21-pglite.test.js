@@ -93,7 +93,8 @@ function faelle(name, aufbau) {
         const w = structuredClone(l.woche); w.blocks[0].d[0][0] = "05:00-23:00";
         const r = await schreiben(db, T, w, mitGelesen ? l.gelesen : null);
         expect(r.ok, JSON.stringify(r)).toBe(false);
-        expect(["erst_lesen", "monat_geschlossen"]).toContain(r.code);
+        // 431170 (chef-serveur-2) refuse toute écriture sur une semaine archivée : woche_archiviert est aussi un refus juste.
+        expect(["erst_lesen", "monat_geschlossen", "woche_archiviert"]).toContain(r.code);
         expect(await zustand(db, T)).toEqual(vor);
         expect(vor.archiviert).toBe(true);
         process.stdout.write(`\n[UNION-T21 ${name}] mois clos, ${art} : ${r.code}\n`);
