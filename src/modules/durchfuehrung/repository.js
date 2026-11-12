@@ -25,7 +25,7 @@ import { clean } from "../../lib/format.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { notationRepository } from "../notation/repository.js";
-import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
+import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR, laufenderMonatOffline } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
 // 05.09.2026 · S63 — le constat négatif touche le TRANSPORT du lendemain :
 // la règle du conducteur manquant vit chez la Fahrgemeinschaft et y reste,
 // on l'APPELLE (doctrine S-072 : la recopier ici la ferait diverger).
@@ -163,10 +163,10 @@ export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId, ob
   const tag = tagIso(schichtDatum);
   const monat = tag.slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(monat)) return null;
-  let geschlossen, unlesbar = false;
-  try { geschlossen = await abschlussRepository.istGeschlossen(monat); }
+  let geschlossen, unlesbar = false, gelesen = false;
+  try { geschlossen = await abschlussRepository.istGeschlossen(monat); gelesen = true; }
   catch { unlesbar = true; } // H3 · 06.11.2026, décision (b) du coordinateur : un magasin illisible n'est plus un mois ouvert — la règle du mois CLOS s'applique, et le refus le dit (abschluss/monatUnlesbar.js)
-  if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen(); if (!geschlossen && !unlesbar) return null;
+  if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen() && !laufenderMonatOffline(monat, { gelesen }); if (!geschlossen && !unlesbar) return null;   // ba04-9 : mois en cours, appareil hors ligne → le constat part en file
   // dernier jour du mois clos — la borne que lit korrekturPruefen
   const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))
     .toISOString().slice(0, 10);
@@ -543,7 +543,7 @@ const _durchfuehrungRepositoryRoh = {
     };
     const geschlossen = new Set();
     for (const m of new Set(eintraege.map(monatVon).filter(Boolean))) {
-      try { if (await abschlussRepository.istGeschlossen(m) || !monatSicherGelesen()) geschlossen.add(m); }   // H3 · tour 2, décision (b) : le geste de MASSE ne porte pas de motif — un mois illisible est écarté comme un mois clos
+      try { if (await abschlussRepository.istGeschlossen(m) || (!monatSicherGelesen() && !laufenderMonatOffline(m))) geschlossen.add(m); }   // ba04-9 : idem pour le geste de masse   // H3 · tour 2, décision (b) : le geste de MASSE ne porte pas de motif — un mois illisible est écarté comme un mois clos
       catch { geschlossen.add(m); }
     }
     let irgendeinerZu = false;
