@@ -31,7 +31,8 @@ import { bandSiebenSaetze, bandSiebenMischen, SMART_BAND_SIEBEN } from "../../mo
 import { lageFuer } from "../../lib/smart/lage.js";
 import { DIMENSIONEN } from "../../lib/smart/dimensionen.js";
 import LageSchirm from "../../modules/smart/components/Lage.jsx";
-import { setSmartSchalterLeser, SMART_SCHALTER } from "../../modules/smart/schalter.js";
+import { setSmartSchalterLeser } from "../../modules/smart/schalter.js";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { WELT, JETZT, QUELLEN } from "./_welt.js";
 
 const RACINE = path.resolve(__dirname, "../../..");
@@ -39,7 +40,21 @@ const SRC = path.join(RACINE, "src");
 const lies = (rel) => fs.readFileSync(path.join(RACINE, rel), "utf8");
 
 export const BUERO_PROFILE = Object.freeze(Object.keys(DROLE_LABEL));
-export const ALLE_EIN = Object.freeze(Object.fromEntries(Object.values(SMART_SCHALTER).map((k) => [k, "ein"])));
+/** TOUS les interrupteurs SMART qui AJOUTENT (fiches docs/schalter/smart-*.md),
+ *  lus dans les fiches pour que chaque chantier livré entre dans la mesure
+ *  sans retoucher ce fichier. `smart.kein_modell` est un RETRAIT (CH13) : il
+ *  n'entre pas dans « tout EIN ». */
+const SCHALTER_DIR = path.join(RACINE, "docs", "schalter");
+export const SMART_SCHALTER_ALLE = Object.freeze(fs.readdirSync(SCHALTER_DIR)
+  .filter((f) => /^smart-.*\.md$/.test(f))
+  .map((f) => {
+    // La clé de la fiche = la clé `smart.*` qu'elle cite le plus (les fiches n'ont pas toutes le même titre).
+    const n = {};
+    for (const m of fs.readFileSync(path.join(SCHALTER_DIR, f), "utf8").matchAll(/smart\.[a-z_]+/g)) n[m[0]] = (n[m[0]] || 0) + 1;
+    return Object.entries(n).sort((x, y) => y[1] - x[1])[0]?.[0];
+  })
+  .filter((k) => k && k !== "smart.kein_modell").sort());
+export const ALLE_EIN = Object.freeze(Object.fromEntries(SMART_SCHALTER_ALLE.map((k) => [k, "ein"])));
 
 /** Les cinq profils dont la Lage doit porter le score du Radar (V5 §3 l. 7). */
 export const RADAR_PROFILE = Object.freeze(["chefin", "teamleiter", "qm", "lnb", "projektmanager"]);
@@ -96,12 +111,14 @@ function lageBuero(profil) {
   const lage = lageFuer(profil, WELT, { jetzt: JETZT, erlaubt, quellen: QUELLEN });
   const offen = erlaubt.includes("lage");
   const siebenGezaehlt = lage.dimensionen.length === 7 && lage.dimensionen.every((d) => d.zahl !== null && d.zahl !== undefined);
-  const html = renderToStaticMarkup(createElement(LageSchirm, { lage, drole: profil, name: "", jetzt: JETZT }));
+  // Les lecteurs serveur de la Lage (Radar CH6, relais CH4) sont injectés : aucun réseau.
+  const html = renderToStaticMarkup(createElement(LageSchirm, { lage, drole: profil, name: "", jetzt: JETZT,
+    radarLaden: () => null, relaisLaden: () => null }));
   const heuteZuerst = html.includes('data-anker="lage.heute-zuerst"');
-  const radar = lage.dimensionen.find((d) => d.id === "radar") || {};
   return {
     offen, gelesen: !!lage.gelesen, siebenGezaehlt, heuteZuerst,
-    radarProzent: typeof radar.prozent === "number" && Number.isFinite(radar.prozent),
+    // CH6 : la carte du Radar dans la Lage (« <score> %, <n> Lücken », ou « nicht gemessen »).
+    radarProzent: html.includes('data-anker="lage.radar"'),
     voll: offen && !!lage.gelesen && siebenGezaehlt && heuteZuerst,
   };
 }
@@ -170,6 +187,8 @@ export function messeVerbunden() {
     if (f.endsWith(path.join("lib", "smart", "verbunden.js"))) continue;
     const t = fs.readFileSync(f, "utf8");
     for (const m of t.matchAll(/verbundenFuer\(\s*\{\s*art\s*:\s*["']([a-z]+)["']/g)) montiert.add(m[1]);
+    // CH5 (smart-f4) : le bouton commun du volet, monté par l'écran hôte de l'objet.
+    for (const m of t.matchAll(/<VerbundenKnopf\s+objekt=\{\{\s*art\s*:\s*["']([a-z]+)["']/g)) montiert.add(m[1]);
   }
   const objekte = VERBUNDEN_OBJEKTE.filter((o) => montiert.has(o));
   return { objekte, zahl: objekte.length, ziel: VERBUNDEN_OBJEKTE.length };
@@ -210,6 +229,7 @@ let schalterJetzt = {};
 export function messen(schalter = {}) {
   schalterJetzt = { ...schalter };
   setSmartSchalterLeser(() => ({ ...schalter }));
+  _readFromFuerBank({ ...schalter });   // les interrupteurs des autres fenêtres lisent readFromKarte
   try {
     const lage = messeLage();
     const band = messeBand();
@@ -223,6 +243,7 @@ export function messen(schalter = {}) {
     };
   } finally {
     setSmartSchalterLeser(null);
+    _readFromFuerBank(null);
   }
 }
 
