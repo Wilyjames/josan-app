@@ -1,4 +1,4 @@
-// M2 · 12.11.2026 — lignes INVENTÉES posées dans event_log pour le banc verlauf-lohn (431340).
+// M2 · 12.11.2026 — lignes INVENTÉES posées dans event_log pour le banc verlauf-lohn (431350).
 // [nom, est de paie (prédicat de M2), colonnes]. « zora-z » est un tiers, « anna-a » le MA du monde.
 export const ZEILEN = [
   // — de paie —
@@ -19,7 +19,8 @@ export const ZEILEN = [
   ["a-app-config", false, { typ: "app_config.update", tabelle: "app_config", payload: { alt: { lohnklaerung_frist: 1 }, neu: {} } }],
   ["a-rechte", false, { typ: "role_permissions.insert", tabelle: "role_permissions", payload: { rolle: "lohn", permission: "lohn.select" } }],
   ["a-fz", false, { typ: "fahrzeuge.update", tabelle: "fahrzeuge", payload: { alt: {}, neu: {} } }],
-  ["a-buero-kond", false, { typ: "buero_konditionen.update", tabelle: "buero_konditionen", payload: { alt: { fixgehalt: 3000 }, neu: { fixgehalt: 3100 } } }],
+  // Fixgehalt (buero_konditionen) : de la paie depuis 17:36Z (M2) — le cas de G10.
+  ["a-buero-kond", true, { typ: "buero_konditionen.update", tabelle: "buero_konditionen", payload: { alt: { fixgehalt: 3000 }, neu: { fixgehalt: 3100 } } }],
   ["a-monatsabschl", false, { typ: "monatsabschluesse.update", tabelle: "monatsabschluesse", payload: { alt: {}, neu: { daten: { brutto: 1 } } } }],
 ];
 export const LOHN = new Set(ZEILEN.filter((z) => z[1]).map((z) => z[0]));

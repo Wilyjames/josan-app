@@ -1,5 +1,5 @@
 // =============================================================================
-// M2 · 12.11.2026 — COÛT de 20261112431340 (exigence de M2) : verlauf_seite ne doit pas ralentir ;
+// M2 · 12.11.2026 — COÛT de 20261112431350 (exigence de M2) : verlauf_seite ne doit pas ralentir ;
 // aucune fonction appelée par ligne. 176 000 lignes inventées dans event_log (≈ 6 % de paie, comme en
 // prod : 6 634 sur ≈ 110 000), réparties sur 30 jours. Mesure AUS puis AN (greffe posée), médiane de 5,
 // pour Teamleiter (masqué) et Geschäftsführung (libre), plus EXPLAIN ANALYZE de la lecture directe.
@@ -28,7 +28,7 @@ const SEITE = `select count(*) from public.verlauf_seite(null, null, null, null,
 const DIREKT = `select count(*) from public.event_log where am > now() - interval '30 days'`;
 const messung = {};
 
-describe("431340 · coût sur 176 000 lignes", () => {
+describe("431350 · coût sur 176 000 lignes", () => {
   beforeAll(async () => {
     db = await weltAufbauen();
     await q(`insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing`);

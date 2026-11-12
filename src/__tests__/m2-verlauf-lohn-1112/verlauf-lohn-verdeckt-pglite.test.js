@@ -1,9 +1,9 @@
 // =============================================================================
-// M2 · 12.11.2026 — banc de 20261112431340 (verlauf-lohn-verdeckt, décision du propriétaire) :
+// M2 · 12.11.2026 — banc de 20261112431350 (verlauf-lohn-verdeckt, décision du propriétaire) :
 // dans le Verlauf, les entrées de PAIE ne sont lisibles que par qui a lohn.betraege_lesen ; une
 // session MA garde ses propres entrées ; tout le reste de l'historique est inchangé.
 // Monde : toutes les migrations du tree + droits de PRODUCTION (audit-droits/_welt.js). Pour jouer
-// « le 35 entier, puis 431340 » : AUDIT_DF_DIR=<dossier des 52 fichiers de FILE-35 v3 + 431220>.
+// « le 35 entier, puis 431350 » : AUDIT_DF_DIR=<dossier des 52 fichiers de FILE-35 v3 + 431220>.
 // Chemins, profil par profil (15 dispo + 2 MA) :
 //   direkt = select sur event_log (RLS) · seite = verlauf_seite() · refs = verlauf_zu_refs()
 //   richt = verlauf_richtigstellungen() · nutzung = verlauf_nutzung(rôle) — les 4 RPC sont SECURITY DEFINER.
@@ -54,7 +54,7 @@ async function alleLesen() {
 const WEGE = ["direkt", "seite", "refs", "richt", "brut"];
 const ohneLohn = (x) => (Array.isArray(x) ? x.filter((n) => !LOHN.has(n)) : x);
 
-describe("431340 · la paie du Verlauf réservée à lohn.betraege_lesen", () => {
+describe("431350 · la paie du Verlauf réservée à lohn.betraege_lesen", () => {
   let bildVorher, ersteAnwendung, aus, an, anErgebnis, zurueckErgebnis, bildZurueck, zurueck;
   beforeAll(async () => {
     db = await weltAufbauen();
@@ -146,14 +146,20 @@ describe("431340 · la paie du Verlauf réservée à lohn.betraege_lesen", () =>
     for (const x of r) expect(x.z, ids.get(x.i)).toBe(LOHN.has(ids.get(x.i)));
   });
 
-  it("⑨ G10 (mesure, sans action) : sous AN, ce qui montre encore un Fixgehalt à un rôle sans lohn.betraege_lesen", () => {
+  it("⑨ G10 / Fixgehalt : sous AN, AUCUNE ligne qui montre un Fixgehalt n'est lisible sans lohn.betraege_lesen ; admin et GF la lisent", () => {
     const fix = new Set(ZEILEN.filter(([, , z]) => JSON.stringify(z).includes("fixgehalt")).map((z) => z[0]));
+    expect([...fix].sort()).toEqual(["a-buero-kond", "v-buero-kond"]);
     const sichtbar = new Set();
     for (const wer of Object.keys(KONTEN).filter((w) => !MIT_BETRAEGEN.includes(w))) for (const weg of WEGE) {
-      if (Array.isArray(an[wer][weg])) for (const n of an[wer][weg]) if (fix.has(n)) sichtbar.add(n);
+      if (Array.isArray(an[wer][weg])) for (const n of an[wer][weg]) if (fix.has(n)) sichtbar.add(`${wer}:${weg}:${n}`);
     }
-    // Réponse à M2 : une ligne d'AUDIT de la table buero_konditionen (typ buero_konditionen.update, tabelle
-    // buero_konditionen) reste lisible en direct par TL et QM ; l'entrée du Verlauf (domaene lohn) est cachée.
-    expect([...sichtbar].sort()).toEqual(["a-buero-kond"]);
+    expect([...sichtbar]).toEqual([]);
+    for (const wer of ["teamleiter", "qm"]) {                 // l'audit buero_konditionen : en direct sous AUS, plus sous AN
+      expect(aus[wer].direkt, wer).toContain("a-buero-kond");
+      expect(an[wer].direkt, wer).not.toContain("a-buero-kond");
+    }
+    for (const weg of WEGE) if (Array.isArray(an.einsatzleiter[weg])) expect(an.einsatzleiter[weg], `einsatzleiter ${weg}`).not.toContain("v-buero-kond");
+    for (const wer of ["master", "chefin"]) expect(an[wer].direkt, wer).toEqual(expect.arrayContaining(["a-buero-kond", "v-buero-kond"]));
+    expect(an.lohn.seite).toContain("v-buero-kond");          // lohn : par les RPC (pas de verlauf.select en direct)
   });
 });

@@ -1,6 +1,6 @@
 # Schalter `verlauf:lohn_verdeckt` — Runbook
 
-Stand 12.11.2026, Migration **20261112431340** (Nummer von A.mig), Lot verlauf-lohn-verdeckt (M2.smart-f4).
+Stand 12.11.2026, Migration **20261112431350** (Nummer von A.mig), Lot verlauf-lohn-verdeckt (M2.smart-f4).
 Entscheidung des Inhabers (12.11, 16:5xZ), auf alle Rollen ohne `lohn.betraege_lesen` erweitert (M2, 17:04Z).
 **Nur der Deploy-Agent schaltet.** Erst Staging `S`, dann Prod `P`. Standard: **AUS** (Schlüssel fehlt).
 
@@ -11,14 +11,15 @@ Im Verlauf (`event_log`) sind **Lohn-Einträge** nur noch für Konten **mit** `l
 **Lohn-Eintrag** (Prädikat von M2):
 
 ```
-((ref_text || tabelle) ~* 'lohn' OR domaene ~* 'lohn' OR typ like 'lohn%')
+((ref_text || tabelle) ~* 'lohn' OR domaene ~* 'lohn' OR typ like 'lohn%'
+ OR tabelle = 'buero_konditionen')          -- Fixgehalt = Lohn (M2, 17:36Z)
 ```
 
 ausgenommen:
 - `tabelle` app_config, role_permissions, rechte_katalog, app_state_ma_schreibregel (Fehltreffer über Schlüssel- oder Rechtenamen);
 - `domaene` notifications (Glocke: Titel, Typ, Empfänger, kein Betrag).
 
-Gemessen (PGlite, Produktionsrechte, FILE-35 v3 + 431220 + 431340). Wer liest Lohn-Einträge:
+Gemessen (PGlite, Produktionsrechte, FILE-35 v3 + 431220 + 431350). Wer liest Lohn-Einträge:
 
 | Konto | AUS | AN |
 |---|---|---|
@@ -38,7 +39,7 @@ Kein Recht wird geändert, keine Daten werden geschrieben.
 
 ## Reihenfolge
 
-1. **Migration 431340** einspielen. Sie legt nur neue Funktionen an. Ohne Schalter bleiben **alle bestehenden Körper und Policies Wort für Wort** (Bank ①: `anwenden()` meldet `aus : `).
+1. **Migration 431350** einspielen. Sie legt nur neue Funktionen an. Ohne Schalter bleiben **alle bestehenden Körper und Policies Wort für Wort** (Bank ①: `anwenden()` meldet `aus : `).
 2. **Staging, Schalter an, dann anwenden**:
    ```sql
    update public.app_config set value = value || '{"verlauf:lohn_verdeckt":"an"}'::jsonb where key = 'read_from';
@@ -69,10 +70,10 @@ Gemessen auf 176 000 Zeilen, Median von 5 (Bank `verlauf-lohn-kosten-pglite`):
 | direkte Lesung über 30 Tage | 5,29 s | 5,04 s |
 
 - Die direkte Lesung ist schon unter AUS langsam: die bestehenden Masken rufen je Zeile eine Funktion auf (`verlauf_direkt_verdeckt`, `verlauf_med_verdeckt`). Das ist nicht neu.
-- 431340 liest das Recht **einmal je Abfrage** (InitPlan). Das Prädikat steht inline; es wird keine Funktion je Zeile aufgerufen.
+- 431350 liest das Recht **einmal je Abfrage** (InitPlan). Das Prädikat steht inline; es wird keine Funktion je Zeile aufgerufen.
 
 ## Offen
 
-- **G10** (20261111429910, `verlauf.lohn_maske_serveur`, nicht gesetzt): Unter AN bleibt eine Zeile ohne Lohn-Prädikat lesbar, die ein Fixgehalt zeigt: die **Audit-Zeile der Tabelle `buero_konditionen`** (`typ buero_konditionen.*`, `tabelle buero_konditionen`), direkt für Teamleiter und QM. Der Verlauf-Eintrag `buero_kondition` (Domäne `lohn`) ist verdeckt. → G10 auf 431340 neu schreiben, oder `buero_konditionen` ins Prädikat aufnehmen (Entscheidung M2/Inhaber).
+- **G10** (20261111429910, `verlauf.lohn_maske_serveur`, nicht gesetzt): durch 431350 abgedeckt. Die Audit-Zeile `buero_konditionen` (Fixgehalt) steht im Prädikat. Unter AN zeigt keine Zeile mehr einem Konto ohne `lohn.betraege_lesen` ein Fixgehalt (Bank ⑨). G10 wird laut M2 archiviert und nie gesetzt.
 - `monatsabschluesse` (Audit) fällt nicht unter das Prädikat. In Prod hat die Tabelle 0 Zeilen (M2).
-- **Bank**: `src/__tests__/m2-verlauf-lohn-1112/`. Mit `AUDIT_DF_DIR=<FILE-35 v3 + 431220>` spielt sie den 35 ganz, dann 431340.
+- **Bank**: `src/__tests__/m2-verlauf-lohn-1112/`. Mit `AUDIT_DF_DIR=<FILE-35 v3 + 431220>` spielt sie den 35 ganz, dann 431350.

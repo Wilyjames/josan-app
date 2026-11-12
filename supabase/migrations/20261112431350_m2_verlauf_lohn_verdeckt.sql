@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261112431340 · M2 (lot verlauf-lohn-verdeckt) — numéro attribué par A.mig (…5vy5).
+-- 20261112431350 · M2 (lot verlauf-lohn-verdeckt) — numéro attribué par A.mig (17:19Z ; 431340 est à ketten-500).
 -- DÉCISION DU PROPRIÉTAIRE (12.11, 16:5xZ ; élargissement aux autres rôles confirmé par M2 17:04Z) :
 -- dans le Verlauf (event_log), les entrées de PAIE ne sont lisibles QUE par qui a
 -- `lohn.betraege_lesen` (administrator, geschaeftsfuehrung, lohn). Tous les autres rôles gardent
@@ -11,7 +11,9 @@
 -- (verlauf_seite, verlauf_zu_refs, verlauf_richtigstellungen, verlauf_nutzung) que la RLS ne couvre pas.
 --
 -- LA LIGNE « DE PAIE » (prédicat de M2, 17:04Z) :
---     ((ref_text || tabelle) ~* 'lohn'  OR  domaene ~* 'lohn'  OR  typ like 'lohn%')
+--     ((ref_text || tabelle) ~* 'lohn'  OR  domaene ~* 'lohn'  OR  typ like 'lohn%'
+--      OR tabelle = 'buero_konditionen')     -- le salaire fixe (Fixgehalt) : de la paie (M2, 17:36Z) ;
+--                                             -- couvre le cas de G10 (20261111429910, jamais posée)
 --   SAUF, nommés (faux positifs mesurés, aucun montant) :
 --     · tabelle app_config, role_permissions, rechte_katalog, app_state_ma_schreibregel
 --       (attrapées par un nom de clé ou de droit) ;
@@ -80,7 +82,7 @@ set search_path = public, pg_temp
 as $$
   select format(
     '((select public.verlauf_lohn_frei()) or not ('
-    || '((coalesce(%1$sref_text, '''') || coalesce(%1$stabelle, '''')) ~* ''lohn'' or coalesce(%1$sdomaene, '''') ~* ''lohn'' or coalesce(%1$styp, '''') like ''lohn%%'')'
+    || '((coalesce(%1$sref_text, '''') || coalesce(%1$stabelle, '''')) ~* ''lohn'' or coalesce(%1$sdomaene, '''') ~* ''lohn'' or coalesce(%1$styp, '''') like ''lohn%%'' or coalesce(%1$stabelle, '''') = ''buero_konditionen'')'
     || ' and coalesce(%1$stabelle, '''') not in (''app_config'', ''role_permissions'', ''rechte_katalog'', ''app_state_ma_schreibregel'')'
     || ' and coalesce(%1$sdomaene, '''') <> ''notifications''))',
     case when coalesce(p_alias, '') = '' then '' else p_alias || '.' end)
@@ -95,7 +97,8 @@ language sql
 immutable
 set search_path = public, pg_temp
 as $$
-  select ((coalesce(p_ref_text, '') || coalesce(p_tabelle, '')) ~* 'lohn' or coalesce(p_domaene, '') ~* 'lohn' or coalesce(p_typ, '') like 'lohn%')
+  select ((coalesce(p_ref_text, '') || coalesce(p_tabelle, '')) ~* 'lohn' or coalesce(p_domaene, '') ~* 'lohn' or coalesce(p_typ, '') like 'lohn%'
+          or coalesce(p_tabelle, '') = 'buero_konditionen')
      and coalesce(p_tabelle, '') not in ('app_config', 'role_permissions', 'rechte_katalog', 'app_state_ma_schreibregel')
      and coalesce(p_domaene, '') <> 'notifications'
 $$;
