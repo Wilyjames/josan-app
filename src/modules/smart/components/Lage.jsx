@@ -51,8 +51,17 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx";   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
-import { herkunftVon } from "../../../lib/smart/herkunft.js"; import LageKetten from "./LageKetten.jsx"; import ErneuerungVorschlaege from "../../ketten/components/ErneuerungVorschlaege.jsx";   // SMART CH8 (12.11.) : une échéance propose sa chaîne, seulement si lage.fristKetten existe (smart.vorschau_kette)   // SMART CH7 (12.11.) : la vue « Ketten », seulement si lage.ketten existe (smart.kette_kompass)   // 03.11. : die Einladung zu den Benachrichtigungen
+import { herkunftVon } from "../../../lib/smart/herkunft.js"; import LageKetten from "./LageKetten.jsx"; import ErneuerungVorschlaege from "../../ketten/components/ErneuerungVorschlaege.jsx"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js";   // SMART CH7 / CH8 / CH9 (12.11.) : la vue « Ketten » (smart.kette_kompass), une échéance propose sa chaîne (smart.vorschau_kette), « Was wäre, wenn … » depuis la Herkunft (smart.zwilling_woche) — chacun AUS par défaut   // 03.11. : die Einladung zu den Benachrichtigungen
 // (06.11.2026, hotfix Wilfrid : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
+
+// SMART CH9 · 12.11.2026 — « Was wäre, wenn … » : depuis le « Warum ? » d'un
+// compte, le Zwilling du profil (le Wochenplan, « Diese Woche prüfen », ou la
+// Machbarkeit des Projekte). AUS, ou sans écran du Zwilling : aucun geste.
+function wasWaereWenn(lage, onGehZu) {
+  if (!onGehZu || !zwillingWocheAn()) return null;
+  const ziel = (((lage && lage.dimensionen) || []).find((x) => x && x.id === "zwilling") || {}).ziel || null;
+  return ziel ? () => onGehZu({ view: ziel, anker: ziel === "plan" ? "zwilling.woche" : null }) : null;
+}
 
 function Dimension({ d, lage, onGehZu }) {
   const gemessen = d.zahl !== null && d.zahl !== undefined;
@@ -65,7 +74,8 @@ function Dimension({ d, lage, onGehZu }) {
         {gemessen
           ? <span className="sm-chip lage-dim-zahl" data-anker="lage.dimension.zahl">{d.zahl}</span>
           : <span className="lage-dim-nicht" data-anker="lage.dimension.stumm" title={d.grund ? tt(d.grund) : ""}>{tt("nicht gemessen")}</span>}
-        <Herkunft herkunft={herkunftVon("lage-dimension", { dimension: d.id, lage })} titel={tt(d.wort)} />
+        <Herkunft herkunft={herkunftVon("lage-dimension", { dimension: d.id, lage })} titel={tt(d.wort)}
+          onSimulation={wasWaereWenn(lage, onGehZu)} />
       </div>
       <p className="lage-dim-satz">{tt(d.satz)}</p>
       {!gemessen && d.grund ? <p className="lage-dim-grund">{tt(d.grund)}</p> : null}
