@@ -35,7 +35,7 @@ const neuesLn = (schicht, baustelle, ma, status) =>
   w("insert into public.leistungsnachweise (schicht_id, baustelle_id, sakra_mitarbeiter_id, status) values ($1,$2,$3,$4) returning id", [schicht, baustelle, ma, status]);
 
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: ["20261111421930_s_chantier_ln_erfassen_einmal.sql", "20261112418550_s_chantier_ln_idempotenz_je_ln.sql"] });   // monde d'AVANT S-CHANTIER-23 (ln-03) et d'avant 418550 (ln-04) ; les verts d'après : ln-erfassen-einmal-pglite, ln-idempotenz-je-ln-pglite
+  db = await basisAufbauen({ ohne: ["20261111421930_s_chantier_ln_erfassen_einmal.sql", "20261112418550_s_chantier_ln_idempotenz_je_ln.sql", "20261112418610_s_chantier_ln_gf_pruefen_schalter.sql"] });   // monde d'AVANT S-CHANTIER-23 (ln-03) et d'avant 418550 (ln-04) ; les verts d'après : ln-erfassen-einmal-pglite, ln-idempotenz-je-ln-pglite
   o.MA1 = await w("insert into public.mitarbeiter (source_key, name) values ('anna-a','Anna Arndt') returning id");
   o.MA2 = await w("insert into public.mitarbeiter (source_key, name) values ('bert-b','Bert Brandt') returning id");
   await q("update public.profiles set mitarbeiter_uuid = $1 where id = $2", [o.MA1, KONTEN.ma.sub]);
@@ -88,8 +88,18 @@ describe("ln-01 · garde des RPC ln_* × 16 rôles", () => {
     const rechte = await q("select permission from public.role_permissions where rolle = 'geschaeftsfuehrung' and permission in ('ln.bearbeiten','schreiben.ln','ln.select') order by 1");
     expect(rechte.map((r) => r.permission)).toEqual(["ln.select", "schreiben.ln"]);   // elle écrit le KV (schreiben.ln), pas les tables
   });
-  it.fails("S-CHANTIER ln-02 : la chefin, que l'app laisse juger un LN (roles.js ln.standard = master, chefin, lnb), passe ln_pruefen", async () => {
-    expect(await probe("chefin", "select public.ln_pruefen($1,true,null,null,null)", [o.L3])).toBe("ok");
+  // RETOURNÉ (M1.ba-02, 12.11) : décision du propriétaire (M2 13:48Z) ; correctif 20261112418610, garde de
+  // ln_pruefen greffée, derrière read_from["chantier:ln_gf_pruefen"] = "an" (STANDARD AUS). Ce monde est
+  // monté SANS 418610 : l'it la pose et allume l'interrupteur dans une transaction ANNULÉE.
+  // ROUGE sans le fichier, VERT avec. Vert d'après complet : ln-gf-pruefen-pglite.
+  it("S-CHANTIER ln-02 : la chefin, que l'app laisse juger un LN (roles.js ln.standard = master, chefin, lnb), passe ln_pruefen (avec 418610, chantier:ln_gf_pruefen = an)", async () => {
+    await db.exec("begin");
+    try {
+      await spielen(db, "20261112418610_s_chantier_ln_gf_pruefen_schalter.sql");
+      await q(`insert into public.app_config (key, value) values ('read_from', '{"chantier:ln_gf_pruefen":"an"}'::jsonb)
+               on conflict (key) do update set value = public.app_config.value || excluded.value`);
+      expect(await als(db, "chefin", () => code(db.query("select public.ln_pruefen($1,true,null,null,null)", [o.L3])))).toBe("ok");
+    } finally { await db.exec("rollback"); }
   });
 
   it("ln_einreichen · JUSTE avec le claim user_role : le Mitarbeiter dépose SON LN (ok), pas celui d'un autre (42501)", async () => {

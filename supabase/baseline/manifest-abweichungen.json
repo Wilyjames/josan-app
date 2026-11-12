@@ -167,6 +167,13 @@
       "funktion:chantier_ln_anfrage_empfaenger_an()",
       "koerper:chantier_ln_anfrage_empfaenger_an()",
       "policy:ln_anfragen.ln_anfragen_select"
+    ],
+    "20261112418610": [
+      "funktion:chantier_ln_gf_pruefen_an()",
+      "funktion:ln_pruefen_darf()",
+      "koerper:chantier_ln_gf_pruefen_an()",
+      "koerper:ln_pruefen(p_ln_id uuid, p_akzeptiert boolean, p_grund_id uuid, p_note text, p_request_id text)",
+      "koerper:ln_pruefen_darf()"
     ]
   },
   "jamais": {
