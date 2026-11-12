@@ -300,7 +300,7 @@ export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = nu
     else if (wi < 0) familien.push(familie(key, "behalten", { vorher: anzahl(werte[key]), bleibt: anzahl(werte[key]), motiv: "l'étiquette n'est pas dans plan:index : l'index de semaine des clés `wi_bi` ne se résout pas" }));
     else {
       const alt = werte[key]; const neu = {}; let entfernt = 0;
-      for (const [k, v] of Object.entries(istObjekt(alt) ? alt : {})) { if (new RegExp(`^${wi}_\\d+$`).test(k)) entfernt += 1; else neu[k] = v; }
+      for (const [k, v] of Object.entries(istObjekt(alt) ? alt : {})) { if (new RegExp(`^${wi}_\\d+$`).test(k) || /^\d+$/.test(k.startsWith(M.pipe) ? k.slice(M.pipe.length) : "")) entfernt += 1; else neu[k] = v; }   // L-REFUS-7 · A#5/X5 : la clé stable de la semaine part avec elle
       familien.push(familie(key, entfernt ? "entfernen" : "unveraendert", { vorher: anzahl(alt), entfernt, bleibt: anzahl(alt) - entfernt, neu: entfernt ? neu : undefined, motiv: `notes de Kasten à l'index de semaine ${wi}` }));
     }
   }
