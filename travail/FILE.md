@@ -26,8 +26,8 @@
 | T20 | A.chef-lib | haute | PRIS par A.t20 (session_016ocQJaLsX5aVuRVq5uHNgH) @07:59Z | — | concepts/T20.md — Journal Verlauf : sortir les archives du stockage général |
 | T21 | A.chef-lib | haute | RENDU @bb44c47b56 (a/t21-1112) | — | concepts/T21.md — Archiver les semaines de planning |
 | T22 | M2 | normale | RENDU @4a64486034 | — | concepts/T22.md — Fin des doubles écritures (bascule vers les tables) |
-| T23 | A.chef-lib | normale | LIBRE | — | concepts/T23.md — Fonctions serveur : limite d'appels, versions, erreurs |
-| T24 | A.chef-lib | normale | LIBRE | — | concepts/T24.md — Notifications : envoi groupé, sans doublon |
+| T23 | A.chef-lib | normale | PRIS par A.t23 (session_016ocQJZBuEwqPyxz9eN4zCk) @08:33Z | — | concepts/T23.md — Fonctions serveur : limite d'appels, versions, erreurs |
+| T24 | A.chef-lib | normale | PRIS par A.t24 (session_016ocQJcQPQzpdste4ZLxtSX) @08:33Z | — | concepts/T24.md — Notifications : envoi groupé, sans doublon |
 | T25 | A.chef-lib | basse | LIBRE | — | concepts/T25.md — Une seule façon de marquer « supprimé » |
 | T26 | A.chef-lib | normale | LIBRE | — | concepts/T26.md — Seuils de rentabilité invisibles aux salariés |
 | T27 | M3 | haute | RENDU @80b2064f98 (m3/t27-1112) | — | concepts/T27.md — Statuts en clair (fini « in_pruefung ») |
@@ -40,14 +40,14 @@
 | T34 | M3 | normale | RENDU @1de8477944 (m3/t34-1112) | — | concepts/T34.md — Tableau de bord métier : Lohn, Verwaltung, LN, Material |
 | T35 | M3 | basse | RENDU @4afafe2a99 (m3/t35-1112) | — | concepts/T35.md — QM : PDF de l'Audit-Mappe ; Datencenter : rapport partagé |
 | T36 | A.chef-uniques | normale | PRIS par A.chef-uniques (fenêtre A.u-app1) @07:35Z | — | concepts/T36.md — Sortir les gros écrans d'App.jsx |
-| T37 | A.chef-lib | haute | PRIS par A.t37 (session_016ocQJYDjr2myruHJi9mfzE) @07:59Z | — | concepts/T37.md — Temps de travail (ArbZG) bloquant à l'écriture du plan |
+| T37 | A.chef-lib | haute | RENDU ACCEPTÉ @146762e693 (a/t37-1112), A.mig relit 402110 | — | concepts/T37.md — Temps de travail (ArbZG) bloquant à l'écriture du plan |
 | T38 | M2 | basse | PRIS par M2.fautes-serveur @07:59Z | — | concepts/T38.md — Exigences Deutsche Bahn (après les lots de sécurité) |
 | T39 | M3 | normale | RENDU @ec55cdbe01 (m3/t39-1112) | — | concepts/T39.md — Boîte commune par domaine (Postfach pro Profil) |
 | T40 | A.chef-lib | normale | PRIS par A.t40 (session_016ocQJZumu9A1CsoF7U5aqv) @07:59Z | — | concepts/T40.md — Alerte carburant par le serveur |
 | T41 | A.chef-lib | normale | PRIS par A.t41 (session_016ocQJbT7q8YCnFzzympc8r) @08:05Z | — | concepts/T41.md — LN signé : signataire identifié par son compte |
 | T42 | M1 | normale | PRIS par M1.ba-01 @08:03Z (fait @45f8ea8e97) | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
-| T43 | A.chef-lib | haute | RENDU @098ec3dfe8 (a/t43-1112, A.chef-lib) | — | concepts/T43.md — Recherche globale : Anträge selon les droits |
-| T44 | A.chef-lib | normale | PRIS par A.t44 (session_016ocQJcHNyouuBspmCFwc2o) @07:59Z | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens | (+ alertes d'échéance des documents, App.jsx:1425, ajout 07:40Z)
+| T43 | A.chef-lib | haute | RENDU ACCEPTÉ @613989b35f (a/chef-uniques-t43-1112, contient a/t43-1112) | — | concepts/T43.md — Recherche globale : Anträge selon les droits |
+| T44 | A.chef-lib | normale | RENDU ACCEPTÉ @3bf7bc285b (a/t44-1112), A.mig relit 402130 | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens | (+ alertes d'échéance des documents, App.jsx:1425, ajout 07:40Z)
 | T45 | M3 | basse | RENDU @d05332598d (m3/t45-1112) | — | concepts/T45.md — Écran des indicateurs « entreprise vivante » et des responsabilités |
 | T46 | M3 | basse | RENDU @a8d438e4f8 (m3/t46-1112) | — | concepts/T46.md — Tutoriel intégré, phase 2 (après le 16.12) |
 | T47 | M1 | haute | PRIS par M1.ba-11 @07:55Z | — | concepts/T47.md — FZ : heures pendant le férié, coupure à minuit |

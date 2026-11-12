@@ -1,4 +1,4 @@
-# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 08:22Z
+# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 08:35Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Propriétaire de src/lib/** (sauf roles.js) et du bloc qualité. Coordinateur : A (session_016ocQJbH7Ku9QmZL6sSaMP1).
@@ -30,19 +30,21 @@ Relectures et décisions de ce matin :
 Fenêtres vivantes (une ligne de FILE.md chacune, migration dans ma réserve) :
 | Adresse | Session | Ligne | État |
 |---|---|---|---|
-| A.t37 | session_016ocQJYDjr2myruHJi9mfzE | T37 ArbZG (402110) | lancée 07:59Z, pas de RENDU |
+| A.t37 | session_016ocQJYDjr2myruHJi9mfzE | T37 | ACCEPTÉ @146762e693, archivée 08:33Z |
 | A.t20 | session_016ocQJaLsX5aVuRVq5uHNgH | T20 Verlauf archive (402120) | lancée 07:59Z, pas de RENDU |
-| A.t44 | session_016ocQJcHNyouuBspmCFwc2o | T44 notifications auto (402130) | RENDU 08:13Z a/t44-1112 @3bf7bc285b, à relire |
+| A.t44 | session_016ocQJcHNyouuBspmCFwc2o | T44 | ACCEPTÉ @3bf7bc285b, archivée 08:33Z |
 | A.t40 | session_016ocQJZumu9A1CsoF7U5aqv | T40 alerte carburant serveur (402140) | RPC AUS en cours, pas d'edge |
 | A.t41 | session_016ocQJbT7q8YCnFzzympc8r | T41 LN signataire par compte (402150) | lancée 08:05Z |
-Patchs reçus à relire : M2.smart-f4 CH1 beifahrerFuer « mischen » (…081115Z) ; M2.chef-serveur-2 rechteKatalog plan.archivieren 429970 (…081553Z) ; M2.smart-f2 rechteKatalog sonder.smart_radar CH6 (…081733Z) ; A.chef-uniques T43 @613989b35f (…080227Z).
+| A.t23 | session_016ocQJZBuEwqPyxz9eN4zCk | T23 fonctions serveur (402160) | lancée 08:33Z |
+| A.t24 | session_016ocQJcQPQzpdste4ZLxtSX | T24 notify groupé (402170) | lancée 08:33Z |
+Patchs : CH1 OUI ; rechteKatalog CH6 → v2 demandée (plan.archivieren caduc : 429970 SORT, décision A 08:24Z) ; T43 ACCEPTÉ @613989b35f ; T37 ACCEPTÉ @146762e693 (it.fails préexistants signalés à A).
 
 ## À FAIRE ensuite
 1. Relire T44 @3bf7bc285b, puis les autres RENDUs à leur arrivée ; relayer à A ; archiver chaque fenêtre finie.
 2. Relire les 3 patchs src/lib ci-dessus (forme LIENS ⑦, echtzeitKarte --check, lecteurs rejoués).
 3. CH7 v3 dès qu'elle arrive, puis CH8.
 4. RENDU ba-01 (backup.js:279) : relire.
-5. Lignes LIBRES chez moi : T23, T24, T26, T25 (T19 = document, réservé au propriétaire). Ouvrir une fenêtre quand une se libère (15 sessions au plus sur le compte).
+5. Lignes LIBRES chez moi : T26, T25 (T19 = document réservé au propriétaire). T23, T24 prises 08:33Z.
 6. zéro rouge ④ (sc1-ma-eigene-zeile, r35-akte-anlegen) : non fait.
 7. Pousser la relève (a/releve-chef-lib-1111) ; état de passation toutes les 30 min et à chaque RENDU.
 
