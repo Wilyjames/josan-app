@@ -991,6 +991,10 @@
       "koerper:app_state_sakrakanal_zurueck_nur_autor()",
       "trigger:app_state.trg_17_sakrakanal_zurueck_nur_autor",
       "trigger:dokumente_wache_probe.probe_trg_17_sakrakanal_zurueck_nur_autor"
+    ],
+    "20261112418520": [
+      "koerper:app_state_teilrecht_garde()",
+      "koerper:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)"
     ]
   },
   "jamais": {
