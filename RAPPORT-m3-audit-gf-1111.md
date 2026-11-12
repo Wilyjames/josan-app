@@ -120,8 +120,10 @@ Le pilote retiendra les 5 à 10 plus utilisées de cette liste après sa passe d
 - [x] Outils repris à @b3013eee4d ; mes deux patches de sonde abandonnés au profit des versions partagées (§9.4).
 - [x] Pilote de modales porté sur `abri.mjs` et sur le sélecteur de calque commun (§11).
 - [x] Les 3 scripts de masquage livrés en entier pour les 5 profils (§12).
-- [ ] **BLOQUÉ** : sonde complète GF — reprise au feu vert, même `.jsonl` (la dernière mesure gagne).
-- [ ] **BLOQUÉ** : découverte puis mesure des modales.
+- [x] Arbre gardé monté, sonde lancée 06:53:01Z avec les lignes obligatoires, **arrêtée 06:58:36Z** (A …1mqz) ; `ps` vide, `dist/` supprimé (§9.6).
+- [x] Masquage refait en sous-chaîne, liste par clefs (44 personnes) ; **faute d'un nom dans 2 commits poussés déclarée** (§12.0).
+- [ ] **BLOQUÉ** : sonde complète GF — en attente de la version `*.test.js` jouée PAR VITEST (tête + commande du chef). `.jsonl` NEUF.
+- [ ] **BLOQUÉ** : découverte puis mesure des modales — le pilote devra lui aussi passer par vitest.
 - [ ] `docs/audit-css-1111/gf.json` (chaque case, même vide, même en erreur) ; viser 0 erreur, 0 manquante.
 - [ ] `docs/audit-css-1111/gf-RESUME.md` ; vérification à l'œil des 10 défauts les plus répandus.
 - [ ] RENDU au chef (bus + `send_message`).
@@ -250,6 +252,24 @@ Après la leçon du §9.3, j'ai lu la garde avant de mesurer avec elle. Elle tou
 - `vite preview` est refusé si `dist/` porte une adresse réelle — nous ne servons pas de `dist/` de toute façon.
 
 Précision honnête sur la portée : le volet Playwright de la garde (`gardeNavigateur`, qui coupe `*.supabase.co` sur chaque contexte) s'installe par **`setupFiles` de vitest**. Ma sonde importe Playwright directement et ne passe pas par vitest : pour elle, la coupure vient d'**`abri.mjs`** (`abriter()`, HTTP **et** WebSocket), pas de la garde. L'apport de la garde à mon run est le désamorçage des adresses au niveau de vite. Les deux se cumulent, mais il ne faut pas créditer la garde d'une protection qu'elle n'exerce pas ici.
+
+## 9.6 Deuxième arrêt navigateur (A …1mqz) : un navigateur ne se lance plus que PAR VITEST
+
+Chronologie de ma mesure, telle quelle :
+
+| heure UTC | fait |
+|---|---|
+| 06:53:01Z | sonde GF lancée dans l'arbre gardé `a14a223f9b`, outils @585e3e20d5, `.jsonl` neuf, `--parallel 4` |
+| — | lignes obligatoires obtenues : `clés bidon vérifiées (7 variables…)` · `monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau` · `66 écrans` × 4 passes |
+| 06:58:36Z | **arrêt** sur décision A …1mqz : un navigateur n'est permis que lancé **par vitest**, jamais par un script node |
+| 06:58:41Z et 06:58:48Z | `ps -eo pid,args \| grep -E "vitest\|chrom\|vite\|playwright\|sonde"` → **vide** |
+| 06:58:48Z | `rm -rf "${R:?}/dist"` sur le clone et les deux worktrees ; les trois absents, vérifié par `ls` |
+
+`git ls-files dist` est vide : ce `dist/` était un artefact **non suivi**, aucun fichier du dépôt n'a été perdu, `git status` reste propre.
+
+**1 043 lignes** mesurées pendant ces 5 min 35 : gardées à part, **non réutilisées**. Le compteur final « requêtes hors 127.0.0.1 » n'a pas été imprimé, la sonde ayant été arrêtée avant sa dernière ligne — donc, comme la première fois, **non prouvé nul**, pas prouvé nul. Je ne donnerai ce chiffre dans le RENDU qu'après l'avoir vu sortir d'un run complet.
+
+En attente de la sonde transformée en `*.test.js` jouée par vitest, de sa tête et de sa commande exacte. Les trois conditions que je devrai satisfaire (synchro M3 du 06:57Z) : (a) l'arbre porte `@6dfaaf9adb` — déjà vrai, `GARDE-OK a14a223f9b` ; (b) lancement **par vitest** ; (c) `env -u` des `VITE_SUPABASE_*` et clés bidon ; `dist/` supprimé après chaque reprise et jamais servi.
 
 ## 10. Décisions du chef appliquées à ce résumé
 
