@@ -1,6 +1,6 @@
 // ============================================================
 //  M2.chef-serveur-2 · 12.11.2026 — 57014 de rpc/dokumente_ketten_der_ids SOUS 431340 « ein »
-//  (prod 22:33:56Z → 500 à 22:34:04.978Z). Migration 20261112431345 (numéro PROVISOIRE, A.mig) :
+//  (prod 22:33:56Z → 500 à 22:34:04.978Z). Migration 20261112431345 (numéro 431420 par A.mig, …jwlm ; le fichier garde le libellé provisoire 431345 dans son en-tête) :
 //  sous read_from["dokumente:ketten_filter_vorher"] = "ein", dokumente_ma_wurzeln(têtes filtrées)
 //  est calculé UNE fois au lieu d'une fois par racine. Même interrupteur, aucune clé neuve.
 //  ① ÉGALITÉ octet pour octet avec le corps de 431340 (rejoué sous *_alt), interrupteur EIN ET AUS,
@@ -69,7 +69,7 @@ beforeAll(async () => {
 }, 600000);
 afterAll(async () => { if (W) await W.db.close(); });
 
-describe("dokumente_ketten_der_ids · sous ketten_filter_vorher EIN, dokumente_ma_wurzeln UNE fois (431345)", () => {
+describe("dokumente_ketten_der_ids · sous ketten_filter_vorher EIN, dokumente_ma_wurzeln UNE fois (431420)", () => {
   it("① ÉGALITÉ octet pour octet avec l'ancien corps, sur toute la matrice, chemin des têtes et du blob", async () => {
     const [st] = await W.q(`select public.dokumente_kopf_je_fiche($1, a.version, a.updated_at, octet_length(a.value)) kopf,
         (select count(*)::int from public.dokumente_kopf_zeile k where k.key = $1) nk,
