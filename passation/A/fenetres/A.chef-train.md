@@ -396,3 +396,7 @@
   4. revert de f02fa3e128 (ln_art_gewaehlt) ;
   5. 431350 + manifest.
   Points ouverts chez M2 : (1) _zweck du manifeste refait par script, à déclarer ; (2) t12 : la garde verlauf:lohn_verdeckt manque dans ETAT-CIBLE ; (3) wortlaut-459 encore rouge (<select> natif dans LnManagementView.jsx), il faut une tête LN.
+## 22:48Z
+- ★ TRAIN 35 EN PROD à 22:44Z (a5949920d9 ; 39 migrations, staging puis prod ; sondes conformes, les 5 ln_* greffées). ★
+- EXPRESS = 431350 SEUL (décision M2 22:47Z). Ce qui est autorisé : le _zweck du manifeste refait par script (déclaré) et l'acte ETAT-CIBLE verlauf:lohn_verdeckt (null/null). t34-a monte a/express-431350-1112 sur a5949920d9. Le GO avec hash part quand t12 6/6, verlauf, m02 et c-eventlog sont verts. M2 pose avec la sonde -94 d'A.mig.
+- LN papier, sombre et ln_art_gewaehlt → 36 (M2.chef-36), porteur M2.smart-ki. Rouges : wortlaut-459 (<select> natif dans LnManagementView.jsx) et charte4b (jeton d'impression undefined, dunkel.js). wt-x de t34-a = trace (d5cd035ca2).
