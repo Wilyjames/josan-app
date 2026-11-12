@@ -1,4 +1,6 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 22:06Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 22:24Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 22:24Z — 36 : T38/R16 @1f509ab365 BLOQUÉE par moi (alerte 22:07Z : audit_kette/pruefer_zugang refusent DELETE pour tout rôle → la restauration T25 431310 l.120/123 casse en betrieb ; en system, pas sauvegardées k3 l.40) — décision M2 attendue (a system+T25 / b betrieb+restauration saute / c hors 36) ; l OUI A.mig de 21:54Z est ANTÉRIEUR à l alerte. fzteam refusionné sur le 35 : a/chef-uniques-fzteam35-1112 @5c040ea241 (remplace @e88cab1776). lohn-04 (audit-lib) à refaire dessus (roles.js l.570 partagée). wocheArchivieren @e5ce9728b7 accepté sans migration (431370 libéré).
 
 ## MISE À JOUR 22:06Z — 35 (GO bloqué sur moi, livré) : zitate @e8c00fcec6 (2 FAKTEN kanal.zuruecknehmen + kraftstoff.wocheArchivieren, portes AUS, jour emprunté déclaré) puis @589fba3dab (kontrollen.test 10/10 : senden rueckweg + 50 citations de motif recalées par le texte, forme JSON gardée — ATTENTION gs0-d2 compte les "NOTIFICATION":{ compacts). 36 : wocheArchivieren IDEMPOTENCE vert a/chef-uniques-wochenarchiv-idem-1112 @e5ce9728b7 (garde schon client, épingle k523-1 ⑥ déclarée ; 431370 jugée inutile, serveur 431150 dédoublonne déjà) ; T38+R16+431360 @1f509ab365 ; T48 OUI ; T04 renvoyé à ba-12 (FAKTEN). Jeton App.jsx : audit-lib (5 lignes), puis smart-q6, l.3470 u-app3-a.
 
