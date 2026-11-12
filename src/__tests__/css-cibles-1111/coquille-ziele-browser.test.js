@@ -43,6 +43,7 @@ async function schirm(profil, view, breite, hoehe = 900) {
 const ZIELE = {
   "menu : entrées": '.side [data-anker^="menue-eintrag-"]',
   "menu : entrées groupées": ".side .side-grp-items>button",
+  "menu : têtes de groupe": ".side .side-grp-h",
   "tête : outils": ".mainbar-tools>.mbt",
   "semaine : ‹ ›": ".wp>button",
   "semaine : KW": ".wp>.jw>.jw-knopf",
@@ -73,7 +74,10 @@ const tasten = (page) => page.evaluate((ziele) => {
       const r = e.getBoundingClientRect(); const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       const hw = Math.max(r.width, 44) / 2 - 0.5, hh = Math.max(r.height, 44) / 2 - 0.5;
       const punkte = [[-hw, -hh], [0, -hh], [hw, -hh], [hw, 0], [hw, hh], [0, hh], [-hw, hh], [-hw, 0]];
+      // seuls les points HORS de la boîte de la cible comptent (la zone ajoutée) : dans sa boîte, un coin arrondi
+      // (border-radius) ne touche pas, et c'est le dessin de la maison, pas la zone
       const miss = punkte.filter(([dx, dy]) => { const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= vw || y >= vh) return false;
+        if (Math.abs(dx) < r.width / 2 && Math.abs(dy) < r.height / 2) return false;
         const t = document.elementFromPoint(x, y); if (t && (t === e || e.contains(t))) return false;
         // l'écart entre deux cibles empilées (menu : 2 px) est partagé : le point peut tomber sur la zone de la voisine
         const nachbar = t && t.closest && t.closest(alle); return !(nachbar && nachbar !== e); });
