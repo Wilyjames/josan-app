@@ -96,3 +96,8 @@ Restes (constats, fichiers pris ou à A) : postfach ✓ (BaustellenPostfach), st
 - Rejeu 33b (m34b-lauf) : W4b et W7 verts (VITEST 0, BUILD 0, assets 135) ; W5c, css-styles et W6 en cours.
 - Reste avant la couverture des 5 profils : admin (modales).
 - dispo à l'arrêt @6812a28ad7, en attente de la refonte du masqueur d'admin.
+
+## POINT D'ARRÊT 08:14Z
+- Rejeu 33b FINI, les 5 wagons VERTS : VITEST 0, BUILD 0, assets 135, piège 0, merge-tree propre sur ed6b4c7ad0. Annoncé à A.chef-train (bus …k1js). Têtes : W4b 67003bf473, W7 4a63be3cf8, W5c f112ce1c71, css-styles 93824e8d42, W6 cb223dcf32.
+- Outils communs : masqueur + porte d'audit-admin repris @2bdbb4f645. dispo et ma rejouent sans navigateur ; buero et gf suivront après leurs postes.
+- Attendu : RENDU admin (modales), puis couverture des 5 profils à M3 + A. RENDU buero (hotfix postfach), RENDU gf (W8 navfaden).
