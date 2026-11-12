@@ -93,6 +93,15 @@
    "migration": "20261111424300_m2_droits_einfuegen_nur_lesbar.sql"
   },
   {
+   "quelle": "c15",
+   "cle": "e23",
+   "prod": false,
+   "staging": false,
+   "valeur_ein": true,
+   "fiche": "docs/schalter/bestaetigung-umbenennen-warueck-verwaltung.md",
+   "migration": "20261112418520_ba09_umbenennen_warueck_verwaltung.sql"
+  },
+  {
    "quelle": "schreib_zeile",
    "cle": "akten",
    "prod": null,
@@ -1103,6 +1112,15 @@
    "valeur_ein": "ein",
    "fiche": "docs/schalter/kraftstoff-motiv-pflicht.md",
    "migration": "20261112431330_m2_kraftstoff_motiv_pflicht.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "komm:zuruecknehmen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/komm-zuruecknehmen.md",
+   "migration": "20261112418500_komm_zuruecknehmen_nur_autor.sql"
   }
  ]
 }
