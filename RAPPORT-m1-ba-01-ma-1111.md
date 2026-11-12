@@ -322,3 +322,15 @@ Suites : antraege + maDesign2 + zeitbefund + lohn : 521 fichiers / 4630 verts ; 
 
 ## POINT D'ARRÊT (07:07Z)
 J'attends le 33a en prod : fusion dans les branches, puis rejeu vitest du pointer hors ligne (LIB-1 doit avoir disparu) et des autres gestes. J'attends aussi la réponse de M2 sur ses 2 rouges.
+
+## 25. Lot Unterkunft « Problem melden » = cas (07:08Z, ordre de M1, FAUTE de ba-05) — `m1/ba-01-unterkunft-probleme-1112` @1340945cc7
+- Interrupteur `unterkunft:probleme_fall` ; fiche `docs/schalter/unterkunft-probleme-fall.md`.
+- Migration 20261112071200 (numéro provisoire) : projecteur `uk_probleme`. Le MA ajoute et lit SES cas et ne clôt rien ; le domaine Unterkunft lit et clôt tout.
+- Client : melden, erledigen, « Gemeldete Probleme » au bureau, « Meine Meldungen » chez le MA, photo facultative.
+- src/lib : kvEigen.js et echtzeitKarte.js, posés avec l'accord d'A.chef-lib.
+- Bancs : PGlite 8, client 7, écran 4 (rouge→vert) ; 3 bancs réécrits, déclarés.
+- RENDU à A …073703Z. Reste 1 rouge (backup-portee) : porteur de backup.js demandé à A, ainsi que le n° de migration.
+
+## POINT D'ARRÊT (07:40Z)
+J'attends d'A le n° de migration et le porteur de backup.js, et de M1 le « 33a en prod » (@bcf6e6d236 ?).
+Ensuite : fusion, puis rejeu vitest (Ganze Woche, pointer hors ligne — LIB-1 —, Stunden, Vorschüsse).
