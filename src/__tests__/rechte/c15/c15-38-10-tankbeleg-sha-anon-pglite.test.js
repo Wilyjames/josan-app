@@ -68,7 +68,8 @@ describe("C15 · 38-10 · tankbeleg_doppel_sha und anon", () => {
     expect(r.err).toMatch(/permission denied/i);
   });
 
-  // AUSNAHMEN (A.mig, 12.11.2026, train 33) — EINE Zeile, nichts sonst kommt hinein.
+  // AUSNAHMEN (A.mig, 12.11.2026, train 33 ; Entscheid A 12.11 01:25Z) — EINE Zeile, nichts sonst kommt hinein.
+  //  public.konto_vor_anfrage() : « pre_request PostgREST, void, retour immédiat si anon, 424110 ».
   //  konto_vor_anfrage() : PostgREST ruft pgrst.db_pre_request VOR JEDER REST-Anfrage
   //  unter der Rolle der Anfrage auf, anon eingeschlossen. Ohne EXECUTE für anon
   //  scheitert JEDE anonyme REST-Anfrage an der Funktion (Fehler von 20261111424100,
