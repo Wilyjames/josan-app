@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 18:14Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 18:30Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -82,6 +82,7 @@
 - 18:00Z : M2 a vérifié la prod (max 431220, 877, der_ids 8d31f670 = p34d). Sonde 431350 seule (V-B + 431340, app_state 95) : a/mig-1111 @6b073234e0 sondes-express-431350.sql, validée 11/0. Ordre des sondes : c502 → 35-VB → 431350. 431340 attend fautes-serveur + le propriétaire.
 - 18:14Z : battement. Boîte vide. 420600 pas encore sur m2/smart-f3-1112. PG local tombé (relancé, p34d intact : der_ids 8d31f670, app_state 82). GO 431340 toujours attendu.
 - 18:20Z, M2 : NE PAS attendre 420600 (smart-f3 archivé ; le bouton KI repris au 36 par une autre fenêtre, qui demandera un relecteur ; le numéro 420600 reste inscrit). Règle du propriétaire : après l'express de ce soir (431340 puis 431350), je me déclare LIBRE et M2 m'archive.
+- 18:30Z : 3 variantes V-C PRÊTES (a/mig-1111 @f352ea36cb) : VC1 sans 402160 (46, 6c5b785d, app 95), VC2 sans 418500 (46, 61b018ca, app 94), VC3 sans les deux (45, 0601899f, app 94). Sondes validées. Sans 418500 : sondes-express-431350-94. À livrer si M2 choisit (19:15Z). PG local : relancer DÉTACHÉ (setsid nohup su postgres -c pg_ctl … start), sinon il meurt avec la commande.
 - EN ATTENTE : GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
