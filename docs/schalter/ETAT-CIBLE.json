@@ -259,6 +259,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "arbeitsunfall:foto_nur_verbandbuch",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/arbeitsunfall-foto-nur-verbandbuch.md",
+   "migration": "20261112418640_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "berliner_tag",
    "prod": null,
    "staging": null,
