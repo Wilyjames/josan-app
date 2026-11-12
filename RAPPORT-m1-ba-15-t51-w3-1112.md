@@ -77,3 +77,20 @@ W3 codé, bancs verts, commité et poussé. Reste : la FAUTE à A.chef-lib (envo
 - Sous le piège, N=0 : 261 fichiers, 3712 verts, tentatives sortantes 0. Il reste 2 rouges, aucun de W3 :
   - lauf4/liens ⑦ : 7 lignes, toutes dans `LvLosePanel.jsx:158` (W2, ba-04) ; le registre est à régénérer par scripts/v10/lauf4/liens.mjs ;
   - sceaux-morts ② : rouge de la prod.
+
+## POINT D'ARRÊT (12.11, 11:53Z) — W3 FINI (M1, 11:52Z)
+- Tête livrée : @408abb51e7, puis ce commit de rapport.
+- W3 comprend :
+  - le registre ;
+  - la table des statuts (trackerStatus.js) ;
+  - E4 (lecture sous AN, saisie et boîte au montant accordé) ;
+  - E11 (date de la demande figée) ;
+  - E16 (Los obligatoire sous AN) ;
+  - Wortlaut 459 (JosanWahl).
+- La FAUTE src/lib est posée (a/t51-w3-lib-1112 @c65dc9246e), fusionnée ici.
+- Rouges restants, pas de W3 :
+  - TrackerParameter.jsx (459, datumfeld) chez ba-04 ;
+  - n91 de tracker.js, réglé par ba-14 @6cf108a076 ;
+  - sceaux-morts ②, rouge de la prod.
+- Le « 1 en retard » sur train-ecrans-5 est le hotfix de l'icône (@5c0d490e0d), qui ne touche pas src/.
+- Disponible pour ba-04.
