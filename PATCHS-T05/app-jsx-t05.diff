@@ -1,15 +1,17 @@
---- a/src/legacy/App.jsx	2026-11-12 08:49:02.673144313 +0100
-+++ b/src/legacy/App.jsx	2026-11-12 08:49:02.806105316 +0100
-@@ -598,7 +598,7 @@
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index 1b1ae78884..2c350e5895 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -598,7 +598,7 @@ import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; impo
  // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
  // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
  // lisent : une seule écriture de « ce que le plan demande », jamais deux.
 -import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort } from "../modules/antraege/logic.js";   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */ import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */
-+import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort } from "../modules/antraege/logic.js"; import { istZeitMeldung, darfZeitMeldungEntscheiden, ZEIT_MELDUNG_ZIELE } from "../modules/zeitMeldung/logic.js";   /* T05 (M1.ba-13) */   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */ import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */
++import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort } from "../modules/antraege/logic.js"; import { istZeitMeldung, darfZeitMeldungEntscheiden } from "../modules/zeitMeldung/logic.js";   /* T05 (M1.ba-13) */   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */ import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */
  import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from "../lib/geld.js";
  // F1 (28.09.2026) — `nachDuplikationReindexieren` : la duplication réindexe
  // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
-@@ -4312,7 +4312,7 @@
+@@ -4312,7 +4312,7 @@ function Dispo(props){
    // Badge « Anträge » : Tausch/Vorschuss ont leur propre section (P5) ; Lohn ne
    // traite que celle-ci → son badge legacy (Urlaub/Krank) reste à 0.
    const seesAntrag=(a)=>{
@@ -18,7 +20,7 @@
      // R3.3 · F1 (Inhaber via Koordinator, 27.10) : le Lohn voit Urlaub et Krank (n°96, sonder.antrag_urlaub) ; Krank d'autrui sans détails de santé (serveur 040770)
      // vorher fest: lohn und einsatzleiter → nur urlaub/krank, alle anderen → alles
    };
-@@ -13158,13 +13158,13 @@
+@@ -13158,13 +13158,13 @@ const ANTRAG_META={urlaub:{label:"Urlaub / Abwesenheit",ic:"🏖",c:C.blue},abwe
    // cloche chez le destinataire → refus MOTIVÉ obligatoire (`antragAblehnen`,
    // n°214) → message au demandeur dans SA langue (`ttFor`) sont déjà ceux
    // des autres Anträge de cette famille.
@@ -34,7 +36,7 @@
      ?rechtOderStandard("sonder.antrag_krank",drole,["einsatzleiter","chefin","teamleiter","master"])
      :t==="urlaub"
        ?rechtOderStandard("sonder.antrag_urlaub",drole,["chefin","teamleiter","master","lohn","verwaltung"])
-@@ -13339,7 +13339,7 @@
+@@ -13339,7 +13339,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
    // Tausch & Vorschuss sont désormais traités dans la section dédiée (module P5,
    // rendue juste en-dessous) — on les exclut de la liste legacy pour éviter le doublon.
    const sees=(a)=>{
@@ -43,12 +45,12 @@
      // (limited = nurUrlaubKrank(drole), aus den Rechten)
    };
    // n°119 (S-144) : TOUT ce qui suit attend que l'écriture ait tenu. Sans
-@@ -19748,10 +19748,10 @@
+@@ -19748,10 +19748,10 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
          // Teamleiter (la Chefin en secours de décision). On ne diffuse pas une
          // demande de pantalon à quatre bureaux : la cloche qui sonne partout
          // ne sonne nulle part.
 -        sonstige:["dispo:teamleiter"]};
-+        sonstige:["dispo:teamleiter"],...ZEIT_MELDUNG_ZIELE};   /* T05 : nachmeldung → Einsatzleitung, reklamation → Lohn */
++        sonstige:["dispo:teamleiter"],nachmeldung:["dispo:einsatzleiter"],reklamation:["dispo:lohn"]};   /* T05 : = ZEIT_MELDUNG_ZIELE (modules/zeitMeldung/logic.js) */
        const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
          vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag",
 -        sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch"};
@@ -56,7 +58,7 @@
        for(const an of new Set([...antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d),...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"])]))   /* P005-02 (11.11.2026) : la règle de la maison (décision du 09.11, comme antraege/repository.js) ; aucun destinataire d avant n est retiré */
          notificationsRepository.sende({
            an,
-@@ -20008,7 +20008,7 @@
+@@ -20008,7 +20008,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
          lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
          anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
          antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2} befund={befund}/>}
@@ -65,3 +67,42 @@
        {tab==="chat"&&(teamAlt()?<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen}/>:antrOeffne&&antrOeffne.team?<MaAntraege onTeam={()=>setAntrOeffne(null)} zurueckZuTeam key="team-antr" antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne} nurLesen={nurLesen} zurSchicht={(z)=>{const idx=z&&z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):-1;if(idx>=0)setWi(idx);if(z&&z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});setTab("plan");}}/>/* FIX-TEAM 09.11 (A, APRÈS-A) : LN, Tausch, Vorschuss DANS Team — le même MaAntraege (même chemin serveur), plus la page orpheline /ma/antr ; retour à Team */:<TeamMaB1 data={data} name={name} me={me} antraege={antraege} startAbteilung={teamZiel} onStartGenutzt={()=>setTeamZiel(null)} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setAntrOeffne({bereich:z.bereich,t:Date.now(),team:true});}}} viewAs={viewAs} nurLesen={nurLesen} tt={tt}/>)}
        {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
            Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas
+diff --git a/src/modules/maDesign2/__tests__/mq2-nurlesen-schreiben.test.js b/src/modules/maDesign2/__tests__/mq2-nurlesen-schreiben.test.js
+index bc1fe3ddad..3ab0c17fcc 100644
+--- a/src/modules/maDesign2/__tests__/mq2-nurlesen-schreiben.test.js
++++ b/src/modules/maDesign2/__tests__/mq2-nurlesen-schreiben.test.js
+@@ -68,7 +68,7 @@ describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui
+     expect(lesen[2]).toBe("");                       // aucun libellé d'action
+     expect(STUNDEN).toContain(KACHEL);
+     // App.jsx L20011 (jeton A 11:21Z) : Stunden reçoit nurLesen
+-    expect(APP[20010]).toContain('onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen}/>');
++    expect(APP[20010]).toContain('onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen} onMeldung={nurLesen?null:submit}/>');
+   });
+   it("① Plan : champs en lecture, « speichern » désactivé et son geste refuse ; saveIst d'App refuse", () => {
+     expect(PLAN).toContain('value={von} readOnly={nurLesen}'); expect(PLAN).toContain('value={bis} readOnly={nurLesen}');
+diff --git a/src/modules/maDesign2/__tests__/mq2-stunden.test.js b/src/modules/maDesign2/__tests__/mq2-stunden.test.js
+index a4208c157b..c7f2639a8c 100644
+--- a/src/modules/maDesign2/__tests__/mq2-stunden.test.js
++++ b/src/modules/maDesign2/__tests__/mq2-stunden.test.js
+@@ -30,7 +30,7 @@ describe("MA-DESIGN-2 · Stunden", () => {
+     expect(MQ2.stunden).toBe(true);
+     expect(MQ2_MANQUE_STUNDEN.length).toBeGreaterThan(0);
+     const app = lies("../../../legacy/App.jsx");
+-    expect(app).toContain('{tab==="stunden"&&(MQ2.stunden?<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen}/>:<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>)}');
++    expect(app).toContain('{tab==="stunden"&&(MQ2.stunden?<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen} onMeldung={nurLesen?null:submit}/>:<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>)}');
+   });
+   it("kein Konto, kein auth.uid() (geliehene Ansicht)", () => {
+     for (const f of ["../stunden/Stunden.jsx", "../Blatt.jsx", "../index.js"]) expect(lies(f)).not.toMatch(/auth\.uid|supabase\.auth|getSession\(|getUser\(|useAuth\(|useAccount\(/);
+diff --git a/src/modules/maDesign2/__tests__/mq2-woche-urlaub-app.test.js b/src/modules/maDesign2/__tests__/mq2-woche-urlaub-app.test.js
+index 8274ad669f..3f524512a2 100644
+--- a/src/modules/maDesign2/__tests__/mq2-woche-urlaub-app.test.js
++++ b/src/modules/maDesign2/__tests__/mq2-woche-urlaub-app.test.js
+@@ -49,7 +49,7 @@ describe("MA-DESIGN-2b · App.jsx L1442 (semaine du jour) et L20011 (Urlaub)", (
+   });
+   it("② L20011 : onUrlaub gardé par nurLesen → AntragModal typ=urlaub ; mutants rouges", () => {
+     const l = Z[20010];
+-    const ok = (z) => z.includes('<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen}/>')
++    const ok = (z) => z.includes('<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen} onMeldung={nurLesen?null:submit}/>')
+       && !/<MaStunden[^>]*onUrlaub/.test(z);
+     expect(ok(l)).toBe(true);
+     // C2 (ma-design-c2) aiguille krank/gespraech/sonstige/vorschuss vers MaC2Antrag ; Urlaub n'y est pas → AntragModal
