@@ -681,6 +681,36 @@
       "koerper:chantier_ln_gf_pruefen_an()",
       "koerper:ln_pruefen(p_ln_id uuid, p_akzeptiert boolean, p_grund_id uuid, p_note text, p_request_id text)",
       "koerper:ln_pruefen_darf()"
+    ],
+    "20261112431130": [
+      "funktion:plan_monat_zu_bild(p_woche jsonb, p_monday date, p_monate text[])",
+      "funktion:plan_monat_zu_kv(p_key text)",
+      "funktion:plan_monat_zu_kv_pruefen(p_key text, p_alt text, p_neu text)",
+      "funktion:plan_monat_zu_leer(p jsonb)",
+      "funktion:plan_monat_zu_meldung(p_monate text[])",
+      "funktion:plan_monat_zu_monate(p_monday date, p_vor text)",
+      "funktion:plan_monat_zu_server_ein()",
+      "funktion:plan_monat_zu_tabellen(p_tag text)",
+      "funktion:plan_monat_zu_zelle(p jsonb)",
+      "funktion:plan_week_monat_zu_wache()",
+      "funktion:plan_woche_schreiben_monat_vorher(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:plan_monat_zu_bild(p_woche jsonb, p_monday date, p_monate text[])",
+      "koerper:plan_monat_zu_kv(p_key text)",
+      "koerper:plan_monat_zu_kv_pruefen(p_key text, p_alt text, p_neu text)",
+      "koerper:plan_monat_zu_leer(p jsonb)",
+      "koerper:plan_monat_zu_meldung(p_monate text[])",
+      "koerper:plan_monat_zu_monate(p_monday date, p_vor text)",
+      "koerper:plan_monat_zu_server_ein()",
+      "koerper:plan_monat_zu_tabellen(p_tag text)",
+      "koerper:plan_monat_zu_zelle(p jsonb)",
+      "koerper:plan_week_monat_zu_wache()",
+      "koerper:plan_woche_schreiben(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:plan_woche_schreiben_monat_vorher(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "trigger:app_state.trg_14_plan_week_monat_zu",
+      "trigger:app_state.trg_14_plan_week_monat_zu_weg"
+    ],
+    "20261112431170": [
+      "koerper:plan_woche_schreiben(p_tag text, p_woche jsonb, p_gelesen jsonb)"
     ]
   },
   "jamais": {
