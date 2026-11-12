@@ -18,8 +18,10 @@
 -- ④ La copie HORS de Supabase : sicherung_export_buendel() rend toutes les
 --   tables de public (sauf les deux tables de photos) avec, par table, le
 --   compte et une empreinte md5 indépendante de l'ordre des lignes et des
---   colonnes ; sicherung_tabelle_einspielen() remplace une table par les lignes
---   d'un paquet. Chiffrement et restauration : scripts/sicherung/*,
+--   colonnes. AUCUNE fonction de remplacement ici : une fonction qui vide une
+--   table n'a pas sa place en prod. Le SQL de restauration (généré par
+--   scripts/sicherung/wiederherstellen.mjs) crée la sienne dans pg_temp, DANS sa
+--   transaction, sur la base CIBLE seulement. Chiffrement : scripts/sicherung/*,
 --   procédure : docs/sicherung/WIEDERHERSTELLUNG.md.
 -- ⑤ cron 'sicherung-taeglich' à 01:07 UTC (loin de 02:41, 03:17, 03:23).
 --
@@ -158,51 +160,18 @@ begin
                             'erstellt_am', now(), 'schema', v_schema, 'tabellen', res);
 end $$;
 
--- Remplace UNE table par les lignes d'un paquet. Colonnes générées exclues,
--- identités forcées, séquences recalées. Appelée par le SQL que génère
--- scripts/sicherung/wiederherstellen.mjs, dans UNE transaction, avec
--- session_replication_role = replica (ni gardes ni FK pendant le remplacement ;
--- les empreintes sont vérifiées à la fin, sinon tout est annulé).
-create or replace function public.sicherung_tabelle_einspielen(p_tabelle text, p_zeilen jsonb)
-returns int
-language plpgsql security definer set search_path = public, pg_temp
-as $$
-declare spalten text; n int; s record;
-begin
-  if not exists (select 1 from public.sicherung_export_tabellen() t where t = p_tabelle) then
-    raise exception 'T18: Tabelle % fehlt im Ziel oder ist ausgeschlossen', p_tabelle using errcode = '42P01';
-  end if;
-  select string_agg(format('%I', a.attname), ', ' order by a.attnum) into spalten
-    from pg_attribute a
-   where a.attrelid = format('public.%I', p_tabelle)::regclass
-     and a.attnum > 0 and not a.attisdropped and a.attgenerated = '';
-  execute format('delete from public.%I', p_tabelle);
-  execute format('insert into public.%1$I (%2$s) overriding system value select %2$s from jsonb_populate_recordset(null::public.%1$I, $1)',
-                 p_tabelle, spalten) using p_zeilen;
-  get diagnostics n = row_count;
-  for s in select a.attname, pg_get_serial_sequence(format('public.%I', p_tabelle), a.attname) seq
-             from pg_attribute a
-            where a.attrelid = format('public.%I', p_tabelle)::regclass and a.attnum > 0 and not a.attisdropped
-              and pg_get_serial_sequence(format('public.%I', p_tabelle), a.attname) is not null loop
-    execute format('select setval(%L, coalesce((select max(%I) from public.%I), 0) + 1, false)', s.seq, s.attname, p_tabelle);
-  end loop;
-  return n;
-end $$;
-
 revoke all on function public.sicherung_aufbewahrung_markieren(date) from public, anon, authenticated;
 revoke all on function public.sicherung_taeglich(date) from public, anon, authenticated;
 revoke all on function public.sicherung_tabellen_schreiben_intern(uuid) from public, anon, authenticated;
 revoke all on function public.sicherung_tabelle_fingerabdruck(text) from public, anon, authenticated;
 revoke all on function public.sicherung_export_tabellen() from public, anon, authenticated;
 revoke all on function public.sicherung_export_buendel() from public, anon, authenticated;
-revoke all on function public.sicherung_tabelle_einspielen(text, jsonb) from public, anon, authenticated;
 grant execute on function public.sicherung_aufbewahrung_markieren(date) to service_role;
 grant execute on function public.sicherung_taeglich(date) to service_role;
 grant execute on function public.sicherung_tabellen_schreiben_intern(uuid) to service_role;
 grant execute on function public.sicherung_tabelle_fingerabdruck(text) to service_role;
 grant execute on function public.sicherung_export_tabellen() to service_role;
 grant execute on function public.sicherung_export_buendel() to service_role;
-grant execute on function public.sicherung_tabelle_einspielen(text, jsonb) to service_role;
 
 -- ⑤ la pendule : cron.schedule remplace un job du même nom (rejouable).
 select cron.schedule('sicherung-taeglich', '7 1 * * *', 'select public.sicherung_taeglich()');

@@ -12,6 +12,9 @@
 //      empreintes sur TOUTES les tables exportées ;
 //    ⑤ un paquet altéré (chiffré touché, mauvaise clé, empreinte fausse) est
 //      refusé, et la restauration fausse est annulée en entier.
+//    ⑥ la migration ne laisse en base aucune fonction T18 qui contienne
+//      « delete from » ; l'outil de remplacement n'existe que dans le SQL de
+//      restauration (pg_temp), et disparaît avec lui.
 //  ERFUNDENE DATEN : lignes de banc, aucun nom réel, aucune paie.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
@@ -160,4 +163,21 @@ describe("T18 · sauvegarde quotidienne, copie chiffrée, restauration", () => {
     await ziel.exec("rollback").catch(() => {});
     expect(await abdruecke(ziel)).toEqual(vorher);
   }, 600000);
+
+  it("⑥ aucune fonction posée par la migration ne contient « delete from »", async () => {
+    const neu = fs.readFileSync(path.join(DIR, NEU), "utf8");
+    const namen = [...neu.matchAll(/create or replace function public\.(\w+)/g)].map((m) => m[1]);
+    expect(namen.length).toBeGreaterThan(4);
+    const r = (await quelle.query(
+      "select p.proname, p.prosrc from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = any($1)",
+      [[...namen, "sicherung_tabelle_einspielen"]])).rows;
+    expect(r.map((x) => x.proname).sort()).toEqual([...new Set(namen)].sort());
+    for (const x of r) expect(x.prosrc, x.proname).not.toMatch(/delete\s+from/i);
+    expect(neu).not.toMatch(/delete\s+from/i);
+    // et le SQL de restauration retire son outil avant le commit
+    const sql = wiederherstellungsSql({ erstellt_am: "x", schema: "x", tabellen: {} });
+    expect(sql).toMatch(/create function pg_temp\.t18_einspielen/);
+    expect(sql).toMatch(/drop function pg_temp\.t18_einspielen\(text, jsonb\);\ncommit;/);
+  });
 });
+

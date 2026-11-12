@@ -21,11 +21,13 @@ Branche `a/t18-1112`, depuis `origin/coord/train-ecrans-5` @bcf6e6d236.
 
 ## Migration
 - `20261112401800_t18_sicherung_taeglich_und_aussen.sql` (numéro attribué par A.chef-lib, plage 20261112401800–899).
-  `alter type sicherung_art add value 'taeglich'`, colonne `sicherungen.archiviert_am`, 7 fonctions
-  (service_role seul), 1 cron. Rollback : `select cron.unschedule('sicherung-taeglich')`.
+  `alter type sicherung_art add value 'taeglich'`, colonne `sicherungen.archiviert_am`, 6 fonctions
+  (service_role seul), 1 cron. **Aucune fonction qui vide une table** (correction DEMANDE A.chef-lib mx9t) :
+  le remplacement vit dans `pg_temp.t18_einspielen`, créé par le SQL de restauration dans sa transaction, cible seulement. Rollback : `select cron.unschedule('sicherung-taeglich')`.
 
 ## Bancs
-- `src/__tests__/t18/t18-sicherung-pglite.test.js` : 5 tests. Sans la migration : ROUGE (suite en échec,
+- `src/__tests__/t18/t18-sicherung-pglite.test.js` : 6 tests. ⑥ (aucune fonction T18 avec « delete from », outil pg_temp retiré avant commit) : ROUGE sur l'ancienne migration (1 échec / 5 verts), VERT 6/6 après.
+  Premier état : 5 tests. Sans la migration : ROUGE (suite en échec,
   « la migration T18 existe », 5 sautés). Avec : VERT 5/5 (~25 s).
   ④ aller-retour : base peuplée (>20 tables, 3 lignes chacune) → paquet → chiffré (aucun texte en clair)
   → déchiffré → base vide des mêmes migrations → restauration → mêmes comptes et mêmes md5 sur TOUTES les tables.

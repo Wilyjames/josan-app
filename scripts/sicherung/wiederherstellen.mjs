@@ -8,7 +8,10 @@
 //         psql "$ZIEL_DB_URL" -X -v ON_ERROR_STOP=1 -f restore.sql
 //
 // Le SQL : session_replication_role = replica (ni gardes ni FK pendant le
-// remplacement), chaque table remplacée par sicherung_tabelle_einspielen, puis
+// remplacement) ; la fonction de remplacement pg_temp.t18_einspielen est créée
+// DANS la transaction, sur la base CIBLE seulement, et retirée avant le commit
+// (aucune migration ne la porte : la prod ne garde aucun outil qui vide une
+// table). Chaque table est remplacée, séquences recalées, puis
 // CONTRÔLE : compte et empreinte md5 de chaque table relus dans la base et
 // comparés au paquet. Un seul écart → exception → TOUT est annulé.
 // La base cible doit porter la migration 20261112401800 (mêmes fonctions).
@@ -20,6 +23,31 @@ import { fileURLToPath } from "node:url";
 import { randomBytes } from "node:crypto";
 import { schluesselAus, entschluesseln } from "./krypto.mjs";
 import { buendelPruefen, zusammenfassung } from "./exportieren.mjs";
+
+// Vit le temps de la transaction de restauration, dans pg_temp de la session.
+const EINSPIELEN = `create function pg_temp.t18_einspielen(p_tabelle text, p_zeilen jsonb)
+returns int language plpgsql as $f$
+declare spalten text; n int; s record;
+begin
+  if not exists (select 1 from public.sicherung_export_tabellen() t where t = p_tabelle) then
+    raise exception 'T18: Tabelle % fehlt im Ziel oder ist ausgeschlossen', p_tabelle using errcode = '42P01';
+  end if;
+  select string_agg(format('%I', a.attname), ', ' order by a.attnum) into spalten
+    from pg_attribute a
+   where a.attrelid = format('public.%I', p_tabelle)::regclass
+     and a.attnum > 0 and not a.attisdropped and a.attgenerated = '';
+  execute format('delete from public.%I', p_tabelle);
+  execute format('insert into public.%1$I (%2$s) overriding system value select %2$s from jsonb_populate_recordset(null::public.%1$I, $1)',
+                 p_tabelle, spalten) using p_zeilen;
+  get diagnostics n = row_count;
+  for s in select a.attname, pg_get_serial_sequence(format('public.%I', p_tabelle), a.attname) seq
+             from pg_attribute a
+            where a.attrelid = format('public.%I', p_tabelle)::regclass and a.attnum > 0 and not a.attisdropped
+              and pg_get_serial_sequence(format('public.%I', p_tabelle), a.attname) is not null loop
+    execute format('select setval(%L, coalesce((select max(%I) from public.%I), 0) + 1, false)', s.seq, s.attname, p_tabelle);
+  end loop;
+  return n;
+end $f$;`;
 
 function dollar(text) {
   let tag;
@@ -35,9 +63,10 @@ export function wiederherstellungsSql(b) {
     `-- paquet du ${b.erstellt_am}, schéma ${b.schema}`,
     "begin;",
     "set local session_replication_role = replica;",
+    EINSPIELEN,
   ];
   for (const t of namen) {
-    zeilen.push(`select public.sicherung_tabelle_einspielen(${dollar(t)}, ${dollar(JSON.stringify(b.tabellen[t].zeilen))}::jsonb);`);
+    zeilen.push(`select pg_temp.t18_einspielen(${dollar(t)}, ${dollar(JSON.stringify(b.tabellen[t].zeilen))}::jsonb);`);
   }
   zeilen.push(
     "do $t18$ declare r record; ist jsonb; fehler text[] := '{}'; begin",
@@ -52,6 +81,7 @@ export function wiederherstellungsSql(b) {
     "  end if;",
     `  raise notice 'T18 Wiederherstellung geprueft: % Tabellen, Abdruecke gleich', ${namen.length};`,
     "end $t18$;",
+    "drop function pg_temp.t18_einspielen(text, jsonb);",
     "commit;",
   );
   return zeilen.join("\n") + "\n";

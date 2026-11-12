@@ -45,7 +45,8 @@ psql "$ZIEL_DB_URL" -X -v ON_ERROR_STOP=1 -f "${T:?}/restore.sql"
 shred -u "${T:?}/restore.sql"; rmdir "${T:?}"
 ```
 - UNE transaction ; `session_replication_role = replica` pendant le remplacement ;
-- chaque table exportée est REMPLACÉE (`sicherung_tabelle_einspielen`) ; séquences recalées ;
+- chaque table exportée est REMPLACÉE par `pg_temp.t18_einspielen`, créée DANS la transaction sur la base cible seulement
+  et retirée avant le commit (la migration ne porte aucune fonction qui vide une table) ; séquences recalées ;
 - à la fin, compte + empreinte md5 de chaque table relus et comparés au paquet ; un écart → tout est annulé.
 - La cible doit porter la même chaîne de migrations (le paquet nomme son `schema`).
 - Hors paquet : `sicherungen`, `sicherung_tabellen` (photos internes) et le schéma `auth`
