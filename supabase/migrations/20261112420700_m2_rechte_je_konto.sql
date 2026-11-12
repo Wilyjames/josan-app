@@ -50,7 +50,8 @@
 -- ④ authorize(p) und hat_recht_fuer(uid, p) : GEPFROPFT auf den GELTENDEN Körper
 --    (pg_get_functiondef ; heute die Fassung der Produktion, md5(prosrc)
 --    5a9fd7aa9400bff06463e25a6b610805 bzw. cb12652b56e5ba20d423c79817ab0a90),
---    NICHT neu geschrieben. Je genau ein Motiv (sonst Abbruch) : hinter die
+--    NICHT neu geschrieben. Je genau ein Motiv (mehrfach : Abbruch ; fehlt es — nicht die
+--    Fassung der Produktion — : notice, nichts gepfropft, die Marke fehlt) : hinter die
 --    Rollen-Prüfung kommt « or /* 420700 je_konto */ rechte_je_konto_gilt_fuer(…) ».
 --    Die Rollen-Prüfung bleibt Wort für Wort und kommt ZUERST ; der Zusatz wird
 --    nur gefragt, wenn sie nein sagt, und sagt unter AUS immer nein (gemessen :
@@ -238,6 +239,12 @@ begin
     v_def := pg_get_functiondef(v_ziele[i]::regprocedure);
     continue when strpos(v_def, v_marke) > 0;   -- schon gepfropft
     v_n := (length(v_def) - length(replace(v_def, v_motive[i], ''))) / length(v_motive[i]);
+    if v_n = 0 then
+      -- eine Welt ohne die Fassung der Produktion (Bank-Welten ohne 20261103120000) : nichts gepfropft, laut gesagt ;
+      -- in Prod steht das Motiv (md5 oben) — die Sonde nach der Pose prüft die Marke.
+      raise notice '420700 : Motiv in % nicht gefunden (nicht die Fassung der Produktion) — nichts gepfropft', v_ziele[i];
+      continue;
+    end if;
     if v_n <> 1 then
       raise exception '420700 : Motiv in % gefunden : % Mal (erwartet 1) — Körper geändert, Pfropfen neu prüfen', v_ziele[i], v_n;
     end if;
