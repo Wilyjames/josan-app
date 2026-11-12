@@ -9,6 +9,7 @@
 // ============================================================
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import {
@@ -259,11 +260,24 @@ describe("KETTE · la démonstration que le Tutorial ouvre", () => {
   const DEMO = fs.readFileSync(path.join(SRC, "lib", "demoData.js"), "utf8");
   const STYLES = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
   it("Wortlaut 350 : aucun des cinq anciens noms ne revient dans la source", async () => {
-    const { ersetze } = await import("../../../../scripts/demo/namen-ersetzen.mjs");
-    expect(ersetze("Dorian Hellmann, dorian-hellmann").n, "témoin : un texte propre ne bouge pas").toBe(0);
-    expect(ersetze(["Dan", "iel Heb", "inger"].join("")).n, "témoin : l'ancien nom est bien reconnu").toBe(2);
-    expect(ersetze(DEMO).n).toBe(0);
-    for (const k of alleKapitel()) expect(ersetze(JSON.stringify(k)).n, k.id).toBe(0);
+    // 12.11.2026 (M2, train 36) : le script ne porte plus aucun nom ; sa table vit HORS du dépôt.
+    // Le banc lui donne une table FACTICE, écrite ici (aucune personne réelle).
+    const { ersetze, planLaden } = await import("../../../../scripts/demo/namen-ersetzen.mjs");
+    expect(() => planLaden(""), "sans table : erreur, rien n'est fait").toThrow(/table hors dépôt manquante/);
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "w350-"));
+    const datei = path.join(dir, "tabelle.json");
+    fs.writeFileSync(datei, JSON.stringify([
+      { von: "Alpha Beta", nach: "Gamma Delta", slug: true, dieselbe: true },
+      { von: "Alpha", nach: "Gamma", dieselbe: true }, { von: "Beta", nach: "Delta", dieselbe: true },
+    ]));
+    try {
+      const p = planLaden(datei);
+      expect(ersetze("Gamma Delta, gamma-delta", p).n, "témoin : un texte propre ne bouge pas").toBe(0);
+      expect(ersetze(["Alp", "ha Be", "ta"].join(""), p).n, "témoin : l'ancien nom est bien reconnu").toBe(1);
+      expect(ersetze("Alpha et Beta, alpha-beta", p).text).toBe("Gamma et Delta, gamma-delta");
+      expect(ersetze(DEMO, p).n).toBe(0);
+      for (const k of alleKapitel()) expect(ersetze(JSON.stringify(k), p).n, k.id).toBe(0);
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   });
   it("Wortlaut 351 : la semaine courante porte des postes OUVERTS, sinon « Woche vorschlagen » n'a rien à proposer", () => {
     expect(DEMO).toMatch(/B\("Germersheim Bf"/);
