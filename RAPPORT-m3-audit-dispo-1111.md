@@ -11,7 +11,7 @@ Plus aucun navigateur, aucun vite, aucun vitest, aucun Playwright ne tourne sur 
 
 Ce qui est prêt et n'attend que le feu vert :
 1. base d'audit montée (worktree local `@a9909c2fb9` + `PATCH-App.jsx-has-invalidation.diff` appliqué dans l'arbre) ;
-2. sonde partagée reprise `@71a27ead9a` (avec l'abri commun) **et corrigée** (identité stable des onglets, § « Correction de sonde ») ;
+2. sonde partagée **@35a774b863**, prise telle quelle (abri commun + ma correction des onglets déjà fondue dedans) ;
 3. pilote de modales écrit et vérifié syntaxiquement (§ « Pilote de modales ») ;
 4. liste des écrans, des onglets et des modales candidates établie **depuis le code** (§ « Inventaire »).
 
@@ -32,9 +32,10 @@ retombe donc sur l'adresse de prod cuite si on ne force rien. vite lit cet envir
 
 0. **Abri commun** (ordre du chef, 06:29Z) : tous les instruments navigateur de `scripts/m3-css` passent désormais par
    `abri.mjs` (`origin/m3/css-balayage-1111` @71a27ead9a) — `pruefe(server)` après `listen()`, `abriter(ctx, fremd)`
-   **avant** `newPage`. Mon pilote de modales l'importe (il ne recopie plus les gardes), et ma sonde est celle de
-   @71a27ead9a **plus** la correction des onglets. `foto.mjs` durci repris aussi.
-1. **Sonde** : reprise `@444a8ce680`, puis `@71a27ead9a`. Elle force les 7 variables Supabase à `http://127.0.0.1:9` / `bidon` AVANT `createServer`,
+   **avant** `newPage`. Mon pilote de modales l'importe (il ne recopie plus les gardes). Ma sonde est la sonde
+   PARTAGÉE @35a774b863, prise telle quelle : ma correction des onglets y est déjà fondue, et je ne garde AUCUNE
+   version à moi d'un outil partagé. `foto.mjs` et `explore.mjs` durcis repris aussi.
+1. **Sonde** : reprise `@444a8ce680`, puis `@71a27ead9a`, enfin **@35a774b863** (celle que je lancerai). Elle force les 7 variables Supabase à `http://127.0.0.1:9` / `bidon` AVANT `createServer`,
    retire `SUPABASE_ACCESS_TOKEN`, et s'arrête (code 3) si vite a lu une vraie adresse. Première ligne attendue :
    « clés bidon vérifiées » ; dernière ligne attendue : « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) ».
 2. **Tout autre processus** (pilote de modales, `foto.mjs`, vitest, build) se lance sous :
@@ -78,118 +79,42 @@ onglets-là gardent une clef distincte par semaine. Deux onglets de même étiqu
 
 **Preuve** : au lancement 3 la sonde corrigée écrit `lage›Heute` et `lage›Diese Woche` — sans compteur, sans doublon.
 
-Diff COMPLET, tel que `diff -u` le rend, de `scripts/m3-css/sonde.mjs` **contre @444a8ce680** :
+**Intégrée en amont.** Le chef l'a fondue dans la sonde partagée : `origin/m3/css-balayage-1111` @35a774b863,
+fonctions `OG_LISTE` / `OG_KLICK`. Je n'ai plus de sonde à moi : je lancerai celle-là, telle quelle. Le diff complet
+contre @444a8ce680 et contre @71a27ead9a reste dans l'historique de cette branche (commit `95530ea8ff`).
 
-```diff
---- a/scripts/m3-css/sonde.mjs   (origin/m3/css-balayage-1111 @444a8ce680)
-+++ b/scripts/m3-css/sonde.mjs   (correction M3.audit-dispo)
-@@ -127,22 +127,43 @@
-   const neu = async () => { try { await ctx.close(); } catch { /* déjà fermé */ } ({ ctx, page } = await oeffnen(profil, theme, touch)); };
-   // --onglets : les onglets internes de l'écran ([role=tab] hors menu latéral et barre MA), un par un → case « écran›onglet »
-   const ONGLETS_SEL = '[role="tab"]:not(.side *):not([data-anker^="ma-tab-"])';
-+  // 12.11 (M3.audit-dispo) — L'IDENTITÉ D'UN ONGLET N'EST PAS SON TEXTE PEINT. Beaucoup d'onglets portent un
-+  // COMPTEUR VIVANT dans un <span> (sm-chip, dc-zahl…) : « Heute5 » devient « Heute6 » dès que les données
-+  // arrivent. Pris dans le nom, ce chiffre DÉDOUBLE la case (lage›Heute5 ET lage›Heute6, chacune à moitié
-+  // mesurée) et rend l'onglet introuvable à la reprise (« onglet introuvable », 34 cases perdues au 1er essai).
-+  // On sépare donc : la CLEF (data-anker + clef de données, le texte seulement à défaut) sert à le retrouver,
-+  // l'ÉTIQUETTE (texte sans le compteur) sert à le nommer. Aucun chiffre n'est retiré d'un libellé qui n'a pas
-+  // de puce de compteur (« KW 45 » reste « KW 45 »).
-   for (const view of views) {
-     const fait = new Set();
-     let onglets = [];
-     try {
-       await page.setViewportSize({ width: basisB, height: 900 });
-       if (!(await gehe(page, profil, view))) { for (const breite of breiten) schreib.write(JSON.stringify({ profil, theme, view, breite, touch, fehler: "introuvable" }) + "\n"); continue; }
--      if (ONGLETS) onglets = await page.evaluate((sel) => [...new Set([...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30)).filter(Boolean))], ONGLETS_SEL);
-+      if (ONGLETS) onglets = await page.evaluate((sel) => {
-+        const CHIP = "[class*='chip'],[class*='badge'],[class*='zaehler'],[class*='zahl'],[class*='pill'],[class*='count'],sup";
-+        const etikett = (e) => { const voll = (e.textContent || "").replace(/\s+/g, " ").trim(); const c = e.cloneNode(true); let ote = false; for (const x of c.querySelectorAll(CHIP)) { x.remove(); ote = true; } const t = ote ? (c.textContent || "").replace(/\s+/g, " ").trim() : voll; return (t || e.getAttribute("aria-label") || voll).replace(/\s+/g, " ").trim().slice(0, 30); };
-+        const clef = (e) => { const a = e.getAttribute("data-anker") || e.getAttribute("data-testid") || e.getAttribute("data-a") || ""; const d = e.getAttribute("data-horizont") || e.getAttribute("data-stapel") || e.getAttribute("data-v") || e.getAttribute("data-gruppe") || e.getAttribute("data-periode") || e.getAttribute("data-woche") || e.getAttribute("data-code") || ""; return (a || d) ? a + "|" + d : "txt|" + etikett(e); };
-+        const vu = new Set(), out = [];
-+        for (const e of document.querySelectorAll(sel)) { if (!e.getClientRects().length) continue; const k = clef(e), n = etikett(e); if (!n || vu.has(k)) continue; vu.add(k); out.push({ k, n }); }
-+        const zahl = {}; for (const o of out) { zahl[o.n] = (zahl[o.n] || 0) + 1; if (zahl[o.n] > 1) o.n += " #" + zahl[o.n]; }
-+        return out;
-+      }, ONGLETS_SEL);
-       await messeAlle(view, fait);
-     } catch (e) { fehlt(view, fait, e); await neu(); }
-     for (const o of onglets) {
--      const name = `${view}›${o}`;
-+      const name = `${view}›${o.n}`;
-       const f2 = new Set();
-       try {
-         await page.setViewportSize({ width: basisB, height: 900 });
-         if (!(await gehe(page, profil, view))) throw new Error("écran introuvable");
--        const ok = await page.evaluate(([sel, o]) => { const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30) === o); if (!el) return false; el.click(); return true; }, [ONGLETS_SEL, o]);
-+        const ok = await page.evaluate(([sel, k]) => {
-+          const CHIP = "[class*='chip'],[class*='badge'],[class*='zaehler'],[class*='zahl'],[class*='pill'],[class*='count'],sup";
-+          const etikett = (e) => { const voll = (e.textContent || "").replace(/\s+/g, " ").trim(); const c = e.cloneNode(true); let ote = false; for (const x of c.querySelectorAll(CHIP)) { x.remove(); ote = true; } const t = ote ? (c.textContent || "").replace(/\s+/g, " ").trim() : voll; return (t || e.getAttribute("aria-label") || voll).replace(/\s+/g, " ").trim().slice(0, 30); };
-+          const clef = (e) => { const a = e.getAttribute("data-anker") || e.getAttribute("data-testid") || e.getAttribute("data-a") || ""; const d = e.getAttribute("data-horizont") || e.getAttribute("data-stapel") || e.getAttribute("data-v") || e.getAttribute("data-gruppe") || e.getAttribute("data-periode") || e.getAttribute("data-woche") || e.getAttribute("data-code") || ""; return (a || d) ? a + "|" + d : "txt|" + etikett(e); };
-+          const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && clef(e) === k);
-+          if (!el) return false; el.click(); return true;
-+        }, [ONGLETS_SEL, o.k]);
-         if (!ok) throw new Error("onglet introuvable");
-         await page.waitForTimeout(700);
-         await messeAlle(name, f2);
+### Comparaison de la version fondue avec la mienne (ce que le chef m'a demandé de signaler)
+
+La version partagée est meilleure sur trois points et j'en garde un quatrième à signaler.
+
+**Ce qu'elle fait mieux.**
+- **Clef plus large** : elle joint *tous* les attributs stables présents (`data-anker&data-horizont=…`), là où je ne prenais
+  que la première ancre et une seule clef de données. Plus sûr quand deux attributs sont nécessaires pour distinguer.
+- **Repli par rang** (`tous[o.rang]`) : si la clef ET le libellé échouent, l'onglet est repris par sa position. Je n'avais
+  pas ce troisième repli ; il évite une case perdue quand le DOM a bougé.
+- **Chiffres COLLÉS au mot** (`t.replace(/([^\d\s])\d+$/, "$1")`) : elle attrape aussi le compteur écrit en texte brut,
+  sans puce — « Ohne Datum14 ». Ma version ne nettoyait que les puces, donc ratait ce cas.
+
+**Ce qui reste à surveiller — une seule chose, et elle peut coûter une case.**
+Deux onglets VISIBLES d'un même écran dont le libellé-sans-compteur est identique reçoivent deux clefs différentes (donc
+tous deux listés) mais **le même nom de case** `écran›libellé`. Or `audit-json.mjs` indexe par `view|largeur|thème` et
+« la dernière mesure gagne » : le second onglet écrase silencieusement le premier, sans erreur, et il manque un onglet
+sans que rien ne le dise. J'avais un suffixe « #2 » pour ça ; il a sauté à la fusion. Deux lignes suffiraient à le
+remettre dans `OG_LISTE` :
+```js
+const n = {}; for (const o of r) { n[o.label] = (n[o.label] || 0) + 1; if (n[o.label] > 1) o.label += " #" + n[o.label]; }
 ```
+Je ne touche pas à l'outil partagé : je le signale, c'est au chef de trancher. Sur Dispo le risque est faible
+(les onglets relevés ont tous une ancre et des libellés distincts) mais il n'est pas nul sur les écrans non encore atteints.
 
-Le bloc des onglets n'a pas bougé dans l'abri commun : contre **@71a27ead9a** le diff est le même au caractère
-près, seul l'en-tête de position change (`@@ -113,22 +113,43 @@` au lieu de `@@ -127,22 +127,43 @@` — les
-14 lignes que `abri.mjs` a retirées du haut du fichier). Il s'applique donc tel quel sur la tête courante :
-
-```diff
---- a/scripts/m3-css/sonde.mjs   (origin/m3/css-balayage-1111 @71a27ead9a)
-+++ b/scripts/m3-css/sonde.mjs   (correction M3.audit-dispo)
-@@ -113,22 +113,43 @@
-   const neu = async () => { try { await ctx.close(); } catch { /* déjà fermé */ } ({ ctx, page } = await oeffnen(profil, theme, touch)); };
-   // --onglets : les onglets internes de l'écran ([role=tab] hors menu latéral et barre MA), un par un → case « écran›onglet »
-   const ONGLETS_SEL = '[role="tab"]:not(.side *):not([data-anker^="ma-tab-"])';
-+  // 12.11 (M3.audit-dispo) — L'IDENTITÉ D'UN ONGLET N'EST PAS SON TEXTE PEINT. Beaucoup d'onglets portent un
-+  // COMPTEUR VIVANT dans un <span> (sm-chip, dc-zahl…) : « Heute5 » devient « Heute6 » dès que les données
-+  // arrivent. Pris dans le nom, ce chiffre DÉDOUBLE la case (lage›Heute5 ET lage›Heute6, chacune à moitié
-+  // mesurée) et rend l'onglet introuvable à la reprise (« onglet introuvable », 34 cases perdues au 1er essai).
-+  // On sépare donc : la CLEF (data-anker + clef de données, le texte seulement à défaut) sert à le retrouver,
-+  // l'ÉTIQUETTE (texte sans le compteur) sert à le nommer. Aucun chiffre n'est retiré d'un libellé qui n'a pas
-+  // de puce de compteur (« KW 45 » reste « KW 45 »).
-   for (const view of views) {
-     const fait = new Set();
-     let onglets = [];
-     try {
-       await page.setViewportSize({ width: basisB, height: 900 });
-       if (!(await gehe(page, profil, view))) { for (const breite of breiten) schreib.write(JSON.stringify({ profil, theme, view, breite, touch, fehler: "introuvable" }) + "\n"); continue; }
--      if (ONGLETS) onglets = await page.evaluate((sel) => [...new Set([...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30)).filter(Boolean))], ONGLETS_SEL);
-+      if (ONGLETS) onglets = await page.evaluate((sel) => {
-+        const CHIP = "[class*='chip'],[class*='badge'],[class*='zaehler'],[class*='zahl'],[class*='pill'],[class*='count'],sup";
-+        const etikett = (e) => { const voll = (e.textContent || "").replace(/\s+/g, " ").trim(); const c = e.cloneNode(true); let ote = false; for (const x of c.querySelectorAll(CHIP)) { x.remove(); ote = true; } const t = ote ? (c.textContent || "").replace(/\s+/g, " ").trim() : voll; return (t || e.getAttribute("aria-label") || voll).replace(/\s+/g, " ").trim().slice(0, 30); };
-+        const clef = (e) => { const a = e.getAttribute("data-anker") || e.getAttribute("data-testid") || e.getAttribute("data-a") || ""; const d = e.getAttribute("data-horizont") || e.getAttribute("data-stapel") || e.getAttribute("data-v") || e.getAttribute("data-gruppe") || e.getAttribute("data-periode") || e.getAttribute("data-woche") || e.getAttribute("data-code") || ""; return (a || d) ? a + "|" + d : "txt|" + etikett(e); };
-+        const vu = new Set(), out = [];
-+        for (const e of document.querySelectorAll(sel)) { if (!e.getClientRects().length) continue; const k = clef(e), n = etikett(e); if (!n || vu.has(k)) continue; vu.add(k); out.push({ k, n }); }
-+        const zahl = {}; for (const o of out) { zahl[o.n] = (zahl[o.n] || 0) + 1; if (zahl[o.n] > 1) o.n += " #" + zahl[o.n]; }
-+        return out;
-+      }, ONGLETS_SEL);
-       await messeAlle(view, fait);
-     } catch (e) { fehlt(view, fait, e); await neu(); }
-     for (const o of onglets) {
--      const name = `${view}›${o}`;
-+      const name = `${view}›${o.n}`;
-       const f2 = new Set();
-       try {
-         await page.setViewportSize({ width: basisB, height: 900 });
-         if (!(await gehe(page, profil, view))) throw new Error("écran introuvable");
--        const ok = await page.evaluate(([sel, o]) => { const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30) === o); if (!el) return false; el.click(); return true; }, [ONGLETS_SEL, o]);
-+        const ok = await page.evaluate(([sel, k]) => {
-+          const CHIP = "[class*='chip'],[class*='badge'],[class*='zaehler'],[class*='zahl'],[class*='pill'],[class*='count'],sup";
-+          const etikett = (e) => { const voll = (e.textContent || "").replace(/\s+/g, " ").trim(); const c = e.cloneNode(true); let ote = false; for (const x of c.querySelectorAll(CHIP)) { x.remove(); ote = true; } const t = ote ? (c.textContent || "").replace(/\s+/g, " ").trim() : voll; return (t || e.getAttribute("aria-label") || voll).replace(/\s+/g, " ").trim().slice(0, 30); };
-+          const clef = (e) => { const a = e.getAttribute("data-anker") || e.getAttribute("data-testid") || e.getAttribute("data-a") || ""; const d = e.getAttribute("data-horizont") || e.getAttribute("data-stapel") || e.getAttribute("data-v") || e.getAttribute("data-gruppe") || e.getAttribute("data-periode") || e.getAttribute("data-woche") || e.getAttribute("data-code") || ""; return (a || d) ? a + "|" + d : "txt|" + etikett(e); };
-+          const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && clef(e) === k);
-+          if (!el) return false; el.click(); return true;
-+        }, [ONGLETS_SEL, o.k]);
-         if (!ok) throw new Error("onglet introuvable");
-         await page.waitForTimeout(700);
-         await messeAlle(name, f2);
-```
-
-Vérifié : `node --check` passe sur les deux sondes corrigées. Celle que je lancerai au feu vert est
-**@71a27ead9a + cette correction**.
+**Deux écarts sans conséquence ici, vérifiés plutôt que supposés.**
+- Elle a retiré `[class*="zaehler"]` et `sup` de la liste des puces. Vérifié dans la base d'audit : les deux seules classes
+  contenant « zaehler » sont `sx-zaehler` (`Lage.jsx`, `LageZiele.jsx`, `LageMitarbeiter.jsx`) et `bst-zaehler`
+  (`App.jsx:22514`), et **aucune n'est dans un `[role="tab"]`** — ce sont des compteurs de titre et de carte. Aucun `<sup>`
+  n'est rendu dans `src`. Sans effet sur les libellés d'onglet.
+- Le nettoyage des chiffres collés tronquerait un libellé légitime du genre « KW45 » ou « Q3 ». Ici `BilanzWoche.jsx` écrit
+  « KW 45 » **avec l'espace** et porte `data-woche`, donc la clef sépare les semaines et le libellé garde son nombre.
+  À savoir pour les autres profils.
 
 ## Inventaire (établi depuis le code et depuis les essais déjà mesurés)
 
@@ -240,6 +165,27 @@ Le vocabulaire du dépôt est `.modal-bg` (le fond) + `.modal` (la fenêtre) : 6
 
 Le poste en mesure les 5 à 10 plus utilisés ; la découverte en navigateur tranchera lesquels s'ouvrent vraiment depuis le profil Dispo,
 et par quel bouton.
+
+## Décisions communes aux 5 profils, appliquées ici
+
+Reçues du chef le 12.11 ; elles ne changent pas la mesure, seulement la lecture.
+
+1. **`cible<44`** : le seuil de MESURE reste 44 px partout (Wortlaut 185). Le RÉSUMÉ compte à part
+   « cible<44 tactile (≤ 1180) » et « cible<44 souris (> 1180) » — la cible d'un doigt et celle d'un curseur ne se
+   corrigent pas de la même façon. Fait dans `resume.mjs` ; essayé à blanc, les deux lignes sortent séparées.
+2. **`--slate`, `--t-basis`, `--line-soft`, `--st-err`** : déjà corrigées par `m3/css-styles-1111` @e2e8eaedbb, qui
+   n'est pas fondu et n'est donc pas dans la base d'audit. Elles sont **marquées** « corrigé par m3/css-styles-1111
+   (non fondu) » dans le résumé, pas comptées comme ouvertes. Les autres `var(--x)` mortes restent ouvertes.
+3. **Règle de calque** pour les pilotes de modales, commune aux 5 : un calque est ouvert seulement s'il répond au
+   sélecteur ci-dessous, qu'il est **peint**, et qu'il fait **plus de 80 px de haut**. Ce n'est pas `.on` seul — dans
+   `styles.js` `.on` marque un choix (puce, onglet actif) — mais `.mx-sheet.on`. Les voiles maison sans `aria-modal`
+   viennent du relevé de M3.audit-admin.
+   ```
+   .mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), [aria-modal="true"]:not([aria-hidden="true"]),
+   .datei-vorschau-bg, .phc-voile, .kmo-voile, .k2-modal, .pa2-schleier, .tut-schleier
+   ```
+   Appliquée dans `COUCHE()` du pilote, qui retient ensuite le calque le plus **intérieur** portant du texte
+   (`.modal-bg` est le voile, `.modal` la fenêtre qu'on veut mesurer).
 
 ## Pilote de modales (non commité ; son code, intégralement)
 
@@ -321,30 +267,23 @@ async function gehe(page, view) {
   return ok;
 }
 
-// une couche posée par-dessus : dialogue déclaré, modale maison (.modal / .modal-bg, le vocabulaire du dépôt :
-// 60 .modal-bg, 35 dans App.jsx seul), ou bloc fixed/absolute à fort z-index qui couvre l'écran.
+// RÈGLE DE CALQUE COMMUNE AUX 5 PILOTES (M3.chef-css, 12.11, d'après M3.audit-ma et M3.audit-admin) :
+// un calque est ouvert seulement s'il répond à CE sélecteur, qu'il est PEINT, et qu'il fait plus de 80 px de haut.
+// Ce n'est PAS `.on` seul : dans styles.js `.on` marque un choix (puce, onglet actif…), d'où `.mx-sheet.on`.
+// Les voiles maison sans aria-modal (phc-voile, kmo-voile, pa2-schleier, tut-schleier, k2-modal,
+// datei-vorschau-bg) ont été relevés par M3.audit-admin.
+// (le sélecteur est recopié DANS la fonction : elle part s'exécuter dans la page, elle ne ferme sur rien d'ici)
 const COUCHE = () => {
-  const vw = innerWidth, vh = innerHeight;
-  const cand = [...document.querySelectorAll('[role="dialog"],[aria-modal="true"],dialog[open],.modal,.modal-bg,.sheet,[class*="tiroir"],[class*="blatt"]')].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== "hidden");
-  if (cand.length) {
-    // la plus intérieure qui porte du texte : .modal-bg est le fond, .modal la fenêtre
-    const e = cand.filter((x) => (x.textContent || "").trim()).sort((a, b) => (b.compareDocumentPosition(a) & 8 ? 1 : -1)).pop() || cand[cand.length - 1];
-    const r = e.getBoundingClientRect();
-    return { kind: "dialog", s: (e.getAttribute("data-anker") || (typeof e.className === "string" ? e.className : "") || e.tagName).toString().slice(0, 60), wh: Math.round(r.width) + "x" + Math.round(r.height) };
-  }
-  let best = null;
-  for (const e of document.body.querySelectorAll("*")) {
-    const st = getComputedStyle(e);
-    if (st.position !== "fixed" && st.position !== "absolute") continue;
-    if (st.visibility === "hidden" || st.display === "none" || +st.opacity < 0.5) continue;
-    const z = parseInt(st.zIndex, 10); if (!(z >= 50)) continue;
-    const r = e.getBoundingClientRect();
-    const flaeche = Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
-    if (flaeche < vw * vh * 0.18) continue;
-    if (!(e.textContent || "").trim()) continue;
-    if (!best || flaeche > best.f) best = { f: flaeche, kind: "couche", s: (e.getAttribute("data-anker") || (typeof e.className === "string" ? e.className : "") || e.tagName).toString().slice(0, 60), wh: Math.round(r.width) + "x" + Math.round(r.height) };
-  }
-  return best ? { kind: best.kind, s: best.s, wh: best.wh } : null;
+  const SEL = '.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), [aria-modal="true"]:not([aria-hidden="true"]), .datei-vorschau-bg, .phc-voile, .kmo-voile, .k2-modal, .pa2-schleier, .tut-schleier';
+  const peint = (e) => { const s = getComputedStyle(e); return s.visibility !== "hidden" && s.display !== "none" && +s.opacity > 0.1 && e.getClientRects().length > 0; };
+  const cand = [...document.querySelectorAll(SEL)].filter((e) => peint(e) && e.getBoundingClientRect().height > 80);
+  if (!cand.length) return null;
+  // la plus INTÉRIEURE qui porte du texte : .modal-bg est le voile, .modal la fenêtre qu'on veut mesurer
+  const avecTexte = cand.filter((e) => (e.textContent || "").trim());
+  const liste = avecTexte.length ? avecTexte : cand;
+  const e = liste.reduce((a, b) => (a && a.contains(b) ? b : a), liste[0]);
+  const r = e.getBoundingClientRect();
+  return { kind: "calque", s: (e.getAttribute("data-anker") || (typeof e.className === "string" ? e.className : "") || e.tagName).toString().slice(0, 60), wh: Math.round(r.width) + "x" + Math.round(r.height) };
 };
 
 const OUVREURS = () => {
