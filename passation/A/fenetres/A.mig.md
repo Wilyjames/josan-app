@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 19:50Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 19:52Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -93,6 +93,7 @@
 - 19:31Z : T38 sort (chef-uniques) : V-B − 431100/431110/431120 = 44, FILE fb3eb247, app_state 94, sonde validée (fin/sondes-35-VT38.sql). ETAT-CIBLE sans db:pflichten : m2/etat-cible-35-sans-t38-1112 @07ca546933 (t12 6/6). Manifeste @aa1c5f45f1 : m02 2/2 sans T38. Numéro 431360 → T38 tabellen_klassen (36). vd.sh lit maintenant app_state mesuré.
 - 19:44Z : FILE-35 FINALE = VF (tête a/train35-1112 @41c74544b2) : 39, FILE 5ac3d69c, app_state 93, sondes-35-VF 132/0 ; t12 + m02 verts sur la tête. a/mig-1111 @f9a538a715, bus …kkns. Express : c502 puis 431350-93. Attente : GO express de M2, puis LIBRE. (Faute de méthode : 2 worktrees ouverts ~1 min à 19:43Z ; corrigé.)
 - 19:50Z : CODE M2 = VC40 (V-B − 418410/450/460/470 − T38 ; 418510 reste) : 40, FILE 622d1d76, app_state 94, sonde 138/0, validée par-dessus 431340 (posée en prod à 19:46Z). ETAT-CIBLE m2/etat-cible-35-vc40-1112 @115ad4c46d. Manifeste : reprendre 1cc52b7f59. 431350 → sonde -94. 431220 : 0e8420ef (prosrc) ≠ 477c1639 (fichier), normal.
+- 19:49Z, M2 : VC40 VALIDÉE comme FILE-35 (622d1d76, app_state 94, sonde 23905178) ; VF annulée. 431340 posée en prod 19:45Z (c502 APRES 2/0, registre 1/1, interrupteur passé à « ein » par M2). 431350 : GO express APRÈS la pose du 35 (~22:00Z) avec sondes-express-431350-94. Je reste active jusque-là, puis LIBRE.
 - EN ATTENTE : GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
