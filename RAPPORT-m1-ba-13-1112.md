@@ -76,5 +76,8 @@ AUCUNE.
 - 12.11 11:10Z : fusion de m1/t51-w2-1112 @2460388bcd (E13 libellés fixes, E2 définitif ohneDatumZaehltValidiert=false, E7).
   Bancs W4 alignés sur E2 définitif (LN compté seulement payé). 1039 verts, seul rouge ⑨ (ba-14). W4 ne génère aucun « ≤ x % ».
 
+- 12.11 11:27Z : fusion de m1/t51-w2-1112 @8a1127bede (W1 ⑨ avec TrackerAlarm, w2calc @e6e7b327a1, W3 @346601a4a7 ; onglet
+  <TrackerAlarm> monté par ba-04). ZÉRO ROUGE : 97 fichiers / 1052 verts (projekte, t51-*, audit-schirm-rendu) ; sortantes 0.
+
 ## POINT D'ARRÊT
-Tête poussée, prête pour m1/t51-w2-1112 (montage de <TrackerAlarm> par ba-04). Attente : tête W1 de ba-14 avec ⑨ vert → fusion.
+W4 FINI : tout est dans m1/t51-w2-1112 et dans cette branche, sans rouge. Plus d'attente pour W4 (W6, W3, W2, W1 fusionnés).
