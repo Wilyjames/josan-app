@@ -149,3 +149,13 @@ J'ATTENDS
 - zero35 sans r1-nachzug : a/zero35b-1112 @3e59b420d1 → A.chef-train.
 - ba-01 echtzeitKarte @3c6100c241 : OUI.
 - J'attends : G20 (ba-15) ; lecture prod des semaines de démo (M2 la fait).
+
+## 16:25Z (M2.chef-lib-a) — permis étage 2 : préparation, j'ATTENDS le contrat de chef-serveur-2
+- Règle M2 16:04Z : bancs par $HOME/banc.sh seulement (env -u de la liste complète, ./node_modules/.bin/vitest, jamais npx). npx d'aujourd'hui déclaré à M2.
+- M2 lit la prod : 0 semaine de démo dans plan_wochen ; planung:globale_demo_kv absent (AUS).
+- Lu sur c502 (fuhrpark/repository.js:1071 fuehrerscheinSetzen) :
+  · écrit d'abord AU LIEU (fuehrerscheinInsZiel : rpc befaehigung_fuehrerschein_setzen en équipe, state:verwaltung sinon), puis la fiche KV state:fuhrpark.fuehrerscheine[maId] avec nummer EN CLAIR ;
+  · la garde « même permis reposé » compare à altSicht (lieu) : OK si le KV porte « ••• » ;
+  · FUITE de plus : la trace spure(fuehrerschein_gesetzt) porte nummer et nummerVorher en clair dans le Verlauf → à couvrir par le contrat ;
+  · FuhrparkBereich.jsx:956 lit fp.fuehrerscheine[ma].nummer comme « déjà un numéro » : « ••• » reste vrai (drapeau), OK ;
+  · SaatPanel (démo) écrit des numéros fictifs : hors équipe, inchangé.
