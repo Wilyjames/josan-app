@@ -40,7 +40,7 @@ import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast } from "../not
 import { notificationsRepository } from "../notifications/repository.js";
 import { useFuhrpark } from "../fuhrpark/hooks.js";
 import { meinFahrzeug, maTuevChip, maAdacText, meineFahrzeugProtokolle } from "../fuhrpark/logic.js";
-import FahrzeugProtokollSheet from "../fuhrpark/components/FahrzeugProtokollSheet.jsx";
+import FahrzeugProtokollSheet from "../fuhrpark/components/FahrzeugProtokollSheet.jsx"; import { ukProblemFallAn, ukProblemeListe, ukMeineMeldungen, UK_PROBLEM_QK } from "../unterkunft/problemFall.js";   // M1.ba-01 12.11 : meine Meldungen (même ligne : les ancres citées ne bougent pas)
 import { unterkunftRepository, UNTERKUNFT_QK, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER } from "../unterkunft/repository.js";
 import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "../fahrgemeinschaft/repository.js"; import { maUnterkunftAm } from "../unterkunft/logic.js"; import { MaUnterkunftKommendListe } from "../unterkunft/components/MaUnterkunftKommend.jsx";
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
@@ -125,14 +125,14 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [glocken, setGlocken] = useState([]);
   const [verwMa, setVerwMa] = useState(null); const [nachId, setNachId] = useState(null);   // TERRAIN documents (ba-04) : SES maDokumente (verdict du bureau) ; la ligne dont on nachreicht le fichier
   const [gebV, setGebV] = useState(null);
-  const [ukText, setUkText] = useState(""); const [ukSendet, setUkSendet] = useState(false);
+  const [ukText, setUkText] = useState(""); const [ukSendet, setUkSendet] = useState(false); const [ukFoto, setUkFoto] = useState(null);   // M1.ba-01 12.11 : une photo du défaut (sous l'interrupteur)
   const [anfrage, setAnfrage] = useState(null);
   const [sheetFz, setSheetFz] = useState(null);
   const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null), refNach = useRef(null);
   const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), fgSendetRef = useRef(new Set()), nwSendetRef = useRef(false), pwSendetRef = useRef(false);
   const qLaeuft = useRef(false);   // 006-F5 : verrou de « Speichern » (Nachweis)
   const fp = useFuhrpark();
-  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
+  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() }); const ukFall = ukProblemFallAn(); const ukPQ = useQuery({ queryKey: UK_PROBLEM_QK, queryFn: () => ukProblemeListe(), enabled: ukFall });   // M1.ba-01 12.11 : le signalement est un cas — le MA revoit les siens (interrupteur unterkunft:meldung_status)
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
 
   // Unterweisungen : sous viewAs, le seul magasin (dossier du Mitarbeiter regardé),
@@ -316,8 +316,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (ukSendetRef.current) return;
     ukSendetRef.current = true; setUkSendet(true);
     try {
-      await unterkunftProblemMelden({ unterkunftId: uh ? uh.unterkunft.id : null, text: `${nm}: ${text}`, viewAs: nurLesen }, nm);
-      setUkText("");
+      const fotoId = await ukFotoVorher(ukFall, ukFoto, toast); await unterkunftProblemMelden({ unterkunftId: uh ? uh.unterkunft.id : null, text: `${nm}: ${text}`, viewAs: nurLesen, ...(ukFall ? { maId: me.id || null, fotoId } : {}) }, nm);   // M1.ba-01 12.11 : la photo part AVANT le cas (règle hors ligne K1)
+      setUkText(""); setUkFoto(null);
       toast("✓ " + tt("Gemeldet — informiert:") + " " + UNTERKUNFT_PROBLEM_EMPFAENGER.map((d) => tt(DROLE_LABEL[d] || d)).join(", "));
     } catch (e) { toast(tt(e.message), "err"); }
     finally { ukSendetRef.current = false; setUkSendet(false); }
@@ -700,7 +700,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           {tt("Problem in der Unterkunft melden")}
           <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} aria-invalid={bad.untTx ? "true" : undefined} onChange={(e) => { setUkText(e.target.value); klar("untTx"); }} {...nurLesenFeld} />
         </label>
-        {!nurLesen && <button className="mx-btn line full" data-anker="ma-unterkunft-problem" disabled={ukSendet} title={ukSendet ? tt("Wird gesendet …") : undefined} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>}
+        {ukFall && !nurLesen && <UkFotoFeld foto={ukFoto} setFoto={setUkFoto} toast={toast} />}{!nurLesen && <button className="mx-btn line full" data-anker="ma-unterkunft-problem" disabled={ukSendet} title={ukSendet ? tt("Wird gesendet …") : undefined} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>}{ukFall && <UkMeineMeldungen q={ukPQ} maId={me.id} nm={nm} />}
       </div>
     </section>);
   const sFg = (
@@ -766,4 +766,34 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       {sheetFz && <FahrzeugProtokollSheet fahrzeug={sheetFz} fp={fp} wer={me.name || ""} selbst palette maVorgabe={{ id: me.id, name: me.name }} toast={toast} onClose={() => setSheetFz(null)} />}
     </>
   );
+}
+
+
+// ── M1.ba-01 12.11.2026 · T03 : code neuf posé EN FIN de fichier (les ancres citées par numéro de ligne ne bougent pas).
+const ukFotoId = () => "ukp-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);   // M1.ba-01 12.11 : id de la photo d'un signalement Unterkunft
+// la photo part AVANT le cas (règle hors ligne K1 : le binaire n'entre jamais dans la file) ; sans réseau, le cas part sans elle et l'écran le dit.
+async function ukFotoVorher(ukFall, ukFoto, toast) {
+  if (!ukFall || !ukFoto) return null;
+  const id = ukFotoId(); const r = await anhangOderOhneNetz(id, ukFoto);
+  if (r.gespeichert) return id;
+  toast(tt("Ohne Netz: das Foto konnte nicht hochgeladen werden — die Meldung ist gespeichert, bitte das Foto nachreichen."), "warn");
+  return null;
+}
+function UkFotoFeld({ foto, setFoto, toast }) {
+  return <label className="mx-fld">{tt("Foto (optional)")}<input type="file" accept="image/*" data-anker="ma-unterkunft-problem-foto" onChange={async (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return; try { setFoto(await prepFile(f)); } catch (x) { toast(tt(x.message), "err"); } }} />{foto ? <span className="mx-sub">📷 {foto.name || tt("Foto gewählt")}</span> : null}</label>;
+}
+function UkMeineMeldungen({ q, maId, nm }) {
+  const meine = ukMeineMeldungen(q.isSuccess ? q.data : [], { maId, name: nm });
+  return (
+    <div data-anker="ma-unterkunft-meine-meldungen">
+      <div className="mx-none" data-wert="titel"><b>{tt("Meine Meldungen")}</b></div>
+      {q.isError ? <div className="mx-none" data-wert="unlesbar">{tt("Deine Meldungen konnten nicht geladen werden.")}</div>
+        : !meine.length ? <div className="mx-none">{tt("Noch keine Meldung.")}</div>
+        : meine.map((p) => (
+          <div key={p.id} className="mx-row" data-anker="ma-unterkunft-meldung" data-status={p.status}>
+            <span className={"wchip " + (p.status === "erledigt" ? "green" : p.status === "in_bearbeitung" ? "amber" : "red")}>{p.status === "erledigt" ? "✓ " + tt("Erledigt") : p.status === "in_bearbeitung" ? tt("In Bearbeitung") : tt("Offen")}</span>
+            <span className="grow">{(() => { const t = String(p.text || ""); return nm && t.startsWith(nm + ":") ? t.slice(nm.length + 1).trim() : t; })()}{p.haus ? ` · ${p.haus}` : ""}
+              {p.antwort ? <span className="mx-sub">↳ {p.antwort}</span> : p.kommentar ? <span className="mx-sub">↳ {p.kommentar}</span> : null}</span>
+          </div>))}
+    </div>);
 }
