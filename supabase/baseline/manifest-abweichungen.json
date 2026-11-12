@@ -182,6 +182,12 @@
       "funktion:mitarbeiter_delete_zu()",
       "koerper:mitarbeiter_delete_zu()",
       "policy:mitarbeiter.mitarbeiter_delete_zu"
+    ],
+    "20261111429300": [
+      "koerper:app_state_ma_eintrag_eigen(p_pruef jsonb, p_e jsonb, p_id text, p_name text, p_ctx jsonb)"
+    ],
+    "20261111429320": [
+      "koerper:material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb)"
     ]
   },
   "jamais": {
