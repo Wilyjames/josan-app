@@ -166,3 +166,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 07:02Z A : HOTFIX PROPRIÉTAIRE H-MAT-VERLUST (perte de matériel signalable, Baustelle passée comprise) → M1.ba-05, express, AUS material:verlust_nachtraeglich. M2 relit.
 - 07:17Z A : 33a EN PROD @bcf6e6d236 index-CafIKff6, 3 URL OK, journaux propres. 2 rouges neufs (vite.config) corrigés par A. EIN material bloqué par l'outil → accord propriétaire. PROPRIÉTAIRE : Josan Assistant → M2 (dans le plan Smart).
 - 07:18Z A : EIN material.ma_nicht_erhalten='ein' staging puis prod (accord propriétaire), sonde a7 conforme (ne_exact true, interrupteur ein). Surveillance 15 min.
+- 07:19Z A : PROPRIÉTAIRE — Smart + Josan Assistant = M2 de bout en bout. A garde le train, la pose des migrations et l'allumage des interrupteurs.
