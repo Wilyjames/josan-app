@@ -173,3 +173,9 @@ Légende A.mig : OUI = verdict reçu sur le bus. Posée : aucune de mes migratio
 - M2.smart-f3 et M2.smart-f4 : union CH8×CH10 (fin de ketten/repository.js), à faire par M2.
 - M2.fautes-app : off-l-03 part 3, POSÉE par moi (@1bf1659c11) ; la part backendFlag.js est chez M2.
 - REFUSÉS : M2.josan-f5 JA4 (doublon de T37) ; M2.chef-serveur-2 plan.archivieren (caduc).
+
+## 11:50Z — A.chef-lib, sans fenêtre
+1. a/sipo425-lib-1112 @9752122de7 : patch Sipo⇒425 de M2.t-serveur sur planungsAssistent.js, 3 lignes sur place, derrière funktion.sipo_425 ; 56 f. verts ; m2-sipo425 1 rouge sans le patch.
+2. a/t37b-inventar-1112 @08b82cb0fb : registre rollen-inventar, ARBZG_AUSNAHME_ROLLEN classée standardliste (31 → 32) ; garde 13/13 ; attend le OUI de M2.
+3. Le 34 @35505011a9 est rouge sur rollen-inventar-wache ① (T37 l.30 + l.107), signalé à A.chef-train.
+4. Leçon : ma relecture de T37b n'a pas rejoué les gardes globales (rechte/*). À ajouter à revue.sh : src/__tests__/rechte/rollen-inventar-wache.test.js, à rejouer toujours.
