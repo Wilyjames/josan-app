@@ -3,13 +3,13 @@
 |---|---|---|---|---|---|
 | SMART-* | M2 | haute | PRIS par M2 (propriétaire 07:25Z) | — | plan docs/PLAN-SMART-1112.md |
 | H-MAT-VERLUST | M1 (ba-05) | URGENT hotfix | PRIS par M1.ba-05 @07:06Z | — | concepts/H-MAT-VERLUST.md |
-| T01 | M1 | URGENT | LIBRE | — | concepts/T01.md — Arbeitsunfall melden (MA) + case Krankmeldung |
-| T02 | M1 | haute | LIBRE | — | concepts/T02.md — Dégât ou Unfall sur tout véhicule (pool, Fahrgemeinschaft), avec photo et date |
-| T03 | M1 | haute | LIBRE | — | concepts/T03.md — Signalement Unterkunft avec suivi, réponse et photo |
-| T04 | M1 | haute | LIBRE | — | concepts/T04.md — Kraftstoff côté MA : ticket d'urgence, corriger ou retirer une demande, ticket perdu |
-| T05 | M1 | haute | LIBRE | — | concepts/T05.md — Heures : jour non planifié et réclamation |
+| T01 | M1 | URGENT | PRIS par M1.ba-04 @07:31Z | — | concepts/T01.md — Arbeitsunfall melden (MA) + case Krankmeldung |
+| T02 | M1 | haute | PRIS par M1.ba-05 @07:31Z | — | concepts/T02.md — Dégât ou Unfall sur tout véhicule (pool, Fahrgemeinschaft), avec photo et date |
+| T03 | M1 | haute | PRIS par M1.ba-01 @07:31Z | — | concepts/T03.md — Signalement Unterkunft avec suivi, réponse et photo |
+| T04 | M1 | haute | PRIS par M1.ba-12 @07:31Z | — | concepts/T04.md — Kraftstoff côté MA : ticket d'urgence, corriger ou retirer une demande, ticket perdu |
+| T05 | M1 | haute | PRIS par M1.ba-13 @07:31Z | — | concepts/T05.md — Heures : jour non planifié et réclamation |
 | T06 | M1 | normale | LIBRE | — | concepts/T06.md — Urlaub accordé : raccourcir ou annuler |
-| T07 | M1 | normale | LIBRE | — | concepts/T07.md — Bußgeld + conducteur à la date + retenue sur paie |
+| T07 | M1 | normale | PRIS par M1.ba-14 @07:31Z | — | concepts/T07.md — Bußgeld + conducteur à la date + retenue sur paie |
 | T08 | M1 | normale | LIBRE | — | concepts/T08.md — Protocole véhicule daté après coup |
 | T09 | M1 | normale | LIBRE | — | concepts/T09.md — Imputer un coût à une Baustelle archivée |
 | T10 | M1 | normale | LIBRE | — | concepts/T10.md — Unterkunft : Kaution, clés, état des lieux |
