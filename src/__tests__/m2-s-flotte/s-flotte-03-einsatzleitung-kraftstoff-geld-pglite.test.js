@@ -16,7 +16,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, code, KONTEN } from "../droits-fuites/_basis.js";
 
-const MIG = "20261111422100_s_flotte_kraftstoff_geld_einsatzleitung_maske.sql";
+const MIG = "20261111422100_s_flotte_kraftstoff_geld_einsatzleitung_maske.sql";   // Paquet GO 34 ④ (choix (2) d'A.mig, 11:01Z) : 429410 greffe le corps de 422100 → le monde « ohne » l'exclut avec elle
 const KEY = "state:fuelreq";
 // chaque montant semé est un nombre unique en « x7.7x » : on les retrouve par leur texte
 const GELD = ["17.71", "27.72", "37.73", "47.74", "57.75", "67.76", "77.77", "87.78", "97.79", "107.7", "117.71", "127.72", "137.73", "147.74"];
@@ -60,7 +60,7 @@ const schalter = (db, wert) => db.query(
 describe("S-FLOTTE-03 · P023-D1 : montants Kraftstoff et Einsatzleitung", () => {
   let alt, neu; const vorher = {}, specVorher = {};
   beforeAll(async () => {
-    alt = await welt([MIG]);
+    alt = await welt([MIG, "20261111429410_m2_kraftstoff_ma_doppel_lesen.sql"]);
     neu = await welt([]);
     for (const n of Object.keys(KONTEN)) { vorher[n] = { rest: await rest(alt, n), teil: await teil(alt, n) }; specVorher[n] = await specs(alt, n); }
   }, 240000);
