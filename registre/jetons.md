@@ -136,3 +136,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 00:46Z A : sondes staging 33 (@db4425c713) 39/39 vrai ; anon GET profiles 42501. Prod après GO.
 - 00:58Z A : G13 lecture prod — read_from.planung=tables, plan_wochen 11 lignes, 0 démo ; (b) garde sans AUS → 33a, (a) planung.js:95 AUS → 34. Anomalie : semaine 2056-08-28 (année mal lue ?) → M2 en lecture. H3 : migration 20261111431100 (rechte_katalog.standard chefin) au 34. 34 + mois clos 429810/820, L28 429530.
 - 00:58Z A : 429600 (L21 P1) posée au STAGING, rc 0 : 7 champs paie app:stammdaten = [stamm, lohn] (ajout seul). Seule erreur staging = ma sonde anon profiles (attendue). Prod avec l'express 33a, après le 33.
+- 01:18Z A : routage — BA01-APP-3 → 33a (A.chef-uniques) ; 34 : perf-double (AUS), ba-03b @19000e96a0, ba-04 @921073a8a3, css-cibles-modules @9cf262fa10, ba-09 @0790a53245 ; 33a + l-refus-ln-zukunft @2db60a678c, l-refus-tank @d7b8830fde.
