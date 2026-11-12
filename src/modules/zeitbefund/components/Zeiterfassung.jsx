@@ -1447,8 +1447,8 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   // clos, droit d'ecriture, reseau) laissait la personne devant un formulaire
   // vide, avec ses minutes, sa categorie, son texte et son motif a retaper.
   // Rien n'etait ecrit de faux — mais une saisie se perdait.
-  const speichern = async () => {
-    if (formFehler) return;
+  const imFlug = useRef(false); const speichern = async () => { if (formFehler || imFlug.current) return; imFlug.current = true; try { await speichernEinmal(); } finally { imFlug.current = false; } };   // AB-ZB2 (M1.ba-03b) : un double tap = UNE écriture, sans faux « inzwischen anders abgerechnet »
+  const speichernEinmal = async () => {
     // Décision 41 : la pièce est une RÉFÉRENCE au dépôt (id + nom), jamais un
     // fichier ; facultative — sans choix, `null`.
     const wahl = belegId && Array.isArray(belegListe)

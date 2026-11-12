@@ -392,7 +392,7 @@ export function antragFuerTag(antraege, name, tag) {
  *  présent alors que `state:anwesen` se tait, ce serait deux vérités pour une
  *  journée, exactement ce que l'update 17 supprime. */
 function mitZusatz(zb, Z) {
-  const z = zb.id ? Z[zb.id] : null;
+  const z = zb.id ? (Z[zb.id] || (ohneSidAn() ? zusatzOhneSid(zb, Z) : null)) : null;   // AB-ZB1 (AUS) : l'Einsatz de la paie n'a pas de sid
   if (!z || typeof z !== "object") return zb;
   const q = z.quellen && typeof z.quellen === "object" ? z.quellen : null;
   if (q) {
@@ -512,4 +512,24 @@ export function istGehoertZu(roh, e) {
   if (roh.maId != null && roh.maId !== "" && e.maId != null && e.maId !== "") return String(roh.maId) === String(e.maId);
   if (clean(roh.name)) return gleicherName(roh.name, e.name);
   return true;
+}
+// ============================================================
+//  12.11.2026 · M1.ba-03b · AB-ZB1 (geste terrain, banc local) — interrupteur AUS `zeitbefund:abrechnung_ohne_sid`.
+//  LE DÉCOMPTE DU LOHN-MANAGER N'ATTEIGNAIT PAS LE LOHN-MONAT. La Zeiterfassung range le décompte sous l'identité
+//  `s:<sid>|p:<personne>` (la cellule porte son sid) ; l'Einsatz que la paie lit (`lib/woche.js#weekEinsaetze`) ne
+//  porte PAS le sid (woche.js « F1 — le sid de la cellule ne voyage pas avec l'Einsatz »), donc son identité est
+//  `t:<jour>|p:<personne>` et la ligne du sidecar n'était jamais trouvée : 10 h décomptées, la paie restait à
+//  10:57. AN : à défaut de l'identité exacte, la ligne du sidecar du MÊME jour, de la MÊME personne et de la MÊME
+//  case (weekTag, bloc, jour) — et seulement si elle est UNIQUE. Fiche docs/schalter/zeitbefund-ba03-abzb1.md.
+// ============================================================
+export const ABRECHNUNG_OHNE_SID_SCHALTER = "zeitbefund:abrechnung_ohne_sid";
+const ohneSidAn = () => { try { return zbSchalterAn(ABRECHNUNG_OHNE_SID_SCHALTER) === true; } catch { return false; } };
+export function zusatzOhneSid(zb, Z) {
+  if (!zb || !zb.id || !/^t:/.test(zb.id) || !Z || typeof Z !== "object") return null;
+  const p = namensSchluessel((zb.person && zb.person.name) || ""); const o = zb.ort || {};
+  if (!p || !zb.tag) return null;
+  const treffer = Object.values(Z).filter((z) => z && typeof z === "object" && String(z.tag || "") === zb.tag
+    && namensSchluessel((z.person && z.person.name) || "") === p && z.ort
+    && String(z.ort.weekTag || "") === String(o.weekTag || "") && Number(z.ort.bi) === Number(o.bi) && Number(z.ort.d) === Number(o.d));
+  return treffer.length === 1 ? treffer[0] : null;
 }
