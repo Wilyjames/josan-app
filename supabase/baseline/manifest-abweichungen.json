@@ -161,6 +161,11 @@
       "policy:dokumentationen.dokumentationen_select",
       "policy:unterkuenfte.unterkuenfte_select"
     ],
+    "20261112402190": [
+      "funktion:statistik_regeln_lesen_an()",
+      "koerper:statistik_regeln_lesen_an()",
+      "policy:statistik_wirtschaftsregeln.t26_regeln_nur_statistik"
+    ],
     "20261111422100": [
       "funktion:kraftstoff_geld_einsatzleitung_maske_an()",
       "koerper:app_state_eigen_spec_von(p_gk text)",
