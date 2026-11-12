@@ -159,6 +159,25 @@ export function tabelleLesen(arg = {}) {
   const { domaene = null, von = null, bis = null, ref = null, max = TABELLE_LESE_MAX } = arg || {};
   const k = JSON.stringify([domaene, von, bis, ref, max]);
   let p = LESEN_IM_FLUG.get(k);
+  // M3.perf-plan (11.11.2026) — au Wochenplan Dispo, la marque de rectification lit la fenêtre
+  // ENTIÈRE (domaene null) et le style du plan lit « plan » au même rendu, avec une borne `von`
+  // calculée une milliseconde plus tard : deux verlauf_seite. Une lecture de domaine se sert d'une
+  // lecture de TOUS les domaines déjà en vol (même `bis`, sans `ref`, `von` antérieur ou égal) quand
+  // celle-ci n'est pas tronquée : même filtre que le serveur (la colonne rendue `domaene` porte déjà
+  // `domaene_roh`), `am >= von`. Tronquée : la lecture propre, comme avant.
+  if (!p && domaene && !ref) {
+    for (const [gk, gp] of LESEN_IM_FLUG) {
+      const [gd, gv, gb, gr, gm] = JSON.parse(gk);
+      if (gd !== null || gr !== null || gb !== bis || gm < max || (gv !== null && (von === null || Date.parse(gv) > Date.parse(von)))) continue;
+      const ab = von === null ? -Infinity : Date.parse(von);
+      p = gp.then((r) => {
+        if (r.abgeschnitten) return tabelleLesenRoh({ domaene, von, bis, ref, max });
+        const eigen = r.eintraege.filter((e) => e.domaene === domaene && Date.parse((e._server && e._server.ts) || e.ts) >= ab);
+        return eigen.length > max ? tabelleLesenRoh({ domaene, von, bis, ref, max }) : { eintraege: eigen, abgeschnitten: false };   // A.chef-lib : plus que SA borne → sa propre lecture (sa troncature à lui)
+      });
+      break;
+    }
+  }
   if (!p) {
     p = tabelleLesenRoh({ domaene, von, bis, ref, max });
     LESEN_IM_FLUG.set(k, p);
