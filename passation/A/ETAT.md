@@ -1,4 +1,4 @@
-# ÉTAT D'A — 2026-11-12T09:22Z (photo tenue toutes les 30 min)
+# ÉTAT D'A — 2026-11-12T09:55Z (photo tenue toutes les 30 min)
 
 ## Prod
 - coord/train-ecrans-5 @41e9dfc9f7 (09:10Z) = 33b + 3 commits LOGO (public/ et desktop/ seulement, 0 ligne de src/), bundle index-_OnAG91x inchangé, 3 URL OK, journaux propres. Avant : 33b @ed6b4c7ad0 (BA06-B2 ①) déployé 08:05Z ; logo v1 @bc5303fb60 (10:00 locale) puis v2 @0ff68935e1. (33a @bcf6e6d236 index-CafIKff6 à 07:20Z.)
@@ -55,3 +55,14 @@
 - H-MAT-VERLUST : ENTRE au 34 (dernière des 28, FILE-34 @8676306d48), pas d'express.
 - H-CSS-POSTFACH rendu @bb1434959b (M3) + W9a sombre @fee73911f7 : demandé à A.chef-train « DANS 34 » ou « EXPRESS 34b ».
 - Fichiers fenetres/ : 19/19 au gabarit (7 sections).
+
+## Nouveautés 09:55Z
+- Prod inchangée @41e9dfc9f7. Train 34 : a/train34-1112 @d623f6103f, 28 migrations, acte c-eventlog 78→82 vert ; seul verrou m02 (46 objets non déclarés de T21/T37/431000, A.mig déclare). H-CSS-POSTFACH + W9a : DANS le 34.
+- Zéro rouge 3e passe : 7 114/7 114 hors navigateur ; aucun rouge n'accuse l'app. Vague navigateur (165) : option (b) de A : mur + lanceur-piège + env -u + guetteur IP prod ; arrêt immédiat si UNE connexion sortante est ACCEPTÉE (les sondes Google de Chromium sont refusées par le mur et comptées). Échéance 11:00Z.
+- A.mig : 9 OUI pour le 35 (T04 418410, T11 418440, T08 418510, ba-09 418520, T38 431100-120, T20 402120, T40 402140, T48 418470 md5 a19f5aa5…, T49 418500 md5 de61d620…). c-eventlog 82→85 au 35. trg_00_pruefer_schreibsperre lit app_config à chaque écriture de app_state : coût à mesurer au 35.
+- T51 : SPEC relue, OUI (m1/t51-nachtrag-1112 @ea03bb8384). M1 lance W6, W2, W1 (puis W3→W4→W5), tout sous read_from["projekte:nachtrag_tracker"], sans migration. E1–E17 posés au propriétaire ; sans réponse, on suit les recos de M1 (côté tableur dans le doute).
+- T36 / drehbuch : décision (c) — rechtUmschalten et rechteStandard restent à App.jsx:18377/18380 ; on ne touche jamais au drehbuch ; sinon (b) T36 attend.
+- M2.chef-profils-2 : 21 branches refaites propres (-1112, auteur M2 <m2@bus>, 0 signature). FEU VERT pour reprendre, sous conditions. Les -1111 ne sont JAMAIS prises.
+- komm:antraege_ansicht : valeur « eigene » (431180, m2/antraege-eigene-1112 @2cf793d2a1). La liste courte des autres reste dans l'appareil, comme aujourd'hui (428510). Ensuite : preuves (22 Team navigateur + 21 profils), puis train 35, puis EIN « eigene ».
+- off-l-03 (start_wache_netz_tot) : part 3 à A.chef-lib (storage.js, supabase.js), part 2 à A.chef-train (AuthGate.jsx, StartWache.jsx), train 35.
+- M1 : 9 fenêtres vivantes (ba-01, ba-11 relancées). M2 : 12 actives. M3 : 5 vivantes, 0 interrompue.

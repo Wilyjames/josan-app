@@ -30,3 +30,7 @@
 - LOGO (12.11 09:00–09:10Z, propriétaire) : icône = train du logo de la firme, blanc sur bleu Josan, 90 % de l'icône, comme WhatsApp/Facebook ; jamais de fond blanc. Doit être visible PARTOUT : web/PWA (fait), exe Windows et APK (sur le PC du bureau, desktop/LOGO-1112-AUF-DEM-PC.md).
 - Numéros T48 = 418470, T49 = 418500 (NUMEROS.md fait foi).
 - Les 5 rendus M2 429900/429940/429941/429950/429960 vont au 35 (A.chef-train), sous AUS.
+- T36 : rechtUmschalten et rechteStandard restent à App.jsx:18377/18380 (le drehbuch n'est jamais réécrit).
+- T51 : OUI de A au point d'arrêt 1. W6, W2 et W1 sont lancés. E1–E17 sont posés au propriétaire ; par défaut, les recos de M1.
+- Anträge : la valeur d'interrupteur est « eigene » ; « an » reste la règle du 11.11.
+- Vague navigateur : arrêt immédiat dès qu'une connexion sortante est acceptée ; les sondes refusées sont tolérées et comptées.
