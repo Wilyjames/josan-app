@@ -13,6 +13,18 @@ import { execFileSync } from "node:child_process";
 const CLEF = /(?:\bname|anzeigename|vorname|nachname|mitarbeiterName|erstellerName|fahrer)\s*:\s*"([^"]{3,40})"/g;
 const COMPOSE = /^[A-ZÄÖÜ][a-zäöüß]{2,}(?:[- ][A-ZÄÖÜ][a-zäöüß]{2,})+$/;   // « Prénom Nom », pas un nom de fichier
 
+// 12.11 (M3.audit-admin) : un `name:` ne nomme pas toujours quelqu'un. Un INTITULÉ DU MÉTIER se
+// reconnaît à sa STRUCTURE, sans liste de vocabulaire à tenir : son objet porte un `code` ou un
+// `kuerzel` à côté du nom (`{ code: "150", kuerzel: "SA", name: "<intitulé>" }`, lib/funktionen.js).
+// Une personne n'a ni code de fonction ni sigle. Pris pour un nom, l'intitulé ferme la porte sur un
+// RÉSUMÉ qui cite un onglet de l'app — et une porte qui crie pour rien finit par être désarmée.
+const VOISIN = /(?:\bcode|kuerzel|kürzel)\s*:/;
+const chose = (t, i) => {
+  const deb = t.lastIndexOf("{", i), fin = t.indexOf("}", i);
+  if (deb < 0 || fin < 0 || fin - deb > 400) return false;
+  return VOISIN.test(t.slice(deb, fin));
+};
+
 /** Les noms à masquer, lus dans <racine>/src/lib. Lève si la racine ne donne rien. */
 export function nomsDe(racine) {
   const noms = new Set();
@@ -21,11 +33,22 @@ export function nomsDe(racine) {
   for (const fi of fichiers) {
     let t = "";
     try { t = fs.readFileSync(racine + "/" + fi, "utf8"); } catch { continue; }
-    for (const m of t.matchAll(CLEF)) { const v = m[1].trim(); if (COMPOSE.test(v)) noms.add(v); }
+    for (const m of t.matchAll(CLEF)) {
+      const v = m[1].trim();
+      if (!COMPOSE.test(v) || chose(t, m.index)) continue;
+      noms.add(v);
+    }
     for (const m of t.matchAll(/(?:Hr\.|Fr\.|Herr|Frau)\s([A-ZÄÖÜ][a-zäöüß]{2,})/g)) noms.add(m[1]);
   }
-  // chaque moitié compte : un nom de famille seul doit tomber comme le nom complet
-  for (const n of [...noms]) for (const p of n.split(/[- _.]/)) if (p.length > 2) noms.add(p);
+  // chaque moitié compte : un nom de famille seul doit tomber comme le nom complet…
+  // 12.11 (M3.audit-admin) : …SAUF une moitié GÉNÉRIQUE. Le compte de démonstration s'appelle
+  // « Demo-Saat » : sa moitié « Demo » met le mot « demo » sous surveillance PARTOUT — jusque dans
+  // le code de la porte elle-même, qui s'est refusée à elle-même. Une porte qui crie sur son propre
+  // vocabulaire finit désarmée, et ce jour-là il n'y a plus personne derrière. Le nom composé reste
+  // surveillé en entier, formes collées comprises : on ne perd aucune protection sur une personne,
+  // car personne ne s'appelle « Test » ni « System ». La liste reste GÉNÉRIQUE : pas un nom propre.
+  const GENERIQUE = /^(MA|Test|Demo|Admin|Alt|Neu|Neuer|Jetzt|Nacht|Lager|Einsatz|Weg|Zahl|PM|TL|Niemand|Unbekannt|System|Server|Standard|Muster|Beispiel|Vorlage|Gast)$/i;
+  for (const n of [...noms]) for (const p of n.split(/[- _.]/)) if (p.length > 2 && !GENERIQUE.test(p)) noms.add(p);
   if (!noms.size) throw new Error("aucun nom relu dans " + racine + "/src/lib — la liste ne sait pas ce qu'elle garde");
   // 12.11 (constat buero) : la sonde COLLE les textes voisins — un nom ressort sous la forme
   // « <Prénom><Nom>2… » ou « <prénom>_<nom> ». Chaque nom donne donc aussi ses formes collées,
@@ -49,7 +72,7 @@ export function motifDe(nom) {
 
 /** Le motif pour un TEXTE écrit à la main (rapport, rendu, message), pas pour une mesure de sonde.
  *  Deux différences, et elles comptent :
- *   · MOT ENTIER — la prose ne colle pas les mots ; sans cela « <mot> » (moitié d'un libellé de
+ *   · MOT ENTIER — la prose ne colle pas les mots ; sans cela « Arbeiter » (moitié d'un libellé de
  *     fonction) se déclenche à l'intérieur de « Mitarbeiter », et la porte devient du bruit ;
  *   · CASSE RESPECTÉE pour un nom d'un seul mot — un nom de personne s'écrit capitalisé ; « josan »
  *     dans une clef de stockage ou « JOSAN » dans un identifiant ne sont pas quelqu'un.

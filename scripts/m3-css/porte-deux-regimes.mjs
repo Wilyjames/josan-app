@@ -44,14 +44,23 @@ const NICHT = /^(MA-|Test|Demo|Admin|Alt|Du|Jetzt|Nacht|Lager|Einsatz|Weg|Zahl|P
 const FONCTION = /^(Ohne|Mit|Und|Oder|Der|Die|Das|Den|Dem|Des|Von|Vom|Zum|Zur|Für|Auf|Aus|Bei|Nach|Vor|Über|Unter|Im|Am|An|In|Alle|Alles|Allen|Jede|Jeder|Kein|Keine|Keiner|Neue|Neuer|Neues|Datum|Woche|Wochen|Monat|Monate|Jahr|Jahre|Tag|Tage|Heute|Morgen|Gestern|Später|Zeit|Stunde|Minute|Nicht|Nur|Noch|Schon|Mehr|Weniger|Erste|Letzte|Offen|Offene|Fertig|Aktiv|Gesamt|Summe|Liste|Name|Titel|Text|Datei|Dateien|Ordner|Seite|Karte|Zeile|Spalte|Feld|Wert|Status|Typ|Art|Gruppe|Team|Bereich|Stelle|Ort|Platz|Raum|Haus|Stadt|Land|Nummer|Code|Woche)$/i;
 const CAPS = (w) => w.length >= 3 && w === w.toUpperCase() && /[A-ZÄÖÜ]/.test(w);   // une etiquette dancran, pas un patronyme
 const estLocution = (v) => v.includes(" ") && v.split(" ").some((w) => FONCTION.test(w) || CAPS(w));
+// 12.11 (décision M3.chef-css, point 1) : LE NOM DU PRODUIT ET DE LA MAISON N'EST PAS UNE PERSONNE.
+// Gardé dans la liste, il masque des ancres et des noms de cases (« lage⧉<produit>-band ») et ampute
+// des textes d'interface. On le lit dans la fiche de marque des exports — jamais écrit en dur ici,
+// pour que la porte commune ne voie pas un nom dans son propre code.
+const MARQUE = new Set();
+try {
+  const b = execFileSync("git", ["-C", racine, "grep", "-hoE", '"[^"]{2,60}"', "--", "src/lib/export/brand.js"], { encoding: "utf8" });
+  for (const m of b.matchAll(/"([^"]{2,60})"/g)) for (const w of m[1].split(/[\s,./_-]+/)) if (w.length >= 3) MARQUE.add(w.toLowerCase());
+} catch { /* pas de fiche de marque : rien n'est exempté, le régime strict s'applique */ }
 const namen = new Set();
 for (const m of brut.matchAll(/"([^"]{2,40})"/g)) {
   const v = m[1].trim();
   if (!v || /\.(pdf|jpg|jpeg|png|xlsx|docx|csv|svg|webp)$/i.test(v) || NICHT.test(v)) continue;
   const mots = v.split(/[\s,./_-]+/).filter((w) => /^[A-ZÄÖÜ][\wÄÖÜäöüß'’-]{2,}$/.test(w) && !/\d/.test(w) && !NICHT.test(w));
   if (!mots.length) continue;
-  if (mots.length > 1 && !estLocution(mots.join(" "))) namen.add(mots.join(" "));
-  for (const w of mots) if (!FONCTION.test(w) && !CAPS(w)) namen.add(w);
+  if (mots.length > 1 && !estLocution(mots.join(" ")) && !mots.every((w) => MARQUE.has(w.toLowerCase()))) namen.add(mots.join(" "));
+  for (const w of mots) if (!FONCTION.test(w) && !CAPS(w) && !MARQUE.has(w.toLowerCase())) namen.add(w);
 }
 // toutes les formes : nom entier, chaque morceau, et les formes collées d'un identifiant ou d'une adresse
 const formesDe = (n) => { const t = n.split(" ").filter(Boolean); return [n, ...t, t.join("_"), t.join("-"), t.join("."), t.join("")]; };
@@ -111,14 +120,23 @@ const nomWeg = (s0, jeu = RE_TEXTE) => {
 // noms, régime entier. Le reste est de la structure : un sélecteur CSS (« sans repli : .fuss-zeile ‹inline› »),
 // des pixels, une couleur. Au régime entier, ce reste se fait dévorer : `.fuss-zeile` devient `.fuss-[masqué]`
 // et la ligne ne sert plus à rien, alors qu'aucun nom n'y a jamais figuré.
-const mesureWeg = (s) => s.split(/(«[^»]*»)/).map((p) => (p.startsWith("«") ? nomWeg(p, RE_TEXTE) : nomWeg(p, RE_SELECT))).join("");
+// 12.11 (décision M3.chef-css, point 4) : dans un « … », dès qu'UNE forme de nom apparaît, le texte
+// PEINT part en entier. Masquer en place laisse des moignons (« <mot>[masqué]en ») qui ne disent plus
+// rien et qui, pire, donnent à croire que le reste du mot était sûr. Hors des « », on masque en place :
+// c'est de la structure (sélecteur, pixels, couleur), et la couper la rendrait illisible.
+const entier = (p) => { const nu = nomWeg(p, RE_TEXTE); return nu === p ? p : "« [masqué] »"; };
+const mesureWeg = (s) => s.split(/(«[^»]*»)/).map((p) => (p.startsWith("«") ? entier(p) : nomWeg(p, RE_SELECT))).join("");
 
 for (const c of doc.cases || []) {
   const paie = PAIE.test(c.ecran);
   for (const d of c.defauts || []) {
     if (typeof d.mesure === "string") d.mesure = paie ? nomWeg(texteWeg(d.mesure), RE_TEXTE) : mesureWeg(d.mesure);
     if (typeof d.selecteur === "string") d.selecteur = nomWeg(d.selecteur, RE_SELECT);
-    if (typeof d.porteur === "string") d.porteur = nomWeg(d.porteur, RE_SELECT);   // un chemin de fichier
+    // 12.11 (M3.audit-admin) : le porteur est un CHEMIN DE FICHIER du dépôt, pas du texte peint. Un
+    // fragment de quatre lettres y ampute des noms de composants (« …Ein[masqué]tellungen.jsx ») et le
+    // porteur ne sert plus à retrouver le fichier. Seule une forme COMPOSÉE ou COLLÉE a un sens ici :
+    // un fichier nommé d'après quelqu'un porterait son nom entier, pas une syllabe.
+    if (typeof d.porteur === "string") d.porteur = nomWeg(d.porteur, RE_MULTI ? [RE_MULTI] : []);
   }
   if (typeof c.erreur === "string") c.erreur = nomWeg(c.erreur, RE_TEXTE);
 }
@@ -138,7 +156,7 @@ for (const c of relu.cases || []) {
   for (const d of c.defauts || []) {
     // relu comme écrit : le dedans des « » au régime entier, le reste au régime sélecteur
     if (typeof d.mesure === "string") for (const p of d.mesure.split(/(«[^»]*»)/)) passe(p, p.startsWith("«") ? RE_TEXTE : RE_SELECT);
-    passe(d.selecteur, RE_SELECT); passe(d.porteur, RE_SELECT);
+    passe(d.selecteur, RE_SELECT); passe(d.porteur, RE_MULTI ? [RE_MULTI] : []);
   }
 }
 if (restes.size) {
