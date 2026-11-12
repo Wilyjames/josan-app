@@ -45,7 +45,7 @@
 | T39 | M3 | normale | RENDU @ec55cdbe01 (m3/t39-1112) | — | concepts/T39.md — Boîte commune par domaine (Postfach pro Profil) |
 | T40 | A.chef-lib | normale | RENDU ACCEPTÉ @57e4800829 (a/t40-1112) ; allumage après edge (A) + VerbrauchWoche.jsx:236 | — | concepts/T40.md — Alerte carburant par le serveur |
 | T41 | A.chef-lib | normale | RENDU ACCEPTÉ (a/t41-1112 v2), acte 77→78 à A.chef-train | — | concepts/T41.md — LN signé : signataire identifié par son compte |
-| T42 | M1 | normale | PRIS par M1.ba-01 @08:03Z (fait @45f8ea8e97) | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
+| T42 | M1 | normale | RENDU m1/t42-1112 @edc16dc1b3 (M1.ba-01) | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
 | T43 | A.chef-lib | haute | RENDU ACCEPTÉ @613989b35f (a/chef-uniques-t43-1112, contient a/t43-1112) | — | concepts/T43.md — Recherche globale : Anträge selon les droits |
 | T44 | A.chef-lib | normale | RENDU ACCEPTÉ @3bf7bc285b (a/t44-1112), A.mig relit 402130 | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens | (+ alertes d'échéance des documents, App.jsx:1425, ajout 07:40Z)
 | T45 | M3 | basse | RENDU @d05332598d (m3/t45-1112) | — | concepts/T45.md — Écran des indicateurs « entreprise vivante » et des responsabilités |
