@@ -152,7 +152,8 @@
       "koerper:schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)",
       "koerper:schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)",
       "koerper:schicht_nach_versand_streng_an()"
-    ]
+    ],
+    "20261112431260": ["funktion:team_fahrzeuge_lesen()", "koerper:team_fahrzeuge_lesen()"]
   },
   "jamais": {
     "20261111421910": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980.",
