@@ -277,7 +277,22 @@ mesures chiffrées ; les TEXTES relevés par la sonde passent par deux outils, n
 - un nom d'écran ou d'onglet qui porterait un nom de personne est renommé de la même façon.
 
 **`porte.mjs`** est la PORTE : lancée après le masquage et avant tout `git add`, elle relit le JSON
-et sort en erreur en nommant ce qui reste. Rien ne part au dépôt tant qu'elle n'est pas franchie.
+et sort en erreur en nommant la ligne fautive (jamais le nom lui-même : elle donne le rang du
+motif). Rien ne part au dépôt tant qu'elle n'est pas franchie.
+
+**`porte.mjs --texte <fichier>`** garde de la même façon un TEXTE écrit à la main — rapport, rendu,
+message. Un rapport n'est pas un JSON, mais il part au dépôt pareillement : c'est par là que j'ai
+laissé passer deux noms (§ 11). Deux différences avec le mode JSON, et elles comptent :
+- **mot entier** : la prose ne colle pas les mots. Sans cela, la moitié d'un libellé de FONCTION du
+  métier (que la clef générique `name:` ramasse au même titre qu'une personne) se déclenche à
+  l'intérieur d'un mot courant du domaine, et la porte devient du bruit qu'on apprend à ignorer —
+  ce qui est pire que pas de porte ;
+- **casse respectée pour un nom d'un seul mot** : un nom de personne s'écrit capitalisé ; « josan »
+  dans une clef de stockage ou « JOSAN » dans un identifiant ne sont pas quelqu'un.
+Un nom COMPOSÉ garde la casse libre et la tolérance de séparateur : il ne peut pas être fortuit.
+Le mode JSON, lui, reste en sous-chaîne et casse ignorée — c'est là que la sonde colle les textes.
+
+Essayé : le présent rapport franchit la porte ; un texte ne contenant qu'un nom de famille la ferme.
 
 **La liste des noms est RELUE dans les sources mesurées** (`noms.mjs`, partagé par les deux outils,
 `--racine` = le worktree d'audit), jamais écrite à la main. C'est le constat de M3.audit-gf : les
