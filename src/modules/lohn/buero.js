@@ -15,24 +15,7 @@
 // `DEMO` est un `export let` : le lien ESM est vivant, la bascule de
 // `setDemo()` se voit ici sans relire le module.
 import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
-import { torWache } from "../../lib/torwache.js"; import { schalterAn as bwSchalterAn } from "../../data/backendFlag.js";
-// 12.11.2026 · M1.ba-03 · L04 (audit M2 lohn.md, MAJEURE) — interrupteur AUS `lohn:buero_kondition_datiert`.
-// Une Kondition Büro posée « ab 2026-11 » s'appliquait à TOUT mois, octobre encore ouvert compris (160 € → 3 000 €),
-// contre bueroPersonal.js:218 (« ab dem ersten offenen Lohnmonat »). AN : la condition porte `abMonat` ; la
-// précédente est gardée dans `frueher` (avec son `abMonat`) ; le calcul d'un mois lit celle qui vaut CE mois
-// (`bueroKonditionAm`). Les écrans, qui montrent la condition courante, ne changent pas. Fiche docs/schalter/lohn-ba03-l04.md.
-export const BUERO_KONDITION_DATIERT_SCHALTER = "lohn:buero_kondition_datiert";
-const konditionDatiertAn = () => { try { return bwSchalterAn(BUERO_KONDITION_DATIERT_SCHALTER) === true; } catch { return false; } };
-/** La condition Büro en vigueur au mois `monat` (AAAA-MM) ; `null` si aucune ne valait encore. Sans `abMonat`
- *  (condition d'avant l'interrupteur) : la condition vaut pour tout mois, comme aujourd'hui. */
-export function bueroKonditionAm(k, monat) {
-  const m = String(monat || "").slice(0, 7);
-  if (!k || !k.abMonat || !m || m >= k.abMonat) return k || null;
-  const alt = (Array.isArray(k.frueher) ? k.frueher : []).filter((f) => f && (!f.abMonat || f.abMonat <= m))
-    .sort((a, b) => String(a.abMonat || "").localeCompare(String(b.abMonat || "")));
-  return alt.length ? alt[alt.length - 1] : null;
-}
-const konfigAm = (konfig, monat) => (konditionDatiertAn() ? Object.fromEntries(Object.entries(konfig || {}).map(([id, k]) => [id, bueroKonditionAm(k, monat)]).filter(([, k]) => k)) : konfig);
+import { torWache } from "../../lib/torwache.js"; import { konfigAm, konditionDatiertAn, konditionDatieren, bueroEchtesDatum } from "./bueroDatiert.js"; export { BUERO_KONDITION_DATIERT_SCHALTER, bueroKonditionAm, bueroEchtesDatum } from "./bueroDatiert.js";   // L04 (M1.ba-03, AUS) + L05 (M1.ba-03b) : voir bueroDatiert.js
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
 // dans le même journal que le chantier et par le même compteur, à un canal
@@ -234,7 +217,7 @@ const _roh = {
    *  soit un nombre d'heures direct. */
   /** @rueckweg loeschen — une heure de bureau saisie se retire (corbeille). */
   async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur, quelle = null, clientRequestId = null }) {
-    if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht."); if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(datum))) throw new Error(tt("Datum ungültig"));   // c-lohn1 : même garde que `bearbeiten` (S161-7) — une date illisible sortait de tous les mois et de tous les verrous
+    if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht."); if (!bueroEchtesDatum(datum)) throw new Error(tt("Datum ungültig"));   // L05 (M1.ba-03b) : un jour du CALENDRIER — « 2026-02-31 » n'existe pas   // c-lohn1 : même garde que `bearbeiten` (S161-7) — une date illisible sortait de tous les mois et de tous les verrous
     // Wortlaut 227 : une source qu'on ne connaît pas ne s'invente pas, et une
     // source qu'on ne reconnaît pas ne se range pas non plus en douce.
     if (quelle != null && !BUERO_QUELLEN.includes(quelle))
@@ -424,7 +407,7 @@ const _roh = {
     // ignore. Les deux gardes répondaient donc OUI, la ligne était écrite…
     // et plus aucun mois ne la trouvait : ses heures disparaître de la paie
     // sans un mot. Une date se nomme comme la maison la nomme.
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(neuDatum))
+    if (!bueroEchtesDatum(neuDatum))   // L05 (M1.ba-03b) : « 2026-13-05 » passait la forme et sortait la ligne de tous les mois
       throw new Error(tt("Datum ungültig"));
     await wennOffen(String(e.datum).slice(0, 7));
     if (String(neuDatum).slice(0, 7) !== String(e.datum).slice(0, 7))
@@ -668,13 +651,7 @@ const _roh = {
     await wennOffen(m);
     const alt = await _roh.konfigListe();
     const vorher = alt[maId] || null;
-    const neu = { ...(vorher || {}), ...patch, von: akteur || "Lohnbüro", ts: new Date().toISOString() };
-    if (konditionDatiertAn()) {   // L04 (AN) : la condition prend effet au mois `m`, la précédente reste pour les mois d'avant
-      const { frueher: f0 = [], ...vorherOhne } = vorher || {};
-      const frueher = (Array.isArray(f0) ? f0 : []).filter((f) => f && String(f.abMonat || "") < m);
-      if (vorher && String(vorher.abMonat || "") < m) frueher.push(vorherOhne);
-      neu.abMonat = m; if (frueher.length) neu.frueher = frueher; else delete neu.frueher;
-    }
+    const neu = { ...(vorher || {}), ...patch, von: akteur || "Lohnbüro", ts: new Date().toISOString() }; if (konditionDatiertAn()) konditionDatieren(vorher, neu, m);   // L04 (AN) : la condition prend effet au mois `m`, la précédente reste pour les mois d'avant
     await sSet(BUERO_KONFIG_KEY, { ...alt, [maId]: neu });
     const journal = () => logEreignis({ domaene: "lohn", aktion: "buero_kondition", akteur: neu.von,
       ref: maId, vorher: vorher ? JSON.stringify({ modus: vorher.modus, fixgehalt: vorher.fixgehalt }) : null,
