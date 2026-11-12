@@ -216,7 +216,7 @@ describe("18-H2 · Rest vorher → nachher bei der Genehmigung", () => {
     expect(urlaubGenehmigungVorschau({ antrag: { ...antrag, id: "alt" }, konto: k, standard: 24, now: JETZT }).art).toBe("schonGebucht");
   });
   it("⑤ kein Konto oder kein Anspruch: keine erfundene Zahl", () => {
-    expect(vorschauZeile(urlaubGenehmigungVorschau({ antrag, konto: null, standard: 24 }))).toBe("Kein Urlaubskonto gefunden — Rest nicht prüfbar");
+    expect(vorschauZeile(urlaubGenehmigungVorschau({ antrag, konto: null, standard: 24 }))).toBe("Kein Urlaubskonto — die Tage werden gezählt, ein Konto ohne Anspruch wird angelegt");
     const v = urlaubGenehmigungVorschau({ antrag, konto: { jahr: 2026 }, standard: null, now: JETZT });
     expect(v.vorher).toBeNull();
     expect(vorschauZeile(v)).toMatch(/Rest unbekannt/);
