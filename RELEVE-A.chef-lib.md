@@ -431,3 +431,6 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 
 ## 02:52Z
 - chef-train (07f5) : ba07-05 @c47c497242 donné à A pour la 33a. Résolution pour le 33 : a/ba07-fusion-33-1111 @3611b8fd5e (candidat-2 @29c4aa1ff7 + c47c497242, union P038-1 + lohnZaehlt). statistik 997 verts ; propre sur le candidat @78b54ab96f. Rendu.
+
+## 03:25Z
+- Train 34 bk06 : a/kontrollen-wer-purge-1111 @d24af7c216 (264 « wer » nominatifs → rôle du Drehbuch ; kontrolle.json régénérés ; lauf4 : 5 rouges connus ; ⑦ identique au candidat). ~2000 autres noms (dans 68 fichiers dont drehbuch/WELT) soumis à A.
