@@ -1170,6 +1170,9 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 [data-theme=dark] #komm-maquette.teamapp{--wa-grund:#0b141a;--wa-motiv:color-mix(in srgb,#fff 3%,transparent);--wa-ein:#202c33;--wa-aus:#005c4b;--wa-tx:#e9edef;--wa-meta:color-mix(in srgb,#e9edef 60%,transparent);--wa-lu:#53bdeb;
   --wa-schatten:0 1px .5px color-mix(in srgb,#000 30%,transparent);--wa-zitat-g:color-mix(in srgb,#000 22%,transparent);--wa-pille:#202c33;--wa-pille-rand:color-mix(in srgb,#fff 8%,transparent);
   --wa-tag:#182229;--wa-tag-tx:#8696a0;--wa-sys:#182229;--wa-sys-tx:#ffd279;--wa-play:#aebac1;--wa-welle:color-mix(in srgb,#aebac1 45%,transparent);--wa-leiste:#202c33;--wa-feld:#2a3942;--wa-knopf:#00a884}
+/* PR-dispo-f-05 (11.11) : l'aperçu du dernier message (.row .pv, 13,5–14 px) était en --wa-meta #667781 sur #f6f4ee = 4,22:1 ; #54656f = 5,51:1 (5,14:1 sur la ligne active #e9edef). --wa-meta (heures, icônes, bulles) reste tel quel ; sombre inchangé. */
+#komm-maquette.teamapp{--km-pv:#54656f}
+[data-theme=dark] #komm-maquette.teamapp{--km-pv:var(--wa-meta)}
 /* le fond du fil : couleur douce + motif de points très léger */
 #komm-maquette#komm-maquette.teamapp #msgs{background-color:var(--wa-grund);background-image:radial-gradient(var(--wa-motiv) 1.2px,transparent 1.3px),radial-gradient(var(--wa-motiv) 1.2px,transparent 1.3px);background-size:26px 26px;background-position:0 0,13px 13px}
 /* la bulle */
@@ -1347,7 +1350,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .body{min-height:72px;gap:3px}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .nm{font-size:16px;font-weight:400;color:var(--wa-tx)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row.unread .nm{font-weight:500}
-#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv{font-size:14px;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv{font-size:14px;color:var(--km-pv,var(--wa-meta))}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .tm{font-size:12px;font-weight:400;color:var(--wa-meta)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row.unread .tm{color:var(--wa-knopf);font-weight:500}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .badge{min-width:20px;height:20px;padding:0 6px;font-size:12px;font-weight:600;background:var(--wa-knopf);color:#fff}
@@ -1428,7 +1431,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row>.av{width:49px;height:49px;flex:0 0 49px;box-shadow:none}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .nm{font-size:16px;font-weight:400;color:var(--wa-tx)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row.unread .nm{font-weight:500}
-#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .pv{font-size:14px;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .pv{font-size:14px;color:var(--km-pv,var(--wa-meta))}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .tm{font-size:12px;font-weight:400;color:var(--wa-meta)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row.unread .tm{color:var(--wa-knopf);font-weight:500}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .badge{min-width:20px;height:20px;padding:0 6px;font-size:12px;font-weight:600;background:var(--wa-knopf);color:#fff}
@@ -1828,3 +1831,16 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
      doigt » → min-height:var(--tap). Au doigt seulement ; à la souris les 40 px restent. (Observation rendue à A, arbitrée
      OUI par M2 le 11.11 à 12:24Z : je ne l'avais pas prise de ma seule autorité.) */
   #komm-maquette#komm-maquette#komm-maquette.teamapp #left .search{height:var(--tap);min-height:var(--tap)}}
+
+/* ---- HOTFIX TEAM RUBRIKEN (11.11.2026 · ordre de Wilfrid, capture du bureau, josan-cockpit.de, profil Dispo, Team ouvert :
+   « quand on ouvre Team, version desktop, version Dispo, ça s'ouvre avec les menus cachés » — en montrant CE menu, la barre de
+   rubriques du haut : Chats, Meldungen, Postfach, Aufgaben, Anträge, Anforderung, Anfragen) ----
+   Le repli lui-même est celui de KOMM-DESIGN-10 (data-kopf="zu", l. 203–205 et §46 l. 1540) : rien de neuf à peindre, c'est
+   KommTeam.jsx qui ouvre désormais replié au bureau et sur tablette (kopfZuStart). Ce qui manquait ici : le CHEVRON près de
+   « Chats », qui est LE geste nommé pour rendre la barre, n'avait que 40 px de haut hors téléphone (l. 1390, ronds de 40) —
+   sous la cible de la maison (--tap : 44). Il la tient maintenant à toutes les largeurs, au doigt comme à la souris.
+   La LARGEUR reste libre : la pastille du total des non-lus se pose à côté du chevron (km-kopfzahl, l. 209). */
+#komm-maquette#komm-maquette#komm-maquette.teamapp :is(#left>.lh,#chead) .ib.km-kopfknopf{height:var(--tap);min-height:var(--tap);min-width:var(--tap)}
+/* Téléphone, fil ouvert à ≤ 430 px : INCHANGÉ — le chevron y redevient le rond de 40 px voulu par la faute 8j8c D (l. 1801–1803),
+   la pastille y est déjà masquée, et sa hauteur de 44 lui vient de la règle (pointer:coarse) l. 1818. */
+@media (max-width:430px){#komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-kopfknopf{min-width:40px}}
