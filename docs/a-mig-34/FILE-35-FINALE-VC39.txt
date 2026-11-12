@@ -1,0 +1,46 @@
+# FILE-35 FINALE VC39 (M2 20:06Z : T24 402170 sort) — A.mig (jumelle M2.mig-a), 12.11.2026 20:10Z. Base : prod = 34 + 431220 + 431340 (posée 19:45Z).
+# 39 migrations = VC40 moins 402170. md5 de la FILE = md5sum de liste-35-VC39.txt = cecea6a9732d29aba78b0d7a2216929e
+# PREUVE (PG16, transaction annulée) : sur prod et sur prod + 431340 : 0 erreur ; app_state 82 → 94 (402170 n'a pas de déclencheur) ; insert event_log OK ; sondes-35-VC39.sql : 137 objets, AVANT 0, APRÈS 0, registre 39/39 ; puis 431350 avec sondes-express-431350-94 : 11/0.
+# DÉPENDANCES : aucune. notification_upsert_gruppe (seul objet de 402170) n'est cité par aucune autre migration du 35 ni par 431340/431350.
+# ETAT-CIBLE : 402170 ne lit aucune garde → aucun changement (@115ad4c46d reste juste). MANIFESTE : l'entrée ausstehend 20261112402170 (2 ids) devient sans objet ; m02 ne rougit pas sur une entrée en trop (akzeptierteAbweichungen), la retirer est seulement plus propre.
+#
+# n | fichier | md5 | branche @hash | OUI | déclencheurs app_state
+01 | 20261111429930_smart_bilanz_lesen_recht.sql | f3658918873ce1f67f5633cb80ba33d3 | m2/smart-union-1112 @8d1298bda3 | L OUI …xub6 (v2) | 0
+02 | 20261111429940_vorschuss_abzug_monat_garde.sql | 139f1e663f392d0ed02794ea4c9c75fc | m2/zero-sonstige-antraege-garde-1111 @0e96bd340c | L OUI …6vao | 0
+03 | 20261111429941_sonstige_antraege_tabelle_garde.sql | 0f102ffa69345f579acd2a4d9d41ca3d | m2/zero-sonstige-antraege-garde-1111 @0e96bd340c | L OUI …6vao | 0
+04 | 20261111429960_still_ergaenzt_sagen.sql | e067bba6e9db511a783ca71ff17c9843 | m2/zero-still-ergaenzt-1111 @f90d58027c | L OUI …b74p | 0
+05 | 20261112402120_t20_verlauf_archiv_tabelle.sql | 8a4deee3c85d858218d48635327f3d47 | a/t20-1112 @3323a2f4f9 | L OUI …brph | 0
+06 | 20261112402140_t40_ks_schaetzung_glocke_server.sql | d5bd751c9f3f3f5a9263b35aa4bf2a13 | a/t40-1112 @57e4800829 | L OUI …brph | 0
+07 | 20261112402150_t41_ln_signatur_konto.sql | eebc7037414ce19569d65d76933e228b | a/t41-1112 @c44cbf8dfd | L OUI …brph | +1 trg_41b_ln_signatur_konto
+08 | 20261112402160_t23_edge_drossel_admin_konfig.sql | a579085fca5f2369286a45476c2c1ec9 | a/t23-1112 @76272f15cc | L OUI …o563 | 0
+09 | 20261112402180_t37b_arbzg_ausnahme_recht_server_frei.sql | 0c4940774d2fe823e20b17bdebce0f88 | a/t37b-1112 @e330f3aa45 | L OUI …brph | 0
+10 | 20261112402190_t26_wirtschaftsregeln_lesen_statistik.sql | 9d51efe28307b6a14bef9ac16fdb507a | a/t26-1112 @37e43016ae | C OUI …o563 | 0
+11 | 20261112418430_conf2_stellvertretend_ad5_garde.sql | 7a6c55eaa412d776ea39a17936b6aab5 | m1/ba-02-conf2-double-1112 @644bf47bd8 | L OUI …02z9 | +1 trg_15z_conf2_ad5_stellvertretend
+12 | 20261112418440_t11_chat_nach_abschluss.sql | 5b0fc90bc99203165506ad8f23a5a97b | m1/ba-12-t11-mig-attente-1112 @195710e142 | L OUI …brph | +1 trg_15c_chat_nach_abschluss
+13 | 20261112418500_komm_zuruecknehmen_nur_autor.sql | de61d620c98ac074d5cbe9a7a6d687b5 | m1/t49-1112 @cb42e9bcfa | L OUI …brph | +1 trg_17_sakrakanal_zurueck_nur_autor
+14 | 20261112418510_t08_fuhrpark_protokoll_datum.sql | 6ad2030d5938f53ca13dd1e1cac7ccf0 | m1/ba-13-t08-1112 @c2dcd679f8 | L OUI …2l9j | +1 trg_17_fuhrpark_protokoll_datum
+15 | 20261112418520_ba09_umbenennen_warueck_verwaltung.sql | 0f8ea5ac8f7970b1c808fa151439d51c | m1/ba-12-komm-propre-1112 @7f479eb0ec | L OUI …7qeb | 0
+16 | 20261112418530_material_ma_verlust_melden.sql | cc286d3cc582d4fb593d505e6468f785 | m1/ba-16-mat-verlust-ma-1112 @45bcb7fc75 | L OUI …sq6m | 0
+17 | 20261112418540_s_chantier_foto_eigen_schalter.sql | 70182497151e898a6e0876d8b6d95e68 | m1/ba-02-itfails-c1-1112 @0bce51dbd2 | C OUI …g5ke | +1 trg_15f_app_state_foto_eigen
+18 | 20261112418550_s_chantier_ln_idempotenz_je_ln.sql | 665f6dea7d17ec24b6b37d86a1cc6028 | m1/ba-02-itfails-c1-1112 @0bce51dbd2 | L OUI …2n9c | 0
+19 | 20261112418560_s_chantier_ln_anfrage_empfaenger_schalter.sql | 957c37d47fbf034424bf249ac2e2975a | m1/ba-02-itfails-c1-1112 @0bce51dbd2 | C OUI …6nps | 0
+20 | 20261112418570_itfails_c2_ln_policies_vorab.sql | 832689760a081ae83c11a880991a98ff | m1/ba-04-itfails-c2-1112 @a1c0ef0166 | L OUI …4zuk | 0
+21 | 20261112418580_itfails_c2_app_state_gardes_schalter.sql | 5c40317b30dfafb9cf7370b8f6708d64 | m1/ba-04-itfails-c2-1112 @dbeffcec30 | C OUI …(16:20Z, garde to_regprocedure) | +2 trg_98_version_halten, trg_98_doku_linie_einmal
+22 | 20261112418590_itfails_c2_kvs_ist_occupant.sql | 2a483a86b5afeb870443d954ef9a1b6f | m1/ba-04-itfails-c2-1112 @a1c0ef0166 | L OUI …4zuk | 0
+23 | 20261112418600_s_chantier_datei_segment_zeilen.sql | a9d3beeaec7ec5198a1aa4d81c9ceb1a | m1/ba-02-itfails-c1-1112 @0bce51dbd2 | C OUI …896m (v3) | 0
+24 | 20261112418610_s_chantier_ln_gf_pruefen_schalter.sql | 89e94bdce52bd0da946302ebefc5a2bb | m1/ba-02-itfails-c1-1112 @0bce51dbd2 | C OUI …6nps | 0
+25 | 20261112418620_itfails_c2_projekt_loeschen_nur_mit_nachtrag.sql | 8beb08af15c323e8b361d140eb3c0767 | m1/ba-04-itfails-c2-1112 @dbeffcec30 | C OUI …(16:20Z, garde to_regprocedure) | +1 trg_18c_pd05_projekt_loeschen
+26 | 20261112420100_smart_konto_ablage.sql | a21bf8b33e7cc564f962fe90f4bb7364 | a/chef-uniques-smart35-inv2-1112 @d1a9770432 | L OUI …4j7z | 0
+27 | 20261112420200_audit_probe_ablage.sql | 4f8062f31d5cf0646a48eafe69b44f24 | a/chef-uniques-smart35-inv2-1112 @d1a9770432 | L OUI …4j7z | 0
+28 | 20261112420300_smart_relais.sql | fc103fcaf09fcda61438541ef319a344 | a/chef-uniques-smart35-inv2-1112 @d1a9770432 | L OUI …4j7z | 0
+29 | 20261112420400_smart_dauerauftrag_server.sql | 80f47488c015a7edbdff7236c3aae83b | a/chef-uniques-smart35-inv2-1112 @d1a9770432 | L OUI …bffb (v2) | 0
+30 | 20261112420500_josan_rueckmeldung.sql | aca32f52315cb860e4972a018cf431f0 | a/chef-uniques-smart35-inv2-1112 @d1a9770432 | L OUI …4j7z | 0
+31 | 20261112431130_m2_t14_plan_monat_zu_server.sql | f73748ddaa287b2750f8a37c7282d5de | m2/t14-union-t21-1112 @f304a672d3 | L OUI …zntf + propriétaire | +2 trg_14_plan_week_monat_zu, _weg
+32 | 20261112431140_p046_pruefung_nach_aenderung_serveur.sql | 077a41e143d90417efff56f1ff0718b2 | m2/zero-fautes-app-2-1112 @ab023ce1a9 | L OUI …pt09 | 0
+33 | 20261112431150_m2_kraftstoff_wochenarchiv.sql | c712562804477fb8e29df6eca92e917c | m2/reste-non-fait-1112 @95eb14e717 | L OUI …x50s | 0
+34 | 20261112431170_m2_t21_archivierte_woche_schreibschutz.sql | 241c404adb01605d00b1c296823c0b77 | m2/t14-union-t21-1112 @f304a672d3 | L OUI …0tty | 0
+35 | 20261112431180_antraege_eigene_ohne_ansicht.sql | 45d12fc2232adc2d13ecdcec5af1959e | m2/antraege-eigene-1112 @fbc94cead1 | L OUI …pt09 | 0
+36 | 20261112431240_m2_glocke_kraftstoff_geld_buero.sql | aaa1c83cba03a3e35104ff0ab7578efa | m2/glocke-geld-1112 @a5922d7977 | L OUI …x50s | 0
+37 | 20261112431300_t25_deleted_at_lesbar_lot1.sql | 15314344f5f04998092cb42bae3b4098 | a/t25-1112 @a789292b53 | L OUI …x50s | 0
+38 | 20261112431310_t25_wiederherstellung_spalten_benannt.sql | 7c9cd169104a75138a93ad4938c2b174 | a/t25-1112 @a789292b53 | L OUI …x50s | 0
+39 | 20261112431330_m2_kraftstoff_motiv_pflicht.sql | 0048b964c2561f32601a9e01f18a58e0 | m2/motiv-pflicht-1112 @ee383af7ce | C OUI …9rcp | +1 trg_15u_kraftstoff_motiv_pflicht
