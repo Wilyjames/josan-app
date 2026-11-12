@@ -35,3 +35,22 @@ update public.app_config set value = value - 'offline_leiste:halt_online' where 
   prüfen — Kraftstoff-Anfragen — Prüfen & senden / ✕ Verwerfen ». La demande reste garée jusqu'au geste (0 écriture seule).
   Remarque de lecture : la même bande dit aussi « sie werden automatisch gesendet » au-dessus de « wartet auf dein OK ».
 - Banc unitaire existant : src/__tests__/urgence-2210-nichts-wartet-auf-ok.test.js (cite l'interrupteur).
+
+## Preuve par profil (16 profils : les 15 de DISPO_ALLOW + mitarbeiter) — banc sans navigateur
+Banc : src/__tests__/preuves-1111/off-c-01-halt-online-alle-profile.test.js, 6/6 sur la 33b. C'est une preuve de lecture,
+pas un rouge→vert : aucun code ne change. Il lit la source réelle et rejoue la porte telle qu'écrite.
+- La bande est montée UNE fois (App.jsx, `<OfflineLeiste nurLesen={screen==="dispo"&&!!viewAsMa}/>`), dans le rendu commun
+  aux 16 profils, sans branche de rôle. `nurLesen` grise les gestes dans la vue « als MA » de la Disposition.
+- La porte est unique (OfflineLeiste.jsx l.305-306). Elle ne lit que trois choses : en ligne, `halt`, l'interrupteur.
+  `halt` ne vient QUE de la file de l'appareil (`ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung)`), jamais
+  d'un rôle. Après la porte, aucun identifiant de rôle ; avant, l'interrupteur n'est pas lu.
+- Table 16 profils × AUS/EIN × file vide ou garée × en ligne/hors ligne : la seule case qui change est
+  « en ligne + au moins une entrée qui attend un OK ». Elle change de la même façon pour les 16 profils.
+
+QUI VOIT LA BANDE SOUS EIN : tout profil, sur l'appareil qui porte une saisie garée qui attend un OK, tant qu'elle attend.
+Personne d'autre ; sans entrée garée, rien ne change.
+Prouvé au navigateur pour le Mitarbeiter (390 px, ci-dessus). Les 15 autres profils passent par la même ligne de code (banc).
+À SAVOIR AVANT D'ALLUMER : `wartetAufBestaetigung` ne couvre pas que le retour de compte. Il couvre aussi le dépôt vorab,
+liste_ohne_id, teil_umfang et konto_unbekannt. Un appareil qui garde déjà de telles entrées montrera la bande dès l'allumage.
+Le nombre ne se compte pas au serveur, car il vit dans le localStorage de chaque appareil. Retour : la requête ci-dessus,
+effet au prochain chargement de la carte.
