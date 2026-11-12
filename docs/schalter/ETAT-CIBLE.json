@@ -815,6 +815,15 @@
    "migration": "20261111111930_lot_l_verlauf_richtigstellung_nur_wer_alles_liest.sql"
   },
   {
+   "quelle": "read_from",
+   "cle": "verwaltung:pruefung_nach_aenderung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/verwaltung-pruefung-nach-aenderung.md",
+   "migration": "20261112431140_p046_pruefung_nach_aenderung_serveur.sql"
+  },
+  {
    "quelle": "ma_schalter",
    "cle": "feld_scharf",
    "prod": true,
