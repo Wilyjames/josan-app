@@ -50,7 +50,9 @@ function messen({ modus, telefon }) {
     if (telefon) {
       out.klein = [];
       for (const e of document.querySelectorAll("button,a[href],[role=button],[role=tab],input[type=checkbox],input[type=radio],select")) {
-        if (!sichtbar(e) || e.disabled) continue; const r = e.getBoundingClientRect();
+        if (!sichtbar(e) || e.disabled) continue;
+        // une case / un bouton radio : la zone de toucher est le <label> qui l'entoure, s'il existe (demande reste-non-fait 10:27Z)
+        const zone = (e.type === "checkbox" || e.type === "radio") && e.closest("label") ? e.closest("label") : e; const r = zone.getBoundingClientRect();
         if (r.height < 44 || r.width < 44) out.klein.push(name(e) + " " + Math.round(r.width) + "×" + Math.round(r.height) + " «" + txt(e) + "»");
       }
     }
@@ -134,10 +136,40 @@ async function schriftGroesser(page, drole, ziel) {
   return Number(await page.evaluate(() => document.documentElement.dataset.fsProzent || 100));
 }
 
+/** 12.11 (demande M2.reste-non-fait …touch) : la règle de la maison est TACTILE jusqu'à 1180 px — les planchers de 44 px
+ *  vivent sous (pointer:coarse). Un 2e contexte { hasTouch, isMobile } mesure 375 et 1024 px, police 100 et 160 % :
+ *  débordement, texte coupé, cibles < 44 px (à 1024 aussi). Le sombre et 1280 (souris) ne changent pas. RNF_NUR=tactile. */
+async function tactile(drole) {
+  const page = await W.anmelden(drole, { width: 375, height: 812 }, { hasTouch: true, isMobile: true });
+  await warten(3000);
+  expect(await page.evaluate(() => matchMedia("(pointer:coarse)").matches), "témoin : pointeur tactile").toBe(true);
+  const liste = await eintraege(page, drole);
+  expect(liste.length, "témoin : le menu a des entrées").toBeGreaterThan(0);
+  const fautes = [];
+  const lauf = async (breite, schrift) => {
+    await page.setViewportSize({ width: breite, height: breite < 600 ? 812 : 800 }); await warten(600);
+    for (const e of liste) {
+      await oeffnen(page, drole, e);
+      const m = await page.evaluate(messen, { modus: "403", telefon: true }).catch((x) => ({ fehler: String(x).slice(0, 120) }));
+      if (m.fehler || m.ueberlauf || (m.gekappt && m.gekappt.length) || (m.klein && m.klein.length))
+        fautes.push({ profil: drole, eintrag: e, pfad: await page.evaluate(() => location.pathname), modus: "403-tactile", breite, schrift, ...m });
+    }
+  };
+  for (const b of [375, 1024]) await lauf(b, 100);
+  expect(await schriftGroesser(page, drole, 150), "témoin : le vrai bouton « Schrift größer » pose 160 %").toBe(160);
+  for (const b of [375, 1024]) await lauf(b, 160);
+  fs.writeFileSync(path.join(AUS, `rnf-tactile-${drole}.json`), JSON.stringify({ profil: drole, kontext: "hasTouch+isMobile", eintraege: liste, fautes }, null, 1));
+  const z = (f) => fautes.filter(f).length;
+  console.log(`RNF-TACTILE ${drole} : ${liste.length} entrées | débordement ${z((f) => f.ueberlauf)} · coupé ${z((f) => f.gekappt && f.gekappt.length)} · <44px ${z((f) => f.klein && f.klein.length)} | erreurs ${z((f) => f.fehler)}`);
+  expect(W.fremd, "aucune requête hors de la machine").toEqual([]);
+  expect(fautes.map((f) => `${f.modus} ${f.breite}px ${f.schrift}% ${f.eintrag}`), "écrans fautifs (tactile)").toEqual([]);
+}
+
 describe("Wortlaut 403 / 405 · chaque profil, chaque entrée du menu", () => {
   for (const drole of PROFILE) {
     it(`profil ${drole}`, async () => {
       const tel = { width: 375, height: 812 };
+      if (process.env.RNF_NUR === "tactile") return tactile(drole);
       const page = await W.anmelden(drole, drole === "mitarbeiter" ? tel : { width: 1280, height: 800 });
       await warten(3000);
       const liste = await eintraege(page, drole);

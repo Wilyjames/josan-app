@@ -33,9 +33,9 @@ export async function weltStarten() {
   const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
   const fremd = [];
 
-  async function anmelden(drole, viewport = { width: 1366, height: 768 }) {
+  async function anmelden(drole, viewport = { width: 1366, height: 768 }, extra = {}) {   // extra : { hasTouch, isMobile } (banc 403/405, 12.11)
     const rest = new PgRest(db, nutzer);
-    const ctx = await browser.newContext({ viewport, serviceWorkers: "block", timezoneId: "Europe/Berlin", locale: "de-DE" });
+    const ctx = await browser.newContext({ viewport, serviceWorkers: "block", timezoneId: "Europe/Berlin", locale: "de-DE", ...extra });
     await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
       const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
       const a = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
