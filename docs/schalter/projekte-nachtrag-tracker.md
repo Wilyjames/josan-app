@@ -34,9 +34,10 @@ Les wagons suivants de T51 qui prennent la même clé s'ajoutent à la liste « 
 - Sous AUS, l'appel au dépôt reste identique et la création sans Los reste possible. Le dépôt (`nachtragErfassen`) reste permissif : aucun geste n'est retiré.
 - Les Nachträge détectés (`ProjekteBereich.jsx:346`) ne passent pas par ce formulaire. Ils vont, comme les anciens Nachträge, dans le groupe « ohne Los », qui reste visible.
 
-Hors interrupteur, mais **neutre** sur toutes les données d'aujourd'hui (E4) :
-- `nachtragMengenDesLos` (`lvLose.js:111`) compte `positionen[].mengeGenehmigt` quand la clé existe. Clé absente : la Menge demandée, comme avant. Aucun Nachtrag d'aujourd'hui n'a cette clé.
-- `projekteRepository.nachtragStatus(…, { mengenGenehmigt })` la pose au pas « genehmigt ». La commande `nachtragEinreichen` (`src/lib/befehle.metier.js`) ne la transmet pas encore (FAUTE à A.chef-lib), donc aucun appel de l'app ne la pose aujourd'hui.
+E4 · la Menge genehmigt (décision de M1 à 11:01Z : sous AUS, rien ne lit `mengeGenehmigt`) :
+- `nachtragMengenDesLos` (`lvLose.js:111`) compte `positionen[].mengeGenehmigt` **sous AN seulement** (`ctx.trackerAn`), clé absente = la Menge demandée. Sous AUS : la Menge demandée, comme aujourd'hui, même si la clé a été écrite sous AN.
+- `projekteRepository.nachtragStatus(…, { mengenGenehmigt })` la pose au pas « genehmigt ». La commande `nachtragEinreichen` (`src/lib/befehle.metier.js`) la transmet (FAUTE posée par A.chef-lib, `a/t51-w3-lib-1112`) ; seul l'écran du Tracker (AN) la donnera.
+- Le registre (`trackerStatus.js`, lu par `TrackerRegister`) ne vit que sous AN.
 
 Bancs W3 (`src/modules/projekte/__tests__/`) :
 - `t51-w3-register` : AUS (non monté, `an={false}` → rien, LV identique) et AN ;
@@ -45,8 +46,48 @@ Bancs W3 (`src/modules/projekte/__tests__/`) :
 - `t51-w3-statuskarte` : la table des statuts ;
 - `t51-w3-los-pflicht` : E16, AUS création sans Los identique, AN refus avec message, « ohne Los » visible.
 
+## Ce que l'interrupteur change (W6, M1.ba-04 : Parameter et LV)
+- Panneau « LV & Lose » du projet, onglets **Parameter** et **LV** (`TrackerParameter.jsx`, `TrackerLv.jsx`). Ce sont les feuilles du même nom dans le tableur.
+- **Parameter** : Alarm, Warn, MwSt, Ziel-Rest, Toleranz RE – LN, Projektbeginn et Projektende.
+  - Vide = défaut : 25 / 40 / 19 / 50 %, 1 €, dates = Zeitraum du projet (E15).
+  - Plus l'en-tête du contrat (Auftraggeber, Vergabe-Nr., Maßnahme).
+  - Par Los : libellé court, Bestell-Nr., budget commandé (vide = LV netto), NT manuel €, couleur parmi les 4 teintes du tableur.
+- **LV** : Preis, Menge LV et Menge NT genehmigt manuelle, cellule par cellule.
+- Le seuil d'alarme des cloches et du panneau vient de `projekt.tracker.alarm` (`lvLose.js:182`). Les libellés « 25 % » restent FIXES, mot pour mot, quel que soit le seuil (E13, décision du propriétaire du 12.11).
+- Le ré-import de la Mengenermittlung garde les saisies.
+- Stockage : des champs facultatifs, sans migration :
+  - `projekt.tracker = { alarm, warn, mwst, ziel, beginn, ende, toleranzEur }` ;
+  - `los.{ kurz, bestellNr, budgetNetto, ntManuellNetto, farbe }` ;
+  - `position.mengeNTManuell`.
+- Code : `src/modules/projekte/trackerEinstellungen.js`.
+- AUS : `lvSchwelle` seul, comme aujourd'hui ; ré-import d'aujourd'hui ; onglets absents.
+
+## Ce que l'interrupteur change (W2, M1.ba-14 calcul + M1.ba-04 écrans)
+- Le panneau « LV & Lose » prend des **onglets** : Cockpit (par défaut), un onglet par Los, « LV & Lose » (les blocs d'aujourd'hui), Parameter, LV. L'onglet Alarm-Zentrale (W4) sera monté à la fusion de W4.
+- **Cockpit** (`TrackerCockpit.jsx`) :
+  - totaux pondérés : Budget, Bezahlt von <Auftraggeber>, Rest, % Rest, RE offen, Positionen im Alarm ;
+  - une tuile par Los (n Alarme / Achtung / OK) ;
+  - la courbe mensuelle (`TrackerKurve.jsx`).
+- **Vue Los** (`TrackerLos.jsx`) :
+  - les KPI du Los ;
+  - les positions F…W avec SUMME ;
+  - l'Erfassung des LN (statut à six états, LN-Wert, Abweichung) ;
+  - champs saisissables : Bemerkung, Rechnung brutto, Bezahlt am (`abruf.bemerkung`, `abruf.rechnungBrutto`, `abruf.bezahltAm`).
+- Calcul : `tracker.js` (ba-14).
+- Pont avec les données de l'app : `trackerDaten.js`.
+  - Registre : Nachträge « lv:<losId> ».
+  - Rechnung brutto : celle du LN, sinon celle du Rechnungsausgang × (1 + MwSt).
+  - `validiert` : lu dans state:rechnungzuordnung (E2).
+  - Aujourd'hui = jour de Berlin.
+- Un calcul qui échoue affiche un message ; l'écran ne tombe pas.
+- Décisions du propriétaire (12.11), appliquées sous AN :
+  - E14 : le % qui RESTE partout, y compris dans les blocs « LV & Lose » (« % Rest », « Rest x % »).
+  - E7 : le total du projet en alarme est une information dans le Cockpit, sans cloche.
+  - E2 : un LN compte au paiement. « validiert, nicht bezahlt » reste RE offen, marqué à part (`ohneDatumZaehltValidiert: false`). Un paiement daté dans le futur ne compte pas.
+- AUS : `LvLosePanel` rendu **octet pour octet** comme la prod @41e9dfc9f7. L'empreinte est gelée dans `src/modules/projekte/__tests__/fixtures/t51-w2-aus-prod.html`.
+
 ## Ce qu'il ne change pas
-- Aucun droit, aucune écriture.
+- Aucun droit nouveau. W1 et W4 n'écrivent rien. W6 et W2 écrivent seulement des champs facultatifs du projet, par la porte existante `projekteRepository.aendern` (droit `projekte` d'aujourd'hui) ; sans ce droit, lecture seule.
 - Aucun calcul de budget, d'Ist ni de paie. `gehoertZuProjekt` et `projektIst` sont intacts (décision M1, E1 : NON).
 - La recherche ordinaire de Projekte garde son chemin : seule une cible portant `extra.oeffnen = "nachtraege"` ouvre le projet.
 
@@ -68,6 +109,7 @@ Ordre : FAUTE posée, train, staging AN, coup d'œil, prod AN. Gestes d'A.
 Retirer la valeur : le cache se relit en 5 minutes, sans redéploiement.
 
 ## Bancs
+- W6 et W2 (`src/modules/projekte/__tests__/`) : `t51-w6-parameter-defaut`, `t51-w6-budget-los`, `t51-w6-reimport` ; `t51-w2-daten`, `t51-w2-ecrans`, `t51-w2-aus` (empreinte de la prod) ; calcul : `src/__tests__/t51-w2calc-1112/`.
 `src/__tests__/t51-w1-1112/` (vitest, rendu superficiel, aucun navigateur) :
 - `einsatz-projekt-los` : C1–C13 et E3 ;
 - `projekt-filter` ;
