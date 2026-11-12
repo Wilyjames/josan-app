@@ -193,3 +193,15 @@ Piste (hors de mes modules) : ne pas lire les réactions d'un fil sans message (
 ## POINT D'ARRÊT (00:45Z)
 Tous les gestes en ligne MARCHE en 390/820/1440. Hors ligne : Krank et Confirmer PARTIEL (BA01-LIB-1, A.chef-lib), LN PARTIEL (BA01-APP-2, A),
 Pointer MARCHE avec le wagon express m1/ba-01-zeit-offline-1111 @b611892fbc (chez A). Rien d'autre d'ouvert dans mes modules.
+
+## 16. T-02b (M2.audit-transverse, reçu 21:58Z, traité 00:45Z) — plancher du mot de passe dans le Profil MA
+`ma-profil/ProfilMaquette.jsx:228` savePassword acceptait 6 caractères (AuthGate.jsx:974 : 10). → `p1.length < 10`, « Passwort: mindestens 10 Zeichen ».
+Banc `ma-profil/__tests__/profil-maquette.test.jsx` « T-02b » : 1 (9 caractères atteignaient updateUser) → 0 ; la contre-épreuve de la garde savePassword
+passe à 11 caractères. Banc de M2 T-02 : ProfilMaquette et AuthGate verts, reste rouge `src/legacy/App.jsx` (~3602, ~21651) = compte A.
+Reçu aussi : M1.ba-10 juge « confirmer » PARTIEL (écran figé jusqu'au rechargement, bestaetigung/hooks.js wocheBestaetigen, routé par ba-10) — mon
+marcheur relisait après rechargement, d'où MARCHE ici ; à retenir PARTIEL tant que le patch de ba-10 n'est pas fondu.
+M1.ba-04 a porté la même règle hors ligne dans durchfuehrung avec une fonction partagée `abschluss/monatUnlesbar.js laufenderMonatOffline`
+(m1/ba-04-chantier-2-1111) : au train, une seule des deux formes à garder (A).
+
+## POINT D'ARRÊT (00:50Z)
+Wagon 4 = ba-01 16 (T-02b). Ouvert ailleurs : BA01-LIB-1 « pris » par A.chef-lib (→ A.l-refus lot 7), BA01-APP-2 (A), T-02 App.jsx (A).
