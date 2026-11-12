@@ -35,3 +35,11 @@ update public.app_config set value = value || '{"smart.kein_modell": "ein"}'::js
 ```sql
 update public.app_config set value = value - 'smart.kein_modell' where key = 'read_from';
 ```
+
+## Entscheid des Inhabers (Q8, 12.11.2026 ~16:30Z, über M2)
+
+**Option C:** kein Sprachmodell als Standard; die Direktion kann es später wieder einschalten.
+- Die Lieferung bleibt AUS (Zeichen für Zeichen wie heute); am Code ändert sich nichts.
+- **Kein Modell als Standard** = A legt den Schalter nach dem Zug auf `"ein"` (Abschnitt „Umlegen“ oben, eine Zeile). Vorher die Zählung lesen.
+- **Die Direktion schaltet das Modell wieder ein** = A nimmt den Schlüssel heraus (Abschnitt „Zurück“, eine Zeile). In der App gibt es dafür heute keinen Knopf; die Direktion fragt A.
+- Die Bänke `kein-modell.test.js` und `kein-modell-netz-16.test.js` decken beide Stellungen ab, für alle 16 Profile.

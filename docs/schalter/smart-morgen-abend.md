@@ -31,3 +31,9 @@ update public.app_config set value = value || '{"smart.morgen_abend": "ein"}'::j
 ```sql
 update public.app_config set value = value - 'smart.morgen_abend' where key = 'read_from';
 ```
+
+## Entscheid des Inhabers (Q5, 12.11.2026 ~16:30Z, über M2)
+
+**Option A:** „Heute zuerst“ ganz oben in der Lage jedes Büro-Profils, direkt unter der Begrüßung, **ohne** Josan-Zeichen. Das ist genau, was dieser Schalter bei `"ein"` zeigt; am Code ändert sich nichts.
+Bank, die den Entscheid festhält: `src/modules/smart/__tests__/entscheid-q5-heute-zuerst.test.jsx` (EIN: erster Block nach der Begrüßung, vor Raster und Aufgaben; kein `jd-marke` und kein „Josan“ im Abschnitt; das Josan-Zeichen der Lage bleibt weiter unten bei `lage.beruf`; AUS: kein Abschnitt). Probe: Josan-Zeichen in den Abschnitt gesetzt und einen Block davor geschoben → 30 rot; Original → 61 grün.
+Umlegen bleibt bei A, wie oben.
