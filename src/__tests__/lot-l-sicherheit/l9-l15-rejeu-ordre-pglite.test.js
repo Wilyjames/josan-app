@@ -49,7 +49,7 @@ describe("lot L, relecture · rejeu et ordre des neuf migrations 1800 … 1970",
     // rend ces corps sans la greffe (même jugement, lecture plus lente). L'ordre réel rejoue donc lot L PUIS la greffe.
     // zéro EIN (M2.chef-serveur-2, 11.11) : 428500/428510 reprennent les corps de 1970 (app_state_spec_recht, les deux juges « ohne ») + leur correctif : elles suivent 1970.
     const GREFFEN = fs.readdirSync(DIR).filter((f) => ["20261111421980_s_chantier_datei_richter_vorfilter_greffe.sql",
-      "20261111428500_lot_l_antraege_zeitbefund_liste_ganz.sql", "20261111428510_lot_l_antraege_kurz_mit_archiv.sql"].includes(f)).sort();
+      "20261111428500_lot_l_antraege_zeitbefund_liste_ganz.sql", "20261111428510_lot_l_antraege_kurz_mit_archiv.sql", "20261112431180_antraege_eigene_ohne_ansicht.sql"].includes(f)).sort();   // 431180 (Anträge eigene, 12.11) reprend le corps de app_state_spec_recht de 428500 : elle suit aussi
     for (let k = 0; k < 2; k++) for (const f of [...NEUF, ...GREFFEN]) await spiel(f);
     expect(await bild()).toEqual(vor);
   });
