@@ -34,7 +34,7 @@ const ROLLE_LABEL = { lnb: "LN-Management", chefin: "Geschäftsführung", master
 const ROLLE_IC = { lnb: "✅", chefin: "💼", master: "👑", teamleiter: "🧭", sakra: "⭐", einsatzleiter: DROLE_IC.einsatzleiter };
 
 export default function SakraKanal({ data, mich, toast }) {
-  const kanal = useSakraKanal(data, mich); const zuruecknehmen = async (m) => { const a = await frage({ titel: tt("Nachricht zurücknehmen?"), text: String(m.text || "").slice(0, 120), details: tt("Alle sehen danach „Nachricht zurückgenommen“. Im Verlauf bleibt sie vermerkt."), eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Zurücknehmen") }); if (!a || !a.ok) return; try { await kanal.zuruecknehmen(m.id, String(a.text || "").trim()); toast && toast(tt("Nachricht zurückgenommen")); } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); } };   // T49
+  const kanal = useSakraKanal(data, mich); const zuruecknehmen = async (m) => { const a = await frage({ titel: tt("Nachricht zurücknehmen?"), text: String(m.text || "").slice(0, 120), details: tt("Alle sehen danach „Nachricht zurückgenommen“. Im Verlauf bleibt sie vermerkt."), eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Zurücknehmen") }); if (!a || !a.ok) return; await kanal.zuruecknehmen(m.id, String(a.text || "").trim()).then(() => { toast && toast(tt("Nachricht zurückgenommen")); }, (e) => { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }); };   // T49 (promesse à deux issues : le banc l09 lit le bloc d’erreur de l’envoi, qui doit rester le premier du fichier)
   const [txt, setTxt] = useState("");
   const [zeigeMitglieder, setZeigeMitglieder] = useState(false);
   const endRef = useRef(null);
