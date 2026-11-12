@@ -1,4 +1,4 @@
-import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥
+import { schalterAn as uovSchalterAn } from "../data/backendFlag.js"; import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥   · Q4 (A 06:41Z) : uovSchalterAn = lohn:urlaub_ohne_vertrag_unbezahlt, lu dans app_config au moment du calcul
 // ============================================================
 //  VERTRAGSARTEN & AZK — cahier §6 (Bloc 2.2) + Lohnsteuerklasse (Bloc 2.5)
 //
@@ -306,14 +306,13 @@ VERTRAGSARTEN.push({ ...VERTRAG_WERKSTUDENT_MIT_ZULAGEN });
 //  d'aujourd'hui, mot pour mot ; AN, l'Urlaub d'un MA sans Vertragsart n'est pas payé.
 //  Une case réglée dans `sd.absenzRegeln` garde le dernier mot (lue avant). Lecture
 //  paresseuse (`var` + fonction) : sûre même pendant un import circulaire.
-//  Bascule : variable de build VITE_LOHN_URLAUB_OHNE_VERTRAG_UNBEZAHLT=an ; bancs : …Setzen(true|false).
-var URLAUB_OHNE_VERTRAG_UNBEZAHLT;
+//  Bascule (Q4, A 06:41Z) : app_config read_from["lohn:urlaub_ohne_vertrag_unbezahlt"] = "an",
+//  lu À CHAQUE CALCUL (carte relue toutes les 5 min) ; PAS de variable de build. Absent,
+//  autre valeur, carte illisible : AUS. Bancs : …Setzen(true|false) force, …Setzen(null) rend la carte.
+export const URLAUB_OHNE_VERTRAG_SCHALTER = "lohn:urlaub_ohne_vertrag_unbezahlt";
+var URLAUB_OHNE_VERTRAG_UNBEZAHLT;   // undefined = la carte app_config ; true/false = forcé par un banc
 export function urlaubOhneVertragUnbezahlt() {
-  if (URLAUB_OHNE_VERTRAG_UNBEZAHLT === undefined) {
-    let an = false;
-    try { an = String((import.meta.env && import.meta.env.VITE_LOHN_URLAUB_OHNE_VERTRAG_UNBEZAHLT) || "").toLowerCase() === "an"; } catch { an = false; }
-    URLAUB_OHNE_VERTRAG_UNBEZAHLT = an;
-  }
-  return URLAUB_OHNE_VERTRAG_UNBEZAHLT;
+  if (URLAUB_OHNE_VERTRAG_UNBEZAHLT !== undefined) return URLAUB_OHNE_VERTRAG_UNBEZAHLT;
+  try { return uovSchalterAn(URLAUB_OHNE_VERTRAG_SCHALTER) === true; } catch { return false; }
 }
-export function urlaubOhneVertragUnbezahltSetzen(an) { URLAUB_OHNE_VERTRAG_UNBEZAHLT = !!an; }
+export function urlaubOhneVertragUnbezahltSetzen(an) { URLAUB_OHNE_VERTRAG_UNBEZAHLT = an == null ? undefined : !!an; }

@@ -16,13 +16,17 @@ Le montant payé change pour les seuls Mitarbeiter sans Vertragsart qui ont un U
 Aucun chiffre déjà enregistré ne bouge : les clôtures et les instantanés restent tels quels.
 
 ## Bascule et retour arrière
-Variable de build `VITE_LOHN_URLAUB_OHNE_VERTRAG_UNBEZAHLT=an` (Vercel → Environment Variables → redéployer).
-**Retour arrière** : supprimer la variable (ou mettre `aus`) et redéployer. Le calcul redevient exactement celui d'aujourd'hui.
-Dans un banc : `urlaubOhneVertragUnbezahltSetzen(true|false)`, lecture `urlaubOhneVertragUnbezahlt()` (src/lib/vertrag.js).
+Interrupteur `app_config.read_from["lohn:urlaub_ohne_vertrag_unbezahlt"]` : valeur `"an"` = allumé. Il est lu **à chaque calcul**
+(la carte read_from est relue toutes les 5 minutes, sans redéploiement). **Pas de variable de build.**
+Absent, toute autre valeur ou carte illisible : AUS. Posé au train 34 **éteint** ; **EIN** décidé par le propriétaire, posé par A seul,
+après le 34 en ligne et avec la preuve ci-dessous.
+**Retour arrière** : retirer la valeur (ou toute valeur autre que `"an"`). Le calcul redevient exactement celui d'aujourd'hui.
+Dans un banc : `urlaubOhneVertragUnbezahltSetzen(true|false)` force, `…Setzen(null)` rend la main à la carte ;
+lecture `urlaubOhneVertragUnbezahlt()` (src/lib/vertrag.js).
 
-## Avant de basculer (preuve)
-1. Compter, en comptages seulement, les Mitarbeiter actifs sans Vertragsart dans les Stammdaten.
-2. Pour ceux-là, compter les jours d'Urlaub dans les mois ouverts. S'il n'y en a aucun, rien ne bouge.
+## Avant de basculer (preuve, exigée par A)
+1. Compter, en comptages seulement (aucun nom), les fiches actives sans Vertragsart dans les Stammdaten.
+2. Pour le mois ouvert, l'écart de paie avant/après, lu PAR L'APP. Aucun mois clos n'est recalculé.
 3. Sinon, faire d'abord poser la Vertragsart manquante (par l'app, jamais par SQL). Un Mitarbeiter sans contrat
    est une fiche incomplète, pas un cas de paie à trancher par l'interrupteur.
 
