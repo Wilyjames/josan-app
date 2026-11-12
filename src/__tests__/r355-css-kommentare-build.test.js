@@ -130,7 +130,7 @@ describe("R3.5.5 · P18 : CSS-Kommentare beim Build entfernt", () => {
   it("④ vite.config.js : Plugin für den Build, nur styles.js", () => {
     const V = fs.readFileSync(path.join(process.cwd(), "vite.config.js"), "utf8");
     expect(V).toMatch(/import \{ cssKommentarePlugin \} from '\.\/scripts\/lib\/css-kommentare\.mjs'/);
-    expect(V).toMatch(/plugins: \[react\(\), cssKommentarePlugin\(\)\]/);
+    expect(V).toMatch(/plugins: \[(?:bancOhneProd\(\), )?react\(\), cssKommentarePlugin\(\)\]/);
     const SRC = fs.readFileSync(path.join(process.cwd(), "scripts/lib/css-kommentare.mjs"), "utf8");
     expect(SRC).toMatch(/apply: "build"/);
     expect(SRC).toContain("\\/src\\/styles(\\.js|\\/[^/]+\\.js)$");
