@@ -184,7 +184,7 @@ export function zuschlagStundenOpt(sd, r, base, ctx, alt) {
     const roh = ctx.mitternacht ? (ctx.m - ctx.mNach) + Math.max(0, ctx.mNach - (+ctx.pauseMin || 0)) : ctx.m;
     return Math.max(0, Math.min(+ctx.net || 0, NZ_MAX_STUNDEN * 60, roh)) / 60;
   }
-  if (r.typ === "feiertag" && FZ_GANZE_SCHICHT && ctx.fensterLos && lnOptGilt(sd, "feiertagGanzeSchichtAb", base)) { if (feiertagStundengenau()) return Math.max(0, +ctx.m || 0) / 60;   // T47 (propriétaire, 12.11 10:44Z, définitif) : AN, chaque minute vécue d'un jour réglé férié est FZ, coupée à minuit, la pause N'EST PAS retirée ; AUS, ⑤ à l'identique
+  if (r.typ === "feiertag" && FZ_GANZE_SCHICHT && ctx.fensterLos && lnOptGilt(sd, "feiertagGanzeSchichtAb", base)) { if (feiertagStundengenau()) return alt;   // T47 (propriétaire, correction 12.11 12:21Z) : AN, le FZ = les heures faites pendant un jour réglé férié, coupées à minuit, la pause retirée SELON LES RÉGLAGES de l'app (`alt` de zuschlaegeFuer) ; AUS, ⑤ à l'identique
     return ctx.fey && ctx.startTag && ctx.fey.has(ctx.startTag) ? Math.max(0, +ctx.net || 0) / 60 : 0;
   }
   return alt;
@@ -308,10 +308,12 @@ export function vmaAussendienstBueroZeilen(zeilen, { sd, ma, erlaubt = () => tru
 
 // ---------- T47 (12.11.2026, décision du propriétaire ; M1.ba-11) ----------
 //  « Une heure faite pendant un jour réglé férié est une heure FZ ; la Schicht est coupée à minuit. »
-//  AN : à la place de ⑤, le FZ = les minutes VÉCUES d'un jour de la liste réglée (`ctx.m`, compté par
-//  `zuschlaegeFuer`, lohn.js:738), coupées à minuit ; la pause n'est PAS retirée (décision définitive du
-//  propriétaire, 12.11 10:44Z : 24.12 20:00 → 25.12 04:00 = 4 h). Même Stichtag que ⑤ (01.12.2026) : avant,
-//  rien ne change. AUS (défaut) : ⑤ d'aujourd'hui, à l'identique. Taux inchangés.
+//  AN : à la place de ⑤, le FZ = les heures faites pendant un jour de la liste réglée, coupées à minuit, la
+//  pause retirée comme l'app le prévoit (`alt` = le calcul de `zuschlaegeFuer`, lohn.js:697-704, 738) — correction
+//  du propriétaire du 12.11 12:21Z (elle remplace la ligne « pause non retirée » de 10:44Z). Le plancher de 8 h
+//  (chantier) et les exceptions du Lohnmanager existent déjà dans lohn/logic.js (`mindestJeTag`, `lohnSonderfall`,
+//  `LOHN_MANAGER_IST_VOR_BODEN`) : réutilisés, pas doublés. Même Stichtag que ⑤ (01.12.2026) : avant, rien ne change.
+//  AUS (défaut) : ⑤ d'aujourd'hui, à l'identique. Taux inchangés.
 //  Interrupteur : app_config read_from["lohn:feiertag_stundengenau"] === "an", lu À CHAQUE CALCUL ; absent,
 //  autre valeur, carte illisible : AUS. Fiche : docs/schalter/lohn-feiertag-stundengenau.md.
 export const FEIERTAG_STUNDENGENAU_SCHALTER = "lohn:feiertag_stundengenau";
