@@ -13,6 +13,8 @@ export const LOS_B = ["20261103171000_lotb_dokumente_kopf_je_fiche.sql", "202611
   "20261103171200_lotb_dokumente_lies_zeile_ein.sql", "20261103171300_lotb_dokumente_blob_nachzug_ein.sql"];
 // LOT B2 03.11.2026 : die Köpfe seit einem Zug — baut auf 171000 auf (wird ohne die Lot-B-Dateien nicht gespielt)
 export const LOS_B2 = "20261103171500_lotb_koepfe_delta.sql";
+// 12.11.2026 (M2.fautes-serveur, 57014 ketten_der_ids) : 431340 redéfinit dokumente_ketten_der_ids sur le corps de 171000 (dokumente_kopf_je_fiche) : sans le lot B, elle n'est pas jouée non plus
+export const NACH_B = [LOS_B2, "20261112431340_m2_dokumente_ketten_filter_vorher.sql"];
 export const DISPO2 = "00000000-0000-4000-8000-0000000d0b02";
 export const DISPO3 = "00000000-0000-4000-8000-0000000d0b03";
 
@@ -21,7 +23,7 @@ export async function weltB({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   const ohneB2 = ohne.length > 0 && LOS_B.some((f) => ohne.includes(f));
-  for (const f of migrationsListe()) if (!ohne.includes(f) && !(ohneB2 && f === LOS_B2)) await spielen(db, f);
+  for (const f of migrationsListe()) if (!ohne.includes(f) && !(ohneB2 && NACH_B.includes(f))) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   for (const [id, n] of [[DISPO, "dispo"], [DISPO2, "dispo2"], [DISPO3, "dispo3"]]) {

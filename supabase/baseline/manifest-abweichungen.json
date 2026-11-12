@@ -825,6 +825,11 @@
     "20261112418520": [
       "koerper:app_state_teilrecht_garde()",
       "koerper:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)"
+    ],
+    "20261112431340": [
+      "funktion:dokumente_ketten_filter_vorher_an()",
+      "koerper:dokumente_ketten_der_ids(p_ids text[])",
+      "koerper:dokumente_ketten_filter_vorher_an()"
     ]
   },
   "jamais": {
