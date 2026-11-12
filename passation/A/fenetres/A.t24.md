@@ -1,4 +1,4 @@
-# A.t24 — session_016ocQJcQPQzpdste4ZLxtSX — 12.11 10:14Z — fiche pour la passation à M2
+# A.t24 — session_016ocQJcQPQzpdste4ZLxtSX — 12.11 10:15Z — fiche pour la passation à M2
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Fenêtre de A.chef-lib pour la ligne T24 (notify : envoi groupé, sans doublon).
@@ -40,4 +40,4 @@
 - bus.mjs cherche ./.bus : passer BUS_DIR=<worktree du bus> ; push du bus avec pull --rebase et réessais (course fréquente).
 
 ## Règles
-0 signature dans mes commits ; 0 navigateur ; vitest en liste explicite avec env -u VITE_* ; 0 build lancé par moi, 0 deploy, 0 geste staging/prod ; 0 DELETE ; 0 secret ; App/styles/roles non touchés ; pas de PR, pas de stash, pas de force-push.
+Déclaration : AUCUN navigateur lancé dans cette session (ni Chromium, ni Playwright, ni banc *-browser ou parcours-*). 0 signature dans mes commits ; vitest en liste explicite avec env -u VITE_* ; 0 build lancé par moi, 0 deploy, 0 geste staging/prod ; 0 DELETE ; 0 secret ; App/styles/roles non touchés ; pas de PR, pas de stash, pas de force-push.
