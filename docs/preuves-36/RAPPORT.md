@@ -34,3 +34,10 @@ W1 vitesse (M3.vitesse) : outil bank.mjs introuvable, hors vitest ; enveloppe de
 | preuves-1111/p057-lohn-kommunikation | ROUGE | 0 | 0 |
 
 Cause p057 (preuves-1111) : son aide p057-_welt.mjs:19 lance `npx vite build` (npx interdit) ; le build échoue (marqueur __MA_VORRAT__ absent de sw.js). Déclaré à M2 ; plus relancé. Destinataire du rendu : M2.chef-36 (nouvel horaire M2).
+
+## 22:55Z — W1 vitesse (enveloppe M3.vitesse), m3/vitesse-w1-1112 @fcd265a9ee
+| banc | résultat | N | R |
+|---|---|---|---|
+| wochenplan-verlauf-seite-nav : verwaltung, chefin | VERT | 0 | 0 |
+| wochenplan-verlauf-seite-nav : einsatzleiter | ROUGE | 0 | 0 |
+Cause : POST rpc/verlauf_seite ×2 (attendu ×1) malgré liveGrenze arrondie ; le 36 @7eb26619f3 n'a pas encore le patch.
