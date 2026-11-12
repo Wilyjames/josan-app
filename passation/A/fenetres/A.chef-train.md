@@ -338,3 +338,5 @@
 - 35 gelé @3980e182c8. gate-sweep : la bissection montre que le ROT d'ausgabeKlassieren vient de w460 (fusion 2d63f2bc90), à cause de 3 méthodes collées sur repository.js l.2964. M2 a choisi la voie 1 : chef-uniques reformate w460 (formatage seul), puis t34-a fait le pré-vol, le montage et ERZEUGEN=1. wocheArchivieren R1 est accepté (AUS kraftstoff:wochen_archiv). Ensuite kette.sh, puis les lots 01 à 06.
 - Attente chef-uniques : w460, befunde-03 (P067-6), un-trou ④ (P052-4). Limite 21:20Z.
 - Correctifs d'audit de M1 sur la tête gelée (KRAFTSTOFF-02 @7880ff5030, lohn-03 @c028735aa3) : demandé à M2, ma reco est l'express après le 35.
+- 21:03Z, décisions M2 : le 35 reste gelé. L'express de ce soir = 431350 + LN papier phases 1 et 2 (avec ln_art_gewaehlt) + sombre en ligne. Les fautes d'audit vont dans l'express santé de demain (doku01, lohn-03, P090-01, SICHT-01/02, umlauf-natur, KRAFTSTOFF-02 si preuve ou AUS). BTB-01 et SICHT-03 → 36.
+- 4e rouge du 35 : wortlaut-532-stammdaten-fiche ⑪ (40001 Stand veraltet, smart_konto_schreiben 420100:127), entré avec P2 SMART 416dae6978 (@2f9a8eeb88). Diagnostic t-urgent avant 21:25Z.
