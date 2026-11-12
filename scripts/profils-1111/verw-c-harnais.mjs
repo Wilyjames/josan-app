@@ -53,7 +53,7 @@ export async function starten({ viewport = { width: 1440, height: 900 } } = {}) 
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const APP = `http://${HOST}:${server.address().port}/`;
   const { db } = await weltBauen({});
-  const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
   const rest = new PgRest(db, new Map(KONTEN.map((k) => [k.email, k])));
   const fremd = []; const schreiben = []; const bremsen = [];
   /** Retarde les réponses dont « MÉTHODE chemin » correspond. Rend une fonction qui lève le frein. */
