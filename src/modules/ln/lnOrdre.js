@@ -111,6 +111,27 @@ export function lnOrdreUnterschriftAn() {
 /** Le verbe unique de la libération pour signature (sous AN). */
 export const ZUR_UNTERSCHRIFT_SENDEN = "Zur Unterschrift senden";
 
+// ------------------------------------------------------------
+//  WAGON W4a — CHAQUE PROFIL SON ÉCRAN (écran principal LN).
+//  `read_from["ln:ordre_profil"] = "an"`, AUS par défaut. À AN : sur les cartes
+//  « Nach Tag » et « Ohne LN (Zeitraum) », un bouton dont la PORTE refuserait
+//  le profil n'est plus offert (doctrine de la maison : « l'écran ne promet
+//  plus ce que la porte refuse », bancs be-2409 et p012-1). La porte de chaque
+//  geste est celle de managementRepository.js (`wache: torWache("ln", { je })`,
+//  l. 1294) et de hooks.js (`sakraAnschreiben` : ln). AUCUN droit ne change ;
+//  le Teamleiter garde « LN anfordern / Erneut erinnern » (ln_anforderung).
+//  Le Baustellen-Postfach n'est pas touché ici (attente de M2).
+//  Runbook : docs/schalter/ln-ordre-profil.md.
+// ------------------------------------------------------------
+export const LN_ORDRE_PROFIL_SCHALTER = "ln:ordre_profil";
+let PROFIL_ERZWUNGEN;
+/** Banc seulement : true/false force, null rend la main à la carte read_from. */
+export function lnOrdreProfilSetzen(an) { PROFIL_ERZWUNGEN = an == null ? undefined : !!an; }
+export function lnOrdreProfilAn() {
+  if (PROFIL_ERZWUNGEN !== undefined) return PROFIL_ERZWUNGEN;
+  try { return schalterAn(LN_ORDRE_PROFIL_SCHALTER) === true; } catch { return false; }
+}
+
 /** Les quatre groupes. Même forme que LN_BEREICHE (LnBereiche.jsx les lit tels quels). */
 export const LN_ORDRE_GRUPPEN = Object.freeze([
   { id: "zutun", icon: "inbox", ic: "📥", titel: "Zu tun",
