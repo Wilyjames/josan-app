@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // ROUGE VOULU : PR-gf-l-04 — Stammdaten monte les trois matrices de droits (≈ 6 500 nœuds, 1 500 cases) à CHAQUE ouverture de l'Admin.
 // ============================================================
 //  PROFILS-1111 · M2.p-gf-l · PR-gf-l-04 (lenteur, écran Rechte dans Stammdaten).
@@ -17,6 +16,12 @@
 // ============================================================
 import { banc } from "./gf-l-lib.mjs";
 
+// 12.11.2026 · M2.chef-profils-2 — réécriture DÉCLARÉE (règle A …dvpj : un navigateur de banc ne part QUE de vitest).
+// Le corps de la sonde est inchangé ; process.exit(c) devient `return { code: c }`. Lancée par
+// src/__tests__/profils-1111/<profil>-sondes.rouge.test.js. Code : 0 vert ; 1/3/4/5 rouge ; 2 banc cassé.
+export async function lauf() {
+  const __fin = (code) => ({ code: code ?? 0 });
+  try {
 const ANCRES = ["stammdaten.schreibrechte", "stammdaten.alle_rechte", "stammdaten.module_je_profil"];
 let b;
 try {
@@ -38,8 +43,11 @@ try {
   const gf = await zaehlen("chefin");
   await b.zu();
   console.log(JSON.stringify({ admin, geschaeftsfuehrung: gf }));
-  if (Object.values(admin.je).every((n) => n == null)) { console.error("BANC CASSÉ : aucune des trois sections de droits pour l'Admin"); process.exit(2); }
-  if (admin.matrices > 1000) { console.error(`ROUGE PR-gf-l-04 : ${admin.matrices} nœuds de matrices de droits montés d'office sur ${admin.total} (sans elles : ≈ ${admin.total - admin.matrices} nœuds), ${admin.rechte_katalog} lecture(s) de rechte_katalog à l'arrivée.`); process.exit(1); }
+  if (Object.values(admin.je).every((n) => n == null)) { console.error("BANC CASSÉ : aucune des trois sections de droits pour l'Admin"); return __fin(2); }
+  if (admin.matrices > 1000) { console.error(`ROUGE PR-gf-l-04 : ${admin.matrices} nœuds de matrices de droits montés d'office sur ${admin.total} (sans elles : ≈ ${admin.total - admin.matrices} nœuds), ${admin.rechte_katalog} lecture(s) de rechte_katalog à l'arrivée.`); return __fin(1); }
   console.error("vert : les matrices de droits ne sont plus montées d'office.");
-  process.exit(0);
-} catch (e) { console.error("BANC CASSÉ : " + (e && e.message)); try { await b.zu(); } catch { /* */ } process.exit(2); }
+  return __fin(0);
+} catch (e) { console.error("BANC CASSÉ : " + (e && e.message)); try { await b.zu(); } catch { /* */ } return __fin(2); }
+  } catch (e) { if (e && e.__sortie != null) return { code: e.__sortie }; throw e; }
+  return { code: 0 };
+}

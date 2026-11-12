@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // ROUGE VOULU : PR-gf-l-02 — un écran « à la demande » attend 300 ms d'horloge APRÈS l'arrivée de son fichier.
 // ============================================================
 //  PROFILS-1111 · M2.p-gf-l · PR-gf-l-02 (lenteur globale, imports paresseux).
@@ -17,6 +16,12 @@
 // ============================================================
 import { banc, arg, warten } from "./gf-l-lib.mjs";
 
+// 12.11.2026 · M2.chef-profils-2 — réécriture DÉCLARÉE (règle A …dvpj : un navigateur de banc ne part QUE de vitest).
+// Le corps de la sonde est inchangé ; process.exit(c) devient `return { code: c }`. Lancée par
+// src/__tests__/profils-1111/<profil>-sondes.rouge.test.js. Code : 0 vert ; 1/3/4/5 rouge ; 2 banc cassé.
+export async function lauf() {
+  const __fin = (code) => ({ code: code ?? 0 });
+  try {
 const ECRAN = arg("ecran", "koord");
 const ROLLE = arg("rolle", "chefin");
 let b;
@@ -26,7 +31,7 @@ try {
   const { page } = s;
   await page.clock.pauseAt(new Date(Date.now() + 1000));   // l'horloge de la page ne bouge plus (setTimeout, Date, performance.now)
   const sI = b.statisch.length;
-  if (!(await s.oeffnen(ECRAN))) { console.error("BANC CASSÉ : pas d'entrée de menu " + ECRAN); await b.zu(); process.exit(2); }
+  if (!(await s.oeffnen(ECRAN))) { console.error("BANC CASSÉ : pas d'entrée de menu " + ECRAN); await b.zu(); return __fin(2); }
   await warten(3000);   // temps RÉEL : le fichier a tout le temps d'arriver et React de le rendre
   const chunks = b.statisch.slice(sI).map((x) => x.k).filter((k) => /\.js$/.test(k));
   const etat = () => page.evaluate(() => { const m = document.querySelector("main.main") || document.body; return { gabarit: !!m.querySelector(".skel-lade"), noeuds: m.querySelectorAll("*").length }; });
@@ -36,9 +41,12 @@ try {
   const apres = await etat();
   await b.zu();
   console.log(JSON.stringify({ ecran: ECRAN, rolle: ROLLE, fichiers_arrives: chunks, horloge_gelee: gele, apres_400ms_d_horloge: apres }));
-  if (!chunks.length) { console.error("BANC CASSÉ : aucun fichier chargé pour " + ECRAN + " (écran non paresseux ?)"); process.exit(2); }
-  if (gele.gabarit && !apres.gabarit) { console.error(`ROUGE PR-gf-l-02 : fichier arrivé (${chunks.join(", ")}) mais le gabarit « Wird geladen … » reste tant que l'horloge n'avance pas ; il part après 400 ms d'horloge.`); process.exit(1); }
-  if (gele.gabarit && apres.gabarit) { console.error("BANC CASSÉ : le gabarit reste même après 400 ms d'horloge (autre cause)"); process.exit(2); }
+  if (!chunks.length) { console.error("BANC CASSÉ : aucun fichier chargé pour " + ECRAN + " (écran non paresseux ?)"); return __fin(2); }
+  if (gele.gabarit && !apres.gabarit) { console.error(`ROUGE PR-gf-l-02 : fichier arrivé (${chunks.join(", ")}) mais le gabarit « Wird geladen … » reste tant que l'horloge n'avance pas ; il part après 400 ms d'horloge.`); return __fin(1); }
+  if (gele.gabarit && apres.gabarit) { console.error("BANC CASSÉ : le gabarit reste même après 400 ms d'horloge (autre cause)"); return __fin(2); }
   console.error("vert : le contenu est posé sans attendre l'horloge.");
-  process.exit(0);
-} catch (e) { console.error("BANC CASSÉ : " + (e && e.message)); try { await b.zu(); } catch { /* */ } process.exit(2); }
+  return __fin(0);
+} catch (e) { console.error("BANC CASSÉ : " + (e && e.message)); try { await b.zu(); } catch { /* */ } return __fin(2); }
+  } catch (e) { if (e && e.__sortie != null) return { code: e.__sortie }; throw e; }
+  return { code: 0 };
+}
