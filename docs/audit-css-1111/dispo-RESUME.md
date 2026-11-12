@@ -1,6 +1,6 @@
 # Audit CSS — profil Dispo (Einsatzleitung)
 
-Base d'audit : `4fa6c6d13c + PATCH-App.jsx (arbre)` · généré le 2026-11-12T07:08:47.285Z. Mesure seule.
+Base d'audit : `4fa6c6d13c + PATCH-App.jsx (arbre)` · généré le 2026-11-12T07:24:30.538Z. Mesure seule.
 Matrice : 57 écrans/onglets/modales × 10 largeurs (320, 360, 390, 412, 768, 820, 1180, 1280, 1440, 1920) × 2 thèmes (dunkel, hell). Tactile simulé jusqu'à 1180 px, souris au-delà.
 
 ## Couverture
@@ -32,15 +32,15 @@ La colonne « vu à l'œil » dit **À VÉRIFIER à l'œil** tant qu'aucune phot
 
 | # | sélecteur | critère | pire mesure | cases | écrans | porteur probable | vu à l'œil |
 |---|---|---|---|---|---|---|---|
-| 1 | `button[data-anker="nav.faden-gruppe"].nav-faden-teil` | cible<44 souris (> 1180) | « Qualitätsmanagement » 124x18 (souris) | 336 | 56 | src/modules/navigation/NavFaden.jsx, src/styles.js | **À VÉRIFIER à l'œil** |
-| 2 | `button[data-anker="nav.favorit"].nav-faden-stern` | cible<44 souris (> 1180) | « ☆ » 28x18 (souris) | 336 | 56 | src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json | **À VÉRIFIER à l'œil** |
+| 1 | `button[data-anker="nav.faden-gruppe"].nav-faden-teil` | cible<44 souris (> 1180) | « Qualitätsmanagement » 124x18 (souris) | 336 | 56 | src/modules/navigation/NavFaden.jsx, src/styles.js | confirmé (photo 01) — lien de fil d'Ariane réel, 124×18 px, cliquable |
+| 2 | `button[data-anker="nav.favorit"].nav-faden-stern` | cible<44 souris (> 1180) | « ☆ » 28x18 (souris) | 336 | 56 | src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json | confirmé (photo 02) — étoile de favori de la même barre, 28×18 px |
 | 3 | `tr > td.r > span` | contraste | « ✓ » 2.71:1 (seuil 4.5) rgb(42, 107, 69) sur rgb(21,27,36) | 270 | 5 | — | confirmé (photo 03) — ✓ vert d'état sur fond sombre, lisible seulement de près |
 | 4 | `--slate` | var-non-definie | sans repli : .fuss-fremd ‹inline› | 228 | 57 | — | corrigé par m3/css-styles-1111 @e2e8eaedbb (non fondu) |
 | 5 | `--t-basis` | var-non-definie | sans repli : .ze-abr-vor b, .ze-abr-end b ‹inline› | 228 | 57 | — | corrigé par m3/css-styles-1111 @e2e8eaedbb (non fondu) |
 | 6 | `--line-soft` | var-non-definie | sans repli : .vb-kopf:hover ‹inline› | 228 | 57 | — | corrigé par m3/css-styles-1111 @e2e8eaedbb (non fondu) |
 | 7 | `--st-err` | var-non-definie | sans repli : .macontent:not([data-ma-tab="heute"]):not([data-ma-tab="plan"]) .cak-ic.ton-kraftstoff ‹inline› | 228 | 57 | — | corrigé par m3/css-styles-1111 @e2e8eaedbb (non fondu) |
 | 8 | `button[data-anker="kompass-aufgabe-oeffnen"].btn-prim` | cible<44 souris (> 1180) | « Öffnen » 74x36 (souris) | 168 | 7 | src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md, src/__tests__/r3638-startseite-warm.test.jsx | **À VÉRIFIER à l'œil** |
-| 9 | `button[data-anker="nav.link-kopieren"].nav-faden-link` | cible<44 souris (> 1180) | « 🔗Link kopieren » 97x18 (souris) | 160 | 56 | src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json | **À VÉRIFIER à l'œil** |
+| 9 | `button[data-anker="nav.link-kopieren"].nav-faden-link` | cible<44 souris (> 1180) | « 🔗Link kopieren » 97x18 (souris) | 160 | 56 | src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json | confirmé (photo 09) — bouton « copier le lien » réel, 97×18 px |
 | 10 | `button[data-anker="kompass-aufgabe-vertagen"].btn-ghost` | cible<44 souris (> 1180) | « Vertagen » 90x38 (souris) | 154 | 7 | src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md, src/__tests__/r3638-startseite-warm.test.jsx | **À VÉRIFIER à l'œil** |
 | 11 | `div[data-anker="einsatzleiter-plan-semaine-naviguer"].wp > button` | texte-deborde | « ‹ » +6px (boite) | 108 | 9 | src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json | **À VÉRIFIER à l'œil** |
 | 12 | `button[data-anker="zentrale.planung.quartal"].zentrale-glied` | cible<44 souris (> 1180) | « Wochen-ÜbersichtMehrere Wochen auf einen » 132x34 (souris) | 90 | 15 | src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx | **À VÉRIFIER à l'œil** |
@@ -55,7 +55,6 @@ La colonne « vu à l'œil » dit **À VÉRIFIER à l'œil** tant qu'aucune phot
 **Onglets internes (18)** : abwesenheiten›👥 Übersicht, abwesenheiten›🕐 Zeiterfassung, datencenter›Dokumente, datencenter›Dossiers, datencenter›Zu klären, durchfuehrung›✅ Durchführungs-Board, durchfuehrung›🕐 Zeiterfassung, fzzuord›Bedarf, fzzuord›Wochenrückblick, lage›Diese Woche, lage›Dieser Monat, lage›Heute, lage›Ohne Datum, lage›Später, postfach›Deckung, postfach›Eingang, postfach›Nach Zeitraum, postfach›Zu tun
 
 **Modales et tiroirs (4)** : datencenter⧉fiche-document, fzliste⧉fahrzeug-frage, lage⧉recherche-globale, plan⧉frage-supprimer
-
 
 ## Ce qui n'a pas pu être mesuré, et pourquoi
 
@@ -85,3 +84,13 @@ Rangs 4 à 7 : ce ne sont pas des éléments mais des **variables CSS** — il n
 sont de toute façon déjà corrigées par `m3/css-styles-1111` (non fondu).
 Rangs 8 et 10 : le repère n'était pas visible sur leur photo, ils restent **À VÉRIFIER à l'œil**. Un défaut
 qu'on n'a pas vu ne se déclare pas confirmé.
+
+Toute la mesure a été refaite sous `vitest` (règle A …1mqz : un navigateur ne se lance que par vitest, dans un
+arbre qui porte la garde navigateur). Les photos ont été reprises dans ce cadre : les dix familles de tête sont
+**identiques** à celles déjà regardées, aux mêmes mesures. Les confirmations ci-dessus tiennent donc telles
+quelles ; aucune ne vient de l'ancienne mesure lancée par `node`, qui est annulée.
+
+Trois sélecteurs distincts du JSON (70 défauts sur 6 448) portent un `[masqué]` au milieu d'une ancre : le
+masqueur commun masque aussi dans les sélecteurs, et deux de ces ancres contiennent le nom du produit, qui
+figure dans la liste des noms surveillés. La mesure reste juste ; c'est l'élément qui est plus dur à retrouver.
+Le détail et la correction proposée sont dans le rapport.

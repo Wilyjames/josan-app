@@ -1,7 +1,7 @@
 {
  "profil": "dispo",
  "base": "4fa6c6d13c + PATCH-App.jsx (arbre)",
- "genere": "2026-11-12T07:08:47.285Z",
+ "genere": "2026-11-12T07:24:30.538Z",
  "matrice": {
   "ecrans": [
    "abweichungen",
@@ -1342,7 +1342,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -1448,7 +1448,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -1548,7 +1548,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -1630,7 +1630,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -1712,7 +1712,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -1794,7 +1794,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -2058,7 +2058,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -2164,7 +2164,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -2264,7 +2264,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -2346,7 +2346,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -2428,7 +2428,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -2510,7 +2510,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -2872,7 +2872,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -2978,7 +2978,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -3078,7 +3078,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -3160,7 +3160,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -3242,7 +3242,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -3324,7 +3324,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -3588,7 +3588,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied.an",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -3694,7 +3694,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied.an",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -3794,7 +3794,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied.an",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -3876,7 +3876,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied.an",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -3958,7 +3958,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied.an",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -4040,7 +4040,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied.an",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -4382,7 +4382,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied.an",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -4423,7 +4423,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "button[data-anker=\"assistent.beispiel\"].ja-chip",
+     "selecteur": "button[data-anker=\"assistent.[masqué]\"].ja-chip",
      "mesure": "« Wer kann am 2. Oktober von 22 bis 6 Uhr  » 480x34 (souris)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/components/AssistentFrage.jsx"
     },
@@ -4488,7 +4488,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied.an",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -4529,7 +4529,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "button[data-anker=\"assistent.beispiel\"].ja-chip",
+     "selecteur": "button[data-anker=\"assistent.[masqué]\"].ja-chip",
      "mesure": "« Wer kann am 2. Oktober von 22 bis 6 Uhr  » 480x34 (souris)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/components/AssistentFrage.jsx"
     },
@@ -4588,7 +4588,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied.an",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -4629,13 +4629,13 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "button[data-anker=\"assistent.beispiel\"].ja-chip",
+     "selecteur": "button[data-anker=\"assistent.[masqué]\"].ja-chip",
      "mesure": "« Wer kann am 2. Oktober von 22 bis 6 Uhr  » 480x34 (souris)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/components/AssistentFrage.jsx"
     },
     {
      "critere": "cible<44",
-     "selecteur": "button[data-anker=\"assistent.beispiel\"].ja-chip",
+     "selecteur": "button[data-anker=\"assistent.[masqué]\"].ja-chip",
      "mesure": "« Was fehlt für meine Schicht? » 207x34 (souris)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/components/AssistentFrage.jsx"
     }
@@ -4670,7 +4670,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied.an",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -4711,13 +4711,13 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "button[data-anker=\"assistent.beispiel\"].ja-chip",
+     "selecteur": "button[data-anker=\"assistent.[masqué]\"].ja-chip",
      "mesure": "« Wer kann am 2. Oktober von 22 bis 6 Uhr  » 480x34 (souris)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/components/AssistentFrage.jsx"
     },
     {
      "critere": "cible<44",
-     "selecteur": "button[data-anker=\"assistent.beispiel\"].ja-chip",
+     "selecteur": "button[data-anker=\"assistent.[masqué]\"].ja-chip",
      "mesure": "« Was fehlt für meine Schicht? » 207x34 (souris)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/components/AssistentFrage.jsx"
     }
@@ -4752,7 +4752,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied.an",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -4793,13 +4793,13 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "button[data-anker=\"assistent.beispiel\"].ja-chip",
+     "selecteur": "button[data-anker=\"assistent.[masqué]\"].ja-chip",
      "mesure": "« Wer kann am 2. Oktober von 22 bis 6 Uhr  » 480x34 (souris)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/components/AssistentFrage.jsx"
     },
     {
      "critere": "cible<44",
-     "selecteur": "button[data-anker=\"assistent.beispiel\"].ja-chip",
+     "selecteur": "button[data-anker=\"assistent.[masqué]\"].ja-chip",
      "mesure": "« Was fehlt für meine Schicht? » 207x34 (souris)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/components/AssistentFrage.jsx"
     }
@@ -4834,7 +4834,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied.an",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -4875,13 +4875,13 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "button[data-anker=\"assistent.beispiel\"].ja-chip",
+     "selecteur": "button[data-anker=\"assistent.[masqué]\"].ja-chip",
      "mesure": "« Wer kann am 2. Oktober von 22 bis 6 Uhr  » 480x34 (souris)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/components/AssistentFrage.jsx"
     },
     {
      "critere": "cible<44",
-     "selecteur": "button[data-anker=\"assistent.beispiel\"].ja-chip",
+     "selecteur": "button[data-anker=\"assistent.[masqué]\"].ja-chip",
      "mesure": "« Was fehlt für meine Schicht? » 207x34 (souris)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/components/AssistentFrage.jsx"
     }
@@ -8008,13 +8008,13 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« BaustelleKaiserslautern Hbf6 » 686x36 (tactile)",
+     "mesure": "« Baustelle[masqué]6 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« BaustelleKarlsruhe Gbf1 » 686x36 (tactile)",
+     "mesure": "« Baustelle[masqué]2 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -8038,31 +8038,31 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-61 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-61 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-ln71 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-ln71 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-za1 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-za1 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-zb1 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-zb1 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-zm1 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-zm1 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     }
    ]
@@ -8090,13 +8090,13 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« BaustelleKaiserslautern Hbf6 » 686x36 (tactile)",
+     "mesure": "« Baustelle[masqué]6 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« BaustelleKarlsruhe Gbf1 » 686x36 (tactile)",
+     "mesure": "« Baustelle[masqué]1 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -8120,31 +8120,31 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-61 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-61 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-ln71 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-ln71 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-za1 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-za1 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-zb1 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-zb1 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-zm1 » 686x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-zm1 » 686x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     }
    ]
@@ -8172,13 +8172,13 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« BaustelleKaiserslautern Hbf6 » 738x36 (tactile)",
+     "mesure": "« Baustelle[masqué]6 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« BaustelleKarlsruhe Gbf1 » 738x36 (tactile)",
+     "mesure": "« Baustelle[masqué]2 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -8202,31 +8202,31 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-61 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-61 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-ln71 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-ln71 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-za1 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-za1 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-zb1 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-zb1 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-zm1 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-zm1 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     }
    ]
@@ -8254,13 +8254,13 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« BaustelleKaiserslautern Hbf6 » 738x36 (tactile)",
+     "mesure": "« Baustelle[masqué]6 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« BaustelleKarlsruhe Gbf1 » 738x36 (tactile)",
+     "mesure": "« Baustelle[masqué]1 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -8284,31 +8284,31 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-61 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-61 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-ln71 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-ln71 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-za1 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-za1 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-zb1 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-zb1 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-zm1 » 738x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-zm1 » 738x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     }
    ]
@@ -8354,13 +8354,13 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« BaustelleKaiserslautern Hbf6 » 794x36 (tactile)",
+     "mesure": "« Baustelle[masqué]6 » 794x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« BaustelleKarlsruhe Gbf1 » 794x36 (tactile)",
+     "mesure": "« Baustelle[masqué]2 » 794x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -8384,13 +8384,13 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-61 » 794x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-61 » 794x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-ln71 » 794x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-ln71 » 794x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     }
    ]
@@ -8436,13 +8436,13 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« BaustelleKaiserslautern Hbf6 » 794x36 (tactile)",
+     "mesure": "« Baustelle[masqué]6 » 794x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« BaustelleKarlsruhe Gbf1 » 794x36 (tactile)",
+     "mesure": "« Baustelle[masqué]1 » 794x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
@@ -8466,13 +8466,13 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-61 » 794x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-61 » 794x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"datencenter.dossiers.gruppe\"].dc-dossier > summary.dc-dossier-kopf.dc-tap",
-     "mesure": "« Belegkfb-demo-ln71 » 794x36 (tactile)",
+     "mesure": "« Belegkfb-[masqué]-ln71 » 794x36 (tactile)",
      "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
     }
    ]
@@ -10813,7 +10813,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     },
@@ -10901,7 +10901,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     },
@@ -10983,7 +10983,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -11041,7 +11041,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -11081,7 +11081,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -11121,7 +11121,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -11374,7 +11374,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -11492,7 +11492,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -11610,7 +11610,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -11704,7 +11704,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -11798,7 +11798,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -11892,7 +11892,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -12162,7 +12162,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -12280,7 +12280,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -12398,7 +12398,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -12492,7 +12492,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -12586,7 +12586,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -12680,7 +12680,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -12950,7 +12950,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -13068,7 +13068,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -13186,7 +13186,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -13280,7 +13280,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -13374,7 +13374,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -13468,7 +13468,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -13769,7 +13769,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     },
@@ -13863,7 +13863,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     },
@@ -13951,7 +13951,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -14015,7 +14015,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -14079,7 +14079,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -14143,7 +14143,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -14654,7 +14654,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -14672,7 +14672,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -14760,7 +14760,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -14778,7 +14778,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -14860,7 +14860,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -14878,7 +14878,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -14942,7 +14942,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -14960,7 +14960,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15024,7 +15024,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15042,7 +15042,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15106,7 +15106,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15124,7 +15124,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15412,7 +15412,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15430,7 +15430,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15518,7 +15518,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15536,7 +15536,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15618,7 +15618,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15636,7 +15636,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15700,7 +15700,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15718,7 +15718,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15782,7 +15782,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15800,7 +15800,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15864,7 +15864,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -15882,7 +15882,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -16308,7 +16308,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -16326,7 +16326,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -16414,7 +16414,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -16432,7 +16432,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -16514,7 +16514,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -16532,7 +16532,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -16596,7 +16596,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -16614,7 +16614,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -16678,7 +16678,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -16696,7 +16696,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -16760,7 +16760,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -16778,7 +16778,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17024,7 +17024,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17042,7 +17042,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied.an",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17130,7 +17130,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17148,7 +17148,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied.an",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17230,7 +17230,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17248,7 +17248,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied.an",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17312,7 +17312,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17330,7 +17330,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied.an",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17394,7 +17394,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17412,7 +17412,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied.an",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17476,7 +17476,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17494,7 +17494,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied.an",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17740,7 +17740,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17758,7 +17758,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17846,7 +17846,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17864,7 +17864,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17946,7 +17946,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -17964,7 +17964,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18028,7 +18028,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18046,7 +18046,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18110,7 +18110,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18128,7 +18128,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18192,7 +18192,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18210,7 +18210,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18552,7 +18552,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18570,7 +18570,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18664,7 +18664,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18682,7 +18682,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18770,7 +18770,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18788,7 +18788,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18858,7 +18858,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18876,7 +18876,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18946,7 +18946,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -18964,7 +18964,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19034,7 +19034,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19052,7 +19052,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19454,7 +19454,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19472,7 +19472,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19560,7 +19560,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19578,7 +19578,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19660,7 +19660,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19678,7 +19678,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19742,7 +19742,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19760,7 +19760,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19824,7 +19824,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19842,7 +19842,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19906,7 +19906,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -19924,7 +19924,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -20608,7 +20608,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -20626,7 +20626,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -20714,7 +20714,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -20732,7 +20732,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -20814,7 +20814,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -20832,7 +20832,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -20896,7 +20896,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -20914,7 +20914,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -20978,7 +20978,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -20996,7 +20996,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21060,7 +21060,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21078,7 +21078,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21324,7 +21324,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21342,7 +21342,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21430,7 +21430,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21448,7 +21448,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21530,7 +21530,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21548,7 +21548,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21612,7 +21612,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21630,7 +21630,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21694,7 +21694,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21712,7 +21712,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21776,7 +21776,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -21794,7 +21794,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -22154,7 +22154,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -22172,7 +22172,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -22260,7 +22260,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -22278,7 +22278,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -22360,7 +22360,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -22378,7 +22378,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -22442,7 +22442,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -22460,7 +22460,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -22524,7 +22524,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -22542,7 +22542,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -22606,7 +22606,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -22624,7 +22624,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -22984,7 +22984,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23002,7 +23002,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23090,7 +23090,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23108,7 +23108,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23190,7 +23190,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23208,7 +23208,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23272,7 +23272,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23290,7 +23290,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23354,7 +23354,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23372,7 +23372,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23436,7 +23436,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23454,7 +23454,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23814,7 +23814,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23832,7 +23832,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23920,7 +23920,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -23938,7 +23938,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -24020,7 +24020,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -24038,7 +24038,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -24102,7 +24102,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -24120,7 +24120,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -24184,7 +24184,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -24202,7 +24202,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -24266,7 +24266,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzzuord\"].zentrale-glied.an",
-     "mesure": "« Auto ↔ MitarbeiterWer fährt welches Auto » 135x34 (souris)",
+     "mesure": "« Auto ↔ Mit[masqué]Wer fährt welches Auto » 135x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -24284,7 +24284,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.fuhrpark.fzfuehrerschein\"].zentrale-glied",
-     "mesure": "« FührerscheineFührerscheine und ihre Kont » 105x34 (souris)",
+     "mesure": "« Führerscheine[masqué]e und ihre Kont » 105x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -24553,7 +24553,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     },
@@ -24641,7 +24641,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     },
@@ -24723,7 +24723,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -24781,7 +24781,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -24839,7 +24839,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -24897,7 +24897,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -25128,7 +25128,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -25234,7 +25234,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -25334,7 +25334,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -25416,7 +25416,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -25498,7 +25498,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -25580,7 +25580,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -25858,7 +25858,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -25964,7 +25964,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -26064,7 +26064,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -26146,7 +26146,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -26228,7 +26228,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -26310,7 +26310,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -26588,7 +26588,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -26694,7 +26694,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -26794,7 +26794,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -26876,7 +26876,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -26958,7 +26958,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -27040,7 +27040,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -27318,7 +27318,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -27424,7 +27424,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -27524,7 +27524,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -27606,7 +27606,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -27688,7 +27688,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -27770,7 +27770,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -28048,7 +28048,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -28154,7 +28154,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -28254,7 +28254,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -28336,7 +28336,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -28418,7 +28418,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -28500,7 +28500,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -28778,7 +28778,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -28884,7 +28884,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -28984,7 +28984,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -29066,7 +29066,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -29148,7 +29148,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -29230,7 +29230,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -29602,7 +29602,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -29714,7 +29714,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -29820,7 +29820,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -29908,7 +29908,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -29996,7 +29996,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -30084,7 +30084,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.assistenz.assistent\"].zentrale-glied",
-     "mesure": "« Josan-AssistentFragen an die App, in gan » 117x34 (souris)",
+     "mesure": "« [masqué]-AssistentFragen an die App, in gan » 117x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -32507,7 +32507,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     },
@@ -32577,7 +32577,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     },
@@ -32641,7 +32641,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -32681,7 +32681,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -32721,7 +32721,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -32761,7 +32761,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -33736,7 +33736,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wochenplan.zeile\"].wm-zl",
-     "mesure": "« Karlsruhe GbfInfraGo · A-2305 » 209x17 (tactile)",
+     "mesure": "« [masqué]InfraGo · A-2305 » 209x17 (tactile)",
      "porteur": "src/__tests__/lauf4/fixtures/2026-11-26.v3.json, src/__tests__/lauf4/fixtures/2026-11-27.v3.json"
     },
     {
@@ -33818,7 +33818,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wochenplan.zeile\"].wm-zl",
-     "mesure": "« Karlsruhe GbfInfraGo · A-2305 » 209x17 (tactile)",
+     "mesure": "« [masqué]InfraGo · A-2305 » 209x17 (tactile)",
      "porteur": "src/__tests__/lauf4/fixtures/2026-11-26.v3.json, src/__tests__/lauf4/fixtures/2026-11-27.v3.json"
     },
     {
@@ -33900,7 +33900,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wochenplan.zeile\"].wm-zl",
-     "mesure": "« Karlsruhe GbfInfraGo · A-2305 » 209x17 (tactile)",
+     "mesure": "« [masqué]InfraGo · A-2305 » 209x17 (tactile)",
      "porteur": "src/__tests__/lauf4/fixtures/2026-11-26.v3.json, src/__tests__/lauf4/fixtures/2026-11-27.v3.json"
     },
     {
@@ -33982,7 +33982,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wochenplan.zeile\"].wm-zl",
-     "mesure": "« Karlsruhe GbfInfraGo · A-2305 » 209x17 (tactile)",
+     "mesure": "« [masqué]InfraGo · A-2305 » 209x17 (tactile)",
      "porteur": "src/__tests__/lauf4/fixtures/2026-11-26.v3.json, src/__tests__/lauf4/fixtures/2026-11-27.v3.json"
     },
     {
@@ -34034,7 +34034,7 @@
     {
      "critere": "cible<44",
      "selecteur": "input#assistent-eingabe[data-anker=\"assistent.eingabe\"].inp.ja-inp",
-     "mesure": "« Frage an Josan » 687x38 (tactile)",
+     "mesure": "« Frage an [masqué] » 687x38 (tactile)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/anker.js"
     },
     {
@@ -34076,7 +34076,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"wochenplan.inhalt\"].wm-inhalt > div.wm-inhalt-liste > button",
-     "mesure": "« Karlsruhe Gbf1 » 246x27 (tactile)",
+     "mesure": "« [masqué]1 » 246x27 (tactile)",
      "porteur": "src/legacy/App.jsx"
     },
     {
@@ -34088,7 +34088,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"wochenplan.inhalt\"].wm-inhalt > div.wm-inhalt-liste > button",
-     "mesure": "« Kaiserslautern Hbf3 » 246x27 (tactile)",
+     "mesure": "« [masqué]3 » 246x27 (tactile)",
      "porteur": "src/legacy/App.jsx"
     },
     {
@@ -34116,7 +34116,7 @@
     {
      "critere": "cible<44",
      "selecteur": "input#assistent-eingabe[data-anker=\"assistent.eingabe\"].inp.ja-inp",
-     "mesure": "« Frage an Josan » 687x38 (tactile)",
+     "mesure": "« Frage an [masqué] » 687x38 (tactile)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/anker.js"
     },
     {
@@ -34158,7 +34158,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"wochenplan.inhalt\"].wm-inhalt > div.wm-inhalt-liste > button",
-     "mesure": "« Karlsruhe Gbf1 » 246x27 (tactile)",
+     "mesure": "« [masqué]1 » 246x27 (tactile)",
      "porteur": "src/legacy/App.jsx"
     },
     {
@@ -34170,7 +34170,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"wochenplan.inhalt\"].wm-inhalt > div.wm-inhalt-liste > button",
-     "mesure": "« Kaiserslautern Hbf3 » 246x27 (tactile)",
+     "mesure": "« [masqué]3 » 246x27 (tactile)",
      "porteur": "src/legacy/App.jsx"
     },
     {
@@ -35046,7 +35046,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wochenplan.zeile\"].wm-zl",
-     "mesure": "« Karlsruhe GbfInfraGo · A-2305 » 209x17 (tactile)",
+     "mesure": "« [masqué]InfraGo · A-2305 » 209x17 (tactile)",
      "porteur": "src/__tests__/lauf4/fixtures/2026-11-26.v3.json, src/__tests__/lauf4/fixtures/2026-11-27.v3.json"
     },
     {
@@ -35128,7 +35128,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wochenplan.zeile\"].wm-zl",
-     "mesure": "« Karlsruhe GbfInfraGo · A-2305 » 209x17 (tactile)",
+     "mesure": "« [masqué]InfraGo · A-2305 » 209x17 (tactile)",
      "porteur": "src/__tests__/lauf4/fixtures/2026-11-26.v3.json, src/__tests__/lauf4/fixtures/2026-11-27.v3.json"
     },
     {
@@ -35210,7 +35210,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wochenplan.zeile\"].wm-zl",
-     "mesure": "« Karlsruhe GbfInfraGo · A-2305 » 209x17 (tactile)",
+     "mesure": "« [masqué]InfraGo · A-2305 » 209x17 (tactile)",
      "porteur": "src/__tests__/lauf4/fixtures/2026-11-26.v3.json, src/__tests__/lauf4/fixtures/2026-11-27.v3.json"
     },
     {
@@ -35292,7 +35292,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div[data-anker=\"wochenplan.zeile\"].wm-zl",
-     "mesure": "« Karlsruhe GbfInfraGo · A-2305 » 209x17 (tactile)",
+     "mesure": "« [masqué]InfraGo · A-2305 » 209x17 (tactile)",
      "porteur": "src/__tests__/lauf4/fixtures/2026-11-26.v3.json, src/__tests__/lauf4/fixtures/2026-11-27.v3.json"
     },
     {
@@ -35344,7 +35344,7 @@
     {
      "critere": "cible<44",
      "selecteur": "input#assistent-eingabe[data-anker=\"assistent.eingabe\"].inp.ja-inp",
-     "mesure": "« Frage an Josan » 687x38 (tactile)",
+     "mesure": "« Frage an [masqué] » 687x38 (tactile)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/anker.js"
     },
     {
@@ -35386,7 +35386,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"wochenplan.inhalt\"].wm-inhalt > div.wm-inhalt-liste > button",
-     "mesure": "« Karlsruhe Gbf1 » 246x27 (tactile)",
+     "mesure": "« [masqué]1 » 246x27 (tactile)",
      "porteur": "src/legacy/App.jsx"
     },
     {
@@ -35398,7 +35398,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"wochenplan.inhalt\"].wm-inhalt > div.wm-inhalt-liste > button",
-     "mesure": "« Kaiserslautern Hbf3 » 246x27 (tactile)",
+     "mesure": "« [masqué]3 » 246x27 (tactile)",
      "porteur": "src/legacy/App.jsx"
     },
     {
@@ -35426,7 +35426,7 @@
     {
      "critere": "cible<44",
      "selecteur": "input#assistent-eingabe[data-anker=\"assistent.eingabe\"].inp.ja-inp",
-     "mesure": "« Frage an Josan » 687x38 (tactile)",
+     "mesure": "« Frage an [masqué] » 687x38 (tactile)",
      "porteur": "src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/anker.js"
     },
     {
@@ -35468,7 +35468,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"wochenplan.inhalt\"].wm-inhalt > div.wm-inhalt-liste > button",
-     "mesure": "« Karlsruhe Gbf1 » 246x27 (tactile)",
+     "mesure": "« [masqué]1 » 246x27 (tactile)",
      "porteur": "src/legacy/App.jsx"
     },
     {
@@ -35480,7 +35480,7 @@
     {
      "critere": "cible<44",
      "selecteur": "details[data-anker=\"wochenplan.inhalt\"].wm-inhalt > div.wm-inhalt-liste > button",
-     "mesure": "« Kaiserslautern Hbf3 » 246x27 (tactile)",
+     "mesure": "« [masqué]3 » 246x27 (tactile)",
      "porteur": "src/legacy/App.jsx"
     },
     {
@@ -41967,12 +41967,12 @@
     {
      "critere": "cible<44",
      "selecteur": "div.plan-toolbar > div.fsearch-bar > input",
-     "mesure": "« Mitarbeiter suchen » 236x34 (souris)",
+     "mesure": "« Mit[masqué] suchen » 236x34 (souris)",
      "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx"
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     },
@@ -42073,12 +42073,12 @@
     {
      "critere": "cible<44",
      "selecteur": "div.plan-toolbar > div.fsearch-bar > input",
-     "mesure": "« Mitarbeiter suchen » 236x34 (souris)",
+     "mesure": "« Mit[masqué] suchen » 236x34 (souris)",
      "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx"
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     },
@@ -42173,12 +42173,12 @@
     {
      "critere": "cible<44",
      "selecteur": "div.plan-toolbar > div.fsearch-bar > input",
-     "mesure": "« Mitarbeiter suchen » 236x34 (souris)",
+     "mesure": "« Mit[masqué] suchen » 236x34 (souris)",
      "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx"
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -42249,12 +42249,12 @@
     {
      "critere": "cible<44",
      "selecteur": "div.plan-toolbar > div.fsearch-bar > input",
-     "mesure": "« Mitarbeiter suchen » 236x34 (souris)",
+     "mesure": "« Mit[masqué] suchen » 236x34 (souris)",
      "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx"
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -42325,12 +42325,12 @@
     {
      "critere": "cible<44",
      "selecteur": "div.plan-toolbar > div.fsearch-bar > input",
-     "mesure": "« Mitarbeiter suchen » 236x34 (souris)",
+     "mesure": "« Mit[masqué] suchen » 236x34 (souris)",
      "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx"
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -42401,12 +42401,12 @@
     {
      "critere": "cible<44",
      "selecteur": "div.plan-toolbar > div.fsearch-bar > input",
-     "mesure": "« Mitarbeiter suchen » 236x34 (souris)",
+     "mesure": "« Mit[masqué] suchen » 236x34 (souris)",
      "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx"
     },
     {
      "critere": "cible<44",
-     "selecteur": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+     "selecteur": "p[data-anker=\"[masqué]-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
      "mesure": "« Lage öffnen » 96x32 (souris)",
      "porteur": "src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx"
     }
@@ -43330,7 +43330,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "span[data-anker=\"team.zeile.menue.dm:m3@komm.demo\"].rowmenu",
+     "selecteur": "span[data-anker=\"team.zeile.menue.g:komm-einsatz\"].rowmenu",
      "mesure": "« Chat-Menü » 24x20 (souris)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/kommRahmen.css"
     },
@@ -43460,7 +43460,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "span[data-anker=\"team.zeile.menue.dm:m3@komm.demo\"].rowmenu",
+     "selecteur": "span[data-anker=\"team.zeile.menue.g:komm-einsatz\"].rowmenu",
      "mesure": "« Chat-Menü » 24x20 (souris)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/kommRahmen.css"
     },
@@ -43590,7 +43590,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "span[data-anker=\"team.zeile.menue.dm:m3@komm.demo\"].rowmenu",
+     "selecteur": "span[data-anker=\"team.zeile.menue.g:komm-einsatz\"].rowmenu",
      "mesure": "« Chat-Menü » 24x20 (souris)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/kommRahmen.css"
     },
@@ -43696,7 +43696,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "span[data-anker=\"team.zeile.menue.dm:m3@komm.demo\"].rowmenu",
+     "selecteur": "span[data-anker=\"team.zeile.menue.g:komm-einsatz\"].rowmenu",
      "mesure": "« Chat-Menü » 24x20 (souris)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/kommRahmen.css"
     },
@@ -43802,7 +43802,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "span[data-anker=\"team.zeile.menue.dm:m3@komm.demo\"].rowmenu",
+     "selecteur": "span[data-anker=\"team.zeile.menue.g:komm-einsatz\"].rowmenu",
      "mesure": "« Chat-Menü » 24x20 (souris)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/kommRahmen.css"
     },
@@ -43908,7 +43908,7 @@
     },
     {
      "critere": "cible<44",
-     "selecteur": "span[data-anker=\"team.zeile.menue.dm:m3@komm.demo\"].rowmenu",
+     "selecteur": "span[data-anker=\"team.zeile.menue.g:komm-einsatz\"].rowmenu",
      "mesure": "« Chat-Menü » 24x20 (souris)",
      "porteur": "src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/kommRahmen.css"
     },
@@ -44154,31 +44154,31 @@
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     }
@@ -44200,31 +44200,31 @@
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     }
@@ -44246,31 +44246,31 @@
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     }
@@ -44292,31 +44292,31 @@
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     }
@@ -44356,31 +44356,31 @@
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     }
@@ -44420,31 +44420,31 @@
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     },
     {
      "critere": "texte-deborde",
-     "selecteur": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+     "selecteur": "td[data-anker=\"verwaltung-stamm-mit[masqué]-entfernen\"] > button.edp-del",
      "mesure": "« × » +7px (boite)",
      "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
     }
@@ -44479,7 +44479,7 @@
     {
      "critere": "cible<44",
      "selecteur": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
-     "mesure": "« Mitarbeiter » 94x30 (souris)",
+     "mesure": "« Mit[masqué] » 94x30 (souris)",
      "porteur": "src/__tests__/hotfix4-signatur-pad-layout.test.jsx, src/__tests__/mod-components-1111/c2-frage-fokus-bleibt.test.jsx"
     },
     {
@@ -44585,7 +44585,7 @@
     {
      "critere": "cible<44",
      "selecteur": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
-     "mesure": "« Mitarbeiter » 94x30 (souris)",
+     "mesure": "« Mit[masqué] » 94x30 (souris)",
      "porteur": "src/__tests__/hotfix4-signatur-pad-layout.test.jsx, src/__tests__/mod-components-1111/c2-frage-fokus-bleibt.test.jsx"
     },
     {
@@ -44685,7 +44685,7 @@
     {
      "critere": "cible<44",
      "selecteur": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
-     "mesure": "« Mitarbeiter » 94x30 (souris)",
+     "mesure": "« Mit[masqué] » 94x30 (souris)",
      "porteur": "src/__tests__/hotfix4-signatur-pad-layout.test.jsx, src/__tests__/mod-components-1111/c2-frage-fokus-bleibt.test.jsx"
     },
     {
@@ -44767,7 +44767,7 @@
     {
      "critere": "cible<44",
      "selecteur": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
-     "mesure": "« Mitarbeiter » 94x30 (souris)",
+     "mesure": "« Mit[masqué] » 94x30 (souris)",
      "porteur": "src/__tests__/hotfix4-signatur-pad-layout.test.jsx, src/__tests__/mod-components-1111/c2-frage-fokus-bleibt.test.jsx"
     },
     {
@@ -44849,7 +44849,7 @@
     {
      "critere": "cible<44",
      "selecteur": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
-     "mesure": "« Mitarbeiter » 94x30 (souris)",
+     "mesure": "« Mit[masqué] » 94x30 (souris)",
      "porteur": "src/__tests__/hotfix4-signatur-pad-layout.test.jsx, src/__tests__/mod-components-1111/c2-frage-fokus-bleibt.test.jsx"
     },
     {
@@ -44931,7 +44931,7 @@
     {
      "critere": "cible<44",
      "selecteur": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
-     "mesure": "« Mitarbeiter » 94x30 (souris)",
+     "mesure": "« Mit[masqué] » 94x30 (souris)",
      "porteur": "src/__tests__/hotfix4-signatur-pad-layout.test.jsx, src/__tests__/mod-components-1111/c2-frage-fokus-bleibt.test.jsx"
     },
     {
@@ -46081,7 +46081,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mitarbeiter » 220x38 (tactile)",
+     "mesure": "« Mit[masqué] » 220x38 (tactile)",
      "porteur": "src/AuthGate.jsx, src/__tests__/agenten-datumfeld.test.jsx"
     },
     {
@@ -46145,7 +46145,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mitarbeiter » 220x38 (tactile)",
+     "mesure": "« Mit[masqué] » 220x38 (tactile)",
      "porteur": "src/AuthGate.jsx, src/__tests__/agenten-datumfeld.test.jsx"
     },
     {
@@ -46245,7 +46245,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mitarbeiter » 180x38 (souris)",
+     "mesure": "« Mit[masqué] » 180x38 (souris)",
      "porteur": "src/AuthGate.jsx, src/__tests__/agenten-datumfeld.test.jsx"
     },
     {
@@ -46351,7 +46351,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mitarbeiter » 180x38 (souris)",
+     "mesure": "« Mit[masqué] » 180x38 (souris)",
      "porteur": "src/AuthGate.jsx, src/__tests__/agenten-datumfeld.test.jsx"
     },
     {
@@ -46451,7 +46451,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mitarbeiter » 180x38 (souris)",
+     "mesure": "« Mit[masqué] » 180x38 (souris)",
      "porteur": "src/AuthGate.jsx, src/__tests__/agenten-datumfeld.test.jsx"
     },
     {
@@ -46533,7 +46533,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mitarbeiter » 180x38 (souris)",
+     "mesure": "« Mit[masqué] » 180x38 (souris)",
      "porteur": "src/AuthGate.jsx, src/__tests__/agenten-datumfeld.test.jsx"
     },
     {
@@ -46615,7 +46615,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mitarbeiter » 180x38 (souris)",
+     "mesure": "« Mit[masqué] » 180x38 (souris)",
      "porteur": "src/AuthGate.jsx, src/__tests__/agenten-datumfeld.test.jsx"
     },
     {
@@ -46697,7 +46697,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.taa-filter.no-print > div.taa-f > input.inp.sm",
-     "mesure": "« Mitarbeiter » 180x38 (souris)",
+     "mesure": "« Mit[masqué] » 180x38 (souris)",
      "porteur": "src/AuthGate.jsx, src/__tests__/agenten-datumfeld.test.jsx"
     },
     {
@@ -46973,7 +46973,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -47091,7 +47091,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -47209,7 +47209,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -47303,7 +47303,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -47397,7 +47397,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -47491,7 +47491,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -47647,7 +47647,7 @@
     {
      "critere": "cible<44",
      "selecteur": "section[data-anker=\"unterkunft-entscheidung.parameter\"].uke-param > button.chip-pick.uke-param-auf",
-     "mesure": "« Parameter · Vorschlag, von JOSAN zu best » 330x36 (tactile)",
+     "mesure": "« Parameter · Vorschlag, von [masqué] zu best » 330x36 (tactile)",
      "porteur": "src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json"
     },
     {
@@ -47699,7 +47699,7 @@
     {
      "critere": "cible<44",
      "selecteur": "section[data-anker=\"unterkunft-entscheidung.parameter\"].uke-param > button.chip-pick.uke-param-auf",
-     "mesure": "« Parameter · Vorschlag, von JOSAN zu best » 330x36 (tactile)",
+     "mesure": "« Parameter · Vorschlag, von [masqué] zu best » 330x36 (tactile)",
      "porteur": "src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json"
     },
     {
@@ -47751,7 +47751,7 @@
     {
      "critere": "cible<44",
      "selecteur": "section[data-anker=\"unterkunft-entscheidung.parameter\"].uke-param > button.chip-pick.uke-param-auf",
-     "mesure": "« Parameter · Vorschlag, von JOSAN zu best » 330x36 (tactile)",
+     "mesure": "« Parameter · Vorschlag, von [masqué] zu best » 330x36 (tactile)",
      "porteur": "src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json"
     },
     {
@@ -47803,7 +47803,7 @@
     {
      "critere": "cible<44",
      "selecteur": "section[data-anker=\"unterkunft-entscheidung.parameter\"].uke-param > button.chip-pick.uke-param-auf",
-     "mesure": "« Parameter · Vorschlag, von JOSAN zu best » 330x36 (tactile)",
+     "mesure": "« Parameter · Vorschlag, von [masqué] zu best » 330x36 (tactile)",
      "porteur": "src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json"
     },
     {
@@ -47873,7 +47873,7 @@
     {
      "critere": "cible<44",
      "selecteur": "section[data-anker=\"unterkunft-entscheidung.parameter\"].uke-param > button.chip-pick.uke-param-auf",
-     "mesure": "« Parameter · Vorschlag, von JOSAN zu best » 330x36 (tactile)",
+     "mesure": "« Parameter · Vorschlag, von [masqué] zu best » 330x36 (tactile)",
      "porteur": "src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json"
     },
     {
@@ -47955,7 +47955,7 @@
     {
      "critere": "cible<44",
      "selecteur": "section[data-anker=\"unterkunft-entscheidung.parameter\"].uke-param > button.chip-pick.uke-param-auf",
-     "mesure": "« Parameter · Vorschlag, von JOSAN zu best » 330x36 (tactile)",
+     "mesure": "« Parameter · Vorschlag, von [masqué] zu best » 330x36 (tactile)",
      "porteur": "src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json"
     },
     {
@@ -48079,7 +48079,7 @@
     {
      "critere": "cible<44",
      "selecteur": "section[data-anker=\"unterkunft-entscheidung.parameter\"].uke-param > button.chip-pick.uke-param-auf",
-     "mesure": "« Parameter · Vorschlag, von JOSAN zu best » 330x36 (souris)",
+     "mesure": "« Parameter · Vorschlag, von [masqué] zu best » 330x36 (souris)",
      "porteur": "src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json"
     },
     {
@@ -48185,7 +48185,7 @@
     {
      "critere": "cible<44",
      "selecteur": "section[data-anker=\"unterkunft-entscheidung.parameter\"].uke-param > button.chip-pick.uke-param-auf",
-     "mesure": "« Parameter · Vorschlag, von JOSAN zu best » 330x36 (souris)",
+     "mesure": "« Parameter · Vorschlag, von [masqué] zu best » 330x36 (souris)",
      "porteur": "src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json"
     },
     {
@@ -48285,7 +48285,7 @@
     {
      "critere": "cible<44",
      "selecteur": "section[data-anker=\"unterkunft-entscheidung.parameter\"].uke-param > button.chip-pick.uke-param-auf",
-     "mesure": "« Parameter · Vorschlag, von JOSAN zu best » 330x36 (souris)",
+     "mesure": "« Parameter · Vorschlag, von [masqué] zu best » 330x36 (souris)",
      "porteur": "src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json"
     },
     {
@@ -48367,7 +48367,7 @@
     {
      "critere": "cible<44",
      "selecteur": "section[data-anker=\"unterkunft-entscheidung.parameter\"].uke-param > button.chip-pick.uke-param-auf",
-     "mesure": "« Parameter · Vorschlag, von JOSAN zu best » 330x36 (souris)",
+     "mesure": "« Parameter · Vorschlag, von [masqué] zu best » 330x36 (souris)",
      "porteur": "src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json"
     },
     {
@@ -48449,7 +48449,7 @@
     {
      "critere": "cible<44",
      "selecteur": "section[data-anker=\"unterkunft-entscheidung.parameter\"].uke-param > button.chip-pick.uke-param-auf",
-     "mesure": "« Parameter · Vorschlag, von JOSAN zu best » 330x36 (souris)",
+     "mesure": "« Parameter · Vorschlag, von [masqué] zu best » 330x36 (souris)",
      "porteur": "src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json"
     },
     {
@@ -48531,7 +48531,7 @@
     {
      "critere": "cible<44",
      "selecteur": "section[data-anker=\"unterkunft-entscheidung.parameter\"].uke-param > button.chip-pick.uke-param-auf",
-     "mesure": "« Parameter · Vorschlag, von JOSAN zu best » 330x36 (souris)",
+     "mesure": "« Parameter · Vorschlag, von [masqué] zu best » 330x36 (souris)",
      "porteur": "src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json"
     },
     {
@@ -49107,7 +49107,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -49243,7 +49243,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -49379,7 +49379,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -49491,7 +49491,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -49603,7 +49603,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
@@ -49715,7 +49715,7 @@
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"zentrale.kommunikation.antr\"].zentrale-glied",
-     "mesure": "« AnträgeAnträge der Mitarbeiter. » 67x34 (souris)",
+     "mesure": "« AnträgeAnträge der Mit[masqué]. » 67x34 (souris)",
      "porteur": "src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx, src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx"
     },
     {
