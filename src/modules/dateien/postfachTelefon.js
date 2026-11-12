@@ -26,20 +26,38 @@
 
 export const POSTFACH_TELEFON_CSS = `
 @media (max-width:480px){
+  /* ---- L'ECHELLE, RECALIBREE POUR CE SEUL ECRAN -------------------------------
+     La maison n'autorise une taille brute en px que dans src/styles/refonte/
+     (banc design.schrift-einheitlich) : partout ailleurs on passe par l'echelle
+     --fs-*. Elle ne disparait donc pas ici — elle est RECALIBREE, exactement
+     comme src/lib/ui-schrift.js recalibre la sienne au cran telephone. On la
+     pose sur l'ecran ET sur son cadre, pas sur la racine : le tiroir du menu
+     lateral n'est pas de ce lot et garde sa densite.
+     Au cran 130 %, schriftAnwenden pose --fs-3xl a 28,6 px EN LIGNE sur la
+     racine ; une redefinition sur un ancetre plus proche gagne pour tout son
+     sous-arbre, style en ligne de la racine compris. C'est la seule prise. */
+  html[data-schirm-postfach] [data-anker="postfach"],
+  html[data-schirm-postfach] nav.mobbar,
+  html[data-schirm-postfach] .zentrale,
+  html[data-schirm-postfach] .mainbar,
+  html[data-schirm-postfach] .nav-faden{
+    --fs-3xs:10px;--fs-xxs:11px;--fs-xs:12px;--fs-sm:13px;--fs-md:15px;--fs-lg:16px;
+    --fs-xl:18px;--fs-2xl:19px;--fs-3xl:20px;--fs-4xl:20px;--fs-5xl:20px}
+
   /* ---- titres et chiffres : le corps reste lisible, rien ne dépasse 20 px ---- */
   /* dispo.js pose '.ln-mgmt.rf-dispo-postfach .kpi .kv{font-size:26px}' (0-4-0) sous 620 px :
      il faut donc porter la racine de l'ecran dans le selecteur, sinon la regle ne passe pas. */
   html[data-schirm-postfach] .ln-mgmt.rf-dispo-postfach .kpi .kv,
   html[data-schirm-postfach] [data-anker="postfach"] .kv,
-  html[data-schirm-postfach] .kv{font-size:20px;line-height:1.12;letter-spacing:-.2px}
-  html[data-schirm-postfach] .wm-kw{font-size:20px}
+  html[data-schirm-postfach] .kv{font-size:var(--fs-3xl);line-height:1.12;letter-spacing:-.2px}
+  html[data-schirm-postfach] .wm-kw{font-size:var(--fs-3xl)}
   /* BaustellenPostfach.jsx pose 'style={{fontSize:"var(--fs-xl)"}}' EN LIGNE sur ce titre, et
      un style en ligne bat toute regle de la feuille. On ne se bat donc pas contre lui : on
      redefinit --fs-xl SUR LE NOEUD, et la valeur en ligne atterrit elle-meme a 18 px. */
   html[data-schirm-postfach] [data-anker="postfach"] .ln-card-t,
-  html[data-schirm-postfach] .ln-card-t{--fs-xl:18px;font-size:18px;line-height:1.25}
-  html[data-schirm-postfach] [data-anker="postfach"]{font-size:15px}
-  html[data-schirm-postfach] [data-anker="postfach"] .fns{font-size:13px}
+  html[data-schirm-postfach] .ln-card-t{--fs-xl:18px;font-size:var(--fs-xl);line-height:1.25}
+  html[data-schirm-postfach] [data-anker="postfach"]{font-size:var(--fs-md)}
+  html[data-schirm-postfach] [data-anker="postfach"] .fns{font-size:var(--fs-sm)}
 
   /* ---- champs : 44 px de haut, pas plus ; 16 px de police (pas de zoom iOS) ---- */
   html[data-schirm-postfach] [data-anker="postfach"] input.inp,
@@ -48,7 +66,7 @@ export const POSTFACH_TELEFON_CSS = `
   html[data-schirm-postfach] [data-anker="postfach"] select.inp,
   html[data-schirm-postfach] [data-anker="postfach"] input[type=date],
   html[data-schirm-postfach] [data-anker="postfach"] input[type=text]{
-    height:44px;min-height:44px;font-size:16px;padding-top:0;padding-bottom:0;line-height:44px}
+    height:44px;min-height:44px;font-size:var(--fs-lg);padding-top:0;padding-bottom:0;line-height:44px}
 
   /* ---- boutons : 40 à 44 px, la zone de tap vient du ::after, jamais de la police ---- */
   html[data-schirm-postfach] [data-anker="postfach"] .btn-ghost,
@@ -56,7 +74,7 @@ export const POSTFACH_TELEFON_CSS = `
   html[data-schirm-postfach] [data-anker="postfach"] .btn-dark,
   html[data-schirm-postfach] [data-anker="postfach"] .linkbtn,
   html[data-schirm-postfach] [data-anker="postfach"] .wm-navi-knopf{
-    position:relative;min-height:40px;font-size:15px;padding:8px 12px;line-height:1.2}
+    position:relative;min-height:40px;font-size:var(--fs-md);padding:8px 12px;line-height:1.2}
   html[data-schirm-postfach] [data-anker="postfach"] .btn-ghost::after,
   html[data-schirm-postfach] [data-anker="postfach"] .btn-prim::after,
   html[data-schirm-postfach] [data-anker="postfach"] .btn-dark::after,
@@ -72,28 +90,28 @@ export const POSTFACH_TELEFON_CSS = `
   html[data-schirm-postfach] .team-pill{max-width:100%;min-width:0;overflow:hidden;flex-wrap:nowrap}
   html[data-schirm-postfach] .team-pill .bp-name{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   html[data-schirm-postfach] .team-pill .kontakt-akt{flex:0 0 auto;display:inline-flex;gap:4px}
-  html[data-schirm-postfach] .team-pill .kontakt-akt>*{position:relative;width:40px;height:40px;min-width:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+  html[data-schirm-postfach] .team-pill .kontakt-akt>*{position:relative;width:40px;height:40px;min-width:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-3xl);line-height:1}
   html[data-schirm-postfach] .team-pill .kontakt-akt>*::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);pointer-events:none}
 
   /* ---- bandeau Ressort : pilule compacte, et un bord dégradé qui dit qu'on défile ---- */
   html[data-schirm-postfach] .zentrale{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
-  html[data-schirm-postfach] .zentrale .zentrale-glied{font-size:14px;padding:6px 12px;min-height:40px;position:relative}
+  html[data-schirm-postfach] .zentrale .zentrale-glied{font-size:var(--fs-sm);padding:6px 12px;min-height:40px;position:relative}
   html[data-schirm-postfach] .zentrale .zentrale-glied::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%);pointer-events:none}
 
   /* ---- barre du bas : une seule ligne, pastille compacte ---- */
-  html[data-schirm-postfach] nav.mobbar>button{height:54px;min-height:54px;padding:4px 2px;font-size:11px}
+  html[data-schirm-postfach] nav.mobbar>button{height:54px;min-height:54px;padding:4px 2px;font-size:var(--fs-xxs)}
   /* styles.js tient le libelle sur DEUX lignes ('-webkit-line-clamp:2' et une hauteur
      plancher de 2 em) : c'est la clause 270 ③, qui prefere une fin coupee a un mot coupe.
      Sur CET ecran seulement, la barre revient a une ligne — il faut donc defaire les deux,
      la hauteur plancher comme le clamp, sans quoi la boite garde ses 28 px. */
-  html[data-schirm-postfach] nav.mobbar>button>span{display:block;max-width:100%;font-size:11px;line-height:14px;
+  html[data-schirm-postfach] nav.mobbar>button>span{display:block;max-width:100%;font-size:var(--fs-xxs);line-height:14px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:1;min-height:0}
-  html[data-schirm-postfach] nav.mobbar .mobbar-n{font-size:10px;min-width:16px;height:16px;line-height:16px;padding:0 4px}
+  html[data-schirm-postfach] nav.mobbar .mobbar-n{font-size:var(--fs-3xs);min-width:16px;height:16px;line-height:16px;padding:0 4px}
 }
 /* sous 400 px le libellé long ne tient pas : la barre dit « Postfach » */
 @media (max-width:399px){
   html[data-schirm-postfach] nav.mobbar>button[data-anker="mobbar-postfach"]>span{font-size:0;line-height:14px}
-  html[data-schirm-postfach] nav.mobbar>button[data-anker="mobbar-postfach"]>span::after{content:"Postfach";font-size:11px;line-height:14px}
+  html[data-schirm-postfach] nav.mobbar>button[data-anker="mobbar-postfach"]>span::after{content:"Postfach";font-size:var(--fs-xxs);line-height:14px}
 }
 `;
 

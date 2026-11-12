@@ -111,7 +111,38 @@ function messen(rahmen) {
       if (r.right > pr.right + 0.5 || r.left < pr.left - 0.5) fautes.push({ regle: "contact-deborde", s: ".team-pill > " + sel(k), t: txt(k), mesure: `${Math.round(r.left)}–${Math.round(r.right)} hors ${Math.round(pr.left)}–${Math.round(pr.right)}` });
     }
   }
+  // 5. « Postfach herunterladen » : AA (4,5:1) ou un vrai etat desactive, avec sa raison.
+  const rgb = (v) => { const m = String(v).match(/[\d.]+/g); return m ? m.slice(0, 3).map(Number).concat(m[3] === undefined ? 1 : +m[3]) : null; };
+  const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const fond = (e) => { for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c && c[3] > 0.95) return c; } return [255, 255, 255, 1]; };
+  const kontrast = (e) => { const f = rgb(getComputedStyle(e).color); if (!f) return null; const a = lum(f), b = lum(fond(e)); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+  for (const e of document.querySelectorAll('[data-anker="postfach"] button, [data-anker="postfach"] a[href]')) {
+    if (!peint(e) || !/herunterladen|download/i.test(e.textContent || "")) continue;
+    const aus = e.disabled || e.getAttribute("aria-disabled") === "true";
+    if (aus) {                                   // un vrai etat desactive doit DIRE pourquoi
+      const raison = (e.getAttribute("title") || "") + (e.getAttribute("aria-label") || "") + (e.closest("*") ? (e.parentElement && e.parentElement.textContent) || "" : "");
+      if (raison.trim().length < 8) fautes.push({ regle: "desactive-sans-raison", s: sel(e), t: txt(e), mesure: "aucune raison lisible" });
+      continue;
+    }
+    const k = kontrast(e);
+    if (k !== null && k < 4.5) fautes.push({ regle: "contraste<AA", s: sel(e), t: txt(e), mesure: k.toFixed(2) + ":1" });
+  }
   return fautes;
+}
+
+/** Ce que la case a REELLEMENT eu sous la main. Sans ce compte, une regle qui ne
+ *  rencontre jamais sa cible passe « verte » sans avoir rien mesure. */
+function zaehlen() {
+  const n = (q) => document.querySelectorAll(q).length;
+  return {
+    teamPill: n('[data-anker="postfach"] .team-pill'),
+    kontaktAkt: n('[data-anker="postfach"] .team-pill .kontakt-akt > *'),
+    kfLtAkt: n('[data-anker="postfach"] .kf-lt-akt'),
+    zentraleGlied: n(".zentrale .zentrale-glied"),
+    mobbarKnopf: n("nav.mobbar > button"),
+    felder: n('[data-anker="postfach"] input:not([type=hidden]), [data-anker="postfach"] select'),
+    download: [...document.querySelectorAll('[data-anker="postfach"] button, [data-anker="postfach"] a[href]')].filter((e) => /herunterladen|download/i.test(e.textContent || "")).length,
+  };
 }
 
 const server = await createServer({ configFile: "vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
@@ -142,7 +173,8 @@ for (const theme of THEMES) {
       await page.evaluate((p) => { document.documentElement.dataset.m3Plafond = String(p); }, skala <= 100 ? 16 : 20);
       const fautes = await page.evaluate(messen, RAHMEN);
       const noeuds = await page.evaluate(() => document.querySelectorAll('[data-anker="postfach"] *').length);
-      resultat.cases.push({ breite, theme, skala, noeuds, fautes });
+      const vu = await page.evaluate(zaehlen);
+      resultat.cases.push({ breite, theme, skala, noeuds, vu, fautes });
       resultat.fautes += fautes.length;
       if (FOTOS) await page.screenshot({ path: path.join(FOTOS, `${breite}-${theme}-${skala}.png`) });
     }
@@ -154,8 +186,12 @@ const parRegle = {};
 for (const c of resultat.cases) for (const f of c.fautes) parRegle[f.regle] = (parRegle[f.regle] || 0) + 1;
 resultat.parRegle = parRegle;
 resultat.casesAvecFaute = resultat.cases.filter((c) => c.fautes.length).length;
+resultat.vuMin = {};
+for (const k of Object.keys(resultat.cases[0].vu)) resultat.vuMin[k] = Math.min(...resultat.cases.map((c) => c.vu[k]));
+resultat.jamaisVu = Object.keys(resultat.vuMin).filter((k) => resultat.vuMin[k] === 0);
 if (OUT) fs.writeFileSync(OUT, JSON.stringify(resultat, null, 1) + "\n");
 console.log(`banc postfach : ${resultat.cases.length} cases, ${resultat.casesAvecFaute} avec faute, ${resultat.fautes} fautes ${JSON.stringify(parRegle)}`);
+console.log(`vu par case (minimum) : ${JSON.stringify(resultat.vuMin)}${resultat.jamaisVu.length ? " — JAMAIS VU : " + resultat.jamaisVu.join(", ") : ""}`);
 globalThis.__M3_ERGEBNIS = { fremd: fremd.slice() };
 if (resultat.fautes) throw new Error(`BANC ROUGE : ${resultat.fautes} fautes sur ${resultat.casesAvecFaute}/${resultat.cases.length} cases — ${JSON.stringify(parRegle)}`);
 console.log("BANC VERT");

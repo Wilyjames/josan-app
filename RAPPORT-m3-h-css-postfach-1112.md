@@ -5,34 +5,32 @@
 
 ---
 
-## POINT D'ARRÊT (état au moment de ce commit)
+## POINT D'ARRÊT (lot terminé, banc vert)
 
-1. **Fait.** Le défaut est reproduit et mesuré : il n'apparaît qu'au cran de texte
-   125–130 % (l'échelle système d'Android), pas à 100 %. Un banc navigateur
+1. **Fait.** Défaut reproduit, mesuré, corrigé. Le banc navigateur
    (`src/__tests__/hotfix-postfach-1112/banc-postfach.mjs`, 16 cases :
-   360/390/412/480 px × clair/sombre × 100/130 %) était **ROUGE à 154 fautes**.
-   Un correctif CSS scopé (`src/modules/dateien/postfachTelefon.js`, feuille-chaîne
-   posée dans `<head>`, aucun chunk de plus) l'a ramené à **84**, puis à **18**.
-2. **Rouge restant : 18 fautes sur 3 cases / 16**, toutes dans la barre du bas, sur
-   deux boutons seulement (`mobbar-lage` et `mobbar-assistent`) :
-   `basbar-haute` 9 + `basbar-2-lignes` 9.
-3. **Cause connue, pas encore corrigée.** Ces 3 cases sont celles où l'écran ne
-   s'est PAS monté : un accent grave que j'avais écrit dans un commentaire
-   **à l'intérieur du gabarit de chaîne** fermait la chaîne, le module ne se
-   transformait plus (« Failed to fetch dynamically imported module :
-   BaustellenPostfach.jsx »), donc ni marqueur ni feuille. Les accents graves sont
-   retirés (eslint 0) ; le banc porte désormais une **garde de vérité** (règles
-   `ecran-absent`, `marqueur-absent`, `feuille-absente`) pour qu'un écran non monté
-   ne puisse plus rendre un banc VERT qui n'a rien mesuré.
-4. **Prochaine étape.** Rejouer le banc sur l'arbre réparé (il doit tomber à 0 ou
-   isoler un vrai reste), puis : pilule d'onglet compacte + dégradé de bord,
-   contraste AA de « Postfach herunterladen », essai unitaire de forme CSS,
-   captures avant/après, `npm run build` + compte de `dist/assets`, non-régression
-   de Wochenplan et Mehr.
-5. **Non mesuré à ce stade** : le compte `dist/assets` (budget ≤ 136, base 135) et
-   les lecteurs de non-régression. À faire avant le RENDU.
-
----
+   360/390/412/480 px × clair/sombre × texte 100/130 %) passe de
+   **154 fautes sur 16/16 cases** à **0 faute sur 0/16**.
+   Avant, par règle : `titre>20` 64, `basbar-haute` 36, `basbar-2-lignes` 36,
+   `kw>20` 8, `champ>44` 10.
+2. **Le banc ne peut plus passer à vide.** Une garde de vérité (`ecran-absent`,
+   `marqueur-absent`, `feuille-absente`) et un compte de ce que chaque case a eu
+   sous la main : 436 nœuds, `team-pill` ≥ 2, `kontakt-akt` ≥ 1, `kf-lt-akt` ≥ 3,
+   `zentrale-glied` ≥ 5, champs ≥ 6, bouton de téléchargement ≥ 1, boutons de la
+   barre du bas ≥ 3. `jamaisVu` est vide : **aucune règle n'est restée sans cible.**
+   (Je m'étais trompé plus tôt en annonçant `.team-pill` absente des données de
+   démonstration de ce profil : elle est bien là, et la ligne de contact est donc
+   mesurée pour de vrai, pas seulement par une recette de forme.)
+3. **Banc de forme** : `src/__tests__/hotfix-postfach-1112/forme-css.test.js`,
+   13 cas, mesure statique de la chaîne CSS (ni navigateur, ni base, ni réseau).
+   Vérifié par mutation : casser la redéfinition de `--fs-xl` et le défaitement du
+   clamp fait rougir exactement les cas ⑤ et ⑦, et eux seuls.
+4. **Chiffres de sortie.** `npm run build` code 0 ; `ls dist/assets | wc -l` = **135**
+   (base 135, budget ≤ 136) — **aucun chunk CSS de plus**, la feuille est une
+   chaîne posée dans `<head>`. `eslint` 0. `styles.js` 21440 lignes, `App.jsx`
+   22520, `src/lib/roles.js` inchangé : aucun des trois n'est touché.
+5. **Reste à l'appréciation de chef-css** : l'arbitrage du libellé de la barre du
+   bas (plus bas, « Arbitrage à signaler »). Rien d'autre n'est en suspens.
 
 ## Ce que le propriétaire a vu, et ce qui le cause
 
@@ -79,6 +77,38 @@ l'import, un `useEffect` qui pose la feuille et le marqueur, et la ligne de cont
 scindée en `.bp-name` + `.kontakt-akt` pour que le nom puisse s'élider.
 
 **Non touchés** : `App.jsx`, `roles.js`, `src/lib/**`, `styles.js`.
+
+## L'échelle n'est pas contournée, elle est recalibrée
+
+Premier jet : des tailles brutes en px. Le lecteur `design.schrift-einheitlich` l'a
+refusé, et il a raison — la maison n'autorise une taille brute que dans
+`src/styles/refonte/`. La feuille déclare donc **les paliers de `--fs-*`** pour
+l'écran et son cadre, puis n'écrit plus que `var(--fs-…)` :
+
+```
+--fs-3xs:10 --fs-xxs:11 --fs-xs:12 --fs-sm:13 --fs-md:15 --fs-lg:16
+--fs-xl:18 --fs-2xl:19 --fs-3xl:20 --fs-4xl:20 --fs-5xl:20
+```
+
+C'est exactement ce que fait `src/lib/ui-schrift.js` au cran téléphone, et c'est
+aussi ce qui permet de battre le style **en ligne** : `schriftAnwenden` pose les
+`--fs-*` en ligne sur la racine ; une redéfinition sur un ancêtre plus proche
+gagne pour tout son sous-arbre. La déclaration est posée sur l'écran, la barre du
+bas, le bandeau Ressort, la mainbar et le fil de navigation — **pas** sur la
+racine : le tiroir du menu latéral n'est pas de ce lot et garde sa densité.
+
+Le lecteur `design.klassen-existieren` lit une liste explicite de feuilles
+injectées ; `POSTFACH_TELEFON_CSS` y est ajoutée, comme `KME_CSS` et
+`MODUL_SUCHE_CSS` avant elle. C'est le seul fichier commun que ce lot touche.
+
+## Non-régression
+
+Rejoués verts : `gate-sweep` (+ clause-301, kommentar, schreibhuelle),
+`design.klassen-existieren`, `design.kein-backtick-in-styles`,
+`design.schrift-einheitlich`, `design.tap-profil-quelle`, `design.px-brut-profil`,
+`design.scroll-ueberall` — 130 cas, 0 rouge. Wochenplan et Mehr ne peuvent pas
+bouger : tout est derrière le marqueur `data-schirm-postfach`, que seul cet écran
+pose, et derrière `@media (max-width:480px)`.
 
 ## Arbitrage à signaler
 
