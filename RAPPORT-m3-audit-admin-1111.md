@@ -1,0 +1,176 @@
+# RAPPORT — M3.audit-admin · audit CSS COMPLET du profil Admin (Administrator)
+
+Branche : `m3/audit-admin-1111`, neuve depuis `origin/coord/train-ecrans-5` @8ccb1e3112.
+Poste : MESURE SEULE — aucune correction de source n'est produite ici.
+Sortie attendue : `docs/audit-css-1111/admin.json`, `docs/audit-css-1111/admin-RESUME.md`, ce rapport.
+
+## 1. Base d'audit
+
+`bash scripts/m3-css/audit-base.sh <worktree>` (outil partagé, pris sur `origin/m3/css-balayage-1111`) :
+worktree détaché sur prod 33 @8ccb1e3112 + fusion LOCALE, jamais poussée, des neuf têtes déjà livrées
+(W1 8af49d0499, W2 9e75e80e2f, W3 db0d002a68, W4b bb9e1ef710, W5c 5605cc3ba9, W7 8ea60c1142,
+W6 deb3c00c12, m3/has-invalidation 18f7bcfb60, ma-gold 7bbb5a99e1) + `PATCH-App.jsx-has-invalidation.diff`
+appliqué dans l'arbre, non commité.
+
+**Base d'audit obtenue : `0b8175ce32` + PATCH-App.jsx (arbre) ; `src/legacy/App.jsx` = 22 520 lignes.**
+Aucun conflit à la fusion. Les quatre outils (`sonde.mjs`, `messen.js`, `audit-json.mjs`, `foto.mjs`)
+sont copiés dans `scripts/m3-css/` du worktree, non commités, et `node_modules` y est un lien
+symbolique vers celui du clone.
+
+## 2. Matrice de l'audit
+
+| | |
+|---|---|
+| Largeurs | 320, 360, 390, 412, 768, 820, 1180, 1280, 1440, 1920 |
+| Thèmes | hell, dunkel (`localStorage "josan:anzeige" = {"theme":"dunkel"}`, posé par la sonde) |
+| Pointeur | tactile simulé (`hasTouch`, `pointer:coarse`) ≤ 1180 px, souris au-delà |
+| Écrans | 67 entrées du menu latéral du profil Administrator |
+| Onglets | tous les `[role="tab"]` internes de chaque écran (`--onglets`), case « écran›onglet » |
+| Modales | les voiles principaux, case « écran⧉modale » (pilote dédié, § 5) |
+| Profil | Administrator, choisi sur `/?dev=dispo&welt=komm` |
+
+Les 67 écrans, relevés **dans le code** (`NAVG`, `src/legacy/App.jsx` l. 3426 sq.) et confirmés par le
+menu latéral à l'écran, par groupe de menu :
+
+- **SMART** — lage, assistent, entscheidungen
+- **GESCHÄFTSFÜHRUNG** — gfcockpit, berichte
+- **KOORDINATION** — koord, todosall, ziele, ueberwachung
+- **STEUERUNG** — cockpit, monat, finanzen
+- **STATISTIK** — rentab, statzuord, statkosten, defizit
+- **PLANUNG** — plan, quartal, bilanz, postfach, datencenter, ln, notation
+- **MATERIAL** — material, matverfolgung · **KRAFTSTOFF** — fuel
+- **KOMMUNIKATION** — showroom, wa, unbest, durchfuehrung, antr, abwesenheiten
+- **MEINE AUFGABEN** — todos
+- **UNTERKUNFT & FAHRTEN** — unterkunft, fahrgemeinschaft
+- **FUHRPARK** — fzliste, fzzuord, fzprotokoll, fzpostfach, fzfuehrerschein, fzadac, fzwartung,
+  fzereignis, fzfahrten, fzversicherung, fzkosten
+- **PERSONAL & KOSTEN** — dokumente, schulungen, urlaubverw, bestaetigungen, kosten, psakleidung, medizinisch
+- **LOHN** — lohnauto, lohn, lohnmonat, loehne
+- **VERWALTUNG** — speicher, stamm · **PROJEKTMANAGEMENT** — projekte
+- **QUALITÄT** — qmcockpit, abweichungen, auditmappe
+- **PROTOKOLL** — dokumentation, verlauf · **SYSTEM** — diagnose · **TEAM** — konto
+
+## 3. Règle de confinement du navigateur (DEMANDE M3 …1k45 + ordre A …bg3j)
+
+Trois points, posés ici à la demande du chef de lot :
+
+1. **Clés Supabase bidon avant vite.** La machine porte les VRAIES clés dans son environnement
+   (`VITE_SUPABASE_URL_PRODUKTION`, `VITE_SUPABASE_URL_STAGING`, `VITE_SUPABASE_KEY_PRODUKTION`,
+   `VITE_SUPABASE_KEY_STAGING`, `SUPABASE_ACCESS_TOKEN` — noms seuls, jamais les valeurs), et
+   `src/supabase.js` retombe sur une adresse de prod cuite quand seule `VITE_SUPABASE_URL` est posée.
+   La sonde @444a8ce680 force donc les sept variables à `http://127.0.0.1:9` / `bidon` AVANT
+   `createServer`, retire le jeton d'accès, et s'arrête (code 3) si vite a lu une vraie adresse.
+   Première ligne attendue : « clés bidon vérifiées ».
+2. **Tout autre processus** (pilote de modales, `foto.mjs`, vitest, build) se lance sous la même
+   enveloppe : `env -u SUPABASE_ACCESS_TOKEN VITE_SUPABASE_URL_PRODUKTION=http://127.0.0.1:9
+   VITE_SUPABASE_URL_STAGING=http://127.0.0.1:9 VITE_SUPABASE_URL=http://127.0.0.1:9
+   VITE_SUPABASE_KEY_PRODUKTION=bidon VITE_SUPABASE_KEY_STAGING=bidon VITE_SUPABASE_KEY=bidon
+   VITE_SUPABASE_ANON_KEY=bidon <commande>`. Dans Playwright, DEUX gardes : `page.route` qui
+   `abort()` tout ce qui n'est pas `127.0.0.1` / `data:` / `blob:`, ET `ctx.routeWebSocket` qui
+   `connectToServer()` pour `127.0.0.1`/`localhost` et `close()` partout ailleurs — `page.route`
+   ne voit PAS les WebSocket, c'est par là qu'un realtime de prod s'était ouvert.
+3. **Jamais de `dist/` servi** (`vite preview` interdit), jamais un domaine de prod ou de staging.
+   Local seulement, vite DEV sur 127.0.0.1, port éphémère, HMR coupé.
+
+Le dernier décompte de la sonde (« requêtes hors 127.0.0.1 : N (dont WebSocket : N) ») doit valoir
+**0 (dont WebSocket : 0)** et figurera dans le RENDU.
+
+## 4. Ce qui a tourné, et l'arrêt
+
+| Quand (UTC) | Quoi | Issue |
+|---|---|---|
+| 06:22:22Z → 06:23:00Z | `lister.mjs` (recensement des écrans du menu, 1 page, 1440 px, thème clair) | sorti seul |
+| 06:23:00Z → 06:23:51Z | sonde @65da4a581d, passe complète lancée | **tuée** (DEMANDE M3 …1k45) |
+| 06:25:15Z → 06:29:55Z | sonde @444a8ce680, passe complète relancée sous enveloppe de clés bidon | **tuée** (ordre A …bg3j) |
+
+Les deux premiers lancements n'assainissaient pas l'environnement : vite y a lu les vraies variables.
+Le blindage réseau du navigateur (`page.route` + `ctx.routeWebSocket`) était en place dans les deux,
+et aucune requête ni aucun WebSocket n'a pu sortir vers autre chose que 127.0.0.1 côté navigateur ;
+ce que je ne peux pas affirmer, c'est que le process vite lui-même (hors Playwright) n'ait rien ouvert.
+Signalé au chef à 06:24Z, heures et commandes comprises, sans aucune clé.
+
+Le troisième lancement tournait, lui, sous clés bidon : le journal vite répétait
+`[realtime] app_state_rt : Kanal abgewiesen (TIMED_OUT)` — la preuve que le realtime tapait sur
+`127.0.0.1:9` (port fermé) et non sur la prod.
+
+**Arrêt complet à 2026-11-12T06:29:55Z.** `ps -eo pid,args | grep -E "vitest|chrom|vite|playwright"`
+rend une sortie VIDE, vérifiée deux fois. `pkill` est refusé par le classifieur du bac à sable de
+cette session ; l'arbre de processus a été tué par l'outil de tâche de fond du harnais (TaskStop),
+ce que le `ps` vide confirme.
+
+## 5. Modales et tiroirs principaux du profil Admin (relevés dans le CODE)
+
+Liste de travail, établie sans navigateur par lecture des sources de la base d'audit. Chaque voile
+sera mesuré aux 10 largeurs × 2 thèmes et écrit dans le même `.jsonl` sous `view = "<écran>⧉<modale>"`.
+
+| # | Écran | Voile | Source |
+|---|---|---|---|
+| 1 | plan | Schicht-Detail (`plan.schicht-detail`) | `src/legacy/App.jsx` l. 12237 |
+| 2 | plan | Tag duplizieren (`wochenplan.duplizieren-bogen`) | `src/legacy/App.jsx` l. 12096 |
+| 3 | plan | Sollbesetzung (`wochenplan.soll-bogen`) | `src/legacy/App.jsx` l. 11960 |
+| 4 | plan | Änderungen übertragen (`kasten.uebertragen-bogen`) | `src/legacy/App.jsx` l. 12028 |
+| 5 | fzliste | Fahrzeug-Bereich (détail / création) | `src/modules/fuhrpark/components/FuhrparkBereich.jsx` |
+| 6 | fzprotokoll | Übergabe-Protokoll | `src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx` |
+| 7 | material | Material-Aktion | `src/modules/material/components/MaterialAktionSheet.jsx` |
+| 8 | datencenter | Dokument-Ansicht + Prüf-Dialog | `src/modules/datencenter/components/{DatencenterView,DokumentPruefDialog}.jsx` |
+| 9 | postfach | Datei-Vorschau du Baustellen-Postfach | `src/modules/dateien/components/BaustellenPostfach.jsx` |
+| 10 | showroom | Team-Gruppen | `src/modules/chat/components/TeamGruppen.jsx` |
+| 11 | konto | Passwort ändern | `src/legacy/App.jsx` l. 3607 |
+| 12 | (tous) | Recherche globale · Bestätigen (confirmation) | `src/components/{GlobalSearch,Bestaetigen}.jsx` |
+
+Le pilote (`pilote-modales.mjs`, non commité, code donné au § 7) a deux modes : `--decouvrir`, qui
+clique les ouvreurs visibles d'un écran et retient ceux qui font apparaître un voile
+(`.modal-bg,[role="dialog"],[aria-modal="true"],.k2-modal,.datei-vorschau-bg,.phc-voile,.kmo-voile,
+.pa2-schleier,.tut-schleier` — la barre latérale mobile `.side-ov` n'en est pas un), et `--mesurer`,
+qui rouvre chaque cible et appelle la MÊME fonction `messen` que la sonde, au même format de ligne.
+
+## 6. Correction de sonde proposée (bug prouvé)
+
+**Symptôme** : 20 cases perdues sur 20 mesurées, toutes `lage›Ohne Datum14` → `onglet introuvable`
+(10 largeurs × 2 thèmes).
+**Cause** : la sonde recense les onglets par leur texte (`« Ohne Datum14 »`), puis revient sur l'écran
+et cherche ce texte à l'identique. Le libellé porte un COMPTEUR, qui a changé entre-temps : plus
+aucun onglet ne correspond. Tout onglet à compteur est donc perdu, sur tous les profils.
+**Correctif** : retenir AUSSI le rang de l'onglet au recensement ; à la reprise, chercher le libellé
+exact, puis le libellé privé de ses chiffres de fin, puis retomber sur le rang. Le nom de la case
+reste le libellé d'origine, donc la sortie ne bouge pas. Le diff exact part au chef dans le RENDU.
+
+## 7. POINT D'ARRÊT
+
+**En attente du feu vert navigateur** (garde d'A.chef-lib + feu vert de M3). Rien ne tourne.
+
+Fait :
+- branche `m3/audit-admin-1111` créée depuis 8ccb1e3112 ;
+- base d'audit montée et vérifiée (`0b8175ce32` + PATCH-App.jsx, App.jsx 22 520 l.) ;
+- outils partagés pris (sonde @444a8ce680, `messen.js`, `audit-json.mjs`, `foto.mjs`) ;
+- pilote de modales écrit et relu, avec clés bidon + `page.route` + `ctx.routeWebSocket` ;
+- script de masquage écrit (§ 8) ; liste des 67 écrans et des 12 voiles établie depuis le code ;
+- correctif de sonde identifié et prêt.
+
+Mesure partielle conservée hors dépôt (scratchpad) : **962 lignes, 72 écrans/onglets, 20 cases en
+erreur** — issue de la passe tuée à 06:29:55Z. Elle ne sera PAS versée telle quelle : la passe
+repartira de zéro au feu vert, sur le même `.jsonl` (la dernière mesure d'une case gagne).
+
+À faire au feu vert, dans l'ordre :
+1. relancer la sonde complète (67 écrans × 10 largeurs × 2 thèmes × onglets), vérifier
+   « clés bidon vérifiées » en première ligne et « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) »
+   en dernière ;
+2. rejouer par `--views` les cases en erreur, sonde corrigée (§ 6), jusqu'à 0 erreur et 0 manquante ;
+3. passer le pilote de modales : `--decouvrir`, puis `--mesurer` sur les 12 voiles du § 5 ;
+4. `audit-json.mjs admin docs/audit-css-1111/admin.json <jsonl>` ;
+5. masquer (§ 8), vérifier par `grep`, écrire `admin-RESUME.md`, vérifier à l'œil les 10 défauts les
+   plus répandus (photo), marquer les faux positifs ;
+6. RENDU au chef.
+
+## 8. Masquage avant commit (règle permanente)
+
+Aucun nom de personne, aucune donnée de paie dans le dépôt. Le `.json` ne garde que sélecteurs et
+mesures chiffrées ; les TEXTES relevés par la sonde passent par `masquer.mjs` (non commité) :
+
+- écrans de paie `lohn`, `lohnauto`, `lohnmonat`, `loehne` et leurs onglets (`›`) et modales (`⧉`) :
+  **tout** texte entre « … » d'une mesure devient « [masqué] », sans exception ;
+- partout ailleurs : les noms de personnes du monde de démonstration, les formes « Hr./Fr. <nom> »,
+  les numéros de téléphone, les adresses e-mail et les IBAN deviennent « [masqué] » ;
+- un nom d'écran ou d'onglet qui porterait un nom de personne est renommé de la même façon.
+
+Contrôle par `grep` sur le `.json` avant tout `git add`, résultat consigné dans le RENDU.
