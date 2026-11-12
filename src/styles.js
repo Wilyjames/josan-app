@@ -4880,7 +4880,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    ambre, comme tout ce qui attend un geste (a9-r22 : aucune boîte rouge sur
    l'écran du rapprochement — le module signale, il ne tranche pas). */
 .fuss-warte-halt{color:${C.amber}}
-.fuss-fremd{margin:4px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,var(--tx-muted) 16%,transparent);opacity:.9}
+.fuss-fremd{margin:4px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--flaeche-tief);opacity:.9}
 .fuss-konto{font-family:var(--jf-mono);font-size:var(--fs-3xs);opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* ---- 04.09.2026 (05 h 40), session — classes rendues par les constructeurs de la ronde 7 (css_manquant) ---- */
 .kf-revision{width:100%;flex-basis:100%;margin-top:6px}
