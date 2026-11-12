@@ -46,13 +46,19 @@ import { execSync } from "node:child_process";
 const ROOT = process.cwd();
 const DIST = path.join(os.tmpdir(), "dispoteam-p047-team-dist");
 const FAKE = "https://bank.supabase.co";
-const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
+// 12.11.2026 (M1.ba-02) : plus jamais le Chromium COMPLET (39 sorties vers Google sous le piège
+// de M2) — seul le headless-shell par défaut de Playwright ; la garde @6dfaaf9adb (setupFiles) l'enveloppe.
 let browser = null, server = null, db = null, KONTEN = null, PASSWORT = null, PgRest = null, APP = "", grund = "";
 
 async function bauen() {
-  if (fs.existsSync(path.join(DIST, "index.html"))) return;
+  //  M1.ba-02 (12.11, alerte d'A 06:04Z) : un dist n'est réutilisé que s'il a été bâti ICI, sans les
+  //  variables Supabase du conteneur (marque ci-dessous) ; sinon on le jette et on rebâtit.
+  const MARKE = path.join(DIST, ".bank-ohne-container-env");
+  if (fs.existsSync(path.join(DIST, "index.html")) && fs.existsSync(MARKE)) return;
+  fs.rmSync(DIST, { recursive: true, force: true });
   execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
-    env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$/.test(k))), VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
+    env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$|^VITE_SUPABASE_/.test(k))), VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });   // les 4 VITE_SUPABASE_* du conteneur sont retirées ; seul le faux hôte entre
+  fs.writeFileSync(MARKE, "bâti sans les VITE_SUPABASE_* du conteneur\n");
 }
 
 async function sitzung(drole) {
@@ -88,6 +94,14 @@ async function teamOeffnen(page) {
   await page.locator("nav :text-is('Kommunikation'):visible").first().click();
   await page.waitForTimeout(1200);
   await page.locator(":text-is('Team'):visible").first().click();
+  //  RÉÉCRITURE DÉCLARÉE (M1.ba-02, 12.11) : depuis le hotfix 88504a86bd (ordre de Wilfrid, 11.11),
+  //  CHAQUE ouverture de Team au bureau replie la barre de rubriques (kommAnsicht.js kopfZuStart ;
+  //  kommRahmen.css §46 masque #rail quand data-kopf="zu"). Le parcours fait donc ce que fait
+  //  l'homme : il la rouvre avec « Bereiche einblenden », puis continue. Aucune assertion ne change.
+  await page.waitForSelector('#app[data-kopf]', { state: "attached", timeout: 30000 });
+  if (await page.locator('#app[data-kopf="zu"]').count()) {
+    await page.locator('button[aria-controls="rail km-kopf"][aria-expanded="false"]:visible').first().click();
+  }
   await page.waitForSelector('[data-anker="team.rail.chats"]', { timeout: 30000 });
   await page.waitForTimeout(2000);
 }
@@ -98,7 +112,6 @@ async function kvSetzen(key, wert) {
 }
 
 beforeAll(async () => {
-  if (!CHROME) { grund = "kein Chromium im Container"; return; }
   await bauen();
   ({ KONTEN, PASSWORT } = await import("../../../../scripts/r33/boot-bank/welt.mjs"));
   ({ PgRest } = await import("../../../../scripts/r33/boot-bank/pgrest.mjs"));
@@ -115,7 +128,7 @@ beforeAll(async () => {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   APP = `http://bank.staging.localhost:${server.address().port}/`;
   const { chromium } = await import("playwright");
-  browser = await chromium.launch({ executablePath: CHROME, args: ["--headless", "--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
+  browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 }, 300000);
 
 afterAll(async () => { if (browser) await browser.close(); if (server) server.close(); if (db) await db.close().catch(() => {}); });

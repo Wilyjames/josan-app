@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-12T06:53:19.306Z",
+ "erzeugtAm": "2026-11-12T12:55:35.920Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7895
+   "gestes": 7908
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 5118,
+  "liens": 5137,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7895,
-  "gestesPorteurs": 5862,
-  "liensOuverts": 5118,
-  "liensFermes": 932,
+  "gestes": 7908,
+  "gestesPorteurs": 5875,
+  "liensOuverts": 5137,
+  "liensFermes": 935,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 583,
+  "portesEcriture": 585,
   "chaines": 17,
   "portesCiteesInconnues": 53,
-  "lectures": 13884,
+  "lectures": 13902,
   "ancresIntrouvables": 215
  },
  "parJour": {
@@ -2995,6 +2995,39 @@
      ]
     },
     {
+     "id": "2026-11-26|gf|veraltet|materialRepository.verlustFeststellen#kontrolle",
+     "tor": "materialRepository.verlustFeststellen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:materialRepository.verlustFeststellen>kv:state:eventlog",
+      "lien:materialRepository.verlustFeststellen>kv:state:material",
+      "lien:materialRepository.verlustFeststellen>kv:state:notifv2",
+      "lien:materialRepository.verlustFeststellen>lokal:josan.glocke.warteschlange",
+      "lien:materialRepository.verlustFeststellen>lokal:verlauf:offen",
+      "lien:materialRepository.verlustFeststellen>tabelle:app_state",
+      "lien:materialRepository.verlustFeststellen>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verlustFeststellen>tabelle:notifications",
+      "lien:materialRepository.verlustFeststellen>tabelle:papierkorb",
+      "lien:materialRepository.verlustFeststellen>tabelle:rechte_katalog",
+      "lien:materialRepository.verlustFeststellen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|materialRepository.verlustNachtraeglichStornieren#kontrolle",
+     "tor": "materialRepository.verlustNachtraeglichStornieren",
+     "akteur": "gf",
+     "deckt": [
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:eventlog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:material",
+      "lien:materialRepository.verlustNachtraeglichStornieren>lokal:verlauf:offen",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-26|gf|veraltet|notationRepository.bewertungEinmalig#kontrolle",
      "tor": "notationRepository.bewertungEinmalig",
      "akteur": "gf",
@@ -5727,6 +5760,54 @@
      ]
     },
     {
+     "id": "2026-11-26|material|ohne-grund|materialRepository.verlustFeststellen#kontrolle",
+     "tor": "materialRepository.verlustFeststellen",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.verlustFeststellen>kv:state:eventlog",
+      "lien:materialRepository.verlustFeststellen>kv:state:material",
+      "lien:materialRepository.verlustFeststellen>kv:state:notifv2",
+      "lien:materialRepository.verlustFeststellen>lokal:josan.glocke.warteschlange",
+      "lien:materialRepository.verlustFeststellen>lokal:verlauf:offen",
+      "lien:materialRepository.verlustFeststellen>tabelle:app_state",
+      "lien:materialRepository.verlustFeststellen>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verlustFeststellen>tabelle:notifications",
+      "lien:materialRepository.verlustFeststellen>tabelle:papierkorb",
+      "lien:materialRepository.verlustFeststellen>tabelle:rechte_katalog",
+      "lien:materialRepository.verlustFeststellen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|material|ohne-grund|materialRepository.verlustNachtraeglichStornieren#kontrolle",
+     "tor": "materialRepository.verlustNachtraeglichStornieren",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:eventlog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:material",
+      "lien:materialRepository.verlustNachtraeglichStornieren>lokal:verlauf:offen",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|material|ohne-r0|materialRepository.verlustNachtraeglichStornieren#kontrolle",
+     "tor": "materialRepository.verlustNachtraeglichStornieren",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:eventlog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:material",
+      "lien:materialRepository.verlustNachtraeglichStornieren>lokal:verlauf:offen",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-26|material|passage|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
      "tor": "baustellenQrRepository.baustellenQrEntziehen",
      "akteur": "material",
@@ -5912,6 +5993,39 @@
       "lien:materialRepository.verlustBuchen>tabelle:papierkorb",
       "lien:materialRepository.verlustBuchen>tabelle:rechte_katalog",
       "lien:materialRepository.verlustBuchen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|material|passage|materialRepository.verlustFeststellen#kontrolle",
+     "tor": "materialRepository.verlustFeststellen",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.verlustFeststellen>kv:state:eventlog",
+      "lien:materialRepository.verlustFeststellen>kv:state:material",
+      "lien:materialRepository.verlustFeststellen>kv:state:notifv2",
+      "lien:materialRepository.verlustFeststellen>lokal:josan.glocke.warteschlange",
+      "lien:materialRepository.verlustFeststellen>lokal:verlauf:offen",
+      "lien:materialRepository.verlustFeststellen>tabelle:app_state",
+      "lien:materialRepository.verlustFeststellen>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verlustFeststellen>tabelle:notifications",
+      "lien:materialRepository.verlustFeststellen>tabelle:papierkorb",
+      "lien:materialRepository.verlustFeststellen>tabelle:rechte_katalog",
+      "lien:materialRepository.verlustFeststellen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|material|passage|materialRepository.verlustNachtraeglichStornieren#kontrolle",
+     "tor": "materialRepository.verlustNachtraeglichStornieren",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:eventlog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:material",
+      "lien:materialRepository.verlustNachtraeglichStornieren>lokal:verlauf:offen",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions"
      ]
     },
     {
@@ -9405,6 +9519,39 @@
       "lien:materialRepository.verlustBuchen>tabelle:papierkorb",
       "lien:materialRepository.verlustBuchen>tabelle:rechte_katalog",
       "lien:materialRepository.verlustBuchen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.verlustFeststellen#kontrolle",
+     "tor": "materialRepository.verlustFeststellen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:materialRepository.verlustFeststellen>kv:state:eventlog",
+      "lien:materialRepository.verlustFeststellen>kv:state:material",
+      "lien:materialRepository.verlustFeststellen>kv:state:notifv2",
+      "lien:materialRepository.verlustFeststellen>lokal:josan.glocke.warteschlange",
+      "lien:materialRepository.verlustFeststellen>lokal:verlauf:offen",
+      "lien:materialRepository.verlustFeststellen>tabelle:app_state",
+      "lien:materialRepository.verlustFeststellen>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verlustFeststellen>tabelle:notifications",
+      "lien:materialRepository.verlustFeststellen>tabelle:papierkorb",
+      "lien:materialRepository.verlustFeststellen>tabelle:rechte_katalog",
+      "lien:materialRepository.verlustFeststellen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.verlustNachtraeglichStornieren#kontrolle",
+     "tor": "materialRepository.verlustNachtraeglichStornieren",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:eventlog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:material",
+      "lien:materialRepository.verlustNachtraeglichStornieren>lokal:verlauf:offen",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions"
      ]
     },
     {
@@ -15456,6 +15603,25 @@
     "materialRepository.verlustBuchen>tabelle:papierkorb",
     "materialRepository.verlustBuchen>tabelle:rechte_katalog",
     "materialRepository.verlustBuchen>tabelle:role_permissions",
+    "materialRepository.verlustFeststellen>kv:state:eventlog",
+    "materialRepository.verlustFeststellen>kv:state:material",
+    "materialRepository.verlustFeststellen>kv:state:notifv2",
+    "materialRepository.verlustFeststellen>lokal:josan.glocke.warteschlange",
+    "materialRepository.verlustFeststellen>lokal:verlauf:offen",
+    "materialRepository.verlustFeststellen>tabelle:app_state",
+    "materialRepository.verlustFeststellen>tabelle:kv_dateien_stand",
+    "materialRepository.verlustFeststellen>tabelle:notifications",
+    "materialRepository.verlustFeststellen>tabelle:papierkorb",
+    "materialRepository.verlustFeststellen>tabelle:rechte_katalog",
+    "materialRepository.verlustFeststellen>tabelle:role_permissions",
+    "materialRepository.verlustNachtraeglichStornieren>kv:state:eventlog",
+    "materialRepository.verlustNachtraeglichStornieren>kv:state:material",
+    "materialRepository.verlustNachtraeglichStornieren>lokal:verlauf:offen",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions",
     "nichtkonformitaetenRepository.schliessen>kv:state:eventlog",
     "nichtkonformitaetenRepository.schliessen>kv:state:nichtkonformitaeten",
     "nichtkonformitaetenRepository.schliessen>kv:state:notifv2",
@@ -54066,6 +54232,39 @@
      ]
     },
     {
+     "id": "2026-11-30|material|recht-entzogen|materialRepository.verlustFeststellen#kontrolle",
+     "tor": "materialRepository.verlustFeststellen",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.verlustFeststellen>kv:state:eventlog",
+      "lien:materialRepository.verlustFeststellen>kv:state:material",
+      "lien:materialRepository.verlustFeststellen>kv:state:notifv2",
+      "lien:materialRepository.verlustFeststellen>lokal:josan.glocke.warteschlange",
+      "lien:materialRepository.verlustFeststellen>lokal:verlauf:offen",
+      "lien:materialRepository.verlustFeststellen>tabelle:app_state",
+      "lien:materialRepository.verlustFeststellen>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verlustFeststellen>tabelle:notifications",
+      "lien:materialRepository.verlustFeststellen>tabelle:papierkorb",
+      "lien:materialRepository.verlustFeststellen>tabelle:rechte_katalog",
+      "lien:materialRepository.verlustFeststellen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|material|recht-entzogen|materialRepository.verlustNachtraeglichStornieren#kontrolle",
+     "tor": "materialRepository.verlustNachtraeglichStornieren",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:eventlog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:material",
+      "lien:materialRepository.verlustNachtraeglichStornieren>lokal:verlauf:offen",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-30|material|recht-entzogen|materialRepository.vorschlagEntscheiden#kontrolle",
      "tor": "materialRepository.vorschlagEntscheiden",
      "akteur": "material",
@@ -60944,6 +61143,25 @@
     "materialRepository.verlustBuchen>tabelle:papierkorb",
     "materialRepository.verlustBuchen>tabelle:rechte_katalog",
     "materialRepository.verlustBuchen>tabelle:role_permissions",
+    "materialRepository.verlustFeststellen>kv:state:eventlog",
+    "materialRepository.verlustFeststellen>kv:state:material",
+    "materialRepository.verlustFeststellen>kv:state:notifv2",
+    "materialRepository.verlustFeststellen>lokal:josan.glocke.warteschlange",
+    "materialRepository.verlustFeststellen>lokal:verlauf:offen",
+    "materialRepository.verlustFeststellen>tabelle:app_state",
+    "materialRepository.verlustFeststellen>tabelle:kv_dateien_stand",
+    "materialRepository.verlustFeststellen>tabelle:notifications",
+    "materialRepository.verlustFeststellen>tabelle:papierkorb",
+    "materialRepository.verlustFeststellen>tabelle:rechte_katalog",
+    "materialRepository.verlustFeststellen>tabelle:role_permissions",
+    "materialRepository.verlustNachtraeglichStornieren>kv:state:eventlog",
+    "materialRepository.verlustNachtraeglichStornieren>kv:state:material",
+    "materialRepository.verlustNachtraeglichStornieren>lokal:verlauf:offen",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions",
     "materialRepository.vorschlagEntscheiden>kv:state:eventlog",
     "materialRepository.vorschlagEntscheiden>kv:state:material",
     "materialRepository.vorschlagEntscheiden>kv:state:notifv2",
@@ -67063,6 +67281,8 @@
       "lien:materialRepository.verbrauchZuruecknehmen>kv:state:material",
       "lien:materialRepository.verbrauchsartSetzen>kv:state:material",
       "lien:materialRepository.verlustBuchen>kv:state:material",
+      "lien:materialRepository.verlustFeststellen>kv:state:material",
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:material",
       "lien:materialRepository.vorschlagEntscheiden>kv:state:material",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:material"
      ]
@@ -67359,6 +67579,7 @@
       "lien:materialRepository.verbrauchBuchen>kv:state:notifv2",
       "lien:materialRepository.verbrauchZuruecknehmen>kv:state:notifv2",
       "lien:materialRepository.verlustBuchen>kv:state:notifv2",
+      "lien:materialRepository.verlustFeststellen>kv:state:notifv2",
       "lien:materialRepository.vorschlagEntscheiden>kv:state:notifv2",
       "lien:nichtkonformitaetenRepository.bewerten>kv:state:notifv2",
       "lien:nichtkonformitaetenRepository.erfassen>kv:state:notifv2",
@@ -67668,6 +67889,7 @@
       "lien:materialRepository.verbrauchBuchen>kv:state:notifv2",
       "lien:materialRepository.verbrauchZuruecknehmen>kv:state:notifv2",
       "lien:materialRepository.verlustBuchen>kv:state:notifv2",
+      "lien:materialRepository.verlustFeststellen>kv:state:notifv2",
       "lien:materialRepository.vorschlagEntscheiden>kv:state:notifv2",
       "lien:nichtkonformitaetenRepository.bewerten>kv:state:notifv2",
       "lien:nichtkonformitaetenRepository.erfassen>kv:state:notifv2",
@@ -70995,6 +71217,9 @@
     "materialRepository.verbrauchsartSetzen>kv:state:material",
     "materialRepository.verlustBuchen>kv:state:material",
     "materialRepository.verlustBuchen>kv:state:notifv2",
+    "materialRepository.verlustFeststellen>kv:state:material",
+    "materialRepository.verlustFeststellen>kv:state:notifv2",
+    "materialRepository.verlustNachtraeglichStornieren>kv:state:material",
     "materialRepository.vorschlagEntscheiden>kv:state:material",
     "materialRepository.vorschlagEntscheiden>kv:state:notifv2",
     "nichtkonformitaetenRepository.bewerten>kv:state:nichtkonformitaeten",
@@ -75067,6 +75292,39 @@
       "lien:materialRepository.verbrauchZuruecknehmen>tabelle:papierkorb",
       "lien:materialRepository.verbrauchZuruecknehmen>tabelle:rechte_katalog",
       "lien:materialRepository.verbrauchZuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|material|monat-zu|materialRepository.verlustFeststellen#kontrolle",
+     "tor": "materialRepository.verlustFeststellen",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.verlustFeststellen>kv:state:eventlog",
+      "lien:materialRepository.verlustFeststellen>kv:state:material",
+      "lien:materialRepository.verlustFeststellen>kv:state:notifv2",
+      "lien:materialRepository.verlustFeststellen>lokal:josan.glocke.warteschlange",
+      "lien:materialRepository.verlustFeststellen>lokal:verlauf:offen",
+      "lien:materialRepository.verlustFeststellen>tabelle:app_state",
+      "lien:materialRepository.verlustFeststellen>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verlustFeststellen>tabelle:notifications",
+      "lien:materialRepository.verlustFeststellen>tabelle:papierkorb",
+      "lien:materialRepository.verlustFeststellen>tabelle:rechte_katalog",
+      "lien:materialRepository.verlustFeststellen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|material|monat-zu|materialRepository.verlustNachtraeglichStornieren#kontrolle",
+     "tor": "materialRepository.verlustNachtraeglichStornieren",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:eventlog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>kv:state:material",
+      "lien:materialRepository.verlustNachtraeglichStornieren>lokal:verlauf:offen",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+      "lien:materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions"
      ]
     },
     {
@@ -80287,6 +80545,25 @@
     "materialRepository.verlustBuchen>tabelle:papierkorb",
     "materialRepository.verlustBuchen>tabelle:rechte_katalog",
     "materialRepository.verlustBuchen>tabelle:role_permissions",
+    "materialRepository.verlustFeststellen>kv:state:eventlog",
+    "materialRepository.verlustFeststellen>kv:state:material",
+    "materialRepository.verlustFeststellen>kv:state:notifv2",
+    "materialRepository.verlustFeststellen>lokal:josan.glocke.warteschlange",
+    "materialRepository.verlustFeststellen>lokal:verlauf:offen",
+    "materialRepository.verlustFeststellen>tabelle:app_state",
+    "materialRepository.verlustFeststellen>tabelle:kv_dateien_stand",
+    "materialRepository.verlustFeststellen>tabelle:notifications",
+    "materialRepository.verlustFeststellen>tabelle:papierkorb",
+    "materialRepository.verlustFeststellen>tabelle:rechte_katalog",
+    "materialRepository.verlustFeststellen>tabelle:role_permissions",
+    "materialRepository.verlustNachtraeglichStornieren>kv:state:eventlog",
+    "materialRepository.verlustNachtraeglichStornieren>kv:state:material",
+    "materialRepository.verlustNachtraeglichStornieren>lokal:verlauf:offen",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions",
     "nichtkonformitaetenRepository.erklaerungAnfordern>kv:state:eventlog",
     "nichtkonformitaetenRepository.erklaerungAnfordern>kv:state:nichtkonformitaeten",
     "nichtkonformitaetenRepository.erklaerungAnfordern>kv:state:notifv2",
@@ -120785,7 +121062,7 @@
    "definiEn": [
     "src/modules/chat/repository.js:599",
     "src/modules/chat/repository.js:897",
-    "src/modules/chat/repository.js:1465"
+    "src/modules/chat/repository.js:1464"
    ],
    "appelleRpc": [
     "direkt_konversation_oeffnen"
@@ -122347,6 +122624,16 @@
     "materialRepository.verlustBuchen>tabelle:papierkorb",
     "materialRepository.verlustBuchen>tabelle:rechte_katalog",
     "materialRepository.verlustBuchen>tabelle:role_permissions",
+    "materialRepository.verlustFeststellen>tabelle:app_state",
+    "materialRepository.verlustFeststellen>tabelle:kv_dateien_stand",
+    "materialRepository.verlustFeststellen>tabelle:papierkorb",
+    "materialRepository.verlustFeststellen>tabelle:rechte_katalog",
+    "materialRepository.verlustFeststellen>tabelle:role_permissions",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions",
     "materialRepository.vorschlagEntscheiden>tabelle:app_state",
     "materialRepository.vorschlagEntscheiden>tabelle:kv_dateien_stand",
     "materialRepository.vorschlagEntscheiden>tabelle:papierkorb",
@@ -123329,14 +123616,14 @@
    "parCeQuElleAppelle": [
     "abwesenheitAm",
     "abwesenheitInKraft",
-    "betroffeneFunktionen",
-    "dokumentPruefung",
-    "dokumentRegel",
     "funktionenVon",
     "imZeitraum",
     "isoVon",
-    "istVoraussetzung",
-    "maPlanbar"
+    "maSuchen",
+    "mitStandardFunktion",
+    "nachtEndeAn",
+    "sch.get",
+    "schalterAn"
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
@@ -125350,6 +125637,16 @@
     "materialRepository.verlustBuchen>tabelle:papierkorb",
     "materialRepository.verlustBuchen>tabelle:rechte_katalog",
     "materialRepository.verlustBuchen>tabelle:role_permissions",
+    "materialRepository.verlustFeststellen>tabelle:app_state",
+    "materialRepository.verlustFeststellen>tabelle:kv_dateien_stand",
+    "materialRepository.verlustFeststellen>tabelle:papierkorb",
+    "materialRepository.verlustFeststellen>tabelle:rechte_katalog",
+    "materialRepository.verlustFeststellen>tabelle:role_permissions",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions",
     "materialRepository.vorschlagEntscheiden>tabelle:app_state",
     "materialRepository.vorschlagEntscheiden>tabelle:kv_dateien_stand",
     "materialRepository.vorschlagEntscheiden>tabelle:papierkorb",
@@ -127926,6 +128223,16 @@
     "materialRepository.verlustBuchen>tabelle:papierkorb",
     "materialRepository.verlustBuchen>tabelle:rechte_katalog",
     "materialRepository.verlustBuchen>tabelle:role_permissions",
+    "materialRepository.verlustFeststellen>tabelle:app_state",
+    "materialRepository.verlustFeststellen>tabelle:kv_dateien_stand",
+    "materialRepository.verlustFeststellen>tabelle:papierkorb",
+    "materialRepository.verlustFeststellen>tabelle:rechte_katalog",
+    "materialRepository.verlustFeststellen>tabelle:role_permissions",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions",
     "materialRepository.vorschlagEntscheiden>tabelle:app_state",
     "materialRepository.vorschlagEntscheiden>tabelle:kv_dateien_stand",
     "materialRepository.vorschlagEntscheiden>tabelle:papierkorb",
@@ -129066,6 +129373,7 @@
     "materialRepository.verbrauchBuchen>tabelle:notifications",
     "materialRepository.verbrauchZuruecknehmen>tabelle:notifications",
     "materialRepository.verlustBuchen>tabelle:notifications",
+    "materialRepository.verlustFeststellen>tabelle:notifications",
     "materialRepository.vorschlagEntscheiden>tabelle:notifications",
     "nichtkonformitaetenRepository.bewerten>tabelle:notifications",
     "nichtkonformitaetenRepository.erfassen>tabelle:notifications",
@@ -129373,6 +129681,7 @@
     "materialRepository.verbrauchBuchen>tabelle:notifications",
     "materialRepository.verbrauchZuruecknehmen>tabelle:notifications",
     "materialRepository.verlustBuchen>tabelle:notifications",
+    "materialRepository.verlustFeststellen>tabelle:notifications",
     "materialRepository.vorschlagEntscheiden>tabelle:notifications",
     "nichtkonformitaetenRepository.bewerten>tabelle:notifications",
     "nichtkonformitaetenRepository.erfassen>tabelle:notifications",
@@ -131367,6 +131676,16 @@
     "materialRepository.verlustBuchen>tabelle:papierkorb",
     "materialRepository.verlustBuchen>tabelle:rechte_katalog",
     "materialRepository.verlustBuchen>tabelle:role_permissions",
+    "materialRepository.verlustFeststellen>tabelle:app_state",
+    "materialRepository.verlustFeststellen>tabelle:kv_dateien_stand",
+    "materialRepository.verlustFeststellen>tabelle:papierkorb",
+    "materialRepository.verlustFeststellen>tabelle:rechte_katalog",
+    "materialRepository.verlustFeststellen>tabelle:role_permissions",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:app_state",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:kv_dateien_stand",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
+    "materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions",
     "materialRepository.vorschlagEntscheiden>tabelle:app_state",
     "materialRepository.vorschlagEntscheiden>tabelle:kv_dateien_stand",
     "materialRepository.vorschlagEntscheiden>tabelle:papierkorb",
@@ -132356,7 +132675,7 @@
    ],
    "orte": [
     "src/lib/storage.js:815",
-    "src/modules/material/repository.js:3065"
+    "src/modules/material/repository.js:3154"
    ],
    "liensDuMemeFait": [
     "backup.adminProtokolleLoeschen>kv:state:material",
@@ -132392,6 +132711,8 @@
     "materialRepository.verbrauchZuruecknehmen>kv:state:material",
     "materialRepository.verbrauchsartSetzen>kv:state:material",
     "materialRepository.verlustBuchen>kv:state:material",
+    "materialRepository.verlustFeststellen>kv:state:material",
+    "materialRepository.verlustNachtraeglichStornieren>kv:state:material",
     "materialRepository.vorschlagEntscheiden>kv:state:material",
     "verwaltungRepository.dokumentEndgueltigLoeschen>kv:state:verwaltung",
     "verwaltungRepository.dokumentLoeschen>kv:state:verwaltung",
