@@ -8477,7 +8477,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .pk-z{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2)}
 /* Les chiffres qui s alignent le sont : Soll, Ist et la difference en tabulaire. */
 .pk-soll,.pk-real,.pk-diff,.pk-diff .wchip{font-variant-numeric:tabular-nums}
-.pk-leer{color:${C.slate2}}
+.pk-leer{color:var(--tx-muted)}
 .pk-status-in{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 /* Le motif ne court pas sur trois lignes : deux au plus, la suite en infobulle. */
 .pk-grund{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
@@ -8490,7 +8490,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .pk-kopf{border-bottom-color:#6E5628}
 [data-theme=dark] .pk-kopf>span{color:#96A2B2}
 [data-theme=dark] .pk-grund{color:#9AA6B4}
-[data-theme=dark] .pk-leer{color:#6C7889}
+[data-theme=dark] .pk-leer{color:var(--tx-muted)}
 [data-theme=dark] .pkx-row.pk-fehlt{background:#2C1A1A;box-shadow:inset 3px 0 0 #E39A96}
 /* Sous 640 px la ligne se stacke : l en-tete disparait, chaque cellule reprend
    son etiquette par data-l, et le doigt garde ses 44 px. */
