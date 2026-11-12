@@ -285,7 +285,7 @@ describe("KONF2 · S37 ⑦ — les cinq lignes du fix, relues dans le source ser
   it("[0] le TYPE existe : ANTRAG_META, le mot, la cible, et rien dans les absences", () => {
     expect(APP).toMatch(/sonstige:\{label:"Sonstiger Antrag",ic:"📝"/);
     expect(APP).toMatch(/sonstige:\["dispo:teamleiter"\]\};/);
-    expect(APP).toMatch(/sonstige:"Sonstiger Antrag"\};/);
+    expect(APP).toMatch(/sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch"\};/);   // 11.11.2026 (lot C, P005-02) : le Gespräch a son mot aussi
     expect(ABWESENHEIT_TYPEN).not.toContain("sonstige");
   });
 
