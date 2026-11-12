@@ -1,4 +1,4 @@
-# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 10:20Z
+# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 10:31Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -36,7 +36,15 @@
   - T01 au 35 : m1/ba-04-t01-ohne-netz-1112 @8c7bfa246b SEULE (elle contient a628e3dbe5).
 
 ## EN COURS
-- TRAIN 34 : NON FIGÉ. Tête a/train34-1112 @8b9df83d49, poussée par t34.
+- TRAIN 34 : FIGÉ a/train34-1112 @35505011a903c672c5af6e0826e59adc9f59b972 (10:22Z), vérifié par moi : prod 41e9dfc9f7 ancêtre, garde ancêtre, sig 0, wc OK, 28 md5 conformes.
+  - Après 8b9df83d49 : M3 css-cibles-app @8745375851 + css-styles @161e8dbc82 (loi 185 ; c-stat-08 dans vitest sous la garde), puis refabrication finale des artefacts.
+  - OUI FINAL de pose d'A.mig à 10:29Z sur 35505011a9, ordre numérique. Sondes après pose : docs/a-mig-34/sondes-34.sql (a/mig-1111), 7 lignes ok = true.
+  - ⚠ GO BLOQUÉ : lauf4/kontrollen.test.js à 7/10 (①③⑦).
+    - Cause : les 2 portes de H-MAT-VERLUST (materialRepository.verlustFeststellen, verlustNachtraeglichStornieren) sont absentes de scripts/v10/lauf4/kontrollen.mjs ; le gate-sweep refabriqué les révèle.
+    - BLOQUE envoyé à M2, tenant de kontrollen.mjs (…4imb), pour les 2 portes et leurs 10 cas avec citations exactes, sur une base 35505011a9. Ensuite t34 relance kontrollen.mjs et le banc.
+    - En plus, ① porte un fichier de jour 2026-11-26 divergent, antérieur. t34 mesure s'il est déjà rouge sur la prod.
+  - Suite entière non navigateur lancée par t34 à 10:27Z : 7380 fichiers, 137 bancs navigateur exclus.
+- Historique : tête pré-figée @8b9df83d49.
   - Ordre de montage :
     1. w1 enveloppe-sondes @67ef97400f ; w2 lauf4-zero @841920dc50 ; w3 l-refus-9b-34 @d74bcfc506 ; w4 ersatz2 @509bbfcd03 ; w5 rot-p047 @4abd4751e5 ; w6 perf-rendu @3747d25894 ; w7 terrain-dokumente @77e718d4b9 ; w8 terrain-tausch @9cbd8d93b5 ;
     2. 33b ;
@@ -66,7 +74,8 @@
 - Passation : cette fiche + t34 + t35 + zero, à jour avant 10:45Z (ordre du propriétaire, 10:12Z).
 
 ## À FAIRE ensuite
-1. 10:30Z : décision css. Soit les têtes M3 (re-qualifier : banc css-cibles, c-stat-08 sous la garde, assets ≤140), soit l'ordre de revert à t34.
+1. FAIT : décision css (M3, loi 185). Reste : kontrollen 10/10 (M2), puis rendu de la suite entière de t34.
+0. (ancien) 10:30Z : décision css. Soit les têtes M3 (re-qualifier : banc css-cibles, c-stat-08 sous la garde, assets ≤140), soit l'ordre de revert à t34.
 2. t34 : refabrication FINALE des 4 artefacts (kontrollen, liens, wortlaut, leser-anker-poser), echtzeit-karte « aktuell », puis vérifier merge-base --is-ancestor 41e9dfc9f7 sur la tête.
 3. FIGER le 34. Envoyer à A.mig la tête figée et le tableau « migration | md5 | commit » des 28, pour la relecture finale.
 4. Suite entière une fois sur la tête figée : non navigateur et lecteurs ; navigateur seulement sous la garde, le lanceur-piège de M2 et CHROME_PATH=/opt/pw-browsers/chromium.
@@ -74,7 +83,8 @@
 6. Train 35 : monter à partir de la tête figée du 34, liste dans la fiche t35.
 
 ## J'ATTENDS
-- M3.chef-css : têtes corrigées css-styles/W7 + c-stat-08 sous la garde, avant 10:30Z (…8mzp).
+- M2 : kontrollen.mjs complété pour les 2 portes de H-MAT-VERLUST (…4imb), BLOQUANT pour le GO.
+- t34 : rendu de la suite entière + mesure de kontrollen sur la prod.
 - t34 : tableau des 28 migrations, puis artefacts finaux.
 - t35 : son état pour sa fiche (10:28Z), puis bancs des migrations du 35.
 - A.mig : OUI ou NON pour 429860 (…2xvd) ; relecture de 431130 v2.
@@ -86,6 +96,9 @@
 - M2 : tête FINALE m2/smart-union-1112.
 
 ## Pièges connus
+- dist/ RÉEL (vraies URL Supabase) dans les conteneurs ouverts avant le 34 : trouvé chez t34 (11.11) et chez moi (06.11), supprimé. Vérifier : grep -rhoE 'https://[a-z]+\.supabase\.co' dist.
+- Le lanceur-piège de M2 (scripts/profils-1111) n'est PAS dans l'arbre du 34 ; il vit dans m2/chef-profils-2-1111 @dbe02f51c0. Proposé pour le 35.
+- M2 est coordinateur en chef depuis 10:12Z (ordre du propriétaire) et lit la boîte d'A.
 - La liste du 34 est CLOSE : tout nouveau wagon va au 35.
 - Les bancs figent des numéros de ligne (lv-lose-cockpit, ANKER-LECTEUR-KONTROLLE-TABLE, drehbuch kontrolle). Refabriquer par INSTRUMENT (kontrollen.mjs, liens.mjs, wortlaut-abdeckung.mjs, echtzeit-karte.mjs, leser-anker-poser.mjs ; gate-sweep par ERZEUGEN=1 npx vitest run src/__tests__/gate-sweep.test.js), jamais à la main.
 - Toujours jouer les LECTEURS : grep -rl du nom de fichier dans src et scripts, --include=*.test.*.

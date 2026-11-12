@@ -15,7 +15,7 @@
   - 35-12a T14 m2/t14-1112 @53a502cd6e. Aucun conflit. 431130 (c03790d0fa3204635e4f8455454ef829). 140/140. C'est le REPLI si l'union n'est pas prête.
 - BLOQUÉS :
   - w460 a/chef-uniques-w460-1112 @d2805dfc42 : audit-schirm-rendu 87/86 (kraftstoff/KraftstoffDossier absent de VIDE_PAR_DESSEIN). Demandé à A.chef-uniques (…w422). Migration 431150 (c712562804477fb8e29df6eca92e917c), non déclarée au manifeste ni à ETAT-CIBLE.
-  - perf-double m3/perf-double-1111 @d2b2722f29 : faute non posée (patch en .patch, banc en .txt). Porteur A.chef-lib (zero35).
+  - perf-double m3/perf-double-1111 @d0b2722f29 : faute non posée (patch en .patch, banc en .txt). Porteur A.chef-lib (zero35).
   - conf2 m1/ba-02-conf2-double-1112 @45578705b4 (418430) : R2 BLOQUANT selon A (copie de procuration sur une autre Schicht). Correction et banc rouge→vert demandés à M1.ba-02.
 - Relevé statique des migrations en branche (10:05Z) :
   - plansperre-reste m2/zero-plansperre-reste-1111 @db5bffda98 : 429860 (2aa740bbfb7a520d1404b9cb6497d769, NON ANNONCÉE, OUI d'A.mig demandé), 429900 (4c3f45757beb8ad8ed5296b314e314d6), 429950 (a71f0977512e37508b08b18664705b85). Conflits : manifeste et w4-reihenfolge.
