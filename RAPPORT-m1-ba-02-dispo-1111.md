@@ -213,3 +213,8 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
 - vt26 : MARCHE (stammZiel + ba02-vt26 + lv-lose-cockpit, 3 fichiers / 19 verts).
 - 477-7.3 : PARTIEL. m1/ba-02-477-73-1112 @0519a771b5 : PlanungsPanel.jsx:268 `konto: ein.relais.kontoId` + cherry-pick -x de ba-07 e10e47c7cd (2a6aa43dc2). Banc ba02-477-73-relais-konto : rouge → vert ; einsatzsteuerung + assistent 139 / 1373 verts. WAGON 34 : A.chef-train …m4ef ; info A.chef-lib …ebqv. Il manque kontoId dans l'objet relais de l'hôte (legacy/App.jsx:11349) : FAUTE à A.u-app1 …lypq. Sans lui, la lib retombe sur le profil.
 - conf2 : AD-5 @92e8e9dabf hors prod ; sa fusion sur 33a entre en conflit sur supabase/baseline/manifest-abweichungen.json (union de clés). Fusion annulée ; question à A …s02j. Lecture : ps01 ne refuse la procuration qu'en session MA. J'attends le scénario, le n° de migration et la base.
+
+### T09 · coût sur une Baustelle archivée (FILE commune, 12.11 ~07:45–07:50Z)
+- m1/ba-02-t09-1112 @30ffa7dd36 (prod @bcf6e6d236 : devant 1 / derrière 0, merge-tree propre). Interrupteur read_from["verwaltung:kosten_archiviert"], AUS.
+- Verwaltung · Kosten : « auch archivierte » + recherche, option et badge « archiviert ». L'imputation n'écrit pas les Stammdaten ; la Rentabilität compte le coût. VerwaltungBereich.jsx garde ses 3113 lignes. Ni App.jsx ni src/lib touchés.
+- Banc ba02-t09 : 4 rouges → 6/6 verts. verwaltung + lecteurs de VerwaltungBereich : 196 fichiers / 2096 verts, N=0. RENDU A.chef-train …99mn ; info ba-04 …ejz1.
