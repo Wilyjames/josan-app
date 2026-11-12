@@ -437,3 +437,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - rechteKatalogEinmal.js ACCEPTÉ (u-app3 wagon b @26d529dc2f) : banc 4/4, 2 rouges sur l ancien fichier ; je suis porteur. RENDU à chef-uniques, A, chef-train.
 - 04:00Z uts1 : 1 vraie personne (98 occ.) purgée sur a/kontrollen-wer-purge-1111 @15a7aab4b7 ; démo reste ; reste 1 phrase dans src/diagnose/gate-sweep.json (pas à moi). Rendu à A et chef-train.
 - 04:04Z RECTIFIÉ : 15a7aab4b7 était en CONFLIT avec le candidat (le message disait « propre », envoyé AVANT d'avoir lu le résultat du merge-tree). Nouvelle tête 49e6753522 : merge-tree propre sur 8ccb1e3112, 4 devant/0 derrière, kontrollen 15/15. LEÇON : lire le merge-tree AVANT d'écrire le corps du RENDU.
+
+## 04:35Z
+- TRAIN 33 EN PROD @8ccb1e3112.
+- l-refus-8 fusionnée sur la prod 33 : a/l-refus-8-33-1111 @43b99a2d57, union eigen-lesen-schnell (comptage des appels + base linear), 24/24, voisins verts. Rendue à chef-train et A.
+- gate-sweep : prénom corrigé à la source (gate-sweep.mjs:1226), refabriqué ERZEUGEN=1 + kontrollen ; a/kontrollen-wer-purge-1111 @699c227900. Rendu. Restent 3 commentaires dans gate-sweep.mjs (attendre le mot de A).
