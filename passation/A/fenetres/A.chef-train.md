@@ -278,3 +278,15 @@
 - LN papier : @92499c14d7 + preuve a/hotfix-ln-papier-beweis-1112 @c2742d1187 (acceptée par M2), en dernier dans E ; N mobile AN de chef-preuves avant 19:00Z, montage avant 19:15Z, sinon les deux sortent.
 - Au 36 : T48 @5586d4b75a, design-stamm-5, ba-13 B, gardes parcours-015, Plansperre.
 - Express après le 35 (~22:00Z) : 431340 + 431350, sondes-express v3 (md5 f45fbe77).
+
+## 18:37Z — 35, phase 2 en montage
+- Groupe D : lecteurs 11726 verts, seul w2-datenschicht rouge (attendu) ; design.schrift-einheitlich VERT ; r1-szenen ② vert 6 s.
+- Groupe E monté : dark-inline @5376b30437, dark-reste @2b26e91edc, LN papier @92499c14d7 (echtzeitKarte refaite par l'instrument, clés des 2 côtés) + preuve @c2742d1187.
+- Phase 2 : tête b5304310a3, 31 wagons, 37/47 migrations V-B (md5 = col. 3). Résolutions par outils seulement (manifest-union.py, wortlaut-abdeckung.mjs, echtzeit-karte.mjs, union-conflits.py).
+- Arrêts :
+  · S3 inventar → voie de M2 : SMART @2f9a8eeb88 contient inventar 08b82cb0fb et la résolution cfb97f5043 (vérifié par moi) ; fusion directe de SMART, puis ETAT-CIBLE @70d6ad657f, puis garde rollen-inventar + t12 ;
+  · S4 T38 R16 @2a65e8cfff et S5 motiv-pflicht @ee383af7ce : notre côté du test c-eventlog, total et noms dans l'acte unique (OUI M2) ;
+  · S6 T23 → reste-partiel m2/t23-refus35-1112, S7 T49 → M1, refusionnées sur a/train35-1112 avant 19:15Z, sinon sortie + V-C d'A.mig.
+- t-urgent : 367 bancs pglite (liste md5 3beaec46…) sur @b5304310a3, ordre sur le bus (…p21t). t34-a joue les 4008 autres lecteurs dans un worktree figé. Le push de a/train35-1112 est attendu.
+- W10-glocke css : NON au 35 (→ 36). glocke-geld @a5922d7977 (431240) monté au hash de la FILE.
+- Règle du propriétaire (18:17Z) : après la pose et l'INFO, sans train 36 assigné, je me déclare LIBRE.
