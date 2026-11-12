@@ -481,16 +481,14 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     : { satz: grundsatz, grund: grundsatz, zusatz: 0 });
   let einsatzLohnExakt = 0;   // Σ (Grundlohn + Zusatz) × heures, par Einsatz
   const zusatzExakt = {};     // la part de Zusatz du même Σ, par code
-  const letzterTagJeCode = {}; // E2b : le jour qui donne son taux IMPRIMÉ au code
-  const festJeCode = {};      // P052-4 : la part payée à un taux EXPLICITE, par code (nachweisFestsatz.js)
+  const festJeCode = {}; const letzterTagJeCode = {}; // E2b : le jour qui donne son taux IMPRIMÉ au code · P052-4 : festJeCode = la part payée à un taux EXPLICITE, par code (nachweisFestsatz.js)
   for (const z of zeilen) {
     if (z.art !== "einsatz") continue;
     const h = (z.netMin || 0) / 60;
     const hk = herkunftVon(z.als, z.datum);
     einsatzLohnExakt += h * hk.satz;
     if (z.code && hk.zusatz) zusatzExakt[z.code] = (zusatzExakt[z.code] || 0) + h * hk.zusatz;
-    if (z.code) letzterTagJeCode[z.code] = z.datum;
-    festsatzMerken(festJeCode, z.code, h, hk, grundsatz);
+    if (z.code) letzterTagJeCode[z.code] = z.datum; festsatzMerken(festJeCode, z.code, h, hk, grundsatz);
   }
   // LA ligne de Lohnart des Einsätze du mois — celle que la paie verse.
   const einsatzLohn = geldLinie(einsatzLohnExakt);
@@ -522,8 +520,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // Le compte de jours voyage à côté de l'euro : le lecteur du gabarit doit
     // pouvoir refaire « 13 jours × 14,00 € » de tête.
     vma: 0,
-  };
-  festsatzAufteilen(lohnkosten, festJeCode, { an: festsatzZeile === undefined ? festsatzZeileAn() : !!festsatzZeile, stunden: zaehler.funktionen });   // P052-4 (interrupteur lohn_nachweis_festsatz_zeile, AUS) : la part au taux explicite sur la ligne de sa fonction
+  }; festsatzAufteilen(lohnkosten, festJeCode, { an: festsatzZeile === undefined ? festsatzZeileAn() : !!festsatzZeile, stunden: zaehler.funktionen });   // P052-4 (interrupteur lohn_nachweis_festsatz_zeile, AUS) : la part au taux explicite sur la ligne de sa fonction
   const vmaTage = zeilen.reduce((s, z) => s + (z.vma ? 1 : 0), 0);
   const vmaZahlTage = zeilen.reduce((s, z) => s + (z.vmaZahlt ? 1 : 0), 0);
   // La ligne du gabarit — TOUT le VMA du mois, arrondi une fois (n°230).
