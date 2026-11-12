@@ -2,7 +2,8 @@
 //  T04 (12.11.2026, M1.ba-12) — LES GESTES NEUFS DU MITARBEITER DANS « TANK », derrière
 //  read_from["kraftstoff:ma_nachtraeglich"] = "ein" (STANDARD AUS : TankMa ne monte rien de ce fichier).
 //  · TankBlattNotfall : « Ohne Anfrage getankt » — Notfall-Tankung (Beleg + Betrag + Liter + Grund, tous Pflicht).
-//  · TankMaAktionen   : dans la feuille tkDet (fente `akte`, TankBlattDetail.jsx est généré et ne s'édite pas) —
+//  · TankMaAktionen   : une seconde rangée de pied (.mx-sh-f) sous la feuille tkDet (TankBlattDetail.jsx est généré et ne
+//    s'édite pas ; sa fente `akte` est tenue mot pour mot par tank-beleg-akte.test.jsx) —
 //    « Korrigieren » / « Zurückziehen » tant que la demande n'est pas traitée, « Beleg verloren » quand le Beleg manque.
 //  Règles et motifs : src/modules/kraftstoff/maNachtraeglich.js. Banc : src/modules/maB3/__tests__/t04-tank-nachtraeglich.test.jsx.
 // ============================================================
@@ -115,7 +116,7 @@ export function TankMaAktionen({ anfrage: a, me, toast, onFertig, repo = maNacht
   const meldbar = belegVerlustMeldbar(a);
   if (!offen && !meldbar && !a.belegVerlustGemeldet && !a.zurueckgezogen) return null;
   return (
-    <div className="mx-rows" data-t04="aktionen">
+    <div className="mx-sh-f" data-t04="aktionen" style={{ flexWrap: "wrap" }}>
       {a.zurueckgezogen && <p className="mx-nk-h" data-t04="zurueckgezogen">{tt("Von dir zurückgezogen")}{a.zurueckgezogen.grund ? " — " + a.zurueckgezogen.grund : ""}</p>}
       {a.belegVerlustGemeldet && !a.belegVerlust && <p className="mx-nk-h" data-t04="verlust-gemeldet">{tt("Beleg verloren gemeldet — der Kraftstoff-Manager entscheidet.")}</p>}
       {offen && <button type="button" className="mx-btn line" data-a="tkKorrigieren" disabled={busy} onClick={korrigieren}>{tt("Korrigieren")}</button>}

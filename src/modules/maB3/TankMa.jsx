@@ -356,9 +356,10 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             onClose={() => setBlatt(null)} onTeam={() => { setBlatt(null); onTeam && onTeam("kraftstoff"); }} />}
           {blatt.art === "det" && anfragen.find((x) => x.id === blatt.id) && <TankBlattDetail anfrage={anfragen.find((x) => x.id === blatt.id)} fahrzeug={((fz && fz.fahrzeuge) || []).find((f) => f.id === (anfragen.find((x) => x.id === blatt.id) || {}).fahrzeugId) || null}
             onClose={() => setBlatt(null)} onTeam={() => fadenOeffnen(blatt.id)}
-            akte={t04 ? <><TankBelegAkte anfrage={anfragen.find((x) => x.id === blatt.id)} toast={toast} /><TankMaAktionen anfrage={anfragen.find((x) => x.id === blatt.id)} me={me} toast={toast} onFertig={() => { setBlatt(null); kf.refresh && kf.refresh(); }} /></>
-              : <TankBelegAkte anfrage={anfragen.find((x) => x.id === blatt.id)} toast={toast} />}
+            akte={<TankBelegAkte anfrage={anfragen.find((x) => x.id === blatt.id)} toast={toast} />}
             onBeleg={(id) => { setBlatt(null); beleg(id); }} />}
+          {blatt.art === "det" && t04 && anfragen.find((x) => x.id === blatt.id) && <TankMaAktionen anfrage={anfragen.find((x) => x.id === blatt.id)} me={me} toast={toast}
+            onFertig={() => { setBlatt(null); kf.refresh && kf.refresh(); }} />}
           {blatt.art === "fil" && anfragen.find((x) => x.id === blatt.id) && <TankBlattFil anfrage={anfragen.find((x) => x.id === blatt.id)}
             chats={kf.chats || []} chatSenden={kf.chatSenden} name={(me && me.name) || name || ""} toast={toast} nurLesen={nurLesen}
             onClose={() => setBlatt(null)} onZurueck={() => setBlatt({ art: "det", id: blatt.id })} />}
