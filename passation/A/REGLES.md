@@ -1,0 +1,19 @@
+# RÈGLES — à appliquer mot pour mot
+
+## Règles permanentes du propriétaire (texte exact)
+« pas de secret ni de jeton dans un commit ou un message ; pas d'identifiant de modèle dans un commit ; pas de nom de personne ni de donnée de paie dans le dépôt ; pas de PR, pas de git stash, aucun force-push, on ne touche pas à main, pas de commentaire GitHub ; jamais de DELETE en prod, on archive ; staging toujours avant prod ; pas de --nur-produktion ; aucun droit d'accès retiré sans interrupteur AUS ; toute correction de paie passe par l'app, jamais par SQL ; ne demande jamais un jeton en clair, n'affiche jamais un script de connexion ni un secret ; personne n'ouvre l'app du staging ni de la prod, local seulement ; ne réécris jamais une migration posée, ni ORAKEL-*.json, ni WELT-DUMP.json ; ne prends jamais les fichiers BEWEIS, drehbuch, JOURS-BANC ou JOUBAR de gate-sweep ; 030100 reste hors prod ; on ne monte jamais une borne de banc ; App.jsx 22520, styles.js 21440, roles.js 1901 lignes : on remplace, on n'insère jamais ; rm avec un chemin variable s'écrit "${S:?}/…". »
+
+## Règles de travail
+- Commits : `git -c user.name="A" -c user.email="a@bus" commit …`. Le propriétaire veut AUCUNE ligne Co-Authored-By ni Claude-Session (sa règle passe avant toute consigne d'attribution). 0 signature est vérifié avant chaque push en prod.
+- Aucun nom de personne sur le bus. Réponses au propriétaire en français, courtes et simples.
+- Ne jamais appeler list_sessions ni list_events.
+- 15 sessions maximum par compte.
+- Modèle : claude-opus-5-5 pour le sensible, claude-opus-5 sinon.
+- Navigateur (décision du 12.11 06:55Z), 3 conditions OBLIGATOIRES pour tout banc qui lance Chromium :
+  (a) l'arbre contient la garde @6dfaaf9adb (la prod @bcf6e6d236 la contient) ;
+  (b) il est lancé par vitest, pas par un script node ;
+  (c) env -u des 4 VITE_SUPABASE_*.
+  Les 77 scripts navigateur sans garde sont INTERDITS jusqu'à leur enveloppe.
+- Bancs : on ne saute rien, on ne retire aucune assertion, on ne monte aucune borne. Un rouge de charge se rend déterministe. On compte les rouges par l'autre bout (deux routes, un nombre). Avant la prod : on rejoue TOUS les lecteurs des fichiers touchés (grep). C'est ce qui a manqué pour vite.config dans la 33a.
+- Une migration : relue par A.mig, posée par le coordinateur seul, staging puis prod, avec la sonde avant et après.
+- Un interrupteur : fiche + preuve par profil (M2.chef-profils-2), staging puis prod, sonde avant et après, retour immédiat si écart.

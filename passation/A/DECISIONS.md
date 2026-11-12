@@ -1,0 +1,28 @@
+# DÉCISIONS DU PROPRIÉTAIRE (en vigueur). Le journal complet daté est dans registre/jetons.md.
+
+## Délégations
+- « Tout ce que selon ton vorschlag doit aller à la prod, tu l'envoies à la prod. » ZÉRO ERREUR en prod.
+- 12.11 07:00Z : « Si quelque chose est déjà prêt, tu le déploies directement. N'attends plus rien de moi. »
+- 12.11 07:45Z : ACCORD PERMANENT pour allumer un interrupteur dès que ses preuves sont bonnes (staging d'abord, contrôle avant et après, retour immédiat si problème) ; on le dit au propriétaire APRÈS.
+- 12.11 07:00Z : personne ne reste sans travail. Il y a une file commune (travail/REGLE.md, travail/FILE.md), et le coordinateur la remplit après validation du propriétaire.
+- 12.11 07:25Z : SMART + JOSAN ASSISTANT = M2 de bout en bout.
+
+## Paie et congés
+- Congés : le droit = le nombre saisi par le Lohnmanager ou la Verwaltung ; il baisse tout seul avec les demandes approuvées et les corrections (24 saisi, 2 genehmigt → 22). Pas de prorata (AD-4 NON).
+- Si rien n'est saisi : on affiche « nicht erfasst », sans défaut 24/12, et rien n'est compté (M2, fix-conges, AUS verwaltung:urlaub_saisie_fest).
+- Urlaub d'une personne sans Vertragsart = NON payé (correctif a/l-refus-9b-34-1111 @d74bcfc506, AUS app_config lohn:urlaub_ohne_vertrag_unbezahlt, train 34). EIN après la mise en ligne et la preuve : le nombre de fiches touchées (sans nom), l'écart du mois ouvert. Aucun mois clos n'est recalculé.
+- FZ (férié) : la seule source est la liste des fériés réglée dans l'app ; aucune date en dur. Les heures faites PENDANT un férié comptent en férié, avec une coupure à minuit (24.12 20:00 → 25.12 04:00 = 4 h si le 25 est férié). → T47, M1, AUS lohn:feiertag_stundengenau.
+
+## Écrans et métier
+- Chat d'équipe : on le laisse comme aujourd'hui (tous écrivent, Dispo compris). Ne pas toucher nurLesen.
+- Comptes : on laisse comme aujourd'hui. 429880 (une fiche = un compte) est HORS du train 34, et les 2 doubles invitations ne sont pas touchées.
+- La semaine du 28.08.2056 sera ARCHIVÉE par le geste de l'app (T21 fournit le geste ; ensuite le coordinateur l'exécute), jamais supprimée.
+- Hotfix : on peut signaler la perte d'un matériel, même sur une Baustelle passée (H-MAT-VERLUST, M1.ba-05).
+- Bautagebuch : OUI. Écrit par le Sakra et l'Einsatzleitung ; le client voit après la validation du bureau ; une Behinderung prévient l'Einsatzleitung (T48, M1.ba-04).
+- Les 46 lignes de l'inventaire (T01–T46) sont VALIDÉES. Deux sont réservées au propriétaire : T19 RGPD (document seulement, aucune suppression) et T22 (bascule des tables sur le staging seulement, la prod sur décision).
+- Tous les rouges doivent être corrigés, même ceux qui existaient déjà en prod.
+
+## Décisions du coordinateur (à garder)
+- gs0-d1 : une demande Kraftstoff neuve sans motif reste ACCEPTÉE ; seul un refus exige un motif.
+- Tausch : les cartes MaFuerDich sont branchées sur la route qui marche ; la route orpheline reste en place, non appelée, avec une fiche « à archiver ».
+- sceaux-morts ② : seule la fenêtre sceaux de M2 rejoue ce BEWEIS.
