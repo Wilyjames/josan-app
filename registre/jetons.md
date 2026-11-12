@@ -182,3 +182,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 08:04Z A : T21 402100 OUI (A.mig), interrupteur planung:woche_archivieren='an'. SMART 420100/420200 OUI ; numéros 420300/420400 + réserve SMART attribués. 4299xx non relues restent hors 34.
 - 08:16Z A : photo de passation. Incidents navigateur 07:56–08:14Z contrôlés en prod (0 dégât), règle durcie. H-CSS-POSTFACH pris par M3. T11=418440.
 - 08:17Z A : sceaux-morts ② → voie (i) : porte réelle kanalRepository.zuruecknehmen (T49, M1, AUS komm:zuruecknehmen). T50 : regex IDIOM.anhaengen (A.chef-train, après le 34).
+- 08:17Z A : écart déclaré A.chef-train.zero — 1 Chromium à 06:28Z (avant la garde), confiné par proxy mort ; 3 WS tentés vers la prod, aucun sorti selon elle ; contrôle prod 04:35–06:10Z et 07:50–08:20Z : 0 écriture. C'est la sonde qui a établi la faille. Couverture zéro 99,7 %.
