@@ -79,7 +79,7 @@ import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { Le
 import { projekteRepository } from "../../projekte/repository.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
-import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { panelZeigen } from "../panelZeigen.js"; import { lnZielReiter } from "../lnBereiche.js";   /* REV-LN 1111 · P032-1, P032-3 */ import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { entscheidungMitLauf } from "../entscheidungLauf.js"; import { bereichVon, bereichZahlen, LN_REITER_LABEL } from "../lnBereiche.js";   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { panelZeigen } from "../panelZeigen.js"; import { lnZielReiter } from "../lnBereiche.js";   /* REV-LN 1111 · P032-1, P032-3 */ import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { entscheidungMitLauf } from "../entscheidungLauf.js"; import { bereichVon, bereichZahlen, LN_REITER_LABEL } from "../lnBereiche.js"; import { lnOrdreReiterAn, LN_ORDRE_GRUPPEN, LN_ORDRE_START, gruppeVon, ersterOrdreReiter, ordreZahlen } from "../lnOrdre.js";   /* LN-ORDRE W2 (12.11) : quatre groupes sous AN de ln:ordre_reiter */   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -130,7 +130,7 @@ export default function LnManagementView(props) {
     // pas et cet écran se comporte comme hier — un intégrateur qui n'a pas
     // encore posé le montage ne voit pas un onglet vide.
     dossier = null } = props;
-  const [seg, setSeg] = useState("zeitraum");
+  const ordreAn = lnOrdreReiterAn(); const [seg, setSeg] = useState("zeitraum"); const [ordreStart, setOrdreStart] = useState(ordreAn); if (ordreStart) { setOrdreStart(false); if (!(lnZiel && (lnZiel.key || lnZiel.unteransicht))) setSeg(LN_ORDRE_START); }   // LN-ORDRE W2 : sous AN, on entre sur la file du jour (« Nach Tag »), une fois, sauf si un lien vise un onglet (motif « ajuster pendant le rendu », comme lnZiel plus bas) ; à AUS, comme hier
   // ------------------------------------------------------------
   //  30.09.2026 · Wortlaut 270 ① — LES ONGLETS TIENNENT SUR UNE LIGNE AU
   //  TÉLÉPHONE, ET L'ONGLET OUVERT RESTE DANS LE CADRE.
@@ -1203,48 +1203,48 @@ export default function LnManagementView(props) {
         <Kpi l="Tage komplett (LN & RE)" v={mgmt.zaehlerLaedt ? "…" : `${bilanz.komplett}/${bilanz.gesamt}`} c={C.prim} />{/* AUD-D08-410 (04.11.2026) : un mot = un ensemble (LnKopf.jsx) */}
       </div>
 
-      <SucheKopf modulId="ln" quellen={suchQuellen} views={["ln"]} view="ln" beimZiel={(z) => { if (z && z.extra && z.extra.seg) setSeg(z.extra.seg); }} label={tt("Leistungsnachweise durchsuchen")} platzhalter={tt("Baustelle, A-Nummer, Kunde, Sakra oder Mitarbeiter suchen")} kurz={tt("LN durchsuchen")} />{/* 03.11.2026 · die fünf Bereiche (lnBereiche.js) : das Reiterband zeigt die Reiter des gewählten Bereichs, kein Reiter fällt weg. */} <LnBereiche aktiv={bereichVon(seg)} onWahl={setSeg} reiterLabel={LN_REITER_LABEL} da={(s) => (s !== "dossier" || !!dossier) && (s !== "klassisch" || !!klassisch)} zahlen={bereichZahlen({ zuPruefen: arZp.hier, ohneLn: boxBilanz.ohneLn || 0, rechnungen: (rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0), tankbelege: tankbelege.filter((b) => !b.zugeordnet).length })} /> <div className="plan-toolbar no-print" data-ln-gruppe={bereichVon(seg)}>
-        <div className="seg2 wrap ln-reiter" ref={reiterRef}> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" data-anker="ln-volet-ausgabe-rueckgabe" onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")} {arZp.hier > 0 && <span className="seg-badge" title={tt("Rückgaben zu prüfen")} aria-label={tt("Rückgaben zu prüfen")}>{arZp.hier}</span>}{arZp.andere > 0 && <span className="fns" data-anker="ln-ar-andere-wochen"> +{arZp.andere} {tt("in anderen Wochen")}</span>}</button>
-          <button className={seg === "zeitraum" ? "on" : ""} data-gruppe="zuordnung" onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
+      <SucheKopf modulId="ln" quellen={suchQuellen} views={["ln"]} view="ln" beimZiel={(z) => { if (z && z.extra && z.extra.seg) setSeg(z.extra.seg); }} label={tt("Leistungsnachweise durchsuchen")} platzhalter={tt("Baustelle, A-Nummer, Kunde, Sakra oder Mitarbeiter suchen")} kurz={tt("LN durchsuchen")} />{/* 03.11.2026 · die fünf Bereiche (lnBereiche.js) : das Reiterband zeigt die Reiter des gewählten Bereichs, kein Reiter fällt weg. */} <LnBereiche aktiv={ordreAn ? gruppeVon(seg) : bereichVon(seg)} gruppen={ordreAn ? LN_ORDRE_GRUPPEN : undefined} erster={ordreAn ? ersterOrdreReiter : undefined} onWahl={setSeg} reiterLabel={LN_REITER_LABEL} da={(s) => (s !== "dossier" || !!dossier) && (s !== "klassisch" || !!klassisch)} zahlen={(ordreAn ? ordreZahlen : bereichZahlen)({ zuPruefen: arZp.hier, ohneLn: boxBilanz.ohneLn || 0, rechnungen: (rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0), tankbelege: tankbelege.filter((b) => !b.zugeordnet).length })} /> <div className="plan-toolbar no-print" data-ln-gruppe={ordreAn ? undefined : bereichVon(seg)} data-ln-ordre={ordreAn ? gruppeVon(seg) : undefined}>
+        <div className="seg2 wrap ln-reiter" ref={reiterRef}> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" data-ordre="zutun" data-anker="ln-volet-ausgabe-rueckgabe" onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")} {arZp.hier > 0 && <span className="seg-badge" title={tt("Rückgaben zu prüfen")} aria-label={tt("Rückgaben zu prüfen")}>{arZp.hier}</span>}{arZp.andere > 0 && <span className="fns" data-anker="ln-ar-andere-wochen"> +{arZp.andere} {tt("in anderen Wochen")}</span>}</button>
+          <button className={seg === "zeitraum" ? "on" : ""} data-gruppe="zuordnung" data-ordre="baustellen" onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
             {boxBilanz.ohneLn > 0 && <span className="seg-badge" title={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`} aria-label={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`}>{boxBilanz.ohneLn}</span>}</button>
-          <button className={seg === "offen" ? "on" : ""} data-gruppe="eingang" onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>
+          <button className={seg === "offen" ? "on" : ""} data-gruppe="eingang" data-ordre="zutun" onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>
           {/* 29.09.2026 · Z4, clause 232 — L'ANCRE, PARCE QUE CETTE PORTE EST
               MESURÉE. Les quatre autres entrées de la Zeiterfassung en portent
               une (`df-volet-zeit`, `abw-volet-zeit`, `lm-volet-zeit`,
               `ma-sakra-zeit`) ; celle-ci se visait par son libellé, donc par
               sa langue. Une recette qui vise un mot traduit ne mesure plus
               rien dès qu'on ouvre l'écran en turc. */}
-          <button className={seg === "praesenz" ? "on" : ""} data-gruppe="abrechnung" data-anker="ln-volet-praesenz"
+          <button className={seg === "praesenz" ? "on" : ""} data-gruppe="abrechnung" data-ordre="abrechnung" data-anker="ln-volet-praesenz"
             onClick={() => setSeg("praesenz")}>{tt("Präsenz")}</button>
-          <button className={seg === "rechnung" ? "on" : ""} data-gruppe="abrechnung" onClick={() => setSeg("rechnung")}>{tt("Rechnungen")}
+          <button className={seg === "rechnung" ? "on" : ""} data-gruppe="abrechnung" data-ordre="abrechnung" onClick={() => setSeg("rechnung")}>{tt("Rechnungen")}
             {(rgBilanz.vorschlag > 0 || rgBilanz.manuell > 0) &&
               <span className="seg-badge" title={`${(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)} ${tt("Rechnungen zu bestätigen")}`} aria-label={`${(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)} ${tt("Rechnungen zu bestätigen")}`}>{(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)}</span>}</button>
-          <button className={seg === "tankbelege" ? "on" : ""} data-gruppe="abrechnung" onClick={() => setSeg("tankbelege")}>{tt("Tankbelege")}
+          <button className={seg === "tankbelege" ? "on" : ""} data-gruppe="abrechnung" data-ordre="abrechnung" onClick={() => setSeg("tankbelege")}>{tt("Tankbelege")}
             {tankbelege.filter((b) => !b.zugeordnet).length > 0 &&
               <span className="seg-badge" title={`${tankbelege.filter((b) => !b.zugeordnet).length} ${tt("Tankbelege ohne Zuordnung")}`} aria-label={`${tankbelege.filter((b) => !b.zugeordnet).length} ${tt("Tankbelege ohne Zuordnung")}`}>{tankbelege.filter((b) => !b.zugeordnet).length}</span>}</button>
           {/* UPDATE 5 · 29.09.2026 (clause 219) — l'écran n°6 de la section 5.
               Une entrée NEUVE dans le bandeau de cet écran ; aucune des neuf
               existantes n'est retirée, renommée ni fondue (n°60). */}
-          <button className={seg === "lnw" ? "on" : ""} data-gruppe="vorbereitung" onClick={() => setSeg("lnw")}>{tt("LNW-Vorbereitung")}</button>
+          <button className={seg === "lnw" ? "on" : ""} data-gruppe="vorbereitung" data-ordre="mehr" onClick={() => setSeg("lnw")}>{ordreAn ? tt("Vorbereiten (auf Bestellung)") : tt("LNW-Vorbereitung")}</button>
           {/* 30.09.2026 · Wortlaut 266 — LE POSTFACH. Une entrée NEUVE dans le
               bandeau de cet écran ; aucune des existantes n'est retirée,
               renommée ni fondue (n°60). L'ancre vise la PORTE, pas son
               libellé : une recette qui vise un mot traduit ne mesure plus
               rien dès qu'on ouvre l'écran en turc (clause 232). */}
-          <button className={seg === "postfach" ? "on" : ""} data-gruppe="eingang" data-anker="ln-volet-postfach"
+          <button className={seg === "postfach" ? "on" : ""} data-gruppe="eingang" data-ordre="zutun" data-anker="ln-volet-postfach"
             onClick={() => setSeg("postfach")}>{tt("Postfach")}</button>
-          <button className={seg === "kanal" ? "on" : ""} data-gruppe="vorbereitung" onClick={() => setSeg("kanal")}>{tt("Sakra-Kanal")}</button>
-          <button className={seg === "qualitaet" ? "on" : ""} data-gruppe="archiv" onClick={() => setSeg("qualitaet")}>{tt("Sakra-Qualität")}</button>
-          <button className={seg === "dateien" ? "on" : ""} data-gruppe="archiv" onClick={() => setSeg("dateien")}>{tt("Dateien")}</button>
-          <button className={seg === "verlauf" ? "on" : ""} data-gruppe="archiv" onClick={() => setSeg("verlauf")}>{tt("Verlauf")}</button>
+          <button className={seg === "kanal" ? "on" : ""} data-gruppe="vorbereitung" data-ordre="mehr" onClick={() => setSeg("kanal")}>{tt("Sakra-Kanal")}</button>
+          <button className={seg === "qualitaet" ? "on" : ""} data-gruppe="archiv" data-ordre="mehr" onClick={() => setSeg("qualitaet")}>{tt("Sakra-Qualität")}</button>
+          <button className={seg === "dateien" ? "on" : ""} data-gruppe="archiv" data-ordre="mehr" onClick={() => setSeg("dateien")}>{tt("Dateien")}</button>
+          <button className={seg === "verlauf" ? "on" : ""} data-gruppe="archiv" data-ordre="mehr" onClick={() => setSeg("verlauf")}>{tt("Verlauf")}</button>
           {/* E3 · 30.09.2026 (update 11, clause 219) — L'ÉCRAN n°13 DE LA
               SECTION 5. Une entrée NEUVE ; aucune des onze existantes n'est
               retirée, renommée ni fondue (n°60). Elle porte son ancre, comme
               `ln-volet-praesenz` : une recette qui vise un mot traduit ne
               mesure plus rien dès qu'on ouvre l'écran en turc. */}
-          {dossier && <button className={seg === "dossier" ? "on" : ""} data-gruppe="zuordnung" data-anker="ln-volet-dossier"
+          {dossier && <button className={seg === "dossier" ? "on" : ""} data-gruppe="zuordnung" data-ordre="mehr" data-anker="ln-volet-dossier"
             onClick={() => setSeg("dossier")}>{tt("LN-Dossier")}</button>}
-          {klassisch && <button className={seg === "klassisch" ? "on" : ""} data-gruppe="zuordnung" onClick={() => setSeg("klassisch")}>{tt("Klassisch")}</button>}
+          {klassisch && <button className={seg === "klassisch" ? "on" : ""} data-gruppe="zuordnung" data-ordre="mehr" onClick={() => setSeg("klassisch")}>{tt("Klassisch")}</button>}
         </div>
         {(seg === "offen" || seg === "zeitraum") && <button className="btn-dark" onClick={() => mgmt.anmahnen()}>⏰ {tt("Fehlende anmahnen")}</button>}
         {seg === "zeitraum" && <div className="conf-pill">{boxBilanz.komplett}/{boxBilanz.gesamt} {tt("Boxen komplett")}</div>}

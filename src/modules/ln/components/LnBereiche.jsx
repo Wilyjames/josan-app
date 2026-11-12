@@ -9,16 +9,16 @@ import { tt } from "../../../i18n.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { LN_BEREICHE, ersterReiter } from "../lnBereiche.js";
 
-export default function LnBereiche({ aktiv, zahlen = {}, da = () => true, onWahl, reiterLabel = {} }) {
+export default function LnBereiche({ aktiv, zahlen = {}, da = () => true, onWahl, reiterLabel = {}, gruppen = LN_BEREICHE, erster = ersterReiter }) {   // LN-ORDRE W2 (12.11) : `gruppen`/`erster` = les quatre groupes de lnOrdre.js sous AN ; sans eux, les cinq Bereiche d'hier
   return (
     <nav className="ln-bereiche no-print" aria-label={tt("Bereiche des Moduls Leistungsnachweise")} data-anker="ln.bereiche">
-      {LN_BEREICHE.map((b) => {
+      {gruppen.map((b) => {
         const an = b.id === aktiv;
         const n = zahlen[b.id] || 0;
         const reiter = b.segs.filter((s) => da(s)).map((s) => tt(reiterLabel[s] || s)).join(" · ");
         return (
           <button key={b.id} type="button" className={"ln-card ln-bereich" + (an ? " an" : "")} aria-pressed={an}
-            title={reiter} data-anker={`ln.bereich-${b.id}`} onClick={() => onWahl && onWahl(ersterReiter(b.id, da))}>
+            title={reiter} data-anker={`ln.bereich-${b.id}`} onClick={() => onWahl && onWahl(erster(b.id, da))}>
             <span className="mod-bereich-ic"><LinienIcon name={b.icon} /></span>
             <span className="mod-bereich-text">
               <b className="ln-card-t">{tt(b.titel)}</b>
