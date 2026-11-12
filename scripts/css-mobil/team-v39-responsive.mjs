@@ -13,6 +13,7 @@
 //   saisie       fil ouvert : le champ de saisie et le bouton d'envoi sont premiers sous le doigt
 //  Usage : node scripts/css-mobil/team-v39-responsive.mjs [url] [sortie.json] [images]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync, mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const BASIS = process.argv[2] || "http://localhost:5202", AUS = process.argv[3] || "team-v39-responsive.json", BILDER = process.argv[4] || null;

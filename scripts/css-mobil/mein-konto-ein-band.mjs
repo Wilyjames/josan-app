@@ -5,6 +5,7 @@
 // dont le haut est dans les 480 premiers pixels ; seuls les plus extérieurs comptent. Attendu : 1 à chaque taille.
 // ET les sauts de Mein Konto (boutons .zentrale-glied de la bande de l'écran) : tous visibles, lisibles (≥ 4,5:1, clair et
 // sombre), atteints à la tabulation, et Entrée amène leur section dans l'écran (en haut, ou aussi haut que la fin de page le permet) (Wilfrid : « aucune fonction manquante »).
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs"; const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const G = [[390, 844], [768, 1024], [1024, 768], [1440, 900]];
 const { KONTO_ABSCHNITTE } = await import("../../src/modules/gemeinsam/zentralen.js");

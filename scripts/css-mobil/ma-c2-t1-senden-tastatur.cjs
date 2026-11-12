@@ -1,3 +1,4 @@
+require("../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 const { chromium } = require("playwright");
 const G=[[320,568],[360,640],[390,844],[430,932],[568,320],[667,375],[844,390],[1024,768],[1280,800]];
 const F=[["krank","Krank"],["sonst","Sonstig"],["gespraech","Gespräch"]];

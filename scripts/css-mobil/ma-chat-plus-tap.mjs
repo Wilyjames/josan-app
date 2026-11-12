@@ -10,6 +10,7 @@
 //   unter-tabbar     même page défilée au maximum, le 🎤 reste sous la barre d'onglets fixe (inatteignable)
 //  Usage : node scripts/css-mobil/ma-chat-plus-tap.mjs [url] [sortie.json]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const BASIS = process.argv[2] || "http://localhost:5201"; const AUS = process.argv[3] || "ma-chat-plus-tap.json";

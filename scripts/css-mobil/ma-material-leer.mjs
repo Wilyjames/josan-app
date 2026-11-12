@@ -6,6 +6,7 @@
 //  Usage : node scripts/css-mobil/ma-material-leer.mjs [url] [sortie.json] [--mutant]
 //   --mutant : l'état vide retiré et ses marges collées au bord (l'ancienne carte creuse) → rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");

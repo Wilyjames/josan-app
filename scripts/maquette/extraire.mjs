@@ -25,6 +25,7 @@
 //   "viewport": [390, 844] }
 // Relancer le script réécrit les deux fichiers : comparer avec git diff.
 // =============================================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";

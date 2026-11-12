@@ -31,6 +31,7 @@
 //          [--titel]  (titres de toutes les vues du menu, 360 à 620 px, clair)
 //  Code de sortie : 0 = vert, 1 = au moins un rouge, 2 = sonde cassée.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module";
 import { writeFileSync, mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);

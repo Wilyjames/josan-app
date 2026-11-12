@@ -7,6 +7,7 @@
 //  Usage : node scripts/css-mobil/ma-seitenleiste-logo.mjs [url] [sortie.json] [--mutant]
 //   --mutant : l'ancien logo (168 de large, ~100 px image de haut, marges d'avant) → Heute descend : rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");

@@ -1,4 +1,5 @@
 // variante de scripts/maquette/coque-schirm.cjs pour le Profil (ouvert par l'avatar), horloge figée
+require("../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 const { chromium } = require("playwright");
 const [, , png, uhr, w = "390", port = "5179"] = process.argv;
 (async () => {

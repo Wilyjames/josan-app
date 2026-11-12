@@ -7,6 +7,7 @@
 //  Usage : node scripts/css-mobil/ma-sakra-zeitfeld.mjs [url] [sortie.json] [--mutant]
 //   --mutant : Zeiterfassung.jsx servi avec IstFeld = input pour la Sakra aussi (les input[time] nus) → rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");

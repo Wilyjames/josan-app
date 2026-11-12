@@ -7,6 +7,7 @@
 //           libellés de la palette). Mutants : --mutant (croix 34×34) ; --mutant-spalten (2 colonnes au bureau) ; --mutant-label (« Ab »).
 //  Usage : node scripts/css-mobil/ma-c2-tap.mjs [url] [--mutant | --mutant-spalten | --mutant-label]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const BASIS = process.argv.find((a) => a.startsWith("http")) || "http://localhost:5179"; const MUT = process.argv.includes("--mutant");
