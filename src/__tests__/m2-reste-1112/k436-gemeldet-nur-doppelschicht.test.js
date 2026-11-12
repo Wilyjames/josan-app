@@ -1,0 +1,74 @@
+// ============================================================
+//  M2.reste-non-fait · 12.11.2026 — WORTLAUT 436 : « TOUTES LES INDICATIONS
+//  SUR LE MITARBEITER PLANIFIÉ SE FONDENT SUR CELUI QUI EST EN « ABGERECHNET
+//  ALS » ; SEULE LA DOUBLESCHICHT REGARDE « GEMELDET ALS ». […] Toute lecture
+//  directe de « gemeldet » hors Doppelschicht est un défaut à corriger, et le
+//  banc le garde. »
+//
+//  LE BANC QUI GARDE (il n'existait pas : wortlaut-435-436 ③ ne gardait que
+//  Vortag et Simulation). Il balaie src/ (hors bancs) et relève chaque lecture
+//  de `.gemeldet` qui n'est NI la forme admise « abgerechnet d'abord »
+//  (effektiveZelle, `abgerechnet || gemeldet`) NI une écriture. Chaque reste
+//  est nommé ci-dessous, fichier par fichier, avec son motif, relu à la main
+//  le 12.11 : aucun ne fonde une indication sur « gemeldet ». Une lecture
+//  NEUVE (ou un fichier neuf) rougit : on la range dans la forme admise, ou on
+//  écrit ici pourquoi elle n'est pas une indication. Aucune donnée.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { execSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+
+/** Les lignes qui lisent `.gemeldet` hors forme admise (commentaires et écritures exclus). */
+export function treffer(text) {
+  const out = [];
+  String(text).split("\n").forEach((z, i) => {
+    if (!/\.gemeldet\b/.test(z)) return;
+    const t = z.trim();
+    if (t.startsWith("//") || t.startsWith("*") || t.startsWith("/*")) return;
+    if (/abgerechnet/.test(z)) return;                                       // forme admise : abgerechnet d'abord (ou effektiveZelle)
+    if (/\.gemeldet\s*=[^=]/.test(z)) return;                                // écriture de la colonne, pas une lecture
+    out.push(i + 1);
+  });
+  return out;
+}
+
+const AUTRE_SENS = "autre « gemeldet » : quantités du LN, compteur de cloches ou booléen — pas la cellule du plan";
+const ERLAUBT = {
+  "src/components/UnterwegsLeiste.jsx": [2, "compteur de notifications envoyées (number)"],
+  "src/legacy/App.jsx": [7, "2 × Doppelschicht (dayCount, la seule exception admise) ; 3 × « vorher » du Verlauf d'une écriture de la colonne gemeldet ; 2 × le champ de saisie « gemeldet als » lui-même"],
+  "src/lib/assistent/planTuer.js": [1, "« vorher » du Verlauf d'une écriture de la colonne"],
+  "src/lib/assistent/veille.js": [1, AUTRE_SENS],
+  "src/lib/demo/zwillingKette.demodata.js": [1, "données de démonstration"],
+  "src/lib/demoData.js": [2, "données de démonstration"],
+  "src/lib/demoWeltRest.js": [2, "données de démonstration"],
+  "src/lib/dokument/ablage.js": [2, AUTRE_SENS],
+  "src/lib/kopieTuer.js": [1, "contrôle de la colonne gemeldet elle-même, après abgerechnet (copie d'une cellule)"],
+  "src/lib/lnwPlanEingaben.js": [1, AUTRE_SENS],
+  "src/lib/nachweis.js": [4, AUTRE_SENS],
+  "src/lib/planung/wochenVorschlag.js": [2, AUTRE_SENS],
+  "src/lib/woche.js": [1, "effektiveZelle : le repli APRÈS abgerechnet (la règle même)"],
+  "src/modules/antraege/logic.js": [2, "Tausch (écriture de la colonne : vorher) ; checkinPlanName après abMaId/abgerechnet"],
+  "src/modules/dateien/components/DokumentAnsicht.jsx": [2, AUTRE_SENS],
+  "src/modules/einsatzsteuerung/components/NachweisPanel.jsx": [2, AUTRE_SENS],
+  "src/modules/einsatzsteuerung/logic.js": [1, "la personne de la colonne gemeldet quand on ÉCRIT cette colonne"],
+  "src/modules/einsatzsteuerung/saat.js": [1, "semis de démonstration"],
+  "src/modules/ln/components/LnwVorbereitung.jsx": [2, AUTRE_SENS],
+  "src/modules/maDesign2/stunden/Stunden.jsx": [1, AUTRE_SENS],
+  "src/modules/material/nichterhalten.js": [1, AUTRE_SENS],
+};
+
+describe("436 · « gemeldet » ne fonde aucune indication hors Doppelschicht", () => {
+  it("① le détecteur mord : une lecture nue est vue ; la forme admise, l'écriture et le commentaire ne le sont pas", () => {
+    expect(treffer("const n = zelle.gemeldet;")).toEqual([1]);
+    expect(treffer("const n = pd.abgerechnet || pd.gemeldet;\nzelle.gemeldet = name;\n// pd.gemeldet\n * pd.gemeldet")).toEqual([]);
+    expect(treffer("if (z.gemeldet === name) x();")).toEqual([1]);
+  });
+  it("② src/ ne porte que les lectures nommées ici, au même nombre", () => {
+    const files = execSync("git ls-files 'src/*.js' 'src/*.jsx'", { encoding: "utf8" }).split("\n")
+      .filter((f) => f && !f.includes("__tests__") && !/\.test\./.test(f));
+    const ist = {};
+    for (const f of files) { const n = treffer(readFileSync(f, "utf8")).length; if (n) ist[f] = n; }
+    const soll = Object.fromEntries(Object.entries(ERLAUBT).map(([f, [n]]) => [f, n]));
+    expect(ist).toEqual(soll);
+  });
+});
