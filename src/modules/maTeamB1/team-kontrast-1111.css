@@ -1,0 +1,33 @@
+/* 11.11.2026 · M3.css-ma — WAGON W3-ma, CONTRASTE ET CIBLES DE TEAM MA (balayage CSS du 11.11).
+   POURQUOI UNE SECONDE FEUILLE : team-b1.css est à sa borne de banc (79 règles sur 80, team-ma-jetons ④)
+   et on ne monte jamais une borne. Mêmes règles de maison que team-b1.css :
+   JETONS MA SEULEMENT (werkzeug/ma-jetons-werte.json + échelles --sp-*, --mx-fs-*, --tap), aucune couleur écrite.
+   Elle corrige ce que src/lib/komm12-ma-premium.css (feuille KOMM-12, .maapp×6) a posé par-dessus la palette :
+   ① .mx-trow .mx-ub, ② .mx-tseg>button>i, ③ .mx-team-push .mx-btn.pri — blanc sur le vert vif : 3,03:1 mesuré
+     dans l'app (seuil 4,5). Ils reprennent le vert d'état de la maison : de jour fond --st-ok + blanc (6,4:1),
+     de nuit fond --st-ok (pâle) + encre --auf-akzent (9,7:1) — exactement ce que team-b1.css:148 fait déjà
+     pour .mx-ub.mx-team-dringend et pour le bouton du bandeau, et que KOMM-12 écrasait.
+   ④ l'heure de la bulle « moi » (.mx-tm2) : 4,04:1 de jour, 2,04:1 de nuit → l'encre à 80 % (7,8 / 4,8:1).
+   ⑤ « ✎ Bearbeiten » / « 🗑 Löschen » (.mx-bm.me .mx-mini) de JOUR : blanc sur la bulle vert pâle, 1,15:1 —
+     illisible. De jour la bulle est claire : le libellé prend l'encre (13:1). La nuit ne change pas (7,98:1).
+   ⑥ « Vollbild » (.mx-team-voll) 100×28 et ⑦ la recherche (.mx-team-suche) 402×40 (hauteur imposée par
+     KOMM-12) : cible tactile < 44. Vollbild garde sa taille, sa ZONE s'étend (::after, comme B1-r5) ;
+     la recherche reprend la hauteur de la maison (--tap), comme la palette la voulait (ma-app.js:1346).
+   Banc : src/__tests__/css-ma-1111/ma-kontrast-cible.test.js (mesure l'app réelle, clair et sombre). */
+
+/* ①②③ — le vert qui porte du blanc */
+.maapp.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) :is(.mx-trow .mx-ub,.mx-team-push .mx-btn,.mx-tseg>button>i){background:var(--st-ok);color:var(--mx-auf-nacht)}
+[data-theme="dark"] .maapp.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) :is(.mx-trow .mx-ub,.mx-team-push .mx-btn,.mx-tseg>button>i){color:var(--auf-akzent)}
+
+/* ④ — l'heure dans la bulle « moi » */
+.maapp.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm.me .mx-bb .mx-tm2{color:color-mix(in srgb,var(--tinte) 80%,transparent)}
+
+/* ⑤ — les gestes de la bulle « moi », de jour seulement */
+html:not([data-theme="dark"]) .maapp.maapp .mx-bm.me .mx-mini{color:var(--tinte)}
+
+/* ⑥ — « Vollbild » : la taille ne bouge pas, la zone de touche fait --tap */
+.maapp .mx-team-voll{position:relative}
+.maapp .mx-team-voll::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--tap));height:max(100%,var(--tap));transform:translate(-50%,-50%)}
+
+/* ⑦ — la recherche de Team : la hauteur de la maison */
+.maapp.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-team-suche{height:var(--tap);min-height:var(--tap)}
