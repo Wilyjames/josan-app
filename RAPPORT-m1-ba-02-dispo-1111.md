@@ -132,6 +132,7 @@ Observations :
   - m1/ba-02-rot-p047-1111 @4fed1d1b5d : p047 rouvre la barre de rubriques que replie le hotfix 88504a86bd (aucune assertion changée) ; son build interne filtre ^VITE_SUPABASE_ et ne réutilise qu'un dist marqué
 - Contrôle : 33a + ersatz2 + rot-0611 → einsatzsteuerung + koordination 210 / 2143 verts ; p047 2/2 ; les autres modules du lot étaient verts.
 - Bus à A.chef-train : …mlf4 (ersatz2, rot-0611), …ra81 (rot-p047), puis …dymk (les 2 mises à jour).
+- 12.11 ~07:10Z · rot-p047 v2 @4abd4751e5 (signalé par M3.chef-perf …qmek : 39 sorties Google du Chromium COMPLET) : executablePath retiré → headless-shell par défaut ; fusion 33a → garde @6dfaaf9adb dans l'arbre ; sous env -u + lanceur-sur.sh (M2) : 2/2 vert, tentatives sortantes : 0. RENDU A.chef-train …6wj1, copie M3.chef-perf …95s5.
 
 ### En attente : FAUTE 477-7.3 (de A.chef-lib, à moi)
 - `einsatzsteuerung/components/PlanungsPanel.jsx:283` (268 sur prod) : ajouter `konto: ein.relais.kontoId` à `relaisVorschlagen`, pour que la réponse à un relais aille au compte qui a posé la question.
