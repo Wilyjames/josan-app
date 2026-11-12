@@ -598,7 +598,7 @@ import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; impo
 // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
 // lisent : une seule écriture de « ce que le plan demande », jamais deux.
-import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort } from "../modules/antraege/logic.js";   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */ import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */ import { reOhneLnGrund } from "../modules/ln/rechnungLnPflicht.js";   /* T38 R9-c : sur cette ligne (remplacée, aucune ligne insérée) */
+import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort } from "../modules/antraege/logic.js";   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */ import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */
 import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from "../lib/geld.js";
 // F1 (28.09.2026) — `nachDuplikationReindexieren` : la duplication réindexe
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
@@ -14716,8 +14716,8 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
         <div key={i} className="drow"><span className="b w150">{b.name}</span><span>{tt(DAYS_S[b.tag])}</span>
           <span className="grow fns">{b.kunde}</span>
           {/* BOUTON ⑦ */}
-          <button className="linkbtn" disabled={nurLesen||!!reOhneLnGrund(b)}   /* T38 R9-c (db:pflichten = "ein" ; AUS = aujourd'hui) : sans LN, grisé avec motif */
-            title={nurLesen?tt(lesegrund({bi:b.block,d:b.tag})):(reOhneLnGrund(b)?tt(reOhneLnGrund(b)):undefined)}
+          <button className="linkbtn" disabled={nurLesen}
+            title={nurLesen?tt(lesegrund({bi:b.block,d:b.tag})):undefined}
             onClick={()=>setFlag(b,"re",true)}>{tt("RE setzen ✓")}</button></div>))
         :<div className="okrow">{I.check}<span>{tt("Alle RE gesetzt.")}</span></div>}</Sec>
     </div></>}

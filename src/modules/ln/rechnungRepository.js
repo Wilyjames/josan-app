@@ -23,7 +23,6 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";
 // S161-1 / S161-2 : le lundi d'un weekTag — l'unique regle de la maison.
 import { montagVonWeekTag, isoDay } from "../../lib/dates.js";
-import { rechnungLnPflichtPruefen } from "./rechnungLnPflicht.js";   // T38 · R9 (12.11.2026) : derrière read_from["db:pflichten"], AUS
 
 export const RECHNUNG_ZUORDNUNG_KEY = "state:rechnungzuordnung";
 export const RECHNUNG_QK = ["ln", "rechnungzuordnung"];
@@ -207,7 +206,6 @@ const _rechnungRepositoryRoh = {
       && String(altBest.betrag) === String(betrag)) return { zuordnung: z, rec: altBest };
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
     // Der Vorschlag 1:1 trägt keinen Zeitraum : der Kasten nennt den Monat.
-    await rechnungLnPflichtPruefen([key], async () => (await import("./repository.js")).lnRepository.list());   // T38 · R9 : interrupteur AUS = rien ne change
     const zuBest = await geschlosseneMonate(...monateZwischen(zrVon, zrBis), ...tageDesKastens(key, tage));
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
@@ -259,7 +257,6 @@ const _rechnungRepositoryRoh = {
     if (alleDa) return { zuordnung: z };
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
     // Les Kästen du lot sont ceux dont un jour tombe dans [von, bis] : ses mois suffisent.
-    await rechnungLnPflichtPruefen(keys, async () => (await import("./repository.js")).lnRepository.list());   // T38 · R9 : le lot entier, ou rien
     const zuZeitraum = await geschlosseneMonate(...(von || bis ? monateZwischen(von, bis) : keys.map((k) => tagVonKey(k))));
     const neu = { ...(z || {}) };
     const ts = new Date().toISOString();

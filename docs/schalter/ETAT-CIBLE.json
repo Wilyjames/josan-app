@@ -1043,15 +1043,6 @@
   },
   {
    "quelle": "read_from",
-   "cle": "db:pflichten",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "ein",
-   "fiche": "docs/schalter/db-pflichten.md",
-   "migration": "20261112431100_m2_t38_r9_re_nur_mit_ln.sql"
-  },
-  {
-   "quelle": "read_from",
    "cle": "planung:monat_zu_server",
    "prod": null,
    "staging": null,
