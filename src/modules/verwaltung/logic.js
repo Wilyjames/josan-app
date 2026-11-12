@@ -268,7 +268,7 @@ export function dokumentRegel(einstellungen) {
   return DOKUMENT_REGELN.includes(r) ? r : DOKUMENT_REGEL_STANDARD;
 }
 
-export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, ausnahmeSchluessel, voraussetzungsFunktionen, dokumentRegel });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
+function maPlanbarRoh(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar: maPlanbarRoh, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, ausnahmeSchluessel, voraussetzungsFunktionen, dokumentRegel });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
   const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
   // AUDIT 24.07 (scénario Verwaltung) : on jugeait DOCUMENT PAR DOCUMENT, si
   // bien qu'un renouvellement ne débloquait pas — l'ancien exemplaire périmé
@@ -350,7 +350,7 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
 //  Schein de fonction. LOT I (11.11.2026) : Bahnarzt et Psycho ne ferment pas
 //  cette paie (exemption lue Helfer) ; tout autre Pflicht la ferme.
 // ============================================================
-export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze,
+function maPlanbarFuerEinsaetzeRoh(maDokumente, dokumentTypen, einsaetze,
   einstellungen = null, jetzt = new Date(), opt = null) {   // B2 : opt.maId, pour le oui / non du serveur
   // Une seule mesure par couple (fonction, jour) : vingt Schichten de Sipo le
   // même jour posent la même question vingt fois.
@@ -1469,4 +1469,40 @@ export function psaUnterMindest(psaArtikel) {
 /** Somme des montants de Bestellungen (optionnellement d'un seul statut). */
 export function psaBestellungenSumme(bestellungen, { nur } = {}) {
   return (bestellungen || []).filter((b) => !nur || b.status === nur).reduce((s, b) => s + (+b.betrag || 0), 0);
+}
+
+// ============================================================
+//  HOTFIX 12.11.2026 — SIPO ⇒ 425 (ordre du propriétaire ; règle et texte :
+//  sipo425.js). Ajouté EN FIN de fichier : les lignes au-dessus sont citées
+//  par numéro. `maPlanbar` garde sa signature et ses lecteurs ; il passe par
+//  la règle (Sipo couvert ⇒ 425 couvert), sauf pour la porte de la paie
+//  (opt.lohn) et sous AUS.
+//  `funktionenWirksam` = la liste à AFFICHER et à CONTRÔLER ; `funktionenVon`
+//  reste la liste BRUTE (éditeurs, écritures, paie).
+// ============================================================
+import { mitSipo425, sipoDeckt425, nenntHfe, sipo425An, SIPO_CODE } from "./sipo425.js";
+function sipoGedeckt(maDokumente, dokumentTypen, now, einstellungen, opt) {
+  const sipoTypen = (dokumentTypen || []).filter((t) => t && !t.pflicht && voraussetzungsFunktionen(t).includes(SIPO_CODE));
+  if (!sipoTypen.length) return false;
+  const ids = new Set(sipoTypen.map((t) => t.id));
+  const jetzt = now || new Date();
+  const hat = (maDokumente || []).some((d) => d && !d.deletedAt && ids.has(d.typId)
+    && (!d.ablaufAm || tageBis(d.ablaufAm, jetzt) >= 0) && dokumentPruefung(d) === "geprueft");
+  if (!hat) return false;
+  const r = maPlanbarRoh(maDokumente, dokumentTypen, [funktionsLabel(SIPO_CODE)], jetzt, einstellungen, opt);
+  return !!r && Array.isArray(r.gruende) && r.gruende.length === 0;
+}
+export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) {
+  if ((opt && opt.lohn) || !sipo425An()) return maPlanbarRoh(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt);
+  // La liste reste BRUTE ici : un 425 seulement dérivé n'ajoute aucun motif (il ne rend personne « nicht planbar »).
+  const r = maPlanbarRoh(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt);
+  return nenntHfe(r) ? sipoDeckt425(r, sipoGedeckt(maDokumente, dokumentTypen, now, einstellungen, opt), opt) : r;
+}
+/** Les Funktionen d'un homme telles qu'on les AFFICHE et les CONTRÔLE (EIN : 425 dérivé de Sipo). */
+export function funktionenWirksam(ma, maFunktionen) {
+  return mitSipo425(funktionenVon(ma, maFunktionen));
+}
+/** Un mois DÉJÀ TRAVAILLÉ = la paie : il se juge comme avant, interrupteur ou non (opt.lohn). */
+export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze, einstellungen = null, jetzt = new Date(), opt = null) {
+  return maPlanbarFuerEinsaetzeRoh(maDokumente, dokumentTypen, einsaetze, einstellungen, jetzt, { ...(opt || {}), maId: opt && opt.maId, lohn: true });
 }
