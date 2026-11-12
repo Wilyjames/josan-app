@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 16:07Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 16:37Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -48,6 +48,13 @@
   - 431500 fuehrerscheine étage 1 (fefebc6e) : numéro définitif, OUI (…8i03) ; bascule en 2 gestes (interrupteur + anwenden) ;
   - FILE-35 v2 sur a/mig-1111 @8e214c246d : 52 fichiers (418630 et 431250 sortis), app_state 82 → 97, sonde v2 de 223 objets (…snwm).
 - Règle M2 : jamais npx ni npm exec dans un banc.
+- 16:17Z : 418580 (5c40317b) et 418620 (8beb08af) re-OUI (…at9w) ; FILE-35 v3 sur a/mig-1111 @fbaaf2a7eb, envoyée à A.chef-train (…axr4, gel 18:30Z) ; sonde v2 inchangée.
+- 16:20Z : ordre 429500 → 429930 juste (…bkdk). LOT L : version corrigée 111700/111920 confirmée EN PROD par M2 (4 md5), clos (…0axm).
+- 16:37Z :
+  - wagon SMART @2f9a8eeb88 : md5 égaux à la FILE-35 ; manifeste 402180 juste (…, à compléter au remesurage) ;
+  - 418630 v3 (e601c094) : OUI technique, hors 35.
+- 431500 : le contenu CHANGE (projection TL/EL, md5 local annoncé 025ec23e), mon OUI de l'étage 1 ne vaut pas pour elle. J'attends le RENDU.
+- Hotfix LN (chef-lib-a) : un numéro en priorité 1 s'il en demande un.
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
 - Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
