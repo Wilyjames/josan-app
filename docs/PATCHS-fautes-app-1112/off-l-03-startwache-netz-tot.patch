@@ -22,15 +22,15 @@ index 5fa8c8fee3..be73cb15c0 100644
        });
 diff --git a/src/__tests__/preuves-1111/off-l-03-startwache-netz-tot.test.js b/src/__tests__/preuves-1111/off-l-03-startwache-netz-tot.test.js
 new file mode 100644
-index 0000000000..6c7d6ba731
+index 0000000000..4c67e31624
 --- /dev/null
 +++ b/src/__tests__/preuves-1111/off-l-03-startwache-netz-tot.test.js
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,40 @@
 +// off-l-03 ② (M2.fautes-app, 12.11.2026) — réseau MORT mais navigator.onLine vrai : après l'entrée par la mémoire de
 +// l'appareil (correctif PR-off-l-03, AuthGate.jsx), la garde de démarrage effaçait la session (« anmelden ») parce
 +// qu'elle croyait l'appareil en ligne. Sous l'interrupteur `start_wache_netz_tot` (AUS), AuthGate marque l'entrée
 +// due au réseau (`notausgangRef.netzTot`) et StartWache la dit « hors ligne » à la règle (src/lib/startWache.js,
-+// inchangée) : « ok », la session reste. PATCH docs/PATCHS-fautes-app-1112/off-l-03-startwache-netz-tot.md.
++// inchangée) : « ok », la session reste. L'interrupteur se lit HORS LIGNE (schalterAnGemerkt, off-l-03 ③, backendFlag.js). PATCH docs/PATCHS-fautes-app-1112/off-l-03-startwache-netz-tot.md.
 +import { describe, it, expect } from "vitest";
 +import { readFileSync } from "node:fs";
 +import { startWacheEntscheid } from "../../lib/startWache.js";
@@ -40,7 +40,7 @@ index 0000000000..6c7d6ba731
 +/** L'expression `offline` RÉELLE de StartWache, exécutée. */
 +const offlineVon = ({ onLine, netzTot, an }) => {
 +  const zeile = /const offline = (.+?); const sichtbar = /.exec(SW)[1];
-+  return new Function("navigator", "r", "schalterAn", "return " + zeile + ";")({ onLine }, { notausgang: { current: true, netzTot } }, (k) => an && k === "start_wache_netz_tot");
++  return new Function("navigator", "r", "schalterAnGemerkt", "return " + zeile + ";")({ onLine }, { notausgang: { current: true, netzTot } }, (k) => an && k === "start_wache_netz_tot");
 +};
 +const urteil = (o) => startWacheEntscheid({ bootSichtbar: true, durchNotausgang: true, abgelaufen: false, schonEntschieden: false, offline: offlineVon(o) });
 +
@@ -58,12 +58,16 @@ index 0000000000..6c7d6ba731
 +  it("EIN : entrée par la mémoire SANS échec réseau (serveur lent) → « anmelden », comme avant", () => {
 +    expect(urteil({ onLine: true, netzTot: false, an: true })).toBe("anmelden");
 +  });
++  it("StartWache lit l'interrupteur par schalterAnGemerkt (lisible sans réseau), pas par schalterAn", () => {
++    expect(SW).toContain('schalterAnGemerkt("start_wache_netz_tot")');
++    expect(SW).not.toContain('schalterAn("start_wache_netz_tot")');
++  });
 +  it("témoin mode avion (onLine faux) → « ok », EIN ou AUS", () => {
 +    expect(urteil({ onLine: false, netzTot: false, an: false })).toBe("ok");
 +  });
 +});
 diff --git a/src/components/StartWache.jsx b/src/components/StartWache.jsx
-index 877a0a9b31..48620aeb91 100644
+index 877a0a9b31..4750e6e21b 100644
 --- a/src/components/StartWache.jsx
 +++ b/src/components/StartWache.jsx
 @@ -2,7 +2,7 @@
@@ -71,7 +75,7 @@ index 877a0a9b31..48620aeb91 100644
  // la garde vit à côté. La règle et son pourquoi : lib/startWache.js.
  import { useEffect, useRef } from "react";
 -import { START_WACHE_MS, startWacheEntscheid, bootSichtbar, sitzungAbgelaufen, hilfeZeigen } from "../lib/startWache.js";
-+import { START_WACHE_MS, startWacheEntscheid, bootSichtbar, sitzungAbgelaufen, hilfeZeigen } from "../lib/startWache.js"; import { schalterAn } from "../data/backendFlag.js";
++import { START_WACHE_MS, startWacheEntscheid, bootSichtbar, sitzungAbgelaufen, hilfeZeigen } from "../lib/startWache.js"; import { schalterAnGemerkt } from "../data/backendFlag.js";
  
  export function useStartWache({ session = null, aktiv = false, notausgang = null, onZurAnmeldung = null, onAbmelden = null, ms = START_WACHE_MS } = {}) {
    const entschieden = useRef(null);   // le jeton pour lequel la garde a déjà tranché
@@ -80,7 +84,7 @@ index 877a0a9b31..48620aeb91 100644
      const amNetz = () => { wartetAufNetz = false; uhr = setTimeout(pruefen, ms); };   // FAUTE StartWache (A.l-horsligne) : le réseau revient → la même minuterie, une fois
      const pruefen = () => {
 -      const r = rufe.current; const offline = typeof navigator !== "undefined" && navigator.onLine === false; const sichtbar = bootSichtbar(document);
-+      const r = rufe.current; const offline = (typeof navigator !== "undefined" && navigator.onLine === false) || (!!(r.notausgang && r.notausgang.netzTot) && (() => { try { return schalterAn("start_wache_netz_tot"); } catch { return false; } })()); const sichtbar = bootSichtbar(document);
++      const r = rufe.current; const offline = (typeof navigator !== "undefined" && navigator.onLine === false) || (!!(r.notausgang && r.notausgang.netzTot) && (() => { try { return schalterAnGemerkt("start_wache_netz_tot"); } catch { return false; } })()); const sichtbar = bootSichtbar(document);
        const urteil = startWacheEntscheid({
          bootSichtbar: sichtbar,
          durchNotausgang: !!(r.notausgang && r.notausgang.current),
