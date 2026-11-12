@@ -9,7 +9,7 @@ import { torWache } from "../../lib/torwache.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
-import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
+import { berlinTag, berlinTagPlus, berlinTeile } from "../../lib/dates.js";
 import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm, sitzplaetze, ueberbelegt, plaetzeVorgabe, fgAlsFahrten } from "./logic.js";
 // La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
@@ -105,7 +105,7 @@ function fahrgemeinschaftRechtFehler(rolle, schreibRechte) {
   if (rolle == null || String(rolle).trim() === "") return null;
   return darfSchreiben("fahrgemeinschaft", clean(rolle), schreibRechte) ? null
     : "Kein Schreibrecht „Fahrgemeinschaft“ — die Freigabe wurde entzogen";
-} export const FG_REGISTER_RECHT_SCHALTER = "fahrgemeinschaft_register_recht"; function registerRechtPruefen(rolle, schreibRechte) { let an = false; try { an = schalterAn(FG_REGISTER_RECHT_SCHALTER); } catch { an = false; } const ak = verlaufAkteur() || {}; const rf = an ? fahrgemeinschaftRechtFehler(clean(rolle) || ak.drole || null, schreibRechte ?? schreibRechteAktuell()) : null; if (rf) throw new Error(rf); }   // BA-05 · AB2-3 (VT2609) : le registre §23b (bestaetigen/ablehnen/statusSetzen) garde le droit, DERRIÈRE l'interrupteur AUS ; fiche docs/schalter/fahrgemeinschaft-register-recht.md
+} export const FG_REGISTER_RECHT_SCHALTER = "fahrgemeinschaft_register_recht"; function registerRechtPruefen(rolle, schreibRechte) { let an = false; try { an = schalterAn(FG_REGISTER_RECHT_SCHALTER); } catch { an = false; } const ak = verlaufAkteur() || {}; const rf = an ? fahrgemeinschaftRechtFehler(clean(rolle) || ak.drole || null, schreibRechte ?? schreibRechteAktuell()) : null; if (rf) throw new Error(rf); } function berlinMinute(x) { const t = berlinTeile(x); if (!t) return String(x || "").slice(0, 16).replace("T", " "); const z = (n) => String(n).padStart(2, "0"); return `${t.jahr}-${z(t.monat)}-${z(t.tag)} ${z(t.stunde)}:${z(t.minute)}`; }   // BA-05 · AB2-3 (VT2609) : le registre §23b (bestaetigen/ablehnen/statusSetzen) garde le droit, DERRIÈRE l'interrupteur AUS ; fiche docs/schalter/fahrgemeinschaft-register-recht.md
 
 const _roh = {
   async liste() {
@@ -1308,7 +1308,7 @@ const _fahrgemeinschaften = {
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "empfang_zurueckgezogen",
       akteur, grund: clean(grund), ref: id,
-      vorher: `zugesagt am ${String(bisher).slice(0, 16).replace("T", " ")}`,
+      vorher: `zugesagt am ${berlinMinute(bisher)}`,   // BA-05 · G-07a : l'heure de Berlin, pas l'UTC
       nachher: "keine Zusage",
       details: { wer: name || maId, datum: fg.datum, baustelle: fg.baustelle } });
     invalidiereAlles();
@@ -1332,7 +1332,7 @@ const _fahrgemeinschaften = {
     if (!clean(grund)) throw new Error("Grund ist Pflicht — eine Absage wird nie stumm ausgesprochen.");
     const alt = await _fahrgemeinschaften.liste();
     const fg = alt.find((x) => x.id === id);
-    if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
+    if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden."); if (fg.status === "Beendet") throw new Error("Diese Fahrgemeinschaft ist bereits beendet — eine Absage ist nicht mehr nötig.");   // BA-05 · G-06 : une FG dissoute ne redevient pas « Problem »
     const wer = maId || norm2(name);
     if (!wer) throw new Error("Wer sagt ab?");
     // ============================================================
