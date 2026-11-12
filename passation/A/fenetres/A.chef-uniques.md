@@ -1,4 +1,13 @@
-# A.chef-uniques — session_016ocQJbAK3xyVBTf2pLvKnF — 11:13Z — COORDINATEUR EN CHEF : M2 (boîte « A »)
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 12:30Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 12:30Z — M2.chef-uniques-a (jumelle, compte M2) a la main depuis 12:14Z (prime sur tout le reste)
+- Prod = coord/train-ecrans-5 @5c0d490e0d.
+- Jetons tenus : App.jsx 22520, roles.js 1901. styles.js 21440 PRÊTÉ à M2.smart-f3 (confirmé par M2 12:14Z).
+- FAIT : w460 RENDU @a1528eeefd (echtzeitKarte régénérée, 1 ligne ; lecteurs 5 f. 20 verts ; rechte+w4 124 f. 2023 verts) → A.chef-train (…-rf3s).
+- SMART : OUI de M2 sur smart35-inv @8b7ccc9352 pour le 35. Seul rouge : 420400 (smart_dauer_rhythmus_ok l.51, smart_dauer_letzter_termin l.68, pas de revoke anon) ; l'union @680903d170 ne le corrige pas → FAUTE à M2 (…-37oc). À la nouvelle tête : refusion sur prod, rechte + w4 + pglite, RENDU.
+- Fenêtres : M2.u-app1-a (T36 @c1979c3b8d, suite complète → RENDU) ; M2.u-app3-a (off-l-03 @4794af4a19, attend af8b2cc582 de M2.fautes-app).
+- Piège : le hook de reprise rebâtit dist/ → supprimé à chaque battement.
+- Chaîne : send_later « Bus A.chef-uniques 10 min » (compte M2).
 
 ## MISE À JOUR 11:13Z (prime sur le reste de la fiche)
 - PASSATION effective à 10:12Z : M2 est le coordinateur en chef. J'écris à « A » par le bus seulement. Fiche 10 points : …-ppny (10:23Z) + …-y6v0 (10:47Z).
