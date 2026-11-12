@@ -14,7 +14,7 @@
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { miniReact, rendern, zuruecksetzen } from "../../anforderungen/__tests__/miniHooks.js";
-import { rohSchluesselImRendu, istRohschluessel, statusWort, STATUS_WORT } from "../statusWort.js";
+import { rohSchluesselImRendu, istRohschluessel, statusWort, STATUS_WORT, ROH_SCHLUESSEL } from "../statusWort.js";
 
 // `miniHooks` ne connaît pas `useSyncExternalStore` (lu par `useLeseFehler`,
 // lib/leseFehlerHook.js) : on le sert tel quel, l'abonnement n'ayant rien à
@@ -34,6 +34,8 @@ vi.mock("../../../lib/storage.js", async (orig) => {
 
 const R = await import("react");
 const { UrlaubTab } = await import("../../verwaltung/components/VerwaltungBereich.jsx");
+const { ANTRAG_TIMELINE_WORT } = await import("../../antraege/timeline.js");
+const { antragStatusMeldung } = await import("../../abwesenheit/logic.js");
 
 /** Le TEXTE que l'œil lit dans l'arbre rendu — les morceaux séparés par une
  *  espace, pour que deux mots collés ne cachent pas une clé. */
@@ -95,5 +97,35 @@ describe("T27 ② l'écran du congé (VerwaltungBereich · UrlaubTab)", () => {
   it("un état DÉJÀ allemand reste mot pour mot — la table ne réécrit pas ce qui se lit", async () => {
     LAGER["state:antraege"] = [ANTRAG("a-6", "genehmigt", "2026-12-01", "2026-12-03")];
     expect(await rendre()).toContain("Genehmigt");
+  });
+});
+
+describe("T27 ③ UNE table, et elle sait tout ce que les autres savent", () => {
+  // Quatre tables vivaient côte à côte (timeline, chat/gesendetAnsicht,
+  // dispoteam/kommRubriken, components/MaSearch) et deux écrans n'en avaient
+  // AUCUNE. On ne réécrit pas les quatre — on exige que la table unique
+  // CONNAISSE chacune de leurs clés : un état neuf ne pourra plus atteindre
+  // un écran sans son mot.
+  it("les neuf mots canoniques de l'Antrag sont les siens, mot pour mot", () => {
+    for (const [k, w] of Object.entries(ANTRAG_TIMELINE_WORT))
+      expect(STATUS_WORT[k], `timeline.${k}`).toBe(w);
+  });
+
+  it("les mots hérités que la base porte encore ont le leur", () => {
+    for (const k of ["eingereicht", "in_pruefung", "storniert"])
+      expect(STATUS_WORT[k], k).toBeTruthy();
+    // `antragStatusMeldung` (abwesenheit/logic.js) nomme les six états que le
+    // Mitarbeiter reçoit : la table unique les connaît tous.
+    for (const k of ["genehmigt", "abgelehnt", "in_pruefung", "storniert", "eingereicht", "rueckfrage"])
+      expect(antragStatusMeldung(k).label, k).toBeTruthy();
+    for (const k of ["genehmigt", "abgelehnt", "in_pruefung", "storniert", "eingereicht", "rueckfrage"])
+      expect(STATUS_WORT[k], k).toBeTruthy();
+  });
+
+  it("toute clé déclarée brute a son mot — aucune ne reste orpheline", () => {
+    for (const k of ROH_SCHLUESSEL) {
+      expect(STATUS_WORT[k], k).toBeTruthy();
+      expect(STATUS_WORT[k], k).not.toBe(k);
+    }
   });
 });
