@@ -168,3 +168,9 @@ Brief des fenêtres T : docs/m3-perf-mesure-1111/outils/bloc-fenetres-T.md, plus
 - T29 : m3/t29-1112 @6f02f1fb4e, RENDU …6rkn, FAUTE T29-1 …k5tg (à poser APRÈS ou AVEC la branche). À décider : le geste « retirer » (FAUTES App.jsx).
 - T30 : m3/t30-1112 @73cfbb827f, RENDU …jli2, FAUTE T30-1 …cufy.
 Aucune fenêtre vivante dans le compte M3 côté chef-perf. Reste : la ligne de base vitesse sur la prod (méthode plus haut).
+
+### 08:12Z — LIGNE DE BASE VITESSE DU 34 : EN COURS
+- Arbre : prod express 33b @ed6b4c7ad0, plus scripts/r33/boot-bank/ de cette branche (@99f3560ab5 : le build sous vitest passe en NODE_ENV=production, MAX_ASSETS inchangé), plus le lanceur sondes-garde (non suivi). GARDE-OK.
+- Script : docs/m3-perf-mesure-1111/outils/base34.sh. 3 passes × 3 profils × 5 écrans, sous lanceur-piège. Chaque JSON est poussé au fil de l'eau dans docs/m3-perf-mesure-1111/base34-ed6b4c7ad0/l<passe>/.
+- Course d'essai (Dispo, Wochenplan) : verte, tentatives sortantes 0.
+- Pour reprendre : relancer base34.sh depuis la passe/case manquante. Ensuite, tableau des médianes avec outils/tab2.mjs (adapter les chemins) et publication à M3 (avant = la prod).
