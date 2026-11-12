@@ -19,7 +19,7 @@ import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { materialRepository } from "../repository.js";
 import { normName } from "../logic.js";
-import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx";
+import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // Paquet GO 34 ③ : plus d'input de date nu (agenten-datumfeld ③)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { verlustNachtraeglichAn, verlustBaustellen, verlustLage, verlustEmpfaengerVorschlag, verlustNachtraeglichFehler,
   verlustText, VERLUST_TEXTE } from "../verlustNachtraeglich.js";
@@ -102,8 +102,8 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
           {weg && <div className={"hint" + (weg === "ausgabe" ? "" : " orange")} data-anker="material-verlust-weg" data-weg={weg}>
             {weg === "ausgabe" ? tt(verlustText("offen", { menge: lage.draussen })) : tt(VERLUST_TEXTE.nachtraeglich) + " " + tt("Im Lager:") + " " + lage.imLager}</div>}
           <label className="lbl">{tt("Menge")} *<input className="inp" inputMode="decimal" value={menge} onChange={(e) => setMenge(e.target.value)} data-anker="material-verlust-menge" /></label>
-          <label className="lbl">{tt("Datum der Feststellung")}<input className="inp" type="date" max={heute} value={feststellung} onChange={(e) => setFeststellung(e.target.value)} /></label>
-          <label className="lbl">{tt("Vermutetes Verlustdatum (optional)")}<input className="inp" type="date" max={heute} value={vermutet} onChange={(e) => setVermutet(e.target.value)} /></label>
+          <label className="lbl">{tt("Datum der Feststellung")}<DatumFeld className="inp" max={heute} value={feststellung} onChange={(e) => setFeststellung(e.target.value)} /></label>
+          <label className="lbl">{tt("Vermutetes Verlustdatum (optional)")}<DatumFeld className="inp" max={heute} value={vermutet} onChange={(e) => setVermutet(e.target.value)} /></label>
           <label className="lbl">{tt("Grund des Verlusts (Pflicht)")}<textarea className="inp ta" rows={3} value={grund} onChange={(e) => setGrund(e.target.value)} data-anker="material-verlust-grund" /></label>
           <label className="lbl">{tt("Empfänger (optional)")}<input className="inp" value={empfName} onChange={(e) => setEmpf(e.target.value)} placeholder={vorschlag ? vorschlag.name : ""} /></label>
           <MaterialFotoAnhang foto={foto} onFoto={setFoto} onFehler={(m) => setFehler(tt(m))} />
