@@ -148,7 +148,7 @@ async function lauf(profil, theme, touch, breiten) {
   const neu = async () => { try { await ctx.close(); } catch { /* déjà fermé */ } ({ ctx, page } = await oeffnen(profil, theme, touch)); };
   // --onglets : les onglets internes de l'écran ([role=tab] hors menu latéral et barre MA), un par un → case « écran›onglet »
   // 12.11 : + les bandes de « Reiter » sans role=tab (ln : .ln-reiter>button) — sinon les sous-écrans LN ne sont jamais mesurés.
-  const ONGLETS_SEL = '[role="tab"]:not(.side *):not([data-anker^="ma-tab-"]), [class*="reiter"]>button:not([role="tab"]):not(.side *)';
+  const ONGLETS_SEL = '[role="tab"]:not(.side *):not([data-anker^="ma-tab-"]), [class*="reiter"]>button:not([role="tab"]):not(.side *), .mod-bereiche button[data-anker*=".bereich-"]';   // + tuiles de groupe ModulBereiche (8 écrans, au pointeur fin) — constat M3.audit-admin
   for (const view of views) {
     const fait = new Set();
     let onglets = [];
