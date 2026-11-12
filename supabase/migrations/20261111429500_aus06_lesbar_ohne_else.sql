@@ -150,6 +150,11 @@ begin
     return;
   end if;
   if position('/* 20261111429500 AUS-06 */' in v_def) > 0 then return; end if;   -- rejouable
+  -- WELTEN (comme S1 ⑥) : une base qui ne porte pas la forme S1 (bancs « sans r35 / sans S1 ») : NOTICE.
+  if position('public.app_state_ma_lesen_urteil(p_key)' in v_def) = 0 then
+    raise notice 'AUS-06 : app_state_lesbar unveraendert (diese Welt traegt nicht die Fassung 20261103180000)';
+    return;
+  end if;
   v_n := (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt);
   if v_n <> 1 then
     raise exception 'AUS-06 : motif de app_state_lesbar trouvé % fois (attendu 1)', v_n;
