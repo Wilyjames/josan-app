@@ -13616,7 +13616,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .ze-abr-paar{display:flex;gap:var(--sp-3);min-width:0;flex-wrap:wrap}
 .ze-abr-vor,.ze-abr-end{display:flex;flex-direction:column;gap:2px;
  flex:1 1 0;min-width:0}
-.ze-abr-vor b,.ze-abr-end b{font-size:var(--t-basis);font-weight:var(--fw-zahl);
+.ze-abr-vor b,.ze-abr-end b{font-size:var(--t-text);font-weight:var(--fw-zahl);
  font-variant-numeric:tabular-nums;overflow-wrap:break-word}
 /* L intitule d une valeur : discret, en capitales CSS et jamais dans le
    texte — une chaine ecrite en majuscules ne se traduit pas deux fois. */
