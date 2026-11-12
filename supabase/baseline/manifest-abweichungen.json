@@ -899,6 +899,9 @@
       "spalte:bautagebuch_eintraege.week_tag",
       "spalte:bautagebuch_eintraege.wetter",
       "tabelle:bautagebuch_eintraege"
+    ],
+    "20261112431220": [
+      "koerper:dokument_version_archivieren(p_key text, p_id text, p_version bigint)"
     ]
   },
   "jamais": {
