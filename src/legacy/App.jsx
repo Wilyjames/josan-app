@@ -3980,7 +3980,7 @@ function WarteschlangeFuss({onHome,toast}){
   </>);
 }
 
-function Dispo(props){
+function Dispo(props){const [stammSuche,setStammSuche]=useState("");   /* VT2609 #26 (M1.ba-02) : la ligne du Zahlen-Cockpit ouvre les Stammdaten sur CETTE personne */
   // 13.09.2026 — `setUiWieImHaus` ARRIVAIT dans les props (il est dans `shared`)
   // mais n'était pas ouvert ici : l'option « Wie im Haus » du sélecteur de police
   // appelait un nom qui n'existe pas dans cette portée, et rendre sa police au
@@ -6016,7 +6016,7 @@ function Dispo(props){
         {view==="projekte"&&<ProjekteBereich data={data} drole={drole}
           akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} toast={props.toast}
           verf={props.verf} antraege={props.antraege} qualis={props.qualis}/>}
-        {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport} onZiel={oeffneZiel}/>}
+        {view==="stamm"&&<Stammdaten key={"stamm|"+stammSuche} startSuche={stammSuche} {...props} onExport={props.onExport} onImport={props.onImport} onZiel={oeffneZiel}/>}
         {/* 04.09.2026 — LE JOURNAL DE SON PROPRE DOMAINE (audit des écrans,
             §« aucun écran de Verlauf pour … verwaltung … alors que les
             scénarios S41-S60 leur demandent d'y relire leurs propres
@@ -6102,7 +6102,7 @@ function Dispo(props){
           <GfCockpit view={view} toast={props.toast} akteur={drole} person={akteurPerson(verlaufAkteur())||""}
             benutzerVorname={dispoVorname(props.account?.email,props.dispoProfiles)}
             mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk} rechnreg={props.rechnreg} ist={props.ist} befund={props.befund}
-            week={week} lnState={props.lnState} waState={props.waState} goto={go}
+            week={week} lnState={props.lnState} waState={props.waState} goto={(v,z)=>{if(v==="stamm")setStammSuche((z&&z.name)||"");return go(v);}}
             istErreichbar={(v)=>allow.includes(v)}
             /* 08.10.2026 · 444 ② — LA MÊME PORTE QUE LA BANDE ET LA LAGE.
                Trois endroits montrent le même fait ; ils ouvrent donc le
@@ -18260,11 +18260,11 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
       </Sec>}
   </div>);
 }
-function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,onZiel=null,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,mitarbeiterUmbenennen}){
+function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,onZiel=null,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,mitarbeiterUmbenennen,startSuche=""}){
   const sd=data.stammdaten;
   // 09.10.2026 : « dans la liste des Mitarbeiter on doit pouvoir faire la
   // recherche ». Le nom vit dans un champ de saisie, que Strg+F ne lit pas.
-  const [maSuche,setMaSuche]=useState(""); const [maSucheFeld,maSuchePh,maSucheTitel]=usePasstPlatzhalter(tt("Mitarbeiter suchen (Name, E-Mail, Telefon) …"),tt("Mitarbeiter suchen …"));/* r363.6 (O1) */
+  const [maSuche,setMaSuche]=useState(startSuche||""); const [maSucheFeld,maSuchePh,maSucheTitel]=usePasstPlatzhalter(tt("Mitarbeiter suchen (Name, E-Mail, Telefon) …"),tt("Mitarbeiter suchen …"));/* r363.6 (O1) */ useEffect(()=>{if(!startSuche||typeof document==="undefined")return;const el=document.querySelector("[data-anker=\"stammdaten.mitarbeiter-suche\"]");if(el&&el.scrollIntoView)el.scrollIntoView({block:"center"});},[startSuche]);   /* VT2609 #26 : à l’ouverture depuis le Cockpit, le champ de recherche vient en vue (sinon la page garde le défilement du Cockpit) */
   // ============================================================
   //  01.10.2026 · W7 (Wortlaut 259) — LA ZUORDNUNG DE LA VERWALTUNG, LUE ICI
   //  PARCE QUE LA LISTE DES FONCTIONS EN A BESOIN.
