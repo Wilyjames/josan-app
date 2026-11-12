@@ -11674,7 +11674,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
         (clause 228). Cibles de 44 px, focus visible, aucune couleur en dur :
         tout vient des jetons du theme, en clair comme en sombre. ---- */
 .lnp{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
- border:1px solid ${C.line};border-radius:12px;background:${C.paper};min-width:0}
+ border:1px solid var(--linie);border-radius:12px;background:var(--grund);min-width:0}
 .lnp-klein{padding:var(--sp-2);border:0;background:transparent}
 .lnp-sichten,.lnp-achsen{min-width:0}
 .lnp-sichten button,.lnp-achsen button{min-height:var(--tap)}
