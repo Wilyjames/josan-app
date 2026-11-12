@@ -46,6 +46,8 @@ import { planSatz } from "../../../lib/planung/planSatz.js";
 import { satzAblegen } from "../../../lib/planung/satzPost.js";
 import { formulieren } from "../../../lib/assistent/formulierung.js";
 import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
+// SMART-JA09 (12.11.2026, josan.ma_heute, AUS = prod) — l'onglet Heute du Mitarbeiter : Josan parle le premier, quatre exemples, le vers du jour.
+import { maHeuteAn, istMaHeute, MA_BEISPIELE, MA_BRIEFING, maFrageArt, maAntwort, maVersHeute } from "../maHeute.js";
 // LOT F et LOT M (02.10.2026, clause 340) — la liste des travaux et le retour
 // sous une reponse. Les deux modules sont PURS : le stockage leur est passe.
 import {
@@ -215,6 +217,17 @@ function VerstandenLeiste({ eintrag, onKorrektur }) {
   );
 }
 
+/** SMART-JA09 — le vers du jour dans l'onglet Heute du Mitarbeiter : petit, discret, jamais dans le chemin. */
+function MaVers({ jetzt }) {
+  const v = maVersHeute(jetzt || new Date());
+  return (
+    <p className="ja-quelle" data-anker="assistent.vers">
+      <span>„{v.text}“</span> <span>{v.stelle}</span>
+      {v.feierabend ? <span data-anker="assistent.feierabend"> · {v.feierabend}</span> : null}
+    </p>
+  );
+}
+
 /** Une réponse entière, à l'anatomie du concept. */
 function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste, onKorrektur,
   relais = null, onRelais = null }) {
@@ -327,8 +340,11 @@ export default function AssistentFrage({
   fileWelt = null, aufschuebe = null,
   // Pour le banc : un stockage et une heure injectés.
   speicher = undefined, jetzt = undefined,
+  // SMART-JA09 — le plan que l'hôte du Mitarbeiter tient déjà (`data.weeks`), lu seulement sous `josan.ma_heute`.
+  maWochen = null,
 }) {
   const sp = speicher === undefined ? geraeteSpeicher() : speicher;
+  const maModus = maHeuteAn() && istMaHeute({ gross, kontext });   // SMART-JA09 : AUS → false, l'écran d'hier
   const [text, setText] = useState(startText);
   // Les sources de l'hôte, lues AU MOMENT où la question part. Une heure
   // injectée (`jetzt`, pour le banc) y entre : « heute » et « morgen » se
@@ -345,9 +361,10 @@ export default function AssistentFrage({
   // Le briefing n'entre pas dans l'historique : ce n'est pas une question de
   // la personne.
   const [faden, setFaden] = useState(() => {
-    if (!gross) return [];
+    if (!gross && !maModus) return [];
     const darf = (id) => FRAGEN[id] && !FRAGEN[id].darf(kontext);
-    const q = darf("tageslage") ? BRIEFING_FRAGE.tageslage : darf("was_fehlt") ? BRIEFING_FRAGE.was_fehlt : null;
+    const q = maModus ? (darf("was_fehlt") ? MA_BRIEFING : null)
+      : darf("tageslage") ? BRIEFING_FRAGE.tageslage : darf("was_fehlt") ? BRIEFING_FRAGE.was_fehlt : null;
     if (!q) return [];
     const e = frageStellen(q, kontext, weltJetzt());
     return [{ id: "a0", text: q, e, f: formulieren(e, sprache), zeit: (jetzt || new Date()).toISOString(), briefing: true }];
@@ -392,6 +409,15 @@ export default function AssistentFrage({
     const q = String(frage == null ? text : frage).trim();
     if (!q) return; if (!ersetzt && diktat.current && diktat.current.verwerfen) diktat.current.verwerfen();   // audit 11.11 : une question partie à la main ne repart pas une 2e fois par la dictée encore ouverte
     const w0 = weltJetzt();
+    // SMART-JA09 — « meine nächste Schicht » et « was kommt » : lus dans le plan de l'hôte, pour cette personne seulement.
+    const maArt = maModus && !ersetzt ? maFrageArt(q) : null;
+    if (maArt) {
+      zaehler.current += 1;
+      const fM = maAntwort(maArt, { wochen: maWochen, person: kontext.person, jetzt: jetzt || new Date(), sprache });
+      const eintragM = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: fM, zeit: (jetzt || new Date()).toISOString() };
+      setErgebnis(null); setFaden([eintragM]); setText(""); merken(q, fM, eintragM.zeit);
+      return;
+    }
     const e = frageStellen(q, kontext, w0);
     // Wortlaut 456 ④ — UNE PHRASE QUI N'EST PAS UNE QUESTION PEUT ÊTRE UN ORDRE.
     // Le Faktenraum garde la priorité ; sinon le catalogue des ordres la lit, et
@@ -625,6 +651,7 @@ export default function AssistentFrage({
       ) : (
         <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Josan")}</label>
       )}
+      {maModus ? <MaVers jetzt={jetzt} /> : null}
 
       {gross ? (
         <nav className="ja-reiter" data-anker="assistent.reiter">
@@ -712,7 +739,7 @@ export default function AssistentFrage({
           ) : null}
           {faden.map((x, i) => (
             <div key={x.id} className="ja-wechsel">
-              {gross && x.briefing ? (
+              {(gross || maModus) && x.briefing ? (
                 <p className="ja-briefing" data-anker="assistent.briefing">{tt("Das Wichtigste für heute")}</p>
               ) : null}
               {gross && !x.briefing ? (
@@ -795,6 +822,14 @@ export default function AssistentFrage({
             {liste.filter((id) => FRAGEN[id]).map((id) => (
               <button key={id} type="button" className="ja-chip" data-anker="assistent.beispiel" onClick={() => stellen(tt(FRAGEN[id].beispiel))}>
                 {tt(FRAGEN[id].beispiel)}
+              </button>
+            ))}
+          </div>
+        ) : maModus ? (
+          <div className="ja-chips ja-beispiele" data-anker="assistent.beispiele">
+            {MA_BEISPIELE.map((b) => (
+              <button key={b.id} type="button" className="ja-chip" data-anker="assistent.beispiel" data-beispiel={b.id} onClick={() => stellen(tt(b.satz))}>
+                {tt(b.satz)}
               </button>
             ))}
           </div>
