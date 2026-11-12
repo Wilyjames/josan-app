@@ -27,3 +27,9 @@ Base : origin/coord/train-ecrans-5 @ed6b4c7ad0 (prod 33b). Compte : A.t23 pour A
   - `lot-l-sicherheit/l9-l15-rejeu-ordre-pglite.test.js:51` — GREFFEN doit nommer 20261112402160 (même cas que 428500/428510).
   Patch appliqué à blanc : 21/21 vert, puis retiré de ma branche.
 - Migrations (l-refus-grants-manifest, migrationen-versionen-eindeutig, qcm-f8, szenario.28, papierkorb-ziel-qk) : 87/87.
+
+## Suite (12.11 ~09:25Z) — 2 actes de registre déclarés (OUI d'A.chef-lib)
+- `audit-entscheid/d9-konto-umhaengen.test.js:167` : "edge_drossel_zaehlen" ajouté à la liste des RPC permises, sur la ligne existante, commentaire T23 en fin de ligne.
+- `lot-l-sicherheit/l9-l15-rejeu-ordre-pglite.test.js:52` (ligne 51 dans la demande, décalée d'une ligne) : GREFFEN nomme 20261112402160, sur la ligne existante, commentaire T23 en fin de ligne.
+- Aucune assertion retirée, aucune ligne insérée.
+- Rejoué : t23 + ces 2 fichiers + lecteurs des migrations + g6-edge-drossel : 10 fichiers, 113/113 ; voisins (37 fichiers) : 554/554.
