@@ -82,3 +82,8 @@ Immédiat, sans deploy ; garde et greffe redeviennent muettes. Retrait complet :
   (aucun recâblage à la suppression) ; il lit son PDF (par texte) mais pas `meine_lohnabrechnungen()` ni la
   table. Défaut existant, hors de cet interrupteur.
 - Indépendant de C12 (`app_state_c12_schalter`) : les deux peuvent être allumés ensemble.
+
+## Comptage par paire de rôles (demande d'A, 12.11 02:30Z, lecture seule)
+Fichier : `docs/schalter/konto-eine-fiche-ein-konto-paare.sql` (`begin transaction read only … rollback`).
+Sortie : `paar_grob` (mitarbeiter | dispo), `paar_fein` (mitarbeiter | dispo:<drole>), `fiches`, `fiches_2_aktive_offene`, `konten_aktiv` — comptages seuls, aucun nom, aucun identifiant, aucune donnée de paie.
+Sert aux questions Q1 (une fiche = un seul compte actif ouvert ?) et Q2 (Dispo + Mitarbeiter sur une même fiche ?). Banc : `src/__tests__/zero-g38-1111/g38-paare-abfrage-pglite.test.js`.
