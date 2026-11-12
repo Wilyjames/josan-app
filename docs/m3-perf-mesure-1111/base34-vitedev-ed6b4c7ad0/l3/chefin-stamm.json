@@ -1,0 +1,87 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "chefin",
+   "ev": {
+    "bootAn": 1187,
+    "bootAus": 2229,
+    "txt": "JOSAN | COCKPIT | Suchen … | Ctrl K | Tutorial | Assistenz | Koordination | Controlling | Disposition | Leistungsnachw",
+    "menue": 2229,
+    "ruhe": 3748
+   },
+   "menue_ms": 2229,
+   "req_bis_menue": 13,
+   "kb_bis_menue": 372,
+   "statik_kb_gz_bis_menue": 0,
+   "statik_n_bis_menue": 85,
+   "req_bis_ruhe": 27,
+   "kb_bis_ruhe": 394,
+   "db_ms": 379,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "97-347 POST token",
+    "531-790 rechte_katalog",
+    "535-828 role_permissions 60KB",
+    "548-833 role_permissions 50KB",
+    "806-1061 profiles",
+    "1194-1449 (app:demoglobal,plan:index)",
+    "1200-1453 plan_wochen",
+    "1203-1454 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1464-1774 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 84KB",
+    "1482-1801 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1507-1762 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1511-2031 POST rpc/plan_wochen_lesen 70KB",
+    "1781-2036 POST rpc/app_state_eigen_viele_lesen[state:conf2+state:durchfuehrung+state:zeitbefunde]"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:stamm"
+    ],
+    "ms_klick_bis_letztes": 1957,
+    "statik_kb_gz_gesamt": 0,
+    "statik_kb_gz_schirm": 0,
+    "statik_schirm": [
+     "/src/modules/lohn/components/zahlLesbar.js 0",
+     "/src/modules/lohn/components/bueroPersonalSchirm.js 0",
+     "/src/modules/lohn/datevPnrUebernahme.js 0"
+    ],
+    "req_schirm": 3,
+    "kb_schirm": 0,
+    "doppelt": [],
+    "req_liste": [
+     "POST /functions/v1/admin-accounts 0KB",
+     "POST rpc/kv_tabellen_lesen[state:fuelreq] 0KB",
+     "state:lohnkonditionen 0KB"
+    ],
+    "knoten": 2201,
+    "titel": "Verwaltung & System",
+    "lt_n": 7,
+    "lt_max": 1129,
+    "lt_summe": 2304
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 1,
+    "gesamt": 2,
+    "req_gesamt": 32,
+    "schluessel": 2
+   }
+  }
+ ]
+}
