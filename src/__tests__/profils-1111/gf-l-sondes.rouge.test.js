@@ -6,8 +6,9 @@
 //  sous scripts/profils-1111/lanceur-sur.sh (proxy-piège, N imprimé, N = 0 exigé).
 //  Chaque sonde scripts/profils-1111/gf-l-*.rouge.mjs exporte lauf() ; son corps et ses conditions sont
 //  ceux de l'ancienne sonde node. UN expect par sonde, sur le même code qu'avant : 0 = vert ; 1/3/4/5 = rouge
-//  (faute prouvée, voulu) ; 2 = banc cassé. Module de harnais neuf et BANK_TMP neuf pour chaque sonde, comme
-//  quand chaque sonde était un processus à part.
+//  (faute prouvée, voulu) ; 2 = banc cassé. Module de harnais neuf pour chaque sonde.
+//  Le BUILD n'est PAS fait ici (M2 07:23Z §2) : une étape de build seule, sans navigateur, le pose avant vitest
+//  (outils-chef-profils/bauen-sondes.mjs) et donne son dossier dans SONDES_DIST ; le banc ne fait que le servir.
 // ============================================================
 import { describe, it, expect, beforeAll, vi } from "vitest";
 import fs from "node:fs";
@@ -25,23 +26,17 @@ beforeAll(() => {
   for (const [k, v] of Object.entries(process.env))
     if (k.startsWith("VITE_SUPABASE_URL") && !istFalscheAdresse(v)) throw new Error(`garde : ${k} n'est pas une adresse morte`);
   if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.HTTPS_PROXY || "")) throw new Error("garde : pas sous lanceur-sur.sh (proxy-piège absent)");
+  if (!process.env.SONDES_DIST || !fs.existsSync(path.join(process.env.SONDES_DIST, "index.html"))) throw new Error("garde : pas de dist construit AVANT vitest (SONDES_DIST)");
 });
 
 describe.sequential("gf-l — sondes navigateur (vitest + garde)", () => {
   for (const f of SONDES) {
     it(f, async () => {
       vi.resetModules();
-      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bk-"));
-      const avant = { BANK_TMP: process.env.BANK_TMP, TMPDIR: process.env.TMPDIR };
-      Object.assign(process.env, { BANK_TMP: tmp, TMPDIR: tmp });
       const lignes = []; const log = vi.spyOn(console, "log").mockImplementation((...a) => { lignes.push(a.join(" ")); });
       let r;
       try { r = await (await import(pathToFileURL(path.join(DOSSIER, f)).href)).lauf(); }
-      finally {
-        log.mockRestore();
-        for (const [k, v] of Object.entries(avant)) if (v == null) delete process.env[k]; else process.env[k] = v;
-        fs.rmSync(tmp, { recursive: true, force: true });
-      }
+      finally { log.mockRestore(); }
       const json = lignes.filter((l) => l.startsWith("{")).pop() || lignes.slice(-1)[0] || "";
       console.info(`${f} : code ${r.code} ; ${json.slice(0, 240)}`);
       expect(r.code, `${f} (code ${r.code}, 2 = banc cassé) ${json.slice(0, 400)}`).toBe(0);
