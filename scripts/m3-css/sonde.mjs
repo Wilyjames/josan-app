@@ -39,8 +39,22 @@ fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const schreib = fs.createWriteStream(OUT, { flags: "a" });
 const fremd = [];
 
+// 12.11 (DEMANDE M3 …1k45, alerte A : HeadlessChrome sur le realtime de PROD) : la machine porte les VRAIES clés dans son
+// environnement, et src/supabase.js lit VITE_SUPABASE_URL_PRODUKTION, puis VITE_SUPABASE_URL, puis une adresse de prod cuite.
+// On force donc TOUTES les adresses à 127.0.0.1:9 (port fermé) et des clés bidon AVANT que vite ne lise l'environnement,
+// on retire le jeton d'accès, et on vérifie ce que vite a lu. Jamais de dist/ servi : la sonde ne sert que les sources.
+const BIDON = "http://127.0.0.1:9";
+for (const k of ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_URL"]) process.env[k] = BIDON;
+for (const k of ["VITE_SUPABASE_KEY_PRODUKTION", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_KEY", "VITE_SUPABASE_ANON_KEY"]) process.env[k] = "bidon";
+delete process.env.SUPABASE_ACCESS_TOKEN;
 const server = await createServer({ configFile: "vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
 await server.listen();
+{
+  const e = server.config.env || {};
+  const faux = Object.entries(e).filter(([k, v]) => /SUPABASE_URL/.test(k) && v !== BIDON);
+  if (faux.length) { console.error("ARRÊT : vite a lu une vraie adresse Supabase (" + faux.map(([k]) => k).join(", ") + ")"); process.exit(3); }
+  console.log("clés bidon vérifiées (" + Object.keys(e).filter((k) => /SUPABASE/.test(k)).length + " variables Supabase à 127.0.0.1:9 / bidon)");
+}
 const basis = "http://127.0.0.1:" + server.httpServer.address().port;
 const browser = await chromium.launch();
 
