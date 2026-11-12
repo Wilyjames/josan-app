@@ -19,8 +19,11 @@
 | W5-cibles | menu latéral + tête (App.jsx/styles.js) | — | 112 | plus tard (jeton A) |
 | exclu | kf-lt-* (hotfix A), material/kraftstoff (M1.zero-responsive) | 9 | 8 | constat au porteur |
 
-## POINT D'ARRÊT (04:44Z, 12.11)
-Train 33 en prod @8ccb1e3112. BLOQUÉ A.chef-train (…t3da) : W4 sort du 33a, 142 > MAX_ASSETS 140 (prod 134). Comptes : W5 136, W5b 136, W5+W5b 138 → W4, W5 et W5b sont RETIRÉS et refaits sans fichier de plus. Aucune fenêtre active. Proposés pour le 34 : W4b @bb9e1ef710, W5c @5605cc3ba9, W6 @deb3c00c12, W7 @8ea60c1142 = 135 assets ensemble sur la prod.
+## POINT D'ARRÊT (06:35Z, 12.11)
+- AUDIT COMPLET (ordre propriétaire, DEMANDE M3 …li95) : 5 fenêtres M3.audit-{ma,dispo,buero,gf,admin}, mesure seule. STOP NAVIGATEUR (A …bg3j) depuis 06:30Z : toutes arrêtées, ps vide confirmé par les 5 ; elles préparent sans lancer. Acquis : ma 140/140 et buero complet (sous clés bidon, 0 requête, 0 WebSocket). Reprise au feu vert M3 (garde A.chef-lib), sonde partagée corrigée d'abord (clef stable des onglets à compteur de dispo + repli par rang d'admin ; « menu-tete » MA fait @c7e6fd36e7).
+- ALERTE prod HeadlessChrome : outils durcis — scripts/m3-css/abri.mjs (clés bidon forcées, arrêt code 3, HTTP + WebSocket coupés) importé par sonde, foto, explore ; QUOI/QUAND déclarés (…umfb, …b8xe) ; SYNCHRO …l2an.
+- JETON styles.js : lot posé m3/css-styles-1111 @e2e8eaedbb (F1–F4 + c-stat-08), RENDU WAGON …yqri, jeton RENDU. 39 lecteurs navigateur non rejoués (interdit).
+- Attendus de A : verdicts W4b, W5c, W6, W7, css-styles.
 | wagon | branche @tête | état |
 |---|---|---|
 | W1-team | m3/css-team-1111 @8af49d0499 | express 33a (gelée) |
