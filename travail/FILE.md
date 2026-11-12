@@ -52,3 +52,5 @@
 | T46 | M3 | basse | PRIS par M3.t33-46 @07:35Z | — | concepts/T46.md — Tutoriel intégré, phase 2 (après le 16.12) |
 | T47 | M1 | haute | PRIS par M1.ba-11 @07:55Z | — | concepts/T47.md — FZ : heures pendant le férié, coupure à minuit |
 | T48 | M1 | haute | PRIS par M1.ba-15 @07:55Z | — | concepts/T48.md — Bautagebuch de chantier (Sakra + Einsatzleitung, client après validation) |
+| T49 | M1 | haute | LIBRE | — | concepts/T49.md — Retirer un message envoyé (sort sceaux-morts ② du rouge) |
+| T50 | A.chef-train | normale | LIBRE | après le 34 | Angle mort de la regex IDIOM.anhaengen (`[...((`) dans gate-sweep.mjs l.247 : la corriger et rendre la liste des portes reclassées AVANT de fondre (mesure A.chef-lib …1ch8) |
