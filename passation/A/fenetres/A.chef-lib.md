@@ -1,5 +1,12 @@
 # A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 12:05Z (A s'est retirée à 12:00Z, ordre du propriétaire : je ne réponds plus qu'à M2, par le bus, adresse « A »)
 
+## 12:45Z — M2.chef-lib-a
+- W1 v2 : OUI, a/w1-verlauf-lib-1112 @3600fbe41b (7/7, 480 f. 5608 verts) ; migration 431200 → M2.mig-a.
+- T47 : correction du propriétaire (…lx2i) ; OUI lnOptimierung SUSPENDU jusqu'à la nouvelle tête ba-11.
+- t37b-inventar @08b82cb0fb : au 35 (M2.chef-train-a).
+- M1.ba-01 : OUI au plan des fiches docs/schalter (…usoe). M1.ba-13 : OUI cat. A sous conditions (…pmcn).
+- M1.ba-14 (supabase.js, aucun repli vers la prod) : j'attends qu'elle pousse dc235a4e54, puis je rejoue (…furs).
+
 ## 12:20Z — M2.chef-lib-a (jumelle, compte M2) a la main depuis 12:09Z (PASSÉ reçu 12:05Z)
 - Adresse bus inchangée : A.chef-lib. Coordinateur : M2. Commits M2 <m2@bus>.
 - FAIT : OUI M2 t37b-inventar @08b82cb0fb relayé (A.chef-train …59n5, A.chef-uniques …bt9t).

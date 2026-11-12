@@ -1,4 +1,4 @@
-# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 12:12Z
+# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 12:41Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -171,3 +171,10 @@
 - Sous-fenêtre M2.t34-a (session_01CJuqpkAgecd52z2rPA84QC) briefée à 12:12Z : suite par liste positive, puis Sipo → rafale → ancêtre 5c0d490e0d → notif-anon, puis la branche du paquet.
 - Ouverts, non acquittés : …nhee, …ndm7 (431130 OUI propriétaire, au 35), …5i23 (T51 lot 2), …qlti (431220 @0c43c30ccc, au 35).
 - Battement : send_later toutes les 10-15 min.
+
+## 12:41Z
+- Paquet GO 34 : m2/paquet-go34-1112 @84733c2b08 = point ① FAKTEN seul (kontrollen.mjs +2, sig 0). Points ②–⑤ attendus de M2.t-urgent (RENDU sur le bus).
+- M2.t34-a : suite 3/19 lots ; lot-00 1 rouge agenten-datumfeld (VerlustMelden.jsx:105-106, couvert par ③) ; lot-01 vert. Fusions à blanc Sipo, rafale, notif-anon : sans conflit, 5c0d490e0d ancêtre, 0 migration, wc OK. Lecteurs : Sipo 256, rafale 38, notif-anon 6.
+- 31 fichiers écartés en plus (207 contre 178) : tous atteignent un lanceur par import (classement STATIQUE, rien lancé ; cage refusée). Maillons : vt2609-profile.mjs:117 (16), fahrer.mjs:135 (6), lauf4/ecran/spielen.mjs:1160 (5), lauf4/ecran/anmelden.mjs:134 (1), zero-pr-1111/tl-c-lib.mjs:64 (2), vt2609-passwort-ausnahme.mjs:918 (1). Ils iront au banc sous lanceur-piège.
+- A.chef-lib informée (…i03s) : @08b82cb0fb va au 35 (décision (a)).
+- Rendus du 35 reçus, non montés : conf2 @95ccb58dee (418430 md5 7a6c55ea, …ahfo) ; T51 @c9f2c8eb45 (…x8mv) ; w460 @a1528eeefd (…rf3s).

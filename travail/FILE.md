@@ -28,7 +28,7 @@
 | T22 | M2 | normale | RENDU @4a64486034 | — | concepts/T22.md — Fin des doubles écritures (bascule vers les tables) |
 | T23 | A.chef-lib | normale | RENDU ACCEPTÉ @76272f15cc (a/t23-1112 v2), A.mig relit 402160 | — | concepts/T23.md — Fonctions serveur : limite d'appels, versions, erreurs |
 | T24 | A.chef-lib | normale | RENDU ACCEPTÉ @c7645b0644 (a/t24-1112 v2), A.mig relit 402170 | — | concepts/T24.md — Notifications : envoi groupé, sans doublon |
-| T25 | A.chef-lib | basse | LIBRE | — | concepts/T25.md — Une seule façon de marquer « supprimé » |
+| T25 | A.chef-lib | basse | PRIS par A.chef-lib (M2.chef-lib-a) @12:55Z, plage M2 431300–431390 | — | concepts/T25.md — Une seule façon de marquer « supprimé » |
 | T26 | A.chef-lib | normale | RENDU ACCEPTÉ @37e43016ae (a/t26-1112), A.mig relit 402190 | — | concepts/T26.md — Seuils de rentabilité invisibles aux salariés |
 | T27 | M3 | haute | RENDU @80b2064f98 (m3/t27-1112) | — | concepts/T27.md — Statuts en clair (fini « in_pruefung ») |
 | T28 | M3 | haute | RENDU @aaec781365 (m3/t28-1112) | — | concepts/T28.md — États d'erreur sur 41 écrans |
