@@ -301,6 +301,12 @@
       "funktion:lohnmonat_schluessel_spricht(p_monat text, p_vor text)",
       "koerper:lohnmonat_geschlossen(p_monat text, p_vor text)",
       "koerper:lohnmonat_schluessel_spricht(p_monat text, p_vor text)"
+    ],
+    "20261112402130": [
+      "funktion:notify_auto_taeglich(p_heute date)",
+      "funktion:notify_auto_taeglich_soll(p_heute date)",
+      "koerper:notify_auto_taeglich(p_heute date)",
+      "koerper:notify_auto_taeglich_soll(p_heute date)"
     ]
   },
   "jamais": {
