@@ -279,3 +279,10 @@ Suites : antraege + maDesign2 + zeitbefund + lohn : 521 fichiers / 4630 verts ; 
 - 04:47Z, correction demandée par M1 : le passage du verrou Notfall de 60 s à 20 s et le timeout GPS de 15 s étaient MES choix, pas la valeur de la prod. Remis à la valeur de la prod 33 (STANDORT_SPERRE_MS = 60000, pas de timeout).
   - Le banc ba-01 « GPS muet » suit maintenant la valeur de la prod : il avance l'horloge de 60 s au lieu de 20 s, avec le même nombre d'expect. Réécriture déclarée.
   - Ce qui reste de ma fusion par rapport à la prod : sur un refus, un avis err, et Kann nicht qui se rouvre avec le texte tapé.
+
+## 23. Alerte d'A, 06:04Z (HeadlessChrome sur le realtime prod) : vérification
+- Ici, rien pendant la fenêtre de l'alerte : aucun navigateur ni vite/preview ne tourne, et le dernier rejeu navigateur s'est arrêté vers 04:43Z.
+  Le walker `gesten.mjs` coupe tout sauf 127.0.0.1 et le faux bank.supabase.co (route.abort). Le realtime est simulé par routeWebSocket, sans connectToServer.
+- Constat : le conteneur porte des variables VITE_SUPABASE_*_PRODUKTION. Mes builds de banc ne surchargeaient que STAGING, donc les dist locaux contenaient aussi l'URL de prod (jamais appelée, jamais servie hors 127.0.0.1).
+  Les 5 dist sont supprimés. Règle de build désormais : `env -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION VITE_SUPABASE_URL_STAGING=https://bank.supabase.co VITE_SUPABASE_KEY_STAGING=sb_publishable_bank npx vite build …`.
+- Bancs navigateur suspendus jusqu'au feu de M1.
