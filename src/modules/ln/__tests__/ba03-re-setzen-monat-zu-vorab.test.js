@@ -16,3 +16,16 @@ describe("RE setzen : le mois clos, avant le clic", () => {
     expect(V).toMatch(/disabled=\{!!reZuText\(e\)\} title=\{reZuText\(e\) \|\| undefined\} onClick=\{\(\) => mgmt\.reSetzen\(e, true/);
   });
 });
+
+describe("LnDossier : Phase setzen / zurücknehmen lisent les mois des jours touchés, avant le clic", () => {
+  const D = readFileSync(new URL("../components/LnDossier.jsx", import.meta.url), "utf8");
+  const DR = readFileSync(new URL("../dossierRepository.js", import.meta.url), "utf8");
+  it("la porte juge chaque jour par lnMonatAusKey(key)", () => {
+    expect(DR).toContain("const monat = lnMonatAusKey(key);");
+  });
+  it("l'écran prend les mêmes jours (phaseZielTage) et le même mois, sans dépendre du montage", () => {
+    expect(D).toContain("phaseZielTage(dossier, dossier.tage.find((t) => t.pflichtig) || dossier.tage[0]).map((t) => lnMonatAusKey(t && t.key))");
+    expect(D).toContain("monatZu: !!monatGeschlossen || !!zuMonat });");
+    expect(D).toContain('(monatGeschlossen || zuMonat) ? "Dieser Monat ist geschlossen — an diesem Nachweis ändert sich nichts mehr."');
+  });
+});

@@ -42,3 +42,19 @@ describe("VMA-Regel speichern : le droit de la porte (lohn.saetze_pflegen), avan
     expect(LB).toContain('title={!darfLohnsaetzePflegen(drole) ? vmaRechtText() :');
   });
 });
+
+describe("KlaerungTab : anlegen / verwerfen / zurücknehmen lisent le mois clos, avant le clic", () => {
+  const KT = readFileSync(new URL("../components/KlaerungTab.jsx", import.meta.url), "utf8");
+  const KL = readFileSync(new URL("../klaerung.js", import.meta.url), "utf8");
+  it("même phrase que klaerung.js#monatVerriegelt", () => {
+    expect(KL).toContain('return zu ? `${tt("Der Monat")} ${monat} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : null;');
+    expect(KT).toContain('const zuText = (m) => (m && zuStand[m] ? `${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : "");');
+  });
+  it("les cinq boutons sont grisés par zuText", () => {
+    expect(KT).toContain('data-anker="lohn-klaerung-anlegen" disabled={!!zuText(monat)}');
+    expect(KT).toContain("!String(fGrund).trim() || !!zuText(monat)} title={zuText(monat) || undefined}");
+    expect(KT).toContain('data-anker="lohn-klaerung-verwerfen" className="linkbtn" disabled={!!zuText(f.monat)}');
+    expect(KT).toContain("disabled={laeuft || !!zuText(f.monat)} title={zuText(f.monat) || undefined}");
+    expect(KT).toMatch(/disabled=\{!!zuText\(f\.monat\)\} title=\{zuText\(f\.monat\) \|\| undefined\} onClick=\{\(\) => \{ setZurueckFuer/);
+  });
+});

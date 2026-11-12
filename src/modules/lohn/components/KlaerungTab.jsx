@@ -4,7 +4,7 @@
 //  DEPUIS le cas) → Antwort erhalten → geklärt → für Lohn freigegeben.
 //  Les candidats (Ausfall offen, nicht bestätigt) remontent d'eux-mêmes.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -172,7 +172,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
       .slice(0, 20);
   }, [einsaetze, monat, q.data]);
 
-  const anlegen = async ({ name, schicht, grund, frist }) => {
+  const zuStand = useGeschlosseneMonate([monat, ...(faelle || []).map((f) => f && f.monat)]); const zuText = (m) => (m && zuStand[m] ? `${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : ""); const anlegen = async ({ name, schicht, grund, frist }) => {   // M1.ba-03b : zuText = la phrase de klaerung.js#monatVerriegelt, avant le clic
     try {
       await lohnKlaerungRepository.anlegen({ name, monat, schicht, grund, frist }, akteur);
       toast && toast(tt("Fall angelegt — Klärung erforderlich"));
@@ -253,7 +253,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                 <div key={i} className="rowbtns klr-kandidat">
                   <span className="fns"><b>{k.name}</b> · {k.datumUnlesbar ? k.datum : berlinDatum(k.datum)}{k.baustelle ? ` · ${k.baustelle}` : ""} — {tt(k.grund)}</span>
                   <span className="grow" />
-                  {darfSchreibenLohn && <button className="btn-mini" data-anker="lohn-klaerung-anlegen" onClick={() =>
+                  {darfSchreibenLohn && <button className="btn-mini" data-anker="lohn-klaerung-anlegen" disabled={!!zuText(monat)} title={zuText(monat) || undefined} onClick={() =>
                     anlegen({ name: k.name, schicht: schichtLabel(k), grund: k.grund })}>
                     {tt("Fall anlegen")}</button>}
                 </div>))}
@@ -289,7 +289,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                     candidats — « la liste ne propose pas un bouton qui ne peut
                     qu'échouer » — et que le formulaire de main n'appliquait pas. */}
                 {darfSchreibenLohn && <button className="btn-mini" data-testid="klaerung-fall-anlegen"
-                  disabled={!String(fName).trim() || !String(fGrund).trim()}
+                  disabled={!String(fName).trim() || !String(fGrund).trim() || !!zuText(monat)} title={zuText(monat) || undefined}
                   onClick={() => anlegen({ name: fName, schicht: fSchicht, grund: fGrund, frist: fFrist })}>
                   ⚖ {tt("Fall anlegen")}</button>}
               </div>
@@ -502,7 +502,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       de retenir le mois, et garde son dossier entier.
                       ============================================================ */}
                   {darfZuruecknehmen && verwerfFuer !== f.id &&
-                    <button data-anker="lohn-klaerung-verwerfen" className="linkbtn" onClick={() => { setVerwerfGesehen(f.status || null); setVerwerfFuer(f.id); setVerwerfTxt(""); }}>
+                    <button data-anker="lohn-klaerung-verwerfen" className="linkbtn" disabled={!!zuText(f.monat)} title={zuText(f.monat) || undefined} onClick={() => { setVerwerfGesehen(f.status || null); setVerwerfFuer(f.id); setVerwerfTxt(""); }}>
                       ✕ {tt("Fall verwerfen")}</button>}
                   {verwerfFuer === f.id && <>
                     {/* 04.09 — RÈGLE (3) : étiquette VISIBLE (un placeholder
@@ -539,7 +539,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                 </div>}
               {f.verworfen && darfZuruecknehmen &&
                 <div className="rowbtns klr-akt no-print">
-                  <button className="linkbtn" disabled={laeuft} onClick={einmal(async () => {
+                  <button className="linkbtn" disabled={laeuft || !!zuText(f.monat)} title={zuText(f.monat) || undefined} onClick={einmal(async () => {
                     // 23.09.2026 (Gate Sweep ⑤) — rouvrir re-bloque le mois :
                     // la porte exige désormais le motif, la boîte le demande.
                     // Avec `eingabe`, `frage()` rend `{ ok, text }`.
@@ -569,7 +569,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
               {f.status === "für Lohn freigegeben" && darfZuruecknehmen &&
                 <div className="rowbtns klr-akt no-print">
                   {zurueckFuer !== f.id
-                    ? <button className="linkbtn" onClick={() => { setZurueckFuer(f.id); setZurueckTxt(""); }}>
+                    ? <button className="linkbtn" disabled={!!zuText(f.monat)} title={zuText(f.monat) || undefined} onClick={() => { setZurueckFuer(f.id); setZurueckTxt(""); }}>
                         ↩ {tt("Entscheidung zurücknehmen")}</button>
                     : <>
                         {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
