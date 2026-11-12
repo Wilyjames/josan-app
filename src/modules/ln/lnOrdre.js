@@ -13,7 +13,7 @@
 //  exactement un groupe, et toutes les adresses (`lnZiel`, recherche,
 //  cloches) ouvrent le même onglet qu'hier. Runbook : docs/schalter/ln-ordre-reiter.md.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn, readFromKarte } from "../../data/backendFlag.js";
 
 export const LN_ORDRE_REITER_SCHALTER = "ln:ordre_reiter";
 let ERZWUNGEN;   // undefined = la carte read_from ; true/false = forcé par un banc
@@ -60,6 +60,33 @@ export function lnOrdreZutunAn() {
   if (ZUTUN_ERZWUNGEN !== undefined) return ZUTUN_ERZWUNGEN;
   try { return schalterAn(LN_ORDRE_ZUTUN_SCHALTER) === true; } catch { return false; }
 }
+
+// ------------------------------------------------------------
+//  WAGON W6 — LA DÉCISION AU LN-MANAGER (décision D1 du propriétaire, 12.11 :
+//  « le droit Leistungsnachweise, surtout le LN-Manager »).
+//  `read_from["ln:ordre_entscheid_ln"] = "an"`, AUS par défaut. À AN :
+//  dans le LN-Postfach, Annehmen, Korrektur anfordern (et Annahme
+//  zurücknehmen, la demande aux destinataires) et Archivieren demandent EN
+//  PLUS le droit `ln` (darfSchreiben("ln"), la même matrice que
+//  l'écran principal). Déposer, ranger, libérer restent sous « dateien » :
+//  Büro et Dispo déposent toujours le papier.
+//  LIMITE DITE : la porte serveur du Postfach juge encore « dateien »
+//  (POSTFACH_BEREICH) — l'écran ne montre plus le geste, la porte ne le
+//  refuse pas encore ; la migration est l'affaire de M2 (runbook).
+//  Runbook : docs/schalter/ln-ordre-entscheid-ln.md.
+// ------------------------------------------------------------
+export const LN_ORDRE_ENTSCHEID_SCHALTER = "ln:ordre_entscheid_ln";
+let ENTSCHEID_ERZWUNGEN;
+/** Banc seulement : true/false force, null rend la main à la carte read_from. */
+export function lnOrdreEntscheidSetzen(an) { ENTSCHEID_ERZWUNGEN = an == null ? undefined : !!an; }
+export function lnOrdreEntscheidAn() {
+  if (ENTSCHEID_ERZWUNGEN !== undefined) return ENTSCHEID_ERZWUNGEN;
+  // 12.11 : la base lit le MÊME interrupteur (migration umlauf-natur ②, forme « schalter » = "ein") ;
+  // l'écran accepte donc « an » ET « ein », pour qu'une seule valeur allume l'écran et la base.
+  try { return schalterAn(LN_ORDRE_ENTSCHEID_SCHALTER) === true || readFromKarte()[LN_ORDRE_ENTSCHEID_SCHALTER] === "ein"; } catch { return false; }
+}
+/** Les gestes de DÉCISION du Postfach, réservés au droit `ln` sous AN. */
+export const LN_ENTSCHEID_GESTEN = Object.freeze(["annehmen", "korrektur", "archivieren"]);
 
 /** Les quatre groupes. Même forme que LN_BEREICHE (LnBereiche.jsx les lit tels quels). */
 export const LN_ORDRE_GRUPPEN = Object.freeze([
