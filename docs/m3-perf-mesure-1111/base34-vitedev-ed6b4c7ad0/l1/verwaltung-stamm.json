@@ -1,0 +1,98 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "verwaltung",
+   "ev": {
+    "bootAn": 1006,
+    "bootAus": 2331,
+    "txt": "P | Guten Morgen, P-Rolle-Verwaltung 👋 | JOSAN | COCKPIT | Suchen … | Ctrl K | Tutorial | Assistenz | Controlling | D",
+    "menue": 2331,
+    "ruhe": 3891
+   },
+   "menue_ms": 2331,
+   "req_bis_menue": 17,
+   "kb_bis_menue": 373,
+   "statik_kb_gz_bis_menue": 0,
+   "statik_n_bis_menue": 7,
+   "req_bis_ruhe": 32,
+   "kb_bis_ruhe": 384,
+   "db_ms": 544,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "106-356 POST token",
+    "524-788 rechte_katalog",
+    "542-833 role_permissions 60KB",
+    "553-846 role_permissions 50KB",
+    "640-894 profiles",
+    "1019-1274 (app:demoglobal,plan:index)",
+    "1026-1279 plan_wochen",
+    "1030-1282 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1294-1616 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 81KB",
+    "1313-1635 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1335-1590 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1339-1860 POST rpc/plan_wochen_lesen 70KB",
+    "1595-1867 POST rpc/app_state_eigen_viele_lesen[app:stammdaten]",
+    "1624-1887 POST rpc/app_state_eigen_viele_lesen[state:antraege+state:conf2+state:dispoprofiles]",
+    "1880-2135 (app:stammdaten)",
+    "1891-2145 (state:antraege,state:dispoprofiles)",
+    "2160-2416 (state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen)"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:stamm"
+    ],
+    "ms_klick_bis_letztes": 1207,
+    "statik_kb_gz_gesamt": 0,
+    "statik_kb_gz_schirm": 0,
+    "statik_schirm": [
+     "/src/modules/lohn/components/zahlLesbar.js 0",
+     "/src/modules/lohn/components/bueroPersonalSchirm.js 0",
+     "/src/modules/verlauf/lohnMaske.js 0",
+     "/src/modules/verlauf/zeitraum.js 0",
+     "/src/modules/verlauf/repository.js 0",
+     "/src/modules/verlauf/csv.js 0",
+     "/src/modules/verlauf/sicht.js 0",
+     "/src/modules/verlauf/zaehler.js 0",
+     "/src/modules/verlauf/aktionen.js 0",
+     "/src/modules/verlauf/wer.js 0",
+     "/src/modules/verlauf/bereiche.js 0"
+    ],
+    "req_schirm": 2,
+    "kb_schirm": 0,
+    "doppelt": [],
+    "req_liste": [
+     "POST /functions/v1/admin-accounts 0KB",
+     "POST rpc/kv_tabellen_lesen[state:fuelreq] 0KB"
+    ],
+    "knoten": 1407,
+    "titel": "Funktionen der Mitarbeiter",
+    "lt_n": 6,
+    "lt_max": 544,
+    "lt_summe": 1612
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 2,
+    "gesamt": 3,
+    "req_gesamt": 37,
+    "schluessel": 4
+   }
+  }
+ ]
+}
