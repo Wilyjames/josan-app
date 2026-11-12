@@ -41,7 +41,7 @@ describe("B-KPI — les KPI de chaque Los (SPEC §3.4)", () => {
   });
   it("B-KPI-15 barre (×86) · B-KPI-16 texte C8", () => {
     expect([K("010").balken, K("011").balken, K("012").balken, K("013").balken]).toEqual([29, 31, 86, 21]);
-    expect([K("010").text, K("011").text, K("012").text, K("013").text]).toEqual(["46.830 € von 138.000 € netto", "52.500 € von 148.000 € netto", "138.000 € von 138.000 € netto", "34.499 € von 138.000 € netto"]);
+    expect([K("010").text, K("011").text, K("012").text, K("013").text]).toEqual(["46.830,25 € von 138.000,00 € netto", "52.500,00 € von 148.000,00 € netto", "138.000,00 € von 138.000,00 € netto", "34.499,16 € von 138.000,00 € netto"]);   // règle n91 : euro() (au centime) au lieu du FIXED(x, 0) du tableur
   });
 });
 

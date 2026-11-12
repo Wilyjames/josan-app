@@ -27,6 +27,8 @@
 //    heute = « JJJJ-MM-TT », la date du jour, PASSÉE par l'appelant (sans elle, toute date de paiement valide compte).
 // ============================================================
 
+import { euro } from "../../lib/format.js";
+
 export const TRACKER_STANDARD = Object.freeze({ alarm: 0.25, warn: 0.4, ziel: 0.5, mwst: 0.19 });
 /** Jours par mois du tableur (365,25 / 12). */
 export const MOIS = 30.4375;
@@ -191,7 +193,8 @@ export function losTracker(los, { ln, register = [], param, heute = "" } = {}) {
     posAlarm: positionen.filter((p) => istAlarm(p.status)).length, posAchtung: positionen.filter((p) => istAchtung(p.status)).length,
     ntVorschlagEur: positionen.reduce((s, p) => s + p.preis * p.ntVorschlag, 0),
     letzterBezahlterLN: letzterTag === null ? null : isoVonTag(letzterTag), monateAbStart, reOffenAnzahl: offen.length,
-    balken: balken(restAnteil, 86), text: `${fixedDe(restNetto)} € von ${fixedDe(budget)} € netto` };
+    // C8 du tableur : FIXED(x, 0) & " € von " … ; écart déclaré (règle n91 de l'app) : les montants passent par euro(), au centime.
+    balken: balken(restAnteil, 86), text: `${euro(restNetto)} von ${euro(budget)} netto` };
   return { losId: L.id, titel: txt(L.titel), ln, positionen, summe, kpi, kachel: kachelText(kpi) };
 }
 
