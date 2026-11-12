@@ -1,0 +1,10 @@
+/* ============================================================
+   M3.audit-dispo · 12.11.2026 — wagon W10-glocke (correction n° 2 du balayage CSS).
+
+   ⓪ MARQUEUR DE VÉRITÉ, posé d'abord et seul. Le banc le relit sur le panneau à
+      CHAQUE largeur avant de mesurer : si l'import saute, ou si la feuille ne part
+      pas dans le bundle, les règles qui suivent ne s'appliquent plus et le banc
+      mesurerait des cibles conformes par accident — un VERT vide, puisqu'il ne
+      mesure rien et ne trouve donc rien de trop petit. Aucun effet visuel.
+   ============================================================ */
+[data-anker="schale-glocke-panel"] { --w10-glocke: 1; }
