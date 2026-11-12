@@ -32,7 +32,10 @@
     "20261111429305": [
       "koerper:app_state_ma_pruefen(p_regel jsonb, p_alt jsonb, p_neu jsonb, p_id text, p_name text, p_ctx jsonb)"
     ],
-    "20261112402170": ["funktion:notification_upsert_gruppe(p_empfaenger uuid[], p_quelle_ids text[], p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ziel jsonb, p_absender uuid, p_sichtbar_ab timestamp with time zone)", "koerper:notification_upsert_gruppe(p_empfaenger uuid[], p_quelle_ids text[], p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ziel jsonb, p_absender uuid, p_sichtbar_ab timestamp with time zone)"],
+    "20261112402170": [
+      "funktion:notification_upsert_gruppe(p_empfaenger uuid[], p_quelle_ids text[], p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ziel jsonb, p_absender uuid, p_sichtbar_ab timestamp with time zone)",
+      "koerper:notification_upsert_gruppe(p_empfaenger uuid[], p_quelle_ids text[], p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ziel jsonb, p_absender uuid, p_sichtbar_ab timestamp with time zone)"
+    ],
     "20261105030100": [
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
@@ -528,6 +531,11 @@
       "koerper:app_state_still_leer(p jsonb)",
       "koerper:app_state_still_normwerte(p_gk text)",
       "koerper:app_state_still_zusaetze(p_alt jsonb, p_neu jsonb, p_pfad text, p_muster text)"
+    ],
+    "20261112418450": [
+      "funktion:abwesenheit_aenderung_nach_genehmigung_an()",
+      "koerper:abwesenheit_aenderung_nach_genehmigung_an()",
+      "koerper:app_state_antraege_ma_garde()"
     ]
   },
   "jamais": {
