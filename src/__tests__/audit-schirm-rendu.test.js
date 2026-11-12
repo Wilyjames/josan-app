@@ -664,7 +664,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // nourris, ils peignent et disent ce qui manque
       // (modules/smart/__tests__/w455-c-schirme-gerendert).
       "smart/JosanTiroir",
-      "assistent/AuftragKarte",
+      "assistent/AuftragKarte", "assistent/AntwortDimensionen", /* 12.11. · G6/G7 (RAPPORT m2-josan-suite) : sans entrée de réponse qui nomme un objet, et sans read_from["josan.dimensionen"] = "ein" chez l'hôte, rien ne se peint ; peint dans modules/assistent/__tests__/dimensionen-g567. */
       // 08.10.2026 · lot G (FG §20) — l'indicateur d'une Schicht sans plan de
       // covoiturage se tait (`KEIN_PLAN`) : un « 0 voiture » affirmerait un
       // plan qui n'existe pas. Il peint dès qu'une Schicht a son plan.
