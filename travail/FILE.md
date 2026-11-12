@@ -14,7 +14,7 @@
 | T08 | M1 | normale | PRIS par M1.ba-13 @08:03Z | — | concepts/T08.md — Protocole véhicule daté après coup |
 | T09 | M1 | normale | RENDU @30ffa7dd36 (M1.ba-02) | — | concepts/T09.md — Imputer un coût à une Baustelle archivée |
 | T10 | M1 | normale | PRIS par M1.ba-01 @07:38Z | — | concepts/T10.md — Unterkunft : Kaution, clés, état des lieux |
-| T11 | M1 | basse | LIBRE | — | concepts/T11.md — Chat d'une Baustelle terminée : écrire encore 30 jours |
+| T11 | M1 | basse | PRIS par M1.ba-12 @08:08Z | — | concepts/T11.md — Chat d'une Baustelle terminée : écrire encore 30 jours |
 | T12 | M2 | haute | RENDU @fdb80d19f1 | — | concepts/T12.md — État cible des interrupteurs de sécurité + alarme de dérive |
 | T13 | M2 | URGENT | RENDU @bcf6e6d236 (déjà fait, reste staging+comptage A) | — | concepts/T13.md — Compte désactivé : fermer vraiment l'accès |
 | T14 | M2 | URGENT | PRIS par M2.t-urgent @07:40Z | — | concepts/T14.md — Mois clos du planning bloqué côté serveur |
