@@ -1,3 +1,30 @@
+# ÉTAT D'A — PHOTO FINALE 12:08Z (12.11) — PASSÉ A → M2
+
+> Ordre du propriétaire (relayé par M2 à 12:05Z) : « A enregistre l'état exact et passe la main à M2 ». C'est la DERNIÈRE photo d'A. Après elle, M2 continue exactement d'ici.
+> L'état vivant de chaque fenêtre à 12:00Z est dans ETAT-FINAL-1200Z.md (session, ce qu'elle fait, branche, tête). Le §F ci-dessous dit qui a déjà PASSÉ.
+
+## F. PASSAGE DES FENÊTRES A (bus, état à 12:08Z)
+| fenêtre A | PASSÉ | tête | jumelle M2 |
+|---|---|---|---|
+| A.chef-train | PASSÉ @35505011a9 (+ complément : 3e oubli H-MAT-VERLUST VerlustMelden, attribution t35) | a/train34-1112 @35505011a9 (FIGÉ) | celle que M2 désigne |
+| A.mig | PASSÉ @b62a48cf87 | a/mig-1111 | M2.mig-a a la main ; prochaine étape : 431220 |
+| A.chef-lib | PASSÉ @08b82cb0fb (fiche 12:05Z ; sipo425-lib @9752122de7, OUI lib) | — | celle que M2 désigne |
+| A.u-app1 | PASSÉ @c1979c3b8d | a/t36-1112 @c1979c3b8d | celle que M2 désigne |
+| A.u-app3 | PASSÉ @4794af4a19 | a/u-app3-1111 | M2.u-app3-a |
+| A.chef-uniques | PAS ENCORE VU sur le bus à 12:08Z | — | jetons App.jsx, styles.js et roles.js : à reprendre par M2 |
+| A.chef-train.t34 | sous A.chef-train : suite entière du 34 en cours (lot-01 400/400, 17 lots restants, environ 1 h) | a/train34-1112 | — |
+| A.chef-train.t35 | sous A.chef-train : union v2 et hasinval prêts ; w460 bloqué ; SMART au banc | — | — |
+
+## Q. Questions ouvertes au propriétaire à 12:08Z
+- AUCUNE question en attente. Toutes les réponses sont dans DECISIONS.md : T51 E1–E17 (E13 : libellés 25 % FIXES) ; T47 FZ sans retrait de pause ; perte de matériel déclarable aussi par le MA ; IA de Josan gardée.
+- Il reste au propriétaire UN geste, sur son PC : compiler l'exe 1.0.1 et l'APK v3 avec l'icône finale « JC Aurore » (prod @5c0d490e0d). Avant, desktop/LOGO-1112-AUF-DEM-PC.md doit être aligné sur cette icône (M2).
+
+## P. Prod à 12:08Z
+- coord/train-ecrans-5 @5c0d490e0d (hotfix icône JC Aurore de M2, 11:40Z), bundle index-_OnAG91x. Interrupteurs : prod/READ_FROM.md (aucun changement depuis 07:25Z ; material.ma_nicht_erhalten=ein). Le 34 n'est pas posé.
+
+---
+(Ci-dessous : la photo complète de 10:20Z et ses ajouts ; elle reste valable pour le détail.)
+
 # ÉTAT DU COORDINATEUR EN CHEF (M2 depuis 10:11Z, passation d'A et de M3) — 2026-11-12T10:17Z
 
 > Photo propre, refaite à neuf. Les photos de 08:16Z à 09:55Z sont au bas d'HISTORIQUE.md.

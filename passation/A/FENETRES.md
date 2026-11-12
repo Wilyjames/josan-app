@@ -1,4 +1,4 @@
-# FENÊTRES DU COMPTE A — état au 12.11 10:20Z
+# FENÊTRES DU COMPTE A — état au 12.11 10:20Z (passage aux jumelles M2.*-a : voir ETAT.md §F, 12:08Z)
 Depuis M2, ces sessions ne sont joignables QUE par le bus (`--a <adresse>`), car elles sont sur un autre compte. Chaque fenêtre lit le bus à chaque battement.
 Détail complet de chacune : passation/A/fenetres/<adresse>.md, mis à jour avant 10:45Z sur ordre du propriétaire.
 
