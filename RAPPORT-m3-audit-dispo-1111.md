@@ -11,7 +11,7 @@ Plus aucun navigateur, aucun vite, aucun vitest, aucun Playwright ne tourne sur 
 
 Ce qui est prêt et n'attend que le feu vert :
 1. base d'audit montée (worktree local `@a9909c2fb9` + `PATCH-App.jsx-has-invalidation.diff` appliqué dans l'arbre) ;
-2. sonde partagée **@35a774b863**, prise telle quelle (abri commun + ma correction des onglets déjà fondue dedans) ;
+2. outils partagés **@ee0b24ae22** (tête de `origin/m3/css-balayage-1111`), pris tels quels — abri, sonde, foto, explore, messen, audit-json ;
 3. pilote de modales écrit et vérifié syntaxiquement (§ « Pilote de modales ») ;
 4. liste des écrans, des onglets et des modales candidates établie **depuis le code** (§ « Inventaire »).
 
@@ -33,9 +33,9 @@ retombe donc sur l'adresse de prod cuite si on ne force rien. vite lit cet envir
 0. **Abri commun** (ordre du chef, 06:29Z) : tous les instruments navigateur de `scripts/m3-css` passent désormais par
    `abri.mjs` (`origin/m3/css-balayage-1111` @71a27ead9a) — `pruefe(server)` après `listen()`, `abriter(ctx, fremd)`
    **avant** `newPage`. Mon pilote de modales l'importe (il ne recopie plus les gardes). Ma sonde est la sonde
-   PARTAGÉE @35a774b863, prise telle quelle : ma correction des onglets y est déjà fondue, et je ne garde AUCUNE
+   PARTAGÉE @ee0b24ae22, prise telle quelle : ma correction des onglets y est déjà fondue, et je ne garde AUCUNE
    version à moi d'un outil partagé. `foto.mjs` et `explore.mjs` durcis repris aussi.
-1. **Sonde** : reprise `@444a8ce680`, puis `@71a27ead9a`, enfin **@35a774b863** (celle que je lancerai). Elle force les 7 variables Supabase à `http://127.0.0.1:9` / `bidon` AVANT `createServer`,
+1. **Sonde** : reprise `@444a8ce680`, puis `@71a27ead9a`, `@35a774b863`, `@d9c838bf1a`, enfin **@ee0b24ae22** (celle que je lancerai). Elle force les 7 variables Supabase à `http://127.0.0.1:9` / `bidon` AVANT `createServer`,
    retire `SUPABASE_ACCESS_TOKEN`, et s'arrête (code 3) si vite a lu une vraie adresse. Première ligne attendue :
    « clés bidon vérifiées » ; dernière ligne attendue : « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) ».
 2. **Tout autre processus** (pilote de modales, `foto.mjs`, vitest, build) se lance sous :
@@ -79,8 +79,9 @@ onglets-là gardent une clef distincte par semaine. Deux onglets de même étiqu
 
 **Preuve** : au lancement 3 la sonde corrigée écrit `lage›Heute` et `lage›Diese Woche` — sans compteur, sans doublon.
 
-**Intégrée en amont.** Le chef l'a fondue dans la sonde partagée : `origin/m3/css-balayage-1111` @35a774b863,
-fonctions `OG_LISTE` / `OG_KLICK`. Je n'ai plus de sonde à moi : je lancerai celle-là, telle quelle. Le diff complet
+**Intégrée en amont, et complétée.** Le chef l'a fondue dans la sonde partagée (`OG_LISTE` / `OG_KLICK`), puis a repris
+@d9c838bf1a les deux choses que la fusion avait laissées de côté : les puces `zaehler` / `sup`, et la **numérotation
+« #2 » des libellés en double** que j'avais signalée. Le point que je soulevais ci-dessous est donc CLOS. Je n'ai plus de sonde à moi : je lancerai celle-là, telle quelle. Le diff complet
 contre @444a8ce680 et contre @71a27ead9a reste dans l'historique de cette branche (commit `95530ea8ff`).
 
 ### Comparaison de la version fondue avec la mienne (ce que le chef m'a demandé de signaler)
@@ -104,8 +105,7 @@ remettre dans `OG_LISTE` :
 ```js
 const n = {}; for (const o of r) { n[o.label] = (n[o.label] || 0) + 1; if (n[o.label] > 1) o.label += " #" + n[o.label]; }
 ```
-Je ne touche pas à l'outil partagé : je le signale, c'est au chef de trancher. Sur Dispo le risque est faible
-(les onglets relevés ont tous une ancre et des libellés distincts) mais il n'est pas nul sur les écrans non encore atteints.
+**Réglé** : le chef l'a repris dans la sonde partagée @d9c838bf1a. Je n'ai rien touché moi-même à l'outil commun.
 
 **Deux écarts sans conséquence ici, vérifiés plutôt que supposés.**
 - Elle a retiré `[class*="zaehler"]` et `sup` de la liste des puces. Vérifié dans la base d'audit : les deux seules classes
@@ -187,6 +187,26 @@ Reçues du chef le 12.11 ; elles ne changent pas la mesure, seulement la lecture
    Appliquée dans `COUCHE()` du pilote, qui retient ensuite le calque le plus **intérieur** portant du texte
    (`.modal-bg` est le voile, `.modal` la fenêtre qu'on veut mesurer).
 
+## Règles communes reçues ensuite (12.11, 06:39–06:42Z)
+
+4. **Le monde, pas seulement les clés** (abri @ee0b24ae22) : en vite dev, `src/lib/umgebung.js` choisit « produktion »
+   sauf `VITE_UMGEBUNG=staging`, et **seul le monde produktion a un repli CUIT vers la prod** (`src/supabase.js`).
+   L'abri sort donc du monde produktion par construction, et `weltPruefen(page)` arrête (code 3) si la page ne dit pas
+   `{ umgebung: "staging", projekt: "http://127.0.0.1:9" }`. **Mon pilote l'appelle à chaque ouverture**, comme la sonde.
+   Vérifié dans la base d'audit, sans navigateur : le marqueur `window.__JOSAN_WELT__` y est bien posé sans condition
+   (`src/supabase.js:67-68`), et le monde staging reçoit adresse ET clé de l'abri, donc sa garde ne lève pas.
+5. **`audit-json.mjs --racine <worktree d'audit>`** : la tête (base) et les sources (porteur, variables définies) sont
+   lues dans l'arbre MESURÉ, pas dans ma branche de rapport. Je le lancerai ainsi. La même tête ne compte plus comme
+   « définie » une variable définie seulement dans un test.
+6. **Les noms de la démonstration sont de VRAIS collègues** : masquage obligatoire partout, et une **PORTE** qui refuse
+   le commit s'il reste une forme. Faite dans `masquer.mjs` en attendant l'outil commun — et elle a déjà servi :
+   l'essai à blanc a montré que mon masquage était **sensible à la casse** et ne couvrait pas les formes collées, donc
+   un identifiant collé dans un `mailto:` (forme `prenom-nom@…`) et une forme concaténée (`PrenomNom`) dans un sélecteur **passaient au travers**. Corrigé : toutes les
+   formes (nom entier, prénom, nom, `a_b`, `a-b`, `a.b`, `ab`) sont masquées sans égard à la casse, et la porte relit
+   le fichier écrit et sort en code 4 s'il reste une forme — en n'affichant que deux lettres de chacune, jamais le nom.
+7. **« À VÉRIFIER à l'œil »** (règle de M3.audit-admin) : la colonne du résumé le dit tant qu'aucune photo n'a confirmé
+   le défaut. Rien n'est tenu pour confirmé par son seul rang. Essayé à blanc.
+
 ## Pilote de modales (non commité ; son code, intégralement)
 
 Lancement (toujours sous l'enveloppe `env -u …` du point 2) :
@@ -214,7 +234,7 @@ Il appelle la **même** fonction `messen` que la sonde (`scripts/m3-css/messen.j
 //  a lu une vraie adresse ; abriter(ctx, fremd) coupe HTTP ET WebSocket hors 127.0.0.1/localhost sur TOUT le
 //  contexte, avant newPage. Jamais de dist/ servi (vite preview interdit), jamais un domaine prod ou staging.
 // =============================================================================
-import { pruefe, abriter } from "./abri.mjs";   // AVANT vite : il pose les clés bidon à l'import
+import { pruefe, abriter, weltPruefen } from "./abri.mjs";   // AVANT vite : il pose les clés bidon et VITE_UMGEBUNG=staging à l'import
 import { createServer } from "vite";
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -240,6 +260,7 @@ pruefe(server);
 const basis = "http://127.0.0.1:" + server.httpServer.address().port;
 const browser = await chromium.launch();
 const fremd = [];
+let mondeDit = false;
 
 async function oeffnen(theme, touch) {
   const ctx = await browser.newContext({ hasTouch: !!touch, viewport: { width: touch ? TOUCH_MAX : 1440, height: 900 }, colorScheme: theme === "dunkel" ? "dark" : "light", reducedMotion: "reduce" });
@@ -252,6 +273,8 @@ async function oeffnen(theme, touch) {
   const page = await ctx.newPage();
   page.setDefaultTimeout(30000);
   await page.goto(basis + URL_DISPO);
+  // à CHAQUE ouverture, comme la sonde : la page doit parler au monde staging bidon, jamais à la prod
+  { const w = await weltPruefen(page); if (!mondeDit) { mondeDit = true; console.log(`monde vérifié : ${w.umgebung} @ 127.0.0.1:9`); } }
   await page.getByText(WAHL, { exact: true }).first().click({ timeout: 120000 });
   await page.waitForSelector(".side [data-view]", { state: "attached", timeout: 120000 });
   await page.waitForTimeout(1500);
@@ -413,8 +436,10 @@ process.exit(0);
 ## Masquage avant commit (règle permanente)
 
 Avant tout commit de `docs/audit-css-1111/dispo.json` : tout texte « t » d'un écran de paie (`lohn*`, `loehne`, `lohnauto`, `lohnmonat`)
-et tout nom propre de personne sont remplacés par `[masqué]` ; le sélecteur et la mesure sont gardés. La liste des noms de personne est
-tirée des données de démonstration (`src/lib/demoData.js`, `src/lib/demo/*.js`). Vérification par `grep` avant `git push`.
+et tout nom de personne, **sous toutes ses formes et sans égard à la casse**, sont remplacés par `[masqué]` ; le sélecteur et la mesure
+sont gardés. La liste est tirée des données de démonstration (`src/lib/demoData.js`, `src/lib/demo/*.js`) — ce sont de **vrais
+collègues**, pas des personnages. Puis la **PORTE** relit le fichier écrit et sort en **code 4** s'il reste une seule forme : rien
+n'est commité tant qu'il en reste une. Elle n'affiche que deux lettres de chaque forme trouvée, jamais le nom.
 
 ## Bancs, migrations
 
