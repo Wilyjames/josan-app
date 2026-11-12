@@ -104,7 +104,7 @@ async function atteindre(page, o, cle, groupe, entree, role) {
 
 // ============================================================
 //  06.09.2026 · TROUVE EN JOUANT (premier lauf, ROUGE d'instrument) — le
-//  compte du coffre (Proprietaire, wilfried_r@yahoo.fr) rend la porte "Profil
+//  compte du coffre (Proprietaire, ma-4@example.invalid) rend la porte "Profil
 //  wählen" EN FRANCAIS ("Sélectionnez un profil", tuile "👑 Administrateur"),
 //  pas en allemand : `assurerAdministrator` (_a9-navi.mjs) cherche le mot
 //  "Administrator" au clavier des tuiles et NE LE TROUVE PAS. La langue de

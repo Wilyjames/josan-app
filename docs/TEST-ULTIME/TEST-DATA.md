@@ -262,7 +262,7 @@ rendre le sol si le superviseur avait tué celui-ci en cours de mesure.
 
 | objet | où | valeurs | état final |
 |---|---|---|---|
-| recette manuelle **`P-N286-C`** | carte `Kosten & Erlöse ▸ Baustellen ▸ août 2026`, chantier `P-TEST17-STORNO`, porte « 2 · Manuell » | `Betrag 250.49` · période **pré-remplie gardée** `2026-08-20 → 2026-08-20` · `bezahlt` coché · auteur `wilfried_r@yahoo.fr` | **RETIRÉE** — `×` sur la puce de la carte, puis `✕ aufheben` au module LN |
+| recette manuelle **`P-N286-C`** | carte `Kosten & Erlöse ▸ Baustellen ▸ août 2026`, chantier `P-TEST17-STORNO`, porte « 2 · Manuell » | `Betrag 250.49` · période **pré-remplie gardée** `2026-08-20 → 2026-08-20` · `bezahlt` coché · auteur `ma-4@example.invalid` | **RETIRÉE** — `×` sur la puce de la carte, puis `✕ aufheben` au module LN |
 | numéro `P-N286-C` posé sur le **Kasten** `17.08-23.08.26 \| 2` | effet de bord de la porte manuelle (`propagateNr`) | — | **RETIRÉ** — champ relu **vide à `input.value`** |
 
 **SOL RENDU, VÉRIFIÉ SUR LES TROIS SURFACES** : carte `0 MIT ERLÖS · 2 NOCH
@@ -465,7 +465,7 @@ une destruction, pas un nettoyage.
 
 | objet | porte | valeurs | sort |
 |---|---|---|---|
-| recette manuelle **`P-N286-D`** | carte `Kosten & Erlöse ▸ Baustellen ▸ août 2026`, chantier `P-TEST17-STORNO`, porte « 2 · Manuell » | `Betrag 250.49` · période **pré-remplie gardée** `2026-08-20 → 2026-08-20` · `bezahlt` coché · auteur `wilfried_r@yahoo.fr` | **RETIRÉ** par le `×` de la puce — `fin.rechnungen = []` |
+| recette manuelle **`P-N286-D`** | carte `Kosten & Erlöse ▸ Baustellen ▸ août 2026`, chantier `P-TEST17-STORNO`, porte « 2 · Manuell » | `Betrag 250.49` · période **pré-remplie gardée** `2026-08-20 → 2026-08-20` · `bezahlt` coché · auteur `ma-4@example.invalid` | **RETIRÉ** par le `×` de la puce — `fin.rechnungen = []` |
 | numéro `P-N286-D` posé sur le **Kasten** `17.08-23.08.26 \| 2` | effet de bord de la porte manuelle (`propagateNr`) | — | **RETIRÉ** par `✕ aufheben` au LN — deux champs relus **vides à `input.value`** |
 | document Datencenter « Rechnung P-N286-D » | créé par la même porte (conséquence, non demandée) | catégorie `🧾 Rechnungen` | **DISPARU** avec la recette — `Alle (7) → (6)` |
 
@@ -1143,7 +1143,7 @@ empfänger T4-MA-STORNO · einsatzbereit`, posée le **21.08.2026 05:23**, notiz
 1. `↩ Rückgabe · P-TEST40-Kegel · 1 · T12-A → Lager`, **22.08.2026 02:46**,
    `quelle: "storno"`, `stornoVon: <id de l'Ausgabe du 21.08>`, notiz
    « Storno der Ausgabe — **P-K64-20260822-001** Baustelle T12-A storniert -
-   Material nie abgeholt », `wer: wilfried_r@yahoo.fr`. **C'est la
+   Material nie abgeholt », `wer: ma-4@example.invalid`. **C'est la
    compensation du Storno.**
 2. `➡ Ausgabe · P-TEST40-Kegel · 1 · T12-A · T4-MA-STORNO`, **22.08.2026
    ~02:53**, notiz `P-RETEST-L7-20260822-001 Saat fuer Zweig alter NEU GESETZT

@@ -4,7 +4,7 @@ import { describe, it, expect } from "vitest";
 import { fichesEntfernen, fitAufJahresende, vomFitImport, dubletteZusammenfuehren } from "../bereinigen.js";
 
 const IMPORT = { status: "geprueft", wer: "Proprietaire", am: "2026-10-09T13:01:09.791Z" };
-const ALT = { status: "geprueft", wer: "wilfried_r@yahoo.fr", am: "2026-09-07T13:03:43.326Z" };
+const ALT = { status: "geprueft", wer: "ma-4@example.invalid", am: "2026-09-07T13:03:43.326Z" };
 const TYPEN = [
   { id: "si", name: "Prüfungsschein 100 SI Sicherungsposten" },
   { id: "ba", name: "Bahnarzt-Untersuchung" },

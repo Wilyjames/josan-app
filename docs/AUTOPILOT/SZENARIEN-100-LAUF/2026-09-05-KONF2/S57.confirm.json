@@ -17,7 +17,7 @@
       "akt": "REPARIERT[1] — lecture de localStorage['josan_profil_offline'] juste apres une lecture reussie du profil Administrator.",
       "bildschirm": "n/a (stockage du navigateur)",
       "knopf": "n/a",
-      "gelesen": "Objet lu : { uid: '31a7c115-5c98-4306-90f3-af3ca1e9ebfb', profil: { role:'disposition', drole:'master', mitarbeiter_id:'1', email:'wilfried_r@yahoo.fr', aktiv:true, droles:[14 roles] } } — EXACTEMENT les six champs promis (role/drole/mitarbeiter_id/email/aktiv/droles), aucun de plus. Aucune sous-chaine token/password/jwt/secret/bearer/refresh trouvee dans le JSON entier.",
+      "gelesen": "Objet lu : { uid: '31a7c115-5c98-4306-90f3-af3ca1e9ebfb', profil: { role:'disposition', drole:'master', mitarbeiter_id:'1', email:'ma-4@example.invalid', aktiv:true, droles:[14 roles] } } — EXACTEMENT les six champs promis (role/drole/mitarbeiter_id/email/aktiv/droles), aucun de plus. Aucune sous-chaine token/password/jwt/secret/bearer/refresh trouvee dans le JSON entier.",
       "verdikt": "VERT — six champs, jamais un jeton ni un mot de passe"
     },
     {

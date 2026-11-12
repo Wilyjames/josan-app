@@ -82,7 +82,7 @@ const welt = () => ({
   },
   // L'index des accès Disposition : un compte RÉEL, un accès de campagne.
   dispoprofiles: {
-    "wilfried_r@yahoo.fr": { drole: "master" },
+    "ma-4@example.invalid": { drole: "master" },
     "p-rolle-lohn@josan-test.invalid": { drole: "lohn" },
   },
   lohnsaetze: {
@@ -232,8 +232,8 @@ describe("②bis les deux carnets — l'adresse de chantier et l'accès Disposit
   it("l'accès de campagne part, le compte RÉEL de Proprietaire reste", () => {
     const p = plane();
     expect(p.familien.dispoprofiles.entfernt).toEqual(["p-rolle-lohn@josan-test.invalid"]);
-    expect(p.familien.dispoprofiles.behalten).toEqual(["wilfried_r@yahoo.fr"]);
-    expect(p.neu[DISPOPROFILES_KEY]).toEqual({ "wilfried_r@yahoo.fr": { drole: "master" } });
+    expect(p.familien.dispoprofiles.behalten).toEqual(["ma-4@example.invalid"]);
+    expect(p.neu[DISPOPROFILES_KEY]).toEqual({ "ma-4@example.invalid": { drole: "master" } });
   });
 
   it("la marque d'un ACCÈS est le domaine `.invalid`, pas un préfixe de nom", () => {
@@ -244,7 +244,7 @@ describe("②bis les deux carnets — l'adresse de chantier et l'accès Disposit
     // cette famille-là.
     expect(istZeuge("p-dupont@josan-gmbh.de")).toBe(true);
     expect(istZugangZeuge("p-dupont@josan-gmbh.de")).toBe(false);
-    expect(istZugangZeuge("wilfried_r@yahoo.fr")).toBe(false);
+    expect(istZugangZeuge("ma-4@example.invalid")).toBe(false);
     // …et une adresse qui NOMME josan-test sans être du domaine reste aussi.
     expect(istZugangZeuge("kontakt@josan-test.invalid.de")).toBe(false);
     expect(markeVon("dispoprofiles")).toBe(istZugangZeuge);
@@ -253,10 +253,10 @@ describe("②bis les deux carnets — l'adresse de chantier et l'accès Disposit
 
   it("un e-mail RÉEL nommé par erreur dans la liste est REFUSÉ, et le geste s'arrête", () => {
     const w = welt();
-    const p = bereinige(w, { zeugen: { ...ZEUGEN, dispoprofiles: ["wilfried_r@yahoo.fr"] },
+    const p = bereinige(w, { zeugen: { ...ZEUGEN, dispoprofiles: ["ma-4@example.invalid"] },
       erwartet: ERW_BANC });
     expect(p.familien.dispoprofiles.entfernt).toEqual([]);
-    expect(p.familien.dispoprofiles.verweigert.map((v) => v.name)).toEqual(["wilfried_r@yahoo.fr"]);
+    expect(p.familien.dispoprofiles.verweigert.map((v) => v.name)).toEqual(["ma-4@example.invalid"]);
     expect(p.abweichungen.join(" ")).toMatch(/ne porte PAS la marque/);
     expect(p.neu[DISPOPROFILES_KEY]).toBeUndefined();
   });
@@ -351,7 +351,7 @@ describe("③ ce qui pointe vers un témoin part avec lui — et rien d'autre", 
     w.personalakte.medizinischZugriffe = [{ maId: MA_ECHT }];
     w.qualis = [{ id: "q2", maId: MA_ECHT }];
     w.stammdaten.baustellenAdr = { "Ludwigshafen Hbf": "Bahnhofstr. 1" };
-    w.dispoprofiles = { "wilfried_r@yahoo.fr": { drole: "master" } };
+    w.dispoprofiles = { "ma-4@example.invalid": { drole: "master" } };
     const p = bereinige(w, { zeugen: ZEUGEN_BANC, erwartet: ERW_BANC });
     expect(p.neu).toEqual({});
     expect(p.waisen).toEqual({});

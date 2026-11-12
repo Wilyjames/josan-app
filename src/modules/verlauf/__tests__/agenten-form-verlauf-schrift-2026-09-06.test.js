@@ -19,7 +19,7 @@
 //      .vlf-korrigiert : .2px), alors que Proprietaire les a fait retirer le
 //      05.09 (« les textes sont moches »).
 //   ④ LE « QUI » POUVAIT N'ÊTRE QU'UNE ADRESSE. Le banc n°128 en garde la
-//      preuve écrite : `personText({name:"wilfried_r@yahoo.fr"})` rend
+//      preuve écrite : `personText({name:"ma-4@example.invalid"})` rend
 //      l'adresse. L'écran qui prouve « qui a fait quoi » nommait donc une
 //      boîte aux lettres.
 //   ⑤ LA CIBLE ARRIVAIT EN DERNIER — après le motif, les conséquences et
@@ -165,10 +165,10 @@ describe("② l'ACTE est un libellé, jamais un code brut", () => {
 
 describe("③ QUI : le nom de la personne, jamais une adresse seule", () => {
   it("le cas du n°128, celui que le journal porte pour toujours", () => {
-    // personText({name:"wilfried_r@yahoo.fr"}) rend l'adresse : c'est écrit
+    // personText({name:"ma-4@example.invalid"}) rend l'adresse : c'est écrit
     // dans le banc n°128. Voilà ce que l'écran en fait désormais.
-    expect(werName("wilfried_r@yahoo.fr")).toBe("Wilfried R");
-    expect(werMail("wilfried_r@yahoo.fr")).toBe("wilfried_r@yahoo.fr");
+    expect(werName("ma-4@example.invalid")).toBe("Wilfried R");
+    expect(werMail("ma-4@example.invalid")).toBe("ma-4@example.invalid");
   });
 
   it("le point, le tiret et le plus séparent aussi un nom", () => {

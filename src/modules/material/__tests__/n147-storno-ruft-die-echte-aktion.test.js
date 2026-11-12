@@ -11,7 +11,7 @@
 //
 //    Stock : rendu (4 im Lager). Journal, ligne d'origine, HTML relevé :
 //        <b>einsatzbereit</b> · P-TEST46 — Ausgabe zum Stornieren
-//        <span class="fns"> · erfasst von wilfried_r@yahoo.fr</span>
+//        <span class="fns"> · erfasst von ma-4@example.invalid</span>
 //    AUCUN marqueur. L'Ausgabe annulée se lit comme une Ausgabe valide.
 //
 //  CAUSE, famille (iii) — LE DÉCLENCHEUR MANQUANT.

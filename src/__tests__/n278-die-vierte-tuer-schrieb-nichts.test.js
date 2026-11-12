@@ -39,7 +39,7 @@
 //  période — de `20.08–20.08` (celle que la carte pré-remplit elle-même) à
 //  `17.08–23.08` — a posé le numéro sur le Kasten ET écrit sa ligne de
 //  journal (`33 aujourd'hui`, « rechnung manuell zugeordnet · 14:52 ·
-//  wilfried_r@yahoo.fr · Geschäftsführung · 17.08-23.08.26|2 »).
+//  ma-4@example.invalid · Geschäftsführung · 17.08-23.08.26|2 »).
 //
 //  DEUX RACINES, UNE SEULE FAMILLE DE LEÇON :
 //    (iii) le journal pendait à un EFFET DE BORD réussi (`propagateNr`), au
@@ -69,7 +69,7 @@ import { rechnungRepository } from "../modules/ln/rechnungRepository.js";
 const TAG = "17.08-23.08.26";
 const BAUSTELLE = "P-TEST17-STORNO";
 const KASTEN = `${TAG}|0`;
-const AKTEUR = "wilfried_r@yahoo.fr";
+const AKTEUR = "ma-4@example.invalid";
 const TAG_ISO = "2026-08-20";          // le jeudi d'Einsatz — ce que la carte pré-remplit
 
 /** Le chantier mesuré : un seul jour d'Einsatz, le jeudi 20.08.26. */

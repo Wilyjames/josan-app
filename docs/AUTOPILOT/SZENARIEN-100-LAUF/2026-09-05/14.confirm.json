@@ -30,7 +30,7 @@
       "akt": "master ouvre PROTOKOLL > Verlauf, filtre BEREICH='💶 Lohn' (le filtre correct, decouvert ce passage : la sonde d'origine cherchait le mauvais selecteur CSS et lisait toujours 0 ligne, quel que soit l'etat reel — defaut d'INSTRUMENT, pas d'app), lit la ligne fraiche de l'export Büro",
       "bildschirm": "VERLAUF (wer hat was getan) — filtre 💶 Lohn",
       "knopf": "n/a (lecture, selecteur .vlf-e)",
-      "gelesen": "« 05.09.2026, 10:32 · 💶 Lohn · DATEV-Export erstellt · wilfried_r@yahoo.fr · Administrator · modul: Büro-Stunden · monat: 2026-09 · datei: DATEV-Buero-2026-09.csv »",
+      "gelesen": "« 05.09.2026, 10:32 · 💶 Lohn · DATEV-Export erstellt · ma-4@example.invalid · Administrator · modul: Büro-Stunden · monat: 2026-09 · datei: DATEV-Buero-2026-09.csv »",
       "verdikt": "VERT — LE DEFAUT CORRIGE EST CONFIRME REPARE : la porte Büro nomme son fichier au Verlauf, exactement comme promis par 14.fix.json"
     },
     {

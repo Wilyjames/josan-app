@@ -324,7 +324,7 @@ SOL RENDU   16 OFFEN, mois ouvert, 88,00 € / −6,98 € / 81,02 €
 
 ```
 BEFORE  P-TEST17-STORNO · Do 20.08.26  (mois clos 3 minutes plus tôt)
-        VOM EINSATZLEITER BESTÄTIGT · wilfried_r@yahoo.fr · 16.08.2026, 17:17
+        VOM EINSATZLEITER BESTÄTIGT · ma-4@example.invalid · 16.08.2026, 17:17
 
 ACTION  un clic sur « ↩ wieder öffnen »
         sonde prompt/confirm/alert installée AVANT le geste
@@ -345,7 +345,7 @@ EXPECTED (§5.2)  profil autorisé · motif obligatoire · entrée Verlauf nomm�
 
 **BEFORE** — août 2026 **CLOS** (photo `3 / 19:00 / 88,00 €`, `⚠ 16 Punkte
 offen`). `P-TEST17-STORNO · Do 20.08.26` = `VOM EINSATZLEITER BESTÄTIGT ·
-wilfried_r@yahoo.fr · 18.08.2026, 02:08`. Lohn-Monat `Summe 3 · 19:00 ·
+ma-4@example.invalid · 18.08.2026, 02:08`. Lohn-Monat `Summe 3 · 19:00 ·
 88,00 € · −6,98 € · 81,02 €`.
 
 **ACTION 1** — `↩ wieder öffnen` puis **`Abbrechen`** (correction refusée).
@@ -360,7 +360,7 @@ l'horodatage de l'attestation.)*
 Ist-Zeiten stimmen nicht` → `Korrektur speichern`.
 
 **AFTER 2** — statut `ABWEICHUNG GEMELDET` ; Verlauf `✓ Durchführung ·
-korrektur nachtrag · 18.08.2026, 02:49 · 👤 wilfried_r@yahoo.fr ·
+korrektur nachtrag · 18.08.2026, 02:49 · 👤 ma-4@example.invalid ·
 Administrator · bestaetigt → offen · 💬 P-n239 … · tag: 17.08-23.08.26 · bi: 2 ·
 d: 3 · schichtDatum: 2026-08-20 · baustelle: P-TEST17-STORNO`.
 `EXPECTED_CHANGES` : statut + une entrée Verlauf nommée.
@@ -2082,7 +2082,7 @@ l'aperçu a rendu `(30)` et **UNE** ligne `FINALTEST Funkgerät \| 3 \| Chris Te
 la ligne du défaut, mot pour mot. Cause lue au `🕓 Journal`, pas devinée : quatre Ausgaben
 **STORNIERT** du 18.08 (`23:41 · 2 Bertil`, `23:42 · 1 Chris`, `23:58 · 1 Chris`,
 `23:59 · 1 Bertil`) dont les `STORNO-RÜCKBUCHUNG` sont bookées par le LAGER
-(`erfasst von wilfried_r@yahoo.fr`) : le solde du CHANTIER retombe juste, le solde PERSONNEL
+(`erfasst von ma-4@example.invalid`) : le solde du CHANTIER retombe juste, le solde PERSONNEL
 gardait un fantôme — Chris pesait 3 au lieu de 1 et absorbait tout le disponible. Garde
 ajoutée : `!storniert && !fehlgeschlagen`, déjà écrite deux fois dans le même fichier.
 
@@ -2863,10 +2863,10 @@ août 2026, chantier `P-TEST17-STORNO`)
   `Manuell erfasst: NR. P-N279-M · 250,00 € · BEZAHLT`.
 * ② `OHNE RE: **1**` ; `Do 20.08.26` = `LN ✓ / **RE ✓**` ; `RECHNUNG` = « 🧾
   P-N279-M · MANUELL ERFASST · 2026-08-20 · **250,00 €** · BEZAHLT ·
-  wilfried_r@yahoo.fr · 19.08.26 ».
+  ma-4@example.invalid · 19.08.26 ».
 * ③ `**1/5** ZUGEORDNET · **4** OHNE RECHNUNG` ; en-tête `5 OHNE RE · **1/6**
   KOMPLETT` ; `ZUGEORDNET (1)` = « P-TEST17-STORNO · NR. P-N279-M · nicht im
-  Register · manuell · wilfried_r@yahoo.fr · RE ✓ » — **sans un euro**.
+  Register · manuell · ma-4@example.invalid · RE ✓ » — **sans un euro**.
 
 **EXPECTED_CHANGES** : la recette apparaît, le bénéfice devient `250 − 88 =
 162,00 €`, le `RE` du jour se coche, le chantier quitte « ohne Rechnung ».
@@ -2881,7 +2881,7 @@ n'est pas un changement inattendu mais une ABSENCE** : sur l'écran ③ le nombr
 déroulante du Rechnungsausgang).
 
 **AFTER-FIX** (`index-uddCsTrv.js`) : ③ devient « NR. P-N279-M · **250 € ·
-manuell erfasst · nicht im Register** · wilfried_r@yahoo.fr · RE ✓ ». ① et ②
+manuell erfasst · nicht im Register** · ma-4@example.invalid · RE ✓ ». ① et ②
 inchangés — pas de régression du `n°278`.
 
 **RETOUR A′ (différentiel en deux temps, chacun mesuré)**
@@ -3275,12 +3275,12 @@ AFTER (B)
   Baustellen-Postfach   : OHNE RE: 1
                           Do 20.08.26 → LN ✓ / RE ✓
                           🧾 P-N286-C · MANUELL ERFASST · 2026-08-20
-                             · 250,49 € · BEZAHLT · wilfried_r@yahoo.fr · 20.08.26
+                             · 250,49 € · BEZAHLT · ma-4@example.invalid · 20.08.26
   LN ▸ Rechnungen       : 1/5 ZUGEORDNET · 4 OHNE RECHNUNG
                           P-TEST17-STORNO · NR. P-N286-C
                           · 250 €  ←←← L'ÉCART, MESURÉ
                           · manuell erfasst · nicht im Register
-                          · wilfried_r@yahoo.fr · RE ✓
+                          · ma-4@example.invalid · RE ✓
                           occurrences de « 250,49 » sur cette page : 0
 
 EXPECTED_CHANGES
@@ -3966,7 +3966,7 @@ B            carte  : 1 MIT ERLÖS · 1 NOCH OHNE ERLÖS · 250,49 € ERLÖS DE
              Postf. : OHNE LN: 1 · OHNE RE: 1
                       Do 20.08.26 : LN ✓ · RE ✓
                       🧾 P-N286-D · MANUELL ERFASST · 2026-08-20
-                                  · 250,49 € · BEZAHLT · wilfried_r@yahoo.fr
+                                  · 250,49 € · BEZAHLT · ma-4@example.invalid
                       KRAFTSTOFF & TANKBELEGE : 7,00 € (54 km · 4.3 L)
              LN     : ZUGEORDNET (1) — P-TEST17-STORNO · NR. P-N286-D
                                      · 250,49 € · manuell erfasst
@@ -4200,10 +4200,10 @@ c'est là qu'il faut le lire, pas sur l'écran :
  · **7 écritures en tout** — **1 `POST auth/v1/token`** (refresh du jeton) et
    **6 `PATCH` sur `state:dispoprofiles`** (versions 3340→3350) ;
  · corps du dernier `PATCH` **lu et cité** : sept e-mails de profils **Dispo**
-   (`wilfried_r@yahoo.fr` `chefin`, `praddimitri@gmail.com` `verwaltung`,
-   `leotachum@gmail.com` `lnb`, `ulrich.dumez@yahoo.com` `teamleiter`,
-   `medsonskeitchs@yahoo.fr` `lohn`, `asaphnana@yahoo.fr` `lnb`,
-   `yannickfoko91@gmail.com` `material`) — **pas une ligne sur un salarié** ;
+   (`ma-4@example.invalid` `chefin`, `ma-23@example.invalid` `verwaltung`,
+   `ma-10@example.invalid` `lnb`, `ma-27@example.invalid` `teamleiter`,
+   `ma-11@example.invalid` `lohn`, `ma-6@example.invalid` `lnb`,
+   `ma-29@example.invalid` `material`) — **pas une ligne sur un salarié** ;
  · horodatage `2026-08-20T23:08:34.535Z` : ces écritures ont lieu au MONTAGE de
    la Disposition, **avant** l'entrée dans la vue (23:08:36) et à la sortie ;
  · **ZÉRO `POST`/`PUT`/`DELETE` sur `/rest/v1/`** ;
@@ -4276,7 +4276,7 @@ en a pas en production, et le tick le dit au lieu de le taire).
 **AFTER 3** : Journal **88 → 87 → 86**, **0** ligne `P-N305` ; `ARTIKEL IM LAGER 25 · AKTUELL DRAUSSEN 4 · UNTER
 MINDEST 0 · LAGERWERT 600,00 €` ; `P-TEST40-Kegel 10 Stück · 4 draußen · 6 verfügbar` ; `RÜCKGABE-RADAR (0)` sous
 le texte vide NEUF. **Sol identique au BEFORE**, au chiffre près. Audit **(104) → (107)**, trois actes signés
-`wilfried_r@yahoo.fr`.
+`ma-4@example.invalid`.
 
 **SANTÉ** : console **0 erreur / 0 avertissement** ; **312** `/rest/v1/` à la vérification finale, **tous `[200]`,
 tous `GET`, zéro écriture**.
@@ -4435,9 +4435,9 @@ Le vrai sélecteur de semaine est **hors `.content`** : `header.mainbar div.wp s
 ## `n°307` — 21.08.2026 · L'ANNUAIRE DISPO ÉCRIVAIT EN BOUCLE ENTRE DEUX SESSIONS
 
 **BEFORE** (production, chunk `index-BnxFKHir.js`, `GET state:dispoprofiles` **version 3472**) :
-7 fiches — `wilfried_r@yahoo.fr {drole:"master", name:""}`, `praddimitri@gmail.com {verwaltung}`,
-`leotachum@gmail.com {lnb}`, `ulrich.dumez@yahoo.com {teamleiter}`, `medsonskeitchs@yahoo.fr {lohn}`,
-`asaphnana@yahoo.fr {lnb, name:"Asaph Nana"}`, `yannickfoko91@gmail.com {material}`.
+7 fiches — `ma-4@example.invalid {drole:"master", name:""}`, `ma-23@example.invalid {verwaltung}`,
+`ma-10@example.invalid {lnb}`, `ma-27@example.invalid {teamleiter}`, `ma-11@example.invalid {lohn}`,
+`ma-6@example.invalid {lnb, name:"Asaph Nana"}`, `ma-29@example.invalid {material}`.
 
 **ACTION 1** (un seul onglet) — `Profil wechseln` → Geschäftsführung, puis **le même profil une
 seconde fois**, puis retour Administrator, puis entrée/sortie de la `Mitarbeiter-Ansicht`
@@ -4471,8 +4471,8 @@ maintient la ligne `RETEST-QUEUE` l.10 `OPEN`.
 Chunk **`index-BWey5M1p.js`**, relu au `script[src]` sur les DEUX onglets. Même dispositif, mêmes
 gestes, même horloge — seul le code a changé. Aucune instrumentation : journal réseau + DOM rendu.
 
-**BEFORE** — `GET state:dispoprofiles` → **version `3482`**, 7 fiches, `wilfried_r@yahoo.fr` `master`,
-`asaphnana@yahoo.fr` `lnb` `name:"Asaph Nana"`.
+**BEFORE** — `GET state:dispoprofiles` → **version `3482`**, 7 fiches, `ma-4@example.invalid` `master`,
+`ma-6@example.invalid` `lnb` `name:"Asaph Nana"`.
 
 **ACTION 1** — `Profil wechseln` vers **le même profil** (`Administrator`), puis entrée/sortie de la
 `Mitarbeiter-Ansicht` d'`Alex Nguefack`, puis **45 s d'immobilité**.
@@ -4500,7 +4500,7 @@ l'annuaire porte déjà `master`, puis 35 s.
 
 **BILAN DU TICK** — onglet 1 : **39 `GET`, UN SEUL `PATCH`**. **`3482 → 3484` = deux versions pour
 deux gestes réels** (26 versions pour une seule session au tick `n°304`). Contenu final **identique
-octet pour octet** au BEFORE : 7 fiches, `wilfried_r@yahoo.fr` `master` — *le dernier profil ÉTABLI* —,
+octet pour octet** au BEFORE : 7 fiches, `ma-4@example.invalid` `master` — *le dernier profil ÉTABLI* —,
 `Asaph Nana` intact. **Aucun changement métier, et cette fois aucune version brûlée pour rien.**
 
 ## `n°308` — 21.08.2026 · aucun changement d'état, et c'est la mesure

@@ -865,7 +865,7 @@ qui compare `rec.nr` au numéro affiché :
 
 ```
 state:rechnungzuordnung[wtag|bi] ──► lib/herkunft#herkunftFuerRechnung(rec, nr)
-                                          ├─ nr identique  → herkunftText(rec)  → « wilfried_r@yahoo.fr · 19.08.26 »
+                                          ├─ nr identique  → herkunftText(rec)  → « ma-4@example.invalid · 19.08.26 »
                                           ├─ nr différent  → { fremd: rec.nr }  → chip ⚠ « Protokoll nennt eine andere Rechnung: … »
                                           └─ rec.nr absent → herkunftText(rec)  (trace ancienne : on ne l'accuse pas)
                                           ▼

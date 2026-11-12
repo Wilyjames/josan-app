@@ -58,7 +58,7 @@ Le rapprochement s'impose de lui-meme avec le paragraphe 1, et il est donne comm
 
 ### 4.1 Ce qui reste, parce que c'est la maison
 
-Les **14 comptes reels**, crees du 12.07 au 09.08, avec leur role : `wilfried_r@yahoo.fr` (administrator), `a.begue@josan-gmbh.de` (geschaeftsfuehrung), `kayathie@yahoo.fr` (einsatzleiter), `medsonskeitchs@yahoo.fr` (lohn), `praddimitri@gmail.com` (verwaltung), `yannickfoko91@gmail.com` et `berbatov_kanel@yahoo.fr` (materialwirtschaft), `asaphnana@yahoo.fr`, `leotachum@gmail.com` et `alexandre54@rocketmail.com` (ln_manager), `ulrich.dumez@yahoo.com` (teamleiter), `roidedieu115@gmail.com`, `mendymendo@yahoo.fr` et `michelnyapeye@yahoo.fr` (mitarbeiter).
+Les **14 comptes reels**, crees du 12.07 au 09.08, avec leur role : `ma-4@example.invalid` (administrator), `a.begue@josan-gmbh.de` (geschaeftsfuehrung), `ma-9@example.invalid` (einsatzleiter), `ma-11@example.invalid` (lohn), `ma-23@example.invalid` (verwaltung), `ma-29@example.invalid` et `ma-7@example.invalid` (materialwirtschaft), `ma-6@example.invalid`, `ma-10@example.invalid` et `alexandre54@rocketmail.com` (ln_manager), `ma-27@example.invalid` (teamleiter), `ma-25@example.invalid`, `ma-12@example.invalid` et `ma-13@example.invalid` (mitarbeiter).
 
 Les **Stammdaten** de `app:stammdaten`, qui sont le parametrage de la maison et non une saisie : `verbrauch`, `verbrauchBus`, `preis`, `dispoPin`, `rollen` (13 profils), `zielStunden` (40), `istToleranz` (15), `urlaubTage` (25), `pausenregel`, `absenzRegeln` (7 modeles), `vertragStunden`, `dokumentRegel`, `fuelBudget`, `chefTel`, `imports`, et les **8 clients** (InfraGo, DB Bahnbau, DB InfraGO, Spitzke, Leonhard Weiss, Fwd, Sonstige, DB InfraGO (Demo)).
 

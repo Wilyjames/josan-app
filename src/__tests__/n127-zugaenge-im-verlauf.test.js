@@ -5,7 +5,7 @@
 //  S-139 : « un compte est désactivé → il ne peut plus rien, ET ON SAIT
 //  QUAND. »
 //
-//  Joué en production sur un compte RÉEL (`asaphnana@yahoo.fr`, autorisé
+//  Joué en production sur un compte RÉEL (`ma-6@example.invalid`, autorisé
 //  nommément par Proprietaire), puis rétabli aussitôt :
 //
 //      avant  : ✓ Aktiv        · [Reset] [Deaktivieren] [Löschen]

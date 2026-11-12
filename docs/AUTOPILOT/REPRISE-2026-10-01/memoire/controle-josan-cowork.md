@@ -14,7 +14,7 @@ Règles données par Proprietaire le 23.09.2026, à respecter dans toute reprise
 1. Aucune écriture dans le classeur Eingangsrechnungen (copie locale de SharePoint) ; les corrections restent des propositions.
 2. Aucun mail envoyé, jamais, sans son « Envoie ce mail » ; les brouillons vont dans `Brouillons\`.
 3. Tout changement passe par lui d'abord, ici, dans la conversation.
-4. Gmail (josangpt5@gmail.com) = boîte des transferts CAYA (PDF des courriers postaux) ; la période s'applique à la date du scan CAYA, pas à la date Gmail.
+4. Gmail (ma-8@example.invalid) = boîte des transferts CAYA (PDF des courriers postaux) ; la période s'applique à la date du scan CAYA, pas à la date Gmail.
 
 **Why:** ce contrôle touche des créanciers, des Pfändungen et des accords de paiement : une écriture ou un envoi non validé engage l'entreprise.
 

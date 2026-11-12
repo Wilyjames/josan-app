@@ -68,7 +68,7 @@ jamais lu par le modèle.
 claude auth status
 ```
 
-S'il répond déconnecté : `claude auth login` (compte proprietaire.nya@gmail.com).
+S'il répond déconnecté : `claude auth login` (compte ma-24@example.invalid).
 
 **Geste 3 — la tâche** (une invite UAC à accepter) :
 

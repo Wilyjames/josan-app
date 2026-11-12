@@ -353,7 +353,7 @@ export const probe = {
           //  (pendant la reprise de la sonde S93, qui relit le Verlauf
           //  pour un autre motif) avait quand meme capture la ligne
           //  exacte, texte brut : "… Nachsenden der Warteschlange
-          //  abgebrochen 👤 wilfried_r@yahoo.fr · Administrator
+          //  abgebrochen 👤 ma-4@example.invalid · Administrator
           //  nachsenden → abgebrochen 💬 netz". Corroboration ROBUSTE,
           //  ajoutee ici : le champ `.vlf-such` filtre "A LA SOURCE"
           //  (VerlaufView.jsx l.501, commentaire l.299) sur Aktion/Grund/

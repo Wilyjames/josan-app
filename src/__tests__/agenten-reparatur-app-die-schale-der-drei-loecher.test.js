@@ -278,7 +278,7 @@ describe("② R06 · A12 — la session vivante perd le menu ET les domaines d'�
 //  ③ R16 · A14 (garde du n°307) — L'ANNUAIRE DISPO SE RÉ-ÉCRIVAIT AU REPOS.
 // ============================================================
 describe("③ R16 · A14 — zéro écriture au repos sur `state:dispoprofiles`", () => {
-  const MICH = "wilfried_r@yahoo.fr";
+  const MICH = "ma-4@example.invalid";
   const ANNUAIRE = {
     [MICH]: { email: MICH, drole: "master", name: "Proprietaire", tel: "", geburtstag: "" },
   };

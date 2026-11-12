@@ -224,8 +224,8 @@ est revenue vide (« No labels found ») : la portée de zone a donc été posé
 **All zones from an account**, limitée au seul compte, ce qui inclut `josan-cockpit.de`.
 
 **L'écran de résumé, juste avant de créer le jeton, reste la seule autorité.** Celui du
-26.10 disait : *Entire Wilfried_r@yahoo.fr's Account* → Workers Scripts Edit, Account
-Settings Read ; *User* → User Details Read ; *All zones in Wilfried_r@yahoo.fr's Account*
+26.10 disait : *Entire ma-4@example.invalid's Account* → Workers Scripts Edit, Account
+Settings Read ; *User* → User Details Read ; *All zones in ma-4@example.invalid's Account*
 → Workers Routes Edit. Expiration : **No expiration**, le défaut du formulaire, et c'est
 un choix à assumer : un jeton sans terme ne s'oublie pas tout seul, un jeton à terme
 casse une pose dans un an avec un message que personne ne reliera à sa date.

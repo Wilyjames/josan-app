@@ -398,7 +398,7 @@ l'écran, en production, après rechargement complet.
   revient **avec** son KPI, jamais l'un sans l'autre.
 - **IDENTITY** — ✅ tenu, et c'est l'invariant que la migration ④ menaçait le
   plus : `profiles.rolle` a été réécrite côté serveur. `Mein Konto ▸ TEAM & ROLLEN`
-  rend le compte `wilfried_r@yahoo.fr (du)` avec ses **14 profils**, sans
+  rend le compte `ma-4@example.invalid (du)` avec ses **14 profils**, sans
   « Unbekannte Rolle ». L'app cliente ne lit d'ailleurs jamais `rolle` (seulement
   `role`/`drole`/`droles`/`aktiv`, `AuthGate.jsx` l. 133/149) — l'identité vue par
   les écrans n'a pas de second visage.
@@ -463,7 +463,7 @@ re-mesure, après rechargement complet, sur des écrans indépendants.
   (Einsatztabelle du module, apercu temps reel, Kasten du Wochenplan). La surcharge
   manuelle reste vide (`select value=""`) — elle ne masque rien.
 - **MONEY / TIME / IDENTITY** — non touches par ce tick (aucune ecriture hors du
-  magasin materiel ; l'operateur des deux mouvements est `wilfried_r@yahoo.fr`,
+  magasin materiel ; l'operateur des deux mouvements est `ma-4@example.invalid`,
   ecrit par le produit).
 
 ### Tick n°259 (18.08 22:33→23:00)
@@ -2140,7 +2140,7 @@ banc le dira — c'est le garde-fou qui empêche la règle de se dédoubler.
 | id | invariant | formule / question | unités qui le prouvent | dernière preuve | état |
 |---|---|---|---|---|---|
 | MATERIAL | `stock0 + entrées − sorties + retours = stock1` | l'aller-retour le plus long qu'un écran permette : **Ausgabe → Storno → suppression des deux lignes** rend-il EXACTEMENT le sol ? | `n304` (banc ⑮⑲) + écran | **écran** : `P-TEST40-Kegel` **6 im Lager · 4 draußen** → 5·5 (Ausgabe) → **6·4** (Storno) → **6·4** (nettoyage) ; `JOURNAL — MATERIALBEWEGUNGEN` **86 → 87 → 88 → 87 → 86** ; `🖨 Etiketten drucken` **17 → 47 → 17**. **banc** : Lager 6 → 10 après Storno, et le REJEU du Storno ne rend pas la menge deux fois (idempotence). | **PROUVÉ** |
-| IDENTITY | un fait sur quelqu'un ne naît que de lui — et un acte porte le nom de qui l'a fait | les six écritures de ce tick nomment-elles leur auteur ? | `n304` (banc ⑯⑰⑱, KETTE `dispoName` → `repository`) + écran | **écran** : Audit **(98) → (104)**, SIX lignes, toutes `wilfried_r@yahoo.fr` — jamais « Administrator », jamais « Master », jamais un rôle. `roles.js#dispoName` est l'unique source du nom tendu au magasin. | **PROUVÉ** |
+| IDENTITY | un fait sur quelqu'un ne naît que de lui — et un acte porte le nom de qui l'a fait | les six écritures de ce tick nomment-elles leur auteur ? | `n304` (banc ⑯⑰⑱, KETTE `dispoName` → `repository`) + écran | **écran** : Audit **(98) → (104)**, SIX lignes, toutes `ma-4@example.invalid` — jamais « Administrator », jamais « Master », jamais un rôle. `roles.js#dispoName` est l'unique source du nom tendu au magasin. | **PROUVÉ** |
 | STATUS | le même objet ne peut pas être actif ici et annulé là sans transition tracée | une Ausgabe stornée disparaît-elle, ou reste-t-elle avec son statut ? | `n304` + écran | **écran** : la Buchung d'origine RESTE au Journal, marquée **STORNIERT**, et une **STORNO-RÜCKBUCHUNG** distincte porte la compensation — deux lignes, une transition lisible. | **PROUVÉ** |
 
 NON RE-PROUVÉS CE TICK, et c'est dit : **MONEY**, **TIME**, **SINGLE_SOURCE** au sens des
@@ -2157,7 +2157,7 @@ somme **4** inchangée (`RÜCKGABEN OFFEN` passe de 1 à 2 positions, jamais de 
 
 ### `IDENTITY` — tenu
 
-Trois actes administratifs, trois lignes d'Audit (**104 → 107**), **toutes** `wilfried_r@yahoo.fr` — jamais un
+Trois actes administratifs, trois lignes d'Audit (**104 → 107**), **toutes** `ma-4@example.invalid` — jamais un
 rôle, jamais « Administrator ». Chaque suppression a exigé son motif (bouton désarmé sans lui).
 
 ### `SINGLE_SOURCE` — un progrès et une dette, les deux nommés

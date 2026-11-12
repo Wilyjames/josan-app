@@ -9,7 +9,7 @@
       "akt": "Ligne repariert (1) — LA PORTE D'EXPORT BÜRO ECRIT AU VERLAUF : master (Administrator) navigue Lohn (automatisch) > segment Büro, clique reellement « ⬇ DATEV (Büro) » (export frais de ce passage), puis ouvre PROTOKOLL > Verlauf, filtre BEREICH=💶 Lohn, et lit les entrees via le vrai selecteur .vlf-e.",
       "bildschirm": "BÜRO-STUNDEN puis VERLAUF (wer hat was getan) — filtre 💶 Lohn",
       "knopf": "⬇ DATEV (Büro) — clique ; toast reçu : « DATEV-Export Büro erzeugt · 1 »",
-      "gelesen": "4 lignes .vlf-e lues au filtre Lohn contenant DATEV/Büro-Stunden, dont 2 fraiches de CE clic (05.09.2026, 19:35) : « 💶 Lohn · DATEV-Export erstellt · 👤 wilfried_r@yahoo.fr · Administrator · modul: Büro-Stunden · monat: 2026-09 · datei: DATEV-Buero-2026-09.csv · mitarbeiter: 1 » (x2, un par clic de ce passage : celui de la sonde d'origine et celui de mon acte complementaire) + 1 ligne anterieure identique du 05.09 10:32 (confirmation voie4)",
+      "gelesen": "4 lignes .vlf-e lues au filtre Lohn contenant DATEV/Büro-Stunden, dont 2 fraiches de CE clic (05.09.2026, 19:35) : « 💶 Lohn · DATEV-Export erstellt · 👤 ma-4@example.invalid · Administrator · modul: Büro-Stunden · monat: 2026-09 · datei: DATEV-Buero-2026-09.csv · mitarbeiter: 1 » (x2, un par clic de ce passage : celui de la sonde d'origine et celui de mon acte complementaire) + 1 ligne anterieure identique du 05.09 10:32 (confirmation voie4)",
       "verdikt": "VERT — LE DEFAUT CORRIGE EST CONFIRME REPARE A L'ECRAN, par un geste frais : la porte Büro nomme desormais son fichier au Verlauf (modul, monat, datei), exactement comme les sept autres portes d'export du module, et la trace est durable"
     },
     {

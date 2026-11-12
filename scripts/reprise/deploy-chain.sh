@@ -47,7 +47,7 @@ for(const f of ["src/diagnose/gate-sweep.json","src/diagnose/seiten-abdeckung.js
 git status --porcelain src/diagnose/*.json >> "$LOG/chaine.txt"
 if [ -n "$(git status --porcelain src/diagnose/gate-sweep.json src/diagnose/seiten-abdeckung.json)" ]; then
   git add src/diagnose/gate-sweep.json src/diagnose/seiten-abdeckung.json
-  git -c user.name=Proprietaire -c user.email=proprietaire.nya@gmail.com commit -q -m "Diagnose : JSON de l'écran régénérés par la suite du $(date +%d.%m) (bascule)
+  git -c user.name=Proprietaire -c user.email=ma-24@example.invalid commit -q -m "Diagnose : JSON de l'écran régénérés par la suite du $(date +%d.%m) (bascule)
 
 Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>" >> "$LOG/chaine.txt" 2>&1
   git push origin HEAD:v2-socle >> "$LOG/chaine.txt" 2>&1; echo "PUSH_JSON=$?" >> "$LOG/chaine.txt"

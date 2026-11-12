@@ -8,7 +8,7 @@ metadata:
   modified: 2026-09-24T00:18:41.875Z
 ---
 
-Caya = service de numérisation du courrier de Josan GmbH (app.caya.com, compte « AB », session active dans le navigateur interne le 24.09.2026). Les lettres sont aussi transférées en PDF vers josangpt5@gmail.com (flux « integrations@send.getcaya.com ») et Proprietaire en télécharge une partie dans `Downloads` (noms « 20260701T1204Z Expéditeur - Objet cmXXXX.pdf »).
+Caya = service de numérisation du courrier de Josan GmbH (app.caya.com, compte « AB », session active dans le navigateur interne le 24.09.2026). Les lettres sont aussi transférées en PDF vers ma-8@example.invalid (flux « integrations@send.getcaya.com ») et Proprietaire en télécharge une partie dans `Downloads` (noms « 20260701T1204Z Expéditeur - Objet cmXXXX.pdf »).
 
 **API** : `POST https://customer-api.caya.com/` (GraphQL, en-têtes `authorization` = jeton de la page, `apollographql-client-name: Web App`). Opération `searchContainerDocumentConnection`, variables `{count, where:{text}, orderBy:'createdAt_DESC'}`. Pour récupérer le jeton et le texte de la requête sans le sortir de la page : patcher `window.fetch` dans l'onglet Caya, lancer une recherche par le champ « Volltext & Datenfelder Suche », garder `authorization` et `query` dans `window`.
 

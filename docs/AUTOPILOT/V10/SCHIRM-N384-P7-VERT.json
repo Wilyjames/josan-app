@@ -3722,15 +3722,15 @@
         },
         {
           "ok": true,
-          "phrase": "une entrée « grundlohn geaendert » existe pour P-R01-TZ80-OHNE-Z — lu: [{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 04:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 03:47\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 03:46\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 03:28\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 03:28\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 03:13\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 03:13\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 02:59\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 02:59\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 02:46\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 02:46\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 01:52\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 01:52\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 01:26\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 01:26\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 00:50\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 00:49\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 00:20\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 00:19\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 00:06\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 00:06\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"27.08.2026, 23:53\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"27.08.2026, 23:53\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"27.08.2026, 23:51\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"27.08.2026, 23:51\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Verwaltung\\n— → 17\",\"zeit\":\"27.08.2026, 14:44\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"steuerklasse geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Verwaltung\\n— → 4\",\"zeit\":\"27.08.2026, 14:44\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z\"},{\"aktion\":\"vertragsart geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Verwaltung\\n— → teilzeit_80_oz\",\"zeit\":\"27.08.2026, 14:44\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z\"}]"
+          "phrase": "une entrée « grundlohn geaendert » existe pour P-R01-TZ80-OHNE-Z — lu: [{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 04:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 03:47\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 03:46\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 03:28\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 03:28\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 03:13\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 03:13\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 02:59\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 02:59\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 02:46\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 02:46\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 01:52\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 01:52\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 01:26\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 01:26\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 00:50\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 00:49\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 00:20\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 00:19\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 00:06\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 00:06\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"27.08.2026, 23:53\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"27.08.2026, 23:53\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"27.08.2026, 23:51\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"27.08.2026, 23:51\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Verwaltung\\n— → 17\",\"zeit\":\"27.08.2026, 14:44\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"steuerklasse geaendert\",\"meta\":\"👤 ma-4@example.invalid · Verwaltung\\n— → 4\",\"zeit\":\"27.08.2026, 14:44\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z\"},{\"aktion\":\"vertragsart geaendert\",\"meta\":\"👤 ma-4@example.invalid · Verwaltung\\n— → teilzeit_80_oz\",\"zeit\":\"27.08.2026, 14:44\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z\"}]"
         },
         {
           "ok": true,
-          "phrase": "l'entrée porte l'ANCIEN (17) ET le NOUVEAU (18) — lu: \"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\""
+          "phrase": "l'entrée porte l'ANCIEN (17) ET le NOUVEAU (18) — lu: \"👤 ma-4@example.invalid · Administrator\\n17 → 18\""
         },
         {
           "ok": true,
-          "phrase": "l'entrée nomme un ACTEUR réel, pas « System » — lu: \"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\""
+          "phrase": "l'entrée nomme un ACTEUR réel, pas « System » — lu: \"👤 ma-4@example.invalid · Administrator\\n17 → 18\""
         },
         {
           "ok": true,
@@ -3750,11 +3750,11 @@
         },
         {
           "ok": true,
-          "phrase": "n°378 : le clic sur CSV laisse une entrée Verlauf « export csv » dans le domaine « lohn » (150 entrées lues) — échantillon: [{\"aktion\":\"export csv\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\",\"zeit\":\"28.08.2026, 04:07\",\"bezug\":\"modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 04:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 04:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
+          "phrase": "n°378 : le clic sur CSV laisse une entrée Verlauf « export csv » dans le domaine « lohn » (150 entrées lues) — échantillon: [{\"aktion\":\"export csv\",\"meta\":\"👤 ma-4@example.invalid · Administrator\",\"zeit\":\"28.08.2026, 04:07\",\"bezug\":\"modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 04:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 04:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
         },
         {
           "ok": true,
-          "phrase": "l'entrée d'export nomme QUI — lu: \"👤 wilfried_r@yahoo.fr · Administrator\""
+          "phrase": "l'entrée d'export nomme QUI — lu: \"👤 ma-4@example.invalid · Administrator\""
         },
         {
           "ok": true,
@@ -3774,169 +3774,169 @@
         "a13_verlauf_apres_edition": [
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 04:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 03:47",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 03:46",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 03:28",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 03:28",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 03:13",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 03:13",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 02:59",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 02:59",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 02:46",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 02:46",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 01:52",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 01:52",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 01:26",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 01:26",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 00:50",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 00:49",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 00:20",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 00:19",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 00:06",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 00:06",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "27.08.2026, 23:53",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "27.08.2026, 23:53",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "27.08.2026, 23:51",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "27.08.2026, 23:51",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Verwaltung\n— → 17",
+            "meta": "👤 ma-4@example.invalid · Verwaltung\n— → 17",
             "zeit": "27.08.2026, 14:44",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Verwaltung\n— → 4",
+            "meta": "👤 ma-4@example.invalid · Verwaltung\n— → 4",
             "zeit": "27.08.2026, 14:44",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z"
           },
           {
             "aktion": "vertragsart geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Verwaltung\n— → teilzeit_80_oz",
+            "meta": "👤 ma-4@example.invalid · Verwaltung\n— → teilzeit_80_oz",
             "zeit": "27.08.2026, 14:44",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z"
           }
@@ -3945,175 +3945,175 @@
         "a13_verlauf_apres_restauration": [
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 04:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 04:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 03:47",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 03:46",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 03:28",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 03:28",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 03:13",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 03:13",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 02:59",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 02:59",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 02:46",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 02:46",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 01:52",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 01:52",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 01:26",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 01:26",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 00:50",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 00:49",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 00:20",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 00:19",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 00:06",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 00:06",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "27.08.2026, 23:53",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "27.08.2026, 23:53",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "27.08.2026, 23:51",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "27.08.2026, 23:51",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Verwaltung\n— → 17",
+            "meta": "👤 ma-4@example.invalid · Verwaltung\n— → 17",
             "zeit": "27.08.2026, 14:44",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Verwaltung\n— → 4",
+            "meta": "👤 ma-4@example.invalid · Verwaltung\n— → 4",
             "zeit": "27.08.2026, 14:44",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z"
           },
           {
             "aktion": "vertragsart geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Verwaltung\n— → teilzeit_80_oz",
+            "meta": "👤 ma-4@example.invalid · Verwaltung\n— → teilzeit_80_oz",
             "zeit": "27.08.2026, 14:44",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z"
           }
@@ -4121,921 +4121,921 @@
         "a13_verlauf_domaine_lohn_apres_export": [
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 04:07",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 04:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 04:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 04:06",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 04:06",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 04:06",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 04:05",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 04:05",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 04:04",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 04:04",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 04:04",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 04:04",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "28.08.2026, 04:03",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "28.08.2026, 04:03",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:56",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:50",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "28.08.2026, 03:47",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "28.08.2026, 03:47",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 03:47",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 03:47",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 03:46",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:46",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:46",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:46",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:45",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:45",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:44",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:44",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:44",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:44",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "28.08.2026, 03:43",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "28.08.2026, 03:43",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:39",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:38",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:37",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "28.08.2026, 03:29",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "28.08.2026, 03:29",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 03:28",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 03:28",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 03:28",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:28",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:28",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:27",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:27",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:27",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:26",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:26",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:26",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:26",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "28.08.2026, 03:24",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "28.08.2026, 03:24",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "28.08.2026, 03:14",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "28.08.2026, 03:13",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 03:13",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 03:13",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 03:13",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:12",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:12",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:12",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:11",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:11",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:10",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:10",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:10",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:10",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "28.08.2026, 03:09",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "28.08.2026, 03:09",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 03:03",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "28.08.2026, 03:00",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "28.08.2026, 03:00",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 03:00",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 02:59",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 02:59",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:59",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:59",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:59",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:58",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:58",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:57",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:57",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:57",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:57",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "28.08.2026, 02:56",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "28.08.2026, 02:56",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "28.08.2026, 02:47",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 02:46",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 02:46",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 02:46",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:46",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:46",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:45",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:45",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:45",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:44",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:44",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:44",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:44",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "28.08.2026, 02:42",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "28.08.2026, 02:42",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:07",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:07",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:06",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:06",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:06",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 02:06",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "28.08.2026, 01:53",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "28.08.2026, 01:52",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 01:52",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 01:52",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 01:52",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:51",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:51",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:51",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:50",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:50",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:49",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:49",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "28.08.2026, 01:49",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "28.08.2026, 01:48",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "28.08.2026, 01:27",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "28.08.2026, 01:26",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 01:26",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 01:26",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 01:26",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:25",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:25",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:25",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:24",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:24",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:23",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "28.08.2026, 01:23",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "28.08.2026, 01:22",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "28.08.2026, 01:22",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:50",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "28.08.2026, 00:50",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "28.08.2026, 00:49",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "export pdf",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:49",
             "bezug": "modul: Nachweis-Vorlage · mitarbeiter: P-R01-VOLLZEIT · monate: 2026-08 · seiten: 1"
           },
           {
             "aktion": "export pdf",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:48",
             "bezug": "modul: Mitarbeiter-Verlauf (Uebersicht) · mitarbeiter: Alain Pierre Nguemnang · zeitraum: 2026-08"
           },
           {
             "aktion": "export excel",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:48",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08_2026-08-28.xlsx · mitarbeiter: 8"
           },
           {
             "aktion": "export pdf",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:48",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08_2026-08-28.pdf · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:47",
             "bezug": "modul: Mitarbeiter-Verlauf · mitarbeiter: Alain Pierre Nguemnang · zeitraum: 2026-08"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:47",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:47",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export pdf",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:46",
             "bezug": "modul: Mitarbeiter-Verlauf (Uebersicht) · mitarbeiter: Alain Pierre Nguemnang · zeitraum: 2026-08"
           },
           {
             "aktion": "export excel",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:46",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08_2026-08-28.xlsx · mitarbeiter: 8"
           },
           {
             "aktion": "export pdf",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:46",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08_2026-08-28.pdf · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:45",
             "bezug": "modul: Mitarbeiter-Verlauf · mitarbeiter: Alain Pierre Nguemnang · zeitraum: 2026-08"
           },
           {
             "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:45",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:45",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "export pdf",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "28.08.2026, 00:44",
             "bezug": "modul: Mitarbeiter-Verlauf (Uebersicht) · mitarbeiter: Alain Pierre Nguemnang · zeitraum: 2026-08"
           }
         ],
         "a13_export_trace": {
           "aktion": "export csv",
-          "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+          "meta": "👤 ma-4@example.invalid · Administrator",
           "zeit": "28.08.2026, 04:07",
           "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
         },
         "a13_verlauf_recherche_urlaub": [
           {
             "aktion": "antrag telefonisch",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\n— → genehmigt",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\n— → genehmigt",
             "zeit": "27.08.2026, 19:49",
             "bezug": "antragId: 4o4j7vo · typ: urlaub · name: P-R01-BUERO · von: 2026-08-26 · bis: 2026-08-26"
           },
           {
             "aktion": "antrag telefonisch",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\n— → genehmigt",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\n— → genehmigt",
             "zeit": "27.08.2026, 16:03",
             "bezug": "antragId: ihqvk40 · typ: urlaub · name: P-R01-TEILZEIT80 · von: 2026-08-17 · bis: 2026-08-18"
           }
@@ -5044,97 +5044,97 @@
         "a13_verlauf_recherche_regel": [
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\nan → aus",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\nan → aus",
             "zeit": "20.08.2026, 10:26",
             "bezug": "regel: Sonntagszuschlag · feld: tag Do"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\n00:00 → 23:00",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\n00:00 → 23:00",
             "zeit": "20.08.2026, 10:25",
             "bezug": "regel: Nachtzuschlag · feld: von"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\naus → an",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\naus → an",
             "zeit": "20.08.2026, 10:25",
             "bezug": "regel: Nachtzuschlag · feld: aktiv"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\n4711 → 8101",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\n4711 → 8101",
             "zeit": "20.08.2026, 10:25",
             "bezug": "regel: Sonntagszuschlag · feld: DATEV-Lohnart"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\n8101 → 4711",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\n8101 → 4711",
             "zeit": "20.08.2026, 10:24",
             "bezug": "regel: Sonntagszuschlag · feld: DATEV-Lohnart"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\nan → aus",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\nan → aus",
             "zeit": "20.08.2026, 10:23",
             "bezug": "regel: Nachtzuschlag · feld: aktiv"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\naus → an",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\naus → an",
             "zeit": "20.08.2026, 10:22",
             "bezug": "regel: Sonntagszuschlag · feld: tag Do"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\n06:00 → 23:59",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\n06:00 → 23:59",
             "zeit": "20.08.2026, 10:22",
             "bezug": "regel: Nachtzuschlag · feld: bis"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\n23:00 → 00:00",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\n23:00 → 00:00",
             "zeit": "20.08.2026, 10:22",
             "bezug": "regel: Nachtzuschlag · feld: von"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\n00:00 → 23:00",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\n00:00 → 23:00",
             "zeit": "20.08.2026, 10:04",
             "bezug": "regel: Nachtzuschlag · feld: von"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\nan → aus",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\nan → aus",
             "zeit": "20.08.2026, 10:04",
             "bezug": "regel: Sonntagszuschlag · feld: tag Do"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\naus → an",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\naus → an",
             "zeit": "20.08.2026, 10:04",
             "bezug": "regel: Nachtzuschlag · feld: aktiv"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\nan → aus",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\nan → aus",
             "zeit": "20.08.2026, 10:02",
             "bezug": "regel: Nachtzuschlag · feld: aktiv"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\naus → an",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\naus → an",
             "zeit": "20.08.2026, 10:01",
             "bezug": "regel: Sonntagszuschlag · feld: tag Do"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\n06:00 → 23:59",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\n06:00 → 23:59",
             "zeit": "20.08.2026, 10:01",
             "bezug": "regel: Nachtzuschlag · feld: bis"
           },
           {
             "aktion": "zuschlag-regel geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Geschäftsführung\n23:00 → 00:00",
+            "meta": "👤 ma-4@example.invalid · Geschäftsführung\n23:00 → 00:00",
             "zeit": "20.08.2026, 10:01",
             "bezug": "regel: Nachtzuschlag · feld: von"
           }

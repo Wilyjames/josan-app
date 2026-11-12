@@ -6157,15 +6157,15 @@
         },
         {
           "ok": true,
-          "phrase": "une entrée « grundlohn geaendert » existe pour P-R01-TZ80-OHNE-Z — lu: [{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"05.09.2026, 04:53\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"05.09.2026, 04:27\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"05.09.2026, 04:27\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 20:05\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 20:05\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 19:41\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 19:41\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 19:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 19:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 18:17\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 18:17\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 16:38\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 16:38\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 16:04\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 16:04\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 15:21\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 15:21\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 13:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 13:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 10:33\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 10:33\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
+          "phrase": "une entrée « grundlohn geaendert » existe pour P-R01-TZ80-OHNE-Z — lu: [{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"05.09.2026, 04:53\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"05.09.2026, 04:27\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"05.09.2026, 04:27\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 20:05\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 20:05\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 19:41\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 19:41\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 19:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 19:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 18:17\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 18:17\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 16:38\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 16:38\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 16:04\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 16:04\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 15:21\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 15:21\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 13:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 13:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 10:33\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 10:33\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
         },
         {
           "ok": true,
-          "phrase": "l'entrée porte l'ANCIEN (17) ET le NOUVEAU (18) — lu: \"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\""
+          "phrase": "l'entrée porte l'ANCIEN (17) ET le NOUVEAU (18) — lu: \"👤 ma-4@example.invalid · Administrator\\n17 → 18\""
         },
         {
           "ok": true,
-          "phrase": "l'entrée nomme un ACTEUR réel, pas « System » — lu: \"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\""
+          "phrase": "l'entrée nomme un ACTEUR réel, pas « System » — lu: \"👤 ma-4@example.invalid · Administrator\\n17 → 18\""
         },
         {
           "ok": true,
@@ -6193,11 +6193,11 @@
         },
         {
           "ok": true,
-          "phrase": "n°378 : le clic sur CSV laisse une entrée Verlauf « export csv » dans le domaine « lohn » (129 entrées lues) — échantillon: [{\"aktion\":\"Export: csv\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\",\"zeit\":\"05.09.2026, 04:53\",\"bezug\":\"modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 1\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"05.09.2026, 04:53\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"05.09.2026, 04:53\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
+          "phrase": "n°378 : le clic sur CSV laisse une entrée Verlauf « export csv » dans le domaine « lohn » (129 entrées lues) — échantillon: [{\"aktion\":\"Export: csv\",\"meta\":\"👤 ma-4@example.invalid · Administrator\",\"zeit\":\"05.09.2026, 04:53\",\"bezug\":\"modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 1\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n18 → 17\",\"zeit\":\"05.09.2026, 04:53\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\n17 → 18\",\"zeit\":\"05.09.2026, 04:53\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
         },
         {
           "ok": true,
-          "phrase": "l'entrée d'export nomme QUI — lu: \"👤 wilfried_r@yahoo.fr · Administrator\""
+          "phrase": "l'entrée d'export nomme QUI — lu: \"👤 ma-4@example.invalid · Administrator\""
         },
         {
           "ok": true,
@@ -6226,127 +6226,127 @@
         "a13_verlauf_apres_edition": [
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "05.09.2026, 04:53",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "05.09.2026, 04:27",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "05.09.2026, 04:27",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 20:05",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 20:05",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 19:41",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 19:41",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 19:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 19:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 18:17",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 18:17",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 16:38",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 16:38",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 16:04",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 16:04",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 15:21",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 15:21",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 13:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 13:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 10:33",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 10:33",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           }
@@ -6360,127 +6360,127 @@
         "a13_verlauf_apres_restauration": [
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "05.09.2026, 04:53",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "05.09.2026, 04:27",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "05.09.2026, 04:27",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 20:05",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 20:05",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 19:41",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 19:41",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 19:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 19:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 18:17",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 18:17",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 16:38",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 16:38",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 16:04",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 16:04",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 15:21",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 15:21",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 13:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 13:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 10:33",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 10:33",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           }
@@ -6503,782 +6503,782 @@
         "a13_verlauf_domaine_lohn_apres_export": [
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "05.09.2026, 04:53",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 1"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "05.09.2026, 04:53",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "05.09.2026, 04:53",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:51",
             "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:51",
             "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 6",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 6",
             "zeit": "05.09.2026, 04:50",
             "bezug": "mitarbeiter: Yusuf Demir"
           },
           {
             "aktion": "Vertragsart geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → geringfuegig_36",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → geringfuegig_36",
             "zeit": "05.09.2026, 04:50",
             "bezug": "mitarbeiter: Yusuf Demir"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 1",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 1",
             "zeit": "05.09.2026, 04:50",
             "bezug": "mitarbeiter: Ionuț Barbu"
           },
           {
             "aktion": "Vertragsart geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → teilzeit_80",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → teilzeit_80",
             "zeit": "05.09.2026, 04:50",
             "bezug": "mitarbeiter: Ionuț Barbu"
           },
           {
             "aktion": "Export: pdf",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:50",
             "bezug": "modul: Nachweis-Vorlage · mitarbeiter: P-R01-VOLLZEIT · monate: 2026-08 · seiten: 1"
           },
           {
             "aktion": "Stundenzettel erzeugt",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → Nachweis_P-R01-VOLLZEIT_2026-08.pdf",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → Nachweis_P-R01-VOLLZEIT_2026-08.pdf",
             "zeit": "05.09.2026, 04:50",
             "bezug": "2026-08|w3a8s42"
           },
           {
             "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:49",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:49",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 04:49",
             "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:49",
             "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 04:48",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:47",
             "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
           },
           {
             "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:47",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:47",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "05.09.2026, 04:46",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "05.09.2026, 04:45",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 04:43",
             "bezug": "regel: P-R01-A10-ZUSCHLAG-TEST"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 04:43",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:30",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "05.09.2026, 04:28",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "05.09.2026, 04:28",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "05.09.2026, 04:27",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "05.09.2026, 04:27",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "05.09.2026, 04:27",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:26",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:26",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:25",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:24",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:24",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:23",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 04:23",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:22",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:22",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 04:22",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "05.09.2026, 04:20",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "05.09.2026, 04:20",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → —",
             "zeit": "05.09.2026, 04:20",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 04:19",
             "bezug": "regel: P-R01-A10-ZUSCHLAG-TEST"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 04:18",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "05.09.2026, 03:45",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 03:44",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 03:44",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "05.09.2026, 03:44",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "05.09.2026, 03:44",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 03:44",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 03:43",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 03:43",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 03:42",
             "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 03:42",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 03:42",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 03:41",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 03:41",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 03:41",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 03:41",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 03:38",
             "bezug": "regel: P-R01-A10-ZUSCHLAG-TEST"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 03:38",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "05.09.2026, 02:49",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 02:48",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 02:48",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "05.09.2026, 02:48",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "meta": "👤 ma-4@example.invalid · Administrator",
             "zeit": "05.09.2026, 02:48",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 02:48",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 02:47",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 02:47",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 02:46",
             "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 02:46",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 02:46",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 02:45",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 02:45",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 02:45",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung",
             "zeit": "05.09.2026, 02:45",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 02:42",
             "bezug": "regel: P-R01-A10-ZUSCHLAG-TEST"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 02:42",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "04.09.2026, 20:06",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "04.09.2026, 20:06",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 20:05",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 20:05",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "04.09.2026, 19:58",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "04.09.2026, 19:42",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "04.09.2026, 19:42",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 19:41",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 19:41",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "04.09.2026, 19:35",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "04.09.2026, 19:35",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "04.09.2026, 19:08",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "04.09.2026, 19:08",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 19:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 19:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → 12.5125",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → 12.5125",
             "zeit": "04.09.2026, 19:00",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "04.09.2026, 19:00",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "04.09.2026, 18:18",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "04.09.2026, 18:18",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 18:17",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 18:17",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "04.09.2026, 18:11",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "04.09.2026, 18:10",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "04.09.2026, 16:39",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "04.09.2026, 16:39",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 16:38",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 16:38",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5125 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5125 → —",
             "zeit": "04.09.2026, 16:32",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → 12.5125",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → 12.5125",
             "zeit": "04.09.2026, 16:32",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "04.09.2026, 16:32",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "04.09.2026, 16:05",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 16:04",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 16:04",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "04.09.2026, 15:22",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "04.09.2026, 15:22",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 15:21",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 15:21",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "04.09.2026, 15:15",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "04.09.2026, 15:15",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "04.09.2026, 13:08",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "04.09.2026, 13:08",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 13:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 13:07",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "04.09.2026, 13:01",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "04.09.2026, 13:01",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n5 → 1",
             "zeit": "04.09.2026, 10:35",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n1 → 5",
             "zeit": "04.09.2026, 10:34",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "meta": "👤 ma-4@example.invalid · Administrator\n18 → 17",
             "zeit": "04.09.2026, 10:33",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "meta": "👤 ma-4@example.invalid · Administrator\n17 → 18",
             "zeit": "04.09.2026, 10:33",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n12.5 → —",
             "zeit": "04.09.2026, 10:27",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "meta": "👤 ma-4@example.invalid · Lohnbuchhaltung\n— → 12.5",
             "zeit": "04.09.2026, 10:27",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           }
         ],
         "a13_export_trace": {
           "aktion": "Export: csv",
-          "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+          "meta": "👤 ma-4@example.invalid · Administrator",
           "zeit": "05.09.2026, 04:53",
           "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 1"
         },
@@ -7288,55 +7288,55 @@
         "a13_verlauf_recherche_urlaub": [
           {
             "aktion": "Urlaub verbucht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n11 → 11",
+            "meta": "👤 ma-4@example.invalid · Administrator\n11 → 11",
             "zeit": "05.09.2026, 04:52",
             "bezug": "mitarbeiterId: t9hmh6l · antragId: kiidgg4 · von: 2026-09-17 · bis: 2026-09-19"
           },
           {
             "aktion": "Antrag telefonisch aufgenommen",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → genehmigt",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → genehmigt",
             "zeit": "05.09.2026, 04:52",
             "bezug": "antragId: kiidgg4 · typ: urlaub · name: Ionuț Barbu · von: 2026-09-17 · bis: 2026-09-19"
           },
           {
             "aktion": "Urlaub verbucht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n6 → 11",
+            "meta": "👤 ma-4@example.invalid · Administrator\n6 → 11",
             "zeit": "05.09.2026, 04:51",
             "bezug": "mitarbeiterId: t9hmh6l · antragId: eu66pk4 · von: 2026-09-14 · bis: 2026-09-18"
           },
           {
             "aktion": "Antrag: genehmigt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\nin_pruefung → genehmigt",
+            "meta": "👤 ma-4@example.invalid · Administrator\nin_pruefung → genehmigt",
             "zeit": "05.09.2026, 04:51",
             "bezug": "antragId: eu66pk4 · typ: urlaub · name: Ionuț Barbu · von: 2026-09-14 · bis: 2026-09-18"
           },
           {
             "aktion": "Antrag: in pruefung",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\neingereicht → in_pruefung",
+            "meta": "👤 ma-4@example.invalid · Administrator\neingereicht → in_pruefung",
             "zeit": "05.09.2026, 04:51",
             "bezug": "antragId: eu66pk4 · typ: urlaub · name: Ionuț Barbu · von: 2026-09-14 · bis: 2026-09-18"
           },
           {
             "aktion": "Antrag telefonisch aufgenommen",
-            "meta": "👤 wilfried_r@yahoo.fr · Verwaltung\n— → eingereicht",
+            "meta": "👤 ma-4@example.invalid · Verwaltung\n— → eingereicht",
             "zeit": "05.09.2026, 04:51",
             "bezug": "antragId: eu66pk4 · typ: urlaub · name: Ionuț Barbu · von: 2026-09-14 · bis: 2026-09-18"
           },
           {
             "aktion": "Urlaubskonto korrigiert",
-            "meta": "👤 wilfried_r@yahoo.fr\n0/0/0 → 19/6/2",
+            "meta": "👤 ma-4@example.invalid\n0/0/0 → 19/6/2",
             "zeit": "05.09.2026, 04:51",
             "bezug": "mitarbeiterId: t9hmh6l · jahr: 2026"
           },
           {
             "aktion": "Urlaubskonto korrigiert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n0/0/0 → 0/0/0",
+            "meta": "👤 ma-4@example.invalid · Administrator\n0/0/0 → 0/0/0",
             "zeit": "04.09.2026, 22:51",
             "bezug": "mitarbeiterId: alain-pierre-nguemnang · jahr: 2026"
           },
           {
             "aktion": "Urlaubsübertrag verfallen",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → verfallen",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → verfallen",
             "zeit": "04.09.2026, 22:50",
             "bezug": ""
           }
@@ -7345,121 +7345,121 @@
         "a13_verlauf_recherche_regel": [
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 04:49",
             "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 04:48",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 04:43",
             "bezug": "regel: P-R01-A10-ZUSCHLAG-TEST"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 04:43",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 04:23",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 04:19",
             "bezug": "regel: P-R01-A10-ZUSCHLAG-TEST"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 04:18",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Bett doppelt belegt (Hinweis)",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → B1 belegt 2026-09-14–2026-09-18 · P-MA-04 Marlene (Posten, fr)",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → B1 belegt 2026-09-14–2026-09-18 · P-MA-04 Marlene (Posten, fr)",
             "zeit": "05.09.2026, 03:59",
             "bezug": "bett: B1 · haus: P-UK-HAUS-ROSSDORF · wer: P-MA-06 Ibrahim (Posten, tr) · von: 2026-09-14 · bis: 2026-09-18 · #8d81de11"
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 03:42",
             "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 03:42",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 03:38",
             "bezug": "regel: P-R01-A10-ZUSCHLAG-TEST"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 03:38",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Bewertungsregeln zurückgesetzt",
-            "meta": "👤 wilfried_r@yahoo.fr · Teamleiter\n{\"delta.ln_ablehnung\":-8,\"stufe.gut\":98} → {\"delta.ln_ablehnung\":-3,\"stufe.gut\":80}",
+            "meta": "👤 ma-4@example.invalid · Teamleiter\n{\"delta.ln_ablehnung\":-8,\"stufe.gut\":98} → {\"delta.ln_ablehnung\":-3,\"stufe.gut\":80}",
             "zeit": "05.09.2026, 02:52",
             "bezug": ""
           },
           {
             "aktion": "Bewertungsregeln geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Teamleiter\n{\"delta.ln_ablehnung\":-3,\"stufe.gut\":80} → {\"delta.ln_ablehnung\":-8,\"stufe.gut\":98}",
+            "meta": "👤 ma-4@example.invalid · Teamleiter\n{\"delta.ln_ablehnung\":-3,\"stufe.gut\":80} → {\"delta.ln_ablehnung\":-8,\"stufe.gut\":98}",
             "zeit": "05.09.2026, 02:52",
             "bezug": ""
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 02:46",
             "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 02:46",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 ma-4@example.invalid · Administrator\n10% nacht · Lohnart 8104 → —",
             "zeit": "05.09.2026, 02:42",
             "bezug": "regel: P-R01-A10-ZUSCHLAG-TEST"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 ma-4@example.invalid · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "05.09.2026, 02:42",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Bewertungsregeln zurückgesetzt",
-            "meta": "👤 wilfried_r@yahoo.fr · Teamleiter\n{\"stufe.gut\":93} → {\"stufe.gut\":80}",
+            "meta": "👤 ma-4@example.invalid · Teamleiter\n{\"stufe.gut\":93} → {\"stufe.gut\":80}",
             "zeit": "05.09.2026, 00:41",
             "bezug": ""
           },
           {
             "aktion": "Bewertungsregeln geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Teamleiter\n{\"stufe.gut\":80} → {\"stufe.gut\":93}",
+            "meta": "👤 ma-4@example.invalid · Teamleiter\n{\"stufe.gut\":80} → {\"stufe.gut\":93}",
             "zeit": "05.09.2026, 00:41",
             "bezug": ""
           }

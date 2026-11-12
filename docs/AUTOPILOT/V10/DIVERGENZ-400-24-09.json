@@ -25,7 +25,7 @@
         },
         {
           "ok": false,
-          "phrase": "divergenz_setzen refuse : 400 « {\"code\":\"23514\",\"details\":\"Failing row contains (7dcc589d-1c2f-4982-95ba-178a3cae6d6d, baustelle_kaskade, 2026-09-23 23:05:51.428928+00, wilfried_r@yahoo.fr, null, La cascade n a pas atteint les tables : t.rpc(...).catch is not ..., null, {\\\"am\\\": \\\"2026-09-23T23:05:51.428928+00:00\\\", \\\"zeilen\\\": 430, \\\"tabel..., null, null, null).\",\"hint\":null,\"message\":\"new row for relation \\\"divergenz_marken\\\" violates check constraint \\\"divergenz_marken_geste_check\\\"\"} » ; 400 « {\"code\":\"23514\",\"details\":\"Failing row contains (2c200a16-b2db-4006-b3c1-4a3dc7228833, baustelle_kaskade, 2026-09-23 23:05:54.210062+00, wilfried_r@yahoo.fr, null, La cascade n a pas atteint les tables : t.rpc(...).catch is not ..., null, {\\\"am\\\": \\\"2026-09-23T23:05:54.210062+00:00\\\", \\\"zeilen\\\": 432, \\\"tabel..., null, null, null).\",\"hint\":null,\"message\":\"new row for relation \\\"divergenz_marken\\\" violates check constraint \\\"divergenz_marken_geste_check\\\"\"} » ; 400 « {\"code\":\"23514\",\"details\":\"Failing row contains (6d2a1720-cd95-44e5-90d4-9b9ce1389de7, baustelle_kaskade, 2026-09-23 23:05:57.635849+00, wilfried_r@yahoo.fr, null, La cascade n a pas atteint les tables : t.rpc(...).catch is not ..., null, {\\\"am\\\": \\\"2026-09-23T23:05:57.635849+00:00\\\", \\\"zeilen\\\": 434, \\\"tabel..., null, null, null).\",\"hint\":null,\"message\":\"new row for relation \\\"divergenz_marken\\\" violates check constraint \\\"divergenz_marken_geste_check\\\"\"} »"
+          "phrase": "divergenz_setzen refuse : 400 « {\"code\":\"23514\",\"details\":\"Failing row contains (7dcc589d-1c2f-4982-95ba-178a3cae6d6d, baustelle_kaskade, 2026-09-23 23:05:51.428928+00, ma-4@example.invalid, null, La cascade n a pas atteint les tables : t.rpc(...).catch is not ..., null, {\\\"am\\\": \\\"2026-09-23T23:05:51.428928+00:00\\\", \\\"zeilen\\\": 430, \\\"tabel..., null, null, null).\",\"hint\":null,\"message\":\"new row for relation \\\"divergenz_marken\\\" violates check constraint \\\"divergenz_marken_geste_check\\\"\"} » ; 400 « {\"code\":\"23514\",\"details\":\"Failing row contains (2c200a16-b2db-4006-b3c1-4a3dc7228833, baustelle_kaskade, 2026-09-23 23:05:54.210062+00, ma-4@example.invalid, null, La cascade n a pas atteint les tables : t.rpc(...).catch is not ..., null, {\\\"am\\\": \\\"2026-09-23T23:05:54.210062+00:00\\\", \\\"zeilen\\\": 432, \\\"tabel..., null, null, null).\",\"hint\":null,\"message\":\"new row for relation \\\"divergenz_marken\\\" violates check constraint \\\"divergenz_marken_geste_check\\\"\"} » ; 400 « {\"code\":\"23514\",\"details\":\"Failing row contains (6d2a1720-cd95-44e5-90d4-9b9ce1389de7, baustelle_kaskade, 2026-09-23 23:05:57.635849+00, ma-4@example.invalid, null, La cascade n a pas atteint les tables : t.rpc(...).catch is not ..., null, {\\\"am\\\": \\\"2026-09-23T23:05:57.635849+00:00\\\", \\\"zeilen\\\": 434, \\\"tabel..., null, null, null).\",\"hint\":null,\"message\":\"new row for relation \\\"divergenz_marken\\\" violates check constraint \\\"divergenz_marken_geste_check\\\"\"} »"
         },
         {
           "ok": false,
@@ -62,21 +62,21 @@
           {
             "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/divergenz_setzen",
             "methode": "POST",
-            "corps": "{\"p_geste\":\"baustelle_kaskade\",\"p_wer\":\"wilfried_r@yahoo.fr\",\"p_grund\":\"La cascade n a pas atteint les tables : t.rpc(...).catch is not a function\"}",
+            "corps": "{\"p_geste\":\"baustelle_kaskade\",\"p_wer\":\"ma-4@example.invalid\",\"p_grund\":\"La cascade n a pas atteint les tables : t.rpc(...).catch is not a function\"}",
             "pile": "    at window.fetch (<anonymous>:13:26) |     at https://josan-cockpit.de/assets/index-DNveLhfq.js:12:47227 |     at https://josan-cockpit.de/assets/index-DNveLhfq.js:12:47751 |     at async https://josan-cockpit.de/assets/index-DNveLhfq.js:2:6297 |     at async U (https://josan-cockpit.de/assets/baustelleCascade-BkhXYxcB.js:2:23137) |     at async https://josan-cockpit.de/assets/baustelleCascade-BkhXYxcB.js:2:25084 |     at async https://josan-cockpit.de/assets/baustelleCascade-BkhXYxcB.js:2:3354 |     at async E (https://josan-cockpit.de/assets/baustelleCascade-BkhXYxcB.js:2:3670)",
             "quand": 1790204751514
           },
           {
             "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/divergenz_setzen",
             "methode": "POST",
-            "corps": "{\"p_geste\":\"baustelle_kaskade\",\"p_wer\":\"wilfried_r@yahoo.fr\",\"p_grund\":\"La cascade n a pas atteint les tables : t.rpc(...).catch is not a function\"}",
+            "corps": "{\"p_geste\":\"baustelle_kaskade\",\"p_wer\":\"ma-4@example.invalid\",\"p_grund\":\"La cascade n a pas atteint les tables : t.rpc(...).catch is not a function\"}",
             "pile": "    at window.fetch (<anonymous>:13:26) |     at https://josan-cockpit.de/assets/index-DNveLhfq.js:12:47227 |     at https://josan-cockpit.de/assets/index-DNveLhfq.js:12:47751 |     at async https://josan-cockpit.de/assets/index-DNveLhfq.js:2:6297 |     at async U (https://josan-cockpit.de/assets/baustelleCascade-BkhXYxcB.js:2:23137) |     at async https://josan-cockpit.de/assets/baustelleCascade-BkhXYxcB.js:2:25084 |     at async https://josan-cockpit.de/assets/baustelleCascade-BkhXYxcB.js:2:3354 |     at async E (https://josan-cockpit.de/assets/baustelleCascade-BkhXYxcB.js:2:3670)",
             "quand": 1790204754294
           },
           {
             "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/divergenz_setzen",
             "methode": "POST",
-            "corps": "{\"p_geste\":\"baustelle_kaskade\",\"p_wer\":\"wilfried_r@yahoo.fr\",\"p_grund\":\"La cascade n a pas atteint les tables : t.rpc(...).catch is not a function\"}",
+            "corps": "{\"p_geste\":\"baustelle_kaskade\",\"p_wer\":\"ma-4@example.invalid\",\"p_grund\":\"La cascade n a pas atteint les tables : t.rpc(...).catch is not a function\"}",
             "pile": "    at window.fetch (<anonymous>:13:26) |     at https://josan-cockpit.de/assets/index-DNveLhfq.js:12:47227 |     at https://josan-cockpit.de/assets/index-DNveLhfq.js:12:47751 |     at async https://josan-cockpit.de/assets/index-DNveLhfq.js:2:6297 |     at async U (https://josan-cockpit.de/assets/baustelleCascade-BkhXYxcB.js:2:23137) |     at async https://josan-cockpit.de/assets/baustelleCascade-BkhXYxcB.js:2:25084 |     at async https://josan-cockpit.de/assets/baustelleCascade-BkhXYxcB.js:2:3354 |     at async E (https://josan-cockpit.de/assets/baustelleCascade-BkhXYxcB.js:2:3670)",
             "quand": 1790204757712
           }
@@ -85,20 +85,20 @@
           {
             "fonction": "divergenz_setzen",
             "code": 400,
-            "corps": "{\"code\":\"23514\",\"details\":\"Failing row contains (7dcc589d-1c2f-4982-95ba-178a3cae6d6d, baustelle_kaskade, 2026-09-23 23:05:51.428928+00, wilfried_r@yahoo.fr, null, La cascade n a pas atteint les tables : t.rpc(...).catch is not ..., null, {\\\"am\\\": \\\"2026-09-23T23:05:51.428928+00:00\\\", \\\"zeilen\\\": 430, \\\"tabel..., null, null, null).\",\"hint\":null,\"message\":\"new row for relation \\\"divergenz_marken\\\" violates check constraint \\\"divergenz_marken_geste_check\\\"\"}",
-            "envoye": "{\"p_geste\":\"baustelle_kaskade\",\"p_wer\":\"wilfried_r@yahoo.fr\",\"p_grund\":\"La cascade n a pas atteint les tables : t.rpc(...).catch is not a function\"}"
+            "corps": "{\"code\":\"23514\",\"details\":\"Failing row contains (7dcc589d-1c2f-4982-95ba-178a3cae6d6d, baustelle_kaskade, 2026-09-23 23:05:51.428928+00, ma-4@example.invalid, null, La cascade n a pas atteint les tables : t.rpc(...).catch is not ..., null, {\\\"am\\\": \\\"2026-09-23T23:05:51.428928+00:00\\\", \\\"zeilen\\\": 430, \\\"tabel..., null, null, null).\",\"hint\":null,\"message\":\"new row for relation \\\"divergenz_marken\\\" violates check constraint \\\"divergenz_marken_geste_check\\\"\"}",
+            "envoye": "{\"p_geste\":\"baustelle_kaskade\",\"p_wer\":\"ma-4@example.invalid\",\"p_grund\":\"La cascade n a pas atteint les tables : t.rpc(...).catch is not a function\"}"
           },
           {
             "fonction": "divergenz_setzen",
             "code": 400,
-            "corps": "{\"code\":\"23514\",\"details\":\"Failing row contains (2c200a16-b2db-4006-b3c1-4a3dc7228833, baustelle_kaskade, 2026-09-23 23:05:54.210062+00, wilfried_r@yahoo.fr, null, La cascade n a pas atteint les tables : t.rpc(...).catch is not ..., null, {\\\"am\\\": \\\"2026-09-23T23:05:54.210062+00:00\\\", \\\"zeilen\\\": 432, \\\"tabel..., null, null, null).\",\"hint\":null,\"message\":\"new row for relation \\\"divergenz_marken\\\" violates check constraint \\\"divergenz_marken_geste_check\\\"\"}",
-            "envoye": "{\"p_geste\":\"baustelle_kaskade\",\"p_wer\":\"wilfried_r@yahoo.fr\",\"p_grund\":\"La cascade n a pas atteint les tables : t.rpc(...).catch is not a function\"}"
+            "corps": "{\"code\":\"23514\",\"details\":\"Failing row contains (2c200a16-b2db-4006-b3c1-4a3dc7228833, baustelle_kaskade, 2026-09-23 23:05:54.210062+00, ma-4@example.invalid, null, La cascade n a pas atteint les tables : t.rpc(...).catch is not ..., null, {\\\"am\\\": \\\"2026-09-23T23:05:54.210062+00:00\\\", \\\"zeilen\\\": 432, \\\"tabel..., null, null, null).\",\"hint\":null,\"message\":\"new row for relation \\\"divergenz_marken\\\" violates check constraint \\\"divergenz_marken_geste_check\\\"\"}",
+            "envoye": "{\"p_geste\":\"baustelle_kaskade\",\"p_wer\":\"ma-4@example.invalid\",\"p_grund\":\"La cascade n a pas atteint les tables : t.rpc(...).catch is not a function\"}"
           },
           {
             "fonction": "divergenz_setzen",
             "code": 400,
-            "corps": "{\"code\":\"23514\",\"details\":\"Failing row contains (6d2a1720-cd95-44e5-90d4-9b9ce1389de7, baustelle_kaskade, 2026-09-23 23:05:57.635849+00, wilfried_r@yahoo.fr, null, La cascade n a pas atteint les tables : t.rpc(...).catch is not ..., null, {\\\"am\\\": \\\"2026-09-23T23:05:57.635849+00:00\\\", \\\"zeilen\\\": 434, \\\"tabel..., null, null, null).\",\"hint\":null,\"message\":\"new row for relation \\\"divergenz_marken\\\" violates check constraint \\\"divergenz_marken_geste_check\\\"\"}",
-            "envoye": "{\"p_geste\":\"baustelle_kaskade\",\"p_wer\":\"wilfried_r@yahoo.fr\",\"p_grund\":\"La cascade n a pas atteint les tables : t.rpc(...).catch is not a function\"}"
+            "corps": "{\"code\":\"23514\",\"details\":\"Failing row contains (6d2a1720-cd95-44e5-90d4-9b9ce1389de7, baustelle_kaskade, 2026-09-23 23:05:57.635849+00, ma-4@example.invalid, null, La cascade n a pas atteint les tables : t.rpc(...).catch is not ..., null, {\\\"am\\\": \\\"2026-09-23T23:05:57.635849+00:00\\\", \\\"zeilen\\\": 434, \\\"tabel..., null, null, null).\",\"hint\":null,\"message\":\"new row for relation \\\"divergenz_marken\\\" violates check constraint \\\"divergenz_marken_geste_check\\\"\"}",
+            "envoye": "{\"p_geste\":\"baustelle_kaskade\",\"p_wer\":\"ma-4@example.invalid\",\"p_grund\":\"La cascade n a pas atteint les tables : t.rpc(...).catch is not a function\"}"
           }
         ]
       },

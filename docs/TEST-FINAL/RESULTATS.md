@@ -1779,7 +1779,7 @@ Le Journal écrit **deux lignes liées** — un retour de A, une sortie vers B �
 portant le même motif, la puce `⇄ TRANSFER`, le destinataire et l'état.
 
 **DÉFAUT n°23, trouvé là.** La colonne `EMPFÄNGER` du Journal affichait
-`wilfried_r@yahoo.fr` sur la ligne de retour. Le rendu retombait sur l'auteur :
+`ma-4@example.invalid` sur la ligne de retour. Le rendu retombait sur l'auteur :
 `{b.empfaenger || b.wer || "—"}`. Or sur une Rückgabe, `empfaenger` est `null`
 **par construction** — le repository l'écrit ainsi.
 
@@ -3978,7 +3978,7 @@ défaut — voir n°50 ci-dessous.
 **La boîte à secret — bloquée sur une question de compte.** Proprietaire a donné son
 accord pour `FINALTEST-MA-05`, mais **ce compte n'existe pas** : l'écran des
 accès ne porte que onze comptes Disposition, tous rattachés à des **personnes
-réelles** (`a.begue@josan-gmbh.de`, `kayathie@yahoo.fr`, …). Cliquer un `Reset`
+réelles** (`a.begue@josan-gmbh.de`, `ma-9@example.invalid`, …). Cliquer un `Reset`
 mettrait un collègue dehors jusqu'à ce qu'on lui transmette le nouveau mot.
 
 Il faut donc soit un compte Disposition jetable, soit que Proprietaire déclenche
@@ -4436,9 +4436,9 @@ son contexte (client, adresse) et **cliquable** — aucun résultat mort.
 Mesuré :
 
 ```
-wilfried_r@yahoo.fr (du)   ✓ Aktiv   [Reset]
+ma-4@example.invalid (du)   ✓ Aktiv   [Reset]
 a.begue@josan-gmbh.de      ✓ Aktiv   [Reset] [Deaktivieren] [Löschen]
-berbatov_kanel@yahoo.fr    ⏳ Eingeladen
+ma-7@example.invalid    ⏳ Eingeladen
 ```
 
 **Le compte de la personne connectée ne porte NI `Deaktivieren` NI `Löschen`.**
@@ -7821,7 +7821,7 @@ le statut du groupe**.
 **Mesuré en production** sur la carte
 
 > FINALTEST-BAU-001 · Di 11.08.26 · **abgeschlossen** ·
-> wilfried_r@yahoo.fr · 12.08.2026, 09:35
+> ma-4@example.invalid · 12.08.2026, 09:35
 
 les deux champs Ist étaient présents et **`disabled === false`**.
 
@@ -11274,7 +11274,7 @@ voulais couper l'accès de personne. Proprietaire a tranché en désignant un co
 *« teste la desactivation sur le compte de asaph »*. Et l'acte est
 **réversible**, ce qui lève l'objection — le compte a été rétabli aussitôt.
 
-## Mesuré, sur `asaphnana@yahoo.fr`
+## Mesuré, sur `ma-6@example.invalid`
 
 | | |
 |---|---|
@@ -11317,7 +11317,7 @@ l'auteur. Deux garde-fous dans la correction :
 
 ```
 zugang_deaktiviert · domaine « zugaenge »
-akteur : wilfried_r@yahoo.fr (master)
+akteur : ma-4@example.invalid (master)
 ts     : 2026-08-13T14:07:53
 toast  : « Zugang deaktiviert — im Verlauf dokumentiert »
 ```

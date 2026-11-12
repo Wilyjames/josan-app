@@ -24,7 +24,7 @@
       "akt": "[46.fix.json original, repariert[2]] Lecture de la ligne Verlauf « Fahrzeug gelöscht » après confirmation de la suppression",
       "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)",
       "knopf": "n/a — lecture seule",
-      "gelesen": "« Fuhrpark Fahrzeug gelöscht 👤 wilfried_r@yahoo.fr · Administrator P-KETTE-S46-V5YPGM2 → — … 40a72efb-8baf-43b5-8264-0bfbd8df3471 » — le `vorher` nomme la PLAQUE en clair (« P-KETTE-S46-V5YPGM2 »), et l'UUID n'apparaît qu'en toute fin de ligne, en référence technique secondaire (`#40a72efb…`), jamais comme la valeur de `vorher`.",
+      "gelesen": "« Fuhrpark Fahrzeug gelöscht 👤 ma-4@example.invalid · Administrator P-KETTE-S46-V5YPGM2 → — … 40a72efb-8baf-43b5-8264-0bfbd8df3471 » — le `vorher` nomme la PLAQUE en clair (« P-KETTE-S46-V5YPGM2 »), et l'UUID n'apparaît qu'en toute fin de ligne, en référence technique secondaire (`#40a72efb…`), jamais comme la valeur de `vorher`.",
       "verdikt": "VERT — la cible reste nommée en clair, jamais un UUID à la place du nom."
     },
     {

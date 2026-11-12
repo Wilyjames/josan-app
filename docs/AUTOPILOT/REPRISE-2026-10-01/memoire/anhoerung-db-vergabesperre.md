@@ -156,7 +156,7 @@ Abschnitt 12) » ; rédiger le Begleitschreiben (réf. Zeichen, liste des 8 lett
 complet avec Schadensausgleich, coopération Bundespolizei pour P2, Anlagenverzeichnis
 global, signature) ; 10) §7 : citer comme preuves d'intérim le Qualifikationsregister
 FIT/ELBA, JOS-CL-BAU-01, Gesprächsprotokolle ; 11) schéma d'Anlagen GLOBAL unique
-(p.ex. 1.1-8.x par Sachverhalt + M1-M4 Mantel) ; 12) captures avec wilfried_r@yahoo.fr
+(p.ex. 1.1-8.x par Sachverhalt + M1-M4 Mantel) ; 12) captures avec ma-4@example.invalid
 (Abb. 4/5/23) et domaine josan-bahnbetrieb.de vs josan-gmbh.de → refaire avec domaine
 société ; 13) numérotation des Abbildungen désordonnée (11,14,15,13,16,12,17… ; 88 avant
 79-87) → renuméroter séquentiellement + vérifier le compte ; 14) ECOTA : vérifier que
