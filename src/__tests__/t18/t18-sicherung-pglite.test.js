@@ -1,0 +1,163 @@
+// ============================================================
+//  T18 · SAUVEGARDES AUTOMATIQUES ET HORS DE LA BASE (A.t18, 12.11.2026)
+//
+//  Rouge sans 20261112400100 (ni cron, ni fonctions), vert avec.
+//    ① le cron 'sicherung-taeglich' est posé, il n'appelle que la fonction ;
+//    ② sicherung_taeglich : une photo 'taeglich' + ses tables ; le même jour
+//      ne double rien ;
+//    ③ rétention : 30 quotidiennes + 12 mensuelles ; on ARCHIVE, aucune ligne
+//      ne disparaît ; la règle SQL = la règle JS (scripts/sicherung/aufbewahrung.mjs) ;
+//    ④ aller-retour : base peuplée → paquet → chiffré → déchiffré → base VIDE
+//      (mêmes migrations) → SQL de restauration → mêmes comptes et mêmes
+//      empreintes sur TOUTES les tables exportées ;
+//    ⑤ un paquet altéré (chiffré touché, mauvaise clé, empreinte fausse) est
+//      refusé, et la restauration fausse est annulée en entier.
+//  ERFUNDENE DATEN : lignes de banc, aucun nom réel, aucune paie.
+// ============================================================
+import { describe, it, expect, beforeAll } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { randomBytes } from "node:crypto";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "../../../scripts/lib/migrations-bootstrap.mjs";
+import { verschluesseln, entschluesseln, schluesselAus } from "../../../scripts/sicherung/krypto.mjs";
+import { buendelPruefen } from "../../../scripts/sicherung/exportieren.mjs";
+import { wiederherstellungsSql } from "../../../scripts/sicherung/wiederherstellen.mjs";
+import { aufbewahrung } from "../../../scripts/sicherung/aufbewahrung.mjs";
+
+const DIR = "supabase/migrations";
+const NEU = "20261112400100_t18_sicherung_taeglich_und_aussen.sql";
+
+async function aufbauen() {
+  const db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(SUPABASE_DEKOR);
+  await db.exec(SUPABASE_STANDARDRECHTE);
+  for (const f of await migrationsReihenfolge(DIR)) await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(DIR, f), "utf8")));
+  return db;
+}
+const q1 = async (db, sql, p) => (await db.query(sql, p)).rows[0];
+const abdruecke = async (db) => Object.fromEntries((await db.query(
+  "select t, public.sicherung_tabelle_fingerabdruck(t) f from public.sicherung_export_tabellen() t")).rows.map((r) => [r.t, r.f]));
+
+// Peupler sans connaître chaque table : une ligne de banc dans chaque table
+// dont toutes les colonnes obligatoires sans défaut sont de types simples.
+async function bevoelkern(db) {
+  const spalten = (await db.query(`
+    select c.table_name t, c.column_name s, c.data_type d, c.udt_name u
+      from information_schema.columns c
+     where c.table_schema = 'public' and c.is_nullable = 'NO' and c.column_default is null and c.is_generated = 'NEVER'
+       and c.table_name in (select public.sicherung_export_tabellen())`)).rows;
+  const proTabelle = new Map();
+  for (const r of spalten) (proTabelle.get(r.t) || proTabelle.set(r.t, []).get(r.t)).push(r);
+  const wert = (r, i) => ({
+    uuid: "gen_random_uuid()", text: `'banc-t18-${i}'`, "character varying": `'banc-t18-${i}'`, integer: String(i),
+    bigint: String(i), smallint: String(i), numeric: `${i}.25`, boolean: "true", date: "'2026-11-02'",
+    "timestamp with time zone": "'2026-11-02T08:00:00Z'", jsonb: `'{"banc":${i}}'`, json: "'{}'", "double precision": "1.5",
+  })[r.d];
+  const alle = (await db.query("select public.sicherung_export_tabellen() t")).rows.map((r) => r.t);
+  await db.exec("set session_replication_role = replica");
+  let gefuellt = 0;
+  for (const t of alle) {
+    const pflicht = proTabelle.get(t) || [];
+    if (pflicht.some((r) => !wert(r, 1))) continue;
+    for (const i of [1, 2, 3]) {
+      const cols = pflicht.map((r) => `"${r.s}"`).join(", ");
+      const vals = pflicht.map((r) => wert(r, i)).join(", ");
+      try {
+        await db.exec(`insert into public."${t}" ${cols ? `(${cols}) values (${vals})` : "default values"}`);
+        if (i === 1) gefuellt++;
+      } catch { break; }
+    }
+  }
+  await db.exec("set session_replication_role = origin");
+  return gefuellt;
+}
+
+describe("T18 · sauvegarde quotidienne, copie chiffrée, restauration", () => {
+  let quelle, schluessel;
+  beforeAll(async () => {
+    expect(fs.existsSync(path.join(DIR, NEU)), "la migration T18 existe").toBe(true);
+    quelle = await aufbauen();
+    schluessel = schluesselAus(randomBytes(32).toString("base64"));
+  }, 600000);
+
+  it("① le cron quotidien est posé et ne porte que l'appel", async () => {
+    const j = await q1(quelle, "select schedule, command from cron.job where jobname = 'sicherung-taeglich'");
+    expect(j).toEqual({ schedule: "7 1 * * *", command: "select public.sicherung_taeglich()" });
+  });
+
+  it("② une photo par jour, avec ses tables, sans doublon", async () => {
+    const r1 = (await q1(quelle, "select public.sicherung_taeglich('2026-11-12') r")).r;
+    expect(r1.sicherung_id).toBeTruthy();
+    const r2 = (await q1(quelle, "select public.sicherung_taeglich('2026-11-12') r")).r;
+    expect(r2.uebersprungen).toBe("schon_vorhanden");
+    const s = await q1(quelle, "select count(*)::int n, min(art::text) art from public.sicherungen where source_key = 'taeglich|2026-11-12'");
+    expect(s).toEqual({ n: 1, art: "taeglich" });
+    // la photo porte chaque table betrieb/gemischt NON VIDE, avec ses lignes du moment
+    const soll = (await quelle.query(`select k.tabelle t, (public.sicherung_tabelle_fingerabdruck(k.tabelle)->>'anzahl')::int n
+      from public.tabellen_klassen k where k.klasse in ('betrieb','gemischt') and to_regclass('public.' || k.tabelle) is not null`)).rows
+      .filter((r) => r.n > 0).map((r) => `${r.t}:${r.n}`).sort();
+    const ist = (await quelle.query("select tabelle || ':' || anzahl x from public.sicherung_tabellen where sicherung_id = $1", [r1.sicherung_id])).rows.map((r) => r.x).sort();
+    expect(ist).toEqual(soll);
+    expect(r1.tabellen).toBe(soll.length);
+    // sans jeton (le cron) : l'ancienne fonction refuse, la photo du jour passe quand même
+    await expect(quelle.query("select public.sicherung_tabellen_schreiben($1)", [r1.sicherung_id])).rejects.toThrow(/Rolle/);
+  });
+
+  it("③ rétention 30 + 12 : on archive, rien ne disparaît, SQL = JS", async () => {
+    const tage = [];
+    for (let d = Date.parse("2025-06-01T00:00:00Z"); d <= Date.parse("2026-11-12T00:00:00Z"); d += 86400000) tage.push(new Date(d).toISOString().slice(0, 10));
+    await quelle.exec("delete from public.sicherungen where art::text = 'taeglich'");   // banc : base jetable
+    await quelle.query(`insert into public.sicherungen (art, welt, quelle, inhalt, source_key)
+      select 'taeglich', 'real', 'cron', '{}'::jsonb, 'taeglich|' || x from unnest($1::text[]) x`, [tage]);
+    const vorher = (await q1(quelle, "select count(*)::int n from public.sicherungen")).n;
+    const n = (await q1(quelle, "select public.sicherung_aufbewahrung_markieren('2026-11-12') n")).n;
+    expect((await q1(quelle, "select count(*)::int n from public.sicherungen")).n).toBe(vorher);
+    const aktiv = (await quelle.query("select split_part(source_key,'|',2) t from public.sicherungen where art::text='taeglich' and archiviert_am is null order by 1")).rows.map((r) => r.t);
+    const js = aufbewahrung(tage, "2026-11-12");
+    expect(aktiv).toEqual(js.behalten);
+    expect(n).toBe(js.archivieren.length);
+    // 30 jours (2026-10-14 … 2026-11-12) + le 1er de chaque mois de 2025-12 à 2026-10 (11) ; 2026-11-01 est déjà dans les 30.
+    expect(js.behalten.length).toBe(41);
+    expect(js.behalten).toContain("2025-12-01");
+    expect(js.behalten).not.toContain("2025-11-01");
+    // une seconde passe n'archive rien de plus
+    expect((await q1(quelle, "select public.sicherung_aufbewahrung_markieren('2026-11-12') n")).n).toBe(0);
+  });
+
+  it("④ aller-retour chiffré vers une base vide : mêmes comptes, mêmes empreintes", async () => {
+    const gefuellt = await bevoelkern(quelle);
+    expect(gefuellt).toBeGreaterThan(20);
+    const soll = await abdruecke(quelle);
+    const text = JSON.stringify((await q1(quelle, "select public.sicherung_export_buendel() b")).b);
+    const datei = verschluesseln(text, schluessel);
+    expect(datei.includes(Buffer.from("banc-t18-1"))).toBe(false);   // rien en clair
+    const b = buendelPruefen(entschluesseln(datei, schluessel));
+    const ziel = await aufbauen();
+    const leer = await abdruecke(ziel);
+    expect(leer).not.toEqual(soll);
+    await ziel.exec(wiederherstellungsSql(b));
+    const ist = await abdruecke(ziel);
+    expect(Object.keys(ist).sort()).toEqual(Object.keys(soll).sort());
+    for (const t of Object.keys(soll)) expect(ist[t], t).toEqual(soll[t]);
+    expect(Object.values(ist).reduce((s, v) => s + Number(v.anzahl), 0)).toBeGreaterThan(60);
+  }, 600000);
+
+  it("⑤ paquet altéré, mauvaise clé, empreinte fausse : refusés, rien d'écrit", async () => {
+    const text = JSON.stringify((await q1(quelle, "select public.sicherung_export_buendel() b")).b);
+    const datei = verschluesseln(text, schluessel);
+    const kaputt = Buffer.from(datei); kaputt[kaputt.length - 5] ^= 1;
+    expect(() => entschluesseln(kaputt, schluessel)).toThrow();
+    expect(() => entschluesseln(datei, schluesselAus(randomBytes(32).toString("base64")))).toThrow();
+    expect(() => schluesselAus("")).toThrow(/SICHERUNG_SCHLUESSEL/);
+    const b = buendelPruefen(text);
+    const t = Object.keys(b.tabellen).find((k) => b.tabellen[k].anzahl > 0);
+    b.tabellen[t].md5 = "0".repeat(32);
+    const ziel = await aufbauen();
+    const vorher = await abdruecke(ziel);
+    await expect(ziel.exec(wiederherstellungsSql(b))).rejects.toThrow(/Abdr/);
+    await ziel.exec("rollback").catch(() => {});
+    expect(await abdruecke(ziel)).toEqual(vorher);
+  }, 600000);
+});
