@@ -159,3 +159,10 @@ Prouvée par audit-buero (W9) sur 2 familles, 466 cas sur 2345, et lue dans scri
 2. fondDe() remonte les parents du DOM, pas la peinture. Un fond posé par un frère (voile, calque) est ignoré : on retombe sur le fond de <html> (chiffres du postfach LN : 1,1 annoncé, 13,21 réels).
 RÈGLE : les chiffres « contraste » des 5 audits sont des PISTES, pas des mesures de correction. Chaque cas se re-mesure au repos, fond lu par la peinture (elementsFromPoint), avant d'être corrigé. Un ratio < 1,5:1 est suspect par défaut.
 Masqueur commun final @62a25082af (admin @5d449a41c9) : forme collée → texte entier, ma: jamais exempté, régime contact, témoin clair, porte sur ses propres outils. Rejeu ma + gf confié à audit-admin (audit-ma inactive).
+
+## POINT D'ARRÊT 09:20Z (suite) — masquage final rejoué
+- admin @34c1b21510 a re-masqué les JSON COMMITÉS de ma et gf (fenêtres inactives) avec les outils @62a25082af. Les deux JSON sont sur m3/audit-admin-1111 ; rien n'est poussé sur leurs branches.
+- ma : 0 moignon, 0 contact, 0 sélecteur abîmé (déjà net).
+- gf : porte 0, contacts 0, mais 735 moignons et 156 sélecteurs abîmés sur 17 989 restent. Ils sont hérités de l'ancienne liste : un fichier déjà masqué ne se répare pas (un moignon ne contient plus de nom). LIMITE NOMMÉE, aucune fuite. Seule une remesure par la sonde (navigateur) avec les outils finaux les ferait tomber. Décision chef-css : pas maintenant, les wagons d'abord ; à M3 de la demander.
+- Les JSON se jugent par porte-deux-regimes, et non par --texte : ce dernier coupe les noms de fichiers CamelCase des champs « porteur ».
+- admin → W11-chat-cls (correction n° 4).
