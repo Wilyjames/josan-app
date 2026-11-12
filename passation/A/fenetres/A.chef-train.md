@@ -1,4 +1,4 @@
-# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 14:57Z
+# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 15:24Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -211,3 +211,9 @@
 - Prod : ed7fbec01e ; lot A EIN (14:32:41Z), Sipo EIN (14:20:42Z).
 - File 35, en plus : T25 a/t25-1112 @a789292b53 (431300 + 431310 + backup.js + confirmation, ENSEMBLE ; remplace @77c4060c61) ; cloche @a5922d7977 (431240) ; 431150 @95eb14e717 ; ma-l-03 @45fe0a7cf6 ; smart-f4 W10 ; smart-f2 G124 @9962428ca4.
 - Abandonnés : a/l-perf-1111 ; 429110. T18 Worker : hors 35 sans le mot de M2.
+
+## 15:24Z — GO DÉFINITIF 34 DONNÉ
+- GO envoyé à M2 à 15:22Z (bus VERDICT …m0qx + message) : a/train34-1112 @c502a3e5b3 ; 28 FILE-34 avec md5 ; sondes-34.sql ; suite 7141 joués / 7138 verts / 3 rouges préexistants (sceaux-morts ② → T49 M1 ; r1-nachzug ② → A.chef-lib ; oeil-sol-propre → écarté, au banc sous piège) ; P04 corrigé ; 246 écartés nommés (scratchpad de t34-a : ECARTES-T34A.md, TRI-SPAWN.mjs).
+- M2 pose : staging + sondes → build et déploiement → prod + sondes → 3 URL → err24.
+- T47 m1/ba-11-t47-1112 @17b84586b9 vérifié pour le 35 (11 commits Claude/noreply tolérés, 0 sig, 0 modèle, merge propre).
+- Prochaine étape : file ordonnée du 35 → t34-a, en local sur c502a3e5b3.
