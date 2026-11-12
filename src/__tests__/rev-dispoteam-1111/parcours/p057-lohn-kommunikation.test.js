@@ -55,7 +55,7 @@ describe("Parcours 057 · Lohnbuchhaltung : l'accueil dit la même chose que Tea
 
   it("④ Postfach : l'avatar d'un Mitarbeiter porte ses initiales (prénom + nom), comme partout ailleurs", async () => {
     await teamOeffnen();
-    await W.klick(page, "Postfach", ".rail .rb"); await warten(1500);
+    /* RÉÉCRITURE DÉCLARÉE (train 33, M2.train33, accord A.chef-train …f2di) : depuis le hotfix Team rubriques (32l, entré par la 32n) la barre de rubriques s'ouvre REPLIÉE au bureau ; on la montre d'abord par le bouton, comme hotfix-team-rubriken-1111-browser — étape ajoutée, aucune assertion touchée. */ if (await page.evaluate(() => { const a = document.querySelector("#komm-maquette #app"); return !!a && a.getAttribute("data-kopf") === "zu"; })) { await page.click('#left>.lh [data-anker^="team.kopf.umschalten."]'); await warten(400); } await W.klick(page, "Postfach", ".rail .rb"); await warten(1500);
     const av = await page.evaluate((name) => { const h = [...document.querySelectorAll(".pf-h")].find((x) => x.innerText.includes(name)); const a = h && h.querySelector(".av"); return a ? a.innerText.trim() : null; }, maName);
     const soll = maName.split(/\s+/).filter(Boolean);
     expect(av).toBe((soll[0][0] + soll[soll.length - 1][0]).toUpperCase());
