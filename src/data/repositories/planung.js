@@ -490,7 +490,7 @@ const _h2Beantwortet = new Set();   // H2 · 1380 tour 2 : les tags pour lesquel
 export const PLAN_TABELLEN_REFUS = Object.freeze({
   kasten_geaendert: "Dieser Kasten wurde gerade von jemand anderem geändert. Deine Eingabe wurde NICHT gespeichert — bitte erneut eintragen.",   // PR-dispo-c-05 : dite seulement après 3 refusions (bas du fichier) ; plus de promesse de fusion
   struktur_geaendert: "Die Woche wurde gerade umgebaut (Kasten hinzugefügt, entfernt oder verschoben). Beim nächsten Speichern wird zusammengeführt.",
-  erst_lesen: "Die Woche muss zuerst neu geladen werden.",
+  erst_lesen: "Die Woche muss zuerst neu geladen werden.",  nicht_planbar: "Mitarbeiter nicht planbar (Plansperre: Nachweis fehlt oder abgelaufen) — eine gesperrte Person kann nicht eingeplant werden. Die Woche wurde nicht übernommen, nichts wurde gespeichert.",   // 12.11.2026 · M2 (20261111429900, read_from[plan.sperre_serveur]=ein) : la RPC refuse l'AJOUT d'un homme gesperrt, rien n'est écrit, aucun nom dans la réponse ; jamais rejoué (rejeuGrund, erneut: false)
   woche_ohne_montag: "Diese Woche hat keinen Montag und kann nicht in die Tabellen geschrieben werden.",  spalten_recht: "Keine Berechtigung für diese Spalte des Wochenplans — nur die eigene Spalte (plan_spalten_rechte). Die Woche wurde nicht übernommen.",   // 04.11.2026 · AUD-BACK-G6-002 (Lot B, 20261104120000) : la RPC refuse au rôle « une colonne » un champ hors de sa famille ; « Keine Berechtigung » → istRechtRefus, pas de rejeu
 });
 
@@ -1455,7 +1455,7 @@ export const PLAN_REJEU_TEXT = Object.freeze({
 });
 function rejeuGrund(e) {
   const code = String((e && e.code) || "");
-  if (code === "kv_aermer") return { grund: "kv_aermer", text: PLAN_REJEU_TEXT.kv_aermer, erneut: false };
+  if (code === "kv_aermer") return { grund: "kv_aermer", text: PLAN_REJEU_TEXT.kv_aermer, erneut: false };  if (code === "nicht_planbar") return { grund: "nicht_planbar", text: PLAN_TABELLEN_REFUS.nicht_planbar, erneut: false };   // Plansperre (20261111429900) : rejouer la même semaine se refuserait encore — dit, jamais « Erneut versuchen »
   if (istNetzAusfall(e)) return { grund: "netz", text: PLAN_REJEU_TEXT.netz, erneut: true };
   if (code === "ueberholt") return { grund: "ueberholt", text: PLAN_REJEU_TEXT.ueberholt, erneut: false };
   if (istRechtRefus(e)) return { grund: "recht", text: PLAN_REJEU_TEXT.recht, erneut: false };

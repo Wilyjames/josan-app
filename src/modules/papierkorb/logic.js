@@ -124,7 +124,7 @@ export const PAPIERKORB_GRUND = {
   tag_belegt: "Der Tag ist inzwischen wieder geplant — nichts überschrieben.",
   kasten_geaendert: "Die Woche wurde gerade geändert — bitte erneut versuchen.",
   struktur_geaendert: "Die Woche wurde gerade geändert — bitte erneut versuchen.",
-  kasten_zuerst: "Zuerst den Kasten dieses Eintrags im Wochenplan wiederherstellen.",
+  kasten_zuerst: "Zuerst den Kasten dieses Eintrags im Wochenplan wiederherstellen.",  nicht_planbar: "Mitarbeiter nicht planbar (Plansperre: Nachweis fehlt oder abgelaufen) — nichts wiederhergestellt.",   // 12.11.2026 · M2 (20261111429900) : papierkorb_wiederherstellen rend le code du noyau (grund = nicht_planbar)
 };
 
 // REVUE 11.11.2026 · R3 — ce qui revient du Papierkorb doit se voir TOUT DE SUITE dans
