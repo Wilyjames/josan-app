@@ -245,3 +245,11 @@
 - Train 36 : import mort App.jsx:314 @8193b97e77 (chef-uniques) ; T03 si OUI A.mig.
 - err24 du 34 : propre (staging 0 ; prod 1 × 500 antérieur au 34).
 - 16:48Z : têtes neuves au 35 : T36+m3t2 @81a1752953 (remplace m3t, m3t2 et T36 ; groupe B) ; w460 @57c6626e0b (porte 431150, md5 c7125628 = FILE-35 v3 l.43, donc en PHASE 2 avec reste-non-fait @95eb14e717) ; T37b a/t37b-m02-1112 @148c560c64 → t37b-inventar @08b82cb0fb → SMART a/chef-uniques-smart35-inv2-1112 @2f9a8eeb88 (phase 2, dans cet ordre). FILE-35 v3 = @fbaaf2a7eb. Groupe E : HOTFIX LN papier a/hotfix-ln-papier-1112 @92499c14d7 (vérifié par M2) ; il sort si chef-preuves mobile ou chef-profils-2 est ROUGE avant 18:00Z. Le RENDU de reste-non-fait (…evts) est arrivé vide, je l'ai redemandé (…r8j2).
+
+## 16:56Z — 35, suite
+- 16:53Z : compaction de t34-a ; le hook a refait dist/ (adresses factices) ; dist/ effacé ; passage des lecteurs du groupe B relancé propre sous env-piege. Tête locale cae87e651d, rien poussé.
+- Groupe C : T47 tête neuve @4ebc18f498 (remplace @17b84586b9) ; + bestätigt m1/ba-11-bestaetigt-1112 @ecd8de4745 (après T47) ; + fzteam isolé m1/ba-01-fzteam-isole-1112 @b0e56badfb (431250 reste NON).
+- ÉCARTÉS : la garde p099 @eb39276c6f et ba-14 p015-garde @76c86006ba. Leurs bancs font « npx vite build » par execSync. Porteur demandé à M2 (je propose M1.ba-02, union, train 36). Les bancs parcours-015 ne sont pas lancés.
+- Groupe E, candidat : hotfix sombre en ligne m2/hotfix-dark-inline-1112 @5376b30437, si M2 dit OUI avant 18:00Z.
+- reste-non-fait : RENDU complet reçu (…evts, 16:32Z).
+- Toujours attendus avant 17:45Z : ba-14 font-size, fautes-app nachweis.js, design-stamm-5 sur m3t2, ba-13 B sur charge-rouges.
