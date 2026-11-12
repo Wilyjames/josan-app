@@ -10,7 +10,9 @@
 //  passé en argument. Ce fichier ne contient aucun nom, et sa sortie non plus : il compte par NUMÉRO
 //  d'entrée de la table, jamais par nom.
 //
-//  Table (JSON) : [{ "von": "<texte à remplacer>", "nach": "<rôle ou nom fictif>", "slug": true? }, …]
+//  Table (JSON) : [{ "von": "<texte à remplacer>", "nach": "<rôle ou nom fictif>", "slug": true?, "dieselbe": true? }, …]
+//   · `dieselbe: true` : `nach` est le nom inventé DÉJÀ porté par la même personne de démo (Wortlaut 350) ;
+//     sa présence avant la passe est voulue et n'entre pas dans `kollision` ;
 //   · `von` est cherché en MOT ENTIER (lettres et chiffres Unicode voisins interdits), casse RESPECTÉE ;
 //   · un `von` de plusieurs mots trouve aussi les séparateurs « _ », « - », « . » et l'absence de
 //     séparateur ; `slug: true` ajoute la forme minuscule « prenom-nom » / « prenom_nom » / « prenom.nom »
@@ -30,13 +32,15 @@
 //   1. le prénom du propriétaire, dans ses casses présentes (Capitale, MAJUSCULES, minuscules) et sa forme
 //      possessive allemande en « -s » → « le propriétaire » (MAJUSCULES → « LE PROPRIÉTAIRE », minuscules →
 //      « proprietaire », « -s » → « des Inhabers ») ;
-//   2. chaque nom complet « Prénom Nom » de src/lib/demoData.js (clés name/anzeigename/… à deux mots) →
-//      un nom FICTIF « Prénom Nom » d'initiales distinctes (A., B., C.…), `slug: true`, plus sa forme
-//      MAJUSCULES ; puis chaque prénom et chaque nom seuls → la moitié correspondante du nom fictif
-//      (et leurs MAJUSCULES) ;
-//      Chaque partie a AUSSI sa forme minuscules (ids « ma-xxxx », variables) → la moitié fictive en minuscules.
-//      Les noms fictifs doivent être ABSENTS du dépôt avant la passe (mot ET sous-chaîne, toute casse) :
-//      sinon deux personnes de démo deviennent une seule. `--pruefen` le contrôle (`kollision` doit être {}) ;
+//   2. les noms de demoData SONT DÉJÀ INVENTÉS (Wortlaut 350, 02.10.2026 : mêmes initiales, même longueur,
+//      même ordre alphabétique que les anciens) : ON NE LES TOUCHE PAS. Les vrais noms sont les ANCIENS,
+//      ceux que ce remplacement de 10.2026 a quittés (liste : historique git de scripts/demo/namen-ersetzen.mjs,
+//      constante PAARE, colonne « ancien »). Chaque ancien nom complet → SON nom inventé
+//      (`slug: true`, `dieselbe: true`), plus sa forme MAJUSCULES ; puis chaque prénom et chaque nom seuls →
+//      la moitié correspondante (Capitale, MAJUSCULES, minuscules — sauf une minuscule qui est un mot
+//      ordinaire d'une autre langue : celle-là ne se prend que dans l'id « prenom-nom ») ;
+//      Un nom fictif NOUVEAU (hors `dieselbe`) doit être ABSENT du dépôt avant la passe (mot ET sous-chaîne,
+//      toute casse) : sinon deux personnes deviennent une seule. `--pruefen` le contrôle (`kollision` = {}) ;
 //   3. vérifier : `--pruefen` rend le même compte qu'avant la perte, `kollision` = {}, et un second
 //      `--anwenden` rend 0.
 //
@@ -74,7 +78,7 @@ export function tabelleLesen(datei) {
     if (!e || typeof e.von !== "string" || typeof e.nach !== "string" || e.von.trim().length < 2) throw new Error(`entrée ${i + 1} : von/nach manquant`);
     if (e.von === e.nach) throw new Error(`entrée ${i + 1} : von = nach`);
   });
-  return roh.map((e, i) => ({ nr: i + 1, von: e.von, nach: e.nach, slug: e.slug === true }));
+  return roh.map((e, i) => ({ nr: i + 1, von: e.von, nach: e.nach, slug: e.slug === true, dieselbe: e.dieselbe === true }));
 }
 
 // FORMES COLLÉES (relecture du 12.11) : une forme en Capitale (« Xxxx », pas « XXXX » ni « xxxx ») se
@@ -173,7 +177,7 @@ export function lauf({ wurzel = ".", tabelle, bereiche, schreiben = false }) {
   let total = 0, geaendert = 0, gelesen = 0;
   // COLLISION : un nom fictif (`nach` d'une seule « personne ») déjà présent AVANT la passe fondrait deux
   // personnes en une. Compté par numéro d'entrée, en mot entier ; les rôles (« le propriétaire »…) sont exclus.
-  const fiktiv = tabelle.filter((e) => /^[\p{L}]+( [\p{L}]+)?$/u.test(e.nach) && !/propri|inhaber/i.test(e.nach));
+  const fiktiv = tabelle.filter((e) => !e.dieselbe && /^[\p{L}]+( [\p{L}]+)?$/u.test(e.nach) && !/propri|inhaber/i.test(e.nach));
   const kollRe = fiktiv.length ? new RegExp(RAND_VOR + "(" + fiktiv.map((e) => esc(e.nach)).join("|") + ")" + RAND_NACH, "gu") : null;
   const kollNr = new Map(fiktiv.map((e) => [e.nach, e.nr]));
   const kollision = {};

@@ -115,6 +115,15 @@ describe("noms-ersetzen", () => {
     expect(r.kollision).toEqual({ 1: 1, 3: 1 });             // « der Inhaber » est un rôle : pas compté
     expect(JSON.stringify(r)).not.toMatch(/Quirin|Erfundmann|Ottilie/);
   });
+  it("`dieselbe` : l'ancien nom va vers le nom inventé que la même personne porte déjà — pas une collision", () => {
+    schreib("docs/c.md", "Person Eins existe déjà.\n");
+    execFileSync("git", ["add", "-A"], { cwd: wurzel });
+    const tab = TAB.map((e, i) => (i < 3 ? { ...e, dieselbe: true } : e));
+    fs.writeFileSync(tabDatei, JSON.stringify(tab));
+    const r = lauf({ wurzel, tabelle: tabelleLesen(tabDatei), bereiche: BEREICH });
+    expect(r.kollision).toEqual({});
+    expect(r.treffer).toBe(8);
+  });
   it("sans collision, `kollision` est vide", () => {
     expect(lauf({ wurzel, tabelle: tabelleLesen(tabDatei), bereiche: BEREICH }).kollision).toEqual({});
   });
