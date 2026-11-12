@@ -25,7 +25,7 @@ import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
-import { DROLE_LABEL, schreibRechteAktuell } from "../../../lib/roles.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
+import { DROLE_LABEL, schreibRechteAktuell, darfSchreiben } from "../../../lib/roles.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
 import ContactActions from "../../../components/ContactActions.jsx"; import LohnSperrenBaustelle from "../../lohn/components/LohnSperrenBaustelle.jsx";   // QCM C10 (30.10.2026) : Lohnsperren je Baustelle, ohne Beträge
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { NOTATION_KEY } from "../../notation/repository.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
@@ -354,7 +354,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
         if (!ersetzen && !frei.length) return;
       }
       const ersetzt = new Set(ersetzen ? geprueft.map(lnZielKey) : []);
-      const zuSenden = ersetzen ? ziele : frei;
+      const zuSenden = ersetzen ? ziele : frei;   const lnPruefer = !schalterAn("ln.box_manuell_nur_ln") || darfSchreiben("ln", drole, schreibRechteAktuell());   // AUDIT ba-13 ln-08 : sous AN, le dépôt d'un profil hors « ln » reste « zu prüfen »
       let pf, fileId;
       if (vorhanden) { fileId = vorhanden.dateiId; pf = { name: vorhanden.name }; }
       else {
@@ -369,11 +369,11 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           akteur, baustelle: z.title, von: vD_iso, bis: bD_iso, tage: z.tage,
           clientRequestId: `${lotRuf}-${zKey}`, ersetzenBestaetigt: ersetzt.has(zKey),
         });
-        await lnManagementRepository.boxManuellZuordnen({
+        if (lnPruefer) await lnManagementRepository.boxManuellZuordnen({
           tag: z.weekTag, bi: z.bi, von: vD_iso, bis: bD_iso,
           vonD: z.tage[0], bisD: z.tage[z.tage.length - 1], tage: z.tage, baustelle: z.title, akteur,
         });
-        lnPlanMarkeSetzen(updateWeek, z);   // 016-F5 : la marque du plan suit la porte du plan (Teamleiter : pas d'écriture refusée, pas de toast rouge)
+        if (lnPruefer) lnPlanMarkeSetzen(updateWeek, z);   // 016-F5 : la marque du plan suit la porte du plan (Teamleiter : pas d'écriture refusée, pas de toast rouge)
       }
       // La clef du lot retombe : le PROCHAIN depot est un envoi neuf.
       lnRufRef.current = null;
