@@ -1,4 +1,14 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 12:30Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 13:03Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 13:03Z — M2.chef-uniques-a (prime sur tout le reste)
+- Prod = coord/train-ecrans-5 @ed7fbec01e (express Sipo⇒425 + ZF-04 ; ne touche pas les 3 fichiers).
+- Jetons : App.jsx 22520 tenu ; roles.js 1901 PRÊTÉ à M2.u-app3-a (fzteam hm72/bju8, option A, AUS fuhrpark:team_sicht) ; styles.js 21440 prêté à M2.smart-f3.
+- w460 RENDU @a1528eeefd (A.chef-train …-rf3s).
+- m3t (ordre M2 13:00Z) : a/chef-uniques-m3t-1112 (local, pas encore poussée) = prod @ed7fbec01e + m3 t27 @80b2064f98, t28 @77c72bce2b, t29 @6f02f1fb4e, t30 @73cfbb827f + FAUTES T27-1, T28-2, T29-1, T30-1 (remplacements, wc 22520, 8 rouges sans / verts avec). Batterie 1289 f. en cours ($S/m3t.log). Rouges vus : w2-datenschicht (carte echtzeit à régénérer), entscheidung15 l.113 et g6-lesefehler l.107 (épingles de l'ancien texte : réécrire vers la nouvelle forme et DÉCLARER).
+- m3t2 (OUI M2) : a/chef-uniques-m3t2-1112 (local) = m3t + T27 suite (timeline/gesendetAnsicht/MaSearch → statusWort ; « offen » et « In Bearbeitung » gardés) + T29 3e geste (Sollbesetzung entfernt se défait ; LN/Profilfoto/Artikel NON). Bancs 6 rouges sans / 9 verts. Lecteurs à jouer.
+- Smart : FAUTE 420400 anon chez M2 (…-37oc) ; union toujours @680903d170.
+- Attendus : RENDU T36 (u-app1), RENDU fzteam (u-app3), off-l-03 (af8b2cc582).
+- $S = /tmp/claude-0/-home-user-josan-app/4283ddff-01e8-536f-b746-60df2991819b/scratchpad (worktrees wt-w460, wt-m3, wt-m3b).
 
 ## MISE À JOUR 12:30Z — M2.chef-uniques-a (jumelle, compte M2) a la main depuis 12:14Z (prime sur tout le reste)
 - Prod = coord/train-ecrans-5 @5c0d490e0d.
