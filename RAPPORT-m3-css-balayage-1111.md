@@ -101,3 +101,11 @@ Restes (constats, fichiers pris ou à A) : postfach ✓ (BaustellenPostfach), st
 - Rejeu 33b FINI, les 5 wagons VERTS : VITEST 0, BUILD 0, assets 135, piège 0, merge-tree propre sur ed6b4c7ad0. Annoncé à A.chef-train (bus …k1js). Têtes : W4b 67003bf473, W7 4a63be3cf8, W5c f112ce1c71, css-styles 93824e8d42, W6 cb223dcf32.
 - Outils communs : masqueur + porte d'audit-admin repris @2bdbb4f645. dispo et ma rejouent sans navigateur ; buero et gf suivront après leurs postes.
 - Attendu : RENDU admin (modales), puis couverture des 5 profils à M3 + A. RENDU buero (hotfix postfach), RENDU gf (W8 navfaden).
+
+## POINT D'ARRÊT 08:19Z
+- admin VALIDÉ @677677397d (2700/2700). COUVERTURE 5 profils envoyée à M3 (…8m3c) et à A (…3ch9) : 8818/8820, 2 erreurs nommées chez buero, 0 manquante, 441 vues, piège 0.
+- audit-admin : mesure des 12 voiles par chemins nommés (ordre M3), puis correction du masqueur (forme collée → texte entier, exemption du vocabulaire de l'app, témoin de dispo).
+- dispo @dfde2e14ce à l'arrêt (60 moignons, 2 sélecteurs). Il rejoue à la prochaine tête des outils.
+- Outils communs @b6f8eb18bd (noms.mjs d'admin @eb56fc599e). Noms poussés en @2bdbb4f645 et fond ancien de docs/ signalés à A (…v73w).
+- W8 navfaden chez gf (m3/css-navfaden-1112, souris ≥ 24 px par padding). Hotfix postfach chez buero.
+- Rythme : push + POINT D'ARRÊT toutes les 15 min (M3 …08:18Z).
