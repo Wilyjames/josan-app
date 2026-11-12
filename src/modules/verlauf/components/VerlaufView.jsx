@@ -54,6 +54,7 @@ import { aktionLabel as aktionText } from "../aktionen.js";
 // dans un composant qui ne montre ses lignes qu'après deux effets
 // asynchrones n'a pour preuve possible que « code lu ».
 import { werName, werMail } from "../wer.js"; import { bereichName, bereichIcon, bereichsAuswahl, bereichFiltern } from "../bereiche.js";
+import "./verlaufLesbar.css";   // M3.css-divers (11.11.2026, wagon W4-divers)
 
 // Le nom lisible d'un domaine — un code inconnu se lit quand même
 // (« Kaskade journal »), aucun domaine ne « disparaît » faute d'étiquette.

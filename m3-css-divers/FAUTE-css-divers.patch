@@ -1,0 +1,100 @@
+diff --git a/src/styles.js b/src/styles.js
+index d4903d7cf1..d0ebac4dfb 100644
+--- a/src/styles.js
++++ b/src/styles.js
+@@ -4874,13 +4874,13 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
+ .wax-tagst{font-size:var(--fs-3xs);padding:1px 7px;border-radius:999px;border:1px solid ${C.line}}
+ .wax-tagst.st-bestaetigt{color:var(--green);border-color:var(--green)}
+ .wax-tagst.st-abgelehnt{color:${C.red};border-color:${C.red}}
+-.wax-tagst.st-offen{opacity:.65}
++.wax-tagst.st-offen{opacity:1}
+ .fuss-warte{margin:6px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);background:color-mix(in srgb,${C.amber} 18%,transparent);color:${C.amber}}
+ /* 05.09 : « verweigert — wartet auf dein OK » est une ATTENTE, pas une faute :
+    ambre, comme tout ce qui attend un geste (a9-r22 : aucune boîte rouge sur
+    l'écran du rapprochement — le module signale, il ne tranche pas). */
+ .fuss-warte-halt{color:${C.amber}}
+-.fuss-fremd{margin:4px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,var(--slate) 16%,transparent);opacity:.9}
++.fuss-fremd{margin:4px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,var(--tx-muted) 16%,transparent);opacity:.9}
+ .fuss-konto{font-family:var(--jf-mono);font-size:var(--fs-3xs);opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ /* ---- 04.09.2026 (05 h 40), session — classes rendues par les constructeurs de la ronde 7 (css_manquant) ---- */
+ .kf-revision{width:100%;flex-basis:100%;margin-top:6px}
+@@ -5321,7 +5321,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
+ .hint.rot{background:${C.redSoft};color:${C.red};border-left:3px solid ${C.red};font-weight:600}
+ [data-theme=dark] .hint.rot{background:#2E1616;color:#E39A96;border-left-color:#E39A96}
+ .tbl td.rot{color:${C.red}}
+-[data-theme=dark] .tbl td.rot{color:#E39A96}
++[data-theme=dark] .tbl td.rot,[data-theme=dark] .wchip .edp-del{color:#E39A96}
+ .stk .st-pausch.gruen{background:${C.greenSoft};border-color:#CFE3D4;border-left-color:${C.green}}
+ [data-theme=dark] .stk .st-pausch.gruen{background:#182A1D;border-color:#2C4633;color:#C9DDCE}
+ .stk .st-pausch-kopf{border-bottom:1px solid ${C.lineSoft};margin-bottom:4px;padding-bottom:6px}
+@@ -6083,7 +6083,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
+ .kpi.klickbar:active{transform:translateY(0);box-shadow:var(--sh-2)}
+ [data-theme=dark] .kpi.klickbar:hover{box-shadow:var(--sh-2)}
+ .kpi-row{gap:var(--sp-2);min-width:0}
+-.kpi-row>.kv{min-width:0}
++.kpi-row>.kv{min-width:0}@media(min-width:541px) and (max-width:820px){:where(.kpi-row)>.kv{white-space:normal;overflow-wrap:break-word;font-size:clamp(15px,4.6vw,22px);line-height:1.12}}
+ .kic{flex:0 0 auto}
+ /* Le poids 900 est reserve au CHIFFRE et au CHIP. Une etiquette de tuile va
+    a 800, en capitales larges — sans quoi les capitales se collent. */
+@@ -13616,7 +13616,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
+ .ze-abr-paar{display:flex;gap:var(--sp-3);min-width:0;flex-wrap:wrap}
+ .ze-abr-vor,.ze-abr-end{display:flex;flex-direction:column;gap:2px;
+  flex:1 1 0;min-width:0}
+-.ze-abr-vor b,.ze-abr-end b{font-size:var(--t-basis);font-weight:var(--fw-zahl);
++.ze-abr-vor b,.ze-abr-end b{font-size:var(--t-text);font-weight:var(--fw-zahl);
+  font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+ /* L intitule d une valeur : discret, en capitales CSS et jamais dans le
+    texte — une chaine ecrite en majuscules ne se traduit pas deux fois. */
+@@ -18246,7 +18246,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
+   text-align: left; color: var(--text);
+   font: inherit;
+ }
+-.vb-kopf:hover { background: var(--line-soft); }
++.vb-kopf:hover { background: var(--linie-weich); }
+ 
+ .vb-titel { font-weight: 700; flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+ 
+@@ -18277,7 +18277,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
+   display: flex; align-items: center; gap: 8px;
+   flex-wrap: wrap;                      /* sur un téléphone, les noms passent dessous */
+   padding: 6px 0;
+-  border-top: 1px solid var(--line-soft);
++  border-top: 1px solid var(--linie-weich);
+ }
+ .vb-zeile:first-child { border-top: 0; }
+ 
+@@ -18292,7 +18292,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
+   background: var(--card); color: var(--text);
+   font: inherit; font-size: var(--fs-sm); cursor: pointer;
+ }
+-.vb-geh:hover { background: var(--line-soft); }
++.vb-geh:hover { background: var(--linie-weich); }
+ 
+ /* Mesuré et vide d'un côté, non lu de l'autre : deux phrases, deux tons. */
+ .vb-leer, .vb-grund {
+diff --git a/src/styles/maPremium.js b/src/styles/maPremium.js
+index 96381220a3..7e5b711a16 100644
+--- a/src/styles/maPremium.js
++++ b/src/styles/maPremium.js
+@@ -123,7 +123,7 @@ ${S} .cak-ic.ton-disposition{background:color-mix(in srgb,var(--st-info) 16%,tra
+ ${S} .cak-ic.ton-verwaltung{background:color-mix(in srgb,var(--akzent) 16%,transparent)}
+ ${S} .cak-ic.ton-lohn{background:color-mix(in srgb,var(--st-warn) 18%,transparent)}
+ ${S} .cak-ic.ton-ln{background:color-mix(in srgb,var(--st-ok) 16%,transparent)}
+-${S} .cak-ic.ton-kraftstoff{background:color-mix(in srgb,var(--st-err) 14%,transparent)}
++${S} .cak-ic.ton-kraftstoff{background:color-mix(in srgb,var(--st-gefahr) 14%,transparent)}
+ ${S} .cak-ic.ton-material{background:color-mix(in srgb,var(--gold) 18%,transparent)}
+ .maapp .modal .lbl{display:block;margin-top:10px;padding:8px 12px 0;background:var(--flaeche-hoch);border:1px solid var(--linie-weich);border-bottom:0;border-radius:14px 14px 0 0;font-size:var(--fs-xs);color:var(--tx-muted)}
+ .maapp .modal .lbl+.inp,.maapp .modal .lbl+textarea,.maapp .modal .lbl+select{margin-top:0;border-top:0;border-radius:0 0 14px 14px;background:var(--flaeche-hoch);border-color:var(--linie-weich)}
+diff --git a/src/styles/refonte/kommunikation.js b/src/styles/refonte/kommunikation.js
+index faaf693158..3199bbe2b6 100644
+--- a/src/styles/refonte/kommunikation.js
++++ b/src/styles/refonte/kommunikation.js
+@@ -173,7 +173,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
+ .rf-komm-wa .wax-tagn{min-width:100px;font-size:12px;font-weight:650;color:var(--tinte)}
+ .rf-komm-wa .wax-dbtns .btn-wa{min-height:36px;padding:0 14px;border-radius:12px;border:0;background:var(--akzent);color:var(--rf-k-nacht);font-size:13px;font-weight:650;box-shadow:none}
+ .rf-komm-wa .wax-tagst{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:0;border-radius:999px;font-size:12px;font-weight:600}
+-.rf-komm-wa .wax-tagst.st-offen{background:var(--st-warn-fl);color:var(--st-warn)}
++.rf-komm-wa .wax-tagst.st-offen{background:var(--st-warn-fl);color:var(--akzent-tx)}
+ .rf-komm-wa .wax-vorschau{padding:12px 18px 0}
+ 
+ /* == 33 Bestätigungen : lignes de personnes, pastilles du canvas == */

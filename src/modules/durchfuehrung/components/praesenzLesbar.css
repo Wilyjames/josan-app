@@ -1,0 +1,3 @@
+/* M3.css-divers (11.11.2026, wagon W4-divers) — le tiret « — » d'un écart vide était à 2,64:1
+   (clair) et ~3,9:1 (sombre) : encre atténuée du thème (--tx-muted). */
+.pkx-row .pk-diff .pk-leer{color:var(--tx-muted)}
