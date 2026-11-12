@@ -6,7 +6,7 @@
 | 2 | T02 | m1/t02-1112 @03f8b15442 | RENDU à A avec BLOCAGE (…w55m) : liens ⑧, porte neuve schadenMelden, chaîne Gate Sweep ; c-eventlog ⑤ attendu ; r34 seul vert (charge) |
 | 3 | FAUTE audit-knopf | — | DOUBLON selon A.chef-uniques (…4uwo) : déjà corrigée par a/u-app1-zero-rouge @002af712a6 (train 34) |
 | 4 | H-MAT-VERLUST @67303e27e6 | — | pas touché (rendu, relu OUI par A.mig) |
-| 5 | H-MAT volet MA (le MA déclare une perte) | m1/ba-16-mat-verlust-ma-1112 @a45e4c92f0 | FINI ; M1 a dit à A de monter ce wagon À LA PLACE de H-MAT seul ; migration 418530 en relecture chez A.mig (…jpz5) ; 2 clés AUS, règle absolue d'ordre dans les fiches |
+| 5 | H-MAT volet MA (le MA déclare une perte) | m1/ba-16-mat-verlust-ma-1112 @1cd86f15c2 | RENDU WAGON 35 à M2 (…b5rh) ; prod @ed7fbec01e + GO 34 @ceeee07c92 fusionnés ; 418530 OUI A.mig (…l5c2) ; rouges restants hérités du paquet GO 34 seul |
 
 ## Bancs
 - Base : prod coord/train-ecrans-5 @41e9dfc9f7 fusionnée par merge dans les deux branches.
@@ -26,9 +26,10 @@
 - 11:12Z : rejoué par le piège, 4/4, tentatives sortantes : 0 (…y1os).
 - Depuis : banc.sh seul, qui exige que filtre-transitif --propres rende la liste entière, refuse les dossiers et passe toujours par le piège.
 
-## POINT D'ARRÊT (11:49Z)
+## POINT D'ARRÊT (13:27Z)
 - Wagon c m1/ba-05-suite-1111 : VERT, rendu.
-- Volet MA @a45e4c92f0 : FINI. Il remplace H-MAT dans le train (M1 → A). En attente de la relecture A.mig de 418530.
-- T02 @03f8b15442 : BLOQUÉ, liens ⑧ (porte neuve schadenMelden), chez A.chef-train ; relecture A.mig de 418480 demandée.
-- audit-knopf : clos (doublon).
-- Disponible pour A.mig et pour T02.
+- Volet MA @1cd86f15c2 : RENDU WAGON 35 à M2.
+  - Rouges hérités du paquet GO 34 seul (A.chef-train prévenu, …lqg0) : kontrollen ①③, lesung-portes ①, liens ⑨, sceaux-morts ②.
+- T02 @03f8b15442 : BLOQUÉ, liens ⑧ (porte neuve), chez A.chef-train.
+  - 418480 : OUI d'A.mig ; l'acte c-eventlog +1 est à faire au montage.
+- Consigne permanente : dist-nettoyer.sh à chaque reprise.
