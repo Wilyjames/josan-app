@@ -10513,7 +10513,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               kopfExtra={<>
               <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}>
                 <span className={"wchip "+(hatSakra?"green":"red")}>{hatSakra?tt("⭐ Sakra ok"):tt("⚠ kein Sakra")}</span>
-                {teamKost>0&&<span className="wfakt"><span className="k">💶 {tt("Team")}</span>
+                {teamKost>0&&(!stammSchalterAn("plan:kandidat_lohn_nur_recht")||rechtOderStandard("sonder.plan_lohnschaetzung",drole||"",["master","chefin"]))&&<span className="wfakt"><span className="k">💶 {tt("Team")}</span>
                   <span className="v">{euro(teamKost)}</span>
                   <span className="r">{tt("/h")}</span></span>}
                 {/* E5 · U5.1/U5.4 BRANCHEES — le cout du jour, AVEC SES TROUS.
