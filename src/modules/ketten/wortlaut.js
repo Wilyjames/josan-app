@@ -43,6 +43,17 @@ export const SCHRITT_WORT = Object.freeze({
   "kette.schritt.unterweisungen_zuweisen": "Unterweisungen zuweisen",
   "kette.schritt.konto_einladen": "App-Zugang einladen",
   "kette.schritt.planbar_pruefen": "Planbarkeit prüfen",
+  // SMART CH8 (12.11.2026) — les chaînes qu'une échéance propose.
+  "kette.schritt.nachweis_erneuern": "Erneuerung des Nachweises anstoßen",
+  "kette.schritt.nachweis_einsaetze_sichern": "Betroffene Schichten absichern",
+  "kette.schritt.tuev_erneuern": "TÜV-Termin vereinbaren",
+  "kette.schritt.tuev_einsaetze_sichern": "Fahrten bis zum TÜV absichern",
+  "kette.schritt.fuehrerschein_erneuern": "Erneuerung des Führerscheins anstoßen",
+  "kette.schritt.fuehrerschein_einsaetze_sichern": "Fahrer für die Schichten absichern",
+  "kette.schritt.materialrueckgabe_erneuern": "Rückgabe anfordern oder Ersatz beschaffen",
+  "kette.schritt.materialrueckgabe_einsaetze_sichern": "Material für die Schichten absichern",
+  "kette.schritt.ersatz_schichten_suchen": "Ersatz für die Schichten suchen",
+  "kette.schritt.ersatz_nachweis_pruefen": "Nachweise des Ersatzes prüfen",
   // — l'Audit-Probe.
   "kette.schritt.probe_ziehen": "Audit-Probe ziehen",
   "kette.schritt.luecken_schliessen": "Lücken schließen",
@@ -69,7 +80,11 @@ export const WIRKUNG_WORT = Object.freeze({
   ...Object.fromEntries(["baustelle_anlegen", "machbarkeit_entscheiden", "posten_eroeffnen",
     "material_planen", "unterkunft_pruefen", "einweisung_vorbereiten", "stammdaten_anlegen",
     "pflichtdokumente_einholen", "unterweisungen_zuweisen", "planbar_pruefen", "probe_ziehen",
-    "luecken_schliessen", "nachweis_paket_erstellen"].map((c) =>
+    "luecken_schliessen", "nachweis_paket_erstellen",
+    // SMART CH8 (12.11.2026) — les chaînes qu'une échéance propose.
+    "nachweis_erneuern", "nachweis_einsaetze_sichern", "tuev_erneuern", "tuev_einsaetze_sichern",
+    "fuehrerschein_erneuern", "fuehrerschein_einsaetze_sichern", "materialrueckgabe_erneuern",
+    "materialrueckgabe_einsaetze_sichern", "ersatz_schichten_suchen", "ersatz_nachweis_pruefen"].map((c) =>
     ["kette.wirkung." + c, "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst."])),
   "kette.wirkung.konto_einladen": "Eine Aufgabe geht an das berechtigte Profil. Es lädt selbst ein, mit seinem Recht; eine verschickte Einladung lässt sich nicht zurückholen.",
   "kette.wirkung.meldung_vorbereiten": "Eine Aufgabe geht an die zuständige Stelle. Für diesen Schritt gibt es in der App keine Tür: er geschieht außerhalb.",
