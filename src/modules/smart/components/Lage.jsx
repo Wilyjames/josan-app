@@ -51,7 +51,7 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx";   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
-import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
+import { herkunftVon } from "../../../lib/smart/herkunft.js"; import LageKetten from "./LageKetten.jsx";   // SMART CH7 (12.11.) : la vue « Ketten », seulement si lage.ketten existe (smart.kette_kompass)   // 03.11. : die Einladung zu den Benachrichtigungen
 // (06.11.2026, hotfix Wilfrid : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
 
 function Dimension({ d, lage, onGehZu }) {
@@ -301,6 +301,9 @@ export default function Lage({
           </div>
         </details>
       </section>
+
+      {l.ketten ? <LageKetten ketten={l.ketten} onGehZu={onGehZu}
+        ziel={((l.dimensionen || []).find((d) => d.id === "kette") || {}).ziel || null} /> : null}
 
       <LageZiele drole={drole} onGehZu={onGehZu} />
 

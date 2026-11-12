@@ -1,0 +1,62 @@
+// ============================================================
+//  SMART CH7 · 12.11.2026 — LA VUE « KETTEN » DE LA LAGE.
+//  (docs/PLAN-SMART-1112.md, CH7 ; concept V5 §3 ligne 6 : « ce qui court, ce
+//  qui attend qui, depuis quand ».)
+//
+//  LE RENDU de ce que `kettenLage` (lib/ketten/ketteKompass.js) a rangé, et
+//  rien d'autre. Montée par la Lage seulement quand `lage.ketten` existe,
+//  c'est-à-dire quand read_from["smart.kette_kompass"] = "an".
+//  Trois états : non lu (« nicht gelesen », aucun chiffre), rien n'attend ce
+//  profil, ou la liste de ce qui l'attend avec la date depuis laquelle.
+// ============================================================
+import { tt } from "../../../i18n.js";
+import { anzeigeTag } from "../../../lib/dates.js";
+import { SCHRITT_WORT } from "../../ketten/wortlaut.js";
+
+const ART_WORT = Object.freeze({
+  freigabe: "wartet auf dein Ja",
+  antwort: "wartet auf deine Antwort",
+});
+
+/**
+ * @param {object}   p
+ * @param {object}   p.ketten   `{ gelesen, laeuft, wartetAufDich, wartetAufAndere }`
+ * @param {string}   [p.ziel]   l'écran des chaînes pour ce profil (ou null)
+ * @param {Function} [p.onGehZu] ({view, anker}) => void
+ */
+export default function LageKetten({ ketten, ziel = null, onGehZu = null }) {
+  const k = ketten || null;
+  if (!k) return null;
+  const oeffnen = onGehZu && ziel ? () => onGehZu({ view: ziel, anker: null }) : null;
+  return (
+    <section className="lage-ketten sx-karte" data-anker="lage.ketten" aria-labelledby="lage-ketten-t">
+      <div className="sx-karte-kopf">
+        <h3 className="sx-h" id="lage-ketten-t">{tt("Ketten")}</h3>
+        {k.gelesen ? <span className="sx-zaehler" data-anker="lage.ketten.laeuft">{k.laeuft} {tt("läuft")}</span> : null}
+      </div>
+      {!k.gelesen ? <p className="sx-leer" data-anker="lage.ketten.nicht-gelesen">{tt("Die Ketten wurden nicht gelesen.")}</p>
+        : k.wartetAufDich.length ? (
+          <ul className="sx-tun" data-anker="lage.ketten.wartet">
+            {k.wartetAufDich.map((w) => (
+              <li key={w.id} className="sx-tun-li" data-anker="lage.ketten.zeile" data-kette={w.kette} data-schritt={w.schritt} data-art={w.art}>
+                <div className="sx-tun-zeile">
+                  <span className="sx-tun-text">
+                    <b className="sx-tun-verb">{tt(SCHRITT_WORT["kette.schritt." + w.schritt] || w.schritt)}</b>
+                    <span className="sx-tun-sub">
+                      <span>{[w.name, tt(ART_WORT[w.art] || "wartet auf dich")].filter(Boolean).join(" · ")}</span>
+                      {w.seit ? <span data-anker="lage.ketten.seit"> · {tt("seit")} {anzeigeTag(w.seit)}</span> : null}
+                      {w.ungelesen ? <span data-anker="lage.ketten.ungelesen"> · {tt("Bedingung nicht gelesen")}</span> : null}
+                    </span>
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="sx-leer" data-anker="lage.ketten.leer">{tt("Keine Kette wartet auf dich.")}</p>}
+      {k.gelesen && k.wartetAufAndere ? (
+        <p className="sx-leer" data-anker="lage.ketten.andere">{k.wartetAufAndere} {tt(k.wartetAufAndere === 1 ? "Kette wartet auf ein anderes Profil." : "Ketten warten auf andere Profile.")}</p>
+      ) : null}
+      {oeffnen ? <button type="button" className="sx-alle-knopf" data-anker="lage.ketten.oeffnen" onClick={oeffnen}>{tt("Ketten öffnen")}</button> : null}
+    </section>
+  );
+}
