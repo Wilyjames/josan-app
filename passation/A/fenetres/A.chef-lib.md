@@ -1,4 +1,4 @@
-# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 09:58Z
+# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 09:47Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Propriétaire de src/lib/** (sauf roles.js) et du bloc qualité. Coordinateur : A (session_016ocQJbH7Ku9QmZL6sSaMP1).
@@ -35,7 +35,7 @@ Fenêtres vivantes (une ligne de FILE.md chacune, migration dans ma réserve) :
 | A.t44 | session_016ocQJcHNyouuBspmCFwc2o | T44 | ACCEPTÉ @3bf7bc285b, archivée 08:33Z |
 | A.t40 | session_016ocQJZumu9A1CsoF7U5aqv | T40 | ACCEPTÉ @57e4800829, archivée 08:58Z (allumage après edge + VerbrauchWoche) |
 | A.t41 | session_016ocQJbT7q8YCnFzzympc8r | T41 | ACCEPTÉ v2, archivée 09:27Z (acte 77→78 à A.chef-train) |
-| A.t37b | session_016ocQJcNQr9cCZ5oEYpWC82 | T37b (402180, wagon 35) | ACCEPTÉ @e330f3aa45, archivée 09:57Z |
+| A.t37b | session_016ocQJcNQr9cCZ5oEYpWC82 | T37b (402180, wagon 35) | ACCEPTÉ @e330f3aa45, archivée 09:45Z |
 | A.t26 | session_016ocQJZMArP5CopQ8f27mGH | T26 statistik_wirtschaftsregeln lecture restreinte (402190) | lancée 09:28Z |
 | A.t23 | session_016ocQJZBuEwqPyxz9eN4zCk | T23 fonctions serveur (402160) | lancée 08:33Z |
 | A.t24 | session_016ocQJcQPQzpdste4ZLxtSX | T24 notify groupé (402170) | lancée 08:33Z |
@@ -88,7 +88,7 @@ Navigateur : 0 banc navigateur lancé ce matin. Mes rejeux de 08:10–08:20Z (CH
 - Passations t18/t21 au gabarit (09:10Z). A.t37b lancée (402180), A.t26 lancée (402190 : la réserve 402110-402190 est ÉPUISÉE).
 - Fenêtres vivantes : A.t23, A.t24, A.t37b, A.t26. Ligne libre : T25.
 
-## 09:58Z — depuis 09:30Z
+## 09:47Z — depuis 09:30Z
 - Prod coord/train-ecrans-5 = @41e9dfc9f7 (33b + 3 commits logo). Le 34 est clos ; T41 (402150) et conf2 418430 passent au 35 (A.chef-train).
 - T37b ACCEPTÉ @e330f3aa45 (935/935), fenêtre archivée ; A.mig relit 402180.
 - T23 @c44504c437 : 1 rouge à moi (n463 ⑦, roh au client contre T23 « pas de détail interne ») → réécriture sur place demandée à la fenêtre (v2 attendue). La purge DELETE préexistante d'edge_drossel_zaehlen est déclarée à A.
