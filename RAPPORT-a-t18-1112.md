@@ -38,6 +38,6 @@ Branche `a/t18-1112`, depuis `origin/coord/train-ecrans-5` @bcf6e6d236.
 - `auth.users` hors paquet (sauvegarde de la plateforme).
 - Lanceur quotidien de l'export (GitHub Actions `schedule`) : fichier de workflow hors de mes fichiers, à poser par A après choix de la destination.
 
-## POINT D'ARRÊT
+## POINT D'ARRÊT — fini (côté code)
 Lots 1–4 livrés et verts en local. En attente : choix de destination et
 validation de la rétention par le propriétaire, test staging par A (§5).
