@@ -15,7 +15,8 @@ const ART_WORT = { gezahlt: "Eingezahlt", zurueck: "Zurückerhalten", einbehalte
 const tagDe = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
 const fotoId = () => "ukprot-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
-export default function KautionSchluessel({ vertrag: v, akteur = "", drole = "verwaltung", schreibRechte = null, toast, onGeaendert }) {
+export default function KautionSchluessel({ vertrag: vP = null, akteur = "", drole = "verwaltung", schreibRechte = null, toast, onGeaendert }) {
+  const v = vP && typeof vP === "object" ? vP : {};   // peint à vide sans contrat (banc audit-schirm-rendu)
   const darf = darfSchreiben("unterkunft", drole, schreibRechte);
   const rechte = { drole, schreibRechte };
   const [offen, setOffen] = useState(null);            // "kaution" | "schluessel" | "protokoll" | null
