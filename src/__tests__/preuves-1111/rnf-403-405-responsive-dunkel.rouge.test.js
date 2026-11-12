@@ -50,6 +50,19 @@ function messen({ modus, telefon }) {
     out.ueberlauf = ueber > 1 ? ueber : 0;
     const geschnitten = document.body.scrollWidth - d.clientWidth;
     if (!out.ueberlauf && geschnitten > 1 && (bo === "hidden" || bo === "clip")) out.abgeschnitten = geschnitten;
+    // 12.11 (reste-non-fait, /postfach) : contenu coupé → descendants de div.content (hors conteneurs qui défilent ou coupent)
+    // dont le bord droit dépasse celui de div.content de plus de 1 px, triés par profondeur.
+    if (out.abgeschnitten) {
+      const c = document.querySelector("main div.content") || document.querySelector("div.content");
+      if (c) {
+        const cr = c.getBoundingClientRect().right; const tiefe = (e) => { let t = 0; for (let x = e; x && x !== c; x = x.parentElement) t++; return t; };
+        const zu = (e) => { for (let x = e.parentElement; x && x !== c; x = x.parentElement) { const o = getComputedStyle(x).overflowX; if (o !== "visible") return true; } return false; };
+        out.abgeschnittenWer = { content: name(c), contentBreite: Math.round(c.getBoundingClientRect().width), contentRight: Math.round(cr),
+          elemente: [...c.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > cr + 1 && !zu(e)).sort((x, y) => tiefe(x) - tiefe(y)).slice(0, 25)
+            .map((e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); const eltern = []; for (let x = e.parentElement, j = 0; x && j < 3; x = x.parentElement, j++) eltern.push(name(x));
+              return { el: name(e), tiefe: tiefe(e), breite: Math.round(r.width), right: Math.round(r.right), minWidth: cs.minWidth, width: cs.width, flexBasis: cs.flexBasis, marginRight: cs.marginRight, eltern }; }) };
+      }
+    }
     // 12.11 (reste-non-fait …9m9z) : quand la page déborde, nommer l'élément le PLUS PROFOND qui dépasse à droite
     // (right > clientWidth + 1, aucun enfant qui dépasse aussi), avec sa largeur, son right et ses 3 parents.
     if (out.ueberlauf) {
@@ -202,6 +215,36 @@ async function tactile(drole) {
   expect(fautes.map((f) => `${f.modus} ${f.breite}px ${f.schrift}% ${f.eintrag}`), "écrans fautifs (tactile)").toEqual([]);
 }
 
+/** 12.11 (reste-non-fait, après la correction html/body) : débordement 403 SEUL, souris (375/1024/1280) ou tactile
+ *  (375/1024), police 100 et 160 %. Compte « ueberlauf » ; « abgeschnitten » est rangé à part. RNF_NUR=ueberlauf | ueberlauf-tactile. */
+async function nurUeberlauf(drole, touch) {
+  const tel = { width: 375, height: 812 };
+  const page = await W.anmelden(drole, touch ? tel : (drole === "mitarbeiter" ? tel : { width: 1280, height: 800 }), touch ? { hasTouch: true, isMobile: true } : {});
+  await warten(3000);
+  if (touch) expect(await page.evaluate(() => matchMedia("(pointer:coarse)").matches), "témoin : pointeur tactile").toBe(true);
+  const liste = (await eintraege(page, drole)).filter((e) => !process.env.RNF_EINTRAG || e === process.env.RNF_EINTRAG);
+  expect(liste.length, "témoin : le menu a des entrées").toBeGreaterThan(0);
+  const fautes = []; const coupes = []; const breiten = touch ? [375, 1024] : [375, 1024, 1280];
+  const lauf = async (breite, schrift) => {
+    await page.setViewportSize({ width: breite, height: breite < 600 ? 812 : 800 }); await warten(600);
+    for (const e of liste) {
+      await oeffnen(page, drole, e);
+      const m = await page.evaluate(messen, { modus: "403", telefon: false }).catch((x) => ({ fehler: String(x).slice(0, 120) }));
+      const pfad = await page.evaluate(() => location.pathname);
+      if (m.fehler || m.ueberlauf) fautes.push({ profil: drole, eintrag: e, pfad, breite, schrift, fehler: m.fehler, ueberlauf: m.ueberlauf, ueberlaufWer: m.ueberlaufWer, ueberlaufDiag: m.ueberlaufDiag });
+      if (m.abgeschnitten) coupes.push({ profil: drole, eintrag: e, pfad, breite, schrift, abgeschnitten: m.abgeschnitten, abgeschnittenWer: m.abgeschnittenWer });
+    }
+  };
+  for (const b of breiten) await lauf(b, 100);
+  expect(await schriftGroesser(page, drole, 150), "témoin : le vrai bouton « Schrift größer » pose 160 %").toBe(160);
+  for (const b of breiten) await lauf(b, 160);
+  const art = touch ? "tactile" : "souris";
+  fs.writeFileSync(path.join(AUS, `rnf-ueberlauf-${art}-${drole}.json`), JSON.stringify({ profil: drole, kontext: touch ? "hasTouch+isMobile" : "souris", eintraege: liste, fautes, abgeschnitten: coupes }, null, 1));
+  console.log(`RNF-UEBERLAUF ${art} ${drole} : ${liste.length} entrées | débordement ${fautes.filter((f) => f.ueberlauf).length} · coupé par body ${coupes.length} | erreurs ${fautes.filter((f) => f.fehler).length}`);
+  expect(W.fremd, "aucune requête hors de la machine").toEqual([]);
+  expect(fautes.map((f) => `${art} ${f.breite}px ${f.schrift}% ${f.eintrag}`), "écrans qui débordent").toEqual([]);
+}
+
 /** 12.11 (reste-non-fait, après …ma3) : 405 SEUL, sombre par le vrai bouton, 375 et 1280 px, avec la lecture
  *  color(srgb …), le « fond non mesuré » et le blanc en dur avec sa chaîne de fond. RNF_NUR=405 ; JSON rnf-405-<profil>. */
 async function nurDunkel(drole) {
@@ -233,6 +276,8 @@ describe("Wortlaut 403 / 405 · chaque profil, chaque entrée du menu", () => {
       const tel = { width: 375, height: 812 };
       if (process.env.RNF_NUR === "tactile") return tactile(drole);
       if (process.env.RNF_NUR === "405") return nurDunkel(drole);
+      if (process.env.RNF_NUR === "ueberlauf") return nurUeberlauf(drole, false);
+      if (process.env.RNF_NUR === "ueberlauf-tactile") return nurUeberlauf(drole, true);
       const page = await W.anmelden(drole, drole === "mitarbeiter" ? tel : { width: 1280, height: 800 });
       await warten(3000);
       const liste = await eintraege(page, drole);
