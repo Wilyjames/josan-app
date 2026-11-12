@@ -30,3 +30,5 @@ supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql | MAN
 # 20261105030100, 20261111109000, 20261111420400, 20261111421500 : fichiers présents, hors manifeste prod (exclues).
 # 20261111424100 : présente seule ; elle se pose UNIQUEMENT par le fichier pose-33.
 # 428000 / 430100 : INSCRITES au registre en staging ET en prod (A, 20:48Z). Au 33 : fichier + entrée de manifeste seulement, SANS pose. Hors liste.
+# ===== EXPRESS 33a (après la pose du 33) — A.mig §11.40 : OUI =====
+supabase/migrations/20261111429600_l21_lohn_stammdaten_felder.sql | m2/zero-l21-lohn-stammdaten-1111 @e62b14c19d | aucun interrupteur (élargissement seul : stamm garde tout, lohn s'ajoute ; OUI d'A)

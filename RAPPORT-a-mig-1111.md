@@ -864,6 +864,19 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
 - Absentes de la tête : 303000, 428600, 421910/421920/421940/421960, 422000/422200, 426100, lot_d. Hors manifeste et hors liste : 030100, 109000, 420400, 421500 (exclues).
 - PG16, base p32e (prod 32e = 32p côté supabase/) : les 15 lignes posées dans l'ordre, rc=0 partout. Rejeu identique ; seul le rejeu de 422100 est refusé par sa garde, sans rien changer. Détail : `docs/a-mig-preuve-33/final-9da32eaea6/`.
 
+## §11.40 (12.11 ~00:25Z) — 429600 (L21) pour l'express 33a : OUI
+- Source : m2/zero-l21-lohn-stammdaten-1111 @e62b14c19d, `20261111429600_l21_lohn_stammdaten_felder.sql`. Elle n'a pas d'interrupteur, ce qui est admis par §5 : elle n'ÉLARGIT que le droit d'écrire, sans rien retirer et sans changer un calcul à la pose. A l'a acceptée.
+- Effet : un UPDATE d'UNE ligne de configuration, `app_state_feldprojektion` (app:stammdaten), qui donne `teile.<clé> = {"g":["stamm","lohn"]}` pour azkModus, azkAuszahlung, urlaubsentgelt, upRegelAb, vmaAussendienstEur, aussendienst et lohngruppeAbrechnung. `rest` vaut « stamm », donc l'union garde stamm.
+- PG16, sur deux bases : (1) la prod 32q (= p32e côté supabase/) ; (2) la tête du 33 = p32e + les 15 lignes de LISTE-POSE-33 (FIGÉ 9da32eaea6). Sur les deux :
+  - pose rc=0 ;
+  - md5 de la forme : 784d15e7 → 82f36450 ; le rejeu donne 82f36450 (identique) ;
+  - le ROLLBACK de l'en-tête rend 784d15e7, la forme d'origine à l'octet ;
+  - catalogue (fonctions, policies, tables, ACL, déclencheurs, role_permissions, app_config, lesematrix) : 0 écart.
+- Ni fonction, ni table, ni droit neuf ; aucune donnée métier touchée.
+- Banc l21-lohn-stammdaten-still (branche) : 5/5.
+- Garde d'ordre : aucune migration de LISTE-POSE-33 n'écrit `app_state_feldprojektion`. 428800 et 428900 greffent des fonctions qui LISENT la forme : avec ou sans elles, le résultat est le même (prouvé sur les deux bases).
+- Ligne de pose 33a : `supabase/migrations/20261111429600_l21_lohn_stammdaten_felder.sql | m2/zero-l21-lohn-stammdaten-1111 @e62b14c19d | aucun interrupteur (élargissement seul, OUI d'A) — APRÈS la pose du 33`.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
