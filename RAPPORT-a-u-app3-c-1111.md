@@ -22,5 +22,10 @@ Bancs : aucun `.rouge` ni `skipIf` (la copie `.rouge` de L26 est remplacée par 
 ## En attente
 - 025-F4 (reporté du wagon 7) et L27 (derrière AUS, fiche) : quand lotc-fusion sera en prod (ligne voisine de P067-3).
 
+
+## Suite entière (12.11, base 33b ed6b4c7ad0, avec la garde ; env -u VITE_SUPABASE_*)
+Transpositions : l09-s206-5 (fcc027ed31 : seedeDemoMaterial est async en prod, il est rattrapé aux deux sites par C7, et useDemo attend 7 semis) ; agenten-responsive-bestand-radar-warnung (edc53137dd : l'ancre suit `stornoMatAlle`, material-4).
+Rouges restants, aucun ne vient de c : 8 déjà rouges sur la 33b (audit-knopf, gs0-d1, heritage, sceaux-morts, p027, p067, p047, v10.oeil sans dist/). 4 artefacts de m1/ba-05-suite, déjà rouges sur sa tête 03c1cd677a seule (kontrollen ①, leser-anker-poser ⑬, liens ⑦⑨ sur les lignes de material/repository.js, w2 carte echtzeit). r1-nachzug ② : dépassement à 20 s sous charge, vert seul (17,8 s sur c, 17,9 s sur la 33b).
+
 ## POINT D'ARRÊT
 Voir le RENDU (bus et chef).
