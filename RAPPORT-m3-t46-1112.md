@@ -88,5 +88,30 @@ src/modules/diagnose src/__tests__/design.klassen-existieren.test.js`
 ### Build
 `npm run build` : **code nu 0** (« built in 6.76s », OCR posé, SW étampé). `dist/` supprimé ensuite.
 
+## Le rouge `v10.oeil-sol-propre-port-libre` : cause MESURÉE (12.11, 08:40Z)
+Mon coordinateur a demandé qui tenait le port 4173. **Personne** : `ss`/`lsof` ne sont pas
+installés ici, mais un bind d'essai sur 127.0.0.1:4173 réussit, et aucun processus `vite`,
+`preview` ou `serve` ne tourne. La première sortie (« 21 essais, 4173 est PRIS ») venait donc
+d'une collision **transitoire** avec les travailleurs de la même course vitest, pas d'un
+serveur laissé derrière. Rien n'a été tué.
+
+Rejoué SEUL, le banc rougit pour une autre raison, et c'est la vraie :
+`dist/ absent et npm run build a echoue (statut 1)`. Mesuré en trois builds :
+
+| environnement | fichiers dans `dist/assets` | code nu |
+|---|---|---|
+| ligne de commande (tel quel) | 135 | **0** |
+| `VITEST=true` seul | — | **0** |
+| `NODE_ENV=test` seul | **280** | **1** — `[plugin k4-asset-grenze] assets/ hat 280 Dateien > MAX_ASSETS 140 (public/sw.js)` |
+| `NODE_ENV=production` | 135 | **0** |
+
+**`NODE_ENV=test` double le nombre de fichiers d'`assets/` et fait franchir la borne du
+plugin `k4-asset-grenze` (vite.config.js:38).** Or le banc construit par
+`spawnSync(npm, ["run","build"], { cwd: repo })` **sans toucher à l'environnement**
+(v10.oeil-sol-propre-port-libre.test.js:95) : sous vitest, il hérite de `NODE_ENV=test` et ne
+peut donc JAMAIS produire `dist/`. Il n'est vert que si `dist/` existe avant la course — ce que
+la règle de la maison interdit de laisser (« `npm run build` puis `rm -rf dist`, ne le sers
+jamais »). FAUTE rendue à A : `RENDU FAUTE` du 12.11, avec la correction d'une ligne.
+
 ## POINT D'ARRÊT
 T46 est RENDU. Les deux lignes de la fenêtre (T33 puis T46) sont rendues à A.
