@@ -54,7 +54,7 @@ create table if not exists public.audit_probe_ablage (
   score          integer     not null check (score between 0 and 100),
   luecken        integer     not null,
   gemessen_am    timestamptz not null default now(),
-  gemessen_von   uuid        not null references public.profiles (id),
+  gemessen_von   uuid        references public.profiles (id) on delete set null,   -- remarque A.mig (08:00Z) : un profil supprimé ne fait pas tomber le verdict du chantier
   primary key (ziel_art, ziel_id)
 );
 alter table public.audit_probe_ablage enable row level security;
