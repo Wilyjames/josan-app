@@ -311,3 +311,10 @@
 - t-urgent : 367 pglite sur b5304310a3 → 4815 verts, 8 rouges neufs, 0 sortie. Bissections : t04 @076b4221b4 (3 rouges) → M1.ba-12 ; T38 @05dc5c7180 (audit_kette) → A.chef-uniques ; aus-01 levé ; c-eventlog n 92 → acte unique de fin.
 - Têtes attendues avant 19:30Z STRICT (sinon revert -m 1 déclaré + migration hors FILE) : t01 (ba-04), t06 (ba-02), t48 (ba-15), t08 (ba-13), t04 (ba-12), T38 (chef-uniques ; @2b557e28f1 REFUSÉE : migration neuve 431340 en collision avec l'express ketten-500 ; si T38 sort, R16 sort avant lui : 431100/431110/431120), NACH_32.push de 418520 (ba-12) et 402160 (reste-partiel).
 - À 19:31Z : liste des wagons sans tête → M2 ; A.mig calcule la VC ; M2 valide ; code FILE → t34-a. Gel ~20:00Z, GO ~21:30Z.
+
+## 19:45Z — 35 : reverts et rouges
+- 7 reverts -m 1 déclarés à 19:33Z (après la limite stricte de 19:30Z), ordre inverse du first-parent : R16, t08, t48, t01, t06, t04, T38. Tête d47264f93b, 39 migrations (V-B moins 418410, 418450, 418460, 418470, 418510, 431100, 431110, 431120). Manifeste et ETAT-CIBLE retirés par outil, seulement les clés de ces wagons.
+- ERREUR à moi : t06 (@97525b8d2e) et t48 (@b32f4dc35f) avaient posé des têtes à 19:23Z, que je n'ai pas vues, et t08 était innocent (bissection corrigée). Simulation de remontée : t08 PROPRE ; t06 encore rouge (n158 ⑦), t48 encore rouge (audit-schirm BautagebuchEintrag, k4-plus-inventar). Proposé à M2 : remonter t08 SEUL → FILE à 40.
+- Ligne de banc 429305 (OHNE_T04) revenue à c502, commit déclaré 41c74544b2. Tête poussée : 41c74544b2.
+- Rouges neufs attribués, limite 20:00Z : charte4b (dark-inline, reste-partiel) ; contraste-feuille (① css-403-405, reste-non-fait) ; wortlaut-459 (LN papier, A.chef-lib) ; s2-edge (T24, A.chef-lib) ; e2-stammdaten (t37b-m02) et k1676 (m3t2xT36), tous deux chez A.chef-uniques. befunde-03 et un-trou ④ : à rejouer après kette.sh. c-eventlog n 93 : acte unique de fin.
+- Gel réaliste vers 20:20Z.
