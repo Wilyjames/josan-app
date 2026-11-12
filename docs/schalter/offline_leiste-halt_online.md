@@ -30,5 +30,8 @@ update public.app_config set value = value || '{"offline_leiste:halt_online": "a
 update public.app_config set value = value - 'offline_leiste:halt_online' where key = 'read_from';
 
 ## Preuve par profil
-- Mitarbeiter (390 px), sonde off-c-01 : AUS ROUGE 3/3 (ci-dessus). EIN : passe demandée à M2.chef-preuves.
+- Mitarbeiter (390 px), sonde off-c-01 : AUS ROUGE 3/3 (ci-dessus). EIN : VERT 2/2 (M2.chef-preuves, 33b @ed6b4c7ad0 sans
+  patch, 10:51–10:55Z, sous piège, N = 0). sortieAEcran true : « Gespeichert, als ein anderes Konto angemeldet war — bitte
+  prüfen — Kraftstoff-Anfragen — Prüfen & senden / ✕ Verwerfen ». La demande reste garée jusqu'au geste (0 écriture seule).
+  Remarque de lecture : la même bande dit aussi « sie werden automatisch gesendet » au-dessus de « wartet auf dein OK ».
 - Banc unitaire existant : src/__tests__/urgence-2210-nichts-wartet-auf-ok.test.js (cite l'interrupteur).
