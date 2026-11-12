@@ -419,10 +419,10 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
     const prognoseAktiv = !!zeit || erloesOffen > 0 || restKosten > 0;
     const status = baustellenStatus({ marge: z.marge,
       prognoseMarge: prognoseAktiv ? prognose.marge : null,
-      datenQualitaet: qualitaet.prozent, regeln: R, lohnVorlaeufig: (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0) });   // ba-07 F7
+      datenQualitaet: qualitaet.prozent, regeln: R, lohnVorlaeufig: (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0) }); const lohnVorlaeufig = (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0);   // ba-07 F7
     const offen = offeneJeBaustelle.get(k) || { anzahl: 0, potenzial: 0 };
     return { ...z, status, prognose: prognoseAktiv ? prognose : null,
-      erloesOffen, qualitaet, potenzial: offen.potenzial, entscheidungenOffen: offen.anzahl };
+      erloesOffen, qualitaet, potenzial: offen.potenzial, entscheidungenOffen: offen.anzahl, lohnVorlaeufig };   // ba-07 F7 : la ligne porte le compte, l'alarme le lit
   });
   const rang = { rot: 0, orange: 1, unvollstaendig: 2, gruen: 3 };
   rows.sort((a, b) => (rang[a.status.stufe] - rang[b.status.stufe])
@@ -474,7 +474,7 @@ export function wirtschaftsAlarme({ rows = [], nichtZugeordnet = 0,
         text: `${r.baustelle}: ${euro(r.erloesOffen)} Erlöse noch nicht gesichert.` });
     if (r.qualitaet && r.qualitaet.prozent < R.qualitaetMin)
       alarme.push({ typ: "daten_unvollstaendig", baustelle: r.baustelle, prio: "info",
-        text: `${r.baustelle}: Datenqualität ${prozent(r.qualitaet.prozent)} — ${(r.qualitaet.fehlend || []).slice(0, 3).join(", ") || "Angaben fehlen"}.` });
+        text: `${r.baustelle}: Datenqualität ${prozent(r.qualitaet.prozent)} — ${(r.qualitaet.fehlend || []).slice(0, 3).join(", ") || "Angaben fehlen"}.` }); else if (r.lohnVorlaeufig > 0) alarme.push({ typ: "lohn_vorlaeufig", baustelle: r.baustelle, prio: "info", text: `${r.baustelle}: ${r.lohnVorlaeufig} Schichten nicht bestätigt — Lohn vorläufig.` });   // ba-07 F7 (rejeu M1) : un Lohn vorläufig alarme même quand la qualité reste au-dessus du seuil
   }
   if (nichtZugeordnet > 0)
     alarme.push({ typ: "nicht_zugeordnet", baustelle: null, prio: "wichtig",

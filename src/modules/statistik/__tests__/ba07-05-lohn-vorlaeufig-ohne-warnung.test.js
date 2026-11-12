@@ -46,3 +46,23 @@ describe("ba-07 F7 · le statut", () => {
     expect(row.status.provisorisch).toBe(true);
   });
 });
+
+import { wirtschaftsAlarme } from "../wirtschaft.js";
+describe("ba-07 F7 · rejeu M1 (12.11, 02:28Z) : la Wirtschafts-Alarme nomme le Lohn vorläufig", () => {
+  const z = { baustelle: "Karlsruhe Gbf", erloes: 3944.05, kosten: 0, marge: 100, gewinn: 3944.05, anzahl: 17 };
+  const lv = { text: "17 Schichten nicht bestätigt — Lohn vorläufig", gewicht: 6, lohnVorlaeufig: true, anzahl: 17 };
+  it("⑦ qualité 70 % (au-dessus du seuil) : l'alarme cite Karlsruhe et les 17 Schichten", () => {
+    const p = pilotUebersicht({ zeilen: [z], fehlendBy: { "karlsruhe gbf": [lv] } });
+    const a = wirtschaftsAlarme({ rows: p.rows });
+    const t = a.map((x) => x.text).join(" | ");
+    expect(t).toMatch(/Karlsruhe Gbf: 17 Schichten nicht bestätigt — Lohn vorläufig/);
+  });
+  it("⑧ sans Lohn vorläufig : aucune alarme de ce type ; qualité sous le seuil : une seule alarme pour la ligne", () => {
+    const p0 = pilotUebersicht({ zeilen: [z], fehlendBy: {} });
+    expect(wirtschaftsAlarme({ rows: p0.rows }).filter((x) => x.typ === "lohn_vorlaeufig")).toEqual([]);
+    const schwer = [lv, { text: "keine Erlöse erfasst — LN/Rechnung fehlt", gewicht: 6 }, { text: "x", gewicht: 6 }];
+    const p1 = pilotUebersicht({ zeilen: [z], fehlendBy: { "karlsruhe gbf": schwer } });
+    const a1 = wirtschaftsAlarme({ rows: p1.rows }).filter((x) => x.baustelle === "Karlsruhe Gbf" && (x.typ === "lohn_vorlaeufig" || x.typ === "daten_unvollstaendig"));
+    expect(a1.length).toBe(1);
+  });
+});
