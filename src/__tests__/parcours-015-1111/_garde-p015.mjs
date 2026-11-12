@@ -19,6 +19,9 @@
 //      n'existent pas. La production morte, elle, est toujours posée par le plugin : elle est permise.
 //  Banc de la garde (node, sans navigateur) : src/__tests__/parcours-015-1111/garde-p015.test.js.
 // ============================================================
+import fs from "node:fs";
+import path from "node:path";
+
 // Les constantes MORTES de scripts/lib/banc-ohne-prod.mjs, REPRISES ici (pas importées : ce module-là charge le
 // pilote du navigateur, et le filtre transitif marquerait la garde et son banc). Le banc de la garde vérifie, en
 // LISANT le texte de banc-ohne-prod.mjs, qu'elles sont identiques.
@@ -57,4 +60,28 @@ export function pruefen(env = process.env) {
 export function gardeP015(env = process.env) {
   const nein = pruefen(env);
   if (nein.length) throw new Error(`[garde p015] REFUS — ce banc navigateur ne tourne que sous lanceur-sur.sh, sans VITE_SUPABASE_* : ${nein.join(" ; ")}`);
+}
+
+// ============================================================
+//  TRAIN 36 (verdict M2 …rjeg, via M1 17:16Z) — LE BUILD DES DEUX BANCS : plus de « npx vite build ».
+//  viteBin(root) : ./node_modules/.bin/vite, après vérification qu'il est exécutable (équivalent de test -x) ;
+//  sinon REFUS (jamais npx : npx peut télécharger un paquet à côté du piège).
+//  bauUmgebung(env) : l'environnement du build enfant — les 11 proxys d'outils RETIRÉS, HTTPS_PROXY & co
+//  (le piège) GARDÉS, NODE_USE_ENV_PROXY=1 posé ; les VITE_SUPABASE_* que le banc passe lui-même (adresses
+//  mortes, faux hôte) sont gardées, le banc les ayant déjà filtrées du conteneur.
+// ============================================================
+export const WERKZEUG_ALLE = [...WERKZEUG, "ELECTRON_GET_USE_PROXY"];
+
+export function viteBin(root) {
+  const bin = path.join(root, "node_modules", ".bin", "vite");
+  try { fs.accessSync(bin, fs.constants.X_OK); } catch {
+    throw new Error(`[garde p015] REFUS — ${bin} absent ou non exécutable : pas de build (jamais npx)`);
+  }
+  return bin;
+}
+
+export function bauUmgebung(env) {
+  const aus = Object.fromEntries(Object.entries(env).filter(([k]) => !WERKZEUG_ALLE.includes(k)));
+  aus.NODE_USE_ENV_PROXY = "1";
+  return aus;
 }

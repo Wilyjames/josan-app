@@ -27,7 +27,7 @@ import { FAUX_URL, FAUX_KEY, istFalscheAdresse } from "../../../scripts/lib/banc
 import http from "node:http";
 import process from "node:process";
 import { execSync } from "node:child_process";
-import { gardeP015 } from "./_garde-p015.mjs";   // 12.11 · garde p099 (M1.ba-02) : sous lanceur-sur.sh seulement, sans VITE_SUPABASE_*
+import { gardeP015, viteBin, bauUmgebung } from "./_garde-p015.mjs";   // 12.11 · garde p099 (M1.ba-02) : sous lanceur-sur.sh seulement, sans VITE_SUPABASE_*
 
 const ROOT = process.cwd();
 const DIST = path.join(os.tmpdir(), "parcours-015-dist");
@@ -42,8 +42,8 @@ async function bauen() {
   if (fs.existsSync(path.join(DIST, "index.html")) && fs.existsSync(MARKE)) return;
   fs.rmSync(DIST, { recursive: true, force: true });
   // Même recette que la boot-bank (scripts/r33/boot-bank/bank.mjs) : un vite build hors du processus de banc.
-  execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
-    env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$|^VITE_SUPABASE_/.test(k))), VITE_SUPABASE_URL_PRODUKTION: FAUX_URL, VITE_SUPABASE_KEY_PRODUKTION: FAUX_KEY, VITE_SUPABASE_URL: FAUX_URL, VITE_SUPABASE_KEY: FAUX_KEY, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
+  execSync(`${JSON.stringify(viteBin(ROOT))} build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, {   // train 36 : vite LOCAL (test -x), plus de lanceur de paquets cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
+    env: bauUmgebung({ ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$|^VITE_SUPABASE_/.test(k))), VITE_SUPABASE_URL_PRODUKTION: FAUX_URL, VITE_SUPABASE_KEY_PRODUKTION: FAUX_KEY, VITE_SUPABASE_URL: FAUX_URL, VITE_SUPABASE_KEY: FAUX_KEY, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" }) });   // train 36 : proxys d'outils retirés, piège gardé, NODE_USE_ENV_PROXY=1
   fs.writeFileSync(MARKE, "bâti sans les VITE_SUPABASE_* du conteneur\n");
 }
 

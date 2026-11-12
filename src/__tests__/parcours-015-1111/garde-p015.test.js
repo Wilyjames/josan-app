@@ -13,7 +13,8 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { pruefen, gardeP015, NETZ, FAUX_URL, FAUX_KEY } from "./_garde-p015.mjs";
+import os from "node:os";
+import { pruefen, gardeP015, NETZ, FAUX_URL, FAUX_KEY, WERKZEUG_ALLE, viteBin, bauUmgebung } from "./_garde-p015.mjs";
 
 const PIEGE = "http://127.0.0.1:18999";
 const ECHT = "https://zzzzzzzzzzzzzzzzzzzz.supabase.co";            // inventé, de la forme d'un projet réel
@@ -89,13 +90,39 @@ describe("garde p015 · PLACE dans les deux bancs (texte lu, jamais importé)", 
   for (const f of ["tl-abwesenheiten-schirm", "tl-antraege-schirm"]) {
     it(`${f} : importe la garde, et l'appelle en PREMIÈRE ligne du beforeAll, avant le build et le navigateur`, () => {
       const t = fs.readFileSync(path.join(process.cwd(), "src/__tests__/parcours-015-1111", f + ".test.js"), "utf8");
-      expect(t).toMatch(/import \{ gardeP015 \} from "\.\/_garde-p015\.mjs";/);
+      expect(t).toMatch(/import \{ gardeP015(, viteBin, bauUmgebung)? \} from "\.\/_garde-p015\.mjs";/);   // train 36 : la garde porte aussi les aides du build
       const m = t.match(/beforeAll\(async \(\) => \{\n([^\n]*)\n/);
       expect(m && m[1].trim().startsWith("gardeP015();")).toBe(true);
       const i = t.indexOf("gardeP015();");
       expect(i).toBeLessThan(t.indexOf("await bauen();"));
       expect(i).toBeLessThan(t.indexOf("browser = await"));   // le lancement du navigateur
       expect(t.split("gardeP015();").length - 1).toBe(1);
+    });
+  }
+});
+
+describe("garde p015 · TRAIN 36 : le build des deux bancs, sans npx", () => {
+  it("viteBin : ./node_modules/.bin/vite exécutable est rendu ; absent → REFUS (jamais npx)", () => {
+    expect(viteBin(process.cwd())).toBe(path.join(process.cwd(), "node_modules", ".bin", "vite"));
+    const leer = fs.mkdtempSync(path.join(os.tmpdir(), "garde-p015-"));
+    try { expect(() => viteBin(leer)).toThrow(/\[garde p015\] REFUS/); } finally { fs.rmSync(leer, { recursive: true, force: true }); }
+  });
+  it("bauUmgebung : les 11 proxys d'outils retirés, les proxys du piège gardés, NODE_USE_ENV_PROXY=1", () => {
+    const ein = { ...Object.fromEntries(NETZ.map((k) => [k, "http://127.0.0.1:18999"])), NO_PROXY: "127.0.0.1",
+      ...Object.fromEntries(WERKZEUG_ALLE.map((k) => [k, "http://21.0.0.9:15004"])), VITE_SUPABASE_URL_STAGING: "https://bank.supabase.co", NODE_USE_ENV_PROXY: "0" };
+    const aus = bauUmgebung(ein);
+    expect(WERKZEUG_ALLE.length).toBe(11);
+    for (const k of WERKZEUG_ALLE) expect(aus[k], k).toBeUndefined();
+    for (const k of [...NETZ, "NO_PROXY"]) expect(aus[k], k).toBe(ein[k]);
+    expect(aus.NODE_USE_ENV_PROXY).toBe("1");
+    expect(aus.VITE_SUPABASE_URL_STAGING).toBe("https://bank.supabase.co");
+  });
+  for (const f of ["tl-abwesenheiten-schirm", "tl-antraege-schirm"]) {
+    it(`${f} : plus aucun npx ; le build passe par viteBin(ROOT) et bauUmgebung(…)`, () => {
+      const t = fs.readFileSync(path.join(process.cwd(), "src/__tests__/parcours-015-1111", f + ".test.js"), "utf8");
+      expect(t).not.toMatch(/\bnpx\b/);
+      expect(t).toContain("execSync(`${JSON.stringify(viteBin(ROOT))} build ");
+      expect(t).toContain("env: bauUmgebung({");
     });
   }
 });
