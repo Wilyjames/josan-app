@@ -36,7 +36,8 @@
 --  id, schluessel, gegenBelegId, status, verbrauchtVon und verteilt den Rest mit « ... » :
 --  er geht OHNE Änderung (Bank : Freigabe → zweiter Beleg geht durch).
 --
--- WIE : app_state_eigen_spec_von(text) (GELTENDE Fassung 20261029180600, einzige) wird
+-- WIE : app_state_eigen_spec_von(text) (GELTENDE Fassung 20261111422100 — Prod 33 :
+--  « case when s.spec ? 'einsatzleitung_ohne' … » über 20261029180600 ; einzige) wird
 --  GEPFROPFT (pg_get_functiondef + replace ; zwei Motive, je genau 1 Mal, sonst Abbruch ;
 --  Marke « 429410 ma_doppel_lesen » schon da → übersprungen ; Funktion fehlt → notice) :
 --  ihr Ergebnis geht durch kraftstoff_ma_doppel_spec. Alle Leser der Spec (Lesen,
@@ -53,10 +54,13 @@
 -- NICHT GEÄNDERT : app_state_eigen_spec, app_state_ma_schreibregel, Policies, Daten.
 -- REJOUABLE : ja. Fiche : docs/schalter/kraftstoff-ma-doppel-lesen.md
 -- ROLLBACK : sofort : update public.app_config set value = value - 'kraftstoff.ma_doppel_lesen' where key = 'read_from';
---   ganz : app_state_eigen_spec_von aus 20261029180600 neu einspielen, dann
+--   ganz : app_state_eigen_spec_von aus 20261111422100 neu einspielen, dann
 --   drop function if exists public.kraftstoff_ma_doppel_spec(text, jsonb);
 --   drop function if exists public.kraftstoff_ma_doppel_lesen_an();
 -- Bank : src/__tests__/zero-flotte-1111/w03-ma-doppel-lesen-pglite.test.js
+-- NEUFASSUNG 12.11.2026 (nicht gepostet) : Pfropfen auf den Körper von 20261111422100
+--  umgestellt (Motiv 1 war « select s.spec from public.app_state_eigen_spec s », in 422100
+--  0 Mal) ; Semantik gleich : das ganze Ergebnis von spec_von geht durch kraftstoff_ma_doppel_spec.
 -- =============================================================================
 
 create or replace function public.kraftstoff_ma_doppel_lesen_an()
@@ -111,10 +115,10 @@ declare
   v_marke constant text := '/* 429410 ma_doppel_lesen */';
   v_fn    constant text := 'public.app_state_eigen_spec_von(text)';
   v_motiv constant text[] := array[
-    'select s.spec from public.app_state_eigen_spec s',
+    'select case when s.spec ? ''einsatzleitung_ohne''',
     'limit 1;'];
   v_neu_t constant text[] := array[
-    'select public.kraftstoff_ma_doppel_spec(p_gk, (' || '/* 429410 ma_doppel_lesen */' || ' select s.spec from public.app_state_eigen_spec s',
+    'select public.kraftstoff_ma_doppel_spec(p_gk, (' || '/* 429410 ma_doppel_lesen */' || ' select case when s.spec ? ''einsatzleitung_ohne''',
     'limit 1));'];
   v_def text;
   v_n   int;

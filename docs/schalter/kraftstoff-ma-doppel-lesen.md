@@ -41,7 +41,7 @@ Niemand verliert etwas. Keine Daten eines anderen Mitarbeiters (Bank : Einträge
 - Nicht einschalten, bevor 20261111429410 liegt.
 - Ein : `update public.app_config set value = value || '{"kraftstoff.ma_doppel_lesen":"ein"}'::jsonb where key = 'read_from';`
 - Zurück sofort : `update public.app_config set value = value - 'kraftstoff.ma_doppel_lesen' where key = 'read_from';`
-- Ganz zurück : `app_state_eigen_spec_von` aus 20261029180600 neu einspielen ;
+- Ganz zurück : `app_state_eigen_spec_von` aus 20261111422100 neu einspielen ;
   `drop function public.kraftstoff_ma_doppel_spec(text, jsonb)`, `drop function public.kraftstoff_ma_doppel_lesen_an()`.
 
 ## Nicht hier
