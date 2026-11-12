@@ -1305,8 +1305,7 @@ const kv = {
       // était : le déduire après coup, c'est deviner. Le PV le porte donc
       // lui-même, à la seconde où il change la main.
       mitarbeiterIdVorher: fz.mitarbeiterId || null,
-      unterschriftId: p.unterschriftId, wer: clean(p.wer) || clean(p.maName),
-      fotoIds: [...new Set((Array.isArray(p.fotoIds) ? p.fotoIds : []).map((x) => clean(x)).filter(Boolean))].slice(0, 6),   // BA-05 terrain (12.11) : les photos de l'état (fotoAnhang.js)
+      unterschriftId: p.unterschriftId, wer: clean(p.wer) || clean(p.maName), fotoIds: [...new Set((Array.isArray(p.fotoIds) ? p.fotoIds : []).map((x) => clean(x)).filter(Boolean))].slice(0, 6),   // BA-05 terrain (12.11) : les photos de l'état (fotoAnhang.js) — sur la ligne de sa voisine : aucune ligne citée par le drehbuch du Gate Sweep ne bouge
       ts: new Date().toISOString() };
     // 03.11.2026 (Inhaber : « quand on fait l'Übergabe-Protokoll, la voiture
     // doit être automatiquement zugeordnet ») — CE GESTE N'ÉCRIT PLUS QUE LA
