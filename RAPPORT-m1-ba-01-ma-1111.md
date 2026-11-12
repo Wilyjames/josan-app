@@ -334,3 +334,17 @@ J'attends le 33a en prod : fusion dans les branches, puis rejeu vitest du pointe
 ## POINT D'ARRÊT (07:40Z)
 J'attends d'A le n° de migration et le porteur de backup.js, et de M1 le « 33a en prod » (@bcf6e6d236 ?).
 Ensuite : fusion, puis rejeu vitest (Ganze Woche, pointer hors ligne — LIB-1 —, Stunden, Vorschüsse).
+
+## §26 — T03 aligné sur concepts/T03.md (07:50Z)
+- Branche m1/t03-1112, même tête que m1/ba-01-unterkunft-probleme-1112 : @b38ad03b14.
+  - Sur la prod 33a : 0 derrière, 6 devant. merge-tree propre.
+- Interrupteur renommé `unterkunft:meldung_status`.
+- Statut `in_bearbeitung` ajouté (Übernehmen, commentaire), ce qui donne le cycle offen → in_bearbeitung → erledigt. Un banc de cycle complet a été ajouté, plus un banc d'écran.
+- Bancs : 166 fichiers, 1585 tests verts, sous le piège, 0 sortie.
+- ROUGES, à cause de la clé : backup-portee et r25-dichtigkeit. Il manque la clé dans src/lib/backup.js, dont le porteur est inconnu : question posée à A dans le RENDU …074916Z-5y2z, avec le numéro de migration définitif.
+
+## POINT D'ARRÊT (07:50Z)
+- T03 : j'attends d'A le porteur de backup.js et le numéro de migration. Le wagon reste bloqué tant qu'il est rouge.
+- En cours : T10 (Kaution, Schlüssel, Zustand bei Ein- und Auszug). Lire travail/concepts/T10.md. Branche m1/t10-1112, partie de la prod @bcf6e6d236.
+- À suivre : T42, puis nwSendetRef (branche séparée depuis la prod, wagon 34).
+- Avant chaque reprise : `rm -rf ./dist`.
