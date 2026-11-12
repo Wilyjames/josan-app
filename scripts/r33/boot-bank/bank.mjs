@@ -60,7 +60,8 @@ function gzGroesse(p) { if (GZ.has(p)) return GZ.get(p); let n = 0; try { const 
 if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
   console.error("vite build → " + DIST);
   execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
-    env: { ...process.env, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank",
+    env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$|^MODE$/.test(k))), NODE_ENV: "production",   // 12.11 : sous vitest (lanceur sondes-garde), le build ne doit pas hériter de NODE_ENV=test (280 assets > MAX_ASSETS, constat M2 p021) — la borne ne bouge pas
+      VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank",
       // M3 (12.11, règle …8eg9) : la machine porte les vraies clés PROD dans son environnement — jamais dans le build du banc.
       VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bidon", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_ANON_KEY: "bidon" } });
 }
