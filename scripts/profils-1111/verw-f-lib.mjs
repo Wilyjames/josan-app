@@ -10,7 +10,7 @@ export const ROLLEN = ["verwaltung", "material", "fuhrpark"];
 export const NAV = "nav.side-nav button, nav.side-nav a, .ma-nav button, nav.tabbar button";
 
 export async function sitzung(drole, breite, { touch = breite < 1000 } = {}) {
-  const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
   const ctx = await browser.newContext({ viewport: GROESSEN[breite], serviceWorkers: "block", hasTouch: touch, isMobile: breite < 500, locale: "de-DE", timezoneId: "Europe/Berlin" });
   const page = await ctx.newPage();
   const reqs = []; const fremd = []; const konsole = []; const fehler = [];
