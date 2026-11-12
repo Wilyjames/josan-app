@@ -223,6 +223,25 @@ le libellé d'origine : la sortie ne change pas de forme. `node --check` passe.
 
 ## 7. POINT D'ARRÊT (à jour — passation M2)
 
+### 7.0 POINT D'ARRÊT FINAL — 12.11, repris par M2 (compte M3 arrêté) : **FINI, RENDU fait**
+
+* **Tête** `m3/audit-admin-1111` @34c1b21510 (+ ce commit), 26 devant / 138 derrière prod @41e9dfc9f7,
+  merge-tree propre. Branche de MESURE : elle ne part pas en prod.
+* **Fait** (commits après le point ci-dessous, qui est gardé pour la trace) : audit complet
+  **4200/4200** cases (210 écrans/onglets/modales × 10 largeurs × 2 thèmes), 0 erreur, 0 manquante,
+  75 voiles mesurés, 4 écartés pour une raison mesurée (`bc72d333e4`) ; refonte du masqueur et de la
+  porte, 11 témoins (`5d449a41c9`) ; porte sur ses propres outils dans la chaîne (`e013181a10`) ;
+  remasquage final de `ma.json` et `gf.json` (`34c1b21510`). Les étapes 1 à 3 de « Prochaine étape »
+  ci-dessous sont faites ; l'étape 4 (RENDU) est faite par M2.
+* **Rejeu de reprise, sans navigateur** : `porte-deux-regimes.mjs` (la porte des JSON) code **0** sur
+  `admin.json`, `ma.json`, `gf.json` ; `porte.mjs --texte` code **0** sur ce RAPPORT et sur
+  `admin-RESUME.md` ; `porte.mjs --texte` code 0 sur chaque outil `scripts/m3-css/*.mjs` ;
+  `temoins-porte.mjs` : tous verts. (`porte.mjs` simple, régime TEXTE, refuse `admin.json` et `ma.json` :
+  c'est attendu, il n'exempte pas le vocabulaire des sélecteurs ; la porte des JSON est celle à deux régimes.)
+* **Reste, hors de ce poste** : `gf.json` garde 735 moignons et 156 sélecteurs abîmés (un fichier
+  déjà masqué ne se répare pas) : seule une remesure de `gf` en navigateur, donc par chef-preuves,
+  les ramène à 0. Les défauts de l'app relevés ici vont aux wagons de correction, pas à ce poste.
+
 **Branche** `m3/audit-admin-1111`, tête **48bf6c8bf8**, poussée.
 **Arbre d'audit** : worktree hors dépôt, tête **14d830855b** = `0b8175ce32 + PATCH-App.jsx`, qui
 contient la garde navigateur **@6dfaaf9adb** (GARDE-OK à chaque lancement).
