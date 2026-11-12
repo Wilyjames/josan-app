@@ -93,7 +93,9 @@ describe(`HOTFIX LN-PAPIER phase 2 · Baustellen-Postfach au téléphone (${LN_A
         z.ohne = { zeitraum: await zeitraum(page, "2027-03-01", "2027-03-05") };
         Object.assign(z.ohne, await hochladen(page, `LN-OHNE-PLANTAG-${LN_AN ? "an" : "aus"}-${drole}-${gname}`, seed));
         await postfach(page);
-        z.mit = { zeitraum: await zeitraum(page, null, null) };
+        // 18:3xZ : la période ne revient pas au défaut en rouvrant le Postfach (état gardé) : ④ pose EXPLICITEMENT une
+        // semaine avec jours au plan (KW46 2026), et exige le chip « 🎯 ≥1 Baustelle ».
+        z.mit = { zeitraum: await zeitraum(page, process.env.RNF_MIT_VON || "2026-11-09", process.env.RNF_MIT_BIS || "2026-11-15") };
         Object.assign(z.mit, await hochladen(page, `LN-MIT-PLANTAG-${LN_AN ? "an" : "aus"}-${drole}-${gname}`, seed + 20));
       }
       z.konsole = fehlerLog.slice(-6);
@@ -111,9 +113,12 @@ describe(`HOTFIX LN-PAPIER phase 2 · Baustellen-Postfach au téléphone (${LN_A
       if (LN_AN) {
         expect(o.some((x) => x.fundstelle.includes(`LN-OHNE-PLANTAG-an-${drole}-${gname}.pdf`)), "① AN : Papier-LN rangé, nom en .pdf").toBe(true);
         expect(o.reduce((s, x) => s + x.bildDaten, 0), "① AN : aucune donnée image").toBe(0);
+        expect(z.mit.zeitraum.chip || "", "④ témoin : la période a des jours au plan").not.toMatch(/🎯 0 /);
+        expect(z.mit.db.some((x) => x.fundstelle.includes(`LN-MIT-PLANTAG-an-${drole}-${gname}.pdf`)), "④ AN : le LN du Postfach est rangé en .pdf").toBe(true);
         expect(z.mit.db.reduce((s, x) => s + x.bildDaten, 0), "④ AN : aucune donnée image au Postfach").toBe(0);
       } else {
         expect(o, "① AUS : rien n'est écrit").toEqual([]);
+        expect(z.mit.zeitraum.chip || "", "④ témoin : la période a des jours au plan").not.toMatch(/🎯 0 /);   // AUS : relevé du rangement (comme c502)
       }
     }, 900000);
   }
