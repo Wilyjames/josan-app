@@ -45,14 +45,19 @@ begin
     raise notice '418530 : app_state_ma_schreibregel absente dans cette base — rien';
     return;
   end if;
-  -- la forme « schalter » doit exister (20261111429305), sinon la partie serait « unbekannte Regel »
+  -- ÉTAT MESURÉ (la prod) : la forme « schalter » (20261111429305) ET la partie nichtErhalten
+  -- d'A7 en forme « schalter » (20261111429310). Hors de cet état, ce fichier est INERTE (notice) :
+  -- sans la forme, la partie serait « unbekannte Regel » ; sans A7, rien n'est mesuré.
   select pg_get_functiondef(to_regprocedure('public.app_state_ma_pruefen(jsonb, jsonb, jsonb, text, text, jsonb)')) into v_pruef;
   if v_pruef is null or position('20261111429300 C1' in v_pruef) = 0 then
-    raise exception '418530 : la forme « schalter » (20261111429305) manque dans app_state_ma_pruefen' using errcode = 'P0001';
+    raise notice '418530 : la forme « schalter » (20261111429305) manque dans app_state_ma_pruefen — rien';
+    return;
   end if;
   select s.regel into v_regel from public.app_state_ma_schreibregel s where s.muster = 'state:material';
   if v_regel is null then
     raise notice '418530 : state:material sans règle MA dans cette base — rien';
+  elsif v_regel #>> '{teile,nichtErhalten,form}' is distinct from 'schalter' then
+    raise notice '418530 : state:material sans la partie A7 nichtErhalten (20261111429310) — état non mesuré, rien';
   elsif v_regel #> '{teile,verlustMeldungenMa}' = v_teil then
     null;   -- déjà posé
   elsif v_regel #> '{teile,verlustMeldungenMa}' is not null or v_regel -> 'rest' is distinct from '{"form":"gleich"}'::jsonb then
