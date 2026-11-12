@@ -1,0 +1,411 @@
+{
+ "taille": "390x844",
+ "ecrans": {
+  "chats": {
+   "vw": 390,
+   "vh": 844,
+   "debordePage": 0,
+   "hors": [],
+   "nHors": 0,
+   "champs": [
+    {
+     "el": "input",
+     "type": "search",
+     "px": 14,
+     "ok": false
+    }
+   ],
+   "champsPetits": 1,
+   "cibles": [],
+   "nCibles": 0,
+   "contrastes": [],
+   "nContrastes": 0,
+   "coupes": [
+    {
+     "el": "span.mx-einr-wort",
+     "sw": 118,
+     "cw": 1,
+     "ellipse": false
+    },
+    {
+     "el": "span",
+     "sw": 909,
+     "cw": 296,
+     "ellipse": true
+    }
+   ],
+   "nCoupes": 2,
+   "petits": 1,
+   "fixes": [
+    {
+     "el": "nav.mx-tabbar[anker=ma-tabbar]",
+     "pos": "fixed",
+     "haut": 784,
+     "bas": 844,
+     "pb": "1px",
+     "pt": "10px"
+    }
+   ],
+   "saisie": null,
+   "chemin": "/ma/chat"
+  },
+  "fuer-dich": {
+   "vw": 390,
+   "vh": 844,
+   "debordePage": 0,
+   "hors": [],
+   "nHors": 0,
+   "champs": [],
+   "champsPetits": 0,
+   "cibles": [],
+   "nCibles": 0,
+   "contrastes": [],
+   "nContrastes": 0,
+   "coupes": [
+    {
+     "el": "span.mx-einr-wort",
+     "sw": 118,
+     "cw": 1,
+     "ellipse": false
+    }
+   ],
+   "nCoupes": 1,
+   "petits": 1,
+   "fixes": [
+    {
+     "el": "nav.mx-tabbar[anker=ma-tabbar]",
+     "pos": "fixed",
+     "haut": 784,
+     "bas": 844,
+     "pb": "1px",
+     "pt": "10px"
+    }
+   ],
+   "saisie": null,
+   "chemin": "/ma/chat"
+  },
+  "archiviert": {
+   "vw": 390,
+   "vh": 844,
+   "debordePage": 0,
+   "hors": [],
+   "nHors": 0,
+   "champs": [],
+   "champsPetits": 0,
+   "cibles": [],
+   "nCibles": 0,
+   "contrastes": [
+    {
+     "el": "span",
+     "ratio": 4.29,
+     "seuil": 4.5,
+     "px": 14,
+     "couleur": "rgb(102, 119, 129)",
+     "fond": "rgb(245,246,246)",
+     "inactif": false
+    }
+   ],
+   "nContrastes": 1,
+   "coupes": [
+    {
+     "el": "span.mx-einr-wort",
+     "sw": 118,
+     "cw": 1,
+     "ellipse": false
+    }
+   ],
+   "nCoupes": 1,
+   "petits": 1,
+   "fixes": [
+    {
+     "el": "nav.mx-tabbar[anker=ma-tabbar]",
+     "pos": "fixed",
+     "haut": 784,
+     "bas": 844,
+     "pb": "1px",
+     "pt": "10px"
+    }
+   ],
+   "saisie": null,
+   "chemin": "/ma/chat"
+  },
+  "suche-getippt": {
+   "vw": 390,
+   "vh": 844,
+   "debordePage": 0,
+   "hors": [],
+   "nHors": 0,
+   "champs": [
+    {
+     "el": "input",
+     "type": "search",
+     "px": 14,
+     "ok": false
+    }
+   ],
+   "champsPetits": 1,
+   "cibles": [],
+   "nCibles": 0,
+   "contrastes": [],
+   "nContrastes": 0,
+   "coupes": [
+    {
+     "el": "span.mx-einr-wort",
+     "sw": 118,
+     "cw": 1,
+     "ellipse": false
+    }
+   ],
+   "nCoupes": 1,
+   "petits": 1,
+   "fixes": [
+    {
+     "el": "nav.mx-tabbar[anker=ma-tabbar]",
+     "pos": "fixed",
+     "haut": 784,
+     "bas": 844,
+     "pb": "1px",
+     "pt": "10px"
+    }
+   ],
+   "saisie": null,
+   "chemin": "/ma/chat"
+  },
+  "fil-disposition": {
+   "vw": 390,
+   "vh": 844,
+   "debordePage": 0,
+   "hors": [],
+   "nHors": 0,
+   "champs": [
+    {
+     "el": "input",
+     "type": "text",
+     "px": 16,
+     "ok": true
+    }
+   ],
+   "champsPetits": 0,
+   "cibles": [],
+   "nCibles": 0,
+   "contrastes": [],
+   "nContrastes": 0,
+   "coupes": [],
+   "nCoupes": 0,
+   "petits": 3,
+   "fixes": [
+    {
+     "el": "nav.mx-tabbar[anker=ma-tabbar]",
+     "pos": "fixed",
+     "haut": 784,
+     "bas": 844,
+     "pb": "1px",
+     "pt": "10px"
+    }
+   ],
+   "saisie": null,
+   "chemin": "/ma/chat"
+  },
+  "fil-fuhrpark": {
+   "vw": 390,
+   "vh": 844,
+   "debordePage": 0,
+   "hors": [],
+   "nHors": 0,
+   "champs": [
+    {
+     "el": "input",
+     "type": "text",
+     "px": 16,
+     "ok": true
+    }
+   ],
+   "champsPetits": 0,
+   "cibles": [],
+   "nCibles": 0,
+   "contrastes": [],
+   "nContrastes": 0,
+   "coupes": [],
+   "nCoupes": 0,
+   "petits": 1,
+   "fixes": [
+    {
+     "el": "nav.mx-tabbar[anker=ma-tabbar]",
+     "pos": "fixed",
+     "haut": 784,
+     "bas": 844,
+     "pb": "1px",
+     "pt": "10px"
+    }
+   ],
+   "saisie": null,
+   "chemin": "/ma/chat"
+  },
+  "alle-mitarbeiter": {
+   "vw": 390,
+   "vh": 844,
+   "debordePage": 0,
+   "hors": [],
+   "nHors": 0,
+   "champs": [
+    {
+     "el": "input[anker=alle-text]",
+     "type": "text",
+     "px": 16,
+     "ok": true
+    }
+   ],
+   "champsPetits": 0,
+   "cibles": [],
+   "nCibles": 0,
+   "contrastes": [],
+   "nContrastes": 0,
+   "coupes": [],
+   "nCoupes": 0,
+   "petits": 1,
+   "fixes": [
+    {
+     "el": "nav.mx-tabbar[anker=ma-tabbar]",
+     "pos": "fixed",
+     "haut": 784,
+     "bas": 844,
+     "pb": "1px",
+     "pt": "10px"
+    }
+   ],
+   "saisie": null,
+   "chemin": "/ma/chat"
+  },
+  "antrag-wartet": {
+   "vw": 390,
+   "vh": 844,
+   "debordePage": 0,
+   "hors": [],
+   "nHors": 0,
+   "champs": [],
+   "champsPetits": 0,
+   "cibles": [],
+   "nCibles": 0,
+   "contrastes": [],
+   "nContrastes": 0,
+   "coupes": [
+    {
+     "el": "span.mx-einr-wort",
+     "sw": 118,
+     "cw": 1,
+     "ellipse": false
+    }
+   ],
+   "nCoupes": 1,
+   "petits": 1,
+   "fixes": [
+    {
+     "el": "nav.mx-tabbar[anker=ma-tabbar]",
+     "pos": "fixed",
+     "haut": 784,
+     "bas": 844,
+     "pb": "1px",
+     "pt": "10px"
+    }
+   ],
+   "saisie": null,
+   "chemin": "/ma/chat"
+  },
+  "antraege-belege": {
+   "vw": 390,
+   "vh": 844,
+   "debordePage": 0,
+   "hors": [],
+   "nHors": 0,
+   "champs": [
+    {
+     "el": "input",
+     "type": "search",
+     "px": 14,
+     "ok": false
+    }
+   ],
+   "champsPetits": 1,
+   "cibles": [],
+   "nCibles": 0,
+   "contrastes": [],
+   "nContrastes": 0,
+   "coupes": [
+    {
+     "el": "span.mx-einr-wort",
+     "sw": 118,
+     "cw": 1,
+     "ellipse": false
+    },
+    {
+     "el": "span",
+     "sw": 909,
+     "cw": 296,
+     "ellipse": true
+    }
+   ],
+   "nCoupes": 2,
+   "petits": 1,
+   "fixes": [
+    {
+     "el": "nav.mx-tabbar[anker=ma-tabbar]",
+     "pos": "fixed",
+     "haut": 784,
+     "bas": 844,
+     "pb": "1px",
+     "pt": "10px"
+    }
+   ],
+   "saisie": null,
+   "chemin": "/ma/chat"
+  },
+  "neuer-chat": {
+   "vw": 390,
+   "vh": 844,
+   "debordePage": 0,
+   "hors": [],
+   "nHors": 0,
+   "champs": [
+    {
+     "el": "input",
+     "type": "search",
+     "px": 14,
+     "ok": false
+    }
+   ],
+   "champsPetits": 1,
+   "cibles": [],
+   "nCibles": 0,
+   "contrastes": [],
+   "nContrastes": 0,
+   "coupes": [
+    {
+     "el": "span.mx-einr-wort",
+     "sw": 118,
+     "cw": 1,
+     "ellipse": false
+    },
+    {
+     "el": "span",
+     "sw": 909,
+     "cw": 296,
+     "ellipse": true
+    }
+   ],
+   "nCoupes": 2,
+   "petits": 1,
+   "fixes": [
+    {
+     "el": "nav.mx-tabbar[anker=ma-tabbar]",
+     "pos": "fixed",
+     "haut": 784,
+     "bas": 844,
+     "pb": "1px",
+     "pt": "10px"
+    }
+   ],
+   "saisie": null,
+   "chemin": "/ma/chat"
+  }
+ }
+}
