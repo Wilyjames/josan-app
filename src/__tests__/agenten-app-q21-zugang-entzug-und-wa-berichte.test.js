@@ -28,9 +28,10 @@ import traverseModule from "@babel/traverse";
 import { rechtEntzogenNotif } from "../modules/notifications/ereignisse.js";
 import { clean } from "../lib/format.js";
 import { tt } from "../i18n.js";
+import { quelle, quellen } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const traverse = traverseModule.default || traverseModule;
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 // ------------------------------------------------------------
 //  Q21 · LA PORTEE — LE COMPTE DESACTIVE ET LE COMPTE SUPPRIME PARLENT
@@ -151,10 +152,9 @@ describe("Q21 · desactiver et supprimer un compte previennent la personne", () 
  *  regex : un nom de variable (`altRegelHinweis`, `wochenMonatsAnteile`)
  *  n'est pas du texte, et ne doit pas etre compte comme tel. */
 function rohtexteVon(name) {
-  const ast = parse(APP, { sourceType: "module", plugins: ["jsx"] });
   const stuecke = [];
   let gefunden = false;
-  traverse(ast, {
+  for (const text of quellen()) traverse(parse(text, { sourceType: "module", plugins: ["jsx"] }), {   // T36 : App.jsx puis chaque écran sorti, parsés à part
     VariableDeclarator(p) {
       if (p.node.id.type !== "Identifier" || p.node.id.name !== name) return;
       gefunden = true;

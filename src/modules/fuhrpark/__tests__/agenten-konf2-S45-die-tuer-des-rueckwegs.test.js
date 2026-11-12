@@ -67,9 +67,10 @@ import {
   fuehrerscheinSperre, fuehrerscheinStatus, fuehrerscheinSperrText,
   fuehrerscheinSperrTeile, fuehrerscheinSperrGrund, FS_SEIT_WORT,
 } from "../logic.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const BEREICH = readFileSync(new URL("../components/FuhrparkBereich.jsx", import.meta.url), "utf8");
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 // Le sol du scénario, préfixé P-KETTE : personne de réel n'est acteur ici, et
 // rien de tout cela ne quitte la mémoire du test.

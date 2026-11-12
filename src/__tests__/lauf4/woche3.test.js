@@ -24,6 +24,7 @@ import { tmpdir } from "node:os";
 import { liesDrehbuch, DREHBUCH_DIR, PROFILE, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { torOrtPruefen, signierteNamen, definitionsZeile } from "../../../scripts/v10/lauf4/torort.mjs";
 import { codeAnker, ankerHerkunft, ankerPruefen } from "../../../scripts/v10/lauf4/code-anker.mjs";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const WOCHE3_TAGE = ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16"];
 const WERKTAGE_WOCHE3 = ["2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16"];
@@ -248,7 +249,7 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     expect(kommentar, "le module NOMME l'écrivain signé dans un commentaire").toBeGreaterThan(0);
     const wurzel = GESTEN.find((g) => g.id === "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3");
     expect(wurzel.tor).toBe("stammdaten.neuerMitarbeiterMitSpur");
-    const app = readFileSync(join(RACINE, "src/legacy/App.jsx"), "utf8").split("\n");
+    const app = quelle().split("\n");
     const defZeile = app.findIndex((l) => /const mutiereStammdaten=/.test(l)) + 1;
     expect(defZeile).toBeGreaterThan(0);
     const probe = (torOrt, tor = wurzel.tor) => torOrtPruefen({ id: "probe", tor, torOrt }, signiert);

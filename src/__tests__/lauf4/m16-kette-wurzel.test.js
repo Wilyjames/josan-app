@@ -41,6 +41,7 @@ import { stammdatenLesen } from "../../lib/lohnsaetze.js";
 import { neueFicheSperre } from "../../modules/verwaltung/neueFiche.js";
 import * as anlage from "../../modules/verwaltung/mitarbeiterAnlegen.js";
 import { DATENSATZ, maVon } from "../vt2609/welt/welt.js";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const RACINE_ID = "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3";
 const TUER = "src/modules/verwaltung/mitarbeiterAnlegen.js";
@@ -53,7 +54,7 @@ describe("LAUF 4 · M16 · ① la porte de l'embauche existe, même comportement
     expect(typeof anlage.neuerMitarbeiterMitSpur).toBe("function");
     expect(typeof anlage.mitarbeiterAnlegen).toBe("function");
     expect(anlage.stammdaten.neuerMitarbeiterMitSpur).toBe(anlage.mitarbeiterAnlegen);
-    const app = lire("src/legacy/App.jsx");
+    const app = quelle();
     expect(app).toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
     expect(app).toMatch(/const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis/);
     expect(app).not.toMatch(/const m=\{id:uid\(\),name:"Neuer Mitarbeiter"/);

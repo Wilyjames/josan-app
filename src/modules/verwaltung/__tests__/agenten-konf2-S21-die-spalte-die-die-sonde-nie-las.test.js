@@ -69,8 +69,9 @@ import {
 } from "../../../../scripts/v10/schirm/proben/_s21-stammdaten-lesen.mjs";
 import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../mitarbeiterAnlegen.js";
 import { standardFunktion } from "../../../lib/funktionen.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const ANLEGEN = readFileSync(new URL("../mitarbeiterAnlegen.js", import.meta.url), "utf8");
 
 // FEHLER 82 / B1 (31.10.2026) — un extrait borne par deux reperes. Si un

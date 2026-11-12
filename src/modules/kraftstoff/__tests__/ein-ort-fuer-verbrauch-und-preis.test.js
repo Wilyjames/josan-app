@@ -10,8 +10,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(fileURLToPath(new URL("../../../legacy/App.jsx", import.meta.url)), "utf8");
+const APP = quelle();
 const zeileVon = (i) => APP.slice(0, i).split("\n").length;
 const fn = (name) => { const a = APP.indexOf(`function ${name}(`); return [zeileVon(a), zeileVon(APP.indexOf("\nfunction ", a + 10))]; };
 

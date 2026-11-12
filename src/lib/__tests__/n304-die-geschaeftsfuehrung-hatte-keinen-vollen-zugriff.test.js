@@ -56,8 +56,9 @@ import {
 } from "../../modules/material/logic.js";
 import { notificationsRepository, _resetDemo as resetNotifications } from "../../modules/notifications/repository.js";
 import { DISPO_ALLOW, DROLE_DESC, dispoName, istAdmin } from "../roles.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const VERFOLGUNG = readFileSync(
   new URL("../../modules/material/components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
 

@@ -4,8 +4,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { zielStundenNormal } from "../../modules/stammdaten/stammSchirm.js";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
+const APP = quelle().split("\n");
 const z = APP.filter((l) => l.includes('{tt("Ziel-Stunden/Woche (Auslastung)")}<StammTextFeld'));
 
 describe("u-app1-d · P049-F2 — Ziel-Stunden lit la virgule", () => {

@@ -10,8 +10,9 @@
 import { describe, expect, it } from "vitest";
 import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import { readFileSync } from "node:fs";
+import { quelle } from "../../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 describe("S022-1 · une ecriture refusee ne laisse plus de traces d un changement qui n a pas eu lieu", () => {
   it("upd attend son ecriture", () => {

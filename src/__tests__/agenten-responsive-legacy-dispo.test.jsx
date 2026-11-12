@@ -38,9 +38,10 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const APP = path.resolve(process.cwd(), "src/legacy/App.jsx");
-const SRC = fs.readFileSync(APP, "utf8");
+const SRC = quelle();
 
 // Les onze vues confiees a ce couloir, plus les deux fonctions filles du
 // Wochenplan (la mosaique et les jours) qui vivent a cote de PlanEdit.

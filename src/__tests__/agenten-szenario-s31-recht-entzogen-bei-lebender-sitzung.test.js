@@ -28,8 +28,9 @@ import { readFileSync } from "node:fs";
 import {
   SCHREIB_BEREICHE, DISPO_PLAN_SCHREIBT,
   schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, BETRIEBSREGELN_ROLLEN } from "../lib/roles.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 // Le magasin d'overrides du scénario — en mémoire, jamais la base.
 const OHNE = null;

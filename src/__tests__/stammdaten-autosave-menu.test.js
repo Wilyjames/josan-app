@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const CSS = readFileSync(new URL("../styles.js", import.meta.url), "utf8");
 const OFFLINE = readFileSync(new URL("../components/OfflineLeiste.jsx", import.meta.url), "utf8");
 

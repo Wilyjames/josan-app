@@ -33,10 +33,11 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { logEreignis, verlaufListe } from "../../../lib/verlauf.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const LB = readFileSync(new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
 const KOND = LB.slice(LB.indexOf("function KonditionenTab("), LB.indexOf("export default function LohnBereich"));
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const ZUS = APP.slice(APP.indexOf("function ZuschlagConfig("), APP.indexOf("function printEinsatzplan("));
 const STAMM = APP.slice(APP.indexOf("function Stammdaten("), APP.indexOf("function MaGrosseWarnung("));
 

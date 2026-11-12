@@ -32,9 +32,10 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 import { DISPO_ALLOW } from "../lib/roles.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const APP = readFileSync(join(RACINE, "legacy", "App.jsx"), "utf8");
+const APP = quelle();
 
 /** Le texte sans ses commentaires : un banc qui casse quand on documente
  *  apprend à ne plus documenter. */

@@ -17,11 +17,12 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, rmSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 const WACHE = join(ROOT, "scripts/datenschutz/prod-sicherungen.mjs");
 const HOOK = join(ROOT, "scripts/githooks/pre-commit");
-const APP = readFileSync(join(ROOT, "src/legacy/App.jsx"), "utf8");
+const APP = quelle();
 const lade = () => import("../../../scripts/datenschutz/prod-sicherungen.mjs");
 
 const FAKE_SICHERUNG = JSON.stringify({ am: "2026-11-01T10:00:00.000Z", welt: "prod", key: "app:stammdaten", version: 1,

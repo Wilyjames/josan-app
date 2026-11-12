@@ -24,11 +24,12 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const src = (p) => readFileSync(join(ICI, "..", p), "utf8");
 
-const APP = src("legacy/App.jsx");
+const APP = quelle();
 const AUTH = src("AuthGate.jsx");
 const GS = src("components/GlobalSearch.jsx");
 const MS = src("components/MaSearch.jsx");

@@ -55,8 +55,9 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
+const APP = quelle();
 
 describe("STAMM-REFUS-MUET · la coque ne jette plus la reponse de la porte", () => {
   it("① `mutiereStammdaten` REGARDE ce que la porte repond", () => {

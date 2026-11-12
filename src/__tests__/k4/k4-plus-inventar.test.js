@@ -25,6 +25,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const WURZEL = path.resolve(new URL("../..", import.meta.url).pathname);
 const MUSTER = [/tt\("\+ ([^"]+)"\)/g, /＋ ?\{tt\("([^"]+)"\)\}/g, /"＋ " \+ tt\("([^"]+)"\)/g, /\{I\.plus\}<span>\{tt\("([^"]+)"\)\}/g,
@@ -125,7 +126,7 @@ describe("K4-PLUS · Inventar der « + … »-Gesten", () => {
     expect(weg).toEqual([]);
   });
   it("die Schutzklassen SPERRE stehen im Code", () => {
-    const app = fs.readFileSync(path.join(WURZEL, "legacy/App.jsx"), "utf8");
+    const app = quelle();
     for (const s of ['doppelklick.frei("addB:"', 'const dk="addForDay:"', 'const dk="mat:"', 'doppelklick.frei("zuschlag-regel")'])
       expect(app, s).toContain(s);
   });
