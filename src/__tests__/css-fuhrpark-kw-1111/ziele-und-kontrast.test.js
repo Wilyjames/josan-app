@@ -5,7 +5,7 @@
 //  Remesuré sur la prod a6d314d568 : les trois textes coupés (Offen/bestellt, 3/5 gedeckt, Versicherung) sont
 //  déjà corrigés par le hotfix. Restent, rouges sur a6d314d568 : « überfällig » 2,45:1 en sombre (Aufgaben),
 //  🗑 12×44 et « Suche » 34 px (Datencenter, 768/820), flèches du mois 34×44 (Lohn auto, 768/820).
-//  Correctif : datencenter/datencenterZiele.css, lohn/lohnAutoZiele.css, TodoEcke.jsx (--st-gefahr).
+//  Correctif : datencenter/datencenterZieleStil.js, lohn/lohnAutoZiele.css, TodoEcke.jsx (--st-gefahr).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
