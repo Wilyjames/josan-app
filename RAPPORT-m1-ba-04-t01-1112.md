@@ -13,11 +13,11 @@ Interrupteur `read_from["ma:arbeitsunfall"] = "an"`, ABSENT = AUS : l'app d'aujo
 | Rien de médical aux autres profils | table `arbeitsunfaelle` : RLS sans policy, tout révoqué, 4 RPC SECURITY DEFINER ; droit neuf `lesen.verbandbuch` (administrator, geschaeftsfuehrung, verwaltung, lohn) |
 | Cloche immédiate Verwaltung + Dispo ; Verlauf | `dispo:verwaltung` et `dispo:einsatzleiter` ; `arbeitsunfall_gemeldet` au Verlauf — nom, Baustelle, heure SEULEMENT (ni corps, ni hergang, ni AU) |
 
-## Migration 20261111418300 — À RELIRE PAR A.mig, à poser par A (staging avant prod)
+## Migration 20261112418460 — À RELIRE PAR A.mig, à poser par A (staging avant prod)
 - `public.arbeitsunfaelle` (+ classe `betrieb` dans tabellen_klassen, DANS la même migration) ; jamais de DELETE : `archiviert_am`.
 - `rechte_katalog` + `role_permissions` : `lesen.verbandbuch`, semis au premier passage. AUCUN droit retiré (banc ⑦).
 - RPC : `arbeitsunfall_melden` (MA actif, SA fiche, idempotent par id, futur refusé), `arbeitsunfall_krank_verknuepfen` (SA ligne), `arbeitsunfaelle_eigene` (les siennes), `verbandbuch_lesen` (lesen.verbandbuch).
-- Manifeste : `ausstehend["20261111418300"]` (40 objets).
+- Manifeste : `ausstehend["20261112418460"]` (40 objets).
 
 ## Bancs (concept T01)
 - `src/modules/arbeitsunfall/__tests__/t01-arbeitsunfall-pglite.test.js` (serveur, 7) : déclaration complète enregistrée ; Baustelle passée acceptée, futur et champ manquant refusés ; un autre MA ne la lit pas (liste, registre, table, lien, id d'autrui) ; Verwaltung et Lohn lisent, Teamleiter / Einsatzleitung / MA : 42501 ; idempotence ; classe, droits, aucune policy. ROUGE sans la migration, VERT avec.
