@@ -12,7 +12,7 @@
 //   ② AUS (défaut) : comme la prod — un invoke de « assistent-ki » par
 //     question, corps pseudonymisé, les noms reviennent dans la phrase ;
 //   ③ source, tout src/ : « assistent-ki » n'est appelé que par ki.js ;
-//     chaque `ki=` donné à AssistentFrage dans App.jsx est kiUmschreiben (la
+//     chaque `ki=` donné à AssistentFrage(Spaet) dans App.jsx est kiUmschreiben (la
 //     garde vaut donc pour tous les écrans, sans PATCH de App.jsx).
 //  Le profil ne change pas la garde (elle ne lit que l'interrupteur) : la
 //  boucle des 16 le PROUVE au lieu de le supposer.
@@ -110,7 +110,8 @@ describe("SMART · CH13 — source, tout src/", () => {
 
   it("App.jsx : chaque `ki=` d'AssistentFrage est kiUmschreiben (la garde couvre tous les écrans)", () => {
     const app = fs.readFileSync(path.join(SRC, "legacy/App.jsx"), "utf8");
-    const werte = [...app.matchAll(/<AssistentFrage\b[^>]*?\bki=\{([^}]*)\}/g)].map((m) => m[1].trim());
+    // 12.11 (ordre M2 16:20Z) : le 34 a mis <AssistentFrageSpaet> dans la Dispo ; elle transmet ki (smart-f2) → elle compte aussi.
+    const werte = [...app.matchAll(/<AssistentFrage(?:Spaet)?\b[^>]*?\bki=\{([^}]*)\}/g)].map((m) => m[1].trim());
     expect(werte.length).toBeGreaterThanOrEqual(4);
     expect(new Set(werte)).toEqual(new Set(["kiUmschreiben"]));
   });
