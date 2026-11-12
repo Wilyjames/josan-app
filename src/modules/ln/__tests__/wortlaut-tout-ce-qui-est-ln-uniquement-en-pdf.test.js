@@ -57,8 +57,11 @@ describe("ⓐ `lnSelbstHochladen` — le depot du LN-Manager est en PDF, lui aus
     const i = MGMT_VUE.indexOf("<input ref={fileInput} type=\"file\"");
     expect(i, "l input du depot direct existe toujours").toBeGreaterThan(0);
     const ligne = MGMT_VUE.slice(i, MGMT_VUE.indexOf("/>", i));
-    expect(ligne, "plus d `image/*` dans le selecteur du LN-Manager").not.toContain("image/*");
-    expect(ligne).toContain("accept={PDF_ACCEPT}");
+    // RÉÉCRITURE DÉCLARÉE (HOTFIX LN-PAPIER 12.11, propriétaire via M2 16:33Z ① : « photo acceptée, CONVERTIE EN PDF
+    // à la source : le stockage reste que du PDF »). Avant : « plus d `image/*` » sans condition. Maintenant : l'image
+    // n'est offerte QUE sous AN de ln:vorbereitet_nur_auf_wunsch ; sous AUS, le sélecteur est PDF_ACCEPT seul.
+    expect(ligne, "l `image/*` n'existe que sous AN (lnVorbereitetNurAufWunsch)").toMatch(/accept=\{lnVorbereitetNurAufWunsch\(\) \? "image\/\*[^"]*" \+ PDF_ACCEPT : PDF_ACCEPT\}/);
+    expect(ligne).toContain(": PDF_ACCEPT}");
     expect(MGMT_VUE, "l autorite est importee").toContain("PDF_ACCEPT");
   });
 
@@ -134,7 +137,8 @@ describe("ⓒ les QUATRE depots de Leistungsnachweis lisent la MEME autorite", (
       const fenster = ancre.startsWith("data-anker")
         ? src.slice(src.lastIndexOf("<input", i), i)
         : src.slice(i, src.indexOf("/>", i));
-      expect(fenster, `${nom} : son \`accept\` propose encore l image`).not.toContain("image/*");
+      // RÉÉCRITURE DÉCLARÉE (HOTFIX LN-PAPIER 12.11) : le LN-Management offre l'image sous AN seulement (convertie en PDF à la source, lib/lnPapier.js) ; les trois autres restent PDF seul.
+      if (nom === "LnManagementView") expect(fenster, `${nom} : l image seulement sous AN`).toMatch(/lnVorbereitetNurAufWunsch\(\) \? "image\/\*/); else expect(fenster, `${nom} : son \`accept\` propose encore l image`).not.toContain("image/*");
       expect(fenster, `${nom} : son \`accept\` vient de l autorite`).toContain("PDF_ACCEPT");
     }
   });

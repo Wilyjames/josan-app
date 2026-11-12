@@ -69,3 +69,38 @@ export function lnPapierErhaltenDarf() {
   if (!lnVorbereitetNurAufWunsch()) return false;
   try { const w = torWache("ln"); return !((w.still ? w.still("alsErhalten") : w("alsErhalten")) || null); } catch { return false; }
 }
+
+// ------------------------------------------------------------
+//  (b') LE CHOIX DU LN-MANAGER, PAR SCHICHT (propriétaire 12.11, 2e précision :
+//  « le LN-manager doit avoir un écran pour choisir le LN qui va sur ce
+//  Schicht : soit le vorbereitet, soit le papier »). Le lnb n'écrit pas le
+//  plan : son choix vit dans SON magasin, state:ln, sous `<tag>|<bi>|lnart`
+//  (même forme que `<tag>|<bi>|box` : jamais un index de jour, inerte pour les
+//  lecteurs de jours). Ordre : le choix du LN-Manager, sinon la commande du
+//  Kasten (`block.nachweis.vorbereitet`, KastenAuftrag), sinon PAPIER.
+// ------------------------------------------------------------
+import { darfSchreiben } from "./roles.js";
+export const LN_ART = Object.freeze({ VORBEREITET: "vorbereitet", PAPIER: "papier" });
+export const lnArtKey = (tag, bi) => `${tag}|${bi}|lnart`;
+export const istLnArtKey = (k) => /\|lnart$/.test(String(k || ""));
+/** La carte `{ "<tag>|<bi>": "vorbereitet"|"papier" }` lue dans state:ln. */
+export function lnArtKarteAus(lnState) {
+  const karte = {};
+  for (const [k, v] of Object.entries(lnState || {})) {
+    if (!istLnArtKey(k) || !v) continue;
+    const art = v.art;
+    if (art === LN_ART.VORBEREITET || art === LN_ART.PAPIER) karte[k.slice(0, -"|lnart".length)] = art;
+  }
+  return karte;
+}
+/** Le LN d'un Schicht (Kasten `bi` de la semaine `tag`) : "vorbereitet" ou "papier". */
+export function lnArtWirksam({ karte = null, tag, bi, nachweis = null } = {}) {
+  const v = karte && karte[`${tag}|${bi}`];
+  if (v === LN_ART.VORBEREITET || v === LN_ART.PAPIER) return v;
+  return nachweis && nachweis.vorbereitet === true ? LN_ART.VORBEREITET : LN_ART.PAPIER;
+}
+/** Qui peut déposer le LN papier et choisir le LN d'un Schicht : sous AN, qui écrit le LN (lnb, master, chefin). */
+export function lnPapierDarf(drole) {
+  if (!lnVorbereitetNurAufWunsch()) return false;
+  try { return darfSchreiben("ln", drole) === true; } catch { return false; }
+}

@@ -146,7 +146,7 @@ export function planAbleiten(data, gruppe) {
   out.vorgabe = g ? g.kp.vorgabe : null;
   out.offen = g ? g.offen.map((o) => o.feld) : [];
   for (const u of fassung.uebersprungen) if (u !== "kein_kasten") out.uebersprungen.push(u);
-  if (lnPapierGilt(weeks, gruppe)) out.uebersprungen.push("ln_papier"); else for (const v of fassung.vorbereitungen) out.ln.push(v);   // HOTFIX LN-PAPIER 12.11 (propriétaire, sous AN de ln:vorbereitet_nur_auf_wunsch) : sans « LN vorbereitet » commandé au Kasten, le papier fait foi — aucun LN préparé ni rangé ; la Checkliste reste (fin de fichier)
+  if (lnPapierGilt(weeks, gruppe, data && data.lnArtKarte)) out.uebersprungen.push("ln_papier"); else for (const v of fassung.vorbereitungen) out.ln.push(v);   // HOTFIX LN-PAPIER 12.11 (propriétaire, sous AN de ln:vorbereitet_nur_auf_wunsch) : sans « LN vorbereitet » commandé au Kasten, le papier fait foi — aucun LN préparé ni rangé ; la Checkliste reste (fin de fichier)
   const anrs = Array.isArray(bund.anrs) ? bund.anrs : [];
   // ---- la Checkliste : UNE A-Nummer par fiche (Wortlaut 246). Sans
   //      A-Nummer elle naît avec son manque écrit ; à plusieurs, une par
@@ -187,7 +187,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     gehalten: 0 };
   if (!ablage || typeof ablage.nachfuehren !== "function") return { ...bilanz, nichtGemessen: true };
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
-  if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true };
+  if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true }; const lnArtKarte = await lnArtKarteLesen();   // HOTFIX LN-PAPIER (AN) : une lecture par passage
   const zaehle = (ziel, r, was) => {
     if (!r || r.refus) { ziel.refus.push({ was, code: r && r.refus ? r.refus.code || "refus" : "keine_antwort" }); return; }
     if (r.art === "unveraendert") { ziel.unveraendert += 1; if (r.gehalten) bilanz.gehalten += 1; }
@@ -261,7 +261,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
   };
   for (const gruppe of checklisteGrappen({ weeks })) { await kurzAtmen();   // PERF 03.11 : entre deux grappes, la main revient à l'écran (une macro-tâche dès qu'un morceau dépasse 12 ms)
     bilanz.grappen += 1;
-    const ab = planAbleiten(data, gruppe);
+    const ab = planAbleiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe);   // HOTFIX LN-PAPIER (AN) : le choix du LN-Manager par Schicht
     const planStaende = planStaendeDerGruppe(weeks, gruppe);
     for (const u of ab.uebersprungen) bilanz.uebersprungen.push(`${gruppe.baustelle || "?"}: ${u}`);
     if (ab.ln.length && ab.offen && ab.offen.length) bilanz.offen.push(`${gruppe.baustelle || "?"}: ${ab.offen.join(", ")}`);
@@ -529,14 +529,19 @@ const geburtOffen = { n: 0 };
 //  chaque grappe). Rien de déjà rangé n'est effacé ni archivé.
 //  docs/schalter/ln-vorbereitet-nur-auf-wunsch.md.
 // ============================================================
-import { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER } from "../lnPapier.js";
+import { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER, lnArtWirksam, lnArtKarteAus, LN_ART } from "../lnPapier.js"; import { sGet as lnArtSGet } from "../storage.js";
 export { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER };
 /** VRAI : sous AN, aucun Kasten de la grappe n'a commandé le LN vorbereitet — le papier fait foi. */
-export function lnPapierGilt(weeks, gruppe) {
+export function lnPapierGilt(weeks, gruppe, karte = null) {
   if (!lnVorbereitetNurAufWunsch()) return false;
   for (const { kasten, week: w } of gruppenKaesten(weeks || [], gruppe)) {
     const b = w && Array.isArray(w.blocks) ? w.blocks[Number(kasten.bi)] : null;
-    if (b && b.nachweis && b.nachweis.vorbereitet === true) return false;
+    if (b && lnArtWirksam({ karte, tag: w.tag, bi: Number(kasten.bi), nachweis: b.nachweis }) === LN_ART.VORBEREITET) return false;
   }
   return true;
+}
+/** Une fois par passage : la carte des choix du LN-Manager (state:ln, `…|lnart`). Sous AUS : null, rien n'est lu. */
+async function lnArtKarteLesen() {
+  if (!lnVorbereitetNurAufWunsch()) return null;
+  try { return lnArtKarteAus(await lnArtSGet("state:ln", {})); } catch { return {}; }
 }
