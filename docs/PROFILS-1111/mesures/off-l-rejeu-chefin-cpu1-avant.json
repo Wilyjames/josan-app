@@ -1,0 +1,629 @@
+{
+ "sonde": "off-l-rejeu",
+ "commande": "node scripts/profils-1111/off-l-rejeu.mjs --n 10,100,500 --cpu 1 --laeufe 3 --aus /tmp/claude-0/-home-user-josan-app/4c276dc3-6288-5723-b77e-90403ba30735/scratchpad/m/off-l-rejeu-chefin-cpu1.json",
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "kerne": 4,
+  "ramGo": 16,
+  "node": "v22.23.4",
+  "plattform": "linux 6.18.44-fc-v378"
+ },
+ "rolle": "chefin",
+ "cpu": 1,
+ "passes": 3,
+ "octetsParEntree": 200,
+ "resume": {
+  "10": {
+   "tailleFile": {
+    "median": 3441,
+    "min": 3441,
+    "max": 3441,
+    "n": 3,
+    "werte": [
+     3441,
+     3441,
+     3441
+    ]
+   },
+   "duree_ms": {
+    "median": 209,
+    "min": 207,
+    "max": 314,
+    "n": 3,
+    "werte": [
+     207,
+     209,
+     314
+    ]
+   },
+   "ms_par_entree": {
+    "median": 20.9,
+    "min": 20.7,
+    "max": 31.4,
+    "n": 3,
+    "werte": [
+     20.7,
+     20.9,
+     31.4
+    ]
+   },
+   "supa": {
+    "median": 21,
+    "min": 21,
+    "max": 21,
+    "n": 3,
+    "werte": [
+     21,
+     21,
+     21
+    ]
+   },
+   "supa_par_entree": {
+    "median": 2.1,
+    "min": 2.1,
+    "max": 2.1,
+    "n": 3,
+    "werte": [
+     2.1,
+     2.1,
+     2.1
+    ]
+   },
+   "fileSet": {
+    "median": 10,
+    "min": 10,
+    "max": 10,
+    "n": 3,
+    "werte": [
+     10,
+     10,
+     10
+    ]
+   },
+   "fileSetOctets": {
+    "median": 15491,
+    "min": 15491,
+    "max": 15491,
+    "n": 3,
+    "werte": [
+     15491,
+     15491,
+     15491
+    ]
+   },
+   "fileSet_x_taille": {
+    "median": 4.5,
+    "min": 4.5,
+    "max": 4.5,
+    "n": 3,
+    "werte": [
+     4.5,
+     4.5,
+     4.5
+    ]
+   },
+   "fileGet": {
+    "median": 52,
+    "min": 52,
+    "max": 53,
+    "n": 3,
+    "werte": [
+     52,
+     52,
+     53
+    ]
+   },
+   "fileGetOctets": {
+    "median": 99821,
+    "min": 99821,
+    "max": 100510,
+    "n": 3,
+    "werte": [
+     99821,
+     99821,
+     100510
+    ]
+   },
+   "fileGet_x_taille": {
+    "median": 29,
+    "min": 29,
+    "max": 29.2,
+    "n": 3,
+    "werte": [
+     29,
+     29,
+     29.2
+    ]
+   },
+   "ls_ms": {
+    "median": 1,
+    "min": 1,
+    "max": 1,
+    "n": 3,
+    "werte": [
+     1,
+     1,
+     1
+    ]
+   },
+   "longues_ms": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3,
+    "werte": [
+     0,
+     0,
+     0
+    ]
+   },
+   "longue_max": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3,
+    "werte": [
+     0,
+     0,
+     0
+    ]
+   },
+   "commits": {
+    "median": 5,
+    "min": 5,
+    "max": 5,
+    "n": 3,
+    "werte": [
+     5,
+     5,
+     5
+    ]
+   },
+   "reste": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3,
+    "werte": [
+     0,
+     0,
+     0
+    ]
+   },
+   "arrivees": {
+    "median": 10,
+    "min": 10,
+    "max": 10,
+    "n": 3,
+    "werte": [
+     10,
+     10,
+     10
+    ]
+   },
+   "sortes": {
+    "GET /rest/v1/app_state": 11,
+    "POST /rest/v1/app_state": 10
+   },
+   "exemple": [
+    "GET /rest/v1/app_state 200 ",
+    "GET /rest/v1/app_state 200 ",
+    "POST /rest/v1/app_state 201 {\"key\":\"chat:konv:offl-sonde-1-0\",\"value\":\"{\\\"nr\\\":0,\\\"text\\\":\\\"xxxxxxxxxxxxxxxx",
+    "GET /rest/v1/app_state 200 ",
+    "POST /rest/v1/app_state 201 {\"key\":\"chat:konv:offl-sonde-1-1\",\"value\":\"{\\\"nr\\\":1,\\\"text\\\":\\\"xxxxxxxxxxxxxxxx",
+    "GET /rest/v1/app_state 200 ",
+    "POST /rest/v1/app_state 201 {\"key\":\"chat:konv:offl-sonde-1-2\",\"value\":\"{\\\"nr\\\":2,\\\"text\\\":\\\"xxxxxxxxxxxxxxxx",
+    "GET /rest/v1/app_state 200 "
+   ],
+   "erreurs": []
+  },
+  "100": {
+   "tailleFile": {
+    "median": 34581,
+    "min": 34581,
+    "max": 34581,
+    "n": 3,
+    "werte": [
+     34581,
+     34581,
+     34581
+    ]
+   },
+   "duree_ms": {
+    "median": 1820,
+    "min": 1780,
+    "max": 1889,
+    "n": 3,
+    "werte": [
+     1889,
+     1820,
+     1780
+    ]
+   },
+   "ms_par_entree": {
+    "median": 18.2,
+    "min": 17.8,
+    "max": 18.9,
+    "n": 3,
+    "werte": [
+     18.9,
+     18.2,
+     17.8
+    ]
+   },
+   "supa": {
+    "median": 201,
+    "min": 201,
+    "max": 201,
+    "n": 3,
+    "werte": [
+     201,
+     201,
+     201
+    ]
+   },
+   "supa_par_entree": {
+    "median": 2.01,
+    "min": 2.01,
+    "max": 2.01,
+    "n": 3,
+    "werte": [
+     2.01,
+     2.01,
+     2.01
+    ]
+   },
+   "fileSet": {
+    "median": 100,
+    "min": 100,
+    "max": 100,
+    "n": 3,
+    "werte": [
+     100,
+     100,
+     100
+    ]
+   },
+   "fileSetOctets": {
+    "median": 1712711,
+    "min": 1712711,
+    "max": 1712711,
+    "n": 3,
+    "werte": [
+     1712711,
+     1712711,
+     1712711
+    ]
+   },
+   "fileSet_x_taille": {
+    "median": 49.5,
+    "min": 49.5,
+    "max": 49.5,
+    "n": 3,
+    "werte": [
+     49.5,
+     49.5,
+     49.5
+    ]
+   },
+   "fileGet": {
+    "median": 340,
+    "min": 339,
+    "max": 341,
+    "n": 3,
+    "werte": [
+     340,
+     339,
+     341
+    ]
+   },
+   "fileGetOctets": {
+    "median": 6060992,
+    "min": 6013589,
+    "max": 6084869,
+    "n": 3,
+    "werte": [
+     6060992,
+     6013589,
+     6084869
+    ]
+   },
+   "fileGet_x_taille": {
+    "median": 175.3,
+    "min": 173.9,
+    "max": 176,
+    "n": 3,
+    "werte": [
+     175.3,
+     173.9,
+     176
+    ]
+   },
+   "ls_ms": {
+    "median": 9,
+    "min": 8,
+    "max": 10,
+    "n": 3,
+    "werte": [
+     10,
+     8,
+     9
+    ]
+   },
+   "longues_ms": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3,
+    "werte": [
+     0,
+     0,
+     0
+    ]
+   },
+   "longue_max": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3,
+    "werte": [
+     0,
+     0,
+     0
+    ]
+   },
+   "commits": {
+    "median": 6,
+    "min": 6,
+    "max": 7,
+    "n": 3,
+    "werte": [
+     6,
+     6,
+     7
+    ]
+   },
+   "reste": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3,
+    "werte": [
+     0,
+     0,
+     0
+    ]
+   },
+   "arrivees": {
+    "median": 100,
+    "min": 100,
+    "max": 100,
+    "n": 3,
+    "werte": [
+     100,
+     100,
+     100
+    ]
+   },
+   "sortes": {
+    "GET /rest/v1/app_state": 101,
+    "POST /rest/v1/app_state": 100
+   },
+   "exemple": [
+    "GET /rest/v1/app_state 200 ",
+    "GET /rest/v1/app_state 200 ",
+    "POST /rest/v1/app_state 201 {\"key\":\"chat:konv:offl-sonde-4-0\",\"value\":\"{\\\"nr\\\":0,\\\"text\\\":\\\"xxxxxxxxxxxxxxxx",
+    "GET /rest/v1/app_state 200 ",
+    "POST /rest/v1/app_state 201 {\"key\":\"chat:konv:offl-sonde-4-1\",\"value\":\"{\\\"nr\\\":1,\\\"text\\\":\\\"xxxxxxxxxxxxxxxx",
+    "GET /rest/v1/app_state 200 ",
+    "POST /rest/v1/app_state 201 {\"key\":\"chat:konv:offl-sonde-4-2\",\"value\":\"{\\\"nr\\\":2,\\\"text\\\":\\\"xxxxxxxxxxxxxxxx",
+    "GET /rest/v1/app_state 200 "
+   ],
+   "erreurs": []
+  },
+  "500": {
+   "tailleFile": {
+    "median": 173781,
+    "min": 173781,
+    "max": 173781,
+    "n": 3,
+    "werte": [
+     173781,
+     173781,
+     173781
+    ]
+   },
+   "duree_ms": {
+    "median": 9879,
+    "min": 9155,
+    "max": 10073,
+    "n": 3,
+    "werte": [
+     10073,
+     9879,
+     9155
+    ]
+   },
+   "ms_par_entree": {
+    "median": 19.8,
+    "min": 18.3,
+    "max": 20.1,
+    "n": 3,
+    "werte": [
+     20.1,
+     19.8,
+     18.3
+    ]
+   },
+   "supa": {
+    "median": 1001,
+    "min": 1001,
+    "max": 1001,
+    "n": 3,
+    "werte": [
+     1001,
+     1001,
+     1001
+    ]
+   },
+   "supa_par_entree": {
+    "median": 2,
+    "min": 2,
+    "max": 2,
+    "n": 3,
+    "werte": [
+     2,
+     2,
+     2
+    ]
+   },
+   "fileSet": {
+    "median": 500,
+    "min": 500,
+    "max": 500,
+    "n": 3,
+    "werte": [
+     500,
+     500,
+     500
+    ]
+   },
+   "fileSetOctets": {
+    "median": 43403511,
+    "min": 43403511,
+    "max": 43403511,
+    "n": 3,
+    "werte": [
+     43403511,
+     43403511,
+     43403511
+    ]
+   },
+   "fileSet_x_taille": {
+    "median": 249.8,
+    "min": 249.8,
+    "max": 249.8,
+    "n": 3,
+    "werte": [
+     249.8,
+     249.8,
+     249.8
+    ]
+   },
+   "fileGet": {
+    "median": 1644,
+    "min": 1630,
+    "max": 1646,
+    "n": 3,
+    "werte": [
+     1646,
+     1644,
+     1630
+    ]
+   },
+   "fileGetOctets": {
+    "median": 143662416,
+    "min": 142668171,
+    "max": 144041804,
+    "n": 3,
+    "werte": [
+     144041804,
+     143662416,
+     142668171
+    ]
+   },
+   "fileGet_x_taille": {
+    "median": 826.7,
+    "min": 821,
+    "max": 828.9,
+    "n": 3,
+    "werte": [
+     828.9,
+     826.7,
+     821
+    ]
+   },
+   "ls_ms": {
+    "median": 93,
+    "min": 93,
+    "max": 98,
+    "n": 3,
+    "werte": [
+     98,
+     93,
+     93
+    ]
+   },
+   "longues_ms": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3,
+    "werte": [
+     0,
+     0,
+     0
+    ]
+   },
+   "longue_max": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3,
+    "werte": [
+     0,
+     0,
+     0
+    ]
+   },
+   "commits": {
+    "median": 17,
+    "min": 14,
+    "max": 17,
+    "n": 3,
+    "werte": [
+     17,
+     17,
+     14
+    ]
+   },
+   "reste": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3,
+    "werte": [
+     0,
+     0,
+     0
+    ]
+   },
+   "arrivees": {
+    "median": 500,
+    "min": 500,
+    "max": 500,
+    "n": 3,
+    "werte": [
+     500,
+     500,
+     500
+    ]
+   },
+   "sortes": {
+    "GET /rest/v1/app_state": 501,
+    "POST /rest/v1/app_state": 500
+   },
+   "exemple": [
+    "GET /rest/v1/app_state 200 ",
+    "GET /rest/v1/app_state 200 ",
+    "POST /rest/v1/app_state 201 {\"key\":\"chat:konv:offl-sonde-7-0\",\"value\":\"{\\\"nr\\\":0,\\\"text\\\":\\\"xxxxxxxxxxxxxxxx",
+    "GET /rest/v1/app_state 200 ",
+    "POST /rest/v1/app_state 201 {\"key\":\"chat:konv:offl-sonde-7-1\",\"value\":\"{\\\"nr\\\":1,\\\"text\\\":\\\"xxxxxxxxxxxxxxxx",
+    "GET /rest/v1/app_state 200 ",
+    "POST /rest/v1/app_state 201 {\"key\":\"chat:konv:offl-sonde-7-2\",\"value\":\"{\\\"nr\\\":2,\\\"text\\\":\\\"xxxxxxxxxxxxxxxx",
+    "GET /rest/v1/app_state 200 "
+   ],
+   "erreurs": []
+  }
+ }
+}

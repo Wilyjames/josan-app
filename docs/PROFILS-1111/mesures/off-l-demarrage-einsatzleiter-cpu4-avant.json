@@ -1,0 +1,1555 @@
+{
+ "sonde": "off-l-demarrage",
+ "commande": "node scripts/profils-1111/off-l-demarrage.mjs --rolle einsatzleiter --cpu 4 --breite 1440 --laeufe 3 --aus /tmp/claude-0/-home-user-josan-app/4c276dc3-6288-5723-b77e-90403ba30735/scratchpad/m/demarrage-einsatzleiter-cpu4.json",
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "kerne": 4,
+  "ramGo": 16,
+  "node": "v22.23.4",
+  "plattform": "linux 6.18.44-fc-v378"
+ },
+ "rolle": "einsatzleiter",
+ "largeur": 1440,
+ "cpu": 4,
+ "passes": 3,
+ "resume": {
+  "froid": {
+   "t_nav": {
+    "median": 2469,
+    "min": 2375,
+    "max": 2704,
+    "n": 3,
+    "werte": [
+     2704,
+     2469,
+     2375
+    ]
+   },
+   "t_calme": {
+    "median": 5402,
+    "min": 5276,
+    "max": 5502,
+    "n": 3,
+    "werte": [
+     5402,
+     5276,
+     5502
+    ]
+   },
+   "fcp": {
+    "median": 500,
+    "min": 480,
+    "max": 532,
+    "n": 3,
+    "werte": [
+     532,
+     500,
+     480
+    ]
+   },
+   "site_n": {
+    "median": 36,
+    "min": 36,
+    "max": 36,
+    "n": 3,
+    "werte": [
+     36,
+     36,
+     36
+    ]
+   },
+   "site_octets": {
+    "median": 9496671,
+    "min": 9496671,
+    "max": 9496671,
+    "n": 3,
+    "werte": [
+     9496671,
+     9496671,
+     9496671
+    ]
+   },
+   "site_br": {
+    "median": 2488707,
+    "min": 2488707,
+    "max": 2488707,
+    "n": 3,
+    "werte": [
+     2488707,
+     2488707,
+     2488707
+    ]
+   },
+   "supa_n": {
+    "median": 30,
+    "min": 30,
+    "max": 30,
+    "n": 3,
+    "werte": [
+     30,
+     30,
+     30
+    ]
+   },
+   "supa_octets": {
+    "median": 8600993,
+    "min": 8600993,
+    "max": 8600993,
+    "n": 3,
+    "werte": [
+     8600993,
+     8600993,
+     8600993
+    ]
+   },
+   "ls_get": {
+    "median": 704,
+    "min": 704,
+    "max": 704,
+    "n": 3,
+    "werte": [
+     704,
+     704,
+     704
+    ]
+   },
+   "ls_getOctets": {
+    "median": 988994,
+    "min": 988994,
+    "max": 988994,
+    "n": 3,
+    "werte": [
+     988994,
+     988994,
+     988994
+    ]
+   },
+   "ls_set": {
+    "median": 106,
+    "min": 106,
+    "max": 106,
+    "n": 3,
+    "werte": [
+     106,
+     106,
+     106
+    ]
+   },
+   "ls_setOctets": {
+    "median": 49329,
+    "min": 49328,
+    "max": 49331,
+    "n": 3,
+    "werte": [
+     49328,
+     49331,
+     49329
+    ]
+   },
+   "ls_ms": {
+    "median": 40,
+    "min": 39,
+    "max": 54,
+    "n": 3,
+    "werte": [
+     54,
+     39,
+     40
+    ]
+   },
+   "longues_ms": {
+    "median": 3104,
+    "min": 2980,
+    "max": 3282,
+    "n": 3,
+    "werte": [
+     3104,
+     2980,
+     3282
+    ]
+   },
+   "commits": {
+    "median": 21,
+    "min": 21,
+    "max": 21,
+    "n": 3,
+    "werte": [
+     21,
+     21,
+     21
+    ]
+   },
+   "composants": {
+    "median": 1875,
+    "min": 1764,
+    "max": 1875,
+    "n": 3,
+    "werte": [
+     1764,
+     1875,
+     1875
+    ]
+   }
+  },
+  "sw": {
+   "activation_ms": {
+    "median": 145,
+    "min": 129,
+    "max": 174,
+    "n": 3,
+    "werte": [
+     129,
+     145,
+     174
+    ]
+   },
+   "cache_n": {
+    "median": 45,
+    "min": 45,
+    "max": 45,
+    "n": 3,
+    "werte": [
+     45,
+     45,
+     45
+    ]
+   },
+   "cache_octets": {
+    "median": 8783572,
+    "min": 8783572,
+    "max": 8783572,
+    "n": 3,
+    "werte": [
+     8783572,
+     8783572,
+     8783572
+    ]
+   },
+   "site_total_n": {
+    "median": 59,
+    "min": 59,
+    "max": 59,
+    "n": 3,
+    "werte": [
+     59,
+     59,
+     59
+    ]
+   },
+   "site_total_octets": {
+    "median": 10352308,
+    "min": 10352308,
+    "max": 10352308,
+    "n": 3,
+    "werte": [
+     10352308,
+     10352308,
+     10352308
+    ]
+   },
+   "site_total_br": {
+    "median": 2716120,
+    "min": 2716120,
+    "max": 2716120,
+    "n": 3,
+    "werte": [
+     2716120,
+     2716120,
+     2716120
+    ]
+   },
+   "double_n": {
+    "median": 4,
+    "min": 4,
+    "max": 4,
+    "n": 3,
+    "werte": [
+     4,
+     4,
+     4
+    ]
+   },
+   "double_octets": {
+    "median": 77693,
+    "min": 77693,
+    "max": 77693,
+    "n": 3,
+    "werte": [
+     77693,
+     77693,
+     77693
+    ]
+   },
+   "horsCache_n": {
+    "median": 97,
+    "min": 97,
+    "max": 97,
+    "n": 3,
+    "werte": [
+     97,
+     97,
+     97
+    ]
+   },
+   "horsCache_octets": {
+    "median": 14449467,
+    "min": 14449467,
+    "max": 14449467,
+    "n": 3,
+    "werte": [
+     14449467,
+     14449467,
+     14449467
+    ]
+   }
+  },
+  "chaud": {
+   "t_nav": {
+    "median": 2582,
+    "min": 2487,
+    "max": 2742,
+    "n": 3,
+    "werte": [
+     2487,
+     2582,
+     2742
+    ]
+   },
+   "t_calme": {
+    "median": 4156,
+    "min": 4131,
+    "max": 4322,
+    "n": 3,
+    "werte": [
+     4156,
+     4131,
+     4322
+    ]
+   },
+   "fcp": {
+    "median": 604,
+    "min": 540,
+    "max": 612,
+    "n": 3,
+    "werte": [
+     540,
+     612,
+     604
+    ]
+   },
+   "site_n": {
+    "median": 7,
+    "min": 7,
+    "max": 7,
+    "n": 3,
+    "werte": [
+     7,
+     7,
+     7
+    ]
+   },
+   "site_octets": {
+    "median": 7441,
+    "min": 7441,
+    "max": 7441,
+    "n": 3,
+    "werte": [
+     7441,
+     7441,
+     7441
+    ]
+   },
+   "supa_n": {
+    "median": 28,
+    "min": 28,
+    "max": 28,
+    "n": 3,
+    "werte": [
+     28,
+     28,
+     28
+    ]
+   },
+   "supa_octets": {
+    "median": 385024,
+    "min": 385024,
+    "max": 385024,
+    "n": 3,
+    "werte": [
+     385024,
+     385024,
+     385024
+    ]
+   },
+   "ls_get": {
+    "median": 689,
+    "min": 689,
+    "max": 689,
+    "n": 3,
+    "werte": [
+     689,
+     689,
+     689
+    ]
+   },
+   "ls_getOctets": {
+    "median": 987755,
+    "min": 987755,
+    "max": 987755,
+    "n": 3,
+    "werte": [
+     987755,
+     987755,
+     987755
+    ]
+   },
+   "ls_set": {
+    "median": 105,
+    "min": 105,
+    "max": 105,
+    "n": 3,
+    "werte": [
+     105,
+     105,
+     105
+    ]
+   },
+   "ls_setOctets": {
+    "median": 49275,
+    "min": 49275,
+    "max": 49276,
+    "n": 3,
+    "werte": [
+     49275,
+     49276,
+     49275
+    ]
+   },
+   "ls_ms": {
+    "median": 55,
+    "min": 49,
+    "max": 71,
+    "n": 3,
+    "werte": [
+     55,
+     49,
+     71
+    ]
+   },
+   "longues_ms": {
+    "median": 1774,
+    "min": 1763,
+    "max": 2049,
+    "n": 3,
+    "werte": [
+     1774,
+     1763,
+     2049
+    ]
+   },
+   "commits": {
+    "median": 18,
+    "min": 18,
+    "max": 18,
+    "n": 3,
+    "werte": [
+     18,
+     18,
+     18
+    ]
+   },
+   "composants": {
+    "median": 1554,
+    "min": 1554,
+    "max": 1566,
+    "n": 3,
+    "werte": [
+     1554,
+     1554,
+     1566
+    ]
+   }
+  },
+  "horsLigne1_504": {
+   "median": 1,
+   "min": 1,
+   "max": 1,
+   "n": 3,
+   "werte": [
+    1,
+    1,
+    1
+   ]
+  },
+  "horsLigne1_nav": null,
+  "reseauMort": {
+   "t_nav": null,
+   "bloque_n": 3,
+   "t_bloque": {
+    "median": 7910,
+    "min": 7902,
+    "max": 7958,
+    "n": 3,
+    "werte": [
+     7902,
+     7910,
+     7958
+    ]
+   },
+   "supaTentatives": {
+    "median": 16,
+    "min": 16,
+    "max": 16,
+    "n": 3,
+    "werte": [
+     16,
+     16,
+     16
+    ]
+   }
+  },
+  "horsLigne": {
+   "t_nav": null,
+   "deconnecte_n": 3,
+   "t_deconnecte": {
+    "median": 10329,
+    "min": 10145,
+    "max": 10358,
+    "n": 3,
+    "werte": [
+     10145,
+     10358,
+     10329
+    ]
+   },
+   "fcp": {
+    "median": 548,
+    "min": 396,
+    "max": 596,
+    "n": 3,
+    "werte": [
+     396,
+     596,
+     548
+    ]
+   },
+   "supaTentatives": {
+    "median": 34,
+    "min": 34,
+    "max": 34,
+    "n": 3,
+    "werte": [
+     34,
+     34,
+     34
+    ]
+   },
+   "ls_get": {
+    "median": 199,
+    "min": 199,
+    "max": 199,
+    "n": 3,
+    "werte": [
+     199,
+     199,
+     199
+    ]
+   },
+   "ls_getOctets": {
+    "median": 128666,
+    "min": 128666,
+    "max": 128666,
+    "n": 3,
+    "werte": [
+     128666,
+     128666,
+     128666
+    ]
+   },
+   "ls_ms": {
+    "median": 33,
+    "min": 26,
+    "max": 33,
+    "n": 3,
+    "werte": [
+     26,
+     33,
+     33
+    ]
+   },
+   "longues_ms": {
+    "median": 1505,
+    "min": 1238,
+    "max": 1806,
+    "n": 3,
+    "werte": [
+     1238,
+     1505,
+     1806
+    ]
+   },
+   "commits": {
+    "median": 9,
+    "min": 9,
+    "max": 9,
+    "n": 3,
+    "werte": [
+     9,
+     9,
+     9
+    ]
+   },
+   "composants": {
+    "median": 42,
+    "min": 42,
+    "max": 42,
+    "n": 3,
+    "werte": [
+     42,
+     42,
+     42
+    ]
+   }
+  },
+  "bascule": {
+   "horsLigne_commits": {
+    "median": 7,
+    "min": 7,
+    "max": 7,
+    "n": 3,
+    "werte": [
+     7,
+     7,
+     7
+    ]
+   },
+   "horsLigne_composants": {
+    "median": 652,
+    "min": 652,
+    "max": 652,
+    "n": 3,
+    "werte": [
+     652,
+     652,
+     652
+    ]
+   },
+   "enLigne_commits": {
+    "median": 7,
+    "min": 7,
+    "max": 7,
+    "n": 3,
+    "werte": [
+     7,
+     7,
+     7
+    ]
+   },
+   "enLigne_composants": {
+    "median": 652,
+    "min": 652,
+    "max": 652,
+    "n": 3,
+    "werte": [
+     652,
+     652,
+     652
+    ]
+   },
+   "enLigne_supa": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3,
+    "werte": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "passe1": {
+  "froid": {
+   "t_nav": 2704,
+   "t_calme": 5402,
+   "fcp": 532,
+   "dcl": 505,
+   "load": 532,
+   "site": {
+    "n": 36,
+    "octets": 9496671,
+    "br": 2488707
+   },
+   "supa": {
+    "n": 30,
+    "octetsRecus": 8600993,
+    "erreurs": 0,
+    "doublons": [
+     {
+      "n": 3,
+      "k": "GET /rest/v1/app_state?select=version%2Cupdated_at&key=eq.state%3Adokumente&value=not.is.null#"
+     }
+    ]
+   },
+   "ls": {
+    "get": 704,
+    "set": 106,
+    "del": 3,
+    "getB": 988994,
+    "setB": 49328,
+    "ms": 53.80000000016298,
+    "gross": {
+     "lswt-0.763494223578770.6785218693314896": {
+      "get": 0,
+      "set": 1,
+      "getB": 0,
+      "setB": 39
+     },
+     "supabase.gotrue-js.locks.debug": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "sb-127-auth-token-code-verifier": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "josan": {
+      "get": 54,
+      "set": 4,
+      "getB": 48111,
+      "setB": 47193
+     },
+     "v2": {
+      "get": 12,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "sb-127-auth-token": {
+      "get": 47,
+      "set": 0,
+      "getB": 29986,
+      "setB": 0
+     },
+     "josan_profil_offline": {
+      "get": 1,
+      "set": 1,
+      "getB": 179,
+      "setB": 179
+     },
+     "unterschrift": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "diag": {
+      "get": 2,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "ausstand": {
+      "get": 379,
+      "set": 0,
+      "getB": 3113,
+      "setB": 0
+     },
+     "spiegelstand": {
+      "get": 89,
+      "set": 100,
+      "getB": 1706,
+      "setB": 1917
+     },
+     "spiegel": {
+      "get": 106,
+      "set": 0,
+      "getB": 905631,
+      "setB": 0
+     },
+     "josan.glocke.warteschlange": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "josan_sitzung_letzte": {
+      "get": 2,
+      "set": 0,
+      "getB": 134,
+      "setB": 0
+     },
+     "material": {
+      "get": 5,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "josan_ablauf_drossel": {
+      "get": 2,
+      "set": 0,
+      "getB": 132,
+      "setB": 0
+     },
+     "verlauf": {
+      "get": 1,
+      "set": 0,
+      "getB": 2,
+      "setB": 0
+     }
+    }
+   },
+   "idb": {
+    "open": 0,
+    "namen": []
+   },
+   "lang": {
+    "n": 16,
+    "summe": 3104,
+    "max": 454
+   },
+   "commits": 21,
+   "arbeit": 1764,
+   "lsGroesse": {
+    "n": 153,
+    "zeichen": 809580
+   },
+   "kons": [],
+   "supaListe": [
+    "GET /rest/v1/rechte_katalog 200 10259o select=recht&order=recht.asc&offset=0&limit=1000 ",
+    "GET /rest/v1/role_permissions 200 61492o select=rolle%2Cpermission&order=rolle.asc%2Cpermission.asc&offset=0&limit=1000 ",
+    "GET /rest/v1/role_permissions 200 50191o select=rolle%2Cpermission&order=rolle.asc%2Cpermission.asc&offset=1000&limit=1000 ",
+    "GET /rest/v1/profiles 200 137o select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv%2Cdroles&id=eq.00000000-0000-4000-800 ",
+    "GET /rest/v1/app_state 200 562o select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28app%3Ademoglobal%2Cplan%3Aindex%29 ",
+    "GET /rest/v1/plan_wochen 200 1526o select=tag%2Cmonday&kopf=not.is.null&deleted_at=is.null&order=monday.asc ",
+    "GET /rest/v1/app_config 200 406o select=key%2Cvalue&key=in.%28read_from%2Ckv_spiegel%2Ckollision_spur%2Cschreib_quittung%29 ",
+    "GET /rest/v1/app_state 200 82261o select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Aantraege%2Cstate%3Ahinweise%2C ",
+    "GET /rest/v1/app_state 200 93942o select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28plan%3Aweek%3A13.07-19.07.26%2Cplan%3A ",
+    "GET /rest/v1/app_state 200 2o select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Alohnkonfig%2Cstate%3Alohnkondi ",
+    "POST /rest/v1/rpc/plan_wochen_lesen 200 71826o  {\"p_tags\":[\"13.07-19.07.26\",\"20.07-26.07.26\",\"27.07-02.08.26\",\"03.08-09.08.26\",\"10.08-16.08.26\",\"17.08-23.08.2",
+    "POST /rest/v1/rpc/app_state_eigen_viele_lesen 200 3494o  {\"p_keys\":[\"state:antraege\",\"state:conf2\",\"state:dispoprofiles\",\"state:durchfuehrung\",\"state:zeitbefunde\"]}",
+    "POST /rest/v1/rpc/app_state_eigen_viele_lesen 200 2743o  {\"p_keys\":[\"app:stammdaten\"]}",
+    "GET /rest/v1/app_state 200 56o select=version%2Cupdated_at&key=eq.state%3Adokumente&value=not.is.null ",
+    "GET /rest/v1/app_state 200 962o select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Aunterkunft%2Cstate%3Aunterkunf ",
+    "GET /rest/v1/app_state 200 2o select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28foto%3Ad%3Ap-rolle-einsatzleiter%40ban ",
+    "POST /rest/v1/rpc/dispo_gruppe_seit_lesen 200 1951o  {\"p_seit\":null}",
+    "GET /rest/v1/app_state 200 994o select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Abrett%2Cstate%3Abrettack%2Csta ",
+    "POST /rest/v1/rpc/kv_tabellen_lesen 200 191o  {\"p_keys\":[\"state:ketten\",\"state:projekte\"]}",
+    "POST /rest/v1/rpc/app_state_eigen_viele_lesen 200 337o  {\"p_keys\":[\"state:unterkunft\",\"state:fahrgemeinschaften\",\"state:fahrgemeinschaft_vorschlaege\",\"state:notation\"",
+    "POST /rest/v1/rpc/dokumente_offene_pflicht_zaehlen 200 57o  {}",
+    "GET /rest/v1/app_state 200 157o select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Averwaltung%2Cstate%3Ahinweise% ",
+    "POST /rest/v1/rpc/app_state_eigen_viele_lesen 200 25o  {\"p_keys\":[\"state:verwaltung\"]}",
+    "GET /rest/v1/app_state 200 2o select=value%2Cversion%2Cupdated_at&key=eq.state%3Aeventlog ",
+    "POST /rest/v1/rpc/app_state_praefix_lesen 200 2o  {\"p_praefix\":\"state:eventlog_tag_\",\"p_limit\":20000}",
+    "GET /rest/v1/app_state 200 200o select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.%28state%3Aanwesen%2Cstate%3Aantraege%29 ",
+    "POST /rest/v1/rpc/app_state_eigen_viele_lesen 200 1191o  {\"p_keys\":[\"state:antraege\"]}",
+    "GET /rest/v1/app_state 200 56o select=version%2Cupdated_at&key=eq.state%3Adokumente&value=not.is.null ",
+    "POST /rest/v1/rpc/dokumente_koepfe_stand_seit 200 8215913o  {}",
+    "GET /rest/v1/app_state 200 56o select=version%2Cupdated_at&key=eq.state%3Adokumente&value=not.is.null "
+   ]
+  },
+  "sw": {
+   "installation": {
+    "register": 531,
+    "installed": 658,
+    "activating": 660,
+    "activated": 660
+   },
+   "cache": {
+    "n": 45,
+    "octets": 8783572,
+    "assets": 36
+   },
+   "site_total": {
+    "n": 59,
+    "octets": 10352308,
+    "br": 2716120
+   },
+   "doubleTelechargement": {
+    "n": 4,
+    "octets": 77693,
+    "liste": [
+     "/×2",
+     "/index.html×2",
+     "/sw.js×2",
+     "/favicon.png×4"
+    ]
+   },
+   "build": {
+    "n": 133,
+    "octets": 23083328
+   },
+   "horsCache": 97,
+   "horsCacheOctets": 14449467,
+   "cacheListe": [
+    "/ 7441",
+    "/assets/AssistentFrage-Buy2bUet.js 289673",
+    "/assets/AssistentPanel-Er_efARw.js 18514",
+    "/assets/DispoTeamLeiste-D0YIrYfS.js 2556",
+    "/assets/DossierSchirm-OTCzJu9e.js 20154",
+    "/assets/DurchfuehrungBoard-r1ktFl_S.js 20847",
+    "/assets/GeoLauf-DoMC4bQf.js 7598",
+    "/assets/ImportVorschau-BcfK6T3V.js 8597",
+    "/assets/KatalogSchirm-DEI1_M3Q.js 21489",
+    "/assets/KraftstoffBereich-BgR9jKct.js 21609",
+    "/assets/LageMitarbeiter-DTsLCVMK.js 35225",
+    "/assets/LagerAbgleich-BTgvzjhe.js 9454",
+    "/assets/MaDokument-Bvu-bqTH.js 12225",
+    "/assets/MaNkErklaerungen-qR_xUpFy.js 2651",
+    "/assets/MaSonstigeAntraege-BpPJGMeI.js 13553",
+    "/assets/MaStellungnahme-ClValT1x.js 2382",
+    "/assets/MeineUnterschriften-BNXtd8mj.js 3346",
+    "/assets/SaatPanel-BFoLDmyP.js 7732",
+    "/assets/SakraLnBereich-Dx2A6tJc.js 9325",
+    "/assets/SakraMappe-gKSYiC4S.js 17275",
+    "/assets/TeamChat-CobxE5pT.js 217826",
+    "/assets/TeamMaB1-BslOecOk.js 90810",
+    "/assets/TeamMaB1-T99GmJBB.css 13370",
+    "/assets/VertragsWochenstunden-CrZRFowj.js 11982",
+    "/assets/ZentraleBand-VmuAzEfr.css 569",
+    "/assets/ZentraleBand-e2InloZm.js 2998",
+    "/assets/faulVorladen-Cd9uPmuU.js 2365",
+    "/assets/geteilt-BWm6jtao.css 172099",
+    "/assets/geteilt-BbxQ4vKT.js 3494677",
+    "/assets/geteilt-spaet-BgDouVnp.css 9886",
+    "/assets/geteilt-spaet-kT7i7dIH.js 1331000",
+    "/assets/index-nrTv6dn-.js 412389",
+    "/assets/planFolger-ByINEFBi.js 9392",
+    "/assets/rolldown-runtime-DAXXjFlN.js 1269",
+    "/assets/stil-DXjXgk0w.js 1807013",
+    "/assets/vendor-CHZwzTl8.js 55680",
+    "/assets/vendor-start-CWRQJJcH.js 476331",
+    "/favicon.png 8580",
+    "/favicon.svg 9522",
+    "/icon-180.png 13702",
+    "/icon-192.png 15160",
+    "/icon-512.png 64036",
+    "/index.html 7441",
+    "/logo.png 22158",
+    "/manifest.webmanifest 1671"
+   ],
+   "demandes": 53
+  },
+  "horsLigne1": {
+   "t_nav": null,
+   "fcp": 488,
+   "dcl": 461,
+   "supaTentatives": 21,
+   "ls": {
+    "get": 211,
+    "set": 1,
+    "del": 2,
+    "getB": 828583,
+    "setB": 42,
+    "ms": 21.999999999883585,
+    "gross": {
+     "lswt-0.002869345720429850.7042385910870795": {
+      "get": 0,
+      "set": 1,
+      "getB": 0,
+      "setB": 42
+     },
+     "supabase.gotrue-js.locks.debug": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "sb-127-auth-token-code-verifier": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "josan": {
+      "get": 16,
+      "set": 0,
+      "getB": 47627,
+      "setB": 0
+     },
+     "v2": {
+      "get": 7,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "sb-127-auth-token": {
+      "get": 37,
+      "set": 0,
+      "getB": 23606,
+      "setB": 0
+     },
+     "unterschrift": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "josan_profil_offline": {
+      "get": 2,
+      "set": 0,
+      "getB": 358,
+      "setB": 0
+     },
+     "diag": {
+      "get": 2,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "spiegel": {
+      "get": 50,
+      "set": 0,
+      "getB": 752758,
+      "setB": 0
+     },
+     "spiegelstand": {
+      "get": 89,
+      "set": 0,
+      "getB": 1706,
+      "setB": 0
+     },
+     "josan_sitzung_letzte": {
+      "get": 1,
+      "set": 0,
+      "getB": 67,
+      "setB": 0
+     },
+     "ausstand": {
+      "get": 2,
+      "set": 0,
+      "getB": 2393,
+      "setB": 0
+     },
+     "josan_ablauf_drossel": {
+      "get": 1,
+      "set": 0,
+      "getB": 66,
+      "setB": 0
+     },
+     "verlauf": {
+      "get": 1,
+      "set": 0,
+      "getB": 2,
+      "setB": 0
+     }
+    }
+   },
+   "lang": {
+    "n": 6,
+    "summe": 1212,
+    "max": 331
+   },
+   "commits": 6,
+   "arbeit": 29,
+   "online": false,
+   "erreur": null,
+   "kons": [
+    "Failed to load resource: the server responded with a status of 504 (Offline)",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "WebSocket connection to 'ws://127.0.0.1:54999/realtime/v1/websocket?apikey=sb_publishable_bank&vsn=2.0.0' failed: Error in connection establishment: net::ERR_IN"
+   ],
+   "chronologie": [
+    [
+     673,
+     "Kein Netz Du siehst zuletzt geladene Daten. Lädt … ⚠ STAGING · TEST"
+    ],
+    [
+     877,
+     "Kein Netz Du siehst zuletzt geladene Daten. Profil wird geladen … ⚠ ST"
+    ],
+    [
+     2659,
+     "Wird geladen … ⚠ STAGING · TEST"
+    ],
+    [
+     2863,
+     "JOSAN COCKPIT WIRD GELADEN ⚠ STAGING · TEST"
+    ],
+    [
+     3068,
+     "JOSAN COCKPIT WIRD GELADEN PLAN-SPEICHER WIRD GELADEN … ⚠ STAGING · TE"
+    ],
+    [
+     5727,
+     "JOSAN COCKPIT WIRD GELADEN ⚠ STAGING · TEST"
+    ]
+   ],
+   "fichiers504": [
+    "/boot-wache.js"
+   ],
+   "deconnecte": false,
+   "t_deconnecte": null,
+   "ecranFinal": "JOSAN COCKPIT WIRD GELADEN ⚠ STAGING · TEST"
+  },
+  "chaud": {
+   "t_nav": 2487,
+   "t_calme": 4156,
+   "fcp": 540,
+   "dcl": 509,
+   "site": {
+    "n": 7,
+    "n304": 6,
+    "octets": 7441,
+    "br": 3425,
+    "liste": [
+     "/ 304",
+     "/boot-wache.js 304",
+     "/index.html 7441",
+     "/sw.js 304",
+     "/favicon.png 304",
+     "/favicon.png 304",
+     "/sw.js 304"
+    ]
+   },
+   "supa": {
+    "n": 28,
+    "octetsRecus": 385024,
+    "doublons": [
+     {
+      "n": 2,
+      "k": "GET /rest/v1/app_state?select=version%2Cupdated_at&key=eq.state%3Adokumente&value=not.is.null#"
+     }
+    ]
+   },
+   "ls": {
+    "get": 689,
+    "set": 105,
+    "del": 3,
+    "getB": 987755,
+    "setB": 49275,
+    "ms": 54.79999999993015,
+    "gross": {
+     "lswt-0.13454642610746870.5267751470319932": {
+      "get": 0,
+      "set": 1,
+      "getB": 0,
+      "setB": 41
+     },
+     "supabase.gotrue-js.locks.debug": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "sb-127-auth-token-code-verifier": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "josan": {
+      "get": 54,
+      "set": 3,
+      "getB": 48166,
+      "setB": 47138
+     },
+     "v2": {
+      "get": 12,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "sb-127-auth-token": {
+      "get": 45,
+      "set": 0,
+      "getB": 28710,
+      "setB": 0
+     },
+     "josan_profil_offline": {
+      "get": 1,
+      "set": 1,
+      "getB": 179,
+      "setB": 179
+     },
+     "unterschrift": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "diag": {
+      "get": 2,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "ausstand": {
+      "get": 366,
+      "set": 0,
+      "getB": 3095,
+      "setB": 0
+     },
+     "spiegelstand": {
+      "get": 89,
+      "set": 100,
+      "getB": 1706,
+      "setB": 1917
+     },
+     "spiegel": {
+      "get": 106,
+      "set": 0,
+      "getB": 905631,
+      "setB": 0
+     },
+     "josan.glocke.warteschlange": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "josan_sitzung_letzte": {
+      "get": 2,
+      "set": 0,
+      "getB": 134,
+      "setB": 0
+     },
+     "material": {
+      "get": 5,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "josan_ablauf_drossel": {
+      "get": 2,
+      "set": 0,
+      "getB": 132,
+      "setB": 0
+     },
+     "verlauf": {
+      "get": 1,
+      "set": 0,
+      "getB": 2,
+      "setB": 0
+     }
+    }
+   },
+   "lang": {
+    "n": 9,
+    "summe": 1774,
+    "max": 326
+   },
+   "commits": 18,
+   "arbeit": 1554,
+   "kons": []
+  },
+  "bascule": {
+   "versHorsLigne": {
+    "commits": 7,
+    "composants": 652,
+    "mutationsDom": 1,
+    "lsGet": 181,
+    "lsSet": 0,
+    "lsSetOctets": 0
+   },
+   "versEnLigne": {
+    "commits": 7,
+    "composants": 652,
+    "mutationsDom": 1,
+    "lsGet": 195,
+    "lsSet": 0,
+    "supa": 0,
+    "supaListe": []
+   }
+  },
+  "reseauMort": {
+   "t_nav": null,
+   "fcp": 604,
+   "dcl": 564,
+   "supaTentatives": 16,
+   "ls": {
+    "get": 203,
+    "set": 1,
+    "del": 1,
+    "getB": 877249,
+    "setB": 41,
+    "ms": 34.8000000002794,
+    "gross": {
+     "lswt-0.90097011207769050.4663585878859863": {
+      "get": 0,
+      "set": 1,
+      "getB": 0,
+      "setB": 41
+     },
+     "supabase.gotrue-js.locks.debug": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "sb-127-auth-token-code-verifier": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "josan": {
+      "get": 14,
+      "set": 0,
+      "getB": 94558,
+      "setB": 0
+     },
+     "v2": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "sb-127-auth-token": {
+      "get": 40,
+      "set": 0,
+      "getB": 25520,
+      "setB": 0
+     },
+     "unterschrift": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "spiegel": {
+      "get": 50,
+      "set": 0,
+      "getB": 752758,
+      "setB": 0
+     },
+     "spiegelstand": {
+      "get": 89,
+      "set": 0,
+      "getB": 1706,
+      "setB": 0
+     },
+     "josan_sitzung_letzte": {
+      "get": 1,
+      "set": 0,
+      "getB": 67,
+      "setB": 0
+     },
+     "ausstand": {
+      "get": 2,
+      "set": 0,
+      "getB": 2393,
+      "setB": 0
+     },
+     "josan_ablauf_drossel": {
+      "get": 1,
+      "set": 0,
+      "getB": 66,
+      "setB": 0
+     },
+     "verlauf": {
+      "get": 1,
+      "set": 0,
+      "getB": 2,
+      "setB": 0
+     },
+     "josan_profil_offline": {
+      "get": 1,
+      "set": 0,
+      "getB": 179,
+      "setB": 0
+     }
+    }
+   },
+   "lang": {
+    "n": 2,
+    "summe": 633,
+    "max": 390
+   },
+   "commits": 3,
+   "arbeit": 13,
+   "online": true,
+   "erreur": null,
+   "kons": [
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "[pwa] Update-Prüfung fehlgeschlagen: TypeError: Failed to update a ServiceWorker for scope ('http://bank.staging.localhost:45563/') with script ('http://bank.st",
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE"
+   ],
+   "chronologie": [
+    [
+     670,
+     "Lädt … ⚠ STAGING · TEST"
+    ],
+    [
+     873,
+     "Profil wird geladen … ⚠ STAGING · TEST"
+    ],
+    [
+     7902,
+     "📡 Keine Verbindung zum Server Dein Konto ist in Ordnung — nur die Ver"
+    ]
+   ],
+   "fichiers504": [],
+   "deconnecte": false,
+   "t_deconnecte": null,
+   "ecranFinal": "📡 Keine Verbindung zum Server Dein Konto ist in Ordnung — nur die Ver"
+  },
+  "horsLigne": {
+   "t_nav": null,
+   "fcp": 396,
+   "dcl": 367,
+   "supaTentatives": 34,
+   "ls": {
+    "get": 199,
+    "set": 1,
+    "del": 152,
+    "getB": 128666,
+    "setB": 41,
+    "ms": 25.69999999983702,
+    "gross": {
+     "lswt-0.47142895136822450.5641702793847573": {
+      "get": 0,
+      "set": 1,
+      "getB": 0,
+      "setB": 41
+     },
+     "supabase.gotrue-js.locks.debug": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "sb-127-auth-token-code-verifier": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "josan": {
+      "get": 23,
+      "set": 0,
+      "getB": 94697,
+      "setB": 0
+     },
+     "v2": {
+      "get": 8,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "sb-127-auth-token": {
+      "get": 125,
+      "set": 0,
+      "getB": 31262,
+      "setB": 0
+     },
+     "unterschrift": {
+      "get": 1,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "josan_profil_offline": {
+      "get": 1,
+      "set": 0,
+      "getB": 179,
+      "setB": 0
+     },
+     "diag": {
+      "get": 2,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "spiegel": {
+      "get": 32,
+      "set": 0,
+      "getB": 0,
+      "setB": 0
+     },
+     "josan_sitzung_letzte": {
+      "get": 1,
+      "set": 0,
+      "getB": 67,
+      "setB": 0
+     },
+     "ausstand": {
+      "get": 2,
+      "set": 0,
+      "getB": 2393,
+      "setB": 0
+     },
+     "josan_ablauf_drossel": {
+      "get": 1,
+      "set": 0,
+      "getB": 66,
+      "setB": 0
+     },
+     "verlauf": {
+      "get": 1,
+      "set": 0,
+      "getB": 2,
+      "setB": 0
+     }
+    }
+   },
+   "lang": {
+    "n": 8,
+    "summe": 1238,
+    "max": 410
+   },
+   "commits": 9,
+   "arbeit": 42,
+   "online": false,
+   "erreur": null,
+   "kons": [
+    "A preload for 'http://bank.staging.localhost:45563/assets/rolldown-runtime-DAXXjFlN.js' is found, but is not used because it is a cross-world service worker res",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "WebSocket connection to 'ws://127.0.0.1:54999/realtime/v1/websocket?apikey=sb_publishable_bank&vsn=2.0.0' failed: Error in connection establishment: net::ERR_IN"
+   ],
+   "chronologie": [
+    [
+     467,
+     "Kein Netz Du siehst zuletzt geladene Daten. Lädt … ⚠ STAGING · TEST"
+    ],
+    [
+     699,
+     "Kein Netz Du siehst zuletzt geladene Daten. Profil wird geladen … ⚠ ST"
+    ],
+    [
+     2037,
+     "Wird geladen … ⚠ STAGING · TEST"
+    ],
+    [
+     2750,
+     "JOSAN COCKPIT WIRD GELADEN ⚠ STAGING · TEST"
+    ],
+    [
+     2954,
+     "JOSAN COCKPIT WIRD GELADEN PLAN-SPEICHER WIRD GELADEN … ⚠ STAGING · TE"
+    ],
+    [
+     5615,
+     "JOSAN COCKPIT WIRD GELADEN ⚠ STAGING · TEST"
+    ],
+    [
+     10145,
+     "Kein Netz Du siehst zuletzt geladene Daten. Josan Cockpit Willkommen z"
+    ]
+   ],
+   "fichiers504": [
+    "/rail-bg.jpg",
+    "/rail-bg.mp4"
+   ],
+   "deconnecte": true,
+   "t_deconnecte": 10145,
+   "ecranFinal": "Kein Netz Du siehst zuletzt geladene Daten. Josan Cockpit Willkommen z"
+  }
+ },
+ "erreurs": [],
+ "versLExterieur": 0
+}
