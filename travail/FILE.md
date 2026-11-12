@@ -30,14 +30,14 @@
 | T24 | A.chef-lib | normale | LIBRE | — | concepts/T24.md — Notifications : envoi groupé, sans doublon |
 | T25 | A.chef-lib | basse | LIBRE | — | concepts/T25.md — Une seule façon de marquer « supprimé » |
 | T26 | A.chef-lib | normale | LIBRE | — | concepts/T26.md — Seuils de rentabilité invisibles aux salariés |
-| T27 | M3 | haute | PRIS par M3.chef-perf @07:33Z | — | concepts/T27.md — Statuts en clair (fini « in_pruefung ») |
-| T28 | M3 | haute | PRIS par M3.chef-perf @07:33Z | — | concepts/T28.md — États d'erreur sur 41 écrans |
-| T29 | M3 | normale | PRIS par M3.chef-perf @07:33Z | — | concepts/T29.md — « Rückgängig » après suppression ou archivage |
+| T27 | M3 | haute | RENDU @80b2064f98 (m3/t27-1112) | — | concepts/T27.md — Statuts en clair (fini « in_pruefung ») |
+| T28 | M3 | haute | RENDU @1998ea2626 (m3/t28-1112) | — | concepts/T28.md — États d'erreur sur 41 écrans |
+| T29 | M3 | normale | RENDU @6f02f1fb4e (m3/t29-1112) | — | concepts/T29.md — « Rückgängig » après suppression ou archivage |
 | T30 | M3 | normale | RENDU @73cfbb827f (m3/t30-1112, M3.t30) | — | concepts/T30.md — Plan MA vide : « Erneut laden » |
 | T31 | M3 | normale | PRIS par M3.chef-css @07:33Z (démarre au RENDU audit ~07:45Z) | — | concepts/T31.md — Accessibilité : étiquettes, fenêtres, clavier |
 | T32 | M3 | basse | PRIS par M3.chef-css @07:33Z (démarre au RENDU audit ~07:45Z) | — | concepts/T32.md — Écrans vides et en-têtes harmonisés |
 | T33 | M3 | normale | PRIS par M3.t33-46 @07:35Z | — | concepts/T33.md — Tutoriel des profils bureau |
-| T34 | M3 | normale | PRIS par M3.t34-45 @07:35Z | — | concepts/T34.md — Tableau de bord métier : Lohn, Verwaltung, LN, Material |
+| T34 | M3 | normale | RENDU @1de8477944 (m3/t34-1112) | — | concepts/T34.md — Tableau de bord métier : Lohn, Verwaltung, LN, Material |
 | T35 | M3 | basse | PRIS par M3.t39-35 @07:35Z | — | concepts/T35.md — QM : PDF de l'Audit-Mappe ; Datencenter : rapport partagé |
 | T36 | A.chef-uniques | normale | PRIS par A.chef-uniques (fenêtre A.u-app1) @07:35Z | — | concepts/T36.md — Sortir les gros écrans d'App.jsx |
 | T37 | A.chef-lib | haute | PRIS par A.t37 (session_016ocQJYDjr2myruHJi9mfzE) @07:59Z | — | concepts/T37.md — Temps de travail (ArbZG) bloquant à l'écriture du plan |
@@ -48,7 +48,7 @@
 | T42 | M1 | normale | PRIS par M1.ba-01 @08:03Z (fait @45f8ea8e97) | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
 | T43 | A.chef-lib | haute | RENDU @098ec3dfe8 (a/t43-1112, A.chef-lib) | — | concepts/T43.md — Recherche globale : Anträge selon les droits |
 | T44 | A.chef-lib | normale | PRIS par A.t44 (session_016ocQJcHNyouuBspmCFwc2o) @07:59Z | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens | (+ alertes d'échéance des documents, App.jsx:1425, ajout 07:40Z)
-| T45 | M3 | basse | PRIS par M3.t34-45 @07:35Z | — | concepts/T45.md — Écran des indicateurs « entreprise vivante » et des responsabilités |
+| T45 | M3 | basse | RENDU @d05332598d (m3/t45-1112) | — | concepts/T45.md — Écran des indicateurs « entreprise vivante » et des responsabilités |
 | T46 | M3 | basse | PRIS par M3.t33-46 @07:35Z | — | concepts/T46.md — Tutoriel intégré, phase 2 (après le 16.12) |
 | T47 | M1 | haute | PRIS par M1.ba-11 @07:55Z | — | concepts/T47.md — FZ : heures pendant le férié, coupure à minuit |
 | T48 | M1 | haute | PRIS par M1.ba-15 @07:55Z | — | concepts/T48.md — Bautagebuch de chantier (Sakra + Einsatzleitung, client après validation) |
