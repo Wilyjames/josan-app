@@ -19,8 +19,8 @@ import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { materialRepository } from "../repository.js";
 import { normName } from "../logic.js";
-import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // jamais « tt.mm.jjjj » nu (agenten-datumfeld ③)
+import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // Paquet GO 34 ③ : plus d'input de date nu (agenten-datumfeld ③)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { verlustNachtraeglichAn, verlustBaustellen, verlustLage, verlustEmpfaengerVorschlag, verlustNachtraeglichFehler,
   verlustText, VERLUST_TEXTE, verlustMaAn, offeneVerlustMaMeldungen, VERLUST_MA_TEXTE } from "../verlustNachtraeglich.js";
 
@@ -34,8 +34,7 @@ export default function VerlustMelden({ weeks = [], toast, an, maAn, akteur, sch
   if (!verlustNachtraeglichAn({ an }) || !darf) return null;
   return (<>
     <button type="button" className="btn-ghost sm" data-anker="material-verlust-melden" onClick={() => setOffen(true)}>⚠ {tt(VERLUST_TEXTE.knopf)}</button>
-    {offen && <VerlustBlatt weeks={weeks} toast={toast} akteur={ak} onClose={() => setOffen(false)} />}
-    {verlustMaAn({ an: maAn }) && <VerlustMaBuero weeks={weeks} toast={toast} akteur={ak} />}
+    {offen && <VerlustBlatt weeks={weeks} toast={toast} akteur={ak} onClose={() => setOffen(false)} />}{verlustMaAn({ an: maAn }) && <VerlustMaBuero weeks={weeks} toast={toast} akteur={ak} />}
   </>);
 }
 
@@ -44,8 +43,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
   const d = datenVorgabe || q.data || {};
   const inventar = d.inventar || [], bewegungen = d.bewegungen || [], verluste = d.verlusteNachtraeglich || [];
   const heute = berlinTag(new Date());
-  const vg = vorgabe || {};   // volet MA : la déclaration du MA pré-remplit la feuille, le bureau la relit et la corrige
-  const [bs, setBs] = useState(clean(vg.baustelle)), [artikelId, setArtikelId] = useState(clean(vg.artikelId)), [menge, setMenge] = useState(vg.menge != null ? String(vg.menge) : "1");
+  const vg = vorgabe || {}; const [bs, setBs] = useState(clean(vg.baustelle)), [artikelId, setArtikelId] = useState(clean(vg.artikelId)), [menge, setMenge] = useState(vg.menge != null ? String(vg.menge) : "1");   /* volet MA : la déclaration du MA pré-remplit la feuille, le bureau la relit */
   const [feststellung, setFeststellung] = useState(clean(vg.feststellungsDatum) || heute), [vermutet, setVermutet] = useState("");
   const [grund, setGrund] = useState(clean(vg.grund)), [empf, setEmpf] = useState(null), [foto, setFoto] = useState(null);
   const [fehler, setFehler] = useState(""), [busy, setBusy] = useState(false), [erfolg, setErfolg] = useState("");
@@ -70,8 +68,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
         rolle: akteur.drole, feststellungsDatum: feststellung || heute, vermutetesDatum: vermutet || null,
         empfaenger: clean(empfName) || null,
         empfaengerId: vorschlag && normName(empfName) === normName(vorschlag.name) ? vorschlag.id : null,
-        fotoId, fotoName: foto ? foto.name : null });
-      if (onGebucht) await onGebucht(r);
+        fotoId, fotoName: foto ? foto.name : null }); if (onGebucht) await onGebucht(r);
       queryClient.invalidateQueries({ queryKey: ["material"] });
       const wort = (r.weg === "ausgabe" ? "✓ " + tt("Verlust gebucht — Bestand abgeschrieben") : "✓ " + tt("Verlust nachträglich gebucht — Bestand abgeschrieben"))
         + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");

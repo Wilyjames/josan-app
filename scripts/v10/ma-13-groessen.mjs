@@ -4,7 +4,7 @@
 // mesure : défilement horizontal de la page, éléments hors écran (hors
 // conteneurs qui défilent eux-mêmes), barre du bas dans la fenêtre.
 // Usage : node scripts/v10/ma-13-groessen.mjs   (code 0 = 0 défaut)
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));

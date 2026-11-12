@@ -5,7 +5,7 @@
 //  mit Betrag und Grund), changements de statut, Kataloge. Soll commandé
 //  contre Ist exécuté : `projekte/logic.js#projektIst` et `budgetStand`.
 // ============================================================
-import { projektIst, budgetStand } from "../../projekte/logic.js";
+import { projektIst, budgetStand } from "../../projekte/logic.js"; import { planLaedtNoch, PLAN_LAEDT_TEXT } from "../../../lib/ladeplan.js";   // BA-04 · G23
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, imZeitraum, euro, rund2,
@@ -21,7 +21,7 @@ const OFFEN = /erfasst|pruefung|eingereicht/i; const STUFE_WORT = { ok: "im Rahm
  */
 export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new Date(), aktionName = (c) => c } = {}) {
   const buch = neuesBuch({ abteilungId: "projekte", spanne });
-  const stichtag = stichtagVon(spanne, jetzt);
+  const stichtag = stichtagVon(spanne, jetzt);   if (planLaedtNoch(null, stichtag)) buch.hinweise.push(PLAN_LAEDT_TEXT);   // BA-04 · G23 : l'Ist va jusqu'au stichtag — une semaine passée encore en chargement le rend trop petit
   const anfrageTage = schwelle(schwellen.anfrageTage, 5);
   const projekte = (welt.projekte || []).filter(Boolean);
   const nachtraege = (welt.nachtraege || []).filter(Boolean);

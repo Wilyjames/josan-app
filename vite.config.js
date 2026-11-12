@@ -12,7 +12,7 @@ const RACINE = fileURLToPath(new URL('.', import.meta.url)).split('\\').join('/'
 
 // 28.10.2026 (EXT-34) : les bancs de coût (millisecondes mesurées) — voir `projects` plus bas.
 const ZEITBAENKE = [
-  'src/__tests__/**/*-perf-pglite.test.js',
+  'src/__tests__/**/*-perf-pglite.test.js', 'src/__tests__/audit.last-200.test.js', 'src/__tests__/w4/r34-ma-dokumente-linear-pglite.test.js', 'src/__tests__/lot-g2/spiegel-inkrementell-pglite.test.js',   // ZÉRO ROUGE 12.11 (train 34, A.chef-lib) : trois bancs CHRONOMÉTRÉS (audit.last-200 ⑤ et r34 ③ : seuils en ms ; lot-g2 : total_time des déclencheurs, pg_stat_xact_user_functions, comme son jumeau r332) jouent seuls, après le reste — aucune borne ni délai touchés
   'src/__tests__/ext19/dokumente-schrumpf-wache-pglite.test.js',
   'src/__tests__/ext17/dokumente-koepfe-ein-parse-pglite.test.js',
   'src/__tests__/w4/r332-spiegel-inkrementell-pglite.test.js',

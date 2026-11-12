@@ -8,8 +8,9 @@
 //  Usage : node scripts/css-mobil/ma-tank-anfrage.mjs [url] [sortie.json] [--mutant]
 //   --mutant : l'ancien dessin (aide sans marge, motifs en flex libre, carte en colonne centrée) → rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-tank-anfrage.json";
 const ALT = ".maapp .mxb3-nk .kfs-list>.hint{padding:0!important}.maapp .mxb3-nk .kfs-motive{display:flex!important}.maapp .mxb3-nk .kfs-motiv{width:auto!important}"

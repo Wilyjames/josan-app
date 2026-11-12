@@ -1,0 +1,17 @@
+/* M3.css-cibles (12.11.2026, wagon W5b-cibles-modules) — période du Statistiker (statistiker-periode) en
+   TACTILE. Feuille portée par DatevEinstellungen.jsx (importé de façon statique
+   par StatistikBereich.jsx, qui est pris).
+   ① « Tag / Woche / … » (26 à 33 px de large) : bande d'onglets soulignés,
+     18 px entre onglets (refonte/szene.js:227) ; largeur visible inchangée, zone
+     ::after de 44 px dans l'écart ;
+   ② ‹ › (21 px) : 44 px de large, comme le hotfix bureau ① le veut.
+   Bout de bande : la bande défile (overflow-x:auto) et rogne à son bord ; le
+   premier et le dernier bouton prennent 4 px vers le bord (la marge de la
+   bande) et le reste vers l'intérieur, dans l'écart de 18 px. */
+@media (pointer:coarse){
+ .shell .st-period .seg>button{position:relative}
+ .shell .st-period .seg>button::after{content:"";position:absolute;left:min(-1px,calc((100% - var(--tap,44px)) / 2 - .5px));right:min(-1px,calc((100% - var(--tap,44px)) / 2 - .5px));top:min(0px,calc((100% - var(--tap,44px)) / 2));bottom:min(0px,calc((100% - var(--tap,44px)) / 2))}
+ .shell .st-period .seg>button:first-child::after{left:-4px;right:min(-1px,calc(100% + 4px - var(--tap,44px) - .5px))}
+ .shell .st-period .seg>button:last-child::after{right:-4px;left:min(-1px,calc(100% + 4px - var(--tap,44px) - .5px))}
+ .shell .st-period .st-nav>button{min-width:var(--tap,44px)}
+}

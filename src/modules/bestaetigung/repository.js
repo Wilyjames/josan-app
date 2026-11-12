@@ -934,6 +934,9 @@ const _rueckRepositoryRoh = {
     // lisent dans state:monatsabschluss (abschluss/repository.js ABSCHLUSS_KEY) ;
     // illisible → tout est réputé clos (fail-closed : un écrivain automatique
     // ne fabrique pas un changement de paie dans le doute).
+    // M3.perf-plan (11.11) : le filtre « mois clos » ne fait qu'ENLEVER des conflits. Sans candidat même
+    // mois ouverts, rien à basculer : on ne relit pas state:monatsabschluss (GET + eigen_lesen à chaque ouverture du Wochenplan Dispo).
+    if (!abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, { geschlossen: () => false }).length) return { faelle: [], notifs: [] };
     let abschluss = null;
     try { abschluss = await sGet("state:monatsabschluss", {}); } catch { abschluss = null; }
     const geschlossen = (monat) => !abschluss || typeof abschluss !== "object"
