@@ -183,7 +183,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const ablehnen = async (v) => {
-    const a = await frage({ titel: tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"),
+    const a = await frage({ gefahr: false, titel: tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"),
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Ablehnen") });
     if (!a || !a.ok) return;
     const grund = a.text;
@@ -516,7 +516,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <button className="btn-ghost sm" data-geste="fahrer-wechseln"
                       title={tt("Fahrer wechseln — der Führerschein wird geprüft, alle werden informiert")}
                       onClick={async () => {
-                        const n = await frage({ titel: tt("Neuer Fahrer? (Name aus der Stammliste)"),
+                        const n = await frage({ gefahr: false, titel: tt("Neuer Fahrer? (Name aus der Stammliste)"),
                           eingabe: { label: tt("Fahrer"), vorgabe: (f.fahrer && f.fahrer.name) || "", pflicht: true },
                           okLabel: tt("Weiter") });
                         if (!n || !n.ok || !String(n.text).trim()) return;
@@ -578,12 +578,12 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                   {darfIchSchreiben && f.status === "Bestätigt" &&
                     <button className="btn-ghost sm" data-geste="treffpunkt-aendern" data-anker="fg.treffpunkt-aendern" title={tt("Treffpunkt / Abfahrt ändern — Beteiligte werden informiert")}
                       onClick={async () => {
-                        const t1 = await frage({ titel: tt("Neuer Treffpunkt?"),
+                        const t1 = await frage({ gefahr: false, titel: tt("Neuer Treffpunkt?"),
                           eingabe: { label: tt("Treffpunkt"), vorgabe: f.treffpunkt || "" },
                           okLabel: tt("Weiter") });
                         if (!t1 || !t1.ok) return;
                         const treff = t1.text;
-                        const t2 = await frage({ titel: tt("Neue Abfahrtszeit?"),
+                        const t2 = await frage({ gefahr: false, titel: tt("Neue Abfahrtszeit?"),
                           eingabe: { label: tt("Abfahrtszeit"), vorgabe: f.abfahrtZeit || f.uhrzeit || "" },
                           okLabel: tt("Ändern") });
                         if (!t2 || !t2.ok) return;
@@ -594,7 +594,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       }}>✏ {tt("ändern")}</button>}
                   {darfIchSchreiben && f.status === "Bestätigt" &&
                     <button className="btn-ghost sm" data-geste="problem-melden" onClick={async () => {
-                      const a = await frage({ titel: tt("Was ist das Problem? (Pflicht)"),
+                      const a = await frage({ gefahr: false, titel: tt("Was ist das Problem? (Pflicht)"),
                         eingabe: { label: tt("Problem"), pflicht: true }, okLabel: tt("Melden") });
                       if (!a || !a.ok || !String(a.text).trim()) return;
                       const text = a.text;
