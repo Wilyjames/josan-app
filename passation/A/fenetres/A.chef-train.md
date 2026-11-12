@@ -326,3 +326,10 @@
 - Sortis par revert déclaré à 20:00Z : T24 (402170), ① css-403-405, LN papier + preuve, hotfix sombre en ligne. Le sombre feuilles reste (indépendant). LN et le sombre partent en express.
 - Au 36 : t01, t04, t06, t48, T38 + R16, Plansperre, ba-13 B, t03, banc dat-dateien-perf de 418600, gardes parcours-015, W10-glocke, km-kopfzahl, ln-dossier-props, abschluss-ln-box.
 - En cours : retrait de la ligne ln_art_gewaehlt (chef-uniques, sinon revert déclaré de la ligne) ; c8-kaskade ③ et ketten ② : 5 mesures par base (règle M2 : médiane de la tête < 1,15 × médiane de c502, sinon bissection par la durée) ; kette.sh une fois + acte c-eventlog unique ; puis tête GELÉE → M2 → GO du propriétaire.
+
+## 20:47Z — 35 GELÉ
+- Tête gelée : a/train35-1112 @3980e182c8, gel 20:39Z. 40 migrations = VC39 (cecea6a9) + 431340 (dans le dépôt, en prod depuis 19:45Z). Retrait de ln_art_gewaehlt par chef-uniques @263e64505b (f02fa3e128).
+- kette.sh une fois (artefacts 8972a81596). Acte c-eventlog UNIQUE 85 → 94 (9 déclencheurs nommés ; PGlite : c502 82, tête 94).
+- Mesures : c8-kaskade ③, médiane 9142 contre 8275 ms sur c502 (×1,105) → temps sous charge, non bloquant, porteur charge-rouges au 36 ; ketten ② 5/5 vert.
+- 3 rouges, à corriger avant 21:20Z (pas de classement, décision M2) : liens / kanalRepository.zuruecknehmen → instrument ERZEUGEN=1 gate-sweep par t34-a, en commit déclaré (diff = cette porte seule) ; befunde-03 (P067-6) et un-trou ④ (P052-4) → chef-uniques-a (déplacement de ligne ou perte d'appel ; une perte fait sortir le wagon).
+- GO prévu vers 21:45–22:00Z.
