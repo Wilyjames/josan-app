@@ -1,0 +1,19 @@
+{
+  "cible<44 souris (> 1180)|button[data-anker=\"nav.faden-gruppe\"].nav-faden-teil":
+    "défaut réel, souris seulement. Au pouce la feuille relève la cible : mesuré 60x44 à 768, 820 et 1180 px (pointer:coarse), et le balayage ne sort aucun cas tactile. À la souris les 804 cas font 18 px de haut — sous le plancher souris de 24x24 (WCAG 2.5.8) autant que sous 44. Correctif : du rembourrage vertical, pas un min-height de 44.",
+
+  "cible<44 souris (> 1180)|button[data-anker=\"nav.favorit\"].nav-faden-stern":
+    "partiellement faux positif — 268 cas réels, 536 faux positifs. 44 est le plancher du POUCE : au tactile l'étoile est mesurée 44x44 à 768, 820 et 1180 px, et le balayage n'en sort aucun cas. Restent les cas souris : 28x57 et 28x36 (536 cas, 1440 et 1920 px) passent le plancher souris de 24x24 et tombent ; 28x18 à 1280 px (268 cas) reste un défaut.",
+
+  "texte-deborde|div[data-anker=\"einsatzleiter-plan-semaine-naviguer\"].wp > button":
+    "faux positif : la coupe de 6 px porte sur la BOÎTE du glyphe — getClientRects du nœud de texte, approche et chasse comprises — et non sur son encre. Photo bilanz/1440/hell agrandie 4x : « ‹ » et « › » sont entiers, rien n'est rogné. Les 468 cas tombent.",
+
+  "cible<44 souris (> 1180)|button[data-anker=\"nav.link-kopieren\"].nav-faden-link":
+    "partiellement faux positif — 268 cas réels, 164 faux positifs. Au pouce le bouton est mesuré 97x44 à 768, 820 et 1180 px, sans aucun cas tactile. À la souris, 132x36 et 144x36 (164 cas, 1440 et 1920 px) passent le plancher souris de 24x24 et tombent ; 97x18 à 1280 px (268 cas) reste un défaut.",
+
+  "cible<44 souris (> 1180)|div.fsearch.msuche > div.fsearch-bar > input":
+    "faux positif : aucun cas tactile (au pouce la cible atteint 44). Les 338 cas sont souris, et le champ y fait 34 px de haut pour 865 à 1485 px de large — au-dessus du plancher souris de 24x24. C'est le seuil du pouce appliqué à une souris. Le rembourrage de 8 px de .fsearch-bar n'est pas cliquable (une div, pas un label) : la remarque vaut d'être notée, elle ne fait pas le défaut.",
+
+  "contraste|tr > td.r > span":
+    "défaut réel, confirmé en source. BaustellenPostfach.jsx:1330-1331 pose la couleur en STYLE EN LIGNE depuis C.green / C.red / C.amber, qui sont les teintes de la palette CLAIRE : le thème sombre en hérite tel quel. 2,34:1 au pire pour un seuil de 4,5, et le symbole « ✓ » / « — » porte SEUL l'information de la colonne (LN, RE) — il n'y a pas de libellé à côté."
+}
