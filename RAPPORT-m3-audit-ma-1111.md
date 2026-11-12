@@ -173,9 +173,26 @@ Diff du détecteur de calque, prêt à recopier :
 
 ## 7. Masquage et porte
 
-`node scripts/m3-css/masquer.mjs <json> <arbre gardé>` puis `node scripts/m3-css/porte.mjs <json> <arbre>`
-(outils communs @b23ed8d7f4) : **128 noms surveillés**, 60 textes nettoyés, porte **code 0**.
-`porte.mjs --texte` passée sur le RÉSUMÉ **et** sur ce rapport, code 0. Les `.jsonl` sont filtrés sur le
+Chaîne **refondue** (ordre de M3.chef-css), outils pris par
+`git checkout origin/m3/css-balayage-1111 -- scripts/m3-css` **@2bdbb4f645** dans l'arbre d'audit — jamais
+depuis une copie de scratchpad — et **non commités dans cette branche**. Rejouée **sans navigateur** sur le
+`.jsonl` déjà mesuré :
+
+```
+node scripts/m3-css/porte-deux-regimes.mjs <json> <arbre gardé>   # masquage + porte à deux régimes
+node scripts/m3-css/porte.mjs             <json> <arbre gardé>    # porte commune, JSON
+node scripts/m3-css/porte.mjs --texte     <RAPPORT|RÉSUMÉ|jsonl> <arbre gardé>
+```
+
+· `porte-deux-regimes.mjs` : 426 noms connus, **1018 formes** · 0 texte de paie · **0 forme de nom** ·
+0 civilité → PORTE OUVERTE · fichier **inchangé octet pour octet**.
+· `porte.mjs` sur le JSON : **code 0**. · `porte.mjs --texte` sur le RÉSUMÉ, sur ce rapport et sur le
+`.jsonl` brut : **code 0** chacun.
+· **Moignons : 0.** Le régime « texte peint masqué en entier dès qu'une forme apparaît » n'a eu à jouer
+nulle part : le profil MA ne peint aucun nom. Le JSON régénéré depuis le `.jsonl` est champ pour champ
+identique au JSON commité (seul `genere` change), donc le masquage n'a rien amputé.
+· Le « 60 textes nettoyés » annoncé plus tôt comptait les **décimales de couleur** amputées par l'ancien
+motif « téléphone », pas des noms ; corrigé dans l'outil commun (@0dd94b1f69). Compte honnête : **0**. Les `.jsonl` sont filtrés sur le
 champ `view` en JSON, jamais par motif de texte. Le masquage se fait **après** chaque agrégation : régénérer
 le JSON réintroduit les textes.
 

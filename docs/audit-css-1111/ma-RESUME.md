@@ -130,14 +130,24 @@ pendant que la feuille de détail est ouverte, 4 cases) ; `texte-deborde` de 11 
 
 ## 6. Masquage
 
-`masquer.mjs` puis `porte.mjs` (outils communs @b23ed8d7f4), sur l'arbre mesuré : **128 noms surveillés**,
-60 textes nettoyés, et la porte rend **code 0** — « 0 nom de personne, 0 contact, 0 texte de paie en clair ».
-La porte texte (`porte.mjs --texte`) est passée sur ce résumé et sur le RAPPORT. Aucune photo n'est commitée,
-et l'identifiant du harnais MA n'apparaît dans aucun fichier.
+Chaîne refondue, outils pris par `git checkout origin/m3/css-balayage-1111 -- scripts/m3-css` **@2bdbb4f645**
+(jamais depuis une copie), et rejouée **sans navigateur** sur le `.jsonl` déjà mesuré :
 
-Le motif « téléphone » du masqueur attrapait auparavant les décimales d'une couleur `color(srgb …)` et
-effaçait la teinte des voiles ; **corrigé dans l'outil commun** (@0dd94b1f69, `(?<![\d.])` devant le motif).
-Cette sortie est régénérée avec les outils @f6df498425 : les couleurs des voiles sont **intactes**.
+| étape | outil | résultat |
+|---|---|---|
+| masquage + porte à deux régimes | `porte-deux-regimes.mjs` | 426 noms connus, **1018 formes** surveillées · 0 texte de paie · **0 forme de nom** · 0 civilité → **PORTE OUVERTE** |
+| porte commune, JSON | `porte.mjs` | **code 0** — 0 nom, 0 contact, 0 texte de paie en clair (101 noms relus dans `src/lib`) |
+| porte commune, texte | `porte.mjs --texte` | **code 0** sur ce résumé, sur le RAPPORT **et** sur le `.jsonl` brut |
+
+**Aucun moignon : 0.** Le régime « dans un « … », dès qu'une forme de nom apparaît le texte part en entier »
+n'a eu à s'appliquer nulle part ici — le profil MA ne peint aucun nom de collègue. Le JSON régénéré depuis
+le `.jsonl` brut est **champ pour champ identique** au JSON commité (seul l'horodatage `genere` change) :
+le masquage ne retire rien, donc il n'a rien amputé non plus.
+
+Rectification d'un chiffre de la version précédente de ce résumé : « 60 textes nettoyés » ne comptait pas des
+noms, mais les **décimales de couleur** que le motif « téléphone » amputait (`color(srgb 0.047 …)`). Ce défaut
+est corrigé dans l'outil commun (@0dd94b1f69, `(?<![\d.])`) ; le compte honnête, outils @2bdbb4f645, est
+**0 texte masqué**. Aucune photo n'est commitée, et l'identifiant du harnais MA n'apparaît dans aucun fichier.
 
 ## 7. Comment c'est mesuré
 
