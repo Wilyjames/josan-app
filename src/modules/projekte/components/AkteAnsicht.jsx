@@ -28,7 +28,7 @@
 //  vaut `[]` et se dit « aucun ». `null ≠ []` : c'est le n°450, et un « 0
 //  Dokumente » affiché sur une lecture refusée serait le même mensonge.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -66,6 +66,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 //  objet ne peuvent pas avoir deux règles.
 // ------------------------------------------------------------
 import { auditProbe, probeMaengel } from "../../../lib/audit/probe.js";
+import { radarAblegen } from "../../smart/radarRepository.js";   // SMART CH6 (12.11)
 import { nichtkonformitaetenRepository, NK_QK, nkFuerBaustellen } from "../../../lib/audit/nichtkonformitaeten.js";
 // K2 (01.10.2026, Wortlaut 330) : le paquet se prépare AVEC sa couverture.
 import { nachweisPaketVorbereiten } from "../../datencenter/nachweisPaketVorbereiten.js";
@@ -255,6 +256,9 @@ export default function AkteAnsicht({
     return { qualis, durch, verlauf };
   };
   const [probe, setProbe] = useState(null);
+  // SMART CH6 (12.11) : chaque probe calculée (bouton « Audit-Probe » ou paquet) est rangée pour la Lage
+  // (smart.radar_lage ; AUS : aucun appel). Par effet, pour que les deux calculs gardent leur forme (banc AUD-D18-004).
+  useEffect(() => { if (probe) radarAblegen(probe); }, [probe]);
   const [paket, setPaket] = useState(null);
   const [paketDeckung, setPaketDeckung] = useState(null);
   const [laeuft, setLaeuft] = useState("");

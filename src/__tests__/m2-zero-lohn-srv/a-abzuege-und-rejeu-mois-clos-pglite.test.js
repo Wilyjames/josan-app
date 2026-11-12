@@ -22,9 +22,15 @@
 //  buero, lohnsonderfall, nachweis — origin/m2/zero-mois-clos-1111
 //  (20261111429810 / 429820, AUS).
 //  Convention : voir _lohn-srv-basis.js (LOHN_SRV_SOLL=1 → rouge mesuré).
+//  Correctif a-1 : 20261111429940 (interrupteur lohn.abzug_vorschuss_monat,
+//  AUS par défaut) — LOHN_SRV_SOLL=1 LOHN_SRV_EIN=1 : a-1 vert, a-2 reste rouge.
+//  Correctif a-2 : 20261111429941 (interrupteur antraege.sonstige_tabelle_garde,
+//  AUS par défaut), tenu sous EIN par a3-sonstige-antraege-tabelle-ein ; ce banc
+//  reste le constat AUS (sous EIN, l'update de EL / Verwaltung rend 42501, pas "0").
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import process from "node:process";
 import { SOLL, ZU, OFFEN, MA1, MA2, SONST, FUEL, MELDUNG, lohnWeltAufbauen, versuch, KV_UPDATE, KV_UPSERT, geschlossen, kopie } from "./_lohn-srv-basis.js";
 
 let db;
@@ -48,7 +54,14 @@ const GESTE = {
 // Lohn ne crée pas de retenue Kraftstoff (trg_16 teilrecht) : il en change le montant
 const FUEL_BETRAG = (id) => JSON.stringify({ ...FUEL, lohnabzuege: FUEL.lohnabzuege.map((a) => (a.id === id ? { ...a, betrag: 1 } : a)) });
 
-beforeAll(async () => { db = await lohnWeltAufbauen(); }, 300000);
+// LOHN_SRV_EIN=1 (avec LOHN_SRV_SOLL=1) : pose l'interrupteur de 20261111429940
+// (read_from["lohn.abzug_vorschuss_monat"] = 'ein') — les FAUTE a-1 passent au vert ;
+// le banc a2-vorschuss-monat-ein le tient en continu. Par défaut : rien (constat AUS).
+beforeAll(async () => {
+  db = await lohnWeltAufbauen();
+  if (process.env.LOHN_SRV_EIN === "1")
+    await db.query(`update public.app_config set value = value || '{"lohn.abzug_vorschuss_monat": "ein"}'::jsonb where key = 'read_from'`);
+}, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
 describe("(a)(d) Abzüge sur mois clos — serveur", () => {

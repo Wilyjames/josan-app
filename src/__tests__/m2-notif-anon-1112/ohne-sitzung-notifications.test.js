@@ -41,12 +41,13 @@ describe("garde sans session · /rest/v1/notifications", () => {
     expect(echt).toHaveBeenCalledTimes(1);
   });
 
-  it("③ les autres chemins ne sont pas touchés (auth, app_config, notification_gelesen)", async () => {
+  // RÉÉCRITURE DÉCLARÉE (M2 11:03Z, garde sur tout /rest/v1/ sauf app_config) : `notifications_archiv`
+  // (table fictive) sort des témoins « partent » — elle est désormais retenue à bon droit.
+  it("③ les autres chemins ne sont pas touchés (auth, app_config)", async () => {
     const echt = vi.fn(async () => new Response("[]", { status: 200 }));
     const f = ohneSitzungFetch(() => echt);
     await f("https://p.supabase.co/auth/v1/token?grant_type=refresh_token", { headers: ANON() });
     await f(P + "app_config?select=key", { headers: ANON() });
-    await f(P + "notifications_archiv?select=id", { headers: ANON() });
-    expect(echt).toHaveBeenCalledTimes(3);
+    expect(echt).toHaveBeenCalledTimes(2);
   });
 });

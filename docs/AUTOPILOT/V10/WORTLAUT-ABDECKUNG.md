@@ -2,17 +2,17 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-12 13:55.
+Compile le 2026-11-12 21:33.
 
 ## Le compte
 
 538 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 529 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 4 n'en portent AUCUNE : la
+autres, 531 portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; 2 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 529, 125 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 531, 125 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -20,8 +20,6 @@ section, et la colonne "preuve" de la table le dit entree par entree.
 
 ## Les regles sans preuve
 
-523 : LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA
-525 : LE MATÉRIEL LOUÉ SE FAIT DANS L'APP ; CHAQUE PROFIL A SON POSTFACH
 554 : LA SCHICHT DU MITARBEITER DIT LE STATUT DU MATÉRIEL DU JOUR ET SON UNITÉ ; ET UN RENOMMAGE DE FONCTION NE CHANG
 559 : OPUS 5.5 EST PERMIS ; LA CLAUSE 548 EST LEVÉE. Reçu le 06.11.2026. ① Une fenêtre, un agent ou une session de tr
 
@@ -38,7 +36,7 @@ Leur preuve se lie par le TITRE dans les dossiers, jamais par le numero.
 ## Le code sans loi
 
 Modules de src/modules sans UNE citation du Wortlaut :
-ma-einreichen, ma-profil, ma-suche, maB3, maHeute, maTabbar, maTabbarB2, maTeamB2
+geraet, ma-einreichen, ma-profil, ma-suche, maHeute, maTabbar, maTabbarB2, maTeamB2, rueckgaengig
 
 ## Les regles prouvees SEULEMENT par une revendication de Revier
 
@@ -364,7 +362,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 200 | LE n°189 EST RELU, SUR DÉCISION DE WILFRID, ET LE LIVRE PORTE TOUTE | code | — | 1 | — |
 | 201 | LA PIÈCE NE DIT PLUS D'OÙ VIENT LE NOM. La documentation nomme les | code | — | 2 | — |
 | 202 | LA TAILLE ET LA POLICE D'ÉCRITURE SE RÈGLENT À VOLONTÉ. Neuf crans de | code | — | 1 | — |
-| 203 | LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES | code | — | 3 | — |
+| 203 | LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES | code | — | 6 | — |
 | 204 | LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été | code | — | 1 | — |
 | 205 | LA PORTE D'ENTRÉE : TROIS LIGNES, ET RIEN QUI ENCOMBRE. Une suite | code | — | 1 | — |
 | 206 | LE CHOIX DE LA POLICE SE VOIT, ET IL PORTE LE THÈME DE LA MAISON. | code | — | 1 | — |
@@ -380,7 +378,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 216 | UNE ATTRIBUTION SE PROUVE PAR UNE SOURCE INDÉPENDANTE, PAS PAR SA | code | METHODE-v10 | 1 | — |
 | 217 | LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX | code | — | 3 | — |
 | 218 | LES PDF SONT DE NOUVEAU PERMIS. L'ordre du 17.09 visait un concept | code | — | 1 | — |
-| 219 | LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE | code | — | 114 | — |
+| 219 | LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE | code | — | 115 | — |
 | 220 | ATWS : LE NOMBRE DE BOX À CÔTÉ DE LA QUANTITÉ, ET POUR LES ATWS | code | — | 14 | — |
 | 221 | LES DEUX MONDES AU MÊME NIVEAU, TOUJOURS, ET À TOUS LES ÉTAGES. | code | — | 1 | — |
 | 222 | LE LOHN-MANAGER RÉAJUSTE LES HEURES DE TOUT LE MONDE, ET TOUT ÉCART | code | — | 19 | — |
@@ -419,16 +417,16 @@ aller lire, et le compte ne doit pas monter en silence.
 | 256 | L'ANNEXE PERSONAL SE LIT DANS L'ORDRE DU TEMPS. Elle porte les | code | — | 2 | — |
 | 257 | LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT | code | — | 14 | — |
 | 258 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE | code | — | 12 | — |
-| 259 | UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA | code | — | 16 | — |
-| 260 | ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à | code | — | 52 | — |
+| 259 | UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA | code | — | 17 | — |
+| 260 | ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à | code | — | 53 | — |
 | 261 | L'ABONNEMENT SUPABASE CONTINUE ; LA SAUVEGARDE COMPLÈTE EST EN PAUSE, | Revier seul | FENSTER-Betrieb (Infrastruktur: Supabase-Abo, kein App-Code) | 0 | — |
 | 262 | LE STATUT DU MATÉRIEL SE SAISIT DANS LE PANNEAU DE PLANIFICATION ET | code | — | 5 | — |
 | 263 | LE LN DIGITAL : LE LEISTUNGSNACHWEIS VORBEREITET SE CORRIGE À LA | code | — | 24 | — |
 | 264 | L'EINSATZLEITER A ACCÈS À TOUT CE QUI CONCERNE LE MATÉRIEL. Toutes | code | — | 2 | — |
 | 265 | TOUT CE QUI EST FAIT ET VERT SE DÉPLOIE EN STAGING ET EN PRODUCTION, | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
-| 266 | UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU | code | — | 33 | — |
+| 266 | UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU | code | — | 35 | — |
 | 267 | LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES | code | — | 20 | — |
-| 268 | L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC | code | — | 52 | — |
+| 268 | L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC | code | — | 55 | — |
 | 269 | LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE | code | — | 25 | — |
 | 270 | LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois | code | — | 29 | — |
 | 271 | DEUX AJOUTS AU CONCEPT UNTERKUNFT ET TANKGELD, À EXÉCUTER. | code | — | 6 | — |
@@ -488,7 +486,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 328 | LA MISE À JOUR DU PLANUNGSASSISTENT, DEMANDÉE À UNE FENÊTRE, N'EST | code | — | 1 | — |
 | 329 | OUVRIR LE SITE ET TOUT VOIR À L'ÉCRAN. Reçu le 01.10.2026 au soir. | code | — | 1 | — |
 | 330 | TOUT CORRIGER, SANS OUBLIER LA SEITENABDECKUNG NI CE QUI RESTE À | code | — | 8 | — |
-| 331 | CE QUI N'A PAS ÉTÉ FAIT SE FAIT. Reçu le 01.10.2026 à 21h54, après le | code | — | 4 | — |
+| 331 | CE QUI N'A PAS ÉTÉ FAIT SE FAIT. Reçu le 01.10.2026 à 21h54, après le | code | — | 5 | — |
 | 332 | LE PLANUNGSASSISTENT PASSE DANS UNE NOUVELLE DIMENSION. Reçu le | code | — | 5 | — |
 | 333 | LE CONCEPT VERSION 2 DU PLANUNGSASSISTENT EST ACCEPTÉ, SANS | code | — | 3 | — |
 | 334 | LA SEITENABDECKUNG REND 100 % DE VERT, ABSOLUMENT. Reçu le 01.10.2026 | code | — | 5 | — |
@@ -592,12 +590,12 @@ aller lire, et le compte ne doit pas monter en silence.
 | 433 | KW 41 ET 42 : SAUVEGARDER, EFFACER COMPLÈTEMENT TOUT CE QUI ÉTAIT LÀ, | code | FENSTER-Koordination (KW 41 und 42: sichern, leeren, neu einspielen) | 1 | — |
 | 434 | LE CLASSEUR « Einsatzplanung Dispo 2026 (3).xlsx » DU DOSSIER Downloads, | Revier seul | FENSTER-Import (w440-import: die Mappe aus Downloads) | 0 | — |
 | 435 | DANS LE WOCHENPLAN, ON PEUT EFFACER UNE BAUSTELLE (UN KASTEN ENTIER) ET | code | — | 10 | — |
-| 436 | TOUTES LES INDICATIONS SUR LE MITARBEITER PLANIFIÉ SE FONDENT SUR | code | — | 11 | — |
+| 436 | TOUTES LES INDICATIONS SUR LE MITARBEITER PLANIFIÉ SE FONDENT SUR | code | — | 12 | — |
 | 437 | LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE, QUELLES QUE SOIENT LES | code | — | 8 | — |
 | 438 | TOUT CE QUI RESTE SE FAIT EN UNE FOIS, PAR DES AGENTS LANCÉS EN | Revier seul | FENSTER-Koordination (alles Verbleibende auf einmal, durch parallele Agenten) | 0 | — |
 | 439 | CE QUE LA COORDINATION FAIT MAINTENANT ET TOUT CE QUI RESTE EST CONFIÉ | Revier seul | FENSTER-Koordination (alles Verbleibende den Agenten anvertraut) | 0 | — |
 | 440 | L'IMPORT DE L'EINSATZPLANUNG DANS L'APP S'ADAPTE AU CLASSEUR | code | FENSTER-Import (w440-import: der Import der Einsatzplanung passt sich der Mappe an) | 2 | — |
-| 441 | AU CRAN 140 % LE MENU DE GAUCHE PERD SA TENUE, ET LA LARGEUR DU MENU | code | — | 3 | — |
+| 441 | AU CRAN 140 % LE MENU DE GAUCHE PERD SA TENUE, ET LA LARGEUR DU MENU | code | — | 6 | — |
 | 442 | PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE | code | FENSTER-Scroll (scroll442: Standardgroesse und Scrollen ueberall, Josan denkt mit eingeschlossen) | 13 | — |
 | 443 | TOUT EST PREMIUM, ULTRA BEAU ET RAFFINÉ. Reçu le 07.10.2026, dans la | code | FENSTER-Scroll (scroll442: alles premium, ultra schoen, raffiniert) | 4 | — |
 | 444 | LE COMPTE MITARBEITER ET LA DISPO SONT REDESSINÉS, EN VERSION MOBILE | code | FENSTER-Dispo (dispo444 und w444-mitarbeiter: Mitarbeiterkonto und Dispo neu gezeichnet) | 11 | — |
@@ -611,12 +609,12 @@ aller lire, et le compte ne doit pas monter en silence.
 | 452 | LES TROIS DOCUMENTS (LEISTUNGSNACHWEIS, CHECKLISTE, BAUSTELLENKONTROLLE) | code | — | 14 | — |
 | 453 | LA CHARTE DE L'EXPÉRIENCE : LES AGENTS RECONÇOIVENT L'APP DANS CE | code | — | 2 | — |
 | 454 | LE SYSTÈME DES DOSSIERS EST PROGRAMMÉ EN ENTIER. Reçu le 08.10.2026, | code | — | 20 | — |
-| 455 | TOUT CE QUI MANQUE EST PROGRAMMÉ : LA SEITENABDECKUNG ET LE GATE SWEEP | code | — | 70 | — |
+| 455 | TOUT CE QUI MANQUE EST PROGRAMMÉ : LA SEITENABDECKUNG ET LE GATE SWEEP | code | — | 71 | — |
 | 456 | AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE | code | — | 15 | — |
 | 457 | RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE | code | — | 4 | — |
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | code | — | 2 | — |
 | 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | code | — | 36 | — |
-| 460 | LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL | code | — | 2 | — |
+| 460 | LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL | code | — | 6 | — |
 | 461 | LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le | Revier seul | FENSTER-Koordination (die Klauseln 458, 459 und 460 werden von Agenten programmiert) | 0 | — |
 | 462 | LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP | code | — | 3 | — |
 | 463 | IMPORT DE L'EINSATZPLANUNG, TROIS RÈGLES : ① « ABSPERRPOSTEN » EST | code | — | 4 | — |
@@ -679,8 +677,8 @@ aller lire, et le compte ne doit pas monter en silence.
 | 520 | LA LISTE DES PRÉFIXES RATTRAPE LE CODE, ET « RÉPARER » DEVIENT UN | code | — | 4 | — |
 | 521 | ON ASSIGNE PLUSIEURS FONCTIONS EN UN SEUL GESTE, PAS UNE PAR CLIC. | code | — | 5 | — |
 | 522 | CORRIGER ET DÉPLOYER. Reçu le 08.10.2026 à 22 h 32. L'objet de la | code | — | 1 | — |
-| 523 | LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA | aucune | — | 0 | — |
-| 525 | LE MATÉRIEL LOUÉ SE FAIT DANS L'APP ; CHAQUE PROFIL A SON POSTFACH | aucune | — | 0 | — |
+| 523 | LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA | code | — | 10 | — |
+| 525 | LE MATÉRIEL LOUÉ SE FAIT DANS L'APP ; CHAQUE PROFIL A SON POSTFACH | code | — | 13 | — |
 | 526 | LE LN SIGNÉ ET RENDU ARRIVE CHEZ LE LN-MANAGER, À UN ÉCRAN QUI LE | code | — | 18 | — |
 | 527 | LA KW 42 EST REMPLACÉE PAR L'ONGLET « 12.10.26-18.10.26 » DU CLASSEUR, SELON LES EXIGENCES DE L'APPLICATION. Ce | code | — | 5 | — |
 | 528 | LES SIX NOMS INCOMPLETS DE LA KW 42 SONT RELIÉS À LEUR FICHE, ET UNE FICHE « FRAU VON JURI » EST CRÉÉE. Les six | code | — | 3 | — |

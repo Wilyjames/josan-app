@@ -21625,7 +21625,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
    }
   },
   {
@@ -21695,7 +21695,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
    }
   },
   {
@@ -21766,7 +21766,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -23018,7 +23018,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
    }
   },
   {
@@ -23083,7 +23083,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
    }
   },
   {
@@ -23146,7 +23146,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
    }
   },
   {
@@ -23210,7 +23210,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
    }
   },
   {
@@ -23276,7 +23276,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
    }
   },
   {
@@ -24651,7 +24651,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1232 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    }
   },
   {
@@ -29759,7 +29759,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -29827,7 +29827,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    }
   },
   {
@@ -29898,7 +29898,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -29972,7 +29972,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    }
   },
   {
@@ -30279,7 +30279,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
    }
   },
   {
@@ -30838,7 +30838,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1232 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    }
   },
   {
@@ -31666,7 +31666,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -32162,7 +32162,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"

@@ -37,8 +37,9 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { istAdmin, darfMitarbeiterEinladen, einladeRollen, DROLE_ORDER } from "../roles.js";
 import { kontenFehlerText } from "../kontenFehler.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const TUER = readFileSync(
   new URL("../../../supabase/functions/admin-accounts/index.ts", import.meta.url), "utf8");
 
@@ -119,6 +120,8 @@ describe("n°463 · la limite d'envoi est un fait, pas une panne", () => {
       .toMatch(/grund: "unbekannt" \}, 400\)/);
     expect(TUER, "l'ancien renvoi du mot brut est interdit")
       .not.toMatch(/grund: "unbekannt", roh \}/);
+    expect(TUER, "et le reste garde son 400 ; le mot brut va au journal du serveur, pas au client (T23 12.11)")
+      .toMatch(/grund: "unbekannt" \}, 400\)/); expect(TUER).toMatch(/console\.error\("admin-accounts: invite abgelehnt", status, roh\)/);
   });
 
   it("⑧  quand la porte a rédigé sa phrase, l'écran la garde", () => {

@@ -36,6 +36,18 @@ async function probe(wer, fn) {
 }
 const jeRolle = async (rollen, fn) => { const aus = {}; for (const r of rollen) aus[r] = await probe(r, fn); return aus; };
 const mit = (o, wert) => Object.keys(o).filter((k) => o[k] === wert).sort();
+/** RETOURNÉS (M1.ba-02, 12.11, décision M1 sur le plan …pild) : dat-01/02/03 sont corrigés en prod par
+ *  20261111421300_s_chantier_spiegel_schreiben_fest_schalter, derrière read_from["chantier:spiegel_fest"]
+ *  = "an" (STANDARD AUS). Ce banc tourne avec les interrupteurs de prod (AUS) : les CONSTAT restent le
+ *  monde d'aujourd'hui ; les trois it allument l'interrupteur le temps de leur mesure. Sans 421300 :
+ *  ROUGES ; avec : VERTS. Vert d'après complet : spiegel-schreiben-fest-pglite. */
+const SPIEGEL_FEST = "chantier:spiegel_fest";
+async function mitSpiegelFest(fn) {
+  await db.query(`insert into public.app_config (key, value) values ('read_from', jsonb_build_object($1::text, 'an'))
+                  on conflict (key) do update set value = public.app_config.value || excluded.value`, [SPIEGEL_FEST]);
+  try { return await fn(); } finally { await db.query("update public.app_config set value = value - $1::text where key = 'read_from'", [SPIEGEL_FEST]); }
+}
+const VOLLZUGRIFF = ["chefin", "master"];   // sonder.vollzugriff (spiegel-schreiben-fest « AN : seuls master et chefin »)
 
 const DOKS = [
   { id: "d1", wurzel: "d1", version: 2, vorlage: "ln", zustand: "Entwurf", felder: { text: "ECHT-2" } },
@@ -90,9 +102,9 @@ describe("dat-01 · dokumente_versionen : l'archive des versions se détruit et 
     ]);
   });
 
-  it.fails("S-CHANTIER dat-01 : aucun profil sans sonder.vollzugriff n'efface ni ne réécrit une version archivée par REST", async () => {
-    const del = await jeRolle(SCHREIBER.filter((r) => r !== "master" && r !== "chefin"),
-      async () => (await db.query("delete from public.dokumente_versionen where id = 'd0'")).affectedRows);
+  it("S-CHANTIER dat-01 : aucun profil sans sonder.vollzugriff n'efface ni ne réécrit une version archivée par REST (chantier:spiegel_fest = an, 421300)", async () => {
+    const del = await mitSpiegelFest(() => jeRolle(SCHREIBER.filter((r) => r !== "master" && r !== "chefin"),
+      async () => (await db.query("delete from public.dokumente_versionen where id = 'd0'")).affectedRows));
     expect(mit(del, 1)).toEqual([]);
   });
 });
@@ -124,9 +136,9 @@ describe("dat-02 · ausgangsdokumente : le miroir se réécrit par REST, et la l
     }
   });
 
-  it.fails("S-CHANTIER dat-02 : le miroir ausgangsdokumente ne s'écrit que par son déclencheur — aucun profil ordinaire ne le réécrit par REST", async () => {
-    const upd = await jeRolle(SCHREIBER.filter((r) => r !== "master" && r !== "chefin"), async () => (await db.query(
-      "update public.ausgangsdokumente set daten = jsonb_set(daten, '{felder,betrag}', '\"999\"') where id = 'd3'")).affectedRows);
+  it("S-CHANTIER dat-02 : le miroir ausgangsdokumente ne s'écrit que par son déclencheur — aucun profil ordinaire ne le réécrit par REST (chantier:spiegel_fest = an, 421300)", async () => {
+    const upd = await mitSpiegelFest(() => jeRolle(SCHREIBER.filter((r) => r !== "master" && r !== "chefin"), async () => (await db.query(
+      "update public.ausgangsdokumente set daten = jsonb_set(daten, '{felder,betrag}', '\"999\"') where id = 'd3'")).affectedRows));
     expect(mit(upd, 1)).toEqual([]);
   });
 });
@@ -142,10 +154,16 @@ describe("dat-03 · Materialwirtschaft écrit les tables miroirs que le KV et l'
     expect(kv.material).toBe(false);
   });
 
-  it.fails("S-CHANTIER dat-03 : qui n'écrit pas state:baustellenfotos n'efface pas non plus une ligne de baustellen_fotos", async () => {
+  // dat-03, ATTENDU ALIGNÉ sur la règle relue de 421300 (décision M1, option (a)) : l'it.fails
+  // voulait « qui efface = qui écrit state:baustellenfotos » (9 profils). 421300 sous EIN est PLUS
+  // STRICT : seul sonder.vollzugriff écrit encore les miroirs en direct (aucune porte n'en a besoin,
+  // les miroirs s'écrivent par kvs_*, SECURITY DEFINER). L'it affirme donc : qui n'écrit pas le KV
+  // n'efface pas la table (aucun effaceur hors du KV), et seuls les porteurs de sonder.vollzugriff effacent.
+  it("S-CHANTIER dat-03 : qui n'écrit pas state:baustellenfotos n'efface pas non plus une ligne de baustellen_fotos (chantier:spiegel_fest = an, 421300 : sonder.vollzugriff seul)", async () => {
     const kv = await jeRolle(ALLE, async () => (await q("select public.app_state_schreibbar('state:baustellenfotos') s"))[0].s);
-    const del = await jeRolle(ALLE, async () => (await db.query("delete from public.baustellen_fotos")).affectedRows);
-    expect(mit(del, 1)).toEqual(mit(kv, true));
+    const del = await mitSpiegelFest(() => jeRolle(ALLE, async () => (await db.query("delete from public.baustellen_fotos")).affectedRows));
+    expect(mit(del, 1).filter((r) => kv[r] !== true)).toEqual([]);
+    expect(mit(del, 1)).toEqual(VOLLZUGRIFF);
   });
 });
 
