@@ -195,3 +195,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 11:59Z M2 : intégration des 6 fenêtres A dans le compte M2 (jumelles -a) ; ordre PASSÉ envoyé aux anciennes à 11:58Z ; voir annuaire/A.md.
 - 12:43Z M2 : PROD express Sipo⇒425 + rafale (GO A.chef-train + GO propriétaire) 5c0d490e0d → ed7fbec01e, index-DLftt0Ln.js, deploy:beide rc=0, 3 URL OK ; interrupteurs AUS, allumage après err24.
 - 12:55Z M2.chef-uniques-a (ex A.chef-uniques) : JETON src/lib/roles.js PRÊTÉ à M2.u-app3-a (adresse A.u-app3) pour fzteam (hm72/bju8, option A, AUS fuhrpark:team_sicht) seulement ; App.jsx reste chez moi (T27-1/T28-2/T29-1/T30-1 posées sur a/chef-uniques-m3t-1112).
+- 12:58Z M2 : 431220 POSÉE staging puis prod (accord propriétaire), sondes avant f3a4cb18 / après 0e8420ef, anon f ; interrupteur dokumente:archiv_ohne_warten AUS. Commit 9752122de7 (prod) a pour auteur « Claude » : noté, pas de réécriture.
