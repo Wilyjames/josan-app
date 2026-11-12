@@ -21,8 +21,11 @@ export const SEED = path.join(process.cwd(), "supabase", "seed.sql");
 // 26.10.2026 (M01/M04) : décor et ordre viennent de la procédure officielle,
 // scripts/lib/migrations-bootstrap.mjs — la même que db-test, db-apply et
 // db-manifest. Une seule copie : deux bancs mesurent la même base.
-export { SUPABASE_DEKOR as DECOR, ohneSupabaseExtension, VORHER } from "../../../../scripts/lib/migrations-bootstrap.mjs";
-import { ohneSupabaseExtension, VORHER } from "../../../../scripts/lib/migrations-bootstrap.mjs";
+export { ohneSupabaseExtension, VORHER } from "../../../../scripts/lib/migrations-bootstrap.mjs";
+import { ohneSupabaseExtension, VORHER, SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE } from "../../../../scripts/lib/migrations-bootstrap.mjs";
+// 12.11.2026 · M2 (decor-privileges, mesure) : le décor pose AUSSI les privilèges par défaut de la plateforme
+// AVANT les migrations (méthode de m2-s-droits/_welt.js, scripts/audit-rls.mjs) ; les `revoke` des migrations restent.
+export const DECOR = SUPABASE_DEKOR + "\n" + SUPABASE_STANDARDRECHTE;
 
 /** Les migrations, dans l'ordre, avec les deux que `VORHER` reordonne. */
 export function migrationsListe() {
@@ -41,6 +44,12 @@ export async function spielen(db, f) {
  *  portent donc pas. C'est EXACTEMENT pour cela que la RLS compte : la porte
  *  REST est grande ouverte, seule la policy juge. */
 export async function supabaseTischrechte(db) {
+  // 12.11.2026 · M2 (decor-privileges) : un monde posé avec DECOR porte les privilèges par défaut de la plateforme
+  // depuis AVANT les migrations — il ne faut RIEN rendre ici, sinon les `revoke` des migrations s'effacent.
+  // Un monde posé autrement (SUPABASE_DEKOR seul, d'autres outils) garde l'ancien geste.
+  const standard = (await db.query(`select count(*)::int n from pg_default_acl d join pg_namespace n on n.oid = d.defaclnamespace
+    where n.nspname = 'public' and d.defaclobjtype = 'r'`)).rows[0].n > 0;
+  if (standard) { await db.exec("grant usage on schema public to authenticated, anon;"); return; }
   await db.exec(`
     grant usage on schema public to authenticated, anon;
     grant select, insert, update, delete on all tables in schema public to authenticated;
