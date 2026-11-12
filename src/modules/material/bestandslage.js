@@ -12,6 +12,7 @@
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
 import { mengeZahl } from "./logic.js";
+import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const norm = (s) => clean(s).toLowerCase();
@@ -318,6 +319,25 @@ export function stornoKaskade(positionen = []) {
 // ============================================================
 //  6.6 L'ANALYSE — ce que le matériel coûte pour rien
 // ============================================================
+/**
+ * BA-05 · VT2609 material-6 — LA CONSOMMATION DES 30 DERNIERS JOURS, par article.
+ * `materialAnalyse` lit `bestand[].verbrauch30` ; la fiche du catalogue ne le
+ * porte jamais, donc le volet Überbestand ne se déclenchait pas. Source : le
+ * tiroir `verbrauch` du magasin, lignes non stornierten, jour Berlin de la
+ * Schicht (sinon `ts`), fenêtre [heute − 30, heute]. Map artikelId → menge.
+ */
+export function verbrauch30Je(verbrauch = [], { heute = berlinTag(new Date()) } = {}) {
+  const ab = berlinTagPlus(heute, -30);
+  const out = new Map();
+  for (const v of verbrauch || []) {
+    if (!v || v.storniert === true || !v.artikelId) continue;
+    const tag = String((v.schicht && v.schicht.tag) || (v.ts ? berlinTag(new Date(v.ts)) : "")).slice(0, 10);
+    if (!tag || tag < ab || tag > heute) continue;
+    out.set(v.artikelId, R2((out.get(v.artikelId) || 0) + (mengeZahl(v.menge) || 0)));
+  }
+  return out;
+}
+
 /**
  * « Pertes par Baustelle, dommages, articles rares, surstock, immobilisé,
  * réutilisation possible. » Chaque constat porte son chiffre ; sans
