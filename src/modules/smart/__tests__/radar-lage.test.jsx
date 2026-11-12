@@ -14,7 +14,9 @@ vi.mock("../../../data/backendFlag.js", () => ({ readFromKarte: () => KARTE }));
 let LIVE = null;   // null = table des droits pas lue → standard du code
 vi.mock("../../../lib/rechteSpeicher.js", async (orig) => ({ ...(await orig()), rechtOderStandard: (r, d, std) => (r === "sonder.smart_radar" && LIVE ? LIVE.includes(d) : (std || []).includes(d)) }));
 const { default: Lage, RadarKarte } = await import("../components/Lage.jsx");
-const { radarAblegen, radarZusammenfassung, radarLageLesen, RADAR_PROFILE } = await import("../radarRepository.js");
+const { radarAblegen, radarZusammenfassung, radarLageLesen, radarRecht } = await import("../radarRepository.js");
+/** Les six profils du plan CH6 : le standard du droit sonder.smart_radar (déclaré ici, plus exporté du code). */
+const SECHS = ["master", "chefin", "teamleiter", "qm", "lnb", "projektmanager"];
 const { lageFuer } = await import("../../../lib/smart/lage.js");
 const { auditProbe } = await import("../../../lib/audit/probe.js");
 
@@ -47,10 +49,10 @@ describe("CH6 · EIN", () => {
     LIVE = null;
   });
   it("les six profils ont la carte, les neuf autres non", () => {
-    expect(RADAR_PROFILE).toEqual(["master", "chefin", "teamleiter", "qm", "lnb", "projektmanager"]);
+    expect(ALLE.filter((d) => radarRecht(d)).sort()).toEqual([...SECHS].sort());
     for (const d of ALLE) {
       const h = rendu(d);
-      if (RADAR_PROFILE.includes(d)) expect(h, d).toContain('data-anker="lage.radar"');
+      if (SECHS.includes(d)) expect(h, d).toContain('data-anker="lage.radar"');
       else expect(h, d).not.toContain('data-anker="lage.radar"');
     }
   });
