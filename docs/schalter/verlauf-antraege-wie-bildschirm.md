@@ -49,7 +49,7 @@ Kein Recht wird geändert, keine Daten werden geschrieben (kein UPDATE, kein DEL
 select (select value ->> 'verlauf:antraege_wie_bildschirm' from public.app_config where key = 'read_from') as schalter,
        (select count(*) from pg_policies where schemaname = 'public' and policyname = 'event_log_antraege') as policies,
        (select count(*) from pg_proc where proname in ('verlauf_seite', 'verlauf_zu_refs', 'verlauf_richtigstellungen', 'verlauf_nutzung')
-          and prosrc like '%verlauf_antraege_zeile_frei%') as rpc_mit_klausel,
+          and prosrc like '%verlauf_antraege_sicht%') as rpc_mit_klausel,
        (select count(*) from pg_proc where proname = 'event_log_partition_anlegen'
           and prosrc like '%verlauf_antraege_partition%') as partition_zeile;
 -- AN erwartet: an | (Partitionen + 1) | 4 | 1 · AUS erwartet: null | 0 | 0 | 0
@@ -74,7 +74,7 @@ Ohne den zweiten Aufruf bleibt die Klausel stehen, lässt aber alles durch (`ver
 ## Kosten
 
 - Die Rechte werden **einmal je Abfrage** gelesen (`(select public.verlauf_antraege_sicht())`, InitPlan).
-- Je Zeile: eine SQL-Funktion IMMUTABLE ohne Tabellenzugriff (zwei Textauszüge, nur in der Domäne `antraege`).
+- Je Zeile: keine Funktion. Das Prädikat steht inline (wie 431350, Prüfung chef-serveur-2 22:22Z): nur Textauszüge.
 
 ## Bank
 

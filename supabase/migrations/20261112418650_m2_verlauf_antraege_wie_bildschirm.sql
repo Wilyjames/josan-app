@@ -22,7 +22,7 @@
 --   ne porte pas de maId) ; toute ligne pour une session Mitarbeiter (inchangé : elle ne lit que le sien).
 --
 -- AUS = LES CORPS D'APRÈS 431350, MOT POUR MOT. Cette migration ne réécrit AUCUN objet existant : elle pose
--- des fonctions neuves et appelle `verlauf_antraege_anwenden()`, qui, l'interrupteur absent, ne change rien.
+-- 5 fonctions neuves et appelle `verlauf_antraege_anwenden()`, qui, l'interrupteur absent, ne change rien.
 -- Avec read_from["verlauf:antraege_wie_bildschirm"] = "an", le déployeur appelle
 -- `select public.verlauf_antraege_anwenden()` : elle pose
 --   · une policy RESTRICTIVE `event_log_antraege` sur event_log et chacune de ses partitions
@@ -35,7 +35,7 @@
 --   La greffe de 431350 (verlauf:lohn_verdeckt) se pose et s'ôte à côté, par son propre texte : les deux
 --   masques sont indépendants, dans les deux ordres.
 -- COÛT : les droits sont lus UNE fois par requête (`(select public.verlauf_antraege_sicht())`, initplan) ;
---   par ligne, une fonction SQL IMMUTABLE (deux extractions de texte, seulement au domaine antraege).
+--   par ligne, aucune fonction : le prédicat est EN LIGNE (comme 431350), des extractions de texte seulement.
 -- Aucun droit retiré (role_permissions intact), aucune donnée écrite (ni UPDATE ni DELETE), aucune
 -- migration réécrite. Ne touche ni à 431350, ni aux masques santé (verlauf_med_verdeckt) et de paie.
 --
@@ -91,29 +91,11 @@ $$;
 revoke all on function public.verlauf_antraege_sicht() from public, anon;
 grant execute on function public.verlauf_antraege_sicht() to authenticated, service_role;
 
--- ③ la ligne est-elle lisible ? (pure : tout vient des paramètres ; jamais de lecture de table)
-create or replace function public.verlauf_antraege_zeile_frei(p_domaene text, p_domaene_roh text, p_akteur uuid, p_uid uuid,
-                                                              p_ref text, p_sicht text[], p_name text)
-returns boolean
-language sql
-immutable
-set search_path = public, pg_temp
-as $$
-  select p_sicht is null
-      or (coalesce(p_domaene, '') <> 'antraege' and coalesce(p_domaene_roh, '') <> 'antraege')
-      or (p_akteur is not null and p_akteur = p_uid)
-      or t.typ is null
-      or t.typ = any (p_sicht)
-      or ('*' = any (p_sicht) and not (t.typ = any (array['urlaub', 'krank', 'sonstige', 'gespraech', 'vorschuss', 'tausch'])))
-      or (p_name is not null and lower(btrim(t.name)) = p_name)
-    from (select case when btrim(coalesce(p_ref, '')) like '{%' then substring(p_ref from '"typ"\s*:\s*"([^"\\]*)"') end as typ,
-                 case when btrim(coalesce(p_ref, '')) like '{%' then substring(p_ref from '"name"\s*:\s*"([^"\\]*)"') end as name) t
-$$;
-revoke all on function public.verlauf_antraege_zeile_frei(text, text, uuid, uuid, text, text[], text) from public, anon;
-grant execute on function public.verlauf_antraege_zeile_frei(text, text, uuid, uuid, text, text[], text) to authenticated, service_role;
-
--- ④ le prédicat en texte, pour un alias ('' = colonnes nues, pour la policy). La même chaîne sert à
---    poser ET à retirer.
+-- ③ le prédicat EN LIGNE (aucune fonction appelée par ligne ; relecture chef-serveur-2 22:22Z), en texte,
+--    pour un alias ('' = colonnes nues, pour la policy). La même chaîne sert à poser ET à retirer.
+--    Lisible si : interrupteur absent / tout voir / session MA (sicht null) ; hors domaine antraege ;
+--    akteur = moi ; ref sans « typ » (ou pas un objet JSON) ; typ lisible ; type inconnu et « * » ;
+--    nom de la ref = mon nom. Droits et nom : initplans, lus une fois par requête.
 create or replace function public.verlauf_antraege_bedingung(p_alias text)
 returns text
 language sql
@@ -121,14 +103,21 @@ immutable
 set search_path = public, pg_temp
 as $$
   select format(
-    'public.verlauf_antraege_zeile_frei(%1$sdomaene, %1$spayload ->> ''domaene_roh'', %1$sakteur, (select auth.uid()), %1$sref_text, '
-    || '(select public.verlauf_antraege_sicht()), (select public.app_state_eigener_name()))',
+    '((select public.verlauf_antraege_sicht()) is null'
+    || ' or (coalesce(%1$sdomaene, '''') <> ''antraege'' and coalesce(%1$spayload ->> ''domaene_roh'', '''') <> ''antraege'')'
+    || ' or %1$sakteur = (select auth.uid())'
+    || ' or btrim(coalesce(%1$sref_text, '''')) not like ''{%%'''
+    || ' or substring(%1$sref_text from ''"typ"\s*:\s*"([^"\\]*)"'') is null'
+    || ' or substring(%1$sref_text from ''"typ"\s*:\s*"([^"\\]*)"'') = any ((select public.verlauf_antraege_sicht())::text[])'
+    || ' or (''*'' = any ((select public.verlauf_antraege_sicht())::text[])'
+    || ' and not (substring(%1$sref_text from ''"typ"\s*:\s*"([^"\\]*)"'') = any (array[''urlaub'', ''krank'', ''sonstige'', ''gespraech'', ''vorschuss'', ''tausch''])))'
+    || ' or lower(btrim(substring(%1$sref_text from ''"name"\s*:\s*"([^"\\]*)"''))) = (select public.app_state_eigener_name()))',
     case when coalesce(p_alias, '') = '' then '' else p_alias || '.' end)
 $$;
 revoke all on function public.verlauf_antraege_bedingung(text) from public, anon;
 grant execute on function public.verlauf_antraege_bedingung(text) to authenticated, service_role;
 
--- ⑤ la policy d'une partition à venir (appelée par la ligne greffée dans event_log_partition_anlegen).
+-- ④ la policy d'une partition à venir (appelée par la ligne greffée dans event_log_partition_anlegen).
 create or replace function public.verlauf_antraege_partition(p_name text)
 returns void
 language plpgsql
@@ -146,7 +135,7 @@ $$;
 revoke all on function public.verlauf_antraege_partition(text) from public, anon, authenticated;
 grant execute on function public.verlauf_antraege_partition(text) to service_role;
 
--- ⑥ poser / retirer, selon l'interrupteur. Idempotente. Rend ce qu'elle a changé.
+-- ⑤ poser / retirer, selon l'interrupteur. Idempotente. Rend ce qu'elle a changé.
 create or replace function public.verlauf_antraege_anwenden()
 returns text
 language plpgsql

@@ -45,7 +45,7 @@ const ALLE_IDS = [...EV.map((e) => e.id), ZEUGE.id, EIGEN.id];
 const REFS = [...EV.map((e) => e.ref), ZEUGE.ref, EIGEN.ref];
 const FN = ["event_log_partition_anlegen", "verlauf_seite", "verlauf_zu_refs", "verlauf_richtigstellungen", "verlauf_nutzung"];
 const NEU = [
-  "verlauf_antraege_an()", "verlauf_antraege_sicht()", "verlauf_antraege_zeile_frei(text, text, uuid, uuid, text, text[], text)",
+  "verlauf_antraege_an()", "verlauf_antraege_sicht()",
   "verlauf_antraege_bedingung(text)", "verlauf_antraege_partition(text)", "verlauf_antraege_anwenden()",
 ];
 
