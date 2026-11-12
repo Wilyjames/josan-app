@@ -31,7 +31,7 @@
 // ============================================================
 import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(materialRueckgabePruefungNotif(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
 import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-01 (12.11) : interrupteur material.fiche_fassung (fin du fichier)
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 // BUGS-947 · R1-12 — LE MOIS D'UNE ECRITURE EST UN MOIS DE BERLIN.
@@ -802,7 +802,7 @@ const kv = {
     const gleicherRuf = clientRequestId
       && S.inventar.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf; if (alt && artikel._fp && artikel.qrNeu !== true && artikelLeseStandPruefen(alt, artikel._fp, felder) === "gleich") return alt;   /* PR-verw-c-01 / P024-05 (11.11, fin du fichier) : une fiche périmée est refusée */ if (alt && artikel.qrNeu === true) return qrNeuErzeugen(alt, artikel, S, rolle);   // K4-QR-NEU (fin du fichier)
-    const neu = alt ? { ...alt, ...felder } : { id: artikelIdMitEindeutigemCode(artikel, S.inventar, !!(_o.altbestand || _a.altbestand)), ...felder, clientRequestId, createdAt: new Date().toISOString() };   // r35 M1 : le code de l'étiquette est unique (fin du fichier)
+    if (alt) artikelFassungPruefen(alt, artikel); const neu = alt ? { ...alt, ...felder, ...artikelFassungWeiter(alt) } : { id: artikelIdMitEindeutigemCode(artikel, S.inventar, !!(_o.altbestand || _a.altbestand)), ...felder, clientRequestId, createdAt: new Date().toISOString() };   // r35 M1 : le code de l'étiquette est unique (fin du fichier)
     await sSet(MATERIAL_KEY, {
       ...S, ...(alt ? preisEinfrieren(S, alt, neu.preis) : {}),   // AUDIT-KOSTEN K05 (fin du fichier)
       inventar: alt ? S.inventar.map((a) => (a.id === neu.id ? neu : a)) : [...S.inventar, neu],
@@ -840,7 +840,7 @@ const kv = {
     const fehler = inventarZahlFehler(feld, wert);
     if (fehler) throw new Error(fehler);
     const wertNum = feld === "mindest" ? zahl(wert) : (zahl(wert) ?? 0);
-    const neu = { ...alt, [feld]: wertNum };
+    const neu = { ...alt, [feld]: wertNum, ...artikelFassungWeiter(alt) };   // PR-verw-c-01 : l'édition rapide avance aussi la version (fin du fichier)
     await sSet(MATERIAL_KEY, { ...S, ...(feld === "preis" ? preisEinfrieren(S, alt, neu.preis) : {}), inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });   // AUDIT-KOSTEN K05 (fin du fichier)
     // S43 (KONF2) : la porte discrète juge le MÊME nombre que le formulaire et
     // que les deux portes de mouvement — le disponible, jamais le patrimoine.
@@ -3455,4 +3455,29 @@ function artikelLeseStandPruefen(alt, fp, felder) {
 function ohneLeseStand(v) {
   if (!v || !Array.isArray(v.inventar) || !v.inventar.some((a) => a && a._fp !== undefined)) return v;
   return { ...v, inventar: v.inventar.map((a) => { if (!a || a._fp === undefined) return a; const { _fp, ...rest } = a; void _fp; return rest; }) };
+}
+
+// ============================================================
+//  12.11.2026 · PR-verw-c-01 (M2.smart-f1, ordre M2) — LE CHEMIN DES DONNÉES
+//  AUSSI. La garde `_fp` du 11.11 protège l'ÉCRAN (la lecture pose `_fp`) ;
+//  un appelant qui envoie une fiche lue AVANT la livraison d'un autre, SANS
+//  `_fp`, écrasait encore le stock (10 au lieu de 25).
+//  VERROU OPTIMISTE : chaque fiche porte `fassung` (absente = 0). Toute
+//  écriture de la fiche l'avance de 1 ; une fiche envoyée sans `_fp` dont la
+//  `fassung` n'est plus celle du magasin est refusée (« inzwischen geändert »).
+//  INTERRUPTEUR `read_from["material.fiche_fassung"] = "ein"` ; absent ou
+//  toute autre valeur : AUS, la porte d'hier au bit près (rien n'est ajouté
+//  à la fiche, rien n'est refusé). Fiche : docs/schalter/material-fiche-fassung.md.
+// ============================================================
+const MATERIAL_FASSUNG = "material.fiche_fassung";
+function materialFassungAn() {
+  try { const k = verwCKarte(); return !!k && k[MATERIAL_FASSUNG] === "ein"; } catch { return false; }
+}
+const fassungVon = (x) => { const v = Number(x && x.fassung); return Number.isFinite(v) && v > 0 ? v : 0; };
+function artikelFassungPruefen(alt, artikel) {
+  if (!materialFassungAn() || !artikel || artikel._fp !== undefined) return;
+  if (fassungVon(artikel) !== fassungVon(alt)) throw new Error(ARTIKEL_VERALTET);
+}
+function artikelFassungWeiter(alt) {
+  return materialFassungAn() ? { fassung: fassungVon(alt) + 1 } : {};
 }
