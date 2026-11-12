@@ -2961,7 +2961,9 @@ const _kraftstoffRepositoryRoh = {
   // HOTFIX-FLOTTE K-PROGNOSE : le livre de la semaine (Begründung, classement).
   async wochenBuch() { return kv.wochenBuch(); },
   async wochenBegruendungSpeichern(args) { return kv.wochenBegruendungSpeichern(args); },
-  async ausgabeKlassieren(args) { return kv.ausgabeKlassieren(args); }, async wochenArchiv() { return wochenArchivLesen(); }, async wocheArchivieren(args) { return wocheArchivierenTor(args); }, // M2.reste-non-fait (Wortlaut 523 ①) : collé, fin de fichier
+  async ausgabeKlassieren(args) { return kv.ausgabeKlassieren(args); },
+  async wochenArchiv() { return wochenArchivLesen(); },
+  async wocheArchivieren(args) { return wocheArchivierenTor(args); }, // M2.reste-non-fait (Wortlaut 523 ①) : collé, fin de fichier
   // `lohnabzuege` reste la DERNIÈRE méthode de cette façade : le détecteur du
   // banc n°158 (⑦/⑩) découpe les corps entre deux `^  async nom(` et attribue
   // donc à la dernière tout ce qui suit l'objet — d'où sa dispense NOMMÉE
