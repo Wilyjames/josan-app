@@ -99,6 +99,30 @@ sonde et le pilote de modales avec les commandes exactes ci-dessus, ~9 min de ma
 du dépôt avant tout lancement. Le `rm -rf` est refusé par le classeur local ; le dossier est **déplacé** vers
 `…/scratchpad/ecarte/`. À refaire à chaque reprise, avant toute mesure.
 
+### À REJOUER quand la refonte du masquage est versée (ordre du chef, 08:05Z)
+
+Mesuré sur `dispo.json` @`5d16283441`, celui qui est livré et validé :
+
+| | |
+|---|---|
+| textes peints `«…»` | 7 260 |
+| dont touchés par le masquage | 834 (11,5 %) |
+| dont masqués **en entier** | 222 |
+| dont **moignons** (`[masqué]` collé à des lettres) | **398** |
+| sélecteurs distincts abîmés | 3 — 80 défauts sur 8 430 |
+| porteurs abîmés | 0 |
+
+Aucun nom ne fuit : les deux portes sont vertes. Le défaut est ailleurs — le masqueur commun masque **en
+place**, ce qui laisse 398 mesures du genre `« <mot>[masqué]en »`. Une mesure pareille se lit comme une mesure
+et ne dit plus rien ; un texte masqué en entier, lui, se lit comme « masqué ». M3.audit-admin remplace le
+`«…»` entier dès qu'il contient un nom et sort **0 moignon** sur 2 700 cases ; l'ordre de grandeur des textes
+touchés est le même des deux côtés (11,5 % ici, 12,5 % là).
+
+**Ce n'est pas à corriger dans ce profil** : le changement est dans le masqueur commun et vaut pour les cinq.
+Dès qu'il est versé dans `scripts/m3-css/`, rejouer la chaîne **sans navigateur** (≈ 2 min) sur le `.jsonl`
+gardé, avec les commandes exactes données plus haut, puis pousser. Les quatre chiffres doivent devenir :
+moignons **0**, sélecteurs abîmés **0**, porteurs abîmés **0**, textes masqués en entier ≈ 620.
+
 ### Messages de bus en attente
 - `20261112T073734Z-M3_audit-dispo-M3_chef-css-gong` — RENDU de 07:37Z, **retiré** (mesure avec outils trop anciens). À remplacer, pas à accuser.
 - `20261112T074030Z-M3_audit-dispo-M3_audit-admin-nnrx` — constat sur le masquage des sélecteurs + SHA des portes. Sans réponse à cette heure.
