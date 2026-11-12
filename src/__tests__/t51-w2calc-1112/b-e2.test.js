@@ -58,6 +58,26 @@ describe("E2 — Bezahlt", () => {
   });
 });
 
+describe("param.toleranzEur (W6, « Toleranz RE – LN (€) », go de M1)", () => {
+  // LN-Wert brutto = 72 × 10 × 1,19 = 856,80 ; la Rechnung varie.
+  const ln = (brutto, param) => lnStatusProjekt({ lose: [{ id: "x", positionen: [{ nr: "1", preis: 10, mengeLV: 100 }],
+    abrufe: [{ ln: "LN 1", rechnungNr: "R-1", rechnungBrutto: brutto, mengen: { 1: 72 } }] }] }, param).get("x")[0];
+  it("défaut 1 € : comportement inchangé (1,00 € pas signalé, 1,01 € signalé)", () => {
+    expect(trackerParameter({}).toleranzEur).toBe(1);
+    expect(ln(857.8, PARAM).abweichungSignal).toBe(false); expect(ln(857.81, PARAM).abweichungSignal).toBe(true);
+    expect(ln(855.79, PARAM).abweichungSignal).toBe(true);
+  });
+  it("toleranzEur 5 : 3 € d'écart pas signalé, 5,01 € signalé ; 0 : tout écart signalé", () => {
+    expect(ln(859.8, { ...PARAM, toleranzEur: 5 }).abweichungSignal).toBe(false);
+    expect(ln(861.81, { ...PARAM, toleranzEur: 5 }).abweichungSignal).toBe(true);
+    expect(ln(856.81, { ...PARAM, toleranzEur: 0 }).abweichungSignal).toBe(true); expect(ln(856.8, { ...PARAM, toleranzEur: 0 }).abweichungSignal).toBe(false);
+  });
+  it("valeur absente, négative ou non numérique → 1 € ; texte « 2,5 » accepté", () => {
+    for (const v of [undefined, null, "", "abc", -3]) expect(trackerParameter({ toleranzEur: v }).toleranzEur).toBe(1);
+    expect(trackerParameter({ toleranzEur: "2,5" }).toleranzEur).toBe(2.5);
+  });
+});
+
 describe("affichage du % Rest", () => {
   it("B-KPI-4 : 46 830,25 / 138 000 s'affiche « 33,93 % » (T51-BANCS écrit 33,94 %, corrigé par ba-04)", () => {
     const T = projektTracker(projekt(), { param: PARAM, heute: "2026-12-31" });
