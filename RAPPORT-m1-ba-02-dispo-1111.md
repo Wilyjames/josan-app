@@ -295,3 +295,9 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
 - Banc garde-p015 (node, jsdom absent du dépôt) : 17 verts, 2 rouges sans la garde. Piège : 0. Les bancs navigateur n'ont pas été lancés.
 - RENDU 35 envoyé à A.chef-train, copie M2 et M1 (…xvit). 418600 v3 y est marquée « à ne pas monter » tant qu'A.mig n'a pas rendu son verdict.
 - Deux points signalés : conflit prévisible avec m1/ba-14-p015-garde-1112 (mêmes fichiers) ; « npx vite build » reste dans ces 2 bancs (hors lot).
+### Train 36 · union des gardes parcours-015 (12.11 17:16–17:20Z), m1/ba-02-p015-union-1112 @b7701b1567 (sur c502)
+- Fusion par merge de ma garde p099 (@8fd65bcd40) et de celle de ba-14 (@76c86006ba). Le conflit d'une ligne par banc est résolu en gardant gardeP015() en 1re ligne.
+- Les bancs ne lancent plus « npx vite build » : ils passent par ./node_modules/.bin/vite build (viteBin, avec test -x). L'env du build sort de bauUmgebung : proxys d'outils retirés, piège gardé, NODE_USE_ENV_PROXY=1.
+- Banc de garde : 23 verts, 2 rouges quand les bancs passent encore par npx. Piège : 0. Bancs navigateur non lancés.
+- Avant : 418540 OUI d'A.mig (…g5ke). p099 @8fd65bcd40, la garde refuse aussi sans NODE_USE_ENV_PROXY=1. Mon lanceur est vérifié : bon ordre, piège gardé.
+- Fichiers gardés en lecture seule dans $S/garder-rt/ (39 fichiers, sha256).
