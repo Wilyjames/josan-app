@@ -1,5 +1,6 @@
 /* global process */
 // ROUGE VOULU : le Josan-Assistent dit « Ausgeführt … Den Schirm öffnen — durchgeführt » sans rien ouvrir, et la Dokumentation écrit « 1 Auffälligkeiten » — à verdir par la correction dans src/lib/assistent/auftragKatalog.js (l.163/174/206) + src/legacy/App.jsx (l.4735) et src/modules/dokumentation/components/DokumentationBereich.jsx (l.377-381)
+// RÉÉCRITURE DÉCLARÉE 12.11 (M2.chef-preuves) : témoin Lohn — le retour popstate est silencieux (P040-03, 70bdcc54d4, App.jsx:4830) ; le refus nommé est vérifié via l'assistant. 12 expect avant, 15 après.
 // ============================================================
 //  PARCOURS 028 (11.11.2026) — Einsatzleitung · Statistik, Dokumentation,
 //  Bücher — AU NAVIGATEUR.
@@ -122,8 +123,17 @@ afterAll(async () => { if (browser) await browser.close(); if (server) server.cl
 
 describe("Parcours 028 · Einsatzleitung au navigateur — Assistent et Dokumentation", () => {
   it("témoin : les vues Lohn sont refusées en clair, Monat montre « Lohnsumme: im Lohn » sans aucun montant", async () => {
+    // 12.11 (M2.reste-partiel) : un popstate est un geste « retour » ; depuis P040-03 (décision adoptée, 70bdcc54d4,
+    // App.jsx:4830) un retour vers une vue d'un autre profil est SILENCIEUX — ni toast, ni ligne « Zugriff verweigert ».
+    await page.evaluate(() => { window.__toasts = []; });
     await geh("/lohnmonat", 3000);
-    expect((await toasts()).join(" ")).toContain("Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Einsatzleitung)");
+    expect(pfad(), "le retour ne montre pas la vue refusée").not.toBe("/lohnmonat");
+    expect((await toasts()).join(" "), "le retour vers une vue d'un autre profil reste silencieux (P040-03)").not.toContain("nicht freigegeben");
+    // Le refus NOMMÉ vit sur la vraie porte `go` (un ordre, un lien) : l'assistant demande Lohn-Monat.
+    await page.evaluate(() => { window.__toasts = []; });
+    const r = await fragenUndJa("Wie hoch ist die Lohnsumme im November?");
+    expect(r.ja, "précondition : l'ordre est proposé").toBe(true);
+    expect(r.toasts.join(" ")).toContain("Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Einsatzleitung)");
     await geh("/monat", 4000);
     const t = await text();
     expect(t).toContain("Verdienst und Lohnsumme berechnet nur der Lohn");
