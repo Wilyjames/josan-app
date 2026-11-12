@@ -28,12 +28,12 @@
 --     read_from[<schalter>] = 'ein' ET que l'écriture ne vient pas d'une porte
 --     étroite (GUC <tuer> = txid_current(), même motif que josan.kv_zeilen_tuer) ;
 --     sinon la règle « aus », MOT POUR MOT celle d'aujourd'hui. GREFFE avant
---     « elsif v_form = 'oder' » (motif exact, unique).
+--     « elsif v_form = 'objekt' » (motif exact, unique ; présent depuis 035900).
 --  ② app_state_ma_eintrag_eigen : l'art « mitnahme_menge » — menge est un NOMBRE,
 --     0 < menge ≤ 100000, l'article existe dans l'inventaire écrit (que le MA ne
 --     change pas : kein_neu/kein_weg, reste « gleich »), menge ≤ son bestand,
 --     et entière si l'unité est comptée à la pièce (normEinheit : stk, stück,
---     stueck, st ; paar, satz, set — logic.js:142/148). GREFFE avant « hat ».
+--     stueck, st ; paar, satz, set — logic.js:142/148). GREFFE avant « if v_art = 'id' ».
 --  ③ app_state_ma_schreibregel state:material, teile.bewegungen → forme
 --     « schalter » (clé material.ma_bewegungen_eng, porte josan.material_tuer) :
 --       aus = la règle mesurée (inchangée) ;
@@ -63,7 +63,7 @@ do $do$
 declare
   v_oid regprocedure := to_regprocedure('public.app_state_ma_pruefen(jsonb, jsonb, jsonb, text, text, jsonb)');
   v_def text := case when v_oid is not null then pg_get_functiondef(v_oid) end;
-  v_alt text := E'  elsif v_form = ''oder'' then\n';
+  v_alt text := E'  elsif v_form = ''objekt'' then\n';
   v_neu text := E'  /* 20261111429300 C1 : forme « schalter » — read_from[schalter] = ''ein'' et pas de porte étroite : « ein », sinon « aus » (mot pour mot l''ancienne règle) */\n'
              || E'  elsif v_form = ''schalter'' then\n'
              || E'    if coalesce((select c.value ->> (p_regel ->> ''schalter'') = ''ein'' from public.app_config c where c.key = ''read_from''), false)\n'
@@ -80,7 +80,7 @@ begin
   end if;
   if position('20261111429300 C1' in v_def) > 0 then return; end if;
   if (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt) <> 1 then
-    raise exception '429300 : app_state_ma_pruefen — le motif « oder » n''est pas unique' using errcode = 'P0001';
+    raise exception '429300 : app_state_ma_pruefen — le motif « objekt » n''est pas unique' using errcode = 'P0001';
   end if;
   execute replace(v_def, v_alt, v_neu);
 end
@@ -91,9 +91,9 @@ do $do$
 declare
   v_oid regprocedure := to_regprocedure('public.app_state_ma_eintrag_eigen(jsonb, jsonb, text, text, jsonb)');
   v_def text := case when v_oid is not null then pg_get_functiondef(v_oid) end;
-  v_alt text := E'  elsif v_art = ''hat'' then\n';
+  v_alt text := E'  if v_art = ''id'' then\n';
   v_neu text := E'  /* 20261111429300 C1 : « mitnahme_menge » — un nombre, 0 < menge <= 100000, <= bestand de l''article, entier pour une unité à la pièce */\n'
-             || E'  elsif v_art = ''mitnahme_menge'' then\n'
+             || E'  if v_art = ''mitnahme_menge'' then\n'
              || E'    return case when jsonb_typeof(p_e -> ''menge'') = ''number''\n'
              || E'                 and (p_e ->> ''menge'')::numeric > 0 and (p_e ->> ''menge'')::numeric <= 100000 then\n'
              || E'      exists (select 1 from jsonb_array_elements(case when jsonb_typeof(p_ctx -> ''neu'' -> ''inventar'') = ''array''\n'
@@ -103,6 +103,7 @@ declare
              || E'                 and (lower(btrim(coalesce(a ->> ''einheit'', ''''))) not in (''stk'', ''stück'', ''stueck'', ''st'', ''paar'', ''satz'', ''set'')\n'
              || E'                      or (p_e ->> ''menge'')::numeric = trunc((p_e ->> ''menge'')::numeric)))\n'
              || E'      else false end;\n'
+             || E'  end if;\n'
              || v_alt;
 begin
   if v_oid is null then
@@ -111,7 +112,7 @@ begin
   end if;
   if position('20261111429300 C1' in v_def) > 0 then return; end if;
   if (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt) <> 1 then
-    raise exception '429300 : app_state_ma_eintrag_eigen — le motif « hat » n''est pas unique' using errcode = 'P0001';
+    raise exception '429300 : app_state_ma_eintrag_eigen — le motif « id » n''est pas unique' using errcode = 'P0001';
   end if;
   execute replace(v_def, v_alt, v_neu);
 end
