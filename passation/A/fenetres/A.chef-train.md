@@ -1,4 +1,4 @@
-# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 15:53Z
+# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 16:01Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -223,3 +223,9 @@
 - 35 phase 1 (t34-a, local, rien poussé) : wagons 1 outils v2 → f8fd13909a ; 2 charge-rouges → c538fb6c49 (assertion ms → appels comptés, 18 → 18, ACCEPTÉ) ; 3 supabase-repli → 1dcc29f3a3 ; 4 garde /rest/v1/ → 41ec31ad7d (--theirs déclaré : il contient la garde notif-anon ; témoin app_config prouvé, rest-ohne-sitzung.test.js:48-52). Écart t34-a : une fusion pendant les lecteurs, passage jeté et rejoué.
 - FILE-35 demandée à A.mig (…8d3f). Actes M1 à inclure (OUI M2) : c-eventlog ⑤ +418540 ; w4-reihenfolge NACH_32 +418550 +418600 ; plus trg_15c (T11, ba-12) et trg_14 (G20, ba-15), dans l'acte UNIQUE mesuré au montage.
 - Tri josan-f5 répondu (…m7v0).
+
+## 16:01Z — TRAIN 34 EN PROD
+- M2 16:00Z : coord/train-ecrans-5 = c502a3e5b3 (vérifié par ls-remote). 28/28 migrations staging + prod ; sondes-34 prod 7/7 ; deploy:beide ; 3 URL = index-FuXCvkrX.js ; anon 401 ; err24 à 16:14Z.
+- 35 : base = prod c502a3e5b3. FILE-35 d'A.mig a/mig-1111 @99719d0594 (54 : 40 L + 14 C ; app_state 82 → 98 avec tout, 90 sans les C ; trg_00 ≈ 3 % ; sondes-35.sql). C : décision M2 demandée (proposé OUI : 418540, 418600 v3, 402170 T24, 402190 T26).
+- Phase 1 étendue : +16 r1-nachzug @993605ec98 ; +17 zero-nav-35 @f045473766 (bancs nav : pas lancés, preuve chez chef-preuves) ; +18 T36 @81cd443fc7. zero35 @588f958a54 NON pris (doublon r1), tête neuve demandée à A.chef-lib (…i11y).
+- Phase 2 = les L de FILE-35 (ordres donnés à t34-a), SMART @8d1298bda3, T25 @a789292b53, T38 @05dc5c7180 + @2a65e8cfff.
