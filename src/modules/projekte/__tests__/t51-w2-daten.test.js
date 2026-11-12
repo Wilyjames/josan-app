@@ -20,6 +20,14 @@ describe("① registre : statuts de l'app ramenés au tableur", () => {
   });
 });
 
+describe("①bis correspondance de W3 (trackerStatus.js)", () => {
+  it("pruefung → entwurf ; storniert et statut inconnu : hors registre ; Menge genehmigt vide (null) = 0", () => {
+    const r = registerAusNachtraegen([{ ref: "lv:los_010", status: "pruefung", positionen: [{ nr: P1, menge: 5 }] }, { ref: "lv:los_010", status: "storniert", positionen: [{ nr: P1, menge: 5 }] },
+      { ref: "lv:los_010", status: "xyz", positionen: [{ nr: P1, menge: 5 }] }, { ref: "lv:los_010", status: "genehmigt", positionen: [{ nr: P1, menge: 5, mengeGenehmigt: null }] }]);
+    expect(r.map((x) => [x.status, x.mengeGenehmigt])).toEqual([["entwurf", 5], ["genehmigt", 0]]);
+  });
+});
+
 describe("② forme d'entrée de tracker.js", () => {
   it("Parameter W6 : 25 / 40 / 50 / 19 %, dates du Zeitraum ; budget J et NT manuel K ; Menge NT manuelle", () => {
     expect(trackerParam(vierLose())).toEqual({ alarm: 0.25, warn: 0.4, ziel: 0.5, mwst: 0.19, beginn: "2026-01-01", ende: "2026-12-31", toleranzEur: 1 });

@@ -23,7 +23,7 @@
 //  totale du Los (et du projet entier), 25 % de la quantité totale de chaque
 //  position (LV + Nachtrag).
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js"; import { mengeGenehmigtVon } from "./trackerStatus.js";   // T51 W3
 import { isRegStorno, istGutschrift } from "../../lib/geld.js";
 
 export const LV_REST_SCHWELLE = 0.25;
@@ -108,7 +108,7 @@ export function nachtragMengenDesLos(losId, nachtraege = []) {
   (Array.isArray(nachtraege) ? nachtraege : []).forEach((n) => {
     if (!n || n.ref !== `lv:${losId}` || !["genehmigt", "abgerechnet"].includes(n.status)) return;
     (Array.isArray(n.positionen) ? n.positionen : []).forEach((p) => {
-      const k = nrKey(p && p.nr), m = num(p && p.menge);
+      const k = nrKey(p && p.nr), m = num(mengeGenehmigtVon(p));   // T51 W3 (E4) : la Menge ACCORDÉE ; clé absente = la Menge demandée, comme avant
       if (k && m > 0) aus[k] = R3((aus[k] || 0) + m);
     });
   });

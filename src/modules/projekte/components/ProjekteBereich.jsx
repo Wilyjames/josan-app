@@ -33,7 +33,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
-import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx";
+import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
@@ -1069,7 +1069,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               gauche, l'objet qui replie, le montant à droite en tabulaire.
               Le liseré de la carte porte la couleur du statut : on voit d'un
               coup d'œil ce qui dort en « erfasst » et ce qui est acquis. */}
-          <div className="kf-liste">
+          {schalterAn(NACHTRAG_TRACKER_SCHALTER) && <TrackerRegister projekt={projekt} nachtraege={projektNachtraege} />}{/* T51 W3 : le registre du Tracker, read_from projekte:nachtrag_tracker (AUS : pas monté, la liste reste telle quelle) ; les gestes restent sur les cartes */}<div className="kf-liste">
           {projektNachtraege.map((n) => {
             // §9.3 : le chemin autorisé vit dans nachtrag.js — une seule
             // source, pour que l'écran et le repository ne divergent pas.

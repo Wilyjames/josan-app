@@ -45,6 +45,37 @@ describe("E2 — Bezahlt", () => {
     const T2 = projektTracker({ lose: [los010({ bezahltAm: "", datum: "", validiert: true })] }, { param: PARAM, heute: "2026-11-12" });
     cent(T2.monate[0].lose[0].bezahltNetto, 46800); expect(T2.monate[11].lose[0].restEnde).toBeCloseTo(T2.lose[0].kpi.restNetto, 6);
   });
+  it("validé sans AUCUNE date (ni LN-Datum ni paiement) : payé, prévision neutralisée, aucune exception (signalé par ba-04)", () => {
+    const los = { id: "x", positionen: [{ nr: "1", preis: 10, mengeLV: 100 }], abrufe: [{ ln: "LN 1", rechnungNr: "R-1", rechnungBrutto: 857, mengen: { 1: 72 }, validiert: true }] };
+    const param = { beginn: "2026-01-01", ende: "2026-12-31" };
+    const T = projektTracker({ lose: [los] }, { param, heute: "2026-11-12" });
+    const k = T.lose[0].kpi, p = T.lose[0].positionen[0];
+    expect(k.lnBezahlt).toBe(1); expect(k.letzterBezahlterLN).toBe(null); expect(k.monateAbStart).toBe(0);
+    expect(p.mengeBezahlt).toBe(72); expect(p.rest).toBe(28);
+    expect(p.verbrauch).toBe(0); expect(p.reichweite).toBe(null); expect(p.erschoepftAm).toBe(null); expect(p.ntBedarf).toBe(0);
+    for (const v of [k.bezahltNetto, k.restNetto, k.restAnteil, p.restAnteil]) expect(Number.isFinite(v)).toBe(true);
+    cent(k.bezahltNetto, 720.17); cent(T.monate[0].lose[0].bezahltNetto, 720.17);
+  });
+});
+
+describe("param.toleranzEur (W6, « Toleranz RE – LN (€) », go de M1)", () => {
+  // LN-Wert brutto = 72 × 10 × 1,19 = 856,80 ; la Rechnung varie.
+  const ln = (brutto, param) => lnStatusProjekt({ lose: [{ id: "x", positionen: [{ nr: "1", preis: 10, mengeLV: 100 }],
+    abrufe: [{ ln: "LN 1", rechnungNr: "R-1", rechnungBrutto: brutto, mengen: { 1: 72 } }] }] }, param).get("x")[0];
+  it("défaut 1 € : comportement inchangé (1,00 € pas signalé, 1,01 € signalé)", () => {
+    expect(trackerParameter({}).toleranzEur).toBe(1);
+    expect(ln(857.8, PARAM).abweichungSignal).toBe(false); expect(ln(857.81, PARAM).abweichungSignal).toBe(true);
+    expect(ln(855.79, PARAM).abweichungSignal).toBe(true);
+  });
+  it("toleranzEur 5 : 3 € d'écart pas signalé, 5,01 € signalé ; 0 : tout écart signalé", () => {
+    expect(ln(859.8, { ...PARAM, toleranzEur: 5 }).abweichungSignal).toBe(false);
+    expect(ln(861.81, { ...PARAM, toleranzEur: 5 }).abweichungSignal).toBe(true);
+    expect(ln(856.81, { ...PARAM, toleranzEur: 0 }).abweichungSignal).toBe(true); expect(ln(856.8, { ...PARAM, toleranzEur: 0 }).abweichungSignal).toBe(false);
+  });
+  it("valeur absente, négative ou non numérique → 1 € ; texte « 2,5 » accepté", () => {
+    for (const v of [undefined, null, "", "abc", -3]) expect(trackerParameter({ toleranzEur: v }).toleranzEur).toBe(1);
+    expect(trackerParameter({ toleranzEur: "2,5" }).toleranzEur).toBe(2.5);
+  });
 });
 
 describe("affichage du % Rest", () => {

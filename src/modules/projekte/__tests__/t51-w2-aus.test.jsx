@@ -9,7 +9,10 @@ import LvLosePanel from "../components/LvLosePanel.jsx";
 import { vierLose, register } from "./fixtures/t51-vier-lose.js";
 
 const PROD = readFileSync(new URL("./fixtures/t51-w2-aus-prod.html", import.meta.url), "utf8");
-const rendre = (extra = {}) => { queryClient.setQueryData(["projekte", "lv-rechnungen"], { reg: [], zuordnung: {}, nachtraege: register() }); return renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={vierLose()} darf darfNachtrag {...extra} /></QueryClientProvider>); };
+// Les Nachträge à la forme de la PROD : sans `mengeGenehmigt` (clé posée seulement par W3, sous son interrupteur).
+// La prod l'ignorait ; depuis W3, lvLose la lit (E4). Avec des données de la prod, AUS reste donc identique.
+const nachtraegeProd = () => register().map((n) => ({ ...n, positionen: n.positionen.map(({ mengeGenehmigt, ...p }) => p) }));   // eslint-disable-line no-unused-vars
+const rendre = (extra = {}) => { queryClient.setQueryData(["projekte", "lv-rechnungen"], { reg: [], zuordnung: {}, nachtraege: nachtraegeProd() }); return renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={vierLose()} darf darfNachtrag {...extra} /></QueryClientProvider>); };
 beforeEach(() => queryClient.clear());
 
 describe("AUS", () => {
