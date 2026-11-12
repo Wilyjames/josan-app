@@ -89,6 +89,20 @@ Le serveur statique de mon pilote servait les `.mjs` en octet-stream (corrigé d
 Rouges restants, aussi rouges sur la prod 32q (pas de moi) : audit-knopf-ohne-grund, lauf4/gs0-d1, heritage, kontrollen, leser-anker-poser, sceaux-morts, lot-c/eigen-lesen-schnell, lot-f dokumente-seit + eigen-viele, mod-dispoteam p027, verwaltung sim5-t6u.
 À REGÉNÉRER au train (src/lib, A) : `src/lib/echtzeitKarte.js` (node scripts/echtzeit-karte.mjs) — les clés d'interrupteur `lohn:*` et `zeitbefund:ist_folgt_person` y entrent ; banc w2-datenschicht P04 rouge tant que la carte n'est pas refaite.
 
+## Étape 3 — gestes réels du Büro Lohn (banc local PGlite, 12.11, 01:00–02:10Z)
+Scripts : scratchpad walk/ (drv.mjs, g1f, g2e, g3, g3b, g4*, g5b, gk). Comptes p-rolle-lohn / chefin / mitarbeiter (= Dorian Hellmann).
+
+| geste | verdict | mesure | suite |
+|---|---|---|---|
+| 1 corriger une heure (Stunden abrechnen 600 min, 09.11 Dorian) | PARTIEL → MARCHE (AN) | avant : Lohn-Monat reste 10:57 · 226,81 € même rechargé ; après AB-ZB1 (AN) : 10:00 · 204,00 € ; Verlauf `zeitbefund_abgerechnet` 657→600, par p-rolle-lohn, horodaté ; double tap = 1 écriture (AB-ZB2) | AB-ZB1 derrière AUS `zeitbefund:abrechnung_ohne_sid` : à allumer après comparaison staging |
+| 2 clore le mois | NON PROUVÉ | « Monat abschließen » grisé : 35 points ouverts, novembre contient des jours futurs ; vidage en masse non obtenu | à rejouer sur un mois passé et propre |
+| 3 imprimer / exporter | MARCHE | CSV Lohn-Grundlage = écran ; DATEV sans Personalnummer = refus qui nomme ; DATEV avec = 1000 213,53 · 8106 13,28 · 1005 8,00 ; PDF Nachweis = écran (226,81 / VMA 8,00 / 234,81) | — |
+| 4 le MA voit son Nachweis au téléphone (390) | BLOQUÉ (Nachweis) / PARTIEL (heures) | aucun Nachweis ni € côté MA (pas d'envoi « In der App » du Lohn-Nachweis ; clause 248 vise LN/Checkliste/Kontrolle, pas la paie — non construit sans décision) ; Stunden du MA : 18:57 h en novembre, le Lohn 10:57 h — la Nachtschicht du 10.11 attend son Konstat de Durchführung (D2, Lohn « ⏳ 1 Schicht wartet auf Konstat »), l'écran MA l'additionne depuis le plan sous la phrase « So rechnet die Lohnabrechnung » | BLOQUANT TERRAIN maDesign2/stunden/Stunden.jsx (hors module) |
+| 5 Vorschuss retenu au bon mois, visible des deux côtés | PARTIEL | MA 300 € (double tap = 1 ligne) → Chefin genehmigt (fällig 15.11, accordé le 12 ≤ 15 : n°115) → Lohn « ✂ am 15. abgezogen » (double tap = 1 coupe) : 226,81 € (plafond Brutto), 73,19 € reportés au 15.12 avec motif ; Lohn-Monat module : Abzüge −226,81, Auszahlung 8,00 ; CSV Josan_Lohn_2026-11 : Abzuege 226,81 ; DATEV 2000 −226,81 ; cloche MA « 226,81 € … Offen bleiben 73,19 € » ; MAIS « Meine Vorschüsse » du MA dit seulement « 300,00 € genehmigt » | BLOQUANT TERRAIN antraege/MaSonstigeAntraege.jsx (hors module) |
+
+BA06-B2 ① (rendu par ba-01, M1 01:23Z) — REPRODUIT : Krank genehmigt 12.–13.11 de Dorian (sans Vertrag) ; Lohn (automatisch) › Lohn-Monat (module) : « 🤒 2 Krank ⚠ Krank unbezahlt (kein Vertrag) » ; Lohn & Gehalt › Lohn-Monat (legacy, App.jsx LohnMonatView l.16734) : rien — la ligne n'a qu'une puce `katBetrag > 0`, et une Krank non payée vaut 0 €. La carte porte pourtant `katTage`/`katJe` (banc ba03-ba06b2-legacy-karte-traegt-krank, vert). Faute dans App.jsx (compte A) : patch routé.
+Notes : le DATEV « Lohn-Grundlage » (legacy) n'a pas de ligne 2000 — voulu (brut, n°241, datevGrundlage.js) ; le DATEV du module l'a. Une écriture MA `POST app_state` refusée 403 (RLS) à chaque session MA du banc : clé non identifiée, sans effet visible.
+
 ## POINT D'ARRÊT
-12.11 ~01:30Z, M1.ba-03b @902e1ed477 (+ ce RAPPORT), fusionnée avec la prod 32q (0 derrière). WAGON à A envoyé. Ouverts : BA06-B2 ① (rejeu navigateur), LN futur (chez A.chef-lib), Urlaub sans contrat (chez A.chef-lib). Ensuite : fautes LN de M1.ba-04 (hors ligne, non-Sakra) si elles arrivent ; tour d'écrans local (étape 3) non fait.
+12.11 ~02:10Z, M1.ba-03b — étape 3 jouée (tableau ci-dessus). Ouverts : geste 2 (clôture) à rejouer sur un mois passé ; BLOQUANTS TERRAIN routés : App.jsx (BA06-B2 ①, A), Stunden.jsx MA (D2), MaSonstigeAntraege (Vorschuss) ; AB-ZB1 à allumer après staging ; echtzeitKarte à regénérer (A).
 Bancs .rouge de M2 : branche m2/audit-lohn-1111, src/modules/lohn/__tests__/audit-1111/, variable LOHN_AUDIT_ROUGE=1.
