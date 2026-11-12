@@ -73,9 +73,9 @@ export function standortSenden({ name, me, setMsgs, toast }) {
       ok ? toast(tt("Standort an die Einsatzleitung gesendet"))
         : toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
     } finally { frei(); }
-  }, () => { frei(); toast(tt("Standort nicht verfügbar"), "warn"); }, { timeout: 15000 });   // M1.ba-01 (merge 33) : GPS muet → rappel d'échec après 15 s
+  }, () => { frei(); toast(tt("Standort nicht verfügbar"), "warn"); });
 }
-const STANDORT_SPERRE_MS = 20000;   // M1.ba-01 (merge 33) : un GPS muet ne ferme pas le bouton plus de 20 s (au-delà, le Notfall doit pouvoir repartir)
+const STANDORT_SPERRE_MS = 60000;
 let standortLaeuft = 0;   // PR-ma-c-03 : horodatage du geste en cours (0 = libre)
 
 /** Ablehnen : der Grund ist Pflicht (wie SchichtBestaetigung). */

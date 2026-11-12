@@ -47,14 +47,14 @@ describe("PR-ma-c-03 · un Notfall-Standort par geste", () => {
     expect(gpsRuecks).toHaveLength(3);
     gpsRuecks[2].nok();
   });
-  it("un GPS muet ne ferme pas le bouton pour toujours (filet de 20 s)", () => {
+  it("un GPS muet ne ferme pas le bouton pour toujours (filet STANDORT_SPERRE_MS = 60 s, valeur de la prod 33)", () => {
     vi.useFakeTimers();
     try {
       const setMsgs = vi.fn(async () => true); const toast = vi.fn();
       standortSenden({ name: "MA-13", me: null, setMsgs, toast });
       standortSenden({ name: "MA-13", me: null, setMsgs, toast });
       expect(gpsRuecks).toHaveLength(1);
-      vi.advanceTimersByTime(20000);
+      vi.advanceTimersByTime(60000);
       standortSenden({ name: "MA-13", me: null, setMsgs, toast });
       expect(gpsRuecks).toHaveLength(2);
       gpsRuecks[1].nok();

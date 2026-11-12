@@ -276,3 +276,6 @@ Suites : antraege + maDesign2 + zeitbefund + lohn : 521 fichiers / 4630 verts ; 
 - Fusion de 8ccb1e3112 dans `m1/ba-01-ma-1111` : un conflit dans `src/modules/maDesign2/plan/planGesten.js`. Le TRAIN 33 porte sa propre version de PR-ma-c-03/04 (commits zero 96fa4c97ed et 022f1e2c99) ; ba-01 1 en avait une autre.
   - Résolution : la structure de la prod est gardée (verrou horodaté, `urteil` avec try/catch), et j'y remets ce que vérifie le banc ba-01 : avis « NICHT gespeichert » (err) ; Kann nicht qui se rouvre avec le texte tapé ; filet de 20 s (STANDORT_SPERRE_MS 60000 → 20000, et `timeout: 15000` sur getCurrentPosition).
   - Aucun banc n'est affaibli : les bancs ba01-meldung-verrou-verdict, pr-ma-c-03 et pr-ma-c-04 sont tous verts sans changer leurs expect ; maDesign2 donne 69 fichiers / 250 tests verts.
+- 04:47Z, correction demandée par M1 : le passage du verrou Notfall de 60 s à 20 s et le timeout GPS de 15 s étaient MES choix, pas la valeur de la prod. Remis à la valeur de la prod 33 (STANDORT_SPERRE_MS = 60000, pas de timeout).
+  - Le banc ba-01 « GPS muet » suit maintenant la valeur de la prod : il avance l'horloge de 60 s au lieu de 20 s, avec le même nombre d'expect. Réécriture déclarée.
+  - Ce qui reste de ma fusion par rapport à la prod : sur un refus, un avis err, et Kann nicht qui se rouvre avec le texte tapé.
