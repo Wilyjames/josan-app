@@ -5,7 +5,7 @@
 //  La dernière Audit-Probe de chaque chantier est rangée côté serveur
 //  (`audit_probe_ablegen`, migration 20261112420200) quand elle se calcule
 //  dans l'Akte ; la Lage de GF, Teamleiter, QM, LN-Management, Projektmanager
-//  et Administrator la relit (`audit_probe_lage`) et dit
+//  et Administrator — le droit réglable `sonder.smart_radar` — la relit (`audit_probe_lage`) et dit
 //  « Radar : <score> %, <n> Lücken », ou « nicht gemessen ».
 //
 //  INTERRUPTEUR `read_from["smart.radar_lage"]` (AUS par défaut) : AUS →
@@ -17,10 +17,16 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { readFromKarte } from "../../data/backendFlag.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 
 export const RADAR_SCHALTER = "smart.radar_lage";
-/** Les six profils dont la Lage montre le Radar (plan CH6). */
+/** Les six profils du plan CH6 : le STANDARD du droit réglable
+ *  `sonder.smart_radar` (Rechte-Editor). Le serveur juge sur le droit
+ *  (hat_recht) ; l'écran aussi, par la table lue, et ce standard tant
+ *  qu'elle ne l'est pas. */
+export const RADAR_RECHT = "sonder.smart_radar";
 export const RADAR_PROFILE = Object.freeze(["master", "chefin", "teamleiter", "qm", "lnb", "projektmanager"]);
+export const radarRecht = (drole) => rechtOderStandard(RADAR_RECHT, String(drole || ""), RADAR_PROFILE);
 
 export function radarAn(karte = null) {
   try { const k = karte || readFromKarte(); return !!k && k[RADAR_SCHALTER] === "ein"; } catch { return false; }
@@ -79,7 +85,7 @@ export function radarZusammenfassung(liste) {
 /** La Lage d'un profil : `undefined` tant que rien n'est à montrer. Le
  *  lecteur est fixé au premier rendu (un banc l'injecte). */
 export function useRadarLage(drole, { laden = radarLageLesen, karte = null } = {}) {
-  const zeigen = RADAR_PROFILE.includes(String(drole || "")) && radarAn(karte);
+  const zeigen = radarRecht(drole) && radarAn(karte);
   const [liste, setListe] = useState(undefined);
   const [lesen] = useState(() => laden);
   useEffect(() => {

@@ -26,10 +26,12 @@
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
 import { useEffect, useRef, useState } from "react"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
+import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
+import { lernenAn, lernenLesen, lernenMerken, lernenZuruecksetzen, beispieleOrdnen, weniger as lernenWeniger, LERNEN_SCHWELLE } from "../lernenRepository.js";   // SMART JA8 (12.11) : Josan apprend des refus (josan.lernen ; AUS : rien)
 import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken, handbuchNebenBefehl, befehlEintrag } from "../kiFluss.js";
 import { heuteLage } from "../../../lib/assistent/heute.js"; import { lesartSatz, korrigierteFrage, zeigtRueckmeldung, relaisErgebnis } from "../fadenRegeln.js";   // audit 11.11.2026
 import {
@@ -388,6 +390,15 @@ export default function AssistentFrage({
   // « nicht gemessen » au lieu de « rien ».
   const [auftraege, setAuftraege] = useState(() => (gross ? auftraegeLesen(sp) : null));
   const [rueckmeldungen, setRueckmeldungen] = useState(() => rueckmeldungenLesen(sp));
+  // SMART JA8 (12.11) : ce que le COMPTE a appris des refus (josan.lernen). AUS : `undefined`, rien ne bouge.
+  const lernProfil = kontext && kontext.drole ? kontext.drole : (kontext && kontext.person && kontext.person.maId ? "mitarbeiter" : null);
+  const [lernStand, setLernStand] = useState(undefined);
+  useEffect(() => {
+    if (!lernProfil || !lernenAn()) return undefined;
+    let lebt = true;
+    lernenLesen(lernProfil).then((r) => { if (lebt && r !== undefined) setLernStand(r); }, () => {});
+    return () => { lebt = false; };
+  }, [lernProfil]);
   // Wortlaut 455 lot C — les ordres permanents de l'appareil (`null` = non lus).
   const [dauer, setDauer] = useState(() => (gross ? dauerauftraegeLesen(sp) : null));
   const diktat = useRef(null);
@@ -576,7 +587,7 @@ export default function AssistentFrage({
         akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
         tueren, speicher: sp, frage: eintrag.text,
       });
-      setErgebnis(relaisErgebnis(r)); if (r && r.ok) fadenSetzen(eintrag.id, { relaisGesendet: true });   // audit 11.11 : le relais parti se dit, le relais refusé dit son motif ; revue 11.11 : parti, il ne repart pas au 2e clic
+      setErgebnis(relaisErgebnis(r)); if (r && r.ok) { fadenSetzen(eintrag.id, { relaisGesendet: true }); relaisStellen(v.meldung); }   // SMART CH4 (12.11) : la question rangée pour la Lage du profil cible (smart.staffelstab_lage ; AUS : aucun appel)   // audit 11.11 : le relais parti se dit, le relais refusé dit son motif ; revue 11.11 : parti, il ne repart pas au 2e clic
       if (gross) setAuftraege(auftraegeLesen(sp));
     } finally { setLaeuft(false); }
   };
@@ -627,7 +638,11 @@ export default function AssistentFrage({
       erkannt: eintrag && eintrag.e ? !!eintrag.e.erkannt : null,
     }));
     if (neu) setRueckmeldungen(neu);
+    // SMART JA8 : l'avis part aussi sur le compte (AUS : aucun appel).
+    lernenMerken({ profil: lernProfil, familie: eintrag && eintrag.e ? eintrag.e.frage : null, frage, urteil })
+      .then((r) => { if (r) setLernStand(r); }, () => {});
   };
+  const lernenRueckgaengig = (familie) => { lernenZuruecksetzen({ profil: lernProfil, familie }).then((r) => { if (r) setLernStand(r); }, () => {}); };
 
   const vorschlag = (eintrag, v) => stellen(`${lesartSatz(eintrag)}${v.einsetzen}`);
   const stern = (q) => { const neu = favoritUmschalten(sp, q); if (neu) setFavoriten(neu); };
@@ -635,7 +650,9 @@ export default function AssistentFrage({
   // Les exemples : ceux de l'hôte, sinon toutes les questions que CE profil
   // a le droit de poser. Un profil sans aucune question le lit en clair.
   const erlaubt = Object.values(FRAGEN).filter((q) => !q.darf(kontext)).map((q) => q.id);
-  const liste = Array.isArray(beispiele) && beispiele.length ? beispiele : (gross ? erlaubt : Object.keys(FRAGEN));
+  const listeRoh = Array.isArray(beispiele) && beispiele.length ? beispiele : (gross ? erlaubt : Object.keys(FRAGEN));
+  const liste = beispieleOrdnen(listeRoh, lernStand);   // SMART JA8 : une famille refusée 3× passe en fin ; sans stand (AUS), la liste elle-même
+  const wenigerHier = lernenWeniger(lernStand).filter((id) => liste.includes(id) && FRAGEN[id]);
   const platzhalter = FRAGEN[liste[0]] ? tt(FRAGEN[liste[0]].beispiel) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
   const name = vorname(kontext && kontext.person && kontext.person.name);
 
@@ -835,6 +852,17 @@ export default function AssistentFrage({
             ))}
           </div>
         ) : null
+      ) : null}
+      {reiter === "gespraech" && wenigerHier.length ? (
+        <p className="ja-hinweis" data-anker="assistent.lernen.weniger">
+          {tt("Weniger davon, weil du")} {LERNEN_SCHWELLE}× {tt("Nein gesagt hast")}:{" "}
+          {wenigerHier.map((id) => (
+            <span key={id} className="ja-lernen" data-familie={id}>
+              {tt(FRAGEN[id].beispiel)}{" "}
+              <button type="button" className="ja-btn" data-anker="assistent.lernen.rueckgaengig" onClick={() => lernenRueckgaengig(id)}>{tt("Rückgängig")}</button>{" "}
+            </span>
+          ))}
+        </p>
       ) : null}
 
       <div className="ja-eingabe">

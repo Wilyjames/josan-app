@@ -5,7 +5,8 @@
 //  ① AUS (défaut) : 42501 aux deux portes, rien n'est rangé ;
 //  ② EIN : le Teamleiter range, la QM et la GF relisent « Radar : <score> %, <n> Lücken » ;
 //     le serveur compte lui-même ; un point non évalué est une lacune ; une seule ligne par cible ;
-//  ③ gardes : Einsatzleitung, Lohn, MA, inactif, anon → 42501 ; probe mal formée → 22023 ;
+//  ③ gardes : Einsatzleitung, Lohn, MA, inactif, anon → 42501 ; le droit réglable sonder.smart_radar
+//     décide (donné → passe, retiré → 42501) ; probe mal formée → 22023 ;
 //     seul le verdict est rangé ; table illisible en direct ;
 //  ④ la migration : additive, rejouable. Rouge sans 420200 (M_ROT=1).
 // ============================================================
@@ -112,6 +113,29 @@ describe("③ gardes", () => {
     expect(JSON.stringify(z.punkte)).not.toContain("Anna");
     for (const p of z.punkte) expect(Object.keys(p).sort()).toEqual(["gedeckt", "punkt"]);
     expect(["42501", 0]).toContain(await alsKonto("qm", () => db.query("select count(*)::int r from public.audit_probe_ablage")).then((x) => x.rows[0].r, (e) => e.code));
+  });
+  it("le droit réglable sonder.smart_radar décide (Rechte-Editor), pas un nom de rôle", async () => {
+    const kat = (await db.query("select standard, unentziehbar from public.rechte_katalog where recht = 'sonder.smart_radar'")).rows[0];
+    expect(kat.standard).toEqual(["master", "chefin", "teamleiter", "qm", "lnb", "projektmanager"]);
+    expect(kat.unentziehbar).toEqual(["master"]);
+    expect((await db.query("select rolle::text r from public.role_permissions where permission = 'sonder.smart_radar' order by 1")).rows.map((x) => x.r))
+      .toEqual(["administrator", "geschaeftsfuehrung", "ln_manager", "projektmanager", "qualitaetsmanagement", "teamleiter"]);
+    // un rôle SANS le droit : refusé ; on le lui donne : il passe
+    expect(await code(rpcAls("eva")("audit_probe_lage", {}))).toBe("42501");
+    await db.query("insert into public.role_permissions (rolle, permission) values ('einsatzleiter', 'sonder.smart_radar')");
+    expect(Array.isArray(await rpcAls("eva")("audit_probe_lage", {}))).toBe(true);
+    // un rôle AVEC le droit : on le lui retire : refusé
+    await db.query("delete from public.role_permissions where rolle = 'teamleiter' and permission = 'sonder.smart_radar'");
+    expect(await code(rpcAls("tom")("audit_probe_lage", {}))).toBe("42501");
+    expect(await code(rpcAls("tom")("audit_probe_ablegen", { p_ziel_art: "akte", p_ziel_id: "A-6", p_bezeichnung: null, p_punkte: punkte({}) }))).toBe("42501");
+    // remise en l'état du monde de banc
+    await db.query("delete from public.role_permissions where rolle = 'einsatzleiter' and permission = 'sonder.smart_radar'");
+    await db.query("insert into public.role_permissions (rolle, permission) values ('teamleiter', 'sonder.smart_radar')");
+    // la migration rejouée ne rend pas un droit retiré (semis au premier passage seulement)
+    await db.query("delete from public.role_permissions where rolle = 'projektmanager' and permission = 'sonder.smart_radar'");
+    await spielen(db, ABLAGE);
+    expect((await db.query("select count(*)::int n from public.role_permissions where rolle = 'projektmanager' and permission = 'sonder.smart_radar'")).rows[0].n).toBe(0);
+    await db.query("insert into public.role_permissions (rolle, permission) values ('projektmanager', 'sonder.smart_radar')");
   });
   it("AUS à nouveau : tout se referme, rien n'est effacé", async () => {
     await schalter("aus");
