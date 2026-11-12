@@ -95,6 +95,10 @@ Observations :
 ### En attente : FAUTE 477-7.3 (de A.chef-lib, à moi)
 - `einsatzsteuerung/components/PlanungsPanel.jsx:268` : ajouter `konto: ein.relais.kontoId` à `relaisVorschlagen`, pour que la réponse à un relais aille au compte qui a posé la question.
 - À POSER SEULEMENT après la mise en prod de la lib a/l-refus-8-1111 @685dc66baf. Au 12.11 00:15Z, elle n'est pas dans le train.
+- Reprise de ba-07 (M1, 02:29Z), à rendre à A EN MÊME TEMPS que ma part, sans le réécrire :
+  - le commit de ba-07 e10e47c7cd (AssistentFrage.jsx:534, `konto: kontext && kontext.kontoId`, banc ba07-07), sur m1/ba-07-terrain-1111 @300607f811
+  - la ligne App.jsx chez A.u-app1 : kontoId dans les 3 `kontext={{…}}`, App.jsx:5971/6165/11215
+- Contrôle à 02:30Z : prod = 32q @d191601795, la lib n'y est pas → j'attends.
 
 ## 4. Corrections
 ### F-BA02-01 · MAJEUR · le Planungsassistent dit « nichts offen » quand la Sollbesetzung n'est pas atteinte
