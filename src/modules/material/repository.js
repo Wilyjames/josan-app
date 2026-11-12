@@ -44,8 +44,7 @@ import { berlinTag } from "../../lib/dates.js";
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
 // MOTIF (Pflicht). Elles arrivent ensemble parce qu'elles protègent la même
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
-import { schalterAn } from "../../data/backendFlag.js";   // BA-05 : interrupteur material_inventarfeld_recht
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben } from "../../lib/roles.js"; import { schalterAn } from "../../data/backendFlag.js"; // BA-05 : interrupteurs material_*
 import { abschlussRepository } from "../abschluss/repository.js";
 import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler, stueckGanzFehler, stueckRestFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
@@ -159,17 +158,6 @@ const meldeNiedrigenBestand = (artikel) => {
 //    inconnue ou un magasin illisible ne deviennent JAMAIS un refus —
 //    l'absence de donnée n'est pas une preuve de faute.
 // ------------------------------------------------------------
-/** BA-05 · interrupteur du droit de `inventarFeld` (AUS par défaut). */
-export const INVENTARFELD_RECHT_SCHALTER = "material_inventarfeld_recht";
-function inventarFeldRechtAn() { try { return schalterAn(INVENTARFELD_RECHT_SCHALTER); } catch { return false; } }
-// BA-05 · 12.11.2026, DÉCISION M1 « Teilannahme fehlt » — le Lager ne croit jamais rentrée une
-// pièce qui manque. AUS (défaut) = cahier §8 actuel : le reliquat rentre au Lager. AN : le reliquat
-// qu'un MA déclare MANQUANT (case `restFehlt` ou motif « fehlt ») rentre GESPERRT (`zustand: defekt`,
-// hors disponible) jusqu'à ce que le Lager tranche (`defektErledigen` : repariert = wiedergefunden,
-// verschrottet = verloren). Fiche : docs/schalter/material-teilannahme-fehlt.md.
-export const TEILANNAHME_FEHLT_SCHALTER = "material_teilannahme_fehlt";
-export const TEILANNAHME_FEHLT_MOTIV = /\bfehl(t|en|end|ende)\b/i;
-function teilannahmeFehltAn() { try { return schalterAn(TEILANNAHME_FEHLT_SCHALTER); } catch { return false; } }
 function materialRechtFehler(rolle, schreibRechte) {
   return darfSchreiben("material", clean(rolle), schreibRechte) ? null
     : "Nur die Materialverwaltung darf eine Buchung korrigieren";
@@ -838,10 +826,7 @@ const kv = {
   },
 
   /** Édition rapide d'un seul champ (Bestand/Mindest/Preis) depuis la table. */
-  async inventarFeld(id, feld, wert, { rolle, schreibRechte } = {}) {
-    // BA-05 · VT2609 material-1 (+ A9) : le droit Material, derrière l'interrupteur
-    // `material_inventarfeld_recht` (AUS = comme avant) — docs/schalter/material-inventarfeld-recht.md
-    if (inventarFeldRechtAn()) { const rf = materialRechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf); }
+  async inventarFeld(id, feld, wert, { rolle, schreibRechte } = {}) { if (inventarFeldRechtAn()) { const rf = materialRechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf); } // BA-05 · material_inventarfeld_recht (AUS) — docs/schalter/material-inventarfeld-recht.md
     if (!["bestand", "mindest", "preis"].includes(feld)) throw new Error("Unbekanntes Feld");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.inventar.find((a) => a.id === id);
@@ -1319,11 +1304,7 @@ const kv = {
     // transferts déjà en base avant ce jour — la contre-écriture jumelle.
     // Une seule autorité, partagée avec `fehlschlagVerbuchen` (cf. l.130).
     const vonBs = transferQuelle(alt, S.bewegungen);
-    const strittig = zurueck > 0 && !!vonBs;
-    // DÉCISION M1 (interrupteur AUS) : un reliquat déclaré MANQUANT d'une sortie DU LAGER rentre gesperrt.
-    const fehltRest = annahme === "teilweise" && zurueck > 0 && !strittig && teilannahmeFehltAn()
-      && (restFehlt === true || TEILANNAHME_FEHLT_MOTIV.test(clean(notiz)));
-    if (fehltRest) neu.empfangRestFehlt = true;
+    const strittig = zurueck > 0 && !!vonBs; const fehltRest = fehltRestVon({ annahme, zurueck, strittig, restFehlt, notiz }); if (fehltRest) neu.empfangRestFehlt = true; // DÉCISION M1 « Teilannahme fehlt » (AUS)
     const rueck = zurueck > 0 ? {
       id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zurueck,
       baustelle: alt.baustelle, wer: clean(maName) || null, einheitNr: alt.einheitNr || null, // 27.10.2026 · audit n°6 — l'unité refusée rentre AUSSI à son registre
@@ -1333,10 +1314,8 @@ const kv = {
       // « defekt » ; son état reste lu sur `empfangZustand` et sur la contre-sortie.
       zustand: (fehltRest || (!strittig && (zs === "defekt" || zs === "beschaedigt"))) ? "defekt" : "einsatzbereit",
       notiz: (annahme === "abgelehnt" ? `Annahme abgelehnt — ${clean(notiz)}` : `Teilannahme — ${clean(notiz)}`)
-        + kappung + (strittig ? ` (strittig zurück auf ${vonBs}, nicht ins Lager)` : "")
-        + (fehltRest ? " (fehlt laut MA — gesperrt, nicht verfügbar, bis das Lager entscheidet)" : ""),
-      quelle: annahme === "abgelehnt" ? "annahme_abgelehnt" : "teilannahme",
-      ...(fehltRest ? { fehltLautMa: true } : {}),
+        + kappung + (strittig ? ` (strittig zurück auf ${vonBs}, nicht ins Lager)` : "") + (fehltRest ? " (fehlt laut MA — gesperrt, nicht verfügbar, bis das Lager entscheidet)" : ""),
+      quelle: annahme === "abgelehnt" ? "annahme_abgelehnt" : "teilannahme", ...(fehltRest ? { fehltLautMa: true } : {}),
       annahmeVon: id, ts,
     } : null;
     const zurueckAufQuelle = strittig ? {
@@ -2335,10 +2314,7 @@ const kv = {
     if (altRueck && !altRueck.transferId && !altStrittig) {
       const standJetzt = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
       if (altRueck.zustand !== "defekt" && (zahl(altRueck.menge) || 0) > standJetzt.imLager) // 27.10.2026 · audit n°10 — idem
-        throw new Error("Diese Menge ist nicht im Lager verfügbar");
-      // Le reliquat « fehlt » déjà tranché par le Lager (`defektErledigen`) ne se retire plus.
-      if (altRueck.fehltLautMa && (zahl(altRueck.menge) || 0) > standJetzt.defekt)
-        throw new Error("Diese Menge ist nicht im Lager verfügbar");
+        throw new Error("Diese Menge ist nicht im Lager verfügbar"); if (altRueck.fehltLautMa && (zahl(altRueck.menge) || 0) > standJetzt.defekt) throw new Error("Diese Menge ist nicht im Lager verfügbar"); // « fehlt » déjà tranché par le Lager : ne se retire plus
     }
     const zurueck = Math.round(Math.max(0, gesamt - erhalten) * 100) / 100;
     const zs = alt.empfangZustand || "einsatzbereit";
@@ -2351,18 +2327,14 @@ const kv = {
         || clean((S.bewegungen.find((b) => b.transferId && b.transferId === alt.transferId
           && b.typ === "rueckgabe" && b.quelle === "transfer") || {}).baustelle))
       : "";
-    const korrStrittig = !!korrVonBs && zurueck > 0;
-    // DÉCISION M1 « Teilannahme fehlt » : un reliquat déclaré manquant le reste à la correction.
-    const korrFehlt = !!alt.empfangRestFehlt && annahme === "teilweise" && !korrStrittig;
+    const korrStrittig = !!korrVonBs && zurueck > 0; const korrFehlt = !!alt.empfangRestFehlt && annahme === "teilweise" && !korrStrittig; // DÉCISION M1 « Teilannahme fehlt » : le reliquat manquant le reste à la correction
     const rueck = zurueck > 0 ? {
       id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zurueck,
       baustelle: alt.baustelle, wer: clean(wer) || null, einheitNr: alt.einheitNr || null, // 27.10.2026 · audit n°6 — idem à la correction
       zustand: (korrFehlt || (!korrStrittig && (zs === "defekt" || zs === "beschaedigt"))) ? "defekt" : "einsatzbereit",
       notiz: `Annahme korrigiert — ${clean(grund)}`
-        + (korrStrittig ? ` (strittig zurück auf ${korrVonBs}, nicht ins Lager)` : "")
-        + (korrFehlt ? " (fehlt laut MA — gesperrt, nicht verfügbar, bis das Lager entscheidet)" : ""),
-      quelle: annahme === "abgelehnt" ? "annahme_abgelehnt" : "teilannahme",
-      ...(korrFehlt ? { fehltLautMa: true } : {}),
+        + (korrStrittig ? ` (strittig zurück auf ${korrVonBs}, nicht ins Lager)` : "") + (korrFehlt ? " (fehlt laut MA — gesperrt, nicht verfügbar, bis das Lager entscheidet)" : ""),
+      quelle: annahme === "abgelehnt" ? "annahme_abgelehnt" : "teilannahme", ...(korrFehlt ? { fehltLautMa: true } : {}),
       annahmeVon: bewegungId, ts } : null;
     const strittigNeu = korrStrittig ? {
       id: uid(), artikelId: alt.artikelId, typ: "ausgabe", menge: zurueck,
@@ -3483,4 +3455,24 @@ function artikelLeseStandPruefen(alt, fp, felder) {
 function ohneLeseStand(v) {
   if (!v || !Array.isArray(v.inventar) || !v.inventar.some((a) => a && a._fp !== undefined)) return v;
   return { ...v, inventar: v.inventar.map((a) => { if (!a || a._fp === undefined) return a; const { _fp, ...rest } = a; void _fp; return rest; }) };
+}
+
+// ------------------------------------------------------------
+// BA-05 · posé EN FIN DE FICHIER : le drehbuch du Gate Sweep cite ce fichier par
+// numéro de ligne ; rien n'est inséré au-dessus d'une ligne citée.
+/** BA-05 · interrupteur du droit de `inventarFeld` (AUS par défaut). */
+export const INVENTARFELD_RECHT_SCHALTER = "material_inventarfeld_recht";
+function inventarFeldRechtAn() { try { return schalterAn(INVENTARFELD_RECHT_SCHALTER); } catch { return false; } }
+// BA-05 · 12.11.2026, DÉCISION M1 « Teilannahme fehlt » — le Lager ne croit jamais rentrée une
+// pièce qui manque. AUS (défaut) = cahier §8 actuel : le reliquat rentre au Lager. AN : le reliquat
+// qu'un MA déclare MANQUANT (case `restFehlt` ou motif « fehlt ») rentre GESPERRT (`zustand: defekt`,
+// hors disponible) jusqu'à ce que le Lager tranche (`defektErledigen` : repariert = wiedergefunden,
+// verschrottet = verloren). Fiche : docs/schalter/material-teilannahme-fehlt.md.
+export const TEILANNAHME_FEHLT_SCHALTER = "material_teilannahme_fehlt";
+export const TEILANNAHME_FEHLT_MOTIV = /\bfehl(t|en|end|ende)\b/i;
+function teilannahmeFehltAn() { try { return schalterAn(TEILANNAHME_FEHLT_SCHALTER); } catch { return false; } }
+function fehltRestVon({ annahme, zurueck, strittig, restFehlt, notiz }) {
+  // DÉCISION M1 (interrupteur AUS) : un reliquat déclaré MANQUANT d'une sortie DU LAGER rentre gesperrt.
+  return annahme === "teilweise" && zurueck > 0 && !strittig && teilannahmeFehltAn()
+    && (restFehlt === true || TEILANNAHME_FEHLT_MOTIV.test(clean(notiz)));
 }

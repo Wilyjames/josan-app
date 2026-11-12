@@ -708,11 +708,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     if (!g || !g.ok || !clean(g.text)) return null;
     return { menge: clean(m.text), grund: clean(g.text) };
   };
-  const mengeKorrigieren = async (b) => {
-    // BA-05 · VT2609 material-13 : le mois clos se dit AVANT la boîte — même verrou et même phrase que la porte.
-    const monat = berlinTag(b.ts || "").slice(0, 7);
-    if (monat) { let zu = false; try { zu = !!(await abschlussRepository.istGeschlossen(monat)); } catch { zu = false; }
-      if (zu) { toast && toast(tt(`Monat ${monat} ist geschlossen — Menge korrigieren nicht mehr möglich. Erst den Monatsabschluss öffnen.`), "err"); return; } }
+  const mengeKorrigieren = async (b) => { /* BA-05 · VT2609 material-13 : le mois clos se dit AVANT la boîte — même verrou et même phrase que la porte. */ const monat = berlinTag(b.ts || "").slice(0, 7); if (monat) { let zu = false; try { zu = !!(await abschlussRepository.istGeschlossen(monat)); } catch { zu = false; } if (zu) { toast && toast(tt(`Monat ${monat} ist geschlossen — Menge korrigieren nicht mehr möglich. Erst den Monatsabschluss öffnen.`), "err"); return; } }
     const a = await zahlUndGrund({
       titel: tt("Menge dieser Buchung korrigieren"),
       text: `${artName(b)} · ${b.baustelle || "—"}`,
