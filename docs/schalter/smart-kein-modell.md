@@ -3,6 +3,7 @@
 M2.smart-f1, 12.11.2026. PLAN-SMART-1112, Kapitel CH13. Keine Migration, kein PATCH.
 Code: `src/modules/assistent/ki.js` (Wache `keinModell()` vor jeder Pseudonymisierung und jedem Aufruf), Leser `src/modules/smart/schalter.js` → `readFromKarte`.
 Bank: `src/modules/assistent/__tests__/kein-modell.test.js` (ohne die Wache 2 rot, mit ihr 4 grün); `ki-umschreiben.test.js` unverändert grün.
+Bank 2 (M2.t-urgent, 12.11.): `src/modules/assistent/__tests__/kein-modell-netz-16.test.js` — echter Weg (`supabase.functions.invoke` und `fetch` simuliert, nichts injiziert), alle 16 Profile: EIN = 0 Aufruf, 0 fetch, `kiBereitFuer` falsch; AUS = wie Prod (1 Aufruf, pseudonymisiert); Quelle: `assistent-ki` nur in `ki.js`, jedes `ki=` von AssistentFrage in App.jsx ist `kiUmschreiben` (kein PATCH nötig). Ohne die Wache: 16 rot, mit ihr 35 grün.
 Entscheidung: **beim Inhaber** — `docs/smart/CH13-FRONTIERE-DES-DONNEES.md` (V5 §15 Antwort 4 „kein Modell“ gegen den Aufruf `assistent-ki` vom 27.10.).
 
 Abweichung vom Plan: der Plan nannte `smart.ki` mit „AUS = kein Aufruf“. So gesetzt hätte der Schalter den Aufruf schon bei der Auslieferung abgeschaltet, also VOR der Entscheidung. Er heisst deshalb in Richtung des Rückbaus: AUS = heute.
