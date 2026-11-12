@@ -8313,8 +8313,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       // suivante) repart s'il est encore le dernier : aucun index ne glisse.
       updateWeek(e.wi,w=>{if(e.neu&&!e.vorher){if(w.blocks.length-1===e.bi)w.blocks.pop();else w.blocks[e.bi]=emptyBlock();}
         else w.blocks[e.bi]=JSON.parse(JSON.stringify(e.vorher));});
-      logEreignis({domaene:"plan",aktion:u.was==="del"?"schicht_geloescht_zurueck":u.was==="ueb"?"aenderung_uebertragen_zurueck":"tag_duplizieren_zurueck",ref:(data.weeks[e.wi]||{}).tag,details:{block:e.bi}}).catch(()=>{});}
-    setDupZurueck(null);toast(u.was==="del"?tt("Löschung zurückgenommen"):u.was==="ueb"?tt("Übertragung zurückgenommen"):tt("Duplizierung zurückgenommen"),"ok");};
+      logEreignis({domaene:"plan",aktion:u.was==="soll"?"sollbesetzung_entfernt_zurueck":u.was==="del"?"schicht_geloescht_zurueck":u.was==="ueb"?"aenderung_uebertragen_zurueck":"tag_duplizieren_zurueck",ref:(data.weeks[e.wi]||{}).tag,details:{block:e.bi}}).catch(()=>{});}
+    setDupZurueck(null);toast(u.was==="soll"?tt("Sollbesetzung wiederhergestellt"):u.was==="del"?tt("Löschung zurückgenommen"):u.was==="ueb"?tt("Übertragung zurückgenommen"):tt("Duplizierung zurückgenommen"),"ok");};
   // Wortlaut 400 : « ＋ Früh », « ＋ Nacht », « Rund um die Uhr » ouvrent la
   // MÊME feuille, avec la Schicht demandée déjà cochée ; rien ne s'écrit avant OK.
   const spurenOeffnen=(bi,vorwahl)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
@@ -8340,10 +8340,10 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const b0=week.blocks[bogen.bi];if(!b0)return;
     const zl=clean(b0.zeile);
     // La Sollbesetzung vaut pour la BAUSTELLE : toutes les Spuren de la ligne.
-    mut(w=>{w.blocks.forEach((b,i)=>{if(!b)return;if(i===bogen.bi||(zl&&clean(b.zeile)===zl)){if(soll)b.soll=soll.map(x=>({...x}));else delete b.soll;}});});
+    const sollZurueck=(!soll&&b0.soll)?week.blocks.map((b,i)=>b&&(i===bogen.bi||(zl&&clean(b.zeile)===zl))?{wi,bi:i,vorher:JSON.parse(JSON.stringify(b)),nachher:(n=>{delete n.soll;return n;})(JSON.parse(JSON.stringify(b)))}:null).filter(Boolean):[];   /* T29 3e geste (M2 13:00Z) : la photo avant/après de chaque Spur de la ligne, pour « Rückgängig » */ mut(w=>{w.blocks.forEach((b,i)=>{if(!b)return;if(i===bogen.bi||(zl&&clean(b.zeile)===zl)){if(soll)b.soll=soll.map(x=>({...x}));else delete b.soll;}});});
     logEreignis({domaene:"plan",aktion:"sollbesetzung_gesetzt",ref:week.tag,
       vorher:sollText(b0.soll)||null,nachher:sollText(soll)||null,details:{woche:week.tag,block:bogen.bi,zeile:zl||null}}).catch(()=>{});
-    setSollBogen(null);toast(soll?`${tt("Sollbesetzung")}: ${sollText(soll)}`:tt("Sollbesetzung entfernt"),"ok");};
+    setSollBogen(null);if(!soll&&sollZurueck.length&&toastRueckgaengigAn())setDupZurueck({eintraege:sollZurueck,bis:Date.now()+RUECKGAENGIG_MS,was:"soll"});else toast(soll?`${tt("Sollbesetzung")}: ${sollText(soll)}`:tt("Sollbesetzung entfernt"),"ok");};   /* T29 : AUS → exactement le toast d'hier */
   const setMarke=(bi,d,name,wert)=>{if(nurLesen||monatSperrt(d))return;
     if(wert)uebMerken(bi,d,"marke:"+name);
     mut(w=>{const D=w.blocks[bi]&&w.blocks[bi].days[d];if(D)markeSetzen(D,name,wert?true:null);});};
@@ -12009,7 +12009,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             <button type="button" className="btn-ghost" onClick={()=>setSpurBogen(null)}>{tt("Abbrechen")}</button>
           </div></div></div>);})()}
     {dupZurueck&&<div className="wm-dup-zurueck no-print" role="status" data-anker="wochenplan.duplizieren-zurueck">
-      <span>{dupZurueck.was==="del"?`🗑 ${tt("Schicht gelöscht")}${dupZurueck.titel?" — "+dupZurueck.titel:""}`:dupZurueck.was==="ueb"?"⇄ "+tt("Änderung übertragen."):"⧉ "+tt("Tag dupliziert.")}</span>
+      <span>{dupZurueck.was==="soll"?"🗑 "+tt("Sollbesetzung entfernt."):dupZurueck.was==="del"?`🗑 ${tt("Schicht gelöscht")}${dupZurueck.titel?" — "+dupZurueck.titel:""}`:dupZurueck.was==="ueb"?"⇄ "+tt("Änderung übertragen."):"⧉ "+tt("Tag dupliziert.")}</span>
       <button type="button" className="btn-ghost" onClick={dupRueckgaengig}>{tt("Rückgängig")}</button></div>}
     {uebBogen&&week.blocks[uebBogen.bi]&&(()=>{const bg=uebBogen;const b=week.blocks[bg.bi];
       const titel=clean((b.titles||[])[bg.von])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
