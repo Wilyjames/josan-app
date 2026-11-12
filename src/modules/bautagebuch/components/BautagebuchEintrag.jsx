@@ -23,7 +23,14 @@ const ausServer = (e) => ({
   behinderungen: e.behinderungen || [], maengel: e.maengel || [], fotos: e.fotos || [], personal: e.personal || [],
 });
 
-export default function BautagebuchEintrag({ schicht, me, onClose, toast = null }) {
+// Sans Schicht (rendu sans props, ou Schicht pas encore chargée), la feuille ne s'ouvre pas : rien à écrire, rien à lire.
+export default function BautagebuchEintrag(props) {
+  const schicht = props && props.schicht;
+  if (!schicht || typeof schicht !== "object") return null;
+  return <BautagebuchBlatt {...props} />;
+}
+
+function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
   const ort = { weekTag: schicht.weekTag, block: schicht.block, tag: schicht.tag };
   const k = ortSchluessel(ort);
   const [start] = useState(() => {
