@@ -96,7 +96,7 @@ describe("① T11/Q1 — le Teamleiter n'écrit ni au Material ni au Plan", () =
     for (const v of ["material", "matverfolgung", "plan"]) {
       expect(ansichtenVon("teamleiter"), v).toContain(v);
     }
-    expect(DISPO_ALLOW.teamleiter).toHaveLength(36);
+    expect(DISPO_ALLOW.teamleiter).toHaveLength(37);   // fzteam (12.11.2026, PROPRIÉTAIRE 14:18Z, DECISIONS.md:47) : 36 → 37, « Fahrzeuge meines Teams » en LECTURE, en dernier
   });
 
   it("PERSONNE D'AUTRE ne gagne ni ne perd ce droit — les quatorze autres profils, domaine `material`", () => {

@@ -401,7 +401,8 @@
     "20261111431000": [
       "funktion:team_buendel_lesen(p_aufrufe jsonb)",
       "koerper:team_buendel_lesen(p_aufrufe jsonb)"
-    ]
+    ],
+    "20261112431260": ["funktion:team_fahrzeuge_lesen()", "koerper:team_fahrzeuge_lesen()"]
   },
   "jamais": {
     "20261111421910": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980.",
