@@ -10,10 +10,13 @@ Sortie attendue : `docs/audit-css-1111/admin.json`, `docs/audit-css-1111/admin-R
 worktree détaché sur prod 33 @8ccb1e3112 + fusion LOCALE, jamais poussée, des neuf têtes déjà livrées
 (W1 8af49d0499, W2 9e75e80e2f, W3 db0d002a68, W4b bb9e1ef710, W5c 5605cc3ba9, W7 8ea60c1142,
 W6 deb3c00c12, m3/has-invalidation 18f7bcfb60, ma-gold 7bbb5a99e1) + `PATCH-App.jsx-has-invalidation.diff`
-appliqué dans l'arbre, non commité.
+appliqué dans l'arbre, non commité. Depuis le feu vert A …dtsn, la GARDE NAVIGATEUR
+`a/garde-navigateur-1111` @6dfaaf9adb est fusionnée en tête de liste et le script le PROUVE
+(`git merge-base --is-ancestor`, ligne « GARDE-OK ») : sans elle il s'arrête.
 
-**Base d'audit obtenue : `0b8175ce32` + PATCH-App.jsx (arbre) ; `src/legacy/App.jsx` = 22 520 lignes.**
-Aucun conflit à la fusion. Les quatre outils (`sonde.mjs`, `messen.js`, `audit-json.mjs`, `foto.mjs`)
+**Base d'audit obtenue : `14d830855b` + PATCH-App.jsx (arbre) ; `src/legacy/App.jsx` = 22 520 lignes,
+GARDE-OK (6dfaaf9adb est bien un ancêtre).** Aucun conflit à la fusion. (La base valait `0b8175ce32`
+avant que la garde n'entre : l'arbre a été remonté de zéro, pas rafistolé.) Les quatre outils (`sonde.mjs`, `messen.js`, `audit-json.mjs`, `foto.mjs`)
 sont copiés dans `scripts/m3-css/` du worktree, non commités, et `node_modules` y est un lien
 symbolique vers celui du clone.
 
@@ -61,10 +64,16 @@ Trois points, posés ici à la demande du chef de lot :
    Les sept variables sont donc forcées à `http://127.0.0.1:9` / `bidon` AVANT `createServer`, le
    jeton d'accès est retiré, et le processus s'arrête (code 3) si vite a lu une vraie adresse.
    Première ligne attendue de tout instrument : « clés bidon vérifiées ».
-2. **Un seul endroit : `scripts/m3-css/abri.mjs`** (M3.chef-css @71a27ead9a). Il pose les clés à
-   l'import, `pruefe(server)` contrôle après `listen()`, `abriter(ctx, fremd)` coupe HTTP **et**
-   WebSocket hors `127.0.0.1`/`localhost` sur tout le contexte, avant `newPage` — `page.route` ne
-   voit PAS les WebSocket, c'est par là qu'un realtime de prod s'était ouvert. `sonde.mjs`,
+2. **Un seul endroit : `scripts/m3-css/abri.mjs`.** Il pose les clés à l'import, `pruefe(server)`
+   contrôle après `listen()`, `abriter(ctx, fremd)` coupe HTTP **et** WebSocket hors
+   `127.0.0.1`/`localhost` sur tout le contexte, avant `newPage` — `page.route` ne voit PAS les
+   WebSocket, c'est par là qu'un realtime de prod s'était ouvert. Depuis @ee0b24ae22 il sort du
+   monde « produktion » PAR CONSTRUCTION (`VITE_UMGEBUNG=staging`) : en vite dev,
+   `src/lib/umgebung.js` choisit « produktion » par défaut, et seul ce monde-là garde un repli CUIT
+   vers la prod (`src/supabase.js`) ; le monde staging n'en a aucun et LÈVE si son adresse manque.
+   Et `weltPruefen(page)`, appelé **après chaque `goto`**, arrête tout (code 3) si
+   `window.__JOSAN_WELT__` n'est pas `{ umgebung: "staging", projekt: "http://127.0.0.1:9" }` —
+   la page elle-même doit prouver à quel monde elle parle. `sonde.mjs`,
    `foto.mjs` et `explore.mjs` l'importent ; **mon pilote de modales et mon `lister.mjs` aussi**
    (recâblés, plus aucune garde recopiée à la main). Tout processus lancé hors de ces outils
    (vitest, build) passe par l'enveloppe équivalente :
@@ -223,10 +232,13 @@ Fait :
 - pilote de modales et `lister.mjs` écrits, relus, puis RECÂBLÉS sur l'abri commun `abri.mjs`
   (@71a27ead9a) : plus aucune garde recopiée à la main, `pruefe(server)` après `listen()`,
   `await abriter(ctx, fremd)` avant `newPage` ;
-- outils partagés repris dans le worktree à la tête @647bc3367a (`abri.mjs`, `sonde.mjs`, `foto.mjs`,
+- outils partagés repris dans le worktree à la tête @b3013eee4d (`abri.mjs`, `sonde.mjs`, `foto.mjs`,
   `explore.mjs`, `messen.js`, `audit-json.mjs`) : abri commun ; clef stable d'onglet, compteurs zaehler/sup, libellés en double numérotés, repli par rang ;
   `audit-json` ne compte plus comme définie une `var(--x)` qui ne l'est que dans un test, et lit la
-  tête et les sources dans l'arbre MESURÉ via `--racine` ;
+  tête et les sources dans l'arbre MESURÉ via `--racine` ; `abri.mjs` sort du monde « produktion »
+  et expose `weltPruefen` ;
+- base d'audit REMONTÉE de zéro avec la garde navigateur @6dfaaf9adb (GARDE-OK, `14d830855b`) ;
+- pilote et `lister.mjs` appellent `weltPruefen(page)` après leur `goto` ;
 - script de masquage écrit (§ 8) ; liste des 67 écrans et des 12 voiles établie depuis le code ;
 - repli par rang prêt à greffer sur la clef stable de M3.audit-dispo (§ 6, diff) ;
 - onglets internes relevés sur les 47 écrans déjà balayés (§ 5).
