@@ -243,6 +243,11 @@
       "koerper:app_state_journal_nur_anhaengen()",
       "koerper:lohn_monatsabschluss_garde_an()",
       "koerper:monatsabschluss_oeffnen_pruefen(p_op text, p_alt_key text, p_alt text, p_neu_key text, p_neu text)"
+    ],
+    "20261111429944": [
+      "funktion:lohnmonat_schluessel_spricht(p_monat text, p_vor text)",
+      "koerper:lohnmonat_geschlossen(p_monat text, p_vor text)",
+      "koerper:lohnmonat_schluessel_spricht(p_monat text, p_vor text)"
     ]
   },
   "jamais": {
