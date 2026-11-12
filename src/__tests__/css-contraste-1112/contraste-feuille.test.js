@@ -54,4 +54,17 @@ describe("W9 · familles de la feuille, en clair et en sombre", () => {
     // Tri 403/405 de reste-non-fait (405, /entscheidungen, 1280) : 3,05:1 en sombre.
     for (const [n, th] of THEMEN) for (const fond of ["var(--grund)", "var(--flaeche)"]) pruefe(n, im(".ef-info", "color", n), fond, th);
   });
+  it("13 · la pastille de nombre de l'onglet LN actif (refonte/ln.js, ≤ 640 px) : encre sur l'or", () => {
+    // Mesuré au navigateur (chef-preuves, 11:02Z) : 1,53:1 en sombre à 360 et 412 px — l'encre
+    // var(--rf-nacht) n'est pas définie dans la portée LN, et retombe sur l'encre claire du thème.
+    const SEL = '.shell .ln-mgmt.rf-ln .ln-bereiche>.ln-bereich.an .ln-bereich-zahl';
+    const encre = wert(css, SEL, "color", { mitMedia: true });
+    const aplat = wert(css, SEL, "background", { mitMedia: true });
+    expect([encre != null, aplat]).toEqual([true, "var(--akzent)"]);
+    for (const [n, th] of THEMEN) pruefe(n, encre, aplat, th);
+  });
+  it("14 · l'étiquette de carte LN (.ln-card-tag) sur la carte et le fond du thème", () => {
+    // Mesuré au navigateur : #5F6672 sur #151B24, 2,99:1 en sombre (23 nœuds, 4 largeurs).
+    for (const [n, th] of THEMEN) for (const fond of ["var(--grund)", "var(--flaeche)"]) pruefe(n, im(".ln-card-tag", "color", n), fond, th);
+  });
 });

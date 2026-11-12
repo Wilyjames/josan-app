@@ -42,12 +42,13 @@ export function jetons(css) {
 }
 
 /** La valeur d'une propriété dans la DERNIÈRE règle (hors @media) dont un
- *  des sélecteurs est exactement `sel`. null si aucune. */
-export function wert(css, sel, prop) {
+ *  des sélecteurs est exactement `sel`. null si aucune. `mitMedia` : les
+ *  règles posées dans un @media comptent aussi (la dernière gagne). */
+export function wert(css, sel, prop, { mitMedia = false } = {}) {
   let w = null;
   const re = new RegExp(`(?:^|;|\\s)${prop.replace(/[-]/g, "\\-")}\\s*:\\s*([^;]+)`);
   for (const r of regeln(css)) {
-    if (r.media || !teile(r.sel).includes(sel)) continue;
+    if ((r.media && !mitMedia) || !teile(r.sel).includes(sel)) continue;
     const m = r.decl.match(re); if (m) w = m[1].trim();
   }
   return w;
