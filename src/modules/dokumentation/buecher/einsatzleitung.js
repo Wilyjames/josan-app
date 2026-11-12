@@ -38,6 +38,7 @@ import {
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, tagMitWochentag, nachMonat, istDetail,
   vonN, jaNein, schwelle, dez,
 } from "./_gemeinsam.js";
+import { fuerAuftraggeber, wetterText, behinderungLabel } from "../../bautagebuch/logic.js";   // T48 : le Bautagebuch du chantier (derrière read_from doku:bautagebuch — sans entrées, rien ne change)
 
 /** Les domaines du journal que cette Abteilung écrit (repository.js#ABTEILUNGEN). */
 export const EL_DOMAENEN = ["plan", "planung", "einsatzsteuerung", "bestaetigung", "durchfuehrung"];
@@ -236,6 +237,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
   const auff = [];
   const offen = [];
   const anlagen = [];
+  const btFotos = [];   // T48 : les photos du Bautagebuch LIBÉRÉES pour l'Auftraggeber (variante kunde seulement)
 
   const beurteileSchicht = (e, bTitel) => {
     zaehler.mitarbeiter.add(namensSchluessel(e.name));
@@ -467,6 +469,31 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       bloecke.push(tabelle(buch, { titel: "Stellungnahmen", spalten: [["Datum", "_datum", "datum"], ["Mitarbeiter", "_name"], ["Text", "_text"], ["Status", "status"]],
         objekte: stellB.map((s) => ({ _datum: s.erstellt || s.ts || s.datum, _name: m(clean(s.name || s.mitarbeiterName)), _text: m(clean(s.text || s.beschreibung).slice(0, 200)), status: s.status || "" })) }));
 
+    // T48 (12.11.2026) · LE BAUTAGEBUCH DU CHANTIER — Wetter, Leistung, Behinderungen, Mängel,
+    // Fotos, Personal, écrits par le Sakra (bautagebuch_eintraege). Seuls l'Einsatzleitung et sa
+    // variante client le portent ; chez l'Auftraggeber, SEULS les éléments que le bureau a
+    // libérés (`fuerAuftraggeber`, décision ② du propriétaire). Sans entrée (AUS) : rien.
+    const btB = (sicht === "einsatzleitung" || kunde)
+      ? (welt.bautagebuchEintraege || []).filter((x) => x && gleich(x.baustelle, b.titel) && imZeitraum(x.tag, spanne))
+        .map((x) => (kunde ? fuerAuftraggeber(x) : x)).filter(Boolean)
+        .sort((x, y) => String(x.tag).localeCompare(String(y.tag)))
+      : [];
+    if (btB.length) {
+      const strich = (t) => clean(t) || "—";
+      bloecke.push(tabelle(buch, { titel: "Bautagebuch der Baustelle",
+        spalten: [["Datum", "tag", "datum"], ["Wetter", "_wetter"], ["Leistung", "_leistung"], ["Behinderungen", "_beh"], ["Mängel", "_mg"], ["Personal", "_ps"], ["Fotos", "_fotos"]],
+        objekte: btB.map((x) => ({ tag: x.tag, _wetter: strich(wetterText(x)), _leistung: strich(x.leistung),
+          _beh: strich((x.behinderungen || []).map((y) => behinderungLabel(y.art) + (clean(y.text) ? ": " + clean(y.text) : "")).join("; ")),
+          _mg: strich((x.maengel || []).map((y) => clean(y.text)).join("; ")),
+          _ps: strich((x.personal || []).map((y) => clean(y.name) + (clean(y.funktion) ? " (" + clean(y.funktion) + ")" : "")).join(", ")),
+          _fotos: (x.fotos || []).length ? (x.fotos || []).map((y) => clean(y.name) || "Foto").join(", ") : "—" })) }));
+      // Les photos : à l'interne, la liste ci-dessus les nomme ; pour le client, les SEULES libérées
+      // vont dans ses images (buch.bautagebuchFotos, repository.js) — jamais par buch.anlagen, que la
+      // variante client reçoit aussi en images (décision ⑭).
+      if (kunde) for (const x of btB) for (const f of x.fotos || [])
+        btFotos.push(anlage({ name: f.name || "Foto", art: "Bautagebuch-Foto", datum: x.tag, wer: "", dateiId: f.datei, objekt: b.titel }));
+    }
+
     // La Zusammenfassung du chantier.
     const posten = [
       ["Schichten geplant", zaehlerB.geplant], ["Storniert", zaehlerB.storniert || 0], ["Durchgeführt", zaehlerB.durch], ["Nicht durchgeführt", zaehlerB.nicht],
@@ -565,6 +592,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
   buch.offen = kunde ? [] : offen;
   buch.korrekturen = kunde ? [] : korrekturenAus(welt.verlauf || [], spanne, { nurDomaenen: EL_DOMAENEN, aktionName, maskieren });
   buch.anlagen = kunde ? [] : anlagenSammeln(anlagen);
+  if (kunde && btFotos.length) buch.bautagebuchFotos = btFotos;   // T48
   return { buch, maskieren, ohneAbrechnung, schichten: gefiltert };
 }
 

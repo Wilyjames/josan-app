@@ -17,6 +17,7 @@ import { puenktlichkeitInfo, checkinTagFehler } from "../../antraege/logic.js";
 import { checkinAusfuehren } from "../checkin.js";
 import { schichtPhase } from "../logic.js";
 import { stilEinsetzen } from "../stil.js";
+import BautagebuchKnopf from "../../bautagebuch/components/BautagebuchKnopf.jsx";   // T48
 
 const uhr = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : ""; };
 
@@ -61,6 +62,7 @@ export default function HeuteHeld({ schicht, me, jetzt, nurLesen = false, toast,
         {mitCheckin && ph.phase !== "nach" && <HeuteCheckin me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} />}
         {route && ph.phase !== "nach" && <a className="mc-btn" data-anker="heute.route" href={route} target="_blank" rel="noreferrer">🗺 {tt("Route")}</a>}
         {onFahrgemeinschaft && <button type="button" className="mc-btn" data-anker="heute.fahrgemeinschaft" onClick={() => onFahrgemeinschaft(schicht)}>🚗 {tt("Fahrgemeinschaft")}</button>}
+        <BautagebuchKnopf schicht={schicht} me={me} nurLesen={nurLesen} toast={toast} />{/* T48 : le Sakra seul, read_from doku:bautagebuch (AUS : rien) */}
         {onChat && <button type="button" className="mc-btn" data-anker="heute.schicht-chat" aria-label={tt("Schicht-Chat")} onClick={() => onChat(schicht)}>💬 {tt("Schicht-Chat")}</button>}
       </div>
     </section>
