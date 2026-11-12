@@ -1,7 +1,6 @@
 -- =============================================================================
---  p046 ① SERVEUR (12.11.2026, M2.reste-partiel) — NOM PROVISOIRE, numéro demandé
---  à A.mig (plage M2 420000–429999). À poser par A sous son numéro ; ce fichier
---  vit HORS de supabase/migrations tant qu'il n'a pas de numéro.
+--  p046 ① SERVEUR (12.11.2026, M2.reste-partiel) — numéro 20261112431140,
+--  attribué par M2 (travail/NUMEROS.md).
 --
 --  LE MIROIR DU CLIENT. Côté client (branche m2/zero-fautes-app-2-1112) :
 --  verwaltung/logic.js dokumentPruefung — une pièce dont le contenu a changé

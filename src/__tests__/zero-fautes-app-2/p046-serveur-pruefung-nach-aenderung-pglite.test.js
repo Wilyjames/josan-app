@@ -7,7 +7,7 @@
 //  qui porte `pruefungOffenSeit`, même antérieure au Stichtag 2026-08-04.
 //  Le serveur porte DEUX copies de la même règle : planbar_medizinisch(jsonb)
 //  et dok_ablauf_ma_soll(date). Ce banc les joue AVANT et APRÈS la migration
-//  (nom provisoire, docs/zero-fautes-app-2/p046-serveur/), interrupteur AUS
+//  (20261112431140), interrupteur AUS
 //  et EIN, et compare au client.
 //
 //  Rouge avant (sans la migration : le serveur garde le Bestandsschutz d'une
@@ -22,7 +22,8 @@ import { basisAufbauen, als } from "../droits-fuites/_basis.js";
 import { dokumentPruefung } from "../../modules/verwaltung/logic.js";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 
-const DATEI = path.join(process.cwd(), "docs/zero-fautes-app-2/p046-serveur/MIGRATION-PROVISOIRE-p046-serveur.sql");
+const MIG_NEU = "20261112431140_p046_pruefung_nach_aenderung_serveur.sql";
+const DATEI = path.join(process.cwd(), "supabase/migrations", MIG_NEU);
 const SCHALTER = "verwaltung:pruefung_nach_aenderung";
 const ALT = "2026-01-15T08:00:00.000Z";          // avant le Stichtag : Bestand
 const NEU = "2026-09-01T08:00:00.000Z";          // après : jamais contrôlée
@@ -65,7 +66,7 @@ const beide = async () => { await schalter(false); const aus = await messen(); a
 
 let VOR, NACH, GESPIELT = false;
 beforeAll(async () => {
-  db = await basisAufbauen();
+  db = await basisAufbauen({ ohne: [MIG_NEU] });   // le monde d'avant : toutes les migrations SAUF celle-ci
   await setzen("state:verwaltung", { dokumentTypen: TYPEN, maDokumente: [...Object.values(DOK), ...GLOCKE], maFunktionen: {} });
   // la cloche ne sonne que pour une fiche Mitarbeiter vivante (source_key = l'id du dossier)
   await db.exec("set session_replication_role = replica");
@@ -86,7 +87,7 @@ describe("p046 ① serveur — la pièce changée n'est plus couverte par le Bes
     expect(verschieden, "le monde du banc doit distinguer « geprüft » de « ungeprüft »").toBe(true);
   });
 
-  it("② la migration provisoire est jouée", () => {
+  it("② la migration est jouée", () => {
     expect(GESPIELT, DATEI).toBe(true);
   });
 

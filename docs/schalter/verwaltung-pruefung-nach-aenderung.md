@@ -21,8 +21,7 @@ Bank: `src/modules/verwaltung/__tests__/zero-p046-1-bestand-pruefung-nach-aender
 ## Server
 Die Bestandsschutz-Regel (Stichtag 2026-08-04) steht serverseitig in ZWEI Funktionen (alle Migrationen durchsucht, 12.11.2026):
 `planbar_medizinisch(jsonb)` (letzte Fassung 20261110111100) und `dok_ablauf_ma_soll(date)` (letzte Fassung 20261105050000).
-Die Spiegel-Migration liegt mit VORLÄUFIGEM Namen unter `docs/zero-fautes-app-2/p046-serveur/MIGRATION-PROVISOIRE-p046-serveur.sql`
-(Nummer bei A.mig angefragt, Bus …1qc8) : beide Funktionen 1:1 neu, plus EIN `when` (`pruefungOffenSeit` ⇒ `ungeprueft`) unter demselben
+Die Spiegel-Migration `supabase/migrations/20261112431140_p046_pruefung_nach_aenderung_serveur.sql` (Nummer von M2, travail/NUMEROS.md) : beide Funktionen 1:1 neu, plus EIN `when` (`pruefungOffenSeit` ⇒ `ungeprueft`) unter demselben
 Schalter, einmal gelesen. Rechte und Attribute unverändert. Bank : `src/__tests__/zero-fautes-app-2/p046-serveur-pruefung-nach-aenderung-pglite.test.js`
 (rot vorher 3, grün nachher 7/7 ; AUS = Antworten bitgleich wie vorher).
 **Erst einschalten, wenn diese Migration liegt** — sonst sperrt der Client und der Server nicht.
