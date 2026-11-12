@@ -92,6 +92,17 @@ Observations :
 - Nouveau `koordination/quelleLabel.js` : libellé du menu (`ANSICHT_LABEL`), traduit. Banc rouge → 4/4 vert. koordination 83 fichiers / 883 tests verts.
 - Wagon express m1/ba-02-f6-quelle-1111 @264285ad83 (sur 32q).
 
+### Train 33 @8ccb1e3112 (12.11 04:33Z) : fusion et rejeu au banc local
+- Les 4 express sont fusionnés avec 33, sans conflit, bancs verts, poussés. RENDU à A.chef-train (…j7jq, 04:41Z) :
+  - ersatz c7376e1bec
+  - vt26 bbfbd49376
+  - plan-gesendet 81e57b2722
+  - f6-quelle b45261ecb6
+- Rejeu sur 33 + mon lot (390 px, einsatzleiter → mitarbeiter → einsatzleiter) :
+  - « Plan noch nicht gesendet » : PARTIEL. Le dépliant est ouvert et le bouton visible sans clic (y=1960), mais il n'y a pas de signal en haut : le montage App.jsx (…wpkr) n'est pas dans 33.
+  - remplacer un absent : toujours PARTIEL. Le refus du MA passe (mardi « abgelehnt »), mais le Planungsassistent dit « Zu tun 0 · nichts offen », parce qu'App.jsx ne passe pas `statusVon` à PlanungsPanel (ligne F-BA02-02 chez A).
+  - 0 requête ≥ 400.
+
 ### En attente : FAUTE 477-7.3 (de A.chef-lib, à moi)
 - `einsatzsteuerung/components/PlanungsPanel.jsx:283` (268 sur prod) : ajouter `konto: ein.relais.kontoId` à `relaisVorschlagen`, pour que la réponse à un relais aille au compte qui a posé la question.
 - À POSER SEULEMENT après la mise en prod de la lib a/l-refus-8-1111 @685dc66baf. Au 12.11 00:15Z, elle n'est pas dans le train.
