@@ -55,3 +55,5 @@
 - 16:32Z propriétaire : PRÉCISION hotfix LN — le LN-Manager doit pouvoir téléverser lui-même un LN reçu par WhatsApp (photo ou PDF, depuis son téléphone).
 - 16:35Z propriétaire : 2e PRÉCISION hotfix LN — le LN-Manager a un ÉCRAN pour choisir, PAR SCHICHT, le LN qui vaut : vorbereitet OU papier (capture : écran 07 « Baustellen ohne LN/RE ») ; et il peut téléverser lui-même le LN.
 - 16:58Z propriétaire : Verlauf (event_log) — les entrées de PAIE sont cachées au TL et au QM (visibles seulement avec lohn.betraege_lesen), sous AUS, staging d'abord. Porteur : smart-f4.
+
+- 17:05Z (M2, application de la décision Verlauf « cacher la paie pour TL et QM ») : la règle écrite « entrées de paie visibles seulement avec lohn.betraege_lesen » s'applique à TOUS les chemins de lecture : policy event_log + RPC SECURITY DEFINER verlauf_seite, verlauf_zu_refs, verlauf_richtigstellungen, verlauf_nutzung. Elle vaut donc aussi pour EL, UK, FG, ST, PM, KS, FP, VW, MAT et LNB. Le prédicat couvre aussi domaene lohn (environ 2 760 lignes que les filtres de départ ratent). Interrupteur AUS. Le propriétaire en est informé.
