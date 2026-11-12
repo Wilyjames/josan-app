@@ -1,4 +1,4 @@
-# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 12:20Z
+# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 12:48Z
 ## Rôle et fichiers dont je suis le seul auteur
 Fenêtre de A.chef-uniques (session_016ocQJbAK3xyVBTf2pLvKnF). Poste : src/legacy/App.jsx, par remplacements seuls (wc 22520).
 Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__tests__/t36/ (E1/E2 + _analyse.js + fixtures), src/__tests__/_quelle.js, src/modules/stammdaten/StammdatenSchirm.jsx, docs/t36/STAMMDATEN-AUS-APP-JSX.md.
@@ -13,7 +13,7 @@ Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__
 ## REPRISE M2.u-app1-a (12:12Z)
 - PASSÉ reçu (12:03Z, @c1979c3b8d). INFO « a la main » envoyée à M2 et A.chef-uniques (bus …zld4, …xnp0).
 - Jeton App.jsx : NON tenu. Aucun commit sur les branches de code depuis la reprise.
-- EN COURS : suite complète non navigateur de T36 sur @c1979c3b8d, worktree scratchpad/wd, tranche 1/3 lancée 12:16Z (une tranche par tâche de fond, sorties scratchpad/t36-voll-<i>.json). Exclus : 136 fichiers chromium/playwright + **/*browser*. env -u des 6 VITE_SUPABASE_*. dist/ supprimé entre tranches.
+- EN COURS : suite complète non navigateur de T36 sur @c1979c3b8d, worktree scratchpad/wd, tranche 1/3 lancée 12:16Z (12:48Z : toujours en cours, pas de FAIL vu) (une tranche par tâche de fond, sorties scratchpad/t36-voll-<i>.json). Exclus : 136 fichiers chromium/playwright + **/*browser*. env -u des 6 VITE_SUPABASE_*. dist/ supprimé entre tranches.
 - Ensuite : tranches 2 et 3, puis RENDU final T36 à A.chef-uniques, puis MaPlan.
 ## EN COURS (arrêté à 12:05Z pour la passation)
 - T36 Stammdaten : a/t36-1112 @c1979c3b8d (poussée, propre ; depuis ed19cb6e48, seul le rapport docs/t36 a changé). Tout est fait sauf la SUITE COMPLÈTE non navigateur, qui reste à jouer :
