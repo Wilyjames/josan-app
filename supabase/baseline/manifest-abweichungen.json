@@ -153,6 +153,17 @@
       "koerper:schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)",
       "koerper:schicht_nach_versand_streng_an()"
     ],
+    "20261112418540": [
+      "funktion:app_state_foto_eigen_trg()",
+      "funktion:chantier_foto_eigen_an()",
+      "funktion:kv_dateien_foto_urteil(p_name text)",
+      "koerper:app_state_foto_eigen_trg()",
+      "koerper:chantier_foto_eigen_an()",
+      "koerper:kv_dateien_foto_urteil(p_name text)",
+      "koerper:kv_dateien_schreibbar(p_name text)",
+      "trigger:app_state.trg_15f_app_state_foto_eigen",
+      "trigger:dokumente_wache_probe.probe_trg_15f_app_state_foto_eigen"
+    ],
     "20261112418550": [
       "funktion:ln_idempotenz_schluessel(p_fn text, p_ln_id uuid, p_request_id text)",
       "koerper:ln_einreichen(p_ln_id uuid, p_datei_id uuid, p_request_id text)",
