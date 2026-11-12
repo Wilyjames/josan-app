@@ -1,0 +1,166 @@
+diff --git a/src/__tests__/css-wm-tage-leiste-1112/_kontrast.js b/src/__tests__/css-wm-tage-leiste-1112/_kontrast.js
+new file mode 100644
+index 0000000000..6cc8c25a8f
+--- /dev/null
++++ b/src/__tests__/css-wm-tage-leiste-1112/_kontrast.js
+@@ -0,0 +1,93 @@
++// ============================================================
++//  W9-CONTRASTE (12.11.2026) — l'outil du banc STATIQUE, sans navigateur.
++//  Il lit la feuille (css de src/styles.js, commentaires retirés) et en tire
++//  les jetons du thème CLAIR (`:root`, `html`) et du thème SOMBRE
++//  (`[data-theme=dark]`), hors @media (le bloc d'impression n'est pas un thème).
++//  Le sombre hérite du clair pour un jeton qu'il ne redéfinit pas.
++//  Ratio WCAG 2.x : (L1 + 0,05) / (L2 + 0,05).
++//  Ce banc juge des COUPLES de couleurs déclarés ; la mesure peinte (pile
++//  réelle, onglet ouvert) reste celle du banc navigateur banc-contraste.mjs,
++//  qui ne se joue que sous le lanceur-piège.
++// ============================================================
++
++/** Les règles de la feuille : { sel, decl, media } dans l'ordre du source. */
++export function regeln(css) {
++  const src = String(css).replace(/\/\*[\s\S]*?\*\//g, "");
++  const stack = []; let buf = ""; const out = [];
++  for (const ch of src) {
++    if (ch === "{") { stack.push(buf.trim()); buf = ""; }
++    else if (ch === "}") {
++      const sel = stack.pop() || "";
++      if (!sel.startsWith("@")) out.push({ sel, decl: buf, media: stack.some((s) => s.startsWith("@")) });
++      buf = "";
++    } else buf += ch;
++  }
++  return out;
++}
++
++const teile = (sel) => sel.split(",").map((s) => s.trim());
++const HELL = new Set([":root", "html"]);
++const DUNKEL = new Set(["[data-theme=dark]", ":root[data-theme=dark]", "html[data-theme=dark]"]);
++
++/** Les jetons des deux thèmes. */
++export function jetons(css) {
++  const hell = {}, dunkel = {};
++  for (const r of regeln(css)) {
++    if (r.media) continue;
++    const p = teile(r.sel); const d = [...r.decl.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)];
++    if (p.some((x) => HELL.has(x))) for (const [, k, v] of d) hell[k] = v.trim();
++    if (p.some((x) => DUNKEL.has(x))) for (const [, k, v] of d) dunkel[k] = v.trim();
++  }
++  return { hell, dunkel: { ...hell, ...dunkel } };
++}
++
++/** La valeur d'une propriété dans la DERNIÈRE règle (hors @media) dont un
++ *  des sélecteurs est exactement `sel`. null si aucune. `mitMedia` : les
++ *  règles posées dans un @media comptent aussi (la dernière gagne). */
++export function wert(css, sel, prop, { mitMedia = false } = {}) {
++  let w = null;
++  const re = new RegExp(`(?:^|;|\\s)${prop.replace(/[-]/g, "\\-")}\\s*:\\s*([^;]+)`);
++  for (const r of regeln(css)) {
++    if ((r.media && !mitMedia) || !teile(r.sel).includes(sel)) continue;
++    const m = r.decl.match(re); if (m) w = m[1].trim();
++  }
++  return w;
++}
++
++/** Résout var(--x) (avec repli) dans un thème, jusqu'à une couleur. */
++export function aufloesen(v, thema, tiefe = 0) {
++  const s = String(v == null ? "" : v).trim();
++  const m = s.match(/^var\(\s*(--[\w-]+)\s*(?:,\s*(.+))?\)$/);
++  if (!m || tiefe > 12) return s;
++  const n = thema[m[1]];
++  return aufloesen(n != null ? n : (m[2] || ""), thema, tiefe + 1);
++}
++
++function rgb(c) {
++  const s = String(c).trim().toLowerCase();
++  if (s === "#fff" || s === "white") return [255, 255, 255];
++  let m = s.match(/^#([0-9a-f]{3})$/);
++  if (m) return m[1].split("").map((h) => parseInt(h + h, 16));
++  m = s.match(/^#([0-9a-f]{6})$/);
++  if (m) return [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
++  m = s.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/);
++  if (m) return [+m[1], +m[2], +m[3]];
++  return null;
++}
++const lum = ([r, g, b]) => {
++  const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; };
++  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
++};
++
++/** Le ratio de deux couleurs (déjà résolues). null si l'une n'est pas lisible. */
++export function ratio(a, b) {
++  const x = rgb(a), y = rgb(b);
++  if (!x || !y) return null;
++  const [h, d] = [lum(x), lum(y)].sort((p, q) => q - p);
++  return Math.round(((h + 0.05) / (d + 0.05)) * 100) / 100;
++}
++
++/** Le ratio d'un couple de valeurs CSS (jetons ou couleurs), dans un thème. */
++export function paar(vorne, hinten, thema) {
++  return ratio(aufloesen(vorne, thema), aufloesen(hinten, thema));
++}
+diff --git a/src/__tests__/css-wm-tage-leiste-1112/tage-leiste-dunkel.test.js b/src/__tests__/css-wm-tage-leiste-1112/tage-leiste-dunkel.test.js
+new file mode 100644
+index 0000000000..62ad419138
+--- /dev/null
++++ b/src/__tests__/css-wm-tage-leiste-1112/tage-leiste-dunkel.test.js
+@@ -0,0 +1,48 @@
++// ============================================================
++//  css-wm-tage-leiste (12.11.2026, M2.smart-f3) — banc STATIQUE, sans navigateur.
++//  La barre sticky des jours du Wochenplan au téléphone (≤ 620 px,
++//  App.jsx:6771, data-anker « wochenplan.tage ») peignait son fond et son
++//  trait en couleurs FIGÉES de la palette claire (C.paper, C.line, styles.js
++//  :14976), sans variante sombre : en thème sombre, une bande crème #F6F4EE
++//  restait collée sous des boutons de jour sombres. Sa voisine .wm-kopfzeile
++//  a, elle, sa règle sombre.
++//  Le fond et le trait doivent suivre le thème : jetons, qui valent EXACTEMENT
++//  les anciennes couleurs en clair (rendu clair inchangé), et une valeur de
++//  nuit en sombre. Le jour en focus et les boutons doivent s'y lire.
++// ============================================================
++import { describe, it, expect } from "vitest";
++import { css, C } from "../../styles.js";
++import { jetons, regeln, aufloesen, ratio } from "./_kontrast.js";
++
++const T = jetons(css);
++/** fond et trait de la règle .wm-tage-leiste posée dans la media du téléphone (celle qui l'affiche). */
++function leiste() {
++  for (const r of regeln(css)) {
++    if (!r.media || !r.sel.split(",").map((x) => x.trim()).includes(".wm-tage-leiste")) continue;
++    if (!/display:\s*flex/.test(r.decl)) continue;
++    const bg = r.decl.match(/(?:^|;)\s*background:\s*([^;]+)/), bd = r.decl.match(/(?:^|;)\s*border-bottom:\s*([^;]+)/);
++    return { bg: bg && bg[1].trim(), bd: bd && bd[1].trim() };
++  }
++  return null;
++}
++
++describe("Wochenplan · la barre des jours suit le thème", () => {
++  it("① fond et trait viennent des jetons du thème (aucune couleur figée de la palette claire)", () => {
++    const l = leiste();
++    expect(l, "règle .wm-tage-leiste (téléphone) trouvée").not.toBeNull();
++    expect(l.bg).toMatch(/^var\(--/);
++    expect(l.bd).toMatch(/var\(--/);
++  });
++  it("② en clair, rien ne change : les jetons valent les anciennes couleurs", () => {
++    const l = leiste();
++    expect(aufloesen(l.bg, T.hell).toUpperCase()).toBe(C.paper.toUpperCase());
++    expect(aufloesen(l.bd.replace(/^1px solid\s+/, ""), T.hell).toUpperCase()).toBe(C.line.toUpperCase());
++  });
++  it("③ en sombre, la barre est de nuit et les jours s'y lisent (encre du thème ≥ 4,5:1)", () => {
++    const l = leiste();
++    const fond = aufloesen(l.bg, T.dunkel);
++    expect([fond.toUpperCase() === C.paper.toUpperCase()]).toEqual([false]);
++    const r = ratio(aufloesen("var(--tinte)", T.dunkel), fond);
++    expect([r != null && r >= 4.5, r]).toEqual([true, r]);
++  });
++});
+diff --git a/src/styles.js b/src/styles.js
+index 14d3e7c9cc..c77208a6b5 100644
+--- a/src/styles.js
++++ b/src/styles.js
+@@ -14973,7 +14973,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
+    pendant qu on la remplit (7.5). Le plan reste horizontal (clause 348). */
+ .wm-tage-leiste{display:none}
+ @media screen and (max-width:620px){
+- .wm-tage-leiste{display:flex;gap:4px;position:sticky;top:var(--wm-kopf-oben,0px);z-index:6;margin:0 0 8px;padding:6px 0;background:${C.paper};border-bottom:1px solid ${C.line}}
++ .wm-tage-leiste{display:flex;gap:4px;position:sticky;top:var(--wm-kopf-oben,0px);z-index:6;margin:0 0 8px;padding:6px 0;background:var(--grund);border-bottom:1px solid var(--linie)}
+  .wm-tag-knopf{flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid ${C.line};border-radius:10px;background:${C.card};color:${C.ink};font:inherit;font-size:var(--fs-xs);cursor:pointer;padding:2px 0}
+  .wm-tag-knopf>b{font-weight:900}
+  .wm-tag-knopf.today{border:2px solid ${C.prim}}
