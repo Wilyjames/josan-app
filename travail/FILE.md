@@ -29,12 +29,12 @@
 | T24 | A.chef-lib | normale | LIBRE | — | concepts/T24.md — Notifications : envoi groupé, sans doublon |
 | T25 | A.chef-lib | basse | LIBRE | — | concepts/T25.md — Une seule façon de marquer « supprimé » |
 | T26 | A.chef-lib | normale | LIBRE | — | concepts/T26.md — Seuils de rentabilité invisibles aux salariés |
-| T27 | M3 | haute | LIBRE | — | concepts/T27.md — Statuts en clair (fini « in_pruefung ») |
-| T28 | M3 | haute | LIBRE | — | concepts/T28.md — États d'erreur sur 41 écrans |
-| T29 | M3 | normale | LIBRE | — | concepts/T29.md — « Rückgängig » après suppression ou archivage |
-| T30 | M3 | normale | LIBRE | — | concepts/T30.md — Plan MA vide : « Erneut laden » |
-| T31 | M3 | normale | LIBRE | — | concepts/T31.md — Accessibilité : étiquettes, fenêtres, clavier |
-| T32 | M3 | basse | LIBRE | — | concepts/T32.md — Écrans vides et en-têtes harmonisés |
+| T27 | M3 | haute | PRIS par M3.chef-perf @07:33Z | — | concepts/T27.md — Statuts en clair (fini « in_pruefung ») |
+| T28 | M3 | haute | PRIS par M3.chef-perf @07:33Z | — | concepts/T28.md — États d'erreur sur 41 écrans |
+| T29 | M3 | normale | PRIS par M3.chef-perf @07:33Z | — | concepts/T29.md — « Rückgängig » après suppression ou archivage |
+| T30 | M3 | normale | PRIS par M3.chef-perf @07:33Z | — | concepts/T30.md — Plan MA vide : « Erneut laden » |
+| T31 | M3 | normale | PRIS par M3.chef-css @07:33Z (démarre au RENDU audit ~07:45Z) | — | concepts/T31.md — Accessibilité : étiquettes, fenêtres, clavier |
+| T32 | M3 | basse | PRIS par M3.chef-css @07:33Z (démarre au RENDU audit ~07:45Z) | — | concepts/T32.md — Écrans vides et en-têtes harmonisés |
 | T33 | M3 | normale | LIBRE | — | concepts/T33.md — Tutoriel des profils bureau |
 | T34 | M3 | normale | LIBRE | — | concepts/T34.md — Tableau de bord métier : Lohn, Verwaltung, LN, Material |
 | T35 | M3 | basse | LIBRE | — | concepts/T35.md — QM : PDF de l'Audit-Mappe ; Datencenter : rapport partagé |
