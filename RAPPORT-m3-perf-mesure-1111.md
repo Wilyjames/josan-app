@@ -120,7 +120,7 @@ Prod = la 33a @bcf6e6d236 (garde @6dfaaf9adb dedans). Train 34 en montage : A.ch
 ### sondes-garde (RENDU WAGON …f3h9 ; DEMANDE A.chef-train …b8nt, échéance 09:00Z)
 - m3/sondes-garde-1111 @830b7a7229 (poussée) = a/train34-1112 @e11bc08d15 fusionnée. 6 conflits maquette résolus : porte nur-vitest d'abord, puis ../lib/playwright-garde.mjs, puis SONDE_BASIS. Les 24 scripts navigateur hors de la liste figée (17 + 7 dans maquette/captures) passent aussi par l'enveloppe et la porte. Sentinelle récursive : 95 scripts.
 - Fait : sentinelle + enveloppe-sondes 11/11 sous piège, N=0. merge-tree propre avec a/train34-1112.
-- EN COURS : essais par type sous piège + lecteurs. Commande : `bash docs/m3-perf-mesure-1111/outils/…` équivaut au script $S/sg2.sh, recopié ci-dessous :
+- EN COURS : essais par type sous piège + lecteurs. Commande : script docs/m3-perf-mesure-1111/outils/sg2.sh (chemins du conteneur à adapter), c.-à-d. :
   `cd <arbre sondes-garde> ; PIEGE_LOG=… SONDE=<script> SONDE_ARGS="@BASIS <sortie>" bash lanceur-sur.sh npx vitest run src/__tests__/sondes-garde/sonde-lauf.test.js` pour bureau-ziel-44.mjs, ma-c2-suche.cjs et maquette/team-breiten.mjs ; puis les lecteurs : tests de src/ qui citent scripts/(css-mobil|maquette)/ (sans navigateur).
 - PROCHAINE ÉTAPE : RENDU à A.chef-train, en réponse à …b8nt, avec la tête, le merge-tree et les chiffres.
 
