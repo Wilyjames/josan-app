@@ -11,6 +11,8 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { losPflicht, LOS_PFLICHT_TEXT, LOS_PFLICHT_OHNE_LOSE, registerZeilen, uebersichtJeLos } from "../trackerStatus.js";
 import TrackerLosWahl from "../components/TrackerLosWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { optionenVon } from "../../gemeinsam/josanWahlOptionen.js";
 import { LOSE, NACHTRAEGE } from "./fixtures/t51-w3-register.js";
 
 const ECRAN = readFileSync(new URL("../components/ProjekteBereich.jsx", import.meta.url), "utf8");
@@ -61,7 +63,10 @@ describe("T51 W3 · E16 · le Los obligatoire à la création (AN), la création
     expect(ECRAN).toMatch(/\{schalterAn\(NACHTRAG_TRACKER_SCHALTER\) && <TrackerLosWahl lose=\{projekt\.lose \|\| \[\]\} /);
     const leer = renderToStaticMarkup(<TrackerLosWahl lose={LOSE} value="" />);
     expect(leer).toContain('data-los-pflicht="1"');
-    expect((leer.match(/<option /g) || []).length).toBe(LOSE.length + 1);
+    const el = TrackerLosWahl({ lose: LOSE, value: "" });   // sans hook : l'arbre se lit tel quel
+    const wahl = [].concat(el.props.children).find((k) => k && k.type === JosanWahl);
+    expect(wahl, "Wortlaut 459 : JosanWahl, pas de liste native").toBeTruthy();
+    expect(optionenVon(wahl.props.children).map((o) => o.wert)).toEqual(["", ...LOSE.map((l) => l.id)]);
     expect(renderToStaticMarkup(<TrackerLosWahl lose={LOSE} value="los_010" />)).not.toContain("data-los-pflicht");
   });
   it("le dépôt reste permissif : nachtragErfassen n'exige aucun Los (src inchangée sur ce point)", () => {

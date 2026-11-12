@@ -10,7 +10,7 @@
 //  AUS (read_from["projekte:nachtrag_tracker"] absent) : ProjekteBereich ne le monte pas ; `an={false}` : rien.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native
 import {
   TRACKER_WOERTER, TRACKER_HILFE, appStatusWort,
   registerZeilen, uebersichtJeLos, registerFiltern,
@@ -50,21 +50,21 @@ export default function TrackerRegister({ projekt, nachtraege = [], an = true })
       </div>
       <div className="kf-item-z no-print">
         <label className="lbl">{tt("Los")}
-          <select className="inp" value={filter.losId} onChange={(e) => setF({ losId: e.target.value })}>
+          <JosanWahl className="inp" value={filter.losId} onChange={(e) => setF({ losId: e.target.value })}>
             <option value="">{tt("alle")}</option>
             {lose.map((l) => <option key={l.id} value={l.id}>{uebersicht.find((g) => g.losId === l.id)?.los || l.id}</option>)}
             {zeilen.some((z) => !z.losId) && <option value="__ohne">{tt("ohne Los")}</option>}
-          </select></label>
+          </JosanWahl></label>
         <label className="lbl">{tt("Status")}
-          <select className="inp" value={filter.wort} onChange={(e) => setF({ wort: e.target.value })}>
+          <JosanWahl className="inp" value={filter.wort} onChange={(e) => setF({ wort: e.target.value })}>
             <option value="">{tt("alle")}</option>
             {TRACKER_WOERTER.map((w) => <option key={w} value={w}>{tt(w)}</option>)}
-          </select></label>
+          </JosanWahl></label>
         <label className="lbl">{tt("Position")}
-          <select className="inp" value={filter.position} onChange={(e) => setF({ position: e.target.value })}>
+          <JosanWahl className="inp" value={filter.position} onChange={(e) => setF({ position: e.target.value })}>
             <option value="">{tt("alle")}</option>
             {positionen.map((p) => <option key={p} value={p}>{p}</option>)}
-          </select></label>
+          </JosanWahl></label>
         <label className="lbl"><input type="checkbox" checked={filter.stornierteZeigen} onChange={(e) => setF({ stornierteZeigen: e.target.checked })} /> {tt("stornierte zeigen")}</label>
       </div>
       <div className="tbl-wrap">

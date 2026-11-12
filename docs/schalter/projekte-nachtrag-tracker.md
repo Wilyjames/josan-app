@@ -38,12 +38,14 @@ E4 · la Menge genehmigt (décision de M1 à 11:01Z : sous AUS, rien ne lit `men
 - `nachtragMengenDesLos` (`lvLose.js:111`) compte `positionen[].mengeGenehmigt` **sous AN seulement** (`ctx.trackerAn`), clé absente = la Menge demandée. Sous AUS : la Menge demandée, comme aujourd'hui, même si la clé a été écrite sous AN.
 - `projekteRepository.nachtragStatus(…, { mengenGenehmigt })` la pose au pas « genehmigt ». La commande `nachtragEinreichen` (`src/lib/befehle.metier.js`) la transmet (FAUTE posée par A.chef-lib, `a/t51-w3-lib-1112`) ; seul l'écran du Tracker (AN) la donnera.
 - Le registre (`trackerStatus.js`, lu par `TrackerRegister`) ne vit que sous AN.
+- **La saisie** (sous AN) : en face du bouton « → Genehmigt » d'un Nachtrag à positions, le bloc « Menge genehmigt » (`TrackerMengeGenehmigt.jsx`) montre une ligne par position, préremplie avec la Menge demandée, et l'aperçu Σ preis × Menge. Une Menge vide ou négative est refusée avant la boîte de confirmation. Le geste reste celui de la carte (`statusSetzen` → `nachtragEinreichen`, qui transmet `mengenGenehmigt`). Sous AUS, le bloc n'est pas monté et aucune Menge n'est transmise : c'est le pas d'aujourd'hui.
 
 Bancs W3 (`src/modules/projekte/__tests__/`) :
 - `t51-w3-register` : AUS (non monté, `an={false}` → rien, LV identique) et AN ;
 - `t51-w3-uebersicht-je-los` : B-REG-010…013, E1, E2, E16 ;
 - `t51-w3-menge-genehmigt` : E4, E5, la porte ;
 - `t51-w3-statuskarte` : la table des statuts ;
+- `t51-w3-menge-saisie` : la saisie (AUS : aucune Menge ; AN : les Mengen), de bout en bout écran → commande → dépôt → LV ;
 - `t51-w3-los-pflicht` : E16, AUS création sans Los identique, AN refus avec message, « ohne Los » visible.
 
 ## Ce que l'interrupteur change (W6, M1.ba-04 : Parameter et LV)

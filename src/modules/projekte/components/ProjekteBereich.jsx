@@ -32,8 +32,8 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // WebView native et incapable de dire ce qu'on perd.
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
-import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
-import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import { losPflicht } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */
+import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
+import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
@@ -179,7 +179,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const [begruendung, setBegruendung] = useState({}); // ref -> texte
   // n°115 : le motif de la DÉCISION — id du Nachtrag -> texte. Il part dans
   // le `verlauf` et dans l'événement ; sans lui, un refus reste inexplicable.
-  const [entscheidGrund, setEntscheidGrund] = useState({});
+  const [entscheidGrund, setEntscheidGrund] = useState({}); const [mengenEntwurf, setMengenEntwurf] = useState({});   // T51 W3 · E4 : la Menge genehmigt saisie (sous AN)
   const [registerSuche, setRegisterSuche] = useState("");
   const [registerKunde, setRegisterKunde] = useState(null); // Kunde déplié
   // n°108 : un Nachtrag que la machine ne voit pas — saisie LIBRE.
@@ -357,7 +357,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     // vérifie le droit, le circuit, et dit ce que le pas entraîne.
     // n°115 : …et le MOTIF part avec. La commande refuse une Ablehnung sans
     // lui ; le message revient par le `catch` et s'affiche tel quel.
-    const notiz = (entscheidGrund[n.id] || "").trim(); let rechnungNr = "";   // audit 10.11 (ln M4) : la Rechnungs-Nr. du pas « abgerechnet »
+    const notiz = (entscheidGrund[n.id] || "").trim(); let rechnungNr = ""; const mengenGenehmigt = status === "genehmigt" && schalterAn(NACHTRAG_TRACKER_SCHALTER) ? mengenFuerEntscheid(n, mengenEntwurf[n.id]) : null; if (mengenGenehmigt) { try { mengenGenehmigtAnwenden(n, mengenGenehmigt); } catch (e) { toast && toast(e.message, "err"); return; } } const nachtragEinreichen = mengenGenehmigt ? (a) => befehlNachtragEinreichen({ ...a, mengenGenehmigt }) : befehlNachtragEinreichen;   /* T51 W3 · E4 : AUS = null → la commande telle quelle, le pas d'aujourd'hui ; AN → la même commande, avec les Mengen */   // audit 10.11 (ln M4) : la Rechnungs-Nr. du pas « abgerechnet »
     // ============================================================
     //  04.09.2026 — DÉCISION DE LA SESSION (audit §F) : les décisions non
     //  destructrices mais IMPORTANTES, prises d'un clic direct avec motif,
@@ -394,7 +394,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         // fois d'une Ablehnung qui n'est pas à l'ordre du jour. Le motif écrit
         // se montre toujours ; le rappel de l'obligation ne se dit que là où
         // la porte l'exige vraiment.
-        details: wirkung
+        details: (mengenGenehmigt ? `${tt("Betrag genehmigt netto")}: ${euro(betragGenehmigtVorschau(n, mengenGenehmigt))} (${tt("beantragt")}: ${euro(n.betrag)})\n\n` : "") + wirkung   /* T51 W3 · E4 (AN) : le montant ACCORDÉ ; AUS : mengenGenehmigt = null, la boîte d'aujourd'hui */
           + (notiz ? `\n\n${tt("Grund der Entscheidung")}: ${notiz}`
             : status === "abgerechnet" ? ""
               : "\n\n" + tt("Kein Grund eingetragen — bei einer Ablehnung verlangt ihn die Tür.")),
@@ -407,7 +407,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       const { auswirkungen } = await nachtragEinreichen({ nachtrag: n, status, akteur, drole, notiz, rechnungNr });
       const erloes = auswirkungen.find((a) => a.was === "erloes");
       toast && toast(tt("Gespeichert ✓") + (erloes ? " · " + tt(erloes.text) : ""));
-      setEntscheidGrund((g) => ({ ...g, [n.id]: "" }));
+      setEntscheidGrund((g) => ({ ...g, [n.id]: "" })); if (mengenGenehmigt) setMengenEntwurf((g) => ({ ...g, [n.id]: undefined }));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const pdf = async (n) => {
@@ -1111,7 +1111,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     commande du client a sa place ici. Le texte rejoint le
                     `verlauf` du Nachtrag et l'événement, et il part au
                     Projektmanager avec la notification. */}
-                {darfSchreiben && naechste.some((s) => s === "genehmigt" || s === "abgelehnt" || s === "storniert") && (   /* AUD-D14-005 : le storno demande son motif */
+                {darfSchreiben && schalterAn(NACHTRAG_TRACKER_SCHALTER) && naechste.includes("genehmigt") && (n.positionen || []).length > 0 && <TrackerMengeGenehmigt n={n} value={mengenEntwurf[n.id]} onChange={(m) => setMengenEntwurf((g) => ({ ...g, [n.id]: m }))} />}{/* T51 W3 · E4 (AN) */}{darfSchreiben && naechste.some((s) => s === "genehmigt" || s === "abgelehnt" || s === "storniert") && (   /* AUD-D14-005 : le storno demande son motif */
                   <label className="lbl pj-abstand">
                     {tt("Grund der Entscheidung (Pflicht bei Ablehnung)")}
                     {/* 04.09.2026, règle (3) de Wilfrid · audit des champs,

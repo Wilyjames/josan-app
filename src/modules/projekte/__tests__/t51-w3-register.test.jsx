@@ -48,7 +48,9 @@ describe("T51 W3 · TrackerRegister", () => {
     expect(html).toMatch(/<td class="rot" data-menge-fehlt="1">fehlt<\/td>/);
     expect(html).toContain(P1);
     expect(html).toContain('title="In Prüfung"'.replace("In Prüfung", "Eingereicht"));
-    for (const w of ["Entwurf", "Beantragt", "Genehmigt", "Abgelehnt"]) expect(html).toContain(`<option value="${w}">${w}</option>`);
+    const src = readFileSync(new URL("../components/TrackerRegister.jsx", import.meta.url), "utf8");   // Wortlaut 459 : JosanWahl, la liste de la maison, ne rend ses options qu'ouverte
+    expect(src, "le filtre Status = les 4 mots").toContain("{TRACKER_WOERTER.map((w) => <option key={w} value={w}>{tt(w)}</option>)}");
+    expect(src, "aucune liste native").not.toMatch(/<select\b/);
     expect(html).toContain(TRACKER_HILFE.replace(/„/g, "„"));
     const mit = renderToStaticMarkup(<TrackerRegister projekt={{ ...PROJEKT, mwstSatz: 0.19 }} nachtraege={NACHTRAEGE} an />);
     expect(mit).toContain("<th>Genehmigt brutto</th>");
