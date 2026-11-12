@@ -10,6 +10,7 @@ import { istNetzAusfall } from "../../lib/netzAusfall.js";
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { OHNE_NETZ_TEXT, unfallGlocken, unfallSpur } from "./logic.js";
+import { einreihen, entfernen, nachholen, wartende } from "./warteschlange.js";
 
 // Le banc pose son client (aucune session Supabase dans vitest) ; en production : supabase.js.
 let bancClient = null;
@@ -26,6 +27,15 @@ async function rpc(name, args) {
     throw Object.assign(new Error(error.message || "Nicht gespeichert"), { code: error.code || null });
   }
   return data;
+}
+
+// L'uid de la session, lu SANS réseau (getSession lit le stockage local) : la clé de la file.
+async function sitzungUid() {
+  try {
+    const supabase = bancClient || (await import("../../supabase.js")).supabase;
+    const { data } = await supabase.auth.getSession();
+    return (data && data.session && data.session.user && data.session.user.id) || null;
+  } catch { return null; }
 }
 
 export const neueUnfallId = () => (typeof crypto !== "undefined" && crypto.randomUUID
@@ -45,6 +55,21 @@ export const arbeitsunfallRepository = Object.freeze({
     try { await ohneWarten(logEreignis(unfallSpur(r))); } catch (e) { console.warn("[arbeitsunfall] Verlauf", e); }
     return r;
   },
+  /** MA : déclarer ; SANS RÉSEAU, la déclaration attend sur l'appareil (warteschlange.js) → { wartet: true, id, arbeitsunfaehig }.
+   *  Si l'appareil ne peut rien garder, l'erreur « ohne Netz » remonte telle quelle (la saisie reste à l'écran). */
+  async meldenOderWarten(f) {
+    try { return await arbeitsunfallRepository.melden(f); }
+    catch (e) {
+      if (!(e && e.ohneNetz)) throw e;
+      const uid = await sitzungUid();
+      if (!einreihen(uid, f)) throw e;
+      return { wartet: true, id: f.id, arbeitsunfaehig: f.arbeitsunfaehig === true };
+    }
+  },
+  /** La file du compte connecté : rejouer (au retour du réseau), lire (date + Baustelle à l'écran), retirer. */
+  async nachholen() { const uid = await sitzungUid(); return uid ? nachholen(uid, (f) => arbeitsunfallRepository.melden(f)) : []; },
+  async wartende() { const uid = await sitzungUid(); return wartende(uid).map((e) => ({ id: e.id, am: e.am, baustelle: e.baustelle, fehler: e.fehler || null })); },
+  async verwerfen(id) { const uid = await sitzungUid(); return entfernen(uid, id); },
   /** MA : SES déclarations. */
   eigene: () => rpc("arbeitsunfaelle_eigene", {}).then((l) => (Array.isArray(l) ? l : [])),
   /** MA : la case « Arbeitsunfall » de la Krankmeldung → SA déclaration. */
@@ -52,3 +77,9 @@ export const arbeitsunfallRepository = Object.freeze({
   /** Verwaltung, Lohn (lesen.verbandbuch) : le registre. */
   verbandbuch: () => rpc("verbandbuch_lesen", {}).then((l) => (Array.isArray(l) ? l : [])),
 });
+
+// Le retour du réseau rejoue la file du compte connecté (le module est chargé avec l'app MA : MaC2EinreichenBlatt, MaC2Antrag).
+if (typeof window !== "undefined" && typeof window.addEventListener === "function" && !(import.meta.env && import.meta.env.MODE === "test")) {
+  window.addEventListener("online", () => { arbeitsunfallRepository.nachholen().catch((e) => console.warn("[arbeitsunfall] nachholen", e)); });
+  setTimeout(() => { if (typeof navigator === "undefined" || navigator.onLine !== false) arbeitsunfallRepository.nachholen().catch(() => {}); }, 5000);
+}
