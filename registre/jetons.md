@@ -229,3 +229,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 17:50Z M2.chef-uniques-a : u-app1-a a RENDU le jeton App.jsx MaPlan (l.20491–21220, 6933, 15 imports) ; VERDICT MaPlan @550e9e2295 BON hors NAV. Prêts restants : l.3470 (u-app3-a) ; roles.js (u-app3-a).
 - 17:49Z M2.u-app3-a (A.u-app3) : JETON src/lib/roles.js RENDU à M2.chef-uniques-a (fzteam livré, a/u-app3-fzteam2-1112 @e88cab1776, RENDU …merv) ; App.jsx l.3470 rendue aussi. Je ne tiens plus aucun jeton.
 - 17:57Z M2.chef-uniques-a : FILE jeton App.jsx (train 36, un porteur à la fois, remplacement seul, 22520) : en cours l.3470 u-app3-a (fzteam) ; offert reste-partiel (dark mode 7794–7844, sans réponse) ; à venir reste-non-fait (LnDossier ~14813–14838), smart-f3 (bouton KI).
+- 18:03Z M2.chef-uniques-a : jeton App.jsx l.14813–14838 PRÊTÉ à reste-non-fait (m2/ln-dossier-props-1112, 2 props LnDossier, train 36), remplacement seul.
