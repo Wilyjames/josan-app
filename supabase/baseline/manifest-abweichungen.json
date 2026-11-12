@@ -634,6 +634,53 @@
       "spalte:bautagebuch_eintraege.week_tag",
       "spalte:bautagebuch_eintraege.wetter",
       "tabelle:bautagebuch_eintraege"
+    ],
+    "20261112418540": [
+      "funktion:app_state_foto_eigen_trg()",
+      "funktion:chantier_foto_eigen_an()",
+      "funktion:kv_dateien_foto_urteil(p_name text)",
+      "koerper:app_state_foto_eigen_trg()",
+      "koerper:chantier_foto_eigen_an()",
+      "koerper:kv_dateien_foto_urteil(p_name text)",
+      "koerper:kv_dateien_schreibbar(p_name text)",
+      "trigger:app_state.trg_15f_app_state_foto_eigen",
+      "trigger:dokumente_wache_probe.probe_trg_15f_app_state_foto_eigen"
+    ],
+    "20261112418550": [
+      "funktion:ln_idempotenz_schluessel(p_fn text, p_ln_id uuid, p_request_id text)",
+      "koerper:ln_einreichen(p_ln_id uuid, p_datei_id uuid, p_request_id text)",
+      "koerper:ln_idempotenz_schluessel(p_fn text, p_ln_id uuid, p_request_id text)",
+      "koerper:ln_neu_zuordnen(p_ln_id uuid, p_baustelle_id uuid, p_request_id text)",
+      "koerper:ln_pruefen(p_ln_id uuid, p_akzeptiert boolean, p_grund_id uuid, p_note text, p_request_id text)",
+      "koerper:ln_zeitraum_zuordnen(p_ln_id uuid, p_von date, p_bis date, p_request_id text)",
+      "koerper:ln_zuordnung_bestaetigen(p_ln_id uuid, p_request_id text)",
+      "koerper:ln_zuordnung_manuell(p_ln_id uuid, p_baustelle_id uuid, p_von date, p_bis date, p_request_id text)"
+    ],
+    "20261112418560": [
+      "funktion:chantier_ln_anfrage_empfaenger_an()",
+      "koerper:chantier_ln_anfrage_empfaenger_an()",
+      "policy:ln_anfragen.ln_anfragen_select"
+    ],
+    "20261112418600": [
+      "constraint:app_state_datei_segment.app_state_datei_segment_pkey",
+      "constraint:app_state_datei_segment.app_state_datei_segment_quelle_fkey",
+      "index:app_state_datei_segment_pkey",
+      "koerper:app_state_datei_kommt_vor(p_quelle text, p_id text)",
+      "koerper:app_state_datei_kommt_vor_wert(p_quelle text, p_id text)",
+      "koerper:app_state_datei_vorkommen_bauen(p_key text)",
+      "recht:app_state_datei_segment anon",
+      "recht:app_state_datei_segment authenticated",
+      "recht:app_state_datei_segment service_role",
+      "spalte:app_state_datei_segment.quelle",
+      "spalte:app_state_datei_segment.segment",
+      "tabelle:app_state_datei_segment"
+    ],
+    "20261112418610": [
+      "funktion:chantier_ln_gf_pruefen_an()",
+      "funktion:ln_pruefen_darf()",
+      "koerper:chantier_ln_gf_pruefen_an()",
+      "koerper:ln_pruefen(p_ln_id uuid, p_akzeptiert boolean, p_grund_id uuid, p_note text, p_request_id text)",
+      "koerper:ln_pruefen_darf()"
     ]
   },
   "jamais": {
