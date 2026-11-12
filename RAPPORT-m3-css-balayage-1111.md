@@ -109,3 +109,10 @@ Restes (constats, fichiers pris ou à A) : postfach ✓ (BaustellenPostfach), st
 - Outils communs @b6f8eb18bd (noms.mjs d'admin @eb56fc599e). Noms poussés en @2bdbb4f645 et fond ancien de docs/ signalés à A (…v73w).
 - W8 navfaden chez gf (m3/css-navfaden-1112, souris ≥ 24 px par padding). Hotfix postfach chez buero.
 - Rythme : push + POINT D'ARRÊT toutes les 15 min (M3 …08:18Z).
+
+## POINT D'ARRÊT 08:33Z
+- HOTFIX postfach : m3/h-css-postfach-1112 @4919d99aac poussée. Banc 16 cases : fautes 154 → 84 → 18, rejeu en cours. Tranché : libellé « Postfach » jusqu'à ≤ 480 px (téléphone du propriétaire à 412 px), écart au concept à dire à A.
+- W8 navfaden : m3/css-navfaden-1112 @42b7636f99 (RAPPORT, banc rouge/vert).
+- 12 voiles : audit-admin @677677397d, carte d'aide 750/1320 puis 12 chemins (3 incertains, nommés).
+- Règle durcie A …dw0m relayée aux 5. Constat dispo : dist/ revient EN COURS de session → rm -rf dist juste avant chaque banc.
+- Audits à l'arrêt : dispo @19917a1a6e, ma @a608311bd3 (validé, 0 moignon).
