@@ -1911,21 +1911,6 @@ function ohneKvMeldung(n) {
 const etwasGeschrieben = (srv, kvErgebnis) =>
   !!(srv && (srv.empfaenger > 0 || (typeof srv.unveraendert === "number" && srv.geschrieben > 0))) || (kvErgebnis || []).some((x) => x && FRISCH.has(x));
 
-/** AUDIT-1111 komm N1 — applique `geste` à la copie visible PUIS à ses sœurs
- *  (Administrator seul ; ailleurs, l'id seul). Rend le résultat de la copie visible. */
-async function mitGeschwistern(who, id, geste) {
-  const backend = backends[notificationsBackend()];
-  if (!(who && who.art === "dispo" && who.drole === SIEHT_ALLE_DISPO)) return geste(backend, id);
-  let geschwister = [String(id)];
-  try { geschwister = faecherGeschwister(await backend.list(who), id); }
-  catch (e) { console.warn("[notifications] Fächer", e); }
-  const r = await geste(backend, id);
-  for (const g of geschwister) if (g !== String(id)) {
-    try { await geste(backend, g); } catch (e) { console.warn("[notifications] Fächer", e); }
-  }
-  return r;
-}
-
 const _notificationsRepositoryRoh = {
   async list(who) {
     const l = await backends[notificationsBackend()].list(who);
@@ -1952,13 +1937,9 @@ const _notificationsRepositoryRoh = {
   /** @rueckweg letzteLesemarkierungZuruecknehmen — « alles gelesen » se
    *  défait depuis le 04.09 (R7) : le lot est relu au journal et rendu. */
   async markAlleGelesen(who) { return backends[notificationsBackend()].markAlleGelesen(who); },
-  // AUDIT-1111 komm N1 — même règle que markGelesen : chez l'Administrator
-  // (liste repliée), accuser, refuser ou reporter la copie visible vaut pour
-  // toutes ses sœurs ; sinon la sœur remonte et la cloche reste à 1.
-  // Le résultat rendu est celui de la copie visible (contrat inchangé).
-  async bestaetigen(who, id) { return mitGeschwistern(who, id, (b, g) => b.bestaetigen(who, g)); },
-  async ablehnen(who, id, grund) { return mitGeschwistern(who, id, (b, g) => b.ablehnen(who, g, grund)); },
-  async erinnern(who, id, stunden) { { const w = konfigBereit(); if (w) await w; } return mitGeschwistern(who, id, (b, g) => b.erinnern(who, g, stunden)); },
+  async bestaetigen(who, id) { return backends[notificationsBackend()].bestaetigen(who, id); },
+  async ablehnen(who, id, grund) { return backends[notificationsBackend()].ablehnen(who, id, grund); },
+  async erinnern(who, id, stunden) { { const w = konfigBereit(); if (w) await w; } return backends[notificationsBackend()].erinnern(who, id, stunden); },
   /** 04.09.2026 — R6. Les trois portes de correction du sidecar de statut.
    *  Elles travaillent TOUJOURS sur le KV — qui reste écrit même en mode
    *  tables (Doppelschreiben 24.07), exactement comme `zurueckziehen` juste
