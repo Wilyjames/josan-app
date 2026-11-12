@@ -1,35 +1,48 @@
 # Schalter `verlauf:lohn_verdeckt` — Runbook
 
-Stand 12.11.2026, Lot verlauf-lohn-verdeckt (M2.smart-f4), Entscheidung des Inhabers (12.11, 16:5xZ, über M2).
+Stand 12.11.2026, Migration **20261112431340** (Nummer von A.mig), Lot verlauf-lohn-verdeckt (M2.smart-f4).
+Entscheidung des Inhabers (12.11, 16:5xZ), auf alle Rollen ohne `lohn.betraege_lesen` erweitert (M2, 17:04Z).
 **Nur der Deploy-Agent schaltet.** Erst Staging `S`, dann Prod `P`. Standard: **AUS** (Schlüssel fehlt).
 
 ## Was der Schalter schließt
 
-Im Verlauf (`event_log`) sind **Lohn-Einträge** nur noch für Profile **mit** `lohn.betraege_lesen` lesbar, also Administrator, Geschäftsführung und Lohn. Alle anderen behalten den Rest des Verlaufs unverändert.
+Im Verlauf (`event_log`) sind **Lohn-Einträge** nur noch für Konten **mit** `lohn.betraege_lesen` lesbar, also Administrator, Geschäftsführung und Lohn. Eine **MA-Sitzung** behält ihre eigenen Einträge unverändert. Alle anderen behalten den Rest des Verlaufs unverändert.
 
-**Was als Lohn-Eintrag gilt** (`verlauf_lohn_zeile`):
+**Lohn-Eintrag** (Prädikat von M2):
 
-- Verlauf-Einträge der Domänen `lohn`, `lohnsaetze`, `abschluss`, `monatsabschluss`, `bueroabschluss` (auch über `payload.domaene_roh`);
-- Audit-Zeilen der Lohn-Tabellen: `lohn_*`, `buero_*`, `monatsabschluesse`, `kraftstoff_lohnabzuege`;
-- die Stundensatz-Zeilen der Maske n° 26 (`verlauf_lohnsatz_zeile`).
+```
+((ref_text || tabelle) ~* 'lohn' OR domaene ~* 'lohn' OR typ like 'lohn%')
+```
 
-| Weg | Vorher (AUS) | Mit `an` |
+ausgenommen:
+- `tabelle` app_config, role_permissions, rechte_katalog, app_state_ma_schreibregel (Fehltreffer über Schlüssel- oder Rechtenamen);
+- `domaene` notifications (Glocke: Titel, Typ, Empfänger, kein Betrag).
+
+Gemessen (PGlite, Produktionsrechte, FILE-35 v3 + 431220 + 431340). Wer liest Lohn-Einträge:
+
+| Konto | AUS | AN |
 |---|---|---|
-| direkte Lesung `event_log` (Policy `event_log_select`, Recht `verlauf.select`: Teamleiter, QM) | Lohn-Zeilen lesbar, mit vollem Payload | Lohn-Zeilen nicht mehr lesbar |
-| `verlauf_seite`, `verlauf_zu_refs`, `verlauf_richtigstellungen`, `verlauf_nutzung` (SECURITY DEFINER, der Weg der App) | Lohn-Zeilen für Teamleiter, QM und Einsatzleiter (Domäne `lohn` über `lohn.select`) lesbar, Beträge schon maskiert | Lohn-Zeilen nicht mehr geliefert |
-| Administrator, Geschäftsführung, Lohn | alles | alles (byte-gleich) |
-| alle anderen Profile | ihr Verlauf | derselbe Verlauf (kein Lohn-Eintrag darin) |
+| Administrator, Geschäftsführung | Tabelle + 4 RPC | gleich |
+| Lohn | 4 RPC | gleich |
+| Teamleiter, QM | Tabelle + 4 RPC | — |
+| Einsatzleiter | 4 RPC (Domäne `lohn` über `lohn.select` in `rollenrechte-produktion.json` vom 03.11.; laut M2 hat die Prod das Recht nicht mehr) | — |
+| die 10 anderen Dispo-Rollen | — | — |
+| MA (eigene Einträge) | `verlauf_seite` | gleich |
 
-Gemessen (PGlite, Produktionsrechte, Bank ②–④): Teamleiter, QM und Einsatzleiter verlieren die Lohn-Zeilen, und nur diese. Die 12 anderen Konten bleiben gleich.
+Wege:
+- `event_log` direkt: zusätzliche Policy `event_log_lohn`, RESTRICTIVE, auf der Tabelle und jeder Partition;
+- die SECURITY-DEFINER-RPC `verlauf_seite`, `verlauf_zu_refs`, `verlauf_richtigstellungen`, `verlauf_nutzung`: eine Klausel an jeder Lesung `x.quelle_key = 'verlauf'`;
+- `verlauf_seite_brut` (431200) ruft `verlauf_seite` auf und erbt die Klausel.
 
-Kein Recht wird geändert (`role_permissions` unberührt), keine Daten werden geschrieben.
+Kein Recht wird geändert, keine Daten werden geschrieben.
 
 ## Reihenfolge
 
-1. **Migration** (Nummer von A.mig) einspielen. Ohne Schalter ist jede Lesung gleich (Bank ①).
-2. **Staging, Schalter an**:
+1. **Migration 431340** einspielen. Sie legt nur neue Funktionen an. Ohne Schalter bleiben **alle bestehenden Körper und Policies Wort für Wort** (Bank ①: `anwenden()` meldet `aus : `).
+2. **Staging, Schalter an, dann anwenden**:
    ```sql
    update public.app_config set value = value || '{"verlauf:lohn_verdeckt":"an"}'::jsonb where key = 'read_from';
+   select public.verlauf_lohn_maske_anwenden();   -- meldet: an : +policy …, +event_log_partition_anlegen, +verlauf_…
    ```
    Prüfen:
    - als Teamleiter den Verlauf öffnen: keine Zeile der Domäne Lohn;
@@ -37,17 +50,29 @@ Kein Recht wird geändert (`role_permissions` unberührt), keine Daten werden ge
    - direkt als Teamleiter: `select count(*) from event_log where domaene = 'lohn'` → 0.
 3. **Prod**: Schritt 1, dann mit dem OK des Inhabers Schritt 2.
 
-## Zurück
+## Zurück (exakt)
 
 ```sql
 update public.app_config set value = value - 'verlauf:lohn_verdeckt' where key = 'read_from';
+select public.verlauf_lohn_maske_anwenden();   -- meldet: aus : -policy …, -… ; Körper und Policies wie vorher (md5 gleich, Bank ⑥/⑦)
 ```
-Der Server liest den Schalter sofort. Die Migration muss dafür nicht zurückgenommen werden (ohne Schalter = vorher).
+Ohne den zweiten Aufruf bleibt die Klausel stehen, lässt aber alles durch (`verlauf_lohn_frei()` = wahr).
 
-## Hinweise
+## Kosten
 
-- **Bank:** `src/__tests__/m2-verlauf-lohn-1112/verlauf-lohn-verdeckt-pglite.test.js`.
-- **Offen (für den Inhaber):**
-  - Der Einsatzleiter verliert die Lohn-Zeilen ebenfalls, obwohl er `lohn.select` hat. So steht es in der Entscheidung („nur mit `lohn.betraege_lesen`“).
-  - Die Audit-Zeilen von `mitarbeiter` (Steuerklasse, Vertrag) und `ma_konten` gelten **nicht** als Lohn-Einträge; das ist zu entscheiden.
-- **Nicht berührt:** der KV-Weg `state:eventlog*` (alter Modus `kv`). In der Betriebsart `tables` liest die App nur die Tabelle.
+Gemessen auf 176 000 Zeilen, Median von 5 (Bank `verlauf-lohn-kosten-pglite`):
+
+| Lesung | AUS | AN |
+|---|---|---|
+| `verlauf_seite`, Teamleiter | 17,5 ms | 18,3 ms |
+| `verlauf_seite`, GF | 9,8 ms | 11,2 ms |
+| direkte Lesung über 30 Tage | 5,29 s | 5,04 s |
+
+- Die direkte Lesung ist schon unter AUS langsam: die bestehenden Masken rufen je Zeile eine Funktion auf (`verlauf_direkt_verdeckt`, `verlauf_med_verdeckt`). Das ist nicht neu.
+- 431340 liest das Recht **einmal je Abfrage** (InitPlan). Das Prädikat steht inline; es wird keine Funktion je Zeile aufgerufen.
+
+## Offen
+
+- **G10** (20261111429910, `verlauf.lohn_maske_serveur`, nicht gesetzt): Unter AN bleibt eine Zeile ohne Lohn-Prädikat lesbar, die ein Fixgehalt zeigt: die **Audit-Zeile der Tabelle `buero_konditionen`** (`typ buero_konditionen.*`, `tabelle buero_konditionen`), direkt für Teamleiter und QM. Der Verlauf-Eintrag `buero_kondition` (Domäne `lohn`) ist verdeckt. → G10 auf 431340 neu schreiben, oder `buero_konditionen` ins Prädikat aufnehmen (Entscheidung M2/Inhaber).
+- `monatsabschluesse` (Audit) fällt nicht unter das Prädikat. In Prod hat die Tabelle 0 Zeilen (M2).
+- **Bank**: `src/__tests__/m2-verlauf-lohn-1112/`. Mit `AUDIT_DF_DIR=<FILE-35 v3 + 431220>` spielt sie den 35 ganz, dann 431340.
