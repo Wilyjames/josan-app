@@ -100,9 +100,9 @@ describe(`HOTFIX LN-PAPIER · écran 07 au téléphone (${LN_AN ? "AN" : "AUS"})
           await page.locator('[data-anker="ln.schicht.ln-hochladen"]').first().tap().catch(async () => { await page.locator('[data-anker="ln.schicht.ln-hochladen"]').first().click(); });
           const chooser = await fc;
           z.upload = { chooser: !!chooser, accept: chooser ? await chooser.element().getAttribute("accept") : null };
-          if (chooser) { await chooser.setFiles({ name: "IMG-20261112-WA0007.png", mimeType: "image/png", buffer: foto() }); await warten(6000); }
+          if (chooser) { await chooser.setFiles({ name: `IMG-20261112-WA0007-${drole}-${gname}.png`, mimeType: "image/png", buffer: foto() }); await warten(6000); }
           z.upload.hoch = hoch.slice(vorN);
-          z.uploadDb = await dbSeit(tU, "IMG-20261112-WA0007");
+          z.uploadDb = await dbSeit(tU, `IMG-20261112-WA0007-${drole}-${gname}`);
           z.upload.meldung = await page.evaluate(() => [...document.querySelectorAll(".toast, [role=status], [role=alert]")].map((e) => (e.innerText || "").trim()).filter(Boolean).slice(-3));
           z.upload.liegtVor = await page.evaluate(() => /LN liegt vor/.test(document.body.innerText));
           } catch (x) { z.gestenFehler = String(x).slice(0, 200); }
@@ -123,7 +123,8 @@ describe(`HOTFIX LN-PAPIER · écran 07 au téléphone (${LN_AN ? "AN" : "AUS"})
       expect(d.upload.hoch.filter((h) => /image\//.test(h.typ)), "aucune image envoyée au stockage").toEqual([]);
       const fund = (d.uploadDb || []).filter((x) => x.fundstelle);
       expect(fund.length, "le dépôt est écrit dans app_state (nom du fichier retrouvé)").toBeGreaterThan(0);
-      expect(fund.some((x) => /IMG-20261112-WA0007\.pdf/.test(x.fundstelle)), "le fichier rangé porte le nom .pdf (photo convertie)").toBe(true);
+      expect(fund.some((x) => x.fundstelle.includes(`IMG-20261112-WA0007-${drole}-${gname}.pdf`)), "le fichier rangé porte le nom .pdf (photo convertie)").toBe(true);
+      expect(fund.some((x) => x.key.startsWith("file:") && /application\/pdf/.test(x.fundstelle)), "le fichier rangé est application/pdf").toBe(true);
       expect((d.uploadDb || []).reduce((s, x) => s + x.bildDaten, 0), "aucune donnée image écrite par le dépôt").toBe(0);
     }, 900000);
   }
