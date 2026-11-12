@@ -42,9 +42,10 @@ await server.listen();
 const basis = "http://127.0.0.1:" + server.httpServer.address().port;
 const browser = await chromium.launch();
 
-async function oeffnen(profil, theme) {
+async function oeffnen(profil, theme, touch) {
   const p = PROFILE[profil];
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: theme === "dunkel" ? "dark" : "light", reducedMotion: "reduce" });
+  // 12.11 (audit complet) : tactile simulé ≤ 1180 px (hasTouch → pointer:coarse, hover:none), souris au-delà
+  const ctx = await browser.newContext({ hasTouch: !!touch, viewport: { width: touch ? 1180 : 1440, height: 900 }, colorScheme: theme === "dunkel" ? "dark" : "light", reducedMotion: "reduce" });
   await ctx.addInitScript((dunkel) => {
     // Le thème : le réglage de CET appareil (lib/ui-schrift.js, clef josan:anzeige), comme le choix « dunkel » de la personne.
     try { if (dunkel) localStorage.setItem("josan:anzeige", JSON.stringify({ theme: "dunkel" })); } catch { /* stockage refusé */ }
@@ -84,38 +85,42 @@ async function gehe(page, profil, view) {
   return ok;
 }
 
-async function lauf(profil, theme) {
-  let { ctx, page } = await oeffnen(profil, theme);
+async function lauf(profil, theme, touch, breiten) {
+  let { ctx, page } = await oeffnen(profil, theme, touch);
   let views = await viewsVon(page, profil);
   if (nurViews.length) views = views.filter((v) => nurViews.includes(v));
   views = views.filter((v) => !ohneViews.has(v));
-  console.log(`[${profil}/${theme}] ${views.length} écrans`);
+  console.log(`[${profil}/${theme}/${touch ? "tactile" : "souris"}] ${views.length} écrans`);
   for (const view of views) {
+    const fait = new Set();
     try {
-      await page.setViewportSize({ width: 1440, height: 900 });
-      if (!(await gehe(page, profil, view))) { schreib.write(JSON.stringify({ profil, theme, view, fehler: "introuvable" }) + "\n"); continue; }
+      await page.setViewportSize({ width: touch ? 1180 : 1440, height: 900 });
+      if (!(await gehe(page, profil, view))) { for (const breite of breiten) schreib.write(JSON.stringify({ profil, theme, view, breite, touch, fehler: "introuvable" }) + "\n"); continue; }
       for (const breite of breiten) {
         await page.setViewportSize({ width: breite, height: HOEHE(breite) });
         await page.evaluate(() => { window.__cls = 0; window.scrollTo(0, 0); });
         await page.waitForTimeout(450);
-        const m = await page.evaluate(messen, { max: 12, vars: breite === breiten[0] });
+        const m = await page.evaluate(messen, { max: 12, vars: breite === breiten[0], dunkel: theme === "dunkel" });
         const cls = await page.evaluate(() => Math.round(window.__cls * 1000) / 1000);
         const pfad = await page.evaluate(() => location.pathname);
-        schreib.write(JSON.stringify({ profil, theme, view, pfad, breite, cls, ...m }) + "\n");
+        schreib.write(JSON.stringify({ profil, theme, view, pfad, breite, touch, cls, ...m }) + "\n"); fait.add(breite);
       }
     } catch (e) {
-      schreib.write(JSON.stringify({ profil, theme, view, fehler: String(e.message || e).slice(0, 200) }) + "\n");
+      // une case en erreur reste une case : elle figure, avec son erreur (couverture prouvée)
+      for (const breite of breiten) if (!fait.has(breite)) schreib.write(JSON.stringify({ profil, theme, view, breite, touch, fehler: String(e.message || e).slice(0, 200) }) + "\n");
       try { await ctx.close(); } catch { /* déjà fermé */ }
-      ({ ctx, page } = await oeffnen(profil, theme));
+      ({ ctx, page } = await oeffnen(profil, theme, touch));
     }
   }
   await ctx.close();
 }
 
 const jobs = [];
-for (const p of profile) for (const t of themes) jobs.push([p, t]);
+const TOUCH_MAX = 1180;
+const bT = breiten.filter((b) => b <= TOUCH_MAX), bM = breiten.filter((b) => b > TOUCH_MAX);
+for (const p of profile) for (const t of themes) { if (bT.length) jobs.push([p, t, true, bT]); if (bM.length) jobs.push([p, t, false, bM]); }
 const t0 = Date.now();
-await Promise.all(Array.from({ length: Math.min(PAR, jobs.length) }, async () => { while (jobs.length) { const [p, t] = jobs.shift(); await lauf(p, t); } }));
+await Promise.all(Array.from({ length: Math.min(PAR, jobs.length) }, async () => { while (jobs.length) { const [p, t, tc, br] = jobs.shift(); await lauf(p, t, tc, br); } }));
 schreib.end();
 await browser.close(); await server.close();
 console.log(`fini en ${Math.round((Date.now() - t0) / 1000)} s ; requêtes hors 127.0.0.1 : ${fremd.length}`);

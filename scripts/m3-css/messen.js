@@ -8,7 +8,7 @@
 export function messen(opt = {}) {
   const MAX = opt.max || 12;
   const vw = window.innerWidth, vh = window.innerHeight;
-  const out = { vw, hscroll: null, texteDeborde: [], chevauchement: [], ciblePetite: [], contraste: [], sticky: [], varNonDefinie: [] };
+  const out = { vw, coarse: matchMedia("(pointer: coarse)").matches, hscroll: null, texteDeborde: [], chevauchement: [], ciblePetite: [], contraste: [], sticky: [], varNonDefinie: [] };
 
   const sel = (el) => {
     if (!el || el.nodeType !== 1) return "?";
@@ -242,6 +242,20 @@ export function messen(opt = {}) {
     for (const [v, wo] of ref) if (!def.has(v)) out.varNonDefinie.push({ v, wo });
   }
 
-  for (const k of ["texteDeborde", "chevauchement", "ciblePetite", "contraste", "sticky"]) { out["n_" + k] = out[k].length; out[k] = out[k].slice(0, MAX); }
+  // ------------------------------------- mode sombre cassé (12.11, audit complet)
+  // Fond clair résiduel : en thème sombre, un bloc visible ≥ 2000 px² dont le PROPRE fond opaque est clair (luminance > 0,8).
+  out.sombreCasse = [];
+  if (opt.dunkel) {
+    for (const el of document.body.querySelectorAll("*")) {
+      const r = el.getBoundingClientRect();
+      if (r.width * r.height < 2000 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
+      const s = cs(el); if (s.visibility === "hidden" || s.display === "none" || +s.opacity < 0.5) continue;
+      const c = rgba(s.backgroundColor); if (!c || c[3] < 0.9) continue;
+      if (el.tagName === "IMG" || el.tagName === "VIDEO" || el.tagName === "CANVAS" || versteckt(el)) continue;
+      const L = lum(c); if (L > 0.8) out.sombreCasse.push({ s: sel(el), bg: s.backgroundColor, wh: `${Math.round(r.width)}x${Math.round(r.height)}`, t: txt(el) });
+    }
+  }
+
+  for (const k of ["texteDeborde", "chevauchement", "ciblePetite", "contraste", "sticky", "sombreCasse"]) { out["n_" + k] = out[k].length; out[k] = out[k].slice(0, MAX); }
   return out;
 }

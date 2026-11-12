@@ -42,6 +42,7 @@ for (const z of zeilen) {
   for (const c of z.contraste || []) add("contraste", c.ratio < 3 ? 2 : 3, norm(c.s), z, `« ${c.t} » ${c.ratio}:1 (seuil ${c.seuil}) ${c.fg} sur ${c.bg}`, c.ratio);
   for (const c of z.ciblePetite || []) add("cible<44", z.breite <= TOUCH ? 3 : 4, norm(c.s), z, `« ${c.t} » ${c.wh}`, null);
   if (z.cls > 0.1) add("cls", 2, z.view, z, `CLS ${z.cls}`, z.cls);
+  for (const s of z.sombreCasse || []) add("sombre-casse", 2, norm(s.s), z, `fond ${s.bg} ${s.wh} « ${s.t} »`, null);
   for (const v of z.varNonDefinie || []) if (!varsGesehen.has(v.v)) varsGesehen.set(v.v, { wo: v.wo, z });
 }
 
