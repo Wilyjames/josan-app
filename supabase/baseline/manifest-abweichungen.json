@@ -405,6 +405,10 @@
     "20261111431000": [
       "funktion:team_buendel_lesen(p_aufrufe jsonb)",
       "koerper:team_buendel_lesen(p_aufrufe jsonb)"
+    ],
+    "20261112431150": [
+      "funktion:kraftstoff_wochenarchiv_fest(p_key text, p_wert text)",
+      "koerper:kraftstoff_wochenarchiv_fest(p_key text, p_wert text)"
     ]
   },
   "jamais": {
