@@ -5,6 +5,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { euro } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { darfSchreiben } from "../../../lib/roles.js";
@@ -83,7 +84,7 @@ export default function KautionSchluessel({ vertrag: vP = null, akteur = "", dro
       {offen === "kaution" && <div className="fakt" data-anker="unterkunft.kaution-form">
         <select className="inp" value={k.art} onChange={(e) => setK({ ...k, art: e.target.value })}>{KAUTION_ARTEN.map((a) => <option key={a} value={a}>{tt(ART_WORT[a])}</option>)}</select>
         <input className="inp" inputMode="decimal" placeholder={tt("Betrag €")} value={k.betrag} onChange={(e) => setK({ ...k, betrag: e.target.value })} />
-        <input className="inp" type="date" value={k.datum} onChange={(e) => setK({ ...k, datum: e.target.value })} />
+        <DatumFeld className="inp" value={k.datum} onChange={(e) => setK({ ...k, datum: e.target.value })} />
         {k.art === "einbehalten" && <>
           <input className="inp" placeholder={tt("Grund (Pflicht)")} value={k.grund} onChange={(e) => setK({ ...k, grund: e.target.value })} />
           <label><input type="checkbox" checked={k.lohn} onChange={(e) => setK({ ...k, lohn: e.target.checked })} /> {tt("Lohnabzug vorschlagen")}</label>
@@ -94,12 +95,12 @@ export default function KautionSchluessel({ vertrag: vP = null, akteur = "", dro
       {offen === "schluessel" && <div className="fakt" data-anker="unterkunft.schluessel-form">
         <input className="inp" placeholder={tt("Schlüssel (z. B. Haustür 1)")} value={s.bezeichnung} onChange={(e) => setS({ ...s, bezeichnung: e.target.value })} />
         <input className="inp" placeholder={tt("An wen")} value={s.inhaber} onChange={(e) => setS({ ...s, inhaber: e.target.value })} />
-        <input className="inp" type="date" value={s.seit} onChange={(e) => setS({ ...s, seit: e.target.value })} />
+        <DatumFeld className="inp" value={s.seit} onChange={(e) => setS({ ...s, seit: e.target.value })} />
         <button className="btn-prim" onClick={schluesselSenden}>{tt("Ausgeben")}</button>
       </div>}
       {offen === "protokoll" && <div className="fakt" data-anker="unterkunft.protokoll-form">
         <select className="inp" value={p.art} onChange={(e) => setP({ ...p, art: e.target.value })}><option value="einzug">{tt("Einzug")}</option><option value="auszug">{tt("Auszug")}</option></select>
-        <input className="inp" type="date" value={p.datum} onChange={(e) => setP({ ...p, datum: e.target.value })} />
+        <DatumFeld className="inp" value={p.datum} onChange={(e) => setP({ ...p, datum: e.target.value })} />
         <input className="inp" placeholder={tt("Zustand (Pflicht)")} value={p.zustand} onChange={(e) => setP({ ...p, zustand: e.target.value })} />
         <input className="inp" placeholder={tt("Mängel")} value={p.maengel} onChange={(e) => setP({ ...p, maengel: e.target.value })} />
         <input className="inp" placeholder={tt("Zählerstände")} value={p.zaehler} onChange={(e) => setP({ ...p, zaehler: e.target.value })} />
