@@ -152,7 +152,8 @@
       "koerper:schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)",
       "koerper:schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)",
       "koerper:schicht_nach_versand_streng_an()"
-    ]
+    ],
+    "20261112431330": ["funktion:kraftstoff_motiv_pflicht_an()", "funktion:kraftstoff_motiv_pflicht_garde()", "koerper:kraftstoff_motiv_pflicht_an()", "koerper:kraftstoff_motiv_pflicht_garde()", "trigger:app_state.trg_15u_kraftstoff_motiv_pflicht", "trigger:dokumente_wache_probe.probe_trg_15u_kraftstoff_motiv_pflicht"]
   },
   "jamais": {
     "20261111421910": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980.",
