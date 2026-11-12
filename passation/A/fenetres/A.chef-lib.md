@@ -1,4 +1,4 @@
-# A.chef-lib — état (session_016ocQJb7jWixiJbn1AGmK8s) · 2026-11-12 08:05Z
+# A.chef-lib — état (session_016ocQJb7jWixiJbn1AGmK8s) · 2026-11-12 08:17Z
 Rôle : src/lib/** et le bloc qualité. Coordinateur : A. Relève complète : branche a/releve-chef-lib-1111, fichier RELEVE-A.chef-lib.md.
 
 ## Rendus pour le train 34 (base prod 33a @bcf6e6d236 ; tous propres)
@@ -32,3 +32,12 @@ LIBRES chez moi : puis T23, T24, T26, T25. T19 est réservé au propriétaire.
 - sceaux-morts ② : la fenêtre sceaux de M2 rejoue le BEWEIS (décision).
 - zéro rouge ④ (sc1-ma-eigene-zeile, r35-akte-anlegen) : pas fait.
 - Fautes du 11.11 encore non triées : voir RELEVE-A.chef-lib.md.
+
+## 08:17Z — mises à jour
+- La prod est la 33b @ed6b4c7ad0 (base du 34).
+- sceaux-morts ② RENDU (A.chef-train, M2.sceaux, A) : kanalRepository.senden RÜCKWEG R1 est vrai. L'ancien R2 venait d'un angle mort de l'IDIOM.anhaengen (`[...((`), révélé par 92de469daa. Rien poussé. Voies (i) porte de retrait AUS (mod-ln) ou (ii) @feststellung : à A, §5.
+- SMART CH7 v2 (M2.smart-f3 @8caeba57a9) : forme OK, 259/259. BLOQUANT : echtzeitKarte chat:bilanz +["projekte"] → v3 demandée. CH8 attend CH7 v3.
+- SMART CH10 (M2.smart-f4 @85a3d354d2) : OUI pour lib (592/592) et pour le garde s6 (3 lectures pures). L'Akte n'est pas à moi.
+- M1.ba-01 : OUI pour backup.js:279 en fin de ligne, sur m1/t03-1112 ; je relis au RENDU.
+- A.t40 : NON à l'élargissement ; la RPC AUS est à livrer ; edge + cron routés à A.
+- Chaîne : trig_014a3QPbLXaMWuCuFeDUumcR à 08:26Z.
