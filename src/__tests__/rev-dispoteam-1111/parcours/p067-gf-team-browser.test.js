@@ -25,6 +25,16 @@ beforeAll(async () => { W = await weltStarten(); }, 300000);
 afterAll(async () => { if (W) await W.schliessen(); });
 
 
+/* RÉÉCRITURE DÉCLARÉE (zéro rouge, train 34 ; A.u-app1, ordre de A 06:21Z) : depuis le hotfix Team 88504a86bd (ordre de
+   Wilfrid), le bloc du haut de Team (rubriques, bandeau Push, recherche, puces) s'ouvre REPLIÉ au bureau (kommAnsicht.js kopfZuStart).
+   On le déplie d'abord par son chevron, et on attend l'ÉTAT data-kopf="auf", pas un délai. Étape ajoutée ; aucune assertion touchée. */
+async function kopfAuf(page) {
+  await page.waitForSelector("#komm-maquette #app[data-kopf]", { state: "attached", timeout: 30000 });
+  if (await page.evaluate(() => document.querySelector("#komm-maquette #app").getAttribute("data-kopf") === "zu"))
+    await page.click('[data-anker="team.kopf.umschalten.liste"]');
+  await page.waitForSelector('#komm-maquette #app[data-kopf="auf"]', { state: "attached", timeout: 15000 });
+  return page.evaluate(() => document.querySelector("#komm-maquette #app").getAttribute("data-kopf"));
+}
 describe("PARCOURS 067 · Geschäftsführung · Team, cloche, Lage", () => {
   it("P067-1a · bureau 1366×768 : la ligne « Schwarzes Brett » ouvre les Aushänge, pas la file « Anfragen »", async () => {
     const { ctx, page } = await W.neueSeite();
@@ -55,6 +65,7 @@ describe("PARCOURS 067 · Geschäftsführung · Team, cloche, Lage", () => {
     const { ctx, page } = await W.neueSeite();
     await W.anmelden(page, "chefin");
     await teamOeffnenBuero(page);
+    expect(await kopfAuf(page), "le bloc du haut est déplié").toBe("auf");
     const band = page.locator('[data-anker="team.push"]').first();
     await band.waitFor({ timeout: 30000 });
     const text = await band.evaluate((e) => e.innerText);

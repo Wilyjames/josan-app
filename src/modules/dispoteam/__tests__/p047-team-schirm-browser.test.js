@@ -84,10 +84,21 @@ async function sitzung(drole) {
   return { page, ctx, log };
 }
 
+/* RÉÉCRITURE DÉCLARÉE (zéro rouge, train 34 ; A.u-app1, ordre de A 06:21Z) : depuis le hotfix Team 88504a86bd (ordre de
+   Wilfrid), le bloc du haut de Team (rubriques, bandeau Push, recherche, puces) s'ouvre REPLIÉ au bureau (kommAnsicht.js kopfZuStart).
+   On le déplie d'abord par son chevron, et on attend l'ÉTAT data-kopf="auf", pas un délai. Étape ajoutée ; aucune assertion touchée. */
+async function kopfAuf(page) {
+  await page.waitForSelector("#komm-maquette #app[data-kopf]", { state: "attached", timeout: 30000 });
+  if (await page.evaluate(() => document.querySelector("#komm-maquette #app").getAttribute("data-kopf") === "zu"))
+    await page.click('[data-anker="team.kopf.umschalten.liste"]');
+  await page.waitForSelector('#komm-maquette #app[data-kopf="auf"]', { state: "attached", timeout: 15000 });
+  return page.evaluate(() => document.querySelector("#komm-maquette #app").getAttribute("data-kopf"));
+}
 async function teamOeffnen(page) {
   await page.locator("nav :text-is('Kommunikation'):visible").first().click();
   await page.waitForTimeout(1200);
   await page.locator(":text-is('Team'):visible").first().click();
+  await kopfAuf(page);   // zéro rouge 34 : le rail est dans le bloc replié au bureau
   await page.waitForSelector('[data-anker="team.rail.chats"]', { timeout: 30000 });
   await page.waitForTimeout(2000);
 }
@@ -127,6 +138,7 @@ describe("Parcours 047 · Verwaltung · Team (bureau 1366×768)", () => {
     if (ohne()) return;
     const { page, ctx, log } = await sitzung("verwaltung");
     await teamOeffnen(page);
+    expect(await kopfAuf(page), "le bloc du haut est déplié").toBe("auf");
     await page.locator('[data-anker="team.rail.chats"]').first().click();
     await page.waitForTimeout(1200);
     await page.locator(":text-is('Schwarzes Brett'):visible").first().click();
