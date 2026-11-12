@@ -142,6 +142,8 @@ const PRO_DATEI = { "styles/mobilFein.js": [10], "AuthGate.jsx": [94] };
 // des planches — et SEULEMENT celles-là (relevé de toutes les font-size des .dc.html du canvas).
 // Le reste de l'app garde l'échelle FS_SKALA.
 const REFONTE_PX = new Set([8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 28, 30, 32, 34, 40]);
+// T36 → FAUTE design-stamm-5 (12.11.2026, M2.smart-f4) : la dispense héritée d'App.jsx (2 × `fontSize:13` de
+// StammdatenSchirm.jsx) est LEVÉE — les deux tailles suivent l'échelle (`var(--fs-md)`), le fichier est jugé comme les autres.
 const erlaubt = (rel, px) => EINZELSTUECKE.has(px) || (PRO_DATEI[rel] || []).includes(px) || (rel.startsWith("styles/refonte/") && REFONTE_PX.has(px));
 
 describe("les tailles de texte suivent une échelle", () => {
@@ -181,8 +183,9 @@ describe("les tailles de texte suivent une échelle", () => {
       const src = ohneKommentare(fs.readFileSync(f, "utf8"));
       for (const m of src.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g))
         if (!erlaubt(rel, +m[1])) fautifs.push(`${rel}: font-size:${m[1]}px`);
-      for (const m of src.matchAll(/fontSize:\s*(\d+(?:\.\d+)?)(?=[,}\s])/g))
+      for (const m of src.matchAll(/fontSize:\s*(\d+(?:\.\d+)?)(?=[,}\s])/g)) {
         if (!EINZELSTUECKE.has(+m[1])) fautifs.push(`${rel}: fontSize:${m[1]}`);
+      }
     }
     expect(fautifs).toEqual([]);
   });

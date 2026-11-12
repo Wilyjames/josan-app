@@ -9,9 +9,9 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { statusWirkung } from "../../../lib/lohn.js";
 import { istAdmin, DROLE_ORDER } from "../../../lib/roles.js";
+import { quelle } from "../../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = fs.readFileSync(
-  new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 describe("A.2/LL4183-4186 — une Ist refusee ne repasse plus en « bestätigt » toute seule", () => {
   const l = (APP.match(/^.*const vorherIst=ist\[e\.id\];.*$/m) || [""])[0];

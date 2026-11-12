@@ -18,8 +18,9 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse }
   from "../einladung.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const TUER = readFileSync(
   new URL("../../../../supabase/functions/admin-accounts/index.ts", import.meta.url), "utf8");
 

@@ -32,6 +32,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { mitarbeiterEntfernen, verwaisteLohnsaetze } from "../lib/stammdaten.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 /** Un magasin de la même FORME que celui de production. */
 const magazin = () => ({
@@ -128,7 +129,7 @@ describe("n°168 · UNIT — ce qu'un retrait emporte", () => {
 // « Mitarbeiter entfernen? » passait de l'index 588467 à INTROUVABLE. On ne
 // retire donc ici que les commentaires de LIGNE — ce qui suffit à la règle
 // « documenter ne doit jamais casser un banc ».
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8")
+const APP = quelle()
   .replace(/^\s*\/\/.*$/gm, "");
 // n°430 (adopte le 02.09) — LA PHRASE A GRANDI, ET SON HISTOIRE RESTE ICI.
 //  Le correctif « l'efface ne laisse pas d'orphelins » archive desormais les

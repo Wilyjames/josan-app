@@ -104,6 +104,8 @@ function fichiers(d, out = []) {
   return out;
 }
 const HORS_PERIMETRE = [/legacy[\\/]App\.jsx$/, /modules[\\/]lohn[\\/]/, /components[\\/]TarifFeld\.jsx$/];
+// T36 → FAUTE design-stamm-5 (12.11.2026, M2.smart-f4) : la dispense héritée d'App.jsx (3 champs Kraftstoff de
+// StammdatenSchirm.jsx en <input type="number">) est LEVÉE — les trois passent par `ZahlFeld`, le fichier est jugé comme les autres.
 
 describe("④ plus aucun champ décimal en <input type=\"number\">", () => {
   it("aucun step fractionnaire, aucun champ € / l/100 km en type=number", () => {

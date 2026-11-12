@@ -672,9 +672,9 @@ export async function beschriebeneGestenMessen(W) {
   const exporte = wortZaehlen(["src"], /export[^\n]*neuerMitarbeiterMitSpur/);
   out.pforten.einstellung = { porte: w3.einstellung.porte, tuer: w3.einstellung.tuer || null, spielbarAmBanc: exporte > 0,
     exporte,
-    vorkommen: wortZaehlen(["src/legacy/App.jsx"], /neuerMitarbeiterMitSpur/),
+    vorkommen: wortZaehlen(["src/modules/stammdaten/StammdatenSchirm.jsx"], /neuerMitarbeiterMitSpur/),
     grund: exporte > 0 ? "la fermeture d'App.jsx délègue à src/modules/verwaltung/mitarbeiterAnlegen.js, qui l'exporte : le banc la joue par une porte"
-      : "la fonction est une fermeture locale de src/legacy/App.jsx (déclarée à la ligne 18254) ; aucun module ne l'exporte, donc aucune porte ne l'atteint" };
+      : "la fonction est une fermeture locale de src/modules/stammdaten/StammdatenSchirm.jsx (déclarée à la ligne 376 ; T36 : sortie d'App.jsx) ; aucun module ne l'exporte, donc aucune porte ne l'atteint" };
 
   // L'ARGENT APRÈS : c'est ici que « aucun euro » se prouve ou tombe.
   out.nachher = await geld();
