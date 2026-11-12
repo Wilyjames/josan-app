@@ -369,3 +369,25 @@ Ensuite : fusion, puis rejeu vitest (Ganze Woche, pointer hors ligne — LIB-1 �
 - Tout est poussé, tous les RENDU sont faits sauf T03, qui attend A.chef-lib pour backup.js.
 - En attente : la décision d'A sur l'incident, l'accord de backup.js, puis la ligne suivante de la file (ordre de M1).
 - À chaque reprise : `rm -rf ./dist`. Toute liste de bancs passe par sans-navigateur.mjs et par le lanceur-piège, avec N=0 exigé.
+
+## §28 — 12.11, 10:00–11:40Z : fiche 10 points, T51 · W5 (NT-Antrag)
+- Fiche 10 points : sur le bus à A, au format de la consigne (…ftl7, M1 en copie …qfun). Elle remplace …8jcu.
+- W5, branche `m1/t51-w5-1112` @00912d7154 (base prod @41e9dfc9f7, W3 @4a3c363f29 fusionné à la demande de M1). Fichiers : src/modules/projekte seulement.
+  - `ntAntrag.js` (pur) : J = max(R, W) lu du Tracker, sans recalcul (E6) ; K = 0 refuse (§8-1) ; arrondi commercial ; pont `ntAntragEingang` vers losTracker.
+  - repository.js :
+    - nachtragErfassen + nrKunde + clientRequestId ; nachtragAendern + nrKunde ;
+    - nachtragStatus = le texte de la prod ;
+    - `antragDatumFestschreiben` : la date se fige au PREMIER PDF (E11, propriétaire).
+    - Lignes citées conservées (858 = 827 + 31 en fin de fichier).
+  - export.js (fin de fichier) : `ntAntragDokument`, `ntAntragPdf`. components/TrackerAntrag.jsx, piloté par ses props.
+  - Bancs W5 : 46/46. Après la fusion de W3, 177 fichiers sous le piège, N=0 : 2109 verts.
+- Rouges :
+  - 4 hérités de W3, prouvés sur W3 seul : datumfeld, wortlaut-459 ×2, n91. M1 les a dispatchés à ba-04, ba-15 et ba-14.
+  - sceaux-morts, prouvé sur la prod.
+- Fautes à moi, corrigées et déclarées :
+  - mon premier jet cassait gate-sweep (DOUBLE CLICK, puis IDEMPOTENCE de nachtragErfassen) ; corrigé avant le push ;
+  - le message du commit @1323e81388 donnait de faux nombres d'expects ; un erratum est sur le bus.
+- Montage dans LvLosePanel.jsx et section W5 de la fiche de l'interrupteur : ba-04 (décision de M1). Je lui ai envoyé le snippet et le texte (…dn6n).
+
+## POINT D'ARRÊT (11:40Z)
+W5 est fini de mon côté (M1, 11:39Z). T03 attend backup.js:279 (A.chef-lib). Le verdict d'A sur l'incident Chrome est en attente. M1 a demandé à A un lot neuf pour moi. En attendant : aucun geste.
