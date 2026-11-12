@@ -15288,7 +15288,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
           <td className="r">{r.rec?String(r.rec.km.toFixed(1)).replace(".",","):"–"}</td>
           <td className="r">{r.rec?String(r.rec.l.toFixed(1)).replace(".",","):"–"}</td>
           <td className="r pet">{r.rec?euro(r.rec.eur):"–"}</td>
-          <td className="r"><button className="linkbtn" disabled={!!busyW||!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)} data-anker="kraftstoff-auswertung-berechnen" data-id={r.tag} onClick={()=>calc(r.tag)}>{busyW===r.tag?tt("berechne …"):(r.rec?tt("↻ neu"):tt("berechnen"))}</button></td>
+          <td className="r"><button className="linkbtn" disabled={!!busyW||!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)} title={!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)?tt("Kraftstoff-Woche: nur mit Schreibrecht Kraftstoff"):""} data-anker="kraftstoff-auswertung-berechnen" data-id={r.tag} onClick={()=>calc(r.tag)}>{busyW===r.tag?tt("berechne …"):(r.rec?tt("↻ neu"):tt("berechnen"))}</button></td>
           <td className="r"><button className="linkbtn" data-anker="kraftstoff-whatsapp-bericht" data-wert="woche" data-id={r.tag} onClick={()=>sendWA(wkBericht(r.tag))} title={tt("WhatsApp-Bericht an die Chefin")}>{tt("📲 Bericht")}</button></td>
         </tr>))}</tbody></table></div>
     </Sec>
@@ -19300,7 +19300,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         return <div className="ma-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"0 0 10px"}}>
           <input className="inp" type="search" data-anker="stammdaten.mitarbeiter-suche" value={maSuche} onChange={e=>setMaSuche(e.target.value)}
             placeholder={maSuchePh} ref={maSucheFeld} title={maSucheTitel} aria-label={tt("Mitarbeiter suchen")}
-            style={{flex:"1 1 auto"}}/><button type="button" className="btn-addp" style={{width:"auto",marginTop:0}} disabled={!maDarf} data-anker="verwaltung-stamm-nouveau-mitarbeiter" onClick={add}>{tt("+ Mitarbeiter")}</button>{/* 25.10 (Wilfrid) : le MEME geste qu en bas de la liste. Avec 87 fiches en cartes sur un telephone, le bouton du bas est a des ecrans de distance — un geste qu on ne peut pas atteindre est un geste qui « ne marche pas ». Pose ICI, juste apres le champ de recherche : sa ligne ne porte AUCUNE garde, et le banc S21 ⑨ lit exactement cela. */}
+            style={{flex:"1 1 auto"}}/><button type="button" className="btn-addp" style={{width:"auto",marginTop:0}} disabled={!maDarf} title={!maDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""} data-anker="verwaltung-stamm-nouveau-mitarbeiter" onClick={add}>{tt("+ Mitarbeiter")}</button>{/* 25.10 (Wilfrid) : le MEME geste qu en bas de la liste. Avec 87 fiches en cartes sur un telephone, le bouton du bas est a des ecrans de distance — un geste qu on ne peut pas atteindre est un geste qui « ne marche pas ». Pose ICI, juste apres le champ de recherche : sa ligne ne porte AUCUNE garde, et le banc S21 ⑨ lit exactement cela. */}
           {maSuche.trim()?<span className="muted" style={{fontSize:13}}>{n} / {alle}</span>:null}
           {maSuche.trim()?<button type="button" className="linkbtn" onClick={()=>setMaSuche("")}>{tt("Suche leeren")}</button>:null}
           {maSuche.trim()&&!n?<span className="muted" style={{fontSize:13}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
