@@ -41,3 +41,10 @@ Cause p057 (preuves-1111) : son aide p057-_welt.mjs:19 lance `npx vite build` (n
 | wochenplan-verlauf-seite-nav : verwaltung, chefin | VERT | 0 | 0 |
 | wochenplan-verlauf-seite-nav : einsatzleiter | ROUGE | 0 | 0 |
 Cause : POST rpc/verlauf_seite ×2 (attendu ×1) malgré liveGrenze arrondie ; le 36 @7eb26619f3 n'a pas encore le patch.
+
+## 23:00Z — tête de travail du 36 a/train36-1112 @7eb26619f3 (garde OK)
+| banc | résultat | N | R |
+|---|---|---|---|
+| 13 fichiers (agenten-rezepte, scroll-ueberall, signatur-pad, ladewache, p030-5 ×2, 7 d'audit-lib hors preuves-1111/p057) — 168 tests | VERT | 0 | 123 (google) |
+| rechte-rt @f43b9a23ed | pas encore dans le 36 | — | — |
+| oeil-sol-propre | ROUGE (env, M1 muet à 23:00Z) | 0 | 0 |
