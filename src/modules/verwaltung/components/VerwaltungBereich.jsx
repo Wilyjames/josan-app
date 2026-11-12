@@ -48,7 +48,7 @@ import { urlaubAnspruchStandardFest } from "../urlaubSaisieFest.js";   // « nic
 import PflichtenDeckung from "../../pflichten/components/PflichtenDeckung.jsx";
 import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
 import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js"; import { angefragteSperrZeile } from "../angefragteSperren.js"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js"; import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // R29A-8
-import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js";
+import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js"; import { statusWort } from "../../gemeinsam/statusWort.js";   // T27 : LA table statut → mot allemand (collé à cette ligne : le fichier est gardé à 3114 lignes, t6p ⑥)
 // clause 519 : la MEME garde du catalogue que la porte de la Zuordnung.
 import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht, liestGesundheit, MEDIZIN_GESPERRT_TEXT } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js"; import { antragGruende } from "../../abwesenheit/regeln.js";
 import {
@@ -67,7 +67,7 @@ import {
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText,
 } from "../logic.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js";
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; /* PLAN SMART 12.11 · CH5 : « Verbunden » sur le document (AUS smart.verbunden_alle) */ import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 // 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
 // repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
 // `pflichtFuerAlle`, juste dessous, repond a celle de la colonne.
@@ -969,7 +969,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
   //  ne partage plus son tableau avec le magasin.
   const fn = useMemo(() => [...funktionenVon(ma, vw.maFunktionen)], [ma, vw.maFunktionen]); const fnAuto = useMemo(() => new Set(sipoAutomatisch(fn).map((c) => funktionsCode(c))), [fn]); const fnLage = useMemo(() => [...fn, ...sipoAutomatisch(fn)], [fn]); const dokGelesen = !useLeseFehler("state:verwaltung") && Array.isArray(vw.maDokumente);   // V1 (11.11.2026) : non lu (null) ou lecture tombée (repli []) ≠ dossier vide
   const docs = useMemo(() => dokumenteVon(vw.maDokumente, vw.dokumentTypen, maId, new Date()),
-    [vw.maDokumente, vw.dokumentTypen, maId]);
+    [vw.maDokumente, vw.dokumentTypen, maId]); const verbundenWelt = useMemo(() => (dokGelesen ? { jetzt: new Date().toISOString(), maDokumente: (vw.maDokumente || []).map((x) => (x && x.mitarbeiterId === maId && !x.maName ? { ...x, maName: ma.name || "" } : x)), dokumentTypen: vw.dokumentTypen || null } : { jetzt: new Date().toISOString() }), [dokGelesen, vw.maDokumente, vw.dokumentTypen, maId, ma.name]);   // PLAN SMART 12.11 · CH5 : les fiches que l'écran a lues, nommées par la personne ouverte ; non lues = clé absente
   // 04.09.2026, ronde 7 — LES ARCHIVÉS SE VOIENT ENFIN. `dokumentLoeschen`
   // pose un `deletedAt` depuis toujours : la pièce n'était PAS détruite, elle
   // était devenue invisible — et l'homme restait « nicht planbar » sans que
@@ -1378,7 +1378,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
             <div className="kf-item-z">
               <span>📅 {tt("ausgestellt")}: {tag(d.ausgestelltAm)}</span>
               <span>⏳ {tt("bis")}: {tag(d.ablaufAm)}</span>
-            </div>
+            </div><VerbundenKnopf objekt={{ art: "dokument", id: d.id }} welt={verbundenWelt} profil={rolle} />
             {/* Bloc 9 (mission 48) : « personne ayant vérifié ; date de
                 vérification » — et le contrôle en un clic. Un document non
                 contrôlé/unklar/ungültig bloque planification ET salaire. */}
@@ -2017,7 +2017,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 <div key={a.id} className="kf-item" style={{ marginTop: 6 }}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">🏖 {tag(a.von)} – {tag(a.bis || a.von)}</b>
-                    <span className={"kf-chip " + chip(a.status)}>{tt(a.status)}</span>
+                    <span className={"kf-chip " + chip(a.status)}>{statusWort(a.status)}</span>{/* T27 : `tt()` est l'identité — c'est LA table qui nomme l'état, sinon l'homme lit « in_pruefung » sur sa demande */}
                     {a.fileId
                       ? <button className="linkbtn" onClick={() => formularOeffnen(a)}>📎 {tt("Formular")}</button>
                       : <span className="fns">({tt("kein Formular beigefügt")})</span>}

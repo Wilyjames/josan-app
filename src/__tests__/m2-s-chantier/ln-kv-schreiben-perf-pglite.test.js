@@ -15,7 +15,9 @@
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import process from "node:process";
 import { basisAufbauen, als } from "../droits-fuites/_basis.js";
+import { unterZeitbankSchloss } from "../_zeitbank-schloss.js";
 
 let db;
 const q = async (s, p) => (await db.query(s, p)).rows;
@@ -43,18 +45,22 @@ function rzKarte(n) {
   for (let i = 0; i < n; i++) rz[`KW${i % 50}-${i}|${i % 40}`] = { nr: "R-" + i, betrag: 100 + i, bestaetigt: true, von: "Rita", ts: "2026-10-01" };
   return rz;
 }
-/** Écrit `neu` dans la session de `rolle` (transaction annulée) ; rend [ms, md5 de la valeur gardée | SQLSTATE]. */
+/** Le CPU du FIL qui porte PGlite (memory://, même fil que le banc), en ms. M2.fautes-serveur 12.11.2026, rouge de
+ *  charge (rz500 : 92 ms seul, 172 ms sous 410 bancs → 7,6 < 8) : le temps MUR comptait les autres processus ; le CPU
+ *  du fil ne compte que le travail de l'écriture. Même méthode qu'ext19 ④ / ext21 ⑨ (K4-BANK-FLAKE). Seuils inchangés. */
+const fadenMs = () => { const u = process.threadCpuUsage(); return (u.user + u.system) / 1000; };
+/** Écrit `neu` dans la session de `rolle` (transaction annulée) ; rend [ms CPU du fil, md5 de la valeur gardée | SQLSTATE]. */
 async function schreibe(rolle, key, neu) {
   return als(db, rolle, async () => {
     await db.exec("begin");
     try {
-      const t = performance.now();
+      const t = fadenMs();
       let r;
       try {
         await db.query("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(neu), key]);
         r = (await db.query("select md5(value) m from public.app_state where key = $1", [key])).rows[0].m;
       } catch (e) { r = e.code; }
-      return [Math.round(performance.now() - t), r];
+      return [Math.round(fadenMs() - t), r];
     } finally { await db.exec("rollback"); }
   });
 }
@@ -79,12 +85,23 @@ function flicken(def) {
   return kopf + karte;
 }
 const PROJ = "public.app_state_feld_projizieren(jsonb,jsonb,jsonb,text[])";
+/** Médiane de `n` écritures identiques (chacune annulée) : [ms CPU médian, md5 | SQLSTATE]. Un pic isolé (cœur
+ *  partagé sous charge, 12.11 : 1 passage sur 20) ne fait plus la mesure ; les valeurs gardées doivent être les mêmes. */
+async function schreibeMedian(rolle, key, neu, n = 5) {
+  const runs = [];
+  for (let i = 0; i < n; i++) runs.push(await schreibe(rolle, key, neu));
+  if (new Set(runs.map((x) => x[1])).size !== 1) throw new Error("écritures répétées : valeurs gardées différentes");
+  const ms = runs.map((x) => x[0]).sort((a, b) => a - b);
+  return [ms[Math.floor(n / 2)], runs[0][1]];
+}
 
 const M = {};   // mesures nues
 const KLEIN = 1000, GROSS = 4000;
 
 beforeAll(async () => {
   db = await basisAufbauen({ ohne: ["20261111421200_s_chantier_feldprojektion_karte_linear.sql"] })   // monde d'AVANT S-CHANTIER-02 (le vert d'après : ln-kv-schreiben-linear-perf-pglite);
+  if (typeof process.threadCpuUsage !== "function") throw new Error("Node sans threadCpuUsage : la mesure n'aurait pas d'horloge");
+  await unterZeitbankSchloss(async () => {   // une seule fenêtre de mesure à la fois sur la machine (K4-BANK-FLAKE)
   // échauffement (plans, caches) sur une petite carte
   await setzen("state:ln", lnKarte(50));
   await schreibe("lnb", "state:ln", geste(lnKarte(50)));
@@ -97,8 +114,9 @@ beforeAll(async () => {
   for (const n of [500, 2000]) {
     const rz = rzKarte(n);
     await setzen("state:rechnungzuordnung", rz);
-    M["rz" + n] = { lnb: await schreibe("lnb", "state:rechnungzuordnung", { ...rz, "KW1|neu": { nr: "R-x", betrag: 1, bestaetigt: true } }) };
+    M["rz" + n] = { lnb: await schreibeMedian("lnb", "state:rechnungzuordnung", { ...rz, "KW1|neu": { nr: "R-x", betrag: 1, bestaetigt: true } }) };
   }
+  });
   console.log("[ln-kv-schreiben-perf] avant (ms, md5|code) :", JSON.stringify(M));
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
@@ -111,16 +129,18 @@ describe("ln-06 · écrire state:ln coûte quadratiquement pour un profil Dispo 
     expect(ln4000.lnb[0] / Math.max(ln1000.lnb[0], 1)).toBeGreaterThan(8);
     expect(ln4000.lnb[0] / Math.max(ln4000.master[0], 1)).toBeGreaterThan(8);   // même écriture, sans la projection
   });
-  it.fails("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:ln croîtrait à peu près comme sa taille (×4 de lignes → moins de ×8 de temps)", () => {
-    expect(M.ln4000.lnb[0] / Math.max(M.ln1000.lnb[0], 1)).toBeLessThan(8);
+  // OUI d'A relayé par M2 (12.11 13:00Z) : l'ancien it.fails (« croîtrait comme sa taille », < 8) devient l'affirmation
+  // directe de la croissance dans le monde SANS 421200 — même mesure, même seuil 8 ; un CONSTAT qui tombe ne rend plus un faux rouge.
+  it("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:ln croît plus vite que sa taille (×4 de lignes → au moins ×8 de temps CPU)", () => {
+    expect(M.ln4000.lnb[0] / Math.max(M.ln1000.lnb[0], 1)).toBeGreaterThanOrEqual(8);
   });
 
   it("CONSTAT : state:rechnungzuordnung (même forme « karte ») — ×4 d'entrées (500 → 2000) → plus de ×8 de temps", () => {
     expect(M.rz2000.lnb[1]).toMatch(/^[0-9a-f]{32}$/);
     expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).toBeGreaterThan(8);
   });
-  it.fails("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:rechnungzuordnung croîtrait à peu près comme sa taille", () => {
-    expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).toBeLessThan(8);
+  it("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:rechnungzuordnung croît plus vite que sa taille (×4 → au moins ×8)", () => {
+    expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).toBeGreaterThanOrEqual(8);
   });
 
   it("le déclencheur en cause est bien trg_17_app_state_feldprojektion : sans lui, la même écriture de 4000 Nachweise est ≥ ×8 plus courte", async () => {

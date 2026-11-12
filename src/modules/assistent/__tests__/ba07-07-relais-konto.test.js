@@ -14,7 +14,7 @@ const SRC = readFileSync(new URL("../components/AssistentFrage.jsx", import.meta
 
 describe("477-7.3 — relaisVorschlagen reçoit le compte", () => {
   it("l'appel du relais passe `konto: kontext && kontext.kontoId`", () => {
-    const i = SRC.indexOf("return relaisVorschlagen(null, {");
+    const i = SRC.indexOf("relaisVorschlagen(null, {");   // RÉÉCRIT ET DÉCLARÉ (12.11, chef-uniques-a) : SMART enveloppe l'appel dans mitZustaendig(…) ; on lit l'appel lui-même
     expect(i).toBeGreaterThan(0);
     const appel = SRC.slice(i, SRC.indexOf("});", i));
     expect(appel).toMatch(/konto:\s*kontext && kontext\.kontoId/);

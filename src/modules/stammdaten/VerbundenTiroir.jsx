@@ -1,0 +1,24 @@
+// ============================================================
+//  M3.perf-stamm (11.11.2026) — LE TIROIR « VERBUNDEN » LIT SES LOHNABZÜGE LUI-MÊME.
+//
+//  Mesuré (boot-bank, CPU×4, RTT 250 ms) : Stammdaten lisait `state:fuelreq`
+//  (`kv_tabellen_lesen`, via useLohnabzuege) à CHAQUE ouverture, pour Büro et GF,
+//  alors que la seule consommatrice est le tiroir 🔗 d'un Mitarbeiter, fermé à
+//  l'ouverture. Sa réponse re-rendait en plus tout l'écran (≈ 1 800–2 600 nœuds).
+//
+//  Ici le crochet vit DANS le tiroir : il ne part qu'à son ouverture. La règle
+//  de l'appelant d'origine est gardée telle quelle : tant que la liste est en
+//  lecture, `lohnabzuege` reste ABSENT du monde (jamais un zéro non lu).
+// ============================================================
+import { useMemo } from "react";
+import { verbundenFuer } from "../../lib/smart/verbunden.js";
+import VerbundenPanel from "../smart/components/VerbundenPanel.jsx";
+import { useLohnabzuege } from "../kraftstoff/hooks.js";
+import { weltMitAbzuegen } from "./verbundenWelt.js";
+
+export default function VerbundenTiroir({ name, welt, profil }) {
+  const vb = useLohnabzuege({});
+  const w = useMemo(() => weltMitAbzuegen(welt, vb), [welt, vb]);
+  const ergebnis = useMemo(() => verbundenFuer({ art: "person", name }, w, { profil }), [name, w, profil]);
+  return <VerbundenPanel ergebnis={ergebnis} />;
+}
