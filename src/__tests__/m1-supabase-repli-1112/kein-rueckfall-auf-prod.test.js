@@ -22,14 +22,14 @@ const erstellt = [];
 /** Un client qui accepte tout et ne fait rien. */
 const stumm = () => new Proxy(function () {}, { get: (t, k) => (k === "then" ? undefined : stumm()), apply: () => stumm() });
 
-async function laden({ host, protokoll = "https:", nativ = false, env = {} }) {
+async function laden({ host, protokoll = "https:", nativ = false, capWeb = false, env = {} }) {
   vi.resetModules();
   erstellt.length = 0;
   vi.doMock("@supabase/supabase-js", () => ({ createClient: (url, key) => { erstellt.push({ url, key }); return stumm(); } }));
   vi.stubGlobal("localStorage", { getItem: () => null, setItem: () => {}, removeItem: () => {}, key: () => null, length: 0 });
   vi.stubGlobal("location", { hostname: host, protocol: protokoll, search: "", href: `${protokoll}//${host}/` });
   vi.stubGlobal("window", { addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => true,
-    location: globalThis.location, localStorage: globalThis.localStorage, ...(nativ ? { Capacitor: { isNativePlatform: () => true } } : {}) });
+    location: globalThis.location, localStorage: globalThis.localStorage, ...(nativ ? { Capacitor: { isNativePlatform: () => true } } : capWeb ? { Capacitor: { isNativePlatform: () => false } } : {}) });
   for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v);
   for (const m of ["warn", "log", "info"]) vi.spyOn(console, m).mockImplementation(() => {});
   try { const mod = await import("../../supabase.js"); return { mod, fehler: null }; }
@@ -65,6 +65,15 @@ describe("supabase.js · hors de l'hôte de production, aucun repli vers la prod
     expect(mod.UMGEBUNG).toBe("produktion");
     expect(erstellt.map((x) => x.url)).toEqual([FIKTIV]);
   }, 60000);
+
+  it("localhost SANS le signal natif (un `vite` local, ou Capacitor en version WEB : isNativePlatform() = false) : refus — l'hôte seul ne vaut jamais natif", async () => {
+    for (const opt of [{ protokoll: "http:" }, { protokoll: "capacitor:" }, { protokoll: "http:", capWeb: true }]) {
+      const { mod, fehler } = await laden({ host: "localhost", env: PROD, ...opt });
+      expect(mod === null, `refus attendu (${JSON.stringify(opt)})`).toBe(true);
+      expect(String(fehler && fehler.message)).toMatch(/kein Rückfall auf die Produktion/);
+      expect(erstellt.map((x) => x.url)).not.toContain(FIKTIV);
+    }
+  }, 120000);
 
   it("une adresse MORTE (les bancs : http://127.0.0.1:9) ne joint aucune production : elle démarre partout", async () => {
     const { fehler } = await laden({ host: "localhost", env: { VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "sb_publishable_banc_ohne_prod" } });
