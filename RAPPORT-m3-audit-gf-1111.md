@@ -94,7 +94,7 @@ Les 66 : `lage` `assistent` `entscheidungen` `gfcockpit` `berichte` `koord` `tod
 | 9 | `fzliste` / `fzprotokoll` | Fahrzeug-Protokoll (feuille) | `src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx` |
 | 10 | `dokumente` | lecteur de document / aperçu de fichier | `src/components/DokumentLeser.jsx`, `src/components/DateiVorschau.jsx` |
 | 11 | tous écrans | recherche globale | `src/components/GlobalSearch.jsx` |
-| 12 | tous écrans | tiroir Josan (`.jd-tiroir`, `data-anker="josan-tiroir"`) | `src/modules/smart/components/JosanTiroir.jsx` |
+| 12 | tous écrans | tiroir de l'assistant (`.jd-tiroir`, `data-anker="josan-tiroir"`) | `src/modules/smart/components/JosanTiroir.jsx` |
 | 13 | tous écrans | confirmation | `src/components/Bestaetigen.jsx` |
 | 14 | `stamm` | changement de mot de passe | `src/legacy/App.jsx:3608` |
 
@@ -104,21 +104,41 @@ Le pilote retiendra les 5 à 10 plus utilisées de cette liste après sa passe d
 
 `scripts/m3-css/pilote-modales.mjs` (non commité, code reproduit au §8 de ce rapport). Il appelle la **même** `messen()` que la sonde, écrit la **même** forme de ligne, avec `view = "<écran>⧉<modale>"`, aux 10 largeurs × 2 thèmes, tactile ≤ 1180. Il refait dans son propre code le forçage des 7 variables Supabase, pose `page.route` **et** `ctx.routeWebSocket` avant `newPage`, et rouvre la modale **à chaque largeur** (une modale posée à 1440 puis rétrécie ne se mesure pas comme une modale ouverte à 360).
 
-## 7. LA MESURE — faite, sous vitest, sous la garde
+## 7. LA MESURE — faite deux fois, et pourquoi
 
-### 7.1 Les 5 passages navigateur, et leurs preuves
+### 7.1 La première passe était incomplète, et ma conclusion était fausse
+
+Première passe (sonde @52f3a15b12) : 2 378 cases, 0 erreur, **42 manquantes** — les 7 onglets de `fuel` au pointeur fin. J'avais conclu « sans objet » : au pointeur fin ces onglets ne sont pas peints, donc il n'y aurait rien à mesurer.
+
+**C'était faux, et le chef a eu raison de le refuser.** Ces onglets sont *atteignables* : un utilisateur souris clique le groupe et ils se peignent. J'avais mesuré ce que la sonde peint par défaut, pas ce que l'utilisateur peut atteindre — ce n'est pas la même question, et c'est la seconde qui fait un audit.
+
+La sonde corrigée (@5ddac4a119, puis @f6df498425) prend les `[role=tab]` masqués porteurs de `data-gruppe` **et** les bandes de « Reiter » sans `role="tab"` (`.ln-reiter>button`). Ce que la première passe ne voyait pas, chez GF :
+
+| | première passe | seconde passe |
+|---|---|---|
+| cases-écran | 109 | **146** |
+| onglets | 43 | **68** |
+| `ln›` | **0** | 9 |
+| `assistent›` | **0** | 5 |
+| `plan›` | **0** | 4 |
+| `fuel›` | 9, mesurés au doigt seulement | 9, mesurés des deux côtés |
+| cases manquantes | 42 | **0** |
+
+Les sous-écrans de `ln` n'étaient mesurés sur **aucun profil** : c'est un trou de couverture de toute la campagne, pas seulement du mien.
+
+### 7.2 Les passages navigateur et leurs preuves
 
 Tous lancés par `scripts/m3-css/lanceur-sur.sh … npx vitest run --project baenke scripts/m3-css/instrument.test.js`, depuis l'arbre gardé, après `rm -rf "${R:?}/dist"`.
 
-| # | instrument | ce qu'il a fait | durée | tentatives sortantes | requêtes hors 127.0.0.1 |
-|---|---|---|---|---|---|
-| 1 | `sonde.mjs` lot 1 (22 écrans) | 700 lignes | 4 min 27 | **0** | **0 (WebSocket 0)** |
-| 2 | `sonde.mjs` lot 2 (22 écrans) | +698 lignes | 4 min 01 | **0** | **0 (WebSocket 0)** |
-| 3 | `sonde.mjs` lot 3 (22 écrans) | +740 lignes | 4 min 30 | **0** | **0 (WebSocket 0)** |
-| 4 | `pilote-modales.mjs` (mesure) | 240 lignes, 12 calques | 4 min 35 | **0** | **0 (WebSocket 0)** |
-| 5 | `verif-oeil.mjs` (6 photos + géométrie) | 6 cas | 2 min | **0** | **0 (WebSocket 0)** |
+| instrument | ce qu'il a fait | durée | tentatives sortantes | requêtes hors 127.0.0.1 |
+|---|---|---|---|---|
+| `sonde.mjs` lot 1 (22 écrans) | 1 060 lignes | 6 min 36 | **0** | **0 (WebSocket 0)** |
+| `sonde.mjs` lot 2 | +880 | 5 min 16 | **0** | **0 (WebSocket 0)** |
+| `sonde.mjs` lot 3 | +740 | 4 min 27 | **0** | **0 (WebSocket 0)** |
+| `pilote-modales.mjs` | 240 lignes, 12 calques | 4 min 35 | **0** | **0 (WebSocket 0)** |
+| `verif-oeil.mjs` | 6 cas, photos + géométrie | 2 min | **0** | **0 (WebSocket 0)** |
 
-Les 5 fichiers de preuve portent les mêmes lignes :
+Chaque fichier de preuve porte :
 
 ```
 GARDE-OK (6dfaaf9adb ancêtre de a14a223f9b)
@@ -130,42 +150,44 @@ requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)
 
 `dist/` supprimé avant chaque lancement et après le dernier ; `git ls-files dist` est vide (artefact non suivi).
 
-### 7.2 Un passage ROUGE, et pourquoi c'est une bonne nouvelle
+### 7.3 Un banc ROUGE, et c'est une bonne nouvelle
 
-La découverte des modales est tombée en échec sur `expect(r.fremd).toEqual([])`, avec une seule entrée :
-`https://api.whatsapp.com/send?phone=…`.
-**L'abri l'a coupée et le lanceur l'a dénoncée** : rien n'est parti. La cause est de mon côté — en cliquant les boutons au hasard pour trouver les calques, le pilote a cliqué un **lien sortant** (le partage WhatsApp de l'écran `wa`). Corrigé : le pilote ignore désormais tout `a[href]` dont l'origine n'est pas celle de la page, à l'énumération comme au clic. La mesure qui a suivi est verte, 0 requête.
+La découverte des modales est tombée sur `expect(r.fremd).toEqual([])` avec une seule entrée : `https://api.whatsapp.com/send?phone=…`. **L'abri l'a coupée, rien n'est parti, et le banc est devenu rouge au lieu de laisser passer.** La cause est de mon côté : en cliquant les boutons pour trouver les calques, le pilote a cliqué le partage WhatsApp de l'écran `wa`. Corrigé — le pilote ignore désormais tout `a[href]` dont l'origine n'est pas celle de la page, à l'énumération comme au clic.
 
-C'est aussi la démonstration que le dispositif d'A fait ce qu'on lui demande : une tentative sortante, même provoquée par un clic légitime de l'app, rend le banc rouge au lieu de passer inaperçue.
+### 7.4 Deux autres fautes de ma part
 
-### 7.3 Deux fautes de ma part pendant la découverte
-
-1. Mon motif d'ouvreurs contenait `melden`, qui attrape « **Ab**melden ». Le pilote s'est **déconnecté** au premier écran ; les 65 suivants sont sortis « écran introuvable » et la carte ne contenait qu'un calque. Corrigé par une liste d'exclusion (`abmeld|logout|löschen|verlassen|…`) **et** par un contrôle, après chaque clic, que le menu latéral est encore là — sinon le contexte est rouvert. Deuxième passe : **66/66 écrans atteints, 0 introuvable, 126 ouvertures de calque**.
-2. J'avais pris un vrai collègue en exemple dans un commentaire de code (§12.0). Déclaré, corrigé depuis `HEAD`, rien réécrit.
+1. Mon motif d'ouvreurs contenait `melden`, qui attrape « **Ab**melden ». Le pilote s'est **déconnecté** au premier écran ; les 65 suivants sont sortis « écran introuvable ». Corrigé par une liste d'exclusion **et** par un contrôle, après chaque clic, que le menu latéral est encore là. Deuxième passe : 66/66 écrans, 0 introuvable, 126 ouvertures de calque.
+2. Un vrai collègue pris en exemple dans un commentaire de code (§12.0). Déclaré avec ses SHA, corrigé depuis `HEAD`, rien réécrit.
 
 ## 8. Ce que l'audit donne
 
 | | |
 |---|---|
-| cases totales | 2 420 (121 cases-écran × 10 largeurs × 2 thèmes) |
-| **mesurées** | **2 378** |
-| **en erreur** | **0** |
-| sans objet | 42 — les 7 onglets de `fuel` au pointeur fin, qui ne sont pas peints (RÉSUMÉ §1.1) |
-| couverture de ce qui existe | **2 378 / 2 378** |
-| écrans / onglets / calques | 66 / 43 / 12 |
-| défauts | 13 252, en 523 familles |
+| cases totales | **2 920** (146 cases-écran × 10 largeurs × 2 thèmes) |
+| **mesurées** | **2 920 — 100 %** |
+| **erreurs** | **0** |
+| **manquantes** | **0** |
+| écrans / onglets / calques | **66 / 68 / 12** |
+| défauts | **17 989**, en **619** familles |
 
-Par critère : `cible<44` 9 916 (dont **8 092 souris** et **1 824 tactile**), `var-non-definie` 1 688 (4 familles), `contraste` 991, `texte-deborde` 642, `sombre-casse` 9, `chevauchement` 6, `hscroll` 0, `sticky-transparent` 0, `cls` 0.
+Par critère : `cible<44` **12 951** (souris 10 200, tactile 2 751) · `var-non-definie` **2 144** (4 familles) · `contraste` **1 560** · `texte-deborde` **1 256** · `chevauchement` **60** · `sombre-casse` **9** · `sticky-transparent` **8** · `cls` **1** · `hscroll` **0**.
 
-**Vérification à l'œil des 10 défauts les plus répandus : 0 faux positif.** Six vérifiés par photo ET par géométrie (boîte, label, `::before`/`::after` absolus, padding, min-width/min-height du parent) ; quatre — les `var(--x)` — vérifiés dans les sources, ce qu'aucune photo ne peut faire. Détail et verdicts dans le RÉSUMÉ §3.
+Le seul CLS au-dessus du seuil : `fzversicherung` à 320/dunkel, **0,207**. Le seul `sticky-transparent` : `section[data-anker="lnd-file"].lnd-file`, `position:sticky` sur fond `rgba(0,0,0,0)` — ce n'est pas un voile de modale, c'est une vraie bande collante transparente.
+
+**Vérification à l'œil des 10 défauts les plus répandus : 1 faux positif sur 10.** Cinq confirmés par photo ET par géométrie, quatre — les `var(--x)` — par les sources, et un écarté :
+
+> `texte-deborde` sur `div[data-anker="einsatzleiter-plan-semaine-naviguer"].wp > button` (246 cases) — **FAUX POSITIF**. Le glyphe « ‹ » dépasse de 6 px la boîte de CONTENU d'un bouton de 32×32 à `padding:1px 6px`, mais `overflow` est `visible` : rien n'est coupé, le chevron est centré et entièrement lisible (photo : navigateur de semaine « ‹ KW 46 · 09.11-15.11.26 ▾ › »), et la cible réelle est 44×44 par un `::after` absolu — le bouton est **conforme**. Le critère vise un texte coupé ou qui déborde visiblement de son conteneur ; ici il déborde dans son propre padding, ce à quoi sert le padding.
+
+Les trois défauts les plus répandus sont le **même composant** — le fil d'Ariane, `src/modules/navigation/NavFaden.jsx` : `nav-faden-teil` 124×17,8 (868 cases), `nav-faden-stern` 28×17,8 (868), `nav-faden-link` 97×17,8 (480). Un seul correctif ferme **2 216 cases**.
+Et `kf-lt > warn-gross > button.linkbtn` mérite d'être cité : `min-width:44px` **est** posée, `min-height` reste 0 — la règle n'a été appliquée qu'en largeur.
 
 ## 9. Trois corrections apportées aux outils partagés
 
-Le détail des deux premières est aux §9.1-9.4 ; la troisième est née de la lecture du tableau final.
+Les deux premières sont aux §9.1-9.4 ; la troisième est née de la lecture du tableau.
 
 ### 9.7 `audit-json.mjs` désignait des fixtures de banc comme « porteur probable »
 
-Le pathspec `':!src/**/__tests__/**'` **n'exclut pas** `src/__tests__/…` : le wildmatch de git exige au moins un répertoire entre les deux. S'y ajoutent `src/diagnose/*.json` (inventaires générés) et des `.md`. Résultat avant correction :
+`':!src/**/__tests__/**'` **n'exclut pas** `src/__tests__/…` : le wildmatch de git exige un répertoire entre les deux. S'y ajoutent `src/diagnose/*.json` et des `.md`.
 
 | sélecteur | porteur annoncé | porteur réel |
 |---|---|---|
@@ -173,35 +195,34 @@ Le pathspec `':!src/**/__tests__/**'` **n'exclut pas** `src/__tests__/…` : le 
 | `.zentrale-glied` | `src/__tests__/hotfix-kraft-css-1111/browser/ma-eingang.jsx` | `src/modules/gemeinsam/ZentraleBand.jsx` |
 | `.linkbtn` (kf-lt) | `src/__tests__/rev-datencenter-1111/HORS-PERIMETRE.md` | `src/components/SignaturPad.jsx`, `src/legacy/App.jsx` |
 
-C'est la colonne qui décide **qui corrige**. Correction appliquée dans mon arbre (non commitée, l'outil est au chef) : ajouter `':!src/__tests__/**'`, `':!src/diagnose/**'`, `':!**/*.md'`, et `':!**/*.test.jsx'` aux deux appels. La seconde ligne complète aussi la correction d'audit-ma : des `var(--x)` définies seulement dans des fixtures `.jsx` **non suffixées** sous `src/__tests__/…/browser/` comptaient encore comme « définies ». Porteur résolu après correction : **11 246 défauts sur 13 252**.
+C'est la colonne qui décide **qui corrige**. Versée par le chef dans l'outil commun. La même ligne complète la correction d'audit-ma : des `var(--x)` définies seulement dans des fixtures `.jsx` **non suffixées** sous `src/__tests__/…/browser/` comptaient encore comme « définies ». Porteur résolu après correction : **15 526 défauts sur 17 989**.
 
 ## 10. Une décision du chef que la mesure corrige
 
-Décision reçue : « `--slate`, `--t-basis`, `--line-soft`, `--st-err` : déjà corrigés par `m3/css-styles-1111 @e2e8eaedbb` → marqués “corrigé (non fondu)”. »
+Décision reçue : les quatre `var(--x)` seraient « déjà corrigées par `m3/css-styles-1111 @e2e8eaedbb` ». Vérifié usage par usage entre ma base et la tête de cette branche :
 
-Vérifié commit par commit, usage par usage, entre ma base `a14a223f9b` et la tête de cette branche :
-
-| variable | usages dans la base | usages sur la branche | verdict |
+| variable | base d'audit | branche | verdict |
 |---|---|---|---|
-| `--slate` | 1 | **0** | corrigé |
+| `--slate` | 1 usage | **0** | corrigé |
 | `--t-basis` | 1 | **0** | corrigé |
 | `--line-soft` | 6 | **3** | **PAS corrigé — reste ouvert** |
-| `--st-err` | 1 | 1, et c'est le banc qui ASSERTE son absence (`faute-css-divers-browser.test.js:102`) | corrigé |
+| `--st-err` | 1 | 1, et c'est le banc qui ASSERTE son absence | corrigé |
 
-Les 3 usages restants de `--line-soft` sont vivants : `src/modules/smart/verbunden.css.txt` l. 45 (`.vb-kopf:hover{background:var(--line-soft)}`), l. 76 (`border-top`), l. 91 (`.vb-geh:hover`). Le `.css.txt` est injecté en feuille inline — c'est d'ailleurs ainsi que la sonde l'a vu (`‹inline›`). **Trois des quatre variables se ferment, la quatrième non.** Marqué comme tel dans le RÉSUMÉ ; signalé au chef, c'est à lui de trancher pour les 5 profils.
+Les 3 usages restants de `--line-soft` sont vivants : `src/modules/smart/verbunden.css.txt` l. 45, 76, 91 — feuille injectée inline, c'est ainsi que la sonde l'a vue (`‹inline›`). **Trois se ferment, la quatrième non.** Le chef a passé le dossier à M2, propriétaire du module Smart.
 
-(À noter aussi : `e2e8eaedbb` lui-même ne touche qu'un fichier de documentation. C'est la BRANCHE à cette tête qui porte les corrections, pas ce commit.)
+(À noter : `e2e8eaedbb` lui-même ne touche qu'un fichier de documentation ; c'est la BRANCHE à cette tête qui porte les corrections.)
 
 ## 11. POINT D'ARRÊT — travail terminé
 
-- [x] Bus et `PROTOCOLE.md` lus et appliqués ; branche `m3/audit-gf-1111` depuis @8ccb1e3112.
-- [x] Deux arrêts navigateur respectés (A …bg3j, A …1mqz), `ps` vide et `dist/` supprimé à chaque fois, déclarés au chef.
-- [x] Arbre gardé `a14a223f9b` (`GARDE-OK 6dfaaf9adb`), outils @52f3a15b12, lancement **par vitest** sous `lanceur-sur.sh`.
-- [x] Mesure complète : 2 378 cases, **0 erreur**, 5 preuves vertes, **0 requête sortante, 0 WebSocket, 0 tentative** à chaque passage.
+- [x] Bus et `PROTOCOLE.md` lus et appliqués ; branche depuis @8ccb1e3112.
+- [x] Deux arrêts navigateur respectés (A …bg3j, A …1mqz), `ps` vide et `dist/` supprimé, déclarés au chef.
+- [x] Arbre gardé `a14a223f9b` (`GARDE-OK 6dfaaf9adb`), lancement **par vitest** sous `lanceur-sur.sh`.
+- [x] Première passe refusée par le chef à juste titre ; **passe complète refaite** avec la sonde corrigée.
+- [x] **2 920 / 2 920 cases, 0 erreur, 0 manquante** ; 5 preuves vertes, 0 requête sortante, 0 WebSocket, 0 tentative.
 - [x] 12 calques mesurés aux 10 largeurs × 2 thèmes ; les 2 calques globaux comptés une fois.
-- [x] `docs/audit-css-1111/gf.json` et `gf-RESUME.md` écrits ; masqueur et porte communs passés (**code 0**), second contrôle propre au poste passé sur les noms entiers et la paie.
-- [x] 10 défauts les plus répandus vérifiés : **0 faux positif**.
-- [x] 3 corrections d'outils partagés remontées au chef avec leur diff.
-- [ ] RENDU au chef — dernier geste.
+- [x] Portes : JSON **code 0**, `--texte` sur le RAPPORT **code 0** et sur le RÉSUMÉ **code 0**, second avis propre au poste : 0 nom entier.
+- [x] 10 défauts les plus répandus vérifiés : **1 faux positif**, nommé avec sa raison.
+- [x] 3 corrections d'outils partagés remontées au chef avec leur diff ; une décision du chef corrigée par la mesure.
+- [ ] RENDU — dernier geste.
 
 Rien n'est en cours, aucun processus ne tourne, aucune session n'a été ouverte.
