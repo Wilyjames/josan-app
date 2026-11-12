@@ -167,3 +167,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 07:17Z A : 33a EN PROD @bcf6e6d236 index-CafIKff6, 3 URL OK, journaux propres. 2 rouges neufs (vite.config) corrigés par A. EIN material bloqué par l'outil → accord propriétaire. PROPRIÉTAIRE : Josan Assistant → M2 (dans le plan Smart).
 - 07:18Z A : EIN material.ma_nicht_erhalten='ein' staging puis prod (accord propriétaire), sonde a7 conforme (ne_exact true, interrupteur ein). Surveillance 15 min.
 - 07:19Z A : PROPRIÉTAIRE — Smart + Josan Assistant = M2 de bout en bout. A garde le train, la pose des migrations et l'allumage des interrupteurs.
+- 07:25Z A : PROPRIÉTAIRE a validé l'inventaire. 46 concepts dans travail/FILE.md : M1 12 (T01-T11,T42), M2 8 (T12-T17,T22,T38) + SMART, M3 12, A.chef-lib 13, A.chef-uniques 1 (T36). A.mig relit, A.chef-train monte au fil de l'eau.
