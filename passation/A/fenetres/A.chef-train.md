@@ -304,3 +304,10 @@
   · RechnungAbgleich, WirtschaftCockpit, todo/Kalender : bissection en cours chez t34-a.
 - t12 : rouge tant que c15|e23 (komm-propre) n'est pas tranché.
 - M2 : choix (a) 19:15Z strict / (b) 19:30Z + gel ~20:00Z ; je recommande (a). 8 compositions de FILE prêtes chez A.mig (V-B, VC1…VC7) ; code à 19:15Z.
+
+## 19:22Z — 35 : limite stricte 19:30Z (décision M2 19:12Z)
+- a/train35-1112 = 9b46c45d1e (poussée). Montés depuis 18:50Z : T23 MAJ dc50c390a0 (ligne manifeste 402160) ; SMART correctif @650bd61df4 (verbunden-acht 8/8) ; komm registre @9ed25aaf85 (rollen-inventar 13/13) ; ETAT-CIBLE @06b9ac68cc (t12 6/6) ; T25 gate @082b23b463 (gate-sweep 40/40, borne non montée) ; correction déclarée de la résolution w4-reihenfolge (une seule NACH_32) ; manifeste-35 d'A.mig @aa1c5f45f1 (m02 2/2).
+- Migrations sur c502 = V-B exacte, 47/47 md5 (contrôle t34-a sur 410accc14c).
+- t-urgent : 367 pglite sur b5304310a3 → 4815 verts, 8 rouges neufs, 0 sortie. Bissections : t04 @076b4221b4 (3 rouges) → M1.ba-12 ; T38 @05dc5c7180 (audit_kette) → A.chef-uniques ; aus-01 levé ; c-eventlog n 92 → acte unique de fin.
+- Têtes attendues avant 19:30Z STRICT (sinon revert -m 1 déclaré + migration hors FILE) : t01 (ba-04), t06 (ba-02), t48 (ba-15), t08 (ba-13), t04 (ba-12), T38 (chef-uniques ; @2b557e28f1 REFUSÉE : migration neuve 431340 en collision avec l'express ketten-500 ; si T38 sort, R16 sort avant lui : 431100/431110/431120), NACH_32.push de 418520 (ba-12) et 402160 (reste-partiel).
+- À 19:31Z : liste des wagons sans tête → M2 ; A.mig calcule la VC ; M2 valide ; code FILE → t34-a. Gel ~20:00Z, GO ~21:30Z.
