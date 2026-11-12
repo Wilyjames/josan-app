@@ -25,7 +25,7 @@
 //  où la question part. La mémoire (historique, favoris) et l'accord de la
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
-import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
+import { useEffect, useRef, useState } from "react"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
@@ -37,7 +37,6 @@ import {
 } from "../../../lib/assistent/dauerauftraege.js";
 import AuftragKarte from "./AuftragKarte.jsx";
 import HeuteReiter from "./HeuteReiter.jsx";
-import { stilEinsetzen as assistentZieleStil } from "./assistentZieleStil.js";   // M3.css-cibles-2 (12.11.2026, wagon W5c) : cibles tactiles ≥ 44 px (.ja.ja-gross, .ja-reiter), posées dans <head> (aucun fichier de plus dans dist/assets)
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
 import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
 import { auftragAusfuehren, rueckgaengigAusfuehren } from "../../../lib/assistent/auftragLauf.js";
@@ -329,7 +328,6 @@ export default function AssistentFrage({
   // Pour le banc : un stockage et une heure injectés.
   speicher = undefined, jetzt = undefined,
 }) {
-  useInsertionEffect(() => { assistentZieleStil(); }, []);   // M3.css-cibles-2 (12.11.2026, wagon W5c) : posée avant la mise en page, une seule fois (patron de gemeinsam/ModulSuche.jsx)
   const sp = speicher === undefined ? geraeteSpeicher() : speicher;
   const [text, setText] = useState(startText);
   // Les sources de l'hôte, lues AU MOMENT où la question part. Une heure

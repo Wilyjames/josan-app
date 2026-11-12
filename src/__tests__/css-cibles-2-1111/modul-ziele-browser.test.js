@@ -60,9 +60,7 @@ const tasten = (page, ziele) => page.evaluate((ziele) => {
 }, ziele);
 
 const FAELLE = [
-  ["dispo", "lage", 820, ['[data-anker="start.heute.plan"]']],
-  ["gf", "assistent", 820, [".ja-reiter>button", ".ja.ja-gross .ja-chip", ".ja.ja-gross .ja-btn", ".ja.ja-gross .jar-btn"]],
-  ["gf", "assistent", 390, [".ja-reiter>button", ".ja.ja-gross .ja-chip", ".ja.ja-gross .ja-btn", ".ja.ja-gross .jar-btn"]],
+  // 12.11 (M3 …4mu4, A …4211) : Smart (Lage) et Josan Assistant sont à M2 seul — leurs feuilles et leurs 3 cas sortent du wagon.
   ["gf", "lohnmonat", 820, [".st-period .seg>button", ".st-period .st-nav>button"]],
   ["gf", "lohnmonat", 390, [".st-period .seg>button", ".st-period .st-nav>button"]],
   ["gf", "stamm", 820, [".stamm-kopf>.rowbtns>button", ".stamm-schirm .fiche-luecken>summary", ".stamm-schirm .tbl td>.edp-del"]],
