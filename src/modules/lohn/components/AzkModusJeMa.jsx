@@ -11,9 +11,10 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 import { baustellenPersonal } from "../../../lib/einsatzbereich.js";
 import { azkModusVon, azkModusSetzen, AZK_STANDARD_VORTRAGEN } from "../../../lib/lnOptimierung.js";
+import { stammdatenRueckpruefen } from "../stammdatenRueckleser.js";
 
 const WORT = { vortragen: "Vortragen (im Konto)", auszahlen: "Auszahlen im Folgemonat" };
-export default function AzkModusJeMa({ sd, setStammdaten, toast = null, drole = null }) {
+export default function AzkModusJeMa({ sd, setStammdaten, toast = null, drole = null, rueck = null }) {   // `rueck` : relecture injectée (banc)
   const darf = drole == null || darfSchreiben("lohn", drole, (sd && sd.schreibrechte) || null);
   const [suche, setSuche] = useState("");
   const liste = baustellenPersonal((sd && sd.mitarbeiter) || []).filter((m) => m && m.name && (!suche || m.name.toLowerCase().includes(suche.toLowerCase())));
@@ -22,9 +23,16 @@ export default function AzkModusJeMa({ sd, setStammdaten, toast = null, drole = 
     if (!darf || !setStammdaten) return;
     const vorher = azkModusVon(sd, ma) || standard;
     if (vorher === modus) return;
-    setStammdaten(azkModusSetzen(sd, ma.id, modus === standard ? "" : modus));
+    const schreiben = setStammdaten(azkModusSetzen(sd, ma.id, modus === standard ? "" : modus));
     try { logEreignis({ domaene: "lohn", aktion: "azk_modus_geaendert", ref: { id: ma.id, name: ma.name }, vorher, nachher: modus }); } catch { /* le journal ne bloque jamais une saisie */ }
-    if (toast) toast(`${ma.name} · ${tt(WORT[modus])}`);
+    // L21 (M1.ba-03b) : le succès se dit APRÈS relecture — un « ok » muet du serveur ne passe plus pour gespeichert
+    return stammdatenRueckpruefen(schreiben, (frisch) => (azkModusVon(frisch, ma) || standard) === modus, rueck ? { lesen: rueck } : undefined).then((st) => {
+      if (!toast) return st;
+      if (st === "verloren") toast(`${ma.name} · ${tt("AZK-Aufbau NICHT gespeichert — der Server hat die Änderung nicht übernommen. Bitte Admin informieren.")}`, "err");
+      else if (st === "unpruefbar") toast(`${ma.name} · ${tt(WORT[modus])} · ${tt("gesendet, Speicherung nicht prüfbar")}`);
+      else toast(`${ma.name} · ${tt(WORT[modus])}`);
+      return st;
+    });
   };
   return (
     <section className="card" data-testid="lohn-azk-modus-je-ma" style={{ marginTop: 12 }}>
