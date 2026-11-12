@@ -44,12 +44,29 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import crypto from "node:crypto";
 import http from "node:http";
 import process from "node:process";
 import { execSync } from "node:child_process";
 
 const ROOT = process.cwd();
-const DIST = path.join(os.tmpdir(), "parcours-015-antraege-dist");
+// zéro rouge (FAUTE A.u-app1 18:16Z) : le build en cache se lisait par son seul nom — celui d'un AUTRE arbre était rejoué.
+// Le dossier porte désormais l'empreinte de ce que vite construit (sources hors bancs, public, recette) : un arbre, un build.
+const empreinte = () => {
+  const h = crypto.createHash("sha256");
+  const lauf = (rel) => {
+    const abs = path.join(ROOT, rel);
+    if (!fs.existsSync(abs)) return;
+    if (fs.statSync(abs).isDirectory()) {
+      for (const n of fs.readdirSync(abs).sort()) if (n !== "__tests__" && !/\.test\.[cm]?[jt]sx?$/.test(n)) lauf(path.join(rel, n));
+      return;
+    }
+    h.update(rel + "\0"); h.update(fs.readFileSync(abs)); h.update("\0");
+  };
+  for (const r of ["src", "public", "index.html", "vite.config.js", "package.json", "package-lock.json"]) lauf(r);
+  return h.digest("hex").slice(0, 16);
+};
+const DIST = path.join(os.tmpdir(), "parcours-015-antraege-dist-" + empreinte());
 const FAKE = "https://bank.supabase.co";
 const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
 let browser = null, server = null, db = null, KONTEN = null, PASSWORT = null, PgRest = null, APP = "", grund = "";
