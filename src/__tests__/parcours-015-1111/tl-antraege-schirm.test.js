@@ -48,6 +48,7 @@ import crypto from "node:crypto";
 import http from "node:http";
 import process from "node:process";
 import { execSync } from "node:child_process";
+import { gardeP015 } from "./_garde-p015.mjs";   // 12.11 · garde p099 (M1.ba-02) : sous lanceur-sur.sh seulement, sans VITE_SUPABASE_*
 
 const ROOT = process.cwd();
 // zéro rouge (FAUTE A.u-app1 18:16Z) : le build en cache se lisait par son seul nom — celui d'un AUTRE arbre était rejoué.
@@ -113,6 +114,7 @@ async function sitzung(drole, { uhr = null } = {}) {
 const antraegeLesen = async () => JSON.parse((await db.query("select value from public.app_state where key = 'state:antraege'")).rows[0].value);
 
 beforeAll(async () => {
+  gardeP015();   // REFUS avant tout build et tout navigateur (le fichier rougit, la raison est nommée)
   if (!CHROME) { grund = "kein Chromium im Container"; return; }
   await bauen();
   ({ KONTEN, PASSWORT } = await import("../../../scripts/r33/boot-bank/welt.mjs"));
