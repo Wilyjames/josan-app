@@ -69,7 +69,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // part parce qu'il a sa propre densite : le melanger a ce fichier aurait rendu
 // les deux illisibles.
 import NachweisPanel from "./NachweisPanel.jsx";
-import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { neueTechnischeId } from "../../../lib/elementSid.js";   // LOT C (11.11.2026) : « h » + Date.now() se calculait pareil sur deux appareils
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_WERT,
   EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
@@ -486,7 +486,7 @@ export default function SchichtDetail({
               title={!String(neuerHinweis.text).trim() ? tt("Ein Hinweis braucht einen Text.") : ""}
               onClick={() => {
                 const ok = aendern(() => hinweisSetzen(zed, {
-                  id: "h" + Date.now(), text: neuerHinweis.text, kategorie: neuerHinweis.kategorie,
+                  id: neueTechnischeId("h"), text: neuerHinweis.text, kategorie: neuerHinweis.kategorie,
                   kritisch: neuerHinweis.kritisch, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
@@ -637,7 +637,7 @@ export default function SchichtDetail({
               title={!String(neueBemerkung).trim() ? tt("Eine Bemerkung braucht einen Text.") : ""}
               onClick={() => {
                 const ok = aendern(() => bemerkungHinzufuegen(zed, {
-                  id: "b" + Date.now(), text: neueBemerkung, autor: akteur, zeit: jetzt(),
+                  id: neueTechnischeId("b"), text: neueBemerkung, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
                 if (ok) setNeueBemerkung("");
