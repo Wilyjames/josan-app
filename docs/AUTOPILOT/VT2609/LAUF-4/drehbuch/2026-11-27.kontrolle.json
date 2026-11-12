@@ -15307,7 +15307,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen",
-    "quelle": "src/modules/antraege/repository.js:1379"
+    "quelle": "src/modules/antraege/repository.js:1384"
    },
    "lesen": [
     {
@@ -15329,7 +15329,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen",
-     "quelle": "src/modules/antraege/repository.js:1379"
+     "quelle": "src/modules/antraege/repository.js:1384"
     }
    ],
    "deckt": [
@@ -15449,7 +15449,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Kollege hat noch nicht geantwortet",
-      "quelle": "src/modules/antraege/repository.js:1380"
+      "quelle": "src/modules/antraege/repository.js:1385"
      },
      "gelesen": "une seule reprise : une seule ligne tausch_kollege_antwort_zurueckgenommen, une seule entrée dans kollegeRuecknahmen, une cloche chez le demandeur et une chez le collègue ; le second appel trouve kollegeAntwort déjà vide"
     },
@@ -15631,7 +15631,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Kollege hat noch nicht geantwortet",
-    "quelle": "src/modules/antraege/repository.js:1380",
+    "quelle": "src/modules/antraege/repository.js:1385",
     "werte": [
      {
       "was": "collision du magasin",
@@ -15671,7 +15671,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Kollege hat noch nicht geantwortet",
-     "quelle": "src/modules/antraege/repository.js:1380",
+     "quelle": "src/modules/antraege/repository.js:1385",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
