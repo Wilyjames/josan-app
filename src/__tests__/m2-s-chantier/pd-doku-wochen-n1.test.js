@@ -70,13 +70,17 @@ describe("pd-08 · lectures de semaines par livre (index de 104 semaines, livre 
     const un = zaehlen();
     expect(un.requetes, `unternehmen : ${JSON.stringify(un)}`).toBeLessThan(un.semaines / 10);
   }, 120000);
-  it("constat : le Unternehmensbuch d'UNE semaine — lectures totales contre semaines distinctes (les mêmes semaines relues par Abteilung)", async () => {
+  // zéro rouge ④ (12.11, M1.ba-13) : constat RÉÉCRIT, déclaré (verdict M2 15:05Z, …lh3g). Mesure d'AVANT (prod @ed7fbec01e) :
+  // lectures > semaines (les mêmes semaines relues Abteilung après Abteilung). Le correctif (dokumentation/repository.js,
+  // fin : mitWochenMerk) lit chaque semaine une fois pendant la composition ; l'assertion reste, avec la valeur d'après.
+  it("constat : le Unternehmensbuch d'UNE semaine — lectures totales ÉGALES aux semaines distinctes (avant S-CHANTIER pd-08 b : relues par Abteilung)", async () => {
     await dokumentationRepository.zusammenstellen({ abteilungId: "unternehmen", art: "woche", datum: "2026-11-02", drole: "master", akteur: "Erfundener Master", jetzt: new Date("2026-11-11T08:00:00") });
     const r = zaehlen();
     console.log("[pd-08] unternehmen, 1 semaine :", JSON.stringify(r), "rapport ×" + (r.lectures / Math.max(1, r.semaines)).toFixed(1));
-    expect(r.lectures).toBeGreaterThan(r.semaines);
+    expect(r.lectures).toBe(r.semaines);
   }, 120000);
-  it.fails("S-CHANTIER pd-08 : le Unternehmensbuch lit chaque semaine du plan une seule fois", async () => {
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné — le correctif est là (même nom, même assertion).
+  it("S-CHANTIER pd-08 : le Unternehmensbuch lit chaque semaine du plan une seule fois", async () => {
     await dokumentationRepository.zusammenstellen({ abteilungId: "unternehmen", art: "woche", datum: "2026-11-02", drole: "master", akteur: "Erfundener Master", jetzt: new Date("2026-11-11T08:00:00") });
     const r = zaehlen();
     expect(r.lectures).toBe(r.semaines);
