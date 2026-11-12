@@ -52,7 +52,9 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx";   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
 import { herkunftVon } from "../../../lib/smart/herkunft.js";
-import { useRadarLage, radarLageLesen } from "../radarRepository.js";   // SMART CH6 (12.11) : le Radar vivant, derrière smart.radar_lage (AUS : rien)   // 03.11. : die Einladung zu den Benachrichtigungen
+import { useRadarLage, radarLageLesen } from "../radarRepository.js";
+import { useRelaisLage, relaisLageLesen } from "../relaisRepository.js";   // SMART CH4 (12.11) : le relais dans la Lage, derrière smart.staffelstab_lage (AUS : rien)
+import { profilWort } from "../../../lib/assistent/staffelstab.js";   // SMART CH6 (12.11) : le Radar vivant, derrière smart.radar_lage (AUS : rien)   // 03.11. : die Einladung zu den Benachrichtigungen
 // (06.11.2026, hotfix Wilfrid : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
 
 function Dimension({ d, lage, onGehZu }) {
@@ -103,6 +105,41 @@ export function RadarKarte({ r, onGehZu }) {
                 </li>))}
             </ul>
           </>}
+    </section>
+  );
+}
+
+/** SMART CH4 (12.11) — le relais : « Wartet auf dich » (les questions
+ *  adressées à mon profil, ouvertes) et « Deine Fragen » (mes questions,
+ *  avec la réponse revenue). `r` undefined (AUS) : aucun rendu. La réponse
+ *  s'écrit dans la cloche, la porte qui existe. */
+export function RelaisKarte({ r }) {
+  if (r === undefined) return null;
+  return (
+    <section className="lage-relais sx-karte" data-anker="lage.relais" aria-label={tt("Staffelstab")}>
+      <h3 className="lage-h">{tt("Wartet auf dich")}</h3>
+      {r === null ? <p className="jd-leer" data-anker="lage.relais.stumm">{tt("nicht gemessen")}</p>
+        : <>
+          {r.wartet.length
+            ? <ul className="jd-liste lage-relais-liste">
+              {r.wartet.map((x) => (
+                <li key={x.id} data-anker="lage.relais.wartet" data-relais={x.id}>
+                  <span className="lage-relais-von">{tt("Frage von")} {tt(profilWort(x.von_profil))}:</span> <span>{x.frage}</span>
+                  {" "}<span className="lage-relais-wo" data-anker="lage.relais.antworten">{tt("Antworten in der Glocke")}</span>
+                </li>))}
+            </ul>
+            : <p className="jd-leer" data-anker="lage.relais.leer">{tt("Keine Frage wartet auf dich.")}</p>}
+          {r.meine.length ? <>
+            <h3 className="lage-h">{tt("Deine Fragen")}</h3>
+            <ul className="jd-liste lage-relais-liste">
+              {r.meine.map((x) => (
+                <li key={x.id} data-anker="lage.relais.meine" data-relais={x.id} data-stand={x.beantwortet_am ? "beantwortet" : "offen"}>
+                  <span>{x.frage}</span>{" → "}<span>{tt(profilWort(x.an_profil))}</span>{": "}
+                  {x.beantwortet_am ? <b data-anker="lage.relais.antwort">{x.antwort}</b> : <i>{tt("wartet auf Antwort")}</i>}
+                </li>))}
+            </ul>
+          </> : null}
+        </>}
     </section>
   );
 }
@@ -231,9 +268,10 @@ export default function Lage({
   onGehZu = null, onSpaeter = null, onVertagen = null,
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
   dossiers = null, onDossiers = null, heute = null, erledigen = null,
-  radarLaden = radarLageLesen,
+  radarLaden = radarLageLesen, relaisLaden = relaisLageLesen,
 }) {
   const radar = useRadarLage(drole, { laden: radarLaden });
+  const relais = useRelaisLage({ laden: relaisLaden });
   const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
   const [alleAuf, setAlleAuf] = useState(false);
   const l = lage || null;
@@ -335,6 +373,8 @@ export default function Lage({
       </section>
 
       <LageZiele drole={drole} onGehZu={onGehZu} />
+
+      <RelaisKarte r={relais} />
 
       <RadarKarte r={radar} onGehZu={onGehZu} />
 
