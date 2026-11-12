@@ -1,0 +1,49 @@
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index b1cbdd1ae6..ce5718ee52 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -598,7 +598,7 @@ import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; impo
+ // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
+ // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
+ // lisent : une seule écriture de « ce que le plan demande », jamais deux.
+-import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort } from "../modules/antraege/logic.js";   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */ import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */
++import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort } from "../modules/antraege/logic.js";   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */ import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { kfGeldMaske } from "../modules/fuhrpark/kfGeld.js";   /* 12.11.2026 · M2 : P023-D1, FuelSec suit le masque Kraftstoff */ import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */
+ import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from "../lib/geld.js";
+ // F1 (28.09.2026) — `nachDuplikationReindexieren` : la duplication réindexe
+ // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
+@@ -12460,7 +12460,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
+     const l=km*vbFuer(z.anfrage)/100;
+     const c=z.anfrage&&z.anfrage.betragFreigegeben!=null?+z.anfrage.betragFreigegeben:l*sd.preis;
+     return{km:s.km+km,l:s.l+l,c:s.c+c};},{km:0,l:0,c:0});
+-  const canParam=setStammdaten&&stammGruppeDarf("kraftstoff",drole,null);   // K3-FIX-BEISEITE : die Rechte-Tabelle (kraftstoff.bearbeiten), keine feste Rollenliste
++  const canParam=setStammdaten&&stammGruppeDarf("kraftstoff",drole,null); const eKf=drole&&kfGeldMaske(drole)?betragFormat(drole,euro):euro;   /* 12.11.2026 · M2 (P023-D1) : interrupteur kraftstoff:geld_einsatzleitung_maske AUS = euro, l'écran d'aujourd'hui ; AN = la règle du Postfach (« ••• » sans la vue des montants). Sans drole (Bilanz 04, réservée aux profils qui voient les montants) : euro */   // K3-FIX-BEISEITE : die Rechte-Tabelle (kraftstoff.bearbeiten), keine feste Rollenliste
+   return(<Sec n="04" t="AUTO · KRAFTSTOFF"
+     sub={`Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × ${sd.verbrauch} l/100 (Bus ${+sd.verbrauchBus||12} l/100) · Kosten = Liter × ${euro(sd.preis)} · Start je Zeile frei änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar (Eingabe = Hin+Rück) · GENEHMIGTE ANFRAGEN überschreiben ihre Zeile: km inkl. Umwege, echter Start & Ziel, Kosten = freigegebener Betrag`}
+     actions={autos.length>0&&<button className="linkbtn" onClick={()=>calc(true)}>{run?tt("Berechne …"):tt("↻ km neu berechnen")}</button>}>
+@@ -12492,11 +12492,11 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
+               onChange={ev=>setMan({...man,[k]:ev.target.value})}/>
+             {man[k]==null&&akm[k]!=null&&<i className="kmauto">{tt("auto ↔")}</i>}</span>}</td>
+           <td className="r">{l!=null?zahlAnzeige(l,{nachkomma:1}):"–"}</td>
+-          <td className="r pet">{kosten!=null?euro(kosten):"–"}</td></tr>);})}
++          <td className="r pet">{kosten!=null?eKf(kosten):"–"}</td></tr>);})}
+       <tr className="totrow2"><td colSpan="4" className="b">{tt("Summe (Hin & Rück)")}</td>
+         <td className="r b">{tot.km?zahlAnzeige(tot.km,{nachkomma:1}):"–"}</td>
+         <td className="r b">{tot.km?zahlAnzeige(tot.l,{nachkomma:1}):"–"}</td>
+-        <td className="r pet">{tot.c?euro(tot.c):"–"}</td></tr></tbody></table></div>
++        <td className="r pet">{tot.c?eKf(tot.c):"–"}</td></tr></tbody></table></div>
+       {fail>0&&!run&&<div className="hint" style={{marginTop:10}}>{fail} {tt("Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benötigt Internet).")}</div>}
+       </>
+       :<Empty>{tt("Kein Auto-Einsatz.")}</Empty>}
+@@ -12512,10 +12512,10 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
+           <td className="fns">{a.besonderheitGrund}</td>
+           <td className="fns">{a.startAdresse} → {a.zielAdresse}{(a.umwege||[]).length>0&&` (+${a.umwege.length} ${tt("Umweg(e)")})`}{a.hinRueck&&" ↩"}</td>
+           <td className="r">{a.kmBerechnet!=null?String(a.kmBerechnet).replace(".",","):"–"}</td>
+-          <td className="r pet">{a.betragFreigegeben!=null?euro(a.betragFreigegeben):"–"}</td></tr>))}
++          <td className="r pet">{a.betragFreigegeben!=null?eKf(a.betragFreigegeben):"–"}</td></tr>))}
+         <tr className="totrow2"><td colSpan="3" className="b">{tt("Summe Besondere Fahrten")}</td>
+           <td className="r b">{bkm?String(bkm.toFixed(1)).replace(".",","):"–"}</td>
+-          <td className="r pet">{euro(beur)}</td></tr></tbody></table></div>
++          <td className="r pet">{eKf(beur)}</td></tr></tbody></table></div>
+       </div>);})()}</Sec>);
+ }
+ 
