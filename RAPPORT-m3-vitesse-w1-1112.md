@@ -1,6 +1,6 @@
 # RAPPORT M3.vitesse — W1 (verlauf_seite ×2 au Wochenplan Dispo), 12.11
 
-Base : coord/train-ecrans-5 @c502a3e5b3 (prod, train 34). Cible : train 36. Concept : docs/m3-perf-mesure-1111/CONCEPTS-vitesse-34.md (W1), m3/perf-mesure-1111 @d531286e63.
+Base : coord/train-ecrans-5 @c502a3e5b3 (prod, train 34), puis fusion de a/train35-1112 @3980e182c8 (verdict M2 …50hd). Cible : train 36. Concept : docs/m3-perf-mesure-1111/CONCEPTS-vitesse-34.md (W1), m3/perf-mesure-1111 @d531286e63.
 
 ## Cause (file:line)
 - src/lib/verlauf.js:1026 (`verlaufListe`) et :1031 (`verlaufArchiv`) passent `liveGrenze()` comme borne à `tabelleLesen`.
@@ -16,6 +16,16 @@ Base : coord/train-ecrans-5 @c502a3e5b3 (prod, train 34). Cible : train 36. Conc
 - src/__tests__/m3-vitesse-w1-1112/verlauf-seite-wochenplan-einmal.rouge.test.js (node, vitest, supabase doublé, données inventées).
 - Sans le patch (cette branche) : ROUGE, 2 `verlauf_seite` au lieu de 1 (+ bornes vive/archive inégales). Avec le patch : VERT 3/3.
 - Gain : 1 requête `verlauf_seite` de moins par ouverture du Wochenplan (2 → 1). Aucun gain en ms annoncé (pas de build).
+
+## Masque de paie 431350 (condition 1 du verdict M2)
+- src/__tests__/m3-vitesse-w1-1112/verlauf-lohn-maske-unveraendert-pglite.test.js : en TL, QM et EL (Dispo), `verlauf_seite` avec la `p_von` du client. AN : aucune paie ; AUS et AN : même lecture qu'avec la borne à la ms ; témoin : sous AUS, TL et QM lisent la paie (le banc a des dents).
+- Joué VERT (6/6 avec le banc W1) sur un arbre local : 35 @3980e182c8 + 431350 @15fa3ab089 + patch W1 (fusion locale, jamais poussée). Le banc du masque de M2 (verlauf-lohn-verdeckt-pglite, 9/9, et kosten) est vert aussi avec le patch.
+- Sur cette branche, le banc est SAUTÉ tant que 431350 n'est pas dans l'arbre : la fusion 35 × 431350 a un CONFLIT dans supabase/baseline/manifest-abweichungen.json (pas mon fichier, signalé à M2, bus …2jfi).
+- « Paie invisible sous AUS » : non, c'est le dessin de l'express (sous AUS, la prod reste comme aujourd'hui). Le banc prouve que W1 ne change RIEN sous AUS comme sous AN.
+
+## Bancs navigateur à jouer au 36 (fenêtre de preuves)
+- bank.mjs --vite-dev --pfad view:plan, profil einsatzleiter : `rpc/verlauf_seite` ×1 (au lieu de ×2) à l'ouverture du Wochenplan, et corps de l'appel (p_von à la minute).
+- Même parcours en verwaltung et chefin : nombre de requêtes inchangé (3).
 
 ## POINT D'ARRÊT
 - Fait : cause, banc rouge, patch, banc vert avec le patch.
