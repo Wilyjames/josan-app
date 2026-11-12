@@ -40,8 +40,15 @@ export function nomsDe(racine) {
     }
     for (const m of t.matchAll(/(?:Hr\.|Fr\.|Herr|Frau)\s([A-ZÄÖÜ][a-zäöüß]{2,})/g)) noms.add(m[1]);
   }
-  // chaque moitié compte : un nom de famille seul doit tomber comme le nom complet
-  for (const n of [...noms]) for (const p of n.split(/[- _.]/)) if (p.length > 2) noms.add(p);
+  // chaque moitié compte : un nom de famille seul doit tomber comme le nom complet…
+  // 12.11 (M3.audit-admin) : …SAUF une moitié GÉNÉRIQUE. Le compte de démonstration s'appelle
+  // « Demo-Saat » : sa moitié « Demo » met le mot « demo » sous surveillance PARTOUT — jusque dans
+  // le code de la porte elle-même, qui s'est refusée à elle-même. Une porte qui crie sur son propre
+  // vocabulaire finit désarmée, et ce jour-là il n'y a plus personne derrière. Le nom composé reste
+  // surveillé en entier, formes collées comprises : on ne perd aucune protection sur une personne,
+  // car personne ne s'appelle « Test » ni « System ». La liste reste GÉNÉRIQUE : pas un nom propre.
+  const GENERIQUE = /^(MA|Test|Demo|Admin|Alt|Neu|Neuer|Jetzt|Nacht|Lager|Einsatz|Weg|Zahl|PM|TL|Niemand|Unbekannt|System|Server|Standard|Muster|Beispiel|Vorlage|Gast)$/i;
+  for (const n of [...noms]) for (const p of n.split(/[- _.]/)) if (p.length > 2 && !GENERIQUE.test(p)) noms.add(p);
   if (!noms.size) throw new Error("aucun nom relu dans " + racine + "/src/lib — la liste ne sait pas ce qu'elle garde");
   // 12.11 (constat buero) : la sonde COLLE les textes voisins — un nom ressort sous la forme
   // « <Prénom><Nom>2… » ou « <prénom>_<nom> ». Chaque nom donne donc aussi ses formes collées,
