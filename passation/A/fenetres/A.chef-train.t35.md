@@ -77,3 +77,21 @@
 - vitest seulement, env -u des VITE_SUPABASE_* et de SUPABASE_ACCESS_TOKEN, @6dfaaf9adb ancêtre. NAVIGATEUR seulement sous le lanceur-piège de M2 + CHROME_PATH=/opt/pw-browsers/chromium (règle durcie à 09:58Z).
 - Écart déclaré : 1 suite entière lancée sur la mauvaise tête (m3/has-invalidation au lieu d'a/chef-uniques-hasinval), arrêtée et requalifiée.
 - 0 signature, 0 secret, aucun geste staging ou prod, rien sur coord/*.
+
+## CLÔTURE t35 — 12:10Z (rendu final, transcrit par A.chef-train) — pour la jumelle M2
+- Seule tête poussée : a/t35-outils-union-1112 @7292ac46fc (scripts/t35-outils/manifest-union.py et union-conflits.py, avec la garde). ⚠️ Son message de commit porte Co-Authored-By et un identifiant de modèle (vérifié par A.chef-train) : à reprendre sur une nouvelle branche avant d'entrer dans un train, sans force-push.
+- T38 complet (@05dc5c7180 + m2/t38-r9-srv-1112 @5ca8e3700a) : 881/882, 9982 tests, 0 rouge (le fichier non joué est le skipIf d'orakel, déjà là avant). PRÊT, avec l'acte c-eventlog au montage : 82 + trg_00_pruefer_schreibsperre = 83. md5 : 431100 4df16e907d79910c5a1cc863a7bb9090, 431110 0451c9d14318f9763260b3d0b43c5819, 431120 7bee52eb253c708b55ae79d87413ca82. Mesure de coût du déclencheur NON FAITE : 1000 upserts app_state en PGlite, médiane de 3, avec et sans, seuil 10 %.
+- SMART @babfec6b5d : 1543/1549 fichiers et 6 rouges NON VÉRIFIÉS ; 5 fichiers de la liste (1554) n'ont pas été collectés. À refaire sur @3c18a9ce78. Les 6 rouges : kontrollen (déjà rouge sur la base), liens, v10.loi, w2-datenschicht (artefacts calculés, que les instruments doivent lever), ba07-07-relais-konto et kein-modell-netz-16 (non classés). Voir aussi l'alerte …nhee : 420400 laisse 2 fonctions exécutables par anon.
+- Feuille de montage du 35 :
+  - MaterialVerfolgung.jsx (c, ba-05-suite, u-app3-h) : prendre le fichier du WAGON, puis remettre l'import VerlustMelden (ligne 11) et `<VerlustMelden weeks={weeks} toast={toast} />` après `…"ueberblick")}>`. Git retire l'import SANS conflit.
+  - w4-reihenfolge-31-32 : garder TOUS les NACH_32.push (429942, 429900 plansperre, 429930 SMART).
+  - App.jsx (u-app3-h et u-app3-g) : union NON vérifiée.
+  - FuhrparkBereich.jsx (SMART) : union par segment de la ligne d'imports (VerbundenKnopf + fuhrparkZieleStil).
+  - manifest-abweichungen.json : manifest-union.py, _zweck = ours.
+  - ORDRE : d'abord les wagons sans conflit (T20, T14 union, T24, T26, T41, T51 W1, T51 w2, p046, fautes-app, off-l-03 lib, T34+T45, hasinval, kennzahlen, navfaden) ; puis plansperre et SMART ; puis c → ba-05-suite → u-app3-h ; u-app3-g et u-app3-h en dernier. Instruments après chaque wagon.
+- Déclencheurs : seul trg_00_pruefer_schreibsperre (431120) est vérifié par mesure. trg_15z, trg_41b, trg_17_fuhrpark_protokoll_datum et trg_15c ne sont pas vérifiés.
+- Bloquants : T37b @e330f3aa45 (rollen-inventar ; à MERGER seulement, jamais de checkout : son diff direct « supprime » 28 migrations). w460 @a310992945 PRÊT avec echtzeit-karte.mjs au montage.
+- Rouges sur la base du 34 : kontrollen, s-flotte-03, k1676, banc-kraftstoff-erinnern-zweites-onglet, p027 et p067 (corrigés par zero-nav).
+- Bancs NON joués : SMART @3c18a9ce78, p046, W9, T37b, T41, u-app3-h+g, T34+T45, fautes-app + off-l-03, T23, T26, T24, zero-nav, T51 W1, T51 w2 @8a1127bede, T51 W3, ba-05-suite+c, zero35, T47, 431220 (désormais @0c43c30ccc), conf2 @95ccb58dee.
+- Écarts déclarés : 3 pushes de la fiche sur coord/bus avant mon rectificatif ; 28 bancs navigateur hors piège (le dernier, p067, à 11:04:24Z) ; une résolution --ours (3 rouges de méthode, retirés).
+- t35 est arrêté. Non archivé : décision laissée à la jumelle.
