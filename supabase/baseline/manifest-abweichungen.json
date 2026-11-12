@@ -152,6 +152,10 @@
       "koerper:schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)",
       "koerper:schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)",
       "koerper:schicht_nach_versand_streng_an()"
+    ],
+    "20261112431150": [
+      "funktion:kraftstoff_wochenarchiv_fest(p_key text, p_wert text)",
+      "koerper:kraftstoff_wochenarchiv_fest(p_key text, p_wert text)"
     ]
   },
   "jamais": {
