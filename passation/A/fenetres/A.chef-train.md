@@ -400,3 +400,8 @@
 - ★ TRAIN 35 EN PROD à 22:44Z (a5949920d9 ; 39 migrations, staging puis prod ; sondes conformes, les 5 ln_* greffées). ★
 - EXPRESS = 431350 SEUL (décision M2 22:47Z). Ce qui est autorisé : le _zweck du manifeste refait par script (déclaré) et l'acte ETAT-CIBLE verlauf:lohn_verdeckt (null/null). t34-a monte a/express-431350-1112 sur a5949920d9. Le GO avec hash part quand t12 6/6, verlauf, m02 et c-eventlog sont verts. M2 pose avec la sonde -94 d'A.mig.
 - LN papier, sombre et ln_art_gewaehlt → 36 (M2.chef-36), porteur M2.smart-ki. Rouges : wortlaut-459 (<select> natif dans LnManagementView.jsx) et charte4b (jeton d'impression undefined, dunkel.js). wt-x de t34-a = trace (d5cd035ca2).
+## 23:31Z — FIN
+- 35 EN PROD à 22:44Z (a5949920d9).
+- Express 431350 @2b993af9b4 : GO donné à 23:13Z. M2 ne le pose pas seul, il entre au 36 (M2.chef-36). Interrupteur verlauf:lohn_verdeckt interdit avant la v2 431410.
+- LN papier + sombre + ln_art_gewaehlt → 36 (M2.smart-ki). Les rouges et leur cause sont dans l'INFO de fin du bus.
+- A.chef-train LIBRE. Archivage par M2 après mon accusé.
