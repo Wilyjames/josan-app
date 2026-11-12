@@ -71,11 +71,11 @@
 - INCIDENT LOCAL (17:19Z) : un « begin » sans point-virgule a COMMITÉ 431340 dans p34d.
   Réparé à 17:30Z : corps de la prod remis, fonction _an supprimée. p34d vérifiée identique à l'état de 16:10Z (AVANT/APRÈS du 35, cmp OK).
   Base locale seulement : rien en prod. Les verdicts et la FILE-35 ne sont pas touchés.
+  Leçon : toujours « begin; » + ON_ERROR_STOP.
 - 17:41Z : 431350 verlauf-lohn-verdeckt (984850e4, @79026ca38a) : OUI (…vdq0). Aucune greffe sous AUS, retour exact 5/5, anon fermé. Bascule en 2 gestes : interrupteur, PUIS anwenden().
 - 17:43Z : sondes-express.sql v2 (431340 + 431350, 13 objets dont 5 gardes) sur a/mig-1111 @9e1cc8920a, validée 13/0 avant et après (…cqox). NUMEROS : 431350 à jour.
 - 17:44Z : numéro 20261112420600 (réserve SMART) donné à M2.smart-f3 pour smart_ki_schalter, train 36 (…0b52). Relecture à venir.
 - EN ATTENTE : fichier 420600 (smart-f3) ; GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
-  Leçon : toujours « begin; » + ON_ERROR_STOP.
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
 - Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
