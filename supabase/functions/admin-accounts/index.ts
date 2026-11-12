@@ -165,7 +165,7 @@ export function kontoSpurEintrag({ action, id, ts, userId, vorher, nachher, deta
 //  porte-t-elle master ? ») lisaient cet échec comme « non ». `aktiv` était
 //  lu par `!!aktiv` : le texte "false" ACTIVAIT le compte, un champ oublié le
 //  DÉSACTIVAIT. Le mot de passe temporaire n'avait ni type ni borne.
-export const FUNKTION_VERSION = "admin-accounts v16 (2026-11-11.3, lot L)";
+export const FUNKTION_VERSION = "admin-accounts v17 (2026-11-12.1, T23)";
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const KONTO_ROLLEN: string[] = ["mitarbeiter", "disposition"];
 /** Rend null (tout va bien) ou { error, grund } pour un 400. */
@@ -240,6 +240,14 @@ export function rohImProtokoll(wo: string, fehler: unknown): void {
   const t = fehler && typeof fehler === "object" ? String((fehler as { message?: unknown }).message ?? "") : String(fehler ?? "");
   console.error("admin-accounts:", wo, t);
 }
+// T23 (12.11.2026) : MESSAGES EN CLAIR, SANS DÉTAIL INTERNE. Le texte brut
+// d'Auth ou de Postgres (`roh`, `aufraeumen`, `error: x.message`) partait au
+// navigateur ; il reste au journal du serveur. Se pose en tête de la réponse :
+// `json({ ...nurProtokoll(wo, fehler), error: "…", grund: "…" }, status)`.
+export function nurProtokoll(wo: string, fehler: unknown): Record<string, never> {
+  console.error("admin-accounts:", wo, String((fehler as { message?: string } | null)?.message || fehler || ""));
+  return {};
+}
 // ---- /sedge:eingaben
 
 // ---- zero-aus:passwort — AUS-02 (audit serveur 11.11.2026). Pur : le banc
@@ -285,6 +293,28 @@ export const AUTH_CACHE_MS = 60_000;
 // 60 s dans l'instance (et vidée par toute écriture de compte de la même
 // instance). Le seul champ qu'elle nourrit est `confirmed` / last_sign_in_at :
 // 60 s de retard sur « invité → actif » est sans conséquence de droit.
+// ---- t23:drossel — T23 (12.11.2026) : admin-accounts n'avait aucune limite d'appels.
+//  200 appels par compte en 10 minutes (domaine « admin_accounts » de
+//  edge_drossel_zaehlen, migration 20261112402160) ; au-delà : 429.
+const FENSTER_MS = 10 * 60 * 1000, PLAFOND = 200;
+const zaehler = new Map<string, number[]>();
+// ---- g6:drossel — AUD-BACK-G6-028 (04.11.2026) : die Grenze gilt je KONTO,
+//  nicht je Instanz. Der Zähler lebt in der Base (edge_drossel_zaehlen, nur
+//  service_role) ; antwortet sie nicht, gilt wie bisher die Map der Instanz.
+async function drosselErlaubt(admin: any, uid: string, bereich: string, plafond: number,
+  lokal: Map<string, number[]>, jetzt: number, fensterMs: number): Promise<boolean> {
+  try {
+    const { data, error } = await admin.rpc("edge_drossel_zaehlen",
+      { p_uid: uid, p_bereich: bereich, p_max: plafond, p_fenster_s: Math.round(fensterMs / 1000) });
+    if (!error && typeof data === "boolean") return data;
+  } catch { /* Netz : lokale Drossel */ }
+  const spur = (lokal.get(uid) || []).filter((t) => jetzt - t < fensterMs);
+  if (spur.length >= plafond) return false;
+  spur.push(jetzt); lokal.set(uid, spur);
+  return true;
+}
+// ---- /g6:drossel
+
 let authCache: { am: number; konten: Array<Record<string, unknown>> } | null = null;
 function authCacheLeeren() { authCache = null; }
 
@@ -302,6 +332,8 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (!jwt) return json({ error: "Nicht angemeldet" }, 401);
     const { data: u, error: uErr } = await admin.auth.getUser(jwt);
     if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
+    if (!(await drosselErlaubt(admin, u.user.id, "admin_accounts", PLAFOND, zaehler, Date.now(), FENSTER_MS)))
+      return json({ error: "Zu viele Anfragen — bitte einige Minuten warten und erneut versuchen.", grund: "zu_viele_anfragen" }, 429);
 
     // 2) Vérifier qu'il est Master/Chefin — via drole OU l'un de ses droles (multi-profils).
     // ============================================================
@@ -631,8 +663,8 @@ const behandeln = async (req: Request): Promise<Response> => {
           type: "invite", email, options: redirectTo ? { redirectTo } : undefined,
         });
         if (linkErr || !link?.user) {
-          if (linkErr) rohImProtokoll("invite/generateLink", linkErr);
-          return json({ error: "Einladung nicht erzeugt — Details im Server-Protokoll." }, 400);
+          if (linkErr) rohImProtokoll("invite/generateLink", linkErr);   // AUS-03 + T23 : brut au journal seulement
+          return json({ error: "Einladung nicht erzeugt (Details im Server-Protokoll).", grund: "unbekannt" }, 400);
         }
         inv = { user: { id: link.user.id } };
       } else {
@@ -665,14 +697,16 @@ const behandeln = async (req: Request): Promise<Response> => {
           const status = (invErr as { status?: number }).status || 0;
           const istLimit = status === 429 || /rate limit|too many/i.test(roh);
           const istDoppelt = status === 422 || /already (been )?registered|already exists/i.test(roh);
-          rohImProtokoll("invite/inviteUserByEmail", roh);
+          // T23 : le texte brut d'Auth reste au journal du serveur, jamais dans la réponse.
+          console.error("admin-accounts: invite abgelehnt", status, roh);
           if (istLimit)
             return json({ error: "Das Versand-Limit für Einladungs-E-Mails ist erreicht. Die bereits verschickten Einladungen sind unterwegs; die übrigen bitte später erneut senden.",
               grund: "versand_limit" }, 429);
           if (istDoppelt)
             return json({ error: "Für diese E-Mail besteht schon ein Konto — die Einladung lässt sich erneut senden statt ein zweites Konto anzulegen.",
               grund: "konto_besteht" }, 409);
-          return json({ error: "Der Anmeldedienst hat die Einladung abgelehnt — Details im Server-Protokoll.", grund: "unbekannt" }, 400);
+          return json({ error: "Der Anmeldedienst hat die Einladung abgelehnt — bitte die E-Mail-Adresse prüfen und später erneut versuchen (Details im Server-Protokoll).",
+            grund: "unbekannt" }, 400);
         }
         inv = gesendet;
       }
@@ -710,12 +744,12 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (pErr) {
         rohImProtokoll("invite/profil", pErr);
         const { error: wegFehler } = await admin.auth.admin.deleteUser(inv!.user.id);
-        if (wegFehler) {
-          rohImProtokoll("invite/aufraeumen", wegFehler);
-          return json({ error: "Das Profil wurde abgelehnt und das Anmeldekonto blieb bestehen — bitte das Konto löschen. Details im Server-Protokoll.",
+        // T23 : le texte brut de Postgres / d'Auth reste au journal du serveur.
+        console.error("admin-accounts: invite/profil", String(pErr.message || ""), wegFehler ? String(wegFehler.message || "") : "");
+        if (wegFehler)
+          return json({ error: "Das Profil wurde abgelehnt und das neue Anmeldekonto konnte nicht zurückgenommen werden — bitte den Betreiber informieren (Details im Server-Protokoll).",
             grund: "konto_ohne_profil", userId: inv!.user.id }, 500);
-        }
-        return json({ error: "Das Profil wurde abgelehnt; die Einladung ist zurückgenommen. Details im Server-Protokoll.",
+        return json({ error: "Das Profil wurde abgelehnt — die Einladung ist zurückgenommen (Details im Server-Protokoll).",
           grund: "profil_abgelehnt", zurueckgenommen: true }, 400);
       }
       // ============================================================
@@ -822,11 +856,12 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (rErr) {
         const roh = String(rErr.message || "");
         const status = (rErr as { status?: number }).status || 0;
-        rohImProtokoll("reinvite", roh);
+        console.error("admin-accounts: reinvite abgelehnt", status, roh);   // T23 : le texte brut reste au journal
         if (status === 429 || /rate limit|too many/i.test(roh))
           return json({ error: "Das Versand-Limit für E-Mails ist erreicht. Bitte später erneut senden.",
             grund: "versand_limit" }, 429);
-        return json({ error: "Der Anmeldedienst hat den Versand abgelehnt — Details im Server-Protokoll.", grund: "unbekannt" }, 400);
+        return json({ error: "Der Anmeldedienst hat die E-Mail abgelehnt — bitte die Adresse prüfen und später erneut senden (Details im Server-Protokoll).",
+          grund: "unbekannt" }, 400);
       }
       console.info("Re-invitation handed to Supabase Auth", { recipientDomain: email.split("@")[1], userId: vorhanden.id });
       const gespurt = await spur("reinvite", String(vorhanden.id), null, null, { email, ...(body.sammel === true ? { sammel: true } : {}) });
@@ -955,8 +990,9 @@ const behandeln = async (req: Request): Promise<Response> => {
           email_confirm: true,
         });
         if (error) {
-          rohImProtokoll("resetPassword/setzen", error);
-          return json({ error: "Das Passwort wurde vom Anmeldedienst abgelehnt — Details im Server-Protokoll." }, 400);
+          console.error("admin-accounts: resetPassword/temp", String(error.message || ""));   // T23
+          return json({ error: "Das Passwort wurde vom Anmeldedienst abgelehnt — bitte ein längeres oder anderes Passwort wählen (Details im Server-Protokoll).",
+            grund: "passwort_abgelehnt" }, 400);
         }
         // Le GESTE est tracé, jamais le mot de passe.
         const gespurt = await spur("resetPassword", userId, null, null, { art: "temporaeres_passwort" });
@@ -967,8 +1003,9 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (!isValidEmail(normalizedEmail)) return json({ error: "Ungültige E-Mail-Adresse" }, 400);
       const { error } = await admin.auth.resetPasswordForEmail(normalizedEmail, redirectTo ? { redirectTo } : undefined);
       if (error) {
-        rohImProtokoll("resetPassword/link", error);
-        return json({ error: "Der Link wurde vom Anmeldedienst nicht versandt — Details im Server-Protokoll." }, 400);
+        console.error("admin-accounts: resetPassword/mail", String(error.message || ""));   // T23
+        return json({ error: "Die E-Mail zum Zurücksetzen wurde nicht verschickt — bitte später erneut versuchen (Details im Server-Protokoll).",
+          grund: "unbekannt" }, 400);
       }
       const gespurt = await spur("resetPassword", "", null, null, { art: "passwort_link", email: normalizedEmail });
       return json({ ok: true, email: normalizedEmail, delivery: "smtp_accepted", spur: gespurt });
