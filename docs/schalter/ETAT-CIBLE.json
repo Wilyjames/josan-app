@@ -950,6 +950,159 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/kraftstoff-wochen-archiv.md",
    "migration": "20261112431150_m2_kraftstoff_wochenarchiv.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn.abzug_vorschuss_monat",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/lohn-abzug-vorschuss-monat.md",
+   "migration": "20261111429940_vorschuss_abzug_monat_garde.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "antraege.sonstige_tabelle_garde",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/antraege-sonstige-tabelle-garde.md",
+   "migration": "20261111429941_sonstige_antraege_tabelle_garde.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kv.still_ergaenzt_sagen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/kv-still-ergaenzt-sagen.md",
+   "migration": "20261111429960_still_ergaenzt_sagen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:alarm_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261112402140_t40_ks_schaetzung_glocke_server.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:signatur_konto",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261112402150_t41_ln_signatur_konto.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "statistik:regeln_lesen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/statistik-regeln-lesen.md",
+   "migration": "20261112402190_t26_wirtschaftsregeln_lesen_statistik.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "abwesenheit:aenderung_nach_genehmigung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/abwesenheit-aenderung-nach-genehmigung.md",
+   "migration": "20261112418450_t06_urlaub_aenderung_garde.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ma:arbeitsunfall",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ma-arbeitsunfall.md",
+   "migration": "20261112418460_t01_arbeitsunfall_verbandbuch.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "doku:bautagebuch",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/doku-bautagebuch.md",
+   "migration": "20261112418470_t48_bautagebuch_eintrag.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:protokoll_datum",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-protokoll-datum.md",
+   "migration": "20261112418510_t08_fuhrpark_protokoll_datum.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "chantier:foto_eigen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/chantier-foto-eigen.md",
+   "migration": "20261112418540_s_chantier_foto_eigen_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "chantier:ln_anfrage_empfaenger",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/chantier-ln-anfrage-empfaenger.md",
+   "migration": "20261112418560_s_chantier_ln_anfrage_empfaenger_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "chantier:ln_gf_pruefen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/chantier-ln-gf-pruefen.md",
+   "migration": "20261112418610_s_chantier_ln_gf_pruefen_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "db:pflichten",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/db-pflichten.md",
+   "migration": "20261112431100_m2_t38_r9_re_nur_mit_ln.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "planung:monat_zu_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/planung-monat-zu-server.md",
+   "migration": "20261112431130_m2_t14_plan_monat_zu_server.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "glocke:kraftstoff_geld_buero",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/glocke-kraftstoff-geld-buero.md",
+   "migration": "20261112431240_m2_glocke_kraftstoff_geld_buero.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:motiv_pflicht",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/kraftstoff-motiv-pflicht.md",
+   "migration": "20261112431330_m2_kraftstoff_motiv_pflicht.sql"
   }
  ]
 }
