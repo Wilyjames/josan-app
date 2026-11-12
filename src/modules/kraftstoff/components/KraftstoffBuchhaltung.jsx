@@ -49,7 +49,7 @@ export default function KraftstoffBuchhaltung({ lt, weeks = [], mitarbeiter = []
         <div className="kfv-wahl no-print">
           <label>{tt("Von")} <DatumFeld className="inp" value={von} onChange={(e) => setVon(e.target.value)} /></label>
           <label>{tt("Bis")} <DatumFeld className="inp" value={bis} onChange={(e) => setBis(e.target.value)} /></label>
-          <button type="button" className="btn sm" disabled={!buch} onClick={exportieren} data-anker="kraftstoff.buchhaltung-csv">⬇ {tt("CSV exportieren")}</button>
+          <button type="button" className="btn sm" disabled={!buch} title={!buch ? tt("Die Daten werden noch geladen — der Export ist gleich möglich.") : ""} onClick={exportieren} data-anker="kraftstoff.buchhaltung-csv">⬇ {tt("CSV exportieren")}</button>
         </div>
         {!buch && <div className="kfv-leer">{tt("Wird geladen …")}</div>}
         {buch && (<>
