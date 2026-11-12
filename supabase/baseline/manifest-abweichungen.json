@@ -307,6 +307,10 @@
       "funktion:notify_auto_taeglich_soll(p_heute date)",
       "koerper:notify_auto_taeglich(p_heute date)",
       "koerper:notify_auto_taeglich_soll(p_heute date)"
+    ],
+    "20261112418401": [
+      "funktion:material_verlust_nachtraeglich(p_eintrag jsonb, p_audit jsonb)",
+      "koerper:material_verlust_nachtraeglich(p_eintrag jsonb, p_audit jsonb)"
     ]
   },
   "jamais": {

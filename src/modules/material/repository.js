@@ -38,7 +38,7 @@ import { clean } from "../../lib/format.js";
 // `berlinTag` est l'autorite du depot pour « quel jour calendaire de Berlin
 // porte cet instant » (etalon n°252). Le verrou de mois la lit desormais au
 // lieu de couper une chaine ISO UTC.
-import { berlinTag } from "../../lib/dates.js";
+import { berlinTag } from "../../lib/dates.js"; import { verlustLage, verlustNachtraeglichFehler, verlustTuerSenden, verlustText, VERLUST_TEXTE, VERLUST_NACHTRAEGLICH_WORT } from "./verlustNachtraeglich.js";   // H-MAT-VERLUST (12.11)
 // 04.09.2026, constructeur B (material) — LES TROIS RÈGLES DU 04.09 sur toute
 // porte NEUVE de ce module : le DROIT (darfSchreiben du domaine `material`,
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
@@ -2570,6 +2570,92 @@ const kv = {
   },
 
   // ============================================================
+  //  H-MAT-VERLUST (12.11.2026, hotfix du propriétaire) — LA PERTE MÊME SUR
+  //  UNE BAUSTELLE PASSÉE. Voir verlustNachtraeglich.js pour la règle.
+  //  a) sortie ouverte sur (Baustelle, Artikel) → verlustBuchen, inchangé ;
+  //  b) sinon → `verlusteNachtraeglich` (son tiroir), datée du jour de la
+  //     déclaration ; la porte serveur rejuge (droit, motif, quantité).
+  // ============================================================
+  async verlustFeststellen(a) {
+    const rechtFehler = materialRechtFehler(a && a.rolle, a && a.schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const artikel = S.inventar.find((x) => x.id === a.artikelId);
+    const lage = verlustLage(artikel, S.bewegungen, a.baustelle, { verbrauch: S.verbrauch });
+    if (artikel && clean(a.baustelle) && lage.draussen > 0) {
+      const r = await kv.verlustBuchen({ ...a, art: "verlust" });
+      return { weg: "ausgabe", eintrag: r };
+    }
+    return { weg: "nachtraeglich", eintrag: await kv.verlustNachtraeglichBuchen(a) };
+  },
+
+  async verlustNachtraeglichBuchen({ artikelId, baustelle, menge, grund, wer, feststellungsDatum = null, vermutetesDatum = null,
+    empfaenger = null, empfaengerId = null, fotoId = null, fotoName = null, rolle, schreibRechte }) {
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const artikel = S.inventar.find((x) => x.id === artikelId);
+    const heute = berlinTag(new Date());
+    const lage = verlustLage(artikel, S.bewegungen, baustelle, { verbrauch: S.verbrauch });
+    const fehler = verlustNachtraeglichFehler({ artikel, baustelle, menge, grund, imLager: lage.imLager,
+      feststellung: feststellungsDatum, vermutet: vermutetesDatum, heute });
+    if (fehler) throw new Error(fehler);
+    const m = zahl(menge); { const f = stueckGanzFehler(artikel, m); if (f) throw new Error(f); }
+    if (lage.draussen > 0) throw new Error(verlustText("offen", { menge: lage.draussen }));
+    await monatSperrePruefen(heute, "Verlust");   // datée du jour : seul le mois courant compte, aucun mois passé n'est touché
+    const ts = new Date().toISOString();
+    const bestandVorher = zahl(artikel.bestand) || 0;
+    const bestandNachher = Math.round(Math.max(0, bestandVorher - m) * 100) / 100;
+    const eintrag = { id: uid(), artikelId, artikel: artikel.name, typ: "verlust_nachtraeglich", menge: m,
+      baustelle: clean(baustelle), grund: clean(grund), notiz: VERLUST_NACHTRAEGLICH_WORT + " — " + clean(grund),
+      feststellungsDatum: clean(feststellungsDatum) || heute, vermutetesDatum: clean(vermutetesDatum) || null,
+      empfaenger: clean(empfaenger) || null, empfaengerId: clean(empfaengerId) || null,
+      fotoId: fotoId || null, fotoName: clean(fotoName) || null, wer: clean(wer) || null,
+      bestandVorher, bestandNachher, ts };
+    const auditZeile = { id: uid(), aktion: "material_verlust_nachtraeglich", zielId: eintrag.id, artikelId,
+      artikel: artikel.name, baustelle: eintrag.baustelle, menge: m, wer: eintrag.wer, grund: eintrag.grund, ts,
+      vorher: { bestand: bestandVorher }, nachher: { bestand: bestandNachher }, daten: { ...eintrag } };
+    const tuer = !DEMO && istTeamModus() ? await verlustTuerSenden({ eintrag, audit: auditZeile }) : null;
+    if (!(tuer && tuer.gesendet)) await sSet(MATERIAL_KEY, { ...S,
+      inventar: S.inventar.map((x) => (x.id === artikelId ? { ...x, bestand: bestandNachher } : x)),
+      verlusteNachtraeglich: [...(S.verlusteNachtraeglich || []), eintrag], audit: [...S.audit, auditZeile] });
+    await logEreignis({ domaene: "material", aktion: "material_verlust_nachtraeglich", akteur: clean(wer) || "Material",
+      grund: eintrag.grund, vorher: String(bestandVorher), nachher: String(bestandNachher), ref: eintrag.id,
+      dateien: fotoId ? [fotoId] : null,
+      details: { artikelId, artikel: artikel.name, menge: m, baustelle: eintrag.baustelle, empfaenger: eintrag.empfaenger,
+        feststellungsDatum: eintrag.feststellungsDatum, vermutetesDatum: eintrag.vermutetesDatum,
+        einheit: artikel.einheit || "Stück", wert: Math.round((zahl(artikel.preis) || 0) * m * 100) / 100 } });
+    return eintrag;
+  },
+
+  /** @rueckweg verlustNachtraeglichBuchen — le Storno : l'écriture RESTE, marquée storniert ; le Bestand remonte. */
+  async verlustNachtraeglichStornieren(id, wer, grund, { rolle, schreibRechte } = {}) {
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = (S.verlusteNachtraeglich || []).find((v) => v.id === id);
+    if (!alt) throw new Error("Verlust nicht gefunden");
+    if (alt.storniert) return alt;   // idempotent
+    if (!clean(grund)) throw new Error(VERLUST_TEXTE.stornoGrund);
+    await monatSperrePruefen(alt.ts, "Storno");
+    const artikel = S.inventar.find((x) => x.id === alt.artikelId);
+    const ts = new Date().toISOString();
+    const bestandVorher = zahl(artikel && artikel.bestand) || 0;
+    const bestandNachher = Math.round((bestandVorher + (zahl(alt.menge) || 0)) * 100) / 100;
+    const neu = { ...alt, storniert: true, storniertGrund: clean(grund), storniertVon: clean(wer) || null, storniertTs: ts };
+    await sSet(MATERIAL_KEY, { ...S,
+      inventar: S.inventar.map((x) => (x.id === alt.artikelId ? { ...x, bestand: bestandNachher } : x)),
+      verlusteNachtraeglich: S.verlusteNachtraeglich.map((v) => (v.id === id ? neu : v)),
+      audit: [...S.audit, { id: uid(), aktion: "material_verlust_storniert", zielId: id, artikelId: alt.artikelId,
+        artikel: alt.artikel, baustelle: alt.baustelle, menge: alt.menge, wer: clean(wer) || null, grund: clean(grund), ts,
+        vorher: { bestand: bestandVorher, status: "verloren" }, nachher: { bestand: bestandNachher, status: "storniert" } }] });
+    await logEreignis({ domaene: "material", aktion: "material_verlust_storniert", akteur: clean(wer) || "Material",
+      grund: clean(grund), vorher: "verloren · " + bestandVorher, nachher: "storniert · " + bestandNachher, ref: id,
+      details: { artikel: alt.artikel, menge: alt.menge, baustelle: alt.baustelle } });
+    return neu;
+  },
+
+  // ============================================================
   //  05.09.2026, scénario S33 (« Der Austritt ») — RIEN NE SE REND TOUT SEUL.
   //
   //  La cascade du retrait d'un homme allait aux Dokumente, aux Nachweise,
@@ -2799,6 +2885,9 @@ const _materialRepositoryRoh = {
   async stornoAufheben(id, grund, wer, opt) { return kv.stornoAufheben(id, grund, wer, opt); },
   /** @rueckweg bewegungLoeschen — une perte écrite se retire si elle était fausse. */
   async verlustBuchen(a) { return kv.verlustBuchen(a); },
+  // H-MAT-VERLUST (12.11.2026) : la perte même sur une Baustelle passée (verlustNachtraeglich.js).
+  async verlustFeststellen(a) { return kv.verlustFeststellen(a); },
+  async verlustNachtraeglichStornieren(id, wer, grund, opt) { return kv.verlustNachtraeglichStornieren(id, wer, grund, opt); },
   // S33 (05.09.2026) : la branche Material de la cascade de l'Austritt. Elle
   // MARQUE, elle ne rembourse pas — voir le bloc en tête de `kv`.
   async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName); },

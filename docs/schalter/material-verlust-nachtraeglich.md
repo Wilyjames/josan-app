@@ -1,0 +1,33 @@
+# Interrupteur `material:verlust_nachtraeglich` (AUS par défaut)
+
+**H-MAT-VERLUST**, hotfix du propriétaire du 12.11.2026, porteur M1.ba-05 : signaler la perte d'un matériel, même sur une Baustelle passée.
+
+## Ce qu'il fait
+- **AUS** (défaut) : aucun bouton. L'écran Material est exactement celui d'aujourd'hui, et la porte serveur refuse (42501).
+- **EIN** : un bouton « Verlust melden » en tête de Verfolgung et de Lage, pour les profils qui écrivent déjà le matériel. Il ouvre la feuille « Material als verloren melden ».
+  - Une sortie encore ouverte sur (Baustelle, Artikel) : on passe par `verlustBuchen`, la règle d'aujourd'hui, inchangée.
+  - Aucune sortie ouverte : une écriture « Verlust (nachträglich) » va dans `state:material.verlusteNachtraeglich`.
+    - Le Bestand baisse et l'écriture est datée du jour de la déclaration.
+    - Aucune semaine passée et aucun mois clos ne sont réécrits.
+    - Elle est tracée au Verlauf et annulable (Stornieren, qui rend le Bestand).
+
+## Prérequis
+Migration `20261112418401_material_verlust_nachtraeglich.sql`, qui crée `public.material_verlust_nachtraeglich`. Numéro attribué par A (travail/NUMEROS.md) ; relecture A.mig.
+
+## Allumer / éteindre
+```sql
+update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"material:verlust_nachtraeglich":"an"}'::jsonb where key = 'read_from';
+update public.app_config set value = value - 'material:verlust_nachtraeglich' where key = 'read_from';
+```
+
+## Preuve avant d'allumer en prod
+En staging, avec un profil Material :
+1. une perte sur une Baustelle terminée ;
+2. le Bestand qui baisse ;
+3. la ligne de Verlauf ;
+4. le Storno qui rend le Bestand ;
+5. un profil Fuhrpark qui ne voit pas le bouton et que la porte refuse.
+
+## Bancs
+- `src/__tests__/h-mat-verlust/verlust-nachtraeglich.test.jsx` (client et écran)
+- `src/__tests__/h-mat-verlust/verlust-nachtraeglich-pglite.test.js` (porte serveur)
