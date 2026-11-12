@@ -24,6 +24,9 @@
 //  Convention : voir _lohn-srv-basis.js (LOHN_SRV_SOLL=1 → rouge mesuré).
 //  Correctif a-1 : 20261111429940 (interrupteur lohn.abzug_vorschuss_monat,
 //  AUS par défaut) — LOHN_SRV_SOLL=1 LOHN_SRV_EIN=1 : a-1 vert, a-2 reste rouge.
+//  Correctif a-2 : 20261111429941 (interrupteur antraege.sonstige_tabelle_garde,
+//  AUS par défaut), tenu sous EIN par a3-sonstige-antraege-tabelle-ein ; ce banc
+//  reste le constat AUS (sous EIN, l'update de EL / Verwaltung rend 42501, pas "0").
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
