@@ -25,5 +25,6 @@ Hors champ, déjà couverts par un wagon : requêtes Team (perf-team, team_buend
 
 ## POINT D'ARRÊT (pour M2)
 - W1 et W2 : concepts seulement, rien de commencé.
-- W3 : branche m3/perf-team-rendu-1112 depuis la prod. État dans RAPPORT-m3-perf-team-rendu-1112.md.
+- W3 : FAIT sur m3/perf-team-rendu-1112 @438012487e (prod @41e9dfc9f7, merge-tree propre). Banc rouge sans / vert avec ; lecteurs 0 rouge (78 fichiers + 9 bancs navigateur sous piège, N=0). GAIN NON DÉMONTRÉ en vite dev (bruit, courses bimodales). À mesurer en build après le OUI d'A à …itcr, sans annoncer de gain avant.
+- Correction du concept W3 : `voll` vaut `true` au montage (Team s'ouvre en plein écran), donc le travail est REPOUSSÉ à l'image suivante, pas supprimé.
 - Règles : navigateur seulement par vitest, garde, env -u, piège N=0, vite dev ; aucun build avant le OUI d'A à …itcr.
