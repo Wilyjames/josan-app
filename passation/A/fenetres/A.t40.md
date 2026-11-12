@@ -9,13 +9,13 @@ Seul auteur de : supabase/migrations/20261112402140_t40_ks_schaetzung_glocke_ser
 - Migration 20261112402140 : RPC public.ks_schaetz_glocken_fuehren(p jsonb), service_role seul. Elle pose la cloche une fois par dépassement et retire hors soll (jamais de DELETE). AUS par read_from["kraftstoff:alarm_server"].
 - Banc PGlite src/__tests__/t40/ks-schaetz-glocke-server-pglite.test.js nourri par le vrai JS : 7 verts. T40_OHNE=1 : 6 rouges. Mutants « une fois » et « AUS » tués.
 - Voisins statiques (46 lecteurs de migrations + 3 bancs kraftstoff Schätzung) : 49 fichiers, 672 verts.
-- @530c6dd62c poussé ; vs @ed6b4c7ad0 : 1 devant / 3 derrière, merge-tree propre (ec03132ec5).
+- @57e4800829 poussé ; vs @ed6b4c7ad0 : 2 devant / 3 derrière, merge-tree propre (ffc62b3eb0). Voisins PGlite 195 fichiers, 2233 verts.
 
 ## EN COURS
-Voisins PGlite (187 fichiers, catalogue pg_proc et rejeu complet) en fond.
+fini : RENDU @57e4800829 envoyé.
 
 ## À FAIRE
-RENDU (tête, devant/derrière, merge-tree, bancs), RAPPORT POINT D'ARRÊT « fini ».
+Rien.
 
 ## J'ATTENDS
 Rien pour moi. Edge ks-schaetz-waechter + pg_cron → A (ligne de FILE). FAUTE VerbrauchWoche.jsx:236 → propriétaire kraftstoff via A.
