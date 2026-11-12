@@ -12754,7 +12754,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "gleicher_zustand",
-      "quelle": "src/lib/dokument/objekt.js:956"
+      "quelle": "src/lib/dokument/objekt.js:961"
      },
      "gelesen": "une seule étape gesendet dans le verlauf de la fiche et une seule ligne ausgangsdokument_gesendet"
     },
@@ -31850,7 +31850,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:2253"
+    "quelle": "src/modules/kraftstoff/repository.js:2256"
    },
    "lesen": [
     {
@@ -31872,7 +31872,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:2253"
+     "quelle": "src/modules/kraftstoff/repository.js:2256"
     }
    ],
    "deckt": [
