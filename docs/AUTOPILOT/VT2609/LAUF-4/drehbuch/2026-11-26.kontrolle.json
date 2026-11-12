@@ -16854,7 +16854,7 @@
      "kontrolle": "AUDIT",
      "stand": "ohne",
      "grund": "P2",
-     "bedeutung": "Lesequittung: eine LESUNG geht nicht ins universelle Verlauf (Q8, von Wilfrid entschieden) — sie ist beim Leser datiert, und eine Zeile je geöffnetem Aushang machte das Journal unlesbar",
+     "bedeutung": "Lesequittung: eine LESUNG geht nicht ins universelle Verlauf (Q8, vom Inhaber entschieden) — sie ist beim Leser datiert, und eine Zeile je geöffnetem Aushang machte das Journal unlesbar",
      "ergebnis": "ok",
      "erwartung": "P2 : la lecture ne laisse aucune ligne au Verlauf universel (Q8) ; la trace vit dans gelesenVon de chaque message de state:sakrakanal, qui alimente le badge des non lus du lecteur"
     },

@@ -1223,7 +1223,7 @@ export const GRUENDE = {
   P5: "Speicher-Primitiv der Datenschicht: jede Datei, die es ruft, schreibt ihren Akt selbst ins Verlauf (dieselbe Domäne — beim Plan: schicht_zugewiesen, schicht_entfernt, schicht_geaendert, woche_angelegt …). Eine Zeile pro Speichern (alle 400 ms beim Tippen) verdoppelte jede Geste und füllte das Journal mit Nicht-Ereignissen",
   P0: "Die Hausordnung nimmt dieses Tor ausdrücklich aus: es steht in der BEKANNT-Liste der Bank Nr. 158 (dort steht auch, warum — meist eine Lesequittung, die kein Akt ist)",
   P3: "Das Tor schreibt nichts in den Speicher: es LÄUTET nur (Glocken mit fester Kennung). Eine Glocke ist kein Akt fürs Verlauf — und eine Zeile bei jedem Bildschirm-Aufbau wäre genau das stumme Schreiben, das Regel Nr. 158 verbietet",
-  P2: "Lesequittung: eine LESUNG geht nicht ins universelle Verlauf (Q8, von Wilfrid entschieden) — sie ist beim Leser datiert, und eine Zeile je geöffnetem Aushang machte das Journal unlesbar",
+  P2: "Lesequittung: eine LESUNG geht nicht ins universelle Verlauf (Q8, vom Inhaber entschieden) — sie ist beim Leser datiert, und eine Zeile je geöffnetem Aushang machte das Journal unlesbar",
   N1: "Das Tor entscheidet und benachrichtigt niemanden",
   N6: "Das Tor lehnt einen MASCHINEN-VORSCHLAG ab: nichts wird zugeordnet, niemandes Stand ändert sich (bestaetigt: false) — es gibt keinen Leser, dem eine Nachricht geschuldet wäre (Bank S16 ⑧: „le refus d'un Vorschlag ne sonne PAS — rien n'a été attribué“); der Grund steht im Verlauf",
   N4: "Das Tor ANTWORTET auf eine Glocke: es zieht die zurück, die gefragt hat (§11.1 — der Absender zieht zurück), und stellt keine neue — wer gefragt wurde, liest die Antwort daran, dass die Frage verschwindet",

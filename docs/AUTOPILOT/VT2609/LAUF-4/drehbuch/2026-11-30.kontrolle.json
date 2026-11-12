@@ -9025,7 +9025,7 @@
      "kontrolle": "AUDIT",
      "stand": "ohne",
      "grund": "P2",
-     "bedeutung": "Lesequittung: eine LESUNG geht nicht ins universelle Verlauf (Q8, von Wilfrid entschieden) — sie ist beim Leser datiert, und eine Zeile je geöffnetem Aushang machte das Journal unlesbar",
+     "bedeutung": "Lesequittung: eine LESUNG geht nicht ins universelle Verlauf (Q8, vom Inhaber entschieden) — sie ist beim Leser datiert, und eine Zeile je geöffnetem Aushang machte das Journal unlesbar",
      "ergebnis": "ok",
      "erwartung": "P2 : lire n'est pas décider, la porte ne trace pas (repository.js:655)"
     },
