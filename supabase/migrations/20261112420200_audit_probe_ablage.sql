@@ -21,14 +21,44 @@
 --    (score = gedeckt / gesamt, arrondi ; Lücken = gesamt − gedeckt : un point non évalué
 --    est une lacune, jamais un succès).
 -- ③ audit_probe_lage() : les probes rangées, la plus faible d'abord.
--- Gardes : interrupteur EIN ; compte actif, profil parmi les six (administrator,
--- geschaeftsfuehrung, teamleiter, qualitaetsmanagement, ln_manager, projektmanager) sinon 42501 ;
+-- Gardes : interrupteur EIN ; compte actif qui porte le DROIT RÉGLABLE « sonder.smart_radar »
+-- (hat_recht, Rechte-Editor — remarque A.mig 08:00Z : pas de noms de rôle en dur) sinon 42501 ;
 -- cible ou points mal formés → 22023. anon : aucun droit.
+-- ⓪ catalogue : sonder.smart_radar (art sonder, groupe Smart), standard = les six profils du plan
+--    (master, chefin, teamleiter, qm, lnb, projektmanager), master inamovible ; semis au PREMIER
+--    passage seulement (un second passage ne rend rien de ce qu'un administrateur aurait retiré).
+--    Le droit ne sert qu'aux deux portes de ce fichier : sans l'interrupteur EIN, il ne change rien.
 -- Additive : aucune table existante, aucun droit existant, aucune donnée touchés. Jamais DELETE.
 -- Idempotente.
--- ROLLBACK : retirer la clé (AUS).
+-- ROLLBACK : retirer la clé (AUS). Le droit reste au catalogue (réglable, sans effet tant que AUS).
 -- Fiche : docs/schalter/smart-radar-lage.md
 -- =============================================================================
+
+-- ⓪ le droit réglable (modèle 20261108210000 sonder.aufgabe_geben)
+do $do$
+declare
+  v_erster boolean := true;
+begin
+  if to_regclass('public.rechte_katalog') is not null then
+    v_erster := not exists (select 1 from public.rechte_katalog where recht = 'sonder.smart_radar');
+    insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standard, unentziehbar) values
+      ('sonder.smart_radar', 'sonder', 'Smart', 'Compliance-Radar in der Lage',
+       'Sieht in der Lage den Radar (Ergebnis der letzten Audit-Probe je Baustelle) und legt das Ergebnis einer Audit-Probe ab.',
+       array['master', 'chefin', 'teamleiter', 'qm', 'lnb', 'projektmanager']::text[], array['master']::text[])
+    on conflict (recht) do nothing;
+  end if;
+  if v_erster then
+    insert into public.role_permissions (rolle, permission) values
+      ('administrator',        'sonder.smart_radar'),
+      ('geschaeftsfuehrung',   'sonder.smart_radar'),
+      ('teamleiter',           'sonder.smart_radar'),
+      ('qualitaetsmanagement', 'sonder.smart_radar'),
+      ('ln_manager',           'sonder.smart_radar'),
+      ('projektmanager',       'sonder.smart_radar')
+    on conflict do nothing;
+  end if;
+end
+$do$;
 
 create or replace function public.smart_radar_lage_an()
 returns boolean
@@ -85,11 +115,9 @@ begin
   if not public.smart_radar_lage_an() then
     raise exception 'smart.radar_lage ist aus' using errcode = '42501';
   end if;
-  if ich is null or not exists (
-       select 1 from public.profiles p
-        where p.id = ich and coalesce(p.aktiv, false)
-          and public.rolle_aus_drole(p.role, p.drole)::text in
-              ('administrator', 'geschaeftsfuehrung', 'teamleiter', 'qualitaetsmanagement', 'ln_manager', 'projektmanager')) then
+  if ich is null
+     or not exists (select 1 from public.profiles p where p.id = ich and coalesce(p.aktiv, false))
+     or not public.hat_recht('sonder.smart_radar') then
     raise exception 'Keine Berechtigung' using errcode = '42501';
   end if;
   return ich;
