@@ -26,9 +26,9 @@ describe("T29 · retirer la Sollbesetzung se défait", () => {
   });
 
   it("③ le bandeau, le procès verbal et le toast final connaissent le retrait", () => {
-    expect(APP).toContain('<span>{dupZurueck.was==="soll"?"🗑 "+tt("Sollbesetzung entfernt."):');
-    expect(APP).toContain('aktion:u.was==="soll"?"sollbesetzung_entfernt_zurueck":');
-    expect(APP).toContain('toast(u.was==="soll"?tt("Sollbesetzung wiederhergestellt"):');
+    expect(APP).toContain(':dupZurueck.was==="soll"?"🗑 "+tt("Sollbesetzung entfernt."):');
+    expect(APP).toContain(':u.was==="soll"?"sollbesetzung_entfernt_zurueck":');
+    expect(APP).toContain(':u.was==="soll"?tt("Sollbesetzung wiederhergestellt"):');
   });
 
   it("④ aucune porte neuve, aucun DELETE : l'annulation est celle de la duplication", () => {
