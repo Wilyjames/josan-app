@@ -1,57 +1,64 @@
-# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 16:29Z)
+# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 17:02Z)
 
 Prod : coord/train-ecrans-5 @c502a3e5b3
 
 ## Têtes poussées des branches m3/* (les plus récentes d'abord)
 | branche | tête | dernier push | devant/derrière prod | dernier commit |
 |---|---|---|---|---|
-| m3/uebergabe-1112 | 6c3a2dc4f5 | 32 minutes ago | 34/298 | passation : partie automatique régénérée 15:56Z (suivi M2.josan-f5) |
+| m3/ln-ordre-1112 | 5c3e5ab76b | 4 minutes ago | 5/0 | ln-ordre : KONZEPT + RESUME (phase 1 terminée) |
+| m3/uebergabe-1112 | f702ead868 | 33 minutes ago | 35/298 | passation : partie automatique régénérée 16:29Z (suivi M2.josan-f5) |
 | m3/css-contraste-1112 | 51538eaeb1 | 4 hours ago | 55/279 | css-contraste : RAPPORT — POINT D'ARRÊT 12:56Z, RENDU WAGON 35 envoyé |
 | m3/css-glocke-1112 | 0510cea356 | 4 hours ago | 11/284 | Merge prod ed7fbec01e (coord/train-ecrans-5) dans m3/css-glocke-1112 — W10 au 35 |
-| m3/perf-w1-verlauf-1112 | 2331a52873 | 4 hours ago | 3/294 | merge prod 5c0d490e0d (hotfix icône) dans m3/perf-w1-verlauf-1112 |
-| m3/css-var-1112 | 36b3475d66 | 5 hours ago | 3/298 | w12-var suite (M2.fautes-app pour M3, ordre de M2) : verbunden.css.txt suit styles.js —  |
+| m3/perf-w1-verlauf-1112 | 2331a52873 | 5 hours ago | 3/294 | merge prod 5c0d490e0d (hotfix icône) dans m3/perf-w1-verlauf-1112 |
+| m3/css-var-1112 | 36b3475d66 | 6 hours ago | 3/298 | w12-var suite (M2.fautes-app pour M3, ordre de M2) : verbunden.css.txt suit styles.js —  |
 | m3/audit-admin-1111 | d51e569a54 | 6 hours ago | 27/433 | m3-audit-admin : POINT D'ARRÊT FINAL (reprise M2) — fini ; portes rejouées sans naviga |
-| m3/css-chat-cls-1112 | 514ed28e4c | 6 hours ago | 5/298 | W11 CLOS (M2 pour M3) : non reproduit, outil corrigé (messen.js @307c3bc25b) ; gardiens v |
-| m3/css-balayage-1111 | 307c3bc25b | 6 hours ago | 64/733 | W11 (M2 pour M3) : critère sticky-transparent de la sonde — ne compte que le texte PEIN |
-| m3/has-invalidation-1111 | 9663e8b8bb | 6 hours ago | 20/295 | m3/has-invalidation : fusion de la prod @41e9dfc9f7 (merge) — suivi M2.josan-f5 |
-| m3/perf-mesure-1111 | d531286e63 | 6 hours ago | 80/433 | POINT D'ARRÊT 10:10Z : état des attentes (itcr, W1/W2, perf-double) |
-| m3/perf-team-rendu-1112 | 438012487e | 6 hours ago | 2/295 | perf-team-rendu : lecteurs 0 rouge (78 fichiers + 9 bancs navigateur sous piège, N=0) ; m |
-| m3/css-cibles-app-1111 | 8745375851 | 6 hours ago | 0/32 | Merge origin/a/train34-1112 @b783ba00da dans m3/css-cibles-app-1111 |
-| m3/css-styles-1111 | 161e8dbc82 | 6 hours ago | 0/32 | Merge origin/a/train34-1112 @b783ba00da dans m3/css-styles-1111 |
-| m3/audit-buero-1111 | 573ca2b0a1 | 6 hours ago | 11/433 | audit buero : masquage final @62a25082af, resume identique au bit (1420 cases, 1418/1420,  |
-| m3/css-postfach-sombre-1112 | fee73911f7 | 7 hours ago | 0/293 | css-postfach-sombre : lecteur statique (aucune couleur en ligne hors variable de theme, ch |
-| m3/css-navfaden-1112 | f14222bbc0 | 7 hours ago | 8/298 | W8-navfaden : RAPPORT — section 12, reprise par audit-dispo |
+| m3/css-chat-cls-1112 | 514ed28e4c | 7 hours ago | 5/298 | W11 CLOS (M2 pour M3) : non reproduit, outil corrigé (messen.js @307c3bc25b) ; gardiens v |
+| m3/css-balayage-1111 | 307c3bc25b | 7 hours ago | 64/733 | W11 (M2 pour M3) : critère sticky-transparent de la sonde — ne compte que le texte PEIN |
+| m3/has-invalidation-1111 | 9663e8b8bb | 7 hours ago | 20/295 | m3/has-invalidation : fusion de la prod @41e9dfc9f7 (merge) — suivi M2.josan-f5 |
+| m3/perf-mesure-1111 | d531286e63 | 7 hours ago | 80/433 | POINT D'ARRÊT 10:10Z : état des attentes (itcr, W1/W2, perf-double) |
+| m3/perf-team-rendu-1112 | 438012487e | 7 hours ago | 2/295 | perf-team-rendu : lecteurs 0 rouge (78 fichiers + 9 bancs navigateur sous piège, N=0) ; m |
+| m3/css-cibles-app-1111 | 8745375851 | 7 hours ago | 0/32 | Merge origin/a/train34-1112 @b783ba00da dans m3/css-cibles-app-1111 |
+| m3/css-styles-1111 | 161e8dbc82 | 7 hours ago | 0/32 | Merge origin/a/train34-1112 @b783ba00da dans m3/css-styles-1111 |
+| m3/audit-buero-1111 | 573ca2b0a1 | 7 hours ago | 11/433 | audit buero : masquage final @62a25082af, resume identique au bit (1420 cases, 1418/1420,  |
+| m3/css-postfach-sombre-1112 | fee73911f7 | 8 hours ago | 0/293 | css-postfach-sombre : lecteur statique (aucune couleur en ligne hors variable de theme, ch |
+| m3/css-navfaden-1112 | f14222bbc0 | 8 hours ago | 8/298 | W8-navfaden : RAPPORT — section 12, reprise par audit-dispo |
 | m3/h-css-postfach-1112 | bb1434959b | 8 hours ago | 0/295 | h-css-postfach : ecart au concept tranche par chef-css — le libelle « Postfach » bascu |
 | m3/t34-1112 | b29f0999cc | 8 hours ago | 6/301 | T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine) |
 | m3/t45-1112 | d39ff0aa8f | 8 hours ago | 5/301 | T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un |
-| m3/t33-1112 | 96f8797043 | 8 hours ago | 4/298 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
-| m3/t46-1112 | a56d1a588f | 8 hours ago | 4/298 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
-| m3/audit-dispo-1111 | 19917a1a6e | 8 hours ago | 19/433 | audit-dispo : correction — rm -rf dist passe finalement, et dist revient en cours de ses |
-| m3/audit-ma-1111 | a608311bd3 | 8 hours ago | 14/433 | m3-audit-ma : masquage refondu @2bdbb4f645 rejoue sans navigateur — porte-deux-regimes 1 |
-| m3/t27-1112 | 80b2064f98 | 8 hours ago | 7/298 | T27 : POINT D'ARRET — tete a jour, fichiers pris |
-| m3/audit-gf-1111 | 19cfa7d3f5 | 8 hours ago | 11/433 | M3.audit-gf : passe complete refaite avec la sonde corrigee — 2920/2920 cases, 0 erreur, |
-| m3/css-fuhrpark-kw-1111 | cb223dcf32 | 8 hours ago | 1/292 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-fuhrpark-kw-1111 |
-| m3/css-cibles-2-1111 | f112ce1c71 | 8 hours ago | 1/287 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-cibles-2-1111 |
-| m3/css-divers-2-1111 | 67003bf473 | 8 hours ago | 1/294 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-divers-2-1111 |
-| m3/t35-1112 | 4afafe2a99 | 8 hours ago | 4/298 | merge 33b prod @ed6b4c7ad0 |
-| m3/t39-1112 | ec55cdbe01 | 8 hours ago | 4/298 | merge 33b prod @ed6b4c7ad0 |
-| m3/t28-1112 | aaec781365 | 8 hours ago | 11/298 | WIP T28 : prod 33b fusionnée, POINT D'ARRÊT à jour |
-| m3/sondes-garde-1111 | 64ef023690 | 8 hours ago | 0/258 | Merge commit 'ed6b4c7ad0' into m3/sondes-garde-1111 |
+| m3/t33-1112 | 96f8797043 | 9 hours ago | 4/298 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
+| m3/t46-1112 | a56d1a588f | 9 hours ago | 4/298 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
+| m3/audit-dispo-1111 | 19917a1a6e | 9 hours ago | 19/433 | audit-dispo : correction — rm -rf dist passe finalement, et dist revient en cours de ses |
+| m3/audit-ma-1111 | a608311bd3 | 9 hours ago | 14/433 | m3-audit-ma : masquage refondu @2bdbb4f645 rejoue sans navigateur — porte-deux-regimes 1 |
+| m3/t27-1112 | 80b2064f98 | 9 hours ago | 7/298 | T27 : POINT D'ARRET — tete a jour, fichiers pris |
+| m3/audit-gf-1111 | 19cfa7d3f5 | 9 hours ago | 11/433 | M3.audit-gf : passe complete refaite avec la sonde corrigee — 2920/2920 cases, 0 erreur, |
+| m3/css-fuhrpark-kw-1111 | cb223dcf32 | 9 hours ago | 1/292 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-fuhrpark-kw-1111 |
+| m3/css-cibles-2-1111 | f112ce1c71 | 9 hours ago | 1/287 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-cibles-2-1111 |
+| m3/css-divers-2-1111 | 67003bf473 | 9 hours ago | 1/294 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-divers-2-1111 |
+| m3/t35-1112 | 4afafe2a99 | 9 hours ago | 4/298 | merge 33b prod @ed6b4c7ad0 |
+| m3/t39-1112 | ec55cdbe01 | 9 hours ago | 4/298 | merge 33b prod @ed6b4c7ad0 |
+| m3/t28-1112 | aaec781365 | 9 hours ago | 11/298 | WIP T28 : prod 33b fusionnée, POINT D'ARRÊT à jour |
+| m3/sondes-garde-1111 | 64ef023690 | 9 hours ago | 0/258 | Merge commit 'ed6b4c7ad0' into m3/sondes-garde-1111 |
 | m3/perf-double-1111 | d0b2722f29 | 9 hours ago | 10/298 | Merge commit 'ed6b4c7ad0' into m3/perf-double-1111 |
 | m3/perf-rendu-1111 | 581592e6cd | 9 hours ago | 2/291 | Merge commit 'ed6b4c7ad0' into m3/perf-rendu-1111 |
 | m3/perf-plan-1111 | 76e8b59bcc | 9 hours ago | 4/291 | Merge commit 'ed6b4c7ad0' into m3/perf-plan-1111 |
 | m3/perf-team-1111 | 5d85b82050 | 9 hours ago | 0/288 | Merge commit 'ed6b4c7ad0' into m3/perf-team-1111 |
 | m3/t29-1112 | 6f02f1fb4e | 9 hours ago | 4/298 | T29 : POINT D'ARRET a jour apres la fusion de @ed6b4c7ad0 (commande exacte de rejeu, verif |
 | m3/t30-1112 | 73cfbb827f | 9 hours ago | 2/301 | T30 : POINT D ARRET a jour pour la passation (branche poussee, commandes exactes, FAUTE ou |
-| m3/css-planung-1111 | 83f8429924 | 10 hours ago | 0/688 | css-planung : import planungLesbar.css posé sur la ligne d'import existante de PlanKonfli |
-| m3/perf-stamm-1111 | 134cb54a35 | 10 hours ago | 6/433 | stamm-oeffnen : clés PROD bidon au build (règle navigateur …8eg9) |
+| m3/css-planung-1111 | 83f8429924 | 11 hours ago | 0/688 | css-planung : import planungLesbar.css posé sur la ligne d'import existante de PlanKonfli |
+| m3/perf-stamm-1111 | 134cb54a35 | 11 hours ago | 6/433 | stamm-oeffnen : clés PROD bidon au build (règle navigateur …8eg9) |
 | m3/css-cibles-modules-1111 | 9cf262fa10 | 16 hours ago | 9/691 | css-cibles W5b · RAPPORT : contrôles |
-| m3/css-cibles-1111 | b26f00f934 | 16 hours ago | 12/691 | css-cibles W5 · RAPPORT : contrôles, sonde 1347 → 909, prod d191601795 fusionnée |
-| m3/css-ma-1111 | ff23b4da2d | 17 hours ago | 1/691 | FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, p |
-| m3/css-team-1111 | 8af49d0499 | 17 hours ago | 0/691 | W1-team ⑪ : les compteurs de la barre de rubriques (3,03 → 4,99 en clair) |
-| m3/css-divers-1111 | 9e431060ac | 17 hours ago | 0/683 | css-divers W4 G3 · mesuré : ⓘ 3,05 → 6,99 (sombre), catalogue 2,58 → 4,51 (clair)  |
+| m3/css-cibles-1111 | b26f00f934 | 17 hours ago | 12/691 | css-cibles W5 · RAPPORT : contrôles, sonde 1347 → 909, prod d191601795 fusionnée |
+| m3/css-ma-1111 | ff23b4da2d | 18 hours ago | 1/691 | FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, p |
+| m3/css-team-1111 | 8af49d0499 | 18 hours ago | 0/691 | W1-team ⑪ : les compteurs de la barre de rubriques (3,03 → 4,99 en clair) |
+| m3/css-divers-1111 | 9e431060ac | 18 hours ago | 0/683 | css-divers W4 G3 · mesuré : ⓘ 3,05 → 6,99 (sombre), catalogue 2,58 → 4,51 (clair)  |
 
 ## POINT D'ARRÊT de chaque branche (extrait de RAPPORT-*.md à sa tête)
+
+### m3/ln-ordre-1112 — RAPPORT-m3-ln-ordre-1112.md
+## POINT D'ARRÊT
+- fait : inventaire, concept, résumé poussés ; compte rendu envoyé à M3.
+- en cours : rien.
+- prochaine étape : ATTENDRE le OUI du propriétaire (via M3) + le feu vert de M2 (fin du hotfix LN). Puis PHASE 2, wagon W2 (`ln:ordre_reiter`) en premier, depuis la tête fusionnée après hotfix.
 
 ### m3/css-contraste-1112 — RAPPORT-m3-css-contraste-1112.md
 ## POINT D'ARRÊT — REPRISE PAR M2.smart-f3 (12.11.2026, 10:40Z)
