@@ -60,9 +60,14 @@ function gzGroesse(p) { if (GZ.has(p)) return GZ.get(p); let n = 0; try { const 
 if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
   console.error("vite build → " + DIST);
   execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
-    env: { ...process.env, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
+    env: { ...process.env, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank",
+      // M3 (12.11, règle …8eg9) : la machine porte les vraies clés PROD dans son environnement — jamais dans le build du banc.
+      VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bidon", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_ANON_KEY: "bidon" } });
 }
 
+// M3 (12.11) : garde — aucun hôte Supabase réel dans le build servi (sinon on s'arrête, sans afficher l'hôte).
+{ const echt = fs.readdirSync(path.join(DIST, "assets")).filter((f) => f.endsWith(".js")).some((f) => /https:\/\/(?!bank\.)[a-z0-9]+\.supabase\.co/.test(fs.readFileSync(path.join(DIST, "assets", f), "utf8")));
+  if (echt) { console.error("bank : le build porte un hôte Supabase réel — refait avec --neu-bauen (clés bidon) ; arrêt."); process.exit(2); } }
 // --- statischer Server (SPA) ---
 const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".pdf": "application/pdf", ".wasm": "application/wasm" };
 const server = http.createServer((req, res) => {

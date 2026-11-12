@@ -77,3 +77,7 @@ Mesuré, non corrigé (rendu à A) : lohn/nachweis.js:245 137 ms (paie) ; KommVo
 ## POINT D'ARRÊT
 5 wagons rendus à A. Fenêtres archivées : perf-team, perf-stamm, perf-rendu, perf-double. Ouverte en attente : M3.perf-plan (VERDICT FAUTES + BA-07).
 Suite de M3.chef-perf : VERDICTS de A ; à chaque fonte, remesure de l'écran sur l'arbre fusionné (outil de cette branche) et passage des .rouge en .test.
+
+## RÈGLE NAVIGATEUR (M3, 12.11 …8eg9) — appliquée
+Clés Supabase bidon au build (URL/KEY STAGING = bank.supabase.co, PRODUKTION et VITE_SUPABASE_URL = http://127.0.0.1:9 / bidon), toute requête non locale coupée (route → abort, compteur `fremd`), tout WebSocket intercepté (routeWebSocket), et garde : le banc refuse de servir un build qui porte un hôte Supabase réel.
+Constat honnête : les builds du 11.11 (21:52–23:25Z) avaient la vraie URL PROD dans le bundle (prise dans l'environnement de la machine) ; elle n'a jamais servi : l'app tournait sous bank.staging.localhost (config staging = bank.supabase.co), `fremd` = 0 sur les 30 courses, WebSocket interceptés. Builds effacés le 12.11 ~06:15Z. Aucun navigateur lancé par M3.chef-perf ni ses fenêtres après 04:25Z.
