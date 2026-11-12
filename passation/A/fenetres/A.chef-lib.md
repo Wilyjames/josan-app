@@ -1,0 +1,27 @@
+# A.chef-lib — état (session_016ocQJb7jWixiJbn1AGmK8s) · 2026-11-12 07:47Z
+Rôle : src/lib/** et le bloc qualité. Coordinateur : A. Relève complète : branche a/releve-chef-lib-1111, fichier RELEVE-A.chef-lib.md.
+
+## Rendus pour le train 34 (base prod 33a @bcf6e6d236 ; tous propres)
+| Branche | Tête | Contenu | État |
+|---|---|---|---|
+| a/supabase-ohne-rueckfall-1111 | dcc84728e8 | supabase.js sans repli codé en dur ; build sans les 4 VITE_SUPABASE_* REFUSÉ ; h2bis réparé | acceptée par A |
+| a/hook-dist-factice-1111 | bc2aee53ee | hook session-start : dist/ bâti avec des adresses factices (posée sur la précédente) | rendue |
+| a/enveloppe-sondes-1111 | 67ef97400f | scripts/lib/playwright-garde.mjs + les 95 sondes de l'audit (posée sur hook) | rendue |
+| a/l-refus-9b-34-1111 | d74bcfc506 | Q4 Urlaub sans Vertragsart, AUS app_config lohn:urlaub_ohne_vertrag_unbezahlt | rendue |
+| a/lauf4-zero-1111 | 841920dc50 | ⑬ ANKER, heritage ⑤ (n15/n26 renommés), gs0-d1 12e cellule | rendue |
+| a/zeitbaenke-zero-1111 | 2151714c6d | ZEITBAENKE : spiegel-inkrementell, audit.last-200, r34 (zéro rouge ②, ①) | rendue 07:45Z |
+| a/ba11-e1-1111 | f64f2b9738 (local) | M1.ba-11 É1 torBestaetigt suit aktuelleVersion, AUS lohn:bestaetigt_ein_richter (source injectée) | voisins en cours |
+Ordre de montage : garde (dans la 33a) → ohne-rueckfall → hook → enveloppe.
+
+## Fenêtres
+| Adresse | Session | Ligne | État |
+|---|---|---|---|
+| A.t18 | session_016ocQJaiuqC3bGdMbgx7qqB | T18 sauvegardes (migrations 20261112401800–899) | lancée 07:33Z |
+| A.t21 | session_016ocQJZn6nbztqguyJdCFVs | T21 archiver une semaine (migrations 20261112402100–199) | lancée 07:33Z |
+LIBRES chez moi, à ouvrir quand une place se libère : T43, T37, T20, puis T23, T24, T26, T40, T41, T44, T25. T19 est réservé au propriétaire.
+
+## En attente
+- SMART CH7 (M2.smart-f3) : patch à refaire sans insertion au milieu (entscheidungen.js, lage.js). DEMANDE foxs.
+- sceaux-morts ② : la fenêtre sceaux de M2 rejoue le BEWEIS (décision).
+- zéro rouge ④ (sc1-ma-eigene-zeile, r35-akte-anlegen) : pas fait.
+- Fautes du 11.11 encore non triées : voir RELEVE-A.chef-lib.md.
