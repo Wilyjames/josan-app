@@ -8,7 +8,7 @@
 //  prévision (6.1), le retour par exception (6.4) et la cascade Storniert
 //  (6.5) se jouent dans les écrans où le geste a lieu — pas ici.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import VerlustMelden from "./VerlustMelden.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -102,7 +102,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
     // écran la matière du territoire (cartes, chiffres tabulaires, anneau
     // de focus sur les tuiles cliquables) sans toucher au `.kf-lt` que onze
     // autres écrans partagent.
-    <div className="kf-lt mat-lage">
+    <div className="kf-lt mat-lage">{/* H-MAT-VERLUST (12.11) : la perte en tête de Lage — rien sans l'interrupteur */}<VerlustMelden />
       {/* ---------- 6.3 ---------- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📦")}</span>

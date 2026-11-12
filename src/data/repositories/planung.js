@@ -844,7 +844,7 @@ const wocheAblage = {
     // relecture ici : elle avancerait la version lue, et le compare-and-swap
     // du n°428 laisserait une page périmée réécrire la semaine. Sans base,
     // rien n'est daté : on ne sait pas ce qui a changé.
-    const vorher = planBasis(tag);
+    const vorher = planBasis(tag); const arbzgFehler = (_t37Karte() || {})["planung:arbzg_streng"] === "an" ? await (await import("../../lib/arbzgSchreiben.js")).arbzgSchreibTor({ tag, alt: vorher, neu: roh, akteur: verlaufAkteur() }) : null; if (arbzgFehler) throw new Error(arbzgFehler);   // T37 : la porte ArbZG de TOUTE écriture de la semaine (writeWeek, wocheSchreiben), read_from["planung:arbzg_streng"] = "an" ; Standard AUS → ni import ni attente, le dépôt KV garde son temps (src/lib/arbzgSchreiben.js)
     const a = verlaufAkteur();
     const week = kopieTragen(vorher, planStandStempeln(vorher, roh, {   // HOTFIX PLAN SENDEN 07.11 : la copie envoyée ne vient jamais d'un écran — un jour qui ne la porte pas la reprend de la base (planKopie.js)
       jetzt: new Date().toISOString(), von: akteurPerson(a && a.name), ma: !!a && a.rolle === "mitarbeiter", // hotfix 06.11 a) : la saisie du MA ne cache pas sa Schicht
@@ -1552,7 +1552,7 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
 //  aujourd'hui. KASTEN-01 : inchangé (la copie EST la semaine du serveur).
 //  Ajouté EN FIN DE FICHIER : les lignes du haut sont citées par numéro.
 // ============================================================
-import { schreibZeile as _d9SchreibZeile, modusFuer as _d9Modus } from "../backendFlag.js";
+import { schreibZeile as _d9SchreibZeile, modusFuer as _d9Modus, konfigZuletzt as _t37Karte } from "../backendFlag.js";   // T37 : la carte read_from déjà lue, sans lecture ni attente (l.847)
 import { schreibAbsichtMerken as _d9Absicht, versionVergessen as _d9VersionVergessen } from "../../lib/storage.js";
 const _d9KvServer = new Set();
 let _d9TuerFehlt = false;

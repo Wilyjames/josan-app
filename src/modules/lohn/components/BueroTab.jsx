@@ -504,7 +504,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   };
 
   return (
-    <div className="kf-lt"><BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mutiereStammdaten} schreibRechte={schreibRechte} />
+    <div className="kf-lt"><BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mutiereStammdaten} schreibRechte={schreibRechte} urlaubKonto={(abwVwQ.data && abwVwQ.data.urlaubKonto) || null} />{/* 12.11 · le compte Urlaub de la Verwaltung (abwVwQ, l.360 — aucune requête de plus) */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🏢")}</span>
           <span className="sec-t">{tt("BÜRO-STUNDEN")} · {monthLabel(monat)}</span>
