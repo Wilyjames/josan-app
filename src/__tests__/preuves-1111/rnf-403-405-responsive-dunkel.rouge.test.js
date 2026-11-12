@@ -32,7 +32,10 @@ afterAll(async () => { if (W) await W.stoppen(); });
 function messen({ modus, telefon }) {
   const sichtbar = (e) => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false;
     if (r.bottom <= 0 || r.right <= 0 || r.left >= innerWidth) return false;
-    const s = getComputedStyle(e); return s.visibility !== "hidden" && s.display !== "none" && Number(s.opacity) > 0.05; };
+    const s = getComputedStyle(e); if (s.visibility === "hidden" || s.display === "none" || Number(s.opacity) <= 0.05) return false;
+    // 12.11 (reste-non-fait …9m9z) : un texte réservé au lecteur d'écran (clip rect(0 0 0 0), 1×1 px) n'est pas visible : écarté.
+    if ((s.clip && /rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)/.test(s.clip)) || s.clipPath === "inset(50%)" || (r.width <= 1 && r.height <= 1)) return false;
+    return true; };
   const name = (e) => { let s = e.tagName.toLowerCase(); const a = e.getAttribute("data-anker"); if (a) return s + `[data-anker="${a}"]`;
     if (e.id) return s + "#" + e.id; const c = typeof e.className === "string" ? e.className.trim().split(/\s+/).filter(Boolean).slice(0, 2) : [];
     return s + (c.length ? "." + c.join(".") : ""); };
@@ -41,6 +44,14 @@ function messen({ modus, telefon }) {
   if (modus === "403") {
     const d = document.documentElement; const ueber = Math.max(d.scrollWidth, document.body.scrollWidth) - d.clientWidth;
     out.ueberlauf = ueber > 1 ? ueber : 0;
+    // 12.11 (reste-non-fait …9m9z) : quand la page déborde, nommer l'élément le PLUS PROFOND qui dépasse à droite
+    // (right > clientWidth + 1, aucun enfant qui dépasse aussi), avec sa largeur, son right et ses 3 parents.
+    if (out.ueberlauf) {
+      const cw = d.clientWidth; const depasse = (e) => e.getBoundingClientRect().right > cw + 1;
+      const fautifs = [...document.querySelectorAll("body *")].filter((e) => depasse(e) && ![...e.children].some(depasse)).slice(0, 5);
+      out.ueberlaufWer = fautifs.map((e) => { const r = e.getBoundingClientRect(); const eltern = []; for (let x = e.parentElement, i = 0; x && i < 3; x = x.parentElement, i++) eltern.push(name(x));
+        return { el: name(e), breite: Math.round(r.width), right: Math.round(r.right), eltern }; });
+    }
     out.gekappt = [];
     for (const e of document.querySelectorAll("h1,h2,h3,h4,[role=tab],.tab,.tabs button,.side-grp-h,.kopf-titel,th")) {
       if (!sichtbar(e)) continue; const s = getComputedStyle(e);
