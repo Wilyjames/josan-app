@@ -10,7 +10,9 @@ Plus aucun navigateur, aucun vite, aucun vitest, aucun Playwright ne tourne sur 
 `ps -eo pid,args | grep -E "vitest|chrom|vite|playwright" | grep -v grep` → **aucune ligne**, et aucun processus `node` résiduel.
 
 Ce qui est prêt et n'attend que le feu vert :
-1. base d'audit montée (worktree local `@a9909c2fb9` + `PATCH-App.jsx-has-invalidation.diff` appliqué dans l'arbre) ;
+1. base d'audit REMONTÉE sur l'`audit-base.sh` courant (@b3013eee4d) : worktree local **@4fa6c6d13c** + `PATCH-App.jsx-has-invalidation.diff` appliqué dans l'arbre, et la **GARDE NAVIGATEUR @6dfaaf9adb** fusionnée —
+   le script l'exige et le prouve : il écrit `GARDE-OK (6dfaaf9adb ancêtre de 4fa6c6d13c)` et s'arrête sinon.
+   (Mon premier worktree, @a9909c2fb9, n'avait pas la garde : il est détruit, je ne mesurerai pas dedans.) ;
 2. outils partagés **@ee0b24ae22** (tête de `origin/m3/css-balayage-1111`), pris tels quels — abri, sonde, foto, explore, messen, audit-json ;
 3. pilote de modales écrit et vérifié syntaxiquement (§ « Pilote de modales ») ;
 4. liste des écrans, des onglets et des modales candidates établie **depuis le code** (§ « Inventaire »).
@@ -187,7 +189,7 @@ Reçues du chef le 12.11 ; elles ne changent pas la mesure, seulement la lecture
    Appliquée dans `COUCHE()` du pilote, qui retient ensuite le calque le plus **intérieur** portant du texte
    (`.modal-bg` est le voile, `.modal` la fenêtre qu'on veut mesurer).
 
-## Règles communes reçues ensuite (12.11, 06:39–06:42Z)
+## Règles communes reçues ensuite (12.11, 06:39–06:46Z)
 
 4. **Le monde, pas seulement les clés** (abri @ee0b24ae22) : en vite dev, `src/lib/umgebung.js` choisit « produktion »
    sauf `VITE_UMGEBUNG=staging`, et **seul le monde produktion a un repli CUIT vers la prod** (`src/supabase.js`).
@@ -206,6 +208,14 @@ Reçues du chef le 12.11 ; elles ne changent pas la mesure, seulement la lecture
    le fichier écrit et sort en code 4 s'il reste une forme — en n'affichant que deux lettres de chacune, jamais le nom.
 7. **« À VÉRIFIER à l'œil »** (règle de M3.audit-admin) : la colonne du résumé le dit tant qu'aucune photo n'a confirmé
    le défaut. Rien n'est tenu pour confirmé par son seul rang. Essayé à blanc.
+8. **GARDE NAVIGATEUR dans la base d'audit** (`audit-base.sh` @b3013eee4d, feu vert A …dtsn) : la base fusionne
+   maintenant `6dfaaf9adb` en PREMIÈRE tête, et le script **prouve** sa présence (`git merge-base --is-ancestor`)
+   au lieu de la supposer — il s'arrête si elle manque. C'est une TROISIÈME couche, à l'intérieur de
+   `vite.config.js` cette fois : le plugin `banc-ohne-prod` réécrit toute adresse Supabase réelle vers
+   `127.0.0.1:9` en mode serve, `preview` refuse un `dist` réel, et côté Playwright le HTTP et le WebSocket vers
+   `*.supabase.co` sont coupés ET notés (`afterAll` rouge). Elle vient en plus de l'abri, pas à sa place.
+   **J'ai remonté ma base d'audit dessus** dès la réception : @a9909c2fb9 → **@4fa6c6d13c**, `GARDE-OK` écrit par le
+   script. L'ancien worktree est détruit. C'est du git seul : aucun navigateur, aucun vite n'a été lancé pour cela.
 
 ## Pilote de modales (non commité ; son code, intégralement)
 
