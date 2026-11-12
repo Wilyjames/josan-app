@@ -12,10 +12,13 @@ export const BIDON = "http://127.0.0.1:9";
 for (const k of ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_URL"]) process.env[k] = BIDON;
 for (const k of ["VITE_SUPABASE_KEY_PRODUKTION", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_KEY", "VITE_SUPABASE_ANON_KEY"]) process.env[k] = "bidon";
 delete process.env.SUPABASE_ACCESS_TOKEN;
-// 12.11 (M3.audit-gf) : en vite dev, src/lib/umgebung.js choisit « produktion » sauf VITE_UMGEBUNG=staging, et seul le
-// monde produktion a un repli CUIT vers la prod (src/supabase.js:43). On sort donc du monde produktion par construction :
-// le monde staging n'a aucun repli, et sa garde (supabase.js:56) LÈVE si son adresse manque, au lieu de parler à la prod.
-process.env.VITE_UMGEBUNG = "staging";
+// 12.11 06:50Z (constat M3.audit-gf, vérifié src/main.jsx:37 et src/lib/maSchlank.js:41) : NE PAS forcer
+// VITE_UMGEBUNG=staging. En « staging », main.jsx peint un bandeau fixe « STAGING · TEST » (faux sticky-transparent
+// alpha .88 + faux contraste 3,64:1 en clair) sur CHAQUE écran, et MA_SCHLANK_AN passe à true : l'audit mesurerait une
+// autre interface que la prod. On reste dans le monde « produktion » (celui d'un vite dev local, base de tous les
+// relevés), clés bidon forcées ci-dessus ; le garde-fou est weltPruefen, qui lit l'adresse RÉELLEMENT retenue par la
+// page (le repli cuit de supabase.js:43 y apparaîtrait) et vérifie l'absence du bandeau.
+delete process.env.VITE_UMGEBUNG;
 
 /** Arrête le processus (code 3) si vite a lu une vraie adresse Supabase. */
 export function pruefe(server) {
@@ -27,14 +30,19 @@ export function pruefe(server) {
 
 const lokal = (u) => { try { const x = new URL(u); return x.protocol === "data:" || x.protocol === "blob:" || x.hostname === "127.0.0.1" || x.hostname === "localhost"; } catch { return false; } };
 
-/** Après le premier chargement de la page : le monde choisi doit être staging, à 127.0.0.1:9 (marqueur posé exprès par
- *  src/supabase.js, sans clé). Sinon arrêt code 3. Rend le marqueur. */
+/** Après chaque chargement : le monde doit être « produktion » (vite dev local, comme la prod) et parler à
+ *  127.0.0.1:9 (marqueur window.__JOSAN_WELT__ posé par src/supabase.js, sans clé), et AUCUN bandeau de monde de
+ *  test ne doit être peint. Sinon arrêt code 3, avant toute mesure. Trace « monde vérifié : … » une fois. */
+let tracé = false;
 export async function weltPruefen(page) {
   const w = await page.evaluate(() => window.__JOSAN_WELT__ || null).catch(() => null);
-  if (!w || w.umgebung !== "staging" || !String(w.projekt || "").startsWith(BIDON)) {
+  if (!w || w.umgebung !== "produktion" || !String(w.projekt || "").startsWith(BIDON)) {
     console.error("ARRÊT : la page ne parle pas au monde bidon (" + JSON.stringify(w && { umgebung: w.umgebung, local: String(w.projekt || "").startsWith(BIDON) }) + ")");
     process.exit(3);
   }
+  const bandeau = await page.evaluate(() => [...document.querySelectorAll("body > div")].some((e) => getComputedStyle(e).position === "fixed" && /·\s*TEST\s*$/.test((e.textContent || "").trim()))).catch(() => true);
+  if (bandeau) { console.error("ARRÊT : bandeau de monde de test peint — l'audit mesurerait un écran qui n'est pas celui de la prod"); process.exit(3); }
+  if (!tracé) { tracé = true; console.log("monde vérifié : " + w.umgebung + ", projet " + BIDON.replace("http://", "") + ", sans bandeau"); }
   return w;
 }
 
