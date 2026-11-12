@@ -18,7 +18,7 @@ import { frage } from "../../../lib/frage.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; import { baustellenQrAn } from "../baustellenQr.js"; import { QrDoppelte, QrCodeAendern, QrVerlauf } from "./MaterialQrCodes.jsx"; import { bsQrTokenAusText, BS_QR_AUS } from "../baustellenQrLogik.js";   // Meldung 11 : Ausgabe-QR je Baustelle
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
-import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
+import { berlinDatum, berlinZeit, berlinTag } from "../../../lib/dates.js"; import { abschlussRepository } from "../../abschluss/repository.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import ContactActions from "../../../components/ContactActions.jsx";
@@ -31,7 +31,7 @@ import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel,
   matKategorieIcon, materialVorschlaege, positionsTraeger, materialWochenBericht,
   qrEinheiten, etikettenAnzahl, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
-  echtzeitUebersicht, MAT_STATUS, normName, geplanteNamenAuf, fehlgeschlageneKandidaten, uebergabeNochUnterwegs,
+  echtzeitUebersicht, echtzeitHistorie, MAT_STATUS, normName, geplanteNamenAuf, fehlgeschlageneKandidaten, uebergabeNochUnterwegs,
   // 05.09.2026 · S33 (KONF2, 2ᵉ passe) : la condition du chip « 🚪 Empfänger
   // entfernt » vivait en clair ici — elle est devenue une autorité du module,
   // pour qu'un banc mesure CE QUE L'ÉCRAN LIT et non une copie de la règle.
@@ -709,6 +709,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     return { menge: clean(m.text), grund: clean(g.text) };
   };
   const mengeKorrigieren = async (b) => {
+    // BA-05 · VT2609 material-13 : le mois clos se dit AVANT la boîte — même verrou et même phrase que la porte.
+    const monat = berlinTag(b.ts || "").slice(0, 7);
+    if (monat) { let zu = false; try { zu = !!(await abschlussRepository.istGeschlossen(monat)); } catch { zu = false; }
+      if (zu) { toast && toast(tt(`Monat ${monat} ist geschlossen — Menge korrigieren nicht mehr möglich. Erst den Monatsabschluss öffnen.`), "err"); return; } }
     const a = await zahlUndGrund({
       titel: tt("Menge dieser Buchung korrigieren"),
       text: `${artName(b)} · ${b.baustelle || "—"}`,
@@ -868,7 +872,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                 <th>{tt("Standort")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th>
                 <th>{tt("Letzte Bewegung")}</th><th>{tt("Datum")}</th><th>{tt("Status")}</th>
               </tr></thead><tbody>
-                {echtzeit.filter((r) => !echtzeitStatus || r.status === echtzeitStatus).slice(0, 200).map((r, i) => (
+                {((echtzeitStatus === "storniert" || echtzeitStatus === "fehlgeschlagen") ? echtzeitHistorie({ inventar, bewegungen }) : echtzeit).filter((r) => !echtzeitStatus || r.status === echtzeitStatus).slice(0, 200).map((r, i) => ( /* BA-05 · RETEST l.218 : l'histoire annulée, à part */
                   <tr key={i}>
                     <td className="b" data-l={tt("Material")}>📦 {r.material}</td><td className="r tnum" data-l={tt("Menge")}>{r.menge}</td>
                     <td data-l={tt("Standort")}>{r.standort}</td><td data-l={tt("Baustelle")}>{r.baustelle}</td><td data-l={tt("Empfänger")}>{r.empfaenger}</td>

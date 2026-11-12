@@ -1701,6 +1701,25 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [],
   return rows.sort((x, y) => String(y.datum || "").localeCompare(String(x.datum || "")));
 }
 
+/** BA-05 · RETEST-QUEUE l.218 — le filtre de l'Echtzeit propose « storniert » /
+ *  « fehlgeschlagen » (MAT_STATUS) mais `echtzeitUebersicht` ne les produit pas :
+ *  une Ausgabe annulée y était introuvable. Ce sont des lignes d'HISTOIRE, hors
+ *  stock (ce qui est rentré est déjà au Lager par la contre-écriture) : elles
+ *  vivent ICI, à part, pour que la somme de l'aperçu reste « draußen » (R11 a6). */
+export function echtzeitHistorie({ inventar = [], bewegungen = [] } = {}) {
+  const artName = new Map((inventar || []).map((a) => [a && a.id, a && a.name]));
+  const rows = [];
+  for (const b of bewegungen || []) {
+    if (!b || b.typ !== "ausgabe" || !(b.storniert || b.fehlgeschlagen)) continue;
+    rows.push({ material: artName.get(b.artikelId) || b.artikelId || "—", menge: mengeZahl(b.menge) || 0,
+      standort: clean(b.baustelle) || "—", baustelle: clean(b.baustelle) || "—", empfaenger: clean(b.empfaenger) || "—",
+      letzteBewegung: "Ausgabe" + (b.uebergabeArt === "depot" ? " (Depot)" : ""),
+      datum: b.storniertTs || b.fehlgeschlagenTs || b.ts || null,
+      status: b.storniert ? "storniert" : "fehlgeschlagen", historisch: true });
+  }
+  return rows.sort((x, y) => String(y.datum || "").localeCompare(String(x.datum || "")));
+}
+
 /** Bereits zur Prüfung eingereichte, aber noch nicht freigegebene Rückgabemenge. */
 export function offeneRueckgabeMenge(rueckgaben = [], { artikelId, baustelle, maId, maName } = {}) {
   const n = clean(maName).toLowerCase();
