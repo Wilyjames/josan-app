@@ -12,6 +12,7 @@
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
 import { mengeZahl } from "./logic.js";
+import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { einheitFamilie, einheitWort } from "./materialName.js";   // §17.24 : la table des familles, une seule autorité
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -215,14 +216,17 @@ export function wiederverwendung(bedarf = {}, umfeld = {}) {
   // `benutzt === false` = quelqu'un a CONSTATÉ que rien n'a servi. Un champ
   // absent ne le prouve pas : on ne le compte pas comme une occasion sûre.
   const unbenutzt = (v) => v.lage === "geliefert" && v.benutzt === false;
+  // BA-05 · VT2609 material-7 — DÉCISION M1 (12.11.2026, option A) : « Team » = la MÊME BAUSTELLE que le
+  // besoin (`bedarf.baustelle`), définition simple. Un `team` posé par l'appelant reste lu tel quel.
+  const imTeam = (v) => !!v.team || (!!clean(b.baustelle) && norm(v.baustelle) === norm(b.baustelle));
   const rang = (v) => {
-    if (v.team) return 0;                       // déjà dans les mains de l'équipe
+    if (imTeam(v)) return 0;                    // déjà dans les mains de l'équipe (même Baustelle)
     if (v.storniert) return 1;                  // libéré par une annulation
     if (v.lage === "zurueck") return 2;         // en retour
     if (unbenutzt(v)) return 3;                 // sorti et constaté non utilisé
     return 4;                                   // sur un chantier voisin
   };
-  const grund = (v) => v.team ? "bereits beim Team"
+  const grund = (v) => imTeam(v) ? "bereits beim Team"
     : v.storniert ? "durch Stornierung frei geworden"
       : v.lage === "zurueck" ? "in Rückgabe"
         : unbenutzt(v) ? "ausgegeben, aber unbenutzt"
@@ -367,6 +371,25 @@ export function stornoKaskade(positionen = []) {
 // ============================================================
 //  6.6 L'ANALYSE — ce que le matériel coûte pour rien
 // ============================================================
+/**
+ * BA-05 · VT2609 material-6 — LA CONSOMMATION DES 30 DERNIERS JOURS, par article.
+ * `materialAnalyse` lit `bestand[].verbrauch30` ; la fiche du catalogue ne le
+ * porte jamais, donc le volet Überbestand ne se déclenchait pas. Source : le
+ * tiroir `verbrauch` du magasin, lignes non stornierten, jour Berlin de la
+ * Schicht (sinon `ts`), fenêtre [heute − 30, heute]. Map artikelId → menge.
+ */
+export function verbrauch30Je(verbrauch = [], { heute = berlinTag(new Date()) } = {}) {
+  const ab = berlinTagPlus(heute, -30);
+  const out = new Map();
+  for (const v of verbrauch || []) {
+    if (!v || v.storniert === true || !v.artikelId) continue;
+    const tag = String((v.schicht && v.schicht.tag) || (v.ts ? berlinTag(new Date(v.ts)) : "")).slice(0, 10);
+    if (!tag || tag < ab || tag > heute) continue;
+    out.set(v.artikelId, R2((out.get(v.artikelId) || 0) + (mengeZahl(v.menge) || 0)));
+  }
+  return out;
+}
+
 /**
  * « Pertes par Baustelle, dommages, articles rares, surstock, immobilisé,
  * réutilisation possible. » Chaque constat porte son chiffre ; sans

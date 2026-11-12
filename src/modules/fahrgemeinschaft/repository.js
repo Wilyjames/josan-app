@@ -8,14 +8,14 @@ import { sGet, sSet, seriellesRepository, KOLLISION_MELDUNG } from "../../lib/st
 import { torWache } from "../../lib/torwache.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
-import { logEreignis } from "../../lib/verlauf.js";
-import { berlinTag } from "../../lib/dates.js";
-import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm, sitzplaetze, ueberbelegt, plaetzeVorgabe, belegungsFehler } from "./logic.js";
+import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+import { berlinTag, berlinTagPlus, berlinTeile } from "../../lib/dates.js";
+import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm, sitzplaetze, ueberbelegt, plaetzeVorgabe, belegungsFehler, fgAlsFahrten } from "./logic.js";
 // La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
 // VT10F-G4-001 (10.09.2026) — le droit AVANT le magasin, comme chez Fuhrpark
 // (`fuhrparkRechtFehler`) et Kraftstoff (`entscheidungsRechtFehler`).
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { schalterAn } from "../../data/backendFlag.js";
 // 04.09.2026, constructeur R6 — le verrou du mois clos (audit
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG, § « LE MOIS CLOS » : 1 domaine sur 26 le
 // consultait). Une Fahrgemeinschaft d'un mois PAYÉ ne se rejuge plus en
@@ -105,7 +105,7 @@ function fahrgemeinschaftRechtFehler(rolle, schreibRechte) {
   if (rolle == null || String(rolle).trim() === "") return null;
   return darfSchreiben("fahrgemeinschaft", clean(rolle), schreibRechte) ? null
     : "Kein Schreibrecht „Fahrgemeinschaft“ — die Freigabe wurde entzogen";
-}
+} export const FG_REGISTER_RECHT_SCHALTER = "fahrgemeinschaft_register_recht"; function registerRechtPruefen(rolle, schreibRechte) { let an = false; try { an = schalterAn(FG_REGISTER_RECHT_SCHALTER); } catch { an = false; } const ak = verlaufAkteur() || {}; const rf = an ? fahrgemeinschaftRechtFehler(clean(rolle) || ak.drole || null, schreibRechte ?? schreibRechteAktuell()) : null; if (rf) throw new Error(rf); } function berlinMinute(x) { const t = berlinTeile(x); if (!t) return String(x || "").slice(0, 16).replace("T", " "); const z = (n) => String(n).padStart(2, "0"); return `${t.jahr}-${z(t.monat)}-${z(t.tag)} ${z(t.stunde)}:${z(t.minute)}`; }   // BA-05 · AB2-3 (VT2609) : le registre §23b (bestaetigen/ablehnen/statusSetzen) garde le droit, DERRIÈRE l'interrupteur AUS ; fiche docs/schalter/fahrgemeinschaft-register-recht.md
 
 const _roh = {
   async liste() {
@@ -290,7 +290,7 @@ const _roh = {
     // n°321 : « est-il déjà assis ? » est une question d'identité. Répondre
     // « non » à l'octet près, c'est l'asseoir deux fois et manger une place.
     const schon = (f.mitfahrer || []).some((m) => (maId && m.maId === maId) || (name && gleicherName(m.name, name)));
-    if (schon) throw new Error("Sitzt schon in diesem Auto."); einsteigenPruefen(alt, f, { maId, name }); // 27.10.2026 · audit FG n°10
+    if (schon) throw new Error("Sitzt schon in diesem Auto."); einsteigenPruefen([...alt, ...fgAlsFahrten(((await sGet(FAHRGN_KEY, {})) || {}).fahrgemeinschaften, f.datum).filter((x) => !((x.fahrerId && x.fahrerId === f.fahrerId) || (clean(x.fahrerName) && gleicherName(x.fahrerName, f.fahrerName))))], f, { maId, name }); // 27.10.2026 · audit FG n°10 ; BA-05 · G-01 : la FG confirmée du jour compte aussi (sauf celle du MÊME conducteur : c'est la même voiture)
     // 17.09.2026 (Gate Sweep ④) — monter dans une voiture d'un mois clos
     // changerait le partage des frais d'un mois déjà payé.
     await monatSperrePruefen(f.datum, "Einsteigen");
@@ -622,8 +622,8 @@ const invalidiereAlles = () => {
  *  Le point de rencontre : le Treffpunkt choisi, sinon l'Unterkunft. */
 function mitfahrTextFuer(fg) {
   const treff = clean(fg.treffpunkt) || clean(fg.unterkunftName) || "";
-  return `${fg.baustelle} am ${tagDe(fg.datum)}`
-    + (fg.abfahrtZeit ? ` · Abfahrt ${fg.abfahrtZeit}` : fg.uhrzeit ? ` · Beginn ${fg.uhrzeit}` : "")
+  const vorher = +fg.abfahrtTageVorher > 0 ? +fg.abfahrtTageVorher : 0, abTag = vorher && fg.abfahrtZeit ? berlinTagPlus(fg.datum, -vorher) : ""; return `${fg.baustelle} am ${tagDe(fg.datum)}`   // BA-05 · G-02 : départ LA VEILLE dit avec son jour
+    + (fg.abfahrtZeit ? ` · Abfahrt ${fg.abfahrtZeit}` + (abTag ? ` am ${tagDe(abTag)} (${vorher > 1 ? vorher + " Tage vorher" : "Vortag"})` : "") : fg.uhrzeit ? ` · Beginn ${fg.uhrzeit}` : "")
     + (treff ? ` · Treffpunkt: ${treff}` : "")
     + (fg.kennzeichen ? ` · Fahrzeug ${fg.kennzeichen}` : "");
 }
@@ -775,9 +775,9 @@ const _fahrgemeinschaften = {
   /** Valider un Vorschlag (ou une FG saisie à la main) — Einsatzleiter,
    *  Fuhrpark, Teamleiter, Administrator (§11 ; le rôle est contrôlé par
    *  l'écran). Le Treffpunkt remplace les adresses privées (§12). */
-  async bestaetigen(daten, akteur) {
+  async bestaetigen(daten, akteur) { registerRechtPruefen(daten && daten.rolle, daten && daten.schreibRechte);
     const fg = { ...daten };
-    delete fg.fahrzeuge; delete fg.pruefung;
+    delete fg.fahrzeuge; delete fg.pruefung; delete fg.rolle; delete fg.schreibRechte;
     const fehler = fgFehler(fg);
     if (fehler) throw new Error(fehler);
     // §4 : les Schichten non confirmées font des SIMULATIONS — jamais
@@ -840,7 +840,7 @@ const _fahrgemeinschaften = {
   },
 
   /** Refuser — le MOTIF est Pflicht (règle 18 : documenté). */
-  async ablehnen(daten, grund, akteur) {
+  async ablehnen(daten, grund, akteur) { registerRechtPruefen(daten && daten.rolle, daten && daten.schreibRechte);
     if (!clean(grund)) throw new Error("Grund der Ablehnung ist Pflicht.");
     const alt = await _fahrgemeinschaften.liste();
     // 17.09.2026 (Gate Sweep ⑦) — un refus déjà posé sur le même Vorschlag ne
@@ -1183,7 +1183,7 @@ const _fahrgemeinschaften = {
 
   /** §11/§15 — statut à la main : Problem (à clarifier) ou Beendet
    *  (Schicht/période passée). Beendet garde la ligne — l'histoire. */
-  async statusSetzen(id, status, akteur, grund) {
+  async statusSetzen(id, status, akteur, grund, { rolle = null, schreibRechte = null } = {}) { registerRechtPruefen(rolle, schreibRechte);
     if (!["Problem", "Beendet", "Änderung erforderlich", "Bestätigt"].includes(status))
       throw new Error("Unbekannter Status.");
     const alt = await _fahrgemeinschaften.liste();
@@ -1308,7 +1308,7 @@ const _fahrgemeinschaften = {
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "empfang_zurueckgezogen",
       akteur, grund: clean(grund), ref: id,
-      vorher: `zugesagt am ${String(bisher).slice(0, 16).replace("T", " ")}`,
+      vorher: `zugesagt am ${berlinMinute(bisher)}`,   // BA-05 · G-07a : l'heure de Berlin, pas l'UTC
       nachher: "keine Zusage",
       details: { wer: name || maId, datum: fg.datum, baustelle: fg.baustelle } });
     invalidiereAlles();
@@ -1332,7 +1332,7 @@ const _fahrgemeinschaften = {
     if (!clean(grund)) throw new Error("Grund ist Pflicht — eine Absage wird nie stumm ausgesprochen.");
     const alt = await _fahrgemeinschaften.liste();
     const fg = alt.find((x) => x.id === id);
-    if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
+    if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden."); if (fg.status === "Beendet") throw new Error("Diese Fahrgemeinschaft ist bereits beendet — eine Absage ist nicht mehr nötig.");   // BA-05 · G-06 : une FG dissoute ne redevient pas « Problem »
     const wer = maId || norm2(name);
     if (!wer) throw new Error("Wer sagt ab?");
     // ============================================================

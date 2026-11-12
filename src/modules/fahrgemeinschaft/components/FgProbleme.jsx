@@ -3,7 +3,7 @@
 //  indisponible, capacité, adresse incorrecte, refus, passager sans
 //  solution — chaque cas ouvert jusqu'à une DÉCISION humaine, tracée.
 // ============================================================
-import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useState } from "react"; import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { fgProblemRepository } from "../repository.js"; import { tagDe } from "../fgTueren1111.js";   // rev 11.11 : la date lue en allemand
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
@@ -25,6 +25,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
   const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte);
   const offen = probleme.filter((p) => p.status === "offen");
   const geklaert = probleme.filter((p) => p.status !== "offen");
+  const [alleGeklaert, setAlleGeklaert] = useState(false);   // BA-05 · VT2609 AB2-6 : au-delà des 8 derniers, un cas clarifié reste réouvrable
   const fgVon = (id) => fahrgemeinschaften.find((f) => f.id === id);
 
   const klaeren = async (p) => {
@@ -98,7 +99,8 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
               maison a sa graphie nommée pour « rangé, encore lisible » —
               `.drow.dim`. Et le jeton ne portait qu'un « ✓ » de 12 px : la
               colonne d'état changeait de largeur d'une liste à l'autre. */}
-          {geklaert.slice(-8).reverse().map((p) => (
+          {geklaert.length > 8 && <button className="linkbtn no-print" data-anker="fg-problem-alle-geklaert" onClick={() => setAlleGeklaert((x) => !x)}>{alleGeklaert ? tt("nur die letzten 8 zeigen") : `${tt("alle geklärten Fälle zeigen")} (${geklaert.length})`}</button>}
+          {(alleGeklaert ? geklaert : geklaert.slice(-8)).slice().reverse().map((p) => (
             <div key={p.id} className="drow dim">
               <span className="w150 dchip"><span className="wchip green">✓ {tt("Geklärt")}</span></span>
               <span className="grow">{p.text}</span>

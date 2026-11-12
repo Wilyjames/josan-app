@@ -12,6 +12,7 @@ import { useMemo, useState } from "react"; import { secIkone } from "../../gemei
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import {
   MAT_LAGE, LAGE_WORT, lageVon, bestandsLage, wiederverwendung, materialAnalyse,
 } from "../bestandslage.js";
@@ -29,8 +30,13 @@ const LAGE_FARBE = {
  * `bestand` : le stock du Lager — [{ artikelId, name, menge, minMenge?,
  * verbrauch30? }].
  */
-export default function MaterialLage({ positionen = [], bestand = [] }) {
+// BA-05 · VT2609 material-7 — DÉCISION M1 (12.11.2026, option A) : `freigeworden` = les positions LIBÉRÉES
+// par une annulation (ne pèsent ni sur la Lage ni sur l'analyse, seulement sur le réemploi) ; « Team » = la
+// Baustelle choisie ici (« für Baustelle »). Le branchement de `freigeworden` est dans App.jsx (FAUTE à A).
+export default function MaterialLage({ positionen = [], bestand = [], freigeworden = [] }) {
   const [suche, setSuche] = useState("");
+  const [zielBs, setZielBs] = useState("");
+  const baustellen = useMemo(() => [...new Set([...positionen, ...freigeworden].map((p) => clean(p && p.baustelle)).filter(Boolean))].sort(), [positionen, freigeworden]);
 
   const lage = useMemo(() => bestandsLage([
     // §17.24 : l'unité voyage avec la quantité, des deux côtés — sinon le juge
@@ -92,9 +98,10 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
       .find((a) => clean(a.name).toLowerCase().includes(n.toLowerCase()));
     if (!treffer) return null;
     return { name: treffer.name, einheit: clean(treffer.einheit) || "", ...wiederverwendung(
-      { artikelId: treffer.artikelId, name: treffer.name, menge: 9999 },
-      { vorhanden: positionen.map((p) => ({ ...p, lage: p.lage || lageVon(p.status) })) }) };
-  }, [suche, positionen, bestand]);
+      { artikelId: treffer.artikelId, name: treffer.name, menge: 9999, baustelle: zielBs },
+      { vorhanden: [...positionen.map((p) => ({ ...p, lage: p.lage || lageVon(p.status), benutzt: p.benutzt })),
+        ...freigeworden.map((p) => ({ ...p, lage: p.lage || "verfuegbar", storniert: true }))] }) };   // team (même Baustelle) · storniert · benutzt
+  }, [suche, positionen, bestand, freigeworden, zielBs]);
 
   return (
     // 05.09.2026, ronde PREMIUM — `mat-lage` n'ajoute aucun texte et ne
@@ -138,6 +145,11 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
           <label className="lbl" style={{ marginTop: 8 }}>{tt("Artikel suchen")}
             <input className="inp search" value={suche}
               placeholder={tt("Artikel suchen …")} onChange={(e) => setSuche(e.target.value)} /></label>
+          {baustellen.length > 0 && <label className="lbl" style={{ marginTop: 8 }}>{tt("Für Baustelle")}
+            <JosanWahl className="inp" data-anker="material-lage-ziel-baustelle" value={zielBs} onChange={(e) => setZielBs(e.target.value)}>
+              <option value="">{tt("— keine bestimmte —")}</option>
+              {baustellen.map((x) => <option key={x} value={x}>{x}</option>)}
+            </JosanWahl></label>}
           {wieder && (
             <div className="kf-liste" style={{ marginTop: 10 }}>
               {!wieder.quellen.length && (
