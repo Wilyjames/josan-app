@@ -112,3 +112,13 @@
 - Garde /rest/v1/ (voie a, app_config exclu) : PATCH prêt @53343547f7, part après 431220.
 - ICÔNE : aucune décision finale ; le propriétaire veut du SÉRIEUX (pas ludique). Rien en prod sans son signal.
 - Libres : smart-f4, t-urgent (attend A.mig 431130). fautes-app → tl-l-02 (frische).
+
+## Photo 14:02Z (M2)
+PROD : coord/train-ecrans-5 @ed7fbec01e (index-DLftt0Ln.js). err24 1 h : seul le 42501 « notifications » connu reste (correctif m2/rest-ohne-sitzung-ed7-1112 @89f7e4a078, au 35).
+INTERRUPTEURS EIN depuis l'express : zeitbefund:ist_glocke_rueckwirkend_sammeln=an (13:07Z ; push vérifié, 6/6 envoyées). kasten_kraftstoff_betrag=ein (déjà, staging + prod).
+EN ATTENTE : Sipo (preuve 21 profils, chef-profils-2) ; lot A 7 clés (sondes et surveillance @6aab147327) ; paire Kraftstoff maske (fiche @62f5545a98, décision (b)).
+TRAIN 34 : PRÉ-GO @c502a3e5b3, OUI A.mig ; suite entière en cours ; GO définitif → AskUserQuestion → pose.
+TRAIN 35 (file de chef-train-a) : smart union + verw-c, 420400 v2 OUI, garde /rest/v1/ @89f7e4a078, kopfzahl, 441 menu, m3t2, off-l-03 p2, p046, ba-14, ba-16, T51, conf2, ext03. NE PARTENT PAS : FuelSec/KraftstoffView (réserve), wm-tage-leiste (défaut inexistant), T18 (attend OUI A.mig v3 + question main/planificateur), T25 (v3 avec confirmation).
+DÉCISIONS DU PROPRIÉTAIRE 13:50–14:10Z : ln-02 OUI, ln-07 OUI, pd-05 retirer, pd-08a garder, T25 confirmation, G20 ajout (DECISIONS.md).
+NOMS : outil noms-ersetzen (m2/noms-1112), OUI étape 1 sous 3 conditions, dernier wagon du 35.
+PROCHAINE MI-SYNCHRO : 14:27Z.
