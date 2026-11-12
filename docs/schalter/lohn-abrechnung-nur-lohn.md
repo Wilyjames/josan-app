@@ -61,6 +61,11 @@ select public.lohn_abrechnung_nur_lohn_an() as an,
 Ensuite : `err24.mjs production 0.3` après 15 min ; des 42501 sur `state:zeitbefunde` ne sont attendus que pour un
 décompte écrit hors app sans le droit.
 
+Charge (remarque chef-serveur-2) : sous AN, pour un compte SANS le droit, chaque écriture de `state:zeitbefunde`
+parcourt les deux documents (jsonb_each) puis 2 fois chaque fiche changée : coût proportionnel à la taille de la clé.
+Avant l'allumage en prod : mesurer en staging sur une copie de taille réelle ; après : surveiller la fonction
+`zeitbefund_abrechnung_nur_lohn_garde` dans pg_stat_user_functions. Sous AUS et pour les comptes avec le droit : aucun parcours.
+
 ## Retour (immédiat si écart)
 ```sql
 update public.app_config set value = value - 'lohn:abrechnung_nur_lohn' where key = 'read_from';
