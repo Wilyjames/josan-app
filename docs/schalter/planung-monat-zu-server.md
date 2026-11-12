@@ -12,6 +12,9 @@ Le mois clos (Abschluss « geschlossen ») n'était fermé que dans l'écran (`A
 - Réouverture officielle (Abschluss « wieder öffnen ») : le mois n'est plus clos → l'écriture passe.
 - L'écran (`src/data/repositories/planung.js`) affiche la phrase du serveur, qui nomme le mois, et ne rejoue pas ce refus.
 
+## Droit retiré
+Aucun droit nommé ne change. Un geste est retiré à tout compte qui écrit le plan (`plan.write` et les profils « une colonne ») : changer un jour d'un mois clos HORS des chemins de l'app (REST, client ancien, rejeu hors ligne, client resté ouvert sur une semaine archivée). L'écran refusait déjà ce geste. La réouverture officielle du mois le rend.
+
 ## Avant de basculer (lecture seule, à faire par A sur la base)
 Les semaines du planning qui touchent un mois clos (ce sont celles que la porte gardera) :
 ```sql
