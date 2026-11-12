@@ -40,7 +40,7 @@ import { amVergleich, planAm } from "../../lib/schichtStand.js"; import { berlin
 import { berlinTag, heuteIso, montagVonWeekTag, isoDay } from "../../lib/dates.js";
 import { zuweisungAvise } from "./planStille.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { sGet } from "../../lib/storage.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js";
+import { sGet } from "../../lib/storage.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js"; import { nachVersandStrengAn } from "./nachVersandStreng.js";   //  12.11 : read_from["schicht:nach_versand_streng"] (20261111430000)
 
 /** Les Einsätze qui comptent pour l'envoi : ceux du plan, qui ont lieu. */
 export const planSendenEinsaetze = (week) =>
@@ -228,13 +228,13 @@ export function zelleSichtbar(arg) {
  *  l'envoi (jour passé excepté) — la case gardée visible par sa confirmation
  *  reste en lecture seule (elle est déjà confirmée). */
 export function zelleBestaetigbar(arg) {
-  const { week, block, d, zellName, waState, heute } = arg;
+  const { week, block, d, zellName, waState, heute, streng = nachVersandStrengAn() } = arg;   //  12.11 · « an » : le juge du serveur SANS l'exception du jour passé (20261111430000)
   const gesendet = (waState || {})[wKey(week && week.tag, zellName)];
   if (!gesendet || zellUrteil(arg) === "unsichtbar") return false;
-  if (hatKopieInWoche(week, namensSchluessel(zellName))) return true;
+  if (hatKopieInWoche(week, namensSchluessel(zellName))) return !streng || !!kopieVon(((block && block.days) || [])[d], namensSchluessel(zellName));   //  « an » : SA copie sur CETTE case, jour passé ou non
   const montag = berlinTag(week && week.monday);
   const tagIso = montag ? berlinTagPlus(montag, d) : "";
-  if (tagIso && tagIso < (heute || heuteIso())) return true;
+  if (!streng && tagIso && tagIso < (heute || heuteIso())) return true;
   const am = planAm((((block && block.days) || [])[d] || {}).stand);
   return !am || !(amVergleich(am, gesendet) > 0);
 }

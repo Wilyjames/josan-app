@@ -27,7 +27,7 @@ import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
 import { kannNicht, standortSenden, ablehnen, praesenz, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
-import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { useLnDigitalAn } from "./lnDigitalAn.js";
+import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { useLnDigitalAn } from "./lnDigitalAn.js"; import { nachVersandNurLesen } from "../../einsatzsteuerung/nachVersandStreng.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx";
@@ -158,7 +158,7 @@ export function Plan({ k }) {
   const geplantN = eins.filter((e) => zaehltImKopf(e, week)).length;   // wie Stunden : storniert oder vergangen-unbestätigt zählt nicht (P008-1)
 
   const bstVon = (e) => ({ ...best.statusVon(e),
-    sperre: !wocheFreigegeben ? "plan" : !selbstAntwortErlaubt(e, week.monday) ? "vorbei" : null });
+    sperre: !wocheFreigegeben ? "plan" : !selbstAntwortErlaubt(e, week.monday) ? "vorbei" : nachVersandNurLesen(week, e) ? "nach_versand" : null });   // 12.11 : read_from["schicht:nach_versand_streng"] = "an" — la case en lecture seule (nurLesenIds) n'a pas de barre de réponse
   const abwesend = (e) => !!(abs && isAbsent(abs, name, dayDate(week.monday, e.tag)));
   const sm = (e) => schichtModell(e, { week, eins: all, name, sd: data.stammdaten, wi, hinweise, wochen: data.weeks });
   const ics = () => {

@@ -10,7 +10,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { farbeFuer, uhrzeitMarke, uhrzeitMarkeGesehen, uhrzeitMarkeQuittieren } from "../logic.js";
 import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js";
-import RueckzugHinweis from "./RueckzugHinweis.jsx"; // T9 : la confirmation défaite se dit au MA
+import RueckzugHinweis from "./RueckzugHinweis.jsx"; import { NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js"; // T9 : la confirmation défaite se dit au MA ; 12.11 : SPERRE.nach_versand (read_from["schicht:nach_versand_streng"] = "an")
 /** La valeur d'un changement, telle qu'elle se LIT.
  *
  *  11.08 — un Treffpunkt porte souvent son lien de carte dans le même champ.
@@ -34,7 +34,7 @@ const LABEL = {
   pendeln: ["⏳", "unsicher"],
   geaendert: ["⚠", "neu zu bestätigen"],
   offen: ["·", "offen"],
-}; /* W3 · 27.10.2026 — POURQUOI on ne peut pas répondre, dit SUR la carte (le code arrive par `status.sperre` : la ligne d'App.jsx et son `busy` sont épinglés) : un bouton gris sans un mot est un clic mort, un bouton actif que la porte refuse aussi. */ export const SPERRE = Object.freeze({ plan: "Noch nicht freigegeben — du kannst bestätigen, sobald die Einsatzplanung dir den Plan geschickt hat.", vorbei: "Vorbei — die Einsatzleitung bestätigt" });   // eslint-disable-line react-refresh/only-export-components -- revue 11.11 : `SPERRE` est importé par deux bancs (w3, design-0311) depuis ce fichier
+}; /* W3 · 27.10.2026 — POURQUOI on ne peut pas répondre, dit SUR la carte (le code arrive par `status.sperre` : la ligne d'App.jsx et son `busy` sont épinglés) : un bouton gris sans un mot est un clic mort, un bouton actif que la porte refuse aussi. */ export const SPERRE = Object.freeze({ plan: "Noch nicht freigegeben — du kannst bestätigen, sobald die Einsatzplanung dir den Plan geschickt hat.", vorbei: "Vorbei — die Einsatzleitung bestätigt", nach_versand: NACH_VERSAND_TEXT });   // eslint-disable-line react-refresh/only-export-components -- revue 11.11 : `SPERRE` est importé par deux bancs (w3, design-0311) depuis ce fichier
 
 export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   const [ablehnenOffen, setAblehnenOffen] = useState(false);
