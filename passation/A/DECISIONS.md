@@ -97,3 +97,4 @@
 - Prod lue (A–G) : une connexion anon n a rien pu recevoir (2 tables publiées sans SELECT anon ; realtime.messages RLS to authenticated ; 0 message stocké). Reste : M1 confirme aucun signIn. 36 : retirer =U de public à PUBLIC.
 ## 20:50Z — Fuite umlauf, usage en prod (agrégé)
 - 0 angenommen par rôle sans dateien ; 1 freigabe par projektmanager (sans dateien) ; 2 freigabe sans profil ; 0 unterschrieben sans signature. Probable : geste offert par l écran. Correction umlauf-natur → express demain, question au propriétaire.
+- 20:48Z : la freigabe du projektmanager vient de la vraie porte client (30.10, beweise + nachher), journal des droits vide. Fuite umlauf : aucun usage mesurable.
