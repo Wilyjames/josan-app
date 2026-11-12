@@ -42,6 +42,7 @@ ARCHIVÉES (travail fini, branches poussées) : t27 @80b2064f98, t28 @aaec781365
 | W9-contraste | m3/css-contraste-1112 | 89442b5b6e | en cours (audit-buero). |
 | W11-chat-sticky | m3/css-chat-cls-1112 | 2dbb0093b2 | RENDU de mesure (audit-admin) : 3 défauts tranchés, AUCUN correctif posé → la correction reste à faire (voir RAPPORT). |
 | W4b, W7, W5c, W6, css-styles | m3/css-* | voir AUTO | au 34 (verdicts d'A.chef-train). Jeton styles.js à RENDRE à A après pose. |
+| W3 vitesse Team (remesure forcée au montage) | m3/perf-team-rendu-1112 | 438012487e | FAIT par chef-perf à 10:08Z : banc rouge→vert, lecteurs 0 rouge (9 navigateur sous piège N=0). Gain NON démontré en vite dev → mesure en build après OUI d'A (…itcr). Concepts W1/W2/W3 : m3/perf-mesure-1111 @7415f48e73 (CONCEPTS-vitesse-34.md). W2 (Lohn) touche un fichier de paie ouvert par M1 et M2 : à arbitrer avant de le lancer. |
 | perf-team/plan/stamm/rendu/double | m3/perf-*-1111 | voir AUTO | perf-double part au 35 par A.chef-lib ou par jeton. |
 | T27…T46 | m3/tNN-1112 | voir §2 | RENDUS ; FAUTES App.jsx chez A.chef-uniques ; T34/T45 refaits sur la DEMANDE …ybk7 (istAdmin, faute-m3 sous docs). |
 
