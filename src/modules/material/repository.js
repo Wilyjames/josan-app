@@ -44,6 +44,7 @@ import { berlinTag } from "../../lib/dates.js";
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
 // MOTIF (Pflicht). Elles arrivent ensemble parce qu'elles protègent la même
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
+import { schalterAn } from "../../data/backendFlag.js";   // BA-05 : interrupteur material_inventarfeld_recht
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, normEinheit, mengeGanzFehler, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
@@ -158,6 +159,9 @@ const meldeNiedrigenBestand = (artikel) => {
 //    inconnue ou un magasin illisible ne deviennent JAMAIS un refus —
 //    l'absence de donnée n'est pas une preuve de faute.
 // ------------------------------------------------------------
+/** BA-05 · interrupteur du droit de `inventarFeld` (AUS par défaut). */
+export const INVENTARFELD_RECHT_SCHALTER = "material_inventarfeld_recht";
+function inventarFeldRechtAn() { try { return schalterAn(INVENTARFELD_RECHT_SCHALTER); } catch { return false; } }
 function materialRechtFehler(rolle, schreibRechte) {
   return darfSchreiben("material", clean(rolle), schreibRechte) ? null
     : "Nur die Materialverwaltung darf eine Buchung korrigieren";
@@ -826,7 +830,10 @@ const kv = {
   },
 
   /** Édition rapide d'un seul champ (Bestand/Mindest/Preis) depuis la table. */
-  async inventarFeld(id, feld, wert) {
+  async inventarFeld(id, feld, wert, { rolle, schreibRechte } = {}) {
+    // BA-05 · VT2609 material-1 (+ A9) : le droit Material, derrière l'interrupteur
+    // `material_inventarfeld_recht` (AUS = comme avant) — docs/schalter/material-inventarfeld-recht.md
+    if (inventarFeldRechtAn()) { const rf = materialRechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf); }
     if (!["bestand", "mindest", "preis"].includes(feld)) throw new Error("Unbekanntes Feld");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.inventar.find((a) => a.id === id);
@@ -2731,7 +2738,7 @@ const _materialRepositoryRoh = {
   // BUGS-947 · S178-2 — la facade passe les options, sinon la garde ne voit
   // jamais le role (meme defaut que celui trouve sur ausgabeStornieren).
   async inventarSpeichern(a, opt) { return kv.inventarSpeichern(a, opt); },
-  async inventarFeld(id, feld, wert) { return kv.inventarFeld(id, feld, wert); },
+  async inventarFeld(id, feld, wert, opt) { return kv.inventarFeld(id, feld, wert, opt); },
   async inventarLoeschen(id, grund, wer) { return kv.inventarLoeschen(id, grund, wer); },
   async bewegungBuchen(a) { return kv.bewegungBuchen(a); },
   // 30.09.2026 · F1 (update 12, Wortlaut 219) — la consommation confirmée et

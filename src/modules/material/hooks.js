@@ -54,7 +54,7 @@ export function useMaterial() {
       audit: daten.audit || [], miete: daten.miete || [],   // 10.11.2026 · Mietmaterial : le tiroir des locations (miete.js) — ligne neutre (hooks.js est cité par numéro)
       refresh,
       inventarSpeichern: aktion((a) => materialRepository.inventarSpeichern(a)),
-      inventarFeld: aktion((id, feld, wert) => materialRepository.inventarFeld(id, feld, wert)),
+      inventarFeld: aktion((id, feld, wert, opt) => materialRepository.inventarFeld(id, feld, wert, opt)),   // BA-05 : { rolle, schreibRechte } pour l'interrupteur material_inventarfeld_recht
       inventarLoeschen: aktion((id, grund, wer) => materialRepository.inventarLoeschen(id, grund, wer)),
       bewegungBuchen: aktion((a) => materialRepository.bewegungBuchen(a)),
       // F1 (update 12) — le fait confirmé, et son chemin de retour. Les deux
