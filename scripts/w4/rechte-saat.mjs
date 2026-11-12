@@ -31,6 +31,8 @@ export const STANDARD_NACH_W4 = Object.freeze({
   // 11.11.2026 · HOTFIX-FLOTTE (Wilfrid : « quand le PLANIFICATEUR coche Auto ») : + les rôles de schreiben.plan.
   "sonder.plan_mit_auto": { neu: ["master", "chefin", "einsatzleiter"], migration: "20261111400500_a_plan_mit_auto_planer.sql" },
   "sonder.plan_lohnschaetzung": { neu: [], weg: ["einsatzleiter"], migration: "20261109110000_g40_einsatzleitung_ohne_lohn.sql" },
+  // 12.11.2026 · L-REFUS-10 · H3 : DECISIONS-1111 n° 30 — la Geschäftsführung pflegt les Führerscheine ; le serveur l'accorde (role_permissions).
+  "sonder.fuehrerschein_pflegen": { neu: ["chefin"], migration: "20261111308000_gf_fuehrerschein_pflegen.sql" },
 });
 // L'ordre du Standard dans la W4 : master puis l'ordre des profils (roles.js DROLE_ORDER) — un profil `weg` y reprend sa place.
 const W4_ORDNUNG = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm", "mitarbeiter"];
