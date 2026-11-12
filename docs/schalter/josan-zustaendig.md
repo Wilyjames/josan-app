@@ -44,6 +44,6 @@ update public.app_config set value = value - 'josan.zustaendig' where key = 'rea
 
 ## Banc
 
-`src/lib/assistent/__tests__/nachfassen-zustaendig.test.js` — 15 profils × 5 questions : 100 % des relances avec
+`src/modules/assistent/__tests__/nachfassen-zustaendig.test.js` — 15 profils × 5 questions : 100 % des relances avec
 une personne de la matrice ou « niemand zuständig » ; exécutant avant décideur ; matrice absente = manque ; porte
 inchangée ; AUS = même référence. Rouge avant 8 (assertions), vert 10/10.

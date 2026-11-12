@@ -15,12 +15,12 @@ import { describe, it, expect, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { frageStellen, ansichtFuerFrage } from "../faktenraum.js";
-import { relaisVorschlagen } from "../staffelstab.js";
-import { welt as basisWelt } from "./s8-welt.js";
+import { frageStellen, ansichtFuerFrage } from "../../../lib/assistent/faktenraum.js";
+import { relaisVorschlagen } from "../../../lib/assistent/staffelstab.js";
+import { welt as basisWelt } from "../../../lib/assistent/__tests__/s8-welt.js";
 
-const modul = await import("../../../modules/assistent/zustaendig.js").catch(() => null);
-const schalter = await import("../../../modules/assistent/josanSchalter.js").catch(() => null);
+const modul = await import("../zustaendig.js").catch(() => null);
+const schalter = await import("../josanSchalter.js").catch(() => null);
 const mitZustaendig = modul ? modul.mitZustaendig : (v) => v;
 const an = (on) => { if (schalter) schalter.setJosanSchalterLeser(() => (on ? { "josan.zustaendig": "ein" } : {})); };
 afterEach(() => { if (schalter) schalter.setJosanSchalterLeser(null); });
