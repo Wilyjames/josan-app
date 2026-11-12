@@ -12,4 +12,5 @@
 .trk-hb-achtung { border-left-color: var(--st-warn); }
 .trk-hb-info { border-left-color: var(--st-info); }
 .trk-hb-ok { border-left-color: var(--st-ok); }
+.trk-hb-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1); }
 .trk-hb-text { font-weight: var(--fw-stark); color: var(--tinte); }

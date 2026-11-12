@@ -24,6 +24,19 @@
   - ③ le Handlungsbedarf, identique à `handlungsbedarf(bloc)`, et les teintes des badges ;
   - ④ les bords : vide, aucun poison, aucun champ, et un projet sans Projektbeginn.
 
+## Correctif (course large)
+- Règle n91 : les montants du composant passent tous par `euro()`. C'est le cas de la sous-ligne NT-Vorschlag et de l'axe du graphique, qui lisait « T€ ». Le banc vérifie qu'il n'y a aucun « € € ».
+- `design.klassen-existieren` : `tracker.css` (ba-04, rouge déjà présent sur la base) et `trackerLoseVergleich.css` sont ajoutés à STYLE_MA par `lesen()`. Un fichier absent compte pour vide, donc la ligne est sûre sur toute branche, et aucune assertion n'est assouplie. `.trk-hb-kopf` est défini dans ma feuille.
+- `leser-anker-poser ⑬` : l'artefact LAUF-4 est régénéré par son générateur, à cause des data-testid neufs du composant. Ce n'est pas un artefact de gate-sweep.
+
+## Rouges de la BASE W2 @8a1127bede, pas de F6
+Mesurés sur la base seule, dans un worktree propre :
+- agenten-datumfeld (TrackerParameter.jsx:61/64) ;
+- wortlaut-459 ×2 (TrackerLosWahl, TrackerParameter, TrackerRegister) ;
+- audit-knopf-ohne-grund (App.jsx, réglé au train 34) ;
+- qcm r1-nachzug (la lenteur) ;
+- n91 (tracker.js, corrigé sur m1/t51-w2calc-1112 @6cf108a076 ; je ne le fusionne pas ici, car t51-w2-ecrans de ba-04 attend encore l'ancien texte C8).
+
 ## Écarts déclarés
 - KPI « Rechnungen offen » et « Rest » du bloc Los : la SPEC ne donne aucune sous-ligne (AD44 et Q44), donc je n'en invente pas.
 - La couleur des badges suit les jetons de l'app et non les hex du tableur (#C53030 / #B7791F / #0157A2 / #1E6B43), car la règle de la maison interdit les couleurs en ligne.
@@ -33,6 +46,7 @@ Voir le message à ba-04 : TrackerCockpit reçoit `bloecke` depuis LvLosePanel (
 
 ## Bancs
 - t51-f6-lose-vergleich : 12 verts.
+- Avec design.klassen-existieren, leser-anker-poser, waechter-bank-parameter-an-toren et audit-schirm-rendu : 5 fichiers, 371 verts.
 - Avec audit-schirm-rendu : 344 verts. Le nouvel écran peint son indice avec un sac vide, donc il n'y a aucune déclaration à ajouter dans VIDE_PAR_DESSEIN.
 - Filtre transitif : 0 navigateur ; piège : tentatives sortantes : 0 ; lint propre.
 - Course large (projekte et bancs qui balaient les composants) : résultat dans le RENDU.

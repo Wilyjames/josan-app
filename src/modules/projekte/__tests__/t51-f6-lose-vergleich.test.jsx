@@ -50,7 +50,7 @@ describe("② un bloc par Los : titre, 6 KPI, graphique (§9.9 B39…AO44, AY/BC
     for (const k of ["budget", "bezahlt", "rest", "anteil", "re-offen", "alarm"]) expect(html).toContain(`data-testid="trk-losblock-los_010-${k}"`);
     expect(html).toContain("2 bezahlte LN");
     expect(html).toContain("Status: Achtung");
-    expect(html).toMatch(/NT-Vorschlag netto [\d.]+ €/);
+    expect(html).toMatch(/NT-Vorschlag netto [\d.]+,\d\d €/);   // règle n91 : euro(), jamais « x € » composé
     expect(html).toContain("Bezahlt von &lt;Firma&gt;");
   });
   it("le graphique de chaque Los : 12 mois (E9), barres seulement les mois payés, table de secours", () => {
@@ -101,6 +101,7 @@ describe("④ bords", () => {
   it("aucun poison dans le rendu complet ; aucun bouton, aucun champ (lecture seule)", () => {
     const { projekt, stand, bloecke } = welt(); const h = rendre({ projekt, stand, bloecke });
     for (const p of ["undefined", "NaN", "[object Object]", "Invalid Date", "Infinity"]) expect(h).not.toContain(p);
+    expect(h, "aucun euro en double").not.toMatch(/€\s*€/);
     expect(h).not.toMatch(/<button|<input|<select|<textarea/);
   });
   it("un projet sans Projektbeginn : le graphique le dit, le tableau peint", () => {

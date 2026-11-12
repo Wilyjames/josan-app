@@ -37,7 +37,7 @@ function Kpi({ label, wert, unter, testid }) {
 }
 
 /** Graphiques 2–5 (§9.9 AY/BC/BG) : barres « Bezahlt im Monat », ligne Rest fin de mois, ligne Alarmgrenze. En €. */
-const B = 640, H = 200, L = 64, R = 12, O = 10, U = 26;
+const B = 640, H = 200, L = 92, R = 12, O = 10, U = 26;
 function LosGrafik({ monate, i, farbe, testid }) {
   const reihe = monate.map((m) => m.lose[i]).filter(Boolean);
   if (!reihe.length) return <div className="hint" data-testid={`${testid}-leer`}>{tt("Kein Projektbeginn — keine Monatsübersicht.")}</div>;
@@ -57,7 +57,7 @@ function LosGrafik({ monate, i, farbe, testid }) {
         <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" className="trk-alarm" /></svg>{tt("Alarmgrenze")}</span>
       </div>
       <svg viewBox={`0 0 ${B} ${H}`} role="img" aria-label={tt("Budget je Monat: bezahlt im Monat, Rest und Alarmgrenze, in Euro netto")}>
-        {[0, 0.5, 1].map((t) => { const v = lo + (hi - lo) * t; return <g key={t}><line className="trk-gitter" x1={L} x2={B - R} y1={y(v)} y2={y(v)} /><text x={L - 6} y={y(v) + 4} textAnchor="end">{fixedDe(v / 1000)} T€</text></g>; })}
+        {[0, 0.5, 1].map((t) => { const v = lo + (hi - lo) * t; return <g key={t}><line className="trk-gitter" x1={L} x2={B - R} y1={y(v)} y2={y(v)} /><text x={L - 6} y={y(v) + 4} textAnchor="end">{euro(v)}</text></g>; })}
         <line className="trk-achse" x1={L} x2={B - R} y1={y(0)} y2={y(0)} />
         {reihe.map((j, k) => { const v = zahl(j.bezahltNetto); return v > 0 ? <rect key={k} x={x(k) - breit * 0.3} width={breit * 0.6} y={y(v)} height={Math.max(0, y(0) - y(v))} fill={farbe} opacity="0.55" /> : null; })}
         <line className="trk-alarm" x1={L} x2={B - R} y1={y(grenze)} y2={y(grenze)} />
@@ -150,7 +150,7 @@ export default function TrackerLoseVergleich({ projekt = {}, stand, bloecke = []
               <Kpi testid={`${id}-rest`} label="Rest-Budget" wert={euro(k.restNetto)} />
               <Kpi testid={`${id}-anteil`} label="% Rest-Budget" wert={pct1(k.restAnteil)} unter={`${tt("Status")}: ${tt(statusWort(k.restAnteil, P))}`} />
               <Kpi testid={`${id}-re-offen`} label="Rechnungen offen" wert={euro(k.reOffenNetto)} />
-              <Kpi testid={`${id}-alarm`} label="Positionen im Alarm" wert={String(k.posAlarm)} unter={`${tt("NT-Vorschlag netto")} ${fixedDe(k.ntVorschlagEur)} €`} />
+              <Kpi testid={`${id}-alarm`} label="Positionen im Alarm" wert={String(k.posAlarm)} unter={`${tt("NT-Vorschlag netto")} ${euro(k.ntVorschlagEur)}`} />
             </div>
             <div className="trk-losblock-unten">
               <LosGrafik monate={monate} i={i} farbe={farbe} testid={`${id}-grafik`} />
