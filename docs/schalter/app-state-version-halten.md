@@ -6,7 +6,7 @@ Bank : `src/__tests__/m2-s-chantier/uk-droits-16-pglite.test.js` (uk-02 a/b).
 
 ## Was der Schalter tut
 
-Ort : `public.app_config`, `key = 'read_from'`, Eintrag `"app_state:version_halten"`. Trigger `trg_zz_version_halten` (BEFORE UPDATE, der letzte BEFORE).
+Ort : `public.app_config`, `key = 'read_from'`, Eintrag `"app_state:version_halten"`. Trigger `trg_98_version_halten` (BEFORE UPDATE, nach allen Wachen, vor trg_99_dokumente_blob_nachzug und trg_99z_app_state_stempel).
 
 | | AUS (**Standard**) = heute | `"an"` |
 |---|---|---|
@@ -34,6 +34,6 @@ update public.app_config set value = value - 'app_state:version_halten' where ke
 ## Rollback ganz
 
 ```sql
-drop trigger if exists trg_zz_version_halten on public.app_state;
+drop trigger if exists trg_98_version_halten on public.app_state;
 drop function if exists public.app_state_version_halten();
 ```

@@ -17,19 +17,23 @@
 --  (ou recule), version := ancienne + 1. Tous les écrivains serveur qui montent
 --  déjà la version (relevé 12.11 : 30 « update public.app_state … version = … + 1 »)
 --  ne sont pas touchés. Aucun écrivain ne fait reculer la version exprès.
---  Le trigger s'appelle trg_zz_… : il passe le DERNIER des BEFORE, il voit donc la
---  valeur finale. Les miroirs (AFTER) lisent la version tenue.
+--  Le trigger s'appelle trg_98_… : il passe après toutes les gardes (trg_0x…trg_95k)
+--  et AVANT trg_99_dokumente_blob_nachzug et trg_99z_app_state_stempel, qui doivent
+--  rester les derniers. Les miroirs (AFTER) lisent la version tenue.
 -- ③ Ne refuse que les doublons NOUVEAUX : une paire (schluesselLinie, version) ou
 --  un id que l'écriture double alors qu'il n'était pas doublé avant. Un doublon
 --  hérité ne bloque donc aucune écriture.
 -- VERROU : create function / trigger, bref. Aucune donnée réécrite.
+-- PROBE : deux nouveaux BEFORE sur app_state, donc dokumente_probe_wachen_angleichen()
+--  à la fin (règle de 20261103171100). Sans cela, la Probe de la porte directe ne les porte pas.
 -- REJOUABLE : oui (create or replace, drop trigger if exists).
 -- ROLLBACK ganz :
---   drop trigger if exists trg_zz_version_halten on public.app_state;
---   drop trigger if exists trg_zz_doku_linie_einmal on public.app_state;
+--   drop trigger if exists trg_98_version_halten on public.app_state;
+--   drop trigger if exists trg_98_doku_linie_einmal on public.app_state;
 --   drop function if exists public.app_state_version_halten();
 --   drop function if exists public.app_state_doku_linie_einmal();
 --   drop function if exists public.app_state_schalter_an(text);
+--   select public.dokumente_probe_wachen_angleichen();   -- la Probe suit
 -- =============================================================================
 
 -- ⓪ un interrupteur read_from est-il « an » ? -----------------------------------
@@ -59,8 +63,8 @@ begin
   return new;
 end $$;
 revoke all on function public.app_state_version_halten() from public, anon, authenticated;
-drop trigger if exists trg_zz_version_halten on public.app_state;
-create trigger trg_zz_version_halten before update on public.app_state
+drop trigger if exists trg_98_version_halten on public.app_state;
+create trigger trg_98_version_halten before update on public.app_state
   for each row execute function public.app_state_version_halten();
 
 -- ③ pd-03A ----------------------------------------------------------------------
@@ -101,6 +105,9 @@ begin
   return new;
 end $$;
 revoke all on function public.app_state_doku_linie_einmal() from public, anon, authenticated;
-drop trigger if exists trg_zz_doku_linie_einmal on public.app_state;
-create trigger trg_zz_doku_linie_einmal before insert or update on public.app_state
+drop trigger if exists trg_98_doku_linie_einmal on public.app_state;
+create trigger trg_98_doku_linie_einmal before insert or update on public.app_state
   for each row execute function public.app_state_doku_linie_einmal();
+
+-- ④ la Probe de la porte directe porte les mêmes BEFORE que app_state (règle de 20261103171100) ---
+select public.dokumente_probe_wachen_angleichen();

@@ -6,7 +6,7 @@ Bank : `src/__tests__/m2-s-chantier/pd-dokumentation-archiv-pglite.test.js` (pd-
 
 ## Was der Schalter tut
 
-Ort : `public.app_config`, `key = 'read_from'`, Eintrag `"chantier:doku_linie_einmal"`. Trigger `trg_zz_doku_linie_einmal` (BEFORE INSERT OR UPDATE, nur `state:dokumentationen`).
+Ort : `public.app_config`, `key = 'read_from'`, Eintrag `"chantier:doku_linie_einmal"`. Trigger `trg_98_doku_linie_einmal` (BEFORE INSERT OR UPDATE, nur `state:dokumentationen`).
 
 | | AUS (**Standard**) = heute | `"an"` |
 |---|---|---|
@@ -37,6 +37,6 @@ update public.app_config set value = value - 'chantier:doku_linie_einmal' where 
 ## Rollback ganz
 
 ```sql
-drop trigger if exists trg_zz_doku_linie_einmal on public.app_state;
+drop trigger if exists trg_98_doku_linie_einmal on public.app_state;
 drop function if exists public.app_state_doku_linie_einmal();
 ```

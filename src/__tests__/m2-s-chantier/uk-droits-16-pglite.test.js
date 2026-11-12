@@ -179,6 +179,10 @@ describe("uk-01 · state:unterkunft_vertraege / _zahlungen / _entscheidungen / _
     expect(Object.values(erg)).toEqual(["ok", "ok", "ok", "ok", "ok"]);
   });
 
+  // uk-01 RESTE it.fails (décision M1 12.11, voie (ii)) : une ligne app_state_listen_wache en scharf = false n'est PAS un AUS,
+  // c'est l'étage Papierkorb (20261030300000) — il DÉPOSE les retraits non annoncés ; il faudrait aussi élargir
+  // papierkorb_domaene (unterkunft, unterkunft_*), sinon 23514 à chaque retrait. Tout vient en UNE migration à la bascule
+  // (lignes scharf = true + domaine), avec src/lib/schrumpfRefus.js LISTEN_FORMEN (A.chef-lib) et les gestes annoncés du repository.
   it.fails("S-CHANTIER uk-01 : retirer un Vertrag / une Zahlung / une Entscheidung sans geste nommé est refusé (P0001 schrumpfen_verboten), comme pour state:projekte", async () => {
     for (const k of ["state:unterkunft_vertraege", "state:unterkunft_zahlungen", "state:unterkunft_entscheidungen"]) expect(await leeren("verwaltung", k), k).toBe("P0001");
   });
@@ -286,11 +290,21 @@ describe("uk · tables relationnelles du logement × 16 rôles (policies)", () =
     expect(z).toEqual([{ name: "Haus Alpha", k: 1234, eigentuemer: "Erfunden GmbH" }]);
   });
 
-  it.fails("S-CHANTIER uk-05 : la policy ne montre au Mitarbeiter ni le loyer ni le propriétaire (aujourd'hui seul le REVOKE Q7 de la table l'en protège)", async () => {
-    const z = await als(db, "ma", () => q("select kosten_monat, eigentuemer from public.unterkuenfte"));
-    expect(z.every((x) => x.kosten_monat == null && x.eigentuemer == null)).toBe(true);
-    expect(z.length).toBeGreaterThan(0);
+  // uk-05 · 12.11.2026 (décision M2 (a), relayée par M1) : une policy filtre des LIGNES, elle ne masque pas de colonnes.
+  // L'ancien it.fails (« le MA voit sa maison, loyer et propriétaire à null ») était impossible par RLS (sonde : 0 ligne).
+  // Réécrit sur ce que la RLS permet et que S-CHANTIER-04 (20261111421500, interrupteur AN) donne : 0 ligne au MA,
+  // donc 0 loyer et 0 propriétaire ; TÉMOIN de non-vacuité : les lignes existent, et un lecteur unterkunft.select les lit.
+  it("S-CHANTIER uk-05 (corrigé : S-CHANTIER-04, 20261111421500, sous read_from[\"chantier:spiegel_lesen_wie_kv\"] = an) : le Mitarbeiter ne lit par la table ni le loyer ni le propriétaire — et les lignes existent", async () => {
+    const temoin = (await q("select count(*)::int n from public.unterkuenfte where kosten_monat is not null and eigentuemer is not null"))[0].n;
+    expect(temoin).toBe(2);   // non-vacuité : 2 maisons, loyer ET propriétaire posés
+    const { ma, leser } = await mitSchalter("chantier:spiegel_lesen_wie_kv", async () => ({
+      ma: await als(db, "ma", () => q("select kosten_monat, eigentuemer from public.unterkuenfte")),
+      leser: await als(db, "unterkunft", () => q("select kosten_monat, eigentuemer from public.unterkuenfte where kosten_monat is not null and eigentuemer is not null")) }));
+    expect(ma.filter((x) => x.kosten_monat != null).length).toBe(0);
+    expect(ma.filter((x) => x.eigentuemer != null).length).toBe(0);
+    expect(leser.length).toBe(2);   // la table n'est pas fermée à tous : unterkunft.select la lit entière
   });
+
 });
 
 // ------------------------------------------------------------
