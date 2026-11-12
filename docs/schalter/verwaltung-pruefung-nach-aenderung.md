@@ -19,8 +19,13 @@ Client: `src/modules/verwaltung/pruefungNachAenderung.js`, `logic.js` (`dokument
 Bank: `src/modules/verwaltung/__tests__/zero-p046-1-bestand-pruefung-nach-aenderung.test.js` (rot ohne Korrektur, grün mit; AUS byte-gleich).
 
 ## Server
-Der Spiegel `mitarbeiter_planbar_setzen` liest das Feld noch NICHT. Eine neue Migration (Nummer bei A.mig angefragt, Bus …1qc8)
-ergänzt dieselbe Bedingung unter demselben Schalter. **Erst einschalten, wenn diese Migration liegt** — sonst sperrt der Client und der Server nicht.
+Die Bestandsschutz-Regel (Stichtag 2026-08-04) steht serverseitig in ZWEI Funktionen (alle Migrationen durchsucht, 12.11.2026):
+`planbar_medizinisch(jsonb)` (letzte Fassung 20261110111100) und `dok_ablauf_ma_soll(date)` (letzte Fassung 20261105050000).
+Die Spiegel-Migration liegt mit VORLÄUFIGEM Namen unter `docs/zero-fautes-app-2/p046-serveur/MIGRATION-PROVISOIRE-p046-serveur.sql`
+(Nummer bei A.mig angefragt, Bus …1qc8) : beide Funktionen 1:1 neu, plus EIN `when` (`pruefungOffenSeit` ⇒ `ungeprueft`) unter demselben
+Schalter, einmal gelesen. Rechte und Attribute unverändert. Bank : `src/__tests__/zero-fautes-app-2/p046-serveur-pruefung-nach-aenderung-pglite.test.js`
+(rot vorher 3, grün nachher 7/7 ; AUS = Antworten bitgleich wie vorher).
+**Erst einschalten, wenn diese Migration liegt** — sonst sperrt der Client und der Server nicht.
 
 ## Wer bekommt dann weniger
 Niemand durch das Einschalten allein. Erst wenn danach an einer Bestands-Unterlage Frist oder Datei geändert wird, ist diese Person für die
