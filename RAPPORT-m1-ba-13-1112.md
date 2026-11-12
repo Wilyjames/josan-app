@@ -39,5 +39,7 @@ Deux bancs figent la signature de `Stunden` : expression adaptée (`…, nurLese
 assertion gardée (mq2-stunden-pruef-urlaub, mq2-nurlesen-schreiben).
 
 ## POINT D'ARRÊT
-- Tête : voir `git log -1` de la branche. merge-tree sur la prod : propre.
-- Reste : FAUTE App.jsx à A.u-app1 (patch + 2 littéraux de bancs App.jsx à adapter) ; RENDU WAGON à A ; T06 sur accord de M1.
+- Tête @bed76aabdd (+ ce rapport). merge-tree sur la prod @ed6b4c7ad0 : propre.
+- FAIT : RENDU WAGON à A (bus 20261112T075501Z-M1_ba-13-A-67pc) ; FAUTE App.jsx à A.u-app1 (20261112T075453Z-…-b5sd).
+- Attendu : pose du patch App.jsx par A.u-app1, puis bascule de l'interrupteur par A (staging d'abord).
+- Suivant : T06 (Urlaub accordé : raccourcir ou annuler), demandé à M1, pas encore pris.
