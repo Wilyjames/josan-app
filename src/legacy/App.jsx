@@ -731,7 +731,7 @@ const MaterialLageVerbrauch=faul(()=>import("../modules/material/components/Mate
 const MaterialVerbrauchsart=faul(()=>import("../modules/material/components/MaterialVerbrauchsart.jsx"));
 // §6.1/§6.5 : la prévision du besoin et la cascade d'une annulation — la
 // logique est pure et testée, elle s'appelle là où le geste a lieu.
-import { bedarfPrognose, stornoKaskade, mitBestand } from "../modules/material/bestandslage.js"; import MatCodeWarnung from "../modules/material/components/MatCodeWarnung.jsx"; // EXT-02b M1 : codes en double, nommés (lecture seule)
+import { bedarfPrognose, stornoKaskade, mitBestand, verbrauch30Je } from "../modules/material/bestandslage.js"; import MatCodeWarnung from "../modules/material/components/MatCodeWarnung.jsx"; // EXT-02b M1 : codes en double, nommés (lecture seule)
 // Clause 459 : plus de liste NATIVE. Sur Android un <select> ouvre le
 // panneau du systeme, que nulle feuille ne dessine. JosanWahl prend les
 // memes accessoires et rend le meme evenement { target: { value } }.
@@ -15773,7 +15773,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
             // tôt. `v.date` est le jour de la position elle-même.
             seitTagen:(v.date||v.monday)?Math.round((Date.now()-new Date(v.date||v.monday).getTime())/86400000):null};})}
       bestand={(inventar||[]).map(a=>({artikelId:a.id,name:a.name,menge:a.verfuegbar??a.bestand,
-        minMenge:+a.mindest||0,verbrauch30:Array.isArray(mat.bewegungen)?mat.bewegungen.filter(b=>b&&b.typ==="verbrauch"&&!b.storniert&&b.artikelId===a.id&&Date.parse(b.ts)>=Date.now()-30*86400000).reduce((s,b)=>s+(+b.menge||0),0):undefined}))}/>}   /* VT2609 material-6 (audit) : la consommation des 30 derniers jours se PRODUIT (mouvements « verbrauch » de l article) ; mouvements pas encore lus = inconnue */
+        minMenge:+a.mindest||0,verbrauch30:Array.isArray(mat.bewegungen)?(verbrauch30Je(mat.bewegungen.filter(b=>b&&b.typ==="verbrauch")).get(a.id)??0):undefined}))}/>}   /* VT2609 material-6 (audit) : la consommation des 30 derniers jours se PRODUIT (mouvements « verbrauch » de l article) ; mouvements pas encore lus = inconnue */
     {/* F1 · update 12 — LE PLAN CONTRE LE GESTE, par Schicht. */}
     {seg==="verbrauch"&&<>
       <div className="plan-toolbar no-print" data-anker="mlv-schicht-wahl">
