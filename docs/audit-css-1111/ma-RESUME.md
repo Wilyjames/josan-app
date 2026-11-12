@@ -72,7 +72,8 @@ tiroirs de `maB3` (Beleg, Material-Übergabe) sont repérées mais hors des 13 l
 | défilement horizontal de page | **0** | 0 |
 | texte qui déborde / coupé | **0** | 0 |
 | chevauchement de textes | **0** | 0 |
-| cible < 44×44 | **0** | 0 |
+| cible < 44×44 — **tactile** (≤ 1180 px) | **0** | 0 |
+| cible < 44×44 — **souris** (> 1180 px) | **0** | 0 |
 | contraste < 4,5:1 (3:1 gros texte) | **0** | 0 |
 | sticky/fixed à fond transparent | **0** | 0 |
 | CLS > 0,1 | **0** | 0 (CLS maximum relevé : **0,000**) |
@@ -90,12 +91,12 @@ hell et dunkel — 32 à 65 feuilles de texte par écran, hauteurs de contenu 64
 Il n'y a que **4 défauts distincts** sur tout le profil (moins que les 15 demandés : il n'y en a pas plus).
 Chacun touche les **28** cases où le critère tourne, soit les 7 écrans × 2 thèmes × 2 passes.
 
-| # | critère | sélecteur | pire mesure | cases | porteur probable |
-|---|---|---|---|---|---|
-| 1 | `var-non-definie` | `--st-err` | sans repli, dans `.macontent:not([data-ma-tab="heute"]):not([data-ma-tab="plan"]) .cak-ic.ton-kraftstoff` | 28 | `src/styles/maPremium.js` (classe `cak-ic` : `src/modules/chat/components/MaChatSchichten.jsx`, `MaEinreichen.jsx`) |
-| 2 | `var-non-definie` | `--slate` | sans repli, dans `.fuss-fremd` | 28 | `src/styles.js` (**fichier unique, compte A**) |
-| 3 | `var-non-definie` | `--t-basis` | sans repli, dans `.ze-abr-vor b, .ze-abr-end b` | 28 | `src/styles.js` (**fichier unique, compte A**) |
-| 4 | `var-non-definie` | `--line-soft` | sans repli, dans `.vb-kopf:hover` | 28 | `src/styles.js` + `src/modules/smart/verbunden.css.txt` |
+| # | critère | sélecteur | pire mesure | cases | porteur probable | état |
+|---|---|---|---|---|---|---|
+| 1 | `var-non-definie` | `--st-err` | sans repli, dans `.macontent:not([data-ma-tab="heute"]):not([data-ma-tab="plan"]) .cak-ic.ton-kraftstoff` | 28 | `src/styles/maPremium.js:126` (classe `cak-ic` : `modules/chat/components/MaChatSchichten.jsx`, `MaEinreichen.jsx`) | **corrigé par `m3/css-styles-1111` (non fondu)** |
+| 2 | `var-non-definie` | `--slate` | sans repli, dans `.fuss-fremd` | 28 | `src/styles.js` (**fichier unique, compte A**) | **corrigé par `m3/css-styles-1111` (non fondu)** |
+| 3 | `var-non-definie` | `--t-basis` | sans repli, dans `.ze-abr-vor b, .ze-abr-end b` | 28 | `src/styles.js` (**fichier unique, compte A**) | **corrigé par `m3/css-styles-1111` (non fondu)** |
+| 4 | `var-non-definie` | `--line-soft` | sans repli, dans `.vb-kopf:hover` | 28 | `src/styles.js:18249` | **corrigé par `m3/css-styles-1111` (non fondu)** |
 
 Les quatre sont confirmés à la source : `git grep -E "\-\-<nom>\s*:" -- src index.html` ne rend **rien**,
 et aucun `var(--x, repli)` — la déclaration tombe donc, et la couleur revient à l'héritage ou à l'initial.
@@ -106,6 +107,26 @@ seuls nœuds de l'écran. Les n° 2, 3 et 4 (`.fuss-fremd`, `.ze-abr-*`, `.vb-ko
 vraiment le profil** : son sélecteur commence par `.macontent[data-ma-tab]`, c'est-à-dire le contenu du
 Mitarbeiter, pour l'icône « Kraftstoff » des cartes de demande sur tous ses écrans sauf `heute` et `plan`.
 Vérification à l'œil du n° 1 (couleur réellement peinte de `.cak-ic.ton-kraftstoff`) : **à faire au feu vert**.
+
+### Où en est le correctif (vérifié à la source, pas repris de confiance)
+
+Les quatre sont **déjà corrigés sur `m3/css-styles-1111` @e2e8eaedbb**, branche **non fondue et absente de
+la base d'audit** : sur la base mesurée, les quatre défauts sont donc bien réels. Contrôlé commit par commit :
+
+| variable | sur la base d'audit @8ccb1e3112 | sur @e2e8eaedbb | remplacée par |
+|---|---|---|---|
+| `--st-err` | 1 usage (`maPremium.js`) | **0 usage** | `var(--st-gefahr)` — définie (`styles.js:9444/9491/9512`, `styles/ma-app-tokens.js:145`) |
+| `--slate` | 1 usage | **0 usage** | jeton de surface/texte (`60af5dd887`, `.fuss-fremd`) |
+| `--t-basis` | 1 usage | **0 usage** | idem |
+| `--line-soft` | 6 usages | 3 usages, **plus aucun dans une feuille chargée** | `var(--linie-weich)` — définie (`styles.js:9405`) |
+
+Deux précisions que la correction ne couvre pas :
+- `--line-soft` subsiste **3 fois** dans `src/modules/smart/verbunden.css.txt` (l. 45, 76, 91). Ce fichier
+  `.txt` n'est pas une feuille chargée — il n'entre donc pas dans la mesure — mais c'est une copie des mêmes
+  règles qui, elle, garde la variable morte. À signaler au porteur de `smart`, pas un défaut de ce profil.
+- `audit-json.mjs` juge « définie » toute variable trouvée par `git grep` dans `src`, **fichiers de test
+  compris** : une variable définie seulement dans un test passerait pour vivante. Aucune des quatre n'est
+  dans ce cas (toutes vérifiées hors `__tests__`), mais le biais existe pour les autres profils.
 
 ## 5. Faux positifs relevés
 
