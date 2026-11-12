@@ -715,6 +715,9 @@
     "20261112431140": [
       "koerper:dok_ablauf_ma_soll(p_heute date)",
       "koerper:planbar_medizinisch(p_fragen jsonb)"
+    ],
+    "20261112431240": [
+      "koerper:glocke_meldungen(p_typen text[])"
     ]
   },
   "jamais": {
