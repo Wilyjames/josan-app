@@ -75,3 +75,10 @@ Les 4 déjà joués : « joués sans le vouloir, npx interne, N 0, résultat non
 
 Cause ziele-44 (une ligne) : le wagon W9 css-contraste (f9de32a9a8) casse « AUS · dispo · lage · 820 px » (cible introuvable) ; bissection 2d8a6af1cd VERT → f9de32a9a8 ROUGE, rejouée disque libre.
 Note : un premier essai p015 est tombé sur ENOSPC (disque plein, mes arbres de travail) ; nettoyé, rejoué vert. Aucun autre journal ne porte ENOSPC.
+
+## 23:40Z — passe sur a/train36-1112 @8b4291b121 (17 fichiers, + bancs déclarés par smart-ki)
+| banc | résultat | N | R |
+|---|---|---|---|
+| 16 fichiers (dont ecran-befehle, be-recettes-310, agenten-rezepte, k4-chunk-plan) — 257 tests | VERT | 0 | 51 (google) |
+| smart-ziele44/ziele-44-browser | ROUGE (même cause : wagon W9 f9de32a9a8) | 0 | — |
+| u-app3-1111/gf-l-04-schalter (+ voisin) | NON JOUÉ : npx interne (scripts/profils-1111/gf-l-lib.mjs:27) | — | — |
