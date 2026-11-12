@@ -121,8 +121,9 @@ describe("ln-06 · écrire state:ln coûte quadratiquement pour un profil Dispo 
     expect(M.rz2000.lnb[1]).toMatch(/^[0-9a-f]{32}$/);
     expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).toBeGreaterThan(8);
   });
-  it.fails("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:rechnungzuordnung croîtrait à peu près comme sa taille", () => {
-    expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).toBeLessThan(8);
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné — contrôle du monde SANS 20261111421200 (voir plus haut).
+  it("S-CHANTIER-02 (ln-06), contrôle du monde SANS 421200 : écrire state:rechnungzuordnung n'y croît PAS comme sa taille (au moins ×8)", () => {
+    expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).not.toBeLessThan(8);
   });
 
   it("le déclencheur en cause est bien trg_17_app_state_feldprojektion : sans lui, la même écriture de 4000 Nachweise est ≥ ×8 plus courte", async () => {
