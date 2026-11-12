@@ -7,6 +7,7 @@
 // ============================================================
 import { Fragment } from "react";
 import "./team-b1.css";
+import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 import { gesendetZahl } from "./gesendetGruppen.js";
 import I from "./Ikon.jsx";
 import { P } from "./teamIkonen.js";
