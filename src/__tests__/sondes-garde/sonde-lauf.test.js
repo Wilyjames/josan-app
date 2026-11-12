@@ -9,7 +9,7 @@
 //   - process.exit(c) est relevé (c ≠ 0 → rouge) ; Chromium COMPLET (executablePath) refusé.
 //   Commande (toujours sous le lanceur-piège M2, sinon le script refuse) :
 //     SONDE=scripts/css-mobil/bureau-ziel-44.mjs SONDE_ARGS="@BASIS /tmp/x.json" \
-//       lanceur-sur.sh npx vitest run src/__tests__/sondes-garde/sonde-lauf.test.js
+//       lanceur-sur.sh node node_modules/vitest/vitest.mjs run src/__tests__/sondes-garde/sonde-lauf.test.js
 //     (@BASIS → http://127.0.0.1:<port> ; @PORT → <port> ; sans SONDE_ARGS : « @BASIS »)
 //  Sans SONDE (run global) : la SENTINELLE — aucun navigateur, aucun serveur :
 //   chaque script navigateur commence par scripts/sondes-garde/nur-vitest.cjs, aucun executablePath,

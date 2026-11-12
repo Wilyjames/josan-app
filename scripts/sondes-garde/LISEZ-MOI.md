@@ -8,7 +8,7 @@
 Commande (les « Usage : node … » des scripts restent vrais pour les ARGUMENTS ; on remplace l'URL par @BASIS ou le port par @PORT) :
 
     SONDE=scripts/css-mobil/bureau-ziel-44.mjs SONDE_ARGS="@BASIS /tmp/sortie.json" \
-      scripts/profils-1111/lanceur-sur.sh npx vitest run src/__tests__/sondes-garde/sonde-lauf.test.js
+      scripts/profils-1111/lanceur-sur.sh node node_modules/vitest/vitest.mjs run src/__tests__/sondes-garde/sonde-lauf.test.js
     # lanceur-sur.sh + proxy-piege.mjs : m2/chef-profils-2-1111 @dbe02f51c0 ; exiger « tentatives sortantes : 0 »
 
 Sans SONDE (run global), le même fichier est la SENTINELLE : aucun navigateur, aucun serveur.
