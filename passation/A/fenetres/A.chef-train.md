@@ -1,4 +1,4 @@
-# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 16:01Z
+# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 16:24Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -231,3 +231,16 @@
 - Phase 2 = les L de FILE-35 (ordres donnés à t34-a), SMART @8d1298bda3, T25 @a789292b53, T38 @05dc5c7180 + @2a65e8cfff.
 - 16:08Z, décision de M2 sur les C : ENTRENT 418540, 418600 v3, 402170, 402190, 431330, 418580 v2 ; SOUS CONDITION que leur wagon soit dans le 35 : 418560, 418610, 418620, 431160, 431200, 431320 ; NON : 418630 G20, 431250 fzteam. Phase 1 +19 sceau mort ba-01 @c8af81c414. JA7 : josan.vorwarnen reste AUS (patch App.jsx absent de l'union).
 - 16:04Z : règle M2 16:03Z (proxys d'outils) appliquée par t34-a (t35/env-piege.sh : npm/yarn/global-agent/docker/electron proxys + VITE_SUPABASE_* + SUPABASE_ACCESS_TOKEN désarmés ; vitest par ./node_modules/.bin/vitest, plus jamais npx). Écart déclaré : le passage des lecteurs des wagons 3+4 (lancé 15:38Z, avant la règle, par npx, proxys présents, aucun banc nav, VITE_* désarmés) est ARRÊTÉ et rejoué sous la règle ; son résultat ne compte pas.
+
+## 16:24Z — TRAIN 35 en montage (t34-a, local, rien poussé)
+- GEL annoncé à M2 : 18:30Z (tête figée + instruments + acte c-eventlog unique) ; suite entière ensuite ; GO vers 20:15Z. Tout ce qui arrive après 18:30Z part au 36. Alerte à M2 avant 18:00Z si ça bloque.
+- FILE-35 v2 = a/mig-1111 @8e214c246d (52 migrations, sans 418630 ni 431250 ; sonde v2 de 223 objets ; app_state 82 → 97). La v1 est caduque.
+- Phase 1 : wagons 1-4 montés (tête locale 41ec31ad7d), lecteurs 3+4 sous env-piege. Puis par GROUPES (accord donné) : A 5-8, B 9-13 + design-stamm-5 @79fcbc6bb5, C 14-16 + 19 + 20 (r1 avant ba-13 B), D 17-18. Une fusion --no-ff par wagon ; lecteurs une fois par groupe ; bissection si un rouge n'est pas attribué.
+- 3 CONFLITS prévus (t34-a ne résout pas) ; têtes refusionnées demandées avant 17:15Z (au plus tard 17:45Z, sinon le wagon part au 36) :
+  · T36 @81cd443fc7 contre m3t/m3t2 (App.jsx) → A.u-app1 / A.chef-uniques (…gxts, …iubi) ;
+  · design-stamm-5 contre m3t/m3t2 (App.jsx) → M2.smart-f4 (…jhm3) ;
+  · ba-13 B @ebd5c55c79 contre charge-rouges (ln-kv-schreiben-perf) → M1.ba-13 (…ilmo).
+- Pas pris : T03 @3c6100c241 (418420 non relue) ; doublons ba-14 (r1 @da760eea80, supabase @0a34d925ab) ; zero35 @588f958a54.
+- WORTLAUT-ABDECKUNG : régénéré par l'instrument au conflit (reste-non-fait).
+- Train 36 : import mort App.jsx:314 @8193b97e77 (chef-uniques) ; T03 si OUI A.mig.
+- err24 du 34 : propre (staging 0 ; prod 1 × 500 antérieur au 34).
