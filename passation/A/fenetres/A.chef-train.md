@@ -1,4 +1,4 @@
-# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 13:12Z
+# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 13:30Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -186,3 +186,9 @@
 - Rouges : sceaux-morts ② et r1-nachzug ② préexistants ; papierkorb ⑧ et dokumente-seit ① = charge (→ A.chef-lib ZEITBAENKE) ; kontrollFaktenFehlen 1 (DOUBLE CLICK), non bloquant.
 - T11 : acte accepté, posé une fois au montage du 35 (…8h2b).
 - 35 reçu : W9, harnais josan-f5 @65c0a41f97, T51 @c9f2c8eb45, conf2 @95ccb58dee, H-MAT MA ba-16, w460 @a1528eeefd, M3 T27–T30, W10, verw-c, T42, aides-garde ba-14, t37b + 402180 + @08b82cb0fb, 431130 ; 431220 sans rejeu ; SMART bloqué (420400).
+
+## 13:30Z
+- 34 : tête c502a3e5b3 tenue (aucun push d'ici le GO). A.mig : OUI confirmé, sondes-34.sql inchangée (…hac8). P04 w2-datenschicht : vert sur la tête (21/21), rouge sur ed7fbec01e → corrigé par le 34. Suite entière en cours (2/19, 0 rouge). GO DÉFINITIF à la fin.
+- 35 : base = tête du 34 (c502a3e5b3), pas ed7fbec01e. t34-a la tient en LOCAL, non poussée, rien fusionné avant ma file.
+- File 35, reçus : T51 @b65b8cf3cb ; off-l-03 p2 @028d92c782 (OUI) ; m3t/m3t2 @6fdeffd56a (OUI) ; T23 402160 (OUI M2) ; conf2 @644bf47bd8 (418430 md5 inchangé) ; css-team-kopfzahl @79df9a2af5 (OUI) ; zero-nav @25bb519e03 (sous preuve sous piège) ; r7xm @909ef5be1a ; harnais @65c0a41f97 ; w460 @a1528eeefd ; 431130 ; 431220 sans rejeu ; t37b + 402180 + @08b82cb0fb ; 420400 v2 (80f47488, OUI) → SMART débloqué ; acte c-eventlog unique (avec T11 trg_15c).
+- RETIRÉ : css-wm-tage-leiste. PAS ENCORE : T18 401800, T25 431300 (NON A.mig). Noms de personnes : DERNIER wagon, après OUI M2.
