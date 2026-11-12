@@ -19,6 +19,7 @@ const [profil, sortie, ...dateien] = argv;
 if (!profil || !sortie || !dateien.length) { console.error("usage : audit-json.mjs <profil> <sortie.json> <a.jsonl>…"); process.exit(2); }
 const zeilen = dateien.flatMap((f) => fs.readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l))).filter((z) => z.profil === profil);
 
+// 12.11 (M3.audit-gf) : ':!src/**/__tests__/**' n'exclut PAS src/__tests__/ (wildmatch) — exclusions explicites ajoutées.
 // le porteur probable : fichier source qui porte l'ancre ou la classe la plus précise du sélecteur
 const cache = new Map();
 const porteur = (s) => {
@@ -27,7 +28,7 @@ const porteur = (s) => {
   for (const k of [anker, ...klassen].filter(Boolean)) {
     if (!cache.has(k)) {
       let r = "";
-      try { r = execFileSync("git", ["grep", "-l", "-F", k, "--", "src", ":!src/**/__tests__/**", ":!**/*.test.js"], { encoding: "utf8", cwd: RACINE }).split("\n").filter(Boolean).slice(0, 2).join(", "); } catch { r = ""; }
+      try { r = execFileSync("git", ["grep", "-l", "-F", k, "--", "src", ":!src/**/__tests__/**", ":!src/__tests__/**", ":!src/diagnose/**", ":!**/*.md", ":!**/*.test.js", ":!**/*.test.jsx"], { encoding: "utf8", cwd: RACINE }).split("\n").filter(Boolean).slice(0, 2).join(", "); } catch { r = ""; }
       cache.set(k, r);
     }
     if (cache.get(k)) return cache.get(k);
@@ -41,7 +42,7 @@ const definiert = (v) => {
   if (!vcache.has(v)) {
     const e = v.replace(/[-]/g, "\\-");
     let ok = true;
-    try { execFileSync("git", ["grep", "-q", "-E", `${e}\\s*:|["'\`]${e}["'\`]`, "--", "src", "index.html", ":!src/**/__tests__/**", ":!**/*.test.js", ":!**/*.test.jsx"], { stdio: "ignore", cwd: RACINE }); } catch { ok = false; }
+    try { execFileSync("git", ["grep", "-q", "-E", `${e}\\s*:|["'\`]${e}["'\`]`, "--", "src", "index.html", ":!src/**/__tests__/**", ":!src/__tests__/**", ":!src/diagnose/**", ":!**/*.md", ":!**/*.test.js", ":!**/*.test.jsx"], { stdio: "ignore", cwd: RACINE }); } catch { ok = false; }
     vcache.set(v, ok);
   }
   return vcache.get(v);
