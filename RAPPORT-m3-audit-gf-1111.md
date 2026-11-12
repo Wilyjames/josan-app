@@ -122,7 +122,68 @@ Le pilote retiendra les 5 à 10 plus utilisées de cette liste après sa passe d
 - [ ] `docs/audit-css-1111/gf-RESUME.md` ; vérification à l'œil des 10 défauts les plus répandus.
 - [ ] RENDU au chef (bus + `send_message`).
 
-## 8. Code du pilote de modales (non commité)
+## 8. Chaîne de sortie — validée à blanc sur les 1 376 lignes déjà mesurées
+
+Toute la chaîne a été exécutée **sans navigateur**, sur le `.jsonl` partiel, pour qu'il ne reste au feu vert que la mesure :
+
+```
+node scripts/m3-css/audit-json.mjs gf <sortie.json> $S/gf.jsonl    # JSONL → .json (une case par écran×largeur×thème)
+node $S/masquer.mjs <sortie.json> $S/audit                          # masquage paie + noms de personne
+node $S/verif.mjs   <sortie.json> $S/audit                          # porte : refuse de laisser passer un nom
+node $S/resume.mjs  <sortie.json> <sortie-RESUME.md> [faux-positifs.json]
+```
+
+Résultat à blanc (couverture partielle, 62,2 %) : 2 180 cases attendues, 1 356 passées, 20 en erreur, 804 manquantes, 10 657 défauts — `cible<44` 8 124, `var-non-definie` 1 240, `contraste` 796, `texte-deborde` 484, `sombre-casse` 7, `chevauchement` 6. Ces chiffres **ne sont pas le résultat de l'audit** : ils prouvent seulement que la chaîne tient debout.
+
+### 8.1 Masquage (règle permanente : aucune donnée de paie, aucun nom de personne dans le dépôt)
+
+`src/lib/demoData.js` l. 369-374 le dit en toutes lettres : les adresses et numéros ont été remplacés par des valeurs fictives en août, **mais les NOMS sont restés** — ce sont ceux de vrais collègues. Le masquage est donc obligatoire et il est outillé, pas fait à la main :
+
+1. La liste nominative est **lue dans les données de démo du worktree** (`src/lib/demo*.js`) : 9 personnes nommées, 20 formes au total (« Prénom Nom », prénom seul, nom seul, id `prenom-nom`).
+2. Sur tout écran de paie (`lohn`, `lohnauto`, `lohnmonat`, `loehne`, y compris leurs onglets et modales) **tout** texte relevé `« … »` devient `« [masqué] »` — 416 mesures.
+3. Partout ailleurs, chaque occurrence d'un nom de la liste devient `[masqué]` — 204 occurrences.
+4. **Le sélecteur et la mesure chiffrée sont conservés intacts** : le correcteur garde de quoi travailler.
+
+### 8.2 La porte avant poussée
+
+`verif.mjs` relit le `.json` et **refuse** s'il reste une seule forme d'un nom connu, ou un texte en clair sur un écran de paie. À blanc : `OK : aucun nom de la liste ne subsiste (9 personnes vérifiées)` · `OK : aucun texte d'écran de paie en clair`.
+
+En plus de la liste connue, `candidats.mjs` cherche dans le `.json` **avant** masquage toute suite « Mot Mot » capitalisée qui ne soit pas déjà connue, pour attraper un nom que la démo n'aurait pas déclaré. Sur les 1 356 cases mesurées : **14 suites, toutes des libellés allemands ordinaires** (`Diese Eintragung`, `Neues Projekt`, `Alle Mitarbeiter`, `Mein Konto`…), **aucun nom de personne hors liste**. Ce contrôle sera rejoué sur les données complètes, et toute suite nouvelle sera traitée comme un nom.
+
+## 9. Deux défauts d'outillage trouvés, et ce que j'en fais
+
+### 9.1 Le nom d'onglet emporte le compteur de sa pastille — **corrigé dans mon arbre d'audit**
+
+`--onglets` nomme la case d'après le texte de l'onglet, compteur compris : `lage›Heute24`, `datencenter›Dossiers18`, `datencenter›Zu klären23`, `lage›KW 46`. Deux conséquences, la seconde chiffrée :
+
+- le nom de case **bouge** d'une exécution à l'autre dès que le compteur bouge — deux cases pour un même onglet ;
+- le compteur change **entre l'énumération et le clic**, et l'onglet n'est alors plus retrouvé : **les 20 seules cases en erreur de ma mesure partielle sont exactement cela**, toutes sur `lage›Ohne Datum14`, raison « onglet introuvable ». C'est donc une perte de **couverture**, pas une gêne cosmétique.
+
+Correction appliquée dans mon arbre d'audit (non commitée — la sonde est partagée par les 5 profils, c'est au chef de la répercuter) : on coupe le compteur de fin pour le **nom** et pour la **comparaison** ; le clic continue de viser l'élément, jamais le texte.
+
+```diff
+   const ONGLETS_SEL = '[role="tab"]:not(.side *):not([data-anker^="ma-tab-"])';
+-      if (ONGLETS) onglets = await page.evaluate((sel) => [...new Set([...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30)).filter(Boolean))], ONGLETS_SEL);
++      if (ONGLETS) onglets = await page.evaluate((sel) => [...new Set([...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30).replace(/\s*\d+$/, "").trim()).filter(Boolean))], ONGLETS_SEL);
+-        const ok = await page.evaluate(([sel, o]) => { const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30) === o); if (!el) return false; el.click(); return true; }, [ONGLETS_SEL, o]);
++        const ok = await page.evaluate(([sel, o]) => { const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30).replace(/\s*\d+$/, "").trim() === o); if (!el) return false; el.click(); return true; }, [ONGLETS_SEL, o]);
+```
+
+Syntaxe vérifiée (`node --check`). **Non essayée au navigateur** : l'essai demande le feu vert. Première variante écrite avec `eval()` dans la page, **écartée** : une politique de sécurité de contenu la bloquerait.
+
+### 9.2 `audit-json.mjs` date l'audit avec la mauvaise tête — **tranché, sans toucher à l'outil partagé**
+
+`audit-json.mjs` pose `base` par `git rev-parse HEAD` et cherche le porteur probable par `git grep … -- src`, **dans le dossier courant**. Lancé « depuis le clone, sur la branche » comme le dit le cahier de poste, il inscrit la tête de *ma branche de rapport* (`a5e2b4164a` à blanc) au lieu de la base d'audit `60ffc07bdf`, et il cherche le porteur dans les sources de **prod 33 sans les corrections fusionnées** — donc un porteur faux ou vide pour tout ce qui a bougé dans W1…W7.
+
+Tranché seul (PROTOCOLE §5), sans modifier l'outil partagé : je le lancerai **depuis le worktree d'audit**, en lui donnant le chemin **absolu** de la sortie dans mon clone :
+
+```
+cd $S/audit && node scripts/m3-css/audit-json.mjs gf /home/user/josan-app/docs/audit-css-1111/gf.json $S/gf.jsonl
+```
+
+`base` vaudra alors `60ffc07bdf` et le porteur sera cherché dans les sources réellement mesurées. Le fichier arrive quand même sur ma branche. **Raison** : un audit qui se date d'une tête qu'il n'a pas mesurée n'est pas relisible. À signaler au chef pour les 4 autres profils.
+
+## 10. Code du pilote de modales (non commité)
 
 ```js
 // =============================================================================
