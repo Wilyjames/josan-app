@@ -11,12 +11,12 @@
 //  gäbe. Der Rest des Hauses liest ihn wie bisher (`istSitzungTot`) ; nichts
 //  verlässt das Gerät. Mit Sitzung : unverändert (auch ein abgelaufenes
 //  Token geht hinaus — der Server entscheidet, und `auth-js` erneuert).
-//  Andere Tabellen (profiles, app_config …) : unberührt — app_config hat
-//  seine eigene Regel (data/sitzungsPoll.js, 07acb80b0).
+//  12.11.2026 : JEDE Tabelle unter /rest/v1/ ist bewacht, AUSSER app_config —
+//  sie hat ihre eigene Regel (data/sitzungsPoll.js, 07acb80b0).
 //  Modul ohne Import (n°98). Banc : src/__tests__/perf-0311/.
 // ============================================================
 
-const BEWACHT = /\/rest\/v1\/(app_state(\?|\/|$)|notifications(\?|\/|$)|rpc\/)/;   // 12.11.2026 · M2 (prod 10:09:06Z, 42501 « permission denied for table notifications ») : la cloche aussi, anon n'a aucun grant sur notifications ; banc m2-notif-anon-1112
+const BEWACHT = /\/rest\/v1\/(?!app_config(\?|\/|$))/;   // 12.11.2026 · M2 : tout /rest/v1/ (tables et rpc) sauf app_config (gardée par sitzungsPoll, PERF-0311 ③) — anon n'a de grant sur aucune table de public (revoke 20260827120000, 20261031123720) ; /auth/, /storage/, /functions/, /realtime/ jamais retenus ; bancs m2-rest-ohne-sitzung-1112, m2-notif-anon-1112
 
 function kopfLesen(headers, name) {
   if (!headers) return null;
