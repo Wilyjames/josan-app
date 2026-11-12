@@ -239,12 +239,24 @@ describe("③ ROUTAGE DE L09 ET L11 — les semis de demo qui partaient sans fil
     // SYNCHRONES, donc leur poser un `.catch` planterait tout de suite
     // (`undefined.catch`). Elles restent donc nues, et c'est juste —
     // il faudra les rattraper AVEC leur moitie, pas avant.
+    // 12.11.2026 (A.u-app3, C7 de l'audit material) — LA MOITIÉ DE MATERIAL EST ARRIVÉE :
+    // `seedeDemoMaterial` est `async` (modules/material/repository.js). Comme annoncé
+    // ci-dessus, il est rattrapé AVEC elle : `.catch` au site de l'effet, `await` dans
+    // `useDemo` — voir le cas qui suit. Les quatre autres restent synchrones, donc nus.
     for (const f of ["seedeDemoSakraKanal", "seedeDemoAnschlaege", "seedeDemoStatistik",
-      "seedeDemoMaterial", "seedeDemoKoordination"]) {
+      "seedeDemoKoordination"]) {
       expect(APP, `${f} a recu un .catch alors qu'il est synchrone ici`)
         .not.toContain(f + "(d).catch(");
       expect(APP).not.toContain(f + "().catch(");
     }
+  });
+
+  it("Material, devenu async, est rattrapé aux DEUX sites (C7, audit material)", () => {
+    const MAT = fs.readFileSync(new URL("../../../modules/material/repository.js", import.meta.url), "utf8");
+    expect(MAT).toMatch(/export async function seedeDemoMaterial\(/);
+    expect(APP.split('seedeDemoMaterial().catch(e=>console.warn("[demo] Material",e));').length - 1).toBe(1);
+    expect(APP.split("await seedeDemoMaterial();").length - 1).toBe(1);
+    expect(APP, "un appel nu, ni attendu ni rattrapé").not.toMatch(/(?<!await )(?<![.\w])seedeDemoMaterial\(\);/);
   });
 
   // ----------------------------------------------------------------
@@ -282,8 +294,10 @@ describe("③ ROUTAGE DE L09 ET L11 — les semis de demo qui partaient sans fil
       expect(t, `${FN[i]} n'est pas attendu dans useDemo`)
         .toContain('await ' + FN[i] + '(');
     }
-    // et le compte est exact : six `await seedeDemo…` dans cette tranche-la.
-    expect((t.match(/await seedeDemo/g) || []).length).toBe(6);
+    // et le compte est exact : six `await seedeDemo…` dans cette tranche-la,
+    // plus Material depuis qu'il est async (12.11.2026, C7 de l'audit material).
+    expect((t.match(/await seedeDemo/g) || []).length).toBe(7);
+    expect(t).toContain("await seedeDemoMaterial(");
   });
 
   it("dans le `useEffect`, AUCUN ne l'est — et ce n'est pas un oubli", () => {
