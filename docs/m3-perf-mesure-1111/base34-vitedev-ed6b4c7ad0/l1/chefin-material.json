@@ -1,0 +1,92 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "chefin",
+   "ev": {
+    "bootAn": 1500,
+    "bootAus": 2426,
+    "txt": "Lädt … | ⚠ STAGING · TEST",
+    "menue": 2606,
+    "ruhe": 4174
+   },
+   "menue_ms": 2606,
+   "req_bis_menue": 13,
+   "kb_bis_menue": 372,
+   "statik_kb_gz_bis_menue": 0,
+   "statik_n_bis_menue": 247,
+   "req_bis_ruhe": 27,
+   "kb_bis_ruhe": 394,
+   "db_ms": 424,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "87-344 POST token",
+    "666-931 rechte_katalog",
+    "672-961 role_permissions 60KB",
+    "680-962 role_permissions 50KB",
+    "932-1188 profiles",
+    "1514-1769 (app:demoglobal,plan:index)",
+    "1519-1772 plan_wochen",
+    "1522-1774 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1787-2115 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 84KB",
+    "1811-2135 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1839-2114 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1843-2399 POST rpc/plan_wochen_lesen 70KB",
+    "2130-2386 POST rpc/app_state_eigen_viele_lesen[state:conf2+state:durchfuehrung+state:zeitbefunde]"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:material"
+    ],
+    "ms_klick_bis_letztes": 1175,
+    "statik_kb_gz_gesamt": 0,
+    "statik_kb_gz_schirm": 0,
+    "statik_schirm": [
+     "/src/modules/material/matBereiche.js 0",
+     "/src/modules/material/sucheQuellen.js 0",
+     "/src/modules/material/mieteEnde.js 0",
+     "/src/modules/gemeinsam/useOrdnung.js 0",
+     "/src/modules/material/ausgabeRueckgabe.js 0",
+     "/src/modules/material/verfolgungKpis.js 0",
+     "/src/modules/material/materialWoche.js 0",
+     "/src/modules/material/mieteGesten.js 0",
+     "/src/modules/material/wochenRueckblick.js 0"
+    ],
+    "req_schirm": 2,
+    "kb_schirm": 0,
+    "doppelt": [],
+    "req_liste": [
+     "state:monatsabschluss 0KB",
+     "POST rpc/app_state_eigen_lesen[state:monatsabschluss] 0KB"
+    ],
+    "knoten": 882,
+    "titel": "Material",
+    "lt_n": 2,
+    "lt_max": 451,
+    "lt_summe": 551
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 1,
+    "gesamt": 1,
+    "req_gesamt": 31,
+    "schluessel": 1
+   }
+  }
+ ]
+}
