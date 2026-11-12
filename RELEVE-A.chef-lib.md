@@ -378,3 +378,9 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-refus lot 8 : ④ chrono tranché (a), commit attendu.
 - p002-5 lot G : renvoyé à a/lot-g-p002-5-verdict-1111 @8c5e3f901e.
 - Vivantes : l-refus, l-audit-mix.
+
+## 00:38Z
+- l-refus lot 9 : ba04-7 AUS pour le 34 @4ed5efa71b (remplace 2232965db2) relayé ; 9b BA06-B2 @57c3cbfdff relayé (AUS de build). Lot 8 tête @a8fb895073.
+- l-refus lot 10 : H3 (308000 en prod), rouges demo-welt-netz/w2-datenschicht, G13.
+- Question A : audit/db-anforderungen.js + zustaendigkeit.js non montés.
+- Vivantes : l-refus, l-audit-mix.
