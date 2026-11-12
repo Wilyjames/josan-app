@@ -2801,7 +2801,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .esk-liste .kf-item-h{flex-wrap:nowrap;align-items:center}
 .esk-liste .kf-item-t{flex:1 1 auto;min-width:0}
 .esk-liste .kf-item-h .btn-ghost.sm{flex:0 0 auto;min-width:5.5em;text-align:center;white-space:nowrap}
-.kf-item-d{margin-left:auto;font-size:var(--fs-xxs);color:var(--tx-muted)}
+.kf-item-d{margin-left:auto;font-size:var(--fs-xxs);color:${C.slate2}}
 .kf-item-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic;overflow-wrap:break-word}
 .kf-item-z{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--tx-body)}
 /* 11.08 — un constat du Prüfassistent qui MENE quelque part. Il garde
@@ -7295,7 +7295,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ca-tel{background:${C.primPale};color:var(--tx-gold);border-color:${C.primSoft}}
 /* 05.09 : #25D366 est le vert d une marque, pas celui de la maison — et il
    rendait 1,9:1 sous du blanc. Vert de la palette : 6,2:1. */
-.ca-wa{background:var(--st-ok);color:var(--st-voll-tx)}
+.ca-wa{background:${C.green};color:#fff}
 .ca-mail{background:${C.lineSoft};color:${C.ink};border-color:${C.line}}
 [data-theme=dark] .contact-actions .ca-name{color:#9AA6B4}
 [data-theme=dark] .ca-tel{background:#2E2412;color:#E7C98C;border-color:#5A4423}
@@ -8477,7 +8477,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .pk-z{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2)}
 /* Les chiffres qui s alignent le sont : Soll, Ist et la difference en tabulaire. */
 .pk-soll,.pk-real,.pk-diff,.pk-diff .wchip{font-variant-numeric:tabular-nums}
-.pk-leer{color:var(--tx-muted)}
+.pk-leer{color:${C.slate2}}
 .pk-status-in{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 /* Le motif ne court pas sur trois lignes : deux au plus, la suite en infobulle. */
 .pk-grund{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
@@ -8490,7 +8490,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .pk-kopf{border-bottom-color:#6E5628}
 [data-theme=dark] .pk-kopf>span{color:#96A2B2}
 [data-theme=dark] .pk-grund{color:#9AA6B4}
-[data-theme=dark] .pk-leer{color:var(--tx-muted)}
+[data-theme=dark] .pk-leer{color:#6C7889}
 [data-theme=dark] .pkx-row.pk-fehlt{background:#2C1A1A;box-shadow:inset 3px 0 0 #E39A96}
 /* Sous 640 px la ligne se stacke : l en-tete disparait, chaque cellule reprend
    son etiquette par data-l, et le doigt garde ses 44 px. */
@@ -11631,7 +11631,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
         n est pas un champ grise : elle porte son motif a la place (S38).
         Aucune couleur en dur : tout vient des jetons du theme. ---- */
 .lnwb{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
- border:1px solid var(--linie);border-radius:12px;background:var(--grund);min-width:0}
+ border:1px solid ${C.line};border-radius:12px;background:${C.paper};min-width:0}
 .lnwb-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .lnwb-kopf h4{margin:0;font-size:var(--fs-md);color:${C.ink}}
 .lnwb-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
@@ -11674,7 +11674,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
         (clause 228). Cibles de 44 px, focus visible, aucune couleur en dur :
         tout vient des jetons du theme, en clair comme en sombre. ---- */
 .lnp{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
- border:1px solid var(--linie);border-radius:12px;background:var(--grund);min-width:0}
+ border:1px solid ${C.line};border-radius:12px;background:${C.paper};min-width:0}
 .lnp-klein{padding:var(--sp-2);border:0;background:transparent}
 .lnp-sichten,.lnp-achsen{min-width:0}
 .lnp-sichten button,.lnp-achsen button{min-height:var(--tap)}
@@ -11753,7 +11753,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    reference d une piece a cheval (decision 30), les propositions motivees et
    les points a verifier (section 9), la passerelle classique (section 12). */
 .lnp-aufgabe,.lnp-uebergang,.lnp-pruefen{display:flex;flex-wrap:wrap;align-items:center;
- gap:var(--sp-1) var(--sp-2);min-width:0;color:var(--tx-muted);font-size:var(--fs-xs);
+ gap:var(--sp-1) var(--sp-2);min-width:0;color:${C.slate};font-size:var(--fs-xs);
  overflow-wrap:break-word}
 .lnp-aufgabe>button{min-height:var(--tap)}
 .lnp-uebergang,.lnp-pruefen{padding:var(--sp-2);border:1px solid ${C.line};
