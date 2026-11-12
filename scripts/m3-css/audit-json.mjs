@@ -53,7 +53,9 @@ const defauts = (z) => {
   if (z.hscroll) d.push({ critere: "hscroll", selecteur: z.hscroll.fautifs?.[0]?.s || "page", mesure: `scrollWidth ${z.hscroll.scrollWidth} > ${z.breite}` });
   for (const t of z.texteDeborde || []) d.push({ critere: "texte-deborde", selecteur: t.s, mesure: `« ${t.t} » +${t.de}px (${t.cas})` });
   for (const o of z.chevauchement || []) d.push({ critere: "chevauchement", selecteur: `${o.a} ✕ ${o.b}`, mesure: `« ${o.ta} » ✕ « ${o.tb} » ${o.px}` });
-  for (const c of z.ciblePetite || []) d.push({ critere: "cible<44", selecteur: c.s, mesure: `« ${c.t} » ${c.wh}${z.touch ? " (tactile)" : " (souris)"}` });
+  // 12.11 (M3.audit-admin) : 44 px est le plancher du POUCE ; à la souris le plancher WCAG 2.5.8 est 24 px. Le défaut reste
+  // « cible<44 » (ordre du propriétaire), mais chaque cas porte `sous24` pour que le résumé sépare les deux lectures.
+  for (const c of z.ciblePetite || []) { const [w, h] = String(c.wh).split("x").map(Number); d.push({ critere: "cible<44", selecteur: c.s, mesure: `« ${c.t} » ${c.wh}${z.touch ? " (tactile)" : " (souris)"}`, tactile: !!z.touch, sous24: Math.min(w, h) < 24 }); }
   for (const c of z.contraste || []) d.push({ critere: "contraste", selecteur: c.s, mesure: `« ${c.t} » ${c.ratio}:1 (seuil ${c.seuil}) ${c.fg} sur ${c.bg}` });
   for (const v of (z.varNonDefinie || []).filter((x) => !definiert(x.v))) d.push({ critere: "var-non-definie", selecteur: v.v, mesure: `sans repli : ${v.wo}` });
   for (const s of z.sticky || []) d.push({ critere: "sticky-transparent", selecteur: s.s, mesure: `${s.pos} fond ${s.bg}` });
@@ -85,7 +87,7 @@ for (const e of ecrans) for (const b of largeurs) for (const t of themes) {
   passees++;
   const d = defauts(z);
   if (d.length) avecDefaut++;
-  for (const x of d) parCritere[x.critere] = (parCritere[x.critere] || 0) + 1;
+  for (const x of d) { parCritere[x.critere] = (parCritere[x.critere] || 0) + 1; if (x.critere === "cible<44") { const k = `cible<44 ${x.tactile ? "tactile" : "souris"}${x.sous24 ? " <24" : " 24-43"}`; parCritere[k] = (parCritere[k] || 0) + 1; } }
   liste.push({ ecran: e, largeur: b, theme: t, tactile: !!z.touch, pfad: z.pfad, statut: d.length ? "defauts" : "ok", defauts: d });
 }
 const total = ecrans.length * largeurs.length * themes.length;
