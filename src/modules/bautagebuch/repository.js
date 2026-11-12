@@ -37,8 +37,10 @@ async function rpc(name, args) {
 export const AUSSTEHEND_LAGER = "bautagebuch:ausstehend";
 export const ABGELEHNT_LAGER = "bautagebuch:abgelehnt";
 const hoerer = new Set();
-function lesen(k) { try { const v = JSON.parse((typeof localStorage !== "undefined" && localStorage.getItem(k)) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } }
-function schreibenLager(k, l) { try { if (typeof localStorage !== "undefined") localStorage.setItem(k, JSON.stringify(l)); } catch { /* appareil plein : l'écran garde la saisie */ } for (const h of hoerer) { try { h(); } catch { /* un écran fermé */ } } }
+// Les deux magasins sont nommés par leur constante à chaque accès (le relevé des clés locales, praefixliste…, lit le code).
+function roh(k) { if (typeof localStorage === "undefined") return null; return k === ABGELEHNT_LAGER ? localStorage.getItem(ABGELEHNT_LAGER) : localStorage.getItem(AUSSTEHEND_LAGER); }
+function lesen(k) { try { const v = JSON.parse(roh(k) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } }
+function schreibenLager(k, l) { try { if (typeof localStorage !== "undefined") { if (k === ABGELEHNT_LAGER) localStorage.setItem(ABGELEHNT_LAGER, JSON.stringify(l)); else localStorage.setItem(AUSSTEHEND_LAGER, JSON.stringify(l)); } } catch { /* appareil plein : l'écran garde la saisie */ } for (const h of hoerer) { try { h(); } catch { /* un écran fermé */ } } }
 export const ortSchluessel = (o) => `${o.weekTag}|${o.block}|${o.tag}`;
 export const ausstehend = () => lesen(AUSSTEHEND_LAGER);
 export const abgelehnt = () => lesen(ABGELEHNT_LAGER);
@@ -64,14 +66,14 @@ export const bautagebuchRepository = Object.freeze({
     const f = eintragFehler(eintrag);
     if (f) throw new Error(f);
     const x = { id, weekTag, block, tag, eintrag, ts: new Date().toISOString() };
-    const k = ortSchluessel(x);
+    const ortK = ortSchluessel(x);   // pas « k » : le relevé des clés locales (praefixliste…) lirait « k » de getItem(k) comme ce template
     try {
       const r = await einmalSenden(x);
-      schreibenLager(AUSSTEHEND_LAGER, ausstehend().filter((y) => ortSchluessel(y) !== k));
+      schreibenLager(AUSSTEHEND_LAGER, ausstehend().filter((y) => ortSchluessel(y) !== ortK));
       return { gespeichert: true, eintrag: r };
     } catch (e) {
       if (!e || !e.ohneNetz) throw e;
-      schreibenLager(AUSSTEHEND_LAGER, [...ausstehend().filter((y) => ortSchluessel(y) !== k), x]);
+      schreibenLager(AUSSTEHEND_LAGER, [...ausstehend().filter((y) => ortSchluessel(y) !== ortK), x]);
       return { gespeichert: false, wartet: true };
     }
   },
