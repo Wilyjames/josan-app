@@ -161,7 +161,7 @@ describe("S21 — faux rouge : le bouton de creation existe", () => {
     // l'appelle avec sa propre uid, son logEreignis et sa sperre. Le banc
     // lisait ces deux textes dans App.jsx : il les lit là où ils sont, et il
     // JOUE la fabrique au lieu de croire un commentaire.
-    expect(APP, "App.jsx importe la fabrique").toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+    expect(APP, "l'écran Stammdaten importe la fabrique (RÉÉCRIT ET DÉCLARÉ : import mort d'App.jsx retiré après T36)").toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../verwaltung/mitarbeiterAnlegen.js";');
     expect(APP, "et sa fermeture l'appelle, avec sa uid, sa fonction standard et son journal")
       .toMatch(/const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis\b/);
     const borne = [];
