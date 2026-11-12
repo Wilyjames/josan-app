@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-11 22:21.
+Compile le 2026-11-12 00:30.
 
 ## Le compte
 
@@ -38,7 +38,7 @@ Leur preuve se lie par le TITRE dans les dossiers, jamais par le numero.
 ## Le code sans loi
 
 Modules de src/modules sans UNE citation du Wortlaut :
-ma-einreichen, ma-profil, ma-suche, maB3, maHeute, maTabbar, maTabbarB2, maTeamB2, suche
+ma-einreichen, ma-profil, ma-suche, maB3, maHeute, maTabbar, maTabbarB2, maTeamB2
 
 ## Les regles prouvees SEULEMENT par une revendication de Revier
 
@@ -193,7 +193,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 21 | IMPORT DEPUIS LE DATENCENTER : pour remplir un BAUSTELLEN-BOX | Revier seul | R22 | 0 | — |
 | 22 | Dans le DATENCENTER, chaque document doit être VISIONNABLE (aperçu à | code | R22 | 3 | — |
 | 23 | Le KRAFTSTOFF-MANAGER a accès COMPLET au FUHRPARK, mais en LECTURE | code | R12 | 22 | — |
-| 24 | LA DIFFÉRENCE DU TANKBELEG SE SOLDE, ET LA DETTE SE REMET À ZÉRO. | code | R3 | 57 | — |
+| 24 | LA DIFFÉRENCE DU TANKBELEG SE SOLDE, ET LA DETTE SE REMET À ZÉRO. | code | R3 | 58 | — |
 | 25 | LA CONVERSATION AUTOUR DU TANKBELEG DOIT ÊTRE VISIBLE ET RÉPONDABLE | code | R3 | 43 | — |
 | 26 | LA RÉPARTITION DES COÛTS EST FAUSSE — IL FAUT UN PANNEAU QUI LA RÈGLE. | code | R19 | 1 | — |
 | 27 | MÊME CHOSE POUR LA PSA & LA KLEIDUNG. IL FAUT UN INVENTAIRE DES COÛTS : | code+dossier | R7 | 2 | R07 |
@@ -296,7 +296,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 124 | LE TRANSFERT DANS LE RETOUR GROUPÉ, ET LA CASCADE QUI AGIT. | code+dossier | R11 | 1 | R11 |
 | 125 | LE CONCEPT D'OPTIMISATION EST COUVERT — §7, §9.4, §12. | Revier seul | R20 | 0 | — |
 | 126 | §12 EST À L'ÉCRAN — ET LE VERLAUF DIT ENFIN LES CONSÉQUENCES. | Revier seul | R22 | 0 | — |
-| 127 | §14.3 — LE CONFLIT DE VERSION SE DIT EN CLAIR, ET NE SE PERD | code | R26 | 2 | — |
+| 127 | §14.3 — LE CONFLIT DE VERSION SE DIT EN CLAIR, ET NE SE PERD | code | R26 | 3 | — |
 | 128 | LA REVUE QUE JE DEVAIS ET QUE J'AVAIS OUBLIÉE. | Revier seul | METHODE-v10 | 0 | — |
 | 129 | LES DOUZE POINTS SANS ÉCRAN SONT BRANCHÉS. | code | R20 | 1 | — |
 | 130 | CE QUI EST OUVERT DOIT S'OUVRIR. | Revier seul | R17 | 0 | — |
@@ -564,12 +564,12 @@ aller lire, et le compte ne doit pas monter en silence.
 | 404 | UN CLIC SUR UN KASTEN N'OUVRE QUE LE KASTEN DU JOUR CLIQUÉ, PAS LE KASTEN ENTIER AVEC LES AUTRES JOURS. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
 | 405 | LE MODE SOMBRE EST AMÉLIORÉ ET OPTIMISÉ. | Revier seul | FENSTER-Responsive (403 und 405, neu zu vergeben nach dem Verschwinden von Taeches manquantes) | 0 | — |
 | 406 | FRÜH, SPÄT ET NACHT RESTENT SUR LA MÊME LIGNE DU KASTEN : AUCUNE LIGNE SUPPLÉMENTAIRE POUR UNE SCHICHT. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
-| 407 | L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNEL ET TRÈS POUSSÉ. | code | FENSTER-Reprise (Konzept Navigation, Lose N1 bis N6) | 23 | — |
+| 407 | L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNEL ET TRÈS POUSSÉ. | code | FENSTER-Reprise (Konzept Navigation, Lose N1 bis N6) | 24 | — |
 | 408 | LE LN-MANAGEMENT PEUT OUVRIR L'AKTE LUI-MÊME, ET UN GUIDE LUI DIT LES | code | — | 3 | — |
 | 409 | LA VERWALTUNG INVITE LES MITARBEITER, ET LE SERVEUR L'ACCEPTE. | code | FENSTER-Wochenplan (Einladung: Edge Function admin-accounts in Produktion zu deployen) | 1 | — |
 | 410 | LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'OÙ QU'IL VIENNE ; TOUT SE RECALCULE À CHAQUE | code | — | 28 | — |
 | 411 | LA COLONNE « BAUSTELLE » DU WOCHENPLAN DISPARAÎT : SES PARAMÈTRES VIVENT DANS LE KASTEN DE LA BAUSTELLE. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 5 | — |
-| 412 | LE WOCHENPLAN EST TROP GROSSIER ET TROP LAID SUR L'ÉCRAN DE TRAVAIL : IL DEVIENT STYLÉ ET RAFFINÉ, RESPONSIVE E | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 3 | — |
+| 412 | LE WOCHENPLAN EST TROP GROSSIER ET TROP LAID SUR L'ÉCRAN DE TRAVAIL : IL DEVIENT STYLÉ ET RAFFINÉ, RESPONSIVE E | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 4 | — |
 | 413 | DANS LE DÉTAIL D'UNE SCHICHT, UN MATÉRIEL PEUT PORTER PLUSIEURS STATUTS (AUFBAU, VORHALTUNG, ABBAU, AUFBAU UND | code | — | 6 | — |
 | 414 | KW 41 ET 42 : L'EXCEL FAIT FOI, LE VÉCU EST GARDÉ, ET L'ÉCRITURE A ÉTÉ | Revier seul | FENSTER-Koordination (KW 41 und 42: Fusion schreiben in Produktion, CAS auf Versionen) | 0 | — |
 | 415 | LA MAQUETTE DU WOCHENPLAN SE CONSTRUIT. Lu comme un feu vert pour | Revier seul | FENSTER-Wochenplan (Maquette: gruenes Licht zum Bauen) | 0 | — |
@@ -612,7 +612,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 452 | LES TROIS DOCUMENTS (LEISTUNGSNACHWEIS, CHECKLISTE, BAUSTELLENKONTROLLE) | code | — | 14 | — |
 | 453 | LA CHARTE DE L'EXPÉRIENCE : LES AGENTS RECONÇOIVENT L'APP DANS CE | code | — | 2 | — |
 | 454 | LE SYSTÈME DES DOSSIERS EST PROGRAMMÉ EN ENTIER. Reçu le 08.10.2026, | code | — | 20 | — |
-| 455 | TOUT CE QUI MANQUE EST PROGRAMMÉ : LA SEITENABDECKUNG ET LE GATE SWEEP | code | — | 69 | — |
+| 455 | TOUT CE QUI MANQUE EST PROGRAMMÉ : LA SEITENABDECKUNG ET LE GATE SWEEP | code | — | 70 | — |
 | 456 | AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE | code | — | 15 | — |
 | 457 | RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE | code | — | 4 | — |
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | code | — | 2 | — |
@@ -634,7 +634,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | code | FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive) | 16 | — |
 | 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | code | FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument) | 12 | — |
 | 476 | LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU | Revier seul | FENSTER-Koordination (die Atmung des Menues ist angenommen, die Charta des Menues geschlossen; kein Fenster Menue) | 0 | — |
-| 477 | LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT | code | FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig) | 18 | — |
+| 477 | LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT | code | FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig) | 19 | — |
 | 478 | LA SEITENABDECKUNG N'EST PAS DANS LA CHAÎNE 7 : ELLE PART À PART, PAR | Revier seul | FENSTER-Koordination (die Seitenabdeckung ist nicht in Kette 7, sie geht in eigener Kette) | 0 | — |
 | 479 | LE TEST D'ENTREPRISE DE QUATORZE JOURS EST REPRIS POUR L'APP | code | FENSTER-Koordination (der Unternehmenstest von vierzehn Tagen wird fuer die App wieder aufgenommen, Konzept LAUF 3) | 1 | — |
 | 480 | AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI | code | FENSTER-Koordination (Unternehmenstest LAUF 3: keine neuen Daten, der Test nutzt die vorhandenen Saaten) | 27 | — |
@@ -673,7 +673,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 513 | LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À | code | — | 6 | — |
 | 514 | LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE | code | — | 11 | — |
 | 515 | SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN | code | — | 5 | — |
-| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 19 | — |
+| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 21 | — |
 | 517 | LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. État : | code | — | 3 | — |
 | 518 | L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU | code | — | 3 | — |
 | 519 | UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG | code | — | 2 | — |

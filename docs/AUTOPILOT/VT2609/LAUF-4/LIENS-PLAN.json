@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T22:18:06.143Z",
+ "erzeugtAm": "2026-11-12T01:54:54.823Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -37,7 +37,7 @@
   "chaines": 17,
   "portesCiteesInconnues": 53,
   "lectures": 13884,
-  "ancresIntrouvables": 216
+  "ancresIntrouvables": 215
  },
  "parJour": {
   "2026-11-26": {
@@ -120227,6 +120227,7 @@
     "cacheQuelle",
     "edgeFehler",
     "konfigSetzen",
+    "offlineSensibelSetzen",
     "r.json",
     "sb",
     "text"
@@ -123791,8 +123792,8 @@
    "gestesCompte": 6,
    "definiEn": [
     "src/modules/notifications/repository.js:319",
-    "src/modules/notifications/repository.js:1655",
-    "src/modules/notifications/repository.js:2071"
+    "src/modules/notifications/repository.js:1657",
+    "src/modules/notifications/repository.js:2073"
    ],
    "appelleRpc": [
     "push_geraet_austragen"
@@ -126368,8 +126369,8 @@
    "gestesCompte": 6,
    "definiEn": [
     "src/modules/notifications/repository.js:323",
-    "src/modules/notifications/repository.js:1637",
-    "src/modules/notifications/repository.js:2073"
+    "src/modules/notifications/repository.js:1639",
+    "src/modules/notifications/repository.js:2075"
    ],
    "appelleRpc": [
     "push_geraet_eintragen"
@@ -128907,8 +128908,8 @@
    "gestesCompte": 6,
    "definiEn": [
     "src/modules/notifications/repository.js:330",
-    "src/modules/notifications/repository.js:1683",
-    "src/modules/notifications/repository.js:2075"
+    "src/modules/notifications/repository.js:1685",
+    "src/modules/notifications/repository.js:2077"
    ],
    "appelleRpc": [
     "push_probe_anfordern"
@@ -129185,7 +129186,7 @@
    ],
    "gestesCompte": 5,
    "definiEn": [
-    "src/modules/notifications/repository.js:2028"
+    "src/modules/notifications/repository.js:2030"
    ],
    "parCeQuElleAppelle": [
     "hinfaelligeMeldungIds"
@@ -129206,8 +129207,8 @@
    "gestesCompte": 9,
    "definiEn": [
     "src/modules/notifications/repository.js:316",
-    "src/modules/notifications/repository.js:1647",
-    "src/modules/notifications/repository.js:2070"
+    "src/modules/notifications/repository.js:1649",
+    "src/modules/notifications/repository.js:2072"
    ],
    "appelleRpc": [
     "glocke_lesestand"
@@ -129665,6 +129666,7 @@
    "parCeQuElleAppelle": [
     "REV_PUFFER.set",
     "austritte",
+    "deDatumInstant",
     "isoDay",
     "revDate"
    ],
@@ -132354,7 +132356,7 @@
    ],
    "orte": [
     "src/lib/storage.js:815",
-    "src/modules/material/repository.js:3060"
+    "src/modules/material/repository.js:3065"
    ],
    "liensDuMemeFait": [
     "backup.adminProtokolleLoeschen>kv:state:material",
@@ -133374,14 +133376,6 @@
    "2026-11-29|verwaltung|ohne-r2|dateienRepository.statusSetzen#kontrolle",
    "2026-11-29|verwaltung|passage|dateienRepository.statusSetzen#kontrolle",
    "2026-12-04|lnb|recht-entzogen|dateienRepository.statusSetzen#kontrolle"
-  ],
-  "rentab": [
-   "2026-11-26|k10-statistiker-rentab#deckung",
-   "2026-11-27|gf|veraltet|entscheidungRepository.wirkungErfassen#kontrolle",
-   "2026-11-27|gf|veraltet|entscheidungRepository.wirkungErfassen#kontrolle",
-   "2026-11-27|statistiker|falscher-akteur|entscheidungRepository.wirkungErfassen#kontrolle",
-   "2026-11-27|teamleiter|passage|entscheidungRepository.wirkungErfassen#kontrolle",
-   "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle"
   ],
   "teamleiter-eskalation-aufgabe-fallige": [
    "2026-11-29|teamleiter|funktion|teamleiter-ueberwachung-zugewiesen#v3"

@@ -54,7 +54,7 @@ import { allEinsaetze } from "../../lib/woche.js";
 import { normSd } from "../../lib/lohn.js";
 import { buildGeld, normFin } from "../../lib/geld.js";
 // Phase C (12.09.2026) : l'archive des pièces (⑮), l'Unternehmensbuch (⑫), « Mein Buch » (⑬).
-import { DOKUMENTATIONEN_KEY, normArchiv, archivEintragBauen, archivEintragEinfuegen, mitNummer, archivFuer, archivSchluessel } from "./archiv.js";
+import { DOKUMENTATIONEN_KEY, normArchiv, archivEintragBauen, archivEintragEinfuegen, mitNummer, archivFuer, archivSchluessel } from "./archiv.js"; import { archivBasisMitServer } from "./archivNummer.js";
 import { unternehmensbuch } from "./buecher/unternehmen.js";
 import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.js";
 import { ABTEILUNGEN } from "./logic.js";
@@ -794,7 +794,7 @@ LESER.statistik = async (spanne, { jetzt = new Date() } = {}) => {
   const [{ fahrzeugKostenAnteilig }, { wirkungFuer, kostenmodell, expandRecurring, kostenHorizont }] = await Promise.all([import("../fuhrpark/kostenAnteil.js"), import("../statistik/logic.js")]); const stPeriode = spanne.art === "woche" ? "woche" : spanne.art; let rent = rentabilitaetJeBaustelle({ einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, echterKraftstoff: baustellenMitEchtemKraftstoff(kostenPositionen), erloes: geld.erloes, lohnTeile: geld.lohnTeileBy,   // 06.11.2026 (AUDIT-KOSTEN K04) : « payé, sinon estimation » (décision du 26.10), comme l'écran (firmenkosten.js) — `fuelBy: {}` datait du 12.09, d'avant la règle ; EXT-01 (28.10.2026) : la même répartition des coûts de véhicule que l'écran (firmenkosten.js)
     kostenPositionen: fahrzeugKostenAnteilig(unterkunftBelegungenAufloesen(expandRecurring(kostenPositionen, { bis: kostenHorizont(stPeriode, spanne.von) }) /* statistik W6 (10.11.2026) : les coûts récurrents dépliés jusqu'à l'horizon, comme l'écran (firmenkosten.js#kostenPositionenFuer) — un Leasing mensuel ne pesait que sur le mois de sa saisie */, geld.all), { fahrzeuge: leer(fp && fp.fahrzeuge), zuordnungen: leer(fp && fp.zuordnungen), anfragen: leer(fuelreq && fuelreq.anfragen), mitarbeiter: sd.mitarbeiter || [], einsaetze: geld.all }, { decisions: (stat && stat.zuordnungen) || {}, ausnehmen: (kp) => wirkungFuer(kp, kostenmodell(stat && stat.einstellungen)) === "nicht_umlegen" }), decisions: (stat && stat.zuordnungen) || {}, periode: stPeriode, ankerIso: spanne.von, einstellungen: stat && stat.einstellungen });
   try { const [{ mitFirmenSeaue, mitLohnAgregat, lohnDatenFehlenIn }, { firmenQuellenLesen }, { lohnkostenRepository }] = await Promise.all([import("../statistik/firmenkosten.js"), import("../statistik/firmenQuellen.js"), import("../statistik/lohnkosten.js")]);   // statistik W7 (10.11.2026) : le total du livre = celui de l'écran — Lohn-Agregat sans taux, puis les seaux « ohne Baustelle » (Abwesenheiten, Büro, Mindestlohn, Gemeinkosten, nicht zugeordnet), par les fonctions de l'écran (firmenkosten.js#ergebnisAusGeld)
-    const fehlt = lohnDatenFehlenIn(geld, rent), lk = mitLohnAgregat({ geld, res: rent, lohnDatenFehlen: fehlt }, await lohnkostenRepository.liste().catch(() => null)); rent = mitFirmenSeaue(lk.res, { geld, sd, quellen: await firmenQuellenLesen(), lohnDatenFehlen: fehlt, periode: stPeriode, anker: spanne.von, ist: ist || {}, befund: lq.befund }).res || rent; } catch (e) { console.warn("[dokumentation] statistik · seaux", e); }
+    const fehlt = lohnDatenFehlenIn(geld, rent), lk = mitLohnAgregat({ geld, res: rent, lohnDatenFehlen: fehlt }, await lohnkostenRepository.liste().catch(() => null)); rent = mitFirmenSeaue(lk.res, { geld, sd, quellen: await firmenQuellenLesen(), lohnDatenFehlen: fehlt, periode: stPeriode, anker: spanne.von, ist: ist || {}, befund: lq.befund }).res || rent; } catch (e) { console.warn("[dokumentation] statistik · seaux", e); } try { const [{ margeRechnungAnwenden }, { margeRechnungAn }, { inPeriode, sortiereRentabilitaet }] = await Promise.all([import("../../lib/geld.js"), import("../../lib/margeRechnungSchalter.js"), import("../statistik/logic.js")]); rent = margeRechnungAnwenden(rent, geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, stPeriode, spanne.von), sortiere: (z) => sortiereRentabilitaet(z, "gewinn") }); } catch (e) { console.warn("[dokumentation] marge auf Rechnungen", e); }   // M2 hotfix marge : le livre lit la même porte que l'écran
   let kostenListe;
   try { kostenListe = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(kostenPositionen, geld.all), decisions: (stat && stat.zuordnungen) || {}, einstellungen: stat && stat.einstellungen, baustellen: (rent.zeilen || []).map((z) => z.baustelle) }); } catch { kostenListe = []; }
   let entscheidungen, regeln;
@@ -1133,8 +1133,8 @@ const _dokumentationRepositoryRoh = {
   async archivieren({ abteilungId, spanne, dok, fokus = "", variante = "", akteur = null, drole = null, stand = "vorlaeufig", datei = null, jetzt = new Date(), betraege = false } = {}) {
     if (!dok || !dok.titel) throw new Error("Kein Dokument zum Archivieren");
     const abteilung = abteilungVon(abteilungId);
-    const alt = normArchiv(await sGet(DOKUMENTATIONEN_KEY, null));
-    const erstelltVon = { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || clean(drole) || "—" };
+    const altGelesen = normArchiv(await sGet(DOKUMENTATIONEN_KEY, null));
+    const erstelltVon = { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || clean(drole) || "—" }; const { alt, serverNr } = await archivBasisMitServer(altGelesen, { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });   // LOT G 3, suite (11.11.2026) : le serveur donne le numéro d'une pièce neuve quand nummern_server est EIN ; sinon `alt` = le carnet lu, comme avant
     const { neu, eintrag, archiv } = archivEintragBauen(alt, { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });
     const dokMitNummer = mitNummer(dok, eintrag);
     if (!neu) return { neu: false, eintrag, dok: dokMitNummer };
@@ -1142,7 +1142,7 @@ const _dokumentationRepositoryRoh = {
     // le dépôt et dans la file (plus bas) : `konflikt` (refus), `schon` (la
     // même empreinte est déjà rangée : on rend cette pièce) ou `archiv`.
     const gegenFrisch = (frisch, e) => {
-      const r = archivEintragEinfuegen(frisch, { alt, archiv, eintrag: e });
+      const r = archivEintragEinfuegen(frisch, { alt, archiv, eintrag: e, serverNr });
       if (!r.konflikt) return { archiv: r.archiv };
       const nochmal = archivEintragBauen(normArchiv(frisch), { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });
       return nochmal.neu ? { konflikt: r.konflikt } : { schon: nochmal.eintrag };

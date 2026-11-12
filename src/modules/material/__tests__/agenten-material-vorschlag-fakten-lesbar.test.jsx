@@ -56,7 +56,11 @@ describe("② la carte range les faits en grille", () => {
     expect(KARTE).toContain("<dt>{tt(f)}</dt><dd>{datumLesbar(w)}</dd>");
   });
   it("les porteurs (n°294) entrent dans la même grille, chacun avec SA part", () => {
-    expect(KARTE).toContain('<dt>👤 {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}</dd>');
+    // 11.11.2026 · revue c-material §17.25 — la part du porteur porte aussi
+    // l'unité de l'article quand ce n'est pas la pièce (« · 50 Meter ») : un
+    // nombre nu sous un nom d'homme ne dit pas ce qu'il tient. La grille, elle,
+    // ne bouge pas — c'est ce que ce banc tient.
+    expect(KARTE).toContain('<dt>👤 {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}{einheitZusatz(');
   });
   it("la phrase du radar reste, dessous, en texte normal — plus en italique grise", () => {
     expect(KARTE).toContain('{v.detail && <div className="mv-detail">{v.detail}</div>}');
