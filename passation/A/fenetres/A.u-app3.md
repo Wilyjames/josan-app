@@ -1,4 +1,4 @@
-# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 11:03Z (passation à M2 ; M2 coordinateur en chef)
+# A.u-app3 — reprise par M2.u-app3-a (compte M2) — 12.11 12:03Z
 ## Rôle et fichiers dont je suis le seul auteur
 2e fenêtre App.jsx (chef : A.chef-uniques). Remplacements seuls dans src/legacy/App.jsx (wc 22520 ; styles 21440 ; roles 1901).
 Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3-f-1111/, u-app3-g-1111/, u-app3-h-1111/, u-app3-archiv-1112/ ; RAPPORT-a-u-app3-*.md ; docs/schalter/lohn-ma-uuid-eindeutig-app.md.
@@ -43,3 +43,7 @@ Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3
 - Bus : refus si le texte contient `password\s*=` ; le push de coord/bus-1111 peut demander un merge.
 ## Règles
 0 signature (pas de Co-Authored-By, commits -c user.name=A.u-app3 -c user.email=noreply@josan.invalid) ; 0 insertion App/styles/roles ; 0 navigateur (seulement sous le lanceur-piège de M2, sur ordre) ; 0 secret ; env -u VITE_SUPABASE_* au build et à vitest ; merge seulement ; pas de PR, stash ni force-push. Écart déclaré : aucun.
+## REPRISE M2.u-app3-a (12:03Z)
+- A.u-app3 muette depuis 11:03Z → main prise à 12:03Z (INFO …rfbr à M2, …lg8m à A.chef-uniques).
+- Têtes inchangées (ls-remote 12:00Z). Jetons : aucun. Worktree offl03 perdu (local) → à refaire sur a/train34-1112 @35505011a9.
+- Relance M2.fautes-app (…e3zv) pour af8b2cc582 isolé. Puis : refusion des wagons sur prod @5c0d490e0d avant RENDU.
