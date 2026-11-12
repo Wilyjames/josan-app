@@ -63,16 +63,21 @@ describe("uk-07 · « Zahlungsplan erzeugen » : une lecture et une écriture EN
     return { monate: plan.length, lesen: zahl.lesen, schreiben: zahl.schreiben, abschluss: ab.lesen };
   };
 
-  it("constat : un contrat de 24 mois → 24 échéances, au moins 24 lectures et 24 écritures de state:unterkunft_zahlungen, 24 lectures de state:monatsabschluss", async () => {
+  // zéro rouge ④ (12.11, M1.ba-13) : constat RÉÉCRIT, déclaré (verdict M2 15:05Z, …lh3g). Mesure d'AVANT (prod @ed7fbec01e) :
+  // 24 échéances, ≥ 24 lectures et 24 écritures de la liste, ≥ 24 lectures du verrou. Le correctif (planErzeugen →
+  // zahlungenPlanenMehrere, fin de fichier) : 3 accès en lecture à la liste (planAbgleichen, le plan, la relecture
+  // interne de sSet), 1 écriture, 1 lecture du verrou. Les assertions restent, avec les valeurs d'après.
+  it("constat : un contrat de 24 mois → 24 échéances, 3 lectures et 1 écriture de state:unterkunft_zahlungen, 1 lecture de state:monatsabschluss (avant S-CHANTIER uk-07 : ≥ 24, 24, ≥ 24)", async () => {
     const m = await messen();
     console.log("[uk-07] planErzeugen 24 mois :", JSON.stringify(m));
     expect(m.monate).toBe(24);
-    expect(m.schreiben).toBe(24);
-    expect(m.lesen).toBeGreaterThanOrEqual(24);
-    expect(m.abschluss).toBeGreaterThanOrEqual(24);
+    expect(m.schreiben).toBe(1);
+    expect(m.lesen).toBe(3);
+    expect(m.abschluss).toBe(1);
   });
 
-  it.fails("S-CHANTIER uk-07 : le plan de 24 mois s'écrit en UNE écriture de la liste (et une lecture du verrou)", async () => {
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné — le correctif est là (même nom, même assertion).
+  it("S-CHANTIER uk-07 : le plan de 24 mois s'écrit en UNE écriture de la liste (et une lecture du verrou)", async () => {
     const m = await messen();
     expect(m.monate).toBe(24);
     expect(m.schreiben).toBeLessThanOrEqual(1);
