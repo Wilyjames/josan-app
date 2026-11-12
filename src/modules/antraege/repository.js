@@ -33,6 +33,7 @@ import { darfSchreiben, DROLE_LABEL, istProfil } from "../../lib/roles.js";
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
 import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
+import { stornoGleicherMonat } from "./schalter.js";   // E1 (M1.ba-09)
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,
@@ -1198,7 +1199,10 @@ const kv = {
       status: a.status === "abgezogen" ? "genehmigt" : a.status,
       abzugBetrag: rest.length ? rest[rest.length - 1].betrag : null,
       abzugMonat: rest.length ? rest[rest.length - 1].monat : null,
-      abzugFaellig: naechsteFaelligkeit(monat) || a.abzugFaellig,
+      // E1 (MAJEURE, M2.audit-lohn ; repris par M1.ba-09 11.11) : la reprise repoussait l'échéance au mois SUIVANT —
+      // la coupe corrigée du même mois était refusée (« fällig erst im Lohn … »). Règle de paie : derrière l'interrupteur
+      // AUS `antraege:vorschuss_storno_gleicher_monat` ; AN, l'échéance redevient le mois de la coupe reprise.
+      abzugFaellig: (stornoGleicherMonat() && /^\d{4}-\d{2}$/.test(monat) ? `${monat}-15` : naechsteFaelligkeit(monat)) || a.abzugFaellig,
       updatedAt: jetztIso };
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => (x.id === id ? neu : x)) });
     await spure({ aktion: "vorschuss_abzug_storniert", akteur: akteur || null,

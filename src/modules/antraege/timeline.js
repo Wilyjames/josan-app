@@ -153,6 +153,9 @@ export function tauschUmsetzbarFehler(antrag) {
 export function antragTimeline(antrag = {}) {
   const status = clean(antrag.status) || "beantragt";
   const abgelehnt = status === "abgelehnt";
+  // A5 (audit komm, repris par M1.ba-09 11.11) : « entfallen » finit la demande comme un refus — sans lui, toutes les
+  // étapes sortaient « offen » et la carte montrait une demande en attente.
+  const entfallen = status === "entfallen", beendet = abgelehnt || entfallen;
   // 11.08 : le Tausch et le Vorschuss ne finissent pas au même endroit —
   // l'un est écrit dans le PLAN, l'autre coupé du SALAIRE. Chaque timeline
   // ne montre que les étapes qui la concernent, sinon le demandeur attend
@@ -162,7 +165,7 @@ export function antragTimeline(antrag = {}) {
     ? ["beantragt", "kollege", "pruefung", "rueckfrage", "genehmigt", "umgesetzt"]
     : ["beantragt", "pruefung", "rueckfrage", "genehmigt", "abgezogen"];
   const rang = { beantragt: 0, kollege: 1, pruefung: 1, rueckfrage: 1,
-    genehmigt: 2, abgezogen: 3, umgesetzt: 3, abgelehnt: 2 };
+    genehmigt: 2, abgezogen: 3, umgesetzt: 3, abgelehnt: 2, entfallen: 2 };
   const jetzt = rang[status] ?? 0;
   const out = schritte
     // la Rückfrage ne s'affiche que si elle a réellement eu lieu
@@ -173,10 +176,10 @@ export function antragTimeline(antrag = {}) {
     .map((s) => ({ schritt: s, wort: ANTRAG_TIMELINE_WORT[s],
       zustand: s === status ? "aktuell"
         : (rang[s] ?? 9) < jetzt ? "erledigt"
-          : abgelehnt ? "entfaellt" : "offen" }));
-  if (abgelehnt)
+          : beendet ? "entfaellt" : "offen" }));
+  if (beendet)
     out.splice(out.findIndex((x) => x.schritt === "genehmigt"), 0,
-      { schritt: "abgelehnt", wort: ANTRAG_TIMELINE_WORT.abgelehnt, zustand: "aktuell" });
+      { schritt: status, wort: ANTRAG_TIMELINE_WORT[status], zustand: "aktuell" });
   return out;
 }
 
