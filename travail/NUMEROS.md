@@ -11,6 +11,8 @@
 | 20261112402110 → 402190 | A.chef-lib | réserve A.chef-lib : 402110 T37 · 402120 T20 · 402130 T44 · 402140 T40 · 402150 T41 · 402160 T23 · 402170 T24 · 402180 T37b · 402190 T26 (un par ligne ; la suite dans l'ordre) |
 | 20261112431100 → 431190 | M2 | réserve M2 (hors SMART, qui a déjà les siens) |
 | 20261112432100 → 432190 | M3 | réserve M3 |
+| 20261112432100 | M3.ln-ordre | Teilrechte de state:dokumente (empfang, dokument-senden, dokument_archivieren, qm_freigabe), derrière un interrupteur AUS — train 36 ; attribué par A.mig 21:05Z |
+| 20261112432110 | M3.ln-ordre | W6 voie 1 : parts dateien/dateien_umlauf bornées + part ln — APRÈS 432100 — train 36 ; attribué par A.mig 21:05Z |
 | 20261112420100 | M2.smart-f2 (SMART CH3) | smart_konto_ablage — OUI A.mig |
 | 20261112420200 | M2.smart-f2 (SMART CH6) | audit_probe_ablage — OUI A.mig |
 | 20261112420300 | M2.smart-f2 (SMART CH4) | attribué par A 08:45Z |
