@@ -381,3 +381,8 @@
 - TÊTE CANDIDATE GO du 35 = a5949920d9, envoyée à M2 à 22:15Z (contenu complet : FILE VC39, sondes, déclarés 1 à 5, 0 rouge neuf). kette sur cc162b7bda, tout à 0 ; kontrollen.test 10/10.
 - Lecteurs : lots 00 à 02 verts (1200/2568). Les lots 03 à 06 tournent sur 05903c7a7c.
 - J'attends la décision de M2 : (a) GO après le lot 06, ou (b) pose maintenant, les lecteurs en garde.
+## 22:27Z
+- DÉCISION DU PROPRIÉTAIRE (22:17Z) : choix (a). Le GO du 35 vient après les 7 lots de lecteurs, tous verts. Tête candidate a5949920d9 + 5 déclarés.
+- Lecteurs : lots 00 à 04 faits (1 rouge = ⑪ déclaré). Lots 05 et 06 en cours.
+- Le 36 est monté EN PARALLÈLE par une fenêtre neuve, M2.chef-36, base a5949920d9, prod vers 03:00–04:00Z. t34-a reste sur le 35 seul. Mes notes 36 de cette fiche (FILE, corrections, preuves-36) sont à lui transmettre.
+- T38 + R16 + 431360 : HORS du 36 (DELETE refusé sur les tables nur anhängen ; à repenser plus tard).
