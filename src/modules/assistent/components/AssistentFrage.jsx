@@ -48,6 +48,7 @@ import { auftragAusfuehren, rueckgaengigAusfuehren } from "../../../lib/assisten
 import { planSatz } from "../../../lib/planung/planSatz.js";
 import { satzAblegen } from "../../../lib/planung/satzPost.js";
 import { formulieren } from "../../../lib/assistent/formulierung.js";
+import { mitWoher } from "../woher.js"; import Herkunft from "../../smart/components/Herkunft.jsx";   // JA3 (12.11) : « Woher? » sur chaque chiffre, interrupteur josan.woher (AUS = comme avant)
 import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
 // LOT F et LOT M (02.10.2026, clause 340) — la liste des travaux et le retour
 // sous une reponse. Les deux modules sont PURS : le stockage leur est passe.
@@ -221,7 +222,7 @@ function VerstandenLeiste({ eintrag, onKorrektur }) {
 
 /** Une réponse entière, à l'anatomie du concept. */
 function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste, onKorrektur,
-  relais = null, onRelais = null }) {
+  relais = null, onRelais = null, gehZu = null }) {
   const { f } = eintrag;
   const g = gliedern(f);
   const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
@@ -247,6 +248,15 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
         <p className="ja-quelle" data-anker="assistent.quelle">{tt("Quelle")}: {g.kopf.quelleText}</p>
       ) : null}
       {g.bloecke.length ? <div className="ja-bloecke">{g.bloecke.map((b) => <Block key={b.id} b={b} />)}</div> : null}
+      {f.herkunft ? (
+        <div className="ja-quelle ja-woher" data-anker="assistent.woher">
+          <Herkunft herkunft={f.herkunft} titel="Woher kommt diese Antwort?" />
+          {f.herkunft.ansicht && typeof gehZu === "function" ? (
+            <button type="button" className="ja-chip" data-anker="assistent.woher-quelle"
+              onClick={() => gehZu({ view: f.herkunft.ansicht })}>{tt("Zur Quelle")}</button>
+          ) : null}
+        </div>
+      ) : null}
       {g.hinweise.length ? (
         <aside className="ja-hinweise" data-anker="assistent.hinweise">
           <h4 className="ja-hinweise-t">{tt("Zu beachten")}</h4>
@@ -353,8 +363,9 @@ export default function AssistentFrage({
     const darf = (id) => FRAGEN[id] && !FRAGEN[id].darf(kontext);
     const q = darf("tageslage") ? BRIEFING_FRAGE.tageslage : darf("was_fehlt") ? BRIEFING_FRAGE.was_fehlt : null;
     if (!q) return [];
-    const e = frageStellen(q, kontext, weltJetzt());
-    return [{ id: "a0", text: q, e, f: formulieren(e, sprache), zeit: (jetzt || new Date()).toISOString(), briefing: true }];
+    const w0 = weltJetzt(); const e = frageStellen(q, kontext, w0);   // JA3 (12.11) : le même monde pour la réponse et sa provenance
+    const zeit0 = (jetzt || new Date()).toISOString();
+    return [{ id: "a0", text: q, e, f: mitWoher(e, formulieren(e, sprache), { welt: w0, kontext, zeit: zeit0 }), zeit: zeit0, briefing: true }];
   });
   const [ergebnis, setErgebnis] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
@@ -438,7 +449,8 @@ export default function AssistentFrage({
     const fragtKi = !!ki && !ohneKi && !kiSatz && !e.erkannt && kiBereitFuer(ki); if (dauerId && !fragtKi) dauerGetan(dauerId);   // audit 11.11 : le tour d'un Dauerauftrag ne se solde qu'après la lecture de l'IA
     const f = kiSatz ? kiVerstanden(formulieren(e, sprache), kiSatz.satz, sprache) : formulieren(e, sprache); if (fragtKi) { kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, dauerId, handbuchStatt: () => { const h = handbuchAntwort(q, e, sprache); if (h) { if (dauerId) dauerGetan(dauerId); merken(q, h, (jetzt || new Date()).toISOString()); } return h; } }); return; } const fH = !kiSatz && !e.erkannt ? handbuchAntwort(q, e, sprache) : null;
     zaehler.current += 1;
-    const eintrag = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, e, f: fH || f, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
+    const zeitQ = (jetzt || new Date()).toISOString();   // JA3 (12.11) : la provenance d'une réponse du Faktenraum (pas d'une citation du manuel), interrupteur josan.woher
+    const eintrag = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, e, f: fH || mitWoher(e, f, { welt: w0, kontext, zeit: zeitQ }), zeit: zeitQ, ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
     if (!ersetzt) setErgebnis(null);   // revue 11.11 : idem (« Die Anfrage ist gesendet » disparaissait au retour de l IA)
     setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? eintrag : x)) : gross ? [...alt, eintrag] : [eintrag]));
     //  Audit 11.11 : la réponse en retard de l'IA (`ersetzt`) remplace son attente et ne touche à rien d'autre —
@@ -765,7 +777,8 @@ export default function AssistentFrage({
               {x.befehl && !x.f ? null : <Antwort eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
                 spricht={spricht === x.id} onLesen={() => lesen(x)} onVorschlag={vorschlag} onGeste={ausfuehren}
                 onKorrektur={(neu) => stellen(neu)}
-                relais={relaisFuer(x)} onRelais={relaisSenden} />}
+                relais={relaisFuer(x)} onRelais={relaisSenden}
+                gehZu={tueren && typeof tueren.gehZu === "function" ? tueren.gehZu : null} />}
               {/* Wortlaut 455, lot F (§9) : une phrase « Plane … » se reconnaît ici
                   et s'ouvre dans le Planungsassistent, en brouillon. Le geste
                   ne paraît que si l'hôte donne la porte de navigation. */}
