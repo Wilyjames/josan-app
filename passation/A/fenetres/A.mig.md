@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:12Z (heures de mes messages de 09:13 à 09:44 : en avance, horloge réelle 09:05–09:12Z)
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:23Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL (PGlite et PG16 en local) avant toute pose. Je PRÉPARE : sondes, LISTE-POSE, verdicts. A et A.chef-train POSENT. Je ne touche ni staging ni prod (aucun geste).
@@ -43,6 +43,11 @@
   - 429940 + 429941 (@0e96bd340c), ensemble, 131/131, note @b40d426cfb ;
   - 429960 (@f90d58027c), 7/7, remarque client avant EIN, note @d23c8823c6.
 - **FILE-34 + ces 5 en ordre numérique** (base n34, 33 fichiers) : rc 0, rejeu 0 @fe0fd77ef4. A décide de leur entrée.
+
+- **Compte des déclencheurs app_state** (pour A.chef-train) : 77 → 82, liste déclencheur → migration (429000, 429810, 429820, 429840, 429850). L'acte de registre est fait.
+- **5 rendus M2 → 35** (A.chef-train fige le 34 tel quel). Ils restent dans FILE-34 en O1-O5 @9ec7667b6a.
+- **429440** : rien à déclarer au manifeste (UPDATE de données seul ; vergleich 0).
+- **m02 rouge au 34 levé** : branche a/mig-manifest34-1112 @a453b35036. Elle ajoute « ausstehend » 402100 (9), 402110 (35), 431000 (2) ; vergleich 0, m02 2/2, autres lecteurs 62/62.
 
 ## EN COURS
 - En attente des hashes figés du 34 (A.chef-train).
