@@ -129,6 +129,10 @@ export const REFONTE_SIDE_CSS = `
  .side .side-suche>kbd{display:none}
  .side .side-nav .side-grp-items>button,.side .side-nav>.tut-tor.tut-tor,.side .side-nav .nav-fav-zeile>button:first-child{min-height:44px}
  .side .side-nav .nav-fav-zeile>.nav-fav-hoch{min-width:44px;min-height:44px}
+ /* 12.11.2026 · clause 441 : dans le tiroir, « Nach Nutzung ordnen » suit le cran (--fs-sm) mais s’arrête à ce que le tiroir
+    contient (86vw, 344 px au plus) : aux crans 140–200 il s’ellipsait au téléphone (280–430 px) et couché (844–915 px).
+    Une ligne, pas d’Umbruch (18.07). Le bureau (≥ 1021 px) ne change pas. */
+ .side .side-nav>.side-ordnung .side-ordnung-b{font-size:min(var(--fs-sm),calc((min(86vw,344px) - 72px) / 11.8))}
  .side .side-foot.side-foot{padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px))}
 }
 
