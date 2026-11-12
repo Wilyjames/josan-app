@@ -1,0 +1,10 @@
+src/__tests__/corr-g3-divers-1111/f2-zur-anfrage-scrollen-palette.test.js
+src/__tests__/mod-unterkunft-1111/p099-unterkunft-fahrtregel-komma.test.js
+src/__tests__/parcours-076-1111/qm-lage-und-vorschau-browser.test.js
+src/__tests__/parcours-086-1111/lage-dokument-auffaelligkeit-browser.test.js
+src/__tests__/parcours-099-1111/fg-plaetze-plural.test.js
+src/__tests__/parcours-099-1111/unterkunft-fahrtregel-komma.test.js
+src/__tests__/preuves-1111/p051-grund-label-390.test.js
+src/__tests__/u-styles-1111/p051-f6-grund-label-390.test.js
+src/modules/dispoteam/__tests__/p047-team-schirm-browser.test.js
+src/__tests__/rev-dispoteam-1111/parcours/p067-gf-team-browser.test.js

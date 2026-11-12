@@ -106,5 +106,17 @@ Recouvrements (branches non fondues) : StatistikBereich.jsx est touché par a/ch
 - fuer-dich-ln-verzoegert.test.jsx était rouge (bouchon de ln/repository sans LN_KEY). Corrigé : clés en toutes lettres dans MaHeute ; lecteurs de MaHeute 35/35.
 - INCIDENT : dans la passe des lecteurs, p067 (navigateur lancé par vitest, chromium.launch() par défaut, fausses clés, dist temporaire, 127.0.0.1, sorties coupées par route.abort) a tourné une fois SANS lanceur-piège. Mon filtre ne l'a pas repéré (le lancement est dans _welt.mjs). Aucun chrome restant ; dist/ du dépôt non touché.
 
-## POINT D'ARRÊT
-Fait : composant, 26 écrans de modules, FAUTE T28-2 (4 sites App.jsx), bancs verts, RENDU 20261112T075815Z-M3_t28-M3_chef-perf-qppc posé. Reste : réponse d'A.chef-lib (PREUVE T28-1) et d'A (FAUTE T28-2) ; merge de la prod @ed6b4c7ad0 à l'INFO TRAIN ; 47 <Empty> d'App.jsx à A.
+## POINT D'ARRÊT (passation, 12.11 ~08:05Z)
+- **Fait** : composant src/modules/gemeinsam/FehlerZustand.jsx ; 26 écrans (table « Fait ») ; banc t28-fehlerzustand ; FAUTE T28-2 (App.jsx) ; RENDU posé.
+- **En cours** : rien. Aucun fichier à moitié fait.
+- **Prochaine étape** :
+  1. à l'INFO « TRAIN en prod » : `git fetch origin coord/train-ecrans-5 && git merge origin/coord/train-ecrans-5` (merge, jamais rebase ; la prod était @ed6b4c7ad0, merge-tree propre) ; rejouer le banc et les lecteurs (commandes ci-dessous) ;
+  2. lire la réponse d'A sur T28-2 ; si elle est fondue, brancher les 47 autres `<Empty>` d'App.jsx est à A (même mécanisme `schalterQuelle`) ;
+  3. écran supplémentaire : `python3 docs/m3-t28-1112/wrap.py <fichier.jsx> 'import { KEY } from "../repository.js";' KEY <ligne[,ligne]>` (enveloppe le `<div className="empty"` de la ligne, l'import est collé à la dernière ligne d'import, aucune ligne ajoutée), puis le contrôle de syntaxe `npx esbuild <fichier> --loader:.jsx=jsx --jsx=automatic --log-level=error`. ATTENTION : si un banc bouchonne le repository (vi.mock), écrire la clé en toutes lettres (cas MaHeute).
+- **Commandes exactes** :
+  - banc : `env -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING npx vitest run src/modules/gemeinsam/__tests__/t28-fehlerzustand.test.jsx`
+  - lecteurs : la même chose avec `$(cat docs/m3-t28-1112/lecteurs-joues.txt)` (548 fichiers, ~10 min). Ne JAMAIS y mettre les fichiers de docs/m3-t28-1112/lecteurs-navigateur-ecartes.txt. Un banc navigateur ne tourne que sous le lanceur-piège : `bash lanceur-sur.sh npx vitest run <fichier>` (à prendre sur origin/m2/chef-profils-2-1111:scripts/profils-1111/).
+- **Bancs et codes** : t28-fehlerzustand : sans 1 rouge / avec 4 verts ; FAUTE T28-2 : sans 2 rouges / avec 3 verts ; lecteurs 6077/6078 (P067-5 rouge déjà sur la prod) ; MaHeute 35/35.
+- **FAUTES / DEMANDES ouvertes** : PREUVE T28-1 → A.chef-lib (20261112T074347Z-M3_t28-A_chef-lib-tohs ; M3.chef-perf d'accord) ; FAUTE T28-2 → A (20261112T074837Z-M3_t28-A-yl70 ; reste à juger si l'import ajouté sur la ligne 35 vaut un remplacement) ; RENDU → M3.chef-perf (20261112T075815Z-M3_t28-M3_chef-perf-qppc).
+- **Fichiers pris** : FehlerZustand.jsx et son banc ; les 26 composants de la table « Fait » ; docs/m3-t28-1112/.
+- **Inventaire des 41** : en tête du RAPPORT (38 modules + MaHeute + App.jsx + GfCockpit:181). Faits : la table « Fait » (n° 1–26), plus les 27–30 en FAUTE. Écartés avec leur raison : liste « Écartés ».
