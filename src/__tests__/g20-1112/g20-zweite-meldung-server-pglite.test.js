@@ -69,18 +69,20 @@ describe("G20 · la seconde Meldung du Mitarbeiter (chemin réel : sa part, sa f
     await maMeldet(MELDUNG());
     const v = await stand();
     expect(v.map((n) => n.id), "pas de second dossier").toEqual(["NK-1"]);
-    expect(v[0].ergaenzungen.at(-1)).toEqual({ von: "Anna Arndt", rolle: "mitarbeiter", am: "2026-10-30T09:00:00Z", beschreibung: "Absperrung fehlt", ref: null, sid: "s-anna-1" });
+    expect(v[0].ergaenzungen.at(-1)).toEqual({ von: "Anna Arndt", rolle: "mitarbeiter", am: "2026-10-30T09:00:00Z", beschreibung: "Absperrung fehlt", ref: null, sid: "s-anna-1", meldung: MELDUNG() });
     const { ergaenzungen, ...rest } = v[0]; const { ergaenzungen: alt, ...restAlt } = NK1();
     expect(rest, "le reste du dossier d'autrui est intact").toEqual(restAlt);
     expect(ergaenzungen.slice(0, alt.length), "les Ergänzungen d'avant, intactes").toEqual(alt);
   });
-  it("③ CONFIDENTIALITÉ : la part du MA reste VIDE ; la réponse de la porte ne dit que { version }", async () => {
+  it("③ CONFIDENTIALITÉ : la part du MA ne porte que SA Meldung ; la réponse de la porte ne dit que { version }", async () => {
     await schalter(true);
     await setzen(db, K, [NK1()]);
     const r = await maMeldet(MELDUNG());
     expect(Object.keys(r).sort(), JSON.stringify(r)).toEqual(["version"]);
     expect(JSON.stringify(r)).not.toMatch(/NK-1|Lili|Otto|Kabel/);
-    expect((await eigenLesen(db, "anna", K)).value, "le MA ne lit rien de plus").toEqual([]);
+    const teil = JSON.stringify((await eigenLesen(db, "anna", K)).value);
+    expect(teil, "le MA ne lit rien du dossier d'autrui").not.toMatch(/NK-1"|Lili|Otto|Kabel liegt|auch am Tor/);
+    expect(JSON.parse(teil), "il ne lit que SA Meldung, telle qu'il l'a écrite").toEqual([MELDUNG()]);
   });
   it("④ restent des dossiers neufs : un autre titre, un jumeau clos, une autre origine", async () => {
     await schalter(true);
@@ -94,12 +96,14 @@ describe("G20 · la seconde Meldung du Mitarbeiter (chemin réel : sa part, sa f
       expect((await stand()).map((n) => n.id), quoi).toEqual(["NK-1", "NK-20261030-0002"]);
     }
   });
-  it("⑤ le double clic : même nom, même texte, déjà ajouté → rien de plus", async () => {
+  it("⑤ le double clic : sa Meldung déjà rangée (même nom, même texte) → rien de plus, et il la voit une fois", async () => {
     await schalter(true);
-    const deja = NK1(); deja.ergaenzungen.push({ von: "Anna Arndt", rolle: "mitarbeiter", am: "2026-10-30T08:30:00Z", beschreibung: "Absperrung fehlt", ref: null });
-    await setzen(db, K, [deja]);
+    await setzen(db, K, [NK1()]);
     await maMeldet(MELDUNG());
-    expect(await stand()).toEqual([deja]);
+    const einmal = await stand();
+    await maMeldet(MELDUNG({ id: "NK-20261030-0003", sid: "s-anna-2", erfasstAm: "2026-10-30T09:01:00Z" }));
+    expect(await stand()).toEqual(einmal);
+    expect((await eigenLesen(db, "anna", K)).value).toEqual([MELDUNG()]);
   });
   it("⑥ une session Dispo n'est pas transformée (elle voit le jumeau, le client complète lui-même)", async () => {
     await schalter(true);
@@ -112,5 +116,89 @@ describe("G20 · la seconde Meldung du Mitarbeiter (chemin réel : sa part, sa f
     if (r === "ok") expect((await stand()).map((n) => n.id)).toEqual(["NK-1", "NK-20261030-0002"]);
     else expect(r, "un refus Dispo vient d'une autre garde, jamais de trg_14").toBe("42501");
     await schalter(false);
+  });
+
+  // ---- M2 15:05Z (…el4k) : la projection de SES Meldungen rangées, sans oracle --------------------
+  /** Un monde : la valeur de départ, la Meldung du MA ; rend la réponse (relative) et sa part. */
+  async function welt(start, fiche = MELDUNG()) {
+    await setzen(db, K, start);
+    const vor = (await lesen(db, K)).version;
+    const r = await maMeldet(fiche);
+    return { antwort: JSON.stringify({ ...r, version: Number(r.version) - vor }), teil: JSON.stringify((await eigenLesen(db, "anna", K)).value) };
+  }
+  const ANDERS = () => ({ ...NK1(), titel: "Licht defekt" });
+  const EIGEN0 = () => MELDUNG({ id: "NK-20261029-0001", sid: "s-anna-0", titel: "Zaun fehlt", erfasstAm: "2026-10-29T09:00:00Z", beschreibung: "Zaun weg" });
+  it("⑦ PAS D'ORACLE : « neuf » et « complété » donnent la même réponse et la même part, octet pour octet", async () => {
+    await schalter(true);
+    const neu = await welt([ANDERS()]);
+    const erg = await welt([NK1()]);
+    expect(erg.antwort).toBe(neu.antwort);
+    expect(erg.teil).toBe(neu.teil);
+    // avec une fiche à lui écrite APRÈS le dossier d'autrui : même ordre dans les deux mondes
+    const neu2 = await welt([ANDERS(), EIGEN0()]);
+    const erg2 = await welt([NK1(), EIGEN0()]);
+    expect(erg2.teil).toBe(neu2.teil);
+    expect(erg2.antwort).toBe(neu2.antwort);
+  });
+  it("⑧ titre normalisé (bords, casse, espaces multiples) : trois variantes complètent le même dossier", async () => {
+    await schalter(true);
+    for (const t of ["  kabel   OFFEN ", "Kabel\toffen", "KABEL OFFEN"]) {
+      await setzen(db, K, [NK1()]);
+      await maMeldet(MELDUNG({ titel: t }));
+      expect((await stand()).map((n) => n.id), JSON.stringify(t)).toEqual(["NK-1"]);
+      expect((await eigenLesen(db, "anna", K)).value, "il voit SON titre exact").toEqual([MELDUNG({ titel: t })]);
+    }
+  });
+  it("⑨ l'écho : sa part (avec sa Meldung rangée) renvoyée telle quelle → aucun dossier neuf, même jumeau clos entre-temps", async () => {
+    await schalter(true);
+    await setzen(db, K, [NK1()]);
+    await maMeldet(MELDUNG());
+    await maMeldet(EIGEN0());
+    expect((await stand()).map((n) => n.id)).toEqual(["NK-1", "NK-20261029-0001"]);
+    const v = await stand(); v[0] = { ...v[0], abschluss: { am: "2026-10-31T10:00:00Z" } };
+    await setzen(db, K, v);
+    const teil = (await eigenLesen(db, "anna", K)).value;
+    expect(teil.map((n) => n.id), "dossier clos : SON texte, sans statut").toEqual(["NK-20261029-0001", "NK-20261030-0002"]);
+    expect(teil[1].abschluss).toBe(null);
+    await maMeldet(MELDUNG({ id: "NK-20261031-0003", sid: "s-anna-3", titel: "Tor offen", erfasstAm: "2026-10-31T11:00:00Z" }));
+    expect((await stand()).map((n) => n.id)).toEqual(["NK-1", "NK-20261029-0001", "NK-20261031-0003"]);
+  });
+  it("⑩ il complète SA Meldung rangée (le chemin « ergänzt » du client sur sa propre fiche) : comme dans le monde « neuf »", async () => {
+    await schalter(true);
+    const zu = { sid: "s-anna-9", von: "Anna Arndt", rolle: "mitarbeiter", am: "2026-10-30T10:00:00Z", beschreibung: "jetzt auch Zaun", ref: null };
+    const teilNach = async (start) => {
+      await setzen(db, K, start);
+      await maMeldet(MELDUNG());
+      const vor = await eigenLesen(db, "anna", K);
+      await als("anna", () => db.query("select public.app_state_eigen_schreiben($1, $2, $3)",
+        [K, JSON.stringify(vor.value.map((n) => (n.sid === "s-anna-1" ? { ...n, ergaenzungen: [...(n.ergaenzungen || []), zu] } : n))), vor.version]));
+      return JSON.stringify((await eigenLesen(db, "anna", K)).value);
+    };
+    const neu = await teilNach([ANDERS()]);
+    const erg = await teilNach([NK1()]);
+    expect(erg).toBe(neu);
+    expect((await stand()).map((n) => n.id), "toujours un seul dossier").toEqual(["NK-1"]);
+    expect(JSON.parse(erg)[0].ergaenzungen).toEqual([zu]);
+  });
+  it("⑪ retour AUS : sa part redevient celle d'aujourd'hui ; l'écho de son ancienne part ne crée AUCUN dossier", async () => {
+    await schalter(true);
+    await setzen(db, K, [NK1()]);
+    await maMeldet(MELDUNG());
+    const alt = await eigenLesen(db, "anna", K);
+    await schalter(false);
+    expect((await eigenLesen(db, "anna", K)).value, "AUS : comme la prod").toEqual([]);
+    const ids = (await stand()).map((n) => n.id);
+    const ver = (await lesen(db, K)).version;
+    await als("anna", () => db.query("select public.app_state_eigen_schreiben($1, $2, $3)",
+      [K, JSON.stringify([...alt.value, EIGEN0()]), ver]));
+    expect((await stand()).map((n) => n.id)).toEqual([...ids, "NK-20261029-0001"]);
+  });
+  it("⑫ AUS témoin du retrait : une fiche neuve qui porte par hasard le même id (autre sid) n'est PAS retirée", async () => {
+    await schalter(true);
+    await setzen(db, K, [NK1()]);
+    await maMeldet(MELDUNG());
+    await schalter(false);
+    await maMeldet(MELDUNG({ sid: "s-anna-autre", titel: "Licht defekt" }));
+    expect((await stand()).map((n) => n.id)).toEqual(["NK-1", "NK-20261030-0002"]);
   });
 });

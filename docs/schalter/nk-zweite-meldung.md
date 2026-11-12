@@ -2,8 +2,8 @@
 
 Décision du propriétaire (12.11, 14:10Z, choix A) : l'Ergänzung du Mitarbeiter **s'ajoute** au dossier ouvert,
 en **ajout seulement**. Migration `supabase/migrations/20261112418630_g20_nk_zweite_meldung_ergaenzt.sql`
-(fonctions `nk_zweite_meldung_an`, `app_state_nk_zweite_meldung`, déclencheur `trg_14_nk_zweite_meldung`).
-Banc : `src/__tests__/g20-1112/g20-zweite-meldung-server-pglite.test.js` (7 tests ; ROUGE sans le fichier :
+(fonctions `nk_zweite_meldung_an`, `nk_titel_norm`, `app_state_nk_zweite_meldung`, `app_state_ma_kvd_nk_sicht` redéfinie — sous AUS mot pour mot —, déclencheur `trg_14_nk_zweite_meldung` et son jumeau `probe_trg_14_*`).
+Banc : `src/__tests__/g20-1112/g20-zweite-meldung-server-pglite.test.js` (13 tests ; 7 ROUGES sans le fichier :
 `G20_OHNE_MIGRATION=1`). État : **AUS partout** (clé absente). Toute valeur autre que `"an"` = AUS.
 
 ## Le constat
@@ -13,10 +13,18 @@ deux dossiers pour un même fait. Seul le serveur voit les deux.
 
 ## Ce que l'interrupteur change
 - Sous AN, pour une session **Mitarbeiter** seulement, sur `state:nichtkonformitaeten` seulement : une fiche
-  NEUVE d'origine « meldung » qui a un jumeau OUVERT (même titre, même origine et même ref, même objet, pas
-  d'abschluss) n'est pas ajoutée comme dossier. Elle devient une entrée `ergaenzungen` du jumeau
-  (`von`, `rolle`, `am`, `beschreibung`, `ref`, et `sid` si présent).
-- Même nom avec même texte, déjà présent : rien n'est ajouté (le double clic).
+  NEUVE d'origine « meldung » qui a un jumeau OUVERT (même titre NORMALISÉ — bords, casse, espaces multiples —,
+  même origine et même ref, même objet, pas d'abschluss) n'est pas ajoutée comme dossier. Elle devient une
+  entrée `ergaenzungen` du jumeau (`von`, `rolle`, `am`, `beschreibung`, `ref`, `sid`, et `meldung` : sa fiche
+  telle qu'il l'a écrite).
+- SA TRACE : sa part (`app_state_ma_kvd_nk_sicht`) montre chaque Meldung rangée qui est à lui, telle qu'il l'a
+  écrite, avec ses propres Ergänzungen de cette Meldung (entrées marquées `zu`). Rien du dossier qui la porte :
+  ni qu'il existe, ni son id, son titre exact, son statut (clos ou non) ou son auteur. Sous AN, sa part est rangée
+  par `erfasstAm` : « neuf » et « complété » donnent la même part et la même réponse (pas d'oracle, banc ⑦).
+- Une Meldung rangée du même nom avec le même texte : rien n'est ajouté (le double clic).
+- TOUJOURS (même AUS) : l'écho d'une Meldung rangée (même id ET même sid, renvoyée par la part du client)
+  n'est jamais réécrit comme dossier ; ses Ergänzungen neuves vont au dossier, marquées `zu`. Sans Meldung
+  rangée (la prod d'aujourd'hui), ce retrait ne fait rien (bancs ①, ⑪, ⑫).
 - Rien d'autre du dossier d'autrui ne change. Le juge du MA (`trg_15`, règle G20 de 20261109070000) juge
   ensuite la valeur transformée.
 
@@ -29,7 +37,9 @@ deux dossiers pour un même fait. Seul le serveur voit les deux.
 ## Écarts connus (à trancher à part)
 - L'écran du MA dit « Abweichung gemeldet » ; il ne dit pas « ergänzt ». Changer le mot = une FAUTE à part
   (`src/lib`/écran, compte A).
-- Sous AN, le MA ne retrouve plus sa Meldung dans sa propre liste : elle vit dans le dossier d'autrui, caché.
+- Sa Meldung rangée est en LECTURE SEULE chez lui : un autre changement que l'ajout d'une Ergänzung est ignoré.
+- Elle reste « offen » chez lui, même si le dossier d'autrui est clos (aucun statut d'autrui ne fuit).
+- Après retour AUS, sa part redevient celle d'aujourd'hui : il ne voit plus ses Meldungen rangées.
 - Les doublons déjà créés ne sont PAS repris (ce serait une reprise de données).
 
 ## Allumer
@@ -48,4 +58,5 @@ select count(*) from pg_trigger where tgname = 'trg_14_nk_zweite_meldung';      
 ```sql
 update public.app_config set value = value - 'nk:zweite_meldung' where key = 'read_from';
 ```
-Immédiat. Les Ergänzungen déjà ajoutées restent (ajout seul, rien à défaire).
+Immédiat. Les Ergänzungen déjà ajoutées restent (ajout seul, rien à défaire) ; le retrait de l'écho continue de
+protéger contre un doublon venu d'une ancienne part.

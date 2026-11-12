@@ -152,6 +152,17 @@
       "koerper:schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)",
       "koerper:schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)",
       "koerper:schicht_nach_versand_streng_an()"
+    ],
+    "20261112418630": [
+      "funktion:app_state_nk_zweite_meldung()",
+      "funktion:nk_titel_norm(p text)",
+      "funktion:nk_zweite_meldung_an()",
+      "koerper:app_state_ma_kvd_nk_sicht(p_wert jsonb, p_id text, p_name text)",
+      "koerper:app_state_nk_zweite_meldung()",
+      "koerper:nk_titel_norm(p text)",
+      "koerper:nk_zweite_meldung_an()",
+      "trigger:app_state.trg_14_nk_zweite_meldung",
+      "trigger:dokumente_wache_probe.probe_trg_14_nk_zweite_meldung"
     ]
   },
   "jamais": {
