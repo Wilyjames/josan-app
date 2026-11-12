@@ -417,3 +417,10 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-audit-mix FINAL @2c0d64cc2 : 23 devant/0 derrière la prod d191601795, merge-tree propre (geld.js fusionné, MARGE + F-01 gardés). 13 bancs ajoutés + w2 = 61/61 vérifiés. Relayé à A et chef-train. AUS flotte:fuelwk_treffpunkt.
 - l-audit-mix ARCHIVÉE. AUCUNE fenêtre vivante sous chef-lib.
 - Attente A : G13 (a/l-refus-g13-1111), audit/ non montés, migration rechte_katalog.standard, manuels (corps FR).
+
+## 02:21Z
+- LEÇON : mon filtre `grep "^202611120…"` ne voyait RIEN (les ids sont « 20261112T… »). Pour lire, utiliser `lire --moi A.chef-lib` sans filtre, ou `grep "^20261112T"`. Six messages ont été vus en retard (01:12 → 02:01).
+- p030-5 (train 33, échéance 02:30) : a/p030-5-suche-1111 @c38c1eeb8b, globalSuche.js (le nom d'abord, remplacement, aucune ligne déplacée). Banc rouge sur la prod, vert sur la branche ; 28 fichiers voisins, 205 tests verts ; merge-tree propre contre la prod et candidat-2. Rendu à chef-train et A à 02:15.
+- lnw.js:884 (BA-04, 33a, échéance 02:40) : posé sur a/l-refus-ln-zukunft-1111 @76bf5fe505, même ligne. Banc ba04-lnw-ausfall-frei : 2 rouges sur 4 sans, 4/4 avec. 487 fichiers lib (5509 tests) et 26 bancs hors lib (292 tests) verts. Rendu à chef-train, A et M1 à 02:19.
+- rechteKatalogEinmal.js (u-app3 wagon b) : OUI en src/lib, MAIS correctif exigé (Proxy : rpc passe ; un échec n'est pas mis en cache) + banc a-d. Envoyé à chef-uniques (d7gm). Attendre son RENDU.
+- Aucune fenêtre vivante. Attente A : G13, audit/, rechte_katalog.standard, manuels.
