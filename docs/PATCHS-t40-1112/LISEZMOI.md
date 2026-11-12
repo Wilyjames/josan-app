@@ -25,7 +25,7 @@ modules) atteint storage.js, backendFlag.js et queryClient.js (react-query) par 
 - `src/lib/vertrag.js` l.1 : `uovSchalterAn` vient de schalterKarte.js.
 - `src/lib/geoNaehe.js` (NEUF, n'importe que format.js) : plzVon, ortVon, naehe, NAEHE_BONUS, DÉPLACÉS MOT POUR MOT
   de geo.js.
-- `src/lib/geo.js` l.410–428 : réexporte ces quatre fonctions depuis geoNaehe.js, avec le même nombre de lignes. Les
+- `src/lib/geo.js` l.411–433 : réexporte ces quatre fonctions depuis geoNaehe.js, avec le même nombre de lignes. Les
   importeurs de geo.js ne changent pas.
 - `src/lib/planbarkeitMelder.js` (NEUF, aucun import) : le témoin « tous bloqués », injecté.
 - `src/lib/sentinelle.js` l.29 : pose son témoin au chargement (main.jsx importe sentinelle au démarrage, donc rien ne
