@@ -20,7 +20,7 @@ import { css } from "../../styles.js";
 
 const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
 let browser;
-beforeAll(async () => { browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--no-sandbox", "--disable-dev-shm-usage"] }); }, 120000);
+beforeAll(async () => { browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", "--disable-dev-shm-usage"] }); }, 120000);
 afterAll(async () => { if (browser) await browser.close(); });
 
 const SEITE = `<div class="app-bg"><div class="shell"><main class="content">
