@@ -173,3 +173,10 @@ Masqueur commun final @62a25082af (admin @5d449a41c9) : forme collée → texte 
   - sticky-transparent ×2 de la même feuille (20/20 cases), à vérifier par la peinture avant correction ;
   - .mx-cav-bild sans taille (TeamChats.jsx:72).
 - W10-glocke : dispo relancé pour pousser sa branche.
+
+## POINT D'ARRÊT 09:33Z — RECTIFICATION du point « limite de la sonde sur le contraste » (09:20Z)
+- La famille 7 (chiffres du postfach LN, 1,1:1) N'EST PAS un faux positif. L'audit avait raison. Le banc de buero cherchait l'onglet dans tout le document et attrapait une entrée du menu latéral ; il mesurait donc le mauvais onglet. La vraie cause : section.lnp (styles.js:11677) a un fond clair sans variante sombre. Corrigé dans W9.
+- Ma lecture « fondDe() suit le DOM et non la peinture » N'EST PAS PROUVÉE par un cas réel. Elle reste une hypothèse sur le code, sans exemple.
+- SEUL RESTE PROUVÉ : la famille 3 (pastille « offen ») est mal chiffrée (2,76 annoncé, 5,56 au repos). Cause probable : l'opacité d'un fondu comptée dans le ratio, alors que le relevé imprime la couleur brute.
+- RÈGLE MAINTENUE, plus étroite : chaque cas « contraste » se re-mesure avant correction (bonne pratique de toute façon). Les totaux des audits ne sont PAS déclarés surestimés.
+- Leçon pour tous les bancs : chercher une cible DANS le contenu de l'écran, jamais dans tout le document (le menu latéral porte les mêmes libellés).
