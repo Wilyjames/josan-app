@@ -1571,3 +1571,94 @@ async function zuordnungAendern(belegId, fn) {
 // (seedVerlaufEinmal) : la garde « déjà semé » ne relit qu'elles. En fin de
 // fichier : managementRepository.js est cité par numéro de ligne.
 const DEMO_LN_AKTIONEN = ["ln_akzeptiert", "ln_abgelehnt", "ln_neu_zugeordnet", "rechnung_zugeordnet", "rechnung_manuell_zugeordnet"];
+
+// ============================================================
+//  S-CHANTIER ln-11 (12.11.2026, M1.ba-13) — LA PROPAGATION D'UN LN AUX BOXES SŒURS, EN UNE ÉCRITURE.
+//  `gleicheBaustellenLnRec` (hooks.js) appelait `lnHochladen` box par box : 25 boxes sœurs = 50 lectures
+//  et 25 écritures de state:ln EN ENTIER, plus 25 traces. La porte groupée `lnHochladenMehrere` lit
+//  state:ln UNE fois, juge chaque clé par la règle de `lnHochladen`, écrit UNE fois, puis fait le miroir
+//  et la trace `ln_hochgeladen` de CHAQUE box, comme avant. Une box refusée (LN geprüft, REV-LN 1111 ·
+//  P092-3) est sautée et nommée dans `uebersprungen` : avant, le `catch` du hook la sautait en silence.
+//  EN FIN DE FICHIER, et `lnHochladen` N'EST PAS TOUCHÉE : ce fichier est cité par numéro de ligne
+//  (fichiers de jour du Gate Sweep, lauf4/kontrollen ① et ⑦). La règle du rec est donc RECOPIÉE de
+//  `lnHochladen` (ci-dessous, mot pour mot) ; le banc m2-s-chantier/ln-11-propagation-une-ecriture
+//  compare, cas par cas, le rec des deux portes : une dérive de l'une sans l'autre le rend rouge.
+// ============================================================
+/** La règle du rec d'un dépôt du LN-Management (copie de `lnHochladen`), sans magasin.
+ *  Rend `{ gleich: true }` (rien à écrire) ou `{ rec }` ; lève le refus. */
+function lnHochladenRecBauen(alt, { fileId, fname, akteur, von, bis, tage, clientRequestId = null, ersetzenBestaetigt = false }, jetzt) {
+  const altFile = alt && alt.fileId && alt.fileId !== fileId ? alt.fileId : null;
+  // 17.09.2026 (Gate Sweep ⑦) — DÉPOSER DEUX FOIS LE MÊME FICHIER n'est pas
+  // deux dépôts : sans cette relecture, le second clic remettait la pièce
+  // déjà posée à la corbeille et écrivait une ligne de plus.
+  if (alt && alt.fileId && alt.fileId === fileId && alt.st === "hochgeladen")
+    return { gleich: true };
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — ET QUAND
+  // LE DEPOT NE NOMME PAS SON FICHIER. La garde du dessus est armee par le
+  // `fileId` : un depot SANS fileId — le chemin du Drehbuch, que la mesure de
+  // K2 nomme `state:ln.undefined` — la laissait inerte. Mesure du banc rouge :
+  // 2 lignes `ln_hochgeladen` pour un seul Nachweis, et un bloc `ersetzt` qui
+  // declarait la piece remplacante d'elle-meme. L'envoi porte donc sa propre
+  // clef, frappee par l'EMETTEUR a chaque envoi.
+  const ruf = String(clientRequestId || "").trim() || null;
+  if (ruf && alt && alt.clientRequestId === ruf) return { gleich: true }; if (alt && lnRecAkzeptiert(alt) && !ersetzenBestaetigt) throw new Error(ttFor("de", "Für diesen Tag liegt bereits ein geprüfter Leistungsnachweis vor — ersetzen nur nach Bestätigung"));   // REV-LN 1111 · P092-3 : un LN accepté ne se remplace pas en silence
+  const korb = alt && alt.dateiPapierkorb && alt.dateiPapierkorb.fileId
+    // Le billet déjà posé ne se réécrit pas : deux dépôts successifs ne font
+    // pas disparaître la première pièce retirée.
+    ? alt.dateiPapierkorb
+    : altFile
+      ? { fileId: altFile, fname: (alt && alt.fname) || "",
+          von: akteur || "LN-Management", ts: jetzt, grund: null }
+      : null;
+  const rec = {
+    st: "hochgeladen",
+    quelle: "ln_manager",
+    fileId: fileId || null,
+    fname: fname || "",
+    wer: akteur || "LN-Management", ...(alt && +alt.anzahlAblehnungen > 0 ? { anzahlAblehnungen: +alt.anzahlAblehnungen } : {}),   // MOD-LN 1111 · 5 (S-085) : le compte des refus est de l'histoire, il survit au dépôt de remplacement
+    ...(von ? { von } : {}),
+    ...(bis ? { bis } : {}), ...(/^\d{4}-\d{2}-\d{2}$/.test(String(von || "")) && /^\d{4}-\d{2}-\d{2}$/.test(String(bis || "")) ? { zeitraum: { von: String(von) <= String(bis) ? von : bis, bis: String(von) <= String(bis) ? bis : von } } : {}),   // REV-LN 1111 · P062 (TRANCHÉ) : le dépôt du LN-Management porte sa période comme celui du Sakra — les autres jours de la box sont COUVERTS (plus « Ohne LN »)
+    ...(Array.isArray(tage) && tage.length ? { tage } : {}),
+    ...(korb ? { dateiPapierkorb: korb } : {}),
+    ...(ruf ? { clientRequestId: ruf } : {}),
+    ...(alt ? { ersetzt: { st: alt.st || null, quelle: alt.quelle || null,
+      wer: alt.wer || null, pruefer: alt.pruefer || null,
+      fileId: alt.fileId || null, fname: alt.fname || "",
+      von: akteur || "LN-Management", ts: jetzt } } : {}),
+    ts: jetzt,
+  };
+  return { rec };
+}
+const _lnPropagationRoh = {
+  /** @rueckweg dateiLoeschen — chaque dépôt propagé se retire comme un dépôt seul (corbeille, puis dateiWiederherstellen). */
+  async lnHochladenMehrere(liste) {
+    const eintraege = (Array.isArray(liste) ? liste : []).filter((e) => e && e.key);
+    if (!eintraege.length) return { ln: null, geschrieben: [], uebersprungen: [] };
+    const jetzt = new Date().toISOString();
+    const ln0 = await sGet(LN_KEY, {});
+    const neu = { ...(ln0 || {}) };
+    const geschrieben = []; const uebersprungen = [];
+    for (const e of eintraege) {
+      const alt = neu[e.key] || null;
+      let bau;
+      try { bau = lnHochladenRecBauen(alt, e, jetzt); }
+      catch (err) { uebersprungen.push({ key: e.key, grund: String((err && err.message) || err) }); continue; }
+      if (bau.gleich) continue;
+      neu[e.key] = bau.rec;
+      geschrieben.push({ e, alt, rec: bau.rec, lz: await lnLohnMonatFuer(e.monat == null ? null : e.monat, e.key) });
+    }
+    if (!geschrieben.length) return { ln: ln0, geschrieben: [], uebersprungen };
+    await sSet(LN_KEY, neu);
+    if (dualSchreiben()) for (const g of geschrieben) await spiegleLnRec(g.e.key, g.rec);   // comme setRec, rec par rec
+    for (const { e, alt, lz } of geschrieben)
+      await logEreignis({ aktion: "ln_hochgeladen", akteur: e.akteur, ref: e.key,
+        vorher: (alt && alt.st) || null, nachher: "hochgeladen",
+        details: { baustelle: e.baustelle, quelle: "ln_manager", von: e.von, bis: e.bis,
+          ...(alt ? { ersetzt: alt.st || "vorhanden" } : {}), ...lohnVermerk(lz) } });
+    return { ln: neu, geschrieben: geschrieben.map((g) => ({ key: g.e.key, rec: g.rec, lohnMonatZu: g.lz || null })), uebersprungen };
+  },
+};
+// Même file que les autres portes de state:ln (sSeriell sur LN_KEY), même domaine que `lnHochladen` (« dateien »).
+lnManagementRepository.lnHochladenMehrere = seriellesRepository(LN_KEY, _lnPropagationRoh, {
+  wache: torWache("ln", { je: { lnHochladenMehrere: "dateien" } }),
+}).lnHochladenMehrere;

@@ -330,8 +330,10 @@ describe("uk-08 · mois clos : aucune garde serveur sur state:unterkunft_entsche
     expect(garden).toEqual([]);
   });
 
-  it.fails("S-CHANTIER-08 (uk-08), monde SANS 421600 : le serveur refuserait de changer une Entscheidung dont le mois est clos", async () => {
-    expect(await umschreiben()).not.toBe("ok");
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné. Ce banc monte le monde SANS 20261111421600 (beforeAll,
+  // `ohne`) : il y CONTRÔLE le défaut d'avant. Le vert d'après (AVEC la migration) : unterkunft-monat-garde-pglite.
+  it("S-CHANTIER-08 (uk-08), contrôle du monde SANS 421600 : le serveur n'y refuse PAS de changer une Entscheidung dont le mois est clos", async () => {
+    expect(await umschreiben()).toBe("ok");
   });
 });
 
