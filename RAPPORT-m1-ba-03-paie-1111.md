@@ -103,6 +103,21 @@ Scripts : scratchpad walk/ (drv.mjs, g1f, g2e, g3, g3b, g4*, g5b, gk). Comptes p
 BA06-B2 ① (rendu par ba-01, M1 01:23Z) — REPRODUIT : Krank genehmigt 12.–13.11 de Dorian (sans Vertrag) ; Lohn (automatisch) › Lohn-Monat (module) : « 🤒 2 Krank ⚠ Krank unbezahlt (kein Vertrag) » ; Lohn & Gehalt › Lohn-Monat (legacy, App.jsx LohnMonatView l.16734) : rien — la ligne n'a qu'une puce `katBetrag > 0`, et une Krank non payée vaut 0 €. La carte porte pourtant `katTage`/`katJe` (banc ba03-ba06b2-legacy-karte-traegt-krank, vert). Faute dans App.jsx (compte A) : patch routé.
 Notes : le DATEV « Lohn-Grundlage » (legacy) n'a pas de ligne 2000 — voulu (brut, n°241, datevGrundlage.js) ; le DATEV du module l'a. Une écriture MA `POST app_state` refusée 403 (RLS) à chaque session MA du banc : clé non identifiée, sans effet visible.
 
+## « Actif puis refusé » (ordre M1 02:20Z) — relecture zeitbefund / lohn / ln / abwesenheit
+Le refus de la porte se dit AVANT le clic, avec sa phrase ; la porte reste le seul juge. Lignes des fichiers cités inchangées.
+| écran | bouton(s) | état oublié | correction | banc |
+|---|---|---|---|---|
+| Zeiterfassung (Kasten) | Alle anwesend, Planzeiten übernehmen, Kasten durchgeführt | mois clos + profil §5.2 écarté | `spaetGesperrt` | ba03-g2-kasten-zu-vor-dem-klick |
+| Zeiterfassung (lignes) | Präsenz, Ist von/bis/speichern, Freigeben, Durchführung, Korrektur | idem | prop `spaetSperre` | idem (vérifié au banc local, octobre clos) |
+| Lohn-Monat (ligne) | Lohn freigeben | mois clos, Klärung ouverte de l'homme, Schicht ohne Satz | freigabeVorab.js (mêmes phrases, même ordre que `freigeben`) | ba03-freigabe-zeile-vorab |
+| Lohn-Monat (ligne) | Freigabe zurücknehmen | mois clos | idem | idem |
+| Konditionen (VMA) | VMA-Regel speichern | droit lohn.saetze_pflegen (l'écran lisait zuschlaege_bearbeiten) | `darfLohnsaetzePflegen` + vmaRechtText | idem |
+| Klärung (Lohn) | Fall anlegen (×2), verwerfen, Verwerfen zurücknehmen, Entscheidung zurücknehmen | mois clos | `zuText` (phrase de monatVerriegelt) | idem |
+| Konditionen Gültig ab | Speichern, Version zurücknehmen | mois clos du gueltigAb | `zuText` | idem |
+| LN-Management | € RE setzen ✓ | mois clos | `reZuText` | ba03-re-setzen-monat-zu-vorab |
+| LN-Dossier | Phase setzen / zurücknehmen | mois clos des jours touchés (le montage ne passait jamais `monatGeschlossen`) | lu dans LnDossier | idem |
+Laissés, avec raison : MaAntragZurueckziehen (derrière un interrupteur éteint, refus de porte voulu par son en-tête, le MA ne lit pas forcément le registre des clôtures) ; NachweisTab « AZK Vormonat » (champ, seulement avec son interrupteur). Hors ligne : aucun refus trouvé (la Freigabe met en file et le dit).
+
 ## POINT D'ARRÊT
-12.11 ~02:10Z, M1.ba-03b — étape 3 jouée (tableau ci-dessus). Geste 2 joué sur octobre (MARCHE). Réparé au passage : banc S206-1 (bugs947/l09) rouge depuis AB-ZB2 — la porte du double tap s'appelle `speichernGesperrt`, `speichern` garde son corps. Ouverts : BLOQUANTS TERRAIN routés : App.jsx (BA06-B2 ①, A), Stunden.jsx MA (D2), MaSonstigeAntraege (Vorschuss) ; AB-ZB1 à allumer après staging ; echtzeitKarte à regénérer (A).
+12.11 ~02:45Z, M1.ba-03b — étape 3 jouée ; lot « actif puis refusé » livré (tableau ci-dessus). Au TRAIN 33a : git merge de la tête de prod + rejeu des gestes 1 et 3 au banc LOCAL. Geste 2 joué sur octobre (MARCHE). Réparé au passage : banc S206-1 (bugs947/l09) rouge depuis AB-ZB2 — la porte du double tap s'appelle `speichernGesperrt`, `speichern` garde son corps. Ouverts : BLOQUANTS TERRAIN routés : App.jsx (BA06-B2 ①, A), Stunden.jsx MA (D2), MaSonstigeAntraege (Vorschuss) ; AB-ZB1 à allumer après staging ; echtzeitKarte à regénérer (A).
 Bancs .rouge de M2 : branche m2/audit-lohn-1111, src/modules/lohn/__tests__/audit-1111/, variable LOHN_AUDIT_ROUGE=1.

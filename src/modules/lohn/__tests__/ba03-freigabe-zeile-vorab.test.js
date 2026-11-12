@@ -58,3 +58,14 @@ describe("KlaerungTab : anlegen / verwerfen / zurücknehmen lisent le mois clos,
     expect(KT).toMatch(/disabled=\{!!zuText\(f\.monat\)\} title=\{zuText\(f\.monat\) \|\| undefined\} onClick=\{\(\) => \{ setZurueckFuer/);
   });
 });
+
+describe("Konditionen (Gültig ab) : Speichern / Zurücknehmen lisent le mois clos du gueltigAb, avant le clic", () => {
+  const KG = readFileSync(new URL("../components/KonditionenGueltigAb.jsx", import.meta.url), "utf8");
+  it("même mois que la porte (konditionMonat(gueltigAb) → monatZu), même phrase", () => {
+    expect(REPO).toContain("await monatZu(konditionMonat(neu.gueltigAb));");
+    expect(REPO).toContain("const zu = await monatZu(konditionMonat(alt.gueltigAb));");
+    expect(KG).toContain("const zuText = (g) => { const m = konditionMonat(g); return m && zuStand[m] ? lohnMonatZuText(m) : \"\"; };");
+    expect(KG).toContain("disabled={!darf || !!fehler || laeuft || !!zuText(entwurf && entwurf.gueltigAb)} title={knopfGrund}");
+    expect(KG).toContain("disabled={!darf || laeuft || !!zuText(v.gueltigAb)}");
+  });
+});
