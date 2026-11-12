@@ -11,12 +11,20 @@
 //  manifest-produktion.json, mesuré sur la Production (lecture seule). Un EXECUTE rouvert (A01), une
 //  policy changée, une migration qui ne se rejoue plus : une ligne nommée ici.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import { rekonstruktionPruefen, vergleichen } from "../../../scripts/db-manifest.mjs";
 
 describe("M02 — manifeste reconstruit = manifeste Production", () => {
   it("aucun écart hors ceux nommés dans manifest-abweichungen.json", async () => {
-    const { diff } = await rekonstruktionPruefen();
+    //  INDÉPENDANT DE LA DATE DU JOUR (bancs datés, A.q-waechter) : les migrations préparent les partitions de
+    //  event_log selon now() ; le dépôt est donc rebâti AU JOUR où la Production a été lue (gelesen_am de la
+    //  référence). Sans cela : écart « policy:event_log_2027_07… » dès le 01.12.2026.
+    const ref = JSON.parse(readFileSync(new URL("../../../supabase/baseline/manifest-produktion.json", import.meta.url), "utf8"));
+    expect(Number.isNaN(Date.parse(ref.gelesen_am)), "la référence porte sa date de lecture").toBe(false);
+    vi.useFakeTimers({ now: new Date(ref.gelesen_am), toFake: ["Date"] });
+    let diff;
+    try { ({ diff } = await rekonstruktionPruefen()); } finally { vi.useRealTimers(); }
     expect(diff.map((d) => d.id)).toEqual([]);
   }, 240_000);
 
