@@ -1,0 +1,4621 @@
+{
+ "sonde": "ma-l-sonde",
+ "tete": "2a8b95bc09",
+ "monde": {
+  "gonfle": "86 MA, 2 ans — INVENTÉ, taille réelle inconnue",
+  "semaines": 104,
+  "listes": 6,
+  "cles": 238,
+  "mo": 10
+ },
+ "variante": "VITE_MA_SCHLANK=an",
+ "quand": "2026-11-11T09:38:40.294Z",
+ "appareil": "360x740, mobile, CPU x4",
+ "reseau": "RTT 150 ms, 1.5 Mo/s partagés, 6 connexions",
+ "passages": 3,
+ "etranger": 0,
+ "double_manque": [],
+ "erreurs_page": [],
+ "ecrans": {
+  "demarrage": {
+   "nom": "demarrage",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 2519,
+     "pire": 2536,
+     "vals": [
+      2536,
+      1069,
+      2519
+     ]
+    },
+    "erst": {
+     "med": 1017,
+     "pire": 1030
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 18,
+     "pire": 18
+    },
+    "js_n": {
+     "med": 10,
+     "pire": 10
+    },
+    "stat_gz_kb": {
+     "med": 4006,
+     "pire": 4006
+    },
+    "stat_roh_kb": {
+     "med": 9569,
+     "pire": 9569
+    },
+    "commits": {
+     "med": 3,
+     "pire": 3
+    },
+    "lt_n": {
+     "med": 2,
+     "pire": 2
+    },
+    "lt_max": {
+     "med": 264,
+     "pire": 277
+    },
+    "lt_summe": {
+     "med": 458,
+     "pire": 468
+    },
+    "tbt": {
+     "med": 358,
+     "pire": 368
+    },
+    "script_ms": {
+     "med": 572,
+     "pire": 580
+    },
+    "task_ms": {
+     "med": 2288,
+     "pire": 2666
+    },
+    "layout_ms": {
+     "med": 269,
+     "pire": 294
+    },
+    "knoten": {
+     "med": 90,
+     "pire": 90
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": [
+     "index.html 7/4 Ko",
+     "fonts/inter.css 3/1 Ko",
+     "assets/rolldown-runtime-DAXXjFlN.js 1/1 Ko",
+     "boot-wache.js 3/1 Ko",
+     "fonts/inter-latin.woff2 47/47 Ko",
+     "assets/index-Br3gM-qR.js 403/121 Ko",
+     "assets/vendor-start-CWRQJJcH.js 465/134 Ko",
+     "index.html 7/4 Ko",
+     "assets/registerNachfuehrung-CbKGx1YF.js 4/1 Ko",
+     "assets/liesZeile-8aJ4zo2u.js 2/1 Ko",
+     "rail-bg.jpg 80/80 Ko",
+     "assets/MaSchlank-D7Ri-hoR.js 3/1 Ko",
+     "assets/geteilt-BWm6jtao.css 168/25 Ko",
+     "assets/App-BdM53BRz.css 24/5 Ko",
+     "assets/stil-DXjXgk0w.js 1765/298 Ko",
+     "assets/App-DBMH0TFE.js 1406/430 Ko",
+     "assets/geteilt-QUqXsWlV.js 3413/1083 Ko",
+     "rail-bg.mp4 1769/1769 Ko"
+    ]
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 7682,
+     "pire": 7990,
+     "vals": [
+      7990,
+      4179,
+      7682
+     ]
+    },
+    "erst": {
+     "med": 3330,
+     "pire": 3563
+    },
+    "req_n": {
+     "med": 136,
+     "pire": 137
+    },
+    "req_kb": {
+     "med": 396.8,
+     "pire": 396.8
+    },
+    "req_gz_kb": {
+     "med": 33.3,
+     "pire": 33.3
+    },
+    "req_leer": {
+     "med": 22,
+     "pire": 23
+    },
+    "req_dup": {
+     "med": 5,
+     "pire": 6
+    },
+    "kette": {
+     "med": 31,
+     "pire": 31
+    },
+    "db_ms": {
+     "med": 1344,
+     "pire": 1385
+    },
+    "db_max": {
+     "med": 241,
+     "pire": 244
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 4,
+     "pire": 4
+    },
+    "stat_roh_kb": {
+     "med": 7,
+     "pire": 7
+    },
+    "commits": {
+     "med": 26,
+     "pire": 30
+    },
+    "lt_n": {
+     "med": 13,
+     "pire": 15
+    },
+    "lt_max": {
+     "med": 362,
+     "pire": 386
+    },
+    "lt_summe": {
+     "med": 2360,
+     "pire": 2486
+    },
+    "tbt": {
+     "med": 1710,
+     "pire": 1736
+    },
+    "script_ms": {
+     "med": 2618,
+     "pire": 2845
+    },
+    "task_ms": {
+     "med": 5696,
+     "pire": 5807
+    },
+    "layout_ms": {
+     "med": 431,
+     "pire": 506
+    },
+    "knoten": {
+     "med": 231,
+     "pire": 231
+    },
+    "requetes": [
+     "800-961 200 GET profiles ?id=eq.<uuid> 137o db4",
+     "1014-1176 200 GET rechte_katalog ?order=recht.asc&offset=0&limit=1000 10259o db6",
+     "1021-1181 200 GET role_permissions ?order=rolle.asc,permission.asc&offset=0&limit=1000 61492o db5",
+     "1027-1186 200 GET role_permissions ?order=rolle.asc,permission.asc&offset=1000&limit=1000 50191o db5",
+     "1696-1855 200 GET app_state ?key=in.(app:demoglobal,plan:index) 2538o db3",
+     "1705-1860 200 GET plan_wochen ?kopf=not.is.null&deleted_at=is.null&order=monday.asc 2o db2",
+     "1712-1873 200 POST rpc/dokumente_wahlkoepfe_lesen 16645o db5",
+     "1720-1873 200 GET app_config ?key=in.(read_from,kv_spiegel,kollision_spur,schreib_quittung) 406o db2",
+     "1928-2356 200 GET app_state ?key=in.(state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state:finanzen,st 2o db13",
+     "1942-2361 200 POST rpc/app_state_eigen_viele_lesen [15 clés: state:antraege,state:hinweise,state:conf,state:conf2,…] 8728o db152",
+     "2095-2361 200 GET app_state ?key=in.(plan:week:16.03-22.03.26,plan:week:23.03-29.03.26,plan:week:30.03-05.04.26,plan:week:06.04-12.04.26,p 2o db21",
+     "2122-2468 200 POST rpc/app_state_eigen_viele_lesen [42 clés: plan:week:16.03-22.03.26,plan:week:23.03-29.03.26,plan:week:30.03-05.04.26,plan:week:06.04-12.04.26, 68813o db190",
+     "2313-2468 200 POST rpc/plan_wochen_lesen 3487o db2",
+     "2316-2511 200 POST rpc/app_state_eigen_viele_lesen [1 clés: app:stammdaten] 12603o db40",
+     "2357-2511 200 GET app_state ?key=in.(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze) 2o db3",
+     "2595-2774 200 GET app_state ?key=in.(plan:week:15.07-21.07.24,plan:week:22.07-28.07.24,plan:week:29.07-04.08.24,plan:week:05.08-11.08.24,p 2o db15",
+     "2612-2892 200 POST rpc/app_state_eigen_viele_lesen [20 clés: plan:week:15.07-21.07.24,plan:week:22.07-28.07.24,plan:week:29.07-04.08.24,plan:week:05.08-11.08.24, 32761o db125",
+     "2754-2913 200 POST rpc/plan_woche_lesen [15.07-21.07.24] 65o db3",
+     "2758-2913 200 POST rpc/plan_woche_lesen [22.07-28.07.24] 65o db3",
+     "2762-2922 200 POST rpc/plan_woche_lesen [29.07-04.08.24] 65o db3",
+     "2765-2922 200 POST rpc/plan_woche_lesen [05.08-11.08.24] 65o db3",
+     "2775-2927 200 POST rpc/plan_woche_lesen [12.08-18.08.24] 65o db2",
+     "2894-3052 200 POST rpc/plan_woche_lesen [19.08-25.08.24] 65o db3",
+     "2915-3074 200 POST rpc/plan_woche_lesen [26.08-01.09.24] 65o db3",
+     "2919-3075 200 POST rpc/plan_woche_lesen [02.09-08.09.24] 65o db3",
+     "2924-3079 200 POST rpc/plan_woche_lesen [09.09-15.09.24] 65o db3",
+     "2928-3086 200 POST rpc/plan_woche_lesen [16.09-22.09.24] 65o db4",
+     "2932-3092 200 POST rpc/plan_woche_lesen [23.09-29.09.24] 65o db3",
+     "3056-3215 200 POST rpc/plan_woche_lesen [30.09-06.10.24] 65o db3",
+     "3076-3233 200 POST rpc/plan_woche_lesen [07.10-13.10.24] 65o db3",
+     "3080-3234 200 POST rpc/plan_woche_lesen [14.10-20.10.24] 65o db4",
+     "3083-3240 200 POST rpc/plan_woche_lesen [21.10-27.10.24] 65o db3",
+     "3087-3244 200 POST rpc/plan_woche_lesen [28.10-03.11.24] 65o db2",
+     "3093-3250 200 POST rpc/plan_woche_lesen [04.11-10.11.24] 65o db2",
+     "3217-3375 200 POST rpc/plan_woche_lesen [11.11-17.11.24] 65o db3",
+     "3235-3394 200 POST rpc/plan_woche_lesen [18.11-24.11.24] 65o db2",
+     "3238-3394 200 POST rpc/plan_woche_lesen [25.11-01.12.24] 65o db2",
+     "3245-3399 200 GET app_state ?key=in.(chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat: 2o db2",
+     "3247-3404 200 GET app_state ?key=in.(state:monatsabschluss,state:lnklaerung,state:ln,state:notifstatus,state:conf2,state:fuelreq,state:fuh 2o db3",
+     "3251-3419 200 POST rpc/app_state_eigen_viele_lesen [10 clés: state:monatsabschluss,state:lnklaerung,state:ln,state:notifstatus,…] 512o db12",
+     "3380-3538 200 POST rpc/nicht_stoeren_lesen 29o db2",
+     "3396-3555 200 GET app_state ?key=eq.plan:index 2519o db3",
+     "3402-3555 200 GET app_state ?key=in.(foto:…) 2o db2",
+     "3684-3862 200 GET app_state ?key=in.(plan:week:02.12-08.12.24,plan:week:09.12-15.12.24,plan:week:16.12-22.12.24,plan:week:23.12-29.12.24,p 2o db23",
+     "3707-4011 200 POST rpc/app_state_eigen_viele_lesen [21 clés: plan:week:02.12-08.12.24,plan:week:09.12-15.12.24,plan:week:16.12-22.12.24,plan:week:23.12-29.12.24, 32785o db148",
+     "3877-4035 200 POST rpc/plan_woche_lesen [02.12-08.12.24] 65o db3",
+     "3880-4035 200 POST rpc/plan_woche_lesen [09.12-15.12.24] 65o db2",
+     "3883-4041 200 POST rpc/plan_woche_lesen [16.12-22.12.24] 65o db2",
+     "3885-4041 200 POST rpc/plan_woche_lesen [23.12-29.12.24] 65o db2",
+     "3887-4041 200 POST rpc/plan_woche_lesen [30.12-05.01.25] 65o db2",
+     "4013-4172 200 POST rpc/plan_woche_lesen [06.01-12.01.25] 65o db2",
+     "4037-4196 200 POST rpc/plan_woche_lesen [13.01-19.01.25] 65o db3",
+     "4041-4197 200 POST rpc/plan_woche_lesen [20.01-26.01.25] 65o db3",
+     "4045-4203 200 POST rpc/plan_woche_lesen [27.01-02.02.25] 65o db3",
+     "4048-4203 200 POST rpc/plan_woche_lesen [03.02-09.02.25] 65o db3",
+     "4051-4209 200 POST rpc/plan_woche_lesen [10.02-16.02.25] 65o db3",
+     "4174-4333 200 POST rpc/plan_woche_lesen [17.02-23.02.25] 65o db3",
+     "4198-4355 200 POST rpc/plan_woche_lesen [24.02-02.03.25] 65o db2",
+     "4201-4356 200 POST rpc/plan_woche_lesen [03.03-09.03.25] 65o db2",
+     "4204-4364 200 POST rpc/plan_woche_lesen [10.03-16.03.25] 65o db2"
+    ],
+    "doublons": [
+     "3× GET app_state ?key=eq.plan:index&version=neq.27",
+     "4× POST rpc/dokumente_wahlkoepfe_seit"
+    ],
+    "fichiers": [
+     "index.html 7/4 Ko"
+    ]
+   }
+  },
+  "connexion": {
+   "nom": "connexion",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 7045,
+     "pire": 7148,
+     "vals": [
+      7148,
+      7045,
+      7021
+     ]
+    },
+    "erst": {
+     "med": 2440,
+     "pire": 2520
+    },
+    "req_n": {
+     "med": 139,
+     "pire": 139
+    },
+    "req_kb": {
+     "med": 397.4,
+     "pire": 397.4
+    },
+    "req_gz_kb": {
+     "med": 33.9,
+     "pire": 33.9
+    },
+    "req_leer": {
+     "med": 23,
+     "pire": 23
+    },
+    "req_dup": {
+     "med": 5,
+     "pire": 5
+    },
+    "kette": {
+     "med": 31,
+     "pire": 32
+    },
+    "db_ms": {
+     "med": 1351,
+     "pire": 1395
+    },
+    "db_max": {
+     "med": 202,
+     "pire": 221
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 4,
+     "pire": 4
+    },
+    "js_n": {
+     "med": 4,
+     "pire": 4
+    },
+    "stat_gz_kb": {
+     "med": 71,
+     "pire": 71
+    },
+    "stat_roh_kb": {
+     "med": 306,
+     "pire": 306
+    },
+    "commits": {
+     "med": 27,
+     "pire": 30
+    },
+    "lt_n": {
+     "med": 9,
+     "pire": 11
+    },
+    "lt_max": {
+     "med": 406,
+     "pire": 458
+    },
+    "lt_summe": {
+     "med": 1771,
+     "pire": 1901
+    },
+    "tbt": {
+     "med": 1321,
+     "pire": 1351
+    },
+    "script_ms": {
+     "med": 2164,
+     "pire": 2207
+    },
+    "task_ms": {
+     "med": 4930,
+     "pire": 5082
+    },
+    "layout_ms": {
+     "med": 404,
+     "pire": 452
+    },
+    "knoten": {
+     "med": 231,
+     "pire": 231
+    },
+    "requetes": [
+     "25-181 200 POST auth:token ?grant_type=password 633o db0",
+     "209-367 200 GET profiles ?id=eq.<uuid> 137o db3",
+     "408-567 200 GET rechte_katalog ?order=recht.asc&offset=0&limit=1000 10259o db5",
+     "413-583 200 GET role_permissions ?order=rolle.asc,permission.asc&offset=0&limit=1000 61492o db9",
+     "430-597 200 GET role_permissions ?order=rolle.asc,permission.asc&offset=1000&limit=1000 50191o db8",
+     "960-1124 200 GET app_state ?key=in.(app:demoglobal,plan:index) 2538o db7",
+     "977-1142 200 GET plan_wochen ?kopf=not.is.null&deleted_at=is.null&order=monday.asc 2o db9",
+     "989-1142 200 GET app_config ?key=in.(read_from,kv_spiegel,kollision_spur,schreib_quittung) 406o db2",
+     "993-1154 200 POST rpc/dokumente_wahlkoepfe_lesen 16645o db5",
+     "1199-1662 200 GET app_state ?key=in.(state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state:finanzen,st 2o db19",
+     "1219-1662 200 GET app_state ?key=in.(plan:week:16.03-22.03.26,plan:week:23.03-29.03.26,plan:week:30.03-05.04.26,plan:week:06.04-12.04.26,p 2o db43",
+     "1263-1706 200 POST rpc/app_state_eigen_viele_lesen [15 clés: state:antraege,state:hinweise,state:conf,state:conf2,…] 8728o db202",
+     "1467-1817 200 POST rpc/app_state_eigen_viele_lesen [42 clés: plan:week:16.03-22.03.26,plan:week:23.03-29.03.26,plan:week:30.03-05.04.26,plan:week:06.04-12.04.26, 68813o db194",
+     "1665-1861 200 POST rpc/app_state_eigen_viele_lesen [1 clés: app:stammdaten] 12603o db40",
+     "1707-1862 200 GET app_state ?key=in.(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze) 2o db3",
+     "1711-1867 200 POST rpc/plan_wochen_lesen 3487o db3",
+     "1977-2151 200 GET app_state ?key=in.(plan:week:15.07-21.07.24,plan:week:22.07-28.07.24,plan:week:29.07-04.08.24,plan:week:05.08-11.08.24,p 2o db18",
+     "2003-2257 200 POST rpc/app_state_eigen_viele_lesen [20 clés: plan:week:15.07-21.07.24,plan:week:22.07-28.07.24,plan:week:29.07-04.08.24,plan:week:05.08-11.08.24, 32761o db98",
+     "2102-2258 200 POST rpc/plan_woche_lesen [15.07-21.07.24] 65o db2",
+     "2104-2263 200 POST rpc/plan_woche_lesen [22.07-28.07.24] 65o db2",
+     "2107-2263 200 POST rpc/plan_woche_lesen [29.07-04.08.24] 65o db2",
+     "2110-2270 200 POST rpc/plan_woche_lesen [05.08-11.08.24] 65o db2",
+     "2153-2309 200 POST rpc/plan_woche_lesen [12.08-18.08.24] 65o db2",
+     "2264-2422 200 POST rpc/plan_woche_lesen [19.08-25.08.24] 65o db3",
+     "2267-2423 200 POST rpc/plan_woche_lesen [02.09-08.09.24] 65o db2",
+     "2277-2438 200 POST rpc/plan_woche_lesen [26.08-01.09.24] 65o db2",
+     "2279-2438 200 POST rpc/plan_woche_lesen [09.09-15.09.24] 65o db2",
+     "2281-2438 200 POST rpc/plan_woche_lesen [16.09-22.09.24] 65o db2",
+     "2310-2467 200 POST rpc/plan_woche_lesen [23.09-29.09.24] 65o db2",
+     "2425-2584 200 POST rpc/plan_woche_lesen [30.09-06.10.24] 65o db4",
+     "2429-2584 200 POST rpc/plan_woche_lesen [07.10-13.10.24] 65o db3",
+     "2440-2597 200 POST rpc/plan_woche_lesen [14.10-20.10.24] 65o db2",
+     "2442-2597 200 POST rpc/plan_woche_lesen [21.10-27.10.24] 65o db2",
+     "2445-2597 200 POST rpc/plan_woche_lesen [28.10-03.11.24] 65o db2",
+     "2470-2628 200 POST rpc/plan_woche_lesen [04.11-10.11.24] 65o db3",
+     "2586-2744 200 POST rpc/plan_woche_lesen [11.11-17.11.24] 65o db3",
+     "2589-2744 200 POST rpc/plan_woche_lesen [18.11-24.11.24] 65o db2",
+     "2599-2761 200 POST rpc/plan_woche_lesen [25.11-01.12.24] 65o db2",
+     "2604-2761 200 GET app_state ?key=in.(chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat: 2o db2",
+     "2606-2761 200 GET app_state ?key=in.(state:monatsabschluss,state:lnklaerung,state:ln,state:notifstatus,state:conf2,state:fuelreq,state:fuh 2o db3",
+     "2630-2800 200 POST rpc/app_state_eigen_viele_lesen [10 clés: state:monatsabschluss,state:lnklaerung,state:ln,state:notifstatus,…] 512o db14",
+     "2746-2905 200 POST rpc/nicht_stoeren_lesen 29o db3",
+     "2751-2910 200 GET app_state ?key=eq.plan:index 2519o db4",
+     "2764-2922 200 GET app_state ?key=in.(foto:…) 2o db2",
+     "2938-3106 200 GET app_state ?key=in.(plan:week:02.12-08.12.24,plan:week:09.12-15.12.24,plan:week:16.12-22.12.24,plan:week:23.12-29.12.24,p 2o db13",
+     "2953-3205 200 POST rpc/app_state_eigen_viele_lesen [20 clés: plan:week:02.12-08.12.24,plan:week:09.12-15.12.24,plan:week:16.12-22.12.24,plan:week:23.12-29.12.24, 32761o db96",
+     "3069-3227 200 POST rpc/plan_woche_lesen [02.12-08.12.24] 65o db2",
+     "3072-3227 200 POST rpc/plan_woche_lesen [09.12-15.12.24] 65o db2",
+     "3075-3233 200 POST rpc/plan_woche_lesen [16.12-22.12.24] 65o db2",
+     "3078-3234 200 POST rpc/plan_woche_lesen [23.12-29.12.24] 65o db2",
+     "3107-3265 200 POST rpc/plan_woche_lesen [30.12-05.01.25] 65o db3",
+     "3206-3364 200 POST rpc/plan_woche_lesen [06.01-12.01.25] 65o db3",
+     "3229-3386 200 POST rpc/plan_woche_lesen [13.01-19.01.25] 65o db2",
+     "3231-3387 200 POST rpc/plan_woche_lesen [20.01-26.01.25] 65o db2",
+     "3236-3394 200 POST rpc/plan_woche_lesen [27.01-02.02.25] 65o db2",
+     "3238-3394 200 POST rpc/plan_woche_lesen [03.02-09.02.25] 65o db2",
+     "3266-3424 200 POST rpc/plan_woche_lesen [10.02-16.02.25] 65o db2",
+     "3365-3524 200 POST rpc/plan_woche_lesen [17.02-23.02.25] 65o db3",
+     "3389-3546 200 POST rpc/plan_woche_lesen [03.03-09.03.25] 65o db2",
+     "3391-3546 200 POST rpc/plan_woche_lesen [24.02-02.03.25] 65o db2"
+    ],
+    "doublons": [
+     "3× GET app_state ?key=eq.plan:index&version=neq.27",
+     "4× POST rpc/dokumente_wahlkoepfe_seit"
+    ],
+    "fichiers": [
+     "assets/faulVorladen-C-HCNZAm.js 2/1 Ko",
+     "assets/SakraMappe-BBRAA88c.js 17/4 Ko",
+     "assets/maKatalog-BUVKX_gV.js 4/2 Ko",
+     "assets/AssistentFrage-DL-FOUDK.js 283/64 Ko"
+    ]
+   }
+  },
+  "repos": {
+   "nom": "repos",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 0,
+     "pire": 0,
+     "vals": [
+      0,
+      0,
+      0
+     ]
+    },
+    "erst": {
+     "med": 13005,
+     "pire": 13006
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 6,
+     "pire": 6
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 12,
+     "pire": 13
+    },
+    "task_ms": {
+     "med": 1242,
+     "pire": 1260
+    },
+    "layout_ms": {
+     "med": 67,
+     "pire": 76
+    },
+    "knoten": {
+     "med": 231,
+     "pire": 231
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "demarrage-session": {
+   "nom": "demarrage-session",
+   "froid": {
+    "n": 48,
+    "ok": 48,
+    "nutzbar": {
+     "med": 9463,
+     "pire": 10241,
+     "vals": [
+      9395,
+      9803,
+      5988,
+      6465,
+      9481,
+      6231,
+      9492,
+      9348,
+      5645,
+      9547,
+      9638,
+      9621,
+      9397,
+      9669,
+      9497,
+      9638,
+      9600,
+      9355,
+      9396,
+      9770,
+      5757,
+      6353,
+      9538,
+      6341,
+      9410,
+      6424,
+      9463,
+      9391,
+      9470,
+      9678,
+      9705,
+      9343,
+      6338,
+      9390,
+      9446,
+      9944,
+      9442,
+      6369,
+      9847,
+      9648,
+      9584,
+      6589,
+      10241,
+      10130,
+      9903,
+      6494,
+      10006,
+      9659
+     ]
+    },
+    "erst": {
+     "med": 4822,
+     "pire": 5618
+    },
+    "req_n": {
+     "med": 137,
+     "pire": 140
+    },
+    "req_kb": {
+     "med": 396.8,
+     "pire": 399.7
+    },
+    "req_gz_kb": {
+     "med": 33.3,
+     "pire": 34.2
+    },
+    "req_leer": {
+     "med": 23,
+     "pire": 25
+    },
+    "req_dup": {
+     "med": 5,
+     "pire": 8
+    },
+    "kette": {
+     "med": 31,
+     "pire": 33
+    },
+    "db_ms": {
+     "med": 1314,
+     "pire": 1573
+    },
+    "db_max": {
+     "med": 195,
+     "pire": 275
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 20,
+     "pire": 20
+    },
+    "js_n": {
+     "med": 14,
+     "pire": 14
+    },
+    "stat_gz_kb": {
+     "med": 2228,
+     "pire": 2228
+    },
+    "stat_roh_kb": {
+     "med": 8026,
+     "pire": 8026
+    },
+    "commits": {
+     "med": 28,
+     "pire": 32
+    },
+    "lt_n": {
+     "med": 12,
+     "pire": 61
+    },
+    "lt_max": {
+     "med": 325,
+     "pire": 476
+    },
+    "lt_summe": {
+     "med": 2227,
+     "pire": 6858
+    },
+    "tbt": {
+     "med": 1614,
+     "pire": 3808
+    },
+    "script_ms": {
+     "med": 2661,
+     "pire": 3042
+    },
+    "task_ms": {
+     "med": 5755,
+     "pire": 10688
+    },
+    "layout_ms": {
+     "med": 459,
+     "pire": 554
+    },
+    "knoten": {
+     "med": 230,
+     "pire": 231
+    },
+    "requetes": [
+     "1009-1164 200 GET profiles ?id=eq.<uuid> 137o db3",
+     "1186-1349 200 GET rechte_katalog ?order=recht.asc&offset=0&limit=1000 10259o db4",
+     "1196-1369 200 GET role_permissions ?order=rolle.asc,permission.asc&offset=0&limit=1000 61492o db6",
+     "1203-1380 200 GET role_permissions ?order=rolle.asc,permission.asc&offset=1000&limit=1000 50191o db7",
+     "2870-3036 200 POST rpc/dokumente_wahlkoepfe_lesen 16645o db9",
+     "3431-3590 200 GET app_state ?key=in.(app:demoglobal,plan:index) 2538o db3",
+     "3438-3591 200 GET plan_wochen ?kopf=not.is.null&deleted_at=is.null&order=monday.asc 2o db2",
+     "3443-3595 200 GET app_config ?key=in.(read_from,kv_spiegel,kollision_spur,schreib_quittung) 406o db2",
+     "3654-4087 200 GET app_state ?key=in.(state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state:finanzen,st 2o db20",
+     "3675-4087 200 GET app_state ?key=in.(plan:week:16.03-22.03.26,plan:week:23.03-29.03.26,plan:week:30.03-05.04.26,plan:week:06.04-12.04.26,p 2o db35",
+     "3714-4092 200 POST rpc/app_state_eigen_viele_lesen [15 clés: state:antraege,state:hinweise,state:conf,state:conf2,…] 9124o db147",
+     "3861-4092 200 POST rpc/plan_wochen_lesen 3487o db2",
+     "3865-4242 200 POST rpc/app_state_eigen_viele_lesen [42 clés: plan:week:16.03-22.03.26,plan:week:23.03-29.03.26,plan:week:30.03-05.04.26,plan:week:06.04-12.04.26, 68813o db221",
+     "4087-4246 200 GET app_state ?key=in.(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze) 2o db5",
+     "4092-4290 200 POST rpc/app_state_eigen_viele_lesen [1 clés: app:stammdaten] 12603o db42",
+     "4425-4601 200 GET app_state ?key=in.(plan:week:15.07-21.07.24,plan:week:22.07-28.07.24,plan:week:29.07-04.08.24,plan:week:05.08-11.08.24,p 2o db21",
+     "4450-4606 200 POST rpc/plan_woche_lesen [15.07-21.07.24] 65o db2",
+     "4453-4702 200 POST rpc/app_state_eigen_viele_lesen [20 clés: plan:week:15.07-21.07.24,plan:week:22.07-28.07.24,plan:week:29.07-04.08.24,plan:week:05.08-11.08.24, 32761o db93",
+     "4547-4702 200 POST rpc/plan_woche_lesen [22.07-28.07.24] 65o db2",
+     "4550-4702 200 POST rpc/plan_woche_lesen [29.07-04.08.24] 65o db2",
+     "4553-4708 200 POST rpc/plan_woche_lesen [05.08-11.08.24] 65o db2",
+     "4603-4762 200 POST rpc/plan_woche_lesen [12.08-18.08.24] 65o db3",
+     "4623-4781 200 POST rpc/plan_woche_lesen [19.08-25.08.24] 65o db2",
+     "4705-4863 200 POST rpc/plan_woche_lesen [26.08-01.09.24] 65o db3",
+     "4708-4864 200 POST rpc/plan_woche_lesen [02.09-08.09.24] 65o db2",
+     "4710-4864 200 POST rpc/plan_woche_lesen [09.09-15.09.24] 65o db2",
+     "4714-4875 200 POST rpc/plan_woche_lesen [16.09-22.09.24] 65o db3",
+     "4763-4922 200 POST rpc/plan_woche_lesen [23.09-29.09.24] 65o db3",
+     "4782-4940 200 POST rpc/plan_woche_lesen [30.09-06.10.24] 65o db2",
+     "4866-5025 200 POST rpc/plan_woche_lesen [07.10-13.10.24] 65o db4",
+     "4870-5025 200 POST rpc/plan_woche_lesen [14.10-20.10.24] 65o db3",
+     "4873-5025 200 POST rpc/plan_woche_lesen [21.10-27.10.24] 65o db2",
+     "4876-5031 200 POST rpc/plan_woche_lesen [28.10-03.11.24] 65o db2",
+     "4923-5081 200 POST rpc/plan_woche_lesen [04.11-10.11.24] 65o db2",
+     "4941-5101 200 POST rpc/plan_woche_lesen [11.11-17.11.24] 65o db2",
+     "5027-5187 200 POST rpc/plan_woche_lesen [18.11-24.11.24] 65o db3",
+     "5031-5187 200 POST rpc/plan_woche_lesen [25.11-01.12.24] 65o db2",
+     "5036-5195 200 GET app_state ?key=in.(chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat:konv:…,chat: 2o db2",
+     "5038-5200 200 GET app_state ?key=in.(state:monatsabschluss,state:lnklaerung,state:ln,state:notifstatus,state:conf2,state:fuelreq,state:fuh 2o db3",
+     "5082-5250 200 POST rpc/app_state_eigen_viele_lesen [10 clés: state:monatsabschluss,state:lnklaerung,state:ln,state:notifstatus,…] 512o db12",
+     "5103-5255 200 POST rpc/nicht_stoeren_lesen 29o db2",
+     "5190-5350 200 GET app_state ?key=eq.plan:index 2519o db4",
+     "5213-5370 200 GET app_state ?key=in.(foto:…) 2o db2",
+     "5476-5644 200 GET app_state ?key=in.(plan:week:02.12-08.12.24,plan:week:09.12-15.12.24,plan:week:16.12-22.12.24,plan:week:23.12-29.12.24,p 2o db13",
+     "5489-5737 200 POST rpc/app_state_eigen_viele_lesen [20 clés: plan:week:02.12-08.12.24,plan:week:09.12-15.12.24,plan:week:16.12-22.12.24,plan:week:23.12-29.12.24, 32761o db91",
+     "5599-5756 200 POST rpc/plan_woche_lesen [02.12-08.12.24] 65o db2",
+     "5601-5756 200 POST rpc/plan_woche_lesen [09.12-15.12.24] 65o db2",
+     "5603-5756 200 POST rpc/plan_woche_lesen [16.12-22.12.24] 65o db2",
+     "5605-5761 200 POST rpc/plan_woche_lesen [23.12-29.12.24] 65o db2",
+     "5646-5807 200 POST rpc/plan_woche_lesen [30.12-05.01.25] 65o db3",
+     "5738-5897 200 POST rpc/plan_woche_lesen [06.01-12.01.25] 65o db3",
+     "5758-5916 200 POST rpc/plan_woche_lesen [13.01-19.01.25] 65o db2",
+     "5761-5916 200 POST rpc/plan_woche_lesen [20.01-26.01.25] 65o db2",
+     "5763-5916 200 POST rpc/plan_woche_lesen [27.01-02.02.25] 65o db2",
+     "5766-5923 200 POST rpc/plan_woche_lesen [03.02-09.02.25] 65o db2",
+     "5814-5973 200 POST rpc/plan_woche_lesen [10.02-16.02.25] 65o db3",
+     "5899-6058 200 POST rpc/plan_woche_lesen [17.02-23.02.25] 65o db4",
+     "5919-6078 200 POST rpc/plan_woche_lesen [24.02-02.03.25] 65o db4",
+     "5923-6079 200 POST rpc/plan_woche_lesen [03.03-09.03.25] 65o db3",
+     "5926-6085 200 POST rpc/plan_woche_lesen [10.03-16.03.25] 65o db3"
+    ],
+    "doublons": [
+     "3× GET app_state ?key=eq.plan:index&version=neq.27",
+     "4× POST rpc/dokumente_wahlkoepfe_seit"
+    ],
+    "fichiers": [
+     "index.html 7/4 Ko",
+     "assets/rolldown-runtime-DAXXjFlN.js 1/1 Ko",
+     "fonts/inter.css 3/1 Ko",
+     "boot-wache.js 3/1 Ko",
+     "fonts/inter-latin.woff2 47/47 Ko",
+     "assets/index-Br3gM-qR.js 403/121 Ko",
+     "assets/vendor-start-CWRQJJcH.js 465/134 Ko",
+     "assets/registerNachfuehrung-CbKGx1YF.js 4/1 Ko",
+     "assets/liesZeile-8aJ4zo2u.js 2/1 Ko",
+     "index.html 7/4 Ko",
+     "assets/MaSchlank-D7Ri-hoR.js 3/1 Ko",
+     "assets/App-BdM53BRz.css 24/5 Ko",
+     "assets/geteilt-BWm6jtao.css 168/25 Ko",
+     "assets/SakraMappe-BBRAA88c.js 17/4 Ko",
+     "assets/faulVorladen-C-HCNZAm.js 2/1 Ko",
+     "assets/maKatalog-BUVKX_gV.js 4/2 Ko",
+     "assets/AssistentFrage-DL-FOUDK.js 283/64 Ko",
+     "assets/stil-DXjXgk0w.js 1765/298 Ko",
+     "assets/App-DBMH0TFE.js 1406/430 Ko",
+     "assets/geteilt-QUqXsWlV.js 3413/1083 Ko"
+    ]
+   }
+  },
+  "heute": {
+   "nom": "Heute",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 1006,
+     "pire": 1018,
+     "vals": [
+      1006,
+      928,
+      1018
+     ]
+    },
+    "erst": {
+     "med": 391,
+     "pire": 445
+    },
+    "req_n": {
+     "med": 5,
+     "pire": 5
+    },
+    "req_kb": {
+     "med": 0.1,
+     "pire": 0.1
+    },
+    "req_gz_kb": {
+     "med": 0.1,
+     "pire": 0.1
+    },
+    "req_leer": {
+     "med": 2,
+     "pire": 2
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 3,
+     "pire": 3
+    },
+    "db_ms": {
+     "med": 18,
+     "pire": 34
+    },
+    "db_max": {
+     "med": 6,
+     "pire": 23
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 4,
+     "pire": 4
+    },
+    "js_n": {
+     "med": 3,
+     "pire": 3
+    },
+    "stat_gz_kb": {
+     "med": 522,
+     "pire": 522
+    },
+    "stat_roh_kb": {
+     "med": 1747,
+     "pire": 1747
+    },
+    "commits": {
+     "med": 14,
+     "pire": 14
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 51
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 51
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 1
+    },
+    "script_ms": {
+     "med": 501,
+     "pire": 535
+    },
+    "task_ms": {
+     "med": 1072,
+     "pire": 1082
+    },
+    "layout_ms": {
+     "med": 132,
+     "pire": 155
+    },
+    "knoten": {
+     "med": 195,
+     "pire": 195
+    },
+    "requetes": [
+     "375-528 200 GET app_state ?key=in.(state:anschlaege,state:anschlag_lesungen,state:fahrgemeinschaften,state:fuelreq) 2o db2",
+     "382-540 200 POST rpc/app_state_eigen_viele_lesen [4 clés: state:anschlaege,state:anschlag_lesungen,state:fahrgemeinschaften,state:fuelreq] 109o db4",
+     "415-576 200 POST rpc/team_gruppen_meine_schlank 35o db6",
+     "670-824 200 GET app_state ?key=eq.state:nichtkonformitaeten 2o db2",
+     "843-1002 200 POST rpc/app_state_eigen_lesen [state:nichtkonformitaeten] 4o db3"
+    ],
+    "doublons": [],
+    "fichiers": [
+     "assets/geteilt-spaet-BgDouVnp.css 10/2 Ko",
+     "assets/vendor-CHZwzTl8.js 54/20 Ko",
+     "assets/jspdf.es.min-eHyyxbCh.js 383/122 Ko",
+     "assets/geteilt-spaet-DV0lXTZf.js 1300/377 Ko"
+    ]
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 248,
+     "pire": 280,
+     "vals": [
+      248,
+      224,
+      280
+     ]
+    },
+    "erst": {
+     "med": 282,
+     "pire": 318
+    },
+    "req_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 1,
+     "pire": 1
+    },
+    "db_ms": {
+     "med": 6,
+     "pire": 6
+    },
+    "db_max": {
+     "med": 6,
+     "pire": 6
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 6,
+     "pire": 6
+    },
+    "lt_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 226,
+     "pire": 249
+    },
+    "lt_summe": {
+     "med": 226,
+     "pire": 249
+    },
+    "tbt": {
+     "med": 176,
+     "pire": 199
+    },
+    "script_ms": {
+     "med": 259,
+     "pire": 290
+    },
+    "task_ms": {
+     "med": 494,
+     "pire": 548
+    },
+    "layout_ms": {
+     "med": 31,
+     "pire": 32
+    },
+    "knoten": {
+     "med": 195,
+     "pire": 195
+    },
+    "requetes": [
+     "299-461 200 POST rpc/team_gruppen_meine_schlank 35o db5"
+    ],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "plan": {
+   "nom": "Plan (retour depuis Heute)",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 466,
+     "pire": 474,
+     "vals": [
+      474,
+      466,
+      453
+     ]
+    },
+    "erst": {
+     "med": 117,
+     "pire": 124
+    },
+    "req_n": {
+     "med": 2,
+     "pire": 2
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 2,
+     "pire": 2
+    },
+    "db_ms": {
+     "med": 6,
+     "pire": 7
+    },
+    "db_max": {
+     "med": 4,
+     "pire": 4
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 4,
+     "pire": 4
+    },
+    "lt_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 59,
+     "pire": 63
+    },
+    "lt_summe": {
+     "med": 59,
+     "pire": 63
+    },
+    "tbt": {
+     "med": 9,
+     "pire": 13
+    },
+    "script_ms": {
+     "med": 76,
+     "pire": 93
+    },
+    "task_ms": {
+     "med": 414,
+     "pire": 421
+    },
+    "layout_ms": {
+     "med": 44,
+     "pire": 47
+    },
+    "knoten": {
+     "med": 235,
+     "pire": 235
+    },
+    "requetes": [
+     "124-282 200 GET app_state ?key=eq.state:monatsabschluss 2o db3",
+     "298-458 200 POST rpc/app_state_eigen_lesen [state:monatsabschluss] 4o db4"
+    ],
+    "doublons": [],
+    "fichiers": []
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 429,
+     "pire": 431,
+     "vals": [
+      428,
+      429,
+      431
+     ]
+    },
+    "erst": {
+     "med": 84,
+     "pire": 87
+    },
+    "req_n": {
+     "med": 2,
+     "pire": 2
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 2,
+     "pire": 2
+    },
+    "db_ms": {
+     "med": 6,
+     "pire": 8
+    },
+    "db_max": {
+     "med": 4,
+     "pire": 5
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 4,
+     "pire": 6
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 60,
+     "pire": 60
+    },
+    "task_ms": {
+     "med": 375,
+     "pire": 380
+    },
+    "layout_ms": {
+     "med": 36,
+     "pire": 36
+    },
+    "knoten": {
+     "med": 235,
+     "pire": 235
+    },
+    "requetes": [
+     "89-246 200 GET app_state ?key=eq.state:monatsabschluss 2o db2",
+     "263-422 200 POST rpc/app_state_eigen_lesen [state:monatsabschluss] 4o db4"
+    ],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "plan-woche": {
+   "nom": "Plan · semaine suivante",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 283,
+     "pire": 292,
+     "vals": [
+      292,
+      283,
+      277
+     ]
+    },
+    "erst": {
+     "med": 95,
+     "pire": 108
+    },
+    "req_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_kb": {
+     "med": 0.1,
+     "pire": 0.1
+    },
+    "req_gz_kb": {
+     "med": 0.1,
+     "pire": 0.1
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 1,
+     "pire": 1
+    },
+    "db_ms": {
+     "med": 5,
+     "pire": 7
+    },
+    "db_max": {
+     "med": 5,
+     "pire": 7
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 4,
+     "pire": 4
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 54,
+     "pire": 59
+    },
+    "task_ms": {
+     "med": 389,
+     "pire": 429
+    },
+    "layout_ms": {
+     "med": 49,
+     "pire": 61
+    },
+    "knoten": {
+     "med": 247,
+     "pire": 247
+    },
+    "requetes": [
+     "112-274 200 POST rpc/kv_tabellen_lesen [1 clés: state:conf2] 94o db7"
+    ],
+    "doublons": [],
+    "fichiers": []
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 30,
+     "pire": 33,
+     "vals": [
+      30,
+      33,
+      26
+     ]
+    },
+    "erst": {
+     "med": 62,
+     "pire": 64
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 3,
+     "pire": 3
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 33,
+     "pire": 35
+    },
+    "task_ms": {
+     "med": 287,
+     "pire": 291
+    },
+    "layout_ms": {
+     "med": 31,
+     "pire": 36
+    },
+    "knoten": {
+     "med": 247,
+     "pire": 247
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "stunden": {
+   "nom": "Stunden",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 140,
+     "pire": 170,
+     "vals": [
+      170,
+      140,
+      107
+     ]
+    },
+    "erst": {
+     "med": 209,
+     "pire": 258
+    },
+    "req_n": {
+     "med": 2,
+     "pire": 2
+    },
+    "req_kb": {
+     "med": 5.1,
+     "pire": 5.1
+    },
+    "req_gz_kb": {
+     "med": 0.3,
+     "pire": 0.3
+    },
+    "req_leer": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 1,
+     "pire": 1
+    },
+    "db_ms": {
+     "med": 22,
+     "pire": 36
+    },
+    "db_max": {
+     "med": 18,
+     "pire": 28
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 4,
+     "pire": 4
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 73
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 73
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 23
+    },
+    "script_ms": {
+     "med": 156,
+     "pire": 187
+    },
+    "task_ms": {
+     "med": 505,
+     "pire": 558
+    },
+    "layout_ms": {
+     "med": 72,
+     "pire": 79
+    },
+    "knoten": {
+     "med": 259,
+     "pire": 259
+    },
+    "requetes": [
+     "208-368 200 GET app_state ?key=in.(state:antraege,state:buero,state:monatsabschluss) 2o db4",
+     "214-386 200 POST rpc/app_state_eigen_viele_lesen [2 clés: state:antraege,state:monatsabschluss] 5260o db16"
+    ],
+    "doublons": [],
+    "fichiers": []
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 74,
+     "pire": 89,
+     "vals": [
+      74,
+      89,
+      63
+     ]
+    },
+    "erst": {
+     "med": 124,
+     "pire": 133
+    },
+    "req_n": {
+     "med": 2,
+     "pire": 2
+    },
+    "req_kb": {
+     "med": 5.1,
+     "pire": 5.1
+    },
+    "req_gz_kb": {
+     "med": 0.3,
+     "pire": 0.3
+    },
+    "req_leer": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 1,
+     "pire": 1
+    },
+    "db_ms": {
+     "med": 24,
+     "pire": 25
+    },
+    "db_max": {
+     "med": 19,
+     "pire": 21
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 4,
+     "pire": 4
+    },
+    "lt_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 63,
+     "pire": 90
+    },
+    "lt_summe": {
+     "med": 63,
+     "pire": 90
+    },
+    "tbt": {
+     "med": 13,
+     "pire": 40
+    },
+    "script_ms": {
+     "med": 89,
+     "pire": 103
+    },
+    "task_ms": {
+     "med": 417,
+     "pire": 436
+    },
+    "layout_ms": {
+     "med": 43,
+     "pire": 51
+    },
+    "knoten": {
+     "med": 259,
+     "pire": 259
+    },
+    "requetes": [
+     "125-285 200 GET app_state ?key=in.(state:antraege,state:buero,state:monatsabschluss) 2o db5",
+     "132-306 200 POST rpc/app_state_eigen_viele_lesen [2 clés: state:antraege,state:monatsabschluss] 5260o db19"
+    ],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "urlaub": {
+   "nom": "Stunden · Urlaub beantragen (formulaire)",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 73,
+     "pire": 99,
+     "vals": [
+      99,
+      66,
+      73
+     ]
+    },
+    "erst": {
+     "med": 136,
+     "pire": 221
+    },
+    "req_n": {
+     "med": 2,
+     "pire": 2
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 2,
+     "pire": 2
+    },
+    "db_ms": {
+     "med": 5,
+     "pire": 7
+    },
+    "db_max": {
+     "med": 3,
+     "pire": 5
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 75,
+     "pire": 103
+    },
+    "task_ms": {
+     "med": 412,
+     "pire": 566
+    },
+    "layout_ms": {
+     "med": 57,
+     "pire": 102
+    },
+    "knoten": {
+     "med": 322,
+     "pire": 322
+    },
+    "requetes": [
+     "142-299 200 GET app_state ?key=eq.state:verwaltung 2o db2",
+     "312-470 200 POST rpc/app_state_eigen_lesen [state:verwaltung] 4o db3"
+    ],
+    "doublons": [],
+    "fichiers": []
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 53,
+     "pire": 56,
+     "vals": [
+      53,
+      56,
+      46
+     ]
+    },
+    "erst": {
+     "med": 111,
+     "pire": 113
+    },
+    "req_n": {
+     "med": 2,
+     "pire": 2
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 2,
+     "pire": 2
+    },
+    "db_ms": {
+     "med": 5,
+     "pire": 6
+    },
+    "db_max": {
+     "med": 3,
+     "pire": 3
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 54,
+     "pire": 56
+    },
+    "lt_summe": {
+     "med": 54,
+     "pire": 56
+    },
+    "tbt": {
+     "med": 4,
+     "pire": 6
+    },
+    "script_ms": {
+     "med": 57,
+     "pire": 59
+    },
+    "task_ms": {
+     "med": 403,
+     "pire": 405
+    },
+    "layout_ms": {
+     "med": 51,
+     "pire": 59
+    },
+    "knoten": {
+     "med": 322,
+     "pire": 322
+    },
+    "requetes": [
+     "116-275 200 GET app_state ?key=eq.state:verwaltung 2o db2",
+     "287-445 200 POST rpc/app_state_eigen_lesen [state:verwaltung] 4o db3"
+    ],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "team": {
+   "nom": "Team / Chat (liste)",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 1401,
+     "pire": 1414,
+     "vals": [
+      1401,
+      1388,
+      1414
+     ]
+    },
+    "erst": {
+     "med": 1057,
+     "pire": 1058
+    },
+    "req_n": {
+     "med": 8,
+     "pire": 8
+    },
+    "req_kb": {
+     "med": 0.5,
+     "pire": 0.5
+    },
+    "req_gz_kb": {
+     "med": 0.5,
+     "pire": 0.5
+    },
+    "req_leer": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_dup": {
+     "med": 1,
+     "pire": 1
+    },
+    "kette": {
+     "med": 2,
+     "pire": 2
+    },
+    "db_ms": {
+     "med": 27,
+     "pire": 29
+    },
+    "db_max": {
+     "med": 7,
+     "pire": 7
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 5,
+     "pire": 5
+    },
+    "js_n": {
+     "med": 3,
+     "pire": 3
+    },
+    "stat_gz_kb": {
+     "med": 429,
+     "pire": 429
+    },
+    "stat_roh_kb": {
+     "med": 1466,
+     "pire": 1466
+    },
+    "commits": {
+     "med": 9,
+     "pire": 11
+    },
+    "lt_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 315,
+     "pire": 334
+    },
+    "lt_summe": {
+     "med": 315,
+     "pire": 334
+    },
+    "tbt": {
+     "med": 265,
+     "pire": 284
+    },
+    "script_ms": {
+     "med": 527,
+     "pire": 528
+    },
+    "task_ms": {
+     "med": 1009,
+     "pire": 1029
+    },
+    "layout_ms": {
+     "med": 124,
+     "pire": 126
+    },
+    "knoten": {
+     "med": 270,
+     "pire": 270
+    },
+    "requetes": [
+     "1066-1223 200 GET app_state ?key=in.(state:sakrakanal,state:anschlaege,state:anschlag_lesungen,state:sonstige_antraege,state:notifstatus,s 2o db2",
+     "1068-1224 200 POST rpc/app_state_eigen_viele_lesen [5 clés: state:sakrakanal,state:anschlaege,state:anschlag_lesungen,state:sonstige_antraege,…] 136o db5",
+     "1086-1247 200 POST rpc/alle_kanal_profil_lesen_schlank 84o db3",
+     "1092-1252 200 POST rpc/team_alle_lesen 55o db7",
+     "1104-1264 200 POST rpc/team_fuer_dich_lesen 83o db4",
+     "1109-1264 200 POST rpc/team_fuer_dich_lesen 83o db2",
+     "1225-1386 200 POST rpc/team_tausch_lesen 29o db4",
+     "1231-1386 200 POST rpc/team_gruppen_meine_schlank 35o db2"
+    ],
+    "doublons": [
+     "2× POST rpc/team_fuer_dich_lesen"
+    ],
+    "fichiers": [
+     "assets/geteilt-spaet-BgDouVnp.css 10/2 Ko",
+     "assets/TeamMaB1-T99GmJBB.css 13/3 Ko",
+     "assets/vendor-CHZwzTl8.js 54/20 Ko",
+     "assets/TeamMaB1-CJgmQeop.js 89/27 Ko",
+     "assets/geteilt-spaet-DV0lXTZf.js 1300/377 Ko"
+    ]
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 745,
+     "pire": 747,
+     "vals": [
+      745,
+      733,
+      747
+     ]
+    },
+    "erst": {
+     "med": 397,
+     "pire": 403
+    },
+    "req_n": {
+     "med": 5,
+     "pire": 5
+    },
+    "req_kb": {
+     "med": 0.2,
+     "pire": 0.2
+    },
+    "req_gz_kb": {
+     "med": 0.2,
+     "pire": 0.2
+    },
+    "req_leer": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_dup": {
+     "med": 1,
+     "pire": 1
+    },
+    "kette": {
+     "med": 2,
+     "pire": 2
+    },
+    "db_ms": {
+     "med": 13,
+     "pire": 15
+    },
+    "db_max": {
+     "med": 3,
+     "pire": 4
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 4,
+     "pire": 4
+    },
+    "lt_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 358,
+     "pire": 360
+    },
+    "lt_summe": {
+     "med": 358,
+     "pire": 360
+    },
+    "tbt": {
+     "med": 308,
+     "pire": 310
+    },
+    "script_ms": {
+     "med": 397,
+     "pire": 399
+    },
+    "task_ms": {
+     "med": 707,
+     "pire": 720
+    },
+    "layout_ms": {
+     "med": 39,
+     "pire": 41
+    },
+    "knoten": {
+     "med": 270,
+     "pire": 270
+    },
+    "requetes": [
+     "402-559 200 GET app_state ?key=eq.state:sonstige_antraege 2o db2",
+     "414-573 200 POST rpc/team_fuer_dich_lesen 83o db4",
+     "418-574 200 POST rpc/team_fuer_dich_lesen 83o db3",
+     "422-579 200 POST rpc/team_tausch_lesen 29o db3",
+     "570-729 200 POST rpc/app_state_eigen_lesen [state:sonstige_antraege] 4o db3"
+    ],
+    "doublons": [
+     "2× POST rpc/team_fuer_dich_lesen"
+    ],
+    "fichiers": []
+   }
+  },
+  "chat": {
+   "nom": "Team · conversation Disposition",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 47,
+     "pire": 168,
+     "vals": [
+      168,
+      31,
+      47
+     ]
+    },
+    "erst": {
+     "med": 91,
+     "pire": 181
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 1
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 1
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 3299
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 3299
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 1
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 1,
+     "pire": 5
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 54
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 54
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 4
+    },
+    "script_ms": {
+     "med": 48,
+     "pire": 129
+    },
+    "task_ms": {
+     "med": 279,
+     "pire": 551
+    },
+    "layout_ms": {
+     "med": 49,
+     "pire": 73
+    },
+    "knoten": {
+     "med": 134,
+     "pire": 134
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": []
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 20,
+     "pire": 28,
+     "vals": [
+      20,
+      28,
+      16
+     ]
+    },
+    "erst": {
+     "med": 38,
+     "pire": 85
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 1,
+     "pire": 3
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 20,
+     "pire": 30
+    },
+    "task_ms": {
+     "med": 239,
+     "pire": 249
+    },
+    "layout_ms": {
+     "med": 24,
+     "pire": 56
+    },
+    "knoten": {
+     "med": 134,
+     "pire": 134
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "einreichen": {
+   "nom": "Team · Anträge & Belege (Einreichen)",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 24,
+     "pire": 26,
+     "vals": [
+      24,
+      26,
+      22
+     ]
+    },
+    "erst": {
+     "med": 75,
+     "pire": 77
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 24,
+     "pire": 26
+    },
+    "task_ms": {
+     "med": 268,
+     "pire": 274
+    },
+    "layout_ms": {
+     "med": 54,
+     "pire": 54
+    },
+    "knoten": {
+     "med": 366,
+     "pire": 366
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": []
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 26,
+     "pire": 27,
+     "vals": [
+      26,
+      27,
+      14
+     ]
+    },
+    "erst": {
+     "med": 91,
+     "pire": 95
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 1,
+     "pire": 3
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 30,
+     "pire": 30
+    },
+    "task_ms": {
+     "med": 277,
+     "pire": 279
+    },
+    "layout_ms": {
+     "med": 62,
+     "pire": 65
+    },
+    "knoten": {
+     "med": 366,
+     "pire": 366
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "antraege": {
+   "nom": "Team · mes Anträge (« wartet auf Antwort »)",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 233,
+     "pire": 255,
+     "vals": [
+      255,
+      198,
+      233
+     ]
+    },
+    "erst": {
+     "med": 54,
+     "pire": 69
+    },
+    "req_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 1,
+     "pire": 1
+    },
+    "db_ms": {
+     "med": 2,
+     "pire": 3
+    },
+    "db_max": {
+     "med": 2,
+     "pire": 3
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 2,
+     "pire": 2
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 32,
+     "pire": 49
+    },
+    "task_ms": {
+     "med": 253,
+     "pire": 285
+    },
+    "layout_ms": {
+     "med": 50,
+     "pire": 52
+    },
+    "knoten": {
+     "med": 142,
+     "pire": 142
+    },
+    "requetes": [
+     "67-226 200 POST rpc/ma_chat_status_meiner 4o db2"
+    ],
+    "doublons": [],
+    "fichiers": []
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 207,
+     "pire": 215,
+     "vals": [
+      215,
+      204,
+      207
+     ]
+    },
+    "erst": {
+     "med": 34,
+     "pire": 43
+    },
+    "req_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 1,
+     "pire": 1
+    },
+    "db_ms": {
+     "med": 2,
+     "pire": 2
+    },
+    "db_max": {
+     "med": 2,
+     "pire": 2
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 4,
+     "pire": 4
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 24,
+     "pire": 26
+    },
+    "task_ms": {
+     "med": 232,
+     "pire": 248
+    },
+    "layout_ms": {
+     "med": 39,
+     "pire": 40
+    },
+    "knoten": {
+     "med": 142,
+     "pire": 142
+    },
+    "requetes": [
+     "47-205 200 POST rpc/ma_chat_status_meiner 4o db2"
+    ],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "tank": {
+   "nom": "Tank",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 1241,
+     "pire": 1248,
+     "vals": [
+      1224,
+      1248,
+      1241
+     ]
+    },
+    "erst": {
+     "med": 644,
+     "pire": 649
+    },
+    "req_n": {
+     "med": 10,
+     "pire": 10
+    },
+    "req_kb": {
+     "med": 1.7,
+     "pire": 1.7
+    },
+    "req_gz_kb": {
+     "med": 0.5,
+     "pire": 0.5
+    },
+    "req_leer": {
+     "med": 5,
+     "pire": 5
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 5,
+     "pire": 5
+    },
+    "db_ms": {
+     "med": 33,
+     "pire": 42
+    },
+    "db_max": {
+     "med": 10,
+     "pire": 14
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 5,
+     "pire": 5
+    },
+    "js_n": {
+     "med": 3,
+     "pire": 3
+    },
+    "stat_gz_kb": {
+     "med": 409,
+     "pire": 409
+    },
+    "stat_roh_kb": {
+     "med": 1396,
+     "pire": 1396
+    },
+    "commits": {
+     "med": 10,
+     "pire": 10
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 127,
+     "pire": 148
+    },
+    "task_ms": {
+     "med": 704,
+     "pire": 711
+    },
+    "layout_ms": {
+     "med": 111,
+     "pire": 117
+    },
+    "knoten": {
+     "med": 179,
+     "pire": 179
+    },
+    "requetes": [
+     "68-223 200 GET app_state ?key=eq.state:lnanfragen 2o db2",
+     "237-393 200 POST rpc/app_state_eigen_lesen [state:lnanfragen] 4o db3",
+     "626-785 200 GET app_state ?key=eq.plan:index&version=neq.27 2o db3",
+     "631-785 200 GET plan_wochen ?kopf=not.is.null&deleted_at=is.null&order=monday.asc 2o db3",
+     "636-790 200 GET app_state ?key=eq.state:fuhrpark 2o db2",
+     "823-993 200 POST rpc/app_state_eigen_lesen [plan:week:09.11-15.11.26] 1611o db14",
+     "840-998 200 POST rpc/app_state_eigen_lesen [state:fuhrpark] 4o db4",
+     "844-1003 200 POST rpc/plan_woche_lesen [09.11-15.11.26] 65o db4",
+     "1061-1219 200 GET app_state ?key=in.(state:distanzmatrix,state:unterkunft,state:fuelreq) 2o db3",
+     "1064-1219 200 POST rpc/app_state_eigen_viele_lesen [2 clés: state:unterkunft,state:fuelreq] 46o db4"
+    ],
+    "doublons": [],
+    "fichiers": [
+     "assets/KraftstoffEinstieg-BbvDHG6s.css 1/0 Ko",
+     "assets/geteilt-spaet-BgDouVnp.css 10/2 Ko",
+     "assets/KraftstoffEinstieg-DHijkX8W.js 32/9 Ko",
+     "assets/vendor-CHZwzTl8.js 54/20 Ko",
+     "assets/geteilt-spaet-DV0lXTZf.js 1300/377 Ko"
+    ]
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 33,
+     "pire": 35,
+     "vals": [
+      33,
+      35,
+      29
+     ]
+    },
+    "erst": {
+     "med": 62,
+     "pire": 65
+    },
+    "req_n": {
+     "med": 2,
+     "pire": 2
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 2,
+     "pire": 2
+    },
+    "db_ms": {
+     "med": 5,
+     "pire": 6
+    },
+    "db_max": {
+     "med": 3,
+     "pire": 3
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 4,
+     "pire": 4
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 40,
+     "pire": 43
+    },
+    "task_ms": {
+     "med": 291,
+     "pire": 302
+    },
+    "layout_ms": {
+     "med": 34,
+     "pire": 35
+    },
+    "knoten": {
+     "med": 179,
+     "pire": 179
+    },
+    "requetes": [
+     "69-228 200 GET app_state ?key=eq.state:lnanfragen 2o db2",
+     "245-403 200 POST rpc/app_state_eigen_lesen [state:lnanfragen] 4o db3"
+    ],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "material": {
+   "nom": "Material",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 587,
+     "pire": 587,
+     "vals": [
+      587,
+      587,
+      582
+     ]
+    },
+    "erst": {
+     "med": 620,
+     "pire": 620
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 4,
+     "pire": 4
+    },
+    "js_n": {
+     "med": 3,
+     "pire": 3
+    },
+    "stat_gz_kb": {
+     "med": 407,
+     "pire": 407
+    },
+    "stat_roh_kb": {
+     "med": 1393,
+     "pire": 1393
+    },
+    "commits": {
+     "med": 5,
+     "pire": 5
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 88,
+     "pire": 89
+    },
+    "task_ms": {
+     "med": 416,
+     "pire": 423
+    },
+    "layout_ms": {
+     "med": 69,
+     "pire": 72
+    },
+    "knoten": {
+     "med": 147,
+     "pire": 147
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": [
+     "assets/geteilt-spaet-BgDouVnp.css 10/2 Ko",
+     "assets/MaterialMaEinstieg-DS9rgk32.js 29/8 Ko",
+     "assets/vendor-CHZwzTl8.js 54/20 Ko",
+     "assets/geteilt-spaet-DV0lXTZf.js 1300/377 Ko"
+    ]
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 29,
+     "pire": 30,
+     "vals": [
+      30,
+      27,
+      29
+     ]
+    },
+    "erst": {
+     "med": 52,
+     "pire": 52
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 3,
+     "pire": 3
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 33,
+     "pire": 34
+    },
+    "task_ms": {
+     "med": 249,
+     "pire": 263
+    },
+    "layout_ms": {
+     "med": 27,
+     "pire": 29
+    },
+    "knoten": {
+     "med": 147,
+     "pire": 147
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "glocke": {
+   "nom": "Benachrichtigungen (cloche)",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 28,
+     "pire": 33,
+     "vals": [
+      26,
+      28,
+      33
+     ]
+    },
+    "erst": {
+     "med": 102,
+     "pire": 103
+    },
+    "req_n": {
+     "med": 3,
+     "pire": 3
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 2,
+     "pire": 2
+    },
+    "db_ms": {
+     "med": 6,
+     "pire": 7
+    },
+    "db_max": {
+     "med": 2,
+     "pire": 3
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 4,
+     "pire": 4
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 39,
+     "pire": 39
+    },
+    "task_ms": {
+     "med": 358,
+     "pire": 400
+    },
+    "layout_ms": {
+     "med": 63,
+     "pire": 67
+    },
+    "knoten": {
+     "med": 243,
+     "pire": 243
+    },
+    "requetes": [
+     "107-265 200 GET app_state ?key=in.(state:notifstatus,state:eventlog,state:notifv2) 2o db2",
+     "111-265 200 POST rpc/app_state_eigen_viele_lesen [1 clés: state:notifstatus] 26o db3",
+     "285-443 200 POST rpc/app_state_praefix_lesen 2o db2"
+    ],
+    "doublons": [],
+    "fichiers": []
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 8,
+     "pire": 10,
+     "vals": [
+      8,
+      7,
+      10
+     ]
+    },
+    "erst": {
+     "med": 41,
+     "pire": 46
+    },
+    "req_n": {
+     "med": 2,
+     "pire": 2
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 1,
+     "pire": 1
+    },
+    "db_ms": {
+     "med": 5,
+     "pire": 7
+    },
+    "db_max": {
+     "med": 3,
+     "pire": 4
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 1,
+     "pire": 3
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 9,
+     "pire": 14
+    },
+    "task_ms": {
+     "med": 283,
+     "pire": 321
+    },
+    "layout_ms": {
+     "med": 32,
+     "pire": 32
+    },
+    "knoten": {
+     "med": 243,
+     "pire": 243
+    },
+    "requetes": [
+     "47-205 200 GET app_state ?key=in.(state:notifstatus,state:notifv2) 2o db3",
+     "51-205 200 POST rpc/app_state_eigen_viele_lesen [1 clés: state:notifstatus] 26o db4"
+    ],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "menu": {
+   "nom": "Menu de tête (avatar)",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 91,
+     "pire": 113,
+     "vals": [
+      113,
+      91,
+      87
+     ]
+    },
+    "erst": {
+     "med": 117,
+     "pire": 147
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 4,
+     "pire": 4
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 66,
+     "pire": 77
+    },
+    "task_ms": {
+     "med": 515,
+     "pire": 523
+    },
+    "layout_ms": {
+     "med": 86,
+     "pire": 98
+    },
+    "knoten": {
+     "med": 301,
+     "pire": 301
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": []
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 76,
+     "pire": 82,
+     "vals": [
+      57,
+      76,
+      82
+     ]
+    },
+    "erst": {
+     "med": 100,
+     "pire": 104
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 4,
+     "pire": 4
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 52
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 52
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 2
+    },
+    "script_ms": {
+     "med": 46,
+     "pire": 47
+    },
+    "task_ms": {
+     "med": 348,
+     "pire": 387
+    },
+    "layout_ms": {
+     "med": 67,
+     "pire": 68
+    },
+    "knoten": {
+     "med": 301,
+     "pire": 301
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "profil": {
+   "nom": "Profil",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 1183,
+     "pire": 1238,
+     "vals": [
+      1238,
+      1171,
+      1183
+     ]
+    },
+    "erst": {
+     "med": 850,
+     "pire": 922
+    },
+    "req_n": {
+     "med": 5,
+     "pire": 5
+    },
+    "req_kb": {
+     "med": 0.1,
+     "pire": 0.1
+    },
+    "req_gz_kb": {
+     "med": 0.1,
+     "pire": 0.1
+    },
+    "req_leer": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 1,
+     "pire": 1
+    },
+    "db_ms": {
+     "med": 12,
+     "pire": 14
+    },
+    "db_max": {
+     "med": 3,
+     "pire": 6
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 5,
+     "pire": 5
+    },
+    "js_n": {
+     "med": 4,
+     "pire": 4
+    },
+    "stat_gz_kb": {
+     "med": 418,
+     "pire": 418
+    },
+    "stat_roh_kb": {
+     "med": 1420,
+     "pire": 1420
+    },
+    "commits": {
+     "med": 8,
+     "pire": 8
+    },
+    "lt_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 80,
+     "pire": 98
+    },
+    "lt_summe": {
+     "med": 80,
+     "pire": 98
+    },
+    "tbt": {
+     "med": 30,
+     "pire": 48
+    },
+    "script_ms": {
+     "med": 204,
+     "pire": 215
+    },
+    "task_ms": {
+     "med": 1285,
+     "pire": 1363
+    },
+    "layout_ms": {
+     "med": 304,
+     "pire": 344
+    },
+    "knoten": {
+     "med": 538,
+     "pire": 538
+    },
+    "requetes": [
+     "872-1030 200 GET app_state ?key=in.(state:unterkunft,state:fahrgemeinschaften,state:verwaltung,state:notifv2) 2o db3",
+     "877-1031 200 POST rpc/app_state_eigen_viele_lesen [3 clés: state:unterkunft,state:fahrgemeinschaften,state:verwaltung] 81o db3",
+     "912-1069 200 POST rpc/meine_lohnabrechnungen 2o db2",
+     "916-1070 200 POST rpc/nicht_stoeren_lesen 29o db2",
+     "920-1074 200 POST rpc/team_gruppen_meine_nachweise 2o db2"
+    ],
+    "doublons": [],
+    "fichiers": [
+     "assets/geteilt-spaet-BgDouVnp.css 10/2 Ko",
+     "assets/ProfilMaquette-BAQ0nviL.js 53/17 Ko",
+     "assets/vendor-CHZwzTl8.js 54/20 Ko",
+     "assets/geteilt-spaet-DV0lXTZf.js 1300/377 Ko",
+     "assets/MeineUnterschriften-BbYl2jBe.js 3/1 Ko"
+    ]
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 460,
+     "pire": 462,
+     "vals": [
+      458,
+      460,
+      462
+     ]
+    },
+    "erst": {
+     "med": 204,
+     "pire": 212
+    },
+    "req_n": {
+     "med": 5,
+     "pire": 5
+    },
+    "req_kb": {
+     "med": 0.1,
+     "pire": 0.1
+    },
+    "req_gz_kb": {
+     "med": 0.1,
+     "pire": 0.1
+    },
+    "req_leer": {
+     "med": 1,
+     "pire": 1
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 1,
+     "pire": 1
+    },
+    "db_ms": {
+     "med": 11,
+     "pire": 12
+    },
+    "db_max": {
+     "med": 3,
+     "pire": 3
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 7,
+     "pire": 7
+    },
+    "lt_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 181,
+     "pire": 182
+    },
+    "lt_summe": {
+     "med": 181,
+     "pire": 182
+    },
+    "tbt": {
+     "med": 131,
+     "pire": 132
+    },
+    "script_ms": {
+     "med": 112,
+     "pire": 121
+    },
+    "task_ms": {
+     "med": 929,
+     "pire": 956
+    },
+    "layout_ms": {
+     "med": 145,
+     "pire": 165
+    },
+    "knoten": {
+     "med": 538,
+     "pire": 538
+    },
+    "requetes": [
+     "203-361 200 GET app_state ?key=in.(state:verwaltung,state:notifv2) 2o db2",
+     "207-361 200 POST rpc/app_state_eigen_viele_lesen [1 clés: state:verwaltung] 25o db3",
+     "222-379 200 POST rpc/meine_lohnabrechnungen 2o db2",
+     "225-379 200 POST rpc/nicht_stoeren_lesen 29o db2",
+     "227-384 200 POST rpc/team_gruppen_meine_nachweise 2o db2"
+    ],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "suche": {
+   "nom": "Suche (ouverture)",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 113,
+     "pire": 137,
+     "vals": [
+      137,
+      113,
+      80
+     ]
+    },
+    "erst": {
+     "med": 122,
+     "pire": 145
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 81,
+     "pire": 113
+    },
+    "lt_summe": {
+     "med": 81,
+     "pire": 113
+    },
+    "tbt": {
+     "med": 31,
+     "pire": 63
+    },
+    "script_ms": {
+     "med": 62,
+     "pire": 65
+    },
+    "task_ms": {
+     "med": 391,
+     "pire": 412
+    },
+    "layout_ms": {
+     "med": 64,
+     "pire": 85
+    },
+    "knoten": {
+     "med": 247,
+     "pire": 247
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": []
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 72,
+     "pire": 125,
+     "vals": [
+      125,
+      72,
+      69
+     ]
+    },
+    "erst": {
+     "med": 81,
+     "pire": 138
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "lt_summe": {
+     "med": 0,
+     "pire": 0
+    },
+    "tbt": {
+     "med": 0,
+     "pire": 0
+    },
+    "script_ms": {
+     "med": 36,
+     "pire": 63
+    },
+    "task_ms": {
+     "med": 365,
+     "pire": 406
+    },
+    "layout_ms": {
+     "med": 58,
+     "pire": 82
+    },
+    "knoten": {
+     "med": 247,
+     "pire": 247
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": []
+   }
+  },
+  "suche-tippen": {
+   "nom": "Suche · saisie « Karl » → résultats",
+   "froid": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 460,
+     "pire": 499,
+     "vals": [
+      443,
+      460,
+      499
+     ]
+    },
+    "erst": {
+     "med": 531,
+     "pire": 570
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 4,
+     "pire": 4
+    },
+    "lt_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 82,
+     "pire": 89
+    },
+    "lt_summe": {
+     "med": 82,
+     "pire": 89
+    },
+    "tbt": {
+     "med": 32,
+     "pire": 39
+    },
+    "script_ms": {
+     "med": 99,
+     "pire": 139
+    },
+    "task_ms": {
+     "med": 685,
+     "pire": 729
+    },
+    "layout_ms": {
+     "med": 75,
+     "pire": 76
+    },
+    "knoten": {
+     "med": 607,
+     "pire": 607
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": []
+   },
+   "chaud": {
+    "n": 3,
+    "ok": 3,
+    "nutzbar": {
+     "med": 356,
+     "pire": 427,
+     "vals": [
+      427,
+      330,
+      356
+     ]
+    },
+    "erst": {
+     "med": 431,
+     "pire": 494
+    },
+    "req_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_leer": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_dup": {
+     "med": 0,
+     "pire": 0
+    },
+    "kette": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_ms": {
+     "med": 0,
+     "pire": 0
+    },
+    "db_max": {
+     "med": 0,
+     "pire": 0
+    },
+    "req_fehler": {
+     "med": 0,
+     "pire": 0
+    },
+    "schreib": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "js_n": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_gz_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "stat_roh_kb": {
+     "med": 0,
+     "pire": 0
+    },
+    "commits": {
+     "med": 4,
+     "pire": 4
+    },
+    "lt_n": {
+     "med": 1,
+     "pire": 1
+    },
+    "lt_max": {
+     "med": 74,
+     "pire": 128
+    },
+    "lt_summe": {
+     "med": 74,
+     "pire": 128
+    },
+    "tbt": {
+     "med": 24,
+     "pire": 78
+    },
+    "script_ms": {
+     "med": 82,
+     "pire": 109
+    },
+    "task_ms": {
+     "med": 590,
+     "pire": 660
+    },
+    "layout_ms": {
+     "med": 64,
+     "pire": 115
+    },
+    "knoten": {
+     "med": 607,
+     "pire": 607
+    },
+    "requetes": [],
+    "doublons": [],
+    "fichiers": []
+   }
+  }
+ }
+}
