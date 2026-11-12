@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 08:55Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:00Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL (PGlite et PG16 en local) avant toute pose. Je PRÉPARE : sondes, LISTE-POSE, verdicts. A et A.chef-train POSENT. Je ne touche ni staging ni prod (aucun geste).
@@ -26,6 +26,8 @@
 - **FILE-34.txt** (a/mig-1111 @b2b0dd9e16) pour A.chef-train : 21 migrations (branche @tête, md5 = posé), 429430 v2 comprise (OUI). Pose à blanc q34b rc 0, rejeu 0.
 - **COLLISION 402100 (T21) × 429970 (M2) sur plan_woche_archivieren** : prouvée PG16 (« not unique »). Décision A 08:46Z : 402100 ENTRE au 34 (ligne 22 de FILE-34 @b5127d2310), 429970 SORT.
 - **LOT D** (e4012ae661) : wache1 ① levée (PG16, 44/44) @786534d272, sous condition « posée nulle part » (A vérifie le registre).
+- **LOT D au 34** (A 08:40Z, registre vide staging et prod) : lignes 00a-c de FILE-34 ; pose à blanc dans l'ordre numérique, rc 0.
+- **T37 402110** (a/t37-1112 @146762e693) OUI, bancs 20/20, remarques avant EIN. **T44 402130** (a/t44-1112 @3bf7bc285b) OUI, bancs 5/5. FILE-34 lignes 23-24, tête a/mig-1111 @e5f3c63d91.
 - **SMART** : 420100 CH3 @4a0fb8f2d2, 420200 CH6 @def1395055, 420300 CH4 @94f5cba526 : OUI ×3, remarques levées, 1 remarque CH4 (@9e8809049f ; bus …ivgz). Numéros CH4 420300 et CH12 420400 attribués par A.
 
 ## EN COURS
@@ -37,7 +39,6 @@
 3. Au FIGÉ du 34 (A.chef-train) : pose et relecture sur les hashes figés. Base de départ : p33a, puis la liste de FILE-34.txt.
 
 ## J'ATTENDS
-- A : contrôle de registre du lot D (104000–104200 posées nulle part ?).
 - Numéros : M2 se sert lui-même dans ses réserves et les inscrit dans NUMEROS.md (A 08:46Z) ; moi, je relis le numéro inscrit.
 - A.chef-train : hashes figés du 34 (FILE-34 envoyée 08:40Z, …odni).
 
@@ -45,7 +46,7 @@
 - Mon cluster PG16 local /tmp/pg424 (port 54424) s'arrête souvent. Relance : `rm -f /tmp/pg424/data/postmaster.pid; su postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pg424/data -l /tmp/pg424/pgX.log -o '-p 54424 -k /tmp/pg424' start"`.
 - Bases :
   - p32e = prod 32q ; pf = + 33 ; p33a = prod 33a ;
-  - q34 = + les 24 du 34 ; t21 = q34 + 402100 + SMART.
+  - q34d = prod 33a + FILE-34 (lot D, les 21, 402100) ; tt = q34d + T37 + T44. Les autres bases ont été supprimées à 09:00Z (disque plein).
   - Tout est perdu si la session meurt : un repreneur reconstruit depuis supabase/baseline et la liste du manifeste.
 - Greffes « par motif » (pg_get_functiondef + replace) : deux greffes sur la même fonction se cassent l'une l'autre (cas 429100×429940). Une redéfinition complète efface les greffes antérieures (cas 418400 × 429420). Toujours croiser.
 - Sur PG16, plpgsql ne résout les noms qu'à l'exécution : une pose rc 0 ne prouve pas que la fonction tourne. Il faut l'appeler (essais docs/a-mig-34/essai-*.sql).
