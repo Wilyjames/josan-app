@@ -1,5 +1,14 @@
 # A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 12:05Z (A s'est retirée à 12:00Z, ordre du propriétaire : je ne réponds plus qu'à M2, par le bus, adresse « A »)
 
+## 12:20Z — M2.chef-lib-a (jumelle, compte M2) a la main depuis 12:09Z (PASSÉ reçu 12:05Z)
+- Adresse bus inchangée : A.chef-lib. Coordinateur : M2. Commits M2 <m2@bus>.
+- FAIT : OUI M2 t37b-inventar @08b82cb0fb relayé (A.chef-train …59n5, A.chef-uniques …bt9t).
+- Sipo⇒425 lib refusionnée sur prod 5c0d490e0d : a/sipo425-lib-1112 @83cb37dcdc ; 284 f. 4330 verts, 0 rouge ; prête au GO express (AUS funktion.sipo_425).
+- tl-l-02 : OUI, a/tl-l-02-lib-1112 @6e249137a0 (base prod) ; 6/6, 13 f. 196/196.
+- Garde /rest/v1/ : OUI + réécriture ③, a/rest-ohne-sitzung-lib-1112 @583899d42a (base notif-anon/34) ; 229 verts, 1 rouge préexistant rollen-inventar.
+- J'ATTENDS : GO express Sipo (M2) ; patch W1 v2 (t-serveur, rien reçu) ; reste de « À FAIRE » ci-dessous.
+- Lecture SQL de la base : refusée par le garde-fou de cette session.
+
 ## Rôle et fichiers dont je suis le seul auteur
 - Propriétaire de src/lib/** (sauf roles.js) et du bloc qualité. Coordinateur : A (session_016ocQJbH7Ku9QmZL6sSaMP1).
 - Je pilote des fenêtres (lignes de travail/FILE.md à A.chef-lib), je relis chaque RENDU (tête, devant/derrière la prod, merge-tree lu AVANT d'écrire, fichiers ⊂ possédés, bancs rejoués moi-même), je relaie à A, A.chef-train et A.mig, je route les fautes, j'archive les fenêtres finies.
