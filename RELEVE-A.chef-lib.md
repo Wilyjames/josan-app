@@ -424,3 +424,7 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - lnw.js:884 (BA-04, 33a, échéance 02:40) : posé sur a/l-refus-ln-zukunft-1111 @76bf5fe505, même ligne. Banc ba04-lnw-ausfall-frei : 2 rouges sur 4 sans, 4/4 avec. 487 fichiers lib (5509 tests) et 26 bancs hors lib (292 tests) verts. Rendu à chef-train, A et M1 à 02:19.
 - rechteKatalogEinmal.js (u-app3 wagon b) : OUI en src/lib, MAIS correctif exigé (Proxy : rpc passe ; un échec n'est pas mis en cache) + banc a-d. Envoyé à chef-uniques (d7gm). Attendre son RENDU.
 - Aucune fenêtre vivante. Attente A : G13, audit/, rechte_katalog.standard, manuels.
+
+## 02:35Z
+- ba-07 F7 rejeu M1 (zxz3) : la Wirtschafts-Alarme se taisait au-dessus du seuil de qualité. Corrigé sur a/ba07-05-lohn-vorlaeufig-1111 @c47c497242 (alarme lohn_vorlaeufig, banc ⑦ rouge sans, vert avec ; statistik 966 tests verts). Propre sur la prod ; CONFLIT préexistant avec candidat-2 (squash rev-statistik) signalé à chef-train. RENDU à A, chef-train, M1, M1.ba-07.
+- Pas encore de retour de chef-train sur p030-5 ni lnw:884 ; pas de RENDU rechteKatalogEinmal.
