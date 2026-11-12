@@ -318,6 +318,12 @@
       "funktion:material_verlust_nachtraeglich(p_eintrag jsonb, p_audit jsonb)",
       "koerper:material_verlust_nachtraeglich(p_eintrag jsonb, p_audit jsonb)"
     ],
+    "20261112418430": [
+      "funktion:conf2_stellvertretend_ad5_garde()",
+      "koerper:conf2_stellvertretend_ad5_garde()",
+      "trigger:app_state.trg_15z_conf2_ad5_stellvertretend",
+      "trigger:dokumente_wache_probe.probe_trg_15z_conf2_ad5_stellvertretend"
+    ],
     "20261111429810": [
       "funktion:lohn_monat_geschlossen_serveur_an()",
       "funktion:lohn_monat_nachweis_garde()",
