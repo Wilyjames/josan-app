@@ -22,7 +22,16 @@ const erstellt = [];
 /** Un client qui accepte tout et ne fait rien. */
 const stumm = () => new Proxy(function () {}, { get: (t, k) => (k === "then" ? undefined : stumm()), apply: () => stumm() });
 
-async function laden({ host, protokoll = "https:", nativ = false, capWeb = false, env = {} }) {
+/** Un #boot0 minimal (index.html) : ce que l'écran de démarrage affiche quand le module refuse. */
+function startSchirm() {
+  const el = (tag) => ({ tag, attr: {}, kinder: [], textContent: "", setAttribute(k, v) { this.attr[k] = String(v); }, appendChild(c) { this.kinder.push(c); return c; },
+    querySelector(sel) { const m = /data-anker='([^']+)'/.exec(sel); const passt = (c) => (m ? c.attr["data-anker"] === m[1] : sel === ".b0c" && c.attr.class === "b0c"); const such = (n) => { for (const c of n.kinder) { if (passt(c)) return c; const t = such(c); if (t) return t; } return null; }; return such(this); } });
+  const boot = el("div"); const b0c = el("div"); b0c.setAttribute("class", "b0c"); boot.appendChild(b0c);
+  const text = (n) => [n.textContent, ...n.kinder.map(text)].join(" ");
+  return { document: { getElementById: (id) => (id === "boot0" ? boot : null), createElement: el }, boot, text: () => text(boot) };
+}
+
+async function laden({ host, protokoll = "https:", nativ = false, capWeb = false, env = {}, schirm = null }) {
   vi.resetModules();
   erstellt.length = 0;
   vi.doMock("@supabase/supabase-js", () => ({ createClient: (url, key) => { erstellt.push({ url, key }); return stumm(); } }));
@@ -30,6 +39,7 @@ async function laden({ host, protokoll = "https:", nativ = false, capWeb = false
   vi.stubGlobal("location", { hostname: host, protocol: protokoll, search: "", href: `${protokoll}//${host}/` });
   vi.stubGlobal("window", { addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => true,
     location: globalThis.location, localStorage: globalThis.localStorage, ...(nativ ? { Capacitor: { isNativePlatform: () => true } } : capWeb ? { Capacitor: { isNativePlatform: () => false } } : {}) });
+  if (schirm) vi.stubGlobal("document", schirm.document);
   for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v);
   for (const m of ["warn", "log", "info"]) vi.spyOn(console, m).mockImplementation(() => {});
   try { const mod = await import("../../supabase.js"); return { mod, fehler: null }; }
@@ -40,6 +50,23 @@ afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks(
 const PROD = { VITE_SUPABASE_URL_PRODUKTION: FIKTIV, VITE_SUPABASE_KEY_PRODUKTION: "sb_publishable_fiktiv" };
 
 describe("supabase.js · hors de l'hôte de production, aucun repli vers la production", () => {
+  it("ce que VOIT l'utilisateur : l'écran de démarrage dit pourquoi (« Die App startet hier nicht » + la raison), sous l'ancre de boot-wache", async () => {
+    const sch = startSchirm();
+    const { fehler } = await laden({ host: "example.org", env: PROD, schirm: sch });
+    expect(fehler).not.toBe(null);
+    const box = sch.boot.querySelector("[data-anker='boot.wache']");
+    expect(box, "un encart sous #boot0").not.toBe(null);
+    expect(box.attr.role).toBe("alert"); expect(box.attr["data-grund"]).toBe("umgebung");
+    expect(sch.text()).toContain("Die App startet hier nicht");
+    expect(sch.text()).toContain("nur von josan-cockpit.de / www.josan-cockpit.de aus erreichbar");
+    expect(sch.text(), "pas le faux motif de boot-wache").not.toContain("Server nicht erreichbar");
+    // sur l'hôte de production : rien n'est écrit sur l'écran de démarrage
+    const ok = startSchirm();
+    const prod = await laden({ host: "josan-cockpit.de", env: PROD, schirm: ok });
+    expect(prod.fehler).toBe(null);
+    expect(ok.boot.querySelector("[data-anker='boot.wache']")).toBe(null);
+  }, 120000);
+
   for (const host of ["localhost", "example.org", "127.0.0.1", ""]) {
     it(`hôte « ${host || "(aucun)"} » + adresse de production : l'app refuse de démarrer, le dit, et ne crée AUCUN client`, async () => {
       const { mod, fehler } = await laden({ host, env: PROD });
@@ -82,7 +109,7 @@ describe("supabase.js · hors de l'hôte de production, aucun repli vers la prod
   }, 60000);
 
   it("le staging ne change pas : son adresse, jamais la production ; sans adresse, il refuse comme avant", async () => {
-    const mit = await laden({ host: "josan-app-staging.workers.dev", env: { ...PROD, VITE_SUPABASE_URL_STAGING: "https://bank.supabase.co", VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
+    const mit = await laden({ host: "josan-app-staging.josan-cockpit.workers.dev", env: { ...PROD, VITE_SUPABASE_URL_STAGING: "https://bank.supabase.co", VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
     expect(mit.fehler).toBe(null);
     expect(mit.mod.UMGEBUNG).toBe("staging");
     expect(erstellt.map((x) => x.url)).toEqual(["https://bank.supabase.co"]);
