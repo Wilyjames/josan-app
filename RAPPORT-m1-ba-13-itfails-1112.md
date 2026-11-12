@@ -1,0 +1,27 @@
+# RAPPORT m1/ba-13-itfails-1112 — zéro rouge ④, catégorie A (5 it.fails préexistants)
+
+Base : prod @ed7fbec01e. Branche : 5 commits devant, 0 derrière. Un it.fails par commit.
+Accord : A.chef-lib (OUI sous conditions), partage M1 (A et B à ba-13, C en attente de M2, D hors lot).
+
+| commit | cas | banc | monde | contrôle (même valeur, sans assertion retirée, sans borne) | vert d'après (banc frère) |
+|---|---|---|---|---|---|
+| 748da3060c | dat-07 | dat-dateien-perf-pglite | sans 421400 | `ohneIndex()` n'est PAS `[]` | fk-indizes-dateien-perf-pglite |
+| 693304bc99 | pd-04 | pd-projekte-rechte-pglite | sans 421700 | `r` n'est PAS `true` | zeilen-setzen-schon-pglite |
+| dbbc082cff | uk-08 | uk-droits-16-pglite | sans 421600 | `umschreiben()` vaut `"ok"` | unterkunft-monat-garde-pglite |
+| f36f80c51e | ln-06 state:ln | ln-kv-schreiben-perf-pglite | sans 421200 | ratio ln4000/ln1000 n'est PAS < 8 | ln-kv-schreiben-linear-perf |
+| ef16e4fa9a | ln-06 rechnungzuordnung | ln-kv-schreiben-perf-pglite | sans 421200 | ratio rz2000/rz500 n'est PAS < 8 | ln-kv-schreiben-linear-perf |
+
+## Bancs (lanceur-piège, 4 VITE_SUPABASE_* retirées)
+- VERT : 8 fichiers (4 bancs + 4 frères), 58 passed + 6 expected fail (it.fails des catégories B/C laissés tels quels), tentatives sortantes : 0.
+- ROUGE (worktree jetable, monde AVEC la migration, `ohne` retiré) : les 5 contrôles rougissent.
+  - dat-07, pd-04, ln-06 ×2 : rouges (11 rouges sur 4 fichiers), sortantes 0.
+  - uk-08 : rouge une fois l'interrupteur `read_from["unterkunft:monat_garde"]="an"` allumé (AssertionError : expected '42501' to be 'ok'), sortantes 0. Sans interrupteur, la garde dort (AUS par défaut).
+- Worktree retiré, dist/ supprimé.
+
+## Reste
+- 32 it.fails vivants dans src/__tests__.
+- Catégorie B (ln-11, uk-06, uk-07, pd-08 ×2) : envoyée à M2, attend l'attribution.
+- Catégorie C (22, migrations) : pas pour ba-13 sans le mot de M2. Catégorie D (ext03, luecke-g20) : non touchée.
+
+## POINT D'ARRÊT
+Catégorie A finie et poussée. Rien d'autre en cours. Prochain geste : B si M2 l'attribue.
