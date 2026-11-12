@@ -228,7 +228,10 @@ describe("D · UN bouton « Wochenplan bestätigen », puis SEULEMENT l'update",
     expect(APP).toContain("const n=await best.wocheBestaetigen();");
     const HOOK = lies("../../bestaetigung/hooks.js");
     expect(HOOK).toMatch(/const liste = wochenplanListe\(week, name, statusMap, \{ ausser(?:, conf2: daten\.conf2)? \}\);/);   // R7' : conf2
-    expect(HOOK).toMatch(/const n = await wochenplanBestaetigen\(\{ liste,/);
+    //  RÉÉCRITURE DÉCLARÉE (M1.ba-02, 12.11) : ba-10 (bba7ade3f3, BLOQUANT TERRAIN) a mis l'appel
+    //  dans un try { n = await … } pour l'écran optimiste et son retour arrière. Le sens reste exigé :
+    //  le hook ATTEND wochenplanBestaetigen avec la liste et en garde le nombre n.
+    expect(HOOK).toMatch(/(?:const n = |\bn = )await wochenplanBestaetigen\(\{ liste,/);
   });
 });
 
