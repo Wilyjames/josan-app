@@ -40,7 +40,7 @@
 -- ② rechte_je_konto_an() : true nur bei read_from-Wert « ein ».
 --    rechte_je_konto_gilt_fuer(uid, recht) : Recht in der Liste, aktive Zeile
 --    (bis null oder künftig), Konto aktiv (profiles.aktiv nicht false, wie
---    rollen_von), Schalter EIN.
+--    rollen_von), Schalter EIN — der Schalter wird ZUERST gelesen.
 -- ③ RPC rechte_je_konto_geben(konto, recht, bis, grund) / rechte_je_konto_beenden(konto, recht) :
 --    dieselbe Wache wie rechte_setzen (hat_recht('rechte.write'), sonst 42501) ;
 --    Recht außerhalb der Liste → 22023 ; sich selbst geben → 42501 ; geben unter
@@ -55,8 +55,9 @@
 --    Rollen-Prüfung kommt « or /* 420700 je_konto */ (p = 'baustellen.adresse_bearbeiten'
 --    and rechte_je_konto_gilt_fuer(…)) » — die geschlossene Liste steht als Konstante im Pfropfen :
 --    für jedes andere Recht kostet er einen Textvergleich, keinen Funktionsaufruf (Bank ⑩ ; gemessen PGlite,
---    Kraftstoff ohne Recht : ~80 µs vorher und nachher ; nur baustellen.adresse_bearbeiten
---    abgelehnt ~80 → ~150 µs). Wer die Liste erweitert, ändert Check, rechte_je_konto_gebbar() UND diesen Pfropfen.
+--    Kraftstoff, Median 5 × 4000 : andere Rechte ~80 µs vorher und nachher ; nur
+--    baustellen.adresse_bearbeiten, dem Profil fehlend, ~80 → ~150 µs — der Aufruf selbst ;
+--    in gilt_fuer liest der Schalter zuerst). Wer die Liste erweitert, ändert Check, rechte_je_konto_gebbar() UND diesen Pfropfen.
 --    Die Rollen-Prüfung bleibt Wort für Wort und kommt ZUERST ; der Zusatz wird
 --    nur gefragt, wenn sie nein sagt, und sagt unter AUS immer nein (gemessen :
 --    16 Profile × ganzer Katalog gleich, Bank A1).
@@ -135,14 +136,15 @@ stable
 security definer
 set search_path = public, pg_temp
 as $$
-  -- billig zuerst : Konstante, dann der Schlüssel der (meist leeren) Tabelle, dann Konto und Schalter
-  select p_recht = any (public.rechte_je_konto_gebbar())
+  -- der Schalter ZUERST (unter AUS : eine Zeile app_config, sonst nichts), dann die Konstante,
+  -- der Schlüssel der Tabelle, das Konto
+  select public.rechte_je_konto_an()
+     and p_recht = any (public.rechte_je_konto_gebbar())
      and p_uid is not null
      and exists (select 1 from public.rechte_je_konto z
                   where z.konto = p_uid and z.recht = p_recht
                     and (z.bis is null or z.bis > now()))
      and exists (select 1 from public.profiles p where p.id = p_uid and coalesce(p.aktiv, true))
-     and public.rechte_je_konto_an()
 $$;
 revoke execute on function public.rechte_je_konto_gilt_fuer(uuid, text) from public, anon, authenticated;
 
