@@ -43,6 +43,24 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111429810": [
+      "funktion:lohn_monat_geschlossen_serveur_an()",
+      "funktion:lohn_monat_nachweis_garde()",
+      "koerper:lohn_monat_geschlossen_serveur_an()",
+      "koerper:lohn_monat_nachweis_garde()",
+      "trigger:app_state.trg_17_lohn_monat_nachweis",
+      "trigger:dokumente_wache_probe.probe_trg_17_lohn_monat_nachweis"
+    ],
+    "20261111429820": [
+      "funktion:buero_kv_monat_geschlossen(p_monat text, p_vor text)",
+      "funktion:lohn_monat_listen_garde()",
+      "funktion:lohnmonat_geschlossen_ab(p_ab text, p_vor text)",
+      "koerper:buero_kv_monat_geschlossen(p_monat text, p_vor text)",
+      "koerper:lohn_monat_listen_garde()",
+      "koerper:lohnmonat_geschlossen_ab(p_ab text, p_vor text)",
+      "trigger:app_state.trg_17_lohn_monat_listen",
+      "trigger:dokumente_wache_probe.probe_trg_17_lohn_monat_listen"
     ]
   }
 }
