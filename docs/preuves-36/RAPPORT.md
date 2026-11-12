@@ -62,3 +62,16 @@ DÉCLARATION npx interne (bancs joués avant le balayage) : parcours-075/antraeg
 ## Décision M2 (22:55Z) : (a)
 Les 6 bancs à npx interne sont « NON JOUÉS : npx interne » : parcours-075/antraege-qm-browser, preuves-1111/p024-material-zwei-fenster, rev-dispoteam p057-lohn-kommunikation, preuves-1111/p057-lohn-kommunikation, zero-pr-1111/pr-tl-c-01, zero-pr-1111/pr-tl-c-02-03.
 Les 4 déjà joués : « joués sans le vouloir, npx interne, N 0, résultat non retenu ». Plus relancés. Correction (./node_modules/.bin/vite) : porteur au train suivant (M2).
+
+## 23:25Z — passe sur a/train36-1112 @b6c5681280 (garde OK)
+| banc | tête | résultat | N | R |
+|---|---|---|---|---|
+| passe-a : 15 fichiers (sans les 6 npx) | @b6c5681280 | 14 VERTS, 1 ROUGE | 0 | 209 (google) |
+| smart-ziele44/ziele-44-browser | @b6c5681280 | ROUGE (3/3 essais) | 0 | 0 |
+| banc-contraste.nav (W9) + outils @307c3bc25b | @b6c5681280 | VERT | 0 | 0 |
+| p015 tl-abwesenheiten-schirm + tl-antraege-schirm | m1/ba-02-train36-1112 @16699541ab (pas monté) | VERT 6/6 | 0 | 0 |
+| oeil-sol-propre | — | ROUGE env, voie (a) de M1 | 0 | 0 |
+| W1 vitesse | — | SORTI du 36 (chef-36) | — | — |
+
+Cause ziele-44 (une ligne) : le wagon W9 css-contraste (f9de32a9a8) casse « AUS · dispo · lage · 820 px » (cible introuvable) ; bissection 2d8a6af1cd VERT → f9de32a9a8 ROUGE, rejouée disque libre.
+Note : un premier essai p015 est tombé sur ENOSPC (disque plein, mes arbres de travail) ; nettoyé, rejoué vert. Aucun autre journal ne porte ENOSPC.
