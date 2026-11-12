@@ -16,6 +16,9 @@ Principe en une phrase : **chaque profil entre sur une seule liste « Zu tun »,
 
 ---
 
+- **D3 confirmé (12.11, 2ᵉ message)** : « Par défaut tous les LN sont papier, sauf ceux qu'on veut explicitement vorbereitet par l'app. » → défaut = PAPIER ; « vorbereitet » seulement sur un choix explicite (case du Kasten ou choix du LN-Manager, hotfix). Attention : ce défaut ne vaut que **hotfix allumé** (`ln:vorbereitet_nur_auf_wunsch = "an"`, allumage par M2, staging d'abord). Tant qu'il est éteint, le plan fait encore naître un LN préparé par grappe de chantier (runbook du hotfix, « AUS »).
+- **D4 (12.11)** : « À la fin de la construction des écrans, tu places un CSS pour tout corriger le module. » → **wagon W7, le dernier** (§8).
+
 ## 0bis. Synchronisation avec le HOTFIX LN-PAPIER (demande du propriétaire, 12.11)
 
 Lu sur `a/hotfix-ln-papier-1112` @92499c14d7 (5 commits sur la base c502a3e5b3, **pas encore dans le train** au moment de la lecture). Runbook : docs/schalter/ln-vorbereitet-nur-auf-wunsch.md. Interrupteur : `read_from["ln:vorbereitet_nur_auf_wunsch"] = "an"`.
@@ -307,7 +310,7 @@ AVANT (Heute)                     APRÈS (Heute) — par défaut, papier (D3)
 
 ---
 
-## 8. Découpage en wagons
+## 8. Découpage en wagons (7 wagons)
 
 Règle commune : **chaque wagon est derrière un interrupteur `read_from`, AUS par défaut**, lu comme src/modules/ln/anforderungSchliessen.js:15-20 (`readFromKarte()` de src/data/backendFlag.js, valeur `"ein"`). À AUS, l'écran d'aujourd'hui s'affiche à l'identique (un banc le vérifie). Chaque wagon a son runbook docs/schalter/<nom>.md.
 
@@ -323,7 +326,11 @@ Règle commune : **chaque wagon est derrière un interrupteur `read_from`, AUS p
 
 | **W6 — La décision au LN-Manager (D1)** | `ln:ordre_entscheid_ln` | Sous EIN, les gestes de décision du LN-Postfach (`annehmen`, `korrektur`, et `archivieren` qui leur est lié, PF:359-368) demandent `darfSchreiben("ln", …)` au lieu de `dateien`. Le dépôt (`ablegen`) et le rangement (`zuordnen`) restent sous `dateien` : Büro et Dispo déposent toujours le papier. Les boutons refusés sont cachés (même règle que W4) | src/modules/ln/postfachFile.js (`postfachRechte`, l. 357-403), LnPostfach.jsx (boutons 679-705). **roles.js n'est pas touché** : le domaine `ln` existe déjà (roles.js:1159) | wortlaut-266-postfach-*.test.js, rev-ln-1111/p072-*, tests de `postfachRechte` ; **plus la porte serveur** : si la base vérifie `dateien` pour ces gestes, il faut une migration (à lire avant de coder, M2) | **Forte** : LP + postfachFile.js, dans src/modules/ln |
 
-Ordre conseillé : **W2 → W1 → W3 → W6 → W5 → W4**. W2 et W1 donnent le plus d'air pour le moins de risque ; W6 est court mais change un droit (banc des refus d'abord) ; W4 attend que BaustellenPostfach.jsx soit libre.
+| **W7 — La feuille CSS du module (D4, en DERNIER)** | `ln:ordre_css` (la feuille est chargée, mais ses règles ne s'appliquent que sous la classe racine `.ln-ordre`, posée seulement sous EIN) | Une feuille **src/modules/ln/ln-ordre.css**, importée par LnManagementView.jsx (même modèle que src/modules/kraftstoff/ma-eingang.css, HOTFIX-KRAFT-CSS 11.11). **Portée** : tout est borné à `.ln-ordre` ; les classes de la maison `.lnp-*`, `.wchip`, `.inp`… sont aussi portées par Dateien, Projekte, Kraftstoff et AusgabeRueckgabe, donc **aucune règle ne sort de `.ln-ordre`**. **Contenu** : téléphone 390 px (une colonne, saisies ≥ 16 px, boutons ≥ 44 px, aucun défilement horizontal, onglets sur une ligne qui défile) ; bureau 1280 px (liste + volet) ; une seule échelle d'espacement et de tailles de texte ; les **83 `style={{…}}`** en ligne des composants LN (38 dans LMV, 23 dans RA, 8 dans LnZentrale…, et le style en ligne de l'écran 07 posé par le hotfix) remplacés par des classes `.ln-ordre-*` ; couleurs de la maison seulement (tokens existants, clair et sombre) | src/modules/ln/ln-ordre.css (**nouveau**), les composants de src/modules/ln/components/ (remplacer `style={{}}` par `className`, **on remplace, on n'insère pas**). styles.js n'est **pas** touché (si une règle de la maison doit changer, ce sera un remplacement de ligne, signalé à M2) | design.klassen-existieren.test.js (toute classe posée doit exister dans la feuille : **le hotfix y a déjà buté**, commit 92499c14d7), design.schrift-einheitlich, design.kontrast-*, design.kein-backtick-in-styles, design-0311/* ; tests qui lisent un `style` en ligne. Les bancs **navigateur** (390/1280, captures avant/après) sont lancés par **M2.chef-preuves seulement** | **Faible** une fois les autres wagons fusionnés (il passe en dernier, sur les écrans finis) ; **forte** s'il était lancé avant |
+
+Pourquoi en dernier : la feuille habille les écrans **finis**. Posée avant, elle serait réécrite à chaque wagon.
+
+Ordre conseillé : **W2 → W1 → W3 → W6 → W5 → W4 → W7**. W2 et W1 donnent le plus d'air pour le moins de risque ; W6 est court mais change un droit (banc des refus d'abord) ; W4 attend que BaustellenPostfach.jsx soit libre.
 
 Ce que les wagons **ne touchent pas** : App.jsx, styles.js, roles.js (W6 lit le domaine `ln` existant sans changer sa liste). Aucune migration de base prévue ; W6 doit d'abord vérifier si la porte serveur contrôle `dateien` (si oui, migration à part, décidée par M2).
 

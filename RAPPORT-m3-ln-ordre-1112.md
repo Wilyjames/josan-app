@@ -9,5 +9,6 @@ Livrables :
 
 ## POINT D'ARRÊT
 - fait : inventaire, concept, résumé ; décisions du propriétaire D1-D3 (KONZEPT §0) ; SYNCHRONISATION avec le hotfix LN-PAPIER `a/hotfix-ln-papier-1112` @92499c14d7 (KONZEPT §0bis) : la marque « commandé » = `lnArtWirksam()` du hotfix ; carte « Fehlt » → « 📎 LN hochladen » ; W3 réunit les 4 dépôts par `lnPapierDatei()` ; bancs du hotfix à garder verts ; 4 combinaisons d'interrupteurs. Branche NON fusionnée avec le hotfix (docs seulement, aucun besoin).
+- fait aussi : D3 confirmé (papier par défaut, vorbereitet seulement explicite, valable hotfix allumé) ; D4 → wagon W7 « feuille CSS du module », en dernier (KONZEPT §8).
 - en cours : rien.
 - prochaine étape : hotfix dans le train + feu vert M2 + OUI phase 2 (via M3). Puis W2 depuis la tête du train qui contient le hotfix.
