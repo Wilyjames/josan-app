@@ -26,10 +26,6 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
-    "20261111106200": [
-      "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
-      "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
-    ],
     "20261111107000": [
       "constraint:nummern_domaenen.nummern_domaenen_domaene_check",
       "constraint:nummern_domaenen.nummern_domaenen_pkey",
@@ -76,12 +72,6 @@
     ],
     "20261111107100": [],
     "20261111109000": [],
-    "20261111208000": [
-      "funktion:chat_faeden_nebendaten_verschieben(p_paare jsonb)",
-      "funktion:chat_nebendaten_an()",
-      "koerper:chat_faeden_nebendaten_verschieben(p_paare jsonb)",
-      "koerper:chat_nebendaten_an()"
-    ],
     "20261111307000": [
       "koerper:material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb)"
     ],
