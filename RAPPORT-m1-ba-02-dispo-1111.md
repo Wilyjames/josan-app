@@ -290,3 +290,8 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
   · 136 voisins, lancés par ./node_modules/.bin/vitest, proxys des outils retirés, piège à 0 : 1 875 verts. Le seul rouge est c-eventlog, 83 au lieu de 82, le +1 de 418540.
   · Borne M2 en buffers (@645825f8b0) : la lecture avec 418600 reste sous 1,2 × la prod nue (2862 / 2407 = 1,19). Écriture de state:lohn, en blocs : identique 340 / 324, 1 % changé 815 / 305.
   · Les md5 n'ont pas changé : 418540 70182497…, 418600 a9d3beea…. J'attends les OUI d'A.mig avant le RENDU 35.
+### Lot p099 parcours-015 (12.11 16:36–16:42Z), branche m1/ba-02-p099-parcours015-1112 @eb39276c6f (depuis la prod c502a3e5b3)
+- La garde _garde-p015.mjs est la 1re ligne du beforeAll des 2 bancs navigateur parcours-015. Elle refuse : hors du lanceur-piège ; un proxy d'outil à côté du piège ; une VITE_SUPABASE_* réelle ou de staging.
+- Banc garde-p015 (node, jsdom absent du dépôt) : 17 verts, 2 rouges sans la garde. Piège : 0. Les bancs navigateur n'ont pas été lancés.
+- RENDU 35 envoyé à A.chef-train, copie M2 et M1 (…xvit). 418600 v3 y est marquée « à ne pas monter » tant qu'A.mig n'a pas rendu son verdict.
+- Deux points signalés : conflit prévisible avec m1/ba-14-p015-garde-1112 (mêmes fichiers) ; « npx vite build » reste dans ces 2 bancs (hors lot).
