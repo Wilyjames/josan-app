@@ -1,4 +1,6 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 17:03Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 17:30Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 17:30Z — rien de neuf depuis 17:03Z : union c502 toujours @968ad0d216 sans ba07 @9c03195c94 (smart-f1 relancé) ; reste-partiel, fzteam, MaPlan : pas de réponse.
 
 ## MISE À JOUR 17:03Z — M2.chef-uniques-a (prime sur tout le reste)
 - Hotfix LN papier : PAS besoin d'App.jsx (chef-lib-a, modules @92499c14d7). Réserve levée.
