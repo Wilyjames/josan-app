@@ -154,5 +154,7 @@ describe("lot-f ③ die Part eines Wertes mit vielen Einträgen", () => {
     for (const s of ["app_state_eigen_lesen_viele('[]'::jsonb)", "app_state_eigen_lesen_pfade('[]'::jsonb, '[]'::jsonb, '{}'::text[], '{}'::jsonb)",
       "app_state_eigen_lesen_projektion('{}'::jsonb, '{}'::jsonb, '{}'::text[], '')"])
       expect((await als(NACH, KONTEN.mitarbeiter, () => q(NACH, `select public.${s}`))).code, s).toBe("42501");
+    // ZÉRO ROUGE (11.11.2026, 20261111428400) : trifft sans clause SET — sinon jamais inlinée, et EIN redevient plus lent qu'AUS
+    expect((await q(NACH, "select proconfig c from pg_proc where oid = 'public.app_state_eigen_lesen_trifft(jsonb, text[])'::regprocedure"))[0].c).toBeNull();
   });
 });
