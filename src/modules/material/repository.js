@@ -38,7 +38,7 @@ import { clean } from "../../lib/format.js";
 // `berlinTag` est l'autorite du depot pour « quel jour calendaire de Berlin
 // porte cet instant » (etalon n°252). Le verrou de mois la lit desormais au
 // lieu de couper une chaine ISO UTC.
-import { berlinTag } from "../../lib/dates.js"; import { verlustLage, verlustNachtraeglichFehler, verlustTuerSenden, verlustText, VERLUST_TEXTE, VERLUST_NACHTRAEGLICH_WORT } from "./verlustNachtraeglich.js";   // H-MAT-VERLUST (12.11)
+import { berlinTag } from "../../lib/dates.js"; import { verlustLage, verlustMaFehler, verlustMaStand, verlustNachtraeglichFehler, verlustTuerSenden, verlustText, VERLUST_TEXTE, VERLUST_NACHTRAEGLICH_WORT } from "./verlustNachtraeglich.js";   // H-MAT-VERLUST (12.11)
 // 04.09.2026, constructeur B (material) — LES TROIS RÈGLES DU 04.09 sur toute
 // porte NEUVE de ce module : le DROIT (darfSchreiben du domaine `material`,
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
@@ -2885,7 +2885,7 @@ const _materialRepositoryRoh = {
   async annahmeKorrigieren(bewegungId, daten, wer, opt) { return kv.annahmeKorrigieren(bewegungId, daten, wer, opt); },
   async stornoAufheben(id, grund, wer, opt) { return kv.stornoAufheben(id, grund, wer, opt); },
   /** @rueckweg bewegungLoeschen — une perte écrite se retire si elle était fausse. */
-  async verlustBuchen(a) { return kv.verlustBuchen(a); },
+  async verlustBuchen(a) { return kv.verlustBuchen(a); }, async verlustMaMelden(a) { return verlustMaKv.verlustMaMelden(a); }, async verlustMaEntscheiden(id, opt) { return verlustMaKv.verlustMaEntscheiden(id, opt); },   // H-MAT volet MA (verlustMaKv en fin de fichier)
   // H-MAT-VERLUST (12.11.2026) : la perte même sur une Baustelle passée (verlustNachtraeglich.js).
   async verlustFeststellen(a) { return kv.verlustFeststellen(a); },
   async verlustNachtraeglichStornieren(id, wer, grund, opt) { return kv.verlustNachtraeglichStornieren(id, wer, grund, opt); },
@@ -3546,3 +3546,69 @@ function ohneLeseStand(v) {
   if (!v || !Array.isArray(v.inventar) || !v.inventar.some((a) => a && a._fp !== undefined)) return v;
   return { ...v, inventar: v.inventar.map((a) => { if (!a || a._fp === undefined) return a; const { _fp, ...rest } = a; void _fp; return rest; }) };
 }
+
+// ------------------------------------------------------------
+// H-MAT-VERLUST · VOLET MA (12.11.2026, M1.ba-16) — posé EN FIN DE FICHIER : le drehbuch du
+// Gate Sweep cite ce fichier par numéro de ligne ; rien n'est inséré au-dessus d'une ligne citée.
+const verlustMaKv = {
+  // ============================================================
+  //  H-MAT-VERLUST · VOLET MA — le MA DÉCLARE une perte (verlustNachtraeglich.js).
+  //  Aucun droit Material exigé (c'est l'app du MA) ; la règle serveur de
+  //  state:material (20261112418530) n'accepte qu'une entrée NEUVE à son nom.
+  //  Le Bestand ne bouge pas. Idempotent par clientRequestId.
+  // ============================================================
+  async verlustMaMelden({ artikelId, baustelle, menge, grund, feststellungsDatum = null, fotoId = null, fotoName = null,
+    wer = null, clientRequestId = null } = {}) {
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const liste = Array.isArray(S.verlustMeldungenMa) ? S.verlustMeldungenMa : [];
+    const ruf = clean(clientRequestId) || null;
+    const schon = ruf && liste.find((x) => x && x.clientRequestId === ruf);
+    if (schon) return { ...schon, wiederholt: true };
+    const artikel = S.inventar.find((x) => x.id === artikelId);
+    const heute = berlinTag(new Date());
+    const f = verlustMaFehler({ artikel, baustelle, menge, grund, feststellung: feststellungsDatum, heute });
+    if (f) throw new Error(f);
+    const gemeldetVon = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
+    if (!gemeldetVon) throw new Error("Name fehlt");
+    const ts = new Date().toISOString();
+    const neu = { id: uid(), artikelId, artikel: artikel.name, menge: zahl(menge), baustelle: clean(baustelle), grund: clean(grund),
+      feststellungsDatum: clean(feststellungsDatum) || heute, fotoId: fotoId || null, fotoName: clean(fotoName) || null,
+      gemeldetVon, gemeldetAm: ts, clientRequestId: ruf };
+    const audit = [...S.audit, { id: uid(), aktion: "material_verlust_ma_gemeldet", zielId: neu.id, artikelId, artikel: neu.artikel,
+      baustelle: neu.baustelle, menge: neu.menge, wer: gemeldetVon, grund: neu.grund, ts, vorher: null,
+      nachher: { verlustMeldung: neu.artikel }, daten: { ...neu } }];
+    await sSet(MATERIAL_KEY, { ...S, verlustMeldungenMa: [...liste, neu], audit });
+    await logEreignis({ domaene: "material", aktion: "material_verlust_ma_gemeldet", akteur: gemeldetVon, grund: neu.grund,
+      vorher: null, nachher: neu.artikel, ref: neu.id, dateien: fotoId ? [fotoId] : null,
+      details: { artikelId, artikel: neu.artikel, menge: neu.menge, baustelle: neu.baustelle, feststellungsDatum: neu.feststellungsDatum } });
+    materialMelden({ id: `mat-verlust-ma:${neu.id}`, an: "dispo:material", typ: "material_verlust_ma", prioritaet: "hoch",
+      titel: "Verlust gemeldet (MA)", text: `${neu.artikel} · ${neu.baustelle} · ${neu.menge} · ${gemeldetVon}`, ziel: { view: "material" } });
+    try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
+    return neu;
+  },
+
+  /** @rueckweg verlustMaMelden — le bureau tranche : « uebernommen » (après la feuille H-MAT, avec `verlustId`)
+   *  ou « abgelehnt » (motif obligatoire). Sous le droit Material ; l'entrée du MA reste telle quelle. */
+  async verlustMaEntscheiden(meldungId, { entscheid, grund = null, verlustId = null, wer = null, rolle, schreibRechte } = {}) {
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
+    if (entscheid !== "uebernommen" && entscheid !== "abgelehnt") throw new Error("Unbekannte Entscheidung");
+    if (entscheid === "abgelehnt" && !clean(grund)) throw new Error(VERLUST_TEXTE.grundPflicht);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const m = (S.verlustMeldungenMa || []).find((x) => x && x.id === meldungId);
+    if (!m) throw new Error("Meldung nicht gefunden");
+    const alle = Array.isArray(S.verlustMeldungenMaEntscheid) ? S.verlustMeldungenMaEntscheid : [];
+    const schon = verlustMaStand(m, alle);
+    if (schon) return { ...schon, wiederholt: true };
+    const ts = new Date().toISOString();
+    const e = { id: uid(), meldungId, entscheid, grund: clean(grund) || null, verlustId: clean(verlustId) || null, wer: clean(wer) || null, ts };
+    await sSet(MATERIAL_KEY, { ...S, verlustMeldungenMaEntscheid: [...alle, e],
+      audit: [...S.audit, { id: uid(), aktion: "material_verlust_ma_" + entscheid, zielId: meldungId, artikelId: m.artikelId,
+        artikel: m.artikel, baustelle: m.baustelle, menge: m.menge, wer: e.wer, grund: e.grund, ts,
+        vorher: { status: "offen" }, nachher: { status: entscheid, verlustId: e.verlustId } }] });
+    await logEreignis({ domaene: "material", aktion: "material_verlust_ma_" + entscheid, akteur: e.wer || "Material", grund: e.grund,
+      vorher: "offen", nachher: entscheid, ref: meldungId, details: { artikel: m.artikel, menge: m.menge, baustelle: m.baustelle,
+        gemeldetVon: m.gemeldetVon, verlustId: e.verlustId } });
+    return e;
+  },
+};
