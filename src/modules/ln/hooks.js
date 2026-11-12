@@ -39,7 +39,7 @@ import { sakraKanalMitglieder, istKanalRolle,
   // Inventaire 08.08 : `nachrichtenFuerLeser` existait, testee, jamais appelee.
   // R3.3 : elle porte maintenant aussi les epingles et le badge.
   kanalSichtFuerLeser } from "./kanal.js";
-import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js";
+import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js"; import { zuruecknehmenAn, darfZuruecknehmen } from "./kanalRepository.js";   // T49
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
 
@@ -1406,7 +1406,7 @@ export function useSakraKanal(data, mich = {}) {
     const pinnen = async (id, on = true) => {
       await kanalRepository.pinnen({ id, on });
       storeQ.refetch();
-    };
+    }; const zuruecknehmen = async (id, grund) => { const { mich: m, michId: mid } = ref.current; const r = await kanalRepository.zuruecknehmen({ id, vonId: mid, vonName: (m && m.name) || null, grund }); storeQ.refetch(); return r; };   // T49 (interrupteur komm:zuruecknehmen)
     const alsGelesen = async () => {
       const { michId: id } = ref.current;
       if (!id) return;
@@ -1421,7 +1421,7 @@ export function useSakraKanal(data, mich = {}) {
       bilanz,
       michId,
       darfPinnen,
-      senden, pinnen, alsGelesen,
+      senden, pinnen, alsGelesen, zuruecknehmen, darfZurueck: (m) => zuruecknehmenAn() && darfZuruecknehmen(m, michId),   // T49
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mitglieder, nachrichten, gepinnt, bilanz, michId, darfPinnen, storeQ.isLoading]);
