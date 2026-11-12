@@ -77,6 +77,7 @@
 - 17:44Z : numéro 20261112420600 (réserve SMART) donné à M2.smart-f3 pour smart_ki_schalter, train 36 (…0b52). Relecture à venir.
 - 17:50Z : FILE-35 FINALE (demande M2 17:47Z) : V-A 49 (d32280f5) et V-B 47 (e0a1fa7c), sans 431160, 431200 ni 431320 ; sondes-35-VA/VB validées ; app_state 95 ; sondes-express v3 (95). a/mig-1111 @ac7685a765, bus …c5zh. 431350 tient sans 431200. Outils : scratchpad fin/ (gen35.py, val-V?.sql).
 - 17:51Z, M2 : la V-B (47, e0a1fa7c) EST la FILE-35 finale ; V-A abandonnée (Plansperre 429900/429950 au 36, à relire avec 429860). 429930 v2 RESTE (smart-union au 35). 431350 @023dc8aaf7 : OUI confirmé (…4425), migration identique.
+- 17:54Z : 431500 v3 (f166500f @6a8573109e) : OUI (…f4f8), au 36. Revoke 9/9, tabellen_klassen, 13 lignes = fiche.
 - EN ATTENTE : fichier 420600 (smart-f3) ; GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
