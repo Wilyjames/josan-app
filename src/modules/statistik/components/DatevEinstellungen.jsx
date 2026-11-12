@@ -13,6 +13,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { KAT_LABEL } from "../kostenKategorien.js";
 import { statistikRepository } from "../repository.js";
 import { DATEV_KATEGORIEN, datevKopfFehlt, skrVorschlag } from "../../../lib/export/datevBuchungsstapel.js";
+import "./statistikZiele.css";   // M3.css-cibles (12.11.2026, wagon W5b-cibles-modules)
 
 const LEER = { berater: "", mandant: "", wjBeginn: "01-01", sachkontenlaenge: 4, skr: "SKR03", konten: {} };
 const label = (k) => (k === "erloes" ? tt("Erlöse (Rechnungen)") : tt(KAT_LABEL[k] || k));
