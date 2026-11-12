@@ -27,7 +27,14 @@ Base : coord/train-ecrans-5 @c502a3e5b3 (prod, train 34), puis fusion de a/train
 - bank.mjs --vite-dev --pfad view:plan, profil einsatzleiter : `rpc/verlauf_seite` ×1 (au lieu de ×2) à l'ouverture du Wochenplan, et corps de l'appel (p_von à la minute).
 - Même parcours en verwaltung et chefin : nombre de requêtes inchangé (3).
 
-## POINT D'ARRÊT
-- Fait : cause, banc rouge, patch, banc vert avec le patch.
-- En cours : lecteurs du fichier (1044 bancs node propres) avec le patch — voir ci-dessous.
-- Prochaine étape : FAUTE sur le bus à M2 (RENDU, sujet « FAUTE W1 … »), puis ligne à M3.
+## W2 (tâche longue Lohn) — consigne M3 21:00Z : patch + banc rouge en FAUTE à M1.ba-17, rien dans le fichier de paie
+- Mesure (node --cpu-prof, 80 hommes inventés, Lohn-Monat + AZK, hors build, relative) : la pile chaude n'est PAS maByName (29 appels par homme, linéaire, comme le concept le supposait) mais src/lib/lohn.js `zuschlaegeFuer` (665 ms en propre) et src/lib/dates.js `isoDay` (447 ms).
+- Cause : src/lib/lohn.js:738, `fey.has(isoDay(d))` à CHAQUE minute de la Schicht et pour chaque règle « feiertag », alors que `d` est UN objet Date par jour (gelebteMinuten, lohn.js:1404, jamais modifié).
+- Patch : docs/m3-vitesse-w2-1112/W2-lohn-zuschlaegeFuer-isoDay.patch (2 lignes REMPLACÉES dans src/lib/lohn.js) : l'isoDay du jour se garde pour le dernier `d` vu.
+- Banc : src/__tests__/m3-vitesse-w2-1112/zuschlaege-isoday-zaehlen.rouge.test.js. ROUGE sans patch : 651 isoDay par appel. VERT avec : ≤ 12. Résultat ÉPINGLÉ (sha256 des Zuschläge de 8 Schichten : férié, nuit, dimanche, Silvester, heure d'été, avant le Stichtag) : identique.
+- Gain : environ 650 → ≤ 12 appels isoDay par Schicht. Aucun gain en ms annoncé (pas de build).
+
+## POINT D'ARRÊT (12.11, ~21:45Z)
+- Fait : W1 (cause, banc rouge, patch, vert avec patch, masque 431350 vert sur arbre local 35+431350+patch) ; W2 (profil, banc rouge, patch, vert avec patch, sha identique).
+- En cours : lecteurs W1 (1061 bancs node) sur l'arbre local 35+431350+patch W1 : `banc-mask.sh $(cat lecteurs35.txt)` (arbre de travail local, hors dépôt).
+- Prochaine étape : lecteurs W2 (bancs lohn) avec le patch ; FAUTE W1 à M2 et FAUTE W2 à M1.ba-17 (copie M2, M3) sur le bus ; RENDU ; ligne à M3.

@@ -1,0 +1,22 @@
+diff --git a/src/lib/lohn.js b/src/lib/lohn.js
+index 13ddeae5b1..3a559bf104 100644
+--- a/src/lib/lohn.js
++++ b/src/lib/lohn.js
+@@ -709,7 +709,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
+   // Décision 3 (05.09) : la règle est jugée à la DATE DE LA SCHICHT, jamais à
+   // celle du jour où quelqu'un ouvre l'écran — et deux versions d'un même nom
+   // ne se cumulent pas. C'est ce qui laisse un mois clos à ses valeurs.
+-  const ausserKraft=zuschlagAusserKraftAm(REGELN,base);
++  const ausserKraft=zuschlagAusserKraftAm(REGELN,base);let feyD=null,feyJa=false;const feyAm=(d)=>{if(d!==feyD){feyD=d;feyJa=fey.has(isoDay(d));}return feyJa;};   // W2 (M3.vitesse, 12.11) : `d` est UN objet Date par jour (gelebteMinuten, jamais modifié) — l'isoDay du jour se calcule une fois par jour, plus une fois par minute et par règle
+   // n°292 : le rang sert au DÉFAUT du numéro, jamais à le recalculer — on
+   // parcourt donc la liste avec sa position, et `lohnartFuerRegel` tranche.
+   for(let ri=0;ri<REGELN.length;ri++){
+@@ -735,7 +735,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
+       // l'heure sautée du 29.03 rien — `gelebteMinuten` rend ce couple.
+       else{const wd=d?(d.getDay()+6)%7:0;
+         if(r.typ==="tag")hit=!!d&&(r.tage||[]).includes(wd)&&inWin(t);
+-        else if(r.typ==="feiertag")hit=!!d&&fey.has(isoDay(d))&&inWin(t);
++        else if(r.typ==="feiertag")hit=!!d&&feyAm(d)&&inWin(t);
+         else if(r.typ==="immer")hit=inWin(t);}
+       if(hit){m++;if(iMitternacht>0&&i>=iMitternacht)mNach++;}}
+     const h=zuschlagStundenOpt(sd,r,base,{m,mNach,mitternacht:iMitternacht>0,pauseMin,net:+e.net||0,fey,startTag:gel.length&&gel[0].d?isoDay(gel[0].d):(base?isoDay(base):""),fensterLos:v==null||b==null},m>0?stundenAusTeil(m,mNach):0);if(h>0)res.push(zuschlagPosten(r,ri,h,rate));}   /* LN-OPTIMIERUNG ④ NZ ≤ 6 h · ⑤ FZ ganze Schicht am Beginntag (ab 01.12.2026, lib/lnOptimierung.js) */   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
