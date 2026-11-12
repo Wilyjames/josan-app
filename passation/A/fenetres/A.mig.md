@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 16:37Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 17:05Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -55,6 +55,9 @@
   - 418630 v3 (e601c094) : OUI technique, hors 35.
 - 431500 : le contenu CHANGE (projection TL/EL, md5 local annoncé 025ec23e), mon OUI de l'étage 1 ne vaut pas pour elle. J'attends le RENDU.
 - Hotfix LN (chef-lib-a) : un numéro en priorité 1 s'il en demande un.
+- 17:03Z : numéro 20261112431340 pour verlauf-lohn-verdeckt (event_log_select, AUS) (…5vy5). ATTENTION : 429910 G10 (non posée) greffe la même policy avec un autre interrupteur. Décision (i)/(ii) attendue avant la relecture.
+- 17:03Z : 418630 v4 option (a) (ee513c68) OUI (…ed99). Remarque d'oracle : massnahmen/sofortmassnahme restent ceux de la saisie. Toujours HORS 35, sauf si chef-train la reprend (FILE-35 → 98).
+- 431500 projection TL/EL : toujours pas poussée (tête 132839665b = étage 1).
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
 - Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
