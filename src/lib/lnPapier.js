@@ -141,3 +141,14 @@ export async function lnPapierOhnePlantagAblegen({ file, baustelle, von, bis, ak
     von: akteur || null,
   });
 }
+
+/** Point ④ (M3, …izkv) : le fichier d'un LN déposé au Baustellen-Postfach.
+ *  AN : lnPapierDatei (photo → PDF, PDF contrôlé). AUS : PDF seul, par la
+ *  même autorité que le dépôt du LN-Management (ln/hooks.js) — une image
+ *  n'entre plus au magasin comme LN. */
+export async function lnPostfachDatei(file, { max = 1600 } = {}) {
+  const pf = await lnPapierDatei(file, { max });
+  if (pf) return pf;
+  await nurPdfPruefen(file);
+  return prepFile(file, max);
+}

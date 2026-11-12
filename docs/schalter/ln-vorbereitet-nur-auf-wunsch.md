@@ -25,11 +25,19 @@ Demande du propriétaire (via M2, 16:3xZ et 16:4xZ) : « Le LN vorbereitet par l
 - Banc des droits, profil par profil : les 15 d'ALLE_PROFILE + mitarbeiter + sans profil. OUI : lnb, master, chefin. Les autres sont refusés. Sous AUS : personne.
 - Banc réécrit (DÉCLARÉ) : `ln/__tests__/wortlaut-tout-ce-qui-est-ln-uniquement-en-pdf.test.js`. L'`image/*` du LN-Management n'est permise que sous AN ; les trois autres entrées restent en PDF seul.
 
-## Pas encore couvert (phase 2, express)
-- Un chantier SANS aucun jour au plan dans la période : le Postfach dit encore « Keine Baustelle im Zeitraum ».
+## Phase 2 (express après le 35, plan …qlvq, OK M2)
+- Un chantier SANS aucun jour au plan dans la période : sous AN, pour lnb, master et chefin, le Baustellen-Postfach range un Papier-LN (`dokumentAblage.papierLnAnlegen`, state:dokumente), avec le chantier et la période déclarée. Pas de magasin neuf, pas de migration.
+  · La pièce couvre SA période, rien de plus. Aucune case du plan n'est cochée : le plan n'a pas de jour.
+  · Le chantier ouvert : la fiche porte son Kasten et se lit dans son LEISTUNGSNACHWEIS-POSTFACH. Un autre nom choisi : la fiche porte ce nom et se lit au LnPostfach et au Datencenter, à confirmer.
+  · Photo → PDF, comme plus haut. Le même fichier deux fois : une seule fiche (empreinte SHA-256).
+  · Sous AUS, ou pour les autres profils : « Keine Baustelle im Zeitraum », rien n'est écrit.
+  · Code : `src/lib/lnPapier.js` (fin de fichier : `lnPapierOhnePlantagGilt`, `lnPapierOhnePlantagAblegen`) ; `BaustellenPostfach.jsx` (`addLn`, ligne du refus remplacée sur place ; `postfachLnOhnePlantag` en fin de fichier).
+- Point 1 de M3 : au Baustellen-Postfach, une image n'entre plus comme LN sous AUS. Le fichier passe par `lnPostfachDatei` (PDF seul sous AUS, comme le dépôt du LN-Management ; photo → PDF sous AN). Le sélecteur ne propose l'image que sous AN. Vaut aussi sous AUS : c'est la règle du 23.10 (« LN uniquement en PDF »), qui était contournée à cet endroit.
 
 ## Banc
 `src/__tests__/hotfix-ln-papier-1112/ln-papier.test.js` : 16/16. ② et ④ rouges sans le patch.
+`src/__tests__/hotfix-ln-papier-beweis-1112/ln-liegt-vor.test.jsx` : AN → « liegt vor » (3 mutants rouges) ; le test (2) est réécrit (DÉCLARÉ) pour la phase 2.
+`src/__tests__/hotfix-ln-papier-2-1112/ln-papier-ohne-plantag.test.js` : phase 2 et point M3.
 
 ## Retour arrière
 Retirer la valeur. Le cache se relit toutes les 5 minutes. Allumage par M2 seul, staging d'abord.
