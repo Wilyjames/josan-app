@@ -62,6 +62,14 @@ function messen({ modus, telefon }) {
             .map((e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); const eltern = []; for (let x = e.parentElement, j = 0; x && j < 3; x = x.parentElement, j++) eltern.push(name(x));
               return { el: name(e), tiefe: tiefe(e), breite: Math.round(r.width), right: Math.round(r.right), minWidth: cs.minWidth, width: cs.width, flexBasis: cs.flexBasis, marginRight: cs.marginRight, eltern }; }) };
       }
+      // 12.11 : si rien dans div.content ne dépasse, la largeur vient d'ailleurs : tout élément de body dont right > clientWidth + 1
+      // (enfermé ou non), trié par profondeur, et la chaîne body → div.content avec marges, paddings, largeurs.
+      const cw0 = document.documentElement.clientWidth; const tiefeB = (e) => { let t = 0; for (let x = e; x && x !== document.body; x = x.parentElement) t++; return t; };
+      out.abgeschnittenBody = [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > cw0 + 1 || (e.scrollWidth > e.clientWidth + 1 && e.getBoundingClientRect().right >= cw0 - 1))
+        .sort((x, y) => tiefeB(x) - tiefeB(y)).slice(0, 15).map((e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);
+          return { el: name(e), tiefe: tiefeB(e), left: Math.round(r.left), right: Math.round(r.right), breite: Math.round(r.width), scrollWidth: e.scrollWidth, clientWidth: e.clientWidth, position: cs.position, overflowX: cs.overflowX, marginRight: cs.marginRight, paddingRight: cs.paddingRight, transform: cs.transform === "none" ? undefined : cs.transform }; });
+      if (c) { out.abgeschnittenKette = []; for (let x = c; x; x = x.parentElement) { const r = x.getBoundingClientRect(); const cs = getComputedStyle(x);
+        out.abgeschnittenKette.push({ el: name(x), left: Math.round(r.left), right: Math.round(r.right), breite: Math.round(r.width), scrollWidth: x.scrollWidth, marginLeft: cs.marginLeft, marginRight: cs.marginRight, paddingRight: cs.paddingRight, width: cs.width, minWidth: cs.minWidth, overflowX: cs.overflowX }); } }
     }
     // 12.11 (reste-non-fait …9m9z) : quand la page déborde, nommer l'élément le PLUS PROFOND qui dépasse à droite
     // (right > clientWidth + 1, aucun enfant qui dépasse aussi), avec sa largeur, son right et ses 3 parents.
@@ -232,7 +240,7 @@ async function nurUeberlauf(drole, touch) {
       const m = await page.evaluate(messen, { modus: "403", telefon: false }).catch((x) => ({ fehler: String(x).slice(0, 120) }));
       const pfad = await page.evaluate(() => location.pathname);
       if (m.fehler || m.ueberlauf) fautes.push({ profil: drole, eintrag: e, pfad, breite, schrift, fehler: m.fehler, ueberlauf: m.ueberlauf, ueberlaufWer: m.ueberlaufWer, ueberlaufDiag: m.ueberlaufDiag });
-      if (m.abgeschnitten) coupes.push({ profil: drole, eintrag: e, pfad, breite, schrift, abgeschnitten: m.abgeschnitten, abgeschnittenWer: m.abgeschnittenWer });
+      if (m.abgeschnitten) coupes.push({ profil: drole, eintrag: e, pfad, breite, schrift, abgeschnitten: m.abgeschnitten, abgeschnittenWer: m.abgeschnittenWer, abgeschnittenBody: m.abgeschnittenBody, abgeschnittenKette: m.abgeschnittenKette });
     }
   };
   for (const b of breiten) await lauf(b, 100);
