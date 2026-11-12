@@ -1,4 +1,6 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 21:30Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 22:06Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 22:06Z — 35 (GO bloqué sur moi, livré) : zitate @e8c00fcec6 (2 FAKTEN kanal.zuruecknehmen + kraftstoff.wocheArchivieren, portes AUS, jour emprunté déclaré) puis @589fba3dab (kontrollen.test 10/10 : senden rueckweg + 50 citations de motif recalées par le texte, forme JSON gardée — ATTENTION gs0-d2 compte les "NOTIFICATION":{ compacts). 36 : wocheArchivieren IDEMPOTENCE vert a/chef-uniques-wochenarchiv-idem-1112 @e5ce9728b7 (garde schon client, épingle k523-1 ⑥ déclarée ; 431370 jugée inutile, serveur 431150 dédoublonne déjà) ; T38+R16+431360 @1f509ab365 ; T48 OUI ; T04 renvoyé à ba-12 (FAKTEN). Jeton App.jsx : audit-lib (5 lignes), puis smart-q6, l.3470 u-app3-a.
 
 ## MISE À JOUR 21:30Z — TRAIN 36 cette nuit (têtes 23:45Z, gel 00:15Z). 35 : zitate @1c9f9615dc (un-trou ④ + w460 formatage) rendu ; gate-sweep régénéré par chef-train. 36 : T48 @b4ab426bcf OUI ; T04 @4ab465e520 NON (3 FAKTEN maNachtraeglich manquants, décision M2) ; T38+R16+431360 a/chef-uniques-t38r16-36-1112 @1f509ab365 VERT (classes à confirmer M2). Jeton App.jsx prêté à M2.audit-lib (l.10454, 10517, 20023, 20059, 21477) + l.3470 u-app3-a. Dossiers ouverts : wt-cit, wt-t38r.
 
