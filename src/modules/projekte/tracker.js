@@ -6,17 +6,22 @@
 //    §3.1 statut d'un LN · §3.2 montants d'un LN · §3.3 positions · §3.4 KPI du Los · §3.5 Cockpit et vue mensuelle ·
 //    §4.1 seuils · §9.3–§9.5, §9.9 les formules. Valeurs de contrôle : docs/T51-BANCS.md (cas B-*).
 //  Décisions : E1 (doublon de Rechnungs-Nr. sur TOUS les Lose du projet), E8 (budget actuel pour tous les mois),
-//  E9 (fenêtre de Projektbeginn à Projektende, au moins jusqu'au mois courant, plafond 36 mois).
+//  E9 (fenêtre de Projektbeginn à Projektende, au moins jusqu'au mois courant, plafond 36 mois ; 13 mois sans dates).
+//  E2 (correctif) : « Bezahlt » a UNE source, ce fichier. Date de paiement valide ≤ heute = Bezahlt ; date dans le futur =
+//  ne compte pas (reste RE offen) ; sans date mais `validiert === true` = Bezahlt si param.ohneDatumZaehltValidiert (défaut true).
 //  Ni Handlung ni Alarm-Zentrale ici (ba-13 : sa propre unité, qui importe ce fichier).
 //
 //  ENTRÉES (formes neutres ; W6 et W3 les remplissent) :
 //    projekt.lose[] = { id, titel, projektNr,
 //      positionen[] : { nr, kurztext, preis, mengeLV, mengeNT }       // mengeNT = la Menge NT MANUELLE du LV (§2.2)
-//      abrufe[]     : { ln, datum, rechnungNr, rechnungBrutto, bezahltAm, mengen: { [nr]: menge } }   // une ligne LN (§2.3)
+//      abrufe[]     : { ln, datum, rechnungNr, rechnungBrutto, bezahltAm, validiert, mengen: { [nr]: menge } }   // une ligne LN (§2.3)
+//                     rechnungBrutto : rempli par l'appelant depuis state:rechnreg (brutto, sinon netto × (1 + mwst)) ;
+//                     validiert : true = la facture est validée par le LN-Management (sert seulement s'il n'y a pas de date).
 //      tracker?     : { budgetNetto, ntManuellEur } }                // Parameter J (écrasable, défaut LV netto) et K (§2.1)
 //    register[] (W3, statuts déjà ramenés au tableur) = { losId, nr, status: "entwurf"|"beantragt"|"genehmigt"|"abgelehnt",
 //                                                         mengeBeantragt, mengeGenehmigt }
-//    param = { alarm, warn, ziel, mwst, beginn, ende }  — défauts 25 % / 40 % / 50 % / 19 % (W6 les fournira).
+//    param = { alarm, warn, ziel, mwst, beginn, ende, ohneDatumZaehltValidiert }  — défauts 25 % / 40 % / 50 % / 19 % / true.
+//    heute = « JJJJ-MM-TT », la date du jour, PASSÉE par l'appelant (sans elle, toute date de paiement valide compte).
 // ============================================================
 
 export const TRACKER_STANDARD = Object.freeze({ alarm: 0.25, warn: 0.4, ziel: 0.5, mwst: 0.19 });
@@ -62,7 +67,8 @@ export function edate(iso, n) {
 /** Les paramètres, avec les défauts. Un seuil absent ou non numérique prend le défaut ; jamais NaN. */
 export function trackerParameter(p = {}) {
   const z = (k) => (istZahl(p && p[k]) ? num(p[k]) : TRACKER_STANDARD[k]);
-  return { alarm: z("alarm"), warn: z("warn"), ziel: z("ziel"), mwst: z("mwst"), beginn: txt(p && p.beginn) || "", ende: txt(p && p.ende) || "" };
+  return { alarm: z("alarm"), warn: z("warn"), ziel: z("ziel"), mwst: z("mwst"), beginn: txt(p && p.beginn) || "", ende: txt(p && p.ende) || "",
+    ohneDatumZaehltValidiert: !(p && p.ohneDatumZaehltValidiert === false) };
 }
 
 /** §4.1 — le statut d'un % Rest (« – » si la base est ≤ 0). `kurz` : les mots du Cockpit. */
@@ -83,10 +89,11 @@ const zeileLeer = (a) => !a || (!txt(a.ln) && !txt(a.datum) && !txt(a.rechnungNr
 
 /**
  * Le statut et les montants de chaque LN de TOUS les Lose (le doublon de Rechnungs-Nr. se cherche sur tout le projet, E1).
- * Rend Map(losId → [{ index, ln, status, wertBrutto, abweichung, abweichungSignal }]) dans l'ordre de saisie.
+ * Rend Map(losId → [{ index, ln, status, wertBrutto, abweichung, abweichungSignal, bezahltOhneDatum, bezahltZukunft, kurvenDatum }])
+ * dans l'ordre de saisie. `heute` (E2) : une date de paiement après heute ne compte pas.
  */
-export function lnStatusProjekt(projekt, param) {
-  const P = trackerParameter(param); const lose = (projekt && Array.isArray(projekt.lose) ? projekt.lose : []).filter(Boolean);
+export function lnStatusProjekt(projekt, param, { heute = "" } = {}) {
+  const P = trackerParameter(param); const heuteTag = tagNr(txt(heute)); const lose = (projekt && Array.isArray(projekt.lose) ? projekt.lose : []).filter(Boolean);
   const reZahl = new Map();
   for (const l of lose) for (const a of (l.abrufe || [])) { const k = schluessel(a && a.rechnungNr); if (k) reZahl.set(k, (reZahl.get(k) || 0) + 1); }
   const out = new Map();
@@ -95,19 +102,25 @@ export function lnStatusProjekt(projekt, param) {
     const lnZahl = new Map();
     for (const a of (l.abrufe || [])) { const k = schluessel(a && a.ln); if (k) lnZahl.set(k, (lnZahl.get(k) || 0) + 1); }
     out.set(l.id, (l.abrufe || []).map((a, index) => {
-      let status;
+      let status, bezahltOhneDatum = false, bezahltZukunft = false;
+      const bezTag = tagNr(txt(a && a.bezahltAm));
       if (zeileLeer(a)) status = LN_STATUS.LEER;
       else if (!txt(a.ln)) status = LN_STATUS.LN_FEHLT;
       else if ((lnZahl.get(schluessel(a.ln)) || 0) > 1 || (txt(a.rechnungNr) && (reZahl.get(schluessel(a.rechnungNr)) || 0) > 1)) status = LN_STATUS.DOPPELT;
       else if (!txt(a.rechnungNr) || num(a.rechnungBrutto) <= 0) status = LN_STATUS.RE_FEHLT;
-      else if (tagNr(a.bezahltAm) !== null) status = LN_STATUS.BEZAHLT;
+      else if (bezTag !== null && (heuteTag === null || bezTag <= heuteTag)) status = LN_STATUS.BEZAHLT;
+      else if (bezTag !== null) { status = LN_STATUS.RE_OFFEN; bezahltZukunft = true; }
+      else if (a.validiert === true && P.ohneDatumZaehltValidiert) { status = LN_STATUS.BEZAHLT; bezahltOhneDatum = true; }
       else status = LN_STATUS.RE_OFFEN;
       const netto = status ? Object.entries(a && a.mengen ? a.mengen : {}).reduce((s, [nr, m]) => s + num(m) * (preis.get(txt(nr)) || 0), 0) : 0;
       const wertBrutto = status ? netto * (1 + P.mwst) : null;
       const brutto = num(a && a.rechnungBrutto);
       const abweichung = status && brutto !== 0 ? brutto - wertBrutto : null;
       return { index, ln: txt(a && a.ln), status, wertBrutto, abweichung, abweichungSignal: abweichung !== null && Math.abs(abweichung) > ABWEICHUNG_EUR + 1e-9,
-        rechnungNr: txt(a && a.rechnungNr), rechnungBrutto: brutto, datum: txt(a && a.datum), bezahltAm: txt(a && a.bezahltAm) };
+        rechnungNr: txt(a && a.rechnungNr), rechnungBrutto: brutto, datum: txt(a && a.datum), bezahltAm: txt(a && a.bezahltAm),
+        validiert: !!(a && a.validiert === true), bezahltOhneDatum, bezahltZukunft,
+        // la date qui place un LN payé dans la vue mensuelle : le paiement, sinon (sans date, validé) le LN-Datum, sinon null.
+        kurvenDatum: status === LN_STATUS.BEZAHLT ? (bezahltOhneDatum ? (tagNr(txt(a && a.datum)) !== null ? txt(a.datum) : null) : txt(a.bezahltAm)) : null };
     }));
   }
   return out;
@@ -116,10 +129,12 @@ export function lnStatusProjekt(projekt, param) {
 // ---------- §3.3 / §3.4 : un Los ----------
 /**
  * Un Los : ses positions (§3.3), sa ligne SUMME et ses KPI (§3.4).
- * `ln` : le tableau rendu par lnStatusProjekt pour ce Los. `register` : les lignes du registre (tous Lose ; filtrées ici).
+ * `ln` : le tableau rendu par lnStatusProjekt pour ce Los ; absent, il est calculé ici (ce Los seul, avec `heute`).
+ * `register` : les lignes du registre (tous Lose ; filtrées ici).
  */
-export function losTracker(los, { ln = [], register = [], param } = {}) {
+export function losTracker(los, { ln, register = [], param, heute = "" } = {}) {
   const P = trackerParameter(param); const L = los || {};
+  if (!Array.isArray(ln)) ln = lnStatusProjekt({ lose: [L] }, P, { heute }).get(L.id) || [];
   const abrufe = L.abrufe || [];
   const reg = (register || []).filter((r) => r && r.losId === L.id);
   const regSumme = (nr, status, feld) => reg.filter((r) => txt(r.nr) === nr && schluessel(r.status) === status).reduce((s, r) => s + num(r[feld]), 0);
@@ -185,11 +200,17 @@ export function fixedDe(x) {
   return (r < 0 ? "-" : "") + s;
 }
 
+/** Un pourcentage en allemand : prozentDe(0.33935, 2) → « 33,93 % » (arrondi demi loin de zéro, sur l'entier des 1/10^n %). */
+export function prozentDe(anteil, stellen = 2) {
+  const f = 10 ** stellen; const v = Math.sign(anteil) * Math.round(Math.abs(anteil) * 100 * f + EPS) / f;
+  return `${v.toFixed(stellen).replace(".", ",")} %`;
+}
+
 // ---------- §3.5 : le projet ----------
 /** Tout le Tracker d'un projet : chaque Los, le Cockpit (§3.5) et la vue mensuelle (E8, E9). */
 export function projektTracker(projekt, { register = [], param, heute = "" } = {}) {
   const P = trackerParameter(param);
-  const lnMap = lnStatusProjekt(projekt, P);
+  const lnMap = lnStatusProjekt(projekt, P, { heute });
   const lose = (projekt && Array.isArray(projekt.lose) ? projekt.lose : []).filter(Boolean).map((l) => losTracker(l, { ln: lnMap.get(l.id) || [], register, param: P }));
   const sum = (f) => lose.reduce((s, x) => s + f(x.kpi), 0);
   const budget = sum((k) => k.budget), rest = sum((k) => k.restNetto);
@@ -204,7 +225,8 @@ export function projektTracker(projekt, { register = [], param, heute = "" } = {
 /**
  * La vue mensuelle (§3.5, AX…BP). E8 : le budget ACTUEL (NT inclus) pour tous les mois. E9 : de Projektbeginn jusqu'à
  * Projektende, au moins jusqu'au mois de `heute`, plafond 36 mois ; sans Ende ni `heute` : 13 mois (le tableur).
- * Payé = Rechnung brutto des LN « Bezahlt » par DATE DE PAIEMENT, / (1 + MwSt).
+ * Payé = Rechnung brutto des LN « Bezahlt » par DATE DE PAIEMENT, / (1 + MwSt). Un LN payé SANS date (E2, validé) se
+ * place à son LN-Datum ; sans aucune date, il compte dès le premier mois (le reste mensuel = le reste du KPI).
  */
 export function monatsUebersicht(lose, { param, heute = "" } = {}) {
   const P = trackerParameter(param);
@@ -218,8 +240,9 @@ export function monatsUebersicht(lose, { param, heute = "" } = {}) {
     const von = tagNr(edate(P.beginn, m)), naechster = tagNr(edate(P.beginn, m + 1));
     const jeLos = lose.map((x) => {
       const bez = x.ln.filter((l) => l.status === LN_STATUS.BEZAHLT);
-      const imMonat = bez.filter((l) => { const t = tagNr(l.bezahltAm); return t >= von && t < naechster; }).reduce((s, l) => s + l.rechnungBrutto, 0) / (1 + P.mwst);
-      const bisher = bez.filter((l) => tagNr(l.bezahltAm) < naechster).reduce((s, l) => s + l.rechnungBrutto, 0) / (1 + P.mwst);
+      const tag = (l) => { const t = tagNr(l.kurvenDatum !== undefined ? l.kurvenDatum : l.bezahltAm); return t === null ? -Infinity : t; };
+      const imMonat = bez.filter((l) => { const t = tag(l); return (t >= von || (m === 0 && t === -Infinity)) && t < naechster; }).reduce((s, l) => s + l.rechnungBrutto, 0) / (1 + P.mwst);
+      const bisher = bez.filter((l) => tag(l) < naechster).reduce((s, l) => s + l.rechnungBrutto, 0) / (1 + P.mwst);
       const restEnde = x.kpi.budget - bisher;
       return { losId: x.losId, bezahltNetto: imMonat, restEnde, alarmGrenze: P.alarm * x.kpi.budget, restAnteil: x.kpi.budget === 0 ? 0 : restEnde / x.kpi.budget };
     });

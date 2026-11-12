@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { projektTracker, monatsUebersicht, kachelText, fixedDe, balken, STATUS, edate } from "../../modules/projekte/tracker.js";
 import { PARAM, projekt, REGISTER, LOS } from "./_welt.js";
 
-const T = projektTracker(projekt(), { register: REGISTER, param: PARAM, heute: "2026-11-12" });
+const T = projektTracker(projekt(), { register: REGISTER, param: PARAM, heute: "2026-12-31" });
 const K = (k) => T.lose.find((x) => x.losId === "los_" + k).kpi;
 const SU = (k) => T.lose.find((x) => x.losId === "los_" + k).summe;
 const cent = (a, b) => expect(Math.round(a * 100)).toBe(Math.round(b * 100));
@@ -15,7 +15,8 @@ describe("B-KPI — les KPI de chaque Los (SPEC §3.4)", () => {
   it("B-KPI-2 BEZAHLT NETTO (factures / 1,19)", () => { cent(K("010").bezahltNetto, 91169.75); cent(K("011").bezahltNetto, 95500); cent(K("012").bezahltNetto, 0); cent(K("013").bezahltNetto, 103500.84); });
   it("B-KPI-3 REST NETTO", () => { cent(K("010").restNetto, 46830.25); cent(K("011").restNetto, 52500); cent(K("012").restNetto, 138000); cent(K("013").restNetto, 34499.16); });
   it("B-KPI-4 % REST", () => {
-    expect(K("010").restAnteil).toBeCloseTo(46830.25 / 138000, 6);   // 33,935 % : T51-BANCS écrit « 33,94 % », l'arrondi exact est 33,93 % (signalé à ba-04) expect(K("011").restAnteil).toBeCloseTo(0.3547, 4);
+    expect(K("010").restAnteil).toBeCloseTo(46830.25 / 138000, 6);   // 33,935 % : T51-BANCS écrit « 33,94 % », l'arrondi exact est 33,93 % (signalé à ba-04)
+    expect(K("011").restAnteil).toBeCloseTo(0.3547, 4);
     expect(K("012").restAnteil).toBe(1); expect(K("013").restAnteil).toBeCloseTo(0.249994, 6);
   });
   it("B-KPI-5 BUDGET-STATUS (013 juste sous 25 % : Alarm, B-GR-03)", () => {
