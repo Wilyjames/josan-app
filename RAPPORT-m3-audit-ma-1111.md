@@ -38,9 +38,115 @@ Les ancres `ma-tab-antr`, `ma-tab-fl`, `ma-tab-fremd` existent dans les sources 
 par la barre vivante : `src/modules/maTabbar/MaNav.jsx` rend `MA_NAV_TABS` (6 onglets) + le bouton profil,
 et le repli historique de `App.jsx` l. 19918 rend les mêmes 6. Elles viennent d'autres modules (tutoriel,
 tests). Tranché seul (PROTOCOLE §5) : l'audit porte sur les 7 écrans réellement atteignables par le
-Mitarbeiter du harnais (`?dev=ma&mid=timon-neuber&welt=ma`), et le fait est écrit ici plutôt que de compter
+Mitarbeiter du harnais (`?dev=ma&mid=<ma-du-harnais>&welt=ma`), et le fait est écrit ici plutôt que de compter
 des cases vides.
 
+## Lancements faits, et leur arrêt
+
+| # | quoi | début (UTC) | fin (UTC) | sortie réseau |
+|---|---|---|---|---|
+| 1 | sonde @65da4a581d (avant la consigne « clés bidon ») | ~06:22:50 | 06:23:39 | 0 requête hors 127.0.0.1, 0 WebSocket |
+| 2 | **sonde durcie @444a8ce680** (mesure retenue) | ~06:24:48 | 06:25:38 | 0 requête hors 127.0.0.1, 0 WebSocket |
+| 3 | pilote de découverte (sous-onglets + modales) | ~06:26:3x | 06:29:05 | 0 requête hors 127.0.0.1, 0 WebSocket |
+| 4 | pilote de vérification à l'œil (comptages + photos) | ~06:27:5x | 06:29:12 | 0 requête hors 127.0.0.1, 0 WebSocket |
+
+Le lancement 2 affiche en première ligne « clés bidon vérifiées (7 variables Supabase à 127.0.0.1:9 / bidon) ».
+Les lancements 3 et 4 tournaient sous le préfixe `env` complet des 7 variables + `-u SUPABASE_ACCESS_TOKEN`,
+avec `ctx.route` **et** `ctx.routeWebSocket` posés avant `newPage`.
+
+**ARRÊT NAVIGATEUR** (ordre d'A …bg3j relayé par M3.chef-css) : constaté à **2026-11-12T06:29:55Z**.
+`ps -eo pid,args | grep -E "vitest|chrom|vite|playwright" | grep -v grep` → **vide** (0 processus).
+Les quatre tâches s'étaient terminées d'elles-mêmes (code 0) avant l'ordre ; rien n'a eu à être tué.
+(Un `pkill` groupé tenté plus tôt avait été refusé par le garde-fou de la session, « Interfere With
+Workloads » ; l'état vide est donc constaté par `ps`, pas supposé.)
+
+## Résultats acquis
+
+7 écrans × 10 largeurs × 2 thèmes = **140/140 cases**, **0 erreur**, **0 manquante**.
+Défauts : **uniquement `var-non-definie`** — 4 variables distinctes (`--st-err`, `--slate`, `--t-basis`,
+`--line-soft`), 112 occurrences sur 28 cases. **0** sur tous les autres critères (hscroll, texte qui déborde,
+chevauchement, cible < 44, contraste, sticky transparent, CLS > 0,1, mode sombre cassé) ; CLS maximum 0,000.
+Le détail, les porteurs et la portée réelle de chaque défaut sont dans `docs/audit-css-1111/ma-RESUME.md`.
+Contrôle à l'œil : les 7 écrans sont réellement peints (32 à 65 feuilles de texte, 643 à 1857 px de contenu),
+photos prises à 390 px dans les deux thèmes — le zéro n'est pas un écran vide.
+
+## Deux constats sur la sonde PARTAGÉE (remontés à M3.chef-css, rien corrigé ici)
+
+1. **L'onglet `profil` n'est pas un écran.** `src/modules/maTabbar/MaNav.jsx` l. 38-39 : le bouton
+   `.mx-me[data-anker="ma-tab-profil"]` fait `kopfMenuOeffnen() || setTab("profil")` — il ouvre la feuille de
+   tête. La sonde le balaie comme un écran, et ses 20 cases mesurent l'écran précédent (photo : `profil` à
+   390 px = `material`). Correctif proposé : relire `.macontent`/`dataset.maTab` après le clic ; si rien n'a
+   changé, nommer la case `<écran>⧉menu-tete`. Cela concerne les 5 profils.
+2. **`--onglets` ne manque rien pour `ma`** : aucun onglet interne sur les 7 écrans, vérifié aussi avec un
+   sélecteur bien plus large (`[role="tablist"]`, `.seg`, `.pills`, `.chips`, `.segmented`, `[data-anker*="tab"]`).
+
+Aucune correction de `sonde.mjs`, `messen.js` ou `audit-json.mjs` n'a été faite : **aucun diff à répercuter**.
+
+## Le pilote de modales (non commité — son code est ici, comme demandé)
+
+Trois fichiers écrits dans `scripts/m3-css/` du worktree d'audit, jamais commités :
+`pilote-entdeckung.mjs` (repérage des sous-onglets et des calques), `pilote-sichtpruefung.mjs`
+(contrôle à l'œil : comptages + photos), `pilote-modale.mjs` (la mesure). Tous trois posent, **avant
+`newPage`** :
+
+```js
+await ctx.routeWebSocket(/.*/, (ws) => {
+  let h = ""; try { h = new URL(ws.url()).hostname; } catch { /* url illisible */ }
+  if (h === "127.0.0.1" || h === "localhost") ws.connectToServer(); else { fremd.push("ws:" + ws.url()); ws.close(); }
+});
+await ctx.route("**/*", (r) => {
+  const u = new URL(r.request().url());
+  if (u.hostname === "127.0.0.1" || u.hostname === "localhost" || u.protocol === "data:" || u.protocol === "blob:") return r.continue();
+  fremd.push(u.href); return r.abort();
+});
+```
+
+`pilote-modale.mjs` appelle **la même fonction `messen`** que la sonde, aux mêmes 10 largeurs × 2 thèmes,
+tactile ≤ 1180, et écrit ses lignes dans le **même `.jsonl`** avec `view = "<écran>⧉<modale>"` :
+
+```js
+import { messen } from "./messen.js";
+async function oeffneModale(page, m) {                       // m = {tab, nom, anker, texte}
+  await page.evaluate((v) => document.querySelector(`[data-anker="ma-tab-${v}"]`)?.click(), m.tab);
+  await page.waitForTimeout(900);
+  const ok = await page.evaluate(([sel, anker, texte]) => {
+    const l = [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length && !e.disabled
+      && !e.closest('[data-anker="ma-tabbar"], .mx-side, .mx-tabbar'));
+    const el = (anker ? l.find((e) => e.getAttribute("data-anker") === anker) : null)
+      || l.find((e) => ((e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40)
+        || e.getAttribute("aria-label") || e.getAttribute("title") || "") === texte);
+    if (!el) return false; el.click(); return true;
+  }, [SEL, m.anker || "", m.texte || ""]);
+  if (!ok) throw new Error("ouvreur introuvable");
+  await page.waitForTimeout(900);
+  const da = await page.evaluate((o) => [...document.querySelectorAll(o)]
+    .some((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && r.height > 40; }), OVERLAY);
+  if (!da) throw new Error("calque non peint");
+  return true;
+}
+// puis, par thème et par passe (tactile ≤ 1180 / souris au-delà), pour chaque modale et chaque largeur :
+//   setViewportSize → rouvrir la modale → window.__cls = 0 → messen → une ligne
+//   {profil:"ma", theme, view:`${tab}⧉${nom}`, pfad, breite, touch, cls, ...mes}
+// une largeur en erreur s'écrit quand même, avec sa raison : la couverture reste prouvée.
+```
+
+`SEL = '.macontent button, .macontent [role="button"], .macontent a[href], .mx-main button, header button'`,
+`OVERLAY = '.modal-bg, [role="dialog"], [aria-modal="true"], .blatt, .tiroir, .sheet, .drawer, .mx-blatt'`.
+Correction à appliquer au feu vert : exiger `.mx-sheet.on` / `.modal-bg` / `[aria-modal]` **et** une hauteur
+> 80 px — `.mx-sheet.mx-q-blatt` (13 px) est présent en permanence et donnait un faux « ouvert ».
+
 ## POINT D'ARRÊT
-Sonde complète passée (140/140 cases, 0 erreur, 0 manquante). Découverte des sous-onglets et des modales
-en cours ; restent : mesure des modales, vérification à l'œil des défauts les plus répandus, `ma-RESUME.md`, RENDU.
+
+**En attente du feu vert navigateur** (garde d'A.chef-lib + feu vert de M3.chef-css). Aucun navigateur,
+aucun vite, aucun vitest, aucun build lancé depuis 06:29Z — `ps` vide, vérifié.
+
+Fait et poussé : base d'audit, sonde complète (140/140, 0 erreur, 0 manquante), `docs/audit-css-1111/ma.json`,
+`docs/audit-css-1111/ma-RESUME.md`, repérage des 10 modales, contrôle à l'œil des 7 écrans, les trois pilotes.
+
+Au feu vert, dans cet ordre :
+1. `pilote-modale.mjs` sur les 10 modales (10 largeurs × 2 thèmes = 200 cases), même `.jsonl` ;
+2. rejouer les cases en erreur par `--views` jusqu'à 0 erreur et 0 manquante ;
+3. vérifier à l'œil `--st-err` sur `.cak-ic.ton-kraftstoff` (couleur réellement peinte) ;
+4. régénérer `ma.json`, compléter `ma-RESUME.md` (couverture et défauts, modales comprises) ;
+5. RENDU à M3.chef-css (session + bus) : branche, tête, base `e5cf6541b9`, couverture en chiffres nus,
+   défauts par critère, écrans/onglets/modales comptés, durée, « dont WebSocket : 0 », aucun diff de sonde.

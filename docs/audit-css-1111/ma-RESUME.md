@@ -1,0 +1,119 @@
+# Audit CSS 1111 — profil **Mitarbeiter** (code sonde `ma`) — RÉSUMÉ
+
+Base d'audit : worktree local **e5cf6541b9** (= prod @8ccb1e3112 + têtes livrées W1…W7, has-invalidation,
+ma-gold + `PATCH-App.jsx-has-invalidation.diff` dans l'arbre). Mesure seule, local (vite DEV + Chromium,
+réseau coupé hors 127.0.0.1). Données brutes : `ma.json`.
+
+> **État : partiel.** Les 7 écrans sont mesurés sur toute la matrice. La mesure des **modales et tiroirs**
+> est écrite et prête mais **non lancée** : ordre d'arrêt navigateur d'A (…bg3j), relayé par M3.chef-css le
+> 12.11 à 06:29Z — plus aucun navigateur jusqu'au feu vert. Ce résumé sera complété ensuite.
+
+## 1. Couverture
+
+| | |
+|---|---|
+| Écrans mesurés | **7** |
+| Largeurs | 10 (320, 360, 390, 412, 768, 820, 1180, 1280, 1440, 1920) |
+| Thèmes | 2 (hell, dunkel) |
+| **Cases passées** | **140 / 140** |
+| Cases en erreur | **0** |
+| Cases manquantes | **0** |
+| Cases avec au moins un défaut | 28 |
+| Cases sans défaut | 112 |
+
+Tactile simulé (`hasTouch`, `pointer:coarse`) ≤ 1180 px, souris au-delà.
+
+## 2. Écrans, onglets et modales mesurés
+
+**Écrans (7)** — lus à l'exécution dans la barre `[data-anker^="ma-tab-"]` :
+`heute` · `plan` · `stunden` · `chat` (Team) · `tank` · `material` · `profil`.
+
+Les ancres `ma-tab-antr`, `ma-tab-fl`, `ma-tab-fremd` existent dans les sources mais **ne sont pas rendues** :
+`src/modules/maTabbar/MaNav.jsx` rend `MA_NAV_TABS` (6 onglets) + le bouton profil, et le repli historique
+de `src/legacy/App.jsx` l. 19918 rend les mêmes 6. Elles viennent d'autres modules (tutoriel, tests).
+
+**Onglets internes : AUCUN.** Vérifié deux fois — par `--onglets` de la sonde (`[role="tab"]`) et par un
+balayage bien plus large (`[role="tablist"]`, `.seg`, `.pills`, `.chips`, `.segmented`, `[data-anker*="tab"]`,
+hors barre MA et menu latéral) : les 7 écrans du Mitarbeiter n'ont pas de barre d'onglets interne.
+
+**Modales et tiroirs principaux (10) — repérés, PAS ENCORE MESURÉS** (feu vert navigateur attendu) :
+
+| case prévue | ouvreur | calque |
+|---|---|---|
+| `heute⧉menu-tete` | `[data-anker="ma-kopf-menu"]` (avatar TN) | `[data-anker="heute.panel"].mx-sheet.on` |
+| `heute⧉abweichung-melden` | `[data-anker="heute.abweichung"]` | `.mx-sheet.on` |
+| `chat⧉antraege-belege` | `[data-anker="ma-team-b1.antraege"]` | `.mx-sheet.on` |
+| `tank⧉neue-anfrage` | « Neue Anfrage » | `.mx-sheet.on` |
+| `tank⧉kraftstoff-konto` | « Mein Konto » | `.mx-sheet.on` |
+| `material⧉qr-scannen` | `[data-anker="ma-material-scan"]` | `.modal-bg` |
+| `material⧉stueck-detail` | carte d'un article | `.modal-bg` |
+| `plan⧉verfuegbarkeit` | `[data-anker="ma-plan-verfuegbarkeit"]` | à confirmer |
+| `stunden⧉urlaub-beantragen` | `[data-anker="ma-stunden-urlaub"]` | à confirmer |
+| `stunden⧉glocke` | `[data-anker="schale-glocke-knopf"]` | à confirmer |
+
+## 3. Défauts par critère (140 cases d'écran)
+
+| critère | occurrences | cases touchées |
+|---|---|---|
+| `var-non-definie` | 112 | 28 |
+| défilement horizontal de page | **0** | 0 |
+| texte qui déborde / coupé | **0** | 0 |
+| chevauchement de textes | **0** | 0 |
+| cible < 44×44 | **0** | 0 |
+| contraste < 4,5:1 (3:1 gros texte) | **0** | 0 |
+| sticky/fixed à fond transparent | **0** | 0 |
+| CLS > 0,1 | **0** | 0 (CLS maximum relevé : **0,000**) |
+| mode sombre cassé (fond clair résiduel) | **0** | 0 |
+
+Le critère `var-non-definie` ne tourne qu'à la **première largeur de chaque passe** (320 en tactile,
+1280 en souris) : 7 écrans × 2 thèmes × 2 passes = 28 cases, 4 variables chacune = 112.
+
+**Ce zéro porte sur des écrans réellement peints**, pas sur des coquilles vides : contrôle à l'œil à 390 px,
+hell et dunkel — 32 à 65 feuilles de texte par écran, hauteurs de contenu 643 à 1857 px, 3 à 25 cibles,
+`data-theme` = `light` / `dark` conforme, photos prises pour les 7 écrans dans les deux thèmes.
+
+## 4. Les défauts les plus répandus
+
+Il n'y a que **4 défauts distincts** sur tout le profil (moins que les 15 demandés : il n'y en a pas plus).
+Chacun touche les **28** cases où le critère tourne, soit les 7 écrans × 2 thèmes × 2 passes.
+
+| # | critère | sélecteur | pire mesure | cases | porteur probable |
+|---|---|---|---|---|---|
+| 1 | `var-non-definie` | `--st-err` | sans repli, dans `.macontent:not([data-ma-tab="heute"]):not([data-ma-tab="plan"]) .cak-ic.ton-kraftstoff` | 28 | `src/styles/maPremium.js` (classe `cak-ic` : `src/modules/chat/components/MaChatSchichten.jsx`, `MaEinreichen.jsx`) |
+| 2 | `var-non-definie` | `--slate` | sans repli, dans `.fuss-fremd` | 28 | `src/styles.js` (**fichier unique, compte A**) |
+| 3 | `var-non-definie` | `--t-basis` | sans repli, dans `.ze-abr-vor b, .ze-abr-end b` | 28 | `src/styles.js` (**fichier unique, compte A**) |
+| 4 | `var-non-definie` | `--line-soft` | sans repli, dans `.vb-kopf:hover` | 28 | `src/styles.js` + `src/modules/smart/verbunden.css.txt` |
+
+Les quatre sont confirmés à la source : `git grep -E "\-\-<nom>\s*:" -- src index.html` ne rend **rien**,
+et aucun `var(--x, repli)` — la déclaration tombe donc, et la couleur revient à l'héritage ou à l'initial.
+
+**Portée réelle, dite honnêtement** : le critère balaie **toutes les feuilles de style chargées**, pas les
+seuls nœuds de l'écran. Les n° 2, 3 et 4 (`.fuss-fremd`, `.ze-abr-*`, `.vb-kopf`) sont des règles **d'autres
+écrans** — elles pèsent sur l'app, pas sur ce que voit le Mitarbeiter. Le **n° 1 est le seul qui vise
+vraiment le profil** : son sélecteur commence par `.macontent[data-ma-tab]`, c'est-à-dire le contenu du
+Mitarbeiter, pour l'icône « Kraftstoff » des cartes de demande sur tous ses écrans sauf `heute` et `plan`.
+Vérification à l'œil du n° 1 (couleur réellement peinte de `.cak-ic.ton-kraftstoff`) : **à faire au feu vert**.
+
+## 5. Faux positifs relevés
+
+- **Aucun faux positif dans `ma.json`** à ce stade : les seuls défauts retenus sont les 4 variables
+  ci-dessus, chacune vérifiée à la source (aucune définition, aucun repli).
+- Les 5 autres variables que la sonde avait relevées en brut — `--wallc`, `--text`, `--menue-oben`, `--tc`,
+  `--dg-soft` — **sont définies** dans `src` : `audit-json.mjs` les écarte déjà. Elles ne sont pas des défauts.
+- **Faux positif d'un de mes outils, pas de la sonde** (noté pour la suite) : mon pilote de découverte
+  prenait le dernier calque correspondant, or `.mx-sheet.mx-q-blatt` (13 px de haut) est présent en
+  permanence dans le DOM. Règle corrigée : exiger `.mx-sheet.on` / `.modal-bg` / `[aria-modal]` **et** une
+  hauteur > 80 px. Trois modales (`plan⧉verfuegbarkeit`, `stunden⧉urlaub-beantragen`, `stunden⧉glocke`)
+  restent « à confirmer » pour cette raison.
+
+## 6. Réserve de mesure à lever (constat remonté à M3.chef-css)
+
+L'onglet **`profil`** de la barre MA ne change pas l'écran : `MaNav.jsx` l. 38-39, le bouton
+`.mx-me[data-anker="ma-tab-profil"]` fait `kopfMenuOeffnen() || setTab("profil")` — il **ouvre la feuille de
+tête**. La sonde le compte comme un écran : ses 20 cases `profil` mesurent en réalité l'écran précédent
+(photo à l'appui : `profil` à 390 px est identique à `material`, titre « Material »). Donc **6 écrans
+distincts + 1 doublon**, et le menu de tête n'est pas mesuré comme la modale qu'il est.
+Les 20 cases `profil` restent dans `ma.json` (couverture prouvée, statut `ok`) mais **ne valent pas** comme
+mesure d'un 7e écran. Correctif proposé à la sonde partagée (il concerne les 5 profils) : relire
+`document.querySelector(".macontent").dataset.maTab` après le clic et, s'il n'a pas changé, nommer la case
+`<écran>⧉menu-tete`. **Rien corrigé ici** : mesure seule.
