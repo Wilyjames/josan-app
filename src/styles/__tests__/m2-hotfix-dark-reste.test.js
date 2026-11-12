@@ -62,8 +62,10 @@ describe("hotfix dark (reste) · chaque surface relevée suit le thème sombre, 
     expect(a).toBeGreaterThan(-1);
     expect(DUNKEL_CSS.slice(a, b).replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/\.lnwb|\.ln-abl|\.lnwv|\.lnp/);
   });
-  it("④ LnPostfach reste au lot smart-f4 : aucune règle .lnp de plus que celles d'avant (lnp-uebergang, lnp-zahl)", () => {
-    const lnp = new Set(regeln.flatMap((r) => r.sels).filter((s) => /\.lnp/.test(s)));
-    expect([...lnp].sort()).toEqual(["[data-theme=dark] .lnp-uebergang", "[data-theme=dark] .lnp-zahl", "[data-theme=dark] .lnp-zahl b"]);
+  it("④ LnPostfach reste au lot smart-f4 : hors de son bloc (« HOTFIX 12.11.2026 (M2) — Leistungsnachweis-Postfach »), aucune règle .lnp de plus que celles d'avant (lnp-uebergang, lnp-zahl)", () => {
+    const f4 = DUNKEL_CSS.indexOf("/* HOTFIX 12.11.2026 (M2) — Leistungsnachweis-Postfach");
+    const ohneF4 = f4 < 0 ? DUNKEL_CSS : DUNKEL_CSS.slice(0, f4);   // le bloc de smart-f4 est le dernier de la feuille
+    const sels = [...ohneF4.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{/g)].flatMap((m) => m[1].split(",").map((s) => s.replace(/\s+/g, " ").trim()));
+    expect([...new Set(sels.filter((s) => /\.lnp/.test(s)))].sort()).toEqual(["[data-theme=dark] .lnp-uebergang", "[data-theme=dark] .lnp-zahl", "[data-theme=dark] .lnp-zahl b"]);
   });
 });

@@ -63,4 +63,20 @@ export const DUNKEL_CSS = `
 [data-theme=dark] .wm-spur.s-T{background:var(--flaeche-hoch);color:var(--tinte)}
 [data-theme=dark] .wa-msg{background:var(--flaeche-tief);color:var(--tx-body)}
 /* ---- fin HOTFIX DARK (reste) ---- */
+/* HOTFIX 12.11.2026 (M2) — Leistungsnachweis-Postfach (Wortlaut 266) et écrans LN : le panneau .lnp et .lnwb gardaient
+   le crème C.paper, les avis et refus leur fond clair ; onglets, compteurs et aides illisibles. Banc : hotfix-dark-lnpostfach-1112. */
+[data-theme=dark] .lnp{background:var(--flaeche);border-color:var(--linie)}
+[data-theme=dark] .lnp-klein{background:transparent}
+[data-theme=dark] .lnp-pruefen,[data-theme=dark] .lnp-v-pdf{background:var(--flaeche-hoch);border-color:var(--linie);color:var(--tx-body)}
+[data-theme=dark] .lnp-label,[data-theme=dark] .lnp-aufgabe,[data-theme=dark] .lnp-referenz{color:var(--tx-muted)}
+[data-theme=dark] .lnp-referenz{border-color:var(--linie)}
+[data-theme=dark] .lnp-warn,[data-theme=dark] .lnwv-warn{background:var(--st-warn-fl);color:var(--st-warn)}
+[data-theme=dark] .lnp-refus,[data-theme=dark] .ln-abl,[data-theme=dark] .lnwb-refus{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+[data-theme=dark] .lnwb{background:var(--flaeche);border-color:var(--linie)}
+[data-theme=dark] .lnwb-tab{background:var(--flaeche-hoch);border-color:var(--linie)}
+[data-theme=dark] .lnwb-zeile{border-top-color:var(--linie)}
+[data-theme=dark] .lnwb-zeile-leer{background:var(--flaeche-tief)}
+[data-theme=dark] .lnwb-kopf h4,[data-theme=dark] .lnwb-gruppe h5,[data-theme=dark] .lnwb-tab>summary{color:var(--tinte)}
+[data-theme=dark] .lnwb-hinweis,[data-theme=dark] .lnwb-leer,[data-theme=dark] .lnwb-label,[data-theme=dark] .lnwb-grund{color:var(--tx-muted)}
+[data-theme=dark] .lnwb-warn{color:var(--st-warn)}
 `;
