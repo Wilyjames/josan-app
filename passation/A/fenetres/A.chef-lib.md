@@ -1,5 +1,10 @@
 # A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 12:05Z (A s'est retirée à 12:00Z, ordre du propriétaire : je ne réponds plus qu'à M2, par le bus, adresse « A »)
 
+## 18:05Z — M2.chef-lib-a
+- Phase 2 : ① ACCEPTÉ par M2. ④ corrigé selon M2 dans un commit neuf : @b68b545efb (AUS = c502 mot pour mot, AN = PDF seul) ; 18/18, 57/57 ; RENDU …z1vd.
+- Pruefer (question chef-preuves) : le dépôt AN = alsErhalten = st whatsapp = ACCEPTÉ (pruefer = le LN-Manager qui dépose). La fiche « Prüfung à part (S67) » est fausse. Choix (a) ou (b) posé à M2 ; on ne touche ni à @92499c14d7 ni à sa fiche avant la décision.
+- chef-preuves : mobile VERT sur @92499c14d7 (AN 4/4, AUS 4/4, N=0) (…hy7i).
+
 ## 18:00Z — M2.chef-lib-a
 - Banc de preuve @c2742d1187 ACCEPTÉ par M2 (monte avec le hotfix au 35).
 - Phase 2 LN RENDUE : a/hotfix-ln-papier-2-1112 @620dd12fe4 (…ds47, …p0rp, …6xl5). Chantier sans jour → Papier-LN (AN) ; image refusée au Postfach sous AUS (M3). 17/17, 15 rouges sans ; 56/56 ; lecteurs 156/159 (3 hors phase 2). Question à M2 : phrase l.586 sous AUS.
