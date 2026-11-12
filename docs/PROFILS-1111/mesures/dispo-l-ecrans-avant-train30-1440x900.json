@@ -1,0 +1,6206 @@
+{
+ "sonde": "dispo-l-ecrans",
+ "etiquette": "avant-train30",
+ "tete": "2a8b95bc09",
+ "taille": "1440x900",
+ "cpu": 1,
+ "rtt_ms": 0,
+ "passages": 5,
+ "compte": "p-rolle-einsatzleiter@bank.test",
+ "tz": "UTC",
+ "etrangeres": 0,
+ "etrangeres_liste": [],
+ "preflights": 145,
+ "console": [],
+ "double_manque": [],
+ "erreurs_passage": [],
+ "demarrage": {
+  "froid_formulaire_ms": {
+   "med": 330,
+   "pire": 425,
+   "n": 5
+  },
+  "fcp_ms": {
+   "med": 128,
+   "pire": 192,
+   "n": 5
+  },
+  "connexion_menu_ms": {
+   "med": 996,
+   "pire": 1088,
+   "n": 5
+  },
+  "connexion_calme_ms": {
+   "med": 1785,
+   "pire": 2034,
+   "n": 5
+  },
+  "lt_n": {
+   "med": 6,
+   "pire": 8,
+   "n": 5
+  },
+  "lt_max": {
+   "med": 89,
+   "pire": 135,
+   "n": 5
+  },
+  "lt_somme": {
+   "med": 447,
+   "pire": 612,
+   "n": 5
+  },
+  "commits": {
+   "med": 17,
+   "pire": 19,
+   "n": 5
+  },
+  "req_n": {
+   "med": 31,
+   "pire": 33,
+   "n": 5
+  },
+  "req_ko": {
+   "med": 8400.8,
+   "pire": 8400.8,
+   "n": 5
+  },
+  "doublons_n": {
+   "med": 2,
+   "pire": 2,
+   "n": 5
+  },
+  "vagues": {
+   "med": 19,
+   "pire": 21,
+   "n": 5
+  },
+  "js_demarrage": {
+   "fichiers": 12,
+   "brut_ko": 7656,
+   "gzip_ko": 2096,
+   "liste": [
+    "geteilt-BZkWoDyw.js 3413/1082 Ko",
+    "stil-DXjXgk0w.js 1765/294 Ko",
+    "App-BpbCQnb-.js 1406/430 Ko",
+    "vendor-start-CWRQJJcH.js 465/133 Ko",
+    "index-B_5Hqodu.js 403/121 Ko",
+    "geteilt-BWm6jtao.css 168/25 Ko",
+    "App-BdM53BRz.css 24/5 Ko",
+    "registerNachfuehrung-CYJyYsGd.js 4/1 Ko",
+    "/boot-wache.js 3/1 Ko",
+    "/fonts/inter.css 3/1 Ko",
+    "liesZeile-Tt3zpDfR.js 2/1 Ko",
+    "rolldown-runtime-DAXXjFlN.js 1/1 Ko"
+   ]
+  },
+  "js_connexion": {
+   "fichiers": 8,
+   "brut_ko": 1381,
+   "gzip_ko": 406,
+   "liste": [
+    "geteilt-spaet-5RcDsRd7.js 1300/376 Ko",
+    "vendor-CHZwzTl8.js 54/20 Ko",
+    "geteilt-spaet-BgDouVnp.css 10/2 Ko",
+    "planFolger-CsOjvkMw.js 9/4 Ko",
+    "ZentraleBand-FSKGdYBL.js 3/1 Ko",
+    "DispoTeamLeiste-Dl4dzpln.js 2/1 Ko",
+    "faulVorladen-BdCstkfy.js 2/1 Ko",
+    "ZentraleBand-VmuAzEfr.css 1/0 Ko"
+   ]
+  },
+  "req": {
+   "n": 31,
+   "ko": 8400.8,
+   "db_ms": 470,
+   "doublons_n": 2,
+   "doublons": [
+    {
+     "n": 3,
+     "sig": "GET app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null"
+    }
+   ],
+   "erreurs": [],
+   "liste": [
+    "POST token 638o",
+    "GET rechte_katalog 10259o",
+    "GET role_permissions 50191o",
+    "GET role_permissions 61492o",
+    "GET profiles 137o",
+    "GET app_state [(app:demoglobal,plan:index)] 562o",
+    "GET plan_wochen 1526o",
+    "GET app_config [(read_from,kv_spiegel,kollision_spur,schreib_quittung)] 406o",
+    "GET app_state [(state:antraege,state:hinweise,state:conf,state:conf2,state:] 82285o",
+    "GET app_state [(plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week] 94067o",
+    "POST rpc/plan_wochen_lesen 71951o",
+    "GET app_state [(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdate] 2o",
+    "POST rpc/app_state_eigen_viele_lesen [state:antraege+state:conf2+state:dispoprofiles+state:durchfu] 3496o",
+    "POST rpc/app_state_eigen_viele_lesen [app:stammdaten] 2750o",
+    "GET app_state [state:dokumente] 56o",
+    "GET app_state [(state:unterkunft,state:unterkunft_zuordnungen,state:unterku] 972o",
+    "GET app_state [(foto:d:p-rolle-einsatzleiter@bank.test)] 2o",
+    "POST rpc/dispo_gruppe_seit_lesen 1950o",
+    "GET app_state [(state:brett,state:brettack,state:anschlaege,state:anschlag_] 1002o",
+    "POST rpc/kv_tabellen_lesen [state:ketten+state:projekte] 191o",
+    "POST rpc/app_state_eigen_viele_lesen [state:unterkunft+state:fahrgemeinschaften+state:fahrgemeinsc] 337o",
+    "POST rpc/dokumente_offene_pflicht_zaehlen 57o",
+    "GET app_state [(state:verwaltung,state:hinweise)] 161o",
+    "POST rpc/app_state_eigen_viele_lesen [state:verwaltung] 25o",
+    "GET app_state [state:eventlog] 2o",
+    "POST rpc/app_state_praefix_lesen 2o",
+    "GET app_state [(state:anwesen,state:antraege)] 200o",
+    "POST rpc/app_state_eigen_viele_lesen [state:antraege] 1193o",
+    "GET app_state [state:dokumente] 56o",
+    "POST rpc/dokumente_koepfe_stand_seit 8216370o",
+    "GET app_state [state:dokumente] 56o"
+   ]
+  }
+ },
+ "rechargement": {
+  "menu_ms": {
+   "med": 766,
+   "pire": 910,
+   "n": 5
+  },
+  "calme_ms": {
+   "med": 1237,
+   "pire": 1382,
+   "n": 5
+  },
+  "lt_max": {
+   "med": 141,
+   "pire": 179,
+   "n": 5
+  },
+  "lt_somme": {
+   "med": 270,
+   "pire": 295,
+   "n": 5
+  },
+  "req_n": {
+   "med": 28,
+   "pire": 30,
+   "n": 5
+  },
+  "req_ko": {
+   "med": 376.3,
+   "pire": 376.3,
+   "n": 5
+  },
+  "doublons_n": {
+   "med": 1,
+   "pire": 1,
+   "n": 5
+  },
+  "vagues": {
+   "med": 14,
+   "pire": 17,
+   "n": 5
+  },
+  "js": {
+   "fichiers": 2,
+   "brut_ko": 5,
+   "gzip_ko": 3,
+   "liste": [
+    "/boot-wache.js 3/1 Ko",
+    "/fonts/inter.css 3/1 Ko"
+   ]
+  },
+  "req": {
+   "n": 28,
+   "ko": 376.3,
+   "db_ms": 374,
+   "doublons_n": 1,
+   "doublons": [
+    {
+     "n": 2,
+     "sig": "GET app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null"
+    }
+   ],
+   "erreurs": []
+  }
+ },
+ "ecrans": {
+  "froid:Assistenz": {
+   "utilisable_ms": {
+    "med": 67,
+    "pire": 125,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 75,
+    "pire": 125,
+    "n": 3
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 2,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 748,
+    "pire": 748,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Josan-Assistent": {
+   "utilisable_ms": {
+    "med": 337,
+    "pire": 342,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 13,
+    "pire": 14,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1546,
+    "pire": 1546,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 304,
+    "pire": 304,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 70,
+    "pire": 70,
+    "n": 5
+   },
+   "chunks": [
+    "AssistentFrage-djpfTCcg.js 283/64 Ko",
+    "KatalogSchirm-C-bhAnO-.js 21/6 Ko"
+   ],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Koordination": {
+   "utilisable_ms": {
+    "med": 317,
+    "pire": 336,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 14,
+    "pire": 17,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 7,
+    "pire": 7,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 623,
+    "pire": 623,
+    "n": 5
+   },
+   "champs": {
+    "med": 6,
+    "pire": 6,
+    "n": 5
+   },
+   "req_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 51,
+    "pire": 51,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 13,
+    "pire": 13,
+    "n": 5
+   },
+   "chunks": [
+    "TeamleiterBereich-GCzFHq4O.js 51/13 Ko"
+   ],
+   "req": {
+    "n": 1,
+    "ko": 0,
+    "db_ms": 2,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:koordination] 2o"
+    ]
+   }
+  },
+  "froid:Cockpit": {
+   "utilisable_ms": {
+    "med": 109,
+    "pire": 142,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 29,
+    "pire": 34,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 728,
+    "pire": 728,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 1.3,
+    "pire": 1.3,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 3,
+    "ko": 1.3,
+    "db_ms": 11,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [(state:statistik,state:tankbelegzuordnung,state:unterkunft,s] 2o",
+     "GET app_state [state:lohnkonfig] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:tankbelegzuordnung+state:unterkunft+state:antraege+sta] 1364o"
+    ]
+   }
+  },
+  "froid:Controlling": {
+   "utilisable_ms": {
+    "med": 130,
+    "pire": 135,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 13,
+    "pire": 15,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 626,
+    "pire": 626,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 350,
+    "pire": 350,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 108,
+    "pire": 108,
+    "n": 5
+   },
+   "chunks": [
+    "TeamChat-fO7DqMJC.js 213/65 Ko",
+    "LageMitarbeiter-DtqS5qqY.js 34/10 Ko",
+    "DurchfuehrungBoard-B3qMAxoj.js 20/6 Ko",
+    "DossierSchirm-adOEB2kp.js 20/6 Ko",
+    "AssistentPanel-Di2IbPCz.js 18/6 Ko",
+    "VertragsWochenstunden-B8MDepbC.js 12/4 Ko",
+    "LagerAbgleich-BQ9O6-In.js 9/3 Ko",
+    "ImportVorschau-DDEJmYTI.js 8/3 Ko"
+   ],
+   "req": {
+    "n": 2,
+    "ko": 0,
+    "db_ms": 5,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:monatsabschluss] 2o",
+     "POST rpc/app_state_eigen_lesen [state:monatsabschluss] 4o"
+    ]
+   }
+  },
+  "froid:Disposition": {
+   "utilisable_ms": {
+    "med": 412,
+    "pire": 453,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 10,
+    "pire": 13,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 10,
+    "pire": 10,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 946,
+    "pire": 946,
+    "n": 5
+   },
+   "champs": {
+    "med": 11,
+    "pire": 11,
+    "n": 5
+   },
+   "req_n": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 1.4,
+    "pire": 1.4,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 52,
+    "pire": 401,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 15,
+    "pire": 123,
+    "n": 5
+   },
+   "chunks": [
+    "BaustellenPostfach-BY6WhcuZ.js 52/15 Ko"
+   ],
+   "req": {
+    "n": 4,
+    "ko": 1.4,
+    "db_ms": 11,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:dokumente] 56o",
+     "GET app_state [(state:ln_postfach,state:dokumentregister_zeiger,state:tankb] 1223o",
+     "GET app_state [state:rechnungzuordnung] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:dokumentregister_zeiger+state:tankbelegzuordnung+state] 167o"
+    ]
+   }
+  },
+  "froid:Wochen-Übersicht": {
+   "utilisable_ms": {
+    "med": 31,
+    "pire": 34,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 31,
+    "pire": 34,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 970,
+    "pire": 970,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Wochenbilanz": {
+   "utilisable_ms": {
+    "med": 22,
+    "pire": 28,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 22,
+    "pire": 28,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 820,
+    "pire": 820,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 2,
+    "ko": 0,
+    "db_ms": 5,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:verwaltung] 2o",
+     "POST rpc/app_state_eigen_lesen [state:verwaltung] 4o"
+    ]
+   }
+  },
+  "froid:Baustellen-Postfach3": {
+   "utilisable_ms": {
+    "med": 46,
+    "pire": 51,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 46,
+    "pire": 51,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 1,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 52,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 52,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 5,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 946,
+    "pire": 946,
+    "n": 5
+   },
+   "champs": {
+    "med": 11,
+    "pire": 11,
+    "n": 5
+   },
+   "req_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 1,
+    "ko": 0,
+    "db_ms": 5,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:baustellenfotos_papierkorb] 2o"
+    ]
+   }
+  },
+  "froid:Datencenter": {
+   "utilisable_ms": {
+    "med": 352,
+    "pire": 378,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 11,
+    "pire": 14,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 7,
+    "pire": 7,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 653,
+    "pire": 653,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 100,
+    "pire": 100,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 28,
+    "pire": 28,
+    "n": 5
+   },
+   "chunks": [
+    "DatencenterView-BreBk7FQ.js 100/28 Ko"
+   ],
+   "req": {
+    "n": 3,
+    "ko": 3,
+    "db_ms": 16,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [(state:datencenter,state:baustelle_delete_audit,state:dokume] 1647o",
+     "GET app_state [state:dokumente] 56o",
+     "POST rpc/app_state_eigen_viele_lesen [state:dokumentregister+state:dokumentregister_zeiger+state:m] 1411o"
+    ]
+   }
+  },
+  "froid:Notation & Stellungnahme": {
+   "utilisable_ms": {
+    "med": 304,
+    "pire": 304,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 9,
+    "pire": 11,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 608,
+    "pire": 608,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 29,
+    "pire": 29,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 7,
+    "pire": 7,
+    "n": 5
+   },
+   "chunks": [
+    "StellungnahmeBereich-DCCP6GT0.js 29/7 Ko"
+   ],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Material": {
+   "utilisable_ms": {
+    "med": 53,
+    "pire": 76,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 28,
+    "pire": 46,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 6,
+    "pire": 6,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 666,
+    "pire": 666,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 31,
+    "pire": 31,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 9,
+    "pire": 9,
+    "n": 5
+   },
+   "chunks": [
+    "MaterialModulKopf-CShOwknP.js 30/8 Ko",
+    "MaterialAusgabeRueckgabe-Djp_cEcn.js 2/1 Ko"
+   ],
+   "req": {
+    "n": 2,
+    "ko": 0,
+    "db_ms": 5,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:monatsabschluss] 2o",
+     "POST rpc/app_state_eigen_lesen [state:monatsabschluss] 4o"
+    ]
+   }
+  },
+  "froid:Material-QR": {
+   "utilisable_ms": {
+    "med": 305,
+    "pire": 306,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 11,
+    "pire": 14,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 7,
+    "pire": 7,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 936,
+    "pire": 936,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 112,
+    "pire": 112,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 30,
+    "pire": 30,
+    "n": 5
+   },
+   "chunks": [
+    "MaterialVerfolgung-_3b42KbM.js 112/30 Ko"
+   ],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Kommunikation": {
+   "utilisable_ms": {
+    "med": 39,
+    "pire": 41,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 39,
+    "pire": 41,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 760,
+    "pire": 760,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:WhatsApp": {
+   "utilisable_ms": {
+    "med": 169,
+    "pire": 187,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 49,
+    "pire": 56,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 1,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 56,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 56,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 660,
+    "pire": 660,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Bestätigungen5": {
+   "utilisable_ms": {
+    "med": 19,
+    "pire": 25,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 19,
+    "pire": 25,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 760,
+    "pire": 760,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Durchführung": {
+   "utilisable_ms": {
+    "med": 484,
+    "pire": 486,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 14,
+    "pire": 17,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 133,
+    "pire": 139,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 133,
+    "pire": 139,
+    "n": 5
+   },
+   "commits": {
+    "med": 8,
+    "pire": 8,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 901,
+    "pire": 901,
+    "n": 5
+   },
+   "champs": {
+    "med": 16,
+    "pire": 16,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0.1,
+    "pire": 0.1,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 2,
+    "ko": 0.1,
+    "db_ms": 4,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [(state:durchfuehrung,state:lnklaerung,state:elkontrolle,stat] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:durchfuehrung+state:lnklaerung+state:monatsabschluss] 81o"
+    ]
+   }
+  },
+  "froid:Anträge2": {
+   "utilisable_ms": {
+    "med": 595,
+    "pire": 765,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 29,
+    "pire": 31,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 1,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 229,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 229,
+    "n": 5
+   },
+   "commits": {
+    "med": 10,
+    "pire": 12,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 729,
+    "pire": 729,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 1.2,
+    "pire": 1.2,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 20,
+    "pire": 20,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 6,
+    "pire": 6,
+    "n": 5
+   },
+   "chunks": [
+    "SonstigeAntraegeBereich-BAFBgAbR.js 20/6 Ko"
+   ],
+   "req": {
+    "n": 5,
+    "ko": 1.2,
+    "db_ms": 12,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [(state:buero,state:nachfassen)] 2o",
+     "GET app_state [state:sonstige_antraege] 2o",
+     "POST rpc/app_state_eigen_lesen [state:sonstige_antraege] 4o",
+     "POST rpc/app_state_eigen_lesen [state:antraege] 1174o",
+     "POST rpc/ma_status_lesen 2o"
+    ]
+   }
+  },
+  "froid:Abwesenheiten": {
+   "utilisable_ms": {
+    "med": 304,
+    "pire": 306,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 11,
+    "pire": 18,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 5,
+    "pire": 6,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 651,
+    "pire": 651,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 17,
+    "pire": 17,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 6,
+    "pire": 6,
+    "n": 5
+   },
+   "chunks": [
+    "AbwesenheitenView-D_bMwtSI.js 17/6 Ko"
+   ],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Meine Aufgaben": {
+   "utilisable_ms": {
+    "med": 322,
+    "pire": 344,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 12,
+    "pire": 14,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 6,
+    "pire": 7,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 793,
+    "pire": 793,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 17,
+    "pire": 17,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "chunks": [
+    "AufgabeSchirm-CiDP_NZF.js 17/5 Ko"
+   ],
+   "req": {
+    "n": 2,
+    "ko": 0,
+    "db_ms": 3,
+    "doublons_n": 1,
+    "doublons": [
+     {
+      "n": 2,
+      "sig": "GET app_state?select=value,version,updated_at&key=eq.state:koordination"
+     }
+    ],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:koordination] 2o",
+     "GET app_state [state:koordination] 2o"
+    ]
+   }
+  },
+  "froid:Unterkunft": {
+   "utilisable_ms": {
+    "med": 354,
+    "pire": 361,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 9,
+    "pire": 12,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 9,
+    "pire": 9,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1297,
+    "pire": 1297,
+    "n": 5
+   },
+   "champs": {
+    "med": 72,
+    "pire": 72,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 154,
+    "pire": 154,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 39,
+    "pire": 39,
+    "n": 5
+   },
+   "chunks": [
+    "UnterkunftBereich-uDvRgFEl.js 154/39 Ko"
+   ],
+   "req": {
+    "n": 2,
+    "ko": 0,
+    "db_ms": 3,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [(state:unterkunft_zahlungen,state:unterkunft:elmarke)] 2o",
+     "GET app_state [state:lehren] 2o"
+    ]
+   }
+  },
+  "froid:Fahrgemeinschaften": {
+   "utilisable_ms": {
+    "med": 333,
+    "pire": 335,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 12,
+    "pire": 16,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 6,
+    "pire": 7,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 644,
+    "pire": 644,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0.1,
+    "pire": 0.1,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 65,
+    "pire": 65,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 17,
+    "pire": 17,
+    "n": 5
+   },
+   "chunks": [
+    "FahrgemeinschaftBereich-Cx_5gnhJ.js 65/17 Ko"
+   ],
+   "req": {
+    "n": 2,
+    "ko": 0.1,
+    "db_ms": 6,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [(state:fahrgemeinschaft_papierkorb,state:fahrgemeinschaft_re] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:fahrgemeinschaft_probleme+state:fuelreq] 61o"
+    ]
+   }
+  },
+  "froid:Fuhrpark": {
+   "utilisable_ms": {
+    "med": 305,
+    "pire": 306,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 11,
+    "pire": 14,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 5,
+    "pire": 6,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 638,
+    "pire": 638,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 102,
+    "pire": 102,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 25,
+    "pire": 25,
+    "n": 5
+   },
+   "chunks": [
+    "FuhrparkBereich-CGKFvgH6.js 102/25 Ko"
+   ],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Auto ↔ Mitarbeiter": {
+   "utilisable_ms": {
+    "med": 16,
+    "pire": 20,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 16,
+    "pire": 20,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 710,
+    "pire": 710,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Übergabe-Protokolle": {
+   "utilisable_ms": {
+    "med": 12,
+    "pire": 17,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 12,
+    "pire": 17,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 623,
+    "pire": 623,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Fahrzeugpostfach": {
+   "utilisable_ms": {
+    "med": 11,
+    "pire": 16,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 11,
+    "pire": 16,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 623,
+    "pire": 623,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Führerscheine": {
+   "utilisable_ms": {
+    "med": 12,
+    "pire": 19,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 12,
+    "pire": 19,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 6,
+    "pire": 6,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 692,
+    "pire": 692,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:ADAC": {
+   "utilisable_ms": {
+    "med": 15,
+    "pire": 19,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 15,
+    "pire": 19,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 621,
+    "pire": 621,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:TÜV & Wartung": {
+   "utilisable_ms": {
+    "med": 15,
+    "pire": 18,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 15,
+    "pire": 18,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 646,
+    "pire": 646,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Ereignisse": {
+   "utilisable_ms": {
+    "med": 16,
+    "pire": 24,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 16,
+    "pire": 24,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 631,
+    "pire": 631,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "froid:Fahrten je Fahrzeug": {
+   "utilisable_ms": {
+    "med": 21,
+    "pire": 26,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 21,
+    "pire": 26,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 649,
+    "pire": 649,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0.1,
+    "pire": 0.1,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 1,
+    "ko": 0.1,
+    "db_ms": 5,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "POST rpc/kv_tabellen_lesen [state:fuelreq] 104o"
+    ]
+   }
+  },
+  "froid:Verwaltung & System": {
+   "utilisable_ms": {
+    "med": 136,
+    "pire": 256,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 28,
+    "pire": 40,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 51,
+    "pire": 72,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 51,
+    "pire": 72,
+    "n": 5
+   },
+   "commits": {
+    "med": 5,
+    "pire": 7,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1411,
+    "pire": 1411,
+    "n": 5
+   },
+   "champs": {
+    "med": 164,
+    "pire": 164,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0.1,
+    "pire": 0.1,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 22,
+    "pire": 22,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 7,
+    "pire": 7,
+    "n": 5
+   },
+   "chunks": [
+    "FunktionsListe-DGjyca2R.js 11/3 Ko",
+    "KundenStammdaten-1_dSLUWe.js 10/3 Ko"
+   ],
+   "req": {
+    "n": 2,
+    "ko": 0.1,
+    "db_ms": 6,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [(state:verwaltung,state:personalakte,state:fuelreq)] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:verwaltung+state:personalakte+state:fuelreq] 72o"
+    ]
+   }
+  },
+  "froid:Qualitätsmanagement": {
+   "utilisable_ms": {
+    "med": 306,
+    "pire": 314,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 11,
+    "pire": 22,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 5,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 537,
+    "pire": 537,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 25,
+    "pire": 25,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 6,
+    "pire": 6,
+    "n": 5
+   },
+   "chunks": [
+    "NkRegister-CuC5Awu5.js 25/6 Ko"
+   ],
+   "req": {
+    "n": 2,
+    "ko": 0,
+    "db_ms": 4,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:nichtkonformitaeten] 2o",
+     "POST rpc/app_state_eigen_lesen [state:nichtkonformitaeten] 4o"
+    ]
+   }
+  },
+  "froid:Protokoll & Archiv": {
+   "utilisable_ms": {
+    "med": 305,
+    "pire": 307,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 7,
+    "pire": 8,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 5,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 589,
+    "pire": 589,
+    "n": 5
+   },
+   "champs": {
+    "med": 6,
+    "pire": 6,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 2,
+    "ko": 0,
+    "db_ms": 6,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:dokumentationen] 2o",
+     "POST rpc/app_state_eigen_lesen [state:dokumentationen] 4o"
+    ]
+   }
+  },
+  "froid:Mein Konto": {
+   "utilisable_ms": {
+    "med": 27,
+    "pire": 54,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 21,
+    "pire": 34,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 2,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 613,
+    "pire": 613,
+    "n": 5
+   },
+   "champs": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 1,
+    "ko": 0,
+    "db_ms": 3,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "POST rpc/push_abdeckung 49o"
+    ]
+   }
+  },
+  "chaud:Assistenz": {
+   "utilisable_ms": {
+    "med": 18,
+    "pire": 38,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 18,
+    "pire": 38,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 2,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 768,
+    "pire": 768,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0.2,
+    "pire": 0.2,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 1,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 2,
+    "ko": 0.2,
+    "db_ms": 7,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:koordination] 2o",
+     "POST rpc/kv_tabellen_lesen [state:ketten+state:projekte] 191o"
+    ]
+   }
+  },
+  "chaud:Josan-Assistent": {
+   "utilisable_ms": {
+    "med": 43,
+    "pire": 51,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 43,
+    "pire": 51,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 1,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 51,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 51,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1564,
+    "pire": 1564,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:Koordination": {
+   "utilisable_ms": {
+    "med": 24,
+    "pire": 28,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 24,
+    "pire": 28,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 640,
+    "pire": 640,
+    "n": 5
+   },
+   "champs": {
+    "med": 6,
+    "pire": 6,
+    "n": 5
+   },
+   "req_n": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0.1,
+    "pire": 0.1,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 3,
+    "ko": 0.1,
+    "db_ms": 9,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:conf] 56o",
+     "GET app_state [(state:warueck,state:planungsfaelle,state:erinner,state:koor] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:conf2] 20o"
+    ]
+   }
+  },
+  "chaud:Cockpit": {
+   "utilisable_ms": {
+    "med": 142,
+    "pire": 318,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 44,
+    "pire": 98,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 1,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 98,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 98,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 5,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 745,
+    "pire": 745,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 4.1,
+    "pire": 4.1,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 5,
+    "ko": 4.1,
+    "db_ms": 22,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [(state:statistik,state:tankbelegzuordnung,state:unterkunft,s] 2o",
+     "GET app_state [state:lohnkonfig] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:tankbelegzuordnung+state:unterkunft+state:antraege+sta] 4157o",
+     "GET app_state [state:verwaltung] 2o",
+     "POST rpc/app_state_eigen_lesen [state:verwaltung] 4o"
+    ]
+   }
+  },
+  "chaud:Controlling": {
+   "utilisable_ms": {
+    "med": 9,
+    "pire": 13,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 9,
+    "pire": 13,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 2,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 643,
+    "pire": 643,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 2,
+    "ko": 0,
+    "db_ms": 4,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:monatsabschluss] 2o",
+     "POST rpc/app_state_eigen_lesen [state:monatsabschluss] 4o"
+    ]
+   }
+  },
+  "chaud:Disposition": {
+   "utilisable_ms": {
+    "med": 53,
+    "pire": 62,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 53,
+    "pire": 62,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 53,
+    "pire": 62,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 53,
+    "pire": 62,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 5,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 962,
+    "pire": 962,
+    "n": 5
+   },
+   "champs": {
+    "med": 11,
+    "pire": 11,
+    "n": 5
+   },
+   "req_n": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 1.5,
+    "pire": 1.5,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 4,
+    "ko": 1.5,
+    "db_ms": 12,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:dokumente] 56o",
+     "GET app_state [(state:ln_postfach,state:dokumentregister_zeiger,state:tankb] 1223o",
+     "GET app_state [state:rechnungzuordnung] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:dokumentregister_zeiger+state:tankbelegzuordnung+state] 215o"
+    ]
+   }
+  },
+  "chaud:Wochen-Übersicht": {
+   "utilisable_ms": {
+    "med": 20,
+    "pire": 30,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 20,
+    "pire": 30,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 2,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 986,
+    "pire": 986,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:Wochenbilanz": {
+   "utilisable_ms": {
+    "med": 16,
+    "pire": 19,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 16,
+    "pire": 19,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 5,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 836,
+    "pire": 836,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 2,
+    "ko": 0,
+    "db_ms": 5,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:verwaltung] 2o",
+     "POST rpc/app_state_eigen_lesen [state:verwaltung] 4o"
+    ]
+   }
+  },
+  "chaud:Baustellen-Postfach3": {
+   "utilisable_ms": {
+    "med": 36,
+    "pire": 57,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 36,
+    "pire": 57,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 1,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 57,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 57,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 7,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 962,
+    "pire": 962,
+    "n": 5
+   },
+   "champs": {
+    "med": 11,
+    "pire": 11,
+    "n": 5
+   },
+   "req_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 1,
+    "ko": 0,
+    "db_ms": 2,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:baustellenfotos_papierkorb] 2o"
+    ]
+   }
+  },
+  "chaud:Datencenter": {
+   "utilisable_ms": {
+    "med": 23,
+    "pire": 28,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 23,
+    "pire": 28,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 668,
+    "pire": 668,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 3,
+    "ko": 3,
+    "db_ms": 24,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [(state:datencenter,state:baustelle_delete_audit,state:dokume] 1647o",
+     "GET app_state [state:dokumente] 56o",
+     "POST rpc/app_state_eigen_viele_lesen [state:dokumentregister+state:dokumentregister_zeiger+state:m] 1411o"
+    ]
+   }
+  },
+  "chaud:Notation & Stellungnahme": {
+   "utilisable_ms": {
+    "med": 17,
+    "pire": 22,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 17,
+    "pire": 22,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 622,
+    "pire": 622,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 2,
+    "ko": 0,
+    "db_ms": 5,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:notation] 2o",
+     "POST rpc/app_state_eigen_lesen [state:notation] 4o"
+    ]
+   }
+  },
+  "chaud:Material": {
+   "utilisable_ms": {
+    "med": 21,
+    "pire": 29,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 21,
+    "pire": 29,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 7,
+    "pire": 7,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 677,
+    "pire": 677,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 2,
+    "ko": 0,
+    "db_ms": 8,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:monatsabschluss] 2o",
+     "POST rpc/app_state_eigen_lesen [state:monatsabschluss] 4o"
+    ]
+   }
+  },
+  "chaud:Material-QR": {
+   "utilisable_ms": {
+    "med": 23,
+    "pire": 27,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 23,
+    "pire": 27,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 946,
+    "pire": 946,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:Kommunikation": {
+   "utilisable_ms": {
+    "med": 24,
+    "pire": 28,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 24,
+    "pire": 28,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 5,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 770,
+    "pire": 770,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:WhatsApp": {
+   "utilisable_ms": {
+    "med": 170,
+    "pire": 190,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 32,
+    "pire": 34,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 670,
+    "pire": 670,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:Bestätigungen5": {
+   "utilisable_ms": {
+    "med": 22,
+    "pire": 25,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 22,
+    "pire": 25,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 770,
+    "pire": 770,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:Durchführung": {
+   "utilisable_ms": {
+    "med": 25,
+    "pire": 31,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 25,
+    "pire": 31,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 5,
+    "pire": 6,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 910,
+    "pire": 910,
+    "n": 5
+   },
+   "champs": {
+    "med": 16,
+    "pire": 16,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0.1,
+    "pire": 0.1,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 2,
+    "ko": 0.1,
+    "db_ms": 5,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [(state:durchfuehrung,state:lnklaerung,state:monatsabschluss,] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:durchfuehrung+state:lnklaerung+state:monatsabschluss] 81o"
+    ]
+   }
+  },
+  "chaud:Anträge2": {
+   "utilisable_ms": {
+    "med": 250,
+    "pire": 270,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 27,
+    "pire": 30,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 6,
+    "pire": 6,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 737,
+    "pire": 737,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 1.2,
+    "pire": 1.2,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 3,
+    "ko": 1.2,
+    "db_ms": 11,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "POST rpc/ma_status_lesen 2o",
+     "GET app_state [(state:buero,state:nachfassen,state:antraege,state:sonstige_] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:antraege+state:sonstige_antraege] 1224o"
+    ]
+   }
+  },
+  "chaud:Abwesenheiten": {
+   "utilisable_ms": {
+    "med": 19,
+    "pire": 21,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 19,
+    "pire": 21,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 5,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 658,
+    "pire": 658,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:Meine Aufgaben": {
+   "utilisable_ms": {
+    "med": 29,
+    "pire": 32,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 29,
+    "pire": 32,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 799,
+    "pire": 799,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 1,
+    "ko": 0,
+    "db_ms": 3,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:koordination] 2o"
+    ]
+   }
+  },
+  "chaud:Unterkunft": {
+   "utilisable_ms": {
+    "med": 43,
+    "pire": 48,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 43,
+    "pire": 48,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1302,
+    "pire": 1302,
+    "n": 5
+   },
+   "champs": {
+    "med": 72,
+    "pire": 72,
+    "n": 5
+   },
+   "req_n": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0.7,
+    "pire": 0.7,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 5,
+    "ko": 0.7,
+    "db_ms": 14,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [(state:lehren,state:unterkunft_entscheidungen,state:unterkun] 513o",
+     "GET app_state [state:fuhrpark] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:fahrgemeinschaften+state:fahrgemeinschaft_vorschlaege] 75o",
+     "POST rpc/app_state_eigen_lesen [state:fuhrpark] 4o",
+     "POST rpc/kv_tabellen_lesen [state:fuelreq] 104o"
+    ]
+   }
+  },
+  "chaud:Fahrgemeinschaften": {
+   "utilisable_ms": {
+    "med": 25,
+    "pire": 29,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 25,
+    "pire": 29,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 2,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 648,
+    "pire": 648,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0.1,
+    "pire": 0.1,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 2,
+    "ko": 0.1,
+    "db_ms": 5,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [(state:fahrgemeinschaft_papierkorb,state:fahrgemeinschaft_re] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:fahrgemeinschaft_probleme+state:fuelreq] 61o"
+    ]
+   }
+  },
+  "chaud:Fuhrpark": {
+   "utilisable_ms": {
+    "med": 15,
+    "pire": 20,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 15,
+    "pire": 20,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 641,
+    "pire": 641,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:Auto ↔ Mitarbeiter": {
+   "utilisable_ms": {
+    "med": 14,
+    "pire": 16,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 14,
+    "pire": 16,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 713,
+    "pire": 713,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:Übergabe-Protokolle": {
+   "utilisable_ms": {
+    "med": 12,
+    "pire": 12,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 12,
+    "pire": 12,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 9,
+    "pire": 10,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 626,
+    "pire": 626,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:Fahrzeugpostfach": {
+   "utilisable_ms": {
+    "med": 11,
+    "pire": 12,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 11,
+    "pire": 12,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 626,
+    "pire": 626,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:Führerscheine": {
+   "utilisable_ms": {
+    "med": 13,
+    "pire": 23,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 13,
+    "pire": 23,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 695,
+    "pire": 695,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:ADAC": {
+   "utilisable_ms": {
+    "med": 11,
+    "pire": 12,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 11,
+    "pire": 12,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 624,
+    "pire": 624,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:TÜV & Wartung": {
+   "utilisable_ms": {
+    "med": 11,
+    "pire": 16,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 11,
+    "pire": 16,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 649,
+    "pire": 649,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:Ereignisse": {
+   "utilisable_ms": {
+    "med": 15,
+    "pire": 17,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 15,
+    "pire": 17,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 634,
+    "pire": 634,
+    "n": 5
+   },
+   "champs": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": []
+   }
+  },
+  "chaud:Fahrten je Fahrzeug": {
+   "utilisable_ms": {
+    "med": 23,
+    "pire": 26,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 23,
+    "pire": 26,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 4,
+    "pire": 5,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 652,
+    "pire": 652,
+    "n": 5
+   },
+   "champs": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0.1,
+    "pire": 0.1,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 1,
+    "ko": 0.1,
+    "db_ms": 4,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "POST rpc/kv_tabellen_lesen [state:fuelreq] 104o"
+    ]
+   }
+  },
+  "chaud:Verwaltung & System": {
+   "utilisable_ms": {
+    "med": 21,
+    "pire": 71,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 21,
+    "pire": 22,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 1,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 51,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 51,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1412,
+    "pire": 1412,
+    "n": 5
+   },
+   "champs": {
+    "med": 164,
+    "pire": 164,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0.1,
+    "pire": 0.1,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 2,
+    "ko": 0.1,
+    "db_ms": 5,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [(state:verwaltung,state:personalakte,state:fuelreq)] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:verwaltung+state:personalakte+state:fuelreq] 72o"
+    ]
+   }
+  },
+  "chaud:Qualitätsmanagement": {
+   "utilisable_ms": {
+    "med": 10,
+    "pire": 10,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 10,
+    "pire": 10,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 2,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 537,
+    "pire": 537,
+    "n": 5
+   },
+   "champs": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 2,
+    "ko": 0,
+    "db_ms": 4,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:nichtkonformitaeten] 2o",
+     "POST rpc/app_state_eigen_lesen [state:nichtkonformitaeten] 4o"
+    ]
+   }
+  },
+  "chaud:Protokoll & Archiv": {
+   "utilisable_ms": {
+    "med": 5,
+    "pire": 12,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 5,
+    "pire": 12,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 589,
+    "pire": 589,
+    "n": 5
+   },
+   "champs": {
+    "med": 6,
+    "pire": 6,
+    "n": 5
+   },
+   "req_n": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 2,
+    "ko": 0,
+    "db_ms": 4,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "GET app_state [state:dokumentationen] 2o",
+     "POST rpc/app_state_eigen_lesen [state:dokumentationen] 4o"
+    ]
+   }
+  },
+  "chaud:Mein Konto": {
+   "utilisable_ms": {
+    "med": 22,
+    "pire": 25,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 15,
+    "pire": 16,
+    "n": 5
+   },
+   "coupe": 0,
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "commits": {
+    "med": 2,
+    "pire": 3,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 613,
+    "pire": 613,
+    "n": 5
+   },
+   "champs": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "js_brut_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "js_gzip_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "chunks": [],
+   "req": {
+    "n": 1,
+    "ko": 0,
+    "db_ms": 3,
+    "doublons_n": 0,
+    "doublons": [],
+    "erreurs": [],
+    "liste": [
+     "POST rpc/push_abdeckung 49o"
+    ]
+   }
+  }
+ }
+}

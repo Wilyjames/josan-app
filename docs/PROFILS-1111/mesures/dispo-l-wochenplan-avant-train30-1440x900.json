@@ -1,0 +1,1263 @@
+{
+ "sonde": "dispo-l-wochenplan",
+ "etiquette": "avant-train30",
+ "tete": "2a8b95bc09",
+ "taille": "1440x900",
+ "cpu": 1,
+ "passages": 5,
+ "etrangeres": 0,
+ "console": [],
+ "erreurs_passage": [],
+ "gestes": {
+  "ouverture froid": {
+   "utilisable_ms": {
+    "med": 795,
+    "pire": 840,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 90,
+    "pire": 127,
+    "n": 5
+   },
+   "coupe": 0,
+   "commits": {
+    "med": 10,
+    "pire": 11,
+    "n": 5
+   },
+   "rendus": {
+    "med": 1066,
+    "pire": 1177,
+    "n": 5
+   },
+   "lt_n": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 177,
+    "pire": 206,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 577,
+    "pire": 610,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1130,
+    "pire": 1156,
+    "n": 5
+   },
+   "champs": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_n": {
+    "med": 9,
+    "pire": 9,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0.6,
+    "pire": 0.7,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 1,
+    "n": 5
+   },
+   "vagues": {
+    "med": 7,
+    "pire": 8,
+    "n": 5
+   },
+   "req": {
+    "n": 9,
+    "ko": 0.5,
+    "db_ms": 31,
+    "erreurs": [],
+    "doublons_n": 1,
+    "doublons": [
+     {
+      "n": 2,
+      "sig": "GET app_state?select=value,version,updated_at&key=eq.plan:praesenz:09.11-15.11.26"
+     }
+    ],
+    "liste": [
+     "POST rpc/app_state_praefix_marken 2o",
+     "GET app_state [(state:bareme,state:steuerfaelle,state:unterkunft:elmarke,st] 2o",
+     "GET app_state [plan:praesenz:09.11-15.11.26] 213o",
+     "GET app_state [(state:planungsfaelle,state:conf2)] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:monatsabschluss] 30o",
+     "POST rpc/app_state_eigen_viele_lesen [state:conf2] 20o",
+     "GET app_state [plan:praesenz:09.11-15.11.26] 213o",
+     "GET app_state [state:monatsabschluss] 2o",
+     "POST rpc/app_state_eigen_lesen [state:monatsabschluss] 4o"
+    ]
+   }
+  },
+  "ouverture chaud": {
+   "utilisable_ms": {
+    "med": 40,
+    "pire": 65,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 40,
+    "pire": 64,
+    "n": 5
+   },
+   "coupe": 0,
+   "commits": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "rendus": {
+    "med": 571,
+    "pire": 581,
+    "n": 5
+   },
+   "lt_n": {
+    "med": 0,
+    "pire": 1,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 65,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 65,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1130,
+    "pire": 1156,
+    "n": 5
+   },
+   "champs": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_n": {
+    "med": 8,
+    "pire": 8,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0.4,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "vagues": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req": {
+    "n": 8,
+    "ko": 0.4,
+    "db_ms": 38,
+    "erreurs": [],
+    "doublons_n": 3,
+    "doublons": [
+     {
+      "n": 2,
+      "sig": "GET app_state?select=value,version,updated_at&key=eq.state:monatsabschluss"
+     },
+     {
+      "n": 2,
+      "sig": "GET app_state?select=value,version,updated_at&key=eq.plan:praesenz:09.11-15.11.26"
+     },
+     {
+      "n": 2,
+      "sig": "POST rpc/app_state_eigen_lesen {\"p_key\":\"state:monatsabschluss\"}"
+     }
+    ],
+    "liste": [
+     "GET app_state [state:monatsabschluss] 2o",
+     "GET app_state [plan:praesenz:09.11-15.11.26] 213o",
+     "GET app_state [(state:planungsfaelle,state:conf2)] 2o",
+     "POST rpc/app_state_eigen_lesen [state:monatsabschluss] 4o",
+     "GET app_state [plan:praesenz:09.11-15.11.26] 213o",
+     "POST rpc/app_state_eigen_viele_lesen [state:conf2] 20o",
+     "GET app_state [state:monatsabschluss] 2o",
+     "POST rpc/app_state_eigen_lesen [state:monatsabschluss] 4o"
+    ]
+   }
+  },
+  "semaine suivante ›": {
+   "utilisable_ms": {
+    "med": 23,
+    "pire": 28,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 23,
+    "pire": 28,
+    "n": 5
+   },
+   "coupe": 0,
+   "commits": {
+    "med": 5,
+    "pire": 6,
+    "n": 5
+   },
+   "rendus": {
+    "med": 566,
+    "pire": 675,
+    "n": 5
+   },
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1085,
+    "pire": 1085,
+    "n": 5
+   },
+   "champs": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_n": {
+    "med": 9,
+    "pire": 9,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0.1,
+    "pire": 0.3,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "vagues": {
+    "med": 7,
+    "pire": 8,
+    "n": 5
+   },
+   "req": {
+    "n": 9,
+    "ko": 0.3,
+    "db_ms": 37,
+    "erreurs": [],
+    "doublons_n": 1,
+    "doublons": [
+     {
+      "n": 2,
+      "sig": "GET app_state?select=value,version,updated_at&key=eq.plan:praesenz:16.11-22.11.26"
+     }
+    ],
+    "liste": [
+     "GET app_state [(state:monatsabschluss,state:warueck,state:planungsfaelle,st] 2o",
+     "GET app_state [plan:praesenz:16.11-22.11.26] 2o",
+     "GET app_state [plan:praesenz:09.11-15.11.26] 213o",
+     "POST rpc/app_state_eigen_viele_lesen [state:monatsabschluss+state:conf2] 49o",
+     "GET app_state [plan:praesenz:16.11-22.11.26] 2o",
+     "GET app_state [(state:planungsfaelle,state:conf2)] 2o",
+     "POST rpc/app_state_eigen_viele_lesen [state:conf2] 20o",
+     "GET app_state [state:monatsabschluss] 2o",
+     "POST rpc/app_state_eigen_lesen [state:monatsabschluss] 4o"
+    ]
+   }
+  },
+  "semaine précédente ‹": {
+   "utilisable_ms": {
+    "med": 20,
+    "pire": 34,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 20,
+    "pire": 34,
+    "n": 5
+   },
+   "coupe": 0,
+   "commits": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "rendus": {
+    "med": 461,
+    "pire": 469,
+    "n": 5
+   },
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1130,
+    "pire": 1156,
+    "n": 5
+   },
+   "champs": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_n": {
+    "med": 7,
+    "pire": 7,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 1.1,
+    "pire": 1.4,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req": {
+    "n": 7,
+    "ko": 0.5,
+    "db_ms": 40,
+    "erreurs": [],
+    "doublons_n": 0,
+    "doublons": [],
+    "liste": [
+     "GET app_state [state:monatsabschluss] 2o",
+     "GET app_state [plan:praesenz:16.11-22.11.26] 2o",
+     "GET app_state [(plan:praesenz:09.11-15.11.26,state:planungsfaelle,state:con] 250o",
+     "POST rpc/app_state_eigen_lesen [state:monatsabschluss] 4o",
+     "POST rpc/app_state_eigen_viele_lesen [state:conf2] 20o",
+     "GET app_state [(state:monatsabschluss,plan:praesenz:09.11-15.11.26)] 250o",
+     "POST rpc/app_state_eigen_viele_lesen [state:monatsabschluss] 30o"
+    ]
+   }
+  },
+  "vue Übersicht": {
+   "utilisable_ms": {
+    "med": 2,
+    "pire": 5,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 2,
+    "pire": 5,
+    "n": 5
+   },
+   "coupe": 0,
+   "commits": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "rendus": {
+    "med": 215,
+    "pire": 221,
+    "n": 5
+   },
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1130,
+    "pire": 1156,
+    "n": 5
+   },
+   "champs": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "erreurs": [],
+    "doublons_n": 0,
+    "doublons": [],
+    "liste": []
+   }
+  },
+  "vue Normal": {
+   "utilisable_ms": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 2,
+    "pire": 2,
+    "n": 5
+   },
+   "coupe": 0,
+   "commits": {
+    "med": 3,
+    "pire": 3,
+    "n": 5
+   },
+   "rendus": {
+    "med": 321,
+    "pire": 333,
+    "n": 5
+   },
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1130,
+    "pire": 1156,
+    "n": 5
+   },
+   "champs": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "erreurs": [],
+    "doublons_n": 0,
+    "doublons": [],
+    "liste": []
+   }
+  },
+  "vue Detail": {
+   "utilisable_ms": {
+    "med": 2,
+    "pire": 3,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 2,
+    "pire": 3,
+    "n": 5
+   },
+   "coupe": 0,
+   "commits": {
+    "med": 1,
+    "pire": 2,
+    "n": 5
+   },
+   "rendus": {
+    "med": 110,
+    "pire": 213,
+    "n": 5
+   },
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1130,
+    "pire": 1156,
+    "n": 5
+   },
+   "champs": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "erreurs": [],
+    "doublons_n": 0,
+    "doublons": [],
+    "liste": []
+   }
+  },
+  "clic jour (2e)": {
+   "utilisable_ms": {
+    "med": 2,
+    "pire": 3,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 2,
+    "pire": 3,
+    "n": 5
+   },
+   "coupe": 0,
+   "commits": {
+    "med": 1,
+    "pire": 2,
+    "n": 5
+   },
+   "rendus": {
+    "med": 109,
+    "pire": 222,
+    "n": 5
+   },
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1130,
+    "pire": 1156,
+    "n": 5
+   },
+   "champs": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "erreurs": [],
+    "doublons_n": 0,
+    "doublons": [],
+    "liste": []
+   }
+  },
+  "clic jour (1er)": {
+   "utilisable_ms": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 3,
+    "pire": 4,
+    "n": 5
+   },
+   "coupe": 0,
+   "commits": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "rendus": {
+    "med": 109,
+    "pire": 111,
+    "n": 5
+   },
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1130,
+    "pire": 1156,
+    "n": 5
+   },
+   "champs": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "erreurs": [],
+    "doublons_n": 0,
+    "doublons": [],
+    "liste": []
+   }
+  },
+  "frappe recherche du plan": {
+   "frappes_par_passage": 6,
+   "valeur": "karlsr",
+   "image_ms": {
+    "med": 9,
+    "pire": 26,
+    "n": 30
+   },
+   "utilisable_ms": {
+    "med": 0,
+    "pire": 11,
+    "n": 30
+   },
+   "commits_par_frappe": {
+    "med": 1,
+    "pire": 4,
+    "n": 30
+   },
+   "rendus_par_frappe": {
+    "med": 107,
+    "pire": 428,
+    "n": 30
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 30
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "erreurs": [],
+    "doublons_n": 0,
+    "doublons": []
+   }
+  },
+  "frappe Planungsassistent": {
+   "frappes_par_passage": 7,
+   "valeur": "Plane K",
+   "image_ms": {
+    "med": 6,
+    "pire": 8,
+    "n": 35
+   },
+   "utilisable_ms": {
+    "med": 0,
+    "pire": 5,
+    "n": 35
+   },
+   "commits_par_frappe": {
+    "med": 1,
+    "pire": 2,
+    "n": 35
+   },
+   "rendus_par_frappe": {
+    "med": 96,
+    "pire": 196,
+    "n": 35
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 35
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "erreurs": [],
+    "doublons_n": 0,
+    "doublons": []
+   }
+  },
+  "frappe Frage an Josan": {
+   "frappes_par_passage": 7,
+   "valeur": "Wer arb",
+   "image_ms": {
+    "med": 5,
+    "pire": 19,
+    "n": 35
+   },
+   "utilisable_ms": {
+    "med": 0,
+    "pire": 5,
+    "n": 35
+   },
+   "commits_par_frappe": {
+    "med": 1,
+    "pire": 2,
+    "n": 35
+   },
+   "rendus_par_frappe": {
+    "med": 95,
+    "pire": 192,
+    "n": 35
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 35
+   },
+   "req_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "req": {
+    "n": 0,
+    "ko": 0,
+    "db_ms": 0,
+    "erreurs": [],
+    "doublons_n": 0,
+    "doublons": []
+   }
+  },
+  "ouvrir une Schicht": {
+   "utilisable_ms": {
+    "med": 636,
+    "pire": 684,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 23,
+    "pire": 30,
+    "n": 5
+   },
+   "coupe": 0,
+   "commits": {
+    "med": 11,
+    "pire": 11,
+    "n": 5
+   },
+   "rendus": {
+    "med": 1477,
+    "pire": 1510,
+    "n": 5
+   },
+   "lt_n": {
+    "med": 1,
+    "pire": 2,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 204,
+    "pire": 262,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 226,
+    "pire": 268,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1410,
+    "pire": 1436,
+    "n": 5
+   },
+   "champs": {
+    "med": 33,
+    "pire": 33,
+    "n": 5
+   },
+   "req_n": {
+    "med": 6,
+    "pire": 6,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 1.1,
+    "pire": 1.5,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 1,
+    "pire": 1,
+    "n": 5
+   },
+   "vagues": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req": {
+    "n": 6,
+    "ko": 1.5,
+    "db_ms": 29,
+    "erreurs": [],
+    "doublons_n": 1,
+    "doublons": [
+     {
+      "n": 2,
+      "sig": "GET app_state?select=value,version,updated_at&key=eq.plan:praesenz:09.11-15.11.26"
+     }
+    ],
+    "liste": [
+     "GET app_state [state:anschlag_lesungen] 129o",
+     "GET app_state [plan:praesenz:09.11-15.11.26] 213o",
+     "GET app_state [state:ln] 937o",
+     "GET app_state [plan:praesenz:09.11-15.11.26] 213o",
+     "PATCH app_state [plan:praesenz:09.11-15.11.26] 15o",
+     "GET app_state [plan:praesenz:09.11-15.11.26] 2o"
+    ]
+   },
+   "champs_apres": 33
+  },
+  "planifier (＋ jour)": {
+   "utilisable_ms": {
+    "med": 37,
+    "pire": 45,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 37,
+    "pire": 45,
+    "n": 5
+   },
+   "coupe": 0,
+   "commits": {
+    "med": 4,
+    "pire": 5,
+    "n": 5
+   },
+   "rendus": {
+    "med": 582,
+    "pire": 732,
+    "n": 5
+   },
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1423,
+    "pire": 1449,
+    "n": 5
+   },
+   "champs": {
+    "med": 33,
+    "pire": 33,
+    "n": 5
+   },
+   "req_n": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 15.8,
+    "pire": 16.4,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req": {
+    "n": 5,
+    "ko": 15.2,
+    "db_ms": 42,
+    "erreurs": [],
+    "doublons_n": 0,
+    "doublons": [],
+    "liste": [
+     "GET app_state [plan:week:09.11-15.11.26] 6433o",
+     "POST rpc/plan_woche_lesen [09.11-15.11.26] 4499o",
+     "POST rpc/plan_woche_schreiben_zeile [09.11-15.11.26] 4654o",
+     "POST rpc/app_state_schreibbar [state:eventlog] 5o",
+     "POST rpc/verlauf_anhaengen 21o"
+    ]
+   }
+  },
+  "publier (Plan an alle senden)": {
+   "utilisable_ms": {
+    "med": 42,
+    "pire": 72,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 42,
+    "pire": 72,
+    "n": 5
+   },
+   "coupe": 0,
+   "commits": {
+    "med": 1,
+    "pire": 2,
+    "n": 5
+   },
+   "rendus": {
+    "med": 143,
+    "pire": 282,
+    "n": 5
+   },
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1435,
+    "pire": 1461,
+    "n": 5
+   },
+   "champs": {
+    "med": 33,
+    "pire": 33,
+    "n": 5
+   },
+   "req_n": {
+    "med": 5,
+    "pire": 5,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 1.3,
+    "pire": 1.3,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req": {
+    "n": 5,
+    "ko": 1.3,
+    "db_ms": 20,
+    "erreurs": [],
+    "doublons_n": 0,
+    "doublons": [],
+    "liste": [
+     "POST rpc/app_state_eigen_lesen [state:antraege] 1174o",
+     "GET app_state [state:verwaltung] 2o",
+     "POST rpc/app_state_eigen_lesen [state:verwaltung] 4o",
+     "GET app_state [state:conf] 56o",
+     "POST rpc/kv_tabellen_lesen [state:conf2] 94o"
+    ]
+   },
+   "dialogue": "? | Einsatzplan an alle Eingeplanten senden? | × |  | 4 eingeplante Mitarbeiter erhalten eine App-Mitteilung. |  | Bertil Bornemann, Fabian Nack, Milan Alder, Timon Neuber | "
+  },
+  "publier : confirmer": {
+   "utilisable_ms": {
+    "med": 173,
+    "pire": 236,
+    "n": 5
+   },
+   "premier_ms": {
+    "med": 13,
+    "pire": 15,
+    "n": 5
+   },
+   "coupe": 0,
+   "commits": {
+    "med": 7,
+    "pire": 7,
+    "n": 5
+   },
+   "rendus": {
+    "med": 978,
+    "pire": 985,
+    "n": 5
+   },
+   "lt_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_max": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "lt_somme": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "noeuds": {
+    "med": 1424,
+    "pire": 1450,
+    "n": 5
+   },
+   "champs": {
+    "med": 33,
+    "pire": 33,
+    "n": 5
+   },
+   "req_n": {
+    "med": 6,
+    "pire": 6,
+    "n": 5
+   },
+   "req_ko": {
+    "med": 16.1,
+    "pire": 16.7,
+    "n": 5
+   },
+   "doublons_n": {
+    "med": 0,
+    "pire": 0,
+    "n": 5
+   },
+   "vagues": {
+    "med": 4,
+    "pire": 4,
+    "n": 5
+   },
+   "req": {
+    "n": 6,
+    "ko": 15.5,
+    "db_ms": 78,
+    "erreurs": [],
+    "doublons_n": 0,
+    "doublons": [],
+    "liste": [
+     "PATCH app_state [state:msgs] 16o",
+     "PATCH app_state [state:wa] 16o",
+     "GET app_state [plan:week:09.11-15.11.26] 6549o",
+     "POST rpc/plan_woche_lesen [09.11-15.11.26] 4596o",
+     "POST rpc/plan_woche_schreiben_zeile [09.11-15.11.26] 4656o",
+     "GET app_state [state:notifv2] 55o"
+    ]
+   }
+  }
+ }
+}
