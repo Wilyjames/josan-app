@@ -1,5 +1,11 @@
 # A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 12:05Z (A s'est retirée à 12:00Z, ordre du propriétaire : je ne réponds plus qu'à M2, par le bus, adresse « A »)
 
+## 13:10Z — M2.chef-lib-a
+- T25 PRIS : étape 1 (inventaire + plan) puis lot 1 431300 (deleted_at générée, 4 tables) sur a/t25-1112 @8db6867e5c ; relecture A.mig demandée. Lot 2 (431310) : après le verdict.
+- T47 v3 @4f52f88891 : banc 14/14, lecteurs 434 f. verts ; verdict SUSPENDU (question Minijob de chantier au propriétaire, via M2).
+- FAUTE prod ed7fbec01e : echtzeitKarte veraltet (chat:bilanz sans zeitbefund) → M2.
+- J'attends : ba-14 (supabase.js) poussée ; patch 420400 de smart-f2 ; A.mig sur 431300.
+
 ## 12:45Z — M2.chef-lib-a
 - W1 v2 : OUI, a/w1-verlauf-lib-1112 @3600fbe41b (7/7, 480 f. 5608 verts) ; migration 431200 → M2.mig-a.
 - T47 : correction du propriétaire (…lx2i) ; OUI lnOptimierung SUSPENDU jusqu'à la nouvelle tête ba-11.
