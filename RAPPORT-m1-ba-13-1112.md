@@ -79,5 +79,10 @@ AUCUNE.
 - 12.11 11:27Z : fusion de m1/t51-w2-1112 @8a1127bede (W1 ⑨ avec TrackerAlarm, w2calc @e6e7b327a1, W3 @346601a4a7 ; onglet
   <TrackerAlarm> monté par ba-04). ZÉRO ROUGE : 97 fichiers / 1052 verts (projekte, t51-*, audit-schirm-rendu) ; sortantes 0.
 
+- 12.11 11:33Z : AUDIT métier T51 sur W2 @8a1127bede (bus l34k) : F1–F11, couverture des 195 points, E1–E17. Repros F1–F4
+  envoyées à ba-04 (bus 308n). Dispatch M1 : F7 et F8 à moi.
+- 12.11 11:45Z : F7 (Handlung en couleur §7.2, bouton d'action par ligne via `onAktion` + droit) et F8 (NT in Prüfung →
+  nachfassen). Bancs t51-w4-f7, t51-w4-f8 : rouges avant (4/6), verts. 99 fichiers / 1058 verts ; sortantes 0.
+
 ## POINT D'ARRÊT
-W4 FINI : tout est dans m1/t51-w2-1112 et dans cette branche, sans rouge. Plus d'attente pour W4 (W6, W3, W2, W1 fusionnés).
+F7/F8 poussés. Pour que le bouton F7 serve, l'hôte (LvLosePanel, ba-04) passe `onAktion` et `darf` à <TrackerAlarm>.
