@@ -1,0 +1,157 @@
+# INVENTAIRE — module LN (Leistungsnachweis)
+
+Base : coord/train-ecrans-5 @c502a3e5b3 (train 34). Lecture seule de src/. Aucun navigateur : tout est lu dans le code.
+Abréviations : **LMV** = src/modules/ln/components/LnManagementView.jsx · **LP** = LnPostfach.jsx · **ET** = LnEingangTafel.jsx · **RA** = RechnungAbgleich.jsx · **BP** = src/modules/dateien/components/BaustellenPostfach.jsx · **PF** = src/modules/ln/postfachFile.js · **App** = src/legacy/App.jsx.
+
+---
+
+## A. Qui voit quoi — lu dans la matrice, pas dans un nom de rôle
+
+Règle de lecture : le menu vient de `ansichtenVon(drole)` (src/lib/roles.js:570), qui lit `ansicht.<vue>` dans **role_permissions** et retombe sur `DISPO_ALLOW` sans table. Le « LN-Manager », ce sont les comptes dont le menu porte la vue `ln` (`profileMitAnsicht("ln")`, roles.js:581). L'écriture vient de `darfSchreiben(domaine, drole, schreibRechte)` (roles.js:1847) avec les surcharges de la matrice.
+
+| Profil demandé | Profil du code (DROLE_LABEL, roles.js:42) | Vue `ln` (défaut du code) | Vue `postfach` | Écrit `ln` (roles.js:1159) | Écrit `ln_anforderung` (roles.js:1213) | Écrit `dateien` = gestes du LN-Postfach (roles.js:1338) | Accueil |
+|---|---|---|---|---|---|---|---|
+| LN-Manager | `lnb` « LN-Management » | oui (roles.js:356) | oui (STATS_BASE, roles.js:197) | **oui** | oui | oui | Lage (roles.js:670) ; métier = `ln` (roles.js:631) |
+| GF | `chefin` | oui (roles.js:223) | oui | **oui** | oui | oui | Lage |
+| Admin | `master` | oui (roles.js:222) | oui | **oui** | oui | oui | Lage |
+| Teamleiter | `teamleiter` | oui (roles.js:269) | oui | non | **oui** | oui | Lage ; métier `koord` |
+| Dispo / Einsatzleitung | `einsatzleiter` | **non** (roles.js:279) | oui | non | non | oui | Lage ; métier `cockpit` |
+| Büro / Verwaltung | `verwaltung` | **non** (roles.js:339) | oui | non | non | oui | Lage ; métier `dokumente` |
+| QM | `qm` | oui, lecture (roles.js:542) | oui (en tête, roles.js:540) | non | non | non | Lage |
+| Mitarbeiter (terrain) | pas de profil Dispo : app MA | — | — | — | — | — | onglet « Heute » de l'app MA (App:19961) |
+
+Ce que voit le **Mitarbeiter** : le bereich « ln » de l'app MA → `SakraLnBereich` (App:21500-21502) ; les LN qui lui manquent via `useMaLnOffen` (App:19517, 19537) ; `KastenLeistungsnachweise` dans le plan (App:11120) ; le bouton « digital erfasst ✓ » seulement si `lnMaDigitalErlaubt()` et `read_from["ln_ma_digital"]` ≠ aus (src/modules/ln/maDigital.js:1-40).
+
+**Trois règles différentes pour « avoir le droit d'agir sur un LN »** : domaine `ln` (3 profils) pour RA et « RE setzen » (LMV:210, 1390) ; domaine `dateien` (9 profils) pour tous les gestes du LN-Postfach, y compris « Annehmen » (PF:357-403, LP:167) ; `sonder.postfach_ln` / `DARF_LN` (4 profils) dans BP (BP:86-87, 270). → Verwaltung et Einsatzleitung peuvent « Annehmen » un LN dans le Baustellen-Postfach (encart LP, BP:1365) sans avoir la vue `ln`.
+
+**Entrées vers la vue `ln`** : menu PLANUNG « Leistungsnachweise » (App:3458) + ~25 liens profonds `ziel:{view:"ln", unteransicht?, lnKey?, anker?}` (cloches, Lage, assistant, MonatsAbschluss, Datencenter…) — p. ex. src/modules/ln/dossier.js:670, repository.js:411, src/lib/smart/verbunden.js:277, src/lib/smart/startTag.js:151, src/lib/dokument/lnAktualisierung.js:43, App:4754. **Ces cibles doivent rester valides après la réorganisation.**
+
+---
+
+## B. Écran « Leistungsnachweise » (LMV, montée App:5923)
+
+### B.1 Ce qui s'affiche AVANT le contenu de l'onglet (dans tous les onglets)
+
+| # | Bloc | file:line |
+|---|---|---|
+| 1 | `LnKopf` : titre + phrase de synthèse + anneau « % Tage komplett » + bouton « N Rückgaben prüfen → » + « Fehlende anmahnen » | LMV:1154 ; LnKopf.jsx:19-52 |
+| 2 | Bannière rouge « N Schicht(en) OHNE Leistungsnachweis » + lien | LMV:1163-1167 |
+| 3 | Bannière rouge « … ohne LN in ANDEREN Wochen » (jusqu'à 6 KW) | LMV:1170-1175 |
+| 4 | `LnPlanLuecken` | LMV:1176 |
+| 5 | `LnPruefPanel` (priorité, différences, Mehrerlös) | LMV:1183 |
+| 6 | Sec « Zurückgemeldete Leistungsnachweise » (si présents) | LMV:1190-1196 |
+| 7 | `MaAnfragen` « Neue LN von Mitarbeitern » | LMV:1197 |
+| 8 | 4 KPI « Ohne LN / Ohne RE / Zu prüfen / Tage komplett » | LMV:1200-1203 |
+| 9 | `SucheKopf` « LN durchsuchen » | LMV:1206 |
+| 10 | `LnBereiche` : 5 cartes avec pastilles | LMV:1206 ; src/modules/ln/lnBereiche.js:13-29 |
+| 11 | Bandeau de **12 + 2** onglets | LMV:1207-1247 |
+| 12 | Barre d'outils (« ⏰ Fehlende anmahnen », pastilles « Boxen / Tage komplett ») | LMV:1249-1251 |
+
+**Compte, d'un coup, avant tout travail : 12 blocs, 4 KPI, 5 cartes, 14 onglets, ≥ 9 compteurs/pastilles, 3 boutons d'action.** Onglet par défaut : `zeitraum` (LMV:133).
+
+### B.2 Les 14 onglets (libellés : lnBereiche.js:32-38)
+
+| Onglet | Clé | file:line | Contenu, chiffré |
+|---|---|---|---|
+| ⇄ Ausgabe · Rückgabe | `ar` | 1207, 1252 | `LnZentrale` : sélecteur KW, select Baustelle, recherche, **4 menus / 12 chips** (arZentrale.js:43-71), « ▾ Details & Aktionen » par box → BoxCard + EintragCard ; `<details>` Wochenübersicht |
+| Ohne LN (Zeitraum) | `zeitraum` | 1208, 1255-1266 | Sec 06, N BoxCard ; jusqu'à **7 boutons** par box (942-980), panneaux Von/Bis/A-Nummer (985-1149) |
+| Nach Tag | `offen` | 1210, 1317-1331 | Sec 07 « BAUSTELLEN OHNE LN/RE », EintragCard jusqu'à **10 boutons** (557-846) + Klärungen |
+| Präsenz | `praesenz` | 1217, 1337-1385 | PraesenzKontrolle + Zeiterfassung |
+| Rechnungen | `rechnung` | 1219, 1388-1391 | 3 composants empilés : Nachträge, RA, ErloesSchirm |
+| Tankbelege | `tankbelege` | 1222, 1609-1830 | 3 KPI, 2 Sec, ~8 boutons par ligne, 3 modes |
+| LNW-Vorbereitung | `lnw` | 1228, 1269-1291 | LnwTab (voir D) |
+| Postfach | `postfach` | 1234, 1294-1314 | LP (voir C) — **sans pastille** |
+| Sakra-Kanal | `kanal` | 1236, 1416 | SakraKanal |
+| Sakra-Qualität | `qualitaet` | 1237, 1422 | tableau 6 colonnes |
+| Dateien | `dateien` | 1238, 1448-1516 | 4 listes (LN, dérivés, Papierkorb, Tankbelege) |
+| Verlauf | `verlauf` | 1239, 1519 | lecture seule |
+| LN-Dossier | `dossier` | 1245, 1567 | si prop `dossier` (App:5925) |
+| Klassisch | `klassisch` | 1247, 1570 | si prop `klassisch` |
+
+Aucun onglet n'est filtré par profil. Le Teamleiter voit les mêmes 14 onglets que le LN-Manager, mais la plupart des gestes lui sont refusés **au clic** (porte `torWache("ln")`), pas à l'affichage (LMV:631-650, 942-980 : aucune garde d'écran).
+
+### B.3 Quatre navigations pour les mêmes 14 onglets
+
+Cartes `LnBereiche` (1206) · bandeau d'onglets (1207-1247) · bouton de `LnKopf` (LnKopf.jsx:43) · KPI cliquables (1200-1202) · lien des bannières (1166).
+
+---
+
+## C. LN-Postfach (LP), Eingang (ET), factures (RA)
+
+### C.1 LP — monté deux fois
+Plein écran : onglet `postfach` de LMV (LMV:1294). Encastré : dans BP (BP:1364-1375), sans `week` → la borne de Deckung par KW (LP:284) ne joue pas.
+
+- **4 lectures** : « Zu tun » (défaut), « Nach Zeitraum », « Deckung », « Eingang » (LP:103-108, 848-858).
+- Toujours visibles : bandeau « Lesung unvollständig » (LP:862), **5 compteurs** (LP:531-541), « ＋ Papier-Leistungsnachweis erfassen » (LP:909).
+- Barre de filtres : **11 contrôles** (LP:872-903, 1281-1303).
+- Ligne de dossier : 4-6 pastilles, signatures, « Nächste Handlung », priorité, **6-7 boutons** (LP:655-707), formulaire Zuordnen (LP:715-776).
+- Deckung : 5 compteurs, jusqu'à 4 boutons par attente, « Woche abschließen / wieder öffnen » (LP:1045-1144).
+
+### C.2 ET — lecture seule
+Rendu seulement sous LP « Eingang » (LP:870). **Aucun geste** (ET:68 « Die Entscheidungen bleiben im Postfach »). Filtres Zustand (7) / Quelle (5) / Baustelle, 4 groupements, compteurs par source (ET:409-424), 7 sections (eingangNavigation.js:180-195), bloc « Ohne LN » (ET:163-200). Jusqu'à **~20 compteurs** visibles d'un coup.
+
+### C.3 RA
+Bloc « RECHNUNG ZUORDNEN » si `darfSchreiben` (RA:198-340) : 1 liste + 3 modes ; **5 KPI** (RA:343-349) ; **5 sections** (RA:352-494), 2-3 gestes par carte.
+
+---
+
+## D. LN-Dossier, LNW, Sakra (à compléter)
+
+_(rapport de lecture en attente)_
+
+---
+
+## E. Doublons (même info ou même action à 2 endroits ou plus)
+
+| # | Info / action | Endroits (file:line) | Nb |
+|---|---|---|---|
+| 1 | Compte « ohne LN » | LnKopf.jsx:33 · LMV:1165 · LMV:1200 · LMV:1209 · pastille Bereich LMV:1206 · LP Deckung LP:1246 · LP Zu tun LP:960 · ET:174 · hors module : GfCockpit.jsx:468, Wochenbilanz 07 | **≥ 8** |
+| 2 | « zu prüfen » = **3 ensembles différents** sous un même mot | KPI LMV:1202 (`bilanz`) · LnKopf.jsx:33 (Rückgaben) · badge ar LMV:1207 · pastille LMV:1206 · chips arZentrale.js:56, 63 · ET section 1 | 6 |
+| 3 | « Tage komplett » | LnKopf.jsx:34 et :39 · KPI LMV:1203 · pastille LMV:1251 | 4 |
+| 4 | « Fehlende anmahnen » | LnKopf.jsx:44 · LMV:1249 | 2 |
+| 5 | Accepter un LN | EintragCard « Akzeptieren » LMV:631 · box « Vorschlag akzeptieren » LMV:968 · LP « Annehmen » LP:679 · bloc Zurückgemeldete LMV:1190 | 4 |
+| 6 | Refuser / corriger | « Ablehnen » LMV:634 · « Korrektur anfordern » LP:692 | 2 |
+| 7 | Zuordnen un LN | LMV:637 · LMV:971-973 · LMV:1093 · LP:663/765 · LnDossier · BP AktionenPanel BP:262 | **6** |
+| 8 | Déposer un LN, **3 règles de format** | LP:909/931 (PDF seul) · LMV:956/974 + input 1158 (PDF) · BP:587-591 (`image/*,application/pdf`, voie classique) | 3 |
+| 9 | LN venus des Mitarbeiter | `MaAnfragen` LMV:1197 · menu arZentrale.js:52 · LP filtre LP:1281 · ET source « Mitarbeiter » (eingangNavigation.js:123) | 4 |
+| 10 | Recherche | SucheKopf LMV:1206 · LnZentrale.jsx:67 · LP:873 · ET:387 | **4** |
+| 11 | BoxCard et EintragCard (mêmes cartes, même code) | onglets `zeitraum` + `ar` ; `offen` + `ar` (LMV:1252, 1259, 1321) | 2×2 |
+| 12 | « RE setzen » | LMV:681 · RA:371, 486, 519 · BP:615 | 5 |
+| 13 | Écrire au Sakra / relancer | EintragCard LMV:643 · BoxCard LMV:942 · onglet Sakra-Kanal LMV:1416 · LP:1220 · « LN anfordern » LMV:954/977 | 5 |
+| 14 | Tankbeleg öffnen / löschen / aufheben | Dateien LMV:1512-1513 · Tankbelege LMV:1769-1821 | 3×2 |
+| 15 | Sélecteur Zeitraum / A-Nummer (même UI) | LMV:985-1068 · LMV:1685-1739 · RA:222-331 | 3 |
+| 16 | Classer par période | LP « Nach Zeitraum » LP:985 · ET groupement KW ET:222 | 2 |
+| 17 | Supprimer un fichier LN | LMV:638 · LMV:1459 | 2 |
+| 18 | Klassisch | onglet LMV:1247 · LnDossier.jsx:229 | 2 |
+| 19 | Doublon de facture (même texte) | RA:478 · BP:1389 | 2 |
+
+---
+
+## F. Chemins des gestes réels (clics depuis le menu « Leistungsnachweise »)
+
+| Geste | Chemin | Clics | file:line |
+|---|---|---|---|
+| **Signer un LN** | Rien ne se signe sur l'écran du manager. Libérer : Postfach → dossier → « ✅ Bereit zur Unterschrift ». Envoyer : LNW-Vorbereitung → Baustelle → « Vorbereitung anlegen » → « An den Sakra senden ». Signé chez le Sakra / MA : voir D. | 3 / 4 | LP:669-677 ; LnwTab.jsx:403 ; LnwVorbereitung.jsx:499-513 |
+| **Déposer un LN au Postfach** | (Bereich) → Postfach → « ＋ Papier-LN erfassen » → fichier ; puis « 🗂 Zuordnen » → Baustelle → 2 dates → « Zuordnung bestätigen » | 3 + fichier, **+5 à 6** pour ranger | LMV:1234 ; LP:909, 931, 663, 765 |
+| (variante) | Ohne LN (Zeitraum) → BoxCard → « LN selbst hochladen » | 2 + fichier | LMV:956/974, 1158 |
+| **Préparer un LNW** | LNW-Vorbereitung → Baustelle → (Akte anlegen) → « Vorbereitung anlegen » | 3-4 | LMV:1228 ; LnwTab.jsx:463 ; LnwVorbereitung.jsx:501 |
+| **Rapprocher une facture** | Rechnungen → « ✓ Bestätigen & RE setzen » (1:1) ; autre facture : +2 ; manuel : 6 ; autre KW : +1 | **2 à 6** | LMV:1219 ; RA:371-372, 204-247, 398 |
+| **Traiter l'Eingang** | Postfach → « Eingang » (lecture seule, aucun bouton) → retour « Zu tun » → recherche du dossier → « Annehmen » → modale | **6 à 7, avec rupture** | LP:857, 870, 849, 873, 679 ; LnPruefDialog.jsx:46-90 |
+| (variantes parallèles) | Ausgabe·Rückgabe → menu → chip → « Details & Aktionen » → « Akzeptieren » ; ou Nach Tag → « Akzeptieren » | 4-5 / 2 | LnZentrale.jsx:92, 119 ; LMV:631 |
+
+---
+
+## G. Interrupteurs existants
+
+- Aucun `read_from` dans LMV, management.js, postfach.js, eingangNavigation.js, postfachRadar.js (calculs purs).
+- Modèle à suivre : `readFromKarte()` de src/data/backendFlag.js, p. ex. src/modules/ln/anforderungSchliessen.js:15-20 (`read_from["ln:anforderung_schliessen"]`, AUS par défaut).
+- Autres : `read_from["ln_ma_digital"]` (maDigital.js), `read_from["kvs:dokumente"]` / `dokumente:koepfe` (LP:175 ; src/lib/dokument/listenLeser.js:2-46), `backendFuer("ln")` (repository.js:44).
+- Props-interrupteurs : `dossier`, `klassisch` (LMV:1245-1247) ; `lnZiel` / `lnZielReiter` (LMV:318 ; lnBereiche.js:73) ; LP `sichtAnfang`, `achseAnfang`, `eingebettet` (LP:153-187).
+
+## H. Défauts relevés en passant (hors périmètre, à signaler à M2)
+
+1. LMV:1283 : `darfSchreiben("dateien", drole)` **sans** `schreibrechte` (les l. 210-211 les passent) → surcharge de la matrice ignorée pour LnwTab.
+2. Gestes de décision (Akzeptieren, Ablehnen, Neu zuordnen, actions de box) offerts sans garde d'écran : refus seulement au clic.
+3. Annehmen dans LP relève du domaine `dateien` (9 profils) alors que RA exige `ln` (3 profils).
+4. BP accepte une image comme LN (BP:587-591), LP l'interdit (LP:74-78).
+5. Code d'interface mort : `eingangFiltern`, `eingangsTafel`, `kwAuswahl` (eingangNavigation.js:487, 597, 309).
