@@ -7,6 +7,7 @@
 import { useMemo, useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../i18n.js";
+import { C } from "../styles.js";
 import { useMaterial } from "../modules/material/hooks.js";
 import { sucheAlles, MIN_ZEICHEN } from "../lib/globalSuche.js";
 import { JosanMarke } from "../modules/smart/components/JosanBand.jsx";
@@ -93,7 +94,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
           laisse lire. */}
       <div className="modal suche-modal" data-anker="schale-suche"
         style={{ maxWidth: 640, width: "94vw", maxHeight: "82vh", overflow: "auto" }}>
-        <div className="modal-h"><span className="antrag-ic" style={{ background: "var(--akzent)", color: "var(--akzent-tinte)" }}>🔎</span>
+        <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🔎</span>
           <b>{tt("Suche in der ganzen App")}</b>
           <button className="m-x" data-anker="schale-suche-schliessen" onClick={onClose}>{tt("×")}</button></div>
         {/* 04.09.2026, règle (3) : le placeholder disparaît à la frappe — il ne peut pas être la seule étiquette. */}

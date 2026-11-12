@@ -535,10 +535,10 @@ td.r,th.r{white-space:nowrap}
 .wm-range{font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted)}
 .wm-found{font-size:var(--fs-xs);font-weight:800;color:var(--tx-gold);background:${C.primPale};border:1px solid ${C.primSoft};padding:2px 9px;border-radius:20px;margin-left:auto}
 .fsearch{margin-bottom:14px}
-.fsearch-bar{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid ${C.line};border-radius:12px;padding:4px 12px;box-shadow:var(--sh)}
+.fsearch-bar{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid ${C.line};border-radius:12px;padding:8px 12px;box-shadow:var(--sh)}
 .fsearch-bar:focus-within{border-color:${C.prim};box-shadow:0 0 0 3px rgba(185,154,86,.15)}
 .fsearch-ic{font-size:var(--fs-lg);flex-shrink:0}
-.fsearch-bar input{flex:1;border:none;background:transparent;font-size:var(--fs-lg);color:${C.ink};outline:none;font-weight:600;min-width:0;min-height:44px}
+.fsearch-bar input{flex:1;border:none;background:transparent;font-size:var(--fs-lg);color:${C.ink};outline:none;font-weight:600;min-width:0}
 .fsearch-bar input::placeholder{color:${C.slate2};font-weight:500}
 .fsearch-fbtn{background:${C.lineSoft};border:1px solid ${C.line};color:var(--tx-body);font-size:var(--fs-sm);font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .fsearch-fbtn.on{background:${C.primPale};border-color:${C.primSoft};color:var(--tx-gold)}
@@ -2801,7 +2801,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .esk-liste .kf-item-h{flex-wrap:nowrap;align-items:center}
 .esk-liste .kf-item-t{flex:1 1 auto;min-width:0}
 .esk-liste .kf-item-h .btn-ghost.sm{flex:0 0 auto;min-width:5.5em;text-align:center;white-space:nowrap}
-.kf-item-d{margin-left:auto;font-size:var(--fs-xxs);color:var(--tx-muted)}
+.kf-item-d{margin-left:auto;font-size:var(--fs-xxs);color:${C.slate2}}
 .kf-item-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic;overflow-wrap:break-word}
 .kf-item-z{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--tx-body)}
 /* 11.08 — un constat du Prüfassistent qui MENE quelque part. Il garde
@@ -2885,7 +2885,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .ln-mgmt{display:flex;flex-direction:column;gap:12px}
 .ln-card{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
 .ln-card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ln-card-tag{font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted);white-space:nowrap}
+.ln-card-tag{font-size:var(--fs-xs);font-weight:800;color:${C.slate};white-space:nowrap}
 .ln-card-t{font-size:var(--fs-lg)}
 .ln-card-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic}
 .ln-card-z{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:var(--fs-sm);color:var(--tx-body)}
@@ -7295,7 +7295,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ca-tel{background:${C.primPale};color:var(--tx-gold);border-color:${C.primSoft}}
 /* 05.09 : #25D366 est le vert d une marque, pas celui de la maison — et il
    rendait 1,9:1 sous du blanc. Vert de la palette : 6,2:1. */
-.ca-wa{background:var(--st-ok);color:var(--st-voll-tx)}
+.ca-wa{background:${C.green};color:#fff}
 .ca-mail{background:${C.lineSoft};color:${C.ink};border-color:${C.line}}
 [data-theme=dark] .contact-actions .ca-name{color:#9AA6B4}
 [data-theme=dark] .ca-tel{background:#2E2412;color:#E7C98C;border-color:#5A4423}
@@ -8477,7 +8477,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .pk-z{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2)}
 /* Les chiffres qui s alignent le sont : Soll, Ist et la difference en tabulaire. */
 .pk-soll,.pk-real,.pk-diff,.pk-diff .wchip{font-variant-numeric:tabular-nums}
-.pk-leer{color:var(--tx-muted)}
+.pk-leer{color:${C.slate2}}
 .pk-status-in{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 /* Le motif ne court pas sur trois lignes : deux au plus, la suite en infobulle. */
 .pk-grund{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
@@ -8490,7 +8490,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .pk-kopf{border-bottom-color:#6E5628}
 [data-theme=dark] .pk-kopf>span{color:#96A2B2}
 [data-theme=dark] .pk-grund{color:#9AA6B4}
-[data-theme=dark] .pk-leer{color:var(--tx-muted)}
+[data-theme=dark] .pk-leer{color:#6C7889}
 [data-theme=dark] .pkx-row.pk-fehlt{background:#2C1A1A;box-shadow:inset 3px 0 0 #E39A96}
 /* Sous 640 px la ligne se stacke : l en-tete disparait, chaque cellule reprend
    son etiquette par data-l, et le doigt garde ses 44 px. */
@@ -10152,7 +10152,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    AUCUN ACCENT GRAVE : styles.js est un GABARIT.
    =================================================================== */
 .ef-info{display:inline-block;margin-left:6px;vertical-align:baseline;
- font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted);cursor:help}
+ font-size:var(--fs-sm);font-weight:400;color:${C.slate};cursor:help}
 .ef-info:focus-visible{outline:2px solid ${C.prim};outline-offset:2px;border-radius:999px}
 
 .ef-gitter{grid-template-columns:repeat(auto-fit,minmax(152px,1fr))}
@@ -11631,7 +11631,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
         n est pas un champ grise : elle porte son motif a la place (S38).
         Aucune couleur en dur : tout vient des jetons du theme. ---- */
 .lnwb{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
- border:1px solid var(--linie);border-radius:12px;background:var(--grund);min-width:0}
+ border:1px solid ${C.line};border-radius:12px;background:${C.paper};min-width:0}
 .lnwb-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .lnwb-kopf h4{margin:0;font-size:var(--fs-md);color:${C.ink}}
 .lnwb-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
@@ -11674,7 +11674,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
         (clause 228). Cibles de 44 px, focus visible, aucune couleur en dur :
         tout vient des jetons du theme, en clair comme en sombre. ---- */
 .lnp{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
- border:1px solid var(--linie);border-radius:12px;background:var(--grund);min-width:0}
+ border:1px solid ${C.line};border-radius:12px;background:${C.paper};min-width:0}
 .lnp-klein{padding:var(--sp-2);border:0;background:transparent}
 .lnp-sichten,.lnp-achsen{min-width:0}
 .lnp-sichten button,.lnp-achsen button{min-height:var(--tap)}
@@ -11753,7 +11753,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    reference d une piece a cheval (decision 30), les propositions motivees et
    les points a verifier (section 9), la passerelle classique (section 12). */
 .lnp-aufgabe,.lnp-uebergang,.lnp-pruefen{display:flex;flex-wrap:wrap;align-items:center;
- gap:var(--sp-1) var(--sp-2);min-width:0;color:var(--tx-muted);font-size:var(--fs-xs);
+ gap:var(--sp-1) var(--sp-2);min-width:0;color:${C.slate};font-size:var(--fs-xs);
  overflow-wrap:break-word}
 .lnp-aufgabe>button{min-height:var(--tap)}
 .lnp-uebergang,.lnp-pruefen{padding:var(--sp-2);border:1px solid ${C.line};
@@ -14974,10 +14974,10 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .wm-tage-leiste{display:none}
 @media screen and (max-width:620px){
  .wm-tage-leiste{display:flex;gap:4px;position:sticky;top:var(--wm-kopf-oben,0px);z-index:6;margin:0 0 8px;padding:6px 0;background:${C.paper};border-bottom:1px solid ${C.line}}
- .wm-tag-knopf{flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid var(--linie);border-radius:10px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-xs);cursor:pointer;padding:2px 0}
+ .wm-tag-knopf{flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid ${C.line};border-radius:10px;background:${C.card};color:${C.ink};font:inherit;font-size:var(--fs-xs);cursor:pointer;padding:2px 0}
  .wm-tag-knopf>b{font-weight:900}
  .wm-tag-knopf.today{border:2px solid ${C.prim}}
- .wm-tag-knopf.we{background:var(--flaeche-tief)}
+ .wm-tag-knopf.we{background:${C.lineSoft}}
  .wm-tag-zahl{font-style:normal;font-weight:800;color:${C.slate};display:inline-flex;align-items:center;gap:3px;min-height:12px}
  .wm-tag-rot{display:inline-block;width:8px;height:8px;border-radius:50%;background:${C.bordeaux}}
  .wm-scroll{scroll-snap-type:x proximity;scroll-padding-left:128px}
