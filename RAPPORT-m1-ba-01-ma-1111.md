@@ -348,3 +348,24 @@ Ensuite : fusion, puis rejeu vitest (Ganze Woche, pointer hors ligne — LIB-1 �
 - En cours : T10 (Kaution, Schlüssel, Zustand bei Ein- und Auszug). Lire travail/concepts/T10.md. Branche m1/t10-1112, partie de la prod @bcf6e6d236.
 - À suivre : T42, puis nwSendetRef (branche séparée depuis la prod, wagon 34).
 - Avant chaque reprise : `rm -rf ./dist`.
+
+## §27 — 12.11, 07:50–10:00Z : T10, T42, banc navigateur MA, ma-propre, eslint
+| Ligne | Branche @tête | Base | Verdict | RENDU (bus) |
+|---|---|---|---|---|
+| T03 | m1/t03-1112 @4611e727c3 | 41e9dfc9f7 | BLOQUÉ : backup.js:279 chez A.chef-lib (FAUTE …ta53) ; migration 20261112418420 | …074916Z-5y2z |
+| T10 | m1/t10-1112 @7de99897b9 | 41e9dfc9f7 | prêt, interrupteur éteint | …084139Z-8du0 |
+| T42 | m1/t42-1112 @edc16dc1b3 | 41e9dfc9f7 | prêt ; DÉFAUT prod : dossier 4 nuits / prix 5 | …095234Z-t0gi |
+| Banc navigateur MA | m1/ba-01-ma-browser-1112 @6274b96da3 | 41e9dfc9f7 | MARCHE (3/3, headless-shell, N=0) | …081333Z-dqoi |
+| MA propre | m1/ba-01-ma-propre-1112 @d6037fbe43 | 41e9dfc9f7 | MARCHE ; remplace cette branche (8 signatures) | …095304Z-2xok |
+| eslint nwSendetRef | m1/ba-01-eslint-profil-1112 @7c75c0bd7e | 41e9dfc9f7 | MARCHE ; conflit train34 l.129/130 (résolution donnée) | …095956Z-6see |
+
+- Incident 09:15–09:55Z, déclaré (…093436Z-7spn) :
+  - Le balayage ma-propre, sous le piège mais avec l'ancien filtre, a lancé le Chrome complet. Il est passé par des aides de la 33b : harnisch.mjs, tank-buehne.mjs, _browser.js.
+  - Le piège a refusé 198 CONNECT Google ; 0 vers Supabase.
+- Depuis : un filtre transitif des imports, `sans-navigateur.mjs`, s'applique à TOUTE liste, et chaque lot affiche « tentatives sortantes : 0 ».
+- A juge l'incident. Les aides de la 33b sont confiées à ba-14.
+
+## POINT D'ARRÊT (10:00Z)
+- Tout est poussé, tous les RENDU sont faits sauf T03, qui attend A.chef-lib pour backup.js.
+- En attente : la décision d'A sur l'incident, l'accord de backup.js, puis la ligne suivante de la file (ordre de M1).
+- À chaque reprise : `rm -rf ./dist`. Toute liste de bancs passe par sans-navigateur.mjs et par le lanceur-piège, avec N=0 exigé.
