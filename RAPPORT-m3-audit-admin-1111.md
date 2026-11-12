@@ -356,6 +356,43 @@ intacts. Aucun nom en dur nulle part, ni dans les outils ni dans l'essai.
 > sur cette branche, `scripts/m3-css/{noms.mjs,masquer.mjs,porte.mjs}`. C'est la SEULE entorse à la
 > règle « cette branche ne porte que le JSON, le résumé et ce rapport », et elle est sur sa demande.
 
+### Le masquage n'a rien abîmé — mesuré sur le fichier livré
+
+Un masquage qui ronge les sélecteurs rend la mesure invérifiable : on sait qu'il y a un défaut, on ne
+retrouve plus l'élément. `M3.audit-dispo` l'a constaté chez lui (3 sélecteurs distincts, 70 défauts
+sur 6 448). J'ai donc compté chez moi plutôt que de supposer :
+
+| | |
+|---|---|
+| sélecteurs | 16 780 · **abîmés par un `[masqué]` : 0** |
+| porteurs abîmés | **0** |
+| textes peints `«…»` | 14 655 · masqués en entier : 1 827 (12,5 %) |
+| moignons (`<mot>[masqué]en`) | **0** |
+
+Trois choix expliquent ces zéros, et ils valent pour la refonte commune :
+
+1. la liste des mots de marque est **lue** dans `src/lib/export/brand.js`, jamais écrite à la main —
+   une liste de non-personnes écrite à la main vieillit et en oublie ;
+2. un `«…»` dont le texte porte un nom part **en entier**, au lieu d'être masqué en place : masquer
+   en place laisse des moignons qui ne disent plus rien et que la porte ré-accuse ensuite ;
+3. le porteur n'est comparé qu'aux formes **composées** — un chemin de fichier n'est jamais nommé
+   d'après une syllabe. Sans cela je sortais `…Ein[masqué]tellungen.jsx`.
+
+### Les deux témoins de la porte
+
+Une porte qui ouvre toujours ne prouve rien. Les deux sens sont éprouvés :
+
+- **témoin positif** — un vrai nom composé de la liste, une fois **collé** derrière une lettre dans
+  un `«…»` et une fois isolé : les deux attrapés, par la frontière de bosse de `RE_TEXTE` ;
+- **témoin négatif** — la porte ferme bien (code 1) quand un nom survit.
+
+`porte.mjs` ferme sur ce même JSON (526 restes) là où la porte à deux régimes ouvre. J'ai vérifié
+laquelle a raison au lieu de prendre la plus commode : **11 formes distinctes**, toutes des noms de
+chantier (la liste masque les lieux à dessein), des mots de marque, ou des collisions dans un
+sélecteur. Aucune n'est une personne. `porte.mjs` seul n'est donc pas le bon juge d'un JSON — son
+régime sous-chaîne sans exemptions ré-accuse marque, fonction et capitales.
+
+
 ## 9. Deux décisions communes aux 5 profils, câblées dans le résumé
 
 Reçues du chef de lot, appliquées dans le générateur de `admin-RESUME.md` (essayées sur un JSON
