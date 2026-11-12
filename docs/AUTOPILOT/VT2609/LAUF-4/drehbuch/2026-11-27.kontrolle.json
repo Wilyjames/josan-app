@@ -3013,7 +3013,7 @@
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Teamleiter",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
@@ -3169,7 +3169,7 @@
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Teamleiter",
     "rolle": "einsatzleiter",
     "basis": {
      "art": "rest",
@@ -3259,7 +3259,7 @@
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "verfehlt",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 GF",
     "rolle": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|teamleiter|passage|koordinationRepository.zielStatus#kontrolle"
@@ -4081,7 +4081,7 @@
    "tor": "backup.adminProtokolleLoeschen",
    "torOrt": "src/lib/backup.js:1326",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": ""
    },
    "erwartet": {
@@ -4147,7 +4147,7 @@
    "tor": "backup.adminProtokolleLoeschen",
    "torOrt": "src/lib/backup.js:1326",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
    },
    "erwartet": {
@@ -4293,7 +4293,7 @@
    "tor": "backup.adminProtokolleLoeschen",
    "torOrt": "src/lib/backup.js:1326",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
    },
    "erwartet": {
@@ -4466,7 +4466,7 @@
    "eingabe": {
     "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
     "optionen": {
-     "wer": "Wilfrid Nya",
+     "wer": "VT2609 Master",
      "schnappschuss": true
     }
    },
@@ -4637,7 +4637,7 @@
    "eingabe": {
     "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
     "optionen": {
-     "wer": "Wilfrid Nya",
+     "wer": "VT2609 Master",
      "schnappschuss": true
     }
    },
@@ -4809,7 +4809,7 @@
    "tor": "backup.dashboardsZuruecksetzen",
    "torOrt": "src/lib/backup.js:1046",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": ""
    },
    "erwartet": {
@@ -4875,7 +4875,7 @@
    "tor": "backup.dashboardsZuruecksetzen",
    "torOrt": "src/lib/backup.js:1046",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "Ende der Aufbauwoche: die operativen Tabellen des Probelaufs werden geleert, Planung und Stammdaten bleiben"
    },
    "erwartet": {
@@ -5028,7 +5028,7 @@
    "tor": "backup.dashboardsZuruecksetzen",
    "torOrt": "src/lib/backup.js:1046",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "Ende der Aufbauwoche: die operativen Tabellen des Probelaufs werden geleert, Planung und Stammdaten bleiben"
    },
    "erwartet": {
@@ -5200,7 +5200,7 @@
    "torOrt": "src/lib/baustelleCascade.js:3033",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
-    "wer": "Wilfrid Nya"
+    "wer": "VT2609 Master"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5354,7 +5354,7 @@
    "torOrt": "src/lib/baustelleCascade.js:3033",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Master",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -9021,7 +9021,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "zeit": "2026-11-27T10:15:00.000Z",
     "basis": {
@@ -9275,7 +9275,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Master",
     "rolle": "teamleiter",
     "zeit": "2026-11-27T10:15:00.000Z",
     "basis": {
@@ -9360,7 +9360,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b06 nuernberg",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 GF",
     "rolle": "chefin",
     "zeit": "2026-11-27T10:15:05.000Z",
     "_zweitesOnglet": {
@@ -13757,7 +13757,7 @@
    "tor": "backup.adminProtokolleLoeschen",
    "torOrt": "src/lib/backup.js:1326",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
    },
    "erwartet": {
@@ -13832,7 +13832,7 @@
    "eingabe": {
     "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
     "optionen": {
-     "wer": "Wilfrid Nya",
+     "wer": "VT2609 Master",
      "schnappschuss": true
     }
    },
@@ -13906,7 +13906,7 @@
    "tor": "backup.dashboardsZuruecksetzen",
    "torOrt": "src/lib/backup.js:1046",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "Ende der Aufbauwoche: die operativen Tabellen des Probelaufs werden geleert, Planung und Stammdaten bleiben"
    },
    "erwartet": {
@@ -13980,7 +13980,7 @@
    "torOrt": "src/lib/baustelleCascade.js:3033",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -14234,7 +14234,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "LAUF 4, essai : falsche Baustelle gemeint",
     "rolle": "master",
     "zeit": "2026-11-27T10:20:00.000Z",
@@ -14312,7 +14312,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "zeit": "2026-11-27T10:15:00.000Z",
     "basis": {
@@ -17714,7 +17714,7 @@
    "eingabe": {
     "id": "{id du Verbrauch confirmé par verbrauchBuchen}",
     "grund": "",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "schreibRechte": null,
     "basis": {
@@ -17785,7 +17785,7 @@
    "eingabe": {
     "id": "{id du Verbrauch confirmé par verbrauchBuchen}",
     "grund": "LAUF 4, essai : Verbrauch confirmé par erreur",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "schreibRechte": null,
     "basis": {
@@ -17953,7 +17953,7 @@
    "eingabe": {
     "id": "{id du Verbrauch confirmé par verbrauchBuchen}",
     "grund": "LAUF 4, essai : Verbrauch confirmé par erreur",
-    "wer": "Qualitätsmanagement",
+    "wer": "VT2609 Material",
     "rolle": "qm",
     "schreibRechte": null,
     "basis": {
@@ -18036,7 +18036,7 @@
    "eingabe": {
     "id": "{id du Verbrauch}",
     "grund": "LAUF 4, essai : second onglet, même retrait",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Material",
     "rolle": "chefin",
     "schreibRechte": null,
     "_zweitesOnglet": {
@@ -18539,7 +18539,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "",
     "rolle": "master",
     "zeit": "2026-11-27T10:20:00.000Z",
@@ -18613,7 +18613,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "LAUF 4, essai : falsche Baustelle gemeint",
     "rolle": "master",
     "zeit": "2026-11-27T10:20:00.000Z",
@@ -18876,7 +18876,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Master",
     "grund": "LAUF 4, essai : falsche Baustelle gemeint",
     "rolle": "teamleiter",
     "zeit": "2026-11-27T10:20:00.000Z",
@@ -18962,7 +18962,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 GF",
     "grund": "second onglet, même rejet",
     "rolle": "chefin",
     "zeit": "2026-11-27T10:20:05.000Z",
@@ -23175,7 +23175,7 @@
      "eingabe": {
       "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
       "status": "offen",
-      "wer": "Marco Lenz",
+      "wer": "VT2609 Teamleiter",
       "rolle": "teamleiter"
      }
     }
@@ -23196,7 +23196,7 @@
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Teamleiter",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
@@ -23264,7 +23264,7 @@
      "eingabe": {
       "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
       "status": "offen",
-      "wer": "Marco Lenz",
+      "wer": "VT2609 Teamleiter",
       "rolle": "teamleiter"
      }
     }
@@ -23546,7 +23546,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "zeit": "2026-11-27T10:15:00.000Z",
     "basis": {
@@ -23614,7 +23614,7 @@
      "tor": "woerterbuchRepository.ablehnen",
      "eingabe": {
       "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-      "wer": "Wilfrid Nya",
+      "wer": "VT2609 Master",
       "grund": "LAUF 4, essai R2 : acceptation reprise",
       "rolle": "master",
       "zeit": "2026-11-27T10:30:00.000Z"

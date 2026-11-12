@@ -2748,7 +2748,7 @@
       "kategorie": "foto",
       "bezug": "VT2609-B03 Karlsruhe",
       "datum": "2026-11-27T08:30:00.000Z",
-      "wer": "Marek Wolf",
+      "wer": "VT2609 Einsatzleitung",
       "herkunft": {
        "view": "postfach",
        "key": "23.11-29.11.26|2"
@@ -2757,7 +2757,7 @@
       "entfalleneBaustelle": "VT2609-B03 Karlsruhe"
      }
     ],
-    "wer": "Carla Ihde",
+    "wer": "VT2609 Einsatzleitung",
     "grund": "LAUF 4, essai : Baustelle entière supprimée, pièces archivées",
     "drole": "lnb",
     "am": "2026-11-28T16:00:00.000Z"
@@ -2925,7 +2925,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Carla Ihde",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "lnb",
     "grund": "LAUF 4, essai : photo du mauvais chantier, retirée au Papierkorb",
     "basis": {
@@ -3009,7 +3009,7 @@
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Carla Ihde",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "lnb",
     "grund": "LAUF 4, essai : la photo appartient au Postfach de VT2609-B02 Mannheim",
     "basis": {
@@ -3091,7 +3091,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Carla Ihde",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "lnb",
     "grund": "LAUF 4, essai : la photo était retirée par erreur"
    },
@@ -3166,7 +3166,7 @@
      "foto:{fileId de la photo du 29.11}",
      "{fileId de la photo du 29.11}"
     ],
-    "wer": "Carla Ihde",
+    "wer": "VT2609 Verwaltung",
     "grund": "LAUF 4, essai : statut posé par erreur sur la mauvaise ligne",
     "drole": "lnb",
     "basis": {
@@ -6076,7 +6076,7 @@
      "quelle": "ln_manager",
      "fileId": "ln-vt2609-b05-ln-manager",
      "fname": "LN_VT2609-B05_KW48.pdf",
-     "wer": "Carla Ihde"
+     "wer": "VT2609 LN-Management"
     },
     "akteur": "Carla Ihde",
     "baustelle": "VT2609-B05 Darmstadt",
@@ -11681,7 +11681,7 @@
       "kategorie": "foto",
       "bezug": "VT2609-B03 Karlsruhe",
       "datum": "2026-11-27T08:30:00.000Z",
-      "wer": "Marek Wolf",
+      "wer": "VT2609 Einsatzleitung",
       "herkunft": {
        "view": "postfach",
        "key": "23.11-29.11.26|2"
@@ -11690,7 +11690,7 @@
       "entfalleneBaustelle": "VT2609-B03 Karlsruhe"
      }
     ],
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Einsatzleitung",
     "grund": "LAUF 4, essai M2 : archivage après la clôture de novembre",
     "drole": "einsatzleiter",
     "am": "2026-12-04T09:00:00.000Z"
@@ -11826,7 +11826,7 @@
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : la photo appartient au Postfach de VT2609-B02 Mannheim",
     "basis": {
@@ -14622,7 +14622,7 @@
     "schaedenUebernahme": true,
     "selbstAbholung": false,
     "unterschriftId": "sig-lauf4-fz05-uebernahme",
-    "wer": "Dennis Baum",
+    "wer": "VT2609 Fuhrpark",
     "rolle": "fuhrpark"
    },
    "erwartet": {
@@ -15403,7 +15403,7 @@
     "besitzer": "kraftstoff",
     "text": "Tankbeleg fehlt",
     "grund": "Beleg liegt vor, die Quittung vom 24.11. ist nachgereicht",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "ziel": "fuel",
     "basis": {
      "art": "rest",
@@ -15474,7 +15474,7 @@
     "id": "ln_fehlt:VT2609-B02",
     "bis": "2026-12-04",
     "grund": "Der Lieferschein wird erst am Freitag erwartet",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "regel": "ln_fehlt",
     "sid": null,
     "baustelle": "VT2609-B02",
@@ -16039,7 +16039,7 @@
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Teamleiter",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
@@ -16721,7 +16721,7 @@
    "tor": "backup.adminProtokolleLoeschen",
    "torOrt": "src/lib/backup.js:1326",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "Nach dem Monatsabschluss November: Protokolle leeren"
    },
    "erwartet": {
@@ -16786,7 +16786,7 @@
    "eingabe": {
     "obj": "une photo du 2026-11-30 (novembre encore ouvert), clé backup:admin_reset:latest ou un fichier téléchargé le 30.11",
     "optionen": {
-     "wer": "Wilfrid Nya",
+     "wer": "VT2609 Master",
      "schnappschuss": true
     }
    },
@@ -16850,7 +16850,7 @@
    "tor": "backup.dashboardsZuruecksetzen",
    "torOrt": "src/lib/backup.js:1046",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "Nach dem Monatsabschluss November: operative Tabellen leeren"
    },
    "erwartet": {
@@ -16914,7 +16914,7 @@
    "torOrt": "src/lib/baustelleCascade.js:3033",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
-    "wer": "Wilfrid Nya"
+    "wer": "VT2609 Master"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19333,7 +19333,7 @@
       "name": "Mehmet Yıldız"
      }
     ],
-    "wer": "Carla Ihde",
+    "wer": "VT2609 LN-Management",
     "ganzesTeam": false
    },
    "erwartet": {
@@ -20259,7 +20259,7 @@
    "eingabe": {
     "baustelle": "VT2609-B03 Karlsruhe",
     "erwartet": "<le jeton posé>",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "basis": {
      "art": "rest",
@@ -20329,7 +20329,7 @@
    "eingabe": {
     "baustelle": "VT2609-B03 Karlsruhe",
     "erwartet": "",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "basis": {
      "art": "rest",
@@ -20401,7 +20401,7 @@
     "typ": "ausgabe",
     "baustelle": "VT2609-B01 Frankfurt",
     "menge": 3,
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "empfaenger": "Camille Perrin",
     "empfaengerId": "m03",
     "empfaengerGeplant": true,
@@ -20481,7 +20481,7 @@
    "torOrt": "src/modules/material/repository.js:2773",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : la remise n'est jamais arrivée sur le chantier",
     "basis": {
      "art": "rest",
@@ -20706,7 +20706,7 @@
     "person": "Camille Perrin",
     "eigentum": "josan",
     "firma": null,
-    "wer": "Camille Perrin",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20775,7 +20775,7 @@
    "eingabe": {
     "kategorie": "werkzeug",
     "aktiv": true,
-    "wer": "Bettina Rau",
+    "wer": "VT2609 GF",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20928,7 +20928,7 @@
     "vonBaustelle": "VT2609-B03 Karlsruhe",
     "nachBaustelle": "VT2609-B05 Darmstadt",
     "menge": 3,
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : B05 manque d'Absperrmaterial, B03 en a trop",
     "empfaenger": "Emre Kaya",
     "empfaengerId": "m02",
@@ -21079,7 +21079,7 @@
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "verbrauchbar",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : les cartons de Verbrauchsmaterial sont consommés sur la voie",
     "rolle": "material",
     "schreibRechte": null,
@@ -21151,7 +21151,7 @@
     "baustelle": "VT2609-B04 Saarbrücken",
     "menge": 4,
     "grund": "LAUF 4, essai : quatre Funkgeräte auf der Strecke verloren",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "empfaenger": "Piotr Zieliński",
     "empfaengerId": "m13",
     "rolle": "material",
@@ -21235,7 +21235,7 @@
      }
     },
     "status": "akzeptiert",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "notiz": "Nachbestellung ausgelöst",
     "basis": {
      "art": "rest",
@@ -22773,7 +22773,7 @@
      }
     ],
     "jetzt": "2026-12-04T09:00:00.000Z",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master"
    },
    "erwartet": {
@@ -22907,7 +22907,7 @@
      "anzahl": 1
     },
     "profil": "master",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "woche": "2026-11-30",
     "jetzt": "2026-12-04T09:00:00.000Z"
@@ -22970,7 +22970,7 @@
    "torOrt": "src/modules/smart/dossierRepository.js:148",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "bis": "2026-12-08",
@@ -23035,7 +23035,7 @@
    "torOrt": "src/modules/smart/dossierRepository.js:175",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "text": "LAUF 4, essai M2 : décision après la clôture",
@@ -23100,7 +23100,7 @@
    "torOrt": "src/modules/smart/dossierRepository.js:280",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "ketteId": "<id de la chaîne du fait beleg_fehlt:VT2609-B04>"
@@ -23163,7 +23163,7 @@
    "torOrt": "src/modules/smart/dossierRepository.js:201",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "text": "LAUF 4, essai M2 : résolution confirmée après la clôture",
@@ -23227,7 +23227,7 @@
    "torOrt": "src/modules/smart/dossierRepository.js:259",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "an": "kraftstoff",
@@ -23293,7 +23293,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "zeit": "2026-12-04T09:00:00.000Z"
    },
@@ -24931,7 +24931,7 @@
     "fname": "P-VT2609-M15-Aufenthaltstitel-Erneuerung-Dez.pdf",
     "pruefung": {
      "status": "geprueft",
-     "wer": "Petra Sommer"
+     "wer": "VT2609 Verwaltung"
     }
    },
    "erwartet": {
@@ -26816,7 +26816,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : photo du mauvais chantier, retirée au Papierkorb"
    },
@@ -26878,7 +26878,7 @@
      "foto:{fileId de la photo du 29.11}",
      "{fileId de la photo du 29.11}"
     ],
-    "wer": "Petra Sommer",
+    "wer": "VT2609 Verwaltung",
     "grund": "LAUF 4, essai : statut posé par erreur sur la mauvaise ligne",
     "drole": "verwaltung",
     "basis": {
@@ -27994,7 +27994,7 @@
    "eingabe": {
     "id": "material_nicht_bereit:VT2609-B04",
     "grund": "Nicht unsere Bereitstellung : das Gerät gehört dem Fuhrpark",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "regel": "material_nicht_bereit",
     "sid": null,
     "baustelle": "VT2609-B04",
@@ -28065,7 +28065,7 @@
    "eingabe": {
     "lfd": "ln_fehlt:VT2609-B02|vertagt|2026-12-01",
     "grund": "Der Lieferschein ist doch schon da",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -28134,7 +28134,7 @@
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "grund": "der Beleg gehört zu einer anderen Betankung, Fall wieder offen",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -29130,7 +29130,7 @@
      "quelle": "ln_manager",
      "fileId": "ln-vt2609-b05-ln-manager-dez",
      "fname": "LN_VT2609-B05_KW49.pdf",
-     "wer": "Carla Ihde"
+     "wer": "VT2609 LN-Management"
     },
     "akteur": "Carla Ihde",
     "baustelle": "VT2609-B05 Darmstadt",
@@ -29581,7 +29581,7 @@
    "eingabe": {
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "LAUF 4, essai : méprise, l'équipement était là",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "basis": {
      "art": "rest",
@@ -30232,7 +30232,7 @@
    "torOrt": "src/modules/smart/dossierRepository.js:218",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "grund": "LAUF 4, essai M2 : réouverture après la clôture",
@@ -30296,7 +30296,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "LAUF 4, essai M2 : rejet après la clôture",
     "rolle": "master",
     "zeit": "2026-12-04T09:00:00.000Z"
@@ -31259,7 +31259,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : la photo était retirée par erreur"
    },
@@ -31536,7 +31536,7 @@
      "quelle": "ln_manager",
      "fileId": null,
      "fname": "LN_VT2609-B05_KW49.pdf",
-     "wer": "Carla Ihde",
+     "wer": "VT2609 LN-Management",
      "freigegeben": true,
      "dateiPapierkorb": {
       "fileId": "ln-vt2609-b05-ln-manager-dez",

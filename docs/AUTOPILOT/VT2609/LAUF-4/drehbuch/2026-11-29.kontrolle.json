@@ -2526,7 +2526,7 @@
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "einsatzleiter",
     "grund": "",
     "basis": {
@@ -2599,7 +2599,7 @@
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : la photo appartient au Postfach de VT2609-B02 Mannheim",
     "basis": {
@@ -2742,7 +2742,7 @@
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Jonas Reuter",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "statistiker",
     "grund": "LAUF 4, essai : la photo appartient au Postfach de VT2609-B02 Mannheim",
     "basis": {
@@ -2826,7 +2826,7 @@
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId d'une seconde photo du Kasten}",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "chefin",
     "grund": "LAUF 4, essai : second onglet, seconde photo vers le même Postfach",
     "_zweitesOnglet": {
@@ -13654,7 +13654,7 @@
       "name": "Lukas Brandt"
      }
     ],
-    "wer": "Carla Ihde",
+    "wer": "VT2609 LN-Management",
     "ganzesTeam": false,
     "basis": {
      "art": "rest",
@@ -13824,7 +13824,7 @@
       "name": "Lukas Brandt"
      }
     ],
-    "wer": "Qualitätsmanagement",
+    "wer": "VT2609 LN-Management",
     "ganzesTeam": false,
     "basis": {
      "art": "rest",
@@ -13932,7 +13932,7 @@
       "name": "Oliver Grant"
      }
     ],
-    "wer": "Bettina Rau",
+    "wer": "VT2609 LN-Management",
     "ganzesTeam": false,
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-29|lnb|passage|lnAnfrageRepository.anfordern#kontrolle"
@@ -14396,7 +14396,7 @@
     "rec": null,
     "akteur": "Carla Ihde",
     "baustelle": "VT2609-B04 Saarbrücken",
-    "wer": "Piotr Zieliński",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -14549,7 +14549,7 @@
     "rec": null,
     "akteur": "Qualitätsmanagement",
     "baustelle": "VT2609-B04 Saarbrücken",
-    "wer": "Piotr Zieliński",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -14638,7 +14638,7 @@
     "rec": null,
     "akteur": "Bettina Rau",
     "baustelle": "VT2609-B07 Kaiserslautern",
-    "wer": "Lukas Brandt",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-29|lnb|passage|lnManagementRepository.alsErhalten#kontrolle"
     }
@@ -17367,7 +17367,7 @@
       "fname": "LN_VT2609-B01_2026-11-26.pdf"
      }
     ],
-    "wer": "Camille Perrin",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "lnId": null,
     "zeitraum": {
      "von": "2026-11-26",
@@ -17530,7 +17530,7 @@
       "fname": "LN_VT2609-B01_2026-11-26.pdf"
      }
     ],
-    "wer": "Camille Perrin",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "lnId": null,
     "zeitraum": {
      "von": "2026-11-26",
@@ -17627,7 +17627,7 @@
       "fname": "LN_VT2609-B01_2026-11-29.pdf"
      }
     ],
-    "wer": "Camille Perrin",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "lnId": null,
     "zeitraum": {
      "von": "2026-11-29",
@@ -24525,7 +24525,7 @@
     "bi": 0,
     "d": 3,
     "status": "bestaetigt",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Teamleiter",
     "bemerkung": "LAUF 4, essai : situation finale validée",
     "baustelle": "VT2609-B01 Frankfurt",
     "schichtDatum": "2026-11-26",
@@ -25462,7 +25462,7 @@
       "name": "Lukas Brandt"
      }
     ],
-    "wer": "Carla Ihde",
+    "wer": "VT2609 LN-Management",
     "ganzesTeam": false,
     "basis": {
      "art": "rest",
@@ -27507,7 +27507,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "einsatzleiter",
     "grund": ""
    },
@@ -27571,7 +27571,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : photo du mauvais chantier, retirée au Papierkorb"
    },
@@ -27730,7 +27730,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Jonas Reuter",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "statistiker",
     "grund": "LAUF 4, essai : photo du mauvais chantier, retirée au Papierkorb",
     "basis": {
@@ -27814,7 +27814,7 @@
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId d'une seconde photo du Kasten}",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "chefin",
     "grund": "LAUF 4, essai : second onglet, seconde photo",
     "_zweitesOnglet": {
@@ -27906,7 +27906,7 @@
      "foto:{fileId de la photo du 29.11}",
      "{fileId de la photo du 29.11}"
     ],
-    "wer": "Petra Sommer",
+    "wer": "VT2609 Verwaltung",
     "grund": "",
     "drole": "verwaltung",
     "basis": {
@@ -27979,7 +27979,7 @@
      "foto:{fileId de la photo du 29.11}",
      "{fileId de la photo du 29.11}"
     ],
-    "wer": "Petra Sommer",
+    "wer": "VT2609 Verwaltung",
     "grund": "LAUF 4, essai : statut posé par erreur sur la mauvaise ligne",
     "drole": "verwaltung",
     "basis": {
@@ -28131,7 +28131,7 @@
      "foto:{fileId de la photo du 29.11}",
      "{fileId de la photo du 29.11}"
     ],
-    "wer": "Jonas Reuter",
+    "wer": "VT2609 Verwaltung",
     "grund": "LAUF 4, essai : statut posé par erreur sur la mauvaise ligne",
     "drole": "statistiker",
     "basis": {
@@ -28215,7 +28215,7 @@
     "dateiIds": [
      "tankbeleg:{id d'un Tankbeleg suivi}"
     ],
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Verwaltung",
     "grund": "LAUF 4, essai : second onglet, autre fichier",
     "drole": "chefin",
     "_zweitesOnglet": {
@@ -33357,7 +33357,7 @@
      "quelle": "ln_manager",
      "fileId": "ln-vt2609-b05-ln-manager",
      "fname": "LN_VT2609-B05_KW48.pdf",
-     "wer": "Carla Ihde"
+     "wer": "VT2609 LN-Management"
     },
     "akteur": "Carla Ihde",
     "baustelle": "VT2609-B05 Darmstadt",
@@ -37540,7 +37540,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "einsatzleiter",
     "grund": ""
    },
@@ -37604,7 +37604,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : la photo était retirée par erreur"
    },
@@ -37760,7 +37760,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Jonas Reuter",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "statistiker",
     "grund": "LAUF 4, essai : la photo était retirée par erreur"
    },
@@ -37836,7 +37836,7 @@
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "chefin",
     "grund": "LAUF 4, essai : second onglet, même photo",
     "_zweitesOnglet": {
@@ -38588,7 +38588,7 @@
      "quelle": "ln_manager",
      "fileId": null,
      "fname": "LN_VT2609-B05_KW48.pdf",
-     "wer": "Carla Ihde",
+     "wer": "VT2609 LN-Management",
      "freigegeben": true,
      "dateiPapierkorb": {
       "fileId": "ln-vt2609-b05-ln-manager",
@@ -39605,7 +39605,7 @@
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Einsatzleitung",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : la photo appartient au Postfach de VT2609-B02 Mannheim",
     "basis": {
@@ -39668,7 +39668,7 @@
       "nachKey": "23.11-29.11.26|0",
       "fotoId": "foto-{fileId du fichier téléversé}",
       "fotoName": "Absperrung_montiert.jpg",
-      "wer": "Marek Wolf",
+      "wer": "VT2609 Einsatzleitung",
       "drole": "einsatzleiter",
       "grund": "LAUF 4, essai R2 : la photo revient au Postfach d'origine"
      }
@@ -41090,7 +41090,7 @@
         "name": "Lukas Brandt"
        }
       ],
-      "wer": "Carla Ihde",
+      "wer": "VT2609 LN-Management",
       "ganzesTeam": false
      }
     }
@@ -42510,7 +42510,7 @@
      "quelle": "ln_manager",
      "fileId": "ln-vt2609-b05-ln-manager",
      "fname": "LN_VT2609-B05_KW48.pdf",
-     "wer": "Carla Ihde"
+     "wer": "VT2609 LN-Management"
     },
     "akteur": "Carla Ihde",
     "baustelle": "VT2609-B05 Darmstadt",
@@ -42837,7 +42837,7 @@
      "quelle": "ln_manager",
      "fileId": null,
      "fname": "LN_VT2609-B05_KW48.pdf",
-     "wer": "Carla Ihde",
+     "wer": "VT2609 LN-Management",
      "freigegeben": true,
      "dateiPapierkorb": {
       "fileId": "ln-vt2609-b05-ln-manager",
@@ -43341,7 +43341,7 @@
     "key": "23.11-29.11.26|3|4",
     "rec": {
      "st": "whatsapp",
-     "wer": "Piotr Zieliński",
+     "wer": "VT2609 Mitarbeiter (Demo)",
      "pruefer": "Carla Ihde"
     },
     "grund": "LAUF 4, essai : photo WhatsApp illisible",
@@ -43350,7 +43350,7 @@
     "schreibRechte": null,
     "monat": "2026-11",
     "baustelle": "VT2609-B04 Saarbrücken",
-    "wer": "Piotr Zieliński",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "maId": "m13",
     "sprache": "pl"
    },

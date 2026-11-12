@@ -7037,7 +7037,7 @@
     "bi": 0,
     "d": 3,
     "status": "bestaetigt",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Teamleiter",
     "bemerkung": "",
     "baustelle": "VT2609-B01 Frankfurt",
     "schichtDatum": "2026-11-26",
@@ -9690,7 +9690,7 @@
      "quelle": "sakra",
      "fileId": "ln-vt2609-b04-2026-11-27",
      "fname": "LN_VT2609-B04_2026-11-27.pdf",
-     "wer": "Piotr Zieliński"
+     "wer": "VT2609 Mitarbeiter (Demo)"
     },
     "akteur": "Carla Ihde",
     "vonBaustelle": "VT2609-B04 Saarbrücken",
@@ -10060,7 +10060,7 @@
       "fname": "LN_VT2609-B01_2026-12-02.pdf"
      }
     ],
-    "wer": "Camille Perrin",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "lnId": null,
     "zeitraum": {
      "von": "2026-12-02",
@@ -11237,7 +11237,7 @@
    "eingabe": {
     "id": "{id d'une Rückgabe de novembre TOUJOURS en Prüfung (3 × VT2609 Absperrmaterial, B01, M03)}",
     "status": "akzeptiert",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "notiz": "LAUF 4, essai : décision prise après la clôture de novembre",
     "rolle": "material",
     "schreibRechte": null
@@ -11308,7 +11308,7 @@
    "eingabe": {
     "id": "{id d'une Rückgabe de novembre déjà décidée akzeptiert}",
     "status": "abgelehnt",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : décision de novembre rejugée après la clôture",
     "rolle": "material",
     "schreibRechte": null
@@ -11519,7 +11519,7 @@
     "id": "<id d'un notenVorschlag en statut angenommen, dont le point a été posé le 27.11>",
     "entscheidung": "abgelehnt",
     "begruendung": "LAUF 4, essai : proposition refusée après la clôture de novembre",
-    "wer": "Sabine Krug"
+    "wer": "VT2609 Lohn"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -15575,7 +15575,7 @@
    "eingabe": {
     "id": "<id d'un PV signé en novembre, le plus récent de son véhicule>",
     "grund": "LAUF 4, essai : PV de novembre révoqué après la clôture",
-    "wer": "Dennis Baum",
+    "wer": "VT2609 Fuhrpark",
     "rolle": "fuhrpark"
    },
    "erwartet": {
@@ -16398,13 +16398,13 @@
      "quelle": "sakra",
      "fileId": "ln-vt2609-b04-2026-11-27",
      "fname": "LN_VT2609-B04_2026-11-27.pdf",
-     "wer": "Piotr Zieliński"
+     "wer": "VT2609 Mitarbeiter (Demo)"
     },
     "grundId": "falsches_datum",
     "note": "",
     "akteur": "Carla Ihde",
     "baustelle": "VT2609-B04 Saarbrücken",
-    "wer": "Piotr Zieliński",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "maId": "m13",
     "sprache": "pl",
     "datum": "2026-11-27"
@@ -16476,7 +16476,7 @@
      "quelle": "sakra",
      "fileId": "ln-vt2609-b06-2026-11-27",
      "fname": "LN_VT2609-B06_2026-11-27.pdf",
-     "wer": "Kamil Nowak",
+     "wer": "VT2609 Mitarbeiter (Demo)",
      "pruefer": "Carla Ihde",
      "pruefTs": "2026-11-28T09:10:00.000Z"
     },
@@ -16486,7 +16486,7 @@
     "schreibRechte": null,
     "monat": "2026-11",
     "baustelle": "VT2609-B06 Nürnberg",
-    "wer": "Kamil Nowak",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "maId": "m07",
     "sprache": "pl"
    },
@@ -16627,7 +16627,7 @@
      "quelle": "sakra",
      "fileId": "ln-vt2609-b05-2026-11-27",
      "fname": "LN_VT2609-B05_2026-11-27.pdf",
-     "wer": "Emre Kaya",
+     "wer": "VT2609 Mitarbeiter (Demo)",
      "pruefer": "Carla Ihde",
      "pruefTs": "2026-11-28T09:00:00.000Z"
     },
@@ -16637,7 +16637,7 @@
     "schreibRechte": null,
     "monat": "2026-11",
     "baustelle": "VT2609-B05 Darmstadt",
-    "wer": "Emre Kaya",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "maId": "m02",
     "sprache": "tr"
    },
@@ -17649,7 +17649,7 @@
    "torOrt": "src/modules/material/repository.js:2772",
    "eingabe": {
     "id": "{id de l'Ausgabe 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, posée par 2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle}",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : Ausgabe de novembre stornée après la clôture",
     "rolle": "material",
     "schreibRechte": null
@@ -17722,7 +17722,7 @@
    "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
     "grund": "LAUF 4, essai : journal remis à zéro après la clôture de novembre",
-    "wer": "Tim Reuter"
+    "wer": "VT2609 Material"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17790,7 +17790,7 @@
    "eingabe": {
     "id": "{id d'une Bewegung de novembre}",
     "grund": "LAUF 4, essai : mouvement supprimé après la clôture de novembre",
-    "wer": "Tim Reuter"
+    "wer": "VT2609 Material"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17859,7 +17859,7 @@
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "menge": 4,
     "grund": "LAUF 4, essai : correction d'une Ausgabe de novembre après la clôture",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "schreibRechte": null
    },
@@ -17927,7 +17927,7 @@
    "torOrt": "src/modules/material/repository.js:2775",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen en novembre : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : Fehlschlag de novembre levé après la clôture",
     "rolle": "material",
     "schreibRechte": null
@@ -17997,7 +17997,7 @@
    "eingabe": {
     "id": "{id d'un article PORTANT au moins un mouvement ou une Rückgabe de novembre — jamais l'article de test neuf du GOOD ACTOR, qui n'en a aucun}",
     "grund": "LAUF 4, essai : article supprimé après la clôture de novembre",
-    "wer": "Tim Reuter"
+    "wer": "VT2609 Material"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18064,7 +18064,7 @@
    "eingabe": {
     "id": "{id d'un Verbrauch confirmé en novembre (Schicht du 27.11)}",
     "grund": "LAUF 4, essai : Verbrauch de novembre retiré après la clôture",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "schreibRechte": null
    },
@@ -20672,7 +20672,7 @@
    "eingabe": {
     "id": "{id d'une Ausgabe de novembre stornée en novembre}",
     "grund": "LAUF 4, essai : Storno de novembre levé après la clôture",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "schreibRechte": null
    },
@@ -21156,7 +21156,7 @@
     "bewegungId": "{id d'une Ausgabe de novembre répondue en novembre}",
     "annahme": "abgelehnt",
     "grund": "LAUF 4, essai : Korrektur nach dem Monatsabschluss",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "schreibRechte": null
    },

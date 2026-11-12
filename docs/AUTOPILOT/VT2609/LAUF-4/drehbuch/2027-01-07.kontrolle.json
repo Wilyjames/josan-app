@@ -16,7 +16,7 @@
    "tor": "backup.dashboardsZuruecksetzen",
    "torOrt": "src/lib/backup.js:1046",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "Ende der Aufbauwoche: die operativen Tabellen des Probelaufs werden geleert, Planung und Stammdaten bleiben"
    },
    "erwartet": {
@@ -92,7 +92,7 @@
    "tor": "backup.adminProtokolleLoeschen",
    "torOrt": "src/lib/backup.js:1326",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
    },
    "erwartet": {
@@ -169,7 +169,7 @@
    "torOrt": "src/lib/baustelleCascade.js:3033",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
-    "wer": "Wilfrid Nya"
+    "wer": "VT2609 Master"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -244,7 +244,7 @@
    "tor": "materialRepository.bewegungenLeeren",
    "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
-    "wer": "Bettina Rau",
+    "wer": "VT2609 GF",
     "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
     "basis": {
      "art": "rest",
@@ -812,7 +812,7 @@
       "kategorie": "foto",
       "bezug": "VT2609-B03 Karlsruhe",
       "datum": "2026-11-27T08:30:00.000Z",
-      "wer": "Marek Wolf",
+      "wer": "VT2609 Einsatzleitung",
       "herkunft": {
        "view": "postfach",
        "key": "23.11-29.11.26|2"
@@ -821,7 +821,7 @@
       "entfalleneBaustelle": "VT2609-B03 Karlsruhe"
      }
     ],
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Einsatzleitung",
     "grund": "LAUF 4, essai : Baustelle entière supprimée, pièces archivées",
     "drole": "einsatzleiter",
     "am": "2026-11-28T16:00:00.000Z"
@@ -1287,7 +1287,7 @@
    "eingabe": {
     "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
     "optionen": {
-     "wer": "Wilfrid Nya",
+     "wer": "VT2609 Master",
      "schnappschuss": true
     }
    },

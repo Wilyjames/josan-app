@@ -543,7 +543,7 @@
     "notiz": "LAUF 4, amont : pièce à archiver",
     "pruefung": {
      "status": "geprueft",
-     "wer": "Petra Sommer"
+     "wer": "VT2609 Verwaltung"
     }
    },
    "erwartet": {
@@ -8793,7 +8793,7 @@
     "bi": 0,
     "d": 3,
     "status": "bestaetigt",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Teamleiter",
     "bemerkung": null,
     "baustelle": "VT2609-B01 Frankfurt",
     "schichtDatum": "2026-11-26",
@@ -8864,7 +8864,7 @@
     "bi": 0,
     "d": 3,
     "status": "bestaetigt",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Teamleiter",
     "bemerkung": "LAUF 4, essai : situation finale validée",
     "baustelle": "VT2609-B01 Frankfurt",
     "schichtDatum": "2026-11-26",
@@ -9014,7 +9014,7 @@
     "bi": 0,
     "d": 3,
     "status": "bestaetigt",
-    "wer": "Qualitätsmanagement",
+    "wer": "VT2609 Teamleiter",
     "bemerkung": "LAUF 4, essai : situation finale validée",
     "baustelle": "VT2609-B01 Frankfurt",
     "schichtDatum": "2026-11-26",
@@ -9108,7 +9108,7 @@
     "bi": 1,
     "d": 3,
     "status": "bestaetigt",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Einsatzleitung",
     "bemerkung": "LAUF 4, essai : second onglet, autre Kasten",
     "baustelle": "VT2609-B05 Darmstadt",
     "schichtDatum": "2026-11-26",
@@ -11846,7 +11846,7 @@
     "schaedenUebernahme": true,
     "selbstAbholung": false,
     "unterschriftId": "sig-lauf4-fz01-uebernahme",
-    "wer": "Dennis Baum",
+    "wer": "VT2609 Fuhrpark",
     "rolle": "fuhrpark",
     "basis": {
      "art": "rest",
@@ -12023,7 +12023,7 @@
     "schaedenUebernahme": true,
     "selbstAbholung": false,
     "unterschriftId": "sig-lauf4-fz01-uebernahme",
-    "wer": "Hakan Öz",
+    "wer": "VT2609 Fuhrpark",
     "rolle": "kraftstoff",
     "basis": {
      "art": "rest",
@@ -12123,7 +12123,7 @@
     "schaedenUebernahme": false,
     "selbstAbholung": false,
     "unterschriftId": "sig-lauf4-fz01-rueckgabe",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Fuhrpark",
     "rolle": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollAnlegen#kontrolle"
@@ -24019,7 +24019,7 @@
    "eingabe": {
     "baustelle": "VT2609-B03 Karlsruhe",
     "erwartet": "<le jeton posé>",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "basis": {
      "art": "rest",
@@ -24168,7 +24168,7 @@
    "eingabe": {
     "baustelle": "VT2609-B03 Karlsruhe",
     "erwartet": "<le jeton posé>",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Material",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
@@ -24252,7 +24252,7 @@
    "torOrt": "src/modules/material/baustellenQr.js:65",
    "eingabe": {
     "baustelle": "VT2609-B01 Frankfurt",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Material",
     "rolle": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|material|passage|baustellenQrRepository.baustellenQrEntziehen#kontrolle"
@@ -24344,7 +24344,7 @@
    "eingabe": {
     "baustelle": "VT2609-B03 Karlsruhe",
     "erwartet": "",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "basis": {
      "art": "rest",
@@ -24493,7 +24493,7 @@
    "eingabe": {
     "baustelle": "VT2609-B03 Karlsruhe",
     "erwartet": "",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Material",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
@@ -24578,7 +24578,7 @@
    "eingabe": {
     "baustelle": "VT2609-B01 Frankfurt",
     "erwartet": "",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Material",
     "rolle": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|material|passage|baustellenQrRepository.baustellenQrErzeugen#kontrolle"
@@ -24672,7 +24672,7 @@
     "typ": "ausgabe",
     "baustelle": "VT2609-B01 Frankfurt",
     "menge": 3,
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "empfaenger": "Camille Perrin",
     "empfaengerId": "m03",
     "empfaengerGeplant": true,
@@ -24759,7 +24759,7 @@
     "typ": "ausgabe",
     "baustelle": "VT2609-B01 Frankfurt",
     "menge": 3,
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "empfaenger": "Camille Perrin",
     "empfaengerId": "m03",
     "empfaengerGeplant": true,
@@ -24924,7 +24924,7 @@
     "typ": "ausgabe",
     "baustelle": "VT2609-B01 Frankfurt",
     "menge": 3,
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Material",
     "empfaenger": "Camille Perrin",
     "empfaengerId": "m03",
     "empfaengerGeplant": true,
@@ -25022,7 +25022,7 @@
     "typ": "ausgabe",
     "baustelle": "VT2609-B03 Karlsruhe",
     "menge": 3,
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Material",
     "empfaenger": "Léa Martin",
     "empfaengerId": "m08",
     "empfaengerGeplant": true,
@@ -25124,7 +25124,7 @@
    "torOrt": "src/modules/material/repository.js:2773",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "",
     "basis": {
      "art": "rest",
@@ -25199,7 +25199,7 @@
    "torOrt": "src/modules/material/repository.js:2773",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : la remise n'est jamais arrivée sur le chantier",
     "basis": {
      "art": "rest",
@@ -25344,7 +25344,7 @@
    "torOrt": "src/modules/material/repository.js:2773",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : la remise n'est jamais arrivée sur le chantier",
     "basis": {
      "art": "rest",
@@ -25534,7 +25534,7 @@
     "person": "Camille Perrin",
     "eigentum": "josan",
     "firma": null,
-    "wer": "Camille Perrin",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -25692,7 +25692,7 @@
     "person": "Camille Perrin",
     "eigentum": "josan",
     "firma": null,
-    "wer": "Camille Perrin",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -25784,7 +25784,7 @@
     "person": "Camille Perrin",
     "eigentum": "josan",
     "firma": null,
-    "wer": "Camille Perrin",
+    "wer": "VT2609 Mitarbeiter (Demo)",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle"
     }
@@ -25875,7 +25875,7 @@
    "eingabe": {
     "kategorie": "werkzeug",
     "aktiv": true,
-    "wer": "Bettina Rau",
+    "wer": "VT2609 GF",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -26027,7 +26027,7 @@
      "eingabe": {
       "kategorie": "werkzeug",
       "aktiv": false,
-      "wer": "Bettina Rau"
+      "wer": "VT2609 GF"
      }
     }
    }
@@ -26047,7 +26047,7 @@
    "eingabe": {
     "kategorie": "werkzeug",
     "aktiv": true,
-    "wer": "Marco Lenz",
+    "wer": "VT2609 GF",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -26134,7 +26134,7 @@
    "eingabe": {
     "kategorie": "atws",
     "aktiv": true,
-    "wer": "Marek Wolf",
+    "wer": "VT2609 GF",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|gf|passage|materialRepository.qrEinzelKategorieSetzen#kontrolle"
     }
@@ -26231,7 +26231,7 @@
     "baustelle": "VT2609-B04 Saarbrücken",
     "menge": 4,
     "grund": "",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "empfaenger": "Piotr Zieliński",
     "empfaengerId": "m13",
     "rolle": "material",
@@ -26314,7 +26314,7 @@
     "baustelle": "VT2609-B04 Saarbrücken",
     "menge": 4,
     "grund": "LAUF 4, essai : quatre Funkgeräte auf der Strecke verloren",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "empfaenger": "Piotr Zieliński",
     "empfaengerId": "m13",
     "rolle": "material",
@@ -26470,7 +26470,7 @@
     "baustelle": "VT2609-B04 Saarbrücken",
     "menge": 4,
     "grund": "LAUF 4, essai : quatre Funkgeräte auf der Strecke verloren",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Material",
     "empfaenger": "Piotr Zieliński",
     "empfaengerId": "m13",
     "rolle": "teamleiter",
@@ -26565,7 +26565,7 @@
     "baustelle": "VT2609-B03 Karlsruhe",
     "menge": 1,
     "grund": "LAUF 4, essai : ATWS-Set défectueux sur place",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Material",
     "empfaenger": "Sarah Collins",
     "empfaengerId": "m11",
     "rolle": "chefin",
@@ -29533,7 +29533,7 @@
      }
     ],
     "jetzt": "2026-11-26T08:00:00.000Z",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "basis": {
      "art": "rest",
@@ -29682,7 +29682,7 @@
      }
     ],
     "jetzt": "2026-11-26T08:00:00.000Z",
-    "wer": "Marek Wolf",
+    "wer": "VT2609 Master",
     "rolle": "einsatzleiter",
     "basis": {
      "art": "rest",
@@ -29778,7 +29778,7 @@
      }
     ],
     "jetzt": "2026-11-26T08:00:05.000Z",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 GF",
     "rolle": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|master|passage|bilanzRepository.wochenbildVormerken#kontrolle"
@@ -29885,7 +29885,7 @@
      }
     ],
     "jetzt": "2026-11-26T08:00:00.000Z",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "basis": {
      "art": "rest",
@@ -32338,7 +32338,7 @@
     "notiz": "LAUF 4, essai : renouvellement",
     "pruefung": {
      "status": "geprueft",
-     "wer": "Petra Sommer"
+     "wer": "VT2609 Verwaltung"
     }
    },
    "erwartet": {
@@ -32489,7 +32489,7 @@
     "notiz": "LAUF 4, essai : renouvellement",
     "pruefung": {
      "status": "geprueft",
-     "wer": "Petra Sommer"
+     "wer": "VT2609 Verwaltung"
     }
    },
    "erwartet": {
@@ -32575,7 +32575,7 @@
     "fname": "P-VT2609-M14-Aufenthaltstitel-Erneuerung.pdf",
     "pruefung": {
      "status": "geprueft",
-     "wer": "Petra Sommer"
+     "wer": "VT2609 Verwaltung"
     },
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentSpeichern#kontrolle"
@@ -39617,7 +39617,7 @@
      }
     ],
     "jetzt": "2026-11-26T08:00:00.000Z",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "basis": {
      "art": "rest",
@@ -45901,7 +45901,7 @@
    "eingabe": {
     "id": "<id du PV rendu par protokollAnlegen>",
     "grund": "LAUF 4, essai : PV sur le mauvais véhicule",
-    "wer": "Dennis Baum",
+    "wer": "VT2609 Fuhrpark",
     "rolle": "fuhrpark",
     "basis": {
      "art": "rest",
@@ -52448,7 +52448,7 @@
    "torOrt": "src/modules/material/repository.js:2772",
    "eingabe": {
     "id": "{id de l'Ausgabe 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, posée par 2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle}",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : Ausgabe saisie en double, stornée",
     "basis": {
      "art": "rest",
@@ -52607,7 +52607,7 @@
    "tor": "materialRepository.bewegungenLeeren",
    "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
-    "wer": "Bettina Rau",
+    "wer": "VT2609 GF",
     "grund": "",
     "basis": {
      "art": "rest",
@@ -52682,7 +52682,7 @@
    "tor": "materialRepository.bewegungenLeeren",
    "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
-    "wer": "Bettina Rau",
+    "wer": "VT2609 GF",
     "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
     "basis": {
      "art": "rest",
@@ -52843,7 +52843,7 @@
    "tor": "materialRepository.bewegungenLeeren",
    "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
-    "wer": "Marco Lenz",
+    "wer": "VT2609 GF",
     "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
     "basis": {
      "art": "rest",
@@ -52930,7 +52930,7 @@
    "tor": "materialRepository.bewegungenLeeren",
    "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
-    "wer": "Marek Wolf",
+    "wer": "VT2609 GF",
     "grund": "LAUF 4, essai : second onglet, même remise à zéro",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|gf|passage|materialRepository.bewegungenLeeren#kontrolle"
@@ -53025,7 +53025,7 @@
    "torOrt": "src/modules/material/repository.js:2760",
    "eingabe": {
     "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "",
     "basis": {
      "art": "rest",
@@ -53104,7 +53104,7 @@
    "torOrt": "src/modules/material/repository.js:2760",
    "eingabe": {
     "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : ligne saisie à tort",
     "basis": {
      "art": "rest",
@@ -53275,7 +53275,7 @@
    "torOrt": "src/modules/material/repository.js:2760",
    "eingabe": {
     "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : ligne saisie à tort",
     "basis": {
      "art": "rest",
@@ -53364,7 +53364,7 @@
    "torOrt": "src/modules/material/repository.js:2760",
    "eingabe": {
     "id": "{id d'une seconde Ausgabe saisie à tort, rendue par materialRepository.bewegungBuchen}",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : second onglet, seconde ligne",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|material|passage|materialRepository.bewegungLoeschen#kontrolle"
@@ -53462,7 +53462,7 @@
     "id": "{id de l'Ausgabe a01 : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, 26.11}",
     "menge": 4,
     "grund": "",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "schreibRechte": null,
     "basis": {
@@ -53540,7 +53540,7 @@
     "id": "{id de l'Ausgabe a01 : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, 26.11}",
     "menge": 4,
     "grund": "LAUF 4, essai : quatre colis comptés au lieu de trois",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "schreibRechte": null,
     "basis": {
@@ -53709,7 +53709,7 @@
     "id": "{id de l'Ausgabe a01 : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, 26.11}",
     "menge": 4,
     "grund": "LAUF 4, essai : quatre colis comptés au lieu de trois",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Material",
     "rolle": "teamleiter",
     "schreibRechte": null,
     "basis": {
@@ -53799,7 +53799,7 @@
     "id": "{id de l'Ausgabe a01}",
     "menge": 5,
     "grund": "LAUF 4, essai : second onglet, autre quantité",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Material",
     "rolle": "chefin",
     "schreibRechte": null,
     "_zweitesOnglet": {
@@ -53894,7 +53894,7 @@
    "torOrt": "src/modules/material/repository.js:2775",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "",
     "basis": {
      "art": "rest",
@@ -53969,7 +53969,7 @@
    "torOrt": "src/modules/material/repository.js:2775",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : la remise était arrivée, le Fehlschlag était faux",
     "basis": {
      "art": "rest",
@@ -54140,7 +54140,7 @@
    "torOrt": "src/modules/material/repository.js:2775",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : la remise était arrivée, le Fehlschlag était faux",
     "basis": {
      "art": "rest",
@@ -54227,7 +54227,7 @@
    "torOrt": "src/modules/material/repository.js:2775",
    "eingabe": {
     "id": "{id de l'Ausgabe a12}",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : second onglet, même levée",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|material|passage|materialRepository.fehlschlagAufheben#kontrolle"
@@ -54469,7 +54469,7 @@
    "eingabe": {
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "basis": {
      "art": "rest",
@@ -54532,7 +54532,7 @@
    "eingabe": {
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "LAUF 4, essai : méprise, l'équipement était là",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "basis": {
      "art": "rest",
@@ -54690,7 +54690,7 @@
    "eingabe": {
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "LAUF 4, essai : méprise, l'équipement était là",
-    "wer": "Jonas Reuter",
+    "wer": "VT2609 Material",
     "rolle": "statistiker",
     "basis": {
      "art": "rest",
@@ -54763,7 +54763,7 @@
    "eingabe": {
     "id": "{id du signalement}",
     "grund": "LAUF 4, essai : second onglet, même retrait",
-    "wer": "Bettina Rau",
+    "wer": "VT2609 Material",
     "rolle": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|material|passage|materialRepository.nichtErhaltenZuruecknehmen#kontrolle"
@@ -62006,7 +62006,7 @@
    "eingabe": {
     "id": "{id de l'Ausgabe stornée 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, rendue par 2026-11-26|material|passage|materialRepository.ausgabeStornieren#kontrolle}",
     "grund": "LAUF 4, essai : mauvaise ligne stornée, la marchandise est bien sur le chantier",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material",
     "schreibRechte": null,
     "basis": {
@@ -66642,7 +66642,7 @@
     "bi": 0,
     "d": 3,
     "status": "bestaetigt",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Teamleiter",
     "bemerkung": "LAUF 4, essai : situation finale validée",
     "baustelle": "VT2609-B01 Frankfurt",
     "schichtDatum": "2026-11-26",
@@ -66714,7 +66714,7 @@
       "bi": 0,
       "d": 3,
       "status": "offen",
-      "wer": "Marco Lenz",
+      "wer": "VT2609 Teamleiter",
       "bemerkung": "LAUF 4, essai R2 : décision retirée",
       "baustelle": "VT2609-B01 Frankfurt",
       "schichtDatum": "2026-11-26",
@@ -66929,7 +66929,7 @@
     "schaedenUebernahme": true,
     "selbstAbholung": false,
     "unterschriftId": "sig-lauf4-fz01-uebernahme",
-    "wer": "Dennis Baum",
+    "wer": "VT2609 Fuhrpark",
     "rolle": "fuhrpark",
     "basis": {
      "art": "rest",
@@ -66997,7 +66997,7 @@
      "eingabe": {
       "id": "<id du PV rendu par protokollAnlegen>",
       "grund": "LAUF 4, essai : PV sur le mauvais véhicule",
-      "wer": "Dennis Baum",
+      "wer": "VT2609 Fuhrpark",
       "rolle": "fuhrpark"
      }
     }
@@ -67950,7 +67950,7 @@
      }
     ],
     "jetzt": "2026-11-26T08:00:00.000Z",
-    "wer": "Wilfrid Nya",
+    "wer": "VT2609 Master",
     "rolle": "master",
     "basis": {
      "art": "rest",
@@ -70515,7 +70515,7 @@
    "eingabe": {
     "baustelle": "VT2609-B03 Karlsruhe",
     "erwartet": "",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material"
    },
    "erwartet": {
@@ -70581,7 +70581,7 @@
    "eingabe": {
     "baustelle": "VT2609-B03 Karlsruhe",
     "erwartet": "<le jeton posé>",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "rolle": "material"
    },
    "erwartet": {
@@ -70646,7 +70646,7 @@
    "torOrt": "src/modules/material/repository.js:2801",
    "eingabe": {
     "id": "{id du Verlust}",
-    "wer": "Tim Reuter",
+    "wer": "VT2609 Material",
     "grund": "LAUF 4, essai : Verlust faux, ligne retirée"
    },
    "erwartet": {

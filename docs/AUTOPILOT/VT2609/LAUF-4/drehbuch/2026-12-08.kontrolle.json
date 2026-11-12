@@ -2122,7 +2122,7 @@
    "eingabe": {
     "id": "material_nicht_bereit:VT2609-B04",
     "grund": "Nicht unsere Bereitstellung : das Gerät gehört dem Fuhrpark",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Material",
     "regel": "material_nicht_bereit",
     "sid": null,
     "baustelle": "VT2609-B04",
@@ -2206,7 +2206,7 @@
    "eingabe": {
     "lfd": "ln_fehlt:VT2609-B02|vertagt|2026-12-01",
     "grund": "Der Lieferschein ist doch schon da",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Master",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2293,7 +2293,7 @@
     "besitzer": "kraftstoff",
     "text": "Tankbeleg fehlt",
     "grund": "Beleg liegt vor, die Quittung vom 24.11. ist nachgereicht",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Master",
     "ziel": "fuel",
     "basis": {
      "art": "rest",
@@ -2377,7 +2377,7 @@
     "id": "ln_fehlt:VT2609-B02",
     "bis": "2026-12-01",
     "grund": "Der Lieferschein wird erst am Montag erwartet",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Master",
     "regel": "ln_fehlt",
     "sid": null,
     "baustelle": "VT2609-B02",
@@ -2465,7 +2465,7 @@
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "grund": "der Beleg gehört zu einer anderen Betankung, Fall wieder offen",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Master",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3325,7 +3325,7 @@
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
-    "wer": "Marco Lenz",
+    "wer": "VT2609 Teamleiter",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
