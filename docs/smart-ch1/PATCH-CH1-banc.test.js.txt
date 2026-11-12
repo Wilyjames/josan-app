@@ -1,0 +1,17 @@
+// Banc du PATCH CH1 pour A.chef-uniques — à poser en src/modules/smart/__tests__/band-sieben-hote.test.js avec
+// docs/smart-ch1/PATCH-CH1-App.jsx.diff. ROUGE avant le patch, VERT après.
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+const app = readFileSync(resolve(__dirname, "../../../legacy/App.jsx"), "utf8");
+describe("CH1 · la coque mêle les sept dimensions à la bande, sous AUS", () => {
+  it("la bande passe par bandSiebenMischen, avec l'interrupteur", () => {
+    expect(app).toMatch(/const beifahrerJetzt=\(\)=>bandSiebenMischen\(beifahrerFuer\(drole,view,menueWelt,\{/);
+    expect(app).toMatch(/\{an:bandSiebenEin\}\);const josanBeifahrer=beifahrerJetzt\(\);/);
+    expect(app).toMatch(/bandSiebenEin\?bandSiebenSaetze\(drole,view,menueWelt,/);
+  });
+  it("les chaînes et les variantes ne se lisent hors Lage que sous EIN", () => {
+    expect(app).toMatch(/queryKey:\["ketten","lage"\],enabled:aufLage\|\|bandSiebenEin,/);
+    expect(app).toMatch(/queryKey:\["projekte","lage"\],enabled:aufLage\|\|bandSiebenEin,/);
+  });
+});
