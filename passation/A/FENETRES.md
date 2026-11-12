@@ -10,7 +10,7 @@ Les sessions du compte A ne sont joignables QUE par le bus depuis M2.
 | A.chef-uniques | session_016ocQJbAK3xyVBTf2pLvKnF | App.jsx, styles.js (jeton prêté à M3.chef-css), roles.js | T36 (sortir les gros écrans d'App.jsx) + toutes les FAUTES de ces 3 fichiers |
 | A.u-app1 | session_016ocQJbBto8E16FLqaSqETL | App.jsx | P027-5, P067-5, p047 (navigateur, dans un arbre avec garde) |
 | A.u-app3 | session_016ocQJZpkXUU1GqQqbfaoRX | App.jsx (2e fenêtre) | wagons f, g, h pour le 34 |
-| A.mig | session_016ocQJZK4r6Y2NegHutHNZx | relecture des migrations, sondes, ordre de pose | ordre 34 : 418400 → 429000 → 429100 → 429200 → 429300 → 429320 → 429400–429440 → 429500 → 429520 → 429530 → 429700 → 429810 → 429820 → 429840 → 429850 → 429880(HORS, décision) → 429942 → 429944 → 431000 ; + RENDUS de la file |
+| A.mig | session_016ocQJZK4r6Y2NegHutHNZx | relecture des migrations, sondes, ordre de pose | ordre 34 (418400 SORTI 08:10Z, 429420 ENTRE, 429430 sous AUS ou hors) : 429000 → 429100 → 429200 → 429300 → 429320 → 429400–429440 → 429500 → 429520 → 429530 → 429700 → 429810 → 429820 → 429840 → 429850 → 429880(HORS, décision) → 429942 → 429944 → 431000 ; + RENDUS de la file |
 
 ## Autres comptes (bus seulement)
 - M1 (coordinateur M1) : ba-01, ba-02, ba-04, ba-05, ba-11… ; file T01–T11, T42, T47, T48 ; H-MAT-VERLUST (M1.ba-05).

@@ -174,3 +174,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 07:43Z A : PROPRIÉTAIRE — passation A→M2 préparée (passation/A/), effet au signal du propriétaire. Photo ETAT.md toutes les 30 min ; chaque fenêtre A.* écrit passation/A/fenetres/<adresse>.md toutes les 30 min.
 - 07:50Z A : 33b EN PROD @ed6b4c7ad0 index-_OnAG91x (BA06-B2 ①), 3 URL OK, journaux propres. Base du 34.
 - 07:51Z A : 429430 NON confirmé (paie sans AUS) → AUS lohn.abzug_folgemonat demandé à M2.chef-serveur-2, sinon hors 34. 418400 et 429440 OUI.
+- 07:53Z A : R-01 — 429420 (AUS fuhrpark.rf2_archiv) entre au 34 ; 418400 sort (redéfinition sans AUS).
