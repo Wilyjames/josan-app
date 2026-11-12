@@ -24,7 +24,7 @@ Attendu : les 8 sont « (absent = AUS) », et e42_40 vaut scharf = false (ou n'a
 
 Pour `material:uebergabe_tuer`, la migration 428700 et le wagon client m2/zero-p004-02-1111 sont déjà en prod (vérifié). Seul le basculement reste.
 
-1 à 6 : six gardes étroites (chat, dispo, sakra, material, kraftstoff ×2). Un profil y perd un geste que l'app n'emprunte pas.
+1 à 5 : cinq gardes étroites (chat, dispo, sakra, material, kraftstoff:server_eingang). La 6 (masque kraftstoff) est BLOQUÉE, voir §6. Un profil y perd un geste que l'app n'emprunte pas.
 7 : `stammdaten.adresse_nur_recht`, qui retire une écriture à des profils (nommés dans la fiche).
 8 : `app_state:stempel` touche la table centrale : on observe le staging plus longtemps avant de passer en prod.
 9 : `e42_40` (porte c15) : les comptes désactivés ou sans profil perdent le serveur. Il faut d'abord **compter et nommer** ces comptes, et l'on joue cette porte seule.
@@ -358,7 +358,12 @@ Côté écran (montrer l'heure du téléphone si elle diffère) : FAUTE à M1.c-
 
 </details>
 
-## 6. `kraftstoff:geld_einsatzleitung_maske` = "an" (fiche kraftstoff-geld-einsatzleitung-maske.md)
+## 6. ⚠ BLOQUÉE — `kraftstoff:geld_einsatzleitung_maske` = "an" (fiche kraftstoff-geld-einsatzleitung-maske.md)
+
+**À NE PAS ALLUMER pour l'instant** (relevé par M2.chef-serveur-2, …gwcy, et vérifié à 13:13Z). Sur la prod ed7fbec01e,
+`src/legacy/App.jsx` ne lit pas le masque : 0 occurrence de kfGeldMaske, BETRAG_VERDECKT ou de la clé. Le Wochenplan affiche
+`betragFreigegeben` / `betragVorschlag`. Sous AN, l'Einsatzleitung y verrait des montants vides. Fuhrpark, lui, lit déjà le masque.
+La fiche le dit elle-même : « Basculer AN après que ces écrans lisent le masque ». Il faut d'abord un patch App.jsx (A.u-app2 / A.chef-uniques).
 
 Clé `app_config.read_from["kraftstoff:geld_einsatzleitung_maske"]`, valeur lue par le code : **`"an"`** (toute autre valeur = AUS).
 
@@ -599,14 +604,16 @@ alter role authenticator reset pgrst.db_pre_request; notify pgrst, 'reload confi
 - Une table créée **après** 424000 n'a pas la policy : rejouer `select public.konto_gueltig_sperre_setzen(true);` (service_role). Le banc nomme les tables qui manquent.
 - Porte AUS : le coût par requête est la lecture d'une ligne de `app_state_c15_schalter`.
 
-## Groupé (seulement si M2 veut les 8 clés read_from d'un coup, après le staging de chacune)
+## Groupé (seulement si M2 veut les 7 clés read_from d'un coup, après le staging de chacune)
+
+`kraftstoff:geld_einsatzleitung_maske` n'est PAS dans le groupé : voir §6 (bloquée tant qu'App.jsx ne lit pas le masque).
 ```sql
-update public.app_config set value = value || '{"chat:tabellen_schutz": "an", "dispo:nachricht_grenze": "an", "sakra:schreiben_fest": "an", "material:uebergabe_tuer": "an", "kraftstoff:server_eingang": "an", "kraftstoff:geld_einsatzleitung_maske": "an", "stammdaten.adresse_nur_recht": "ein", "app_state:stempel": "server"}'::jsonb where key = 'read_from';
+update public.app_config set value = value || '{"chat:tabellen_schutz": "an", "dispo:nachricht_grenze": "an", "sakra:schreiben_fest": "an", "material:uebergabe_tuer": "an", "kraftstoff:server_eingang": "an", "stammdaten.adresse_nur_recht": "ein", "app_state:stempel": "server"}'::jsonb where key = 'read_from';
 ```
 RETOUR groupé (une ligne) :
 ```sql
-update public.app_config set value = value - 'chat:tabellen_schutz' - 'dispo:nachricht_grenze' - 'sakra:schreiben_fest' - 'material:uebergabe_tuer' - 'kraftstoff:server_eingang' - 'kraftstoff:geld_einsatzleitung_maske' - 'stammdaten.adresse_nur_recht' - 'app_state:stempel' where key = 'read_from';
+update public.app_config set value = value - 'chat:tabellen_schutz' - 'dispo:nachricht_grenze' - 'sakra:schreiben_fest' - 'material:uebergabe_tuer' - 'kraftstoff:server_eingang' - 'stammdaten.adresse_nur_recht' - 'app_state:stempel' where key = 'read_from';
 ```
-La porte e42_40 ne fait jamais partie du groupé : elle se joue seule (§9).
+La porte e42_40 ne fait jamais partie du groupé, ni la clé kraftstoff du §6 : elle se joue seule (§9).
 
 Vérifié dans PGlite (12.11, 13:15Z) : l'état (§0), l'EIN groupé et le RETOUR groupé passent. Après l'EIN, les 8 clés ont la bonne valeur ; après le RETOUR, read_from est identique à l'état d'avant ; une clé déjà présente (`chantier:spiegel_fest`) n'est pas touchée.
