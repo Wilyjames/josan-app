@@ -42,6 +42,15 @@ const FAMILLES = [
   // ligne de ce composant-là mais de la feuille.
   { n: 9, profil: "Administrator", vue: "ln", onglet: "Postfach", sel: '[data-anker="ln-postfach.aufgabe"]', seuil: 4.5, audit: "2,76:1", nom: "ligne de tâche du postfach LN" },
   { n: 10, profil: "Verwaltung", vue: "postfach", sel: ".ca-btn.ca-wa", seuil: 3, art: "fond", audit: "2,50:1", nom: "pastille WhatsApp (teinte de marque)" },
+  // 12.11 10:40Z (reprise M2.smart-f3) : les 5 familles de contraste du tri 403/405 de
+  // M2.reste-non-fait (origin/m2/banc-403-405-1112 @3d5493c036, profil Geschäftsführung,
+  // base 33b). A.4 (.pk-leer) = famille 4 ; A.2 (« ✓ » « — » du Postfach) est mesurée ici
+  // en famille 15, parce que la famille 1 (lot postfach-sombre) la couvre peut-être déjà.
+  { n: 11, profil: "Geschäftsführung", vue: "entscheidungen", sel: ".ef-info", seuil: 4.5, audit: "3,05:1 (rnf A.5)", nom: "« ⓘ » du champ de décision" },
+  { n: 12, profil: "Geschäftsführung", vue: "ln", sel: ".mod-bereich-unter, .ln-bereich-unter", seuil: 4.5, audit: "1,31:1 (rnf A.1, sombre, 1280)", nom: "sous-titre de bandeau de module" },
+  { n: 13, profil: "Geschäftsführung", vue: "ln", sel: ".ln-bereich-zahl", seuil: 4.5, audit: "1,53:1 (rnf A.3)", nom: "pastille de nombre d'un bandeau LN" },
+  { n: 14, profil: "Geschäftsführung", vue: "ln", sel: ".ln-card-tag", seuil: 4.5, audit: "2,99:1 (rnf A.3)", nom: "étiquette de carte LN" },
+  { n: 15, profil: "Geschäftsführung", vue: "postfach", sel: "td span", seuil: 4.5, audit: "1,79 à 2,72:1 (rnf A.2)", nom: "« ✓ » « — » du Postfach (Geschäftsführung)" },
 ];
 
 // La question de chef-css sur App.jsx:920 : `kvFarbe()` construit un
