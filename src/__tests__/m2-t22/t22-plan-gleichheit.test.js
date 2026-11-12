@@ -67,4 +67,18 @@ describe("T22 · plan de fin des doubles écritures", () => {
       expect(plan().domaines.find((x) => x.domaine === n).statut).not.toBe("a_basculer");
     }
   });
+  it("⑤ chaque domaine bloqué dit ce qui bloque (fichier:ligne qui existe) et qui doit le lever", () => {
+    expect(fs.existsSync(PLAN)).toBe(true);
+    const bloques = plan().domaines.filter((x) => x.statut === "bloque");
+    expect(bloques.map((x) => x.domaine).sort()).toEqual(["lohn", "verlauf", "verwaltung"]);
+    for (const d of bloques) {
+      expect(d.qui_leve, `${d.domaine} : qui lève`).toBeTruthy();
+      const refs = [...String(d.bloquant || "").matchAll(/((?:src|supabase)\/[\w./-]+\.(?:js|ts|sql)):(\d+)/g)];
+      expect(refs.length, `${d.domaine} : fichier:ligne`).toBeGreaterThan(0);
+      for (const [, f, l] of refs) {
+        expect(fs.existsSync(path.join(ROOT, f)), f).toBe(true);
+        expect(fs.readFileSync(path.join(ROOT, f), "utf8").split("\n").length, `${f}:${l}`).toBeGreaterThanOrEqual(Number(l));
+      }
+    }
+  });
 });
