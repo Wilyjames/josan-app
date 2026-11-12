@@ -176,7 +176,7 @@ export function nachweisVorlageDaten(n) {
     farbe: VORLAGE_FARBEN.grundlohn });
   for (const f of FUNKTIONS_KATALOG) {
     const x = n.lohnkosten.funktionen[f.code] || { stunden: 0, zusatz: 0, summe: 0 };
-    lz.push({ label: `${f.code} - ${f.kuerzel}`, total: x.stunden, menge: x.zusatz, summe: x.summe });
+    lz.push({ label: `${f.code} - ${f.kuerzel}`, total: x.stunden, menge: x.fest ? x.fest.satz : x.zusatz, summe: x.summe });   // P052-4 : une fonction au taux explicite imprime SON taux (interrupteur AUS : `fest` absent)
   }
   for (const id of ["up", "krank", "urlaub", "feiertag", "buero"]) {
     const z = zk(id);

@@ -420,7 +420,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                   {FUNKTIONS_KATALOG.filter((f) => n.lohnkosten.funktionen[f.code]).map((f) => {
                     const x = n.lohnkosten.funktionen[f.code];
                     return (<tr key={f.code}><td data-lbl={tt("Funktion")}>{f.code} – {f.kuerzel}</td>
-                      <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.zusatz ? euro(x.zusatz) : "—"}</td>
+                      <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.fest ? euro(x.fest.satz) : x.zusatz ? euro(x.zusatz) : "—"}</td>
                       <td className="r tnum" data-lbl={tt("Summe")}>{x.summe ? euro(x.summe) : "—"}</td></tr>);
                   })}
                   {ZEIT_KATEGORIEN.filter((z) => n.lohnkosten.kategorien[z.id]).map((z) => {
