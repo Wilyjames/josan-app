@@ -100,15 +100,17 @@ async function gehe(page, profil, view) {
 // --- onglets : fonctions passées au navigateur (voir le commentaire de lauf) ---
 const OG_LISTE = (sel) => {
   const ATTR = ["data-anker", "data-testid", "data-a", "data-horizont", "data-stapel", "data-v", "data-gruppe", "data-periode", "data-woche", "data-code"];
-  const label = (e) => { const c = e.cloneNode(true); const puces = c.querySelectorAll('[class*="zahl"],[class*="chip"],[class*="badge"],[class*="count"],[class*="pill"]'); puces.forEach((x) => x.remove()); const roh = (e.textContent || "").replace(/\s+/g, " ").trim(); let t = (c.textContent || "").replace(/\s+/g, " ").trim() || roh; /* chiffres COLLÉS au mot (« Heute5 ») = compteur ; « KW 45 » garde son nombre */ t = t.replace(/([^\d\s])\d+$/, "$1").trim(); return t.slice(0, 30) || roh.slice(0, 30); };
+  const label = (e) => { const c = e.cloneNode(true); const puces = c.querySelectorAll('[class*="zahl"],[class*="zaehler"],[class*="chip"],[class*="badge"],[class*="count"],[class*="pill"],sup'); puces.forEach((x) => x.remove()); const roh = (e.textContent || "").replace(/\s+/g, " ").trim(); let t = (c.textContent || "").replace(/\s+/g, " ").trim() || roh; /* chiffres COLLÉS au mot (« Heute5 ») = compteur ; « KW 45 » garde son nombre */ t = t.replace(/([^\d\s])\d+$/, "$1").trim(); return t.slice(0, 30) || roh.slice(0, 30); };
   const clef = (e) => ATTR.filter((a) => e.hasAttribute(a)).map((a) => a + "=" + e.getAttribute(a)).join("&");
   const vus = new Set(); const r = [];
   [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).forEach((e, i) => { const l = label(e); const k = clef(e) || "t:" + l; if (!l || vus.has(k)) return; vus.add(k); r.push({ k, label: l, rang: i }); });
+  // deux onglets distincts au même libellé ne doivent pas écrire la même case (M3.audit-dispo) : « Alle », « Alle #2 »
+  const zahl = {}; for (const o of r) { zahl[o.label] = (zahl[o.label] || 0) + 1; if (zahl[o.label] > 1) o.name = o.label + " #" + zahl[o.label]; else o.name = o.label; }
   return r;
 };
 const OG_KLICK = ([sel, o]) => {
   const ATTR = ["data-anker", "data-testid", "data-a", "data-horizont", "data-stapel", "data-v", "data-gruppe", "data-periode", "data-woche", "data-code"];
-  const label = (e) => { const c = e.cloneNode(true); const puces = c.querySelectorAll('[class*="zahl"],[class*="chip"],[class*="badge"],[class*="count"],[class*="pill"]'); puces.forEach((x) => x.remove()); const roh = (e.textContent || "").replace(/\s+/g, " ").trim(); let t = (c.textContent || "").replace(/\s+/g, " ").trim() || roh; /* chiffres COLLÉS au mot (« Heute5 ») = compteur ; « KW 45 » garde son nombre */ t = t.replace(/([^\d\s])\d+$/, "$1").trim(); return t.slice(0, 30) || roh.slice(0, 30); };
+  const label = (e) => { const c = e.cloneNode(true); const puces = c.querySelectorAll('[class*="zahl"],[class*="zaehler"],[class*="chip"],[class*="badge"],[class*="count"],[class*="pill"],sup'); puces.forEach((x) => x.remove()); const roh = (e.textContent || "").replace(/\s+/g, " ").trim(); let t = (c.textContent || "").replace(/\s+/g, " ").trim() || roh; /* chiffres COLLÉS au mot (« Heute5 ») = compteur ; « KW 45 » garde son nombre */ t = t.replace(/([^\d\s])\d+$/, "$1").trim(); return t.slice(0, 30) || roh.slice(0, 30); };
   const clef = (e) => ATTR.filter((a) => e.hasAttribute(a)).map((a) => a + "=" + e.getAttribute(a)).join("&");
   const tous = [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length);
   const el = tous.find((e) => (clef(e) || "t:" + label(e)) === o.k) || tous.find((e) => label(e) === o.label) || tous[o.rang];
@@ -154,7 +156,7 @@ async function lauf(profil, theme, touch, breiten) {
       await messeAlle(view, fait);
     } catch (e) { fehlt(view, fait, e); await neu(); }
     for (const o of onglets) {
-      const name = `${view}›${o.label}`;
+      const name = `${view}›${o.name}`;
       const f2 = new Set();
       try {
         await page.setViewportSize({ width: basisB, height: 900 });
