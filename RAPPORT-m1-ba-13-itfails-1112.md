@@ -45,6 +45,10 @@ Ratios t(×4)/t(×1), banc ln-kv-schreiben-perf-pglite, 5 passages sous le pièg
 - RÉGRESSION (nouveau filtre filtre-nav, lanceur-piège) : 392 fichiers ln + unterkunft + dokumentation : 5305 passed, 13 expected fail, 1 skipped, 2 failed, 0 sortante. Les 2 rouges EXISTENT DÉJÀ sur la prod @ed7fbec01e (vérifié en worktree) : qcm/r1-nachzug-szenen ② (réglé par ba-14 @4440b3ace9, pas encore en prod) et lauf4/sceaux-morts ② (ba-03b décide, aeo7).
 - Chaque commit intermédiaire est vert (uk-06 : 77 passed + 1 expected fail, uk-07 encore en it.fails).
 
+## DÉPENDANCE DE TRAIN (décision M1 16:05Z)
+**B @ebd5c55c79 exige r1-nachzug @da760eea80 (m1/ba-14-r1-nachzug-1112) avant elle.** Sans lui, qcm/r1-nachzug-szenen ② dépasse son délai de 20 s : il est à ~19,5 s sur la base du 35, et B ajoute ~0,9 s (FAUTE ioaz : ohneKommentare non mémoïsé). Preuves, worktree jetable, rien fusionné ici : tête + 4440b3ace9 → 4/4 en 5,3 s ; tête + da760eea80 (sans conflit) → r1-nachzug + kontrollen + uk-n1 18/18 en 8,1 s, 0 sortante.
+Régression rejouée SANS npx (./node_modules/.bin/vitest, 11 proxys d'outils retirés, filtre-nav, piège) : 376 fichiers, 5198 passed, 13 expected fail, 0 sortante, 2 failed (sceaux-morts ② de la base, r1-nachzug ② ci-dessus). Aucun journal npm, aucun paquet téléchargé.
+
 ## Reste
 - 27 it.fails vivants dans src/__tests__ (après A, B et pd-08 a).
 - Catégorie B : FINIE (ln-11, uk-06, uk-07, pd-08 b ; pd-08 a en constat déclaré).
