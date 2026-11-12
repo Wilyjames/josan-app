@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 11:36Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 12:04Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL sur PG16 local (et PGlite) AVANT toute pose. Je PRÉPARE : listes, sondes, verdicts. A et A.chef-train POSENT. Aucun geste staging/prod de ma part.
@@ -149,6 +149,11 @@ Ordre de pose = ordre numérique ci-dessous. Les 28 fichiers sont identiques oct
 - **conf2 v2 418430** (7a6c55ea…, @95ccb58dee) : OUI, R2 levée (une copie est refusée) ; 811/812, le seul rouge est l'acte c-eventlog (11:36Z).
 - **431140** : la branche @1dd97bddd2 est toujours rouge sur t12 (clé absente d'ETAT-CIBLE.json).
 
+- **12:04Z : TOUT PASSE À M2** (ordre du propriétaire de 12:00Z, relayé par A). Je ne réponds plus qu'à M2, par le bus (adresse « A »). C'est M2 qui pose.
+- Notes poussées : a/mig-1111 @b62a48cf87. Les outils du repreneur sont dans docs/a-mig-34/outils/ :
+  - rev.sh : n28, rejeu, bancs sans navigateur, env -u ;
+  - snap.sql : instantané du catalogue.
+
 ## EN COURS
 - Rien en cours de pose. Les demandes de relecture arrivent par le bus.
 
@@ -159,7 +164,7 @@ Ordre de pose = ordre numérique ci-dessous. Les 28 fichiers sont identiques oct
 5. Toute DEMANDE : /tmp/pg424/rv/rev.sh <tag> <branche>. Le script ne lance AUCUN banc navigateur et passe env -u VITE_SUPABASE_*. Il reste ensuite à lire les droits et l'interrupteur.
 
 ## J'ATTENDS
-- M2 (coordinateur en chef) : la suite du 34 (GO), l'issue choisie pour 429410, et le porteur des libellés et FAKTEN de H-MAT-VERLUST.
+- M2 (coordinateur en chef, mon seul interlocuteur) : la suite du 34 (GO), l'issue choisie pour 429410, et le porteur des libellés et FAKTEN de H-MAT-VERLUST.
 - Porteur de 431140 : la clé dans ETAT-CIBLE.json.
 - A.chef-train : la composition du 35.
 
