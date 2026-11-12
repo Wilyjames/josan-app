@@ -28,9 +28,11 @@
 | 20261112418440 | M1.ba-12 | T11 garde chat après la fin |
 | 20261112418450 | M1.ba-02 | T06 Urlaub accordé : raccourcir/annuler (garde trg_15v, AUS abwesenheit:aenderung_nach_genehmigung) |
 | 20261112418460 | M1.ba-04 | T01 Arbeitsunfall (remplace 20261111418300, jamais attribué) |
-| 20261112418470 | M1.ba-14 | T49 retirer un message envoyé (AUS komm:zuruecknehmen) |
+| 20261112418500 | M1.ba-14 | T49 retirer un message envoyé (AUS komm:zuruecknehmen) | (renuméroté par A 09:07Z : 418470 = T48)
 | 20261112418480 | M1.ba-05 | T02 dégâts : écriture directe fermée (AUS fuhrpark:schaden_nur_eigenes_fahrzeug) — réservé |
 | 20261112418490 | M1.ba-11 | T47 FZ coupure de minuit — réservé |
 | 20261112418450 | M1.ba-02 | T06 Urlaub accordé : raccourcir/annuler |
 | 20261112418460 | M1 | T01 Arbeitsunfall (renuméroté depuis 418300, qui n'était pas dans la réserve) |
 | 20261112418470 | M1.ba-15 | T48 Bautagebuch (418440 était déjà à T11 : collision évitée) |
+
+| 20261112418510 → 418590 | M1 | NOUVELLE réserve M1 (A, 09:07Z) — à prendre dans l'ordre, à inscrire ici |
