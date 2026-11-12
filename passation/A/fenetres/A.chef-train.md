@@ -354,3 +354,14 @@
   · M2 : SICHT-01 @876fe5a90c, puis SICHT-03 App.jsx + lohn-02 + W1 vitesse (audit-lib).
   · fautes-app : dumps-raus @8b85577359 seulement.
   · Oubliés du 35 : t03 (ba-01), ba-13 lot B, banc-borne de 418600.
+## 21:23Z
+- 35 : gate-sweep commité 75ab3cf2d4 (62 → 62, wocheArchivieren IDEMPOTENCE déclaré, AUS kraftstoff:wochen_archiv, porteur chef-uniques au 36). kette.sh STOP : kontrollen.mjs EXIT 1, 2 FAKTEN manquants (kanal.zuruecknehmen, kraftstoff.wocheArchivieren). Demande à chef-uniques sur le bus (…emw3), sur la branche zitate. GO vers 22:00–22:15Z.
+- FILE-36, corrections de M2 (21:21Z) :
+  · KS-02 → @f23bbaedf1 (AUS kraftstoff:beleg_nur_eigene), remplace 7880ff5030 ;
+  · FZ-01 → @42e188edff, remplace 616acb2824 ;
+  · ARBEITSUNFALL-01 : @05f3c72e71 + migration 418640 @484f6a3508, remplace t01 @308c57ca17 ;
+  · lohn-01 @ac99d8a7d5 (audit1011 ③ 3→4 déclaré) ;
+  · LN ba-13 m1/fix-ln-1112 @7f3f73e5f4 (AUS ln.als_erhalten_p062, ln.box_manuell_nur_ln ; JAMAIS les fix-ln0x). Faire le merge-tree contre l'union ln-ordre de M3 : la pile de M3 passe d'abord, ba-13 refusionne dessus ;
+  · W9+① @2dae816587, W11 @4c6cf1699f (base 35, 132/134, zone LN) ;
+  · smart-ki : un wagon m2/smart-ki-36-1112 (420600 + 420800) ;
+  · ETAT-CIBLE par acte de registre, toutes à null : kraftstoff:beleg_nur_eigene, ln.als_erhalten_p062, ln.box_manuell_nur_ln, ma:antraege_per_id, suche:ma_privat_nur_stamm, + les clés de M3.
