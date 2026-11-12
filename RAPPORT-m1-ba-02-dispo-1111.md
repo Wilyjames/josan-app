@@ -257,3 +257,5 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
 - ln-02 et ln-07 : décisions du propriétaire, demandées par M1 à M2. Rien écrit.
 - 13:40Z : ln-05 reste it.fails, reclassé D (décision M1), constat en commentaire (@d51d057a6b).
 - dat-05 : banc corrigé, bloecke() passe par le déclencheur 421970 (@728635d01d). Re-mesure, piège N=0 : MA 43 → 136 ms à vide (3,16), 3,4 sous charge ; l'it reste rouge, donc option (ii). Numéro 20261112418600 (M1). Plan envoyé à A.mig (…083s) : segments en lignes, kommt_vor ne lit plus le tableau. Rien d'écrit avant son OUI.
+- 14:26Z : ln-07 418560 (@7b1db602a4, md5 957c37d4…) et ln-02 418610 (@c904f085c8, md5 89e94bdc…, ln_pruefen seule) écrits, chacun sous son interrupteur AUS (chantier:ln_anfrage_empfaenger, chantier:ln_gf_pruefen), avec sa fiche docs/schalter. Bancs rouge → vert, sous le piège, N=0. Voisins : 92 fichiers (0 rouge) et 197 fichiers (0 rouge). lauf4/kontrollen 15/15. En relecture chez A.mig (…gfbr, …p795) ; RENDU à M2.
+- dat-05 : banc @728635d01d reverté (@b1dc5d9ff3) car il rendait le CONSTAT instable ; mesure par buffers avec 418600. dat-04 : j'attends le OUI de M2.
