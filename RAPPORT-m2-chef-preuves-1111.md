@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-12.11 09:11Z — prod 0ff68935e1 (HOTFIX LOGO 33c, DELTA-33c.md ; avant : DELTA-33b.md, DELTA-33b-temoins.md ; dernier large : DELTA-33a.md, b33a_ok.txt, res33a.tsv) : 411 PROUVÉES / 0 ROUVERTE / 37 pas dans ce train / 17 non tranchables / 79 ouvertes (dont PRÊTE-AUS) / 12 décisions = 556. État : scratchpad/etat33a.json. NAVIGATEUR seulement : arbre avec 6dfaaf9adb + vitest + env -u VITE_SUPABASE_* + CHROME_PATH headless-shell + lanceur-piège N = 0, un banc à la fois, dist effacé. Commits : M2 <m2@bus>.
+12.11 09:35Z — prod 41e9dfc9f7 (LOGO V2 33d, DELTA-33d.md ; avant : DELTA-33c.md ; avant : DELTA-33b.md, DELTA-33b-temoins.md ; dernier large : DELTA-33a.md, b33a_ok.txt, res33a.tsv) : 411 PROUVÉES / 0 ROUVERTE / 37 pas dans ce train / 17 non tranchables / 79 ouvertes (dont PRÊTE-AUS) / 12 décisions = 556. État : scratchpad/etat33a.json. NAVIGATEUR seulement : arbre avec 6dfaaf9adb + vitest + env -u VITE_SUPABASE_* + CHROME_PATH headless-shell + lanceur-piège N = 0, un banc à la fois, dist effacé. Commits : M2 <m2@bus>.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -396,4 +396,8 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 
 ## HOTFIX LOGO 33c EN PROD (0ff68935e1)
 - Images de public/ et sw.js (badge). 38 bancs ciblés sans navigateur : 474/474, 0 changement (DELTA-33c.md).
+- Compte inchangé : 411 / 0 / 37 / 17 / 79 / 12 = 556.
+
+## LOGO V2 33d EN PROD (41e9dfc9f7)
+- manifest (icône monochrome), images, desktop/windows. 43 bancs ciblés sans navigateur : 526/526, 0 changement (DELTA-33d.md).
 - Compte inchangé : 411 / 0 / 37 / 17 / 79 / 12 = 556.
