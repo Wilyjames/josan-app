@@ -42,7 +42,9 @@ async function thema(page, ziel) {
 async function schirm07(page) {
   await page.evaluate(() => { const p = "/ln"; history.pushState({ josanOrt: p }, "", p); dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: p } })); });
   await warten(2000);
-  const kpi = await page.evaluate(() => { const k = [...document.querySelectorAll('[title="Liste ohne LN/RE öffnen"]')].find((e) => e.getBoundingClientRect().width > 0); if (k) k.click(); return !!k; });
+  // 17:3xZ : au téléphone la tuile KPI n'est pas à l'écran ; l'onglet « Nach Tag » (button[data-gruppe=eingang], setSeg("offen")) ouvre le même écran 07.
+  const kpi = await page.evaluate(() => { const k = [...document.querySelectorAll('[title="Liste ohne LN/RE öffnen"]')].find((e) => e.getBoundingClientRect().width > 0)
+    || [...document.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "Nach Tag"); if (k) k.click(); return k ? (k.getAttribute("title") ? "kpi" : "Nach Tag") : false; });
   await warten(1500);
   return { kpi, pfad: await page.evaluate(() => location.pathname), sec07: await page.evaluate(() => [...document.querySelectorAll("*")].some((e) => e.children.length === 0 && /BAUSTELLEN OHNE LN\/RE/.test(e.textContent || ""))) };
 }
