@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/immutability, react-hooks/purity, react-hooks/exhaustive-deps -- T36 : même régime qu’App.jsx (ligne 1), le corps de MaPlan y est identique */
+/* eslint-disable react-hooks/immutability, react-hooks/exhaustive-deps -- T36 : régime d’App.jsx (ligne 1), sans purity qui ne sert pas ici, le corps de MaPlan y est identique */
 // T36 · MaPlan (12.11.2026, M2.u-app1-a, train 36) — l’onglet « Plan » du MA, SORTI d’App.jsx à comportement ÉGAL.
 // Le corps de la fonction est octet pour octet celui d’App.jsx (l.20492–21218 de la base @81a1752953) ; preuves :
 // src/__tests__/t36/e1-maplan-gleicher-text.test.js (texte, sources) et e2-maplan-gleiches-dom.test.jsx (rendu).
