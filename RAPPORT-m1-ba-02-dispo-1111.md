@@ -85,8 +85,12 @@ Observations :
   - au téléphone, le dépliant s'ouvre de lui-même quand n>0
   - nouveau `PlanNichtGesendetHinweis` : « 📨 Plan noch nicht gesendet (n) », même garde et même compte que la ligne ; un clic ouvre le dépliant et amène le bouton
 - Banc `ba02-plan-noch-nicht-gesendet-telefon` : 3/4 rouges avant, 4/4 verts après. einsatzsteuerung entier vert.
-- Wagon express m1/ba-02-plan-gesendet-1111 @40b030c75c (sur 32q, à A : …gehz).
+- Wagon express m1/ba-02-plan-gesendet-1111 @40b030c75c, m1/ba-02-f6-quelle-1111 @264285ad83 (sur 32q, à A : …gehz).
 - FAUTE App.jsx de 2 lignes à A.u-app1 (…wpkr) pour monter le signal sous la pill bestätigt. Essayé en local : y=470 sur le premier écran, le clic amène le bouton, le signal disparaît après Senden, teamleiter ne voit rien.
+
+### BA07-F6 · MINEURE (relevée par M1.ba-07) · Entscheidungen : clé brute « dokumente » dans le bandeau « Quelle schweigt »
+- Nouveau `koordination/quelleLabel.js` : libellé du menu (`ANSICHT_LABEL`), traduit. Banc rouge → 4/4 vert. koordination 83 fichiers / 883 tests verts.
+- Wagon express m1/ba-02-f6-quelle-1111 @264285ad83 (sur 32q).
 
 ### En attente : FAUTE 477-7.3 (de A.chef-lib, à moi)
 - `einsatzsteuerung/components/PlanungsPanel.jsx:268` : ajouter `konto: ein.relais.kontoId` à `relaisVorschlagen`, pour que la réponse à un relais aille au compte qui a posé la question.
