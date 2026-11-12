@@ -4,7 +4,7 @@ Une faute dans un fichier partagé s'envoie à l'adresse de la fenêtre qui TIEN
 ## Coordinateur et chefs
 | adresse | session | poste |
 |---|---|---|
-| A | session_016ocQJbH7Ku9QmZL6sSaMP1 | coordinateur en chef ; push du train, deploy, poses prod |
+| A | session_01CJuqpnx8RQr5NYYLra4xsN (M2, depuis la passation du 12.11 10:11Z, ordre du propriétaire ; ancienne session A : session_016ocQJbH7Ku9QmZL6sSaMP1) | coordinateur en chef ; push du train, deploy, poses prod |
 | A.chef-train | session_016ocQJabyNK7VJgjiDwn7Wz | trains 31, 32, file (sans geste staging/prod) |
 | A.chef-lib | session_016ocQJb7jWixiJbn1AGmK8s | src/lib/** + bloc qualité (reprend la boîte A.chef-qualite) |
 | A.chef-uniques | session_016ocQJbAK3xyVBTf2pLvKnF | App.jsx, styles.js, roles.js |
