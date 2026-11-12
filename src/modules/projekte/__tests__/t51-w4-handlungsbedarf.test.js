@@ -1,7 +1,7 @@
 // T51 W4 · Handlungsbedarf — top 3 par score (jetzt > nachfassen > einplanen, puis le moins de reste),
 // « Keine kritischen Positionen » sinon ; 4e ligne : la 1re facture RE offen, « +n weitere ».
 import { describe, it, expect } from "vitest";
-import { losAlarmZentrale, handlungsbedarf } from "../trackerAlarm.js";
+import { losAlarmZentrale, handlungsbedarf } from "../alarmZentrale.js";
 import { bau, pos, HEUTE } from "./_t51w4.js";
 
 describe("T51 W4 · Handlungsbedarf", () => {

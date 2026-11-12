@@ -1,6 +1,6 @@
 // T51 W4 · A1 — Alarm (bord D5 : 25 % de reste = alarme) et un NT déposé → « NT läuft – nachfassen ».
 import { describe, it, expect } from "vitest";
-import { losAlarmZentrale, STATUS, HANDLUNG } from "../trackerAlarm.js";
+import { losAlarmZentrale, STATUS, HANDLUNG } from "../alarmZentrale.js";
 import { bau, zeile } from "./_t51w4.js";
 
 const nt = (status, menge) => ({ id: "nt1", ref: "lv:los_A", status, positionen: [{ nr: "01", menge }] });

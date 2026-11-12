@@ -1,6 +1,6 @@
 // T51 W4 · E7 — le total du projet est informatif sous AN : aucune cloche « gesamt », une cloche par Los en alarme.
 import { describe, it, expect } from "vitest";
-import { lvAlarmeTracker } from "../trackerAlarm.js";
+import { lvAlarmeTracker } from "../alarmZentrale.js";
 import { bau, pos } from "./_t51w4.js";
 
 describe("T51 W4 · gesamt informatif (E7)", () => {

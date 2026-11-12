@@ -1,6 +1,6 @@
 // T51 W4 · A4 — bord D6 : 40 % de reste pile = Achtung → « beobachten » (prévision couverte).
 import { describe, it, expect } from "vitest";
-import { losAlarmZentrale, STATUS, HANDLUNG } from "../trackerAlarm.js";
+import { losAlarmZentrale, STATUS, HANDLUNG } from "../alarmZentrale.js";
 import { bau, zeile, pos } from "./_t51w4.js";
 
 describe("T51 W4 · A4 beobachten", () => {

@@ -1,6 +1,6 @@
 // T51 W4 · A5 — au-dessus de la Warn-Schwelle, prévision couverte → « – » ; sans Menge gesamt → statut « – ».
 import { describe, it, expect } from "vitest";
-import { losAlarmZentrale, STATUS, HANDLUNG } from "../trackerAlarm.js";
+import { losAlarmZentrale, STATUS, HANDLUNG } from "../alarmZentrale.js";
 import { bau, zeile, pos } from "./_t51w4.js";
 
 describe("T51 W4 · A5 nichts", () => {

@@ -1,7 +1,7 @@
 // T51 W4 · A3 — Prognose : NT-Bedarf bis Projektende > 0 sans alarme → « Prognose: NT einplanen » ;
 // 0 LN payé → la prévision est neutralisée (pas de Verbrauch, pas de date, pas de Bedarf).
 import { describe, it, expect } from "vitest";
-import { losAlarmZentrale, STATUS, HANDLUNG } from "../trackerAlarm.js";
+import { losAlarmZentrale, STATUS, HANDLUNG } from "../alarmZentrale.js";
 import { bau, zeile, pos } from "./_t51w4.js";
 
 describe("T51 W4 · A3 Prognose", () => {

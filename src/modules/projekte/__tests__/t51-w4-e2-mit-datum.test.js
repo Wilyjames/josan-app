@@ -1,6 +1,6 @@
 // T51 W4 · E2 (avec date) — un LN qui porte `bezahltAm` compte AU PAIEMENT : date future → pas encore, même validé.
 import { describe, it, expect } from "vitest";
-import { losAlarmZentrale, abrufBezahlt } from "../trackerAlarm.js";
+import { losAlarmZentrale, abrufBezahlt } from "../alarmZentrale.js";
 import { bau, zeile, pos, HEUTE } from "./_t51w4.js";
 
 describe("T51 W4 · E2 avec date de paiement", () => {

@@ -1,6 +1,6 @@
 // T51 W4 · A6 — « Erschöpft voraussichtl. » avant la fin du projet → marqué rouge ; 0 % de reste → « Erschöpft – NT ».
 import { describe, it, expect } from "vitest";
-import { losAlarmZentrale, STATUS, HANDLUNG } from "../trackerAlarm.js";
+import { losAlarmZentrale, STATUS, HANDLUNG } from "../alarmZentrale.js";
 import { bau, zeile, pos } from "./_t51w4.js";
 
 describe("T51 W4 · A6 erschöpft vor Ende", () => {

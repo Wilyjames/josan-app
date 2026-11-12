@@ -7,7 +7,7 @@
 | T51 W4 | m1/t51-w4-1112 (depuis la prod @41e9dfc9f7) | CODÉ, bancs verts, RENDU WAGON envoyé ; fusions W6 / W3 en attente de leurs têtes |
 
 ## W4 — ce qui est livré (src/modules/projekte seulement)
-- `trackerAlarm.js` (neuf, pur) : statut §4.1, Handlung §4.4 (5 issues), prévision §3.3 (Ø Verbrauch, Reichweite,
+- `alarmZentrale.js` (neuf, pur) : statut §4.1, Handlung §4.4 (5 issues), prévision §3.3 (Ø Verbrauch, Reichweite,
   Erschöpft voraussichtl., NT-Bedarf bis Projektende), NT-Vorschlag, tri par % Rest, Handlungsbedarf (top 3 + 1re RE offen),
   cloches `lvAlarmeTracker` (étages jetzt / jetzt-erschoepft / laeuft / prognose ; enum info | wichtig | kritisch).
 - `components/TrackerAlarm.jsx` (neuf) : l'onglet, un bloc par Los ; null sous AUS ou sans Los. Montage : par l'onglet de W2.
@@ -43,6 +43,8 @@ AUCUNE.
 - ROUGE sur la prod @41e9dfc9f7 (worktree, bancs copiés) : 13/13 échouent ; tentatives sortantes : 0.
 - VERT sur la branche : 13 fichiers / 26 tests ; tout src/modules/projekte : 76 fichiers / 506 tests ; tentatives sortantes : 0.
 - eslint propre.
+
+- 12.11 (M1) : fichier renommé `alarmZentrale.js` ; adaptateur local TODO(T51-W2) jusqu'à la tête de `tracker.js` (ba-14), où je n'écris pas.
 
 ## POINT D'ARRÊT
 W4 codé et poussé. Reste : fusionner m1/t51-w6-1112 puis m1/t51-w3-1112 dès que leurs têtes existent (absentes au

@@ -3,7 +3,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { lvAlarme } from "../lvLose.js";
-import { trackerAn, TRACKER_SCHALTER } from "../trackerAlarm.js";
+import { trackerAn, TRACKER_SCHALTER } from "../alarmZentrale.js";
 import { bau, pos, HEUTE } from "./_t51w4.js";
 
 describe("T51 W4 · AUS = cloches identiques", () => {

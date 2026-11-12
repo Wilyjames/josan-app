@@ -2,12 +2,12 @@
 //  T51 · W4 (12.11.2026, M1.ba-13) — l'onglet « Alarm-Zentrale » du Nachtrag-Tracker.
 //  Un bloc par Los (aucun classement entre les Lose, spec §8) : ligne-titre « Los · Projekt · Budget-Rest · Status »,
 //  le Handlungsbedarf (top 3 + 1re facture RE offen), puis les positions classées par % Rest croissant avec leur
-//  Handlung et la prévision. Calcul : ../trackerAlarm.js (pur). Lecture seule : aucun geste d'écriture ici.
+//  Handlung et la prévision. Calcul : ../alarmZentrale.js (pur). Lecture seule : aucun geste d'écriture ici.
 //  Monté par l'onglet du Tracker (W2) ; rend null quand l'interrupteur est AUS ou que le projet n'a pas de Los.
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
-import { alarmZentrale, handlungsbedarf, trackerAn, STATUS } from "../trackerAlarm.js";
+import { alarmZentrale, handlungsbedarf, trackerAn, STATUS } from "../alarmZentrale.js";
 
 const de = (x, n = 1) => (x == null ? "–" : (Math.round((+x || 0) * 10 ** n) / 10 ** n).toFixed(n).replace(".", ","));
 const deTag = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "–");

@@ -18,6 +18,10 @@
 //  PARAMÈTRES (W6 pas encore posé) : projekt.tracker.{alarm, warn, ziel, mwst} si présents, sinon projekt.lvSchwelle pour
 //  l'alarme, sinon les défauts figés ci-dessous. TODO(T51-W6) : lire trackerParameter() de W6 quand sa tête existe.
 //  Logique PURE (ni stockage, ni horloge implicite : `heute` est passé).
+//  ADAPTATEUR LOCAL — TODO(T51-W2) : statutAus, % Rest (1 − quote) et le compté par position sont calculés ici en
+//  attendant src/modules/projekte/tracker.js (W2, ba-14, m1/t51-w2calc-1112). Dès que sa tête existe, ce fichier
+//  IMPORTE ces calculs de tracker.js (sans y écrire) et garde seulement l'Alarm-Zentrale (handlung, prévision,
+//  handlungsbedarf, cloches). Les bancs t51-w4-* restent la preuve de parité.
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
 import { schalterAn } from "../../data/backendFlag.js";

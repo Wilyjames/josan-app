@@ -1,6 +1,6 @@
 // T51 W4 · tri — les positions par % Rest croissant ; à égalité, l'ordre du LV ; un bloc par Los, sans classement entre Lose.
 import { describe, it, expect } from "vitest";
-import { losAlarmZentrale, alarmZentrale } from "../trackerAlarm.js";
+import { losAlarmZentrale, alarmZentrale } from "../alarmZentrale.js";
 import { bau, pos } from "./_t51w4.js";
 
 describe("T51 W4 · tri", () => {

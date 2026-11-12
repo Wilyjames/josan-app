@@ -1,6 +1,6 @@
 // T51 W4 · A2 — Alarm sans NT en cours → « ➜ NT jetzt beantragen », NT-Vorschlag = ⌈Gesamt × Ziel − Rest⌉.
 import { describe, it, expect } from "vitest";
-import { losAlarmZentrale, STATUS, HANDLUNG } from "../trackerAlarm.js";
+import { losAlarmZentrale, STATUS, HANDLUNG } from "../alarmZentrale.js";
 import { bau, zeile, pos } from "./_t51w4.js";
 
 describe("T51 W4 · A2 jetzt beantragen", () => {
