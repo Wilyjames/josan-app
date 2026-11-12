@@ -248,3 +248,25 @@ mesures chiffrées ; les TEXTES relevés par la sonde passent par `masquer.mjs` 
 - un nom d'écran ou d'onglet qui porterait un nom de personne est renommé de la même façon.
 
 Contrôle par `grep` sur le `.json` avant tout `git add`, résultat consigné dans le RENDU.
+
+## 9. Deux décisions communes aux 5 profils, câblées dans le résumé
+
+Reçues du chef de lot, appliquées dans le générateur de `admin-RESUME.md` (essayées sur un JSON
+fabriqué, hors navigateur) :
+
+1. **« cible<44 »** — la MESURE reste à 44 px aux deux pointeurs (Wortlaut 185) ; seul le COMPTAGE du
+   résumé se sépare en « cible<44 tactile (≤ 1180) » et « cible<44 souris (> 1180) ». Les deux
+   lignes apparaissent dans « Défauts par critère » et, groupe par groupe, dans les 15 défauts les
+   plus répandus ; une phrase sous le tableau rappelle que le seuil mesuré, lui, n'a pas bougé.
+2. **`--slate`, `--t-basis`, `--line-soft`, `--st-err`** — déjà corrigées par `m3/css-styles-1111`
+   @e2e8eaedbb, branche NON FONDUE donc absente de la base d'audit : elles ressortiront forcément
+   ici. Elles portent la note « corrigé par m3/css-styles-1111 (non fondu) » et ont leur propre
+   petit tableau ; elles ne sont pas à rouvrir. **Les autres `var(--x)` sans définition restent
+   ouvertes** et suivent la règle ordinaire.
+
+### Vérification à l'œil : ce qui est écrit, et quand
+
+Le résumé n'écrit JAMAIS « vérifié » avant que ça le soit. Les verdicts vivent dans un fichier à
+part (`{"critère|sélecteur": "défaut réel"}` ou `{"…": "faux positif : <raison>"}`) ; tant qu'une
+entrée manque, la ligne porte **« À VÉRIFIER à l'œil »**. Les dix défauts les plus répandus seront
+photographiés au feu vert, et chaque faux positif sera nommé avec sa raison.
