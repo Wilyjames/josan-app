@@ -36,7 +36,12 @@
       "spalte:fahrgemeinschaft_fahrten.deleted_at"
     ],
     "20261112431310": [
-      "koerper:wiederherstellung_tabellen(p_sicherung_id uuid)"
+      "funktion:wiederherstellung_pruefen(p_sicherung_id uuid)",
+      "funktion:wiederherstellung_tabellen(p_sicherung_id uuid)",
+      "funktion:wiederherstellung_tabellen(p_sicherung_id uuid, p_bestaetigt boolean)",
+      "koerper:wiederherstellung_pruefen(p_sicherung_id uuid)",
+      "koerper:wiederherstellung_tabellen(p_sicherung_id uuid)",
+      "koerper:wiederherstellung_tabellen(p_sicherung_id uuid, p_bestaetigt boolean)"
     ],
     "20261111107000": [
       "constraint:nummern_domaenen.nummern_domaenen_domaene_check",
