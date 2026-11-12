@@ -12,6 +12,14 @@
 //  posé avant le premier script). ④ Témoin de la décision du 05.11 : le chemin nu
 //  (rechargement) repart de l'accueil.
 //  Le banc reconstruit l'app à chaque passage (≈ 10 s) dans $BANK_TMP.
+//
+//  RÉÉCRITURE DÉCLARÉE (M2.chef-preuves, 12.11.2026, ordre de M2 06:22Z, ZÉRO ROUGE / alerte A …mr93) :
+//  (a) le build se fait avec un env SANS VITE_SUPABASE_URL_PRODUKTION / _KEY_PRODUKTION ni
+//      SUPABASE_ACCESS_TOKEN : même si l'hôte était lu « produktion », aucune adresse de la prod n'est cuite ;
+//  (b) routeWebSocket refuse tout websocket hors du faux serveur (wss://bank.supabase.co) : il est fermé
+//      sans jamais être relié, et noté dans `fremd` ;
+//  (c) ④ vérifie en plus qu'aucun websocket n'a été tenté hors du faux serveur.
+//  Avant : 11 appels à expect ; après : 12. Rien d'autre ne change.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -32,8 +40,9 @@ const FAKE = "https://bank.supabase.co";
 let server, browser, db, APP, rest, fremd = [];
 
 beforeAll(async () => {
+  const sauber = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITE_SUPABASE_(URL|KEY)(_PRODUKTION)?$/.test(k) && k !== "SUPABASE_ACCESS_TOKEN"));
   execFileSync("npx", ["vite", "build", "--outDir", DIST, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
-    env: { ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
+    env: { ...sauber, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
   ({ db } = await weltBauen({ log: () => {} }));
   server = http.createServer((req, res) => {
     const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
@@ -58,12 +67,12 @@ async function onglet() {
     const sieh = () => { for (const e of document.querySelectorAll("[data-anker]")) { const a = e.getAttribute("data-anker"); if (!window.__gemountet.includes(a)) window.__gemountet.push(a); } };
     new MutationObserver(sieh).observe(document, { childList: true, subtree: true });
   });
-  await ctx.routeWebSocket(/.*/, (ws) => ws.onMessage((roh) => {
+  await ctx.routeWebSocket(/.*/, (ws) => { if (!ws.url().startsWith(FAKE.replace(/^https/, "wss"))) { fremd.push("ws:" + ws.url().slice(0, 100)); return ws.close(); } ws.onMessage((roh) => {
     let m; try { m = JSON.parse(String(roh)); } catch { return; }
     const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
     const resp = event === "phx_join" ? { postgres_changes: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) } : {};
     ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
-  }));
+  }); });
   await ctx.route("**/*", async (route) => {
     const r = route.request(); const url = r.url();
     if (url.startsWith(APP)) return route.continue();
@@ -131,6 +140,7 @@ describe("Link kopieren · l'écran nommé s'ouvre avec le droit, l'accueil sino
     const o = await ort(page);
     expect(o.pfad).not.toBe("/verlauf");
     expect(o.gemountet).not.toContain("verlauf");
+    expect(fremd.filter((u) => u.startsWith("ws:")), "websocket hors du faux serveur").toEqual([]);
     expect(fremd).toEqual([]);
     await ctx.close();
   }, 180000);
