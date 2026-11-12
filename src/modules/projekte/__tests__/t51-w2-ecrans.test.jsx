@@ -52,8 +52,8 @@ describe("② Cockpit (B-COCK-1…7, B-KACH)", () => {
     const html = rendre("cockpit");
     const t = [...html.matchAll(/data-testid="trk-kachel-text">([^<]+)</g)].map((m) => m[1]);
     expect(t).toEqual(["2 Alarme", "Achtung", "OK", "2 Alarme"]);
-    expect(html).toContain("46.830 € von 138.000 € netto");
-    expect(html).toContain("52.500 € von 148.000 € netto");
+    expect(html).toContain("46.830,25 € von 138.000,00 € netto");   // n91 (ba-14) : euro() au centime, écart accepté par M1
+    expect(html).toContain("52.500,00 € von 148.000,00 € netto");
   });
   it("la courbe : 12 mois (E9 : Beginn → Ende), table de secours, ligne Alarm, étiquettes en bout de ligne", () => {
     const html = rendre("cockpit");

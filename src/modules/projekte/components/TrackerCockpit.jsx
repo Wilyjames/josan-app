@@ -9,7 +9,7 @@ import { euro, clean } from "../../../lib/format.js";
 import { losFarbe } from "../trackerEinstellungen.js";
 import { pct1, statusKlasse } from "../trackerDaten.js";
 import { fixedDe } from "../tracker.js";
-import TrackerKurve from "./TrackerKurve.jsx";
+import TrackerKurve from "./TrackerKurve.jsx"; import TrackerLoseVergleich from "./TrackerLoseVergleich.jsx";   // F6 (ba-14)
 import "./tracker.css";
 
 function Kachel({ label, wert, unter, testid, status }) {
@@ -22,7 +22,7 @@ function Kachel({ label, wert, unter, testid, status }) {
   );
 }
 
-export default function TrackerCockpit({ projekt = {}, stand, onLos = null }) {
+export default function TrackerCockpit({ projekt = {}, stand, onLos = null, bloecke = [] }) {
   if (!stand) return <div className="hint" data-testid="tracker-cockpit-leer">{tt("Noch keine Tracker-Daten (kein LV importiert).")}</div>;
   const c = stand.cockpit;
   const ag = clean(projekt.vertrag && projekt.vertrag.auftraggeber) || tt("Auftraggeber");
@@ -53,6 +53,7 @@ export default function TrackerCockpit({ projekt = {}, stand, onLos = null }) {
         })}
       </div>
       <TrackerKurve monate={stand.monate} lose={stand.lose} projektLose={lose} />
+      <TrackerLoseVergleich projekt={projekt} stand={stand} bloecke={bloecke} />
     </div>
   );
 }
