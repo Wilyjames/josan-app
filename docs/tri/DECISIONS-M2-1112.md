@@ -52,3 +52,19 @@ Les 24 messages sans décision : …o7nt, …plr2, …amd5, …c5us, …t32p, �
     - la **liste en lecture des semaines de démo** dans `plan_woche` n'est pas faite, parce qu'A.chef-lib n'a pas de lecture de la prod. Il faut un lecteur de la prod (lecture seule) : clé KV `app:demoglobal` et entrées du verlauf d'activation, puis les lignes de `plan_woche` concernées. Porteur à nommer par M2.
 - **#2 NOTÉ** par A.chef-lib : rien à coder.
 - **#3 FAIT** : `a/heritage-n15-n26-1112` @8078d83907. Les deux bancs sont renommés `rev-ln-n15-…` et `rev-verlauf-n26-…` (11/11) ; la citation de la fiche est mise à jour ; les migrations 304000–304300 ne sont pas touchées.
+
+## Porteur et tête de chaque décision (12.11.2026 15:50Z, lu sur le bus et sur origin)
+
+| # | état | porteur réel | tête | suite |
+|---|---|---|---|---|
+| 1 | fait ; reste la lecture de prod | A.chef-lib (code) ; **M2** (lecture des semaines de démo dans `plan_woche`) | `a/g13-demo-1112` @9a69fcc873, RENDU 35 à A.chef-train (…ys6p) | M2 lit la prod et donne la liste à chef-lib-a ; une démo déjà allumée n'est pas revérifiée |
+| 2 | noté | — (zustaendigkeit monte avec JA6) | `m2/josan-ja6-1112` | au train de JA6 |
+| 3 | fait | A.chef-lib | `a/heritage-n15-n26-1112` @8078d83907, RENDU 35 (…ys6p) | au train 35 |
+| 4 | ouvert | **propriétaire** (question posée par M2) | — | réponse du propriétaire, puis le porteur kraftstoff |
+| 5 | fait, **à signer par M2** | **M1.ba-01** (et non A.chef-train : M1 lui a donné sceaux-morts, …p905) | `m1/ba-01-sceau-mort-1112` @c8af81c414 : sceau mort à dessein (`kanalRepository.senden ohne-r2` dans CONNUS), BEWEIS non réécrit | signature de M2, puis train |
+| 6 | en pause | M2.t-serveur | `m2/t40-waechter-1112` @79bf73249b (5 commits, hors prod) : « pause (décision M2 14:57Z), reprise en voie (B) » ; T40 lui-même : `a/t40-1112` @57e4800829 | reprise en voie (B), sur ordre de M2 |
+| 7 | fait | M2.fautes-serveur | `m2/r7xm-1112` @909ef5be1a, RENDU 35 | `kraftstoff:alarm_server` reste AUS jusqu'à ce train |
+| 8 | fait | M1.ba-01 | `m1/t03-1112` @e00bad31de (contient @0b9f60db77 : KOMPLETT_LEEREN + backup.js:279, banc rouge 4 → vert 384/384, …895s) | au train de T03 |
+| 9 | fermé | — | déjà en prod (81c6360475, c47c497242) | — |
+| 10 | AV-06 : **pas de partie serveur** ; L14/L15 : pas encore de réponse | M2.chef-serveur-2 (lecture) → **M1.ba-05** pour AV-06 | AV-06 : correctif client à poser par ba-05, `verwaltung/repository.js:3607` (`torWache`, carte `je` : `urlaubVerbuchen` et `urlaubStornieren` → « antraege »), derrière un interrupteur AUS avec fiche (…fnt7). `m1/ba-06-av06-urlaub-1111` @25bbe1b718 ne porte aucun correctif | ba-05 écrit AV-06 ; L14/L15 serveur : chef-serveur-2, après son filtre navigateur |
+| 11 | fermé | — | `20261111431000_team_buendel_lesen.sql`, train 34 | — |
