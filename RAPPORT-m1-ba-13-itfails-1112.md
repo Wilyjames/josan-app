@@ -18,6 +18,14 @@ Accord : A.chef-lib (OUI sous conditions), partage M1 (A et B à ba-13, C en att
   - uk-08 : rouge une fois l'interrupteur `read_from["unterkunft:monat_garde"]="an"` allumé (AssertionError : expected '42501' to be 'ok'), sortantes 0. Sans interrupteur, la garde dort (AUS par défaut).
 - Worktree retiré, dist/ supprimé.
 
+## Stabilité des contrôles perf ln-06 (demande M1, 12:58Z)
+Ratios t(×4)/t(×1), banc ln-kv-schreiben-perf-pglite, 5 passages sous le piège, journal par fichier (sonde temporaire, retirée, non committée).
+- À vide : ln 16.59 / 15.22 / 11.91 / 14.09 / 15.84 (min 11.91, max 16.59) ; rz 16.46 / 13.84 / 14.37 / 10.56 / 12.09 (min 10.56, max 16.46). 5/5 verts, sortantes 0.
+- Sous charge (liste propre complète en tranches de 400, en parallèle, load average 8.4 sur 4 cœurs) : ln 15.80 / 17.99 / 16.28 / 16.58 / 12.82 (min 12.82, max 17.99) ; rz 14.12 / 15.15 / 14.33 / 12.88 / 10.14 (min 10.14, max 15.15). 5/5 verts, sortantes 0.
+- Le pire cas vaut 10.14, soit une marge de ×1.27 sur le seuil de 8. La variance vient du petit dénominateur (rz500 : 80 à 139 ms).
+- Le même seuil (> 8, même mesure) existe déjà, avant ce lot, dans les deux tests CONSTAT du même fichier. Le retournement n'ajoute donc aucune fragilité nouvelle.
+- dat-07 et pd-04 ne mesurent pas de temps (présence d'index, valeur de retour) : ils ne dépendent pas de la charge.
+
 ## Reste
 - 32 it.fails vivants dans src/__tests__.
 - Catégorie B (ln-11, uk-06, uk-07, pd-08 ×2) : envoyée à M2, attend l'attribution.
