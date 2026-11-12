@@ -36,8 +36,7 @@ import { darfLohn, rechtEntzogenText } from "../rechte.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : couper un salaire est l'acte le plus
 // direct de tout l'écran, et il partait au premier clic — `frage` n'était même
 // pas importé dans ce fichier (audit A1-4 et A1-5).
-import { frage } from "../../../lib/frage.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js";
-import FuhrparkAbzuegeTeil from "./FuhrparkAbzuegeTeil.jsx";   // T07
+import { frage } from "../../../lib/frage.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js"; import FuhrparkAbzuegeTeil from "./FuhrparkAbzuegeTeil.jsx";   // T07
 
 const STATUS_CHIP = {
   vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
@@ -648,8 +647,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
             darfZurueck={darfZurueck} darfAbzug={darfAbzug} rechtText={rechtText} toast={toast} />
         ))}
       </div>
-    </section>
-    <FuhrparkAbzuegeTeil monat={monat} bearbeiter={bearbeiter} toast={toast} drole={drole} schreibRechte={schreibRechte} darfAbzug={darfAbzug} rechtText={rechtText} />{/* T07 : rien tant que fuhrpark:bussgeld_abzug est AUS */}
+    </section><FuhrparkAbzuegeTeil monat={monat} bearbeiter={bearbeiter} toast={toast} drole={drole} schreibRechte={schreibRechte} darfAbzug={darfAbzug} rechtText={rechtText} />{/* T07 : rien tant que fuhrpark:bussgeld_abzug est AUS */}
     </>
   );
 }

@@ -42,7 +42,7 @@ import {
   fahrzeugKaskadeUmfang, fahrzeugKostenBleibt, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText, uebernahmeStatusSperre,
   protokollZuordnungsPlan, protokollZuordnungMeldung,
 } from "./logic.js"; import { FS_PFLEGE_REFUS } from "./logic.js";
-import { bussgeldAbzugAn, bussgeldFehler, abzugArtFuerEreignis, abzugVorschlagFehler, abzugVorschlagSatz, ABZUG_ARTEN } from "./bussgeld.js";   // T07 — derrière fuhrpark:bussgeld_abzug
+import { bussgeldAbzugAn, bussgeldFehler, abzugArtFuerEreignis } from "./bussgeld.js";   // T07 — derrière fuhrpark:bussgeld_abzug
 
 /** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
  *  n'existe plus. Un seul littéral pour la ligne, la trace et la cloche : le
@@ -722,63 +722,6 @@ const kv = {
       details: alt ? { fahrzeugId: alt.fahrzeugId || null, art: alt.art || alt.typ || null,
         datum: alt.datum || alt.ts || null, notiz: alt.beschreibung || alt.notiz || alt.text || null } /* 03.09 : l evenement s ecrit `beschreibung` */ : { unbekannt: true } });
     return { id };
-  },
-
-  // ---------- T07 — Lohnabzug VORSCHLAGEN (le Lohn décide) ----------
-  /** Le Fuhrpark PROPOSE une retenue (Bußgeld, Selbstbeteiligung Unfall) au
-   *  conducteur confirmé. Rien n'est retenu ici : la proposition est posée sur
-   *  l'Ereignis, la Lohnbuchhaltung la tranche (lohn/fuhrparkAbzug.js). Le
-   *  salarié est informé tout de suite, avec la pièce. */
-  async abzugVorschlagen({ ereignisId, betrag, grund, monat, bearbeiter, rolle, schreibRechte } = {}) {
-    if (!bussgeldAbzugAn()) throw new Error("Lohnabzug aus dem Fuhrpark ist noch nicht eingeschaltet");
-    const rf = fuhrparkRechtFehler(rolle, schreibRechte);
-    if (rf) throw new Error(rf);
-    const S = norm(await sGet(FUHRPARK_KEY, null));
-    const e = (S.ereignisse || []).find((x) => x && x.id === ereignisId);
-    if (!e) throw new Error("Ereignis nicht gefunden");
-    const f = abzugVorschlagFehler(e, { betrag, grund });
-    if (f) throw new Error(f);
-    const abzugMonat = String(monat || heuteIso()).slice(0, 7);
-    await monatsWache(abzugMonat, "Lohnabzug für diesen Monat vorschlagen");
-    const art = abzugArtFuerEreignis(e);
-    const fz = (S.fahrzeuge || []).find((x) => x && x.id === e.fahrzeugId) || {};
-    const satz = abzugVorschlagSatz({ id: "fpa-" + uid(), art, maId: e.fahrerMaId, maName: e.fahrerName,
-      betrag, grund: clean(grund) || `${ABZUG_ARTEN[art]} ${fz.kennzeichen || ""} ${berlinDatum(e.datum)}${e.uhrzeit ? " " + e.uhrzeit : ""}`.trim(),
-      monat: abzugMonat, dateiId: e.dateiId, quelleRef: e.id, bearbeiter });
-    const neu = { ...e, abzug: satz };
-    await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((x) => (x.id === e.id ? neu : x)) });
-    await fpMelden({ an: "dispo:lohn", typ: "fuhrpark_lohnabzug", prioritaet: "wichtig", id: "fp-lohnabzug:" + satz.id,
-      titel: `Lohnabzug prüfen: ${euro(satz.betrag)}`,
-      text: `${satz.maName || satz.maId} — ${satz.grund}. Vorschlag des Fuhrparks; erst deine Bestätigung zieht ab.`,
-      dateiId: satz.dateiId, ziel: { view: "lohn" } });
-    await fpMelden({ an: "ma:" + satz.maId, typ: "fuhrpark_lohnabzug", prioritaet: "wichtig", id: "fp-lohnabzug-ma:" + satz.id,
-      titel: `${ABZUG_ARTEN[art]}: Abzug vom Lohn vorgeschlagen`,
-      text: `${euro(satz.betrag)} — ${satz.grund}. Der Beleg liegt bei. Die Lohnbuchhaltung prüft; du wirst informiert.`,
-      dateiId: satz.dateiId, dateien: satz.dateiId ? [satz.dateiId] : undefined, ziel: { tab: "antr" } });
-    await spure({ aktion: "fuhrpark_lohnabzug_vorgeschlagen", ref: e.id, vorher: null, nachher: "vorgeschlagen",
-      dateien: satz.dateiId ? [satz.dateiId] : undefined,
-      details: { art, mitarbeiter: satz.maName || satz.maId, betrag: euro(satz.betrag), monat: satz.monat, grund: satz.grund, wer: bearbeiter || null } });
-    return neu;
-  },
-
-  /** Le Fuhrpark retire sa proposition tant que le Lohn n'a pas tranché
-   *  (une décision écrite à la paie fait foi : le Lohn la voit et la garde). */
-  async abzugZurueckziehen({ ereignisId, grund, bearbeiter, rolle, schreibRechte } = {}) {
-    if (!bussgeldAbzugAn()) throw new Error("Lohnabzug aus dem Fuhrpark ist noch nicht eingeschaltet");
-    const rf = fuhrparkRechtFehler(rolle, schreibRechte);
-    if (rf) throw new Error(rf);
-    if (!clean(grund)) throw new Error("Grund ist Pflicht");
-    const S = norm(await sGet(FUHRPARK_KEY, null));
-    const e = (S.ereignisse || []).find((x) => x && x.id === ereignisId);
-    if (!e || !e.abzug || e.abzug.status !== "vorgeschlagen") return e || null;
-    const neu = { ...e, abzug: { ...e.abzug, status: "zurueckgezogen", zurueckgezogenVon: bearbeiter || null,
-      zurueckgezogenAm: new Date().toISOString(), zurueckGrund: clean(grund) } };
-    await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((x) => (x.id === e.id ? neu : x)) });
-    await fpMelden({ an: "ma:" + e.abzug.maId, typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-ma:" + e.abzug.id,
-      titel: "Lohnabzug zurückgezogen", text: `${euro(e.abzug.betrag)} — ${e.abzug.grund}: es wird nichts abgezogen (${clean(grund)}).`, ziel: { tab: "antr" } });
-    await spure({ aktion: "fuhrpark_lohnabzug_zurueckgezogen", ref: e.id, grund: clean(grund), vorher: "vorgeschlagen", nachher: "zurueckgezogen",
-      details: { mitarbeiter: e.abzug.maName || e.abzug.maId, betrag: euro(e.abzug.betrag), wer: bearbeiter || null } });
-    return neu;
   },
 
   // ---------- Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur) — P5 ----------
@@ -1763,8 +1706,6 @@ const _fuhrparkRepositoryRoh = {
   // qui déplie l'objet rouvre la porte qu'on vient de fermer (S45, hooks.js).
   async ereignisSpeichern(args) { return kv.ereignisSpeichern(args); },
   async ereignisLoeschen(a) { return kv.ereignisLoeschen(a); },
-  async abzugVorschlagen(args) { return kv.abzugVorschlagen(args); },     // T07
-  async abzugZurueckziehen(args) { return kv.abzugZurueckziehen(args); }, // T07
   async kfzKostenSpeichern(args) { return kv.kfzKostenSpeichern(args); },
   async kfzKostenLoeschen(a) { return kv.kfzKostenLoeschen(a); },
   async versicherungSpeichern(args) { return kv.versicherungSpeichern(args); },

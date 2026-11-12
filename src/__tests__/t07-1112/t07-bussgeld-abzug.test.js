@@ -15,6 +15,7 @@ import { MEM, setDemo, sSet, sGet } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { _resetDemo, notificationsRepository } from "../../modules/notifications/repository.js";
 import { fuhrparkRepository } from "../../modules/fuhrpark/repository.js";
+import { fuhrparkAbzugTuer } from "../../modules/fuhrpark/abzugTuer.js";
 import { fahrerZurTatzeit, BUSSGELD_ABZUG_SCHALTER } from "../../modules/fuhrpark/bussgeld.js";
 import { ereignisTypLabel, ereignisFehler, EREIGNIS_TYPEN } from "../../modules/fuhrpark/logic.js";
 import { fuhrparkAbzugRepository, LOHNABZUG_FUHRPARK_KEY } from "../../modules/lohn/fuhrparkAbzug.js";
@@ -82,7 +83,7 @@ describe("T07 ② aucune retenue sans décision du Lohn", () => {
     const gesendet = vi.spyOn(notificationsRepository, "sende");
     const e = await bussgeldMitFahrer();
     expect(e).toMatchObject({ typ: "bussgeld", uhrzeit: "10:00", fahrerMaId: A.id });
-    await fuhrparkRepository.abzugVorschlagen({ ereignisId: e.id, betrag: 115, monat: "2026-11", bearbeiter: "Büro" });
+    await fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: e.id, betrag: 115, monat: "2026-11", bearbeiter: "Büro" });
     // proposé : rien dans la paie
     const vorher = abzuegeJeMitarbeiter({ monat: "2026-11", fuhrpark: await fuhrparkAbzugRepository.bestaetigte() });
     expect(vorher.size).toBe(0);
@@ -107,7 +108,7 @@ describe("T07 ② aucune retenue sans décision du Lohn", () => {
   it("refusée par le Lohn : rien n'est retenu, le motif est exigé", async () => {
     an();
     const e = await bussgeldMitFahrer();
-    await fuhrparkRepository.abzugVorschlagen({ ereignisId: e.id, betrag: 115, monat: "2026-11" });
+    await fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: e.id, betrag: 115, monat: "2026-11" });
     const [v] = (await fuhrparkAbzugRepository.uebersicht()).offen;
     await expect(fuhrparkAbzugRepository.ablehnen({ id: v.id, grund: " " })).rejects.toThrow(/Grund/);
     await fuhrparkAbzugRepository.ablehnen({ id: v.id, grund: "Halterhaftung, Fahrer nicht ermittelbar", rolle: "lohn" });
@@ -116,16 +117,16 @@ describe("T07 ② aucune retenue sans décision du Lohn", () => {
   it("sans conducteur confirmé ou sans pièce, pas de proposition", async () => {
     an();
     const ohne = await fuhrparkRepository.ereignisSpeichern({ fahrzeugId: FZ.id, typ: "bussgeld", datum: TAG, uhrzeit: "10:00", beschreibung: "x", kosten: 30 });
-    await expect(fuhrparkRepository.abzugVorschlagen({ ereignisId: ohne.id, betrag: 30 })).rejects.toThrow(/Fahrer/);
+    await expect(fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: ohne.id, betrag: 30 })).rejects.toThrow(/Fahrer/);
     const ohneBeleg = await fuhrparkRepository.ereignisSpeichern({ fahrzeugId: FZ.id, typ: "bussgeld", datum: TAG, uhrzeit: "11:00", beschreibung: "y", kosten: 30, fahrerMaId: A.id, fahrerName: A.name });
-    await expect(fuhrparkRepository.abzugVorschlagen({ ereignisId: ohneBeleg.id, betrag: 30 })).rejects.toThrow(/Beleg/);
+    await expect(fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: ohneBeleg.id, betrag: 30 })).rejects.toThrow(/Beleg/);
   });
   it("Unfall : la Selbstbeteiligung suit le même chemin (motif exigé)", async () => {
     an();
     const u = await fuhrparkRepository.ereignisSpeichern({ fahrzeugId: FZ.id, typ: "unfall", datum: TAG, beschreibung: "Parkschaden", kosten: 1800,
       dateiId: "file-gutachten", fahrerMaId: B.id, fahrerName: B.name });
-    await expect(fuhrparkRepository.abzugVorschlagen({ ereignisId: u.id, betrag: 300 })).rejects.toThrow(/Grund/);
-    await fuhrparkRepository.abzugVorschlagen({ ereignisId: u.id, betrag: 300, grund: "Selbstbeteiligung laut Vertrag", monat: "2026-11" });
+    await expect(fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: u.id, betrag: 300 })).rejects.toThrow(/Grund/);
+    await fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: u.id, betrag: 300, grund: "Selbstbeteiligung laut Vertrag", monat: "2026-11" });
     expect((await fuhrparkAbzugRepository.uebersicht()).offen[0]).toMatchObject({ art: "unfall_selbstbeteiligung", maId: B.id, betrag: 300 });
     expect(abzuegeJeMitarbeiter({ monat: "2026-11", fuhrpark: await fuhrparkAbzugRepository.bestaetigte() }).size).toBe(0);
   });
@@ -145,11 +146,11 @@ describe("T07 ③ AUS = l'app d'aujourd'hui", () => {
     expect(Object.keys(u).sort()).toEqual(["beschreibung", "clientRequestId", "createdAt", "dateiId", "datum", "fahrzeugId", "fname", "id", "kosten", "typ"]);
   });
   it("les portes de la retenue sont fermées ; la paie ne lit rien", async () => {
-    an(); const e = await bussgeldMitFahrer(); await fuhrparkRepository.abzugVorschlagen({ ereignisId: e.id, betrag: 115, monat: "2026-11" });
+    an(); const e = await bussgeldMitFahrer(); await fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: e.id, betrag: 115, monat: "2026-11" });
     const [v] = (await fuhrparkAbzugRepository.uebersicht()).offen;
     await fuhrparkAbzugRepository.bestaetigen({ id: v.id, monat: "2026-11", rolle: "lohn" });
     aus();
-    await expect(fuhrparkRepository.abzugVorschlagen({ ereignisId: e.id, betrag: 1 })).rejects.toThrow(/nicht eingeschaltet/);
+    await expect(fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: e.id, betrag: 1 })).rejects.toThrow(/nicht eingeschaltet/);
     expect(await fuhrparkAbzugRepository.uebersicht()).toEqual({ offen: [], entscheidungen: [] });
     expect(await fuhrparkAbzugRepository.bestaetigte()).toEqual([]);
     expect((await sGet(LOHNABZUG_FUHRPARK_KEY, null)).entscheidungen).toHaveLength(1);   // rien d'effacé : rallumer rend la décision
