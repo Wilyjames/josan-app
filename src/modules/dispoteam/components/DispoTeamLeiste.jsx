@@ -15,8 +15,18 @@ import { useDispoPraesenz } from "../hooks.js";
 import { anzeigeName, teamListe, ungelesenJeAbsender, dispoTeamOeffnen, uhrzeit, em } from "../logic.js";
 import TeamAvatar from "./TeamAvatar.jsx";
 import DtIcon from "./DtIcon.jsx";
+// M3.css-divers-2 (12.11.2026, wagon W4b-divers-2) — LA FEUILLE DU WAGON, posée d'ici.
+// La coque monte cette barre à CHAQUE écran de bureau (legacy/App.jsx:5719) et le plan des
+// morceaux la garde dans la coquille de démarrage (scripts/lib/chunk-plan.mjs, HUELLE_DAZU) :
+// c'est l'endroit déjà chargé d'où un seul texte CSS couvre les huit écrans du wagon, sans
+// un fichier de plus dans dist/assets (borne MAX_ASSETS, public/sw.js:38).
+import { stilEinsetzen as diversLesbarEinsetzen } from "../../gemeinsam/diversLesbarStil.js";
 
 export default function DispoTeamLeiste({ view, nav, account, dispoProfiles, dispoMsgs }) {
+  // Dans le CORPS, et avant le `return null` d'en bas : la barre ne s'affiche que sur les
+  // écrans de la Kommunikation-Zentrale, mais son corps, lui, s'exécute partout. Pendant le
+  // rendu, donc après `<AppStil/>` (App.jsx:3079) : à spécificité égale, cette feuille gagne.
+  diversLesbarEinsetzen();
   const z = zentraleBand(view, nav);
   const email = em(account && account.email);
   const praesenz = useDispoPraesenz();
