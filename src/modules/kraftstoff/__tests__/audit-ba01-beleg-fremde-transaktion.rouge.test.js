@@ -6,6 +6,8 @@
 //  kraftstoff/repository.js:1425, 1517, 1564, prennent tx.maId).
 //  Attendu : refus (« pas ta transaction »), OU l'écart porté au compte de m1, propriétaire de l'argent.
 //  Base a/train35-1112 @f02fa3e128. DONNÉES INVENTÉES.
+//  12.11.2026 21:10Z, déclaré (ordre M1) : le correctif vit sous read_from["kraftstoff:beleg_nur_eigene"] = "an" ;
+//  le geste porte donc l'interrupteur ALLUMÉ (nurEigene: true). Les attentes sont inchangées. AUS : audit-ba01-beleg-nur-eigene-aus.test.js.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
@@ -28,7 +30,7 @@ describe("FAUTE-KRAFTSTOFF-02 · le Beleg déposé sur la transaction d'un autre
   it("m2 dépose sur la transaction de m1 : refusé, ou l'écart va au compte de m1 — jamais à m2", async () => {
     const txId = await versandAnM1();
     let refus = null;
-    try { await kraftstoffRepository.belegEinreichen({ maId: "m2", transaktionId: txId, dateiId: "d-fremd", belegBetrag: 30 }); }
+    try { await kraftstoffRepository.belegEinreichen({ maId: "m2", transaktionId: txId, dateiId: "d-fremd", belegBetrag: 30, nurEigene: true }); }
     catch (e) { refus = e; }
     const bew = ((await sGet(FUELREQ_KEY, {})).bewegungen || []).filter((b) => b.grund === "tankbeleg_differenz");
     if (refus) { expect(bew).toEqual([]); return; }          // refus = comportement attendu
