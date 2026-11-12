@@ -1,0 +1,66 @@
+// ============================================================
+//  12.11.2026 · LN-ORDRE, WAGON W2 — QUATRE GROUPES AU LIEU DE CINQ BEREICHE.
+//
+//  Ordre du propriétaire (12.11) : « réorganiser efficacement le module LN,
+//  c'est trop touffu ». Concept : docs/ln-ordre/KONZEPT.md §5 (décision D3 :
+//  le LN préparé ne se fait que sur commande, donc « Vorbereiten » quitte le
+//  premier rang et va dans « Mehr »).
+//
+//  INTERRUPTEUR AUS par défaut : `read_from["ln:ordre_reiter"] = "an"`.
+//  À AUS, l'écran d'hier à l'identique (les cinq Bereiche de lnBereiche.js).
+//  À AN : quatre groupes — Zu tun · Baustellen · Abrechnung · Mehr. AUCUN
+//  onglet n'est retiré ni renommé : chaque `seg` existant appartient à
+//  exactement un groupe, et toutes les adresses (`lnZiel`, recherche,
+//  cloches) ouvrent le même onglet qu'hier. Runbook : docs/schalter/ln-ordre-reiter.md.
+// ============================================================
+import { schalterAn } from "../../data/backendFlag.js";
+
+export const LN_ORDRE_REITER_SCHALTER = "ln:ordre_reiter";
+let ERZWUNGEN;   // undefined = la carte read_from ; true/false = forcé par un banc
+/** Banc seulement : true/false force, null rend la main à la carte read_from. */
+export function lnOrdreReiterSetzen(an) { ERZWUNGEN = an == null ? undefined : !!an; }
+/** AN : les quatre groupes. Absent, autre valeur, carte illisible : AUS. */
+export function lnOrdreReiterAn() {
+  if (ERZWUNGEN !== undefined) return ERZWUNGEN;
+  try { return schalterAn(LN_ORDRE_REITER_SCHALTER) === true; } catch { return false; }
+}
+
+/** Les quatre groupes. Même forme que LN_BEREICHE (LnBereiche.jsx les lit tels quels). */
+export const LN_ORDRE_GRUPPEN = Object.freeze([
+  { id: "zutun", icon: "inbox", ic: "📥", titel: "Zu tun",
+    unter: "Was heute erledigt werden muss: prüfen, hochladen, zuordnen.",
+    segs: ["offen", "ar", "postfach"] },
+  { id: "baustellen", icon: "link", ic: "🔗", titel: "Baustellen",
+    unter: "Welche Baustelle in welchem Zeitraum noch ohne LN ist.",
+    segs: ["zeitraum"] },
+  { id: "abrechnung", icon: "euro", ic: "💶", titel: "Abrechnung",
+    unter: "Rechnungen, Tankbelege und Präsenz der Woche.",
+    segs: ["rechnung", "tankbelege", "praesenz"] },
+  { id: "mehr", icon: "verlauf", ic: "📊", titel: "Mehr",
+    unter: "Vorbereitung auf Bestellung, Sakra, Dossier, Archiv.",
+    segs: ["lnw", "kanal", "dossier", "klassisch", "qualitaet", "dateien", "verlauf"] },
+]);
+
+/** Le mot d'un onglet sous AN, quand il change ; sinon celui d'hier (LN_REITER_LABEL). */
+export const LN_ORDRE_REITER_LABEL = Object.freeze({ lnw: "Vorbereiten (auf Bestellung)" });
+
+/** L'onglet ouvert par défaut sous AN : la file du jour (« Nach Tag », écran 07). */
+export const LN_ORDRE_START = "offen";
+
+/** Le groupe d'un onglet ; un inconnu tombe dans « zutun » (le groupe de l'onglet par défaut). */
+export function gruppeVon(seg) {
+  const g = LN_ORDRE_GRUPPEN.find((x) => x.segs.includes(seg));
+  return g ? g.id : "zutun";
+}
+
+/** Le premier onglet VISIBLE d'un groupe (`da(seg)` dit s'il se montre). */
+export function ersterOrdreReiter(gruppeId, da = () => true) {
+  const g = LN_ORDRE_GRUPPEN.find((x) => x.id === gruppeId);
+  if (!g) return LN_ORDRE_START;
+  return g.segs.find((s) => da(s)) || g.segs[0];
+}
+
+/** Le travail ouvert par groupe, avec les chiffres que l'écran a déjà. « Mehr » ne compte rien. */
+export function ordreZahlen({ zuPruefen = 0, ohneLn = 0, rechnungen = 0, tankbelege = 0 } = {}) {
+  return { zutun: zuPruefen, baustellen: ohneLn, abrechnung: rechnungen + tankbelege, mehr: 0 };
+}
