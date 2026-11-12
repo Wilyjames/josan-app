@@ -20,7 +20,19 @@
     "tabelle:audit_g6_nz_sicherung_20261104": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé."
   },
   "ausstehend": {
-    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22).",
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22). · 20261112402100 (T21, a/t21-1112) : 9 écarts — t21_*, plan_woche_archivieren, et papierkorb_wiederherstellen_innen redéfinie par T21 (l'ancien corps, empreinte = Production, gardé sous _vor_t21) ; mesurés A.mig 12.11 09:22Z sur a/train34-1112 @808f27b1f8. · 20261112402110 (T37, a/t37-1112) : 35 écarts — table arbzg_ausnahmen (RLS, lecture authenticated), 2 constraint triggers différés sur schichten/zuweisungen, 6 fonctions arbzg_* ; interrupteur AUS (arbzg_streng_an). · 20261112402180 (T37b, a/t37b-1112) : 2 écarts — arbzg_tor_faellig() neuve (les arbzg_* redéfinies sont déjà sous 402110) ; à poser dans la même pose que 402110, après elle. · 20261111431000 (m3/perf-team-1111) : 2 écarts — team_buendel_lesen (SECURITY INVOKER, authenticated).",
+    "20261112402160": [
+      "constraint:edge_drossel.edge_drossel_bereich_check",
+      "koerper:edge_drossel_zaehlen(p_uid uuid, p_bereich text, p_max integer, p_fenster_s integer)"
+    ],
+    "20261111429000": [
+      "funktion:app_state_key_unveraenderlich()",
+      "funktion:app_state_key_unveraenderlich_ein()",
+      "koerper:app_state_key_unveraenderlich()",
+      "koerper:app_state_key_unveraenderlich_ein()",
+      "trigger:app_state.trg_000_app_state_key_unveraenderlich",
+      "trigger:dokumente_wache_probe.probe_trg_000_app_state_key_unveraenderlich"
+    ],
     "20261111429305": [
       "koerper:app_state_ma_pruefen(p_regel jsonb, p_alt jsonb, p_neu jsonb, p_id text, p_name text, p_ctx jsonb)"
     ],
@@ -28,6 +40,59 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261111104000": [
+      "constraint:kv_feld_merge_hinweise.kv_feld_merge_hinweise_pkey",
+      "constraint:kv_feld_merge_regeln.kv_feld_merge_regeln_atome_check",
+      "constraint:kv_feld_merge_regeln.kv_feld_merge_regeln_pkey",
+      "constraint:kv_feld_merge_regeln.kv_feld_merge_regeln_rest_check",
+      "funktion:feld_merge_an(p_domaene text)",
+      "funktion:kv_feld_merge_drei(p_alt jsonb, p_neu text, p_ist text, p_regel jsonb)",
+      "funktion:kv_feld_merge_hinweis_buchen(p_key text, p_teil text, p_id text, p_felder text[], p_verlierer uuid)",
+      "funktion:kv_feld_merge_hinweise_gesehen(p_bis bigint)",
+      "funktion:kv_feld_merge_hinweise_lesen(p_seit timestamp with time zone)",
+      "funktion:kv_feld_merge_letzter(p_key text, p_teil text, p_id text)",
+      "funktion:kv_feld_merge_regel(p_domaene text, p_teil text)",
+      "funktion:kv_zeilen_setzen_felder(p_key text, p_aenderungen jsonb, p_entfernen jsonb)",
+      "index:kv_feld_merge_hinweise_pkey",
+      "index:kv_feld_merge_hinweise_verlierer_idx",
+      "index:kv_feld_merge_regeln_pkey",
+      "koerper:feld_merge_an(p_domaene text)",
+      "koerper:kv_feld_merge_drei(p_alt jsonb, p_neu text, p_ist text, p_regel jsonb)",
+      "koerper:kv_feld_merge_hinweis_buchen(p_key text, p_teil text, p_id text, p_felder text[], p_verlierer uuid)",
+      "koerper:kv_feld_merge_hinweise_gesehen(p_bis bigint)",
+      "koerper:kv_feld_merge_hinweise_lesen(p_seit timestamp with time zone)",
+      "koerper:kv_feld_merge_letzter(p_key text, p_teil text, p_id text)",
+      "koerper:kv_feld_merge_regel(p_domaene text, p_teil text)",
+      "koerper:kv_zeilen_setzen_felder(p_key text, p_aenderungen jsonb, p_entfernen jsonb)",
+      "recht:kv_feld_merge_hinweise anon",
+      "recht:kv_feld_merge_hinweise authenticated",
+      "recht:kv_feld_merge_hinweise service_role",
+      "recht:kv_feld_merge_regeln anon",
+      "recht:kv_feld_merge_regeln authenticated",
+      "recht:kv_feld_merge_regeln service_role",
+      "spalte:kv_feld_merge_hinweise.am",
+      "spalte:kv_feld_merge_hinweise.eintrag_id",
+      "spalte:kv_feld_merge_hinweise.feld",
+      "spalte:kv_feld_merge_hinweise.gesehen_am",
+      "spalte:kv_feld_merge_hinweise.gewinner",
+      "spalte:kv_feld_merge_hinweise.id",
+      "spalte:kv_feld_merge_hinweise.schluessel",
+      "spalte:kv_feld_merge_hinweise.teil",
+      "spalte:kv_feld_merge_hinweise.verlierer",
+      "spalte:kv_feld_merge_regeln.atome",
+      "spalte:kv_feld_merge_regeln.domaene",
+      "spalte:kv_feld_merge_regeln.gewoehnlich",
+      "spalte:kv_feld_merge_regeln.notiz",
+      "spalte:kv_feld_merge_regeln.rest",
+      "spalte:kv_feld_merge_regeln.sensibel",
+      "spalte:kv_feld_merge_regeln.stempel",
+      "spalte:kv_feld_merge_regeln.teil",
+      "tabelle:kv_feld_merge_hinweise",
+      "tabelle:kv_feld_merge_regeln"
+    ],
+    "20261111104200": [
+      "spalte:kv_feld_merge_regeln.waechter_neutral"
     ],
     "20261111107000": [
       "constraint:nummern_domaenen.nummern_domaenen_domaene_check",
@@ -99,6 +164,11 @@
       "policy:dokumentationen.dokumentationen_select",
       "policy:unterkuenfte.unterkuenfte_select"
     ],
+    "20261112402190": [
+      "funktion:statistik_regeln_lesen_an()",
+      "koerper:statistik_regeln_lesen_an()",
+      "policy:statistik_wirtschaftsregeln.t26_regeln_nur_statistik"
+    ],
     "20261111422100": [
       "funktion:kraftstoff_geld_einsatzleitung_maske_an()",
       "koerper:app_state_eigen_spec_von(p_gk text)",
@@ -115,6 +185,32 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111429400": [
+      "funktion:kraftstoff_beleg_geldfelder_fest_an()",
+      "funktion:kraftstoff_beleg_geldfelder_pruefen(p_alt jsonb, p_neu jsonb)",
+      "koerper:kraftstoff_beleg_geldfelder_fest_an()",
+      "koerper:kraftstoff_beleg_geldfelder_pruefen(p_alt jsonb, p_neu jsonb)",
+      "koerper:lohndroits_kraftstoff_konto_garde()"
+    ],
+    "20261111429410": [
+      "funktion:kraftstoff_ma_doppel_lesen_an()",
+      "funktion:kraftstoff_ma_doppel_spec(p_gk text, p_spec jsonb)",
+      "koerper:app_state_eigen_spec_von(p_gk text)",
+      "koerper:kraftstoff_ma_doppel_lesen_an()",
+      "koerper:kraftstoff_ma_doppel_spec(p_gk text, p_spec jsonb)"
+    ],
+    "20261111429420": [
+      "funktion:d5_rf2_archiv_an()",
+      "koerper:d5_regeln_pruefen(p_key text, p_alt jsonb, p_neu jsonb)",
+      "koerper:d5_rf2_archiv_an()"
+    ],
+    "20261111429430": [
+      "funktion:lohnabzug_folgemonat_an()",
+      "funktion:lohnabzug_folgemonat_ok(p_alt jsonb, p_neu jsonb, p_vor text)",
+      "koerper:lohnabzug_folgemonat_an()",
+      "koerper:lohnabzug_folgemonat_ok(p_alt jsonb, p_neu jsonb, p_vor text)",
+      "koerper:lohndroits_lohnabzug_monat_garde()"
     ],
     "20261111428400": [
       "funktion:app_state_eigen_lesen_trifft(p_e jsonb, p_pfad text[])"
@@ -152,6 +248,584 @@
       "koerper:schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)",
       "koerper:schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)",
       "koerper:schicht_nach_versand_streng_an()"
+    ],
+    "20261111429700": [
+      "funktion:bestaetigung_stellvertretend_nur_app_an()",
+      "koerper:bestaetigung_stellvertretend_nur_app_an()",
+      "policy:schicht_bestaetigungen.schicht_bestaetigungen_ad5_aendern",
+      "policy:schicht_bestaetigungen.schicht_bestaetigungen_ad5_einfuegen",
+      "policy:wochen_bestaetigungen.wochen_bestaetigungen_ad5_aendern",
+      "policy:wochen_bestaetigungen.wochen_bestaetigungen_ad5_einfuegen"
+    ],
+    "20261111429100": [
+      "funktion:vorschuss_ist_eigen(p_x jsonb, p_ids text[], p_name text)",
+      "funktion:vorschuss_nicht_selbst_an()",
+      "funktion:vorschuss_selbst_ids()",
+      "koerper:app_state_vorschuss_garde()",
+      "koerper:vorschuss_ist_eigen(p_x jsonb, p_ids text[], p_name text)",
+      "koerper:vorschuss_nicht_selbst_an()",
+      "koerper:vorschuss_selbst_ids()"
+    ],
+    "20261111429200": [
+      "funktion:mitarbeiter_delete_zu()",
+      "koerper:mitarbeiter_delete_zu()",
+      "policy:mitarbeiter.mitarbeiter_delete_zu"
+    ],
+    "20261111429300": [
+      "koerper:app_state_ma_eintrag_eigen(p_pruef jsonb, p_e jsonb, p_id text, p_name text, p_ctx jsonb)"
+    ],
+    "20261111429320": [
+      "koerper:material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb)"
+    ],
+    "20261111429500": [
+      "constraint:app_state_lese_rest.app_state_lese_rest_pkey",
+      "funktion:app_state_lese_rest_recht(p_key text)",
+      "funktion:app_state_lese_rest_urteil(p_key text)",
+      "index:app_state_lese_rest_pkey",
+      "koerper:app_state_lesbar(p_key text)",
+      "koerper:app_state_lese_rest_recht(p_key text)",
+      "koerper:app_state_lese_rest_urteil(p_key text)",
+      "recht:app_state_lese_rest anon",
+      "recht:app_state_lese_rest authenticated",
+      "recht:app_state_lese_rest service_role",
+      "spalte:app_state_lese_rest.muster",
+      "spalte:app_state_lese_rest.notiz",
+      "spalte:app_state_lese_rest.permission",
+      "tabelle:app_state_lese_rest"
+    ],
+    "20261111429520": [
+      "koerper:werksreset_tabellen(p_wer text, p_grund text, p_trocken boolean)"
+    ],
+    "20261111429530": [
+      "koerper:lohn_ma_uuid(p_ref text)"
+    ],
+    "20261111429942": [
+      "funktion:lohn_monatsabschluss_garde_an()",
+      "funktion:monatsabschluss_oeffnen_pruefen(p_op text, p_alt_key text, p_alt text, p_neu_key text, p_neu text)",
+      "koerper:app_state_journal_nur_anhaengen()",
+      "koerper:lohn_monatsabschluss_garde_an()",
+      "koerper:monatsabschluss_oeffnen_pruefen(p_op text, p_alt_key text, p_alt text, p_neu_key text, p_neu text)"
+    ],
+    "20261111429944": [
+      "funktion:lohnmonat_schluessel_spricht(p_monat text, p_vor text)",
+      "koerper:lohnmonat_geschlossen(p_monat text, p_vor text)",
+      "koerper:lohnmonat_schluessel_spricht(p_monat text, p_vor text)"
+    ],
+    "20261112402130": [
+      "funktion:notify_auto_taeglich(p_heute date)",
+      "funktion:notify_auto_taeglich_soll(p_heute date)",
+      "koerper:notify_auto_taeglich(p_heute date)",
+      "koerper:notify_auto_taeglich_soll(p_heute date)"
+    ],
+    "20261112418401": [
+      "funktion:material_verlust_nachtraeglich(p_eintrag jsonb, p_audit jsonb)",
+      "koerper:material_verlust_nachtraeglich(p_eintrag jsonb, p_audit jsonb)"
+    ],
+    "20261112418430": [
+      "funktion:conf2_stellvertretend_ad5_garde()",
+      "koerper:conf2_stellvertretend_ad5_garde()",
+      "trigger:app_state.trg_15z_conf2_ad5_stellvertretend",
+      "trigger:dokumente_wache_probe.probe_trg_15z_conf2_ad5_stellvertretend"
+    ],
+    "20261111429810": [
+      "funktion:lohn_monat_geschlossen_serveur_an()",
+      "funktion:lohn_monat_nachweis_garde()",
+      "koerper:lohn_monat_geschlossen_serveur_an()",
+      "koerper:lohn_monat_nachweis_garde()",
+      "trigger:app_state.trg_17_lohn_monat_nachweis",
+      "trigger:dokumente_wache_probe.probe_trg_17_lohn_monat_nachweis"
+    ],
+    "20261111429820": [
+      "funktion:buero_kv_monat_geschlossen(p_monat text, p_vor text)",
+      "funktion:lohn_monat_listen_garde()",
+      "funktion:lohnmonat_geschlossen_ab(p_ab text, p_vor text)",
+      "koerper:buero_kv_monat_geschlossen(p_monat text, p_vor text)",
+      "koerper:lohn_monat_listen_garde()",
+      "koerper:lohnmonat_geschlossen_ab(p_ab text, p_vor text)",
+      "trigger:app_state.trg_17_lohn_monat_listen",
+      "trigger:dokumente_wache_probe.probe_trg_17_lohn_monat_listen"
+    ],
+    "20261111429840": [
+      "funktion:app_state_tausch_entscheiden_garde()",
+      "funktion:tausch_nur_entscheider_an()",
+      "koerper:app_state_tausch_entscheiden_garde()",
+      "koerper:tausch_nur_entscheider_an()",
+      "trigger:app_state.trg_17_app_state_tausch_entscheiden",
+      "trigger:dokumente_wache_probe.probe_trg_17_app_state_tausch_entscheiden"
+    ],
+    "20261111429850": [
+      "funktion:antraege_form_check_an()",
+      "funktion:antraege_form_tag_ok(p text)",
+      "funktion:antraege_form_verstoesse(p_neu jsonb, p_alt jsonb)",
+      "funktion:app_state_antraege_form_garde()",
+      "koerper:antraege_form_check_an()",
+      "koerper:antraege_form_tag_ok(p text)",
+      "koerper:antraege_form_verstoesse(p_neu jsonb, p_alt jsonb)",
+      "koerper:app_state_antraege_form_garde()",
+      "trigger:app_state.trg_17_app_state_antraege_form",
+      "trigger:dokumente_wache_probe.probe_trg_17_app_state_antraege_form"
+    ],
+    "20261112402100": [
+      "funktion:papierkorb_wiederherstellen_innen_vor_t21(p_id uuid)",
+      "funktion:plan_woche_archivieren(p_tag text, p_grund text)",
+      "funktion:t21_plan_index_lesen()",
+      "funktion:t21_verlauf(p_aktion text, p_tag text, p_papierkorb uuid, p_grund text, p_text text)",
+      "koerper:papierkorb_wiederherstellen_innen(p_id uuid)",
+      "koerper:papierkorb_wiederherstellen_innen_vor_t21(p_id uuid)",
+      "koerper:plan_woche_archivieren(p_tag text, p_grund text)",
+      "koerper:t21_plan_index_lesen()",
+      "koerper:t21_verlauf(p_aktion text, p_tag text, p_papierkorb uuid, p_grund text, p_text text)"
+    ],
+    "20261112402110": [
+      "constraint:arbzg_ausnahmen.arbzg_ausnahmen_grund_check",
+      "constraint:arbzg_ausnahmen.arbzg_ausnahmen_mitarbeiter_id_fkey",
+      "constraint:arbzg_ausnahmen.arbzg_ausnahmen_pkey",
+      "constraint:arbzg_ausnahmen.arbzg_ausnahmen_rechtsgrundlage_check",
+      "constraint:schichten.arbzg_schicht_tor",
+      "constraint:zuweisungen.arbzg_zuweisung_tor",
+      "funktion:arbzg_ausnahme_setzen(p_mitarbeiter uuid, p_datum date, p_grund text, p_rechtsgrundlage text)",
+      "funktion:arbzg_schicht_tor()",
+      "funktion:arbzg_streng_an()",
+      "funktion:arbzg_tag_befund(p_ma uuid, p_datum date)",
+      "funktion:arbzg_tag_pruefen(p_ma uuid, p_datum date)",
+      "funktion:arbzg_zuweisung_tor()",
+      "index:arbzg_ausnahmen_ma_tag_idx",
+      "index:arbzg_ausnahmen_pkey",
+      "koerper:arbzg_ausnahme_setzen(p_mitarbeiter uuid, p_datum date, p_grund text, p_rechtsgrundlage text)",
+      "koerper:arbzg_schicht_tor()",
+      "koerper:arbzg_streng_an()",
+      "koerper:arbzg_tag_befund(p_ma uuid, p_datum date)",
+      "koerper:arbzg_tag_pruefen(p_ma uuid, p_datum date)",
+      "koerper:arbzg_zuweisung_tor()",
+      "policy:arbzg_ausnahmen.arbzg_ausnahmen_lesen",
+      "recht:arbzg_ausnahmen anon",
+      "recht:arbzg_ausnahmen authenticated",
+      "recht:arbzg_ausnahmen service_role",
+      "spalte:arbzg_ausnahmen.angelegt_am",
+      "spalte:arbzg_ausnahmen.datum",
+      "spalte:arbzg_ausnahmen.grund",
+      "spalte:arbzg_ausnahmen.id",
+      "spalte:arbzg_ausnahmen.mitarbeiter_id",
+      "spalte:arbzg_ausnahmen.rechtsgrundlage",
+      "spalte:arbzg_ausnahmen.von",
+      "spalte:arbzg_ausnahmen.von_drole",
+      "tabelle:arbzg_ausnahmen",
+      "trigger:schichten.arbzg_schicht_tor",
+      "trigger:zuweisungen.arbzg_zuweisung_tor"
+    ],
+    "20261112402180": [
+      "funktion:arbzg_tor_faellig()",
+      "koerper:arbzg_tor_faellig()"
+    ],
+    "20261111431000": [
+      "funktion:team_buendel_lesen(p_aufrufe jsonb)",
+      "koerper:team_buendel_lesen(p_aufrufe jsonb)"
+    ],
+    "20261112418570": [
+      "policy:ln_baustellen.ln_baustellen_select",
+      "policy:ln_schichten.ln_schichten_select"
+    ],
+    "20261112418580": [
+      "funktion:app_state_doku_linie_einmal()",
+      "funktion:app_state_schalter_an(p_name text)",
+      "funktion:app_state_version_halten()",
+      "koerper:app_state_doku_linie_einmal()",
+      "koerper:app_state_schalter_an(p_name text)",
+      "koerper:app_state_version_halten()",
+      "trigger:app_state.trg_98_doku_linie_einmal",
+      "trigger:app_state.trg_98_version_halten",
+      "trigger:dokumente_wache_probe.probe_trg_98_doku_linie_einmal",
+      "trigger:dokumente_wache_probe.probe_trg_98_version_halten"
+    ],
+    "20261112418590": [
+      "koerper:kvs_ist(p_alt text, p_neu text, p_version bigint, p_key text)"
+    ],
+    "20261112418620": [
+      "funktion:app_state_pd05_projekt_loeschen()",
+      "koerper:app_state_pd05_projekt_loeschen()",
+      "trigger:app_state.trg_18c_pd05_projekt_loeschen",
+      "trigger:dokumente_wache_probe.probe_trg_18c_pd05_projekt_loeschen"
+    ],
+    "20261112431300": [
+      "spalte:baustellen_fotos.deleted_at",
+      "spalte:buero_zeiten.deleted_at",
+      "spalte:datencenter_dokument_overlay.deleted_at",
+      "spalte:fahrgemeinschaft_fahrten.deleted_at"
+    ],
+    "20261112431310": [
+      "funktion:wiederherstellung_pruefen(p_sicherung_id uuid)",
+      "funktion:wiederherstellung_tabellen(p_sicherung_id uuid)",
+      "funktion:wiederherstellung_tabellen(p_sicherung_id uuid, p_bestaetigt boolean)",
+      "koerper:wiederherstellung_pruefen(p_sicherung_id uuid)",
+      "koerper:wiederherstellung_tabellen(p_sicherung_id uuid)",
+      "koerper:wiederherstellung_tabellen(p_sicherung_id uuid, p_bestaetigt boolean)"
+    ],
+    "20261112431150": [
+      "funktion:kraftstoff_wochenarchiv_fest(p_key text, p_wert text)",
+      "koerper:kraftstoff_wochenarchiv_fest(p_key text, p_wert text)"
+    ],
+    "20261111429941": [
+      "funktion:sonstige_antraege_tabelle_garde()",
+      "funktion:sonstige_antraege_tabelle_garde_an()",
+      "koerper:sonstige_antraege_tabelle_garde()",
+      "koerper:sonstige_antraege_tabelle_garde_an()",
+      "trigger:sonstige_antraege.trg_17_sonstige_antraege_garde"
+    ],
+    "20261111429940": [
+      "funktion:lohn_abzug_vorschuss_monat_an()",
+      "funktion:vorschuss_abzug_monat_pruefen(p_key text, p_alt text, p_neu text)",
+      "funktion:vorschuss_abzug_summen(p_liste jsonb)",
+      "koerper:app_state_vorschuss_garde()",
+      "koerper:lohn_abzug_vorschuss_monat_an()",
+      "koerper:vorschuss_abzug_monat_pruefen(p_key text, p_alt text, p_neu text)",
+      "koerper:vorschuss_abzug_summen(p_liste jsonb)"
+    ],
+    "20261111429960": [
+      "funktion:app_state_still_ergaenzt_sagen(p_gk text, p_alt jsonb, p_neu jsonb)",
+      "funktion:app_state_still_ergaenzt_sagen_an()",
+      "funktion:app_state_still_leer(p jsonb)",
+      "funktion:app_state_still_normwerte(p_gk text)",
+      "funktion:app_state_still_zusaetze(p_alt jsonb, p_neu jsonb, p_pfad text, p_muster text)",
+      "koerper:app_state_feldprojektion_garde()",
+      "koerper:app_state_still_ergaenzt_sagen(p_gk text, p_alt jsonb, p_neu jsonb)",
+      "koerper:app_state_still_ergaenzt_sagen_an()",
+      "koerper:app_state_still_leer(p jsonb)",
+      "koerper:app_state_still_normwerte(p_gk text)",
+      "koerper:app_state_still_zusaetze(p_alt jsonb, p_neu jsonb, p_pfad text, p_muster text)"
+    ],
+    "20261112418540": [
+      "funktion:app_state_foto_eigen_trg()",
+      "funktion:chantier_foto_eigen_an()",
+      "funktion:kv_dateien_foto_urteil(p_name text)",
+      "koerper:app_state_foto_eigen_trg()",
+      "koerper:chantier_foto_eigen_an()",
+      "koerper:kv_dateien_foto_urteil(p_name text)",
+      "koerper:kv_dateien_schreibbar(p_name text)",
+      "trigger:app_state.trg_15f_app_state_foto_eigen",
+      "trigger:dokumente_wache_probe.probe_trg_15f_app_state_foto_eigen"
+    ],
+    "20261112418550": [
+      "funktion:ln_idempotenz_schluessel(p_fn text, p_ln_id uuid, p_request_id text)",
+      "koerper:ln_einreichen(p_ln_id uuid, p_datei_id uuid, p_request_id text)",
+      "koerper:ln_idempotenz_schluessel(p_fn text, p_ln_id uuid, p_request_id text)",
+      "koerper:ln_neu_zuordnen(p_ln_id uuid, p_baustelle_id uuid, p_request_id text)",
+      "koerper:ln_pruefen(p_ln_id uuid, p_akzeptiert boolean, p_grund_id uuid, p_note text, p_request_id text)",
+      "koerper:ln_zeitraum_zuordnen(p_ln_id uuid, p_von date, p_bis date, p_request_id text)",
+      "koerper:ln_zuordnung_bestaetigen(p_ln_id uuid, p_request_id text)",
+      "koerper:ln_zuordnung_manuell(p_ln_id uuid, p_baustelle_id uuid, p_von date, p_bis date, p_request_id text)"
+    ],
+    "20261112418560": [
+      "funktion:chantier_ln_anfrage_empfaenger_an()",
+      "koerper:chantier_ln_anfrage_empfaenger_an()",
+      "policy:ln_anfragen.ln_anfragen_select"
+    ],
+    "20261112418600": [
+      "constraint:app_state_datei_segment.app_state_datei_segment_pkey",
+      "constraint:app_state_datei_segment.app_state_datei_segment_quelle_fkey",
+      "index:app_state_datei_segment_pkey",
+      "koerper:app_state_datei_kommt_vor(p_quelle text, p_id text)",
+      "koerper:app_state_datei_kommt_vor_wert(p_quelle text, p_id text)",
+      "koerper:app_state_datei_vorkommen_bauen(p_key text)",
+      "recht:app_state_datei_segment anon",
+      "recht:app_state_datei_segment authenticated",
+      "recht:app_state_datei_segment service_role",
+      "spalte:app_state_datei_segment.quelle",
+      "spalte:app_state_datei_segment.segment",
+      "tabelle:app_state_datei_segment"
+    ],
+    "20261112418610": [
+      "funktion:chantier_ln_gf_pruefen_an()",
+      "funktion:ln_pruefen_darf()",
+      "koerper:chantier_ln_gf_pruefen_an()",
+      "koerper:ln_pruefen(p_ln_id uuid, p_akzeptiert boolean, p_grund_id uuid, p_note text, p_request_id text)",
+      "koerper:ln_pruefen_darf()"
+    ],
+    "20261112431130": [
+      "funktion:plan_monat_zu_bild(p_woche jsonb, p_monday date, p_monate text[])",
+      "funktion:plan_monat_zu_kv(p_key text)",
+      "funktion:plan_monat_zu_kv_pruefen(p_key text, p_alt text, p_neu text)",
+      "funktion:plan_monat_zu_leer(p jsonb)",
+      "funktion:plan_monat_zu_meldung(p_monate text[])",
+      "funktion:plan_monat_zu_monate(p_monday date, p_vor text)",
+      "funktion:plan_monat_zu_server_ein()",
+      "funktion:plan_monat_zu_tabellen(p_tag text)",
+      "funktion:plan_monat_zu_zelle(p jsonb)",
+      "funktion:plan_week_monat_zu_wache()",
+      "funktion:plan_woche_schreiben_monat_vorher(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:plan_monat_zu_bild(p_woche jsonb, p_monday date, p_monate text[])",
+      "koerper:plan_monat_zu_kv(p_key text)",
+      "koerper:plan_monat_zu_kv_pruefen(p_key text, p_alt text, p_neu text)",
+      "koerper:plan_monat_zu_leer(p jsonb)",
+      "koerper:plan_monat_zu_meldung(p_monate text[])",
+      "koerper:plan_monat_zu_monate(p_monday date, p_vor text)",
+      "koerper:plan_monat_zu_server_ein()",
+      "koerper:plan_monat_zu_tabellen(p_tag text)",
+      "koerper:plan_monat_zu_zelle(p jsonb)",
+      "koerper:plan_week_monat_zu_wache()",
+      "koerper:plan_woche_schreiben(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:plan_woche_schreiben_monat_vorher(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "trigger:app_state.trg_14_plan_week_monat_zu",
+      "trigger:app_state.trg_14_plan_week_monat_zu_weg",
+      "trigger:dokumente_wache_probe.probe_trg_14_plan_week_monat_zu"
+    ],
+    "20261112431170": [
+      "koerper:plan_woche_schreiben(p_tag text, p_woche jsonb, p_gelesen jsonb)"
+    ],
+    "20261112431140": [
+      "koerper:dok_ablauf_ma_soll(p_heute date)",
+      "koerper:planbar_medizinisch(p_fragen jsonb)"
+    ],
+    "20261112431240": [
+      "koerper:glocke_meldungen(p_typen text[])"
+    ],
+    "20261112431330": [
+      "funktion:kraftstoff_motiv_pflicht_an()",
+      "funktion:kraftstoff_motiv_pflicht_garde()",
+      "koerper:kraftstoff_motiv_pflicht_an()",
+      "koerper:kraftstoff_motiv_pflicht_garde()",
+      "trigger:app_state.trg_15u_kraftstoff_motiv_pflicht",
+      "trigger:dokumente_wache_probe.probe_trg_15u_kraftstoff_motiv_pflicht"
+    ],
+    "20261112420100": [
+      "constraint:smart_konto_ablage.smart_konto_ablage_art_check",
+      "constraint:smart_konto_ablage.smart_konto_ablage_pkey",
+      "constraint:smart_konto_ablage.smart_konto_ablage_profil_fkey",
+      "constraint:smart_konto_ablage.smart_konto_ablage_wert_check",
+      "funktion:smart_auftragsbuch_server_an()",
+      "funktion:smart_konto_garde(p_art text)",
+      "funktion:smart_konto_lesen(p_art text)",
+      "funktion:smart_konto_schreiben(p_art text, p_wert jsonb, p_stand integer)",
+      "index:smart_konto_ablage_pkey",
+      "koerper:smart_auftragsbuch_server_an()",
+      "koerper:smart_konto_garde(p_art text)",
+      "koerper:smart_konto_lesen(p_art text)",
+      "koerper:smart_konto_schreiben(p_art text, p_wert jsonb, p_stand integer)",
+      "recht:smart_konto_ablage anon",
+      "recht:smart_konto_ablage authenticated",
+      "recht:smart_konto_ablage service_role",
+      "spalte:smart_konto_ablage.art",
+      "spalte:smart_konto_ablage.geaendert_am",
+      "spalte:smart_konto_ablage.profil",
+      "spalte:smart_konto_ablage.stand",
+      "spalte:smart_konto_ablage.wert",
+      "tabelle:smart_konto_ablage"
+    ],
+    "20261112420500": [
+      "constraint:josan_rueckmeldung.josan_rueckmeldung_familie_check",
+      "constraint:josan_rueckmeldung.josan_rueckmeldung_konto_fkey",
+      "constraint:josan_rueckmeldung.josan_rueckmeldung_pkey",
+      "constraint:josan_rueckmeldung.josan_rueckmeldung_profil_check",
+      "constraint:josan_rueckmeldung.josan_rueckmeldung_schluessel_check",
+      "constraint:josan_rueckmeldung.josan_rueckmeldung_urteil_check",
+      "constraint:josan_rueckmeldung_zurueck.josan_rueckmeldung_zurueck_familie_check",
+      "constraint:josan_rueckmeldung_zurueck.josan_rueckmeldung_zurueck_konto_fkey",
+      "constraint:josan_rueckmeldung_zurueck.josan_rueckmeldung_zurueck_pkey",
+      "constraint:josan_rueckmeldung_zurueck.josan_rueckmeldung_zurueck_profil_check",
+      "funktion:josan_lernen_an()",
+      "funktion:josan_lernen_garde(p_profil text)",
+      "funktion:josan_rueckmeldung_lesen(p_profil text)",
+      "funktion:josan_rueckmeldung_setzen(p_profil text, p_familie text, p_frage text, p_urteil text)",
+      "funktion:josan_rueckmeldung_zuruecksetzen(p_profil text, p_familie text)",
+      "index:josan_rueckmeldung_pkey",
+      "index:josan_rueckmeldung_zurueck_pkey",
+      "koerper:josan_lernen_an()",
+      "koerper:josan_lernen_garde(p_profil text)",
+      "koerper:josan_rueckmeldung_lesen(p_profil text)",
+      "koerper:josan_rueckmeldung_setzen(p_profil text, p_familie text, p_frage text, p_urteil text)",
+      "koerper:josan_rueckmeldung_zuruecksetzen(p_profil text, p_familie text)",
+      "recht:josan_rueckmeldung anon",
+      "recht:josan_rueckmeldung authenticated",
+      "recht:josan_rueckmeldung service_role",
+      "recht:josan_rueckmeldung_zurueck anon",
+      "recht:josan_rueckmeldung_zurueck authenticated",
+      "recht:josan_rueckmeldung_zurueck service_role",
+      "spalte:josan_rueckmeldung.familie",
+      "spalte:josan_rueckmeldung.konto",
+      "spalte:josan_rueckmeldung.profil",
+      "spalte:josan_rueckmeldung.schluessel",
+      "spalte:josan_rueckmeldung.urteil",
+      "spalte:josan_rueckmeldung.zeit",
+      "spalte:josan_rueckmeldung_zurueck.am",
+      "spalte:josan_rueckmeldung_zurueck.familie",
+      "spalte:josan_rueckmeldung_zurueck.konto",
+      "spalte:josan_rueckmeldung_zurueck.profil",
+      "tabelle:josan_rueckmeldung",
+      "tabelle:josan_rueckmeldung_zurueck"
+    ],
+    "20261112420300": [
+      "constraint:smart_relais.smart_relais_antwort_check",
+      "constraint:smart_relais.smart_relais_beantwortet_von_fkey",
+      "constraint:smart_relais.smart_relais_frage_check",
+      "constraint:smart_relais.smart_relais_id_check",
+      "constraint:smart_relais.smart_relais_pkey",
+      "constraint:smart_relais.smart_relais_von_konto_fkey",
+      "funktion:smart_relais_beantworten(p_id text, p_antwort text)",
+      "funktion:smart_relais_lage()",
+      "funktion:smart_relais_mein_profil()",
+      "funktion:smart_relais_stellen(p_id text, p_an_profil text, p_frage text)",
+      "funktion:smart_staffelstab_lage_an()",
+      "index:smart_relais_offen_an",
+      "index:smart_relais_pkey",
+      "koerper:smart_relais_beantworten(p_id text, p_antwort text)",
+      "koerper:smart_relais_lage()",
+      "koerper:smart_relais_mein_profil()",
+      "koerper:smart_relais_stellen(p_id text, p_an_profil text, p_frage text)",
+      "koerper:smart_staffelstab_lage_an()",
+      "recht:smart_relais anon",
+      "recht:smart_relais authenticated",
+      "recht:smart_relais service_role",
+      "spalte:smart_relais.an_profil",
+      "spalte:smart_relais.angelegt_am",
+      "spalte:smart_relais.antwort",
+      "spalte:smart_relais.beantwortet_am",
+      "spalte:smart_relais.beantwortet_von",
+      "spalte:smart_relais.frage",
+      "spalte:smart_relais.id",
+      "spalte:smart_relais.von_konto",
+      "spalte:smart_relais.von_profil",
+      "tabelle:smart_relais"
+    ],
+    "20261112420200": [
+      "constraint:audit_probe_ablage.audit_probe_ablage_bezeichnung_check",
+      "constraint:audit_probe_ablage.audit_probe_ablage_gemessen_von_fkey",
+      "constraint:audit_probe_ablage.audit_probe_ablage_pkey",
+      "constraint:audit_probe_ablage.audit_probe_ablage_punkte_check",
+      "constraint:audit_probe_ablage.audit_probe_ablage_score_check",
+      "constraint:audit_probe_ablage.audit_probe_ablage_ziel_art_check",
+      "constraint:audit_probe_ablage.audit_probe_ablage_ziel_id_check",
+      "funktion:audit_probe_ablegen(p_ziel_art text, p_ziel_id text, p_bezeichnung text, p_punkte jsonb)",
+      "funktion:audit_probe_lage()",
+      "funktion:smart_radar_garde()",
+      "funktion:smart_radar_lage_an()",
+      "index:audit_probe_ablage_pkey",
+      "koerper:audit_probe_ablegen(p_ziel_art text, p_ziel_id text, p_bezeichnung text, p_punkte jsonb)",
+      "koerper:audit_probe_lage()",
+      "koerper:smart_radar_garde()",
+      "koerper:smart_radar_lage_an()",
+      "recht:audit_probe_ablage anon",
+      "recht:audit_probe_ablage authenticated",
+      "recht:audit_probe_ablage service_role",
+      "spalte:audit_probe_ablage.bezeichnung",
+      "spalte:audit_probe_ablage.gedeckt",
+      "spalte:audit_probe_ablage.gemessen_am",
+      "spalte:audit_probe_ablage.gemessen_von",
+      "spalte:audit_probe_ablage.gesamt",
+      "spalte:audit_probe_ablage.luecken",
+      "spalte:audit_probe_ablage.nicht_bewertet",
+      "spalte:audit_probe_ablage.offen",
+      "spalte:audit_probe_ablage.punkte",
+      "spalte:audit_probe_ablage.score",
+      "spalte:audit_probe_ablage.ziel_art",
+      "spalte:audit_probe_ablage.ziel_id",
+      "tabelle:audit_probe_ablage"
+    ],
+    "20261112420400": [
+      "constraint:smart_dauerauftraege.smart_dauerauftraege_id_check",
+      "constraint:smart_dauerauftraege.smart_dauerauftraege_pkey",
+      "constraint:smart_dauerauftraege.smart_dauerauftraege_profil_fkey",
+      "constraint:smart_dauerauftraege.smart_dauerauftraege_rhythmus_check",
+      "constraint:smart_dauerauftraege.smart_dauerauftraege_satz_check",
+      "constraint:smart_dauerauftraege.smart_dauerauftraege_stand_check",
+      "constraint:smart_vorbereitungen.smart_vorbereitungen_pkey",
+      "constraint:smart_vorbereitungen.smart_vorbereitungen_profil_dauerauftrag_id_fkey",
+      "constraint:smart_vorbereitungen.smart_vorbereitungen_stand_check",
+      "funktion:smart_dauer_garde()",
+      "funktion:smart_dauer_letzter_termin(p_r jsonb, p_jetzt timestamp with time zone)",
+      "funktion:smart_dauer_rhythmus_ok(p_r jsonb)",
+      "funktion:smart_dauerauftraege_lesen()",
+      "funktion:smart_dauerauftraege_vorbereiten(p_jetzt timestamp with time zone)",
+      "funktion:smart_dauerauftrag_server_an()",
+      "funktion:smart_dauerauftrag_setzen(p_id text, p_satz text, p_rhythmus jsonb, p_stand text)",
+      "funktion:smart_vorbereitung_antworten(p_dauerauftrag_id text, p_faellig_am timestamp with time zone, p_ja boolean)",
+      "funktion:smart_vorbereitungen_lesen()",
+      "index:smart_dauerauftraege_pkey",
+      "index:smart_vorbereitungen_pkey",
+      "koerper:smart_dauer_garde()",
+      "koerper:smart_dauer_letzter_termin(p_r jsonb, p_jetzt timestamp with time zone)",
+      "koerper:smart_dauer_rhythmus_ok(p_r jsonb)",
+      "koerper:smart_dauerauftraege_lesen()",
+      "koerper:smart_dauerauftraege_vorbereiten(p_jetzt timestamp with time zone)",
+      "koerper:smart_dauerauftrag_server_an()",
+      "koerper:smart_dauerauftrag_setzen(p_id text, p_satz text, p_rhythmus jsonb, p_stand text)",
+      "koerper:smart_vorbereitung_antworten(p_dauerauftrag_id text, p_faellig_am timestamp with time zone, p_ja boolean)",
+      "koerper:smart_vorbereitungen_lesen()",
+      "recht:smart_dauerauftraege anon",
+      "recht:smart_dauerauftraege authenticated",
+      "recht:smart_dauerauftraege service_role",
+      "recht:smart_vorbereitungen anon",
+      "recht:smart_vorbereitungen authenticated",
+      "recht:smart_vorbereitungen service_role",
+      "spalte:smart_dauerauftraege.erstellt_am",
+      "spalte:smart_dauerauftraege.geaendert_am",
+      "spalte:smart_dauerauftraege.id",
+      "spalte:smart_dauerauftraege.letzte_vorbereitung",
+      "spalte:smart_dauerauftraege.profil",
+      "spalte:smart_dauerauftraege.rhythmus",
+      "spalte:smart_dauerauftraege.satz",
+      "spalte:smart_dauerauftraege.stand",
+      "spalte:smart_vorbereitungen.beantwortet_am",
+      "spalte:smart_vorbereitungen.dauerauftrag_id",
+      "spalte:smart_vorbereitungen.erstellt_am",
+      "spalte:smart_vorbereitungen.faellig_am",
+      "spalte:smart_vorbereitungen.profil",
+      "spalte:smart_vorbereitungen.satz",
+      "spalte:smart_vorbereitungen.stand",
+      "tabelle:smart_dauerauftraege",
+      "tabelle:smart_vorbereitungen"
+    ],
+    "20261111429930": [
+      "funktion:smart_bilanz_lesen_recht_an()",
+      "koerper:app_state_lesbar(p_key text)",
+      "koerper:smart_bilanz_lesen_recht_an()"
+    ],
+    "20261112402120": [
+      "funktion:eventlog_kv_tage_auslagern(p_anwenden boolean)",
+      "funktion:verlauf_archiv_tage_lesen(p_von text, p_bis text, p_jetons text[])",
+      "koerper:eventlog_kv_tage_auslagern(p_anwenden boolean)",
+      "koerper:verlauf_archiv_tage_lesen(p_von text, p_bis text, p_jetons text[])"
+    ],
+    "20261112402140": [
+      "funktion:ks_schaetz_glocken_fuehren(p jsonb)",
+      "koerper:ks_schaetz_glocken_fuehren(p jsonb)"
+    ],
+    "20261112402150": [
+      "funktion:t41_ln_signatur_konto()",
+      "koerper:t41_ln_signatur_konto()",
+      "trigger:app_state.trg_41b_ln_signatur_konto",
+      "trigger:dokumente_wache_probe.probe_trg_41b_ln_signatur_konto"
+    ],
+    "20261112418440": [
+      "funktion:chat_nach_abschluss_garde()",
+      "koerper:chat_nach_abschluss_garde()",
+      "trigger:app_state.trg_15c_chat_nach_abschluss",
+      "trigger:dokumente_wache_probe.probe_trg_15c_chat_nach_abschluss"
+    ],
+    "20261112418500": [
+      "funktion:app_state_sakrakanal_zurueck_nur_autor()",
+      "koerper:app_state_sakrakanal_zurueck_nur_autor()",
+      "trigger:app_state.trg_17_sakrakanal_zurueck_nur_autor",
+      "trigger:dokumente_wache_probe.probe_trg_17_sakrakanal_zurueck_nur_autor"
+    ],
+    "20261112418510": [
+      "funktion:fuhrpark_protokoll_datum()",
+      "funktion:fuhrpark_protokoll_datum_an()",
+      "funktion:fuhrpark_protokoll_wann(x jsonb)",
+      "funktion:fuhrpark_protokoll_zeit_fehler(p_neu jsonb, p_liste jsonb, p_jetzt timestamp with time zone)",
+      "koerper:fuhrpark_protokoll_datum()",
+      "koerper:fuhrpark_protokoll_datum_an()",
+      "koerper:fuhrpark_protokoll_wann(x jsonb)",
+      "koerper:fuhrpark_protokoll_zeit_fehler(p_neu jsonb, p_liste jsonb, p_jetzt timestamp with time zone)",
+      "trigger:app_state.trg_17_fuhrpark_protokoll_datum",
+      "trigger:dokumente_wache_probe.probe_trg_17_fuhrpark_protokoll_datum"
+    ],
+    "20261112418520": [
+      "koerper:app_state_teilrecht_garde()",
+      "koerper:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)"
+    ],
+    "20261112431340": [
+      "funktion:dokumente_ketten_filter_vorher_an()",
+      "koerper:dokumente_ketten_der_ids(p_ids text[])",
+      "koerper:dokumente_ketten_filter_vorher_an()"
     ]
   },
   "jamais": {

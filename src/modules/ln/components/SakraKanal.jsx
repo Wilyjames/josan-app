@@ -12,7 +12,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { berlinZeit } from "../../../lib/dates.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
-import { nachrichtZiele } from "../kanal.js";
+import { nachrichtZiele } from "../kanal.js"; import { frage } from "../../../lib/frage.js";   // T49 : retirer demande confirmation
 import { useSakraKanal } from "../hooks.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { SAKRA_KANAL_KEY } from "../kanalRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import ContactActions from "../../../components/ContactActions.jsx"; import { DROLE_LABEL, DROLE_IC } from "../../../lib/roles.js"; import { alsGelesenLeise, pinUmschalten } from "../kanalGesten.js";   // REV-LN 1111 · D7
 
@@ -34,7 +34,7 @@ const ROLLE_LABEL = { lnb: "LN-Management", chefin: "Geschäftsführung", master
 const ROLLE_IC = { lnb: "✅", chefin: "💼", master: "👑", teamleiter: "🧭", sakra: "⭐", einsatzleiter: DROLE_IC.einsatzleiter };
 
 export default function SakraKanal({ data, mich, toast }) {
-  const kanal = useSakraKanal(data, mich);
+  const kanal = useSakraKanal(data, mich); const zuruecknehmen = async (m) => { const a = await frage({ titel: tt("Nachricht zurücknehmen?"), text: String(m.text || "").slice(0, 120), details: tt("Alle sehen danach „Nachricht zurückgenommen“. Im Verlauf bleibt sie vermerkt."), eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Zurücknehmen") }); if (!a || !a.ok) return; await kanal.zuruecknehmen(m.id, String(a.text || "").trim()).then(() => { toast && toast(tt("Nachricht zurückgenommen")); }, (e) => { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }); };   // T49 (promesse à deux issues : le banc l09 lit le bloc d’erreur de l’envoi, qui doit rester le premier du fichier)
   const [txt, setTxt] = useState("");
   const [zeigeMitglieder, setZeigeMitglieder] = useState(false);
   const endRef = useRef(null);
@@ -171,7 +171,7 @@ export default function SakraKanal({ data, mich, toast }) {
                             {kanal.darfPinnen && (
                               <button className="linkbtn kanal-pinbtn" title={m.gepinnt ? tt("Anpinnung entfernen") : tt("Anpinnen")}
                                 onClick={() => pinToggle(m)}>{m.gepinnt ? "📌✕" : "📌"}</button>
-                            )}
+                            )}{kanal.darfZurueck && kanal.darfZurueck(m) && <button className="linkbtn kanal-pinbtn" data-anker="ln.kanal.zuruecknehmen" data-id={m.id} title={tt("Nachricht zurücknehmen")} onClick={() => zuruecknehmen(m)}>↩</button>}
                           </span>
                         </div>
                         {(() => { const z = nachrichtZiele(m);
@@ -181,7 +181,7 @@ export default function SakraKanal({ data, mich, toast }) {
                               {m.baustelleRef && <span className="wchip"> 🚧 {m.baustelleRef.baustelle}</span>}
                               {m.schichtRef && m.schichtRef.baustelle && <span className="wchip"> 🚧 {m.schichtRef.baustelle}</span>}
                             </div>) : null; })()}
-                        <div>{m.text}</div>
+                        <div>{m.zurueckgenommen ? <i className="fns">{tt(m.text)}</i> : m.text}</div>
                       </div>);
                   })
                 : kanal.gepinnt.length ? null : <LeerOderFehlerSchalter quelle={SAKRA_KANAL_KEY}><div className="empty">{tt("Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.")}</div></LeerOderFehlerSchalter>}
