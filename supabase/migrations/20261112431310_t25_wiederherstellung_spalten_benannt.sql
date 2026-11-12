@@ -11,6 +11,8 @@
 --  les colonnes sont NOMMÉES, sans les colonnes générées ni supprimées (attgenerated = '', not attisdropped),
 --  comme scripts/sicherung/wiederherstellen.mjs (T18). « overriding system value » garde la valeur photographiée
 --  d'une colonne identity (sans effet sur les autres). Droits inchangés.
+--  ET (M2, 13:33Z) : plus AUCUNE erreur avalée en ②. Une table qui refuse sa photo lève une exception qui la
+--  nomme : toute la restauration est annulée (① compris), au lieu de rendre un compte « réussi » sur des tables vides.
 --  ROLLBACK : rejouer la définition de 20260912380000 (create or replace), APRÈS avoir retiré 431300.
 --  Banc : src/__tests__/t25-1112/t25-wiederherstellung-generiert-pglite.test.js
 -- =============================================================================
@@ -75,10 +77,10 @@ begin
       get diagnostics n = row_count;
       n_tab := n_tab + 1; n_zeilen := n_zeilen + n;
     exception when others then
-      -- Une table qui refuse ses lignes ne fait pas tomber la restauration des
-      -- autres, mais elle ne se tait pas : le compte rendu la nommera par la
-      -- difference entre ce que la photo portait et ce qui est rentre.
-      raise notice 'Wiederherstellung: % abgelehnt (%)', r.tabelle, sqlerrm;
+      -- T25 (431310, M2 13:33Z) : AUCUNE erreur avalée. ① a déjà vidé les tables : une table qui refuse
+      -- sa photo ferait une perte silencieuse. On lève : la transaction entière est annulée, ① compris,
+      -- et rien n'est perdu ; le message nomme la table.
+      raise exception 'Wiederherstellung: % abgelehnt (%)', r.tabelle, sqlerrm using errcode = sqlstate;
     end;
   end loop;
 
