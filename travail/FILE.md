@@ -21,7 +21,7 @@
 | T15 | M2 | haute | RENDU @490d171f08 (m2/t15-1112) | — | concepts/T15.md — Anträge et « Woche abrechnen » vérifiés par le serveur |
 | T16 | M2 | haute | RENDU @bcf6e6d236 (déjà fait, reste staging A) | — | concepts/T16.md — Mois clos de l'Unterkunft côté serveur |
 | T17 | M2 | haute | RENDU @0ca01e469e | — | concepts/T17.md — Tables miroir et création de clé sans droit |
-| T18 | A.chef-lib | URGENT | PRIS par A.t18 (session_016ocQJaiuqC3bGdMbgx7qqB) @07:33Z | — | concepts/T18.md — Sauvegardes automatiques et hors de la base |
+| T18 | A.chef-lib | URGENT | RENDU @0606383add (a/t18-1112 ; 3 choix propriétaire) | — | concepts/T18.md — Sauvegardes automatiques et hors de la base |
 | T19 | A.chef-lib | haute | LIBRE | — | concepts/T19.md — RGPD : concept d'effacement des salariés partis (DOCUMENT seulement) |
 | T20 | A.chef-lib | haute | PRIS par A.t20 (session_016ocQJaLsX5aVuRVq5uHNgH) @07:59Z | — | concepts/T20.md — Journal Verlauf : sortir les archives du stockage général |
 | T21 | A.chef-lib | haute | RENDU @bb44c47b56 (a/t21-1112) | — | concepts/T21.md — Archiver les semaines de planning |
@@ -44,7 +44,7 @@
 | T38 | M2 | basse | LIBRE | — | concepts/T38.md — Exigences Deutsche Bahn (après les lots de sécurité) |
 | T39 | M3 | normale | PRIS par M3.t39-35 @07:35Z | — | concepts/T39.md — Boîte commune par domaine (Postfach pro Profil) |
 | T40 | A.chef-lib | normale | PRIS par A.t40 (session_016ocQJZumu9A1CsoF7U5aqv) @07:59Z | — | concepts/T40.md — Alerte carburant par le serveur |
-| T41 | A.chef-lib | normale | LIBRE | — | concepts/T41.md — LN signé : signataire identifié par son compte |
+| T41 | A.chef-lib | normale | PRIS par A.t41 (session_016ocQJbT7q8YCnFzzympc8r) @08:05Z | — | concepts/T41.md — LN signé : signataire identifié par son compte |
 | T42 | M1 | normale | PRIS par M1.ba-13 @07:59Z | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
 | T43 | A.chef-lib | haute | RENDU @098ec3dfe8 (a/t43-1112, A.chef-lib) | — | concepts/T43.md — Recherche globale : Anträge selon les droits |
 | T44 | A.chef-lib | normale | PRIS par A.t44 (session_016ocQJcHNyouuBspmCFwc2o) @07:59Z | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens | (+ alertes d'échéance des documents, App.jsx:1425, ajout 07:40Z)
