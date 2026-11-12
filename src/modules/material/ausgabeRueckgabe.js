@@ -60,6 +60,19 @@ const paarKey = (baustelle, artikelId) => `${normName(clean(baustelle) || "—")
 /** Ohne Zustand (alte Buchungen) « ok » wie bisher ; ein unbekannter Zustand wird genannt, nie « ok ». */
 const zustandMarke = (z) => (!clean(z) ? ZUSTAND.einsatzbereit : ZUSTAND[z] || { text: `zurück · ${clean(z)}`, ton: "gold" });
 
+/** Reliquat déclaré manquant, interrupteur `material_teilannahme_fehlt` AN : gesperrt, jamais « ok ». */
+export const FEHLT_LAUT_MA = Object.freeze({ text: "fehlt laut MA · gesperrt", ton: "red" });
+const zahlText = (m) => String(Math.round((Number(m) || 0) * 100) / 100).replace(".", ",");
+/** Le motif d'une réponse non totale du MA, sur la sortie comme sur la contre-écriture :
+ *  « 1 fehlt laut MA: fehlt im Container » / « abgelehnt laut MA: … ». "" pour une acceptation totale. */
+export function annahmeWort(ausgabe, menge = null) {
+  if (!ausgabe || (ausgabe.annahme !== "teilweise" && ausgabe.annahme !== "abgelehnt")) return "";
+  const grund = clean(ausgabe.empfangNotiz);
+  if (ausgabe.annahme === "abgelehnt") return `abgelehnt laut MA${grund ? ": " + grund : ""}`;
+  const n = menge != null ? Number(menge) : (Number(ausgabe.menge) || 0) - (Number(ausgabe.mengeErhalten) || 0);
+  return `${zahlText(n)} fehlt laut MA${grund ? ": " + grund : ""}`;
+}
+
 /** Die Stand-Knöpfe der Ordnungsleiste, derselbe Wortschatz für beide Spalten (wie Kraftstoff). */
 export const MATERIAL_AR_STAND = Object.freeze({ id: "status", label: "Stand", optionen: Object.freeze([
   Object.freeze({ wert: "offen", label: "offen" }),
@@ -93,6 +106,8 @@ export function materialAusgabeRueckgabe({ inventar = [], bewegungen, rueckgaben
     const k = paarKey(b.baustelle, b.artikelId), vor = letzterAbgang.get(k);
     if (!vor || zeit(b) >= zeit(vor)) letzterAbgang.set(k, b);
   }
+  // DÉCISION M1 (12.11.2026, « Teilannahme fehlt ») : le motif du MA se LIT des deux côtés.
+  const byId = new Map(bewegungen.filter(Boolean).map((b) => [b.id, b]));
   const ausgabe = [], rueckgabe = [], maAnfragen = [];
   for (const b of bewegungen) {
     if (!echt(b) || (b.typ !== "ausgabe" && b.typ !== "rueckgabe")) continue;
@@ -104,11 +119,17 @@ export function materialAusgabeRueckgabe({ inventar = [], bewegungen, rueckgaben
       const k = paarKey(b.baustelle, b.artikelId);
       const o = offen.get(k);
       const stand = !o ? "erledigt" : (Number(o.inPruefung) || 0) >= o.menge ? "zurueck" : "offen";
+      const nichtAn = annahmeWort(b);
+      if (nichtAn) meta.push(nichtAn);
       ausgabe.push({ ...basis, id: `a:${b.id}`, meta, offen: stand === "offen",
         marke: stand === "offen" ? { text: "noch draußen", ton: "amber" } : stand === "zurueck" ? { text: "Rückgabe in Prüfung", ton: "blue" } : AUSGABE_WEG[(letzterAbgang.get(k) || {}).typ] || AUSGABE_WEG.ohne,
         status: stand });
     } else {
-      rueckgabe.push({ ...basis, id: `r:${b.id}`, meta, marke: zustandMarke(b.zustand),
+      const ursprung = b.annahmeVon ? byId.get(b.annahmeVon) : null;
+      const nichtAn = ursprung && (b.quelle === "teilannahme" || b.quelle === "annahme_abgelehnt") ? annahmeWort(ursprung, b.menge) : "";
+      if (nichtAn) meta.push(nichtAn);
+      rueckgabe.push({ ...basis, id: `r:${b.id}`, meta,
+        marke: b.fehltLautMa ? FEHLT_LAUT_MA : zustandMarke(b.zustand),
         status: "erledigt", typ: b.zustand || "einsatzbereit" });
     }
   }
