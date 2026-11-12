@@ -76,6 +76,18 @@ Observations :
     - Kontrolle vorbereiten : `.phc-voile[z90]` / SECTION.kvb-block
     - 0 requête ≥ 400, 0 message console
 
+### F-BA02-03 · MAJEURE au téléphone (faute terrain de ba-04, routée par M1) · le plan non envoyé ne se voit pas
+- À 390 px (einsatzleiter, chefin, master ; 32q) :
+  - « Plan an alle senden (4) » est dans un dépliant FERMÉ, après la grille (y≈1877), sans un mot en haut
+  - sans envoi, personne ne voit sa Schicht (planKopie)
+  - le bouton existe bien (le geste « Plan senden » marchait déjà, MARCHE plus haut) ; c'est sa visibilité qui manque
+- Mon module (`PlanSendenKnopf.jsx`) :
+  - au téléphone, le dépliant s'ouvre de lui-même quand n>0
+  - nouveau `PlanNichtGesendetHinweis` : « 📨 Plan noch nicht gesendet (n) », même garde et même compte que la ligne ; un clic ouvre le dépliant et amène le bouton
+- Banc `ba02-plan-noch-nicht-gesendet-telefon` : 3/4 rouges avant, 4/4 verts après. einsatzsteuerung entier vert.
+- Wagon express m1/ba-02-plan-gesendet-1111 @40b030c75c (sur 32q, à A : …gehz).
+- FAUTE App.jsx de 2 lignes à A.u-app1 (…wpkr) pour monter le signal sous la pill bestätigt. Essayé en local : y=470 sur le premier écran, le clic amène le bouton, le signal disparaît après Senden, teamleiter ne voit rien.
+
 ### En attente : FAUTE 477-7.3 (de A.chef-lib, à moi)
 - `einsatzsteuerung/components/PlanungsPanel.jsx:268` : ajouter `konto: ein.relais.kontoId` à `relaisVorschlagen`, pour que la réponse à un relais aille au compte qui a posé la question.
 - À POSER SEULEMENT après la mise en prod de la lib a/l-refus-8-1111 @685dc66baf. Au 12.11 00:15Z, elle n'est pas dans le train.
@@ -128,7 +140,7 @@ Observations :
 
 ## POINT D'ARRÊT
 (État 4, 12.11 ~00:30 heure locale.)
-- Wagons express : m1/ba-02-ersatz-1111 @9a670b300f et m1/ba-02-vt26-1111 @b882114f19, coupé de 32p. L'express avis-tag est retiré.
+- Wagons express : m1/ba-02-ersatz-1111 @9a670b300f, m1/ba-02-vt26-1111 @b882114f19, m1/ba-02-plan-gesendet-1111 @40b030c75c, coupé de 32p. L'express avis-tag est retiré.
 - En attente chez A : la ligne App.jsx de F-BA02-02, VT26 App.jsx (A.u-app1 …mw5a), O3 styles.js (A.chef-uniques …8o7b), F-BA02-01b.
 - Fait : Schicht-Details à 390 (Checkliste et Kontrolle vorbereiten joués, couverts par O3 v2).
 - Suivant : le Planungsassistent à 820, puis la Wochenbilanz à 390.
