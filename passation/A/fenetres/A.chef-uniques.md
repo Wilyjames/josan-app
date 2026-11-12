@@ -1,4 +1,6 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 19:10Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 19:26Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 19:26Z — 35 : verbunden-acht @650bd61df4 MONTÉ. T38 feld-merge-klassen : ma migration neuve 431340 (@2b557e28f1) REFUSÉE (hors V-B, numéro pris par ketten-500) ; seul un SQL corrige (pas de seed) → revert R16+T38 au 35 ; @2b557e28f1 = modèle pour le 36, numéro à donner par A.mig. RÈGLE apprise : jamais de migration neuve sans OUI d A.mig et numéro donné.
 
 ## MISE À JOUR 19:10Z — 35 : fusion SMART 416dae6978 relue : NON tel quel, OUI avec a/chef-uniques-t35-verbunden-1112 @650bd61df4 (épingle verbunden-acht person → StammdatenSchirm, déclarée) ; rollen-inventar rouge = ba-09 a20e7cfaac (chat OHNE_MA_DIREKT), pas SMART. 36 : LnDossier @f08fbf775c OUI, jeton revenu ; MaPlan @cf0220160b NON (2 lecteurs LN wortlaut). Outils : $S/build.sh (vite build, adresses bank factices, sortie scratchpad) et $S/imports.mjs. File jeton App.jsx : u-app1-a ensuite ; l.3470 u-app3-a.
 
