@@ -66,13 +66,16 @@ describe("19-H1 · Prod-Sicherungen bleiben lokal", () => {
     ]) expect(wirdIgnoriert(p, ROOT), p).toBe(false);
   });
 
-  it("② der Baum trägt keine Sicherung außerhalb des Altbestands ; der Altbestand ist unverändert da", async () => {
-    const { pruefeBaum, ALTBESTAND } = await lade();
+  it("② der Baum trägt keine Sicherung ; der Altbestand ist aus dem Baum genommen (Entscheid des Inhabers, 12.11.2026)", async () => {
+    const { pruefeBaum, ALTBESTAND, SICHERUNG_NAME } = await lade();
     expect(pruefeBaum(ROOT)).toEqual([]);
-    expect(ALTBESTAND.length).toBe(33);
+    expect(ALTBESTAND.length).toBe(0);
     const verfolgt = new Set(execFileSync("git", ["ls-files", "docs/AUTOPILOT"], { cwd: ROOT, encoding: "utf8" }).split("\n"));
-    // Nichts wurde gelöscht: Über den Altbestand entscheidet der Inhaber.
     for (const p of ALTBESTAND) expect(verfolgt.has(p), p).toBe(true);
+    // 12.11.2026 : kein verfolgter Pfad trägt den Namen einer Prod-Sicherung — im GANZEN Baum.
+    const alle = execFileSync("git", ["ls-files"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 }).split("\n");
+    expect(alle.filter((p) => SICHERUNG_NAME.test(p)), "Prod-Sicherung im Baum").toEqual([]);
+    expect(alle.filter((p) => /^docs\/AUTOPILOT\/[^/]*-prod-[^/]*\.json$/.test(p)), "docs/AUTOPILOT/*-prod-*.json verfolgt").toEqual([]);
   // 04.11.2026 (train 5) : `git grep` sur le dépôt entier (≈ 8 s seul) dépasse
   // les 20 s sous la suite — relevé : aucune sauvegarde hors Altbestand. Délai.
   }, 120000);
