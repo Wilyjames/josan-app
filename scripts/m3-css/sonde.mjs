@@ -79,6 +79,9 @@ async function viewsVon(page, profil) {
   return page.evaluate(() => [...new Set([...document.querySelectorAll('[data-anker^="ma-tab-"]')].map((e) => e.getAttribute("data-anker").slice(7)))]);
 }
 
+// Rend false (introuvable), true (écran ouvert) ou "menu-tete" : 12.11 (constat M3.audit-ma) — sur la barre MA, l'onglet
+// « profil » (MaNav.jsx, .mx-me) ouvre la feuille de tête au lieu de changer d'écran ; .macontent[data-ma-tab] ne bouge pas.
+// La case est alors nommée « <écran>⧉menu-tete » (une modale), pas un écran.
 async function gehe(page, profil, view) {
   const ok = await page.evaluate(([profil, view]) => {
     const el = profil === "ma" ? document.querySelector(`[data-anker="ma-tab-${view}"]`) : document.querySelector(`.side [data-view="${view}"]`);
@@ -87,6 +90,10 @@ async function gehe(page, profil, view) {
   }, [profil, view]);
   await page.waitForTimeout(900);
   await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
+  if (ok && profil === "ma") {
+    const tab = await page.evaluate(() => { const m = document.querySelector(".macontent"); return m ? m.getAttribute("data-ma-tab") : null; });
+    if (tab != null && tab !== view) return "menu-tete";
+  }
   return ok;
 }
 
@@ -118,7 +125,9 @@ async function lauf(profil, theme, touch, breiten) {
     let onglets = [];
     try {
       await page.setViewportSize({ width: basisB, height: 900 });
-      if (!(await gehe(page, profil, view))) { for (const breite of breiten) schreib.write(JSON.stringify({ profil, theme, view, breite, touch, fehler: "introuvable" }) + "\n"); continue; }
+      const g = await gehe(page, profil, view);
+      if (!g) { for (const breite of breiten) schreib.write(JSON.stringify({ profil, theme, view, breite, touch, fehler: "introuvable" }) + "\n"); continue; }
+      if (g === "menu-tete") { await messeAlle(`${view}⧉menu-tete`, fait); continue; }
       if (ONGLETS) onglets = await page.evaluate((sel) => [...new Set([...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30)).filter(Boolean))], ONGLETS_SEL);
       await messeAlle(view, fait);
     } catch (e) { fehlt(view, fait, e); await neu(); }
