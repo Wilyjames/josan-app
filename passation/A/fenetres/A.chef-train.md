@@ -1,4 +1,4 @@
-# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 08:16Z
+# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 08:50Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres, je fais prouver les migrations par A.mig, je donne le GO à A (hash, liste de pose, rouges et porteurs). A seul pose et déploie.
@@ -22,45 +22,23 @@
 - Fenêtre banc33a : archivée.
 
 ## EN COURS
-- t34, sur a/train34-1112 (base prod 33a @bcf6e6d236, la 33b à fusionner) :
-  - Montés, 0 rouge de wagon : 1 enveloppe-sondes @67ef97400f (garde → ohne-rueckfall @dcc84728e8 → hook-dist-factice @bc2aee53ee → enveloppe), 2 lauf4-zero @841920dc50, 3 l-refus-9b-34 @d74bcfc506, 4 ersatz2 @509bbfcd03, 5 rot-p047 @4abd4751e5, 6 perf-rendu @3747d25894, 7 terrain-dokumente @77e718d4b9, 8 terrain-tausch @9cbd8d93b5.
-  - Dernière tête vue : e11bc08d15 (+ commits d'artefacts).
-  - Étape actuelle :
-    - refabrication par instrument : kontrollen.mjs (ancres décalées par les wagons 7 et 8) et leser-anker-poser.mjs (3836 → 3833 ancres, wagon 4) ;
-    - lauf4 complet : seul ② doit rester ;
-    - 553 lecteurs du wagon 1 ;
-    - puis d) fusion de la 33b @ed6b4c7ad0, puis 9 sondes-garde @64ef023690, 10 zeitbaenke @2151714c6d, 11 AD-5 @92e8e9dabf (manifest-abweichungen.json résolu par UNION des clés, ordre A 08:20Z, déclaré).
-  - Échéance 09:15Z.
-- t35 : pré-qualification SANS montage, contre a/train34-1112. Échéance 10:00Z.
-  - Wagons : W4b (PRÊT, @a7835f1d37), W7 @c7d820061b, W5c @ebd05f20e3, css-styles @c9409578b2, W6 @1100f249f4, T43 a/chef-uniques-t43-1112 @613989b35f, T12 @fdb80d19f1, T17 @0ca01e469e, fautes-serveur @0438a1bc81, p050 @c793b72154, p070-02 @7773e4daf4, 477-73 @0519a771b5, aus-02-edge @1cc81247b3, has-invalidation @7a9f2a8717, T21 @bb44c47b56 (402100), congés (paire a/u-app1-conges @a299d5c257 + m2/fix-conges @8d97b615f1), SMART (a/chef-uniques-smart-1112 @77fd7e9c28 + smart-ch3/ch4/ch6), perf-team @5d85b82050 (431000), perf-plan @76e8b59bcc, perf-double @d0b2722f29.
-- zero : 2e passe de couverture (environ 3960 fichiers non navigateur restants), base @bcf6e6d236, rendu sur a/zero-rouge-1112. Échéance 08:30Z.
+- t34 (a/train34-1112) : tête ef68b8ae51, wagons 1-9 + 33b + artefacts (kontrollen, leser-anker, liens, wortlaut) refaits par instrument. lauf4 : 233/234 (② seul). 553 lecteurs du w1 : P027-5 préexistant, dat-05 en charge.
+  Reste à monter, dans l'ordre : w10 zeitbaenke @2151714c6d ; w11 AD-5 @92e8e9dabf ; les 21 de FILE-34 (a/mig-1111 @b5127d2310) ; T21 @bb44c47b56 (402100) ; LOT D m1/ba-04-lot-d-1112 @5b2d23f266 (104000/100/200 : sonde d'A vide sur le staging et en prod) ; puis les wagons PRÊTS de t35.
+- t35 : pré-qualification.
+  PRÊTS : W4b, W7, W5c, W6, T12, T17, fautes-serveur, 477-73, aus-02-edge (517 commits de retard : à monter tôt), T21.
+  css-styles : montable si wortlaut-abdeckung.mjs est refait dans le même commit.
+  En cours : hasinval @bd18fd48a7, audit-knopf @002af712a6, SMART @6c03b7946b, congés (paire), T01 + ohne-netz, G23, terrain-tausch (delta @44275816fd), T43 chef-uniques @613989b35f, perf ×3, p070-02 @0cf2420661 (sans .rouge).
+- zero : rejoue seuls les 8 lents + les 22 bancs zeitbaenke. Rendu 09:45Z sur a/zero-rouge-1112 (dernière tête @1e6677ecf5, couverture 99,7 %).
 
 ## À FAIRE ensuite
-1. Quand t34 a fini 9 à 11 : monter les MIGRATIONS du 34 (OUI d'A.mig, a/mig-1111 @2e452a1be1), dans l'ordre numérique. Branches :
-   - 429000 m2/zero-aus-01-key @40a8d017cf ;
-   - 429100 m2/zero-s2-vorschuss @f85f2377b9 ;
-   - 429200 m2/zero-av-01-mitarbeiter @01dc0fd014 ;
-   - 429300/320 m2/zero-material-ma @03933ede55 (fait foi ; a7-leer = preuve, NE MONTE PAS ; t04banc @fbea3c7fd3 proposée, pas acceptée) ;
-   - 429400/410/420/440 m2/zero-flotte, APRÈS correction de 429430 (voie a, M2 …pn6b) ;
-   - 429500/520 m2/zero-aus-06-08 @7428ccbe95 ;
-   - 429530 m2/zero-l28-lohn-ma-uuid @cb8d66e876 ;
-   - 429700 AD-5 (wagon 11) ;
-   - 429810/820 m2/zero-mois-clos @f6324764b3 ;
-   - 429840 m2/zero-tausch @3974b42b82 ;
-   - 429850 m2/zero-e8-antraege-check @119f1d8ce2 ;
-   - 429942 m2/zero-abschluss-oeffnen @559438474a ;
-   - 429944 m2/zero-lohnmonat-geschlossen @088e4afbfc ;
-   - 431000 perf-team.
-   Les têtes sont à revérifier au montage.
-2. Monter les wagons PRÊTS de t35.
-3. FIGER le 34. Donner à A la liste exacte des migrations avec leurs hashes figés ; A.mig refait la pose et la relecture.
-4. Passe finale non navigateur + lecteurs sur la tête figée, puis GO à A.
+1. Quand t34 et t35 ont fini : FIGER le 34. Liste des migrations avec md5 et commit → A.mig (pose et relecture), puis à A.
+2. Suite entière une seule fois sur la tête figée (non navigateur + navigateur aux 3 conditions), puis GO à A.
+3. Au 35 : T37 402110, T44 402130, T14 431130, T06 418450, banc 429305, extension 431170, liste figée enveloppe → 119, T50 (regex IDIOM gate-sweep), dat-05 et dokumente-je-tuer à rendre déterministes.
 
 ## J'ATTENDS
-- A.mig : la file des 22 en branche@hash (…odni, 08:20Z).
-- M2.chef-serveur-2 : la tête de zero-flotte avec 429430 sous lohn.abzug_folgemonat (…pn6b, avant 09:00Z).
-- A / propriétaire : sceaux-morts ② voie 2 (le propriétaire ajoute le sceau aux CONNUS). Voie 1 interdite par A à 08:45Z. A.chef-lib (…p6n5) : la disparition est juste, R1 vrai.
-- M1.ba-04 : T01 @992931c60c (418300) attend A.mig. Lot D @835a2b2897 attend sa relecture.
+- A : contre-ordre éventuel sur la liste d'entrée du 34 (08:50Z).
+- M2 : renommage .rouge → p070-02 fait @0cf2420661 ; p050 sans objet.
+- zero 09:45Z ; t34 : rendus w10 et suivants.
 
 ## Pièges connus
 - Hors du 34 : 429880 (G38, décision du propriétaire) ; 429430 tant qu'elle n'est pas corrigée ; 418400 (NON, doublon de 429420) ; 4299x0 non relues ; lot D.
