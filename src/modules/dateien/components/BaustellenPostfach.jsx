@@ -25,7 +25,7 @@ import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
-import { DROLE_LABEL, schreibRechteAktuell } from "../../../lib/roles.js"; import { lnPostfachDatei, lnPapierErhaltenDarf, lnVorbereitetNurAufWunsch, lnPapierOhnePlantagGilt, lnPapierOhnePlantagAblegen, LN_PAPIER_OHNE_PLANTAG, LN_PAPIER_SCHON_ERFASST } from "../../../lib/lnPapier.js"; import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
+import { DROLE_LABEL, schreibRechteAktuell } from "../../../lib/roles.js"; import { lnPostfachDatei, lnPapierErhaltenDarf, lnPapierOhnePlantagGilt, lnPapierOhnePlantagAblegen, LN_PAPIER_OHNE_PLANTAG, LN_PAPIER_SCHON_ERFASST } from "../../../lib/lnPapier.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
 import ContactActions from "../../../components/ContactActions.jsx"; import LohnSperrenBaustelle from "../../lohn/components/LohnSperrenBaustelle.jsx";   // QCM C10 (30.10.2026) : Lohnsperren je Baustelle, ohne Beträge
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { NOTATION_KEY } from "../../notation/repository.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
@@ -358,7 +358,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       let pf, fileId;
       if (vorhanden) { fileId = vorhanden.dateiId; pf = { name: vorhanden.name }; }
       else {
-        pf = await lnPostfachDatei(file);   // HOTFIX LN-PAPIER 12.11 (AN) : photo → PDF ; phase 2 (point M3) : sous AUS, PDF seul, comme le dépôt du LN-Management (lib/lnPapier.js)
+        pf = await lnPostfachDatei(file);   // HOTFIX LN-PAPIER 12.11 (AN) : photo → PDF ; AUS : comme c502 (lib/lnPapier.js, lnPostfachDatei)
         fileId = uid();
         await saveFile(fileId, pf);
       }
@@ -584,7 +584,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       {typ === "ln" && (
         <div className="drow" style={{ gap: 10, flexWrap: "wrap" }}>
           <span className="fns grow">{tt("PDF oder Foto des Leistungsnachweises hochladen — LN wird für den Zeitraum als „liegt vor“ markiert.")}</span>
-          <input ref={lnFile} type="file" accept={lnVorbereitetNurAufWunsch() ? "image/*,application/pdf" : PDF_ACCEPT} style={{ display: "none" }}
+          <input ref={lnFile} type="file" accept="image/*,application/pdf" style={{ display: "none" }}
             onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; addLn(f); }} />
           <button className="btn-dark sm" disabled={busy} onClick={() => lnFile.current && lnFile.current.click()}>
             {busy ? tt("lädt…") : "📎 " + tt("LN hochladen")}

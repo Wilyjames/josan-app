@@ -32,7 +32,7 @@ Demande du propriétaire (via M2, 16:3xZ et 16:4xZ) : « Le LN vorbereitet par l
   · Photo → PDF, comme plus haut. Le même fichier deux fois : une seule fiche (empreinte SHA-256).
   · Sous AUS, ou pour les autres profils : « Keine Baustelle im Zeitraum », rien n'est écrit.
   · Code : `src/lib/lnPapier.js` (fin de fichier : `lnPapierOhnePlantagGilt`, `lnPapierOhnePlantagAblegen`) ; `BaustellenPostfach.jsx` (`addLn`, ligne du refus remplacée sur place ; `postfachLnOhnePlantag` en fin de fichier).
-- Point 1 de M3 : au Baustellen-Postfach, une image n'entre plus comme LN sous AUS. Le fichier passe par `lnPostfachDatei` (PDF seul sous AUS, comme le dépôt du LN-Management ; photo → PDF sous AN). Le sélecteur ne propose l'image que sous AN. Vaut aussi sous AUS : c'est la règle du 23.10 (« LN uniquement en PDF »), qui était contournée à cet endroit.
+- Point 1 de M3 (tranché par M2, 12.11 18:00Z) : au Baustellen-Postfach, le fichier passe par `lnPostfachDatei`. Sous AUS : MOT POUR MOT la prod (une photo passe comme aujourd'hui ; pas de blocage avant l'allumage). Sous AN : photo → PDF, jamais d'image rangée. Le sélecteur et la phrase « PDF oder Foto… » restent ceux d'aujourd'hui.
 
 ## Banc
 `src/__tests__/hotfix-ln-papier-1112/ln-papier.test.js` : 16/16. ② et ④ rouges sans le patch.

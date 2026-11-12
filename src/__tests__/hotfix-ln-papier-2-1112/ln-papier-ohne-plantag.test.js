@@ -8,9 +8,9 @@
 //    AUS : le refus d'aujourd'hui.
 //  ② Le même fichier deux fois : une seule fiche.
 //  ③ Profil par profil (15 + mitarbeiter + sans profil) : lnb, master, chefin.
-//  ④ (point 1 de M3) Au Postfach, sous AUS, une image n'entre plus comme LN
-//    (lnPostfachDatei : PDF seul, la même autorité que le LN-Management).
-//    Rouge sans la phase 2 (la fonction n'existe pas, l.361 rangeait l'image).
+//  ④ (point 1 de M3, tranché par M2 18:00Z) Au Postfach : AUS = c502 MOT POUR
+//    MOT (une photo passe comme aujourd'hui, pas de régression avant
+//    l'allumage) ; AN = PDF seul (photo → PDF, jamais d'image rangée).
 //  ⑤ Lecture : la fiche se lit au LEISTUNGSNACHWEIS-POSTFACH du chantier
 //    (postfachLesen + fuerBaustelle), avec sa période.
 //
@@ -145,21 +145,28 @@ describe("PHASE 2 · ③ profil par profil (15 + mitarbeiter + sans profil)", ()
   });
 });
 
-describe("PHASE 2 · ④ (point M3) au Postfach, une image n'entre plus comme LN sous AUS", () => {
-  it("AUS : une photo est refusée (PDF seul)", async () => {
+describe("PHASE 2 · ④ (point M3, tranché par M2 18:00Z) : AUS = c502 à l'identique ; AN = PDF seul", () => {
+  it("AUS : une photo passe comme aujourd'hui (prepFile, comme c502 l.361) — aucun blocage avant l'allumage", async () => {
     LP.lnVorbereitetNurAufWunschSetzen(false);
-    await expect(LP.lnPostfachDatei(PNG())).rejects.toThrow();
+    const f = PNG();
+    const pf = await LP.lnPostfachDatei(f);
+    expect(pf).toEqual({ name: f.name, type: "image/png", data: `data:image/png;base64,` + Buffer.from(await f.arrayBuffer()).toString("base64") });
   });
   it("AUS : un PDF passe, tel quel", async () => {
     LP.lnVorbereitetNurAufWunschSetzen(false);
     const pf = await LP.lnPostfachDatei(PDF());
     expect(istPdf(pf.data)).toBe(true);
   });
-  it("AN : une photo devient un PDF", async () => {
+  it("AN : une photo devient un PDF, jamais l'image", async () => {
     LP.lnVorbereitetNurAufWunschSetzen(true);
     const pf = await LP.lnPostfachDatei(PNG());
     expect(pf.type).toBe("application/pdf");
     expect(istPdf(pf.data)).toBe(true);
+  });
+  it("AN : un faux PDF est refusé", async () => {
+    LP.lnVorbereitetNurAufWunschSetzen(true);
+    const faux = new File([new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8])], "ln.pdf", { type: "application/pdf" });
+    await expect(LP.lnPostfachDatei(faux)).rejects.toThrow();
   });
 });
 
@@ -179,10 +186,10 @@ describe("PHASE 2 · ⑤ lecture et câblage du Baustellen-Postfach", () => {
     expect(src).toContain("async function postfachLnOhnePlantag(");
     expect(src).toContain("lnPapierOhnePlantagAblegen({ file, baustelle, von, bis,");
   });
-  it("④ : le fichier LN du Postfach passe par lnPostfachDatei ; l'image n'est proposée que sous AN", () => {
+  it("④ : le fichier LN du Postfach passe par lnPostfachDatei ; le sélecteur et la phrase l.586 restent ceux de c502", () => {
     expect(src).toContain("pf = await lnPostfachDatei(file);");
-    expect(src).not.toMatch(/pf = await prepFile\(file, 1600\);\s*\n\s*fileId = uid\(\);/);
-    expect(src).toContain('accept={lnVorbereitetNurAufWunsch() ? "image/*,application/pdf" : PDF_ACCEPT}');
+    expect(src).toContain('<input ref={lnFile} type="file" accept="image/*,application/pdf" style={{ display: "none" }}');
+    expect(src).toContain('tt("PDF oder Foto des Leistungsnachweises hochladen — LN wird für den Zeitraum als „liegt vor“ markiert.")');
   });
   it("l'écran se charge (syntaxe JSX)", async () => {
     expect(await import("../../modules/dateien/components/BaustellenPostfach.jsx")).toBeTruthy();
