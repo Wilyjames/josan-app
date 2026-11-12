@@ -18,3 +18,7 @@ routeWebSocket : déjà présent dans les deux bancs (faux Realtime), gardé tel
 ## POINT D'ARRÊT
 
 Livré ; WAGON au 34. Signalé à M1 : deux autres bancs p099 (`parcours-099-1111/unterkunft-fahrtregel-komma`, `fg-plaetze-plural`, listés [A] par M2) lancent encore le Chromium complet — non pris.
+
+## Correctif (12.11.2026, accord de M1 09:56Z) : prod morte dans le build
+
+Le `vite build` séparé ne recevait aucune adresse de prod, si bien que `src/supabase.js` gardait la prod écrite en dur comme repli dans le paquet. Il reçoit désormais les adresses MORTES de `scripts/lib/banc-ohne-prod.mjs` pour la prod et les anciennes clés ; la staging reste au faux hôte. La marque devient `.bank-ohne-container-env-prod-tot`, si bien qu'un dist d'avant est rebâti. La vérification « garde » ignore les valeurs mortes. Sous le piège (garde @6dfaaf9adb, vitest, env -u) : 2/2 fichiers, 6/6 verts, tentatives sortantes : 0.
