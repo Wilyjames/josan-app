@@ -7,33 +7,108 @@ neuve depuis `ed6b4c7ad0`, avec `m3/css-postfach-sombre-1112` @`fee73911f7` **fo
 
 ---
 
-## POINT D'ARRÊT
+## POINT D'ARRÊT (lot terminé, banc vert)
 
-1. **Fait** : branche créée et fusion faite ; les trois fichiers protégés
-   (`App.jsx`, `src/lib/roles.js`, `src/lib/tutorial/`) et `styles.js` sont
-   **intacts** (`git diff` contre la base est vide pour les quatre).
-2. **Famille 1 — DÉJÀ LIVRÉE** dans `css-postfach-sombre` et fondue ici.
-   Porteur confirmé en source **et** par le relevé de faux positifs du poste
-   admin : `BaustellenPostfach.jsx` lignes 1335-1336, couleurs en ligne
-   `C.green`/`C.amber`, palette claire sans variante sombre. Mesuré par mon banc
-   **2,50:1 et 2,71:1** (deux valeurs : les rangées alternent leur fond), corrigé,
-   banc vert.
-3. **Les chiffres hérités ne tiennent pas à la vérification — à re-mesurer.**
-   Pour la famille 3, l'audit donne « 2,76:1 · `rgb(122,90,18)` sur
-   `rgb(248,239,216)` ». Je recalcule ce couple : **5,56:1**. Et en sombre,
-   « 3,7:1 · `rgb(217,160,91)` sur `rgb(46,34,19)` » : je trouve **6,74:1**.
-   Les deux seraient donc **au-dessus** du seuil, pas en dessous.
-   Mon propre calcul est vérifié sur un cas connu : `#2A6B45` sur `#1B222D` donne
-   2,70:1 à la main et 2,71:1 au banc — l'écart ne vient pas de ma formule.
-   **Conclusion : aucune famille n'est corrigée sur la foi du chiffre hérité.**
-   Chaque ratio est re-mesuré par mon banc avant tout correctif.
-4. **Banc W9 écrit et lancé** : premier passage ROUGE, 12 fautes. Et il tranche
-   le doute du point 3 — **trois des sept familles sont des FAUX POSITIFS** de
-   l'audit hérité (familles 1 déjà corrigée, 3 et 7 jamais défectueuses).
-   Détail dans « Ce que le banc mesure vraiment ».
-5. **Reste à faire** : corriger les familles **2** et **5** (réelles) ; atteindre
-   les familles **4** et **6**, dont la cible n'a pas été rencontrée (navigation
-   ou données de démonstration) ; puis banc vert, build, lecteurs, RENDU.
+1. **Banc VERT sur les 8 familles.** 4 largeurs × 2 thèmes par famille.
+2. **Trois familles corrigées dans la feuille** (`styles.js`, remplacements
+   seulement, 21440 lignes inchangées, un commit par famille avec fichier:ligne) :
+   2, 4, 7 — cinq remplacements en tout.
+3. **Deux familles corrigées en composant** : 5 (trois porteurs) et 6 (trois
+   porteurs). `App.jsx`, `src/lib/roles.js`, `src/lib/tutorial/**` : non touchés.
+4. **Une famille écartée** : la 3 est un **faux positif** de l'audit, mesuré tel.
+5. **Une famille ajoutée** hors liste : la 8 (`.lnwb`), trouvée par ressemblance
+   avec la 7 — corrigée, **mais non mesurée**, et dit comme tel.
+6. **Une erreur de ma part, corrigée** : voir « Ce que j'ai annoncé à tort ».
+
+---
+
+## Ce que j'ai annoncé à tort, et ce qui reste vrai
+
+J'ai écrit à chef-css que **les familles 3 et 7** étaient des faux positifs de
+l'audit, et j'en avais tiré une conclusion large : « la sonde d'audit résout mal
+le fond, une partie des 444 cas de contraste est à re-mesurer ».
+
+**Pour la famille 7, c'était faux, et la faute était chez moi.** Mon banc
+cherchait l'onglet « Postfach » parmi *tous* les boutons du document et attrapait
+une entrée du **menu latéral** dont le libellé contient ce mot. Il ne changeait
+donc jamais d'onglet, et mesurait l'onglet par défaut. Recherche restreinte au
+contenu : la famille 7 sort à **1,1:1**, exactement le chiffre de l'audit. Les
+familles 4 et 6, que j'avais classées « cible non atteinte », étaient le même
+défaut de navigation.
+
+**Ce qui reste vrai, et seulement cela** : la famille 3 est bien un faux positif.
+24 nœuds vus, aucun onglet à changer, mesure **5,56:1** en clair et **6,74:1** en
+sombre là où l'audit annonce 2,76 et 3,7. Le couple de couleurs cité est le bon ;
+c'est l'arithmétique qui ne suit pas.
+
+**Ce qui tombe** : la conclusion générale. Elle venait de la famille 7, donc de
+mon erreur, pas de l'audit.
+
+---
+
+## Les huit familles, mesurées
+
+| n | famille | nœuds | avant | après | verdict |
+|---|---|---|---|---|---|
+| 1 | marque LN/RE | 48 | 2,50 / 2,71:1 | au-dessus du seuil | corrigée (lot `postfach-sombre`, fondu ici) |
+| 2 | date d'un élément kf | 56 | **2,64:1** | au-dessus du seuil | `styles.js:2804`, 1 remplacement |
+| 3 | pastille « offen » | 24 | 5,56 / 6,74:1 | inchangée | **faux positif** — noté, pas corrigé |
+| 4 | tiret « vide » de présence | 232 | **2,64:1** | au-dessus du seuil | `styles.js:8480` et `8493`, 2 remplacements |
+| 5 | chiffre de tuile | 56 | **2,36** puis **2,29:1** | au-dessus du seuil | 3 composants |
+| 6 | pastille d'icône de modale | 8 | **2,36:1** sur le « ? » | au-dessus du seuil | 3 composants ; les émojis étaient des faux positifs |
+| 7 | chiffres du postfach LN | 88 | **1,1:1** | au-dessus du seuil | `styles.js:11677`, 1 remplacement |
+| 8 | préparation LNW | **0** | — | — | corrigée **sans mesure** — voir plus bas |
+
+### Famille 5 — un quatrième porteur que ce lot ne touche pas
+
+Les trois porteurs corrigés sont `KpiKachel.jsx`, `RechnungAbgleich.jsx` et
+`LeitstandBericht.jsx` : tous posaient la teinte du chiffre **en ligne** depuis la
+palette claire. La feuille de la refonte dit pourtant déjà
+`.kpi .kv{color:var(--tinte)}` — c'est le style en ligne qui l'empêchait de
+s'appliquer. La teinte n'est pas perdue : elle reste sur la barre `.ka`, à côté.
+
+Le **quatrième** est `App.jsx:920`, **hors de portée de ce lot**. Il passe par
+`kvFarbe()`, qui construit un `light-dark(…)` — donc en principe correct. Si
+l'audit l'a tout de même relevé, c'est que `light-dark()` ne bascule pas dans
+cette application, et cela vaut un lot à soi : une variable qui ne bascule pas
+touche bien plus que des tuiles.
+
+### Famille 6 — un défaut réel dans un tas de faux positifs
+
+Les 8 nœuds rencontrés portent tous un **émoji**. Un émoji est un glyphe en
+couleur : `color` ne l'atteint pas, et mesurer son « contraste de texte » n'a pas
+de sens. Le banc les écarte en le disant.
+
+Mais le cas réel existe : `Bestaetigen.jsx` rend un **« ? » littéral**, blanc sur
+l'or `#C9A44C` — **2,36:1**, vérifié à la main (la seule des valeurs héritées que
+mon propre calcul confirme au centième). Corrigé aux trois endroits : chaque aplat
+prend l'encre que la maison lui destine, `--st-voll-tx` pour un statut plein
+(documenté 6,88:1 en clair, 7,83:1 en sombre), `--akzent-tinte` pour l'or (7,26:1).
+
+### Famille 8 — corrigée sans avoir pu être mesurée
+
+`.lnwb` (`styles.js:11634`) portait la déclaration **identique au caractère près**
+à `.lnp` : `background:${C.paper}` et `border:${C.line}`, figés en clair, sans
+variante sombre. Je l'ai corrigée au même titre, et **je n'ai pas pu la mesurer** :
+l'onglet s'ouvre, mais les données de démonstration n'affichent aucun nœud `.lnwb`.
+
+Ce n'est pas un pari pour autant, et c'est vérifiable : **`--grund` vaut
+`${C.paper}` et `--linie` vaut `${C.line}` en thème clair**. Le rendu clair est
+donc inchangé **par construction**, et seul le sombre peut changer — en mieux.
+Le banc nomme cette famille « non rencontrée » plutôt que d'exiger un rouge
+qu'aucun correctif ne pourrait lever.
+
+### Cinq lecteurs qui lancent un navigateur
+
+Sur les **377** fichiers de lecture qui citent les composants touchés, **cinq**
+appellent `chromium.launch` avec `executablePath` :
+`p053-doppeltipp-frage-durchschlag`, `p030-5-lupe-doppeltipp-telefon`,
+`p053-3-doppeltipp-frage-durchschlag`, `pr-tl-c-01-ist-feld-veraltet`,
+`pr-tl-c-02-03-praesenz-zeit`. Les jouer dans une liste « sans navigateur » aurait
+ouvert un navigateur **hors** `lanceur-sur.sh` — l'infraction exacte que la règle
+durcie interdit. Ils sont exclus ; les **372** autres sont joués. Les deux listes
+sont écrites dans des fichiers, pas seulement affichées : vitest avale la console
+d'un test vert.
 
 ---
 

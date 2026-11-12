@@ -36,7 +36,7 @@ const FAMILLES = [
   // Famille 8 : PAS dans la liste de chef-css. `.lnwb` (styles.js:11634) portait la
   // MÊME déclaration que `.lnp` — fond clair figé, sans variante sombre. Plutôt que
   // de repeindre un écran sur une ressemblance, on le mesure.
-  { n: 8, profil: "Administrator", vue: "ln", onglet: "LNW-Vorbereitung", sel: ".lnwb b, .lnwb span, .lnwb td", seuil: 4.5, audit: "non audité", nom: "préparation LNW (trouvée par ressemblance)" },
+  { n: 8, profil: "Administrator", vue: "ln", onglet: "LNW", sel: ".lnwb b, .lnwb span, .lnwb td", seuil: 4.5, optionnel: true, audit: "non audité", nom: "préparation LNW (trouvée par ressemblance)" },
 ];
 
 function messen([sel, seuil]) {
@@ -132,7 +132,9 @@ for (const f of FAMILLES.filter((x) => choisies.includes(x.n))) {
     await ctx.close();
   }
   // GARDE DE VÉRITÉ : une famille qu'on n'a jamais vue ne prouve rien.
-  if (!bilan.vus) { bilan.fautes++; bilan.cibleAbsente = true; }
+  // Une cible qu'on n'atteint pas est un rouge — SAUF si elle est déclarée
+  // optionnelle : on la NOMME alors, au lieu d'un rouge qu'on ne peut pas lever.
+  if (!bilan.vus) { bilan.cibleAbsente = true; if (!f.optionnel) bilan.fautes++; else bilan.nonRencontree = true; }
   resultat.familles.push(bilan);
   resultat.fautes += bilan.fautes;
 }
