@@ -7,7 +7,7 @@
 //  VERT par abschluss/components/monatZiele.css et stammdaten/stammFelderZiele.css.
 //  Le banc MESURE l'écran rendu : la ZONE réelle d'un bouton = la plus longue suite de points
 //  (pas 0,5 px) où elementFromPoint rend le bouton, sur la colonne et la ligne de son centre.
-//  Témoins : au bureau (souris, pointer:fine) rien ne bouge ; aucun défilement horizontal.
+//  Témoins : au bureau (souris, pointer:fine) les flèches suivent la loi du pouce 185 (44), le champ de recherche reste à 38 ; aucun défilement horizontal.
 //  Monde de démonstration (?dev=dispo&welt=komm), réseau bloqué hors 127.0.0.1.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -70,7 +70,10 @@ describe("css-cibles-app · cibles ≥ 44 px en tactile (iPad 1180)", () => {
     for (const b of m) {
       expect(b.zoneH, `${b.name} : hauteur de zone (boîte ${b.w}×${b.h})`).toBeGreaterThanOrEqual(MIN);
       expect(b.zoneW, `${b.name} : largeur de zone (boîte ${b.w}×${b.h})`).toBeGreaterThanOrEqual(MIN);
-      expect(b.h, `${b.name} : taille visible inchangée`).toBeLessThan(40);
+      // 12.11 (décision M3.chef-css, A.chef-train …8mzp) : la loi du pouce (Wortlaut 185, styles.js:138) pose déjà
+      // min-height:44px sur TOUT bouton, à toutes les largeurs. La boîte visible n'est donc plus « inchangée sous 40 » :
+      // elle fait 44 par la loi. Le témoin se réécrit, il ne se retire pas : il exige la loi, pas moins.
+      expect(b.h, `${b.name} : hauteur visible = loi du pouce (185)`).toBeGreaterThanOrEqual(MIN);
     }
     expect(await hScroll(page)).toBeLessThanOrEqual(0);
     await ctx.close();
@@ -93,11 +96,14 @@ describe("css-cibles-app · cibles ≥ 44 px en tactile (iPad 1180)", () => {
     await ctx.close();
   }, 240000);
 
-  it("témoin : au bureau (souris, pointer:fine), rien ne bouge (flèches 34, champ de recherche 38)", async () => {
+  it("témoin : au bureau (souris, pointer:fine), les flèches suivent la loi du pouce (185 : 44 à toutes les largeurs), le champ de recherche ne bouge pas (38)", async () => {
     const { ctx, page } = await oeffne("monat", { tactile: false });
     expect(await coarse(page)).toBe(false);
     const m = await messe(page, ".co-monat .mp>button");
-    for (const b of m) { expect(b.h).toBe(34); expect(b.zoneH).toBeLessThan(40); }
+    // Réécriture déclarée (loi 185) : avant, « 34 px et zone < 40 au bureau ». Une flèche est une COMMANDE, la loi
+    // la veut à 44 partout ; seules les cellules d'un tableau de saisie dense en sont exemptées.
+    expect(m.length).toBe(2);
+    for (const b of m) { expect(b.h, `${b.name} : 44 au bureau (loi 185)`).toBeGreaterThanOrEqual(MIN); expect(b.h).toBeLessThan(MIN + 2); }
     await page.evaluate(() => document.querySelector('.side [data-view="stamm"]').click());
     await page.waitForSelector('[data-anker="stammdaten.mitarbeiter-suche"]', { state: "attached", timeout: 60000 });
     const s = await messe(page, '[data-anker="stammdaten.mitarbeiter-suche"]');
