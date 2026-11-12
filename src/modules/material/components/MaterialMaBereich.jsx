@@ -475,7 +475,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
       {aktiv && (
         <MaMaterialSheet artikel={aktiv} bewegungen={bewegungen} rueckgaben={ohneUngesendete(rueckgaben, ungesendet)} maName={maName} maId={maId} baustellen={baustellen}
           mein={meinRoh} mat={mat} toast={toast} einheitNr={aktivEinheit} vorgabe={geplanteAusgabe(aktiv,weeks,bewegungen)} nurLesen={nurLesen}
-          onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await materialPlanMonatStopp(weeks,v,(k)=>abschlussRepository.istGeschlossen(k));if(motiv){toast&&toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}
+          onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await materialPlanMonatStopp(weeks,v,(k)=>abschlussRepository.istGeschlossen(k));if(motiv){toast&&toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=planMengeNachEntnahme(m.menge,v.menge,menge);});}}
           onClose={() => {setAktiv(null);setAktivEinheit(null);}} />
       )}
       {scan && (
@@ -726,4 +726,13 @@ function einheitWortAuf(artikel) {
   // risque de contraste) et il est plus petit que le nombre, ce qui était
   // toute l'intention.
   return <small> {e}</small>;
+}
+
+/** E1 (…8jjz), 3e site — audit ba-16 (12.11.2026). La vorgabe du MA porte le RESTE du plan
+ *  (geplanteAusgabe : plan − ce qui est déjà dehors). Quand le MA prend une autre quantité, la
+ *  ligne du plan reçoit l'ancien TOTAL corrigé de l'écart (pris − reste), jamais la quantité
+ *  sortie seule. Plan 10, 6 dehors (reste 4), il en prend 3 → 9 ; il en prend 6 → 12. */
+export function planMengeNachEntnahme(planAlt, rest, genommen) {
+  const n = (x) => { const z = Number(String(x ?? "").replace(",", ".")); return Number.isFinite(z) ? z : 0; };
+  return Math.max(0, Math.round((n(planAlt) + n(genommen) - n(rest)) * 100) / 100);
 }
