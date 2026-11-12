@@ -20,6 +20,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { materialRepository } from "../repository.js";
 import { normName } from "../logic.js";
 import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { verlustNachtraeglichAn, verlustBaustellen, verlustLage, verlustEmpfaengerVorschlag, verlustNachtraeglichFehler,
   verlustText, VERLUST_TEXTE } from "../verlustNachtraeglich.js";
 
@@ -94,10 +95,10 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
             <input className="inp" list="material-verlust-bs" value={bs} onChange={(e) => { setBs(e.target.value); setEmpf(null); }} placeholder={tt("Baustelle suchen …")} data-anker="material-verlust-baustelle" />
             <datalist id="material-verlust-bs">{baustellen.map((b) => <option key={b} value={b} />)}</datalist></label>
           <label className="lbl">{tt("Artikel")} *
-            <select className="inp" value={artikelId} onChange={(e) => { setArtikelId(e.target.value); setEmpf(null); }} data-anker="material-verlust-artikel">
+            <JosanWahl className="inp" value={artikelId} onChange={(e) => { setArtikelId(e.target.value); setEmpf(null); }} data-anker="material-verlust-artikel">
               <option value="">{tt("— Artikel wählen —")}</option>
               {[...inventar].sort((a, b) => String(a.name).localeCompare(String(b.name), "de")).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
-            </select></label>
+            </JosanWahl></label>
           {weg && <div className={"hint" + (weg === "ausgabe" ? "" : " orange")} data-anker="material-verlust-weg" data-weg={weg}>
             {weg === "ausgabe" ? tt(verlustText("offen", { menge: lage.draussen })) : tt(VERLUST_TEXTE.nachtraeglich) + " " + tt("Im Lager:") + " " + lage.imLager}</div>}
           <label className="lbl">{tt("Menge")} *<input className="inp" inputMode="decimal" value={menge} onChange={(e) => setMenge(e.target.value)} data-anker="material-verlust-menge" /></label>
