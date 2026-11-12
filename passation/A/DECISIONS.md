@@ -78,3 +78,7 @@
 - Droits EL retirés en prod depuis le 3.11 (dont lohn.select) : VOULU. Les bancs suivent la prod (banc 6 c-lohndateien à mettre à jour au 36).
 ## 19:46Z — FILE-35 = VC40
 - V-B moins 418410 (t04), 418450 (t06), 418460 (t01), 418470 (t48), 431100/431110/431120 (T38+R16). t08 (418510) remonté. Ces wagons → 36. Limite 20:00Z pour 6 rouges neufs ; gel ~20:20Z ; GO ~21:50Z. Wagon ketten-500 monté au 35.
+## 19:49Z — FILE-35 VALIDÉE = VC40
+- a/mig-1111 @166806b351, 40 migrations, md5 622d1d760c3900ec532509bcacad7e2b, app_state 94, sondes-35-VC40.sql 23905178 (testée par-dessus 431340). VF à 39 annulée.
+- ETAT-CIBLE m2/etat-cible-35-vc40-1112 @115ad4c46d ; manifeste 1cc52b7f59 ; wagon ketten-500 @b068147008 (fichier 10ea6f61, déjà posé).
+- 431350 en express après le 35 : sondes-express-431350-94 (22f11d4f).
