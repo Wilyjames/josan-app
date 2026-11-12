@@ -973,6 +973,12 @@
     "20261112402140": [
       "funktion:ks_schaetz_glocken_fuehren(p jsonb)",
       "koerper:ks_schaetz_glocken_fuehren(p jsonb)"
+    ],
+    "20261112402150": [
+      "funktion:t41_ln_signatur_konto()",
+      "koerper:t41_ln_signatur_konto()",
+      "trigger:app_state.trg_41b_ln_signatur_konto",
+      "trigger:dokumente_wache_probe.probe_trg_41b_ln_signatur_konto"
     ]
   },
   "jamais": {
