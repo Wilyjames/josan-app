@@ -1,0 +1,14 @@
+# A.chef-uniques — état (12.11 07:45Z)
+Session : session_016ocQJbAK3xyVBTf2pLvKnF · porteur App.jsx, styles.js (prêté à M3.chef-css), roles.js · chaîne « Bus A.chef-uniques 10 min ».
+## Fenêtres
+| adresse | session | travail | état | prochaine étape |
+|---|---|---|---|---|
+| A.u-app1 | session_016ocQJbBto8E16FLqaSqETL | T36 (Stammdaten hors d'App.jsx) + congés (paire M2) | plan T36 validé 07:45Z | base 33a + merge perf-stamm/u-app3-b/zero-rouge/congés, puis déplacement ; RENDU |
+| A.u-app3 | session_016ocQJZpkXUU1GqQqbfaoRX | wagon c (suite) + archivage semaine (patch M2 réécrit) | actif | RENDU c ; RENDU a/u-app3-archiv-1112 |
+## Branches prêtes (34, via A.chef-train)
+ma-gold @7bbb5a99e1 · has-inval @0f302ca933 · perf-stamm @8e8373c0fe · perf-plan @1b620c18a9 · u-app3 b @26d529dc2f, d @98336c0623, e @d9e3283c89 (réserve aktionen.js), f @0dbc1186ec, h @d7479ab4a9 (union h × perf-plan l.11215) · zero-rouge @002af712a6 · zero-nav @25bb519e03.
+Express 33b : ba06b2 @e98729ca0f (BA06-B2 ①).
+## Au quai
+g @u-app3 (porteur AssistentFrage.jsx:534 / PlanungsPanel.jsx:283) · aup-pj-01 @bfd3fd892d · lotc (branche neuve) · ba02-26, ba07-f9.
+## Règles en vigueur
+App.jsx 22520 / styles.js 21440 / roles.js 1901 : remplacer, jamais insérer. Navigateur : 3 conditions (garde 6dfaaf9adb, vitest, env -u VITE_SUPABASE_*) ; la session d'A.u-app1 refuse le navigateur, je joue ses bancs. dist/ du dépôt supprimé à chaque battement (hook session-start).
