@@ -1,6 +1,6 @@
 // ============================================================
 //  M2.t-serveur · b1-kosten-perf ⑥ (12.11.2026) — L'INDEX DES CELLULES DE PLAN NE CHANGE AUCUN OCTET.
-//  Migration 20261112429980 (numéro provisoire) : app_state_ma_wochen_kurz lit les cellules d'une semaine
+//  Migration 20261112429990 (numéro provisoire), interrupteur read_from["ma_wochen_index"]="an" (AUS par défaut) : app_state_ma_wochen_kurz lit les cellules d'une semaine
 //  dans app_state_ma_zellen quand sa version = celle de la ligne ; sinon le chemin du 08.11 (20261108251000).
 //  Ce banc compare, sur un monde varié (dans / hors de la fenêtre, maId absente, maId avec espaces, nom en
 //  2e colonne, nom avec double espace ou tabulation, Blocks sans tableau, semaine illisible, Sakra) :
@@ -45,9 +45,20 @@ async function messen() {
   return r;
 }
 
+const schalter = (an) => q(an
+  ? "insert into public.app_config (key, value) values ('read_from', '{\"ma_wochen_index\":\"an\"}') on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value"
+  : "update public.app_config set value = value - 'ma_wochen_index' where key = 'read_from'");
+const zaehlen = async () => (await q("select (select count(*) from public.app_state_ma_zellen_stand)::int s, (select count(*) from public.app_state_ma_zellen)::int z").catch(() => [{ s: -1, z: -1 }]))[0];
+const M = {};
+
 beforeAll(async () => {
   db = await baseAufbauen();
   await setzen(db, "app:stammdaten", STAMMDATEN);
+  M.ausLeer = await zaehlen();   // AUS (défaut) : rien d'indexé
+  await setzen(db, "plan:week:01.01-07.01.20", { tag: "01.01-07.01.20", blocks: [] });
+  M.ausNachSchreiben = await zaehlen();   // AUS : le déclencheur n'écrit rien
+  await q("delete from public.app_state where key = 'plan:week:01.01-07.01.20'");
+  await schalter(true);
   const zelle = (fn, name, id) => [fn, name, "", "", id];
   const ist = {}, conf2 = {}, durch = {};
   for (let w = -16; w < 5; w += 1) {
@@ -121,5 +132,59 @@ describe("b1 ⑥ · index des cellules de plan", () => {
       const w = await als("bert", async () => q(t.endsWith("_stand") ? `insert into public.${t} (key, version) values ('plan:week:x', 1)` : `insert into public.${t} (key) values ('plan:week:x')`).then(() => "ok", (e) => e.code));
       expect(w, `${t} écrit`).toBe("42501");
     }
+  });
+  it("AUS (défaut) : le déclencheur n'écrit rien", () => {
+    expect(M.ausLeer).toEqual({ s: 0, z: 0 });
+    expect(M.ausNachSchreiben).toEqual({ s: 0, z: 0 });
+  });
+  it("AUS de nouveau après EIN : chemin d'avant, sortie identique, l'écriture n'indexe plus", async () => {
+    await schalter(false);
+    const k = `plan:week:${tags[18]}`;
+    const vor = (await q("select version from public.app_state_ma_zellen_stand where key = $1", [k]))[0]?.version;
+    const v = JSON.parse((await q("select value from public.app_state where key = $1", [k]))[0].value);
+    v.blocks[2].p[0][1] = ["100", "Bert Brandt", "", "", "bert-b"];
+    await setzen(db, k, v);
+    expect((await q("select version from public.app_state_ma_zellen_stand where key = $1", [k]))[0]?.version).toBe(vor);
+    expect(await messen()).toEqual(await heute(messen));
+    await schalter(true);
+  });
+  it("les écritures du plan passent EIN comme AUS : plan_woche_schreiben (tables) et la copie REST de plan:week:* (déclencheur)", async () => {
+    const tag = tags[19]; const k = `plan:week:${tag}`;
+    const woche = JSON.parse((await q("select value from public.app_state where key = $1", [k]))[0].value);
+    let gelesen = null;
+    const schreiben = async (an, zelle) => {
+      await schalter(an);
+      woche.blocks[0].p[3][4] = zelle;
+      const rpc = await als("dispo", () => q("select public.plan_woche_schreiben($1, $2::jsonb, $3::jsonb) r", [tag, JSON.stringify(woche), gelesen && JSON.stringify(gelesen)])).then((x) => x[0].r, (e) => ({ fehler: e.code || e.message }));
+      if (rpc?.gelesen) gelesen = rpc.gelesen;   // la lecture rendue par l'écriture précédente (CAS)
+      // la copie KV du client (kvKopie) : une écriture REST de la ligne, par le compte Dispo, RLS active
+      const rest = await als("dispo", () => q("update public.app_state set value = $2, version = version + 1, updated_at = now() where key = $1 returning version", [k, JSON.stringify(woche)]))
+        .then((x) => (x.length === 1 ? "ok" : `lignes ${x.length}`), (e) => e.code || e.message);
+      const row = (await q("select value, version from public.app_state where key = $1", [k]))[0];
+      const st = (await q("select version from public.app_state_ma_zellen_stand where key = $1", [k]))[0]?.version ?? null;
+      return { rpcOk: rpc?.ok === true, rest, wert: JSON.parse(row.value).blocks[0].p[3][4], version: row.version, st };
+    };
+    const aus = await schreiben(false, ["100", "Person 07", "", "", "p-7"]);
+    const ein = await schreiben(true, ["SAKRA", "Bert Brandt", "", "", "bert-b"]);
+    expect({ rpc: aus.rpcOk, rest: aus.rest }, "AUS").toEqual({ rpc: true, rest: "ok" });
+    expect({ rpc: ein.rpcOk, rest: ein.rest }, "EIN").toEqual({ rpc: true, rest: "ok" });
+    expect(aus.wert).toEqual(["100", "Person 07", "", "", "p-7"]);
+    expect(ein.wert).toEqual(["SAKRA", "Bert Brandt", "", "", "bert-b"]);
+    expect(aus.st).not.toBe(aus.version);   // AUS : pas d'index à cette version
+    expect(ein.st).toBe(ein.version);       // EIN : index à la nouvelle version
+    expect(await messen()).toEqual(await heute(messen));
+  });
+  it("un échec de l'index ne fait JAMAIS tomber une écriture du plan (index retiré, chemin d'avant)", async () => {
+    const k = `plan:week:${tags[20]}`;
+    await db.exec("begin");
+    try {
+      await db.exec("alter function public.app_state_ma_woche_zellen(jsonb) rename to app_state_ma_woche_zellen_weg");
+      const v = JSON.parse((await q("select value from public.app_state where key = $1", [k]))[0].value);
+      v.blocks[0].p[0][0] = ["100", "Anna Arndt", "", "", "anna-a"];
+      await q("update public.app_state set value = $2, version = version + 1 where key = $1", [k, JSON.stringify(v)]);
+      const row = (await q("select value from public.app_state where key = $1", [k]))[0];
+      expect(JSON.parse(row.value).blocks[0].p[0][0]).toEqual(["100", "Anna Arndt", "", "", "anna-a"]);
+      expect((await q("select count(*)::int n from public.app_state_ma_zellen_stand where key = $1", [k]))[0].n).toBe(0);
+    } finally { await db.exec("rollback"); }
   });
 });

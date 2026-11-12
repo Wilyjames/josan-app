@@ -153,8 +153,9 @@
       "koerper:schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)",
       "koerper:schicht_nach_versand_streng_an()"
     ],
-    "20261112429980": [
+    "20261112429990": [
       "constraint:app_state_ma_zellen_stand.app_state_ma_zellen_stand_pkey",
+      "funktion:app_state_ma_zellen_an()",
       "funktion:app_state_ma_zellen_ausloeser()",
       "funktion:app_state_ma_zellen_nachfuellen()",
       "funktion:app_state_ma_zellen_setzen(p_key text, p_value text, p_version bigint)",
@@ -163,6 +164,7 @@
       "index:app_state_ma_zellen_nk_idx",
       "index:app_state_ma_zellen_stand_pkey",
       "koerper:app_state_ma_wochen_kurz(p_praefix text, p_tags text[], p_id text, p_name text)",
+      "koerper:app_state_ma_zellen_an()",
       "koerper:app_state_ma_zellen_ausloeser()",
       "koerper:app_state_ma_zellen_nachfuellen()",
       "koerper:app_state_ma_zellen_setzen(p_key text, p_value text, p_version bigint)",

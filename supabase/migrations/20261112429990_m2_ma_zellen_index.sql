@@ -1,13 +1,15 @@
 -- =============================================================================
---  M2.t-serveur · b1-kosten-perf ⑥ (12.11.2026) — NUMÉRO PROVISOIRE (demandé à A.mig).
+--  M2.t-serveur · b1-kosten-perf ⑥ (12.11.2026) — NUMÉRO PROVISOIRE (demandé à A.mig ; 429980 est pris par T14).
 --  app_state_ma_wochen_kurz (20261108251000:41-150) relisait, reparsait et redécoupait TOUTES les
 --  semaines de plan à chaque lecture de la part MA (26 semaines au banc : parse ≈ 10 ms, Blocks ≈ 8 ms,
 --  cellules ≈ 7 ms sur ≈ 55 ms), alors que le plan n'avait pas bougé.
 --  LE GESTE : un INDEX PERSISTANT des cellules par semaine de plan (app_state_ma_zellen + son état
 --  app_state_ma_zellen_stand), rempli par déclencheur à l'écriture de *plan:week:*. wochen_kurz lit les
 --  cellules d'une semaine dans l'index quand sa version = celle de la ligne ; sinon, le chemin d'avant.
---  PAS D'INTERRUPTEUR : la sortie est identique octet pour octet (banc d'égalité) ; seul le coût change. Une
---  semaine sans index à jour (version différente, absente) prend le chemin d'avant. Remplissage à la pose.
+--  INTERRUPTEUR read_from["ma_wochen_index"] = "an", STANDARD AUS (demande de M2, 12.11) : sous AUS, le
+--  déclencheur n'écrit rien et wochen_kurz suit le chemin d'avant (aucune semaine n'est « indexée »).
+--  Après EIN : select public.app_state_ma_zellen_nachfuellen(); (A, service). Une semaine sans index à
+--  jour (version différente, absente) prend toujours le chemin d'avant.
 --  POURQUOI LA SORTIE EST IDENTIQUE : (1) mêmes semaines (même filtre hors fenêtre, sur le texte) ;
 --  (2) mêmes colonnes (app_state_ma_woche_zellen du même jsonb) ; seules les cellules des Blocks qui portent
 --  une cellule CANDIDATE (maId = p_id, ou clé de nom = p_name : un sur-ensemble de « eigen ») sont lues, par
@@ -16,8 +18,8 @@
 --  clé de nom (lower/btrim/espaces) aussi ; les collègues de Sakra sont dans le même Block. Les agrégats
 --  (jsonb_object_agg sur clés uniques, jsonb_agg(distinct)) ne dépendent pas de l'ordre.
 --  Banc d'égalité : src/__tests__/m2-b1/b1-zellen-index-gleich-pglite.test.js.
---  ROLLBACK : rejouer app_state_ma_wochen_kurz de 20261108251000:41-150 (effet immédiat), puis
---  drop trigger trg_98_ma_zellen / trg_98_ma_zellen_weg ; les deux tables peuvent rester (inertes).
+--  ROLLBACK : update public.app_config set value = value - 'ma_wochen_index' where key = 'read_from'; (effet
+--  immédiat) ; au besoin ensuite, rejouer wochen_kurz de 20261108251000:41-150 et retirer les deux déclencheurs.
 -- =============================================================================
 
 create table if not exists public.app_state_ma_zellen (
@@ -30,6 +32,12 @@ create table if not exists public.app_state_ma_zellen_stand (key text primary ke
 alter table public.app_state_ma_zellen enable row level security;
 alter table public.app_state_ma_zellen_stand enable row level security;
 revoke all on public.app_state_ma_zellen, public.app_state_ma_zellen_stand from public, anon, authenticated;
+
+create or replace function public.app_state_ma_zellen_an()
+returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select coalesce((select c.value ->> 'ma_wochen_index' from public.app_config c where c.key = 'read_from'), '') = 'an';
+$$;
+revoke all on function public.app_state_ma_zellen_an() from public, anon, authenticated;
 
 create or replace function public.app_state_ma_zellen_setzen(p_key text, p_value text, p_version bigint)
 returns void language plpgsql security definer set search_path = public, pg_temp as $$
@@ -55,6 +63,10 @@ begin
   end if;
   -- UNE ÉCRITURE DU PLAN NE TOMBE JAMAIS À CAUSE DE L'INDEX : un échec retire l'index de la semaine
   -- (wochen_kurz reprend alors le chemin d'avant pour elle) et laisse une trace.
+  if not public.app_state_ma_zellen_an() then
+    -- AUS : rien n'est écrit ; un index d'avant n'aurait plus la version de la ligne (chemin d'avant)
+    return new;
+  end if;
   begin
     perform public.app_state_ma_zellen_setzen(new.key, new.value, new.version);
   exception when others then
@@ -109,6 +121,7 @@ declare
   v_name_ok boolean := p_name is not null and p_name ~ '^[ -~]+$' and p_name !~ '["\\]';
   v_alle    boolean := (p_id is not null and not v_id_ok) or (p_name is not null and not v_name_ok);
   v_worte   text[] := case when v_name_ok then array(select x from unnest(string_to_array(p_name, ' ')) x where x <> '') end;
+  v_index   boolean := public.app_state_ma_zellen_an();   -- M2 b1 ⑥ : read_from["ma_wochen_index"] = "an", AUS par défaut
 begin
   if coalesce(cardinality(p_tags), 0) = 0 then return '{}'::jsonb; end if;
   if v_roh <> '' and split_part(v_roh, '§', 1) = v_schl then v_cache := split_part(v_roh, '§', 2)::jsonb; end if;
@@ -123,7 +136,7 @@ begin
            -- les semaines retenues, comme avant (hors de la fenêtre : seulement si la maId figure dans le texte),
            -- et si l'index des cellules a EXACTEMENT la version de la ligne (sinon : le chemin d'avant, à l'identique)
            select x.t, x.k, x.value, x.im_fenster,
-                  exists (select 1 from public.app_state_ma_zellen_stand st where st.key = x.k and st.version = x.version) as idx
+                  v_index and exists (select 1 from public.app_state_ma_zellen_stand st where st.key = x.k and st.version = x.version) as idx
              from (select t, s.key as k, s.value, s.version, public.app_state_ma_woche_im_fenster(t) as im_fenster
                      from unnest(v_fehlt) t
                      join public.app_state s on s.key = coalesce(p_praefix, '') || 'plan:week:' || t) x
@@ -206,5 +219,4 @@ end;
 $$;
 revoke all on function public.app_state_ma_wochen_kurz(text, text[], text, text) from public, anon, authenticated;
 
--- Remplissage à la pose : chaque semaine de plan à sa version du moment (écrit seulement dans app_state_ma_zellen*).
-select public.app_state_ma_zellen_nachfuellen();
+-- Pas de remplissage à la pose (interrupteur AUS) : A lance app_state_ma_zellen_nachfuellen() après EIN.
