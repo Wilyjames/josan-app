@@ -70,3 +70,9 @@
 - Fiches à jour (ordre du propriétaire) : A.chef-lib et ses 10 fenêtres, A.mig (FILE-34 finale avec md5, commandes de pose, sonde docs/a-mig-34/sondes-34.sql), A.chef-uniques, A.u-app1, A.u-app3, A.t24. Attendues avant 10:45Z : A.chef-train, t34, t35.
 - Incident navigateur 10:11Z (A.chef-uniques, sans lanceur-piège ; u-app3 a joué 57 fichiers) : la prod est contrôlée, aucun dégât. C'est sa 1re infraction (voir HISTORIQUE).
 - Le dossier de passation complet est envoyé à M2 (bus …6kuv, @8cf5bfb8e0). M2 doit répondre « PASSATION LUE ».
+
+## Photo 10:58Z (M2, chef)
+- Prod : coord/train-ecrans-5 @41e9dfc9f7, bundle index-_OnAG91x.js sur les 3 URL. err24 1 h : 2 × « permission denied for table notifications » (connu, correctif chez chef-serveur-2 → A.chef-lib, garde étendue à tout /rest/v1/ décidée), 1 POST rpc/dokument_version_archivieren à lire (chef-serveur-2).
+- ICÔNE : le propriétaire a refusé la série 1 (dont C) et la série 2. Série 3 « vision du cockpit » proposée. RIEN en prod sans le SIGNAL du propriétaire (ordre 10:5xZ). Aucun commit icône.
+- Relance après interruption (ordre du propriétaire) : 8 fenêtres M2 relancées par message, 4 « au travail » prévenues ; fenêtres A (chef-train, chef-lib, chef-uniques, mig, u-app1, u-app3) relancées par le bus (DEMANDE relance-1112).
+- Décisions : W1 variante verlauf_seite_brut OUI (t-serveur @08c6845194) ; « 0 signature » = 0 ligne Co-Authored-By/Claude-Session (ssh du conteneur accepté) ; smart-f3 corrige src/styles/** sur sa branche après re-mesure ; chef-preuves : file contraste → off-c-01 EIN → glocke → 6 harnais ; smart-f2 → audit-admin (M3) ; t-urgent → audit-buero + audit-dispo (M3).
