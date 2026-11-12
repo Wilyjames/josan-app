@@ -49,7 +49,7 @@
 | T43 | A.chef-lib | haute | RENDU @098ec3dfe8 (a/t43-1112, A.chef-lib) | — | concepts/T43.md — Recherche globale : Anträge selon les droits |
 | T44 | A.chef-lib | normale | PRIS par A.t44 (session_016ocQJcHNyouuBspmCFwc2o) @07:59Z | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens | (+ alertes d'échéance des documents, App.jsx:1425, ajout 07:40Z)
 | T45 | M3 | basse | RENDU @d05332598d (m3/t45-1112) | — | concepts/T45.md — Écran des indicateurs « entreprise vivante » et des responsabilités |
-| T46 | M3 | basse | PRIS par M3.t33-46 @07:35Z | — | concepts/T46.md — Tutoriel intégré, phase 2 (après le 16.12) |
+| T46 | M3 | basse | RENDU @a8d438e4f8 (m3/t46-1112) | — | concepts/T46.md — Tutoriel intégré, phase 2 (après le 16.12) |
 | T47 | M1 | haute | PRIS par M1.ba-11 @07:55Z | — | concepts/T47.md — FZ : heures pendant le férié, coupure à minuit |
 | T48 | M1 | haute | PRIS par M1.ba-15 @07:55Z | — | concepts/T48.md — Bautagebuch de chantier (Sakra + Einsatzleitung, client après validation) |
 | T49 | M1 | haute | PRIS par M1.ba-14 @08:30Z | — | concepts/T49.md — Retirer un message envoyé (sort sceaux-morts ② du rouge) |
