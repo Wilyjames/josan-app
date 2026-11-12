@@ -119,7 +119,7 @@ export async function bancOuvrir({ ma = Number(arg("ma", 66)), plein = Number(ar
   const monde = plein > 0 ? await moisPlein(db, tags, { personen: plein, log: (s) => log("[monde] " + s) }) : null;
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
   const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p) && fs.statSync(p).isFile());
-  const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
 
   /** Une session : contexte neuf (= à FROID : aucun cache), connexion comprise. */
   async function sitzung(drole, geraet, { anmelden = true } = {}) {

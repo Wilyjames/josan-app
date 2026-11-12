@@ -202,8 +202,7 @@ export async function bancStarten({ dist, rtt = 150, bw = 1.5e6, verbindungen = 
   await new Promise((r, f) => { sb.once("error", f); sb.listen(SB_PORT, "127.0.0.1", r); });
 
   // Réseau bloqué hors 127.0.0.1 : tout autre nom ne se résout pas.
-  const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}),
-    args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1, MAP ${SB_HOST} 127.0.0.1, MAP * ~NOTFOUND`] });
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1, MAP ${SB_HOST} 127.0.0.1, MAP * ~NOTFOUND`] });
 
   return { ...{ APP, PORT, DIST, db, browser, monde }, b, seit,
     /** Remet les compteurs à zéro ; le temps repart de 0. */
