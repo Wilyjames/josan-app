@@ -1,7 +1,7 @@
 // HOTFIX PLANSPERRE (11.11.2026) — la Lage d'une Funktion pour l'écran
 // « PLANSPERRE — JE FUNKTION » : la même question que la porte, rien d'autre.
 import { funktionsCode } from "../../lib/funktionen.js";
-import { maPlanbar, funktionenVon } from "./logic.js";
+import { maPlanbar, funktionenWirksam as funktionenVon } from "./logic.js";   // Sipo⇒425 (12.11) : qui TIENT la fonction (425 dérivé de Sipo, interrupteur funktion.sipo_425)
 
 /** Qui, parmi les hommes qui exercent `code`, est fermé pour elle / porte un
  *  Hinweis — la même question que la porte (`maPlanbar` sur `[code]`). */
