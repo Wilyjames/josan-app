@@ -3,7 +3,7 @@
 // Le banc avance d'une semaine (flèche › de la navigation) jusqu'à ce que le bandeau porte `bestaetigen` ou
 // `geaendert`, puis mesure : pas de défilement horizontal, le bandeau et ses boutons dans la fenêtre et
 // atteignables (centre = l'élément), l'ordre en-tête → bandeau → liste (sous 1100 px). Exit 1 au moindre défaut.
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 

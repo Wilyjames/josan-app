@@ -1,5 +1,6 @@
 // MA-DESIGN-2 · Captures 390×844 de la maquette (m/ma.html = git show origin/coord/uebergabe:maquettes/ma-mitarbeiter-app.html), barre de démo masquée → shots/maq-*.png
-const {chromium}=require('playwright');
+require("../../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+const {chromium}=require("../../lib/playwright-garde.mjs");
 (async()=>{const b=await chromium.launch();
 for(const dark of [false]){
 const p=await b.newPage({viewport:{width:390,height:844},colorScheme:dark?'dark':'light'});await p.addInitScript(()=>{const s=document.createElement('style');s.textContent='#demo{display:none!important}.device{height:844px!important}';document.addEventListener('DOMContentLoaded',()=>document.head.appendChild(s))});

@@ -6,8 +6,9 @@
 //  `--mutant` : remet l'espaceur d'avant dans la colonne — la sonde DOIT voir rouge (50).
 //  Usage : node scripts/css-mobil/ma-plan-ende.mjs [url] [sortie.json] [--mutant]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const args = process.argv.slice(2); const MUTANT = args.includes("--mutant"); const pos = args.filter((a) => !a.startsWith("--"));
 const BASIS = pos[0] || "http://localhost:5179"; const AUS = pos[1] || "ma-plan-ende.json";
 const b = await chromium.launch(); const out = { mutant: MUTANT, faelle: {} }; let rot = 0;
