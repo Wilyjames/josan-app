@@ -170,6 +170,7 @@ SMART 35 — a/chef-uniques-smart35-1112 @eb8bbe4e9a, sur la prod @0ff68935e1. N
 - Le bus refuse souvent le push : fetch + rebase + push en boucle, avec une pause aléatoire.
 
 ## Règles
+- VERDICT de déplacement de fichier : build vite OBLIGATOIRE (ordre M2 18:21Z), dans un arbre de travail à part, sortie dans le scratchpad (jamais dist/ du dépôt, jamais npm run build), + contrôle des import relatifs statiques et dynamiques.
 Je confirme :
 - 0 Co-Authored-By et 0 identifiant de modèle dans mes commits (vérifié sur toutes mes branches du 34/35) ;
 - 0 insertion dans App.jsx, styles.js et roles.js (22520/21440/1901 à chaque rendu) ;
