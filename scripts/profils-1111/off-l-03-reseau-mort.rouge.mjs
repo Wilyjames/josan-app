@@ -21,9 +21,15 @@
 import path from "node:path";
 import { arg, warten, bauen, dienen, welt, starten, kontext, anmelden, NAV } from "./off-l-lib.mjs";
 
+// 12.11.2026 · M2.chef-profils-2 — réécriture DÉCLARÉE (règle A …dvpj : un navigateur de banc ne part QUE de vitest).
+// Le corps de la sonde est inchangé ; process.exit(c) devient `return { code: c }`. Lancée par
+// src/__tests__/profils-1111/<profil>-sondes.rouge.test.js. Code : 0 vert ; 1/3/4/5 rouge ; 2 banc cassé.
+export async function lauf() {
+  const __fin = (code) => ({ code: code ?? 0 });
+  try {
 const ROLLE = arg("rolle", "mitarbeiter");
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "off-l-dist-A")));
-const kaputt = (w, e) => { console.error(`BANK KAPUTT (${w}): ${e && e.stack ? e.stack : e}`); process.exit(2); };
+const kaputt = (w, e) => { console.error(`BANK KAPUTT (${w}): ${e && e.stack ? e.stack : e}`); throw Object.assign(new Error("sortie de sonde"), { __sortie: 2 }); };
 let srv, w, browser;
 try { await bauen(DIST); srv = await dienen(DIST); w = await welt({}); browser = await starten(); } catch (e) { kaputt("montage", e); }
 let code = 0;
@@ -47,4 +53,7 @@ try {
   else console.log(`VERT : l'app s'ouvre sur les données gardées (barre de navigation à ${nav} ms)`);
 } catch (e) { await browser.close(); srv.server.close(); await w.zu(); kaputt("parcours", e); }
 await browser.close(); srv.server.close(); await w.zu();
-process.exit(code);
+return __fin(code);
+  } catch (e) { if (e && e.__sortie != null) return { code: e.__sortie }; throw e; }
+  return { code: 0 };
+}
