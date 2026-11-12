@@ -1,0 +1,37 @@
+# PROCÉDURES (celles qu'A applique aujourd'hui)
+
+Variables : `REPO` = clone de josan-app ; `OUT=$PASSATION_OUTILS` ; `U="env -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING -u VITE_SUPABASE_URL -u VITE_SUPABASE_KEY"`.
+
+## Bus
+- Écrire : `BUS_DIR=<bus> node outils/bus.mjs ecrire --de A --a <dest> --type INFO|DEMANDE --lot <lot> --prio haute|normale|urgente --sujet "…" --corps <fichier.md>`. Ensuite, dans une boucle de 5 essais : `git pull -q --rebase && git push -q origin HEAD:coord/bus-1111`.
+- Lire : `node outils/bus.mjs lire --moi A` ; `voir --id <id>` ; `ack --moi A --id <id>`.
+- Registre : ajouter une ligne `- HH:MMZ A : …` à registre/jetons.md à chaque décision ou geste en prod.
+
+## Mise en prod d'un express ou d'un train (le GO vient d'A.chef-train, avec un hash)
+1. `git fetch` ; ne poser QUE le hash donné. Puis vérifier :
+   - `git merge-base --is-ancestor <prod> <hash>` ;
+   - 0 signature : `git log --format=%B <prod>..<hash> | grep -ciE 'co-authored-by|claude-session'` doit rendre 0 ;
+   - wc App.jsx/styles.js/roles.js = 22520/21440/1901 ;
+   - les migrations neuves (`git diff --name-only --diff-filter=A <prod> <hash> -- supabase/migrations`) sont DÉJÀ posées en prod (md5 identique au fichier posé).
+2. Si A.chef-train n'a pas tout joué : `ERZEUGEN=1 $U npx vitest run src/__tests__/gate-sweep.test.js`, puis `$U bash outils/kette.sh $REPO <logdir>`. Les 2 portes doivent rendre 0 :
+   - `liens.mjs --plan --controle` ;
+   - `refus-motif-leer.mjs`.
+3. `npm run build` (assets ≤ 140, on ne monte jamais la borne).
+4. Bancs : `$U npx vitest run $(cat outils/x31b-bancs.txt) src/__tests__/hotfix-* <tests changés> <TOUS les lecteurs des fichiers touchés (grep)> src/modules/diagnose src/__tests__/wortlaut-* src/__tests__/v10.loi* src/lib/__tests__ src/__tests__/rechte* src/__tests__/design* src/__tests__/banc-ohne-prod --maxWorkers=4`.
+   Tout rouge doit être prouvé PRÉEXISTANT (rouge aussi sur la prod), sinon on corrige avant.
+5. `git add -A docs src/diagnose/gate-sweep.json` → commit A → `git push origin HEAD:coord/train-ecrans-5`.
+6. `npm run deploy:beide` (staging puis prod). Ensuite, les 3 URL doivent servir le nouveau bundle : `curl -s <url>/ | grep -o 'index-[A-Za-z0-9_-]*\.js'` sur https://josan-cockpit.de, https://www.josan-cockpit.de et https://josan-app-staging.josan-cockpit.workers.dev.
+7. Journaux : `node outils/err24.mjs production 0.25`. Anon : `node outils/rest.mjs` / `anon-profiles.mjs` doivent rendre 401.
+8. Bus INFO à tous + ligne de registre.
+
+## Migration (après le OUI d'A.mig, dans SON ordre de pose)
+`cd $REPO && node scripts/v10/balayage/migration-anwenden.mjs staging <fichier> --anwenden`, puis la sonde, puis la même chose en `production`. La sonde d'A.mig est lue avant et après. Elle rend rc 0. Jamais de réécriture d'une migration posée.
+
+## Interrupteur (accord permanent du propriétaire)
+- `node scripts/v10/balayage/sql-mondes.mjs staging "update public.app_config set value = value || '{\"<clé>\":\"<an|ein>\"}'::jsonb where key='read_from' returning value->>'<clé>' as v"`, puis la sonde de la fiche, puis la même chose en production. La valeur attendue (an ou ein) est celle que LE CODE lit : vérifier avec `git grep "<clé>"`.
+- Ensuite : `err24.mjs production 0.3` après 15 min.
+- En cas de problème, le retour : `update public.app_config set value = value - '<clé>' where key='read_from'`.
+- Pour un lot de bascules, il y a outils/schalter-lot.cjs avec outils/LOTS.json (preuve avant/après, retour auto).
+
+## Lecture seule de la base
+`node scripts/v10/balayage/sql-mondes.mjs <staging|production> "<select …>"` (cwd = REPO).
