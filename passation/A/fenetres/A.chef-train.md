@@ -365,3 +365,11 @@
   · W9+① @2dae816587, W11 @4c6cf1699f (base 35, 132/134, zone LN) ;
   · smart-ki : un wagon m2/smart-ki-36-1112 (420600 + 420800) ;
   · ETAT-CIBLE par acte de registre, toutes à null : kraftstoff:beleg_nur_eigene, ln.als_erhalten_p062, ln.box_manuell_nur_ln, ma:antraege_per_id, suche:ma_privat_nur_stamm, + les clés de M3.
+## 21:45Z
+- Tête du 35 = 05903c7a7c : FAKTEN fusionnés 53d25a755d + aval de kette.sh. kette passe à 0 (3797 gestes, 16 jours). befunde-03 11/11. c-eventlog 8/8, n=94, PAS d'acte.
+- Jour emprunté DÉCLARÉ (tag 2026-11-30) :
+  · kanal.zuruecknehmen ← sœur senden (DREHBUCH-14-TAGE.md:721) ;
+  · kraftstoff.wocheArchivieren ← règle sœur DREHBUCH:794 (AUS).
+- Rouges neufs face à c502 : SEULEMENT kontrollen.test.js ③ (senden#RÜCKWEG non couvert) et ⑦ (antragLoeschen l.1252 → 1257). Demande à chef-uniques (…tdje) : données de kontrollen.mjs, base 05903c7a7c.
+- Lecteurs 01 à 06 en cours (wt-c).
+- Déclarés pour le GO : ⑪ SMART (AUS smart.auftragsbuch_server), wocheArchivieren IDEMPOTENCE (AUS kraftstoff:wochen_archiv), c8-kaskade ×1,105, jour emprunté 2026-11-30 (2 portes).
