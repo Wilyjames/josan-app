@@ -6,7 +6,15 @@
 //      (Funktionsliste rendue ; dossier Verwaltung : état par fonction + source) ;
 //   ⑦ la Schicht / l'Einsatz en 425 : la porte de planification accepte un Sipo
 //      sans 425 brut, sans motif « fehlt » ; la liste des noms ne le marque plus
-//      « nicht für diese Funktion eingetragen » ; AUS = comme aujourd'hui.
+//      « nicht für diese Funktion eingetragen » ; AUS = comme aujourd'hui ;
+//   ⑧ LE VIOLET (précision du propriétaire, 11:26Z : « leur nom sur la Tabelle ne doit plus sortir violet »).
+//      Endroits trouvés (grep de --lila, nwahl-fremd, nwahl-in-fremd, data-fremd, passt === false) : UN mécanisme,
+//      NamensWahl (src/modules/einsatzsteuerung/components/NamensWahl.jsx), deux marques :
+//        a) le champ de la cellule (nwahl-in-fremd, styles.js .k2-team input.k2-in.nwahl-in-fremd) — Wochenplan
+//           k2-gemeldet / k2-abgerechnet (App.jsx, eintraege = maEintraegeFuer → namenEintraege) ;
+//        b) la ligne de la liste ouverte (nwahl-fremd, styles.js .nwahl-zeile.nwahl-fremd) et son rang
+//           (namenKern `nichtPassend`) ; c) `fremdEingeplant` (namenKern).
+//      Tous lisent `passt`, posé par namen.js `fuerFunktionMarkieren` ← funktionenWirksam. Aucun export/PDF ne colore.
 //  ROUGE SANS LE HOTFIX. Sans navigateur (renderToStaticMarkup). DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, vi, afterAll } from "vitest";
@@ -24,7 +32,9 @@ import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { funktionsLage } from "../../modules/verwaltung/logic.js";
 import { sipoAutomatisch } from "../../modules/verwaltung/sipo425.js";
 import { darfEingeplantWerden } from "../../modules/einsatzsteuerung/logic.js";
-import { namenEintraege } from "../../modules/einsatzsteuerung/namen.js";
+import { namenEintraege, namenVorschlaege } from "../../modules/einsatzsteuerung/namen.js";
+import { fremdEingeplant } from "../../modules/einsatzsteuerung/namenKern.js";
+import NamensWahl from "../../modules/einsatzsteuerung/components/NamensWahl.jsx";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const EIN = { "funktion.sipo_425": "ein" };
@@ -95,5 +105,31 @@ describe("Sipo ⇒ 425 · la Schicht en 425", () => {
     expect(JSON.stringify(anna())).toContain("nicht für diese Funktion eingetragen");
     _readFromFuerBank(EIN);
     expect(JSON.stringify(anna())).not.toContain("nicht für diese Funktion eingetragen");
+  });
+});
+
+describe("Sipo ⇒ 425 · le violet", () => {
+  const zelle = (wert) => renderToStaticMarkup(createElement(NamensWahl, { wert, eintraege: namenEintraege(SD, { funktion: "425 WS HFE" }), anker: "k2-gemeldet", className: "k2-in" }));
+  it("⑧a champ de la cellule : Anna (Sipo) sur une Schicht 425 — violet sous AUS, plus violet sous EIN ; Bert (425 brut) jamais", () => {
+    _readFromFuerBank(null);
+    expect(zelle("Anna Sipo")).toContain("nwahl-in-fremd");
+    expect(zelle("Bert Hfe")).not.toContain("nwahl-in-fremd");
+    _readFromFuerBank(EIN);
+    expect(zelle("Anna Sipo")).not.toContain("nwahl-in-fremd");
+    expect(zelle("Anna Sipo")).not.toContain("data-fremd");
+    expect(zelle("Bert Hfe")).not.toContain("nwahl-in-fremd");
+  });
+  it("⑧b liste ouverte : Anna n'est plus `passt: false` ni rangée derrière sous EIN ; sur une Schicht 100, Bert (425) reste violet", () => {
+    _readFromFuerBank(null);
+    expect(namenVorschlaege(SD, "a", { funktion: "425 WS HFE" }).find((e) => e.maId === "a").passt).toBe(false);
+    _readFromFuerBank(EIN);
+    expect(namenVorschlaege(SD, "a", { funktion: "425 WS HFE" }).find((e) => e.maId === "a").passt).not.toBe(false);
+    expect(namenEintraege(SD, { funktion: "100 SI" }).find((e) => e.maId === "b").passt).toBe(false);   // jamais l'inverse
+  });
+  it("⑧c fremdEingeplant : AUS vrai, EIN faux pour Anna en 425", () => {
+    _readFromFuerBank(null);
+    expect(fremdEingeplant(namenEintraege(SD, { funktion: "425 WS HFE" }), "Anna Sipo")).toBe(true);
+    _readFromFuerBank(EIN);
+    expect(fremdEingeplant(namenEintraege(SD, { funktion: "425 WS HFE" }), "Anna Sipo")).toBe(false);
   });
 });
