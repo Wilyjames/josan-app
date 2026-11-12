@@ -198,8 +198,7 @@ export async function bancStarten({ rtt = Number(arg("rtt", 250)), bw = Number(a
   await new Promise((r) => apiServer.listen(API_PORT, "127.0.0.1", r));
 
   const exe = ["/opt/pw-browsers/chromium", process.env.CHROME_PATH].find((p) => p && fs.existsSync(p) && fs.statSync(p).isFile());
-  const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : {}), args: ["--no-sandbox", "--no-proxy-server",
-    `--host-resolver-rules=MAP ${APP_HOST} 127.0.0.1, MAP ${API_HOST} 127.0.0.1, MAP * ~NOTFOUND`] });
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${APP_HOST} 127.0.0.1, MAP ${API_HOST} 127.0.0.1, MAP * ~NOTFOUND`] });
 
   /**
    * Un contexte NEUF (cache vide = à froid) à la taille donnée. `cpu` = ralenti CDP (4 = téléphone).
