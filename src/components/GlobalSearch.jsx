@@ -27,7 +27,7 @@ const norm = (s) => String(s || "").toLowerCase();
 // `entscheidungen` (la file du profil) entrent dans la loupe ; `onFragen`
 // passe la phrase à Josan quand rien ne répond.
 export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin = null, allow = [], onNavigate, onClose,
-  schirme = null, entscheidungen = null, onFragen = null, papierkorbLesbar = true,   // 050-F8 × P100-10 : sans droit de lire le Papierkorb, « Papierkorb » ne mène pas à Personal
+  schirme = null, entscheidungen = null, onFragen = null, papierkorbLesbar = true, drole = null, mitarbeiterId = null,   /* T43 12.11 : profil actif et fiche du compte, pour filtrer les Anträge comme l'écran (AUS suche:antraege_recht = rien ne change) */   // 050-F8 × P100-10 : sans droit de lire le Papierkorb, « Papierkorb » ne mène pas à Personal
   // Lot N4 : les favoris et les récents de l'appareil, montrés avant la
   // première lettre ; `onOrt(pfad)` relit l'adresse dans la coque.
   favoriten = null, zuletzt = null, onOrt = null }) {
@@ -62,8 +62,8 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
   const akten = aktenQ.data === undefined ? null : aktenQ.data;
   const dokumente = dokQ.data === undefined ? null : dokQ.data;
   const results = useMemo(
-    () => sucheAlles(q, { sd, weeks, material, antraege, rechnreg, fin, allow, akten, dokumente, schirme, entscheidungen, papierkorbLesbar, uebersetze: tt }),
-    [q, sd, weeks, antraege, rechnreg, fin, allow, material, akten, dokumente, schirme, entscheidungen, papierkorbLesbar],
+    () => sucheAlles(q, { sd, weeks, material, antraege, rechnreg, fin, allow, akten, dokumente, schirme, entscheidungen, papierkorbLesbar, drole, mitarbeiterId, uebersetze: tt }),
+    [q, sd, weeks, antraege, rechnreg, fin, allow, material, akten, dokumente, schirme, entscheidungen, papierkorbLesbar, drole, mitarbeiterId],
   );
 
   // Sélection clavier DÉRIVÉE : nouvelle requête → index 0 (aucun effet).
