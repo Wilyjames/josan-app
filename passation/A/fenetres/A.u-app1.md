@@ -1,4 +1,4 @@
-# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 14:45Z
+# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 15:00Z
 ## Rôle et fichiers dont je suis le seul auteur
 Fenêtre de A.chef-uniques (session_016ocQJbAK3xyVBTf2pLvKnF). Poste : src/legacy/App.jsx, par remplacements seuls (wc 22520).
 Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__tests__/t36/ (E1/E2 + _analyse.js + fixtures), src/__tests__/_quelle.js, src/modules/stammdaten/StammdatenSchirm.jsx, docs/t36/STAMMDATEN-AUS-APP-JSX.md.
@@ -20,6 +20,8 @@ Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__
 - Les 5 rouges de la tranche 1 sont aussi rouges sur la prod @ed7fbec01e : préexistants.
 - zero-nav @25bb519e03 : relu OK par chef-uniques-a, routé au 35 sous condition de la preuve sous piège (chef-preuves …tbzv). Bancs navigateur T36 (8) envoyés à chef-preuves (…71k8).
 - Prod = coord/train-ecrans-5 @ed7fbec01e.
+- 15:01Z : vt2609 voie (b2) (…irkq) : jeton App.jsx:314 RENDU (App.jsx inchangée) ; messung.js l.675/677 → @81cd443fc7 ; 16 lecteurs verts. RENDU 35 T36 @81cd443fc7 envoyé (…91h4, copies …qcbh/…dqq7), note kette.sh. JETON App.jsx : NON tenu.
+- Ensuite : T36 MaPlan, analyse en lecture seule ; feu vert et base demandés à chef-uniques (DEMANDE MaPlan).
 - 14:45Z : écart 2 = faute d'OUTIL (M2, prod+staging 0 contact), pas d'arrêt. Filtre étendu m2/filtre-nav-1112 @f020af9521 OBLIGATOIRE (scratchpad/filtre-nav.mjs) + filtre-large ; p068 et k4/duplikat écartés.
 - zero-nav : chef-preuves VERT 22/22 sous piège (…vhy0) → RENDU 35 envoyé (…28q2, copies M2/chef-uniques).
 - T36 : chef-preuves 38/38 N=0 (…2lr8). vt2609 voie (b) faite dans scratchpad/wd2 (NON committée) : vorkommen=5, vt2609 vert, MAIS 3 lecteurs rouges (m16-kette-wurzel ①, konf2-S45 ㉑, s21 ⑩ exigent l'import dans App.jsx). STOP posé (…b4xe) : b1 (lecteurs suivent l'écran) ou b2 (retour voie a, jeton rendu, reco). Jeton App.jsx:314 encore chez moi.
