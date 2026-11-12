@@ -112,8 +112,13 @@ describe("n°463 · la limite d'envoi est un fait, pas une panne", () => {
   it("⑦  la porte sépare les trois causes au lieu de rendre 400 pour tout", () => {
     expect(TUER).toMatch(/grund: "versand_limit".*?\}, 429\)/s);
     expect(TUER).toMatch(/grund: "konto_besteht".*?\}, 409\)/s);
-    expect(TUER, "et le reste garde son 400, avec son mot brut")
-      .toMatch(/grund: "unbekannt", roh \}, 400\)/);
+    // RÉÉCRITURE DÉCLARÉE (M2, 12.11, wagon zero-aus-02-edge / AUS-03) : le reste
+    // garde son 400 et son grund « unbekannt », mais le mot brut du service
+    // d'authentification ne sort PLUS vers le client (il va au journal serveur).
+    expect(TUER, "et le reste garde son 400, sans le mot brut")
+      .toMatch(/grund: "unbekannt" \}, 400\)/);
+    expect(TUER, "l'ancien renvoi du mot brut est interdit")
+      .not.toMatch(/grund: "unbekannt", roh \}/);
   });
 
   it("⑧  quand la porte a rédigé sa phrase, l'écran la garde", () => {
