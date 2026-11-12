@@ -802,7 +802,7 @@ const kv = {
     const gleicherRuf = clientRequestId
       && S.inventar.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf; if (alt && artikel._fp && artikel.qrNeu !== true && artikelLeseStandPruefen(alt, artikel._fp, felder) === "gleich") return alt;   /* PR-verw-c-01 / P024-05 (11.11, fin du fichier) : une fiche périmée est refusée */ if (alt && artikel.qrNeu === true) return qrNeuErzeugen(alt, artikel, S, rolle);   // K4-QR-NEU (fin du fichier)
-    if (alt) artikelFassungPruefen(alt, artikel); const neu = alt ? { ...alt, ...felder, ...artikelFassungWeiter(alt) } : { id: artikelIdMitEindeutigemCode(artikel, S.inventar, !!(_o.altbestand || _a.altbestand)), ...felder, clientRequestId, createdAt: new Date().toISOString() };   // r35 M1 : le code de l'étiquette est unique (fin du fichier)
+    if (alt) materialFassungPruefen(alt, artikel); const neu = alt ? { ...alt, ...felder, ...materialFassungWeiter(alt) } : { id: artikelIdMitEindeutigemCode(artikel, S.inventar, !!(_o.altbestand || _a.altbestand)), ...felder, clientRequestId, createdAt: new Date().toISOString() };   // r35 M1 : le code de l'étiquette est unique (fin du fichier)
     await sSet(MATERIAL_KEY, {
       ...S, ...(alt ? preisEinfrieren(S, alt, neu.preis) : {}),   // AUDIT-KOSTEN K05 (fin du fichier)
       inventar: alt ? S.inventar.map((a) => (a.id === neu.id ? neu : a)) : [...S.inventar, neu],
@@ -840,7 +840,7 @@ const kv = {
     const fehler = inventarZahlFehler(feld, wert);
     if (fehler) throw new Error(fehler);
     const wertNum = feld === "mindest" ? zahl(wert) : (zahl(wert) ?? 0);
-    const neu = { ...alt, [feld]: wertNum, ...artikelFassungWeiter(alt) };   // PR-verw-c-01 : l'édition rapide avance aussi la version (fin du fichier)
+    const neu = { ...alt, [feld]: wertNum, ...materialFassungWeiter(alt) };   // PR-verw-c-01 : l'édition rapide avance aussi la version (fin du fichier)
     await sSet(MATERIAL_KEY, { ...S, ...(feld === "preis" ? preisEinfrieren(S, alt, neu.preis) : {}), inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });   // AUDIT-KOSTEN K05 (fin du fichier)
     // S43 (KONF2) : la porte discrète juge le MÊME nombre que le formulaire et
     // que les deux portes de mouvement — le disponible, jamais le patrimoine.
@@ -3474,10 +3474,10 @@ function materialFassungAn() {
   try { const k = verwCKarte(); return !!k && k[MATERIAL_FASSUNG] === "ein"; } catch { return false; }
 }
 const fassungVon = (x) => { const v = Number(x && x.fassung); return Number.isFinite(v) && v > 0 ? v : 0; };
-function artikelFassungPruefen(alt, artikel) {
+function materialFassungPruefen(alt, artikel) {
   if (!materialFassungAn() || !artikel || artikel._fp !== undefined) return;
   if (fassungVon(artikel) !== fassungVon(alt)) throw new Error(ARTIKEL_VERALTET);
 }
-function artikelFassungWeiter(alt) {
+function materialFassungWeiter(alt) {
   return materialFassungAn() ? { fassung: fassungVon(alt) + 1 } : {};
 }
