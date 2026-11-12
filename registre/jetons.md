@@ -179,3 +179,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 07:56Z A : numéros attribués (travail/NUMEROS.md) ; conf2 débloqué (scénario a, AD-5 au 34) ; A.chef-lib : 4 fenêtres de plus ; relance M2 passation.
 - 07:58Z A : AUDIT RÈGLES (215 branches du jour) — infraction : M2.chef-profils-2 commite avec Co-Authored-By + identifiant de modèle (84b60b0cf1, a11d41c6e4) → arrêt exigé, branches à refaire propres. Vieilles signatures (10-11.11) listées. Reste propre : wc, migrations posées, ORAKEL/BEWEIS, main.
 - 08:02Z A : HOTFIX PROPRIÉTAIRE H-CSS-POSTFACH (Baustellen-Postfach téléphone trop grossier, débordement des contacts) → M3.chef-css, express. Pas une régression des trains 33/33a/33b (vérifié).
+- 08:04Z A : T21 402100 OUI (A.mig), interrupteur planung:woche_archivieren='an'. SMART 420100/420200 OUI ; numéros 420300/420400 + réserve SMART attribués. 4299xx non relues restent hors 34.

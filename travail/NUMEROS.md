@@ -11,3 +11,8 @@
 | 20261112402110 → 402190 | A.chef-lib | réserve A.chef-lib : 402110 T37 · 402120 T20 · 402130 T44 · 402140 T40 · 402150 T41 (un par ligne ; la suite dans l'ordre) |
 | 20261112431100 → 431190 | M2 | réserve M2 (hors SMART, qui a déjà les siens) |
 | 20261112432100 → 432190 | M3 | réserve M3 |
+| 20261112420100 | M2.smart-f2 (SMART CH3) | smart_konto_ablage — OUI A.mig |
+| 20261112420200 | M2.smart-f2 (SMART CH6) | audit_probe_ablage — OUI A.mig |
+| 20261112420300 | M2.smart-f2 (SMART CH4) | attribué par A 08:45Z |
+| 20261112420400 | M2.smart-f2 (SMART CH12) | attribué par A 08:45Z |
+| 20261112420500 → 420990 | M2 SMART | réserve SMART (à prendre dans l'ordre et à inscrire ici) |
