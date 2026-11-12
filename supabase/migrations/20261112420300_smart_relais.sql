@@ -42,14 +42,14 @@ grant execute on function public.smart_staffelstab_lage_an() to authenticated, s
 
 create table if not exists public.smart_relais (
   id                 text        not null check (char_length(id) between 1 and 200),
-  von_konto          uuid        not null references public.profiles (id),
+  von_konto          uuid        not null references public.profiles (id) on delete cascade,   -- remarque A.mig (08:00Z) : donnée personnelle
   von_profil         text        not null,
   an_profil          text        not null,
   frage              text        not null check (char_length(frage) between 1 and 2000),
   angelegt_am        timestamptz not null default now(),
   antwort            text        check (antwort is null or char_length(antwort) between 1 and 2000),
   beantwortet_am     timestamptz,
-  beantwortet_von    uuid        references public.profiles (id),
+  beantwortet_von    uuid        references public.profiles (id) on delete set null,
   primary key (id, von_konto)
 );
 create index if not exists smart_relais_offen_an on public.smart_relais (an_profil) where beantwortet_am is null;
