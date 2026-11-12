@@ -401,3 +401,195 @@ Tableau de synthèse (chantier → fenêtre → part tierce) :
 ## 4. RESTE NON FAIT DE L'APP (hors Smart)
 
 Rempli par M2.chef-preuves (fichier séparé)
+
+---
+
+## 5. JOSAN ASSISTANT — nouvelle dimension
+
+Ordre du propriétaire (12.11) : emmener le Josan Assistant dans une « nouvelle dimension ». M2 le développe de bout en bout, dans le cadre SMART. Code lu sur `origin/coord/train-ecrans-5` (prod 33a, `bcf6e6d236`). Lecture seule.
+
+### 5.0 Constats de A, vérifiés
+
+| Constat | Vérifié | Précision |
+|---|---|---|
+| Manuels cités en français (`src/lib/assistent/handbuchIndex.js:15-16`, `handbuch.js:18-24`) | **oui, en partie** | 35 manuels, 784 sections. **17 manuels sont en français** (« Notice d'utilisation » ×16, « Notice générale »), **546 sections**. Mais 18 sont en allemand : `mitarbeiter-de` (« Handbuch ») **et les 17 « Unterweisung … »** du 12.09, soit 238 sections. Le problème réel : l'assistant ne préfère pas l'allemand ; une question allemande peut tomber sur « Index par tâche » ou « Prise en main ». |
+| `auditKennzahlen` sans écran (`src/lib/audit/kennzahlen.js:130`) | **oui** | aucun importeur hors du fichier (hors bancs). |
+| Matrice des responsabilités sans lecteur (`src/lib/zustaendigkeit.js:117`) | **oui** | `zustaendigkeitLesen` n'a aucun importeur ; seul `src/lib/audit/db-anforderungen.js:111,227` nomme la clé `zustaendigkeit` comme source attendue. |
+| ArbZG refuse en logique mais n'est appelé nulle part (`src/lib/arbzg.js:482`, `:580`) | **oui** | `arbzgPruefung` et `arbzgAusnahme` : aucun importeur hors du fichier. |
+| `src/modules/smart/tagesvers.js` et `src/modules/ma/maVers.js` sans importeur | **oui** | seuls leurs bancs les importent (`src/modules/smart/__tests__/tagesvers.test.js:2`, `src/modules/ma/__tests__/maVers.test.js:2`) ; le mot « maVers » dans `src/lib/lohn.js` n'est pas un import. |
+| CH13 : `src/lib/ki.js:1-25` | **chemin corrigé** | le fichier est `src/modules/assistent/ki.js:1-25` (`KI_FUNKTION = "assistent-ki"`, pseudonymisation par `src/lib/ki/pseudonym.js`) ; importé par `src/legacy/App.jsx:236` (`kiUmschreiben`), `AssistentFrage.jsx`, `kiFluss.js`. Tension avec V5 §15 réponse 4 (« aucun modèle ») : **décision du propriétaire**, voir CH13. |
+
+### 5.a Ce que l'assistant sait faire AUJOURD'HUI, par profil
+
+Rôles : `src/lib/roles.js:7` (`ROLLEN_DEF`, 14 rôles de bureau : chefin, teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, verwaltung, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm) + `master` (`roles.js:1028`) + le Mitarbeiter = 16 profils.
+
+**Commun aux profils de bureau (15)**
+- Bouton Josan sur chaque écran avec compteur : `src/legacy/App.jsx:6155` (`JosanKnopf zahl={hier} beruf={assistentBeruf(drole)}`), tiroir qui ouvre `AssistentFrage` : `App.jsx:6164`.
+- Écran « assistent » plein : `App.jsx:5969`.
+- Bande Josan (beifahrer) en bas de l'écran : `App.jsx:5725`.
+- Questions sur les faits : `src/lib/assistent/faktenraum.js:1064` (`FRAGEN`), chaque réponse filtrée par le droit du profil (`faktenraum.js:1239`, `:1268`, `def.darf(kontext)`) ; refus motivés `REFUS` (`:352`) ; six langues (`:65`).
+- Ordres en phrase : `auftragAusSatz.js`, catalogue `auftragKatalog.js:36-49` (trois portes seulement : SENDE, LOG, GEH_ZU), exécution avec retour arrière `auftragLauf.js` (importé par `AssistentFrage.jsx:42`).
+- Relais à un collègue : `staffelstab.js` (`AssistentFrage.jsx:41`).
+- Manuels : `handbuch.js` + `handbuchIndex.js` (35 manuels, 784 sections, 546 en français).
+- Mémoire, avis, veilles : **seulement dans le navigateur** — `gedaechtnis.js:14-17` (`josan:assistent:verlauf`), `rueckmeldung.js:30-38` (avis « hilfreich / nicht »), `veille.js:61` (`josan:assistent:veilles`). Rien ne remonte au serveur, rien n'apprend.
+- Reformulation par modèle : `kiUmschreiben` (`App.jsx:236`) passé à chaque `AssistentFrage` ; éteint seulement par un 503 du serveur (`src/modules/assistent/ki.js:8-10`).
+
+**Einsatzleitung / Dispo** : en plus, un panneau « Frage an Josan » dans la Dispo avec exemples `tageslage`, `wer_kann`, `ln_vorbe…` (`App.jsx:11214`).
+
+**Mitarbeiter** : onglet Heute avec `AssistentFrage` et un seul exemple `was_fehlt` (`App.jsx:19984`) ; bouton sans compteur (`App.jsx:20076`, `zahl={null}`, voir CH2) ; bande MA (`App.jsx:19573`). Le vers du jour (`tagesvers.js`, `maVers.js`) est écrit mais pas monté.
+
+**Ce qui manque pour tous** : l'assistant **répond**, il **n'agit pas** (pas de Schicht, pas d'Antrag, pas de relance préparés), il **ne prévient pas** (les veilles restent locales, `auditKennzahlen` n'est lu par personne), il **ne dit pas d'où vient un chiffre** dans ses réponses (Herkunft existe à part, `App.jsx:236`), il **n'apprend pas** des refus, et il parle souvent **français** en citant les manuels.
+
+### 5.b Ce qu'il DOIT savoir faire (nouvelle dimension)
+
+1. **Répondre en allemand sur les vraies données du profil** : manuel allemand d'abord (Unterweisung du profil, puis `mitarbeiter-de`), français seulement en dernier recours et dit comme tel ; chiffres pris dans les données que le profil a le droit de lire.
+2. **Agir, toujours avec oui** : préparer une Schicht, un Antrag, une relance ; montrer le brouillon, attendre « Ja », écrire, garder le retour arrière. Jamais seul. Une Schicht passe par la porte ArbZG (`arbzg.js:482`) avant le oui.
+3. **Prévenir avant qu'on demande** : veilles et anomalies (`veille.js`, `anomalien.js`) et les chiffres d'audit (`kennzahlen.js:130`) parlent dans la bande et la Lage du bon profil.
+4. **Expliquer chaque chiffre** : toute réponse chiffrée porte « Woher? » (source, date, filtre), avec le lien Herkunft.
+5. **Apprendre des refus** : un « nein » ou « nicht hilfreich » est gardé côté serveur, par profil ; la proposition refusée trois fois descend, et le banc le prouve.
+6. **Relié aux 7 dimensions** :
+   - **Kompass** : chaque proposition d'action devient une ligne « wartet auf Ja » du Kompass ;
+   - **Ketten** : une relance ou un Antrag préparé peut lancer une Kette (CH7, CH8) ;
+   - **Radar** : les écarts ArbZG et `auditKennzahlen` deviennent des avertissements de l'assistant (CH6) ;
+   - **Zwilling** : une Schicht préparée est d'abord simulée (« simulé : n conflits ») (CH9) ;
+   - **Vorschau** : « was kommt diese Woche » répond depuis les échéances (`vorschauAblauf.js`) ;
+   - **Erfahrung** : la réponse cite la leçon liée (CH10) ;
+   - **Verbunden** : chaque réponse mène à l'objet (personne, Baustelle, véhicule) et à ses liens (CH5) ;
+   - **Responsabilité** : la relance va à la personne responsable selon `zustaendigkeit.js:117`.
+
+### 5.c Les étapes JA1 à JA9
+
+Règle des parts : `src/lib/**` = **jeton demandé à A** ; `src/legacy/App.jsx`, `src/styles.js`, `src/lib/roles.js` = **PATCH pour A.chef-uniques** ; `supabase/migrations` = **numéro à A.mig** ; le reste = M2. Chaque étape : fiche `docs/schalter/<nom>.md`, AUS par défaut.
+
+#### JA1 — Le banc « Josan × 16 profils » (mesure d'abord)
+- **But** : un banc qui pose, pour chacun des 16 profils, cinq questions types et compte : réponse en allemand, réponse chiffrée avec source, action proposée, avertissement spontané, refus appris.
+- **Profils** : les seize.
+- **Fichiers** : nouveau `src/__tests__/josan-mass/josan-16.test.js` (M2) ; lecture seule du reste.
+- **AUS** : aucun (banc).
+- **Fin** : le banc publie 5 chiffres sur 16 profils ; chaque JA fait monter au moins un chiffre.
+- **Banc** : lui-même ; rouge aujourd'hui sur « allemand d'abord 0/16 », « action préparée 0/16 », « Woher 0/16 ».
+- **Taille** : S. **Dépend de** : CH14 (même méthode).
+
+#### JA2 — Deutsch zuerst
+- **But** : une question allemande (ou un profil réglé en allemand) cite d'abord la Unterweisung du profil puis `mitarbeiter-de` ; un manuel français n'est cité qu'en dernier, avec la mention « nur auf Französisch vorhanden » ; titres de sections allemands dans la réponse.
+- **Profils** : les seize.
+- **Fichiers** : `src/lib/assistent/handbuch.js`, `handbuchIndex.js` (jeton demandé à A) ; `AssistentFrage.jsx` (M2, rendu de la mention).
+- **AUS** : `josan.deutsch_zuerst`.
+- **Fin** : sur 30 questions allemandes de banc, 0 citation d'un titre français quand une section allemande existe.
+- **Banc** : `src/lib/assistent/__tests__/handbuch-deutsch-zuerst.test.js`.
+- **Taille** : S. **Dépend de** : rien.
+
+#### JA3 — « Woher? » sur chaque chiffre
+- **But** : toute réponse du Faktenraum qui contient un nombre porte sa source (table, date, filtre) et le lien Herkunft.
+- **Profils** : les seize.
+- **Fichiers** : `src/lib/assistent/faktenraum.js`, `formulierung.js`, `src/lib/smart/herkunft.js` (jeton demandé à A) ; `AssistentFrage.jsx`, `src/modules/smart/components/Herkunft.jsx` (M2).
+- **AUS** : `josan.woher`.
+- **Fin** : 100 % des réponses chiffrées du banc ont un champ `herkunft` non vide.
+- **Banc** : `src/lib/assistent/__tests__/woher-jede-zahl.test.js`.
+- **Taille** : M. **Dépend de** : CH9 (Herkunft navigable) pour le lien, pas pour le champ.
+
+#### JA4 — Porte ArbZG sur le chemin d'écriture
+- **But** : toute Schicht écrite (par le plan ou par l'assistant) passe par `arbzgPruefung` ; refus clair en allemand, exception seulement par `arbzgAusnahme` avec motif et droit.
+- **Profils** : Einsatzleitung, PM, TL, Verwaltung, GF.
+- **Fichiers** : `src/lib/arbzg.js` (lecture), chemin d'écriture de la Schicht dans `src/lib/planung/*` (jeton demandé à A) ; montage dans `App.jsx` (PATCH pour A.chef-uniques).
+- **AUS** : `josan.arbzg_tor`.
+- **Fin** : sur le banc, une Schicht de 11 h ou sans repos de 11 h n'est pas écrite (0 écriture), avec exception motivée elle l'est.
+- **Banc** : `src/lib/planung/__tests__/arbzg-tor.test.js` (rouge aujourd'hui : la Schicht est écrite).
+- **Taille** : M. **Dépend de** : rien ; **préalable à JA5**.
+
+#### JA5 — Agir avec oui : Schicht, Antrag, Relance préparés
+- **But** : trois nouvelles portes dans le catalogue : `SCHICHT_VORBEREITEN`, `ANTRAG_VORBEREITEN`, `NACHFASSEN`. L'assistant montre le brouillon, la simulation Zwilling et la porte ArbZG, puis attend « Ja ». Rien n'est écrit sans oui ; retour arrière par `auftragLauf`.
+- **Profils** : Einsatzleitung, PM, TL, Verwaltung, LN-Management (Schicht, relance) ; Mitarbeiter (Antrag : Urlaub, Krank, Material).
+- **Fichiers** : `src/lib/assistent/auftragKatalog.js:36-49`, `auftragLauf.js`, `auftragAusSatz.js` (jeton demandé à A) ; `AuftragKarte.jsx`, `AssistentFrage.jsx` (M2) ; hôte MA `App.jsx:19984` (PATCH pour A.chef-uniques si props).
+- **AUS** : `josan.handeln`.
+- **Fin** : banc : chaque porte rend un brouillon « wartet auf Ja » ; 0 écriture sans oui ; 1 écriture et 1 retour arrière avec oui.
+- **Banc** : `src/lib/assistent/__tests__/handeln-mit-ja.test.js`.
+- **Taille** : L. **Dépend de** : JA4, CH3 (livre des ordres serveur), CH7 (Kompass), CH9 (simulation).
+
+#### JA6 — La relance va au responsable
+- **But** : lire la matrice `zustaendigkeitLesen` pour savoir à qui va une relance ou un relais ; « niemand zuständig » est dit comme un manque.
+- **Profils** : les quinze de bureau.
+- **Fichiers** : `src/lib/zustaendigkeit.js:117` (lecture), `src/lib/assistent/staffelstab.js` (jeton demandé à A) ; `Lage.jsx` (M2).
+- **AUS** : `josan.zustaendig`.
+- **Fin** : sur le banc, 100 % des relances ont un destinataire tiré de la matrice ou la mention « niemand zuständig ».
+- **Banc** : `src/lib/assistent/__tests__/nachfassen-zustaendig.test.js`.
+- **Taille** : S. **Dépend de** : CH4 (relais visible).
+
+#### JA7 — Prévenir avant qu'on demande
+- **But** : veilles et anomalies (`veille.js`, `anomalien.js`), `auditKennzahlen` (`kennzahlen.js:130`) et les écarts ArbZG deviennent des phrases de la bande et de la Lage du profil qui doit agir, avec « Woher? ».
+- **Profils** : GF, QM, TL, Einsatzleitung, Lohn, Verwaltung, Statistiker.
+- **Fichiers** : `src/lib/assistent/veille.js`, `anomalien.js`, `src/lib/audit/kennzahlen.js`, `src/lib/smart/beifahrer.js` (jeton demandé à A) ; `Lage.jsx`, `JosanBand.jsx` (M2).
+- **AUS** : `josan.vorwarnen`.
+- **Fin** : sur le banc, chaque anomalie de banc donne exactement une phrase chez le bon profil ; `auditKennzahlen` lu par au moins 1 écran (0 aujourd'hui).
+- **Banc** : `src/modules/smart/__tests__/josan-vorwarnen.test.js`.
+- **Taille** : M. **Dépend de** : CH1 (bande à sept voix), CH6 (Radar vivant).
+
+#### JA8 — Apprendre des refus
+- **But** : les avis et les « nein » (`rueckmeldung.js:30-38`, aujourd'hui dans le navigateur) sont gardés côté serveur par compte et profil ; une proposition refusée trois fois descend dans l'ordre ; le profil voit « weniger davon, weil du 3× nein gesagt hast » et peut annuler.
+- **Profils** : les seize.
+- **Fichiers** : migration `state:josan-rueckmeldung` (numéro à A.mig) ; `src/lib/assistent/rueckmeldung.js`, `gedaechtnis.js` (jeton demandé à A) ; `RueckmeldungLeiste.jsx` (M2).
+- **AUS** : `josan.lernen`.
+- **Fin** : banc : 3 refus → rang qui descend ; lu sur deux appareils ; 0 fuite entre comptes.
+- **Banc** : `src/__tests__/smart-srv/josan-rueckmeldung-pglite.test.js`.
+- **Taille** : M. **Dépend de** : CH3 (même modèle de stockage serveur).
+
+#### JA9 — Le Mitarbeiter a son Josan complet
+- **But** : l'onglet Heute du MA reçoit plus que `was_fehlt` : « meine Schicht », « mein Antrag », « was kommt » ; le vers du jour (`tagesvers.js`, `maVers.js`, écrits et testés) est monté ; le bouton porte un compteur (avec CH2).
+- **Profils** : Mitarbeiter.
+- **Fichiers** : `src/modules/smart/tagesvers.js`, `src/modules/ma/maVers.js`, `HeuteReiter.jsx` (M2) ; `App.jsx:19984`, `:20076` (PATCH pour A.chef-uniques).
+- **AUS** : `josan.ma_heute`.
+- **Fin** : Heute du MA rend 4 exemples et le vers du jour ; `tagesvers.js` et `maVers.js` ont un importeur hors banc.
+- **Banc** : `src/modules/assistent/__tests__/ma-heute-josan.test.jsx`.
+- **Taille** : S. **Dépend de** : CH2.
+
+### 5.d Fenêtre M2 : recommandation **F5 Josan Assistant**
+
+Une 5e fenêtre est plus juste : les neuf étapes forment une seule chaîne (mesurer → parler allemand → expliquer → porte légale → agir → bon destinataire → prévenir → apprendre), touchent surtout `src/lib/assistent` et `src/modules/assistent`, et chargeraient trop F1 (déjà CH14, CH2, CH11, CH1, CH13). CH13 reste dans F1 mais **sa décision bloque JA3 et JA5 seulement si le propriétaire garde le modèle** (alors chaque phrase préparée passe aussi par la pseudonymisation).
+
+#### Fenêtre M2-F5 — Josan Assistant (Assistent + liens vers les 6 autres dimensions)
+
+| Ordre | Étape | Fichiers (et part tierce) | AUS | Banc | Fin | Dépend | Taille |
+|---|---|---|---|---|---|---|---|
+| 1 | JA1 banc 16 profils | `josan-16.test.js` | — | lui-même | 5 chiffres × 16 | CH14 | S |
+| 2 | JA2 Deutsch zuerst | `handbuch.js`, `handbuchIndex.js` (jeton demandé à A) ; `AssistentFrage.jsx` | `josan.deutsch_zuerst` | `handbuch-deutsch-zuerst.test.js` | 0 titre FR si DE existe | — | S |
+| 3 | JA9 MA complet | `tagesvers.js`, `maVers.js`, `HeuteReiter.jsx` ; `App.jsx:19984`, `:20076` (PATCH pour A.chef-uniques) | `josan.ma_heute` | `ma-heute-josan.test.jsx` | 4 exemples + vers | CH2 | S |
+| 4 | JA3 Woher | `faktenraum.js`, `formulierung.js`, `herkunft.js` (jeton demandé à A) ; `Herkunft.jsx` | `josan.woher` | `woher-jede-zahl.test.js` | 100 % chiffres sourcés | CH9 (lien) | M |
+| 5 | JA4 porte ArbZG | `arbzg.js`, `planung/*` (jeton demandé à A) ; `App.jsx` (PATCH pour A.chef-uniques) | `josan.arbzg_tor` | `arbzg-tor.test.js` | 0 Schicht illégale écrite | — | M |
+| 6 | JA6 responsable | `zustaendigkeit.js`, `staffelstab.js` (jeton demandé à A) ; `Lage.jsx` | `josan.zustaendig` | `nachfassen-zustaendig.test.js` | 100 % destinataires | CH4 | S |
+| 7 | JA7 prévenir | `veille.js`, `anomalien.js`, `kennzahlen.js`, `beifahrer.js` (jeton demandé à A) ; `Lage.jsx`, `JosanBand.jsx` | `josan.vorwarnen` | `josan-vorwarnen.test.js` | 1 phrase par anomalie, Kennzahlen lues | CH1, CH6 | M |
+| 8 | JA8 apprendre | migration `state:josan-rueckmeldung` (numéro à A.mig) ; `rueckmeldung.js`, `gedaechtnis.js` (jeton demandé à A) ; `RueckmeldungLeiste.jsx` | `josan.lernen` | `josan-rueckmeldung-pglite.test.js` | rang qui descend, 0 fuite | CH3 | M |
+| 9 | JA5 agir avec oui | `auftragKatalog.js`, `auftragLauf.js`, `auftragAusSatz.js` (jeton demandé à A) ; `AuftragKarte.jsx`, `AssistentFrage.jsx` | `josan.handeln` | `handeln-mit-ja.test.js` | 0 écriture sans oui | JA4, CH3, CH7, CH9 | L |
+
+Départ : F5 part avec F1 et F2 (JA1, JA2, JA9 sans attente) ; JA4 en parallèle ; JA6 après CH4, JA7 après CH1 + CH6, JA8 après CH3 ; JA5 en dernier, après F3 (CH7, CH9).
+
+---
+
+## 6. LIGNES travail/FILE.md (SMART-*)
+
+Format de `travail/FILE.md` (`origin/coord/bus-1111`) : `| id | compte | prio | état | prérequis | concept |` (la 5e colonne s'appelle « prérequis » dans le fichier). À coller sous la ligne `SMART-*`.
+
+```
+| SMART-CH01 | M2 | haute | PRIS par M2.smart-f1 | CH6, CH8 pour l'enrichir | docs/PLAN-SMART-1112.md §2 CH1 — la bande parle les sept dimensions (smart.band_sieben) |
+| SMART-CH02 | M2 | haute | PRIS par M2.smart-f1 | — | docs/PLAN-SMART-1112.md §2 CH2 — pastille et bande du Mitarbeiter (smart.ma_pastille) |
+| SMART-CH03 | M2 | haute | PRIS par M2.smart-f2 | n° migration A.mig | docs/PLAN-SMART-1112.md §2 CH3 — livre des ordres et reports côté serveur (smart.auftragsbuch_server) |
+| SMART-CH04 | M2 | haute | PRIS par M2.smart-f2 | SMART-CH03 | docs/PLAN-SMART-1112.md §2 CH4 — relais visible dans la Lage (smart.staffelstab_lage) |
+| SMART-CH05 | M2 | haute | PRIS par M2.smart-f4 | — | docs/PLAN-SMART-1112.md §2 CH5 — Verbunden sur les huit objets (smart.verbunden_alle) |
+| SMART-CH06 | M2 | haute | PRIS par M2.smart-f2 | n° migration A.mig | docs/PLAN-SMART-1112.md §2 CH6 — le Radar devient une dimension vivante (smart.radar_lage) |
+| SMART-CH07 | M2 | haute | PRIS par M2.smart-f3 | — | docs/PLAN-SMART-1112.md §2 CH7 — étapes des Ketten → tâches du Kompass (smart.kette_kompass) |
+| SMART-CH08 | M2 | haute | PRIS par M2.smart-f3 | SMART-CH07 | docs/PLAN-SMART-1112.md §2 CH8 — une échéance propose sa chaîne (smart.vorschau_kette) |
+| SMART-CH09 | M2 | haute | PRIS par M2.smart-f3 | SMART-CH07 | docs/PLAN-SMART-1112.md §2 CH9 — Zwilling depuis le plan, « Was wäre, wenn » (smart.zwilling_woche) |
+| SMART-CH10 | M2 | haute | PRIS par M2.smart-f4 | SMART-CH05, SMART-CH07 | docs/PLAN-SMART-1112.md §2 CH10 — l'Erfahrung reliée partout (smart.erfahrung_verbunden) |
+| SMART-CH11 | M2 | haute | PRIS par M2.smart-f1 | — | docs/PLAN-SMART-1112.md §2 CH11 — le matin et le soir pour chaque profil (smart.morgen_abend) |
+| SMART-CH12 | M2 | haute | PRIS par M2.smart-f2 | SMART-CH03, n° migration A.mig | docs/PLAN-SMART-1112.md §2 CH12 — ordres permanents serveur, bilan protégé (smart.dauerauftrag_server) |
+| SMART-CH13 | M2 | haute | PRIS par M2.smart-f1 | décision du propriétaire | docs/PLAN-SMART-1112.md §2 CH13 — frontière des données, modèle oui/non (smart.ki) |
+| SMART-CH14 | M2 | haute | PRIS par M2.smart-f1 | — | docs/PLAN-SMART-1112.md §2 CH14 — « on ressent le SMART » devient un chiffre (banc) |
+| SMART-JA01 | M2 | haute | LIBRE | SMART-CH14 | docs/PLAN-SMART-1112.md §5 JA1 — banc Josan × 16 profils (F5) |
+| SMART-JA02 | M2 | haute | LIBRE | jeton src/lib (A) | docs/PLAN-SMART-1112.md §5 JA2 — Deutsch zuerst dans les manuels (josan.deutsch_zuerst, F5) |
+| SMART-JA03 | M2 | haute | LIBRE | jeton src/lib (A) ; SMART-CH09 pour le lien | docs/PLAN-SMART-1112.md §5 JA3 — « Woher? » sur chaque chiffre (josan.woher, F5) |
+| SMART-JA04 | M2 | haute | LIBRE | jeton src/lib (A) ; PATCH A.chef-uniques | docs/PLAN-SMART-1112.md §5 JA4 — porte ArbZG sur le chemin d'écriture (josan.arbzg_tor, F5) |
+| SMART-JA05 | M2 | haute | LIBRE | SMART-JA04, SMART-CH03, SMART-CH07, SMART-CH09 | docs/PLAN-SMART-1112.md §5 JA5 — agir avec oui : Schicht, Antrag, relance (josan.handeln, F5) |
+| SMART-JA06 | M2 | normale | LIBRE | SMART-CH04 | docs/PLAN-SMART-1112.md §5 JA6 — la relance va au responsable (josan.zustaendig, F5) |
+| SMART-JA07 | M2 | haute | LIBRE | SMART-CH01, SMART-CH06 | docs/PLAN-SMART-1112.md §5 JA7 — prévenir avant qu'on demande (josan.vorwarnen, F5) |
+| SMART-JA08 | M2 | normale | LIBRE | SMART-CH03, n° migration A.mig | docs/PLAN-SMART-1112.md §5 JA8 — apprendre des refus, côté serveur (josan.lernen, F5) |
+| SMART-JA09 | M2 | normale | LIBRE | SMART-CH02 ; PATCH A.chef-uniques | docs/PLAN-SMART-1112.md §5 JA9 — le Mitarbeiter a son Josan complet (josan.ma_heute, F5) |
+```
