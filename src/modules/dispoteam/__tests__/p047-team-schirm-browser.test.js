@@ -46,7 +46,8 @@ import { execSync } from "node:child_process";
 const ROOT = process.cwd();
 const DIST = path.join(os.tmpdir(), "dispoteam-p047-team-dist");
 const FAKE = "https://bank.supabase.co";
-const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
+// 12.11.2026 (M1.ba-02) : plus jamais le Chromium COMPLET (39 sorties vers Google sous le piège
+// de M2) — seul le headless-shell par défaut de Playwright ; la garde @6dfaaf9adb (setupFiles) l'enveloppe.
 let browser = null, server = null, db = null, KONTEN = null, PASSWORT = null, PgRest = null, APP = "", grund = "";
 
 async function bauen() {
@@ -111,7 +112,6 @@ async function kvSetzen(key, wert) {
 }
 
 beforeAll(async () => {
-  if (!CHROME) { grund = "kein Chromium im Container"; return; }
   await bauen();
   ({ KONTEN, PASSWORT } = await import("../../../../scripts/r33/boot-bank/welt.mjs"));
   ({ PgRest } = await import("../../../../scripts/r33/boot-bank/pgrest.mjs"));
@@ -128,7 +128,7 @@ beforeAll(async () => {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   APP = `http://bank.staging.localhost:${server.address().port}/`;
   const { chromium } = await import("playwright");
-  browser = await chromium.launch({ executablePath: CHROME, args: ["--headless", "--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
+  browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 }, 300000);
 
 afterAll(async () => { if (browser) await browser.close(); if (server) server.close(); if (db) await db.close().catch(() => {}); });
