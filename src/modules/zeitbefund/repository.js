@@ -134,7 +134,7 @@ const invalidiere = () => {
 };
 
 const jetztIso = () => new Date().toISOString();
-const monatVon = (tag) => String(tag || "").slice(0, 7);
+const monatVon = (tag) => String(tag || "").slice(0, 7);   const geraetOffline = () => { try { return typeof navigator !== "undefined" && navigator.onLine === false; } catch { return false; } };   // M1.ba-01 : l APPAREIL se dit hors ligne (pas une panne du serveur)
 
 // ------------------------------------------------------------
 //  LA GARDE DU MOIS CLOS, POUR TOUTES LES PORTES.
@@ -147,11 +147,11 @@ const monatVon = (tag) => String(tag || "").slice(0, 7);
 async function abschlussKontext({ tag, rolle, grund, betrifftGeld = true } = {}) {
   const t = String(tag || "").slice(0, 10);
   const monat = monatVon(t);
-  if (!/^\d{4}-\d{2}$/.test(monat)) return null;
-  let geschlossen, unlesbar = false;
-  try { geschlossen = await abschlussRepository.istGeschlossen(monat); }
+  if (!/^\d{4}-\d{2}$/.test(monat)) return null; const laufend = heuteIso().slice(0, 7); if (monat > laufend) return null;   // M1.ba-01 (11.11, BLOQUANT TERRAIN « pointer hors ligne ») : un mois FUTUR ne se ferme jamais (abschluss/repository.js Q15 `zukunftFehler`) — rien à lire
+  let geschlossen, unlesbar = false, gelesen = false;
+  try { geschlossen = await abschlussRepository.istGeschlossen(monat); gelesen = true; }
   catch { unlesbar = true; }   // H3 · 06.11.2026, décision (b) : magasin illisible → la règle du mois CLOS, et le refus le dit (abschluss/monatUnlesbar.js)
-  if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen(); if (!geschlossen && !unlesbar) return null;
+  if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen() && !(gelesen && monat === laufend && geraetOffline()); if (!geschlossen && !unlesbar) return null;   // M1.ba-01 : le mois EN COURS, appareil HORS LIGNE, dernière valeur connue « pas clos » → la saisie part en file (le Mitarbeiter pointe dans le tunnel) ; mois passé, ou lecture tombée appareil EN LIGNE : H3 inchangé — banc __tests__/ba01-ist-offline-laufender-monat.test.js
   const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))
     .toISOString().slice(0, 10);
   return alsGeschlossenUnlesbar(unlesbar, korrekturPruefen({ rolle: clean(rolle).toLowerCase(), grund: clean(grund),
