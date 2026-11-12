@@ -34,3 +34,14 @@ Aucune migration n'allume un interrupteur. Aucun GRANT ni policy existante n'est
 | 429400 Beleg-Geldfelder | OUI | appel greffé après l'exception Kraftstoff/Lohn et la lecture alt/neu ; en AUS, retour en 1re ligne ; restreint MA seul |
 | 429410 MA doppel lesen | OUI | élargissement de lecture MA, derrière AUS ; champs nominatifs exclus |
 | 429420 R-F2 archiv | OUI | AUS ; 3 parties seulement ; **un seul des deux, 418400 ou 429420** |
+| 429500 lesbar ohne else | OUI | AUS : l'urteil rend null, le coalesce retombe sur le true d'aujourd'hui ; ACL de lesbar inchangée. Remarque : une lecture d'app_config de plus par ligne qui atteint le « else » (coût, pas droit) |
+| 429530 lohn_ma_uuid | OUI | AUS : le filtre vaut vrai, résultat mot pour mot ; EIN change le pont maId→fiche (paie) : derrière AUS, conforme au §5 |
+| 429700 AD-5 stellvertretend | OUI | 4 policies RESTRICTIVE, true en AUS ; authorize et ist_eigener_name exécutables par authenticated |
+| 429810 nachweis mois clos | OUI | en AUS, return new en 1re ligne |
+| 429820 listes mois clos | OUI | en AUS, return new ; remarque : buero_kv_monat_geschlossen et lohnmonat_geschlossen_ab sont exécutables par authenticated (statut de clôture seul, sans montant, même classe que lohnmonat_geschlossen) |
+| 429850 E8 antraege form | OUI | en AUS, return new en 1re ligne ; il ne juge que la forme |
+| 429880 G38 une fiche un compte | OUI | AUS muet (trigger et greffe) ; ACL de profil_akte_belegt inchangée (déjà fermée) |
+| 429944 clé d'abord | OUI | AUS : not false, résultat de prod ; lohnmonat_geschlossen appelée comme authenticated : passe |
+| 431000 team_buendel_lesen | OUI | INVOKER, liste fermée de portes de lecture : aucun droit nouveau |
+
+**Bilan de la file du 34 (22 fichiers).** 20 OUI. 2 NON : 429430 (paie sans AUS) et 418400 (sans AUS, doublon de 429420 ; un seul des deux entre). 429310 est déjà en prod. À refaire sur les hashes du FIGÉ du 34.
