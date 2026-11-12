@@ -244,3 +244,14 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
 - 12:27Z : RENDU conf2 pour le train 35 → A.chef-train …ahfo, copie M2 …i5s0 (tête @95ccb58dee, md5 7a6c55ea…). ba-02 libre.
 - 13:10Z : conf2 fusionnée sur la prod @ed7fbec01e → tête @644bf47bd8, md5 418430 inchangé ; 287 fichiers sous le piège, N=0, 4707 verts, 2 rouges déjà connus. RENDU A.chef-train …ig0v, M2 …ul62.
 - 13:17Z : NOUVEAU LOT it.fails C, 1re moitié (M2, 13:00Z). Branche m1/ba-02-itfails-c1-1112 sur @ed7fbec01e. PLAN envoyé (M1 …pild, M2 …bo89, A.mig …34zy) : 5 cas sur 11 déjà corrigés en prod (ln-03 par 421930 ; dat-01/02/03 par 421300 derrière interrupteur ; dat-05 par 421970/980) ; 3 migrations neuves (418540 dat-04, 418550 ln-04 ±ln-02, 418560 ln-07) ; décisions attendues : dat-03, dat-05, ln-02, ln-05, ln-07. J'attends le OUI.
+### it.fails C, 1re moitié (12.11 13:18–13:35Z), branche m1/ba-02-itfails-c1-1112 @dcb7d1ddac
+- OUI de M1 sur le plan. Périmètre (M1 13:19Z) : dat-01 à dat-05, ln-02, 03, 04, 05, 07, 09, 09bis, 10.
+- Tests seuls, rouges sans leur migration en prod, verts avec ; sous le piège, N=0 :
+  · ln-03 (421930) ;
+  · dat-01, dat-02, dat-03 (421300 sous chantier:spiegel_fest) ; dat-03 a son attendu aligné sur 421300 ;
+  · ln-09, ln-09bis (421800 sous sakra:schreiben_fest) et ln-10 (421300).
+- 418550 ln-04 : migration neuve, greffe des 6 RPC ln_* sur un LN existant, ancienne clé consultée. md5 665f6dea7d17ec24b6b37d86a1cc6028. Banc neuf 9/9 (7 rouges sans le fichier). Voisins 37 fichiers, 374 verts. En relecture chez A.mig (…gmgc).
+- 418540 dat-04 : en attente d'A.mig (…iwno). stammdaten.write n'existe pas ; je propose mitarbeiter.write.
+- ln-05 : la preuve que le miroir est mort est IMPOSSIBLE (drapeau localStorage par appareil, prod illisible). Rien écrit ; renvoyé à M1.
+- dat-05 : diagnostic envoyé (…rzkb). Le banc éteint le déclencheur 421970 (roh = replica), et « = any(segmente) » croît avec le blob (5,9 → 101,8 ms pour 240 appels). Correctif à numéroter.
+- ln-02 et ln-07 : décisions du propriétaire, demandées par M1 à M2. Rien écrit.
