@@ -38,6 +38,13 @@ export const TEIL = 8 * 1024 * 1024;        // une partie multipart (R2 : ≥ 5 
 export const FRISCH = 15 * 60 * 1000;
 // le PLAN mesure sa propre durée (manifeste : plan_ms) ; au-delà, alarme T18_PLAN_LANG (décision M2 15:16Z)
 export const PLAN_LANG = 3 * 60 * 1000;
+// avis chef-serveur-2 (relayé par M2 15:44Z), sans renuméroter 401820 :
+// · le md5 du plan agrège UNE table entière en une seule valeur (limite Postgres : 1 Go par valeur) →
+//   alarme T18_TABELLE_GROSS au-delà de 256 Mo par table (prod : app_state 70,8 Mo) ;
+// · la transaction REPEATABLE READ retient le VACUUM tant qu'elle vit (plan + tranches + envoi R2) →
+//   sa durée est mesurée (tx_ms au manifeste) ; alarme T18_TX_LANG au-delà de 10 min.
+export const TABELLE_GROSS = 256 * 1024 * 1024;
+export const TX_LANG = 10 * 60 * 1000;
 
 /** Les noms d'un jour (v3) : manifeste et préfixe des données, pour la quotidienne et la mensuelle. */
 export function schluessel3Fuer(tag) {
@@ -83,7 +90,7 @@ async function manifestLegen(fach, schluessel, m) {
 }
 
 /** ④ : le plan et les tranches dans UNE transaction, segments chiffrés, multipart. Rend le manifeste. */
-async function exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix, grenze, warnung, planLang, scheibe, teil, frisch, uhr }) {
+async function exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix, grenze, warnung, planLang, tabelleGross, txLang, scheibe, teil, frisch, uhr }) {
   const lauf = laufErzeugen();
   const daten = `${praefix}.${lauf}.daten`;
   return transaktion(async (q) => {
@@ -97,6 +104,7 @@ async function exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix, gr
     if (zuGross.length) throw new Error(`T18: Zeile > Grenze ${grenze} in ${zuGross.map((t) => t.tabelle).join(", ")} — nichts gesendet`);
     const warnungen = plan.tabellen.filter((t) => Number(t.groesste) > warnung).map((t) => ({ tabelle: t.tabelle, groesste: Number(t.groesste) }));
     if (planMs > planLang) warnungen.push({ art: "T18_PLAN_LANG", plan_ms: planMs });
+    for (const t of plan.tabellen) if (Number(t.bytes) > tabelleGross) warnungen.push({ art: "T18_TABELLE_GROSS", tabelle: t.tabelle, bytes: Number(t.bytes) });
     const { aes, umschlag } = await umschlagErzeugen(oeffentlichJwk);
     const segmente = [];
     let von = 0;
@@ -123,8 +131,10 @@ async function exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix, gr
     };
     laufen.teil = teil;
     const teile = await hochladen(fach, daten, laufen);
+    const txMs = uhr() - t0;                       // le plan ouvre la transaction : t0 ≈ son début
+    if (txMs > txLang) warnungen.push({ art: "T18_TX_LANG", tx_ms: txMs });
     return {
-      m: { format: FORMAT3, lauf, tag, erstellt_am: plan.erstellt_am, schema: plan.schema, umschlag, daten, daten_bytes: von, teil, plan_ms: planMs, warnungen, segmente },
+      m: { format: FORMAT3, lauf, tag, erstellt_am: plan.erstellt_am, schema: plan.schema, umschlag, daten, daten_bytes: von, teil, plan_ms: planMs, tx_ms: txMs, warnungen, segmente },
       teile,
       tabellen: plan.tabellen.length,
       zeilen: plan.tabellen.reduce((s, t) => s + Number(t.anzahl), 0),
@@ -144,7 +154,7 @@ async function kopieren(fach, m, ziel, teil) {
   return hochladen(fach, ziel, laufen);
 }
 
-export async function nachtTabellen({ abfrage, transaktion, fach, oeffentlichJwk, jetzt = new Date(), grenze = GRENZE, warnung = WARNUNG, planLang = PLAN_LANG, scheibe = SCHEIBE, teil = TEIL, frisch = FRISCH, uhr = () => Date.now() }) {
+export async function nachtTabellen({ abfrage, transaktion, fach, oeffentlichJwk, jetzt = new Date(), grenze = GRENZE, warnung = WARNUNG, planLang = PLAN_LANG, tabelleGross = TABELLE_GROSS, txLang = TX_LANG, scheibe = SCHEIBE, teil = TEIL, frisch = FRISCH, uhr = () => Date.now() }) {
   jwkPruefen(oeffentlichJwk, false);                                                          // ①
   const tag = berlinTag(jetzt);
   const k = schluessel3Fuer(tag);
@@ -154,7 +164,7 @@ export async function nachtTabellen({ abfrage, transaktion, fach, oeffentlichJwk
     m = (await manifestLesen(fach, k.taeglich.manifest)).m;
     await datenPruefen(fach, m);
   } else {
-    const e = await exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix: k.taeglich.praefix, grenze, warnung, planLang, scheibe, teil, frisch, uhr });   // ④
+    const e = await exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix: k.taeglich.praefix, grenze, warnung, planLang, tabelleGross, txLang, scheibe, teil, frisch, uhr });   // ④
     ({ m, teile, tabellen, zeilen } = e);
     await datenPruefen(fach, m);                                                              // ⑤
     stand = await manifestLegen(fach, k.taeglich.manifest, m);
@@ -175,7 +185,7 @@ export async function nachtTabellen({ abfrage, transaktion, fach, oeffentlichJwk
     tag, format: FORMAT3,
     taeglich: { manifest: k.taeglich.manifest, daten: m.daten, stand },
     monatlich: { manifest: k.monatlich.manifest, stand: monatStand },
-    segmente: m.segmente.length, teile, bytes: m.daten_bytes, tabellen, zeilen, planMs: m.plan_ms ?? null, warnungen: m.warnungen || [],
+    segmente: m.segmente.length, teile, bytes: m.daten_bytes, tabellen, zeilen, planMs: m.plan_ms ?? null, txMs: m.tx_ms ?? null, warnungen: m.warnungen || [],
     r2Pruefsumme: zurueck.sha, bestaetigt: ab.bestaetigt, geleert: ab.geleert,
   };
 }

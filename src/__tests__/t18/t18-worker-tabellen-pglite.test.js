@@ -22,7 +22,9 @@
 //     (seulement le plan et les manifestes), avec une ligne de 40 ko pleine d'umlauts ;
 //   ⑩ décision M2 15:10Z : ALARME au manifeste et au journal pour une ligne > 10 Mo (la nuit continue, prouvée) ;
 //     le robot : statement_timeout 5 min, idle_in_transaction_session_timeout 20 min (401820) ;
-//   ⑪ décision M2 15:16Z : le PLAN mesure sa durée (manifeste plan_ms) ; > 3 min → alarme T18_PLAN_LANG.
+//   ⑪ décision M2 15:16Z : le PLAN mesure sa durée (manifeste plan_ms) ; > 3 min → alarme T18_PLAN_LANG ;
+//   ⑫ avis chef-serveur-2 (M2 15:44Z) : table > 256 Mo → T18_TABELLE_GROSS (md5 d'une table = une valeur, 1 Go max) ;
+//     transaction (elle retient le VACUUM) mesurée, tx_ms au manifeste ; > 10 min → T18_TX_LANG. Nuit prouvée.
 //  ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
@@ -31,7 +33,7 @@ import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "../../../scripts/lib/migrations-bootstrap.mjs";
-import { nachtTabellen, GRENZE, WARNUNG, PLAN_LANG, SCHEIBE, TEIL, schluessel3Fuer } from "../../../workers/sicherung/src/tabellen.js";
+import { nachtTabellen, GRENZE, WARNUNG, PLAN_LANG, TABELLE_GROSS, TX_LANG, SCHEIBE, TEIL, schluessel3Fuer } from "../../../workers/sicherung/src/tabellen.js";
 import { schluesselpaarErzeugen } from "../../../scripts/sicherung/hybrid.mjs";
 import { umschlagOeffnen, segmentEntschluesseln, PLAN } from "../../../scripts/sicherung/segmente.mjs";
 import { lesen3, wiederherstellungsSql } from "../../../scripts/sicherung/wiederherstellen.mjs";
@@ -347,5 +349,24 @@ describe("T18 (C) v3 · la nuit du Worker par table", () => {
     const ml = JSON.parse(new TextDecoder().decode(g.o.get(schluessel3Fuer("2026-11-24").taeglich.manifest).b));
     expect([ml.plan_ms, ml.warnungen]).toEqual([lang.planMs, lang.warnungen]);
     expect(fs.readFileSync("workers/sicherung/src/index.js", "utf8")).toMatch(/console\.warn\(JSON\.stringify\(\{ T18_PLAN_LANG: r\.planMs \}\)\)/);
+  });
+
+  it("⑫ table > 256 Mo → T18_TABELLE_GROSS ; transaction > 10 min → T18_TX_LANG (tx_ms au manifeste) ; nuit prouvée", async () => {
+    expect([TABELLE_GROSS, TX_LANG]).toEqual([256 * 1024 * 1024, 10 * 60 * 1000]);
+    const ruhig = await nachtUm("2026-11-25T01:17:00Z", { fach: fach() });
+    expect(Number.isInteger(ruhig.txMs) && ruhig.txMs >= 0).toBe(true);
+    expect(ruhig.warnungen).toEqual([]);
+    // l'horloge : juste pour le plan et la fraîcheur (3 lectures), puis +11 min (l'envoi R2 traîne)
+    let n = 0;
+    const uhr = () => Date.now() + (n++ < 3 ? 0 : 11 * 60 * 1000);
+    const f = fach();
+    const r = await nachtUm("2026-11-26T01:17:00Z", { fach: f, uhr, tabelleGross: 500000 });
+    expect(r.bestaetigt).toBe(1);
+    expect(r.txMs).toBeGreaterThanOrEqual(11 * 60 * 1000);
+    const arten = r.warnungen.map((w) => w.art + ":" + (w.tabelle || "")).sort();
+    expect(arten).toEqual(["T18_TABELLE_GROSS:event_log", "T18_TX_LANG:"]);
+    const m = JSON.parse(new TextDecoder().decode(f.o.get(schluessel3Fuer("2026-11-26").taeglich.manifest).b));
+    expect([m.tx_ms, m.warnungen]).toEqual([r.txMs, r.warnungen]);
+    expect(fs.readFileSync("workers/sicherung/src/index.js", "utf8")).toMatch(/x\.art === "T18_TABELLE_GROSS" \|\| x\.art === "T18_TX_LANG"/);
   });
 });

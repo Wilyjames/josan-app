@@ -21,6 +21,7 @@ export default {
       console.log(JSON.stringify(r));
       if (r.warnungen && r.warnungen.length) console.warn(JSON.stringify({ T18_ALARM: "Zeile > 10 Mo (Grenze 16 Mo)", warnungen: r.warnungen }));
       if (r.warnungen && r.warnungen.some((w) => w.art === "T18_PLAN_LANG")) console.warn(JSON.stringify({ T18_PLAN_LANG: r.planMs }));
+      for (const w of (r.warnungen || []).filter((x) => x.art === "T18_TABELLE_GROSS" || x.art === "T18_TX_LANG")) console.warn(JSON.stringify({ [w.art]: w }));
     } finally {
       ctx.waitUntil(sql.end({ timeout: 5 }));
     }
