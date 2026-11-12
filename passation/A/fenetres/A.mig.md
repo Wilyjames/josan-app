@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 10:36Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 11:02Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL sur PG16 local (et PGlite) AVANT toute pose. Je PRÉPARE : listes, sondes, verdicts. A et A.chef-train POSENT. Aucun geste staging/prod de ma part.
@@ -131,20 +131,35 @@ Ordre de pose = ordre numérique ci-dessous. Les 28 fichiers sont identiques oct
 - **429860** (2aa740bb…) : OUI. IMMUTABLE → STABLE sans dépendant ; 23/23.
 - **431130 v2** (f73748dd…) et **431170** (241c404a…) : pose et bancs verts (69/69 et 13/13). Lecture des droits faite (l'enveloppe garde l'ACL ; _monat_vorher est réservée à service_role). Verdict à envoyer.
 
+- **Relectures de 10:33 à 10:42Z, toutes OUI** (note @031174b609, RELECTURE-35-M2-T23-T26-T24.md ; bus …0tty, …o563, …2j54) :
+  - 431130 v2 f73748dd (69/69) ;
+  - 431170 241c404a (13/13) ;
+  - 431150 (409/409) ;
+  - 429860 2aa740bb (23/23) ;
+  - 431140 077a41e1 (migration OUI ; BRANCHE rouge t12 : il manque la clé verwaltung:pruefung_nach_aenderung dans docs/schalter/ETAT-CIBLE.json) ;
+  - 431160 4f66aa77 (9/9, +2 déclencheurs AFTER sur app_state) ;
+  - 431180 45d12fc2 (21/21) ;
+  - T23 402160 a579085f (56/56) ; T26 402190 9d51efe2 (7/7) ; T24 402170 2f45ca63 (11/11).
+  - c-eventlog au 35 : jusqu'à 82 → 89.
+- **429410 au 34 (question d'A.chef-train, 11:02Z)** : la pose ne lève PAS P0001 en prod. Le motif apparaît 0 fois en prod 32 et 1 fois en prod 33a : il vient de 422100, posée au 33.
+  - Le P0001 n'existe que dans le monde « ohne 422100 » du banc s-flotte-03.
+  - Tranché (§5) : issue (2), on corrige le banc et la migration reste inchangée (6eb045e7…). Le figé @35505011a9 et mon OUI final tiennent.
+  - Libellés k1676 et FAKTEN H-MAT-VERLUST : pas mon rôle, M2 désigne le porteur. Bus …zvhh, …zws9.
+
 ## EN COURS
 - Rien en cours de pose. Les demandes de relecture arrivent par le bus.
 
 ## À FAIRE ensuite
-1. Au FINAL de m2/smart-union-1112 : `/tmp/pg424/rv/rev.sh smart m2/smart-union-1112`, comparer les md5 à ceux ci-dessus, puis renvoyer le OUI.
-2. conf2 v2 (R2) : relire dès que M1.ba-02 l'a poussée.
-3. Quand A.chef-train compose le 35 : poser la liste sur n28 dans l'ordre numérique (comme PREUVE-34-PLUS-5), recompter c-eventlog, faire une sonde-35 sur le modèle de sondes-34.sql (fonctions, corps, droits et déclencheurs neufs de n28 → n35).
-4. Toute nouvelle DEMANDE : `/tmp/pg424/rv/rev.sh <tag> <branche>`. Le script relance PG16 s'il le faut, pose sur n28, rejoue avec diff du catalogue, puis lance les bancs modifiés par la branche. Il reste ensuite à lire les droits et l'interrupteur.
+1. 431140 : rejouer t12 quand M2 aura ajouté la clé dans ETAT-CIBLE.json.
+2. conf2 v2 (R2) : relire dès qu'elle est poussée (m1/ba-02-conf2-double-1112, encore @45578705b4 à 10:26Z).
+3. 34 : si M2 choisit l'issue (1) pour 429410 (nouveau md5), relire, puis redonner le OUI final sur le nouveau figé.
+4. Quand A.chef-train compose le 35 : poser la liste sur n28 dans l'ordre numérique, recompter c-eventlog, écrire sondes-35.sql sur le modèle de sondes-34.sql.
+5. Toute DEMANDE : /tmp/pg424/rv/rev.sh <tag> <branche>. Le script ne lance AUCUN banc navigateur et passe env -u VITE_SUPABASE_*. Il reste ensuite à lire les droits et l'interrupteur.
 
 ## J'ATTENDS
-- M2 : tête FINALE de m2/smart-union-1112.
-- M1.ba-02 : conf2 v2 (R2).
-- A.chef-train : composition du 35 ; fusion d'a/mig-manifest34-1112 dans t34 (si ce n'est pas déjà fait).
-- Numéros : NUMEROS.md fait foi. M2 et M1 se servent dans leurs réserves ; A attribue les autres.
+- M2 (coordinateur en chef) : la suite du 34 (GO), l'issue choisie pour 429410, et le porteur des libellés et FAKTEN de H-MAT-VERLUST.
+- M1.ba-02 : conf2 v2.
+- A.chef-train : la composition du 35.
 
 ## Pièges connus
 - Mon cluster PG16 local /tmp/pg424 (port 54424) s'arrête souvent. Relance : `rm -f /tmp/pg424/data/postmaster.pid; su postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pg424/data -l /tmp/pg424/pgX.log -o '-p 54424 -k /tmp/pg424' start"`.
