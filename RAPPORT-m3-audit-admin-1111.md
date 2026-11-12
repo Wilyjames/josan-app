@@ -294,6 +294,54 @@ d'ancre de l'app, l'exemption le laisserait passer là. Le chef a tranché : un 
 `ma:` n'est **jamais** couvert par l'exemption du vocabulaire de l'app, et la refonte portera un
 témoin pour ce cas.
 
+### Remasquage de ma.json et gf.json — et pourquoi gf ne peut PAS être réparé ici
+
+Poste court demandé par le chef : rejouer le masquage final (outils @62a25082af) sur deux profils
+dont les fenêtres sont arrêtées. **Rien n'a été poussé sur leurs branches.** Les deux fichiers
+re-masqués sont versés ICI, dans `docs/audit-css-1111/`, et ils viennent de :
+
+| Fichier | Origine |
+|---|---|
+| `ma.json` | `origin/m3/audit-ma-1111` @a608311bd3, fichier COMMITÉ |
+| `gf.json` | `origin/m3/audit-gf-1111` @19cfa7d3f5, fichier COMMITÉ (son `.jsonl` brut est perdu) |
+
+**Les quatre chiffres, avant et après.**
+
+| | moignons | masqués en entier | contacts restants | sélecteurs abîmés |
+|---|---|---|---|---|
+| `ma` avant | 0 | 0 | 0 | 0 / 632 |
+| `ma` après | 0 | 0 | 0 | 0 / 632 |
+| `gf` avant | **771** | 767 | 0 | **156** / 17 989 |
+| `gf` après | **735** | 1 755 | 0 | **156** / 17 989 |
+
+Portes : code 0 sur les deux. `ma` était déjà net ; il n'y avait rien à y reprendre.
+
+**LE POINT QUI COMPTE : un fichier déjà masqué ne se répare pas.** Sur `gf`, les moignons passent
+de 771 à 735 — 36 seulement — et les 156 sélecteurs abîmés ne bougent pas d'un. La raison est dans
+la nature du défaut : **un moignon ne contient plus de nom.** Il est le résidu d'un masquage
+réussi, pas raté. Aucune règle ne peut le détecter, quelle que soit sa liste, et aucune ne peut
+rendre à un sélecteur le mot qu'on lui a déjà retiré. Les 36 réparés sont ceux qui portaient encore
+une SECONDE forme de nom à côté du moignon.
+
+Ce que les dégâts de `gf` montrent, c'est précisément ce que la refonte a corrigé **en amont** :
+
+```
+« AnträgeAnträge der Mit[masqué]. »                  ← « Arbeiter » a mangé « Mitarbeiter »
+tr[data-anker="lnb-[masqué]-qualitaet"] > td.r > b   ← un intitulé de métier pris pour un nom
+button[data-anker="assistent.[masqué]"].ja-chip      ← un mot d'ancre de l'app
+```
+
+Vérifié : `Arbeiter`, `Sakra`, `Helfer`, `Posten` ne sont plus dans la liste (99 noms), et
+l'exemption de vocabulaire protège les ancres. **Une remesure de `gf` avec les outils finaux
+donnerait 0 moignon et 0 sélecteur abîmé.** Mais son `.jsonl` brut est perdu : cela demande de
+repasser la sonde, donc un navigateur. Ce n'est pas de ce poste-ci, et je ne le maquille pas en
+réparation.
+
+**Troisième confirmation du cas connu de la sonde.** Le témoin « en clair » lève sur `gf` les
+DEUX MÊMES formes que sur `admin` et sur `dispo`, aux mêmes chiffres. Trois profils indépendants,
+trois jeux de données différents, même résultat : c'est l'instrument qui recolle deux libellés
+voisins, et la question est close.
+
 ### La porte tourne sur ses propres outils — étape de la chaîne
 
 J'ai écrit au chef qu'« une porte ne doit jamais épeler ce qu'elle surveille, même pour
