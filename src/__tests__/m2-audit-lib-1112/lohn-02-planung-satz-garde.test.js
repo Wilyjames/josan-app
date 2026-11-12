@@ -19,7 +19,6 @@ const zeile = (start) => APP.findIndex((l) => l.trimStart().startsWith(start));
 const SATZ = zeile("{satz>0&&");
 const TEAM = zeile("{teamKost>0&&");
 const garde = (l) => { const m = APP[l].match(/^\s*\{(?:satz|teamKost)>0&&(\(!stammSchalterAn\([^)]*\)\|\|rechtOderStandard\([^)]*\]\)\))&&/); return m && m[1]; };
-// eslint-disable-next-line no-new-func
 const spiele = (ausdruck, an, drole) => new Function("stammSchalterAn", "rechtOderStandard", "drole", `return ${ausdruck};`)((k) => an && k === SCHALTER, rechtOderStandard, drole);
 
 describe("lohn-02 · Planung : €/h du candidat et total « Team » derrière la garde G40 (plan:kandidat_lohn_nur_recht)", () => {
