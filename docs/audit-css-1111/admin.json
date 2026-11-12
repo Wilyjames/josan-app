@@ -1,7 +1,7 @@
 {
  "profil": "admin",
  "base": "14d830855b + PATCH-App.jsx (arbre)",
- "genere": "2026-11-12T09:04:43.500Z",
+ "genere": "2026-11-12T09:10:52.901Z",
  "matrice": {
   "ecrans": [
    "abweichungen",
@@ -119024,7 +119024,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -119166,7 +119166,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -119326,7 +119326,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -119444,7 +119444,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -119592,7 +119592,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -119710,7 +119710,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -123039,7 +123039,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -123181,7 +123181,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -123353,7 +123353,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -123471,7 +123471,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -123619,7 +123619,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -123737,7 +123737,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -124534,7 +124534,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -124676,7 +124676,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -124836,7 +124836,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -124954,7 +124954,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -125102,7 +125102,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -125220,7 +125220,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -135739,7 +135739,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -135881,7 +135881,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -136041,7 +136041,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -136159,7 +136159,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -136307,7 +136307,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"
@@ -136425,7 +136425,7 @@
     {
      "critere": "cible<44",
      "selecteur": "div.ln-card-z.ln-ap > span.ln-contact > a.linkbtn",
-     "mesure": "« 📞 0170 5551212 » 94x15 (souris)",
+     "mesure": "« [masqué] » 94x15 (souris)",
      "tactile": false,
      "sous24": true,
      "porteur": "src/components/SignaturPad.jsx, src/legacy/App.jsx"

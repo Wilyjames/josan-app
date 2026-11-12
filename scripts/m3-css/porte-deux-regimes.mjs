@@ -107,6 +107,19 @@ const RE_SELECT = [RE_MULTI, mot(toksSel), bosse(toksSel)].filter(Boolean);
 // la civilité part avec le nom qu'elle annonce, même si ce nom-là n'est pas dans la liste
 const RE_CIVIL = /\b(Herr|Frau|Hr\.|Fr\.|Dr\.|Prof\.)\s+[A-ZÄÖÜ][\wÄÖÜäöüß'’-]+/g;
 const PAIE = /^(lohn|loehne|lohnauto|lohnmonat)/i;
+// 12.11 (décision M3.chef-css, point 3) — RÉGIME CONTACT. Un numéro, une adresse mail ou un IBAN
+// dans un texte PEINT emporte le texte entier, même s'il vient des données de démonstration : rien
+// ne distingue à l'œil un numéro fictif d'un vrai, et c'est au dépôt qu'on ne veut ni l'un ni l'autre.
+// (Constat du chef sur admin.json : un numéro de démonstration y est passé 24 fois. On ne le
+// recopie pas ici : un commentaire est du dépôt comme le reste, et cette porte-ci le refuserait.)
+// IL NE S'APPLIQUE QU'À L'INTÉRIEUR DES « ». C'est ce qui évite le piège signalé : hors des « »
+// vivent les couleurs — « rgb(42, 107, 69) sur rgb(21,27,36) », color(srgb …) — qu'un motif de
+// téléphone ampute. En le bornant au texte peint, la question ne se pose plus : aucune couleur n'y est.
+const RE_TEL  = /(?<![\d.,])0\d{2,4}[\s/-]?\d{3,10}(?![\d.,])/g;
+const RE_MAIL = /[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}/g;
+const RE_IBAN = /\b[A-Z]{2}\d{2}[\sA-Z0-9]{10,32}\b/g;
+const CONTACT = [RE_TEL, RE_MAIL, RE_IBAN];
+const aUnContact = (s) => CONTACT.some((re) => { re.lastIndex = 0; return re.test(s); });
 
 const doc = JSON.parse(fs.readFileSync(fichier, "utf8"));
 let nPaie = 0, nNoms = 0, nCivil = 0;
@@ -124,14 +137,27 @@ const nomWeg = (s0, jeu = RE_TEXTE) => {
 // PEINT part en entier. Masquer en place laisse des moignons (« <mot>[masqué]en ») qui ne disent plus
 // rien et qui, pire, donnent à croire que le reste du mot était sûr. Hors des « », on masque en place :
 // c'est de la structure (sélecteur, pixels, couleur), et la couper la rendrait illisible.
-const entier = (p) => { const nu = nomWeg(p, RE_TEXTE); return nu === p ? p : "« [masqué] »"; };
+let nContact = 0;
+const entier = (p) => {
+  if (aUnContact(p)) { nContact++; return "« [masqué] »"; }
+  const nu = nomWeg(p, RE_TEXTE);
+  return nu === p ? p : "« [masqué] »";
+};
+// 12.11 (règle ferme M3.chef-css, point 2) — « ma: » N'EST JAMAIS EXEMPTÉ.
+// Un sélecteur est du vocabulaire de développeur, et les mots de l'app y sont exemptés, sans quoi
+// `div.wochenplan` devient `div.wochen[masqué]`. MAIS un segment qui suit « ma: » désigne une
+// PERSONNE : `data-anker="team.zeile.ma:<prénom>-<nom>"` (constat mesuré sur l'écran showroom).
+// Là, l'exemption ne s'applique pas et le segment part EN ENTIER : si un prénom se trouvait être
+// aussi un mot d'ancre de l'app, l'exemption le laisserait passer — c'est précisément le trou.
+const RE_MA = /(\bma:)([\p{L}\d._-]+)/gu;
+const selWeg = (s) => s.replace(RE_MA, (tout, tete, seg) => (nomWeg(seg, RE_TEXTE) === seg ? tout : tete + "[masqué]"));
 const mesureWeg = (s) => s.split(/(«[^»]*»)/).map((p) => (p.startsWith("«") ? entier(p) : nomWeg(p, RE_SELECT))).join("");
 
 for (const c of doc.cases || []) {
   const paie = PAIE.test(c.ecran);
   for (const d of c.defauts || []) {
     if (typeof d.mesure === "string") d.mesure = paie ? nomWeg(texteWeg(d.mesure), RE_TEXTE) : mesureWeg(d.mesure);
-    if (typeof d.selecteur === "string") d.selecteur = nomWeg(d.selecteur, RE_SELECT);
+    if (typeof d.selecteur === "string") d.selecteur = nomWeg(selWeg(d.selecteur), RE_SELECT);
     // 12.11 (M3.audit-admin) : le porteur est un CHEMIN DE FICHIER du dépôt, pas du texte peint. Un
     // fragment de quatre lettres y ampute des noms de composants (« …Ein[masqué]tellungen.jsx ») et le
     // porteur ne sert plus à retrouver le fichier. Seule une forme COMPOSÉE ou COLLÉE a un sens ici :
@@ -141,7 +167,7 @@ for (const c of doc.cases || []) {
   if (typeof c.erreur === "string") c.erreur = nomWeg(c.erreur, RE_TEXTE);
 }
 fs.writeFileSync(fichier, JSON.stringify(doc, null, 1) + "\n");
-console.log(`masquage : ${namen.size} noms connus (${toutes.size} formes) · ${nPaie} textes d'écran de paie · ${nNoms} formes de nom · ${nCivil} civilités`);
+console.log(`masquage : ${namen.size} noms connus (${toutes.size} formes) · ${nPaie} textes d'écran de paie · ${nNoms} formes de nom · ${nCivil} civilités · ${nContact} contacts`);
 
 // ------------------------------------------------------------ LA PORTE DE SORTIE
 // On relit le fichier ÉCRIT. En SOUS-CHAÎNE, comme le masquage : ce qui a servi à masquer sert à vérifier.
@@ -155,8 +181,13 @@ for (const c of relu.cases || []) {
   passe(c.erreur, RE_TEXTE);
   for (const d of c.defauts || []) {
     // relu comme écrit : le dedans des « » au régime entier, le reste au régime sélecteur
-    if (typeof d.mesure === "string") for (const p of d.mesure.split(/(«[^»]*»)/)) passe(p, p.startsWith("«") ? RE_TEXTE : RE_SELECT);
-    passe(d.selecteur, RE_SELECT); passe(d.porteur, RE_MULTI ? [RE_MULTI] : []);
+    if (typeof d.mesure === "string") for (const p of d.mesure.split(/(«[^»]*»)/)) {
+      passe(p, p.startsWith("«") ? RE_TEXTE : RE_SELECT);
+      // une porte doit refuser EXACTEMENT ce que le masqueur prend, sinon l'un des deux ment
+      if (p.startsWith("«") && aUnContact(p)) restes.add("<contact dans un texte peint>");
+    }
+    passe(d.selecteur, RE_SELECT);
+    if (typeof d.selecteur === "string") for (const m of d.selecteur.matchAll(RE_MA)) if (nomWeg(m[2], RE_TEXTE) !== m[2]) restes.add("<nom après ma: dans un sélecteur>"); passe(d.porteur, RE_MULTI ? [RE_MULTI] : []);
   }
 }
 if (restes.size) {
