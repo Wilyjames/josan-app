@@ -92,3 +92,53 @@ export const TELEFON_QUER_CSS = `@media (pointer:coarse) and (max-height:500px){
   + `.shell:not(#tel-quer) .main :is(${QUER_GESTE})${HORS},.shell:not(#tel-quer) .side-nav :is(button),.shell:not(#tel-quer) .main>.mainbar :is(.mbt,.nbell,.tut-anstoss)`
   + `{min-height:var(--tap)}`
   + `.shell:not(#tel-quer) .main>.mainbar :is(.mbt,.nbell){min-width:var(--tap)}}`;
+
+// 12.11.2026 · M2.reste-non-fait (403 tactile, rnf-403-tactile.json @ae9bd587f0) — LA MÊME CURE SUR TOUT ÉCRAN TACTILE.
+// MESURE (hasTouch+isMobile, pointer:coarse, 375 et 1024 px, 9 profils) : ~110 gestes de module sous 44 px, surtout
+// à 1024 (tablette, iPad) : là, le bloc téléphone ci-dessus ne vaut plus (max-width:820px) et les peaux posent leurs
+// hauteurs de BUREAU (blocs min-width:821px, 28–40 px) par-dessus le plancher coarse de la maison (bueroEcrans.js),
+// de sélecteur plus faible. On reprend donc chaque geste sous 44 px, QUEL QUE SOIT son bloc (sauf impression,
+// hover:hover et pointer:fine, qui ne parlent pas au doigt), même sélecteur, sous @media (pointer:coarse), à
+// var(--tap). Le sujet d'un geste est plus large qu'au téléphone : boutons, [role=button], summary, et toute classe
+// btn-* ou *-btn / *-chip / *-knopf (ef-btn, pa2-chip…) ; une pastille décorative (chip-dot, *-ic) n'en est pas.
+// Souris : rien ne change. Le bloc téléphone d'avant reste tel quel, en tête.
+const GESTE_TABLET_TAG = /^(?:button|summary|a)(?=$|[.#[:])/;
+const GESTE_TABLET_KLASSE = /^(?:btn(?:-[\w-]+)?|[\w-]+-(?:btn|chip|knopf)|chip|linkbtn|iconbtn|filebtn|zentrale-glied|mod-bereich)$/;
+function gesteTablet(teil) {
+  if (/::?(before|after|placeholder|marker)/.test(teil)) return false;
+  const sujet = teil.trim().split(/\s*[\s>+~]\s*/).pop() || "";
+  if (GESTE_TABLET_TAG.test(sujet) || /\[role=["']?button/.test(sujet)) return true;
+  return (sujet.match(/\.[\w-]+/g) || []).some((k) => GESTE_TABLET_KLASSE.test(k.slice(1)));
+}
+function tablet(media) {
+  if (!media) return true;
+  return !/print|hover:\s*hover|pointer:\s*fine/.test(media);
+}
+
+/** Les règles « geste sous 44 px » qui valent sur un écran tactile, bureau compris : [{ sel, hoehe, breite }]. */
+export function zuKleinTablet(css) {
+  const rot = []; const gesehen = new Set();
+  for (const [media, sel, decl] of regeln(css)) {
+    if (!tablet(media)) continue;
+    const teile = sel.split(",").filter(gesteTablet);
+    if (!teile.length) continue;
+    const h = KLEIN(decl, "height"), mh = KLEIN(decl, "min-height");
+    if (h === null && mh === null) continue;
+    const w = KLEIN(decl, "width");
+    const s = teile.join(",");
+    const schluessel = s + (h !== null ? "|h" : "") + (w !== null && h !== null && w === h ? "|w" : "");
+    if (gesehen.has(schluessel)) continue;
+    gesehen.add(schluessel);
+    rot.push({ sel: s, hoehe: h !== null, breite: w !== null && h !== null && w === h });
+  }
+  return rot;
+}
+
+/** Le bloc (pointer:coarse) qui rend 44 px (var(--tap)) à chaque geste trouvé. */
+export function tabletZiel(css) {
+  const rot = zuKleinTablet(css);
+  if (!rot.length) return "";
+  const z = rot.map(({ sel, breite }) =>
+    `${sel}{min-height:var(--tap)${breite ? ";min-width:var(--tap)" : ""}}`);
+  return `@media (pointer:coarse){${z.join("")}}`;
+}
