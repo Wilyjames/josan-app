@@ -48,6 +48,9 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [online, setOnline] = useState(
     typeof navigator === "undefined" || navigator.onLine !== false);
   const [offen, setOffen] = useState(0);
+  // T-10 : la file est-elle restée en mémoire (quota plein) ? Relu à chaque nouveau compte, jamais au rendu.
+  const [nurSpeicher, setNurSpeicher] = useState(false);
+  useEffect(() => { try { setNurSpeicher(offen > 0 && ausstehendeSchreibungen().some((x) => x && x.nurImSpeicher)); } catch { setNurSpeicher(false); } }, [offen]);
   // n°404-suite : ce qu'une session morte a refusé attend un OK explicite —
   // le bandeau le compte à part et le dit (K-0169 : la saisie repartait seule).
   const [wartend, setWartend] = useState(0); const [gruende, setGruende] = useState([]);
@@ -401,9 +404,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       <span className="off-punkt" />
       <b>{online ? tt("Wieder online") : tt("Kein Netz")}</b>
       <span>
-        {autoOffen
-          ? `${autoOffen} ${autoOffen === 1 ? tt("Änderung wartet") : tt("Änderungen warten")} — ${tt("nichts geht verloren, sie werden automatisch gesendet.")}`
-          : tt("Deine Eingaben werden gespeichert und später gesendet.")}
+        {wartetText(autoOffen, nurSpeicher)}
       </span>{ohneAuto > 0 && <span className="off-alt" data-testid="offline-nicht-auto">{ohneAuto} {ohneAuto === 1 ? tt("Eingabe konnte nicht gesendet werden") : tt("Eingaben konnten nicht gesendet werden")}. {tt("Automatisch wird es nicht mehr versucht.")}</span>}
       {/* ============================================================
           05.09.2026 · S85 — LE BANDEAU DISAIT L'ÉCRITURE, JAMAIS LA LECTURE.
@@ -460,4 +461,15 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       {meldung && <span className="off-wartend" role="status">{meldung}</span>}
     </div>
   );
+}
+
+// M1.ba-10 (11.11.2026) · T-10 (M2.audit-transverse ; AUDIT-BUSINESS 35 #6) : quand la file n'a pas pu aller
+// sur le disque (quota plein), lib/storage.js marque chaque entrée `nurImSpeicher` — un rechargement l'effacerait.
+// Le bandeau ne promet alors plus « nichts geht verloren » : il dit de ne pas recharger.
+export function wartetText(n, nurImSpeicher) {
+  if (!n) return tt("Deine Eingaben werden gespeichert und später gesendet.");
+  const kopf = `${n} ${n === 1 ? tt("Änderung wartet") : tt("Änderungen warten")}`;
+  return nurImSpeicher
+    ? `${kopf} — ${tt("nur in diesem Fenster gespeichert: bitte nicht neu laden, bis das Netz zurück ist.")}`
+    : `${kopf} — ${tt("nichts geht verloren, sie werden automatisch gesendet.")}`;
 }
