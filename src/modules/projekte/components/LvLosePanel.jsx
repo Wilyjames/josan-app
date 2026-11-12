@@ -17,7 +17,7 @@ import { sGet } from "../../../lib/storage.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
 import { projekteRepository } from "../repository.js";
 import { NACHTRAG_KEY } from "../logic.js"; import { trackerAn, vertragZusammenfuehren } from "../trackerEinstellungen.js"; import TrackerParameter from "./TrackerParameter.jsx"; import TrackerLv from "./TrackerLv.jsx";   // T51 W6
-import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./TrackerLos.jsx"; import { trackerStand } from "../trackerDaten.js"; import { heuteIso } from "../../../lib/dates.js";   // T51 W2b (jour de Berlin)
+import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./TrackerLos.jsx"; import TrackerAlarm from "./TrackerAlarm.jsx"; import { trackerStand } from "../trackerDaten.js"; import { heuteIso } from "../../../lib/dates.js";   // T51 W2b (jour de Berlin)
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
 
@@ -204,12 +204,13 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
         {!stand && <div className="hint">{tt("Noch kein LV. Mengenermittlung (xlsx) importieren: ein Blatt je Los.")}</div>}
         {an && stand && (
           <div className="trk-reiter no-print" role="tablist" aria-label={tt("Nachtrag-Tracker")} data-testid="trk-reiter">
-            {[["cockpit", tt("Cockpit")], ...stand.lose.map((s) => [`los:${s.id}`, ((projekt.lose || []).find((l) => l.id === s.id) || {}).kurz || s.projektNr || s.id]), ["lose", tt("LV & Lose")], ["parameter", tt("Parameter")], ["lv", tt("LV")]].map(([id, wort]) => (
+            {[["cockpit", tt("Cockpit")], ...stand.lose.map((s) => [`los:${s.id}`, ((projekt.lose || []).find((l) => l.id === s.id) || {}).kurz || s.projektNr || s.id]), ["alarm", tt("Alarm-Zentrale")], ["lose", tt("LV & Lose")], ["parameter", tt("Parameter")], ["lv", tt("LV")]].map(([id, wort]) => (
               <button key={id} type="button" role="tab" aria-selected={reiter === id} className={"chip-pick" + (reiter === id ? " on" : "")} data-testid={`trk-reiter-${id}`} onClick={() => setReiter(id)}>{wort}</button>
             ))}
           </div>
         )}
         {an && tStand && tStand.fehler && reiter.match(/^(cockpit|los:)/) && <div className="hint" role="alert" data-testid="trk-rechenfehler">{tt("Tracker-Berechnung nicht möglich")}: {tStand.fehler}</div>}
+        {an && stand && reiter === "alarm" && <TrackerAlarm projekt={projekt} daten={q.data || { reg: [], zuordnung: {}, nachtraege: [] }} heute={heuteIso()} />}{/* T51 W4 (ba-13) */}
         {an && tStand && !tStand.fehler && reiter === "cockpit" && <TrackerCockpit projekt={projekt} stand={tStand} onLos={(id) => setReiter(`los:${id}`)} />}
         {an && tStand && !tStand.fehler && tStand.lose.map((t, i) => reiter === `los:${t.losId}` && <TrackerLos key={t.losId} los={(projekt.lose || []).find((l) => l.id === t.losId) || {}} t={t} rang={i} param={tStand.param} darf={darf} onSpeichern={speichern} />)}
         {stand && (!an || reiter === "lose") && stand.lose.map((s) => (

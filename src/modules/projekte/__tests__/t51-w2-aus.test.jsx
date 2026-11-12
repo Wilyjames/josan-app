@@ -15,8 +15,14 @@ const nachtraegeProd = () => register().map((n) => ({ ...n, positionen: n.positi
 const rendre = (extra = {}) => { queryClient.setQueryData(["projekte", "lv-rechnungen"], { reg: [], zuordnung: {}, nachtraege: nachtraegeProd() }); return renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={vierLose()} darf darfNachtrag {...extra} /></QueryClientProvider>); };
 beforeEach(() => queryClient.clear());
 
+const rendreMitGenehmigt = () => { queryClient.setQueryData(["projekte", "lv-rechnungen"], { reg: [], zuordnung: {}, nachtraege: register() }); return renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={vierLose()} darf darfNachtrag /></QueryClientProvider>); };
+
 describe("AUS", () => {
   it("le rendu est celui de la prod, octet pour octet", () => { expect(rendre()).toBe(PROD.trimEnd()); });
+  it("décision M1 (11:01Z) : même avec des Nachträge qui PORTENT mengeGenehmigt (écrits plus tard sous AN), AUS = la prod", () => {
+    expect(register().some((n) => n.positionen.some((p) => "mengeGenehmigt" in p))).toBe(true);
+    expect(rendreMitGenehmigt()).toBe(PROD.trimEnd());
+  });
   it("reiterStart n'a aucun effet sous AUS", () => { for (const r of ["cockpit", "lose", "parameter", "lv", "los:los_010"]) expect(rendre({ reiterStart: r })).toBe(PROD.trimEnd()); });
   it("aucun élément du Tracker", () => { const h = rendre(); for (const s of ["trk-", "tracker-", "tp-", "tlv-", "trl-"]) expect(h).not.toContain(`data-testid="${s}`); });
 });
