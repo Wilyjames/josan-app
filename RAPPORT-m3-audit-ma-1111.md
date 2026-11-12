@@ -143,8 +143,17 @@ aucun vite, aucun vitest, aucun build lancé depuis 06:29Z — `ps` vide, vérif
 Fait et poussé : base d'audit, sonde complète (140/140, 0 erreur, 0 manquante), `docs/audit-css-1111/ma.json`,
 `docs/audit-css-1111/ma-RESUME.md`, repérage des 10 modales, contrôle à l'œil des 7 écrans, les trois pilotes.
 
+Préparé **sans navigateur** depuis l'arrêt : la liste des 13 modales établie DANS LE CODE
+(`role="dialog" aria-modal="true"` des modules `ma-*`, `maB3`, `maTeamB1/B2`, `maDesign2`, `material`),
+avec ouvreur, calque attendu et fichier:ligne — elle est dans `ma-RESUME.md` et dans `liste-modales.json`
+(scratchpad, non commité) ; et la correction du détecteur de calque dans `pilote-modale.mjs` :
+`OVERLAY = '.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), [aria-modal="true"]:not([aria-hidden="true"])'`
+avec hauteur > 80 px. Raison prouvée par le code : `src/modules/maDesign2/Blatt.jsx:43` rend
+`.mx-sheet.mx-q-blatt` **en permanence** (portail dans `.maapp`), et n'ajoute `on` et ses enfants que
+lorsqu'elle est ouverte — fermée, elle mesure 13 px et passait pour un calque ouvert.
+
 Au feu vert, dans cet ordre :
-1. `pilote-modale.mjs` sur les 10 modales (10 largeurs × 2 thèmes = 200 cases), même `.jsonl` ;
+1. `pilote-modale.mjs` sur les 13 modales (10 largeurs × 2 thèmes = 260 cases), même `.jsonl` ;
 2. rejouer les cases en erreur par `--views` jusqu'à 0 erreur et 0 manquante ;
 3. vérifier à l'œil `--st-err` sur `.cak-ic.ton-kraftstoff` (couleur réellement peinte) ;
 4. régénérer `ma.json`, compléter `ma-RESUME.md` (couverture et défauts, modales comprises) ;

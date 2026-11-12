@@ -36,20 +36,33 @@ de `src/legacy/App.jsx` l. 19918 rend les mêmes 6. Elles viennent d'autres modu
 balayage bien plus large (`[role="tablist"]`, `.seg`, `.pills`, `.chips`, `.segmented`, `[data-anker*="tab"]`,
 hors barre MA et menu latéral) : les 7 écrans du Mitarbeiter n'ont pas de barre d'onglets interne.
 
-**Modales et tiroirs principaux (10) — repérés, PAS ENCORE MESURÉS** (feu vert navigateur attendu) :
+**Modales et tiroirs principaux (13) — repérés DANS LE CODE, PAS ENCORE MESURÉS** (feu vert navigateur attendu) :
 
-| case prévue | ouvreur | calque |
-|---|---|---|
-| `heute⧉menu-tete` | `[data-anker="ma-kopf-menu"]` (avatar TN) | `[data-anker="heute.panel"].mx-sheet.on` |
-| `heute⧉abweichung-melden` | `[data-anker="heute.abweichung"]` | `.mx-sheet.on` |
-| `chat⧉antraege-belege` | `[data-anker="ma-team-b1.antraege"]` | `.mx-sheet.on` |
-| `tank⧉neue-anfrage` | « Neue Anfrage » | `.mx-sheet.on` |
-| `tank⧉kraftstoff-konto` | « Mein Konto » | `.mx-sheet.on` |
-| `material⧉qr-scannen` | `[data-anker="ma-material-scan"]` | `.modal-bg` |
-| `material⧉stueck-detail` | carte d'un article | `.modal-bg` |
-| `plan⧉verfuegbarkeit` | `[data-anker="ma-plan-verfuegbarkeit"]` | à confirmer |
-| `stunden⧉urlaub-beantragen` | `[data-anker="ma-stunden-urlaub"]` | à confirmer |
-| `stunden⧉glocke` | `[data-anker="schale-glocke-knopf"]` | à confirmer |
+| case prévue | ouvreur | calque | source |
+|---|---|---|---|
+| `heute⧉menu-tete` | `[data-anker="ma-kopf-menu"]` | `[data-anker="heute.panel"].mx-sheet.on` | `src/modules/ma-design/MaKopfTor.jsx:137` |
+| `heute⧉abweichung-melden` | `[data-anker="heute.abweichung"]` | `.mx-sheet.on` | `src/modules/ma-design/MaHeute.jsx:510` |
+| `chat⧉antraege-belege` | `[data-anker="ma-team-b1.antraege"]` | `.mx-sheet.on.mx-sh-b` | `maTeamB1/AntraegeKnopf.jsx:12` → `ma-einreichen/MaC2Einreichen.jsx:10` |
+| `chat⧉neue-nachricht` | « Neue Nachricht » | `.mx-sheet.on.mx-sh-b` | `maTeamB1/NeuNachrichtBlatt.jsx:21` |
+| `chat⧉antrag-detail` | carte d'un antrag envoyé | `.mx-sheet.on.mx-sh-b` | `maTeamB1/GesendetBlatt.jsx:20` |
+| `plan⧉schicht-detail` | carte d'une schicht | `.mx-sheet.mx-q-blatt.on` | `maDesign2/plan/Plan.jsx:302` |
+| `plan⧉verfuegbarkeit` | `[data-anker="ma-plan-verfuegbarkeit"]` | `.mx-sheet.mx-q-blatt.on` | `maDesign2/plan/Plan.jsx:317` |
+| `stunden⧉urlaub-beantragen` | `[data-anker="ma-stunden-urlaub"]` | `.mx-sheet.mx-q-blatt.on` | `maDesign2/stunden/Stunden.jsx:295` |
+| `stunden⧉glocke` | `[data-anker="schale-glocke-knopf"]` | `.mx-sheet.on` (« Benachrichtigungen ») | `notifications/components/NotificationBell.jsx:273` |
+| `tank⧉neue-anfrage` | « Neue Anfrage » | `.mx-sheet.on` | `maB3/TankBlattNeu.jsx` |
+| `tank⧉kraftstoff-konto` | « Mein Konto » | `.mx-sheet.on` | `maB3/TankBlattBeleg.jsx` |
+| `material⧉qr-scannen` | `[data-anker="ma-material-scan"]` | `.modal-bg` | `material/components/MaterialScan.jsx` (ouvreur `MaterialMaBereich.jsx:203`) |
+| `material⧉stueck-detail` | carte d'un article | `.modal-bg` | `material/components/MaterialAktionSheet.jsx` |
+
+Liste établie **depuis le code** (`role="dialog" aria-modal="true"` dans les modules `ma-*`, `maB3`,
+`maTeamB1/B2`, `maDesign2`, `material`), recoupée avec le repérage au navigateur fait avant l'arrêt.
+Les demandes de la pile « Anträge & Belege » (Urlaub, Krankmeldung AU, Sonstiger Antrag,
+Mitarbeitergespräch, Vorschuss) s'ouvrent **dans** `chat⧉antraege-belege` : elles sont couvertes par cette
+case et par `chat⧉antrag-detail`. Les feuilles « Suchen », « Info zur Gruppe », « Problem melden » et les
+tiroirs de `maB3` (Beleg, Material-Übergabe) sont repérées mais hors des 13 les plus utilisées.
+
+> **Masquage** : au moment du commit, tout texte relevé dans `tank⧉kraftstoff-konto`, `chat⧉antrag-detail`
+> et la pile Vorschuss (montants, noms) sera remplacé par « [masqué] » — sélecteur et mesure gardés.
 
 ## 3. Défauts par critère (140 cases d'écran)
 
