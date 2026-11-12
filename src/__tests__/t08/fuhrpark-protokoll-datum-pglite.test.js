@@ -1,5 +1,5 @@
 // ============================================================
-//  T08 (12.11.2026) · M1.ba-13 — migration 20261112990000 (nom provisoire), interrupteur
+//  T08 (12.11.2026) · M1.ba-13 — migration 20261112418510, interrupteur
 //  read_from["fuhrpark:protokoll_datum"] (AUS). « chevauchement refusé côté serveur » : deux mondes,
 //  SANS la migration (avant : tout passe) et AVEC (Schalter AUS = avant ; EIN = futur, passé sans motif et
 //  chevauchement refusés, 42501). Écriture en REST direct (le chemin qui contourne l'app). DONNÉES INVENTÉES.
@@ -7,7 +7,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als } from "../droits-fuites/_basis.js";
 
-const MIG = "20261112990000_t08_fuhrpark_protokoll_datum.sql";
+const MIG = "20261112418510_t08_fuhrpark_protokoll_datum.sql";
 const K = "state:fuhrpark";
 const H = 3600000;
 const vor = (h) => new Date(Date.now() - h * H).toISOString();

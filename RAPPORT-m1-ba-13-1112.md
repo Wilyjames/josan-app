@@ -10,7 +10,7 @@ Concept : `travail/concepts/T08.md` (bus). Interrupteur : `read_from["fuhrpark:p
 | Champ date et heure (défaut maintenant, passé permis avec motif, futur refusé) | FahrzeugProtokollSheet.jsx (EIN), `protokollZeit.js` | FAIT |
 | Pas de chevauchement avec un autre détenteur | `protokollZeitFehler` (client) + migration (serveur, 42501) | FAIT |
 | Le Verlauf garde l'heure de saisie ET l'heure déclarée | repository.js : `ts` + `zeitpunkt`/`zeitpunktGrund` ; Verlauf `zeitpunkt`, `erfasst` | FAIT |
-| Migration NEUVE | `20261112990000_t08_fuhrpark_protokoll_datum.sql` — **nom provisoire**, numéro demandé à A (bus …-zpg3) | ATTENTE A / A.mig |
+| Migration NEUVE | `20261112418510_t08_fuhrpark_protokoll_datum.sql` (réserve M1 ; était le provisoire 990000) | relecture A.mig |
 | Fiche | `docs/schalter/fuhrpark-protokoll-datum.md` | FAIT |
 
 ## Décisions (pourquoi)

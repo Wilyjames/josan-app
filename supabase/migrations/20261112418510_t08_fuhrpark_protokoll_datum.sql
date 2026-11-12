@@ -2,7 +2,7 @@
 -- T08 (M1.ba-13, 12.11.2026) — LE PROTOCOLE VÉHICULE DATÉ APRÈS COUP : LE SERVEUR
 -- REFUSE LE FUTUR, LE PASSÉ SANS MOTIF ET LE CHEVAUCHEMENT — DERRIÈRE
 -- read_from["fuhrpark:protokoll_datum"] = "an", STANDARD AUS.
---   (NOM PROVISOIRE : le numéro est demandé à A sur le bus, 20261112T080418Z-M1_ba-13-A-zpg3.)
+--   Numéro : réserve M1 (travail/NUMEROS.md, 20261112418510).
 -- =============================================================================
 -- BESOIN (concept travail/concepts/T08.md, validé par le propriétaire) : Übernahme et
 --  Rückgabe étaient toujours horodatées « maintenant » (FahrzeugProtokollSheet.jsx →

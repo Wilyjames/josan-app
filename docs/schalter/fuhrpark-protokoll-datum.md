@@ -1,8 +1,8 @@
 # Interrupteur · `fuhrpark:protokoll_datum` — le protocole véhicule daté après coup (T08)
 
 M1.ba-13, 12.11.2026. Concept : `travail/concepts/T08.md` (bus coord/bus-1111), validé par le propriétaire.
-Migration : `supabase/migrations/20261112990000_t08_fuhrpark_protokoll_datum.sql` (**NOM PROVISOIRE**, numéro demandé
-à A ; relecture A.mig). **Standard AUS.**
+Migration : `supabase/migrations/20261112418510_t08_fuhrpark_protokoll_datum.sql` (réserve M1, travail/NUMEROS.md ;
+relecture A.mig). **Standard AUS.**
 
 ## Clé
 `app_config.read_from["fuhrpark:protokoll_datum"]` — `"an"` = EIN ; absente ou toute autre valeur = AUS.
