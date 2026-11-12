@@ -1,4 +1,4 @@
-# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 13:30Z
+# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 14:00Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -192,3 +192,9 @@
 - 35 : base = tête du 34 (c502a3e5b3), pas ed7fbec01e. t34-a la tient en LOCAL, non poussée, rien fusionné avant ma file.
 - File 35, reçus : T51 @b65b8cf3cb ; off-l-03 p2 @028d92c782 (OUI) ; m3t/m3t2 @6fdeffd56a (OUI) ; T23 402160 (OUI M2) ; conf2 @644bf47bd8 (418430 md5 inchangé) ; css-team-kopfzahl @79df9a2af5 (OUI) ; zero-nav @25bb519e03 (sous preuve sous piège) ; r7xm @909ef5be1a ; harnais @65c0a41f97 ; w460 @a1528eeefd ; 431130 ; 431220 sans rejeu ; t37b + 402180 + @08b82cb0fb ; 420400 v2 (80f47488, OUI) → SMART débloqué ; acte c-eventlog unique (avec T11 trg_15c).
 - RETIRÉ : css-wm-tage-leiste. PAS ENCORE : T18 401800, T25 431300 (NON A.mig). Noms de personnes : DERNIER wagon, après OUI M2.
+
+## 14:00Z
+- 34 : suite entière sur c502a3e5b3 à 6/19 lots, seul rouge sceaux-morts ② (préexistant, identique sur ed7fbec01e). papierkorb ⑧ et dokumente-seit ① VERTS dans la suite. Tête inchangée. GO DÉFINITIF à la fin.
+- 35, base proposée à M2 : c502a3e5b3 (et non ed7fbec01e), en attente de son NON éventuel.
+- File 35, en plus : m3t2 @c863bb125b ; supabase-repli m1/ba-14-supabase-repli-1112 @abcea5d82b (OUI chef-lib) ; garde /rest/v1/ = m2/rest-ohne-sitzung-ed7-1112 @89f7e4a078 (PAS a/rest-ohne-sitzung-lib) ; charge-rouges m2/charge-rouges-1112 @ec373afffa ; SMART @d1a9770432 ; p046 431140 @ab023ce1a9 (OUI A.mig attendu) ; Anträge 431180 @fbc94cead1 (relecture attendue).
+- Ne partent pas : FuelSec (réserve) ; T25 (v3 à venir, OUI A.mig requis).
