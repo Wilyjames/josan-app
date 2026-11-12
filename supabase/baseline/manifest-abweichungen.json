@@ -35,6 +35,9 @@
       "spalte:datencenter_dokument_overlay.deleted_at",
       "spalte:fahrgemeinschaft_fahrten.deleted_at"
     ],
+    "20261112431310": [
+      "koerper:wiederherstellung_tabellen(p_sicherung_id uuid)"
+    ],
     "20261111107000": [
       "constraint:nummern_domaenen.nummern_domaenen_domaene_check",
       "constraint:nummern_domaenen.nummern_domaenen_pkey",
