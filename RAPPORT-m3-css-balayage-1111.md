@@ -180,3 +180,21 @@ Masqueur commun final @62a25082af (admin @5d449a41c9) : forme collée → texte 
 - SEUL RESTE PROUVÉ : la famille 3 (pastille « offen ») est mal chiffrée (2,76 annoncé, 5,56 au repos). Cause probable : l'opacité d'un fondu comptée dans le ratio, alors que le relevé imprime la couleur brute.
 - RÈGLE MAINTENUE, plus étroite : chaque cas « contraste » se re-mesure avant correction (bonne pratique de toute façon). Les totaux des audits ne sont PAS déclarés surestimés.
 - Leçon pour tous les bancs : chercher une cible DANS le contenu de l'écran, jamais dans tout le document (le menu latéral porte les mêmes libellés).
+
+## POINT D'ARRÊT 09:45Z — wagons de correction (PASSATION)
+| wagon | branche | tête | état |
+|---|---|---|---|
+| H-CSS-POSTFACH | m3/h-css-postfach-1112 | bb1434959b | LIVRÉ (A …zf7o) |
+| W8-navfaden | m3/css-navfaden-1112 | f14222bbc0 | LIVRÉ (A.chef-train …1jc1) |
+| W9a-postfach-sombre | m3/css-postfach-sombre-1112 | fee73911f7 | LIVRÉ, sur le hotfix (…ke6r) |
+| W9-contraste | m3/css-contraste-1112 | 612d29346c | LIVRÉ, sur W9a (…gm8s) ; styles.js 5 remplacements |
+| W10-glocke | m3/css-glocke-1112 | fc6b3c64da+ | dispo : remplacement styles.js:6737 .55→.85 autorisé, en cours |
+| W11-chat-sticky | m3/css-chat-cls-1112 | 52d45b84ea | admin : CLS non reproduit, sticky + mx-cav-bild en cours |
+Ordre de versement : hotfix → W9a → W9 ; les autres sont indépendants.
+Ouvert : App.jsx:920 kvFarbe light-dark() (4e porteur de f5, lot à part sous jeton A) ; remesure de gf (735 moignons hérités) si M3 la demande.
+Infractions navigateur : gf ARRÊTÉE (2e) ; buero 1re (09:20–09:40Z, arbre de contrôle sans lanceur), déclarée …6sw5 / …sytp.
+Pièges à transmettre :
+- Un banc peut lancer Chromium par un auxiliaire importé : suivre les imports, ou tout lancer sous le lanceur.
+- N peut compter les services de Chromium : lire les hôtes.
+- Chercher une cible dans le contenu de l'écran, pas dans tout le document.
+- Un push nu échoue si la branche locale porte un autre nom : `git push origin <local>:<distante>`.
