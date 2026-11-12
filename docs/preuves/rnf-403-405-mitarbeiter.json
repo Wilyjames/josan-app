@@ -1,0 +1,148 @@
+{
+ "profil": "mitarbeiter",
+ "eintraege": [
+  "ma-tab-heute",
+  "ma-tab-plan",
+  "ma-tab-stunden",
+  "ma-tab-chat",
+  "ma-tab-tank",
+  "ma-tab-material"
+ ],
+ "fautes": [
+  {
+   "profil": "mitarbeiter",
+   "eintrag": "ma-tab-chat",
+   "pfad": "/ma/chat",
+   "modus": "403",
+   "breite": 375,
+   "schrift": 100,
+   "ueberlauf": 0,
+   "gekappt": [],
+   "klein": [
+    "button 87×40 «Chats 1»",
+    "button 80×40 «Für dich»",
+    "button.mx-btn.glass 139×37 «Chat Disposition»",
+    "button.mx-btn.sm 93×32 «Einschalten»",
+    "button.mx-ib0 28×28 «Später»"
+   ]
+  },
+  {
+   "profil": "mitarbeiter",
+   "eintrag": "ma-tab-tank",
+   "pfad": "/ma/tank",
+   "modus": "403",
+   "breite": 375,
+   "schrift": 100,
+   "ueberlauf": 0,
+   "gekappt": [],
+   "klein": [
+    "b 61×16 «Kraftstoff»"
+   ]
+  },
+  {
+   "profil": "mitarbeiter",
+   "eintrag": "ma-tab-material",
+   "pfad": "/ma/material",
+   "modus": "405",
+   "breite": 375,
+   "schrift": 100,
+   "kontrast": [
+    "div.bday-banner 1.02:1 «🎂 Alles Gute zum Geburts»",
+    "b 1.04:1 «QR-Code scannen»",
+    "small 1.04:1 «Mitnehmen oder zurückbrin»"
+   ],
+   "weiss": []
+  },
+  {
+   "profil": "mitarbeiter",
+   "eintrag": "ma-tab-heute",
+   "pfad": "/ma/heute",
+   "modus": "405",
+   "breite": 1280,
+   "schrift": 100,
+   "kontrast": [
+    "div.bday-banner 1.02:1 «🎂 Alles Gute zum Geburts»"
+   ],
+   "weiss": []
+  },
+  {
+   "profil": "mitarbeiter",
+   "eintrag": "ma-tab-plan",
+   "pfad": "/ma/plan",
+   "modus": "405",
+   "breite": 1280,
+   "schrift": 100,
+   "kontrast": [
+    "div.bday-banner 1.02:1 «🎂 Alles Gute zum Geburts»",
+    "i 1.02:1 «DIESE WOCHE»"
+   ],
+   "weiss": []
+  },
+  {
+   "profil": "mitarbeiter",
+   "eintrag": "ma-tab-stunden",
+   "pfad": "/ma/stunden",
+   "modus": "405",
+   "breite": 1280,
+   "schrift": 100,
+   "kontrast": [
+    "div.bday-banner 1.02:1 «🎂 Alles Gute zum Geburts»"
+   ],
+   "weiss": []
+  },
+  {
+   "profil": "mitarbeiter",
+   "eintrag": "ma-tab-chat",
+   "pfad": "/ma/chat",
+   "modus": "405",
+   "breite": 1280,
+   "schrift": 100,
+   "kontrast": [
+    "div.bday-banner 1.02:1 «🎂 Alles Gute zum Geburts»"
+   ],
+   "weiss": [
+    "i.mx-ub «1»"
+   ]
+  },
+  {
+   "profil": "mitarbeiter",
+   "eintrag": "ma-tab-tank",
+   "pfad": "/ma/tank",
+   "modus": "405",
+   "breite": 1280,
+   "schrift": 100,
+   "kontrast": [
+    "div.bday-banner 1.02:1 «🎂 Alles Gute zum Geburts»",
+    "button.mx-btn.gold 1.04:1 «Neue Anfrage»"
+   ],
+   "weiss": []
+  },
+  {
+   "profil": "mitarbeiter",
+   "eintrag": "ma-tab-material",
+   "pfad": "/ma/material",
+   "modus": "405",
+   "breite": 1280,
+   "schrift": 100,
+   "kontrast": [
+    "div.bday-banner 1.02:1 «🎂 Alles Gute zum Geburts»",
+    "b 1.04:1 «QR-Code scannen»",
+    "small 1.04:1 «Mitnehmen oder zurückbrin»"
+   ],
+   "weiss": []
+  },
+  {
+   "profil": "mitarbeiter",
+   "eintrag": "ma-tab-tank",
+   "pfad": "/ma/tank",
+   "modus": "403",
+   "breite": 375,
+   "schrift": 160,
+   "ueberlauf": 0,
+   "gekappt": [],
+   "klein": [
+    "b 61×16 «Kraftstoff»"
+   ]
+  }
+ ]
+}
