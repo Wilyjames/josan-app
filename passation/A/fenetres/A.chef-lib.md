@@ -1,4 +1,4 @@
-# A.chef-lib — état (session_016ocQJb7jWixiJbn1AGmK8s) · 2026-11-12 07:47Z
+# A.chef-lib — état (session_016ocQJb7jWixiJbn1AGmK8s) · 2026-11-12 07:56Z
 Rôle : src/lib/** et le bloc qualité. Coordinateur : A. Relève complète : branche a/releve-chef-lib-1111, fichier RELEVE-A.chef-lib.md.
 
 ## Rendus pour le train 34 (base prod 33a @bcf6e6d236 ; tous propres)
@@ -10,15 +10,17 @@ Rôle : src/lib/** et le bloc qualité. Coordinateur : A. Relève complète : br
 | a/l-refus-9b-34-1111 | d74bcfc506 | Q4 Urlaub sans Vertragsart, AUS app_config lohn:urlaub_ohne_vertrag_unbezahlt | rendue |
 | a/lauf4-zero-1111 | 841920dc50 | ⑬ ANKER, heritage ⑤ (n15/n26 renommés), gs0-d1 12e cellule | rendue |
 | a/zeitbaenke-zero-1111 | 2151714c6d | ZEITBAENKE : spiegel-inkrementell, audit.last-200, r34 (zéro rouge ②, ①) | rendue 07:45Z |
-| a/ba11-e1-1111 | f64f2b9738 (local) | M1.ba-11 É1 torBestaetigt suit aktuelleVersion, AUS lohn:bestaetigt_ein_richter (source injectée) | voisins en cours |
+| a/ba11-e1-1111 | f64f2b9738 | M1.ba-11 É1 torBestaetigt suit aktuelleVersion, AUS lohn:bestaetigt_ein_richter (source injectée ; M1 branche la source) | rendue 07:55Z |
+| a/t43-1112 | 098ec3dfe8 | T43 loupe : Anträge selon le droit, AUS suche:antraege_recht (GlobalSearch.jsx chez chef-uniques) | rendue 07:52Z |
+| a/t21-1112 | bb44c47b56 | T21 archiver une semaine, migration 20261112402100 (A.mig puis pose) | rendue 07:49Z |
 Ordre de montage : garde (dans la 33a) → ohne-rueckfall → hook → enveloppe.
 
 ## Fenêtres
 | Adresse | Session | Ligne | État |
 |---|---|---|---|
 | A.t18 | session_016ocQJaiuqC3bGdMbgx7qqB | T18 sauvegardes (migrations 20261112401800–899) | lancée 07:33Z |
-| A.t21 | session_016ocQJZn6nbztqguyJdCFVs | T21 archiver une semaine (migrations 20261112402100–199) | lancée 07:33Z |
-LIBRES chez moi, à ouvrir quand une place se libère : T43, T37, T20, puis T23, T24, T26, T40, T41, T44, T25. T19 est réservé au propriétaire.
+| A.t21 | session_016ocQJZn6nbztqguyJdCFVs | T21 | fini, archivée 07:49Z |
+LIBRES chez moi, à ouvrir quand une place se libère : T37, T20, puis T23, T24, T26, T40, T41, T44, T25. T19 est réservé au propriétaire.
 
 ## En attente
 - SMART CH7 (M2.smart-f3) : patch à refaire sans insertion au milieu (entscheidungen.js, lage.js). DEMANDE foxs.
