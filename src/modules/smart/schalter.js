@@ -22,6 +22,8 @@ export const SMART_SCHALTER = Object.freeze({
   // retirait l'appel dès la mise en ligne, avant la décision du propriétaire.
   // L'interrupteur est donc dans le sens du retrait : AUS = aujourd'hui.
   KEIN_MODELL: "smart.kein_modell",
+  // Cibles tactiles ≥ 44 px de la Lage et du Josan Assistant (repris de M3 W5c, …sfz9).
+  ZIELE_44: "smart.ziele_44",
 });
 
 let leser = null;

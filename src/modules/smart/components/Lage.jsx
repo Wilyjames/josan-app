@@ -37,7 +37,7 @@
 //  stehen unverändert unter « Mehr » (nichts entfernt). Nicht gelesen ⇒ kein
 //  Block, keine Zahl. Icons am Strich (StartIcon), keine Emojis.
 // ============================================================
-import { useState } from "react";
+import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetzen } from "../zieleStil.js";   // 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien)
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js";
 import StartIcon from "./StartIcon.jsx";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
@@ -326,6 +326,7 @@ export default function Lage({
 }) {
   const radar = useRadarLage(drole, { laden: radarLaden });
   const relais = useRelaisLage({ laden: relaisLaden });
+  useInsertionEffect(() => { zieleStilEinsetzen(); }, []);   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
   const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
   const [alleAuf, setAlleAuf] = useState(false);
   const l = lage || null;
