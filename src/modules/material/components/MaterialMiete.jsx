@@ -201,7 +201,10 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
               <DatumFeld value={kautionForm.datum} max={heute} onChange={(e) => setKautionForm((f) => ({ ...f, datum: e.target.value }))} /></label>
             {kautionFormFehler && <div className="hint">{tt(kautionFormFehler)}</div>}
             <div className="mat-miete-knoepfe">
+              {/* S38 (FAUTE audit-knopf-ohne-grund, A.u-app1 le 11.11) : le bouton refuse ET DIT POURQUOI.
+                  Le motif est celui que le formulaire affiche déjà au-dessus — une seule autorité, `kautionFormFehler`. */}
               <button type="button" className="btn-dark" disabled={!!kautionFormFehler || laeuft} data-anker="material-miete-kaution-bestaetigen"
+                title={kautionFormFehler ? tt(kautionFormFehler) : ""}
                 onClick={() => kautionErstatten(m)}>✓ {tt("Kaution erstattet")}</button>
               <button type="button" className="btn-ghost" onClick={() => setKautionForm(null)}>{tt("Abbrechen")}</button>
             </div>
