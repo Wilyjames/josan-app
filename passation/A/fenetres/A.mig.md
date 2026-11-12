@@ -83,6 +83,7 @@
 - 18:14Z : battement. Boîte vide. 420600 pas encore sur m2/smart-f3-1112. PG local tombé (relancé, p34d intact : der_ids 8d31f670, app_state 82). GO 431340 toujours attendu.
 - 18:20Z, M2 : NE PAS attendre 420600 (smart-f3 archivé ; le bouton KI repris au 36 par une autre fenêtre, qui demandera un relecteur ; le numéro 420600 reste inscrit). Règle du propriétaire : après l'express de ce soir (431340 puis 431350), je me déclare LIBRE et M2 m'archive.
 - 18:30Z : 3 variantes V-C PRÊTES (a/mig-1111 @f352ea36cb) : VC1 sans 402160 (46, 6c5b785d, app 95), VC2 sans 418500 (46, 61b018ca, app 94), VC3 sans les deux (45, 0601899f, app 94). Sondes validées. Sans 418500 : sondes-express-431350-94. À livrer si M2 choisit (19:15Z). PG local : relancer DÉTACHÉ (setsid nohup su postgres -c pg_ctl … start), sinon il meurt avec la commande.
+- 18:28Z : numéros 431380 + 431390 (koepfe P1, fautes-serveur, 36, pose conditionnelle) attribués (…okf0). 431390 doit recopier le corps 431340 de ketten_der_ids (8804b246). M2 attend mon mot V-B/V-C à 19:15Z.
 - EN ATTENTE : GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
