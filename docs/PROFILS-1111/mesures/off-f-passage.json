@@ -1,0 +1,1026 @@
+{
+ "le": "2026-11-11T08:54:15.973Z",
+ "ergebnis": [
+  {
+   "id": "A/icone/icon-192.png",
+   "gruen": true,
+   "was": "/icon-192.png (any) : HTTP 200, 192x192 pour 192x192 annoncés"
+  },
+  {
+   "id": "A/icone/icon-512.png",
+   "gruen": true,
+   "was": "/icon-512.png (any) : HTTP 200, 512x512 pour 512x512 annoncés"
+  },
+  {
+   "id": "A/icone/icon-maskable-512.png",
+   "gruen": true,
+   "was": "/icon-maskable-512.png (maskable) : HTTP 200, 512x512 pour 512x512 annoncés"
+  },
+  {
+   "id": "A/manifeste",
+   "gruen": true,
+   "was": "start_url /, display standalone, 3 icônes"
+  },
+  {
+   "id": "B/mitarbeiter/coquille",
+   "gruen": true,
+   "was": "coquille « / » au cache : 2 entrée(s)"
+  },
+  {
+   "id": "B/mitarbeiter/390/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=89 pad-top 7px"
+  },
+  {
+   "id": "B/mitarbeiter/390/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 13px, débord 0px, droite 390/390"
+  },
+  {
+   "id": "B/mitarbeiter/390/bandeau-encoche [= PR-off-f-02]",
+   "gruen": false,
+   "was": "y=0, padding-top 7px (aucune réserve safe-area)"
+  },
+  {
+   "id": "B/mitarbeiter/390/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (390/390)"
+  },
+  {
+   "id": "B/mitarbeiter/820/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=31 pad-top 7px"
+  },
+  {
+   "id": "B/mitarbeiter/820/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 12px, débord 0px, droite 820/820"
+  },
+  {
+   "id": "B/mitarbeiter/820/bandeau-encoche [= PR-off-f-02]",
+   "gruen": false,
+   "was": "y=0, padding-top 7px (aucune réserve safe-area)"
+  },
+  {
+   "id": "B/mitarbeiter/820/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (820/820)"
+  },
+  {
+   "id": "B/mitarbeiter/1440/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=31 pad-top 7px"
+  },
+  {
+   "id": "B/mitarbeiter/1440/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 12px, débord 0px, droite 1440/1440"
+  },
+  {
+   "id": "B/mitarbeiter/1440/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (1440/1440)"
+  },
+  {
+   "id": "B/mitarbeiter/reprise",
+   "gruen": true,
+   "was": "bandeau « Kein Netz » parti au retour du réseau"
+  },
+  {
+   "id": "C/mitarbeiter/froid",
+   "gruen": true,
+   "was": "onglet neuf sans réseau : app affichée en 661 ms"
+  },
+  {
+   "id": "B/teamleiter/coquille",
+   "gruen": true,
+   "was": "coquille « / » au cache : 2 entrée(s)"
+  },
+  {
+   "id": "B/teamleiter/390/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=89 pad-top 7px"
+  },
+  {
+   "id": "B/teamleiter/390/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 13px, débord 0px, droite 390/390"
+  },
+  {
+   "id": "B/teamleiter/390/bandeau-encoche [= PR-off-f-02]",
+   "gruen": false,
+   "was": "y=0, padding-top 7px (aucune réserve safe-area)"
+  },
+  {
+   "id": "B/teamleiter/390/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (390/390)"
+  },
+  {
+   "id": "B/teamleiter/820/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=31 pad-top 7px"
+  },
+  {
+   "id": "B/teamleiter/820/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 12px, débord 0px, droite 820/820"
+  },
+  {
+   "id": "B/teamleiter/820/bandeau-encoche [= PR-off-f-02]",
+   "gruen": false,
+   "was": "y=0, padding-top 7px (aucune réserve safe-area)"
+  },
+  {
+   "id": "B/teamleiter/820/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (820/820)"
+  },
+  {
+   "id": "B/teamleiter/1440/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=31 pad-top 7px"
+  },
+  {
+   "id": "B/teamleiter/1440/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 12px, débord 0px, droite 1440/1440"
+  },
+  {
+   "id": "B/teamleiter/1440/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (1440/1440)"
+  },
+  {
+   "id": "B/teamleiter/reprise",
+   "gruen": true,
+   "was": "bandeau « Kein Netz » parti au retour du réseau"
+  },
+  {
+   "id": "C/teamleiter/froid",
+   "gruen": true,
+   "was": "onglet neuf sans réseau : app affichée en 672 ms"
+  },
+  {
+   "id": "B/dispo/coquille",
+   "gruen": true,
+   "was": "coquille « / » au cache : 2 entrée(s)"
+  },
+  {
+   "id": "B/dispo/390/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=89 pad-top 7px"
+  },
+  {
+   "id": "B/dispo/390/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 13px, débord 0px, droite 390/390"
+  },
+  {
+   "id": "B/dispo/390/bandeau-encoche [= PR-off-f-02]",
+   "gruen": false,
+   "was": "y=0, padding-top 7px (aucune réserve safe-area)"
+  },
+  {
+   "id": "B/dispo/390/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (390/390)"
+  },
+  {
+   "id": "B/dispo/820/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=31 pad-top 7px"
+  },
+  {
+   "id": "B/dispo/820/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 12px, débord 0px, droite 820/820"
+  },
+  {
+   "id": "B/dispo/820/bandeau-encoche [= PR-off-f-02]",
+   "gruen": false,
+   "was": "y=0, padding-top 7px (aucune réserve safe-area)"
+  },
+  {
+   "id": "B/dispo/820/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (820/820)"
+  },
+  {
+   "id": "B/dispo/1440/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=31 pad-top 7px"
+  },
+  {
+   "id": "B/dispo/1440/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 12px, débord 0px, droite 1440/1440"
+  },
+  {
+   "id": "B/dispo/1440/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (1440/1440)"
+  },
+  {
+   "id": "B/dispo/reprise",
+   "gruen": true,
+   "was": "bandeau « Kein Netz » parti au retour du réseau"
+  },
+  {
+   "id": "C/dispo/froid",
+   "gruen": true,
+   "was": "onglet neuf sans réseau : app affichée en 656 ms"
+  },
+  {
+   "id": "B/lohn/coquille",
+   "gruen": true,
+   "was": "coquille « / » au cache : 2 entrée(s)"
+  },
+  {
+   "id": "B/lohn/390/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=89 pad-top 7px"
+  },
+  {
+   "id": "B/lohn/390/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 13px, débord 0px, droite 390/390"
+  },
+  {
+   "id": "B/lohn/390/bandeau-encoche [= PR-off-f-02]",
+   "gruen": false,
+   "was": "y=0, padding-top 7px (aucune réserve safe-area)"
+  },
+  {
+   "id": "B/lohn/390/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (390/390)"
+  },
+  {
+   "id": "B/lohn/820/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=31 pad-top 7px"
+  },
+  {
+   "id": "B/lohn/820/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 12px, débord 0px, droite 820/820"
+  },
+  {
+   "id": "B/lohn/820/bandeau-encoche [= PR-off-f-02]",
+   "gruen": false,
+   "was": "y=0, padding-top 7px (aucune réserve safe-area)"
+  },
+  {
+   "id": "B/lohn/820/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (820/820)"
+  },
+  {
+   "id": "B/lohn/1440/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=31 pad-top 7px"
+  },
+  {
+   "id": "B/lohn/1440/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 12px, débord 0px, droite 1440/1440"
+  },
+  {
+   "id": "B/lohn/1440/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (1440/1440)"
+  },
+  {
+   "id": "B/lohn/reprise",
+   "gruen": true,
+   "was": "bandeau « Kein Netz » parti au retour du réseau"
+  },
+  {
+   "id": "C/lohn/froid",
+   "gruen": true,
+   "was": "onglet neuf sans réseau : app affichée en 645 ms"
+  },
+  {
+   "id": "B/gf/coquille",
+   "gruen": true,
+   "was": "coquille « / » au cache : 2 entrée(s)"
+  },
+  {
+   "id": "B/gf/390/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=89 pad-top 7px"
+  },
+  {
+   "id": "B/gf/390/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 13px, débord 0px, droite 390/390"
+  },
+  {
+   "id": "B/gf/390/bandeau-encoche [= PR-off-f-02]",
+   "gruen": false,
+   "was": "y=0, padding-top 7px (aucune réserve safe-area)"
+  },
+  {
+   "id": "B/gf/390/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (390/390)"
+  },
+  {
+   "id": "B/gf/820/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=31 pad-top 7px"
+  },
+  {
+   "id": "B/gf/820/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 12px, débord 0px, droite 820/820"
+  },
+  {
+   "id": "B/gf/820/bandeau-encoche [= PR-off-f-02]",
+   "gruen": false,
+   "was": "y=0, padding-top 7px (aucune réserve safe-area)"
+  },
+  {
+   "id": "B/gf/820/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (820/820)"
+  },
+  {
+   "id": "B/gf/1440/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=31 pad-top 7px"
+  },
+  {
+   "id": "B/gf/1440/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 12px, débord 0px, droite 1440/1440"
+  },
+  {
+   "id": "B/gf/1440/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (1440/1440)"
+  },
+  {
+   "id": "B/gf/reprise",
+   "gruen": true,
+   "was": "bandeau « Kein Netz » parti au retour du réseau"
+  },
+  {
+   "id": "C/gf/froid",
+   "gruen": true,
+   "was": "onglet neuf sans réseau : app affichée en 633 ms"
+  },
+  {
+   "id": "B/verwaltung/coquille",
+   "gruen": true,
+   "was": "coquille « / » au cache : 2 entrée(s)"
+  },
+  {
+   "id": "B/verwaltung/390/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=89 pad-top 7px"
+  },
+  {
+   "id": "B/verwaltung/390/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 13px, débord 0px, droite 390/390"
+  },
+  {
+   "id": "B/verwaltung/390/bandeau-encoche [= PR-off-f-02]",
+   "gruen": false,
+   "was": "y=0, padding-top 7px (aucune réserve safe-area)"
+  },
+  {
+   "id": "B/verwaltung/390/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (390/390)"
+  },
+  {
+   "id": "B/verwaltung/820/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=31 pad-top 7px"
+  },
+  {
+   "id": "B/verwaltung/820/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 12px, débord 0px, droite 820/820"
+  },
+  {
+   "id": "B/verwaltung/820/bandeau-encoche [= PR-off-f-02]",
+   "gruen": false,
+   "was": "y=0, padding-top 7px (aucune réserve safe-area)"
+  },
+  {
+   "id": "B/verwaltung/820/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (820/820)"
+  },
+  {
+   "id": "B/verwaltung/1440/bandeau",
+   "gruen": true,
+   "was": "« Kein Netz Deine Eingaben werden gespeichert und sp » y=0 h=31 pad-top 7px"
+  },
+  {
+   "id": "B/verwaltung/1440/bandeau-lisible",
+   "gruen": true,
+   "was": "contraste 5.78, police 12px, débord 0px, droite 1440/1440"
+  },
+  {
+   "id": "B/verwaltung/1440/page",
+   "gruen": true,
+   "was": "défilement horizontal 0px (1440/1440)"
+  },
+  {
+   "id": "B/verwaltung/reprise",
+   "gruen": true,
+   "was": "bandeau « Kein Netz » parti au retour du réseau"
+  },
+  {
+   "id": "C/verwaltung/froid",
+   "gruen": true,
+   "was": "onglet neuf sans réseau : app affichée en 643 ms"
+  },
+  {
+   "id": "D/mise-a-jour",
+   "gruen": false,
+   "was": "SW ChjBMf0J → ChjBMf0J ; rechargement seul false"
+  },
+  {
+   "id": "D/pastille",
+   "gruen": false,
+   "was": "pastille « App aktualisiert » absente après le rechargement"
+  }
+ ],
+ "mess": {
+  "manifest": {
+   "start_url": "/",
+   "display": "standalone",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192",
+     "purpose": "any",
+     "status": 200,
+     "echt": "192x192"
+    },
+    {
+     "src": "/icon-512.png",
+     "sizes": "512x512",
+     "purpose": "any",
+     "status": 200,
+     "echt": "512x512"
+    },
+    {
+     "src": "/icon-maskable-512.png",
+     "sizes": "512x512",
+     "purpose": "maskable",
+     "status": 200,
+     "echt": "512x512"
+    }
+   ]
+  },
+  "profile": {
+   "mitarbeiter": {
+    "390": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 390,
+      "h": 89,
+      "rechts": 390,
+      "fensterB": 390,
+      "fensterH": 844,
+      "ueberlauf": 0,
+      "schrift": "13px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 390,
+      "fensterB": 390,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "820": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 820,
+      "h": 31,
+      "rechts": 820,
+      "fensterB": 820,
+      "fensterH": 1180,
+      "ueberlauf": 0,
+      "schrift": "12px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 820,
+      "fensterB": 820,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "1440": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 1440,
+      "h": 31,
+      "rechts": 1440,
+      "fensterB": 1440,
+      "fensterH": 900,
+      "ueberlauf": 0,
+      "schrift": "12px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 1440,
+      "fensterB": 1440,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "froid": {
+     "ok": true,
+     "ms": 661
+    }
+   },
+   "teamleiter": {
+    "390": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 390,
+      "h": 89,
+      "rechts": 390,
+      "fensterB": 390,
+      "fensterH": 844,
+      "ueberlauf": 0,
+      "schrift": "13px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 390,
+      "fensterB": 390,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "820": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 820,
+      "h": 31,
+      "rechts": 820,
+      "fensterB": 820,
+      "fensterH": 1180,
+      "ueberlauf": 0,
+      "schrift": "12px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 820,
+      "fensterB": 820,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "1440": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 1440,
+      "h": 31,
+      "rechts": 1440,
+      "fensterB": 1440,
+      "fensterH": 900,
+      "ueberlauf": 0,
+      "schrift": "12px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 1440,
+      "fensterB": 1440,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "froid": {
+     "ok": true,
+     "ms": 672
+    }
+   },
+   "dispo": {
+    "390": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 390,
+      "h": 89,
+      "rechts": 390,
+      "fensterB": 390,
+      "fensterH": 844,
+      "ueberlauf": 0,
+      "schrift": "13px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 390,
+      "fensterB": 390,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "820": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 820,
+      "h": 31,
+      "rechts": 820,
+      "fensterB": 820,
+      "fensterH": 1180,
+      "ueberlauf": 0,
+      "schrift": "12px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 820,
+      "fensterB": 820,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "1440": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 1440,
+      "h": 31,
+      "rechts": 1440,
+      "fensterB": 1440,
+      "fensterH": 900,
+      "ueberlauf": 0,
+      "schrift": "12px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 1440,
+      "fensterB": 1440,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "froid": {
+     "ok": true,
+     "ms": 656
+    }
+   },
+   "lohn": {
+    "390": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 390,
+      "h": 89,
+      "rechts": 390,
+      "fensterB": 390,
+      "fensterH": 844,
+      "ueberlauf": 0,
+      "schrift": "13px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 390,
+      "fensterB": 390,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "820": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 820,
+      "h": 31,
+      "rechts": 820,
+      "fensterB": 820,
+      "fensterH": 1180,
+      "ueberlauf": 0,
+      "schrift": "12px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 820,
+      "fensterB": 820,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "1440": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 1440,
+      "h": 31,
+      "rechts": 1440,
+      "fensterB": 1440,
+      "fensterH": 900,
+      "ueberlauf": 0,
+      "schrift": "12px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 1440,
+      "fensterB": 1440,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "froid": {
+     "ok": true,
+     "ms": 645
+    }
+   },
+   "gf": {
+    "390": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 390,
+      "h": 89,
+      "rechts": 390,
+      "fensterB": 390,
+      "fensterH": 844,
+      "ueberlauf": 0,
+      "schrift": "13px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 390,
+      "fensterB": 390,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "820": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 820,
+      "h": 31,
+      "rechts": 820,
+      "fensterB": 820,
+      "fensterH": 1180,
+      "ueberlauf": 0,
+      "schrift": "12px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 820,
+      "fensterB": 820,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "1440": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 1440,
+      "h": 31,
+      "rechts": 1440,
+      "fensterB": 1440,
+      "fensterH": 900,
+      "ueberlauf": 0,
+      "schrift": "12px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 1440,
+      "fensterB": 1440,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "froid": {
+     "ok": true,
+     "ms": 633
+    }
+   },
+   "verwaltung": {
+    "390": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 390,
+      "h": 89,
+      "rechts": 390,
+      "fensterB": 390,
+      "fensterH": 844,
+      "ueberlauf": 0,
+      "schrift": "13px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 390,
+      "fensterB": 390,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "820": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 820,
+      "h": 31,
+      "rechts": 820,
+      "fensterB": 820,
+      "fensterH": 1180,
+      "ueberlauf": 0,
+      "schrift": "12px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 820,
+      "fensterB": 820,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "1440": {
+     "band": {
+      "sel": ".off-leiste",
+      "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladen",
+      "x": 0,
+      "y": 0,
+      "b": 1440,
+      "h": 31,
+      "rechts": 1440,
+      "fensterB": 1440,
+      "fensterH": 900,
+      "ueberlauf": 0,
+      "schrift": "12px",
+      "farbe": "rgb(255, 255, 255)",
+      "grund": "rgb(95,102,114)",
+      "kontrast": 5.78,
+      "position": "sticky",
+      "padB": "7px",
+      "padT": "7px",
+      "z": "9800"
+     },
+     "ueber": {
+      "scrollB": 1440,
+      "fensterB": 1440,
+      "ueber": 0
+     },
+     "felderUnter16": 0
+    },
+    "froid": {
+     "ok": true,
+     "ms": 643
+    }
+   }
+  }
+ }
+}
