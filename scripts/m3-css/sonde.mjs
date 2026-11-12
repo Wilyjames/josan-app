@@ -54,6 +54,9 @@ async function oeffnen(profil, theme, touch) {
     window.__cls = 0;
     try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* pas de layout-shift */ }
   }, theme === "dunkel");
+  // 12.11 (alerte A 06:04Z, websocket realtime PROD ouvert par un HeadlessChrome) : page.route ne voit PAS les WebSocket.
+  // On les coupe ici, hors 127.0.0.1, avant toute page ; chaque tentative est comptée avec les requêtes étrangères.
+  await ctx.routeWebSocket(/.*/, (ws) => { let h = ""; try { h = new URL(ws.url()).hostname; } catch { /* url illisible */ } if (h === "127.0.0.1" || h === "localhost") ws.connectToServer(); else { fremd.push("ws:" + ws.url()); ws.close(); } });
   const page = await ctx.newPage();
   page.setDefaultTimeout(30000);
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); fremd.push(u.href); return r.abort(); });
@@ -143,5 +146,5 @@ const t0 = Date.now();
 await Promise.all(Array.from({ length: Math.min(PAR, jobs.length) }, async () => { while (jobs.length) { const [p, t, tc, br] = jobs.shift(); await lauf(p, t, tc, br); } }));
 schreib.end();
 await browser.close(); await server.close();
-console.log(`fini en ${Math.round((Date.now() - t0) / 1000)} s ; requêtes hors 127.0.0.1 : ${fremd.length}`);
+console.log(`fini en ${Math.round((Date.now() - t0) / 1000)} s ; requêtes hors 127.0.0.1 : ${fremd.length} (dont WebSocket : ${fremd.filter((u) => u.startsWith("ws:")).length})`);
 process.exit(0);
