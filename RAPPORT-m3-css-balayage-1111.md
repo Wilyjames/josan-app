@@ -123,3 +123,21 @@ Restes (constats, fichiers pris ou à A) : postfach ✓ (BaustellenPostfach), st
 - HOTFIX postfach @02abdb9036 : 154 → 0 fautes sur 16 cases, assets 135, piège 0. Il reste la borne « Postfach » à poser à ≤ 480 px (tranché), puis RENDU WAGON à A.
 - 12 voiles (admin @1482e0a5c3) : cible honnête 10 + 2 motivés (fzliste = panneau en ligne ; TeamGruppen = profil MA). 5/10 mesurés.
 - Règle pour le masqueur : un segment après « ma: » n'est jamais exempté.
+
+## POINT D'ARRÊT 08:56Z — PASSATION (pour M2)
+- H-CSS-POSTFACH LIVRÉ : m3/h-css-postfach-1112 @bb1434959b. RENDU WAGON à A (bus …zf7o) : 154 → 0 fautes sur 16 cases, assets 135, merge-tree 0, piège 0. Écart au concept : libellé court ≤ 480 px.
+- W9-contraste (ordre M3 08:53Z) → M3.audit-buero, branche m3/css-contraste-1112 depuis ed6b4c7ad0. Familles cibles :
+  - 1. td.r > span : 1191 cases, 2,34:1 ;
+  - 2. kf-item-d : ~550 ;
+  - 3. wax-tagst.st-offen : 240 ;
+  - 4. pk-leer : 188 ;
+  - 5. kpi-row .kv : 160, 1,91:1 ;
+  - 6. antrag-ic : 160 ;
+  - 7. lnp-zahl : 166, 1,1:1.
+  - styles.js en remplacements sous le jeton de M3.chef-css. Push toutes les 15 min.
+- W8-navfaden → M3.audit-dispo (reprise de gf, arrêtée), tête de départ @43ea972712.
+- 10 voiles admin : 5/10 mesurés.
+- Correction du masqueur après les voiles, chez admin.
+- Wagons de correction restants :
+  - n° 2 : panneau de notifications glocke.aktion-* (22 px, 1,08:1 en sombre ; porteur styles.js) ;
+  - n° 4 : CLS 0,22 de chat⧉neue-nachricht en sombre.
