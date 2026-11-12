@@ -1,4 +1,6 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 19:26Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 20:01Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 20:01Z — 35 : k1676 corrigé a/chef-uniques-t35-e2k1676-1112 @b403eb8890 (6 libellés aktionen.js) ; e2-stammdaten rouge = fixture vieille (droits SMART/t37b), OUI de M2 attendu pour la reprendre ; T38+R16 sortis. 36 : MaPlan @cdf977fa78 OUI hors NAV ; T38 classes a/chef-uniques-t38-klassen36-1112 @6efb2c470e (431360, revert du revert d abord) ; relecteur de T04 (torWache kraftstoff, M1.ba-12).
 
 ## MISE À JOUR 19:26Z — 35 : verbunden-acht @650bd61df4 MONTÉ. T38 feld-merge-klassen : ma migration neuve 431340 (@2b557e28f1) REFUSÉE (hors V-B, numéro pris par ketten-500) ; seul un SQL corrige (pas de seed) → revert R16+T38 au 35 ; @2b557e28f1 = modèle pour le 36, numéro à donner par A.mig. RÈGLE apprise : jamais de migration neuve sans OUI d A.mig et numéro donné.
 
