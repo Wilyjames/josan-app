@@ -34,7 +34,15 @@ Base : coord/train-ecrans-5 @c502a3e5b3 (prod, train 34), puis fusion de a/train
 - Banc : src/__tests__/m3-vitesse-w2-1112/zuschlaege-isoday-zaehlen.rouge.test.js. ROUGE sans patch : 651 isoDay par appel. VERT avec : ≤ 12. Résultat ÉPINGLÉ (sha256 des Zuschläge de 8 Schichten : férié, nuit, dimanche, Silvester, heure d'été, avant le Stichtag) : identique.
 - Gain : environ 650 → ≤ 12 appels isoDay par Schicht. Aucun gain en ms annoncé (pas de build).
 
-## POINT D'ARRÊT (12.11, ~21:45Z)
-- Fait : W1 (cause, banc rouge, patch, vert avec patch, masque 431350 vert sur arbre local 35+431350+patch) ; W2 (profil, banc rouge, patch, vert avec patch, sha identique).
-- En cours : lecteurs W1 (1061 bancs node) sur l'arbre local 35+431350+patch W1 : `banc-mask.sh $(cat lecteurs35.txt)` (arbre de travail local, hors dépôt).
-- Prochaine étape : lecteurs W2 (bancs lohn) avec le patch ; FAUTE W1 à M2 et FAUTE W2 à M1.ba-17 (copie M2, M3) sur le bus ; RENDU ; ligne à M3.
+## W1 POSÉ (jeton M2 …4f3s, ligne 215 seule)
+- src/lib/verlaufTabelle.js:215 remplacée (patch ci-dessus). Banc W1 renommé en .test.js : VERT 3/3. eslint 0.
+- Refusion sur a/train35-1112 @75ab3cf2d4 : propre. 431350 n'est pas encore dans le 35 : le banc du masque est SAUTÉ ici, et VERT sur 35 @3980e182c8 + 431350 + patch (arbre local).
+- Voisins (566 bancs node qui nomment verlaufTabelle, liveGrenze, verlauf_seite, tabelleLesen, verlaufListe, verlaufArchiv ; 2 bancs navigateur écartés par filtre-transitif) : 565 verts, 1 sauté (masque), 0 rouge.
+- Build : AUCUN (en attente du OUI d'A, DEMANDE …itcr). dist/ supprimé.
+- Bancs navigateur : demandés à M2.preuves-36 (bus …byqi).
+- W2 : banc rangé en docs/m3-vitesse-w2-1112/*.txt (patch à M1.ba-17, …5wqu + …iddk : 404/406 lecteurs verts, 1 rouge déjà là sans patch).
+
+## POINT D'ARRÊT (12.11, 21:36Z)
+- Fait : W1 posé et vert, refusionné sur le 35 @75ab3cf2d4 ; FAUTE W2 à M1.ba-17 ; bancs navigateur à M2.preuves-36.
+- En cours : rien.
+- Prochaine étape : refusionner sur la tête FINALE du 35 (+ 431350) quand M2 la donne, rejouer les 3 bancs W1 + masque, avant 23:45Z.
