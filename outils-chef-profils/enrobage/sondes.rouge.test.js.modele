@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
+import { istFalscheAdresse, FAUX_KEY } from "../../scripts/lib/banc-ohne-prod.mjs";
 
 const PROFIL = path.basename(import.meta.url).replace(/-sondes\.rouge\.test\.js$/, "");
 const DOSSIER = path.resolve("scripts/profils-1111");
@@ -17,7 +18,8 @@ const SONDES = fs.readdirSync(DOSSIER).filter((f) => f.startsWith(PROFIL + "-") 
 
 it("garde A présente dans l'arbre (@6dfaaf9adb)", () => {
   expect(() => execSync("git merge-base --is-ancestor 6dfaaf9adb HEAD", { stdio: "ignore" })).not.toThrow();
-  for (const k of Object.keys(process.env)) expect(k.startsWith("VITE_SUPABASE_") ? k : "").toBe("");
+  // les 4 VITE_SUPABASE_* sont retirées par lanceur-sur.sh ; la garde peut en reposer de MORTES (FAUX_URL / FAUX_KEY) : seules celles-là sont admises
+  for (const [k, v] of Object.entries(process.env)) if (k.startsWith("VITE_SUPABASE_")) expect(/_KEY/.test(k) ? v === FAUX_KEY : istFalscheAdresse(v), k).toBe(true);
 });
 
 describe.sequential(PROFIL + " — sondes navigateur sous vitest", () => {
