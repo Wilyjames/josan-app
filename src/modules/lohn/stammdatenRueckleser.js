@@ -20,3 +20,15 @@ export async function stammdatenRueckpruefen(schreiben, pruefe, { lesen = mindes
   try { ok = !!pruefe(frisch); } catch { ok = false; }
   return ok ? "ok" : "verloren";
 }
+
+export const NICHT_GESPEICHERT_TEXT = "NICHT gespeichert — der Server hat die Änderung nicht übernommen. Bitte Admin informieren.";
+/** L21 (M2 …m3pz, les 5 autres sites) : écrire, relire, puis SEULEMENT si la valeur est là (ou la relecture
+ *  impossible) — `ok()` (journal, toast de succès). Sinon le toast rouge, et AUCUNE trace « geändert » au journal.
+ *  Rend la promesse du statut. */
+export function geprueftSchreiben(schreiben, pruefe, { ok = null, toast = null, was = "", lesen = undefined } = {}) {
+  return stammdatenRueckpruefen(schreiben, pruefe, lesen ? { lesen } : undefined).then((st) => {
+    if (st === "verloren") { if (typeof toast === "function") toast(`${was ? was + " · " : ""}${NICHT_GESPEICHERT_TEXT}`, "err"); }
+    else if (typeof ok === "function") { try { ok(st); } catch { /* le journal ne bloque jamais */ } }
+    return st;
+  });
+}

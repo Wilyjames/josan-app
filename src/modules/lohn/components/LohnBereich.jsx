@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -2054,9 +2054,9 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   const urlaubsentgeltSetzen = (an) => {
     if (an === urlaubsentgelt13Wochen(sd)) return;
     const neu = { ...sd }; if (an) neu.urlaubsentgelt = "13wochen"; else delete neu.urlaubsentgelt;
-    setStammdaten(neu);
-    journal("urlaubsentgelt_geaendert", { regel: "Urlaubsentgelt" },
-      an ? "8 Std. × Grundlohn" : "13-Wochen-Durchschnitt", an ? "13-Wochen-Durchschnitt" : "8 Std. × Grundlohn");
+    geprueftSchreiben(setStammdaten(neu), (f) => urlaubsentgelt13Wochen(f) === !!an, { toast, was: tt("Urlaubsentgelt"), ok: () => journal("urlaubsentgelt_geaendert", { regel: "Urlaubsentgelt" },   // L21 (M1.ba-03b) : le journal après relecture
+      an ? "8 Std. × Grundlohn" : "13-Wochen-Durchschnitt", an ? "13-Wochen-Durchschnitt" : "8 Std. × Grundlohn") });
+    // (L21 : `setStammdaten` ne rejette jamais — la relecture dit si le réglage est vraiment posé)
   };
   const absenzStandard = (vertragId) => {
     const A = { ...(sd.absenzRegeln || {}) };
@@ -2307,7 +2307,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               <GeduldigesFeld className="inp" type="date" data-testid="lohn-up-regel-ab"
                 value={upRegelAb(sd)}
                 pruefen={(v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "").trim()) ? "" : "Bitte ein Datum eingeben")}
-                onCommit={(v) => upRegelAbSetzen(sd, setStammdaten, journal, v)} />
+                onCommit={(v) => upRegelAbSetzen(sd, setStammdaten, journal, v, toast)} />
             </label>
           </div>
           <div className="hint" style={{ marginTop: 4 }}>{tt("Die Regel „UP nur bei Vollzeit bezahlt, unbezahlte UP nicht im AZK-Ist“ gilt für Monate, die am oder nach diesem Tag beginnen. Frühere Monate rechnen weiter mit der alten Regel (UP für alle bezahlt und im AZK-Ist), auch wenn sie neu gerechnet werden. Standard: 01.11.2026.")}</div>
@@ -2328,7 +2328,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               </label>
             </div>
             <div className="hint" style={{ marginTop: 4 }}>{tt("Beispiel: Grundlohn 18 €/Std., in den 13 Wochen davor viele Nachtschichten — Durchschnitt 21 €/Std. Standard: 8 × 18 € = 144 € pro Urlaubstag. Durchschnitt: 8 × 21 € = 168 € pro Urlaubstag. Die Zahl der Urlaubstage auf dem Urlaubskonto ändert sich dadurch nicht.")}</div>
-          </div><AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} /><VmaAussendienstFeld sd={sd} setStammdaten={setStammdaten} journal={journal} />{/* 31.10.2026 · B-13 (K1E-17) : AZK-Abbau bezahlt / auch ohne Guthaben / Aufbau ausgezahlt (alle Std AUS) / gilt ab (Std 01.11.2026) — der Lohn-Manager entscheidet */}
+          </div><AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} toast={toast} /><VmaAussendienstFeld sd={sd} setStammdaten={setStammdaten} journal={journal} toast={toast} />{/* 31.10.2026 · B-13 (K1E-17) : AZK-Abbau bezahlt / auch ohne Guthaben / Aufbau ausgezahlt (alle Std AUS) / gilt ab (Std 01.11.2026) — der Lohn-Manager entscheidet */}
         </div>
       </section>
 
@@ -2596,12 +2596,12 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
 // B-05 (K1E-16, K1-Entscheide 31.10.2026) : le Stichtag de la règle UP
 // (QCM B3/W1I.5) — réglé dans Konditionen par le Lohn-Manager ; la règle
 // d'abord, le témoin ensuite (S164-5). Le standard (01.11.2026) n'est pas rangé.
-function upRegelAbSetzen(sd, setStammdaten, journal, wert) {
+function upRegelAbSetzen(sd, setStammdaten, journal, wert, toast = null) {
   const neuWert = String(wert || "").trim(); const vorher = upRegelAb(sd);
   if (!neuWert || neuWert === vorher) return;
   const neu = { ...sd }; if (neuWert === UP_REGEL_AB_STANDARD) delete neu.upRegelAb; else neu.upRegelAb = neuWert;
-  setStammdaten(neu);
-  journal("up_regel_ab_geaendert", { regel: "UP-Regel (Schulung) gilt ab" }, vorher, neuWert);
+  geprueftSchreiben(setStammdaten(neu), (f) => upRegelAb(f) === neuWert, { toast, was: tt("UP-Regel (Schulung) gilt ab"), ok: () => journal("up_regel_ab_geaendert", { regel: "UP-Regel (Schulung) gilt ab" }, vorher, neuWert) });   // L21 (M1.ba-03b)
+  // (L21 : sans relecture, le journal disait « geändert » même quand le serveur n'avait rien écrit)
 }
 
 // ============================================================
