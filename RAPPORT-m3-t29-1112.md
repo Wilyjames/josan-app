@@ -22,8 +22,16 @@ Rouges sur la prod : les deux fichiers importent `src/modules/rueckgaengig/**`, 
 `m1c-p039-1-archiv-holen-ohne-muelleimer`, `kraftstoff-adresse-nur-mit-recht`, `pr-gf-c-12-adresse-nur-recht-schalter`, `adressen-panel-schreiben`, `uka-adressen-panel`, `uka-woche-schirm`, `audit1011-baustelle-archivieren` → 7/7 verts (avec mes 2 bancs : 9 fichiers, 42 cas, 0 rouge).
 `audit1011-baustelle-archivieren` ② épingle le TEXTE SOURCE de la question du panneau : la question est donc restée en place, seule l'offre a été ajoutée après l'écriture.
 
-## FAUTES à A
-- FAUTE T29-1 (à envoyer) : `delSchichtAusfuehren` (App.jsx:8377) et la boîte (App.jsx:12153-12160) — la suppression d'une Schicht n'offre pas « Rückgängig ».
+## Gardiens d'arborescence rejoués (fichiers neufs dans src/modules/)
+`design.klassen-existieren`, `design.kein-backtick-in-styles`, `seiten-abdeckung`, `styles-zitate-verankert`, `interaktion.repository-methodes` → 5/5 verts, 94 cas.
+Suites de module : `src/modules/stammdaten`, `src/modules/rueckgaengig`, `src/__tests__/mod-stammdaten-1111`, `src/__tests__/k1-uka` → 9/9 verts, 59 cas.
+
+## FAUTE T29-1 → A (copie M3.chef-perf)
+`src/legacy/App.jsx` (compte A) — supprimer une Schicht ne se défait pas.
+- Patch : `docs/m3-t29-1112/FAUTE-T29-1.patch` — **6 remplacements, aucune insertion**, `wc -l` de App.jsx inchangé (22520 avant et après).
+- Banc : `docs/m3-t29-1112/FAUTE-T29-1.banc.txt` — **rouge sans le patch (3 cas sur 5), vert avec (5/5)**, prouvé en local, patch appliqué hors commit puis retiré (`git diff src/legacy/App.jsx` → vide sur ma branche).
+- Le patch n'ouvre AUCUNE porte : il branche la suppression sur `dupZurueck` / `dupRueckgaengig`, qui restaure déjà par `updateWeek` — la même porte que `mut`. Aucune RPC, aucune migration, aucun DELETE. Derrière `read_from["ui:toast_rueckgaengig"]`, AUS → le toast d'hier, mot pour mot.
+- eslint sur App.jsx patché : 0 erreur, 1 avertissement — `4492:185 Unused eslint-disable directive`, **préexistant** (ligne non touchée ; même avertissement sur la prod @bcf6e6d236, vérifié en remettant le fichier d'origine).
 
 ## POINT D'ARRÊT
-Module + archivage livrés et verts. **Reste** : la FAUTE T29-1 (patch de remplacement App.jsx, banc rouge sans / vert avec), puis le RENDU sur le bus.
+Module, archivage et FAUTE T29-1 livrés ; bancs et lecteurs à 0 rouge. **Reste** : RENDU sur le bus, puis attendre le verdict de A (qui seul pose le patch App.jsx et bascule l'interrupteur après preuve).
