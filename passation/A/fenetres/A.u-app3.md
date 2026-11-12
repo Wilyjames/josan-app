@@ -1,8 +1,9 @@
-# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 09:51Z
+# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 10:13Z
 ## Rôle et fichiers dont je suis le seul auteur
 2e fenêtre App.jsx (chef : A.chef-uniques). Remplacements seuls dans src/legacy/App.jsx (wc 22520 ; styles 21440 ; roles 1901).
 Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3-f-1111/, u-app3-g-1111/, u-app3-h-1111/, u-app3-archiv-1112/ ; RAPPORT-a-u-app3-*.md ; docs/schalter/lohn-ma-uuid-eindeutig-app.md.
 ## FAIT aujourd'hui
+- Bancs navigateur (ordre retiré à 10:10Z) : 09:53Z–10:10Z sur la prod 41e9dfc9f7 (worktree fus détaché), garde 6dfaaf9adb, env -u ×6, SANS le piège de M2. Lots 0 à 2 joués (57 fichiers), lot 3 tué. 1 rouge, P027-5 (connu de la prod). 0 tentative Supabase relevée ; un appel Google de Chromium n'aurait pas été vu. STOP 10:10:54Z, dist/ supprimés. Logs : scratchpad/nav/.
 - Charge (diagnostic, prod 0ff68935e1) : r35 « Matrix = Code » (calcul de la matrice à la collecte) et r1-nachzug-szenen ② (une mémoire par porte), 25,8 s → 5,9 s, 0 rouge / 49, expect et délais inchangés. Hors App.jsx : FAUTE + patch au chef (bus …s4jj), patch dans scratchpad/FAUTE-charge-r35-r1nachzug.patch.
 - SONDE pré-fusion du 34 (locale, non poussée) : a/u-app3-prefusion34-1112 @4691961429, dans le worktree scratchpad/fus. 1 conflit (App.jsx:11214-11215, perfplan × h, union). 1264 lecteurs : seul rouge, mon banc g, corrigé. Rendu 09:18Z (bus …vq67).
 - c a/u-app3-c-1111 @838c19044a — E1/D7/C7, material-4/6, L26, L28 ; contient m1/ba-05-suite ; 33b fusionnée ; transpositions l09-s206-5 (fcc027ed31) et agenten-responsive-bestand (edc53137dd). Suite entière triée : 0 rouge de c (8 de prod, 4 artefacts de M1, r1-nachzug sous charge). Rendu 09:05Z (bus …94iv).
@@ -13,7 +14,7 @@ Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3
 - g a/u-app3-g-1111 @797de48837 — 477-7.3 kontoId dans 4 kontext + ein.relais, sur 33a (l-refus-8). 609/609. PAS rendu (voir J'ATTENDS).
 - Avant : wagon 7 @b3bcb45c76, b @26d529dc2f, d @98336c0623, marge @104d431ce2 (rendus).
 ## EN COURS
-- Rien qui tourne. Branches en attente : archivage a/u-app3-archiv-1112 @b5907b8f46 (en cours poussé), g @797de48837.
+- Rien. J'attends la prochaine tâche du chef (10:11Z).
 
 ## À FAIRE ensuite
 1. (fait : T34/T45 rendu.) 2. Archivage : fusionner la branche d'A.chef-lib (plan.archivieren) et celle de M2 (droit serveur), puis RENDU. 3. g : RENDU quand les composants passent konto. 4. Plus tard : A#5, 025-F4, L27.
@@ -23,6 +24,7 @@ Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3
 - Porteur (demandé à A par le chef, ~06:45Z) : AssistentFrage.jsx:534 et PlanungsPanel.jsx:283 passent `konto` à relaisVorschlagen. Pour g.
 - M1 : régénérer les artefacts de m1/ba-05-suite (kontrollen ①, leser-anker ⑬, liens ⑦⑨, carte echtzeit), routé par le chef depuis le RENDU de c 09:05Z.
 ## Pièges connus
+- NAVIGATEUR : plus jamais sous la seule garde. Seulement sous le lanceur-piège de M2 (CHROME_PATH=/opt/pw-browsers/chromium, guetteur IP prod), décision (b) de A à 09:31Z. Les bancs navigateur sont chez zero (A.chef-train).
 - La sonde pré-fusion a/u-app3-prefusion34-1112 est une branche LOCALE du worktree scratchpad/fus, à ne pas pousser ; fus est détaché sur 0ff68935e1.
 - Le hook .claude/hooks/session-start.sh reconstruit dist/ à chaque reprise, AVEC les clés prod : supprimer "${W:?}/dist" d'abord. Ne jamais construire dist/ (repli prod en dur dans src/supabase.js) : v10.oeil est un rouge attendu.
 - Navigateur seulement dans un arbre qui contient la garde 6dfaaf9adb (`git merge-base --is-ancestor 6dfaaf9adb HEAD`).
@@ -31,4 +33,4 @@ Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3
 - Un droit par nom de rôle (JS ou SQL) fait rougir rollen-inventar-wache ; un rechtOderStandard neuf exige l'entrée au catalogue (w4).
 - Bus : refus si le texte contient `password\s*=` ; le push de coord/bus-1111 peut demander un merge.
 ## Règles
-0 signature (pas de Co-Authored-By, commits -c user.name=A.u-app3 -c user.email=noreply@josan.invalid) ; 0 insertion App/styles/roles ; 0 navigateur hors garde ; 0 secret ; env -u VITE_SUPABASE_* au build et à vitest ; merge seulement ; pas de PR, stash ni force-push. Écart déclaré : aucun.
+0 signature (pas de Co-Authored-By, commits -c user.name=A.u-app3 -c user.email=noreply@josan.invalid) ; 0 insertion App/styles/roles ; 0 navigateur (seulement sous le lanceur-piège de M2, sur ordre) ; 0 secret ; env -u VITE_SUPABASE_* au build et à vitest ; merge seulement ; pas de PR, stash ni force-push. Écart déclaré : aucun.
