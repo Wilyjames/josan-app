@@ -9,8 +9,8 @@
 //     rend exactement la couleur d'avant ;
 //   ② SOMBRE LISIBLE : avec un jeton existant, le fond résolu dans [data-theme=dark] est sombre et le
 //     texte s'y lit (≥ 4,5:1) ;
-//   ③ les 4 jetons neufs (--kf-hinweis-*, --feiertag-*) : demandés à chef-uniques-a. Tant qu'ils n'existent
-//     pas, le repli garde le clair ; dès qu'ils existent, ils doivent être lisibles en sombre ET égaux en clair.
+//   ③ les 4 jetons neufs (--kf-hinweis-*, --feiertag-*) : définis seulement en sombre (src/styles/dunkel.js,
+//     @media not print) ; en clair, le repli var(--…, ancienne couleur) rend l'ancienne couleur.
 //  ROUGE AVANT : ① et ② (les 12 lignes portent encore C.lineSoft, #FFF6E9, #F6EFDD, #fff).
 //  Lecture statique des sources : AUCUN navigateur, AUCUN réseau.
 // ============================================================
@@ -19,12 +19,13 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { css, C } from "../../styles.js";
+import { DUNKEL_CSS } from "../../styles/dunkel.js";
 
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const iHell = css.indexOf("--st-voll-tx:");
 const iDunkel = css.indexOf("[data-theme=dark]{", iHell);
 const HELL = css.slice(css.lastIndexOf("--grund:", iHell), iDunkel);
-const DUNKEL = css.slice(iDunkel, css.indexOf("@media print", iDunkel));
+const DUNKEL = css.slice(iDunkel, css.indexOf("@media print", iDunkel)) + "\n" + ((/@media not print\{\[data-theme=dark\]\{([^}]*)\}\}/.exec(DUNKEL_CSS) || [])[1] || "").replace(/;?$/, ";");
 const def = (block, name) => { const m = [...block.matchAll(new RegExp("--" + name + "\\s*:\\s*([^;]+);", "g"))]; return m.length ? m[m.length - 1][1].trim() : null; };
 const aufloesen = (wert, block) => {
   const m = /^var\(--([a-z0-9-]+)(?:\s*,\s*([^)]+))?\)$/i.exec(String(wert).trim());
@@ -80,8 +81,8 @@ describe("hotfix sombre — 12 styles en ligne", () => {
     for (const [tok, alt] of [["st-ok", C.green], ["st-warn", C.amber], ["st-gefahr", C.red]]) expect(def(HELL, tok)).toBe(alt);
   });
 
-  it("③ SOMBRE LISIBLE : avec un jeton existant, fond sombre et texte ≥ 4,5:1", () => {
-    for (const f of FAELLE.filter((x) => !x.neuJeton)) {
+  it("③ SOMBRE LISIBLE : les 12, fond sombre et texte ≥ 4,5:1 (jetons de styles.js et de dunkel.js)", () => {
+    for (const f of FAELLE) {
       const { bg, fg } = werte(f);
       const b = aufloesen(bg, DUNKEL);
       expect(lum(b), f.name + " fond sombre " + b).toBeLessThan(0.05);
@@ -90,7 +91,8 @@ describe("hotfix sombre — 12 styles en ligne", () => {
     for (const tok of ["st-ok", "st-warn", "st-gefahr"]) expect(kontrast(def(DUNKEL, tok), def(DUNKEL, "flaeche-tief")), tok).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("④ jetons neufs (chef-uniques-a) : s'ils existent, égaux en clair et lisibles en sombre ; sinon le repli garde le clair", () => {
+  it("④ jetons neufs : définis SEULEMENT en sombre (dunkel.js, hors impression) ; le clair passe par le repli", () => {
+    expect(DUNKEL_CSS).toMatch(/@media not print\{\[data-theme=dark\]\{--kf-hinweis-fl:/);
     for (const f of FAELLE.filter((x) => x.neuJeton)) {
       const { bg, fg } = werte(f);
       const tb = /--([a-z0-9-]+)/.exec(bg)[1], tf = /--([a-z0-9-]+)/.exec(fg)[1];
