@@ -233,6 +233,9 @@
     ],
     "20261111429520": [
       "koerper:werksreset_tabellen(p_wer text, p_grund text, p_trocken boolean)"
+    ],
+    "20261111429530": [
+      "koerper:lohn_ma_uuid(p_ref text)"
     ]
   },
   "jamais": {
