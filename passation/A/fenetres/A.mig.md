@@ -81,7 +81,8 @@
 - 17:59Z, M2 urgent (3 erreurs 500 en prod) : 431340 AVANT le 35, directement en prod : 3 OUI (pas d'écrasement par la V-B ; pose seule propre, app_state 82 ; V-B propre par-dessus). Sonde a/mig-1111 @fc793a35a7 sondes-express-c502.sql. Si elle part, l'express = 431350 seule : sonde à faire (app_state 95).
 - 18:00Z : M2 a vérifié la prod (max 431220, 877, der_ids 8d31f670 = p34d). Sonde 431350 seule (V-B + 431340, app_state 95) : a/mig-1111 @6b073234e0 sondes-express-431350.sql, validée 11/0. Ordre des sondes : c502 → 35-VB → 431350. 431340 attend fautes-serveur + le propriétaire.
 - 18:14Z : battement. Boîte vide. 420600 pas encore sur m2/smart-f3-1112. PG local tombé (relancé, p34d intact : der_ids 8d31f670, app_state 82). GO 431340 toujours attendu.
-- EN ATTENTE : fichier 420600 (smart-f3) ; GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
+- 18:20Z, M2 : NE PAS attendre 420600 (smart-f3 archivé ; le bouton KI repris au 36 par une autre fenêtre, qui demandera un relecteur ; le numéro 420600 reste inscrit). Règle du propriétaire : après l'express de ce soir (431340 puis 431350), je me déclare LIBRE et M2 m'archive.
+- EN ATTENTE : GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
 - Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
