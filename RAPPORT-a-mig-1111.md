@@ -888,6 +888,10 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
 - Pour qu'A7 entre en 33a, il faut une migration NEUVE qui ne porte que ①, la forme « schalter », inerte sans règle qui la nomme. Elle doit être relue et prouvée, et 429300 devra alors la sauter. Sinon, A7 attend le 34 avec 429300.
 - Aucun changement à LISTE-POSE-33.
 
+### §11.42 (12.11) — zurueck-auf-27-10 ③ et A7 express
+- ③ sur le candidat 78b54ab96f : le Rückweg laisse la part de 20261111422100 sur state:fuelreq (règle t24, fuelreq sans « ma »). Le rouge vient du banc. Acte de registre @ab88e7b10f : fuelreq entre dans NACH_STICHTAG_ENGER, avec un contrôle exact contre le Stichtag. Résultat : 10/10.
+- A7 @f2599a7644 : OUI. Preuve dans docs/a-mig-preuve-33/a7-f2599a7644/ ; lignes 33a dans LISTE-POSE-33.txt ; commit @0be78b0380.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
