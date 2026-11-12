@@ -6,9 +6,11 @@
 //    §3.1 statut d'un LN · §3.2 montants d'un LN · §3.3 positions · §3.4 KPI du Los · §3.5 Cockpit et vue mensuelle ·
 //    §4.1 seuils · §9.3–§9.5, §9.9 les formules. Valeurs de contrôle : docs/T51-BANCS.md (cas B-*).
 //  Décisions : E1 (doublon de Rechnungs-Nr. sur TOUS les Lose du projet), E8 (budget actuel pour tous les mois),
-//  E9 (fenêtre de Projektbeginn à Projektende, au moins jusqu'au mois courant, plafond 36 mois ; 13 mois sans dates).
-//  E2 (correctif) : « Bezahlt » a UNE source, ce fichier. Date de paiement valide ≤ heute = Bezahlt ; date dans le futur =
-//  ne compte pas (reste RE offen) ; sans date mais `validiert === true` = Bezahlt si param.ohneDatumZaehltValidiert (défaut true).
+//  E9 (réponse du propriétaire : courbe de Projektbeginn à Projektende, plafond 36 mois ; sans Ende : jusqu'au mois de
+//  `heute`, sinon 13 mois comme le tableur).
+//  E2 (réponse du propriétaire) : un LN compte AU PAIEMENT. « Bezahlt » a UNE source, ce fichier. Date de paiement valide
+//  ≤ heute = Bezahlt ; date dans le futur = ne compte pas (reste RE offen) ; « validé, pas payé » = RE offen, à part
+//  (`validiert: true` sur la ligne). param.ohneDatumZaehltValidiert (défaut FALSE) le compterait payé : option, pas la règle.
 //  Ni Handlung ni Alarm-Zentrale ici (ba-13 : sa propre unité, qui importe ce fichier).
 //
 //  ENTRÉES (formes neutres ; W6 et W3 les remplissent) :
@@ -21,7 +23,7 @@
 //    register[] (W3, statuts déjà ramenés au tableur) = { losId, nr, status: "entwurf"|"beantragt"|"genehmigt"|"abgelehnt",
 //                                                         mengeBeantragt, mengeGenehmigt }
 //    param = { alarm, warn, ziel, mwst, beginn, ende, ohneDatumZaehltValidiert, toleranzEur }
-//            — défauts 25 % / 40 % / 50 % / 19 % / true / 1 € (« Toleranz RE – LN (€) » de W6 ; négatif ou non numérique → 1 €).
+//            — défauts 25 % / 40 % / 50 % / 19 % / false / 1 € (« Toleranz RE – LN (€) » de W6 ; négatif ou non numérique → 1 €).
 //    heute = « JJJJ-MM-TT », la date du jour, PASSÉE par l'appelant (sans elle, toute date de paiement valide compte).
 // ============================================================
 
@@ -69,7 +71,7 @@ export function edate(iso, n) {
 export function trackerParameter(p = {}) {
   const z = (k) => (istZahl(p && p[k]) ? num(p[k]) : TRACKER_STANDARD[k]);
   return { alarm: z("alarm"), warn: z("warn"), ziel: z("ziel"), mwst: z("mwst"), beginn: txt(p && p.beginn) || "", ende: txt(p && p.ende) || "",
-    ohneDatumZaehltValidiert: !(p && p.ohneDatumZaehltValidiert === false),
+    ohneDatumZaehltValidiert: !!(p && p.ohneDatumZaehltValidiert === true),
     toleranzEur: istZahl(p && p.toleranzEur) && num(p.toleranzEur) >= 0 ? num(p.toleranzEur) : ABWEICHUNG_EUR };
 }
 
@@ -229,15 +231,15 @@ export function projektTracker(projekt, { register = [], param, heute = "" } = {
 }
 
 /**
- * La vue mensuelle (§3.5, AX…BP). E8 : le budget ACTUEL (NT inclus) pour tous les mois. E9 : de Projektbeginn jusqu'à
- * Projektende, au moins jusqu'au mois de `heute`, plafond 36 mois ; sans Ende ni `heute` : 13 mois (le tableur).
+ * La vue mensuelle (§3.5, AX…BP). E8 : le budget ACTUEL (NT inclus) pour tous les mois. E9 (propriétaire) : de
+ * Projektbeginn à Projektende, plafond 36 mois ; sans Ende : jusqu'au mois de `heute` ; sans l'un ni l'autre : 13 mois.
  * Payé = Rechnung brutto des LN « Bezahlt » par DATE DE PAIEMENT, / (1 + MwSt). Un LN payé SANS date (E2, validé) se
  * place à son LN-Datum ; sans aucune date, il compte dès le premier mois (le reste mensuel = le reste du KPI).
  */
 export function monatsUebersicht(lose, { param, heute = "" } = {}) {
   const P = trackerParameter(param);
   if (tagNr(P.beginn) === null) return [];
-  const bis = Math.max(tagNr(P.ende) ?? -Infinity, tagNr(heute) ?? -Infinity);
+  const bis = tagNr(P.ende) ?? tagNr(heute) ?? -Infinity;
   let n = MONATE_TABLEUR;
   if (Number.isFinite(bis)) { n = 1; while (n < MONATE_MAX && tagNr(edate(P.beginn, n)) <= bis) n++; }
   const budgetGesamt = lose.reduce((s, x) => s + x.kpi.budget, 0);

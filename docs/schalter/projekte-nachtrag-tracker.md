@@ -20,6 +20,32 @@ Les wagons suivants de T51 qui prennent la même clé s'ajoutent à la liste « 
 - Cloches LV : `LvWaechter` appelle `lvAlarmeTracker` (trackerAlarm.js) au lieu de `lvAlarme`. Préfixe, type et destinataires sont les mêmes. Étages : jetzt (wichtig), jetzt-erschoepft (kritisch), laeuft « NT läuft – nachfassen » (wichtig), prognose (info). Pas de cloche « gesamt » (E7).
 - AUS : `lvAlarme` à l'identique (banc t51-w4-glocke-aus), onglet null. Aucune migration.
 
+## Ce que l'interrupteur change (W3, M1.ba-15, m1/t51-w3-1112) — plan `docs/T51-W3-PLAN.md`
+- **Registre « Nachträge » du Tracker**, en lecture seule, dans un projet, au-dessus des cartes « Nachträge » (`ProjekteBereich.jsx:1072`).
+  - D'abord l'« Übersicht je Los », puis une ligne par Nachtrag × position (colonnes B–O du tableur).
+  - Filtres Los, Status et Position ; une pastille par Los ; un groupe « ohne Los » (E16) ; la ligne d'aide ; les storniert masqués.
+  - Les gestes (statut, motif, PDF, Bearbeiten) restent sur les cartes.
+- **Règle** : `src/modules/projekte/trackerStatus.js`. C'est la seule table des statuts app → tableur (§A.1) : `pruefung` = Entwurf, et beantragt offen = `eingereicht` seul.
+- AUS : le registre n'est pas monté, et l'écran reste celui d'aujourd'hui.
+- **E16 · le Los obligatoire à la création** (décision du propriétaire, définitive ; attribué par M1 à 11:00Z). Dans le formulaire « Nachtrag frei erfassen » (`ProjekteBereich.jsx`, l.1041 et l.1053-1056) :
+  - sous AN, un choix du Los (`TrackerLosWahl.jsx`) apparaît ;
+  - tant qu'aucun Los du projet n'est choisi, le bouton « Erfassen » reste grisé, avec le message `losPflicht` (`trackerStatus.js`) ;
+  - le Nachtrag créé porte `ref: lv:<losId>`.
+- Sous AUS, l'appel au dépôt reste identique et la création sans Los reste possible. Le dépôt (`nachtragErfassen`) reste permissif : aucun geste n'est retiré.
+- Les Nachträge détectés (`ProjekteBereich.jsx:346`) ne passent pas par ce formulaire. Ils vont, comme les anciens Nachträge, dans le groupe « ohne Los », qui reste visible.
+
+E4 · la Menge genehmigt (décision de M1 à 11:01Z : sous AUS, rien ne lit `mengeGenehmigt`) :
+- `nachtragMengenDesLos` (`lvLose.js:111`) compte `positionen[].mengeGenehmigt` **sous AN seulement** (`ctx.trackerAn`), clé absente = la Menge demandée. Sous AUS : la Menge demandée, comme aujourd'hui, même si la clé a été écrite sous AN.
+- `projekteRepository.nachtragStatus(…, { mengenGenehmigt })` la pose au pas « genehmigt ». La commande `nachtragEinreichen` (`src/lib/befehle.metier.js`) la transmet (FAUTE posée par A.chef-lib, `a/t51-w3-lib-1112`) ; seul l'écran du Tracker (AN) la donnera.
+- Le registre (`trackerStatus.js`, lu par `TrackerRegister`) ne vit que sous AN.
+
+Bancs W3 (`src/modules/projekte/__tests__/`) :
+- `t51-w3-register` : AUS (non monté, `an={false}` → rien, LV identique) et AN ;
+- `t51-w3-uebersicht-je-los` : B-REG-010…013, E1, E2, E16 ;
+- `t51-w3-menge-genehmigt` : E4, E5, la porte ;
+- `t51-w3-statuskarte` : la table des statuts ;
+- `t51-w3-los-pflicht` : E16, AUS création sans Los identique, AN refus avec message, « ohne Los » visible.
+
 ## Ce que l'interrupteur change (W6, M1.ba-04 : Parameter et LV)
 - Panneau « LV & Lose » du projet, onglets **Parameter** et **LV** (`TrackerParameter.jsx`, `TrackerLv.jsx`). Ce sont les feuilles du même nom dans le tableur.
 - **Parameter** : Alarm, Warn, MwSt, Ziel-Rest, Toleranz RE – LN, Projektbeginn et Projektende.
@@ -89,23 +115,3 @@ Retirer la valeur : le cache se relit en 5 minutes, sans redéploiement.
 - `projekt-filter` ;
 - `chip-facette-aus-an` ;
 - `app-faute-und-paritaet` : la FAUTE s'applique, la syntaxe passe, parité AUS, ProjekteBereich, `gehoertZuProjekt` inchangé.
-
----
-
-## Ce que l'interrupteur change (W3, M1.ba-15, branche `m1/t51-w3-1112`, plan `docs/T51-W3-PLAN.md`)
-- **Registre « Nachträge » du Tracker**, en lecture seule, dans un projet, au-dessus des cartes « Nachträge » (`ProjekteBereich.jsx:1072`).
-  - D'abord l'« Übersicht je Los », puis une ligne par Nachtrag × position (colonnes B–O du tableur).
-  - Filtres Los, Status et Position ; une pastille par Los ; un groupe « ohne Los » (E16) ; la ligne d'aide ; les storniert masqués.
-  - Les gestes (statut, motif, PDF, Bearbeiten) restent sur les cartes.
-- **Règle** : `src/modules/projekte/trackerStatus.js`. C'est la seule table des statuts app → tableur (§A.1) : `pruefung` = Entwurf, et beantragt offen = `eingereicht` seul.
-- AUS : le registre n'est pas monté, et l'écran reste celui d'aujourd'hui.
-
-Hors interrupteur, mais **neutre** sur toutes les données d'aujourd'hui (E4) :
-- `nachtragMengenDesLos` (`lvLose.js:111`) compte `positionen[].mengeGenehmigt` quand la clé existe. Clé absente : la Menge demandée, comme avant. Aucun Nachtrag d'aujourd'hui n'a cette clé.
-- `projekteRepository.nachtragStatus(…, { mengenGenehmigt })` la pose au pas « genehmigt ». La commande `nachtragEinreichen` (`src/lib/befehle.metier.js`) ne la transmet pas encore (FAUTE à A.chef-lib), donc aucun appel de l'app ne la pose aujourd'hui.
-
-Bancs W3 (`src/modules/projekte/__tests__/`) :
-- `t51-w3-register` : AUS (non monté, `an={false}` → rien, LV identique) et AN ;
-- `t51-w3-uebersicht-je-los` : B-REG-010…013, E1, E2, E16 ;
-- `t51-w3-menge-genehmigt` : E4, E5, la porte ;
-- `t51-w3-statuskarte` : la table des statuts.

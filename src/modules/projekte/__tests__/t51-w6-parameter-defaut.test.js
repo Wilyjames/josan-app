@@ -27,8 +27,13 @@ describe("② AUS : les Parameter ne changent aucun calcul", () => {
     expect(projektLvStand(mit, ctx)).toEqual(projektLvStand(sans, ctx));
     expect(lvSchwelleVon(mit, {})).toBeUndefined();
   });
-  it("AN sans tracker.alarm : identique à aujourd'hui", () => {
-    expect(projektLvStand(vierLose(), { ...ctx, trackerAn: true })).toEqual(projektLvStand(vierLose(), ctx));
+  it("AN sans tracker.alarm : le seuil est celui d'aujourd'hui (Nachträge sans mengeGenehmigt : seul le seuil peut différer)", () => {
+    const c = { ...ctx, nachtraege: register().map((n) => ({ ...n, positionen: n.positionen.map(({ mengeGenehmigt, ...p }) => p) })) };   // eslint-disable-line no-unused-vars
+    expect(projektLvStand(vierLose(), { ...c, trackerAn: true })).toEqual(projektLvStand(vierLose(), c));
+  });
+  it("E4 sous AN seulement (décision M1 11:01Z) : NT-03 accordé 400 sur 500 demandés → Soll P2 2 400 sous AN, 2 500 sous AUS", () => {
+    const soll = (an) => projektLvStand(vierLose(), { ...ctx, trackerAn: an }).lose[1].positionen.find((p) => p.nr.startsWith("01.02.0010")).soll;
+    expect([soll(true), soll(false)]).toEqual([2400, 2500]);
   });
   it("AN + tracker.alarm 30 % : le seuil des Lose devient 30 %", () => {
     const s = projektLvStand({ ...vierLose(), tracker: { alarm: 0.3 } }, { ...ctx, trackerAn: true });

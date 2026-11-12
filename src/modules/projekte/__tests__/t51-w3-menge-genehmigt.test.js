@@ -22,7 +22,7 @@ const pos = (s, nr) => s.positionen.find((p) => p.nr === K(nr));
 
 describe("T51 W3 · Menge genehmigt", () => {
   it("B-POS-011 : P2 Soll 2 400 (accordé 400, et non les 500 demandés) ; P3 40 (R5 vide = 0) ; P4 250 (NT manuelle 50)", () => {
-    const s = losStand(L011, { nachtraege: NACHTRAEGE });
+    const s = losStand(L011, { nachtraege: NACHTRAEGE, trackerAn: true });
     expect(pos(s, P2)).toMatchObject({ mengeNT: 400, soll: 2400 });
     expect(pos(s, P3)).toMatchObject({ mengeNT: 0, soll: 40 });
     expect(pos(s, P4)).toMatchObject({ mengeNT: 50, soll: 250 });
@@ -36,9 +36,16 @@ describe("T51 W3 · Menge genehmigt", () => {
     expect(mengeGenehmigtVon({ menge: 7, mengeGenehmigt: null })).toBeNull();
     expect(mengeGenehmigtVon({ menge: 7, mengeGenehmigt: 0 })).toBe(0);
   });
+  it("AUS (décision M1 11:01Z) : `mengeGenehmigt` présent mais IGNORÉ — le LV compte la Menge demandée, comme aujourd'hui", () => {
+    const s = losStand(L011, { nachtraege: NACHTRAEGE });   // trackerAn absent = AUS
+    expect(pos(s, P2)).toMatchObject({ mengeNT: 500, soll: 2500 });
+    expect(pos(s, P3)).toMatchObject({ mengeNT: 5, soll: 45 });
+    expect(nachtragMengenDesLos("los_011", NACHTRAEGE)).toEqual({ [K(P2)]: 500, [K(P3)]: 5 });
+    expect(nachtragMengenDesLos("los_011", NACHTRAEGE, { an: true })).toEqual({ [K(P2)]: 400 });
+  });
   it("E5 inchangé : contre la NT de l'import, toujours la plus grande (pas la somme)", () => {
     const mitImport = { ...L011, positionen: L011.positionen.map((p) => (p.nr === P2 ? { ...p, mengeNT: 450 } : p)) };
-    expect(pos(losStand(mitImport, { nachtraege: NACHTRAEGE }), P2).mengeNT).toBe(450);
+    expect(pos(losStand(mitImport, { nachtraege: NACHTRAEGE, trackerAn: true }), P2).mengeNT).toBe(450);
   });
   it("mengenGenehmigtAnwenden : null = rien à poser ; chaque position exige un nombre ≥ 0", () => {
     const n = { positionen: [{ nr: P1, menge: 10 }, { nr: P2, menge: 4 }] };
@@ -57,7 +64,7 @@ describe("T51 W3 · Menge genehmigt", () => {
     expect(n.positionen[0]).toMatchObject({ menge: 500, mengeGenehmigt: 400 });
     expect(n.verlauf.at(-1)).toMatchObject({ von: "eingereicht", nach: "genehmigt", mengen: { [P2]: 400 } });
     const gespeichert = (await sGet(NACHTRAG_KEY, []))[0];
-    expect(pos(losStand(L011, { nachtraege: [gespeichert] }), P2).soll).toBe(2400);
+    expect(pos(losStand(L011, { nachtraege: [gespeichert], trackerAn: true }), P2).soll).toBe(2400);
     // le second clic ne réécrit rien
     const again = await projekteRepository.nachtragStatus("g1", "genehmigt", "Test GF", "", { istGf: true, mengenGenehmigt: { [P2]: 1 } });
     expect(again.positionen[0].mengeGenehmigt).toBe(400);

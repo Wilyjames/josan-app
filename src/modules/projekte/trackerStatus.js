@@ -67,6 +67,21 @@ export const losFarbe = (losId, lose = []) => {
 };
 
 /** Le registre : une ligne = un Nachtrag × une position (§2.5). `mwstSatz` (W6) : sans taux, pas de brutto. */
+/** E11 (décision du propriétaire, définitive) : la date de la demande est FIGÉE à la génération du PDF du Antrag.
+ *  Ordre de lecture :
+ *  1. `antragDatum`, que W5 (ntAntrag.js) fige dès eingereicht ;
+ *  2. sinon, l'heure du PREMIER passage à « eingereicht » dans le verlauf (Nachträge d'avant W5) ;
+ *  3. sinon rien. Jamais « aujourd'hui ».
+ *  « genehmigt am » : le PREMIER passage à « genehmigt » dans le verlauf. */
+export function verlaufTs(n, nach) {
+  const e = (Array.isArray(n && n.verlauf) ? n.verlauf : []).find((v) => v && v.nach === nach && v.von !== nach);
+  return e && e.ts ? String(e.ts) : null;
+}
+export function beantragtAmVon(n) {
+  const fest = clean(n && n.antragDatum);
+  return fest ? fest.slice(0, 10) : verlaufTs(n, "eingereicht");
+}
+
 export function registerZeilen(nachtraege = [], lose = [], { mwstSatz = null } = {}) {
   const satz = mwstSatz == null || mwstSatz === "" ? null : +mwstSatz;
   const out = [];
@@ -86,8 +101,8 @@ export function registerZeilen(nachtraege = [], lose = [], { mwstSatz = null } =
         losId: los ? los.id : null, los: losName(los), farbe: los ? losFarbe(los.id, lose) : "grau",
         position: p ? clean(p.nr) || "?" : "—", kurztext: p ? clean(p.kurztext) || "?" : clean(n.betreff) || "?",
         preis, mengeBeantragt: beantragt, betragBeantragt: p ? R2(preis * beantragt) : R2(n.betrag),
-        beantragtAm: n.eingereichtTs || null, status: n.status, wort: st.wort, unter: st.unter, wirkung: st.wirkung,
-        mengeGenehmigt: mg, mengeFehlt: genehmigt && mg == null, genehmigtAm: genehmigt ? n.genehmigtTs || null : null,
+        beantragtAm: st.wort === "Entwurf" ? null : beantragtAmVon(n), status: n.status, wort: st.wort, unter: st.unter, wirkung: st.wirkung,
+        mengeGenehmigt: mg, mengeFehlt: genehmigt && mg == null, genehmigtAm: genehmigt ? verlaufTs(n, "genehmigt") : null,
         betragGenehmigt, brutto: satz == null ? null : R2(betragGenehmigt * (1 + satz)),
         bemerkung: clean(n.begruendung), storniert: n.status === "storniert",
       });
@@ -141,4 +156,17 @@ export function mengenGenehmigtAnwenden(nachtrag, mengen) {
     if (!Number.isFinite(m) || m < 0) throw new Error("Menge genehmigt: eine Zahl ≥ 0");
     return { ...p, mengeGenehmigt: R3(m) };
   });
+}
+
+/** E16 (décision du propriétaire, définitive) : sous AN, le Los est OBLIGATOIRE à la création, dans le formulaire
+ *  du Tracker seulement. Le dépôt (`nachtragErfassen`) reste permissif : l'écran AUS crée sans Los, comme avant.
+ *  Le groupe « ohne Los » reste visible (Nachträge anciens, Nachträge détectés).
+ *  Renvoie le message qui grise le bouton, ou null si la création est permise. */
+export const LOS_PFLICHT_TEXT = "Los wählen — im Tracker gehört jeder Nachtrag zu einem Los.";
+export const LOS_PFLICHT_OHNE_LOSE = "Dieses Projekt hat noch kein Los — erst das LV importieren.";
+export function losPflicht(entwurf, lose = []) {
+  const l = Array.isArray(lose) ? lose : [];
+  if (!l.length) return LOS_PFLICHT_OHNE_LOSE;
+  const id = clean(entwurf && entwurf.losId);
+  return id && l.some((x) => x && x.id === id) ? null : LOS_PFLICHT_TEXT;
 }

@@ -103,12 +103,12 @@ export function rechnungenDesLos(los, reg, alleLose = []) {
 
 /** Audit 10.11.2026 (baustelle-ln M2) — la Menge-NT ACCORDÉE par l'app : les Nachträge `genehmigt` ou
  *  `abgerechnet` d'un Los (ref `lv:<losId>`), position par position. { [nr]: menge } */
-export function nachtragMengenDesLos(losId, nachtraege = []) {
+export function nachtragMengenDesLos(losId, nachtraege = [], { an = false } = {}) {
   const aus = {};
   (Array.isArray(nachtraege) ? nachtraege : []).forEach((n) => {
     if (!n || n.ref !== `lv:${losId}` || !["genehmigt", "abgerechnet"].includes(n.status)) return;
     (Array.isArray(n.positionen) ? n.positionen : []).forEach((p) => {
-      const k = nrKey(p && p.nr), m = num(mengeGenehmigtVon(p));   // T51 W3 (E4) : la Menge ACCORDÉE ; clé absente = la Menge demandée, comme avant
+      const k = nrKey(p && p.nr), m = num(an ? mengeGenehmigtVon(p) : p && p.menge);   // T51 W3 (E4) sous AN SEULEMENT : la Menge ACCORDÉE (clé absente = demandée). AUS (décision M1 11:01Z) : la lecture d'aujourd'hui, même si W3 a écrit mengeGenehmigt
       if (k && m > 0) aus[k] = R3((aus[k] || 0) + m);
     });
   });
@@ -129,7 +129,7 @@ export function losStand(los, ctx = {}) {
   // Audit 10.11.2026 (baustelle-ln M2) : la Menge-NT accordée dans l'app (Nachtrag genehmigt, ref lv:<losId>) compte.
   // Contre la Menge-NT de l'import (colonne « Menge - NT »), on garde la PLUS GRANDE des deux : le même Nachtrag,
   // repris plus tard dans le fichier du client, n'est pas compté deux fois.
-  const ntApp = nachtragMengenDesLos(los.id, ctx.nachtraege);
+  const ntApp = nachtragMengenDesLos(los.id, ctx.nachtraege, { an: !!ctx.trackerAn });
   const positionen = (los.positionen || []).map((p) => {
     const k = nrKey(p.nr), preis = num(p.preis);
     const mengeNT = Math.max(num(p.mengeNT), ntApp[k] || 0);
