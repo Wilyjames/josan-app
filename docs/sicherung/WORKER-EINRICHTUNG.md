@@ -17,6 +17,15 @@ commit ou un message. **Rien n'est déployé** tant que le propriétaire n'a pas
    `wrangler.toml` demande `[limits] cpu_ms = 300000` (5 min), ce qui exige le plan payant (Workers Paid).
 3. R2 et l'app sur **le même compte** Cloudflare (sinon pas de liaison native).
 
+4. Limites connues (avis chef-serveur-2, 15:14Z ; alarmes au journal du Worker, la nuit est prouvée quand même) :
+   - Le md5 du plan construit le texte ENTIER d'une table dans le serveur (limite : 1 Go par valeur). Alarme
+     `T18_TABELLE_GROSS` au-delà de 256 Mo. Au-delà de quelques centaines de Mo, il faudra un md5 PAR TRANCHE : c'est
+     un changement de format, décision de M2.
+   - Le plan est UNE requête sur toute la base, sous le statement_timeout de 5 min. Alarme `T18_PLAN_LANG` dès 3 min.
+     En cas de dépassement, la nuit échoue proprement : rien n'est envoyé, aucune preuve (banc ⑬).
+   - La transaction REPEATABLE READ reste ouverte pendant tout l'envoi R2, et retient donc le VACUUM sur toute la base
+     pendant ce temps. C'est acceptable la nuit. Alarme `T18_TX_LANG` au-delà de 10 min (`tx_ms` au manifeste).
+
 ## 1. La paire de clés (le propriétaire, chez lui, une fois)
 - `node scripts/sicherung/schluesselpaar.mjs --privat <fichier HORS du dépôt>.jwk`
 - La **clé privée** va dans ce fichier (droits 600). L'outil refuse un chemin dans le dépôt et refuse d'écraser.

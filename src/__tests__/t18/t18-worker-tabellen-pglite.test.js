@@ -369,4 +369,26 @@ describe("T18 (C) v3 · la nuit du Worker par table", () => {
     expect([m.tx_ms, m.warnungen]).toEqual([r.txMs, r.warnungen]);
     expect(fs.readFileSync("workers/sicherung/src/index.js", "utf8")).toMatch(/x\.art === "T18_TABELLE_GROSS" \|\| x\.art === "T18_TX_LANG"/);
   });
+
+  it("⑬ un timeout SQL (statement_timeout) au PLAN ou au milieu des TRANCHES → échec propre : abort, aucun manifeste, aucune preuve", async () => {
+    const timeout = (wann) => async (fn) => transaktion((q) => fn(async (sql, p) => {
+      if (wann(sql)) { const e = new Error("canceling statement due to statement timeout"); e.code = "57014"; throw e; }
+      return q(sql, p);
+    }));
+    // au plan : rien n'est commencé sur R2
+    const f = fach();
+    await expect(nachtTabellen({ abfrage: alsRobot, transaktion: timeout((s) => /sicherung_export_plan/.test(s)), fach: f, oeffentlichJwk: paar.oeffentlich, jetzt: new Date("2026-11-27T01:17:00Z") }))
+      .rejects.toThrow(/statement timeout/);
+    expect(f.methoden.filter((x) => x !== "head")).toEqual([]);
+    // à la 5e tranche : le multipart est ANNULÉ, aucun objet, aucun manifeste
+    let n = 0;
+    const g = fach();
+    await expect(nachtTabellen({ abfrage: alsRobot, transaktion: timeout((s) => /sicherung_export_scheibe/.test(s) && ++n === 5), fach: g, oeffentlichJwk: paar.oeffentlich, jetzt: new Date("2026-11-27T01:17:00Z"), scheibe: 2000, teil: 4096 }))
+      .rejects.toThrow(/statement timeout/);
+    expect(g.methoden).toContain("abort");
+    expect(g.methoden).not.toContain("complete");
+    expect([g.o.size, g.laufend.size]).toEqual([0, 0]);
+    expect((await q1("select r2_geprueft_am is null leer from public.sicherungen where source_key = 'taeglich|2026-11-27'")).leer).toBe(true);
+  });
 });
+
