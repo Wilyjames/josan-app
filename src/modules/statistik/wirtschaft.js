@@ -159,7 +159,7 @@ export const WIRTSCHAFT_REGELN_STANDARD = {
 export const wirtschaftRegelnMitStandard = (r) => ({ ...WIRTSCHAFT_REGELN_STANDARD, ...(r || {}) });
 
 export function baustellenStatus({ marge = null, prognoseMarge = null,
-  datenQualitaet = null, regeln = null } = {}) {
+  datenQualitaet = null, regeln = null, lohnVorlaeufig = 0 } = {}) {   // ba-07 F7 : `lohnVorlaeufig` = Schichten dont la paie ne compte pas encore le Lohn
   const R = wirtschaftRegelnMitStandard(regeln);
   const gruende = [];
   let stufe = "gruen";
@@ -172,8 +172,8 @@ export function baustellenStatus({ marge = null, prognoseMarge = null,
   } else if (prognoseMarge != null && prognoseMarge < R.margeGruen && stufe === "gruen") {
     stufe = "orange"; gruende.push(`Prognose ${prozent(prognoseMarge)} unter Ziel`);
   }
-  const provisorisch = datenQualitaet != null && datenQualitaet < R.qualitaetMin;
-  if (provisorisch) gruende.push(`Datenqualität ${prozent(datenQualitaet)} — Bild unvollständig`);
+  const provisorisch = (datenQualitaet != null && datenQualitaet < R.qualitaetMin) || lohnVorlaeufig > 0;   // ba-07 F7 : un Lohn inconnu n'est jamais 0 € (G15 GESAMT-K4)
+  if (datenQualitaet != null && datenQualitaet < R.qualitaetMin) gruende.push(`Datenqualität ${prozent(datenQualitaet)} — Bild unvollständig`); if (lohnVorlaeufig > 0) { if (stufe === "gruen") stufe = "unvollstaendig"; gruende.push(`${lohnVorlaeufig} Schichten nicht bestätigt — Lohn vorläufig`); }
   return { stufe, provisorisch, gruende };
 }
 
@@ -419,10 +419,10 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
     const prognoseAktiv = !!zeit || erloesOffen > 0 || restKosten > 0;
     const status = baustellenStatus({ marge: z.marge,
       prognoseMarge: prognoseAktiv ? prognose.marge : null,
-      datenQualitaet: qualitaet.prozent, regeln: R });
+      datenQualitaet: qualitaet.prozent, regeln: R, lohnVorlaeufig: (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0) }); const lohnVorlaeufig = (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0);   // ba-07 F7
     const offen = offeneJeBaustelle.get(k) || { anzahl: 0, potenzial: 0 };
     return { ...z, status, prognose: prognoseAktiv ? prognose : null,
-      erloesOffen, qualitaet, potenzial: offen.potenzial, entscheidungenOffen: offen.anzahl };
+      erloesOffen, qualitaet, potenzial: offen.potenzial, entscheidungenOffen: offen.anzahl, lohnVorlaeufig };   // ba-07 F7 : la ligne porte le compte, l'alarme le lit
   });
   const rang = { rot: 0, orange: 1, unvollstaendig: 2, gruen: 3 };
   rows.sort((a, b) => (rang[a.status.stufe] - rang[b.status.stufe])
@@ -474,7 +474,7 @@ export function wirtschaftsAlarme({ rows = [], nichtZugeordnet = 0,
         text: `${r.baustelle}: ${euro(r.erloesOffen)} Erlöse noch nicht gesichert.` });
     if (r.qualitaet && r.qualitaet.prozent < R.qualitaetMin)
       alarme.push({ typ: "daten_unvollstaendig", baustelle: r.baustelle, prio: "info",
-        text: `${r.baustelle}: Datenqualität ${prozent(r.qualitaet.prozent)} — ${(r.qualitaet.fehlend || []).slice(0, 3).join(", ") || "Angaben fehlen"}.` });
+        text: `${r.baustelle}: Datenqualität ${prozent(r.qualitaet.prozent)} — ${(r.qualitaet.fehlend || []).slice(0, 3).join(", ") || "Angaben fehlen"}.` }); else if (r.lohnVorlaeufig > 0) alarme.push({ typ: "lohn_vorlaeufig", baustelle: r.baustelle, prio: "info", text: `${r.baustelle}: ${r.lohnVorlaeufig} Schichten nicht bestätigt — Lohn vorläufig.` });   // ba-07 F7 (rejeu M1) : un Lohn vorläufig alarme même quand la qualité reste au-dessus du seuil
   }
   if (nichtZugeordnet > 0)
     alarme.push({ typ: "nicht_zugeordnet", baustelle: null, prio: "wichtig",
@@ -1466,14 +1466,14 @@ export function startBaustelle(zeilen = [], gemerkt = "") {
 //  confirmées d'autres mois. Les deux se lisent désormais sur la période
 //  affichée. Clé : le nom de Baustelle en minuscules (celle du cockpit).
 // ============================================================
-export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr", anker = new Date() } = {}) {
+export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr", anker = new Date(), lohnZaehlt = null } = {}) {   // ba-07 F7 (12.11.2026) : `lohnZaehlt(e)` = le juge de la PAIE ; une Schicht payable qu'elle refuse est un Lohn VORLÄUFIG
   const stunden = Object.create(null);
   const unbestaetigt = Object.create(null);
   for (const e of einsaetze || []) {
     if (!e || !inPeriode(e.date, periode, anker)) continue;
     const k = clean(e.baustelle).toLowerCase();
     if (!k) continue;
-    if (e.unbestaetigt || e.lohnZaehltNicht) unbestaetigt[k] = (unbestaetigt[k] || 0) + 1;   // P038-1 (11.11.2026) : aussi la Schicht que la porte de la paie ne paie pas encore (« nur bestätigt », marquée par firmenkosten.js#lohnPforteMarkiert) — son Lohn est 0 € : vorläufig, comme au Lohn-Monat
+    if (e.unbestaetigt || e.lohnZaehltNicht || (typeof lohnZaehlt === "function" && e.wirk && e.wirk.lohn && !lohnZaehlt(e))) unbestaetigt[k] = (unbestaetigt[k] || 0) + 1;   // P038-1 (11.11.2026) : aussi la Schicht que la porte de la paie ne paie pas encore (marquée par firmenkosten.js#lohnPforteMarkiert) · ba-07 F7 : ou refusée par le juge `lohnZaehlt` — union (train 33), une Schicht ne compte qu'une fois
     if (e.wirk && e.wirk.zaehlt && +e.net > 0) stunden[k] = (stunden[k] || 0) + e.net / 60;
   }
   return { stunden, unbestaetigt };
