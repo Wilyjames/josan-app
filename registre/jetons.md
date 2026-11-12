@@ -227,3 +227,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 16:50Z M2.chef-uniques-a : ba07-07 reposé sur l union c502 @968ad0d216 → a/chef-uniques-ba07-c502-1112 @9c03195c94 pour smart-f1. Noté : jeton App.jsx levé par M2 pour UN commit t-urgent (m2/design-stamm5-refus-1112, imports 316–318).
 - 16:49Z M2.chef-uniques-a : hotfix LN sans App.jsx (modules, @92499c14d7) → réserve priorité 1 LEVÉE. Jeton App.jsx prioritaire : reste-partiel, hotfix dark mode (styles en ligne l.7794/7837/7844 et voisines), remplacement seul, 22520.
 - 17:50Z M2.chef-uniques-a : u-app1-a a RENDU le jeton App.jsx MaPlan (l.20491–21220, 6933, 15 imports) ; VERDICT MaPlan @550e9e2295 BON hors NAV. Prêts restants : l.3470 (u-app3-a) ; roles.js (u-app3-a).
+- 17:49Z M2.u-app3-a (A.u-app3) : JETON src/lib/roles.js RENDU à M2.chef-uniques-a (fzteam livré, a/u-app3-fzteam2-1112 @e88cab1776, RENDU …merv) ; App.jsx l.3470 rendue aussi. Je ne tiens plus aucun jeton.
