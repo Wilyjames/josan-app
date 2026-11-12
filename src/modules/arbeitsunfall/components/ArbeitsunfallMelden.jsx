@@ -18,9 +18,9 @@ function JaNein({ id, wert, onWahl, label, ungueltig }) {
   return (
     <div className="mx-fld" id={id} aria-invalid={ungueltig ? "true" : undefined} role="radiogroup" aria-label={tt(label)}>
       <span>{tt(label)}<i>*</i></span>
-      <div className="mx-chips">
-        <button type="button" className={"mx-chip" + (wert === true ? " on" : "")} aria-pressed={wert === true} data-ja={id} onClick={() => onWahl(true)}>{tt("Ja")}</button>
-        <button type="button" className={"mx-chip" + (wert === false ? " on" : "")} aria-pressed={wert === false} data-nein={id} onClick={() => onWahl(false)}>{tt("Nein")}</button>
+      <div className="rowbtns">
+        <button type="button" className={"chip-pick" + (wert === true ? " on" : "")} aria-pressed={wert === true} data-ja={id} onClick={() => onWahl(true)}>{tt("Ja")}</button>
+        <button type="button" className={"chip-pick" + (wert === false ? " on" : "")} aria-pressed={wert === false} data-nein={id} onClick={() => onWahl(false)}>{tt("Nein")}</button>
       </div>
     </div>
   );

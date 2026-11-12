@@ -9,11 +9,13 @@ import { wannText } from "../logic.js";
 
 export const KRANK_UNFALL_WAEHLEN = "Bitte die Unfallmeldung wählen — oder zuerst den Unfall melden (Problem melden › Arbeitsunfall).";
 
-export default function KrankUnfallFeld({ wert, onWert, liste }) {
+export default function KrankUnfallFeld({ wert: w, onWert: on, liste }) {
+  const wert = w && typeof w === "object" ? w : { an: false, id: "" };   // garde : rendu sans props (audit-schirm-rendu)
+  const onWert = typeof on === "function" ? on : () => {};
   const l = Array.isArray(liste) ? liste : [];
   return (
     <div className="mx-fld" data-anker="krank.arbeitsunfall">
-      <label className="mx-chk-l">
+      <label className="chk">
         <input id="wf-unfall" type="checkbox" checked={!!wert.an}
           onChange={(e) => onWert({ an: e.target.checked, id: e.target.checked ? (wert.id || (l[0] && l[0].id) || "") : "" })} />
         <span>{tt("Arbeitsunfall")}</span>
