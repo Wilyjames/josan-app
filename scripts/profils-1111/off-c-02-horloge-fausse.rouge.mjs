@@ -7,6 +7,12 @@
 import { welt } from "./off-c-boot.mjs";
 import { tankAnfrage, anfragen, warteBis, urteil } from "./off-c-gestes.mjs";
 
+// 12.11.2026 · M2.chef-profils-2 — réécriture DÉCLARÉE (règle A …dvpj : un navigateur de banc ne part QUE de vitest).
+// Le corps de la sonde est inchangé ; process.exit(c) devient `return { code: c }`. Lancée par
+// src/__tests__/profils-1111/<profil>-sondes.rouge.test.js. Code : 0 vert ; 1/3/4/5 rouge ; 2 banc cassé.
+export async function lauf() {
+  const __fin = (code) => ({ code: code ?? 0 });
+  try {
 const GRUND = "off-c-02 horloge fausse";
 const FAUX = new Date("2026-10-20T09:00:00+02:00");
 const w = await welt();
@@ -36,4 +42,7 @@ try {
     createdAtAuServeur: a ? a.createdAt : null, ecartMinutes: ecartMin, demandeNeuveEnTeteDeListe: neueZuerst,
   }, process.env.OFFC_MESURE);
 } finally { await w.ende(); }
-process.exit(code);
+return __fin(code);
+  } catch (e) { if (e && e.__sortie != null) return { code: e.__sortie }; throw e; }
+  return { code: 0 };
+}
