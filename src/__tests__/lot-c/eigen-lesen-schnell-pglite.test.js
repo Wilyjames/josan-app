@@ -20,6 +20,14 @@
 //     RÉÉCRITURE DÉCLARÉE (12.11.2026, décision A.chef-lib, option a) : vorher = avant le lot C ET avant
 //     S-PAIE-09 (20261111420400), qui traite le même coût ; sans cela, la base n'était plus « avant ».
 //  Ohne die Migrationen : ① bis ③ grün (beide Basen gleich), ④ rot.
+//
+//  ENTSCHEIDUNG ZÉRO ROUGE (11.11.2026, M2.fix-s13-14) : « vorher » = die Welt, an der
+//  der Lot C gemessen wurde — auch OHNE S-PAIE-09 (20261111420400, app_state_pfad_ohne
+//  linear). Diese Greffe macht den alten Weg selbst schnell (EL : Summe 236 → 79 ms) ;
+//  mit ihr in « vorher » maß ④ nicht mehr den Lot C, sondern S-PAIE-09 gegen den Lot C
+//  (rot seit 420400, die Prod nicht langsamer : nachher ≈ 90 ms vorher wie nachher).
+//  Alle Schranken bleiben. Dazu eine dritte Basis « linear » (ohne Lot C, MIT S-PAIE-09) :
+//  « keine Part wird langsamer » gilt auch gegen sie, mit derselben Schranke.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -30,7 +38,8 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../b
 import { ROLLEN } from "../../../scripts/domaenen/retest-e.mjs";
 import { welt, MA_ID, MA_NAME, MA2_ID, MA2_NAME, GEHEIM_M2 } from "./_lotc-welt.js";
 
-const LOT_C = (f) => /^20261103172\d{3}_/.test(f);   // + S_PAIE_09 (fin de fichier)
+const LOT_C = (f) => /^20261103172\d{3}_/.test(f);
+const S_PAIE_09 = (f) => /^20261111420400_/.test(f);
 const BERICHT = process.env.PERF_BERICHT || "";
 const uid = (i) => `00000000-0000-4000-8000-00000c${String(i).padStart(6, "0")}`;
 const KONTEN = Object.fromEntries(ROLLEN.map((r, i) => [r, { sub: uid(i + 1), rolle: r }]));
@@ -84,11 +93,11 @@ async function als(k, fn) {
   }
 }
 
-async function basis(mitLotC) {
+async function basis(mitLotC, mitPaie09 = mitLotC) {
   const d = new PGlite({ extensions: { pgcrypto } });
   await d.exec(DECOR);
   const liste = migrationsListe();
-  for (const f of liste) if (mitLotC || (!LOT_C(f) && !S_PAIE_09(f))) await spielen(d, f);   // L-REFUS-8 · 4 (décision A.chef-lib, option a) : « vorher » = avant le lot C ET avant S-PAIE-09
+  for (const f of liste) if ((mitLotC || !LOT_C(f)) && (mitPaie09 || !S_PAIE_09(f))) await spielen(d, f);
   if (mitLotC) for (const f of liste.filter(LOT_C)) await spielen(d, f);   // rejouable
   await d.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(d);
@@ -113,6 +122,7 @@ async function basis(mitLotC) {
 let SCHLUESSEL = [];
 beforeAll(async () => {
   DBS.vorher = await basis(false);
+  DBS.linear = await basis(false, true);
   DBS.nachher = await basis(true);
   db = DBS.nachher;
   const specs = (await q("select grundschluessel g from public.app_state_eigen_spec order by 1")).map((x) => x.g);
@@ -272,15 +282,15 @@ async function zaehlen(seite) {
 }
 /** PERF_ZEIT=1 seulement : les ms, au rapport (abwechselnd vorher / nachher, Mediane). */
 async function zeitMessen(runden = 5) {
-  const roh = { vorher: [], nachher: [] };
+  const roh = { vorher: [], nachher: [], linear: [] };   // union train 33 : la base « linear » (M2.fix-s13-14) aussi
   for (let i = 0; i <= runden; i++)
-    for (const seite of ["vorher", "nachher"]) {
+    for (const seite of ["vorher", "nachher", "linear"]) {
       db = DBS[seite]; const d = {};
       for (const konto of MESS_KONTEN) await als(KONTEN[konto], async () => { for (const [name, sql, p] of lesungen()) d[`${name} / ${konto}`] = await serverzeit(sql, p); });
       if (i) roh[seite].push(d);
     }
   const out = {};
-  for (const seite of ["vorher", "nachher"])
+  for (const seite of ["vorher", "nachher", "linear"])
     out[seite] = Object.fromEntries(Object.keys(roh[seite][0]).map((k) => [k, +median(roh[seite].map((x) => x[k])).toFixed(2)]));
   return out;
 }
@@ -289,16 +299,18 @@ describe("LOT C · ④ Arbeit je Part, vorher / nachher (PGlite, gezählte Aufru
   it("die schweren Parts brauchen mehrfach weniger Aufrufe, keine braucht mehr", async () => {
     //  Un passage complet NON compté sur chaque base d'abord (comme le tour non compté d'avant) :
     //  des caches de session du serveur se remplissent aux premiers appels d'une base neuve.
-    await zaehlen("vorher"); await zaehlen("nachher");
+    await zaehlen("vorher"); await zaehlen("nachher"); await zaehlen("linear");
     const vorher = await zaehlen("vorher");
     const nachher = await zaehlen("nachher");
+    const linear = await zaehlen("linear");   // union train 33 (ZÉRO ROUGE M2.fix-s13-14) : la base sans lot C, AVEC S-PAIE-09
     expect(await zaehlen("nachher"), "gezählt, nicht gemessen : derselbe Lauf, dieselbe Zahl").toEqual(nachher);
     const zeit = ZEIT ? await zeitMessen() : null;
-    const zeilen = Object.keys(vorher).map((k) => ({ messung: k, vorher: vorher[k], nachher: nachher[k], faktor: +(vorher[k] / Math.max(nachher[k], 1)).toFixed(1),
-      ...(zeit ? { ms_vorher: zeit.vorher[k], ms_nachher: zeit.nachher[k] } : {}) }));
+    const zeilen = Object.keys(vorher).map((k) => ({ messung: k, vorher: vorher[k], nachher: nachher[k], linear: linear[k], faktor: +(vorher[k] / Math.max(nachher[k], 1)).toFixed(1),
+      ...(zeit ? { ms_vorher: zeit.vorher[k], ms_nachher: zeit.nachher[k], ms_linear: zeit.linear[k] } : {}) }));
     if (BERICHT) fs.writeFileSync(BERICHT, JSON.stringify(zeilen, null, 1));
     console.table(zeilen.filter((z) => z.vorher > 20));
     for (const z of zeilen) expect(z.nachher, `${z.messung} nicht mehr Aufrufe`).toBeLessThanOrEqual(z.vorher * 2);   //  la borne d'avant (× 2), sans sa marge de machine (+ 15 ms) : plus stricte
+    for (const z of zeilen) expect(z.nachher, `${z.messung} nicht mehr Aufrufe als linear`).toBeLessThanOrEqual(z.linear * 2);   // union train 33 : « keine Part wird langsamer » vaut aussi contre « linear », même borne (× 2, comptée)
     const summe = (m, f) => Object.entries(m).filter(([k]) => f(k)).reduce((a, [, x]) => a + x, 0);
     for (const konto of MESS_KONTEN) {
       const f = (k) => k.startsWith("eigen_lesen ") && k.endsWith(`/ ${konto}`);
@@ -313,5 +325,3 @@ describe("LOT C · ④ Arbeit je Part, vorher / nachher (PGlite, gezählte Aufru
   }, 900000);
 });
 
-// L-REFUS-8 · 4 (option a) : S-PAIE-09 (app_state_pfad_ohne linéaire) traite le même coût que le lot C ; hors de « vorher ».
-function S_PAIE_09(f) { return f.startsWith("20261111420400_"); }
