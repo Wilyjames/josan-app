@@ -453,6 +453,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "komm:antraege_ansicht",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "eigene",
+   "fiche": "docs/schalter/komm-antraege-ansicht.md",
+   "migration": "20261112431180_antraege_eigene_ohne_ansicht.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "kraftstoff.beleg_geldfelder_fest",
    "prod": null,
    "staging": null,

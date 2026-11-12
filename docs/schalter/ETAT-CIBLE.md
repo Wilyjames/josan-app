@@ -22,3 +22,6 @@ Ce sont celles du dépôt (migrations + seed, monde neuf), avec `confirme_par_A:
 
 ## Alarme de dérive du dépôt
 Le banc échoue si une migration lit une garde absente du fichier, ou si le fichier garde une entrée qu'aucune migration ne lit. Une nouvelle garde oblige donc à écrire sa ligne. Une porte c15 présente en base mais absente du fichier est signalée par la sonde.
+
+## Gardes ajoutées après le train 34
+- `read_from` `komm:antraege_ansicht` (AUS, `valeur_ein` = `eigene`), lue par 20261112431180 (Anträge eigene), fiche `docs/schalter/komm-antraege-ansicht.md`.
