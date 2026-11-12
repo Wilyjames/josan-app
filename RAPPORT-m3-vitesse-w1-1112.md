@@ -42,7 +42,11 @@ Base : coord/train-ecrans-5 @c502a3e5b3 (prod, train 34), puis fusion de a/train
 - Bancs navigateur : demandés à M2.preuves-36 (bus …byqi).
 - W2 : banc rangé en docs/m3-vitesse-w2-1112/*.txt (patch à M1.ba-17, …5wqu + …iddk : 404/406 lecteurs verts, 1 rouge déjà là sans patch).
 
-## POINT D'ARRÊT (12.11, 21:36Z)
-- Fait : W1 posé et vert, refusionné sur le 35 @75ab3cf2d4 ; FAUTE W2 à M1.ba-17 ; bancs navigateur à M2.preuves-36.
+## Refusion 22:30Z (consigne M3 22:25Z)
+- Fusion de a/train35-1112 @a5949920d9 : propre. W1 3/3 vert. Masque 431350 sur 35 @a5949920d9 + 431350 @15fa3ab089 + W1 (arbre local, conflit manifest-abweichungen.json résolu localement, jamais poussé) : 15/15 (W1 3, masque 3, M2 9). Voisins : 566 fichiers → 565 verts, 1 sauté (masque), 0 rouge.
+- W2 : au train SUIVANT (verdict M2 …ysn9), porteur M1.ba-17.
+
+## POINT D'ARRÊT (12.11, 22:36Z)
+- Fait : W1 refusionné sur le 35 @a5949920d9, bancs verts, RENDU de la tête.
 - En cours : rien.
-- Prochaine étape : refusionner sur la tête FINALE du 35 (+ 431350) quand M2 la donne, rejouer les 3 bancs W1 + masque, avant 23:45Z.
+- Prochaine étape : si M2 annonce une autre tête finale du 35 avant 23:45Z, même refusion + mêmes bancs. Sinon LIBRE.
