@@ -25,8 +25,9 @@
 19 | 20261111429942_monatsabschluss_oeffnen_garde.sql | m2/zero-abschluss-oeffnen-1111 @c5e15d9126 | OUI
 20 | 20261111429944_lohnmonat_geschlossen_schluessel_zuerst.sql | m2/zero-lohnmonat-geschlossen-1111 @c1656db9cb | OUI
 21 | 20261111431000_team_buendel_lesen.sql | m3/perf-team-1111 @5d85b82050 | OUI
+22 | 20261112402100_t21_plan_woche_archivieren.sql | a/t21-1112 @bb44c47b56 | OUI (A 08:46Z : ENTRE ; 429970 SORT, doublon) — posé à blanc après les 21 : rc 0, rejeu 0
 #
-# SORTIES : 418400 (A 08:10Z) · 429880 (propriétaire 06:50Z, …dnr7) · 429310 (déjà en prod 33a).
+# SORTIES : 429970 (A 08:46Z, doublon de 402100) · 418400 (A 08:10Z) · 429880 (propriétaire 06:50Z, …dnr7) · 429310 (déjà en prod 33a).
 # HORS 34 tant que leur porteur n'a pas envoyé un RENDU WAGON à A (A 06:31Z) : 429860, 429900, 429910, 429920, 429930,
 #   429940, 429941, 429943, 429950, 429960.
 #   ⚠ 429940 doit garder le motif préfixe (croisement avec 429100, docs/a-mig-34/CROISEMENT-429100-429940.md).
@@ -35,4 +36,4 @@
 # CANDIDATS AU 34 RELUS HORS FILE : 402100 T21 OUI · 418300 T01 OUI · SMART 420100/420200 OUI.
 #   ⚠ 402100 (T21) × 429970 (M2, plan_woche_archivieren) : COLLISION. Les deux créent public.plan_woche_archivieren
 #   (text,text) et (text). Posées ensemble, l'appel PostgREST {p_tag} devient ambigu et ÉCHOUE (prouvé PG16 :
-#   « function … is not unique »). UN SEUL des deux entre ; décision à A.
+#   « function … is not unique »). UN SEUL des deux entre ; A 08:46Z : 402100 ENTRE, 429970 SORT.
