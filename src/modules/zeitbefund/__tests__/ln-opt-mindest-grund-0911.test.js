@@ -51,7 +51,7 @@ beforeEach(() => {
 afterEach(() => { setVerlaufAkteur(null); setSchreibRechteAktuell(null); });
 
 describe("P9 · Decompte unter 8 h : Rappel und Grund Pflicht (MINDEST_GRUND_PFLICHT)", () => {
-  it("die Regel : ab 09.11.2026 (wie der Boden), Baustelle, 0 < Minuten < 480 ; nicht 999, nicht davor ; Minijob der Baustelle auch (T47 d) ; ein Stammdaten-Feld verschiebt", () => {
+  it("die Regel : ab 09.11.2026 (wie der Boden), Baustelle, 0 < Minuten < 480 ; nicht 999, nicht Minijob, nicht davor ; ein Stammdaten-Feld verschiebt", () => {
     expect(mindestGrundPflicht({ tag: MONTAG, minuten: 360, funktion: "100 SI" })).toBe(true);
     expect(mindestGrundPflicht({ tag: MONTAG, minuten: 480 })).toBe(false);
     expect(mindestGrundPflicht({ tag: MONTAG, minuten: 0 })).toBe(false);
@@ -64,8 +64,7 @@ describe("P9 · Decompte unter 8 h : Rappel und Grund Pflicht (MINDEST_GRUND_PFL
     expect(mindestGrundPflicht({ tag: "2026-11-05", minuten: 360, sd: { mindestGrundAb: "2026-11-01" } })).toBe(false);
     expect(mindestGrundPflicht({ tag: "2026-11-26", minuten: 360, sd: { lnAbgleichAb: "aus" } })).toBe(true);   // der Abgleich « aus » schwächt ihn nicht
     expect(mindestGrundPflicht({ tag: MONTAG, minuten: 360, funktion: "999 Büro" })).toBe(false);
-    expect(mindestGrundPflicht({ tag: MONTAG, minuten: 360, sd, name: MJ.name })).toBe(true);   // T47 d) : le Minijob de chantier a le plancher, donc le Grund
-    expect(mindestGrundPflicht({ tag: MONTAG, minuten: 360, funktion: "999 Büro", sd, name: MJ.name })).toBe(false);
+    expect(mindestGrundPflicht({ tag: MONTAG, minuten: 360, sd, name: MJ.name })).toBe(false);
     expect(mindestGrundFehler({ tag: MONTAG, minuten: 360 })).toBe(MINDEST_OHNE_GRUND);
     expect(mindestGrundFehler({ tag: MONTAG, minuten: 360, mindestGrund: "Kunde hat früher beendet" })).toBe("");
   });
@@ -100,15 +99,13 @@ describe("P9 · Decompte unter 8 h : Rappel und Grund Pflicht (MINDEST_GRUND_PFL
     expect(res.rows[0].mindest || 0).toBe(0);
     expect(res.rows[0].grund).toBe(90);
   });
-  it("kein Grund nötig : 8 h, 999 (Büro), vor dem 09.11. — Minijob der Baustelle (Stammdaten gelesen) : Grund nötig (T47 d)", async () => {
+  it("kein Grund nötig : 8 h, 999 (Büro), Minijob (Stammdaten gelesen), vor dem 09.11.", async () => {
     await abrechnen({ minuten: 480 });
     await abrechnen({ minuten: 300, funktion: "999 Büro" });
     await sSet(STAMMDATEN_KEY, { mitarbeiter: [MA, MJ] });
-    const mj = { sid: SID, tag: MONTAG, person: { name: MJ.name, maId: MJ.id }, ort: ORT, minuten: 240,
+    await zeitbefundRepository.abrechnungSetzen({ sid: SID, tag: MONTAG, person: { name: MJ.name, maId: MJ.id }, ort: ORT, minuten: 240,
       kategorie: "schicht_vor_ort_geaendert", text: "Minijob, kurzer Tag", vorschlagMinuten: 480, satzCentProStunde: 1500, funktion: "100 SI",
-      akteur: "Lohn (erfunden)", rolle: "lohn" };
-    await expect(zeitbefundRepository.abrechnungSetzen(mj)).rejects.toThrow(MINDEST_OHNE_GRUND);
-    await zeitbefundRepository.abrechnungSetzen({ ...mj, mindestGrund: "Kunde hat früher beendet (fiktiv)" });
+      akteur: "Lohn (erfunden)", rolle: "lohn" });
     await zeitbefundRepository.abrechnungSetzen({ sid: SID, tag: "2026-11-05", person: { name: NAME, maId: MA.id }, ort: { ...ORT, weekTag: "02.11-08.11.26" }, minuten: 360,
       kategorie: "schicht_vor_ort_geaendert", text: "Vor dem Boden, kurzer Tag", vorschlagMinuten: 480, satzCentProStunde: 1500, funktion: "100 SI",
       akteur: "Lohn (erfunden)", rolle: "lohn" });

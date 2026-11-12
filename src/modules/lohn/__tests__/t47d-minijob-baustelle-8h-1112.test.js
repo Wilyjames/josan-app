@@ -3,16 +3,21 @@
 //  Règle du propriétaire (via M2, 12:21Z et 13:00Z, définitive) :
 //   b) Baustelle (pas le Büro) : moins de 8 h travaillées → 8 h payées ;
 //   c) le Lohn-Manager peut décider une exception, qui passe AVANT le plancher ;
-//   d) le Minijobber de la Baustelle a lui aussi le plancher : MINDEST_OHNE_MINIJOB = false.
-//  Le plancher, le Büro (MINDEST_NUR_BAUSTELLE) et les exceptions EXISTENT
-//  (mindestJeTag, lohnSonderfall, LOHN_MANAGER_IST_VOR_BODEN) : ce banc les
-//  réutilise. Rouge sur @6c75569a82 (Minijob sans plancher), vert avec d).
+//   d) le Minijobber de la Baustelle a lui aussi le plancher.
+//  Derrière l'interrupteur lohn:minijob_baustelle_mindest (AUS par défaut) :
+//  AUS = la paie d'aujourd'hui au centime (MINDEST_OHNE_MINIJOB reste true,
+//  les bancs rmh0 / audit1011 / ln-opt-mindest-grund restent tels quels) ;
+//  AN = le Minijob de chantier a le plancher. Le plancher, le Büro
+//  (MINDEST_NUR_BAUSTELLE) et les exceptions EXISTENT (mindestJeTag,
+//  lohnSonderfall, LOHN_MANAGER_IST_VOR_BODEN) : réutilisés.
+//  Les cas AN sont rouges sans d) (garde Minijob toujours active).
 //  Données fictives : aucun nom réel, aucun taux réel.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { normSd, netMinutes, statusWirkung } from "../../../lib/lohn.js";
 import { berechneLohnMonat, mindestJeTag, lohnSonderfallKey, MINDEST_OHNE_MINIJOB, MINDEST_NUR_BAUSTELLE, mindestIstMinijob } from "../logic.js";
 import { mindestGrundPflicht } from "../mindestGrund.js";
+import { minijobBaustelleMindest, minijobBaustelleMindestSetzen, MINIJOB_BAUSTELLE_MINDEST_SCHALTER } from "../minijobMindest.js";
 
 const MJ = { id: "t47d-mj", name: "T47d-Minijob", vertrag: "geringfuegig_40" };
 const VZ = { id: "t47d-vz", name: "T47d-Voll", vertrag: "vollzeit_168" };
@@ -27,9 +32,26 @@ const schicht = (wer, von, bis, funktion = "100 SI", iso = TAG) => {
 };
 const monat = (es, extra = {}) => berechneLohnMonat({ einsaetze: es, sd, konfig: { nurBestaetigt: false }, monat: "2026-11", ...extra }).rows[0];
 
-describe("T47 d) · Minijob de la Baustelle : plancher de 8 h", () => {
+afterEach(() => minijobBaustelleMindestSetzen(null));
+
+describe("T47 d) · AUS (défaut) : la paie d'aujourd'hui, au centime", () => {
+  it("l'interrupteur : nom, AUS sans carte app_config ; la garde j1r1 reste posée", () => {
+    expect(MINIJOB_BAUSTELLE_MINDEST_SCHALTER).toBe("lohn:minijob_baustelle_mindest");
+    expect(minijobBaustelleMindest()).toBe(false);
+    expect(MINDEST_OHNE_MINIJOB).toBe(true);
+  });
+  it("Minijob de chantier 6 h → 6 h (pas de plancher) ; Vollzeit de chantier 6 h → 8 h", () => {
+    expect(mindestJeTag([zeile(360)], { sd, name: MJ.name })).toMatchObject({ minuten: 0, eur: 0 });
+    expect(mindestJeTag([zeile(360)], { sd, name: VZ.name })).toMatchObject({ minuten: 120, eur: 30 });
+    expect(monat([schicht(MJ, "07:00", "13:00")]).mindest || 0).toBe(0);
+    expect(mindestGrundPflicht({ tag: TAG, minuten: 360, funktion: "100 SI", sd, name: MJ.name })).toBe(false);
+  });
+});
+
+describe("T47 d) · AN : Minijob de la Baustelle, plancher de 8 h", () => {
+  beforeEach(() => minijobBaustelleMindestSetzen(true));
   it("les gardes : Minijob avec plancher, Büro toujours dehors", () => {
-    expect(MINDEST_OHNE_MINIJOB).toBe(false);
+    expect(minijobBaustelleMindest()).toBe(true);
     expect(MINDEST_NUR_BAUSTELLE).toBe(true);
     expect(mindestIstMinijob(sd, MJ.name)).toBe(true);
   });

@@ -88,10 +88,10 @@ describe("rmh0 L2 · le décompte du Lohn-Manager est final", () => {
 
 // j1r1 (A, mesuré sur les 117 Nachweise réels) — deux gardes nommées :
 //  MINDEST_NUR_BAUSTELLE : seule une Schicht de CHANTIER (code ≠ 999) ouvre le plancher ;
-//  MINDEST_OHNE_MINIJOB : tranché par le propriétaire (12.11 13:00Z, T47 d) — le Minijobber de la Baustelle a lui aussi le plancher : false.
+//  MINDEST_OHNE_MINIJOB : un contrat geringfügig n'a pas de plancher (603 €), tant que Wilfrid n'a pas tranché.
 import { MINDEST_NUR_BAUSTELLE, MINDEST_OHNE_MINIJOB, mindestZeileIstBuero, mindestIstMinijob } from "../logic.js";
 describe("rmh0 · j1r1 · Büro 999 et Minijob", () => {
-  it("les constantes sont posées", () => { expect(MINDEST_NUR_BAUSTELLE).toBe(true); expect(MINDEST_OHNE_MINIJOB).toBe(false); });   // T47 d)
+  it("les constantes sont posées", () => { expect(MINDEST_NUR_BAUSTELLE).toBe(true); expect(MINDEST_OHNE_MINIJOB).toBe(true); });
   it("jour Büro (999) seul 2 h → 2 h ; Büro 2 h + chantier 4 h → 8 h (le jour entier)", () => {
     expect(mindestJeTag([zeile("2026-11-10", 120, { funktion: "999 Büro" })], { sd: {} }).eur).toBe(0);
     expect(mindestJeTag([zeile("2026-11-10", 120, { buero: true })], { sd: {} }).eur).toBe(0);
@@ -104,18 +104,17 @@ describe("rmh0 · j1r1 · Büro 999 et Minijob", () => {
     expect(mindestZeileIstBuero({ funktion: "9990" })).toBe(false);
     expect(mindestZeileIstBuero({ funktion: "100 SI" })).toBe(false);
   });
-  it("T47 d) Minijob de chantier : plancher ; Vollzeit : plancher ; Minijob Büro : pas de plancher", () => {
+  it("Minijob : pas de plancher ; Vollzeit : plancher", () => {
     const sdM = normSd({ mitarbeiter: [{ id: "m8-g", name: "M8-Mini", vertrag: "geringfuegig_40" }, VZ], loehne: { "m8-g": { std: 15 }, [VZ.id]: { std: 15 } }, funktionsZusaetze: {} });
     expect(mindestIstMinijob(sdM, "M8-Mini")).toBe(true);
-    expect(mindestJeTag([zeile("2026-11-10", 120)], { sd: sdM, name: "M8-Mini" }).eur).toBe(90);
-    expect(mindestJeTag([zeile("2026-11-10", 120, { funktion: "999 Büro" })], { sd: sdM, name: "M8-Mini" }).eur).toBe(0);
+    expect(mindestJeTag([zeile("2026-11-10", 120)], { sd: sdM, name: "M8-Mini" }).eur).toBe(0);
     expect(mindestJeTag([zeile("2026-11-10", 120)], { sd: sdM, name: VZ.name }).eur).toBe(90);
   });
-  it("T47 d) le Lohn-Monat : Minijob 2 h de chantier le 10.11 → plancher 6 h (90 €)", () => {
+  it("le Lohn-Monat : Minijob 2 h le 10.11 → pas de ligne 1006", () => {
     const MJ = { id: "m8-g2", name: "M8-Mini2", vertrag: "geringfuegig_40" };
     const sdM = normSd({ mitarbeiter: [MJ], loehne: { [MJ.id]: { std: 15 } }, funktionsZusaetze: {} });
     const e = { ...schicht("08:00", "10:00", "2026-11-10"), id: "mj-1", name: MJ.name };
     const res = berechneLohnMonat({ einsaetze: [e], sd: sdM, konfig: { nurBestaetigt: false }, monat: "2026-11" });
-    expect(res.rows[0].mindest || 0).toBe(90);
+    expect(res.rows[0].mindest || 0).toBe(0);
   });
 });

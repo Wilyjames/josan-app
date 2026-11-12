@@ -8,13 +8,27 @@ Branche : `m1/ba-11-t47-1112` (reprise par merge, sans rebase ni force-push). Ba
 | T47 a) pause selon les réglages de l'app | FAIT par ba-11 (@4e1328edad), inchangé | src/lib/lnOptimierung.js:187, sous AUS `lohn:feiertag_stundengenau` |
 | T47 b) plancher 8 h Baustelle | EXISTE, réutilisé | src/modules/lohn/logic.js `mindestJeTag` |
 | T47 c) exceptions du Lohnmanager avant le plancher | EXISTE, réutilisé | `lohnSonderfall`, `LOHN_MANAGER_IST_VOR_BODEN` |
-| T47 d) Minijobber de la Baustelle : plancher 8 h aussi | FAIT (ce rapport) | logic.js `MINDEST_OHNE_MINIJOB = false` |
+| T47 d) Minijobber de la Baustelle : plancher 8 h aussi | ÉCRIT derrière `lohn:minijob_baustelle_mindest` (AUS), commit local, attend le OUI de la ligne générée | minijobMindest.js, logic.js `mindestOhneMinijob()` |
 | Plancher hors Büro (999) | vérifié par banc | `MINDEST_NUR_BAUSTELLE` (inchangé) |
 | Exemples de concepts/T47.md (correction 12:21Z) | justes : 3,5 / 8 / 7,5 / 5,5 / 0 h = banc t47 | bus travail/concepts/T47.md |
 | OUI d'A.chef-lib sur le patch src/lib | REDEMANDÉ avec le diff exact | bus, --a A.chef-lib |
 | m1/ba-11-bestaetigt-1112 | NON repris (accord de M1 requis) ; reste dit à M1 | fiche passation/M1.ba-11.md §4 |
 
-## T47 d) — ce qui change
+## T47 d) v2 — DERRIÈRE L'INTERRUPTEUR `lohn:minijob_baustelle_mindest` (AUS) — consigne M1 13:41Z
+La v1 (@d7869b2031 : constante à false, 3 bancs inversés) est REMPLACÉE : M1 bloque, « tout reste derrière son interrupteur AUS
+jusqu'à la preuve ». Choix : un read_from NEUF, car `lohn:feiertag_stundengenau` règle le FZ (autre sens).
+- `src/modules/lohn/minijobMindest.js` (neuf) : `minijobBaustelleMindest()` = schalterAn("lohn:minijob_baustelle_mindest") ;
+  banc : `minijobBaustelleMindestSetzen(true|false|null)`.
+- `logic.js` : `mindestOhneMinijob()` = `MINDEST_OHNE_MINIJOB && !minijobBaustelleMindest()`, lu par `mindestJeTag` et par
+  `mindestGrundPflicht` (mindestGrund.js). `MINDEST_OHNE_MINIJOB` reste true.
+- Fiche : docs/schalter/lohn-minijob-baustelle-mindest.md.
+- Les 3 bancs rmh0-mindest-8h, audit1011-mindest-ein-rechenweg, ln-opt-mindest-grund : remis à l'identique de la prod, verts sous AUS.
+- src/lib : une ligne GÉNÉRÉE de echtzeitKarte.js (`"lohn:minijob_baustelle_mindest": [["lohn"]]`), OUI d'A.chef-lib demandé
+  (…3o7u). Code COMMITTÉ EN LOCAL, NON POUSSÉ tant que la ligne manque (sinon echtzeit-karte rouge).
+- Bancs v2 (worktree branche + ligne générée), piège, env -u, filtre --propres (1 banc navigateur exclu), N=0 :
+  690 fichiers → 689 verts + 1 sauté (préexistant), 7874 tests, 0 rouge. t47d : ROUGE 4/10 sans d), VERT 10/10 avec.
+
+## T47 d) v1 (historique, remplacée)
 - `MINDEST_OHNE_MINIJOB` passe de true à false (une ligne). Le Minijob n'est plus sauté par `mindestJeTag` ni par
   `mindestGrundPflicht` (mindestGrund.js, qui lit la même constante) : un décompte du Lohnmanager sous 8 h pour un Minijob
   de CHANTIER demande donc un Grund, comme pour les autres. Le Büro (999) reste dehors pour tous.
@@ -41,5 +55,7 @@ Banc neuf : `lohn/__tests__/t47d-minijob-baustelle-8h-1112.test.js` (8) — Mini
 Vollzeit Büro 6 h → 6 h ; Minijob 9 h inchangé ; Sonderfall et lmEntschieden passent avant ; Lohn-Monat ; Grund.
 
 ## POINT D'ARRÊT
-T47 d) écrit, bancs verts, poussé. Attendu : OUI d'A.chef-lib sur le diff src/lib (inchangé depuis @0d49625da2), puis M2 pour
+T47 d) v2 écrite (interrupteur AUS), commit local non poussé ; attendu : OUI d'A.chef-lib (…3o7u) pour la ligne générée, puis
+régénérer la carte par l'instrument, rejouer sous le piège, pousser, RENDU à A.chef-lib, M2, M1. Ensuite : bestätigt (OUI de M1).
+Ancien texte : Attendu : OUI d'A.chef-lib sur le diff src/lib (inchangé depuis @0d49625da2), puis M2 pour
 l'allumage de `lohn:feiertag_stundengenau`. bestätigt : en attente de l'accord de M1.
