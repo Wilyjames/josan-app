@@ -364,6 +364,11 @@ Côté écran (montrer l'heure du téléphone si elle diffère) : FAUTE à M1.c-
 
 ## 6. ⚠ BLOQUÉE — `kraftstoff:geld_einsatzleitung_maske` = "an" (fiche kraftstoff-geld-einsatzleitung-maske.md)
 
+Mise à jour M2, 14:05Z :
+  - `kasten_kraftstoff_betrag` vaut déjà « ein » en staging et en prod (M2 l'a lu). Pour faire la paire, il ne reste donc que le masque.
+  - Ordre du tour de chef-profils-2 : Sipo, puis le lot A (sans ⑤ le masque), puis la paire.
+  - La rafale est EIN, et son push est vérifié en prod.
+
 Mise à jour M2, 13:41Z :
   - `kraftstoff:geld_einsatzleitung_maske` reste BLOQUÉE. Le PATCH FuelSec est fait (@b89ea0ef74), mais il manque encore ② KraftstoffView « Verlauf & Bericht », ③ l'audit du Leitstand et ④ la fiche. Elle s'allume seulement EN MÊME TEMPS que `kasten_kraftstoff_betrag` = "ein".
   - Les sondes du lot A et la surveillance des 15 min sont prêtes (t-serveur, m2/hotfix-sipo-425-1112 @6aab147327) ; leurs seuils sont validés.
