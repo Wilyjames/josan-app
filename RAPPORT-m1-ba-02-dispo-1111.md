@@ -111,6 +111,13 @@ Observations :
   - la ligne App.jsx chez A.u-app1 : kontoId dans les 3 `kontext={{…}}`, App.jsx:5971/6165/11215
 - Contrôle à 02:30Z : prod = 32q @d191601795, la lib n'y est pas → j'attends.
 
+- Planungsassistent à 820 px (einsatzleiter, 33 + lot) : MARCHE.
+  - page 820/820, aucun débordement, 0 erreur
+  - 4 onglets (Zu tun, Vorschlag, Vergleich, Einstellungen), chacun ≥ 96×44 px (cibles tactiles bonnes)
+- Wochenbilanz à 390 px (einsatzleiter, KW 46) : MARCHE.
+  - page 390/390 ; seul défilement propre : la bande ZentraleBand, voulue ; 0 erreur
+  - « 4 Erfolgreich · 1 Kritisch » sur 7 Schichten = statut de Durchführung. Ce n'est pas la confirmation (« 1/5 bestätigt » dans le Wochenplan), donc pas de contradiction.
+
 ## 4. Corrections
 ### F-BA02-01 · MAJEUR · le Planungsassistent dit « nichts offen » quand la Sollbesetzung n'est pas atteinte
 - Vu : Wochenplan KW 46 à 390 px (einsatzleiter). Le plan affiche « ⛔ 7 Schichten unvollständig », et le Planungsassistent « Zu tun 0 · Für diese Woche ist nichts offen. ».
