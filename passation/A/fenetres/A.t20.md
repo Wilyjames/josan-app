@@ -2,7 +2,7 @@
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Fenêtre du compte A, chef A.chef-lib. Ligne T20 de la file : « Journal Verlauf : sortir les archives du stockage général » (travail/concepts/T20.md).
-- Branche : a/t20-1112 @3323a2f4f9 (base base prod 33a coord/train-ecrans-5 @bcf6e6d236.
+- Branche : a/t20-1112 @3323a2f4f9, base prod 33a coord/train-ecrans-5 @bcf6e6d236.
 - Seul auteur de : src/lib/verlaufArchivTabelle.js (neuf) ; 3 lignes de src/lib/verlauf.js (l.30, l.1432, l.1570, modifiées sur place, nombre de lignes inchangé = 1782) ; supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql (numéro attribué, NUMEROS.md) ; src/__tests__/t20/t20-verlauf-archiv-tabelle-pglite.test.js ; RAPPORT-a-t20-1112.md ; ce fichier.
 
 ## FAIT aujourd'hui
