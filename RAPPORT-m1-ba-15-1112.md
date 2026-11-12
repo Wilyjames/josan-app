@@ -30,8 +30,15 @@ Table RLS sans policy, tout révoqué, classe `betrieb` dans la même migration,
 | `src/modules/bautagebuch/__tests__/t48-bautagebuch-pglite.test.js` (serveur, 7) : AUS ; Sakra écrit SA journée (Baustelle du plan) ; **un autre Sakra ne lit pas cette Baustelle** ; l'EL complète la même entrée, correction gardée, rejeu sans doublon ; libération par élément, perdue si modifié ; Behinderung nouvelle rendue une fois ; forme, classe, aucun droit retiré, aucune policy | 7/7 sans la migration | 7/7 |
 | `src/modules/bautagebuch/__tests__/t48-bautagebuch-client.test.jsx` (client, 7) : AUS inchangé ; **saisie hors ligne puis envoi** ; photo sans réseau hors file ; refus au rejeu dit ; **une Behinderung fait partir 1 Meldung** ; **un élément non libéré est absent du PDF client** ; mots écran = serveur | module absent ; ⑤ rouge avec le livre de la prod | 7/7 |
 
-Non-régression : voir la section ci-dessous (mise à jour au RENDU).
+Non-régression (vitest, sans navigateur, les 4 VITE_SUPABASE_* retirées) : dokumentation + maHeute + ma-einreichen + datencenter + bautagebuch + lauf4 + m02 manifeste + sim5-o4 migrations deux fois + design.klassen : 353 fichiers, **3237 verts, 3 rouges, 5 skip** ; les 3 rouges sont IDENTIQUES sur la prod @ed6b4c7ad0 (worktree, même commande) et ne touchent aucun fichier de T48 : `lauf4/heritage ⑤`, `lauf4/gs0-d1 ②`, `lauf4/sceaux-morts ②` (gate-sweep, non pris : règle permanente). eslint : 0.
+Trois rouges VUS puis levés pendant le travail : `design.klassen-existieren` (classes inventées → classes existantes), `lauf4/kontrollen ①` et `lauf4/liens ⑦` (registres à numéros de ligne : les montages tiennent maintenant sur des lignes existantes, 0 ligne décalée dans HeuteHeld.jsx, DokumentationBereich.jsx, dokumentation/repository.js), `lauf4/leser-anker-poser ⑬` (aucun data-anker neuf), `m02-manifest` (ausstehend 20261112418440, 54 objets).
+Collisions : merge-tree propre avec la prod, et 0 conflit avec m1/ba-04-t01-1112, m1/ba-04-t01-ohne-netz-1112, a/chef-uniques-smart-1112, a/t44-1112 (le bloc du manifeste est en fin de liste).
+
+## Réserves
+- La feuille du Sakra emprunte des classes existantes (`mx-seg`, `mx-lnk`, `mx-prof-add`) : une mise en forme propre appartient à src/styles.js (A.u-styles).
+- Photos : `file:<id>` du magasin, lecture selon les règles des fichiers. Sans réseau, pas de photo (n°416) : « Fotos nachreichen ».
+- Un jour sans Schicht du Sakra n'a pas de Bautagebuch (la Baustelle est lue dans le plan).
 
 ## POINT D'ARRÊT
-- Fait : serveur, client, montages, fiche, bancs verts.
-- Reste : confirmation du numéro par A ; manifeste `ausstehend` ; RENDU WAGON à A ; relecture A.mig.
+- Fait : serveur, client, montages, fiche, manifeste, bancs verts, RENDU WAGON.
+- Reste : confirmation du numéro 20261112418440 par A (puis ligne NUMEROS.md) ; relecture A.mig ; pose staging puis prod par A, puis interrupteur.
