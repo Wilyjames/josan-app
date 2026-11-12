@@ -54,3 +54,13 @@ export function protokollBefund(p) {
   const fotos = fotoIdsSauber(p && p.fotoIds);
   return { zustand: zustand || null, maengel: maengel || null, fotos };
 }
+
+// Geste 2 hors ligne : la panne qui ATTEND dans la file ne dit pas « ✓ … benachrichtigt » (même règle
+// qu'AUD-D10-303 pour le PV, FahrzeugProtokollSheet). Le Fuhrpark n'apprend rien tant qu'elle n'est pas partie.
+export const NICHT_GESENDET_PANNE = "Panne nicht gesendet — sie liegt nur auf diesem Gerät und wird automatisch nachgesendet, sobald die Verbindung steht. Der Fuhrpark weiß noch nichts.";
+/** Le mot rendu au Mitarbeiter après « Panne melden » : { text, art } (art : undefined | "warn"). */
+export function panneQuittung({ wartet = false, fotoOhneNetz = false, mitFoto = false } = {}) {
+  if (wartet) return { text: "⚠ " + NICHT_GESENDET_PANNE + (fotoOhneNetz ? " " + FZ_FOTO_OHNE_NETZ_TEXT : ""), art: "warn" };
+  if (fotoOhneNetz) return { text: "⚠ Panne gemeldet · " + FZ_FOTO_OHNE_NETZ_TEXT, art: "warn" };
+  return { text: "✓ Panne gemeldet — der Fuhrpark wurde benachrichtigt" + (mitFoto ? " · mit Foto" : ""), art: undefined };
+}

@@ -68,3 +68,15 @@ describe("BA-05 terrain · geste 2 — Panne melden, en ligne et hors ligne", ()
     expect((await spur("panne_gemeldet")).dateien).toEqual(["foto-p"]);
   });
 });
+
+describe("BA-05 terrain · geste 2 — ce que l'écran dit après « Panne melden »", () => {
+  it("⑤ en file (hors ligne) : jamais « ✓ … benachrichtigt »", async () => {
+    const { panneQuittung, NICHT_GESENDET_PANNE } = await import("../fotoAnhang.js");
+    const q = panneQuittung({ wartet: true, fotoOhneNetz: true });
+    expect(q.art).toBe("warn");
+    expect(q.text).toContain(NICHT_GESENDET_PANNE);
+    expect(q.text).not.toContain("benachrichtigt —");
+    expect(panneQuittung({ mitFoto: true })).toEqual({ text: "✓ Panne gemeldet — der Fuhrpark wurde benachrichtigt · mit Foto", art: undefined });
+    expect(panneQuittung({ fotoOhneNetz: true }).art).toBe("warn");
+  });
+});
