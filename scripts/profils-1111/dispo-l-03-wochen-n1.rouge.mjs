@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // ============================================================
 //  PROFILS-1111 · Einsatzleitung · axe L · FAUTE PR-dispo-l-03 — banc ROUGE voulu (sonde Playwright, banc local).
 //
@@ -11,6 +10,13 @@
 //    TZ=UTC node scripts/profils-1111/dispo-l-03-wochen-n1.rouge.mjs [--dist <build>]
 //  Code 1 = rouge (≥ 10 rpc/plan_woche_lesen à la connexion), 0 = vert. Au petit monde (25 semaines) : 0 appel.
 // ============================================================
+
+// 12.11.2026 · M2.chef-profils-2 — réécriture DÉCLARÉE (règle A …dvpj : un navigateur de banc ne part QUE de vitest).
+// Le corps de la sonde est inchangé ; process.exit(c) devient `return { code: c }`. Lancée par
+// src/__tests__/profils-1111/<profil>-sondes.rouge.test.js. Code : 0 vert ; 1/3/4/5 rouge ; 2 banc cassé.
+export async function lauf() {
+  const __fin = (code) => ({ code: code ?? 0 });
+  try {
 if (!process.argv.includes("--gonfle")) process.argv.push("--gonfle");
 const { banc, ouvrir, demarrerEtConnecter } = await import("./dispo-l-lib.mjs");
 const b = await banc();
@@ -25,4 +31,7 @@ try {
   code = seule >= 10 ? 1 : 0;
   console.log(code ? `ROUGE : ${seule} semaines relues une par une à la connexion` : "VERT : lecture groupée");
 } finally { await o.fermer(); await b.fermer(); }
-process.exit(code);
+return __fin(code);
+  } catch (e) { if (e && e.__sortie != null) return { code: e.__sortie }; throw e; }
+  return { code: 0 };
+}
