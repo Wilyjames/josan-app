@@ -342,3 +342,7 @@
 - 4e rouge du 35 : wortlaut-532-stammdaten-fiche ⑪ (40001 Stand veraltet, smart_konto_schreiben 420100:127), entré avec P2 SMART 416dae6978 (@2f9a8eeb88). Diagnostic t-urgent avant 21:25Z.
 - 21:06Z, décision M2 sur ⑪ : SMART RESTE (pas de revert). Défaut réel mais latent, inatteignable en prod sous AUS (smart_konto_garde lève 42501 avant). ROUGE DÉCLARÉ dans le GO. Porteur M2.smart-ki au 36 (migration neuve 40001 → PT409 + auftragRepository.js:130, numéro donné par A.mig). INTERDIT d'allumer l'interrupteur qui ouvre smart_konto_garde avant ce correctif.
 - Rouges bloquants restants : w460/gate-sweep, befunde-03, un-trou ④.
+## 21:14Z
+- Tête du 35 : 4a331d3bb6 (un-trou ④ monté). w460 reformaté @1c9f9615dc en pré-vol chez t34-a, puis ERZEUGEN + les 8 bancs lauf4 + kette + lecteurs.
+- ORDRE du propriétaire : TRAIN 36 CETTE NUIT (refusion 23:45Z, gel 00:15Z, prod avant 02:00Z). L'express santé entre dans le 36. Je garde le 36 : PAS LIBRE après le 35.
+- Express après le 35 : 431350 @15fa3ab089. merge-tree sur le 35 → conflit SEULEMENT dans supabase/baseline/manifest-abweichungen.json (vérifié 21:14Z). À résoudre par manifest-union.py, clés de 431350 seulement, avec contrôle avant/après.
