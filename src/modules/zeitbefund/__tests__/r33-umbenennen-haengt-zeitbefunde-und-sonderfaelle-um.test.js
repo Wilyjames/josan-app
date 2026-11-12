@@ -130,8 +130,8 @@ describe("R3.3 die Stammdaten-Umbenennung: Server zuerst, Client nur als Rückfa
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     const i = app.indexOf("const mitarbeiterUmbenennen=");
     const zeile = app.slice(i, app.indexOf("\n", i));
-    expect(zeile).toContain("umbenennenAmServer(mid,alt,neu).then(r=>{if(r===null){imClient();return;}");
-    expect(zeile).toContain("const imClient=()=>{if(p.zahlen.conf)setConf(p.conf);");
+    expect(zeile).toContain("umbenennenAmServer(mid,alt,neu).then(r=>{if(r===null){imClient();return true;}");
+    expect(zeile).toContain("const imClient=()=>{p.wochen.forEach(x=>updateWeek(x.tag,w=>{wocheUmbenennen(w,alt,neu,mid);}));if(p.zahlen.conf)setConf(p.conf);");   // LOT C 11.11 (P019-F1b) : les semaines font partie du Rückfall — le serveur d'abord, pour TOUTE la cascade
     expect(zeile).toContain("zeitbefundNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid})");
     expect(zeile).toContain("sonderfallNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid})");
     expect(zeile).toContain("if(!p.geteilt){zeitbefundNamenRepository.umhaengen(");
