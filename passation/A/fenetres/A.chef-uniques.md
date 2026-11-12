@@ -1,4 +1,14 @@
-# A.chef-uniques — session_016ocQJbAK3xyVBTf2pLvKnF — 10:21Z
+# A.chef-uniques — session_016ocQJbAK3xyVBTf2pLvKnF — 11:13Z — COORDINATEUR EN CHEF : M2 (boîte « A »)
+
+## MISE À JOUR 11:13Z (prime sur le reste de la fiche)
+- PASSATION effective à 10:12Z : M2 est le coordinateur en chef. J'écris à « A » par le bus seulement. Fiche 10 points : …-ppny (10:23Z) + …-y6v0 (10:47Z).
+- RENDUS 35 : smart35 @babfec6b5d (227 f. 3760 verts) ; hasinval @58134bb44d (M3 @9663e8b8bb) ; w460 @a310992945 (forme M2 de VIDE_PAR_DESSEIN) ; T51 W1 a/u-app3-t51w1-1112 @1f3e342e65.
+- EN COURS : a/chef-uniques-smart35b-1112 = smart35 + a/smart-lib-1112 @5d328bddd3 (CH1, CH6 v2, CH7 v3, CH8 v2, CH10) + banc band-sieben-hote (vert). Bancs en cours ($S/s35b.log). Puis JA4 v2 : merge m2/josan-ja4-1112 @2db3aeb5e0 (arbzgSchreiben de T37, emporte a/t37b-1112 @e330f3aa45) + patch App.jsx l.111/9664/9712 + banc arbzg-zelle. JA5 : attend sa réécriture par M2.smart-f2.
+- u-app3 : off-l-03 p2 (AuthGate/StartWache, base a/train34-1112 @35505011a9) BLOQUÉ : attend la branche isolée af8b2cc582 (schalterAnGemerkt) de M2.fautes-app (…-94og). Banc hôte prêt (6/10 rouges avant).
+- u-app1 : T36 @ed19cb6e48, suite complète en cours → RENDU final.
+- styles : PATCH tokens.js (M2.t-urgent) renvoyé à M3.chef-css (porteur du jeton prêté).
+- Navigateur : AUCUN depuis 10:10Z. Dernier avertissement (M2, 10:15Z). Seul chemin permis : chrome-headless-shell sous lanceur-piège M2.
+- Disque plein à 10:58Z : worktrees poussés retirés ; surveiller df -h.
 
 ## Rôle et fichiers dont je suis le seul auteur
 Sous-coordinateur du compte A pour les trois fichiers uniques. Je reçois toutes les FAUTES/PATCH qui les touchent (M1, M2, M3, A.chef-lib…). Je les porte moi-même ou je les confie à une fenêtre, je vérifie, puis je rends à A.chef-train (train) et à l'auteur.
