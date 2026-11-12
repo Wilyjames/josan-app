@@ -55,7 +55,7 @@ export async function bancStarten({ schlank = arg("ma-schlank", "an"), log = () 
   const { db, tags } = await weltBauen({ log });
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
   const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p) && fs.statSync(p).isFile());
-  const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
   const sitzungen = new Set();
   const t0 = Date.now();
 
