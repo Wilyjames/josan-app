@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 12:04Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 12:05Z — PASSÉ à la jumelle M2 (arrêt)
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL sur PG16 local (et PGlite) AVANT toute pose. Je PRÉPARE : listes, sondes, verdicts. A et A.chef-train POSENT. Aucun geste staging/prod de ma part.
@@ -154,10 +154,27 @@ Ordre de pose = ordre numérique ci-dessous. Les 28 fichiers sont identiques oct
   - rev.sh : n28, rejeu, bancs sans navigateur, env -u ;
   - snap.sql : instantané du catalogue.
 
+- **CORRECTION 12:05Z : mon OUI sur 420400 (CH12, c23aaff5…) était FAUX → NON.** smart_dauer_rhythmus_ok(jsonb) et smart_dauer_letzter_termin(jsonb, timestamptz) n'ont pas de revoke : PUBLIC les exécute, donc anon aussi.
+  - Mesuré sur PG16 (rv_smartf : proacl « =X/postgres », has_function_privilege anon = t). Signalé par A.chef-uniques (…wdul) ; banc c15-38-10 ④ rouge.
+  - Correction attendue (420400 n'est posée nulle part) : `revoke all on function … from public, anon, authenticated` sur les deux fonctions, puis nouveau md5 et nouvelle relecture.
+  - Les 5 autres SMART restent OUI.
+  - Leçon pour la jumelle : contrôler has_function_privilege('anon', …) sur TOUTE fonction neuve, et jouer les bancs rechte/c15 avec la branche.
+
+## Têtes poussées et jetons (12:05Z)
+- a/mig-1111 @b62a48cf87 : notes, docs/a-mig-34/, outils/rev.sh et outils/snap.sql.
+- a/mig-manifest34-1112 @a453b35036 : fusionnée dans a/train34-1112.
+- Jetons tenus : aucun. Je ne pose rien, je ne tiens aucun interrupteur. Fichiers dont je suis seul auteur : ceux de a/mig-1111 listés plus haut.
+- Base locale /tmp/pg424 (PG16, port 54424) : PERDUE à la fin de la session. La jumelle reconstruit n28 depuis docs/a-mig-34/FILE-34-FINALE.txt.
+
 ## EN COURS
 - Rien en cours de pose. Les demandes de relecture arrivent par le bus.
 
-## À FAIRE ensuite
+## À FAIRE ensuite (pour la jumelle M2)
+0. Relectures neuves reçues, NON faites :
+   - 418530 H-MAT volet MA (M1.ba-16, …jpz5, md5 cc286d3c…) ;
+   - 431220 (M2.chef-serveur-2, …pfvx, @0c43c30ccc) ;
+   - 420400 corrigée (…wdul).
+   - Info : OUI du propriétaire pour 431130 (…n0i9). Prod = 5c0d490e0d (M2 …21b4).
 1. 431140 : rejouer t12 quand M2 aura ajouté la clé dans ETAT-CIBLE.json.
 3. 34 : si M2 choisit l'issue (1) pour 429410 (nouveau md5), relire, puis redonner le OUI final sur le nouveau figé.
 4. Quand A.chef-train compose le 35 : poser la liste sur n28 dans l'ordre numérique, recompter c-eventlog, écrire sondes-35.sql sur le modèle de sondes-34.sql.
