@@ -68,7 +68,7 @@
 //  son audit nomme la PERSONNE — plus jamais « Administrator » par défaut,
 //  qui est un rôle et non quelqu'un (n°159). Voir `adminProtokolleLoeschen`.
 // ============================================================
-import { sGet, sSet, sSeriell, DEMO, istGlobalDemo, istKollision } from "./storage.js"; import { ersetzenMitLoeschGeste } from "./dokument/loeschGeste.js"; import { frischGelesen, sGetPraefix } from "./storage.js"; import { leseFehlerFuer } from "./leseFehler.js";   // H3 · tours 3-5 : le filet creux (fin du fichier)
+import { sGet, sSet, sSeriell, DEMO, istGlobalDemo, istKollision } from "./storage.js"; import { neueElementSid, neueTechnischeId } from "./elementSid.js"; import { ersetzenMitLoeschGeste } from "./dokument/loeschGeste.js"; import { frischGelesen, sGetPraefix } from "./storage.js"; import { leseFehlerFuer } from "./leseFehler.js";   // H3 · tours 3-5 : le filet creux (fin du fichier)
 // 03.09.2026 — WILFRID TRANCHE (Q3) : le « qui » de l'audit se mesure avec la
 // règle de la maison (n°159, verlauf.js l.91) — un RÔLE n'est jamais un auteur.
 // 05.09.2026, S100 : `verlaufListe` — la trace du geste EXISTE depuis la ronde
@@ -1055,7 +1055,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   const ruf = String(clientRequestId || "").trim() || null;
   if (ruf) {
     const audit = await dashboardResetAudit();
-    const letzte = audit[audit.length - 1];
+    const letzte = [...audit].reverse().find((x) => x && x.ruf === ruf && x.aktion === "dashboards_zurueckgesetzt");   // LOT C (B7) : la même clef, où qu'elle soit dans la liste — plus seulement en dernier
     if (letzte && letzte.ruf === ruf && letzte.aktion === "dashboards_zurueckgesetzt")
       return { ...letzte, unveraendert: true }; // la porte rend l'entrée, comme à la fin
   }
@@ -1146,7 +1146,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
     } else await ersetzenMitLoeschGeste(k, resetDefault(k));   // EXT-26 3.5.4 (Listen-Wache) : antraege / ln / sonstige_antraege — le vidage s'annonce (sans quoi le reset s'arrêtait à moitié)
     anzahl++;
   } catch (e) { console.warn("[reset] " + k, e); fehlgeschlagen.push(k); } }
-  const eintrag = { id: "admin-reset-" + Date.now(), aktion: "dashboards_zurueckgesetzt", wer: String(wer || "Administrator"),
+  const eintrag = { id: neueTechnischeId("admin-reset-"), sid: neueElementSid(), aktion: "dashboards_zurueckgesetzt", wer: String(wer || "Administrator"),
     grund: g, ts: new Date().toISOString(), bereiche: anzahl, backupAm: backup.erstelltAm,
     ...(ruf ? { ruf } : {}),
     ...(behalten ? { backupBehalten: true } : {}),
@@ -1347,7 +1347,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
   const ruf = String(clientRequestId || "").trim() || null;
   if (ruf) {
     const audit = await dashboardResetAudit();
-    const letzte = audit[audit.length - 1];
+    const letzte = [...audit].reverse().find((x) => x && x.ruf === ruf && x.aktion === "protokolle_geloescht");   // LOT C (B7) : idem
     if (letzte && letzte.ruf === ruf && letzte.aktion === "protokolle_geloescht")
       return { geloescht: true, eintrag: letzte, unveraendert: true };
   }
@@ -1417,7 +1417,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
   }
   await sSeriell("state:material", async () => { const m = await sGet("state:material", {}); // 27.10.2026 · audit material n°13 — DANS la file du magasin, relu dedans : une Ausgabe en vol n'est plus écrasée, et ne défait plus la purge
     await sSet("state:material", { ...(m || {}), audit: [] }); });
-  const eintrag = { id: "admin-protokolle-" + Date.now(), aktion: "protokolle_geloescht", wer: person || "System",
+  const eintrag = { id: neueTechnischeId("admin-protokolle-"), sid: neueElementSid(), aktion: "protokolle_geloescht", wer: person || "System",
     grund: g, ts: new Date().toISOString(), backupAm: backup.erstelltAm,
     ...(ruf ? { ruf } : {}),
     ...(behalten ? { backupBehalten: true } : {}) };

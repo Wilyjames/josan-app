@@ -30,7 +30,7 @@ import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 // 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur, sans import).
-import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
+import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial, einheitFamilie, einheitWort, artikelEinheit, stueckGanzFehlerEinheit, STUECK_NICHT_GANZ } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
 export { periodenKey, periodenLabel };
 export { MAT_STATUS };
 
@@ -145,7 +145,7 @@ export function normEinheit(s) {
   if (["m", "meter", "mtr", "lfm"].includes(e)) return "meter";
   if (["stk", "stück", "stueck", "st"].includes(e)) return "stück";
   return e;
-} /** P034-02 : une unité comptée à la pièce (Stück, Paar, Satz, Set) ne se coupe pas — Meter, Kilo, Liter gardent leurs décimales. Même phrase que P004-01. Un article SANS unité n'est pas jugé (n394 ③ ; tout article créé par l'app porte une unité, logic.js neuerArtikel). */ export function mengeGanzFehler(einheit, menge) { const m = mengeZahl(menge); return m != null && Number.isFinite(m) && !Number.isInteger(m) && ["stück", "paar", "satz", "set"].includes(normEinheit(einheit)) ? "Stückzahl muss eine ganze Zahl sein" : null; }
+} /** P034-02 : une unité comptée à la pièce (Stück, Paar, Satz, Set) ne se coupe pas — Meter, Kilo, Liter gardent leurs décimales. Même phrase que P004-01. Un article SANS unité n'est pas jugé (n394 ③ ; tout article créé par l'app porte une unité, logic.js neuerArtikel). */ export function mengeGanzFehler(einheit, menge) { const m = mengeZahl(menge); return m != null && Number.isFinite(m) && !Number.isInteger(m) && ["stück", "paar", "satz", "set"].includes(normEinheit(einheit)) ? STUECK_NICHT_GANZ : null; }
 
 // ============================================================
 //  05.09.2026 · S33, CONFIRMATION KONF2 — QUI EST « EINGEPLANT » SUR CE
@@ -1326,7 +1326,19 @@ export function rueckgabeStand(artikel, baustelle, bewegungen = [], rueckgaben =
 export function rueckgabeFehler({ artikel, baustelle, menge }, bewegungen = [], rueckgaben = []) {
   const m = mengeZahl(menge) || 0;
   if (!(m > 0)) return null;
-  const { inPruefung, frei } = rueckgabeStand(artikel, baustelle, bewegungen, rueckgaben); { const ganz = mengeGanzFehler(artikel && artikel.einheit, m); if (ganz && Math.abs(m - frei) > 1e-9) return ganz; }   // P034-02 : une pièce se rend entière ; seul le reste d'une ancienne demi-pièce se rend tel quel, en une fois
+  // §17.22 (11.11) — P004-01 AUSSI ICI, ET DANS LE MÊME ORDRE QUE LA PORTE.
+  // n°394 exige un seul juge, de l'écran jusqu'au magasin : `bewegungBuchen`
+  // refuse la demi-pièce AVANT de peser le plafond (le nombre est fautif par
+  // lui-même, le plafond parle du monde). Si ce juge-ci l'ignorait, l'écran
+  // nommerait le plafond là où le magasin nomme la pièce — deux mots pour un
+  // seul refus, exactement ce que n°394 a fermé.
+  // Verdict A (bus …2zfy, train 33) : §17.22 + P034-02 ENSEMBLE. Une demi-pièce
+  // NEUVE est refusée ; le reste EXACT d'une ANCIENNE demi-pièce (écrite avant
+  // la règle) se rend tel quel, en une fois — sinon il resterait dehors pour
+  // toujours. Un seul juge : `stueckRestFehler`.
+  const { inPruefung, frei } = rueckgabeStand(artikel, baustelle, bewegungen, rueckgaben);
+  const ganz = stueckRestFehler(artikel, m, frei);
+  if (ganz) return ganz;
   if (m <= frei) return null;
   return inPruefung > 0
     ? "Für diese Menge läuft bereits eine Rückgabe-Prüfung"
@@ -2197,11 +2209,42 @@ export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [],
     artikelDraussen: new Set(offen.map((o) => o.artikelId)).size,
     baustellenMitMaterial: new Set(offen.map((o) => o.baustelle)).size,
     mengeDraussen: Math.round(offen.reduce((s, o) => s + (o.menge || 0), 0) * 100) / 100,
+    // 11.11.2026 · BUGS-947 · S169-4/6 (fenêtre c-material) : la somme ci-dessus
+    // traverse les unités. Elle reste lisible, mais elle ne suffit plus à un
+    // écran : voici les mêmes quantités, chaque unité pour elle-même.
+    mengenJeEinheit: mengenJeEinheit(offen, inventar),
     ueberfaellig: offen.filter((o) => o.ueberfaellig).length,
     inPruefung: offen.filter((o) => (o.inPruefung || 0) > 0).length,
     // AUD-D09-302 (04.11.2026) : l'excédent de retours, compté à part (jamais soustrait de « draußen »).
     ohneAusgabe: rueckgabenOhneAusgabe(inventar, bewegungen),
   };
+}
+
+/** LES QUANTITÉS DEHORS, UNE UNITÉ À LA FOIS (11.11.2026 · BUGS-947 · S169-4/6).
+ *
+ *  « Des unités mélangées ne font pas un nombre. » 20 Stück + 50 Meter + 7
+ *  Rollen ne font pas « 77 Stück » : le mot signerait un fait inventé. Les
+ *  quantités se regroupent donc par FAMILLE d'unité (`einheitFamilie`, la même
+ *  autorité que le plan et le radar), la plus grande d'abord, et chaque part
+ *  porte son mot d'écran. Une position sans unité écrite compte comme « Stück »,
+ *  comme le catalogue (`artikelEinheit`). Rien n'est jeté : `mengeDraussen`
+ *  garde la somme brute pour qui la lit en connaissance.
+ *
+ *  @returns [{ familie, einheit, menge }] — vide s'il n'y a rien dehors.
+ */
+export function mengenJeEinheit(posten = [], inventar = []) {
+  const art = new Map((inventar || []).map((a) => [a && a.id, a]));
+  const je = new Map();
+  for (const o of posten || []) {
+    // L'unité de la position quand elle la porte (les vues du module l'écrivent
+    // déjà, depuis l'article), sinon celle de l'article au Lager.
+    const wort = clean(o && o.einheit) || artikelEinheit(art.get(o && o.artikelId) || {});
+    const familie = einheitFamilie(wort) || wort;
+    const v = je.get(familie) || { familie, einheit: einheitWort(familie) || wort, menge: 0 };
+    v.menge = Math.round((v.menge + (Number(o && o.menge) || 0)) * 100) / 100;
+    je.set(familie, v);
+  }
+  return [...je.values()].sort((a, b) => b.menge - a.menge || a.einheit.localeCompare(b.einheit, "de"));
 }
 
 /** n°261 — LA PORTÉE D'UN STORNO DE POSITION, CALCULÉE AVANT LE GESTE.
@@ -3014,15 +3057,30 @@ export function materialWochenBericht(inventar, bewegungen, { vonIso = null, bis
     g[sorte] += m;
     const a = invById.get(b.artikelId);
     const pk = b.artikelId;
-    const p = g.posten[pk] || (g.posten[pk] = { artikelId: b.artikelId, name: a ? a.name : b.artikelId, ausgegeben: 0, zurueck: 0, verloren: 0 });
+    const p = g.posten[pk] || (g.posten[pk] = { artikelId: b.artikelId, name: a ? a.name : b.artikelId,
+      einheit: (a && clean(artikelEinheit(a))) || clean(b.einheit) || "", ausgegeben: 0, zurueck: 0, verloren: 0 });
     p[sorte] += m;
   }
   // `offen` = ce qui est ENCORE dehors : sorti, moins rendu, moins perdu.
   // Jamais negatif — un chantier ne tient pas une quantite negative.
   const offenVon = (x) => Math.max(0, Math.round((x.ausgegeben - x.zurueck - x.verloren) * 100) / 100);
+  // 11.11.2026 · revue c-material §17.17 — DES UNITÉS MÉLANGÉES NE FONT PAS
+  // UN NOMBRE (BUGS-947 · S169-4/6). Les quatre nombres de ce rapport sont des
+  // sommes de TOUS les articles d'un chantier : des Stück avec des Meter et
+  // des Rollen. Ils RESTENT (le tri, les seuils et les bancs les lisent), mais
+  // le rapport porte désormais, à côté, ce que chaque unité vaut POUR ELLE —
+  // c'est cela que l'écran montre. Même autorité que `verfolgungKennzahlen`.
+  const jeEinheit = (g, sorte) => mengenJeEinheit(Object.values(g.posten)
+    .map((p) => ({ artikelId: p.artikelId, einheit: p.einheit, menge: p[sorte] }))
+    .filter((p) => (Number(p.menge) || 0) > 0), inventar || []);
   return Object.values(jeBaustelle).map((g) => ({
     ...g, offen: offenVon(g),
     posten: Object.values(g.posten).map((p) => ({ ...p, offen: offenVon(p) })),
+    einheiten: { ausgegeben: jeEinheit(g, "ausgegeben"), zurueck: jeEinheit(g, "zurueck"),
+      verloren: jeEinheit(g, "verloren"),
+      offen: mengenJeEinheit(Object.values(g.posten)
+        .map((p) => ({ artikelId: p.artikelId, einheit: p.einheit, menge: offenVon(p) }))
+        .filter((p) => p.menge > 0), inventar || []) },
   })).sort((a, b) => b.offen - a.offen || String(a.baustelle).localeCompare(String(b.baustelle)));
 }
 
@@ -3415,4 +3473,49 @@ export function maVerlaufWort(x) {
   if (!x) return "";
   if (x.typ === "rueckgabe") return x.quelle === "storno" ? "Ausgabe storniert" : x.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : x.quelle === "teilannahme" ? "nicht angenommen" : "zurückgebracht";
   return x.annahme === "abgelehnt" ? "Übergabe abgelehnt" : "mitgenommen";
+}
+
+// ============================================================
+//  11.11.2026 · REVUE c-material §17.22 — P004-01 (« une pièce se rend
+//  entière ») JUGEAIT AVEC LE JUGE LE PLUS ÉTROIT, ET NE GARDAIT QU'UNE
+//  PORTE SUR QUATRE.
+//
+//  ① LE JUGE. La règle demandait `normEinheit(einheit) === "stück"`.
+//  `normEinheit` (l. 142) ne connaît que quatre formes — « stk », « stück »,
+//  « stueck », « st » — et elle NE PLIE PAS les accents. La table des
+//  familles (`einheitFamilie`, materialName.js), que la maison a elle-même
+//  nommée « l'élargissement de `normEinheit` », en connaît huit : « stck »,
+//  « stuck » (le mot sans tréma, tel qu'on le tape vite), « stuecke »,
+//  « stucke », « pcs ». Un article écrit « Stck » ou « Stuck » échappait donc
+//  à la règle : on pouvait rendre 0,5 pièce, et c'était ÉCRIT.
+//
+//  ② LES PORTES. La règle vivait dans `rueckgabeEinreichen` SEULE — le retour
+//  du Mitarbeiter. Le comptoir (`bewegungBuchen`, les deux sens) et la perte
+//  (`verlustBuchen`) ne la portaient pas : une demi-pièce pouvait sortir du
+//  Lager, y rentrer, ou être déclarée perdue. Même geste, même marchandise,
+//  même règle — c'est le balayage de famille de la maison (§17.12).
+//  La phrase est celle qui existait déjà : aucune phrase neuve n'entre.
+//
+//  Le juge est ICI, en un seul endroit, pour que les quatre portes et l'écran
+//  du Mitarbeiter lisent la même règle (leçon du n°288 : « une règle, un texte »).
+// ============================================================
+
+/** Vrai si l'article se compte en PIÈCES, toutes les formes de la table. */
+export const istStueckArtikel = (artikel) => einheitFamilie(artikelEinheit(artikel)) === "stück";
+
+/** Le motif de refus d'une quantité fractionnaire sur un article en pièces,
+ *  ou « » quand la quantité est recevable. Une longueur garde ses décimales. */
+export function stueckGanzFehler(artikel, menge) {
+  // §17.28 : UNE autorité, et elle juge une UNITÉ (materialName.js). Ici, celle
+  // de la FICHE ; `bewegung.js` lui passe celle de la LIGNE de Verbrauch.
+  return stueckGanzFehlerEinheit(artikelEinheit(artikel), menge);
+}
+// Verdict A (bus …2zfy) : P034-02 dans le juge de §17.22. Aux portes de RETOUR
+// (Rückgabe, Rückgabe-Einreichung, Transfer), le reste exact d'une ancienne
+// demi-pièce passe ; toute autre demi-pièce reste refusée avec la même phrase.
+export function stueckRestFehler(artikel, menge, rest) {
+  const f = stueckGanzFehler(artikel, menge);
+  if (!f) return f;
+  const m = Number(menge), r = Number(rest);
+  return Number.isFinite(r) && r > 0 && Math.abs(m - r) <= 1e-9 ? "" : f;
 }

@@ -16,7 +16,7 @@ import { kommServer } from "../kommServer.js";
 import { Ic, Av, AbtAv, PersonAv } from "./kommTeile.jsx";
 import { funktionAnzeige } from "../../../lib/funktionen.js";
 import "./kommRubriken.css"; import "./kommZiele.css";
-import { AVC, avatarFarbe, WALLS, zeileZeit } from "./kommAnsicht.js";
+import { AVC, avatarFarbe, WALLS, zeileZeit, initialen } from "./kommAnsicht.js";
 import { markiertServer, markiertZeile, markiertEntfernen } from "./markiert.js";
 import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
@@ -89,7 +89,7 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
     <p className="rq-lead">{tt("Post der Mitarbeiter an die Abteilungen.")} <button type="button" className="km-post-erkl" aria-expanded={erklAuf} onClick={() => setErklAuf((x) => !x)} data-anker="team.post.erklaerung">{tt(erklAuf ? "Weniger" : "Wer liest mit?")}</button>
       {erklAuf && <span className="rq-hint km-block">{tt(lead)} {tt("Den Posteingang der Mitarbeiter lesen alle Büro-Profile, jede Nachricht mit Thema.")}</span>}</p>
     <div className="list km-rubrik">{gruppen.map((g) => <div key={g.id}>
-      <div className="pf-h"><span className="av sm" style={{ "--ab": avatarFarbe(g.wer || g.id) }}>{g.wer ? g.wer.replace(/^MA-(\d)$/, "M$1").replace(/^MA-/, "").slice(0, 2).toUpperCase() : "?"}</span>
+      <div className="pf-h"><span className="av sm" style={{ "--ab": avatarFarbe(g.wer || g.id) }}>{g.wer ? (/^MA-/.test(g.wer) ? g.wer.replace(/^MA-(\d)$/, "M$1").replace(/^MA-/, "").slice(0, 2).toUpperCase() : initialen(g.wer)) : "?"}{/* rev P057-5 : Vor- und Nachname (DH), wie Anträge und Anfragen */}</span>
         <span className="grow"><b>{g.wer}</b><small>{[funktionVon(g), g.ungelesen ? g.ungelesen + " " + tt("ungelesen") : ""].filter(Boolean).join(" · ")}</small></span>
         {!nurLesen && g.id && <button type="button" className="pf-akte" onClick={() => setAkte(g)} data-anker={"team.post.aktionen." + g.id}><Ic n="dots" />{tt("Aktionen")}</button>}</div>
       {g.faeden.map((f) => { const z = postZeile(f, jetzt); return (
