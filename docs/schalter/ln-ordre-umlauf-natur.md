@@ -12,7 +12,8 @@ Betroffen : die Teile `empfang`, `dokument-senden`, `dokument_archivieren`, `qm_
 | | AUS (**Standard**) = heute | `"ein"` |
 |---|---|---|
 | ein Leser (nur dateien.select / dokument-senden / qm_freigabe) hängt `angenommen`, `freigabe`, `zuordnung` an | geht durch (Fuite) | 42501 |
-| Empfänger fordert Korrektur an (`korrektur_angefordert`) | geht | geht |
+| Empfänger fordert Korrektur an (`korrektur_angefordert`, anfrageArt feld/kunde/papier) | geht | geht |
+| Korrektur « manager » über diese Teile (statt Part `dateien`) | geht (Fuite) | 42501 |
 | Versenden, Archivieren, QM-Erfassung, Unterschreiben, Zurück an den Manager | geht | geht (gleich) |
 | Part `dateien` (Manager : annehmen, freigeben, zuordnen) | unberührt | unberührt |
 | Mitarbeiter (trg_15) | unberührt | unberührt |
@@ -42,3 +43,24 @@ update public.app_state_teilrecht set regel = jsonb_set(regel, '{fremd,teile,ent
 ## Frage an den Eigentümer
 
 Einschalten am Morgen nach dem Express ? Kein Bildschirm verliert eine Geste (Bank : 17 Profile, AUS = EIN für jede legitime Geste).
+
+---
+
+# Zweiter Schalter in derselben Migration : `read_from["ln:ordre_entscheid_ln"]` (W6)
+
+Derselbe Schlüssel schaltet den Bildschirm W6 (`src/modules/ln/lnOrdre.js` liest « an » oder « ein ») und die Base. Wert **`"ein"`**.
+Nur Dokumente mit `vorlage` « LNW-… ». Unabhängig von `dokumente:umlauf_natur` — aber erst BEIDE zusammen schließen « Annehmen nur mit ln » ganz (sonst bleibt die Fuite über die Umlauf-Teile).
+
+| | AUS (**Standard**) | `"ein"` |
+|---|---|---|
+| Annehmen / Korrektur (manager) auf einem LN | Part `dateien` (9 Profile mit schreiben.dateien) | neue Part `ln` : administrator, geschaeftsfuehrung, ln_manager, einsatzleiter |
+| Zuordnung, Freigabe auf einem LN | Part `dateien` | gleich |
+| Dokumente ohne LNW- | — | gleich |
+
+Verlieren (Prod) : teamleiter, verwaltung, lohn, kraftstoff, fuhrpark — Annehmen und Korrektur (manager) auf einem LN.
+
+```sql
+update public.app_config set value = value || '{"ln:ordre_entscheid_ln": "ein"}'::jsonb where key = 'read_from';   -- umlegen
+update public.app_config set value = value - 'ln:ordre_entscheid_ln' where key = 'read_from';                      -- zurück
+```
+Rollback ganz : die `-- RB|`-Zeilen der Migration (Bank ⑤ prüft : danach md5 der Regeln = Base ohne Migration).
