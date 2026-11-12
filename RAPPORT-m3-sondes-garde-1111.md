@@ -20,3 +20,6 @@ Périmètre : 88 scripts navigateur de scripts/css-mobil et scripts/maquette, ce
 
 ## Hors périmètre / à décider par A
 deploy-probe : jamais branché. v10, r363, ext*, hotfix4, recette, suche-module, r35 : porteurs à fixer. Ils restent interdits tant qu'ils ne passent pas par la porte.
+
+## Lecteurs (zéro rouge)
+Les 60 tests de src/ qui citent scripts/css-mobil ou scripts/maquette (hors la sentinelle) donnent 60/60 fichiers et 244/244 tests ; aucun navigateur. Avec la sentinelle, 61/61.
