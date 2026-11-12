@@ -99,7 +99,7 @@ function messen() {
   const arretsDe = (img) => { const m = String(img).match(/rgba?\([^)]+\)/g); return m && m.length ? m.map((x) => rgb(x)) : null; };
   const opaciteCumulee = (e) => { let o = 1; for (let x = e; x; x = x.parentElement) { const v = parseFloat(getComputedStyle(x).opacity); if (Number.isFinite(v)) o *= v; } return o; };
   // qui estompe ? on nomme l'ancêtre, sinon on corrige à l'aveugle
-  const quiEstompe = (e) => { const l = []; for (let x = e; x; x = x.parentElement) { const v = parseFloat(getComputedStyle(x).opacity); if (Number.isFinite(v) && v < 0.99) l.push(x.tagName.toLowerCase() + "." + String(x.className).split(/\s+/).slice(0, 2).join(".") + "@" + v); } return l.join(" < "); };
+  const quiEstompe = (e) => { const l = []; for (let x = e; x; x = x.parentElement) { const v = parseFloat(getComputedStyle(x).opacity); if (Number.isFinite(v) && v < 0.99) l.push(x.tagName.toLowerCase() + "." + String(x.className).split(/\s+/).join(".") + "@" + v); } return l.join(" < "); };
   // L'OPACITÉ SE COMPOSE, ELLE NE S'IGNORE NI NE DISQUALIFIE. Un groupe à `opacity:.55` estompe le
   // texte ET son fond vers ce qu'il y a dessous : les deux doivent être composés sur ce fond-là,
   // sinon on jette le fond du bouton (et on tombe sur du blanc par défaut) ou on surestime le

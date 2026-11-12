@@ -3,28 +3,37 @@
 Poste : `M3.audit-dispo` · chef : `M3.chef-css` · branche `m3/css-glocke-1112`, neuve depuis `@ed6b4c7ad0`.
 Correction n° 2 du balayage CSS. **Rien dans `styles.js`** : tout passe par une feuille de module scopée.
 
-## POINT D'ARRÊT (12.11, 09:2xZ) — EN COURS, banc rouge voulu
+## POINT D'ARRÊT (12.11, 09:31Z) — EN COURS, banc rouge voulu
 
-**Où j'en suis.** La feuille `glockeCibles.css` existe et ne porte **que son marqueur** : c'est volontaire,
-c'est l'état qui donne le ROUGE de référence. Le correctif de contraste n'est pas encore écrit.
+**Branche** `m3/css-glocke-1112`, partie de `@ed6b4c7ad0`. Arbre gardé `@6dfaaf9adb`.
 
-**Ce qui reste à faire**, dans cet ordre :
-1. trancher le cas `glocke.aktion-nav` estompé (voir § « Ce que la mesure a trouvé en plus ») ;
-2. écrire le correctif dans `glockeCibles.css` : repeindre le fond de `.nc-akt-bestaetigen.prim` en thème
-   sombre — **pas** rhabiller son texte ;
-3. relancer : ROUGE prouvé par retrait du correctif, puis VERT ;
-4. lecteurs sans navigateur (liste explicite, contenu vérifié), `npm run build` + assets nus, `eslint`.
+**Où j'en suis.** La feuille `src/modules/notifications/components/glockeCibles.css` ne porte **que son
+marqueur** : c'est l'état ROUGE de référence, voulu, pas un oubli. Le banc
+`src/__tests__/css-glocke-1112/glocke-cibles-browser.test.js` tourne sous `lanceur-sur.sh`, par vitest,
+liste d'un seul fichier, `rm -rf dist` + `test ! -e dist` dans la même commande, `tentatives sortantes : 0`.
 
-**Commande exacte du banc** (depuis la racine de ce worktree) :
+**Deux défauts, pas un.**
+1. `bestaetigen.prim` en **sombre : 1,08:1** (contre 7,3:1 en clair) — c'est le wagon. Cause établie :
+   `[data-theme=dark] .nc-akt` (styles.js:2577) écrase le fond `var(--hd-verlauf-prim)` de la ligne 2546,
+   et 2579 garde le texte `#221A08`. Texte sombre sur fond sombre.
+   `ablehnen` **ne partage pas** la règle (6,67:1 en sombre) : rien à corriger de ce côté.
+   `bestaetigen` sans `.prim` : 8,63:1. `nav.prim` en sombre : 15,99:1.
+2. `glocke.aktion-nav` **2,54:1** en clair, à cause de `.nc-item.erledigt{opacity:.55}` (styles.js:6737),
+   bouton **actif** (`inactif=false`). Hors périmètre et **non corrigeable depuis une feuille scopée** :
+   voir la section 5. **En attente du jeton du chef.**
 
-```
-rm -rf "${R:?}/dist" && test ! -e dist && PIEGE_LOG=… W10_RELEVE=… \
-  scripts/m3-css/lanceur-sur.sh npx vitest run --project baenke \
-  src/__tests__/css-glocke-1112/glocke-cibles-browser.test.js
-```
+**Prochaine étape, dans cet ordre.** (a) écrire dans `glockeCibles.css` la seule règle du wagon —
+`[data-theme=dark] .nc-akt-bestaetigen.prim{background:var(--hd-verlauf-prim)}`, spécificité 0,3,0 contre
+0,2,0, donc elle gagne sans `!important` ; `--hd-verlauf-prim` n'est défini qu'une fois, sur `:root`
+(ligne 81), jamais redéfini en sombre, donc le sombre retrouve exactement les couleurs du clair ;
+(b) prouver le ROUGE par **retrait** de cette règle, puis le VERT ; (c) lecteurs non-navigateur en liste
+explicite de fichiers ; (d) `npm run build` code 0 + comptage des avoirs nus ; (e) eslint sur les fichiers
+touchés ; (f) RENDU au chef par send_message **et** sur le bus.
 
-Arbre portant la garde `@6dfaaf9adb` (vérifié par `git merge-base --is-ancestor`). Tous les lancements
-ont fini sur **`tentatives sortantes : 0`**.
+**Défaut connu de mon propre banc, à corriger avant (b).** La « cible construite » est ajoutée dans
+`modele.parentElement`, qui peut être une notification `erledigt` estompée à 0,55 : la cible construite
+hériterait alors d'un estompage qui n'a rien à voir avec ce qu'elle mesure. Je choisis désormais le modèle
+parmi les boutons d'action **dont l'opacité cumulée vaut 1**, et je le dis dans le relevé.
 
 ## 1. Le défaut de TAILLE n'est pas reproduit sur cette base
 
@@ -95,13 +104,53 @@ fond. Le défaut est strictement la combinaison `.prim` : le même bouton sans `
    couleurs sont maintenant **composées** sur le fond réellement peint dessous.
    Une cible **hors de la fenêtre** n'est plus jugée du tout : elle est dite, pas comptée.
 
-## 5. Ce que la mesure a trouvé en plus
+## 5. Ce que la mesure a trouvé en plus — un SECOND défaut, hors du périmètre annoncé
 
 Après ces corrections, un cas reste rouge et **n'est pas `bestaetigen`** : `glocke.aktion-nav` à **2,54:1**,
-en thème clair à 1280 px, dans une notification estompée (opacité cumulée 0,55). Blanc sur bleu estompé vers
-du blanc : le contraste s'effondre pour de bon. Reste à établir si ce bouton est **inactif** — WCAG 1.4.3
-exempte les contrôles désactivés, et traiter un bouton éteint comme un défaut serait un faux positif. Le
-banc le dit maintenant (`inactif=…`) ; la réponse n'était pas encore lue au moment de ce push.
+en thème clair à 1280 px (doigt comme souris), dans une notification estompée.
+
+Relevé, ancêtre nommé en entier (rejeu 09:27–09:29Z, `tentatives sortantes : 0`) :
+
+```
+glocke.aktion-nav « Öffnen » 2.54:1 (rgb(255,255,255) sur rgb(46,92,138)
+  · fond pris par propre compose@0.55
+  · opacite 0.55 par div.nc-item.p-info.erledigt@0.55
+  · inactif=false · pile 14)
+```
+
+**La règle responsable est `src/styles.js:6737` — `.nc-item.erledigt{opacity:.55}`** (qui écrase le
+`.6` de la ligne 2527). Une notification déjà traitée est estompée **en entier**, boutons compris ;
+blanc sur bleu composé vers du blanc, le contraste tombe à 2,54:1.
+
+**`inactif=false`** : ni `disabled`, ni `aria-disabled`, ni `pointer-events:none`. L'exemption de
+WCAG 1.4.3 vise les contrôles **désactivés**, pas les contrôles simplement **dé-emphasés**. Le bouton
+reste cliquable : c'est donc un vrai défaut, et non un faux positif.
+
+**Je ne le corrige pas dans ce wagon, et voici pourquoi.** L'opacité d'un ancêtre crée un groupe de
+composition : **aucune règle posée sur le descendant ne peut en sortir**. Ni une couleur, ni un
+`opacity:1` sur le bouton. La seule correction possible est de relever l'opacité du groupe, c'est-à-dire
+**un remplacement d'une ligne dans `src/styles.js`** — dont le jeton appartient au chef. Le périmètre
+qui m'a été fixé est le contraste de `bestaetigen` en sombre. Je mesure, je nomme, je transmets ;
+je ne prends pas le jeton tout seul.
+
+Ce qu'il faudrait, chiffré plutôt qu'estimé — blanc composé sur `rgb(46,92,138)` composé, sur fond
+clair :
+
+| opacité du groupe | contraste obtenu |
+| --- | --- |
+| 0,55 (actuel) | 2,54:1 |
+| 0,80 | 4,34:1 — encore court |
+| **0,85** | **4,87:1 — passe** |
+| 1,00 | 6,96:1 |
+
+Soit, si le chef ouvre le jeton, **un seul remplacement, zéro insertion** :
+`src/styles.js:6737` · avant `.nc-item.erledigt{opacity:.55}` · après `.nc-item.erledigt{opacity:.85}`.
+À vérifier alors aussi en sombre, que ce relevé-ci ne couvre pas (le cas n'y est apparu qu'en clair).
+
+Deux autres effets de la même cascade ont été vus et **laissés tels quels, parce qu'ils sont conformes** :
+en sombre, `[data-theme=dark] .nc-akt` (2577) écrase le fond de `.nc-akt-nav.prim` et sa bordure
+`transparent` — le bouton perd son bleu et reprend une bordure `#2A3442`, mais son texte blanc sur
+`--hd-nacht-1` donne **15,99:1**. Régression visuelle, pas défaut d'accessibilité : je n'y touche pas.
 
 ## 6. Règles tenues
 
