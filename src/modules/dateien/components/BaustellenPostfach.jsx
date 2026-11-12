@@ -25,7 +25,7 @@ import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
-import { DROLE_LABEL, schreibRechteAktuell } from "../../../lib/roles.js"; import { lnPapierDatei, lnPapierErhaltenDarf } from "../../../lib/lnPapier.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
+import { DROLE_LABEL, schreibRechteAktuell } from "../../../lib/roles.js"; import { lnPapierDatei, lnPapierErhaltenDarf, lnVorbereitetNurAufWunsch, lnPapierOhnePlantagGilt, lnPapierOhnePlantagAblegen, LN_PAPIER_OHNE_PLANTAG, LN_PAPIER_SCHON_ERFASST } from "../../../lib/lnPapier.js"; import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
 import ContactActions from "../../../components/ContactActions.jsx"; import LohnSperrenBaustelle from "../../lohn/components/LohnSperrenBaustelle.jsx";   // QCM C10 (30.10.2026) : Lohnsperren je Baustelle, ohne Beträge
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { NOTATION_KEY } from "../../notation/repository.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
@@ -328,7 +328,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
    *  recopié : on réutilise le fichier existant, on ne fait que le rattacher. */
   const addLn = async (file, vorhanden = null) => {
     if (!file && !vorhanden) return;
-    if (!ziele.length) return toast && toast(keinZielWort(), "warn");
+    if (!ziele.length) return file && !vorhanden && lnPapierOhnePlantagGilt({ befund, baustelle: zielName, drole }) ? postfachLnOhnePlantag({ file, kasten, zielName, von: vD_iso, bis: bD_iso, akteur, toast, setBusy, onDone }) : toast && toast(keinZielWort(), "warn");   // HOTFIX LN-PAPIER phase 2 (AN, lnb/master/chefin) : chantier sans jour au plan → Papier-LN (fin de fichier) ; sinon le refus d'aujourd'hui
     setBusy(true);
     // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE DEPOT, ET
     // POURQUOI ELLE PORTE SA CIBLE. Un depot vise N cases (`ziele`) : une seule
@@ -358,7 +358,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       let pf, fileId;
       if (vorhanden) { fileId = vorhanden.dateiId; pf = { name: vorhanden.name }; }
       else {
-        pf = (await lnPapierDatei(file)) || await prepFile(file, 1600);   // HOTFIX LN-PAPIER 12.11 (AN) : photo → PDF, PDF par la même autorité (lib/lnPapier.js)
+        pf = (await lnPapierDatei(file)) || (await nurPdfPruefen(file), await prepFile(file, 1600));   // HOTFIX LN-PAPIER 12.11 (AN) : photo → PDF, PDF par la même autorité (lib/lnPapier.js) ; phase 2 (point M3) : sous AUS, PDF seul, comme le dépôt du LN-Management (ln/hooks.js)
         fileId = uid();
         await saveFile(fileId, pf);
       }
@@ -584,7 +584,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       {typ === "ln" && (
         <div className="drow" style={{ gap: 10, flexWrap: "wrap" }}>
           <span className="fns grow">{tt("PDF oder Foto des Leistungsnachweises hochladen — LN wird für den Zeitraum als „liegt vor“ markiert.")}</span>
-          <input ref={lnFile} type="file" accept="image/*,application/pdf" style={{ display: "none" }}
+          <input ref={lnFile} type="file" accept={lnVorbereitetNurAufWunsch() ? "image/*,application/pdf" : PDF_ACCEPT} style={{ display: "none" }}
             onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; addLn(f); }} />
           <button className="btn-dark sm" disabled={busy} onClick={() => lnFile.current && lnFile.current.click()}>
             {busy ? tt("lädt…") : "📎 " + tt("LN hochladen")}
@@ -1672,4 +1672,29 @@ async function tankbelegAnlegenMitDoppelFrage(drole, args) {
     return kraftstoffRepository.tankbelegDirektAnlegen({ ...args,
       doppelFreigabe: { grund: (a.text || "").trim() }, rolle: drole, schreibRechte: schreibRechteAktuell() });
   }
+}
+
+// ============================================================
+//  HOTFIX LN-PAPIER · PHASE 2 (12.11.2026, plan …qlvq, OK M2) — UN CHANTIER
+//  SANS JOUR AU PLAN DANS LA PÉRIODE. Appelé par `addLn` (AktionenPanel)
+//  quand aucune cible n'existe et que lib/lnPapier.js le permet (AN,
+//  lnb/master/chefin). Le Papier-LN porte le Kasten ouvert quand c'est son
+//  chantier (il se lit alors dans le LEISTUNGSNACHWEIS-POSTFACH de ce
+//  chantier), sinon le nom choisi (il se lit au LnPostfach et au Datencenter,
+//  à confirmer). Aucune case du plan n'est cochée : le plan n'a pas de jour.
+// ============================================================
+async function postfachLnOhnePlantag({ file, kasten, zielName, von, bis, akteur, toast, setBusy, onDone }) {
+  const name = clean(zielName);
+  const baustelle = kasten && kasten.key && clean(kasten.title) === name ? kasten.key : name;
+  setBusy(true);
+  try {
+    const r = await lnPapierOhnePlantagAblegen({ file, baustelle, von, bis, akteur: akteur || null });
+    if (r && r.refus) { toast && toast(tt(r.refus.text || "Nicht gespeichert."), "err"); return null; }
+    toast && toast(tt(r && r.wiederholung ? LN_PAPIER_SCHON_ERFASST : LN_PAPIER_OHNE_PLANTAG));
+    onDone && onDone();
+    return r;
+  } catch (e) {
+    toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
+    return null;
+  } finally { setBusy(false); }
 }

@@ -104,3 +104,40 @@ export function lnPapierDarf(drole) {
   if (!lnVorbereitetNurAufWunsch()) return false;
   try { return darfSchreiben("ln", drole) === true; } catch { return false; }
 }
+
+// ------------------------------------------------------------
+//  HOTFIX LN-PAPIER · PHASE 2 (12.11.2026, plan …qlvq, OK M2) — UN CHANTIER
+//  SANS JOUR AU PLAN DANS LA PÉRIODE. Sous AN, et pour lnb/master/chefin
+//  seulement (lnPapierDarf), le refus « Keine Baustelle im Zeitraum » du
+//  Baustellen-Postfach devient un dépôt : la photo ou le PDF passe par
+//  lnPapierDatei (photo → PDF), puis par la porte qui existe déjà,
+//  dokumentAblage.papierLnAnlegen (state:dokumente, empreinte SHA-256, garde
+//  « dateien »). Pas de magasin neuf, pas de migration, aucune case du plan.
+//  La pièce couvre SA période déclarée, rien de plus (question ①, reco
+//  retenue par M2). Sous AUS : le refus d'aujourd'hui, mot pour mot.
+// ------------------------------------------------------------
+export const LN_PAPIER_OHNE_PLANTAG = "Papier-LN erfasst — Baustelle ohne Plantag im Zeitraum";
+export const LN_PAPIER_SCHON_ERFASST = "Dieser Papier-LN ist schon erfasst";
+export const LN_PAPIER_HERKUNFT = "Hochgeladen (LN-Manager)";
+
+/** Le refus du Postfach (aucune cible) devient-il un dépôt Papier-LN ?
+ *  Jamais sous AUS, jamais sans droit, jamais sans Zeitraum, jamais quand la
+ *  cause du refus est un jour storniert, jamais sans nom de chantier. */
+export function lnPapierOhnePlantagGilt({ befund, baustelle, drole } = {}) {
+  if (!lnPapierDarf(drole)) return false;
+  const b = befund || {};
+  return !b.ohneZeitraum && !(b.ziele || []).length && !(b.storniert || []).length && !!String(baustelle || "").trim();
+}
+
+/** Le dépôt : PDF seul au magasin (la photo est convertie), une fiche
+ *  Papier-LN { baustelle, zeitraum }. Rend le résultat de la porte. */
+export async function lnPapierOhnePlantagAblegen({ file, baustelle, von, bis, akteur = null, ablage = null } = {}) {
+  const datei = await lnPapierDatei(file);
+  if (!datei) return { refus: { code: "ln_papier_aus", text: "Keine Baustelle im Zeitraum" } };
+  const porte = ablage || (await import("./dokument/ablage.js")).dokumentAblage;
+  return porte.papierLnAnlegen({
+    datei, herkunft: LN_PAPIER_HERKUNFT, empfangAm: new Date().toISOString(),
+    zuordnung: { baustelle: String(baustelle || "").trim(), zeitraum: { von, bis } },
+    von: akteur || null,
+  });
+}
