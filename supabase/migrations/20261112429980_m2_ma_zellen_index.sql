@@ -53,7 +53,15 @@ begin
     delete from public.app_state_ma_zellen_stand where key = old.key;
     return old;
   end if;
-  perform public.app_state_ma_zellen_setzen(new.key, new.value, new.version);
+  -- UNE ÉCRITURE DU PLAN NE TOMBE JAMAIS À CAUSE DE L'INDEX : un échec retire l'index de la semaine
+  -- (wochen_kurz reprend alors le chemin d'avant pour elle) et laisse une trace.
+  begin
+    perform public.app_state_ma_zellen_setzen(new.key, new.value, new.version);
+  exception when others then
+    delete from public.app_state_ma_zellen where key = new.key;
+    delete from public.app_state_ma_zellen_stand where key = new.key;
+    raise warning 'app_state_ma_zellen : index de % non écrit (%), chemin d''avant', new.key, sqlerrm;
+  end;
   return new;
 end;
 $$;
@@ -72,7 +80,11 @@ returns integer language plpgsql security definer set search_path = public, pg_t
 declare n integer := 0; r record;
 begin
   for r in select a.key, a.value, a.version from public.app_state a where position('plan:week:' in a.key) > 0 loop
-    perform public.app_state_ma_zellen_setzen(r.key, r.value, r.version); n := n + 1;
+    begin
+      perform public.app_state_ma_zellen_setzen(r.key, r.value, r.version); n := n + 1;
+    exception when others then
+      raise warning 'app_state_ma_zellen : index de % non écrit (%), chemin d''avant', r.key, sqlerrm;
+    end;
   end loop;
   return n;
 end;
