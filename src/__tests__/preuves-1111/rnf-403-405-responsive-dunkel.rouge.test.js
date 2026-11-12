@@ -42,8 +42,14 @@ function messen({ modus, telefon }) {
   const txt = (e) => (e.innerText || e.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 40);
   const out = {};
   if (modus === "403") {
-    const d = document.documentElement; const ueber = Math.max(d.scrollWidth, document.body.scrollWidth) - d.clientWidth;
+    // 12.11 (relevé /postfach) : le débordement de la PAGE est celui de html ; body ne compte que s'il défile lui-même.
+    // Un contenu plus large que la page mais COUPÉ par body (overflow-x hidden/clip) n'est pas un débordement :
+    // il est rangé à part dans « abgeschnitten » (contenu peut-être caché à droite).
+    const d = document.documentElement; const bo = getComputedStyle(document.body).overflowX;
+    const ueber = Math.max(d.scrollWidth - d.clientWidth, (bo === "auto" || bo === "scroll") ? document.body.scrollWidth - document.body.clientWidth : 0);
     out.ueberlauf = ueber > 1 ? ueber : 0;
+    const geschnitten = document.body.scrollWidth - d.clientWidth;
+    if (!out.ueberlauf && geschnitten > 1 && (bo === "hidden" || bo === "clip")) out.abgeschnitten = geschnitten;
     // 12.11 (reste-non-fait …9m9z) : quand la page déborde, nommer l'élément le PLUS PROFOND qui dépasse à droite
     // (right > clientWidth + 1, aucun enfant qui dépasse aussi), avec sa largeur, son right et ses 3 parents.
     if (out.ueberlauf) {
