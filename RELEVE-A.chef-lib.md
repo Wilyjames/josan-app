@@ -366,3 +366,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-audit-lohn lot 1 @e902337549 relu, relayé (AUS lohn:netminutes_24h_null). L20 → AUS lohn:vertragwechsel_rueckwirkend. L25 → FAUTE M1 (patch). Lot 2 feu : 10 (GF≠paie Zuschlag, terrain) d'abord, puis 7-9.
 - l-refus-7 1-5/6 @9474078327 relu, relayé (inclut ba06-t2 ; idb natif).
 - À router : lot-c eigen-lesen-schnell-pglite ④ (chrono, ancien).
+
+## 00:03Z
+- l-refus lot 7 complet @2232965db2 (touche src/supabase.js : accord demandé). Lot 8 : rejeu navigateur (fait), staffelstab (fait, FAUTE appelants à chef-uniques/M1), ladeplan, chrono lot-c ④ déterministe (verdict A).
+- l-audit-lohn : lot 2 @22c04da55e (contient lot 1 + L20) relayé ; AUS à allumer : netminutes_24h_null, vertragwechsel_rueckwirkend, minuten_seit_basis_berlin. Lot 3 : ⑩ GF=paie (statistik/logic.js:814 geldLinie, s59:221 transposé, libellé VMA). Question FZ 24.12 à A.
+- L25 pris par M1.ba-03b.
