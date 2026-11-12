@@ -62,6 +62,7 @@ export const DUNKEL_CSS = `
 [data-theme=dark] .rg-man,[data-theme=dark] .dok-blatt table.tbl tfoot td,[data-theme=dark] .wm-kopie{background:var(--st-warn-fl);color:var(--tinte)}
 [data-theme=dark] .wm-spur.s-T{background:var(--flaeche-hoch);color:var(--tinte)}
 [data-theme=dark] .wa-msg{background:var(--flaeche-tief);color:var(--tx-body)}
+[data-theme=dark] .edp-del{color:var(--st-gefahr)}
 /* ---- fin HOTFIX DARK (reste) ---- */
 /* HOTFIX 12.11.2026 (M2) — Leistungsnachweis-Postfach (Wortlaut 266) et écrans LN : le panneau .lnp et .lnwb gardaient
    le crème C.paper, les avis et refus leur fond clair ; onglets, compteurs et aides illisibles. Banc : hotfix-dark-lnpostfach-1112. */

@@ -123,6 +123,10 @@ ${ZB} .zentrale-glied.an,${MB} .mod-bereich.an{background:var(--rf-gold);border-
 ${ZB} .zentrale-glied.an::before,${BE} .mod-bereich.an::before{background:var(--rf-nacht)}
 ${ZB} .zentrale-glied.an .zentrale-glied-t,${MB} .mod-bereich.an .ln-card-t{color:var(--rf-nacht)}
 ${MB} .mod-bereich.an .mod-bereich-zahl{background:var(--rf-nacht);color:var(--rf-zahl-an)}
+/* 12.11.2026 · hotfix sombre (relevé chef-preuves) : sur l'or du Bereich actif, le sous-titre gardait --nacht-dunst
+   (gris clair fixe) — 1,31:1 sur /material, /matverfolgung, /fuel, /unterkunft, /fahrgemeinschaft, /projekte.
+   Il prend l'encre nuit de son titre (≈ 7:1), dans les deux thèmes ; la rangée à onglets du téléphone garde sa règle. */
+${MB} .mod-bereich.an .mod-bereich-unter{color:var(--rf-nacht)}
 
 /* les Bereiche hors de la scene (s il en reste) : les memes onglets, sur papier */
 ${BE}:not(.mod-kopf+.mod-bereiche){display:flex;flex-wrap:wrap;gap:8px}
@@ -131,6 +135,7 @@ ${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich .ln-card-t{color:var(--tinte)}
 ${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich-zahl{background:var(--akzent);color:var(--rf-nacht)}
 ${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich.an{background:var(--rf-gold);border-color:var(--rf-gold);color:var(--rf-nacht)}
 ${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich.an .ln-card-t{color:var(--rf-nacht)}
+${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich.an .mod-bereich-unter{color:var(--rf-nacht)}
 ${BE}:not(.mod-kopf+.mod-bereiche) .mod-bereich.an .mod-bereich-zahl{background:var(--navy);color:var(--nacht-creme)}
 
 /* ⑤ la Ressort-Leiste (Zentrale compacte) */
@@ -201,6 +206,7 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
   ${MB} .mod-bereich .ln-card-t{white-space:nowrap;color:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.005em}
   ${MB} .mod-bereich-zahl{min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--tinte) 7%,transparent);color:var(--tx-muted)}
   ${MB} .mod-bereich.an{background:transparent;border:0;border-bottom:2px solid var(--akzent);color:var(--tinte)}
+  ${MB} .mod-bereich.an .mod-bereich-unter{color:var(--tx-muted)}
   ${MB} .mod-bereich.an .ln-card-t{color:var(--tinte);font-weight:700}
   ${MB} .mod-bereich.an .mod-bereich-zahl{background:var(--akzent);color:var(--rf-nacht)}
 }

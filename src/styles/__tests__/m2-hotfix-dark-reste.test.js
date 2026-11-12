@@ -9,6 +9,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { DUNKEL_CSS } from "../dunkel.js";
+import { REFONTE_SZENE_CSS } from "../refonte/szene.js";
 
 const ohneKommentar = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "");
 const regeln = [...ohneKommentar(DUNKEL_CSS).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sels: m[1].split(",").map((s) => s.replace(/\s+/g, " ").trim()), body: m[2] }));
@@ -35,7 +36,7 @@ const TEXT = [".hinweis-in", ".fl-h", ".verf-day.vx .vd-s", ".kf-saldo.neg .kf-s
   "td.red", "td.red b", ".kf-pruef-vs.weicht .kf-pruef-mitte", ".kf-recap-sum .rot", ".kf-recap-sum .rot b", ".st-banner-b", ".st-banner-b b", ".prog-v",
   ".ma-mat-handover-info>b", ".wax-tagst.st-abgelehnt", ".uk-beendete[open]>summary", ".dok-abschnitt-h h4", ".dok-objekt.e2 h4", ".iv-roh",
   ".ckl-akt-btn", ".kst-verboten", ".dka-sign-wer", ".dup-frage", ".ueb-stand.ab",
-  ".wm-zl-soll", ".urlaubsentgelt-wahl>b", ".mp button"];
+  ".wm-zl-soll", ".urlaubsentgelt-wahl>b", ".mp button", ".edp-del"];
 // paires pastel + texte sombre en dur → les deux en jetons
 const PAAR = [".kf-ocr.warn", ".kf-pruef-abw", ".pj-warn.ueber", ".gf-refus", ".bei-fehler", ".rg-man", ".dok-blatt table.tbl tfoot td",
   ".wm-kopie", ".wm-spur.s-T", ".wa-msg"];
@@ -67,5 +68,11 @@ describe("hotfix dark (reste) · chaque surface relevée suit le thème sombre, 
     const ohneF4 = f4 < 0 ? DUNKEL_CSS : DUNKEL_CSS.slice(0, f4);   // le bloc de smart-f4 est le dernier de la feuille
     const sels = [...ohneF4.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{/g)].flatMap((m) => m[1].split(",").map((s) => s.replace(/\s+/g, " ").trim()));
     expect([...new Set(sels.filter((s) => /\.lnp/.test(s)))].sort()).toEqual(["[data-theme=dark] .lnp-uebergang", "[data-theme=dark] .lnp-zahl", "[data-theme=dark] .lnp-zahl b"]);
+  });
+  it("⑥ le sous-titre du Bereich actif (fond or --rf-gold) prend l'encre nuit, pas --nacht-dunst (1,31:1 mesuré) ; la rangée du téléphone, sans fond, garde un gris du thème", () => {
+    const t = REFONTE_SZENE_CSS.replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(t).toMatch(/\$?\{?[^{}]*mod-kopf\+\.mod-bereiche \.mod-bereich\.an \.mod-bereich-unter\{color:var\(--rf-nacht\)\}/);
+    expect(t).toMatch(/\.mod-bereiche:not\(\.mod-kopf\+\.mod-bereiche\) \.mod-bereich\.an \.mod-bereich-unter\{color:var\(--rf-nacht\)\}/);
+    expect(t).toMatch(/\.mod-bereich\.an \.mod-bereich-unter\{color:var\(--tx-muted\)\}/);
   });
 });
