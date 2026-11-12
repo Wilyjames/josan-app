@@ -290,3 +290,17 @@
 - t-urgent : 367 bancs pglite (liste md5 3beaec46…) sur @b5304310a3, ordre sur le bus (…p21t). t34-a joue les 4008 autres lecteurs dans un worktree figé. Le push de a/train35-1112 est attendu.
 - W10-glocke css : NON au 35 (→ 36). glocke-geld @a5922d7977 (431240) monté au hash de la FILE.
 - Règle du propriétaire (18:17Z) : après la pose et l'INFO, sans train 36 assigné, je me déclare LIBRE.
+
+## 18:50Z — 35 : têtes et rouges neufs
+- a/train35-1112 poussée en ff : b5304310a3 → b0d8f4ee56 (T38 R16 + motiv-pflicht, test c-eventlog = notre côté) → a10bcadac3 (SMART 416dae6978, union d'imports LnwTab.jsx:59 validée par M2, vite build hors dépôt rc 0 ; ETAT-CIBLE en union 115) → 65fa8514d0 (T23 m2/t23-refus35-1112 @b4dd0e01ca) → b5e88274d0 (T49 @bc1817c198, 418500 OK ; ETAT-CIBLE-35 @2e7247b079 +17). Ensuite @06b9ac68cc (komm:zuruecknehmen) ; c15|e23 @e6de0e7a0e seulement si komm-propre reste.
+- t-urgent : 367 pglite sur @b5304310a3 (…p21t). t34-a : 4008 autres lecteurs, worktree figé.
+- ROUGES NEUFS attribués sur le bus (limite 19:15Z, sinon revert déclaré + migration hors FILE) :
+  · komm-propre @7f479eb0ec (418520) : rollen-inventar-wache ① → M1.ba-12 (…sin1) ;
+  · t06 @c328204190 (418450) : design.* → M1.ba-02 (…njbg) ;
+  · t01 @8d15ab7aaa (418460) : design.* + audit-schirm-rendu → M1.ba-04 (…k931, …8gwu) ;
+  · t48 @6fac11de71 (418470) : audit-schirm-rendu + praefixliste → M1.ba-15 (…43z5) ;
+  · t08 @c2dcd679f8 (418510) : lecteur sans droit → M1.ba-13 (…9auy) ;
+  · T25 @a789292b53 (431300 + 431310) : gate-sweep 17 > 16 (borne jamais montée) → A.chef-lib (…sbwh) ;
+  · RechnungAbgleich, WirtschaftCockpit, todo/Kalender : bissection en cours chez t34-a.
+- t12 : rouge tant que c15|e23 (komm-propre) n'est pas tranché.
+- M2 : choix (a) 19:15Z strict / (b) 19:30Z + gel ~20:00Z ; je recommande (a). 8 compositions de FILE prêtes chez A.mig (V-B, VC1…VC7) ; code à 19:15Z.
