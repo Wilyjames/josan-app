@@ -236,6 +236,13 @@
     ],
     "20261111429530": [
       "koerper:lohn_ma_uuid(p_ref text)"
+    ],
+    "20261111429942": [
+      "funktion:lohn_monatsabschluss_garde_an()",
+      "funktion:monatsabschluss_oeffnen_pruefen(p_op text, p_alt_key text, p_alt text, p_neu_key text, p_neu text)",
+      "koerper:app_state_journal_nur_anhaengen()",
+      "koerper:lohn_monatsabschluss_garde_an()",
+      "koerper:monatsabschluss_oeffnen_pruefen(p_op text, p_alt_key text, p_alt text, p_neu_key text, p_neu text)"
     ]
   },
   "jamais": {
