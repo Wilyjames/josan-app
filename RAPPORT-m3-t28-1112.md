@@ -108,7 +108,7 @@ Recouvrements (branches non fondues) : StatistikBereich.jsx est touché par a/ch
 
 ## POINT D'ARRÊT (passation, 12.11 ~08:05Z)
 - **Fait** : composant src/modules/gemeinsam/FehlerZustand.jsx ; 26 écrans (table « Fait ») ; banc t28-fehlerzustand ; FAUTE T28-2 (App.jsx) ; RENDU posé.
-- **En cours** : rien. Aucun fichier à moitié fait.
+- **En cours** : rien. Prod 33b @ed6b4c7ad0 fusionnée (merge 8ef90b6243, 0 derrière) ; patch T28-2 s'applique encore (git apply --check OK) ; t28 + fuer-dich + lohnmonat : 10/10 verts. Reprendre par : attendre les verdicts T28-1 et T28-2.
 - **Prochaine étape** :
   1. à l'INFO « TRAIN en prod » : `git fetch origin coord/train-ecrans-5 && git merge origin/coord/train-ecrans-5` (merge, jamais rebase ; la prod était @ed6b4c7ad0, merge-tree propre) ; rejouer le banc et les lecteurs (commandes ci-dessous) ;
   2. lire la réponse d'A sur T28-2 ; si elle est fondue, brancher les 47 autres `<Empty>` d'App.jsx est à A (même mécanisme `schalterQuelle`) ;
