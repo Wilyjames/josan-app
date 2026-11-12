@@ -29,7 +29,7 @@ export const SCHRITT_WORT = Object.freeze({
   "kette.schritt.material_zuruecknehmen": "Material zurücknehmen",
   "kette.schritt.unterkunft_beenden": "Unterkunft beenden",
   "kette.schritt.unterlagen_nachfordern": "Fehlende Unterlagen nachfordern",
-  "kette.schritt.abschluss_vorbereiten": "Abschluss vorbereiten",
+  "kette.schritt.abschluss_vorbereiten": "Abschluss vorbereiten", "kette.schritt.lektion_beachten": "Lektion der Baustelle beachten",   // PLAN SMART 12.11 · CH10 : l'étape qu'une leçon exige
   // 07.10.2026 · clause 385 (SMART v2, lot J partie 2) — le nouveau chantier.
   "kette.schritt.baustelle_anlegen": "Baustelle im Wochenplan anlegen",
   "kette.schritt.machbarkeit_entscheiden": "Machbarkeit prüfen und entscheiden",
@@ -62,7 +62,7 @@ export const WIRKUNG_WORT = Object.freeze({
   "kette.wirkung.material_zuruecknehmen": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
   "kette.wirkung.unterkunft_beenden": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
   "kette.wirkung.unterlagen_nachfordern": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
-  "kette.wirkung.abschluss_vorbereiten": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
+  "kette.wirkung.abschluss_vorbereiten": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.", "kette.wirkung.lektion_beachten": "Eine Aufgabe geht an die zuständige Stelle: die Lektion dieses Kunden beachten. Sie entscheidet selbst.",   // CH10
   "kette.wirkung.kundeninformation": "Eine Aufgabe geht an das berechtigte Profil. Es sendet selbst, mit seinem Recht.",
   // 07.10.2026 · clause 385 — les trois chaînes du lot J partie 2 : la phrase
   // de la maison, sauf deux étapes qui ont quelque chose de plus à dire.
