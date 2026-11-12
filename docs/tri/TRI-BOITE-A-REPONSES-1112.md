@@ -2,7 +2,7 @@
 
 M2.josan-f5 consigne, telles quelles, les réponses reçues sur le bus. Aucun accusé n'est posé dans la boîte A.
 
-## A.chef-lib (…x4rf, 14:12Z) — 69 lignes : 25 fermés, 12 encore à faire chez lui, 32 pas à lui
+## A.chef-lib (…x4rf, 14:12Z) — 69 lignes ; son bilan : 26 fermés (dont 4 pour la seule part lib), 13 encore à faire chez lui, 30 pas à lui
 
 ### Ce qui revient à M2 ou attend une décision de M2 (31)
 - 20261111T191834Z-M2-A-o7nt · pas à moi → M2 (info d'attribution, sans geste)
