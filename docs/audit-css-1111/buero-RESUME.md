@@ -58,9 +58,15 @@ Mesure seule, aucune correction. Sonde partagée `scripts/m3-css/sonde.mjs` @444
 
 | défaut | vérification statique | verdict |
 |---|---|---|
-| `var(--slate)`, `var(--t-basis)`, `var(--line-soft)`, `var(--st-err)` | `grep -rn -- "--slate *:" src index.html` → aucune définition, pour les quatre ; les jetons voisins existants sont `--line` et `--c-line` | **réel, et DÉJÀ CORRIGÉ** par `m3/css-styles-1111` @`e2e8eaedbb` (jeton `styles.js`, rendu à A, pas encore fondu : il n'est donc pas dans la base d'audit). Les 848 relevés tombent avec ce wagon. Les autres `var` mortes du profil : aucune — ces 4 jetons sont les seuls. |
-| `cible<44` relevées « (souris) » — 3668 des 4094 | `src/styles/bueroEcrans.js:30` ouvre `@media (pointer:coarse)` et toutes les règles qui posent `min-height:var(--tap,44px)` — `.nav-faden-teil` (l. 48), `.zentrale-glied` (l. 49), `.linkbtn` (l. 50) — se ferment avec ce bloc l. 54. En pointeur fin, rien ne les relève : mesuré 18 px (fil d'Ariane), 34 px (bandeau Ressort). | **réel, la mesure est gardée telle quelle** (décision M3.chef-css §5, 12.11 : Wortlaut 185 « 44 px … partout, à toutes les largeurs », et `c-stat-08` étend les 44 px au bureau). Les deux comptes sont séparés dans le tableau ci-dessus. Le conflit avec le lot HOTFIX-ECRANS bureau ② est un **constat pour A**, porté au regroupement par le chef ; rien n'est tranché ici. |
-| les 8 autres défauts du top 15 | non vérifiés | **en attente du feu vert navigateur** : la vérification à l'œil (photos `foto.mjs`) n'a pas pu être faite. |
+| `var(--slate)`, `var(--t-basis)`, `var(--line-soft)`, `var(--st-err)` | `grep -rn -- "--slate *:" src index.html` → aucune définition, pour les quatre ; les jetons voisins existants sont `--line` et `--c-line` | **À VÉRIFIER à l'œil** (aucune photo encore) — la preuve statique est forte : la déclaration est invalide et tombe, sans repli. **Déjà corrigé** par `m3/css-styles-1111` @`e2e8eaedbb` (rendu à A, pas encore fondu, donc absent de la base d'audit). Les 848 relevés tombent avec ce wagon ; ce sont les 4 seules `var` mortes du profil. |
+| `cible<44` relevées « (souris) » — 3668 des 4094 | `src/styles/bueroEcrans.js:30` ouvre `@media (pointer:coarse)` et toutes les règles qui posent `min-height:var(--tap,44px)` — `.nav-faden-teil` (l. 48), `.zentrale-glied` (l. 49), `.linkbtn` (l. 50) — se ferment avec ce bloc l. 54. En pointeur fin, rien ne les relève : mesuré 18 px (fil d'Ariane), 34 px (bandeau Ressort). | **À VÉRIFIER à l'œil** (aucune photo encore) ; la mesure est **gardée telle quelle** (décision M3.chef-css §5, 12.11 : Wortlaut 185 « 44 px … partout, à toutes les largeurs », et `c-stat-08` étend les 44 px au bureau). Les deux comptes sont séparés dans le tableau ci-dessus. Le conflit avec le lot HOTFIX-ECRANS bureau ② est un **constat pour A**, porté au regroupement par le chef ; rien n'est tranché ici. |
+| les 8 autres défauts du top 15 | non vérifiés | **À VÉRIFIER à l'œil** : en attente du feu vert navigateur ; aucune photo n'a encore confirmé un seul défaut de ce rapport. |
+
+## Noms de la démonstration
+
+Les noms de `src/lib/demoData.js` sont de **vrais collègues** : toute forme est masquée dans `buero.json`. 5 personnes y sont définies ; 5 apparaissaient dans les textes relevés (`Timon Neuber`, `Fabian Nack`, `Bertil Bornemann`, `Milan Alder`, `Dorian Hellmann`), remplacées par `[masqué]` — 30 occurrences en tout, sélecteur et mesure conservés.
+
+**La recherche doit se faire en SOUS-CHAÎNE, sans frontière de mot** : la sonde relève `textContent` collé, donc un nom y apparaît soudé à ce qui l'entoure (`PersonFabian Nack2Pflicht offen: 2`). Un contrôle par `\b…\b` ou `(?<![\w-])…` passe à côté de ces formes — c'est ce qui m'était arrivé.
 
 ## Écrans, onglets et modales mesurés
 
