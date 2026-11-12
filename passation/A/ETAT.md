@@ -150,3 +150,10 @@ RAPPEL PROPRIÉTAIRE : aucune restauration dans l'app avant le 35.
 - Lenteur prod : dokumente RPC, moyenne 2,5 s, max 7,95 s → fautes-serveur (calcul unique de wurzeln).
 - Décisions du propriétaire : Q5–Q8, G20 (a), Verlauf paie caché à TL et QM (smart-f4), M3 réactivé.
 - Gel du 35 : 18:30Z ; arrivée verte des hotfix : 18:00Z.
+
+## PHOTO 17:58Z (M2)
+- PROD = coord/train-ecrans-5 @c502a3e5b3 (train 34). err24 1 h : 3 × 500 dokumente_ketten_der_ids (iPhone, 17:22–17:26Z ; corrigé par 431340, express) ; 1 × 401 app_config en anon à 17:32Z (refus voulu) ; aucune autre.
+- Train 35 : FILE finale V-B (47, e0a1fa7c…, sondes f0d111f9…). Gel ~19:45Z, GO ~21:15Z. Phase 1 + C montées (tête e27e31ef9c), phase 2 en cours (t34-a + t-urgent en lecture seule). Dark-reste @2b26e91edc, ba-14 @436f6ed79e, nw2 @7d652a5883, zero-nav montés. Hotfix LN @92499c14d7 + preuve @c2742d1187 : attend le N mobile AN (limite 19:00Z).
+- Express : 431340 ketten (@b068147008) + 431350 verlauf-lohn (@023dc8aaf7, OUI A.mig). Question à A.mig : 431340 AVANT le 35, sur c502 ?
+- 36 : Plansperre 429900/429950 + 429860 ; permis 431500 @6a8573109e (relecture A.mig) ; dumps-raus + noms v3 (fautes-app) ; decor-colonnes/privileges ; rechte-rt @f43b9a23ed ; km-kopfzahl @1979869ee6 ; fzteam @e88cab1776 ; T48 ; p015 union ; verw-c ; koepfe P1 ; bouton KI ; Q6 ; ln-ordre (M3).
+- M3 : rien depuis 16:59Z ; synchro demandée (…y7cx), contrôle à 18:31Z.
