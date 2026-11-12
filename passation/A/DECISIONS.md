@@ -93,3 +93,5 @@
 - G20 oracle massnahmen : (i) accepté et déclaré dans la fiche ; G20 → 36.
 - FAUTE umgebung.js close (supabase-repli au 35).
 - oeil-sol-propre → fenêtre de preuves neuve après le GO.
+## 20:47Z — Enquête realtime anon
+- Prod lue (A–G) : une connexion anon n a rien pu recevoir (2 tables publiées sans SELECT anon ; realtime.messages RLS to authenticated ; 0 message stocké). Reste : M1 confirme aucun signIn. 36 : retirer =U de public à PUBLIC.
