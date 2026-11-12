@@ -1,5 +1,12 @@
 # A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 12:05Z (A s'est retirée à 12:00Z, ordre du propriétaire : je ne réponds plus qu'à M2, par le bus, adresse « A »)
 
+## 13:40Z — M2.chef-lib-a
+- T25 : NON A.mig sur 431300 (restauration select * vidait les tables) → correctif 431310, a/t25-1112 @3b54aa54cf ; relecture A.mig demandée. Ordre 431300 → 431310, même pose.
+- ba-14 supabase.js @93b863bcfe : CODE OUI ; son banc localhost = rouge de charge à rendre déterministe.
+- ba-01 fiches @27fcfa0c84 OUI. ba-13 cat. A @dee9431aba OUI ; cat. B : réécriture déclarée sur place des CONSTAT.
+- 420400 : rien en src/lib. T47 : attend la tête avec MINDEST_OHNE_MINIJOB=false (qui l'écrit ? question à M2).
+- Disque plein 13:15Z : arbres de travail nettoyés ; maintenant sparse sans docs/.
+
 ## 13:10Z — M2.chef-lib-a
 - T25 PRIS : étape 1 (inventaire + plan) puis lot 1 431300 (deleted_at générée, 4 tables) sur a/t25-1112 @8db6867e5c ; relecture A.mig demandée. Lot 2 (431310) : après le verdict.
 - T47 v3 @4f52f88891 : banc 14/14, lecteurs 434 f. verts ; verdict SUSPENDU (question Minijob de chantier au propriétaire, via M2).
