@@ -56,3 +56,4 @@ Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, 
 ## 21:16Z — fenêtre créée
 - M2.preuves-36 (session_01CJuqpo1KQZJafQtu4h4Ew3) : preuves navigateur du 36 (oeil-sol-propre, rechte-rt, p030-5, bancs navigateur M3). Référence sur le 35, puis passes de 23:00Z à 00:15Z, RENDU avant 00:50Z. Prompt dans le scratchpad de M2 : prompt-preuves-36.txt.
 - 21:24Z : M2.s-paie (session_01CJuqpkdxyLiqjgWVkeBrZy) créée, pour la FAUTE-lohn-05 (garde serveur sous AUS lohn:abrechnung_nur_lohn) au 36. Prompt : prompt-s-paie.txt dans le scratchpad de M2.
+- 21:43Z : M2.s-sicht02 (session_01CJuqpne1WeCxDjtwZvuRxj) créée, pour FAUTE-SICHT-02 (418650, AUS verlauf:antraege_wie_bildschirm), au 36.
