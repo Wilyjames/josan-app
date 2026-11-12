@@ -341,7 +341,7 @@ export function verdichten(laeufe) {
 }
 
 if (import.meta.url === new URL(process.argv[1], "file:").href || process.argv[1].endsWith("verw-l-sonde.mjs")) {
-  const starten = () => chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--no-first-run", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1, EXCLUDE localhost`, "--proxy-server=direct://"] });
+  const starten = () => chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--no-first-run", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1, EXCLUDE localhost`, "--proxy-server=direct://"] });
   let browser;
   try { browser = await starten(); }
   catch (e) { console.error("BANC CASSÉ (chromium): " + e.message); process.exit(2); }

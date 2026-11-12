@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => { const p = decodeURIComponent(ne
 await new Promise((r) => server.listen(0, "127.0.0.1", r)); const PORT = server.address().port;
 const { db } = await weltBauen({ ma: 66 }); await saeen(db, Number(arg("saat", 50)));
 const nutzer = new Map(KONTEN.map((k) => [k.email, k])); const rest = new PgRest(db, nutzer);
-const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-component-update", "--disable-sync", "--disable-default-apps", "--disable-background-networking", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block", locale: "de-DE" }); const page = await ctx.newPage();
 const cdp = await ctx.newCDPSession(page); await cdp.send("Network.enable"); await cdp.send("Debugger.enable"); await cdp.send("Debugger.setAsyncCallStackDepth", { maxDepth: 48 });
 let phase = "boot";
