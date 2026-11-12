@@ -29,7 +29,7 @@ import { PgRest } from "../r33/boot-bank/pgrest.mjs";
 import { KARTE } from "../../src/data/realtimeTabellenKarte.js";
 
 export const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
-export const kaputt = (w, e) => { console.error(`BANC CASSÉ (${w}): ${e && e.stack ? e.stack : e}`); process.exit(2); };
+export const kaputt = (w, e) => { console.error(`BANC CASSÉ (${w}): ${e && e.stack ? e.stack : e}`); throw Object.assign(new Error("sortie de sonde"), { __sortie: 2 }); };   // 12.11 : plus de process.exit (sondes lancées par vitest, règle A …dvpj)
 export const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const FAKE = "https://bank.supabase.co"; const HOST = "bank.staging.localhost";

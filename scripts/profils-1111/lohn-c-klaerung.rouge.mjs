@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // ============================================================
 //  PROFILS 1111 · LOHN / BÜRO · axe C — Lohn › Klärung — SONDE ROUGE (PR-lohn-c-03, PR-lohn-c-04).
 //  ① A ouvre un cas (candidat du plan), « ✔ Entscheidung festhalten » → texte → DOUBLE CLIC « ✔ Speichern ».
@@ -9,6 +8,13 @@
 //  Code : 0 = vert ; 1 = ① rouge ; 4 = ② rouge ; 5 = les deux ; 2 = banc cassé.
 // ============================================================
 import { bank, LOHN_A, LOHN_B, vue, segment, knopf, warte, relevé } from "./lohn-c-lib.mjs";
+
+// 12.11.2026 · M2.chef-profils-2 — réécriture DÉCLARÉE (règle A …dvpj : un navigateur de banc ne part QUE de vitest).
+// Le corps de la sonde est inchangé ; process.exit(c) devient `return { code: c }`. Lancée par
+// src/__tests__/profils-1111/<profil>-sondes.rouge.test.js. Code : 0 vert ; 1/3/4/5 rouge ; 2 banc cassé.
+export async function lauf() {
+  const __fin = (code) => ({ code: code ?? 0 });
+  try {
 const b = await bank({ welt: { ma: 8 } });
 try {
   const a = await b.kontext({ email: LOHN_A, name: "A" }); await a.anmelden(); a.page.setDefaultTimeout(7000);
@@ -33,5 +39,8 @@ try {
     verdict: { "PR-lohn-c-03": r1 ? "ROUGE" : "VERT", "PR-lohn-c-04": r2 ? "ROUGE" : "VERT" } });
   console.log(`① double clic Speichern : ${schreibungen1} écriture(s), ${geklaert} ligne(s) geklaert → ${r1 ? "ROUGE" : "VERT"}`);
   console.log(`② B périmé verwirft un cas geklärt : verworfen=${!!f.verworfen} geklärt=${!!f.geklaertTs} → ${r2 ? "ROUGE" : "VERT"}`);
-  await b.schluss(); process.exit((r1 ? 1 : 0) + (r2 ? 4 : 0));
-} catch (e) { await b.schluss(); console.error("BANC CASSÉ : " + e.message); process.exit(2); }
+  await b.schluss(); return __fin((r1 ? 1 : 0) + (r2 ? 4 : 0));
+} catch (e) { await b.schluss(); console.error("BANC CASSÉ : " + e.message); return __fin(2); }
+  } catch (e) { if (e && e.__sortie != null) return { code: e.__sortie }; throw e; }
+  return { code: 0 };
+}

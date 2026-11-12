@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // ============================================================
 //  PROFILS 1111 · LOHN / BÜRO · axe C — PR-lohn-c-02 — SONDE ROUGE.
 //  Deux personnes du Lohnbüro, horloge des navigateurs au 02.12.2026 (novembre clôturable).
@@ -10,6 +9,13 @@
 //  Code : 0 = vert (rien écrit) ; 1 = ROUGE (Freigabe dans le mois clos) ; 2 = banc cassé.
 // ============================================================
 import { bank, LOHN_A, LOHN_B, photo, ecart, vue, knopf, warte, relevé } from "./lohn-c-lib.mjs";
+
+// 12.11.2026 · M2.chef-profils-2 — réécriture DÉCLARÉE (règle A …dvpj : un navigateur de banc ne part QUE de vitest).
+// Le corps de la sonde est inchangé ; process.exit(c) devient `return { code: c }`. Lancée par
+// src/__tests__/profils-1111/<profil>-sondes.rouge.test.js. Code : 0 vert ; 1/3/4/5 rouge ; 2 banc cassé.
+export async function lauf() {
+  const __fin = (code) => ({ code: code ?? 0 });
+  try {
 const b = await bank({ welt: { ma: 8 } });
 const auf = async (email, name) => { const k = await b.kontext({ email, name }); await k.page.clock.install({ time: new Date("2026-12-02T09:00:00Z") });
   await k.anmelden(); k.page.setDefaultTimeout(8000); await vue(k, "lohnauto");
@@ -35,5 +41,8 @@ try {
   relevé("lohn-c-abschluss-freigabe-course", { mois_clos_avant_ecriture: zu === "geschlossen", freigaben_ecrites_apres_cloture: fr,
     lohnfreigabe: d.kv["state:lohnfreigabe"] || null, hors_local: b.fremd.length, verdict: rouge ? "ROUGE" : "VERT" });
   console.log(rouge ? `ROUGE : mois ${zu}, ${fr} Freigabe écrite après la clôture` : `VERT : mois ${zu}, ${fr} Freigabe`);
-  await b.schluss(); process.exit(rouge ? 1 : 0);
-} catch (e) { await b.schluss(); console.error("BANC CASSÉ : " + e.message); process.exit(2); }
+  await b.schluss(); return __fin(rouge ? 1 : 0);
+} catch (e) { await b.schluss(); console.error("BANC CASSÉ : " + e.message); return __fin(2); }
+  } catch (e) { if (e && e.__sortie != null) return { code: e.__sortie }; throw e; }
+  return { code: 0 };
+}
