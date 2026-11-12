@@ -9,7 +9,8 @@
 // Seuils de la palette elle-même : < 6 % au bureau, < 11 % au téléphone.
 // Sorties : <sortie>/<vue>.png (image | app | différences en rouge) + resultats.json. Code 0 = toutes les vues sous leur seuil.
 // Usage : node scripts/maquette/team-palette-porte.mjs <maquettes/palette-team> <sortie> [--seuil 24] [--nur dk-chats,ph-chats]
-import { chromium } from "playwright";
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -35,8 +36,8 @@ export const VUES = {
 };
 const SCHWELLE = (v) => (v.startsWith("dk-") ? 6 : 11);
 
-const PORT = 5198, BASE = `http://127.0.0.1:${PORT}`;
-const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
+const PORT = 5198, BASE = process.env.SONDE_BASIS || `http://127.0.0.1:${PORT}`;   // sondes-garde : le serveur vient du lanceur
+const vite = process.env.SONDE_BASIS ? { kill() {} } : spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });   // sondes-garde : pas de vite enfant sous le lanceur
 for (let i = 0; i < 120; i++) { try { if ((await fetch(BASE + "/")).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
 
 function ecart(a, b) {

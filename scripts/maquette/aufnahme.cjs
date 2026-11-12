@@ -17,8 +17,9 @@
 //   --maske chrome|aus|<css> --element <sél> (capture de cet élément seul : .tabbar, #sheet…)
 //   --viewport <LxH>        défaut 390x844 (bureau : 1440x900)
 //   --dsf <n>               échelle de la capture (défaut 1 ; 1.359 pour ecrans/team.png, 530 px pour 390)
+require("../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 const path = require("path");
-const { chromium } = require("playwright");
+const { chromium } = require("../lib/playwright-garde.mjs");
 
 const [, , quelle, png, ...rest] = process.argv;
 if (!png) { console.error("usage: <maquette.html> <sortie.png> [options]"); process.exit(2); }

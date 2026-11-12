@@ -16,15 +16,24 @@
 //     L'adresse de production manquante est posée morte aussi : le repli codé
 //     en dur de src/supabase.js ne sert plus jamais à un serveur de banc.
 //     `vite preview` REFUSE de servir un dist/ qui porte une adresse réelle.
-//     `vite build` n'est pas touché (déploiement par A ; voir train 34).
+//     `vite build` (train 34) : voir ③.
 //  ② `gardeNavigateur(pw)` — appelé par src/__tests__/setup-netzsperre.mjs :
 //     chaque contexte Playwright coupe HTTP ET WebSocket vers un hôte
 //     *.supabase.co réel, et NOTE la tentative. Les routes que le banc pose
 //     ensuite passent devant (Playwright : la dernière route posée l'emporte).
-//  Sentinelle : src/__tests__/banc-ohne-prod/garde-navigateur.test.js.
+//  ③ `buildPruefen(env)` — `vite build` (train 34, ordre A 06:45Z). src/supabase.js
+//     n'a PLUS de repli codé en dur. Un build de DÉPLOIEMENT sans les quatre
+//     variables VITE_SUPABASE_{URL,KEY}_{PRODUKTION,STAGING} (production :
+//     les anciennes VITE_SUPABASE_URL / _KEY valent encore) ÉCHOUE, en les
+//     nommant. Un build de BANC se reconnaît à son adresse staging FAUSSE
+//     (bank.supabase.co, 127.0.0.1…) : sa production est posée morte, même
+//     si le conteneur porte la vraie.
+//  Sentinelles : src/__tests__/banc-ohne-prod/garde-navigateur.test.js,
+//                src/__tests__/banc-ohne-prod/build-ohne-variablen.test.js.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
+import { loadEnv } from "vite";
 
 export const FAUX_URL = "http://127.0.0.1:9";
 export const FAUX_KEY = "sb_publishable_banc_ohne_prod";
@@ -83,12 +92,41 @@ export function distPruefen(outDir) {
   return funde;
 }
 
+const BUILD_PFLICHT = [
+  ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_URL"],
+  ["VITE_SUPABASE_KEY_PRODUKTION", "VITE_SUPABASE_KEY"],
+  ["VITE_SUPABASE_URL_STAGING"],
+  ["VITE_SUPABASE_KEY_STAGING"],
+];
+/** ③ `vite build`. `env` : ce que le build lira (process.env + .env). `schreiben` :
+ *  l'objet où poser l'adresse morte d'un build de banc (process.env par défaut).
+ *  Rend { art: "banc" | "deploiement" } ; lève une erreur si une variable manque. */
+export function buildPruefen(env, schreiben = process.env) {
+  const wert = (n) => (env[n] != null ? String(env[n]).trim() : "");
+  const staging = wert("VITE_SUPABASE_URL_STAGING");
+  if (staging && istFalscheAdresse(staging)) {
+    for (const [u, k] of PAARE.slice(0, 2)) if (!istFalscheAdresse(wert(u))) { schreiben[u] = FAUX_URL; schreiben[k] = FAUX_KEY; }
+    return { art: "banc" };
+  }
+  const fehlt = BUILD_PFLICHT.filter((namen) => !namen.some((n) => wert(n))).map((namen) => namen[0]);
+  if (fehlt.length) throw new Error(`[banc-ohne-prod] vite build REFUSÉ : il manque ${fehlt.join(", ")}. `
+    + "src/supabase.js n'a plus de repli codé en dur : un build sans ses adresses ne part pas. "
+    + "Déploiement : les quatre variables VITE_SUPABASE_{URL,KEY}_{PRODUKTION,STAGING}. "
+    + "Banc : VITE_SUPABASE_URL_STAGING=https://bank.supabase.co (adresse fausse), la production est alors posée morte.");
+  return { art: "deploiement" };
+}
+
 export function bancOhneProd() {
   return {
     name: "banc-ohne-prod",
     enforce: "pre",
-    config(cfg, { command, isPreview }) {
-      if (command !== "serve") return;   // vite build : le déploiement d'A (train 34 : le build sans variables échouera fort)
+    config(cfg, { command, isPreview, mode }) {
+      if (command === "build") {
+        const root = path.resolve(cfg.root || process.cwd());
+        buildPruefen(loadEnv(mode || "production", path.resolve(root, cfg.envDir || "."), "VITE_"));
+        return;
+      }
+      if (command !== "serve") return;
       if (isPreview) {
         const root = path.resolve(cfg.root || process.cwd());
         const outDir = path.resolve(root, (cfg.build && cfg.build.outDir) || "dist");

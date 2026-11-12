@@ -7,8 +7,9 @@
 //  verdeckt (bouton pas premier sous le doigt), cible (bouton < 32 px de haut).
 //  Usage : node scripts/css-mobil/ma-chat-plus-responsive.mjs <url> <markup.json> <sortie.json>
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { readFileSync, writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const BASIS = process.argv[2] || "http://localhost:5201"; const M = JSON.parse(readFileSync(process.argv[3], "utf8")); const AUS = process.argv[4] || "ma-chat-plus-responsive.json"; const BILDER = process.argv[5] || null;
 const G = [[320,568],[568,320],[360,640],[375,667],[667,375],[390,844],[844,390],[414,896],[896,414],[768,1024],[1024,768],[1280,800],[1440,900],[1920,1080]];
 const b = await chromium.launch(); const out = []; let rot = 0;
