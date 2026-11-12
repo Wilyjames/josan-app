@@ -5,7 +5,7 @@
 //  Bemerkung, Rechnung brutto et « Bezahlt von … am » (lnFeldPatch, porte aendern) ; sans droit : lecture.
 //  Tout le calcul vient de tracker.js (ba-14). Monté seulement sous read_from["projekte:nachtrag_tracker"] = "an".
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { losFarbe } from "../trackerEinstellungen.js";
@@ -25,6 +25,8 @@ const KPI = [
 
 function LnFeld({ wert, darf, typ = "text", label, testid, onWert }) {
   if (!darf) return <span>{typ === "date" ? (wert ? tagDe(wert) : "") : wert}</span>;
+  if (typ === "date") return <DatumFeld className="inp" aria-label={label} data-testid={testid} defaultValue={wert == null ? "" : String(wert)} style={{ minHeight: 44, maxWidth: 150 }}
+    onChange={(e) => { const v = e.target.value; if (v === (wert == null ? "" : String(wert))) return; onWert(v); }} />;
   return <input className="inp" type={typ} aria-label={label} data-testid={testid} defaultValue={wert == null ? "" : String(wert)} style={{ minHeight: 44, maxWidth: typ === "text" ? 200 : 150 }}
     onBlur={(e) => { const v = e.target.value; if (v === (wert == null ? "" : String(wert))) return; onWert(v); }} />;
 }

@@ -36,14 +36,14 @@ export default function TrackerLv({ projekt = {}, darf = false, onSpeichern = nu
                 </tr></thead>
                 <tbody>
                   {(l.positionen || []).map((p) => {
-                    const abw = p.mengeNTManuell != null && (+p.mengeNT || 0) !== 0 && +p.mengeNTManuell !== +p.mengeNT;
+                    const abw = (+p.mengeNT || 0) !== 0 && (+p.mengeNTManuell || 0) !== (+p.mengeNT || 0);   // F4 (E5) : l'import diffère de la saisie, saisie absente comprise
                     return (
                       <tr key={p.nr} data-testid={`tlv-pos-${l.projektNr}-${p.nr}`}>
                         <td className="fns tnum">{p.nr}</td><td>{p.kurztext}</td>
                         <td className="r">{darf ? <Zelle wert={p.preis} darf label={`${tt("Preis")} ${p.nr}`} testid="tlv-preis" onWert={setze(l.id, p.nr, "preis")} /> : euro(p.preis)}</td>
                         <td className="r"><Zelle wert={p.mengeLV} darf={darf} label={`${tt("Menge LV")} ${p.nr}`} testid="tlv-menge-lv" onWert={setze(l.id, p.nr, "mengeLV")} /></td>
                         <td className="r"><Zelle wert={p.mengeNTManuell} darf={darf} label={`${tt("Menge NT manuell")} ${p.nr}`} testid="tlv-menge-nt" onWert={setze(l.id, p.nr, "mengeNTManuell")} /></td>
-                        <td className="r tnum">{de(p.mengeNT) || "0"}{abw && <div className="fns" data-testid="tlv-nt-abweichung">{tt("weicht von der manuellen Menge ab")}</div>}</td>
+                        <td className="r tnum">{de(p.mengeNT) || "0"}{abw && <div className="fns" data-testid="tlv-nt-abweichung">{tt(p.mengeNTManuell == null ? "Import-NT wird nicht übernommen — bitte manuell eintragen, falls genehmigt" : "weicht von der manuellen Menge ab")}</div>}</td>
                       </tr>
                     );
                   })}

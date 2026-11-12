@@ -4,7 +4,8 @@
 //  déjà, sans rien écrire et sans migration :
 //    · param      ← Parameter W6 (trackerEinstellungen.trackerParameter : défauts 25/40/19/50 %, dates = Zeitraum)
 //    · los.tracker = { budgetNetto, ntManuellEur }  ← los.budgetNetto, los.ntManuellNetto (W6)
-//    · position.mengeNT (manuelle, §2.2)            ← mengeNTManuell (W6), sinon la colonne « Menge - NT » de l'import
+//    · position.mengeNT (manuelle, §2.2)            ← mengeNTManuell (W6) SEULEMENT (F4/E5 : la colonne « Menge - NT » de l'import
+//      — le fichier du client — ne sert PAS de défaut ; elle reste à part, avec un avertissement si elle diffère)
 //    · abruf.rechnungBrutto                          ← saisi sur le LN, sinon la facture du Rechnungsausgang × (1 + MwSt)
 //    · abruf.validiert (E2, ba-14)                   ← la Rechnungs-Nr. est bestätigt et non abgelehnt dans state:rechnungzuordnung
 //    · heute (E2)                                    ← passé à projektTracker : une date de paiement future ne compte pas
@@ -60,7 +61,7 @@ export function trackerProjekt(projekt, { reg = [], zuordnung = {} } = {}, param
     lose: ((projekt && projekt.lose) || []).filter(Boolean).map((l) => ({
       ...l,
       tracker: { budgetNetto: gesetzt(l.budgetNetto) ? +l.budgetNetto : undefined, ntManuellEur: gesetzt(l.ntManuellNetto) ? +l.ntManuellNetto : 0 },
-      positionen: (l.positionen || []).filter(Boolean).map((p) => ({ ...p, nrAnzeige: p.nr, nr: nrKey(p.nr), mengeNT: gesetzt(p.mengeNTManuell) ? +p.mengeNTManuell : (+p.mengeNT || 0) })),
+      positionen: (l.positionen || []).filter(Boolean).map((p) => ({ ...p, nrAnzeige: p.nr, nr: nrKey(p.nr), mengeNT: gesetzt(p.mengeNTManuell) ? +p.mengeNTManuell : 0, mengeNTImport: +p.mengeNT || 0 })),
       abrufe: (l.abrufe || []).map((a) => {
         if (!a) return a;
         const mengen = Object.fromEntries(Object.entries(a.mengen || {}).map(([k, v]) => [nrKey(k), v]));

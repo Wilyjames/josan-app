@@ -120,7 +120,7 @@ const rendreLose = (p) => renderToStaticMarkup(<QueryClientProvider client={quer
 describe("⑤ décisions du propriétaire (12.11) : E13, E14, E7, E2", () => {
   const avec = (p, d, reiter) => { queryClient.setQueryData(["projekte", "lv-rechnungen"], d); return renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={p} darf reiterStart={reiter} /></QueryClientProvider>); };
   const los = { id: "los_M-1", projektNr: "M-1", titel: "Los 1 (erfunden)", positionen: [{ nr: "01.01.0010", kurztext: "[h] Einsatz", einheit: "h", preis: 10, mengeLV: 100, mengeNT: 0 }],
-    abrufe: [{ ln: "LN 1", rechnungNr: "R-1", mengen: { "01.01.0010": 80 } }], rechnungsSchluessel: [] };
+    abrufe: [{ ln: "LN 1", rechnungNr: "R-1", bezahltAm: "2026-06-01", mengen: { "01.01.0010": 80 } }], rechnungsSchluessel: [] };   // F1 : sous AN, compté AU PAIEMENT
   const d = { reg: [{ nr: "R-1", anr: "M-1", netto: 800 }], zuordnung: { k: { nr: "R-1", bestaetigt: true } }, nachtraege: [] };
   it("E13 : AN + seuil 30 % → les libellés restent « 25 % », mot pour mot ; aucun « 30 % » généré", () => {
     const html = avec({ id: "p", titel: "P", lose: [los], tracker: { alarm: 0.3 } }, d, "lose");
@@ -134,7 +134,7 @@ describe("⑤ décisions du propriétaire (12.11) : E13, E14, E7, E2", () => {
     expect(html).not.toContain(">80\u00a0%<");
   });
   it("E2 : un LN validé sans date de paiement reste RE offen, marqué « validiert, nicht bezahlt » ; il ne compte pas payé", () => {
-    const s = trackerStand({ id: "p", titel: "P", zeitraum: { von: "2026-01-01", bis: "2026-12-31" }, lose: [{ ...los, abrufe: [{ ...los.abrufe[0], rechnungBrutto: 952 }] }] }, d, { heute: "2026-12-31" });
+    const s = trackerStand({ id: "p", titel: "P", zeitraum: { von: "2026-01-01", bis: "2026-12-31" }, lose: [{ ...los, abrufe: [{ ...los.abrufe[0], bezahltAm: undefined, rechnungBrutto: 952 }] }] }, d, { heute: "2026-12-31" });
     expect(s.lose[0].ln[0].status).toBe("RE offen");
     expect(s.lose[0].kpi.lnBezahlt).toBe(0);
     const html = renderToStaticMarkup(<TrackerLos los={los} t={s.lose[0]} param={s.param} />);

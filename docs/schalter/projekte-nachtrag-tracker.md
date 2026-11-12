@@ -80,11 +80,54 @@ Bancs W3 (`src/modules/projekte/__tests__/`) :
   - `validiert` : lu dans state:rechnungzuordnung (E2).
   - Aujourd'hui = jour de Berlin.
 - Un calcul qui échoue affiche un message ; l'écran ne tombe pas.
+- Audit ba-13 (12.11), sous AN seulement (AUS : la prod, à l'identique) :
+  - F1 : l'onglet « LV & Lose » prend les chiffres du Tracker (payé, % Rest). Même position = même Rest partout.
+  - F2 : « Nachtrag beantragen » ouvre le NT-Antrag (W5), qui propose J = max(NT-Vorschlag E6, NT-Bedarf), lu du Tracker.
+  - F3 : le bouton est grisé, avec un message, quand un NT du même Los est eingereicht ou in Prüfung. Le dépôt n'est pas touché.
+  - F4 (E5) : la Menge NT de l'import (fichier du client) n'est PAS une NT manuelle par défaut. Elle reste à part, avec un avertissement dans « LV » dès qu'elle diffère de la saisie, saisie absente comprise.
+  - F7 : l'Alarm-Zentrale reçoit `darf` et `onAktion` (« beantragen » → NT-Antrag, avec F3 ; « nachfassen » → registre).
 - Décisions du propriétaire (12.11), appliquées sous AN :
   - E14 : le % qui RESTE partout, y compris dans les blocs « LV & Lose » (« % Rest », « Rest x % »).
   - E7 : le total du projet en alarme est une information dans le Cockpit, sans cloche.
   - E2 : un LN compte au paiement. « validiert, nicht bezahlt » reste RE offen, marqué à part (`ohneDatumZaehltValidiert: false`). Un paiement daté dans le futur ne compte pas.
 - AUS : `LvLosePanel` rendu **octet pour octet** comme la prod @41e9dfc9f7. L'empreinte est gelée dans `src/modules/projekte/__tests__/fixtures/t51-w2-aus-prod.html`.
+
+## W5 — NT-Antrag (formulaire, PDF, date figée)
+Interrupteur : read_from["projekte:nachtrag_tracker"] = "an" (celui de tout T51 ; W5 n'en ajoute pas). Constante NT_ANTRAG_SCHALTER (ntAntrag.js) = la même clé.
+
+**AN**
+- « Nachtrag beantragen » d'un Los ouvre TrackerAntrag :
+  - choix du Los, et la saisie est vidée au changement de Los (D4) ;
+  - pour chaque position : la Menge NT saisie (K), et le Vorschlag J = max(NT-Vorschlag, NT-Bedarf), lu du Tracker et non recalculé (E6). K vide → J. K = 0 → la position est refusée, avec « Menge 0 – kein Nachtrag ». K négatif ou en texte → refusé avec un message ;
+  - « Nr. beim Auftraggeber », champ libre (E10) ;
+  - les sommes NETTO, MwSt et BRUTTO.
+- « Ins Register übernehmen » fait UN nachtragErfassen :
+  - en erfasst, ref lv:<losId>, typ budget, betrag = netto ;
+  - positions L > 0, plus nrKunde ;
+  - un clientRequestId par ouverture du formulaire : un geste rejoué retrouve SON Nachtrag.
+- « PDF » donne ntAntragDokument : paysage, toutes les lignes du LV du Los, « ▶ » sur les demandées, KPI M8–M12, note B34, signatures.
+- La date se FIGE au PREMIER PDF d'un Nachtrag enregistré (E11). C'est antragDatumFestschreiben, une seule fois, au jour de Berlin. Un brouillon pas encore au registre porte le jour présent et « Entwurf ».
+- nrKunde se modifie par nachtragAendern en erfasst ou pruefung. Il n'a pas de contrôle d'unicité.
+
+**AUS** (absent ou autre valeur)
+- L'app d'aujourd'hui : aucun nœud neuf.
+- Le bouton garde son geste (nachtragVorschlagAusLos, puis nachtragErfassen). nachtragDokument est inchangé.
+- Aucun antragDatum n'est écrit, et antragDatumFestschreiben n'écrit rien. nrKunde et clientRequestId ne sont écrits que si un appelant AN les passe.
+- Le circuit (nachtragStatus) est identique à la prod.
+
+**Retour arrière** : éteindre. antragDatum et nrKunde restent sur les Nachträge, ignorés ; rien n'est perdu. Aucune migration.
+
+**Portes** (projekte/repository.js, sous torWache « nachtrag ») :
+- nachtragErfassen : + nrKunde, + clientRequestId ;
+- nachtragAendern : + nrKunde ;
+- antragDatumFestschreiben(id, tag, akteur) : NOUVELLE.
+
+**Bancs** (vitest, sous le piège, N=0) — src/modules/projekte/__tests__/ :
+- t51-w5-ntantrag (17) ;
+- t51-w5-tueren (11, AN et AUS, refus Statistiker/Lohn) ;
+- t51-w5-dokument (11) ;
+- t51-w5-schirm (7) ;
+- t51-w5-aus (avec le montage, ba-04).
 
 ## Ce qu'il ne change pas
 - Aucun droit nouveau. W1 et W4 n'écrivent rien. W6 et W2 écrivent seulement des champs facultatifs du projet, par la porte existante `projekteRepository.aendern` (droit `projekte` d'aujourd'hui) ; sans ce droit, lecture seule.

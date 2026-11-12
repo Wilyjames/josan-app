@@ -7,7 +7,7 @@
 //  Écrit par la porte existante (projekteRepository.aendern via `onSpeichern`) ;
 //  sans droit `projekte` : lecture seule.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import DatumFeld from "../../../components/DatumFeld.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import {
@@ -58,10 +58,10 @@ export default function TrackerParameter({ projekt = {}, nachtraege = [], darf =
           {feld("ziel", "NT-Vorschlag: Ziel-Rest %", pct(TRACKER_STANDARD.ziel))}
           {feld("toleranzEur", "Toleranz RE – LN (€)", zahl(TRACKER_STANDARD.toleranzEur))}
           <label><span className="lbl">{tt("Projektbeginn")}</span>
-            <input type="date" className="inp" data-testid="tp-beginn" value={f.beginn} readOnly={!darf} onChange={set("beginn")} />
+            <DatumFeld className="inp" data-testid="tp-beginn" value={f.beginn} disabled={!darf} onChange={set("beginn")} />
             {!f.beginn && par.beginnAusProjekt && <span className="fns" data-testid="tp-beginn-projekt">{tt("aus dem Projekt")}: {deTag(par.beginn)}</span>}</label>
           <label><span className="lbl">{tt("Projektende (Prognose)")}</span>
-            <input type="date" className="inp" data-testid="tp-ende" value={f.ende} readOnly={!darf} onChange={set("ende")} />
+            <DatumFeld className="inp" data-testid="tp-ende" value={f.ende} disabled={!darf} onChange={set("ende")} />
             {!f.ende && par.endeAusProjekt && <span className="fns" data-testid="tp-ende-projekt">{tt("aus dem Projekt")}: {deTag(par.ende)}</span>}</label>
           {feld("auftraggeber", "Auftraggeber", "", true)}
           {feld("vergabeNr", "Vergabe-Nr.", "")}
@@ -91,10 +91,10 @@ export default function TrackerParameter({ projekt = {}, nachtraege = [], darf =
                       {b.ntManuellAbweichung && <div className="fns" data-testid="tp-nt-abweichung">{tt("Menge NT manuell × Preis")}: {euro(b.ntManuellMengenWert)}</div>}</td>
                     <td className="r tnum">{euro(b.ntRegisterNetto)}</td>
                     <td className="r tnum" data-testid="tp-budget-gesamt">{euro(b.gesamtNetto)}</td>
-                    <td><select className="inp" aria-label={`${tt("Farbe")} ${l.projektNr}`} value={e.farbe || ""} disabled={!darf} onChange={setLos(l.id, "farbe")}>
+                    <td><JosanWahl className="inp" aria-label={`${tt("Farbe")} ${l.projektNr}`} value={e.farbe || ""} disabled={!darf} onChange={setLos(l.id, "farbe")}>
                       <option value="">{tt("Standard")}</option>
                       {Object.keys(TRACKER_FARBEN).map((k) => <option key={k} value={k}>{tt(FARB_WORT[k])}</option>)}
-                    </select></td>
+                    </JosanWahl></td>
                   </tr>
                 );
               })}
