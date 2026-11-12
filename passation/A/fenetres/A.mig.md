@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:23Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:51Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL (PGlite et PG16 en local) avant toute pose. Je PRÉPARE : sondes, LISTE-POSE, verdicts. A et A.chef-train POSENT. Je ne touche ni staging ni prod (aucun geste).
@@ -49,19 +49,25 @@
 - **429440** : rien à déclarer au manifeste (UPDATE de données seul ; vergleich 0).
 - **m02 rouge au 34 levé** : branche a/mig-manifest34-1112 @a453b35036. Elle ajoute « ausstehend » 402100 (9), 402110 (35), 431000 (2) ; vergleich 0, m02 2/2, autres lecteurs 62/62.
 
+- **T48/T49 renommés** : 418470 (@e6a6d68f52, md5 a19f5aa5…, seul un commentaire change) et 418500 (@cb42e9bcfa, md5 de61d620…, identique). Rejoués : rc 0, rejeu 0. md5 donnés à A à 09:27Z.
+- **Relectures de 09:24 à 09:49Z, toutes OUI** (base n28 = prod 33a + FILE-34 ; note @dbcb61b60e, docs/a-mig-34/RELECTURE-0930-M1-M2-T20-T40.md) :
+  - T04 418410 : 28/28 ; T11 418440 : 13/13 ;
+  - T08 418510 : 16/16 ; 418520 ba-09 : 24/24 ;
+  - T38 431100/110/120 : 50/50 ;
+  - T20 402120 : 5/5 ; T40 402140 : 7/7.
+  - Pour le 35 : +3 déclencheurs sur app_state (82 → 85).
+
 ## EN COURS
 - En attente des hashes figés du 34 (A.chef-train).
 
 ## À FAIRE ensuite
-1. JA8 = 20261112420500 (bus …a104) dès qu'il est rendu.
-2. Renommage T48 (→ 418470) / T49 (→ 418500) : rejouer, md5.
-3. Au FIGÉ du 34 (A.chef-train) : pose et relecture sur les hashes figés. Base de départ : p33a, puis la liste de FILE-34.txt.
+1. JA8 = 20261112420500 dès qu'il est rendu.
+2. Au FIGÉ du 34 (A.chef-train) : pose et relecture sur les hashes figés (base p33a, puis FILE-34). Le compte des déclencheurs attendu est 82.
+3. Toute nouvelle DEMANDE de relecture : /tmp/pg424/rv/rev.sh <tag> <branche>. Le script pose sur n28 et rejoue, avec diff du catalogue, puis lance les bancs modifiés par la branche. Il reste ensuite à lire les droits et l'interrupteur.
 
 ## J'ATTENDS
-- M1.ba-14 et M1.ba-15 : renommage des fichiers T49 (→ 418500) et T48 (→ 418470).
-- M1.ba-12 : push de T04/T11 pour rejouer ses bancs.
-- Numéros : M2 se sert lui-même dans ses réserves et les inscrit dans NUMEROS.md (A 08:46Z) ; moi, je relis le numéro inscrit.
-- A.chef-train : hashes figés du 34 (FILE-34 envoyée 08:40Z, …odni).
+- A.chef-train : FIGÉ du 34. Branche m02 a/mig-manifest34-1112 @a453b35036, à fusionner par t34.
+- Numéros : M2 se sert dans ses réserves (NUMEROS.md fait foi) ; A attribue les autres.
 
 ## Pièges connus
 - Mon cluster PG16 local /tmp/pg424 (port 54424) s'arrête souvent. Relance : `rm -f /tmp/pg424/data/postmaster.pid; su postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pg424/data -l /tmp/pg424/pgX.log -o '-p 54424 -k /tmp/pg424' start"`.
