@@ -35,7 +35,7 @@ const neuesLn = (schicht, baustelle, ma, status) =>
   w("insert into public.leistungsnachweise (schicht_id, baustelle_id, sakra_mitarbeiter_id, status) values ($1,$2,$3,$4) returning id", [schicht, baustelle, ma, status]);
 
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: ["20261111421930_s_chantier_ln_erfassen_einmal.sql"] });   // monde d'AVANT S-CHANTIER-23 (ln-03) ; le vert d'après : ln-erfassen-einmal-pglite
+  db = await basisAufbauen({ ohne: ["20261111421930_s_chantier_ln_erfassen_einmal.sql", "20261112418550_s_chantier_ln_idempotenz_je_ln.sql"] });   // monde d'AVANT S-CHANTIER-23 (ln-03) et d'avant 418550 (ln-04) ; les verts d'après : ln-erfassen-einmal-pglite, ln-idempotenz-je-ln-pglite
   o.MA1 = await w("insert into public.mitarbeiter (source_key, name) values ('anna-a','Anna Arndt') returning id");
   o.MA2 = await w("insert into public.mitarbeiter (source_key, name) values ('bert-b','Bert Brandt') returning id");
   await q("update public.profiles set mitarbeiter_uuid = $1 where id = $2", [o.MA1, KONTEN.ma.sub]);
@@ -164,12 +164,16 @@ describe("ln-03/04 · idempotence des RPC ln_*", () => {
     expect(r.bereits_verarbeitet).toBe(true);
     expect(await w("select status::text from public.leistungsnachweise where id = $1", [o.L3])).toBe("eingereicht");
   });
-  it.fails("S-CHANTIER ln-04 : un p_request_id déjà vu pour un autre LN ne fait pas taire la Prüfung de celui-ci", async () => {
-    const r = await als(db, "lnb", async () => {
-      await db.exec("begin");
-      try { return (await q("select public.ln_pruefen($1,true,null,null,'rid-p-1') r", [o.L3]))[0].r; } finally { await db.exec("rollback"); }
-    });
-    expect(r.bereits_verarbeitet).toBe(false);
+  // RETOURNÉ (M1.ba-02, 12.11, OUI de M1 sur le plan …pild) : correctif 20261112418550 (clé
+  // rpc:<fn>:<ln_id>:<request_id>, greffée). Ce monde est monté SANS lui (beforeAll) : l'it la
+  // pose dans la transaction ANNULÉE et affirme la même valeur. ROUGE sans le fichier, VERT avec.
+  it("S-CHANTIER ln-04 : un p_request_id déjà vu pour un autre LN ne fait pas taire la Prüfung de celui-ci (avec 418550, transaction annulée)", async () => {
+    await db.exec("begin");
+    try {
+      await spielen(db, "20261112418550_s_chantier_ln_idempotenz_je_ln.sql");
+      const r = await als(db, "lnb", async () => (await q("select public.ln_pruefen($1,true,null,null,'rid-p-1') r", [o.L3]))[0].r);
+      expect(r.bereits_verarbeitet).toBe(false);
+    } finally { await db.exec("rollback"); }
   });
 
   it("JUSTE : ln_einreichen rejoué (même id) → une seule cloche LN-Manager de plus ; ln_zeitraum_vorschlag rejoué → un seul LN de Zeitraum", async () => {
