@@ -151,13 +151,13 @@ Légende A.mig : OUI = verdict reçu sur le bus. Posée : aucune de mes migratio
 9. A : pose + allumage.
 10. Train 34, @3bf7bc285b.
 
-## A.zero35 — EN COURS
+## A.zero35 — FINI, ACCEPTÉ, ARCHIVÉE
 1. A.zero35 — session_016ocQJYcPrGBpeg4XYejjz4 (lancée 10:04Z).
 2. Wagon 35 (rouges de charge) : patch A.u-app3 (r1-nachzug ②, r35 Matrix=Code), perf-double, ZEITBAENKE + r35 + schreibmatrix.
-3. a/zero35-1112 PAS ENCORE POUSSÉE (base a/train34-1112 @8b9df83d49).
-4. En cours.
+3. a/zero35-1112 @588f958a54 (1 devant / 21 derrière a/train34-1112 @35505011a9, PROPRE).
+4. Fini, accepté 11:22Z.
 5. Aucune. 6. Aucun.
-7. Attendu : les 7 fichiers ensemble 49/49, nombres d'expect et délais inchangés.
+7. 7 fichiers ensemble : avant 48/49 (r1-nachzug ② timeout), après 56/56 ; ZEITBAENKE 31/31 (7 expected fail préexistants) ; rejoué par moi 49 fichiers, 456/456.
 8. Interdit par sa consigne.
 9. —
 10. Train 35.
