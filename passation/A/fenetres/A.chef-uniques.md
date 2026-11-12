@@ -1,4 +1,4 @@
-# A.chef-uniques — état (12.11 07:45Z)
+# A.chef-uniques — état (12.11 07:49Z)
 Session : session_016ocQJbAK3xyVBTf2pLvKnF · porteur App.jsx, styles.js (prêté à M3.chef-css), roles.js · chaîne « Bus A.chef-uniques 10 min ».
 ## Fenêtres
 | adresse | session | travail | état | prochaine étape |
@@ -8,6 +8,7 @@ Session : session_016ocQJbAK3xyVBTf2pLvKnF · porteur App.jsx, styles.js (prêt�
 ## Branches prêtes (34, via A.chef-train)
 ma-gold @7bbb5a99e1 · has-inval @0f302ca933 · perf-stamm @8e8373c0fe · perf-plan @1b620c18a9 · u-app3 b @26d529dc2f, d @98336c0623, e @d9e3283c89 (réserve aktionen.js), f @0dbc1186ec, h @d7479ab4a9 (union h × perf-plan l.11215) · zero-rouge @002af712a6 · zero-nav @25bb519e03.
 Express 33b : ba06b2 @e98729ca0f (BA06-B2 ①).
+Smart (porté pour M2) : a/chef-uniques-smart-1112 @3fd3d55b5b = App.jsx CH2 (l.225, l.20076) + CH3 (l.4449) + merge m2/smart-f1-1112 et m2/smart-ch3-1112 ; 137/137 verts ; RENDU à A.chef-train 07:48Z.
 ## Au quai
 g @u-app3 (porteur AssistentFrage.jsx:534 / PlanungsPanel.jsx:283) · aup-pj-01 @bfd3fd892d · lotc (branche neuve) · ba02-26, ba07-f9.
 ## Règles en vigueur
