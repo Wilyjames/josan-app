@@ -221,7 +221,8 @@ export const JE_KONTO_GEBBAR = Object.freeze(["baustellen.adresse_bearbeiten"]);
 const JE_KONTO_LEER = Object.freeze({ konto: null, drolen: [], zeilen: [] });
 let JE_KONTO = JE_KONTO_LEER, JE_KONTO_LESER = null, JE_KONTO_SB = null, JE_KONTO_STAND = "offen", JE_KONTO_NR = 0;
 
-/** Le lecteur de la carte read_from (posé par jeKontoStarten : readFromKarte ; un banc pose le sien). */
+/** Le lecteur de la carte read_from (posé par modules/stammdaten/baustellenAdressen.js : readFromKarte ; un banc pose le sien).
+ *  Sans lecteur : AUS. Pas d'import de backendFlag ici (cycle de modules, et rechte.js reste sans effet de bord). */
 export function setJeKontoSchalterLeser(fn) { JE_KONTO_LESER = typeof fn === "function" ? fn : null; }
 export function jeKontoAn() {
   try { return !!JE_KONTO_LESER && (JE_KONTO_LESER() || {})[JE_KONTO_SCHALTER] === "ein"; } catch { return false; }
@@ -278,7 +279,6 @@ function jeKontoNachladen() {
 }
 function jeKontoStarten(supabase) {
   JE_KONTO_SB = supabase;
-  if (!JE_KONTO_LESER) import("../data/backendFlag.js").then((m) => { if (!JE_KONTO_LESER && m && typeof m.readFromKarte === "function") setJeKontoSchalterLeser(m.readFromKarte); }, () => {});
   try { supabase.auth.onAuthStateChange(() => { JE_KONTO = JE_KONTO_LEER; JE_KONTO_STAND = "offen"; JE_KONTO_NR++; }); } catch { /* sans auth : rien */ }
 }
 

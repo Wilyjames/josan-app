@@ -15,7 +15,7 @@
 //   S5 une ligne finie (bis passé) n'ouvre plus.
 //  CAS INVENTÉS.
 // ============================================================
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { createElement, Children, isValidElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import BaustellenAdressenPanel from "../../modules/stammdaten/BaustellenAdressenPanel.jsx";
@@ -170,6 +170,19 @@ describe("Q6 · l'écran « Einzelne Personen » et le champ adresse", () => {
     // la notification : recht_geaendert à konto:<id>
     const { rechtEntzogenNotif } = await import("../../modules/notifications/ereignisse.js");
     expect(rechtEntzogenNotif({ kontoId: K, name: "kraft1@firma.test", bereich: "Baustellen-Adressen bearbeiten" })).toMatchObject({ an: "konto:" + K, typ: "recht_geaendert" });
+  });
+
+  it("S0 le lecteur de l'interrupteur est posé par baustellenAdressen.js (la carte read_from de l'app)", async () => {
+    vi.resetModules();
+    const R = await import("../../lib/rechte.js");
+    expect(R.jeKontoAn()).toBe(false);
+    const F = await import("../../data/backendFlag.js");
+    await import("../../modules/stammdaten/baustellenAdressen.js");
+    F._readFromFuerBank({ [R.JE_KONTO_SCHALTER]: "ein" });
+    expect(R.jeKontoAn()).toBe(true);
+    F._readFromFuerBank(null);
+    expect(R.jeKontoAn()).toBe(false);
+    vi.resetModules();
   });
 
   it("S5 EIN : une ligne finie (bis passé) n'ouvre plus ; une fin future ouvre ; lue par le compte connecté", async () => {
