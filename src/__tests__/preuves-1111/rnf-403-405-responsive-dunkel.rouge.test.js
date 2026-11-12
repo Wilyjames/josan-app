@@ -248,9 +248,12 @@ async function nurUeberlauf(drole, touch) {
   const page = await W.anmelden(drole, touch ? tel : (drole === "mitarbeiter" ? tel : { width: 1280, height: 800 }), touch ? { hasTouch: true, isMobile: true } : {});
   await warten(3000);
   if (touch) expect(await page.evaluate(() => matchMedia("(pointer:coarse)").matches), "témoin : pointeur tactile").toBe(true);
-  const liste = (await eintraege(page, drole)).filter((e) => !process.env.RNF_EINTRAG || e === process.env.RNF_EINTRAG);
+  const wahl = process.env.RNF_EINTRAG ? process.env.RNF_EINTRAG.split(",") : null;   // 12.11 : liste séparée par des virgules
+  const liste = (await eintraege(page, drole)).filter((e) => !wahl || wahl.includes(e));
   expect(liste.length, "témoin : le menu a des entrées").toBeGreaterThan(0);
-  const fautes = []; const coupes = []; const breiten = touch ? [375, 1024] : [375, 1024, 1280];
+  const fautes = []; const coupes = []; const zeilen = []; const breiten = touch ? [375, 1024] : [375, 1024, 1280];
+  // 12.11 (reste-non-fait, souris-160) : largeurs par cran, au choix (RNF_BREITEN100 / RNF_BREITEN160, ex. "1440" ou "1024,1280")
+  const breitenVon = (cran) => (process.env["RNF_BREITEN" + cran] ? process.env["RNF_BREITEN" + cran].split(",").map(Number) : breiten);
   const lauf = async (breite, schrift) => {
     await page.setViewportSize({ width: breite, height: breite < 600 ? 812 : 800 }); await warten(600);
     for (const e of liste) {
@@ -258,14 +261,18 @@ async function nurUeberlauf(drole, touch) {
       const m = await page.evaluate(messen, { modus: "403", telefon: false }).catch((x) => ({ fehler: String(x).slice(0, 120) }));
       const pfad = await page.evaluate(() => location.pathname);
       if (m.fehler || m.ueberlauf) fautes.push({ profil: drole, eintrag: e, pfad, breite, schrift, fehler: m.fehler, ueberlauf: m.ueberlauf, ueberlaufWer: m.ueberlaufWer, ueberlaufDiag: m.ueberlaufDiag });
+      const seg2 = await page.evaluate(() => [...document.querySelectorAll(".plan-toolbar>.seg2")].map((e) => { const r = e.getBoundingClientRect();
+        return { hoehe: Math.round(r.height), breite: Math.round(r.width), right: Math.round(r.right), zeilen: new Set([...e.children].map((k) => Math.round(k.getBoundingClientRect().top))).size, flexWrap: getComputedStyle(e).flexWrap }; }));
+      zeilen.push({ eintrag: e, pfad, breite, schrift, ueberlauf: m.ueberlauf || 0, abgeschnitten: m.abgeschnitten || 0, seg2 });
       if (m.abgeschnitten) coupes.push({ profil: drole, eintrag: e, pfad, breite, schrift, abgeschnitten: m.abgeschnitten, abgeschnittenWer: m.abgeschnittenWer, abgeschnittenBody: m.abgeschnittenBody, abgeschnittenKette: m.abgeschnittenKette, abgeschnittenInnen: m.abgeschnittenInnen, zone: m.zone });
     }
   };
-  for (const b of breiten) await lauf(b, 100);
+  for (const b of breitenVon(100)) await lauf(b, 100);
   expect(await schriftGroesser(page, drole, 150), "témoin : le vrai bouton « Schrift größer » pose 160 %").toBe(160);
-  for (const b of breiten) await lauf(b, 160);
+  for (const b of breitenVon(160)) await lauf(b, 160);
   const art = touch ? "tactile" : "souris";
-  fs.writeFileSync(path.join(AUS, `rnf-ueberlauf-${art}-${drole}.json`), JSON.stringify({ profil: drole, kontext: touch ? "hasTouch+isMobile" : "souris", eintraege: liste, fautes, abgeschnitten: coupes }, null, 1));
+  fs.writeFileSync(path.join(AUS, `rnf-ueberlauf-${art}-${drole}.json`), JSON.stringify({ profil: drole, kontext: touch ? "hasTouch+isMobile" : "souris", eintraege: liste, fautes, abgeschnitten: coupes, zeilen }, null, 1));
+  for (const z of zeilen) console.log(`RNF-ZEILE ${drole} ${z.pfad} ${z.breite}/${z.schrift} ueberlauf ${z.ueberlauf} coupé ${z.abgeschnitten} seg2 ${JSON.stringify(z.seg2)}`);
   console.log(`RNF-UEBERLAUF ${art} ${drole} : ${liste.length} entrées | débordement ${fautes.filter((f) => f.ueberlauf).length} · coupé par body ${coupes.length} | erreurs ${fautes.filter((f) => f.fehler).length}`);
   expect(W.fremd, "aucune requête hors de la machine").toEqual([]);
   expect(fautes.map((f) => `${art} ${f.breite}px ${f.schrift}% ${f.eintrag}`), "écrans qui débordent").toEqual([]);
