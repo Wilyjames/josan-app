@@ -1,6 +1,6 @@
 # RAPPORT a/u-app3-c-1111 — 2e fenêtre App.jsx, wagon c (audit material, Lohn L26 et L28)
 
-Branche tirée de la prod 32i @c15b37dde7. Elle a fusionné la prod jusqu'à la 32q (d191601795). App.jsx en remplacements seuls (22520 lignes).
+Branche tirée de la prod 32i @c15b37dde7. Elle a fusionné la prod jusqu'à la 32q (d191601795) et m1/ba-05-suite @9f534f827a (train 34, source de verbrauch30Je). App.jsx en remplacements seuls (22520 lignes).
 Audits : docs/AUDIT-1111/material.md et lohn.md. Écarts tenus avec les lignes d'A.u-app1 (15754, 1484, 3020) : 7, 12 et 12 lignes.
 
 ## Fait
@@ -9,7 +9,7 @@ Audits : docs/AUDIT-1111/material.md et lohn.md. Écarts tenus avec les lignes d
 | E1 (MAJEURE) | l.15409 et l.15761, `onPlanMengeAendern` : le plan garde son TOTAL (`max(0, ancien + sortie − reste)`). | u-app3-1111/audit-material-e1-d7-c7-app |
 | D7 (MAJEURE) | l.15766 : MaterialLage reçoit une ligne par Material et Baustelle (la plus récente). | idem |
 | C7 (MINEURE) | l.3008 : `await seedeDemoMaterial()`. l.1472 : `.catch(...)`, comme seedeDemoChat et seedeDemoDateien. | idem (4 rouges sur la prod, 5/5 ici) |
-| material e-alte | l.15508 : `stornoMatAlle` et `stornoMat` (filtré sur la semaine). l.15926 et 15930 lisent la liste entière. l.15776 : verbrauch30 est calculé sur les mouvements de type verbrauch des 30 derniers jours, `undefined` tant qu'ils ne sont pas lus. | u-app3-1111/audit-material-alt-app |
+| material-4 / material-6 | l.15508 : `stornoMatAlle` et `stornoMat` (filtré sur `week.tag`). l.15926 et 15930 lisent la liste entière. l.15776 : verbrauch30 = `verbrauch30Je` (modules/material/bestandslage.js, M1 ba-05) sur les mouvements « verbrauch » — UNE source ; `undefined` tant qu’ils ne sont pas lus. Import sur la l.734 existante. | u-app3-1111/audit-material-alt-app |
 | L26 | l.16451 `toggleAb` : « abgerechnet » ne bouge plus dans un mois clos (même garde que « LO setzen ✓ »). l.16746 : la case a `disabled` et un `title`. | u-app3-c-1111/l26-abgerechnet-monat-zu (copie VERTE sans skip du banc M2) |
 | L28 | l.16451 `toggleAb` : derrière `read_from["lohn.ma_uuid_eindeutig"]="ein"`, le même interrupteur que le serveur (AUS = comme avant). La fiche se cherche par étages : actifs, puis inactifs, puis supprimés. Une seule fiche donne son id ; aucune ou plusieurs → refus, rien n'est écrit. | u-app3-c-1111/l28-toggleab-ma-uuid-schalter : 5 rouges → 5 verts |
 
