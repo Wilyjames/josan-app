@@ -101,7 +101,10 @@ await abriter(ctx, fremd);                              // AVANT newPage : HTTP 
 const page = await ctx.newPage();
 ```
 
-`sonde.mjs` et `foto.mjs` ont été repris à la même tête. Les trois pilotes passent `node --check`.
+Outils repris ensuite à **@35a774b863** (`abri.mjs`, `sonde.mjs`, `foto.mjs`, `explore.mjs`, `messen.js`,
+`audit-json.mjs`) : la sonde partagée y nomme désormais la case `<écran>⧉menu-tete` quand un clic sur un
+onglet MA ne change pas `.macontent[data-ma-tab]` (`sonde.mjs` l. 82-97) — c'est le constat ci-dessous,
+corrigé par M3.chef-css. `abri.mjs` est identique à celui déjà en place. Les trois pilotes passent `node --check`.
 
 ### Le détecteur de calque (diff, à passer aux 4 autres pilotes)
 
@@ -178,8 +181,9 @@ Au feu vert, dans cet ordre :
 1. `pilote-modale.mjs` sur les 13 modales (10 largeurs × 2 thèmes = 260 cases), même `.jsonl` ;
 2. rejouer les cases en erreur par `--views` jusqu'à 0 erreur et 0 manquante ;
 3. vérifier à l'œil `--st-err` sur `.cak-ic.ton-kraftstoff` (couleur réellement peinte) ;
-4. rejouer les 20 cases `profil` une fois la sonde partagée corrigée par M3.chef-css (elles deviennent
-   `<écran>⧉menu-tete` et ne comptent plus comme un écran) ; le reste du 140/140 est acquis ;
+4. rejouer **seulement** `profil` avec la sonde @35a774b863 (`--views profil`), qui l'écrira
+   `profil⧉menu-tete` : **dans un `.jsonl` à part**, que `audit-json.mjs` prendra avec le premier
+   (`audit-json.mjs ma docs/audit-css-1111/ma.json $S/ma.jsonl $S/ma-2.jsonl`). Les 6 écrans sont acquis ;
 5. régénérer `ma.json`, compléter `ma-RESUME.md` (couverture et défauts, modales comprises) ;
 6. RENDU à M3.chef-css (session + bus) : branche, tête, base `e5cf6541b9`, couverture en chiffres nus,
    défauts par critère, écrans/onglets/modales comptés, durée, « dont WebSocket : 0 », aucun diff de sonde.

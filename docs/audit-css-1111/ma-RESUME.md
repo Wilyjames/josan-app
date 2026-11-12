@@ -127,6 +127,7 @@ tête**. La sonde le compte comme un écran : ses 20 cases `profil` mesurent en 
 (photo à l'appui : `profil` à 390 px est identique à `material`, titre « Material »). Donc **6 écrans
 distincts + 1 doublon**, et le menu de tête n'est pas mesuré comme la modale qu'il est.
 Les 20 cases `profil` restent dans `ma.json` (couverture prouvée, statut `ok`) mais **ne valent pas** comme
-mesure d'un 7e écran. Correctif proposé à la sonde partagée (il concerne les 5 profils) : relire
-`document.querySelector(".macontent").dataset.maTab` après le clic et, s'il n'a pas changé, nommer la case
-`<écran>⧉menu-tete`. **Rien corrigé ici** : mesure seule.
+mesure d'un 7e écran. **Corrigé depuis dans la sonde partagée par M3.chef-css** (@35a774b863,
+`sonde.mjs` l. 82-97 : si `.macontent[data-ma-tab]` ne bouge pas après le clic, la case s'appelle
+`<écran>⧉menu-tete` et ne compte pas comme écran). Au feu vert, seul `profil` sera rejoué — les 6 écrans
+sont acquis. **Rien corrigé ici** : mesure seule ; le correctif est celui du chef, dans l'outil partagé.
