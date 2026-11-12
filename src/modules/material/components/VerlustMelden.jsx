@@ -68,7 +68,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
         rolle: akteur.drole, feststellungsDatum: feststellung || heute, vermutetesDatum: vermutet || null,
         empfaenger: clean(empfName) || null,
         empfaengerId: vorschlag && normName(empfName) === normName(vorschlag.name) ? vorschlag.id : null,
-        fotoId, fotoName: foto ? foto.name : null }); if (onGebucht) await onGebucht(r);
+        fotoId, fotoName: foto ? foto.name : null, meldungId: vg.id || null }); if (onGebucht) await onGebucht(r);   // MA-04 : la clef de la reprise
       queryClient.invalidateQueries({ queryKey: ["material"] });
       const wort = (r.weg === "ausgabe" ? "✓ " + tt("Verlust gebucht — Bestand abgeschrieben") : "✓ " + tt("Verlust nachträglich gebucht — Bestand abgeschrieben"))
         + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
