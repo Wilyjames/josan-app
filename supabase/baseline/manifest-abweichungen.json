@@ -593,6 +593,10 @@
       "funktion:smart_bilanz_lesen_recht_an()",
       "koerper:app_state_lesbar(p_key text)",
       "koerper:smart_bilanz_lesen_recht_an()"
+    ],
+    "20261112402180": [
+      "funktion:arbzg_tor_faellig()",
+      "koerper:arbzg_tor_faellig()"
     ]
   },
   "jamais": {
