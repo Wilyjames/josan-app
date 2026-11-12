@@ -137,3 +137,8 @@ J'ATTENDS
 À FAIRE
 - G13 reste : revérifier une démo déjà allumée (étape 2 de la garde) : non demandé, déclaré.
 - P045-1, F-PLAN-11, backup.js:279 (ba-01), T25 lot 2 (431320).
+
+## 15:30Z (M2.chef-lib-a)
+- G3 lib : OUI, posé a/g3-lib-1112 @02c25e87c1 → RENDU 35 (…7v73).
+- ba-01 t03 @e00bad31de : OUI final src/lib + global.js l.465 (…p8ha puis final).
+- J'attends : G20 (ba-15), ba-13 cat. B, retour M2 sur G13 / liste démo (lecture prod).
