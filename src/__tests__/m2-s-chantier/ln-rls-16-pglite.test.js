@@ -136,8 +136,10 @@ describe("lecture × 16 rôles (ordre : 15 profils Dispo, puis ma)", () => {
     const pol = await w("select qual from pg_policies where schemaname = 'public' and tablename = 'ln_anfragen' and policyname = 'ln_anfragen_select'");
     expect(pol).toContain("e.anfrage_id = e.id");   // la sous-requête compare la table des destinataires à elle-même
   });
-  it.fails("S-CHANTIER ln-07 : le Mitarbeiter destinataire lit SA demande de LN (1), pas celle d'un autre", async () => {
-    expect(await sieht("ma", "ln_anfragen")).toBe(1);
+  // RETOURNÉ (M1.ba-02, 12.11) : décision du propriétaire (M2 13:48Z) ; correctif 20261112418560 derrière
+  // read_from["chantier:ln_anfrage_empfaenger"] = "an" (STANDARD AUS). ROUGE sans la migration, VERT avec.
+  it("S-CHANTIER ln-07 : le Mitarbeiter destinataire lit SA demande de LN (1), pas celle d'un autre (chantier:ln_anfrage_empfaenger = an, 418560)", async () => {
+    expect(await mitSchalter("chantier:ln_anfrage_empfaenger", () => sieht("ma", "ln_anfragen"))).toBe(1);
   });
 });
 

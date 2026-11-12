@@ -162,6 +162,11 @@
       "koerper:ln_zeitraum_zuordnen(p_ln_id uuid, p_von date, p_bis date, p_request_id text)",
       "koerper:ln_zuordnung_bestaetigen(p_ln_id uuid, p_request_id text)",
       "koerper:ln_zuordnung_manuell(p_ln_id uuid, p_baustelle_id uuid, p_von date, p_bis date, p_request_id text)"
+    ],
+    "20261112418560": [
+      "funktion:chantier_ln_anfrage_empfaenger_an()",
+      "koerper:chantier_ln_anfrage_empfaenger_an()",
+      "policy:ln_anfragen.ln_anfragen_select"
     ]
   },
   "jamais": {
