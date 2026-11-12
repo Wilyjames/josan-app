@@ -1,6 +1,6 @@
 -- =============================================================================
 -- T18 (C) · L'EXPORT PAR TABLE ET PAR TRANCHES (M2.t-serveur, 12.11.2026)
--- NUMÉRO PROVISOIRE (20261112401820) : demandé à A.mig, à renommer à sa réponse. À poser APRÈS 401810.
+-- NUMÉRO 20261112401820 CONFIRMÉ par A.mig (15:04Z). À poser APRÈS 401810 (le grant au robot l'exige).
 -- =============================================================================
 -- Mesure M2 (14:44Z) : en prod, les tables exportées font 193 Mo (app_state 70,8 Mo à lui seul). La borne
 -- de 24 Mo du paquet entier (sicherung_export_buendel) est dépassée : le Worker lit désormais l'export PAR
