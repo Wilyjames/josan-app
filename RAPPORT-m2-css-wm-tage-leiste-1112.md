@@ -3,7 +3,13 @@
 **Poste** M2.smart-f3 · **branche** `m2/css-wm-tage-leiste-1112`, neuve depuis la prod `ed7fbec01e` · **12.11.2026**.
 Ordre de M2 (13:12Z). Le jeton styles.js est chez A.chef-uniques : le correctif est un **PATCH**, la branche ne touche pas styles.js.
 
-## POINT D'ARRÊT : PATCH envoyé à A.chef-uniques ; RENDU 35 envoyé ; attend la pose du PATCH
+## POINT D'ARRÊT : LOT RETIRÉ (12.11, 13:24Z) — cause fausse, NE PAS POSER le PATCH
+
+Une règle sombre existe déjà : `styles.js:15028` porte `[data-theme=dark] .wm-tage-leiste{background:#12171F;border-bottom-color:#28323F}`.
+C'est une ligne très longue, que mon grep avait tronquée. Elle l'emporte sur la règle de base (spécificité 0,2,0 contre
+0,1,0) : en sombre, la barre est déjà de nuit, et le PATCH ne changerait rien. Mon banc statique lisait la règle de base sans
+la cascade. Retrait annoncé à A.chef-uniques (…v3x0), à A.chef-train (…9r7k) et à M2.
+Ce qui suit est gardé pour la trace ; ce n'est plus une proposition.
 
 ## Cause (prouvée en source)
 
