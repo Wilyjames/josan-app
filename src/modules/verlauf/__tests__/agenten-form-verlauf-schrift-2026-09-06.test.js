@@ -167,7 +167,7 @@ describe("③ QUI : le nom de la personne, jamais une adresse seule", () => {
   it("le cas du n°128, celui que le journal porte pour toujours", () => {
     // personText({name:"ma-4@example.invalid"}) rend l'adresse : c'est écrit
     // dans le banc n°128. Voilà ce que l'écran en fait désormais.
-    expect(werName("ma-4@example.invalid")).toBe("Wilfried R");
+    expect(werName("ma-4@example.invalid")).toBe("Ma 4");
     expect(werMail("ma-4@example.invalid")).toBe("ma-4@example.invalid");
   });
 

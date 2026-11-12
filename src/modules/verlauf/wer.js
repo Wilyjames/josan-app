@@ -44,7 +44,7 @@ export function istNurMail(text) {
  * Un nom véritable est rendu tel qu'il est écrit. Une adresse seule donne
  * ce qui précède l'arobase, coupé sur les séparateurs usuels (point,
  * souligné, tiret, plus) et remis en capitales initiales :
- *      "ma-4@example.invalid"      → "Wilfried R"
+ *      "ma-4@example.invalid"      → "Ma 4"
  *      "kevin.braun@josan.de"     → "Kevin Braun"
  *      "n.roth+verlauf@josan.de"  → "N Roth Verlauf"
  * Si la partie locale ne laisse rien de lisible (que des séparateurs),
