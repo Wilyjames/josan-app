@@ -55,7 +55,7 @@ const TERRITOIRE = [
  *  declaration suivante en colonne 0 (`function` / `const X=` / `export`).
  *  Le fichier n'imbrique aucune de ces treize fonctions. */
 function corps(nom) {
-  const debut = SRC.search(new RegExp(`^function ${nom}\\s*\\(`, "m"));
+  const debut = SRC.search(new RegExp(`^(?:export )?function ${nom}\\s*\\(`, "m"));   // T36 : un écran sorti d'App.jsx s'exporte
   if (debut < 0) return null;
   const reste = SRC.slice(debut + 1);
   const suite = reste.search(/^(?:export |function |const [A-Za-z_$])/m);

@@ -263,7 +263,10 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     expect([glisse.art, glisse.zeile]).toEqual(["derive", defZeile]);
     // un bout de nom n'est pas le nom : « Stammdaten » est dans « mutiereStammdaten »,
     // mais sa définition (function Stammdaten) est ailleurs → dérive, pas « ok »
-    expect(probe(`src/legacy/App.jsx:${defZeile}`, "probe.Stammdaten").art).toBe("derive");
+    // T36 : `function Stammdaten` vit dans son module ; la ligne citée y porte « mutiereStammdaten » (un appel), pas la définition
+    const STAMM = "src/modules/stammdaten/StammdatenSchirm.jsx";
+    const stammAufruf = readFileSync(join(RACINE, STAMM), "utf8").split("\n").findIndex((l) => l.includes("await mutiereStammdaten(")) + 1;
+    expect(probe(`${STAMM}:${stammAufruf}`, "probe.Stammdaten").art).toBe("derive");
   });
 
   it("⑨ ter le motif de définition, sur des lignes synthétiques : ce qui définit compte, un commentaire, un appel, une chaîne ou un import ne comptent pas (FEHLER 91, auflagen N1/N2 de K1-PRÜFER-R32)", () => {

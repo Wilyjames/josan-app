@@ -74,7 +74,7 @@ export const HANDGARDE = [{ datei: "src/modules/projekte/repository.js", schlues
   // r35 (28.10.2026, Inhaber, Option A) : le Stammdaten-Import (Excel, SharePoint) est jugé par
   // `importDarf` (Stammdaten, App.jsx) ; il écrit app:stammdaten par stammdatenSchreiben, commun à
   // tous les écrans — la clé reçoit donc le domaine nommé, migration 20261029180900.
-  { datei: "src/legacy/App.jsx", schluessel: "app:stammdaten", bereich: "stammdaten_import",
+  { datei: "src/modules/stammdaten/StammdatenSchirm.jsx", schluessel: "app:stammdaten", bereich: "stammdaten_import",   // T36 : l'écran a quitté App.jsx
     beleg: 'darfSchreiben("stammdaten_import",drole,schreibRechte)' },
   // Hotfix 03.11.2026 (audit serveur) : state:fuelwk s'écrit par le miroir de l'hôte
   // (spiegelSchreiben, que la dérivation ne lit pas) depuis les DEUX seuls gestes qui le

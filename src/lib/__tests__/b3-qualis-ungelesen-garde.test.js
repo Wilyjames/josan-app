@@ -35,6 +35,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { quelle, appAllein } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const SRC = path.resolve(process.cwd(), "src");
 
@@ -314,7 +315,7 @@ describe("GARDE · B3 — aucune lecture de state:qualis ne transforme « pas lu
   });
 
   it("HÔTE · cliquet : seules les lignes de la table peuvent encore porter une faute", () => {
-    const text = fs.readFileSync(path.join(SRC, HOTE), "utf8");
+    const text = quelle() /* T36 : l’hôte = App.jsx + écrans sortis */;
     const bekannt = new Set(HOTE_LIGNES.map((l) => l.vorher));
     const lines = ohneKommentare(text).split("\n");
     const fremde = [];
@@ -327,7 +328,7 @@ describe("GARDE · B3 — aucune lecture de state:qualis ne transforme « pas lu
   });
 
   it("HÔTE · chaque ancre `vorher` est UNIQUE dans l'hôte, ou déjà remplacée", () => {
-    const text = fs.readFileSync(path.join(SRC, HOTE), "utf8");
+    const text = quelle() /* T36 : l’hôte = App.jsx + écrans sortis */;
     for (const l of HOTE_LIGNES) {
       const n = zaehle(text, l.vorher);
       // Une ligne peut declarer une DERIVATION (`posee`) au lieu de se laisser
@@ -342,7 +343,7 @@ describe("GARDE · B3 — aucune lecture de state:qualis ne transforme « pas lu
   });
 
   it("HÔTE · la table appliquée ne laisse AUCUNE faute — les lignes du rapport suffisent", () => {
-    const text = fs.readFileSync(path.join(SRC, HOTE), "utf8");
+    const text = quelle() /* T36 : l’hôte = App.jsx + écrans sortis */;
     const v = qualisVerstoesse(hoteGepatcht(text));
     expect(v, v.map((x) => `${x.zeile}: ${x.text}`).join("\n")).toEqual([]);
   });
@@ -352,10 +353,10 @@ describe("GARDE · B3 — aucune lecture de state:qualis ne transforme « pas lu
     for (const nom of ["qualisVon", "qualisMit", "qualisOhne", "qualisMitDatei", "qualisAusLesung", "QUALIS_UNGELESEN_TEXT"]) {
       expect(typeof stand[nom], nom).not.toBe("undefined");
     }
-    const text = ohneKommentare(fs.readFileSync(path.join(SRC, HOTE), "utf8"));
+    const text = ohneKommentare(quelle() /* T36 : l’hôte = App.jsx + écrans sortis */);
     const vorherHote = text; // l'hôte AVANT la table : aucun de ces noms ne doit y exister déjà
-    const gepatcht = hoteGepatcht(fs.readFileSync(path.join(SRC, HOTE), "utf8"));
-    if (gepatcht !== fs.readFileSync(path.join(SRC, HOTE), "utf8")) {
+    const gepatcht = hoteGepatcht(quelle() /* T36 : l’hôte = App.jsx + écrans sortis */);
+    if (gepatcht !== quelle() /* T36 : l’hôte = App.jsx + écrans sortis */) {
       for (const nom of ["qualisVon", "qualisMit", "qualisOhne", "qualisMitDatei", "qualisAusLesung", "QUALIS_UNGELESEN_TEXT"]) {
         expect(new RegExp("\\b" + nom + "\\b").test(vorherHote), `${nom} existe déjà dans l'hôte`).toBe(false);
       }
@@ -450,7 +451,7 @@ describe("GARDE · B3 — la porte du SaatPanel est posée AVANT la première é
 });
 
 describe("GARDE · B3 — l'hôte, la table appliquée, est encore du JSX valide", () => {
-  const roh = () => fs.readFileSync(path.join(SRC, HOTE), "utf8");
+  const roh = () => appAllein();   // T36 : on PARSE un module à la fois — App.jsx seul (le mutant y vit)
   const parse = async (text) => {
     const { parse: babelParse } = await import("@babel/parser");
     return babelParse(text, { sourceType: "module", plugins: ["jsx"], errorRecovery: false });

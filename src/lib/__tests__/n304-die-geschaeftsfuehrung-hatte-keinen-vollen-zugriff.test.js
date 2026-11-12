@@ -90,9 +90,9 @@ const SIEBEN_ORTE = [
   { datei: "src/legacy/App.jsx", komponente: "MaterialView", anker: "onOpenConsumed={onMatDeepConsumed} admin=" },
   { datei: "src/legacy/App.jsx", komponente: "KontoView", anker: "const isAdmin=" },
   { datei: "src/legacy/App.jsx", komponente: "ShowroomView", anker: "const isAdmin=" },
-  { datei: "src/legacy/App.jsx", komponente: "Stammdaten", anker: "const isAdmin=" },
+  { datei: "src/modules/stammdaten/StammdatenSchirm.jsx", komponente: "Stammdaten", anker: "const isAdmin=" },   // T36 : l'écran a quitté App.jsx
 ];
-const QUELLEN = { "src/legacy/App.jsx": APP };
+const QUELLEN = { "src/legacy/App.jsx": APP, "src/modules/stammdaten/StammdatenSchirm.jsx": readFileSync(new URL("../../modules/stammdaten/StammdatenSchirm.jsx", import.meta.url), "utf8") };   // T36
 const ortName = (o) => `${o.datei} · ${o.komponente} · ${o.anker}`;
 
 /** Ce que le site dit aujourd'hui : « istAdmin(drole) ✓ » s'il porte la
@@ -100,7 +100,7 @@ const ortName = (o) => `${o.datei} · ${o.komponente} · ${o.anker}`;
  *  `function X(` jusqu'à la prochaine fonction de premier niveau. */
 function ortBefund({ datei, komponente, anker }) {
   const zeilen = QUELLEN[datei].split(/\r?\n/);
-  const start = zeilen.findIndex((l) => l.startsWith(`function ${komponente}(`));
+  const start = zeilen.findIndex((l) => l.startsWith(`function ${komponente}(`) || l.startsWith(`export function ${komponente}(`));   // T36 : un écran sorti s'exporte
   if (start < 0) return `composant ${komponente} introuvable`;
   let ende = zeilen.findIndex((l, i) => i > start && /^(export )?(async )?function /.test(l));
   if (ende < 0) ende = zeilen.length;
