@@ -435,7 +435,7 @@ import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
 import { seedeDemoChat, chatRepository } from "../modules/chat/repository.js"; import { dispoIch, wocheZuKonvId } from "../modules/chat/logic.js"; import { pultAntwortZiel, pultAntwortSenden, pultFadenInhaber } from "../modules/chat/pultAntwort.js";
 import { seedeDemoDateien } from "../modules/dateien/repository.js";
-import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; const FahrzeugProtokollSheet=faul(()=>import("../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx")); import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
+import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; const FahrzeugProtokollSheet=faul(()=>import("../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx")); import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js"; import { meineMeldungen } from "../modules/fuhrpark/meineMeldungen.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
 // la regle des documents a quitte le monolithe avec la porte unique.
 // 01.10.2026 · W7 (Wortlaut 259) — `funktionenRepository` : la SEULE écriture
@@ -465,7 +465,7 @@ import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 import { kraftstoffOffenZahl, belegeFehlenZahl, adresseHinweis } from "../modules/kraftstoff/logic.js";
 import { unterkunftFehltListe } from "../modules/unterkunft/menue.js"; import UnterkunftWaechter from "../modules/unterkunft/components/UnterkunftWaechter.jsx"; import { unterkunftWaechterAktiv, kraftstoffWaechterAktiv, kraftstoffMenueLesen, praesenzTaktAktiv, useSeiteSichtbar } from "../lib/waechterGate.js";   // W1-k · 30.10.2026 (Audit 08-B2, 10-M5, 10-K1, 05-K1)
 import FgSchichtIndikator from "../modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx";
-import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/repository.js"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from "../modules/fahrgemeinschaft/logic.js"; import { fahrtNachPlanaenderungListe } from "../modules/fahrgemeinschaft/menue.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/repository.js"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from "../modules/fahrgemeinschaft/logic.js"; import { fahrtNachPlanaenderungListe } from "../modules/fahrgemeinschaft/menue.js"; import { meineFgMeldungen } from "../modules/fahrgemeinschaft/meineMeldungen.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
 import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT, ISTZEIT_PFLICHT_AB } from "../modules/durchfuehrung/abschluss.js"; import { korrekturPruefen } from "../modules/durchfuehrung/abschluss.js";   /* P055-F3 */
@@ -20185,7 +20185,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false,weeks=null}){
   // n°303 : « Ich komme », le signalement et le refus écrivent tous trois sous
   // SON nom. Le trajet, l'heure et le Treffpunkt restent affichés.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
-  const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
+  const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});const fgMeldQ=useQuery({queryKey:["fahrgemeinschaft","meine-probleme",name],queryFn:()=>fgProblemRepository.liste(),enabled:!!clean(name)});const meineFg=meineFgMeldungen(fgMeldQ.data||[],{maName:name}); /* BA-05 AB-11 : mes signalements, relus */
   const heuteIso=isoDay(new Date());
   const ich=(x)=>x&&((me?.id&&x.maId===me.id)||clean(x.name)===clean(name));
   const meine=(fgQ.data||[])
@@ -20333,11 +20333,11 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false,weeks=null}){
         </div>
       </div>);})
       :<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
-  </Sec>);
+  {meineFg.length?<div data-anker="fg-meine-meldungen-ma" style={{marginTop:10}}><div className="lbl">{tt("Meine Meldungen")}</div>{meineFg.map(x=><div key={x.id} className="hint" data-id={x.id}>⚠ {tt(x.art)}{x.text?" · "+x.text:""} — <b>{tt(x.status)}</b></div>)}</div>:null}</Sec>);
 }
 
 function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false}){
-  const fp=useFuhrpark();
+  const fp=useFuhrpark();const meineMeld=meineMeldungen(fp,{maId:me?.id||null,maName:me?.name||""}); /* BA-05 AB2-0 : mes pannes et demandes, même source que la fiche */
   const[sheetFz,setSheetFz]=useState(null);
   // n°303 : le protocole Übernahme/Rückgabe se SIGNE au nom du salarié, et la
   // panne comme la demande de véhicule partent de lui. Le véhicule qui lui est
@@ -20447,7 +20447,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
           <button data-anker="fuhrpark-anfrage-ma" className="btn-prim" style={{width:"auto"}} {...gesperrt} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
         </div>
       </div>}
-    </Sec>}
+    {!fp.laedt&&!fp.fehler&&(meineMeld.pannen.length||meineMeld.anfragen.length)?<div data-anker="fuhrpark-meine-meldungen-ma" style={{marginTop:10}}><div className="lbl">{tt("Meine Meldungen")}</div>{meineMeld.pannen.map(x=><div key={"p"+x.id} className="hint" data-id={x.id}>⚠ {tt("Panne")}{x.kennzeichen?" · "+x.kennzeichen:""}{x.beschreibung?" · "+x.beschreibung:""} — <b>{tt(x.status)}</b></div>)}{meineMeld.anfragen.map(x=><div key={"a"+x.id} className="hint" data-id={x.id}>🙋 {tt("Fahrzeug-Anfrage")}{x.kennzeichen?" · "+x.kennzeichen:""}{x.grund?" · "+x.grund:""} — <b>{tt(x.status)}</b>{x.antwort?<> · {x.antwort}</>:null}</div>)}</div>:null}</Sec>}
     {/* K036 / S46 — LA BOÎTE « Fahrzeug anfragen » PORTE ENFIN SON SELECT.
         Elle remplace un `frage()` à champ libre : la maison ne sait pas mettre
         de liste dans cette boîte-là, et la porte attendait un `fahrzeugId`
