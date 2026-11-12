@@ -45,7 +45,7 @@ export async function banc({ dist = arg("dist", path.join(process.env.BANK_TMP |
   if (vorDemStart) await vorDemStart(db);
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
   const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
-  const browser = await chromium.launch({ executablePath: CHROME && fs.statSync(CHROME).isFile() ? CHROME : undefined, args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
 
   /** Ouvre une session connectée pour `drole` (master, chefin …). Rend la page et les compteurs. */
   async function sitzung(drole, { viewport = { width: 1440, height: 900 }, cpu = 1, mobil = false, vorSeite = null } = {}) {

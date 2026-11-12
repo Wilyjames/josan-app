@@ -257,7 +257,7 @@ function bild(laeufe) {   // laeufe : mesures d'UN écran sur n passages
   return b;
 }
 
-const browser = await chromium.launch({ executablePath: CHROME && fs.statSync(CHROME).isFile() ? CHROME : undefined, args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
 const ergebnis = { quand: new Date().toISOString(), tete: (() => { try { return execSync("git rev-parse --short=10 HEAD").toString().trim(); } catch { return "?"; } })(),
   commande: "TZ=UTC node " + process.argv.slice(1).map((x) => path.relative(process.cwd(), x).startsWith("..") ? x : path.relative(process.cwd(), x) || x).join(" "),
   passages: LAEUFE, cpu_390: CPU, get artefacts_double_papierkorb() { return artefakte.n; }, mitarbeiter: MA || 5, silence_ms: STILLE, mesures: {} };
