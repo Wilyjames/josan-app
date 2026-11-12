@@ -66,6 +66,7 @@ Aucune assertion retirée, aucune borne montée. Lint propre. `./dist` retiré a
 ## Correctif : 2 rouges hérités (trouvés par ba-15, ordre de M1)
 - **audit-schirm-rendu ⑨** : EinsatzProjektChip et ProjektFacette rendent `null` sous AUS, et la parité AUS l'exige. Ils sont maintenant déclarés dans VIDE_PAR_DESSEIN, sur la ligne de la voisine `ln/NachtraegeAbrechenbar`, avec leur raison et leur banc nourri (t51-w1-1112/chip-facette-aus-an). Aucune ligne citée ne bouge, aucune entrée n'est retirée.
 - **leser-anker-poser ⑬** : le compte des `data-anker` littéraux passe de 3 833 à 3 837, à cause des 4 ancres des écrans W1. L'artefact LAUF-4 `ANKER-APP-A-POSER.md` est régénéré par son générateur (`node scripts/v10/lauf4/leser-anker-poser.mjs`), et une seule ligne bouge. Ce n'est pas un artefact de gate-sweep. Précédent : f8bbbf5a31 (hotfix plansperre).
+- **⑨, 3e nom (M1, FAUTE z84v de ba-13)** : `projekte/TrackerAlarm` (W4) est attendu seulement si `TrackerAlarm.jsx` est dans l'arbre. Sur W1 seul, le fichier n'existe pas, et un nom inconditionnel rougirait ⑨. Vérifié des deux côtés : W1 seul vert (323), et l'arbre W4 @50f2a4bb49 avec ce fichier vert (330).
 - Les deux bancs étaient rouges sur la tête 80a6ddec36. Ils sont verts avec les bancs W1 : 6 fichiers, 390 verts, tentatives sortantes : 0.
 
 ## POINT D'ARRÊT
