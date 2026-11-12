@@ -38,7 +38,7 @@
 | T33 | M3 | normale | LIBRE | — | concepts/T33.md — Tutoriel des profils bureau |
 | T34 | M3 | normale | LIBRE | — | concepts/T34.md — Tableau de bord métier : Lohn, Verwaltung, LN, Material |
 | T35 | M3 | basse | LIBRE | — | concepts/T35.md — QM : PDF de l'Audit-Mappe ; Datencenter : rapport partagé |
-| T36 | A.chef-uniques | normale | LIBRE | — | concepts/T36.md — Sortir les gros écrans d'App.jsx |
+| T36 | A.chef-uniques | normale | PRIS par A.chef-uniques (fenêtre A.u-app1) @07:35Z | — | concepts/T36.md — Sortir les gros écrans d'App.jsx |
 | T37 | A.chef-lib | haute | LIBRE | — | concepts/T37.md — Temps de travail (ArbZG) bloquant à l'écriture du plan |
 | T38 | M2 | basse | LIBRE | — | concepts/T38.md — Exigences Deutsche Bahn (après les lots de sécurité) |
 | T39 | M3 | normale | LIBRE | — | concepts/T39.md — Boîte commune par domaine (Postfach pro Profil) |
