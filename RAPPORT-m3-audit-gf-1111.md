@@ -229,6 +229,28 @@ Le chef a corrigé les deux points dans l'outil partagé, mieux que moi :
 
 Outils repris dans mon arbre d'audit à `origin/m3/css-balayage-1111 @b3013eee4d` (`abri.mjs`, `sonde.mjs`, `messen.js`, `audit-json.mjs`, `foto.mjs`, `explore.mjs`).
 
+## 9.5 La garde navigateur d'A : montée, et vérifiée sans effet sur ce qui est peint
+
+Feu vert conditionnel du chef (M3 …da8r, A …dtsn) : l'arbre d'audit doit porter `a/garde-navigateur-1111 @6dfaaf9adb`, fusionné **localement**, jamais poussé.
+
+Arbre NEUF monté par `bash audit-base.sh $S/audit2` (outils @b3013eee4d) :
+
+```
+GARDE-OK (6dfaaf9adb ancêtre de a14a223f9b)
+base d'audit prête : a14a223f9b + PATCH-App.jsx (arbre) ; App.jsx 22520 l.
+```
+
+**Preuve**, rejouée à part : `git -C $S/audit2 merge-base --is-ancestor 6dfaaf9adb HEAD && echo GARDE-OK` → `GARDE-OK (a14a223f9b)`.
+
+Après la leçon du §9.3, j'ai lu la garde avant de mesurer avec elle. Elle touche 4 fichiers : `scripts/lib/banc-ohne-prod.mjs` (neuf), un banc, un fichier de `setupFiles` de vitest, et 6 lignes de `vite.config.js` (le plugin ajouté en tête). **Rien de ce qui est peint ne change** :
+
+- le plugin n'a qu'un hook **`config()`** — aucun `transform`, aucun `load`, aucun `resolveId` : le code source servi est intact ;
+- `config()` appelle `umgebungEntschaerfen(process.env)`, qui remplace les adresses Supabase **réelles** par `FAUX_URL = "http://127.0.0.1:9"` — la même valeur que le `BIDON` d'`abri.mjs`, donc `weltPruefen` reste cohérent ;
+- **`VITE_UMGEBUNG` n'est pas touché** : pas de bascule de monde, donc pas de bandeau de test, pas de `MA_SCHLANK_AN` (§9.3) ;
+- `vite preview` est refusé si `dist/` porte une adresse réelle — nous ne servons pas de `dist/` de toute façon.
+
+Précision honnête sur la portée : le volet Playwright de la garde (`gardeNavigateur`, qui coupe `*.supabase.co` sur chaque contexte) s'installe par **`setupFiles` de vitest**. Ma sonde importe Playwright directement et ne passe pas par vitest : pour elle, la coupure vient d'**`abri.mjs`** (`abriter()`, HTTP **et** WebSocket), pas de la garde. L'apport de la garde à mon run est le désamorçage des adresses au niveau de vite. Les deux se cumulent, mais il ne faut pas créditer la garde d'une protection qu'elle n'exerce pas ici.
+
 ## 10. Décisions du chef appliquées à ce résumé
 
 1. **`cible<44`** : la mesure reste à 44 partout (Wortlaut 185) ; le RÉSUMÉ comptera à part **« cible<44 tactile (≤ 1180) »** et **« cible<44 souris (> 1180) »**.
