@@ -1,7 +1,0 @@
-/* M3.css-divers (11.11.2026, wagon W4-divers)
-   ① la flèche « → » d'un changement était en or clair (2,36:1 sur blanc) :
-     elle prend l'encre d'accent du thème (--akzent-tx, ≥ 4,5:1 clair et sombre).
-   ② l'heure « 11.11.2026, 23:46 » dépassait sa case de 3 px à 320 px :
-     sous 400 px elle peut aller à la ligne après la virgule. */
-.vlf-e-f .vlf-wandel em{color:var(--akzent-tx)}
-@media(max-width:400px){.vlf-e-h .vlf-zeit.w150{white-space:normal}}

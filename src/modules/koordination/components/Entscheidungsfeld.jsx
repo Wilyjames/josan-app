@@ -60,7 +60,6 @@ import {
 
 // R3.3 — la clef d'un Vorgang et la tâche OUVERTE d'un fait : voir sichten.js.
 import { offeneAufgabeZurEntscheidung, vorgangsSchluessel } from "../sichten.js";
-import "./entscheidungsfeldLesbar.css";   // M3.css-divers (12.11.2026, wagon W4-divers, G3)
 
 /** La pastille d'une sévérité. Le MOT y est écrit : une couleur seule ne se
  *  lit ni en noir et blanc ni par qui ne distingue pas l'ambre. */

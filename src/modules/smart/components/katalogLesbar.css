@@ -1,7 +1,0 @@
-/* M3.css-divers (12.11.2026, wagon W4-divers, G3) — le catalogue des tâches voilait ses marques :
-   « Frage » / « Auftrag » d'une ligne planifiée à 85 % (4,32 et 4,07:1), et toute
-   une ligne verrouillée à 72 % (« noch nicht lesbar » 4,05, « Das kann: … » 3,98
-   en sombre). Le voile tombe sur les marques ; la ligne verrouillée garde son
-   trait pointillé et un voile léger, ses textes passent ≥ 4,5:1. */
-.kat-zeile.kat-geplant .kat-marke{opacity:1}
-.kat-zeile.kat-gesperrt{opacity:.9}

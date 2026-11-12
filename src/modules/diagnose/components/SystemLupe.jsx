@@ -48,7 +48,6 @@ import { sGet, ausstehendeSchreibungen, ausstehendeFremdeKonten, verworfeneSchre
 import { STUFE, konstateUebersicht, verwaisteAusSchnappschuss, warteschlangeUebersicht, fmtBytes } from "../logic.js";
 // 05.09.2026 · S97 — les phrases de la file d'attente (module pur, sans magasin).
 import { haltZeile, schluesselText } from "../../../lib/kollisionsText.js";
-import "./diagnoseLesbar.css";   // M3.css-divers (11.11.2026, wagon W4-divers)
 
 const ts = (iso) => tsLabel(iso) || "—";
 const CHIP = { [STUFE.OK]: "gruen", [STUFE.WARN]: "orange", [STUFE.KRITISCH]: "rot" };

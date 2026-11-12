@@ -29,7 +29,6 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SMART_DOMAENEN, ART, STAND, MA_PROFIL, katalogFuer } from "../../../lib/smart/katalog.js";
-import "./katalogLesbar.css";   // M3.css-divers (12.11.2026, wagon W4-divers, G3)
 
 /** Le nom lisible d'un profil. Le Mitarbeiter n'est pas dans `DROLE_LABEL`
  *  (il n'est pas un profil de bureau) : il a son mot à lui. */

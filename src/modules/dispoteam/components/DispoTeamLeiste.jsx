@@ -15,7 +15,6 @@ import { useDispoPraesenz } from "../hooks.js";
 import { anzeigeName, teamListe, ungelesenJeAbsender, dispoTeamOeffnen, uhrzeit, em } from "../logic.js";
 import TeamAvatar from "./TeamAvatar.jsx";
 import DtIcon from "./DtIcon.jsx";
-import "./dispoTeamLeiste.css";   // M3.css-divers (11.11.2026, wagon W4-divers)
 
 export default function DispoTeamLeiste({ view, nav, account, dispoProfiles, dispoMsgs }) {
   const z = zentraleBand(view, nav);

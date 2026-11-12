@@ -41,7 +41,6 @@ import { rechteDienst } from "../../../lib/dienste.js";
 import { schreibFehlerText, sGet } from "../../../lib/storage.js";
 import { bestaetigenPruefung } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { weekEinsaetze as wocheEinsaetzeG2 } from "../../../lib/woche.js";
-import "./praesenzLesbar.css";   // M3.css-divers (11.11.2026, wagon W4-divers)
 
 const STATUS_FARBE = {
   "noch nicht gemeldet": "red", "vom SAKRA gemeldet": "blue",

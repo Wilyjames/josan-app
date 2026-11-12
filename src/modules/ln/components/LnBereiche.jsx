@@ -8,7 +8,6 @@
 import { tt } from "../../../i18n.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { LN_BEREICHE, ersterReiter } from "../lnBereiche.js";
-import "./lnLesbar.css";   // M3.css-divers (11.11.2026, wagon W4-divers)
 
 export default function LnBereiche({ aktiv, zahlen = {}, da = () => true, onWahl, reiterLabel = {} }) {
   return (

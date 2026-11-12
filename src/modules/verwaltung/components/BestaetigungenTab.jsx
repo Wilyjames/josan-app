@@ -39,7 +39,6 @@ import { STAND_WORT, farbeFuer } from "../../bestaetigung/logic.js";
 // La lecture est PURE et vit à part (un fichier de composant n'exporte que
 // des composants) : elle se joue au banc sans monter l'écran.
 import { bestaetigungenVon, rueckmeldungenVon } from "../bestaetigungenAkte.js"; const kanalWort = (q) => q === "whatsapp" ? tt("💬 WhatsApp") : q === "telefon" ? "☎ " + tt("Telefon") : q === "manuell" ? "✍ " + tt("Manuell erfasst") : q === "tausch" ? "⇄ " + tt("Schichttausch") : tt("📱 App");   // P041-V5
-import "./leerLesbar.css";   // M3.css-divers (11.11.2026, wagon W4-divers)
 
 const zeit = (iso) => {
   if (!iso) return "—";
