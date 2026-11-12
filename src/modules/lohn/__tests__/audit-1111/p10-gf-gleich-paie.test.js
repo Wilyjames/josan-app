@@ -52,3 +52,15 @@ describe("⑩ GF = paie (226,81, VMA à part) pour la Schicht du terrain", () =>
     expect(cts.filter(([la]) => la === vmaLa).reduce((s, [, c]) => s + c, 0)).toBe(800);
   });
 });
+describe("⑩ la Rentabilität DIT que son Lohn inclut le VMA", () => {
+  it("la ligne porte `lohnVmaCt` = 800 ct (8,00 €) à côté de `lohnCt`", () => {
+    const { teile } = gfTeile();
+    const row = [...baustellenBasis({ einsaetze: [e], lohnTeile: { "gf-1": teile }, periode: "monat", ankerIso: "2026-11-15" }).values()][0];
+    expect([row.lohnCt, row.lohnVmaCt]).toEqual([23481, 800]);
+  });
+  it("sans VMA (régime « hinweis ») : 0, l'écran ne dit rien", () => {
+    const { teile } = gfTeile();
+    const row = [...baustellenBasis({ einsaetze: [e], lohnTeile: { "gf-1": { ...teile, vma: 0 } }, periode: "monat", ankerIso: "2026-11-15" }).values()][0];
+    expect([row.lohnCt, row.lohnVmaCt]).toEqual([22681, 0]);
+  });
+});
