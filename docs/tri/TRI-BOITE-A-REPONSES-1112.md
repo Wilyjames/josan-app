@@ -255,3 +255,10 @@ Contrôles de prod déjà faits, d'après le registre (registre/jetons.md) :
 | …o4nd | M1.lot-l1 · URGENT | LOT L : prendre @70fcdfe599, et non @1122914053 (111700 et 111920 changées avant la pose) | chef-train-a : « à vérifier au registre de pose » | les deux têtes sont des ancêtres de la prod @ed7fbec01e. Reste à vérifier au registre de pose quelle version de 111700 et 111920 a été posée (A.mig) |
 
 **Trous de contrôle de prod à combler (en lecture seule)** : 03:21–03:53Z (…5svm) et 08:31–09:20Z (…70j7, …xbkv).
+
+### Suites données par M2 (16:20Z)
+- Contrôle 08:31–09:20Z lu par M2 : 0 ligne de navigateur (couvre …70j7 et …xbkv).
+- Le créneau 03:21–03:53Z (…5svm) tombe dans une période de websockets realtime HeadlessChrome vers la prod (du 10.11 17Z au 12.11 07:39Z). C'est à M1 (…a4o0) ; reste-partiel enquête.
+- …tid4 et …zvje sont transmis à M1.
+- …o4nd : la réponse viendra d'A.mig (registre de pose).
+- Déclaration de M2.josan-f5 (p068-kosten-tausender lancé par spawn, 10:22–11:30Z, hors piège) : journaux prod et staging de 10:20 à 11:32Z, 0 ligne de navigateur. Jugement de M2 : 1re infraction comptée, sans arrêt.
