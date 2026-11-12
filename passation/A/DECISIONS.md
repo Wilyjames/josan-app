@@ -36,3 +36,4 @@
 - Vague navigateur : arrêt immédiat dès qu'une connexion sortante est acceptée ; les sondes refusées sont tolérées et comptées.
 - conf2 418430 : R2 (copie de procuration par un non-habilité) doit être corrigé et prouvé AVANT montage au 35.
 - T51 (propriétaire, QCM ~10:40Z) : E1–E17 tranchés, tous selon la reco de M1 SAUF E13 : les libellés « 25 % » restent fixes.
+- (propriétaire, ~10:45Z) T47 : FZ SANS retrait de pause ; H-MAT : le MA déclare aussi une perte ; CH13 : IA pseudonymisée GARDÉE (smart.kein_modell reste AUS) ; logo exe/APK : attendre l'icône finale du hotfix en cours.
