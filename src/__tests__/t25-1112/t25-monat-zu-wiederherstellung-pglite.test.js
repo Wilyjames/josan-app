@@ -13,6 +13,10 @@
 //  ③ RÈGLE PROPOSÉE (« tel quel ») : ② remet les tables-verrous (buero_monatsabschluss, lohn_freigaben) EN
 //    DERNIER. B se restaure en entier, à l'identique (heures, clôture, Freigabe), sans contourner aucune garde.
 //  ④ la règle ne change rien d'autre : même nombre de tables et de lignes que la photo.
+//  ⑤ CONFIRMATION (choix du propriétaire, M2 13:56Z) : wiederherstellung_pruefen (docs/PATCHS-t25-1112/
+//    wiederherstellung_pruefen.sql), LECTURE SEULE, rend AVANT la restauration les mois qui seraient rouverts /
+//    fermés et les Freigaben qui seraient retirées / remises ; photo identique → rien, pas de confirmation ;
+//    aucune écriture (empreinte de toute la base identique) ; anon refusé, rôle sans config.write refusé.
 // ============================================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -22,6 +26,7 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../b
 
 const ADMIN = "00000000-0000-4000-8000-0000000a2532";
 const FIX = "supabase/migrations/20261112431310_t25_wiederherstellung_spalten_benannt.sql";
+const PRUEFEN = "docs/PATCHS-t25-1112/wiederherstellung_pruefen.sql";
 let db, fotoA, fotoB, nB;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 async function alsAdmin(fn) {
@@ -56,6 +61,7 @@ beforeAll(async () => {
   for (const f of migrationsListe()) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
+  await db.exec(fs.readFileSync(PRUEFEN, "utf8"));
   await q("insert into auth.users (id, email) values ($1, 'admin@t25m.test')", [ADMIN]);
   await q("insert into public.profiles (id, email, role, drole) values ($1, 'admin@t25m.test', 'dispo', 'master')", [ADMIN]);
   await q("insert into public.buero_zeiten (mitarbeiter_ref, datum, stunden) values ('t25-ma', '2026-09-10', 7.5), ('t25-ma', '2026-10-10', 6)");
@@ -96,5 +102,40 @@ describe("T25 · mois clos dans une photo : la restauration", () => {
     expect(await stand()).toEqual(vorher);
     expect(r.tabellen).toBe(nB.n);           // ④ chaque table de la photo
     expect(r.zeilen).toBe(nB.z);             // ④ chaque ligne
+  });
+
+  it("⑤ prüfen (lecture seule) : dit AVANT ce que la restauration changerait aux verrous, sans rien écrire", async () => {
+    const pruefen = (id) => alsAdmin(() => q("select public.wiederherstellung_pruefen($1) r", [id])).then((r) => r[0].r);
+    const abdruck = async () => (await q(`select md5(string_agg(t || ':' || n, ',' order by t)) h from (
+      select relname::text t, n_live_tup n from pg_stat_user_tables where schemaname = 'public') x`))[0].h
+      + JSON.stringify(await stand());
+    const vorher = await abdruck();
+    // monde actuel = photo B (2026-09 clos, 2026-10 freigegeben)
+    const a = await pruefen(fotoA);   // photo d'avant la clôture
+    expect(a).toEqual({ sicherung_id: fotoA, monate_wieder_offen: ["2026-09"], monate_neu_geschlossen: [],
+      freigaben_weg: [{ monat: "2026-10", mitarbeiter_ref: "t25-ma" }], freigaben_neu: [], bestaetigung_noetig: true });
+    const b = await pruefen(fotoB);   // la photo est l'état actuel : rien à confirmer
+    expect(b).toMatchObject({ monate_wieder_offen: [], monate_neu_geschlossen: [], freigaben_weg: [], freigaben_neu: [], bestaetigung_noetig: false });
+    // le sens inverse : monde rouvert (photo A restaurée), photo B → elle fermerait 2026-09 et remettrait la Freigabe
+    await wiederherstellen(fotoA);
+    const umgekehrt = await pruefen(fotoB);
+    expect(umgekehrt).toMatchObject({ monate_wieder_offen: [], monate_neu_geschlossen: ["2026-09"],
+      freigaben_weg: [], freigaben_neu: [{ monat: "2026-10", mitarbeiter_ref: "t25-ma" }], bestaetigung_noetig: true });
+    await wiederherstellen(fotoB);    // retour au monde B
+    expect(await abdruck()).toBe(vorher);
+    // lecture seule : deux appels ne changent rien
+    const h = await abdruck(); await pruefen(fotoA); await pruefen(fotoB);
+    expect(await abdruck()).toBe(h);
+    expect((await q("select provolatile v from pg_proc where proname = 'wiederherstellung_pruefen'"))[0].v).toBe("s");
+    // droits : anon refusé ; un compte sans config.write refusé ; photo sans tables refusée
+    await db.exec("begin"); await db.exec("set local role anon");
+    await expect(q("select public.wiederherstellung_pruefen($1)", [fotoA])).rejects.toThrow(/permission denied/);
+    await db.exec("rollback");
+    await db.exec("begin");
+    await q("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: "00000000-0000-4000-8000-00000000dead", role: "authenticated" })]);
+    await db.exec("set local role authenticated");
+    await expect(q("select public.wiederherstellung_pruefen($1)", [fotoA])).rejects.toThrow(/darf keine Tabellen/);
+    await db.exec("rollback");
+    await expect(alsAdmin(() => q("select public.wiederherstellung_pruefen(gen_random_uuid())"))).rejects.toThrow(/traegt keine Tabellen/);
   });
 });
