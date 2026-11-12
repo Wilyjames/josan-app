@@ -87,7 +87,8 @@ function messen() {
 }
 
 describe("Hotfix dark · surfaces claires et textes sous 4,5:1 en SOMBRE, écran par écran", () => {
-  for (const drole of ["chefin", "mitarbeiter"]) {
+  // RNF_PROFILE : liste de profils (défaut chefin ; mitarbeiter n'a pas de .side-nav, son menu n'est pas lu ici)
+  for (const drole of (process.env.RNF_PROFILE || "chefin").split(",")) {
     it(`profil ${drole}`, async () => {
       const page = await W.anmelden(drole, { width: 1280, height: 800 });
       await warten(3000);
