@@ -27,7 +27,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   erloesStufenJeBaustelle,
   // R3.3 : heures et Schichten non confirmées, lues sur la période affichée.
   einsatzKennzahlenJeBaustelle,
-} from "../wirtschaft.js";
+} from "../wirtschaft.js"; import { lohnPforteMarkiert } from "../firmenkosten.js";   // P038-1 : la porte de la paie marque ses Schichten
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
@@ -146,8 +146,8 @@ export default function WirtschaftCockpit({ ctx }) {
   // des indicateurs « pro Mitarbeiterstunde ».
   // R3.3 : les deux se comptent sur la PÉRIODE affichée — avant, `geld.all`
   // entier (1.000 € d'octobre / 100 h de toujours = 10 €/h au lieu de 100 €/h).
-  const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: geld.all, periode: ctx.periode, anker: ctx.anker }),
-    [geld.all, ctx.periode, ctx.anker]);
+  const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker, lohnZaehlt: geld.lohnNicht instanceof Set ? (e) => !geld.lohnNicht.has(e.id) : null }),   // P038-1 : la liste MARQUÉE par la porte de la paie · ba-07 F7 : + le juge de la paie, celui du Lohn affiché (union, train 33)
+    [geld, ctx.periode, ctx.anker]);
   const unbestBy = kennzahlen.unbestaetigt;
   const stundenBy = kennzahlen.stunden;
 
@@ -169,7 +169,7 @@ export default function WirtschaftCockpit({ ctx }) {
       // §B.1 : des heures pas encore bestätigt = un Lohn encore PROVISOIRE.
       if (unbestBy[k] > 0)
         f.push({ text: `${unbestBy[k]} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`,
-          gewicht: Math.min(6, unbestBy[k]) });
+          gewicht: Math.min(6, unbestBy[k]), lohnVorlaeufig: true, anzahl: unbestBy[k] });   // ba-07 F7 : jamais Grün sur un Lohn vorläufig
       // §B.2 : le carburant estimé n'est pas un coût prouvé.
       //
       // 03.09.2026 · K-1677 (vague de rejeu, R19) — CE COCKPIT ÉTAIT LE
@@ -415,7 +415,7 @@ export default function WirtschaftCockpit({ ctx }) {
                     <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{euro(r.erloesOffen)}</span>}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}>{euro(r.kosten)}</td>
                   <td data-lbl={tt("Ergebnis")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}</td>
-                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}</td>
+                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}</td>
                   <td className="r tnum" data-lbl={tt("Prognose")} title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
                     {r.prognose ? euro(r.prognose.ergebnis) : "—"}</td>
                   <td data-lbl={tt("Status")}><span className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}

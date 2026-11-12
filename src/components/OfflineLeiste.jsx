@@ -15,8 +15,8 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { rejeuRecul } from "../lib/rejeuRecul.js";   // LENTEUR 06.11 : le rejeu automatique recule quand le serveur ne répond plus
 import { C } from "../styles.js";
-import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden, beiseiteGelegteSchreibungen, beiseiteGesehen } from "../lib/storage.js";
-import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { dateiSichernUndBehalten, kollegenVersionBehalten, gestenMeldung, DATEI_FEHLER } from "../lib/ausstandDatei.js"; import { haltGrundSatz, haltZeile, haltGesten, schluesselText, kopierText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus   // H2-bis tour 8 · MA-1 : ausstandDatei statique (un seul mode) — hors ligne, le module doit être là
+import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden, beiseiteGelegteSchreibungen, beiseiteGesehen, ausstandServerBehalten } from "../lib/storage.js";
+import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { OfflineSensibel } from "./OfflineSensibel.jsx"; import { istSensibelGeparkt } from "../lib/offlineSensibel.js"; import { dateiSichernUndBehalten, kollegenVersionBehalten, gestenMeldung, DATEI_FEHLER } from "../lib/ausstandDatei.js"; import { haltGrundSatz, haltZeile, haltGesten, schluesselText, kopierText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus   // H2-bis tour 8 · MA-1 : ausstandDatei statique (un seul mode) — hors ligne, le module doit être là
 // 05.09.2026 · S33 bord (2) — la MÊME leçon que le n°166, un cran plus haut :
 // ce que la session précédente a laissé à moitié ne se rattrape que si
 // quelqu'un le rouvre. La file d'écritures a ce bandeau depuis le n°166 ; la
@@ -48,6 +48,9 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [online, setOnline] = useState(
     typeof navigator === "undefined" || navigator.onLine !== false);
   const [offen, setOffen] = useState(0);
+  // T-10 : la file est-elle restée en mémoire (quota plein) ? Relu à chaque nouveau compte, jamais au rendu.
+  const [nurSpeicher, setNurSpeicher] = useState(false);
+  useEffect(() => { try { setNurSpeicher(offen > 0 && ausstehendeSchreibungen().some((x) => x && x.nurImSpeicher)); } catch { setNurSpeicher(false); } }, [offen]);
   // n°404-suite : ce qu'une session morte a refusé attend un OK explicite —
   // le bandeau le compte à part et le dit (K-0169 : la saisie repartait seule).
   const [wartend, setWartend] = useState(0); const [gruende, setGruende] = useState([]);
@@ -401,9 +404,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       <span className="off-punkt" />
       <b>{online ? tt("Wieder online") : tt("Kein Netz")}</b>
       <span>
-        {autoOffen
-          ? `${autoOffen} ${autoOffen === 1 ? tt("Änderung wartet") : tt("Änderungen warten")} — ${tt("nichts geht verloren, sie werden automatisch gesendet.")}`
-          : tt("Deine Eingaben werden gespeichert und später gesendet.")}
+        {wartetText(autoOffen, nurSpeicher)}
       </span>{ohneAuto > 0 && <span className="off-alt" data-testid="offline-nicht-auto">{ohneAuto} {ohneAuto === 1 ? tt("Eingabe konnte nicht gesendet werden") : tt("Eingaben konnten nicht gesendet werden")}. {tt("Automatisch wird es nicht mehr versucht.")}</span>}
       {/* ============================================================
           05.09.2026 · S85 — LE BANDEAU DISAIT L'ÉCRITURE, JAMAIS LA LECTURE.
@@ -438,12 +439,12 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
         </span>))}
       {halt.map((x) => { const z = haltZeile(x); const g = haltGesten(x); return (
         <span key={x.key} className="off-halt">
-          <span title={z.roh}>{z.was}</span>{" "}
+          <span title={z.roh}>{z.was}</span>{" "}{istSensibelGeparkt(x) && <OfflineSensibel eintrag={x} />}
           {g.zuGross && <span>{tt("zu groß, um die Kollegen-Version zu sichern")}</span>}{" "}
           {online && wartend > 0 && g.senden &&
             <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
               onClick={() => { einzeln.current = x.key; bestaetigen().finally(() => { einzeln.current = null; }); }}>
-              {busy ? tt("Wird gesendet …") : tt("Prüfen & senden")}</button>}
+              {busy ? tt("Wird gesendet …") : istSensibelGeparkt(x) ? tt("Meine Eingabe senden") : tt("Prüfen & senden")}</button>}{online && wartend > 0 && istSensibelGeparkt(x) && <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { if (ausstandServerBehalten(x.key)) bestaetigen(); }}>{tt("Gespeicherten Wert behalten")}</button>}   {/* LOT G 1 (11.11.2026) : champ sensible changé des deux côtés — la personne choisit, rien ne part seul */}
           {g.datei &&
             <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
               onClick={() => { setMeldung(""); zuGrossGeste(x.key, "datei").catch(() => setMeldung(tt(DATEI_FEHLER))); }}>
@@ -460,4 +461,15 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       {meldung && <span className="off-wartend" role="status">{meldung}</span>}
     </div>
   );
+}
+
+// M1.ba-10 (11.11.2026) · T-10 (M2.audit-transverse ; AUDIT-BUSINESS 35 #6) : quand la file n'a pas pu aller
+// sur le disque (quota plein), lib/storage.js marque chaque entrée `nurImSpeicher` — un rechargement l'effacerait.
+// Le bandeau ne promet alors plus « nichts geht verloren » : il dit de ne pas recharger.
+export function wartetText(n, nurImSpeicher) {
+  if (!n) return tt("Deine Eingaben werden gespeichert und später gesendet.");
+  const kopf = `${n} ${n === 1 ? tt("Änderung wartet") : tt("Änderungen warten")}`;
+  return nurImSpeicher
+    ? `${kopf} — ${tt("nur in diesem Fenster gespeichert: bitte nicht neu laden, bis das Netz zurück ist.")}`
+    : `${kopf} — ${tt("nichts geht verloren, sie werden automatisch gesendet.")}`;
 }
