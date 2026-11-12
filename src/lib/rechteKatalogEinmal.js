@@ -6,7 +6,10 @@ export const RECHTE_KATALOG_SPALTEN = "recht, art, gruppe, label, erklaerung, st
 export function rechteKatalogEinmal(sb) {
   if (!sb || typeof sb.from !== "function") return sb;
   let kat = null;
-  const einmal = () => kat || (kat = Promise.resolve(sb.from("rechte_katalog").select(RECHTE_KATALOG_SPALTEN)));
-  const tabelle = (t) => (t === "rechte_katalog" ? { select: einmal } : sb.from(t));
-  return { from: tabelle };
+  const einmal = () => kat || (kat = Promise.resolve(sb.from("rechte_katalog").select(RECHTE_KATALOG_SPALTEN))
+    .then((r) => { if (!r || r.error) kat = null; return r; }, (e) => { kat = null; throw e; }));
+  return new Proxy(sb, { get(z, k) {
+    if (k === "from") return (t) => (t === "rechte_katalog" ? { select: einmal } : z.from(t));
+    const v = Reflect.get(z, k); return typeof v === "function" ? v.bind(z) : v;
+  } });
 }
