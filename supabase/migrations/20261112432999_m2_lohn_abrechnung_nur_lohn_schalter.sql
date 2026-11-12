@@ -16,18 +16,19 @@
 --
 -- RÈGLE (interrupteur AN, session d'un compte : claims présents, rôle ≠
 -- service_role, compte SANS public.hat_recht('sonder.zeit_abrechnen')) :
--- une entrée art = "abrechnung" NOUVELLE ou MODIFIÉE (reprise comprise :
--- `zurueckgenommen` change l'entrée) dans le tableau `korrekturen` d'un
--- Zeitbefund est refusée. SQLSTATE 42501,
+-- une entrée art = "abrechnung" NOUVELLE, MODIFIÉE (reprise comprise :
+-- `zurueckgenommen` change l'entrée) ou RETIRÉE (demande M2 21:40Z : retirer
+-- une décision de paie sans droit fait le même mal que l'écrire) dans le
+-- tableau `korrekturen` d'un Zeitbefund est refusée. SQLSTATE 42501,
 --   « Nur Lohnbuchhaltung, Geschäftsführung und Administrator rechnen Stunden ab »
 -- (mot pour mot ABRECHNUNG_FALSCHE_ROLLE du client).
 -- Jugement par Zeitbefund (clé de la carte) : une entrée de décompte du
 -- nouveau document qui n'existe pas, À L'IDENTIQUE, parmi les entrées de
 -- décompte du même Zeitbefund dans l'ancien document est « nouvelle ou
--- modifiée ». Tout le reste passe : les notes (art ≠ abrechnung), les autres
--- champs du Zeitbefund, les décomptes inchangés (l'écran réécrit la carte
--- ENTIÈRE ; seule la différence est jugée). Un décompte RETIRÉ n'est pas jugé
--- ici (hors périmètre de la fiche, déclaré).
+-- modifiée » ; une entrée de l'ancien absente, à l'identique, du nouveau est
+-- « retirée » (Zeitbefund entier retiré compris). Tout le reste passe : les
+-- notes (art ≠ abrechnung), les autres champs du Zeitbefund, les décomptes
+-- inchangés (l'écran réécrit la carte ENTIÈRE ; seule la différence est jugée).
 --
 -- LE DROIT : celui de la prod, sans le trancher. sonder.zeit_abrechnen est
 -- porté en prod par administrator, geschaeftsfuehrung, lohn ET teamleiter.
@@ -42,7 +43,7 @@
 -- REJOUABLE : create or replace ; drop trigger if exists.
 -- FICHE : docs/schalter/lohn-abrechnung-nur-lohn.md
 -- BANC  : src/__tests__/m2-s-paie/lohn-05-abrechnung-nur-lohn-pglite.test.js
--- ROLLBACK : drop trigger if exists trg_17_zb_abrechnung_nur_lohn on public.app_state ;
+-- ROLLBACK : drop trigger if exists trg_19z_zb_abrechnung_nur_lohn on public.app_state ;
 --   select public.dokumente_probe_wachen_angleichen() ;
 --   drop function if exists public.zeitbefund_abrechnung_nur_lohn_garde() ;
 --   drop function if exists public.zeitbefund_abrechnung_eintraege(jsonb) ;
@@ -104,18 +105,24 @@ begin
                   else (select s.value::jsonb from public.app_state s where s.key = new.key) end;
   exception when others then return new;   -- illisible : les autres gardes en jugent
   end;
-  if coalesce(jsonb_typeof(v_neu), '') <> 'object' then return new; end if;
+  if coalesce(jsonb_typeof(v_neu), '') <> 'object' then v_neu := '{}'::jsonb; end if;
   if coalesce(jsonb_typeof(v_alt), '') <> 'object' then v_alt := '{}'::jsonb; end if;
   for r in
-    select n.key k, n.value zb
+    select coalesce(n.key, a.key) k, n.value zb_neu, a.value zb_alt
       from jsonb_each(v_neu) n
-     where n.value is distinct from (v_alt -> n.key)
+      full join jsonb_each(v_alt) a on a.key = n.key
+     where n.value is distinct from a.value
   loop
-    if exists (
+    if exists (   -- nouvelle ou modifiée
       select 1
-        from public.zeitbefund_abrechnung_eintraege(r.zb) e(v)
-       where not exists (select 1 from public.zeitbefund_abrechnung_eintraege(v_alt -> r.k) a(v)
+        from public.zeitbefund_abrechnung_eintraege(r.zb_neu) e(v)
+       where not exists (select 1 from public.zeitbefund_abrechnung_eintraege(r.zb_alt) a(v)
                           where a.v = e.v)
+    ) or exists (   -- retirée
+      select 1
+        from public.zeitbefund_abrechnung_eintraege(r.zb_alt) a(v)
+       where not exists (select 1 from public.zeitbefund_abrechnung_eintraege(r.zb_neu) e(v)
+                          where e.v = a.v)
     ) then
       raise exception 'Nur Lohnbuchhaltung, Geschäftsführung und Administrator rechnen Stunden ab'
         using errcode = '42501',
@@ -127,8 +134,8 @@ end;
 $$;
 revoke all on function public.zeitbefund_abrechnung_nur_lohn_garde() from public, anon, authenticated;
 
-drop trigger if exists trg_17_zb_abrechnung_nur_lohn on public.app_state;
-create trigger trg_17_zb_abrechnung_nur_lohn
+drop trigger if exists trg_19z_zb_abrechnung_nur_lohn on public.app_state;
+create trigger trg_19z_zb_abrechnung_nur_lohn
   before insert or update on public.app_state
   for each row when (new.key in ('state:zeitbefunde', 'demo:state:zeitbefunde'))
   execute function public.zeitbefund_abrechnung_nur_lohn_garde();

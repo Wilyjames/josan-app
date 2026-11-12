@@ -6,7 +6,7 @@
 //  + compte désactivé + compte sans profil + anon. DONNÉES INVENTÉES.
 //  ① le banc de ba-17 sous AN : Lohn écrit ; l'Einsatzleitung est refusée (42501), rien n'est gardé.
 //  ② sous AUS : pour chaque profil et chaque geste, MÊME code et MÊME valeur que la base SANS la migration.
-//  ③ sous AN : chaque profil × geste rend la même chose que sous AUS, SAUF un décompte nouveau ou modifié
+//  ③ sous AN : chaque profil × geste rend la même chose que sous AUS, SAUF un décompte nouveau, modifié ou retiré
 //     écrit sans sonder.zeit_abrechnen, qui rend 42501 et ne laisse rien.
 //  ④ Teamleiter : la garde suit le droit tel qu'il est en prod (À TRANCHER par le propriétaire, fiche).
 //  ⑤ anon → 42501 sur les fonctions neuves.
@@ -34,10 +34,13 @@ const GESTE = {
   stunden_neben_alt_ab: mit({ "zb-2": { ...BASIS["zb-2"], stunden: 9 } }),
   zb_neu_ohne_ab: mit({ "zb-3": { ma: "anna-a", tag: "2026-11-04", stunden: 7, korrekturen: [] } }),
   zb_neu_mit_ab: mit({ "zb-3": { ma: "anna-a", tag: "2026-11-04", stunden: 7, korrekturen: [NEU_AB] } }),
+  abrechnung_entfernt: mit({ "zb-2": { ...BASIS["zb-2"], korrekturen: [NOTIZ] } }),
+  zb_mit_ab_entfernt: { "zb-1": BASIS["zb-1"] },
+  notiz_entfernt_ab_bleibt: mit({ "zb-2": { ...BASIS["zb-2"], korrekturen: [ALT_AB] } }),
   alt_ab_umsortiert: mit({ "zb-2": { ...BASIS["zb-2"], korrekturen: [{ ...ALT_AB }, NOTIZ].reverse() } }),
 };
-/** Gestes qui apportent un décompte NOUVEAU ou MODIFIÉ (ceux que la garde juge). */
-const GEJUDGT = new Set(["abrechnung_neu", "abrechnung_geaendert", "abrechnung_zurueck", "zb_neu_mit_ab"]);
+/** Gestes qui apportent un décompte NOUVEAU, MODIFIÉ ou RETIRÉ (ceux que la garde juge). */
+const GEJUDGT = new Set(["abrechnung_neu", "abrechnung_geaendert", "abrechnung_zurueck", "zb_neu_mit_ab", "abrechnung_entfernt", "zb_mit_ab_entfernt"]);
 const PROFILE = [...Object.keys(KONTEN), "anon"];
 const WEGE = ["part", "tabelle"];
 
@@ -114,6 +117,22 @@ describe("FAUTE-lohn-05 · ① le banc de ba-17, interrupteur AN", () => {
         .rejects.toThrow("Nur Lohnbuchhaltung, Geschäftsführung und Administrator rechnen Stunden ab");
     } finally { await db.exec("rollback"); }
   }, 60000);
+  it("Einsatzleitung : RETIRER un décompte (ou le Zeitbefund qui le porte) → 42501, le décompte reste", async () => {
+    // Le Zeitbefund ENTIER retiré : déjà refusé aujourd'hui (P0001, trg_19_app_state_listen_wache), la garde
+    // passe après lui et ne change pas ce code (③). Le cas fautif est le retrait de l'entrée seule.
+    for (const g of ["abrechnung_entfernt"]) {
+      const aus = await geste(db, "einsatzleiter", "part", GESTE[g], null);
+      expect({ g, aus: aus.code, reste: abrechnungen(aus.wert, "zb-2").length }).toEqual({ g, aus: "ok", reste: 0 });   // aujourd'hui (AUS) : la décision de paie disparaît
+      const r = await geste(db, "einsatzleiter", "part", GESTE[g], "an");
+      expect(r.code).toBe("42501");
+      expect(abrechnungen(r.wert, "zb-2")).toEqual([ALT_AB]);
+    }
+  }, 60000);
+  it("Einsatzleitung : retirer une NOTE à côté d'un décompte inchangé passe", async () => {
+    const r = await geste(db, "einsatzleiter", "part", GESTE.notiz_entfernt_ab_bleibt, "an");
+    expect(r.code).toBe("ok");
+    expect(r.wert["zb-2"].korrekturen).toEqual([ALT_AB]);
+  }, 60000);
   it("Einsatzleitung : sa NOTE (art ≠ abrechnung) passe toujours, aucun refus global", async () => {
     const r = await geste(db, "einsatzleiter", "part", GESTE.notiz_neu, "an");
     expect(r.code).toBe("ok");
@@ -160,13 +179,13 @@ describe("FAUTE-lohn-05 · ② AUS = la base sans la migration, profil × geste 
         const b = await geste(db, name, weg, doc, schalter);
         if (JSON.stringify(a) !== JSON.stringify(b)) ecarts.push(`${name}/${weg}/${g} : base ${a.code} ≠ ${b.code}`);
       }
-      expect(ecarts).toEqual([]);
+      expect(ecarts.join("\n")).toBe("");
     }, 600000);
   }
 });
 
 describe("FAUTE-lohn-05 · ③ AN : seul le décompte sans droit change", () => {
-  it("chaque profil × geste × chemin : comme AUS, sauf décompte nouveau/modifié sans sonder.zeit_abrechnen → 42501 et rien d'écrit", async () => {
+  it("chaque profil × geste × chemin : comme AUS, sauf décompte nouveau/modifié/retiré sans sonder.zeit_abrechnen → 42501 et rien d'écrit", async () => {
     const ecarts = [];
     const bilan = {};
     for (const name of PROFILE) {
@@ -174,17 +193,19 @@ describe("FAUTE-lohn-05 · ③ AN : seul le décompte sans droit change", () => 
       for (const weg of WEGE) for (const [g, doc] of Object.entries(GESTE)) {
         const aus = await geste(db, name, weg, doc, null);
         const an = await geste(db, name, weg, doc, "an");
-        const sollRefus = !recht && GEJUDGT.has(g) && aus.code === "ok";
+        const sollRefus = !recht && GEJUDGT.has(g) && aus.code === "ok"
+          && JSON.stringify(abrechnungen(aus.wert, "zb-1").concat(abrechnungen(aus.wert, "zb-2"), abrechnungen(aus.wert, "zb-3")))
+             !== JSON.stringify(abrechnungen(BASIS, "zb-1").concat(abrechnungen(BASIS, "zb-2")));
         if (sollRefus) {
           if (an.code !== "42501" || JSON.stringify(an.wert) !== JSON.stringify(BASIS)) ecarts.push(`${name}/${weg}/${g} : attendu 42501 sans écriture, obtenu ${an.code}`);
           bilan[name] = (bilan[name] || 0) + 1;
         } else if (JSON.stringify(an) !== JSON.stringify(aus)) ecarts.push(`${name}/${weg}/${g} : AUS ${aus.code} ≠ AN ${an.code}`);
       }
     }
-    expect(ecarts).toEqual([]);
+    expect(ecarts.join("\n")).toBe("");
     // Bilan exact (droits de prod) : seuls l'Einsatzleitung et le LN-Management décomptaient sans le droit,
-    // par la part (4 gestes jugés chacun) ; la table leur est déjà fermée.
-    expect(bilan).toEqual({ einsatzleiter: 4, lnb: 4 });
+    // par la part (5 gestes jugés chacun ; le Zeitbefund entier retiré est déjà refusé, P0001) ; la table leur est déjà fermée.
+    expect(bilan).toEqual({ einsatzleiter: 5, lnb: 5 });
     // Le geste fautif de ba-17 est bien atteint : l'Einsatzleitung avait un décompte accepté sous AUS.
     expect(bilan.einsatzleiter).toBeGreaterThan(0);
     // Les profils qui portent le droit en prod ne perdent rien.
@@ -193,7 +214,7 @@ describe("FAUTE-lohn-05 · ③ AN : seul le décompte sans droit change", () => 
 
   it("Lohn-Manager : écrit, modifie et reprend toujours son décompte, par la part et par la table", async () => {
     for (const weg of WEGE) for (const g of GEJUDGT) {
-      const r = await geste(db, "lohn", weg, GESTE[g], "an");
+      const r = await geste(db, "lohn", weg, GESTE[g], "an");   // écrire, modifier, reprendre, retirer
       const aus = await geste(db, "lohn", weg, GESTE[g], null);
       expect({ weg, g, code: r.code }).toEqual({ weg, g, code: aus.code });
       expect(r.wert).toEqual(aus.wert);
