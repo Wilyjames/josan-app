@@ -1,6 +1,6 @@
 # Audit CSS 1111 — profil **Mitarbeiter** (code sonde `ma`) — RÉSUMÉ
 
-Base d'audit : worktree local **e5cf6541b9** (= prod @8ccb1e3112 + têtes livrées W1…W7, has-invalidation,
+Base d'audit : worktree local **e5cf6541b9 + `PATCH-App.jsx` (arbre)** (= prod @8ccb1e3112 + têtes livrées W1…W7, has-invalidation,
 ma-gold + `PATCH-App.jsx-has-invalidation.diff` dans l'arbre). Mesure seule, local (vite DEV + Chromium,
 réseau coupé hors 127.0.0.1). Données brutes : `ma.json`.
 
@@ -99,12 +99,16 @@ hell et dunkel — 32 à 65 feuilles de texte par écran, hauteurs de contenu 64
 Il n'y a que **4 défauts distincts** sur tout le profil (moins que les 15 demandés : il n'y en a pas plus).
 Chacun touche les **24** cases où le critère tourne, soit les 6 écrans × 2 thèmes × 2 passes.
 
-| # | critère | sélecteur | pire mesure | cases | porteur probable | état |
-|---|---|---|---|---|---|---|
-| 1 | `var-non-definie` | `--st-err` | sans repli, dans `.macontent:not([data-ma-tab="heute"]):not([data-ma-tab="plan"]) .cak-ic.ton-kraftstoff` | 24 | `src/styles/maPremium.js:126` (classe `cak-ic` : `modules/chat/components/MaChatSchichten.jsx`, `MaEinreichen.jsx`) | **corrigé par `m3/css-styles-1111` (non fondu)** |
-| 2 | `var-non-definie` | `--slate` | sans repli, dans `.fuss-fremd` | 24 | `src/styles.js` (**fichier unique, compte A**) | **corrigé par `m3/css-styles-1111` (non fondu)** |
-| 3 | `var-non-definie` | `--t-basis` | sans repli, dans `.ze-abr-vor b, .ze-abr-end b` | 24 | `src/styles.js` (**fichier unique, compte A**) | **corrigé par `m3/css-styles-1111` (non fondu)** |
-| 4 | `var-non-definie` | `--line-soft` | sans repli, dans `.vb-kopf:hover` | 24 | `src/styles.js:18249` | **corrigé par `m3/css-styles-1111` (non fondu)** |
+Aucune photo n'a encore confirmé l'un de ces quatre défauts : ils sont tous **À VÉRIFIER à l'œil**.
+Le porteur et la définition des variables sont lus **dans l'arbre mesuré** (`--racine`), pas dans la branche
+de rapport.
+
+| # | critère | sélecteur | pire mesure | cases | porteur probable | à l'œil | état du correctif |
+|---|---|---|---|---|---|---|---|
+| 1 | `var-non-definie` | `--st-err` | sans repli, dans `.macontent:not([data-ma-tab="heute"]):not([data-ma-tab="plan"]) .cak-ic.ton-kraftstoff` | 24 | `src/styles/maPremium.js:126` (classe `cak-ic` : `modules/chat/components/MaChatSchichten.jsx`, `MaEinreichen.jsx`) | **À VÉRIFIER** | corrigé par `m3/css-styles-1111` (non fondu) |
+| 2 | `var-non-definie` | `--slate` | sans repli, dans `.fuss-fremd` | 24 | `src/styles.js` (**fichier unique, compte A**) | **À VÉRIFIER** | corrigé par `m3/css-styles-1111` (non fondu) |
+| 3 | `var-non-definie` | `--t-basis` | sans repli, dans `.ze-abr-vor b, .ze-abr-end b` | 24 | `src/styles.js` (**fichier unique, compte A**) | **À VÉRIFIER** | corrigé par `m3/css-styles-1111` (non fondu) |
+| 4 | `var-non-definie` | `--line-soft` | sans repli, dans `.vb-kopf:hover` | 24 | `src/styles.js:18249` | **À VÉRIFIER** | corrigé par `m3/css-styles-1111` (non fondu) |
 
 Les quatre sont confirmés à la source : `git grep -E "\-\-<nom>\s*:" -- src index.html` ne rend **rien**,
 et aucun `var(--x, repli)` — la déclaration tombe donc, et la couleur revient à l'héritage ou à l'initial.
@@ -114,7 +118,16 @@ seuls nœuds de l'écran. Les n° 2, 3 et 4 (`.fuss-fremd`, `.ze-abr-*`, `.vb-ko
 écrans** — elles pèsent sur l'app, pas sur ce que voit le Mitarbeiter. Le **n° 1 est le seul qui vise
 vraiment le profil** : son sélecteur commence par `.macontent[data-ma-tab]`, c'est-à-dire le contenu du
 Mitarbeiter, pour l'icône « Kraftstoff » des cartes de demande sur tous ses écrans sauf `heute` et `plan`.
-Vérification à l'œil du n° 1 (couleur réellement peinte de `.cak-ic.ton-kraftstoff`) : **à faire au feu vert**.
+Vérification à l'œil du n° 1 (couleur réellement peinte de `.cak-ic.ton-kraftstoff`) : **À VÉRIFIER**, au feu vert.
+
+### Masquage — contrôle fait
+
+Aucun nom de la démo (`src/lib/demoData.js`, 39 formes extraites : collègues, lieux, fichiers) n'apparaît
+dans `ma.json`, dans ce résumé, dans le RAPPORT, ni même dans les `.jsonl` bruts — **0 occurrence**,
+vérifié par `grep -F -f` sur toutes les formes à la fois. C'est attendu : les seuls défauts retenus sont des
+`var-non-definie`, dont la mesure ne porte que des sélecteurs CSS, jamais du texte de page. Le masquage
+restera à faire sur les modales, qui, elles, relèveront du texte (`tank⧉kraftstoff-konto`,
+`chat⧉antrag-detail`, pile Vorschuss).
 
 ### Où en est le correctif (vérifié à la source, pas repris de confiance)
 
@@ -140,8 +153,10 @@ Deux précisions que la correction ne couvre pas :
 
 ## 5. Faux positifs relevés
 
-- **Aucun faux positif dans `ma.json`** à ce stade : les seuls défauts retenus sont les 4 variables
-  ci-dessus, chacune vérifiée à la source (aucune définition, aucun repli).
+- **Aucun faux positif prouvé dans `ma.json`** à ce stade — et aucun défaut confirmé à l'œil non plus :
+  les 4 variables sont vérifiées **à la source** (aucune définition hors tests, aucun repli, dans l'arbre
+  mesuré), mais **aucune photo** ne les confirme encore. Elles restent donc **À VÉRIFIER à l'œil**, et ce
+  mot ne sera retiré qu'une fois la photo prise.
 - Les 5 autres variables que la sonde avait relevées en brut — `--wallc`, `--text`, `--menue-oben`, `--tc`,
   `--dg-soft` — **sont définies** dans `src` : `audit-json.mjs` les écarte déjà. Elles ne sont pas des défauts.
 - **Faux positif d'un de mes outils, pas de la sonde** (noté pour la suite) : mon pilote de découverte

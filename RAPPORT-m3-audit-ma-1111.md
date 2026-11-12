@@ -106,9 +106,11 @@ const page = await ctx.newPage();
 ```
 
 Outils repris ensuite à **@35a774b863**, puis `sonde.mjs` à **@d9c838bf1a** (compteurs d'onglets, libellés
-en double numérotés) et `audit-json.mjs` à **@a403f1e598** (le `git grep` de `definiert()` et du porteur
-exclut désormais `__tests__` et `*.test.js(x)` — biais que j'avais signalé ; la sortie est régénérée avec,
-et le compte ne bouge pas) (`abri.mjs`, `sonde.mjs`, `foto.mjs`, `explore.mjs`, `messen.js`,
+en double numérotés) et `audit-json.mjs` à **@647bc3367a** (il exclut `__tests__` et
+`*.test.js(x)` du `git grep` — biais que j'avais signalé — et prend `--racine <worktree d'audit>`, si bien
+que la tête, le porteur et les variables définies sont lus dans l'**arbre mesuré**, pas dans la branche de
+rapport ; `ma.json` porte désormais `base: "e5cf6541b9 + PATCH-App.jsx (arbre)"`. Régénéré avec : le compte
+ne bouge pas, 4 variables, 96 occurrences sur 24 cases) (`abri.mjs`, `sonde.mjs`, `foto.mjs`, `explore.mjs`, `messen.js`,
 `audit-json.mjs`) : la sonde partagée y nomme désormais la case `<écran>⧉menu-tete` quand un clic sur un
 onglet MA ne change pas `.macontent[data-ma-tab]` (`sonde.mjs` l. 82-97) — c'est le constat ci-dessous,
 corrigé par M3.chef-css. `abri.mjs` est identique à celui déjà en place. Les trois pilotes passent `node --check`.
@@ -177,6 +179,11 @@ Le détecteur est **déjà corrigé** dans le pilote (diff ci-dessus).
 **En attente du feu vert navigateur** (garde d'A.chef-lib + feu vert de M3.chef-css). Aucun navigateur,
 aucun vite, aucun vitest, aucun build lancé depuis 06:29Z — `ps` vide, vérifié.
 
+**Masquage contrôlé** : aucune des 39 formes de `src/lib/demoData.js` (collègues, lieux, fichiers)
+n'apparaît dans `ma.json`, le résumé, le RAPPORT ni les `.jsonl` bruts — 0 occurrence, `grep -F -f` sur
+toutes les formes. Attendu : les seuls défauts retenus sont des `var-non-definie`, qui ne portent que des
+sélecteurs CSS. Le masquage sera à faire sur les modales, qui relèveront du texte de page.
+
 Fait et poussé : base d'audit, sonde complète (140/140, 0 erreur, 0 manquante), `docs/audit-css-1111/ma.json`,
 `docs/audit-css-1111/ma-RESUME.md`, repérage des 10 modales, contrôle à l'œil des 7 écrans, les trois pilotes.
 
@@ -190,7 +197,8 @@ Au feu vert, dans cet ordre :
 2. rejouer les cases en erreur par `--views` jusqu'à 0 erreur et 0 manquante ;
 3. vérifier à l'œil `--st-err` sur `.cak-ic.ton-kraftstoff` (couleur réellement peinte) ;
 4. agréger **`ma-ecrans.jsonl`** (le premier balayage SANS les lignes `view="profil"`, déjà filtré) **et**
-   `ma-2.jsonl` : `audit-json.mjs ma docs/audit-css-1111/ma.json $S/ma-ecrans.jsonl $S/ma-2.jsonl` ;
-5. compléter `ma-RESUME.md` (couverture et défauts, modales comprises) ;
+   `ma-2.jsonl` : `audit-json.mjs --racine $S/audit ma docs/audit-css-1111/ma.json $S/ma-ecrans.jsonl $S/ma-2.jsonl` ;
+5. compléter `ma-RESUME.md` (couverture et défauts, modales comprises) ; retirer le mot « À VÉRIFIER »
+   d'un défaut seulement une fois sa photo prise ;
 6. RENDU à M3.chef-css (session + bus) : branche, tête, base `e5cf6541b9`, couverture en chiffres nus,
    défauts par critère, écrans/onglets/modales comptés, durée, « dont WebSocket : 0 », aucun diff de sonde.
