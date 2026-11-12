@@ -985,6 +985,12 @@
       "koerper:chat_nach_abschluss_garde()",
       "trigger:app_state.trg_15c_chat_nach_abschluss",
       "trigger:dokumente_wache_probe.probe_trg_15c_chat_nach_abschluss"
+    ],
+    "20261112418500": [
+      "funktion:app_state_sakrakanal_zurueck_nur_autor()",
+      "koerper:app_state_sakrakanal_zurueck_nur_autor()",
+      "trigger:app_state.trg_17_sakrakanal_zurueck_nur_autor",
+      "trigger:dokumente_wache_probe.probe_trg_17_sakrakanal_zurueck_nur_autor"
     ]
   },
   "jamais": {
