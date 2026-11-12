@@ -378,7 +378,7 @@ import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendB
 import { maPasst } from "../lib/maSuche.js"; // 25.10 (Wilfrid) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
-import NotificationBell from "../modules/notifications/components/NotificationBell.jsx"; import PushOptIn from "../modules/notifications/components/PushOptIn.jsx"; import NotifyAbweisung from "../modules/notifications/components/NotifyAbweisung.jsx";
+import NotificationBell from "../modules/notifications/components/NotificationBell.jsx"; import PushOptIn from "../modules/notifications/components/PushOptIn.jsx"; import NotifyAbweisung from "../modules/notifications/components/NotifyAbweisung.jsx";   import GeraeteBerechtigungen from "../modules/geraet/GeraeteBerechtigungen.jsx";   /* Wortlaut 460 (12.11, M2.reste-non-fait) : AUS geraet:berechtigungen = rend null */
 // W5 (30.09.2026, clause 241 ①) : `zuweisungIstNeuAufDerZelle` n'est plus
 // importée ici. Elle répondait « le destinataire a-t-il changé ? » en balayant
 // les deux colonnes — `empfaengerWechsel` répond à la MÊME question, mais par
@@ -18034,7 +18034,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         tout profil actif) ; rien en démo, qui n'a pas de serveur. */}
     {!demoOn&&<Sec n="🔔" t={tt("BENACHRICHTIGUNGEN")} anker="konto.benachrichtigungen" rf="rf-verwaltung-konto-benachrichtigungen"
       sub={tt("Benachrichtigungen auf diesem Gerät, auch wenn die App geschlossen ist.")}>
-      <PushOptIn toast={toast}/></Sec>}
+      <PushOptIn toast={toast}/><GeraeteBerechtigungen/></Sec>}
     {/* 12.09.2026 : « seul l'admin master ». Pas `isAdmin`, qui vaut aussi
         pour la Geschaeftsfuehrerin et sert ailleurs aux roles et aux acces :
         Wilfrid a nomme le profil, et lui seul pose ce que tout le monde
@@ -21851,7 +21851,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
       <div className="hint" style={{marginTop:8}}>{tt("✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!")}</div></Sec>
     {!viewAs&&<Sec n="🔔" t={tt("BENACHRICHTIGUNGEN")} anker="ma-profil.benachrichtigungen"
       sub={tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")}>
-      <PushOptIn toast={toast}/></Sec>}
+      <PushOptIn toast={toast}/><GeraeteBerechtigungen/></Sec>}
     {!viewAs&&typeof onProfilwahl==="function"&&<Sec n="🔀" t={tt("Profil wechseln")} anker="ma-profil.profilwahl"
       sub={tt("Dein Konto hat auch ein Dispositions-Profil.")}>
       <button className="btn-ghost" style={{width:"auto"}} data-anker="ma-profilwahl" onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button></Sec>}{!viewAs&&typeof onTutorial==="function"&&<Sec n="🎓" t={tt("Ersteinrichtung")} anker="ma-profil.tutorial" sub={tt("Die erste Anmeldung Schritt für Schritt, im Tutorial.")}><button className="btn-ghost" style={{width:"auto"}} data-anker="ma-profil-tutorial" onClick={onTutorial}>🎓 {tt("Ersteinrichtung ansehen")}</button></Sec>}
