@@ -287,7 +287,7 @@ export default function PlanungsPanel({
   const relaisSchicken = async (g) => {
     if (!ein || !ein.relais || laeuftRelais) return;
     const { frage, fakten } = relaisFrage(g, wochenTag);
-    const v = relaisVorschlagen(null, { profil: ein.relais.profil, refus: { code: "kein_recht" }, ansicht: g.ansicht, frage, fakten });
+    const v = relaisVorschlagen(null, { profil: ein.relais.profil, konto: ein.relais.kontoId, refus: { code: "kein_recht" }, ansicht: g.ansicht, frage, fakten });   // 477-7.3 : la réponse au compte qui demande (L-REFUS-8)
     if (!v || !v.meldung) { setRelaisStand((s0) => ({ ...s0, [g.wer]: { ok: false, text: tt(v ? v.text : "Niemand kann das übernehmen.") } })); return; }
     setLaeuftRelais(true);
     try {
