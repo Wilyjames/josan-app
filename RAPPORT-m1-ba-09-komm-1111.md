@@ -117,6 +117,8 @@ Scripts : `docs/BA09-KOMM-1111/t1.mjs`, `t2.mjs`, `t3.mjs`, `t6.mjs` (banc PGlit
 
 Aucun geste BLOQUÉ : rien à router en BLOQUANT TERRAIN. 0 erreur console côté Dispo/Lohn/GF/Verwaltung sur ces gestes.
 
-## POINT D'ARRÊT
-Liste de M1 1→6 faite ; point 3 livré derrière e23 AUS (revue A.mig). Liste terrain 00:13Z : 1, 2, 3, 6 MARCHE ; 4 et 5 déjà MARCHE.
-Reste : collision de deux Dispo sur le même fil ; push téléphone verrouillé (hors banc) ; e19, e23 et les deux interrupteurs AUS à basculer par A après preuve.
+## POINT D'ARRÊT (fini, 12.11.2026 ~01:00Z)
+Liste de M1 1→6 faite ; point 3 livré derrière e23 AUS — revue A.mig en attente, aucune demande reçue. Liste terrain 00:13Z : 1, 2, 3, 6 MARCHE ; 4 et 5 déjà MARCHE.
+Ouvert chez d'autres : G7b → V-19 de M1.ba-01 (modules prêts, reste la ligne App.jsx BA01-APP-1 chez A.u-app1) ; G10c → A.hotfix-team-rubriken (MaFaden.jsx:63) ;
+sceau mort ln kanalRepository.senden#kontrolle → A (gate-sweep). Interrupteurs AUS à basculer par A après preuve : e19, e23, komm:tl_ohne_dispo_faden, antraege:vorschuss_storno_gleicher_monat.
+Non jouable au banc : collision de deux Dispo sur le même fil ; push téléphone verrouillé ; lien wa.me.
