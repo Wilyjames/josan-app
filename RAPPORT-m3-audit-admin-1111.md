@@ -295,8 +295,9 @@ Essayé hors navigateur sur un JSON fabriqué : la porte refuse avant masquage e
 restes (noms, moitiés de noms, civilité, e-mail, téléphone, texte de paie en clair), et la franchit
 après, les sélecteurs et les chiffres intacts.
 
-> Le chef annonce un masqueur commun AVEC PORTE, de M3.audit-gf. Dès qu'il est versé, je le prends
-> à sa place : les miens ne sont là que pour ne pas rester sans garde en attendant.
+> Le chef m'a demandé de verser la porte pour en faire l'outil commun : les trois fichiers sont donc
+> sur cette branche, `scripts/m3-css/{noms.mjs,masquer.mjs,porte.mjs}`. C'est la SEULE entorse à la
+> règle « cette branche ne porte que le JSON, le résumé et ce rapport », et elle est sur sa demande.
 
 ## 9. Deux décisions communes aux 5 profils, câblées dans le résumé
 
@@ -319,3 +320,36 @@ Le résumé n'écrit JAMAIS « vérifié » avant que ça le soit. Les verdicts 
 part (`{"critère|sélecteur": "défaut réel"}` ou `{"…": "faux positif : <raison>"}`) ; tant qu'une
 entrée manque, la ligne porte **« À VÉRIFIER à l'œil »**. Les dix défauts les plus répandus seront
 photographiés au feu vert, et chaque faux positif sera nommé avec sa raison.
+
+
+## 10. Deux mesures jetées, et pourquoi
+
+### 10.1 — Passe du 06:25Z : environnement non assaini
+
+Voir le § 4. Jetée : vite avait lu les vraies variables.
+
+### 10.2 — Passe du 06:48Z : le bandeau « STAGING · TEST »
+
+`abri.mjs` pose `VITE_UMGEBUNG=staging` pour sortir du monde « produktion » et de son repli cuit
+vers la prod. Mais `src/main.jsx` (l. 37 sq.) ajoute alors un badge FIXE à chaque écran :
+
+```
+⚠ STAGING · TEST   —  position:fixed; right:8px; bottom:8px; z-index:30;
+                      background:rgba(138,110,46,.88); color:#fff;
+                      font:700 10px/16px; padding:2px 7px; opacity:.78
+```
+
+Mesuré sur les 232 cases faites avant l'arrêt, le dégât est précis :
+
+| Critère | Cases touchées | Détail |
+|---|---|---|
+| contraste | **116 / 116 en thème clair** | `div` « ⚠ STAGING · TEST », **3,64:1** pour un seuil de 4,5 — blanc sur `rgb(138,110,46)` |
+| contraste | **0 / 116 en thème sombre** | sous le fond sombre, le badge passe le seuil |
+| sticky-transparent | **0** | le badge fait ~20 px de haut, sous le plancher de 24 px de la sonde |
+| sombre-cassé | **0** | ~1 900 px², sous le plancher de 2 000 px² |
+| chevauchement | **0** | `position:fixed` → la sonde ne l'oppose pas à un texte non flottant |
+| cible<44 | **0** | `pointer-events:none`, et ce n'est pas une cible |
+
+Donc **un faux contraste sur CHAQUE case du thème clair**, et rien d'autre. Les 232 lignes sont
+jetées ; la passe repart de zéro avec le nouvel abri. (Le badge change aussi `document.title` en
+« [TEST] … », sans effet sur le CSS.)
