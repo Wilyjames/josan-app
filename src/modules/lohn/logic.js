@@ -42,6 +42,7 @@ import { ABZUG_LOHNARTEN, VMA_LOHNART, VMA_BEZEICHNUNG, MINDEST_LOHNART, MINDEST
 // `leser.js` est PUR : il n'ouvre ni magasin, ni réseau, ni React — ce fichier
 // reste exactement aussi calculable qu'avant.
 import { karteOder } from "../zeitbefund/leser.js";
+import { minijobBaustelleMindest } from "./minijobMindest.js";   // T47 d)
 
 // ---------- Arrondi ----------
 // n°482 : une seule écriture de l'arrondi dans la maison (`lib/format.js`).
@@ -1790,7 +1791,7 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = n
         && (!MINDEST_NUR_BAUSTELLE || !mindestZeileIstBuero(r))) gearbeitet[tag] = true;   // j1r1 : seule une Schicht de CHANTIER ouvre le plancher
   }
   const tage = []; let minuten = 0, eur = 0, sonder = 0;
-  const minijob = MINDEST_OHNE_MINIJOB && mindestIstMinijob(sd, name);   // j1r1 : contrat geringfügig — pas de plancher tant que Wilfrid n'a pas tranché
+  const minijob = mindestOhneMinijob() && mindestIstMinijob(sd, name);   // T47 d) : AN (lohn:minijob_baustelle_mindest), le Minijob de chantier a le plancher ; AUS, la garde j1r1 d'aujourd'hui (contrat geringfügig sans plancher)
   for (const tag of Object.keys(jeTag).sort()) {
     // Le plancher est DATÉ (MINDEST_PFLICHT_AB) : une journée d'avant l'ordre
     // garde la paie d'avant — un mois déjà payé ne se réécrit pas.
@@ -2039,6 +2040,8 @@ export const LOHN_MANAGER_IST_VOR_BODEN = true;
 //    36/40 h exactement. Pas de plancher pour un contrat geringfügig tant que Wilfrid n'a pas tranché.
 export const MINDEST_NUR_BAUSTELLE = true;
 export const MINDEST_OHNE_MINIJOB = true;
+/** T47 d) (propriétaire 12.11 13:00Z) : la garde Minijob ne vaut que sous AUS de `lohn:minijob_baustelle_mindest` (minijobMindest.js). */
+export const mindestOhneMinijob = () => MINDEST_OHNE_MINIJOB && !minijobBaustelleMindest();
 export const MINDEST_BUERO_CODE = "999";
 /** Une ligne de Büro (code de fonction 999), lue du plan, de la ligne ou du Nachweis. */
 export function mindestZeileIstBuero(r) {
