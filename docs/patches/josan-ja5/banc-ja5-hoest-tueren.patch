@@ -1,0 +1,156 @@
+diff --git a/src/modules/assistent/__tests__/ja5-hoest-tueren.test.js b/src/modules/assistent/__tests__/ja5-hoest-tueren.test.js
+new file mode 100644
+index 0000000000..702b52c5fb
+--- /dev/null
++++ b/src/modules/assistent/__tests__/ja5-hoest-tueren.test.js
+@@ -0,0 +1,150 @@
++// ============================================================
++//  12.11.2026 · SMART JA5 — les portes de l'hôte (handelnTueren.js + PATCH App.jsx, sur JA4).
++//  ① AUS (josan.arbzg_tor / josan.handeln) : `tueren` est le MÊME objet, aucune porte de plus ;
++//  ② EIN : l'aperçu ArbZG juge la cellule que `planSchreiben` écrirait, par la VRAIE porte de
++//     JA4 (`src/lib/planung/arbzgTor.js`) : onze heures → refus allemand, journée légale → frei ;
++//  ③ une Schicht illégale n'est pas écrite par l'assistant (0 écriture, même avec le oui) ;
++//     une légale l'est (1 écriture) ; le brouillon JA5 est BLOQUÉ (pas de oui) ;
++//  ④ Mitarbeiter : le oui ouvre le formulaire Urlaub (1 fois) ; lecture seule : refus, rien ouvert ;
++//  ⑤ la source : App.jsx pose les deux portes (bureau ×2, MA ×1), `planSchreibenTuer` reste la porte.
++//  ROUGE sans le PATCH App.jsx (⑤) et sans le patch lib de JA4 (② ③ : la porte n'existe pas).
++// ============================================================
++import { readFileSync } from "node:fs";
++import { describe, it, expect, vi, beforeEach } from "vitest";
++
++let KARTE = {};
++vi.mock("../../../data/backendFlag.js", () => ({ readFromKarte: () => KARTE }));
++const { mitArbzgTor, antragTuer, ARBZG_REFUS_CODE } = await import("../handelnTueren.js");
++const { handelnBefehl } = await import("../handeln.js");
++const { zuAuftrag } = await import("../../../lib/assistent/auftragKatalog.js");
++const { auftragAusfuehren } = await import("../../../lib/assistent/auftragLauf.js");
++const JA4 = await import("../../../lib/planung/arbzgTor.js").catch(() => null);
++const tor = (a) => JA4.arbzgTor(a);
++
++const leer7 = () => Array.from({ length: 7 }, () => ({}));
++function kasten(titel, tage, personen = []) {
++  const titles = Array(7).fill(""); const days = leer7();
++  for (const [d, uhrzeit] of Object.entries(tage)) { titles[d] = titel; days[d] = { uhrzeit, kunde: "Musterbahn" }; }
++  const zeile = (name) => ({ perDay: leer7().map((x, d) => (tage[d] ? { gemeldet: name, funktion: "150 SA", abgerechnet: "", maId: "" } : x)) });
++  return { titles, days, pers: [...personen.map(zeile), zeile("")] };
++}
++/** KW 40/2026 (inventée) : Adel lundi 07–15 ; « Lang » lundi 05–18 (treize heures) ;
++ *  « Nacht » mardi 01–07 (dix heures de repos après lundi 15 h) ; « Mitte » mercredi 07–15. */
++const WEEKS = () => [{
++  tag: "KW40", monday: new Date(2026, 8, 28),
++  blocks: [
++    kasten("Musterstadt Nord", { 0: "07:00-15:00" }, ["Adel Muster"]),
++    kasten("Musterstadt Lang", { 0: "05:00-18:00" }),
++    kasten("Musterstadt Nacht", { 1: "01:00-07:00" }),
++    kasten("Musterstadt Mitte", { 2: "07:00-15:00" }),
++  ],
++}];
++const STAMM = { mitarbeiter: [{ id: "m1", name: "Adel Muster" }, { id: "m2", name: "Stefan Beispiel" }] };
++const args = (person, ort, iso) => ({ was: "plane", person, ort, zeit: { iso }, von: "Eva Einsatz" });
++const LANG = args("Stefan Beispiel", "Musterstadt Lang", "2026-09-28");
++const NACHT = args("Adel Muster", "Musterstadt Nacht", "2026-09-29");
++const MITTE = args("Adel Muster", "Musterstadt Mitte", "2026-09-30");
++
++function host({ aktiv = true, weeks = WEEKS() } = {}) {
++  const ruf = { planSchreiben: 0 };
++  const tueren = {
++    planSchreiben: async () => { ruf.planSchreiben += 1; return { ok: true }; },
++    logEreignis: async () => {},
++  };
++  const ctx = { weeks: () => weeks, anzeige: () => 0, stammdaten: () => STAMM, darf: () => ({ erlaubt: true }),
++    drole: "einsatzleiter", tor, aktiv: () => aktiv };
++  return { tueren, ctx, ruf, weeks };
++}
++
++describe("① AUS : rien ne change", () => {
++  beforeEach(() => { KARTE = {}; });
++  it("josan.arbzg_tor AUS : le même objet `tueren`, aucune porte de plus", () => {
++    const { tueren, ctx } = host({ aktiv: false });
++    expect(mitArbzgTor(tueren, ctx)).toBe(tueren);
++  });
++  it("josan.handeln AUS : aucune porte Antrag", () => {
++    expect(antragTuer({ oeffne: () => {} })).toEqual({});
++  });
++});
++
++describe("② ③ EIN : l'aperçu ArbZG par la porte de JA4, et l'écriture de l'assistant", () => {
++  beforeEach(() => { KARTE = { "josan.handeln": "ein" }; });
++  it("la porte de JA4 est là (patch lib appliqué)", () => {
++    expect(JA4).not.toBeNull();
++    expect(typeof JA4.arbzgTor).toBe("function");
++  });
++  it("treize heures dans la journée : verweigert, motif allemand « Arbeitszeitgesetz »", async () => {
++    const { tueren, ctx } = host();
++    const v = await mitArbzgTor(tueren, ctx).arbzgVorschau(LANG);
++    expect(v.urteil).toBe("verweigert");
++    expect(v.grund).toContain("Arbeitszeitgesetz");
++  });
++  it("repos trop court : verweigert ; journée légale : frei", async () => {
++    const { tueren, ctx } = host();
++    const t = mitArbzgTor(tueren, ctx);
++    expect((await t.arbzgVorschau(NACHT)).urteil).toBe("verweigert");
++    expect((await t.arbzgVorschau(MITTE)).urteil).toBe("frei");
++  });
++  it("l'aperçu ne touche pas la semaine", async () => {
++    const { tueren, ctx, weeks } = host();
++    const avant = JSON.stringify(weeks);
++    await mitArbzgTor(tueren, ctx).arbzgVorschau(LANG);
++    expect(JSON.stringify(weeks)).toBe(avant);
++  });
++  it("planSchreiben : illégale → refus, 0 écriture ; légale → 1 écriture", async () => {
++    const { tueren, ctx, ruf } = host();
++    const t = mitArbzgTor(tueren, ctx);
++    await expect(t.planSchreiben(LANG)).rejects.toMatchObject({ code: ARBZG_REFUS_CODE });
++    expect(ruf.planSchreiben).toBe(0);
++    await t.planSchreiben(MITTE);
++    expect(ruf.planSchreiben).toBe(1);
++  });
++  it("le brouillon JA5 est bloqué ; même un oui forcé n'écrit rien", async () => {
++    const { tueren, ctx, ruf } = host();
++    const t = mitArbzgTor(tueren, ctx);
++    const lesart = { verb: "plane", person: "Stefan Beispiel", ort: "Musterstadt Lang", zeit: { iso: "2026-09-28" }, funktion: "150 SA" };
++    const befehl = { ...zuAuftrag(lesart, { tueren: ["planSchreiben", "logEreignis"] }), titel: null, lesart };
++    const b = await handelnBefehl(befehl, { tueren: t });
++    expect(b.blockiert).toBe(true);
++    expect(b.pruefungen.find((p) => p.art === "arbzg").text).toContain("Arbeitszeitgesetz");
++    const lauf = await auftragAusfuehren(b.auftrag, { akteur: { name: "Eva Einsatz", rolle: "einsatzleiter" }, tueren: t });
++    expect(lauf.ok).toBe(false);
++    expect(ruf.planSchreiben).toBe(0);
++  });
++});
++
++describe("④ Mitarbeiter : le oui ouvre le formulaire Urlaub", () => {
++  beforeEach(() => { KARTE = { "josan.handeln": "ein" }; });
++  it("EIN : 1 ouverture, « urlaub »", async () => {
++    const auf = [];
++    const t = antragTuer({ oeffne: (m) => auf.push(m), nurLesen: () => false });
++    const r = await t.antragVorbereiten({ art: "urlaub", zeit: { iso: "2026-11-20" } });
++    expect(auf).toEqual(["urlaub"]);
++    expect(r).toMatchObject({ ok: true, geoeffnet: "urlaub" });
++  });
++  it("lecture seule (vue « als MA ») : refus, rien ouvert", async () => {
++    const auf = [];
++    const t = antragTuer({ oeffne: (m) => auf.push(m), nurLesen: () => true });
++    await expect(t.antragVorbereiten({ art: "urlaub" })).rejects.toMatchObject({ code: "nur_lesen" });
++    expect(auf).toEqual([]);
++  });
++});
++
++describe("⑤ la source : App.jsx pose les portes (PATCH A.chef-uniques)", () => {
++  const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
++  const CTX = "{weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,darf:planTuerDarf,drole,tor:arbzgTor,aktiv:()=>josanSchalterAn(JOSAN_SCHALTER.ARBZG_TOR)})";
++  it("l'import des portes JA5", () => {
++    expect(APP).toContain('import { mitArbzgTor, antragTuer } from "../modules/assistent/handelnTueren.js";');
++  });
++  it("les deux hôtes du bureau enveloppent leurs portes, avec la porte de JA4 et son interrupteur", () => {
++    expect(APP.split("tueren={mitArbzgTor({empfaengerFuer:").length - 1).toBe(2);
++    expect(APP.split(CTX).length - 1).toBe(2);
++    expect(APP.split("tueren={{empfaengerFuer:").length - 1).toBe(0);
++  });
++  it("planSchreibenTuer reste la porte qui écrit", () => {
++    expect(APP.split("planSchreiben:planSchreibenTuer(").length - 1).toBe(2);
++  });
++  it("l'hôte du Mitarbeiter ouvre le formulaire Urlaub, en respectant la lecture seule", () => {
++    expect(APP).toContain('...antragTuer({oeffne:()=>setModal("urlaub"),nurLesen:()=>nurLesen})');
++  });
++});
