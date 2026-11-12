@@ -21,10 +21,14 @@ describe("Urlaub M3 · pas de « Genehmigen » qu'une porte refusera", () => {
     expect(darfFuer("teamleiter")("urlaub")).toBe(false);
     expect(darfFuer("teamleiter")("krank")).toBe(false);
   });
-  it("② rien retiré : GF, Admin, Lohn, Verwaltung décident l'Urlaub ; l'EL la Krank ; le Teamleiter les « sonstige »", () => {
+  it("② rien retiré : GF, Admin, Lohn, Verwaltung décident l'Urlaub ; l'EL la Krank ; GF et Admin les « sonstige » (décision n°6 : plus le Teamleiter)", () => {
     for (const r of ["chefin", "master", "lohn", "verwaltung"]) expect(darfFuer(r)("urlaub"), r).toBe(true);
     expect(darfFuer("einsatzleiter")("krank")).toBe(true);
-    expect(darfFuer("teamleiter")("sonstige")).toBe(true);
+    // LOT C 11.11 — DÉCISION n°6 du propriétaire (DECISIONS-1111) : le Teamleiter ne décide ni Gespräch ni
+    // « sonstige » (la porte `abwesenheit` les refusait déjà : le bouton ne faisait rien). L'écran suit la porte.
+    expect(darfFuer("teamleiter")("sonstige")).toBe(false);
+    expect(darfFuer("teamleiter")("gespraech")).toBe(false);
+    for (const r of ["chefin", "master"]) expect(darfFuer(r)("sonstige"), r).toBe(true);
   });
   it("③ le texte d'attente nomme ceux qui décident vraiment", () => {
     // audit 10.11 (lot « reste ») — verrou réécrit, aussi strict : le texte lit la même source que le formulaire (antragZiel).
