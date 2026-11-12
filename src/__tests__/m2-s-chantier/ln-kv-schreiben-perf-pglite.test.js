@@ -129,16 +129,18 @@ describe("ln-06 · écrire state:ln coûte quadratiquement pour un profil Dispo 
     expect(ln4000.lnb[0] / Math.max(ln1000.lnb[0], 1)).toBeGreaterThan(8);
     expect(ln4000.lnb[0] / Math.max(ln4000.master[0], 1)).toBeGreaterThan(8);   // même écriture, sans la projection
   });
-  it.fails("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:ln croîtrait à peu près comme sa taille (×4 de lignes → moins de ×8 de temps)", () => {
-    expect(M.ln4000.lnb[0] / Math.max(M.ln1000.lnb[0], 1)).toBeLessThan(8);
+  // OUI d'A relayé par M2 (12.11 13:00Z) : l'ancien it.fails (« croîtrait comme sa taille », < 8) devient l'affirmation
+  // directe de la croissance dans le monde SANS 421200 — même mesure, même seuil 8 ; un CONSTAT qui tombe ne rend plus un faux rouge.
+  it("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:ln croît plus vite que sa taille (×4 de lignes → au moins ×8 de temps CPU)", () => {
+    expect(M.ln4000.lnb[0] / Math.max(M.ln1000.lnb[0], 1)).toBeGreaterThanOrEqual(8);
   });
 
   it("CONSTAT : state:rechnungzuordnung (même forme « karte ») — ×4 d'entrées (500 → 2000) → plus de ×8 de temps", () => {
     expect(M.rz2000.lnb[1]).toMatch(/^[0-9a-f]{32}$/);
     expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).toBeGreaterThan(8);
   });
-  it.fails("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:rechnungzuordnung croîtrait à peu près comme sa taille", () => {
-    expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).toBeLessThan(8);
+  it("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:rechnungzuordnung croît plus vite que sa taille (×4 → au moins ×8)", () => {
+    expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).toBeGreaterThanOrEqual(8);
   });
 
   it("le déclencheur en cause est bien trg_17_app_state_feldprojektion : sans lui, la même écriture de 4000 Nachweise est ≥ ×8 plus courte", async () => {
