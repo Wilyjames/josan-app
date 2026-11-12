@@ -27,17 +27,17 @@ const FOND = [".hinweis-row", ".addr-row", ".kmauto", ".wm-fn", ".stk .st-warnhi
   ".wm-dup-zurueck", ".wm-spur.s-S", ".wm-band-tag.wm-zl-deckung", ".sd-zahl", ".kfs-umweg.miss", ".ma-mat-history-row>span.raus",
   ".wax-tag.sent", ".wax-sentchip", ".conf-badge", ".kfs-dot.done i", ".rg-vs", ".dok-zahl.voll", ".wm-spur.s-F", ".ma-mat-history-row>span.rein",
   ".mcell.tot", ".sumcol", ".lm-row:hover td", ".kf-ocr.laeuft", "button.ki-reset", ".prog-card", ".mat-pruef-foto", "tr.klickbar:hover>td",
-  ".dz-vorschau-bild", ".dz-vorschau-pdf", ".dok-zahl", ".lnwb", ".lnwb-zeile-leer", ".dka-frei", ".dka-zeile-leer td", ".wm-zl-neu", ".wm-tag-knopf.we",
+  ".dz-vorschau-bild", ".dz-vorschau-pdf", ".dok-zahl", ".dka-frei", ".dka-zeile-leer td", ".wm-zl-neu", ".wm-tag-knopf.we",
   ".k2-detail", ".kf-ocr", ".wm-band-tag.wm-zl-rund", ".ma-mat-card-icon",
-  ".antr-btns button", ".mp button", ".kf-abzug", ".lnwb-tab", ".ed-in"];
+  ".antr-btns button", ".mp button", ".kf-abzug", ".ed-in"];
 // texte sombre en dur → encre du thème
 const TEXT = [".hinweis-in", ".fl-h", ".verf-day.vx .vd-s", ".kf-saldo.neg .kf-saldo-v", ".kf-bew-g", ".kf-tuev-weg", ".rg-vs b", ".kanal-b-von",
   "td.red", "td.red b", ".kf-pruef-vs.weicht .kf-pruef-mitte", ".kf-recap-sum .rot", ".kf-recap-sum .rot b", ".st-banner-b", ".st-banner-b b", ".prog-v",
   ".ma-mat-handover-info>b", ".wax-tagst.st-abgelehnt", ".uk-beendete[open]>summary", ".dok-abschnitt-h h4", ".dok-objekt.e2 h4", ".iv-roh",
-  ".ckl-akt-btn", ".kst-verboten", ".dka-sign-wer", ".lnwb-kopf h4", ".lnwb-gruppe h5", ".lnwb-tab>summary", ".dup-frage", ".ueb-stand.ab",
+  ".ckl-akt-btn", ".kst-verboten", ".dka-sign-wer", ".dup-frage", ".ueb-stand.ab",
   ".wm-zl-soll", ".urlaubsentgelt-wahl>b", ".mp button"];
 // paires pastel + texte sombre en dur → les deux en jetons
-const PAAR = [".kf-ocr.warn", ".ln-abl", ".kf-pruef-abw", ".pj-warn.ueber", ".gf-refus", ".bei-fehler", ".lnwb-refus", ".rg-man", ".dok-blatt table.tbl tfoot td",
+const PAAR = [".kf-ocr.warn", ".kf-pruef-abw", ".pj-warn.ueber", ".gf-refus", ".bei-fehler", ".rg-man", ".dok-blatt table.tbl tfoot td",
   ".wm-kopie", ".wm-spur.s-T", ".wa-msg"];
 
 describe("hotfix dark (reste) · chaque surface relevée suit le thème sombre, par jeton", () => {
@@ -56,6 +56,11 @@ describe("hotfix dark (reste) · chaque surface relevée suit le thème sombre, 
       for (const d of r.body.split(";")) { const m = /^\s*(background(?:-color)?|color|border-color)\s*:\s*(.+)$/.exec(d); if (m && !nurJeton(m[2]) && !/^(none|transparent|inherit|currentColor)$/i.test(m[2].trim())) fautes.push(`${r.sels[0]} ${m[1]}:${m[2]}`); }
     }
     expect(fautes, fautes.join("\n")).toEqual([]);
+  });
+  it("⑤ ce bloc ne pose rien sur LnwBearbeiten ni .ln-abl ni .lnwv (bloc de smart-f4)", () => {
+    const a = DUNKEL_CSS.lastIndexOf("/*", DUNKEL_CSS.indexOf("HOTFIX DU PROPRIÉTAIRE")), b = DUNKEL_CSS.indexOf("/* ---- fin HOTFIX DARK (reste)");
+    expect(a).toBeGreaterThan(-1);
+    expect(DUNKEL_CSS.slice(a, b).replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/\.lnwb|\.ln-abl|\.lnwv|\.lnp/);
   });
   it("④ LnPostfach reste au lot smart-f4 : aucune règle .lnp de plus que celles d'avant (lnp-uebergang, lnp-zahl)", () => {
     const lnp = new Set(regeln.flatMap((r) => r.sels).filter((s) => /\.lnp/.test(s)));
