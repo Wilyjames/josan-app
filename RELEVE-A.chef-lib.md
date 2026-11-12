@@ -371,3 +371,10 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-refus lot 7 complet @2232965db2 (touche src/supabase.js : accord demandé). Lot 8 : rejeu navigateur (fait), staffelstab (fait, FAUTE appelants à chef-uniques/M1), ladeplan, chrono lot-c ④ déterministe (verdict A).
 - l-audit-lohn : lot 2 @22c04da55e (contient lot 1 + L20) relayé ; AUS à allumer : netminutes_24h_null, vertragwechsel_rueckwirkend, minuten_seit_basis_berlin. Lot 3 : ⑩ GF=paie (statistik/logic.js:814 geldLinie, s59:221 transposé, libellé VMA). Question FZ 24.12 à A.
 - L25 pris par M1.ba-03b.
+
+## 00:15Z
+- l-audit-lohn ARCHIVÉE (tout rendu : lohn-2 @22c04da55e contient lot1+L20 ; lohn-3 @1128782475 ⑩ GF=paie + CSV VMA).
+- l-refus-7 : express 33a @9474078327 (1-5) ; ba04-7 → train 34 derrière AUS ecrire:direkt_part (lot 9). BA06-B2 Urlaub sans contrat → lot 9b, AUS lohn:urlaub_ohne_vertrag_unbezahlt.
+- l-refus lot 8 : ④ chrono tranché (a), commit attendu.
+- p002-5 lot G : renvoyé à a/lot-g-p002-5-verdict-1111 @8c5e3f901e.
+- Vivantes : l-refus, l-audit-mix.
