@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-11-12T22:13:16.425Z",
+ "erzeugtAm": "2026-11-12T22:53:43.535Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1582,
+   "fonctions": 1588,
    "triggers": 501
   },
   "regles": [
