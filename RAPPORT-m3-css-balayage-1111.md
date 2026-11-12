@@ -116,3 +116,10 @@ Restes (constats, fichiers pris ou à A) : postfach ✓ (BaustellenPostfach), st
 - 12 voiles : audit-admin @677677397d, carte d'aide 750/1320 puis 12 chemins (3 incertains, nommés).
 - Règle durcie A …dw0m relayée aux 5. Constat dispo : dist/ revient EN COURS de session → rm -rf dist juste avant chaque banc.
 - Audits à l'arrêt : dispo @19917a1a6e, ma @a608311bd3 (validé, 0 moignon).
+
+## POINT D'ARRÊT 08:50Z
+- audit-gf ARRÊTÉE (décision M3 : 2e infraction de la règle navigateur, 06:22Z puis 08:21–08:31Z, sans env -u ni piège, N non imprimé). Déclaré à M3 (…q384) et à A (…2yrj) ; contrôle prod 08:20–08:32Z demandé à A. Les 22 fichiers ne se rejouent pas.
+- W8-navfaden repris par audit-dispo depuis la dernière tête de gf (@5e56cb588f) : renommer le banc en *-browser, garde de vérité, rejeu sous lanceur, RENDU WAGON.
+- HOTFIX postfach @02abdb9036 : 154 → 0 fautes sur 16 cases, assets 135, piège 0. Il reste la borne « Postfach » à poser à ≤ 480 px (tranché), puis RENDU WAGON à A.
+- 12 voiles (admin @1482e0a5c3) : cible honnête 10 + 2 motivés (fzliste = panneau en ligne ; TeamGruppen = profil MA). 5/10 mesurés.
+- Règle pour le masqueur : un segment après « ma: » n'est jamais exempté.
