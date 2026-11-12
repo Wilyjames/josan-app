@@ -36,3 +36,6 @@ wc -l : App.jsx 22520, styles.js 21440, roles.js 1901 (inchangés ; patch App.js
 
 ## POINT D'ARRÊT
 Branche fusionnée avec la prod a6d314d568. RENDU FAUTE à A posé (patch des 2 fichiers). Reste : (a) quand m1/ba-07-gf-1111 (platzhalterFrageId(liste, kontext.drole), src/modules/assistent/platzhalter.js) est en prod, la coquille AssistentFrageSpaet prend la même règle de texte d'aide (sinon il change au premier survol) + banc DOM identique rejoué par profil ; (b) VERDICT de A sur les FAUTES ; ensuite remesurer l'arbre fusionné (3 courses) et passer les 2 bancs `.rouge` en `.test.js`.
+
+## RÈGLE NAVIGATEUR (M3, 12.11 …8eg9) — notée par M3.chef-perf
+Les mesures de ce wagon ont tourné sur boot-bank (m3/perf-mesure-1111), en local. L'app y est servie sous bank.staging.localhost, avec un double local. Toute requête non locale est coupée : route → abort, et `fremd` = 0. Tout WebSocket est intercepté. Aucun navigateur lancé par cette fenêtre après 11.11 23:35Z. À la prochaine mesure, utiliser boot-bank @520fca042c ou plus récent. Cette version met des clés PROD bidon au build et refuse de servir un build qui porte un hôte Supabase réel.
