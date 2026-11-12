@@ -13,6 +13,18 @@ import { execFileSync } from "node:child_process";
 const CLEF = /(?:\bname|anzeigename|vorname|nachname|mitarbeiterName|erstellerName|fahrer)\s*:\s*"([^"]{3,40})"/g;
 const COMPOSE = /^[A-ZÄÖÜ][a-zäöüß]{2,}(?:[- ][A-ZÄÖÜ][a-zäöüß]{2,})+$/;   // « Prénom Nom », pas un nom de fichier
 
+// 12.11 (M3.audit-admin) : un `name:` ne nomme pas toujours quelqu'un. Un INTITULÉ DU MÉTIER se
+// reconnaît à sa STRUCTURE, sans liste de vocabulaire à tenir : son objet porte un `code` ou un
+// `kuerzel` à côté du nom (`{ code: "150", kuerzel: "SA", name: "<intitulé>" }`, lib/funktionen.js).
+// Une personne n'a ni code de fonction ni sigle. Pris pour un nom, l'intitulé ferme la porte sur un
+// RÉSUMÉ qui cite un onglet de l'app — et une porte qui crie pour rien finit par être désarmée.
+const VOISIN = /(?:\bcode|kuerzel|kürzel)\s*:/;
+const chose = (t, i) => {
+  const deb = t.lastIndexOf("{", i), fin = t.indexOf("}", i);
+  if (deb < 0 || fin < 0 || fin - deb > 400) return false;
+  return VOISIN.test(t.slice(deb, fin));
+};
+
 /** Les noms à masquer, lus dans <racine>/src/lib. Lève si la racine ne donne rien. */
 export function nomsDe(racine) {
   const noms = new Set();
@@ -21,7 +33,11 @@ export function nomsDe(racine) {
   for (const fi of fichiers) {
     let t = "";
     try { t = fs.readFileSync(racine + "/" + fi, "utf8"); } catch { continue; }
-    for (const m of t.matchAll(CLEF)) { const v = m[1].trim(); if (COMPOSE.test(v)) noms.add(v); }
+    for (const m of t.matchAll(CLEF)) {
+      const v = m[1].trim();
+      if (!COMPOSE.test(v) || chose(t, m.index)) continue;
+      noms.add(v);
+    }
     for (const m of t.matchAll(/(?:Hr\.|Fr\.|Herr|Frau)\s([A-ZÄÖÜ][a-zäöüß]{2,})/g)) noms.add(m[1]);
   }
   // chaque moitié compte : un nom de famille seul doit tomber comme le nom complet
