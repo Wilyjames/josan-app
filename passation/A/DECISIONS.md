@@ -38,3 +38,4 @@
 - T51 (propriétaire, QCM ~10:40Z) : E1–E17 tranchés, tous selon la reco de M1 SAUF E13 : les libellés « 25 % » restent fixes.
 - (propriétaire, ~10:45Z) T47 : [ANNULÉ 12:21Z, le propriétaire ne l a jamais dit — voir la ligne T47 de 12:21Z] ; H-MAT : le MA déclare aussi une perte ; CH13 : IA pseudonymisée GARDÉE (smart.kein_modell reste AUS) ; logo exe/APK : attendre l'icône finale du hotfix en cours.
 - (propriétaire, à M2, 12:21Z) T47 / paie : la pause compte selon les RÉGLAGES DE L'APP. Mitarbeiter de la Baustelle : un temps de travail inférieur à 8 h est porté à 8 h, on paie au MINIMUM 8 h. Exceptions possibles, décidées par le Lohnmanager. Cela REMPLACE « FZ sans retrait de pause », que le propriétaire n'a jamais dit.
+- (propriétaire, à M2, 13:00Z) Paie : le Minijobber de la Baustelle a AUSSI le minimum de 8 h (fin de la règle provisoire j1r1 MINDEST_OHNE_MINIJOB). Les exceptions restent décidées par le Lohnmanager.
