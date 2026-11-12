@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 12:25Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 12:57Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -10,6 +10,9 @@
   - 418480 T02 : OUI, branche rouge c-eventlog ⑤ 77→78 = acte au montage (…je3o) ;
   - 420400 : NON, revoke anon demandé à M2 (…eahn) ;
   - 431130 : le OUI d'A.mig et celui du propriétaire tiennent tous deux (même md5 f73748dd).
+- 12:55Z : 431200 W1 : OUI (…x07d). T18 401800 : OUI sur le fond, PAS en prod avant le manifeste m02, la fusion de la prod et la mesure de croissance ; le cron s'arme dès la pose (…ukpb).
+- 12:38Z : 418530, nouvelle tête @c7188a84cc, md5 inchangé : OUI tient.
+- Base locale : relancée à 12:53Z (le serveur s'était arrêté) ; bases w0, n28 intactes.
 - J'attends : la tête corrigée de 420400 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
 - Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
 
