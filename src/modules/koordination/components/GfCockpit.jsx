@@ -10,8 +10,7 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
-import { stammZielFuer } from "../stammZiel.js";   // VT2609 #26 (M1.ba-02) : la ligne vise la personne
-import { useLayoutEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useLayoutEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
 import { useQuery } from "@tanstack/react-query"; import { lvCockpitLesen, lvCockpitStand, LV_COCKPIT_QK } from "../../projekte/lvCockpit.js";   // lv-lose L3
@@ -714,11 +713,10 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                       par Mitarbeiter : nom, fonction, heures nettes, note →
                       le profil complet du Mitarbeiter · Aucun clic »). La
                       ligne entière ouvre les Stammdaten, au clic et au clavier.
-                      VT2609 #26 (M1.ba-02, 11.11.2026) : la ligne envoie
-                      désormais SA personne (`stammZielFuer`, ../stammZiel.js) ;
-                      l'hôte la pose dans la recherche des Stammdaten (FAUTE à
-                      A.u-app1). Un hôte qui jette le second argument ouvre la
-                      vue comme avant. */}
+                      VT2609 #26 (M1.ba-02, 11.11.2026) : la ligne envoie SA
+                      personne (`stammZielFuer`, ../stammZiel.js) ; l'hôte la
+                      pose dans la recherche des Stammdaten (FAUTE A.u-app1).
+                      Un hôte qui jette le 2e argument ouvre la vue comme avant. */}
                   {dash.map((m) => (
                     <tr key={m.id} className="klickbar" title={tt("Öffnen")}
                       {...klickbar(() => oeffne(...stammZielFuer(m)))}>
