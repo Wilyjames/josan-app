@@ -80,7 +80,7 @@ export async function starten({ welt = {} } = {}) {
     return { ...a, body: JSON.stringify(Array.isArray(rows) ? rows.map(proj) : proj(rows)) };
   }
 
-  const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
 
   async function kontext(taille = 1440, extra = {}) {
     const c = await browser.newContext({ serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin", ...TAILLES[taille], ...extra });
