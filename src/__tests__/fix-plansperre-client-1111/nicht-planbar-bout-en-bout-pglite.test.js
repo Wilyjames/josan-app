@@ -1,18 +1,21 @@
 // ============================================================
 //  12.11.2026 · M2 — nicht_planbar DE BOUT EN BOUT (client → RPC → refus →
-//  phrase), interrupteur read_from["plan.sperre_serveur"] = "ein".
-//  Le serveur : 20261111429900 (branche m2/zero-plansperre-srv-1111). Tant
-//  que la migration n'est pas dans l'arbre, ce banc se SAUTE (il est vert sur
-//  la fusion locale de cette branche avec la branche serveur, et le sera au
-//  train). Harness : hotfix/frische-woche-pglite (la porte PostgREST jouée
-//  dans PGlite, w4/_pglite-rest.js), un appareil, toutes les migrations,
-//  read_from.planung = tables.
-//   ① l'ajout d'un homme gesperrt : la RPC refuse (nicht_planbar), l'écran
-//      reçoit la phrase allemande, UN SEUL appel d'écriture, rien d'écrit ;
-//   ② témoin : le même Kasten avec un homme planbar passe ;
-//   ③ le rejeu (semaine déposée sur l'appareil) : retenu, erneut: false,
-//      « Erneut versuchen » n'envoie rien ;
-//   ④ AUS : la même écriture passe (la prod mot pour mot).
+//  phrase). Le serveur : 20261111429900 (branche m2/zero-plansperre-srv-1111).
+//  DEUX MONDES, choisis par le dossier des migrations (comme le banc A7
+//  client) — jamais sauté :
+//   · monde prod (sans 429900) : la RPC accepte l'homme gesperrt (aucun refus
+//     nicht_planbar), le client écrit, un seul appel ;
+//   · avec 429900, interrupteur read_from["plan.sperre_serveur"] = "ein" :
+//     ① l'ajout d'un homme gesperrt : la RPC refuse (nicht_planbar), l'écran
+//        reçoit la phrase allemande, UN SEUL appel d'écriture, rien d'écrit ;
+//     ② témoin : le même Kasten avec un homme planbar passe ;
+//     ③ le rejeu (semaine déposée sur l'appareil) : retenu, erneut: false,
+//        « Erneut versuchen » n'envoie rien ;
+//     ④ AUS : rien ne change — la même écriture passe, un seul appel, aucun
+//        rejeu retenu (la prod mot pour mot).
+//  Harness : hotfix/frische-woche-pglite (la porte PostgREST jouée dans
+//  PGlite, w4/_pglite-rest.js), un appareil, toutes les migrations du
+//  dossier, read_from.planung = tables.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -56,7 +59,7 @@ function woche(tag, wer) {
   return { tag, monday: tag + "T00:00:00.000Z", blocks: [b] };
 }
 
-describe.skipIf(!DA)("nicht_planbar · bout en bout (PGlite, plan.sperre_serveur = ein)", () => {
+describe(`nicht_planbar · bout en bout (PGlite) [${DA ? "avec 429900" : "monde prod (sans 429900)"}]`, () => {
   beforeAll(async () => {
     G = (globalThis.__k4Rest = globalThis.__k4Rest || await import("../w4/_pglite-rest.js")).G;
     G.db = new PGlite({ extensions: { pgcrypto } });
@@ -91,6 +94,20 @@ describe.skipIf(!DA)("nicht_planbar · bout en bout (PGlite, plan.sperre_serveur
     W = await import("../../lib/woche.js");
   }, 900000);
   afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G && G.schliessen) await G.schliessen(); });
+
+  if (!DA) {
+    it("monde prod (sans 429900) : la RPC accepte l'homme gesperrt, pas de refus nicht_planbar, le client écrit, un seul appel", async () => {
+      expect((await q("select to_regprocedure('public.plan_sperre_serveur_ein()') is null weg"))[0].weg, "429900 absente").toBe(true);
+      const tag = NAECHSTE;
+      G.protokoll.length = 0;
+      await P.planungRepository.writeWeek(tag, woche(tag, "gesperrt"));
+      expect(schreibRpc(), JSON.stringify(G.protokoll)).toHaveLength(1);
+      expect(schreibRpc()[0].status).toBe(200);
+      expect(await zeilen(tag), "l'homme gesperrt est écrit").toEqual([MA.gesperrt]);
+      expect(P.planRejeuOffen(), "rien de retenu").toEqual([]);
+    }, 120000);
+    return;
+  }
 
   it("① homme gesperrt ajouté : la phrase allemande arrive à l'écran, un seul appel, rien d'écrit", async () => {
     expect((await q("select public.plan_sperre_serveur_ein() e"))[0].e).toBe(true);
@@ -128,11 +145,15 @@ describe.skipIf(!DA)("nicht_planbar · bout en bout (PGlite, plan.sperre_serveur
     P.planRejeuVerstanden(tag);
   }, 120000);
 
-  it("④ AUS : la même écriture passe (la prod mot pour mot)", async () => {
+  it("④ AUS (429900 posée, interrupteur retiré) : rien ne change — l'homme gesperrt est écrit, un seul appel, rien de retenu", async () => {
     await readFrom({ planung: "tables" });
+    expect((await q("select public.plan_sperre_serveur_ein() e"))[0].e).toBe(false);
     const tag = plusTage(NAECHSTE, 14);
+    G.protokoll.length = 0;
     await P.planungRepository.writeWeek(tag, woche(tag, "gesperrt"));
+    expect(schreibRpc()).toHaveLength(1);
     expect(await zeilen(tag)).toEqual([MA.gesperrt]);
+    expect(P.planRejeuOffen()).toEqual([]);
     await readFrom({ planung: "tables", "plan.sperre_serveur": "ein" });
   }, 120000);
 });
