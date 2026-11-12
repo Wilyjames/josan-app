@@ -14,8 +14,16 @@
 | 20261112420100 | M2.smart-f2 (SMART CH3) | smart_konto_ablage — OUI A.mig |
 | 20261112420200 | M2.smart-f2 (SMART CH6) | audit_probe_ablage — OUI A.mig |
 | 20261112420300 | M2.smart-f2 (SMART CH4) | attribué par A 08:45Z |
-| 20261112420400 | M2.smart-f2 (SMART CH12) | attribué par A 08:45Z |
+| 20261112420400 | M2.smart-f4 (SMART CH12) | attribué par A 08:45Z ; porteur corrigé par M2 (CH12 porté par smart-f4) |
 | 20261112420500 → 420990 | M2 SMART | réserve SMART (à prendre dans l'ordre et à inscrire ici) |
+| 20261112420500 | M2.smart-f2 (JA8) | josan.lernen — inscrit par M2 |
+| 20261112431100 | M2.fautes-serveur (T38 R9) | db:pflichten RE ohne LN — inscrit par M2 |
+| 20261112431110 | M2.fautes-serveur (T38 R10) | audit_kette append-only — inscrit par M2 |
+| 20261112431120 | M2.fautes-serveur (T38 R16) | pruefer_zugang — inscrit par M2 |
+| 20261112431130 | M2.t-urgent (T14) | plan_monat_zu_server (remplace le provisoire 429980) — inscrit par M2 |
+| 20261112431140 | M2.reste-partiel (p046 serveur) | pruefung_nach_aenderung — inscrit par M2 |
+| 20261112431150 | M2.reste-non-fait (523 ①) | kraftstoff wochenarchiv (remplace le provisoire 421500) — inscrit par M2 |
+| 20261112431160 | M2.t-serveur (b1 ⑥) | index des cellules de plan (remplace le provisoire 429980) — inscrit par M2 |
 | 20261112418440 | M1.ba-12 | T11 garde chat après la fin |
 | 20261112418450 | M1.ba-02 | T06 Urlaub accordé : raccourcir/annuler (garde trg_15v, AUS abwesenheit:aenderung_nach_genehmigung) |
 | 20261112418460 | M1.ba-04 | T01 Arbeitsunfall (remplace 20261111418300, jamais attribué) |
