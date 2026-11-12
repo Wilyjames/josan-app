@@ -1,0 +1,89 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "einsatzleiter",
+   "ev": {
+    "bootAn": 1067,
+    "bootAus": 2402,
+    "txt": "P | Guten Morgen, P-Rolle-Einsatzleiter 👋 | JOSAN | COCKPIT | Suchen … | Ctrl K | Tutorial | Assistenz | Koordinati",
+    "menue": 2402,
+    "ruhe": 4032
+   },
+   "menue_ms": 2402,
+   "req_bis_menue": 18,
+   "kb_bis_menue": 373,
+   "statik_kb_gz_bis_menue": 0,
+   "statik_n_bis_menue": 94,
+   "req_bis_ruhe": 38,
+   "kb_bis_ruhe": 387,
+   "db_ms": 581,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "174-430 POST token",
+    "614-874 rechte_katalog",
+    "637-928 role_permissions 60KB",
+    "648-930 role_permissions 50KB",
+    "692-945 profiles",
+    "1071-1326 (app:demoglobal,plan:index)",
+    "1076-1330 plan_wochen",
+    "1082-1336 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1347-1657 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 80KB",
+    "1366-1695 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1398-1652 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1402-1936 POST rpc/plan_wochen_lesen 70KB",
+    "1659-1927 POST rpc/app_state_eigen_viele_lesen[app:stammdaten]",
+    "1683-1945 POST rpc/app_state_eigen_viele_lesen[state:antraege+state:conf2+state:dispoprofiles]",
+    "1932-2186 (app:stammdaten)",
+    "1951-2209 (state:antraege,state:dispoprofiles)",
+    "2203-2460 (state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen)",
+    "2212-2468 state:verwaltung"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:stamm"
+    ],
+    "ms_klick_bis_letztes": 1250,
+    "statik_kb_gz_gesamt": 0,
+    "statik_kb_gz_schirm": 0,
+    "statik_schirm": [
+     "/src/modules/lohn/components/zahlLesbar.js 0",
+     "/src/modules/lohn/components/bueroPersonalSchirm.js 0"
+    ],
+    "req_schirm": 1,
+    "kb_schirm": 0,
+    "doppelt": [],
+    "req_liste": [
+     "POST rpc/kv_tabellen_lesen[state:fuelreq] 0KB"
+    ],
+    "knoten": 1390,
+    "titel": "Funktionen der Mitarbeiter",
+    "lt_n": 8,
+    "lt_max": 542,
+    "lt_summe": 1523
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 1,
+    "gesamt": 2,
+    "req_gesamt": 41,
+    "schluessel": 3
+   }
+  }
+ ]
+}
