@@ -326,3 +326,15 @@ Avec le critère corrigé : **100 → 0**. Ce recompte est **DÉDUIT** (structur
 la re-mesure exacte demande la sonde dans un navigateur, donc chef-preuves. `ma.json` n'est pas réécrit.
 
 **W11 est CLOS.** Non touché : `App.jsx`, `styles.js`, `roles.js`, `src/lib/**`, `ma.json`.
+
+## B.9 POINT D'ARRÊT — M3.css-finir, 12.11 (pour le train 36)
+
+- **Fait** : refusion (merge, pas de rebase) de la tête du 35 figée `a/train35-1112` @3980e182c8 (contient c502a3e5b3) — propre, 0 conflit.
+- **Aucun correctif posé, et c'est voulu** : les trois défauts sont tranchés NON REPRODUITS / FAUX POSITIFS (§B.7, §B.8, décision M2 10:24Z
+  « on ne fabrique pas de défaut pour avoir un rouge »). Il n'y a pas de rouge honnête à écrire, donc pas de correctif.
+- **Bancs** (node, `./node_modules/.bin/vitest`, env -u des VITE_SUPABASE_* et des 11 proxys, liste filtrée par filtre-transitif) :
+  `w11-chat-gardiens.test.js` + `design.klassen-existieren.test.js` : **12/12 verts** après la refusion.
+- **Bancs navigateur à jouer par la fenêtre de preuves du 36** : `scripts/m3-css/sticky-peinture.mjs` (m3/css-balayage-1111) sur chat⧉neue-nachricht
+  et chat⧉antraege-belege, 2 thèmes ; la re-mesure de `ma.json` avec `messen.js` @307c3bc25b (attendu sticky-transparent 100 → 0).
+- **Non touché** : App.jsx, styles.js, roles.js, src/lib/**, zone LN, ma.json.
+- **Prochaine étape** : aucune côté wagon ; RENDU envoyé.
