@@ -1,0 +1,8 @@
+{
+  "doppelklick": { "ok": true, "amServer": 1, "file": {}, "ecritures": 5 },
+  "antwort-weg": { "ok": true, "amServer": 1, "file": {}, "reponsesCoupees": 1, "ecritures": 7, "kollisionAEcran": false },
+  "zwei-tabs": { "ok": true, "amServer": 1, "file": {}, "file2": {}, "ecritures": 9 },
+  "online-mehrfach": { "ok": true, "amServer": 1, "file": {}, "ecritures": 4 },
+  "reload-mitten": { "ok": true, "amServer": 1, "file": {}, "ecritureRetenue": true, "ecritures": 2 },
+  "fremd-geaendert": { "ok": true, "amServer": 1, "file": {}, "changementBureauGarde": true, "ecritures": 8 }
+}
