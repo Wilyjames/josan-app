@@ -95,7 +95,7 @@ export function planungBackend() {
   if (DEMO) return "kv"; // démo : toujours l'implémentation mémoire actuelle
   try {
     const v = typeof localStorage !== "undefined" ? localStorage.getItem(FLAG_KEY) : null;
-    if (BACKENDS.includes(v)) return v;
+    if (BACKENDS.includes(v) && !lokalerFlagNurOhneTeam()) return v;   // 12.11 · M2 F1 : sous read_from["planung:lokaler_flag_nur_ohne_team"] = "ein", en mode équipe, la décision d équipe prime (fin du fichier) ; AUS : comme avant
   } catch { /* localStorage indisponible */ }
   // Hors mode équipe (pas de `window.storage` : poste sans backend, banc), le
   // comportement historique reste : KV, ou « dual » sur demande locale.
@@ -156,7 +156,7 @@ export async function planungBackendBereit(frist = 3000) {
   if (DEMO || !istTeamModus()) return planungBackend();
   try {
     const v = typeof localStorage !== "undefined" ? localStorage.getItem(FLAG_KEY) : null;
-    if (BACKENDS.includes(v)) return v;
+    if (BACKENDS.includes(v) && !lokalerFlagNurOhneTeam()) return v;   // 12.11 · M2 F1 : idem l.98 (fin du fichier)
   } catch { /* localStorage indisponible */ }
   if (BACKENDS.includes(appConfigFlag)) return appConfigFlag;
   await ladeAppConfigFlag({ erzwingen: true, frist });
@@ -1455,7 +1455,7 @@ export const PLAN_REJEU_TEXT = Object.freeze({
 });
 function rejeuGrund(e) {
   const code = String((e && e.code) || "");
-  if (code === "kv_aermer") return { grund: "kv_aermer", text: PLAN_REJEU_TEXT.kv_aermer, erneut: false };  if (code === "nicht_planbar") return { grund: "nicht_planbar", text: PLAN_TABELLEN_REFUS.nicht_planbar, erneut: false };   // Plansperre (20261111429900) : rejouer la même semaine se refuserait encore — dit, jamais « Erneut versuchen »
+  if (code === "kv_aermer") return { grund: "kv_aermer", text: PLAN_REJEU_TEXT.kv_aermer, erneut: false };  if (istNichtPlanbar(e)) return { grund: "nicht_planbar", text: PLAN_TABELLEN_REFUS.nicht_planbar, erneut: false };   // Plansperre (20261111429900) : rejouer la même semaine se refuserait encore — dit, jamais « Erneut versuchen »
   if (istNetzAusfall(e)) return { grund: "netz", text: PLAN_REJEU_TEXT.netz, erneut: true };
   if (code === "ueberholt") return { grund: "ueberholt", text: PLAN_REJEU_TEXT.ueberholt, erneut: false };
   if (istRechtRefus(e)) return { grund: "recht", text: PLAN_REJEU_TEXT.recht, erneut: false };
@@ -1957,4 +1957,81 @@ function praesenzFrischMerken(tag, roh) { _praesenzFrisch.set(tag, { roh: roh ||
 function praesenzFrischNehmen(tag) {
   const f = _praesenzFrisch.get(tag); _praesenzFrisch.delete(tag);
   return f && Date.now() - f.am < 2000 ? f.roh : null;
+}
+
+// ============================================================
+//  12.11.2026 · M2 — PLANSPERRE CÔTÉ CLIENT, SUITE (relevé M2.chef-serveur-2).
+//  Ajouté EN FIN DE FICHIER : les lignes du haut sont citées par numéro.
+//  Serveur : 20261111429900 + 20261111429950, interrupteur
+//  read_from["plan.sperre_serveur"] = "ein". Fiche du client :
+//  docs/schalter/planung-lokaler-flag-nur-ohne-team.md.
+//
+//  F1 · LE DRAPEAU LOCAL NE PRIME PLUS SUR L'ÉQUIPE — SOUS INTERRUPTEUR.
+//  `localStorage["v2:read_from"]` (FLAG_KEY, drapeau de recette) primait en
+//  mode équipe (l.98 `planungBackend`, l.159 `planungBackendBereit`) : un
+//  poste qui l'a gardé à « kv » ou « dual » écrit la semaine au KV alors que
+//  l'équipe est en « tables ». Sous 429950, une semaine absente des tables
+//  écrite au KV avec un homme gesperrt est refusée (42501 nicht_planbar).
+//  Interrupteur CLIENT read_from["planung:lokaler_flag_nur_ohne_team"] :
+//    · "ein" (valeur exacte), en mode équipe, hors DÉMO : le drapeau local
+//      est ignoré, la décision d'équipe (app_config read_from.planung, sinon
+//      le défaut d'équipe « tables ») décide ;
+//    · absent, toute autre valeur, carte jamais lue : AUS = la prod mot pour
+//      mot (le drapeau local prime) ;
+//    · hors mode équipe et en DÉMO : rien ne change, quelle que soit la valeur.
+//  La carte est lue SANS rien lancer (`konfigZuletzt`, la dernière carte que
+//  backendFlag a lue) : sous AUS, aucune requête, aucune attente de plus.
+//  Le drapeau local n'est pas effacé (sous AUS il garde son effet ; un retour
+//  arrière le retrouve).
+//
+//  F2 · LE REFUS nicht_planbar DE LA VOIE KV EST RECONNU.
+//  La 1re correction (l.493, l.1458) reconnaissait le refus des TABLES
+//  (`plan_woche_schreiben` → { ok:false, code:"nicht_planbar" }). Le refus de
+//  la voie KV (`kv.writeWeek` → `sSet` → app_state, greffe ③ de 429950 sur
+//  plan_week_kopie_pruefen) revient en erreur PostgREST : code "42501",
+//  message « nicht_planbar: … », hint "plan.sperre_serveur". Il tombait en
+//  refus de droit (istRechtRefus) ou montrait le texte brut du serveur.
+//  Désormais : la même phrase (PLAN_TABELLEN_REFUS.nicht_planbar), le même
+//  code "nicht_planbar", `erneut: false` ; au rejeu, `rejeuGrund` le classe
+//  pareil (jamais « Erneut versuchen »). Le statut 403 est gardé : pour la
+//  file hors ligne (storage.js `istVerweigert`), il reste un refus ferme,
+//  retenu, jamais renvoyé en boucle comme un tunnel.
+//  Bancs : src/__tests__/m2-plansperre-client-2-1111/
+// ============================================================
+import { konfigZuletzt as _lfKarte } from "../backendFlag.js";
+export const LOKALER_FLAG_SCHALTER = "planung:lokaler_flag_nur_ohne_team";
+/** F1 : `true` seulement en mode équipe, hors DÉMO, et si la carte lue porte
+ *  exactement "ein". Ne lance aucune lecture, ne jette jamais. */
+export function lokalerFlagNurOhneTeam() {
+  try {
+    if (DEMO || !istTeamModus()) return false;
+    const k = _lfKarte();
+    return !!k && typeof k === "object" && k["planung:lokaler_flag_nur_ohne_team"] === "ein";
+  } catch { return false; }
+}
+/** F2 : le refus Plansperre, d'où qu'il vienne (tables : code "nicht_planbar" ;
+ *  KV / REST : 42501 ou hint plan.sperre_serveur, message « nicht_planbar » ;
+ *  erreur RPC passée par `wurf` : sans code, « …: nicht_planbar: … »). */
+export function istNichtPlanbar(e) {
+  if (!e || typeof e !== "object") return false;
+  const code = String(e.code || "");
+  if (code === "nicht_planbar") return true;
+  const m = String(e.message || "");
+  if (code === "42501" || e.hint === "plan.sperre_serveur") return /\bnicht_planbar\b/.test(m);
+  return !code && /(^|:\s*)nicht_planbar:/.test(m);   // le même refus passé par `wurf` (l.478 : « plan_woche_schreiben: nicht_planbar: … », sans code)
+}
+/** F2 : l'erreur de la voie KV, rendue comme celle des tables. Toute autre erreur repart telle quelle. */
+export function nichtPlanbarAusKv(e) {
+  if (!istNichtPlanbar(e) || String(e.code || "") === "nicht_planbar") return e;
+  const n = new Error(PLAN_TABELLEN_REFUS.nicht_planbar);
+  n.code = "nicht_planbar"; n.grund = "nicht_planbar"; n.erneut = false;
+  n.status = e.status != null ? e.status : 403; n.hint = e.hint || "plan.sperre_serveur"; n.kaesten = []; n.cause = e;
+  if (e.bereitsGemeldet) n.bereitsGemeldet = e.bereitsGemeldet;
+  return n;
+}
+{
+  const _psKvWrite = kv.writeWeek;
+  kv.writeWeek = async function writeWeek(tag, week) {
+    try { return await _psKvWrite.call(this, tag, week); } catch (e) { throw nichtPlanbarAusKv(e); }
+  };
 }
