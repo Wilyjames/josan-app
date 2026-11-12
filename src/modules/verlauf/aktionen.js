@@ -662,6 +662,7 @@ export const AKTION_LABEL = {
   // sortirait de tt() et resterait allemand pour cinq langues sur six.
   ln_phase_gesetzt: "Phase des Leistungsnachweises gesetzt",
   ln_phase_zurueck: "Phase des Leistungsnachweises zurückgenommen",
+  ln_art_gewaehlt: "Art des Leistungsnachweises gewählt",   // ln/managementRepository.js
   material_verlust_ma_gemeldet: "Materialverlust vom Mitarbeiter gemeldet",   // material/repository.js
   ln_zeitraum_akzeptiert: "Leistungsnachweis für den Zeitraum akzeptiert",
   ln_zeitraum_alle: "Leistungsnachweis dem ganzen Zeitraum zugeordnet",
