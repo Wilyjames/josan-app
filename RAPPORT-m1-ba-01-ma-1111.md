@@ -238,3 +238,9 @@ Banc : la « Plan an alle senden » du banc écrit aussi `state:wa` (registre «
 ## POINT D'ARRÊT (01:20Z)
 Liste M1 00:41Z faite (cas 1-5). Ouvert chez A : BA01-APP-1 (onBrett, G7b), BA01-APP-2 (LN hors ligne), BA01-APP-3 (Krank hors ligne « gesendet »), T-02 App.jsx ; BA01-LIB-1 pris (A.l-refus lot 7).
 Au « TRAIN 33a en prod » : merge + rejeu pointer hors ligne.
+
+## 20. BA06-B2 (M1 00:46Z) — Krank d'un MA sans Vertrag → Lohn-Monat
+Un essai valide (g17 krankOhneVertrag). Le navigateur Lohn lit la Krank « genehmigt » 1 s après la confirmation, sans recharger (rpc/app_state_eigen_viele_lesen) :
+pas de lecture périmée, src/lib/storage hors de cause. Mais la ligne du Lohn-Monat (November 2026) ne montre ni « 🤒 Krank » ni « unbezahlt (kein Vertrag) »,
+même après rechargement → domaine lohn (kategorienAusDaten/katJe → LohnBereich.jsx:1329/1336), trace envoyée à M1.ba-03, M1.ba-06, M1.
+Capture `ba06-b2-lohn-nach-reload.png`. (Banc : une Krank seedée de Milan Alder aux mêmes dates — les deux premiers passages l'avaient confirmée par erreur, écartés.)
