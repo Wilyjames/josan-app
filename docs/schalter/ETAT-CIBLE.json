@@ -1103,6 +1103,15 @@
    "valeur_ein": "ein",
    "fiche": "docs/schalter/kraftstoff-motiv-pflicht.md",
    "migration": "20261112431330_m2_kraftstoff_motiv_pflicht.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "komm:zuruecknehmen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/komm-zuruecknehmen.md",
+   "migration": "20261112418500_komm_zuruecknehmen_nur_autor.sql"
   }
  ]
 }
