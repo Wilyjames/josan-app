@@ -54,4 +54,4 @@
 | T48 | M1 | haute | PRIS par M1.ba-15 @07:55Z | — | concepts/T48.md — Bautagebuch de chantier (Sakra + Einsatzleitung, client après validation) |
 | T49 | M1 | haute | PRIS par M1.ba-14 @08:30Z | — | concepts/T49.md — Retirer un message envoyé (sort sceaux-morts ② du rouge) |
 | T50 | A.chef-train | normale | LIBRE | après le 34 | Angle mort de la regex IDIOM.anhaengen (`[...((`) dans gate-sweep.mjs l.247 : la corriger et rendre la liste des portes reclassées AVANT de fondre (mesure A.chef-lib …1ch8) |
-| T51 | M1 | haute | LIBRE | fichier remis par le propriétaire à M1 | concepts/T51.md — Projekte & Nachtrag construit exactement sur le modèle du tableur « Nachtrag-Tracker » (4 Lose) + projet identifié dans le Wochenplan |
+| T51 | M1 | haute | PRIS par M1 (analyse du tableur) + M1.ba-04 (carte côté app) @08:40Z | fichier remis par le propriétaire à M1 | concepts/T51.md — Projekte & Nachtrag construit exactement sur le modèle du tableur « Nachtrag-Tracker » (4 Lose) + projet identifié dans le Wochenplan |
