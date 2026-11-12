@@ -95,10 +95,17 @@ async function oeffnen(page, drole, eintrag) {
   await warten(1800);
 }
 
+/** MA : le Profil s'ouvre par le menu de l'avatar (au téléphone, la barre du bas n'a pas d'onglet « Profil » ;
+ *  au bureau, `ma-tab-profil` ouvre ce même menu — modules/tutorial/hostGesten.js#profilZeile, mesuré le 11.11). */
+async function maProfilOeffnen(page) {
+  await page.evaluate(() => { const m = document.querySelector('[data-anker="ma-kopf-menu"]') || document.querySelector('[data-anker="ma-tab-profil"]'); if (m) m.click(); }); await warten(700);
+  await page.evaluate(() => { const r = document.querySelector('[data-anker="ma-kopf-gesten"] [data-anker="ma-avatar"]'); if (r) r.click(); }); await warten(300);
+}
+
 async function dunkelSchalten(page, drole) {
   if (drole === "mitarbeiter") {
     await page.setViewportSize({ width: 375, height: 812 }); await warten(800);   // la boucle 403 finit à 1280 : l'onglet Profil est celui du téléphone
-    await page.evaluate(() => { const e = document.querySelector('[data-anker="ma-tab-profil"]'); if (e) e.click(); }); await warten(1500);
+    await maProfilOeffnen(page); await warten(1500);
     await page.evaluate(() => { const b = [...document.querySelectorAll(".mx-seg button")].find((x) => x.innerText.trim() === "Dunkel") || [...document.querySelectorAll("button")].find((x) => x.innerText.trim() === "Dunkel"); if (b) { b.scrollIntoView(); b.click(); } });
   } else await page.evaluate(() => { const b = document.querySelector('button[title="Hell / Dunkel"]'); if (b) b.click(); });
   await warten(800);
@@ -108,7 +115,7 @@ async function dunkelSchalten(page, drole) {
 async function hellSchalten(page, drole) {
   if (drole === "mitarbeiter") {
     await page.setViewportSize({ width: 375, height: 812 }); await warten(800);   // la boucle 403 finit à 1280 : l'onglet Profil est celui du téléphone
-    await page.evaluate(() => { const e = document.querySelector('[data-anker="ma-tab-profil"]'); if (e) e.click(); }); await warten(1500);
+    await maProfilOeffnen(page); await warten(1500);
     await page.evaluate(() => { const b = [...document.querySelectorAll(".mx-seg button")].find((x) => x.innerText.trim() === "Hell") || [...document.querySelectorAll("button")].find((x) => x.innerText.trim() === "Hell"); if (b) { b.scrollIntoView(); b.click(); } });
   } else await page.evaluate(() => { if (document.documentElement.dataset.theme === "dark") { const b = document.querySelector('button[title="Hell / Dunkel"]'); if (b) b.click(); } });
   await warten(800);
@@ -120,7 +127,7 @@ async function schriftGroesser(page, drole, ziel) {
   for (let n = 0; n < 8; n++) {
     const fs = Number(await page.evaluate(() => document.documentElement.dataset.fsProzent || 100));
     if (fs >= ziel) return fs;
-    if (drole === "mitarbeiter") { await page.setViewportSize({ width: 375, height: 812 }); await warten(500); await page.evaluate(() => { const e = document.querySelector('[data-anker="ma-tab-profil"]'); if (e) e.click(); }); await warten(1200); }
+    if (drole === "mitarbeiter") { await page.setViewportSize({ width: 375, height: 812 }); await warten(500); await maProfilOeffnen(page); await warten(1200); }
     await page.evaluate(() => { const b = [...document.querySelectorAll('button[aria-label="Schrift größer"]')].find((x) => !x.disabled); if (b) b.click(); });
     await warten(700);
   }
