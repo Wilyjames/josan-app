@@ -1,0 +1,56 @@
+// T51 · W2 calcul — décision E2 de M1 (12.11.2026) : « Bezahlt » a UNE source, tracker.js.
+//   1) date de paiement valide ≤ heute = Bezahlt ; 2) sans date mais validé = compté (ohneDatumZaehltValidiert, défaut true) ;
+//   3) date dans le futur = ne compte pas (reste RE offen). Plus l'affichage « 33,93 % » (B-KPI-4, l'arrondi exact).
+import { describe, it, expect } from "vitest";
+import { lnStatusProjekt, losTracker, projektTracker, trackerParameter, prozentDe, LN_STATUS } from "../../modules/projekte/tracker.js";
+import { PARAM, projekt, LOS } from "./_welt.js";
+
+const cent = (x, v) => expect(Math.round(x * 100) / 100).toBe(v);
+/** Le Los 010 du jeu fictif, sa 1re ligne (RE-010-1, payée le 15.04.2026) modifiée par `aend`. */
+const los010 = (aend) => ({ ...LOS["010"], abrufe: LOS["010"].abrufe.map((a, i) => (i === 0 ? { ...a, ...aend } : a)) });
+const zeile = (los, opt) => lnStatusProjekt({ lose: [los] }, PARAM, opt).get(los.id)[0];
+
+describe("E2 — Bezahlt", () => {
+  it("cas 1 : date de paiement valide ≤ heute = Bezahlt (le jour même compte)", () => {
+    const z = zeile(los010({}), { heute: "2026-04-15" });
+    expect(z.status).toBe(LN_STATUS.BEZAHLT); expect(z.bezahltOhneDatum).toBe(false); expect(z.bezahltZukunft).toBe(false);
+    expect(zeile(los010({}), { heute: "2026-12-31" }).status).toBe(LN_STATUS.BEZAHLT);
+    expect(zeile(los010({}), {}).status).toBe(LN_STATUS.BEZAHLT);   // sans heute : toute date valide compte
+  });
+  it("cas 2 : sans date mais validé = compté (ohneDatumZaehltValidiert, défaut true) ; false → RE offen", () => {
+    expect(trackerParameter({}).ohneDatumZaehltValidiert).toBe(true);
+    const L = los010({ bezahltAm: "", validiert: true });
+    const z = zeile(L, { heute: "2026-11-12" });
+    expect(z.status).toBe(LN_STATUS.BEZAHLT); expect(z.bezahltOhneDatum).toBe(true); expect(z.kurvenDatum).toBe("2026-03-31");
+    const k = losTracker(L, { param: PARAM, heute: "2026-11-12" }).kpi;
+    cent(k.bezahltNetto, 91169.75); expect(k.lnBezahlt).toBe(2); expect(k.reOffenAnzahl).toBe(1);   // pas compté deux fois
+    const aus = lnStatusProjekt({ lose: [L] }, { ...PARAM, ohneDatumZaehltValidiert: false }, { heute: "2026-11-12" }).get(L.id)[0];
+    expect(aus.status).toBe(LN_STATUS.RE_OFFEN);
+    expect(zeile(los010({ bezahltAm: "", validiert: "ja" }), {}).status).toBe(LN_STATUS.RE_OFFEN);   // seul `true` vaut validé
+    expect(zeile(los010({ bezahltAm: "31.04.2026", validiert: false }), {}).status).toBe(LN_STATUS.RE_OFFEN); // date invalide, non validé
+  });
+  it("cas 3 : date dans le futur = ne compte pas (RE offen, signalé)", () => {
+    const z = zeile(los010({}), { heute: "2026-04-14" });   // la veille du paiement
+    expect(z.status).toBe(LN_STATUS.RE_OFFEN); expect(z.bezahltZukunft).toBe(true);
+    const k = losTracker(los010({ bezahltAm: "2026-12-01" }), { param: PARAM, heute: "2026-11-12" }).kpi;   // 010-2 (20.06) reste payé
+    cent(k.bezahltNetto, 44369.75); expect(k.lnBezahlt).toBe(1); expect(k.reOffenAnzahl).toBe(2);
+    // le Los 013 du jeu (paiements des 20 et 30.11) au 12.11 : rien de payé
+    const T = projektTracker(projekt(), { param: PARAM, heute: "2026-11-12" });
+    expect(T.lose.find((x) => x.losId === "los_013").kpi.lnBezahlt).toBe(0);
+  });
+  it("vue mensuelle : un LN validé sans date se place à son LN-Datum ; sans aucune date, dès le 1er mois", () => {
+    const T = projektTracker({ lose: [los010({ bezahltAm: "", validiert: true })] }, { param: PARAM, heute: "2026-11-12" });
+    const z = (iso) => T.monate.find((m) => m.monat === iso).lose[0];
+    cent(z("2026-03-01").bezahltNetto, 46800); expect(z("2026-04-01").bezahltNetto).toBe(0);
+    const T2 = projektTracker({ lose: [los010({ bezahltAm: "", datum: "", validiert: true })] }, { param: PARAM, heute: "2026-11-12" });
+    cent(T2.monate[0].lose[0].bezahltNetto, 46800); expect(T2.monate[11].lose[0].restEnde).toBeCloseTo(T2.lose[0].kpi.restNetto, 6);
+  });
+});
+
+describe("affichage du % Rest", () => {
+  it("B-KPI-4 : 46 830,25 / 138 000 s'affiche « 33,93 % » (T51-BANCS écrit 33,94 %, corrigé par ba-04)", () => {
+    const T = projektTracker(projekt(), { param: PARAM, heute: "2026-12-31" });
+    expect(prozentDe(T.lose.find((x) => x.losId === "los_010").kpi.restAnteil)).toBe("33,93 %");
+    expect(prozentDe(0.6609, 2)).toBe("66,09 %"); expect(prozentDe(1, 0)).toBe("100 %"); expect(prozentDe(0.12345, 1)).toBe("12,3 %");
+  });
+});

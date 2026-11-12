@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { projektTracker, STATUS } from "../../modules/projekte/tracker.js";
 import { PARAM, projekt, REGISTER, LOS, pos } from "./_welt.js";
 
-const T = projektTracker(projekt(), { register: REGISTER, param: PARAM, heute: "2026-11-12" });
+const T = projektTracker(projekt(), { register: REGISTER, param: PARAM, heute: "2026-12-31" });
 const L = (k) => T.lose.find((x) => x.losId === "los_" + k);
 const erwarte = (id, k, p, e) => it(`${id} · Los ${k} ${p}`, () => {
   const x = pos(L(k), p);
