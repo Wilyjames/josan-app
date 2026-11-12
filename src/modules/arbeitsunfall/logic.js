@@ -1,0 +1,78 @@
+// ============================================================
+//  T01 · ARBEITSUNFALL MELDEN + VERBANDBUCH (12.11.2026, M1.ba-04, file commune URGENT).
+//  Pur : aucune I/O. Le serveur (20261112418460) rejuge tout ; ces règles ne servent
+//  qu'à dire le refus À CÔTÉ du champ, avant l'envoi, avec les mêmes mots.
+//
+//  ART. 9 DSGVO — CE QUI SORT DU REGISTRE. Le Verbandbuch (Hergang, Körperteil,
+//  Erste Hilfe, Arbeitsunfähigkeit) ne se lit que par verbandbuch_lesen
+//  (lesen.verbandbuch : Verwaltung, Lohn). La cloche et le Verlauf, que
+//  d'autres profils lisent, ne portent QUE le fait, le nom, la Baustelle et
+//  l'heure : jamais le corps, jamais la Arbeitsunfähigkeit.
+// ============================================================
+import { berlinTag, berlinUhr } from "../antraege/logic.js";
+import { anzeigeTag } from "../../lib/dates.js";
+
+/** « 12.11.2026 07:40 », heure de Berlin. */
+export const wannText = (iso) => { const t = iso ? berlinTag(iso) : null; return t ? `${anzeigeTag(t)} ${berlinUhr(iso)}` : "—"; };
+
+/** read_from["ma:arbeitsunfall"] = "an" (data/backendFlag.js#schalterAn). Absent = AUS. */
+export const ARBEITSUNFALL_SCHALTER = "ma:arbeitsunfall";
+
+export const PROBLEM_UNFALL = Object.freeze({ k: "unfall", t: "Arbeitsunfall / Verletzung", s: "an Verwaltung und Einsatzleitung · Verbandbuch" });
+
+export const OHNE_NETZ_TEXT = "Ohne Netz kann die Unfallmeldung nicht gesendet werden — deine Eingabe bleibt stehen. Bitte mit Netz erneut senden. Bei einer schweren Verletzung sofort anrufen.";
+export const GESENDET_TEXT = "Arbeitsunfall gemeldet — Verwaltung und Einsatzleitung sind informiert.";
+export const AU_HINWEIS = "Du bist arbeitsunfähig: bitte zusätzlich eine Krankmeldung schicken und dort „Arbeitsunfall“ ankreuzen.";
+
+/** Le premier défaut du formulaire, `{ feld, text }`, ou null. Mêmes mots que le serveur. */
+export function unfallFehler(f, jetzt = new Date()) {
+  const x = f || {};
+  const am = x.am ? new Date(x.am) : null;
+  if (!am || Number.isNaN(am.getTime())) return { feld: "au-am", text: "Wann ist es passiert? Datum und Uhrzeit fehlen" };
+  if (am.getTime() > jetzt.getTime() + 10 * 60e3) return { feld: "au-am", text: "Der Unfall liegt in der Zukunft — bitte Datum und Uhrzeit prüfen" };
+  if (!String(x.baustelle || "").trim()) return { feld: "au-bs", text: "Auf welcher Baustelle? Baustelle fehlt" };
+  if (!String(x.hergang || "").trim()) return { feld: "au-hg", text: "Was ist passiert? Bitte kurz beschreiben" };
+  if (!String(x.koerperteil || "").trim()) return { feld: "au-kt", text: "Welcher Körperteil ist verletzt?" };
+  if (typeof x.ersteHilfe !== "boolean") return { feld: "au-eh", text: "Erste Hilfe geleistet? Bitte Ja oder Nein" };
+  if (typeof x.arbeitsunfaehig !== "boolean") return { feld: "au-au", text: "Arbeitsunfähig? Bitte Ja oder Nein" };
+  return null;
+}
+
+/** La valeur d'un champ datetime-local « maintenant » (heure locale de l'appareil). */
+export function jetztLokal(d = new Date()) {
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/** Les cloches d'une déclaration : Verwaltung et Einsatzleitung, SANS rien de médical. */
+export function unfallGlocken(r) {
+  if (!r || !r.id) return [];
+  const wann = r.unfall_am ? wannText(r.unfall_am) : "";
+  const text = [r.ma_name || "Ein Mitarbeiter", r.baustelle || "", wann].filter(Boolean).join(" · ");
+  return [
+    { an: "dispo:verwaltung", typ: "arbeitsunfall", prioritaet: "wichtig", id: `arbeitsunfall:${r.id}:verwaltung`,
+      titel: "Arbeitsunfall gemeldet", text: text + " — Eintrag im Verbandbuch", ziel: { view: "verwaltung", tab: "verbandbuch" } },
+    { an: "dispo:einsatzleiter", typ: "arbeitsunfall", prioritaet: "wichtig", id: `arbeitsunfall:${r.id}:einsatzleiter`,
+      titel: "Arbeitsunfall gemeldet", text: text + " — bitte Einsatz prüfen", ziel: { view: "dispo" } },
+  ];
+}
+
+/** La trace du Verlauf : le fait, sans rien de médical. */
+export function unfallSpur(r) {
+  return { domaene: "arbeitsunfall", aktion: "arbeitsunfall_gemeldet", akteur: (r && r.ma_name) || null, rolle: "mitarbeiter",
+    ref: { arbeitsunfallId: r && r.id, mitarbeiterId: r && r.ma_id }, details: r && r.baustelle ? "Baustelle: " + r.baustelle : null };
+}
+
+const jaNein = (b) => (b === true ? "ja" : b === false ? "nein" : "—");
+
+/** Les colonnes du Verbandbuch (écran et PDF), dans l'ordre du registre papier. */
+export const VERBANDBUCH_KOPF = ["Datum / Uhrzeit", "Name", "Baustelle", "Hergang", "Verletzung", "Zeuge", "Erste Hilfe", "Arbeitsunfähig", "Gemeldet am"];
+
+export function verbandbuchZeilen(liste) {
+  return (Array.isArray(liste) ? liste : []).filter((r) => r && !r.archiviert_am).map((r) => [
+    wannText(r.unfall_am),
+    r.ma_name || r.ma_id || "—", r.baustelle || "—", r.hergang || "—", r.koerperteil || "—", r.zeuge || "—",
+    jaNein(r.erste_hilfe), jaNein(r.arbeitsunfaehig),
+    wannText(r.gemeldet_am),
+  ]);
+}
