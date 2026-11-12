@@ -20,7 +20,7 @@ export function VorbereitungenListe({ vorbereitungen, serverListe = null, dauerL
   const fehlen = Array.isArray(dauerListe) && Array.isArray(serverListe)
     ? dauerListe.filter((a) => a && !serverListe.some((s) => s && s.id === a.id)).length : 0;
   return (
-    <div className="jah-server" data-anker="assistent.dauer.server">
+    <div data-anker="assistent.dauer.server">
       <h5 className="jah-h">{tt("Vom Server vorbereitet")}</h5>
       {warten === null ? <p className="ja-stumm" data-anker="assistent.dauer.server-ungelesen">{tt("nicht gelesen")}</p> : null}
       {warten && !warten.length ? <p className="ja-stumm" data-anker="assistent.dauer.server-leer">{tt("Nichts wartet auf dein Ja.")}</p> : null}
@@ -28,7 +28,7 @@ export function VorbereitungenListe({ vorbereitungen, serverListe = null, dauerL
         <ul className="jah-liste" data-anker="assistent.dauer.server-wartet">
           {warten.map((v) => (
             <li key={v.dauerauftragId + "@" + v.faelligAm} className="jah-zeile">
-              <span className="jah-text">{v.satz}</span>
+              <span className="jah-satz">{v.satz}</span>
               <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.dauer.server-ja" disabled={busy || !onJa}
                 onClick={() => onJa && onJa(v)}>{tt("Ja, vorbereiten")}</button>
               <button type="button" className="ja-btn" data-anker="assistent.dauer.server-nein" disabled={busy || !onNein}
@@ -37,7 +37,7 @@ export function VorbereitungenListe({ vorbereitungen, serverListe = null, dauerL
         </ul>) : null}
       {fehlen > 0 && onSichern ? (
         <button type="button" className="ja-btn" data-anker="assistent.dauer.server-sichern" disabled={busy}
-          onClick={onSichern}>{tt("Auf dem Konto sichern")} <span className="jah-zahl">{fehlen}</span></button>) : null}
+          onClick={onSichern}>{tt("Auf dem Konto sichern")} <span className="ja-zahl">{fehlen}</span></button>) : null}
     </div>
   );
 }

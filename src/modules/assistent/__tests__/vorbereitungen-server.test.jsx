@@ -56,7 +56,7 @@ describe("③ la liste", () => {
   it("« Auf dem Konto sichern » compte les ordres de l'appareil absents du compte", () => {
     const h = html({ vorbereitungen: [], dauerListe: [...LISTE, { ...LISTE[0], id: "a2" }], serverListe: [{ id: "a1" }], onSichern: () => {} });
     expect(h).toContain('data-anker="assistent.dauer.server-sichern"');
-    expect(h).toMatch(/<span class="jah-zahl">1<\/span>/);
+    expect(h).toMatch(/<span class="ja-zahl">1<\/span>/);
     expect(html({ vorbereitungen: [], dauerListe: LISTE, serverListe: [{ id: "a1" }], onSichern: () => {} })).not.toContain("server-sichern");
     expect(html({ vorbereitungen: [], dauerListe: LISTE, serverListe: null, onSichern: () => {} })).not.toContain("server-sichern");
   });
