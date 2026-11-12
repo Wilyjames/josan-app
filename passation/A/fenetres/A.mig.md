@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:44Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:12Z (heures de mes messages de 09:13 à 09:44 : en avance, horloge réelle 09:05–09:12Z)
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL (PGlite et PG16 en local) avant toute pose. Je PRÉPARE : sondes, LISTE-POSE, verdicts. A et A.chef-train POSENT. Je ne touche ni staging ni prod (aucun geste).
