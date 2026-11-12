@@ -19,3 +19,7 @@ Fait par M2.chef-preuves, 12.11, signé M2 <m2@bus>. L'express 33b (BA06-B2 ①)
 | PROUVÉES | ROUVERTES | pas dans ce train | non tranchables | ouvertes (dont PRÊTE-AUS) | décisions | total |
 |---|---|---|---|---|---|---|
 | 406 | 0 | 42 | 17 | 79 | 12 | 556 |
+
+
+## Correction 12.11 13:25Z
+- p050-lupe n'est PAS une faute de l'app (fautes-app …abnh, M2 d'accord). La « .rouge » est une copie périmée, absente de la prod ; le banc à jour, p050-lupe-findet-papierkorb-nicht.test.js + -schirm, est vert sur ed7fbec01e (5/5). Retiré de la liste des fautes de l'app ci-dessus.
