@@ -9,8 +9,8 @@
 export const ECHTZEIT_KARTE = {
   "app:aufgabenfilter": [["koordination"]],
   "app:berichtleser": [["koordination"],["nichtkonformitaeten"]],
-  "app:stammdaten": [["abschluss"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["lohn"],["statistik"],["verwaltung"]],
-  "chat:bilanz": [["akten"],["antraege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dokumente"],["erloeszuordnung"],["eventlog"],["fuhrpark"],["koordination"],["kraftstoff"],["ln"],["lohn"],["material"],["nachweis"],["nichtkonformitaeten"],["notation"],["notifications"],["postfach"],["smart"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
+  "app:stammdaten": [["abschluss"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["kraftstoff"],["lohn"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"]],
+  "chat:bilanz": [["akten"],["antraege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dokumente"],["erloeszuordnung"],["eventlog"],["fuhrpark"],["koordination"],["kraftstoff"],["ln"],["lohn"],["material"],["nachweis"],["nichtkonformitaeten"],["notation"],["notifications"],["postfach"],["smart"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "chat:nach_abschluss": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
   "chat:nach_abschluss_tage": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
   "chat:schreiben": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["team-alle"],["team-gruppen-meine"]],
@@ -143,6 +143,7 @@ export const ECHTZEIT_KARTE = {
   "state:unterkunft:elmarke": [["kraftstoff"],["sonstige_antraege"],["unterkunft"],["verwaltung"]],
   "state:unterkunft_entscheidung_regeln": [["kraftstoff"],["sonstige_antraege"],["unterkunft"],["verwaltung"]],
   "state:unterkunft_entscheidungen": [["kraftstoff"],["sonstige_antraege"],["unterkunft"],["verwaltung"]],
+  "state:unterkunft_probleme": [["unterkunft"]],
   "state:unterkunft_regeln": [["kraftstoff"],["sonstige_antraege"],["unterkunft"],["verwaltung"]],
   "state:unterkunft_vertraege": [["abschluss"],["durchfuehrung"],["erloeszuordnung"],["kraftstoff"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"]],
   "state:unterkunft_zahlungen": [["abschluss"],["durchfuehrung"],["erloeszuordnung"],["kraftstoff"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"]],
