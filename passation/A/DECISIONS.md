@@ -35,3 +35,4 @@
 - Anträge : la valeur d'interrupteur est « eigene » ; « an » reste la règle du 11.11.
 - Vague navigateur : arrêt immédiat dès qu'une connexion sortante est acceptée ; les sondes refusées sont tolérées et comptées.
 - conf2 418430 : R2 (copie de procuration par un non-habilité) doit être corrigé et prouvé AVANT montage au 35.
+- T51 (propriétaire, QCM ~10:40Z) : E1–E17 tranchés, tous selon la reco de M1 SAUF E13 : les libellés « 25 % » restent fixes.
