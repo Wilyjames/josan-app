@@ -11,7 +11,7 @@
 | T06 | M1 | normale | LIBRE | — | concepts/T06.md — Urlaub accordé : raccourcir ou annuler |
 | T07 | M1 | normale | PRIS par M1.ba-14 @07:31Z | — | concepts/T07.md — Bußgeld + conducteur à la date + retenue sur paie |
 | T08 | M1 | normale | LIBRE | — | concepts/T08.md — Protocole véhicule daté après coup |
-| T09 | M1 | normale | LIBRE | — | concepts/T09.md — Imputer un coût à une Baustelle archivée |
+| T09 | M1 | normale | PRIS par M1.ba-02 @07:44Z | — | concepts/T09.md — Imputer un coût à une Baustelle archivée |
 | T10 | M1 | normale | PRIS par M1.ba-01 @07:38Z | — | concepts/T10.md — Unterkunft : Kaution, clés, état des lieux |
 | T11 | M1 | basse | LIBRE | — | concepts/T11.md — Chat d'une Baustelle terminée : écrire encore 30 jours |
 | T12 | M2 | haute | LIBRE | — | concepts/T12.md — État cible des interrupteurs de sécurité + alarme de dérive |
