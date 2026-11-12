@@ -7,8 +7,11 @@
 # Secrets (Settings → Secrets and variables → Actions, JAMAIS dans un fichier ni un message) :
 #   SICHERUNG_DB_URL, SICHERUNG_SCHLUESSEL (32 octets base64 ; copie hors ligne chez le propriétaire),
 #   SICHERUNG_R2_ENDPOINT, SICHERUNG_R2_BUCKET, SICHERUNG_R2_KEY_ID, SICHERUNG_R2_SECRET.
-# Le script n'efface ni n'écrase rien ; la rétention 30 + 12 est tenue par le compartiment
+# Le script n'efface ni n'écrase rien sur R2 ; la rétention 30 + 12 est tenue par le compartiment
 # (verrous + cycle de vie, docs/sicherung/R2-EINRICHTUNG.md).
+# Dans la base (décision du propriétaire, 13:07Z) : la photo du jour reçoit la preuve R2
+# (SHA-256 de l'objet RELU sur R2) ; ensuite seulement, les photos quotidiennes ARCHIVÉES qui ont
+# leur preuve sont vidées (UPDATE, aucune ligne supprimée). Sans preuve : rien ne sort.
 # =============================================================================
 name: sicherung-taeglich
 
@@ -74,9 +77,21 @@ jobs:
           umask 077
           T=$(mktemp -d)
           DATEI="${T:?}/josan-sicherung-${TAG}.jsc"
+          # la photo du jour dans la base (idempotente : si le cron de la base l'a déjà faite, rien ne change)
+          psql "$SICHERUNG_DB_URL" -X -At -v ON_ERROR_STOP=1 -v tag="$TAG" <<'SQL'
+          select public.sicherung_taeglich(:'tag'::date);
+          SQL
           INFO=$(psql "$SICHERUNG_DB_URL" -X -At -v ON_ERROR_STOP=1 -c "select public.sicherung_export_buendel()" \
             | node scripts/sicherung/exportieren.mjs --aus "$DATEI")
           echo "$INFO"
           node scripts/sicherung/wiederherstellen.mjs --datei "$DATEI" --pruefen
-          node scripts/sicherung/hochladen.mjs --datei "$DATEI" --tag "$TAG" --info "$INFO"
+          ERGEBNIS=$(node scripts/sicherung/hochladen.mjs --datei "$DATEI" --tag "$TAG" --info "$INFO")
+          echo "$ERGEBNIS"
           shred -u "$DATEI"; rmdir "${T:?}"
+          # la preuve R2 (somme de l'objet relu sur R2), PUIS la sortie des photos archivées prouvées
+          R2SUMME=$(printf '%s' "$ERGEBNIS" | node -e 'const r=JSON.parse(require("fs").readFileSync(0,"utf8")); if(!/^[0-9a-f]{64}$/.test(r.r2Pruefsumme||"")) process.exit(1); process.stdout.write(r.r2Pruefsumme)')
+          psql "$SICHERUNG_DB_URL" -X -At -v ON_ERROR_STOP=1 -v tag="$TAG" -v summe="$R2SUMME" <<'SQL'
+          select public.sicherung_r2_bestaetigen(:'tag'::date, :'summe');
+          select count(public.sicherung_archiv_leeren(id, r2_pruefsumme)) from public.sicherungen
+           where art::text = 'taeglich' and archiviert_am is not null and r2_geprueft_am is not null and geleert_am is null;
+          SQL

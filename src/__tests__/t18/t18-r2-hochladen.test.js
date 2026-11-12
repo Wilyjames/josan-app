@@ -10,7 +10,10 @@
 //   ④ la règle du compartiment (taeglich ≤ 30 j ∪ 1re du mois ≤ 12 mois) = aufbewahrung.mjs, sur 2 ans ;
 //   ⑤ le workflow : éteint sans vars.SICHERUNG_AN == 'ein', 02:17 Berlin été comme hiver, lecture seule,
 //      secrets seulement par ${{ secrets.X }}, aucune valeur, aucun effacement, fichier détruit à la fin ;
-//      chiffré → relu (--pruefen) → envoyé.
+//      chiffré → relu (--pruefen) → envoyé ;
+//   ⑥ la preuve R2 (13:07Z) : l'objet du jour est RELU sur R2 (GET) et sa somme rendue ; un objet
+//      altéré sur R2 → erreur, aucune somme ; le workflow confirme la preuve PUIS vide les photos
+//      archivées prouvées, dans cet ordre, sans DELETE.
 //  ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -28,21 +31,27 @@ const ENV = {
 
 /** Un faux compartiment R2 : garde les objets, honore If-None-Match: *, compte les méthodes. */
 function fach() {
-  const objekte = new Map(), methoden = [];
+  const objekte = new Map(), methoden = [], metas = new Map();
   const holen = async (url, { method, headers, body }) => {
     methoden.push(method);
     expect(headers.authorization).toMatch(/^AWS4-HMAC-SHA256 Credential=BANKSCHLUESSELID\/\d{8}\/auto\/s3\/aws4_request,/);
     const key = new URL(url).pathname.replace(/^\/josan-sicherung-bank\//, "");
     if (method === "HEAD") return { status: objekte.has(key) ? 200 : 404 };
+    if (method === "GET") {
+      if (!objekte.has(key)) return { status: 404 };
+      const b = objekte.get(key), m = metas.get(key);
+      return { status: 200, headers: { get: (n) => (n === "x-amz-meta-sha256" ? m : null) }, arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length) };
+    }
     if (method === "PUT") {
       if (headers["if-none-match"] === "*" && objekte.has(key)) return { status: 412 };
       expect(headers["x-amz-content-sha256"]).toBe(createHash("sha256").update(body).digest("hex"));
       objekte.set(key, Buffer.from(body));
+      metas.set(key, headers["x-amz-meta-sha256"]);
       return { status: 200 };
     }
     return { status: 405 };
   };
-  return { objekte, methoden, holen };
+  return { objekte, methoden, metas, holen };
 }
 
 describe("T18 · R2", () => {
@@ -68,7 +77,9 @@ describe("T18 · R2", () => {
     expect([r3.taeglich.stand, r3.monatlich.stand]).toEqual(["neu", "schon_da"]);
     expect(f.objekte.get("monatlich/josan-sicherung-2026-12.jsc").equals(a)).toBe(true);     // la 1re du mois reste
     expect([...f.objekte.keys()].sort()).toEqual(["monatlich/josan-sicherung-2026-12.jsc", "taeglich/josan-sicherung-2026-12-01.jsc", "taeglich/josan-sicherung-2026-12-02.jsc"]);
-    expect(f.methoden.filter((m) => !["PUT", "HEAD"].includes(m))).toEqual([]);
+    expect(f.methoden.filter((m) => !["PUT", "HEAD", "GET"].includes(m))).toEqual([]);
+    const sha = (x) => createHash("sha256").update(x).digest("hex");
+    expect([r1.r2Pruefsumme, r2.r2Pruefsumme, r3.r2Pruefsumme]).toEqual([sha(a), sha(a), sha(c)]);   // rejoué : la somme de l'objet en place
     expect(JSON.stringify([r1, r2, r3])).not.toContain(ENV.SICHERUNG_R2_SECRET);
   });
 
@@ -112,5 +123,30 @@ describe("T18 · R2", () => {
     expect(ohne).toMatch(/exportieren\.mjs --aus[\s\S]*wiederherstellen\.mjs --datei "\$DATEI" --pruefen[\s\S]*hochladen\.mjs --datei "\$DATEI"/);
     expect(ohne).toMatch(/shred -u "\$DATEI"/);
     expect(ohne).toMatch(/umask 077/);
+  });
+
+  it("⑥ la preuve R2 : relu sur R2 ; objet altéré → aucune somme ; le workflow confirme PUIS vide, sans DELETE", async () => {
+    const f = fach();
+    const a = Buffer.from("JOSAN-SICHERUNG-1 jour un");
+    const r = await hochladen({ datei: a, tag: "2026-12-01", env: ENV, holen: f.holen });
+    expect(r.r2Pruefsumme).toMatch(/^[0-9a-f]{64}$/);
+    expect(f.methoden).toContain("GET");
+    // l'objet est altéré sur R2 après l'envoi : le rejeu du jour ne rend AUCUNE somme
+    f.objekte.set("taeglich/josan-sicherung-2026-12-01.jsc", Buffer.from("altéré"));
+    await expect(hochladen({ datei: a, tag: "2026-12-01", env: ENV, holen: f.holen })).rejects.toThrow(/stimmt nicht/);
+    // R2 ne rend pas l'objet : aucune somme
+    const leer = fach();
+    const kaputt = async (url, o) => (o.method === "GET" ? { status: 404 } : leer.holen(url, o));
+    await expect(hochladen({ datei: a, tag: "2026-12-02", env: ENV, holen: kaputt })).rejects.toThrow(/keine R2-Bestätigung/);
+    // le workflow : envoi → preuve → sortie, dans cet ordre ; la sortie ne prend que les archivées prouvées
+    const y = readFileSync(".github/workflows/sicherung-taeglich.yml", "utf8");
+    const ohne = y.split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
+    const i = (re) => ohne.search(re);
+    expect(i(/hochladen\.mjs --datei/)).toBeGreaterThan(0);
+    expect(i(/sicherung_r2_bestaetigen\(:'tag'::date, :'summe'\)/)).toBeGreaterThan(i(/hochladen\.mjs --datei/));
+    expect(i(/sicherung_archiv_leeren\(id, r2_pruefsumme\)/)).toBeGreaterThan(i(/sicherung_r2_bestaetigen/));
+    expect(ohne).toMatch(/archiviert_am is not null and r2_geprueft_am is not null and geleert_am is null/);
+    expect(ohne).toMatch(/\^\[0-9a-f\]\{64\}\$/);                      // somme vérifiée avant psql
+    expect(i(/sicherung_taeglich\(:'tag'::date\)/)).toBeLessThan(i(/sicherung_export_buendel/));
   });
 });

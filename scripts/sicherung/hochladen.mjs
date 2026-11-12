@@ -92,6 +92,17 @@ async function gibtEs(c, schluessel, holen) {
   throw new Error(`T18: HEAD ${schluessel} → HTTP ${r.status}`);
 }
 
+/** T18 ⑥ : relit l'objet sur R2 et calcule son SHA-256 (la preuve avant toute sortie de la base). */
+async function nachlesen(c, schluessel, holen) {
+  const url = `${c.endpoint}/${c.bucket}/${schluessel}`;
+  const h = signieren({ methode: "GET", url, koerperSha: hex(""), schluesselId: c.schluesselId, geheim: c.geheim });
+  const r = await holen(url, { method: "GET", headers: h });
+  if (r.status !== 200) throw new Error(`T18: GET ${schluessel} → HTTP ${r.status} (keine R2-Bestätigung)`);
+  const koerper = Buffer.from(await r.arrayBuffer());
+  const meta = r.headers && typeof r.headers.get === "function" ? r.headers.get("x-amz-meta-sha256") : null;
+  return { sha: hex(koerper), meta };
+}
+
 /** L'envoi d'un jour. `holen` = fetch (le banc passe un double). */
 export async function hochladen({ datei, tag, info = {}, env = process.env, holen = globalThis.fetch }) {
   const c = konfig(env);
@@ -100,7 +111,13 @@ export async function hochladen({ datei, tag, info = {}, env = process.env, hole
   const meta = { "x-amz-meta-sha256": sha, "x-amz-meta-schema": String(info.schema ?? ""), "x-amz-meta-tabellen": String(info.tabellen ?? ""), "x-amz-meta-zeilen": String(info.zeilen ?? "") };
   const taeglich = await legen(c, k.taeglich, datei, meta, holen);
   const monatlich = (await gibtEs(c, k.monatlich, holen)) ? "schon_da" : await legen(c, k.monatlich, datei, meta, holen);
-  return { tag, sha256: sha, taeglich: { schluessel: k.taeglich, stand: taeglich }, monatlich: { schluessel: k.monatlich, stand: monatlich } };
+  // ⑥ la preuve : l'objet du jour relu sur R2. Neu → même somme que le fichier envoyé ; schon_da (jour
+  // rejoué) → la somme relue doit égaler celle que l'objet porte depuis son premier envoi. Sinon : erreur,
+  // le workflow s'arrête, rien n'est confirmé, rien ne sort de la base.
+  const zurueck = await nachlesen(c, k.taeglich, holen);
+  const soll = taeglich === "neu" ? sha : zurueck.meta;
+  if (!soll || zurueck.sha !== soll) throw new Error(`T18: R2-Nachlesen von ${k.taeglich} stimmt nicht (keine Bestätigung)`);
+  return { tag, sha256: sha, r2Pruefsumme: zurueck.sha, taeglich: { schluessel: k.taeglich, stand: taeglich }, monatlich: { schluessel: k.monatlich, stand: monatlich } };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -15,6 +15,10 @@
 //    ⑥ la migration ne laisse en base aucune fonction T18 qui contienne
 //      « delete from » ; l'outil de remplacement n'existe que dans le SQL de
 //      restauration (pg_temp), et disparaît avec lui.
+//    ⑦ (13:07Z) une photo archivée ne SORT de la base qu'APRÈS la preuve R2 :
+//      refus sans archiviert_am, sans preuve, avec une autre somme ; refus pour
+//      authenticated et anon ; photos manuelles jamais touchées ; la sortie est
+//      un UPDATE (zeilen = [], anzahl = 0), aucune ligne ne disparaît.
 //  ERFUNDENE DATEN : lignes de banc, aucun nom réel, aucune paie.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
@@ -87,7 +91,7 @@ describe("T18 · sauvegarde quotidienne, copie chiffrée, restauration", () => {
 
   it("① le cron quotidien est posé et ne porte que l'appel", async () => {
     const j = await q1(quelle, "select schedule, command from cron.job where jobname = 'sicherung-taeglich'");
-    expect(j).toEqual({ schedule: "7 1 * * *", command: "select public.sicherung_taeglich()" });
+    expect(j).toEqual({ schedule: "17 1 * * *", command: "select public.sicherung_taeglich()" });   // 02:17 Berlin (hiver), UTC fixe
   });
 
   it("② une photo par jour, avec ses tables, sans doublon", async () => {
@@ -178,6 +182,56 @@ describe("T18 · sauvegarde quotidienne, copie chiffrée, restauration", () => {
     const sql = wiederherstellungsSql({ erstellt_am: "x", schema: "x", tabellen: {} });
     expect(sql).toMatch(/create function pg_temp\.t18_einspielen/);
     expect(sql).toMatch(/drop function pg_temp\.t18_einspielen\(text, jsonb\);\ncommit;/);
+  });
+
+  it("⑦ sortie d'une photo archivée : seulement après la preuve R2, par UPDATE, jamais les manuelles", async () => {
+    const SUMME = "a".repeat(64), ANDERE = "b".repeat(64);
+    const zaehlen = async () => q1(quelle, "select (select count(*)::int from public.sicherungen) s, (select count(*)::int from public.sicherung_tabellen) t");
+    // une photo quotidienne AVEC ses tables, hors des 12 mois → archivée par la rétention
+    const alt = (await q1(quelle, "select public.sicherung_taeglich('2024-01-05') r")).r.sicherung_id;
+    expect(alt).toBeTruthy();
+    await q1(quelle, "select public.sicherung_aufbewahrung_markieren('2026-11-12')");
+    expect((await q1(quelle, "select archiviert_am is not null a from public.sicherungen where id = $1", [alt])).a).toBe(true);
+    const tabAlt = (await q1(quelle, "select count(*)::int n, sum(anzahl)::int z from public.sicherung_tabellen where sicherung_id = $1", [alt]));
+    expect(tabAlt.n).toBeGreaterThan(0);
+    const vorher = await zaehlen();
+    // pas de preuve R2 → refus, rien ne bouge
+    await expect(quelle.query("select public.sicherung_archiv_leeren($1, $2)", [alt, SUMME])).rejects.toThrow(/Keine Bestätigung von R2/);
+    // somme mal formée → refus
+    await expect(quelle.query("select public.sicherung_r2_bestaetigen('2024-01-05', 'pas-une-somme')")).rejects.toThrow(/Prüfsumme ungültig/);
+    // la preuve : une fois seulement
+    expect((await q1(quelle, "select public.sicherung_r2_bestaetigen('2024-01-05', $1) n", [SUMME])).n).toBe(1);
+    expect((await q1(quelle, "select public.sicherung_r2_bestaetigen('2024-01-05', $1) n", [ANDERE])).n).toBe(0);
+    // une autre somme → refus
+    await expect(quelle.query("select public.sicherung_archiv_leeren($1, $2)", [alt, ANDERE])).rejects.toThrow(/Keine Bestätigung von R2/);
+    expect((await q1(quelle, "select sum(anzahl)::int z from public.sicherung_tabellen where sicherung_id = $1", [alt])).z).toBe(tabAlt.z);
+    // authenticated et anon : aucun droit sur les deux portes
+    for (const rolle of ["authenticated", "anon"]) {
+      await quelle.exec(`set role ${rolle}`);
+      try {
+        await expect(quelle.query("select public.sicherung_archiv_leeren($1, $2)", [alt, SUMME])).rejects.toThrow(/permission denied/);
+        await expect(quelle.query("select public.sicherung_r2_bestaetigen('2024-01-05', $1)", [SUMME])).rejects.toThrow(/permission denied/);
+      } finally { await quelle.exec("reset role"); }
+    }
+    // une photo quotidienne PROUVÉE mais pas archivée → reste
+    const jung = (await q1(quelle, "select id from public.sicherungen where source_key = 'taeglich|2026-11-12'")).id;
+    expect((await q1(quelle, "select public.sicherung_r2_bestaetigen('2026-11-12', $1) n", [SUMME])).n).toBe(1);
+    await expect(quelle.query("select public.sicherung_archiv_leeren($1, $2)", [jung, SUMME])).rejects.toThrow(/nicht archiviert/);
+    // une photo MANUELLE, même marquée archivée et « prouvée » à la main → jamais touchée
+    const hand = (await q1(quelle, `insert into public.sicherungen (art, welt, quelle, inhalt, source_key, archiviert_am, r2_pruefsumme, r2_geprueft_am)
+      values ('manuell', 'real', 'banc', '{}'::jsonb, 'banc-t18-hand', now(), $1, now()) returning id`, [SUMME])).id;
+    await expect(quelle.query("select public.sicherung_archiv_leeren($1, $2)", [hand, SUMME])).rejects.toThrow(/Nur tägliche/);
+    // la sortie, comme le workflow la lance : seulement les archivées prouvées
+    const n = (await q1(quelle, `select count(public.sicherung_archiv_leeren(id, r2_pruefsumme))::int n from public.sicherungen
+      where art::text = 'taeglich' and archiviert_am is not null and r2_geprueft_am is not null and geleert_am is null`)).n;
+    expect(n).toBe(1);
+    const nach = await q1(quelle, "select count(*)::int n, coalesce(sum(anzahl), 0)::int z, bool_and(zeilen = '[]'::jsonb) leer from public.sicherung_tabellen where sicherung_id = $1", [alt]);
+    expect(nach).toEqual({ n: tabAlt.n, z: 0, leer: true });                    // UPDATE : les lignes restent, vides
+    expect((await q1(quelle, "select geleert_am is not null g from public.sicherungen where id = $1", [alt])).g).toBe(true);
+    const danach = await zaehlen();
+    expect(danach).toEqual({ s: vorher.s + 1, t: vorher.t });                  // +1 = la photo manuelle du banc ; rien n'a disparu
+    // rejouer : rien de plus
+    expect((await q1(quelle, "select public.sicherung_archiv_leeren($1, $2) n", [alt, SUMME])).n).toBe(0);
   });
 });
 

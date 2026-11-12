@@ -23,18 +23,39 @@
 --   scripts/sicherung/wiederherstellen.mjs) crée la sienne dans pg_temp, DANS sa
 --   transaction, sur la base CIBLE seulement. Chiffrement : scripts/sicherung/*,
 --   procédure : docs/sicherung/WIEDERHERSTELLUNG.md.
--- ⑤ cron 'sicherung-taeglich' à 01:07 UTC (loin de 02:41, 03:17, 03:23).
+-- ⑤ cron 'sicherung-taeglich' à 01:17 UTC = 02:17 Berlin en hiver, 03:17 en été
+--   (décision M2 13:07Z : UTC fixe, toujours la nuit, sans correction à la main).
+-- ⑥ SORTIE DES COPIES ARCHIVÉES (décision du propriétaire, 13:07Z) : une photo
+--   'taeglich' archivée par ③ est VIDÉE seulement APRÈS la preuve que la copie
+--   du même jour est sur R2 :
+--   · sicherung_r2_bestaetigen(p_tag, p_pruefsumme) : le workflow l'appelle
+--     APRÈS avoir relu l'objet sur R2 et comparé son SHA-256 au fichier envoyé ;
+--     pose r2_pruefsumme et r2_geprueft_am sur la photo du jour (une fois).
+--   · sicherung_archiv_leeren(p_sicherung_id, p_r2_pruefsumme) : n'agit que sur
+--     une photo 'taeglich', archivée, prouvée sur R2, avec la MÊME somme ; vide
+--     par UPDATE (zeilen = '[]', anzahl = 0) — AUCUN DELETE : les lignes de
+--     sicherung_tabellen et de sicherungen restent comme trace, geleert_am posé.
+--     Les photos manuelles et les filets ne sont jamais touchés.
+--   Les deux : service_role seul.
 --
 -- Aucun secret ici : le cron ne porte que l'appel.
--- ROLLBACK : select cron.unschedule('sicherung-taeglich');  (les fonctions et la
---   colonne peuvent rester : elles ne changent aucun écran)
+-- ROLLBACK : select cron.unschedule('sicherung-taeglich');  (les fonctions et les
+--   colonnes peuvent rester : elles ne changent aucun écran ; sans le workflow,
+--   rien n'appelle sicherung_archiv_leeren)
 -- =============================================================================
 
 alter type public.sicherung_art add value if not exists 'taeglich';
 
 alter table public.sicherungen add column if not exists archiviert_am timestamptz;
 comment on column public.sicherungen.archiviert_am is
-  'T18 : posé par la rétention (30 quotidiennes, 12 mensuelles). Archivé = hors rétention, JAMAIS supprimé.';
+  'T18 : posé par la rétention (30 quotidiennes, 12 mensuelles). Archivé = hors rétention ; vidé seulement après preuve R2 (⑥), jamais supprimé.';
+alter table public.sicherungen add column if not exists r2_pruefsumme text;
+alter table public.sicherungen add column if not exists r2_geprueft_am timestamptz;
+alter table public.sicherungen add column if not exists geleert_am timestamptz;
+comment on column public.sicherungen.r2_pruefsumme is
+  'T18 ⑥ : SHA-256 (hex) de la copie du jour relue sur R2 par le workflow, posée par sicherung_r2_bestaetigen.';
+comment on column public.sicherungen.geleert_am is
+  'T18 ⑥ : photo archivée vidée (zeilen = [], anzahl = 0) après preuve R2. La ligne reste.';
 
 -- ③ la rétention ----------------------------------------------------------------
 create or replace function public.sicherung_aufbewahrung_markieren(
@@ -173,5 +194,59 @@ grant execute on function public.sicherung_tabelle_fingerabdruck(text) to servic
 grant execute on function public.sicherung_export_tabellen() to service_role;
 grant execute on function public.sicherung_export_buendel() to service_role;
 
+-- ⑥ la preuve R2, puis la sortie -----------------------------------------------
+create or replace function public.sicherung_r2_bestaetigen(p_tag date, p_pruefsumme text)
+returns int
+language plpgsql security definer set search_path = public, pg_temp
+as $$
+declare n int;
+begin
+  if p_tag is null or p_pruefsumme is null or p_pruefsumme !~ '^[0-9a-f]{64}$' then
+    raise exception 'R2-Prüfsumme ungültig (SHA-256, 64 Hex-Zeichen)' using errcode = '22023';
+  end if;
+  update public.sicherungen
+     set r2_pruefsumme = p_pruefsumme, r2_geprueft_am = now()
+   where art::text = 'taeglich' and source_key = 'taeglich|' || p_tag::text
+     and r2_geprueft_am is null;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+
+create or replace function public.sicherung_archiv_leeren(p_sicherung_id uuid, p_r2_pruefsumme text)
+returns int
+language plpgsql security definer set search_path = public, pg_temp
+as $$
+declare s public.sicherungen%rowtype; n int;
+begin
+  select * into s from public.sicherungen where id = p_sicherung_id for update;
+  if not found then
+    raise exception 'Sicherung unbekannt' using errcode = '22023';
+  end if;
+  if s.art::text <> 'taeglich' or s.source_key not like 'taeglich|%' then
+    raise exception 'Nur tägliche Sicherungen werden geleert' using errcode = '42501';
+  end if;
+  if s.archiviert_am is null then
+    raise exception 'Sicherung nicht archiviert — bleibt' using errcode = '22023';
+  end if;
+  if s.r2_geprueft_am is null or s.r2_pruefsumme is null
+     or p_r2_pruefsumme is null or s.r2_pruefsumme <> p_r2_pruefsumme then
+    raise exception 'Keine Bestätigung von R2 für diese Sicherung — bleibt' using errcode = '22023';
+  end if;
+  if s.geleert_am is not null then
+    return 0;
+  end if;
+  update public.sicherung_tabellen set zeilen = '[]'::jsonb, anzahl = 0
+   where sicherung_id = p_sicherung_id;
+  get diagnostics n = row_count;
+  update public.sicherungen set geleert_am = now() where id = p_sicherung_id;
+  return n;
+end $$;
+
+revoke all on function public.sicherung_r2_bestaetigen(date, text) from public, anon, authenticated;
+revoke all on function public.sicherung_archiv_leeren(uuid, text) from public, anon, authenticated;
+grant execute on function public.sicherung_r2_bestaetigen(date, text) to service_role;
+grant execute on function public.sicherung_archiv_leeren(uuid, text) to service_role;
+
 -- ⑤ la pendule : cron.schedule remplace un job du même nom (rejouable).
-select cron.schedule('sicherung-taeglich', '7 1 * * *', 'select public.sicherung_taeglich()');
+-- 01:17 UTC = 02:17 Berlin (hiver) / 03:17 (été).
+select cron.schedule('sicherung-taeglich', '17 1 * * *', 'select public.sicherung_taeglich()');

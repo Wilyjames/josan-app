@@ -152,6 +152,29 @@
       "koerper:schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)",
       "koerper:schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)",
       "koerper:schicht_nach_versand_streng_an()"
+    ],
+    "20261112401800": [
+      "enum:sicherung_art",
+      "funktion:sicherung_archiv_leeren(p_sicherung_id uuid, p_r2_pruefsumme text)",
+      "funktion:sicherung_aufbewahrung_markieren(p_tag date)",
+      "funktion:sicherung_export_buendel()",
+      "funktion:sicherung_export_tabellen()",
+      "funktion:sicherung_r2_bestaetigen(p_tag date, p_pruefsumme text)",
+      "funktion:sicherung_tabelle_fingerabdruck(p_tabelle text)",
+      "funktion:sicherung_tabellen_schreiben_intern(p_sicherung_id uuid)",
+      "funktion:sicherung_taeglich(p_tag date)",
+      "koerper:sicherung_archiv_leeren(p_sicherung_id uuid, p_r2_pruefsumme text)",
+      "koerper:sicherung_aufbewahrung_markieren(p_tag date)",
+      "koerper:sicherung_export_buendel()",
+      "koerper:sicherung_export_tabellen()",
+      "koerper:sicherung_r2_bestaetigen(p_tag date, p_pruefsumme text)",
+      "koerper:sicherung_tabelle_fingerabdruck(p_tabelle text)",
+      "koerper:sicherung_tabellen_schreiben_intern(p_sicherung_id uuid)",
+      "koerper:sicherung_taeglich(p_tag date)",
+      "spalte:sicherungen.archiviert_am",
+      "spalte:sicherungen.geleert_am",
+      "spalte:sicherungen.r2_geprueft_am",
+      "spalte:sicherungen.r2_pruefsumme"
     ]
   },
   "jamais": {

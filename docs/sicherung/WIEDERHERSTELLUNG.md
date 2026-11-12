@@ -5,7 +5,7 @@ Scripts : `scripts/sicherung/` (krypto, exportieren, wiederherstellen, aufbewahr
 Banc : `src/__tests__/t18/t18-sicherung-pglite.test.js` (aller-retour prouvé sur PGlite)
 
 ## 1. La photo quotidienne dans la base
-- cron `sicherung-taeglich`, `7 1 * * *` (01:07 UTC) → `select public.sicherung_taeglich()`.
+- cron `sicherung-taeglich`, `17 1 * * *` (01:17 UTC = 02:17 Berlin en hiver, 03:17 en été) → `select public.sicherung_taeglich()`.
 - une ligne `sicherungen` (art `taeglich`, source_key `taeglich|AAAA-MM-JJ`) + `sicherung_tabellen_schreiben`.
 - rejouer le même jour ne double rien.
 - Contrôle : `select jobname, schedule, command from cron.job where jobname = 'sicherung-taeglich';`
@@ -14,6 +14,7 @@ Banc : `src/__tests__/t18/t18-sicherung-pglite.test.js` (aller-retour prouvé su
 ## 2. Rétention (à valider par le propriétaire)
 30 dernières quotidiennes + la première de chacun des 12 derniers mois (mois courant compris).
 Les autres photos `taeglich` reçoivent `archiviert_am` : **aucune ligne n'est supprimée**.
+Décision du propriétaire (13:07Z) : une photo archivée est ensuite **vidée** (`zeilen = []`, `anzahl = 0`, `geleert_am`), mais seulement après la preuve que la copie du même jour est sur R2 (`sicherung_r2_bestaetigen`, somme SHA-256 de l'objet relu sur R2 par le workflow, puis `sicherung_archiv_leeren`). Sans preuve, rien ne sort. Les photos manuelles et les filets ne sont jamais touchés.
 Les photos manuelles et les filets (admin_reset, werksreset, …) ne sont jamais touchés.
 Même règle pour les fichiers hors de la base : `node scripts/sicherung/aufbewahrung.mjs AAAA-MM-JJ < liste`
 dit quels fichiers déplacer sous `archiv/` (jamais effacer).
@@ -27,7 +28,7 @@ Secrets de l'ENVIRONNEMENT qui exporte (jamais dans le dépôt, jamais dans un m
   **une copie hors ligne chez le propriétaire** (sans elle, aucune restauration possible) ;
 - les identifiants de la destination (voir la proposition envoyée à A.chef-lib).
 
-Export (quotidien, après 01:07 UTC) :
+Export (quotidien, 02:17 Berlin, workflow GitHub) :
 ```sh
 umask 077
 psql "$SICHERUNG_DB_URL" -X -At -c "select public.sicherung_export_buendel()" \
