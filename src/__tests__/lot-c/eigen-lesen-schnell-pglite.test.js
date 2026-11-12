@@ -17,6 +17,8 @@
 //   ④ Arbeit je Part vorher/nachher : GEZÄHLTE Aufrufe (pg_stat_xact_user_functions) —
 //     RÉÉCRIT le 12.11.2026 (L-REFUS-8 · 4, verdict de A cv9s), voir avant le ④ ;
 //     PERF_BERICHT=<datei.json> schreibt die Zahlen, PERF_ZEIT=1 dazu die ms (nur Bericht).
+//     RÉÉCRITURE DÉCLARÉE (12.11.2026, décision A.chef-lib, option a) : vorher = avant le lot C ET avant
+//     S-PAIE-09 (20261111420400), qui traite le même coût ; sans cela, la base n'était plus « avant ».
 //  Ohne die Migrationen : ① bis ③ grün (beide Basen gleich), ④ rot.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -28,7 +30,7 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../b
 import { ROLLEN } from "../../../scripts/domaenen/retest-e.mjs";
 import { welt, MA_ID, MA_NAME, MA2_ID, MA2_NAME, GEHEIM_M2 } from "./_lotc-welt.js";
 
-const LOT_C = (f) => /^20261103172\d{3}_/.test(f);
+const LOT_C = (f) => /^20261103172\d{3}_/.test(f);   // + S_PAIE_09 (fin de fichier)
 const BERICHT = process.env.PERF_BERICHT || "";
 const uid = (i) => `00000000-0000-4000-8000-00000c${String(i).padStart(6, "0")}`;
 const KONTEN = Object.fromEntries(ROLLEN.map((r, i) => [r, { sub: uid(i + 1), rolle: r }]));
@@ -86,7 +88,7 @@ async function basis(mitLotC) {
   const d = new PGlite({ extensions: { pgcrypto } });
   await d.exec(DECOR);
   const liste = migrationsListe();
-  for (const f of liste) if (mitLotC || !LOT_C(f)) await spielen(d, f);
+  for (const f of liste) if (mitLotC || (!LOT_C(f) && !S_PAIE_09(f))) await spielen(d, f);   // L-REFUS-8 · 4 (décision A.chef-lib, option a) : « vorher » = avant le lot C ET avant S-PAIE-09
   if (mitLotC) for (const f of liste.filter(LOT_C)) await spielen(d, f);   // rejouable
   await d.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(d);
@@ -310,3 +312,6 @@ describe("LOT C · ④ Arbeit je Part, vorher / nachher (PGlite, gezählte Aufru
       expect(nachher[k] * 2.5, `${k} : ${vorher[k]} → ${nachher[k]} Aufrufe`).toBeLessThan(vorher[k]);
   }, 900000);
 });
+
+// L-REFUS-8 · 4 (option a) : S-PAIE-09 (app_state_pfad_ohne linéaire) traite le même coût que le lot C ; hors de « vorher ».
+function S_PAIE_09(f) { return f.startsWith("20261111420400_"); }
