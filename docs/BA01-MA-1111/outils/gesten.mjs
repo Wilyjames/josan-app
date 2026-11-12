@@ -20,8 +20,10 @@ const fremd = [];   // requêtes coupées vers un hôte étranger (condition 3)
 // SW=1 seulement si le build porte PRODUKTION ET STAGING sur le faux hôte (condition 1, vérifiée dans le dist) ; routes au niveau du contexte (condition 2).
 const SW_ERLAUBT = (() => { if (!process.env.SW) return false;
   const js = fs.readdirSync(path.join(DIST, "assets")).filter((n) => n.endsWith(".js")).map((n) => fs.readFileSync(path.join(DIST, "assets", n), "utf8")).join("");
-  const echt = js.match(/[a-z0-9]{20}\.supabase\.co/g);
-  if (echt) { console.error(`SW=1 refusé : le dist porte ${new Set(echt).size} hôte(s) supabase réel(s) — rebuild avec PRODUKTION et STAGING sur le faux hôte`); process.exit(4); }
+  // le repli codé en dur de src/supabase.js (URL et clé publiable de prod) disparaît au build quand la variable est posée (elle devient une chaîne non vide, le « || » est retiré) ; on le compte quand même : tout hôte réel ou toute clé autre que celle du banc refuse SW=1.
+  const echt = [...(js.match(/[a-z0-9]{20}\.supabase\.co/g) || []), ...((js.match(/sb_publishable_[A-Za-z0-9_]+/g) || []).filter((k) => k !== "sb_publishable_bank"))];
+  if (!echt.length) return true;
+  { console.error(`SW=1 refusé : le dist porte ${new Set(echt).size} hôte(s) ou clé(s) supabase réel(s) — rebuild avec PRODUKTION et STAGING sur le faux hôte`); process.exit(4); }
   return true; })();
 const log = []; let schritt = "boot"; let offline = false;
 async function kontext(rolle, w = W, h = H) {
