@@ -1,4 +1,4 @@
-# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 14:22Z
+# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 14:57Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -205,3 +205,9 @@
 - Suite ARRÊTÉE à 9/19 ; aucun commit ; GO 34 suspendu. Base du 35 = c502a3e5b3 (OUI M2 14:05Z).
 - 14:27Z, décision de M2 : journaux prod et staging 12:00–14:25Z = 0 trace ; t34-a continue (faute d'OUTIL au registre) ; reprise au lot-09 sans duplikat-staging-skript ni oeil-sol-propre-port-libre (« écartés, navigateur par spawn »), tri spawn/exec en plus ; le filtre officiel est corrigé par chef-serveur-2. Ordre de reprise donné à t34-a.
 - File 35, en plus : P052-4 @914487a1b7, P067-6 @00072bc536, PR-gf-l-04 @26d529dc2f, S2 client @e1eb2369c5 (vérifiés : propres, sig 0) ; on prend ces têtes, les avancées viendront plus tard. 429110 ABANDONNÉ. Sipo EIN en prod depuis 14:20:42Z.
+
+## 14:57Z
+- 34 : suite entière sur c502a3e5b3 : lots 00-17 finis, lot-zeit (29 chronos) en cours. 3 rouges, tous rouges aussi sur ed7fbec01e : sceaux-morts ②, r1-nachzug ②, oeil-sol-propre (écarté par spawn). Filtre corrigé m2/filtre-nav-1112 @f020af9521 appliqué en plus : 0 écart sur les lots restants. GO DÉFINITIF rédigé (scratchpad go34.md) ; il part dès la fin du lot-zeit.
+- Prod : ed7fbec01e ; lot A EIN (14:32:41Z), Sipo EIN (14:20:42Z).
+- File 35, en plus : T25 a/t25-1112 @a789292b53 (431300 + 431310 + backup.js + confirmation, ENSEMBLE ; remplace @77c4060c61) ; cloche @a5922d7977 (431240) ; 431150 @95eb14e717 ; ma-l-03 @45fe0a7cf6 ; smart-f4 W10 ; smart-f2 G124 @9962428ca4.
+- Abandonnés : a/l-perf-1111 ; 429110. T18 Worker : hors 35 sans le mot de M2.
