@@ -8,8 +8,9 @@ Livrables :
 - docs/ln-ordre/RESUME.md — 15 lignes.
 
 ## POINT D'ARRÊT
-- 20:00Z–21:15 (heure locale) : reprise sur la SYNC M2 du 19:14Z (…87cw) — zone LN libérée pour ln-ordre, jeton A pour src/styles/lnModul.js.
-- fait : pile REFUSIONNÉE sur la phase 2 LN @361c6f4f88, nouvelles branches « -2 » (aucune réécriture) : W2-2 @0e10269cac (feuille lnModul.js en commit à part), W1-2 @c6bf3ec98b, W3a-2 @aadf1f73f9, W6-2 @55f6ffcf59. Banc de la pile sous lanceur-piège M2 : 275/275 fichiers, 3313 tests, 0 tentative sortante.
-- fait : docs/ln-ordre/DECOUPAGE.md (fichiers par wagon, zone, styles/lib, dépendances, table W6 qui peut/ne peut plus).
-- anciennes branches m3/ln-ordre-w2/w1/w3/w6-1112 : REMPLACÉES par les « -2 », ne pas fusionner.
-- prochaine étape : RENDU à M2 sur le bus (coord/bus-1111, de M3.ln-ordre) ; puis W5 (hors zone), W4, W7, chacun sur la pile.
+- VERDICT M2 (…s4jb, 20:23Z) : pile -2 ACCEPTÉE pour la file du 36 (W2-2 0e10269cac, W1-2 c6bf3ec98b, W3a-2 aadf1f73f9, W6-2 55f6ffcf59). Ordre de fusion : W2 → W1 → W3a → W6, puis W5, W4, W7. W6 reste AUS tant que la porte serveur ne juge pas ln.
+- fait : W5 `ln:ordre_unterschrift` → m3/ln-ordre-w5-1112 @8d0ff47a55 (un verbe « Zur Unterschrift senden » ; cloches non fusionnées, raison au runbook) ; série 326/326.
+- fait : W4a `ln:ordre_profil` → m3/ln-ordre-w4-1112 @914b648efe (gestes refusés par la porte non offerts sur l'écran principal ; BaustellenPostfach non touché) ; série 327/327, 0 sortie.
+- fait : docs/ln-ordre/W6-PORTE.md (analyse de la porte serveur : Teilrechte EXT-03 ; deux voies).
+- prochaine étape : (1) lire le moteur app_state_ma_pruefen pour la voie 1 de W6-PORTE ; (2) W7 (feuille ln-ordre.css dans le module) ; (3) BaustellenPostfach pour W4 si M2 le libère.
+- lanceur de bancs : scratchpad banc2.sh = filtre-transitif --propres puis lanceur-sur.sh (m2/piege-proxys-1112 @fe84f2af50) + ./node_modules/.bin/vitest run.
