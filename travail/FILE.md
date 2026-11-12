@@ -36,7 +36,7 @@
 | T30 | M3 | normale | RENDU @73cfbb827f (m3/t30-1112, M3.t30) | — | concepts/T30.md — Plan MA vide : « Erneut laden » |
 | T31 | M3 | normale | PRIS par M3.chef-css @07:33Z (démarre au RENDU audit ~07:45Z) | — | concepts/T31.md — Accessibilité : étiquettes, fenêtres, clavier |
 | T32 | M3 | basse | PRIS par M3.chef-css @07:33Z (démarre au RENDU audit ~07:45Z) | — | concepts/T32.md — Écrans vides et en-têtes harmonisés |
-| T33 | M3 | normale | PRIS par M3.t33-46 @07:35Z | — | concepts/T33.md — Tutoriel des profils bureau |
+| T33 | M3 | normale | RENDU @72ee1719a6 (m3/t33-1112) | — | concepts/T33.md — Tutoriel des profils bureau |
 | T34 | M3 | normale | RENDU @1de8477944 (m3/t34-1112) | — | concepts/T34.md — Tableau de bord métier : Lohn, Verwaltung, LN, Material |
 | T35 | M3 | basse | PRIS par M3.t39-35 @07:35Z | — | concepts/T35.md — QM : PDF de l'Audit-Mappe ; Datencenter : rapport partagé |
 | T36 | A.chef-uniques | normale | PRIS par A.chef-uniques (fenêtre A.u-app1) @07:35Z | — | concepts/T36.md — Sortir les gros écrans d'App.jsx |
