@@ -21,32 +21,6 @@
   },
   "ausstehend": {
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22). · 20261112402100 (T21, a/t21-1112) : 9 écarts — t21_*, plan_woche_archivieren, et papierkorb_wiederherstellen_innen redéfinie par T21 (l'ancien corps, empreinte = Production, gardé sous _vor_t21) ; mesurés A.mig 12.11 09:22Z sur a/train34-1112 @808f27b1f8. · 20261112402110 (T37, a/t37-1112) : 35 écarts — table arbzg_ausnahmen (RLS, lecture authenticated), 2 constraint triggers différés sur schichten/zuweisungen, 6 fonctions arbzg_* ; interrupteur AUS (arbzg_streng_an). · 20261111431000 (m3/perf-team-1111) : 2 écarts — team_buendel_lesen (SECURITY INVOKER, authenticated).",
-    "20261111429950": [
-      "funktion:plan_sperre_tabelle_pruefen(p_tabelle text, p_id uuid, p_schicht uuid, p_ma uuid, p_funktion text, p_zweit text, p_alt_schicht uuid, p_alt_mas uuid[], p_alt_funktion text, p_alt_zweit text)",
-      "funktion:plan_sperre_zeile_person(p_zeile jsonb, p_spalte text)",
-      "funktion:plan_sperre_zeile_pruefen(p_neu jsonb, p_alt jsonb)",
-      "funktion:plan_sperre_zuweisung_wache()",
-      "koerper:audit_g6_plan_tabellen_wache()",
-      "koerper:plan_sperre_tabelle_pruefen(p_tabelle text, p_id uuid, p_schicht uuid, p_ma uuid, p_funktion text, p_zweit text, p_alt_schicht uuid, p_alt_mas uuid[], p_alt_funktion text, p_alt_zweit text)",
-      "koerper:plan_sperre_zeile_person(p_zeile jsonb, p_spalte text)",
-      "koerper:plan_sperre_zeile_pruefen(p_neu jsonb, p_alt jsonb)",
-      "koerper:plan_sperre_zuweisung_wache()",
-      "koerper:plan_week_kopie_pruefen(p_tag text, p_wert text, p_version bigint)",
-      "trigger:zuweisungen.trg_01_plan_sperre"
-    ],
-    "20261111429900": [
-      "funktion:plan_sperre_ma_gesperrt(p_ma uuid, p_funktion text, p_zweit text)",
-      "funktion:plan_sperre_pruefen(p_tag text, p_monday date, p_woche uuid, p_blocks jsonb, p_schreiben integer[])",
-      "funktion:plan_sperre_serveur_ein()",
-      "funktion:plansperre_streng_codes(p_typ uuid)",
-      "koerper:ma_gesperrte_funktionen(p_ma uuid)",
-      "koerper:ma_voraussetzung_offen(p_ma uuid)",
-      "koerper:plan_sperre_ma_gesperrt(p_ma uuid, p_funktion text, p_zweit text)",
-      "koerper:plan_sperre_pruefen(p_tag text, p_monday date, p_woche uuid, p_blocks jsonb, p_schreiben integer[])",
-      "koerper:plan_sperre_serveur_ein()",
-      "koerper:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)",
-      "koerper:plansperre_streng_codes(p_typ uuid)"
-    ],
     "20261111429000": [
       "funktion:app_state_key_unveraenderlich()",
       "funktion:app_state_key_unveraenderlich_ein()",
@@ -427,6 +401,32 @@
     "20261111431000": [
       "funktion:team_buendel_lesen(p_aufrufe jsonb)",
       "koerper:team_buendel_lesen(p_aufrufe jsonb)"
+    ],
+    "20261111429950": [
+      "funktion:plan_sperre_tabelle_pruefen(p_tabelle text, p_id uuid, p_schicht uuid, p_ma uuid, p_funktion text, p_zweit text, p_alt_schicht uuid, p_alt_mas uuid[], p_alt_funktion text, p_alt_zweit text)",
+      "funktion:plan_sperre_zeile_person(p_zeile jsonb, p_spalte text)",
+      "funktion:plan_sperre_zeile_pruefen(p_neu jsonb, p_alt jsonb)",
+      "funktion:plan_sperre_zuweisung_wache()",
+      "koerper:audit_g6_plan_tabellen_wache()",
+      "koerper:plan_sperre_tabelle_pruefen(p_tabelle text, p_id uuid, p_schicht uuid, p_ma uuid, p_funktion text, p_zweit text, p_alt_schicht uuid, p_alt_mas uuid[], p_alt_funktion text, p_alt_zweit text)",
+      "koerper:plan_sperre_zeile_person(p_zeile jsonb, p_spalte text)",
+      "koerper:plan_sperre_zeile_pruefen(p_neu jsonb, p_alt jsonb)",
+      "koerper:plan_sperre_zuweisung_wache()",
+      "koerper:plan_week_kopie_pruefen(p_tag text, p_wert text, p_version bigint)",
+      "trigger:zuweisungen.trg_01_plan_sperre"
+    ],
+    "20261111429900": [
+      "funktion:plan_sperre_ma_gesperrt(p_ma uuid, p_funktion text, p_zweit text)",
+      "funktion:plan_sperre_pruefen(p_tag text, p_monday date, p_woche uuid, p_blocks jsonb, p_schreiben integer[])",
+      "funktion:plan_sperre_serveur_ein()",
+      "funktion:plansperre_streng_codes(p_typ uuid)",
+      "koerper:ma_gesperrte_funktionen(p_ma uuid)",
+      "koerper:ma_voraussetzung_offen(p_ma uuid)",
+      "koerper:plan_sperre_ma_gesperrt(p_ma uuid, p_funktion text, p_zweit text)",
+      "koerper:plan_sperre_pruefen(p_tag text, p_monday date, p_woche uuid, p_blocks jsonb, p_schreiben integer[])",
+      "koerper:plan_sperre_serveur_ein()",
+      "koerper:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:plansperre_streng_codes(p_typ uuid)"
     ]
   },
   "jamais": {
