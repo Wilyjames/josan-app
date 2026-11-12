@@ -3051,14 +3051,14 @@ async function defektErledigenRoh({ artikelId, menge, art, grund, wer = null, no
 //  mitschreiben. Ein abgeleiteter Artikel wird nur persistiert, wenn die Geste
 //  ihn VERÄNDERT hat (neues Objekt — die Türen kopieren, was sie ändern) oder
 //  ein Datensatz der Geste auf ihn zeigt (Bewegung, Rückgabe, Verbrauch,
-//  Nicht-erhalten). Am Dateiende : die Datei wird nach Zeilen zitiert.
+//  nicht Nicht-erhalten — A7 : die Meldung berührt ihn nicht). Am Dateiende : die Datei wird nach Zeilen zitiert.
 // ============================================================
 const ABGELEITET = new WeakSet();
 function abgeleitet(a) { ABGELEITET.add(a); return a; }
 function ohneUnberuehrtenKatalog(v) {
   if (!v || !Array.isArray(v.inventar) || !v.inventar.some((a) => ABGELEITET.has(a))) return v;
   const benutzt = new Set();
-  for (const feld of ["bewegungen", "rueckgaben", "verbrauch", "nichtErhalten"])
+  for (const feld of ["bewegungen", "rueckgaben", "verbrauch"])
     for (const x of (Array.isArray(v[feld]) ? v[feld] : [])) if (x && x.artikelId) benutzt.add(x.artikelId);
   return { ...v, inventar: v.inventar.filter((a) => !ABGELEITET.has(a) || benutzt.has(a.id)) };
 }
