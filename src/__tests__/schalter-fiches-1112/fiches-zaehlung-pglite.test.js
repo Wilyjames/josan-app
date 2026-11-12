@@ -40,7 +40,9 @@ describe("fiches d'interrupteurs de M2 — prêtes pour A", () => {
 
   for (const f of LISTE) {
     describe(f.datei, () => {
-      const text = () => fs.readFileSync(`${DIR}/${f.datei}`, "utf8");
+      // La fiche, plus son complément `kontrolle-1112/<fiche>` quand il existe (fiche d'une autre tête : pas de conflit).
+      const text = () => fs.readFileSync(`${DIR}/${f.datei}`, "utf8")
+        + (fs.existsSync(`${DIR}/kontrolle-1112/${f.datei}`) ? "\n" + fs.readFileSync(`${DIR}/kontrolle-1112/${f.datei}`, "utf8") : "");
 
       it(`a) clé « ${f.schluessel} » et valeur « ${f.wert} » écrites telles que le code les lit`, () => {
         const t = text();
