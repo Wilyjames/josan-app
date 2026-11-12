@@ -77,3 +77,21 @@ describe("429305 · forme « schalter » seule (express 33a)", () => {
     expect(sql).not.toMatch(/update public\.|insert into|delete from|create trigger|grant |revoke /i);
   });
 });
+
+// ⑤ train 34 : 429300 complète passe PAR-DESSUS 429305 déjà posée (branche m2/zero-material-ma-1111 seulement).
+const F300 = "20261111429300_m2_material_ma_bewegungen_eng.sql";
+describe.runIf(fs.existsSync(path.join(MIG, F300)))("429305 → 429300 → 429310, rejoués deux fois (train 34)", () => {
+  it("⑤ aucune erreur, ① de 429300 sautée (un seul bloc marqué), aucun double effet au second tour", async () => {
+    const db = await welt([F300, F305, F310]);
+    await spielen(db, F305); await spielen(db, F300); await spielen(db, F310);
+    const [d1, r1] = [await def(db), await regeln(db)];
+    expect(d1.split("elsif v_form = 'schalter' then").length - 1).toBe(1);
+    await spielen(db, F305); await spielen(db, F300); await spielen(db, F310);
+    expect(await def(db)).toBe(d1);
+    expect(await regeln(db)).toEqual(r1);
+    const mat = r1.find((r) => r.muster === "state:material").r;
+    expect(mat).toContain('"material.ma_bewegungen_eng"');
+    expect(mat).toContain('"material.ma_nicht_erhalten"');
+    await db.close();
+  }, 900000);
+});
