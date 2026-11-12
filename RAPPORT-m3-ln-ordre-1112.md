@@ -27,3 +27,10 @@ Livrables :
 - RENDU …xvef et complément …m3dk envoyés à M2 ; demande de numéros …6osw envoyée à A.mig.
 - Correction en attente des numéros : empfang neu = in:art=korrektur_angefordert, plus la transition vers « unterschrieben » bornée ; dokument-senden et dokument_archivieren : entscheidungen = gleich ; qm_freigabe à vérifier ; derrière un interrupteur AUS.
 - Correction de DECOUPAGE à faire : en prod, einsatzleiter a schreiben.ln, il garde donc la décision sous W6.
+
+## POINT D'ARRÊT · 12.11 ~21:30Z · UMLAUF-NATUR
+- Branche m3/ln-ordre-umlauf-natur-1112 @592dfe1777 (base 361c6f4f88). Migration 20261112990100 (NUMÉRO PROVISOIRE, A.mig …6osw), fiche docs/schalter/ln-ordre-umlauf-natur.md, banc umlauf-natur-pglite 11/11.
+- Les 4 parts v_umlauf (empfang, dokument-senden, dokument_archivieren, qm_freigabe) : entscheidungen = forme schalter (429305), read_from["dokumente:umlauf_natur"]="ein" → anhaengen + eigen in:art=korrektur_angefordert ; AUS = anhaengen d'aujourd'hui.
+- La bascule vers unterschrieben n'est PAS bornée : le client s'en sert (unterschreiben, porte ohneWache). Risque résiduel nommé.
+- Bancs voisins adaptés (commit à part) : ext03 « rejouable » (030200 rejouée deux fois) ; 429305 ② « inerte » (exclut les fichiers qui posent la forme schalter).
+- Série des 82 bancs voisins : en cours.
