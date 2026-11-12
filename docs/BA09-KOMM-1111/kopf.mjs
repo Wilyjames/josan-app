@@ -22,7 +22,7 @@ const log = []; const L = (s) => { log.push(s); console.error(s); };
 
 async function login(drole, vp) {
   const konto = KONTEN.find((k) => k.drole === drole); const rest = new PgRest(db, nutzer);
-  const ctx = await browser.newContext({ viewport: { width: vp, height: vp < 500 ? 844 : 900 }, serviceWorkers: "block", permissions: ["microphone", "notifications"], hasTouch: vp < 500, isMobile: vp < 500 });
+  const ctx = await browser.newContext({ viewport: { width: vp, height: vp < 500 ? 844 : 900 }, serviceWorkers: process.env.SW ? "allow" : "block", permissions: ["microphone", "notifications"], hasTouch: vp < 500, isMobile: vp < 500 });
   await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
     const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
     const a = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
@@ -32,7 +32,7 @@ async function login(drole, vp) {
     if (url.startsWith(`http://bank.staging.localhost:${PORT}`)) return route.continue();
     if (!url.startsWith(FAKE)) return route.abort();
     let a; try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: String(e) }; }
-    const u = new URL(url); if (/anschlag_lesungen/.test(url + (r.postData() || ""))) (st.les = st.les || []).push(`${a.status} ${r.method()} ${decodeURIComponent(u.pathname + u.search).slice(0, 120)} ${String(r.postData() || "").slice(0, 120)} => ${(() => { try { const b = JSON.parse(a.body); const z = (Array.isArray(b) ? b : [b]).find((x) => x && x.key === "state:anschlag_lesungen"); return z ? JSON.stringify(z).slice(0, 500) : "KEIN anschlag_lesungen in der Antwort: " + String(a.body).length; } catch { return String(a.body).slice(0, 300); } })()}`); if (r.method() !== "GET") st.schreib.push(`${a.status} ${r.method()} ${decodeURIComponent(u.pathname)} ${String(r.postData() || "").slice(0, 90)}`);
+    const u = new URL(url); if (/anschlag_lesungen/.test(url + (r.postData() || ""))) (st.les = st.les || []).push(`${a.status} ${r.method()} ${decodeURIComponent(u.pathname + u.search).slice(0, 120)} ${String(r.postData() || "").slice(0, 120)} => ${(() => { try { const b = JSON.parse(a.body); const z = (Array.isArray(b) ? b : [b]).find((x) => x && x.key === "state:anschlag_lesungen"); return z ? JSON.stringify(z).slice(0, 500) : "KEIN anschlag_lesungen in der Antwort: " + String(a.body).length; } catch { return String(a.body).slice(0, 300); } })()}`); if (r.method() !== "GET") st.schreib.push(`${a.status} ${r.method()} ${decodeURIComponent(u.pathname)} ${String(r.postData() || "").slice(0, process.env.LANG_POST ? 400 : 90)}`);
     if (a.status >= 400) st.fehl.push(`${a.status} ${r.method()} ${decodeURIComponent(u.pathname + u.search).slice(0, 100)} ${String(a.body).slice(0, 120)}`);
     return route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body: a.body }); });
   const page = await ctx.newPage();
