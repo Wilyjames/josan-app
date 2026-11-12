@@ -18,3 +18,9 @@ Fenêtre M3.t34-45. Base : prod origin/coord/train-ecrans-5 @bcf6e6d236 (33a).
 ## POINT D'ARRÊT
 - Reprendre par : préparer/relire la FAUTE App.jsx de T45 (si non envoyée : patch 2 lignes comme T34), lecteurs
   d'App.jsx avec patch, `npm run build` puis `rm -rf dist`, eslint 0, RENDU WAGON à A.
+
+## État 08:07Z
+- RENDU WAGON à A : 20261112T080653Z-M3_t34-45-A-6k2s ; RENDU final à M3 : 20261112T080655Z-M3_t34-45-M3-hyvy.
+- FAUTES App.jsx chez A.chef-uniques : T34 20261112T080638Z-M3_t34-45-A_chef-uniques-aan4, T45 20261112T080650Z-M3_t34-45-A_chef-uniques-onwd.
+- Lecteurs App.jsx avec le patch T34 : 855/856 (seul P067-5, rouge aussi sur la base). Build 0.
+- PROCHAINE ÉTAPE : attendre le VERDICT de A, puis merger le train (jamais rebase) et poser le banc de branchement.
