@@ -333,3 +333,8 @@
 - Mesures : c8-kaskade ③, médiane 9142 contre 8275 ms sur c502 (×1,105) → temps sous charge, non bloquant, porteur charge-rouges au 36 ; ketten ② 5/5 vert.
 - 3 rouges, à corriger avant 21:20Z (pas de classement, décision M2) : liens / kanalRepository.zuruecknehmen → instrument ERZEUGEN=1 gate-sweep par t34-a, en commit déclaré (diff = cette porte seule) ; befunde-03 (P067-6) et un-trou ④ (P052-4) → chef-uniques-a (déplacement de ligne ou perte d'appel ; une perte fait sortir le wagon).
 - GO prévu vers 21:45–22:00Z.
+
+## 21:00Z
+- 35 gelé @3980e182c8. gate-sweep : la bissection montre que le ROT d'ausgabeKlassieren vient de w460 (fusion 2d63f2bc90), à cause de 3 méthodes collées sur repository.js l.2964. M2 a choisi la voie 1 : chef-uniques reformate w460 (formatage seul), puis t34-a fait le pré-vol, le montage et ERZEUGEN=1. wocheArchivieren R1 est accepté (AUS kraftstoff:wochen_archiv). Ensuite kette.sh, puis les lots 01 à 06.
+- Attente chef-uniques : w460, befunde-03 (P067-6), un-trou ④ (P052-4). Limite 21:20Z.
+- Correctifs d'audit de M1 sur la tête gelée (KRAFTSTOFF-02 @7880ff5030, lohn-03 @c028735aa3) : demandé à M2, ma reco est l'express après le 35.
