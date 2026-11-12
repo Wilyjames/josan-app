@@ -64,25 +64,34 @@ function messen({ modus, telefon }) {
         if (!sichtbar(e) || e.disabled) continue;
         // une case / un bouton radio : la zone de toucher est le <label> qui l'entoure, s'il existe (demande reste-non-fait 10:27Z)
         const zone = (e.type === "checkbox" || e.type === "radio") && e.closest("label") ? e.closest("label") : e; const r = zone.getBoundingClientRect();
-        if (r.height < 44 || r.width < 44) out.klein.push(name(e) + " " + Math.round(r.width) + "×" + Math.round(r.height) + " «" + txt(e) + "»");
+        // 12.11 (…ma3) : une zone ::after/::before en position absolue (ex. maB3/ma-b3.css:15-17) agrandit la cible.
+        let zw = r.width, zh = r.height;
+        for (const ps of ["::after", "::before"]) { const q = getComputedStyle(zone, ps); if (q.content && q.content !== "none" && q.position === "absolute") { const w = parseFloat(q.width), h = parseFloat(q.height); if (w > zw) zw = w; if (h > zh) zh = h; } }
+        if (zh < 44 || zw < 44) out.klein.push(name(e) + " " + Math.round(r.width) + "×" + Math.round(r.height) + " «" + txt(e) + "»");
       }
     }
   } else {
-    const rgba = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s || ""); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+    // 12.11 (reste-non-fait …ma3) : Chromium rend color-mix() en « color(srgb r g b / a) » (0..1) — lu aussi ; une autre fonction = INCONNUE.
+    const rgba = (s) => { s = s || ""; let m = /rgba?\(([^)]+)\)/.exec(s); if (m) { const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+      m = /color\(srgb ([^)]+)\)/.exec(s); if (m) { const p = m[1].split(/[ /]+/).filter(Boolean).map(Number); return [p[0] * 255, p[1] * 255, p[2] * 255, p.length > 3 ? p[3] : 1]; }
+      return s === "transparent" ? [0, 0, 0, 0] : s ? "inconnu" : null; };
     const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
-    const fond = (e) => { const schichten = []; for (let x = e; x; x = x.parentElement) { const c = rgba(getComputedStyle(x).backgroundColor); if (c && c[3] > 0) { schichten.push(c); if (c[3] >= 0.99) break; } }
+    // une image / un dégradé de fond, ou une couleur de fond illisible, sur le chemin du fond : « fond non mesuré » (rendu null).
+    const fond = (e) => { const schichten = []; for (let x = e; x; x = x.parentElement) { const cs = getComputedStyle(x); if (cs.backgroundImage && cs.backgroundImage !== "none") return null; const c = rgba(cs.backgroundColor); if (c === "inconnu") return null; if (c && c[3] > 0) { schichten.push(c); if (c[3] >= 0.99) break; } }
       let f = [255, 255, 255]; for (const c of schichten.reverse()) f = [0, 1, 2].map((i) => c[i] * c[3] + f[i] * (1 - c[3])); return f; };
-    out.kontrast = []; out.weiss = [];
+    out.kontrast = []; out.weiss = []; out.fondNonMesure = [];
     const gesehen = new Set();
     for (const e of document.querySelectorAll("body *")) {
       if (!sichtbar(e)) continue;
       const s = getComputedStyle(e);
       const bg = rgba(s.backgroundColor);
-      if (bg && bg[3] >= 0.99 && bg[0] === 255 && bg[1] === 255 && bg[2] === 255) { const r = e.getBoundingClientRect(); if (r.width * r.height >= 16) out.weiss.push(name(e) + " «" + txt(e).slice(0, 25) + "»"); }
+      if (bg && bg[3] >= 0.99 && bg[0] === 255 && bg[1] === 255 && bg[2] === 255) { const r = e.getBoundingClientRect(); if (r.width * r.height >= 16) { const eltern = []; for (let x = e.parentElement, i = 0; x && i < 3; x = x.parentElement, i++) eltern.push(name(x) + " bg=" + getComputedStyle(x).backgroundColor);
+        out.weiss.push(name(e) + " «" + txt(e).slice(0, 25) + "» bg=" + s.backgroundColor + " | " + eltern.join(" < ")); } }
       const eigen = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 0);
       if (!eigen || e.closest("[disabled],[aria-disabled=true]")) continue;
       const fg = rgba(s.color); if (!fg) continue;
-      const b = fond(e); const f = [0, 1, 2].map((i) => fg[i] * fg[3] + b[i] * (1 - fg[3]));
+      const b = fond(e); if (!b || fg === "inconnu") { const n = name(e); if (!gesehen.has("?" + n)) { gesehen.add("?" + n); out.fondNonMesure.push(n + " «" + txt(e).slice(0, 25) + "»"); } continue; }
+      const f = [0, 1, 2].map((i) => fg[i] * fg[3] + b[i] * (1 - fg[3]));
       const l1 = lum(f), l2 = lum(b); const k = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
       const px = parseFloat(s.fontSize); const gross = px >= 24 || (px >= 18.66 && Number(s.fontWeight) >= 700);
       if (k < (gross ? 3 : 4.5)) { const n = name(e) + " " + k.toFixed(2) + ":1"; if (!gesehen.has(n)) { gesehen.add(n); out.kontrast.push(n + " «" + txt(e).slice(0, 25) + "»"); } }
