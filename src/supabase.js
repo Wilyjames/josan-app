@@ -1,7 +1,7 @@
 // Client Supabase + "mode Team" + temps réel.
 // L'app stocke ses données dans app_state (clé -> valeur), centralisé et partagé.
 import { createClient } from "@supabase/supabase-js"; import { intentFuer } from "./lib/schreibIntent.js"; import { kollisionMerken } from "./lib/kollisionSpur.js";   // EXT-33 S03 · 29.10 Kollisions-Spur
-import { umgebungVonHost } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
+import { umgebungVonHost, HOSTS_PRODUKTION } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
 import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js"; import { frischeFetch, frischEreignis } from "./lib/frische.js";   // LOT FRAÎCHEUR 11.11 (lesen:frische_15s, AUS)
@@ -50,7 +50,7 @@ const WELTEN = {
   },
 };
 export const UMGEBUNG = umgebungVonHost(typeof location !== "undefined" ? location.hostname : "",
-  { dev: !!import.meta.env.DEV, lokal: import.meta.env.VITE_UMGEBUNG });
+  { dev: !!import.meta.env.DEV, lokal: import.meta.env.VITE_UMGEBUNG }); keinRueckfallAufProduktion(UMGEBUNG, WELTEN, typeof location !== "undefined" ? location.hostname : "", typeof window !== "undefined" ? window.Capacitor : null);   /* M1.ba-14 12.11 (M2) : hors de l'hôte de production, AUCUN repli vers la prod — l'app refuse de démarrer et le dit (fonction en fin de fichier : aucune ligne citée ne bouge) */
 export const IST_STAGING = UMGEBUNG !== "produktion";
 const welt = WELTEN[UMGEBUNG] || WELTEN.produktion;
 if (IST_STAGING && (!welt.url || !welt.key))
@@ -1186,4 +1186,4 @@ function blindRefus(key) {
   try { return !!readFromKarteFn && readFromKarteFn().schreib_ohne_lesen === "refus" && !BLIND_FREI.test(String(key || "")); } catch { return false; }
 }
 /** Banc : pose la lecture de la carte read_from (ou la retire) et oublie les clés lues. */
-SUPABASE_SPEICHER._schreibOhneLesenFuerBank = (fn) => { readFromKarteFn = fn || null; gelesenSitzung.clear(); };
+SUPABASE_SPEICHER._schreibOhneLesenFuerBank = (fn) => { readFromKarteFn = fn || null; gelesenSitzung.clear(); };   /* M1.ba-14 12.11 (M2) : l.53 */ function keinRueckfallAufProduktion(umgebung, welten, hostname, cap) { if (!welten[umgebung]) throw new Error(`[${umgebung}] Unbekannte Umgebung — kein Rückfall auf die Produktion (nur josan-cockpit.de).`); if (umgebung !== "produktion") return; const h = String(hostname || "").trim().toLowerCase(); if (HOSTS_PRODUKTION.includes(h)) return; let nativ; try { nativ = !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()); } catch { nativ = false; } if (nativ) return; let ziel; try { ziel = new URL(String(welten.produktion.url || "")).hostname.toLowerCase(); } catch { ziel = ""; } const tot = ["127.0.0.1", "localhost", "::1", "[::1]", "0.0.0.0", "bank.supabase.co"].includes(ziel) || /\.(invalid|test|localhost)$/.test(ziel); if (tot) return; throw new Error(`[${h || "ohne Host"}] Die Produktionsdatenbank ist nur von ${HOSTS_PRODUKTION.join(" / ")} aus erreichbar — kein Rückfall auf die Produktion.`); }
