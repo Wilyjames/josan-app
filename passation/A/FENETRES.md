@@ -61,3 +61,5 @@ Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, 
 - 22:53Z : M2.fautes-app ARCHIVÉE (LIBRE). Rendus : dumps-raus-36 @819d4bcba9 → M2.chef-36 ; noms-v3b @a6dc219df5 → train 37. Reste au propriétaire : la table v4 (nom de famille, famille, 2e graphie, 135 employés), les 29 journaux réseau de la racine, les fichiers protégés.
 - 23:31Z : M2.smart-q6 ARCHIVÉE (Q6 @6602f2f88d rendu à chef-36).
 - 23:33Z : M2.chef-train-a ARCHIVÉE (LIBRE ; le 35 est en prod, l'express est fusionné au 36 ; fiche finale @0890d24ad).
+
+- 23:57Z archivées (LIBRE déclaré, têtes poussées) : M2.chef-uniques-a (idem @e07f9f82cd, import mort @947a0d635f, fzteam @2d0a29b227, LnDossier @4591027d83, Q6 @b75dc72b6c, T38/R16 @28b7c74965) ; M2.audit-lib (sicht-01 @26c747bb39, sicht-03 @24a8e93136, lohn-02 @eeade04fa5, fzteam2 @5fbf5d559e, lohn-04 @e3959c8da8). Train suivant : union Q6 + lohn-04 (App.jsx l.289) ; fzteam2 + lohn-04 refusion NACH_W4. chef-serveur-2 reste ouverte (lectures 431220 / 431420 demain matin).
