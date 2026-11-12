@@ -43,6 +43,14 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111429840": [
+      "funktion:app_state_tausch_entscheiden_garde()",
+      "funktion:tausch_nur_entscheider_an()",
+      "koerper:app_state_tausch_entscheiden_garde()",
+      "koerper:tausch_nur_entscheider_an()",
+      "trigger:app_state.trg_17_app_state_tausch_entscheiden",
+      "trigger:dokumente_wache_probe.probe_trg_17_app_state_tausch_entscheiden"
     ]
   }
 }
