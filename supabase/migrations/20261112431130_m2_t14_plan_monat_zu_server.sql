@@ -179,7 +179,8 @@ revoke all on function public.plan_monat_zu_bild(jsonb, date, text[]) from publi
 
 -- La semaine compacte relue des tables, SANS juger les droits de l'appelant
 -- (même requête que plan_woche_lesen, 20261111425300) : l'image doit voir ce
--- qui est écrit, même pour un profil « une colonne ». Jamais rendue au client.
+-- qui est écrit, même pour un profil « une colonne », semaine archivée comprise.
+-- Jamais rendue au client.
 create or replace function public.plan_monat_zu_tabellen(p_tag text)
 returns jsonb
 language plpgsql
@@ -191,7 +192,9 @@ declare
   v_w      public.plan_wochen%rowtype;
   v_blocks jsonb;
 begin
-  select * into v_w from public.plan_wochen where tag = p_tag and deleted_at is null;
+  -- Une semaine ARCHIVÉE (deleted_at, T21) garde ses lignes : l'image les lit aussi —
+  -- sinon un client resté ouvert réécrirait un mois clos d'une semaine archivée.
+  select * into v_w from public.plan_wochen where tag = p_tag;
   if not found or v_w.kopf is null then return null; end if;
   with sch as (
     select s.id, s.block_id, s.wochentag, s.roh
@@ -294,7 +297,7 @@ begin
      or coalesce(v_claims::jsonb ->> 'role', '') = 'service_role' or v_tag = '' then
     return public.plan_woche_schreiben_monat_vorher(p_tag, p_woche, p_gelesen);
   end if;
-  v_monday := coalesce((select w.monday from public.plan_wochen w where w.tag = v_tag and w.deleted_at is null),
+  v_monday := coalesce((select w.monday from public.plan_wochen w where w.tag = v_tag),   -- archivée comprise
                        public.plan_montag(p_woche ->> 'monday'), public.plan_montag_aus_tag(v_tag));
   v_monate := public.plan_monat_zu_monate(v_monday);
   if cardinality(v_monate) = 0 then
@@ -372,7 +375,7 @@ begin
     return null;   -- illisible : les autres gardes en jugent
   end;
   v_monday := coalesce(case when v_vor = '' then (select w.monday from public.plan_wochen w
-                                                    where w.tag = v_tag and w.deleted_at is null) end,
+                                                    where w.tag = v_tag) end,
                        public.plan_montag(v_neu ->> 'monday'), public.plan_montag(v_alt ->> 'monday'),
                        public.plan_montag_aus_tag(v_tag));
   v_monate := public.plan_monat_zu_monate(v_monday, v_vor);
