@@ -19,6 +19,7 @@ import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { verwaltungRepository } from "../repository.js";
 import { laeuftAbListe, nichtPlanbar } from "../logic.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const iso = (t) => {
   const d = new Date(Date.now() + t * 86400000);
@@ -86,7 +87,7 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
   });
 
   it("④ KETTE — la suppression à l'écran Stammdaten appelle la cascade", () => {
-    const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    const app = quelle();
     expect(app).toContain("verwaltungRepository.mitarbeiterEntfernt(m.id", null, null, "Banc: Austritt");
     expect(app, "la boîte le DIT").toContain("Dokumente werden archiviert");
   });

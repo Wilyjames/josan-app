@@ -11,6 +11,7 @@ import { funktionenVon } from "../logic.js";
 import { fichenPlanen } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { normSd } from "../../../lib/lohn.js";
 import { neuerMitarbeiterMitSpur as ficheMitSpur } from "../mitarbeiterAnlegen.js";   // K1-BAU-BANK6 : la fabrique de « + Mitarbeiter » depuis M16
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 describe("Meldung 10 — Helfer ist die Standardfunktion", () => {
   it("der Standard ist der Code 200, geschrieben wie der Katalog", () => {
@@ -51,7 +52,7 @@ describe("Meldung 10 — Helfer ist die Standardfunktion", () => {
     // d'App.jsx qui portait encore 'name:"Neuer Mitarbeiter"' était un
     // COMMENTAIRE. Le banc lit donc l'appel d'App.jsx (il passe SA fonction
     // standard) et joue la fabrique.
-    const src = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    const src = quelle();
     expect(src).toMatch(/const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis\b/);
     expect(src).toMatch(/import \{[^}]*\bstandardFunktion \} from "\.\.\/lib\/funktionen\.js"/);
     const fiche = ficheMitSpur({ sperre: null, uid: () => "neu-1", standardFunktion, logEreignis: () => Promise.resolve() });
