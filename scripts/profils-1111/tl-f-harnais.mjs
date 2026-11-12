@@ -45,7 +45,7 @@ export async function starten({ dist, log = () => {} } = {}) {
   const APP = `http://bank.staging.localhost:${PORT}/`;
   const { db, tags } = await weltBauen({ log });
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
-  const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 
   async function sitzung({ breite = 1440, hoehe = 900, drole = "teamleiter", beruehrung = breite < 1000 } = {}) {
     const konto = KONTEN.find((k) => k.drole === drole);
