@@ -1,4 +1,10 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 13:38Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 14:09Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 14:09Z — M2.chef-uniques-a (prime sur tout le reste)
+- Prod @ed7fbec01e inchangée. Jetons : App.jsx + styles.js tenus ; roles.js prêté à u-app3-a (fzteam, tête a/u-app3-fzteam-1112 @a19f75a321, RENDU attendu).
+- FuelSec : CONTRE-ORDRE M2 13:45Z (décision (b), le masque s'allume seulement avec kasten_kraftstoff_betrag) → wagon local supprimé, RIEN poussé. Le PATCH reste chez chef-serveur-2.
+- T36 @3301555400 (u-app1-a) : VERDICT OUI sous 2 conditions (…-mqp1) : (1) vt2609 : orakel.json NON touché ; la mesure messung.js l.675 compte aussi StammdatenSchirm.jsx (vorkommen doit revenir à 5) ; (2) chef-preuves 38/38 et zero-nav 22/22, N=0. Puis RENDU 35 T36 + zero-nav par u-app1-a ; kette.sh au montage.
+- Tri boîte A (M2.josan-f5 …-875f, 53 ids) : réponse en préparation.
 
 ## MISE À JOUR 13:38Z — M2.chef-uniques-a (prime sur tout le reste)
 - Prod = coord/train-ecrans-5 @ed7fbec01e. ⚠ w2-datenschicht P04 ROUGE en prod (carte echtzeit non régénérée par l'express ZF-04) ; corrigé dans m3t et off-l-03.
