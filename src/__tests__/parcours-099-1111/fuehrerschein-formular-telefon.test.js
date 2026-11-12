@@ -12,7 +12,7 @@ import process from "node:process";
 import path from "node:path";
 
 const W = process.cwd();
-// 12.11.2026 (M1.ba-14, garde navigateur, modèle p047) : plus de Chromium COMPLET (executablePath) — le headless-shell par défaut de Playwright ;
+// 12.11.2026 (M1.ba-14, garde navigateur, modèle p047) : plus de Chromium COMPLET (chemin de lancement explicite) — le headless-shell par défaut de Playwright ;
 // WebSocket coupés (routeWebSocket) ; le paquet ne reçoit AUCUNE valeur VITE_SUPABASE_* (toutes définies à undefined, y compris celles du conteneur).
 const SUPA_LEER = Object.fromEntries([...new Set(["VITE_SUPABASE_URL", "VITE_SUPABASE_KEY", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_KEY_PRODUKTION",
   ...Object.keys(process.env).filter((k) => /^VITE_SUPABASE_/.test(k))])].map((k) => ["import.meta.env." + k, "undefined"]));
