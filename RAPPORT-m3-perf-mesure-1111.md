@@ -104,3 +104,54 @@ Un fichier à la fois, par vitest (`npx vitest run <fichier>`). L'arbre local co
 - stamm-oeffnen-browser, wagon + FAUTE perf-stamm-01 + garde (GARDE-OK c6bd1fcf77) : 9/9, tentatives sortantes **0**.
 - perf-rendu-1111-zentraleband-browser + garde (GARDE-OK b88f124068) : 2/2, tentatives sortantes **0**.
 Antérieur, sans piège : p047 joué à ~06:24Z (dans la suite dispoteam) et à 06:47–06:50Z (isolé). Dans ces deux courses, le Chromium complet a pu joindre les hôtes Google ci-dessus par le proxy du conteneur. Aucune adresse Supabase réelle n'était dans l'environnement (bidon).
+
+## POINT D'ARRÊT — M3.chef-perf (12.11 ~08:00Z, passation à M2)
+Prod = la 33a @bcf6e6d236 (garde @6dfaaf9adb dedans). Train 34 en montage : A.chef-train, a/train34-1112.
+
+### Wagons perf (RENDU WAGON …tpev à A.chef-train), branches fusionnées avec la 33a et poussées
+| wagon | branche @tête | état |
+|---|---|---|
+| perf-team | m3/perf-team-1111 @c046c1f6d2 | dispoteam + chat + lecteurs : 181 fichiers verts (1 sauté, déjà en prod) ; 6 bancs navigateur verts sous piège N=0. Seul rouge : p047 ①, préexistant, porté par M1.ba-02 (m1/ba-02-rot-p047-1111 @4abd4751e5) |
+| perf-plan | m3/perf-plan-1111 @1128857047 | 140 fichiers et 1912 tests verts ; rev-1111-spaete-ki-antwort-browser 6/6, N=0. Le banc de la FAUTE perf-plan-1 est chez A.chef-uniques (a/chef-uniques-perfplan-1111 @1b620c18a9) |
+| perf-stamm | ne part PAS seul : a/chef-uniques-perfstamm-1111 (wagon jusqu'à @134cb54a35 + FAUTE perf-stamm-01) | stamm-oeffnen-browser 9/9 avec la FAUTE, N=0 |
+| perf-rendu | m3/perf-rendu-1111 @2774f13a21 | 15 fichiers et 151 tests verts ; zentraleband-browser 2/2, N=0 |
+| perf-double | m3/perf-double-1111 @8de5e001b3 | FAUTE pour A (docs/m3-perf-double-1111/ : patch + banc .txt), aucun test sur la branche |
+
+### sondes-garde (RENDU WAGON …f3h9 ; DEMANDE A.chef-train …b8nt, échéance 09:00Z)
+- m3/sondes-garde-1111 @830b7a7229 (poussée) = a/train34-1112 @e11bc08d15 fusionnée. 6 conflits maquette résolus : porte nur-vitest d'abord, puis ../lib/playwright-garde.mjs, puis SONDE_BASIS. Les 24 scripts navigateur hors de la liste figée (17 + 7 dans maquette/captures) passent aussi par l'enveloppe et la porte. Sentinelle récursive : 95 scripts.
+- Fait : sentinelle + enveloppe-sondes 11/11 sous piège, N=0. merge-tree propre avec a/train34-1112.
+- EN COURS : essais par type sous piège + lecteurs. Commande : `bash docs/m3-perf-mesure-1111/outils/…` équivaut au script $S/sg2.sh, recopié ci-dessous :
+  `cd <arbre sondes-garde> ; PIEGE_LOG=… SONDE=<script> SONDE_ARGS="@BASIS <sortie>" bash lanceur-sur.sh npx vitest run src/__tests__/sondes-garde/sonde-lauf.test.js` pour bureau-ziel-44.mjs, ma-c2-suche.cjs et maquette/team-breiten.mjs ; puis les lecteurs : tests de src/ qui citent scripts/(css-mobil|maquette)/ (sans navigateur).
+- PROCHAINE ÉTAPE : RENDU à A.chef-train, en réponse à …b8nt, avec la tête, le merge-tree et les chiffres.
+
+### Fenêtres T (FILE commune, validée par le propriétaire)
+| fenêtre | session | branche | état |
+|---|---|---|---|
+| M3.t27 | session_01XpNVG7DRqK1kQHjGc4ogAf | m3/t27-1112 | en cours |
+| M3.t28 | session_01XpNVG74x62aBmmRMxLYxaH | m3/t28-1112 | en cours ; PREUVE T28-1 (rien à faire dans lib), FAUTE T28-2 à A |
+| M3.t29 | session_01XpNVG2vK5TzsTaALFuZuJC | m3/t29-1112 | en cours |
+| M3.t30 | session_01XpNVG6ad1nrdtb522NdnWZ | m3/t30-1112 @73cfbb827f | RENDU, relayé à A (…jli2) ; FAUTE T30-1 …cufy chez A ; à archiver après la passation |
+Brief des fenêtres T : docs/m3-perf-mesure-1111/outils/bloc-fenetres-T.md, plus le concept.
+
+### Intérim (après les lignes T)
+- Recompte fait : wortlaut-477 ⑦ et sim5-t6u-16 ⑨ sont VERTS sur la 33a (3 courses, 54/54) ; envoyé à M3 (…j0qy).
+- Ligne de base vitesse du 34 sur la 33a : PAS ENCORE MESURÉE.
+  - Méthode : arbre 33a, plus scripts/r33/boot-bank/ de cette branche, plus src/__tests__/sondes-garde/sonde-lauf.test.js (de m3/sondes-garde-1111), non commité.
+  - Commande : `SONDE=scripts/r33/boot-bank/bank.mjs SONDE_ARGS="--dist <tmp> [--neu-bauen] --rollen <einsatzleiter|verwaltung|chefin> --cpu 4 --vor-klick-ms 10000 --pfad <view:stamm|view:material|view:plan|view:lohnauto|anker:dispoteam.kopf> --json <out>" TZ=Europe/Berlin bash lanceur-sur.sh npx vitest run src/__tests__/sondes-garde/sonde-lauf.test.js`
+  - 3 rôles × 5 écrans, médiane de 3 pour un temps. Comparer au tableau de départ ci-dessus.
+
+### Ouvert chez A
+- verdicts des wagons au montage du 34 ;
+- FAUTE perf-plan-1 (A.chef-uniques), FAUTE lecture double (A, …f44q) ;
+- FAUTE T28-2, FAUTE T30-1 ;
+- porteurs des scripts navigateur hors M3 (v10, r363, ext*, hotfix4, recette, suche-module, r35 ; deploy-probe jamais branché).
+
+### Outils (docs/m3-perf-mesure-1111/outils/)
+- lauf.sh : 15 courses de banc ;
+- nav2.sh : un banc navigateur sous garde + piège ;
+- leser.sh : liste des lecteurs d'une branche ;
+- rejeu34.sh : rejeu module + lecteurs + navigateur sous piège ;
+- zr3.sh : listes explicites sans navigateur ;
+- tab*.mjs : tableaux ;
+- bloc-fenetres-*.md : briefs.
+- Le lanceur-piège est chez M2 : m2/chef-profils-2-1111:scripts/profils-1111/lanceur-sur.sh + proxy-piege.mjs.
