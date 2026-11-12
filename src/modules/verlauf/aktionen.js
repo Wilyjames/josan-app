@@ -112,6 +112,8 @@ export const AKTION_LABEL = {
   verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert",
   // 05.09.2026 · S07 — le Stundenzettel remis a enfin sa ligne (lohn/repository.js#nachweisErzeugt).
   nachweis_erzeugt: "Stundenzettel erzeugt",
+  // 12.11.2026 · wagon e ④ — la suppression d'un Nachweis (ZertPflege, App.jsx) laisse sa trace stammdaten.
+  nachweis_entfernt: "Qualifikationsnachweis gelöscht",
   // 04.09 (14 h 40) : les Berichte s archivent et se restaurent (Teamleiter / GF / Admin).
   bericht_archiviert: "Bericht archiviert",
   bericht_wiederhergestellt: "Bericht wiederhergestellt",
