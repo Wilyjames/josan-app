@@ -405,3 +405,10 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 
 ## 01:18Z
 - Bus calme. Prod @d191601795 inchangée. l-audit-mix @ef107eff15, série large en cours. Rien de A.
+
+## 02:05Z
+- l-audit-mix RENDU FINAL @7516dd0b1e (14 fautes, série large 16 rouges dont 14 = prod, 1 faux de charge, 1 w2 réparé).
+- REFUSÉ au relais : merge-tree contre la prod d191601795 → CONFLIT src/lib/geld.js. Ordre envoyé : merge de la prod, résoudre geld.js (marge + lohnNicht + calcFuelWeek AUS), rejouer les bancs, nouveau RENDU.
+- Décisions : F-PLAN-11 reste (accord A) ; VT15 ok ; banc calcfuelweek rouge HORS (flotte:fuelwk_treffpunkt AUS, A seul allume ; correctif vi.mock dans le RAPPORT).
+- Faute 11 App.jsx:8772 routée à chef-uniques (bus 8zn1).
+- Pour A : corps des 17 manuels toujours en français (seuls les titres cités sont passés en allemand).
