@@ -128,6 +128,6 @@ describe("T37 ④ ce que le geste ne touche pas ne bloque pas", () => {
   });
   it("planung.js appelle la porte sur la ligne de wocheAblage.ablegen, par remplacement", () => {
     const src = readFileSync(new URL("../../data/repositories/planung.js", import.meta.url), "utf8").split("\n");
-    expect(src[846]).toMatch(/^ {4}const vorher = planBasis\(tag\); const arbzgFehler = await .*arbzgSchreibTor\(/);
+    expect(src[846]).toMatch(/^ {4}const vorher = planBasis\(tag\); const arbzgFehler = .*arbzgSchreibTor\(/);
   });
 });

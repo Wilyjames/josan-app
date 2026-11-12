@@ -38,6 +38,12 @@ drop policy if exists arbzg_ausnahmen_lesen on public.arbzg_ausnahmen;
 create policy arbzg_ausnahmen_lesen on public.arbzg_ausnahmen for select to authenticated
   using (public.app_state_drole() is not null);
 
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key)
+values ('arbzg_ausnahmen', 'betrieb',
+        'T37 (12.11.2026) : Spur der ArbZG-Ausnahmen der Geschäftsführung ; nur arbzg_ausnahme_setzen schreibt, nichts wird gelöscht.',
+        null)
+on conflict (tabelle) do nothing;
+
 create or replace function public.arbzg_streng_an()
 returns boolean
 language sql stable security definer
