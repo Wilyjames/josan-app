@@ -217,3 +217,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 15:55–15:57Z M2 : TRAIN 34 prod, 28/28 posées, sondes-34 7/7 ok. OUI propriétaire 15:49Z.
 - 15:58Z M2 : coord/train-ecrans-5 ed7fbec01e → c502a3e5b3 (avance rapide) ; deploy:beide rc 0, 3 URL = index-FuXCvkrX.js ; anon app_config/profiles 401. err24 à 16:14Z.
 - 15:49Z M2 : décision du propriétaire : fuite des permis TL/EL → « classe et validité seules » (migration neuve sous AUS, chef-serveur-2).
+- 16:04Z M2.chef-uniques-a : JETON App.jsx étendu pour M2.u-app1-a (MaPlan) : + l.71, 73, 74, 284, 376, 408, 409, 413, 448, 473, 476, 505, 512, 548, 583 (fin de ligne, eslint-disable-line) ; l.71 après fusion de hasinval.
