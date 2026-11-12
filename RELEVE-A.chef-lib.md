@@ -446,3 +446,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - 04:58Z perf-plan-2 (M3) : a/perf-plan-2-verlauf-1111 @78bc3693bc (banc rouge→vert + repli de borne à moi), propre sur la prod 33. Rendu à chef-train, A, M3.chef-perf.
 - 05:40Z l-audit-mix + train 33 : @d2c7aba6e7 (dates.js union datum_streng + T-07), propre, 5668 tests verts. Rendu à chef-uniques, chef-train, A.
 - 06:20Z alerte HeadlessChrome sur la prod : rien chez moi, répondu à A. supabase.js:1061 (M2 plansperre-client-2 @b7cd07dc23) VALIDÉ, 377 tests verts. À faire après le 34 : bandeau de la file hors ligne (storage.js) pour nicht_planbar ; la règle à déplacer dans kvEigen.teilRueckfall.
+
+## 06:25Z
+- SYNCHRO envoyée à A (ytgb). Rouges lauf4 confiés par A.
+- ⑬ RÉPARÉ : a/lauf4-zero-1111 @956122a1dd (ANKER-APP-A-POSER refabriqué), propre. Worktree $S/wt-p33.
+- heritage ⑤ (n15/n26 nommés n<NNN> par hasard ; reco : les renommer), gs0-d1 ② (règle kraftstoff « sans motif »), sceaux-morts ② (BEWEIS, interdit) → décisions de A (kxi3).
