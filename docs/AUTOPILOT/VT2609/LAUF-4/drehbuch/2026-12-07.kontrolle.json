@@ -8074,9 +8074,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2799)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2804)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2799",
+   "torOrt": "src/modules/material/repository.js:2804",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -8089,7 +8089,7 @@
      "filter": {
       "key": "eq.state:material"
      },
-     "quelle": "src/modules/material/repository.js:2687"
+     "quelle": "src/modules/material/repository.js:2692"
     }
    },
    "erwartet": {
@@ -8567,9 +8567,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2799)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2804)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2799",
+   "torOrt": "src/modules/material/repository.js:2804",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -8626,9 +8626,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:2057)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:2059)",
    "tor": "notificationsRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/notifications/repository.js:2057",
+   "torOrt": "src/modules/notifications/repository.js:2059",
    "eingabe": {
     "maId": "m15",
     "akteur": "Petra Sommer",
@@ -9306,9 +9306,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2799)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2804)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2799",
+   "torOrt": "src/modules/material/repository.js:2804",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -9365,9 +9365,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2799)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2804)",
    "tor": "materialRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2799",
+   "torOrt": "src/modules/material/repository.js:2804",
    "eingabe": {
     "mitarbeiterId": "m05",
     "akteur": "Bettina Rau",
@@ -9383,7 +9383,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/material/repository.js:2687"
+      "clefQuelle": "src/modules/material/repository.js:2692"
      },
      {
       "was": "état final",
@@ -9400,14 +9400,14 @@
      "porte": "materialRepository.mitarbeiterEntfernt",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2687",
+     "zeile": "src/modules/material/repository.js:2692",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2687"
+      "clefQuelle": "src/modules/material/repository.js:2692"
      },
      "endzustand": "les positions des deux hommes sont marquées austrittOffen, une cloche par homme (ids mat-austritt:m15 et mat-austritt:m05) ; la seconde écriture, rejouée sur l'état frais, marque les positions du second sans toucher à celles du premier"
     }
@@ -9446,9 +9446,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2799)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2804)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2799",
+   "torOrt": "src/modules/material/repository.js:2804",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Marek Wolf",
@@ -9461,7 +9461,7 @@
      "filter": {
       "key": "eq.state:material"
      },
-     "quelle": "src/modules/material/repository.js:2687"
+     "quelle": "src/modules/material/repository.js:2692"
     }
    },
    "erwartet": {
@@ -9521,9 +9521,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:2057)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:2059)",
    "tor": "notificationsRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/notifications/repository.js:2057",
+   "torOrt": "src/modules/notifications/repository.js:2059",
    "eingabe": {
     "maId": "m15",
     "akteur": "Petra Sommer",
@@ -9550,7 +9550,7 @@
      "porte": "notificationsRepository.mitarbeiterEntfernt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",

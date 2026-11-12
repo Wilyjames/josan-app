@@ -14985,7 +14985,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .wm-zl-name{hyphens:auto;overflow-wrap:normal;word-break:normal}
  .wm-zl-luecken{font-size:var(--fs-3xs);padding:2px 6px}
  .wm-zl-plus{padding:0 8px;font-size:var(--fs-xs)}
- .k2-detail{position:fixed;left:0;right:0;bottom:0;margin:0;max-width:none;max-height:72vh;overflow:auto;z-index:70;background:${C.paper};border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(12,24,38,.28);padding:10px 8px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+ .k2-detail{position:fixed;left:0;right:0;bottom:0;margin:0;max-width:none;max-height:72vh;overflow:auto;z-index:70;background:${C.paper};border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(12,24,38,.28);padding:10px 8px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain} .modal-bg{z-index:80}.phc-voile{z-index:90} /* M1.ba-02 · téléphone : le dialogue ouvert depuis la feuille du Kasten (z70) passe devant elle ; Checkliste / Bestätigen ouverts depuis ce dialogue passent devant lui */
  .wm-resize{display:none}
 }
 /* Lot F (concept 8.4 et 8.5) : trois densites, et l impression. La grille

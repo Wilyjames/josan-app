@@ -93,7 +93,11 @@ describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien dé
     // la fermeture de la feuille par Échap (un useEffect keydown → onClose), rien sur les contrôles ni l'envoi.
     // L'empreinte suit cette ligne, toujours exacte ; ok() (21936-21983) reste celle de fa50f0de3.
     expect(ligne(21935)).toContain('if(e.key==="Escape"||e.key==="Esc")onClose&&onClose();');
-    expect(hash(21911, 21935)).toBe("de87e90f11d7d449");
+    // LOT C 11.11 (P005-01) : la ligne 21911 — la signature — reçoit `sd=null` (les fériés de la maison pour le
+    // compteur de jours), remplacée, pas insérée ; rien sur les contrôles ni l'envoi. L'ancienne empreinte était de87e90f11d7d449.
+    expect(ligne(21911)).toBe('function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005-01 : `sd` = les Stammdaten, pour les fériés de la maison dans le compteur de jours');
+    expect(hash(21912, 21935)).toBe("cbafba75a16a6b7e");   // les lignes 21912–21935 : à l'octet celles d'avant
+    expect(hash(21911, 21935)).toBe("3781478ee724589d");
   });
 
   it("⑥ testids, JosanWahl et liste des Arten : gardés", () => {
