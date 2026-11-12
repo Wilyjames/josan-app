@@ -34,15 +34,15 @@ import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVie
 //  Variables (.env, cuites au `npm run build`) : VITE_SUPABASE_URL_PRODUKTION,
 //  VITE_SUPABASE_KEY_PRODUKTION, VITE_SUPABASE_URL_STAGING,
 //  VITE_SUPABASE_KEY_STAGING. Les anciennes VITE_SUPABASE_URL / _KEY restent
-//  lues comme repli du monde de production ; le repli codé en dur ci-dessous
-//  est la clé publiable de production, comme depuis le premier jour.
+//  lues comme repli du monde de production. 12.11.2026 (train 34) : PLUS AUCUN
+//  repli codé en dur ; sans adresse, le build échoue (scripts/lib/banc-ohne-prod.mjs).
 // ------------------------------------------------------------
 const WELTEN = {
   produktion: {
     url: import.meta.env.VITE_SUPABASE_URL_PRODUKTION || import.meta.env.VITE_SUPABASE_URL
-      || "https://uvtruhrykxkvjutbzkup.supabase.co",
+      || "",
     key: import.meta.env.VITE_SUPABASE_KEY_PRODUKTION || import.meta.env.VITE_SUPABASE_KEY
-      || "sb_publishable_rNpfDvgme61xLb1KDhi6UQ_dastRMte",
+      || "",
   },
   staging: {
     url: import.meta.env.VITE_SUPABASE_URL_STAGING || "",
@@ -52,7 +52,7 @@ const WELTEN = {
 export const UMGEBUNG = umgebungVonHost(typeof location !== "undefined" ? location.hostname : "",
   { dev: !!import.meta.env.DEV, lokal: import.meta.env.VITE_UMGEBUNG }); keinRueckfallAufProduktion(UMGEBUNG, WELTEN, typeof location !== "undefined" ? location.hostname : "", typeof window !== "undefined" ? window.Capacitor : null);   /* M1.ba-14 12.11 (M2) : hors de l'hôte de production, AUCUN repli vers la prod — l'app refuse de démarrer et le dit (fonction en fin de fichier : aucune ligne citée ne bouge) */
 export const IST_STAGING = UMGEBUNG !== "produktion";
-const welt = WELTEN[UMGEBUNG] || WELTEN.produktion;
+const welt = WELTEN[UMGEBUNG] || WELTEN.produktion; if (!IST_STAGING && (!welt.url || !welt.key)) throw new Error(`[${UMGEBUNG}] Adresse oder Schlüssel fehlen im Build (VITE_SUPABASE_URL_PRODUKTION / VITE_SUPABASE_KEY_PRODUKTION) — kein Rückfall im Quelltext (Zug 34).`);
 if (IST_STAGING && (!welt.url || !welt.key))
   throw new Error(`[${UMGEBUNG}] Adresse oder Schlüssel fehlen im Build `
     + "(VITE_SUPABASE_URL_STAGING / VITE_SUPABASE_KEY_STAGING) — kein Rückfall auf die Produktion.");
