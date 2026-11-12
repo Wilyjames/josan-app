@@ -50,6 +50,7 @@ import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
 import { BUERO_SPALTEN } from "./spalten.js";
 import { PROFIL_STIL } from "./profilStil.js";
+import { fotosVorbereiten, fotosAblegen, FZ_FOTO_OHNE_NETZ_TEXT } from "../fuhrpark/fotoAnhang.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x)) ? anzeigeTag(String(x).slice(0, 10)) : String(x)); /** REV 1111 P006-F3/F4 : les cloches de l'homme, avec l'état LU de SA cloche (`list`) et le nom du type réclamé (jamais un type médical). */ function glockenMitStand(l, eigene, verw, meId) { const lu = Array.isArray(eigene) ? new Map(eigene.filter((n) => n && n.id).map((n) => [n.id, n])) : null; const typen = verw && Array.isArray(verw.dokumentTypen) ? verw.dokumentTypen : []; return (l || []).filter((n) => n && n.an === "ma:" + meId).map((n) => { const e = lu && lu.get(n.id), typId = n.typ === "dokument_angefordert" ? String(n.id || "").split(":").slice(2).join(":") : "", t = typId ? typen.find((x) => x && x.id === typId && !x.deletedAt) : null; return { ...n, gelesen_am: n.gelesen_am || (e && e.gelesen_am) || null, typName: t && t.name && t.kategorie !== "medizinisch" ? t.name : null }; }); }
@@ -127,6 +128,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [anfrage, setAnfrage] = useState(null);
   const [sheetFz, setSheetFz] = useState(null);
   const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null);
+  const [panneFoto, setPanneFoto] = useState(null);   // BA-05 terrain (12.11, geste 2)
   const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), fgSendetRef = useRef(new Set()), nwSendetRef = useRef(false), pwSendetRef = useRef(false);
   const qLaeuft = useRef(false);   // 006-F5 : verrou de « Speichern » (Nachweis)
   const fp = useFuhrpark();
@@ -268,6 +270,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const ruf = (ref) => (ref.current = ref.current || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const panneMelden = async (fz) => {
     if (nurLesen) return sperrHinweis();
+    const foto = panneFoto;   // BA-05 terrain (12.11) : choisie AVANT le bouton, envoyée avec la panne
     panneRufRef.current = null;
     const a = await frage({ titel: tt("Panne melden"), gefahr: false,
       text: `${fz.kennzeichen || ""}${fz.name ? " · " + fz.name : ""}`.trim() || undefined, details: maAdacText(fz, dateLabel) || undefined,
@@ -275,9 +278,11 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       okLabel: tt("Melden") });
     if (!a.ok) return;
     try {
-      await fp.panneMelden({ fahrzeugId: fz.id, maId: me.id, maName: me.name, beschreibung: a.text, clientRequestId: ruf(panneRufRef) });
-      panneRufRef.current = null;
-      toast("✓ " + tt("Panne gemeldet — der Fuhrpark wurde benachrichtigt"));
+      const fa = foto ? await fotosAblegen([foto], `Panne-${fz.kennzeichen || fz.id}`) : { ids: [], ohneNetz: false };
+      await fp.panneMelden({ fahrzeugId: fz.id, maId: me.id, maName: me.name, beschreibung: a.text, ...(fa.ids[0] ? { fotoId: fa.ids[0] } : {}), clientRequestId: ruf(panneRufRef) });
+      panneRufRef.current = null; setPanneFoto(null);
+      if (fa.ohneNetz) toast("⚠ " + tt("Panne gemeldet") + " · " + tt(FZ_FOTO_OHNE_NETZ_TEXT), "warn");
+      else toast("✓ " + tt("Panne gemeldet — der Fuhrpark wurde benachrichtigt") + (fa.ids.length ? " · " + tt("mit Foto") : ""));
     } catch (e) { toast(tt(e.message), "err"); }
   };
   const fahrzeugAnfragen = () => { if (nurLesen) return sperrHinweis(); anfrageRufRef.current = null; setAnfrage({ fahrzeugId: "", grund: "", busy: false }); };
@@ -633,6 +638,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             <div className="mx-fg-a">
               {!nurLesen && <button className="mx-btn line" onClick={() => setSheetFz(meins)}><PfIc d={PROTOKOLL} />{tt("Rückgabe / Protokoll")}</button>}
               {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}><PfIc d={WARN} />{tt("Panne melden")}</button>}
+              {!nurLesen && <label className="mx-btn line" data-anker="fuhrpark-panne-foto-ma">📷 {panneFoto ? tt("Foto gewählt") : tt("Foto zur Panne")}
+                <input type="file" accept="image/*" capture="environment" hidden onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return;
+                  try { const [v] = await fotosVorbereiten([f]); setPanneFoto(v); } catch (x) { toast(tt(x.message), "err"); } }} /></label>}
             </div>
           </> : <>
             <div className="mx-none">— kein Fahrzeug —</div>
