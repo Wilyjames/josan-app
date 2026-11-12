@@ -45,3 +45,9 @@ Banc local, 390 px. Build local : train + m1/ba-06-postfach-ln-1111 + m1/ba-01-z
 | Baustelle qui dure (Karlsruhe Gbf) | PARTIEL, à trancher par ln | L'Akte et le LN couvrent 13.07.2026 – 03.01.2027 et exigent les Pflichtangaben de chaque Ausfallschicht, y compris des Schichten FUTURES (10.12 et 31.12). « In der App senden » est désactivé, et le Sakra lit « Deine Unterschrift folgt, sobald … ». Envoyé à M1.ba-03b (bus …-o0sl). |
 
 Banc : un 403 RLS apparaît à la première écriture d'une clé app_state (POST app_state). C'est la même famille que ba04-7, déjà chez A.chef-lib ; il ne bloque pas le geste.
+
+### Rejeu de Karlsruhe Gbf (Baustelle longue) sur a/l-refus-ln-zukunft-1111 @2db60a678c (12.11, 02:10Z)
+Tranché par ba-03b : le Leistungszeitraum unique de l'Akte est voulu (lib/lnw.js:248), et une Ausfallschicht PASSÉE encore ouverte bloque à bon droit. La faute était la Schicht FUTURE, et A.chef-lib l'a corrigée dans l'express. Outil : docs/BA04-LN-1111/g9k.mjs (`AUSFALL=entschieden` pour la phase B).
+- **Phase A, monde tel quel** : il manquait 25 Pflichtangaben, il en manque 18, toutes des Ausfall PASSÉES. Plus aucune Schicht future n'est réclamée. « In der App senden » reste désactivé (Wortlaut 237). **Express : MARCHE.**
+- **Phase B, la Dispo a tranché les 18 Ausfall passées** : Pflichtangaben 0. « In der App senden (3) » est actif : Sakra, plus 2 « Team ohne Sakra ». Le Sakra signe, puis le client. Le Büro reçoit UNE entrée, avec un PDF d'une feuille par semaine, signé. **MARCHE.**
+- **PARTIEL, pour A.chef-lib (bus …-bsfq)** : « Jetzt freigeben » est refusé sur l'Akte longue avec « Text läuft über » (freigabe_pdf_laeuft_ueber, lib/dokument/vertrauen.js:183). Un champ d'en-tête de pdf.js:328 déborde. D'après lib/lnw.js:678, ce n'est pas le Leistungszeitraum, qui contient des espaces ; Baustelle est probable, à confirmer. L'écran ne nomme pas le champ. Le LN part alors « nicht freigegeben », ce qui est permis et noté au Verlauf.
