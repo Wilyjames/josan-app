@@ -207,3 +207,9 @@ Observations :
 - Suivant : le Planungsassistent à 820, puis la Wochenbilanz à 390.
 Avant : (État 3, 12.11 ~00:05 heure locale.) Gestes de la liste du RECENTRAGE : tous joués. Wagons express : m1/ba-02-avis-tag-1111 @07776d297c, m1/ba-02-ersatz-1111 @9a670b300f. En attente : la ligne App.jsx de F-BA02-02 (A.chef-uniques), F-BA02-01b (A.chef-lib). Suivant : relancer chaque heure les FAUTES sans « pris » ; gestes hors ligne → reconnexion côté Dispo (Plan senden hors ligne) ; Schicht-Details à 390.
 Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches vivantes, rundgang des 6 profils sur 3 largeurs, geste Koordination. Suivant : gestes du Wochenplan (Planungsassistent, Plan senden, Konflikte), GfCockpit, Teamleiter › Ziele, Team Dispo au téléphone.
+
+### Rejeu sur la prod 33a @bcf6e6d236 (12.11 ~07:30–07:45Z, garde dedans, env -u + piège M2 : N=0)
+- Prod fusionnée sur les branches vivantes : plan-gesendet 2e4974398f, f6-quelle b50ebcd30f, ersatz2 c0becf8479, rot-p047 0fa6c08396 ; vt26 déjà en prod.
+- vt26 : MARCHE (stammZiel + ba02-vt26 + lv-lose-cockpit, 3 fichiers / 19 verts).
+- 477-7.3 : PARTIEL. m1/ba-02-477-73-1112 @0519a771b5 : PlanungsPanel.jsx:268 `konto: ein.relais.kontoId` + cherry-pick -x de ba-07 e10e47c7cd (2a6aa43dc2). Banc ba02-477-73-relais-konto : rouge → vert ; einsatzsteuerung + assistent 139 / 1373 verts. WAGON 34 : A.chef-train …m4ef ; info A.chef-lib …ebqv. Il manque kontoId dans l'objet relais de l'hôte (legacy/App.jsx:11349) : FAUTE à A.u-app1 …lypq. Sans lui, la lib retombe sur le profil.
+- conf2 : AD-5 @92e8e9dabf hors prod ; sa fusion sur 33a entre en conflit sur supabase/baseline/manifest-abweichungen.json (union de clés). Fusion annulée ; question à A …s02j. Lecture : ps01 ne refuse la procuration qu'en session MA. J'attends le scénario, le n° de migration et la base.
