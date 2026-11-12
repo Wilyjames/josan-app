@@ -22,3 +22,26 @@ Dans les deux cas : banc pglite rouge sans la migration (un profil `dateien` san
 
 ## Prochaine étape proposée
 Lire le moteur `app_state_ma_pruefen` (filtrer un ajout par champ ?) → choisir la voie 1 si oui → demander le numéro à A.mig → migration + bancs → RENDU. Si non → voie 2, qui demande un porteur `src/lib` (M2 décide).
+
+## Suite de l'analyse (12.11, après lecture du moteur)
+
+**Le moteur sait faire la voie 1.** La forme `liste` (20261027050000, `app_state_ma_pruefen`) juge CHAQUE entrée ajoutée avec le prédicat `neu` (`app_state_ma_eintrag_eigen` : `in:champ=a,b`, `ohne:champ`, `hat:`, `wert:`, `||` = ou, tableau = et). Pas de négation : on l'écrit en liste blanche.
+
+Natures de décision écrites par le code (src/lib/dokument/objekt.js:392-415, `DOKUMENT_ENTSCHEIDUNG_ARTEN`) : `zuordnung`, `freigabe`, `freigabe_zurueckgenommen`, `angenommen`, `korrektur_angefordert`.
+
+**Règle proposée (voie 1)**, dans `state:dokumente` (sur la base de EXT-03 20261030030200) :
+- parts `dateien` et `dateien_umlauf` : `teile.entscheidungen = {form: liste, kein_weg: true, neu: "in:art=zuordnung,freigabe,freigabe_zurueckgenommen"}`. Pour `dateien`, `fremd` passe de `frei` à `objekt{rest: frei, teile: {entscheidungen: …, zustand: pas archiviert}}` sur un document non gelé ;
+- nouvelle part `ln` (droit `schreiben.ln`) : la même distribution, plus `entscheidungen.neu = "in:art=angenommen,korrektur_angefordert"` et `zustand → archiviert` ;
+- `dokument_archivieren` : à rapprocher de `ln` pour le LN (question pour M2 : l'archivage d'un document non-LN reste-t-il chez `dokument_archivieren` ?).
+
+**TROU PLUS LARGE (signalé à M2)** : la part `empfang` (droit `dateien.select`, les 15 profils qui lisent un document) reprend `v_umlauf`, donc `entscheidungen` en ajout SANS filtre de nature, sur les documents `unterschrieben` ou `zurück erhalten`. Par l'API, tout profil lecteur peut donc ajouter « angenommen ». Fermer W6 sans `empfang` laisserait ce chemin. Proposition : `empfang.entscheidungen.neu = "in:art=korrektur_angefordert"`, et seulement si le code du destinataire n'écrit que cela (à vérifier : `korrekturAnfordern` du destinataire, ablage.js ~l. 1181-1190).
+
+**Bancs à écrire avec la migration** (modèle : src/__tests__/ext03/dokumente-je-tuer-pglite.test.js) :
+- un profil `dateien` sans `ln` qui ajoute « angenommen » → 42501 (rouge sans la migration) ;
+- le même par la part `empfang` → 42501 ;
+- un profil `ln` → passe ;
+- anon → 42501 ;
+- les 17 profils sous AN = DECOUPAGE.md §3 ;
+- EXT-03 reste vert (les portes du destinataire ne bougent pas, sauf le filtre de nature).
+
+Rien n'est écrit en SQL tant que M2 n'a pas choisi (voie 1, avec ou sans `empfang`) et qu'A.mig n'a pas donné de numéro.
