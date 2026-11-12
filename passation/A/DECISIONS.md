@@ -98,3 +98,9 @@
 ## 20:50Z — Fuite umlauf, usage en prod (agrégé)
 - 0 angenommen par rôle sans dateien ; 1 freigabe par projektmanager (sans dateien) ; 2 freigabe sans profil ; 0 unterschrieben sans signature. Probable : geste offert par l écran. Correction umlauf-natur → express demain, question au propriétaire.
 - 20:48Z : la freigabe du projektmanager vient de la vraie porte client (30.10, beweise + nachher), journal des droits vide. Fuite umlauf : aucun usage mesurable.
+## 21:00Z — AUDIT (ordre du propriétaire 20:47Z « corrige toutes les fautes de l'audit »)
+- Porteur src/lib + App.jsx : M2.audit-lib (session_01CJuqppiSiVhvLMbYERhgRc), créée à 20:55Z : P090-01 et SICHT-01 (globalSuche.js, AUS P082-3), SICHT-03 (App.jsx, AUS ma:antraege_per_id), lohn-02 (App.jsx, AUS).
+- EXPRESS SANTÉ demain 13.11 au matin : DOKU-01 (sans AUS, donnée vers un tiers), P090-01, SICHT-01, SICHT-02 (M1, 418640, AUS neuf), umlauf-natur (M3, avec la porte ln de W6 sous sa clé à part). Le reste de l'audit → 36.
+- app:stammdaten en prod : aucune clé loehne → lohn-02 et lohn-04 latents.
+- M3 : jeton src/lib/dokument à ln-ordre (W5) ; W2 Lohn → patch à M1.ba-17 ; gel du 36 PROVISOIRE 13.11 14:00Z (à confirmer par le propriétaire).
+- w460 : formatage seul (une méthode par ligne) ; wocheArchivieren R1 accepté (AUS).

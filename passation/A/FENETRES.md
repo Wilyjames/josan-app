@@ -49,3 +49,6 @@ Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, 
 ## Créées 20:51Z (ordre du propriétaire « code ça maintenant »)
 - M2.smart-ki (session_01CJuqpnqkhYuTfpP3bqaDTh) : bouton Assistent KI (plan …ckl7/…bcjr), branche m2/smart-ki-schalter-1112, migration 20261112420600 (à confirmer par A.mig), AUS smart.ki_knopf. Train 36.
 - M2.smart-q6 (session_01CJuqpnRCa28DuJMmbsaE3n) : Q6 rechte_je_konto (plan …tj7v), branche m2/q6-je-konto-1112, numéro A.mig attendu, AUS rechte.je_konto ; jeton src/lib/rechte.js donné ; GF ne donne PAS ce droit (décision M2, défaut du plan). Train 36.
+
+## Créée 20:55Z
+- M2.audit-lib (session_01CJuqppiSiVhvLMbYERhgRc) : fautes d audit src/lib + App.jsx (P090-01, SICHT-01, SICHT-03, lohn-02). Jetons : globalSuche.js ; App.jsx en remplacements (file chez chef-uniques-a).
