@@ -1,4 +1,6 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 20:27Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 21:30Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 21:30Z — TRAIN 36 cette nuit (têtes 23:45Z, gel 00:15Z). 35 : zitate @1c9f9615dc (un-trou ④ + w460 formatage) rendu ; gate-sweep régénéré par chef-train. 36 : T48 @b4ab426bcf OUI ; T04 @4ab465e520 NON (3 FAKTEN maNachtraeglich manquants, décision M2) ; T38+R16+431360 a/chef-uniques-t38r16-36-1112 @1f509ab365 VERT (classes à confirmer M2). Jeton App.jsx prêté à M2.audit-lib (l.10454, 10517, 20023, 20059, 21477) + l.3470 u-app3-a. Dossiers ouverts : wt-cit, wt-t38r.
 
 ## MISE À JOUR 20:27Z — 35 : a/chef-uniques-t35-e2k1676-1112 @83205bff54 (k1676 + fixture E2 déclarée) MONTÉ. Rien en cours sur le 35. 36 : j attends T04 (torWache kraftstoff, M1.ba-12) à relire, NAV MaPlan (chef-preuves), RENDU fzteam (l.3470, u-app3-a). Aucun dossier de travail ouvert.
 
