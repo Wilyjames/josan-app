@@ -56,3 +56,10 @@ Livrables :
 - Série LN 4267/4267 ; umlauf 26/26.
 - RENDU …s3eg (A.chef-train), …54fc (M2), …0otc (M3).
 - En attente : la tête FINALE du 35, puis le choix -3 ou -2 par M2.
+
+## POINT D ARRÊT · 12.11 22:44Z
+- Le 36 est monté par M2.chef-36 sur la BASE a5949920d9.
+- Pile -3 fusionnée dessus : umlauf-natur-3 @8fe380edb0, w9-zone @f8523f416b, W5b-3 @cf2d71e0dd (W2-3 0fd75b9b54, W1-3 9a61a227bb, W3a-3 fb0ee112d0, W6-3 64378188b6, W5-3 4f242097f0, W4a-3 51967be602, W7-3 b1649712e7).
+- Bancs : série 4267/4267, umlauf 26/26, contraste 6/6.
+- RENDU …dbnb (M2.chef-36), copies …j3la, …u3qf, …ky3f.
+- Disponible jusqu au gel de 00:15Z.
