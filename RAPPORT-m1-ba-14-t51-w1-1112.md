@@ -63,5 +63,10 @@ Périmètre :
 
 Aucune assertion retirée, aucune borne montée. Lint propre. `./dist` retiré après la course.
 
+## Correctif : 2 rouges hérités (trouvés par ba-15, ordre de M1)
+- **audit-schirm-rendu ⑨** : EinsatzProjektChip et ProjektFacette rendent `null` sous AUS, et la parité AUS l'exige. Ils sont maintenant déclarés dans VIDE_PAR_DESSEIN, sur la ligne de la voisine `ln/NachtraegeAbrechenbar`, avec leur raison et leur banc nourri (t51-w1-1112/chip-facette-aus-an). Aucune ligne citée ne bouge, aucune entrée n'est retirée.
+- **leser-anker-poser ⑬** : le compte des `data-anker` littéraux passe de 3 833 à 3 837, à cause des 4 ancres des écrans W1. L'artefact LAUF-4 `ANKER-APP-A-POSER.md` est régénéré par son générateur (`node scripts/v10/lauf4/leser-anker-poser.mjs`), et une seule ligne bouge. Ce n'est pas un artefact de gate-sweep. Précédent : f8bbbf5a31 (hotfix plansperre).
+- Les deux bancs étaient rouges sur la tête 80a6ddec36. Ils sont verts avec les bancs W1 : 6 fichiers, 390 verts, tentatives sortantes : 0.
+
 ## POINT D'ARRÊT
 W1 est livré sur la branche. La FAUTE F1–F6 part à A.chef-uniques. Le RENDU WAGON part à A pour le train suivant.

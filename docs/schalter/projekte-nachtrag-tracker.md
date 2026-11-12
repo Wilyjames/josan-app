@@ -15,6 +15,11 @@ Les wagons suivants de T51 qui prennent la même clé s'ajoutent à la liste « 
   - Les Einsätze sans Los restent visibles sous « alle Lose ».
 - **Règle** : `src/modules/projekte/einsatzProjekt.js` `einsatzProjektLos`. Elle cherche le Los d'abord, par `los.projektNr`, puis l'appartenance d'aujourd'hui (`gehoertZuProjekt`).
 
+## Ce que l'interrupteur change (W4, M1.ba-13, m1/t51-w4-1112)
+- Onglet **Alarm-Zentrale** (`src/modules/projekte/components/TrackerAlarm.jsx`, monté par W2) : un bloc par Los, Handlungsbedarf, positions par % Rest.
+- Cloches LV : `LvWaechter` appelle `lvAlarmeTracker` (trackerAlarm.js) au lieu de `lvAlarme`. Préfixe, type et destinataires sont les mêmes. Étages : jetzt (wichtig), jetzt-erschoepft (kritisch), laeuft « NT läuft – nachfassen » (wichtig), prognose (info). Pas de cloche « gesamt » (E7).
+- AUS : `lvAlarme` à l'identique (banc t51-w4-glocke-aus), onglet null. Aucune migration.
+
 ## Ce qu'il ne change pas
 - Aucun droit, aucune écriture.
 - Aucun calcul de budget, d'Ist ni de paie. `gehoertZuProjekt` et `projektIst` sont intacts (décision M1, E1 : NON).

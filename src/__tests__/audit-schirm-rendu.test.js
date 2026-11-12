@@ -763,7 +763,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "chat/GeburtstagKarte",
       // Audit 10.11.2026 (baustelle-ln M4) : `ln/NachtraegeAbrechenbar` rend `null` tant qu'aucun Nachtrag n'est genehmigt
       // (rien à facturer, le sac de ce banc n'en a pas). Il PEINT nourri : projekte/__tests__/audit-1011-m4-nachtrag-zur-rechnung ②.
-      "ln/NachtraegeAbrechenbar",
+      "ln/NachtraegeAbrechenbar", "projekte/EinsatzProjektChip", "projekte/ProjektFacette", /* T51 W1 (12.11.2026, M1.ba-14) : `if (!schalterAn(NACHTRAG_TRACKER_SCHALTER)) return null` (l.12 et l.13) — l'interrupteur read_from["projekte:nachtrag_tracker"] est AUS par défaut, et AUS doit rester l'écran d'aujourd'hui à l'identique (docs/schalter/projekte-nachtrag-tracker.md) ; les deux se taisent aussi sans le droit `projekte` ou sans liste de projets lue. Les deux PEIGNENT allumés et nourris : src/__tests__/t51-w1-1112/chip-facette-aus-an. Posée sur la ligne d'une voisine : aucune ligne citée ne bouge. */
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
