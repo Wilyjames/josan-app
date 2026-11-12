@@ -1,6 +1,8 @@
 # INVENTAIRE — module LN (Leistungsnachweis)
 
 Base : coord/train-ecrans-5 @c502a3e5b3 (train 34). Lecture seule de src/. Aucun navigateur : tout est lu dans le code.
+
+**Synchronisé le 12.11 avec le HOTFIX LN-PAPIER** (`a/hotfix-ln-papier-1112` @92499c14d7, pas encore dans le train) : il remplace des lignes sans en insérer, donc les file:line ci-dessous restent valables sur sa tête (sauf managementRepository.js, +27 lignes en fin). Ce qu'il ajoute à l'écran est noté « [hotfix] » ; détail dans KONZEPT.md §0bis.
 Abréviations : **LMV** = src/modules/ln/components/LnManagementView.jsx · **LP** = LnPostfach.jsx · **ET** = LnEingangTafel.jsx · **RA** = RechnungAbgleich.jsx · **BP** = src/modules/dateien/components/BaustellenPostfach.jsx · **PF** = src/modules/ln/postfachFile.js · **App** = src/legacy/App.jsx.
 
 ---
@@ -129,7 +131,7 @@ Défauts vus : `monatGeschlossen` jamais passé à LnDossier (App:14813-14838 ; 
 | 5 | Accepter un LN | EintragCard « Akzeptieren » LMV:631 · box « Vorschlag akzeptieren » LMV:968 · LP « Annehmen » LP:679 · bloc Zurückgemeldete LMV:1190 | 4 |
 | 6 | Refuser / corriger | « Ablehnen » LMV:634 · « Korrektur anfordern » LP:692 | 2 |
 | 7 | Zuordnen un LN | LMV:637 · LMV:971-973 · LMV:1093 · LP:663/765 · LnDossier · BP AktionenPanel BP:262 | **6** |
-| 8 | Déposer un LN, **3 règles de format** | LP:909/931 (PDF seul) · LMV:956/974 + input 1158 (PDF) · BP:587-591 (`image/*,application/pdf`, voie classique) | 3 |
+| 8 | Déposer un LN, **3 règles de format** (4 entrées avec le hotfix) | LP:909/931 (PDF seul, même sous AN) · LMV:956/974 + input 1158 (PDF ; [hotfix] photo → PDF sous AN) · BP:587-591 (`image/*,application/pdf`, voie classique ; [hotfix] photo → PDF sous AN, BP:361) · [hotfix] « 📎 LN hochladen » sur chaque ligne de Schicht de l'écran 07 (LMV:694) | 4 |
 | 9 | LN venus des Mitarbeiter | `MaAnfragen` LMV:1197 · menu arZentrale.js:52 · LP filtre LP:1281 · ET source « Mitarbeiter » (eingangNavigation.js:123) | 4 |
 | 10 | Recherche | SucheKopf LMV:1206 · LnZentrale.jsx:67 · LP:873 · ET:387 | **4** |
 | 11 | BoxCard et EintragCard (mêmes cartes, même code) | onglets `zeitraum` + `ar` ; `offen` + `ar` (LMV:1252, 1259, 1321) | 2×2 |
@@ -175,5 +177,5 @@ Défauts vus : `monatGeschlossen` jamais passé à LnDossier (App:14813-14838 ; 
 1. LMV:1283 : `darfSchreiben("dateien", drole)` **sans** `schreibrechte` (les l. 210-211 les passent) → surcharge de la matrice ignorée pour LnwTab.
 2. Gestes de décision (Akzeptieren, Ablehnen, Neu zuordnen, actions de box) offerts sans garde d'écran : refus seulement au clic.
 3. Annehmen dans LP relève du domaine `dateien` (9 profils) alors que RA exige `ln` (3 profils).
-4. BP accepte une image comme LN (BP:587-591), LP l'interdit (LP:74-78).
+4. BP accepte une image comme LN (BP:587-591), LP l'interdit (LP:74-78). [hotfix] Sous AN, l'image est convertie en PDF (BP:361) ; sous AUS, le défaut reste.
 5. Code d'interface mort : `eingangFiltern`, `eingangsTafel`, `kwAuswahl` (eingangNavigation.js:487, 597, 309).

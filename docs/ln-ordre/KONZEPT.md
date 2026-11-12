@@ -11,10 +11,38 @@ Principe en une phrase : **chaque profil entre sur une seule liste « Zu tun »,
 - **D2 (Q2)** : la GF reçoit une **version allégée** (chiffres + blocages, en lecture ; lien vers l'écran complet). Ses droits ne changent pas.
 - **D3 (Q3)** : « Zur Unterschrift senden » en un seul geste : **oui**. MAIS **le LN préparé (LNW, digital) se fait uniquement sur commande ; par défaut, tout passe par le LN papier.**
   - Le code le dit déjà : un LN non préparé est un LN papier (src/modules/ln/arZentrale.js:37, `papier: !vorbereitet`).
-  - Aucune marque « préparation commandée » n'existe sur la Baustelle (lu le 12.11). On n'en crée pas : **la commande, c'est le LN-Manager qui lance lui-même une préparation** (« Vorbereitung anlegen », LnwVorbereitung.jsx:501). Rien n'est proposé automatiquement.
+  - **La marque « commandé » existe, c'est le HOTFIX LN-PAPIER qui la crée** (branche `a/hotfix-ln-papier-1112` @92499c14d7, voir §0bis). Ce concept ne crée **aucune** marque de plus : il lit `lnArtWirksam()` (src/lib/lnPapier.js) pour savoir si un Schicht est « vorbereitet » ou « papier ».
   - Conséquences dans ce concept : « Vorbereiten » quitte les onglets principaux pour le menu « Mehr » (§5) ; aucune carte « LNW » dans « Zu tun » tant qu'aucune préparation n'a été lancée à la main (§4) ; le chemin par défaut d'une carte « Fehlt » est le papier (LN anfordern → le Mitarbeiter téléverse le papier) ; côté Mitarbeiter, la carte par défaut est « LN hochladen (Papier) », et la carte « Zur Unterschrift » n'apparaît que pour un LN digital commandé (§3, §7.6).
 
 ---
+
+## 0bis. Synchronisation avec le HOTFIX LN-PAPIER (demande du propriétaire, 12.11)
+
+Lu sur `a/hotfix-ln-papier-1112` @92499c14d7 (5 commits sur la base c502a3e5b3, **pas encore dans le train** au moment de la lecture). Runbook : docs/schalter/ln-vorbereitet-nur-auf-wunsch.md. Interrupteur : `read_from["ln:vorbereitet_nur_auf_wunsch"] = "an"`.
+
+**Ce que le hotfix apporte, et que la réorganisation reprend tel quel (sans le refaire)** :
+
+| Apport du hotfix | Où (sur la branche hotfix) | Ce que la réorganisation en fait |
+|---|---|---|
+| Case « LN vorbereitet (App) » par Kasten, défaut NON = **la commande** | src/modules/einsatzsteuerung/components/KastenAuftrag.jsx:217 ; `block.nachweis.vorbereitet` (src/lib/nachweis.js:334) | Reste où elle est (Schicht-Detail, côté plan). Source de vérité de D3 |
+| Choix du LN-Manager par Schicht « LN : Vorbereitet \| Papier » sur l'écran 07 | LMV:694 (`data-anker="ln.schicht.ln-art"`), rangé dans state:ln `<tag>\|<bi>\|lnart` (`lnArtSetzen`, managementRepository.js:1571+) | Devient une **puce sur la carte** (« Papier ▾ » / « Vorbereitet ▾ ») ; le changement passe par « ⋯ ». L'ancre `ln.schicht.ln-art` est gardée |
+| Ordre : choix du LN-Manager › case du Kasten › PAPIER | `lnArtWirksam()` src/lib/lnPapier.js | **Seule** source lue par « Zu tun », « Mehr › Vorbereiten » et la carte MA « Zur Unterschrift » |
+| Pas de LN préparé sans commande (planFolger) | src/lib/dokument/planFolger.js:149 (`lnPapierGilt`) | Rien à faire : la carte « LNW prêt » n'apparaît plus d'elle-même |
+| « 📎 LN hochladen » sur chaque ligne de Schicht (écran 07) ; photo WhatsApp → PDF ; dépôt par lnb/master/chefin = « erhalten » + haken | LMV:694, 1158 ; src/modules/ln/hooks.js:803-820 ; BaustellenPostfach.jsx:361, 376 ; `lnPapierDatei`, `lnPapierDarf`, `lnPapierErhaltenDarf` | **Bouton principal** de la carte « Fehlt » pour le LN-Manager (le papier reçu par WhatsApp est le cas normal, D3) ; « LN anfordern » passe dans « ⋯ » pour lui (reste le bouton unique du Teamleiter) |
+| Droit : seuls lnb, master, chefin choisissent et déposent « erhalten » (garde `ln`) | `lnPapierDarf` = `darfSchreiben("ln", …)` | Va dans le même sens que D1 / W6 |
+
+**Ce que la synchronisation change dans ce concept** :
+1. D3 s'appuie sur la marque du hotfix, plus sur « une préparation lancée à la main ».
+2. Carte « Fehlt » du LN-Manager : bouton principal **« 📎 LN hochladen »** (photo ou PDF), « LN anfordern » dans « ⋯ ».
+3. Doublon E.8 (déposer un LN) passe de 3 à **4 entrées** : la ligne de Schicht de l'écran 07 s'ajoute. Et les règles de format restent **inégales sous AN** : photo admise dans la box LMV, la ligne 07 et le Baustellen-Postfach, mais **PDF seul** dans « ＋ Papier-LN erfassen » du LN-Postfach (LP:909, runbook « les trois autres entrées restent en PDF seul »). W3 réunit ces 4 dépôts en **un seul geste** qui passe par `lnPapierDatei()`.
+4. L'EintragCard de l'écran 07 gagne 2 contrôles (sélecteur + bouton) : jusqu'à **12 contrôles** par carte. Raison de plus pour « une carte, un bouton ».
+5. Défaut H.4 de l'INVENTAIRE (« BP accepte une image ») : sous AN, l'image est **convertie en PDF** par le hotfix ; sous AUS, BP accepte toujours `image/*` hors règle. Reste à signaler à M2 pour le cas AUS.
+
+**Règles de travail tirées du hotfix pour la phase 2** :
+- Chaque wagon part de la **tête du train qui contient le hotfix**, jamais de c502a3e5b3.
+- Chaque wagon garde verts : src/__tests__/hotfix-ln-papier-1112/ln-papier.test.js (16/16) et src/modules/ln/__tests__/wortlaut-tout-ce-qui-est-ln-uniquement-en-pdf.test.js.
+- Chaque wagon est essayé dans les **4 combinaisons** : son interrupteur AUS/EIN × `ln:vorbereitet_nur_auf_wunsch` AUS/AN. Sous les deux AUS, l'écran d'aujourd'hui, à l'identique.
+- Le hotfix remplace des lignes sans en insérer (diff LMV +5/−5) : les file:line de ce concept restent valables sur sa tête, sauf managementRepository.js (+27 lignes en fin de fichier, après la l. 1571).
 
 ## 1. Diagnostic : pourquoi c'est touffu
 
@@ -71,14 +99,14 @@ Chaque carte vient d'une source qui existe déjà (aucun nouveau calcul métier 
 | Carte | Source actuelle | Bouton principal | Dans « ⋯ Mehr » |
 |---|---|---|---|
 | Rückgabe à vérifier | EintragCard (LMV:557-846), LP zuTun (LP:953), ET section 1 | **Prüfen** → ouvre le dossier avec le PDF ; Annehmen / Korrektur dans le dossier | Neu zuordnen, Datei löschen, WhatsApp erhalten, Einsatzleitung fragen |
-| Baustelle sans LN | BoxCard « attend » (LMV:934-958), LP `fehltAufgaben` (LP:960) | **LN anfordern** (ou « Erneut erinnern ») | Team/Sakra anschreiben, LN selbst hochladen, Aus Datencenter zuordnen |
+| Baustelle sans LN (puce « Papier » ou « Vorbereitet » = `lnArtWirksam`) | BoxCard « attend » (LMV:934-958), LP `fehltAufgaben` (LP:960), ligne de Schicht de l'écran 07 (hotfix, LMV:694) | **📎 LN hochladen** (photo ou PDF, hotfix) | LN anfordern / Erneut erinnern, Team/Sakra anschreiben, Aus Datencenter zuordnen, **LN-Art ändern (Papier ↔ Vorbereitet)** |
 | LN reçu à ranger | BoxCard « upload » (LMV:959-982), LP « nicht zugeordnet » | **Vorschlag übernehmen** (s'il y a une proposition) sinon **Zuordnen** | Manuell, Zeitraum auf alle, Nach A-Nummer |
 | Facture proposée | RA « Vorschläge 1:1 » (RA:352-373) | **Bestätigen & RE setzen** | Andere Rechnung wählen, Vorschlag ablehnen |
 | Tankbeleg sans Kasten | TankbelegZuordnung (LMV:1609-1830) | **Kasten zuordnen** | öffnen, löschen |
 | Korrektur revenue | LP « In Korrektur » | **Prüfen** | — |
-| LNW prêt à envoyer — **seulement si une préparation a été lancée à la main (commande, D3)** | LnwVorbereitung « bereit » (LnwVorbereitung.jsx:396) | **Zur Unterschrift senden** (libère + envoie en un geste, §6) | Öffnen, Bearbeiten |
+| LNW prêt à envoyer — **seulement si `lnArtWirksam` = « vorbereitet » (commande au Kasten ou choix du LN-Manager, hotfix ; D3)** | LnwVorbereitung « bereit » (LnwVorbereitung.jsx:396) | **Zur Unterschrift senden** (libère + envoie en un geste, §6) | Öffnen, Bearbeiten |
 
-Par défaut (D3), une Baustelle sans LN suit le chemin papier : carte « Fehlt » → « LN anfordern » → le Mitarbeiter téléverse le papier → carte « Rückgabe à vérifier » → « Prüfen ». Aucune carte ne propose de « préparer » un LN.
+Par défaut (D3), une Baustelle sans LN suit le chemin papier : carte « Fehlt » → le LN-Manager dépose le papier reçu (« 📎 LN hochladen », photo WhatsApp convertie en PDF, « erhalten » d'office) **ou** le réclame (« ⋯ › LN anfordern », le Mitarbeiter téléverse) → carte « Rückgabe à vérifier » → « Prüfen ». Aucune carte ne propose de « préparer » un LN.
 
 Tri : d'abord ce qui bloque l'argent (facture, LN manquant d'une semaine close), puis l'ancienneté. Un filtre simple en tête : « Alle · Prüfen · Fehlt · Zuordnen · Abrechnung ». **Une seule** recherche.
 
@@ -190,9 +218,9 @@ Les cinq langues (i18n) suivent : chaque mot nouveau reçoit ses traductions dan
 │   KW 46 · MA-1 · 2 Seiten    │
 │   [ Prüfen ]            ⋯    │ 1 bouton
 ├──────────────────────────────┤
-│ ● Fehlt · Baustelle-B        │
+│ ● Fehlt · Baustelle-B (Papier)│
 │   Di–Do ohne LN · Sakra MA-2 │
-│   [ LN anfordern ]      ⋯    │
+│   [ 📎 LN hochladen ]    ⋯    │
 ├──────────────────────────────┤
 │ ● Zuordnen · Scan ohne Bau-  │
 │   stelle · Vorschlag: Bst-C  │
@@ -233,7 +261,7 @@ Les cinq langues (i18n) suivent : chaque mot nouveau reçoit ses traductions dan
 │ (Alle)(Prüfen 3)(Fehlt 7)(Zuordnen 2) │ Baustelle-A · KW 46 · Rückgabe     │
 │ (Abrechnung 6)                        │ ┌──────────── PDF ────────────┐    │
 │ ▸ Rückgabe · Baustelle-A  [Prüfen] ⋯  │ │                             │    │
-│   Fehlt · Baustelle-B [LN anfordern]⋯ │ │                             │    │
+│   Fehlt · Bst-B (Papier) [📎 hochl.]⋯ │ │                             │    │
 │   Zuordnen · Scan [Vorschlag übern.]⋯ │ └─────────────────────────────┘    │
 │   Rechnung · Bst-D [Bestätigen & RE]⋯ │ Checkliste: 2/3 · Pflicht: ok      │
 │   Tankbeleg · ohne Kasten [Zuordnen]⋯ │ [ Annehmen ]  Korrektur anfordern  │
@@ -283,13 +311,13 @@ AVANT (Heute)                     APRÈS (Heute) — par défaut, papier (D3)
 
 Règle commune : **chaque wagon est derrière un interrupteur `read_from`, AUS par défaut**, lu comme src/modules/ln/anforderungSchliessen.js:15-20 (`readFromKarte()` de src/data/backendFlag.js, valeur `"ein"`). À AUS, l'écran d'aujourd'hui s'affiche à l'identique (un banc le vérifie). Chaque wagon a son runbook docs/schalter/<nom>.md.
 
-**Collision avec le HOTFIX LN** (M2.chef-lib-a, en cours dans src/modules/ln/*, BaustellenPostfach.jsx, planFolger.js, écran 07) : **tous les wagons touchent src/modules/ln/**. Donc **aucun wagon ne démarre avant que le hotfix soit fusionné** et que M2 donne le feu vert ; chaque wagon repart de la tête fusionnée.
+**Collision avec le HOTFIX LN-PAPIER** (`a/hotfix-ln-papier-1112` @92499c14d7 : LnManagementView.jsx, hooks.js, managementRepository.js, BaustellenPostfach.jsx, KastenAuftrag.jsx, planFolger.js, nachweis.js, lnPapier.js, écran 07) : **tous les wagons touchent src/modules/ln/**. Donc **aucun wagon ne démarre avant que le hotfix soit dans le train** et que M2 donne le feu vert ; chaque wagon repart de cette tête et suit les règles du §0bis (bancs du hotfix verts, 4 combinaisons d'interrupteurs). **Aucun wagon ne touche** src/lib/lnPapier.js, KastenAuftrag.jsx, planFolger.js, nachweis.js : on lit le hotfix, on ne le réécrit pas.
 
 | Wagon | Interrupteur | Ce qu'il fait | Fichiers touchés | Banc rouge possible | Collision hotfix |
 |---|---|---|---|---|---|
 | **W1 — Une seule tête** | `ln:ordre_kopf` | Ligne de tête à 3 chiffres (1 nom, 1 source chacun) ; retire les 2 bannières, les 4 KPI, le 2ᵉ « anmahnen », les 5 cartes Bereiche ; met LnPruefPanel / MaAnfragen / Zurückgemeldete dans les cartes ou le dossier | LnKopf.jsx, LnManagementView.jsx (1154-1251), lnBereiche.js (bereichZahlen) | tests qui cherchent les KPI ou les bannières : management.test.js, k3-ln-navi-eingang*.test.js, rev-ln-1111/d4-lnkopf-singular.test.jsx, audit-e1 aud-d08-418-410 | **Forte** : LMV + écran 07 « Baustellen ohne LN/RE » (Sec 07, LMV:1316) |
 | **W2 — 3 onglets + Mehr** | `ln:ordre_reiter` | 14 → 3 + Mehr (Vorbereiten dans Mehr, D3) ; version allégée GF (D2) ; table d'alias dans `lnZielReiter` pour toutes les anciennes clés et `unteransicht` | lnBereiche.js (32-73), LnBereiche.jsx, LnManagementView.jsx (1206-1247) | tests de navigation : k3-ln-navi-eingang-schirm.test.jsx, u5-die-zwei-schirme…test.js, tests des liens `ziel` (verbunden, startTag, dossier) | **Moyenne** : LMV seulement, zone des onglets |
-| **W3 — « Zu tun » unique** | `ln:ordre_zutun` | Nouveau calcul pur `zuTunLn.js` qui **regroupe** les listes existantes (management.js, postfach.js zuTun, RA Vorschläge, Tankbelege) ; cartes à 1 bouton + « ⋯ » ; bouton « Prüfen » ajouté sur la lecture Eingang (fin de la rupture) ; une seule recherche | **nouveau** src/modules/ln/zuTunLn.js (+ test), LnManagementView.jsx, LnPostfach.jsx (Zu tun), LnEingangTafel.jsx | wortlaut-266-postfach-*.test.js (lecture/rendu), l3b-postfach-folgepaliers, e3-lndossier ; le nouveau calcul a son propre banc node | **Forte** : LP et LMV, et BP encastre LP |
+| **W3 — « Zu tun » unique** | `ln:ordre_zutun` | Nouveau calcul pur `zuTunLn.js` qui **regroupe** les listes existantes (management.js, postfach.js zuTun, RA Vorschläge, Tankbelege) et lit `lnArtWirksam` (hotfix) pour la puce Papier/Vorbereitet ; cartes à 1 bouton + « ⋯ » ; bouton « Prüfen » ajouté sur la lecture Eingang (fin de la rupture) ; une seule recherche ; **un seul geste « LN hochladen »** pour les 4 dépôts, par `lnPapierDatei()` (photo → PDF partout sous AN, y compris LP:909) | **nouveau** src/modules/ln/zuTunLn.js (+ test), LnManagementView.jsx, LnPostfach.jsx (Zu tun), LnEingangTafel.jsx | wortlaut-266-postfach-*.test.js (lecture/rendu), l3b-postfach-folgepaliers, e3-lndossier ; le nouveau calcul a son propre banc node | **Forte** : LP et LMV, et BP encastre LP |
 | **W4 — Chaque profil son écran** | `ln:ordre_profil` | Cache les boutons que la matrice refuse (Teamleiter → seulement « LN anfordern ») ; encart réduit dans le Baustellen-Postfach pour Verwaltung / Dispo ; **ne change aucun droit** (Q1 à part) ; corrige LMV:1283 (surcharges oubliées) | LnManagementView.jsx, LnPostfach.jsx, BaustellenPostfach.jsx, postfachFile.js (lecture seule de `postfachRechte`) | be-2409-der-teamleiter-fordert-den-ln-an.test.js, rev-ln-1111/p012-1-re-knoepfe-ohne-ln-recht, p072-*, schalter/d2-* | **Très forte** : BaustellenPostfach.jsx est dans le hotfix |
 | **W5 — Signature : un mot, une cloche** | `ln:ordre_unterschrift` | « Zur Unterschrift senden » = libérer + prévenir en un geste ; une seule cloche (`zurUnterschrift.js` OU `unterschriftAnfordern.js`, pas les deux) ; une seule carte « Zur Unterschrift » sur Heute côté MA | zurUnterschrift.js, unterschriftAnfordern.js, LnwTab.jsx, LnwVorbereitung.jsx, LnPostfach.jsx (libellé), src/components/SakraMappe.jsx, src/modules/dateien/components/DokumentAnsicht.jsx | mod-ln-1111/lnwv-senden-ohne-tuer.test.jsx, tests cloches (notifications), agenten-szenario-s67 | **Faible à moyenne** : hors BP et écran 07, mais dans src/modules/ln |
 

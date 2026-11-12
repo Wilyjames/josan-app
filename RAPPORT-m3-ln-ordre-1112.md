@@ -8,6 +8,6 @@ Livrables :
 - docs/ln-ordre/RESUME.md — 15 lignes.
 
 ## POINT D'ARRÊT
-- fait : inventaire, concept, résumé ; réponses du propriétaire (12.11) reportées : D1 décision = droit `ln` (wagon W6), D2 GF allégée, D3 « Zur Unterschrift senden » en un geste + LN préparé seulement sur commande, papier par défaut (KONZEPT §0). Compte rendu envoyé à M3.
+- fait : inventaire, concept, résumé ; décisions du propriétaire D1-D3 (KONZEPT §0) ; SYNCHRONISATION avec le hotfix LN-PAPIER `a/hotfix-ln-papier-1112` @92499c14d7 (KONZEPT §0bis) : la marque « commandé » = `lnArtWirksam()` du hotfix ; carte « Fehlt » → « 📎 LN hochladen » ; W3 réunit les 4 dépôts par `lnPapierDatei()` ; bancs du hotfix à garder verts ; 4 combinaisons d'interrupteurs. Branche NON fusionnée avec le hotfix (docs seulement, aucun besoin).
 - en cours : rien.
-- prochaine étape : attendre le OUI explicite pour démarrer la phase 2 (transmis par M3) + le feu vert de M2 (fin du hotfix LN). Puis W2 (`ln:ordre_reiter`) en premier, depuis la tête fusionnée.
+- prochaine étape : hotfix dans le train + feu vert M2 + OUI phase 2 (via M3). Puis W2 depuis la tête du train qui contient le hotfix.
