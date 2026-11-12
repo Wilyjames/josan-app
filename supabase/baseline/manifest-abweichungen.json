@@ -979,6 +979,12 @@
       "koerper:t41_ln_signatur_konto()",
       "trigger:app_state.trg_41b_ln_signatur_konto",
       "trigger:dokumente_wache_probe.probe_trg_41b_ln_signatur_konto"
+    ],
+    "20261112418440": [
+      "funktion:chat_nach_abschluss_garde()",
+      "koerper:chat_nach_abschluss_garde()",
+      "trigger:app_state.trg_15c_chat_nach_abschluss",
+      "trigger:dokumente_wache_probe.probe_trg_15c_chat_nach_abschluss"
     ]
   },
   "jamais": {
