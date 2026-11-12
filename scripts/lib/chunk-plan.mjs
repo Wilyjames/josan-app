@@ -35,7 +35,12 @@
 export const START_DAZU = ["/src/lib/rechte.js"];
 /** Faule Module, die App beim Boot ohne Geste lädt (gemessen 30.10., boot-zeit : 11 von 16 Rollen holen
  *  `planFolger` vor « bedienbar ») — ihre statische Hülle gehört zum Boot, sonst ziehen sie `geteilt-spaet` nach. */
-export const HUELLE_DAZU = ["/src/lib/dokument/planFolger.js"];
+export const HUELLE_DAZU = ["/src/lib/dokument/planFolger.js",
+  // PR-verw-l-03 (11.11.2026) : les bandeaux qu'App monte DÈS le premier écran, sans geste (App.jsx:5683
+  // ZentraleBand, :5719 DispoTeamLeiste). Hors de la Hülle, leurs deux petits modules partagés
+  // (gemeinsam/ueberlauf.js, dispoteam/TeamAvatar.jsx) tombaient dans geteilt-spaet : le démarrage tirait
+  // tout geteilt-spaet (1,3 Mo bruts) avant « utilisable ». Banc : scripts/zero-pr-1111/pr-verw-l-03-boot-ohne-geteilt-spaet.mjs
+  "/src/modules/gemeinsam/ZentraleBand.jsx", "/src/modules/dispoteam/components/DispoTeamLeiste.jsx"];
 /** Stil-Tokens : von `main.jsx` UND `styles.js` gebraucht — im stabilen Chunk, damit `stil` nicht `index` importiert. */
 export const STIL_TOKENS = /\/src\/styles\/tokens\.js$/;
 export const STIL = /\/src\/(styles\.js|styles\/tablet\.js)$/;
