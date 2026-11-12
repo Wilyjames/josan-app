@@ -69,6 +69,9 @@ AUCUNE.
   Rouge restant déclaré : audit-schirm-rendu ⑨ (+ EinsatzProjektChip, ProjektFacette de W1 ; + TrackerAlarm de W4), fichier hors
   périmètre → FAUTE à ba-14 (bus z84v). RENDU correctif 3 : bus t2qt.
 
+- 12.11 11:05Z : fusion de m1/t51-w2-1112 @4c9caf5277 (ba-14 75d49c96b4, W3 trackerStatus @5ab16c9002, W1 @80a6ddec36), sans
+  conflit. 97 fichiers / 1040 verts ; seul rouge : ⑨ (ba-14, un seul auteur ; 3 noms dont TrackerAlarm). Décisions DÉFINITIVES du
+  propriétaire appliquées dans W4 : E7 (aucune cloche du total), E17 (sans quantité hors des alarmes) ; E1, E3, E5 = tracker.js / W6.
+
 ## POINT D'ARRÊT
-Tête @b0680001b9 poussée. Attente : tête W2 avec 75d49c96b4 + trackerStatus (ba-04) ; ⑨ chez ba-14 ; W3 (ba-15). Puis : fusionner,
-relancer projekte + t51-w2calc + audit-schirm-rendu, RENDU correctif.
+Tête poussée, prête pour m1/t51-w2-1112 (montage de <TrackerAlarm> par ba-04). Attente : tête W1 de ba-14 avec ⑨ vert → fusion.
