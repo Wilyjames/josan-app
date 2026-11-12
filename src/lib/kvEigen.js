@@ -59,12 +59,12 @@ const ZU_SCHWER = (error, status) => !!error && (error.code === "57014" || [500,
 
 /** La mémoire « lu en part » d'un magasin : `merken`, `hat`, `vergessen`. */
 export function eigenGedaechtnis() {
-  const gelesen = new Set(); const verborgen = new Set(); const basis = new Map();   // 046-1 (11.11.2026) : + « ligne constatée cachée » (ganzStattTeil) · SANS COLLISION 1 : + la part LUE (texte, version) — la base du rappel (lib/kvEigenZeile.js)
+  const gelesen = new Set(); const verborgen = new Set(); const basis = new Map(); const leer = new Set();   // M3.perf-double (12.11.2026) : + « part constatée VIDE » — la prochaine lecture fait partir la part AVEC la ligne (prise seulement si la ligne revient absente)   // 046-1 (11.11.2026) : + « ligne constatée cachée » (ganzStattTeil) · SANS COLLISION 1 : + la part LUE (texte, version) — la base du rappel (lib/kvEigenZeile.js)
   const k = (konto, key) => String(konto || "") + "|" + key;
   return {
-    merken: (konto, key, teil) => { gelesen.add(k(konto, key)); basisMerken(basis, k(konto, key), teil); },
+    merken: (konto, key, teil) => { gelesen.add(k(konto, key)); leer.delete(k(konto, key)); basisMerken(basis, k(konto, key), teil); },
     hat: (konto, key) => gelesen.has(k(konto, key)), basis: (konto, key, v) => basisNehmen(basis, k(konto, key), v), geschrieben: (konto, key, json, v) => basisGeschrieben(basis, k(konto, key), json, v),
-    vergessen: (konto, key) => { gelesen.delete(k(konto, key)); basis.delete(k(konto, key)); verborgen.delete(k(konto, key)); },
+    vergessen: (konto, key) => { gelesen.delete(k(konto, key)); basis.delete(k(konto, key)); verborgen.delete(k(konto, key)); leer.delete(k(konto, key)); }, leer: (konto, key) => leer.has(k(konto, key)), leerMerken: (konto, key) => { if (leer.size > 500) leer.clear(); leer.add(k(konto, key)); },   // M3.perf-double : ne change rien de ce qui est lu, seulement QUAND la part part
     verborgen: (konto, key) => verborgen.has(k(konto, key)), verborgenMerken: (konto, key) => { verborgen.add(k(konto, key)); },
   };
 }
@@ -109,10 +109,10 @@ function teilAusAntwort(key, data) {
 export const EIGEN_VIELE_MAX = 64;
 let vieleFehlt = false;
 export async function eigenVieleLesen(client, keys, { abbruch = (q) => q, mitStatus = (e) => e, einzeln = (k) => eigenLesen(client, k, { abbruch, mitStatus }), vorab = null } = {}) {
-  const liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && eigenSchluessel(k)))];
+  let liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && eigenSchluessel(k)))];
   const aus = {};
   if (!liste.length || !client || typeof client.rpc !== "function") return aus;
-  if (vorab) { const v = await vorab.nehmen(liste); if (v) return v; }   // AUD-D20-G5-003 : la part lue AVEC les lignes (lib/eigenVorab.js) ; non couverte ou en échec → ci-dessous, comme avant
+  if (vorab) { const gedeckt = typeof vorab.deckt === "function" ? liste.filter((k) => vorab.deckt(k)) : liste; const v = gedeckt.length ? await vorab.nehmen(gedeckt) : null; if (v) { Object.assign(aus, v); liste = liste.filter((k) => !gedeckt.includes(k)); if (!liste.length) return aus; } }   // M3.perf-double (12.11.2026) : la part anticipée est prise pour les clés qu'elle couvre ; seules les AUTRES sont lues ici (avant : tout le lot relu dès qu'une clé manquait)   // AUD-D20-G5-003 : la part lue AVEC les lignes (lib/eigenVorab.js) ; non couverte ou en échec → ci-dessous, comme avant
   const alleEinzeln = async (l) => { await Promise.all(l.map(async (k) => { aus[k] = await einzeln(k); })); return aus; };
   if (vieleFehlt) return alleEinzeln(liste);
   const teile = [];

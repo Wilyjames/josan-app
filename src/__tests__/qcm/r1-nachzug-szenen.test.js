@@ -43,7 +43,15 @@ const KONTROLLE_1128 = gestenAus(["2026-11-28.kontrolle.json"]);
 
 /** Der Bereich einer Schreibtür, im Quelltext an ihrer torWache gelesen (Text, nicht Zeilennummer). */
 const QUELLEN = {};
+// 12.11.2026 · charge (A.u-app3) : ② lisait la même porte des centaines de fois (1676 appels pour 356 portes),
+// chacun repassant le fichier entier par ohneKommentare : 19 s seul, > 20 s sous charge. Le résultat ne dépend que de
+// la porte (TORE et les sources sont figés pour le banc) : on le retient.
+const BEREICH = new Map();
 function bereichVon(porte) {
+  if (!BEREICH.has(porte)) BEREICH.set(porte, bereichVonRoh(porte));
+  return BEREICH.get(porte);
+}
+function bereichVonRoh(porte) {
   const t = TORE.get(porte);
   if (!t || !t.schreibend) return null;
   const wa = t.kontrollen["WRONG ACTOR"] || {};
