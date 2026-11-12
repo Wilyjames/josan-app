@@ -689,7 +689,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               Le garde-fou est celui des Baustellen — le mot LÖSCHEN — plus
               le MOTIF, que le repository exige déjà et qui part au Verlauf.
               ============================================================ */}
-          {darfProjekt && (
+          {darfProjekt && (!schalterAn("projekte:loeschen-nur-mit-nachtrag") || darfSchreiben) /* pd-05 (décision du propriétaire 12.11) : sous AN, supprimer demande aussi darf("nachtrag") — sinon demi-suppression (pj02) ; AUS = avant */ && (
             <button className="btn-ghost sm danger" data-anker="pm-projekt-loeschen"
               onClick={projektLoeschen}>🗑 {tt("Löschen")}</button>
           )}{darfProjekt && <button className="btn-ghost sm" data-anker="pm-projekt-archivieren" onClick={projektArchivieren}>{projekt.archiviert ? "↩ " + tt("Aus dem Archiv holen") : "🗄 " + tt("Archivieren")}</button>}
