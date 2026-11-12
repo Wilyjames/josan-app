@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-12.11 05:25Z — prod 8ccb1e3112 (TRAIN 33) rejouée en entier (DELTA-33.md, liste scratchpad/b33.txt, res33.tsv) : 404 PROUVÉES / 0 ROUVERTE / 42 pas dans ce train / 17 non tranchables / 80 ouvertes (dont PRÊTE-AUS) / 13 décisions = 556. Seul vivant : le chef. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet sur b33.txt, comparer à res33.tsv). BANK_TMP neuf par banc. Attention : p025-ein-tage dépend du jour de la semaine. ARRÊT NAVIGATEUR (alerte A …mr93, 06:04Z) : plus aucun banc *-browser tant que l’env porte VITE_SUPABASE_*_PRODUKTION (le build de banc sur 127.0.0.1 vise la prod, le websocket realtime n’est pas coupé).
+12.11 07:47Z — prod bcf6e6d236 (TRAIN 33a) : delta sans navigateur (DELTA-33a.md, b33a_ok.txt, res33a.tsv) : 406 PROUVÉES / 0 ROUVERTE / 42 pas dans ce train / 17 non tranchables / 79 ouvertes (dont PRÊTE-AUS) / 12 décisions = 556. État : scratchpad/etat33a.json. NAVIGATEUR seulement : arbre avec 6dfaaf9adb + vitest + env -u VITE_SUPABASE_* + CHROME_PATH headless-shell + lanceur-piège N = 0, un banc à la fois, dist effacé. Commits : M2 <m2@bus>.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -372,3 +372,15 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - Plus AUCUN banc navigateur, même par lanceur-sur.sh, sauf dans un arbre où `git merge-base --is-ancestor 6dfaaf9adb HEAD` réussit (garde a/garde-navigateur-1111).
 - Mes deux passages d'avant (link-kopieren à 06:27Z, p021 à 06:30Z, N = 0) restent valables.
 - Commits à partir de 06:29Z : signés M2 <m2@bus>.
+
+## TRAIN 33a EN PROD (bcf6e6d236) — delta sans navigateur + bancs navigateur [M2] par la voie autorisée
+- 512 bancs sans navigateur : 486 verts, 26 rouges, 0 régression ; ba-10 « Ganze Woche bestätigen » PROUVÉE.
+- P070-02 PROUVÉE (banc réécrit /?ort=, 5/5).
+- Bancs navigateur : 10 joués avec N = 0 ; un faux départ à N = 22 (Google, Chromium complet), arrêté et déclaré. p011 et p081 : harnais à réécrire. (DELTA-33a.md)
+- Livrés ce matin :
+  - RESTE-NON-FAIT-1112.md ;
+  - wagons p050-konto (@c793b72154) et p070-02 (@7773e4daf4) ;
+  - p021 réécrit (@1b8a02e6f6) ;
+  - p050 réparés (@dcf3bf304a) ;
+  - link-kopieren (@7636e6a0a4).
+- Compte : 406 / 0 / 42 / 17 / 79 / 12 = 556.
