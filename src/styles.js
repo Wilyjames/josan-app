@@ -18246,7 +18246,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   text-align: left; color: var(--text);
   font: inherit;
 }
-.vb-kopf:hover { background: var(--line-soft); }
+.vb-kopf:hover { background: var(--linie-weich); }
 
 .vb-titel { font-weight: 700; flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
 
