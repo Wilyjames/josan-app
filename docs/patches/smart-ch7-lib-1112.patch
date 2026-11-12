@@ -1,5 +1,5 @@
 diff --git a/src/lib/entscheidungen.js b/src/lib/entscheidungen.js
-index a324adec28..20964c00f8 100644
+index a324adec28..98232c309a 100644
 --- a/src/lib/entscheidungen.js
 +++ b/src/lib/entscheidungen.js
 @@ -92,7 +92,7 @@ import { DAYS } from "./dates.js";
@@ -7,16 +7,73 @@ index a324adec28..20964c00f8 100644
  // la file reste celle d'avant.
  import { rechtOderStandard } from "./rechteSpeicher.js";
 -import { schalterAn } from "../data/backendFlag.js";
-+import { schalterAn, readFromKarte } from "../data/backendFlag.js";
++import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
  export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
  const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
  
-@@ -859,6 +859,51 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
-   },
- ]);
+@@ -871,7 +871,7 @@ const impaktVon = (r) => (IMPAKT.includes(r.impakt) ? r.impakt : "termin");
  
+ /** La règle par son code — index construit une fois. */
+ const REGEL_INDEX = new Map(ENTSCHEIDUNG_REGELN.map((r) => [r.regel, r]));
+-export const regelVon = (code) => REGEL_INDEX.get(String(code || "")) || null;
++export const regelVon = (code) => REGEL_INDEX.get(String(code || "")) || schalterRegelVon(code) || null;   // SMART CH7 : + les règles à interrupteur (fin de fichier)
+ 
+ // ------------------------------------------------------------
+ //  LES ANCRES DU REGISTRE (section 4A, règle 4 : « la file, les cloches et la
+@@ -989,7 +989,7 @@ function objektLesen(x) {
+     //  qui ne les écrit pas produit exactement l'entrée d'hier.
+     // ------------------------------------------------------------
+     stand: text(x.stand),
+-    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null,
++    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null, ...(Array.isArray(x.fuer) ? { fuer: x.fuer.map(text).filter(Boolean) } : null),   // SMART CH7 : `fuer` seulement si la source le nomme
+   };
+ }
+ 
+@@ -1227,7 +1227,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
+     // liste vide dirait « rien n'est touché ».
+     stand: (objekt && objekt.stand) || null,
+     betroffen: (objekt && objekt.betroffen) || null,
+-    nichtGemessen: !!nichtGemessen,
++    nichtGemessen: !!nichtGemessen, ...(objekt && Array.isArray(objekt.fuer) ? { fuer: objekt.fuer } : null),   // SMART CH7
+   };
+ }
+ 
+@@ -1244,7 +1244,7 @@ function roheFile(welt) {
+   const w = welt && typeof welt === "object" ? welt : {};
+   const out = [];
+ 
+-  for (const r of ENTSCHEIDUNG_REGELN) {
++  for (const r of regelnMitSchalter()) {   // SMART CH7 : la table d'avant, + les règles dont l'interrupteur est « an »
+     // La première source qui a répondu gagne : la forme NOMMÉE passe devant
+     // le simple compte, parce qu'elle sait dire de quelle Schicht il s'agit.
+     let gelesen = { art: "stumm" };
+@@ -1255,7 +1255,7 @@ function roheFile(welt) {
+     }
+     const regelMitQuelle = { ...r, quellenGelesen: quelleName || r.quellen[0] };
+ 
+-    if (gelesen.art === "stumm") {
++    if (gelesen.art === "stumm") { if (r.nurWennGefragt && r.quellen.every((q) => w[q] === undefined)) continue;   // SMART CH7 : source pas demandée ici → la règle se tait ; `null` → « nicht gemessen »
+       out.push(eintrag(regelMitQuelle, {
+         schluessel: SCHLUESSEL_GESAMT, o: null, n: null, nichtGemessen: true,
+       }));
+@@ -1366,7 +1366,7 @@ export function entscheidungenFuer(profil, welt, nurRechtEin = nurRechtAn()) {
+       const ziel = zielFuer(e.regel, p);
+       return ziel === e.ziel ? e : { ...e, ziel };
+     })
+-    .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin));
++    .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin) && (!Array.isArray(e.fuer) || e.fuer.includes(p)));   // SMART CH7 : un fait nommé `fuer` ne va qu'à ces profils
+ }
+ 
+ /** R3.4 · 28.10.2026 (perf boot) — ce profil lit-il au moins UNE de ces
+@@ -1524,3 +1524,56 @@ export const ENTSCHEIDUNG_AKTIONEN = Object.freeze({
+   DELEGIERT: "entscheidung_delegiert",
+   GESCHLOSSEN: "entscheidung_geschlossen",
+ });
++
 +// ------------------------------------------------------------
 +//  SMART CH7 · 12.11.2026 — LES RÈGLES PORTÉES PAR UN INTERRUPTEUR.
++//  (docs/PLAN-SMART-1112.md CH7 ; code neuf EN FIN de fichier : les lignes
++//  au-dessus sont citées par numéro.)
 +//  Hors de `ENTSCHEIDUNG_REGELN` : interrupteur AUS (aucune entrée), la file
 +//  est celle d'avant, au bit près. `nurWennGefragt` : la source n'est livrée
 +//  que par l'écran qui la lit (la Lage) ; ailleurs elle est `undefined` et la
@@ -60,66 +117,11 @@ index a324adec28..20964c00f8 100644
 +  return an.length ? [...ENTSCHEIDUNG_REGELN, ...an] : ENTSCHEIDUNG_REGELN;
 +}
 +
- // `kontrolle_offen` porte un impact qui n'est pas dans la liste fermée : on
- // le ramène à `termin` (un contrôle inachevé retarde un dossier) plutôt que
- // d'ouvrir un quatrième mot que personne n'a décidé. Écrit ici, visible,
-@@ -870,7 +915,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
- const impaktVon = (r) => (IMPAKT.includes(r.impakt) ? r.impakt : "termin");
- 
- /** La règle par son code — index construit une fois. */
--const REGEL_INDEX = new Map(ENTSCHEIDUNG_REGELN.map((r) => [r.regel, r]));
-+const REGEL_INDEX = new Map([...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN].map((r) => [r.regel, r]));
- export const regelVon = (code) => REGEL_INDEX.get(String(code || "")) || null;
- 
- // ------------------------------------------------------------
-@@ -990,6 +1035,9 @@ function objektLesen(x) {
-     // ------------------------------------------------------------
-     stand: text(x.stand),
-     betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null,
-+    // SMART CH7 : les profils qui reçoivent CE fait, quand la source les nomme
-+    // (absent = la règle d'avant, au bit près).
-+    ...(Array.isArray(x.fuer) ? { fuer: x.fuer.map(text).filter(Boolean) } : null),
-   };
- }
- 
-@@ -1228,6 +1276,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
-     stand: (objekt && objekt.stand) || null,
-     betroffen: (objekt && objekt.betroffen) || null,
-     nichtGemessen: !!nichtGemessen,
-+    ...(objekt && Array.isArray(objekt.fuer) ? { fuer: objekt.fuer } : null),
-   };
- }
- 
-@@ -1244,7 +1293,7 @@ function roheFile(welt) {
-   const w = welt && typeof welt === "object" ? welt : {};
-   const out = [];
- 
--  for (const r of ENTSCHEIDUNG_REGELN) {
-+  for (const r of regelnMitSchalter()) {
-     // La première source qui a répondu gagne : la forme NOMMÉE passe devant
-     // le simple compte, parce qu'elle sait dire de quelle Schicht il s'agit.
-     let gelesen = { art: "stumm" };
-@@ -1256,6 +1305,10 @@ function roheFile(welt) {
-     const regelMitQuelle = { ...r, quellenGelesen: quelleName || r.quellen[0] };
- 
-     if (gelesen.art === "stumm") {
-+      // SMART CH7 : une règle portée par un interrupteur ne lit sa source que
-+      // sur l'écran qui la demande. `undefined` = pas demandée ici → aucun fait ;
-+      // `null` = demandée et muette → « nicht gemessen », comme toute règle.
-+      if (r.nurWennGefragt && r.quellen.every((q) => w[q] === undefined)) continue;
-       out.push(eintrag(regelMitQuelle, {
-         schluessel: SCHLUESSEL_GESAMT, o: null, n: null, nichtGemessen: true,
-       }));
-@@ -1366,7 +1419,8 @@ export function entscheidungenFuer(profil, welt, nurRechtEin = nurRechtAn()) {
-       const ziel = zielFuer(e.regel, p);
-       return ziel === e.ziel ? e : { ...e, ziel };
-     })
--    .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin));
-+    .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin)
-+      && (!Array.isArray(e.fuer) || e.fuer.includes(p)));
- }
- 
- /** R3.4 · 28.10.2026 (perf boot) — ce profil lit-il au moins UNE de ces
++/** Une règle à interrupteur par son code (connue même AUS : rien ne la produit alors). */
++function schalterRegelVon(code) {
++  const c = String(code || "");
++  return SCHALTER_REGELN.find((r) => r.regel === c) || null;
++}
 diff --git a/src/lib/ketten/__tests__/kette-kompass.test.js b/src/lib/ketten/__tests__/kette-kompass.test.js
 new file mode 100644
 index 0000000000..eb12a0c253
@@ -320,7 +322,7 @@ index 0000000000..eb12a0c253
 +});
 diff --git a/src/lib/ketten/ketteKompass.js b/src/lib/ketten/ketteKompass.js
 new file mode 100644
-index 0000000000..e6d774cdba
+index 0000000000..195988a489
 --- /dev/null
 +++ b/src/lib/ketten/ketteKompass.js
 @@ -0,0 +1,163 @@
@@ -362,10 +364,10 @@ index 0000000000..e6d774cdba
 +
 +/** Les définitions connues, par code — les MÊMES objets que
 + *  `KETTEN_DEFINITIONEN` (repository.js), importés sans la couche I/O. */
-+export const KETTE_KOMPASS_DEFINITIONEN = Object.freeze(Object.fromEntries(
-+  [ABWESENHEIT_KETTE, BAUSTELLENENDE_KETTE, NEUER_AUFTRAG_KETTE, AUFNAHME_KETTE, AUDIT_PROBE_KETTE]
++export const KETTE_KOMPASS_DEFINITIONEN = Object.freeze(Object.fromEntries([
++  ...[ABWESENHEIT_KETTE, BAUSTELLENENDE_KETTE, NEUER_AUFTRAG_KETTE, AUFNAHME_KETTE, AUDIT_PROBE_KETTE]
 +    .map((d) => [d.code, d]),
-+));
++]));
 +
 +/** Les deux sortes d'attente. */
 +export const WARTE_ART = Object.freeze({ FREIGABE: "freigabe", ANTWORT: "antwort" });
@@ -488,7 +490,7 @@ index 0000000000..e6d774cdba
 +  };
 +}
 diff --git a/src/lib/kompass.js b/src/lib/kompass.js
-index 09e1b33df4..a6236df632 100644
+index 09e1b33df4..1aac9c2513 100644
 --- a/src/lib/kompass.js
 +++ b/src/lib/kompass.js
 @@ -326,7 +326,7 @@ export function aufschubFuer(e, aufschuebe, jetzt) {
@@ -496,7 +498,7 @@ index 09e1b33df4..a6236df632 100644
    const regel = text(e.regel);
    const ziel = zielMitAnker(e, profil);
 -  const bedingung = ABSCHLUSS_BEDINGUNG[regel] || null;
-+  const bedingung = abschlussVon(regel);
++  const bedingung = abschlussVon(regel);   // SMART CH7
    const verantwortlich = text(e.besitzer) || null;
    const frist = text(e.frist) || null;
    return {
@@ -505,7 +507,7 @@ index 09e1b33df4..a6236df632 100644
      baustelle: e.baustelle, tag: e.tag, person: e.person,
      objekte: e.objekte, anzahl: e.anzahl,
 -    abschluss: ABSCHLUSS_BEDINGUNG[text(e.regel)] || null,
-+    abschluss: abschlussVon(text(e.regel)),
++    abschluss: abschlussVon(text(e.regel)),   // SMART CH7
      nichtGemessen: e.nichtGemessen === true,
    };
  }
@@ -514,86 +516,108 @@ index 09e1b33df4..a6236df632 100644
   *  `null` : il ne reçoit pas une phrase inventée. */
  export const abschlussBedingung = (regel) =>
 -  (regelVon(regel) ? (ABSCHLUSS_BEDINGUNG[text(regel)] || null) : null);
-+  (regelVon(regel) ? abschlussVon(text(regel)) : null);
++  (regelVon(regel) ? abschlussVon(text(regel)) : null);   // SMART CH7
 +
 +// SMART CH7 · 12.11.2026 — une règle portée par un interrupteur
 +// (`SCHALTER_REGELN`, entscheidungen.js) déclare sa condition de clôture sur
-+// elle-même (`abschluss`) : la table fermée ci-dessus reste celle des règles
-+// de la maison, au bit près.
++// elle-même (`abschluss`) : la table fermée ABSCHLUSS_BEDINGUNG reste celle
++// des règles de la maison, au bit près.
 +function abschlussVon(regel) {
 +  if (ABSCHLUSS_BEDINGUNG[regel]) return ABSCHLUSS_BEDINGUNG[regel];
 +  const r = regelVon(regel);
 +  return (r && r.schalter && r.abschluss) || null;
 +}
 diff --git a/src/lib/smart/dimensionen.js b/src/lib/smart/dimensionen.js
-index e149c4cec5..7a52e0da82 100644
+index e149c4cec5..12d9c29a3e 100644
 --- a/src/lib/smart/dimensionen.js
 +++ b/src/lib/smart/dimensionen.js
-@@ -109,6 +109,13 @@ export const REGEL_DIMENSION = Object.freeze({
-   fahrt_nach_planaenderung: DIMENSION.KETTE,
- });
- 
-+/** SMART CH7 · 12.11.2026 — la dimension des règles portées par un
-+ *  interrupteur (`SCHALTER_REGELN`, entscheidungen.js), hors de la table
-+ *  ci-dessus qui ne nomme que les règles de la maison. */
-+export const SCHALTER_REGEL_DIMENSION = Object.freeze({
-+  kette_schritt_wartet: DIMENSION.KETTE,
-+});
-+
+@@ -112,7 +112,7 @@ export const REGEL_DIMENSION = Object.freeze({
  /** La dimension d'une règle : `{ id, bekannt }`. `bekannt: false` quand la
   *  règle n'est pas nommée ici et tombe sur le Kompass par défaut. */
  export function dimensionVonRegel(regel) {
-@@ -116,6 +123,9 @@ export function dimensionVonRegel(regel) {
+-  const r = String(regel == null ? "" : regel).trim();
++  const r = String(regel == null ? "" : regel).trim(); if (Object.prototype.hasOwnProperty.call(SCHALTER_REGEL_DIMENSION, r)) return { id: SCHALTER_REGEL_DIMENSION[r], bekannt: true };   // SMART CH7
    if (Object.prototype.hasOwnProperty.call(REGEL_DIMENSION, r)) {
      return { id: REGEL_DIMENSION[r], bekannt: true };
    }
-+  if (Object.prototype.hasOwnProperty.call(SCHALTER_REGEL_DIMENSION, r)) {
-+    return { id: SCHALTER_REGEL_DIMENSION[r], bekannt: true };
-+  }
-   return { id: DIMENSION.KOMPASS, bekannt: r !== "" };
+@@ -141,3 +141,10 @@ export function dimensionZiel(id, erlaubt) {
+   for (const v of liste) if (ok.has(v)) return v;
+   return null;
  }
- 
++
++/** SMART CH7 · 12.11.2026 — la dimension des règles portées par un
++ *  interrupteur (`SCHALTER_REGELN`, entscheidungen.js), hors de la table
++ *  REGEL_DIMENSION qui ne nomme que les règles de la maison. */
++export const SCHALTER_REGEL_DIMENSION = Object.freeze({
++  kette_schritt_wartet: DIMENSION.KETTE,
++});
 diff --git a/src/lib/smart/lage.js b/src/lib/smart/lage.js
-index 37324f1367..cfe8860606 100644
+index 37324f1367..8445505ccc 100644
 --- a/src/lib/smart/lage.js
 +++ b/src/lib/smart/lage.js
-@@ -23,6 +23,12 @@ import { kompassFuerProfil } from "../kompass.js";
- import { DIMENSION, DIMENSIONEN, dimensionVonRegel, dimensionZiel, REGEL_DIMENSION } from "./dimensionen.js";
- import { satzVon } from "./beifahrer.js";
- import { STAND as AUFTRAG_STAND } from "../assistent/auftraege.js";
-+// SMART CH7 · 12.11.2026 — les étapes des Ketten dans le Kompass et la vue
-+// « Ketten » de la Lage, derrière read_from["smart.kette_kompass"] = "an".
-+import { kettenSchritteWartend, kettenLage } from "../ketten/ketteKompass.js";
-+import { KETTE_KOMPASS_SCHALTER } from "../entscheidungen.js";
-+import { readFromKarte } from "../../data/backendFlag.js";
-+const ketteKompassAn = () => { try { return (readFromKarte() || {})[KETTE_KOMPASS_SCHALTER] === "an"; } catch { return false; } };
- 
- const txt = (v) => String(v == null ? "" : v).trim();
- 
-@@ -143,7 +149,12 @@ export function lageFuer(profil, welt, opt = {}) {
+@@ -143,7 +143,7 @@ export function lageFuer(profil, welt, opt = {}) {
    const jetzt = txt(o.jetzt) || new Date().toISOString();
    const q = o.quellen && typeof o.quellen === "object" ? o.quellen : {};
    const erlaubt = Array.isArray(o.erlaubt) ? o.erlaubt : [];
 -  const k = kompassFuerProfil(txt(profil), welt, { jetzt, aufschuebe: o.aufschuebe });
-+  // SMART CH7 : AUS = le monde d'avant, au bit près. EIN = la source des
-+  // étapes en attente entre dans le monde du Kompass (`undefined` tant que la
-+  // Lage n'a pas lu les chaînes, `null` si la lecture a échoué).
-+  const kk = ketteKompassAn() && q.ketten !== undefined && welt != null && typeof welt === "object";
-+  const weltK = kk ? { ...welt, ketteSchritteWartend: kettenSchritteWartend(q.ketten) } : welt;
-+  const k = kompassFuerProfil(txt(profil), weltK, { jetzt, aufschuebe: o.aufschuebe });
++  const k = kompassFuerProfil(txt(profil), weltMitKetten(welt, q), { jetzt, aufschuebe: o.aufschuebe });   // SMART CH7 : AUS = `welt` lui-même
  
    //  S084-1 : les seaux viennent de la LISTE des horizons, pour qu'un horizon
    //  ajouté ne laisse pas `horizonte[...]` à `undefined` et ne fasse pas
-@@ -196,6 +207,9 @@ export function lageFuer(profil, welt, opt = {}) {
+@@ -185,7 +185,7 @@ export function lageFuer(profil, welt, opt = {}) {
+     ziel: d.id === DIMENSION.KOMPASS ? null : dimensionZiel(d.id, erlaubt),
+   }));
+ 
+-  return {
++  return lageMitSmart(txt(profil), welt, q, jetzt, {   // SMART CH7/CH8 (12.11.) : les vues à interrupteur, en fin de fichier
+     gelesen: !!k.gelesen,
+     kompass: k,
+     horizonte,
+@@ -196,7 +196,7 @@ export function lageFuer(profil, welt, opt = {}) {
        liste: Array.isArray(auftraegeListe) ? auftraegeListe : [],
        offen: auftraegeOffen ? auftraegeOffen.length : null,
      },
-+    // SMART CH7 : la vue « Ketten : läuft / wartet auf dich / seit » — absente
-+    // quand l'interrupteur est AUS (la Lage d'avant, au bit près).
-+    ...(kk ? { ketten: kettenLage(txt(profil), q.ketten) } : null),
-   };
+-  };
++  });
  }
  
+ // ============================================================
+@@ -228,3 +228,35 @@ export function lageQuellenAus({ ketten = undefined, projekte = undefined } = {}
+     : projekte;
+   return { ketten: offeneKetten, varianten: offeneVarianten };
+ }
++
++// ============================================================
++//  SMART CH7 · 12.11.2026 — LES ÉTAPES DES KETTEN DANS LE KOMPASS ET LA VUE
++//  « KETTEN » DE LA LAGE (docs/PLAN-SMART-1112.md CH7), derrière
++//  read_from["smart.kette_kompass"] = "an". Code neuf EN FIN de fichier (les
++//  lignes au-dessus sont citées par numéro) ; les imports sont hissés.
++// ============================================================
++import { kettenSchritteWartend, kettenLage } from "../ketten/ketteKompass.js";
++import { KETTE_KOMPASS_SCHALTER } from "../entscheidungen.js";
++import { readFromKarte } from "../../data/backendFlag.js";
++
++function schalterAnLage(name) {
++  try { return (readFromKarte() || {})[name] === "an"; } catch { return false; }
++}
++
++/** EIN et chaînes lues (ou muettes) : la source des étapes en attente entre
++ *  dans le monde du Kompass. Sinon : `welt` lui-même, au bit près. */
++function ketteKompassAktiv(welt, q) {
++  return schalterAnLage(KETTE_KOMPASS_SCHALTER) && q && q.ketten !== undefined
++    && welt != null && typeof welt === "object";
++}
++function weltMitKetten(welt, q) {
++  return ketteKompassAktiv(welt, q) ? { ...welt, ketteSchritteWartend: kettenSchritteWartend(q.ketten) } : welt;
++}
++
++/** La Lage, plus les vues à interrupteur — rien de plus quand tout est AUS. */
++function lageMitSmart(profil, welt, q, jetzt, basis) {
++  return {
++    ...basis,
++    ...(ketteKompassAktiv(welt, q) ? { ketten: kettenLage(profil, q.ketten) } : null),
++  };
++}
 diff --git a/src/modules/smart/__tests__/lage-ketten-gerendert.test.jsx b/src/modules/smart/__tests__/lage-ketten-gerendert.test.jsx
 new file mode 100644
 index 0000000000..43c616ee3e
