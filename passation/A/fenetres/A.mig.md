@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:51Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 10:11Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL (PGlite et PG16 en local) avant toute pose. Je PRÉPARE : sondes, LISTE-POSE, verdicts. A et A.chef-train POSENT. Je ne touche ni staging ni prod (aucun geste).
@@ -57,21 +57,30 @@
   - T20 402120 : 5/5 ; T40 402140 : 7/7.
   - Pour le 35 : +3 déclencheurs sur app_state (82 → 85).
 
+- **34 CLOS par A.chef-train** (28 migrations ; acte c-eventlog 78 → 82 ; m02 levé par a/mig-manifest34-1112 @a453b35036).
+- **Relectures pour le 35, de 09:56 à 10:09Z, toutes OUI** (note @7fbd403745, docs/a-mig-34/RELECTURE-35-SMART-conf2-T41-T37b.md) :
+  - SMART : 420100, 420200, 420300, 420500 (union @2904c9e918, NON finale), 420400 (ch12), 429930 ;
+  - conf2 418430, T41 402150, T37b 402180 (chemins par déclencheur vérifiés).
+  - R1 : 429930 × AUS-06, ordre d'allumage.
+  - R2 : conf2 permet de copier une procuration sur une autre Schicht ; à corriger avant EIN.
+  - c-eventlog au 35 : jusqu'à 82 → 87 (T08, T11, T38 R16, conf2, T41).
+
 ## EN COURS
-- En attente des hashes figés du 34 (A.chef-train).
+- Rien en cours de pose. Les demandes de relecture arrivent par le bus.
 
 ## À FAIRE ensuite
-1. JA8 = 20261112420500 dès qu'il est rendu.
-2. Au FIGÉ du 34 (A.chef-train) : pose et relecture sur les hashes figés (base p33a, puis FILE-34). Le compte des déclencheurs attendu est 82.
-3. Toute nouvelle DEMANDE de relecture : /tmp/pg424/rv/rev.sh <tag> <branche>. Le script pose sur n28 et rejoue, avec diff du catalogue, puis lance les bancs modifiés par la branche. Il reste ensuite à lire les droits et l'interrupteur.
+1. Au FINAL de m2/smart-union-1112 : rejouer (rev.sh smart m2/smart-union-1112), comparer les md5 à la note @7fbd403745.
+2. Quand M1.ba-02 aura corrigé R2 (conf2) : relire 418430 v2.
+3. Toute nouvelle DEMANDE : /tmp/pg424/rv/rev.sh <tag> <branche>. Le script relance PG16 s'il le faut, pose sur n28, rejoue avec diff du catalogue, puis lance les bancs modifiés. Il reste ensuite à lire les droits et l'interrupteur.
 
 ## J'ATTENDS
-- A.chef-train : FIGÉ du 34. Branche m02 a/mig-manifest34-1112 @a453b35036, à fusionner par t34.
-- Numéros : M2 se sert dans ses réserves (NUMEROS.md fait foi) ; A attribue les autres.
+- M2 : tête FINALE de l'union SMART.
+- M1.ba-02 : conf2 v2 (R2).
+- A.chef-train : composition du 35 (pour recompter c-eventlog).
 
 ## Pièges connus
 - Mon cluster PG16 local /tmp/pg424 (port 54424) s'arrête souvent. Relance : `rm -f /tmp/pg424/data/postmaster.pid; su postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pg424/data -l /tmp/pg424/pgX.log -o '-p 54424 -k /tmp/pg424' start"`.
-- Bases :
+- Bases : **n28 = prod 33a + les 28 du 34 (référence des relectures du 35)** ;
   - p32e = prod 32q ; pf = + 33 ; p33a = prod 33a ;
   - q34d = prod 33a + FILE-34 (lot D, les 21, 402100) ; tt = q34d + T37 + T44. Les autres bases ont été supprimées à 09:00Z (disque plein).
   - Tout est perdu si la session meurt : un repreneur reconstruit depuis supabase/baseline et la liste du manifeste.
