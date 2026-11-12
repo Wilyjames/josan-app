@@ -111,3 +111,29 @@ export function ntAntragPositionen(antrag) {
   return ((antrag && antrag.zeilen) || []).filter((z) => z.beantragt && !z.fehler)
     .map((z) => ({ nr: z.nr, kurztext: z.kurztext, einheit: z.einheit, preis: z.preis, menge: z.antrag }));
 }
+
+const ohnePunkt = (x) => clean(x).replace(/\.+$/, "");   // comme trackerDaten.js (W2b) : « 01.01.0010. » = « 01.01.0010 »
+
+/**
+ * Le PONT vers le calcul du Tracker (losTracker de tracker.js, ba-14 / W2–W4) : rien n'est recalculé ici (E6).
+ * @param los    le Los de l'app (pour l'Einheit et le numéro tel qu'affiché)
+ * @param losT   losTracker(los, …) : positionen { nr, kurztext, preis, gesamt, mengeBezahlt, rest, restAnteil, status, ntVorschlag, ntBedarf }, kpi
+ * @param param  trackerParam(projekt) : { mwst, … }
+ * @returns { stand, tracker } — les entrées de ntAntrag
+ */
+export function ntAntragEingang(los, losT, param = {}) {
+  const roh = new Map(((los && los.positionen) || []).filter(Boolean).map((p) => [ohnePunkt(p.nr), p]));
+  const tp = {};
+  const positionen = ((losT && losT.positionen) || []).filter(Boolean).map((p) => {
+    const o = roh.get(ohnePunkt(p.nr)) || {};
+    const nr = clean(o.nr) || clean(p.nr);
+    tp[nr] = { vorschlag: p.ntVorschlag, bedarf: p.ntBedarf, restAnteil: p.restAnteil, status: p.status };
+    return { nr, kurztext: clean(p.kurztext) || clean(o.kurztext), einheit: clean(o.einheit), preis: p.preis, soll: p.gesamt, ist: p.mengeBezahlt, rest: p.rest };
+  });
+  const k = (losT && losT.kpi) || {};
+  return {
+    stand: { positionen },
+    tracker: { mwst: param && param.mwst, positionen: tp,
+      budget: { bisher: k.budget, rest: k.restNetto, restAnteil: k.restAnteil, status: k.statusKurz || k.status } },
+  };
+}
