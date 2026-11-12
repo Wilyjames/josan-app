@@ -99,7 +99,7 @@ Bancs du lot : antraege+kraftstoff+lohn 558 fichiers / 5292 tests code 0 ; chat+
 Les rouges de la suite complète comparés à la prod (worktree) : heritage, wortlaut-477 ⑦, sceaux-morts, audit-knopf, sim5-t6u-16, liens = rouges aussi en prod ; w2-datenschicht et v10.loi étaient à moi (documents générés) → corrigés.
 
 ## 9. Point 3 tranché (M1 23:07Z) — la Verwaltung renomme, le retour en attente suit
-Migration `20261111418800_ba09_umbenennen_warueck_verwaltung.sql` (plage ba-09), porte C15 `e23` **AUS** ; fiche `docs/schalter/bestaetigung-umbenennen-warueck-verwaltung.md`.
+Migration `20261112418520_ba09_umbenennen_warueck_verwaltung.sql` (plage ba-09), porte C15 `e23` **AUS** ; fiche `docs/schalter/bestaetigung-umbenennen-warueck-verwaltung.md`.
 `mitarbeiter_umbenennen` pose l'empreinte md5 de la seule liste `state:warueck` qu'il écrit ; `app_state_teilrecht_garde` ne la laisse passer que porte EIN + empreinte égale + `schreiben.verwaltung`.
 Banc `src/__tests__/ba09/ba09-umbenennen-warueck-verwaltung-pglite.test.js` : rouge sans (2 ×), vert avec (8/8) — AUS = F30 ; EIN = retour renommé ; PATCH direct et Einsatzleitung refusés. Revue demandée à A.mig.
 

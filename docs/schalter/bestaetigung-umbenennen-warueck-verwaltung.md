@@ -1,6 +1,6 @@
 # Interrupteur · porte `e23` (app_state_c15_schalter) — la Verwaltung qui renomme un MA emporte ses retours en attente
 
-M1.ba-09, décision M1 du 11.11.2026 23:07Z (point 3 de la revue bestaetigung, suite de F30). Migration `20261111418800_ba09_umbenennen_warueck_verwaltung.sql`. **Standard AUS.** Seul A bascule : staging d'abord, puis prod.
+M1.ba-09, décision M1 du 11.11.2026 23:07Z (point 3 de la revue bestaetigung, suite de F30). Migration `20261112418520_ba09_umbenennen_warueck_verwaltung.sql`. **Standard AUS.** Seul A bascule : staging d'abord, puis prod.
 
 ## Pourquoi
 Un retour WhatsApp « Ganze Woche bestätigt » de « Ana Alt » attend. La Verwaltung renomme le MA en « Ana Neu » dans la Personalakte. `mitarbeiter_umbenennen` (F30, 20261111310000) veut emporter le retour, mais la garde des parts (`app_state_teilrecht_garde`) ne connaît à la Verwaltung aucune part de `state:warueck` : le magasin reste tel quel (`verweigert: ["state:warueck"]`), puis la Dispo valide → « 0 Schichten übernommen ». Renommer est un geste réel de la Verwaltung, il ne doit pas casser la Bestätigung.

@@ -1,7 +1,7 @@
 // ============================================================
 //  ba-09 · 11.11.2026 — décision M1 23:07Z (point 3 de la revue bestaetigung) :
 //  la Verwaltung qui renomme un MA emporte ses retours WhatsApp EN ATTENTE
-//  (state:warueck), derrière la porte C15 e23 (AUS). Migration 20261111418800.
+//  (state:warueck), derrière la porte C15 e23 (AUS). Migration 20261112418520.
 //
 //  Joue TOUTES les migrations. Porte AUS : le comportement de F30, à l'identique
 //  (warueck refusé, nommé dans `verweigert`). Porte EIN : le renommage par la
