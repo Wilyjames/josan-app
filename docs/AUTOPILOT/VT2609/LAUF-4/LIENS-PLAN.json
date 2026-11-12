@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-12T12:55:35.920Z",
+ "erzeugtAm": "2026-11-12T17:44:36.818Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -129522,7 +129522,6 @@
     "glocke_lesestand"
    ],
    "parCeQuElleAppelle": [
-    "ansichtenVon",
     "demoPush.set",
     "eigeneId",
     "fehltLesestand",
@@ -129531,7 +129530,8 @@
     "nochGeplant",
     "nsVon",
     "pushBackend",
-    "pushDienst"
+    "pushDienst",
+    "queryClient.invalidateQueries"
    ],
    "liensParCeQuElleAppelle": [
     "abschlussRepository.oeffnen>tabelle:notifications",
