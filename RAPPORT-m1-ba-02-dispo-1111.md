@@ -226,3 +226,9 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
 - Incident déclaré : 2 bancs de prod parcours-015 lancent le Chromium complet. Sous le piège : 61 sorties Google, 0 Supabase, toutes refusées. Signalé à M3.chef-perf …9kb9 ; ces bancs sont exclus de mes listes depuis. Un build de contrôle a été fait sans env -u (scratch, non servi, supprimé).
 - 12.11 ~08:43Z · T06 complet @c328204190 : migration 20261112418450 (n° d'A) et banc PGlite (4 rouges → 8/8) ; voisins de la garde, manifest et migrations : 29 fichiers / 258 verts, N=0 ; écart déclaré dans manifest-abweichungen.json ; doc de l'interrupteur. WAGON 34 à A.chef-train …irui ; relecture A.mig …1bjm.
 - conf2 : n° 20261112418430 attribué ; j'attends AD-5 dans origin/a/train34-1112 (absent à @ef68b8ae51). Lecture du scénario à confirmer avec M1.
+
+### conf2 · accord en double (12.11 ~09:10–09:30Z)
+- m1/ba-02-conf2-double-1112 @45578705b4, sur origin/a/train34-1112 (AD-5 dedans) : devant 2 / derrière 0, merge-tree propre.
+- Migration 20261112418430 (n° d'A) : conf2_stellvertretend_ad5_garde() + trg_15z, sous l'interrupteur AD-5 (AUS = rien n'est lu). Scénario (a) + décision d'A (09:07Z) : procuration nouvelle, ts qui recule et contenu réécrit refusés ; renumérotation, ligne supprimée, ts qui avance et entrée ordinaire passent ; avec schreiben.bestaetigung, tout passe.
+- Banc : 9 rouges → 16/16. Voisins : 89 fichiers / 1851 verts, N=0. Manifest déclaré ; conflit d'union résolu à la fusion du 34.
+- Laissé à A : c-eventlog ⑤ 82 → 83 (acte de registre). Les écarts m02 qui restent viennent du 34. WAGON …p8fy ; A.mig …zl83.
