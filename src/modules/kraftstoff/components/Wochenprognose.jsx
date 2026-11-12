@@ -94,7 +94,7 @@ function BegruendungFeld({ si, buch, drole, schreibRechte, wer, werId, toast }) 
       <textarea className="inp" rows={3} value={text} aria-label={tt("Begründung der Woche")}
         placeholder={tt("Warum weicht die Woche ab? (z. B. Umleitung, zusätzliche Fahrt, Preis)")}
         onChange={(e) => setText(e.target.value)} />
-      <button type="button" className="btn sm" disabled={!!fehler || laeuft} onClick={speichern}>{tt("Begründung speichern")}</button>
+      <button type="button" className="btn sm" disabled={!!fehler || laeuft} title={laeuft ? tt("Wird gespeichert …") : fehler ? tt(fehler) : ""} onClick={speichern}>{tt("Begründung speichern")}</button>
       {fehler && text && <span className="kfv-offen">{tt(fehler)}</span>}
     </div>
   );
