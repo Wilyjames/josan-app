@@ -232,3 +232,10 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
 - Migration 20261112418430 (n° d'A) : conf2_stellvertretend_ad5_garde() + trg_15z, sous l'interrupteur AD-5 (AUS = rien n'est lu). Scénario (a) + décision d'A (09:07Z) : procuration nouvelle, ts qui recule et contenu réécrit refusés ; renumérotation, ligne supprimée, ts qui avance et entrée ordinaire passent ; avec schreiben.bestaetigung, tout passe.
 - Banc : 9 rouges → 16/16. Voisins : 89 fichiers / 1851 verts, N=0. Manifest déclaré ; conflit d'union résolu à la fusion du 34.
 - Laissé à A : c-eventlog ⑤ 82 → 83 (acte de registre). Les écarts m02 qui restent viennent du 34. WAGON …p8fy ; A.mig …zl83.
+
+### Passation et conf2 R2 (12.11 10:30–11:03Z)
+- FICHE 10 points envoyée au bus A (lot passation, urgente) : 20261112T103009Z-M1_ba-02-A-7qct, id remis à M1.
+- R2 (A.mig …55c5, A.chef-train …xlit, bloquant avant le montage au 35) : sous EIN, un Teamleiter COPIAIT une procuration sur une autre Schicht (la source la gardait). Corrigé : règle ⑤ « déplacée, jamais dupliquée » (pour un même contenu hors ts/quelle, le nombre de Schichten qui le portent dans la clé ne monte pas ; 42501).
+- m1/ba-02-conf2-double-1112 @95ccb58dee (ls-remote). 418430 : nouveau md5 7a6c55eaa412d776ea39a17936b6aab5 (ancien a39f3d6b…), non posée.
+- Banc : it R2 copie rouge avant (1 rouge / 17 verts), 18/18 après ; déplacement honnête et renumérotation ④ verts avant et après. Voisins 283 fichiers (filtre transitif : 0 navigateur), piège N=0 : 4670 verts ; 2 rouges connus (c-eventlog ⑤ 82 → 83, m02 venant du 34).
+- RENDU : A.chef-train …d3wn, A.mig …4aqb (relecture demandée).
