@@ -3,118 +3,137 @@
 //
 //  Avant : `umgebungVonHost` (lib/umgebung.js) range tout hôte inconnu — localhost, `vite preview`, un hôte de passage,
 //  un monde « lokal » / « test » du .env — dans « produktion », et `WELTEN[UMGEBUNG] || WELTEN.produktion` y ajoute
-//  le repli de tout monde inconnu. Le client se crée alors sur l'adresse de PRODUCTION, sans un mot.
-//  Après : le monde de production ne se crée que
-//    · sur l'hôte de production (josan-cockpit.de, www.) ;
-//    · dans la coque native de l'app (Capacitor, `window.Capacitor.isNativePlatform()`), qui sert le build de prod
-//      depuis `localhost` (lib/umgebung.js le nomme) ;
-//    · ou sur une adresse MORTE (bancs : http://127.0.0.1:9, *.invalid, *.test, *.localhost, bank.supabase.co).
-//  Partout ailleurs, l'app refuse de démarrer et le dit — comme elle le fait déjà pour un staging sans adresse.
-//  Un monde que WELTEN ne connaît pas refuse aussi.
+//  le repli de tout monde inconnu : le client se créait sur l'adresse de PRODUCTION, sans un mot.
+//  Après (src/supabase.js, `keinRueckfallAufProduktion`, appelée l.53 AVANT createClient) : le monde de production
+//  ne se crée que sur josan-cockpit.de / www., dans la coque native (Capacitor, `isNativePlatform()` SEUL — jamais le
+//  nom d'hôte), ou sur une adresse MORTE (bancs). Partout ailleurs l'app refuse de démarrer, et l'écran de démarrage
+//  (#boot0) le DIT. Un monde que WELTEN ne connaît pas refuse aussi.
 //
-//  Le client Supabase est REMPLACÉ par un enregistreur (vi.doMock) : rien ne part, aucune adresse n'est jointe.
+//  DÉTERMINISTE (M1, 12.11) : aucun chargement du graphe de supabase.js (des centaines de modules, 60 s sous 4 workers),
+//  aucune attente, aucun réseau. Le banc lit le TEXTE livré des deux fonctions dans src/supabase.js et les exécute
+//  telles quelles, avec le vrai HOSTS_PRODUKTION ; le câblage (l'appel l.53, avant createClient, au niveau du module)
+//  se vérifie sur le source. Sans le correctif, les fonctions n'existent pas : le banc est rouge.
 //  Adresses FICTIVES. Aucun navigateur.
 // ============================================================
-import { describe, it, expect, vi, afterEach } from "vitest";
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { HOSTS_PRODUKTION } from "../../lib/umgebung.js";
 
-const FIKTIV = "https://projekt-fiktiv-ohne-daten.supabase.co";   // une adresse « réelle » de forme, d'aucun projet
-const erstellt = [];
-/** Un client qui accepte tout et ne fait rien. */
-const stumm = () => new Proxy(function () {}, { get: (t, k) => (k === "then" ? undefined : stumm()), apply: () => stumm() });
+const SRC = readFileSync(new URL("../../supabase.js", import.meta.url), "utf8");
+const ZEILEN = SRC.split("\n");
 
-/** Un #boot0 minimal (index.html) : ce que l'écran de démarrage affiche quand le module refuse. */
+/** Le texte d'une déclaration `function name(…) { … }` du source, accolades comptées hors chaînes et hors commentaires. */
+function funktionText(name) {
+  const i = SRC.indexOf(`function ${name}(`);
+  if (i < 0) return null;
+  let tiefe = 0, quote = null;
+  for (let j = SRC.indexOf("{", i); j < SRC.length; j++) {
+    const c = SRC[j];
+    if (quote) { if (c === "\\") { j++; continue; } if (c === quote) quote = null; continue; }
+    if (c === "/" && SRC[j + 1] === "*") { j = SRC.indexOf("*/", j + 2) + 1; continue; }   // un commentaire : ses apostrophes ne sont pas des chaînes
+    if (c === "/" && SRC[j + 1] === "/") { j = SRC.indexOf("\n", j); continue; }
+    if (c === '"' || c === "'" || c === "`") { quote = c; continue; }
+    if (c === "{") tiefe++;
+    else if (c === "}" && --tiefe === 0) return SRC.slice(i, j + 1);
+  }
+  return null;
+}
+const PRUEFER = funktionText("keinRueckfallAufProduktion");
+const SCHIRM = funktionText("startSchirmSagt");
+/** Les deux fonctions LIVRÉES, exécutées avec un `document` donné (l'écran de démarrage) et le vrai HOSTS_PRODUKTION. */
+const laden = (document = undefined) =>
+  new Function("HOSTS_PRODUKTION", "document", `${SCHIRM}\n${PRUEFER}\nreturn keinRueckfallAufProduktion;`)(HOSTS_PRODUKTION, document);
+
+const FIKTIV = "https://projekt-fiktiv-ohne-daten.supabase.co";
+const WELTEN = (prod = FIKTIV, staging = "") => ({ produktion: { url: prod, key: "k" }, staging: { url: staging, key: staging ? "k" : "" } });
+const NATIV = { isNativePlatform: () => true }, WEB = { isNativePlatform: () => false };
+/** Rend null si l'app démarre, sinon le message du refus. */
+const pruefen = (umgebung, host, { welten = WELTEN(), cap = null, document } = {}) => {
+  try { laden(document)(umgebung, welten, host, cap); return null; } catch (e) { return String(e && e.message); }
+};
+
+/** Un #boot0 minimal (index.html). */
 function startSchirm() {
-  const el = (tag) => ({ tag, attr: {}, kinder: [], textContent: "", setAttribute(k, v) { this.attr[k] = String(v); }, appendChild(c) { this.kinder.push(c); return c; },
-    querySelector(sel) { const m = /data-anker='([^']+)'/.exec(sel); const passt = (c) => (m ? c.attr["data-anker"] === m[1] : sel === ".b0c" && c.attr.class === "b0c"); const such = (n) => { for (const c of n.kinder) { if (passt(c)) return c; const t = such(c); if (t) return t; } return null; }; return such(this); } });
-  const boot = el("div"); const b0c = el("div"); b0c.setAttribute("class", "b0c"); boot.appendChild(b0c);
+  const el = () => ({ attr: {}, kinder: [], textContent: "", setAttribute(k, v) { this.attr[k] = String(v); }, appendChild(c) { this.kinder.push(c); return c; },
+    querySelector(sel) { const m = /data-anker='([^']+)'/.exec(sel); const passt = (c) => (m ? c.attr["data-anker"] === m[1] : sel === ".b0c" && c.attr.class === "b0c");
+      const such = (n) => { for (const c of n.kinder) { if (passt(c)) return c; const t = such(c); if (t) return t; } return null; }; return such(this); } });
+  const boot = el(); const b0c = el(); b0c.setAttribute("class", "b0c"); boot.appendChild(b0c);
   const text = (n) => [n.textContent, ...n.kinder.map(text)].join(" ");
   return { document: { getElementById: (id) => (id === "boot0" ? boot : null), createElement: el }, boot, text: () => text(boot) };
 }
 
-async function laden({ host, protokoll = "https:", nativ = false, capWeb = false, env = {}, schirm = null }) {
-  vi.resetModules();
-  erstellt.length = 0;
-  vi.doMock("@supabase/supabase-js", () => ({ createClient: (url, key) => { erstellt.push({ url, key }); return stumm(); } }));
-  vi.stubGlobal("localStorage", { getItem: () => null, setItem: () => {}, removeItem: () => {}, key: () => null, length: 0 });
-  vi.stubGlobal("location", { hostname: host, protocol: protokoll, search: "", href: `${protokoll}//${host}/` });
-  vi.stubGlobal("window", { addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => true,
-    location: globalThis.location, localStorage: globalThis.localStorage, ...(nativ ? { Capacitor: { isNativePlatform: () => true } } : capWeb ? { Capacitor: { isNativePlatform: () => false } } : {}) });
-  if (schirm) vi.stubGlobal("document", schirm.document);
-  for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v);
-  for (const m of ["warn", "log", "info"]) vi.spyOn(console, m).mockImplementation(() => {});
-  try { const mod = await import("../../supabase.js"); return { mod, fehler: null }; }
-  catch (e) { return { mod: null, fehler: e }; }
-}
-afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks(); vi.doUnmock("@supabase/supabase-js"); });
-
-const PROD = { VITE_SUPABASE_URL_PRODUKTION: FIKTIV, VITE_SUPABASE_KEY_PRODUKTION: "sb_publishable_fiktiv" };
+describe("supabase.js · le câblage (source livré)", () => {
+  it("les deux fonctions existent, au niveau du module, sur la DERNIÈRE ligne (aucune ligne citée ne bouge) ; 1189 lignes", () => {
+    expect(PRUEFER, "keinRueckfallAufProduktion manque").not.toBe(null);
+    expect(SCHIRM, "startSchirmSagt manque").not.toBe(null);
+    const letzte = ZEILEN[ZEILEN.length - 2];
+    expect(letzte).toContain("function keinRueckfallAufProduktion(");
+    expect(letzte).toContain("function startSchirmSagt(");
+    expect(ZEILEN.length - 1).toBe(1189);
+  });
+  it("l.53 : l'appel suit le calcul de UMGEBUNG, AVANT `const welt` et AVANT createClient ; l'import d'umgebungVonHost reste mot pour mot", () => {
+    expect(ZEILEN[52]).toMatch(/^\s*\{ dev: .*\}\); keinRueckfallAufProduktion\(UMGEBUNG, WELTEN, typeof location !== "undefined" \? location\.hostname : "", typeof window !== "undefined" \? window\.Capacitor : null\);/);
+    const appel = SRC.indexOf("keinRueckfallAufProduktion(UMGEBUNG");
+    expect(appel).toBeGreaterThan(SRC.indexOf("export const UMGEBUNG = umgebungVonHost("));
+    expect(appel).toBeLessThan(SRC.indexOf("const welt = WELTEN[UMGEBUNG]"));
+    expect(appel).toBeLessThan(SRC.indexOf("createClient(welt.url"));
+    expect(SRC).toMatch(/import \{ umgebungVonHost \} from "\.\/lib\/umgebung\.js"; import \{ HOSTS_PRODUKTION \} from "\.\/lib\/umgebung\.js";/);
+  });
+});
 
 describe("supabase.js · hors de l'hôte de production, aucun repli vers la production", () => {
-  it("ce que VOIT l'utilisateur : l'écran de démarrage dit pourquoi (« Die App startet hier nicht » + la raison), sous l'ancre de boot-wache", async () => {
+  for (const host of ["localhost", "example.org", "127.0.0.1", ""]) {
+    it(`hôte « ${host || "(aucun)"} » + adresse de production : refus, et il le dit`, () => {
+      const m = pruefen("produktion", host);
+      expect(m).toMatch(/kein Rückfall auf die Produktion/);
+      expect(m).toMatch(/josan-cockpit\.de/);
+    });
+  }
+  it("localhost SANS le signal natif (vite local, Capacitor absent, Capacitor WEB) : refus — l'hôte seul ne vaut jamais natif", () => {
+    for (const cap of [null, undefined, {}, WEB, { isNativePlatform: () => { throw new Error("x"); } }]) expect(pruefen("produktion", "localhost", { cap })).toMatch(/kein Rückfall/);
+  });
+  it("l'hôte de production (josan-cockpit.de, www., casse et espaces) : démarre ; un hôte qui l'imite : refus", () => {
+    for (const h of ["josan-cockpit.de", "www.josan-cockpit.de", " JOSAN-COCKPIT.DE "]) expect(pruefen("produktion", h)).toBe(null);
+    expect(pruefen("produktion", "josan-cockpit.de.example.org")).toMatch(/kein Rückfall/);
+  });
+  it("la coque native (Capacitor, isNativePlatform() = true) : démarre, quel que soit l'hôte", () => {
+    expect(pruefen("produktion", "localhost", { cap: NATIV })).toBe(null);
+  });
+  it("une adresse MORTE (les bancs) : démarre partout ; une adresse vide ou illisible : refus", () => {
+    for (const tot of ["http://127.0.0.1:9", "http://localhost:54321", "https://bank.supabase.co", "https://x.invalid", "https://x.test", "http://a.localhost"]) {
+      expect(pruefen("produktion", "localhost", { welten: WELTEN(tot) })).toBe(null);
+    }
+    for (const leer of ["", "pas une adresse"]) expect(pruefen("produktion", "example.org", { welten: WELTEN(leer) })).toMatch(/kein Rückfall/);
+  });
+  it("le staging n'est pas jugé ici (sa garde existante, l.56, reste celle d'avant) ; un monde inconnu refuse", () => {
+    expect(pruefen("staging", "josan-app-staging.josan-cockpit.workers.dev", { welten: WELTEN(FIKTIV, "https://bank.supabase.co") })).toBe(null);
+    for (const w of ["lokal", "test", "dev", ""]) expect(pruefen(w, "localhost")).toMatch(/Unbekannte Umgebung — kein Rückfall/);
+  });
+});
+
+describe("supabase.js · ce que VOIT l'utilisateur au refus", () => {
+  it("l'écran de démarrage dit « Die App startet hier nicht » + la raison, sous l'ancre de boot-wache (pas son faux motif)", () => {
     const sch = startSchirm();
-    const { fehler } = await laden({ host: "example.org", env: PROD, schirm: sch });
-    expect(fehler).not.toBe(null);
+    expect(pruefen("produktion", "example.org", { document: sch.document })).toMatch(/kein Rückfall/);
     const box = sch.boot.querySelector("[data-anker='boot.wache']");
     expect(box, "un encart sous #boot0").not.toBe(null);
     expect(box.attr.role).toBe("alert"); expect(box.attr["data-grund"]).toBe("umgebung");
     expect(sch.text()).toContain("Die App startet hier nicht");
     expect(sch.text()).toContain("nur von josan-cockpit.de / www.josan-cockpit.de aus erreichbar");
-    expect(sch.text(), "pas le faux motif de boot-wache").not.toContain("Server nicht erreichbar");
-    // sur l'hôte de production : rien n'est écrit sur l'écran de démarrage
-    const ok = startSchirm();
-    const prod = await laden({ host: "josan-cockpit.de", env: PROD, schirm: ok });
-    expect(prod.fehler).toBe(null);
-    expect(ok.boot.querySelector("[data-anker='boot.wache']")).toBe(null);
-  }, 120000);
-
-  for (const host of ["localhost", "example.org", "127.0.0.1", ""]) {
-    it(`hôte « ${host || "(aucun)"} » + adresse de production : l'app refuse de démarrer, le dit, et ne crée AUCUN client`, async () => {
-      const { mod, fehler } = await laden({ host, env: PROD });
-      expect(mod === null, "le module ne doit pas se charger").toBe(true);
-      expect(String(fehler && fehler.message)).toMatch(/kein Rückfall auf die Produktion/);
-      expect(String(fehler && fehler.message)).toMatch(/josan-cockpit\.de/);
-      expect(erstellt.map((x) => x.url), "aucun client sur l'adresse de production").not.toContain(FIKTIV);
-    }, 60000);
-  }
-
-  it("l'hôte de production (josan-cockpit.de, www.) : le client se crée sur l'adresse de production, comme avant", async () => {
-    for (const host of ["josan-cockpit.de", "www.josan-cockpit.de"]) {
-      const { mod, fehler } = await laden({ host, env: PROD });
-      expect(fehler).toBe(null);
-      expect(mod.UMGEBUNG).toBe("produktion");
-      expect(erstellt.map((x) => x.url)).toEqual([FIKTIV]);
-    }
-  }, 120000);
-
-  it("la coque native (Capacitor sur localhost) sert le build de production : elle démarre, comme avant", async () => {
-    const { mod, fehler } = await laden({ host: "localhost", protokoll: "capacitor:", nativ: true, env: PROD });
-    expect(fehler).toBe(null);
-    expect(mod.UMGEBUNG).toBe("produktion");
-    expect(erstellt.map((x) => x.url)).toEqual([FIKTIV]);
-  }, 60000);
-
-  it("localhost SANS le signal natif (un `vite` local, ou Capacitor en version WEB : isNativePlatform() = false) : refus — l'hôte seul ne vaut jamais natif", async () => {
-    for (const opt of [{ protokoll: "http:" }, { protokoll: "capacitor:" }, { protokoll: "http:", capWeb: true }]) {
-      const { mod, fehler } = await laden({ host: "localhost", env: PROD, ...opt });
-      expect(mod === null, `refus attendu (${JSON.stringify(opt)})`).toBe(true);
-      expect(String(fehler && fehler.message)).toMatch(/kein Rückfall auf die Produktion/);
-      expect(erstellt.map((x) => x.url)).not.toContain(FIKTIV);
-    }
-  }, 120000);
-
-  it("une adresse MORTE (les bancs : http://127.0.0.1:9) ne joint aucune production : elle démarre partout", async () => {
-    const { fehler } = await laden({ host: "localhost", env: { VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "sb_publishable_banc_ohne_prod" } });
-    expect(fehler).toBe(null);
-    expect(erstellt.map((x) => x.url)).toEqual(["http://127.0.0.1:9"]);
-  }, 60000);
-
-  it("le staging ne change pas : son adresse, jamais la production ; sans adresse, il refuse comme avant", async () => {
-    const mit = await laden({ host: "josan-app-staging.josan-cockpit.workers.dev", env: { ...PROD, VITE_SUPABASE_URL_STAGING: "https://bank.supabase.co", VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
-    expect(mit.fehler).toBe(null);
-    expect(mit.mod.UMGEBUNG).toBe("staging");
-    expect(erstellt.map((x) => x.url)).toEqual(["https://bank.supabase.co"]);
-    const ohne = await laden({ host: "josan-app-staging.workers.dev", env: { ...PROD, VITE_SUPABASE_URL_STAGING: "", VITE_SUPABASE_KEY_STAGING: "" } });
-    expect(String(ohne.fehler && ohne.fehler.message)).toMatch(/kein Rückfall auf die Produktion/);
-    expect(erstellt).toEqual([]);
-  }, 120000);
+    expect(sch.text()).not.toContain("Server nicht erreichbar");
+  });
+  it("un monde inconnu le dit aussi ; une ancre déjà posée n'est pas doublée ; sans écran (ou un écran qui casse), le refus part quand même", () => {
+    const sch = startSchirm();
+    pruefen("lokal", "localhost", { document: sch.document });
+    expect(sch.text()).toContain("Unbekannte Umgebung");
+    pruefen("produktion", "example.org", { document: sch.document });
+    expect(sch.boot.kinder[0].kinder.filter((k) => k.attr["data-anker"] === "boot.wache")).toHaveLength(1);
+    expect(pruefen("produktion", "example.org", { document: undefined })).toMatch(/kein Rückfall/);
+    expect(pruefen("produktion", "example.org", { document: { getElementById: () => { throw new Error("x"); } } })).toMatch(/kein Rückfall/);
+  });
+  it("sur l'hôte de production : rien n'est écrit sur l'écran de démarrage", () => {
+    const sch = startSchirm();
+    expect(pruefen("produktion", "josan-cockpit.de", { document: sch.document })).toBe(null);
+    expect(sch.boot.querySelector("[data-anker='boot.wache']")).toBe(null);
+  });
 });
