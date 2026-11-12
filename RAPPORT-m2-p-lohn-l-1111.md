@@ -99,3 +99,8 @@ Doublons vérifiés sur le bus avant envoi : aucun.
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 1, bancs cassés : 0.
 - `lohn-l-01-alleinsaetze-doppelt.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed | 2 passed (4)
 - `lohn-l-02-azk-uebersicht-quadratisch.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 3 passed (3)
+
+## Rejeu au TRAIN 33 EN PROD + interrupteurs EXACTS (26/26) — interrupteurs EIN au banc : dossier A.schalter exact (SCHALTER_SQL) (@8ccb1e3112) — par le chef M2.chef-profils, 04:32Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 1, bancs cassés : 0.
+- `lohn-l-01-alleinsaetze-doppelt.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed | 2 passed (4)
+- `lohn-l-02-azk-uebersicht-quadratisch.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 3 passed (3)
