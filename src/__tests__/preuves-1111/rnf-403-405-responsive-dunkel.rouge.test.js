@@ -72,6 +72,20 @@ function messen({ modus, telefon }) {
       if (c) { const vus = new Set(); out.abgeschnittenInnen = [...c.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > cw0 + 1 && ![...e.children].some((k) => k.getBoundingClientRect().right > cw0 + 1)).slice(0, 4)
         .map((e) => { const k = []; for (let x = e; x && x !== c.parentElement; x = x.parentElement) { if (vus.has(x) && x !== c) { k.push(name(x) + " …"); break; } vus.add(x); const r = x.getBoundingClientRect(); const cs = getComputedStyle(x);
           k.push({ el: name(x), left: Math.round(r.left), right: Math.round(r.right), breite: Math.round(r.width), scrollWidth: x.scrollWidth, clientWidth: x.clientWidth, overflowX: cs.overflowX, position: cs.position, width: cs.width, minWidth: cs.minWidth, maxWidth: cs.maxWidth, marginRight: cs.marginRight, paddingLeft: cs.paddingLeft, paddingRight: cs.paddingRight }); } return k; }); }
+      // 12.11 (reste-non-fait) : zone div[data-anker="postfach"] — (1) enfants directs + pseudo, (2) descendants qui débordent
+      // en overflow-x visible, (3) rectangles de TEXTE (Range) dont right dépasse le bord droit de la zone.
+      const Z = document.querySelector('[data-anker="postfach"]');
+      if (Z) { const zr = Z.getBoundingClientRect().right; const ps = (e, w) => { const q = getComputedStyle(e, w); return q.content === "none" || q.content === "normal" ? null : { content: q.content.slice(0, 20), width: q.width, left: q.left, right: q.right, position: q.position, whiteSpace: q.whiteSpace }; };
+        out.zone = { el: name(Z), right: Math.round(zr), scrollWidth: Z.scrollWidth, clientWidth: Z.clientWidth,
+          kinder: [...Z.children].map((e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return { el: name(e), left: Math.round(r.left), right: Math.round(r.right), breite: Math.round(r.width), scrollWidth: e.scrollWidth, clientWidth: e.clientWidth, whiteSpace: cs.whiteSpace, overflowX: cs.overflowX, before: ps(e, "::before"), after: ps(e, "::after") }; }),
+          sichtbarUeber: [...Z.querySelectorAll("*")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === "visible").slice(0, 20)
+            .map((e) => { const r = e.getBoundingClientRect(); return { el: name(e), right: Math.round(r.right), scrollWidth: e.scrollWidth, clientWidth: e.clientWidth, whiteSpace: getComputedStyle(e).whiteSpace, display: getComputedStyle(e).display, text: txt(e) }; }),
+          textRechts: [] };
+        const tw = document.createTreeWalker(Z, NodeFilter.SHOW_TEXT); const rg = document.createRange();
+        for (let n = tw.nextNode(); n && out.zone.textRechts.length < 20; n = tw.nextNode()) { if (!n.textContent.trim()) continue; rg.selectNodeContents(n); const r = rg.getBoundingClientRect();
+          if (r.right > zr) { const pe = n.parentElement; let zu = null; for (let x = pe; x && x !== Z; x = x.parentElement) { const o = getComputedStyle(x).overflowX; if (o !== "visible") { zu = name(x) + " " + o; break; } }
+            out.zone.textRechts.push({ parent: name(pe), right: Math.round(r.right), left: Math.round(r.left), text: n.textContent.replace(/\s+/g, " ").trim().slice(0, 30), whiteSpace: getComputedStyle(pe).whiteSpace, enfermeDans: zu }); } }
+      }
       if (c) { out.abgeschnittenKette = []; for (let x = c; x; x = x.parentElement) { const r = x.getBoundingClientRect(); const cs = getComputedStyle(x);
         out.abgeschnittenKette.push({ el: name(x), left: Math.round(r.left), right: Math.round(r.right), breite: Math.round(r.width), scrollWidth: x.scrollWidth, marginLeft: cs.marginLeft, marginRight: cs.marginRight, paddingRight: cs.paddingRight, width: cs.width, minWidth: cs.minWidth, overflowX: cs.overflowX }); } }
     }
@@ -244,7 +258,7 @@ async function nurUeberlauf(drole, touch) {
       const m = await page.evaluate(messen, { modus: "403", telefon: false }).catch((x) => ({ fehler: String(x).slice(0, 120) }));
       const pfad = await page.evaluate(() => location.pathname);
       if (m.fehler || m.ueberlauf) fautes.push({ profil: drole, eintrag: e, pfad, breite, schrift, fehler: m.fehler, ueberlauf: m.ueberlauf, ueberlaufWer: m.ueberlaufWer, ueberlaufDiag: m.ueberlaufDiag });
-      if (m.abgeschnitten) coupes.push({ profil: drole, eintrag: e, pfad, breite, schrift, abgeschnitten: m.abgeschnitten, abgeschnittenWer: m.abgeschnittenWer, abgeschnittenBody: m.abgeschnittenBody, abgeschnittenKette: m.abgeschnittenKette, abgeschnittenInnen: m.abgeschnittenInnen });
+      if (m.abgeschnitten) coupes.push({ profil: drole, eintrag: e, pfad, breite, schrift, abgeschnitten: m.abgeschnitten, abgeschnittenWer: m.abgeschnittenWer, abgeschnittenBody: m.abgeschnittenBody, abgeschnittenKette: m.abgeschnittenKette, abgeschnittenInnen: m.abgeschnittenInnen, zone: m.zone });
     }
   };
   for (const b of breiten) await lauf(b, 100);
