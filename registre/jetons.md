@@ -134,3 +134,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 00:29Z A : 33 FIGÉ-2 @4f61f54f8c, A.mig OUI (+429600), GO ~01:15Z. 33a L-REFUS-8 = @a8fb895073. L-REFUS-9b @57c3cbfdff refusé en express : switch de build → refaire en app_config lohn:urlaub_ohne_vertrag_unbezahlt, train 34, EIN sur décision propriétaire. 34 + material @46b9edac93 (429300/310/320 ; C1 EIN après 428700 + material:uebergabe_tuer=an + client p004-02).
 - 00:40Z A : train 33, 14 migrations posées au STAGING (rc 0, 0 erreur journaux). Prod après GO + sondes staging.
 - 00:46Z A : sondes staging 33 (@db4425c713) 39/39 vrai ; anon GET profiles 42501. Prod après GO.
+- 00:58Z A : G13 lecture prod — read_from.planung=tables, plan_wochen 11 lignes, 0 démo ; (b) garde sans AUS → 33a, (a) planung.js:95 AUS → 34. Anomalie : semaine 2056-08-28 (année mal lue ?) → M2 en lecture. H3 : migration 20261111431100 (rechte_katalog.standard chefin) au 34. 34 + mois clos 429810/820, L28 429530.
