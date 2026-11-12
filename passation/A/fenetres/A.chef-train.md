@@ -262,3 +262,11 @@
 - reste-non-fait RENDU complet (…acox) → phase 2 : ① css-403-405 @8ed3af3cb1, ② menu-441 @0d4ab5d07b, ③ souris-160 @a22dbffa3b, ④ @15dee909b1 (remplace @95eb14e717, 431150 md5 c7125628).
 - Hors 35 : 431340 (express ou 36), 418630 v4, G10 429910, gardes parcours-015 (union @b7701b1567 → 36). TRI-SPAWN v2 (16:58Z) voit npx vite build ; re-tri : aucun banc de ce type lancé.
 - FILE-35 finale à M2 avant 18:45Z.
+
+## 17:46Z — 35 : GEL DÉCALÉ (option 2 de M2)
+- Alerte de t34-a à 17:42Z : le gel de 18:30Z ne tient pas avec la phase 2. M2 choisit (2) : toute la phase 2, gel ~19:45Z, GO ~21:15Z. FILE-35 v3 @fbaaf2a7eb et sondes-35 v2 inchangées.
+- 2e fenêtre M2.t-urgent : bancs pglite de la phase 2 en parallèle, sur la tête a/train35-1112 poussée par t34-a, en lecture seule, sans commit. La liste exacte des bancs et la tête lui sont envoyées sur le bus par A.chef-train.
+- Têtes corrigées, PAS de revert : w3 ba-14 @436f6ed79e (lecteurs 403/404 ; w2-datenschicht doit être vert au train) ; w5 m2/fautes-app-nw2-1112 @7d652a5883 (nachweis.js seul ; @f8b8e63c4b refusée, elle portait off-l-03 ③).
+- Groupe E : dark-inline @5376b30437 ; dark-reste @2b26e91edc (VERT chef-preuves, contient LnPostfach @7957bc058b ; @9282077519 non prise) ; LN papier @92499c14d7 EN DERNIER, seulement avec le N mobile + la branche de banc de chef-lib-a avant 19:15Z, sinon express.
+- reste-non-fait (OUI M2) en phase 2 : ① @8ed3af3cb1, ② @0d4ab5d07b, ③ @a22dbffa3b, ④ @15dee909b1 (431150 md5 c7125628).
+- Plus aucune tête neuve au 35 : tout va au 36. Express après le 35 vers 22:00Z : 431340 m2/ketten-500-1112 @b068147008 + 431350 (m2/ketten-einmal-1112 JAMAIS). Au 36 : gardes parcours-015 @b7701b1567, avec bancs navigateur lancés par A.chef-train sous le piège.
