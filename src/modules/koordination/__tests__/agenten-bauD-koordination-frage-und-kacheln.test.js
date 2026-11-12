@@ -29,6 +29,7 @@
 //  avant l'acte — exactement comme les bancs n°145 et n°158 de la maison.
 //  La partie PURE (`abteilungsKacheln`, `klickbar`) est jouée pour de vrai.
 // ============================================================
+import { stammZielFuer } from "../stammZiel.js";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { abteilungsKacheln, klickbar, ABTEILUNG_VIEW } from "../logic.js";
@@ -143,7 +144,10 @@ describe("KOORDINATION · C-14 — chaque Kachel d'Abteilung mène à son écran
   });
 
   it("C-17 · la ligne d'un Mitarbeiter s'ouvre elle aussi", () => {
-    expect(GF).toMatch(/<tr key=\{m\.id\} className="klickbar"[\s\S]{0,120}klickbar\(\(\) => oeffne\("stamm"\)\)/);
+    // VT2609 #26 (M1.ba-02, 11.11.2026) : la ligne ouvre toujours « stamm », et
+    // désormais SUR LA PERSONNE (`stammZielFuer(m)` rend ["stamm", { maId, name }]).
+    expect(GF).toMatch(/<tr key=\{m\.id\} className="klickbar"[\s\S]{0,120}klickbar\(\(\) => oeffne\(\.\.\.stammZielFuer\(m\)\)\)/);
+    expect(stammZielFuer({ id: "x", name: "Y" })[0]).toBe("stamm");
   });
 
   it("une porte au clic est une porte au CLAVIER", () => {
