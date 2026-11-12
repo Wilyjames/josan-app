@@ -3,11 +3,11 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 57,
+  "tor": 55,
   "admin_fest": 16,
   "empfaenger": 64,
   "kein_recht": 25,
-  "standardliste": 31,
+  "standardliste": 32,
   "zuordnung": 22
  },
  "stellen": [
@@ -2472,18 +2472,9 @@
    "rollen": [
     "chefin"
    ],
-   "einordnung": "tor",
-   "recht": "neu: sonder.arbzg_ausnahme",
-   "notiz": "Stand T37 (Train 34, ohne t37b) : die Liste ist die ArbZG-Ausnahme der GF und dient DIREKT als Tor (l.107). Das Recht sonder.arbzg_ausnahme (t37b + 20261112402180, a/t37b-inventar-1112 @08b82cb0fb) kommt mit dem 35 ; dann wird dieser Eintrag standardliste und die Verwendung l.107 entfällt"
-  },
-  {
-   "sig": "src/lib/arbzgSchreiben.js#verwendung#ARBZG_AUSNAHME_ROLLEN.includes(rolle)#1",
-   "art": "verwendung",
-   "ort": "src/lib/arbzgSchreiben.js:107",
-   "rollen": [],
-   "einordnung": "tor",
-   "recht": "neu: sonder.arbzg_ausnahme",
-   "notiz": "Stand T37 : arbzgSchreiben prüft die Liste direkt (nur_gf) ; mit t37b (35) fragt das Tor das Recht sonder.arbzg_ausnahme"
+   "einordnung": "standardliste",
+   "recht": "bestehend: sonder.arbzg_ausnahme",
+   "notiz": "Standard des Rechts sonder.arbzg_ausnahme (rechteKatalog.js, Server 20261112402180) ; das Tor fragt das Recht (arbzgSchreiben.js, ARBZG_AUSNAHME_RECHT), nicht die Liste"
   }
  ],
  "nachtraege": [
@@ -2545,13 +2536,12 @@
    "am": "2026-11-11",
    "basis": "express 31g — m2/express-flotte-1111 @8c96cb0d3a",
    "stellen": 2,
-   "grund": "Treffpunkt : TREFFPUNKT_SCHREIBER — neue Liste eines neuen Tors hinter Schalter AUS (Wilfrid 11.11) ; kein bestehendes Recht entzogen solange AUS ; Schuld notiert : Recht plan.treffpunkt_schreiben vor EIN — tor"
-  },
+   "grund": "Treffpunkt : TREFFPUNKT_SCHREIBER — neue Liste eines neuen Tors hinter Schalter AUS (Wilfrid 11.11) ; kein bestehendes Recht entzogen solange AUS ; Schuld notiert : Recht plan.treffpunkt_schreiben vor EIN — tor"  },
   {
    "am": "2026-11-12",
-   "basis": "a/train34-1112 @ 35505011a9 (figé, sans t37b)",
-   "stellen": 2,
-   "grund": "T37 (train 34) : ARBZG_AUSNAHME_ROLLEN (arbzgSchreiben.js:30) und ihre direkte Verwendung .includes(rolle) (l.107) als tor eingetragen, Recht neu: sonder.arbzg_ausnahme (t37b + 402180 kommen mit dem 35 ; dann wird die Konstante standardliste und die Verwendung entfällt, vgl. a/t37b-inventar-1112 @08b82cb0fb) — tor 55 → 57 ; Entscheidung M2 (Option a), Paquet GO 34 ⑤"
+   "basis": "a/t37b-1112 @ e330f3aa45",
+   "stellen": 1,
+   "grund": "T37/T37b : ARBZG_AUSNAHME_ROLLEN wird Standardliste des Rechts sonder.arbzg_ausnahme ; die direkte Verwendung .includes(rolle) (T37, arbzgSchreiben.js:107) entfällt mit T37b (standardliste 31 → 32)"
   }
  ]
 }

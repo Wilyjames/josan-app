@@ -93,7 +93,7 @@ import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText
 import { darfLohn } from "../rechte.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
 import { frage } from "../../../lib/frage.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js"; import SammelFreigabeKnopf from "./SammelFreigabeKnopf.jsx"; import SammelRuecknahmeKnopf from "./SammelRuecknahmeKnopf.jsx"; import { freigabeFehler } from "../sammelfreigabe.js";   // 15-H1 (W2-e) : Sammel-Freigabe
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
-import PruefassistentPanel from "./PruefassistentPanel.jsx";
+import PruefassistentPanel from "./PruefassistentPanel.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le mois (AUS smart.verbunden_alle)
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { useLohnabzuege, useVerbrauchsWochen } from "../../kraftstoff/hooks.js";
 // Clause 419 ④ : la semaine payee au-dela du seuil sur son estimation entre au
@@ -487,7 +487,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // Les retenues carburant passent par leur propre hook — même source que
   // l'onglet Abzüge, jamais un second calcul.
   const az = useLohnabzuege({ monat: mk, bearbeiter: abzugBearbeiter(wer) });   // P053-5 : le nom du compte, le mot en repli seulement
-  const kraftstoffOffen = useMemo(() => (az.offen || []), [az.offen]);
+  const kraftstoffOffen = useMemo(() => (az.offen || []), [az.offen]); const verbundenWelt = useMemo(() => { const w = { jetzt: new Date().toISOString(), lohnRes: res || null, stammdaten: sd || null, vorschuesse: vorschuesseOffen, statusMap: statusMap || null }; if (!az.laedt) w.lohnabzuege = az.offen || []; return w; }, [res, sd, vorschuesseOffen, statusMap, az.laedt, az.offen]);   // PLAN SMART 12.11 · CH5 : le monde du mois tel que l'onglet l'a lu ; les retenues restent ABSENTES tant qu'elles se lisent (« nicht gelesen », jamais 0)
   // Clause 419 ④ : les semaines estimees, lues seulement sur l onglet du mois.
   // R3.4 Lohn-Perf : et seulement CELLES DU MOIS — `verbrauchPruefPunkte` ne
   // garde que les semaines dont le lundi (wochenTage[0]) tombe dans `mk`, et
@@ -1044,7 +1044,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
         vormonatBrutto={vormonatBrutto} onZiel={onZiel} vormonate={vormonate}
-        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} abschluss={abschlussSatz} />
+        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} abschluss={abschlussSatz} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenWelt} profil={drole} onGehZu={onZiel || null} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
           <span className="sec-t" data-anker="lohn-monat-ouvrir">{tt("LOHN-MONAT — AUTOMATISCH")}</span><span className="wchip" data-testid="abrechnung-baustelle-chip" style={{ marginLeft: 8 }} title={tt("Abrechnung Baustelle: Grundlohn + Funktionszusatz je Code, Zuschläge ÜZ/NZ/SZ/FZ auf den Grundlohn, VMA, AZK (Aufbau einbehalten, im Folgemonat ausgezahlt). Das Büro rechnet getrennt unter Lohn › Büro.")}>🛠 {tt("Abrechnung Baustelle")}</span>
