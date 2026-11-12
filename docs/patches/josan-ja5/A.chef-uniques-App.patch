@@ -1,5 +1,5 @@
 diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
-index a8ad6f5..0e2ae61 100644
+index b1cbdd1ae6..69fd6610bb 100644
 --- a/src/legacy/App.jsx
 +++ b/src/legacy/App.jsx
 @@ -255,7 +255,7 @@ import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
@@ -7,7 +7,7 @@ index a8ad6f5..0e2ae61 100644
  import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
  import { wacheNeu, wacheMerken } from "../lib/assistent/veille.js";
 -import { planSchreibenTuer } from "../lib/assistent/planTuer.js";
-+import { planSchreibenTuer } from "../lib/assistent/planTuer.js"; import { mitArbzgTor, antragTuer } from "../modules/assistent/handelnTueren.js";   // SMART JA5 (12.11) : aperçu ArbZG avant le oui (josan.arbzg_tor) et formulaire Urlaub à oui (josan.handeln) ; AUS = rien ne change
++import { planSchreibenTuer } from "../lib/assistent/planTuer.js"; import { mitArbzgTor, antragTuer } from "../modules/assistent/handelnTueren.js";   // SMART JA5 v2 (12.11) : aperçu ArbZG avant le oui, juge de T37 (josan.arbzg_tor ET planung:arbzg_streng) ; formulaire Urlaub à oui (josan.handeln) ; AUS = rien ne change
  import { useWoerterbuch, useBilanzWochen, useDossiers } from "../modules/smart/hooks.js";
  // 08.10.2026 · Wortlaut 455, lot C — « Was hat Josan verhindert ? » dans la Lage
  // (avec sa photo hebdomadaire), les chaînes et les variantes de la Lage, le
@@ -25,7 +25,7 @@ index a8ad6f5..0e2ae61 100644
              veilleSetzen:({text,art,ziel}={})=>{const w=wacheNeu({text,art,ziel,sprache:LANG});if(!w)return {ok:false,refus:"ohne_art"};const l=wacheMerken(smartSpeicher(),w);return l?{ok:true,wache:w.id}:{ok:false,refus:"speicher_stumm"};},
              ketteStarten:({kette,person}={})=>{if(String(kette||"")!=="abwesenheit")return {ok:false,refus:"unbekannte_kette"};oeffneZiel({view:"abwesenheiten"});return {ok:true,geoeffnet:"abwesenheiten",person:person||null};},
 -            unterkunftEntscheiden:({ort,person}={})=>{oeffneZiel({view:"unterkunft",anker:"unterkunft-entscheidung"});return {ok:true,geoeffnet:"unterkunft",ort:ort||null,person:person||null};}}}/></div>}
-+            unterkunftEntscheiden:({ort,person}={})=>{oeffneZiel({view:"unterkunft",anker:"unterkunft-entscheidung"});return {ok:true,geoeffnet:"unterkunft",ort:ort||null,person:person||null};}},{weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,darf:planTuerDarf,drole,tor:arbzgTor,aktiv:()=>josanSchalterAn(JOSAN_SCHALTER.ARBZG_TOR)})}/></div>}
++            unterkunftEntscheiden:({ort,person}={})=>{oeffneZiel({view:"unterkunft",anker:"unterkunft-entscheidung"});return {ok:true,geoeffnet:"unterkunft",ort:ort||null,person:person||null};}},{weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,darf:planTuerDarf,drole})}/></div>}
          {/* 07.10.2026 · SMART v2, lot C (clause 381 : « on doit savoir tout ce
              qu'on peut lui demander ») — LE CATALOGUE « Was kann ich dich fragen ? »
              de la fenêtre « Tâches manquantes », sous l'assistant : chaque phrase
@@ -40,7 +40,7 @@ index a8ad6f5..0e2ae61 100644
                  darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)}),
                planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,
 -                istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)})}}/>
-+                istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)})},{weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,darf:planTuerDarf,drole,tor:arbzgTor,aktiv:()=>josanSchalterAn(JOSAN_SCHALTER.ARBZG_TOR)})}/>
++                istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)})},{weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,darf:planTuerDarf,drole})}/>
          </JosanTiroir>
        </div>;}}/>}
      {/* ============================================================
