@@ -253,3 +253,12 @@
 - Groupe E, candidat : hotfix sombre en ligne m2/hotfix-dark-inline-1112 @5376b30437, si M2 dit OUI avant 18:00Z.
 - reste-non-fait : RENDU complet reçu (…evts, 16:32Z).
 - Toujours attendus avant 17:45Z : ba-14 font-size, fautes-app nachweis.js, design-stamm-5 sur m3t2, ba-13 B sur charge-rouges.
+
+## 17:24Z — 35, suite
+- Lecteurs B : 1838 fichiers, 18289 verts, 1 rouge connu (design.schrift-einheitlich, w3 ba-14), aucun rouge neuf.
+- Groupe C monté (--no-ff, 0 conflit, 22520/21440/1901), tête locale f9a0225eda : ext03 22b62d52b5, T47 4ebc18f498, bestätigt ecd8de4745, r1 993605ec98, zero35b 3e59b420d1, ba-01 c8af81c414, fzteam b0e56badfb. Lecteurs C : 940/1023 à 17:21Z.
+- w3 ba-14 corrigé : m1/ba-14-supabase-repli-fs-1112 @436f6ed79e (font-size:var(--fs-xl) = 17px), à monter par-dessus. w5 fautes-app : sans tête à 17:45Z → revert -m 1 déclaré (accordé par M2). design-stamm-5 et ba-13 B : sans tête à 17:45Z → train 36.
+- Groupe E : dark-inline @5376b30437 OUI M2 ; dark-reste @9282077519 (la branche est à 2b26e91edc, question posée à M2) après le N de chef-preuves ; LN papier @92499c14d7 après le N mobile (echtzeitKarte.js refaite par l'instrument, clés des 2 côtés contrôlées).
+- reste-non-fait RENDU complet (…acox) → phase 2 : ① css-403-405 @8ed3af3cb1, ② menu-441 @0d4ab5d07b, ③ souris-160 @a22dbffa3b, ④ @15dee909b1 (remplace @95eb14e717, 431150 md5 c7125628).
+- Hors 35 : 431340 (express ou 36), 418630 v4, G10 429910, gardes parcours-015 (union @b7701b1567 → 36). TRI-SPAWN v2 (16:58Z) voit npx vite build ; re-tri : aucun banc de ce type lancé.
+- FILE-35 finale à M2 avant 18:45Z.
