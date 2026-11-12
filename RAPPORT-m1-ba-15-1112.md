@@ -21,7 +21,7 @@ Aucun navigateur (bancs vitest + rendu statique + PGlite). Rien dans App.jsx, sr
 `read_from["doku:bautagebuch"] = "an"` — fiche `docs/schalter/doku-bautagebuch.md`. ABSENT = AUS : toute RPC refuse (42501), le bouton et l'écran du bureau ne rendent rien, le lecteur de la Dokumentation ne requête pas, le livre est identique à aujourd'hui (banc client ①).
 
 ## Migration
-`supabase/migrations/20261112418440_t48_bautagebuch_eintrag.sql` — fichier NEUF. Numéro : premier libre de la réserve M1 (NUMEROS.md), DEMANDÉ à A (bus …ry2d), en attente de confirmation. Relecture à demander à A.mig.
+`supabase/migrations/20261112418470_t48_bautagebuch_eintrag.sql` — fichier NEUF. Numéro : attribué par A via M1 (09:07Z ; le 418440 d'abord posé était déjà à T11, renommé dans un commit neuf). Relecture à demander à A.mig.
 Table RLS sans policy, tout révoqué, classe `betrieb` dans la même migration, jamais de DELETE (`archiviert_am`). RPC : `bautagebuch_schreiben`, `bautagebuch_schicht_lesen`, `bautagebuch_liste`, `bautagebuch_freigeben` (+ aides internes réservées au service_role).
 
 ## Bancs
@@ -31,7 +31,7 @@ Table RLS sans policy, tout révoqué, classe `betrieb` dans la même migration,
 | `src/modules/bautagebuch/__tests__/t48-bautagebuch-client.test.jsx` (client, 7) : AUS inchangé ; **saisie hors ligne puis envoi** ; photo sans réseau hors file ; refus au rejeu dit ; **une Behinderung fait partir 1 Meldung** ; **un élément non libéré est absent du PDF client** ; mots écran = serveur | module absent ; ⑤ rouge avec le livre de la prod | 7/7 |
 
 Non-régression (vitest, sans navigateur, les 4 VITE_SUPABASE_* retirées) : dokumentation + maHeute + ma-einreichen + datencenter + bautagebuch + lauf4 + m02 manifeste + sim5-o4 migrations deux fois + design.klassen : 353 fichiers, **3237 verts, 3 rouges, 5 skip** ; les 3 rouges sont IDENTIQUES sur la prod @ed6b4c7ad0 (worktree, même commande) et ne touchent aucun fichier de T48 : `lauf4/heritage ⑤`, `lauf4/gs0-d1 ②`, `lauf4/sceaux-morts ②` (gate-sweep, non pris : règle permanente). eslint : 0.
-Trois rouges VUS puis levés pendant le travail : `design.klassen-existieren` (classes inventées → classes existantes), `lauf4/kontrollen ①` et `lauf4/liens ⑦` (registres à numéros de ligne : les montages tiennent maintenant sur des lignes existantes, 0 ligne décalée dans HeuteHeld.jsx, DokumentationBereich.jsx, dokumentation/repository.js), `lauf4/leser-anker-poser ⑬` (aucun data-anker neuf), `m02-manifest` (ausstehend 20261112418440, 54 objets).
+Trois rouges VUS puis levés pendant le travail : `design.klassen-existieren` (classes inventées → classes existantes), `lauf4/kontrollen ①` et `lauf4/liens ⑦` (registres à numéros de ligne : les montages tiennent maintenant sur des lignes existantes, 0 ligne décalée dans HeuteHeld.jsx, DokumentationBereich.jsx, dokumentation/repository.js), `lauf4/leser-anker-poser ⑬` (aucun data-anker neuf), `m02-manifest` (ausstehend 20261112418470, 54 objets).
 Collisions : merge-tree propre avec la prod, et 0 conflit avec m1/ba-04-t01-1112, m1/ba-04-t01-ohne-netz-1112, a/chef-uniques-smart-1112, a/t44-1112 (le bloc du manifeste est en fin de liste).
 
 ## Réserves
@@ -41,4 +41,4 @@ Collisions : merge-tree propre avec la prod, et 0 conflit avec m1/ba-04-t01-1112
 
 ## POINT D'ARRÊT
 - Fait : serveur, client, montages, fiche, manifeste, bancs verts, RENDU WAGON.
-- Reste : confirmation du numéro 20261112418440 par A (puis ligne NUMEROS.md) ; relecture A.mig ; pose staging puis prod par A, puis interrupteur.
+- Reste : relecture A.mig ; pose staging puis prod par A, puis interrupteur.
