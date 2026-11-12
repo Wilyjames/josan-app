@@ -36,8 +36,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { geplanteSchicht } from "../lib/woche.js";
+import { quelle } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const SRC = readFileSync(new URL("../../src/legacy/App.jsx", import.meta.url), "utf8");
+const SRC = quelle();
 // APP_TRAPS / contrat : on dépouille les commentaires de LIGNE seulement.
 // Retirer les blocs /* */ sur ce fichier avale du code (piège payé le 16.08).
 const CODE = SRC.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
