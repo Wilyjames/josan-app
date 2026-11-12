@@ -65,3 +65,4 @@
 - Hotfix LN : preuve @c2742d1187 acceptée (12/12, 3 mutants) ; il ne manque que le N mobile AN (limite 19:00Z).
 - 18:1xZ (PROPRIÉTAIRE) : hotfix LN — un LN déposé par le LN-Manager VAUT acceptation (st whatsapp, pruefer = celui qui dépose ; le papier fait foi). Effets : « LN fehlen » de la clôture se lève ; facture « LN ok, RE fehlt ». Aucun montant de paie ne change. Fiche corrigée dans la phase 2 (express).
 - 18:0xZ (M2) : hotfix LN @92499c14d7 + preuve @c2742d1187 AU 35 (N mobile vert). Phase 2 @b68b545efb (④ AUS = c502) en express. ETAT-CIBLE SMART @70d6ad657f au 35.
+- 18:28Z (M2) : G10 429910 (m2/zero-g10-verlauf-maske-1111) ARCHIVÉE, ne JAMAIS poser — couverte par 431350.

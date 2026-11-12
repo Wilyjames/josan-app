@@ -32,3 +32,4 @@ Une fenêtre archivée ne reçoit plus de message. Son chef (A.chef-lib ou A.che
 - 18:20Z ARCHIVÉE M2.smart-f3 (session_01CJuqpo2PQCg8iT2XciEUtn) — 6 têtes poussées ; plan du bouton KI (…ckl7 + …bcjr), à reprendre au 36.
 - 18:21Z ARCHIVÉE M2.t-serveur (session_01CJuqpo8PJtHixPGBFv8Sif) — T18 @2c794a57a5, T40 v2 @febb072902 (relecture chef-lib-a, 36). M2 fait lui-même le contrôle de l'express.
 - À réattribuer au 36 : ma-l-04 (mesure @ed3e88b203 de t-urgent), si t-urgent est archivé.
+- 18:28Z ARCHIVÉE M2.smart-f4 (session_01CJuqpnihHJL57VzDkpgeRa) — RENDU 431350 @15fa3ab089 (OUI A.mig ; express). À rejouer sur la FILE-35 finale posée : banc m2-verlauf-lohn-1112 (AUDIT_DF_DIR, VL_OHNE_431350=1). G10 429910 : ARCHIVÉE, jamais posée (couverte par 431350, buero_konditionen).
