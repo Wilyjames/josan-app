@@ -110,6 +110,18 @@ function gesteTablet(teil) {
   if (GESTE_TABLET_TAG.test(sujet) || /\[role=["']?button/.test(sujet)) return true;
   return (sujet.match(/\.[\w-]+/g) || []).some((k) => GESTE_TABLET_KLASSE.test(k.slice(1)));
 }
+// Les virgules d'un :is( … ) / :where( … ) / :not( … ) ne séparent pas deux sélecteurs : on coupe au premier niveau.
+function teileOben(sel) {
+  const out = []; let tiefe = 0; let start = 0;
+  for (let i = 0; i < sel.length; i++) {
+    const c = sel[i];
+    if (c === "(" || c === "[") tiefe++;
+    else if (c === ")" || c === "]") tiefe--;
+    else if (c === "," && tiefe === 0) { out.push(sel.slice(start, i)); start = i + 1; }
+  }
+  out.push(sel.slice(start));
+  return out;
+}
 function tablet(media) {
   if (!media) return true;
   return !/print|hover:\s*hover|pointer:\s*fine/.test(media);
@@ -120,7 +132,7 @@ export function zuKleinTablet(css) {
   const rot = []; const gesehen = new Set();
   for (const [media, sel, decl] of regeln(css)) {
     if (!tablet(media)) continue;
-    const teile = sel.split(",").filter(gesteTablet);
+    const teile = teileOben(sel).filter(gesteTablet);
     if (!teile.length) continue;
     const h = KLEIN(decl, "height"), mh = KLEIN(decl, "min-height");
     if (h === null && mh === null) continue;

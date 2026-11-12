@@ -10,6 +10,8 @@
 //  kommunikation.js / maapp.js (hors champ de la cure, comme telefonZiel).
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { transform } from "lightningcss";
+import { Buffer } from "node:buffer";
 import * as Z from "../telefonZiel.js";
 import { REFONTE_CSS, REFONTE_TELEFON_ZIEL_CSS } from "../index.js";
 import { REFONTE_QM_CSS } from "../qm.js";
@@ -52,6 +54,11 @@ describe("403 tactile · chaque geste de la refonte tient 44 px sur tout écran 
     expect(Z.zuKleinTablet(".x .btn-ghost::before{height:8px}")).toHaveLength(0);
     expect(Z.zuKleinTablet(".x .zentrale-glied-ic{height:28px}")).toHaveLength(0);
     expect(Z.zuKleinTablet(".x .chip-dot{height:8px}")).toHaveLength(0);
+  });
+  it("⑥ le bloc se lit sans un avertissement (une virgule dans :is( … ) ne coupe pas le sélecteur)", () => {
+    const r = transform({ filename: "t.css", code: Buffer.from(tablet()), minify: true, errorRecovery: true });
+    expect(r.warnings.map((w) => w.message)).toEqual([]);
+    expect(Z.tabletZiel(".s :is(.a ~ .b, .c) .jw-knopf{min-height:34px}")).toBe("@media (pointer:coarse){.s :is(.a ~ .b, .c) .jw-knopf{min-height:var(--tap)}}");
   });
   it("⑤ le bloc téléphone d'avant est inchangé et reste en tête", () => {
     expect(REFONTE_TELEFON_ZIEL_CSS.startsWith("@media (max-width:820px),(pointer:coarse) and (max-height:500px){")).toBe(true);
