@@ -1,4 +1,4 @@
-# A.mig — état (12.11 08:15Z)
+# A.mig — état (12.11 08:20Z)
 Session : session_016ocQJZK4r6Y2NegHutHNZx · relecture et preuve des migrations (PGlite + PG16 locaux) · branche a/mig-1111 (rapport RAPPORT-a-mig-1111.md). Ne touche ni staging ni prod : je PRÉPARE (sondes, listes), A/A.chef-train POSENT.
 
 ## Posé (selon A, 06:21Z)
@@ -18,7 +18,7 @@ Session : session_016ocQJZK4r6Y2NegHutHNZx · relecture et preuve des migrations
   - (429310 est déjà en prod.)
   - (Le compte réel est 21, y compris 429440 ; la note du dépôt et mes messages à A disent 20 par erreur.)
 - **NON 429430** (Abzug Folgemonat) : il change la paie sans AUS (§5). NON confirmé par A à 08:08Z ; AUS demandé à M2.chef-serveur-2, sinon il sort du 34.
-- **NON 418400** (R-01 M1, branche « abandon ») : redéfinition sans AUS, doublon de 429420 ; en ordre numérique, il rend l'interrupteur de 429420 mort. **Un seul des deux entre** ; je recommande 429420 ; routage par A (le propriétaire a donné R-01 à M1).
+- **418400 SORT du 34** (décision A 08:10Z) ; 429420 entre. Un enfant manquant viendra en extension de 429420, derrière le même AUS, après le 34.
 - Contrôle mécanique des 22 : aucune donnée de droits ne bouge, interrupteurs AUS, aucune ACL anon, policies neuves toutes RESTRICTIVE.
 - Remarques sans blocage :
   - 429500 : une lecture app_config de plus par ligne « else » ;
@@ -27,7 +27,7 @@ Session : session_016ocQJZK4r6Y2NegHutHNZx · relecture et preuve des migrations
 
 ## Hors 34 (A 06:31Z : tant que le porteur n'a pas envoyé un RENDU WAGON ; routage par A)
 429860 (n473 ; aussi sur plansperre-reste, à comparer), 429900, 429910, 429920, 429930, 429940, 429941, 429943, 429950, 429960.
-⚠ 429940 et 429100 greffent toutes deux app_state_vorschuss_garde : à trancher avant que 429940 entre.
+⚠ 429940 × 429100 : CONFLIT. Après 429100, 429940 s'arrête en P0001 (motif écrasé). Le motif corrigé est proposé et prouvé dans les deux ordres : a/mig-1111 @0aeb17eb13, docs/a-mig-34/CROISEMENT-429100-429940.md. Verdict sur le bus (…7ddb, …blm9).
 
 ## En attente chez d'autres
 - Lot D (104000–104200) : correction à reprouver ; porteur demandé par A à A.chef-train.
