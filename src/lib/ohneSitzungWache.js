@@ -16,7 +16,7 @@
 //  Modul ohne Import (n°98). Banc : src/__tests__/perf-0311/.
 // ============================================================
 
-const BEWACHT = /\/rest\/v1\/(app_state(\?|\/|$)|rpc\/)/;
+const BEWACHT = /\/rest\/v1\/(app_state(\?|\/|$)|notifications(\?|\/|$)|rpc\/)/;   // 12.11.2026 · M2 (prod 10:09:06Z, 42501 « permission denied for table notifications ») : la cloche aussi, anon n'a aucun grant sur notifications ; banc m2-notif-anon-1112
 
 function kopfLesen(headers, name) {
   if (!headers) return null;
