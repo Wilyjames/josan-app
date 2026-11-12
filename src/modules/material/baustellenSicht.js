@@ -22,7 +22,7 @@
 import { clean } from "../../lib/format.js";
 import { berlinTeile, berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { kwMontag } from "../gemeinsam/modulNavigation.js";
-import { offeneRueckgaben, traegerAnteile, einheitHalter, normName, matArtikelCode, mengeZahl } from "./logic.js";
+import { offeneRueckgaben, traegerAnteile, einheitHalter, normName, matArtikelCode, mengeZahl, mengenJeEinheit } from "./logic.js";
 
 const R2 = (x) => Math.round((Number(x) || 0) * 100) / 100;
 
@@ -129,6 +129,10 @@ export function baustellenGruppen({ inventar = [], bewegungen = [], rueckgaben =
     const alter = g.positionen.map((p) => p.alterTage).filter((t) => t != null);
     return { ...g, positionenOffen: g.positionen.length,
       mengeOffen: R2(g.positionen.reduce((s, p) => s + p.menge, 0)),
+      // 11.11.2026 · BUGS-947 · S169-4/6 : la somme ci-dessus traverse les
+      // unités d'une Baustelle (Stück, Meter, Rolle). Elle reste lisible ;
+      // l'écran, lui, a de quoi dire chaque unité pour elle-même.
+      mengenJeEinheit: mengenJeEinheit(g.positionen),
       ueberfaellig: g.positionen.filter((p) => p.ueberfaellig).length,
       aeltesteTage: alter.length ? Math.max(...alter) : null, personen };
   });
@@ -307,4 +311,54 @@ export async function sammelAusfuehren(mat, plan) {
     catch (e) { abgelehnt.push({ buchung: b, fehler: (e && e.message) || String(e) }); }
   }
   return { gebucht, abgelehnt };
+}
+
+// ============================================================
+//  11.11.2026 · REVUE c-material §17.16 — LE MOTIF D'UNE ENTORSE AU PLAN
+//  NE S'INVENTE PAS (Sammel-Rückgabe → Transfer).
+//
+//  LA RÈGLE DE LA MAISON, écrite dans la porte elle-même : un destinataire
+//  qui n'est PAS prévu au plan sur la Baustelle cible passe quand même,
+//  mais « ein Grund ist Pflicht » (`repository.js` ; ici même, l. 280).
+//  Ce motif est ce que l'audit du transfert garde pour dire POURQUOI le plan
+//  n'a pas été suivi.
+//
+//  CE QUI SE PASSAIT. Cinq des six chemins de ce module passent le texte
+//  de l'homme tel quel et laissent la porte refuser s'il manque (la barre de
+//  transfert juste au-dessus, `MaterialBaustellen`, `MaterialAktionSheet`,
+//  `MaterialVorschlaege` — qui RENONCE si le texte est vide). Le SIXIÈME, la
+//  Sammel-Rückgabe, remplaçait un champ vide par une phrase de son cru :
+//  « Sammel-Rückgabe: Material direkt vor Ort übergeben ». Personne ne
+//  l'avait dite. Elle AFFIRME un fait du monde (la remise s'est faite sur
+//  place) que l'app ne peut pas savoir, et elle entrait dans l'audit comme
+//  la raison d'un écart au plan. Le garde-fou de la maison devenait une
+//  formalité : la porte voyait toujours un motif, donc elle ne refusait
+//  jamais.
+//
+//  CE QUE JE GARDE, ET POURQUOI CE N'EST PAS LA MÊME CHOSE. Le `grund` du
+//  transfert, lui, garde son défaut « Sammel-Rückgabe: Material bleibt im
+//  Einsatz » : celui-là DÉCRIT la circonstance du geste, que l'app connaît
+//  (l'homme a coché « transfer » dans une Sammel-Rückgabe), il n'affirme
+//  rien sur le monde. Un libellé de circonstance n'est pas un fait inventé.
+//
+//  LE REFUS, ET IL DIT LAQUELLE DES TROIS LACUNES (S38). Le bouton était
+//  déjà fermé avec sa phrase, mais UNE seule phrase pour trois manques
+//  possibles. `sammelTransferFehlt` rend la phrase exacte, et le `hint`
+//  rouge, le `title` du bouton et le toast de `MaterialVerfolgung.jsx` la
+//  lisent au même endroit — source unique, comme le commentaire S38 du
+//  bouton l'exige déjà. ET AUCUNE PHRASE NEUVE : la phrase du motif manquant
+//  est MOT POUR MOT celle que la porte jetterait (`transferBuchen`), celle
+//  des lacunes Ziel/Empfänger est celle que l'écran disait déjà.
+// ============================================================
+export function sammelTransferFehlt(z, cfg = {}, geplanteAuf = null) {
+  if (!z || !(z.ausnahmen || []).some((a) => a.art === "transfer")) return "";
+  const ziel = clean(cfg.ziel);
+  const empf = clean(cfg.empfaenger);
+  if (!ziel || !empf)
+    return "Für einen Transfer fehlen Ziel-Baustelle und Empfänger — das Material geht nicht zurück, es geht weiter.";
+  const geplant = typeof geplanteAuf === "function"
+    ? (geplanteAuf(ziel) || []).some((n) => normName(n) === normName(empf)) : true;
+  if (!geplant && !clean(cfg.abwGrund))
+    return "Empfänger ist nicht auf der Ziel-Baustelle eingeplant — ein Grund ist Pflicht";
+  return "";
 }
