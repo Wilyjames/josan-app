@@ -1,4 +1,4 @@
-# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 11:25Z
+# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 11:55Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -52,6 +52,12 @@
   - notif-anon a/notif-anon-lib-1112 @fb10a623dd (ff) ;
   - express rafale m2/ist-glocke-sammeln-1112 @595c0f0859 (GO EXPRESS donné à M2 à 11:23Z, 375/375).
 - Après les 3 pièces : kontrollen.mjs une fois (sans drapeau), --pruefen, kontrollen 10/10, liens, k1676, s-flotte-03 ; puis GO à A (M2) avec le nouveau hash.
+- 11:55Z :
+  - PROD = coord/train-ecrans-5 @5c0d490e0d (icône JC, M2).
+  - GO EXPRESS donnés à M2 : rafale m2/ist-glocke-sammeln-1112 @595c0f0859 ; Sipo⇒425 a/express-sipo425-1112 @148140c1e5 (contient la prod 5c0d490e0d, 282 fichiers verts).
+  - t34 les fusionnera dans le 34, avec notif-anon et la prod.
+  - Rouge de plus dans le 34 : rollen-inventar-wache ① (T37, arbzgSchreiben.js:30). Correctif de registre proposé par A.chef-lib (a/t37b-inventar-1112 @08b82cb0fb, sur t37b), décision M2.
+  - t34 joue la suite complète par LISTE POSITIVE (7203 fichiers, 5 tranches de 1500). --exclude est inopérant (vite.config.js:198-200), et node reste muet au-delà de ~2000 arguments.
 - Historique : tête pré-figée @8b9df83d49.
   - Ordre de montage :
     1. w1 enveloppe-sondes @67ef97400f ; w2 lauf4-zero @841920dc50 ; w3 l-refus-9b-34 @d74bcfc506 ; w4 ersatz2 @509bbfcd03 ; w5 rot-p047 @4abd4751e5 ; w6 perf-rendu @3747d25894 ; w7 terrain-dokumente @77e718d4b9 ; w8 terrain-tausch @9cbd8d93b5 ;
