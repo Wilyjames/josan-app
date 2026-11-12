@@ -28,3 +28,11 @@ Fenêtre M3.t34-45. Base : prod origin/coord/train-ecrans-5 @bcf6e6d236 (33a). G
 - FAUTES App.jsx chez A.chef-uniques : T34 20261112T080638Z-M3_t34-45-A_chef-uniques-aan4, T45 20261112T080650Z-M3_t34-45-A_chef-uniques-onwd.
 - Lecteurs App.jsx avec le patch T34 : 855/856 (seul P067-5, rouge aussi sur la base). Build 0.
 - PROCHAINE ÉTAPE : attendre le VERDICT de A, puis merger le train (jamais rebase) et poser le banc de branchement.
+
+## Rejeu sous lanceur-piège (demande M3, 08:10Z)
+- Lanceur : scripts/profils-1111/lanceur-sur.sh (m2/chef-profils-2-1111), par vitest, env -u des 6 VITE_SUPABASE_*, garde @6dfaaf9adb, patch FAUTE T34 appliqué en local puis retiré, dist supprimé.
+- 28 fichiers navigateur parmi les lecteurs d'App.jsx ; 2 exclus car ils posent executablePath (ext11.ma-mobil-390, h2bis-tour7).
+- **tentatives sortantes : 0**. Résultat : 27/28 fichiers, 272/273 tests verts ; seul rouge P067-5 (p067-gf-team-browser), rouge aussi sur la base @bcf6e6d236 (bandeau team.push caché, timeout).
+
+## POINT D'ARRÊT (final)
+- Ligne rendue. Attendre le VERDICT de A sur la FAUTE T34 (…aan4) ; ensuite merger le train (jamais rebase), poser le banc de branchement (faute-m3/), rejouer, wagon final. Fenêtre à archiver.
