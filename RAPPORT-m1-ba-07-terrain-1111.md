@@ -16,5 +16,10 @@ F6 (Entscheidungsfeld, clé brute « dokumente ») renvoyée à M1.ba-02 (porteu
 ## F9 — l'Ist à côté du plan (décision M1 23:27Z)
 `src/modules/statistik/istStunden.js` (pur, affichage seul) + banc `ba07-06-monat-ist-neben-plan.test.js` : rouge (module absent) puis 3 verts. Patch MonatView (App.jsx) testé en local puis retiré, collé dans la FAUTE BA07-F9 à A.u-app1 (bus 20261111T234933Z…). Résultat avec le patch : « Dorian Hellmann 2 15:30 18:57 · 1× Plan » en 1440, 820 et 390, 0 erreur. WAGON EXPRESS à A (bus 20261111T234936Z…).
 
+## Rejeu F7 / F8 (12.11, banc local sur prod 32q + a/ba07-05-lohn-vorlaeufig-1111 + a/l-audit-lohn-3-1111)
+- F8 : MARCHE. GF 234,81 € « inkl. VMA 8,00 € » = 226,81 € de la paie + 8,00 € de VMA ; CSV « davon VMA ».
+- F7 : PARTIEL. Le statut dit « Unvollständig · vorläufig » (plus de Grün 100 %) ; l'alarme « n Schichten nicht bestätigt » reste muette pour Karlsruhe.
+- 477-7.3 : commit e10e47c7cd poussé, non rendu (attend a/l-refus-8-1111 en prod, et kontoId dans le kontext des trois hôtes d'App.jsx).
+
 ## POINT D'ARRÊT
-Fini, sauf un geste : rejouer « coûts d'une Baustelle » quand la branche de A.chef-lib pour F7 sera annoncée, puis rendre MARCHE ou PARTIEL. F8 attend sa prise.
+Fini. F7 rejoué (PARTIEL, reste l'alarme), F8 MARCHE. En attente : l-refus-8 en prod pour rendre 477-7.3.
