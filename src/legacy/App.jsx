@@ -5661,7 +5661,7 @@ function Dispo(props){
           </span></div>
         <DossierSchirm dossier={dossierFuer(dossierFaktId||smartDossier,{welt:menueWelt,profil:drole,aufschuebe:smartAufschuebeAlle,
             ketten:dossierKetten,verlauf:dossierVerlaufFuerSchirm(dossierAkte),akte:dossierAkte,jetzt:new Date().toISOString()})}
-          akte={dossierAkte} onGeste={dossierGeste} traeger={dossierTraeger}
+          akte={dossierAkte} onGeste={dossierGeste} traeger={dossierTraeger} verbundenWelt={menueWelt} profil={drole}   /* PLAN SMART 12.11 · CH5 : le volet Verbunden du dossier (AUS smart.verbunden_alle) */
           mitKette={!!(dossierKette&&dossierAkte&&dossierAkte.fakt&&dossierAkte.fakt.ziel)}
           jetzt={new Date().toISOString()}
           onListe={()=>{setSmartDossier(null);setDossierStapel(DOSSIER_STAND.OFFEN);}}
