@@ -45,7 +45,7 @@ index e51cace420..3b070bf4bc 100644
    if (vieleFehlt) return alleEinzeln(liste);
    const teile = [];
 diff --git a/src/supabase.js b/src/supabase.js
-index ab58d20e71..4233f00576 100644
+index ab58d20e71..04da2af7e7 100644
 --- a/src/supabase.js
 +++ b/src/supabase.js
 @@ -207,11 +207,11 @@ async function sitzungsKonto() {
@@ -68,14 +68,14 @@ index ab58d20e71..4233f00576 100644
    async get(key, _frisch, opts) { const sig = opts && opts.signal; if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { const { eigen, ...z } = ueber[key]; if (eigen) eigenGelesen.merken(aktuellesKonto, key, z); else eigenGelesen.vergessen(aktuellesKonto, key); if (z.version != null && !eigen) versionSpalteDa = true; return z.da ? z : null; } }   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch ; 27.10.2026 W4 : la porte remplace app_state (même requête, même forme, version du KV → le CAS de set() s'arme) ; refusée → la part (eigen : on écrira sur elle) ; sans réponse : app_state
      if (aktuellesKonto && eigenGelesen.hat(aktuellesKonto, key) && await sitzungsKonto() === aktuellesKonto) { const t = await eigenTeil(key, sig); if (t) return t; }   // R3.5 Lohn-Perf : une clé hors porte déjà lue « en part » par CE compte (vérifié sur le jeton de la session, pas sur la seule variable) va droit à sa part ; part absente → la ligne, comme avant
 -    if (versionSpalteDa !== false) { const maTeil = eigenVorab(supabase, [key], { abbruch: (q) => mitAbbruch(q, sig) });   // PR-ma-l-02 (11.11.2026) : profil Mitarbeiter, clé partagée → la part part AVEC la ligne (prise seulement si la ligne revient absente, comme getViele / lib/eigenVorab.js)
-+    if (versionSpalteDa !== false) { const maTeil = eigenVorab(supabase, [key], { an: eigenVorabAn() || eigenGelesen.leer(aktuellesKonto, key), abbruch: (q) => mitAbbruch(q, sig) });   // M3.perf-double : + part constatée vide (tout profil)   // PR-ma-l-02 (11.11.2026) : profil Mitarbeiter, clé partagée → la part part AVEC la ligne (prise seulement si la ligne revient absente, comme getViele / lib/eigenVorab.js)
++    if (versionSpalteDa !== false) { const maTeil = eigenVorab(supabase, [key], { abbruch: (q) => mitAbbruch(q, sig) }); const leerTeil = !eigenVorabAn() && eigenGelesen.leer(aktuellesKonto, key) ? eigenLesen(supabase, key, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, teilen: sig ? null : aktuellesKonto }).catch(() => undefined) : null;   // M3.perf-double (12.11.2026) : part constatée VIDE pour ce compte → elle part AVEC la ligne (même RPC que eigenTeil, partagée en vol), prise seulement si la ligne revient absente ; échec → eigenTeil comme avant   // PR-ma-l-02 (11.11.2026) : profil Mitarbeiter, clé partagée → la part part AVEC la ligne (prise seulement si la ligne revient absente, comme getViele / lib/eigenVorab.js)
        const { data, error, status } = await mitAbbruch(supabase
          .from("app_state").select("value,version,updated_at").eq("key", key), sig).maybeSingle();
        if (!error) {
          versionSpalteDa = true;
          if (data) { eigenGelesen.vergessen(aktuellesKonto, key); return { value: data.value, version: data.version, am: data.updated_at || null, da: true }; }   // EGRESS-WEITERE : `am` sert à `sGet` (lib/storage.js) — version ET heure égales, la valeur n'est pas relue
 -        { const vt = maTeil.angestossen ? await maTeil.nehmen([key]) : null; if (vt) { const z = vt[key] || null; if (z) eigenGelesen.merken(aktuellesKonto, key, z); else eigenGelesen.vergessen(aktuellesKonto, key); return z; } }   // PR-ma-l-02 : la part anticipée, mêmes marques que eigenTeil ; échec ou non lancée → eigenTeil
-+        { const vt = maTeil.angestossen ? await maTeil.nehmen([key]) : null; if (vt && !eigenVorabAn()) return eigenTeil(key, sig, vt[key] || null); if (vt) { const z = vt[key] || null; if (z) eigenGelesen.merken(aktuellesKonto, key, z); else eigenGelesen.vergessen(aktuellesKonto, key); return z; } }   // PR-ma-l-02 : la part anticipée, mêmes marques que eigenTeil ; échec ou non lancée → eigenTeil
++        { if (leerTeil) { const t = await leerTeil; if (t !== undefined) return eigenTeil(key, sig, t); } const vt = maTeil.angestossen ? await maTeil.nehmen([key]) : null; if (vt) { const z = vt[key] || null; if (z) eigenGelesen.merken(aktuellesKonto, key, z); else eigenGelesen.vergessen(aktuellesKonto, key); return z; } }   // PR-ma-l-02 : la part anticipée, mêmes marques que eigenTeil ; échec ou non lancée → eigenTeil
          return eigenTeil(key, sig);   // W4 : ligne cachée → la part, pour les clés partagées seulement
        }
        if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
