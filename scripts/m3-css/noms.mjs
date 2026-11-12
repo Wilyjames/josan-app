@@ -46,3 +46,19 @@ export function motifDe(nom) {
   const parts = nom.split(/[- _.]/).filter(Boolean).map(ech);
   return new RegExp(parts.join("[ _.-]?"), "gi");
 }
+
+/** Le motif pour un TEXTE écrit à la main (rapport, rendu, message), pas pour une mesure de sonde.
+ *  Deux différences, et elles comptent :
+ *   · MOT ENTIER — la prose ne colle pas les mots ; sans cela « <mot> » (moitié d'un libellé de
+ *     fonction) se déclenche à l'intérieur de « Mitarbeiter », et la porte devient du bruit ;
+ *   · CASSE RESPECTÉE pour un nom d'un seul mot — un nom de personne s'écrit capitalisé ; « josan »
+ *     dans une clef de stockage ou « JOSAN » dans un identifiant ne sont pas quelqu'un.
+ *  Un nom composé garde la tolérance de séparateur et la casse libre : il ne peut pas être fortuit.
+ */
+export function motifTexteDe(nom) {
+  const ech = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const parts = nom.split(/[- _.]/).filter(Boolean).map(ech);
+  const corps = parts.join("[ _.-]?");
+  return parts.length > 1 ? new RegExp(`(?<![\\p{L}])${corps}(?![\\p{L}])`, "iu")
+                          : new RegExp(`(?<![\\p{L}])${corps}(?![\\p{L}])`, "u");
+}
