@@ -19,7 +19,18 @@ Aucune migration n'allume un interrupteur. Aucun GRANT ni policy existante n'est
 - **ACL** : aucune fonction neuve ou réécrite n'est exécutable par anon.
 - **Policies neuves** : uniquement RESTRICTIVE (429200, et 429700 sur schicht- et wochen_bestaetigungen).
 - **Sans interrupteur** : 418400, 429430, 429440.
-  - 418400 : élargissement seul (R-F2 accepte un véhicule archivé). OUI.
+  - ~~418400 OUI~~ → **NON (corrigé 12.11 ~08:00Z)** : c'est une redéfinition complète de d5_regeln_pruefen sans interrupteur. Elle accepte l'archive pour TOUS les enfants. A avait demandé un AUS (06:27Z). Elle fait doublon avec 429420 : en ordre numérique, elle rend l'interrupteur de 429420 mort.
   - 429440 : élargissement seul, ni paie ni retrait. Risque résiduel nommé : un Postfach peut « consommer » une Freigabe avec une id de Beleg étrangère, ce qui ne déplace pas d'argent. OUI.
   - **429430 : NON en l'état.** Il laisse confirmer une retenue sur salaire dans le mois suivant ouvert, alors que le serveur la refuse aujourd'hui. Il CHANGE donc un calcul de paie, et le PROTOCOLE §5 l'impose derrière un interrupteur AUS. Je n'ai trouvé aucune décision des 35 qui l'en dispense. Correction : la greffe ① n'agit que sous read_from["lohn.abzug_folgemonat"] = "ein". ② (le texte du refus) peut rester sans interrupteur.
 - **Pas encore relus ligne à ligne** (seulement le contrôle mécanique ci-dessus) : 429000, 429100, 429300, 429320, 429400, 429410, 429420, 429500, 429530, 429700, 429810, 429820, 429850, 429880, 429944, 431000.
+
+## Relus ligne à ligne (12.11 ~08:00Z)
+| fichier | verdict | note |
+|---|---|---|
+| 429000 clé immuable | OUI | AUS mot pour mot ; trigger INVOKER sur current_user='authenticated' (les DEFINER et service_role passent) |
+| 429100 Vorschuss nicht selbst | OUI | en AUS, toutes les branches greffées sont neutres (v_selbst=false) ; à croiser avec 429940 (même fonction) |
+| 429300 ②③④ | OUI | ② art inerte tant qu'aucune règle ne la nomme ; ③ aus = ancienne règle ; ④ porte josan.material_tuer posée autour de la seule écriture |
+| 429320 Rückgabe pièce entière | OUI | v_art, v_menge et v_rest existent ; en AUS, coalesce false |
+| 429400 Beleg-Geldfelder | OUI | appel greffé après l'exception Kraftstoff/Lohn et la lecture alt/neu ; en AUS, retour en 1re ligne ; restreint MA seul |
+| 429410 MA doppel lesen | OUI | élargissement de lecture MA, derrière AUS ; champs nominatifs exclus |
+| 429420 R-F2 archiv | OUI | AUS ; 3 parties seulement ; **un seul des deux, 418400 ou 429420** |
