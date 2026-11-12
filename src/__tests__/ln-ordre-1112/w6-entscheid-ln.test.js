@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 import { postfachRechte, RECHT_TEXT, POSTFACH_BEREICH } from "../../modules/ln/postfachFile.js";
 import { lnOrdreEntscheidAn, lnOrdreEntscheidSetzen, LN_ORDRE_ENTSCHEID_SCHALTER, LN_ENTSCHEID_GESTEN } from "../../modules/ln/lnOrdre.js";
 import { darfSchreiben, ansichtenVon, ALLE_PROFILE } from "../../lib/roles.js";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
 
 afterEach(() => lnOrdreEntscheidSetzen(null));
 
@@ -51,5 +52,16 @@ describe("W6 · la décision du Postfach demande le droit `ln` (sous AN)", () =>
       }
       for (const g of ANDERE) expect(r[g], `${p}/${g}`).toEqual(hier[g]);
     }
+  });
+});
+
+describe("W6 · une seule valeur pour l'écran et la base (12.11, migration umlauf-natur ②)", () => {
+  afterEach(() => _readFromFuerBank(null));
+  it("« ein » allume l'écran (la forme schalter de la base ne connaît que « ein ») ; « an » aussi ; autre chose : AUS", () => {
+    lnOrdreEntscheidSetzen(null);
+    _readFromFuerBank({ [LN_ORDRE_ENTSCHEID_SCHALTER]: "ein" }); expect(lnOrdreEntscheidAn()).toBe(true);
+    _readFromFuerBank({ [LN_ORDRE_ENTSCHEID_SCHALTER]: "an" }); expect(lnOrdreEntscheidAn()).toBe(true);
+    _readFromFuerBank({ [LN_ORDRE_ENTSCHEID_SCHALTER]: "aus" }); expect(lnOrdreEntscheidAn()).toBe(false);
+    _readFromFuerBank({}); expect(lnOrdreEntscheidAn()).toBe(false);
   });
 });
