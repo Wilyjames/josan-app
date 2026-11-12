@@ -15,13 +15,14 @@
 //  attend `wirksamkeitGeprueftAm` / `wirksam` à plat (même valeur, renommée).
 // ============================================================
 import { auditKennzahlen } from "../../lib/audit/kennzahlen.js";
+import { istAdmin } from "../../lib/roles.js";
 import {
   zustaendigkeitLesen, zustaendigkeitLuecken, prozessRechte,
   PROZESSE, ROLLEN, ROLLEN_TEXT, ZUST_AUSSAGE,
 } from "../../lib/zustaendigkeit.js";
 
-export const KENNZAHLEN_SCHIRM_PROFILE = Object.freeze(["chefin", "master"]);
-export const darfKennzahlenSchirm = (drole) => KENNZAHLEN_SCHIRM_PROFILE.includes(String(drole || ""));
+// Le droit se lit dans role_permissions (« sonder.vollzugriff », standard master + chefin), jamais par un nom de rôle.
+export const darfKennzahlenSchirm = (drole) => istAdmin(String(drole || ""));
 
 /** Le registre des NK → la forme que `auditKennzahlen` lit. `null` reste `null`. */
 export function nkFuerKennzahlen(register) {
