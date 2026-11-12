@@ -123,3 +123,17 @@ Aucune fenêtre vivante. Toutes mes branches sont poussées.
 ## Règles
 Je confirme : 0 signature (Co-Authored-By/Claude-Session) dans mes commits ; 0 secret ; 0 nom réel ni donnée de paie ; 0 PR, 0 stash, 0 force-push, main intact ; 0 DELETE écrit par moi ; aucun geste staging/prod ; 0 build ; 0 insertion dans App.jsx, styles.js, roles.js ; aucune borne montée, aucune assertion retirée, aucun skip ni it.fails.
 Deux assertions de bancs à moi corrigées SUR place et déclarées à A : s5-die-kennzahlen l.170 (19 → -5, JA7) ; n463 ⑦ (le mot brut part au journal du serveur, T23, par la fenêtre avec mon ordre).
+
+## 15:00Z (M2.chef-lib-a)
+FAIT
+- T47 complet m1/ba-11-t47-1112 @17b84586b9 : VERDICT OUI à M1.ba-17 (…z780). 434 bancs verts ; 2 rouges docs/ identiques à la prod ; t47d rouge 4/24 sans d) ; carte aktuell. ba-17 fait le RENDU 35.
+- Décisions M2 …nqlr (via M2.josan-f5) : RENDU …7luf, copie RENDU 35 à A.chef-train …ys6p.
+  · G13 (c) : a/g13-demo-1112 @9a69fcc873 (garde demo/global.js:1009 sans AUS ; planung.js:95 derrière planung:globale_demo_kv AUS ; banc g13-1112 7/7, rouge sans).
+  · kxi3 ② (a) : a/heritage-n15-n26-1112 @8078d83907 (2 git mv + citation docs/schalter).
+  · zustaendigkeit : monte avec JA6 ; db-anforderungen reste sur sa branche.
+J'ATTENDS
+- Qui lit la prod : la liste des semaines de démo dans plan_woche, en LECTURE seule (méthode dans …7luf).
+- PATCH G3 (smart-f4), PATCH G20 (ba-15), ba-13 cat. B à relire.
+À FAIRE
+- G13 reste : revérifier une démo déjà allumée (étape 2 de la garde) : non demandé, déclaré.
+- P045-1, F-PLAN-11, backup.js:279 (ba-01), T25 lot 2 (431320).
