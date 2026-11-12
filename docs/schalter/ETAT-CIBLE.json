@@ -1,7 +1,7 @@
 {
  "version": 1,
  "base": "coord/train-ecrans-5 @bcf6e6d236 (prod 33a)",
- "regle": "Valeur VOULUE de chaque garde serveur, en prod et sur le staging. Absente de read_from/kv_spiegel = null (= AUS). Une bascule par A = une ligne changée ici, dans le même train, avec sa preuve. Écrit par M2.t-serveur (T12) ; valeurs de départ = défaut du dépôt (migrations + seed), A les confirme au premier passage de la sonde.",
+ "regle": "Valeur VOULUE de chaque garde serveur, en prod et sur le staging. Absente de read_from/kv_spiegel = null (= AUS). Une bascule par A = une ligne changée ici, dans le même train, avec sa preuve. Écrit par M2.t-serveur (T12) ; valeurs de départ = défaut du dépôt (migrations + seed), A les confirme au premier passage de la sonde. · 12.11 (train 34) : +18 gardes read_from à leur état AUS (null = clé absente) ; « valeur_ein » = la valeur exacte qui les allume, lue dans leur migration.",
  "confirme_par_A": false,
  "eintraege": [
   {
@@ -190,6 +190,33 @@
   },
   {
    "quelle": "read_from",
+   "cle": "antraege.form_check",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/antraege-form-check.md",
+   "migration": "20261111429850_e8_antraege_form_check.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "antraege.tausch_nur_entscheider",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/antraege-tausch-nur-entscheider.md",
+   "migration": "20261111429840_tausch_nur_entscheider.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "antraege.vorschuss_nicht_selbst",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/antraege.vorschuss_nicht_selbst.md",
+   "migration": "20261111429100_s2_vorschuss_nicht_selbst.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "antraege_daten_nur_ansicht",
    "prod": null,
    "staging": null,
@@ -206,6 +233,24 @@
   },
   {
    "quelle": "read_from",
+   "cle": "app_state.key_unveraenderlich",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/app-state-key-unveraenderlich.md",
+   "migration": "20261111429000_m2_app_state_key_unveraenderlich.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "app_state.lesbar_ohne_else",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/app-state-lesbar-ohne-else.md",
+   "migration": "20261111429500_aus06_lesbar_ohne_else.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "app_state:stempel",
    "prod": null,
    "staging": null,
@@ -219,6 +264,15 @@
    "staging": null,
    "fiche": "docs/schalter/berliner-tag.md",
    "migration": "20261111400100_a_q_waechter_berliner_tag.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "bestaetigung.stellvertretend_nur_app",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/bestaetigung-stellvertretend-nur-app.md",
+   "migration": "20261111429700_ad5_bestaetigung_stellvertretend.sql"
   },
   {
    "quelle": "read_from",
@@ -358,6 +412,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fuhrpark.rf2_archiv",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/fuhrpark-rf2-archiv.md",
+   "migration": "20261111429420_m2_fuhrpark_rf2_archiv.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "glocke:team_alle",
    "prod": null,
    "staging": null,
@@ -387,6 +450,24 @@
    "staging": null,
    "fiche": "docs/schalter/lot-l-sicherheit.md",
    "migration": "20261111111600_lot_l_inaktives_konto_ohne_identitaet.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff.beleg_geldfelder_fest",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/kraftstoff-beleg-geldfelder-fest.md",
+   "migration": "20261111429400_m2_kraftstoff_beleg_geldfelder_fest.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff.ma_doppel_lesen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/kraftstoff-ma-doppel-lesen.md",
+   "migration": "20261111429410_m2_kraftstoff_ma_doppel_lesen.sql"
   },
   {
    "quelle": "read_from",
@@ -446,6 +527,42 @@
   },
   {
    "quelle": "read_from",
+   "cle": "lohn.abzug_folgemonat",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/lohn-abzug-folgemonat.md",
+   "migration": "20261111429430_m2_lohnabzug_folgemonat_buchen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn.monat_geschlossen_serveur",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/lohn-monat-geschlossen-serveur.md",
+   "migration": "20261111429810_m2_lohn_monat_nachweis_garde_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn.monat_schluessel_zuerst",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/lohn-monat-schluessel-zuerst.md",
+   "migration": "20261111429944_lohnmonat_geschlossen_schluessel_zuerst.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn.monatsabschluss_garde",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/lohn-monatsabschluss-garde.md",
+   "migration": "20261111429942_monatsabschluss_oeffnen_garde.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "lohn:freigabe_monat_garde",
    "prod": null,
    "staging": null,
@@ -459,6 +576,15 @@
    "staging": null,
    "fiche": "docs/schalter/material-miete-zeilen.md",
    "migration": "20261111101000_lot_a_miete_zeilen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material:verlust_nachtraeglich",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/material-verlust-nachtraeglich.md",
+   "migration": "20261112418401_material_verlust_nachtraeglich.sql"
   },
   {
    "quelle": "read_from",
@@ -478,6 +604,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "mitarbeiter.delete_zu",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/mitarbeiter-delete-zu.md",
+   "migration": "20261111429200_m2_mitarbeiter_delete_zu_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "nachrichten_nur_eigene",
    "prod": null,
    "staging": null,
@@ -491,6 +626,15 @@
    "staging": null,
    "fiche": null,
    "migration": "20261111309000_rev33_notation_ma_vorschlag_null_weglassen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "notify:auto_taeglich",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261112402130_t44_notify_auto_taeglich.sql"
   },
   {
    "quelle": "read_from",
@@ -523,6 +667,24 @@
    "staging": "kv",
    "fiche": null,
    "migration": "20261031540300_d9_plan_woche_zeile.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "planung:arbzg_streng",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261112402110_t37_arbzg_streng.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "planung:woche_archivieren",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261112402100_t21_plan_woche_archivieren.sql"
   },
   {
    "quelle": "read_from",
