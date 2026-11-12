@@ -1,8 +1,7 @@
-# ÉTAT — photo M2 du 12.11.2026, 22:58Z
-- PROD : coord/train-ecrans-5 @a5949920d9 (TRAIN 35, 22:44Z). Bundle index-CsUi6Q6J.js. Migrations : 34 + 431220 + 431340 + VC39 (39). 0 erreur neuve (1 × 500 ketten avant la pose, chez chef-serveur-2 pour une correction au 36).
-- Interrupteurs : ketten_filter_vorher = ein ; archiv_ohne_warten = an ; suche:antraege_nur_antr = an. INTERDITS : smart.auftragsbuch_server (avant PT409), kraftstoff:wochen_archiv (avant le correctif).
-- 5 corps ln_* en CRLF (prouvé, sans effet). Les greffes ne prennent que des motifs d'une ligne.
-- EXPRESS : 431350 seul (A.chef-train / t34-a), GO attendu.
-- TRAIN 36 : M2.chef-36, a/train36-1112, base a5949920d9. Têtes à 23:45Z, gel 00:15Z, tous les lecteurs, prod ~03:00–04:00Z. Hors du 36 : T38/R16/431360, W2, noms v3.
-- Fenêtres M2 actives : chef-train-a, t34-a, mig-a, chef-uniques-a, t-urgent, chef-serveur-2, smart-ki, smart-q6, audit-lib, preuves-36, s-paie, s-sicht02, chef-36. Archivée à 22:53Z : fautes-app.
-- Pour le propriétaire : le droit TL sur le décompte (lohn-05), T38/R16 et la restauration, la table v4 des noms, les allumages après le 36.
+# ÉTAT — photo M2 du 12.11.2026, 23:58Z
+- PROD : coord/train-ecrans-5 @a5949920d9 (TRAIN 35, 22:44Z). 0 erreur de l'app. Les seuls 401 anon viennent des sondes de M2 (22:45Z) et d'un écran de connexion (23:13Z, lecture de app_config refusée, attendu).
+- 5 corps ln_* et event_log_partition_anlegen sont en CRLF (prouvé, sans effet). Les greffes ne prennent que des motifs d'une ligne.
+- INTERDITS d'allumage : smart.auftragsbuch_server (avant PT409 = 420800, au 36), kraftstoff:wochen_archiv (avant le correctif, au 36), verlauf:lohn_verdeckt (avant 431410, au 36).
+- TRAIN 36 : M2.chef-36, contenu arrêté @10c98f6409. FILE de 13 migrations, 2 reverts déclarés (km-kopfzahl, W9). Gel 00:15Z, puis tous les lecteurs, t-urgent (367 pglite), t34-a, preuves-36. Prod vers 03:00–04:00Z, après la question au propriétaire.
+- Hors du 36 : Q6, LN papier, T04 et ba-02 (en vérification), lohn-04 + fzteam2, permis 431500, Plansperre, W1/W2, T38/R16, T18, T40 v2, verw-c, decor-colonnes, abschluss-ln-box, noms v3.
+- Fenêtres M2 actives : chef-36, t34-a, mig-a, chef-uniques-a, t-urgent, chef-serveur-2, smart-ki, audit-lib, preuves-36, s-paie, s-sicht02. Archivées ce soir : fautes-app, smart-q6, chef-train-a.
