@@ -151,15 +151,24 @@ peint ET haut de plus de **80 px** — sans quoi un calque replié ou un voile �
 croire à une modale ouverte. Appliquée au pilote, dans les trois endroits qui jugent l'ouverture
 (détection, fermeture, nommage du voile découvert).
 
-**Une réserve, tranchée seul** (PROTOCOLE § 5) : la règle du chef dit « `.on` / `.modal-bg` /
-`[aria-modal=true]` ». J'EXCLUS `.on` pour ce profil. Dans `src/styles.js`, `.on` marque un CHOIX,
-pas l'ouverture d'un calque : `.daychip.on`, `.chip-pick.on`, `.vw-ma-zeile.on`, `.tchip.on`,
-`.pruef-tab.on`, `.tabbar button.on`, `.side-nav button.on`… — une seule règle de toute la feuille
-le porte seul, et aucune règle `.on` ne fait d'ouverture (pas de `transform: translateX`, pas de
-`visibility`). Le retenir ferait voir une modale ouverte sur presque chaque écran de l'Admin, où un
-onglet ou une puce est toujours sélectionné. En revanche je GARDE la hauteur minimale, qui est le
-cœur de la règle. À l'inverse j'ajoute les voiles maison que `[aria-modal]` ne couvre pas tous
-(`.datei-vorschau-bg`, `.phc-voile`, `.kmo-voile`, `.k2-modal`, `.pa2-schleier`, `.tut-schleier`).
+**Sélecteur commun aux 5 pilotes**, arrêté par le chef après ma réserve sur `.on` :
+
+```
+.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]),
+[aria-modal="true"]:not([aria-hidden="true"]), .datei-vorschau-bg, .phc-voile,
+.kmo-voile, .k2-modal, .pa2-schleier, .tut-schleier
+```
+
+La réserve portait sur `.on` seul : dans `src/styles.js`, `.on` marque un CHOIX, pas l'ouverture
+d'un calque — `.daychip.on`, `.chip-pick.on`, `.vw-ma-zeile.on`, `.tchip.on`, `.pruef-tab.on`,
+`.tabbar button.on`, `.side-nav button.on`… ; une seule règle de toute la feuille le porte seul, et
+aucune règle `.on` ne fait d'ouverture. Le retenir aurait fait voir une modale ouverte sur presque
+chaque écran de l'Admin, où un onglet ou une puce est toujours sélectionné. La règle visait en fait
+`.mx-sheet.on`, le Blatt du Mitarbeiter (`src/modules/maB3/Blatt.jsx:43`) : c'est lui qui est retenu.
+Mes six voiles maison — `.datei-vorschau-bg`, `.phc-voile`, `.kmo-voile`, `.k2-modal`,
+`.pa2-schleier`, `.tut-schleier` — sont repris pour les cinq profils : ils ne portent pas tous
+`aria-modal`, et sans eux la prévisualisation de fichier du Baustellen-Postfach et le Datencenter
+seraient manqués. `[role="dialog"]` et `[aria-modal="true"]` ne comptent que hors `aria-hidden`.
 
 Le pilote (`pilote-modales.mjs`, non commité, code donné au § 7) a deux modes : `--decouvrir`, qui
 clique les ouvreurs visibles d'un écran et retient ceux qui font apparaître un voile
@@ -214,8 +223,8 @@ Fait :
 - pilote de modales et `lister.mjs` écrits, relus, puis RECÂBLÉS sur l'abri commun `abri.mjs`
   (@71a27ead9a) : plus aucune garde recopiée à la main, `pruefe(server)` après `listen()`,
   `await abriter(ctx, fremd)` avant `newPage` ;
-- outils partagés repris dans le worktree à la tête @35a774b863 (`abri.mjs`, `sonde.mjs`, `foto.mjs`,
-  `explore.mjs`, `messen.js`, `audit-json.mjs`) : abri commun, clef stable d'onglet + repli par rang ;
+- outils partagés repris dans le worktree à la tête @d9c838bf1a (`abri.mjs`, `sonde.mjs`, `foto.mjs`,
+  `explore.mjs`, `messen.js`, `audit-json.mjs`) : abri commun ; clef stable d'onglet, compteurs zaehler/sup, libellés en double numérotés, repli par rang ;
 - script de masquage écrit (§ 8) ; liste des 67 écrans et des 12 voiles établie depuis le code ;
 - repli par rang prêt à greffer sur la clef stable de M3.audit-dispo (§ 6, diff) ;
 - onglets internes relevés sur les 47 écrans déjà balayés (§ 5).
