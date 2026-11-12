@@ -1,0 +1,38 @@
+# FILE DU 34 — A.mig, 12.11.2026 08:40Z (pour A.chef-train, …odni)
+# Base de preuve : PG16 q34b = prod 33a (FIGÉ-4 @8ccb1e3112 + 429600/429305/429310), puis ces 21 fichiers dans cet
+# ordre, un par transaction : rc 0 ; rejeu ×2 : catalogue identique ; tous les interrupteurs AUS ; app_config intact.
+# Colonne 3 : le fichier sur la tête indiquée est IDENTIQUE (md5) à celui posé à blanc et relu ligne à ligne
+# (docs/a-mig-34/RELECTURE-34-retraits.md). Au FIGÉ, je refais la pose et la relecture sur tes hashes.
+# ordre | migration | branche @tête | état
+01 | 20261111429000_m2_app_state_key_unveraenderlich.sql | m2/zero-aus-01-key-1111 @5a567866c6 | OUI
+02 | 20261111429100_s2_vorschuss_nicht_selbst.sql | m2/zero-s2-vorschuss-1111 @0b96553d61 | OUI
+03 | 20261111429200_m2_mitarbeiter_delete_zu_schalter.sql | m2/zero-av-01-mitarbeiter-1111 @75910319af | OUI
+04 | 20261111429300_m2_material_ma_bewegungen_eng.sql | m2/zero-a7-leer-1111 @fe707645f0 (même fichier sur m2/zero-material-ma-1111) | OUI (saute ①, déjà posée par 429305)
+05 | 20261111429320_m2_material_rueckgabe_ganze_stueck.sql | m2/zero-a7-leer-1111 @fe707645f0 | OUI
+06 | 20261111429400_m2_kraftstoff_beleg_geldfelder_fest.sql | m2/zero-flotte-1111 @5e27fe2b12 | OUI
+07 | 20261111429410_m2_kraftstoff_ma_doppel_lesen.sql | m2/zero-flotte-1111 @5e27fe2b12 | OUI
+08 | 20261111429420_m2_fuhrpark_rf2_archiv.sql | m2/zero-flotte-1111 @5e27fe2b12 | OUI (R-01 ; 418400 SORT)
+09 | 20261111429430_m2_lohnabzug_folgemonat_buchen.sql | m2/zero-flotte-1111 @5e27fe2b12 | OUI (v2 : ① sous lohn.abzug_folgemonat AUS, relue 08:35Z)
+10 | 20261111429440_m2_postfach_doppel_teilrecht.sql | m2/zero-flotte-1111 @5e27fe2b12 | OUI (élargissement seul)
+11 | 20261111429500_aus06_lesbar_ohne_else.sql | m2/zero-aus-06-08-1111 @474a9ea73d | OUI
+12 | 20261111429520_aus08_werksreset_nur_sonderrecht.sql | m2/zero-aus-06-08-1111 @474a9ea73d | OUI
+13 | 20261111429530_l28_lohn_ma_uuid_eindeutig.sql | m2/zero-l28-lohn-ma-uuid-1111 @6c81bd6d46 | OUI
+14 | 20261111429700_ad5_bestaetigung_stellvertretend.sql | m2/zero-ad5-stellvertretend-1111 @bbb76e1ac8 | OUI
+15 | 20261111429810_m2_lohn_monat_nachweis_garde_schalter.sql | m2/zero-mois-clos-1111 @a2fd8ef4bf | OUI
+16 | 20261111429820_m2_lohn_monat_azk_buero_sonderfall_garde_schalter.sql | m2/zero-mois-clos-1111 @a2fd8ef4bf | OUI
+17 | 20261111429840_tausch_nur_entscheider.sql | m2/zero-tausch-1111 @363f3fca20 | OUI
+18 | 20261111429850_e8_antraege_form_check.sql | m2/zero-e8-antraege-check-1111 @1036b9d340 | OUI
+19 | 20261111429942_monatsabschluss_oeffnen_garde.sql | m2/zero-abschluss-oeffnen-1111 @c5e15d9126 | OUI
+20 | 20261111429944_lohnmonat_geschlossen_schluessel_zuerst.sql | m2/zero-lohnmonat-geschlossen-1111 @c1656db9cb | OUI
+21 | 20261111431000_team_buendel_lesen.sql | m3/perf-team-1111 @5d85b82050 | OUI
+#
+# SORTIES : 418400 (A 08:10Z) · 429880 (propriétaire 06:50Z, …dnr7) · 429310 (déjà en prod 33a).
+# HORS 34 tant que leur porteur n'a pas envoyé un RENDU WAGON à A (A 06:31Z) : 429860, 429900, 429910, 429920, 429930,
+#   429940, 429941, 429943, 429950, 429960.
+#   ⚠ 429940 doit garder le motif préfixe (croisement avec 429100, docs/a-mig-34/CROISEMENT-429100-429940.md).
+# LOT D 104000–104200 : HORS 34. La correction (M1.ba-04 @835a2b2897) est à reprouver ; posée nulle part à ma connaissance
+#   (au 33 elle était « correction d'abord »).
+# CANDIDATS AU 34 RELUS HORS FILE : 402100 T21 OUI · 418300 T01 OUI · SMART 420100/420200 OUI.
+#   ⚠ 402100 (T21) × 429970 (M2, plan_woche_archivieren) : COLLISION. Les deux créent public.plan_woche_archivieren
+#   (text,text) et (text). Posées ensemble, l'appel PostgREST {p_tag} devient ambigu et ÉCHOUE (prouvé PG16 :
+#   « function … is not unique »). UN SEUL des deux entre ; décision à A.
