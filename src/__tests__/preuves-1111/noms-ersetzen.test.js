@@ -104,6 +104,20 @@ describe("noms-ersetzen", () => {
     const b64 = "q79qACGqqaGdohBBdl3znOOOA9y5RQuirin8vVXEAcGjkOC2NEUBERAREQFRzQ5pa4Ag8";
     for (const t of ["Quirinus", "Erfundmannshof", "Quirint", "xQUIRIN2", "fuerquirin", b64]) expect(ersetzen(t, p).text).toBe(t);
   });
+  it("slug : la forme minuscules AVEC espace (« prenom nom ») suit aussi", () => {
+    const p = plan(tabelleLesen(tabDatei));
+    expect(ersetzen('gleich("quirin erfundmann")', p).text).toBe('gleich("person eins")');
+  });
+  it("COLLISION : un nom fictif déjà présent avant la passe est signalé par numéro (--pruefen), sans nom", () => {
+    schreib("docs/c.md", "Person Eins existe déjà. Eins aussi.\n");
+    execFileSync("git", ["add", "-A"], { cwd: wurzel });
+    const r = lauf({ wurzel, tabelle: tabelleLesen(tabDatei), bereiche: BEREICH });
+    expect(r.kollision).toEqual({ 1: 1, 3: 1 });             // « der Inhaber » est un rôle : pas compté
+    expect(JSON.stringify(r)).not.toMatch(/Quirin|Erfundmann|Ottilie/);
+  });
+  it("sans collision, `kollision` est vide", () => {
+    expect(lauf({ wurzel, tabelle: tabelleLesen(tabDatei), bereiche: BEREICH }).kollision).toEqual({});
+  });
   it("le génitif explicite de la table gagne sur le génitif déduit", () => {
     const p = plan([{ nr: 1, von: "Ottilie", nach: "der Inhaber" }, { nr: 2, von: "Ottilies", nach: "des Inhabers" }]);
     expect(ersetzen("Ottilies Plan", p).text).toBe("des Inhabers Plan");

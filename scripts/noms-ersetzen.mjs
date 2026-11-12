@@ -34,7 +34,11 @@
 //      un nom FICTIF « Prénom Nom » d'initiales distinctes (A., B., C.…), `slug: true`, plus sa forme
 //      MAJUSCULES ; puis chaque prénom et chaque nom seuls → la moitié correspondante du nom fictif
 //      (et leurs MAJUSCULES) ;
-//   3. vérifier : `--pruefen` rend le même compte qu'avant la perte, et un second `--anwenden` rend 0.
+//      Chaque partie a AUSSI sa forme minuscules (ids « ma-xxxx », variables) → la moitié fictive en minuscules.
+//      Les noms fictifs doivent être ABSENTS du dépôt avant la passe (mot ET sous-chaîne, toute casse) :
+//      sinon deux personnes de démo deviennent une seule. `--pruefen` le contrôle (`kollision` doit être {}) ;
+//   3. vérifier : `--pruefen` rend le même compte qu'avant la perte, `kollision` = {}, et un second
+//      `--anwenden` rend 0.
 //
 //  Usage :
 //    node scripts/noms-ersetzen.mjs --tabelle <fichier hors dépôt> --pruefen  [--bereich docs/,scripts/,RAPPORT-*.md] [--wurzel .]
@@ -98,7 +102,7 @@ export function formen(e) {
     out.push([teile.join(""), ziel.join("")]);
     if (e.slug) {
       const k = teile.map((t) => t.toLowerCase()), z = ziel.map((t) => t.toLowerCase());
-      for (const sep of ["-", "_", ".", ""]) out.push([k.join(sep), z.join(sep)]);
+      for (const sep of [" ", "-", "_", ".", ""]) out.push([k.join(sep), z.join(sep)]);
     }
   }
   return out;
@@ -167,6 +171,12 @@ export function lauf({ wurzel = ".", tabelle, bereiche, schreiben = false }) {
   const p = plan(tabelle);
   const zonen = {}, je = {};
   let total = 0, geaendert = 0, gelesen = 0;
+  // COLLISION : un nom fictif (`nach` d'une seule « personne ») déjà présent AVANT la passe fondrait deux
+  // personnes en une. Compté par numéro d'entrée, en mot entier ; les rôles (« le propriétaire »…) sont exclus.
+  const fiktiv = tabelle.filter((e) => /^[\p{L}]+( [\p{L}]+)?$/u.test(e.nach) && !/propri|inhaber/i.test(e.nach));
+  const kollRe = fiktiv.length ? new RegExp(RAND_VOR + "(" + fiktiv.map((e) => esc(e.nach)).join("|") + ")" + RAND_NACH, "gu") : null;
+  const kollNr = new Map(fiktiv.map((e) => [e.nach, e.nr]));
+  const kollision = {};
   const liste = dateien(wurzel, bereiche);
   for (const f of liste) {
     const voll = path.join(wurzel, f);
@@ -174,6 +184,7 @@ export function lauf({ wurzel = ".", tabelle, bereiche, schreiben = false }) {
     try { t = fs.readFileSync(voll, "utf8"); } catch { continue; }
     if (t.includes("\u0000")) continue;   // binaire non reconnu par l'extension
     gelesen++;
+    if (kollRe && !schreiben) for (const m of t.matchAll(kollRe)) { const nr = kollNr.get(m[1]); kollision[nr] = (kollision[nr] || 0) + 1; }
     const r = ersetzen(t, p);
     if (!r.je.size) continue;
     let n = 0; for (const [nr, k] of r.je) { je[nr] = (je[nr] || 0) + k; n += k; }
@@ -181,7 +192,7 @@ export function lauf({ wurzel = ".", tabelle, bereiche, schreiben = false }) {
     const z = zoneVon(f); zonen[z] = zonen[z] || { dateien: 0, treffer: 0 }; zonen[z].dateien++; zonen[z].treffer += n;
     if (schreiben) fs.writeFileSync(voll, r.text);
   }
-  return { modus: schreiben ? "anwenden" : "pruefen", bereiche, gelesen, geschuetzt: liste.geschuetzt, dateien: geaendert, treffer: total, formen: p.formen, zonen, jeEintrag: je };
+  return { modus: schreiben ? "anwenden" : "pruefen", bereiche, gelesen, geschuetzt: liste.geschuetzt, dateien: geaendert, treffer: total, formen: p.formen, zonen, jeEintrag: je, ...(schreiben ? {} : { kollision }) };
 }
 
 function arg(name, def = null) { const i = process.argv.indexOf("--" + name); return i < 0 ? def : (process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : true); }
@@ -198,7 +209,7 @@ if (import.meta.url === "file://" + path.resolve(process.argv[1] || "")) {
     const b = arg("bereich", "docs/,scripts/,RAPPORT-*.md");
     const r = lauf({ wurzel, tabelle: tabelleLesen(absTab), bereiche: String(b).split(",").filter(Boolean), schreiben: anwenden });
     process.stdout.write(JSON.stringify(r, null, 1) + "\n");
-    process.exit(arg("streng") && r.treffer > 0 ? 1 : 0);
+    process.exit(arg("streng") && (r.treffer > 0 || Object.keys(r.kollision || {}).length) ? 1 : 0);
   } catch (e) {
     process.stderr.write("noms-ersetzen : " + (e && e.message) + "\n");
     process.exit(2);
