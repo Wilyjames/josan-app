@@ -159,7 +159,7 @@ B-POS-013-4 : un Los où des LN sont payés, mais où cette position n'en a aucu
 | B-KPI-1 | BUDGET NETTO | 138 000,00 | 130 000 + 2 000 + 40×400 = **148 000,00** | 138 000,00 | 138 000,00 |
 | B-KPI-2 | BEZAHLT NETTO (factures / 1,19) | (55 692 + 52 800)/1,19 = **91 169,75** | 113 645/1,19 = **95 500,00** | **0,00** | (70 805 + 52 361)/1,19 = **103 500,84** |
 | B-KPI-3 | REST NETTO | **46 830,25** | **52 500,00** | **138 000,00** | **34 499,16** |
-| B-KPI-4 | % REST | **33,94 %** | **35,47 %** | **100,00 %** | **24,9994 %** |
+| B-KPI-4 | % REST | **33,93 %** | **35,47 %** | **100,00 %** | **24,9994 %** |
 | B-KPI-5 | BUDGET-STATUS | **Achtung** | **Achtung** | **OK** | **Alarm – NT beantragen** (juste sous 25 %) |
 | B-KPI-6 | LN BEZAHLT | 2 | 1 | 0 | 2 |
 | B-KPI-7 | RE OFFEN NETTO | 15 470/1,19 = **13 000,00** | 0,00 | (10 710 + 238)/1,19 = **9 200,00** | 0,00 |
@@ -170,7 +170,7 @@ B-POS-013-4 : un Los où des LN sont payés, mais où cette position n'en a aucu
 | B-KPI-12 | LETZTER BEZ. LN | 31.05.2026 | 20.01.2026 | **0** | **30.11.2026** (dates de paiement) |
 | B-KPI-13 | MONATE AB START | 4,9281 | **1** (clamp) | **0** | 10,9405 |
 | B-KPI-14 | RE OFFEN (ANZ.) | 1 | 0 | 2 | 0 |
-| B-KPI-15 | Barre █ (round(clamp(%Rest) × 86)) | round(29,19) = **29** | round(30,51) = **31** | **86** | round(21,50) = **21** |
+| B-KPI-15 | Barre █ (round(clamp(%Rest) × 86)) | round(29,18) = **29** | round(30,51) = **31** | **86** | round(21,4995) = **21** (sous 21,5) |
 | B-KPI-16 | Texte C8 | « 46.830 € von 138.000 € netto » | « 52.500 € von 148.000 € netto » | « 138.000 € von 138.000 € netto » | « 34.499 € von 138.000 € netto » |
 
 Ligne **SUMME** des positions, calculée sur les quantités et non sur les factures :
@@ -279,7 +279,7 @@ Décision M1 (12.11, 09:00Z) : quand n = 0, « +n weitere » n'est **pas** affic
 | B-NTA-010-T1 | NACHTRAG NETTO | **83 280,00** |
 | B-NTA-010-T2 | MwSt 19 % | **15 823,20** |
 | B-NTA-010-T3 | NACHTRAG BRUTTO | **99 103,20** |
-| B-NTA-010-K1 | Budget bisher / Rest / % / Status (M8 à M11) | 138 000,00 / 46 830,25 / 33,94 % / Achtung |
+| B-NTA-010-K1 | Budget bisher / Rest / % / Status (M8 à M11) | 138 000,00 / 46 830,25 / 33,93 % / Achtung |
 | B-NTA-010-K2 | Budget neu (mit NT) netto (M12) | 138 000 + 83 280 = **221 280,00** |
 | B-NTA-010-S1 | saisie K : P1 = 300 (surcharge) | L(P1) = 300, NETTO = 15 000 + 36 480 + 5 800 = **57 280,00** |
 | B-NTA-013 | Los 013 | P2 : max(600, 0) = 600 → 24 000 · P3 : max(25, 10) = 25 → 2 500 · NETTO **26 500,00** · brutto **31 535,00** |
@@ -322,8 +322,8 @@ B-REG-E2 : R5 Genehmigt sans Menge genehmigt : la cellule Menge genehmigt est **
 | B-MON-1 | 01 à 03.2026 | 0 | 138 000,00 | 100,0 % | 34 500,00 |
 | B-MON-2 | 04.2026 | 55 692/1,19 = **46 800,00** | **91 200,00** | 66,09 % | 34 500,00 |
 | B-MON-3 | 05.2026 | 0 | 91 200,00 | 66,09 % | 34 500,00 |
-| B-MON-4 | 06.2026 | 52 800/1,19 = **44 369,75** | **46 830,25** | 33,94 % | 34 500,00 |
-| B-MON-5 | 07.2026 à 01.2027 (13 mois : 01.2026 à 01.2027) | 0 | 46 830,25 | 33,94 % | 34 500,00 |
+| B-MON-4 | 06.2026 | 52 800/1,19 = **44 369,75** | **46 830,25** | 33,93 % | 34 500,00 |
+| B-MON-5 | 07.2026 à 01.2027 (13 mois : 01.2026 à 01.2027) | 0 | 46 830,25 | 33,93 % | 34 500,00 |
 
 Le paiement de RE-010-1 tombe en avril (15.04), et non en mars, mois du LN-Datum : la courbe suit la **date de paiement**.
 
