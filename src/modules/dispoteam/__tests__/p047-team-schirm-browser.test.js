@@ -88,6 +88,14 @@ async function teamOeffnen(page) {
   await page.locator("nav :text-is('Kommunikation'):visible").first().click();
   await page.waitForTimeout(1200);
   await page.locator(":text-is('Team'):visible").first().click();
+  //  RÉÉCRITURE DÉCLARÉE (M1.ba-02, 12.11) : depuis le hotfix 88504a86bd (ordre de Wilfrid, 11.11),
+  //  CHAQUE ouverture de Team au bureau replie la barre de rubriques (kommAnsicht.js kopfZuStart ;
+  //  kommRahmen.css §46 masque #rail quand data-kopf="zu"). Le parcours fait donc ce que fait
+  //  l'homme : il la rouvre avec « Bereiche einblenden », puis continue. Aucune assertion ne change.
+  await page.waitForSelector('#app[data-kopf]', { state: "attached", timeout: 30000 });
+  if (await page.locator('#app[data-kopf="zu"]').count()) {
+    await page.locator('button[aria-controls="rail km-kopf"][aria-expanded="false"]:visible').first().click();
+  }
   await page.waitForSelector('[data-anker="team.rail.chats"]', { timeout: 30000 });
   await page.waitForTimeout(2000);
 }
