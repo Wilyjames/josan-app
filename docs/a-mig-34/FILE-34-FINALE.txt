@@ -1,0 +1,29 @@
+# FILE-34 FINALE — figée par A.chef-train : a/train34-1112 @8b9df83d49 (les 28 fichiers y sont identiques octet pour octet, contrôlé 10:13Z). Ordre de pose = ordre ci-dessous (= numérique). Colonnes : n | fichier | md5 | branche d'origine @hash
+00a | 20261111104000_lot_d_feld_merge_kern.sql | aa7312bd4da6c8797bbc93ff0f8462e6 | m1/ba-04-lot-d-1112 @5b2d23f266
+00b | 20261111104100_lot_d_feld_merge_regeln.sql | 373aad96b489be7c8373fbfc0d5304bf | m1/ba-04-lot-d-1112 @5b2d23f266
+00c | 20261111104200_lot_d_feld_merge_waechter_neutral.sql | d25ba0e92ae5ad779b98c9a5bd51d771 | m1/ba-04-lot-d-1112 @5b2d23f266
+01 | 20261111429000_m2_app_state_key_unveraenderlich.sql | 38581123a594d4a03bb663a82aaaaa11 | m2/zero-aus-01-key-1111 @5a567866c6
+02 | 20261111429100_s2_vorschuss_nicht_selbst.sql | 3e2c497d8885c67b7bd3923d5c7d178b | m2/zero-s2-vorschuss-1111 @0b96553d61
+03 | 20261111429200_m2_mitarbeiter_delete_zu_schalter.sql | 2ff14cec7baace11c6f3c58b67bd5eef | m2/zero-av-01-mitarbeiter-1111 @75910319af
+04 | 20261111429300_m2_material_ma_bewegungen_eng.sql | 183ba12d4ca3b7acf8b02cbe95a40ddc | m2/zero-a7-leer-1111 @fe707645f0 (même fichier sur m2/zero-material-ma-1111)
+05 | 20261111429320_m2_material_rueckgabe_ganze_stueck.sql | 3d397be6462e21f7ba557390b79d5113 | m2/zero-a7-leer-1111 @fe707645f0
+06 | 20261111429400_m2_kraftstoff_beleg_geldfelder_fest.sql | 64773159a90c55fc52fdc1f7e4933002 | m2/zero-flotte-1111 @5e27fe2b12
+07 | 20261111429410_m2_kraftstoff_ma_doppel_lesen.sql | 6eb045e7602fb102888fbba03a08da8a | m2/zero-flotte-1111 @5e27fe2b12
+08 | 20261111429420_m2_fuhrpark_rf2_archiv.sql | 678dec44a9692e154dc2a445dc019101 | m2/zero-flotte-1111 @5e27fe2b12
+09 | 20261111429430_m2_lohnabzug_folgemonat_buchen.sql | 1b49d9229714f4e65be56594003f795f | m2/zero-flotte-1111 @5e27fe2b12
+10 | 20261111429440_m2_postfach_doppel_teilrecht.sql | 763c04b0fb30ded09ac969d224a26b29 | m2/zero-flotte-1111 @5e27fe2b12
+11 | 20261111429500_aus06_lesbar_ohne_else.sql | 3bdf32687b85326712b40b6532a36399 | m2/zero-aus-06-08-1111 @474a9ea73d
+12 | 20261111429520_aus08_werksreset_nur_sonderrecht.sql | 4f3071b743d34b846b14bff15ffd8758 | m2/zero-aus-06-08-1111 @474a9ea73d
+13 | 20261111429530_l28_lohn_ma_uuid_eindeutig.sql | 064e31ba1ebafc333a35ec1f5a9c8f89 | m2/zero-l28-lohn-ma-uuid-1111 @6c81bd6d46
+14 | 20261111429700_ad5_bestaetigung_stellvertretend.sql | e8cb75735c8a5599f2b744792acc3892 | m2/zero-ad5-stellvertretend-1111 @bbb76e1ac8
+15 | 20261111429810_m2_lohn_monat_nachweis_garde_schalter.sql | a9fbdb7cecc84b9b1c8e576a89f0c664 | m2/zero-mois-clos-1111 @a2fd8ef4bf
+16 | 20261111429820_m2_lohn_monat_azk_buero_sonderfall_garde_schalter.sql | a55f2aa709c79551e0bb52e1271192c5 | m2/zero-mois-clos-1111 @a2fd8ef4bf
+17 | 20261111429840_tausch_nur_entscheider.sql | d38bdaffd8424f04d5ce9c164644a3f4 | m2/zero-tausch-1111 @363f3fca20
+18 | 20261111429850_e8_antraege_form_check.sql | e17925d350ee26613e22a3ed7c8888eb | m2/zero-e8-antraege-check-1111 @1036b9d340
+19 | 20261111429942_monatsabschluss_oeffnen_garde.sql | 245fe447d512cdc46ef834647ce39104 | m2/zero-abschluss-oeffnen-1111 @c5e15d9126
+20 | 20261111429944_lohnmonat_geschlossen_schluessel_zuerst.sql | 006942be3d2b231a04e2bb977e5dacaa | m2/zero-lohnmonat-geschlossen-1111 @c1656db9cb
+21 | 20261111431000_team_buendel_lesen.sql | af19927224e1282ac60c3bf55f8c2f03 | m3/perf-team-1111 @5d85b82050
+22 | 20261112402100_t21_plan_woche_archivieren.sql | ca2bcf66d0301347caa32055af0d3407 | a/t21-1112 @bb44c47b56
+23 | 20261112402110_t37_arbzg_streng.sql | 92330e42308b71687a8a2347e753e72f | a/t37-1112 @146762e693
+24 | 20261112402130_t44_notify_auto_taeglich.sql | 651e05698e15bf1bcb89f94473e27a92 | a/t44-1112 @3bf7bc285b
+25 | 20261112418401_material_verlust_nachtraeglich.sql | 426efbb6edf3ae2657bdf33c69268501 | m1/ba-05-mat-verlust-1112 @5f180ef696
