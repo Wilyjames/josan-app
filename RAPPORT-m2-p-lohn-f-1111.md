@@ -94,3 +94,8 @@ Fusionnée dans la branche (merge 0635f577af, sans rebase). `git diff --name-onl
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 0, bancs cassés : 0.
 - `lohn-f-01-detailzeile-cent.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed | 1 passed (4)
 - `lohn-f-02-fg-kaskade-recht.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 2 passed (3)
+
+## Rejeu au TRAIN 33 EN PROD + interrupteurs EXACTS (26/26) — interrupteurs EIN au banc : dossier A.schalter exact (SCHALTER_SQL) (@8ccb1e3112) — par le chef M2.chef-profils, 04:31Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 0, verts : 2, bancs cassés : 0.
+- `lohn-f-01-detailzeile-cent.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 4 passed (4)
+- `lohn-f-02-fg-kaskade-recht.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 3 passed (3)
