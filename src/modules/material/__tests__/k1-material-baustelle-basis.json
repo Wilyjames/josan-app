@@ -1,5 +1,5 @@
 {
- "quelle": "ext/train-r363.3m 0f1b13f0c — Object.keys(materialRepository) und darfSchreiben(\"material\", rolle), vor feat/material-baustelle-navigation abgelesen ; 10.11.2026 Mietmaterial : + mieteArchivieren, mieteRueckgabeBestaetigen, mieteRueckgabeZuruecknehmen, mieteSpeichern, mieteWiederherstellen (neue Türen, Tiroir state:material.miete, gleiche Garde torWache(\"material\") und darfSchreiben(\"material\") im Körper — die Rechte-Liste darunter bleibt unverändert) ; 11.11.2026 décision Mietmaterial (bus …M1-A-sisj) : + mieteKautionSetzen (même tiroir, même garde torWache(\"material\") et darfSchreiben(\"material\"), en plus mieteGeldSicht — la Rechte-Liste darunter bleibt unverändert)",
+ "quelle": "ext/train-r363.3m 0f1b13f0c — Object.keys(materialRepository) und darfSchreiben(\"material\", rolle), vor feat/material-baustelle-navigation abgelesen ; 10.11.2026 Mietmaterial : + mieteArchivieren, mieteRueckgabeBestaetigen, mieteRueckgabeZuruecknehmen, mieteSpeichern, mieteWiederherstellen (neue Türen, Tiroir state:material.miete, gleiche Garde torWache(\"material\") und darfSchreiben(\"material\") im Körper — die Rechte-Liste darunter bleibt unverändert) ; 11.11.2026 décision Mietmaterial (bus …M1-A-sisj) : + mieteKautionSetzen (même tiroir, même garde torWache(\"material\") et darfSchreiben(\"material\"), en plus mieteGeldSicht — la Rechte-Liste darunter bleibt unverändert) ; 12.11.2026 H-MAT-VERLUST (hotfix du propriétaire, M1.ba-05) : + verlustFeststellen, verlustNachtraeglichStornieren (tiroir state:material.verlusteNachtraeglich, interrupteur material:verlust_nachtraeglich AUS, darfSchreiben(\"material\") dans le corps — la Rechte-Liste darunter bleibt unverändert)",
  "tueren": [
   "annahmeKorrigieren",
   "ausgabeStornieren",
@@ -34,6 +34,8 @@
   "verbrauchZuruecknehmen",
   "verbrauchsartSetzen",
   "verlustBuchen",
+  "verlustFeststellen",
+  "verlustNachtraeglichStornieren",
   "vorschlagEntscheiden"
  ],
  "rechte": [
