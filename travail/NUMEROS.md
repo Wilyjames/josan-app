@@ -24,6 +24,7 @@
 | 20261112431140 | M2.reste-partiel (p046 serveur) | pruefung_nach_aenderung — inscrit par M2 |
 | 20261112431150 | M2.reste-non-fait (523 ①) | kraftstoff wochenarchiv (remplace le provisoire 421500) — inscrit par M2 |
 | 20261112431160 | M2.t-serveur (b1 ⑥) | index des cellules de plan (remplace le provisoire 429980) — inscrit par M2 |
+| 20261112431170 | M2.chef-serveur-2 (extension 402100) | plan_woche_schreiben refuse une semaine archivée — proposé à A.chef-lib, inscrit par M2 |
 | 20261112418440 | M1.ba-12 | T11 garde chat après la fin |
 | 20261112418450 | M1.ba-02 | T06 Urlaub accordé : raccourcir/annuler (garde trg_15v, AUS abwesenheit:aenderung_nach_genehmigung) |
 | 20261112418460 | M1.ba-04 | T01 Arbeitsunfall (remplace 20261111418300, jamais attribué) |
