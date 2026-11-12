@@ -30,7 +30,7 @@ Branche `a/t18-1112`, depuis `origin/coord/train-ecrans-5` @bcf6e6d236.
   ④ aller-retour : base peuplée (>20 tables, 3 lignes chacune) → paquet → chiffré (aucun texte en clair)
   → déchiffré → base vide des mêmes migrations → restauration → mêmes comptes et mêmes md5 sur TOUTES les tables.
   ⑤ chiffré touché / mauvaise clé / clé absente / empreinte fausse → refus, base cible inchangée.
-- `src/__tests__/w4/migrationen-versionen-eindeutig.test.js` : vert. eslint scripts/sicherung + banc : propre.
+- 12 gardes qui lisent toutes les migrations (dont w4/migrationen-versionen-eindeutig) : 12 fichiers, 273 tests verts. eslint scripts/sicherung + banc : propre.
 
 ## Risques / points ouverts
 - Archiver ne réduit pas la base : chaque photo copie betrieb/gemischt. A mesure la taille au staging (§5).
