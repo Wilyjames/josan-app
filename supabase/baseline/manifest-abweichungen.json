@@ -469,6 +469,20 @@
       "trigger:audit_kette.trg_00_audit_kette_kein_truncate",
       "trigger:audit_kette.trg_00_audit_kette_unveraenderlich",
       "trigger:event_log.trg_98_audit_kette"
+    ],
+    "20261112431300": [
+      "spalte:baustellen_fotos.deleted_at",
+      "spalte:buero_zeiten.deleted_at",
+      "spalte:datencenter_dokument_overlay.deleted_at",
+      "spalte:fahrgemeinschaft_fahrten.deleted_at"
+    ],
+    "20261112431310": [
+      "funktion:wiederherstellung_pruefen(p_sicherung_id uuid)",
+      "funktion:wiederherstellung_tabellen(p_sicherung_id uuid)",
+      "funktion:wiederherstellung_tabellen(p_sicherung_id uuid, p_bestaetigt boolean)",
+      "koerper:wiederherstellung_pruefen(p_sicherung_id uuid)",
+      "koerper:wiederherstellung_tabellen(p_sicherung_id uuid)",
+      "koerper:wiederherstellung_tabellen(p_sicherung_id uuid, p_bestaetigt boolean)"
     ]
   },
   "jamais": {
