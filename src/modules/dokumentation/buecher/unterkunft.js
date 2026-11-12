@@ -37,6 +37,14 @@ function tageDer(spanne) {
   while (t <= spanne.bis && schutz++ < TAGE_MAX) { out.push(t); t = tagPlus(t, 1); }
   return out;
 }
+// aup-uk-03 (M2 unterkunft-projekte, routé par M1.ba-06 ; pris par M1.ba-04, 12.11.2026) : le Soll d'un mois se lit au
+// PRORATA des jours de ce mois qui tombent dans la période (même règle que unterkunft/buchhaltung.js:69-71).
+// Avant : une semaine comptait le loyer du mois entier, et « Kosten je Kopf und Nacht » sortait ×4.
+function monatsQuote(monat, tage) {
+  const j = Number(monat.slice(0, 4)), mo = Number(monat.slice(5, 7));
+  const imMonat = new Date(Date.UTC(j, mo, 0)).getUTCDate();
+  return imMonat ? tage.filter((t) => t.slice(0, 7) === monat).length / imMonat : 0;
+}
 /** Le plafond a-t-il coupé le balayage ? (S114-5) */
 const tageGekappt = (spanne, tage) => tage.length >= TAGE_MAX && tage[tage.length - 1] < spanne.bis;
 
@@ -88,7 +96,7 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
     const koepfeAmEnde = koepfe.length ? koepfe[Math.min(koepfe.length - 1, Math.max(0, tage.indexOf(stichtag) >= 0 ? tage.indexOf(stichtag) : koepfe.length - 1))] : 0;
     koepfeEnde += koepfeAmEnde;
     let kostenU = 0;
-    for (const m of monateDer(spanne)) { try { kostenU += Number(monatsKostenAm(u, vertraege, new Date(m + "-15T12:00:00"))) || 0; } catch { /* kein Vertrag */ } }
+    for (const m of monateDer(spanne)) { try { kostenU += (Number(monatsKostenAm(u, vertraege, new Date(m + "-15T12:00:00"))) || 0) * monatsQuote(m, tage); } catch { /* kein Vertrag */ } }   // aup-uk-03 : la part du mois qui tombe dans la période
     kostenSoll += kostenU;
     const bezahltU = summe(zahl, (z) => z.betrag) + summe(plan.filter((z) => /bezahlt/i.test(String(z.status)) || z.betragIst > 0), (z) => z.betragIst != null ? z.betragIst : z.betrag);
     bezahlt += bezahltU;
