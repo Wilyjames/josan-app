@@ -174,3 +174,8 @@ Aucune fenêtre vivante dans le compte M3 côté chef-perf. Reste : la ligne de 
 - Script : docs/m3-perf-mesure-1111/outils/base34.sh. 3 passes × 3 profils × 5 écrans, sous lanceur-piège. Chaque JSON est poussé au fil de l'eau dans docs/m3-perf-mesure-1111/base34-ed6b4c7ad0/l<passe>/.
 - Course d'essai (Dispo, Wochenplan) : verte, tentatives sortantes 0.
 - Pour reprendre : relancer base34.sh depuis la passe/case manquante. Ensuite, tableau des médianes avec outils/tab2.mjs (adapter les chemins) et publication à M3 (avant = la prod).
+
+### 08:22Z — LIGNE DE BASE EN PAUSE (règle durcie A …dw0m)
+- 8 des 15 cases de la passe 1 sont faites et poussées (base34-ed6b4c7ad0/l1). Toutes sous vitest, garde, env -u et piège : tentatives sortantes 0, chrome 0.
+- Mise en PAUSE à 08:21Z : bank.mjs sert un BUILD LOCAL (clés bidon, refusé s'il porte un hôte réel) sur 127.0.0.1 ; ce n'est pas un vite de dev. J'attends l'accord de M3 sur cette forme. Rien ne tourne ; le dist est effacé.
+- Pour reprendre : base34.sh en sautant les 8 cases faites (l1 : Dispo ×5, Büro team/stamm/material).
