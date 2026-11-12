@@ -187,3 +187,85 @@ Le vert d'avant la garde ne valait que sous réserve de cette sentinelle ; il es
 Aucun `:has` ajouté. Aucune classe neuve (`design.klassen-existieren` reste vert sans retouche).
 `dist/` supprimé après chaque reprise de session (le hook de démarrage le recrée) et après le build.
 Pas de PR, pas de force-push, pas de `git stash`, rien sur `main`.
+
+---
+
+## 12. Reprise par audit-dispo (12.11, 09:0xZ)
+
+Wagon repris sur ordre de M3 après l'arrêt d'audit-gf. Branche `m3/css-navfaden-1112`, worktree neuf,
+**merge** du dernier commit de gf (`43ea972712`), jamais de rebase, jamais de force-push.
+
+### Ce que j'ai fait, et pourquoi
+
+**1. `git mv` vers `navfaden-cibles-browser.test.js`.** Le banc lance Chromium ; il doit tomber sous le motif
+`*-browser` pour ne plus pouvoir partir dans une suite ordinaire. C'est la cause directe de l'arrêt de gf.
+
+**2. La quatrième classe — le seul vrai trou du banc.** Mesuré, pas supposé (diagnostic jetable, supprimé
+depuis) : à **360 et 412 px**, `.nav-faden-liste` passe en `display:none` et la commande du fil devient
+`button.nav-faden-zurueck` (« ‹ <parent> », **150×44**). Le banc ne regardait que trois classes : **au
+téléphone, il ne mesurait aucune cible de fil d'Ariane**. Elle est conforme — 44 px hérités de `styles.js`,
+`@media (max-width:820px)` — mais personne ne le vérifiait, et une régression y serait passée sans bruit.
+La couverture demande maintenant l'étoile et le lien à toutes les largeurs, puis **exactement une** des deux
+commandes de fil : ni zéro (le vert vide), ni deux (un double fil d'Ariane serait un défaut aussi).
+
+**3. Fusion des deux gardes.** gf avait posé la sienne de son côté. Chaque version avait ce qui manquait à
+l'autre, les deux sont gardées : de gf, le marqueur **revérifié à chaque largeur** — mon contrôle unique à
+l'ouverture ne verrait pas une feuille perdue après un re-rendu ; de moi, la quatrième classe, là où gf
+écrivait « si largeur ≥ 768, exiger `.nav-faden-teil` », ce qui laissait le téléphone sans surveillance.
+
+**4. Le relevé s'écrit aussi dans un fichier** (`W8_RELEVE`). Vitest avale la console d'un test **vert** : la
+table du banc n'était lisible qu'en cas d'échec, c'est-à-dire jamais au moment où on en a besoin.
+
+### ROUGE prouvé, pas supposé
+
+Banc relancé avec la feuille **réduite à son seul marqueur**, correctif retiré : **2 tests échouent**
+(souris, les deux thèmes), 7 cibles sous 24 px chacune — et les **deux tests « doigt » restent verts**, ce qui
+vérifie par l'absurde que le tactile était déjà à 44 px et qu'il n'y avait rien à y toucher. Feuille restaurée
+dans la même commande.
+
+### Codes nus
+
+| | |
+|---|---|
+| banc, correctif retiré | `Tests 2 failed \| 4 passed (6)` · `tentatives sortantes : 0` |
+| banc, après fusion | `Test Files 1 passed (1)` · `Tests 6 passed (6)` · `tentatives sortantes : 0` |
+| lecteurs sans navigateur | `Test Files 49 passed (49)` · `Tests 596 passed (596)` · code 0 |
+| `npm run build` | code **0** · `ls dist/assets \| wc -l` → **135** · `dist/` supprimé après |
+| `eslint` (banc + `NavFaden.jsx`) | code **0** |
+| `merge-tree` sur `origin/coord/train-ecrans-5` | code 0, **0 conflit** |
+| `wc -l` | `src/legacy/App.jsx` 22 520 · `src/styles.js` 21 440 · `src/lib/roles.js` 1 901 — **aucun des trois touché** |
+
+### Comment les lecteurs ont été lancés
+
+**Liste explicite de 49 fichiers**, jamais un filtre par sous-chaîne — c'est le filtre qui a fait tomber gf.
+Et la liste est **vérifiée avant d'être lancée** : aucun de ces fichiers n'importe `playwright` ou `chromium`,
+aucun ne porte `-browser` dans son nom. Nommer les fichiers protège de l'erreur de gf ; relire leur contenu
+protège d'un fichier qui lancerait un navigateur sans l'annoncer dans son nom.
+
+Le banc navigateur, lui, part seul, en liste d'un seul fichier, sous `lanceur-sur.sh`, dans un arbre portant
+la garde `@6dfaaf9adb`, avec `rm -rf "${R:?}/dist" && test ! -e dist` **dans la même commande** :
+
+```
+rm -rf "${R:?}/dist" && test ! -e dist && PIEGE_LOG=… W8_RELEVE=… \
+  scripts/m3-css/lanceur-sur.sh npx vitest run --project baenke \
+  src/__tests__/css-navfaden-1112/navfaden-cibles-browser.test.js
+```
+
+### Table de mesures (thème clair, hauteur la plus petite par classe)
+
+```
+  souris  360px  .nav-faden-teil=—   .nav-faden-stern=44  .nav-faden-link=44  .nav-faden-zurueck=44  | fil 55
+  souris  412px  .nav-faden-teil=—   .nav-faden-stern=44  .nav-faden-link=44  .nav-faden-zurueck=44  | fil 55
+  souris  768px  .nav-faden-teil=44  .nav-faden-stern=44  .nav-faden-link=44  .nav-faden-zurueck=—   | fil 55
+  souris 1180px  .nav-faden-teil=24  .nav-faden-stern=24  .nav-faden-link=24  .nav-faden-zurueck=—   | fil 35
+  souris 1280px  .nav-faden-teil=24  .nav-faden-stern=24  .nav-faden-link=24  .nav-faden-zurueck=—   | fil 35
+  souris 1920px  .nav-faden-teil=24  .nav-faden-stern=57  .nav-faden-link=57  .nav-faden-zurueck=—   | fil 0
+  doigt   360px  .nav-faden-teil=—   .nav-faden-stern=44  .nav-faden-link=44  .nav-faden-zurueck=44  | fil 55
+  doigt   768px  .nav-faden-teil=44  .nav-faden-stern=44  .nav-faden-link=44  .nav-faden-zurueck=—   | fil 55
+  doigt  1180px  .nav-faden-teil=44  .nav-faden-stern=44  .nav-faden-link=44  .nav-faden-zurueck=—   | fil 55
+```
+
+**Avant → après, à la souris** : `.nav-faden-teil` 17,8 → **24** px · `.nav-faden-stern` 17,8 → **24** px ·
+`.nav-faden-link` 17,8 → **24** px, aux largeurs 1180 et 1280. Le fil passe de 29 à **35 px** à ces deux
+largeurs : **+6 px**, comme annoncé. Au doigt, rien ne bouge : 44 px partout, et le fil reste à 55 px au
+téléphone — le garde-fou `4b2283d362` tient, rien ne sort de l'écran.
