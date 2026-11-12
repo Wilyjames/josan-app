@@ -223,8 +223,10 @@ Fait :
 - pilote de modales et `lister.mjs` écrits, relus, puis RECÂBLÉS sur l'abri commun `abri.mjs`
   (@71a27ead9a) : plus aucune garde recopiée à la main, `pruefe(server)` après `listen()`,
   `await abriter(ctx, fremd)` avant `newPage` ;
-- outils partagés repris dans le worktree à la tête @d9c838bf1a (`abri.mjs`, `sonde.mjs`, `foto.mjs`,
+- outils partagés repris dans le worktree à la tête @647bc3367a (`abri.mjs`, `sonde.mjs`, `foto.mjs`,
   `explore.mjs`, `messen.js`, `audit-json.mjs`) : abri commun ; clef stable d'onglet, compteurs zaehler/sup, libellés en double numérotés, repli par rang ;
+  `audit-json` ne compte plus comme définie une `var(--x)` qui ne l'est que dans un test, et lit la
+  tête et les sources dans l'arbre MESURÉ via `--racine` ;
 - script de masquage écrit (§ 8) ; liste des 67 écrans et des 12 voiles établie depuis le code ;
 - repli par rang prêt à greffer sur la clef stable de M3.audit-dispo (§ 6, diff) ;
 - onglets internes relevés sur les 47 écrans déjà balayés (§ 5).
@@ -240,7 +242,11 @@ repartira de zéro au feu vert, sur le même `.jsonl` (la dernière mesure d'une
    en dernière ;
 2. rejouer par `--views` les cases en erreur, sonde corrigée (§ 6), jusqu'à 0 erreur et 0 manquante ;
 3. passer le pilote de modales : `--decouvrir`, puis `--mesurer` sur les 12 voiles du § 5 ;
-4. `audit-json.mjs admin docs/audit-css-1111/admin.json <jsonl>` ;
+4. `audit-json.mjs --racine <worktree d'audit> admin docs/audit-css-1111/admin.json <jsonl>` —
+   le `--racine` est indispensable ici : la sortie s'écrit depuis mon clone, sur ma branche
+   @8ccb1e3112, alors que la mesure porte sur l'arbre fusionné `0b8175ce32 + PATCH-App.jsx` ; sans
+   lui, la tête inscrite dans le JSON et les sources lues pour le porteur et pour les `var(--x)`
+   seraient celles d'un arbre NON mesuré ;
 5. masquer (§ 8), vérifier par `grep`, écrire `admin-RESUME.md`, vérifier à l'œil les 10 défauts les
    plus répandus (photo), marquer les faux positifs ;
 6. RENDU au chef.
