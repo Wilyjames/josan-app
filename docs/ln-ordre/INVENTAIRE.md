@@ -95,9 +95,26 @@ Bloc « RECHNUNG ZUORDNEN » si `darfSchreiben` (RA:198-340) : 1 liste + 3 modes
 
 ---
 
-## D. LN-Dossier, LNW, Sakra (à compléter)
+## D. LN-Dossier, LNW, côté Mitarbeiter / Sakra
 
-_(rapport de lecture en attente)_
+Autres composants de src/modules/ln/components (lignes) : ErloesSchirm 136, IstNachAblageHinweis 37, KorrekturGrundFeld 58, LnEinreichungen 33, LnKopf 52, LnNachweisListe 126, LnPlanLuecken 35, LnPruefDialog 97, LnPruefPanel 206, LnZentrale 152, NachtraegeAbrechenbar 61, PflichtOffen 104, SakraKanal 220.
+
+| Composant | Monté | Contenu chiffré | Droit |
+|---|---|---|---|
+| **LnBereiche** | LMV:1206 | 5 cartes (lnBereiche.js:44-60), pastilles `bereichZahlen` (lnBereiche.js:85-87) ; « vorbereitung » et « archiv » **toujours 0** ; les onglets ne sont que dans le tooltip (LnBereiche.jsx:18) | — |
+| **LnDossier** (579 l.) | App:14813 via onglet `dossier` | filtres « Alle » + 8 statuts (dossier.js:80-110) ; file à gauche (279-320) ; dossier à droite en **7 blocs** (330-538) dont grille de 8 champs, checklist, pièces, versions, lecteur 3 zooms, décision « Phase » ; **~17 boutons** + 1 par pièce | `darfSchreiben("ln", …)` App:14826 ; décision bloquée tant que toutes les pièces ne sont pas ouvertes (LnDossier.jsx:77) |
+| **LnwTab** (517 l.) | LMV:1269-1291 | liste Baustelle (399-410), guide 4 étapes (421-425), Akte (461-467), puis LnwVorbereitung + ErfahrungAbschnitt (510-515) | `darfSchreiben("dateien", drole)` **sans surcharges** (LMV:1283) ; `kannSenden = darfBereich("dokument-senden")` (LnwTab.jsx:110) |
+| **LnwVorbereitung** (527 l.) | dans LnwTab | en-tête Vorlage, Empfänger, Periodizität ; 1 carte par période avec chip, « nachziehen », PflichtOffen, « Vorbereitung anlegen / Öffnen / An den Sakra senden » (501-513) | « senden » n'apparaît que si `darfSchreiben` (509) → le droit `dokument-senden` ne sert à rien à l'écran |
+| **LnwBearbeiten** (315 l.) | src/modules/dateien/components/DokumentAnsicht.jsx (DKA):1319-1323 derrière « ✎ Bearbeiten » (DKA:1083) | champs + ↺ par champ/cellule ; « Änderungen speichern / Verwerfen / Schließen » (290-308) | DKA:585-588 |
+| **SakraLnBereich** (281 l.) — côté Mitarbeiter | App:21500-21502, bouton « ⭐ Leistungsnachweise » si `istLnPflichtig` (App:21481, 21511) | bilan (157-162), cartes par période (175), « 📤 hochladen » / « 🔄 Korrigieren & neu hochladen » / « neu hochladen » / « entfernen » (226-238), groupe « ⛔ Nicht möglich » (253), SakraKanal (275) | `nurLesen` grise tout (SakraLnBereich.jsx:96, 117, 208-238) |
+
+**Signer (Mitarbeiter)** : aucun droit de rôle ; le signataire est le destinataire de la version (`dokumentEmpfaenger`, src/modules/…/sakra-mappe.js:596-625). Chemin : cloche (zurUnterschrift.js:166) → Heute, carte « Zur Unterschrift » → « Öffnen und unterschreiben » (SakraMappe.jsx:198-202) → « ✍ In der App unterschreiben » (DKA:1058-1060) → tracé → « Unterschrift speichern » (DKA:1669) : **3 clics + tracé**. Papier : « ⭐ Leistungsnachweise » → « 📤 hochladen » → PDF : **2 clics + fichier**.
+
+**Libérer (chef)** : deux boutons, deux mots — « ✅ Bereit zur Unterschrift » (LP:669-677) et « 🔓 Zur Unterschrift freigeben » (DKA:1095-1104) — même effet (`freigeben` + `zurUnterschriftMelden`).
+
+**Préparer un LNW** : 6 à 7 clics, +3-4 pour corriger, +3 pour la libération formelle dans le Postfach (chemin complet ci-dessus, LnwTab.jsx:400-463 ; LnwVorbereitung.jsx:249-513 ; DKA:1083 ; LnwBearbeiten.jsx:290).
+
+Défauts vus : `monatGeschlossen` jamais passé à LnDossier (App:14813-14838 ; LnDossier.jsx:91, 149) ; `fristTage={null}` figé (App:14824) → « Frist » toujours « unbekannt ».
 
 ---
 
@@ -124,6 +141,11 @@ _(rapport de lecture en attente)_
 | 17 | Supprimer un fichier LN | LMV:638 · LMV:1459 | 2 |
 | 18 | Klassisch | onglet LMV:1247 · LnDossier.jsx:229 | 2 |
 | 19 | Doublon de facture (même texte) | RA:478 · BP:1389 | 2 |
+| 20 | Libérer pour signature, **2 mots** | « Bereit zur Unterschrift » LP:669 · « Zur Unterschrift freigeben » DKA:1095-1104 | 2 |
+| 21 | Cloche « signature demandée », **2 cloches du même type** | zurUnterschrift.js:161-167 (`ln-zur-unterschrift:`) · unterschriftAnfordern.js:219-225 (`ln-unterschrift:`) ; + « An den Sakra senden » sonne aussi (LnwTab.jsx:358-364) | 2-3 |
+| 22 | « Öffnen und unterschreiben » côté MA | SakraMappe.jsx:198-202 · :429-433 | 2 |
+| 23 | Listes de statuts différentes | dossier.js:61-110 (8 statuts) · LN_STATUS_META logic.js (côté Sakra) · ET 7 sections · LP filtre « Prüfung » 4 valeurs | 4 |
+| 24 | Kunde / A-Nr. / Empfänger | LnDossier.jsx:345-356 · LnwVorbereitung.jsx:269, 321-333 | 2 |
 
 ---
 
