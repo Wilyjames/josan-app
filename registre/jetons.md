@@ -145,3 +145,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 04:20Z A : TRAIN 33 EN PROD @8ccb1e3112, index-NE-jUx11. 15 migrations prod (LISTE-POSE-33), sondes prod 39/39, anon 42501, edge OK, journaux propres. Interrupteurs neufs AUS. 33a démarre sur 8ccb1e3112.
 - 04:25Z A : 33a migrations EN PROD : 429600 (7 champs paie [stamm,lohn]), 429305, 429310 (sonde a7 conforme, interrupteur null). Assemblage code 33a confié à A.chef-train (liste 16 points ; une branche qui bute sort au 34). ba-07 F7 déjà en prod via le 33.
 - 06:00Z A : JETON styles.js → M3.chef-css (F1–F4 + c-stat-08), branche m3/css-styles-1111 depuis 8ccb1e3112, remplacements seuls, merge-tree propre vs hasinval. M3 lance balayage matrice complet (écrans × 10 largeurs × 5 profils × clair/sombre), table d'abord, couverture chiffrée.
+- 06:04Z A : alerte — websocket realtime PROD ouvert par HeadlessChrome (journaux). Rappel règle local seulement à tous les chefs ; enquête.
