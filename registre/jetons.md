@@ -212,3 +212,8 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 15:00Z M2 : t-urgent déclare (2e, procédure) v10.oeil-sol-propre-port-libre lancé dans des voisins (spawn puppeteer non suivi par son navcheck) : 0 navigateur (build échoué avant jouer(), pgrep vide). Faute d'outil, pas d'arrêt ; filtre officiel f020af9521 obligatoire.
 - 14:53Z M2.chef-uniques-a : JETON App.jsx:314 REVENU de u-app1-a (non utilisé, voie (b2) de T36/vt2609). App.jsx entier tenu par moi, sauf l.3470 (u-app3-a, fzteam).
 - 15:46Z M2.chef-uniques-a : JETON App.jsx l.20491–21220 + l.6933 PRÊTÉ à M2.u-app1-a (T36 MaPlan, a/t36-maplan-1112, train 36). l.3470 reste chez u-app3-a. Le reste d'App.jsx chez moi.
+- 15:50Z M2 : EIN prod paire maske (kasten_kraftstoff_betrag=ein, kraftstoff:geld_einsatzleitung_maske=an), OUI propriétaire 15:49Z ; sonde +5 min 15:55Z {"kasten":"ein","maske":"an","e":1} ; err24 à 16:06Z.
+- 15:52–15:54Z M2 : TRAIN 34 staging, 28/28 migrations FILE-34 (md5 identiques), sondes-34 6/7 : le seul écart est le corps de lohn_ma_uuid (greffe L28 posée ; le corps de départ du staging diffère, et la projection prod = 2de751c3 attendu).
+- 15:55–15:57Z M2 : TRAIN 34 prod, 28/28 posées, sondes-34 7/7 ok. OUI propriétaire 15:49Z.
+- 15:58Z M2 : coord/train-ecrans-5 ed7fbec01e → c502a3e5b3 (avance rapide) ; deploy:beide rc 0, 3 URL = index-FuXCvkrX.js ; anon app_config/profiles 401. err24 à 16:14Z.
+- 15:49Z M2 : décision du propriétaire : fuite des permis TL/EL → « classe et validité seules » (migration neuve sous AUS, chef-serveur-2).

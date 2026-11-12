@@ -48,3 +48,4 @@
 - 14:18Z PROPRIÉTAIRE (AskUserQuestion) : plafond Vorschuss = AUCUN plafond ; le Lohnmanager décide au cas par cas. 429110 (antraege.vorschuss_plafond) est ABANDONNÉ.
 - 14:30Z PROPRIÉTAIRE (AskUserQuestion) : géocodage externe (Nominatim, Photon) — « laisse comme c'est actuellement » : aucun changement.
 - 14:30Z PROPRIÉTAIRE (AskUserQuestion) : gs0-d1 — une NOUVELLE demande Kraftstoff sans motif est REFUSÉE (motif obligatoire), message clair, sous interrupteur AUS d'abord.
+- 15:49Z propriétaire : GO pose du train 34 (OUI) ; maske prod OUI ; permis TL/EL : classe et validité seules, sans numéro ni coûts (migration neuve sous AUS, staging d'abord).
