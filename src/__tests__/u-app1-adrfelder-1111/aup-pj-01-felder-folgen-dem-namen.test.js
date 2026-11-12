@@ -8,7 +8,7 @@ import { adresseNachUmbenennen } from "../../lib/adresseUmbenennen.js";
 import { adressSchluessel } from "../../lib/baustellen-adresse.js";
 
 const z = APP.find((l) => l.includes("const umzug=setStammdaten&&darfBaustellenAdresseBearbeiten(drole)&&adresseNachUmbenennen("));
-const stueck = z.slice(z.indexOf("const umzug="), z.lastIndexOf("}};"));
+const stueck = z.slice(z.indexOf("const umzug="), z.lastIndexOf("}};") + 1);   // jusqu’à la fermeture du if(umzug){…}
 
 const FELDER = { strasse: "Teststr. 1", plz: "99999", ort: "Testort", land: "Deutschland", lat: 50.1, lon: 8.6, geprueft: "2026-11-01" };
 function umbenennen({ recht = true, weeks, sd }) {
@@ -45,7 +45,7 @@ describe("aup-pj-01 — les coordonnées vérifiées suivent le renommage", () =
     const sd = { baustellenAdr: { "Alt-Bau": "Teststr. 1, 99999 Testort" },
       baustellenAdrFelder: { "Alt-Bau": { ...FELDER }, "Neu-Bau": { ...FELDER, lat: 1, lon: 2 } } };
     const { geschrieben } = umbenennen({ weeks: EINE, sd });
-    expect(geschrieben[0].baustellenAdrFelder).toBeUndefined();   // seul le texte bouge (comme avant)
+    expect(geschrieben[0].baustellenAdrFelder).toEqual(sd.baustellenAdrFelder);   // inchangés : seul le texte bouge (comme avant)
   });
   it("pas de champs (texte seul) : seul le texte bouge, baustellenAdrFelder n'est pas écrit", () => {
     const { geschrieben } = umbenennen({ weeks: EINE, sd: { baustellenAdr: { "Alt-Bau": "Teststr. 1, 99999 Testort" } } });
