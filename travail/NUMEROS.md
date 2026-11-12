@@ -37,3 +37,5 @@
 | 20261112418470 | M1.ba-15 | T48 Bautagebuch (418440 était déjà à T11 : collision évitée) |
 
 | 20261112418510 → 418590 | M1 | NOUVELLE réserve M1 (A, 09:07Z) — à prendre dans l'ordre, à inscrire ici |
+| 20261112418510 | M1.ba-13 | T08 protocole véhicule daté après coup (remplace le provisoire 990000) |
+| 20261112418520 | M1.ba-12 | reprise propre komm-1111 : renommage MA et retours en attente (remplace 20261111418800, jamais attribué) |
