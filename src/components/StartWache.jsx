@@ -2,7 +2,7 @@
 // rendu par AuthGate reste l'élément de l'app tel quel (les bancs le lisent),
 // la garde vit à côté. La règle et son pourquoi : lib/startWache.js.
 import { useEffect, useRef } from "react";
-import { START_WACHE_MS, startWacheEntscheid, bootSichtbar, sitzungAbgelaufen, hilfeZeigen } from "../lib/startWache.js";
+import { START_WACHE_MS, startWacheEntscheid, bootSichtbar, sitzungAbgelaufen, hilfeZeigen } from "../lib/startWache.js"; import { schalterAnGemerkt } from "../data/backendFlag.js";
 
 export function useStartWache({ session = null, aktiv = false, notausgang = null, onZurAnmeldung = null, onAbmelden = null, ms = START_WACHE_MS } = {}) {
   const entschieden = useRef(null);   // le jeton pour lequel la garde a déjà tranché
@@ -14,7 +14,7 @@ export function useStartWache({ session = null, aktiv = false, notausgang = null
     let weg = null; let uhr = null; let wartetAufNetz = false;
     const amNetz = () => { wartetAufNetz = false; uhr = setTimeout(pruefen, ms); };   // FAUTE StartWache (A.l-horsligne) : le réseau revient → la même minuterie, une fois
     const pruefen = () => {
-      const r = rufe.current; const offline = typeof navigator !== "undefined" && navigator.onLine === false; const sichtbar = bootSichtbar(document);
+      const r = rufe.current; const offline = (typeof navigator !== "undefined" && navigator.onLine === false) || (!!(r.notausgang && r.notausgang.netzTot) && (() => { try { return schalterAnGemerkt("start_wache_netz_tot"); } catch { return false; } })()); const sichtbar = bootSichtbar(document);
       const urteil = startWacheEntscheid({
         bootSichtbar: sichtbar,
         durchNotausgang: !!(r.notausgang && r.notausgang.current),

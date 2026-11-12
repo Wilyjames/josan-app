@@ -629,7 +629,7 @@ export default function AuthGate() {
           // PR-off-l-03 : réseau mort mais `navigator.onLine` vrai (Wi-Fi sans Internet) — la lecture tombe SANS
           // statut HTTP (postgrest : status 0) avant l'échéance du veilleur : la mémoire de l'appareil est essayée
           // ici, comme en mode avion. Une RÉPONSE du serveur (statut ≥ 1, « kein_profil ») passe telle quelle.
-          if (erg.zustand === "fehler" && !(Number(status) > 0) && ausDemGedaechtnis() === "offline_weiter") return;
+          if (erg.zustand === "fehler" && !(Number(status) > 0) && ausDemGedaechtnis() === "offline_weiter") { notausgangRef.netzTot = true; return; }
           setLadeGrundS(erg.zustand === "fehler" ? ladeGrund(error, status) : null);
           // n°165 : le fait établi est REPORTÉ tel quel — jamais réduit à un
           // profil nul, dont l'écran ne peut plus dire s'il vient d'un refus
@@ -666,7 +666,7 @@ export default function AuthGate() {
       .catch(() => {
         fertig();
         if (cancel || durchDenNotausgang) return;
-        if (ausDemGedaechtnis() === "offline_weiter") return;   // PR-off-l-03 : un rejet (fetch coupé) est un échec de réseau
+        if (ausDemGedaechtnis() === "offline_weiter") { notausgangRef.netzTot = true; return; }   // PR-off-l-03 : un rejet (fetch coupé) est un échec de réseau
         setLadeGrundS("server"); setZustand("fehler");
         setProfile(null);
       });
