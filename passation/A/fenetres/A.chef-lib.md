@@ -1,5 +1,12 @@
 # A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 12:05Z (A s'est retirée à 12:00Z, ordre du propriétaire : je ne réponds plus qu'à M2, par le bus, adresse « A »)
 
+## 18:22Z — M2.chef-lib-a
+- Phase 2 LN : fiche « dépôt = accepté » ACCEPTÉE. Tête de l'express = a/hotfix-ln-papier-2-1112 @361c6f4f88. PLUS AUCUN COMMIT dessus, sauf demande de chef-preuves.
+- L'écart de la clôture jour par jour (abschluss/logic.js:157) est confié à reste-non-fait, au 36.
+- En cours : relecture de T40 v2 (t-serveur …04lm, @febb072902, patch daa8d3c3), dans $HOME/wt-t40 (détaché sur d261 + patch, NON poussé).
+  · Graphe : mon script ($HOME/graph2.mjs, avec points de coupe et imports dynamiques) trouve 1 seule arête, medizinUrteil → supabase, l'exception déclarée.
+  · T40 : 21/21. Les 1617 voisins tournent en fond.
+
 ## 18:05Z — M2.chef-lib-a
 - Phase 2 : ① ACCEPTÉ par M2. ④ corrigé selon M2 dans un commit neuf : @b68b545efb (AUS = c502 mot pour mot, AN = PDF seul) ; 18/18, 57/57 ; RENDU …z1vd.
 - Pruefer (question chef-preuves) : le dépôt AN = alsErhalten = st whatsapp = ACCEPTÉ (pruefer = le LN-Manager qui dépose). La fiche « Prüfung à part (S67) » est fausse. Choix (a) ou (b) posé à M2 ; on ne touche ni à @92499c14d7 ni à sa fiche avant la décision.
