@@ -205,3 +205,12 @@ M1.ba-04 a porté la même règle hors ligne dans durchfuehrung avec une fonctio
 
 ## POINT D'ARRÊT (00:50Z)
 Wagon 4 = ba-01 16 (T-02b). Ouvert ailleurs : BA01-LIB-1 « pris » par A.chef-lib (→ A.l-refus lot 7), BA01-APP-2 (A), T-02 App.jsx (A).
+
+## 17. Décision (b) du 06.11 (H3) et pointer hors ligne — demande M1 22:44Z
+La décision (b) (abschluss/monatUnlesbar.js, en tête) : « un mois qu'on n'a pas pu lire n'est pas un mois ouvert » → règle du mois clos aux gestes.
+L'express (m1/ba-01-zeit-offline-1111 @e51ed6b216) la RESPECTE pour les mois passés et pour toute lecture tombée appareil en ligne ; il ne la lève
+que pour le mois futur (jamais fermable, Q15) et pour le mois courant appareil hors ligne si la dernière valeur connue ne le dit pas clos
+(le mois courant PEUT être fermé, Q15 — d'où la condition). Bancs gardiens : P012-3 et ba01-ist-offline-laufender-monat (3 gardes).
+La Durchführung relit elle-même le Monatsabschluss (durchfuehrung/repository.js:167 korrekturKontext) : PAS couverte par mon express ;
+M1.ba-04 y a porté la même règle (m1/ba-04-chantier-2-1111 @4024c6ef8c).
+BA09-G7b = V-19 (modules faits ; reste la ligne App.jsx BA01-APP-1, signalée à A.u-app1 00:47Z).
