@@ -67,7 +67,8 @@ describe(`HOTFIX LN-PAPIER · écran 07 au téléphone (${LN_AN ? "AN" : "AUS"})
     it(`${drole} · ${gname}`, async () => {
       const { viewport, deviceScaleFactor, isMobile, hasTouch, userAgent } = g;
       const page = await W.anmelden(drole, viewport, { deviceScaleFactor, isMobile, hasTouch, userAgent });
-      const hoch = []; page.on("request", (r) => { const u = r.url(); if (/\/storage\/v1\/object/.test(u) && r.method() !== "GET") hoch.push({ m: r.method(), pfad: decodeURIComponent(u.split("/storage/v1/object/")[1] || "").slice(0, 140), typ: r.headers()["content-type"] || "" }); });
+      const fehlerLog = []; page.on("console", (m) => { if (m.type() === "error") fehlerLog.push(m.text().slice(0, 160)); }); page.on("pageerror", (e) => fehlerLog.push("pageerror " + String(e).slice(0, 160)));
+      const hoch = []; page.on("request", (r) => { const u = r.url(); if (/\/storage\/v1\//.test(u) && r.method() !== "GET") hoch.push({ m: r.method(), pfad: decodeURIComponent(u.split("/storage/v1/object/")[1] || "").slice(0, 140), typ: r.headers()["content-type"] || "" }); });
       await warten(3000);
       const zeilen = [];
       for (const ziel of ["dark", "light"]) {
@@ -75,6 +76,7 @@ describe(`HOTFIX LN-PAPIER · écran 07 au téléphone (${LN_AN ? "AN" : "AUS"})
         const s = await schirm07(page);
         const z = { thema: ziel, ...s, ...(await page.evaluate(lesen)) };
         if (ziel === "dark" && LN_AN && z.wahl.length) {
+          try {
           const sel = page.locator('[data-anker="ln.schicht.ln-art.wahl"]').first();
           const papier = (await sel.evaluate((e) => [...e.options].find((o) => /papier/i.test(o.text) || /papier/i.test(o.value)))) ? await sel.evaluate((e) => [...e.options].find((o) => /papier/i.test(o.text) || /papier/i.test(o.value)).value) : null;
           const vorher = await sel.inputValue();
@@ -85,11 +87,13 @@ describe(`HOTFIX LN-PAPIER · écran 07 au téléphone (${LN_AN ? "AN" : "AUS"})
           const fc = page.waitForEvent("filechooser", { timeout: 8000 }).catch(() => null);
           await page.locator('[data-anker="ln.schicht.ln-hochladen"]').first().tap().catch(async () => { await page.locator('[data-anker="ln.schicht.ln-hochladen"]').first().click(); });
           const chooser = await fc;
-          z.upload = { chooser: !!chooser, accept: chooser ? await chooser.element().then((e) => e.getAttribute("accept")) : null };
+          z.upload = { chooser: !!chooser, accept: chooser ? await chooser.element().getAttribute("accept") : null };
           if (chooser) { await chooser.setFiles({ name: "IMG-20261112-WA0007.png", mimeType: "image/png", buffer: foto() }); await warten(6000); }
           z.upload.hoch = hoch.slice(vorN);
           z.upload.meldung = await page.evaluate(() => [...document.querySelectorAll(".toast, [role=status], [role=alert]")].map((e) => (e.innerText || "").trim()).filter(Boolean).slice(-3));
           z.upload.liegtVor = await page.evaluate(() => /LN liegt vor/.test(document.body.innerText));
+          } catch (x) { z.gestenFehler = String(x).slice(0, 200); }
+          z.konsole = fehlerLog.slice(-5);
         }
         await page.screenshot({ path: path.join(AUS, `ln07-${drole}-${gname}-${ziel}.png`) });
         zeilen.push(z);
