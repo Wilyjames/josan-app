@@ -42,7 +42,7 @@
   text-align: left; color: var(--text);
   font: inherit;
 }
-.vb-kopf:hover { background: var(--linie-weich); }
+.vb-kopf:hover { background: var(--line-soft); }
 
 .vb-titel { font-weight: 700; flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
 
@@ -73,7 +73,7 @@
   display: flex; align-items: center; gap: 8px;
   flex-wrap: wrap;                      /* sur un téléphone, les noms passent dessous */
   padding: 6px 0;
-  border-top: 1px solid var(--linie-weich);
+  border-top: 1px solid var(--line-soft);
 }
 .vb-zeile:first-child { border-top: 0; }
 
@@ -88,7 +88,7 @@
   background: var(--card); color: var(--text);
   font: inherit; font-size:var(--fs-sm); cursor: pointer;
 }
-.vb-geh:hover { background: var(--linie-weich); }
+.vb-geh:hover { background: var(--line-soft); }
 
 /* Mesuré et vide d'un côté, non lu de l'autre : deux phrases, deux tons. */
 .vb-leer, .vb-grund {

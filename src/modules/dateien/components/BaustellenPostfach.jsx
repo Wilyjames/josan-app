@@ -1642,7 +1642,7 @@ export default function BaustellenPostfach(props) {
     return (
       <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose && onClose(); }}>
         <div className="modal gross">
-          <div className="modal-h"><span className="antrag-ic" style={{ background: "var(--akzent)", color: "var(--akzent-tinte)" }}>🗂</span>
+          <div className="modal-h"><span className="antrag-ic" style={{ background: "var(--akzent)" }}>🗂</span>
             <b>{tt("Baustellen-Postfach")}</b>
             <button className="m-x" onClick={onClose}>{tt("×")}</button></div>
           {body}
