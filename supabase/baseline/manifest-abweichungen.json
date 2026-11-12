@@ -32,6 +32,7 @@
     "20261111429305": [
       "koerper:app_state_ma_pruefen(p_regel jsonb, p_alt jsonb, p_neu jsonb, p_id text, p_name text, p_ctx jsonb)"
     ],
+    "20261112431340": ["funktion:dokumente_ketten_filter_vorher_an()", "koerper:dokumente_ketten_der_ids(p_ids text[])", "koerper:dokumente_ketten_filter_vorher_an()"],
     "20261105030100": [
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
