@@ -1,5 +1,5 @@
 {
- "sha": "9e3bf9ba7691d1e3739b2ad79e9fc5b18b7c98dcb92585ca155561757e12dae6",
+ "sha": "7aa8ecf5392853f0b7e2585b618369a893b8b990ae29686bd56813f588a5e1c3",
  "zeilen": 727,
  "aufloesung": {
   "BST_SPERRE": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx#SPERRE",
@@ -58,6 +58,7 @@
   "funktionAnzeige": "src/lib/woche.js#funktionAnzeige",
   "geplanteSchicht": "src/lib/woche.js#geplanteSchicht",
   "gleicherName": "src/lib/format.js#gleicherName",
+  "import(src/modules/notifications/push.js)": "dynamisch",
   "isAbsent": "src/lib/woche.js#isAbsent",
   "isNaN": "global",
   "isoDay": "src/lib/dates.js#isoDay",
