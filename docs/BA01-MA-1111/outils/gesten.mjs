@@ -52,7 +52,7 @@ const klickText = async (page, re, sel = "button, a, [role=button], label") => p
 const texte = (page) => page.evaluate(() => document.body.innerText);
 const toasts = (page) => page.evaluate(() => [...document.querySelectorAll(".toast, [role=status], [role=alert], .mx-toast, .tst")].map((t) => t.innerText.trim()).filter(Boolean).slice(-4));
 const bild = (page, n) => page.screenshot({ path: path.join(SORTIE, n + ".png") });
-export const ctxAll = { browser, kontext, anmelden, tab, klickText, texte, toasts, bild, log, setSchritt: (s) => { schritt = s; }, setOffline: (v) => { offline = v; }, db, APP, SORTIE };
+export const ctxAll = { browser, kontext, anmelden, tab, klickText, texte, toasts, bild, log, setSchritt: (s) => { schritt = s; }, setOffline: (v) => { offline = v; }, db, APP, SORTIE, nutzer, PASSWORT };   // nutzer + PASSWORT : un scénario peut ouvrir un compte (cas 4, premier jour)
 const gesten = String(arg("geste", "")).split(",").filter(Boolean);
 const mod = await import(path.resolve(arg("skript")));
 const res = {};

@@ -5,6 +5,7 @@
 import { KONTEN } from "/home/user/josan-app/scripts/r33/boot-bank/welt.mjs";
 import { packWeek, unpackWeek } from "/home/user/josan-app/src/lib/woche.js";
 import { kopieStempeln } from "/home/user/josan-app/src/lib/planKopie.js";
+import { wKey } from "/home/user/josan-app/src/modules/bestaetigung/logic.js";
 
 export async function dispoAendertUndSendet(c, tag, aendern, namen = ["Dorian Hellmann"]) {
   const master = KONTEN.find((k) => k.drole === "master");
@@ -17,6 +18,11 @@ export async function dispoAendertUndSendet(c, tag, aendern, namen = ["Dorian He
     const r = (await c.db.query("select public.plan_woche_schreiben($1, $2::jsonb, $3::jsonb) as r", [tag, JSON.stringify(gesendet), JSON.stringify(erst.gelesen)])).rows[0].r;
     await c.db.exec("reset role");
     await c.db.query("update public.app_state set value = $2, version = version + 1 where key = $1", ["plan:week:" + tag, JSON.stringify(gesendet)]);
+    // et le registre « envoyé à » (planSenden.js:441 setWaState → state:wa) : sans lui, une semaine future reste invisible (zellUrteil l.182)
+    const wa = (await c.db.query("select value from public.app_state where key = 'state:wa'")).rows[0];
+    const ws = wa ? (typeof wa.value === "string" ? JSON.parse(wa.value) : wa.value) || {} : {};
+    for (const n of namen) ws[wKey(tag, n)] = new Date().toISOString();
+    await c.db.query("insert into public.app_state (key, value, version) values ('state:wa', $1, 1) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1", [JSON.stringify(ws)]);
     return { ok: r.ok, code: r.code || null };
   } finally { await c.db.exec("reset role").catch(() => {}); }
 }

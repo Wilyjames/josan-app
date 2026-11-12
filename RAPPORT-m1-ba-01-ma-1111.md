@@ -227,3 +227,14 @@ Artefacts du banc (pas des fautes) : (a) `rpc/ma_status_melden` 403 « Nur für 
 
 ## POINT D'ARRÊT (01:15Z)
 Faits : cas 1, 2, 3. Reste : 4 (MA nouveau, premier jour : onboarding → première Schicht après « Plan an alle senden »), 5 (changement de téléphone / reconnexion : rien perdu, rien en double).
+
+## 19. Cas réels 4 et 5 (liste M1 00:41Z)
+| Cas | Verdict | Constat |
+|---|---|---|
+| 4. MA nouveau, premier jour (« Mia Probe », inventée, setupOk:false + compte) | **MARCHE** | 1er login : FirstLogin « Willkommen, Mia! 👋 » (Geburtstag › Notfallkontakt) → « 🚀 Los geht's! » → « Willkommen an Bord! Profil eingerichtet ✓ », setupOk écrit. Planifiée SANS envoi : rien ne s'affiche (bon). Après « Plan an alle senden » : Heute « Nächste Schicht: Mo., 07:00 · Karlsruhe Gbf », Plan KW 47 carte « offen » → « Wochenplan bestätigen » → « bestätigt ». Captures `cas4-*.png`, g15. |
+| 5. Changement de téléphone / reconnexion | **MARCHE pour les données, PARTIEL pour le message** | Téléphone A : Ist + Urlaub en ligne, puis Krankmeldung SANS réseau. Téléphone B (stockage neuf) : voit l'Ist (« Ist wird geprüft ») et l'Urlaub ; la Krank n'y est pas (elle attend sur A). A retrouve le réseau : la Krank part UNE fois ; rechargement de A : rien de rejoué (antraege : Urlaub ×1, Krank ×1 ; Ist 20:15 ×1). MAIS hors ligne A disait « Krankmeldung gesendet — gute Besserung! » (en plus de « Kein Netz ») : le MA qui change de téléphone la croit envoyée. → FAUTE BA01-APP-3 à A.u-app1 (App.jsx:19764), patch d'une ligne VÉRIFIÉ au navigateur sur copie locale non commitée (« Noch nicht gesendet — wird übertragen … » hors ligne, « Antrag gesendet » en ligne inchangé). Capture `cas5-telefon-b.png`, g16. |
+Banc : la « Plan an alle senden » du banc écrit aussi `state:wa` (registre « envoyé à », planSenden.js:441) — sans lui une semaine future reste invisible (zellUrteil l.182) ; g14 `dispoAendertUndSendet` le fait désormais.
+
+## POINT D'ARRÊT (01:20Z)
+Liste M1 00:41Z faite (cas 1-5). Ouvert chez A : BA01-APP-1 (onBrett, G7b), BA01-APP-2 (LN hors ligne), BA01-APP-3 (Krank hors ligne « gesendet »), T-02 App.jsx ; BA01-LIB-1 pris (A.l-refus lot 7).
+Au « TRAIN 33a en prod » : merge + rejeu pointer hors ligne.
