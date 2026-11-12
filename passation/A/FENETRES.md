@@ -39,3 +39,9 @@ Une fenêtre archivée ne reçoit plus de message. Son chef (A.chef-lib ou A.che
 - reste-non-fait (session_01CJuqpnodSy4ji9ZfvwjGXv) : abschluss-ln-box m2/abschluss-ln-box-1112 @7fc238842f ; ln-dossier-props @f08fbf775c prouvé.
 - josan-f5 (session_01CJuqpo6Xwd9DP3n4NEC4Bz) : m2/baseline-bancs-1112 @cd4ab94f5f (banc 6 rouge voulu, attend la décision EL).
 - chef-lib-a (session_01CJuqppr2coTXnZZ6YaCbSr) : T25 a/t25-gate35-1112 @082b23b463 ; verdict T40 v2 OUI.
+## Archivages 19:47Z
+- smart-f1 (session_01CJuqpnPjWgyuKgGXM31yJy) : têtes union c502 @9c03195c94, verw-c @4f4ac58698, etat-cible @70d6ad657f.
+- reste-partiel (session_01CJuqppsqWiYJUu69xWigC8) : m2/t23-w4-1112 @b8703159fc ; decor-privileges étape 1 m2/decor-privileges-1112 @b89b96d567 (mesure seule, 56 vert→rouge, étape 2 au 36).
+- chef-preuves (session_01CJuqpphvDcLz2mnvLEWPwW) : MaPlan 21/21 NAV verts ; bancs m2/banc-403-405-1112 @88a439cb14.
+- u-app1-a (session_01CJuqpovzzWAW5jYJn5sdSW) : MaPlan a/t36-maplan-1112 @cdf977fa78 (36).
+Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, chef-train-a, t34-a, chef-uniques-a, mig-a.
