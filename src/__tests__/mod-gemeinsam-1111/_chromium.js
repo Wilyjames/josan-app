@@ -5,11 +5,12 @@
 //  vrai Chromium (Playwright, comme hotfix4-signatur-pad-layout) et l'on y
 //  joue les vrais gestes. Sans Chromium : le banc le dit et se tait.
 // ============================================================
-import { existsSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { supaLeer, textPruefen, startOptionen, wsZu } from "../_garde-aide-navigateur.mjs";
 
-const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
+// 12.11.2026 (M1.ba-14, garde des aides) : headless-shell par défaut (plus de Chrome complet), WebSocket coupés, VITE_SUPABASE_* à undefined, paquet vérifié.
 
 /** Assemble `quelle` (un module JS/JSX, chemins d'import depuis la racine du dépôt : "src/…") en un script autonome. */
 export async function buendeln(quelle) {
@@ -20,12 +21,12 @@ export async function buendeln(quelle) {
   try {
     const b = await rolldown({
       input: eingang,
-      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
+      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', ...supaLeer() } },
       plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
     });
     const { output } = await b.generate({ format: "iife", codeSplitting: false });
-    return output[0].code;
+    return textPruefen(output[0].code, "buendeln") && output[0].code;   // une valeur du conteneur : le banc ÉCHOUE
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -33,10 +34,10 @@ export async function buendeln(quelle) {
 export async function chromiumOeffnen() {
   try {
     const { chromium } = await import("playwright");
-    const browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
+    const browser = await chromium.launch(startOptionen(["--disable-gpu", "--disable-dev-shm-usage"]));
     const seite = async (skript, { breite = 1280, hoehe = 900, css = "", touch = false } = {}) => {
       const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe }, hasTouch: touch });
-      await ctx.route(/^https?:\/\//, (r) => r.abort());
+      await ctx.route(/^https?:\/\//, (r) => r.abort()); await wsZu(ctx);
       const page = await ctx.newPage();
       const fehler = [];
       page.on("pageerror", (e) => fehler.push(String(e && e.message)));

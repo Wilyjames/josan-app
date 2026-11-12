@@ -96,6 +96,11 @@ export function profilPfad() {
 //  le repare.
 // ============================================================
 export function chromePfad() {
+  // 12.11.2026 (M1.ba-14, garde des aides) : SOUS VITEST, JAMAIS LE CHROME COMPLET. Les outils de campagne
+  // (node, hors banc) gardent leur recherche telle quelle ; un banc qui en viendrait à demander ce chemin
+  // ÉCHOUE au lieu de lancer un Chrome qui appelle Google dès son démarrage (le headless-shell par défaut de
+  // Playwright est la seule voie d'un banc — src/__tests__/_garde-aide-navigateur.mjs).
+  if (process.env.VITEST) throw new Error("chromePfad : refusé sous vitest — un banc lance le headless-shell de Playwright, jamais le Chrome complet");
   const genannt = (process.env.JOSAN_V10_CHROME || "").trim();
   if (genannt) {
     if (!existsSync(genannt)) throw new Error(`JOSAN_V10_CHROME nomme un fichier absent : ${genannt}`);

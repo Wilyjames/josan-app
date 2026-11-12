@@ -14,13 +14,15 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import { envOhneSupa, kopflosDa, markeDa, markeSetzen, paketPruefen, startOptionen } from "../_garde-aide-navigateur.mjs";
 
 const ROOT = process.cwd();
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
 const DIST = path.join(os.tmpdir(), "josan-parcours-004-dist");
 const MIME = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".wasm": "application/wasm" };
-export const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
+// 12.11.2026 (M1.ba-14, garde des aides) : plus de Chrome complet — `CHROME` dit si le headless-shell de Playwright est là (même sens pour `skipIf`).
+export const CHROME = kopflosDa() ? "headless-shell" : null;
 export const MA = "Dorian Hellmann";
 export const MA_ID = "dorian-hellmann";
 export const warten = (ms) => new Promise((r) => { setTimeout(r, ms); });
@@ -49,10 +51,11 @@ export function materialWelt({ extra = [], rueckgaben = [] } = {}) {
 }
 
 function bauen() {
-  if (fs.existsSync(path.join(DIST, "index.html")) && process.env.PARCOURS_004_DIST_BEHALTEN) return;
+  if (fs.existsSync(path.join(DIST, "index.html")) && process.env.PARCOURS_004_DIST_BEHALTEN && markeDa(DIST)) return;   // un dist sans la marque (bâti avec l'env du conteneur) est rebâti
   execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
-    env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^TEST$|^NODE_ENV$/.test(k))),
+    env: { ...envOhneSupa(),   // aucune VITE_SUPABASE_* du conteneur : seul le faux hôte
       NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
+  paketPruefen(DIST); markeSetzen(DIST);
 }
 function png() {
   // 1 × 1 PNG (une « photo » de retour)
@@ -75,7 +78,7 @@ export async function starten({ viewport = { width: 390, height: 844 }, mobil = 
   const APP = `http://${HOST}:${server.address().port}/`;
   const { db } = await weltBauen({});
   const konto = KONTEN.find((k) => k.drole === "mitarbeiter");
-  const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+  const browser = await chromium.launch(startOptionen([`--host-resolver-rules=MAP ${HOST} 127.0.0.1`]));
   const ctx = await browser.newContext({ viewport, isMobile: mobil, hasTouch: mobil, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
   const rest = new PgRest(db, new Map(KONTEN.map((k) => [k.email, k])));
   const fremd = []; const antworten = [];

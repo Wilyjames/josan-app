@@ -3,20 +3,21 @@
 // Réseau : seul le vite local répond, tout le reste est coupé. Pas un banc.
 import process from "node:process";
 import { createRequire } from "node:module";
-import { existsSync } from "node:fs";
+import { devEnvPruefen, supaLeer, startOptionen, wsZu } from "../_garde-aide-navigateur.mjs";
 
 const req = createRequire(import.meta.url);
-const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
+// 12.11.2026 (M1.ba-14, garde des aides) : headless-shell par défaut (plus de Chrome complet), WebSocket coupés, VITE_SUPABASE_* à undefined et vérifiées.
 
 export async function browserStarten({ zeit = null } = {}) {
   const { createServer } = await import("vite");
-  const server = await createServer({ root: process.cwd(), logLevel: "error", server: { host: "127.0.0.1", port: 0, strictPort: false, hmr: false } });
+  const server = await createServer({ root: process.cwd(), logLevel: "error", define: supaLeer(), server: { host: "127.0.0.1", port: 0, strictPort: false, hmr: false } });
+  devEnvPruefen(server);
   await server.listen();
   const url = `http://127.0.0.1:${server.httpServer.address().port}`;
   const { chromium } = req("playwright");
-  const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox"] });
+  const browser = await chromium.launch(startOptionen());
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "de-DE", timezoneId: "Europe/Berlin", serviceWorkers: "block" });
-  await ctx.route("**/*", (r) => (r.request().url().startsWith(url) ? r.continue() : r.abort()));
+  await ctx.route("**/*", (r) => (r.request().url().startsWith(url) ? r.continue() : r.abort())); await wsZu(ctx);
   const page = await ctx.newPage();
   const fehler = [];
   page.on("pageerror", (e) => fehler.push(String(e && e.message || e)));

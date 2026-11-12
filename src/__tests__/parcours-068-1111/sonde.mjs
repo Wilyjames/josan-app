@@ -8,19 +8,25 @@ import path from "node:path";
 import { chromium } from "playwright";
 import { weltBauen, KONTEN, PASSWORT } from "../../../scripts/r33/boot-bank/welt.mjs";
 import { PgRest } from "../../../scripts/r33/boot-bank/pgrest.mjs";
+import { markeDa, markeSetzen, paketPruefen, startOptionen } from "../_garde-aide-navigateur.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-p068-dist")));
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
-const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
-if (!fs.existsSync(path.join(DIST, "index.html"))) {
+// 12.11.2026 (M1.ba-14, garde des aides) : headless-shell par défaut (plus de Chrome complet), WebSocket coupés ; le build ne reçoit AUCUNE VITE_SUPABASE_* du conteneur
+// (seul le faux hôte) ; un dist sans la marque de ce build est rebâti ; le dist est vérifié.
+const ENV_VORHER = { ...process.env };
+for (const k of Object.keys(process.env)) if (/^VITE_SUPABASE_/.test(k)) delete process.env[k];
+if (!fs.existsSync(path.join(DIST, "index.html")) || !markeDa(DIST)) {
   Object.assign(process.env, { VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" });
   const { build } = await import("vite");
   const base = (await import(path.join(process.cwd(), "vite.config.js"))).default;
   const cfg = typeof base === "function" ? base({ command: "build", mode: "production" }) : base;
   await build({ ...cfg, configFile: false, root: process.cwd(), logLevel: "error", build: { ...cfg.build, outDir: DIST, emptyOutDir: true } });
+  markeSetzen(DIST);
 }
+paketPruefen(DIST, ENV_VORHER);
 const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".wasm": "application/wasm", ".pdf": "application/pdf" };
 const server = http.createServer((req, res) => {
   const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
@@ -35,7 +41,7 @@ const { db } = await weltBauen({ log: () => {} });
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const ROLLE = arg("rolle", "chefin");
 const konto = KONTEN.find((k) => k.drole === ROLLE);
-const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+const browser = await chromium.launch(startOptionen([`--host-resolver-rules=MAP ${HOST} 127.0.0.1`]));
 const mobil = process.argv.includes("--mobil");
 const ctx = await browser.newContext({ viewport: mobil ? { width: 390, height: 844 } : { width: 1366, height: 768 }, isMobile: mobil, hasTouch: mobil, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
 const rest = new PgRest(db, nutzer);
