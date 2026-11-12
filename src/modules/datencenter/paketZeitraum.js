@@ -14,3 +14,15 @@ export function kastenZeitraumHinweis(kasten, von, bis) {
   const k = { von: tage[0], bis: tage[tage.length - 1] };
   return (von < k.von || bis > k.bis) ? k : null;
 }
+
+/** BA06-B4 étape 2 (Wortlaut l.4188 : « par jour, par mois ou par an ») —
+ *  les Kästen de la MÊME Baustelle (titel + A-Nummer) dont un jour tombe dans
+ *  la période, dans l'ordre des jours. Le paquet les prend tous (`ziele`). */
+export function kaestenImZeitraum(kaesten, gewaehlt, von, bis) {
+  if (!gewaehlt || !ISO.test(String(von || "")) || !ISO.test(String(bis || ""))) return [];
+  const tageVon = (k) => Object.values((k && k.tage) || {}).map((t) => String(t || "").slice(0, 10)).filter((t) => ISO.test(t)).sort();
+  return (kaesten || [])
+    .filter((k) => k && k.titel === gewaehlt.titel && String(k.anr || "") === String(gewaehlt.anr || ""))
+    .filter((k) => tageVon(k).some((t) => t >= von && t <= bis))
+    .sort((a, b) => (tageVon(a)[0] || "").localeCompare(tageVon(b)[0] || ""));
+}
