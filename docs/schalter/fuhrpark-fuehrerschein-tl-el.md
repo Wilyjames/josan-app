@@ -86,6 +86,18 @@ Lesematrix und Dispo-Spec sind danach wieder genau die vorherigen (Bank ⑥). Di
 
 WICHTIG: Der Schalter allein wirkt nur auf die Tabellen-Policies. Erst `fuhrpark_fs_anwenden()` gleicht Lesematrix und Spec an. Beide Zeilen gehören zusammen.
 
+
+## Zwei Fallen (nach der Pose prüfen)
+
+1. **Die Greffen melden nur eine NOTICE.** Passt die Form von `app_state_ma_projektion` oder `app_state_eigen_schreiben` nicht, bricht die Migration NICHT ab; sie meldet „permis ②/③/④ …“ und greift nicht. Deshalb nach der Pose, nur lesend, und VOR dem Umlegen:
+```sql
+select prosrc like '%fuhrpark_dispo%' from pg_proc where proname = 'app_state_ma_projektion';            -- muss true sein
+select prosrc like '%app_state_fuhrpark_garde%' from pg_proc where proname = 'app_state_eigen_schreiben'; -- muss true sein
+select count(*) from public.fuhrpark_fs_vorher;                                                          -- muss 1 sein
+```
+   Ist eine Antwort falsch: NICHT umlegen (ohne Garde könnte die Dispo-Schreibweise Nummern und Kosten überschreiben).
+2. **Zurück stellt den Stand DER POSE her.** `fuhrpark_fs_vorher` hält Lesematrix und Dispo-Spec von `state:fuhrpark` so, wie sie bei der Pose waren. Wird eines von beiden danach geändert (andere Migration, Rechte-Editor), überschreibt `fuhrpark_fs_anwenden()` unter AUS diese Änderung. Vor jedem Zurück also prüfen, ob sich Lesematrix oder Spec seit der Pose geändert haben.
+
 ## Genaue Reihenfolge (von M2 angenommen)
 
 Umlegen, zwei Gesten, in dieser Reihenfolge und direkt nacheinander:
