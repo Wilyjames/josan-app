@@ -44,7 +44,7 @@ export async function welt({ vorbereiten, dist } = {}) {
   const { db } = await weltBauen({});
   if (vorbereiten) await vorbereiten(db);
   const rest = new PgRest(db, new Map(KONTEN.map((k) => [k.email, k])));
-  const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
   const w = { APP, db, rest, browser, server, stat, schreiben: [], anfragen: [], fremd: [], tor: null,
     schreibenZaehlen: (re) => w.schreiben.filter((s) => re.test(s.was) || re.test(s.body || "")).length,
     ende: async () => { await browser.close(); server.close(); await db.close(); } };
