@@ -10,9 +10,13 @@ Le compte M3 est arrêté ; M2.smart-f4 reprend à l'étape « prochaine » : re
 - **Build** (`NODE_ENV=production vite build`) : 0 erreur, **135 avoirs** ; `dist/` supprimé aussitôt, jamais servi.
 - **wc -l** : `src/legacy/App.jsx` 22520 · `src/styles.js` 21440 · `src/lib/roles.js` 1901.
 - **eslint** (arbre entier) : 88 erreurs / 25 avertissements **sur la base 33b ET sur la branche, fichier par fichier identiques** : préexistants, la branche n'en ajoute aucun. Fichiers changés par la branche : 0.
-- **Lecteurs** : liste fixée (`.nc-*`, `NotificationCenter`, `glockeCibles`, `notifications/`, module notifications, plus gate-sweep, wortlaut-*, klassen-existieren, hotfix-*, diagnose) → 1273 candidats ; **23 exclus** parce qu'eux-mêmes ou un de leurs imports locaux transitifs lancent un navigateur (playwright/puppeteer/.launch(/executablePath/lanceur) ou portent « browser » dans le nom ; 3274 fichiers parcourus) → **1250 fichiers**, rejoués avant (33b @ed6b4c7ad0) puis après (branche). EN COURS.
+- **Lecteurs** : liste fixée (`.nc-*`, `NotificationCenter`, `glockeCibles`, `notifications/`, module notifications, plus gate-sweep, wortlaut-*, klassen-existieren, hotfix-*, diagnose) → 1273 candidats ; **23 exclus** parce qu'eux-mêmes ou un de leurs imports locaux transitifs lancent un navigateur (playwright/puppeteer/.launch(/executablePath/lanceur) ou portent « browser » dans le nom ; 3274 fichiers parcourus) → **1250 fichiers**, rejoués avant (33b @ed6b4c7ad0) puis après (branche) :
+  - avant 33b : fichiers 1249 verts + 1 sauté (1250) ; tests **15257 verts**, 2 expected fail, 6 sautés (15265) ;
+  - après branche : **identique** — 1249 + 1 sauté ; 15257 verts, 2 expected fail, 6 sautés. **0 rouge, ni avant ni après.**
+  - Sauts et expected fail préexistants, mêmes des deux côtés (it.skip de `lauf4/m4-rejeu-des-presumes`, it.fails de `m2-s-chantier/uk-n1-lectures-ecritures` uk-06/uk-07).
+  - Liste exacte : `docs`-hors arbre, fichier `glk-run.txt` de la fenêtre (gardes comprises : gate-sweep, wortlaut-*, klassen-existieren, hotfix-*, diagnose — 202 fichiers de garde).
 - **Banc navigateur `glocke-cibles-browser`** : NON relancé par moi (règle M2 : aucun navigateur pour cette fenêtre). Le 8/8 ci-dessus est la trace d'avant ; le rejeu sous piège sur la tête finale est demandé à M2.chef-preuves.
-- **Prochaine** : résultat du rejeu → RENDU WAGON à A (copie M2).
+- **Prochaine** : verdict de M2.chef-preuves (glocke-cibles-browser sous piège, sur cette tête) → RENDU WAGON à A (copie M2).
 
 ## POINT D'ARRÊT (12.11, 10:0xZ) — LES DEUX DÉFAUTS SONT CORRIGÉS
 
