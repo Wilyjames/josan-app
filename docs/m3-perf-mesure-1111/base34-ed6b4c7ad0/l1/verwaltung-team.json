@@ -1,0 +1,107 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "verwaltung",
+   "ev": {
+    "bootAn": 760,
+    "bootAus": 2184,
+    "txt": "P | Guten Morgen, P-Rolle-Verwaltung 👋 | JOSAN | COCKPIT | Suchen … | Ctrl K | Tutorial | Assistenz | Controlling | D",
+    "menue": 2184,
+    "ruhe": 3697
+   },
+   "menue_ms": 2184,
+   "req_bis_menue": 18,
+   "kb_bis_menue": 377,
+   "statik_kb_gz_bis_menue": 7,
+   "statik_n_bis_menue": 5,
+   "req_bis_ruhe": 32,
+   "kb_bis_ruhe": 384,
+   "db_ms": 659,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "20-272 POST token",
+    "303-565 rechte_katalog",
+    "310-601 role_permissions 60KB",
+    "321-608 role_permissions 50KB",
+    "410-665 profiles",
+    "766-1022 (app:demoglobal,plan:index)",
+    "770-1027 plan_wochen",
+    "773-1027 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1042-1425 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 81KB",
+    "1066-1426 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1089-1425 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1094-1710 POST rpc/plan_wochen_lesen 70KB",
+    "1436-1704 POST rpc/app_state_eigen_viele_lesen[app:stammdaten]",
+    "1458-1727 POST rpc/app_state_eigen_viele_lesen[state:antraege+state:conf2+state:dispoprofiles]",
+    "1718-1976 (app:stammdaten)",
+    "1733-1990 (state:antraege,state:dispoprofiles)",
+    "1999-2259 (state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen)",
+    "2011-2267 state:verwaltung"
+   ],
+   "pfad": {
+    "pfad": [
+     "anker:dispoteam.kopf"
+    ],
+    "ms_klick_bis_letztes": 2069,
+    "statik_kb_gz_gesamt": 2833,
+    "statik_kb_gz_schirm": 0,
+    "statik_schirm": [],
+    "req_schirm": 22,
+    "kb_schirm": 6,
+    "doppelt": [],
+    "req_liste": [
+     "(state:anschlaege,state:anschlag_lesungen,state:koordination) 1KB",
+     "(foto:d:annie@josan.app,foto:d:leo.fuel@josan.app,foto:d:leo.ln@josan.app,foto:d:master@jo 0KB",
+     "POST rpc/alle_kanal_profil_lesen_schlank 0KB",
+     "POST rpc/team_anforderungen_lesen 0KB",
+     "POST rpc/team_eingaenge_lesen 0KB",
+     "POST rpc/dispo_team_konten 2KB",
+     "POST rpc/team_namen_lesen 1KB",
+     "POST rpc/dispo_gruppe_seit_lesen 2KB",
+     "POST rpc/dispo_chat_angeheftet_lesen 0KB",
+     "POST rpc/dispo_chat_termine_lesen 0KB",
+     "POST rpc/team_alle_zitate 0KB",
+     "POST rpc/team_alle_geburtstage_heute 0KB",
+     "POST rpc/team_reaktionen_lesen 0KB",
+     "POST rpc/team_chat_merker_lesen 0KB",
+     "POST rpc/team_chat_archiv_lesen 0KB",
+     "POST rpc/dispo_dm_stumm_lesen 0KB",
+     "POST rpc/dispo_chat_umfragen_lesen 0KB",
+     "POST rpc/team_bearbeitet_lesen 0KB",
+     "POST rpc/team_gruppen_meine_schlank 0KB",
+     "POST rpc/team_alle_lesen 0KB",
+     "plan:index 1KB",
+     "(chat:konv:b_09-11-15-11-26_b0,chat:konv:b_09-11-15-11-26_b1) 0KB"
+    ],
+    "knoten": 783,
+    "titel": "Kommunikation",
+    "lt_n": 4,
+    "lt_max": 279,
+    "lt_summe": 569
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 2,
+    "gesamt": 2,
+    "req_gesamt": 55,
+    "schluessel": 3
+   }
+  }
+ ]
+}
