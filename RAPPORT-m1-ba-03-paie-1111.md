@@ -58,7 +58,24 @@ Verdict : **BLOQUÉ, non prouvé de bout en bout.**
 ## Note sur le banc d'essai
 Le serveur statique de mon pilote servait les `.mjs` en octet-stream (corrigé dans le pilote). Ce n'est pas une faute de l'app.
 
+## Reprise M1.ba-03b (12.11, depuis 23:41Z)
+| id | fichier | correction | interrupteur | banc | état |
+|---|---|---|---|---|---|
+| F8 (ba-07) | — | réponse à A.chef-lib : la paie (226,81 €, lohnEinsatz) est juste ; ÜZ par Einsatz (lib/lohn.js:722), pas par mois ; la Statistik doit lire lohnEinsatz (porteur A.chef-lib, geld.js:547) | — | — | routé |
+| L12 | src/modules/lohn/logic.js:1919 | `mindestAusGeld` passe l'Einsatz à `mindestJeTag` : Büro 999 / Ausfall bezahlt = 0 € de plancher dans les Firmenkosten | aucun (la paie ne bouge pas) | ba03-l12-mindest-aus-geld : 2 rouges → 3 verts | fait |
+| L21 (écran) | lohn/components/AzkModusJeMa.jsx:25, lohn/stammdatenRueckleser.js (neuf) | relecture d'app:stammdaten après l'écriture ; « NICHT gespeichert » en rouge si le serveur n'a rien écrit. Part serveur : chef-serveur-2 | aucun (texte d'écran) | ba03-l21-azk-modus-rueckgelesen : 2 rouges → 3 verts | fait (écran) |
+| L05 | lohn/buero.js:237, :427, lohn/bueroDatiert.js | jour du calendrier exigé (2026-02-31, 2026-13-05 refusés) | aucun | ba03-l05-l07-l08 | fait |
+| L07 | lohn/klaerung.js (fragen, antworten) | refus sur une Klärung verworfen | aucun | idem | fait |
+| L08 | lohn/klaerung.js (anlegen) | refus dans un mois clos | aucun | idem (5 rouges → verts) | fait |
+| L04 (réparation) | lohn/buero.js | les gardes L04 de M1.ba-03 décalaient buero.js de 23 lignes : lauf4/banc-doublon et sim5-verlauf-spanne-appelants (cités par numéro) rouges sur la branche. Gardes déplacées dans bueroDatiert.js ; buero.js = 1421 lignes comme la prod | (L04 reste AUS) | 2 rouges → verts | fait |
+| L09 | lohn/bueroNachweisExcel.js:44 | journée Büro de plus de 9 h : 45 min de pause | aucun (document) | ba03-l09-l10-l13 | fait |
+| L10 | ln/speicherFreigabe.js:34 | les PDF 2..n du LN libéré sont aussi libérés (sauf réclamés ailleurs) | aucun | idem | fait |
+| L13 | lohn/stundenlohnTabelle.js:99 | sans mois clos : texte « datierte Kondition », pas « geschlossener Monat » | aucun | idem | fait |
+| L29 | lohn/components/BueroTab.jsx:897 | frage() avant de rouvrir le mois Büro | aucun | ba03-l29-l30 | fait |
+| L30 | lohn/components/LohnabzuegeTab.jsx:501 | abgelehnt = gris, überfällig = rouge | aucun | idem | fait |
+| L25 | zeitbefund/adapter.js, leser.js:154 | le relevé Ist suit la personne (maId/name), pas la case | **AUS** `zeitbefund:ist_folgt_person`, fiche docs/schalter/zeitbefund-ba03-l25.md | ba03-l25-ist-folgt-person (AUS + AN) | fait |
+| P032-1/3/4/5 | ln | déjà en prod (REV-LN 1111 : panelZeigen, lnZielReiter, lnTagGedeckt dokumente, anfordernWache) | — | bancs rev-ln-1111 | rien à refaire |
+
 ## POINT D'ARRÊT
-12.11 ~00:15Z, @01d992d8d2 (+ ce RAPPORT). Livrés : L14, L15, L11 (tous trois derrière AUS), AF-15, ba04-8 ; AV-06 transmis à ba-06. Essai de signature LN : bloqué au point d'envoi (voir plus haut).
-Livrés aussi : L17, L18 (AUS, WAGON 3), L19 (AUS), L23 (AUS) + L24. Livrés aussi : L04, L16 (AUS), AB-122. Reste, dans l'ordre de M1 : L12 logic.js:1919 ; L21 AzkModusJeMa.jsx:25 (écran) ; puis les mineures L05, L07, L08, L09, L10, L13, L24, L29, L30, L25 (zeitbefund/leser.js:154) et la revue 22-ln P032-1/3/4/5.
+12.11 ~01:15Z, M1.ba-03b @18f0ddd1dd (+ ce RAPPORT). Toute la liste de M1 est faite (L12, L21 écran, L05, L07, L08, L09, L10, L13, L25 AUS, L29, L30) ; P032-1/3/4/5 déjà en prod. Reste : WAGON à A après la suite complète ; fautes LN de M1.ba-04 (priorité 1, rien reçu encore) ; L24 de la liste de M1 = déjà livré avec L23.
 Bancs .rouge de M2 : branche m2/audit-lohn-1111, src/modules/lohn/__tests__/audit-1111/, variable LOHN_AUDIT_ROUGE=1.
