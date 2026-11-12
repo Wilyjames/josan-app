@@ -140,8 +140,12 @@ export function losTracker(los, { ln, register = [], param, heute = "" } = {}) {
   const regSumme = (nr, status, feld) => reg.filter((r) => txt(r.nr) === nr && schluessel(r.status) === status).reduce((s, r) => s + num(r[feld]), 0);
   const bezahlt = ln.filter((x) => x.status === LN_STATUS.BEZAHLT); const offen = ln.filter((x) => x.status === LN_STATUS.RE_OFFEN);
   // §3.4 M4 / M5 : le dernier LN payé (LN-Datum, sinon dates de paiement) et les mois depuis Projektbeginn.
+  // Écart déclaré (E2) : des LN payés SANS aucune date (validés, ni LN-Datum ni paiement) → letzterTag null, comme « aucun LN
+  // payé » : la prévision (Verbrauch, Reichweite, NT-Bedarf) est neutralisée ; les quantités payées comptent.
   const lnDaten = bezahlt.map((x) => tagNr(x.datum)).filter((t) => t !== null);
-  const letzterTag = !bezahlt.length ? null : (lnDaten.length ? Math.max(...lnDaten) : Math.max(...bezahlt.map((x) => tagNr(x.bezahltAm)).filter((t) => t !== null)));
+  const zahlDaten = bezahlt.map((x) => tagNr(x.bezahltAm)).filter((t) => t !== null);
+  const daten = lnDaten.length ? lnDaten : zahlDaten;
+  const letzterTag = daten.length ? Math.max(...daten) : null;
   const beginn = tagNr(P.beginn), ende = tagNr(P.ende);
   const monateAbStart = letzterTag === null ? 0 : Math.max(1, beginn === null ? 1 : (letzterTag - beginn) / MOIS);
   const mengeAuf = (gruppe, nr) => gruppe.reduce((s, x) => s + num(((abrufe[x.index] || {}).mengen || {})[nr]), 0);

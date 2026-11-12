@@ -32,6 +32,7 @@ Branche `m1/t51-w2calc-1112`, tirée de la prod @41e9dfc9f7 et fusionnée avec `
   - sans date valide mais `validiert === true` = Bezahlt, avec `bezahltOhneDatum: true`, si `param.ohneDatumZaehltValidiert` (**défaut true**, `false` le coupe) ; la ligne n'est PAS comptée en RE offen (pas de double compte). Seul `true` vaut validé ;
   - vue mensuelle : un LN validé sans date se place à son LN-Datum (`kurvenDatum`) ; sans aucune date, il compte dès le 1er mois (le reste mensuel = le reste du KPI).
   - `rechnungBrutto` : rempli par l'appelant depuis `state:rechnreg` (brutto, sinon netto × (1 + mwst)) ; `tracker.js` ne lit aucun stockage.
+  - **Correctif 2 (bug signalé par ba-04)** : un LN validé sans AUCUNE date (ni LN-Datum ni paiement, cas réel des LN importés) donnait letzterTag = -Infinity, puis RangeError dans isoVonTag. Maintenant letzterTag = null, comme « aucun LN payé » : la prévision est neutralisée et les quantités payées comptent. C'est un écart déclaré, car la SPEC §3.4 M4 ne couvre pas ce cas. Il a son banc dans b-e2. L'ancienne tête reproduisait l'exception, la nouvelle est verte.
   - `trackerParameter(param)` garde son nom ; il rend en plus `ohneDatumZaehltValidiert`.
   - Pas codé ici (contre-ordre de M1 : seulement E2 et les formes) : l'aide registre ← nachtraege ; la correspondance des statuts est donnée à ba-13 dans le mot.
 - **E9** : M1 : « d'accord, 13 mois. Garde l'écart déclaré. » Je le lis ainsi : 13 mois quand il n'y a ni Ende ni `heute`, et la fenêtre projet comme écart déclaré. Le code de E9 n'a donc pas changé.
@@ -51,8 +52,8 @@ Valeurs au centime et au jour.
 
 | Course | Résultat |
 |---|---|
-| Bancs W2 calcul (tête corrective E2) | 4 fichiers, **74 verts** |
-| Avec `src/modules/projekte/__tests__/*` (filtre transitif : 0 navigateur, puis piège ; garde @6dfaaf9adb, vitest, env -u) | **67/67 fichiers, 554 verts, tentatives sortantes : 0** |
+| Bancs W2 calcul (tête corrective E2, correctif 2) | 4 fichiers, **75 verts** |
+| Avec `src/modules/projekte/__tests__/*` (filtre transitif : 0 navigateur, puis piège ; garde @6dfaaf9adb, vitest, env -u) | **67/67 fichiers, 555 verts, tentatives sortantes : 0** |
 
 Aucune assertion retirée, aucune borne montée. Lint propre. Interrupteur : aucun ici, puisque rien n'appelle ces fonctions avant les écrans de W2 (sous `projekte:nachtrag_tracker`). Migration : aucune.
 

@@ -45,6 +45,17 @@ describe("E2 — Bezahlt", () => {
     const T2 = projektTracker({ lose: [los010({ bezahltAm: "", datum: "", validiert: true })] }, { param: PARAM, heute: "2026-11-12" });
     cent(T2.monate[0].lose[0].bezahltNetto, 46800); expect(T2.monate[11].lose[0].restEnde).toBeCloseTo(T2.lose[0].kpi.restNetto, 6);
   });
+  it("validé sans AUCUNE date (ni LN-Datum ni paiement) : payé, prévision neutralisée, aucune exception (signalé par ba-04)", () => {
+    const los = { id: "x", positionen: [{ nr: "1", preis: 10, mengeLV: 100 }], abrufe: [{ ln: "LN 1", rechnungNr: "R-1", rechnungBrutto: 857, mengen: { 1: 72 }, validiert: true }] };
+    const param = { beginn: "2026-01-01", ende: "2026-12-31" };
+    const T = projektTracker({ lose: [los] }, { param, heute: "2026-11-12" });
+    const k = T.lose[0].kpi, p = T.lose[0].positionen[0];
+    expect(k.lnBezahlt).toBe(1); expect(k.letzterBezahlterLN).toBe(null); expect(k.monateAbStart).toBe(0);
+    expect(p.mengeBezahlt).toBe(72); expect(p.rest).toBe(28);
+    expect(p.verbrauch).toBe(0); expect(p.reichweite).toBe(null); expect(p.erschoepftAm).toBe(null); expect(p.ntBedarf).toBe(0);
+    for (const v of [k.bezahltNetto, k.restNetto, k.restAnteil, p.restAnteil]) expect(Number.isFinite(v)).toBe(true);
+    cent(k.bezahltNetto, 720.17); cent(T.monate[0].lose[0].bezahltNetto, 720.17);
+  });
 });
 
 describe("affichage du % Rest", () => {
