@@ -3,7 +3,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { DISPO_ALLOW, ansichtenVon, setRollenSchalter, FZ_TEAM_SICHT } from "../../lib/roles.js";
+import { DISPO_ALLOW, ansichtenVon, setRollenSchalter, FZ_TEAM_SICHT, FZ_TEAM_ROLLEN } from "../../lib/roles.js";
 import { teamDerWoche } from "../../modules/fuhrpark/teamDerWoche.js";
 
 const src = (p) => readFileSync(resolve(__dirname, "../..", p), "utf8");
@@ -16,9 +16,9 @@ describe("fzteam · le droit et le menu", () => {
     expect(FZ_TEAM_SICHT).toBe("fuhrpark:team_sicht");
     expect(src("../docs/schalter/fuhrpark-team-sicht.md")).toContain('read_from["fuhrpark:team_sicht"]');
   });
-  it("le Teamleiter porte la vue fzteam dans sa liste ; aucun autre profil", () => {
-    expect(DISPO_ALLOW.teamleiter).toContain("fzteam");
-    expect(PROFILE.filter((r) => DISPO_ALLOW[r].includes("fzteam"))).toEqual(["teamleiter"]);
+  it("fzteam reste HORS de DISPO_ALLOW (aucun droit ansicht.* neuf, aucune migration) ; le seul porteur est le Teamleiter", () => {
+    expect(PROFILE.filter((r) => DISPO_ALLOW[r].includes("fzteam"))).toEqual([]);
+    expect(FZ_TEAM_ROLLEN).toEqual(["teamleiter"]);
     expect(DISPO_ALLOW.teamleiter[0]).toBe("unterkunft");   // l'atterrissage ne bouge pas
   });
   it("AUS (rien de lu, ou autre valeur que « ein ») : aucun profil n'a fzteam au menu", () => {
