@@ -1,4 +1,4 @@
-# Relectures du 12.11, 09:24–09:35Z (A.mig)
+# Relectures du 12.11, 09:24–09:49Z (A.mig)
 
 Méthode : base n28 (prod 33a + les 28 de FILE-34), puis le ou les fichiers de la branche. Pose avec ON_ERROR_STOP en une transaction, rejeu, diff du catalogue. Bancs : les fichiers *.test.js* modifiés par la branche. Lecture des droits et de l'interrupteur (AUS).
 
