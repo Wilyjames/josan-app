@@ -18,11 +18,10 @@ import SignaturPad from "../../../components/SignaturPad.jsx";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { C } from "../../../styles.js";   // la marque « nicht gesendet » se colore sur place (design.klassen-existieren)
 import { heuteIso } from "../../../lib/dates.js";
 import { ausstehendeSchreibungen } from "../../../lib/storage.js";
-import { FUHRPARK_KEY } from "../repository.js";
+import { FUHRPARK_KEY } from "../repository.js"; import { protokollDatumAn, protokollZeitFehler, lokalNachIso, isoNachLokal, NACHTRAG_AB_MIN } from "../protokollZeit.js";   // T08 (M1.ba-13) : le protocole daté après coup
 import { fuhrparkStempel, fuhrparkNichtGesendet, NICHT_GESENDET_PROTOKOLL } from "../logic.js";
 import { laufendePeriodeDesFahrers, TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund, protokollZuordnungMeldung, protokollFehler, fuehrerscheinSperreHinweis } from "../logic.js";
 import { lesbar } from "../../../lib/farbeLesbar.js";
-import { protokollDatumAn, protokollZeitFehler, lokalNachIso, isoNachLokal, NACHTRAG_AB_MIN } from "../protokollZeit.js";   // T08 (M1.ba-13) : le protocole daté après coup
 const FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
 // Q58 (02.09.2026, agents) — DÉCISION WILFRID : « seul le conducteur courant ou
 // le rôle Fuhrpark peut signer la Rückgabe ». Le sheet transmet donc le rôle de
@@ -102,9 +101,9 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
       const unterschriftId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "sig-" + Date.now();
       await saveFile(unterschriftId, { name: `Unterschrift-${fahrzeug.kennzeichen}-${art}.png`, type: "image/png", data: unterschrift });
       const vorher = (() => { try { return fuhrparkStempel(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return null; } })();
-      const r = await fp.protokollAnlegen({ fahrzeugId: fahrzeug.id, maId: ma?.id || null, maName: ma?.name || maName,
+      const r = await fp.protokollAnlegen({ ...(zeitIso ? { zeitpunkt: zeitIso, zeitpunktGrund: zeitGrund } : {}), fahrzeugId: fahrzeug.id, maId: ma?.id || null, maName: ma?.name || maName,
         art, km, tank, zustand, maengel, bedingungen, bedingungenOk, schaedenUebernahme: schaeden,
-        selbstAbholung: selbst, unterschriftId, wer, rolle, ...(zeitIso ? { zeitpunkt: zeitIso, zeitpunktGrund: zeitGrund } : {}) });
+        selbstAbholung: selbst, unterschriftId, wer, rolle });
       // 03.11.2026 — la Zuordnung suit le PV par la porte `zuordnen` : le toast
       // dit de qui à qui, ou pourquoi elle n'a pas suivi (jamais en silence).
       const zm = protokollZuordnungMeldung(r && r.zuordnung);

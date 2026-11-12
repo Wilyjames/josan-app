@@ -1313,9 +1313,7 @@ const kv = {
       // lui-même, à la seconde où il change la main.
       mitarbeiterIdVorher: fz.mitarbeiterId || null,
       unterschriftId: p.unterschriftId, wer: clean(p.wer) || clean(p.maName),
-      ts: new Date().toISOString(),
-      // T08 : `ts` reste l'heure de SAISIE ; `zeitpunkt` l'heure déclarée, avec son motif.
-      ...(zeitpunkt ? { zeitpunkt: new Date(zeitpunkt).toISOString(), zeitpunktGrund: clean(p.zeitpunktGrund) || null } : {}) };
+      ts: new Date().toISOString() };
     // 03.11.2026 (Inhaber : « quand on fait l'Übergabe-Protokoll, la voiture
     // doit être automatiquement zugeordnet ») — CE GESTE N'ÉCRIT PLUS QUE LA
     // PIÈCE. Il recopiait ici, à la main, `fahrzeuge[].mitarbeiterId` et la
@@ -1326,6 +1324,8 @@ const kv = {
     // tout en laissant `mitarbeiterId` en place. L'attribution suit désormais,
     // APRÈS la pièce, par la porte `zuordnen` elle-même : voir
     // `protokollZuordnungFolgen` sous la façade.
+    // T08 : `ts` reste l'heure de SAISIE ; `zeitpunkt` l'heure déclarée, avec son motif (hors du littéral : la branche terrain de ba-05 y ajoute `fotoIds`).
+    if (zeitpunkt) Object.assign(neu, { zeitpunkt: new Date(zeitpunkt).toISOString(), zeitpunktGrund: clean(p.zeitpunktGrund) || null });
     await sSet(FUHRPARK_KEY, { ...S,
       protokolle: [...(S.protokolle || []), neu] });
     // 03.09.2026 — dette des écritures muettes (n°158). Le procès-verbal SIGNÉ
