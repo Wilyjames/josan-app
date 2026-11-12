@@ -9,19 +9,20 @@ Fichiers livrés : `docs/audit-css-1111/buero.json`, `docs/audit-css-1111/buero-
 
 | | |
 |---|---|
-| Couverture | **1238/1240 cases passées, 0 manquante, 2 en erreur** (nommées au § 3) |
-| Matrice | 26 écrans du menu latéral + 27 onglets internes + 9 modales = 62 vues × 10 largeurs × 2 thèmes, tactile simulé ≤ 1180 |
+| Couverture | **1418/1420 cases passées, 0 manquante, 2 en erreur** (nommées au § 3) |
+| Matrice | 26 écrans du menu latéral + 36 onglets internes + 9 modales = 71 vues × 10 largeurs × 2 thèmes, tactile simulé ≤ 1180 |
 | Base d'audit | `0092e9a204` = `8ccb1e3112` + les 9 têtes livrées (W1 `8af49d0499`, W2 `9e75e80e2f`, W3 `db0d002a68`, W4b `bb9e1ef710`, W5c `5605cc3ba9`, W7 `8ea60c1142`, W6 `deb3c00c12`, has-invalidation `18f7bcfb60`, ma-gold `7bbb5a99e1`) + la **garde navigateur** `6dfaaf9adb` + `PATCH-App.jsx` (arbre). Fusion LOCALE, jamais poussée. |
-| Outils | `scripts/m3-css/` @`4d5f9573af`, repris tels quels — **aucune correction de sonde** |
+| Outils | `scripts/m3-css/` @`f6df498425`, repris tels quels — **aucune correction de sonde** |
 | Lancement | **par vitest seulement** (A …1mqz) — voir § 2 |
-| Durées | écrans + onglets 365 s · découverte des modales 189 s · mesure des modales 109 s · 3 photos |
+| Durées | écrans + onglets 428 s (passe finale) · découverte des modales 189 s · mesure des modales 109 s · 3 photos |
 
-**6408 défauts** en 189 groupes ; 706 cases avec au moins un défaut, 532 sans.
-`cible<44` souris 4312 · `var-non-definie` 984 · `cible<44` tactile 458 · `contraste` 444 · `texte-deborde` 198 · `sombre-casse` 12 · `hscroll` 0 · `chevauchement` 0 · `sticky-transparent` 0 · `cls` 0.
+**7526 défauts** en 191 groupes ; 870 cases avec au moins un défaut, 548 sans.
+`cible<44` 5578 (dont 5050 en souris) · `var-non-definie` 1128 · `contraste` 444 · `texte-deborde` 316 · `sombre-casse` 60 · `hscroll` 0 · `chevauchement` 0 · `sticky-transparent` 0 · `cls` 0.
+`var-non-definie` n'est relevée qu'à la première largeur de chaque passe : son compte vaut « variables × passes », ce n'est pas une propagation.
 
 Deux constats qui ne m'appartiennent pas et que je n'ai pas tranchés :
-1. **`cible<44` en souris** (4312 des 4770) : `src/styles/bueroEcrans.js:30` enferme toutes les règles « 44 px » dans `@media (pointer:coarse)` ; en pointeur fin, fil d'Ariane 18 px et bandeau Ressort 34 px. Décision du chef (Wortlaut 185) : mesure gardée telle quelle, comptes séparés dans le RÉSUMÉ, constat porté à A.
-2. **Les 984 `var-non-definie`** sont les 4 seuls jetons morts du profil (`--slate`, `--t-basis`, `--line-soft`, `--st-err`), **déjà corrigés** par `m3/css-styles-1111` @`e2e8eaedbb`, pas encore fondu.
+1. **`cible<44` en souris** (5050 des 5578) : `src/styles/bueroEcrans.js:30` enferme toutes les règles « 44 px » dans `@media (pointer:coarse)` ; en pointeur fin, fil d'Ariane 18 px et bandeau Ressort 34 px. Décision du chef (Wortlaut 185) : mesure gardée telle quelle, comptes séparés dans le RÉSUMÉ, constat porté à A.
+2. **Les 1128 `var-non-definie`** sont les 4 seuls jetons morts du profil (`--slate`, `--t-basis`, `--line-soft`, `--st-err`), **déjà corrigés** par `m3/css-styles-1111` @`e2e8eaedbb`, pas encore fondu.
 
 ## 2. Sécurité navigateur — les conditions d'A …1mqz, et la preuve
 
@@ -275,15 +276,19 @@ console.log(`requêtes hors 127.0.0.1 : ${fremd.length} (dont WebSocket : ${frem
 globalThis.__M3_ERGEBNIS = { fremd: fremd.slice() };
 ```
 
+## 3 bis. Les onglets à deux niveaux
+
+La passe finale (sonde @`f6df498425`, qui porte le correctif @`5ddac4a119` de M3.audit-gf) a trouvé **9 onglets de plus** qu'une passe antérieure : les 5 d'`assistent` (`Heute`, `Aufträge`, `Unterhaltung`, `Verlauf`, `Favoriten`) et les 4 de `plan` (`Vorschlag`, `Vergleich`, `Zu tun`, `Einstellungen`). Leurs barres sont à deux niveaux : au pointeur fin, les groupes non choisis sont `display:none`. Aucun onglet n'a disparu, et les tuiles `ModulBereiche` ne sont **pas** prises (contre-ordre du chef : une tuile ouvre le premier onglet de son groupe, la case serait un doublon).
+
 ## 4. Noms de la démonstration
 
-Porte commune passée avant le commit : `masquer.mjs` puis `porte.mjs`, **code 0** — « 0 nom de personne, 0 contact, 0 texte de paie en clair (128 noms surveillés, relus dans les sources) ». 404 textes mesurés portaient un nom ou un contact ; tous masqués, sélecteur et mesure conservés. Aucune mesure de paie dans ce profil.
+Chaîne de porte passée avant le commit : `masquer.mjs`, puis `porte.mjs` sur le JSON, puis `porte.mjs --texte` sur ce RAPPORT et sur le RÉSUMÉ — **code 0** partout — « 0 nom de personne, 0 contact, 0 texte de paie en clair (128 noms surveillés, relus dans les sources) ». 532 textes mesurés portaient un nom ou un contact ; tous masqués, sélecteur et mesure conservés. Aucune mesure de paie dans ce profil.
 
 Deux remarques sur la porte, pour le chef :
-- **« Josan » est dans la liste surveillée** : ma case de modale `lage⧉josan-band` devenait `lage⧉[masqué]-band`. C'est le nom du produit, pas une personne, et ce tiroir existe sur les 26 écrans de chaque profil — les 4 autres postes vont le rencontrer. J'ai renommé **ma** case en `lage⧉band-schirm` ; je n'ai pas touché à la porte.
+- **Le nom du produit (celui du dépôt) est dans la liste surveillée** : ma case de modale, qui le portait, devenait `lage⧉[masqué]-band`. Ce n'est pas une personne, et ce tiroir existe sur les 26 écrans de chaque profil — les 4 autres postes vont le rencontrer. J'ai renommé **ma** case en `lage⧉band-schirm` ; je n'ai pas touché à la porte. (La porte `--texte` refuse d'ailleurs ce mot dans ce rapport même : c'est le même faux positif.)
 - Le masquage étant en sous-chaîne et insensible à la casse, il mord parfois dans un mot allemand ordinaire (relevé ici : « Unterweisungen » → « [masqué]en »). Le texte reste lisible, mais le chef voudra peut-être une exception sur les mots qui ne sont pas des noms isolés.
 
-**Historique** : les commits `0f91564ff6`, `3f07d7b023` et `d4b37bd5aa` portent 4 noms de collègues en clair dans `buero.json`. Signalé au chef, remonté à A (…nbq8). Rien n'est réécrit ici : aucun force-push.
+**Historique** : les commits `0f91564ff6`, `3f07d7b023` et `d4b37bd5aa` portent 4 noms de collègues en clair dans `buero.json`. Signalé au chef, remonté à A (…nbq8). Le chef a ensuite relu un par un les ~490 « restes » que sa porte signalait sur `d06a20d60b` : **tous des faux positifs** (nom de l'entreprise, mots allemands ordinaires, deux gares), aucun nom de personne de plus ; le retrait d'urgence du fichier n'était donc pas nécessaire et n'a pas été fait. Rien n'est réécrit ici : aucun force-push.
 
 ## 5. Pièges rencontrés, pour les autres postes
 
