@@ -20,6 +20,33 @@
     "tabelle:audit_g6_nz_sicherung_20261104": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé."
   },
   "ausstehend": {
+    "20261112431130": [
+      "funktion:plan_monat_zu_bild(p_woche jsonb, p_monday date, p_monate text[])",
+      "funktion:plan_monat_zu_kv(p_key text)",
+      "funktion:plan_monat_zu_kv_pruefen(p_key text, p_alt text, p_neu text)",
+      "funktion:plan_monat_zu_leer(p jsonb)",
+      "funktion:plan_monat_zu_meldung(p_monate text[])",
+      "funktion:plan_monat_zu_monate(p_monday date, p_vor text)",
+      "funktion:plan_monat_zu_server_ein()",
+      "funktion:plan_monat_zu_tabellen(p_tag text)",
+      "funktion:plan_monat_zu_zelle(p jsonb)",
+      "funktion:plan_week_monat_zu_wache()",
+      "funktion:plan_woche_schreiben_monat_vorher(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:plan_monat_zu_bild(p_woche jsonb, p_monday date, p_monate text[])",
+      "koerper:plan_monat_zu_kv(p_key text)",
+      "koerper:plan_monat_zu_kv_pruefen(p_key text, p_alt text, p_neu text)",
+      "koerper:plan_monat_zu_leer(p jsonb)",
+      "koerper:plan_monat_zu_meldung(p_monate text[])",
+      "koerper:plan_monat_zu_monate(p_monday date, p_vor text)",
+      "koerper:plan_monat_zu_server_ein()",
+      "koerper:plan_monat_zu_tabellen(p_tag text)",
+      "koerper:plan_monat_zu_zelle(p jsonb)",
+      "koerper:plan_week_monat_zu_wache()",
+      "koerper:plan_woche_schreiben(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:plan_woche_schreiben_monat_vorher(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "trigger:app_state.trg_14_plan_week_monat_zu",
+      "trigger:app_state.trg_14_plan_week_monat_zu_weg"
+    ],
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22).",
     "20261111429305": [
       "koerper:app_state_ma_pruefen(p_regel jsonb, p_alt jsonb, p_neu jsonb, p_id text, p_name text, p_ctx jsonb)"
