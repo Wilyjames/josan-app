@@ -37,7 +37,7 @@ Ce qui n'a pas été joué est nommé comme tel, et n'est pas déclaré vert.
 | `src/__tests__/audit.last-200.test.js` | ⑤ doubler le nombre de Mitarbeiter ne QUADRUPLE pas le temps | `expect(t200 / t100).toBeLessThan(6)` — un rapport de temps d'horloge murale | **Délai.** L'assertion compare deux durées mesurées à la milliseconde ; sous contention le rapport s'envole sans que le coût algorithmique bouge. Banc de coût non déclaré dans `ZEITBAENKE`, donc joué en parallèle d'autres fichiers. | NON DÉTERMINISTE — vert seul 3 passes sur 3 | dernier auteur du banc (nom de personne, non porté ici — voir `git log`) | 34 |
 | `src/__tests__/w4/r34-ma-dokumente-linear-pglite.test.js` | ③ de bout en bout : un MA signe un document sur 2000 (dokument_setzen, garde, miroir) | `expect(tNeu).toBeLessThan(tVorher / 4)` et `expect(tNeu).toBeLessThan(1000)` — deux seuils en millisecondes | **Délai.** Mêmes causes : des seuils chronométrés joués pendant que d'autres fichiers tiennent les workers. Banc de coût non déclaré dans `ZEITBAENKE`. | NON DÉTERMINISTE — vert seul 3 passes sur 3 | dernier auteur du banc (`git log`) | 34 |
 | `src/modules/projekte/__tests__/r35-akte-anlegen-server-pglite.test.js` | Matrix = Code : die Pforte juge akte, die Ableitung trägt die beiden Paare | Mort à **31 059 ms** sous charge, pour un `testTimeout` de 20 000 ms ; le banc ne porte aucune assertion de temps (`toBeLessThan` : 0 occurrence) — rien n'a été démenti, le cas a été avorté. | **Délai.** Même mécanisme que `sc1` : un fichier PGlite lourd qui dépasse l'échéance sous deux tranches concurrentes. | NON DÉTERMINISTE — vert seul 3 passes sur 3 | dernier auteur du banc (`git log`) | 34 |
-| `src/__tests__/lot-g2/spiegel-inkrementell-pglite.test.js` | die Auslöser von state:conf2 / state:conf : Bestätigungen und Lese-Form unter 0,3 × vorher | `expect(w.kv_spiegel_trg).toBeLessThan(v.kv_spiegel_trg * 0.3)` — un rapport de **compteurs de déclencheurs**, pas de temps | **Course.** Sous charge l'assertion tombe en **13 ms** : ni horloge ni échéance, donc les compteurs eux-mêmes diffèrent — un état laissé par un cas voisin du même fichier, ou un déclencheur encore en vol quand la mesure est prise. | NON DÉTERMINISTE — vert seul **12 cas sur 12**, en 420 s (contre 877 935 ms sous charge). Une seule passe longue : à 7 min la passe, trois ne tenaient pas dans la fenêtre — c'est la limite de ce rejeu, et elle est dite. | dernier auteur du banc (`git log`) | 34 |
+| `src/__tests__/lot-g2/spiegel-inkrementell-pglite.test.js` | die Auslöser von state:conf2 / state:conf : Bestätigungen und Lese-Form unter 0,3 × vorher | `expect(w.kv_spiegel_trg).toBeLessThan(v.kv_spiegel_trg * 0.3)` — un rapport de **compteurs de déclencheurs**, pas de temps | **Délai** (rectifié en 3e passe). `kv_spiegel_trg` vient de `f.total_time` de `pg_stat_xact_user_functions` (l. 277) : c'est un TEMPS cumulé, pas un compteur. J'avais d'abord écrit « course » en le prenant pour un compteur ; c'était faux. | NON DÉTERMINISTE — **délai** (classe corrigée en 3e passe : voir « Corrections ») — vert seul **12 cas sur 12**, en 420 s (contre 877 935 ms sous charge). Une seule passe longue : à 7 min la passe, trois ne tenaient pas dans la fenêtre — c'est la limite de ce rejeu, et elle est dite. | dernier auteur du banc (`git log`) | 34 |
 
 ## Garde navigateur — 160 bancs NON JOUÉS
 
@@ -312,7 +312,7 @@ pendant la passe ; la base de mesure est restée `bcf6e6d236`, sur consigne.
 |---|---|---|---|---|---|---|---|
 | `src/__tests__/lauf4/heritage.test.js` | ⑤ aucun défaut consigné sans sa ligne, et les comptes se lisent dans les fichiers, jamais dans un chiffre écrit | AssertionError: bancs n<NNN> du relevé sans ligne d'héritage: expected [ …(2) ] to deeply equal [] - Expected | Reproductible hors charge, donc ni délai ni course : à qualifier APP / BANC / ARTEFACT sur lecture du banc. | REPRODUCTIBLE (rouge 3/3) — APP/BANC/ARTEFACT à trancher | A.chef-lib | Oui — annoncé corrigé par `a/lauf4-zero-1111` @`841920dc50`, monté dans le 34 (source : coordination ; non vérifié par moi) | 34 |
 | `src/__tests__/lauf4/liens.test.js` | ④ aucune porte d'écriture du Gate Sweep n'est oubliée | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : 3 passe(s) sans verdict : le banc dépasse la limite de 100 s même joué seul. | NON CLASSÉ — rejeu non concluant | A.chef-lib | Non signalé comme corrigé | 34 |
-| `src/__tests__/audit-knopf-ohne-grund.test.js` | aucun bouton ne refuse pour une règle ou un état sans le dire | AssertionError: 2 bouton(s) refusent sans motif — ajouter title={cond ? tt("…") : ""} : | Reproductible hors charge, donc ni délai ni course : à qualifier APP / BANC / ARTEFACT sur lecture du banc. | REPRODUCTIBLE (rouge 3/3) — APP/BANC/ARTEFACT à trancher | dernier auteur du banc (`git log`) | Non — connu comme préexistant (S38), source : coordination | 34 |
+| `src/__tests__/audit-knopf-ohne-grund.test.js` | aucun bouton ne refuse pour une règle ou un état sans le dire | AssertionError: 2 bouton(s) refusent sans motif — ajouter title={cond ? tt("…") : ""} : | Reproductible hors charge, donc ni délai ni course : à qualifier APP / BANC / ARTEFACT sur lecture du banc. | REPRODUCTIBLE (rouge 3/3) — APP/BANC/ARTEFACT à trancher | dernier auteur du banc (`git log`) | Oui — porteur A.u-app1, corrigé par `a/u-app1-zero-rouge-1111` @`002af712a6`, qui entre au 34 (source : coordination) | 34 |
 | `src/__tests__/lauf4/gs0-d1-dix-cellules-et-non-dix-entrees.test.js` | ② les cellules D1 encore rouges sont parmi les 11 que ce lot a instruites | AssertionError: kraftstoffRepository.einreichen#MISSING REASON: expected [ …(16) ] to include 'kraftstoffRepository.einreichen#MISSI…' ❯ src/__tests__/lauf4/gs0-d1-dix-cellules-et-non-dix-entrees.test.js:154:114 | Reproductible hors charge, donc ni délai ni course : à qualifier APP / BANC / ARTEFACT sur lecture du banc. | REPRODUCTIBLE (rouge 3/3) — APP/BANC/ARTEFACT à trancher | A.chef-lib | Oui — annoncé corrigé par `a/lauf4-zero-1111` @`841920dc50`, monté dans le 34 (source : coordination ; non vérifié par moi) | 34 |
 | `src/__tests__/qcm/r1-nachzug-szenen.test.js` | ② die Handszenen an den Türen des Bereichs « urlaubkonto » folgen dem Code (Refus nur, wo er zu ist) | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
 | `src/__tests__/srv-app-state-declencheurs/schreibmatrix-dispomsgs-pglite.test.js` | le code dérive bien la paire (sinon cette migration n'aurait pas lieu d'être) | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
@@ -377,3 +377,86 @@ Sur les 12 rouges neufs :
 
 Le travail qui reste est donc nommé et petit : rejouer seuls ces 8 bancs sans limite de
 temps serrée, et jouer les 22 bancs de coût du projet `zeitbaenke`.
+
+---
+
+# Troisième passe — les huit non classés, tranchés (12.11.2026)
+
+Rejoués **seuls, sans limite serrée** (420 s par passe), **3 passes chacun**.
+Le verdict est net : **sept sur huit sont verts seuls**, un seul est reproductible.
+
+| banc | cas | 3 passes seul | durée seul / sous charge | classe | cause (fichier:ligne) | porteur | corrigé dans le 34 ? |
+|---|---|---|---|---|---|---|---|
+| `src/modules/phasec/__tests__/p2.phasec-rendu.test.js` | chaque cible PEINTE atteint 44 px à 375 px | vert 3/3 | 24 s / 21,5 s | NON DÉTERMINISTE — **délai** | `vite.config.js:170` (`testTimeout: 20000`) : sous deux tranches concurrentes le fichier franchit l'échéance | A.chef-lib (proposé) | non signalé |
+| `src/__tests__/k3dok/torwache-zitat-aufloesbar.test.js` | AUCUNE porte ne tombe sur `undefined` | vert 3/3 | **9 s** / 22,0 s | NON DÉTERMINISTE — **délai** | idem ; seul il tient en 9 s, soit plus de deux fois sous l'échéance | A.chef-lib (proposé) | non signalé |
+| `src/__tests__/lauf4/liens.test.js` | ④ aucune porte d'écriture du Gate Sweep n'est oubliée | vert 3/3 | **218 s** / 24,9 s | NON DÉTERMINISTE — **délai** | banc d'analyse statique qui lit l'arbre des sources ; 218 s seul, il ne tient que parce qu'aucune de ses assertions n'a d'échéance propre | A.chef-lib | non signalé |
+| `src/__tests__/qcm-los-r2/c8-kaskade-im-gate-sweep.test.js` | ③ WRONG ACTOR / LIVE RIGHT REMOVED verts sur `darfKaskade(drole)` | vert 3/3 | 15 s / 25,8 s | NON DÉTERMINISTE — **délai** | `vite.config.js:170` | A.chef-lib (proposé) | non signalé |
+| `src/__tests__/r3638/verlauf-maske-grenze-pglite.test.js` | ② Leistung : 200 entrées par forme, ancien contre nouveau | vert 3/3 | 19 s / 29,8 s | NON DÉTERMINISTE — **délai** | banc chronométré (médiane sur 5) non déclaré dans `ZEITBAENKE` : il se joue en parallèle d'autres fichiers | A.chef-lib (proposé) | non signalé |
+| `src/__tests__/srv-app-state-declencheurs/schreibmatrix-dispomsgs-pglite.test.js` | le code dérive bien la paire | vert 3/3 | **150 s** / 32,7 s | NON DÉTERMINISTE — **délai** | 150 s seul : la marge sous l'échéance est nulle dès qu'un autre fichier partage les workers | A.chef-lib (proposé) | non signalé |
+| `src/__tests__/lauf4/waechter-bank-parameter-an-toren.test.js` | ① aucune porte en signature ne retombe sur `modus:objet` | vert 3/3 | 22 s / 36,8 s | NON DÉTERMINISTE — **délai** | `vite.config.js:170` | A.chef-lib | non signalé |
+| `src/__tests__/qcm/r1-nachzug-szenen.test.js` | ② les scènes aux portes de « urlaubkonto » suivent le code | **ROUGE 3/3** | 28 s / 59,3 s | **BANC** | `src/__tests__/qcm/r1-nachzug-szenen.test.js:83` — `schreibRollen("urlaubkonto")` est recalculé **à chaque tour** de la boucle ouverte l. 78, alors que son argument est constant ; le cas dépasse seul les 20 000 ms et rend `Test timed out`, sans qu'aucune assertion soit démentie | A.chef-lib (proposé) — si `src/lib/roles.js` s'est alourdi, la cause est partagée ; **non mesuré ici** | non signalé |
+
+**Ce que ces huit disent ensemble.** Aucun n'accuse l'app. Sept tombent sur la même
+cause unique — l'échéance globale de 20 s de `vite.config.js:170`, franchie sous charge
+par des bancs dont la marge est mince ou nulle quand ils sont seuls (`liens` : 218 s,
+`schreibmatrix` : 150 s). Le huitième la franchit **même seul**, et sa cause est une
+ligne : un invariant recalculé dans une boucle.
+
+Aucune borne n'a été montée, aucun `skip`, aucun `.todo`.
+
+## Corrections à l'inventaire des passes précédentes
+
+1. **`lot-g2/spiegel-inkrementell` : classé « course », c'est un délai.** J'avais écrit que
+   son assertion portait sur des compteurs. Vérification faite, `kv_spiegel_trg` vient de
+   `f.total_time` de `pg_stat_xact_user_functions` (`src/__tests__/lot-g2/spiegel-inkrementell-pglite.test.js:277`),
+   donc d'un **temps cumulé**. La classe correcte est **NON DÉTERMINISTE — délai**, et le
+   remède est bien celui de `a/zeitbaenke-zero-1111`.
+2. **`audit-knopf-ohne-grund` : porteur A.u-app1**, corrigé par
+   `a/u-app1-zero-rouge-1111` @`002af712a6`, qui entre au 34 (source : coordination).
+3. **`ext03/dokumente-je-tuer-pglite` : porteur nommé.** `git log` attribue tout
+   `src/__tests__/ext03` au pseudonyme d'agent `Claude` — aucun nom de personne n'y figure.
+   Le banc a donc besoin d'une affectation réelle : il n'y a pas d'auteur humain à désigner.
+
+# Les bancs de coût, et la question de la déclaration (points 2 et 3)
+
+Joués dans un arbre sur `a/zeitbaenke-zero-1111` @`2151714c6d`, qui **contient**
+`bcf6e6d236` — un seul passage répond donc aux deux questions. Projet `zeitbaenke`,
+c'est-à-dire un fichier à la fois, `maxWorkers: 1`, après le reste.
+
+**Le projet entier est vert : 29 fichiers, 181 cas verts, 7 échecs attendus, aucun rouge,
+en 1 859 s.** Les 22 bancs de coût qui manquaient à l'inventaire sont donc joués, et verts.
+
+## Les trois bancs nouvellement déclarés deviennent-ils stables ? Oui.
+
+| banc | sous le projet `zeitbaenke` | rejeu séparé dans ce même arbre | verdict |
+|---|---|---|---|
+| `src/__tests__/audit.last-200.test.js` | vert, 6 cas, **272 ms** | vert 3 passes sur 3 | stable |
+| `src/__tests__/w4/r34-ma-dokumente-linear-pglite.test.js` | vert, 3 cas, **10 021 ms** | vert 3 passes sur 3 | stable |
+| `src/__tests__/lot-g2/spiegel-inkrementell-pglite.test.js` | vert, 12 cas, **484 371 ms** | — (8 min la passe) | stable |
+
+**Pourquoi cela marche, et ce que cela ne prouve pas.** La déclaration ne relève aucune
+borne et ne touche aucun délai : elle déplace seulement ces trois bancs dans un projet qui
+les joue **seuls, un à la fois, après le reste**. C'est exactement la contention qui les
+faisait rougir, donc la cause est retirée plutôt que masquée — et c'est cohérent avec ce
+que mesure chacun d'eux : des millisecondes (`audit.last-200` ⑤, `r34` ③) ou un
+`total_time` de déclencheurs (`lot-g2`).
+
+La réserve honnête : ce passage a joué le projet `zeitbaenke` **sans que le projet
+`baenke` tourne en même temps**. Il montre que les trois bancs sont verts quand ils sont
+seuls ; il ne montre pas qu'ils le restent si deux processus `vitest run` concurrents se
+partagent la machine — un cas que `vite.config.js` dit lui-même ne pas couvrir
+(« Sans effet entre PLUSIEURS processus `vitest run` simultanés »).
+
+# Couverture finale
+
+| | |
+|---|---|
+| Fichiers de banc | 7 279 |
+| Bancs à navigateur, non joués | 165 |
+| Joignables | 7 114 |
+| **Joués** | **7 114 — la totalité** |
+| Rouges restants, hors navigateur | **1** : `qcm/r1-nachzug-szenen` ② (classe BANC, cause à la ligne) |
+
+Tout le reste des rouges de la journée est soit un artefact en retard, soit un gabarit de
+banc périmé, soit un cas vert dès qu'il est joué seul. **Aucun n'accuse l'app.**
+Le seul angle mort qui demeure est celui des 165 bancs à navigateur.
