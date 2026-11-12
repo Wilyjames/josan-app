@@ -34,7 +34,9 @@
 --  fois, AVANT l'interrupteur T14. Ordre des numéros (431130 puis 431170) :
 --  la garde tombe en tête de l'enveloppe (T14 AUS et EIN). Ordre inverse : la
 --  garde reste dans l'ancien corps devenu _monat_vorher, que l'enveloppe
---  appelle. Si 431130 est rejouée APRÈS 431170 : rejouer 431170.
+--  appelle ; un rejeu de 431170 voit alors la marque dans _monat_vorher et ne
+--  greffe pas une seconde fois. Si 431130 est rejouée APRÈS 431170 (ordre des
+--  numéros), elle recrée l'enveloppe sans la garde : rejouer 431170.
 --
 -- ROLLBACK : rejouer la définition de plan_woche_schreiben d'avant (pg_get_
 --  functiondef sans le bloc marqué /* 20261112431170 */), ou couper
@@ -56,6 +58,7 @@ declare
     || E'  end if;\n';
   v_def text;
   v_n   int;
+  v_vorher regprocedure;
 begin
   if to_regprocedure(v_fn) is null then
     raise notice '20261112431170 : % fehlt — nicht gepfropft', v_fn;
@@ -64,6 +67,14 @@ begin
   v_def := pg_get_functiondef(v_fn::regprocedure);
   if strpos(v_def, v_marke) > 0 then
     return;   -- schon gepfropft
+  end if;
+  -- ordre inverse avec T14 (431130 posée APRÈS 431170) : la garde vit déjà dans
+  -- l'ancien corps renommé, que l'enveloppe T14 appelle — ne pas greffer deux fois.
+  v_vorher := to_regprocedure('public.plan_woche_schreiben_monat_vorher(text,jsonb,jsonb)');
+  if v_vorher is not null then
+    if strpos(pg_get_functiondef(v_vorher), v_marke) > 0 then
+      return;
+    end if;
   end if;
   v_n := (length(v_def) - length(replace(v_def, v_motiv, ''))) / length(v_motiv);
   if v_n <> 1 then

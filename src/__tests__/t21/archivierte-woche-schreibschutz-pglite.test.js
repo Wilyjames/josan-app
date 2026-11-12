@@ -68,6 +68,10 @@ const mitEmpreinte = (rolle, t, l, neu) => als(rolle, async () => (await q("sele
 let alt = {};
 const PRUEF = "public.plan_woche_schreiben(text,jsonb,jsonb)";
 const def = async () => (await q(`select pg_get_functiondef('${PRUEF}'::regprocedure) d`))[0].d;
+// avec T14 (431130) dans l'ordre inverse, la garde vit dans l'ancien corps renommé : on compte les deux.
+const VORHER = "public.plan_woche_schreiben_monat_vorher(text,jsonb,jsonb)";
+const defs = async () => (await q(`select coalesce(string_agg(pg_get_functiondef(p::regprocedure), E'\n' order by p), '') d
+  from unnest(array[to_regprocedure('${PRUEF}'), to_regprocedure('${VORHER}')]) p where p is not null`))[0].d;
 
 beforeAll(async () => {
   db = await r32Base(OHNE ? { ohne: [MIGRATION] } : undefined);
@@ -132,12 +136,12 @@ describe("431170 · une semaine archivée ne s'écrit plus (extension de 402100)
   });
 
   it("⑤ la greffe : une seule marque, rejouée deux fois sans effet", async () => {
-    const d0 = await def();
+    const d0 = await defs();
     expect(d0.split("/* 20261112431170").length - 1).toBe(1);
     expect(d0).toContain("'woche_archiviert'");
     const sql = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIGRATION), "utf8");
     expect(sql).not.toMatch(/\bdelete\s+from\b|create\s+trigger|\bgrant\b|\brevoke\b/i);
     for (let i = 0; i < 2; i++) await db.exec(sql);
-    expect(await def()).toBe(d0);
+    expect(await defs()).toBe(d0);
   });
 });
