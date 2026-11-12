@@ -58,22 +58,25 @@ Trois points, posés ici à la demande du chef de lot :
    (`VITE_SUPABASE_URL_PRODUKTION`, `VITE_SUPABASE_URL_STAGING`, `VITE_SUPABASE_KEY_PRODUKTION`,
    `VITE_SUPABASE_KEY_STAGING`, `SUPABASE_ACCESS_TOKEN` — noms seuls, jamais les valeurs), et
    `src/supabase.js` retombe sur une adresse de prod cuite quand seule `VITE_SUPABASE_URL` est posée.
-   La sonde @444a8ce680 force donc les sept variables à `http://127.0.0.1:9` / `bidon` AVANT
-   `createServer`, retire le jeton d'accès, et s'arrête (code 3) si vite a lu une vraie adresse.
-   Première ligne attendue : « clés bidon vérifiées ».
-2. **Tout autre processus** (pilote de modales, `foto.mjs`, vitest, build) se lance sous la même
-   enveloppe : `env -u SUPABASE_ACCESS_TOKEN VITE_SUPABASE_URL_PRODUKTION=http://127.0.0.1:9
+   Les sept variables sont donc forcées à `http://127.0.0.1:9` / `bidon` AVANT `createServer`, le
+   jeton d'accès est retiré, et le processus s'arrête (code 3) si vite a lu une vraie adresse.
+   Première ligne attendue de tout instrument : « clés bidon vérifiées ».
+2. **Un seul endroit : `scripts/m3-css/abri.mjs`** (M3.chef-css @71a27ead9a). Il pose les clés à
+   l'import, `pruefe(server)` contrôle après `listen()`, `abriter(ctx, fremd)` coupe HTTP **et**
+   WebSocket hors `127.0.0.1`/`localhost` sur tout le contexte, avant `newPage` — `page.route` ne
+   voit PAS les WebSocket, c'est par là qu'un realtime de prod s'était ouvert. `sonde.mjs`,
+   `foto.mjs` et `explore.mjs` l'importent ; **mon pilote de modales et mon `lister.mjs` aussi**
+   (recâblés, plus aucune garde recopiée à la main). Tout processus lancé hors de ces outils
+   (vitest, build) passe par l'enveloppe équivalente :
+   `env -u SUPABASE_ACCESS_TOKEN VITE_SUPABASE_URL_PRODUKTION=http://127.0.0.1:9
    VITE_SUPABASE_URL_STAGING=http://127.0.0.1:9 VITE_SUPABASE_URL=http://127.0.0.1:9
    VITE_SUPABASE_KEY_PRODUKTION=bidon VITE_SUPABASE_KEY_STAGING=bidon VITE_SUPABASE_KEY=bidon
-   VITE_SUPABASE_ANON_KEY=bidon <commande>`. Dans Playwright, DEUX gardes : `page.route` qui
-   `abort()` tout ce qui n'est pas `127.0.0.1` / `data:` / `blob:`, ET `ctx.routeWebSocket` qui
-   `connectToServer()` pour `127.0.0.1`/`localhost` et `close()` partout ailleurs — `page.route`
-   ne voit PAS les WebSocket, c'est par là qu'un realtime de prod s'était ouvert.
+   VITE_SUPABASE_ANON_KEY=bidon <commande>`.
 3. **Jamais de `dist/` servi** (`vite preview` interdit), jamais un domaine de prod ou de staging.
    Local seulement, vite DEV sur 127.0.0.1, port éphémère, HMR coupé.
 
-Le dernier décompte de la sonde (« requêtes hors 127.0.0.1 : N (dont WebSocket : N) ») doit valoir
-**0 (dont WebSocket : 0)** et figurera dans le RENDU.
+Le dernier décompte de chaque instrument (« requêtes hors 127.0.0.1 : N (dont WebSocket : N) ») doit
+valoir **0 (dont WebSocket : 0)** et figurera dans le RENDU.
 
 ## 4. Ce qui a tourné, et l'arrêt
 
@@ -118,22 +121,72 @@ sera mesuré aux 10 largeurs × 2 thèmes et écrit dans le même `.jsonl` sous 
 | 11 | konto | Passwort ändern | `src/legacy/App.jsx` l. 3607 |
 | 12 | (tous) | Recherche globale · Bestätigen (confirmation) | `src/components/{GlobalSearch,Bestaetigen}.jsx` |
 
+### Onglets internes
+
+Relevés pendant la passe partielle (47 des 67 écrans balayés avant l'arrêt) : **25 onglets sur
+8 écrans**. Liste provisoire, à confirmer au feu vert :
+
+| Écran | Onglets |
+|---|---|
+| lage | Heute · Diese Woche · Dieser Monat · Später · Ohne Datum · KW 46 |
+| postfach | Zu tun · Nach Zeitraum · Deckung · Eingang |
+| datencenter | Dokumente · Dossiers · Zu klären |
+| dokumente | 100 SI · 150 SA · 175 SA W · 200 HELFER |
+| abwesenheiten | Übersicht · Zeiterfassung |
+| durchfuehrung | Durchführungs-Board · Zeiterfassung |
+| fuel | Ausgabe · Rückgabe · Anfragen |
+| fzzuord | Bedarf · Wochenrückblick |
+
+(Les compteurs collés aux libellés — « Dossiers18 », « Anfragen3 » — sont la cause du bug du § 6.)
+
+Les 20 écrans non encore balayés vont de `schulungen` à `konto`. Les sources disent que des onglets
+y restent à trouver, au moins dans `src/modules/lohn/components/{PruefassistentPanel,BueroTab}.jsx`
+(écrans LOHN), `src/modules/verwaltung/components/PlansperreJeFunktion.jsx` et
+`src/modules/mitteilungen/components/MitteilungenZentrale.jsx`.
+
+### Le pilote
+
 Le pilote (`pilote-modales.mjs`, non commité, code donné au § 7) a deux modes : `--decouvrir`, qui
 clique les ouvreurs visibles d'un écran et retient ceux qui font apparaître un voile
 (`.modal-bg,[role="dialog"],[aria-modal="true"],.k2-modal,.datei-vorschau-bg,.phc-voile,.kmo-voile,
 .pa2-schleier,.tut-schleier` — la barre latérale mobile `.side-ov` n'en est pas un), et `--mesurer`,
 qui rouvre chaque cible et appelle la MÊME fonction `messen` que la sonde, au même format de ligne.
 
-## 6. Correction de sonde proposée (bug prouvé)
+## 6. Correction de sonde : repli par RANG (à greffer sur la clef stable)
 
-**Symptôme** : 20 cases perdues sur 20 mesurées, toutes `lage›Ohne Datum14` → `onglet introuvable`
-(10 largeurs × 2 thèmes).
-**Cause** : la sonde recense les onglets par leur texte (`« Ohne Datum14 »`), puis revient sur l'écran
-et cherche ce texte à l'identique. Le libellé porte un COMPTEUR, qui a changé entre-temps : plus
-aucun onglet ne correspond. Tout onglet à compteur est donc perdu, sur tous les profils.
-**Correctif** : retenir AUSSI le rang de l'onglet au recensement ; à la reprise, chercher le libellé
-exact, puis le libellé privé de ses chiffres de fin, puis retomber sur le rang. Le nom de la case
-reste le libellé d'origine, donc la sortie ne bouge pas. Le diff exact part au chef dans le RENDU.
+**Symptôme** : 20 cases perdues sur ma passe partielle, toutes `lage›Ohne Datum14` →
+`onglet introuvable` (10 largeurs × 2 thèmes).
+**Cause** : la sonde recense les onglets par leur TEXTE, puis revient sur l'écran et cherche ce texte
+à l'identique. Le libellé porte un COMPTEUR, qui a changé entre-temps : plus aucun onglet ne
+correspond. Tout onglet à compteur est perdu, sur n'importe quel profil — « Dossiers18 »,
+« Zu klären23 », « Anfragen3 », « Heute24 » sont tous dans ce cas.
+**Ce qui est retenu** : M3.audit-dispo a trouvé le même défaut et le corrige par une CLEF STABLE
+(`data-anker` / `data-testid` et attributs de données, texte sans puces à défaut). C'est cette
+correction que le chef intègre dans la sonde partagée ; la mienne ne la remplace pas.
+**Ce que j'ajoute** : un REPLI PAR RANG en dernier recours, pour l'onglet qui n'a ni clef stable ni
+libellé reconnaissable — on retient le rang de l'onglet au recensement, et la reprise essaie le
+libellé exact, puis le libellé privé de ses chiffres de fin, puis le rang. Le nom de la case reste
+le libellé d'origine : la sortie ne change pas de forme. `node --check` passe.
+
+```diff
+@@ scripts/m3-css/sonde.mjs @@
+-      if (ONGLETS) onglets = await page.evaluate((sel) => [...new Set([...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30)).filter(Boolean))], ONGLETS_SEL);
++      // un onglet dont le libelle porte un compteur (« Ohne Datum14 ») change de texte entre le
++      // recensement et la reprise de l'ecran — on garde AUSSI son rang, et la reprise y retombe.
++      if (ONGLETS) onglets = await page.evaluate((sel) => { const vus = new Set(); const r = []; const tous = [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length); tous.forEach((e, i) => { const o = (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30); if (!o || vus.has(o)) return; vus.add(o); r.push({ o, i }); }); return r; }, ONGLETS_SEL);
+       await messeAlle(view, fait);
+     } catch (e) { fehlt(view, fait, e); await neu(); }
+-    for (const o of onglets) {
++    for (const { o, i: rang } of onglets) {
+       const name = `${view}\u203a${o}`;
+       const f2 = new Set();
+       try {
+         await page.setViewportSize({ width: basisB, height: 900 });
+         if (!(await gehe(page, profil, view))) throw new Error("écran introuvable");
+-        const ok = await page.evaluate(([sel, o]) => { const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30) === o); if (!el) return false; el.click(); return true; }, [ONGLETS_SEL, o]);
++        const ok = await page.evaluate(([sel, o, rang]) => { const tous = [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length); const txt = (e) => (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30); const nu = (t) => t.replace(/\d+$/, "").trim(); const el = tous.find((e) => txt(e) === o) || tous.find((e) => nu(txt(e)) === nu(o)) || tous[rang]; if (!el) return false; el.click(); return true; }, [ONGLETS_SEL, o, rang]);
+         if (!ok) throw new Error("onglet introuvable");
+```
 
 ## 7. POINT D'ARRÊT
 
@@ -143,16 +196,21 @@ Fait :
 - branche `m3/audit-admin-1111` créée depuis 8ccb1e3112 ;
 - base d'audit montée et vérifiée (`0b8175ce32` + PATCH-App.jsx, App.jsx 22 520 l.) ;
 - outils partagés pris (sonde @444a8ce680, `messen.js`, `audit-json.mjs`, `foto.mjs`) ;
-- pilote de modales écrit et relu, avec clés bidon + `page.route` + `ctx.routeWebSocket` ;
+- pilote de modales et `lister.mjs` écrits, relus, puis RECÂBLÉS sur l'abri commun `abri.mjs`
+  (@71a27ead9a) : plus aucune garde recopiée à la main, `pruefe(server)` après `listen()`,
+  `await abriter(ctx, fremd)` avant `newPage` ;
+- outils durcis repris dans le worktree : `abri.mjs`, `sonde.mjs`, `foto.mjs`, `explore.mjs` ;
 - script de masquage écrit (§ 8) ; liste des 67 écrans et des 12 voiles établie depuis le code ;
-- correctif de sonde identifié et prêt.
+- repli par rang prêt à greffer sur la clef stable de M3.audit-dispo (§ 6, diff) ;
+- onglets internes relevés sur les 47 écrans déjà balayés (§ 5).
 
 Mesure partielle conservée hors dépôt (scratchpad) : **962 lignes, 72 écrans/onglets, 20 cases en
 erreur** — issue de la passe tuée à 06:29:55Z. Elle ne sera PAS versée telle quelle : la passe
 repartira de zéro au feu vert, sur le même `.jsonl` (la dernière mesure d'une case gagne).
 
 À faire au feu vert, dans l'ordre :
-1. relancer la sonde complète (67 écrans × 10 largeurs × 2 thèmes × onglets), vérifier
+1. relancer la sonde complète (67 écrans × 10 largeurs × 2 thèmes × onglets) — découpée par
+   `--views` en 2 ou 3 lots parallèles si la passe d'un bloc dépasse ~60 min — et vérifier
    « clés bidon vérifiées » en première ligne et « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) »
    en dernière ;
 2. rejouer par `--views` les cases en erreur, sonde corrigée (§ 6), jusqu'à 0 erreur et 0 manquante ;
