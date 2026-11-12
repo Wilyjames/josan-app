@@ -28,3 +28,9 @@ Rejeu : `SCHALTER_SQL=… ./rejeu2.sh <profil> "<libellé>"`. Patch local, jamai
 - Table des 28 interrupteurs EIN pour A : bus …222203Z-dayr, copie dans `corps-table28.md`. 22 sondes jouées en AUS et en EIN : 0 régression, aucune clé exercée de façon visible. Outil : `sondes-diff.sh`.
 - Train 33 figé @71c4b037b0, valable pour @9da32eaea6 : 0 régression, 15 rouge→vert, 55 verts. Rendu à A.chef-train : bus …235533Z-zlnk, copie dans `corps-t33.md`. Outil : `rejeu-t33.sh` (BASE=<sha>, local, sans push).
 - gf-c-12 × 428800 : en EIN, l'adresse est protégée, mais le PATCH rend 200 sans message. Rendu à chef-serveur-2 : bus …213311Z-xkvm.
+
+## 04:40Z — TRAIN 33 EN PROD @8ccb1e3112
+- Rejeu officiel des 21 profils, avec les interrupteurs exacts. Les RAPPORT sont écrits sur les branches m2/p-*.
+- 0 régression. Verts identiques au FIGÉ-4 : 55 prouvés, + off-c-01 (sonde instable, verte cette fois). 33 rouges.
+- Bancs passés au rouge→vert depuis la 32q : 15. Liste : `verts-prod33-8ccb1e3112.txt`.
+- Les FIGÉ 2, 3 et 4 ont été rendus à A.chef-train : bus …003936Z-54ln, …013225Z-l3eq, …040550Z-bg0u.
