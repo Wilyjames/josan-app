@@ -1,4 +1,4 @@
-# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 17:41Z
+# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 18:12Z
 ## Rôle et fichiers dont je suis le seul auteur
 Fenêtre de A.chef-uniques (session_016ocQJbAK3xyVBTf2pLvKnF). Poste : src/legacy/App.jsx, par remplacements seuls (wc 22520).
 Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__tests__/t36/ (E1/E2 + _analyse.js + fixtures), src/__tests__/_quelle.js, src/modules/stammdaten/StammdatenSchirm.jsx, docs/t36/STAMMDATEN-AUS-APP-JSX.md.
@@ -11,6 +11,7 @@ Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__
   · 8 bancs navigateur rejoués par A.chef-uniques sur @ed19cb6e48 : 38/38. Rapport : docs/t36/STAMMDATEN-AUS-APP-JSX.md. Pas en train.
 - Plus tôt (11.11), en attente de train : j @a00889dcc4 · wochejahr @f2a35d32b1 · hotfix-krank-offline @9145b87255 · f @806a725da7 · zero-rouge @002af712a6.
 ## REPRISE M2.u-app1-a (12:12Z)
+- 18:12Z : VEILLE jusqu au GO du 35 (M2 17:58Z). T36 @7a3ad26362 dans le 35 (chef-train-a 11324/0) ; aucun commit dessus ; après GO, rejouer les lecteurs T36 sur la tête posée. MaPlan @550e9e2295 : BON chef-uniques (…kh3g, 143/143 hors NAV), 20 NAV chez chef-preuves. zero-nav @f045473766 : 3/3 verts navigateur (…1npn). Jeton : AUCUN. FAUTES au 36 sur branche neuve basée sur le 35 posé (import mort App.jsx:314, design-stamm-5, emport MaBestZaehler/maSichtbareKarten, 15 imports muets) ; jeton chez chef-uniques-a, file : reste-non-fait, smart-f3, puis moi.
 - PASSÉ reçu (12:03Z, @c1979c3b8d). INFO « a la main » envoyée à M2 et A.chef-uniques (bus …zld4, …xnp0).
 - Jeton App.jsx : NON tenu. Aucun commit sur les branches de code depuis la reprise.
 - EN COURS : suite complète non navigateur de T36 sur @c1979c3b8d, worktree scratchpad/wd, tranche 1/3 lancée 12:16Z (12:48Z : toujours en cours, pas de FAIL vu) (une tranche par tâche de fond, sorties scratchpad/t36-voll-<i>.json). Exclus : 136 fichiers chromium/playwright + **/*browser*. env -u des 6 VITE_SUPABASE_*. dist/ supprimé entre tranches.
