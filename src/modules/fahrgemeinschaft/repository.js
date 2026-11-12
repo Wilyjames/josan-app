@@ -4,13 +4,13 @@
 //  (Einsatzplanung + Fuhrpark) : les deux profils écrivent ICI, la file
 //  sérialisée empêche qu'ils s'écrasent. Chaque acte est tracé (§1).
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository, KOLLISION_MELDUNG } from "../../lib/storage.js"; import * as storageModul from "../../lib/storage.js";   // PR-verw-c-09 : la porte nachPruefungSetzen (a/l-storage-1111), lue si elle existe
 import { torWache } from "../../lib/torwache.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { berlinTag, berlinTagPlus, berlinTeile } from "../../lib/dates.js";
-import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm, sitzplaetze, ueberbelegt, plaetzeVorgabe, fgAlsFahrten } from "./logic.js";
+import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm, sitzplaetze, ueberbelegt, plaetzeVorgabe, belegungsFehler, fgAlsFahrten } from "./logic.js";
 // La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
 // VT10F-G4-001 (10.09.2026) — le droit AVANT le magasin, comme chez Fuhrpark
@@ -70,7 +70,7 @@ async function monatSperrePruefen(datum, was, { hintergrund = false } = {}) {   
 const schonUnterwegs = (fahrten, datum, baustelle, ausserId) =>
   fahrten.filter((x) => x.id !== ausserId && x.datum === datum
     && gleich(x.baustelle) === gleich(baustelle)).length;
-
+/** PR-verw-c-10 : le parc pour juger un véhicule AU MOMENT d'écrire — la fiche relue dans state:fuhrpark quand elle y est (le Fuhrpark a pu la passer en Werkstatt depuis l'ouverture de l'écran), sinon la liste de l'écran (comportement d'avant). */ async function parcFrisch(fahrzeugId, liste) { if (!fahrzeugId || fahrzeugId === "privat") return liste; let fz; try { const S = await sGet("state:fuhrpark", null); fz = S && Array.isArray(S.fahrzeuge) ? S.fahrzeuge.find((x) => x && x.id === fahrzeugId) : null; } catch { fz = null; } if (!fz) return liste; return [...(Array.isArray(liste) ? liste.filter((x) => x && x.id !== fahrzeugId) : []), fz]; }
 const MEHRFAHRZEUG_PFLICHT =
   "Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht";
 
@@ -133,7 +133,7 @@ const _roh = {
     // Grund (l'objectif : pas de véhicules inutiles).
     const schonDa = schonUnterwegs(alt, daten.datum, daten.baustelle, null);
     if (schonDa > 0 && !String(daten.mehrfahrzeugGrund || "").trim())
-      throw new Error(MEHRFAHRZEUG_PFLICHT);
+      throw new Error(MEHRFAHRZEUG_PFLICHT); { const belegt = belegungsFehler(alt, daten, { fahrzeuge: daten.fahrzeuge }); if (belegt) throw new Error(belegt); }   // PR-dispo-c-01/02 : une voiture, un conducteur, une Fahrt à la fois — sur la liste FRAÎCHE
     const f = { id: rid(), datum: daten.datum, baustelle: daten.baustelle,
       abfahrtOrt: daten.abfahrtOrt || "", abfahrtZeit: daten.abfahrtZeit || "",
       // Bloc 25 : la DESTINATION est un champ propre (défaut : la Baustelle).
@@ -169,7 +169,7 @@ const _roh = {
       await monatSperrePruefen(patch.datum, "Fahrt in diesen Monat verschieben");
     // Le rôle/droit est un PARAMÈTRE du contrôle, pas une donnée de la Fahrt —
     // exactement comme `fahrzeuge`/`fuehrerscheine` juste en dessous.
-    delete neu.rolle;
+    delete neu.rolle; delete neu.erwartet; if (patch && patch.erwartet && typeof patch.erwartet === "object" && Object.keys(patch.erwartet).some((k) => String(f[k] ?? "") !== String(patch.erwartet[k] ?? ""))) throw new Error(KOLLISION_MELDUNG);   // PR-dispo-c-03 : un champ touché que l'autre a changé depuis l'ouverture → refus, rien n'est écrit
     delete neu.schreibRechte;
     // VT10F-G4-003 (10.09.2026) — poser un NOUVEAU fahrerId non-nul efface
     // toute ancienne trace de défaillance : même geste que `fahrerZurueck`
@@ -208,7 +208,7 @@ const _roh = {
     // Même raison que le véhicule : une règle posée à la seule création se
     // contourne par une modification. Changer la destination ou le jour, c'est
     // se poser la question du deuxième véhicule pour la PREMIÈRE fois.
-    if (patch && ("baustelle" in patch || "datum" in patch)) {
+    if (patch && ["fahrzeugId", "fahrerId", "datum", "abfahrtZeit"].some((k) => k in patch && patch[k] !== f[k])) { const belegt = belegungsFehler(alt, neu, { ausserId: id, fahrzeuge: patch.fahrzeuge }); if (belegt) throw new Error(belegt); } if (patch && ("baustelle" in patch || "datum" in patch)) {   // PR-dispo-c-01/02 : « Fahrt bearbeiten » aussi (une voiture, un conducteur)
       const schonDa = schonUnterwegs(alt, neu.datum, neu.baustelle, id);
       if (schonDa > 0 && !String(neu.mehrfahrzeugGrund || "").trim())
         throw new Error(MEHRFAHRZEUG_PFLICHT);
@@ -786,7 +786,7 @@ const _fahrgemeinschaften = {
       throw new Error("Enthält unbestätigte Schichten — erst bestätigen lassen, dann Fahrgemeinschaft festmachen (§4).");
     // §17 / pas ③ : le véhicule doit pouvoir rouler AU MOMENT de valider —
     // même garde que les Fahrten (TÜV/Werkstatt), quand l'écran fournit le parc.
-    fahrzeugPruefen(fg.fahrzeugId, daten.fahrzeuge);
+    fahrzeugPruefen(fg.fahrzeugId, await parcFrisch(fg.fahrzeugId, daten.fahrzeuge));   // PR-verw-c-10 : la fiche RELUE (state:fuhrpark) juge, pas la liste de l'écran
     // pas ② : confrontée au planning ACTUEL quand l'écran le fournit —
     // un Vorschlag calculé il y a une heure peut être périmé.
     if (daten.pruefung) {
@@ -1842,4 +1842,25 @@ function plaetzeVonHand(neu, patch) {
   neu.plaetze = plaetzeVorgabe(patch.plaetze, neu.fahrzeugId, patch.fahrzeuge);
   if (ueberbelegt(neu))
     throw new Error(`Zu wenig Plätze (${neu.plaetze}) für ${(neu.mitfahrer || []).length} Mitfahrer — erst aussteigen lassen (Regel 8).`);
+}
+
+// ============================================================
+//  PR-verw-c-09 (11.11.2026) — LE REJEU HORS LIGNE CONTOURNAIT LA RÈGLE 9/10.
+//  A confirme hors ligne une Fahrgemeinschaft avec Bruno ; B, en ligne, en confirme une autre avec Bruno le
+//  même jour ; au retour du réseau le rejeu fusionnait les deux listes : Bruno dans deux FG « Bestätigt ».
+//  `pruefeKollision` le refuse en ligne ; la valeur FUSIONNÉE est maintenant rejugée par la porte de
+//  storage.js (`nachPruefungSetzen`, a/l-storage-1111) : un motif GARE l'entrée (« Ausstehende Änderungen »).
+//  Tant que la porte n'est pas au train, l'annonce ne fait rien (et rien ne casse).
+// ============================================================
+export function fgNachPruefung({ wert } = {}) {
+  const liste = wert && Array.isArray(wert.fahrgemeinschaften) ? wert.fahrgemeinschaften : [];
+  const bestaetigt = liste.filter((x) => x && x.status === "Bestätigt");
+  for (const fg of bestaetigt) {
+    try { pruefeKollision(bestaetigt, fg, fg.id); } catch (e) { return e.message; }
+  }
+  return null;
+}
+const nachPruefungTor = "nachPruefungSetzen" in storageModul ? storageModul["nachPruefungSetzen"] : null;   // `in` : un module simulé (vi.mock) n'est pas sondé par `get`
+if (typeof nachPruefungTor === "function") {
+  nachPruefungTor({ name: "fahrgemeinschaft", passt: (k) => String(k || "").replace(/^demo:/, "") === FAHRGN_KEY, pruefe: fgNachPruefung });
 }

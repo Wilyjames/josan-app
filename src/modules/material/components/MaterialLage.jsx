@@ -12,10 +12,11 @@ import { useMemo, useState } from "react"; import { secIkone } from "../../gemei
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
-import {
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import {
   MAT_LAGE, LAGE_WORT, lageVon, bestandsLage, wiederverwendung, materialAnalyse,
 } from "../bestandslage.js";
+import { einheitenWort } from "../verfolgungKpis.js";   // §17.24 : le mot des unités, une seule autorité
 
 const LAGE_FARBE = {
   verfuegbar: "green", reserviert: "amber", vorbereitet: "amber", unterwegs: "blue",
@@ -38,11 +39,26 @@ export default function MaterialLage({ positionen = [], bestand = [], freigeword
   const baustellen = useMemo(() => [...new Set([...positionen, ...freigeworden].map((p) => clean(p && p.baustelle)).filter(Boolean))].sort(), [positionen, freigeworden]);
 
   const lage = useMemo(() => bestandsLage([
-    ...bestand.map((a) => ({ menge: a.menge, status: "im Lager" })),
+    // §17.24 : l'unité voyage avec la quantité, des deux côtés — sinon le juge
+    // ne pourrait jamais dire « complet », même le jour où App.jsx la passe.
+    ...bestand.map((a) => ({ menge: a.menge, einheit: a.einheit, status: "im Lager" })),
     ...positionen,
   ]), [positionen, bestand]);
 
   const analyse = useMemo(() => materialAnalyse(positionen, bestand), [positionen, bestand]);
+
+  // ============================================================
+  //  11.11.2026 · REVUE c-material §17.24 — « 77 Einheiten » peut être 20
+  //  Kegel, 50 Meter et 7 Rollen : le mot « Einheiten » RECOUVRE le mélange
+  //  au lieu de le dire (BUGS-947 · S169-4/6). Le juge (`bestandsLage`)
+  //  prépare la vérité par famille d'unité ; il ne l'invente pas : tant
+  //  qu'une seule ligne arrive sans son unité, il le DIT, et l'écran s'en
+  //  tient au nombre d'aujourd'hui plutôt que de signer « Stück » par défaut.
+  //  (Les lignes viennent d'`App.jsx` l. 15766-15777 et ne portent pas encore
+  //  l'unité — demande partie, le fichier n'est pas à moi.)
+  // ============================================================
+  const zahlWort = (feld) => (lage.einheitenVollstaendig && (lage.einheiten[feld] || []).length
+    ? einheitenWort(lage.einheiten[feld]) : lage[feld]);
 
   // ------------------------------------------------------------
   //  04.09.2026 (règle 2 de Wilfrid) — audit C-6 / C-7 : les tuiles de « CE QUE
@@ -62,7 +78,7 @@ export default function MaterialLage({ positionen = [], bestand = [], freigeword
     gefahr: false, okLabel: tt("Schließen"),
   });
   const immobilLesen = (x) => frage({
-    titel: `${x.menge}× ${clean(x.name)}`,
+    titel: x.einheit ? `${x.menge} ${x.einheit} ${clean(x.name)}` : `${x.menge}× ${clean(x.name)}`,
     text: `🚧 ${x.baustelle} · ${x.tage} ${tt("Tage")} · ${euro(x.wertCt / 100)}`,
     details: tt("Diese Menge liegt draußen, ohne gebraucht zu werden.") + " "
       + tt("In der Echtzeit-Übersicht des Material-Journals lässt sie sich zurückholen oder umbuchen."),
@@ -81,7 +97,7 @@ export default function MaterialLage({ positionen = [], bestand = [], freigeword
     const treffer = [...bestand, ...positionen]
       .find((a) => clean(a.name).toLowerCase().includes(n.toLowerCase()));
     if (!treffer) return null;
-    return { name: treffer.name, ...wiederverwendung(
+    return { name: treffer.name, einheit: clean(treffer.einheit) || "", ...wiederverwendung(
       { artikelId: treffer.artikelId, name: treffer.name, menge: 9999, baustelle: zielBs },
       { vorhanden: [...positionen.map((p) => ({ ...p, lage: p.lage || lageVon(p.status), benutzt: p.benutzt })),
         ...freigeworden.map((p) => ({ ...p, lage: p.lage || "verfuegbar", storniert: true }))] }) };   // team (même Baustelle) · storniert · benutzt
@@ -98,20 +114,21 @@ export default function MaterialLage({ positionen = [], bestand = [], freigeword
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📦")}</span>
           <span className="sec-t">{tt("BESTANDSLAGE")}</span>
-          <span className="sec-act fns">{lage.gesamt} {tt("Einheiten")}</span>
+          <span className="sec-act fns">{lage.einheitenVollstaendig && lage.einheiten.gesamt.length
+            ? einheitenWort(lage.einheiten.gesamt) : `${lage.gesamt} ${tt("Einheiten")}`}</span>
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht.")}</div>
           <div className="kf-zahlen" style={{ marginTop: 10 }}>
             {MAT_LAGE.filter((l) => lage[l] > 0).map((l) => (
               <div key={l} className="kf-zahl">
-                <b className={"tnum " + (LAGE_FARBE[l] || "")}>{lage[l]}</b>
+                <b className={"tnum " + (LAGE_FARBE[l] || "")}>{zahlWort(l)}</b>
                 <span>{tt(LAGE_WORT[l])}</span>
               </div>
             ))}
-            <div className="kf-zahl"><b className="tnum green">{lage.frei}</b>
+            <div className="kf-zahl"><b className="tnum green">{zahlWort("frei")}</b>
               <span>{tt("frei verfügbar")}</span></div>
-            <div className="kf-zahl"><b className="tnum amber">{lage.gebunden}</b>
+            <div className="kf-zahl"><b className="tnum amber">{zahlWort("gebunden")}</b>
               <span>{tt("gebunden")}</span></div>
           </div>
         </div>
@@ -141,7 +158,11 @@ export default function MaterialLage({ positionen = [], bestand = [], freigeword
               {wieder.quellen.map((q, i) => (
                 <div key={i} className="kf-item gruen">
                   <div className="kf-item-h">
-                    <b className="kf-item-t">{`${q.nutzbar}× ${clean(wieder.name)}`}</b>
+                    {/* §17.24 : « 50× Kabel » promet des pièces. Quand l'unité
+                        est connue, elle se dit ; sinon le « × » d'aujourd'hui reste. */}
+                    <b className="kf-item-t">{wieder.einheit
+                      ? `${q.nutzbar} ${wieder.einheit} ${clean(wieder.name)}`
+                      : `${q.nutzbar}× ${clean(wieder.name)}`}</b>
                     <span className="grow" />
                     <span className="kf-chip gruen">{tt(q.grund)}</span>
                   </div>
@@ -186,7 +207,7 @@ export default function MaterialLage({ positionen = [], bestand = [], freigeword
                   <div key={i} className="kf-item orange klickbar"
                     role="button" tabIndex={0} title={tt("Öffnen")}
                     onClick={() => immobilLesen(x)} onKeyDown={tasteOeffnen(() => immobilLesen(x))}>
-                    <div className="kf-item-h"><b className="kf-item-t">{`${x.menge}× ${x.name}`}</b>
+                    <div className="kf-item-h"><b className="kf-item-t">{x.einheit ? `${x.menge} ${x.einheit} ${x.name}` : `${x.menge}× ${x.name}`}</b>
                       <span className="grow" />
                       <span className="kf-chip grau">{x.baustelle}</span>
                       <span className="kf-chip orange">{x.tage} {tt("Tage")}</span>
@@ -212,7 +233,7 @@ export default function MaterialLage({ positionen = [], bestand = [], freigeword
                   <div key={k.id ?? `${k.name}|${i}`} className="kf-item rot">
                     <div className="kf-item-h"><b className="kf-item-t">{k.name}</b>
                       <span className="grow" />
-                      <span className="fns">{k.menge} / {k.minMenge}</span>
+                      <span className="fns">{k.menge} / {k.minMenge}{k.einheit ? ` ${k.einheit}` : ""}</span>
                       <span className="kf-chip rot">−{k.fehlt}</span>
                     </div>
                   </div>
@@ -229,7 +250,7 @@ export default function MaterialLage({ positionen = [], bestand = [], freigeword
                   <div key={u.id ?? `${u.name}|${i}`} className="kf-item">
                     <div className="kf-item-h"><b className="kf-item-t">{u.name}</b>
                       <span className="grow" />
-                      <span className="fns">{u.menge} {tt("auf Lager")}</span>
+                      <span className="fns">{u.menge}{u.einheit ? ` ${u.einheit}` : ""} {tt("auf Lager")}</span>
                       <span className="kf-chip grau">
                         {u.monate == null ? tt("nie verbraucht") : `${u.monate} ${tt("Monate Vorrat")}`}
                       </span>
