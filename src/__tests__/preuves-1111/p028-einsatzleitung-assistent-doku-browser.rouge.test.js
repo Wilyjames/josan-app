@@ -1,6 +1,6 @@
 /* global process */
 // ROUGE VOULU : le Josan-Assistent dit « Ausgeführt … Den Schirm öffnen — durchgeführt » sans rien ouvrir, et la Dokumentation écrit « 1 Auffälligkeiten » — à verdir par la correction dans src/lib/assistent/auftragKatalog.js (l.163/174/206) + src/legacy/App.jsx (l.4735) et src/modules/dokumentation/components/DokumentationBereich.jsx (l.377-381)
-// RÉÉCRITURE DÉCLARÉE 12.11 (M2.chef-preuves) : témoin Lohn — le retour popstate est silencieux (P040-03, 70bdcc54d4, App.jsx:4830) ; le refus nommé est vérifié via l'assistant. 12 expect avant, 15 après.
+// RÉÉCRITURE DÉCLARÉE 12.11 (M2.chef-preuves) : témoin Lohn — le retour popstate est silencieux (P040-03, 70bdcc54d4, App.jsx:4830) ; le refus nommé est vérifié via l'assistant. 12 expect avant, 15 après. P028-1 : le compte rendu est capté à son apparition (MutationObserver, window.__berichte) ; précondition et assertions inchangées.
 // ============================================================
 //  PARCOURS 028 (11.11.2026) — Einsatzleitung · Statistik, Dokumentation,
 //  Bücher — AU NAVIGATEUR.
@@ -62,11 +62,11 @@ async function fragenUndJa(frage) {
   const feld = page.locator("input[placeholder^=\"Wer kann\"]").first();
   await feld.fill(frage); await feld.press("Enter");
   await page.waitForTimeout(2500);
+  await page.evaluate(() => { window.__berichte = []; });
   const ja = await knopf("Ja, ausführen");
   await page.waitForTimeout(3000);
-  const t = await text();
-  const k = t.lastIndexOf("Ausgeführt.");
-  return { ja, pfad: pfad(), bericht: k >= 0 ? t.slice(k, k + 200) : "", toasts: await toasts() };
+  const b = await page.evaluate(() => (window.__berichte || []).slice(-1)[0] || "");   // le dernier compte rendu paru (réécriture déclarée)
+  return { ja, pfad: pfad(), bericht: b, toasts: await toasts() };
 }
 
 beforeAll(async () => {
@@ -107,6 +107,13 @@ beforeAll(async () => {
     window.__toasts = [];
     const lesen = () => document.querySelectorAll(".toast").forEach((e) => { const s = e.innerText.replace(/\s+/g, " ").trim(); if (s && !window.__toasts.includes(s)) window.__toasts.push(s); });
     document.addEventListener("DOMContentLoaded", () => new MutationObserver(lesen).observe(document.body, { subtree: true, childList: true, characterData: true }));
+    // RÉÉCRITURE DÉCLARÉE 12.11 (P028-1, accord M2) : le compte rendu « Ausgeführt. … » est capté AU MOMENT où il paraît —
+    // « Ja, ausführen » ouvre l'écran (3e05e2c8f0, 70bdcc54d4), le compte rendu n'est plus dans le body quand le banc lit.
+    window.__berichte = [];
+    const fangen = (muts) => { for (const m of muts) { const ns = m.type === "characterData" ? [m.target.parentElement] : [...m.addedNodes].map((n) => (n.nodeType === 1 ? n : n.parentElement));
+      for (const n of ns) { if (!n || !n.innerText) continue; const t = n.innerText; const k = t.indexOf("Ausgeführt.");
+        if (k >= 0) { const s = t.slice(k, k + 200); if (window.__berichte[window.__berichte.length - 1] !== s) window.__berichte.push(s); } } } };
+    document.addEventListener("DOMContentLoaded", () => new MutationObserver(fangen).observe(document.body, { subtree: true, childList: true, characterData: true }));
   });
   page = await ctx.newPage();
   page.on("dialog", (d) => d.accept());
