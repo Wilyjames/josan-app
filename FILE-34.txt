@@ -43,3 +43,12 @@
 #   ⚠ 402100 (T21) × 429970 (M2, plan_woche_archivieren) : COLLISION. Les deux créent public.plan_woche_archivieren
 #   (text,text) et (text). Posées ensemble, l'appel PostgREST {p_tag} devient ambigu et ÉCHOUE (prouvé PG16 :
 #   « function … is not unique »). UN SEUL des deux entre ; A 08:46Z : 402100 ENTRE, 429970 SORT.
+
+# OPTION (A 09:12Z) : à monter au 34 sous AUS, à leur rang NUMÉRIQUE, si A.chef-train les prend avant le FIGÉ ; sinon elles vont au 35.
+# Preuve : 28 + 5 = 33 fichiers en ordre numérique sur prod 33a, rc 0, rejeu 0 (docs/a-mig-34/PREUVE-34-PLUS-5.md @fe0fd77ef4).
+# 429960 reste éteinte tant que le succès optimiste d'App.jsx:2433 n'est pas corrigé.
+O1 | 20261111429900_m2_plansperre_serveur.sql | m2/zero-plansperre-reste-1111 @db5bffda98 | md5 4c3f45757beb8ad8ed5296b314e314d6 | OUI (base de 429950)
+O2 | 20261111429940_vorschuss_abzug_monat_garde.sql | m2/zero-sonstige-antraege-garde-1111 @0e96bd340c | md5 139f1e663f392d0ed02794ea4c9c75fc | OUI (motif préfixe, cohabite avec 429100)
+O3 | 20261111429941_sonstige_antraege_tabelle_garde.sql | m2/zero-sonstige-antraege-garde-1111 @0e96bd340c | md5 0f102ffa69345f579acd2a4d9d41ca3d | OUI (avec 429940)
+O4 | 20261111429950_m2_plansperre_reste.sql | m2/zero-plansperre-reste-1111 @db5bffda98 | md5 a71f0977512e37508b08b18664705b85 | OUI (après 429900)
+O5 | 20261111429960_still_ergaenzt_sagen.sql | m2/zero-still-ergaenzt-1111 @f90d58027c | md5 e067bba6e9db511a783ca71ff17c9843 | OUI (reste AUS, voir App.jsx:2433)
