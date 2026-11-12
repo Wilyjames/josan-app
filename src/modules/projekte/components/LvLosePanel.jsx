@@ -17,6 +17,7 @@ import { sGet } from "../../../lib/storage.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
 import { projekteRepository } from "../repository.js";
 import { NACHTRAG_KEY } from "../logic.js"; import { trackerAn, schwelleText, vertragZusammenfuehren } from "../trackerEinstellungen.js"; import TrackerParameter from "./TrackerParameter.jsx"; import TrackerLv from "./TrackerLv.jsx";   // T51 W6
+import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./TrackerLos.jsx"; import { trackerStand } from "../trackerDaten.js";   // T51 W2b
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
 
@@ -152,13 +153,15 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag, an = false })
   );
 }
 
-export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag = false, akteur = null, toast = null }) {
+export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag = false, akteur = null, toast = null, reiterStart = "cockpit" }) {
   const q = useQuery({ queryKey: LV_QK, queryFn: async () => {
     // Audit 10.11.2026 (baustelle-ln M2) : les Nachträge — la Menge-NT accordée compte dans le Soll et l'alarme.
     const [reg, zuordnung, nachtraege] = await Promise.all([sGet("state:rechnreg", { rows: [] }), sGet(RECHNUNG_ZUORDNUNG_KEY, {}), sGet(NACHTRAG_KEY, [])]);
     return { reg: (reg && reg.rows) || [], zuordnung: zuordnung || {}, nachtraege: Array.isArray(nachtraege) ? nachtraege : [] };
   } });
   const an = trackerAn(); const stand = useMemo(() => projektLvStand(projekt, { ...(q.data || { reg: [], zuordnung: {} }), trackerAn: an }), [projekt, q.data, an]);   // T51 W6 : AN → seuil des Parameter du Tracker
+  const [reiter, setReiter] = useState(reiterStart);   // T51 W2b : onglets, AN seulement
+  const tStand = useMemo(() => (an && stand ? trackerStand(projekt, q.data || {}, { heute: new Date().toISOString().slice(0, 10) }) : null), [an, stand, projekt, q.data]);
   const melde = (t, art) => { if (toast) toast(t, art); };
   const speichern = async (patch) => {
     if (!projekt.id) return false;
@@ -199,10 +202,19 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
         {(v.vergabeNr || v.massnahme) && <div className="fns">{[v.auftraggeber, v.vergabeNr && `${tt("Vergabe-Nr.")} ${v.vergabeNr}`, v.massnahme].filter(Boolean).join(" · ")}</div>}
         {stand && <div className="fns" data-testid="lv-projekt-summe">{tt("Alle Lose")}: {euro(stand.nachAbrechnung)} / {euro(stand.soll)} · {tt("Rest")} {euro(stand.rest)}{stand.gesamtStufe !== "ok" && stand.gesamtStufe !== "ohne_lv" ? ` · ${tt(mitSchwelle(WORT[stand.gesamtStufe], stand.lose[0] && stand.lose[0].schwelle, an))}` : ""}</div>}
         {!stand && <div className="hint">{tt("Noch kein LV. Mengenermittlung (xlsx) importieren: ein Blatt je Los.")}</div>}
-        {stand && stand.lose.map((s) => (
+        {an && stand && (
+          <div className="trk-reiter no-print" role="tablist" aria-label={tt("Nachtrag-Tracker")} data-testid="trk-reiter">
+            {[["cockpit", tt("Cockpit")], ...stand.lose.map((s) => [`los:${s.id}`, ((projekt.lose || []).find((l) => l.id === s.id) || {}).kurz || s.projektNr || s.id]), ["lose", tt("LV & Lose")], ["parameter", tt("Parameter")], ["lv", tt("LV")]].map(([id, wort]) => (
+              <button key={id} type="button" role="tab" aria-selected={reiter === id} className={"chip-pick" + (reiter === id ? " on" : "")} data-testid={`trk-reiter-${id}`} onClick={() => setReiter(id)}>{wort}</button>
+            ))}
+          </div>
+        )}
+        {an && tStand && reiter === "cockpit" && <TrackerCockpit projekt={projekt} stand={tStand} onLos={(id) => setReiter(`los:${id}`)} />}
+        {an && tStand && tStand.lose.map((t, i) => reiter === `los:${t.losId}` && <TrackerLos key={t.losId} los={(projekt.lose || []).find((l) => l.id === t.losId) || {}} t={t} rang={i} param={tStand.param} darf={darf} onSpeichern={speichern} />)}
+        {stand && (!an || reiter === "lose") && stand.lose.map((s) => (
           <LosBlock key={s.id} s={s} los={(projekt.lose || []).find((l) => l.id === s.id) || {}} darf={darf} darfNachtrag={darfNachtrag}
             onLos={losAendern(s.id)} onNachtrag={nachtrag} an={an} />
-        ))}{an && stand && <TrackerParameter projekt={projekt} nachtraege={(q.data && q.data.nachtraege) || []} darf={darf} onSpeichern={speichern} />}{an && stand && <TrackerLv projekt={projekt} darf={darf} onSpeichern={speichern} />}{/* T51 W6 : AN seulement — Parameter et LV du Tracker */}
+        ))}{an && stand && reiter === "parameter" && <TrackerParameter projekt={projekt} nachtraege={(q.data && q.data.nachtraege) || []} darf={darf} onSpeichern={speichern} />}{an && stand && reiter === "lv" && <TrackerLv projekt={projekt} darf={darf} onSpeichern={speichern} />}{/* T51 W6 : AN seulement — Parameter et LV du Tracker */}
         {darf && (
           <label className="btn-ghost sm no-print" style={{ minHeight: 44, display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
             {tt("Mengenermittlung importieren (xlsx)")}

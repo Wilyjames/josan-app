@@ -1,0 +1,102 @@
+// T51 · W2b — les écrans sous AN : onglets, Cockpit, vue Los, courbe (jeu fictif, docs/T51-BANCS.md §1–§4, §9). Données inventées.
+import { describe, it, expect, beforeEach, vi } from "vitest";
+const flag = vi.hoisted(() => ({ an: true }));
+vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => k === "projekte:nachtrag_tracker" && flag.an }));
+import { renderToStaticMarkup } from "react-dom/server";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "../../../data/queryClient.js";
+import LvLosePanel from "../components/LvLosePanel.jsx";
+import TrackerLos from "../components/TrackerLos.jsx";
+import TrackerKurve from "../components/TrackerKurve.jsx";
+import { trackerStand } from "../trackerDaten.js";
+import { vierLose, register } from "./fixtures/t51-vier-lose.js";
+
+const daten = () => ({ reg: [], zuordnung: {}, nachtraege: register() });
+const rendre = (reiter, darf = true) => { queryClient.setQueryData(["projekte", "lv-rechnungen"], daten()); return renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={vierLose()} darf={darf} darfNachtrag reiterStart={reiter} /></QueryClientProvider>); };
+const zaehle = (html, s) => html.split(s).length - 1;
+beforeEach(() => { flag.an = true; queryClient.clear(); });
+
+describe("① onglets", () => {
+  it("Cockpit par défaut ; un onglet par Los, puis LV & Lose, Parameter, LV", () => {
+    const html = rendre(undefined);
+    for (const id of ["cockpit", "los:los_010", "los:los_011", "los:los_012", "los:los_013", "lose", "parameter", "lv"]) expect(html).toContain(`data-testid="trk-reiter-${id}"`);
+    expect(html).toMatch(/data-testid="trk-reiter-cockpit"[^>]*aria-selected="true"|aria-selected="true"[^>]*data-testid="trk-reiter-cockpit"/);
+    expect(html).toContain('data-testid="tracker-cockpit"');
+    expect(html).not.toContain('data-testid="lv-los-010"');
+    expect(html).not.toContain('data-testid="tracker-parameter"');
+  });
+  it("l'onglet « LV & Lose » rend les blocs d'aujourd'hui ; Parameter et LV dans leurs onglets", () => {
+    expect(rendre("lose")).toContain('data-testid="lv-positionen"');
+    expect(rendre("parameter")).toContain('data-testid="tracker-parameter"');
+    expect(rendre("lv")).toContain('data-testid="tracker-lv"');
+  });
+});
+
+describe("② Cockpit (B-COCK-1…7, B-KACH)", () => {
+  it("les totaux pondérés et leurs sous-lignes", () => {
+    const html = rendre("cockpit");
+    expect(html).toContain("562.000,00 €");
+    expect(html).toContain("290.170,59 €");
+    expect(html).toContain("5 bezahlte LN");
+    expect(html).toContain("271.829,41 €");
+    expect(html).toContain("nach offenen RE: 249.629 €");
+    expect(html).toContain("48,4 %");
+    expect(html).toContain("22.200,00 €");
+    expect(html).toContain("3 Rechnung(en) gestellt, nicht bezahlt");
+    expect(html).toContain("in 2 Los(en) · NT-Vorschlag 41.000 €");
+    expect(html).toContain("Bezahlt von &lt;Firma&gt;");
+  });
+  it("une tuile par Los : « 2 Alarme », « Achtung », « OK », « 2 Alarme » ; texte C8", () => {
+    const html = rendre("cockpit");
+    const t = [...html.matchAll(/data-testid="trk-kachel-text">([^<]+)</g)].map((m) => m[1]);
+    expect(t).toEqual(["2 Alarme", "Achtung", "OK", "2 Alarme"]);
+    expect(html).toContain("46.830 € von 138.000 € netto");
+    expect(html).toContain("52.500 € von 148.000 € netto");
+  });
+  it("la courbe : 12 mois (E9 : Beginn → Ende), table de secours, ligne Alarm, étiquettes en bout de ligne", () => {
+    const html = rendre("cockpit");
+    expect(zaehle(html, 'data-testid="trk-monat-')).toBe(12);
+    expect(html).toContain('data-testid="trk-monat-2026-04-01"');
+    expect(html).toContain("46.800,00 €");
+    expect(html).toContain("Alarmgrenze 25,0 %");
+    expect(zaehle(html, 'class="trk-label"')).toBe(4);
+  });
+  it("courbe sans Projektbeginn : un mot, pas de graphique", () => {
+    expect(renderToStaticMarkup(<TrackerKurve monate={[]} />)).toContain('data-testid="trk-kurve-leer"');
+  });
+});
+
+describe("③ vue d'un Los (B-LN, B-POS, B-SUM, B-PROG-6)", () => {
+  const s = trackerStand(vierLose(), daten());
+  const vue = (id, darf = true) => { const i = s.lose.findIndex((x) => x.losId === id); return renderToStaticMarkup(<TrackerLos los={vierLose().lose[i]} t={s.lose[i]} rang={i} param={s.param} darf={darf} />); };
+  it("Los 011 : trois ⚠ Doppelt, un Bezahlt ; SUMME 155 000", () => {
+    const html = vue("los_011");
+    expect(zaehle(html, "⚠ Doppelt")).toBe(3);
+    expect(zaehle(html, ">Bezahlt<")).toBe(1);
+    expect(html).toContain("155.000,00 €");
+  });
+  it("Los 010 : P1 Alarm à 25,0 %, NT-Vorschlag 250, Erschöpft le 20.07.2026 en rouge ; LN 010-2 Abweichung +83 signalée", () => {
+    const html = vue("los_010");
+    const p1 = html.slice(html.indexOf('data-testid="trl-pos-01.01.0010"'), html.indexOf('data-testid="trl-pos-01.01.0020"'));
+    expect(p1).toContain("25,0 %");
+    expect(p1).toContain("Alarm – NT beantragen");
+    expect(p1).toMatch(/trk-rot[^>]*data-testid="trl-nt-vorschlag">250</);
+    expect(p1).toMatch(/trk-rot[^>]*data-testid="trl-erschoepft">20\.07\.2026</);
+    expect(html).toMatch(/trk-rot[^>]*data-testid="trl-abweichung">83,00 €</);
+    expect(html).toContain(">LN fehlt<");
+    expect(html).toContain(">RE fehlt<");
+  });
+  it("Los 013 : LN 013-2, Abweichung 1,00 € NON signalée ; P4 sans consommation « – »", () => {
+    const html = vue("los_013");
+    expect(html).toMatch(/class="r tnum "[^>]*data-testid="trl-abweichung">1,00 €</);
+    const p4 = html.slice(html.indexOf('data-testid="trl-pos-03.02.0020"'));
+    expect(p4).toMatch(/data-testid="trl-erschoepft">–</);
+  });
+  it("saisie : Bemerkung, Rechnung brutto, bezahlt am avec le droit ; lecture seule sans", () => {
+    expect(vue("los_010")).toContain('data-testid="trl-bezahlt-am"');
+    expect(vue("los_010")).toContain('data-testid="trl-bemerkung"');
+    const ro = vue("los_010", false);
+    expect(ro).not.toContain("<input");
+    expect(ro).toContain("15.04.2026");
+  });
+});
