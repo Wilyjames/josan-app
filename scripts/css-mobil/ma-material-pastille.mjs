@@ -7,6 +7,7 @@
 //  Usage : node scripts/css-mobil/ma-material-pastille.mjs [url] [sortie.json] [--mutant]
 //   --mutant : paletteKopf.js servi avec l'ancienne pastille fixe (Material 4) → rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");

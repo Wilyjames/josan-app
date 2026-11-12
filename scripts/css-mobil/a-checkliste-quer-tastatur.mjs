@@ -6,6 +6,7 @@
 //  ① la première ligne de chaque tableau de la Checkliste, amenée dans la vue, est visible et libre ;
 //  ② le dernier geste du pied, amené dans la vue, est visible et libre.
 // Usage : node scripts/css-mobil/a-checkliste-quer-tastatur.mjs <url-dev-local> <sortie.json>   — sortie 1 si un rouge.
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const [BASIS, AUS] = process.argv.slice(2);

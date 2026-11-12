@@ -8,6 +8,7 @@
 //  Mutant (--mutant) : une règle injectée retire l'anneau d'erreur et le voile de l'état désactivé → ROUGE.
 //  Usage : node scripts/css-mobil/ma-c1-zustaende.mjs [url] [--mutant]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const BASIS = process.argv.find((a) => a.startsWith("http")) || "http://localhost:5179"; const MUT = process.argv.includes("--mutant");

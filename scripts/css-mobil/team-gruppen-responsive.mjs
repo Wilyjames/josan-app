@@ -9,6 +9,7 @@
 //   ueber-modal un élément hors de la fenêtre (FAB, J, barre) se trouve au-dessus de .modal-bg (z 50)
 //   cible      un bouton de moins de 32 px de haut
 // Usage : node scripts/css-mobil/team-gruppen-responsive.mjs <url> <sortie.json> [images]
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module";
 import { writeFileSync, mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);

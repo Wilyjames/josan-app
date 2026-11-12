@@ -13,6 +13,7 @@
 //                le texte reste, ou l'écran quitte le fil (p. ex. bascule sur « Heute »)
 //  Usage : node scripts/css-mobil/ma-chat-plus-rangee.mjs [url] [sortie.json]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const BASIS = process.argv[2] || "http://localhost:5201"; const AUS = process.argv[3] || "ma-chat-plus-rangee.json";

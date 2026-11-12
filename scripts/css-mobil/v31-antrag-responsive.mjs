@@ -8,6 +8,7 @@
 //  Usage : node scripts/css-mobil/v31-antrag-responsive.mjs [url] [sortie.json] [dossier-images]
 //  Code de sortie : 0 = vert, 1 = au moins un rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module";
 import { writeFileSync, mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);

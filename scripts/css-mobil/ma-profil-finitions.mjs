@@ -11,6 +11,7 @@
 //   --mutant : les règles « B.finitions-ma » de profilStil.js retirées de la feuille posée, et le bloc ③ retiré → ROUGE attendu.
 //  Code de sortie : 0 = vert, 1 = rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");

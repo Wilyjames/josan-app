@@ -1,7 +1,8 @@
 // 07.11.2026 · ma-gruppen-nachweis (B.dispo, ghbb) · « Unterweisungen im Team-Chat (Lesebestätigung) » dans MaProfil, app réelle (dev `npx vite`, ?demo=ma, données démo ERFUNDEN ; jamais prod/staging), 14 tailles.
 // Contrôles : quer, hors-écran, aligné sur la carte voisine, rien ne déborde, premier sous le doigt (le toast passager de la démo est fermé par son ×).
 // Usage : node scripts/css-mobil/ma-gruppen-nachweise-responsive.mjs <url> <sortie.json> [images]
-import { createRequire } from "node:module"; import { writeFileSync } from "node:fs"; const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+import { createRequire } from "node:module"; import { writeFileSync } from "node:fs"; const require = createRequire(import.meta.url); const { chromium } = require("../lib/playwright-garde.mjs");
 const G = [[320, 568], [568, 320], [360, 640], [375, 667], [667, 375], [390, 844], [844, 390], [414, 896], [896, 414], [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]];
 const b = await chromium.launch(); const out = []; let rot = 0;
 for (const [w, h] of G) {
