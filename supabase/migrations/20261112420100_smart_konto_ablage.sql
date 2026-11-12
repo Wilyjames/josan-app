@@ -20,7 +20,8 @@
 --    courant (sinon 40001 : un autre appareil a écrit entre-temps, le client relit et fusionne).
 --    p_wert : tableau JSON d'objets, 200 entrées et 256 Kio au plus, sinon 22023.
 -- Gardes : anon → aucun droit ; compte sans profil ou inactif → 42501 ; art inconnue → 22023.
--- Additive : aucune table existante, aucun droit existant, aucune donnée touchés. Jamais DELETE.
+-- Additive : aucune table existante, aucun droit existant, aucune donnée touchés. Jamais DELETE
+-- (seule la clé étrangère suit un profil supprimé : ON DELETE CASCADE, remarque A.mig 08:00Z — donnée personnelle).
 -- Idempotente.
 -- ROLLBACK : retirer la clé (AUS) — le client retombe sur le localStorage de l'appareil.
 -- Fiche : docs/schalter/smart-auftragsbuch-server.md
@@ -39,7 +40,7 @@ revoke all on function public.smart_auftragsbuch_server_an() from public, anon;
 grant execute on function public.smart_auftragsbuch_server_an() to authenticated, service_role;
 
 create table if not exists public.smart_konto_ablage (
-  profil       uuid        not null references public.profiles (id),
+  profil       uuid        not null references public.profiles (id) on delete cascade,
   art          text        not null check (art in ('auftraege', 'aufschuebe')),
   wert         jsonb       not null default '[]'::jsonb check (jsonb_typeof(wert) = 'array'),
   stand        integer     not null default 0,

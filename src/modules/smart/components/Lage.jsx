@@ -51,7 +51,8 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx";   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
-import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
+import { herkunftVon } from "../../../lib/smart/herkunft.js";
+import { useRadarLage, radarLageLesen } from "../radarRepository.js";   // SMART CH6 (12.11) : le Radar vivant, derrière smart.radar_lage (AUS : rien)   // 03.11. : die Einladung zu den Benachrichtigungen
 // (06.11.2026, hotfix Wilfrid : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
 
 function Dimension({ d, lage, onGehZu }) {
@@ -74,6 +75,35 @@ function Dimension({ d, lage, onGehZu }) {
           onClick={() => onGehZu({ view: d.ziel, anker: null })}>{tt("Öffnen")}</button>
         : null}
     </li>
+  );
+}
+
+/** SMART CH6 (12.11) — « Radar : <score> %, <n> Lücken » d'après les probes
+ *  rangées, ou « nicht gemessen ». `r` undefined (AUS, profil hors des six) :
+ *  aucun rendu, la Lage reste celle d'hier. */
+export function RadarKarte({ r, onGehZu }) {
+  if (!r) return null;
+  return (
+    <section className="lage-radar sx-karte" data-anker="lage.radar" aria-label={tt("Compliance-Radar")}>
+      <h3 className="lage-h">{tt("Compliance-Radar")}</h3>
+      {!r.gelesen
+        ? <p className="jd-leer" data-anker="lage.radar.stumm">{tt("Radar")}: {tt("nicht gemessen")}</p>
+        : !r.gemessen
+          ? <p className="jd-leer" data-anker="lage.radar.leer">{tt("Radar")}: {tt("noch keine Audit-Probe")}</p>
+          : <>
+            <p className="lage-radar-satz" data-anker="lage.radar.score">
+              {tt("Radar")}: <b>{r.score} %</b>, <b>{r.luecken}</b> {tt(r.luecken === 1 ? "Lücke" : "Lücken")}
+              <span className="lage-radar-wo"> · {r.baustellen} {tt(r.baustellen === 1 ? "Baustelle geprüft" : "Baustellen geprüft")}</span>
+            </p>
+            <ul className="jd-liste lage-radar-liste">
+              {r.schwaechste.map((x) => (
+                <li key={x.ziel_art + ":" + x.ziel_id} data-anker="lage.radar.ziel" data-ziel={x.ziel_id}>
+                  <span>{x.bezeichnung || x.ziel_id}</span>{" "}<b>{x.score} %</b>{" · "}{x.luecken} {tt(x.luecken === 1 ? "Lücke" : "Lücken")}
+                  {onGehZu ? <>{" "}<button type="button" className="jd-g" data-anker="lage.radar.oeffnen" onClick={() => onGehZu({ view: "projekte", anker: null })}>{tt("Öffnen")}</button></> : null}
+                </li>))}
+            </ul>
+          </>}
+    </section>
   );
 }
 
@@ -201,7 +231,9 @@ export default function Lage({
   onGehZu = null, onSpaeter = null, onVertagen = null,
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
   dossiers = null, onDossiers = null, heute = null, erledigen = null,
+  radarLaden = radarLageLesen,
 }) {
+  const radar = useRadarLage(drole, { laden: radarLaden });
   const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
   const [alleAuf, setAlleAuf] = useState(false);
   const l = lage || null;
@@ -303,6 +335,8 @@ export default function Lage({
       </section>
 
       <LageZiele drole={drole} onGehZu={onGehZu} />
+
+      <RadarKarte r={radar} onGehZu={onGehZu} />
 
       {/* MEHR : Vorschau, Dossiers, Dimensionen, Bilanz und Aufträge an Josan —
           unverändert, nur nicht mehr die erste Wand der Seite. */}
