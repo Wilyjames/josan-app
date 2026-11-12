@@ -54,3 +54,4 @@
 - 16:29Z propriétaire, HOTFIX TRÈS URGENT LN : pour TOUS les chantiers, le LN-Manager (lnb) peut téléverser LUI-MÊME le Leistungsnachweis (papier scanné). Le LN « vorbereitet » par l'app n'existe QUE sur commande, choisie dès le départ pour le chantier ; sinon c'est le papier qui fait foi. L'app ne produit le LN vorbereitet que si on le lui demande (économie de stockage).
 - 16:32Z propriétaire : PRÉCISION hotfix LN — le LN-Manager doit pouvoir téléverser lui-même un LN reçu par WhatsApp (photo ou PDF, depuis son téléphone).
 - 16:35Z propriétaire : 2e PRÉCISION hotfix LN — le LN-Manager a un ÉCRAN pour choisir, PAR SCHICHT, le LN qui vaut : vorbereitet OU papier (capture : écran 07 « Baustellen ohne LN/RE ») ; et il peut téléverser lui-même le LN.
+- 16:58Z propriétaire : Verlauf (event_log) — les entrées de PAIE sont cachées au TL et au QM (visibles seulement avec lohn.betraege_lesen), sous AUS, staging d'abord. Porteur : smart-f4.
