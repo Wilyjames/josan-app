@@ -18,6 +18,7 @@ import { readFileSync } from "node:fs";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 const QR = readFileSync(new URL("../modules/material/components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
+const HOOKS = readFileSync(new URL("../modules/material/hooks.js", import.meta.url), "utf8");
 
 describe("n°419 — une seule horloge pour le Rückgabe-Radar", () => {
   it("① KETTE — Bestand & Radar ne fige plus « heute » à minuit", () => {
@@ -39,7 +40,28 @@ describe("n°419 — une seule horloge pour le Rückgabe-Radar", () => {
   });
 
   it("② KETTE — Material-QR lit l'instant réel, comme avant", () => {
-    expect(QR).toContain("offeneRueckgaben(inventar, bewegungen, weeks, new Date(), rueckgaben)");
+    // 11.11.2026 · TRANSPOSÉ (c-material-fix, train 33) — même intention, plus
+    // tenue. Avant : `new Date()` lu DANS le memo, qui ne bougeait qu'avec les
+    // données (S174-7). Maintenant : `jetzt` du crochet `useBerlinJetzt`, qui
+    // rend l'INSTANT RÉEL et le renouvelle à chaque minute — la cadence du radar
+    // de Bestand & Radar (`uhrTick`, 60 s). On exige les trois maillons :
+    // l'appel lit `jetzt`, `jetzt` vient du crochet, et la règle du crochet
+    // rend l'instant neuf dès que la minute change (jamais minuit, jamais figé
+    // au jour).
+    expect(QR).toContain("offeneRueckgaben(inventar, bewegungen, weeks, jetzt, rueckgaben)");
+    expect(QR).toMatch(/const jetzt = useBerlinJetzt\(\);/);
+    expect(QR, "plus aucune horloge à minuit dans l'écran QR").not.toMatch(/today0\(/);
+    expect(HOOKS).toMatch(/useState\(\(\) => new Date\(\)\)/);
+    expect(HOOKS).toMatch(/setInterval\(\(\) => setJetzt\(\(alt\) => jetztNachTick\(alt\)\), intervallMs\)/);
+    expect(HOOKS).toMatch(/export function useBerlinJetzt\(intervallMs = 60000\)/);
+  });
+
+  it("②b UNIT — l'horloge de l'écran QR rend l'instant réel à la minute, même au milieu du jour", async () => {
+    const { jetztNachTick } = await import("../modules/material/hooks.js");
+    const alt = new Date("2026-08-29T05:51:32Z");
+    const spaeter = new Date("2026-08-29T12:00:05Z");   // même jour de Berlin
+    expect(jetztNachTick(alt, spaeter)).toBe(spaeter);
+    expect(jetztNachTick(alt, new Date("2026-08-29T05:51:59Z"))).toBe(alt);
   });
 
   it("③ UNIT — le seuil des 7 jours suit le « maintenant » reçu, à la seconde", async () => {

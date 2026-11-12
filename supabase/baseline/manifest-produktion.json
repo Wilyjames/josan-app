@@ -827,7 +827,9 @@
   "20261111426000",
   "20261111426200",
   "20261111427000",
-  "20261111427100"
+  "20261111427100",
+  "20261111428000",
+  "20261111430100"
  ],
  "schema": {
   "constraint": {
@@ -3591,6 +3593,7 @@
    "team_alle_erledigt_setzen(p_id text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_alle_geburtstage_heute()": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_alle_gelesen_setzen(p_ids text[])": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
+   "team_alle_glocke_nach()": "f definer=true config=search_path=\"\" exec=service_role public=false",
    "team_alle_lesen(p_seit timestamp with time zone)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_alle_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_alle_mitglied(p_profil uuid)": "f definer=true config=search_path=\"\" exec=service_role public=false",
@@ -3650,6 +3653,7 @@
    "team_gruppe_darf_verwalten(p_gruppe uuid, p_profil uuid)": "f definer=true config=search_path=\"\" exec=service_role public=false",
    "team_gruppe_dringend_senden(p_gruppe uuid, p_id text, p_text text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_gruppe_gelesen_setzen(p_gruppe uuid)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
+   "team_gruppe_glocke_nach()": "f definer=true config=search_path=\"\" exec=service_role public=false",
    "team_gruppe_ich()": "f definer=true config=search_path=\"\" exec=service_role public=false",
    "team_gruppe_kandidaten(p_gruppe uuid)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_gruppe_konto(p_profil uuid)": "f definer=true config=search_path=\"\" exec=service_role public=false",
@@ -6091,6 +6095,7 @@
    "team_alle_erledigt_setzen(p_id text)": "3445701ed9a0bb8dc70daea30f52cf7f",
    "team_alle_geburtstage_heute()": "86e1a9306303a537949440f51403100a",
    "team_alle_gelesen_setzen(p_ids text[])": "fe8dcfcfaf513ad1bc6b300bf37254d4",
+   "team_alle_glocke_nach()": "ae455073d989df2fb1662bf814d8be08",
    "team_alle_lesen(p_seit timestamp with time zone)": "b062ce4108717381aa0f878d16fbdafb",
    "team_alle_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)": "5a92dda6567940b75a5e8a27048fd618",
    "team_alle_mitglied(p_profil uuid)": "004c2a83669755e798407909a96f7e96",
@@ -6150,6 +6155,7 @@
    "team_gruppe_darf_verwalten(p_gruppe uuid, p_profil uuid)": "2bedb6879b63a3867dec6fb36b4dbb47",
    "team_gruppe_dringend_senden(p_gruppe uuid, p_id text, p_text text)": "f86a96f321755fecf8a96ba7947cc813",
    "team_gruppe_gelesen_setzen(p_gruppe uuid)": "02b48505e1ad0f75abfbfa850924db49",
+   "team_gruppe_glocke_nach()": "94f331df31126da7c9f50bd12f5904b7",
    "team_gruppe_ich()": "41847369d7f4e76f59b44a0ea3c85ce9",
    "team_gruppe_kandidaten(p_gruppe uuid)": "4af27760f7772fb1b41ac177c9c600b4",
    "team_gruppe_konto(p_profil uuid)": "38d39e68cbd74433c2c688450560f8cc",
@@ -13067,6 +13073,8 @@
    "tankbeleg_zuordnungen.trg_99_audit": "CREATE TRIGGER trg_99_audit AFTER INSERT OR DELETE OR UPDATE ON public.tankbeleg_zuordnungen FOR EACH ROW EXECUTE FUNCTION audit_zeile()",
    "tankbelege.trg_90_updated_at": "CREATE TRIGGER trg_90_updated_at BEFORE UPDATE ON public.tankbelege FOR EACH ROW EXECUTE FUNCTION setze_updated_at()",
    "tankbelege.trg_99_audit": "CREATE TRIGGER trg_99_audit AFTER INSERT OR DELETE OR UPDATE ON public.tankbelege FOR EACH ROW EXECUTE FUNCTION audit_zeile()",
+   "team_alle_nachrichten.trg_hotfix_team_alle_glocke": "CREATE TRIGGER trg_hotfix_team_alle_glocke AFTER INSERT ON public.team_alle_nachrichten FOR EACH ROW EXECUTE FUNCTION team_alle_glocke_nach()",
+   "team_gruppen_nachrichten.trg_hotfix_team_glocke": "CREATE TRIGGER trg_hotfix_team_glocke AFTER INSERT ON public.team_gruppen_nachrichten FOR EACH ROW EXECUTE FUNCTION team_gruppe_glocke_nach()",
    "todo_unteraufgaben.trg_90_updated_at": "CREATE TRIGGER trg_90_updated_at BEFORE UPDATE ON public.todo_unteraufgaben FOR EACH ROW EXECUTE FUNCTION setze_updated_at()",
    "todos.trg_20_todo_rolle": "CREATE TRIGGER trg_20_todo_rolle BEFORE INSERT OR UPDATE OF besitzer_kv ON public.todos FOR EACH ROW EXECUTE FUNCTION todo_rolle_aus_kv()",
    "todos.trg_60_rueckmeldung": "CREATE TRIGGER trg_60_rueckmeldung AFTER UPDATE ON public.todos FOR EACH ROW EXECUTE FUNCTION todo_rueckmeldung()",

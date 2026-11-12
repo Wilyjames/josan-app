@@ -23,9 +23,10 @@ import { kraftstoffRepository, FUELREQ_KEY } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { abzuegeJeMitarbeiter } from "../../lohn/logic.js";
+import { berlinTag } from "../../../lib/dates.js";
 
 const ANNA = { id: "ma-anna", name: "Anna Muster" };
-const MONAT = new Date().toISOString().slice(0, 7);
+const MONAT = berlinTag(new Date()).slice(0, 7);  //  mois/jour de Berlin, comme le code (bancs datés, A.q-waechter)
 const KF = { bearbeiter: "Kraftstoff-Manager", rolle: "kraftstoff" };
 
 beforeEach(() => {
