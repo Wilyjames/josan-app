@@ -43,3 +43,19 @@ W3 codé, bancs verts, commité et poussé. Reste : la FAUTE à A.chef-lib (envo
   - `lauf4/sceaux-morts ②` : rouge de la prod ;
   - `audit-schirm-rendu ⑨` : hérité de W1, rouge sur m1/t51-w1-1112 seule (EinsatzProjektChip et ProjektFacette rendent `null` hors ligne) ;
   - `lauf4/leser-anker-poser ⑬` : hérité, rouge sur m1/t51-w1-1112 et sur m1/t51-w2-1112 seules (le compte des data-anker a bougé, l'artefact n'a pas été régénéré).
+
+## Décisions du propriétaire E2/E4/E11/E16 (définitives, relayées par M1 à 10:58Z) — contrôle de trackerStatus.js
+- E4 (accordée ≠ demandée, l'accordée alimente le LV) : conforme. `positionen[].mengeGenehmigt` est lue par lvLose.js:111 ; clé absente = la Menge demandée.
+- E11 (date de la demande figée à la génération du PDF) : **corrigé**. Le registre lisait `eingereichtTs` et `genehmigtTs`, deux champs que l'app n'écrit pas : la colonne restait vide. Ordre de lecture désormais :
+  1. `antragDatum`, figée par W5 (ntAntrag.js) ;
+  2. sinon, le premier passage à eingereicht dans le verlauf ;
+  3. sinon, vide, jamais la date du jour.
+  « genehmigt am » = le premier passage à genehmigt. Nouveau banc E11 (28/28).
+- E16 (groupe « ohne Los » visible) : conforme. « Le Los est obligatoire à la création » ne relève pas de W3 : la création est `nachtragAnlegen` (repository.js:657) et l'écran, ou W5. Refuser une création sans Los RETIRE un geste, donc il faut un interrupteur AUS. Je ne l'ai pas fait : c'est signalé à M1.
+- E2 (un LN compte au paiement ; « validé, pas payé » = RE offen) : rien dans trackerStatus.js (pas de statut de LN). C'est le domaine de W2 (tracker.js, LN_STATUS de ba-14).
+
+## E16 · Los obligatoire à la création (attribué par M1 à 11:00Z)
+- Nouveau dans `trackerStatus.js` : `losPflicht(entwurf, lose)`, avec `LOS_PFLICHT_TEXT` et `LOS_PFLICHT_OHNE_LOSE`. Nouveau composant : `components/TrackerLosWahl.jsx`.
+- `ProjekteBereich.jsx` : 5 lignes complétées, 0 ajoutée : l'import (l.36), le choix du Los sous AN (l.1041), puis le bouton, le refus et `ref: lv:<losId>` (l.1053-1056).
+- Le dépôt (`nachtragErfassen`) n'est pas touché. W5 (ba-01) n'a pas de formulaire de création, il n'a que des portes de dépôt : un seul auteur par fichier, donc pas de conflit. Je l'ai prévenu que `losPflicht` existe.
+- Banc `t51-w3-los-pflicht` (7 tests) : rouge sur @cdd560a8b9 (4 tests sur 7), vert après. Total W3 : 35/35.

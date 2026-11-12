@@ -99,6 +99,12 @@ Retirer la valeur : le cache se relit en 5 minutes, sans redéploiement.
   - Les gestes (statut, motif, PDF, Bearbeiten) restent sur les cartes.
 - **Règle** : `src/modules/projekte/trackerStatus.js`. C'est la seule table des statuts app → tableur (§A.1) : `pruefung` = Entwurf, et beantragt offen = `eingereicht` seul.
 - AUS : le registre n'est pas monté, et l'écran reste celui d'aujourd'hui.
+- **E16 · le Los obligatoire à la création** (décision du propriétaire, définitive ; attribué par M1 à 11:00Z). Dans le formulaire « Nachtrag frei erfassen » (`ProjekteBereich.jsx`, l.1041 et l.1053-1056) :
+  - sous AN, un choix du Los (`TrackerLosWahl.jsx`) apparaît ;
+  - tant qu'aucun Los du projet n'est choisi, le bouton « Erfassen » reste grisé, avec le message `losPflicht` (`trackerStatus.js`) ;
+  - le Nachtrag créé porte `ref: lv:<losId>`.
+- Sous AUS, l'appel au dépôt reste identique et la création sans Los reste possible. Le dépôt (`nachtragErfassen`) reste permissif : aucun geste n'est retiré.
+- Les Nachträge détectés (`ProjekteBereich.jsx:346`) ne passent pas par ce formulaire. Ils vont, comme les anciens Nachträge, dans le groupe « ohne Los », qui reste visible.
 
 Hors interrupteur, mais **neutre** sur toutes les données d'aujourd'hui (E4) :
 - `nachtragMengenDesLos` (`lvLose.js:111`) compte `positionen[].mengeGenehmigt` quand la clé existe. Clé absente : la Menge demandée, comme avant. Aucun Nachtrag d'aujourd'hui n'a cette clé.
@@ -108,4 +114,5 @@ Bancs W3 (`src/modules/projekte/__tests__/`) :
 - `t51-w3-register` : AUS (non monté, `an={false}` → rien, LV identique) et AN ;
 - `t51-w3-uebersicht-je-los` : B-REG-010…013, E1, E2, E16 ;
 - `t51-w3-menge-genehmigt` : E4, E5, la porte ;
-- `t51-w3-statuskarte` : la table des statuts.
+- `t51-w3-statuskarte` : la table des statuts ;
+- `t51-w3-los-pflicht` : E16, AUS création sans Los identique, AN refus avec message, « ohne Los » visible.
