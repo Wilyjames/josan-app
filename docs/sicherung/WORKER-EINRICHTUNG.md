@@ -36,7 +36,7 @@ commit ou un message. **Rien n'est déployé** tant que le propriétaire n'a pas
   Ce mot de passe ne va nulle part ailleurs que dans Hyperdrive (§ 4).
 - Droits : `execute` sur `sicherung_taeglich`, `sicherung_export_buendel`, `sicherung_nacht_abschluss` (401810),
   `sicherung_export_plan`, `sicherung_export_scheibe` (401820, lecture seule), et rien d'autre.
-  Aucune table. Au plus 2 connexions, requête bornée à 10 min.
+  Aucune table. Au plus 2 connexions. Requête bornée à 5 min, transaction inactive coupée après 20 min (401820).
 
 ## 4. La liaison Postgres (Hyperdrive)
 - `wrangler hyperdrive create josan-sicherung-db --caching-disabled` avec la connexion de l'utilisateur `sicherung_robot`.

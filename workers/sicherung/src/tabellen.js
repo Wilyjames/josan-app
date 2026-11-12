@@ -31,6 +31,8 @@ import { berlinTag } from "./nacht.js";
 // une ligne seule, au plus : 16 Mo (avis chef-serveur-2 14:48Z : tampon du pilote + chaîne V8 à 2 octets dès un
 // umlaut + TextEncoder + gzip ≈ 4–5 × la ligne, dans un isolat de 128 Mo)
 export const GRENZE = 16 * 1024 * 1024;
+// au-delà, ALARME au manifeste et au journal (décision M2 15:10Z ; prod : plus grosse ligne 6,35 Mo, app_state)
+export const WARNUNG = 10 * 1024 * 1024;
 export const SCHEIBE = 4 * 1024 * 1024;     // une tranche (texte), au plus — sauf une ligne seule plus grosse
 export const TEIL = 8 * 1024 * 1024;        // une partie multipart (R2 : ≥ 5 Mio, toutes égales sauf la dernière)
 export const FRISCH = 15 * 60 * 1000;
@@ -79,7 +81,7 @@ async function manifestLegen(fach, schluessel, m) {
 }
 
 /** ④ : le plan et les tranches dans UNE transaction, segments chiffrés, multipart. Rend le manifeste. */
-async function exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix, grenze, scheibe, teil, frisch, uhr }) {
+async function exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix, grenze, warnung, scheibe, teil, frisch, uhr }) {
   const lauf = laufErzeugen();
   const daten = `${praefix}.${lauf}.daten`;
   return transaktion(async (q) => {
@@ -89,6 +91,7 @@ async function exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix, gr
     if (!(Math.abs(alter) <= frisch)) throw new Error(`T18: Export nicht frisch (erstellt_am ${plan.erstellt_am}) — Hyperdrive-Cache? nichts gesendet`);
     const zuGross = plan.tabellen.filter((t) => Number(t.groesste) > grenze);
     if (zuGross.length) throw new Error(`T18: Zeile > Grenze ${grenze} in ${zuGross.map((t) => t.tabelle).join(", ")} — nichts gesendet`);
+    const warnungen = plan.tabellen.filter((t) => Number(t.groesste) > warnung).map((t) => ({ tabelle: t.tabelle, groesste: Number(t.groesste) }));
     const { aes, umschlag } = await umschlagErzeugen(oeffentlichJwk);
     const segmente = [];
     let von = 0;
@@ -116,7 +119,7 @@ async function exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix, gr
     laufen.teil = teil;
     const teile = await hochladen(fach, daten, laufen);
     return {
-      m: { format: FORMAT3, lauf, tag, erstellt_am: plan.erstellt_am, schema: plan.schema, umschlag, daten, daten_bytes: von, teil, segmente },
+      m: { format: FORMAT3, lauf, tag, erstellt_am: plan.erstellt_am, schema: plan.schema, umschlag, daten, daten_bytes: von, teil, warnungen, segmente },
       teile,
       tabellen: plan.tabellen.length,
       zeilen: plan.tabellen.reduce((s, t) => s + Number(t.anzahl), 0),
@@ -136,7 +139,7 @@ async function kopieren(fach, m, ziel, teil) {
   return hochladen(fach, ziel, laufen);
 }
 
-export async function nachtTabellen({ abfrage, transaktion, fach, oeffentlichJwk, jetzt = new Date(), grenze = GRENZE, scheibe = SCHEIBE, teil = TEIL, frisch = FRISCH, uhr = () => Date.now() }) {
+export async function nachtTabellen({ abfrage, transaktion, fach, oeffentlichJwk, jetzt = new Date(), grenze = GRENZE, warnung = WARNUNG, scheibe = SCHEIBE, teil = TEIL, frisch = FRISCH, uhr = () => Date.now() }) {
   jwkPruefen(oeffentlichJwk, false);                                                          // ①
   const tag = berlinTag(jetzt);
   const k = schluessel3Fuer(tag);
@@ -146,7 +149,7 @@ export async function nachtTabellen({ abfrage, transaktion, fach, oeffentlichJwk
     m = (await manifestLesen(fach, k.taeglich.manifest)).m;
     await datenPruefen(fach, m);
   } else {
-    const e = await exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix: k.taeglich.praefix, grenze, scheibe, teil, frisch, uhr });   // ④
+    const e = await exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix: k.taeglich.praefix, grenze, warnung, scheibe, teil, frisch, uhr });   // ④
     ({ m, teile, tabellen, zeilen } = e);
     await datenPruefen(fach, m);                                                              // ⑤
     stand = await manifestLegen(fach, k.taeglich.manifest, m);
@@ -167,7 +170,7 @@ export async function nachtTabellen({ abfrage, transaktion, fach, oeffentlichJwk
     tag, format: FORMAT3,
     taeglich: { manifest: k.taeglich.manifest, daten: m.daten, stand },
     monatlich: { manifest: k.monatlich.manifest, stand: monatStand },
-    segmente: m.segmente.length, teile, bytes: m.daten_bytes, tabellen, zeilen,
+    segmente: m.segmente.length, teile, bytes: m.daten_bytes, tabellen, zeilen, warnungen: m.warnungen || [],
     r2Pruefsumme: zurueck.sha, bestaetigt: ab.bestaetigt, geleert: ab.geleert,
   };
 }

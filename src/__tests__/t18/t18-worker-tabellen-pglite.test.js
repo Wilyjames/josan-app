@@ -19,7 +19,9 @@
 //   ⑧ les fichiers : index.js appelle la v3 dans une transaction RR READ ONLY, pas de secret, pas de route,
 //     aucun effacement ; TEIL ≥ 5 Mio, GRENZE 16 Mo (une ligne seule) ;
 //   ⑨ mémoire (avis chef-serveur-2 14:48Z) : le Worker ne fait JAMAIS JSON.parse d'une tranche de données
-//     (seulement le plan et les manifestes), avec une ligne de 40 ko pleine d'umlauts.
+//     (seulement le plan et les manifestes), avec une ligne de 40 ko pleine d'umlauts ;
+//   ⑩ décision M2 15:10Z : ALARME au manifeste et au journal pour une ligne > 10 Mo (la nuit continue, prouvée) ;
+//     le robot : statement_timeout 5 min, idle_in_transaction_session_timeout 20 min (401820).
 //  ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
@@ -28,7 +30,7 @@ import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "../../../scripts/lib/migrations-bootstrap.mjs";
-import { nachtTabellen, GRENZE, SCHEIBE, TEIL, schluessel3Fuer } from "../../../workers/sicherung/src/tabellen.js";
+import { nachtTabellen, GRENZE, WARNUNG, SCHEIBE, TEIL, schluessel3Fuer } from "../../../workers/sicherung/src/tabellen.js";
 import { schluesselpaarErzeugen } from "../../../scripts/sicherung/hybrid.mjs";
 import { umschlagOeffnen, segmentEntschluesseln, PLAN } from "../../../scripts/sicherung/segmente.mjs";
 import { lesen3, wiederherstellungsSql } from "../../../scripts/sicherung/wiederherstellen.mjs";
@@ -288,7 +290,8 @@ describe("T18 (C) v3 · la nuit du Worker par table", () => {
     expect(TEIL).toBeGreaterThanOrEqual(5 * 1024 * 1024);
     expect(SCHEIBE).toBeLessThan(TEIL);
     const mig = fs.readdirSync(DIR).find((x) => /_t18_sicherung_export_scheiben\.sql$/.test(x));
-    const sql = fs.readFileSync(path.join(DIR, mig), "utf8").split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+    const sql = fs.readFileSync(path.join(DIR, mig), "utf8").split("\n").filter((l) => !l.trim().startsWith("--"))
+      .filter((l) => !/^alter role sicherung_robot set (statement_timeout|idle_in_transaction_session_timeout) = '\d+min';$/.test(l)).join("\n");   // seuls les délais du robot (⑩), DÉCLARÉ
     expect(sql).not.toMatch(/\b(insert|update|delete|truncate|drop|alter)\b/i);    // lecture seule
     expect(sql).not.toMatch(/\brevoke\b[^;]*\bsicherung_robot\b/i);                 // aucun droit retiré au robot
   });
@@ -303,5 +306,25 @@ describe("T18 (C) v3 · la nuit du Worker par table", () => {
     expect(gesehen.length).toBeGreaterThan(0);
     expect(gesehen.filter((t) => /t18-banc-gross|t18-banc-umlaut|äöüß/.test(t))).toEqual([]);
     expect(gesehen.filter((t) => !/^\{"format": ?"(josan-sicherung-plan|JOSAN-SICHERUNG-3)"/.test(t)).map((t) => t.slice(0, 80))).toEqual([]);   // le plan et les manifestes, rien d'autre
+  });
+
+  it("⑩ alarme > 10 Mo au manifeste et au journal (nuit prouvée quand même) ; délais du robot 5 min / 20 min", async () => {
+    expect(WARNUNG).toBe(10 * 1024 * 1024);
+    expect(WARNUNG).toBeLessThan(GRENZE);
+    const f = fach();
+    const r = await nachtUm("2026-11-21T01:17:00Z", { fach: f, warnung: 30000 });
+    expect(r.bestaetigt).toBe(1);
+    expect(r.warnungen.map((w) => w.tabelle)).toEqual(["app_state"]);
+    expect(r.warnungen[0].groesste).toBeGreaterThan(40000);
+    const m = JSON.parse(new TextDecoder().decode(f.o.get(schluessel3Fuer("2026-11-21").taeglich.manifest).b));
+    expect(m.warnungen).toEqual(r.warnungen);
+    const ruhig = await nachtUm("2026-11-22T01:17:00Z", { fach: fach() });            // défaut 10 Mo : rien
+    expect(ruhig.warnungen).toEqual([]);
+    expect(fs.readFileSync("workers/sicherung/src/index.js", "utf8")).toMatch(/console\.warn\(JSON\.stringify\(\{ T18_ALARM: "Zeile > 10 Mo \(Grenze 16 Mo\)", warnungen: r\.warnungen \}\)\)/);
+    const conf = (await q1(`select s.setconfig from pg_db_role_setting s join pg_roles r on r.oid = s.setrole
+      where r.rolname = 'sicherung_robot' and s.setdatabase = 0`)).setconfig;
+    expect(conf).toContain("statement_timeout=5min");
+    expect(conf).toContain("idle_in_transaction_session_timeout=20min");
+    expect(conf.filter((c) => c.startsWith("statement_timeout="))).toEqual(["statement_timeout=5min"]);
   });
 });

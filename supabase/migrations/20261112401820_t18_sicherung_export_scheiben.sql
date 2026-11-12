@@ -17,8 +17,13 @@
 --   (au moins une ligne). Rend zeilen, n, bytes, letzter (le ctid où reprendre) et fertig.
 --   La table doit être dans sicherung_export_tabellen() (jamais sicherungen ni sicherung_tabellen) : sinon refus.
 -- ③ EXECUTE des deux à service_role et à sicherung_robot. Aucun droit retiré (sicherung_export_buendel reste).
+-- ④ les délais du robot (décision M2 15:10Z) : statement_timeout 5 min (une tranche, le plan), et
+--   idle_in_transaction_session_timeout 20 min (la transaction reste ouverte pendant l'envoi R2). Ils
+--   REMPLACENT le 10 min de 401810, qui n'est pas réécrite (md5 définitif chez A.mig).
 -- Lecture SEULE : aucune écriture, aucune table touchée, aucun secret.
--- ROLLBACK : revoke execute … from sicherung_robot ; drop function des deux (le Worker v3 s'arrête alors
+-- ROLLBACK : alter role sicherung_robot set statement_timeout = '10min' ; alter role sicherung_robot reset
+--   idle_in_transaction_session_timeout ;
+--   revoke execute … from sicherung_robot ; drop function des deux (le Worker v3 s'arrête alors
 --   à la première requête, sans rien envoyer).
 -- =============================================================================
 
@@ -74,3 +79,6 @@ grant execute on function public.sicherung_export_plan() to service_role;
 grant execute on function public.sicherung_export_scheibe(text, tid, int) to service_role;
 grant execute on function public.sicherung_export_plan() to sicherung_robot;
 grant execute on function public.sicherung_export_scheibe(text, tid, int) to sicherung_robot;
+
+alter role sicherung_robot set statement_timeout = '5min';
+alter role sicherung_robot set idle_in_transaction_session_timeout = '20min';

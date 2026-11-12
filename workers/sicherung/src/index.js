@@ -19,6 +19,7 @@ export default {
       const transaktion = (fn) => sql.begin("isolation level repeatable read read only", (tx) => fn((text, params = []) => tx.unsafe(text, params)));
       const r = await nachtTabellen({ abfrage, transaktion, fach: env.SICHERUNG, oeffentlichJwk: JSON.parse(env.SICHERUNG_OEFFENTLICH), jetzt: new Date(event.scheduledTime) });
       console.log(JSON.stringify(r));
+      if (r.warnungen && r.warnungen.length) console.warn(JSON.stringify({ T18_ALARM: "Zeile > 10 Mo (Grenze 16 Mo)", warnungen: r.warnungen }));
     } finally {
       ctx.waitUntil(sql.end({ timeout: 5 }));
     }
