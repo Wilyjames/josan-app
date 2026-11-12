@@ -50,4 +50,8 @@ describe("W9 · familles de la feuille, en clair et en sombre", () => {
     expect(["color", suit("color"), "background", suit("background")]).toEqual(["color", true, "background", true]);
     for (const [n, th] of THEMEN) pruefe(n, im(".ca-wa", "color", n), im(".ca-wa", "background", n), th);
   });
+  it("11 · le « ⓘ » du champ de décision (.ef-info), sur la carte et le fond du thème", () => {
+    // Tri 403/405 de reste-non-fait (405, /entscheidungen, 1280) : 3,05:1 en sombre.
+    for (const [n, th] of THEMEN) for (const fond of ["var(--grund)", "var(--flaeche)"]) pruefe(n, im(".ef-info", "color", n), fond, th);
+  });
 });
