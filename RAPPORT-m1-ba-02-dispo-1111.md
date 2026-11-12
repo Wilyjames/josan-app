@@ -280,3 +280,8 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
   · Les anciennes assertions en ms restent en commentaire.
   · Acte de registre envoyé à A.chef-train (…8nhq) : c-eventlog ⑤ +1 et w4 NACH_32 +418550 +418600. Je ne le valide pas.
   · J'attends les verdicts.
+- 15:30Z, 418600 v3 (@0bce51dbd2, md5 a9d3beeaec7ec5198a1aa4d81c9ceb1a, remplace v1 et v2) :
+  · Garde posée (OUI de M1) : la réécriture identique de state:lohn lit 335 blocs, contre 319 sans 418600 (1,05×).
+  · 1 % d'ids changés : 810 blocs contre 300. Une autre clé : 194 contre 191.
+  · 68 voisins : 873 verts. Le seul rouge est c-eventlog, avec le +1 de 418540 déjà inscrit à l'acte de registre.
+  · J'attends les verdicts d'A.mig sur 418540 et 418600 v3.
