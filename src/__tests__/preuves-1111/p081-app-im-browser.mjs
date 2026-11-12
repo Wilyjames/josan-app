@@ -33,7 +33,7 @@ async function bauen() {
   const { build } = await import("vite");
   const base = (await import(path.join(ROOT, "vite.config.js"))).default;
   const cfg = typeof base === "function" ? base({ command: "build", mode: "production" }) : base;
-  await build({ ...cfg, configFile: false, root: ROOT, logLevel: "error", build: { ...cfg.build, outDir: dist, emptyOutDir: true } });
+  { const neAvant = process.env.NODE_ENV; process.env.NODE_ENV = "production"; try { await build({ ...cfg, configFile: false, root: ROOT, logLevel: "error", build: { ...cfg.build, outDir: dist, emptyOutDir: true } }); } finally { if (neAvant === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = neAvant; } }   // RÉÉCRITURE DÉCLARÉE (M2.chef-preuves 12.11, ordre M2 08:00Z) : build seul en NODE_ENV=production (sous vitest NODE_ENV=test → 280 assets > MAX_ASSETS 140, borne inchangée)
   return dist;
 }
 
