@@ -6,13 +6,17 @@
 // Banc de comportement dans un vrai navigateur : l'écran empaqueté par rolldown, rendu par react-dom,
 // magasin en mémoire avec deux Fahrten du jour (4 places libres ; 1 place libre).
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import process from "node:process";
 import path from "node:path";
 
 const W = process.cwd();
-const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
+// 12.11.2026 (M1.ba-14, garde navigateur, modèle p047/p099) : plus de Chromium COMPLET (chemin de lancement explicite) — le
+// headless-shell par défaut de Playwright ; WebSocket coupés ; le paquet ne reçoit AUCUNE valeur VITE_SUPABASE_* (toutes à undefined).
+const SUPA_LEER = Object.fromEntries([...new Set(["VITE_SUPABASE_URL", "VITE_SUPABASE_KEY", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_KEY_PRODUKTION",
+  ...Object.keys(process.env).filter((k) => /^VITE_SUPABASE_/.test(k))])].map((k) => ["import.meta.env." + k, "undefined"]));
+let buendel = "";
 let browser = null, page = null, grund = "";
 
 beforeAll(async () => {
@@ -25,17 +29,17 @@ import { setDemo, MEM } from ${imp("src/lib/storage.js")}; import { heuteIso } f
 window.__start = () => { setDemo(true); const d = heuteIso(); const F = (id, plaetze, mit) => ({ id, datum: d, baustelle: "BÜ Testdorf " + id, abfahrtZeit: "06:30", fahrerName: "Fahrer " + id, plaetze, mitfahrer: mit.map((n) => ({ maId: null, name: n })) });\n  MEM["state:fahrgemeinschaft"] = { fahrten: [F("a", 4, []), F("b", 4, ["Eins", "Zwei", "Drei"])] };\n  createRoot(document.getElementById("w")).render(h(QueryClientProvider, { client: queryClient }, h(E, { toast: () => {}, akteur: "banc", drole: "master", startSeg: "fahrten" }))); };`);
     const { build } = await import("rolldown");
     await build({ input: path.join(dir, "e.jsx"), cwd: W, platform: "browser", logLevel: "silent", resolve: { modules: [path.join(W, "node_modules"), "node_modules"] },
-      define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production"), "import.meta.env.VITE_SUPABASE_URL": "undefined", "import.meta.env.VITE_SUPABASE_KEY": "undefined" },
+      transform: { define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production"), "import.meta.env.VITE_SUPABASE_URL": "undefined", "import.meta.env.VITE_SUPABASE_KEY": "undefined", ...SUPA_LEER } },   // rolldown 1.x : `define` se range sous `transform` (au premier niveau il était ignoré)
       moduleTypes: { ".js": "jsx" },
       plugins: [{ name: "vite-suffixe", resolveId: (id) => (/\?(worker|url|raw|inline)$/.test(id) ? "\0leer:" + id : null), load: (id) => (id.startsWith("\0leer:") ? "export default function Leer() {}" : null) }],
       output: { file: path.join(dir, "b.js"), format: "iife", inlineDynamicImports: true } });
     const { chromium } = await import("playwright");
-    browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
+    browser = await chromium.launch({ args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, locale: "de-DE", timezoneId: "Europe/Berlin" });
-    await ctx.route(/^https?:\/\//, (r) => r.abort());
+    await ctx.route(/^https?:\/\//, (r) => r.abort()); await ctx.routeWebSocket(/.*/, (ws) => ws.close());
     page = await ctx.newPage(); const fe = []; page.on("pageerror", (e) => fe.push(String(e).slice(0, 200)));
     await page.setContent(`<!doctype html><html><body><div id="w"></div></body></html>`);
-    await page.addScriptTag({ content: readFileSync(path.join(dir, "b.js"), "utf8") });
+    buendel = readFileSync(path.join(dir, "b.js"), "utf8"); await page.addScriptTag({ content: buendel });
     await page.waitForTimeout(300); if (fe.length) throw new Error("Bündel: " + fe.join(" | "));
     await page.evaluate(() => window.__start());
     await page.waitForFunction(() => document.body.innerText.includes("Fahrer b"), null, { timeout: 20000 });
@@ -44,6 +48,11 @@ window.__start = () => { setDemo(true); const d = heuteIso(); const F = (id, pla
 afterAll(async () => { if (browser) await browser.close(); });
 
 describe("Parcours 099 · Fahrgemeinschaft — les places libres en allemand", () => {
+  it("garde : le paquet ne porte aucune valeur VITE_SUPABASE_* du conteneur", () => {
+    const werte = Object.entries(process.env).filter(([k, v]) => /^VITE_SUPABASE_/.test(k) && v && v.length > 3).map(([, v]) => v);
+    expect(buendel.length, "paquet vide").toBeGreaterThan(0);
+    expect(werte.filter((v) => buendel.includes(v)).length, "une valeur VITE_SUPABASE_* du conteneur est dans le paquet").toBe(0);
+  });
   it("le banc a son navigateur", () => { expect(grund, grund).toBe(""); });
   it("« 4 Plätze frei » et « 1 Platz frei », jamais « Platz/Plätze »", async () => {
     const t = await page.locator("#w").innerText();
