@@ -1,0 +1,49 @@
+# RAPPORT M1.ba-13 — 12.11.2026 · T51 wagon W4 (Alarm-Zentrale)
+
+| Ligne | Branche | État |
+|---|---|---|
+| T05 | m1/ba-13-t05-1112 | FINI, RENDU |
+| T08 | m1/ba-13-t08-1112 | FINI, RENDU (418510 : OUI d'A.mig) |
+| T51 W4 | m1/t51-w4-1112 (depuis la prod @41e9dfc9f7) | CODÉ, bancs verts, RENDU WAGON envoyé ; fusions W6 / W3 en attente de leurs têtes |
+
+## W4 — ce qui est livré (src/modules/projekte seulement)
+- `trackerAlarm.js` (neuf, pur) : statut §4.1, Handlung §4.4 (5 issues), prévision §3.3 (Ø Verbrauch, Reichweite,
+  Erschöpft voraussichtl., NT-Bedarf bis Projektende), NT-Vorschlag, tri par % Rest, Handlungsbedarf (top 3 + 1re RE offen),
+  cloches `lvAlarmeTracker` (étages jetzt / jetzt-erschoepft / laeuft / prognose ; enum info | wichtig | kritisch).
+- `components/TrackerAlarm.jsx` (neuf) : l'onglet, un bloc par Los ; null sous AUS ou sans Los. Montage : par l'onglet de W2.
+- `components/LvWaechter.jsx` : UNE ligne — `(trackerAn() ? lvAlarmeTracker : lvAlarme)(…, heute: berlinTag(new Date()))` + import.
+- `lvLose.js` NON touché.
+
+## Décisions (M1) et écarts déclarés
+- E2 : un Abruf avec `bezahltAm` compte au paiement (date ≤ aujourd'hui) ; sans date, à la validation (gezaehlt).
+  Nom du champ `bezahltAm` proposé à W6/ba-04, confirmation attendue.
+- E14 : % Rest = 1 − quote, même source que losStand (soll = mengeLV + mengeNT, budget.quote).
+- E7 : total du projet informatif sous AN, aucune cloche « gesamt ».
+- TODO(T51-W6) : seuils figés 25 / 40 / 50 %, MwSt 19 % tant que les Parameter W6 ne sont pas posés
+  (lecture déjà prévue : projekt.tracker.{alarm,warn,ziel,mwst,beginn,ende}, sinon lvSchwelle).
+- RE offen : facture avec Rechnungs-Nr. sans date de paiement passée — une facture validée sans `bezahltAm` compte
+  en Menge (E2) ET reste « offen » côté paiement (comme le tableur).
+
+## Interrupteur
+`read_from["projekte:nachtrag_tracker"]` (le même que W1). AUS = `lvAlarme` à l'identique (banc glocke-aus : même sortie
+avec ou sans `heute`) et onglet null. La fiche `docs/schalter/projekte-nachtrag-tracker.md` est celle de W1 (ba-14) :
+la section W4 ci-dessous lui est envoyée en texte, pas écrite ici (hors périmètre, pas de conflit).
+
+> **Ce que l'interrupteur change (W4)** : l'onglet Alarm-Zentrale (TrackerAlarm.jsx, monté par W2) ; les cloches LV
+> passent sur `lvAlarmeTracker` (mêmes préfixe / type / destinataires ; étages jetzt, jetzt-erschoepft (kritisch),
+> laeuft « NT läuft – nachfassen », prognose (info) ; pas de cloche gesamt). AUS : `lvAlarme` inchangé.
+
+## Migration
+AUCUNE.
+
+## Bancs (vitest, sans navigateur ; $S/vt-sur.sh = filtre transitif --propres puis lanceur-piège)
+- 13 fichiers `src/modules/projekte/__tests__/t51-w4-*` (+ aide `_t51w4.js`) : a1-nachfassen (bord D5), a2-jetzt-beantragen,
+  a3-prognose (0 LN payé neutralisé), a4-beobachten (bord D6), a5-nichts, a6-erschoepft-vor-ende, tri, handlungsbedarf,
+  gesamt-info (E7), glocke-aus, e2-mit-datum, e2-ohne-datum, onglet (SSR).
+- ROUGE sur la prod @41e9dfc9f7 (worktree, bancs copiés) : 13/13 échouent ; tentatives sortantes : 0.
+- VERT sur la branche : 13 fichiers / 26 tests ; tout src/modules/projekte : 76 fichiers / 506 tests ; tentatives sortantes : 0.
+- eslint propre.
+
+## POINT D'ARRÊT
+W4 codé et poussé. Reste : fusionner m1/t51-w6-1112 puis m1/t51-w3-1112 dès que leurs têtes existent (absentes au
+12.11 11:30), relancer les bancs, et remplacer le TODO W6 par la lecture des Parameter de W6.
