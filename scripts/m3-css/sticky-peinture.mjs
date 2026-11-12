@@ -137,8 +137,19 @@ for (const theme of ["dunkel", "hell"]) for (const largeur of LARGEURS) {
     await p.goto(basis + "/?dev=ma&mid=" + maMid() + "&welt=ma"); await weltPruefen(p);
     await p.waitForSelector('[data-anker^="ma-tab-"]', { timeout: 120000 }); await p.waitForTimeout(1200);
     await p.evaluate(() => document.querySelector('[data-anker="ma-tab-chat"]')?.click()); await p.waitForTimeout(1200);
-    const ouvert = await p.evaluate(() => { const e = [...document.querySelectorAll('button,[role="button"]')].find((n) => n.getClientRects().length && /Neue(r)? (Nachricht|Chat)/.test((n.textContent || "") + (n.getAttribute("aria-label") || ""))); if (!e) return false; e.click(); return true; });
-    cas.ouvreur = ouvert;
+    // Piège mesuré par buero (relayé par le chef) : le menu latéral porte les MÊMES libellés.
+    // On ne suppose pas qu'il n'y en a qu'un : on COMPTE les candidats, on écarte ceux qui sont dans
+    // une navigation, et on note l'ascendance de celui qu'on clique. L'ambiguïté se mesure.
+    cas.ouvreur = await p.evaluate(() => {
+      const cand = [...document.querySelectorAll('button,[role="button"]')].filter((n) => n.getClientRects().length && /Neue(r)? (Nachricht|Chat)/.test((n.textContent || "") + (n.getAttribute("aria-label") || "")));
+      const nav = (n) => { for (let e = n; e; e = e.parentElement) { const t = e.tagName.toLowerCase(); if (t === "nav" || t === "aside" || e.getAttribute("role") === "navigation") return true; } return false; };
+      const hors = cand.filter((n) => !nav(n));
+      const e = hors[0] || cand[0];
+      if (!e) return { trouve: false, nCandidats: cand.length };
+      const chemin = []; for (let x = e; x && x !== document.body && chemin.length < 5; x = x.parentElement) chemin.push(x.tagName.toLowerCase() + (x.getAttribute("data-anker") ? `[${x.getAttribute("data-anker")}]` : "") + (typeof x.className === "string" && x.className.trim() ? "." + x.className.trim().split(/\s+/).slice(0, 2).join(".") : ""));
+      e.click();
+      return { trouve: true, nCandidats: cand.length, horsNavigation: hors.length, chemin: chemin.reverse().join(" > ") };
+    });
     await p.waitForTimeout(900);
     const m = await p.evaluate(DEDANS);
     Object.assign(cas, m);
@@ -149,9 +160,23 @@ for (const theme of ["dunkel", "hell"]) for (const largeur of LARGEURS) {
     for (const r of m.rectsTexte.slice(0, 6)) zones.push({ nom: "texte", c: clip({ x: r.x - 1, y: r.y - 1, w: r.w + 2, h: r.h + 2 }, m.vw, m.vh) });
     const f = m.feuille.rect;
     if (f.w > 80 && f.h > 80) zones.push({ nom: "feuille-interieur", c: clip({ x: f.x + 30, y: f.y + 30, w: f.w - 60, h: Math.min(f.h - 60, 200) }, m.vw, m.vh) });
-    // témoin : voile NU au-dessus de la feuille (hors feuille). Doit CHANGER.
-    const hTemoin = f.y - 10;
-    if (hTemoin >= 20) zones.push({ nom: "TÉMOIN-voile-nu", c: clip({ x: 4, y: 4, w: m.vw - 8, h: Math.min(hTemoin, 160) }, m.vw, m.vh), temoin: true });
+    // TÉMOINS : du voile NU, hors de la feuille, PRIS DANS LE DÉFILEUR. Au moins un doit CHANGER.
+    // La v1 n'en posait qu'un, en haut de la fenêtre : au bureau il tombait sur l'en-tête fixe de
+    // l'app, qui ne défile pas — il ne changeait donc jamais et rendait 8 cases NULLES. Un témoin
+    // mal placé ne dit pas « c'est propre », il dit « la mesure n'a rien vu ».
+    for (const z of await p.evaluate(() => {
+      const hote = document.querySelector('[data-anker="ma-team-b1.neu-blatt"]');
+      const sheet = hote.querySelector(".mx-sheet");
+      const def = document.querySelector('[data-m3-defileur="1"]') || document.scrollingElement;
+      const dr = def === document.scrollingElement ? { left: 0, top: 0, right: innerWidth, bottom: innerHeight } : def.getBoundingClientRect();
+      const fr = sheet.getBoundingClientRect();
+      const out = []; const add = (nom, x, y, w, h) => { if (w >= 40 && h >= 40) out.push({ nom, x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) }); };
+      add("gauche", dr.left + 4, dr.top + 4, fr.left - dr.left - 12, Math.min(dr.bottom - dr.top - 8, 300));
+      add("droite", fr.right + 8, dr.top + 4, dr.right - fr.right - 12, Math.min(dr.bottom - dr.top - 8, 300));
+      add("haut", dr.left + 4, dr.top + 4, dr.right - dr.left - 8, fr.top - dr.top - 12);
+      add("bas", dr.left + 4, fr.bottom + 8, dr.right - dr.left - 8, dr.bottom - fr.bottom - 12);
+      return out;
+    })) zones.push({ nom: "TÉMOIN-" + z.nom, c: clip(z, m.vw, m.vh), temoin: true });
 
     const avant = []; for (const z of zones) avant.push(await p.screenshot({ clip: z.c }));
     const d1 = await p.evaluate(DEFILE, 240);
@@ -160,15 +185,26 @@ for (const theme of ["dunkel", "hell"]) for (const largeur of LARGEURS) {
     cas.defilementDerriere = d1.bouge;
     cas.zones = zones.map((z, i) => ({ nom: z.nom, temoin: !!z.temoin, rect: z.c, identique: avant[i].equals(apres[i]) }));
 
-    // --- la bande : le corps de la feuille défile-t-il SOUS l'en-tête ?
-    if (m.enTete && m.corps && m.corps.defilable > 20) {
-      const cz = clip({ x: m.enTete.rect.x + 2, y: m.enTete.rect.y + 2, w: m.enTete.rect.w - 4, h: m.enTete.rect.h - 4 }, m.vw, m.vh);
-      const a2 = await p.screenshot({ clip: cz });
-      const d2 = await p.evaluate(DEFILE_CORPS, 300);
-      await p.waitForTimeout(300);
-      const b2 = await p.screenshot({ clip: cz });
-      cas.enTeteSousDefilement = { defilementCorps: d2.bouge, identique: a2.equals(b2) };
-    } else cas.enTeteSousDefilement = { defilementCorps: 0, identique: null, note: "corps non défilable à cette largeur" };
+    // --- LA VRAIE BANDE COLLANTE : .mx-sh-h (position:sticky, ma-c2-host.css:77), dans un défileur
+    // qui est la feuille ELLE-MÊME (className="mx-sheet on mx-sh-b" : même élément).
+    // On mesure BANDE DÉJÀ ÉPINGLÉE — sinon on photographie son DÉPLACEMENT et pas sa transparence :
+    // c'est l'erreur de la v1, qui rendait « change » pour toutes les cases.
+    const ENTETE = () => { const k = document.querySelector('[data-anker="ma-team-b1.neu-blatt"] .mx-sh-h'); if (!k) return null; const r = k.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; };
+    if (m.enTete && m.corps && m.corps.defilable > 420) {
+      await p.evaluate(DEFILE_CORPS, 200); await p.waitForTimeout(350);
+      const r1 = await p.evaluate(ENTETE);
+      const bande = clip({ x: r1.x + 2, y: r1.y + 2, w: r1.w - 4, h: r1.h - 4 }, m.vw, m.vh);
+      const sous = clip({ x: r1.x + 4, y: r1.y + r1.h + 6, w: r1.w - 8, h: 40 }, m.vw, m.vh);   // témoin : juste SOUS la bande
+      const bA = await p.screenshot({ clip: bande }), sA = await p.screenshot({ clip: sous });
+      const d2 = await p.evaluate(DEFILE_CORPS, 300); await p.waitForTimeout(350);
+      const r2 = await p.evaluate(ENTETE);
+      const bB = await p.screenshot({ clip: bande }), sB = await p.screenshot({ clip: sous });
+      cas.bandeCollante = {
+        selecteur: ".mx-sh-h", position: m.enTete.pos, fondAlpha: m.enTete.bgAlpha,
+        defilementCorps: d2.bouge, epinglee: r1.x === r2.x && r1.y === r2.y && r1.h === r2.h,
+        rect1: r1, rect2: r2, bandeIdentique: bA.equals(bB), TEMOIN_sousLaBande_change: !sA.equals(sB),
+      };
+    } else cas.bandeCollante = { note: "corps pas assez défilable pour épingler puis défiler", defilable: m.corps && m.corps.defilable };
   } catch (e) { cas.erreur = String(e && e.message || e).slice(0, 200); }
   out.push(cas);
   await ctx.close();

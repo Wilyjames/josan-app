@@ -174,3 +174,61 @@ serveur) : la mesure **fabrique son sujet**, et le dit.
   navigateur », seulement `instrument.test.js`, nommé en clair.
 * **Ensuite** : dépouiller, lancer le banc de l'image, puis — et seulement pour ce qui reste debout —
   corriger avec un ROUGE prouvé par retrait.
+
+## B.5 Point 1 — `sticky-transparent` : **FAUX POSITIF, prouvé sur 20 cases sur 20**
+
+**Aucun correctif. Il n'y a rien à corriger.**
+
+### Ce que la mesure a trouvé d'abord : la sonde ne désigne pas une bande
+
+Les deux éléments signalés ne sont pas des bandes collantes :
+
+* `.ma-c2-hote.ma-c2-fix` — `position:fixed;inset:0;z-index:1000`, fond d'alpha **0,000** : un hôte
+  de positionnement plein écran. Il n'a pas de texte à lui ; la sonde lui compte celui de toute la
+  feuille, parce que son critère lit `textContent`, qui descend dans les enfants.
+* `.mx-scrim.on` — le **voile** lui-même, alpha **0,380** en clair et **0,722** en sombre. Ces deux
+  valeurs sortent d'un jeton écrit exprès (`ma-c2-host.css:58-62`, `--c2-scrim`), avec son motif dans
+  la source. Un voile translucide n'est pas un défaut de voile : c'est un voile.
+
+**La vraie bande collante est ailleurs** : `.mx-sh-h`, `position:sticky` (`ma-c2-host.css:77`), fond
+`inherit` — mesuré à l'alpha **1,000**. La sonde ne l'a pas signalée, et elle a eu raison. À noter
+que le défileur est la feuille **elle-même** : `<div className="mx-sheet on mx-sh-b">` porte les deux
+classes. Le contenu défile donc bien **sous** la bande.
+
+### Les deux angles, sur les 20 cases
+
+| | résultat |
+|---|---|
+| **pile** (`elementsFromPoint`) aux 10 points où la feuille peint son texte | **0** élément d'arrière-plan visible au-dessus du premier fond opaque, **0** avec du texte — sur **200 points** (20 cases × 10) |
+| premier fond opaque rencontré | `mx-sh-h` (1ᵉ place), `mx-sheet.on` (2ᵉ), `mx-card.mx-rows` (3ᵉ) : trois couches opaques, pas une |
+| **pixels** — 6 zones de texte + l'intérieur de la feuille, pendant que le fond défile de 240 px | **identiques dans les 20 cases**, soit 120 zones de texte sur 120 |
+| **bande `.mx-sh-h` épinglée**, corps défilé de 300 px sous elle | rectangle inchangé (épinglée), pixels **identiques**, aux 20 cases |
+
+### Les témoins — sans eux rien de tout cela ne vaudrait
+
+* **témoin d'arrière-plan** : une zone de voile nu (312 × 66 au mobile, 684 × 300 au bureau) **change**
+  aux 20 cases → le fond a réellement repeint, « identique » veut donc bien dire « rien ne passe ».
+* **témoin sous la bande** : la bande de 40 px juste sous `.mx-sh-h` **change** aux 20 cases → le
+  contenu défile réellement dessous, et la bande le cache entièrement.
+
+**Et ils ont servi.** Ma première version ne posait qu'un témoin, en haut de la fenêtre : au bureau il
+tombait sur l'en-tête fixe de l'app, qui ne défile jamais. Il ne changeait pas, et **8 cases sur 20
+étaient nulles — pas propres**. Sans ce témoin j'aurais lu « rien ne bouge » et conclu « rien ne passe
+à travers » : la bonne réponse pour la mauvaise raison. Une mesure qui ne peut pas échouer ne mesure
+rien. Même histoire pour la bande : la v1 la photographiait **avant** qu'elle s'épingle, donc elle
+mesurait son **déplacement** et rendait « change » partout. Les deux erreurs étaient les miennes ;
+ce sont les témoins et le rectangle relu qui les ont montrées, pas ma relecture.
+
+### Le piège (1) du chef, mesuré et non supposé
+
+« Cherche tes cibles dans le contenu, jamais dans tout le document. » L'instrument **compte** les
+candidats au lieu de parier : **1 seul** dans tout le document aux 20 cases, **1** hors navigation,
+et son ascendance est écrite — `div.maapp > div.macontent > div.mx-tph.mx-team > button.mx-team-fab`.
+Pas d'ambiguïté ici ; si le menu latéral en avait porté un, le compte l'aurait dit.
+
+### Ce que ce faux positif coûte, et ce que je ne propose pas
+
+20 cases du profil `ma` portent ce défaut à tort. Le critère `sticky-transparent` ne regarde ni les
+enfants, ni ce qui défile dessous, et `textContent` lui fait prendre un conteneur pour une bande.
+Je **ne touche pas** à la sonde ni à `ma.json` : ce n'est pas mon wagon, et un fichier de mesure se
+lit tel qu'il a été mesuré. C'est au chef de décider si le critère doit regarder la pile.
