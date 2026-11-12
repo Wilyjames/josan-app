@@ -242,39 +242,62 @@ Cases avec au moins un défaut 1768, sans défaut 932. Par critère : `cible<44`
 `ln›` 9, `assistent›` 5, `plan›` 4. Porte : **code 0** sur le JSON (porte à deux régimes) et sur les
 deux fichiers de prose (`porte.mjs --texte`). Tentatives sortantes : **0** à chaque lancement.
 
-### En cours — MODALES : découverte faite, mesure en cours
+### En cours — LES 12 VOILES, par chemins nommés à la main (ordre M3)
 
-Les trois garde-fous demandés par `M3.audit-gf` sont posés (`pilote-modales-admin.mjs`, versé à la
-racine à l'octet près) : origine des `a[href]`, ouvreurs destructeurs **sur mot entier**, survie du
-menu latéral après chaque clic. Le mot entier n'est pas un détail : un motif `melden` en
-sous-chaîne emporte `Rückmelden` et `Krankmeldung` avec `Abmelden`.
+**Passe « carte d'aide » : TERMINÉE.** 1 320 / 1 320 cases, 0 erreur, 0 manquante, 66 vues ×
+10 largeurs × 2 thèmes, 1 604 s. Preuve verte, tentatives sortantes **0 pour 1 320 cases mesurées**.
 
-**Découverte : un seul voile, et je ne compte pas ce que je n'ai pas mesuré.** 66 ouvreurs sur 66
-écrans, piège à 0 ligne, preuve verte. Les deux classes rapportées
-(`tut-karte tut-seite-karte tut-karte-mitte` et le même jeu dans un autre ordre) sont **le même
-voile** : la carte d'aide de page, ouverte par « Diese Seite erklären » (61 écrans) ou « 0 / 1 »
-(5 écrans).
+**Passe des 12 voiles : EN COURS.** Les chemins sont dans
+`docs/audit-css-1111/admin-chemins-voiles.json`, chacun ancré dans une ligne de source.
 
-Les **11 autres voiles du § 5 ne sont pas atteints**. Ils sont relevés dans le code, pas mesurés.
-La découverte ne clique que des boutons de premier niveau portant un libellé, un `aria-label` ou un
-`title` ; les autres voiles demandent une ligne ouverte d'abord, une icône sans libellé, ou un
-onglet. C'est une limite de la méthode, pas une absence de modales dans le profil.
+À l'instant du point d'arrêt — **5 ouverts, 7 en échec** :
 
-**Mesure en cours** : 66 cases `<écran>⧉Seitenhilfe` × 10 largeurs × 2 thèmes = 1 320 cases. Le
-contenu de ce voile est propre à chaque écran, donc les 66 ne font pas double emploi.
+| Voile | État |
+|---|---|
+| `fzprotokoll⧉Uebergabe-Protokoll` | ouvert |
+| `datencenter⧉Dokument-Ansicht` | ouvert |
+| `postfach⧉Datei-Vorschau` | ouvert |
+| `konto⧉Passwort-aendern` | **ouvert** — tranche le « à vérifier » du résumé |
+| `lage⧉Recherche-globale` | ouvert (Control+K) |
+| `plan⧉Schicht-Detail` | échec — `Schicht-Details` absent du DOM |
+| `plan⧉Tag-duplizieren` | échec — `kasten.tag-duplizieren` absent |
+| `plan⧉Sollbesetzung` | échec — `kasten.soll` absent |
+| `plan⧉Aenderungen-uebertragen` | échec — `kasten.tag-uebertragen` absent |
+| `fzliste⧉Fahrzeug-Bereich` | échec — `fp.fahrzeug-bearbeiten` absent |
+| `matverfolgung⧉Material-Aktion` | échec — `material-ausgeben-direkt` absent |
+| `showroom⧉Team-Gruppen` | échec — `Gruppen` absent |
 
-Commande, depuis la racine du worktree d'audit, après `rm -rf "${R:?}/dist"` :
+**Les 7 échecs ont tous le même motif, et il est instructif** : l'ancre existe bien en source, mais
+elle n'est PAS dans le DOM au chargement de l'écran. Ce sont des commandes qui vivent **dans une
+ligne** — une case de jour, une ligne de véhicule, une ligne d'article — qu'il faut ouvrir d'abord.
+Mes chemins à un seul pas étaient donc trop courts, et c'est une mesure qui le dit, pas une
+supposition : chaque échec est écrit par largeur dans le `.jsonl`, la couverture reste prouvable.
+
+**Ce que ça règle déjà** : `konto⧉Passwort-aendern` s'ouvre. Le « à vérifier » que j'avais laissé
+dans le résumé est tranché — le bouton n'était pas dans les 30 premiers ouvreurs collectés, il
+n'était pas hors d'atteinte. Même chose pour la recherche globale : la loupe est dans `.side`, donc
+invisible à la découverte, mais `Control+K` l'ouvre.
+
+**PROCHAIN PAS, précis** : ajouter un premier pas à chacun des 7, pour ouvrir la ligne qui porte la
+commande. Pistes relevées en source, à mesurer et non à croire :
+`plan` → `[data-anker="kasten.tag"]` (la case du jour) avant les trois `kasten.*` ;
+`fzliste` → `[data-anker="fp.fahrzeug"]` (la ligne de véhicule) avant `fp.fahrzeug-bearbeiten` ;
+`matverfolgung` → l'onglet « artikel » puis la ligne d'article (`MaterialVerfolgung.jsx:1652`) ;
+`showroom` → ouvreur encore introuvable en source.
+
+**COMMANDE EXACTE**, depuis la racine du worktree d'audit :
 
 ```
-PIEGE_LOG=$S/piege-modales.log scripts/m3-css/lanceur-sur.sh \
+rm -rf "${R:?}/dist" && test ! -e dist && \
+PIEGE_LOG=$S/piege-voiles.log scripts/m3-css/lanceur-sur.sh \
   env M3_INSTRUMENT=pilote-modales.mjs \
-      M3_ARGS='["--mesurer","--cibles","'$S'/cibles-modales.json","--out","'$S'/modales.jsonl"]' \
-      M3_PREUVE=$S/modales.preuve.txt \
+      M3_ARGS='["--mesurer","--cibles","'$S'/chemins-voiles.json","--out","'$S'/voiles.jsonl"]' \
+      M3_PREUVE=$S/voiles.preuve.txt \
   npx vitest run --project baenke scripts/m3-css/instrument.test.js
 ```
 
-`cibles-modales.json` se refait depuis `decouverte.json` en ajoutant `nom: "Seitenhilfe"` à chaque
-entrée — le mode mesure l'exige, et sans lui les cases s'appellent `<écran>⧉undefined`.
+Puis `bash $S/chaine-rendu.sh` (écrit, `set -euo pipefail`), qui enchaîne audit-json @ff64088383 →
+masquage → porte → résumé → témoin « en clair » → couverture, sur les trois jeux réunis.
 
 ### Masqueur et porte versés (@7cd03ad8d6)
 

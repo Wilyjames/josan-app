@@ -161,8 +161,24 @@ for (const theme of THEMES) {
         await page.setViewportSize({ width: touch ? 1180 : 1440, height: 900 });
         if (await voileLa(page)) await zu(page);
         if (!(await gehe(page, c.view))) throw new Error("écran introuvable");
-        const ok = await page.evaluate((lab) => { const el = [...document.querySelectorAll('main button,main [role="button"],main a[href],.inhalt button,.inhalt [role="button"]')].find((e) => e.getClientRects().length && !e.closest(".side") && (e.textContent || e.getAttribute("aria-label") || e.getAttribute("title") || "").replace(/\s+/g, " ").trim().slice(0, 40) === lab); if (!el) return false; el.click(); return true; }, c.label);
-        if (!ok) throw new Error("ouvreur introuvable : " + c.label);
+        // 12.11 (ORDRE M3) : un voile peut demander un CHEMIN NOMMÉ À LA MAIN — une ligne ouverte
+        // d'abord, une icône sans libellé, une touche. `pas` est cette suite d'étapes, jouée dans
+        // l'ordre. Le reste de la boucle (largeurs, thèmes, erreurs écrites par largeur) ne change
+        // pas : une case dont le chemin échoue reste ÉCRITE en erreur, donc la couverture se prouve.
+        let ok;
+        if (Array.isArray(c.pas)) {
+          for (const pa of c.pas) {
+            if (pa.touche) { await page.keyboard.press(pa.touche); ok = true; }
+            else if (pa.clic) ok = await page.evaluate((s) => { const e = document.querySelector(s); if (!e || !e.getClientRects().length) return false; e.click(); return true; }, pa.clic);
+            else if (pa.texte) ok = await page.evaluate((x) => { const e = [...document.querySelectorAll('button,[role="button"],a[href],summary')].find((n) => n.getClientRects().length && !n.closest(".side") && (n.textContent || n.getAttribute("aria-label") || n.getAttribute("title") || "").replace(/\s+/g, " ").trim() === x); if (!e) return false; e.click(); return true; }, pa.texte);
+            else ok = false;
+            if (!ok) throw new Error("pas introuvable : " + (pa.clic || pa.texte || pa.touche));
+            await page.waitForTimeout(700);
+          }
+        } else {
+          ok = await page.evaluate((lab) => { const el = [...document.querySelectorAll('main button,main [role="button"],main a[href],.inhalt button,.inhalt [role="button"]')].find((e) => e.getClientRects().length && !e.closest(".side") && (e.textContent || e.getAttribute("aria-label") || e.getAttribute("title") || "").replace(/\s+/g, " ").trim().slice(0, 40) === lab); if (!el) return false; el.click(); return true; }, c.label);
+          if (!ok) throw new Error("ouvreur introuvable : " + c.label);
+        }
         await page.waitForTimeout(900);
         if (!(await voileLa(page))) throw new Error("voile non ouvert");
         for (const breite of breiten) {
