@@ -209,12 +209,34 @@ export function messen(opt = {}) {
   }
 
   // ------------------------------------------- sticky / fixed transparent
+  // W11 (12.11, M2 pour M3) : une bande ne compte que le texte PEINT SUR ELLE. Le texte posé sur une
+  // surface opaque descendante (la feuille d'une modale, une carte, un en-tête) ne voit pas ce qui
+  // défile derrière la bande : il ne compte pas (avant : `textContent`, qui faisait d'un hôte plein
+  // écran ou d'un voile de modale une « bande transparente » — 100 faux positifs dans ma.json).
+  // Un descendant fixed/sticky est jugé pour lui-même ; un texte caché (display:none) ne compte pas.
+  const deckt = (z) => {
+    const c0 = rgba(z.backgroundColor);
+    const flou = (z.backdropFilter && z.backdropFilter !== "none") || (z.webkitBackdropFilter && z.webkitBackdropFilter !== "none");
+    return !!((c0 && c0[3] >= 0.9) || (z.backgroundImage && z.backgroundImage !== "none") || flou);
+  };
+  const texteSurBande = (bande) => {
+    const w = document.createTreeWalker(bande, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.nodeValue.trim().length ? 1 : 2) });
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      let libre = true;
+      for (let e = n.parentElement; e && e !== bande; e = e.parentElement) {
+        const z = cs(e);
+        if (z.display === "none" || z.position === "fixed" || z.position === "sticky" || deckt(z)) { libre = false; break; }
+      }
+      if (libre && n.parentElement && cs(n.parentElement).visibility !== "hidden") return true;
+    }
+    return false;
+  };
   for (const el of document.body.querySelectorAll("*")) {
     const s = cs(el);
     if (s.position !== "sticky" && s.position !== "fixed") continue;
     const r = el.getBoundingClientRect();
     if (!sichtbar(el, r) || r.height < 24 || r.width < 120 || versteckt(el)) continue;
-    if (!(el.textContent || "").trim()) continue;
+    if (!texteSurBande(el)) continue;
     const c = rgba(s.backgroundColor);
     const blur = (s.backdropFilter && s.backdropFilter !== "none") || (s.webkitBackdropFilter && s.webkitBackdropFilter !== "none");
     if ((!c || c[3] < 0.9) && s.backgroundImage === "none" && !blur) out.sticky.push({ s: sel(el), pos: s.position, bg: s.backgroundColor, t: txt(el) });
