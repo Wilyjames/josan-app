@@ -1,6 +1,6 @@
 # RAPPORT M1.ba-14 — T49 « retirer un message envoyé » (12.11.2026)
 
-Branche `m1/t49-1112`, tirée de la prod @ed6b4c7ad0. Concept `coord/bus-1111:travail/concepts/T49.md` (décision d'A §5). Interrupteur `read_from["komm:zuruecknehmen"] = "an"` (AUS), fiche `docs/schalter/komm-zuruecknehmen.md`. Migration NEUVE `20261112418470_komm_zuruecknehmen_nur_autor.sql` (numéro de M1, relecture demandée à A.mig : 20261112T083353Z-M1_ba-14-A_mig-ngre). Rien dans App.jsx, styles.js, roles.js, src/lib.
+Branche `m1/t49-1112`, tirée de la prod @ed6b4c7ad0. Concept `coord/bus-1111:travail/concepts/T49.md` (décision d'A §5). Interrupteur `read_from["komm:zuruecknehmen"] = "an"` (AUS), fiche `docs/schalter/komm-zuruecknehmen.md`. Migration NEUVE `20261112418500_komm_zuruecknehmen_nur_autor.sql` (numéro de M1, relecture demandée à A.mig : 20261112T083353Z-M1_ba-14-A_mig-ngre). Rien dans App.jsx, styles.js, roles.js, src/lib.
 
 | à livrer | fait |
 |---|---|
@@ -28,3 +28,7 @@ Branche `m1/t49-1112`, tirée de la prod @ed6b4c7ad0. Concept `coord/bus-1111:tr
 ## POINT D'ARRÊT
 
 Code, migration, fiche et bancs livrés ; attente : relecture A.mig, puis chaîne au train et rejeu du sceau par M2.
+
+## Renumérotation (12.11.2026, décision d'A 09:07Z)
+
+Le numéro 20261112418470 était inscrit deux fois ; il revient à T48. La migration de T49 devient **20261112418500_komm_zuruecknehmen_nur_autor.sql** (git mv, contenu identique). Les citations sont mises à jour dans la fiche, le banc et le commentaire de kanalRepository ; `git grep 418470` ne trouve plus rien. Bancs t49-1112 : 2/2 fichiers, 15/15 verts.

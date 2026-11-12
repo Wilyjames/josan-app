@@ -1,6 +1,6 @@
 # Schalter `komm:zuruecknehmen` — eine gesendete Nachricht im Sakra-Kanal zurücknehmen
 
-M1.ba-14 · 12.11.2026 · T49 (Konzept `coord/bus-1111:travail/concepts/T49.md`, Entscheidung von A §5, 12.11 08:20Z) · Migration `20261112418470_komm_zuruecknehmen_nur_autor.sql`.
+M1.ba-14 · 12.11.2026 · T49 (Konzept `coord/bus-1111:travail/concepts/T49.md`, Entscheidung von A §5, 12.11 08:20Z) · Migration `20261112418500_komm_zuruecknehmen_nur_autor.sql`.
 
 ## Worum es geht
 

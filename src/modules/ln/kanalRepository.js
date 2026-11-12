@@ -130,7 +130,7 @@ const _kanalRepositoryRoh = {
   /** T49 — L'AUTEUR RETIRE SON MESSAGE, dans les 30 minutes. Rien n'est effacé : le message reste au magasin,
    *  marqué `zurueckgenommen` (qui, quand), le Verlauf garde la trace avec le début du texte ; à l'écran, tous
    *  lisent « Nachricht zurückgenommen ». Le serveur refuse qu'un autre que l'auteur pose ou ôte la marque
-   *  (migration 20261112418470, même interrupteur). Idempotent : un message déjà retiré est rendu tel quel. */
+   *  (migration 20261112418500, même interrupteur). Idempotent : un message déjà retiré est rendu tel quel. */
   async zuruecknehmen({ id, vonId, vonName = null, grund = "" }) {
     if (!zuruecknehmenAn()) throw new Error("Zurücknehmen ist noch nicht eingeschaltet");
     if (!clean(grund)) throw new Error("Grund ist Pflicht");

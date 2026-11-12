@@ -1,6 +1,6 @@
 // ============================================================
 //  T49 (12.11.2026) — retirer un message envoyé : CONTRÔLE SERVEUR.
-//  Migration 20261112418470 : sur state:sakrakanal, seule la session AUTEUR
+//  Migration 20261112418500 : sur state:sakrakanal, seule la session AUTEUR
 //  (vonId = mitarbeiter.source_key, ou « drole:<rôle> ») pose ou ôte la marque
 //  `zurueckgenommen` — derrière read_from."komm:zuruecknehmen" = 'an'.
 //  Chaque refus est mis en regard du même geste ACCEPTÉ sous AUS : un 42501
@@ -11,7 +11,7 @@ import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../team-t2k/_welt.js";
 
-const MIGRATION = "20261112418470_komm_zuruecknehmen_nur_autor.sql";
+const MIGRATION = "20261112418500_komm_zuruecknehmen_nur_autor.sql";
 const OHNE = process.env.T49_OHNE === "1";
 const ANNA_MA = "00000000-0000-4000-8000-0000111149a1";
 const jetzt = new Date().toISOString();
