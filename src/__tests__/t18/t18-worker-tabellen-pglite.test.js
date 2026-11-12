@@ -21,7 +21,8 @@
 //   ⑨ mémoire (avis chef-serveur-2 14:48Z) : le Worker ne fait JAMAIS JSON.parse d'une tranche de données
 //     (seulement le plan et les manifestes), avec une ligne de 40 ko pleine d'umlauts ;
 //   ⑩ décision M2 15:10Z : ALARME au manifeste et au journal pour une ligne > 10 Mo (la nuit continue, prouvée) ;
-//     le robot : statement_timeout 5 min, idle_in_transaction_session_timeout 20 min (401820).
+//     le robot : statement_timeout 5 min, idle_in_transaction_session_timeout 20 min (401820) ;
+//   ⑪ décision M2 15:16Z : le PLAN mesure sa durée (manifeste plan_ms) ; > 3 min → alarme T18_PLAN_LANG.
 //  ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
@@ -30,7 +31,7 @@ import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "../../../scripts/lib/migrations-bootstrap.mjs";
-import { nachtTabellen, GRENZE, WARNUNG, SCHEIBE, TEIL, schluessel3Fuer } from "../../../workers/sicherung/src/tabellen.js";
+import { nachtTabellen, GRENZE, WARNUNG, PLAN_LANG, SCHEIBE, TEIL, schluessel3Fuer } from "../../../workers/sicherung/src/tabellen.js";
 import { schluesselpaarErzeugen } from "../../../scripts/sicherung/hybrid.mjs";
 import { umschlagOeffnen, segmentEntschluesseln, PLAN } from "../../../scripts/sicherung/segmente.mjs";
 import { lesen3, wiederherstellungsSql } from "../../../scripts/sicherung/wiederherstellen.mjs";
@@ -326,5 +327,25 @@ describe("T18 (C) v3 · la nuit du Worker par table", () => {
     expect(conf).toContain("statement_timeout=5min");
     expect(conf).toContain("idle_in_transaction_session_timeout=20min");
     expect(conf.filter((c) => c.startsWith("statement_timeout="))).toEqual(["statement_timeout=5min"]);
+  });
+
+  it("⑪ le PLAN mesure sa durée (plan_ms au manifeste) ; > 3 min → alarme T18_PLAN_LANG, nuit prouvée quand même", async () => {
+    expect(PLAN_LANG).toBe(3 * 60 * 1000);
+    const f = fach();
+    const r = await nachtUm("2026-11-23T01:17:00Z", { fach: f });
+    const m = JSON.parse(new TextDecoder().decode(f.o.get(schluessel3Fuer("2026-11-23").taeglich.manifest).b));
+    expect(Number.isInteger(m.plan_ms) && m.plan_ms >= 0).toBe(true);
+    expect([r.planMs, r.warnungen]).toEqual([m.plan_ms, []]);
+    // une horloge qui saute de 4 min pendant le plan (toujours frais : 4 min < 15 min)
+    let n = 0;
+    const uhr = () => Date.now() + (n++ === 0 ? 0 : 4 * 60 * 1000);
+    const g = fach();
+    const lang = await nachtUm("2026-11-24T01:17:00Z", { fach: g, uhr });
+    expect(lang.bestaetigt).toBe(1);
+    expect(lang.planMs).toBeGreaterThanOrEqual(4 * 60 * 1000);
+    expect(lang.warnungen).toEqual([{ art: "T18_PLAN_LANG", plan_ms: lang.planMs }]);
+    const ml = JSON.parse(new TextDecoder().decode(g.o.get(schluessel3Fuer("2026-11-24").taeglich.manifest).b));
+    expect([ml.plan_ms, ml.warnungen]).toEqual([lang.planMs, lang.warnungen]);
+    expect(fs.readFileSync("workers/sicherung/src/index.js", "utf8")).toMatch(/console\.warn\(JSON\.stringify\(\{ T18_PLAN_LANG: r\.planMs \}\)\)/);
   });
 });

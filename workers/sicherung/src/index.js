@@ -20,6 +20,7 @@ export default {
       const r = await nachtTabellen({ abfrage, transaktion, fach: env.SICHERUNG, oeffentlichJwk: JSON.parse(env.SICHERUNG_OEFFENTLICH), jetzt: new Date(event.scheduledTime) });
       console.log(JSON.stringify(r));
       if (r.warnungen && r.warnungen.length) console.warn(JSON.stringify({ T18_ALARM: "Zeile > 10 Mo (Grenze 16 Mo)", warnungen: r.warnungen }));
+      if (r.warnungen && r.warnungen.some((w) => w.art === "T18_PLAN_LANG")) console.warn(JSON.stringify({ T18_PLAN_LANG: r.planMs }));
     } finally {
       ctx.waitUntil(sql.end({ timeout: 5 }));
     }
