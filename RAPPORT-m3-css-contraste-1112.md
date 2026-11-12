@@ -39,7 +39,22 @@ défaut de navigation.
 **Ce qui reste vrai, et seulement cela** : la famille 3 est bien un faux positif.
 24 nœuds vus, aucun onglet à changer, mesure **5,56:1** en clair et **6,74:1** en
 sombre là où l'audit annonce 2,76 et 3,7. Le couple de couleurs cité est le bon ;
-c'est l'arithmétique qui ne suit pas.
+c'est le ratio qui ne suit pas.
+
+**La cause probable, trouvée par chef-css dans la sonde** (`scripts/m3-css/messen.js`,
+l. 182-209) : le ratio est calculé avec l'**opacité cumulée des ancêtres**, tandis
+que le relevé imprime la couleur brute. Un élément mesuré **pendant un fondu
+d'entrée** sort donc trop bas, avec un couple de couleurs qui a l'air juste. Mon
+banc mesure au repos, ce qui explique l'écart. C'est une cause probable, établie
+sur ce seul cas : je ne la généralise pas.
+
+**Et une explication qu'il faut écarter**, parce que je l'ai avancée et qu'elle
+est fausse : « le fond est lu en remontant les parents du DOM au lieu de la pile
+peinte ». Elle avait été construite pour expliquer la famille 7 — or la famille 7
+n'était pas un faux positif, c'était ma navigation. **Aucun cas réel ne la
+soutient**, et chef-css l'a retirée. Je note ici, pour être exact, que je lui
+avais annoncé avoir déjà inscrit cette explication dans ce RAPPORT : c'était faux,
+elle n'y était jamais entrée.
 
 **Ce qui tombe** : la conclusion générale. Elle venait de la famille 7, donc de
 mon erreur, pas de l'audit.
