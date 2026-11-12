@@ -83,7 +83,7 @@ export async function welt() {
 }
 
 export async function navigateur() {
-  return chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+  return chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
 }
 
 /** Un contexte : SW autorisé, tout ce qui n'est ni l'app locale ni le double Supabase → abort. */
