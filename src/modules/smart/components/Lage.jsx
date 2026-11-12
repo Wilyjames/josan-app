@@ -54,6 +54,9 @@ import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx"; 
 import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
 // SMART CH11 · 12.11.2026 (PLAN-SMART-1112) : le matin (« Heute zuerst ») et le soir dans la Lage, interrupteur smart.morgen_abend (AUS = rien de neuf).
 import { lageMorgenAbend, MORGEN_ABEND_TEXT } from "../morgenAbend.js";
+import { useRadarLage, radarLageLesen } from "../radarRepository.js";
+import { useRelaisLage, relaisLageLesen } from "../relaisRepository.js";   // SMART CH4 (12.11) : le relais dans la Lage, derrière smart.staffelstab_lage (AUS : rien)
+import { profilWort } from "../../../lib/assistent/staffelstab.js";   // SMART CH6 (12.11) : le Radar vivant, derrière smart.radar_lage (AUS : rien)
 // (06.11.2026, hotfix Wilfrid : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
 
 function Dimension({ d, lage, onGehZu }) {
@@ -76,6 +79,70 @@ function Dimension({ d, lage, onGehZu }) {
           onClick={() => onGehZu({ view: d.ziel, anker: null })}>{tt("Öffnen")}</button>
         : null}
     </li>
+  );
+}
+
+/** SMART CH6 (12.11) — « Radar : <score> %, <n> Lücken » d'après les probes
+ *  rangées, ou « nicht gemessen ». `r` undefined (AUS, profil hors des six) :
+ *  aucun rendu, la Lage reste celle d'hier. */
+export function RadarKarte({ r, onGehZu }) {
+  if (!r) return null;
+  return (
+    <section className="lage-radar sx-karte" data-anker="lage.radar" aria-label={tt("Compliance-Radar")}>
+      <h3 className="lage-h">{tt("Compliance-Radar")}</h3>
+      {!r.gelesen
+        ? <p className="jd-leer" data-anker="lage.radar.stumm">{tt("Radar")}: {tt("nicht gemessen")}</p>
+        : !r.gemessen
+          ? <p className="jd-leer" data-anker="lage.radar.leer">{tt("Radar")}: {tt("noch keine Audit-Probe")}</p>
+          : <>
+            <p className="lage-radar-satz" data-anker="lage.radar.score">
+              {tt("Radar")}: <b>{r.score} %</b>, <b>{r.luecken}</b> {tt(r.luecken === 1 ? "Lücke" : "Lücken")}
+              <span className="lage-radar-wo"> · {r.baustellen} {tt(r.baustellen === 1 ? "Baustelle geprüft" : "Baustellen geprüft")}</span>
+            </p>
+            <ul className="jd-liste lage-radar-liste">
+              {r.schwaechste.map((x) => (
+                <li key={x.ziel_art + ":" + x.ziel_id} data-anker="lage.radar.ziel" data-ziel={x.ziel_id}>
+                  <span>{x.bezeichnung || x.ziel_id}</span>{" "}<b>{x.score} %</b>{" · "}{x.luecken} {tt(x.luecken === 1 ? "Lücke" : "Lücken")}
+                  {onGehZu ? <>{" "}<button type="button" className="jd-g" data-anker="lage.radar.oeffnen" onClick={() => onGehZu({ view: "projekte", anker: null })}>{tt("Öffnen")}</button></> : null}
+                </li>))}
+            </ul>
+          </>}
+    </section>
+  );
+}
+
+/** SMART CH4 (12.11) — le relais : « Wartet auf dich » (les questions
+ *  adressées à mon profil, ouvertes) et « Deine Fragen » (mes questions,
+ *  avec la réponse revenue). `r` undefined (AUS) : aucun rendu. La réponse
+ *  s'écrit dans la cloche, la porte qui existe. */
+export function RelaisKarte({ r }) {
+  if (r === undefined) return null;
+  return (
+    <section className="lage-relais sx-karte" data-anker="lage.relais" aria-label={tt("Staffelstab")}>
+      <h3 className="lage-h">{tt("Wartet auf dich")}</h3>
+      {r === null ? <p className="jd-leer" data-anker="lage.relais.stumm">{tt("nicht gemessen")}</p>
+        : <>
+          {r.wartet.length
+            ? <ul className="jd-liste lage-relais-liste">
+              {r.wartet.map((x) => (
+                <li key={x.id} data-anker="lage.relais.wartet" data-relais={x.id}>
+                  <span className="lage-relais-von">{tt("Frage von")} {tt(profilWort(x.von_profil))}:</span> <span>{x.frage}</span>
+                  {" "}<span className="lage-relais-wo" data-anker="lage.relais.antworten">{tt("Antworten in der Glocke")}</span>
+                </li>))}
+            </ul>
+            : <p className="jd-leer" data-anker="lage.relais.leer">{tt("Keine Frage wartet auf dich.")}</p>}
+          {r.meine.length ? <>
+            <h3 className="lage-h">{tt("Deine Fragen")}</h3>
+            <ul className="jd-liste lage-relais-liste">
+              {r.meine.map((x) => (
+                <li key={x.id} data-anker="lage.relais.meine" data-relais={x.id} data-stand={x.beantwortet_am ? "beantwortet" : "offen"}>
+                  <span>{x.frage}</span>{" → "}<span>{tt(profilWort(x.an_profil))}</span>{": "}
+                  {x.beantwortet_am ? <b data-anker="lage.relais.antwort">{x.antwort}</b> : <i>{tt("wartet auf Antwort")}</i>}
+                </li>))}
+            </ul>
+          </> : null}
+        </>}
+    </section>
   );
 }
 
@@ -244,7 +311,10 @@ export default function Lage({
   onGehZu = null, onSpaeter = null, onVertagen = null,
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
   dossiers = null, onDossiers = null, heute = null, erledigen = null,
+  radarLaden = radarLageLesen, relaisLaden = relaisLageLesen,
 }) {
+  const radar = useRadarLage(drole, { laden: radarLaden });
+  const relais = useRelaisLage({ laden: relaisLaden });
   const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
   const [alleAuf, setAlleAuf] = useState(false);
   const l = lage || null;
@@ -348,6 +418,10 @@ export default function Lage({
       </section>
 
       <LageZiele drole={drole} onGehZu={onGehZu} />
+
+      <RelaisKarte r={relais} />
+
+      <RadarKarte r={radar} onGehZu={onGehZu} />
 
       {/* MEHR : Vorschau, Dossiers, Dimensionen, Bilanz und Aufträge an Josan —
           unverändert, nur nicht mehr die erste Wand der Seite. */}

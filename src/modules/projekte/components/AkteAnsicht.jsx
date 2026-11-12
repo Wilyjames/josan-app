@@ -66,6 +66,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 //  objet ne peuvent pas avoir deux règles.
 // ------------------------------------------------------------
 import { auditProbe, probeMaengel } from "../../../lib/audit/probe.js";
+import { radarAblegen } from "../../smart/radarRepository.js";   // SMART CH6 (12.11)
 import { nichtkonformitaetenRepository, NK_QK, nkFuerBaustellen } from "../../../lib/audit/nichtkonformitaeten.js";
 // K2 (01.10.2026, Wortlaut 330) : le paquet se prépare AVEC sa couverture.
 import { nachweisPaketVorbereiten } from "../../datencenter/nachweisPaketVorbereiten.js";
@@ -478,7 +479,8 @@ export default function AkteAnsicht({
     setLaeuft("probe");
     try {
       const pd = await probeDaten();
-      setProbe(auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen(pd) }));
+      const p = auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen(pd) });
+      setProbe(p); radarAblegen(p);   // SMART CH6 (12.11) : la dernière probe du chantier est rangée pour la Lage (smart.radar_lage ; AUS : aucun appel)
     } finally { setLaeuft(""); }
   };
 
@@ -496,7 +498,7 @@ export default function AkteAnsicht({
       // l'inverse). La sonde se refait à chaque paquet, sur les sources du
       // moment, et l'écran montre celle qui a vraiment servi.
       const probeJetzt = auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen(await probeDaten()) });   // AUD-D18-004
-      setProbe(probeJetzt);
+      setProbe(probeJetzt); radarAblegen(probeJetzt);   // SMART CH6 (12.11) : idem (AUS : aucun appel)
       // K2 : la couverture MESURÉE fait tomber la lacune « deckung_nicht_bewertet »
       // que l'ancien appel déclarait toujours. Le paquet porte les règles lues.
       const r = await nachweisPaketVorbereiten({

@@ -26,6 +26,7 @@
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
 import { useEffect, useRef, useState } from "react"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
+import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
@@ -550,7 +551,7 @@ export default function AssistentFrage({
         akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
         tueren, speicher: sp, frage: eintrag.text,
       });
-      setErgebnis(relaisErgebnis(r)); if (r && r.ok) fadenSetzen(eintrag.id, { relaisGesendet: true });   // audit 11.11 : le relais parti se dit, le relais refusé dit son motif ; revue 11.11 : parti, il ne repart pas au 2e clic
+      setErgebnis(relaisErgebnis(r)); if (r && r.ok) { fadenSetzen(eintrag.id, { relaisGesendet: true }); relaisStellen(v.meldung); }   // SMART CH4 (12.11) : la question rangée pour la Lage du profil cible (smart.staffelstab_lage ; AUS : aucun appel)   // audit 11.11 : le relais parti se dit, le relais refusé dit son motif ; revue 11.11 : parti, il ne repart pas au 2e clic
       if (gross) setAuftraege(auftraegeLesen(sp));
     } finally { setLaeuft(false); }
   };
