@@ -62,6 +62,14 @@ describe("T51 W3 · E4 · la saisie de la Menge genehmigt (AN)", () => {
     expect(ECRAN, "l'appel reste mot pour mot (audit 10.11 ln M4 ③)").toContain("nachtragEinreichen({ nachtrag: n, status, akteur, drole, notiz, rechnungNr })");
     expect(ECRAN).toMatch(/\{darfSchreiben && schalterAn\(NACHTRAG_TRACKER_SCHALTER\) && naechste\.includes\("genehmigt"\) && \(n\.positionen \|\| \[\]\)\.length > 0 && <TrackerMengeGenehmigt /);
   });
+  it("③ la boîte « Bist du sicher? » : AN → le montant ACCORDÉ ; AUS → la boîte d'aujourd'hui", () => {
+    const m = ECRAN.match(/details: (\(mengenGenehmigt \? `[^`]*` : ""\) \+ wirkung)/);
+    expect(m, "la ligne details de la boîte").toBeTruthy();
+    const euro = (x) => (+x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    const details = (mg) => new Function("mengenGenehmigt", "tt", "euro", "betragGenehmigtVorschau", "n", "wirkung", `return (${m[1]});`)(mg, (x) => x, euro, betragGenehmigtVorschau, NT, "WIRKUNG");
+    expect(details(null), "AUS").toBe("WIRKUNG");
+    expect(details(mengenFuerEntscheid(NT, { [P2]: "400" }))).toBe("Betrag genehmigt netto: 16.500,00 € (beantragt: 20.500,00 €)\n\nWIRKUNG");
+  });
   it("④ de bout en bout : la commande pose la Menge accordée ; le LV la compte sous AN, la Menge demandée sous AUS", async () => {
     await sSet(NACHTRAG_KEY, [NT]);
     const { auswirkungen } = await nachtragEinreichen({ nachtrag: NT, status: "genehmigt", akteur: "Test GF", drole: "chefin", notiz: "",

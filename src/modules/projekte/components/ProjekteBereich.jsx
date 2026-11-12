@@ -33,7 +33,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
-import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */
+import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
@@ -394,7 +394,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         // fois d'une Ablehnung qui n'est pas à l'ordre du jour. Le motif écrit
         // se montre toujours ; le rappel de l'obligation ne se dit que là où
         // la porte l'exige vraiment.
-        details: wirkung
+        details: (mengenGenehmigt ? `${tt("Betrag genehmigt netto")}: ${euro(betragGenehmigtVorschau(n, mengenGenehmigt))} (${tt("beantragt")}: ${euro(n.betrag)})\n\n` : "") + wirkung   /* T51 W3 · E4 (AN) : le montant ACCORDÉ ; AUS : mengenGenehmigt = null, la boîte d'aujourd'hui */
           + (notiz ? `\n\n${tt("Grund der Entscheidung")}: ${notiz}`
             : status === "abgerechnet" ? ""
               : "\n\n" + tt("Kein Grund eingetragen — bei einer Ablehnung verlangt ihn die Tür.")),
