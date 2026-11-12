@@ -1,0 +1,101 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "einsatzleiter",
+   "ev": {
+    "bootAn": 1303,
+    "bootAus": 2690,
+    "txt": "P | Guten Morgen, P-Rolle-Einsatzleiter 👋 | JOSAN | COCKPIT | Suchen … | Ctrl K | Tutorial | Assistenz | Koordinati",
+    "menue": 2690,
+    "ruhe": 4258
+   },
+   "menue_ms": 2690,
+   "req_bis_menue": 18,
+   "kb_bis_menue": 373,
+   "statik_kb_gz_bis_menue": 0,
+   "statik_n_bis_menue": 136,
+   "req_bis_ruhe": 38,
+   "kb_bis_ruhe": 387,
+   "db_ms": 633,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "121-371 POST token",
+    "751-1014 rechte_katalog",
+    "778-1066 role_permissions 60KB",
+    "786-1068 role_permissions 50KB",
+    "926-1185 profiles",
+    "1318-1573 (app:demoglobal,plan:index)",
+    "1327-1581 plan_wochen",
+    "1331-1583 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1597-1919 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 80KB",
+    "1618-1952 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1650-1919 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1657-2205 POST rpc/plan_wochen_lesen 70KB",
+    "1925-2191 POST rpc/app_state_eigen_viele_lesen[app:stammdaten]",
+    "1941-2204 POST rpc/app_state_eigen_viele_lesen[state:antraege+state:conf2+state:dispoprofiles]",
+    "2196-2450 (app:stammdaten)",
+    "2209-2465 (state:antraege,state:dispoprofiles)",
+    "2468-2723 (state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen)",
+    "2474-2728 state:verwaltung"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:material"
+    ],
+    "ms_klick_bis_letztes": 1100,
+    "statik_kb_gz_gesamt": 0,
+    "statik_kb_gz_schirm": 0,
+    "statik_schirm": [
+     "/src/modules/gemeinsam/modulBereiche.js 0",
+     "/src/modules/material/matBereiche.js 0",
+     "/src/modules/material/sucheQuellen.js 0",
+     "/src/modules/material/mieteEnde.js 0",
+     "/src/modules/gemeinsam/useOrdnung.js 0",
+     "/src/modules/material/ausgabeRueckgabe.js 0",
+     "/src/modules/material/verfolgungKpis.js 0",
+     "/src/modules/material/materialWoche.js 0",
+     "/src/modules/gemeinsam/useModulNavigation.js 0",
+     "/src/modules/gemeinsam/ordnung.js 0",
+     "/src/modules/material/mieteGesten.js 0",
+     "/src/modules/gemeinsam/blattFokus.js 0",
+     "/src/modules/material/wochenRueckblick.js 0"
+    ],
+    "req_schirm": 2,
+    "kb_schirm": 0,
+    "doppelt": [],
+    "req_liste": [
+     "state:monatsabschluss 0KB",
+     "POST rpc/app_state_eigen_lesen[state:monatsabschluss] 0KB"
+    ],
+    "knoten": 657,
+    "titel": "Material",
+    "lt_n": 3,
+    "lt_max": 345,
+    "lt_summe": 479
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 1,
+    "gesamt": 1,
+    "req_gesamt": 42,
+    "schluessel": 2
+   }
+  }
+ ]
+}
