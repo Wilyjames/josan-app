@@ -1,4 +1,4 @@
-# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 10:39Z (passation à M2 ; M2 coordinateur en chef)
+# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 11:03Z (passation à M2 ; M2 coordinateur en chef)
 ## Rôle et fichiers dont je suis le seul auteur
 2e fenêtre App.jsx (chef : A.chef-uniques). Remplacements seuls dans src/legacy/App.jsx (wc 22520 ; styles 21440 ; roles 1901).
 Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3-f-1111/, u-app3-g-1111/, u-app3-h-1111/, u-app3-archiv-1112/ ; RAPPORT-a-u-app3-*.md ; docs/schalter/lohn-ma-uuid-eindeutig-app.md.
@@ -16,14 +16,17 @@ Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3
 - g a/u-app3-g-1111 @797de48837 — 477-7.3 kontoId dans 4 kontext + ein.relais, sur 33a (l-refus-8). 609/609. PAS rendu (voir J'ATTENDS).
 - Avant : wagon 7 @b3bcb45c76, b @26d529dc2f, d @98336c0623, marge @104d431ce2 (rendus).
 ## EN COURS
-- T51 W1 rendu : j'attends le verdict du chef. Aucun banc ni navigateur actif.
-- Signalé pour M2 : parcours-082-1111/kasten-felder-nur-lesen.rouge.test.jsx (rouge dormant, hors règle) et 2 it.fails dans la prod (w4/luecke-g20, umzug-u6/d6-zeilen).
-- dist/ reconstruit par le hook à 10:21:59Z, supprimé à 10:39Z.
+- off-l-03 partie 2 (demande d'A.chef-train, bus …ebth), BLOQUÉ par M2.fautes-app (bus …hmsr). Le patch importe schalterAnGemerkt (af8b2cc582, fautes-app 8), qui manque dans train34. Décision (c) du chef : M2.fautes-app isole af8b2cc582 sur une branche basée sur train34 ; je la fusionne, puis je pose.
+- Worktree scratchpad/offl03, branche LOCALE a/u-app3-offl03-1112 sur a/train34-1112 @35505011a9 (rien de poussé).
+- Banc prêt (non commité) : u-app3-offl03-1112/startwache-netz-tot-aus-gleich (lignes 1247/36, deux netzTot, import résolu, AUS = l'ancienne expression dans 48 cas) + le banc du patch. Avant la pose : 6 rouges / 10. Patch posé à blanc : 9/10, le seul rouge est l'export manquant.
+- 74 lecteurs AuthGate/StartWache sans navigateur. Navigateur, listé et non joué : v10.ladewache-echter-geste. Dormant : audit-transverse-1111/T-09-sitzungswache-zwei-tabs.rouge.test.jsx.
+- T51 W1 vérifié et transmis pour le 35.
 
 ## À FAIRE ensuite
 1. (fait : T34/T45 rendu.) 2. Archivage : fusionner la branche d'A.chef-lib (plan.archivieren) et celle de M2 (droit serveur), puis RENDU. 3. g : RENDU quand les composants passent konto. 4. Plus tard : A#5, 025-F4, L27.
 
 ## J'ATTENDS
+- M2.fautes-app : af8b2cc582 isolé sur une branche basée sur train34 (depuis 11:02Z), pour off-l-03 partie 2.
 - A.chef-uniques : verdict T51 W1 (depuis 10:39Z), et les FAUTES T51 suivantes.
 - A.chef-lib : `plan.archivieren` au catalogue (standard ["master"]) — décision (a) du chef 07:50Z. Et M2 : droit lu côté serveur à la place de 'administrator' (rollen-inventar-wache). Pour l'archivage.
 - Porteur (demandé à A par le chef, ~06:45Z) : AssistentFrage.jsx:534 et PlanungsPanel.jsx:283 passent `konto` à relaisVorschlagen. Pour g.
