@@ -3,4 +3,49 @@
 |---|---|---|---|---|---|
 | SMART-* | M2 | haute | PRIS par M2 (propriétaire 07:25Z) | — | plan docs/PLAN-SMART-1112.md |
 | H-MAT-VERLUST | M1 (ba-05) | URGENT hotfix | PRIS par M1.ba-05 @07:06Z | — | concepts/H-MAT-VERLUST.md |
-| (inventaire en cours ; autres lignes après validation du propriétaire) | | | | | |
+| T01 | M1 | URGENT | LIBRE | — | concepts/T01.md — Arbeitsunfall melden (MA) + case Krankmeldung |
+| T02 | M1 | haute | LIBRE | — | concepts/T02.md — Dégât ou Unfall sur tout véhicule (pool, Fahrgemeinschaft), avec photo et date |
+| T03 | M1 | haute | LIBRE | — | concepts/T03.md — Signalement Unterkunft avec suivi, réponse et photo |
+| T04 | M1 | haute | LIBRE | — | concepts/T04.md — Kraftstoff côté MA : ticket d'urgence, corriger ou retirer une demande, ticket perdu |
+| T05 | M1 | haute | LIBRE | — | concepts/T05.md — Heures : jour non planifié et réclamation |
+| T06 | M1 | normale | LIBRE | — | concepts/T06.md — Urlaub accordé : raccourcir ou annuler |
+| T07 | M1 | normale | LIBRE | — | concepts/T07.md — Bußgeld + conducteur à la date + retenue sur paie |
+| T08 | M1 | normale | LIBRE | — | concepts/T08.md — Protocole véhicule daté après coup |
+| T09 | M1 | normale | LIBRE | — | concepts/T09.md — Imputer un coût à une Baustelle archivée |
+| T10 | M1 | normale | LIBRE | — | concepts/T10.md — Unterkunft : Kaution, clés, état des lieux |
+| T11 | M1 | basse | LIBRE | — | concepts/T11.md — Chat d'une Baustelle terminée : écrire encore 30 jours |
+| T12 | M2 | haute | LIBRE | — | concepts/T12.md — État cible des interrupteurs de sécurité + alarme de dérive |
+| T13 | M2 | URGENT | LIBRE | — | concepts/T13.md — Compte désactivé : fermer vraiment l'accès |
+| T14 | M2 | URGENT | LIBRE | — | concepts/T14.md — Mois clos du planning bloqué côté serveur |
+| T15 | M2 | haute | LIBRE | — | concepts/T15.md — Anträge et « Woche abrechnen » vérifiés par le serveur |
+| T16 | M2 | haute | LIBRE | — | concepts/T16.md — Mois clos de l'Unterkunft côté serveur |
+| T17 | M2 | haute | LIBRE | — | concepts/T17.md — Tables miroir et création de clé sans droit |
+| T18 | A.chef-lib | URGENT | LIBRE | — | concepts/T18.md — Sauvegardes automatiques et hors de la base |
+| T19 | A.chef-lib | haute | LIBRE | — | concepts/T19.md — RGPD : concept d'effacement des salariés partis (DOCUMENT seulement) |
+| T20 | A.chef-lib | haute | LIBRE | — | concepts/T20.md — Journal Verlauf : sortir les archives du stockage général |
+| T21 | A.chef-lib | haute | LIBRE | — | concepts/T21.md — Archiver les semaines de planning |
+| T22 | M2 | normale | LIBRE | — | concepts/T22.md — Fin des doubles écritures (bascule vers les tables) |
+| T23 | A.chef-lib | normale | LIBRE | — | concepts/T23.md — Fonctions serveur : limite d'appels, versions, erreurs |
+| T24 | A.chef-lib | normale | LIBRE | — | concepts/T24.md — Notifications : envoi groupé, sans doublon |
+| T25 | A.chef-lib | basse | LIBRE | — | concepts/T25.md — Une seule façon de marquer « supprimé » |
+| T26 | A.chef-lib | normale | LIBRE | — | concepts/T26.md — Seuils de rentabilité invisibles aux salariés |
+| T27 | M3 | haute | LIBRE | — | concepts/T27.md — Statuts en clair (fini « in_pruefung ») |
+| T28 | M3 | haute | LIBRE | — | concepts/T28.md — États d'erreur sur 41 écrans |
+| T29 | M3 | normale | LIBRE | — | concepts/T29.md — « Rückgängig » après suppression ou archivage |
+| T30 | M3 | normale | LIBRE | — | concepts/T30.md — Plan MA vide : « Erneut laden » |
+| T31 | M3 | normale | LIBRE | — | concepts/T31.md — Accessibilité : étiquettes, fenêtres, clavier |
+| T32 | M3 | basse | LIBRE | — | concepts/T32.md — Écrans vides et en-têtes harmonisés |
+| T33 | M3 | normale | LIBRE | — | concepts/T33.md — Tutoriel des profils bureau |
+| T34 | M3 | normale | LIBRE | — | concepts/T34.md — Tableau de bord métier : Lohn, Verwaltung, LN, Material |
+| T35 | M3 | basse | LIBRE | — | concepts/T35.md — QM : PDF de l'Audit-Mappe ; Datencenter : rapport partagé |
+| T36 | A.chef-uniques | normale | LIBRE | — | concepts/T36.md — Sortir les gros écrans d'App.jsx |
+| T37 | A.chef-lib | haute | LIBRE | — | concepts/T37.md — Temps de travail (ArbZG) bloquant à l'écriture du plan |
+| T38 | M2 | basse | LIBRE | — | concepts/T38.md — Exigences Deutsche Bahn (après les lots de sécurité) |
+| T39 | M3 | normale | LIBRE | — | concepts/T39.md — Boîte commune par domaine (Postfach pro Profil) |
+| T40 | A.chef-lib | normale | LIBRE | — | concepts/T40.md — Alerte carburant par le serveur |
+| T41 | A.chef-lib | normale | LIBRE | — | concepts/T41.md — LN signé : signataire identifié par son compte |
+| T42 | M1 | normale | LIBRE | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
+| T43 | A.chef-lib | haute | LIBRE | — | concepts/T43.md — Recherche globale : Anträge selon les droits |
+| T44 | A.chef-lib | normale | LIBRE | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens |
+| T45 | M3 | basse | LIBRE | — | concepts/T45.md — Écran des indicateurs « entreprise vivante » et des responsabilités |
+| T46 | M3 | basse | LIBRE | — | concepts/T46.md — Tutoriel intégré, phase 2 (après le 16.12) |
