@@ -72,6 +72,9 @@
 --      rename to plan_woche_schreiben;
 --    grant execute on function public.plan_woche_schreiben(text, jsonb, jsonb)
 --      to authenticated, service_role;
+--    Si 20261111429970 a été posée APRÈS ce fichier, sa garde était dans
+--    l'enveloppe supprimée : rejouer 20261111429970 (elle greffe alors le
+--    corps rendu, qui porte son motif).
 --  Banc : src/__tests__/t14-1112/plan-monat-zu-server-pglite.test.js
 -- =============================================================================
 
@@ -281,6 +284,12 @@ declare
   v_r      jsonb;
   v_l      jsonb;
 begin
+  -- Point d'accroche de la greffe d'archivage (20261111429970, motif exact
+  -- « end if; /* aud_b */ ») : si 429970 est posée APRÈS ce fichier, sa garde
+  -- tombe ICI, avant toute autre décision (AUS compris). Ne pas déplacer.
+  if p_tag is null then
+    null;
+  end if; /* aud_b */
   if not public.plan_monat_zu_server_ein() or v_claims = ''
      or coalesce(v_claims::jsonb ->> 'role', '') = 'service_role' or v_tag = '' then
     return public.plan_woche_schreiben_monat_vorher(p_tag, p_woche, p_gelesen);
@@ -314,6 +323,27 @@ end;
 $$;
 revoke execute on function public.plan_woche_schreiben(text, jsonb, jsonb) from public, anon;
 grant execute on function public.plan_woche_schreiben(text, jsonb, jsonb) to authenticated, service_role;
+
+-- UNION avec l'archivage (20261111429970) : si sa greffe est DÉJÀ dans le corps
+-- renommé (ordre des numéros), l'enveloppe porte sa marque en commentaire — le
+-- rejeu de 429970 voit « déjà greffé » et ne greffe pas une seconde fois ; la
+-- garde vit dans plan_woche_schreiben_monat_vorher, que l'enveloppe appelle.
+do $union$
+declare
+  v_huelle text := pg_get_functiondef('public.plan_woche_schreiben(text,jsonb,jsonb)'::regprocedure);
+  v_motiv  constant text := E'  end if; /* aud_b */\n';
+begin
+  if strpos(pg_get_functiondef('public.plan_woche_schreiben_monat_vorher(text,jsonb,jsonb)'::regprocedure), '/* 20261111429970') > 0
+     and strpos(v_huelle, '/* 20261111429970') = 0 then
+    if (length(v_huelle) - length(replace(v_huelle, v_motiv, ''))) / length(v_motiv) <> 1 then
+      raise exception '20261112429980 : motif « end if; /* aud_b */ » absent ou double dans l''enveloppe';
+    end if;
+    execute replace(v_huelle, v_motiv, v_motiv
+      || E'  /* 20261111429970 : la garde d''archivage vit dans plan_woche_schreiben_monat_vorher (greffée avant T14) */\n');
+  end if;
+end
+$union$;
+
 comment on function public.plan_woche_schreiben(text, jsonb, jsonb) is
   'T14 (12.11.2026) : enveloppe de plan_woche_schreiben_monat_vorher (Papierkorb EXT-21 → noyau). Interrupteur read_from["planung:monat_zu_server"] = ein : un jour d''un mois clos (lohnmonat_geschlossen) ne change pas — sinon rien n''est écrit et la réponse est { ok:false, code:''monat_geschlossen'' }. AUS : la fonction d''avant, telle quelle.';
 
