@@ -29,6 +29,13 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
+    "20261111429970": [
+      "funktion:plan_woche_archivieren(p_tag text)",
+      "funktion:plan_woche_archivieren_an()",
+      "koerper:plan_woche_archivieren(p_tag text)",
+      "koerper:plan_woche_archivieren_an()",
+      "koerper:plan_woche_schreiben(p_tag text, p_woche jsonb, p_gelesen jsonb)"
+    ],
     "20261111107000": [
       "constraint:nummern_domaenen.nummern_domaenen_domaene_check",
       "constraint:nummern_domaenen.nummern_domaenen_pkey",
