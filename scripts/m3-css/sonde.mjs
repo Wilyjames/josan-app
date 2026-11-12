@@ -4,7 +4,8 @@
 //
 //  node scripts/m3-css/sonde.mjs [--profils admin,gf,dispo,buero,ma] [--themes hell,dunkel]
 //        [--breiten 320,360,…] [--views a,b,c] [--sauf-views x,y] [--parallel 3]
-//        [--out m3-css-balayage/roh/<nom>.jsonl]
+//        [--out m3-css-balayage/roh/<nom>.jsonl] [--onglets]
+//  12.11 : tactile simulé ≤ 1180 (hasTouch), souris au-delà ; --onglets mesure aussi chaque onglet interne (case « écran›onglet »).
 //  Une ligne JSON par mesure : {profil, theme, view, breite, cls, …messen()}.
 //  Les écrans d'un profil sont lus dans SON menu latéral (.side [data-view]) ;
 //  le Mitarbeiter (?dev=ma&mid=timon-neuber&welt=ma) dans sa barre d'onglets ([data-anker^="ma-tab-"]).
@@ -30,6 +31,7 @@ const breiten = liste("breiten", "320,360,390,412,768,820,1180,1280,1440,1920").
 const nurViews = liste("views", "");
 const ohneViews = new Set(liste("sauf-views", ""));
 const PAR = +arg("parallel", "3");
+const ONGLETS = process.argv.includes("--onglets");
 const OUT = arg("out", "m3-css-balayage/roh/sonde.jsonl");
 const HOEHE = (b) => (b < 500 ? 780 : b < 900 ? 1024 : b < 1300 ? 820 : 900);
 
@@ -91,25 +93,43 @@ async function lauf(profil, theme, touch, breiten) {
   if (nurViews.length) views = views.filter((v) => nurViews.includes(v));
   views = views.filter((v) => !ohneViews.has(v));
   console.log(`[${profil}/${theme}/${touch ? "tactile" : "souris"}] ${views.length} écrans`);
+  const basisB = touch ? 1180 : 1440;
+  // mesure toutes les largeurs de la case courante ; une case en erreur reste écrite (couverture prouvée)
+  const messeAlle = async (view, fait) => {
+    for (const breite of breiten) {
+      await page.setViewportSize({ width: breite, height: HOEHE(breite) });
+      await page.evaluate(() => { window.__cls = 0; window.scrollTo(0, 0); });
+      await page.waitForTimeout(450);
+      const m = await page.evaluate(messen, { max: 12, vars: breite === breiten[0], dunkel: theme === "dunkel" });
+      const cls = await page.evaluate(() => Math.round(window.__cls * 1000) / 1000);
+      const pfad = await page.evaluate(() => location.pathname);
+      schreib.write(JSON.stringify({ profil, theme, view, pfad, breite, touch, cls, ...m }) + "\n"); fait.add(breite);
+    }
+  };
+  const fehlt = (view, fait, e) => { for (const breite of breiten) if (!fait.has(breite)) schreib.write(JSON.stringify({ profil, theme, view, breite, touch, fehler: String(e.message || e).slice(0, 200) }) + "\n"); };
+  const neu = async () => { try { await ctx.close(); } catch { /* déjà fermé */ } ({ ctx, page } = await oeffnen(profil, theme, touch)); };
+  // --onglets : les onglets internes de l'écran ([role=tab] hors menu latéral et barre MA), un par un → case « écran›onglet »
+  const ONGLETS_SEL = '[role="tab"]:not(.side *):not([data-anker^="ma-tab-"])';
   for (const view of views) {
     const fait = new Set();
+    let onglets = [];
     try {
-      await page.setViewportSize({ width: touch ? 1180 : 1440, height: 900 });
+      await page.setViewportSize({ width: basisB, height: 900 });
       if (!(await gehe(page, profil, view))) { for (const breite of breiten) schreib.write(JSON.stringify({ profil, theme, view, breite, touch, fehler: "introuvable" }) + "\n"); continue; }
-      for (const breite of breiten) {
-        await page.setViewportSize({ width: breite, height: HOEHE(breite) });
-        await page.evaluate(() => { window.__cls = 0; window.scrollTo(0, 0); });
-        await page.waitForTimeout(450);
-        const m = await page.evaluate(messen, { max: 12, vars: breite === breiten[0], dunkel: theme === "dunkel" });
-        const cls = await page.evaluate(() => Math.round(window.__cls * 1000) / 1000);
-        const pfad = await page.evaluate(() => location.pathname);
-        schreib.write(JSON.stringify({ profil, theme, view, pfad, breite, touch, cls, ...m }) + "\n"); fait.add(breite);
-      }
-    } catch (e) {
-      // une case en erreur reste une case : elle figure, avec son erreur (couverture prouvée)
-      for (const breite of breiten) if (!fait.has(breite)) schreib.write(JSON.stringify({ profil, theme, view, breite, touch, fehler: String(e.message || e).slice(0, 200) }) + "\n");
-      try { await ctx.close(); } catch { /* déjà fermé */ }
-      ({ ctx, page } = await oeffnen(profil, theme, touch));
+      if (ONGLETS) onglets = await page.evaluate((sel) => [...new Set([...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30)).filter(Boolean))], ONGLETS_SEL);
+      await messeAlle(view, fait);
+    } catch (e) { fehlt(view, fait, e); await neu(); }
+    for (const o of onglets) {
+      const name = `${view}›${o}`;
+      const f2 = new Set();
+      try {
+        await page.setViewportSize({ width: basisB, height: 900 });
+        if (!(await gehe(page, profil, view))) throw new Error("écran introuvable");
+        const ok = await page.evaluate(([sel, o]) => { const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30) === o); if (!el) return false; el.click(); return true; }, [ONGLETS_SEL, o]);
+        if (!ok) throw new Error("onglet introuvable");
+        await page.waitForTimeout(700);
+        await messeAlle(name, f2);
+      } catch (e) { fehlt(name, f2, e); await neu(); }
     }
   }
   await ctx.close();
