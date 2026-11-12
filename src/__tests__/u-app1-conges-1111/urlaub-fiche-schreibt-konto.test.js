@@ -40,7 +40,7 @@ beforeEach(() => { gespeichert.length = 0; karte.wert = {}; });
 
 describe("congés — « Urlaub/J. » de la fiche et le compte Urlaub", () => {
   it("l'import est là, sur la ligne 81 (aucune ligne ajoutée)", () => {
-    expect(APP[80]).toContain('import { urlaubAnspruchAusFiche } from "../modules/verwaltung/urlaubSaisieFest.js";');
+    expect(APP[80]).toContain('import { urlaubAnspruchAusFiche, urlaubSaisieFestAn } from "../modules/verwaltung/urlaubSaisieFest.js";');
   });
   it("AUS : la fiche s'écrit, le compte NON (rien de plus que la prod)", async () => {
     const fiche = await eingeben("30");
