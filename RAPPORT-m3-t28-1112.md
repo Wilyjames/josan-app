@@ -62,12 +62,42 @@ Critère : état vide (`className="empty"`) dans un écran qui lit lui-même ses
 
 Recouvrements (branches non fondues) : StatistikBereich.jsx est touché par a/chef-uniques-hasinval-1111 et a/l-audit-lohn-3-1111 (vivantes) → je n'y touche pas. Les autres recouvrements sont des branches a/* du 11.11 non fondues (u-app1, train-32-chaine-31d, rev-*) : signalés au RENDU.
 
-## Fait
-- n° 1 MeineZiele.jsx:162 → `LeerOderFehlerSchalter quelle={KOORD_KEY}`.
+## Fait (écrans branchés, `LeerOderFehlerSchalter`, AUS par défaut)
+| n° | fichier : lignes | quelle |
+|---|---|---|
+| 1 | koordination/components/MeineZiele.jsx:162 | KOORD_KEY |
+| 2 | kraftstoff/components/MeineAnfragen.jsx:475 | FUELREQ_KEY |
+| 3 | kraftstoff/components/LeitstandAnfragen.jsx:822 | FUELREQ_KEY |
+| 4 | unterkunft/components/UnterkunftUebersicht.jsx:826 | UNTERKUNFT_KEY |
+| 5 | unterkunft/components/UnterkunftHaeuser.jsx:843 | UNTERKUNFT_KEY |
+| 6 | unterkunft/components/UnterkunftEntscheidung.jsx:1520 | UNTERKUNFT_ENTSCHEIDUNG_KEY |
+| 7 | unterkunft/components/UnterkunftVertraege.jsx:391 | UNTERKUNFT_VERTRAG_KEY |
+| 8 | unterkunft/components/UnterkunftZuordnungen.jsx:153 | UNTERKUNFT_ZUORDNUNG_KEY |
+| 9 | fahrgemeinschaft/components/FgVorschlaege.jsx:379 | FAHRG_VORSCHLAG_KEY |
+| 10 | fahrgemeinschaft/components/FgNichtOptimiert.jsx:120 | FAHRG_KEY |
+| 11 | fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:530 | FAHRG_KEY |
+| 12 | ln/components/SakraKanal.jsx:187 | SAKRA_KANAL_KEY |
+| 13 | ln/components/LnDossier.jsx:281,325 | LN_DOSSIER_KEY |
+| 14 | ln/components/LnwTab.jsx:429,442 | LN_KEY |
+| 15 | ln/components/SakraLnBereich.jsx:173 | LN_KEY |
+| 16 | ln/components/LnPostfach.jsx:955,995 | LN_POSTFACH_KEY |
+| 17 | ln/components/LnManagementView.jsx:1444,1461,1478,1515,1559 | LN_KEY |
+| 18 | koordination/components/GfCockpit.jsx:968,1024 | KOORD_KEY |
+| 19 | koordination/components/TeamleiterBereich.jsx:311,352,1091,1109,1233,1600,1699 | KOORD_KEY |
+| 20 | notation/components/StellungnahmeBereich.jsx:801,903 | NOTATION_KEY |
+| 21 | datencenter/components/DokumentWaehler.jsx:103 | REGISTER_KEY |
+| 22 | material/components/MaterialVerfolgung.jsx:1234,1281,1636 | MATERIAL_KEY |
+| 23 | material/components/BaustellenQr.jsx:142 | MATERIAL_KEY |
+| 24 | durchfuehrung/components/DurchfuehrungBoard.jsx:518 | DURCH_KEY |
+| 25 | anschlaege/components/SchwarzesBrett.jsx:335 | ANSCHLAEGE_KEY |
+| 26 | ma-design/MaHeute.jsx:218 (« Nichts offen », AufgabenKarte) | ln, fahrgemeinschaften, fuelreq, anschlaege, lesungen |
+| 27–30 | legacy/App.jsx:12197,12365,13143,21134 | FAUTE T28-2 à A (plan:week:*) |
 
-## Bancs
-- src/modules/gemeinsam/__tests__/t28-fehlerzustand.test.jsx : 4/4 vert avec ; sans le correctif (MeineZiele de la prod) : 1 rouge (② panne simulée → message), 3 verts.
-- Lecteurs de MeineZiele.jsx : 9 fichiers, 167/167 verts.
+Écartés, avec la raison :
+- déjà dit sur la prod (« Nicht gemessen » / « nicht lesbar ») : DatencenterSituationen, DatencenterAuffaelligkeiten, BueroKalender, LnDossier:270, LnPostfach:950,1041, KommRubriken:64,180,340.
+- pas un état vide de lecture (chargement, choix, plan absent) : KraftstoffLeitstand:177, MaterialAusgabeRueckgabe:30, BaustellenQr:69,83, BaustellenPostfach:1197,1230,1335, SakraKanal:131, LnManagementView:338, DurchfuehrungBoard:102, GfCockpit:697, MaDokument (générique), DiagnoseView (journal local), Plan.jsx (aucun état vide).
+- n'y touche pas : StatistikBereich (branches vivantes a/chef-uniques-hasinval-1111, a/l-audit-lohn-3-1111) ; dispoteam/komm (KommTeam : a/hotfix-team-glocke-1111, a/lot-c-sid-1111) ; VerlaufView (lit lib/verlauf.js, tables, hors sGet).
+- App.jsx : 47 autres `<Empty>` sans source : à A (propriétaire), même mécanisme `schalterQuelle` une fois T28-2 fondue.
 
 ## POINT D'ARRÊT
 Composant + 1 écran + banc posés. Suite : brancher les écrans 2 à 39 (un commit par lot), FAUTE T28-2 (App.jsx), RENDU.
