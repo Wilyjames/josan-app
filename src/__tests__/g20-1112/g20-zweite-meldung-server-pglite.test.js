@@ -140,6 +140,35 @@ describe("G20 · la seconde Meldung du Mitarbeiter (chemin réel : sa part, sa f
     expect(erg2.teil).toBe(neu2.teil);
     expect(erg2.antwort).toBe(neu2.antwort);
   });
+  // décision du propriétaire 16:05Z (…3654), option (a) : la suite donnée par le bureau (bewertung, ursache, abschluss)
+  const bureau = (v) => v.map((d) => ({ ...d, bewertung: "hoch", ursache: "Absperrung vergessen", abschluss: { am: "2026-11-01", von: "Otto Ost" } }));
+  async function weltBehandelt(start) {
+    await welt(start);
+    await setzen(db, K, bureau(await stand()));
+    return JSON.stringify((await eigenLesen(db, "anna", K)).value);
+  }
+  it("⑦bis PAS D'ORACLE DIFFÉRÉ : après le traitement du bureau, « neuf » et « complété » donnent la même part, octet pour octet", async () => {
+    await schalter(true);
+    const neu = await weltBehandelt([ANDERS()]);
+    const erg = await weltBehandelt([NK1()]);
+    expect(erg).toBe(neu);
+    expect(JSON.parse(erg)[0]).toMatchObject({ bewertung: "hoch", ursache: "Absperrung vergessen", abschluss: { am: "2026-11-01", von: "Otto Ost" } });
+    expect(await weltBehandelt([NK1(), EIGEN0()])).toBe(await weltBehandelt([ANDERS(), EIGEN0()]));
+  });
+  it("⑮ du dossier d'autrui, il ne voit QUE bewertung, ursache, abschluss : jamais les massnahmen, ni contenu, ni auteur, ni id", async () => {
+    await schalter(true);
+    await setzen(db, K, [NK1()]);
+    await maMeldet(MELDUNG());
+    const v = await stand();
+    v[0] = { ...v[0], bewertung: "mittel", ursache: "Kabelbinder fehlte", abschluss: null,
+      massnahmen: [{ id: "NK-1-M01", text: "Lili Lang einweisen", verantwortlich: "Lili Lang", frist: "2026-11-05" }],
+      sofortmassnahme: "Bereich gesperrt", wirksamkeit: { ok: true }, geheim: "nur Büro" };
+    await setzen(db, K, v);
+    const teil = (await eigenLesen(db, "anna", K)).value;
+    expect(teil).toEqual([{ ...MELDUNG(), bewertung: "mittel", ursache: "Kabelbinder fehlte", abschluss: null }]);
+    expect(JSON.stringify(teil)).not.toMatch(/NK-1|Lili|Otto|einweisen|Bereich gesperrt|nur Büro|Kabel liegt|auch am Tor|wirksamkeit/);
+    expect(teil[0].massnahmen, "les massnahmen ne sont JAMAIS montrées").toEqual([]);
+  });
   it("⑧ titre normalisé (bords, casse, espaces multiples) : trois variantes complètent le même dossier", async () => {
     await schalter(true);
     for (const t of ["  kabel   OFFEN ", "Kabel\toffen", "KABEL OFFEN"]) {
@@ -158,8 +187,8 @@ describe("G20 · la seconde Meldung du Mitarbeiter (chemin réel : sa part, sa f
     const v = await stand(); v[0] = { ...v[0], abschluss: { am: "2026-10-31T10:00:00Z" } };
     await setzen(db, K, v);
     const teil = (await eigenLesen(db, "anna", K)).value;
-    expect(teil.map((n) => n.id), "dossier clos : SON texte, sans statut").toEqual(["NK-20261029-0001", "NK-20261030-0002"]);
-    expect(teil[1].abschluss).toBe(null);
+    expect(teil.map((n) => n.id), "dossier clos : SON texte").toEqual(["NK-20261029-0001", "NK-20261030-0002"]);
+    expect(teil[1].abschluss, "décision du propriétaire (a), 16:05Z : il voit la suite donnée (abschluss)").toEqual({ am: "2026-10-31T10:00:00Z" });
     await maMeldet(MELDUNG({ id: "NK-20261031-0003", sid: "s-anna-3", titel: "Tor offen", erfasstAm: "2026-10-31T11:00:00Z" }));
     expect((await stand()).map((n) => n.id)).toEqual(["NK-1", "NK-20261029-0001", "NK-20261031-0003"]);
   });

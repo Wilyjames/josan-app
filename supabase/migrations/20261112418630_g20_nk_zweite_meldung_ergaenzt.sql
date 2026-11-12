@@ -38,8 +38,9 @@
 --   · SA TRACE : sous AN, la part du MA (app_state_ma_kvd_nk_sicht, redéfinie ici)
 --     montre chaque Meldung qu'il a vu ranger, TELLE QU'IL L'A ÉCRITE (elle est gardée
 --     dans l'Ergänzung, clé `meldung`), plus ses propres Ergänzungen de cette Meldung
---     (clé `zu`). Rien du dossier d'autrui : ni qu'il existe, ni son id, son titre
---     exact, son statut ou son auteur. PAS D'ORACLE : « neuf » et « complété » donnent
+--     (clé `zu`), et la suite donnée (bewertung, ursache, abschluss). Rien d'autre du
+--     dossier d'autrui : ni qu'il existe, ni son id, son titre
+--     exact ou son auteur. PAS D'ORACLE : « neuf » et « complété » donnent
 --     la même réponse ({ version }) et la même part ; sous AN la part est rangée par
 --     erfasstAm (puis l'ordre d'origine), dans les deux mondes. Sous AUS : le corps
 --     d'aujourd'hui (20261108100300), mot pour mot.
@@ -48,6 +49,10 @@
 --     dont (id, sid) est une Meldung rangée ; les Ergänzungen neuves qu'elle porte (le
 --     chemin « ergänzt » du client sur sa propre fiche) vont au dossier, marquées `zu`.
 --     D'autres changements de cette fiche sont ignorés (elle est en lecture seule).
+--   · DÉCISION DU PROPRIÉTAIRE 16:05Z (…3654), option (a) : sa Meldung rangée montre la
+--     SUITE donnée par le bureau au dossier qui la porte — bewertung, ursache, abschluss —
+--     et rien d'autre (JAMAIS les massnahmen, ni contenu, auteur ou id du dossier). Ainsi
+--     « neuf » et « complété » restent égaux aussi après le traitement (pas d'oracle différé).
 --   · TITRE NORMALISÉ pour le jumeau : bords, casse, espaces multiples (nk_titel_norm).
 --   · Le double clic : une Meldung rangée du même nom avec le même texte → rien de plus.
 --   · (relecture M2.fautes-serveur …4mvv) l'écho n'est retiré que si la Meldung rangée est à
@@ -140,7 +145,8 @@ begin
        and (x.k #>> '{meldung,id}') = (v_e ->> 'id')
        and v_name is not null and public.app_state_ma_namensschluessel(x.k #>> '{meldung,erfasstVon}') = v_name   -- SA Meldung seulement
        and case when v_e ? 'sid' then (x.k #>> '{meldung,sid}') is not distinct from (v_e ->> 'sid')
-                else ((x.k -> 'meldung') - 'ergaenzungen') = (v_e - 'ergaenzungen') end
+                else ((x.k -> 'meldung') - array['ergaenzungen', 'bewertung', 'ursache', 'abschluss'])
+                     = (v_e - array['ergaenzungen', 'bewertung', 'ursache', 'abschluss']) end
      order by a.o, x.m
      limit 1;
     if v_tid is not null then
@@ -262,13 +268,19 @@ begin
      where h.eigen or h.meine is not null), '[]'::jsonb);
   if p_name is null or not public.nk_zweite_meldung_an() then return v_basis; end if;
   -- G20 (AN) : chaque Meldung rangée qui est à lui, telle qu'il l'a écrite, + ses Ergänzungen `zu` ;
-  -- rien du dossier qui la porte. La part entière est rangée par erfasstAm (puis l'ordre d'origine).
+  -- du dossier qui la porte, SEULEMENT bewertung, ursache, abschluss (décision (a)). La part entière est rangée
+  -- par erfasstAm (puis l'ordre d'origine).
   return coalesce((
     select jsonb_agg(u.e order by coalesce(u.e ->> 'erfasstAm', ''), u.o1, u.o2)
       from (select b.e, b.n as o1, 0::bigint as o2
               from jsonb_array_elements(v_basis) with ordinality b(e, n)
             union all
-            select (x.k -> 'meldung') || coalesce((
+            select (x.k -> 'meldung')
+                   -- décision du propriétaire 16:05Z (…3654), option (a) : la suite donnée par le bureau, et elle seule
+                   || jsonb_build_object('bewertung', coalesce(n.e -> 'bewertung', 'null'::jsonb),
+                                         'ursache', coalesce(n.e -> 'ursache', 'null'::jsonb),
+                                         'abschluss', coalesce(n.e -> 'abschluss', 'null'::jsonb))
+                   || coalesce((
                      select jsonb_build_object('ergaenzungen',
                               case when jsonb_typeof(x.k #> '{meldung,ergaenzungen}') = 'array' then x.k #> '{meldung,ergaenzungen}' else '[]'::jsonb end
                               || jsonb_agg(z.k - 'zu' order by z.m))

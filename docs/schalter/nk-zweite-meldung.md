@@ -3,7 +3,7 @@
 Décision du propriétaire (12.11, 14:10Z, choix A) : l'Ergänzung du Mitarbeiter **s'ajoute** au dossier ouvert,
 en **ajout seulement**. Migration `supabase/migrations/20261112418630_g20_nk_zweite_meldung_ergaenzt.sql`
 (fonctions `nk_zweite_meldung_an`, `nk_titel_norm`, `app_state_nk_zweite_meldung`, `app_state_ma_kvd_nk_sicht` redéfinie — sous AUS mot pour mot —, déclencheur `trg_14_nk_zweite_meldung` et son jumeau `probe_trg_14_*`).
-Banc : `src/__tests__/g20-1112/g20-zweite-meldung-server-pglite.test.js` (13 tests ; 7 ROUGES sans le fichier :
+Banc : `src/__tests__/g20-1112/g20-zweite-meldung-server-pglite.test.js` (17 tests ; 10 ROUGES sans le fichier :
 `G20_OHNE_MIGRATION=1`). État : **AUS partout** (clé absente). Toute valeur autre que `"an"` = AUS.
 
 ## Le constat
@@ -18,9 +18,10 @@ deux dossiers pour un même fait. Seul le serveur voit les deux.
   entrée `ergaenzungen` du jumeau (`von`, `rolle`, `am`, `beschreibung`, `ref`, `sid`, et `meldung` : sa fiche
   telle qu'il l'a écrite).
 - SA TRACE : sa part (`app_state_ma_kvd_nk_sicht`) montre chaque Meldung rangée qui est à lui, telle qu'il l'a
-  écrite, avec ses propres Ergänzungen de cette Meldung (entrées marquées `zu`). Rien du dossier qui la porte :
-  ni qu'il existe, ni son id, son titre exact, son statut (clos ou non) ou son auteur. Sous AN, sa part est rangée
-  par `erfasstAm` : « neuf » et « complété » donnent la même part et la même réponse (pas d'oracle, banc ⑦).
+  écrite, avec ses propres Ergänzungen de cette Meldung (entrées marquées `zu`) et la SUITE donnée par le bureau
+  au dossier qui la porte : `bewertung`, `ursache`, `abschluss` (décision du propriétaire 16:05Z, option (a)).
+  Rien d'autre : JAMAIS les `massnahmen`, ni qu'il existe un autre dossier, ni son id, son titre exact ou son auteur. Sous AN, sa part est rangée
+  par `erfasstAm` : « neuf » et « complété » donnent la même part et la même réponse (pas d'oracle, bancs ⑦ et ⑦bis — après le traitement du bureau aussi).
 - Une Meldung rangée du même nom avec le même texte : rien n'est ajouté (le double clic).
 - TOUJOURS (même AUS) : l'écho d'une Meldung rangée (même id ET même sid, renvoyée par la part du client)
   n'est jamais réécrit comme dossier ; ses Ergänzungen neuves vont au dossier, marquées `zu`. Sans Meldung
@@ -38,7 +39,8 @@ deux dossiers pour un même fait. Seul le serveur voit les deux.
 - L'écran du MA dit « Abweichung gemeldet » ; il ne dit pas « ergänzt ». Changer le mot = une FAUTE à part
   (`src/lib`/écran, compte A).
 - Sa Meldung rangée est en LECTURE SEULE chez lui : un autre changement que l'ajout d'une Ergänzung est ignoré.
-- Elle reste « offen » chez lui, même si le dossier d'autrui est clos (aucun statut d'autrui ne fuit).
+- Il voit la suite (bewertung, ursache, abschluss, dont `abschluss.von` s'il est rempli), comme dans le monde « neuf » ;
+  les `massnahmen` du dossier ne sont jamais montrées (elles peuvent viser une autre personne) : écart voulu avec le monde « neuf ».
 - Après retour AUS, sa part redevient celle d'aujourd'hui : il ne voit plus ses Meldungen rangées.
 - Les doublons déjà créés ne sont PAS repris (ce serait une reprise de données).
 
