@@ -412,3 +412,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - Décisions : F-PLAN-11 reste (accord A) ; VT15 ok ; banc calcfuelweek rouge HORS (flotte:fuelwk_treffpunkt AUS, A seul allume ; correctif vi.mock dans le RAPPORT).
 - Faute 11 App.jsx:8772 routée à chef-uniques (bus 8zn1).
 - Pour A : corps des 17 manuels toujours en français (seuls les titres cités sont passés en allemand).
+
+## 02:09Z
+- l-audit-mix FINAL @2c0d64cc2 : 23 devant/0 derrière la prod d191601795, merge-tree propre (geld.js fusionné, MARGE + F-01 gardés). 13 bancs ajoutés + w2 = 61/61 vérifiés. Relayé à A et chef-train. AUS flotte:fuelwk_treffpunkt.
+- l-audit-mix ARCHIVÉE. AUCUNE fenêtre vivante sous chef-lib.
+- Attente A : G13 (a/l-refus-g13-1111), audit/ non montés, migration rechte_katalog.standard, manuels (corps FR).
