@@ -520,7 +520,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
               : null}
             <p className="amp-satz">{tt("Das Nachweis-Paket entsteht im Datencenter. Die Mappe übergibt ihren Umfang und ihre Lücken, ohne einen Teil davon zu verschweigen.")}</p>
             {schalterAn(MAPPE_PDF_SCHALTER)
-              ? <button type="button" className="amp-btn" data-anker="auditmappe.pdf" disabled={busy}
+              ? <button type="button" className="amp-btn" data-anker="auditmappe.pdf" disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined}
                 onClick={() => mappePdfHerunterladen({ mappe, ketten, lueckenListe, pakete, stichtag }).catch((e) => setMeldung(tt("PDF nicht erstellt") + ": " + String((e && e.message) || e)))}>
                 {tt("Als PDF")}</button>
               : null}
