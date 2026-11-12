@@ -1,11 +1,11 @@
-# A.t41 — session_016ocQJbT7q8YCnFzzympc8r — 12.11 08:19Z
+# A.t41 — session_016ocQJbT7q8YCnFzzympc8r — 12.11 08:44Z
 
 ## Rôle
 - Fenêtre du compte A, chef A.chef-lib. Ligne de file : T41 « LN signé : signataire identifié par son compte » (travail/concepts/T41.md).
 - Seul auteur de : branche a/t41-1112 (base prod 33a @bcf6e6d236), src/lib/dokument/signaturKonto.js, migration 20261112402150, bancs src/lib/dokument/__tests__/t41-signatur-konto.test.js et src/__tests__/t41/ln-signatur-konto-pglite.test.js, RAPPORT-a-t41-1112.md, ce fichier.
 
 ## FAIT
-- Tête a/t41-1112 @36aff812b0 (poussée).
+- Tête a/t41-1112 @84cc32de21 (poussée). merge-tree vs 33b @ed6b4c7ad0 propre (rc 0) ; 4 devant / 3 derrière.
 - Interrupteur read_from["ln:signatur_konto"] = "an", STANDARD AUS (AUS = l'app d'aujourd'hui à l'identique).
 - signaturKonto.js (neuf) : gastgeberGleich (hôte du mode client par konto, sinon maId ; nom seulement si aucun id des deux côtés ; id d'un seul côté = refus), kontoStempel (champ konto sur la signature), mitKonto (person.konto depuis la session supabase).
 - unterschrift.js : l.41 (import), l.305 (gastgeberGleich au lieu de gleicherName), l.605 (...kontoStempel). Modifié SUR les lignes ; 657 lignes avant et après.
@@ -15,12 +15,11 @@
 - Bancs : client 7/7 vert (3 rouges sans correctif : homonyme l.305, sans id, konto) ; serveur PGlite 4/4 vert (1 rouge sans migration : homonyme accepté). AUS identique prouvé (③ client et serveur).
 
 ## EN COURS
-- Voisins : 277 bancs (grep des lecteurs de unterschrift/objekt/kundenmodus/ablage, dokument_setzen, state:dokumente), liste explicite SANS *-browser ni parcours-*. Rouges éventuels rejoués sur la prod @bcf6e6d236 pour séparer préexistant / dû à T41.
+- Rien. RENDU envoyé à A.chef-lib (20261112T084432Z-A_t41-A_chef-lib-59hn). POINT D'ARRÊT : fini.
+- Voisins : 277 → 274 verts ; lotb-wachen-probe/lotb-nachzug corrigés (la migration réaligne la Probe : dokumente_probe_wachen_angleichen), lotb-kopf-je-fiche ③ = charge, vert seul. Déclencheurs : 41 → 40 verts.
 
 ## À FAIRE
-1. Fin des voisins, comparaison prod.
-2. merge-tree --write-tree contre la 33b @ed6b4c7ad0, lu.
-3. RENDU à A.chef-lib (corps non vide : tête, devant/derrière @ed6b4c7ad0, merge-tree, fichiers, bancs). POINT D'ARRÊT « fini ».
+- Rien de mon côté. FAUTE posée : registre c-eventlog-stand-ohne-transition-pglite ⑤ 77 → 78 (trg_41b_ln_signatur_konto), acte du train, pas mon fichier.
 
 ## J'ATTENDS
 - A.mig : relecture de 20261112402150. A : pose staging puis prod, puis allumage après preuve.
