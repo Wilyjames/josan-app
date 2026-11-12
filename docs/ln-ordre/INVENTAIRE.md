@@ -49,7 +49,9 @@ Ce que voit le **Mitarbeiter** : le bereich « ln » de l'app MA → `SakraLnBer
 | 11 | Bandeau de **12 + 2** onglets | LMV:1207-1247 |
 | 12 | Barre d'outils (« ⏰ Fehlende anmahnen », pastilles « Boxen / Tage komplett ») | LMV:1249-1251 |
 
-**Compte, d'un coup, avant tout travail : 12 blocs, 4 KPI, 5 cartes, 14 onglets, ≥ 9 compteurs/pastilles, 3 boutons d'action.** Onglet par défaut : `zeitraum` (LMV:133).
+**Compte dans le JSX : 12 blocs, 4 KPI, 5 cartes, 14 onglets, ≥ 9 compteurs/pastilles, 3 boutons d'action.**
+
+> **CORRECTION (12.11, phase 2, lu dans src/styles/lnModul.js:24-28 et :88)** : la feuille de la maison n'affiche dans le bandeau **que les onglets du Bereich choisi** (2 à 3 à la fois, pas 14), cache le second « Fehlende anmahnen » (`.plan-toolbar>.btn-dark{display:none}`), replie « Womit anfangen » (LnPruefPanel.jsx:116, `<details>`) et réordonne les blocs (tête, chiffres, Bereiche, onglets, puis alertes compactes). **Visible réellement d'un coup : ~10 blocs (dont 4 chiffres et 5 cartes) et 2 à 3 onglets — 2 niveaux de navigation (Bereich → onglet) pour 14 destinations.** Le premier inventaire ne lisait que le JSX. Onglet par défaut : `zeitraum` (LMV:133).
 
 ### B.2 Les 14 onglets (libellés : lnBereiche.js:32-38)
 

@@ -61,6 +61,8 @@ Classement par effet sur l'utilisateur, du plus fort au plus faible. Les chiffre
 | 6 | **Aucun écran par profil.** Le Teamleiter voit les 14 onglets et presque tous les boutons, mais se fait refuser au clic. Trois règles de droit différentes pour agir sur un LN (`ln`, `dateien`, `sonder.postfach_ln`) | Boutons « pièges », messages de refus ; profils qui voient trop | 14 onglets offerts à un profil qui n'a qu'**un** droit d'écriture (`ln_anforderung`, roles.js:1213) |
 | 7 | **Côté Mitarbeiter : doubles** | Deux cloches pour un même document, deux boutons « Öffnen und unterschreiben » | 2 cloches du même type (INV E.21), 2 boutons (E.22) |
 
+> **CORRECTION (12.11, phase 2)** : le bandeau n'affiche que les 2-3 onglets du Bereich choisi (src/styles/lnModul.js:24-28) et le second « anmahnen » est déjà caché ; « 14 onglets d'un coup » (causes 1, 5, 6 et maquettes 7.1/7.3) était lu dans le JSX seul. Réel : ~10 blocs, 5 cartes + 2-3 onglets, 2 niveaux pour 14 destinations. Le diagnostic garde son sens (trop de blocs avant le travail, chiffres en double, gestes coupés, aucun écran par profil), mais l'écart est moins grand que chiffré.
+
 Total compté : **24 doublons** (INV E), **14 onglets** dont 2 à pastille toujours à 0 (lnBereiche.js:85-87), **4 listes de statuts** différentes (E.23).
 
 ---

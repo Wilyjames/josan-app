@@ -1,6 +1,6 @@
 # LN : remettre de l'ordre — résumé pour le propriétaire
 
-1. Aujourd'hui, avant de pouvoir travailler, on voit 12 blocs, 4 chiffres, 5 cartes et 14 onglets. Sur téléphone, le premier travail se trouve plusieurs écrans plus bas.
+1. Aujourd'hui, avant de pouvoir travailler, on voit environ 10 blocs, dont 4 chiffres et 5 cartes, puis 2 à 3 onglets (14 destinations sur 2 niveaux). Corrigé le 12.11 : j'avais d'abord compté 14 onglets visibles.
 2. Un même chiffre porte plusieurs noms : « ohne LN » est affiché 8 fois, « zu prüfen » compte 3 choses différentes. Au total, 24 doublons.
 3. Certains gestes sont coupés en morceaux : traiter un LN reçu demande 6 à 7 clics, avec un retour en arrière.
 4. Proposition : chaque profil arrive sur une seule liste, « Zu tun ». Une carte correspond à un travail, avec un seul bouton ; le reste passe derrière « ⋯ ».

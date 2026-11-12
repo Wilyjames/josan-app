@@ -8,7 +8,8 @@ Livrables :
 - docs/ln-ordre/RESUME.md — 15 lignes.
 
 ## POINT D'ARRÊT
-- fait : inventaire, concept, résumé ; décisions du propriétaire D1-D3 (KONZEPT §0) ; SYNCHRONISATION avec le hotfix LN-PAPIER `a/hotfix-ln-papier-1112` @92499c14d7 (KONZEPT §0bis) : la marque « commandé » = `lnArtWirksam()` du hotfix ; carte « Fehlt » → « 📎 LN hochladen » ; W3 réunit les 4 dépôts par `lnPapierDatei()` ; bancs du hotfix à garder verts ; 4 combinaisons d'interrupteurs. Branche NON fusionnée avec le hotfix (docs seulement, aucun besoin).
-- fait aussi : D3 confirmé (papier par défaut, vorbereitet seulement explicite, valable hotfix allumé) ; D4 → wagon W7 « feuille CSS du module », en dernier (KONZEPT §8).
-- en cours : rien.
-- prochaine étape : hotfix dans le train + feu vert M2 + OUI phase 2 (via M3). Puis W2 depuis la tête du train qui contient le hotfix.
+- PHASE 2 LANCÉE (12.11, ordre direct du propriétaire : « ne me demande plus rien, passe à l'autre phase toi-même »). Règles tenues : chaque wagon sur sa branche, depuis la tête du hotfix LN-PAPIER (a/hotfix-ln-papier-1112 @92499c14d7, pas encore dans le train), derrière un interrupteur AUS ; rien dans le train, pas de PR, pas de navigateur.
+- fait : W2 `ln:ordre_reiter` → branche m3/ln-ordre-w2-1112 @461291ca88 (4 groupes, entrée « Nach Tag », Vorbereiten dans Mehr) ; banc w2 10/10 ; série LN + hotfix + design 212/212 (design.scroll-ueberall exclu : navigateur, pour M2.chef-preuves).
+- fait : correction du diagnostic (le bandeau n'affichait déjà que 2-3 onglets, lnModul.js:24-28).
+- en cours : W1 (une seule tête) sur m3/ln-ordre-w1-1112, empilée sur W2.
+- prochaine étape : W1 → W3 → W6 → W5 → W4 → W7, chaque wagon empilé sur le précédent. Lanceur de bancs : env -u VITE_SUPABASE_* et proxys d'outils, liste filtrée par filtre-transitif.mjs --propres (m2/filtre-nav-1112), ./node_modules/.bin/vitest run.
