@@ -1057,7 +1057,7 @@
     "anker": [
      "nk.geste.schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:515 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|teamleiter#kontrolle"
@@ -1142,7 +1142,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|teamleiter#kontrolle"
@@ -8555,7 +8555,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -9110,7 +9110,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -9187,7 +9187,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"
@@ -9291,7 +9291,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"

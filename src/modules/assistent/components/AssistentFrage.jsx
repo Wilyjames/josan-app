@@ -25,7 +25,7 @@
 //  où la question part. La mémoire (historique, favoris) et l'accord de la
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
-import { useEffect, useRef, useState } from "react"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
+import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
@@ -329,7 +329,7 @@ export default function AssistentFrage({
   // Pour le banc : un stockage et une heure injectés.
   speicher = undefined, jetzt = undefined,
 }) {
-  assistentZieleStil();   // M3.css-cibles-2 (12.11.2026, wagon W5c) : une seule fois, idempotente
+  useInsertionEffect(() => { assistentZieleStil(); }, []);   // M3.css-cibles-2 (12.11.2026, wagon W5c) : posée avant la mise en page, une seule fois (patron de gemeinsam/ModulSuche.jsx)
   const sp = speicher === undefined ? geraeteSpeicher() : speicher;
   const [text, setText] = useState(startText);
   // Les sources de l'hôte, lues AU MOMENT où la question part. Une heure

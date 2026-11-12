@@ -1036,7 +1036,7 @@
     "anker": [
      "fuhrpark-periode-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:937 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeLoeschen : ansicht « fzzuord », chemin « Zuordnung › Historie › 🗑 Periode löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:940 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeLoeschen : ansicht « fzzuord », chemin « Zuordnung › Historie › 🗑 Periode löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-periode-loeschen"

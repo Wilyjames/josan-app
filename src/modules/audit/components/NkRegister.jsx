@@ -31,7 +31,7 @@
 //  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useInsertionEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort } from "../nkGeste.js";   // R3.4 Q1
 import { tt } from "../../../i18n.js";
@@ -135,7 +135,7 @@ export default function NkRegister({
   drole = "", person = null, schreibRechte = null,
   baustellen = [], mitarbeiter = [], toast = null,
 }) {
-  nkInfoZielStil();   // M3.css-cibles-2 (12.11.2026, wagon W5c) : une seule fois, idempotente
+  useInsertionEffect(() => { nkInfoZielStil(); }, []);   // M3.css-cibles-2 (12.11.2026, wagon W5c) : posée avant la mise en page, une seule fois (patron de gemeinsam/ModulSuche.jsx)
   const qc = useQueryClient();
   const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
   const [filter, setFilter] = useState("offen");

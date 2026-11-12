@@ -41,7 +41,7 @@
 //  existantes — `docs/DESIGN-PREMIUM.md` et ses jetons (P0) n'existent pas
 //  encore dans cette base.
 // ============================================================
-import { useCallback, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
+import { useCallback, useInsertionEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -508,7 +508,7 @@ export default function Entscheidungsfeld({
   // ignorée : on n'ouvre pas sur un filtre qui n'existe pas.
   startFilter = "alle",
 }) {
-  entscheidungsfeldZielStil();   // M3.css-cibles-2 (12.11.2026, wagon W5c) : une seule fois, idempotente
+  useInsertionEffect(() => { entscheidungsfeldZielStil(); }, []);   // M3.css-cibles-2 (12.11.2026, wagon W5c) : posée avant la mise en page, une seule fois (patron de gemeinsam/ModulSuche.jsx)
   const [filter, setFilter] = useState(
     () => (FILTER.some((f) => f.code === startFilter) ? startFilter : "alle"));
   const [offenBox, setOffenBox] = useState("");
