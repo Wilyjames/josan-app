@@ -1,0 +1,3176 @@
+{
+ "banc": "src/__tests__/preuves-1111/rnf-403-405-responsive-dunkel.rouge.test.js",
+ "note": "lohn @f2ea75f519, autres @3814af05f1 (même mesure ; 3814 ne change que le geste MA). Base 33b ed6b4c7ad0. Tous les passages N = 0. Profil mitarbeiter ABSENT : le sombre ne s'allume pas par le bouton (témoin rouge), analyse confiée à reste-non-fait.",
+ "profils": {
+  "chefin": {
+   "eintraege": [
+    "lage",
+    "assistent",
+    "entscheidungen",
+    "gfcockpit",
+    "berichte",
+    "koord",
+    "todosall",
+    "ziele",
+    "ueberwachung",
+    "cockpit",
+    "monat",
+    "finanzen",
+    "rentab",
+    "statzuord",
+    "statkosten",
+    "defizit",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "ln",
+    "notation",
+    "material",
+    "matverfolgung",
+    "fuel",
+    "showroom",
+    "wa",
+    "unbest",
+    "durchfuehrung",
+    "antr",
+    "abwesenheiten",
+    "todos",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "fzliste",
+    "fzzuord",
+    "fzprotokoll",
+    "fzpostfach",
+    "fzfuehrerschein",
+    "fzadac",
+    "fzwartung",
+    "fzereignis",
+    "fzfahrten",
+    "fzversicherung",
+    "fzkosten",
+    "dokumente",
+    "schulungen",
+    "urlaubverw",
+    "bestaetigungen",
+    "kosten",
+    "psakleidung",
+    "medizinisch",
+    "lohnauto",
+    "lohn",
+    "lohnmonat",
+    "loehne",
+    "speicher",
+    "stamm",
+    "projekte",
+    "qmcockpit",
+    "abweichungen",
+    "auditmappe",
+    "dokumentation",
+    "verlauf",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "chefin",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button.wm-navi-knopf 33×44 «◀»",
+      "button.wm-navi-knopf 33×44 «▶»",
+      "a.ca-btn.ca-sm 33×44 «💬»",
+      "input 28×28 «Nur nicht zugeordnete»",
+      "input 28×28 «Von Mitarbeitern eingegangen»",
+      "a.ca-btn.ca-sm 33×44 «💬»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»",
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»",
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»",
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzzuord",
+     "pfad": "/fzzuord",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzfahrten",
+     "pfad": "/fzfahrten",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button 27×44 «Tag»",
+      "button 28×44 «Alle»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "lohnauto",
+     "pfad": "/lohnauto",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button 35×44 «Büro»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "lohnmonat",
+     "pfad": "/lohnmonat",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ],
+     "klein": [
+      "input[data-anker=\"verwaltung.dokumentregel.nur_abgelaufen\"] 24×24 «»",
+      "input[data-anker=\"verwaltung.dokumentregel.auch_fehlend\"] 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1280,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1»",
+      "button.wm-tag-knopf «Di 10 1»",
+      "button.wm-tag-knopf «Mi 11 1»",
+      "button.wm-tag-knopf «Fr 13 1»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "ln",
+     "pfad": "/ln/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span.ln-bereich-zahl 1.53:1 «2»",
+      "span.ln-card-tag 2.99:1 «🗓 09.11.26 – 15.11.26 · »"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "entscheidungen",
+     "pfad": "/entscheidungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.ef-info 3.05:1 «ⓘ»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "ln",
+     "pfad": "/ln/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.ln-card-tag 2.99:1 «🗓 09.11.26 – 15.11.26 · »"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "material",
+     "pfad": "/material/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Material je Baustelle und»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "matverfolgung",
+     "pfad": "/matverfolgung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Material je Baustelle, Ec»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fuel",
+     "pfad": "/fuel/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Neue Tankanfragen, Geld u»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Wer braucht ein Bett, und»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fahrgemeinschaft",
+     "pfad": "/fahrgemeinschaft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Wer mit wem fährt, und wa»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "projekte",
+     "pfad": "/projekte",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Budget, Soll/Ist und Nach»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "a.ca-btn.ca-sm 42×44 «💬»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»",
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»",
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»",
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzzuord",
+     "pfad": "/fzzuord",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzfahrten",
+     "pfad": "/fzfahrten",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button 42×44 «Tag»",
+      "button 43×44 «Alle»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "lohnmonat",
+     "pfad": "/lohnmonat",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ],
+     "klein": [
+      "input[data-anker=\"verwaltung.dokumentregel.nur_abgelaufen\"] 24×24 «»",
+      "input[data-anker=\"verwaltung.dokumentregel.auch_fehlend\"] 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "finanzen",
+     "pfad": "/finanzen",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 188,
+     "gekappt": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 31,
+     "gekappt": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "lohnauto",
+     "pfad": "/lohnauto",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 412,
+     "gekappt": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "lohnmonat",
+     "pfad": "/lohnmonat",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 36,
+     "gekappt": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "lohnauto",
+     "pfad": "/lohnauto",
+     "modus": "403",
+     "breite": 1280,
+     "schrift": 160,
+     "ueberlauf": 156,
+     "gekappt": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1280,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    }
+   ]
+  },
+  "einsatzleiter": {
+   "eintraege": [
+    "lage",
+    "assistent",
+    "todosall",
+    "cockpit",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "notation",
+    "material",
+    "matverfolgung",
+    "showroom",
+    "wa",
+    "unbest",
+    "durchfuehrung",
+    "antr",
+    "abwesenheiten",
+    "todos",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "fzliste",
+    "fzzuord",
+    "fzprotokoll",
+    "fzpostfach",
+    "fzfuehrerschein",
+    "fzadac",
+    "fzwartung",
+    "fzereignis",
+    "fzfahrten",
+    "stamm",
+    "abweichungen",
+    "dokumentation",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button.wm-navi-knopf 33×44 «◀»",
+      "button.wm-navi-knopf 33×44 «▶»",
+      "a.ca-btn.ca-sm 33×44 «💬»",
+      "input 28×28 «Nur nicht zugeordnete»",
+      "input 28×28 «Von Mitarbeitern eingegangen»",
+      "a.ca-btn.ca-sm 33×44 «💬»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fzzuord",
+     "pfad": "/fzzuord",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fzfahrten",
+     "pfad": "/fzfahrten",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button 27×44 «Tag»",
+      "button 28×44 «Alle»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1280,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1»",
+      "button.wm-tag-knopf «Di 10 1»",
+      "button.wm-tag-knopf «Mi 11 1»",
+      "button.wm-tag-knopf «Fr 13 1»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "material",
+     "pfad": "/material/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Material je Baustelle und»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "matverfolgung",
+     "pfad": "/matverfolgung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Material je Baustelle, Ec»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Wer braucht ein Bett, und»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fahrgemeinschaft",
+     "pfad": "/fahrgemeinschaft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Wer mit wem fährt, und wa»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "a.ca-btn.ca-sm 42×44 «💬»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fzzuord",
+     "pfad": "/fzzuord",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fzfahrten",
+     "pfad": "/fzfahrten",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button 42×44 «Tag»",
+      "button 43×44 «Alle»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 31,
+     "gekappt": []
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1280,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    }
+   ]
+  },
+  "kraftstoff": {
+   "eintraege": [
+    "lage",
+    "assistent",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "fuel",
+    "showroom",
+    "todos",
+    "fzliste",
+    "fzzuord",
+    "fzprotokoll",
+    "fzpostfach",
+    "fzfuehrerschein",
+    "fzadac",
+    "fzwartung",
+    "fzereignis",
+    "fzfahrten",
+    "fzversicherung",
+    "fzkosten",
+    "abweichungen",
+    "dokumentation",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "kraftstoff",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button.wm-navi-knopf 33×44 «◀»",
+      "button.wm-navi-knopf 33×44 «▶»",
+      "a.ca-btn.ca-sm 33×44 «💬»",
+      "input 28×28 «Nur nicht zugeordnete»",
+      "input 28×28 «Von Mitarbeitern eingegangen»",
+      "a.ca-btn.ca-sm 33×44 «💬»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzzuord",
+     "pfad": "/fzzuord",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzfahrten",
+     "pfad": "/fzfahrten",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button 27×44 «Tag»",
+      "button 28×44 «Alle»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1»",
+      "button.wm-tag-knopf «Di 10 1»",
+      "button.wm-tag-knopf «Mi 11 1»",
+      "button.wm-tag-knopf «Fr 13 1»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fuel",
+     "pfad": "/fuel/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Neue Tankanfragen, Geld u»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button.wm-navi-knopf 40×44 «◀»",
+      "button.wm-navi-knopf 40×44 «▶»",
+      "a.ca-btn.ca-sm 42×44 «💬»",
+      "input 28×28 «Nur nicht zugeordnete»",
+      "input 28×28 «Von Mitarbeitern eingegangen»",
+      "a.ca-btn.ca-sm 42×44 «💬»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzzuord",
+     "pfad": "/fzzuord",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzfahrten",
+     "pfad": "/fzfahrten",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button 42×44 «Tag»",
+      "button 43×44 «Alle»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 31,
+     "gekappt": []
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "lage",
+     "pfad": "/lage",
+     "modus": "403",
+     "breite": 1280,
+     "schrift": 160,
+     "ueberlauf": 24,
+     "gekappt": []
+    }
+   ]
+  },
+  "lohn": {
+   "eintraege": [
+    "lage",
+    "assistent",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "fuel",
+    "showroom",
+    "unbest",
+    "durchfuehrung",
+    "antr",
+    "abwesenheiten",
+    "todos",
+    "urlaubverw",
+    "lohnauto",
+    "lohn",
+    "lohnmonat",
+    "loehne",
+    "abweichungen",
+    "dokumentation",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "lohn",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button.wm-navi-knopf 33×44 «◀»",
+      "button.wm-navi-knopf 33×44 «▶»",
+      "a.ca-btn.ca-sm 33×44 «💬»",
+      "input 28×28 «Nur nicht zugeordnete»",
+      "input 28×28 «Von Mitarbeitern eingegangen»",
+      "a.ca-btn.ca-sm 33×44 «💬»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "lohnauto",
+     "pfad": "/lohnauto",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button 35×44 «Büro»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "lohnmonat",
+     "pfad": "/lohnmonat",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1»",
+      "button.wm-tag-knopf «Di 10 1»",
+      "button.wm-tag-knopf «Mi 11 1»",
+      "button.wm-tag-knopf «Fr 13 1»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "fuel",
+     "pfad": "/fuel/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Neue Tankanfragen, Geld u»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "a.ca-btn.ca-sm 42×44 «💬»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "lohnmonat",
+     "pfad": "/lohnmonat",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 31,
+     "gekappt": []
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "lohnauto",
+     "pfad": "/lohnauto",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 412,
+     "gekappt": []
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "lohnmonat",
+     "pfad": "/lohnmonat",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 36,
+     "gekappt": []
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "lohnauto",
+     "pfad": "/lohnauto",
+     "modus": "403",
+     "breite": 1280,
+     "schrift": 160,
+     "ueberlauf": 156,
+     "gekappt": []
+    }
+   ]
+  },
+  "material": {
+   "eintraege": [
+    "lage",
+    "assistent",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "material",
+    "matverfolgung",
+    "showroom",
+    "todos",
+    "abweichungen",
+    "dokumentation",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "material",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button.wm-navi-knopf 33×44 «◀»",
+      "button.wm-navi-knopf 33×44 «▶»",
+      "a.ca-btn.ca-sm 33×44 «💬»",
+      "input 28×28 «Nur nicht zugeordnete»",
+      "input 28×28 «Von Mitarbeitern eingegangen»",
+      "a.ca-btn.ca-sm 33×44 «💬»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1»",
+      "button.wm-tag-knopf «Di 10 1»",
+      "button.wm-tag-knopf «Mi 11 1»",
+      "button.wm-tag-knopf «Fr 13 1»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "material",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "material",
+     "eintrag": "material",
+     "pfad": "/material/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Material je Baustelle und»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "material",
+     "eintrag": "matverfolgung",
+     "pfad": "/matverfolgung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Material je Baustelle, Ec»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "material",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button.wm-navi-knopf 40×44 «◀»",
+      "button.wm-navi-knopf 40×44 «▶»",
+      "a.ca-btn.ca-sm 42×44 «💬»",
+      "input 28×28 «Nur nicht zugeordnete»",
+      "input 28×28 «Von Mitarbeitern eingegangen»",
+      "a.ca-btn.ca-sm 42×44 «💬»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 31,
+     "gekappt": []
+    },
+    {
+     "profil": "material",
+     "eintrag": "lage",
+     "pfad": "/lage",
+     "modus": "403",
+     "breite": 1280,
+     "schrift": 160,
+     "ueberlauf": 24,
+     "gekappt": []
+    }
+   ]
+  },
+  "teamleiter": {
+   "eintraege": [
+    "lage",
+    "assistent",
+    "koord",
+    "todosall",
+    "ziele",
+    "ueberwachung",
+    "cockpit",
+    "monat",
+    "finanzen",
+    "rentab",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "ln",
+    "notation",
+    "material",
+    "matverfolgung",
+    "fuel",
+    "showroom",
+    "wa",
+    "unbest",
+    "durchfuehrung",
+    "antr",
+    "abwesenheiten",
+    "todos",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "stamm",
+    "projekte",
+    "abweichungen",
+    "dokumentation",
+    "verlauf",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "teamleiter",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button.wm-navi-knopf 33×44 «◀»",
+      "button.wm-navi-knopf 33×44 «▶»",
+      "a.ca-btn.ca-sm 33×44 «💬»",
+      "input 28×28 «Nur nicht zugeordnete»",
+      "input 28×28 «Von Mitarbeitern eingegangen»",
+      "a.ca-btn.ca-sm 33×44 «💬»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»",
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»",
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»",
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ],
+     "klein": [
+      "input[data-anker=\"verwaltung.dokumentregel.nur_abgelaufen\"] 24×24 «»",
+      "input[data-anker=\"verwaltung.dokumentregel.auch_fehlend\"] 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1280,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1»",
+      "button.wm-tag-knopf «Di 10 1»",
+      "button.wm-tag-knopf «Mi 11 1»",
+      "button.wm-tag-knopf «Fr 13 1»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "ln",
+     "pfad": "/ln/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span.ln-bereich-zahl 1.53:1 «2»",
+      "span.ln-card-tag 2.99:1 «🗓 09.11.26 – 15.11.26 · »"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "ln",
+     "pfad": "/ln/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.ln-card-tag 2.99:1 «🗓 09.11.26 – 15.11.26 · »"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "material",
+     "pfad": "/material/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Material je Baustelle und»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "matverfolgung",
+     "pfad": "/matverfolgung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Material je Baustelle, Ec»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "fuel",
+     "pfad": "/fuel/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Neue Tankanfragen, Geld u»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Wer braucht ein Bett, und»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "fahrgemeinschaft",
+     "pfad": "/fahrgemeinschaft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Wer mit wem fährt, und wa»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "projekte",
+     "pfad": "/projekte",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Budget, Soll/Ist und Nach»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "a.ca-btn.ca-sm 42×44 «💬»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»",
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»",
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»",
+      "input[data-anker=\"erfahrung.festhalten-geltung\"] 24×24 «»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ],
+     "klein": [
+      "input[data-anker=\"verwaltung.dokumentregel.nur_abgelaufen\"] 24×24 «»",
+      "input[data-anker=\"verwaltung.dokumentregel.auch_fehlend\"] 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "finanzen",
+     "pfad": "/finanzen",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 188,
+     "gekappt": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 31,
+     "gekappt": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1280,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    }
+   ]
+  },
+  "unterkunft": {
+   "eintraege": [
+    "lage",
+    "assistent",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "showroom",
+    "abwesenheiten",
+    "todos",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "abweichungen",
+    "dokumentation",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "unterkunft",
+     "eintrag": "lage",
+     "pfad": "/lage",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button.nbell-ruf-x 36×56 «✕»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button.wm-navi-knopf 33×44 «◀»",
+      "button.wm-navi-knopf 33×44 «▶»",
+      "a.ca-btn.ca-sm 33×44 «💬»",
+      "input 28×28 «Nur nicht zugeordnete»",
+      "input 28×28 «Von Mitarbeitern eingegangen»",
+      "a.ca-btn.ca-sm 33×44 «💬»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1»",
+      "button.wm-tag-knopf «Di 10 1»",
+      "button.wm-tag-knopf «Mi 11 1»",
+      "button.wm-tag-knopf «Fr 13 1»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Wer braucht ein Bett, und»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "fahrgemeinschaft",
+     "pfad": "/fahrgemeinschaft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Wer mit wem fährt, und wa»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button.wm-navi-knopf 40×44 «◀»",
+      "button.wm-navi-knopf 40×44 «▶»",
+      "a.ca-btn.ca-sm 42×44 «💬»",
+      "input 28×28 «Nur nicht zugeordnete»",
+      "input 28×28 «Von Mitarbeitern eingegangen»",
+      "a.ca-btn.ca-sm 42×44 «💬»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 31,
+     "gekappt": []
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "lage",
+     "pfad": "/lage",
+     "modus": "403",
+     "breite": 1280,
+     "schrift": 160,
+     "ueberlauf": 24,
+     "gekappt": []
+    }
+   ]
+  },
+  "verwaltung": {
+   "eintraege": [
+    "lage",
+    "assistent",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "showroom",
+    "antr",
+    "abwesenheiten",
+    "todos",
+    "unterkunft",
+    "fzversicherung",
+    "fzkosten",
+    "dokumente",
+    "schulungen",
+    "urlaubverw",
+    "bestaetigungen",
+    "kosten",
+    "psakleidung",
+    "medizinisch",
+    "stamm",
+    "abweichungen",
+    "dokumentation",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "verwaltung",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button.wm-navi-knopf 33×44 «◀»",
+      "button.wm-navi-knopf 33×44 «▶»",
+      "a.ca-btn.ca-sm 33×44 «💬»",
+      "input 28×28 «Nur nicht zugeordnete»",
+      "input 28×28 «Von Mitarbeitern eingegangen»",
+      "a.ca-btn.ca-sm 33×44 «💬»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ],
+     "klein": [
+      "input[data-anker=\"verwaltung.dokumentregel.nur_abgelaufen\"] 24×24 «»",
+      "input[data-anker=\"verwaltung.dokumentregel.auch_fehlend\"] 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1280,
+     "schrift": 100,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1»",
+      "button.wm-tag-knopf «Di 10 1»",
+      "button.wm-tag-knopf «Mi 11 1»",
+      "button.wm-tag-knopf «Fr 13 1»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.mod-bereich-unter 1.31:1 «Wer braucht ein Bett, und»"
+     ],
+     "weiss": []
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "a.ca-btn.ca-sm 42×44 «💬»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "button[data-anker=\"team.vollbild.zurueck\"] 90×36 «Zurück»",
+      "button[data-anker=\"team.neu\"] 40×44 «Neuer Chat»",
+      "button[data-anker=\"team.links.menue\"] 40×44 «Menü»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ],
+     "klein": [
+      "input[data-anker=\"verwaltung.dokumentregel.nur_abgelaufen\"] 24×24 «»",
+      "input[data-anker=\"verwaltung.dokumentregel.auch_fehlend\"] 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "403",
+     "breite": 375,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [],
+     "klein": [
+      "input 24×24 «»",
+      "input 24×24 «»",
+      "input 24×24 «»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 31,
+     "gekappt": []
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1024,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "403",
+     "breite": 1280,
+     "schrift": 160,
+     "ueberlauf": 0,
+     "gekappt": [
+      "h3.kst-titel.kst-sr «Kunden»"
+     ]
+    }
+   ]
+  }
+ },
+ "resume_ecrans_fautifs_par_type": {
+  "klein": 95,
+  "gekappt": 24,
+  "weiss": 8,
+  "kontrast": 52,
+  "ueberlauf": 19
+ }
+}
