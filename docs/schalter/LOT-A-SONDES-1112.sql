@@ -125,3 +125,94 @@ rollback;
 --   e = 0 ; f peut monter BRIÈVEMENT (écritures périmées devenues visibles), puis redescendre jour après jour.
 --   Si f monte durablement ou si e > 0 : RETOUR et le dire à M2.
 -- RETOUR : update public.app_config set value = value - 'app_state:stempel' where key = 'read_from';
+
+-- =============================================================================
+-- SURVEILLANCE DES LOGS — les 15 minutes après l'allumage (une clé à la fois)
+-- (ajout demandé par M2 à 13:24Z ; rien n'est lancé par ce fichier)
+--
+-- OÙ REGARDER : Supabase › Logs › « API » (PostgREST : statut HTTP + code Postgres) et « Postgres »
+-- (texte de l'erreur). Filtrer sur la fenêtre [heure d'allumage, + 15 min]. Les refus du serveur
+-- n'écrivent rien dans event_log ; seul le compteur ⓢ plus bas est en base.
+-- Le client relit read_from au plus toutes les 5 min : pour material (client), compter les 15 min
+-- à partir de l'allumage quand même (les 5 premières peuvent être vides).
+-- « RETOUR » = la ligne RETOUR de la clé plus haut, puis prévenir M2. Seuils = proposition de
+-- M2.t-serveur, à valider par M2.
+--
+-- 1. chat:tabellen_schutz
+--    Erreurs (HTTP 403, code 42501), sur PATCH /nachrichten, /konversation_teilnehmer, /interne_post_empfaenger :
+--      « Identität einer Nachricht ist unveränderlich » · « Nur die eigene Nachricht darf geändert werden »
+--      « Archivierter Chat — nur Lesezugriff » · « Nur der eigene Lesestand darf geändert werden »
+--      « Nur die eigene Lesebestätigung darf geändert werden »
+--    Écrans : Chat (Dispo : DispoChatFaeden, DispoPosteingang ; MA : MaChatSchichten, AlleMitarbeiterKanal),
+--      Interne Post (BaustellenPostfach, Unterkunft › Häuser) — corriger / retirer son message, épingler, « lu ».
+--    Normal : 0 (l'app ne change que SES messages, « gepinnt » et letzte_lesung_am / gelesen).
+--    RETOUR : dès 1 de ces erreurs sur un geste normal de l'app (« lu », épingler, corriger son propre message).
+--
+-- 2. dispo:nachricht_grenze
+--    Erreurs (HTTP 400, code 22023) sur POST /rpc/dispo_nachricht_senden :
+--      « Nachricht zu groß » · « Zeit ungültig » · « Zeit in der Zukunft » · « Zu viele Empfänger » · « Empfänger ungültig »
+--      (« Nachricht zu lang » / Titel : existaient déjà avant, ne comptent pas.)
+--    Écrans : Dispoteam › Komm (KommTeam) — envoi d'une Direktnachricht Dispo.
+--    Normal : 0. Cas le plus probable : un téléphone avec l'heure en avance de plus de 10 min (« Zeit in der Zukunft »).
+--    RETOUR : dès 1 « Zeit in der Zukunft » ou « Zeit ungültig » (un vrai message perdu) ; ou ≥ 2 erreurs de la liste.
+--
+-- 3. sakra:schreiben_fest
+--    Erreurs (HTTP 403, code 42501) « new row violates row-level security policy for table
+--      "sakra_kanal_nachrichten" » ou « … "sakra_kanal_lesungen" » (POST / upsert).
+--    Écrans : LN › Sakra-Kanal (ln/kanal.js, kanalRepository.js) — « gelesen » et épingler.
+--    Normal : 0 (aucun écran ne crée de message déjà épinglé ; « lu » seulement sur un message visible).
+--    RETOUR : dès 1 erreur sur sakra_kanal_lesungen (« lu » refusé = écran cassé) ; ≥ 2 sur sakra_kanal_nachrichten.
+--
+-- 4. material:uebergabe_tuer
+--    Sur POST /rpc/material_uebergabe_beantworten :
+--      ATTENDU, pas un problème : 22023 « Übergabe bereits beantwortet » (fenêtre périmée ; l'écran dit
+--        « Diese Übergabe wurde inzwischen beantwortet — bitte die Ansicht neu laden »).
+--      PROBLÈME : P0002 « state:material fehlt am Server » · 22023 « state:material illisible au serveur »
+--        · 42501 « Keine Berechtigung — das Mitarbeiterkonto beantwortet nur eigene Übergaben » / « Keine Berechtigung
+--        für state:material » / « … pas de session » · 404 / PGRST202 / 42883 (porte absente : le client repasse
+--        par l'ancien chemin, mais c'est le signe que la migration manque)
+--        · tout autre 22023 (« Bewegung der Antwort ungültig », « Erhaltene Menge … », « Antwort zu groß » …).
+--      Côté client : « Keine Verbindung — die Antwort ist NICHT gesendet ».
+--    Écrans : MA-App › Material (MaterialMa, MaterialBlattUebergabe), Material › MA-Bereich (MaterialMaBereich) —
+--      « ✓ Alles annehmen » / « ✗ Ablehnen » d'une Übergabe.
+--    RETOUR : dès 1 P0002 / « illisible » / 404-PGRST202-42883 ; dès 1 42501 sur une Übergabe adressée à ce MA ;
+--      ≥ 2 autres 22023 (hors « bereits beantwortet »). Plus de 3 « bereits beantwortet » : pas de RETOUR, le dire à M2.
+--
+-- 5. kraftstoff:server_eingang
+--    Le serveur ne refuse rien de neuf (il pose eingegangenAm / createdAtGeraet dans trg_11 sur state:fuelreq).
+--    Erreurs DÉJÀ connues avant, ne comptent pas : 23514 « Dieser Tankbeleg wurde bereits eingereicht »,
+--      42501 « Einen zweiten Tankbeleg gibt nur der Kraftstoff-Manager frei … ».
+--    PROBLÈME : toute AUTRE erreur sur l'écriture de state:fuelreq (PATCH/POST /app_state ou RPC kv) — 22xxx,
+--      42xxx, 500, « kraftstoff_anfrage_server_zeit » dans le texte ; ou 409 en série sur state:fuelreq.
+--    Écrans : Kraftstoff › Anfrage (KraftstoffAnfrage, MeineAnfragen), Leitstand (LeitstandAnfragen, KraftstoffLeitstand),
+--      MA-App › Tank (TankMa, TankBlattBeleg).
+--    RETOUR : dès 1 erreur nouvelle sur state:fuelreq ; ou si la sonde 5 (d) ne monte pas alors que des Anfragen
+--      ont été créées pendant les 15 min.
+--
+-- 6. stammdaten.adresse_nur_recht
+--    Erreur (HTTP 403, code 42501) sur l'écriture de app:stammdaten :
+--      « Keine Berechtigung — dieser Teil von app:stammdaten gehört nicht zum eigenen Schreibbereich (…) ».
+--    Écrans : Stammdaten › Baustellen-Adressen (BaustellenAdressenPanel) ; aussi Plan / Einsatzsteuerung et Import des
+--      Stammdaten (ils renvoient la valeur entière : doivent passer).
+--    Normal : 0 (les 6 rôles qui écrivent l'adresse ont tous le droit — sonde 6, c = 6).
+--    RETOUR : dès 1 de ces erreurs pendant les 15 min (personne ne doit la voir tant que les 6 rôles gardent le droit).
+--
+-- 7. app_state:stempel
+--    Le serveur ne refuse rien. Signes de problème :
+--      · réponses « 0 ligne » / HTTP 409 sur PATCH /app_state en série pour la même clé ;
+--      · event_log « system / ausstand_nachsenden_abgebrochen » avec grund = kollision (compteur ⓢ, colonne s_abgebrochen) ;
+--      · kv_kollision_zaehler du jour (sonde 7, f) ; écart signal ≠ version (sonde 7, e).
+--    Écrans : TOUS ceux qui écrivent app_state (Wochenplan, Dispo, Material, Kraftstoff, MA-App …) — table centrale.
+--    Normal : une petite hausse de f (écritures périmées devenues visibles), e = 0.
+--    RETOUR : e > 0 ; ou s_abgebrochen ≥ 3 en 15 min ; ou f monte de plus de 50 en 15 min ; ou 409 en boucle
+--      (> 10 / min) sur une même clé.
+--
+-- ⓢ Compteur en base pour les 15 min (lecture seule, nombres seulement) :
+begin read only;
+select 'surveillance' as cle, 's_abgebrochen_15min' as mesure,
+       (select count(*) from public.event_log where domaene = 'system' and aktion = 'ausstand_nachsenden_abgebrochen'
+          and grund = 'kollision' and am > now() - interval '15 minutes')::text as valeur
+union all select 'surveillance', 's_kollisionen_heute', (select coalesce(sum(n), 0) from public.kv_kollision_zaehler where tag = current_date)::text
+union all select 'surveillance', 's_signal_version_abweichend', (select count(*) from public.app_state a join public.app_state_signal s using (key) where s.version is distinct from a.version)::text;
+rollback;
+-- À jouer juste avant l'allumage, puis à + 5, + 10, + 15 min. ATTENDU : s_abgebrochen_15min ≤ 2 ; s_signal_version_abweichend = 0.
