@@ -154,3 +154,12 @@ export function tabletZiel(css) {
     `${sel}{min-height:var(--tap)${breite ? ";min-width:var(--tap)" : ""}}`);
   return `@media (pointer:coarse){${z.join("")}}`;
 }
+
+// 12.11.2026 · M2.reste-non-fait (403 tactile, famille 2) — LA CURE GÉNÉRIQUE DU COUCHÉ, SUR TOUT ÉCRAN TACTILE.
+// tabletZiel ne voit que les règles dont le sujet DIT « bouton » ; les gestes stylés ailleurs (styles.js, wochenplan.js :
+// button.wm-luecken-zahl 32, Früh/Spät 32, datencenter.blick 38, assistent.beispiel 34, ‹ › 32×32, « Tag » 26×44…) restaient
+// sous 44 px au doigt (rnf-403-tactile.json @ae9bd587f0). Même forme que TELEFON_QUER_CSS (gestes de .main, poids d'un
+// identifiant, aucun !important), sans la condition de hauteur : sur tout écran tactile, hauteur ET largeur au jeton.
+// Les liens à classe de bouton (a.btn-wa, a.ca-btn) en sont. Souris : rien. Coque (.side) : lot suivant.
+export const TABLET_GESTE_CSS = `@media (pointer:coarse){`
+  + `.shell:not(#tel-tablet) .main :is(a[class*=btn],${QUER_GESTE})${HORS}{min-height:var(--tap);min-width:var(--tap)}}`;
