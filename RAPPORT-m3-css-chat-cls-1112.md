@@ -295,3 +295,34 @@ donc aucun hôte à nommer. Les outils communs (`abri`, `messen`, `instrument.te
 `sticky-transparent` à tort parce que le critère ne regarde ni les enfants ni ce qui défile dessous,
 et compte le `textContent` d'un conteneur comme s'il était à lui. Si le critère doit apprendre à lire
 la pile, c'est une décision de chef, pas une correction de wagon.
+
+## B.8 CLÔTURE W11 — 12.11, reprise par M2 (compte M3 arrêté) : **non reproduit, outil corrigé**
+
+Décision du coordinateur en chef (M2, 10:24Z) : on ne fabrique pas de défaut pour avoir un rouge.
+Les trois points restent **non reproduits / faux positifs** (§B.7). Ce qui a été posé :
+
+**(a) L'outil est corrigé** — `m3/css-balayage-1111` @307c3bc25b, `scripts/m3-css/messen.js` :
+le critère `sticky-transparent` ne compte plus que le texte **peint sur la bande**. Un texte posé sur
+une surface opaque descendante (la feuille, une carte, l'en-tête), dans un descendant fixed/sticky
+(jugé pour lui-même), ou caché, ne compte pas. Avant : `textContent`, qui descendait dans la feuille.
+Banc `scripts/m3-css/messen-sticky.test.js`, **sans navigateur** (un petit DOM de calcul ; la vraie
+fonction `messen`) : **ROUGE avant 5/10** (hôte + voile des 4 arbres, texte caché), **VERT après 10/10**.
+Une vraie bande transparente avec son propre texte (en-tête, barre, enfant à 50 %, texte posé
+directement sur un voile) est signalée **avant et après** : le banc discrimine.
+
+**(b) Gardiens VERTS** — ici, `src/modules/ma-einreichen/__tests__/w11-chat-gardiens.test.js`, 8/8 :
+`--c2-scrim` défini (38 % / 72 %) et lu par le voile ; `.mx-sh-h` collant au fond hérité de la feuille,
+`--flaeche` hex plein en clair (#FFFFFF) et en sombre ; règles `.mx-cav-bild` (cover, 100 %,
+pastille `overflow:hidden`) et feuille injectée par `main.jsx`. Chaque gardien est essayé sur une
+source **mutée** et la refuse.
+
+**Recompte de `ma.json`** (`docs/audit-css-1111/ma.json`, m3/audit-ma-1111 = m3/audit-admin-1111, 320 cases) :
+`sticky-transparent` = **100** occurrences, 5 familles, toutes dans 3 écrans :
+`chat⧉neue-nachricht` 40 (20 hôtes `.ma-c2-fix` + 20 voiles), `chat⧉antraege-belege` 40 (20 hôtes +
+20 voiles `#wsheet`), `stunden⧉urlaub-beantragen` 20 (voile `.modal-bg.mx-q-ub-bg`). Les 5 sont un hôte
+ou un voile dont **tout** le texte est dans la feuille opaque (sources : NeuNachrichtBlatt.jsx,
+MaC2Einreichen.jsx, AntragModal d'App.jsx ; pile mesurée par M3 au §B.5 pour les 40 de neue-nachricht).
+Avec le critère corrigé : **100 → 0**. Ce recompte est **DÉDUIT** (structure + banc), pas re-mesuré :
+la re-mesure exacte demande la sonde dans un navigateur, donc chef-preuves. `ma.json` n'est pas réécrit.
+
+**W11 est CLOS.** Non touché : `App.jsx`, `styles.js`, `roles.js`, `src/lib/**`, `ma.json`.
