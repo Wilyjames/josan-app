@@ -5,6 +5,10 @@
 -- Standard AUS. Numéro provisoire (demandé à A.mig) : un renommage du fichier
 -- suffit — le texte ne cite son numéro que dans la marque de greffe, qui reste
 -- valable telle quelle.
+-- Réécriture 12.11 (429970 non posée, proposition d'A.chef-uniques) : le juge
+-- n'est plus le NOM de rôle 'administrator' (banc rollen-inventar-wache : aucun
+-- droit attaché à un nom de rôle) mais le DROIT plan.archivieren
+-- (role_permissions, public.authorize), semé pour administrator SEUL.
 -- =============================================================================
 -- CONSTAT (rendu 2vip, prod 33 en lecture seule) : plan_wochen.deleted_at
 --  existe, AUCUNE fonction ne l'écrit ; plan_woche_schreiben retrouve la ligne
@@ -19,10 +23,10 @@
 --    exacte « ein ». Absent, « aus », toute autre valeur : AUS.
 --  ② plan_woche_archivieren(p_tag) — SECURITY DEFINER, search_path figé,
 --    execute à authenticated et service_role seulement (ni public ni anon).
---    LE JUGE : celui de la porte Admin du Papierkorb (papierkorb_leeren,
---    20261030270000 puis 20261111302000) — 'administrator' = any(aktuelle_rollen()),
---    sinon 42501. aktuelle_rollen() = rollen_von(auth.uid()) (le profil, son
---    drole « master » → administrator), à défaut le rôle du JWT.
+--    LE JUGE : le DROIT plan.archivieren — public.authorize('plan.archivieren')
+--    (role_permissions du rôle de auth.uid(), comme les autres portes à droit,
+--    ex. ln.bearbeiten 20261111421930), sinon 42501. Semé ④ pour administrator
+--    SEUL (profil Dispo « master ») ; réglable dans l'écran « Rechte ».
 --    Sous AUS : {ok:false, grund:'aus', meldung:'Archivierung ist ausgeschaltet'}
 --    et RIEN n'est écrit. Sous EIN, dans une transaction :
 --      · la ligne plan_wochen (par tag, verrouillée) doit exister et ne pas être
@@ -54,17 +58,25 @@
 --    20261104120000). Marque « /* 20261111429970 » : greffe sautée au rejeu.
 --    Fonction absente : notice. Sous AUS : le corps greffé se comporte mot
 --    pour mot comme avant (la condition commence par le Schalter).
+--  ④ LE DROIT plan.archivieren : une ligne rechte_katalog (art sonder, groupe
+--    Planung, standard {master}, unentziehbar {master}) AVANT sa semence (sinon
+--    trg_rechte_katalog_nachziehen en fabrique une générique), puis
+--    role_permissions (administrator, plan.archivieren) — on conflict do nothing ;
+--    la semence ne tombe que si AUCUN rôle ne porte encore le droit (forme de
+--    20261111109000 : un rejeu ne rend pas un droit retiré dans l'écran).
+--    Catalogue client (src/lib/rechteKatalog.js) : PATCH à A.chef-lib.
 --    DISJOINT de 20261111429900 / 20261111429950 (m2/zero-plansperre-*), qui
 --    greffent plan_woche_schreiben_kern, audit_g6_plan_tabellen_wache et
 --    plan_week_kopie_pruefen : aucune fonction en commun, les deux ordres
 --    donnent les mêmes corps (banc, fusion à blanc).
 --
--- NON CHANGÉ : aucune policy, aucune table, aucun droit existant, aucun trigger
+-- NON CHANGÉ : aucune policy, aucune table, aucun droit existant (un droit NEUF
+--  est ajouté, ④), aucun trigger
 --  (app_state garde ses déclencheurs), plan_woche_lesen / plan_wochen_lesen
 --  (filtrent déjà deleted_at), aucune donnée sous AUS. La migration n'écrit
 --  pas app_config : le Schalter reste AUS.
 -- QUI GAGNE / PERD sous EIN (rollenrechte-produktion.json) : administrator
---  gagne le geste ; un planeur (plan.write) perd l'écriture d'une semaine
+--  (porteur semé de plan.archivieren) gagne le geste ; un planeur (plan.write) perd l'écriture d'une semaine
 --  archivée (refus nommé) ; personne d'autre.
 -- SCHALTER : allumer APRÈS la pose ET le client (planung.js du même lot).
 --  Fiche : docs/schalter/plan-woche-archivieren.md
@@ -76,6 +88,8 @@
 --   (retirer le bloc marqué), puis
 --   drop function if exists public.plan_woche_archivieren(text);
 --   drop function if exists public.plan_woche_archivieren_an();
+--   delete from public.role_permissions where permission = 'plan.archivieren';
+--   delete from public.rechte_katalog where recht = 'plan.archivieren';
 -- Banc : src/__tests__/zero-plan-woche-archiv-1112/
 -- =============================================================================
 
@@ -112,9 +126,9 @@ declare
   v_raus boolean := false;
   v_am   timestamptz;
 begin
-  -- le juge de la porte Admin du Papierkorb (papierkorb_leeren) : AVANT tout
-  if not ('administrator' = any (coalesce(public.aktuelle_rollen(), '{}'::text[]))) then
-    raise exception 'plan_woche_archivieren : nur durch den Administrator' using errcode = '42501';
+  -- le juge : le droit plan.archivieren (role_permissions) — AVANT tout
+  if not coalesce(public.authorize('plan.archivieren'), false) then
+    raise exception 'plan_woche_archivieren : Recht plan.archivieren fehlt' using errcode = '42501';
   end if;
   if not public.plan_woche_archivieren_an() then
     return jsonb_build_object('ok', false, 'grund', 'aus', 'tag', v_tag,
@@ -179,7 +193,7 @@ $$;
 revoke all on function public.plan_woche_archivieren(text) from public, anon;
 grant execute on function public.plan_woche_archivieren(text) to authenticated, service_role;
 comment on function public.plan_woche_archivieren(text) is
-  'M2 12.11.2026 : archiviert eine LEERE Woche (deleted_at, Tag aus plan:index per CAS wie plan_index_setzen, log_event), nur Administrator, nur bei read_from["plan.woche_archivieren"] = ein. Kein DELETE.';
+  'M2 12.11.2026 : archiviert eine LEERE Woche (deleted_at, Tag aus plan:index per CAS wie plan_index_setzen, log_event), nur mit dem Recht plan.archivieren (Standard: Administrator), nur bei read_from["plan.woche_archivieren"] = ein. Kein DELETE.';
 
 -- ③ ---------------------------------------------------------------------------
 do $greffe$
@@ -211,3 +225,15 @@ begin
   execute replace(v_def, v_motiv, v_neu_t);
 end
 $greffe$;
+
+-- ④ ---------------------------------------------------------------------------
+insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standard, unentziehbar) values
+  ('plan.archivieren', 'sonder', 'Planung', 'Woche archivieren',
+   'Archiviert eine leere Woche des Wochenplans: sie verschwindet aus der Wochenliste, nichts wird gelöscht. Wirkt erst, wenn der Schalter plan.woche_archivieren eingeschaltet ist.',
+   array['master']::text[], array['master']::text[])
+on conflict (recht) do nothing;
+
+insert into public.role_permissions (rolle, permission)
+select 'administrator'::public.rolle, 'plan.archivieren'
+ where not exists (select 1 from public.role_permissions x where x.permission = 'plan.archivieren')
+on conflict do nothing;

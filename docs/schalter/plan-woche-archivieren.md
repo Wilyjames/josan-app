@@ -19,10 +19,15 @@ Serveur — migration `supabase/migrations/20261111429970_plan_woche_archivieren
 demandé à A.mig ; un renommage du fichier suffit) :
 - `public.plan_woche_archivieren(p_tag text) → jsonb` — SECURITY DEFINER, `search_path = public, pg_temp`,
   execute à `authenticated` et `service_role` seulement (pas `anon`, pas `public`).
-  - **Juge Admin** : le même que la porte Admin du Papierkorb (`papierkorb_leeren`, 20261030270000 /
-    20261111302000) : `'administrator' = any(public.aktuelle_rollen())`, sinon **42501**.
-    `aktuelle_rollen()` = `rollen_von(auth.uid())` (le profil : `drole = 'master'` → `administrator`),
-    à défaut le rôle du JWT. La Geschäftsführung (`chefin`) n'est PAS Admin pour ce juge.
+  - **Juge = le DROIT `plan.archivieren`** (réécriture 12.11, proposition d'A.chef-uniques ; plus de nom de
+    rôle dans le code, banc `rechte/rollen-inventar-wache`) : `public.authorize('plan.archivieren')`
+    (`role_permissions` du rôle de `auth.uid()`, même mécanisme que les autres portes à droit), sinon **42501**
+    « Recht plan.archivieren fehlt ». La migration sème le droit pour **administrator SEUL** (profil Dispo
+    `master`) : ligne `rechte_katalog` (sonder, Planung, standard {master}, unentziehbar {master}) puis
+    `role_permissions (administrator, plan.archivieren)` — idempotent, semence seulement si aucun rôle ne le
+    porte. La Geschäftsführung (`chefin`) n'a PAS ce droit (réglable dans l'écran « Rechte »).
+    Catalogue client `src/lib/rechteKatalog.js` : PATCH à A.chef-lib
+    (`arch-patches/rechte-katalog-plan-archivieren.diff`).
   - Refus nommés, rien n'est écrit : `woche_fehlt` (pas de ligne `plan_wochen` pour ce tag),
     `schon_archiviert`, `woche_nicht_leer` (un Kasten, une Schicht ou une copie KV avec des Kästen),
     `aus` (Schalter). Tag vide : 22023.
@@ -46,7 +51,8 @@ Client — `src/data/repositories/planung.js` (l.643, appels l.545, 893, 902, 11
 - AUS, DÉMO, hors équipe : rien ne change.
 
 ## Qui gagne / perd quoi (`supabase/baseline/rollenrechte-produktion.json`)
-- `administrator` : gagne le geste « archiver une semaine vide ».
+- `administrator` (porteur semé de `plan.archivieren`) : gagne le geste « archiver une semaine vide ».
+  Tout rôle à qui le propriétaire donnerait `plan.archivieren` dans l'écran « Rechte » le gagnerait aussi.
 - Rôles avec `plan.write` (administrator, einsatzleiter, fuhrpark, geschaeftsfuehrung, kraftstoff,
   ln_manager, materialwirtschaft, teamleiter) : perdent l'écriture d'une semaine **archivée** (refus nommé),
   rien d'autre.
@@ -63,8 +69,9 @@ update public.app_config set value = value || '{"plan.woche_archivieren": "ein"}
 ```sql
 select public.plan_woche_archivieren('28.08-03.09.56');
 ```
-**Sous un rôle Admin.** Le juge exige que `auth.uid()` soit le compte d'un profil dont le rôle est
-`administrator` (dans l'app : profil Dispo `master`). Deux façons :
+**Sous un rôle qui porte `plan.archivieren`** (semé : `administrator`). Le juge exige que `auth.uid()` soit
+le compte d'un profil dont le rôle a ce droit dans `role_permissions` (dans l'app : profil Dispo `master`).
+Commande inchangée. Deux façons :
 1. **Session Admin de l'app** (préférée) : connecté avec le compte Admin, bouton « Woche archivieren » (PATCH
    App.jsx, s'il est posé) ou, depuis la console du navigateur de cette session, l'appel RPC
    `plan_woche_archivieren` avec `{p_tag: "28.08-03.09.56"}`.
@@ -77,7 +84,7 @@ select public.plan_woche_archivieren('28.08-03.09.56');
    select public.plan_woche_archivieren('28.08-03.09.56');
    commit;
    ```
-   Sans claims (rôle `postgres` nu), `auth.uid()` est nul → 42501 « nur durch den Administrator ».
+   Sans claims (rôle `postgres` nu), `auth.uid()` est nul → 42501 « Recht plan.archivieren fehlt ».
 Réponse attendue : `{"ok": true, "tag": "28.08-03.09.56", "deleted_at": "…", "index_entfernt": true, "index_version": <n+1>}`.
 
 ## Contrôle (les 2 SELECT du rendu 2vip, lecture seule)
@@ -107,11 +114,11 @@ update public.plan_wochen set deleted_at = null where tag = '28.08-03.09.56';
 -- schreib_zeile.plan_index = ein en prod) — sous une session qui a les droits de plan:index :
 select public.plan_index_setzen('["28.08-03.09.56"]'::jsonb, null);
 ```
-Le miroir `plan_kv_index` suit par `trg_95`. Rollback complet du code : voir l'en-tête de la migration.
+Le miroir `plan_kv_index` suit par `trg_95`. Rollback complet du code (y compris le droit : `delete from role_permissions / rechte_katalog where … = 'plan.archivieren'`) : voir l'en-tête de la migration.
 
 ## Bancs
 - `src/__tests__/zero-plan-woche-archiv-1112/plan-woche-archivieren-pglite.test.js` (toutes les migrations,
-  vrai client planung.js sur PGlite) : ⓪ rouge prod (la semaine revient), ① AUS, ② non-Admin / anon 42501
-  puis Admin, ③ listWeeks / readWeek / wochenLesen / persistAll / écrivain, ④ refus nommés, ⑤ cette requête
+  vrai client planung.js sur PGlite) : ⓪ rouge prod (la semaine revient), ① AUS, ② sans le droit (GF, anon, sans compte) 42501
+  puis Admin (droit semé), ③ listWeeks / readWeek / wochenLesen / persistAll / écrivain, ④ refus nommés, ⑤ cette requête
   de contrôle, ⑥ rejeu, ⑦ ce rollback.
 - `src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js` (ligne `ausstehend` « 20261111429970 »).
