@@ -51,16 +51,13 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx";   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
-<<<<<<< HEAD
 import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
+import LageKetten from "./LageKetten.jsx"; import ErneuerungVorschlaege from "../../ketten/components/ErneuerungVorschlaege.jsx"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js";   // SMART CH7 / CH8 / CH9 (12.11.) : la vue « Ketten » (smart.kette_kompass), une échéance propose sa chaîne (smart.vorschau_kette), « Was wäre, wenn … » depuis la Herkunft (smart.zwilling_woche) — chacun AUS par défaut
 // SMART CH11 · 12.11.2026 (PLAN-SMART-1112) : le matin (« Heute zuerst ») et le soir dans la Lage, interrupteur smart.morgen_abend (AUS = rien de neuf).
 import { lageMorgenAbend, MORGEN_ABEND_TEXT } from "../morgenAbend.js";
 import { useRadarLage, radarLageLesen } from "../radarRepository.js";
 import { useRelaisLage, relaisLageLesen } from "../relaisRepository.js";   // SMART CH4 (12.11) : le relais dans la Lage, derrière smart.staffelstab_lage (AUS : rien)
 import { profilWort } from "../../../lib/assistent/staffelstab.js";   // SMART CH6 (12.11) : le Radar vivant, derrière smart.radar_lage (AUS : rien)
-=======
-import { herkunftVon } from "../../../lib/smart/herkunft.js"; import LageKetten from "./LageKetten.jsx"; import ErneuerungVorschlaege from "../../ketten/components/ErneuerungVorschlaege.jsx"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js";   // SMART CH7 / CH8 / CH9 (12.11.) : la vue « Ketten » (smart.kette_kompass), une échéance propose sa chaîne (smart.vorschau_kette), « Was wäre, wenn … » depuis la Herkunft (smart.zwilling_woche) — chacun AUS par défaut   // 03.11. : die Einladung zu den Benachrichtigungen
->>>>>>> origin/m2/smart-f3-1112
 // (06.11.2026, hotfix Wilfrid : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
 
 // SMART CH9 · 12.11.2026 — « Was wäre, wenn … » : depuis le « Warum ? » d'un
