@@ -111,8 +111,10 @@ describe("ln-06 · écrire state:ln coûte quadratiquement pour un profil Dispo 
     expect(ln4000.lnb[0] / Math.max(ln1000.lnb[0], 1)).toBeGreaterThan(8);
     expect(ln4000.lnb[0] / Math.max(ln4000.master[0], 1)).toBeGreaterThan(8);   // même écriture, sans la projection
   });
-  it.fails("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:ln croîtrait à peu près comme sa taille (×4 de lignes → moins de ×8 de temps)", () => {
-    expect(M.ln4000.lnb[0] / Math.max(M.ln1000.lnb[0], 1)).toBeLessThan(8);
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné. Ce banc monte le monde SANS 20261111421200 (beforeAll,
+  // `ohne`) : il y CONTRÔLE le défaut d'avant. Le vert d'après (même mesure, AVEC la migration) : ln-kv-schreiben-linear-perf.
+  it("S-CHANTIER-02 (ln-06), contrôle du monde SANS 421200 : écrire state:ln n'y croît PAS comme sa taille (×4 de lignes → au moins ×8 de temps)", () => {
+    expect(M.ln4000.lnb[0] / Math.max(M.ln1000.lnb[0], 1)).not.toBeLessThan(8);
   });
 
   it("CONSTAT : state:rechnungzuordnung (même forme « karte ») — ×4 d'entrées (500 → 2000) → plus de ×8 de temps", () => {
