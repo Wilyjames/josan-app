@@ -40,6 +40,12 @@ import { MEM, setDemo, setGlobalDemo, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de novembre 2026 ;
+//  sans horloge tenue il rougit dès le 25.11 / 01.12.2026 / 01.01.2027 (rejeu daté). Tenue dès le chargement
+//  (le monde du banc peut se calculer à la collecte), rendue à la fin. Mêmes assertions, à date fixe.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 
 const MOD = path.dirname(fileURLToPath(import.meta.url));
 const BEREICH = fs.readFileSync(

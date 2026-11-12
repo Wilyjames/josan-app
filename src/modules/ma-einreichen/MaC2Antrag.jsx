@@ -29,6 +29,13 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
   const refuse = (msg, ...ids) => { setFeld(ids); return setFehler(msg); };
   const onFeld = (id) => setFeld((f) => (f.includes(id) ? f.filter((x) => x !== id) : f));
   useEffect(() => { if (fehler && typeof document !== "undefined") fehlerInSicht(document.getElementById("wferr")); }, [fehler]);
+  // P005-05 : Échap ferme la feuille, comme AntragModal (Urlaub). Crochet posé avant le retour anticipé.
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const esc = (e) => { if (e.key === "Escape" || e.key === "Esc") onClose && onClose(); };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [onClose]);
   if (!Sicht) return null;
 
   const onAktion = ({ a }) => { if (a === "w-sheetx" || a === "w-sheet" || a === "hintergrund") onClose && onClose(); };

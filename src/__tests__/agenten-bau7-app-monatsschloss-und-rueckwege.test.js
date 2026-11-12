@@ -155,7 +155,8 @@ describe("② saveIst — la correction d'un mois payé ouvre un cas, elle ne mo
     // Rien d'autre ne change : chaque FAIT mesuré ci-dessous reste le même.
     const bloc = APP.slice(APP.indexOf("const saveIst=async(e,dd,von,bis)=>"),
       APP.indexOf("const saveIst=async(e,dd,von,bis)=>") + 3300);
-    expect(bloc).toMatch(/await abschlussRepository\.istGeschlossen\(mon\)/);
+    // LOT C 11.11 (P002-7) : la lecture est toujours faite et attendue, mais 800 ms au plus (hors ligne elle durait 7 s).
+    expect(bloc).toMatch(/await Promise\.race\(\[abschlussRepository\.istGeschlossen\(mon\),new Promise\(r=>setTimeout\(\(\)=>r\(false\),800\)\)\]\)/);
     expect(bloc, "le motif doit être obligatoire").toMatch(/eingabe:\{label:tt\("Grund \(Pflicht\)"\),pflicht:true/);
     expect(bloc).toMatch(/await lohnKlaerungRepository\.anlegen\(\{name,monat:mon,schicht:e\.id/);
     // …et l'écriture ordinaire n'a lieu QUE si le mois est ouvert (return avant).

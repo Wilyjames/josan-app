@@ -169,7 +169,7 @@ export function sucheAlles(q, quellen = {}) {
   //  déjà filtré par l'appelant), et le verrou `allow` est rejoué ici : un
   //  écran hors du profil n'apparaît pas, même si l'appelant se trompait.
   // ------------------------------------------------------------
-  for (const s of (Array.isArray(q0.schirme) ? q0.schirme : [])) {
+  const spaeter = []; for (const s of (Array.isArray(q0.schirme) ? q0.schirme : [])) {   // p030-5 (train 33) : le NOM d'abord, puis Ressort/unter/Stichworte — rien ne disparaît, seul l'ordre change
     if (!s || !s.view || !allow.includes(s.view)) continue;
     const name = ohneKlammer(s.label).name;
     const stich = schirmStichworte(s.view, q0);   // P100-10 (A.l-zero, 11.11) : les mots de ce qui VIT dans l'écran sans entrée de menu · L-REFUS-5 (050-F8) : sans le Papierkorb pour qui ne le lit pas
@@ -180,8 +180,8 @@ export function sucheAlles(q, quellen = {}) {
     const ressort = zentraleVon(s.view, Array.isArray(q0.nav) ? q0.nav : undefined);
     const bereich = ressort && ressort.titel ? ressort.titel : (s.gruppe || "");
     const hay = norm([name, tt(name), s.label, bereich, tt(bereich), s.unter, tt(s.unter || ""), ...stich, ...stich.map((w) => tt(w))].filter(Boolean).join(" "));
-    if (hay.includes(query)) add(tt("Bildschirm"), "🧭", tt(name), tt(bereich), s.view, null);
-  }
+    if (hay.includes(query)) (norm([name, tt(name)].join(" ")).includes(query) ? add : (...a) => spaeter.push(a))(tt("Bildschirm"), "🧭", tt(name), tt(bereich), s.view, null);
+  } for (const a of spaeter) add(...a);
 
   // Mitarbeiter — nom, téléphone, e-mail, fonction, adresse de départ
   for (const m of (sd.mitarbeiter || []).filter(Boolean)) {   // T12 (mod-lib, 11.11) : un trou dans l'état ne blanchit pas la recherche

@@ -12,7 +12,7 @@
 //  le droit par `baustellen.adresse_bearbeiten` — table vivante d'abord, standard
 //  du catalogue ensuite, et le serveur le vérifie (20261031146100).
 // ============================================================
-import { hatRecht } from "../../lib/rechte.js";
+import { hatRecht } from "../../lib/rechte.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { readFromKarte } from "../../data/backendFlag.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { clean } from "../../lib/format.js";
 import { baustellenAdresseFelder, adresseZusammensetzen, mitBaustellenAdresse } from "../../lib/baustellen-adresse.js";
@@ -21,7 +21,7 @@ export const BAUSTELLEN_ADRESSE_RECHT = "baustellen.adresse_bearbeiten";
 
 /** Ce profil peut-il écrire une adresse de chantier ? */
 export const darfBaustellenAdresseBearbeiten = (drole) =>
-  !!clean(drole) && hatRecht(BAUSTELLEN_ADRESSE_RECHT, clean(drole));
+  !!clean(drole) && (hatRecht(BAUSTELLEN_ADRESSE_RECHT, clean(drole)) || (!adresseNurRechtAn() && ADRESSE_BEREICHE.some((b) => darfSchreiben(b, clean(drole), schreibRechteAktuell()))));   // PR-gf-c-12 (tranché M2.chef-serveur, 11.11) : l'écran dit la règle du serveur (20261031146100:61-65) — la Feldgruppe baustellen_adresse s'ouvre par le droit OU par un Bereich de « stamm » ; interrupteur 428800 EIN : le droit seul (adresseNurRechtAn, en bas)
 
 const norm = (v) => String(v ?? "").replace(/\s+/g, " ").trim().toLowerCase()
   .normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -74,3 +74,9 @@ export const adresseGeaendert = (eingabe, gezeigt) =>
 export const mitKoordinaten = (sd, name, gemessen, punkt) =>
   (baustellenAdresseFelder(sd, name).text === ((gemessen && gemessen.text) || "") && gemessen && gemessen.text
     ? mitBaustellenAdresse(sd, name, { ...gemessen, ...punkt }) : sd);
+const ADRESSE_BEREICHE = ["plan", "verwaltung", "stammdaten_import"];   // PR-gf-c-12 : les Bereiche de « stamm » (stammGruppeDarf, lib/roles.js) — en bas : les lignes du haut restent à leur place
+export const ADRESSE_NUR_RECHT_SCHALTER = "stammdaten.adresse_nur_recht";   // PR-gf-c-12 (20261111428800) : `read_from[…] = "ein"` → le serveur n'ouvre baustellen_adresse que par le DROIT et jette l'adresse sans message (PATCH 200) ; l'écran verrouille donc le champ pour qui n'a pas le droit
+/** L'interrupteur, lu comme les autres écrans (`app_config.read_from`, relu toutes les 5 min). Absent, autre valeur ou carte illisible = AUS : règle « droit OU Bereich ». */
+export function adresseNurRechtAn() {
+  try { return readFromKarte()[ADRESSE_NUR_RECHT_SCHALTER] === "ein"; } catch { return false; }
+}

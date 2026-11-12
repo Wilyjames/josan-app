@@ -122,7 +122,7 @@ async function kontoGesten({ invoke, liste = () => [], listeHaengt = false }) {
     "drole", "kontenMerken", "kontenCacheBinden", "kontenAusCache",   // 04.11.2026 · AUD-D01-G1-012 : la liste gardée 60 s
     `${koerperAdmin};\n${koerperInvite};\nreturn { callAdmin, inviteMA, loadKonten };`);
   const g = fabrik({ functions: { invoke: (name, { body }) => { if (body.action === "list") { stand.listen++; if (listeHaengt) return new Promise(() => {}); return Promise.resolve({ data: { profiles: liste() } }); } return invoke(body); } } },
-    false, null, {}, async (e) => e, ef.adminMitFrist, (k) => { stand.konten = k; }, (f) => { stand.fehler = f; },
+    false, null, {}, async (e) => e, ef.adminMitFrist, (k) => { stand.konten = typeof k === "function" ? k(stand.konten) : k; /* 11.11.2026 (lot C, C1) : une relecture ratée garde la liste déjà lue ; jamais lue → [] */ }, (f) => { stand.fehler = f; },
     (t, art) => stand.toasts.push([t, art]), (s) => s, () => {}, true, true, (b) => stand.busy.push(b),
     () => Promise.resolve(), () => ({ name: "Master Probe", rolle: "master" }), { origin: "http://bank" },
     "master", (_k, l) => l, () => {}, () => null);
