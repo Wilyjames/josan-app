@@ -229,3 +229,98 @@ describe("banc congés · nicht erfasst · garde de source (les écrans lisent l
     expect(B5).toContain("tt(URLAUB_NICHT_ERFASST)");
   });
 });
+
+// ============================================================
+//  12.11.2026 · SUITE — B5 (et la liste du Büro-Personal) LISENT LE DROIT
+//  COMME LA VERWALTUNG. Sous EIN, un droit saisi SEULEMENT au compte Urlaub
+//  (`uebersicht().urlaubKonto`, ce que lit l'onglet Urlaub) donnait « nicht
+//  erfasst » à tort : B5 ne lisait que la fiche. Même source, même priorité :
+//  le compte saisi, puis « Urlaub/J. » de la fiche, jamais le contrat. Le
+//  compte arrive par le prop `urlaubKonto` (LohnBereich : `vwQ`, BueroTab :
+//  `abwVwQ` — la clé canonique de useVerwaltung, déjà chargée : aucune requête
+//  de plus). Sous AUS : la prod (B5 lit la fiche, puis le contrat).
+//  Données FICTIVES (« MA-Test »).
+// ============================================================
+import { urlaubKuerzungUnbezahlt as kuerzungB5 } from "../../lohn/abwesenheitHinweise.js";
+
+const b5MitKonto = (urlaubKonto) => text(renderToStaticMarkup(createElement(AbwesenheitHinweise, {
+  antraege: UNBEZAHLT, sd: { mitarbeiter: [MA] }, monat: "2026-11", heute: "2026-11-11", urlaubKonto })));
+const bueroMitKonto = (urlaubKonto) => {
+  const html = mit(createElement(BueroPersonal, { sd: { mitarbeiter: [MA] }, drole: "lohn", urlaubKonto }));
+  const m = /data-anker="lohn\.buero-personal\.urlaubtage"[^>]*>([^<]*)<\/td>/.exec(html);
+  return m ? text(m[1]) : null;
+};
+const deZahl = (x) => String(x).replace(".", ",");
+const KONTO_26 = { anspruch: 26, genommen: 0, uebertrag: 0, jahr: 2026 };
+
+for (const MODUS of ["AUS", "EIN"]) {
+  describe(`[${MODUS}] banc congés · nicht erfasst · B5 et Büro lisent le compte de la Verwaltung`, () => {
+    beforeEach(() => { _readFromFuerBank(MODUS === "EIN" ? { [SF.URLAUB_SAISIE_FEST_SCHALTER]: "ein" } : null); });
+    afterEach(() => { _readFromFuerBank(null); });
+    const ein = MODUS === "EIN";
+
+    it(ein ? "B5 · droit saisi SEULEMENT au compte (26) → B5 montre 26, la Verwaltung aussi, réduction calculée sur 26"
+      : "B5 · droit seulement au compte (26) → la prod : B5 lit la fiche puis le contrat (24, −1,84 → 22,16)", () => {
+      const vw = verwaltung(KONTO_26);
+      expect(vw.tabelleAnspruch).toBe("26");
+      const t = b5MitKonto({ [MA.id]: KONTO_26 });
+      if (ein) {
+        const k = kuerzungB5({ antraege: UNBEZAHLT, name: MA.name, jahr: 2026, anspruch: +vw.tabelleAnspruch });
+        expect(k.kuerzung).toBe(1.99);
+        expect(t).toContain(`−${deZahl(k.kuerzung)} Tage (${deZahl(k.anspruchNachher)} statt ${vw.tabelleAnspruch})`);
+        expect(t).toContain("(24,01 statt 26)");
+        expect(t).not.toContain("nicht erfasst");
+      } else {
+        expect(t).toContain("(22,16 statt 24)");
+        expect(t).not.toContain("statt 26");
+      }
+    });
+
+    it(ein ? "B5 · compte 26 ET fiche 30 → le compte d'abord : 26 (comme la Verwaltung)"
+      : "B5 · compte 26 et fiche 30 → la prod : la fiche (30)", () => {
+      neuerMa({ urlaubTage: 30 });
+      const vw = verwaltung(KONTO_26);
+      expect(vw.tabelleAnspruch).toBe("26");
+      const t = b5MitKonto({ [MA.id]: KONTO_26 });
+      expect(t).toContain(ein ? "statt 26)" : "(27,7 statt 30)");
+    });
+
+    it(ein ? "B5 · compte vide ET fiche vide → « nicht erfasst », rien n'est compté"
+      : "B5 · compte vide et fiche vide → la prod : 24 du contrat", () => {
+      const leer = { anspruch: "", genommen: 0, uebertrag: 0, jahr: 2026 };
+      const t = b5MitKonto({ [MA.id]: leer });
+      expect(verwaltung(leer).tabelleAnspruch).toBe(ein ? "nicht erfasst" : "24");
+      if (ein) { expect(t).toContain("nicht erfasst"); expect(t).not.toMatch(/statt|1,84|22,16/); }
+      else expect(t).toContain("(22,16 statt 24)");
+    });
+
+    it(ein ? "B5 · le compte d'une AUTRE personne ne compte pas → « nicht erfasst »"
+      : "B5 · le compte d'une autre personne → la prod (24)", () => {
+      const t = b5MitKonto({ "ma-autre": KONTO_26 });
+      if (ein) expect(t).toContain("nicht erfasst"); else expect(t).toContain("(22,16 statt 24)");
+    });
+
+    it(ein ? "Büro-Personal · « Urlaub/J. » vide, compte 26 → 26 (le droit de la Verwaltung)"
+      : "Büro-Personal · « Urlaub/J. » vide, compte 26 → « — » (prod : la fiche seule)", () => {
+      expect(bueroMitKonto({ [MA.id]: KONTO_26 })).toBe(ein ? "26" : "—");
+      expect(bueroMitKonto({})).toBe(ein ? "nicht erfasst" : "—");
+      neuerMa({ urlaubTage: 30 });
+      expect(bueroMitKonto({ [MA.id]: KONTO_26 })).toBe(ein ? "26" : "30");
+    });
+  });
+}
+
+describe("banc congés · nicht erfasst · garde de source (le compte arrive jusqu'à B5 et au Büro)", () => {
+  it("LohnBereich passe le compte déjà chargé (vwQ) à B5 ; BueroTab passe abwVwQ au Büro-Personal", () => {
+    const LB = lis("../../lohn/components/LohnBereich.jsx");
+    expect(LB.split("\n")[438]).toContain("const vwQ = useQuery(Q_VERWALTUNG);");
+    expect(LB).toContain("<AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} urlaubKonto={(vwQ.data && vwQ.data.urlaubKonto) || null} />");
+    expect(LB).toMatch(/const Q_VERWALTUNG = \{ queryKey: \["verwaltung", "uebersicht"\]/);
+    const BT = lis("../../lohn/components/BueroTab.jsx");
+    expect(BT).toContain('const abwVwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"]');
+    expect(BT).toContain("schreibRechte={schreibRechte} urlaubKonto={(abwVwQ.data && abwVwQ.data.urlaubKonto) || null} />");
+    const B5 = lis("../../lohn/components/AbwesenheitHinweise.jsx");
+    expect(B5.split("\n")[18]).toBe('export const UNBEZAHLT_KUERZUNG_TEXT = "Urlaubsanspruch anteilig gekürzt wegen unbezahlter Abwesenheit";');
+    expect(B5).toContain("urlaubAnspruchAnzeige((urlaubKonto || {})[ma.id] || null, urlaubAnspruchStandardFest(ma)).wert");
+  });
+});

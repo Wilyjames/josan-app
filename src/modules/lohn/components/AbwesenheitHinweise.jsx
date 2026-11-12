@@ -10,7 +10,7 @@ import { heuteIso } from "../../../lib/dates.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js"; import { urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../../verwaltung/urlaubSaisieFest.js";   // « nicht erfasst » (12.11)
 import { krankAbSiebterWoche, urlaubKuerzungUnbezahlt } from "../abwesenheitHinweise.js";
 import { urlaubUnbezahlt } from "../../abwesenheit/regeln.js";
-import { gleicherName } from "../../../lib/format.js";
+import { gleicherName } from "../../../lib/format.js"; import { urlaubAnspruchAnzeige } from "../../verwaltung/logic.js";   // 12.11 · B5 lit le droit comme la Verwaltung (compte, puis fiche)
 
 const datum = (iso) => String(iso || "").slice(0, 10).split("-").reverse().join(".");
 const zahl = (x) => (x == null ? "—" : String(x).replace(".", ","));
@@ -18,7 +18,7 @@ const zahl = (x) => (x == null ? "—" : String(x).replace(".", ","));
 export const KRANK_7_WOCHE_TEXT = "Ab der 7. Krankheitswoche: Entgeltfortzahlung prüfen (§ 3 EFZG) — keine automatische Kürzung.";
 export const UNBEZAHLT_KUERZUNG_TEXT = "Urlaubsanspruch anteilig gekürzt wegen unbezahlter Abwesenheit";
 
-export default function AbwesenheitHinweise({ antraege = null, sd = null, monat, heute = null }) {
+export default function AbwesenheitHinweise({ antraege = null, sd = null, monat, heute = null, urlaubKonto = null }) {   // urlaubKonto : `uebersicht().urlaubKonto` (maId → compte), le MÊME objet que lit l'onglet Urlaub de la Verwaltung
   const h = heute || heuteIso();
   const krank = useMemo(() => krankAbSiebterWoche({ antraege: antraege || [], monat, heute: h }), [antraege, monat, h]);
   const kuerzung = useMemo(() => {
@@ -27,12 +27,12 @@ export default function AbwesenheitHinweise({ antraege = null, sd = null, monat,
     for (const ma of (sd && sd.mitarbeiter) || []) {
       if (!(antraege || []).some((a) => urlaubUnbezahlt(a) && gleicherName(a.name, ma.name))) continue;
       const roh = ma.urlaubTage;
-      const anspruch = roh == null || String(roh).trim() === "" ? (urlaubSaisieFestAn() ? urlaubAnspruchStandardFest(ma) : urlaubsAnspruchStandard(ma)) : +roh;   // EIN : rien saisi = null — aucun 24/12 du contrat
+      const anspruch = urlaubSaisieFestAn() ? urlaubAnspruchAnzeige((urlaubKonto || {})[ma.id] || null, urlaubAnspruchStandardFest(ma)).wert : (roh == null || String(roh).trim() === "" ? urlaubsAnspruchStandard(ma) : +roh);   // EIN : le droit de la Verwaltung — compte saisi, puis « Urlaub/J. » de la fiche, jamais le contrat (rien = null → « nicht erfasst ») ; AUS : prod (fiche, puis contrat)
       const k = urlaubKuerzungUnbezahlt({ antraege, name: ma.name, jahr, anspruch });
       if (k.kuerzung > 0 || (k.anspruch == null && k.tage > 0 && urlaubSaisieFestAn())) out.push({ name: ma.name, ...k });   // EIN : droit non saisi → la ligne dit « nicht erfasst », rien n'est compté
     }
     return out;
-  }, [antraege, sd, monat]);
+  }, [antraege, sd, monat, urlaubKonto]);
   if (!krank.length && !kuerzung.length) return null;
   return (
     <div className="warn-gross" role="status" data-testid="lohn-abwesenheit-hinweise">
