@@ -57,9 +57,14 @@
 | 20261112418630 | M1.ba-15 | G20 : l Ergänzung du MA s ajoute au dossier ouvert (insert seul), interrupteur AUS (décision propriétaire 14:10Z), relecture A.mig — si nécessaire |
 | 20261112431240 | M2.fautes-serveur | cloche Kraftstoff-Geld bureau (glocke:kraftstoff_geld_buero, AUS) — numéro définitif A.mig 14:31Z, OUI aaa1c83c |
 | 20261112401810 | M2.t-serveur | T18 voie C : rôle sicherung_robot — numéro définitif A.mig 14:31Z, OUI 33d42fe4, après 401800 v3 |
-| 20261112431250 | M2.u-app3-a | fzteam catalogue ansicht.fzteam (AUS fuhrpark:team_sicht) — OUI A.mig 0cd4993c ; la RPC team_fahrzeuge_lesen aura son propre numéro |
-| 20261112431300 | M2.chef-lib-a | T25 lot 1 deleted_at générée — OUI A.mig 15314344, posée AVEC 431310 |
-| 20261112431310 | M2.chef-lib-a | T25 v3 restauration en tours + confirmation — OUI A.mig 7c9cd169 |
-| 20261112431320 | M2.smart-f2 | G8 josan_gedaechtnis (AUS josan.gedaechtnis) — OUI A.mig c1cc5905 |
-| 20261112431330 | M2.fautes-serveur | gs0-d1 motif obligatoire (AUS kraftstoff:motiv_pflicht) — OUI A.mig 0048b964 |
-| 20261112401820 | M2.t-serveur | T18 export par table (sicherung_export_plan/scheibe) — provisoire, OUI A.mig à venir |
+| 20261112431250 | M2.u-app3-a | fzteam, catalogue ansicht.fzteam (AUS fuhrpark:team_sicht) — branche a/u-app3-fzteam-1112 @d1466c91fc, OUI A.mig 0cd4993c — ÉTAT : 36 (sortie du 35 par chef-train) ; la RPC team_fahrzeuge_lesen aura son propre numéro |
+| 20261112431300 | M2.chef-lib-a | T25 lot 1, deleted_at générée — a/t25-1112 @a789292b53, OUI A.mig 15314344 — ÉTAT : DANS LE 35, posée AVEC 431310 |
+| 20261112431310 | M2.chef-lib-a | T25 v3, restauration en tours + confirmation — a/t25-1112 @a789292b53, OUI A.mig 7c9cd169 (5f6dc796 = NON) — ÉTAT : DANS LE 35 |
+| 20261112431320 | M2.smart-f2 | G8 josan_gedaechtnis (AUS josan.gedaechtnis) — m2/josan-g8-1112 @a942a57c6b, OUI A.mig c1cc5905 — ÉTAT : DANS LE 35 |
+| 20261112431330 | M2.fautes-serveur | gs0-d1, motif obligatoire (AUS kraftstoff:motiv_pflicht) — m2/motiv-pflicht-1112 @ee383af7ce, OUI A.mig 0048b964 — ÉTAT : DANS LE 35 |
+| 20261112401820 | M2.t-serveur | T18, export par table (sicherung_export_plan/scheibe) — m2/t18-worker-1112 @60ca6b2679, OUI A.mig 1b46223b — ÉTAT : hors 35 (T18, après 401800 v3 + 401810), mesurer la durée en staging |
+| 20261112431340 | M2.fautes-serveur | ketten-500 : dokumente_ketten_der_ids filtre avant dokumente_ma_wurzeln (AUS dokumente:ketten_filter_vorher) — m2/ketten-500-1112 @b068147008, OUI A.mig 10ea6f61 — ÉTAT : EXPRESS après le 35 (décision M2 17:26Z) |
+| 20261112431350 | M2.smart-f4 | verlauf-lohn-verdeckt : event_log_select + 4 RPC verlauf (AUS verlauf:lohn_verdeckt) — m2/verlauf-lohn-verdeckt-1112, PAS ENCORE DE FICHIER — ÉTAT : EXPRESS après le 35 s'il est prêt, sinon 36. Remplace le 431340 annoncé à 17:03Z (collision réglée 17:20Z). G10 429910 reste non posée en attendant la mesure |
+| 20261112431500 | M2.chef-serveur-2 | fuite des permis (fuehrerscheine) — m2/fuehrerschein-maske-1112 ; étage 1 @132839665b (fefebc6e) OUI, mais REMPLACÉ par la projection TL/EL (pas encore poussée, à relire) — ÉTAT : 36, après le GO du propriétaire |
+| 20261112418630 | M1.ba-15 | G20, seconde Meldung = Ergänzung — m1/ba-15-g20-1112 @c8ee3dae5e, v4 option (a), OUI A.mig ee513c68 — ÉTAT : 36 (sortie du 35) |
+| 20261111429910 | M2.chef-serveur-2 | G10, masque du Fixgehalt dans le Verlauf — m2/zero-g10-verlauf-maske-1111 @02e5d83bde — ÉTAT : NON POSÉE ; archivée si 431350 AN couvre le Fixgehalt, sinon réécrite sur 431350 au 36 (décision M2 17:07Z) |
