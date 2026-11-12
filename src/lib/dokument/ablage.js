@@ -89,7 +89,7 @@ import {
 } from "./vertrauen.js";
 // §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ est celle du PDF tiré,
 // pesée UNE fois au moment où on le range, jamais un second hachage ailleurs.
-import { sha256VonDatenUrl, sha256Hex } from "./empreinte.js"; import { berlinTag } from "../dates.js"; import { ereignisKennungNeu } from "./kundenmodus.js";
+import { sha256VonDatenUrl, sha256Hex } from "./empreinte.js"; import { berlinTag } from "../dates.js"; import { ereignisKennungNeu } from "./kundenmodus.js"; import { mitKonto } from "./signaturKonto.js";   // T41 (12.11) : person.konto depuis la session, AN seulement
 // 01.10.2026 — LE GABARIT SE RECONSTRUIT DEPUIS LE DOCUMENT, et c est ce qui
 // permet à `freigeben` de garder la signature que l agent L3 lui avait donnée
 // (`freigeben(id, { von, grund })`) tout en MESURANT le PDF : l appelant n a pas
@@ -2195,7 +2195,7 @@ const _ablageRoh = {
     }
     // Wortlaut 510 : les zones de ligne du document, avec celles du gabarit.
     const r = unterschreibenAufObjekt(dok, zonenVon(gabarit, dok), {
-      zone, person, bild, kundenName, einsaetze,
+      zone, person: await mitKonto(person), bild, kundenName, einsaetze,   // T41 : AUS = la même personne
       zeit: gesteZeit,
       ereignisId: kennungDerPorte, empfangAm, angaben, kundenModus,
       // §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ : celle du PDF
