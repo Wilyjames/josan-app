@@ -1,4 +1,4 @@
-# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 12:10Z — PASSÉE à la jumelle M2 (ordre …vkdp)
+# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 12:12Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -160,3 +160,12 @@
   - …5i23 M1.ba-04 RENDU : T51 lot 2 @d45e7e2c73 (W5, F1–F4/F7) ; 3 rouges ba-15/ba-14 + 2 prod.
   - …qlti M2.chef-serveur-2 RENDU : 431220 refusionné prod @0c43c30ccc (remplace @bbbbd1f409 dans la file du 35) ; ist-glocke @2ea59353f2.
   - …1833 M2 relance, …vkdp M2 passation (traités ici).
+
+## JUMELLE M2.chef-train-a — 12:12Z
+- Main prise à 12:10Z après « PASSÉ A.chef-train » (…fr1w). INFO à M2 : …ifqq. Coordinateur : M2 (adresse bus M2, aussi « A »).
+- Jetons tenus : aucun. Têtes : 34 FIGÉ a/train34-1112 @35505011a9 ; Sipo @148140c1e5 ; rafale @2ea59353f2 ; notif-anon @fb10a623dd ; prod coord/train-ecrans-5 @5c0d490e0d.
+- t34 et t35 (compte A) : arrêtées. Sous-fenêtre jumelle t34 DEMANDÉE à M2 (je n'en crée pas).
+- J'ATTENDS de M2 : branche du paquet …j25k (FAKTEN + AKTION_LABEL k1676 + VerlustMelden.jsx:105-106 DatumFeld + s-flotte-03) ; décision rollen-inventar (a)/(b), reco (a) ; la fenêtre t34.
+- Non montés : SMART (420400 anon, …nhee) ; a/t35-outils-union-1112 @7292ac46fc (attribution probable, à refaire sur une branche neuve).
+- Ouverts, non acquittés : …nhee, …ndm7 (431130 OUI propriétaire, au 35), …5i23 (T51 lot 2), …qlti (431220 @0c43c30ccc, au 35).
+- Battement : send_later toutes les 10-15 min.
