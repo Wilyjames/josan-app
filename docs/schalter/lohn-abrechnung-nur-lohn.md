@@ -1,0 +1,65 @@
+# Interrupteur `read_from["lohn:abrechnung_nur_lohn"] = "an"` (M2.s-paie, FAUTE-lohn-05)
+
+12.11.2026. Migration `20261112432999_m2_lohn_abrechnung_nur_lohn_schalter.sql` (numéro donné par A.mig).
+Banc : `src/__tests__/m2-s-paie/lohn-05-abrechnung-nur-lohn-pglite.test.js` (monde m2-s-droits, droits de PROD).
+Faute : banc rouge de M1.ba-17 (m1/audit-ba17-1112 @1393233f01).
+État : **AUS partout** (clé absente). La migration posée seule ne change rien (banc : AUS = monde SANS la migration,
+16 profils + compte désactivé + compte sans profil + anon × 9 gestes × 2 chemins, clé absente, `"aus"` et `"ein"`).
+
+## La faute
+Le décompte du Lohn-Manager est une entrée `{ art: "abrechnung", minuten, kategorie, text, … }` du tableau
+`korrekturen` d'un Zeitbefund (`state:zeitbefunde`). Il fait foi pour la paie (Lohn-Monat, DATEV, Nachweis) et lève
+le plancher de 8 h. L'app le réserve au droit `sonder.zeit_abrechnen`. Le serveur, lui, l'acceptait de tout écrivain
+de la clé, en particulier par `app_state_eigen_schreiben` : une correction de paie passait HORS de l'app.
+
+## Clé
+`app_config.read_from ->> 'lohn:abrechnung_nur_lohn'` ; seule la valeur `"an"` allume (absente, autre valeur = AUS).
+Lue par `public.lohn_abrechnung_nur_lohn_an()`.
+
+## Ce que l'interrupteur change (AN)
+Déclencheur `trg_17_zb_abrechnung_nur_lohn` (BEFORE INSERT OR UPDATE, `state:zeitbefunde` et `demo:state:zeitbefunde`).
+Pour une session de compte (claims présents, rôle ≠ `service_role`) SANS `hat_recht('sonder.zeit_abrechnen')` :
+une entrée `art = "abrechnung"` NOUVELLE ou MODIFIÉE (reprise `zurueckgenommen` comprise) est refusée,
+SQLSTATE `42501`, « Nur Lohnbuchhaltung, Geschäftsführung und Administrator rechnen Stunden ab » (le texte du client).
+Passe toujours : les notes (`art` ≠ `abrechnung`), les autres champs du Zeitbefund, les décomptes inchangés (l'écran
+réécrit la carte entière), le serveur sans claims, `service_role`, et tout compte qui porte le droit.
+Non jugé (déclaré) : un décompte RETIRÉ de la liste.
+Aucune donnée n'est touchée : pas d'UPDATE, pas de DELETE ; les décomptes anciens restent lisibles tels quels.
+
+## Qui perd quoi (droits de prod, mesuré au banc)
+- **einsatzleiter** et **lnb** : perdent l'écriture d'un décompte par la part (4 gestes jugés chacun). L'app ne leur
+  offre déjà pas ce geste (ABRECHNUNG_FALSCHE_ROLLE) : aucun écran ne change.
+- lohn, chefin, master : rien ne change.
+- teamleiter : rien ne change TANT QU'il porte `sonder.zeit_abrechnen` en prod (voir ci-dessous).
+- Les autres profils, le Mitarbeiter, anon : déjà refusés, même code qu'AUS.
+
+## Teamleiter — À TRANCHER par le propriétaire (non tranché ici)
+En prod, `sonder.zeit_abrechnen` est porté par administrator, geschaeftsfuehrung, lohn ET teamleiter ; le concept
+Zeitbefund (« Corrigent : Lohnbuchhaltung, GF, Administrator ») l'exclut. La garde suit le DROIT, pas un nom de rôle :
+- le propriétaire garde le TL → rien à faire ;
+- le propriétaire retire le TL → retirer la ligne `(teamleiter, sonder.zeit_abrechnen)` par la gestion des droits
+  de l'app (interrupteur et preuve par profil comme tout retrait de droit) ; la garde refuse alors son décompte
+  (banc ④, cas « droit retiré » : 42501). Aucun changement de cette migration.
+
+## Allumer (staging, puis prod)
+```sql
+update public.app_config set value = value || '{"lohn:abrechnung_nur_lohn": "an"}'::jsonb where key = 'read_from'
+  returning value ->> 'lohn:abrechnung_nur_lohn' as v;          -- attendu : an
+```
+
+## Requête de contrôle (lecture seule, agrégée)
+```sql
+select public.lohn_abrechnung_nur_lohn_an() as an,
+       (select count(*) from pg_trigger where tgrelid = 'public.app_state'::regclass
+          and tgname = 'trg_17_zb_abrechnung_nur_lohn' and not tgisinternal) as garde,
+       has_function_privilege('anon', 'public.lohn_abrechnung_nur_lohn_an()', 'execute') as anon_exec;
+-- attendu après allumage : an = true, garde = 1, anon_exec = false
+```
+Ensuite : `err24.mjs production 0.3` après 15 min ; des 42501 sur `state:zeitbefunde` ne sont attendus que pour un
+décompte écrit hors app sans le droit.
+
+## Retour (immédiat si écart)
+```sql
+update public.app_config set value = value - 'lohn:abrechnung_nur_lohn' where key = 'read_from';
+```
+On retire la clé : la garde rend `new` d'entrée, comme avant la migration.
