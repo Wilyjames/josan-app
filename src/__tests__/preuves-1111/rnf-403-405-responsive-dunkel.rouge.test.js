@@ -5,7 +5,7 @@
 //  L'app GEBAUTE + monde PGlite de toutes les migrations (p057-_welt.mjs), un compte par profil, aucun réseau.
 //  Chaque profil, chaque entrée du menu (menu latéral [data-view] ; au téléphone MA : [data-anker^="ma-tab-"]).
 //  ① 403 : 375 / 1024 / 1280 px, police 100 % et 160 % (le cran ≥ 150 % de SCHRIFT_STUFEN ; 150 tombe sur 140),
-//     posée comme le fait l'administrateur (app:ui.standard.fsProzent) puis rechargement :
+//     posée par le VRAI bouton « Schrift größer » (en-tête ; MA : Profil), cliqué jusqu'au cran :
 //     débordement horizontal de la page, texte coupé dans les titres / onglets / têtes de groupe, et au téléphone
 //     (375) les cibles < 44 px.
 //  ② 405 : sombre par le VRAI bouton (« Hell / Dunkel » de l'en-tête ; MA : Profil › « Dunkel »), 375 et 1280 px :
@@ -113,17 +113,21 @@ async function hellSchalten(page, drole) {
   return page.evaluate(() => document.documentElement.dataset.theme);
 }
 
-async function schriftSetzen(prozent) {
-  const r = await W.db.query("select value from public.app_state where key = 'app:ui'");
-  const alt = r.rows.length ? (typeof r.rows[0].value === "string" ? JSON.parse(r.rows[0].value) : r.rows[0].value) : {};
-  const neu = { ...(alt || {}), standard: { ...((alt && alt.standard) || {}), fsProzent: prozent } };
-  await W.db.query("insert into public.app_state (key, value, version) values ('app:ui', $1, 1) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1", [JSON.stringify(neu)]);
+/** Police par le VRAI bouton « Schrift größer » (en-tête ; MA : Profil), jusqu'au cran ≥ `ziel`. */
+async function schriftGroesser(page, drole, ziel) {
+  for (let n = 0; n < 8; n++) {
+    const fs = Number(await page.evaluate(() => document.documentElement.dataset.fsProzent || 100));
+    if (fs >= ziel) return fs;
+    if (drole === "mitarbeiter") { await page.evaluate(() => { const e = document.querySelector('[data-anker="ma-tab-profil"]'); if (e) e.click(); }); await warten(1200); }
+    await page.evaluate(() => { const b = [...document.querySelectorAll('button[aria-label="Schrift größer"]')].find((x) => !x.disabled); if (b) b.click(); });
+    await warten(700);
+  }
+  return Number(await page.evaluate(() => document.documentElement.dataset.fsProzent || 100));
 }
 
 describe("Wortlaut 403 / 405 · chaque profil, chaque entrée du menu", () => {
   for (const drole of PROFILE) {
     it(`profil ${drole}`, async () => {
-      await schriftSetzen(100);
       const tel = { width: 375, height: 812 };
       const page = await W.anmelden(drole, drole === "mitarbeiter" ? tel : { width: 1280, height: 800 });
       await warten(3000);
@@ -144,9 +148,7 @@ describe("Wortlaut 403 / 405 · chaque profil, chaque entrée du menu", () => {
       expect(th, "témoin : le vrai bouton allume le sombre").toBe("dark");
       for (const b of [375, 1280]) await lauf("405", b, 100);
       expect(await hellSchalten(page, drole), "témoin : retour au clair").toBe("light");
-      await schriftSetzen(160);
-      await page.reload({ waitUntil: "domcontentloaded" }); await warten(5000);
-      expect(await page.evaluate(() => document.documentElement.dataset.fsProzent), "témoin : la police de l'administrateur est posée").toBe("160");
+      expect(await schriftGroesser(page, drole, 150), "témoin : le vrai bouton « Schrift größer » pose 160 %").toBe(160);
       for (const b of [375, 1024, 1280]) await lauf("403", b, 160);
       fs.writeFileSync(path.join(AUS, `rnf-${drole}.json`), JSON.stringify({ profil: drole, eintraege: liste, fautes }, null, 1));
       const z = (f) => fautes.filter(f).length;
