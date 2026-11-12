@@ -57,6 +57,7 @@
 | 20261112418610 | M1.ba-02 | ln-02 : la GF juge les LN, interrupteur AUS chantier:ln_gf_pruefen (décision propriétaire 13:48Z), relecture A.mig |
 | 20261112418620 | M1.ba-04 | pd-05 : garde serveur, pas de suppression d un projet avec avenants sans schreiben.nachtrag, interrupteur AUS projekte:loeschen-nur-mit-nachtrag, relecture A.mig |
 | 20261112418630 | M1.ba-15 | G20, seconde Meldung = Ergänzung — m1/ba-15-g20-1112 @c8ee3dae5e, v4 option (a), md5 ee513c6809178a0e7d89a03cc19e9e91 confirmé, OUI A.mig + OUI fautes-serveur — ÉTAT : 36 (sortie du 35) |
+| 20261112418640 | M1.ba-04 | FAUTE-ARBEITSUNFALL-01 : le juge des fichiers lit arbeitsunfaelle.foto_datei (file:unfall-* = lesen.verbandbuch ∪ auteur), sans réécrire 418460 — m1/fix-arbeitsunfall-01-1112, relecture A.mig avant pose — ÉTAT : réservé |
 | 20261112431240 | M2.fautes-serveur | cloche Kraftstoff-Geld bureau (glocke:kraftstoff_geld_buero, AUS) — numéro définitif A.mig 14:31Z, OUI aaa1c83c |
 | 20261112401810 | M2.t-serveur | T18 voie C : rôle sicherung_robot — numéro définitif A.mig 14:31Z, OUI 33d42fe4, après 401800 v3 |
 | 20261112431250 | M2.u-app3-a | fzteam, catalogue ansicht.fzteam (AUS fuhrpark:team_sicht) — branche a/u-app3-fzteam-1112 @d1466c91fc, OUI A.mig 0cd4993c — ÉTAT : 36 (sortie du 35 par chef-train) ; la RPC team_fahrzeuge_lesen aura son propre numéro |
