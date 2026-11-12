@@ -1,4 +1,4 @@
-# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 15:39Z
+# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 16:01Z
 ## Rôle et fichiers dont je suis le seul auteur
 Fenêtre de A.chef-uniques (session_016ocQJbAK3xyVBTf2pLvKnF). Poste : src/legacy/App.jsx, par remplacements seuls (wc 22520).
 Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__tests__/t36/ (E1/E2 + _analyse.js + fixtures), src/__tests__/_quelle.js, src/modules/stammdaten/StammdatenSchirm.jsx, docs/t36/STAMMDATEN-AUS-APP-JSX.md.
@@ -20,6 +20,8 @@ Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__
 - Les 5 rouges de la tranche 1 sont aussi rouges sur la prod @ed7fbec01e : préexistants.
 - zero-nav @25bb519e03 : relu OK par chef-uniques-a, routé au 35 sous condition de la preuve sous piège (chef-preuves …tbzv). Bancs navigateur T36 (8) envoyés à chef-preuves (…71k8).
 - Prod = coord/train-ecrans-5 @ed7fbec01e.
+- 16:10Z : JETON App.jsx TENU (MaPlan, …be96) : l.20491–21220 + l.6933, sur a/t36-maplan-1112 seulement. (iii) fait @f6fe19fa87 : src/modules/ma/MaPlan.jsx, App.jsx 20491–20492 + vides, 6933 export. E1/E2 verts. Reste 37 no-unused-vars sur 15 lignes d'import → extension demandée (MaPlan iii). Puis (iv) lecteurs/registres, (v) rapport, RENDU, jeton rendu.
+- zero-nav : conflit p047 sur le 34 (déjà corrigé par M1.ba-02) → a/u-app1-zero-nav-35-1112 @f045473766 ; chef-train prévenu (…ooac), nouvelle preuve demandée à chef-preuves (…6h2j). T36 propre sur c502a3e5b3.
 - 15:40Z : T36 MaPlan (train 36). Base @81a1752953 (chef-uniques …x4iv). (i) analyse rendue (…zufr) ; point 3 = EXPORT par l.6933 (…azsr). (ii) E1+E2 posés et verts : a/t36-maplan-1112 @cc8dfb9ac4 (worktree scratchpad/mp). JETON demandé (…selt) : App.jsx l.20491–21220 + l.6933 → module src/modules/ma/MaPlan.jsx. FAUTE notée : MaBestZaehler/maSichtbareKarten peut-être propres à MaPlan (à mesurer après le 35).
 - 15:01Z : vt2609 voie (b2) (…irkq) : jeton App.jsx:314 RENDU (App.jsx inchangée) ; messung.js l.675/677 → @81cd443fc7 ; 16 lecteurs verts. RENDU 35 T36 @81cd443fc7 envoyé (…91h4, copies …qcbh/…dqq7), note kette.sh. JETON App.jsx : NON tenu.
 - Ensuite : T36 MaPlan, analyse en lecture seule ; feu vert et base demandés à chef-uniques (DEMANDE MaPlan).
