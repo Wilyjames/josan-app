@@ -41,9 +41,9 @@ remplacements seulement, 21440 lignes tenues, un commit par remplacement.
    - lecteurs de styles.js (229 fichiers ; 58 exclus) : 1re passe 2727/0 → 2726/1 (`v10.loi` ③c :
      WORTLAUT-ABDECKUNG à régénérer, à cause de la citation de la clause 270 dans le hotfix postfach) ;
      réglé par la commande unique du banc. 2e passe, après le PATCH .wm-tag-knopf : 3455/0 → 3472/0.
-9. **Prochaine étape** : voisins (lecteurs des composants + lecteurs de styles.js, navigateur et builds
-   exclus) avant/après ; puis, au retour de chef-preuves, corriger 12-15 (PATCH src/styles/**) ;
-   puis RENDU WAGON à A (= M2) et « jeton rendu ».
+9. **Prochaine étape** : au retour de chef-preuves (…84ky), corriger les familles 12 à 15 qui
+   sont confirmées (PATCH src/styles/** au porteur que M2 désigne) ; rejouer les voisins ; puis RENDU
+   WAGON à A (= M2) et « jeton rendu ».
 
 ---
 
