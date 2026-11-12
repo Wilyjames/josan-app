@@ -1,0 +1,305 @@
+{
+ "sonde": "tl-c-praesenz",
+ "faelle": [
+  {
+   "id": "P1",
+   "titel": "TL pose Ist bis de Fabian Nack pendant que EL pose Ist bis de Dorian Hellmann (bases périmées)",
+   "erwartet": "les deux heures tiennent",
+   "ist": {
+    "09.11-15.11.26_0_0_0": {
+     "von": "07:05",
+     "bis": "15:20",
+     "st": "offen",
+     "ts": "2026-11-11T04:15:15.954Z",
+     "plan": 690
+    },
+    "09.11-15.11.26_1_1_0": {
+     "von": "07:00",
+     "bis": "17:30",
+     "st": "offen",
+     "ts": "2026-11-11T04:15:01.902Z",
+     "plan": 450
+    },
+    "09.11-15.11.26_0_0_1": {
+     "von": "07:10",
+     "ts": "2026-11-11T04:15:15.951Z",
+     "plan": 450
+    }
+   },
+   "ereignisse": [
+    "zeitbefund_ist_gesetzt:Teamleiter"
+   ],
+   "fragen": [
+    null,
+    null
+   ],
+   "schreibenTL": [
+    "PATCH 200"
+   ],
+   "schreibenEL": [
+    "PATCH 200",
+    "PATCH 200"
+   ],
+   "toastsTL": [],
+   "toastsEL": []
+  },
+  {
+   "id": "P2",
+   "titel": "TL tape « 16:4 » dans Ist bis de Fabian Nack (pas fini) ; EL enregistre 15:45 pour Fabian Nack ; le temps réel arrive chez TL ; TL finit « 16:40 » et sort du champ",
+   "erwartet": "la frappe du TL n'est pas effacée ; à la sortie, TL apprend que la valeur a changé entre-temps (vorher = 15:45), ou sa valeur l'emporte en le disant",
+   "ist": {
+    "09.11-15.11.26_0_0_0": {
+     "von": "07:05",
+     "bis": "15:20",
+     "st": "offen",
+     "ts": "2026-11-11T04:15:15.954Z",
+     "plan": 690
+    },
+    "09.11-15.11.26_1_1_0": {
+     "von": "07:00",
+     "bis": "17:30",
+     "st": "offen",
+     "ts": "2026-11-11T04:15:01.902Z",
+     "plan": 450
+    },
+    "09.11-15.11.26_0_0_1": {
+     "bis": "16:40",
+     "ts": "2026-11-11T04:15:26.629Z",
+     "plan": 450
+    }
+   },
+   "ereignisse": [
+    "zeitbefund_ist_gesetzt:Teamleiter"
+   ],
+   "frEL": null,
+   "basisNachEL": {
+    "09.11-15.11.26_0_0_0": {
+     "von": "07:05",
+     "bis": "15:20",
+     "st": "offen",
+     "ts": "2026-11-11T04:15:15.954Z",
+     "plan": 690
+    },
+    "09.11-15.11.26_1_1_0": {
+     "von": "07:00",
+     "bis": "17:30",
+     "st": "offen",
+     "ts": "2026-11-11T04:15:01.902Z",
+     "plan": 450
+    },
+    "09.11-15.11.26_0_0_1": {
+     "bis": "15:45",
+     "ts": "2026-11-11T04:15:20.517Z",
+     "plan": 450
+    }
+   },
+   "pendant": {
+    "wertImFeld": "16:4",
+    "fokus": "Ist bis"
+   },
+   "frageTL": null,
+   "feldTLDanach": "16:40",
+   "feldELDanach": "15:45",
+   "toastsTL": [],
+   "schreibenTL": [
+    "PATCH 200"
+   ]
+  },
+  {
+   "id": "P3",
+   "titel": "TL : Ist von de Dorian Hellmann = 06:55, Entrée, Entrée, Tab",
+   "erwartet": "1 écriture de state:ist, 1 évènement",
+   "ist": {
+    "09.11-15.11.26_0_0_0": {
+     "von": "06:55",
+     "bis": "15:20",
+     "st": "offen",
+     "ts": "2026-11-11T04:15:30.725Z",
+     "plan": 690
+    },
+    "09.11-15.11.26_1_1_0": {
+     "von": "07:00",
+     "bis": "17:30",
+     "st": "offen",
+     "ts": "2026-11-11T04:15:01.902Z",
+     "plan": 450
+    },
+    "09.11-15.11.26_0_0_1": {
+     "bis": "16:40",
+     "ts": "2026-11-11T04:15:26.629Z",
+     "plan": 450
+    }
+   },
+   "ereignisse": [
+    "zeitbefund_ist_gesetzt:Teamleiter",
+    "notification_geaendert:Teamleiter"
+   ],
+   "frage": null,
+   "schreiben": [
+    "PATCH state:ist 200",
+    "POST state:zeitbefunde 200",
+    "PATCH state:eventlog 200",
+    "PATCH state:notifv2 200",
+    "POST rpc/push_kette_bereit 200",
+    "PATCH state:eventlog 200"
+   ],
+   "toasts": []
+  },
+  {
+   "id": "P4",
+   "titel": "TL : double tap « 🟢 anwesend » sur Fabian Nack",
+   "erwartet": "1 écriture de state:anwesen",
+   "ist": {
+    "09.11-15.11.26_0_0_0": {
+     "von": "06:55",
+     "bis": "19:02",
+     "st": "offen",
+     "ts": "2026-11-11T04:15:34.814Z",
+     "plan": 690
+    },
+    "09.11-15.11.26_1_1_0": {
+     "von": "07:00",
+     "bis": "17:30",
+     "st": "offen",
+     "ts": "2026-11-11T04:15:01.902Z",
+     "plan": 450
+    },
+    "09.11-15.11.26_0_0_1": {
+     "bis": "16:40",
+     "ts": "2026-11-11T04:15:26.629Z",
+     "plan": 450
+    }
+   },
+   "ereignisse": [
+    "zeitbefund_ist_gesetzt:Teamleiter",
+    "notification_geaendert:Teamleiter",
+    "zeitbefund_qualifiziert:Teamleiter",
+    "praesenz_gesetzt:Teamleiter"
+   ],
+   "frage": null,
+   "anwesenVorher": "{\"09.11-15.11.26_0_4_0\":{\"st\":\"vorort\",\"ts\":\"2026-11-11T04:15:01.902Z\",\"name\":\"Dorian Hellmann\"}}",
+   "anwesen": {
+    "09.11-15.11.26_0_4_0": {
+     "st": "vorort",
+     "ts": "2026-11-11T04:15:01.902Z",
+     "name": "Dorian Hellmann"
+    },
+    "09.11-15.11.26_0_0_1": {
+     "st": "anwesend",
+     "ts": "2026-11-11T04:15:34.934Z",
+     "name": "Fabian Nack"
+    }
+   },
+   "schreiben": [
+    "PATCH state:ist 200",
+    "POST state:zeitbefunde 200",
+    "PATCH state:eventlog 200",
+    "PATCH state:notifv2 200",
+    "PATCH state:eventlog 200",
+    "PATCH state:anwesen 200",
+    "POST state:zeitbefunde 200",
+    "PATCH state:eventlog 200",
+    "PATCH state:eventlog 200"
+   ],
+   "toasts": []
+  },
+  {
+   "id": "P5",
+   "titel": "Dorian Hellmann : TL « 🟢 anwesend », puis EL (écran périmé) « 🔴 abwesend »",
+   "erwartet": "le second sait que l'état a changé entre-temps ; pas d'écrasement muet",
+   "ist": {
+    "09.11-15.11.26_0_0_0": {
+     "von": "06:55",
+     "bis": "19:02",
+     "st": "offen",
+     "ts": "2026-11-11T04:15:34.814Z",
+     "plan": 690
+    },
+    "09.11-15.11.26_1_1_0": {
+     "von": "07:00",
+     "bis": "17:30",
+     "st": "offen",
+     "ts": "2026-11-11T04:15:01.902Z",
+     "plan": 450
+    },
+    "09.11-15.11.26_0_0_1": {
+     "bis": "16:40",
+     "ts": "2026-11-11T04:15:26.629Z",
+     "plan": 450
+    }
+   },
+   "ereignisse": [
+    "zeitbefund_qualifiziert:Teamleiter",
+    "praesenz_gesetzt:Teamleiter"
+   ],
+   "frageTL": null,
+   "anwesenNachTL": {
+    "09.11-15.11.26_0_4_0": {
+     "st": "vorort",
+     "ts": "2026-11-11T04:15:01.902Z",
+     "name": "Dorian Hellmann"
+    },
+    "09.11-15.11.26_0_0_1": {
+     "st": "anwesend",
+     "ts": "2026-11-11T04:15:34.934Z",
+     "name": "Fabian Nack"
+    },
+    "09.11-15.11.26_0_0_0": {
+     "st": "anwesend",
+     "ts": "2026-11-11T04:15:38.884Z",
+     "name": "Dorian Hellmann"
+    }
+   },
+   "dialogEL": "?\nAbwesenheit festhalten — Grund ist Pflicht\n×\n\nDorian Hellmann · Karlsruhe Gbf · 09.11.26\n\nOhne Grund ist eine Abwesenheit kein Befund: der Grund steht im Verlauf, im Lohn und in der Personalakte.\nWarum fehlt die Person? *\nAbbrechen\nAbwesenheit speichern",
+   "frageEL": "?\nAbwesenheit festhalten — Grund ist Pflicht\n×\n\nDorian Hellmann · Karlsruhe Gbf · 09.11.26\n\nOhne Grund ist eine Abwesenheit kein Befund: der Grund steht im Verlauf, im Lohn und in der Personalakte.\nWa",
+   "anwesen": {
+    "09.11-15.11.26_0_4_0": {
+     "st": "vorort",
+     "ts": "2026-11-11T04:15:01.902Z",
+     "name": "Dorian Hellmann"
+    },
+    "09.11-15.11.26_0_0_1": {
+     "st": "anwesend",
+     "ts": "2026-11-11T04:15:34.934Z",
+     "name": "Fabian Nack"
+    },
+    "09.11-15.11.26_0_0_0": {
+     "st": "abwesend",
+     "grund": "Sonde Kollision",
+     "ts": "2026-11-11T04:15:43.335Z",
+     "name": "Dorian Hellmann"
+    }
+   },
+   "toastsEL": [],
+   "schreibenEL": [
+    "PATCH 200"
+   ]
+  }
+ ],
+ "zeilen": [
+  "Dorian Hellmann",
+  "Fabian Nack",
+  "Dorian Hellmann",
+  "Milan Alder",
+  "Bertil Bornemann",
+  "Timon Neuber",
+  "Timon Neuber"
+ ],
+ "istVorher": {
+  "09.11-15.11.26_0_0_0": {
+   "von": "07:05",
+   "bis": "19:02",
+   "st": "ok",
+   "ts": "2026-11-11T04:15:01.902Z",
+   "plan": 690
+  },
+  "09.11-15.11.26_1_1_0": {
+   "von": "07:00",
+   "bis": "17:30",
+   "st": "offen",
+   "ts": "2026-11-11T04:15:01.902Z",
+   "plan": 450
+  }
+ },
+ "fremd": 0
+}

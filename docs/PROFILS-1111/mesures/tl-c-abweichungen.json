@@ -1,0 +1,52 @@
+{
+ "sonde": "tl-c-abweichungen",
+ "faelle": [
+  {
+   "id": "N1",
+   "titel": "double clic « Erfassen »",
+   "erwartet": "1 Abweichung",
+   "inBase": {
+    "state:nichtkonformitaeten": 1
+   },
+   "schreiben": [
+    "POST state:nichtkonformitaeten 201",
+    "POST rpc/push_kette_bereit 200"
+   ],
+   "toasts": [
+    "Abweichung erfasst"
+   ]
+  },
+  {
+   "id": "N2",
+   "titel": "réponse lente (4 s), second clic sur « Erfassen »",
+   "erwartet": "1 Abweichung",
+   "inBase": {
+    "state:nichtkonformitaeten": 1
+   },
+   "schreiben": [
+    "PATCH state:nichtkonformitaeten 200"
+   ],
+   "toasts": [
+    "Abweichung erfasst"
+   ],
+   "zweiterKlickMoeglich": false
+  },
+  {
+   "id": "N3",
+   "titel": "réponse perdue après écriture, puis nouvel essai de l'utilisateur",
+   "erwartet": "1 Abweichung (le rejeu ne duplique pas)",
+   "inBase": {
+    "state:nichtkonformitaeten": 1
+   },
+   "schreiben": [
+    "PATCH state:nichtkonformitaeten 200",
+    "PATCH state:nichtkonformitaeten 200"
+   ],
+   "toasts": [],
+   "toastNachVerlust": [],
+   "formularNochOffen": false
+  }
+ ],
+ "fremd": 0,
+ "fehler": []
+}

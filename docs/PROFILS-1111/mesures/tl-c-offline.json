@@ -1,0 +1,22 @@
+{
+ "sonde": "tl-c-offline",
+ "offline": {
+  "feld": "07:20",
+  "toasts": [],
+  "bandeau": "Kein Netz\nDeine Eingaben werden gespeichert und später gesendet."
+ },
+ "istNachher": null,
+ "schreibenNachRueckkehr": {
+  "POST rpc/app_state_eigen_viele_lesen 200": 2
+ },
+ "dokumentSetzenNachRueckkehr": {
+  "aufrufe": 0,
+  "verschiedene": 0,
+  "mehrfach": {}
+ },
+ "dokumenteZeilen": 53,
+ "toastsNach": [],
+ "fehler": [],
+ "fremd": 0,
+ "dauerAusMs": 31071
+}

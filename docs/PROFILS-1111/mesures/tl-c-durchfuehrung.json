@@ -1,0 +1,118 @@
+{
+ "sonde": "tl-c-durchfuehrung",
+ "faelle": [
+  {
+   "id": "C3",
+   "titel": "même ligne b0:t1:p2 : TL ✓, puis EL (écran périmé) ✗ Nicht durchgeführt",
+   "erwartet": "une décision tient ; le perdant le SAIT (message) et son écran dit la vérité",
+   "durchfuehrung": {
+    "b0:t1:p2": "durchgefuehrt/Teamleiter"
+   },
+   "ereignisse": [
+    "durchfuehrung_durchgefuehrt:[object Object]",
+    "notification_gesendet:durchfuehrung-ok:09.11-15.11.26:b0:t1:p2"
+   ],
+   "notifPlus": 1,
+   "okText": "✓ Speichern & Mitarbeiter informieren",
+   "okZu": false,
+   "elSahVorher": "○ Noch nicht festgestellt",
+   "toastsEL": [],
+   "chipTL": "✓ Durchgeführt",
+   "chipEL": "(ligne absente)",
+   "toastsTL": [],
+   "schreibenEL": []
+  },
+  {
+   "id": "C6",
+   "titel": "TL hors ligne : ✓ p1 ; 6 s plus tard ✓ p1 encore si la ligne est toujours « offen » ; puis le réseau revient",
+   "erwartet": "bandeau hors ligne, geste gardé et VISIBLE, UNE écriture au retour (Wortlaut scénario n°20)",
+   "durchfuehrung": {},
+   "ereignisse": [],
+   "notifPlus": 0,
+   "verlauf": [
+    {
+     "ms": 300,
+     "chip": "○ Noch nicht festgestellt",
+     "toasts": [],
+     "bandeau": [
+      "Kein Netz",
+      "Hier ist nichts zu entscheiden; in deiner Lage wartet etwas."
+     ]
+    },
+    {
+     "ms": 1000,
+     "chip": "○ Noch nicht festgestellt",
+     "toasts": [],
+     "bandeau": [
+      "Kein Netz",
+      "Hier ist nichts zu entscheiden; in deiner Lage wartet etwas."
+     ]
+    },
+    {
+     "ms": 3000,
+     "chip": "○ Noch nicht festgestellt",
+     "toasts": [],
+     "bandeau": [
+      "Kein Netz",
+      "Hier ist nichts zu entscheiden; in deiner Lage wartet etwas."
+     ]
+    },
+    {
+     "ms": 6000,
+     "chip": "○ Noch nicht festgestellt",
+     "toasts": [],
+     "bandeau": [
+      "Kein Netz",
+      "Hier ist nichts zu entscheiden; in deiner Lage wartet etwas."
+     ]
+    },
+    {
+     "ms": 26000,
+     "chip": "○ Noch nicht festgestellt",
+     "toasts": [],
+     "bandeau": [
+      "Kein Netz",
+      "Hier ist nichts zu entscheiden; in deiner Lage wartet etwas."
+     ]
+    }
+   ],
+   "zweiterTap": true,
+   "base": {},
+   "nachRueckkehr": {
+    "chip": "○ Noch nicht festgestellt",
+    "toasts": [],
+    "bandeau": [
+     "Hier ist nichts zu entscheiden; in deiner Lage wartet etwas."
+    ]
+   },
+   "schreiben": [],
+   "fehler": []
+  },
+  {
+   "id": "C8",
+   "titel": "« ✓ Alle offenen als durchgeführt bestätigen (3) » : deux clics dans la même tâche",
+   "erwartet": "3 lignes, 3 évènements, ≤ 2 notifications (une par Schicht confirmée), pas 6",
+   "durchfuehrung": {
+    "b0:t0:p0": "durchgefuehrt/Teamleiter",
+    "b0:t1:p2": "durchgefuehrt/Teamleiter",
+    "b0:t0:p1": "durchgefuehrt/Teamleiter"
+   },
+   "ereignisse": [
+    "durchfuehrung_durchgefuehrt:[object Object]",
+    "durchfuehrung_durchgefuehrt:[object Object]",
+    "durchfuehrung_durchgefuehrt:[object Object]"
+   ],
+   "notifPlus": 0,
+   "frage": "?\nAlle noch offenen Schichten als durchgeführt bestätigen?\n×\n\n3 Schicht(en)\n\nDorian Hellmann, Fabian Nack\nAbbrechen\nAlle bestätigen",
+   "schreiben": [
+    "PATCH state:durchfuehrung 200",
+    "PATCH state:eventlog 200",
+    "PATCH state:eventlog 200",
+    "PATCH state:eventlog 200",
+    "PATCH state:durchfuehrung 200"
+   ],
+   "toasts": []
+  }
+ ],
+ "fremd": 0
+}
