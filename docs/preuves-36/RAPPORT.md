@@ -42,9 +42,19 @@ Cause p057 (preuves-1111) : son aide p057-_welt.mjs:19 lance `npx vite build` (n
 | wochenplan-verlauf-seite-nav : einsatzleiter | ROUGE | 0 | 0 |
 Cause : POST rpc/verlauf_seite ×2 (attendu ×1) malgré liveGrenze arrondie ; le 36 @7eb26619f3 n'a pas encore le patch.
 
-## 23:00Z — tête de travail du 36 a/train36-1112 @7eb26619f3 (garde OK)
+## 22:53Z — tête de travail du 36 a/train36-1112 @7eb26619f3 (garde OK)
 | banc | résultat | N | R |
 |---|---|---|---|
 | 13 fichiers (agenten-rezepte, scroll-ueberall, signatur-pad, ladewache, p030-5 ×2, 7 d'audit-lib hors preuves-1111/p057) — 168 tests | VERT | 0 | 123 (google) |
 | rechte-rt @f43b9a23ed | pas encore dans le 36 | — | — |
-| oeil-sol-propre | ROUGE (env, M1 muet à 23:00Z) | 0 | 0 |
+| oeil-sol-propre | ROUGE (env ; M1 sans réponse) | 0 | 0 |
+
+## 23:00Z — NAV de MaPlan (9 changés, liste M2.chef-36), 36 @d2c950601c (contient @6c0809d2fb, garde OK)
+| banc | résultat | N | R |
+|---|---|---|---|
+| seitenleiste-verteilt, p027-team-einsatzleiter-browser, p053-doppeltipp, p067-gf-team-browser, ziele-44-browser, be-semoirs-onglets-310 (40 tests) | VERT | 0 | 92 (google) |
+| zero-pr-1111/pr-tl-c-01, pr-tl-c-02-03 | NON JOUÉS : npx interne (tl-c-lib.mjs:40) | — | — |
+| rev-dispoteam p057 | VERT au 35 et au 36 @7eb26619f3, mais npx interne (_welt057.mjs:19), déclaré | 0 | — |
+Liste des 21 NAV MaPlan : demandée à A.chef-uniques (…ziy9).
+
+DÉCLARATION npx interne (bancs joués avant le balayage) : parcours-075/antraege-qm-browser (buehne.mjs:14), preuves-1111/p024 (welt-bank.js:30), rev-dispoteam p057 (_welt057.mjs:19), preuves-1111/p057 (p057-_welt.mjs:19). Sous le piège, npm hors ligne, N 0, rien téléchargé. Décision demandée à M2.
