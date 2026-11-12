@@ -88,10 +88,11 @@ import {
   notationRegelnMitStandard, NOTATION_REGELN_STANDARD,
 } from "../logic.js";
 import { darfEntfernen } from "../../../../scripts/v10/schirm/proben/_s21-stammdaten-lesen.mjs";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const lis = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const ECRAN = lis("../components/StellungnahmeBereich.jsx");
-const APP = lis("../../../legacy/App.jsx");
+const APP = quelle();
 const SONDE_PORTE = lis("../../../../scripts/v10/schirm/proben/_s75-77-89-voie5-terrain-gemeinsam.mjs");
 const SONDE_TERRAIN = lis("../../../../scripts/v10/schirm/proben/s75-voie5-terrain.schirm.mjs");
 const SONDE_MENAGE = lis("../../../../scripts/v10/schirm/proben/s73-75-77-konf2-voie5.schirm.mjs");

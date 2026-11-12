@@ -34,9 +34,10 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { neuerMitarbeiterMitSpur as ficheMitSpur } from "../mitarbeiterAnlegen.js";   // K1-BAU-BANK6 : la fabrique de « + Mitarbeiter » depuis M16
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const VW = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 // Le corps d'une fonction nommee, decoupe a l'accolade — les bancs de la
 // maison lisent le JSX comme un texte ; on evite qu'une regex attrape la

@@ -45,9 +45,9 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
+import { quelle } from "../../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = fs.readFileSync(
-  new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 describe("① le miroir ne recoit JAMAIS une fonction (d2-sakra)", () => {
   const ligne = (APP.match(/^.*const setMsgs=.*$/m) || [""])[0];

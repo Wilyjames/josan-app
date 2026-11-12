@@ -20,8 +20,9 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { C } from "../styles/tokens.js";
 import * as farbe from "../lib/farbeLesbar.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync("src/legacy/App.jsx", "utf8").split("\n");
+const APP = quelle().split("\n");
 const FOND_SOMBRE = "#1B222D";
 
 /** La `kvFarbe` d'App.jsx, évaluée telle qu'écrite (avec un `CSS` de banc). */
