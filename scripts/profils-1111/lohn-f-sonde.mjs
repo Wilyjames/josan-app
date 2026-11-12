@@ -37,7 +37,7 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const APP = `http://${HOST}:${server.address().port}/`;
 const { db } = await weltBauen({ log: () => {} });
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
-const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
 const rest = new PgRest(db, nutzer);
 const fremd = [], log = [], rpc = [], anfragen = [];
 const UHR = arg("uhr", null);
