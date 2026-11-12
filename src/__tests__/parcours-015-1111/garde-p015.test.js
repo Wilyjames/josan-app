@@ -20,6 +20,7 @@ const ECHT = "https://zzzzzzzzzzzzzzzzzzzz.supabase.co";            // inventé,
 /** Le cas PERMIS : ce que voit un banc lancé par lanceur-sur.sh (env -u), après le plugin bancOhneProd. */
 const erlaubt = () => ({
   ...Object.fromEntries(NETZ.map((k) => [k, PIEGE])), NO_PROXY: "127.0.0.1,localhost,.localhost",
+  NODE_USE_ENV_PROXY: "1",
   VITE_SUPABASE_URL_PRODUKTION: FAUX_URL, VITE_SUPABASE_KEY_PRODUKTION: FAUX_KEY,
   VITE_SUPABASE_URL: FAUX_URL, VITE_SUPABASE_KEY: FAUX_KEY, VITE_UMGEBUNG: "test",
 });
@@ -54,6 +55,8 @@ describe("garde p015 · ROUGE : chaque cas interdit est refusé", () => {
     "proxy de la session, pas le piège": () => ({ ...erlaubt(), HTTPS_PROXY: "http://21.0.0.9:15004", https_proxy: "http://21.0.0.9:15004" }),
     "un seul proxy manquant (ALL_PROXY)": () => { const e = erlaubt(); delete e.ALL_PROXY; return e; },
     "piège sur un autre hôte que 127.0.0.1": () => ({ ...erlaubt(), HTTP_PROXY: "http://localhost.evil:18999" }),
+    "NODE_USE_ENV_PROXY absent (fetch de Node 22 sortirait à côté du piège)": () => { const e = erlaubt(); delete e.NODE_USE_ENV_PROXY; return e; },
+    "NODE_USE_ENV_PROXY autre que « 1 »": () => ({ ...erlaubt(), NODE_USE_ENV_PROXY: "0" }),
     "proxy npm à côté du piège": () => ({ ...erlaubt(), npm_config_https_proxy: "http://21.0.0.9:15004" }),
     "global-agent à côté du piège": () => ({ ...erlaubt(), GLOBAL_AGENT_HTTPS_PROXY: "http://21.0.0.9:15004" }),
     "adresse Supabase réelle (prod)": () => ({ ...erlaubt(), VITE_SUPABASE_URL_PRODUKTION: ECHT }),

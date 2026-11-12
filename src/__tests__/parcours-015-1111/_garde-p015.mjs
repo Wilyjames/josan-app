@@ -11,6 +11,8 @@
 //   ② PROXYS D'OUTILS À CÔTÉ DU PIÈGE (règle M1 16:00Z) : npm_config_https_proxy, npm_config_proxy,
 //      NPM_CONFIG_HTTPS_PROXY, NPM_CONFIG_PROXY, YARN_HTTPS_PROXY, YARN_HTTP_PROXY, GLOBAL_AGENT_HTTPS_PROXY,
 //      GLOBAL_AGENT_HTTP_PROXY, DOCKER_HTTPS_PROXY, DOCKER_HTTP_PROXY : une valeur qui ne vise pas le piège = refus.
+//   ②bis NODE_USE_ENV_PROXY ≠ « 1 » (règle M2 16:45Z, ordre M1 16:55Z) : sous Node 22, fetch() ignore HTTPS_PROXY sans
+//      lui, et sortirait à côté du piège : refus.
 //   ③ VITE_SUPABASE_* PRÉSENTES : toute valeur RÉELLE (ni l'adresse morte de banc-ohne-prod, ni la clé morte)
 //      est refusée. ET les variables de STAGING, même mortes : le plugin bancOhneProd ne les pose que si le
 //      conteneur les portait (il remplace la valeur, il n'efface pas la trace) ; sous le lanceur (env -u), elles
@@ -44,6 +46,7 @@ export function pruefen(env = process.env) {
   if (ausserhalb.length) nein.push(`hors du lanceur-piège (${ausserhalb.join(", ")} ne visent pas http://127.0.0.1:<port>)`);
   const werkzeug = WERKZEUG.filter((k) => !leer(env[k]) && !PIEGE.test(String(env[k]).trim()));
   if (werkzeug.length) nein.push(`proxy d'outil à côté du piège (${werkzeug.join(", ")})`);
+  if (String(env.NODE_USE_ENV_PROXY ?? "").trim() !== "1") nein.push("NODE_USE_ENV_PROXY n'est pas « 1 » (fetch de Node 22 ignorerait HTTPS_PROXY, donc le piège ; règle M2 16:45Z)");
   const supa = Object.keys(env).filter((k) => /^VITE_SUPABASE_/.test(k) && !leer(env[k]))
     .filter((k) => /_STAGING$/.test(k) || !tot(k, String(env[k]).trim())).sort();
   if (supa.length) nein.push(`variables Supabase du conteneur présentes (${supa.join(", ")})`);
