@@ -14,7 +14,7 @@
 // 844×390 (couché), 600×960, 768×1024, 1024×768, 1180×820, 1280×800, 1440×900, 1920×1080.
 // Limite : ce sont les écrans de la démo locale ; un écran avec des données plus
 // longues reste à mesurer. Usage : node scripts/v10/ma-groessen.mjs (code 0 = 0 défaut)
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 

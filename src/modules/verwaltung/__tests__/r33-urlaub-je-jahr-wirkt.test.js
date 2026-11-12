@@ -38,6 +38,7 @@ describe("der in Stammdaten eingetragene Jahresanspruch wirkt", () => {
   it("der Platzhalter der Spalte ist der Vertrags-Standard, nicht eine erfundene 25", () => {
     expect(vertragsAnspruch({ vertrag: "vollzeit_168", urlaubTage: 30 })).toBe(24);
     expect(APP).not.toContain("placeholder={String(sd.urlaubTage||25)}");
-    expect(APP).toContain('placeholder={vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m))}');
+    // transposé (A.u-app1, congés « nicht erfasst », décision du propriétaire) : sous AUS verwaltung:urlaub_saisie_fest, le placeholder reste le standard du contrat ; sous EIN, « nicht erfasst »
+    expect(APP).toContain('placeholder={urlaubSaisieFestAn()?tt(URLAUB_NICHT_ERFASST):(vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m)))}');
   });
 });
