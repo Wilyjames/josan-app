@@ -33,7 +33,7 @@ import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstan
 import { bestandStrengFehler } from "./bestandStreng.js"; import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { schalterAn } from "../../data/backendFlag.js";   // audit ba-16 MA-02 : material:uebergabe_nur_empfaenger
 // BUGS-947 · R1-12 — LE MOIS D'UNE ECRITURE EST UN MOIS DE BERLIN.
 // `berlinTag` est l'autorite du depot pour « quel jour calendaire de Berlin
 // porte cet instant » (etalon n°252). Le verrou de mois la lit desormais au
@@ -1238,7 +1238,7 @@ const kv = {
     // sinon un client resté ouvert (ou un service worker périmé) rembourse
     // encore. `draussen` sert deux fois : ici pour ouvrir, plus bas pour
     // PLAFONNER. Une seule lecture, une seule autorité.
-    const draussen = uebergabeUnterwegsMenge(alt, S.bewegungen);
+    const draussen = uebergabeUnterwegsMenge(alt, S.bewegungen);   if (schalterAn(UEBERGABE_NUR_EMPFAENGER) && clean(alt.empfaenger) && normName(maName) !== normName(alt.empfaenger)) throw new Error("Diese Übergabe ist nicht für dich");   // audit ba-16 MA-02 : seul le DESTINATAIRE répond (AUS par défaut, docs/schalter/material-uebergabe-nur-empfaenger.md)
     if (!(draussen > 0))
       throw new Error("Das Material dieser Übergabe ist bereits zurück im Lager — nichts mehr zu bestätigen");
     const ts = new Date().toISOString();
@@ -3625,3 +3625,6 @@ function verlustMitMeldung(S, meldungId) {
   if (!e || e.storniert) return null;
   return { weg: nachtraeglich ? "nachtraeglich" : "ausgabe", eintrag: e, wiederholt: true };
 }
+
+// audit ba-16 MA-02 (12.11.2026) : seul le DESTINATAIRE répond à sa remise. Interrupteur client read_from, AUS par défaut.
+export const UEBERGABE_NUR_EMPFAENGER = "material:uebergabe_nur_empfaenger";
