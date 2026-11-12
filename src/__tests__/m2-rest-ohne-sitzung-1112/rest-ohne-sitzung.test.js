@@ -27,7 +27,7 @@ const TABELLEN = [
   ["schulungen", true], ["ma_checkin_status", true], ["konversation_teilnehmer", true],
   ["nachrichten", true], ["role_permissions", true], ["rechte_katalog", false],
   ["papierkorb", true], ["divergenz_marken", true], ["datencenter_zurueckstellungen", true],
-  ["profiles", true], ["plan_wochen", true], ["app_config", true],
+  ["profiles", true], ["plan_wochen", true],
   // témoins (déjà gardés sur la base)
   ["app_state", true], ["notifications", true],
 ];
@@ -43,6 +43,14 @@ function wache() {
 }
 
 describe("garde sans session · tout /rest/v1/", () => {
+  // Décision M2 (11:03Z, voie a) : app_config reste HORS de la garde fetch — gardée par sitzungsPoll
+  // (data/sitzungsPoll.js), règle PERF-0311 ③ inchangée (perf-0311/lesen-und-schreiben exige qu'elle parte).
+  it("⓪ app_config : exclue de la garde, part sans jeton (GET et PATCH), comme aujourd'hui", async () => {
+    const { echt, f } = wache();
+    for (const [u, o] of anfragen("app_config", true)) expect((await f(u, { ...o, headers: ANON() })).status).toBe(200);
+    expect(echt).toHaveBeenCalledTimes(2);
+    expect((await f(P + "app_config_x?select=*", { headers: ANON() })).status).toBe(401);   // la seule exception est app_config elle-même
+  });
   describe("① sans jeton d'utilisateur : la requête ne part pas (401 local PGRST301)", () => {
     for (const [t, schreibt] of TABELLEN) {
       it(t + (schreibt ? " · GET + PATCH" : " · GET"), async () => {
