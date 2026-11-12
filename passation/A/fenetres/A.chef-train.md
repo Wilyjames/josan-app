@@ -1,88 +1,111 @@
-# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 10:05Z
+# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 10:20Z
 
 ## Rôle et fichiers dont je suis le seul auteur
-- Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres, je fais prouver les migrations par A.mig, je donne le GO à A (hash, liste de pose, rouges et porteurs). A seul pose et déploie.
-- Fenêtres (3 au plus, claude-opus-5) :
-  - t34 : session_016ocQJaXNnuj8Ymns78qDrB ;
-  - t35 : session_016ocQJZYE73A2WQ5f32Lnop ;
-  - zero : session_016ocQJcRGEocUcgPGHn1nWu.
-- Seul auteur de : a/train33a-1111 (assemblage 33a), a/express33b-1112 (fusion 33b), a/train34-1112 (par t34), a/zero-rouge-1112 (par zero), ce fichier.
-- Journal local : scratchpad/train33.md (non publié).
+- Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
+- Coordinateur A : session_016ocQJbH7Ku9QmZL6sSaMP1. A.mig : session_016ocQJZK4r6Y2NegHutHNZx.
+- Fenêtres (3 au plus, claude-opus-5 ; create_session : clone_depth 100000, source https://github.com/Wilyjames/josan-app, tags A, campagne-1111, fenetre) :
+  - t34 : session_016ocQJaXNnuj8Ymns78qDrB, assemble a/train34-1112. Fiche A.chef-train.t34.md.
+  - t35 : session_016ocQJZYE73A2WQ5f32Lnop, pré-qualifie le 35 contre a/train34-1112. Fiche A.chef-train.t35.md.
+  - zero : session_016ocQJcRGEocUcgPGHn1nWu, ARCHIVÉE à 10:10Z après son rendu. Fiche A.chef-train.zero.md.
+- Les fenêtres ne poussent RIEN sur coord/*. Elles m'envoient leur état par send_message, et j'écris leurs fiches.
+- Seul auteur de :
+  - a/train33a-1111 ;
+  - a/express33b-1112 ;
+  - a/train34-1112 (par t34) ;
+  - a/zero-rouge-1112 (par zero) ;
+  - ces 4 fiches.
+- Journal local : scratchpad/train33.md. Il n'est pas publié, d'où cette fiche, complète.
+- Bus : node bus.mjs (lire, voir, ack, ecrire), avec --moi A.chef-train. Battement send_later « Bus A.chef-train 10 min », une seule chaîne.
 
 ## FAIT aujourd'hui
 - TRAIN 33a, EN PROD 07:20Z.
-  - Assemblage : a/train33a-1111 @07932fa883. A y a ajouté 2 commits, d'où la prod coord/train-ecrans-5 @bcf6e6d236 (index-CafIKff6).
-  - Wagons fondus : L21 (429600), A7 express, ln-zukunft, ba-01 express2, hotfix-krank-offline, l-refus-7, l-refus-8, l-refus-tank, vt26 + correctif @b71bf28c13, ba-10 + réécriture @0bdfd0bc15, ba-06, ba04-9, ba07-F9, ba01-zeit-offline, css-team, css-planung + correctif @83f8429924, css-ma, u-app3 w7, a7-client, garde navigateur @6dfaaf9adb.
-  - Sortis : css-divers @9e431060ac (142 assets > 140, M3) ; ba-02 ersatz @c7376e1bec (F-BA02-01, M1, remplacé par ersatz2 au 34).
-  - Banc final (banc33a) : 1622 fichiers non navigateur, 14 845 tests, 4 rouges PRÉEXISTANTS (sceaux-morts ②, gs0-d1 ②, heritage ⑤, leser-anker-poser ⑬) ; dokumente-seit = rouge de CHARGE (1/3).
+  - a/train33a-1111 @07932fa883, plus 2 commits d'A : prod coord/train-ecrans-5 @bcf6e6d236.
+  - 4 rouges préexistants : sceaux-morts ②, gs0-d1 ②, heritage ⑤, leser-anker ⑬.
 - EXPRESS 33b, EN PROD 08:05Z.
-  - Hash posé : a/express33b-1112 @ed6b4c7ad0 = prod + a/chef-uniques-ba06b2-1111 @e98729ca0f (puce lohn-vertrag-fehlt-chip, 1 ligne d'App.jsx remplacée). Bundle index-_OnAG91x.
-  - Banc : 1294 lecteurs d'App.jsx + banc du wagon, 13 286 verts, 2 rouges PRÉEXISTANTS (P067-5, p047 ①). Build 135.
-- Inventaire ZÉRO ROUGE n°1 (fenêtre zero) : a/zero-rouge-1112 @7292d84dca (docs/ZERO-ROUGE-1112.md). 3128 fichiers joués sur 7090, 8 rouges, aucun ne vient de l'app.
-- Fenêtre banc33a : archivée.
+  - a/express33b-1112 @ed6b4c7ad0 = prod + a/chef-uniques-ba06b2-1111 @e98729ca0f.
+  - Puis 3 hotfix logo d'A : PROD ACTUELLE coord/train-ecrans-5 @41e9dfc9f7.
+- ZÉRO ROUGE, fini à 10:09Z : a/zero-rouge-1112 @33f0f6ea57 (docs/ZERO-ROUGE-1112.md).
+  - 7279/7280 fichiers, 23 rouges classés, AUCUN n'accuse l'app.
+  - Vague navigateur 165/165 selon la décision (b) d'A : 162 verts, 3 rouges BANC (p047 ①, P027-5, P067-5 ; KommTeam replié depuis le hotfix 11.11).
+  - Les 3 bancs sont demandés à A.u-app1 : …uzq1.
+- TRAIN 34 assemblé jusqu'à a/train34-1112 @8b9df83d49 (voir EN COURS).
+- Arbitrages tranchés aujourd'hui :
+  - doublon de la vague navigateur d'A.u-app3 : STOP envoyé à A.chef-uniques (…097r) ;
+  - T21 @ecc2f8daef : non pris au 34, car a453 couvre T21 ;
+  - T14 au 35 : l'union m2/t14-union-t21-1112 @f678309b6b SEULE ;
+  - T01 au 35 : m1/ba-04-t01-ohne-netz-1112 @8c7bfa246b SEULE (elle contient a628e3dbe5).
 
 ## EN COURS
-- PROD : coord/train-ecrans-5 @41e9dfc9f7 (33b + 3 hotfix logo d'A).
-- t34, sur a/train34-1112. Tête rendue : dce4e2e9b2.
-  - Monté :
-    - wagons 1-11, 33b, prod 41e9dfc9f7, les 28 migrations, acte de registre 78 → 82 ;
-    - manifeste A.mig (6d854f4771) ;
-    - wagons PRÊTS : aus-02-edge, fautes-serveur, T12, T17, 477-73, audit-knopf, congés (7 remplacements), G23, terrain-tausch, T43, perfplan, p070-02, p028/57 ;
-    - CSS M3 : W4b, W7, W5c, W6, css-styles (wortlaut refait) ;
-    - artefacts refaits.
-  - Assets 136/140.
-  - Reste avant le FIGÉ :
-    1. T12 corrigé m2/t12-etat-cible-34-1112 @28c140689f (ETAT-CIBLE 88→106), à fusionner ;
-    2. gate-sweep ERZEUGEN, feu vert donné (liens.mjs rouge sur 2 portes H-MAT-VERLUST) ;
-    3. Postfach @bb1434959b + W9a @fee73911f7 ;
-    4. rouge css-cibles (W7 × css-styles, loi 185) et c-stat-08 hors garde : M3.chef-css tranche avant 10:30Z, sinon revert de css-styles ;
-    5. m02 2/2.
-  - Écart de t34 déclaré à A : c-stat-08 a lancé Chromium hors garde, HTML inline seulement.
-- zero : 3e passe @7a851a5346, puis rendu hors navigateur @70eed32b9d (7114/7114, aucun rouge d'app ; 1 rouge de banc : r1-nachzug ②).
-  - 2e vague NAVIGATEUR (165 bancs) sur @41e9dfc9f7. Les 4 tentatives de 09:25-09:32Z ont été arrêtées par les sondes de fond de Chromium (Google, ~59 lignes, toutes REFUSÉES). Zéro supabase, guetteur IP prod à zéro.
-  - Décision d'A à 09:31Z : option (b). On relance avec le mur, le lanceur-piège, les VITE_* et le jeton retirés, CHROME_PATH=/opt/pw-browsers/chromium.
-  - ARRÊT si une connexion non locale est ACCEPTÉE, ou sur toute tentative vers supabase, josan-cockpit.de, workers.dev ou staging.
-  - Le rendu donne les refus par hôte et la preuve que le guetteur est resté à zéro. Échéance 11:00Z.
-- t35 : mission 35 sur a/train34-1112.
-  - PRÊTS : hasinval @445adf7d46, T38 @05dc5c7180 (union du manifeste), wagon c @838c19044a (PIÈGE : réinsérer VerlustMelden import l.11 + usage l.834), W8-navfaden @f14222bbc0 (assets 136), kennzahlen @76bc1ee8f3.
-  - BLOQUÉ : w460 (audit-schirm 87/86, KraftstoffDossier) → A.chef-uniques.
-  - En cours : migrations en branche 35-7 à 35-14, puis W9 @24c171a1a8, T14-union @f678309b6b, T37b, conf2, T41, u-app3-h, T34+T45 @443ac5906f, off-l-03 (patch part 2 + A.chef-lib part 3).
-  - Mesure de coût de trg_00_pruefer_schreibsperre.
+- TRAIN 34 : NON FIGÉ. Tête a/train34-1112 @8b9df83d49, poussée par t34.
+  - Ordre de montage :
+    1. w1 enveloppe-sondes @67ef97400f ; w2 lauf4-zero @841920dc50 ; w3 l-refus-9b-34 @d74bcfc506 ; w4 ersatz2 @509bbfcd03 ; w5 rot-p047 @4abd4751e5 ; w6 perf-rendu @3747d25894 ; w7 terrain-dokumente @77e718d4b9 ; w8 terrain-tausch @9cbd8d93b5 ;
+    2. 33b ;
+    3. w9 sondes-garde @64ef023690 ; w10 zeitbaenke @2151714c6d ; w11 AD-5 @92e8e9dabf ;
+    4. les 28 migrations de FILE-34 ;
+    5. acte c-eventlog 78 → 82 (808f27b1f8) ;
+    6. prod @41e9dfc9f7 (655f834667) ;
+    7. wagons PRÊTS : aus-02-edge @1cc81247b3, fautes-serveur @0438a1bc81, T12 @fdb80d19f1, T17 @0ca01e469e, 477-73 @0519a771b5, audit-knopf @002af712a6, congés @a299d5c257 + @8d97b615f1, G23 @88297313cf, terrain-tausch @44275816fd, T43 @613989b35f ;
+    8. CSS M3 : W4b @a7835f1d37, W7 @c7d820061b, W5c @ebd05f20e3, W6 @1100f249f4, css-styles @c9409578b2 ;
+    9. artefacts (66ec1e2404) ;
+    10. manifeste A.mig @a453b35036 (6d854f4771) ;
+    11. perfplan @1b620c18a9, p070-02 @0cf2420661, p028/57 @97b3612efe ;
+    12. H-CSS-POSTFACH @bb1434959b + W9a @fee73911f7 ;
+    13. T12 corrigé @28c140689f ;
+    14. gate-sweep ERZEUGEN.
+  - Les 28 migrations, dans l'ordre de pose :
+    - lot D 20261112104000, 104100, 104200 ;
+    - 20261111429000, 429100, 429200, 429300, 429320, 429400, 429410, 429420, 429430 (v2), 429440, 429500, 429520, 429530, 429700, 429810, 429820, 429840, 429850, 429942, 429944, 431000 ;
+    - 20261112402100 (T21), 402110 (T37), 402130 (T44), 418401 (H-MAT-VERLUST).
+    - Le tableau md5 et commit est en préparation par t34 (fiche t34). 16 premiers caractères des md5 connus : 104000 aa7312bd4da6c879, 104100 373aad96b489be7c, 104200 d25ba0e92ae5ad77, 429000 38581123a594d4a0, 429100 3e2c497d8885c67b, 429200 2ff14cec7baace11, 429300 183ba12d4ca3b7ac, 429320 3d397be6462e21f7, 429400 64773159a90c55fc, 429410 6eb045e7602fb102, 429420 678dec44a9692e15, 429430 1b49d9229714f4e6, 429440 763c04b0fb30ded0, 429500 3bdf32687b853267, 429520 4f3071b743d34b84, 429530 064e31ba1ebafc33, 429700 e8cb75735c8a5599, 429942 245fe447d512cdc4, 429944 006942be3d2b231a, 431000 af19927224e1282a, 402100 ca2bcf66d0301347, 402110 92330e42308b7168, 402130 651e05698e15bf1b, 418401 426efbb6edf3ae26. Ceux de 429810, 429820, 429840 et 429850 sont dans le tableau de t34.
+  - État : assets 137/140, wc 22520/21440/1901, sig 0. m02 2/2, t12 6/6, liens.mjs vert, kontrollen ① et leser-anker ⑬ éteints.
+  - SEUL ROUGE OUVERT : css-cibles-app-browser (W7 ↔ css-styles, loi Wortlaut 185 : 44 px au bureau contre un témoin à 34). Plus c-stat-08 de css-styles, qui lance Chromium HORS garde (écart déclaré par t34 et transmis à A).
+    - DEMANDE à M3.chef-css (…8mzp), échéance 10:30Z.
+    - Sans tête corrigée : t34 fait revert -m 1 déclaré du merge de css-styles, et css-styles passe au 35.
+  - Rouges préexistants, à nommer au GO : sceaux-morts ② (→ T49 M1, migration 418500 au 35) ; P027-5 (→ A.u-app1).
+- TRAIN 35 : pré-qualification par t35 (détail dans la fiche t35).
+- Passation : cette fiche + t34 + t35 + zero, à jour avant 10:45Z (ordre du propriétaire, 10:12Z).
 
 ## À FAIRE ensuite
-1. FIGER le 34, après vérification que la prod est ancêtre (merge-base --is-ancestor).
-2. Envoyer à A.mig la tête figée + le tableau « migration | md5 | commit », pour la pose et la relecture finales.
-3. Suite entière une fois sur la tête figée.
-4. GO à A : tête, 28 migrations en ordre avec md5, rouges préexistants nommés (sceaux-morts ② → T49 M1 ; P027-5 → A.u-app1).
-5. Train 35 (liste dans train33.md) :
-   - migrations : 429900/940/941/950/960, T14 431130 + 431170, T06 418450, T01 418460 + ohne-netz, T20 402120, b1 ⑥ 431160, conf2 418430 (m1/ba-02-conf2-double-1112 @45578705b4), T41 402150 (a/t41-1112), SMART 420100-420500 + 429930 ;
-   - wagons :
-     - SMART35 : m2/smart-union-1112 FINALE à venir ; NE PAS prendre @229e6bcf69 ni @58aefefe29 ;
-     - hasinval @445adf7d46 ;
-     - wagon c @838c19044a ;
-     - W8-navfaden, kennzahlen, w460, T38 ;
-     - u-app3-h @f5705af256 + g @797de48837 ;
-     - perf-double : BLOQUÉ, patch non posé ;
-   - zéro rouge : r1-nachzug, ZEITBAENKE ×7, dokumente-je-tuer (A.chef-lib) ;
-   - liste figée de l'enveloppe → 119 ;
-   - T50 (regex IDIOM) ;
-   - harnais navigateur : sondes de fond Chromium.
+1. 10:30Z : décision css. Soit les têtes M3 (re-qualifier : banc css-cibles, c-stat-08 sous la garde, assets ≤140), soit l'ordre de revert à t34.
+2. t34 : refabrication FINALE des 4 artefacts (kontrollen, liens, wortlaut, leser-anker-poser), echtzeit-karte « aktuell », puis vérifier merge-base --is-ancestor 41e9dfc9f7 sur la tête.
+3. FIGER le 34. Envoyer à A.mig la tête figée et le tableau « migration | md5 | commit » des 28, pour la relecture finale.
+4. Suite entière une fois sur la tête figée : non navigateur et lecteurs ; navigateur seulement sous la garde, le lanceur-piège de M2 et CHROME_PATH=/opt/pw-browsers/chromium.
+5. GO à A : tête, 28 migrations dans l'ordre avec leurs md5, acte c-eventlog 82, rouges préexistants et leurs porteurs. A pose (staging puis prod) et déploie.
+6. Train 35 : monter à partir de la tête figée du 34, liste dans la fiche t35.
 
 ## J'ATTENDS
-- t34 : fin du montage.
-- t35 : 2 derniers wagons.
-- zero : 11:00Z.
+- M3.chef-css : têtes corrigées css-styles/W7 + c-stat-08 sous la garde, avant 10:30Z (…8mzp).
+- t34 : tableau des 28 migrations, puis artefacts finaux.
+- t35 : son état pour sa fiche (10:28Z), puis bancs des migrations du 35.
+- A.mig : OUI ou NON pour 429860 (…2xvd) ; relecture de 431130 v2.
+- M2.t-urgent : 431130 v2, filet étendu à la marque 431170 + banc dans l'ordre inverse (…k7kv).
+- M1.ba-02 : conf2 418430 corrigée pour R2 (copie de procuration sur une autre Schicht) + banc rouge→vert (…xlit). Décision d'A : BLOQUANT avant le montage.
+- A.chef-uniques : w460 (audit-schirm 87/86, KraftstoffDossier dans VIDE_PAR_DESSEIN, avec sa raison) (…w422) ; doublon navigateur arrêté ? (…097r).
+- A.chef-lib : ZEITBAENKE ×7 + r35 + schreibmatrix, r1-nachzug ② (patch u-app3), dokumente-je-tuer, perf-double, off-l-03 part 3 (…s8z4, …nsod).
+- A.u-app1 : p047 ①, P027-5, P067-5 (…uzq1).
+- M2 : tête FINALE m2/smart-union-1112.
 
 ## Pièges connus
-- Hors du 34 : 429880 (G38, décision du propriétaire) ; 429430 tant qu'elle n'est pas corrigée ; 418400 (NON, doublon de 429420) ; 4299x0 non relues ; lot D.
-- Les bancs figent des numéros de ligne (lv-lose-cockpit, ANKER-LECTEUR-KONTROLLE-TABLE, drehbuch kontrolle) : une ligne insérée les casse. Refabriquer par INSTRUMENT, jamais à la main.
-- Une passe « non navigateur » ne suffit pas : jouer les LECTEURS (grep du nom de fichier). 2 bancs vite.config ont été manqués dans la 33a ; F-BA02-01 vit sous l-refus-7.
-- Depuis l'enveloppe (wagon 1 du 34), un vite build sans VITE_SUPABASE_* est REFUSÉ : donner des adresses factices 127.0.0.1:9 au comptage d'assets.
-- Chemins réels : src/legacy/App.jsx, src/styles.js, src/lib/roles.js.
-- MAX_ASSETS 140 : compter avec 999 temporairement dans public/sw.js, puis git checkout public/sw.js.
-- T21 @ecc2f8daef (m02) : seulement si m02 est encore rouge après la fusion de a453 (doublon sinon).
-- Bus : pousser par git push origin HEAD:coord/bus-1111 après pull --rebase (course fréquente, réessayer).
+- La liste du 34 est CLOSE : tout nouveau wagon va au 35.
+- Les bancs figent des numéros de ligne (lv-lose-cockpit, ANKER-LECTEUR-KONTROLLE-TABLE, drehbuch kontrolle). Refabriquer par INSTRUMENT (kontrollen.mjs, liens.mjs, wortlaut-abdeckung.mjs, echtzeit-karte.mjs, leser-anker-poser.mjs ; gate-sweep par ERZEUGEN=1 npx vitest run src/__tests__/gate-sweep.test.js), jamais à la main.
+- Toujours jouer les LECTEURS : grep -rl du nom de fichier dans src et scripts, --include=*.test.*.
+- Depuis l'enveloppe, vite build exige des VITE_SUPABASE_* factices (http://127.0.0.1:9). Assets : MAX_ASSETS 999 temporairement dans public/sw.js, build, ls assets | wc -l, puis git checkout public/sw.js.
+- Chromium, même celui de Playwright, appelle Google au démarrage. Un banc navigateur ne tourne QUE sous la garde + le lanceur-piège de M2 + CHROME_PATH=/opt/pw-browsers/chromium, avec arrêt si une connexion non locale est ACCEPTÉE. Les fanions de silence posés à la main aggravent (0 → 13).
+- manifest-abweichungen.json : le conflit revient à chaque wagon à migration. Résolution par l'UNION des clés, en refermant le tableau, déclarée.
+- Wagon c du 35 : la fusion de MaterialVerfolgung.jsx PERD l'import de VerlustMelden sans conflit (l.11). Prendre le fichier du wagon et réinsérer l'import l.11 et l'usage l.834.
+- Messages croisés : les fenêtres reçoivent parfois mes messages en retard. Vérifier sur origin (merge-base) avant de croire un « j'attends ».
+- Branches de profils M2 : UNIQUEMENT les -1112, jamais les -1111 (signées).
+- Bus : git push origin HEAD:coord/bus-1111 après pull --rebase. « cannot lock ref » = course, réessayer.
+- Chemins : src/legacy/App.jsx, src/styles.js, src/lib/roles.js.
 
 ## Règles
-Je confirme : 0 signature dans mes commits ; 0 insertion dans App/styles/roles ; 0 navigateur hors garde ; 0 secret ; aucun geste staging/prod.
-Écart déclaré : à 06:47Z, j'ai lancé une fois la sentinelle de la garde (Chromium, env -u, arbre avec la garde). Déclaré à A, qui a répondu : pas une faute.
+- AUCUN geste staging ou prod (push du train vers coord/train-*, deploy, migrations, edge, interrupteurs) : A seul.
+- Jamais de DELETE. Pas de PR, pas de stash, pas de force-push, pas de main.
+- 0 signature (Co-Authored-By, claude-session) et 0 identifiant de modèle dans les commits.
+- App.jsx 22520, styles.js 21440, roles.js 1901 : remplacement seulement.
+- Zéro rouge : aucun skip, aucun .todo, aucune borne montée, aucun délai allongé. Un banc .rouge n'entre jamais dans un train.
+- Jamais d'édition à la main de BEWEIS, drehbuch, JOURS-BANC, JOUBAR, ORAKEL-*.json, WELT-DUMP.json, ni d'une migration posée. 030100 reste hors prod.
+- Navigateur : (a) @6dfaaf9adb ancêtre, (b) vitest seulement, (c) env -u des VITE_SUPABASE_* et de SUPABASE_ACCESS_TOKEN, plus le lanceur-piège. Jamais de vite preview d'un dist.
+- Économie : 3 fenêtres au plus ; une fenêtre qui a rendu est archivée.
+- Je confirme : 0 signature, 0 insertion dans App/styles/roles, 0 secret, aucun geste staging/prod.
+- Écart déclaré : 06:47Z, une sentinelle de la garde lancée par moi, jugée « pas une faute » par A.
