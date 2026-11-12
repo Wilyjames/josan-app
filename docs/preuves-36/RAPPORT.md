@@ -26,3 +26,11 @@ Cause du rouge oeil-sol-propre : le banc lance `npm run build` ; vite.config ref
 Cause sticky et ma : M3_MID (slug du harnais MA de la démo) n'est pas fourni par la consigne ; maMid() lève. Demandé à M3.css-finir (…mes6), sans écrire la valeur sur le bus.
 rechte-rt : preuve navigateur « reconnexion pendant removeChannel » ABSENTE (aucun fichier), déclarée (décision M2).
 W1 vitesse (M3.vitesse) : outil bank.mjs introuvable, hors vitest ; enveloppe demandée (…fnyn).
+
+## Complément 22:30Z — 9 bancs d'audit-lib (rejoués SOUS le piège), 35 @05903c7a7c
+| banc | résultat | N | R |
+|---|---|---|---|
+| k4-chunk-plan, lauf4/ecran-p5, parcours-075/antraege-qm-browser, p024-material-zwei-fenster, rev-dispoteam p057-lohn-kommunikation, p067-gf-team-browser, agenten-11-09-rezepte, v10.be-monat-schirm-verloren | VERT (119 tests) | 0 | 0 |
+| preuves-1111/p057-lohn-kommunikation | ROUGE | 0 | 0 |
+
+Cause p057 (preuves-1111) : son aide p057-_welt.mjs:19 lance `npx vite build` (npx interdit) ; le build échoue (marqueur __MA_VORRAT__ absent de sw.js). Déclaré à M2 ; plus relancé. Destinataire du rendu : M2.chef-36 (nouvel horaire M2).
