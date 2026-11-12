@@ -23,6 +23,12 @@
 //  D · « Wochenplan bestätigen », puis seulement l'update
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées (2026–2028) ;
+//  sans horloge tenue il rougit au rejeu daté (29.02.2028, 00:30 Berlin l'été). Mêmes assertions, à date fixe.
+//  Horloge qui AVANCE (shouldAdvanceTime) : le banc compare deux horodatages séparés de 5 ms.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"], shouldAdvanceTime: true, advanceTimeDelta: 1 });
+apresTout(() => { viHorloge.useRealTimers(); });
 import { readFileSync } from "node:fs";
 import { weltFuerMa, zelleSichtbar, zelleBestaetigbar, schichtFreigegeben, planSendenLage } from "../planSenden.js";
 import { wKey, faelligeVon, offeneVon } from "../../bestaetigung/logic.js";
