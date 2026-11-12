@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-12.11 08:47Z — prod ed6b4c7ad0 (EXPRESS 33b, deltas ciblés DELTA-33b.md et DELTA-33b-temoins.md ; dernier large : DELTA-33a.md, b33a_ok.txt, res33a.tsv) : 411 PROUVÉES / 0 ROUVERTE / 37 pas dans ce train / 17 non tranchables / 79 ouvertes (dont PRÊTE-AUS) / 12 décisions = 556. État : scratchpad/etat33a.json. NAVIGATEUR seulement : arbre avec 6dfaaf9adb + vitest + env -u VITE_SUPABASE_* + CHROME_PATH headless-shell + lanceur-piège N = 0, un banc à la fois, dist effacé. Commits : M2 <m2@bus>.
+12.11 09:15Z — prod 0ff68935e1 (HOTFIX LOGO 33c, DELTA-33c.md ; avant : DELTA-33b.md, DELTA-33b-temoins.md ; dernier large : DELTA-33a.md, b33a_ok.txt, res33a.tsv) : 411 PROUVÉES / 0 ROUVERTE / 37 pas dans ce train / 17 non tranchables / 79 ouvertes (dont PRÊTE-AUS) / 12 décisions = 556. État : scratchpad/etat33a.json. NAVIGATEUR seulement : arbre avec 6dfaaf9adb + vitest + env -u VITE_SUPABASE_* + CHROME_PATH headless-shell + lanceur-piège N = 0, un banc à la fois, dist effacé. Commits : M2 <m2@bus>.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -393,3 +393,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - p057 4/4 et p028 3/4, N = 0. P057-1/2/4/5 et P028-2 PROUVÉES. P028-1 (précondition) à fautes-app (DELTA-33b-temoins.md).
 - Compte : 411 / 0 / 37 / 17 / 79 / 12 = 556.
 - 08:47Z · P028-1 : précondition réécrite (déclarée, M2 08:43Z, preuve AuftragKarte.jsx:80), p028 4/4 @a1ccce1508, N = 0. Compte inchangé : 411 / 0 / 37 / 17 / 79 / 12 = 556.
+
+## HOTFIX LOGO 33c EN PROD (0ff68935e1)
+- Images de public/ et sw.js (badge). 38 bancs ciblés sans navigateur : 474/474, 0 changement (DELTA-33c.md).
+- Compte inchangé : 411 / 0 / 37 / 17 / 79 / 12 = 556.
