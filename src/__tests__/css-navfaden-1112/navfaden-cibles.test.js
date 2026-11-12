@@ -91,7 +91,10 @@ function messen(klassen) {
     }
   }
   const faden = document.querySelector(".nav-faden");
-  return { teile: out, fadenHoehe: faden ? +faden.getBoundingClientRect().height.toFixed(1) : 0 };
+  return { teile: out, fadenHoehe: faden ? +faden.getBoundingClientRect().height.toFixed(1) : 0,
+    // marqueur posé par navFadenCibles.css : s'il manque, la feuille n'est pas là
+    // et un VERT serait un vert à vide.
+    marqueur: faden ? getComputedStyle(faden).getPropertyValue("--w8-navfaden").trim() : "" };
 }
 
 describe("W8-navfaden — le fil d'Ariane offre une vraie cible", () => {
@@ -106,6 +109,17 @@ describe("W8-navfaden — le fil d'Ariane offre une vraie cible", () => {
           await page.setViewportSize({ width: breite, height: breite < 500 ? 780 : 900 });
           await page.waitForTimeout(500);
           const m = await page.evaluate(messen, KLASSEN);
+          // GARDE ANTI-VERT-VIDE : sans la feuille, ou sans fil à l'écran, le reste
+          // de l'essai ne prouverait rien. On échoue là, pas en silence.
+          expect(m.marqueur, `${regime}/${theme}/${breite}px · navFadenCibles.css absente de .nav-faden`).toBe("1");
+          expect(m.teile.length, `${regime}/${theme}/${breite}px · aucune cible mesurée`).toBeGreaterThan(0);
+          const vues = new Set(m.teile.map((t) => t.k));
+          for (const k of ["nav-faden-stern", "nav-faden-link"]) {
+            expect(vues.has(k), `${regime}/${theme}/${breite}px · .${k} introuvable`).toBe(true);
+          }
+          // le morceau de fil est replié sous 640 px (nav-faden-liste:display:none) ;
+          // au-dessus, son absence est un défaut de banc, pas une mise en page.
+          if (breite >= 768) expect(vues.has("nav-faden-teil"), `${regime}/${theme}/${breite}px · .nav-faden-teil introuvable`).toBe(true);
           for (const t of m.teile) {
             messungen.push({ regime, theme, breite, ...t, fadenHoehe: m.fadenHoehe });
             if (t.h < soll || t.w < soll) zuKlein.push(`${regime}/${theme}/${breite}px · .${t.k} « ${t.text} » ${t.w}×${t.h}`);

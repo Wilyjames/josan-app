@@ -31,6 +31,12 @@
    Aucune taille n'est obtenue par la police. Aucun :has. Aucun !important.
    ============================================================ */
 
+/* ⓪ MARQUEUR — le banc exige ce jeton sur .nav-faden. Une feuille absente, non
+      importée ou non transformée rendrait le banc VERT À VIDE (il ne mesurerait
+      rien et ne trouverait donc rien de trop petit) : avec le marqueur, elle le
+      rend ROUGE. Piège relevé par le hotfix Postfach. Aucun effet visuel. */
+.nav-faden { --w8-navfaden: 1; }
+
 /* ① 821–1299 px · le morceau de fil et « Link kopieren » n'ont aucun plancher. */
 @media (pointer: fine) and (min-width: 821px) and (max-width: 1299.98px) {
   .shell .main .nav-faden button.nav-faden-teil,
