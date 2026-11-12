@@ -31,7 +31,7 @@
 //  le constat vient du magasin qu'on lui passe, et de lui seul. Sans cela, la
 //  pureté serait une façade et le banc mesurerait un décor.
 // ============================================================
-import { clean, namensSchluessel } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
+import { clean, namensSchluessel, gleicherName } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { schalterAn as zbSchalterAn } from "../../data/backendFlag.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dwKey, dsKey } from "../durchfuehrung/logic.js";
 import { wKey, sKey } from "../bestaetigung/logic.js";
@@ -193,7 +193,7 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
   //    `planNetto` (son `plan`) voyagent avec, pour que le miroir puisse
   //    reposer la case SANS rien perdre : ce sont eux que `istEinsatz`
   //    (lib/lohn.js l. 586) relit pour décider si la paie prend le réel.
-  zb.ist = istBrancheVon(I[k]);
+  zb.ist = istGehoertZu(I[k], e) ? istBrancheVon(I[k]) : null;   // L25 (AUS : toujours vrai)
 
   // ⑤ LE CONSTAT — `state:durchfuehrung`, la seule des quatre clés qui ait
   //    sa propre forme (`dwKey` → `schichten[dsKey]`).
@@ -495,4 +495,21 @@ export function zeitbefundFinden(liste, { sid = "", tag = "", person = null } = 
   const id = zeitbefundId({ sid, tag, person });
   if (!id) return null;
   return (liste || []).find((z) => z && z.id === id) || null;
+}
+// ============================================================
+//  12.11.2026 · M1.ba-03b · L25 (audit M2 docs/AUDIT-1111/lohn.md, MAJEURE ; ancien BUGS-947 L16 A.2/LL480 = S6) —
+//  interrupteur AUS `zeitbefund:ist_folgt_person`. Le relevé Ist est rangé sous l'id POSITIONNEL de la case
+//  (lib/woche.js:827) : une case réattribuée rendait le relevé de l'ancien occupant au nouveau (payé 660 min au lieu
+//  de 480). AN : un relevé qui porte un maId/name (saveIst les écrit) n'est rendu qu'à cette personne ; un relevé
+//  sans nom (ancien) reste lu comme avant. Patch d'A.l-audit-lohn (docs/AUDIT-1111/a-l-audit-lohn-L25-zeitbefund.patch
+//  sur a/l-audit-lohn-1111), posé ici derrière l'interrupteur. Fiche docs/schalter/zeitbefund-ba03-l25.md.
+// ============================================================
+export const IST_FOLGT_PERSON_SCHALTER = "zeitbefund:ist_folgt_person";
+const istFolgtPersonAn = () => { try { return zbSchalterAn(IST_FOLGT_PERSON_SCHALTER) === true; } catch { return false; } };
+export function istGehoertZu(roh, e) {
+  if (!istFolgtPersonAn()) return true;
+  if (!roh || typeof roh !== "object" || !e) return true;
+  if (roh.maId != null && roh.maId !== "" && e.maId != null && e.maId !== "") return String(roh.maId) === String(e.maId);
+  if (clean(roh.name)) return gleicherName(roh.name, e.name);
+  return true;
 }
