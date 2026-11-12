@@ -39,6 +39,7 @@ describe.sequential("dispo-l — sondes navigateur (vitest + garde)", () => {
       finally { log.mockRestore(); }
       const json = lignes.filter((l) => l.startsWith("{")).pop() || lignes.slice(-1)[0] || "";
       console.info(`${f} : code ${r.code} ; ${json.slice(0, 240)}`);
+      if (process.env.SONDES_VERDICTS) fs.appendFileSync(process.env.SONDES_VERDICTS, `${f} : code ${r.code} ; ${json.slice(0, 240).replace(/\n/g, " ")}\n`);   // vitest 4 tait la console des tests verts
       expect(r.code, `${f} (code ${r.code}, 2 = banc cassé) ${json.slice(0, 400)}`).toBe(0);
     }, 900_000);
   }
