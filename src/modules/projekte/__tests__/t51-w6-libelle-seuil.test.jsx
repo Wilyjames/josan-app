@@ -12,7 +12,9 @@ const los = { id: "los_M-1", projektNr: "M-1", titel: "Los 1 (erfunden)", positi
   abrufe: [{ ln: "LN 1", rechnungNr: "R-1", mengen: { "01.01.0010": 72 } }], rechnungsSchluessel: [] };
 const daten = { reg: [{ nr: "R-1", anr: "M-1", netto: 720 }], zuordnung: { k: { nr: "R-1", bestaetigt: true } }, nachtraege: [] };
 const projekt = (tracker) => ({ id: "p", titel: "Projekt (erfunden)", lose: [los], ...(tracker ? { tracker } : {}) });
-const rendre = (p) => { queryClient.setQueryData(["projekte", "lv-rechnungen"], daten); return renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={p} darf darfNachtrag /></QueryClientProvider>); };
+const rendre = (p, reiter) => { queryClient.setQueryData(["projekte", "lv-rechnungen"], daten); return renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={p} darf darfNachtrag {...(reiter ? { reiterStart: reiter } : {})} /></QueryClientProvider>); };
+// W2b : sous AN, l'écran a des onglets ; on rend chacun (le défaut est le Cockpit).
+const alleReiter = (p) => ["cockpit", "lose", "parameter", "lv"].map((r) => rendre(p, r)).join("\n");
 beforeEach(() => { flag.an = false; queryClient.clear(); });
 
 describe("① les cloches LV", () => {
@@ -38,7 +40,7 @@ describe("② l'écran LV & Lose", () => {
   });
   it("AN + seuil 30 % : « 30 % » partout, aucun « 25 % » ; Parameter et LV montés", () => {
     flag.an = true;
-    const html = rendre(projekt({ alarm: 0.3 }));
+    const html = alleReiter(projekt({ alarm: 0.3 }));
     expect(html).toContain('data-testid="tracker-parameter"');
     expect(html).toContain('data-testid="tracker-lv"');
     expect(html).toContain("Rest ≤ 30 % der Gesamtmenge");
@@ -48,7 +50,7 @@ describe("② l'écran LV & Lose", () => {
   it("AN sans tracker : libellés « 25 % » comme aujourd'hui (le seuil par défaut)", () => {
     flag.an = true;
     queryClient.setQueryData(["projekte", "lv-rechnungen"], daten);
-    const html = rendre({ ...projekt(), lose: [{ ...los, abrufe: [{ ...los.abrufe[0], mengen: { "01.01.0010": 80 } }] }] });
+    const html = rendre({ ...projekt(), lose: [{ ...los, abrufe: [{ ...los.abrufe[0], mengen: { "01.01.0010": 80 } }] }] }, "lose");
     expect(html).toContain("Rest ≤ 25 % der Gesamtmenge");
   });
 });
