@@ -402,3 +402,6 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-refus demo-welt-netz ① a/l-refus-tank-1111 @d7b8830fde VÉRIFIÉ (rouge 1 sur la prod, vert 10/10 sur la branche, fix-tank 92/92). Jeton de chef-lib (porteur absent). Relayé à A et chef-train.
 - l-refus ARCHIVÉE (plus de tâche ; G13 sur a/l-refus-g13-1111 @6d919c9e43 attend A).
 - l-audit-mix @ef107eff15 : série large seule relancée à 00:35 (120 min max) ; RENDU final attendu. Seule fenêtre vivante.
+
+## 01:18Z
+- Bus calme. Prod @d191601795 inchangée. l-audit-mix @ef107eff15, série large en cours. Rien de A.
