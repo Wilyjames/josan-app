@@ -207,6 +207,7 @@ export async function bancStarten({ rtt = Number(arg("rtt", 250)), bw = Number(a
   async function kontext({ breite, hoehe, cpu = 1, telefon = false }) {
     const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe }, ...(telefon ? { isMobile: true, hasTouch: true } : {}),
       serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
+      await ctx.routeWebSocket((u) => !/^wss?:\/\/(127\.0\.0\.1|localhost)([:\/]|$)/.test(String(u)), (ws) => { console.error("WS hors 127 refusé : " + new URL(String(ws.url())).host); ws.close(); }); // garde réseau (alerte A …mr93)
     const page = await ctx.newPage();
     const fremd = []; const fehler = [];
     page.on("request", (r) => { const h = (() => { try { return new URL(r.url()).hostname; } catch { return ""; } })(); if (h && h !== APP_HOST && h !== API_HOST && !/^(data|blob|about):/.test(r.url())) fremd.push(r.url().slice(0, 120)); });
