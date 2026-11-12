@@ -33,3 +33,13 @@ Feu vert d'A : …okl6. Aucune migration.
 
 ## POINT D'ARRÊT
 W3 codé, bancs verts, commité et poussé. Reste : la FAUTE à A.chef-lib (envoyée sur le bus), puis la saisie de la Menge genehmigt à l'écran (un petit wagon, une fois la commande prête).
+
+## CORRECTIF · règle des fichiers T51 (M1, 12.11 10:35Z)
+- `tracker.js` est devenu `trackerStatus.js` (git mv), avec les imports mis à jour. `tracker.js` reste celui de ba-14 (identique à m1/t51-w2calc-1112).
+- J'ai fusionné m1/t51-w2-1112 (W2, W6, w2calc), puis m1/t51-w1-1112. La fiche de l'interrupteur porte maintenant les sections W1 et W3.
+- ProjekteBereich.jsx : W1 importe déjà `NACHTRAG_TRACKER_SCHALTER` (l.25, depuis einsatzProjekt.js). J'ai retiré mon import de la l.36 (déclaration en double). Le banc vérifie qu'il n'y a qu'un import et que la clé est la même que celle de W1.
+- Bancs W1, W2calc, W6 et W3 : 15 fichiers, 167/167 verts.
+- Voisins sous le piège : 241 fichiers, 3622 verts, 3 rouges, tentatives sortantes 0. Aucun de ces rouges n'est de W3 :
+  - `lauf4/sceaux-morts ②` : rouge de la prod ;
+  - `audit-schirm-rendu ⑨` : hérité de W1, rouge sur m1/t51-w1-1112 seule (EinsatzProjektChip et ProjektFacette rendent `null` hors ligne) ;
+  - `lauf4/leser-anker-poser ⑬` : hérité, rouge sur m1/t51-w1-1112 et sur m1/t51-w2-1112 seules (le compte des data-anker a bougé, l'artefact n'a pas été régénéré).

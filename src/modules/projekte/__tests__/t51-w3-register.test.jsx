@@ -23,7 +23,7 @@ describe("T51 W3 · TrackerRegister", () => {
     const src = readFileSync(new URL("../components/ProjekteBereich.jsx", import.meta.url), "utf8");
     expect(src.match(/<TrackerRegister /g)).toHaveLength(1);
     expect(src).toMatch(/\{schalterAn\(NACHTRAG_TRACKER_SCHALTER\) && <TrackerRegister projekt=\{projekt\} nachtraege=\{projektNachtraege\} \/>\}\{\/\*[^*]*\*\/\}<div className="kf-liste">/);
-    expect(src, "la clé de l'interrupteur vient de trackerStatus.js").toMatch(/import \{ NACHTRAG_TRACKER_SCHALTER \} from "\.\.\/trackerStatus\.js";/);
+    expect((src.match(/import \{[^}]*\bNACHTRAG_TRACKER_SCHALTER\b/g) || []).length, "la clé de l'interrupteur est importée une seule fois (celle de W1)").toBe(1);
     expect(src, "les cartes et leurs gestes restent").toMatch(/data-anker="projekte\.nachtrag-status" data-wert=\{s\}/);
   });
   it("① AUS : sans `mengeGenehmigt`, le LV compte exactement l'ancienne règle (Menge demandée)", () => {

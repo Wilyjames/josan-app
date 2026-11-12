@@ -5,6 +5,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { NACHTRAG_STATUS_WORT, NACHTRAG_UEBERGANG } from "../nachtrag.js";
+import { NACHTRAG_TRACKER_SCHALTER as W1_SCHALTER } from "../einsatzProjekt.js";
 import { TRACKER_STATUS_AUS_APP, TRACKER_WOERTER, trackerStatus, appStatusWort, NACHTRAG_TRACKER_SCHALTER } from "../trackerStatus.js";
 
 const QUELLE = readFileSync(new URL("../trackerStatus.js", import.meta.url), "utf8");
@@ -43,5 +44,6 @@ describe("T51 W3 · statuts app → mots du tableur", () => {
   });
   it("l'interrupteur est celui du Tracker (W1)", () => {
     expect(NACHTRAG_TRACKER_SCHALTER).toBe("projekte:nachtrag_tracker");
+    expect(NACHTRAG_TRACKER_SCHALTER, "la même clé que W1").toBe(W1_SCHALTER);
   });
 });
