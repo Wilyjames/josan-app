@@ -33,6 +33,10 @@ const FAMILLES = [
   { n: 5, profil: "Administrator", vue: "ln", onglet: "Rechnungen", sel: ".kpi-row > .kv",                 seuil: 3,   audit: "2,5:1",  nom: "chiffre de tuile" },
   { n: 6, profil: "Administrator", vue: "konto", modale: "Passwort", sel: ".modal-h > .antrag-ic",         seuil: 4.5, audit: "2,36:1", nom: "pastille d'icône de modale" },
   { n: 7, profil: "Administrator", vue: "ln", onglet: "Postfach",   sel: ".lnp-zahlen > .lnp-zahl, .lnp-zahl > b", seuil: 4.5, audit: "1,1:1", nom: "chiffres du postfach LN" },
+  // Famille 8 : PAS dans la liste de chef-css. `.lnwb` (styles.js:11634) portait la
+  // MÊME déclaration que `.lnp` — fond clair figé, sans variante sombre. Plutôt que
+  // de repeindre un écran sur une ressemblance, on le mesure.
+  { n: 8, profil: "Administrator", vue: "ln", onglet: "LNW-Vorbereitung", sel: ".lnwb b, .lnwb span, .lnwb td", seuil: 4.5, audit: "non audité", nom: "préparation LNW (trouvée par ressemblance)" },
 ];
 
 function messen([sel, seuil]) {
@@ -70,15 +74,28 @@ async function allerA(page, f, basis) {
   const ok = await page.evaluate((v) => { const b = document.querySelector(`.side [data-view="${v}"]`); if (!b) return false; b.click(); return true; }, f.vue);
   if (!ok) return `vue ${f.vue} absente du menu`;
   await page.waitForTimeout(1400);
+  // Chercher « le bouton qui contient ce mot » dans TOUT le document attrape le
+  // MENU LATÉRAL, dont les entrées portent de longs libellés : c'est ce qui avait
+  // fait croire que les familles 4 et 6 n'existaient pas. On ne cherche que dans
+  // le contenu, et on préfère le libellé le plus court — un onglet est court.
+  const dansContenu = (mot) => {
+    const zone = document.querySelector(".shell .content") || document.querySelector("main") || document.body;
+    const cands = [...zone.querySelectorAll("button,[role=tab],a")]
+      .filter((x) => !x.closest(".side") && (x.textContent || "").includes(mot))
+      .sort((a, b) => (a.textContent || "").length - (b.textContent || "").length);
+    if (!cands.length) return null;
+    cands[0].click();
+    return (cands[0].textContent || "").trim().slice(0, 40);
+  };
   if (f.onglet) {
-    const vu = await page.evaluate((o) => { const b = [...document.querySelectorAll("button,[role=tab]")].find((x) => (x.textContent || "").includes(o)); if (!b) return false; b.click(); return true; }, f.onglet);
-    if (!vu) return `onglet ${f.onglet} introuvable`;
-    await page.waitForTimeout(1200);
+    const vu = await page.evaluate(dansContenu, f.onglet);
+    if (!vu) return `onglet ${f.onglet} introuvable dans le contenu`;
+    await page.waitForTimeout(1300);
   }
   if (f.modale) {
-    const vu = await page.evaluate((m) => { const b = [...document.querySelectorAll("button,a")].find((x) => (x.textContent || "").includes(m)); if (!b) return false; b.click(); return true; }, f.modale);
-    if (!vu) return `de quoi ouvrir « ${f.modale} » introuvable`;
-    await page.waitForTimeout(1200);
+    const vu = await page.evaluate(dansContenu, f.modale);
+    if (!vu) return `de quoi ouvrir « ${f.modale} » introuvable dans le contenu`;
+    await page.waitForTimeout(1300);
   }
   return null;
 }
