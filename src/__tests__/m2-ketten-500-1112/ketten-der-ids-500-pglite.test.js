@@ -6,6 +6,7 @@
 //  500 seulement pour les classes 25, 40, 55, 57 (statement_timeout 57014, lock 55P03), XX, P0002-4.
 //  ① Les entrées limites (ids null/vides/inconnus, valeur non-tableau, JSON cassé, dates folles
 //    dans plan:week et zeitraum, MA sans profil, sans claims) : AUCUNE ne donne une classe « 500 ».
+//  ③ LE COÛT selon la taille de state:dokumente et le chemin pris (têtes ou blob entier) — mesuré.
 //  ② LE COÛT pour une session MA : chaque appel relit et parse TOUTES les semaines plan:week:*
 //    (dokumente_ma_wurzeln → dokumente_ma_kaesten), quel que soit p_ids — mesuré, pas épinglé.
 //  DONNÉES INVENTÉES. Banc de lecture : ne corrige rien.
@@ -70,4 +71,21 @@ describe("dokumente_ketten_der_ids · le 500 isolé du 12.11 15:51:04Z", () => {
     notiz("MS PAR APPEL (MA) selon le nombre de semaines " + JSON.stringify(zeiten));
     expect(zeiten[200]).toBeGreaterThan(zeiten[0]);   // le coût croît avec les semaines (le chemin MA les lit toutes)
   }, 240000);
+  it("③ le coût d'une session MA suit la taille de state:dokumente, et le chemin pris (têtes ou blob entier) — mesuré", async () => {
+    const dok = (i) => ({ id: "d" + i, wurzel: "d" + i, version: 1, vorlage: "ln", zustand: "gesendet", baustelle: "Mo|" + (i % 9),
+      unterschriften: [{ maId: "m-" + (i % 30), name: "Person " + (i % 30), bild: "x".repeat(2000) }], felder: { text: "y".repeat(1000) } });
+    const mesure = async () => { const t = performance.now(); for (let i = 0; i < 3; i++) await ruf("ma", ["d1"]); return Math.round((performance.now() - t) / 3); };
+    const out = {};
+    for (const n of [10, 500, 2000]) {
+      const liste = [...DOKS, ...Array.from({ length: n }, (_, i) => dok(i))];
+      await q("update public.app_state set value = $1 where key = $2", [JSON.stringify(liste), K]);
+      const [st] = await q(`select a.version, octet_length(a.value) l,
+          public.dokumente_kopf_je_fiche($1, a.version, a.updated_at, octet_length(a.value)) kopf,
+          exists (select 1 from public.dokumente_zeilen_stand z where z.key = $1 and z.version = a.version) zeilen
+        from public.app_state a where a.key = $1`, [K]);
+      out[n] = { ko: Math.round(st.l / 1024), kopf: st.kopf, zeilen: st.zeilen, ms: await mesure() };
+    }
+    notiz("COUT MA selon state:dokumente " + JSON.stringify(out));
+    expect(out[2000].ms).toBeGreaterThan(out[10].ms);
+  }, 600000);
 });
