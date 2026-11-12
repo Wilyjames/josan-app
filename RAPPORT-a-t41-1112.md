@@ -17,6 +17,7 @@ Base : prod 33a @bcf6e6d236. Interrupteur `read_from["ln:signatur_konto"] = "an"
 - `src/__tests__/t41/ln-signatur-konto-pglite.test.js` 4/4 vert ; sans la migration : 1 rouge (homonyme accepté par le serveur).
 - AUS identique : banc ③ (client et serveur).
 - Voisins (vitest seul, env -u VITE_SUPABASE_*, liste explicite sans *-browser ni parcours-*) : 277 fichiers (lecteurs de unterschrift/objekt/kundenmodus/ablage, dokument_setzen, state:dokumente) → 274 verts, 3 rouges : lotb-wachen-probe + lotb-nachzug (parité de la Probe : corrigé par la migration, verts rejoués), lotb-kopf-je-fiche ③ (temps sous charge, vert rejoué seul). + 41 bancs de déclencheurs (pg_trigger/probe) : 40 verts, 1 rouge = registre `c-eventlog-stand-ohne-transition-pglite` ⑤ (77 → 78, trg_41b_ln_signatur_konto) : acte de registre, pas mon fichier → FAUTE à A.chef-lib.
+- v2 : src/lib/echtzeitKarte.js refabriqué par `node scripts/echtzeit-karte.mjs` (seule ligne : "ln:signatur_konto": [["dokumente"]]) ; --check « aktuell » ; 5 bancs lecteurs 20/20 verts.
 - Navigateur : aucun lancé aujourd'hui.
 
 ## Limites (écrites, non traitées)
