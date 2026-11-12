@@ -14,6 +14,8 @@
 import { zahlAusDe } from "../../lib/format.js";
 import { berlinDatum } from "../../lib/dates.js";
 
+/** L'interrupteur de tout T51 (le même que TRACKER_SCHALTER de pj/tracker.js, W2) : "an" → le NT-Antrag ; absent → l'app d'avant. */
+export const NT_ANTRAG_SCHALTER = "projekte:nachtrag_tracker";
 export const NT_ANTRAG_MWST_STANDARD = 0.19;
 /** La note B34 de la feuille, mot pour mot (SPEC §5). */
 export const NT_ANTRAG_HINWEIS = "Vorschlag = größerer Wert aus Schwellen-Vorschlag (Rest wieder auf Ziel-Anteil) und Prognose-Bedarf bis Projektende.";
