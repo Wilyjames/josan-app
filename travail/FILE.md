@@ -9,7 +9,7 @@
 | T03 | M1 | haute | RENDU @1340945cc7 (M1.ba-01) | — | concepts/T03.md — Signalement Unterkunft avec suivi, réponse et photo |
 | T04 | M1 | haute | PRIS par M1.ba-12 @07:31Z | — | concepts/T04.md — Kraftstoff côté MA : ticket d'urgence, corriger ou retirer une demande, ticket perdu |
 | T05 | M1 | haute | RENDU @bed76aabdd (M1.ba-13) | — | concepts/T05.md — Heures : jour non planifié et réclamation |
-| T06 | M1 | normale | PRIS par M1.ba-02 @07:52Z | — | concepts/T06.md — Urlaub accordé : raccourcir ou annuler |
+| T06 | M1 | normale | RENDU m1/ba-02-t06-1112 @c328204190 (M1.ba-02, migration 418450) | — | concepts/T06.md — Urlaub accordé : raccourcir ou annuler |
 | T07 | M1 | normale | RENDU @9e3b839ff1 (M1.ba-14) | — | concepts/T07.md — Bußgeld + conducteur à la date + retenue sur paie |
 | T08 | M1 | normale | RENDU m1/ba-13-t08-1112 @df21e75c7e (M1.ba-13 ; numéro de migration à attribuer, provisoire 990000) | — | concepts/T08.md — Protocole véhicule daté après coup |
 | T09 | M1 | normale | RENDU @30ffa7dd36 (M1.ba-02) | — | concepts/T09.md — Imputer un coût à une Baustelle archivée |
