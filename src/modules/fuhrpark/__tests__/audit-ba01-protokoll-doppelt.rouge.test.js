@@ -35,4 +35,12 @@ describe("FAUTE-FAHRZEUGE-01 · la même Rückgabe signée arrive deux fois", ()
     const prot = ((await sGet(FUHRPARK_KEY, {})).protokolle || []).filter((p) => p.fahrzeugId === "F1" && p.art === "rueckgabe");
     expect(prot.map((p) => p.unterschriftId)).toEqual(["sig-identique"]);
   });
+  it("deux Übernahmen identiques (même signature, même conducteur) → UNE seule pièce au dossier", async () => {
+    const st = basis(); st.fahrzeuge[0].mitarbeiterId = null; st.zuordnungen = []; await sSet(FUHRPARK_KEY, st);
+    const ueb = () => ({ ...rueckgabe(), art: "uebernahme", tank: "voll", bedingungenOk: true, schaedenUebernahme: true, unterschriftId: "sig-ueb" });
+    await fuhrparkRepository.protokollAnlegen(ueb());
+    await fuhrparkRepository.protokollAnlegen(ueb()).catch(() => null);
+    const prot = ((await sGet(FUHRPARK_KEY, {})).protokolle || []).filter((p) => p.fahrzeugId === "F1" && p.art === "uebernahme");
+    expect(prot.map((p) => p.unterschriftId)).toEqual(["sig-ueb"]);
+  });
 });
