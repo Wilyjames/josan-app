@@ -155,7 +155,8 @@
       "koerper:schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)",
       "koerper:schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)",
       "koerper:schicht_nach_versand_streng_an()"
-    ]
+    ],
+    "20261112402100": ["funktion:papierkorb_wiederherstellen_innen_vor_t21(p_id uuid)", "funktion:plan_woche_archivieren(p_tag text, p_grund text)", "funktion:t21_plan_index_lesen()", "funktion:t21_verlauf(p_aktion text, p_tag text, p_papierkorb uuid, p_grund text, p_text text)", "koerper:papierkorb_wiederherstellen_innen(p_id uuid)", "koerper:papierkorb_wiederherstellen_innen_vor_t21(p_id uuid)", "koerper:plan_woche_archivieren(p_tag text, p_grund text)", "koerper:t21_plan_index_lesen()", "koerper:t21_verlauf(p_aktion text, p_tag text, p_papierkorb uuid, p_grund text, p_text text)"]
   },
   "jamais": {
     "20261111421910": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980.",
