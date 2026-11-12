@@ -35,6 +35,8 @@ let TYP = null;
 let DOK_ALT = null;
 
 beforeAll(async () => {
+  //  HORLOGE TENUE dès le monde (bancs datés, A.q-waechter, 11.11.2026) : weltBauen pose des TÜV datés ; même date que le beforeEach.
+  vi.useFakeTimers({ now: new Date(2026, 8, 25, 9, 0, 0), toFake: ["Date"] });
   await weltBauen();
 }, 120000);
 

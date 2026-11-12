@@ -22,7 +22,7 @@ import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Wilfrid 09.11.2026)
-import { clean, euroTausend as euro, fmtH, gleicherName, namensSchluessel } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
+import { clean, euroTausend as euro, fmtH, gleicherName, namensSchluessel, rund2 } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum } from "../../../lib/dates.js";
 // 04.09.2026, scénario S34 — « die Waisenzeile, die ihren Namen behält ». La
 // ligne d'un homme parti au milieu du mois survit ici comme au Lohn-Monat
@@ -137,7 +137,7 @@ import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungF
 const sucheTrifft = (suche, name) =>
   !suche || String(name || "").toLowerCase().includes(String(suche).toLowerCase());
 
-const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
+const eur = (x) => euro(rund2(x));
 // 05.09.2026 · DÉCISIONS 1 et 27 — L'IDENTITÉ QUI PORTE LA FREIGABE, UNE
 // SEULE FOIS. La Freigabe se range sous l'IDENTIFIANT de l'homme, pas sous
 // son nom affiché : deux « Müller » ne partagent pas une Freigabe. Deux

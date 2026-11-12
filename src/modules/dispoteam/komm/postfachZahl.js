@@ -10,6 +10,9 @@ import { useAbteilungPosteingang } from "../../chat/hooks.js";
 /** Le compte, sur une liste de fils déjà lue. */
 export const postfachUngelesenZahl = (faeden) => (Array.isArray(faeden) ? faeden : []).filter((f) => f && !f.archiviert && Number(f.ungelesen) > 0).length;
 
+/** P067-3 / P057-1 (t-dispoteam, train 33) : le même compte sous le nom attendu par KommTeam. */
+export const postfachUngelesen = postfachUngelesenZahl;
+
 /** Le compte d'un profil (hook) : drole + id de lecture, comme KommTeam. */
 export function usePostfachUngelesen(drole, lesId) {
   return postfachUngelesenZahl(useAbteilungPosteingang(drole, lesId));

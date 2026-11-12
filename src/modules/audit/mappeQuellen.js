@@ -203,7 +203,7 @@ export const MAPPE_PARALLEL = 6;
  *  illisible rend `null` et son maillon reste « nicht gemessen ». */
 export async function mappeQuellenLaden() {
   const { sGet } = await import("../../lib/storage.js");
-  const { planungRepository } = await import("../../data/repositories/planung.js");
+  const planungModul = await import("../../data/repositories/planung.js"); const { planungRepository } = planungModul;
   const { LN_KEY } = await import("../ln/repository.js");
   const { DURCH_KEY } = await import("../durchfuehrung/logic.js");
   const { KONTROLLE_KEY } = await import("../durchfuehrung/kontrolle.js");
@@ -217,15 +217,15 @@ export async function mappeQuellenLaden() {
   const wochenLaden = sicher(async () => {
     const tags = await planungRepository.listWeeks();
     if (!Array.isArray(tags)) return null;
-    const out = new Array(tags.length).fill(null);
+    const out = new Array(tags.length).fill(null), offen = []; let gruppe = null; try { gruppe = typeof planungModul.wochenLesen === "function" ? planungModul.wochenLesen : null; } catch { gruppe = null; } for (let a = 0; a < tags.length; a += 60) { const teil = gruppe ? await sicher(() => gruppe(tags.slice(a, a + 60), { basis: false })) : null; if (Array.isArray(teil)) teil.forEach((w, j) => { out[a + j] = w || null; }); else for (let k = a; k < Math.min(a + 60, tags.length); k++) offen.push(k); }   // PR-gf-l-01 : 25 semaines = 50 allers-retours par readWeek ; le lecteur groupé `wochenLesen` (planung.js, 60 semaines par appel) rend la même liste en 2 lectures. Lecteur absent (double de banc) ou tombé : semaine par semaine comme avant ; une semaine illisible rend null comme sous `sicher`
     let i = 0;
     const arbeiter = async () => {
-      while (i < tags.length) {
-        const k = i++;
+      while (i < offen.length) {
+        const k = offen[i++];
         out[k] = await sicher(() => planungRepository.readWeek(tags[k], { basis: false }));
       }
     };
-    await Promise.all(Array.from({ length: Math.min(MAPPE_PARALLEL, tags.length) }, arbeiter));
+    await Promise.all(Array.from({ length: Math.min(MAPPE_PARALLEL, offen.length) }, arbeiter));
     return { liste: out.filter(Boolean), fehlend: out.filter((w) => !w).length };   // REV-AUDIT 7 : une semaine listée mais illisible (null) se COMPTE, elle ne disparaît plus en silence
   });
   const gelesen = async (key, leer) => { const w = await sGet(key, null); return w != null ? w : frischGelesen(key) ? leer : null; }; const magazine = Promise.all([   // 11.11.2026 · MOD-AUDIT 4 : absente + lecture tombée → `null` (« nicht gemessen »), jamais « lu et vide » — la règle de qualisAusLesung
