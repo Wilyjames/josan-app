@@ -79,7 +79,7 @@ import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
 import { projekteRepository } from "../../projekte/repository.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
-import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { panelZeigen } from "../panelZeigen.js"; import { lnZielReiter } from "../lnBereiche.js";   /* REV-LN 1111 · P032-1, P032-3 */ import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { entscheidungMitLauf } from "../entscheidungLauf.js"; import { bereichVon, bereichZahlen, LN_REITER_LABEL } from "../lnBereiche.js"; import { lnOrdreReiterAn, LN_ORDRE_GRUPPEN, LN_ORDRE_START, gruppeVon, ersterOrdreReiter, ordreZahlen } from "../lnOrdre.js";   /* LN-ORDRE W2 (12.11) : quatre groupes sous AN de ln:ordre_reiter */   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { panelZeigen } from "../panelZeigen.js"; import { lnZielReiter } from "../lnBereiche.js";   /* REV-LN 1111 · P032-1, P032-3 */ import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { entscheidungMitLauf } from "../entscheidungLauf.js"; import { bereichVon, bereichZahlen, LN_REITER_LABEL } from "../lnBereiche.js"; import { lnOrdreReiterAn, LN_ORDRE_GRUPPEN, LN_ORDRE_START, gruppeVon, ersterOrdreReiter, ordreZahlen, lnOrdreKopfAn } from "../lnOrdre.js";   /* LN-ORDRE W2 (12.11) : quatre groupes sous AN de ln:ordre_reiter */   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -130,7 +130,7 @@ export default function LnManagementView(props) {
     // pas et cet écran se comporte comme hier — un intégrateur qui n'a pas
     // encore posé le montage ne voit pas un onglet vide.
     dossier = null } = props;
-  const ordreAn = lnOrdreReiterAn(); const [seg, setSeg] = useState("zeitraum"); const [ordreStart, setOrdreStart] = useState(ordreAn); if (ordreStart) { setOrdreStart(false); if (!(lnZiel && (lnZiel.key || lnZiel.unteransicht))) setSeg(LN_ORDRE_START); }   // LN-ORDRE W2 : sous AN, on entre sur la file du jour (« Nach Tag »), une fois, sauf si un lien vise un onglet (motif « ajuster pendant le rendu », comme lnZiel plus bas) ; à AUS, comme hier
+  const ordreAn = lnOrdreReiterAn(); const kopfAn = lnOrdreKopfAn(); const [seg, setSeg] = useState("zeitraum"); const [ordreStart, setOrdreStart] = useState(ordreAn); if (ordreStart) { setOrdreStart(false); if (!(lnZiel && (lnZiel.key || lnZiel.unteransicht))) setSeg(LN_ORDRE_START); }   // LN-ORDRE W2 : sous AN, on entre sur la file du jour (« Nach Tag »), une fois, sauf si un lien vise un onglet (motif « ajuster pendant le rendu », comme lnZiel plus bas) ; à AUS, comme hier
   // ------------------------------------------------------------
   //  30.09.2026 · Wortlaut 270 ① — LES ONGLETS TIENNENT SUR UNE LIGNE AU
   //  TÉLÉPHONE, ET L'ONGLET OUVERT RESTE DANS LE CADRE.
@@ -1151,7 +1151,7 @@ export default function LnManagementView(props) {
   };
 
   return (
-    <div className="ln-mgmt rf-ln" data-anker="ln"> {/* 03.11.2026 · der Kopf (LnKopf.jsx) ; die Reihenfolge der Blöcke setzt styles.js (.ln-mgmt > order) */} <LnKopf wocheTag={week && week.tag} bilanz={bilanz} boxBilanz={boxBilanz} zuPruefen={arZp.hier} onSchritt={setSeg} onAnmahnen={() => mgmt.anmahnen()} laedt={!!mgmt.zaehlerLaedt} />
+    <div className="ln-mgmt rf-ln" data-anker="ln"> {/* 03.11.2026 · der Kopf (LnKopf.jsx) ; die Reihenfolge der Blöcke setzt styles.js (.ln-mgmt > order) */} <LnKopf wocheTag={week && week.tag} bilanz={bilanz} boxBilanz={boxBilanz} zuPruefen={arZp.hier} onSchritt={setSeg} onAnmahnen={() => mgmt.anmahnen()} laedt={!!mgmt.zaehlerLaedt} mitRe={kopfAn} />
       {ansicht.datei &&
         <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
@@ -1160,7 +1160,7 @@ export default function LnManagementView(props) {
       {/* n°110 : LE GROS WARNUNG — tant que le LN n'est pas bearbeitet,
           il crie ici, chez le Mitarbeiter (Sakra/BÜP) et chez le
           Tankbeleg-Manager. */}
-      {!mgmt.zaehlerLaedt && bilanz.ohneLn > 0 &&
+      {!mgmt.zaehlerLaedt && bilanz.ohneLn > 0 && !kopfAn &&   /* LN-ORDRE W1 : sous AN, la tête le dit déjà (LnKopf) */
         <div className="warn-gross" role="alert">
           <LinienIcon name="alert" size={16} className="warn-ic" /> {bilanz.ohneLn} {tt("Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP).")}
           {seg !== "zeitraum" && <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("zeitraum")}>→ {tt("Ohne LN (Zeitraum)")}</button>}
@@ -1196,12 +1196,12 @@ export default function LnManagementView(props) {
         </Sec>}
  {/* K1-AUSGABE-RUECKGABE : was Mitarbeiter eingereicht haben, oben, je Baustelle und KW. */} <MaAnfragen nav={arNav} anfragen={ar.maAnfragen} titel="Neue LN von Mitarbeitern" einheit={["Nachweis", "Nachweise"]} leer="Kein neuer Leistungsnachweis von Mitarbeitern offen." />
       {/* KPI-Bandeau */}
-      <div className="kpis">
+      {!kopfAn && <div className="kpis">   {/* LN-ORDRE W1 : sous AN, les quatre tuiles quittent l'écran — LnKopf dit les mêmes chiffres */}
         <Kpi l="Ohne LN" v={mgmt.zaehlerLaedt ? "…" : bilanz.ohneLn} c={bilanz.ohneLn ? C.red : C.green} titel="Liste ohne LN/RE öffnen" onOpen={() => setSeg("offen")} />
         <Kpi l="Ohne RE" v={mgmt.zaehlerLaedt ? "…" : bilanz.ohneRe} c={bilanz.ohneRe ? C.amber : C.green} titel="Liste ohne LN/RE öffnen" onOpen={() => setSeg("offen")} />
         <Kpi l="Zu prüfen" v={mgmt.zaehlerLaedt ? "…" : bilanz.zuPruefen} c={bilanz.zuPruefen ? C.blue : C.slate} titel="Liste ohne LN/RE öffnen" onOpen={() => setSeg("offen")} />
         <Kpi l="Tage komplett (LN & RE)" v={mgmt.zaehlerLaedt ? "…" : `${bilanz.komplett}/${bilanz.gesamt}`} c={C.prim} />{/* AUD-D08-410 (04.11.2026) : un mot = un ensemble (LnKopf.jsx) */}
-      </div>
+      </div>}
 
       <SucheKopf modulId="ln" quellen={suchQuellen} views={["ln"]} view="ln" beimZiel={(z) => { if (z && z.extra && z.extra.seg) setSeg(z.extra.seg); }} label={tt("Leistungsnachweise durchsuchen")} platzhalter={tt("Baustelle, A-Nummer, Kunde, Sakra oder Mitarbeiter suchen")} kurz={tt("LN durchsuchen")} />{/* 03.11.2026 · die fünf Bereiche (lnBereiche.js) : das Reiterband zeigt die Reiter des gewählten Bereichs, kein Reiter fällt weg. */} <LnBereiche aktiv={ordreAn ? gruppeVon(seg) : bereichVon(seg)} gruppen={ordreAn ? LN_ORDRE_GRUPPEN : undefined} erster={ordreAn ? ersterOrdreReiter : undefined} onWahl={setSeg} reiterLabel={LN_REITER_LABEL} da={(s) => (s !== "dossier" || !!dossier) && (s !== "klassisch" || !!klassisch)} zahlen={(ordreAn ? ordreZahlen : bereichZahlen)({ zuPruefen: arZp.hier, ohneLn: boxBilanz.ohneLn || 0, rechnungen: (rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0), tankbelege: tankbelege.filter((b) => !b.zugeordnet).length })} /> <div className="plan-toolbar no-print" data-ln-gruppe={ordreAn ? undefined : bereichVon(seg)} data-ln-ordre={ordreAn ? gruppeVon(seg) : undefined}>
         <div className="seg2 wrap ln-reiter" ref={reiterRef}> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" data-ordre="zutun" data-anker="ln-volet-ausgabe-rueckgabe" onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")} {arZp.hier > 0 && <span className="seg-badge" title={tt("Rückgaben zu prüfen")} aria-label={tt("Rückgaben zu prüfen")}>{arZp.hier}</span>}{arZp.andere > 0 && <span className="fns" data-anker="ln-ar-andere-wochen"> +{arZp.andere} {tt("in anderen Wochen")}</span>}</button>
