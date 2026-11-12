@@ -14,7 +14,7 @@
 //  Les feuilles lisent `[data-rf-…]` : aucune règle `:has` hors sujet, mêmes cibles,
 //  même spécificité (voir controlling.js, liste HAS). Sert aussi à `.side` (App.jsx MaViewSwitch → side.js).
 // ============================================================
-import { useCallback, useRef } from "react";
+import { useState } from "react";
 
 const ZAEHLER = new WeakMap();
 
@@ -48,12 +48,25 @@ export const stFormKette = (el, w) => {
   return !el.hasAttribute("style") && !!b && b.classList.contains("sec-b") && !!s && s.classList.contains("sec") && s.parentElement === w;
 };
 
-/** Ref de rappel stable : marque les racines tant que l'élément est monté. */
+// Fabrique la ref de rappel : un compteur de marques propre à ce témoin.
+function machMarke(attr, passt, wurzel) {
+  let markiert = [];
+  return (el) => {
+    for (const w of markiert) setze(w, attr, -1);
+    markiert = el ? wurzelnVon(el, passt, wurzel) : [];
+    for (const w of markiert) setze(w, attr, +1);
+  };
+}
+
+/** Ref de rappel stable : marque les racines tant que l'élément est monté.
+ *  Bâtie sur l'init paresseuse de useState, sans useCallback : 134 bancs mockent
+ *  react sans useCallback (c-stat-05, levée (b) de A.chef-train …fj4r). useRef
+ *  seul ne passe pas eslint (react-hooks/refs : lecture de ref au rendu). Elle garde la même
+ *  identité pendant toute la vie du composant, donc React ne la rappelle pas à
+ *  chaque rendu.
+ *  attr, passt et wurzel sont FIGÉS au montage : tous les appelants passent des
+ *  constantes (un littéral, une fonction du module). */
 export function useWurzelMarke(attr, passt, wurzel = ".kf-lt.stk") {
-  const markiert = useRef([]);
-  return useCallback((el) => {
-    for (const w of markiert.current) setze(w, attr, -1);
-    markiert.current = el ? wurzelnVon(el, passt, wurzel) : [];
-    for (const w of markiert.current) setze(w, attr, +1);
-  }, [attr, passt, wurzel]);
+  const [marke] = useState(() => machMarke(attr, passt, wurzel));
+  return marke;
 }
