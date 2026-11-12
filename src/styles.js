@@ -8477,7 +8477,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .pk-z{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2)}
 /* Les chiffres qui s alignent le sont : Soll, Ist et la difference en tabulaire. */
 .pk-soll,.pk-real,.pk-diff,.pk-diff .wchip{font-variant-numeric:tabular-nums}
-.pk-leer{color:${C.slate2}}
+.pk-leer{color:var(--tx-muted)}
 .pk-status-in{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 /* Le motif ne court pas sur trois lignes : deux au plus, la suite en infobulle. */
 .pk-grund{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
