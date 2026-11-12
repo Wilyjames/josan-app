@@ -29,7 +29,7 @@
 import { clean } from "../../lib/format.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js";   // QCM LOS-R1 C7
 // 05.09.2026 · DÉCISION 4 — le numéro de la ligne de Grundlohn vient du moteur
 // d'argent, jamais d'un littéral recopié ici (SINGLE_SOURCE).
-import { LOHNART_GRUNDLOHN } from "../../lib/lohn.js";
+import { LOHNART_GRUNDLOHN, geldLinie } from "../../lib/lohn.js";
 // BEFUND LNS-005 : le numéro du VMA vient de la table des Lohnarten de la
 // maison — cette porte le LIT, elle ne le décide pas (n°292).
 import { VMA_LOHNART } from "../../lib/lohnarten.js";
@@ -811,7 +811,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
   for (const row of bs.values()) {
     row.tage = row._tage.size;
     let lohnCt = 0;
-    for (const eur of row._lohnLinien.values()) lohnCt += ct(eur);
+    for (const eur of row._lohnLinien.values()) lohnCt += ct(geldLinie(eur));   // audit-1111 ⑩ (terrain ba-07 F8) : l'arrondi de la PAIE (geldLinie, lib/lohn.js) — 213,525 → 213,53 comme le Brutto, jamais 213,52
     row.lohnCt = lohnCt;
     // R3.4 S1 : chaque ligne (mois, Lohnart) se rend à ses jours au centime —
     // la somme des jours vaut `ct(ligne)`, donc Σ jours = `lohnCt`.
