@@ -289,7 +289,9 @@ const VERLUST_ERWARTET = {
   "state:ist": ["unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "verwaltung", "qm"],
   "state:kaskade_journal": ["fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "qm"],
   "state:psaq": ["unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "qm"],
-  "state:rechnreg": ["unterkunft", "fahrgemeinschaft", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "qm"],
+  // Prod 12.11 : lohn porte rechnung.register.import (éditeur des droits) → garde l'écriture de state:rechnreg.
+  // Avant (prod 03.11) : [..., "projektmanager", "lohn", "kraftstoff", ...].
+  "state:rechnreg": ["unterkunft", "fahrgemeinschaft", "projektmanager", "kraftstoff", "fuhrpark", "verwaltung", "material", "qm"],
   "state:unterkunft:elmarke": ["fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "material", "qm"],
   "state:wa": ["unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "qm"],
   "zz:unbekannt": DROLES,

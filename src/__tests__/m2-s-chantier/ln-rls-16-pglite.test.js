@@ -32,6 +32,9 @@ async function geste(rolle, sql, p) {
 const LN_SELECT = ["master", "chefin", "teamleiter", "statistiker", "lnb", "qm"];
 const LN_BEARBEITEN = ["master", "lnb"];
 const KANAL = ["master", "chefin", "teamleiter", "lnb", "qm"];
+// Prod 12.11 : lohn porte rechnung.register.import (avant, prod 03.11 : master, chefin, lnb).
+// La politique « schreiben » du registre est FOR ALL : elle donne aussi la lecture.
+const REGISTER_IMPORT = ["master", "chefin", "lnb", "lohn"];
 const je = (liste, n, ma = 0) => ALLE.map((r) => (r === "ma" ? ma : liste.includes(r) ? n : 0));
 
 beforeAll(async () => {
@@ -94,9 +97,13 @@ describe("lecture × 16 rôles (ordre : 15 profils Dispo, puis ma)", () => {
     expect(await zeile("ln_anfrage_empfaenger")).toEqual(je(LN_SELECT, 2, 1));
     expect(await zeile("ln_zeitraum_freigaben")).toEqual(je(LN_SELECT, 1, 0));
   });
-  it("JUSTE : Rechnungen, Zuordnungen, Register, Handzuordnungen — ln.select seulement, jamais le Mitarbeiter", async () => {
-    for (const t of ["rechnungen", "rechnung_zuordnungen", "rechnung_handzuordnungen", "rechnung_register_importe", "rechnung_register_zeilen"]) {
+  it("JUSTE : Rechnungen, Zuordnungen, Handzuordnungen — ln.select ; Register — ln.select ou rechnung.register.import ; jamais le Mitarbeiter", async () => {
+    for (const t of ["rechnungen", "rechnung_zuordnungen", "rechnung_handzuordnungen"]) {
       expect(await zeile(t), t).toEqual(je(LN_SELECT, 1, 0));
+    }
+    // Avant (prod 03.11) : je(LN_SELECT, 1, 0) pour les deux tables du registre aussi.
+    for (const t of ["rechnung_register_importe", "rechnung_register_zeilen"]) {
+      expect(await zeile(t), t).toEqual(je([...new Set([...LN_SELECT, ...REGISTER_IMPORT])], 1, 0));
     }
   });
   it("JUSTE : les Klärungen — ln.select ou ln.klaerung.antworten (Einsatzleitung en plus), jamais le Mitarbeiter", async () => {
@@ -161,10 +168,10 @@ describe("écriture × 16 rôles", () => {
       expect(await geste(r, "insert into public.rechnungen (nummer, quelle) values ('R-8','import')"), "rechnung import " + r).toBe("42501");
     }
   });
-  it("JUSTE : le registre des Rechnungen — rechnung.register.import (master, chefin, lnb)", async () => {
+  it("JUSTE : le registre des Rechnungen — rechnung.register.import (master, chefin, lnb, lohn)", async () => {
     for (const r of ALLE) {
       expect(await geste(r, "insert into public.rechnung_register_zeilen (import_id, nummer) values ($1,'R-77')", [o.I1]), r)
-        .toBe(["master", "chefin", "lnb"].includes(r) ? "ok:1" : "42501");
+        .toBe(REGISTER_IMPORT.includes(r) ? "ok:1" : "42501");   // avant (prod 03.11) : ["master", "chefin", "lnb"]
     }
   });
 

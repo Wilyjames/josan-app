@@ -50,10 +50,13 @@ describe("HOTFIX-FLOTTE · plan_mit_auto — preuve PGlite", () => {
   // Les droits de PRODUCTION (03.11, éditeur des droits) portent déjà plan_mit_auto pour administrator, geschaeftsfuehrung,
   // kraftstoff et teamleiter : il ne manque que l'Einsatzleitung — le planificateur. 400500 n'ajoute qu'elle en prod.
   const VORHER = ["administrator", "geschaeftsfuehrung", "kraftstoff", "teamleiter"];
-  it("AVANT 400500 : la case est cachée à l'Einsatzleitung (table de prod lue) ; le serveur accepte déjà la colonne", async () => {
-    expect((await q("select rolle::text r from public.role_permissions where permission = $1 order by 1", [R])).map((x) => x.r)).toEqual(VORHER);
+  // Prod 12.11 : 400500 est posée, l'export de prod porte déjà plan_mit_auto pour l'Einsatzleitung.
+  // Avant (prod 03.11) : la table lue valait VORHER, et la case était cachée à l'Einsatzleitung (sieht → false).
+  const PROD_1211 = [...VORHER, "einsatzleiter"].sort();
+  it("PROD 12.11 (400500 posée) : la case est visible à l'Einsatzleitung (table de prod lue) ; le serveur accepte déjà la colonne", async () => {
+    expect((await q("select rolle::text r from public.role_permissions where permission = $1 order by 1", [R])).map((x) => x.r)).toEqual(PROD_1211);
     await tabelleLesen();
-    expect(sieht("einsatzleiter")).toBe(false);
+    expect(sieht("einsatzleiter")).toBe(true);
     for (const d of ["master", "chefin", "kraftstoff", "teamleiter"]) expect(sieht(d), d).toBe(true);
     for (const r of ["einsatzleiter", "administrator", "geschaeftsfuehrung", "kraftstoff"]) expect(await spalte(r), r).toBe(true);
     expect(await spalte("lohn")).toBe(false);
@@ -63,7 +66,7 @@ describe("HOTFIX-FLOTTE · plan_mit_auto — preuve PGlite", () => {
     await spielen(db, MIG);
     await spielen(db, MIG);   // rejouable
     const rollen = (await q("select rolle::text r from public.role_permissions where permission = $1 order by 1", [R])).map((x) => x.r);
-    expect(rollen).toEqual([...VORHER, "einsatzleiter"].sort());
+    expect(rollen).toEqual(PROD_1211);
     await tabelleLesen();
     const mit = ["einsatzleiter", "master", "chefin", "kraftstoff", "teamleiter"];
     for (const d of mit) expect(sieht(d), d).toBe(true);
