@@ -21,10 +21,6 @@
   },
   "ausstehend": {
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22). · 20261112402100 (T21, a/t21-1112) : 9 écarts — t21_*, plan_woche_archivieren, et papierkorb_wiederherstellen_innen redéfinie par T21 (l'ancien corps, empreinte = Production, gardé sous _vor_t21) ; mesurés A.mig 12.11 09:22Z sur a/train34-1112 @808f27b1f8. · 20261112402110 (T37, a/t37-1112) : 35 écarts — table arbzg_ausnahmen (RLS, lecture authenticated), 2 constraint triggers différés sur schichten/zuweisungen, 6 fonctions arbzg_* ; interrupteur AUS (arbzg_streng_an). · 20261112402180 (T37b, a/t37b-1112) : 2 écarts — arbzg_tor_faellig() neuve (les arbzg_* redéfinies sont déjà sous 402110) ; à poser dans la même pose que 402110, après elle. · 20261111431000 (m3/perf-team-1111) : 2 écarts — team_buendel_lesen (SECURITY INVOKER, authenticated).",
-    "20261112402160": [
-      "constraint:edge_drossel.edge_drossel_bereich_check",
-      "koerper:edge_drossel_zaehlen(p_uid uuid, p_bereich text, p_max integer, p_fenster_s integer)"
-    ],
     "20261111429000": [
       "funktion:app_state_key_unveraenderlich()",
       "funktion:app_state_key_unveraenderlich_ein()",
@@ -163,11 +159,6 @@
       "policy:dokumentationen.dokumentationen_schreiben_loeschen",
       "policy:dokumentationen.dokumentationen_select",
       "policy:unterkuenfte.unterkuenfte_select"
-    ],
-    "20261112402190": [
-      "funktion:statistik_regeln_lesen_an()",
-      "koerper:statistik_regeln_lesen_an()",
-      "policy:statistik_wirtschaftsregeln.t26_regeln_nur_statistik"
     ],
     "20261111422100": [
       "funktion:kraftstoff_geld_einsatzleitung_maske_an()",
@@ -321,12 +312,6 @@
       "funktion:material_verlust_nachtraeglich(p_eintrag jsonb, p_audit jsonb)",
       "koerper:material_verlust_nachtraeglich(p_eintrag jsonb, p_audit jsonb)"
     ],
-    "20261112418430": [
-      "funktion:conf2_stellvertretend_ad5_garde()",
-      "koerper:conf2_stellvertretend_ad5_garde()",
-      "trigger:app_state.trg_15z_conf2_ad5_stellvertretend",
-      "trigger:dokumente_wache_probe.probe_trg_15z_conf2_ad5_stellvertretend"
-    ],
     "20261111429810": [
       "funktion:lohn_monat_geschlossen_serveur_an()",
       "funktion:lohn_monat_nachweis_garde()",
@@ -413,13 +398,32 @@
       "trigger:schichten.arbzg_schicht_tor",
       "trigger:zuweisungen.arbzg_zuweisung_tor"
     ],
-    "20261112402180": [
-      "funktion:arbzg_tor_faellig()",
-      "koerper:arbzg_tor_faellig()"
-    ],
     "20261111431000": [
       "funktion:team_buendel_lesen(p_aufrufe jsonb)",
       "koerper:team_buendel_lesen(p_aufrufe jsonb)"
+    ],
+    "20261112431260": [
+      "funktion:team_fahrzeuge_lesen()",
+      "koerper:team_fahrzeuge_lesen()"
+    ],
+    "20261112402160": [
+      "constraint:edge_drossel.edge_drossel_bereich_check",
+      "koerper:edge_drossel_zaehlen(p_uid uuid, p_bereich text, p_max integer, p_fenster_s integer)"
+    ],
+    "20261112402190": [
+      "funktion:statistik_regeln_lesen_an()",
+      "koerper:statistik_regeln_lesen_an()",
+      "policy:statistik_wirtschaftsregeln.t26_regeln_nur_statistik"
+    ],
+    "20261112418430": [
+      "funktion:conf2_stellvertretend_ad5_garde()",
+      "koerper:conf2_stellvertretend_ad5_garde()",
+      "trigger:app_state.trg_15z_conf2_ad5_stellvertretend",
+      "trigger:dokumente_wache_probe.probe_trg_15z_conf2_ad5_stellvertretend"
+    ],
+    "20261112402180": [
+      "funktion:arbzg_tor_faellig()",
+      "koerper:arbzg_tor_faellig()"
     ],
     "20261112418570": [
       "policy:ln_baustellen.ln_baustellen_select",
@@ -826,10 +830,6 @@
       "funktion:dokumente_ketten_filter_vorher_an()",
       "koerper:dokumente_ketten_der_ids(p_ids text[])",
       "koerper:dokumente_ketten_filter_vorher_an()"
-    ],
-    "20261112431260": [
-      "funktion:team_fahrzeuge_lesen()",
-      "koerper:team_fahrzeuge_lesen()"
     ]
   },
   "jamais": {

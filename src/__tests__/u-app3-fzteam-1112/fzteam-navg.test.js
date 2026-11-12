@@ -18,6 +18,6 @@ describe("fzteam · menu NAVG", () => {
     expect(app.split('["fzteam",').length - 1).toBe(1);
   });
   it("le menu reste filtré par allow (aucune entrée sans droit)", () => {
-    expect(app).toContain("const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);");
+    expect(app).toMatch(/const NAV=NAVG\.map\(\(\[grp,items\]\)=>\[grp,[^\n]*\.filter\(it=>allow\.includes\(it\[0\]\)\)\]\)\.filter\(g=>g\[1\]\.length\);/);   // ÉPINGLE RÉÉCRITE ET DÉCLARÉE (refusion sur le 35) : SMART CH6 ajoute l'entrée Audit-Probe avant le filtre ; la garde « allow » reste la dernière
   });
 });
