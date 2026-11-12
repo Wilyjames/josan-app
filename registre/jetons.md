@@ -133,3 +133,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 00:24Z A : 34 + ba-06-buero @30acf0350d, css-cibles @b26f00f934, lot j @a00889dcc4, L-PERF-C2 @806a725da7, fix-conges M2. 33a + L-REFUS-8 @9ec3064ccc, L21 P1 429600 (preuve A.mig → staging → prod). revert 7a56cb9a5d au 33 validé.
 - 00:29Z A : 33 FIGÉ-2 @4f61f54f8c, A.mig OUI (+429600), GO ~01:15Z. 33a L-REFUS-8 = @a8fb895073. L-REFUS-9b @57c3cbfdff refusé en express : switch de build → refaire en app_config lohn:urlaub_ohne_vertrag_unbezahlt, train 34, EIN sur décision propriétaire. 34 + material @46b9edac93 (429300/310/320 ; C1 EIN après 428700 + material:uebergabe_tuer=an + client p004-02).
 - 00:40Z A : train 33, 14 migrations posées au STAGING (rc 0, 0 erreur journaux). Prod après GO + sondes staging.
+- 00:46Z A : sondes staging 33 (@db4425c713) 39/39 vrai ; anon GET profiles 42501. Prod après GO.
