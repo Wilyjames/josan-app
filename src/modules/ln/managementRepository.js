@@ -1009,7 +1009,7 @@ const _lnManagementRepositoryRoh = {
     // au lieu de lâcher, sinon le retour de l'ancienne rendrait la nouvelle
     // introuvable — le mal auquel la corbeille répond.
     const abgeloest = alt.fileId && alt.fileId !== korb.fileId ? alt.fileId : null;
-    const neuRec = { ...alt, fileId: korb.fileId, fname: korb.fname || alt.fname || "", ...(Array.isArray(korb.dateien) && !abgeloest ? { dateien: korb.dateien } : {}),   // MOD-LN 1111 · 7 : le retour de corbeille rend TOUS les PDF
+    const neuRec = { ...alt, ...(abgeloest && lnRecAkzeptiert(alt) ? { st: "hochgeladen", pruefer: undefined, pruefTs: undefined } : {}), fileId: korb.fileId, fname: korb.fname || alt.fname || "", ...(Array.isArray(korb.dateien) && !abgeloest ? { dateien: korb.dateien } : {}),   // MOD-LN 1111 · 7 : le retour de corbeille rend TOUS les PDF
       dateiPapierkorb: abgeloest
         ? { fileId: abgeloest, fname: alt.fname || "", von: akteur || "LN-Management",
             ts: new Date().toISOString(), grund: null }
