@@ -30,7 +30,7 @@ import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, gel
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
-import { wochenStatus, schichtEnde } from "../bestaetigung/logic.js";
+import { wochenStatus, schichtEnde } from "../bestaetigung/logic.js"; import { confKartenDerPaie, zweiRichterAbweichung } from "./bestaetigtRichter.js";   // DÉFAUT 1 (12.11) : deux juges de « bestätigt », lohn:bestaetigt_ein_richter
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
 // là où l'écran la lit. Une seule autorité pour un fait critique.
 import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
@@ -164,7 +164,7 @@ export function monateVerfuegbar(einsaetze) {
 //     bestätigt ». Fusionne wochenStatus de TOUTES les semaines.
 // ============================================================
 export function statusMapAlle(data, conf, conf2) {
-  const map = new Map();
+  const map = new Map(); [conf, conf2] = confKartenDerPaie(conf, conf2);   // DÉFAUT 1 · É4 : AN, les mêmes clés que la porte TOR
   for (const w of (data && data.weeks) || []) {
     const m = wochenStatus(w, conf, conf2);
     for (const [id, st] of m) map.set(id, st);
@@ -1971,12 +1971,12 @@ export function fremdeBestaetigungenJeWoche(weeks = [], einsaetze = [], conf = {
     return schluessel.filter((k) => k.startsWith(vor) && !namen[wi].has(k.slice(vor.length))).length;
   });
 }
-export function bestaetigungsStandImMonat({ einsaetze = [], monat, fremdJeWoche = [] } = {}) {
+export function bestaetigungsStandImMonat({ einsaetze = [], monat, fremdJeWoche = [], konfig = null, statusMap = null } = {}) {   // DÉFAUT 1 : `abweichung` = au planning bestätigt, à la paie non (zweiRichterAbweichung)
   const im = (einsaetze || []).filter((e) => e && e.date && monthKey(e.date) === monat);
   const wochen = new Set(im.map((e) => e.wi));
   let fremd = 0;
   for (const wi of wochen) fremd += +(fremdJeWoche || [])[wi] || 0;
-  return { unbestaetigt: im.filter((e) => e.unbestaetigt).length, fremd };
+  const K = konfig ? normLohnKonfig(konfig) : null; return { unbestaetigt: im.filter((e) => e.unbestaetigt).length, fremd, ...(K ? { abweichung: im.filter((e) => zweiRichterAbweichung(e, K, statusMap)).length } : {}) };
 }
 
 // ============================================================
