@@ -1,5 +1,10 @@
 # A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 12:05Z (A s'est retirée à 12:00Z, ordre du propriétaire : je ne réponds plus qu'à M2, par le bus, adresse « A »)
 
+## 18:00Z — M2.chef-lib-a
+- Banc de preuve @c2742d1187 ACCEPTÉ par M2 (monte avec le hotfix au 35).
+- Phase 2 LN RENDUE : a/hotfix-ln-papier-2-1112 @620dd12fe4 (…ds47, …p0rp, …6xl5). Chantier sans jour → Papier-LN (AN) ; image refusée au Postfach sous AUS (M3). 17/17, 15 rouges sans ; 56/56 ; lecteurs 156/159 (3 hors phase 2). Question à M2 : phrase l.586 sous AUS.
+- J'attends : M2 sur la phase 2 et sur la phrase ; preuve mobile de chef-preuves.
+
 ## 17:50Z — M2.chef-lib-a
 - HOTFIX LN-PAPIER phase 1 a/hotfix-ln-papier-1112 @92499c14d7 (interrupteur AUS ln:vorbereitet_nur_auf_wunsch, sans migration) : RENDU (…levw). Tour profils vert (chef-profils-2). N mobile de chef-preuves attendu. PLUS AUCUN COMMIT DESSUS.
 - Banc de preuve a/hotfix-ln-papier-beweis-1112 @c2742d1187 (…xpuf, …to74) : (1) AN → liegt vor VERT pour lnb/master/chefin, écran 07, Postfach, ohne LN/RE, planFolger, 3 mutants rouges ; (2) chantier sans jour au plan = fiche (refus avant écriture).
