@@ -40,7 +40,7 @@ export async function bank({ dist = arg("dist", ""), vorbereiten = null } = {}) 
   let db; try { ({ db } = await weltBauen({})); } catch (e) { kaputt("welt", e); }
   if (vorbereiten) await vorbereiten(db);
   const rest = new PgRest(db, new Map(KONTEN.map((k) => [k.email, k])));
-  let browser; try { browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] }); } catch (e) { kaputt("chromium", e); }
+  let browser; try { browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] }); } catch (e) { kaputt("chromium", e); }
 
   async function sitzung(drole, viewport = { width: 1440, height: 900 }) {
     const konto = KONTEN.find((k) => k.drole === drole); if (!konto) kaputt("rolle", drole);

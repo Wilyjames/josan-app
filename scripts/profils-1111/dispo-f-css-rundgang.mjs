@@ -49,7 +49,7 @@ const APP = `http://${HOST}:${server.address().port}/`;
 let db; try { ({ db } = await weltBauen({})); } catch (e) { kaputt("welt", e); }
 const rest = new PgRest(db, new Map(KONTEN.map((k) => [k.email, k])));
 const konto = KONTEN.find((k) => k.drole === ROLLE); if (!konto) kaputt("rolle", ROLLE);
-let browser; try { browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] }); } catch (e) { kaputt("chromium", e); }
+let browser; try { browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] }); } catch (e) { kaputt("chromium", e); }
 
 async function sitzung(viewport) {
   const tel = viewport.width < 700;
