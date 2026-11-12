@@ -1,0 +1,100 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "einsatzleiter",
+   "ev": {
+    "bootAn": 730,
+    "bootAus": 1897,
+    "txt": "Lädt … | ⚠ STAGING · TEST",
+    "menue": 2048,
+    "ruhe": 3524
+   },
+   "menue_ms": 2048,
+   "req_bis_menue": 16,
+   "kb_bis_menue": 372,
+   "statik_kb_gz_bis_menue": 3,
+   "statik_n_bis_menue": 4,
+   "req_bis_ruhe": 36,
+   "kb_bis_ruhe": 387,
+   "db_ms": 632,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "14-264 POST token",
+    "323-588 rechte_katalog",
+    "334-621 role_permissions 60KB",
+    "341-623 role_permissions 50KB",
+    "376-637 profiles",
+    "743-997 (app:demoglobal,plan:index)",
+    "749-1002 plan_wochen",
+    "754-1008 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1019-1332 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 80KB",
+    "1045-1373 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1078-1334 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1083-1594 POST rpc/plan_wochen_lesen 70KB",
+    "1340-1610 POST rpc/app_state_eigen_viele_lesen[state:antraege+state:conf2+state:dispoprofiles]",
+    "1362-1621 POST rpc/app_state_eigen_viele_lesen[app:stammdaten]",
+    "1615-1870 (state:antraege,state:dispoprofiles)",
+    "1625-1879 (app:stammdaten)"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:plan"
+    ],
+    "ms_klick_bis_letztes": 2509,
+    "statik_kb_gz_gesamt": 2906,
+    "statik_kb_gz_schirm": 73,
+    "statik_schirm": [
+     "AssistentFrage-DqOw8jtx.js 64",
+     "PlanungsPanel-DLxNqYMj.js 9"
+    ],
+    "req_schirm": 12,
+    "kb_schirm": 1,
+    "doppelt": [
+     "POST rpc/verlauf_seite ×2"
+    ],
+    "req_liste": [
+     "POST rpc/app_state_praefix_marken 0KB",
+     "POST rpc/verlauf_seite 0KB",
+     "POST rpc/verlauf_seite 0KB",
+     "(state:ketten,state:bareme,state:steuerfaelle,state:unterkunft:elmarke,state:monatsabschlu 0KB",
+     "POST rpc/planbar_medizinisch 0KB",
+     "plan:praesenz:09.11-15.11.26 0KB",
+     "state:conf 0KB",
+     "(state:tankbelegzuordnung,state:planungsfaelle,state:conf2) 0KB",
+     "POST rpc/app_state_eigen_viele_lesen[state:monatsabschluss+state:fuelreq] 0KB",
+     "POST rpc/app_state_eigen_viele_lesen[state:tankbelegzuordnung+state:conf2] 0KB",
+     "state:monatsabschluss 0KB",
+     "POST rpc/app_state_eigen_lesen[state:monatsabschluss] 0KB"
+    ],
+    "knoten": 1087,
+    "titel": "Disposition",
+    "lt_n": 7,
+    "lt_max": 583,
+    "lt_summe": 1254
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 1,
+    "gesamt": 1,
+    "req_gesamt": 50,
+    "schluessel": 2
+   }
+  }
+ ]
+}
