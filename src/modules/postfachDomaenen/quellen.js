@@ -1,0 +1,119 @@
+// ============================================================
+//  T39 · 12.11.2026 — LES SOURCES DES DOMAINES (concept §4, §5).
+//
+//  Chaque source LIT ce que l'écran du domaine lit déjà aujourd'hui, par la
+//  même porte de lecture (`nurLesen`) : aucune clé nouvelle, aucune écriture,
+//  aucun droit de plus. Les adaptateurs (`…Eintraege`) sont purs : ils
+//  traduisent le modèle de lecture du domaine en entrées communes (§3.2).
+//
+//   kraftstoff ← kraftstoffRepository.leitstand()  (écran « fuel »)
+//   material   ← materialRepository.uebersicht().miete  (écran « material »)
+//   lohn       ← kraftstoffRepository.lohnabzuege()  (onglet Lohnabzüge de « lohn »)
+// ============================================================
+import { berlinTag } from "../../lib/dates.js";
+import { mieteHinweise, istArchiviert, mieteHeute } from "../material/miete.js";
+
+const txt = (v) => String(v == null ? "" : v).trim();
+const euro = (n) => (Number.isFinite(Number(n)) && n !== null && n !== ""
+  ? Number(n).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €" : null);
+
+// ------------------------------------------------------------
+//  KRAFTSTOFF — demandes de Tankgeld et leurs Tankbelege.
+// ------------------------------------------------------------
+const belegDeckung = (beleg) => {
+  const s = txt(beleg && beleg.status);
+  if (!beleg || !s || s === "fehlt") return "fehlt";
+  return s === "geprueft" ? "vorhanden" : "teilweise";
+};
+
+export function kraftstoffEintraege(leitstand) {
+  const anfragen = Array.isArray(leitstand && leitstand.anfragen) ? leitstand.anfragen : [];
+  const aus = [];
+  for (const a of anfragen) {
+    if (!a || !a.id) continue;
+    const status = txt(a.status);
+    const wer = txt(a.name) || txt(a.maName) || null;
+    const datum = txt(a.createdAt) || null;
+    const geste = { ansicht: "fuel", id: a.id };
+    if (status === "eingereicht") {
+      aus.push({ id: "ks-anfrage:" + a.id, art: "tankgeld", stand: "neu", objekt: wer, datum,
+        titel: `Tankgeld-Anfrage${euro(a.betragVorschlag) ? " " + euro(a.betragVorschlag) : ""} entscheiden`,
+        herkunft: "kraftstoffRepository.leitstand", geste });
+      continue;
+    }
+    if (status !== "angenommen") {
+      aus.push({ id: "ks-anfrage:" + a.id, art: "tankgeld", stand: "erledigt", objekt: wer, datum,
+        titel: "Tankgeld-Anfrage " + (status || "abgeschlossen"), herkunft: "kraftstoffRepository.leitstand", geste });
+      continue;
+    }
+    const deckung = belegDeckung(a.beleg);
+    const bs = txt(a.beleg && a.beleg.status);
+    const stand = deckung === "vorhanden" ? "erledigt" : deckung === "teilweise" ? "neu" : "in_arbeit";
+    aus.push({ id: "ks-beleg:" + a.id, art: "beleg", stand, objekt: wer,
+      datum: txt(a.beleg && a.beleg.createdAt) || datum,
+      titel: deckung === "teilweise" ? `Tankbeleg prüfen (${bs})` : deckung === "fehlt" ? "Tankbeleg fehlt noch" : "Tankbeleg geprüft",
+      herkunft: "kraftstoffRepository.leitstand", geste, beleg: deckung,
+      dokument: a.beleg && a.beleg.dateiId ? { dateiId: a.beleg.dateiId } : null });
+  }
+  return aus;
+}
+
+// ------------------------------------------------------------
+//  MATERIAL — les locations (524) et leurs signaux de retour.
+// ------------------------------------------------------------
+export function materialEintraege(uebersicht, heute) {
+  const miete = Array.isArray(uebersicht && uebersicht.miete) ? uebersicht.miete : [];
+  const aus = [];
+  for (const m of miete) {
+    if (!m || !m.id || istArchiviert(m)) continue;
+    const zurueck = !!txt(m.rueckgabeIst) || m.status === "zurueckgegeben";
+    const signal = zurueck ? null : (mieteHinweise(m, heute)[0] || null);
+    const stand = zurueck ? "erledigt" : signal && signal.art === "ueberfaellig" ? "ueberfaellig" : signal ? "neu" : "laufend";
+    aus.push({ id: "mat-miete:" + m.id, art: "miete", stand,
+      titel: `${txt(m.bezeichnung) || "Mietmaterial"}${signal ? " · " + signal.text : zurueck ? " · zurückgegeben" : ""}`,
+      objekt: txt(m.baustelle) || null,
+      zeitraum: [txt(m.beginn), txt(m.rueckgabeGeplant)].filter(Boolean).join(" bis ") || null,
+      datum: txt(m.beginn) || null, frist: zurueck ? null : txt(m.rueckgabeGeplant) || null,
+      herkunft: "materialRepository.uebersicht.miete", geste: { ansicht: "material", id: m.id },
+      beleg: m.anhangId ? "vorhanden" : "fehlt",
+      dokument: m.anhangId ? { dateiId: m.anhangId } : null });
+  }
+  return aus;
+}
+
+// ------------------------------------------------------------
+//  LOHN — les retenues Kraftstoff proposées à la paie.
+// ------------------------------------------------------------
+export function lohnEintraege(lohnabzuege) {
+  const aus = [];
+  for (const z of Array.isArray(lohnabzuege) ? lohnabzuege : []) {
+    if (!z || !z.id) continue;
+    const s = txt(z.status);
+    aus.push({ id: "lohn-abzug:" + z.id, art: "abzug", stand: s === "vorgeschlagen" ? "neu" : "erledigt",
+      titel: `Lohnabzug ${euro(z.betrag) || ""} ${s === "vorgeschlagen" ? "prüfen" : s}`.replace(/\s+/g, " ").trim(),
+      objekt: txt(z.maName) || null, zeitraum: txt(z.monat) || null,
+      datum: txt(z.vorgeschlagenAm || z.createdAt) || null,
+      herkunft: "kraftstoffRepository.lohnabzuege", geste: { ansicht: "lohn", id: z.id } });
+  }
+  return aus;
+}
+
+/** Les lecteurs réels, chargés à la demande (rien n'est importé tant que
+ *  l'interrupteur est éteint et qu'aucune boîte ne s'ouvre). */
+export function standardQuellen({ jetzt = new Date() } = {}) {
+  const heute = mieteHeute(jetzt) || berlinTag(jetzt);
+  return {
+    kraftstoff: async () => {
+      const { kraftstoffRepository } = await import("../kraftstoff/repository.js");
+      return { ok: true, eintraege: kraftstoffEintraege(await kraftstoffRepository.leitstand()) };
+    },
+    material: async () => {
+      const { materialRepository } = await import("../material/repository.js");
+      return { ok: true, eintraege: materialEintraege(await materialRepository.uebersicht(), heute) };
+    },
+    lohn: async () => {
+      const { kraftstoffRepository } = await import("../kraftstoff/repository.js");
+      return { ok: true, eintraege: lohnEintraege(await kraftstoffRepository.lohnabzuege()) };
+    },
+  };
+}
