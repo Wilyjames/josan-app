@@ -33,7 +33,7 @@ import { execSync } from "node:child_process";
 const ROOT = process.cwd();
 export const FAKE = "https://bank.supabase.co";
 export const DIST = process.env.DIST || path.join(os.tmpdir(), "profils-1111-dist");
-const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
+const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell"].find((p) => p && fs.existsSync(p));   // M2 12.11 : CHROME_PATH d abord, sinon le headless-shell ; plus jamais le chrome complet (qui appelle Google)
 
 export function bauen() {
   if (fs.existsSync(path.join(DIST, "index.html"))) return;

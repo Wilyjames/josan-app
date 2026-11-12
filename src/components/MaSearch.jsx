@@ -6,7 +6,7 @@
 //  material (article ouvert), antr, chat. ↑/↓ + Enter, Escape ferme.
 // ============================================================
 import { useMemo, useState, useEffect, useRef } from "react";
-import { tt } from "../i18n.js";
+import { tt } from "../i18n.js"; import { statusWort } from "../modules/gemeinsam/statusWort.js";   // T27 : LA table statut → mot (M2 13:00Z)
 import { C } from "../styles.js";
 import { clean, gleicherName } from "../lib/format.js";
 import { dateLabel } from "../lib/dates.js";
@@ -15,7 +15,7 @@ import { useMaterial } from "../modules/material/hooks.js";
 import { meinMaterial, matArtikelCode, matEinheitCode, matKategorieLabel, scanTreffer } from "../modules/material/logic.js";
 import { lesbar } from "../lib/farbeLesbar.js";
 
-const norm = (s) => String(s || "").toLowerCase(); const ANTRAG_TYP_TEXT = { urlaub: "Urlaubsantrag", krank: "Krankmeldung", vorschuss: "Vorschuss", korr: "Korrektur", korrektur: "Korrektur", tausch: "Tauschanfrage", gespraech: "Mitarbeitergespräch", sonstige: "Sonstiger Antrag", sonst: "Sonstiger Antrag" }; const ANTRAG_STATUS_TEXT = { eingereicht: "eingereicht", in_pruefung: "in Prüfung", pruefung: "in Prüfung", beantragt: "beantragt", kollege: "wartet auf Kollegen", rueckfrage: "Rückfrage", genehmigt: "genehmigt", abgelehnt: "abgelehnt", storniert: "storniert" };   // REV-COMPONENTS 10 (H2) + 17 (P010-5) : les mots du Mitarbeiter (chat/gesendetAnsicht.js#TITEL, « Urlaubsantrag »), pas les codes bruts
+const norm = (s) => String(s || "").toLowerCase(); const ANTRAG_TYP_TEXT = { urlaub: "Urlaubsantrag", krank: "Krankmeldung", vorschuss: "Vorschuss", korr: "Korrektur", korrektur: "Korrektur", tausch: "Tauschanfrage", gespraech: "Mitarbeitergespräch", sonstige: "Sonstiger Antrag", sonst: "Sonstiger Antrag" };   // REV-COMPONENTS 10 (H2) + 17 (P010-5) : les mots du Mitarbeiter (chat/gesendetAnsicht.js#TITEL, « Urlaubsantrag »), pas les codes bruts
 
 /** La recherche, en fonction pure (sortie du composant à l'identique, 08.11 MA-C2) :
  *  MaSearch et la feuille de la palette (modules/ma-suche/MaC2Suche.jsx)
@@ -81,7 +81,7 @@ export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], ma
     // Mes Anträge.
     for (const a of (antraege || [])) {
       if (clean(a.name).toLowerCase() !== clean(name).toLowerCase()) continue;
-      const typText = ANTRAG_TYP_TEXT[a.typ] ? tt(ANTRAG_TYP_TEXT[a.typ]) : a.typ, statusText = ANTRAG_STATUS_TEXT[a.status] ? tt(ANTRAG_STATUS_TEXT[a.status]) : a.status; const hay = norm([a.typ, typText, a.detail, a.grund, a.status, statusText].filter(Boolean).join(" "));
+      const typText = ANTRAG_TYP_TEXT[a.typ] ? tt(ANTRAG_TYP_TEXT[a.typ]) : a.typ, statusText = a.status ? statusWort(a.status) : a.status; const hay = norm([a.typ, typText, a.detail, a.grund, a.status, statusText].filter(Boolean).join(" "));
       if (hay.includes(query))
         add(tt("Antrag"), "📩", typText || tt("Antrag"), [statusText, a.detail || a.grund].filter(Boolean).join(" · "), "antr", null);
     }

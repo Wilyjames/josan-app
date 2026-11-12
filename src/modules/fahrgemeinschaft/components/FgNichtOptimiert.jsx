@@ -6,7 +6,7 @@
 //  l'homme regroupe (Wortlaut 34).
 // ============================================================
 import { useEffect, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { notificationsRepository } from "../../notifications/repository.js"; import { konfliktGlocken, FG_NUR_LESEN } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03, B-04
 
 export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = [],
@@ -117,9 +117,9 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
           </div>))}
 
         {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
-        {nichts && <div className="empty fg-empty">
+        {nichts && <LeerOderFehlerSchalter quelle={FAHRG_KEY}><div className="empty fg-empty">
           <span className="empty-ic" aria-hidden="true">✓</span>
-          {tt("Nichts zu bemängeln — alles Nötige fährt gebündelt.")}</div>}
+          {tt("Nichts zu bemängeln — alles Nötige fährt gebündelt.")}</div></LeerOderFehlerSchalter>}
       </div>
     </section>
   );

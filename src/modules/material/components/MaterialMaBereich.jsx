@@ -25,7 +25,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
 import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit, stueckGanzFehler } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx";
-import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx";
+import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx"; import VerlustMaMelden from "./VerlustMaMelden.jsx";   // H-MAT volet MA : rien sans les deux clés
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
 // sans horodatage complet — date (avec année) + heure, fuseau Europe/Berlin.
@@ -204,7 +204,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
           title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
           onClick={() => { if (nurLesen) return; setScan(true); }}>
           <span>{secIkone("📷")}</span><b>{tt("QR-Code scannen")}</b><small>{nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Mitnehmen oder zurückbringen")}</small>
-        </button>
+        </button>{/* H-MAT volet MA (12.11) : le MA déclare une perte — rendu nul si une clé est éteinte */}<VerlustMaMelden maName={maName} weeks={weeks} toast={toast} nurLesen={nurLesen} />
         <div className="ma-mat-stats">
           <div><strong>{mein.length}</strong><span>{tt("offene Positionen")}</span></div>
           {beiDirKacheln(mein, inventar, gesamt).map((t) => <div key={t.familie || t.einheit} data-anker={"ma-material-bei-dir-" + (t.familie || "teile")}><strong>{t.menge}</strong><span>{t.einheit} {tt("bei dir")}</span></div>)}

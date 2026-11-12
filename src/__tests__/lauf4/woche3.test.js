@@ -24,6 +24,7 @@ import { tmpdir } from "node:os";
 import { liesDrehbuch, DREHBUCH_DIR, PROFILE, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { torOrtPruefen, signierteNamen, definitionsZeile } from "../../../scripts/v10/lauf4/torort.mjs";
 import { codeAnker, ankerHerkunft, ankerPruefen } from "../../../scripts/v10/lauf4/code-anker.mjs";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const WOCHE3_TAGE = ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16"];
 const WERKTAGE_WOCHE3 = ["2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16"];
@@ -248,7 +249,7 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     expect(kommentar, "le module NOMME l'écrivain signé dans un commentaire").toBeGreaterThan(0);
     const wurzel = GESTEN.find((g) => g.id === "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3");
     expect(wurzel.tor).toBe("stammdaten.neuerMitarbeiterMitSpur");
-    const app = readFileSync(join(RACINE, "src/legacy/App.jsx"), "utf8").split("\n");
+    const app = quelle().split("\n");
     const defZeile = app.findIndex((l) => /const mutiereStammdaten=/.test(l)) + 1;
     expect(defZeile).toBeGreaterThan(0);
     const probe = (torOrt, tor = wurzel.tor) => torOrtPruefen({ id: "probe", tor, torOrt }, signiert);
@@ -262,7 +263,10 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     expect([glisse.art, glisse.zeile]).toEqual(["derive", defZeile]);
     // un bout de nom n'est pas le nom : « Stammdaten » est dans « mutiereStammdaten »,
     // mais sa définition (function Stammdaten) est ailleurs → dérive, pas « ok »
-    expect(probe(`src/legacy/App.jsx:${defZeile}`, "probe.Stammdaten").art).toBe("derive");
+    // T36 : `function Stammdaten` vit dans son module ; la ligne citée y porte « mutiereStammdaten » (un appel), pas la définition
+    const STAMM = "src/modules/stammdaten/StammdatenSchirm.jsx";
+    const stammAufruf = readFileSync(join(RACINE, STAMM), "utf8").split("\n").findIndex((l) => l.includes("await mutiereStammdaten(")) + 1;
+    expect(probe(`${STAMM}:${stammAufruf}`, "probe.Stammdaten").art).toBe("derive");
   });
 
   it("⑨ ter le motif de définition, sur des lignes synthétiques : ce qui définit compte, un commentaire, un appel, une chaîne ou un import ne comptent pas (FEHLER 91, auflagen N1/N2 de K1-PRÜFER-R32)", () => {

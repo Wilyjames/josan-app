@@ -49,6 +49,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { AMBER_LESBAR, FOND_JETON } from "../farben.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 // Meme idiome que le banc konf2 voisin : chemin relatif a la racine du depot,
 // sans `process` (que la regle `no-undef` du depot refuse dans un banc).
@@ -62,7 +63,7 @@ import { AMBER_LESBAR, FOND_JETON } from "../farben.js";
 // test qui doit s'adapter au disque, jamais 15 000 lignes de code qui doivent
 // changer de forme pour qu'un test retombe vert.
 const lies = (p) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
-const APP = lies("src/legacy/App.jsx");
+const APP = quelle();
 const PANEL = lies("src/modules/lohn/components/PruefassistentPanel.jsx");
 const BEREICH = lies("src/modules/lohn/components/LohnBereich.jsx");
 

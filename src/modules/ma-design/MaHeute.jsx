@@ -40,7 +40,7 @@ import MaAbweichungMelden from "../audit/components/MaAbweichungMelden.jsx";
 import WeitereSchichtenKarte, { weitereSchichten } from "./WeitereSchichten.jsx";
 import { neuZeit, neuAvatar } from "./neuInTeamAnzeige.js";
 import NachrichtText from "../maTeamB1/NachrichtText.jsx";   // MA-13 (a) : le MÊME rendu que dans les fils de Team
-import { buendeln, vorschau } from "./neuInTeamVorschau.js"; import { mappeSchichtVon } from "./mappeSchicht.js";
+import { buendeln, vorschau } from "./neuInTeamVorschau.js"; import { mappeSchichtVon } from "./mappeSchicht.js"; import { LeerOderFehlerSchalter } from "../gemeinsam/FehlerZustand.jsx"; const HEUTE_QUELLEN = ["state:ln", "state:fahrgemeinschaften", "state:fuelreq", "state:anschlaege", "state:anschlag_lesungen"];   // T28 (12.11) : les clés de « Für dich » (LN_KEY, FAHRGN_KEY, FUELREQ_KEY, ANSCHLAEGE_KEY, LESUNGEN_KEY, en toutes lettres : les bancs bouchonnent ces modules) — tombées, pas de « Nichts offen »
 
 export function Ic({ n, k = "mx-i" }) {
   return <svg className={k} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
@@ -189,7 +189,7 @@ function useAushaengeOffen(leser) {
     return { ...o, autor: a.von ? autorAnzeige(a.von, a.vonRolle) : "", gueltigBis: a.gueltigBis ? berlinDatum(a.gueltigBis) : "" }; }) : roh;
 }
 
-export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt", bereit = true }) {
+export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt", bereit = true, quelle = null }) {   // T28 : `quelle`, les clés lues — tombée, « Nichts offen » devient l'état d'erreur (ui:fehlerzustand)
   // C 11:06Z : tant qu'une source n'est pas lue, aucun compte (« 4 offen · 0/4 » était faux sous charge) : un squelette.
   if (!bereit) return (
     <section className="mx-card" data-anker="start.ma.heute" aria-busy="true">
@@ -215,7 +215,7 @@ export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", 
               ? <button type="button" key={z.id} className="mx-task" data-anker="start.ma.tun" data-id={z.id} onClick={z.tuer}>{inhalt}</button>
               : <div key={z.id} className="mx-task" data-anker="start.ma.tun" data-id={z.id}>{inhalt}</div>;
           })}
-        </div>)) : <p className="mx-lead" data-anker="start.ma.alles">✓ {tt(leerText)}</p>}
+        </div>)) : <LeerOderFehlerSchalter quelle={quelle} className="mx-lead"><p className="mx-lead" data-anker="start.ma.alles">✓ {tt(leerText)}</p></LeerOderFehlerSchalter>}
       {erledigt > 0 ? <div className="mx-done-l" data-anker="heute.erledigt"><Ic n="check" />{erledigt} {tt("heute erledigt")}</div> : null}
     </section>);
 }
@@ -489,7 +489,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   // Für dich / Vor deiner Schicht ne compte qu'une fois TOUT lu : les sources de la liste (gelesen) et la liste des
   // Aushänge, qui retire la ligne « Unterweisung » (null tant qu'elle n'est pas lue).
   const bereit = !!gelesen && (!leser || !!V.aushaenge || aushaengeOffen !== null);
-  const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt} titel={titel} bereit={bereit}
+  const aufgaben = <AufgabenKarte liste={liste} erledigt={erledigt} titel={titel} bereit={bereit} quelle={HEUTE_QUELLEN}
     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." />;
   const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} nurLesen={nurLesen} />;
   const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} nurLesen={nurLesen} /> : null;

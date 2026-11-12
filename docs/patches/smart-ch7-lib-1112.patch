@@ -1,0 +1,684 @@
+diff --git a/src/lib/entscheidungen.js b/src/lib/entscheidungen.js
+index a324adec28..299f5b82ab 100644
+--- a/src/lib/entscheidungen.js
++++ b/src/lib/entscheidungen.js
+@@ -92,7 +92,7 @@ import { DAYS } from "./dates.js";
+ // read_from["entscheidungen:nur_recht"] = "an" (app_config) ; absent = AUS,
+ // la file reste celle d'avant.
+ import { rechtOderStandard } from "./rechteSpeicher.js";
+-import { schalterAn } from "../data/backendFlag.js";
++import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
+ export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
+ const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
+ 
+@@ -871,7 +871,7 @@ const impaktVon = (r) => (IMPAKT.includes(r.impakt) ? r.impakt : "termin");
+ 
+ /** La règle par son code — index construit une fois. */
+ const REGEL_INDEX = new Map(ENTSCHEIDUNG_REGELN.map((r) => [r.regel, r]));
+-export const regelVon = (code) => REGEL_INDEX.get(String(code || "")) || null;
++export const regelVon = (code) => REGEL_INDEX.get(String(code || "")) || schalterRegelVon(code) || null;   // SMART CH7 : + les règles à interrupteur (fin de fichier)
+ 
+ // ------------------------------------------------------------
+ //  LES ANCRES DU REGISTRE (section 4A, règle 4 : « la file, les cloches et la
+@@ -989,7 +989,7 @@ function objektLesen(x) {
+     //  qui ne les écrit pas produit exactement l'entrée d'hier.
+     // ------------------------------------------------------------
+     stand: text(x.stand),
+-    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null,
++    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null, ...(Array.isArray(x.fuer) ? { fuer: x.fuer.map(text).filter(Boolean) } : null),   // SMART CH7 : `fuer` seulement si la source le nomme
+   };
+ }
+ 
+@@ -1227,7 +1227,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
+     // liste vide dirait « rien n'est touché ».
+     stand: (objekt && objekt.stand) || null,
+     betroffen: (objekt && objekt.betroffen) || null,
+-    nichtGemessen: !!nichtGemessen,
++    nichtGemessen: !!nichtGemessen, ...(objekt && Array.isArray(objekt.fuer) ? { fuer: objekt.fuer } : null),   // SMART CH7
+   };
+ }
+ 
+@@ -1244,7 +1244,7 @@ function roheFile(welt) {
+   const w = welt && typeof welt === "object" ? welt : {};
+   const out = [];
+ 
+-  for (const r of ENTSCHEIDUNG_REGELN) {
++  for (const r of regelnMitSchalter()) {   // SMART CH7 : la table d'avant, + les règles dont l'interrupteur est « an »
+     // La première source qui a répondu gagne : la forme NOMMÉE passe devant
+     // le simple compte, parce qu'elle sait dire de quelle Schicht il s'agit.
+     let gelesen = { art: "stumm" };
+@@ -1255,7 +1255,7 @@ function roheFile(welt) {
+     }
+     const regelMitQuelle = { ...r, quellenGelesen: quelleName || r.quellen[0] };
+ 
+-    if (gelesen.art === "stumm") {
++    if (gelesen.art === "stumm") { if (r.nurWennGefragt && r.quellen.every((q) => w[q] === undefined)) continue;   // SMART CH7 : source pas demandée ici → la règle se tait ; `null` → « nicht gemessen »
+       out.push(eintrag(regelMitQuelle, {
+         schluessel: SCHLUESSEL_GESAMT, o: null, n: null, nichtGemessen: true,
+       }));
+@@ -1366,7 +1366,7 @@ export function entscheidungenFuer(profil, welt, nurRechtEin = nurRechtAn()) {
+       const ziel = zielFuer(e.regel, p);
+       return ziel === e.ziel ? e : { ...e, ziel };
+     })
+-    .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin));
++    .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin) && (!Array.isArray(e.fuer) || e.fuer.includes(p)));   // SMART CH7 : un fait nommé `fuer` ne va qu'à ces profils
+ }
+ 
+ /** R3.4 · 28.10.2026 (perf boot) — ce profil lit-il au moins UNE de ces
+@@ -1524,3 +1524,63 @@ export const ENTSCHEIDUNG_AKTIONEN = Object.freeze({
+   DELEGIERT: "entscheidung_delegiert",
+   GESCHLOSSEN: "entscheidung_geschlossen",
+ });
++
++// ------------------------------------------------------------
++//  SMART CH7 · 12.11.2026 — LES RÈGLES PORTÉES PAR UN INTERRUPTEUR.
++//  (docs/PLAN-SMART-1112.md CH7 ; code neuf EN FIN de fichier : les lignes
++//  au-dessus sont citées par numéro.)
++//  Hors de `ENTSCHEIDUNG_REGELN` : interrupteur AUS (aucune entrée), la file
++//  est celle d'avant, au bit près. `nurWennGefragt` : la source n'est livrée
++//  que par l'écran qui la lit (la Lage) ; ailleurs elle est `undefined` et la
++//  règle se tait au lieu d'écrire « nicht gemessen » partout.
++//  Interrupteur : read_from["smart.kette_kompass"] = "an" (docs/schalter/smart-kette-kompass.md).
++// ------------------------------------------------------------
++export const KETTE_KOMPASS_SCHALTER = "smart.kette_kompass";
++export const SCHALTER_REGELN = Object.freeze([
++  {
++    // « Chaque étape d'une Kette nourrit le Kompass de son responsable »
++    // (concept V5 §3 ligne 6). Producteur : `kettenSchritteWartend`
++    // (lib/ketten/ketteKompass.js) ; un fait par chaîne, au seul profil qui
++    // doit agir (`fuer`), fermé quand l'étape est faite.
++    regel: "kette_schritt_wartet", herkunft: "smart-ch7",
++    schalter: KETTE_KOMPASS_SCHALTER, nurWennGefragt: true,
++    quellen: ["ketteSchritteWartend"],
++    schwere: "orange", ic: "🔗", impakt: "termin", schicht: "plan",
++    ziel: "lage", besitzer: "einsatzleiter",
++    text: "Kette wartet auf dich",
++    abschluss: "Der Schritt ist erledigt und seine angekündigte Bedingung ist erfüllt: die Kette geht zum nächsten Schritt.",
++    ursache: "Ein Schritt dieser Kette ist an der Reihe und wartet auf dich.",
++    textJeStand: {
++      freigabe: {
++        text: "Kette wartet auf dein Ja",
++        ursache: "Der nächste Schritt dieser Kette wartet auf deine Zustimmung. Ohne Ja geht die Kette nicht weiter.",
++      },
++      antwort: {
++        text: "Kette wartet auf deine Antwort",
++        ursache: "Die Kette hat dir eine Aufgabe gestellt. Sie geht weiter, sobald deine Aufgabe erledigt ist.",
++      },
++    },
++  },
++]);
++
++/** Les règles actives : la table d'avant, plus celles dont l'interrupteur est
++ *  « an ». Interrupteur illisible = AUS. */
++function regelnMitSchalter() {
++  let karte = {};
++  try { karte = readFromKarte() || {}; } catch { karte = {}; }
++  const an = SCHALTER_REGELN.filter((r) => karte[r.schalter] === "an");
++  return an.length ? [...ENTSCHEIDUNG_REGELN, ...an] : ENTSCHEIDUNG_REGELN;
++}
++
++/** Une règle à interrupteur par son code (connue même AUS : rien ne la produit alors). */
++function schalterRegelVon(code) {
++  const c = String(code || "");
++  return SCHALTER_REGELN.find((r) => r.regel === c) || null;
++}
++
++/** Un interrupteur SMART lu sur la carte read_from : « an » seulement ; carte
++ *  illisible = AUS. Exporté pour lage.js (qui n'importe pas backendFlag.js
++ *  lui-même : la carte temps réel statique reste celle d'avant). */
++export function smartSchalterAn(name) {
++  try { return (readFromKarte() || {})[name] === "an"; } catch { return false; }
++}
+diff --git a/src/lib/ketten/__tests__/kette-kompass.test.js b/src/lib/ketten/__tests__/kette-kompass.test.js
+new file mode 100644
+index 0000000000..eb12a0c253
+--- /dev/null
++++ b/src/lib/ketten/__tests__/kette-kompass.test.js
+@@ -0,0 +1,192 @@
++// ============================================================
++//  SMART CH7 · 12.11.2026 — banc « les étapes des Ketten deviennent des tâches
++//  du Kompass » (docs/PLAN-SMART-1112.md, CH7).
++//
++//  FIN (plan) : une chaîne de banc à trois étapes produit exactement une ligne
++//  Kompass chez le responsable de l'étape en cours, qui disparaît sur le fait
++//  de clôture. AUS : read_from["smart.kette_kompass"] absent = la file et la
++//  Lage d'avant, au bit près.
++//
++//  Le module neuf est importé à la demande : avant le chantier, chaque
++//  assertion EIN rougit pour elle-même (module absent → `null`), et les
++//  assertions AUS restent vertes (ce sont les gardes du « rien ne change »).
++// ============================================================
++import { describe, it, expect, afterEach } from "vitest";
++import { entscheidungen, entscheidungenFuer } from "../../entscheidungen.js";
++import { kompassFuerProfil } from "../../kompass.js";
++import { lageFuer } from "../../smart/lage.js";
++import { ketteDefinition, freigabe } from "../kette.js";
++import { _readFromFuerBank } from "../../../data/backendFlag.js";
++
++const SCHALTER = "smart.kette_kompass";
++const JETZT = "2026-11-12T08:00:00.000Z";
++const PROFILE = ["einsatzleiter", "verwaltung", "material", "unterkunft", "lnb", "projektmanager", "teamleiter", "qm"];
++
++const modul = async () => {
++  try { return await import("../ketteKompass.js"); } catch { return null; }
++};
++const an = () => _readFromFuerBank({ [SCHALTER]: "an" });
++const aus = () => _readFromFuerBank({});
++afterEach(() => aus());
++
++// La chaîne de banc : trois étapes ; la première se fait ici (oui du profil qui
++// ouvre), les deux suivantes posent une tâche chez leur porteur.
++const defMit = (t2, t3) => ketteDefinition({
++  code: "bank_drei",
++  schritte: [
++    { nr: 1, code: "s1", tor: "bank.tor", bereich: "plan", umkehrbar: true, kern: true },
++    { nr: 2, code: "s2", tor: "todoRepository.todoSpeichern", bereich: "koordination", umkehrbar: true,
++      zugewiesen: true, traeger: t2, bedingungCode: "b2" },
++    { nr: 3, code: "s3", tor: "todoRepository.todoSpeichern", bereich: "koordination", umkehrbar: true,
++      zugewiesen: true, traeger: t3, bedingungCode: "b3" },
++  ],
++});
++const fg = (rang) => freigabe({ von: "Bank", rolle: "einsatzleiter", am: "2026-11-10T09:00:00.000Z", rang });
++const schritt = (code, stand, extra = {}) => ({ code, stand, rang: 0, freigabe: null, ergebnis: null, refus: null, versuche: 0, ...extra });
++const ketteMit = (stands) => ({
++  id: "bank_drei:B1", kette: "bank_drei", kontext: { baustelle: "Bank-Baustelle" },
++  eroeffnetAm: "2026-11-10T08:00:00.000Z", eroeffnetRolle: "einsatzleiter", abgebrochen: null,
++  schritte: [
++    schritt("s1", stands[0], stands[0] === "erledigt" ? { freigabe: fg(1), am: "2026-11-10T09:30:00.000Z" } : {}),
++    schritt("s2", stands[1], stands[1] === "erledigt" ? { freigabe: fg(2), am: "2026-11-10T10:00:00.000Z", ergebnis: { aufgaben: ["t2"] } } : {}),
++    schritt("s3", stands[2], stands[2] === "erledigt" ? { freigabe: fg(3), am: "2026-11-10T10:05:00.000Z", ergebnis: { aufgaben: ["t3"] } } : {}),
++  ],
++});
++
++/** Les lignes Kompass de la règle CH7 chez ce profil. */
++function linien(m, profil, kette, def, todos) {
++  const src = m ? m.kettenSchritteWartend([kette], { definitionen: { bank_drei: def }, todos }) : undefined;
++  const k = kompassFuerProfil(profil, { ketteSchritteWartend: src }, { jetzt: JETZT, aufschuebe: [] });
++  return k.aufgaben.filter((a) => a.regel === "kette_schritt_wartet");
++}
++
++describe("CH7 · AUS : rien ne change", () => {
++  it("sans interrupteur, la source des étapes n'ajoute aucun fait à la file", () => {
++    aus();
++    const ohne = entscheidungen({ jetzt: JETZT });
++    const mit = entscheidungen({ jetzt: JETZT, ketteSchritteWartend: [{ id: "x#s1", name: "X", fuer: ["verwaltung"], stand: "freigabe" }] });
++    expect(mit).toEqual(ohne);
++    expect(mit.some((e) => e.regel === "kette_schritt_wartet")).toBe(false);
++  });
++
++  it("sans interrupteur, la Lage n'a pas de vue « ketten » et son Kompass est celui d'avant", () => {
++    aus();
++    const welt = { jetzt: JETZT };
++    const a = lageFuer("einsatzleiter", welt, { jetzt: JETZT, aufschuebe: [], erlaubt: ["lage"], quellen: { ketten: [] } });
++    const b = lageFuer("einsatzleiter", welt, { jetzt: JETZT, aufschuebe: [], erlaubt: ["lage"], quellen: {} });
++    expect("ketten" in a).toBe(false);
++    expect(a.kompass).toEqual(b.kompass);
++  });
++});
++
++describe("CH7 · EIN : une ligne chez le responsable de l'étape en cours", () => {
++  it("le module des étapes existe", async () => {
++    expect(await modul()).not.toBeNull();
++  });
++
++  it("étape 1 sans oui : une seule ligne, chez le profil qui a ouvert, « wartet auf dein Ja »", async () => {
++    an(); const m = await modul();
++    const def = defMit("verwaltung", "material");
++    const k = ketteMit(["offen", "offen", "offen"]);
++    const ein = linien(m, "einsatzleiter", k, def, []);
++    expect(ein.length).toBe(1);
++    expect(ein[0].text).toBe("Kette wartet auf dein Ja");
++    expect(linien(m, "verwaltung", k, def, []).length).toBe(0);
++    expect(linien(m, "material", k, def, []).length).toBe(0);
++  });
++
++  it("étape 2 posée : la ligne passe chez son porteur, puis disparaît sur le fait de clôture", async () => {
++    an(); const m = await modul();
++    const def = defMit("verwaltung", "material");
++    const k = ketteMit(["erledigt", "erledigt", "offen"]);
++    const offen = [{ id: "t2", status: "offen" }];
++    const v = linien(m, "verwaltung", k, def, offen);
++    expect(v.length).toBe(1);
++    expect(v[0].text).toBe("Kette wartet auf deine Antwort");
++    expect(linien(m, "einsatzleiter", k, def, offen).length).toBe(0);
++    // Le fait de clôture : la tâche de la Verwaltung est faite.
++    const fertig = [{ id: "t2", status: "erledigt" }];
++    expect(linien(m, "verwaltung", k, def, fertig).length).toBe(0);
++    // L'étape suivante attend l'oui de celui qui a ouvert.
++    expect(linien(m, "einsatzleiter", k, def, fertig).length).toBe(1);
++  });
++
++  it("chaîne entièrement faite et conditions observées : plus aucune ligne", async () => {
++    an(); const m = await modul();
++    const def = defMit("verwaltung", "material");
++    const k = ketteMit(["erledigt", "erledigt", "erledigt"]);
++    const todos = [{ id: "t2", status: "geprueft" }, { id: "t3", status: "erledigt" }];
++    for (const p of ["einsatzleiter", "verwaltung", "material"]) expect(linien(m, p, k, def, todos).length).toBe(0);
++  });
++
++  it("condition non lue : la ligne reste et le dit (jamais un faux vert)", async () => {
++    an(); const m = await modul();
++    const def = defMit("verwaltung", "material");
++    const k = ketteMit(["erledigt", "erledigt", "offen"]);
++    const src = m ? m.kettenSchritteWartend([k], { definitionen: { bank_drei: def }, todos: null }) : null;
++    expect(Array.isArray(src) && src.length === 1 && src[0].ungelesen === true && src[0].fuer[0] === "verwaltung").toBe(true);
++  });
++
++  it("chacun des huit profils prévus reçoit la ligne quand l'étape l'attend, et lui seul", async () => {
++    an(); const m = await modul();
++    for (const p of PROFILE) {
++      const andere = p === "material" ? "unterkunft" : "material";
++      const def = defMit(p, andere);
++      const k = ketteMit(["erledigt", "erledigt", "offen"]);
++      const todos = [{ id: "t2", status: "offen" }];
++      expect([p, linien(m, p, k, def, todos).length]).toEqual([p, 1]);
++      expect([p, linien(m, andere, k, def, todos).length]).toEqual([p, 0]);
++    }
++  });
++
++  it("source demandée mais muette (null) : « nicht gemessen », jamais zéro", () => {
++    an();
++    const e = entscheidungen({ jetzt: JETZT, ketteSchritteWartend: null }).filter((x) => x.regel === "kette_schritt_wartet");
++    expect(e.length).toBe(1);
++    expect(e[0].nichtGemessen).toBe(true);
++  });
++
++  it("source non demandée (autres écrans) : la règle se tait", () => {
++    an();
++    expect(entscheidungen({ jetzt: JETZT }).some((x) => x.regel === "kette_schritt_wartet")).toBe(false);
++  });
++
++  it("un autre profil ne voit jamais la ligne d'un profil nommé", () => {
++    an();
++    const welt = { jetzt: JETZT, ketteSchritteWartend: [{ id: "x#s2", name: "X", fuer: ["verwaltung"], stand: "antwort" }] };
++    expect(entscheidungenFuer("verwaltung", welt).filter((e) => e.regel === "kette_schritt_wartet").length).toBe(1);
++    expect(entscheidungenFuer("teamleiter", welt).filter((e) => e.regel === "kette_schritt_wartet").length).toBe(0);
++  });
++
++  it("la Lage montre la vue « Ketten » : läuft, wartet auf dich, seit", async () => {
++    an();
++    const ketten = [{
++      id: "neuer_auftrag:a1", kette: "neuer_auftrag", kontext: { baustelle: "Bank-Baustelle", auftragId: "a1" },
++      eroeffnetAm: "2026-11-10T08:00:00.000Z", eroeffnetRolle: "einsatzleiter", abgebrochen: null,
++      stand: "vorbereitet",
++      schritte: ["baustelle_anlegen", "machbarkeit_entscheiden", "posten_eroeffnen", "material_planen", "unterkunft_pruefen", "einweisung_vorbereiten"]
++        .map((c) => schritt(c, "offen")),
++    }];
++    const l = lageFuer("einsatzleiter", { jetzt: JETZT }, { jetzt: JETZT, aufschuebe: [], erlaubt: ["lage"], quellen: { ketten } });
++    expect(l.ketten && l.ketten.gelesen).toBe(true);
++    expect(l.ketten && l.ketten.laeuft).toBe(1);
++    expect(l.ketten && l.ketten.wartetAufDich.map((w) => [w.schritt, w.art, w.seit])).toEqual([["baustelle_anlegen", "freigabe", "2026-11-10T08:00:00.000Z"]]);
++    expect(l.kompass.aufgaben.filter((a) => a.regel === "kette_schritt_wartet").length).toBe(1);
++    const pm = lageFuer("projektmanager", { jetzt: JETZT }, { jetzt: JETZT, aufschuebe: [], erlaubt: ["lage"], quellen: { ketten } });
++    expect(pm.ketten && pm.ketten.wartetAufDich.length).toBe(0);
++    expect(pm.ketten && pm.ketten.wartetAufAndere).toBe(1);
++    // Le magasin muet : la vue dit « nicht gelesen », sans chiffre.
++    const stumm = lageFuer("einsatzleiter", { jetzt: JETZT }, { jetzt: JETZT, aufschuebe: [], erlaubt: ["lage"], quellen: { ketten: null } });
++    expect(stumm.ketten && stumm.ketten.gelesen).toBe(false);
++    expect(stumm.ketten && stumm.ketten.laeuft).toBe(null);
++  });
++
++  it("la ligne porte la condition de clôture et la dimension Kette", async () => {
++    an(); const m = await modul();
++    const def = defMit("verwaltung", "material");
++    const l = linien(m, "verwaltung", ketteMit(["erledigt", "erledigt", "offen"]), def, [{ id: "t2", status: "offen" }]);
++    expect(l.length === 1 && typeof l[0].abschluss === "string" && l[0].abschluss.length > 0).toBe(true);
++    const { dimensionVonRegel } = await import("../../smart/dimensionen.js");
++    expect(dimensionVonRegel("kette_schritt_wartet")).toEqual({ id: "kette", bekannt: true });
++  });
++});
+diff --git a/src/lib/ketten/ketteKompass.js b/src/lib/ketten/ketteKompass.js
+new file mode 100644
+index 0000000000..195988a489
+--- /dev/null
++++ b/src/lib/ketten/ketteKompass.js
+@@ -0,0 +1,163 @@
++// ============================================================
++//  SMART CH7 · 12.11.2026 — LES ÉTAPES DES KETTEN DEVIENNENT DES TÂCHES DU
++//  KOMPASS (docs/PLAN-SMART-1112.md, CH7 ; concept V5 §3 ligne 6 : « chaque
++//  étape d'une Kette nourrit le Kompass de son responsable »).
++//
++//  CE FICHIER EST PUR : aucune I/O, aucun React, aucune horloge. Il lit une
++//  chaîne (l'enregistrement de `state:ketten`, tel que `kettenRepository.liste`
++//  le rend) et sa définition, et il dit QUI la chaîne attend maintenant.
++//
++//  L'ÉTAPE EN COURS. Les étapes se lisent dans l'ordre de leur numéro. La
++//  première étape qui n'est pas « faite » est l'étape en cours. Une étape est
++//  « faite » quand elle est `erledigt` ET que sa condition annoncée
++//  (`bedingungCode`) est observée vraie — la même lecture que
++//  `dossierAbschluss` (kette.js) : le oui seul ne ferme rien.
++//
++//  QUI ELLE ATTEND.
++//   · étape pas encore `erledigt` → le profil qui a ouvert la chaîne : c'est
++//     lui qui dit oui (art `freigabe`) ;
++//   · étape `erledigt` dont la condition n'est pas observée → le porteur de
++//     l'étape (`traeger`), à défaut celui qui a ouvert (art `antwort`).
++//  Une condition NON LUE (ni `beobachtet`, ni tâche lisible) n'est pas une
++//  condition remplie : l'étape reste en cours et le dit (`ungelesen: true`).
++//
++//  UN SEUL FAIT PAR CHAÎNE, À UN SEUL PROFIL. Le fait porte `fuer` (la liste
++//  des profils qui le reçoivent) : la file ne le montre qu'à eux.
++// ============================================================
++import { ABWESENHEIT_KETTE } from "./abwesenheit.js";
++import { BAUSTELLENENDE_KETTE } from "./baustellenende.js";
++import { NEUER_AUFTRAG_KETTE } from "./neuerAuftrag.js";
++import { AUFNAHME_KETTE } from "./aufnahme.js";
++import { AUDIT_PROBE_KETTE } from "./auditProbe.js";
++import { schrittStand, ausfuehrungsSchluessel } from "./kette.js";
++
++const txt = (v) => String(v == null ? "" : v).trim();
++const liste = (v) => (Array.isArray(v) ? v : []);
++
++/** Les définitions connues, par code — les MÊMES objets que
++ *  `KETTEN_DEFINITIONEN` (repository.js), importés sans la couche I/O. */
++export const KETTE_KOMPASS_DEFINITIONEN = Object.freeze(Object.fromEntries([
++  ...[ABWESENHEIT_KETTE, BAUSTELLENENDE_KETTE, NEUER_AUFTRAG_KETTE, AUFNAHME_KETTE, AUDIT_PROBE_KETTE]
++    .map((d) => [d.code, d]),
++]));
++
++/** Les deux sortes d'attente. */
++export const WARTE_ART = Object.freeze({ FREIGABE: "freigabe", ANTWORT: "antwort" });
++
++/** Les tâches qu'une étape a posées (même lecture que `aufgabenDesSchritts`). */
++function aufgabenIds(kette, st) {
++  const ids = st && st.ergebnis && Array.isArray(st.ergebnis.aufgaben) ? st.ergebnis.aufgaben.filter(Boolean) : [];
++  return ids.length ? ids : [ausfuehrungsSchluessel(kette && kette.id, st && st.code)];
++}
++
++/** La condition annoncée de l'étape : `true`, `false`, ou `null` (non lue). */
++function bedingungGelesen(kette, d, st, { beobachtet, todos }) {
++  if (beobachtet && Object.prototype.hasOwnProperty.call(beobachtet, d.bedingungCode)) {
++    const w = beobachtet[d.bedingungCode];
++    return w === true ? true : (w === false ? false : null);
++  }
++  if (d.zugewiesen && Array.isArray(todos)) {
++    return aufgabenIds(kette, st).every((aid) => {
++      const t = todos.find((x) => x && x.id === aid) || null;
++      return !!t && (t.status === "erledigt" || t.status === "geprueft");
++    });
++  }
++  return null;
++}
++
++/** L'heure d'une étape : son exécution, sinon son oui. */
++const schrittZeit = (st) => (st && (txt(st.am) || (st.freigabe && txt(st.freigabe.am)))) || "";
++
++/**
++ *  QUI CETTE CHAÎNE ATTEND MAINTENANT.
++ *  @param def     la définition (`ketteDefinition`)
++ *  @param kette   l'enregistrement du magasin
++ *  @param opt     { beobachtet: {code → bool|null}, todos: Array|null }
++ *  @returns `null` quand la chaîne n'attend personne (finie, interrompue, ou
++ *           sans définition), sinon
++ *           `{ schritt, nr, art, wer, seit, ungelesen }`.
++ */
++export function ketteWartetAuf(def, kette, opt = {}) {
++  if (!def || !kette || kette.abgebrochen) return null;
++  const o = opt && typeof opt === "object" ? opt : {};
++  const eroeffner = txt(kette.eroeffnetRolle) || null;
++  const schritte = [...liste(def.schritte)].sort((a, b) => (a.nr || 0) - (b.nr || 0));
++  let vorher = txt(kette.eroeffnetAm) || null;
++  for (const d of schritte) {
++    const st = schrittStand(kette, d.code);
++    if (!st || st.stand !== "erledigt") {
++      return { schritt: d.code, nr: d.nr, art: WARTE_ART.FREIGABE, wer: eroeffner, seit: vorher, ungelesen: false };
++    }
++    if (d.bedingungCode) {
++      const w = bedingungGelesen(kette, d, st, o);
++      if (w !== true) {
++        return {
++          schritt: d.code, nr: d.nr, art: WARTE_ART.ANTWORT,
++          wer: txt(d.traeger) || eroeffner, seit: schrittZeit(st) || vorher, ungelesen: w === null,
++        };
++      }
++    }
++    vorher = schrittZeit(st) || vorher;
++  }
++  return null;
++}
++
++/** Le nom de l'objet d'une chaîne, tel que le contexte le porte. */
++function ketteName(k) {
++  const x = (k && k.kontext) || {};
++  return txt(x.baustelle) || txt(x.name) || txt(x.anr) || txt(x.akte) || "";
++}
++
++/**
++ *  LA SOURCE DE LA FILE : un objet par chaîne ouverte qui attend quelqu'un.
++ *  `null` reste `null` (le magasin s'est tu) ; `undefined` reste `undefined`.
++ *  @param ketten  les chaînes (`kettenRepository.liste`, ou les ouvertes)
++ *  @param opt     { definitionen, todos, beobachtet: {ketteId → {…}} }
++ */
++export function kettenSchritteWartend(ketten, opt = {}) {
++  if (ketten === undefined || ketten === null) return ketten;
++  if (!Array.isArray(ketten)) return null;
++  const o = opt && typeof opt === "object" ? opt : {};
++  const defs = o.definitionen || KETTE_KOMPASS_DEFINITIONEN;
++  const out = [];
++  for (const k of ketten) {
++    if (!k || !txt(k.id)) continue;
++    const def = defs[txt(k.kette)] || null;
++    const beob = o.beobachtet && o.beobachtet[k.id] ? o.beobachtet[k.id] : null;
++    const w = ketteWartetAuf(def, k, { beobachtet: beob, todos: o.todos });
++    if (!w) continue;
++    out.push({
++      id: `${txt(k.id)}#${w.schritt}`,
++      name: ketteName(k) || txt(k.id),
++      baustelle: txt(k.kontext && k.kontext.baustelle),
++      person: txt(k.kontext && k.kontext.abwesender),
++      zeit: w.seit || "",
++      stand: w.art,
++      fuer: w.wer ? [w.wer] : [],
++      kette: txt(k.kette),
++      ketteId: txt(k.id),
++      schritt: w.schritt,
++      nr: w.nr,
++      ungelesen: w.ungelesen,
++    });
++  }
++  return out;
++}
++
++/**
++ *  LA VUE « KETTEN » DE LA LAGE : ce qui court, ce qui attend CE profil, depuis
++ *  quand. Trois états : `gelesen: false` quand la source n'a pas répondu.
++ */
++export function kettenLage(profil, ketten, opt = {}) {
++  const p = txt(profil);
++  const w = kettenSchritteWartend(ketten, opt);
++  if (!Array.isArray(w)) return { gelesen: false, laeuft: null, wartetAufDich: [], wartetAufAndere: null };
++  const offen = ketten.filter((k) => k && !k.abgebrochen && txt(k.stand) !== "erledigt" && txt(k.stand) !== "abgebrochen");
++  const mir = w.filter((x) => x.fuer.includes(p));
++  return {
++    gelesen: true,
++    laeuft: offen.length,
++    wartetAufDich: mir.map((x) => ({ id: x.id, kette: x.kette, schritt: x.schritt, nr: x.nr, art: x.stand, seit: x.zeit || null, name: x.name, ungelesen: x.ungelesen })),
++    wartetAufAndere: w.length - mir.length,
++  };
++}
+diff --git a/src/lib/kompass.js b/src/lib/kompass.js
+index 09e1b33df4..1aac9c2513 100644
+--- a/src/lib/kompass.js
++++ b/src/lib/kompass.js
+@@ -326,7 +326,7 @@ export function aufschubFuer(e, aufschuebe, jetzt) {
+ function aufgabeVon(e, profil, aufschub) {
+   const regel = text(e.regel);
+   const ziel = zielMitAnker(e, profil);
+-  const bedingung = ABSCHLUSS_BEDINGUNG[regel] || null;
++  const bedingung = abschlussVon(regel);   // SMART CH7
+   const verantwortlich = text(e.besitzer) || null;
+   const frist = text(e.frist) || null;
+   return {
+@@ -540,7 +540,7 @@ function kopfPunkt(e) {
+     text: e.text, ursache: e.ursache,
+     baustelle: e.baustelle, tag: e.tag, person: e.person,
+     objekte: e.objekte, anzahl: e.anzahl,
+-    abschluss: ABSCHLUSS_BEDINGUNG[text(e.regel)] || null,
++    abschluss: abschlussVon(text(e.regel)),   // SMART CH7
+     nichtGemessen: e.nichtGemessen === true,
+   };
+ }
+@@ -575,4 +575,14 @@ export const ALLE_REGEL_CODES = Object.freeze(ENTSCHEIDUNG_REGELN.map((r) => r.r
+ /** La condition de clôture d'une règle, ou `null`. Un code inconnu rend
+  *  `null` : il ne reçoit pas une phrase inventée. */
+ export const abschlussBedingung = (regel) =>
+-  (regelVon(regel) ? (ABSCHLUSS_BEDINGUNG[text(regel)] || null) : null);
++  (regelVon(regel) ? abschlussVon(text(regel)) : null);   // SMART CH7
++
++// SMART CH7 · 12.11.2026 — une règle portée par un interrupteur
++// (`SCHALTER_REGELN`, entscheidungen.js) déclare sa condition de clôture sur
++// elle-même (`abschluss`) : la table fermée ABSCHLUSS_BEDINGUNG reste celle
++// des règles de la maison, au bit près.
++function abschlussVon(regel) {
++  if (ABSCHLUSS_BEDINGUNG[regel]) return ABSCHLUSS_BEDINGUNG[regel];
++  const r = regelVon(regel);
++  return (r && r.schalter && r.abschluss) || null;
++}
+diff --git a/src/lib/smart/dimensionen.js b/src/lib/smart/dimensionen.js
+index e149c4cec5..12d9c29a3e 100644
+--- a/src/lib/smart/dimensionen.js
++++ b/src/lib/smart/dimensionen.js
+@@ -112,7 +112,7 @@ export const REGEL_DIMENSION = Object.freeze({
+ /** La dimension d'une règle : `{ id, bekannt }`. `bekannt: false` quand la
+  *  règle n'est pas nommée ici et tombe sur le Kompass par défaut. */
+ export function dimensionVonRegel(regel) {
+-  const r = String(regel == null ? "" : regel).trim();
++  const r = String(regel == null ? "" : regel).trim(); if (Object.prototype.hasOwnProperty.call(SCHALTER_REGEL_DIMENSION, r)) return { id: SCHALTER_REGEL_DIMENSION[r], bekannt: true };   // SMART CH7
+   if (Object.prototype.hasOwnProperty.call(REGEL_DIMENSION, r)) {
+     return { id: REGEL_DIMENSION[r], bekannt: true };
+   }
+@@ -141,3 +141,10 @@ export function dimensionZiel(id, erlaubt) {
+   for (const v of liste) if (ok.has(v)) return v;
+   return null;
+ }
++
++/** SMART CH7 · 12.11.2026 — la dimension des règles portées par un
++ *  interrupteur (`SCHALTER_REGELN`, entscheidungen.js), hors de la table
++ *  REGEL_DIMENSION qui ne nomme que les règles de la maison. */
++export const SCHALTER_REGEL_DIMENSION = Object.freeze({
++  kette_schritt_wartet: DIMENSION.KETTE,
++});
+diff --git a/src/lib/smart/lage.js b/src/lib/smart/lage.js
+index 37324f1367..210e898656 100644
+--- a/src/lib/smart/lage.js
++++ b/src/lib/smart/lage.js
+@@ -143,7 +143,7 @@ export function lageFuer(profil, welt, opt = {}) {
+   const jetzt = txt(o.jetzt) || new Date().toISOString();
+   const q = o.quellen && typeof o.quellen === "object" ? o.quellen : {};
+   const erlaubt = Array.isArray(o.erlaubt) ? o.erlaubt : [];
+-  const k = kompassFuerProfil(txt(profil), welt, { jetzt, aufschuebe: o.aufschuebe });
++  const k = kompassFuerProfil(txt(profil), weltMitKetten(welt, q), { jetzt, aufschuebe: o.aufschuebe });   // SMART CH7 : AUS = `welt` lui-même
+ 
+   //  S084-1 : les seaux viennent de la LISTE des horizons, pour qu'un horizon
+   //  ajouté ne laisse pas `horizonte[...]` à `undefined` et ne fasse pas
+@@ -185,7 +185,7 @@ export function lageFuer(profil, welt, opt = {}) {
+     ziel: d.id === DIMENSION.KOMPASS ? null : dimensionZiel(d.id, erlaubt),
+   }));
+ 
+-  return {
++  return lageMitSmart(txt(profil), welt, q, jetzt, {   // SMART CH7/CH8 (12.11.) : les vues à interrupteur, en fin de fichier
+     gelesen: !!k.gelesen,
+     kompass: k,
+     horizonte,
+@@ -196,7 +196,7 @@ export function lageFuer(profil, welt, opt = {}) {
+       liste: Array.isArray(auftraegeListe) ? auftraegeListe : [],
+       offen: auftraegeOffen ? auftraegeOffen.length : null,
+     },
+-  };
++  });
+ }
+ 
+ // ============================================================
+@@ -228,3 +228,34 @@ export function lageQuellenAus({ ketten = undefined, projekte = undefined } = {}
+     : projekte;
+   return { ketten: offeneKetten, varianten: offeneVarianten };
+ }
++
++// ============================================================
++//  SMART CH7 · 12.11.2026 — LES ÉTAPES DES KETTEN DANS LE KOMPASS ET LA VUE
++//  « KETTEN » DE LA LAGE (docs/PLAN-SMART-1112.md CH7), derrière
++//  read_from["smart.kette_kompass"] = "an". Code neuf EN FIN de fichier (les
++//  lignes au-dessus sont citées par numéro) ; les imports sont hissés.
++// ============================================================
++import { kettenSchritteWartend, kettenLage } from "../ketten/ketteKompass.js";
++import { KETTE_KOMPASS_SCHALTER, smartSchalterAn } from "../entscheidungen.js";
++
++function schalterAnLage(name) {
++  return smartSchalterAn(name);
++}
++
++/** EIN et chaînes lues (ou muettes) : la source des étapes en attente entre
++ *  dans le monde du Kompass. Sinon : `welt` lui-même, au bit près. */
++function ketteKompassAktiv(welt, q) {
++  return schalterAnLage(KETTE_KOMPASS_SCHALTER) && q && q.ketten !== undefined
++    && welt != null && typeof welt === "object";
++}
++function weltMitKetten(welt, q) {
++  return ketteKompassAktiv(welt, q) ? { ...welt, ketteSchritteWartend: kettenSchritteWartend(q.ketten) } : welt;
++}
++
++/** La Lage, plus les vues à interrupteur — rien de plus quand tout est AUS. */
++function lageMitSmart(profil, welt, q, jetzt, basis) {
++  return {
++    ...basis,
++    ...(ketteKompassAktiv(welt, q) ? { ketten: kettenLage(profil, q.ketten) } : null),
++  };
++}
+diff --git a/src/modules/smart/__tests__/lage-ketten-gerendert.test.jsx b/src/modules/smart/__tests__/lage-ketten-gerendert.test.jsx
+new file mode 100644
+index 0000000000..43c616ee3e
+--- /dev/null
++++ b/src/modules/smart/__tests__/lage-ketten-gerendert.test.jsx
+@@ -0,0 +1,52 @@
++// ============================================================
++//  SMART CH7 · 12.11.2026 — la vue « Ketten » de la Lage, rendue.
++//  AUS (read_from["smart.kette_kompass"] absent) : la Lage d'avant, sans la
++//  vue ; EIN : « läuft », la ligne qui attend ce profil, « seit ».
++// ============================================================
++import { describe, it, expect, afterEach } from "vitest";
++import { createElement } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++import Lage from "../components/Lage.jsx";
++import { lageFuer } from "../../../lib/smart/lage.js";
++import { _readFromFuerBank } from "../../../data/backendFlag.js";
++
++const JETZT = "2026-11-12T08:00:00.000Z";
++const KETTEN = [{
++  id: "neuer_auftrag:a1", kette: "neuer_auftrag", kontext: { baustelle: "Bank-Baustelle", auftragId: "a1" },
++  eroeffnetAm: "2026-11-10T08:00:00.000Z", eroeffnetRolle: "einsatzleiter", abgebrochen: null, stand: "vorbereitet",
++  schritte: ["baustelle_anlegen", "machbarkeit_entscheiden", "posten_eroeffnen", "material_planen", "unterkunft_pruefen", "einweisung_vorbereiten"]
++    .map((code) => ({ code, stand: "offen", rang: 0, freigabe: null, ergebnis: null, refus: null, versuche: 0 })),
++}];
++const html = (drole, ketten) => renderToStaticMarkup(createElement(Lage, {
++  drole, jetzt: JETZT,
++  lage: lageFuer(drole, { jetzt: JETZT }, { jetzt: JETZT, aufschuebe: [], erlaubt: ["lage", "projekte"], quellen: { ketten } }),
++}));
++afterEach(() => _readFromFuerBank({}));
++
++describe("CH7 · la vue Ketten de la Lage", () => {
++  it("AUS : aucune vue Ketten", () => {
++    _readFromFuerBank({});
++    expect(html("einsatzleiter", KETTEN)).not.toContain('data-anker="lage.ketten"');
++  });
++  it("EIN : läuft, la ligne de l'Einsatzleitung, seit", () => {
++    _readFromFuerBank({ "smart.kette_kompass": "an" });
++    const h = html("einsatzleiter", KETTEN);
++    expect(h).toContain('data-anker="lage.ketten"');
++    expect(h).toContain("1 läuft");
++    expect(h).toContain('data-schritt="baustelle_anlegen"');
++    expect(h).toContain("wartet auf dein Ja");
++    expect(h).toContain("seit 10.11.2026");
++  });
++  it("EIN : un profil qui n'est pas attendu le lit, sans ligne", () => {
++    _readFromFuerBank({ "smart.kette_kompass": "an" });
++    const h = html("material", KETTEN);
++    expect(h).toContain('data-anker="lage.ketten.leer"');
++    expect(h).toContain('data-anker="lage.ketten.andere"');
++  });
++  it("EIN : magasin muet → « nicht gelesen », aucun chiffre", () => {
++    _readFromFuerBank({ "smart.kette_kompass": "an" });
++    const h = html("einsatzleiter", null);
++    expect(h).toContain('data-anker="lage.ketten.nicht-gelesen"');
++    expect(h).not.toContain('data-anker="lage.ketten.laeuft"');
++  });
++});

@@ -843,9 +843,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1471)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1470)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1471",
+   "torOrt": "src/modules/chat/repository.js:1470",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 8
@@ -892,7 +892,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1536",
+     "zeile": "src/modules/chat/repository.js:1535",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -900,7 +900,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1474",
+     "zeile": "src/modules/chat/repository.js:1473",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -910,7 +910,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1506",
+     "zeile": "src/modules/chat/repository.js:1505",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "faeden_verschoben",
@@ -980,9 +980,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1471)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1470)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1471",
+   "torOrt": "src/modules/chat/repository.js:1470",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 8,
@@ -993,7 +993,7 @@
      "filter": {
       "key": "eq.state:chatindex"
      },
-     "quelle": "src/modules/chat/repository.js:1496"
+     "quelle": "src/modules/chat/repository.js:1495"
     }
    },
    "erwartet": {
@@ -1017,7 +1017,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1536",
+     "zeile": "src/modules/chat/repository.js:1535",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1069,9 +1069,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1471)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1470)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1471",
+   "torOrt": "src/modules/chat/repository.js:1470",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 4,
@@ -1086,7 +1086,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:chatindex",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/chat/repository.js:1496"
+      "clefQuelle": "src/modules/chat/repository.js:1495"
      },
      {
       "was": "état final",
@@ -1116,14 +1116,14 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1494",
+     "zeile": "src/modules/chat/repository.js:1493",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:chatindex",
-      "clefQuelle": "src/modules/chat/repository.js:1496"
+      "clefQuelle": "src/modules/chat/repository.js:1495"
      },
      "endzustand": "le rejeu de la file relit l'index frais et applique le second décalage après le premier : les fils de block 8 et plus sont décalés de +2, ceux de block 4 à 7 de +1 ; state:chatindex reste cohérent avec les clés ; deux lignes faeden_verschoben ; aucun message écrit entre-temps n'est perdu"
     }
@@ -1256,7 +1256,7 @@
      "porte": "chatRepository.dispoSenden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1536",
+     "zeile": "src/modules/chat/repository.js:1535",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1394,7 +1394,7 @@
      "porte": "chatRepository.dispoSenden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1536",
+     "zeile": "src/modules/chat/repository.js:1535",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -7940,7 +7940,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:666"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:667"
      },
      {
       "was": "état final",
@@ -7977,7 +7977,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:666"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:667"
      },
      "endzustand": "les deux Ereignisse (wartung de vt2609-fz-02, unfall de vt2609-fz-03) sont au dossier : la seconde écriture, rejouée sur l'état frais, s'ajoute ; deux lignes fahrzeug_ereignis_angelegt"
     }
@@ -8279,7 +8279,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1236"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1237"
      },
      {
       "was": "état final",
@@ -8316,7 +8316,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1236"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1237"
      },
      "endzustand": "la demande est erledigt avec la réponse du second onglet (dernier écrivain gagne) ; deux lignes fahrzeug_anfrage_erledigt, la seconde avec vorher = erledigt"
     }
@@ -8622,7 +8622,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1138"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1139"
      },
      {
       "was": "état final",
@@ -8659,7 +8659,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1138"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1139"
      },
      "endzustand": "les deux pièces (Fahrzeugschein et Versicherungsschein) sont au Postfach de vt2609-fz-08 ; la seconde, rejouée sur l'état frais, s'ajoute ; deux lignes fahrzeug_dokument_angelegt"
     }
@@ -9006,7 +9006,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1547"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1557"
      },
      {
       "was": "état final",
@@ -9043,7 +9043,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1547"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1557"
      },
      "endzustand": "la panne porte le statut erledigt et le coût 850 € du premier onglet (le patch du second ne touche pas kosten) ; deux lignes panne_status_gesetzt, les avis des deux étapes sont partis"
     }
@@ -18034,9 +18034,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2779)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2865)",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "torOrt": "src/modules/material/repository.js:2779",
+   "torOrt": "src/modules/material/repository.js:2865",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -18102,7 +18102,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18199,9 +18199,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2779)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2865)",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "torOrt": "src/modules/material/repository.js:2779",
+   "torOrt": "src/modules/material/repository.js:2865",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -18242,7 +18242,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
@@ -18293,9 +18293,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2779)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2865)",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "torOrt": "src/modules/material/repository.js:2779",
+   "torOrt": "src/modules/material/repository.js:2865",
    "eingabe": {
     "artikelId": "vt2609-art-signal",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -18317,7 +18317,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/material/repository.js:1852"
+      "clefQuelle": "src/modules/material/repository.js:1853"
      },
      {
       "was": "état final",
@@ -18354,7 +18354,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1852"
+      "clefQuelle": "src/modules/material/repository.js:1853"
      },
      "endzustand": "les deux Rückgaben sont en Prüfung (un article chacune) ; la seconde écriture, rejouée sur l'état frais, ajoute la sienne à la liste du premier appel"
     }
@@ -18394,9 +18394,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2763)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2849)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2763",
+   "torOrt": "src/modules/material/repository.js:2849",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
     "maName": "Camille Perrin",
@@ -18472,9 +18472,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2763)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2849)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2763",
+   "torOrt": "src/modules/material/repository.js:2849",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
     "maName": "Camille Perrin",
@@ -18534,7 +18534,7 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18619,9 +18619,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2763)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2849)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2763",
+   "torOrt": "src/modules/material/repository.js:2849",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
     "maName": "Camille Perrin",
@@ -18657,7 +18657,7 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
@@ -18708,9 +18708,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2763)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2849)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2763",
+   "torOrt": "src/modules/material/repository.js:2849",
    "eingabe": {
     "id": "{id de l'Ausgabe a19}",
     "maName": "Camille Perrin",
@@ -18728,7 +18728,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/material/repository.js:1356"
+      "clefQuelle": "src/modules/material/repository.js:1357"
      },
      {
       "was": "état final",
@@ -18765,7 +18765,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1356"
+      "clefQuelle": "src/modules/material/repository.js:1357"
      },
      "endzustand": "la première réponse gagne (voll, aucun reliquat) ; la seconde écriture, rejouée sur l'état frais, voit l'Übergabe déjà répondue et la rend sans rien écrire ; la correction passe par annahmeKorrigieren"
     }
@@ -18805,9 +18805,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2759)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2845)",
    "tor": "materialRepository.verbrauchsartSetzen",
-   "torOrt": "src/modules/material/repository.js:2759",
+   "torOrt": "src/modules/material/repository.js:2845",
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "verbrauchbar",
@@ -18877,9 +18877,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2759)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2845)",
    "tor": "materialRepository.verbrauchsartSetzen",
-   "torOrt": "src/modules/material/repository.js:2759",
+   "torOrt": "src/modules/material/repository.js:2845",
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "verbrauchbar",
@@ -18942,7 +18942,7 @@
      "porte": "materialRepository.verbrauchsartSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19041,9 +19041,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2759)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2845)",
    "tor": "materialRepository.verbrauchsartSetzen",
-   "torOrt": "src/modules/material/repository.js:2759",
+   "torOrt": "src/modules/material/repository.js:2845",
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "verbrauchbar",
@@ -19081,7 +19081,7 @@
      "porte": "materialRepository.verbrauchsartSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben",
@@ -19125,9 +19125,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2759)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2845)",
    "tor": "materialRepository.verbrauchsartSetzen",
-   "torOrt": "src/modules/material/repository.js:2759",
+   "torOrt": "src/modules/material/repository.js:2845",
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "dauerhaft",
@@ -24075,7 +24075,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
    }
   },
   {
@@ -24213,7 +24213,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
    },
    "nach": [
     "2026-11-28|master|ohne-grund|dossierRepository.aufschieben#kontrolle"
@@ -24295,7 +24295,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.aufschieben#kontrolle"
@@ -24402,7 +24402,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.aufschieben#kontrolle"
@@ -24474,7 +24474,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
    }
   },
   {
@@ -24621,7 +24621,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
    },
    "nach": [
     "2026-11-28|master|ohne-g0|dossierRepository.entscheiden#kontrolle"
@@ -24703,7 +24703,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle"
@@ -24810,7 +24810,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle"
@@ -24958,7 +24958,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
    }
   },
   {
@@ -25034,7 +25034,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle"
@@ -25135,7 +25135,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle"
@@ -25202,7 +25202,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
    }
   },
   {
@@ -25349,7 +25349,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
    },
    "nach": [
     "2026-11-28|master|ohne-g0|dossierRepository.loesungBestaetigen#kontrolle"
@@ -25429,7 +25429,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.loesungBestaetigen#kontrolle"
@@ -25535,7 +25535,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.loesungBestaetigen#kontrolle"
@@ -25604,7 +25604,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
    }
   },
   {
@@ -25753,7 +25753,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
    },
    "nach": [
     "2026-11-28|master|ohne-g0|dossierRepository.weitergeben#kontrolle"
@@ -25835,7 +25835,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.weitergeben#kontrolle"
@@ -25943,7 +25943,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.weitergeben#kontrolle"
@@ -30729,7 +30729,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.aufschieben#kontrolle"
@@ -30813,7 +30813,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle"
@@ -30894,7 +30894,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle"
@@ -30976,7 +30976,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.loesungBestaetigen#kontrolle"
@@ -31060,7 +31060,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.weitergeben#kontrolle"
@@ -31143,7 +31143,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
    }
   },
   {
@@ -37383,7 +37383,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:697"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:698"
      },
      {
       "was": "état final",
@@ -37420,7 +37420,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:697"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:698"
      },
      "endzustand": "l'Ereignis est retiré une seule fois ; la seconde écriture, rejouée sur l'état frais, ne le trouve plus et rend schon:true ; une seule ligne fahrzeug_ereignis_geloescht"
     }
@@ -37799,7 +37799,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1165"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1166"
      },
      {
       "was": "état final",
@@ -37836,7 +37836,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1165"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1166"
      },
      "endzustand": "la pièce est retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et rend schon:true ; une seule ligne fahrzeug_dokument_geloescht"
     }
@@ -38064,7 +38064,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1410"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1420"
      },
      {
       "was": "état final",
@@ -38101,7 +38101,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1410"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1420"
      },
      "endzustand": "le PV est révoqué une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais, le trouve déjà widerrufen et le rend tel quel"
     }
@@ -47601,7 +47601,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
    }
   },
   {
@@ -47758,7 +47758,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle",
@@ -47845,7 +47845,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.wiederOeffnen#kontrolle"
@@ -47951,7 +47951,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.wiederOeffnen#kontrolle"
@@ -49364,7 +49364,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19369 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1176 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
@@ -50731,9 +50731,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2798)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2884)",
    "tor": "materialRepository.annahmeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2798",
+   "torOrt": "src/modules/material/repository.js:2884",
    "eingabe": {
     "bewegungId": "{id d'une Ausgabe du 26.11 déjà répondue « voll » par son Empfänger}",
     "annahme": "abgelehnt",
@@ -50809,9 +50809,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2798)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2884)",
    "tor": "materialRepository.annahmeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2798",
+   "torOrt": "src/modules/material/repository.js:2884",
    "eingabe": {
     "bewegungId": "{id d'une Ausgabe du 26.11 déjà répondue « voll » par son Empfänger}",
     "annahme": "abgelehnt",
@@ -50874,7 +50874,7 @@
      "porte": "materialRepository.annahmeKorrigieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -50983,9 +50983,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2798)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2884)",
    "tor": "materialRepository.annahmeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2798",
+   "torOrt": "src/modules/material/repository.js:2884",
    "eingabe": {
     "bewegungId": "{id d'une Ausgabe du 26.11 déjà répondue « voll » par son Empfänger}",
     "annahme": "abgelehnt",
@@ -51023,7 +51023,7 @@
      "porte": "materialRepository.annahmeKorrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2815",
+     "zeile": "src/modules/material/repository.js:2904",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
@@ -51073,9 +51073,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2798)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2884)",
    "tor": "materialRepository.annahmeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2798",
+   "torOrt": "src/modules/material/repository.js:2884",
    "eingabe": {
     "bewegungId": "{id d'une Ausgabe du 26.11 déjà répondue « voll » par son Empfänger}",
     "annahme": "voll",
@@ -51325,9 +51325,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1471)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1470)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1471",
+   "torOrt": "src/modules/chat/repository.js:1470",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 8
@@ -54071,7 +54071,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.aufschieben#kontrolle"
@@ -54153,7 +54153,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle"
@@ -54240,7 +54240,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle"
@@ -54328,7 +54328,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.loesungBestaetigen#kontrolle"
@@ -54417,7 +54417,7 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.weitergeben#kontrolle"
@@ -56478,9 +56478,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2779)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2865)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2779",
+   "torOrt": "src/modules/material/repository.js:2865",
    "eingabe": {
     "id": "{id de la Rückgabe en Prüfung}",
     "status": "abgelehnt",

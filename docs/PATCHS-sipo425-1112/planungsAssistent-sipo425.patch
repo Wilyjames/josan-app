@@ -1,0 +1,31 @@
+diff --git a/src/lib/planungsAssistent.js b/src/lib/planungsAssistent.js
+index dedea9b716..41d887fbd9 100644
+--- a/src/lib/planungsAssistent.js
++++ b/src/lib/planungsAssistent.js
+@@ -20,7 +20,7 @@ import { maByName, rateFor } from "./lohn.js";
+ import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+ import { istAbgeleiteteSid } from "./schichtId.js";
+ import { naehe, NAEHE_BONUS } from "./geo.js";
+-import { funktionsCode } from "./funktionen.js"; import { scheinTitelPasst } from "./pflichten/scheinTitel.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
++import { funktionsCode } from "./funktionen.js"; import { voraussetzungAuchVon } from "../modules/verwaltung/sipo425.js"; import { scheinTitelPasst } from "./pflichten/scheinTitel.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
+ // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
+ import { darfEingeplantWerden, expiredCerts, notenBeitrag, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js"; import { baustellenPersonal } from "./einsatzbereich.js";   // EXT-15
+ 
+@@ -273,7 +273,7 @@ export const FUNKTION_SCHEIN = {
+  *  `qualifikationFuer`, dit par la forme et non par un mot.
+  *  @returns {{noetig:string[], meine:object[], passt:object[]}|null} */
+ export function scheineFuer(qualis, name, funktion, maId = "") {
+-  const noetig = FUNKTION_SCHEIN[funktionsCode(funktion)];
++  const auch = voraussetzungAuchVon(funktion); const noetig = auch ? [...(FUNKTION_SCHEIN[funktionsCode(funktion)] || []), ...FUNKTION_SCHEIN[auch]] : FUNKTION_SCHEIN[funktionsCode(funktion)];   // Sipo⇒425 (12.11, interrupteur funktion.sipo_425) : les Scheine du Sipo valent pour le 425, jamais l'inverse
+   if (!noetig || !noetig.length) return null;
+   const id = slug(name), mid = String(maId || "");
+   // `mid` VIDE ne matche rien : sinon un certificat sans identifiant serait
+@@ -284,7 +284,7 @@ export function scheineFuer(qualis, name, funktion, maId = "") {
+   // `passt` ne veulent rien dire tant que `gelesen` est faux.
+   if (!Array.isArray(qualis)) return { noetig, meine: [], passt: [], gelesen: false };
+   const meine = qualis.filter((q) => q && ((mid && q.maId === mid) || q.maId === id));
+-  const passt = meine.filter((q) => noetig.some((n) => scheinTitelPasst(q.name, n))   /* 11.11.2026 (candidate 1) : par MOT, plus par sous-chaîne (« LF » dans « HELFER ») */ || (Array.isArray(q.fuerFunktionen) && q.fuerFunktionen.includes(funktionsCode(funktion))));   // 27.10.2026 : un document de « Dokumente & Scheine » (qualisMitDokumenten) dit lui-même ses fonctions
++  const passt = meine.filter((q) => noetig.some((n) => scheinTitelPasst(q.name, n))   /* 11.11.2026 (candidate 1) : par MOT, plus par sous-chaîne (« LF » dans « HELFER ») */ || (Array.isArray(q.fuerFunktionen) && (q.fuerFunktionen.includes(funktionsCode(funktion)) || (auch && q.fuerFunktionen.includes(auch)))));   // 27.10.2026 : un document de « Dokumente & Scheine » (qualisMitDokumenten) dit lui-même ses fonctions
+   return { noetig, meine, passt, gelesen: true };
+ }
+ 

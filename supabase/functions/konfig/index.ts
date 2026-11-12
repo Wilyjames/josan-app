@@ -63,13 +63,35 @@ const DOMAENEN = ["planung", "notifications", "chat", "kraftstoff", "ln", "lohn"
 // EXT-28 (28.10.2026) : un schalter par famille de fichiers, prime sur « dateien »
 // pour sa famille (lib/dateienSpeicher.js dateienModusAus ; #36, Variante a).
 const DATEI_SCHALTER = ["dateien_file", "dateien_foto"];
-const FUNKTION_VERSION = "konfig 2026-11-11.4";   // S-EDGE-14, S-EDGE-16
+const FUNKTION_VERSION = "konfig 2026-11-12.1";   // S-EDGE-14, S-EDGE-16, T23
 
 // ---- s2:rechtUrteil — ein Fehler der Prüfung ist ein NEIN, nie ein Repli.
 function rechtUrteil(antwort: { data?: unknown; error?: unknown }): boolean {
   return !antwort?.error && antwort?.data === true;
 }
 // ---- /s2:rechtUrteil
+
+// ---- t23:drossel — T23 (12.11.2026) : konfig n'avait aucune limite d'appels.
+//  60 appels par compte en 10 minutes (domaine « konfig » de
+//  edge_drossel_zaehlen, migration 20261112402160) ; au-delà : 429.
+const FENSTER_MS = 10 * 60 * 1000, PLAFOND = 60;
+const zaehler = new Map<string, number[]>();
+// ---- g6:drossel — AUD-BACK-G6-028 (04.11.2026) : die Grenze gilt je KONTO,
+//  nicht je Instanz. Der Zähler lebt in der Base (edge_drossel_zaehlen, nur
+//  service_role) ; antwortet sie nicht, gilt wie bisher die Map der Instanz.
+async function drosselErlaubt(admin: any, uid: string, bereich: string, plafond: number,
+  lokal: Map<string, number[]>, jetzt: number, fensterMs: number): Promise<boolean> {
+  try {
+    const { data, error } = await admin.rpc("edge_drossel_zaehlen",
+      { p_uid: uid, p_bereich: bereich, p_max: plafond, p_fenster_s: Math.round(fensterMs / 1000) });
+    if (!error && typeof data === "boolean") return data;
+  } catch { /* Netz : lokale Drossel */ }
+  const spur = (lokal.get(uid) || []).filter((t) => jetzt - t < fensterMs);
+  if (spur.length >= plafond) return false;
+  spur.push(jetzt); lokal.set(uid, spur);
+  return true;
+}
+// ---- /g6:drossel
 
 const behandeln = async (req: Request): Promise<Response> => {
   // AUD-BACK-G6-027 (04.11.2026) : die Antworten der Funktionen sind deutsch.
@@ -82,6 +104,8 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (!jwt) return json({ error: "Nicht angemeldet" }, 401);
     const { data: u, error: uErr } = await admin.auth.getUser(jwt);
     if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
+    if (!(await drosselErlaubt(admin, u.user.id, "konfig", PLAFOND, zaehler, Date.now(), FENSTER_MS)))
+      return json({ error: "Zu viele Anfragen — bitte einige Minuten warten und erneut versuchen.", grund: "zu_viele_anfragen" }, 429);
     // A02 (26.10.2026) : meme garde qu'admin-accounts — un compte EXPLICITEMENT
     // desactive (aktiv = false) perd la main ; NULL (comptes anciens) passe.
     const { data: prof } = await admin.from("profiles").select("role,drole,droles,aktiv").eq("id", u.user.id).maybeSingle();

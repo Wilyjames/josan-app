@@ -50,9 +50,10 @@ import { istHM } from "../../../lib/bugs947/zeit.js";
 import { DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER,
   DUPLIKATION_HINWEIS_SPEICHER,
   nachDuplikationReindexieren } from "../../../lib/baustelleCascade.js";
+import { quelle } from "../../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
-const APP = lies("../../../legacy/App.jsx");
+const APP = quelle();
 const GATE = lies("../../../AuthGate.jsx");
 const ADMIN = lies("../../../../supabase/functions/admin-accounts/index.ts");
 const tranche = (src, von, bis) => {
