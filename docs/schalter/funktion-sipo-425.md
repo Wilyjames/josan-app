@@ -4,8 +4,8 @@ Ordre du propriétaire, mot pour mot : « celui qui a les Voraussetzungen pour l
 Voraussetzungen pour 425 ; et celui qui a Sipo dans ses Funktionen a automatiquement le 425 dans ses Funktionen ».
 Sipo = **« 100 SI »** (Sicherungsposten ; lu aussi SIPO, SI, SICHERUNGSPOSTEN, ASP). 425 = **« 425 WS HFE »**.
 
-Source unique : `src/modules/verwaltung/sipo425.js`. Banc : `src/__tests__/m2-sipo425/sipo425-hotfix.test.js`
-(20 tests, 16 profils, sans navigateur). État : **AUS partout** (clé absente). Toute valeur autre que `"ein"` = AUS.
+Source unique : `src/modules/verwaltung/sipo425.js`. Bancs : `src/__tests__/m2-sipo425/sipo425-hotfix.test.js` (20 tests, 16 profils) et
+`sipo425-anzeige.test.js` (5 tests : affichage, porte de planification), sans navigateur. État : **AUS partout** (clé absente). Toute valeur autre que `"ein"` = AUS.
 
 ## Ce que l'interrupteur change (règle DÉRIVÉE : aucune donnée n'est écrite)
 - **Funktionen** : `funktionenWirksam` = la liste du salarié + 425 si elle contient 100. Lue par les listes de
@@ -16,6 +16,12 @@ Source unique : `src/modules/verwaltung/sipo425.js`. Banc : `src/__tests__/m2-si
   pour 100, valable et contrôlée, et aucun motif qui ferme 100), un motif qui ne ferme QUE 425 tombe ; un motif
   425 + autre fonction garde l'autre. Pflicht (ferme tout) : inchangé. Vaut aussi pour les contrôles « [425] »
   (plan, Zwilling, prévision).
+- **Ce qui se voit** (exigence du propriétaire, 11:02Z) : Funktionsliste de la Verwaltung (`FunktionsListe.jsx`) —
+  pastille « 425 WS HFE · automatisch (Sipo) », SANS bouton de retrait ; dossier Verwaltung (`VerwaltungBereich.jsx`,
+  état par fonction) — ligne 425 marquée « automatisch (Sipo) ». Le champ d'édition des fonctions garde la liste brute.
+- **La Schicht en 425** : les listes déroulantes offrent déjà tout le catalogue (dont 425) ; la porte de
+  planification (`darfEingeplantWerden` → `maPlanbar`) accepte un Sipo couvert sans motif « fehlt », et la liste des
+  noms ne le marque plus « nicht für diese Funktion eingetragen » (violet).
 - **Assistant** : `planungsAssistent.scheineFuer` — pour 425, un Schein Sipo valable compte (PATCH A.chef-lib).
 - **Jamais l'inverse** : 425 ne donne ni Sipo ni ses Voraussetzungen.
 
@@ -54,4 +60,6 @@ Immédiat (≤ 5 min), sans deploy. Rien à nettoyer : aucune donnée n'a été 
 ## Limites connues
 - Sans aucun type de document exigé pour 100, les Voraussetzungen du Sipo ne sont pas « prouvées » : 425
   garde alors ses propres règles (prudence voulue).
-- La Funktionsliste (Verwaltung) et la fiche montrent la liste brute (sans 425 dérivé) pour ne pas l'écrire.
+- La liste des noms du Wochenplan est mémorisée à l'ouverture : après bascule de l'interrupteur, rouvrir le plan.
+- Aucun écran « profil » du salarié ne montre ses fonctions aujourd'hui (rien à brancher).
+- `verwaltung/logic.js` est cité par numéro de ligne : il garde 1473 lignes ; la logique vit dans `sipo425.js`.

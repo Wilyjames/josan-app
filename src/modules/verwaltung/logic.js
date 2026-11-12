@@ -1469,40 +1469,4 @@ export function psaUnterMindest(psaArtikel) {
 /** Somme des montants de Bestellungen (optionnellement d'un seul statut). */
 export function psaBestellungenSumme(bestellungen, { nur } = {}) {
   return (bestellungen || []).filter((b) => !nur || b.status === nur).reduce((s, b) => s + (+b.betrag || 0), 0);
-}
-
-// ============================================================
-//  HOTFIX 12.11.2026 — SIPO ⇒ 425 (ordre du propriétaire ; règle et texte :
-//  sipo425.js). Ajouté EN FIN de fichier : les lignes au-dessus sont citées
-//  par numéro. `maPlanbar` garde sa signature et ses lecteurs ; il passe par
-//  la règle (Sipo couvert ⇒ 425 couvert), sauf pour la porte de la paie
-//  (opt.lohn) et sous AUS.
-//  `funktionenWirksam` = la liste à AFFICHER et à CONTRÔLER ; `funktionenVon`
-//  reste la liste BRUTE (éditeurs, écritures, paie).
-// ============================================================
-import { mitSipo425, sipoDeckt425, nenntHfe, sipo425An, SIPO_CODE } from "./sipo425.js";
-function sipoGedeckt(maDokumente, dokumentTypen, now, einstellungen, opt) {
-  const sipoTypen = (dokumentTypen || []).filter((t) => t && !t.pflicht && voraussetzungsFunktionen(t).includes(SIPO_CODE));
-  if (!sipoTypen.length) return false;
-  const ids = new Set(sipoTypen.map((t) => t.id));
-  const jetzt = now || new Date();
-  const hat = (maDokumente || []).some((d) => d && !d.deletedAt && ids.has(d.typId)
-    && (!d.ablaufAm || tageBis(d.ablaufAm, jetzt) >= 0) && dokumentPruefung(d) === "geprueft");
-  if (!hat) return false;
-  const r = maPlanbarRoh(maDokumente, dokumentTypen, [funktionsLabel(SIPO_CODE)], jetzt, einstellungen, opt);
-  return !!r && Array.isArray(r.gruende) && r.gruende.length === 0;
-}
-export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) {
-  if ((opt && opt.lohn) || !sipo425An()) return maPlanbarRoh(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt);
-  // La liste reste BRUTE ici : un 425 seulement dérivé n'ajoute aucun motif (il ne rend personne « nicht planbar »).
-  const r = maPlanbarRoh(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt);
-  return nenntHfe(r) ? sipoDeckt425(r, sipoGedeckt(maDokumente, dokumentTypen, now, einstellungen, opt), opt) : r;
-}
-/** Les Funktionen d'un homme telles qu'on les AFFICHE et les CONTRÔLE (EIN : 425 dérivé de Sipo). */
-export function funktionenWirksam(ma, maFunktionen) {
-  return mitSipo425(funktionenVon(ma, maFunktionen));
-}
-/** Un mois DÉJÀ TRAVAILLÉ = la paie : il se juge comme avant, interrupteur ou non (opt.lohn). */
-export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze, einstellungen = null, jetzt = new Date(), opt = null) {
-  return maPlanbarFuerEinsaetzeRoh(maDokumente, dokumentTypen, einsaetze, einstellungen, jetzt, { ...(opt || {}), maId: opt && opt.maId, lohn: true });
-}
+}   /* HOTFIX Sipo⇒425 (12.11.2026, ordre du propriétaire) — sur CETTE ligne : le fichier est cité par numéro de ligne. Règle et texte : sipo425.js. `maPlanbar` passe par la règle (Sipo couvert ⇒ 425 couvert) sauf porte de la paie (opt.lohn) et AUS ; un mois travaillé = la paie (lohn) ; `funktionenWirksam` = la liste AFFICHÉE, `funktionenVon` = la liste BRUTE. */ import { sipoPlanbarBauen } from "./sipo425.js"; let SIPO_PLANBAR = null; const sipoPlanbar = () => SIPO_PLANBAR || (SIPO_PLANBAR = sipoPlanbarBauen({ maPlanbarRoh, maPlanbarFuerEinsaetzeRoh, voraussetzungsFunktionen, tageBis, dokumentPruefung, funktionsLabel, funktionenVon })); export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { return sipoPlanbar().maPlanbar(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt); } export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze, einstellungen = null, jetzt = new Date(), opt = null) { return sipoPlanbar().maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze, einstellungen, jetzt, opt); } export function funktionenWirksam(ma, maFunktionen) { return sipoPlanbar().funktionenWirksam(ma, maFunktionen); }

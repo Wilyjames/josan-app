@@ -74,3 +74,42 @@ export function sipoDeckt425(r, sipoGedeckt, opt = null) {
 
 /** Le motif nomme-t-il 425 ? (pour ne calculer `sipoGedeckt` que s'il sert) */
 export const nenntHfe = (r) => !!(r && Array.isArray(r.gruende) && r.gruende.some((g) => (g.funktionen || []).some((f) => (funktionsCode(f) || String(f)) === HFE_CODE)));
+
+/** Les fonctions AJOUTÉES par la règle à cette liste (EIN : ["425 WS HFE"] pour qui a 100 sans 425), sinon [].
+ *  Pour l'affichage « automatisch (Sipo) » : une pastille sans bouton de retrait, jamais écrite. */
+export function sipoAutomatisch(funktionen) {
+  const mit = mitSipo425(funktionen);
+  return mit === funktionen || !Array.isArray(mit) ? [] : mit.slice(funktionen.length);
+}
+export const SIPO_AUTO_TEXT = "automatisch (Sipo)";
+
+/** Les portes de `verwaltung/logic.js`, bâties ICI (ce fichier-là est cité par numéro de ligne et ne grandit pas).
+ *  `h` : ses fonctions brutes (maPlanbarRoh, maPlanbarFuerEinsaetzeRoh) et ses outils. */
+export function sipoPlanbarBauen(h) {
+  /** Les Voraussetzungen du Sipo sont-elles PROUVÉES ? Au moins une pièce exigée pour 100 (hors Pflicht),
+   *  valable et contrôlée, et aucun motif qui ferme 100. Sans type exigé pour 100 : non prouvé (prudence). */
+  function sipoGedeckt(maDokumente, dokumentTypen, now, einstellungen, opt) {
+    const sipoTypen = (dokumentTypen || []).filter((t) => t && !t.pflicht && h.voraussetzungsFunktionen(t).includes(SIPO_CODE));
+    if (!sipoTypen.length) return false;
+    const ids = new Set(sipoTypen.map((t) => t.id));
+    const jetzt = now || new Date();
+    const hat = (maDokumente || []).some((d) => d && !d.deletedAt && ids.has(d.typId)
+      && (!d.ablaufAm || h.tageBis(d.ablaufAm, jetzt) >= 0) && h.dokumentPruefung(d) === "geprueft");
+    if (!hat) return false;
+    const r = h.maPlanbarRoh(maDokumente, dokumentTypen, [h.funktionsLabel(SIPO_CODE)], jetzt, einstellungen, opt);
+    return !!r && Array.isArray(r.gruende) && r.gruende.length === 0;
+  }
+  function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) {
+    if ((opt && opt.lohn) || !sipo425An()) return h.maPlanbarRoh(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt);
+    // La liste reste BRUTE ici : un 425 seulement dérivé n'ajoute aucun motif (il ne rend personne « nicht planbar »).
+    const r = h.maPlanbarRoh(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt);
+    return nenntHfe(r) ? sipoDeckt425(r, sipoGedeckt(maDokumente, dokumentTypen, now, einstellungen, opt), opt) : r;
+  }
+  /** Un mois DÉJÀ TRAVAILLÉ = la paie : il se juge comme avant, interrupteur ou non (opt.lohn). */
+  function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze, einstellungen = null, jetzt = new Date(), opt = null) {
+    return h.maPlanbarFuerEinsaetzeRoh(maDokumente, dokumentTypen, einsaetze, einstellungen, jetzt, { ...(opt || {}), maId: opt && opt.maId, lohn: true });
+  }
+  /** Les Funktionen d'un homme telles qu'on les AFFICHE et les CONTRÔLE (EIN : 425 dérivé de Sipo). */
+  function funktionenWirksam(ma, maFunktionen) { return mitSipo425(h.funktionenVon(ma, maFunktionen)); }
+  return { maPlanbar, maPlanbarFuerEinsaetze, funktionenWirksam };
+}
