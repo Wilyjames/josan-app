@@ -37,7 +37,10 @@ Autre faux positif de la sonde : les entrées d'un groupe de menu REPLIÉ (`.mvs
 - `…/info-ziele-browser.test.js` : ⓘ, tactile et souris. Rouge 4/4, vert 4/4.
 
 ## 5. Contrôles
-(voir RENDU)
+- La sonde (18 écrans : lage, plan, ln, entscheidungen ; admin + dispo ; 768/1180/1440 ; clair) passe de 1347 à **909** cibles < 44 px (n_ciblePetite). Les cibles restantes sont celles des modules (§3) et les faux positifs (§2).
+- npm run build 0 ; eslint 0 erreur ; kontrollen 0 ; gate-sweep 40/40 (fichiers drehbuch remis, pas committés) ; diagnose 171/171 ; wortlaut, design et v10 1420/1420 ; hotfix* 323/323 ; navigation, audit, koordination et css-cibles 1067/1067.
+- Après la fusion de la prod d191601795 (express 32q, z-index des Schicht-Details) : mes bancs et `chef-uniques-1111/schicht-details-ueber-kasten-blatt` sont verts (16/16). Aucune règle W5 ne vise les Schicht-Details.
+- merge-tree propre contre la prod, contre m3/css-divers-1111 (W4) et contre m3/has-invalidation-1111 ; banc vert aussi sur l'arbre prod + has-invalidation.
 
 ## POINT D'ARRÊT
-①② et ⓘ livrés, tête poussée. Restent hors coquille (modules) : kompass, assistent, sx-link. J'attends le chef.
+①② et ⓘ livrés, prod d191601795 fusionnée, tête poussée, RENDU envoyé. Restent hors coquille (modules) : kompass, assistent, sx-link. J'attends le chef.
