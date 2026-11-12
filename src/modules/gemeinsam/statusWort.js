@@ -98,14 +98,48 @@ const WEITERE = {
   falsche_form: "Falsche Form",
 };
 
+/** Les mots-machine à UMLAUT REPLIÉ EN ASCII. Ils ne portent pas de « _ » et
+ *  passent donc pour de l'allemand au premier coup d'œil — mais l'homme lit
+ *  « geprueft », « verfuegbar », « ueberfaellig ». Même faute, autre forme. */
+const ASCII = {
+  geprueft: "Geprüft",
+  ungeprueft: "Ungeprüft",
+  bestaetigt: "Bestätigt",
+  unbestaetigt: "Unbestätigt",
+  verfuegbar: "Verfügbar",
+  nichtverfuegbar: "Nicht verfügbar",
+  ueberfaellig: "Überfällig",
+  faellig: "Fällig",
+  laeuft: "Läuft",
+  abgewaehlt: "Abgewählt",
+  ausgewaehlt: "Ausgewählt",
+  zurueckgezogen: "Zurückgezogen",
+  zurueckgegeben: "Zurückgegeben",
+  zurueckgenommen: "Zurückgenommen",
+  durchgefuehrt: "Durchgeführt",
+  ausgefuehrt: "Ausgeführt",
+  eingefuehrt: "Eingeführt",
+  geloescht: "Gelöscht",
+  ungueltig: "Ungültig",
+  gueltig: "Gültig",
+  vollstaendig: "Vollständig",
+  unvollstaendig: "Unvollständig",
+  erwuenscht: "Erwünscht",
+  gekuendigt: "Gekündigt",
+  verspaetet: "Verspätet",
+  beschaedigt: "Beschädigt",
+  ergaenzt: "Ergänzt",
+};
+
 /** LA table. Un mot-machine → le mot que l'homme lit. */
 export const STATUS_WORT = Object.freeze({
-  ...ANTRAG, ...ANTRAG_ALT, ...DOKUMENT_LAGE, ...WEITERE,
+  ...ANTRAG, ...ANTRAG_ALT, ...DOKUMENT_LAGE, ...WEITERE, ...ASCII,
 });
 
 /** Les trois morceaux, nommés, pour les bancs qui énumèrent l'accord. */
 export const STATUS_WORT_ANTRAG = Object.freeze({ ...ANTRAG, ...ANTRAG_ALT });
 export const STATUS_WORT_DOKUMENT = Object.freeze({ ...DOKUMENT_LAGE });
+export const STATUS_WORT_ASCII = Object.freeze({ ...ASCII });
 
 /**
  *  Le mot à AFFICHER pour un statut.
@@ -127,23 +161,29 @@ export function statusWort(schluessel, ersatz = "—") {
  *  Un texte affiché EST-IL un mot-machine ?
  *
  *  Deux formes, et elles seules :
- *    · le serpent — `in_pruefung`, `papier_zu_pruefen` (minuscules + « _ ») ;
- *    · l'umlaut replié en ASCII — `rueckfrage`, `geprueft`, `zurueck`,
- *      `ergaenzen`, `loeschen` — qu'aucun mot allemand d'écran n'écrit ainsi.
+ *    · LE SERPENT — `in_pruefung`, `papier_zu_pruefen` : minuscules et
+ *      « _ ». Vrai même pour une clé que la table ne connaît pas encore :
+ *      aucun mot d'écran allemand ne s'écrit ainsi.
+ *    · L'UMLAUT REPLIÉ — `geprueft`, `verfuegbar`, `bestaetigt`. Là, pas de
+ *      règle générale possible (`neue`, `Steuer`, `Gruppe` sont de l'allemand
+ *      juste) : on s'en tient à la LISTE NOMMÉE de `ASCII` ci-dessus. Elle
+ *      grandit avec la table, jamais par devinette.
  *
- *  Ce qui n'en est PAS : un mot allemand ordinaire (« Entwurf »,
- *  « gesendet »), un nombre, une date, un chemin, une adresse.
+ *  Ce qui n'en est PAS : un mot allemand ordinaire (« Entwurf », « gesendet »,
+ *  « genehmigt »), un nombre, une date, un chemin, une adresse.
  */
 const SERPENT = /^[a-z0-9]+(_[a-z0-9]+)+$/;
-const ASCII_UMLAUT = /(rueck|pruef|ergaenz|geloesch|loesch|zurueck|vollstaendig|faellig|laeuft|gueltig|ueberf|naechst|moegl|koenn|duerf|muess|groess|haeuf|aehnl|staend)/;
+
+/** Les clés que l'écran ne doit JAMAIS montrer telles quelles. */
+export const ROH_SCHLUESSEL = Object.freeze(new Set([
+  ...Object.keys(STATUS_WORT).filter((k) => SERPENT.test(k)),
+  ...Object.keys(ASCII),
+]));
 
 export function istRohschluessel(text) {
   const t = String(text == null ? "" : text).trim();
   if (!t || t.length < 3) return false;
-  if (SERPENT.test(t)) return true;
-  // l'ASCII replié ne compte que sur un mot NU (pas dans une phrase d'écran)
-  if (/^[a-zA-Z0-9]+$/.test(t) && ASCII_UMLAUT.test(t.toLowerCase())) return true;
-  return false;
+  return SERPENT.test(t) || ROH_SCHLUESSEL.has(t);
 }
 
 /**
