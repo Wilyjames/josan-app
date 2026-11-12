@@ -12,7 +12,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
-import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js";   // H3 : un abandon du montage se dit
+import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js";
@@ -967,7 +967,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
   //  dependance (« may be modified later ») pour le memo de `lage` en dessous.
   //  Une copie memorisee ferme les deux : la valeur devient suivie, et l'ecran
   //  ne partage plus son tableau avec le magasin.
-  const fn = useMemo(() => [...funktionenVon(ma, vw.maFunktionen)], [ma, vw.maFunktionen]); const dokGelesen = !useLeseFehler("state:verwaltung") && Array.isArray(vw.maDokumente);   // V1 (11.11.2026) : non lu (null) ou lecture tombée (repli []) ≠ dossier vide
+  const fn = useMemo(() => [...funktionenVon(ma, vw.maFunktionen)], [ma, vw.maFunktionen]); const fnAuto = useMemo(() => new Set(sipoAutomatisch(fn).map((c) => funktionsCode(c))), [fn]); const fnLage = useMemo(() => [...fn, ...sipoAutomatisch(fn)], [fn]); const dokGelesen = !useLeseFehler("state:verwaltung") && Array.isArray(vw.maDokumente);   // V1 (11.11.2026) : non lu (null) ou lecture tombée (repli []) ≠ dossier vide
   const docs = useMemo(() => dokumenteVon(vw.maDokumente, vw.dokumentTypen, maId, new Date()),
     [vw.maDokumente, vw.dokumentTypen, maId]);
   // 04.09.2026, ronde 7 — LES ARCHIVÉS SE VOIENT ENFIN. `dokumentLoeschen`
@@ -985,8 +985,8 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
   // et le bloc disparaît alors de lui-même (LOT I, 11.11.2026 : pas de ligne « Helfer » présumée).
   const medTaktL = medizinStand(); const lage = useMemo(() => { void medTaktL; if (!dokGelesen) return []; return funktionsLage(   // V1 : source muette → aucun « gesperrt » affirmé   // B2 : la réponse du serveur refait le calcul
     (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
-    vw.dokumentTypen, fn, new Date(), einstellungen, { maId }); },   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
-  [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen, medTaktL, dokGelesen]);
+    vw.dokumentTypen, fnLage, new Date(), einstellungen, { maId }); },   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur · Sipo⇒425 : fnLage = + 425 dérivé (affichage)
+  [vw.maDokumente, vw.dokumentTypen, maId, fnLage, einstellungen, medTaktL, dokGelesen]);
   // 07.10.2026 · clause 385, chaîne « Aufnahme » — la MÊME question que la
   // porte de planification, posée pour toutes ses fonctions à la fois
   // (`maPlanbar`). La chaîne ne s'offre qu'à une personne qui n'est pas
@@ -1261,7 +1261,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
           {lage.map((f) => (
             <div key={f.funktion} className={"kf-item " + (f.planbar ? "gruen" : "rot")}>
               <div className="kf-item-h">
-                <b className="kf-item-t">🧩 {f.label}</b>
+                <b className="kf-item-t">🧩 {f.label}{fnAuto.has(f.funktion) && <small data-testid={"funktions-lage-auto-" + f.funktion}> · {tt(SIPO_AUTO_TEXT)}</small>}</b>
                 <span className={"kf-chip " + (f.planbar ? "gruen" : "rot")}>
                   {f.planbar ? tt("einsatzbereit") : tt("gesperrt")}</span>
               </div>
