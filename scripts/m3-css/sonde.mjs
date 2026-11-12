@@ -66,7 +66,7 @@ async function oeffnen(profil, theme, touch) {
   const page = await ctx.newPage();
   page.setDefaultTimeout(30000);
   await page.goto(basis + p.url);
-  { const w = await weltPruefen(page); if (!weltOk) { weltOk = true; console.log(`monde vérifié : ${w.umgebung} @ 127.0.0.1:9`); } }   // à CHAQUE ouverture
+  await weltPruefen(page);   // à CHAQUE ouverture (la trace « monde vérifié » est écrite une fois par abri.mjs)
   if (p.wahl) {
     await page.getByText(p.wahl, { exact: true }).first().click({ timeout: 120000 });
     await page.waitForSelector(".side [data-view]", { state: "attached", timeout: 120000 });
