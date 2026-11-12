@@ -1,4 +1,19 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 12:05Z — PASSÉ à la jumelle M2 (arrêt)
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 12:25Z
+
+## ÉTAT DE LA JUMELLE (à lire d'abord)
+- Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
+- Notes : a/mig-1111 @a242424139 (docs/a-mig-34/RELECTURE-1112-jumelle-*.md ; outil docs/a-mig-34/outils/emit-pg16.mjs).
+- Base locale PG16 : /tmp/pgm2, port 54425. w0 = prod 5c0d490e0d ; n28 = w0 + les 28 du 34. Perdue si la session meurt (recette dans la note).
+- Verdicts envoyés 12:16–12:23Z :
+  - 431220 : OUI (…gpo2) ; sonde avant prod md5(prosrc) = f3a4cb18…, après = 0e8420ef… ;
+  - 418530 : OUI (…sq6m) ; sonde après pose obligatoire ;
+  - 418480 T02 : OUI, branche rouge c-eventlog ⑤ 77→78 = acte au montage (…je3o) ;
+  - 420400 : NON, revoke anon demandé à M2 (…eahn) ;
+  - 431130 : le OUI d'A.mig et celui du propriétaire tiennent tous deux (même md5 f73748dd).
+- J'attends : la tête corrigée de 420400 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
+- Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
+
+## FICHE D'A.mig (jusqu'à 12:05Z)
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL sur PG16 local (et PGlite) AVANT toute pose. Je PRÉPARE : listes, sondes, verdicts. A et A.chef-train POSENT. Aucun geste staging/prod de ma part.
