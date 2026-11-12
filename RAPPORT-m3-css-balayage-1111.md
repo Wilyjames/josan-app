@@ -19,7 +19,12 @@
 | W5-cibles | menu latéral + tête (App.jsx/styles.js) | — | 112 | plus tard (jeton A) |
 | exclu | kf-lt-* (hotfix A), material/kraftstoff (M1.zero-responsive) | 9 | 8 | constat au porteur |
 
-## POINT D'ARRÊT (06:35Z, 12.11)
+## POINT D'ARRÊT (06:56Z, 12.11)
+- 06:50Z PAUSE puis REPRISE des 5 audits : l'abri @b3013eee4d forçait VITE_UMGEBUNG=staging → bandeau « STAGING · TEST » peint (src/main.jsx:37 : faux sticky alpha .88, faux contraste 3,64:1 en clair) et MA_SCHLANK_AN (src/lib/maSchlank.js:41). Corrigé @37c11c1e4b : VITE_UMGEBUNG effacé, weltPruefen exige produktion + 127.0.0.1:9 + aucun bandeau. Essai garde @6dfaaf9adb : 0 requête, 0 WebSocket. Mesures de l'ancien abri jetées.
+- Noms : la sonde colle les textes → masquage en mot entier troué. Règle commune : liste relue dans les sources, sous-chaîne, toutes formes, porte fermée si illisible. m3/audit-buero-1111 : 3 commits poussés portent des noms (SHA dans le bus …3lzd) ; rien réécrit ; décision à A.
+- Attendus : noms.mjs + porte.mjs de M3.audit-admin (outil commun), puis 5 RENDUS → couverture N/N à M3 + A.
+
+## POINT D'ARRÊT précédent (06:35Z, 12.11)
 - AUDIT COMPLET (ordre propriétaire, DEMANDE M3 …li95) : 5 fenêtres M3.audit-{ma,dispo,buero,gf,admin}, mesure seule. STOP NAVIGATEUR (A …bg3j) depuis 06:30Z : toutes arrêtées, ps vide confirmé par les 5 ; elles préparent sans lancer. Acquis : ma 140/140 et buero complet (sous clés bidon, 0 requête, 0 WebSocket). Reprise au feu vert M3 (garde A.chef-lib), sonde partagée corrigée d'abord (clef stable des onglets à compteur de dispo + repli par rang d'admin ; « menu-tete » MA fait @c7e6fd36e7).
 - ALERTE prod HeadlessChrome : outils durcis — scripts/m3-css/abri.mjs (clés bidon forcées, arrêt code 3, HTTP + WebSocket coupés) importé par sonde, foto, explore ; QUOI/QUAND déclarés (…umfb, …b8xe) ; SYNCHRO …l2an.
 - JETON styles.js : lot posé m3/css-styles-1111 @e2e8eaedbb (F1–F4 + c-stat-08), RENDU WAGON …yqri, jeton RENDU. 39 lecteurs navigateur non rejoués (interdit).
