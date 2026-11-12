@@ -56,7 +56,7 @@ Calculé par `postfachRechte` sur la matrice du **code** (sans surcharge `role_p
 | `master` | Administrator | oui/oui/oui | oui/oui/oui | oui → oui | garde |
 | `chefin` | Geschäftsführung | oui/oui/oui | oui/oui/oui | oui → oui | garde |
 | `teamleiter` | Teamleiter | oui/oui/oui | non/non/non | oui → oui | **perd la décision** |
-| `einsatzleiter` | Einsatzleitung | oui/oui/oui | non/non/non | oui → oui | **perd la décision** |
+| `einsatzleiter` | Einsatzleitung | oui/oui/oui | non/non/non | oui → oui | **perd la décision** | _(prod 12.11 : einsatzleiter a schreiben.ln → il GARDE la décision)_
 | `unterkunft` | Unterkunft | non/non/non | non/non/non | non → non | — |
 | `fahrgemeinschaft` | Fahrgemeinschaft | non/non/non | non/non/non | non → non | — |
 | `statistiker` | Statistiker | non/non/non | non/non/non | non → non | — |

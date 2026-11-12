@@ -21,3 +21,9 @@ Livrables :
 - Contrôles verts : le témoin lnb écrit ; la garde est active (le statistiker qui change felder est refusé) ; MA : réponse ok, mais rien dans le document partagé (relecture 0) → pas de fuite MA.
 - teamleiter : il n'est pas dans la liste des lecteurs purs, il a schreiben.dateien en prod, donc le dépôt est légitime → relève de W6, pas d'empfang.
 - Aucun SQL de correction. Suite : verdict de M2, puis inventaire des écritures empfang légitimes, puis la migration derrière l'interrupteur AUS (numéro à demander à A.mig).
+
+## POINT D'ARRÊT · 12.11 20:44Z
+- Preuve étendue @1bc7af991a : empfang seule, dokument-senden seule et le gel sans signature passent tous, relus en base (6 échecs, 4 réussites). Confirme la lecture de M2.chef-serveur-2 (…caxc).
+- RENDU …xvef et complément …m3dk envoyés à M2 ; demande de numéros …6osw envoyée à A.mig.
+- Correction en attente des numéros : empfang neu = in:art=korrektur_angefordert, plus la transition vers « unterschrieben » bornée ; dokument-senden et dokument_archivieren : entscheidungen = gleich ; qm_freigabe à vérifier ; derrière un interrupteur AUS.
+- Correction de DECOUPAGE à faire : en prod, einsatzleiter a schreiben.ln, il garde donc la décision sous W6.
