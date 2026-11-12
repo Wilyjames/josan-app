@@ -29,6 +29,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:buero_korrektur_uhr": [["erloeszuordnung"],["lohn"],["lohnkosten"],["statistik"],["verwaltung"]],
   "lohn:feiertag_stundengenau": [["antraege"],["dokumente"],["kraftstoff"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:freigabe_sperre_lesefehler": [["lohn"]],
+  "lohn:minijob_baustelle_mindest": [["lohn"]],
   "lohn:nachweis_feiertag_vertrag_am": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
   "lohn:nachweis_verlauf_feiertage_berechnet": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
   "lohn:pruef_vertrag_volumen": [["lohn"]],
