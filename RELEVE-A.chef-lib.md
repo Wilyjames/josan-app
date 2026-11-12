@@ -466,3 +466,11 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - FZ (00d1, lvq6) : lecture confiée à M1 par A ; rien chez moi tant que M1 n'a pas rendu.
 - Encore non acquittées, du 11.11 : RENDUs de fautes (BA06-B1 woche.js, P098-2/P099-04/P032-4, F99, P100-08 AuthGate, transfert l-revue-d). À trier.
 - Chaîne send_later : trig_01MYPKAh9Wmfoy8de2bwbB9X (07:01Z).
+
+## 07:12Z TRAIN 34 (suite de la 5ek8 d'A)
+- Hook session-start dist factice : a/hook-dist-factice-1111 @bc2aee53ee, sur ohne-rueckfall, propre ; banc 3/3, sol 84/84. RENDU xxew/pf3k. J'ai supprimé /home/user/josan-app/dist (réel, venu de l'ancien hook).
+- gs0-d1 ② : 12e cellule instruite (NEU_34 + banc 3/3), a/lauf4-zero-1111 @841920dc50, propre. Registre non refabriqué (BEWEIS). RENDU zfur/ugbr. Reste lauf4 : sceaux-morts ② (BEWEIS, attente A).
+- Enveloppe des 95 sondes : a/enveloppe-sondes-1111 @67ef97400f, sur hook, propre ; sentinelle 4/4, voisins 208/208. RENDU envoyé.
+- Chaîne de montage 34 : garde @6dfaaf9adb → ohne-rueckfall @dcc84728e8 → hook @bc2aee53ee → enveloppe @67ef97400f. Q4 @d74bcfc506 et lauf4-zero @841920dc50 sont indépendants.
+- File commune (travail/REGLE.md) : ACK q54e, 0 fenêtre. Mettre etat/A.chef-lib.md à jour toutes les 30 min.
+- send_later : trig_01PSytVCpHNL9W5Nym6jvNef (07:19Z).
