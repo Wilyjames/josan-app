@@ -23,7 +23,7 @@
 | T18 | A.chef-lib | URGENT | PRIS par A.t18 (session_016ocQJaiuqC3bGdMbgx7qqB) @07:33Z | — | concepts/T18.md — Sauvegardes automatiques et hors de la base |
 | T19 | A.chef-lib | haute | LIBRE | — | concepts/T19.md — RGPD : concept d'effacement des salariés partis (DOCUMENT seulement) |
 | T20 | A.chef-lib | haute | LIBRE | — | concepts/T20.md — Journal Verlauf : sortir les archives du stockage général |
-| T21 | A.chef-lib | haute | PRIS par A.t21 (session_016ocQJZn6nbztqguyJdCFVs) @07:33Z | — | concepts/T21.md — Archiver les semaines de planning |
+| T21 | A.chef-lib | haute | RENDU @bb44c47b56 (a/t21-1112) | — | concepts/T21.md — Archiver les semaines de planning |
 | T22 | M2 | normale | LIBRE | — | concepts/T22.md — Fin des doubles écritures (bascule vers les tables) |
 | T23 | A.chef-lib | normale | LIBRE | — | concepts/T23.md — Fonctions serveur : limite d'appels, versions, erreurs |
 | T24 | A.chef-lib | normale | LIBRE | — | concepts/T24.md — Notifications : envoi groupé, sans doublon |
