@@ -152,3 +152,10 @@ Restes (constats, fichiers pris ou à A) : postfach ✓ (BaustellenPostfach), st
 | W10-glocke (notifications, styles.js sous jeton) | m3/css-glocke-1112 | — | dispo, depuis ed6b4c7ad0 |
 | 10 voiles admin | m3/audit-admin-1111 | — | admin, 5/10 |
 Reste non attribué : n° 4, le CLS de chat⧉neue-nachricht en sombre. Puis la correction du masqueur (admin), puis T31/T32.
+
+## POINT D'ARRÊT 09:20Z — LIMITE DE LA SONDE SUR LE CONTRASTE (à lire avant toute correction de contraste)
+Prouvée par audit-buero (W9) sur 2 familles, 466 cas sur 2345, et lue dans scripts/m3-css/messen.js l.182-209 :
+1. Le ratio compte l'opacité cumulée des ancêtres, mais le relevé imprime la couleur BRUTE. Un élément pris pendant un fondu sort trop bas, avec un couple de couleurs qui paraît bon (pastille « offen » : 2,76 annoncé, 5,56 au repos).
+2. fondDe() remonte les parents du DOM, pas la peinture. Un fond posé par un frère (voile, calque) est ignoré : on retombe sur le fond de <html> (chiffres du postfach LN : 1,1 annoncé, 13,21 réels).
+RÈGLE : les chiffres « contraste » des 5 audits sont des PISTES, pas des mesures de correction. Chaque cas se re-mesure au repos, fond lu par la peinture (elementsFromPoint), avant d'être corrigé. Un ratio < 1,5:1 est suspect par défaut.
+Masqueur commun final @62a25082af (admin @5d449a41c9) : forme collée → texte entier, ma: jamais exempté, régime contact, témoin clair, porte sur ses propres outils. Rejeu ma + gf confié à audit-admin (audit-ma inactive).
