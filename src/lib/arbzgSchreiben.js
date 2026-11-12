@@ -1,0 +1,124 @@
+// ============================================================
+//  T37 (12.11.2026) — LA PORTE ArbZG À L'ÉCRITURE DU PLAN.
+//
+//  `arbzgPruefung` (arbzg.js) jugeait une journée mais aucune écriture ne
+//  l'appelait : le plan avertissait seulement. Ici, l'écriture d'une semaine
+//  (planung.js, `wocheSchreiben`) demande, pour chaque personne et chaque
+//  jour que le geste CHANGE, si la journée dépasse 10 h ou laisse moins de
+//  11 h de repos. Oui → l'écriture est refusée, rien n'est écrit.
+//
+//  L'EXCEPTION est celle de la Geschäftsführung (drole « chefin »), par
+//  `arbzgAusnahme` : motif écrit, base légale nommée par la personne, auteur.
+//  Elle est vormerkt AVANT le geste (`arbzgAusnahmeVormerken`), consommée par
+//  lui, et TRACÉE au journal (verlauf, aktion « arbzg_ausnahme »).
+//
+//  INTERRUPTEUR `read_from["planung:arbzg_streng"] = "an"`, STANDARD AUS :
+//  absent ou toute autre valeur → la porte rend `null` sans rien lire ni
+//  juger, l'app d'aujourd'hui à l'identique. Le serveur porte le même
+//  contrôle (migration 20261112402110), derrière la même clé.
+//
+//  Ce qui n'est PAS jugé ici : la moyenne 8–10 h (sans période choisie elle
+//  est « nicht bewertet ») et la nuit — une question sans réponse ne refuse
+//  pas une écriture, elle reste un avertissement du plan.
+// ============================================================
+import { arbzgMessung, arbzgPruefung, arbzgAusnahme, ruheLueckenAmTag, ARBZG_URTEIL } from "./arbzg.js";
+import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+import { namensSchluessel } from "./format.js";
+
+export const ARBZG_STRENG = "planung:arbzg_streng";
+/** Les drolen qui portent l'exception : la Geschäftsführung seule (T37). */
+export const ARBZG_AUSNAHME_ROLLEN = Object.freeze(["chefin"]);
+
+export const ARBZG_SCHREIB_TEXT = Object.freeze({
+  verweigert: "ArbZG: Speichern verweigert",
+  nur_gf: "Eine ArbZG-Ausnahme kann nur die Geschäftsführung setzen.",
+});
+
+const REGELN = Object.freeze({ arbzg: Object.freeze({ torAktiv: true }) });
+const text = (x) => String(x == null ? "" : x).trim();
+
+/** Les personnes d'une semaine (noms tels qu'écrits), sans doublon de clé. */
+function personen(...wochen) {
+  const m = new Map();
+  for (const w of wochen) {
+    if (!w || !Array.isArray(w.blocks)) continue;
+    for (const e of weekEinsaetze(w)) {
+      if (!e || !e.name || !geplanteSchicht(e)) continue;
+      const k = namensSchluessel(e.name);
+      if (k && !m.has(k)) m.set(k, e.name);
+    }
+  }
+  return [...m.values()];
+}
+
+const spur = (messung, tag) => messung && messung.gemessen
+  ? JSON.stringify([messung.jeTag[tag] || 0, ruheLueckenAmTag(messung, tag).map((l) => l.minuten)])
+  : null;
+
+/**
+ *  LE JUGEMENT D'UNE ÉCRITURE, PUR. Rend `{ verstoesse }` : une entrée par
+ *  (personne, jour) que le geste change ET qui est refusée par la règle.
+ *  Une infraction déjà présente dans `alt` et que le geste ne touche pas ne
+ *  bloque pas l'écriture d'un autre Kasten.
+ */
+export function arbzgSchreibPruefung({ alt = null, neu = null } = {}) {
+  const verstoesse = [];
+  if (!neu || !Array.isArray(neu.blocks)) return Object.freeze({ verstoesse });
+  for (const name of personen(neu)) {
+    const mNeu = arbzgMessung(neu, name);
+    const mAlt = alt && Array.isArray(alt.blocks) ? arbzgMessung(alt, name) : null;
+    for (let tag = 0; tag < 7; tag++) {
+      if (mAlt && spur(mAlt, tag) === spur(mNeu, tag)) continue;   // rien de changé pour elle ce jour-là
+      const pruefung = arbzgPruefung({ name, tag, woche: neu, einstellungen: REGELN });
+      if (!pruefung.befunde.some((b) => b.urteil === ARBZG_URTEIL.verweigert)) continue;
+      verstoesse.push(Object.freeze({ name, tag, pruefung,
+        regeln: Object.freeze(pruefung.befunde.filter((b) => b.urteil === ARBZG_URTEIL.verweigert).map((b) => b.regel)) }));
+    }
+  }
+  return Object.freeze({ verstoesse: Object.freeze(verstoesse) });
+}
+
+// ---- L'exception, posée avant le geste, consommée par lui -----------------
+let vorgemerkt = [];
+/** La GF pose une exception pour (name, tag) : `{ name, tag, grund, rechtsgrundlage }`. */
+export function arbzgAusnahmeVormerken(a) { if (a && typeof a === "object") vorgemerkt.push({ ...a }); }
+export function _arbzgAusnahmenLeeren() { vorgemerkt = []; }
+
+const passt = (a, v) => namensSchluessel(text(a.name)) === namensSchluessel(v.name) && Number(a.tag) === v.tag;
+
+/**
+ *  LA PORTE, côté écriture. `null` = l'écriture passe ; sinon le motif du
+ *  refus (une phrase). Les dépendances se passent pour les bancs ; par
+ *  défaut elles se lisent dans l'app (interrupteur, journal).
+ */
+export async function arbzgSchreibTor({ tag: wochenTag = null, alt = null, neu = null, akteur = null,
+  schalter = null, protokoll = null } = {}) {
+  const an = schalter ? schalter(ARBZG_STRENG) : (await import("../data/backendFlag.js")).schalterAn(ARBZG_STRENG);
+  if (!an) return null;   // AUS : l'app d'aujourd'hui, rien n'est jugé
+  const { verstoesse } = arbzgSchreibPruefung({ alt, neu });
+  if (!verstoesse.length) return null;
+  const rolle = text(akteur && akteur.drole);   // le CODE de la matrice (verlauf.js), pas le libellé
+  const von = text(akteur && akteur.name);
+  const genommen = [];
+  const offen = [];
+  for (const v of verstoesse) {
+    const a = vorgemerkt.find((x) => passt(x, v));
+    if (!a) { offen.push(v); continue; }
+    if (!ARBZG_AUSNAHME_ROLLEN.includes(rolle)) return ARBZG_SCHREIB_TEXT.nur_gf;
+    const r = arbzgAusnahme({ pruefung: v.pruefung, von, grund: a.grund, rechtsgrundlage: a.rechtsgrundlage });
+    if (!r.ok) return `${ARBZG_SCHREIB_TEXT.verweigert} — ${r.grund}`;
+    genommen.push({ v, a, ausnahme: r.ausnahme });
+  }
+  if (offen.length) {
+    const t = offen.map((v) => `${v.name} (Tag ${v.tag + 1}: ${v.regeln.join(", ")})`).join("; ");
+    return `${ARBZG_SCHREIB_TEXT.verweigert} — ${t}`;
+  }
+  const log = protokoll || (await import("./verlauf.js")).logEreignis;
+  for (const { v, a, ausnahme } of genommen) {
+    await log({ aktion: "arbzg_ausnahme", akteur: von, rolle, domaene: "planung", ref: wochenTag,
+      grund: ausnahme.grund, details: { name: v.name, tag: v.tag, regeln: ausnahme.regeln,
+        rechtsgrundlage: ausnahme.rechtsgrundlage } });
+    vorgemerkt = vorgemerkt.filter((x) => x !== a && !passt(x, v));
+  }
+  return null;
+}

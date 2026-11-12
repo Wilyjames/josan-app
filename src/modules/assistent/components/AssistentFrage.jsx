@@ -533,6 +533,7 @@ export default function AssistentFrage({
     if (!e || !e.refus) return null;
     return relaisVorschlagen(null, {
       profil: kontext && kontext.drole,
+      konto: kontext && kontext.kontoId,   // 477-7.3 (L-REFUS-8) : la réponse va au COMPTE qui a demandé, pas à tout le profil
       refus: e.refus,
       ansicht: ansichtFuerFrage(e.frage),
       frage: eintrag.text,

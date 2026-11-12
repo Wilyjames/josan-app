@@ -9,7 +9,8 @@
 //    Les textes désactivés (:disabled, aria-disabled) sont exclus, comme en WCAG ; un fond en image/dégradé est signalé, pas jugé. Un emoji seul est une image : exclu.
 // Usage : node scripts/maquette/team-palette-1920-sombre.mjs <maquettes/palette-team> <sortie> [--nur dk-postfach,…]
 // Code 0 = tout vert. Sorties : <sortie>/t5.json (détail), <sortie>/1920-<vue>.png (image | app | différences).
-import { chromium } from "playwright";
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -34,8 +35,8 @@ const VUES = {
 };
 const SEUIL = 24, JOUR = "2026-11-12T10:00:00+01:00";
 
-const PORT = 5197, BASE = `http://127.0.0.1:${PORT}`;
-const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
+const PORT = 5197, BASE = process.env.SONDE_BASIS || `http://127.0.0.1:${PORT}`;   // sondes-garde : le serveur vient du lanceur
+const vite = process.env.SONDE_BASIS ? { kill() {} } : spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });   // sondes-garde : pas de vite enfant sous le lanceur
 for (let i = 0; i < 120; i++) { try { if ((await fetch(BASE + "/")).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
 
 const browser = await chromium.launch();

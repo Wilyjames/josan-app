@@ -6,8 +6,9 @@
 //  ① le champ, focalisé et amené dans la vue, est entièrement visible et libre (rien ne le couvre) ;
 //  ② le dernier résultat, amené dans la vue, est visible et libre.
 // Usage : node scripts/css-mobil/a-suche-quer-tastatur.mjs <url-dev-local> <sortie.json>   — sortie 1 si un rouge.
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const [BASIS, AUS] = process.argv.slice(2);
 if (!/^http:\/\/(localhost|127\.0\.0\.1)/.test(BASIS || "")) { console.error("dev local seulement"); process.exit(2); }
 const b = await chromium.launch(); const out = []; let rot = 0;

@@ -3,7 +3,8 @@
 // l'app réelle en ?dev=ma&welt=palette (monde de démo palette, DEV), horloge figée, page entière.
 // Usage : node scripts/maquette/coque-schirm.cjs <sortie.png> <uhr ISO> [onglet=heute] [largeur=390] [port=5173] [échelle=1]
 // Les avis passagers (toasts, et la bannière « Neue Benachrichtigung » .nbell-ruf-x, 2c) sont fermés avant la capture : les images n'en ont pas.
-const { chromium } = require("playwright");
+require("../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+const { chromium } = require("../lib/playwright-garde.mjs");
 const [, , png, uhr, tab = "heute", w = "390", port = "5173", echelle = "1"] = process.argv;
 (async () => {
   const b = await chromium.launch();
