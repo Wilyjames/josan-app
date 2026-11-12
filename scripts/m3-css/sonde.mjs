@@ -97,6 +97,24 @@ async function gehe(page, profil, view) {
   return ok;
 }
 
+// --- onglets : fonctions passées au navigateur (voir le commentaire de lauf) ---
+const OG_LISTE = (sel) => {
+  const ATTR = ["data-anker", "data-testid", "data-a", "data-horizont", "data-stapel", "data-v", "data-gruppe", "data-periode", "data-woche", "data-code"];
+  const label = (e) => { const c = e.cloneNode(true); const puces = c.querySelectorAll('[class*="zahl"],[class*="chip"],[class*="badge"],[class*="count"],[class*="pill"]'); puces.forEach((x) => x.remove()); const roh = (e.textContent || "").replace(/\s+/g, " ").trim(); let t = (c.textContent || "").replace(/\s+/g, " ").trim() || roh; /* chiffres COLLÉS au mot (« Heute5 ») = compteur ; « KW 45 » garde son nombre */ t = t.replace(/([^\d\s])\d+$/, "$1").trim(); return t.slice(0, 30) || roh.slice(0, 30); };
+  const clef = (e) => ATTR.filter((a) => e.hasAttribute(a)).map((a) => a + "=" + e.getAttribute(a)).join("&");
+  const vus = new Set(); const r = [];
+  [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).forEach((e, i) => { const l = label(e); const k = clef(e) || "t:" + l; if (!l || vus.has(k)) return; vus.add(k); r.push({ k, label: l, rang: i }); });
+  return r;
+};
+const OG_KLICK = ([sel, o]) => {
+  const ATTR = ["data-anker", "data-testid", "data-a", "data-horizont", "data-stapel", "data-v", "data-gruppe", "data-periode", "data-woche", "data-code"];
+  const label = (e) => { const c = e.cloneNode(true); const puces = c.querySelectorAll('[class*="zahl"],[class*="chip"],[class*="badge"],[class*="count"],[class*="pill"]'); puces.forEach((x) => x.remove()); const roh = (e.textContent || "").replace(/\s+/g, " ").trim(); let t = (c.textContent || "").replace(/\s+/g, " ").trim() || roh; /* chiffres COLLÉS au mot (« Heute5 ») = compteur ; « KW 45 » garde son nombre */ t = t.replace(/([^\d\s])\d+$/, "$1").trim(); return t.slice(0, 30) || roh.slice(0, 30); };
+  const clef = (e) => ATTR.filter((a) => e.hasAttribute(a)).map((a) => a + "=" + e.getAttribute(a)).join("&");
+  const tous = [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length);
+  const el = tous.find((e) => (clef(e) || "t:" + label(e)) === o.k) || tous.find((e) => label(e) === o.label) || tous[o.rang];
+  if (!el) return false; el.click(); return true;
+};
+
 async function lauf(profil, theme, touch, breiten) {
   let { ctx, page } = await oeffnen(profil, theme, touch);
   let views = await viewsVon(page, profil);
@@ -128,16 +146,20 @@ async function lauf(profil, theme, touch, breiten) {
       const g = await gehe(page, profil, view);
       if (!g) { for (const breite of breiten) schreib.write(JSON.stringify({ profil, theme, view, breite, touch, fehler: "introuvable" }) + "\n"); continue; }
       if (g === "menu-tete") { await messeAlle(`${view}⧉menu-tete`, fait); continue; }
-      if (ONGLETS) onglets = await page.evaluate((sel) => [...new Set([...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30)).filter(Boolean))], ONGLETS_SEL);
+      // 12.11 (M3.audit-dispo + M3.audit-admin) : un onglet porte souvent un COMPTEUR vivant (« Heute5 » → « Heute6 »,
+      // « Ohne Datum14 ») : son texte n'est pas une identité. Clef = attributs stables (data-anker, data-testid, data-a,
+      // data-horizont|stapel|v|gruppe|periode|woche|code), sinon libellé SANS puces de compteur ; repli final = rang.
+      // Le NOM de la case = le libellé sans compteur (« lage›Heute »), stable d'un passage à l'autre.
+      if (ONGLETS) onglets = await page.evaluate(OG_LISTE, ONGLETS_SEL);
       await messeAlle(view, fait);
     } catch (e) { fehlt(view, fait, e); await neu(); }
     for (const o of onglets) {
-      const name = `${view}›${o}`;
+      const name = `${view}›${o.label}`;
       const f2 = new Set();
       try {
         await page.setViewportSize({ width: basisB, height: 900 });
         if (!(await gehe(page, profil, view))) throw new Error("écran introuvable");
-        const ok = await page.evaluate(([sel, o]) => { const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30) === o); if (!el) return false; el.click(); return true; }, [ONGLETS_SEL, o]);
+        const ok = await page.evaluate(OG_KLICK, [ONGLETS_SEL, o]);
         if (!ok) throw new Error("onglet introuvable");
         await page.waitForTimeout(700);
         await messeAlle(name, f2);
