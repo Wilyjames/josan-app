@@ -5,6 +5,15 @@ Base lue : coord/train-ecrans-5 @c502a3e5b3. Preuves (file:line) : [INVENTAIRE.m
 
 Principe en une phrase : **chaque profil entre sur une seule liste « Zu tun », une carte = un travail = un bouton principal, et tout le reste s'ouvre à la demande.**
 
+## 0. Décisions du propriétaire (12.11, réponse aux questions du §9)
+
+- **D1 (Q1)** : la décision sur un LN (Annehmen / Korrektur anfordern / Ablehnen) suit le droit « Leistungsnachweise » (`ln` : 3 profils, roles.js:1159), **surtout le LN-Manager**, partout, Postfach compris. Ce n'est plus le droit « Dateien » (9 profils). → wagon **W6**.
+- **D2 (Q2)** : la GF reçoit une **version allégée** (chiffres + blocages, en lecture ; lien vers l'écran complet). Ses droits ne changent pas.
+- **D3 (Q3)** : « Zur Unterschrift senden » en un seul geste : **oui**. MAIS **le LN préparé (LNW, digital) se fait uniquement sur commande ; par défaut, tout passe par le LN papier.**
+  - Le code le dit déjà : un LN non préparé est un LN papier (src/modules/ln/arZentrale.js:37, `papier: !vorbereitet`).
+  - Aucune marque « préparation commandée » n'existe sur la Baustelle (lu le 12.11). On n'en crée pas : **la commande, c'est le LN-Manager qui lance lui-même une préparation** (« Vorbereitung anlegen », LnwVorbereitung.jsx:501). Rien n'est proposé automatiquement.
+  - Conséquences dans ce concept : « Vorbereiten » quitte les onglets principaux pour le menu « Mehr » (§5) ; aucune carte « LNW » dans « Zu tun » tant qu'aucune préparation n'a été lancée à la main (§4) ; le chemin par défaut d'une carte « Fehlt » est le papier (LN anfordern → le Mitarbeiter téléverse le papier) ; côté Mitarbeiter, la carte par défaut est « LN hochladen (Papier) », et la carte « Zur Unterschrift » n'apparaît que pour un LN digital commandé (§3, §7.6).
+
 ---
 
 ## 1. Diagnostic : pourquoi c'est touffu
@@ -43,14 +52,15 @@ Le profil se lit à la matrice, jamais par un nom en dur : « peut décider » =
 
 | Profil (code) | Ce que la matrice lui donne aujourd'hui | Écran d'entrée « Zu tun » | Ce qu'il voit en plus, à la demande |
 |---|---|---|---|
-| **LN-Manager** (`lnb`) | vue `ln`, écrit `ln` | Toutes les cartes : Rückgaben à vérifier, Baustellen sans LN, LN à ranger, factures proposées, Tankbelege sans Kasten, corrections en retour. Bouton principal selon la carte (§4) | Onglets « Baustellen », « Vorbereiten », « Abrechnung », menu « Mehr » |
-| **GF** (`chefin`), **Admin** (`master`) | les mêmes droits | Même écran que le LN-Manager. Depuis la Lage, le lien mène directement à « Zu tun » | Idem |
+| **LN-Manager** (`lnb`) | vue `ln`, écrit `ln` | Toutes les cartes : Rückgaben à vérifier, Baustellen sans LN, LN à ranger, factures proposées, Tankbelege sans Kasten, corrections en retour. Bouton principal selon la carte (§4). **C'est lui l'acteur principal (D1)** | Onglets « Baustellen », « Abrechnung », menu « Mehr » (dont « Vorbereiten », sur commande, D3) |
+| **GF** (`chefin`) — **version allégée (D2)** | les mêmes droits (inchangés) | « LN-Lage » : les 3 chiffres de tête + les 5 blocages les plus lourds (argent d'abord), **en lecture**, et le lien « Alles öffnen » vers l'écran complet | L'écran complet du LN-Manager, à un clic |
+| **Admin** (`master`) | les mêmes droits | Même écran que le LN-Manager | Idem |
 | **Teamleiter** | vue `ln`, écrit seulement `ln_anforderung` | « Meine Baustellen ohne LN » : une carte par Baustelle qui attend, bouton unique « LN anfordern » ou « Erneut erinnern » | « Baustellen » en lecture. Les onglets Abrechnung et Vorbereiten sont cachés s'il n'a pas le droit |
-| **Büro / Verwaltung**, **Dispo / Einsatzleitung** | pas de vue `ln` ; voient le LN-Postfach **dans** le Baustellen-Postfach (BP:1365), écrivent `dateien` | Pas d'écran LN. Dans le Baustellen-Postfach, un encart réduit « LN dieser Baustelle » : état + « LN ablegen » | Ouvrir le dossier en lecture. La décision Annehmen/Korrektur : voir **question Q1** |
+| **Büro / Verwaltung**, **Dispo / Einsatzleitung** | pas de vue `ln` ; voient le LN-Postfach **dans** le Baustellen-Postfach (BP:1365), écrivent `dateien` | Pas d'écran LN. Dans le Baustellen-Postfach, un encart réduit « LN dieser Baustelle » : état + « LN ablegen » (le dépôt du papier reste ouvert) | Ouvrir le dossier en lecture. **Plus de décision Annehmen/Korrektur (D1, wagon W6)** |
 | **QM** | vue `ln` en lecture | « Qualität & Archiv » en lecture | Dossier, Verlauf |
-| **Mitarbeiter** (app MA) | destinataire des versions (src/lib/sakra-mappe.js:596-625) | Sur « Heute », **une seule** carte « Zur Unterschrift (n) » et, s'il est LN-pflichtig, **une seule** carte « LN hochladen » | Le bereich « Leistungsnachweise » actuel (SakraLnBereich) reste derrière la carte |
+| **Mitarbeiter** (app MA) | destinataire des versions (src/lib/sakra-mappe.js:596-625) | Sur « Heute », par défaut **une seule** carte « LN hochladen (Papier) » s'il est LN-pflichtig ; **seulement si un LN digital a été commandé**, une seule carte « Zur Unterschrift (n) » (D3) | Le bereich « Leistungsnachweise » actuel (SakraLnBereich) reste derrière la carte |
 
-**Q1 (décision du propriétaire, pas de M3)** : aujourd'hui « Annehmen » dans le LN-Postfach suit le droit `dateien` (9 profils), alors que « RE setzen » suit `ln` (3 profils). Proposition : la décision suit `ln` partout. Tant que le propriétaire n'a pas dit oui, le wagon W4 **garde les droits actuels** et ne fait que cacher les boutons refusés.
+**D1 (tranché le 12.11)** : aujourd'hui « Annehmen » dans le LN-Postfach suit le droit `dateien` (9 profils), alors que « RE setzen » suit `ln` (3 profils). Le propriétaire a tranché : la décision suit `ln` partout. C'est le wagon **W6**, séparé, derrière son interrupteur ; W4 continue de seulement cacher les boutons refusés.
 
 ---
 
@@ -66,23 +76,26 @@ Chaque carte vient d'une source qui existe déjà (aucun nouveau calcul métier 
 | Facture proposée | RA « Vorschläge 1:1 » (RA:352-373) | **Bestätigen & RE setzen** | Andere Rechnung wählen, Vorschlag ablehnen |
 | Tankbeleg sans Kasten | TankbelegZuordnung (LMV:1609-1830) | **Kasten zuordnen** | öffnen, löschen |
 | Korrektur revenue | LP « In Korrektur » | **Prüfen** | — |
-| LNW prêt à envoyer | LnwVorbereitung « bereit » (LnwVorbereitung.jsx:396) | **Zur Unterschrift senden** (libère + envoie en un geste, §6) | Öffnen, Bearbeiten |
+| LNW prêt à envoyer — **seulement si une préparation a été lancée à la main (commande, D3)** | LnwVorbereitung « bereit » (LnwVorbereitung.jsx:396) | **Zur Unterschrift senden** (libère + envoie en un geste, §6) | Öffnen, Bearbeiten |
+
+Par défaut (D3), une Baustelle sans LN suit le chemin papier : carte « Fehlt » → « LN anfordern » → le Mitarbeiter téléverse le papier → carte « Rückgabe à vérifier » → « Prüfen ». Aucune carte ne propose de « préparer » un LN.
 
 Tri : d'abord ce qui bloque l'argent (facture, LN manquant d'une semaine close), puis l'ancienneté. Un filtre simple en tête : « Alle · Prüfen · Fehlt · Zuordnen · Abrechnung ». **Une seule** recherche.
 
 ---
 
-## 5. Les 14 onglets deviennent 4 + « Mehr »
+## 5. Les 14 onglets deviennent 3 + « Mehr »
+
+(Version du 12.11 après D3 : « Vorbereiten » n'est plus un onglet principal, puisque la préparation ne se fait que sur commande.)
 
 | Nouvel onglet | Reprend (ancienne clé → où elle va) |
 |---|---|
 | **Zu tun** (accueil) | `ar` (filtres Ausgabe/Eingang/Bearbeitung/Zuordnung → filtres de la liste), `offen` (Nach Tag → filtre « Prüfen »), LP « Zu tun », LP « Eingang » (lecture + bouton « Prüfen » ajouté), `MaAnfragen`, bloc « Zurückgemeldete » |
 | **Baustellen** | `zeitraum` (Ohne LN · Zeitraum), LP « Nach Zeitraum », LP « Deckung », `LnPlanLuecken`, bannière « autres semaines ». Bascule Tag / Woche / Monat / Jahr (axes LP:111) |
-| **Vorbereiten** | `lnw`, `kanal` (Sakra-Kanal) |
 | **Abrechnung** | `rechnung` (Nachträge, RA, Erlös), `tankbelege`, `praesenz` |
-| **Mehr ▾** | `dossier`, `klassisch`, `dateien`, `verlauf`, `qualitaet`, `postfach` « tout voir » (liste complète avec ses 11 filtres) |
+| **Mehr ▾** | **`lnw` « Vorbereiten (auf Bestellung) »** (D3), `kanal` (Sakra-Kanal), `dossier`, `klassisch`, `dateien`, `verlauf`, `qualitaet`, `postfach` « tout voir » (liste complète avec ses 11 filtres) |
 
-**Adresses conservées** : `lnZielReiter` (lnBereiche.js:73) reçoit une table d'alias `ancienne clé → (onglet, filtre)`. Les ~25 liens `ziel:{view:"ln", unteransicht, lnKey, anker}` (INV A) ouvrent donc toujours le bon endroit. Exemple : `unteransicht:"vorbereitung"` → Vorbereiten ; `unteransicht:"dossier"` → Mehr › Dossier ; `anker:"ln.warteschlange"` → Zu tun.
+**Adresses conservées** : `lnZielReiter` (lnBereiche.js:73) reçoit une table d'alias `ancienne clé → (onglet, filtre)`. Les ~25 liens `ziel:{view:"ln", unteransicht, lnKey, anker}` (INV A) ouvrent donc toujours le bon endroit. Exemple : `unteransicht:"vorbereitung"` → Mehr › Vorbereiten ; `unteransicht:"dossier"` → Mehr › Dossier ; `anker:"ln.warteschlange"` → Zu tun.
 
 **Ce qui disparaît de l'écran et où on le retrouve** (aucune fonction perdue) :
 
@@ -109,7 +122,8 @@ Tri : d'abord ce qui bloque l'argent (facture, LN manquant d'une semaine close),
 |---|---|
 | « Akzeptieren », « Annehmen », « Vorschlag akzeptieren » | **Annehmen** (et « Vorschlag übernehmen » pour une proposition de rangement) |
 | « Ablehnen » / « Korrektur anfordern » | les deux restent, ils ne disent pas la même chose : **Ablehnen** (fin), **Korrektur anfordern** (retour) ; tous deux dans le dossier |
-| « Bereit zur Unterschrift » / « Zur Unterschrift freigeben » / « An den Sakra senden » | **Zur Unterschrift senden** (un geste : libère et prévient une seule fois). « Freigeben » sans envoi reste dans « ⋯ » |
+| « Bereit zur Unterschrift » / « Zur Unterschrift freigeben » / « An den Sakra senden » | **Zur Unterschrift senden** (un geste : libère et prévient une seule fois ; D3). Ne concerne que les LN digitaux commandés. « Freigeben » sans envoi reste dans « ⋯ » |
+| « LNW-Vorbereitung » (onglet) | **Vorbereiten (auf Bestellung)**, dans Mehr |
 | KPI « Zu prüfen » (bilanz) / « Rückgaben zu prüfen » (LnKopf) | **Prüfen (n)** = un seul ensemble, celui de la file ; l'autre ensemble reçoit son propre nom ou disparaît (à trancher au wagon W1 par lecture de `bilanz.zuPruefen`) |
 | « Ohne LN (Zeitraum) », « Nach Tag », « Baustellen ohne LN/RE », « Lücken ohne LN » | **Fehlt (n)** dans la tête, onglet **Baustellen** pour la vue par période |
 | « ⇄ Ausgabe · Rückgabe » | disparaît comme onglet ; ses chips deviennent les filtres de « Zu tun » |
@@ -168,7 +182,7 @@ Les cinq langues (i18n) suivent : chaque mot nouveau reçoit ses traductions dan
 │ Leistungsnachweise · KW 46 ◔ │
 │ Prüfen 3 · Fehlt 7 · Abr. 6  │ 3 chiffres, 1 nom chacun
 │ [Fehlende anmahnen]          │
-│ Zu tun│Baustellen│Vorb.│Abr.│▾│ 4 onglets + Mehr
+│ Zu tun │ Baustellen │ Abr. │ ▾│ 3 onglets + Mehr
 │ 🔍 Suchen                    │
 │ (Alle)(Prüfen)(Fehlt)(Zuord.)│ filtres
 ├──────────────────────────────┤
@@ -214,7 +228,7 @@ Les cinq langues (i18n) suivent : chaque mot nouveau reçoit ses traductions dan
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
 │ Leistungsnachweise · KW 46 ◔72%   Prüfen 3 · Fehlt 7 · Abrechnung 6   [Fehlende anmahnen] │
-│ Zu tun │ Baustellen │ Vorbereiten │ Abrechnung │ Mehr ▾          🔍 Suchen  │
+│ Zu tun │ Baustellen │ Abrechnung │ Mehr ▾ (… Vorbereiten auf Bestellung) 🔍 │
 ├───────────────────────────────────────┬────────────────────────────────────┤
 │ (Alle)(Prüfen 3)(Fehlt 7)(Zuordnen 2) │ Baustelle-A · KW 46 · Rückgabe     │
 │ (Abrechnung 6)                        │ ┌──────────── PDF ────────────┐    │
@@ -248,19 +262,19 @@ APRÈS :
 ### 7.6 Mitarbeiter, téléphone 390 px — AVANT / APRÈS
 
 ```
-AVANT (Heute)                     APRÈS (Heute)
+AVANT (Heute)                     APRÈS (Heute) — par défaut, papier (D3)
 ┌──────────────────────────────┐  ┌──────────────────────────────┐
-│ 🔔 Unterschrift fehlt        │  │ 🔔 Zur Unterschrift (1)      │ 1 cloche
-│ 🔔 LN zur Unterschrift       │  ├──────────────────────────────┤
-│ Zur Unterschrift             │  │ LN Baustelle-A · KW 46       │
-│  LN Baustelle-A              │  │ [ Öffnen und unterschreiben ]│
-│  [Öffnen und unterschreiben] │  ├──────────────────────────────┤
-│ …                            │  │ LN hochladen (Papier)        │
-│ Dokumente der Schicht        │  │ KW 45 fehlt · [ Hochladen ]  │
-│  LN Baustelle-A              │  └──────────────────────────────┘
-│  [Öffnen und unterschreiben] │
-│ Anträge › ⭐ Leistungsnachweise│
-└──────────────────────────────┘
+│ 🔔 Unterschrift fehlt        │  │ LN hochladen (Papier)        │
+│ 🔔 LN zur Unterschrift       │  │ KW 45 fehlt · [ Hochladen ]  │
+│ Zur Unterschrift             │  └──────────────────────────────┘
+│  LN Baustelle-A              │
+│  [Öffnen und unterschreiben] │  APRÈS — seulement si un LN digital
+│ …                            │  a été commandé pour sa Baustelle
+│ Dokumente der Schicht        │  ┌──────────────────────────────┐
+│  LN Baustelle-A              │  │ 🔔 Zur Unterschrift (1)      │ 1 cloche
+│  [Öffnen und unterschreiben] │  │ LN Baustelle-A · KW 46       │
+│ Anträge › ⭐ Leistungsnachweise│  │ [ Öffnen und unterschreiben ]│
+└──────────────────────────────┘  └──────────────────────────────┘
 ```
 
 ---
@@ -274,22 +288,24 @@ Règle commune : **chaque wagon est derrière un interrupteur `read_from`, AUS p
 | Wagon | Interrupteur | Ce qu'il fait | Fichiers touchés | Banc rouge possible | Collision hotfix |
 |---|---|---|---|---|---|
 | **W1 — Une seule tête** | `ln:ordre_kopf` | Ligne de tête à 3 chiffres (1 nom, 1 source chacun) ; retire les 2 bannières, les 4 KPI, le 2ᵉ « anmahnen », les 5 cartes Bereiche ; met LnPruefPanel / MaAnfragen / Zurückgemeldete dans les cartes ou le dossier | LnKopf.jsx, LnManagementView.jsx (1154-1251), lnBereiche.js (bereichZahlen) | tests qui cherchent les KPI ou les bannières : management.test.js, k3-ln-navi-eingang*.test.js, rev-ln-1111/d4-lnkopf-singular.test.jsx, audit-e1 aud-d08-418-410 | **Forte** : LMV + écran 07 « Baustellen ohne LN/RE » (Sec 07, LMV:1316) |
-| **W2 — 4 onglets + Mehr** | `ln:ordre_reiter` | 14 → 4 + Mehr ; table d'alias dans `lnZielReiter` pour toutes les anciennes clés et `unteransicht` | lnBereiche.js (32-73), LnBereiche.jsx, LnManagementView.jsx (1206-1247) | tests de navigation : k3-ln-navi-eingang-schirm.test.jsx, u5-die-zwei-schirme…test.js, tests des liens `ziel` (verbunden, startTag, dossier) | **Moyenne** : LMV seulement, zone des onglets |
+| **W2 — 3 onglets + Mehr** | `ln:ordre_reiter` | 14 → 3 + Mehr (Vorbereiten dans Mehr, D3) ; version allégée GF (D2) ; table d'alias dans `lnZielReiter` pour toutes les anciennes clés et `unteransicht` | lnBereiche.js (32-73), LnBereiche.jsx, LnManagementView.jsx (1206-1247) | tests de navigation : k3-ln-navi-eingang-schirm.test.jsx, u5-die-zwei-schirme…test.js, tests des liens `ziel` (verbunden, startTag, dossier) | **Moyenne** : LMV seulement, zone des onglets |
 | **W3 — « Zu tun » unique** | `ln:ordre_zutun` | Nouveau calcul pur `zuTunLn.js` qui **regroupe** les listes existantes (management.js, postfach.js zuTun, RA Vorschläge, Tankbelege) ; cartes à 1 bouton + « ⋯ » ; bouton « Prüfen » ajouté sur la lecture Eingang (fin de la rupture) ; une seule recherche | **nouveau** src/modules/ln/zuTunLn.js (+ test), LnManagementView.jsx, LnPostfach.jsx (Zu tun), LnEingangTafel.jsx | wortlaut-266-postfach-*.test.js (lecture/rendu), l3b-postfach-folgepaliers, e3-lndossier ; le nouveau calcul a son propre banc node | **Forte** : LP et LMV, et BP encastre LP |
 | **W4 — Chaque profil son écran** | `ln:ordre_profil` | Cache les boutons que la matrice refuse (Teamleiter → seulement « LN anfordern ») ; encart réduit dans le Baustellen-Postfach pour Verwaltung / Dispo ; **ne change aucun droit** (Q1 à part) ; corrige LMV:1283 (surcharges oubliées) | LnManagementView.jsx, LnPostfach.jsx, BaustellenPostfach.jsx, postfachFile.js (lecture seule de `postfachRechte`) | be-2409-der-teamleiter-fordert-den-ln-an.test.js, rev-ln-1111/p012-1-re-knoepfe-ohne-ln-recht, p072-*, schalter/d2-* | **Très forte** : BaustellenPostfach.jsx est dans le hotfix |
 | **W5 — Signature : un mot, une cloche** | `ln:ordre_unterschrift` | « Zur Unterschrift senden » = libérer + prévenir en un geste ; une seule cloche (`zurUnterschrift.js` OU `unterschriftAnfordern.js`, pas les deux) ; une seule carte « Zur Unterschrift » sur Heute côté MA | zurUnterschrift.js, unterschriftAnfordern.js, LnwTab.jsx, LnwVorbereitung.jsx, LnPostfach.jsx (libellé), src/components/SakraMappe.jsx, src/modules/dateien/components/DokumentAnsicht.jsx | mod-ln-1111/lnwv-senden-ohne-tuer.test.jsx, tests cloches (notifications), agenten-szenario-s67 | **Faible à moyenne** : hors BP et écran 07, mais dans src/modules/ln |
 
-Ordre conseillé : **W2 → W1 → W3 → W5 → W4**. W2 et W1 donnent le plus d'air pour le moins de risque ; W4 attend que BaustellenPostfach.jsx soit libre.
+| **W6 — La décision au LN-Manager (D1)** | `ln:ordre_entscheid_ln` | Sous EIN, les gestes de décision du LN-Postfach (`annehmen`, `korrektur`, et `archivieren` qui leur est lié, PF:359-368) demandent `darfSchreiben("ln", …)` au lieu de `dateien`. Le dépôt (`ablegen`) et le rangement (`zuordnen`) restent sous `dateien` : Büro et Dispo déposent toujours le papier. Les boutons refusés sont cachés (même règle que W4) | src/modules/ln/postfachFile.js (`postfachRechte`, l. 357-403), LnPostfach.jsx (boutons 679-705). **roles.js n'est pas touché** : le domaine `ln` existe déjà (roles.js:1159) | wortlaut-266-postfach-*.test.js, rev-ln-1111/p072-*, tests de `postfachRechte` ; **plus la porte serveur** : si la base vérifie `dateien` pour ces gestes, il faut une migration (à lire avant de coder, M2) | **Forte** : LP + postfachFile.js, dans src/modules/ln |
 
-Ce que les wagons **ne touchent pas** : App.jsx, styles.js, roles.js (aucun droit ne change ; si Q1 reçoit un oui, ce sera un wagon à part, qui **remplace** des lignes de roles.js sans en insérer). Aucune migration de base.
+Ordre conseillé : **W2 → W1 → W3 → W6 → W5 → W4**. W2 et W1 donnent le plus d'air pour le moins de risque ; W6 est court mais change un droit (banc des refus d'abord) ; W4 attend que BaustellenPostfach.jsx soit libre.
+
+Ce que les wagons **ne touchent pas** : App.jsx, styles.js, roles.js (W6 lit le domaine `ln` existant sans changer sa liste). Aucune migration de base prévue ; W6 doit d'abord vérifier si la porte serveur contrôle `dateien` (si oui, migration à part, décidée par M2).
 
 ---
 
-## 9. Questions au propriétaire
+## 9. Questions au propriétaire — RÉPONDUES le 12.11 (voir §0)
 
-- **Q1** : la décision Annehmen / Korrektur doit-elle suivre le droit « Leistungsnachweise » (3 profils) partout, au lieu du droit « Dateien » (9 profils) dans le Postfach ?
-- **Q2** : la GF garde-t-elle exactement l'écran du LN-Manager, ou une version « lecture + chiffres » ?
-- **Q3** : « Zur Unterschrift senden » en un seul geste (libérer + prévenir) : d'accord ?
+- **Q1** → droit « Leistungsnachweise » (3 profils), surtout le LN-Manager (D1, wagon W6).
+- **Q2** → GF : version allégée (D2).
+- **Q3** → oui, un seul geste ; mais le LN préparé uniquement sur commande, papier par défaut (D3).
 
 ## 10. Défauts vus en lisant (à transmettre à M2, hors réorganisation)
 

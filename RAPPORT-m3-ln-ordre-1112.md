@@ -8,6 +8,6 @@ Livrables :
 - docs/ln-ordre/RESUME.md — 15 lignes.
 
 ## POINT D'ARRÊT
-- fait : inventaire, concept, résumé poussés ; compte rendu envoyé à M3.
+- fait : inventaire, concept, résumé ; réponses du propriétaire (12.11) reportées : D1 décision = droit `ln` (wagon W6), D2 GF allégée, D3 « Zur Unterschrift senden » en un geste + LN préparé seulement sur commande, papier par défaut (KONZEPT §0). Compte rendu envoyé à M3.
 - en cours : rien.
-- prochaine étape : ATTENDRE le OUI du propriétaire (via M3) + le feu vert de M2 (fin du hotfix LN). Puis PHASE 2, wagon W2 (`ln:ordre_reiter`) en premier, depuis la tête fusionnée après hotfix.
+- prochaine étape : attendre le OUI explicite pour démarrer la phase 2 (transmis par M3) + le feu vert de M2 (fin du hotfix LN). Puis W2 (`ln:ordre_reiter`) en premier, depuis la tête fusionnée.

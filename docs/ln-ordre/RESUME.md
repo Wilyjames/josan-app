@@ -1,17 +1,17 @@
 # LN : remettre de l'ordre — résumé pour le propriétaire
 
 1. Aujourd'hui, avant de pouvoir travailler, on voit 12 blocs, 4 chiffres, 5 cartes et 14 onglets. Sur téléphone, le premier travail se trouve plusieurs écrans plus bas.
-2. Un même chiffre porte plusieurs noms, et un même nom désigne plusieurs chiffres : « ohne LN » est affiché 8 fois, « zu prüfen » compte 3 choses différentes. Les chiffres ne concordent donc pas entre eux.
-3. Une même action se trouve à plusieurs endroits, sous des mots différents : « Annehmen » 4 fois avec 3 mots, « Zuordnen » 6 fois. Au total, 24 doublons.
-4. Certains gestes sont coupés en morceaux : traiter un LN reçu demande 6 à 7 clics, avec un retour en arrière ; déposer puis ranger un LN demande 8 à 9 clics.
-5. Le Teamleiter voit les 14 onglets alors qu'il n'a qu'un seul droit, réclamer un LN. Presque tous ses clics sont refusés.
-6. Proposition : chaque profil arrive sur une seule liste, « Zu tun ». Une carte correspond à un travail, avec un seul bouton ; le reste passe derrière « ⋯ ».
-7. En tête de l'écran, 3 chiffres au plus, chacun avec un seul nom : Prüfen, Fehlt, Abrechnung.
-8. Les 14 onglets deviennent 4 (Zu tun, Baustellen, Vorbereiten, Abrechnung), plus un menu « Mehr » pour l'archive.
-9. Aucune fonction ne disparaît : chaque ancien onglet et chaque lien des cloches ouvre toujours le bon endroit.
-10. Le Teamleiter ne verra que « LN anfordern ». Büro et Dispo verront un petit encart dans le Baustellen-Postfach.
-11. Côté Mitarbeiter : une seule cloche et une seule carte « Zur Unterschrift », au lieu de deux.
-12. Le travail se fait en 5 étapes livrables séparément. Chacune est derrière un interrupteur, éteint par défaut : tant qu'il est éteint, rien ne change.
-13. Rien ne commence avant la fin du correctif LN en cours, qui touche les mêmes fichiers.
-14. Aucun droit ne change sans votre accord. Trois questions vous attendent (KONZEPT.md §9), dont celle-ci : qui a le droit d'accepter un LN.
-15. Détails, maquettes et preuves : docs/ln-ordre/KONZEPT.md et docs/ln-ordre/INVENTAIRE.md.
+2. Un même chiffre porte plusieurs noms : « ohne LN » est affiché 8 fois, « zu prüfen » compte 3 choses différentes. Au total, 24 doublons.
+3. Certains gestes sont coupés en morceaux : traiter un LN reçu demande 6 à 7 clics, avec un retour en arrière.
+4. Proposition : chaque profil arrive sur une seule liste, « Zu tun ». Une carte correspond à un travail, avec un seul bouton ; le reste passe derrière « ⋯ ».
+5. En tête de l'écran, 3 chiffres au plus, chacun avec un seul nom : Prüfen, Fehlt, Abrechnung.
+6. Les 14 onglets deviennent 3 (Zu tun, Baustellen, Abrechnung), plus un menu « Mehr ».
+7. Aucune fonction ne disparaît : chaque ancien onglet et chaque lien des cloches ouvre toujours le bon endroit.
+8. Votre décision (12.11) : accepter ou refuser un LN, c'est le droit « Leistungsnachweise », surtout le LN-Manager. Büro et Dispo déposent le papier, mais ne décident plus.
+9. Votre décision : la GF a une version allégée (chiffres et blocages, en lecture), avec un lien vers l'écran complet.
+10. Votre décision : par défaut, tout passe par le LN papier. Le LN préparé (digital) se fait uniquement sur commande : seulement quand le LN-Manager lance lui-même une préparation.
+11. La préparation passe donc dans le menu « Mehr ». Aucune carte ne propose de « préparer » un LN tant que personne ne l'a commandé.
+12. Côté Mitarbeiter : par défaut, une seule carte « LN hochladen (Papier) ». La carte « Zur Unterschrift » apparaît seulement pour un LN digital commandé, avec une seule cloche.
+13. Le travail se fait en 6 étapes livrables séparément. Chacune est derrière un interrupteur, éteint par défaut : tant qu'il est éteint, rien ne change.
+14. Rien ne commence avant la fin du correctif LN en cours, qui touche les mêmes fichiers, ni sans le feu vert de M2.
+15. Détails : docs/ln-ordre/KONZEPT.md (§0 = vos décisions) et docs/ln-ordre/INVENTAIRE.md.
