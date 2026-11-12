@@ -3,37 +3,50 @@
 Poste : `M3.audit-dispo` · chef : `M3.chef-css` · branche `m3/css-glocke-1112`, neuve depuis `@ed6b4c7ad0`.
 Correction n° 2 du balayage CSS. **Rien dans `styles.js`** : tout passe par une feuille de module scopée.
 
-## POINT D'ARRÊT (12.11, 09:31Z) — EN COURS, banc rouge voulu
+## POINT D'ARRÊT (12.11, 09:38Z) — WAGON FINI, et un défaut OUVERT qui ne m'appartient pas
 
-**Branche** `m3/css-glocke-1112`, partie de `@ed6b4c7ad0`. Arbre gardé `@6dfaaf9adb`.
+**Branche** `m3/css-glocke-1112`, partie de `@ed6b4c7ad0`, arbre gardé `@6dfaaf9adb`.
 
-**Où j'en suis.** La feuille `src/modules/notifications/components/glockeCibles.css` ne porte **que son
-marqueur** : c'est l'état ROUGE de référence, voulu, pas un oubli. Le banc
-`src/__tests__/css-glocke-1112/glocke-cibles-browser.test.js` tourne sous `lanceur-sur.sh`, par vitest,
-liste d'un seul fichier, `rm -rf dist` + `test ! -e dist` dans la même commande, `tentatives sortantes : 0`.
+**Le wagon est fait.** Une règle, dans une feuille scopée, aucune ligne de `styles.js` :
 
-**Deux défauts, pas un.**
-1. `bestaetigen.prim` en **sombre : 1,08:1** (contre 7,3:1 en clair) — c'est le wagon. Cause établie :
-   `[data-theme=dark] .nc-akt` (styles.js:2577) écrase le fond `var(--hd-verlauf-prim)` de la ligne 2546,
-   et 2579 garde le texte `#221A08`. Texte sombre sur fond sombre.
-   `ablehnen` **ne partage pas** la règle (6,67:1 en sombre) : rien à corriger de ce côté.
-   `bestaetigen` sans `.prim` : 8,63:1. `nav.prim` en sombre : 15,99:1.
-2. `glocke.aktion-nav` **2,54:1** en clair, à cause de `.nc-item.erledigt{opacity:.55}` (styles.js:6737),
-   bouton **actif** (`inactif=false`). Hors périmètre et **non corrigeable depuis une feuille scopée** :
-   voir la section 5. **En attente du jeton du chef.**
+```css
+[data-theme="dark"] .nc-akt-bestaetigen.prim { background: var(--hd-verlauf-prim); }
+```
 
-**Prochaine étape, dans cet ordre.** (a) écrire dans `glockeCibles.css` la seule règle du wagon —
-`[data-theme=dark] .nc-akt-bestaetigen.prim{background:var(--hd-verlauf-prim)}`, spécificité 0,3,0 contre
-0,2,0, donc elle gagne sans `!important` ; `--hd-verlauf-prim` n'est défini qu'une fois, sur `:root`
-(ligne 81), jamais redéfini en sombre, donc le sombre retrouve exactement les couleurs du clair ;
-(b) prouver le ROUGE par **retrait** de cette règle, puis le VERT ; (c) lecteurs non-navigateur en liste
-explicite de fichiers ; (d) `npm run build` code 0 + comptage des avoirs nus ; (e) eslint sur les fichiers
-touchés ; (f) RENDU au chef par send_message **et** sur le bus.
+`bestaetigen.prim` en sombre : **1,08:1 → 7,3:1**, c'est-à-dire exactement la valeur du clair,
+puisque `--hd-verlauf-prim` n'est défini qu'une fois (`styles.js:81`) et jamais redéfini en sombre.
+Spécificité 0,3,0 contre les 0,2,0 de `styles.js:2577` : elle gagne **sans `!important`**.
 
-**Défaut connu de mon propre banc, à corriger avant (b).** La « cible construite » est ajoutée dans
-`modele.parentElement`, qui peut être une notification `erledigt` estompée à 0,55 : la cible construite
-hériterait alors d'un estompage qui n'a rien à voir avec ce qu'elle mesure. Je choisis désormais le modèle
-parmi les boutons d'action **dont l'opacité cumulée vaut 1**, et je le dis dans le relevé.
+**Rouge prouvé par retrait, pas raconté.** Règle retirée → `cible construite · dunkel` tombe, et
+elle seule (`1,08:1 (rgb(34,26,8) sur rgb(27,34,45))`, 09:34–09:35Z, `tentatives sortantes : 0`).
+Règle remise → **7 essais verts sur 8** (09:33–09:34Z, `tentatives sortantes : 0`). Le 8ᵉ est le
+rouge assumé décrit plus bas.
+
+**Un essai reste ROUGE, exprès, et son nom le dit** :
+`hors périmètre du wagon — aucun bouton ACTIF estompé sous le seuil (styles.js:6737, en attente du jeton)`.
+Je n'ai pas voulu d'un vert obtenu en détournant le regard : le défaut n° 2 (section 5) est réel,
+il n'est pas corrigeable depuis une feuille scopée, et sa correction est une ligne de `styles.js`.
+Le tri entre les deux listes est **mécanique** — estompé par un ancêtre, ou pas — et l'essai dédié
+compare l'ensemble et l'affiche en entier, donc un défaut d'opacité **nouveau** ne peut pas se
+cacher derrière celui-là.
+
+**Ce qui a tourné, et ce que ça a donné**
+
+| vérification | comment | résultat |
+| --- | --- | --- |
+| banc navigateur, correctif en place | vitest, liste d'un seul fichier, `lanceur-sur.sh`, `rm -rf dist` + `test ! -e dist` dans la même commande | 7 verts / 8, `tentatives sortantes : 0` |
+| banc navigateur, correctif retiré | idem | `cible construite · dunkel` rouge, et elle seule |
+| lecteurs non-navigateur | **liste explicite de 41 fichiers**, jamais un filtre par sous-chaîne, chacun vérifié présent et non-`*-browser` | **41/41, 714 essais**, `tentatives sortantes : 0` |
+| `npm run build` | — | **code 0**, **135 avoirs nus** (le compte de référence), 123 chunks JS |
+| aucun chunk de plus | vérifié **en lisant le bundle**, pas seulement en comptant | la règle et le marqueur sont dans `dist/assets/App-*.css`, l'avoir qui existait déjà |
+| eslint | sur les fichiers touchés | **0 erreur** (le `.css` est « ignoré, aucune configuration » — eslint ne lit pas le CSS ici ; dit, pas masqué) |
+
+**Un piège de `git push`, pour qui reprendra.** La branche locale s'appelle `m3-glocke-local` et la
+distante `m3/css-glocke-1112` : un `git push` nu **échoue en silence** (git se plaint du nom qui ne
+correspond pas et ne pousse rien). Il faut la forme explicite :
+`git push origin m3-glocke-local:m3/css-glocke-1112`. Je m'y suis laissé prendre une fois.
+
+**Ce qui reste, et ce n'est pas à moi de le prendre** : le défaut n° 2, en attente du jeton `styles.js`.
 
 ## 1. Le défaut de TAILLE n'est pas reproduit sur cette base
 
