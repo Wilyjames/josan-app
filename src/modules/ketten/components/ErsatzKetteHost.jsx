@@ -26,7 +26,7 @@ import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenhe
 import { sidVon } from "../../../lib/ketten/planErsatz.js";
 import { sGet } from "../../../lib/storage.js";
 import { gleicherName } from "../../../lib/format.js";
-import { FEHLER_WORT, fehlerText } from "../wortlaut.js";
+import { FEHLER_WORT, fehlerText } from "../wortlaut.js"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const ErsatzSimulation = faul(() => import("./ErsatzSimulation.jsx"), { still: true });   // SMART CH9 (12.11.) : le remplaçant simulé sur le Zwilling avant le oui (AUS smart.zwilling_woche)
 
 // 11.11.2026 (audit du domaine) — UN ÉCHEC SE DIT AUSSI. La porte rend deux
 //  formes de « non » : `{ refus }`, et `{ art: "fehlgeschlagen", fehler }` quand
@@ -65,6 +65,8 @@ export default function ErsatzKetteHost({
   verfuegbarGelesen = false, meldung = null,
   // 11.11.2026 : l identifiant du remplaçant, quand l appelant le connaît.
   maIdVon = null,
+  // SMART CH9 (12.11.2026) : les sources du Zwilling { weeks, sd, verf, antraege, qualis } ; absentes = pas de simulation.
+  zwilling = null,
 }) {
   const [vorschau, setVorschau] = useState(null);
   const [ketteRoh, setKette] = useState(null);
@@ -160,7 +162,7 @@ export default function ErsatzKetteHost({
   useEffect(() => {
     let lebt = true;
     (async () => {
-      const v = await kettenRepository.vorschau({ kette: ketteCode, drole });
+      const v = await kettenRepository.vorschau({ kette: ketteCode, drole, kontext: JSON.parse(kontextSchluessel) });   // PLAN SMART 12.11 · CH10 : l'aperçu montre aussi l'étape qu'une leçon exige (lue dans le contexte)
       if (lebt) setVorschau(v && !v.refus ? (v.vorschau || v) : null);   // la porte rend { vorschau, sammelJaErlaubt } : l'écran lit .schritte
       const id = ketteId(ketteCode, JSON.parse(kontextSchluessel));
       const da = await kettenRepository.holen(id);
@@ -233,6 +235,9 @@ export default function ErsatzKetteHost({
       <FehlgeschlageneSchritte kette={kette} drole={drole} laeuft={laeuft}
         onWiederholen={id ? mitVerrou(async (code) => nachGeste(await wiederholenGeste({
           kette, schritt: code, bestaetigt: true, von, drole, woche, darfEingeplant }))) : null} />
+      {!ende && zwilling && kette && !beendet && kette.kontext && kette.kontext.ersatz
+        && (((kette.schritte || []).find((s) => s && s.code === "plan_ersetzen") || {}).stand !== "erledigt")
+        && zwillingWocheAn() ? <ErsatzSimulation kontext={kette.kontext} woche={woche} zwilling={zwilling} /> : null}
       <ErsatzVorbereiten titel={titel}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}

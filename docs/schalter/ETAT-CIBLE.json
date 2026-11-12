@@ -890,6 +890,60 @@
   },
   {
    "quelle": "read_from",
+   "cle": "smart.bilanz_lesen_recht",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/smart-bilanz-lesen-recht.md",
+   "migration": "20261111429930_smart_bilanz_lesen_recht.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "smart.auftragsbuch_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/smart-auftragsbuch-server.md",
+   "migration": "20261112420100_smart_konto_ablage.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "smart.radar_lage",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/smart-radar-lage.md",
+   "migration": "20261112420200_audit_probe_ablage.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "smart.staffelstab_lage",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/smart-staffelstab-lage.md",
+   "migration": "20261112420300_smart_relais.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "smart.dauerauftrag_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/smart-dauerauftrag-server.md",
+   "migration": "20261112420400_smart_dauerauftrag_server.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "josan.lernen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/josan-lernen.md",
+   "migration": "20261112420500_josan_rueckmeldung.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "kraftstoff:wochen_archiv",
    "prod": null,
    "staging": null,
