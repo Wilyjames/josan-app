@@ -1,49 +1,50 @@
-# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 09:08Z)
+# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 09:16Z)
 
-Prod : coord/train-ecrans-5 @0ff68935e1
+Prod : coord/train-ecrans-5 @41e9dfc9f7
 
 ## Têtes poussées des branches m3/* (les plus récentes d'abord)
 | branche | tête | dernier push | devant/derrière prod | dernier commit |
 |---|---|---|---|---|
-| m3/perf-mesure-1111 | 134493be33 | 68 seconds ago | 49/137 | WIP base34 vite-dev : l2 einsatzleiter material |
-| m3/css-balayage-1111 | 17f537b9e0 | 2 minutes ago | 55/437 | chef-css : point d'arrêt 09:07Z (3 wagons livrés, W9/W10 en cours) |
-| m3/audit-admin-1111 | bc72d333e4 | 3 minutes ago | 23/137 | m3-audit-admin: audit complet — 4200/4200 cases, 0 erreur, 0 manquante, 210 ecrans/ongle |
-| m3/css-postfach-sombre-1112 | fee73911f7 | 4 minutes ago | 5/2 | css-postfach-sombre : lecteur statique (aucune couleur en ligne hors variable de theme, ch |
-| m3/has-invalidation-1111 | 4cb092d46b | 5 minutes ago | 19/1 | has-invalidation : useWurzelMarke sans useCallback (init paresseuse useState) — levée ( |
-| m3/css-navfaden-1112 | f14222bbc0 | 6 minutes ago | 8/2 | W8-navfaden : RAPPORT — section 12, reprise par audit-dispo |
-| m3/uebergabe-1112 | 70c88108e6 | 10 minutes ago | 11/2 | PASSATION : partie auto régénérée 08:59Z |
-| m3/h-css-postfach-1112 | bb1434959b | 18 minutes ago | 3/2 | h-css-postfach : ecart au concept tranche par chef-css — le libelle « Postfach » bascu |
-| m3/t34-1112 | b29f0999cc | 24 minutes ago | 6/5 | T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine) |
-| m3/t45-1112 | d39ff0aa8f | 25 minutes ago | 5/5 | T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un |
-| m3/t33-1112 | 96f8797043 | 37 minutes ago | 4/2 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
-| m3/t46-1112 | a56d1a588f | 37 minutes ago | 4/2 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
-| m3/audit-dispo-1111 | 19917a1a6e | 46 minutes ago | 19/137 | audit-dispo : correction — rm -rf dist passe finalement, et dist revient en cours de ses |
-| m3/audit-ma-1111 | a608311bd3 | 52 minutes ago | 14/137 | m3-audit-ma : masquage refondu @2bdbb4f645 rejoue sans navigateur — porte-deux-regimes 1 |
-| m3/t27-1112 | 80b2064f98 | 62 minutes ago | 7/2 | T27 : POINT D'ARRET — tete a jour, fichiers pris |
-| m3/audit-gf-1111 | 19cfa7d3f5 | 63 minutes ago | 11/137 | M3.audit-gf : passe complete refaite avec la sonde corrigee — 2920/2920 cases, 0 erreur, |
-| m3/css-fuhrpark-kw-1111 | cb223dcf32 | 65 minutes ago | 7/2 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-fuhrpark-kw-1111 |
-| m3/css-styles-1111 | 93824e8d42 | 65 minutes ago | 6/2 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-styles-1111 |
-| m3/css-cibles-2-1111 | f112ce1c71 | 65 minutes ago | 12/2 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-cibles-2-1111 |
-| m3/css-cibles-app-1111 | 4a63be3cf8 | 65 minutes ago | 6/2 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-cibles-app-1111 |
-| m3/css-divers-2-1111 | 67003bf473 | 65 minutes ago | 5/2 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-divers-2-1111 |
-| m3/t35-1112 | 4afafe2a99 | 65 minutes ago | 4/2 | merge 33b prod @ed6b4c7ad0 |
-| m3/t39-1112 | ec55cdbe01 | 65 minutes ago | 4/2 | merge 33b prod @ed6b4c7ad0 |
-| m3/t28-1112 | aaec781365 | 67 minutes ago | 11/2 | WIP T28 : prod 33b fusionnée, POINT D'ARRÊT à jour |
-| m3/audit-buero-1111 | b36a8e4af1 | 67 minutes ago | 10/137 | m3-audit-buero : cible<44 comptee en quatre seuils (outil ff64088383), sans remesure |
-| m3/sondes-garde-1111 | 64ef023690 | 69 minutes ago | 40/2 | Merge commit 'ed6b4c7ad0' into m3/sondes-garde-1111 |
-| m3/perf-double-1111 | d0b2722f29 | 69 minutes ago | 10/2 | Merge commit 'ed6b4c7ad0' into m3/perf-double-1111 |
-| m3/perf-rendu-1111 | 581592e6cd | 69 minutes ago | 9/2 | Merge commit 'ed6b4c7ad0' into m3/perf-rendu-1111 |
-| m3/perf-plan-1111 | 76e8b59bcc | 69 minutes ago | 11/2 | Merge commit 'ed6b4c7ad0' into m3/perf-plan-1111 |
-| m3/perf-team-1111 | 5d85b82050 | 69 minutes ago | 10/2 | Merge commit 'ed6b4c7ad0' into m3/perf-team-1111 |
-| m3/t29-1112 | 6f02f1fb4e | 70 minutes ago | 4/2 | T29 : POINT D'ARRET a jour apres la fusion de @ed6b4c7ad0 (commande exacte de rejeu, verif |
-| m3/t30-1112 | 73cfbb827f | 75 minutes ago | 2/5 | T30 : POINT D ARRET a jour pour la passation (branche poussee, commandes exactes, FAUTE ou |
-| m3/css-planung-1111 | 83f8429924 | 3 hours ago | 0/392 | css-planung : import planungLesbar.css posé sur la ligne d'import existante de PlanKonfli |
-| m3/perf-stamm-1111 | 134cb54a35 | 3 hours ago | 6/137 | stamm-oeffnen : clés PROD bidon au build (règle navigateur …8eg9) |
-| m3/css-cibles-modules-1111 | 9cf262fa10 | 8 hours ago | 9/395 | css-cibles W5b · RAPPORT : contrôles |
-| m3/css-cibles-1111 | b26f00f934 | 9 hours ago | 12/395 | css-cibles W5 · RAPPORT : contrôles, sonde 1347 → 909, prod d191601795 fusionnée |
-| m3/css-ma-1111 | ff23b4da2d | 10 hours ago | 1/395 | FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, p |
-| m3/css-team-1111 | 8af49d0499 | 10 hours ago | 0/395 | W1-team ⑪ : les compteurs de la barre de rubriques (3,03 → 4,99 en clair) |
-| m3/css-divers-1111 | 9e431060ac | 10 hours ago | 0/387 | css-divers W4 G3 · mesuré : ⓘ 3,05 → 6,99 (sombre), catalogue 2,58 → 4,51 (clair)  |
+| m3/perf-mesure-1111 | d8bf3e279a | 27 seconds ago | 55/138 | WIP base34 vite-dev : l2 verwaltung plan |
+| m3/css-contraste-1112 | fcdacb6c8b | 72 seconds ago | 10/3 | css-contraste famille 2 : styles.js:2804 .kf-item-d — color ${C.slate2} (#9AA0A8, palett |
+| m3/css-balayage-1111 | 44633fc50f | 85 seconds ago | 57/438 | chef-css : point d'arrêt 09:20Z (limite de la sonde sur le contraste, masqueur final) |
+| m3/audit-admin-1111 | e013181a10 | 2 minutes ago | 25/138 | m3-audit-admin: la porte sur ses propres outils inscrite dans la chaine (etape adoptee par |
+| m3/uebergabe-1112 | 97ffede9dd | 8 minutes ago | 12/3 | PASSATION : partie auto régénérée 09:08Z |
+| m3/css-postfach-sombre-1112 | fee73911f7 | 12 minutes ago | 5/3 | css-postfach-sombre : lecteur statique (aucune couleur en ligne hors variable de theme, ch |
+| m3/has-invalidation-1111 | 4cb092d46b | 13 minutes ago | 19/2 | has-invalidation : useWurzelMarke sans useCallback (init paresseuse useState) — levée ( |
+| m3/css-navfaden-1112 | f14222bbc0 | 14 minutes ago | 8/3 | W8-navfaden : RAPPORT — section 12, reprise par audit-dispo |
+| m3/h-css-postfach-1112 | bb1434959b | 25 minutes ago | 3/3 | h-css-postfach : ecart au concept tranche par chef-css — le libelle « Postfach » bascu |
+| m3/t34-1112 | b29f0999cc | 32 minutes ago | 6/6 | T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine) |
+| m3/t45-1112 | d39ff0aa8f | 32 minutes ago | 5/6 | T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un |
+| m3/t33-1112 | 96f8797043 | 44 minutes ago | 4/3 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
+| m3/t46-1112 | a56d1a588f | 45 minutes ago | 4/3 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
+| m3/audit-dispo-1111 | 19917a1a6e | 53 minutes ago | 19/138 | audit-dispo : correction — rm -rf dist passe finalement, et dist revient en cours de ses |
+| m3/audit-ma-1111 | a608311bd3 | 59 minutes ago | 14/138 | m3-audit-ma : masquage refondu @2bdbb4f645 rejoue sans navigateur — porte-deux-regimes 1 |
+| m3/t27-1112 | 80b2064f98 | 70 minutes ago | 7/3 | T27 : POINT D'ARRET — tete a jour, fichiers pris |
+| m3/audit-gf-1111 | 19cfa7d3f5 | 71 minutes ago | 11/138 | M3.audit-gf : passe complete refaite avec la sonde corrigee — 2920/2920 cases, 0 erreur, |
+| m3/css-fuhrpark-kw-1111 | cb223dcf32 | 73 minutes ago | 7/3 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-fuhrpark-kw-1111 |
+| m3/css-styles-1111 | 93824e8d42 | 73 minutes ago | 6/3 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-styles-1111 |
+| m3/css-cibles-2-1111 | f112ce1c71 | 73 minutes ago | 12/3 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-cibles-2-1111 |
+| m3/css-cibles-app-1111 | 4a63be3cf8 | 73 minutes ago | 6/3 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-cibles-app-1111 |
+| m3/css-divers-2-1111 | 67003bf473 | 73 minutes ago | 5/3 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-divers-2-1111 |
+| m3/t35-1112 | 4afafe2a99 | 73 minutes ago | 4/3 | merge 33b prod @ed6b4c7ad0 |
+| m3/t39-1112 | ec55cdbe01 | 73 minutes ago | 4/3 | merge 33b prod @ed6b4c7ad0 |
+| m3/t28-1112 | aaec781365 | 74 minutes ago | 11/3 | WIP T28 : prod 33b fusionnée, POINT D'ARRÊT à jour |
+| m3/audit-buero-1111 | b36a8e4af1 | 75 minutes ago | 10/138 | m3-audit-buero : cible<44 comptee en quatre seuils (outil ff64088383), sans remesure |
+| m3/sondes-garde-1111 | 64ef023690 | 77 minutes ago | 40/3 | Merge commit 'ed6b4c7ad0' into m3/sondes-garde-1111 |
+| m3/perf-double-1111 | d0b2722f29 | 77 minutes ago | 10/3 | Merge commit 'ed6b4c7ad0' into m3/perf-double-1111 |
+| m3/perf-rendu-1111 | 581592e6cd | 77 minutes ago | 9/3 | Merge commit 'ed6b4c7ad0' into m3/perf-rendu-1111 |
+| m3/perf-plan-1111 | 76e8b59bcc | 77 minutes ago | 11/3 | Merge commit 'ed6b4c7ad0' into m3/perf-plan-1111 |
+| m3/perf-team-1111 | 5d85b82050 | 77 minutes ago | 10/3 | Merge commit 'ed6b4c7ad0' into m3/perf-team-1111 |
+| m3/t29-1112 | 6f02f1fb4e | 78 minutes ago | 4/3 | T29 : POINT D'ARRET a jour apres la fusion de @ed6b4c7ad0 (commande exacte de rejeu, verif |
+| m3/t30-1112 | 73cfbb827f | 83 minutes ago | 2/6 | T30 : POINT D ARRET a jour pour la passation (branche poussee, commandes exactes, FAUTE ou |
+| m3/css-planung-1111 | 83f8429924 | 3 hours ago | 0/393 | css-planung : import planungLesbar.css posé sur la ligne d'import existante de PlanKonfli |
+| m3/perf-stamm-1111 | 134cb54a35 | 3 hours ago | 6/138 | stamm-oeffnen : clés PROD bidon au build (règle navigateur …8eg9) |
+| m3/css-cibles-modules-1111 | 9cf262fa10 | 8 hours ago | 9/396 | css-cibles W5b · RAPPORT : contrôles |
+| m3/css-cibles-1111 | b26f00f934 | 9 hours ago | 12/396 | css-cibles W5 · RAPPORT : contrôles, sonde 1347 → 909, prod d191601795 fusionnée |
+| m3/css-ma-1111 | ff23b4da2d | 10 hours ago | 1/396 | FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, p |
+| m3/css-team-1111 | 8af49d0499 | 10 hours ago | 0/396 | W1-team ⑪ : les compteurs de la barre de rubriques (3,03 → 4,99 en clair) |
+| m3/css-divers-1111 | 9e431060ac | 10 hours ago | 0/388 | css-divers W4 G3 · mesuré : ⓘ 3,05 → 6,99 (sombre), catalogue 2,58 → 4,51 (clair)  |
 
 ## POINT D'ARRÊT de chaque branche (extrait de RAPPORT-*.md à sa tête)
 
@@ -108,6 +109,67 @@ Prod = la 33a @bcf6e6d236 (garde @6dfaaf9adb dedans). Train 34 en montage : A.ch
 Brief des fenêtres T : docs/m3-perf-mesure-1111/outils/bloc-fenetres-T.md, plus le concept.
 
 ### Intérim (après les lignes T)
+
+### m3/css-contraste-1112 — RAPPORT-m3-css-contraste-1112.md
+## POINT D'ARRÊT
+
+1. **Fait** : branche créée et fusion faite ; les trois fichiers protégés
+   (`App.jsx`, `src/lib/roles.js`, `src/lib/tutorial/`) et `styles.js` sont
+   **intacts** (`git diff` contre la base est vide pour les quatre).
+2. **Famille 1 — DÉJÀ LIVRÉE** dans `css-postfach-sombre` et fondue ici.
+   Porteur confirmé en source **et** par le relevé de faux positifs du poste
+   admin : `BaustellenPostfach.jsx` lignes 1335-1336, couleurs en ligne
+   `C.green`/`C.amber`, palette claire sans variante sombre. Mesuré par mon banc
+   **2,50:1 et 2,71:1** (deux valeurs : les rangées alternent leur fond), corrigé,
+   banc vert.
+3. **Les chiffres hérités ne tiennent pas à la vérification — à re-mesurer.**
+   Pour la famille 3, l'audit donne « 2,76:1 · `rgb(122,90,18)` sur
+   `rgb(248,239,216)` ». Je recalcule ce couple : **5,56:1**. Et en sombre,
+   « 3,7:1 · `rgb(217,160,91)` sur `rgb(46,34,19)` » : je trouve **6,74:1**.
+   Les deux seraient donc **au-dessus** du seuil, pas en dessous.
+   Mon propre calcul est vérifié sur un cas connu : `#2A6B45` sur `#1B222D` donne
+   2,70:1 à la main et 2,71:1 au banc — l'écart ne vient pas de ma formule.
+   **Conclusion : aucune famille n'est corrigée sur la foi du chiffre hérité.**
+   Chaque ratio est re-mesuré par mon banc avant tout correctif.
+4. **Banc W9 écrit et lancé** : premier passage ROUGE, 12 fautes. Et il tranche
+   le doute du point 3 — **trois des sept familles sont des FAUX POSITIFS** de
+   l'audit hérité (familles 1 déjà corrigée, 3 et 7 jamais défectueuses).
+   Détail dans « Ce que le banc mesure vraiment ».
+5. **Reste à faire** : corriger les familles **2** et **5** (réelles) ; atteindre
+   les familles **4** et **6**, dont la cible n'a pas été rencontrée (navigation
+   ou données de démonstration) ; puis banc vert, build, lecteurs, RENDU.
+
+---
+
+## Ce que les cinq audits disent, et ce que j'en retiens
+
+| n | sélecteur | cas | écran (chemin) | ce que l'audit mesure | lecture |
+|---|---|---|---|---|---|
+| 1 | `td.r > span` | 1191 | buero · postfach | 2,34:1 | **fait** — mesuré 2,50 et 2,71 |
+| 2 | `.kf-item-h > .kf-item-d` | 641 | admin · `/ueberwachung` | `#9AA0A8` sur blanc, 2,64:1 | crédible : `styles.js:2804` pose `C.slate2`, **sans variante sombre** |
+| 3 | `.wax-tagz > .wax-tagst.st-offen` | 300 | admin · `/wa/kw46-2026` | 2,76:1 / 3,7:1 | **douteux** : je recalcule 5,56 et 6,74 |
+| 4 | `.pk-z.pk-real > .fns.pk-leer` | 188 | admin · `/ln` › Präsenz | `#9AA0A8` sur blanc 2,64:1 ; `#6C7889` sur `#151B24` 3,86:1 | crédible ; une variante sombre existe déjà mais reste faible |
+| 5 | `.kpi-row > .kv` | 160 | admin · `/ln` › Rechnungen | `#7A5A12` et `#2A6B45` **sur fond sombre** `#1B222D`, 2,5:1 | crédible : même maladie que la famille 1, palette claire en ligne (`KpiKachel.jsx`) |
+| 6 | `.modal-h > .antrag-ic` | 238 | admin · modales | blanc sur `#C9A44C`, 2,36:1 | **à scinder** : « ? » est du texte, 🔑 et 🔎 sont des émojis en couleur — `color` ne les peint pas |
+| 7 | `.lnp-zahlen > .lnp-zahl > b` | 166 | admin · `/ln` › Postfach, **sombre seulement** | `#E4EAF2` sur `#F6F4EE`, 1,1:1 | crédible et grave : une encre de thème SOMBRE sur un fond CLAIR figé |
+
+Le porteur annoncé par l'audit est « probable » : il cite souvent `App.jsx` et
+`src/lib/tutorial/**`, qui sont hors de portée de ce lot. Le vrai porteur est
+cherché en source et confirmé au banc avant chaque correctif.
+
+## Deux remarques de méthode
+
+**Un faux positif se note, il ne se corrige pas.** La famille 6 en contient
+probablement : un émoji est un glyphe en couleur, la propriété `color` ne
+l'atteint pas. Mesurer un « contraste de texte » sur 🔑 n'a pas de sens.
+
+**Les chiffres d'un autre banc ne se reprennent pas sans contrôle.** L'écart
+constaté sur la famille 3 (2,76 annoncé, 5,56 calculé) suffit à imposer la règle
+pour toutes : ce RAPPORT ne donnera que des ratios mesurés par mon propre banc,
+et dira à chaque fois ce que l'audit annonçait.
+
+
+---
 
 ### m3/css-balayage-1111 — RAPPORT-m3-css-balayage-1111.md
 ## POINT D'ARRÊT (08:06Z, 12.11) — complément
