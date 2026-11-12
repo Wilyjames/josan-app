@@ -36,6 +36,7 @@ import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
 } from "../../../lib/assistent/dauerauftraege.js";
 import AuftragKarte from "./AuftragKarte.jsx";
+import { handelnAn, handelnBefehl, entwurfMerken, entwurfSchliessen } from "../handeln.js";   // SMART JA5 (12.11) : agir avec oui — brouillon, contrôles, « wartet auf Ja » (josan.handeln ; AUS : rien)
 import HeuteReiter from "./HeuteReiter.jsx";
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
 import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
@@ -411,6 +412,15 @@ export default function AssistentFrage({
       setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? mitHandbuch : x)) : gross ? [...alt, mitHandbuch] : [mitHandbuch]));
       //  Audit 11.11 : une réponse de l'IA arrivée EN RETARD (`ersetzt`) ne vide pas ce que la personne tape déjà.
       if (!ersetzt) { setText(""); setReiter("gespraech"); }
+      // SMART JA5 : le brouillon, ses contrôles et sa ligne « wartet auf Ja » (AUS : aucun appel, le befehl reste tel quel).
+      if (handelnAn()) {
+        handelnBefehl(befehl, { tueren }).then((b2) => {
+          if (!b2 || b2 === befehl) return;
+          const eid = b2.auftrag && !b2.blockiert ? entwurfMerken(sp, b2, { akteur: akteurJetzt(), frage: q }) : null;
+          fadenSetzen(eintragB.id, { befehl: b2, entwurfId: eid });
+          if (gross) setAuftraege(auftraegeLesen(sp));
+        }, () => {});
+      }
       return;
     }
     const fragtKi = !!ki && !ohneKi && !kiSatz && !e.erkannt && kiBereitFuer(ki); if (dauerId && !fragtKi) dauerGetan(dauerId);   // audit 11.11 : le tour d'un Dauerauftrag ne se solde qu'après la lecture de l'IA
@@ -440,15 +450,17 @@ export default function AssistentFrage({
   const dauerGetan = (id) => { const r = dauerauftragGetan(sp, id); if (r && r.liste) setDauer(r.liste); };
   const befehlJa = async (x) => {
     if (laeuft || !x || !x.befehl || !x.befehl.auftrag) return;
+    if (x.befehl.blockiert) return;   // SMART JA5 : un contrôle refuse — rien ne part
     setLaeuft(true);
     try {
       const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren, speicher: sp, frage: x.text });
       fadenSetzen(x.id, { lauf, stand: "lauf" });
+      if (x.entwurfId) entwurfSchliessen(sp, x.entwurfId, true);   // SMART JA5 : le oui solde la ligne « wartet auf Ja »
       if (gross) setAuftraege(auftraegeLesen(sp));
       if (x.dauerId) dauerGetan(x.dauerId);
     } finally { setLaeuft(false); }
   };
-  const befehlNein = (x) => { fadenSetzen(x.id, { stand: "nein" }); if (x.dauerId) dauerGetan(x.dauerId); };
+  const befehlNein = (x) => { fadenSetzen(x.id, { stand: "nein" }); if (x.dauerId) dauerGetan(x.dauerId); if (x.entwurfId) { entwurfSchliessen(sp, x.entwurfId, false); if (gross) setAuftraege(auftraegeLesen(sp)); } };   // SMART JA5 : le non écarte la ligne « wartet auf Ja »
   const befehlZurueck = async (x) => {
     if (laeuft || !x || !x.lauf) return;
     setLaeuft(true);
