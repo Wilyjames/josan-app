@@ -12,10 +12,9 @@
 //    · diese Wache weist eine neue Sicherung ab, auch wenn sie mit
 //      `git add -f` an `.gitignore` vorbeigeschoben wird.
 //
-//  Der Altbestand (ALTBESTAND) liegt weiter im Baum und in der Historie.
-//  Über Löschen aus dem Baum, aus der Historie (Force-Push) und über die
-//  Sichtbarkeit des Repos entscheidet der Inhaber. Die Liste ist
-//  eingefroren: Sie darf nur kürzer werden, nie länger.
+//  Der Altbestand (ALTBESTAND) ist seit dem 12.11.2026 aus dem Baum genommen
+//  (Entscheid des Inhabers) ; er liegt nur noch in der Historie (kein
+//  Force-Push). Die Liste ist eingefroren und LEER: Sie wird nie länger.
 //
 //  Aufruf:
 //    node scripts/datenschutz/prod-sicherungen.mjs            prüft den Baum
@@ -44,42 +43,10 @@ export function istSicherungsInhalt(text) {
   return NUTZDATEN.some((k) => k in j);
 }
 
-// Eingefroren am 30.10.2026 (Basis ad11ace5f). Entscheid des Inhabers offen.
-export const ALTBESTAND = Object.freeze([
-  "docs/AUTOPILOT/CLAUSE-377-ERSETZT-prod-2026-10-07T19-48-04-566Z.json",
-  "docs/AUTOPILOT/CLAUSE-377-ERSETZT-prod-2026-10-07T21-28-37-155Z.json",
-  "docs/AUTOPILOT/CLAUSE-377-SAUVEGARDE-prod-2026-10-07T14-53-03-253Z.json",
-  "docs/AUTOPILOT/CLAUSE-377-SAUVEGARDE-prod-2026-10-07T18-28-41-266Z.json",
-  "docs/AUTOPILOT/CLAUSE-377-SAUVEGARDE-prod-2026-10-07T19-44-14-555Z.json",
-  "docs/AUTOPILOT/CLAUSE-377-SAUVEGARDE-prod-2026-10-07T19-48-53-069Z.json",
-  "docs/AUTOPILOT/CLAUSE-377-SAUVEGARDE-prod-2026-10-07T21-13-08-267Z.json",
-  "docs/AUTOPILOT/CLAUSE-377-SAUVEGARDE-prod-2026-10-07T21-15-54-067Z.json",
-  "docs/AUTOPILOT/CLAUSE-377-SAUVEGARDE-prod-2026-10-07T21-26-39-921Z.json",
-  "docs/AUTOPILOT/CLAUSE-377-SAUVEGARDE-prod-2026-10-07T21-29-53-262Z.json",
-  "docs/AUTOPILOT/EINHEITEN-SAUVEGARDE-state_material-prod-2026-10-16T15-50-42-735Z.json",
-  "docs/AUTOPILOT/EMAIL-ENTFERNEN-app_stammdaten-prod-2026-10-16T14-35-32-174Z.json",
-  "docs/AUTOPILOT/EMAIL-ENTFERNEN-state_dispoprofiles-prod-2026-10-16T14-35-32-174Z.json",
-  "docs/AUTOPILOT/EMAIL-ENTFERNEN-state_notifv2-prod-2026-10-16T14-35-32-174Z.json",
-  "docs/AUTOPILOT/EMAIL-ENTFERNEN-state_verwaltung-prod-2026-10-16T14-35-32-174Z.json",
-  "docs/AUTOPILOT/KW-MATERIAL-SAUVEGARDE-1210181026-prod-2026-10-16T12-24-25-539Z.json",
-  "docs/AUTOPILOT/KW-MATERIAL-SAUVEGARDE-1210181026-prod-2026-10-16T12-39-12-143Z.json",
-  "docs/AUTOPILOT/KW-MATERIAL-SAUVEGARDE-1910251026-prod-2026-10-16T12-22-05-979Z.json",
-  "docs/AUTOPILOT/KW42-ERGAENZT-SAUVEGARDE-prod-2026-10-16T17-21-19-593Z.json",
-  "docs/AUTOPILOT/KW42-ERGAENZT-SAUVEGARDE-prod-2026-10-16T17-21-59-577Z.json",
-  "docs/AUTOPILOT/KW42-ERGAENZT-SAUVEGARDE-prod-2026-10-16T17-22-42-425Z.json",
-  "docs/AUTOPILOT/KW42-ERGAENZT-SAUVEGARDE-prod-2026-10-16T17-23-14-336Z.json",
-  "docs/AUTOPILOT/KW42-ERGAENZT-SAUVEGARDE-prod-2026-10-16T17-23-27-729Z.json",
-  "docs/AUTOPILOT/KW42-FICHES-SAUVEGARDE-prod-2026-10-17T08-24-57-675Z.json",
-  "docs/AUTOPILOT/KW43-MATERIAL-SAUVEGARDE-prod-2026-10-16T12-09-47-851Z.json",
-  "docs/AUTOPILOT/KW43-MATERIAL-SAUVEGARDE-prod-2026-10-16T17-24-15-159Z.json",
-  "docs/AUTOPILOT/KW43-SPUR-SAUVEGARDE-prod-2026-10-16T12-47-15-236Z.json",
-  "docs/AUTOPILOT/WORTLAUT-527-ERSETZT-prod-2026-10-09T12-00-43-746Z.json",
-  "docs/AUTOPILOT/WORTLAUT-527-ERSETZT-prod-2026-10-16T11-57-19-869Z.json",
-  "docs/AUTOPILOT/WORTLAUT-527-SAUVEGARDE-prod-2026-10-16T11-55-48-332Z.json",
-  "docs/AUTOPILOT/WORTLAUT-527-SAUVEGARDE-prod-2026-10-16T11-57-19-869Z.json",
-  "docs/AUTOPILOT/WORTLAUT-527-SAUVEGARDE-prod-2026-10-16T17-15-05-725Z.json",
-  "docs/AUTOPILOT/divergenz-vor-aufhebung-prod-2026-09-24T18-37-58-471Z.json",
-]);
+// Eingefroren am 30.10.2026 (Basis ad11ace5f). 12.11.2026 · Entscheid des Inhabers (über M2) :
+// die 33 Sicherungen sind per `git rm` aus dem Baum genommen (Wagen m2/dumps-raus-1112,
+// Zug 36) ; Historie bleibt, kein Force-Push. Die Liste ist damit LEER und bleibt es.
+export const ALTBESTAND = Object.freeze([]);
 const ALT = new Set(ALTBESTAND);
 
 const git = (args, cwd, input) =>
