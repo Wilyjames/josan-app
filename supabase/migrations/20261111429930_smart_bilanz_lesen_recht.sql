@@ -32,6 +32,11 @@
 -- ROLLBACK : retirer la clé (AUS). En dernier recours : réappliquer app_state_lesbar
 -- sans la branche marquée /* 20261111429930 */.
 -- Fiche : docs/schalter/smart-bilanz-lesen-recht.md
+-- v2 (12.11.2026, M2.smart-f1, ordre M2) : la branche n'appelle plus que les
+-- fonctions de jugement QUI EXISTENT (to_regprocedure, à la pose). En v1, elle
+-- citait en dur app_state_ma_lesen_urteil (lot S1, 20261103180000) : sur une base
+-- sans S1, app_state_lesbar ne se recréait pas (s1-rls-fermer-pglite rouge).
+-- Avec les trois fonctions (la prod), le corps est le même que la v1.
 -- =============================================================================
 
 create or replace function public.smart_bilanz_lesen_recht_an()
@@ -50,15 +55,21 @@ do $do$
 declare
   v_sig   constant text := 'public.app_state_lesbar(text)';
   v_motiv constant text := $m$              when public.app_state_ist_personal(p_key) then public.authorize('personal.select')$m$;
-  v_neu   constant text := $n$              when public.app_state_ist_personal(p_key) then public.authorize('personal.select')
+  v_urteil text;
+  v_neu   text;
+  v_def   text;
+begin
+  -- Les jugements d'aujourd'hui, dans cet ordre, s'ils existent sur cette base.
+  -- Avec les trois (la prod) : le corps de la v1, au caractère près.
+  select string_agg(format('public.%s(p_key)', v.f), E',\n                                 ' order by v.o)
+    into v_urteil
+    from (values (1, 'app_state_ma_lese_urteil'), (2, 'app_state_ma_lesen_urteil'), (3, 'app_state_lese_urteil')) v(o, f)
+   where to_regprocedure('public.' || v.f || '(text)') is not null;
+  v_neu := $n$              when public.app_state_ist_personal(p_key) then public.authorize('personal.select')
               when /* 20261111429930 */ public.app_state_grundschluessel(p_key) = 'state:smart-bilanz'
                    and public.smart_bilanz_lesen_recht_an()
                    then public.authorize('sonder.josan_bilanz')
-                    and coalesce(public.app_state_ma_lese_urteil(p_key),
-                                 public.app_state_ma_lesen_urteil(p_key),
-                                 public.app_state_lese_urteil(p_key), true)$n$;
-  v_def   text;
-begin
+                    and coalesce($n$ || coalesce(v_urteil || ', ', '') || 'true)';
   if to_regprocedure(v_sig) is null then
     raise notice '429930 : % introuvable — greffe sautée', v_sig;
     return;

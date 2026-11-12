@@ -11,12 +11,13 @@
 // Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|kopf|menu|h5cg|chev] ; MUTANT=ziele | hoch | breit | h5cg | rond | chevsicht | menuraus (CSS) | ohnewarten → le banc doit être rouge ;
 // les mutants du code (sans appui long, sans Échap) se jouent en modifiant la source : le banc sert le dossier de travail.
 // Code 0 = vert.
-import { chromium } from "playwright";
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
-const PORT = 5233, BASE = `http://127.0.0.1:${PORT}`;
+const PORT = 5233, BASE = process.env.SONDE_BASIS || `http://127.0.0.1:${PORT}`;   // sondes-garde : le serveur vient du lanceur
 const args = process.argv.slice(2);
 const NUR = args.includes("--nur") ? args[args.indexOf("--nur") + 1] : null;
 const MUTANT = process.env.MUTANT || "";
@@ -29,7 +30,7 @@ const MUT_CSS = {
   chevsicht: "#komm-maquette.teamapp #msgs .chev{animation:none!important}",
   hoch: "#komm-maquette.teamapp .km-menu.km-menu-hoch{top:auto!important;bottom:auto!important}#komm-maquette.teamapp .km-menu{max-height:none!important}",
 };
-const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
+const vite = process.env.SONDE_BASIS ? { kill() {} } : spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });   // sondes-garde : pas de vite enfant sous le lanceur
 for (let i = 0; i < 160; i++) { try { if ((await fetch(BASE + "/")).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
 const browser = await chromium.launch();
 const rot = [];
