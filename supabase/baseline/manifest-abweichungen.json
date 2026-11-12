@@ -969,6 +969,10 @@
       "funktion:verlauf_archiv_tage_lesen(p_von text, p_bis text, p_jetons text[])",
       "koerper:eventlog_kv_tage_auslagern(p_anwenden boolean)",
       "koerper:verlauf_archiv_tage_lesen(p_von text, p_bis text, p_jetons text[])"
+    ],
+    "20261112402140": [
+      "funktion:ks_schaetz_glocken_fuehren(p jsonb)",
+      "koerper:ks_schaetz_glocken_fuehren(p jsonb)"
     ]
   },
   "jamais": {
