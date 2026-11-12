@@ -3,7 +3,7 @@
 # retire executablePath (headless-shell par défaut : le chrome complet sort vers Google) ; retire "--no-proxy-server" (sinon le piège ne voit rien). Idempotent. Affiche les fichiers changés.
 import sys,glob,re
 F=["--disable-background-networking","--disable-component-update","--disable-sync","--disable-default-apps"]
-for p in sorted(glob.glob(sys.argv[1]+"/scripts/profils-1111/*.mjs")):
+for p in sorted(glob.glob(sys.argv[1]+"/scripts/profils-1111/*.mjs")+glob.glob(sys.argv[1]+"/src/__tests__/profils-1111/*.test.*")):
     s=open(p).read(); o=s
     s=re.sub(r'"--no-proxy-server",\s*','',s); s=re.sub(r',\s*"--no-proxy-server"','',s)
     def add(m):
