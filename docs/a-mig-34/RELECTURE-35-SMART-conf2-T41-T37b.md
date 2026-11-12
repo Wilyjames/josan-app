@@ -1,4 +1,4 @@
-# Relectures pour le 35 (A.mig, 12.11, 09:56–10:2xZ)
+# Relectures pour le 35 (A.mig, 12.11, 09:56–10:09Z)
 
 Base n28 (prod 33a + les 28 de FILE-34). Pour chaque branche : pose avec ON_ERROR_STOP en une transaction, rejeu, diff du catalogue, bancs modifiés par la branche (/tmp/pg424/rv/rev.sh).
 
