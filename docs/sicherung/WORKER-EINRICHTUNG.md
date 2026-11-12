@@ -8,10 +8,13 @@ Ici : les **noms** seulement. Aucune valeur (mot de passe, clé, identifiant de 
 commit ou un message. **Rien n'est déployé** tant que le propriétaire n'a pas dit OUI au geste de déploiement.
 
 ## 0. Avant tout (lecture seule, A) — préalables de l'étude
-1. Taille de l'export en prod : `select octet_length(public.sicherung_export_buendel()::text);`
-   Le Worker mesure cette taille EN SQL avant de transférer quoi que ce soit, et s'ARRÊTE au-delà de **24 Mo** avec
-   un message (« nach Tabellen teilen »), sans rien transférer. Au-delà, l'export par table devient OBLIGATOIRE.
-2. Le plan Workers du compte (le temps CPU des tâches planifiées en dépend).
+1. Taille de l'export en prod : MESURÉE par M2 (14:44Z) : **193 Mo** de tables exportées (app_state 70,8 Mo). Le paquet
+   entier (borne 24 Mo) ne passe pas : le Worker fait donc l'export **PAR TABLE ET PAR TRANCHES** (v3, migration
+   T18 401820, `workers/sicherung/src/tabellen.js`). Contrôle en lecture seule, la plus grosse ligne par table :
+   `select t->>'tabelle', (t->>'groesste')::bigint from jsonb_array_elements(public.sicherung_export_plan()->'tabellen') t order by 2 desc limit 5;`
+   Une ligne seule au-delà de **24 Mo** arrête la nuit AVANT tout envoi (« Zeile > Grenze … nichts gesendet »).
+2. Le plan Workers du compte : gzip + chiffrement de ~200 Mo demandent plus que les 30 s de CPU par défaut ;
+   `wrangler.toml` demande `[limits] cpu_ms = 300000` (5 min), ce qui exige le plan payant (Workers Paid).
 3. R2 et l'app sur **le même compte** Cloudflare (sinon pas de liaison native).
 
 ## 1. La paire de clés (le propriétaire, chez lui, une fois)
@@ -31,7 +34,8 @@ commit ou un message. **Rien n'est déployé** tant que le propriétaire n'a pas
 - Il est créé par la migration T18 (C) (numéro donné par A.mig), **sans mot de passe**.
 - Le propriétaire lui pose un mot de passe dans sa propre session SQL : `alter role sicherung_robot password …`.
   Ce mot de passe ne va nulle part ailleurs que dans Hyperdrive (§ 4).
-- Droits : `execute` sur `sicherung_taeglich`, `sicherung_export_buendel`, `sicherung_nacht_abschluss`, et rien d'autre.
+- Droits : `execute` sur `sicherung_taeglich`, `sicherung_export_buendel`, `sicherung_nacht_abschluss` (401810),
+  `sicherung_export_plan`, `sicherung_export_scheibe` (401820, lecture seule), et rien d'autre.
   Aucune table. Au plus 2 connexions, requête bornée à 10 min.
 
 ## 4. La liaison Postgres (Hyperdrive)
@@ -56,8 +60,12 @@ commit ou un message. **Rien n'est déployé** tant que le propriétaire n'a pas
 ## 8. Contrôler (lecture seule)
 - Le journal du Worker (Cloudflare, Observability) : une ligne JSON par nuit, avec des nombres et des noms d'objets.
 - En base : `select source_key, r2_geprueft_am, geleert_am from public.sicherungen where art::text = 'taeglich' order by source_key desc limit 5;`
-- Une restauration d'essai, chez le propriétaire : télécharger l'objet, puis
-  `node scripts/sicherung/wiederherstellen.mjs --datei <objet>.jsc --pruefen --privat <fichier>.jwk`.
+- Une copie v3 = DEUX objets : `taeglich/josan-sicherung-AAAA-MM-JJ.manifest.json` (en clair, SANS donnée : noms de
+  tables, tailles, SHA-256 de chaque segment, clé AES enveloppée) et l'objet de données qu'il nomme (`….<lauf>.daten`).
+  Un objet `.daten` SANS manifeste est le reste d'une nuit interrompue : il ne compte pas (le cycle de vie l'emporte).
+- Une restauration d'essai, chez le propriétaire : télécharger les DEUX objets, puis
+  `node scripts/sicherung/wiederherstellen.mjs --manifest <x>.manifest.json --datei <x>.daten --pruefen --privat <fichier>.jwk`.
+  (Une ancienne copie v2 `.jsc` se lit toujours avec `--datei <objet>.jsc --pruefen --privat …`.)
 
 ## 9. Éteindre
 - Dans Cloudflare : retirer le déclencheur cron du Worker `josan-sicherung`, ou supprimer le Worker. Les copies R2 restent, sous leur verrou.

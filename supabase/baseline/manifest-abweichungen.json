@@ -179,6 +179,12 @@
     "20261112401810": [
       "funktion:sicherung_nacht_abschluss(p_tag date, p_pruefsumme text)",
       "koerper:sicherung_nacht_abschluss(p_tag date, p_pruefsumme text)"
+    ],
+    "20261112401820": [
+      "funktion:sicherung_export_plan()",
+      "funktion:sicherung_export_scheibe(p_tabelle text, p_nach tid, p_grenze integer)",
+      "koerper:sicherung_export_plan()",
+      "koerper:sicherung_export_scheibe(p_tabelle text, p_nach tid, p_grenze integer)"
     ]
   },
   "jamais": {

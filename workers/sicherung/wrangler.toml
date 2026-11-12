@@ -31,3 +31,7 @@ id = "HYPERDRIVE_ID_A_REMPLACER"
 
 [observability]
 enabled = true
+
+# v3 par table (≈ 200 Mo à compresser et chiffrer en prod) : 5 min de CPU au plus (plan Workers Paid).
+[limits]
+cpu_ms = 300000

@@ -149,7 +149,7 @@ describe("T18 (C) · la nuit du Worker", () => {
     expect((await q1("select count(*)::int n from public.sicherungen")).n).toBe(vorher);
   });
 
-  it("⑦ le robot ne peut rien de plus que PUBLIC + ses trois fonctions", async () => {
+  it("⑦ le robot ne peut rien de plus que PUBLIC + ses fonctions (3 de 401810, 2 de 401820)", async () => {
     const r = await q1("select rolsuper, rolbypassrls, rolcreaterole, rolcreatedb, rolinherit, rolcanlogin, rolconnlimit from pg_roles where rolname = 'sicherung_robot'");
     expect(r).toEqual({ rolsuper: false, rolbypassrls: false, rolcreaterole: false, rolcreatedb: false, rolinherit: false, rolcanlogin: true, rolconnlimit: 2 });
     expect((await q1("select count(*)::int n from pg_auth_members m join pg_roles r on r.oid = m.member where r.rolname = 'sicherung_robot'")).n).toBe(0);
@@ -164,7 +164,7 @@ describe("T18 (C) · la nuit du Worker", () => {
       where n.nspname = 'public' and has_function_privilege('sicherung_robot', p.oid, 'execute')
         and not coalesce((select bool_or(a.grantee = 0) from aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a where a.privilege_type = 'EXECUTE'), false)
       order by 1`)).rows.map((x) => x.f);
-    expect(mehr).toEqual(["sicherung_export_buendel()", "sicherung_nacht_abschluss(date,text)", "sicherung_taeglich(date)"]);
+    expect(mehr).toEqual(["sicherung_export_buendel()", "sicherung_export_plan()", "sicherung_export_scheibe(text,tid,integer)", "sicherung_nacht_abschluss(date,text)", "sicherung_taeglich(date)"]);   // + 401820 (v3 par table), DÉCLARÉ
     for (const f of ["sicherung_archiv_leeren(uuid,text)", "sicherung_r2_bestaetigen(date,text)", "sicherung_aufbewahrung_markieren(date)", "sicherung_tabellen_schreiben_intern(uuid)"]) {
       expect((await q1("select has_function_privilege('sicherung_robot', $1, 'execute') d", [`public.${f}`])).d, f).toBe(false);
     }
