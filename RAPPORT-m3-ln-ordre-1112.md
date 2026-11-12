@@ -34,3 +34,10 @@ Livrables :
 - La bascule vers unterschrieben n'est PAS bornée : le client s'en sert (unterschreiben, porte ohneWache). Risque résiduel nommé.
 - Bancs voisins adaptés (commit à part) : ext03 « rejouable » (030200 rejouée deux fois) ; 429305 ② « inerte » (exclut les fichiers qui posent la forme schalter).
 - Série des 82 bancs voisins : en cours.
+
+## POINT D'ARRÊT · 12.11 21:35Z
+- umlauf-natur + porte W6 : m3/ln-ordre-umlauf-natur-1112 @684811d0b2 (migration 990100 PROVISOIRE, banc 12/12 ; voisins 82 verts). RENDU …f7uy (M2), …ez9n (M3).
+- Pile refusionnée : W6-2 @e9de79d0e9 → W5 @a2d1512533 → W4a @61684f6d97 → W7 @18b35cd6d7 → W5b @06f5483aee (W5 (b) sans src/lib).
+- FAUTE css-finir-1 : m3/ln-ordre-w9-zone-1112 @49173f3310 (tête du 35), RENDU …o6zt.
+- W5 (a) : déconseillé (déduplication des cloches), en attente de l'ordre de M2.
+- SUITE : numéro de migration à A.mig après 22:00Z → renommer ; puis refusionner tout sur la tête finale du 35 (gel du 36 : 13.11 14:00Z, têtes vertes à 13:00Z) ; puis W7b.
