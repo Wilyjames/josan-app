@@ -29,3 +29,6 @@ Une fenêtre archivée ne reçoit plus de message. Son chef (A.chef-lib ou A.che
 - 18:19Z ARCHIVÉE M2.u-app3-a (session_01CJuqppAhk25zjnpFCGfUNU) — fzteam2 @e88cab1776 rendu (36) ; jetons rendus ; rejeu des 2 bancs passé à u-app1-a.
 - reste-non-fait : archivage refusé par l'outil ; nouveau lot donné (abschluss-ln-box, 36), donc gardé.
 - Prévus : smart-f1 au gel (~19:45Z) ; smart-f3 dès sa confirmation ; chef-serveur-2 après le staging du permis ; t-serveur après le contrôle de l'express ; t34-a, chef-train-a et mig-a après la pose et l'express.
+- 18:20Z ARCHIVÉE M2.smart-f3 (session_01CJuqpo2PQCg8iT2XciEUtn) — 6 têtes poussées ; plan du bouton KI (…ckl7 + …bcjr), à reprendre au 36.
+- 18:21Z ARCHIVÉE M2.t-serveur (session_01CJuqpo8PJtHixPGBFv8Sif) — T18 @2c794a57a5, T40 v2 @febb072902 (relecture chef-lib-a, 36). M2 fait lui-même le contrôle de l'express.
+- À réattribuer au 36 : ma-l-04 (mesure @ed3e88b203 de t-urgent), si t-urgent est archivé.
