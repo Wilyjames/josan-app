@@ -112,3 +112,7 @@
 - KS-02 @7880ff5030 (sans AUS), FZ-01 @616acb2824, lohn-03 @c028735aa3 : OUI au 36.
 - W1 vitesse : banc M3 @59a4540cc9 ; le patch src/lib/verlaufTabelle.js:215 est appliqué par M2.audit-lib.
 - fautes-app : seul dumps-raus @8b85577359 part au 36 ; les noms v3 vont au train suivant.
+
+## 21:20Z — 35 : ERZEUGEN
+- La tête du 35 est 027316f11e (w460 reformaté). ERZEUGEN : 62 → 62 ROT. Seul rouge nouveau hors liste : wocheArchivieren IDEMPOTENCE, sous AUS, inatteignable. Il est DÉCLARÉ dans le GO ; correctif au 36 par chef-uniques-a ; l'interrupteur est interdit d'ici là.
+- 418640 = ARBEITSUNFALL-01 (ba-04), relue OUI par chef-serveur-2. lohn-03 n'a pas de migration. Les numéros du 36 : 432100/432110 (umlauf-natur + W6), 420800 (PT409).
