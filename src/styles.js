@@ -7295,7 +7295,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ca-tel{background:${C.primPale};color:var(--tx-gold);border-color:${C.primSoft}}
 /* 05.09 : #25D366 est le vert d une marque, pas celui de la maison — et il
    rendait 1,9:1 sous du blanc. Vert de la palette : 6,2:1. */
-.ca-wa{background:${C.green};color:#fff}
+.ca-wa{background:var(--st-ok);color:var(--st-voll-tx)}
 .ca-mail{background:${C.lineSoft};color:${C.ink};border-color:${C.line}}
 [data-theme=dark] .contact-actions .ca-name{color:#9AA6B4}
 [data-theme=dark] .ca-tel{background:#2E2412;color:#E7C98C;border-color:#5A4423}
