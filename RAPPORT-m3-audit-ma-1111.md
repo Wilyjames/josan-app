@@ -32,7 +32,7 @@ Mesure refaite intégralement avec la sonde durcie sur le même `.jsonl` (la der
 10 largeurs (320, 360, 390, 412, 768, 820, 1180, 1280, 1440, 1920) × 2 thèmes (hell, dunkel) × écrans du profil.
 Tactile simulé (`hasTouch`, `pointer:coarse`) ≤ 1180 px, souris au-delà — la sonde le fait seule.
 
-**Écrans du profil Mitarbeiter : 7**, lus dans la barre d'onglets `[data-anker^="ma-tab-"]` à l'exécution :
+**Écrans du profil Mitarbeiter : 6 + 1 modale de tête**, lus dans la barre d'onglets `[data-anker^="ma-tab-"]` à l'exécution :
 `heute, plan, stunden, chat, tank, material, profil`.
 Les ancres `ma-tab-antr`, `ma-tab-fl`, `ma-tab-fremd` existent dans les sources mais **ne sont pas rendues**
 par la barre vivante : `src/modules/maTabbar/MaNav.jsx` rend `MA_NAV_TABS` (6 onglets) + le bouton profil,
@@ -62,12 +62,16 @@ Workloads » ; l'état vide est donc constaté par `ps`, pas supposé.)
 
 ## Résultats acquis
 
-7 écrans × 10 largeurs × 2 thèmes = **140/140 cases**, **0 erreur**, **0 manquante**.
+**6 écrans × 10 largeurs × 2 thèmes = 120/120 cases**, **0 erreur**, **0 manquante**.
+(Le premier balayage en comptait 140 : les 20 cases `view="profil"` mesuraient l'écran précédent et ont été
+**retirées** du `.jsonl` avant agrégation — `grep -v '"view":"profil"'` → `ma-ecrans.jsonl` — car leur clef
+diffère de la future `profil⧉menu-tete` et la dernière mesure ne les aurait pas remplacées.)
 Défauts : **uniquement `var-non-definie`** — 4 variables distinctes (`--st-err`, `--slate`, `--t-basis`,
-`--line-soft`), 112 occurrences sur 28 cases. **0** sur tous les autres critères (hscroll, texte qui déborde,
+`--line-soft`), 96 occurrences sur 24 cases ; les quatre sont déjà corrigées sur `m3/css-styles-1111`
+@e2e8eaedbb, branche non fondue et absente de la base d'audit (vérifié usage par usage). **0** sur tous les autres critères (hscroll, texte qui déborde,
 chevauchement, cible < 44, contraste, sticky transparent, CLS > 0,1, mode sombre cassé) ; CLS maximum 0,000.
 Le détail, les porteurs et la portée réelle de chaque défaut sont dans `docs/audit-css-1111/ma-RESUME.md`.
-Contrôle à l'œil : les 7 écrans sont réellement peints (32 à 65 feuilles de texte, 643 à 1857 px de contenu),
+Contrôle à l'œil : les écrans sont réellement peints (32 à 65 feuilles de texte, 643 à 1857 px de contenu),
 photos prises à 390 px dans les deux thèmes — le zéro n'est pas un écran vide.
 
 ## Deux constats sur la sonde PARTAGÉE (remontés à M3.chef-css, rien corrigé ici)
@@ -101,7 +105,10 @@ await abriter(ctx, fremd);                              // AVANT newPage : HTTP 
 const page = await ctx.newPage();
 ```
 
-Outils repris ensuite à **@35a774b863** (`abri.mjs`, `sonde.mjs`, `foto.mjs`, `explore.mjs`, `messen.js`,
+Outils repris ensuite à **@35a774b863**, puis `sonde.mjs` à **@d9c838bf1a** (compteurs d'onglets, libellés
+en double numérotés) et `audit-json.mjs` à **@a403f1e598** (le `git grep` de `definiert()` et du porteur
+exclut désormais `__tests__` et `*.test.js(x)` — biais que j'avais signalé ; la sortie est régénérée avec,
+et le compte ne bouge pas) (`abri.mjs`, `sonde.mjs`, `foto.mjs`, `explore.mjs`, `messen.js`,
 `audit-json.mjs`) : la sonde partagée y nomme désormais la case `<écran>⧉menu-tete` quand un clic sur un
 onglet MA ne change pas `.macontent[data-ma-tab]` (`sonde.mjs` l. 82-97) — c'est le constat ci-dessous,
 corrigé par M3.chef-css. `abri.mjs` est identique à celui déjà en place. Les trois pilotes passent `node --check`.
@@ -113,7 +120,8 @@ corrigé par M3.chef-css. `abri.mjs` est identique à celui déjà en place. Les
 +// Un calque ne compte OUVERT que s'il porte .on (maDesign2/Blatt.jsx:43 rend .mx-sheet.mx-q-blatt en
 +// permanence, par un portail dans .maapp, et n'ajoute `on` et ses enfants qu'à l'ouverture : fermée, la
 +// feuille mesure 13 px de haut et passait pour un calque ouvert) ET qu'il fait plus de 80 px de haut.
-+const OVERLAY = '.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), [aria-modal="true"]:not([aria-hidden="true"])';
++const OVERLAY = '.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), [aria-modal="true"]:not([aria-hidden="true"]), '
++  + '.datei-vorschau-bg, .phc-voile, .kmo-voile, .k2-modal, .pa2-schleier, .tut-schleier';   // voiles maison (M3.audit-admin)
 @@ ouverture d'une modale
 -  const da = await page.evaluate((o) => [...document.querySelectorAll(o)]
 -    .some((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && r.height > 40; }), OVERLAY);
@@ -181,9 +189,8 @@ Au feu vert, dans cet ordre :
 1. `pilote-modale.mjs` sur les 13 modales (10 largeurs × 2 thèmes = 260 cases), même `.jsonl` ;
 2. rejouer les cases en erreur par `--views` jusqu'à 0 erreur et 0 manquante ;
 3. vérifier à l'œil `--st-err` sur `.cak-ic.ton-kraftstoff` (couleur réellement peinte) ;
-4. rejouer **seulement** `profil` avec la sonde @35a774b863 (`--views profil`), qui l'écrira
-   `profil⧉menu-tete` : **dans un `.jsonl` à part**, que `audit-json.mjs` prendra avec le premier
-   (`audit-json.mjs ma docs/audit-css-1111/ma.json $S/ma.jsonl $S/ma-2.jsonl`). Les 6 écrans sont acquis ;
-5. régénérer `ma.json`, compléter `ma-RESUME.md` (couverture et défauts, modales comprises) ;
+4. agréger **`ma-ecrans.jsonl`** (le premier balayage SANS les lignes `view="profil"`, déjà filtré) **et**
+   `ma-2.jsonl` : `audit-json.mjs ma docs/audit-css-1111/ma.json $S/ma-ecrans.jsonl $S/ma-2.jsonl` ;
+5. compléter `ma-RESUME.md` (couverture et défauts, modales comprises) ;
 6. RENDU à M3.chef-css (session + bus) : branche, tête, base `e5cf6541b9`, couverture en chiffres nus,
    défauts par critère, écrans/onglets/modales comptés, durée, « dont WebSocket : 0 », aucun diff de sonde.

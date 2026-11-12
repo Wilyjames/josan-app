@@ -12,21 +12,28 @@ réseau coupé hors 127.0.0.1). Données brutes : `ma.json`.
 
 | | |
 |---|---|
-| Écrans mesurés | **7** |
+| Écrans mesurés | **6** |
 | Largeurs | 10 (320, 360, 390, 412, 768, 820, 1180, 1280, 1440, 1920) |
 | Thèmes | 2 (hell, dunkel) |
-| **Cases passées** | **140 / 140** |
+| **Cases passées** | **120 / 120** |
 | Cases en erreur | **0** |
 | Cases manquantes | **0** |
-| Cases avec au moins un défaut | 28 |
-| Cases sans défaut | 112 |
+| Cases avec au moins un défaut | 24 |
+| Cases sans défaut | 96 |
 
 Tactile simulé (`hasTouch`, `pointer:coarse`) ≤ 1180 px, souris au-delà.
 
 ## 2. Écrans, onglets et modales mesurés
 
-**Écrans (7)** — lus à l'exécution dans la barre `[data-anker^="ma-tab-"]` :
-`heute` · `plan` · `stunden` · `chat` (Team) · `tank` · `material` · `profil`.
+**Le profil Mitarbeiter a 6 écrans + 1 modale de tête**, pas 7 écrans.
+
+**Écrans (6)** — lus à l'exécution dans la barre `[data-anker^="ma-tab-"]` :
+`heute` · `plan` · `stunden` · `chat` (Team) · `tank` · `material`.
+Le 7e bouton de la barre, `profil`, **n'ouvre pas un écran** mais la feuille de tête (§ 6) : sa case
+s'appelle `profil⧉menu-tete` et compte parmi les modales. Les 20 anciennes cases `view="profil"` du premier
+balayage — qui mesuraient en réalité l'écran précédent — ont été **retirées** du `.jsonl` avant agrégation
+(`grep -v '"view":"profil"'`), et non pas laissées à côté des nouvelles : leurs clefs diffèrent, la dernière
+mesure ne les aurait pas remplacées.
 
 Les ancres `ma-tab-antr`, `ma-tab-fl`, `ma-tab-fremd` existent dans les sources mais **ne sont pas rendues** :
 `src/modules/maTabbar/MaNav.jsx` rend `MA_NAV_TABS` (6 onglets) + le bouton profil, et le repli historique
@@ -36,10 +43,11 @@ de `src/legacy/App.jsx` l. 19918 rend les mêmes 6. Elles viennent d'autres modu
 balayage bien plus large (`[role="tablist"]`, `.seg`, `.pills`, `.chips`, `.segmented`, `[data-anker*="tab"]`,
 hors barre MA et menu latéral) : les 7 écrans du Mitarbeiter n'ont pas de barre d'onglets interne.
 
-**Modales et tiroirs principaux (13) — repérés DANS LE CODE, PAS ENCORE MESURÉS** (feu vert navigateur attendu) :
+**Modales et tiroirs principaux (14, la feuille de tête comprise) — repérés DANS LE CODE, PAS ENCORE MESURÉS** (feu vert navigateur attendu) :
 
 | case prévue | ouvreur | calque | source |
 |---|---|---|---|
+| `profil⧉menu-tete` | bouton `profil` de la barre MA (`.mx-me`) | `.mx-sheet.on` | `maTabbar/MaNav.jsx:38` — écrit par la sonde @d9c838bf1a |
 | `heute⧉menu-tete` | `[data-anker="ma-kopf-menu"]` | `[data-anker="heute.panel"].mx-sheet.on` | `src/modules/ma-design/MaKopfTor.jsx:137` |
 | `heute⧉abweichung-melden` | `[data-anker="heute.abweichung"]` | `.mx-sheet.on` | `src/modules/ma-design/MaHeute.jsx:510` |
 | `chat⧉antraege-belege` | `[data-anker="ma-team-b1.antraege"]` | `.mx-sheet.on.mx-sh-b` | `maTeamB1/AntraegeKnopf.jsx:12` → `ma-einreichen/MaC2Einreichen.jsx:10` |
@@ -64,11 +72,11 @@ tiroirs de `maB3` (Beleg, Material-Übergabe) sont repérées mais hors des 13 l
 > **Masquage** : au moment du commit, tout texte relevé dans `tank⧉kraftstoff-konto`, `chat⧉antrag-detail`
 > et la pile Vorschuss (montants, noms) sera remplacé par « [masqué] » — sélecteur et mesure gardés.
 
-## 3. Défauts par critère (140 cases d'écran)
+## 3. Défauts par critère (120 cases d'écran)
 
 | critère | occurrences | cases touchées |
 |---|---|---|
-| `var-non-definie` | 112 | 28 |
+| `var-non-definie` | 96 | 24 |
 | défilement horizontal de page | **0** | 0 |
 | texte qui déborde / coupé | **0** | 0 |
 | chevauchement de textes | **0** | 0 |
@@ -80,7 +88,7 @@ tiroirs de `maB3` (Beleg, Material-Übergabe) sont repérées mais hors des 13 l
 | mode sombre cassé (fond clair résiduel) | **0** | 0 |
 
 Le critère `var-non-definie` ne tourne qu'à la **première largeur de chaque passe** (320 en tactile,
-1280 en souris) : 7 écrans × 2 thèmes × 2 passes = 28 cases, 4 variables chacune = 112.
+1280 en souris) : 6 écrans × 2 thèmes × 2 passes = 24 cases, 4 variables chacune = 96.
 
 **Ce zéro porte sur des écrans réellement peints**, pas sur des coquilles vides : contrôle à l'œil à 390 px,
 hell et dunkel — 32 à 65 feuilles de texte par écran, hauteurs de contenu 643 à 1857 px, 3 à 25 cibles,
@@ -89,14 +97,14 @@ hell et dunkel — 32 à 65 feuilles de texte par écran, hauteurs de contenu 64
 ## 4. Les défauts les plus répandus
 
 Il n'y a que **4 défauts distincts** sur tout le profil (moins que les 15 demandés : il n'y en a pas plus).
-Chacun touche les **28** cases où le critère tourne, soit les 7 écrans × 2 thèmes × 2 passes.
+Chacun touche les **24** cases où le critère tourne, soit les 6 écrans × 2 thèmes × 2 passes.
 
 | # | critère | sélecteur | pire mesure | cases | porteur probable | état |
 |---|---|---|---|---|---|---|
-| 1 | `var-non-definie` | `--st-err` | sans repli, dans `.macontent:not([data-ma-tab="heute"]):not([data-ma-tab="plan"]) .cak-ic.ton-kraftstoff` | 28 | `src/styles/maPremium.js:126` (classe `cak-ic` : `modules/chat/components/MaChatSchichten.jsx`, `MaEinreichen.jsx`) | **corrigé par `m3/css-styles-1111` (non fondu)** |
-| 2 | `var-non-definie` | `--slate` | sans repli, dans `.fuss-fremd` | 28 | `src/styles.js` (**fichier unique, compte A**) | **corrigé par `m3/css-styles-1111` (non fondu)** |
-| 3 | `var-non-definie` | `--t-basis` | sans repli, dans `.ze-abr-vor b, .ze-abr-end b` | 28 | `src/styles.js` (**fichier unique, compte A**) | **corrigé par `m3/css-styles-1111` (non fondu)** |
-| 4 | `var-non-definie` | `--line-soft` | sans repli, dans `.vb-kopf:hover` | 28 | `src/styles.js:18249` | **corrigé par `m3/css-styles-1111` (non fondu)** |
+| 1 | `var-non-definie` | `--st-err` | sans repli, dans `.macontent:not([data-ma-tab="heute"]):not([data-ma-tab="plan"]) .cak-ic.ton-kraftstoff` | 24 | `src/styles/maPremium.js:126` (classe `cak-ic` : `modules/chat/components/MaChatSchichten.jsx`, `MaEinreichen.jsx`) | **corrigé par `m3/css-styles-1111` (non fondu)** |
+| 2 | `var-non-definie` | `--slate` | sans repli, dans `.fuss-fremd` | 24 | `src/styles.js` (**fichier unique, compte A**) | **corrigé par `m3/css-styles-1111` (non fondu)** |
+| 3 | `var-non-definie` | `--t-basis` | sans repli, dans `.ze-abr-vor b, .ze-abr-end b` | 24 | `src/styles.js` (**fichier unique, compte A**) | **corrigé par `m3/css-styles-1111` (non fondu)** |
+| 4 | `var-non-definie` | `--line-soft` | sans repli, dans `.vb-kopf:hover` | 24 | `src/styles.js:18249` | **corrigé par `m3/css-styles-1111` (non fondu)** |
 
 Les quatre sont confirmés à la source : `git grep -E "\-\-<nom>\s*:" -- src index.html` ne rend **rien**,
 et aucun `var(--x, repli)` — la déclaration tombe donc, et la couleur revient à l'héritage ou à l'initial.
@@ -124,9 +132,11 @@ Deux précisions que la correction ne couvre pas :
 - `--line-soft` subsiste **3 fois** dans `src/modules/smart/verbunden.css.txt` (l. 45, 76, 91). Ce fichier
   `.txt` n'est pas une feuille chargée — il n'entre donc pas dans la mesure — mais c'est une copie des mêmes
   règles qui, elle, garde la variable morte. À signaler au porteur de `smart`, pas un défaut de ce profil.
-- `audit-json.mjs` juge « définie » toute variable trouvée par `git grep` dans `src`, **fichiers de test
-  compris** : une variable définie seulement dans un test passerait pour vivante. Aucune des quatre n'est
-  dans ce cas (toutes vérifiées hors `__tests__`), mais le biais existe pour les autres profils.
+- `audit-json.mjs` jugeait « définie » toute variable trouvée par `git grep` dans `src`, **fichiers de test
+  compris** : une variable définie seulement dans un test passait pour vivante. **Corrigé depuis dans
+  l'outil partagé** (@a403f1e598, `git grep` hors `__tests__` et `*.test.js(x)`), et cette sortie est
+  régénérée avec. Le compte ne change pas : les 4 mêmes variables, et aucune des 5 autres relevées en brut
+  (`--wallc`, `--text`, `--menue-oben`, `--tc`, `--dg-soft`) n'était définie seulement dans un test.
 
 ## 5. Faux positifs relevés
 

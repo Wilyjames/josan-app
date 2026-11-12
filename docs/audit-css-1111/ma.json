@@ -1,14 +1,13 @@
 {
  "profil": "ma",
- "base": "8ccb1e3112",
- "genere": "2026-11-12T06:26:26.799Z",
+ "base": "cea66cb0ac",
+ "genere": "2026-11-12T06:41:06.910Z",
  "matrice": {
   "ecrans": [
    "chat",
    "heute",
    "material",
    "plan",
-   "profil",
    "stunden",
    "tank"
   ],
@@ -31,15 +30,15 @@
   "tactileJusqua": 1180
  },
  "resume": {
-  "cases": 140,
-  "passees": 140,
-  "avecDefaut": 28,
-  "sansDefaut": 112,
+  "cases": 120,
+  "passees": 120,
+  "avecDefaut": 24,
+  "sansDefaut": 96,
   "erreurs": 0,
   "manquantes": 0,
-  "couverture": "140/140",
+  "couverture": "120/120",
   "parCritere": {
-   "var-non-definie": 112
+   "var-non-definie": 96
   }
  },
  "cases": [
@@ -1160,286 +1159,6 @@
    "theme": "hell",
    "tactile": false,
    "pfad": "/ma/plan",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 320,
-   "theme": "dunkel",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "defauts",
-   "defauts": [
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--slate",
-     "mesure": "sans repli : .fuss-fremd ‹inline›",
-     "porteur": ""
-    },
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--t-basis",
-     "mesure": "sans repli : .ze-abr-vor b, .ze-abr-end b ‹inline›",
-     "porteur": ""
-    },
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--line-soft",
-     "mesure": "sans repli : .vb-kopf:hover ‹inline›",
-     "porteur": ""
-    },
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--st-err",
-     "mesure": "sans repli : .macontent:not([data-ma-tab=\"heute\"]):not([data-ma-tab=\"plan\"]) .cak-ic.ton-kraftstoff ‹inline›",
-     "porteur": ""
-    }
-   ]
-  },
-  {
-   "ecran": "profil",
-   "largeur": 320,
-   "theme": "hell",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "defauts",
-   "defauts": [
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--slate",
-     "mesure": "sans repli : .fuss-fremd ‹inline›",
-     "porteur": ""
-    },
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--t-basis",
-     "mesure": "sans repli : .ze-abr-vor b, .ze-abr-end b ‹inline›",
-     "porteur": ""
-    },
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--line-soft",
-     "mesure": "sans repli : .vb-kopf:hover ‹inline›",
-     "porteur": ""
-    },
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--st-err",
-     "mesure": "sans repli : .macontent:not([data-ma-tab=\"heute\"]):not([data-ma-tab=\"plan\"]) .cak-ic.ton-kraftstoff ‹inline›",
-     "porteur": ""
-    }
-   ]
-  },
-  {
-   "ecran": "profil",
-   "largeur": 360,
-   "theme": "dunkel",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 360,
-   "theme": "hell",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 390,
-   "theme": "dunkel",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 390,
-   "theme": "hell",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 412,
-   "theme": "dunkel",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 412,
-   "theme": "hell",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 768,
-   "theme": "dunkel",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 768,
-   "theme": "hell",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 820,
-   "theme": "dunkel",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 820,
-   "theme": "hell",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 1180,
-   "theme": "dunkel",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 1180,
-   "theme": "hell",
-   "tactile": true,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 1280,
-   "theme": "dunkel",
-   "tactile": false,
-   "pfad": "/ma/material",
-   "statut": "defauts",
-   "defauts": [
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--slate",
-     "mesure": "sans repli : .fuss-fremd ‹inline›",
-     "porteur": ""
-    },
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--t-basis",
-     "mesure": "sans repli : .ze-abr-vor b, .ze-abr-end b ‹inline›",
-     "porteur": ""
-    },
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--line-soft",
-     "mesure": "sans repli : .vb-kopf:hover ‹inline›",
-     "porteur": ""
-    },
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--st-err",
-     "mesure": "sans repli : .macontent:not([data-ma-tab=\"heute\"]):not([data-ma-tab=\"plan\"]) .cak-ic.ton-kraftstoff ‹inline›",
-     "porteur": ""
-    }
-   ]
-  },
-  {
-   "ecran": "profil",
-   "largeur": 1280,
-   "theme": "hell",
-   "tactile": false,
-   "pfad": "/ma/material",
-   "statut": "defauts",
-   "defauts": [
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--slate",
-     "mesure": "sans repli : .fuss-fremd ‹inline›",
-     "porteur": ""
-    },
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--t-basis",
-     "mesure": "sans repli : .ze-abr-vor b, .ze-abr-end b ‹inline›",
-     "porteur": ""
-    },
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--line-soft",
-     "mesure": "sans repli : .vb-kopf:hover ‹inline›",
-     "porteur": ""
-    },
-    {
-     "critere": "var-non-definie",
-     "selecteur": "--st-err",
-     "mesure": "sans repli : .macontent:not([data-ma-tab=\"heute\"]):not([data-ma-tab=\"plan\"]) .cak-ic.ton-kraftstoff ‹inline›",
-     "porteur": ""
-    }
-   ]
-  },
-  {
-   "ecran": "profil",
-   "largeur": 1440,
-   "theme": "dunkel",
-   "tactile": false,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 1440,
-   "theme": "hell",
-   "tactile": false,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 1920,
-   "theme": "dunkel",
-   "tactile": false,
-   "pfad": "/ma/material",
-   "statut": "ok",
-   "defauts": []
-  },
-  {
-   "ecran": "profil",
-   "largeur": 1920,
-   "theme": "hell",
-   "tactile": false,
-   "pfad": "/ma/material",
    "statut": "ok",
    "defauts": []
   },
