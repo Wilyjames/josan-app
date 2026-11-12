@@ -93,3 +93,15 @@ src/supabase.js → A.l-supakv · src/data/repositories/planung.js → A.l-f19 �
 | A.hotfix-dispo | session_016ocQJbQRNCC6FmcoXfUEPa (Opus 5.5) | hotfix : bouton Team du haut → Team Dispo en Vollbild (ordre de Wilfrid 13:28Z) | a/hotfix-dispo-vollbild-1111 |
 | A.hotfix-bureau (nav) | session_016ocQJcLfv6wJEQJR4W8g3y | hotfix : barre de navigation latérale par profil | a/hotfix-nav-1111 |
 | A.hotfix-ma (juge nav) | session_016ocQJcEVbHhnNhgyTfKhUW | juge indépendant du hotfix de la barre de navigation | a/juge-nav-1111 |
+
+## 12.11 11:59Z — INTÉGRATION DES FENÊTRES A DANS LE COMPTE M2 (ordre du propriétaire)
+Chaque adresse A.* est reprise par une jumelle du compte M2. Même adresse bus, même fiche, mêmes branches. Passage de main : « PASSÉ <adresse> » de l'ancienne, ou 20 min de silence.
+| adresse bus | nouvelle session (compte M2) |
+|---|---|
+| A | M2 session_01CJuqpnx8RQr5NYYLra4xsN |
+| A.chef-train | M2.chef-train-a session_01CJuqpnmi7PtjVhAcQgan81 |
+| A.chef-lib | M2.chef-lib-a session_01CJuqppr2coTXnZZ6YaCbSr |
+| A.chef-uniques | M2.chef-uniques-a session_01CJuqpkoCbMoVDFX2JiX6QZ |
+| A.mig | M2.mig-a session_01CJuqpnR9bZaRQxEphSxbwS |
+| A.u-app1 | M2.u-app1-a session_01CJuqpovzzWAW5jYJn5sdSW |
+| A.u-app3 | M2.u-app3-a session_01CJuqppAhk25zjnpFCGfUNU |
