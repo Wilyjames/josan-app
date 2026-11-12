@@ -1643,21 +1643,21 @@ const _zahlungenNeu = {
     const fehler = zahlungFehler(daten);
     if (fehler) throw new Error(fehler);
     const id = daten.vertragId && daten.monat ? `uz:${daten.vertragId}:${daten.monat}` : rid();
-    const alt = await _zahlungenNeu.liste();
+    const alt = _planKontext ? _planKontext.liste : await _zahlungenNeu.liste();   // S-CHANTIER uk-07 : dans un plan, la liste du plan (fin de fichier)
     const schon = alt.find((x) => x.id === id);
     if (schon) return schon;                     // anti-doublon : l'existante fait foi
     // 17.09.2026 (Gate Sweep ④) — l'echeance NAIT dans le mois qu'elle porte.
     // Apres l'anti-doublon, comme partout ici : un plan rejoue rend ses
     // echeances deja plantees sans rien juger de neuf.
-    await monatSperrePruefen(daten.monat, "Zahlung planen");
+    await (_planKontext ? _planKontext.sperre(daten.monat, "Zahlung planen") : monatSperrePruefen(daten.monat, "Zahlung planen"));
     const z = { id, unterkunftId: daten.unterkunftId || "", vertragId: daten.vertragId || "",
       monat: daten.monat || "", faelligAm: daten.faelligAm,
       betragSoll: +daten.betragSoll, betragIst: 0, bezahltAm: "",
       status: "", notiz: daten.notiz || "", ts: new Date().toISOString() };
-    await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: [...alt, z] });
-    await logEreignis({ domaene: "unterkunft", aktion: "zahlung_geplant", akteur, ref: z.id,
+    if (_planKontext) _planKontext.liste = [...alt, z]; else await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: [...alt, z] });
+    if (!_planKontext) await logEreignis({ domaene: "unterkunft", aktion: "zahlung_geplant", akteur, ref: z.id,   // dans un plan : la trace part APRÈS l'écriture unique (fin de fichier)
       details: { monat: z.monat, betragSoll: z.betragSoll, faelligAm: z.faelligAm } });
-    invalidiere();
+    if (!_planKontext) invalidiere();
     return z;
   },
 
@@ -1704,19 +1704,19 @@ const _zahlungenNeu = {
     // continue ; toute autre panne s'arrete comme avant. Le retour reste la
     // liste des echeances (ses appelants lisent `.length`) et porte en plus
     // `uebersprungen` : [{ monat, grund }].
-    const erzeugt = [];
-    const uebersprungen = [];
-    for (const monat of monateVon(proxy, bisMonat)) {
-      let z;
-      try {
-        z = await _zahlungenNeu.planen({ unterkunftId: v.unterkunftId, vertragId: v.id,
-          monat, faelligAm: `${monat}-01`, betragSoll: (+v.betrag || 0) + (+v.nebenkosten || 0) }, akteur);
-      } catch (e) {
-        if (e && e.monatGeschlossen) { uebersprungen.push({ monat, grund: e.message }); continue; }
-        throw e;
-      }
-      erzeugt.push(z);
-    }
+    // S-CHANTIER uk-07 (12.11.2026, M1.ba-13) — LE PLAN ENTIER EN UNE ÉCRITURE. `planen` mois par mois relisait
+    // la liste ENTIÈRE state:unterkunft_zahlungen, relisait le verrou, et RÉÉCRIVAIT la liste — 24 fois pour
+    // un bail de deux ans. `zahlungenPlanenMehrere` (fin de fichier) lit la liste une fois, le verrou une fois,
+    // applique la règle de `planen` à chaque mois (même id, même anti-doublon AVANT le verrou, même échéance),
+    // saute le mois clos avec le motif de `monatSperrePruefen` (LOT 524, ci-dessus : la suite continue),
+    // écrit la liste UNE fois, puis une trace `zahlung_geplant` par échéance neuve, comme avant.
+    const soll = (+v.betrag || 0) + (+v.nebenkosten || 0);
+    const { fertig: erzeugt, uebersprungen } = await zahlungenPlanenMehrere(
+      monateVon(proxy, bisMonat).map((monat) => ({ unterkunftId: v.unterkunftId, vertragId: v.id,
+        monat, faelligAm: `${monat}-01`, betragSoll: soll })),
+      akteur);
+    // Toute autre panne (forme de l'échéance) s'arrête comme avant — ici AVANT toute écriture : le plan est
+    // posé entier ou pas du tout (avant : les mois déjà plantés restaient, sans les suivants).
     Object.defineProperty(erzeugt, "uebersprungen", { value: uebersprungen, enumerable: false });
     return erzeugt;
   },
@@ -2527,3 +2527,43 @@ async function monateSperrePruefen(monate, was, rat) {
   }
 }
 
+// ============================================================
+//  S-CHANTIER uk-07 (12.11.2026, M1.ba-13) — LES ÉCHÉANCES D'UN PLAN, EN UNE ÉCRITURE DE LA LISTE.
+//  Appelée par `planErzeugen` (plus haut). Chaque échéance passe TOUJOURS par `_zahlungenNeu.planen` (sa règle :
+//  forme, id déterministe, anti-doublon AVANT le verrou, verrou du mois, échéance neuve à Ist 0), mais dans un
+//  CONTEXTE de plan (`_planKontext`, lu par quatre lignes de `planen`, changées sur place) : la liste se lit UNE
+//  fois et grandit en mémoire, le verrou se lit UNE fois (abschlussRepository.list ; au mois clos,
+//  `monatSperrePruefen` lui-même rend le refus, donc le même motif, et le mois est sauté — LOT 524) ; `planen` ne
+//  trace pas. À la fin : UNE écriture de la liste, puis la trace `zahlung_geplant` de chaque échéance neuve (la forme
+//  de `planen`, mot pour mot), puis invalidiere(), dans l'ordre de `planen`. Toute autre panne arrête le plan AVANT toute écriture : rien n'est posé.
+//  Le contexte vit le temps du plan (finally) ; `planErzeugen` passe par la file de son dépôt (sSeriell).
+//  En fin de fichier : ce fichier est cité par numéro de ligne (Gate Sweep, befunde-01).
+// ============================================================
+let _planKontext = null;
+async function zahlungenPlanenMehrere(datenListe, akteur) {
+  const liste = Array.isArray(datenListe) ? datenListe : [];
+  const kontext = { liste: await _zahlungenNeu.liste(), stand: undefined, start: 0 };
+  kontext.start = kontext.liste.length;
+  kontext.sperre = async (monat, was) => {
+    const m = String(monat || "").slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(m)) return;
+    if (kontext.stand === undefined) { try { kontext.stand = (await abschlussRepository.list()) || {}; } catch { kontext.stand = null; } }
+    if (kontext.stand && kontext.stand[m] && kontext.stand[m].status === "geschlossen") await monatSperrePruefen(monat, was);
+  };
+  const fertig = []; const uebersprungen = [];
+  const vorher = _planKontext; _planKontext = kontext;
+  try {
+    for (const daten of liste) {
+      try { fertig.push(await _zahlungenNeu.planen(daten, akteur)); }
+      catch (e) { if (e && e.monatGeschlossen) { uebersprungen.push({ monat: daten.monat, grund: e.message }); continue; } throw e; }
+    }
+  } finally { _planKontext = vorher; }
+  if (kontext.liste.length !== kontext.start) {
+    await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: kontext.liste });
+    for (const z of kontext.liste.slice(kontext.start))   // la trace de `planen`, mot pour mot, une par échéance neuve
+      await logEreignis({ domaene: "unterkunft", aktion: "zahlung_geplant", akteur, ref: z.id,
+        details: { monat: z.monat, betragSoll: z.betragSoll, faelligAm: z.faelligAm } });
+    invalidiere();
+  }
+  return { fertig, uebersprungen };
+}
