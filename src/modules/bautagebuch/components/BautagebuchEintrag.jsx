@@ -95,7 +95,7 @@ export default function BautagebuchEintrag({ schicht, me, onClose, toast = null 
 
   return (
     <div className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onClose) onClose(); }}>
-      <div className="mx-sheet on" role="dialog" aria-modal="true" aria-label={tt("Bautagebuch")} data-anker="bautagebuch.blatt">
+      <div className="mx-sheet on" role="dialog" aria-modal="true" aria-label={tt("Bautagebuch")}>
         <div className="mx-sh-h">
           <span><b className="mx-xs">{tt("Bautagebuch")}</b><small>{schicht.baustelle || "—"} · {tagDe(schicht.dd ? isoDay(new Date(schicht.dd)) : "")}</small></span>
           <button className="mx-x" type="button" onClick={() => onClose && onClose()} aria-label={tt("Schließen")}>
@@ -103,42 +103,42 @@ export default function BautagebuchEintrag({ schicht, me, onClose, toast = null 
           </button>
         </div>
         {fertig ? (
-          <div className="mx-sh-b" data-anker="bautagebuch.fertig">
+          <div className="mx-sh-b">
             <p className="mx-info"><span>{wartet ? tt(OHNE_NETZ_TEXT) : tt("Bautagebuch gespeichert")}</span></p>
-            {nachreichen > 0 && <p className="mx-sd-warn sm" data-anker="bautagebuch.nachreichen">{tt(FOTOS_NACHREICHEN_TEXT)} ({nachreichen})</p>}
+            {nachreichen > 0 && <p className="mx-sd-warn sm">{tt(FOTOS_NACHREICHEN_TEXT)} ({nachreichen})</p>}
             <button className="mx-btn gold" type="button" onClick={() => onClose && onClose()}>{tt("Fertig")}</button>
           </div>
         ) : (<>
           <div className="mx-sh-b">
-            {wartet && <p className="mx-info" data-anker="bautagebuch.wartet"><span>{tt(OHNE_NETZ_TEXT)}</span></p>}
-            {abg && <p className="mx-sd-warn sm" role="alert" data-anker="bautagebuch.abgelehnt">{tt("Vom Server abgelehnt")}: {abg.grund} <button type="button" className="mx-chip" onClick={() => abgelehntVerstanden(k)}>{tt("Verstanden")}</button></p>}
+            {wartet && <p className="mx-info"><span>{tt(OHNE_NETZ_TEXT)}</span></p>}
+            {abg && <p className="mx-sd-warn sm" role="alert">{tt("Vom Server abgelehnt")}: {abg.grund} <button type="button" className="mx-lnk" onClick={() => abgelehntVerstanden(k)}>{tt("Verstanden")}</button></p>}
             <div className="mx-fld"><span>{tt("Wetter")}</span>
-              <div className="mx-chips" role="radiogroup" aria-label={tt("Wetter")}>
-                {WETTER.map((w) => <button key={w} type="button" className={"mx-chip" + (f.wetter === w ? " on" : "")} aria-pressed={f.wetter === w} data-wetter={w} onClick={() => patch({ wetter: f.wetter === w ? "" : w })}>{tt(w)}</button>)}
+              <div className="mx-seg" role="radiogroup" aria-label={tt("Wetter")}>
+                {WETTER.map((w) => <button key={w} type="button" className={"mx-lnk" + (f.wetter === w ? " on" : "")} aria-pressed={f.wetter === w} data-wetter={w} onClick={() => patch({ wetter: f.wetter === w ? "" : w })}>{tt(w)}</button>)}
               </div></div>
             <label className="mx-fld"><span>{tt("Temperatur °C (optional)")}</span>
               <input id="bt-temp" type="text" inputMode="decimal" value={f.temperatur} onChange={(e) => patch({ temperatur: e.target.value })} /></label>
             <label className="mx-fld"><span>{tt("Leistung")}</span>
               <textarea id="bt-leistung" rows="3" value={f.leistung} placeholder={tt("z. B. Gleis 4 km 12,3–12,8 gestopft")} onChange={(e) => patch({ leistung: e.target.value })} /></label>
 
-            <div className="mx-fld" data-anker="bautagebuch.behinderungen"><span>{tt("Behinderungen")} <small>{tt("gehen als Meldung an die Einsatzleitung")}</small></span>
+            <div className="mx-fld"><span>{tt("Behinderungen")} <small>{tt("gehen als Meldung an die Einsatzleitung")}</small></span>
               {f.behinderungen.map((b, i) => (
-                <div key={b.id} className="mx-zeile">
+                <div key={b.id} className="mx-prof-add">
                   <select aria-label={tt("Art der Behinderung")} value={b.art} onChange={(e) => beh.set(i, { art: e.target.value })}>
                     {BEHINDERUNG_ARTEN.map((a) => <option key={a.k} value={a.k}>{tt(a.t)}</option>)}
                   </select>
                   <input type="text" aria-label={tt("Beschreibung")} value={b.text} onChange={(e) => beh.set(i, { text: e.target.value })} />
-                  <button type="button" className="mx-chip" aria-label={tt("Entfernen")} onClick={() => beh.weg(i)}>✕</button>
+                  <button type="button" className="mx-lnk" aria-label={tt("Entfernen")} onClick={() => beh.weg(i)}>✕</button>
                 </div>))}
-              <button type="button" className="mx-chip" data-anker="bautagebuch.behinderung-neu" onClick={beh.add}>＋ {tt("Behinderung")}</button></div>
+              <button type="button" className="mx-lnk" onClick={beh.add}>＋ {tt("Behinderung")}</button></div>
 
             <div className="mx-fld"><span>{tt("Mängel")}</span>
               {f.maengel.map((m, i) => (
-                <div key={m.id} className="mx-zeile">
+                <div key={m.id} className="mx-prof-add">
                   <input type="text" aria-label={tt("Mangel")} value={m.text} onChange={(e) => mg.set(i, { text: e.target.value })} />
-                  <button type="button" className="mx-chip" aria-label={tt("Entfernen")} onClick={() => mg.weg(i)}>✕</button>
+                  <button type="button" className="mx-lnk" aria-label={tt("Entfernen")} onClick={() => mg.weg(i)}>✕</button>
                 </div>))}
-              <button type="button" className="mx-chip" onClick={mg.add}>＋ {tt("Mangel")}</button></div>
+              <button type="button" className="mx-lnk" onClick={mg.add}>＋ {tt("Mangel")}</button></div>
 
             <label className="mx-fld"><span>{tt("Fotos")} ({f.fotos.length}/{FOTOS_JE_EINTRAG_SAKRA})</span>
               <input id="bt-fotos" type="file" accept="image/*" capture="environment" multiple disabled={f.fotos.length >= FOTOS_JE_EINTRAG_SAKRA}
@@ -148,16 +148,16 @@ export default function BautagebuchEintrag({ schicht, me, onClose, toast = null 
 
             <div className="mx-fld"><span>{tt("Personal")} <small>{tt("aus dem Plan, änderbar")}</small></span>
               {f.personal.map((p, i) => (
-                <div key={i} className="mx-zeile">
+                <div key={i} className="mx-prof-add">
                   <input type="text" aria-label={tt("Name")} value={p.name} onChange={(e) => ps.set(i, { name: e.target.value })} />
                   <input type="text" aria-label={tt("Funktion")} value={p.funktion || ""} onChange={(e) => ps.set(i, { funktion: e.target.value })} />
-                  <button type="button" className="mx-chip" aria-label={tt("Entfernen")} onClick={() => ps.weg(i)}>✕</button>
+                  <button type="button" className="mx-lnk" aria-label={tt("Entfernen")} onClick={() => ps.weg(i)}>✕</button>
                 </div>))}
-              <button type="button" className="mx-chip" onClick={ps.add}>＋ {tt("Person")}</button></div>
+              <button type="button" className="mx-lnk" onClick={ps.add}>＋ {tt("Person")}</button></div>
           </div>
           <div className="mx-sh-f">
             <p className="mx-sd-warn sm" id="bt-err" role="alert" hidden={!fehler}>{fehler ? tt(fehler) : ""}</p>
-            <button className="mx-btn gold" type="button" data-anker="bautagebuch.speichern" disabled={busy} onClick={speichern}>
+            <button className="mx-btn gold" type="button" disabled={busy} onClick={speichern}>
               {busy ? tt("Wird gespeichert …") : tt("Bautagebuch speichern")}</button>
           </div>
         </>)}

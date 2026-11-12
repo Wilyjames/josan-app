@@ -14,7 +14,7 @@ export default function BautagebuchKnopf({ schicht, me, nurLesen = false, toast 
   const ein = an == null ? schalterAn(BAUTAGEBUCH_SCHALTER) : !!an;
   if (!ein || nurLesen || !schicht || !schicht.binSakra) return null;
   return (<>
-    <button type="button" className="mc-btn" data-anker="heute.bautagebuch" onClick={() => setOffen(true)}>📓 {tt("Bautagebuch")}</button>
+    <button type="button" className="mc-btn" onClick={() => setOffen(true)}>📓 {tt("Bautagebuch")}</button>
     {offen && <BautagebuchEintrag schicht={schicht} me={me} toast={toast} onClose={() => setOffen(false)} />}
   </>);
 }

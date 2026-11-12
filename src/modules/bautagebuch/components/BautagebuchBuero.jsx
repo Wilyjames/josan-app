@@ -45,7 +45,7 @@ export default function BautagebuchBuero({ spanne, an = null, nurLesen = false }
   };
   const gruppen = nachBaustelle(liste);
   return (
-    <details className="dok-regeln no-print" data-anker="dokumentation.bautagebuch-eintraege" open>
+    <details className="dok-regeln no-print" open>
       <summary>📓 {tt("Bautagebuch-Einträge der Baustellen")} <span className="fns">{liste ? `${liste.length}` : tt("…")}</span></summary>
       {fehler && <div className="hint" role="alert">{fehler}</div>}
       {liste && !liste.length && !fehler && <div className="hint">{tt("Im Zeitraum hat noch kein Sakra ein Bautagebuch geschrieben.")}</div>}
@@ -53,7 +53,7 @@ export default function BautagebuchBuero({ spanne, an = null, nurLesen = false }
         <div key={g.baustelle} className="kf-item" data-baustelle={g.baustelle}>
           <b className="kf-item-t">{g.baustelle}</b>
           {g.tage.map((e) => (
-            <div key={e.id} className="dok-bt-tag" data-tag={e.tag}>
+            <div key={e.id} data-tag={e.tag}>
               <div className="fns">{tagDe(e.tag)} · {tt("von")} {e.verfasser_name || "—"}{e.korrekturen && e.korrekturen.length ? ` · ${e.korrekturen.length} ${tt("Änderungen")}` : ""}</div>
               <table className="tbl"><tbody>
                 {elemente(e).map((el) => {
