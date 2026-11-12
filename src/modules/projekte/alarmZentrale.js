@@ -15,8 +15,9 @@
 //     sans date, il compte à la VALIDATION, la règle de l'app (`lvLose.js#abrufStatus`, gezaehlt).
 //   · E14 « % Rest » : % Rest = 1 − quote, quote = compté / Menge gesamt, la même source que `losStand` (soll, mengen).
 //   · E7 : le total du projet est INFORMATIF sous AN (aucune cloche « gesamt »).
-//  PARAMÈTRES (W6 pas encore posé) : projekt.tracker.{alarm, warn, ziel, mwst} si présents, sinon projekt.lvSchwelle pour
-//  l'alarme, sinon les défauts figés ci-dessous. TODO(T51-W6) : lire trackerParameter() de W6 quand sa tête existe.
+//  PARAMÈTRES : trackerParameter(projekt) de W6 (tracker.js) — projekt.tracker, sinon lvSchwelle, sinon 25/40/50/19 %.
+//  E17 (M1, écart déclaré) : une position SANS quantité (Menge gesamt = 0 ou vide) est EXCLUE du tri de l'Alarm-Zentrale
+//  et du Handlungsbedarf (au lieu d'être classée à 0 % devant les vraies alarmes) ; on garde leur nombre (`ohneMenge`).
 //  Logique PURE (ni stockage, ni horloge implicite : `heute` est passé).
 //  ADAPTATEUR LOCAL — TODO(T51-W2) : statutAus, % Rest (1 − quote) et le compté par position sont calculés ici en
 //  attendant src/modules/projekte/tracker.js (W2, ba-14, m1/t51-w2calc-1112). Dès que sa tête existe, ce fichier
@@ -24,14 +25,11 @@
 //  handlungsbedarf, cloches). Les bancs t51-w4-* restent la preuve de parité.
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
-import { schalterAn } from "../../data/backendFlag.js";
+import { trackerParameter } from "./tracker.js";
 import { losStand, LV_ALARM_PRAEFIX, LV_ALARM_TYP, LV_ALARM_EMPFAENGER } from "./lvLose.js";
 
-export const TRACKER_SCHALTER = "projekte:nachtrag_tracker";
-export function trackerAn() { try { return schalterAn(TRACKER_SCHALTER); } catch { return false; } }
-
-// TODO(T51-W6) : défauts figés tant que les Parameter (W6, ba-04) ne sont pas posés.
-export const TRACKER_DEFAUT = Object.freeze({ alarm: 0.25, warn: 0.40, ziel: 0.50, mwst: 0.19 });
+// T51 W6 (ba-04) : l'interrupteur et les Parameter viennent de tracker.js (une seule source ; plus de défauts figés ici).
+export { TRACKER_SCHALTER, trackerAn } from "./tracker.js";
 export const TAGE_JE_MONAT = 30.4375;
 const MS_TAG = 86400000;
 const num = (x) => (Number.isFinite(+x) ? +x : 0);
@@ -45,17 +43,10 @@ const deDatum = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.sl
 const deZ = (x, n = 1) => (Math.round((+x || 0) * 10 ** n) / 10 ** n).toFixed(n).replace(".", ",");
 const pct = (q) => `${deZ(q * 100, 1)} %`;
 
-/** Les seuils et dates du projet (§2.1, §6.1). */
-export function trackerParameter(projekt) {
-  const t = (projekt && projekt.tracker) || {};
-  const zahl = (x, d) => (x != null && x !== "" && Number.isFinite(+x) ? +x : d);
-  const alarm = zahl(t.alarm, zahl(projekt && projekt.lvSchwelle, TRACKER_DEFAUT.alarm));
-  return {
-    alarm, warn: Math.max(alarm, zahl(t.warn, TRACKER_DEFAUT.warn)), ziel: zahl(t.ziel, TRACKER_DEFAUT.ziel), mwst: zahl(t.mwst, TRACKER_DEFAUT.mwst),
-    beginn: tag(t.beginn) || tag(projekt && projekt.zeitraum && projekt.zeitraum.von),
-    ende: tag(t.ende) || tag(projekt && projekt.zeitraum && projekt.zeitraum.bis),
-    firma: clean((projekt && projekt.vertrag && projekt.vertrag.auftraggeber) || "") || "Auftraggeber",
-  };
+/** Les seuils et dates du projet : trackerParameter de W6 (§2.1, §6.1, E15), dates ramenées à l'ISO. */
+export function azParameter(projekt) {
+  const p = trackerParameter(projekt);
+  return { ...p, beginn: tag(p.beginn), ende: tag(p.ende), firma: p.auftraggeber || "Auftraggeber" };
 }
 
 /** §4.1 — le statut d'une position (ou du budget) sur son % Rest. */
@@ -99,7 +90,7 @@ export function handlung(z) {
 
 /** L'Alarm-Zentrale d'UN Los. ctx = { reg, zuordnung, nachtraege, alleLose, heute } ; `stand` facultatif (déjà calculé). */
 export function losAlarmZentrale(los, projekt, ctx = {}, stand = null) {
-  const par = trackerParameter(projekt);
+  const par = azParameter(projekt);
   const s = stand || losStand(los, { ...ctx, schwelle: par.alarm, alleLose: ctx.alleLose || (projekt && projekt.lose) || [los] });
   const heute = tag(ctx.heute);
   const bezahlteAbrufe = s.abrufe.filter((a) => abrufBezahlt(a, heute));
@@ -131,7 +122,7 @@ export function losAlarmZentrale(los, projekt, ctx = {}, stand = null) {
     z.ocker = { restQuote: gesamt > 0 && restQuote > par.alarm && restQuote <= par.warn };
     return z;
   });
-  const sortiert = zeilen.slice().sort((a, b) => a.schluessel - b.schluessel);
+  const sortiert = zeilen.filter((z) => z.gesamt > 0).sort((a, b) => a.schluessel - b.schluessel);   // E17 : sans quantité → hors du tri
   // §3.4 : le budget du Los (même source que losStand) — % Rest = 1 − quote.
   const bQuote = s.budget.quote == null ? null : s.budget.quote, bRest = bQuote == null ? 0 : 1 - bQuote;
   const budgetStatus = statusAus(s.budget.soll, bRest, par);
@@ -139,7 +130,7 @@ export function losAlarmZentrale(los, projekt, ctx = {}, stand = null) {
     id: los.id, projektNr: s.projektNr, titel: s.titel, parameter: par, letzterBezahlt: letzter, monateAbStart: R2(monate),
     budget: { soll: s.budget.soll, restQuote: bRest, status: budgetStatus },
     kopf: `Los ${clean(s.projektNr)} · ${clean(s.titel)} · Budget-Rest ${pct(bRest)} · ${budgetStatus}`,
-    zeilen: sortiert, abrufe: s.abrufe,
+    zeilen: sortiert, ohneMenge: zeilen.filter((z) => !(z.gesamt > 0)).map((z) => z.nr), abrufe: s.abrufe,
     posAlarm: zeilen.filter((z) => istAlarm(z.status)).length, posAchtung: zeilen.filter((z) => z.status === STATUS.ACHTUNG).length,
   };
 }

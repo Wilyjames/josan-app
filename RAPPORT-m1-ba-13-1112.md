@@ -46,6 +46,14 @@ AUCUNE.
 
 - 12.11 (M1) : fichier renommé `alarmZentrale.js` ; adaptateur local TODO(T51-W2) jusqu'à la tête de `tracker.js` (ba-14), où je n'écris pas.
 
+- 12.11 10:4xZ : FUSION W6 (m1/t51-w6-1112 @27380017a6, merge). Conflit d'une ligne dans LvWaechter résolu :
+  `const an = trackerAn(), { meldungen, soll } = (an ? lvAlarmeTracker : lvAlarme)(…, trackerAn: an, heute)`. Seuils :
+  `trackerParameter(projekt)` de tracker.js (W6) ; mes défauts figés RETIRÉS (TODO W6 levé). trackerAn vient de tracker.js.
+- E17 (M1) : positions sans quantité exclues du tri et du Handlungsbedarf (`ohneMenge`). Banc t51-w4-b-az-tri : rouge
+  sans le filtre (1 sur 3), vert avec. a5-nichts adapté (la position 0 n'est plus listée).
+- Bancs après fusion : projekte 81 fichiers / 534 tests verts ; tentatives sortantes : 0.
+- ALERTE à M1 : W6 et W2calc créent chacun un tracker.js différent (add/add). W2calc pas fusionné avant sa décision.
+
 ## POINT D'ARRÊT
 W4 codé et poussé. Reste : fusionner m1/t51-w6-1112 puis m1/t51-w3-1112 dès que leurs têtes existent (absentes au
 12.11 11:30), relancer les bancs, et remplacer le TODO W6 par la lecture des Parameter de W6.

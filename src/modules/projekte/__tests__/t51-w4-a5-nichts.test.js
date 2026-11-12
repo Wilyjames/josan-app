@@ -1,4 +1,4 @@
-// T51 W4 · A5 — au-dessus de la Warn-Schwelle, prévision couverte → « – » ; sans Menge gesamt → statut « – ».
+// T51 W4 · A5 — au-dessus de la Warn-Schwelle, prévision couverte → « – » ; sans Menge gesamt → hors de la liste (E17).
 import { describe, it, expect } from "vitest";
 import { losAlarmZentrale, STATUS, HANDLUNG } from "../alarmZentrale.js";
 import { bau, zeile, pos } from "./_t51w4.js";
@@ -10,6 +10,7 @@ describe("T51 W4 · A5 nichts", () => {
     expect(z.status).toBe(STATUS.OK);
     expect(z.handlung).toBe(HANDLUNG.NICHTS);
     expect(z.ocker.restQuote || z.rot.restQuote).toBe(false);
-    expect(zeile(lz, "02")).toMatchObject({ status: STATUS.STRICH, handlung: HANDLUNG.NICHTS });
+    expect(zeile(lz, "02")).toBeUndefined();   // E17 : sans quantité, hors de la liste
+    expect(lz.ohneMenge).toEqual(["02"]);
   });
 });
