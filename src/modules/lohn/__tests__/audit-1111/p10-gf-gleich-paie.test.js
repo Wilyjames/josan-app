@@ -8,7 +8,7 @@ import { describe, it, expect } from "vitest";
 import { statusWirkung, lohnVoll, normSd, vmaRegelAm, vmaTagesSatz, maByName, geldLinie } from "../../../../lib/lohn.js";
 import { vmaVertragErlaubt } from "../../../../lib/vertrag.js";
 import { berechneLohnMonat } from "../../logic.js";
-import { baustellenBasis } from "../../../statistik/logic.js";
+import { baustellenBasis, rentabilitaetCsv } from "../../../statistik/logic.js";
 
 const MA = { id: "ma-gf", name: "P-GF-ERFUNDEN", vertrag: "vollzeit_168" };
 const SD = normSd({ mitarbeiter: [MA], loehne: { [MA.id]: { std: 18, "100 SI": 19.5 } } });
@@ -62,5 +62,26 @@ describe("⑩ la Rentabilität DIT que son Lohn inclut le VMA", () => {
     const { teile } = gfTeile();
     const row = [...baustellenBasis({ einsaetze: [e], lohnTeile: { "gf-1": { ...teile, vma: 0 } }, periode: "monat", ankerIso: "2026-11-15" }).values()][0];
     expect([row.lohnCt, row.lohnVmaCt]).toEqual([22681, 0]);
+  });
+});
+describe("⑩ le CSV de la Rentabilität : « davon VMA » en dernière colonne, seulement s'il y a du VMA", () => {
+  const zeile = (lohnVma) => ({ baustelle: "Baustelle Test", kunde: "K", erloes: 500, lohn: 234.81, lohnVma, kraftstoff: 0, material: 0,
+    unterkunft: 0, sonstige: 0, pauschalUmlage: 0, kosten: 234.81, gewinn: 265.19, marge: 53 });
+  const lignes = (res, o) => rentabilitaetCsv(res, o).trimEnd().split("\r\n").map((l) => l.split(";"));
+  it("avec VMA : en-tête et lignes gagnent UNE colonne, la dernière ; les autres ne bougent pas", () => {
+    const sans = lignes({ zeilen: [zeile(0)], summe: { ...zeile(0), kunde: "" } });
+    const mit = lignes({ zeilen: [zeile(8)], summe: { ...zeile(8), kunde: "" } });
+    expect(mit[0].slice(0, -1)).toEqual(sans[0]);
+    expect(mit[0].at(-1)).toBe("davon VMA");
+    expect(mit[1].slice(0, -1)).toEqual(sans[1]);
+    expect(mit[1].at(-1)).toBe("8,00");
+    expect(mit.at(-1)[0]).toBe("Summe");
+    expect(mit.at(-1).at(-1)).toBe("8,00");
+    expect(new Set(mit.map((l) => l.length)).size).toBe(1);
+  });
+  it("sans VMA, ou profil sans Lohn : le fichier d'hier, à l'octet", () => {
+    const res = { zeilen: [zeile(0)], summe: { ...zeile(0), kunde: "" } };
+    expect(rentabilitaetCsv(res).split("\r\n")[0]).toBe("Baustelle;Kunde;Erloes;Lohn;Kraftstoff;Material;Unterkunft;Sonstige;Pauschal-Umlage;Kosten;Gewinn;Marge%");
+    expect(rentabilitaetCsv({ zeilen: [zeile(8)], summe: null }, { ohneLohn: true }).split("\r\n")[0].endsWith("Marge% (ohne Lohn)")).toBe(true);
   });
 });

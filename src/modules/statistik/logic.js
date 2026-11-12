@@ -1811,7 +1811,7 @@ export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(re
       z.kosten, z.gewinn, ""].map(csvFeld).join(";"));
   // La somme du fichier est celle de l'écran — sinon l'export ne se vérifie pas.
   const summe = res && res.summe ? [zeile({ ...res.summe, kunde: "" }, "Summe")] : [];
-  return [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe].join("\r\n") + "\r\n";
+  return rentabilitaetCsvMitVma(res, [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe], ohneLohn).join("\r\n") + "\r\n";
 }
 
 export function defizitAnalyse(row, alle = []) {
@@ -2090,4 +2090,21 @@ function ipFenster(periode, ankerIso) {
   else if (periode === "quartal") { const q = Math.floor(m / 3) * 3; v = [y, q, 1]; b = [y, q + 3, 0]; }
   else { v = [y, 0, 1]; b = [y, 11, 31]; }
   return { a: new Date(v[0], v[1], v[2], 0, 0, 0, 0).getTime(), b: new Date(b[0], b[1], b[2], 23, 59, 59, 999).getTime() };
+}
+
+// audit-1111 ⑩ (décision A.chef-lib, 12.11.2026) — LE CSV DIT LA PART VMA DU LOHN. Le Lohn de la Rentabilität inclut le
+// VMA versé (BEFUND LNS-005) ; la paie le sort à part. Colonne « davon VMA » en DERNIÈRE position (les lecteurs qui comptent
+// les colonnes ne cassent pas), et SEULEMENT quand un VMA est versé dans la période : sans VMA, le fichier d'hier, à l'octet.
+// Ligne de seau : vide (pas de VMA hors Baustelle). Summe : la somme des lignes, au centime. Profil sans Lohn : jamais.
+function rentabilitaetCsvMitVma(res, lignes, ohneLohn) {
+  const z = (res && res.zeilen) || [];
+  const vmaCt = z.map((r) => Math.round((+r.lohnVma || 0) * 100));
+  if (ohneLohn || !vmaCt.some((c) => c > 0)) return lignes;
+  const nZ = z.length, mitSumme = !!(res && res.summe);
+  return lignes.map((l, i) => {
+    if (i === 0) return l + ";" + csvFeld("davon VMA");
+    if (i >= 1 && i <= nZ) return l + ";" + csvFeld(vmaCt[i - 1] / 100);
+    if (mitSumme && i === lignes.length - 1) return l + ";" + csvFeld(vmaCt.reduce((a, c) => a + c, 0) / 100);
+    return l + ";";
+  });
 }
