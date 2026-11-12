@@ -34,9 +34,9 @@ Branche : `m1/ba-12-t04-1112`. Elle se fusionne par git merge, sans rebase.
 ## Migration
 Fichier NEUF `<numéro>_t04_ma_nachtraeglich.sql`. Il range `state:fuelreq.teile.anfragen` sous « schalter » : `aus` = la partie lue dans la base, mot pour mot ; `ein` = `oder` [aujourd'hui ; corriger ; retirer ; Beleg verloren]. Il est rejouable et a un ROLLBACK ; aucun DELETE, aucune donnée, aucune table. Le numéro a été DEMANDÉ à A (bus, 07:52Z). La relecture A.mig suivra, dès que le fichier sera posé.
 
-## POINT D'ARRÊT (12.11 ~08:10Z)
-- Poussé : `m1/ba-12-t04-1112` @bbf2647f14 (client, bancs client et écran, fiche). Pas de migration commitée.
-- En local seulement : la migration (copie dans le scratchpad, `t04-migration.sql`) et le banc PGlite `src/__tests__/t04-1112/`.
-- Suite : ① le numéro arrive de A → poser `supabase/migrations/<n>_t04_ma_nachtraeglich.sql`, committer le banc PGlite, le rejouer, demander la relecture à A.mig ; ② attendre de M2.chef-serveur-2 la tête de son patch 429305 et la fusionner ; ③ envoyer le RENDU WAGON à A (tête, devant/derrière, merge-tree, bancs).
-- Reste connu, accepté : sur une demande qu'il a déjà retirée, le MA peut réécrire son propre marqueur `zurueckgezogen`. Le status ne revient pas.
-- Pas fait, hors concept : la création automatique du Beleg quand le Tank-Manager accepte une Notfall-Tankung. Le MA renvoie son ticket par « Beleg senden ».
+## POINT D'ARRÊT (12.11 ~09:05Z) — WAGON RENDU
+- Branche `m1/ba-12-t04-1112`, base prod 33b @ed6b4c7ad0 (fusionnée), migration `20261112418410_t04_ma_nachtraeglich.sql` (A.mig : OUI, PG16, rc 0, rejeu 0).
+- Banc 429305 de M2 fusionné (`m2/zero-429305-t04-33b-1112` @71385577ff : retrait OHNE_T04 dans ①②).
+- Banc complet sur l'arbre fusionné : 479 fichiers, 5835 tests VERTS, zéro rouge (kraftstoff, maB3, 152 voisins, audit-1111, hygiene-base, lot-b, unicité des migrations).
+- Interrupteur `read_from["kraftstoff:ma_nachtraeglich"]`, AUS par défaut. A l'allume après la preuve, staging d'abord.
+- Reste connu, accepté : le marqueur `zurueckgezogen` d'une demande déjà retirée reste réécrivable par son MA. Hors concept : la création automatique du Beleg à l'acceptation d'une Notfall-Tankung.
