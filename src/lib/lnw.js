@@ -881,7 +881,7 @@ function zeileFuerTabelle(typ, z, nr, materialProTag) {
   const materialSpalten = istFwd
     ? ["mfw", "einschaltstellen", "handeinschalter", "baustellenlaenge", "sh2", "warngeber"]
     : ["gsmr", "eg", "sh2"];
-  const frei = z.sakra ? [] : [...materialSpalten, "bemerkungen"];
+  const frei = z.sakra ? [] : [...materialSpalten, "bemerkungen"]; if (z.ausfall && !z.von && !z.bis) frei.push("von", "bis", "pause");   // BA-04 (12.11) : une Ausfall tranchée « zeiten: leer » n'a PAS d'heures (l.403-405) — cases blanches, jamais « zu ergänzen » (le mot déborde : freigabe_pdf_laeuft_ueber)
   // LN-ZUSCHLAG : les quatre heures de l'InfraGO, écrites par `zahlSchreiben`.
   // Zéro ou sans heures = case BLANCHE (nommée `frei`), jamais « zu ergänzen ».
   const st = z.stunden || {};
