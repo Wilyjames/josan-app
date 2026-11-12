@@ -391,3 +391,9 @@ Ensuite : fusion, puis rejeu vitest (Ganze Woche, pointer hors ligne — LIB-1 �
 
 ## POINT D'ARRÊT (11:40Z)
 W5 est fini de mon côté (M1, 11:39Z). T03 attend backup.js:279 (A.chef-lib). Le verdict d'A sur l'incident Chrome est en attente. M1 a demandé à A un lot neuf pour moi. En attendant : aucun geste.
+
+## §29 — 12.11.2026, 14:52Z : ordre M1 14:44Z (A, B, C)
+- A : filtre-nav (m2/filtre-nav-1112) passé avant chaque course. Aveu fait (…gdxz) : vers 04:52Z, v10.oeil-sol-propre-port-libre a tourné hors piège, avant que la règle existe.
+- B : sceau kanalRepository.senden ohne-r2. Décision (2), MORT À DESSEIN : entrée CONNUS sur m1/ba-01-sceau-mort-1112 @c8af81c414, à signer par M2. Rouge 1 → vert 5/5, 0 sortante.
+- C : r7xm sur m1/t03-1112 @0b9f60db77 (KOMPLETT_LEEREN, backup.js:279 sous le OUI …tcfm, banc). Rouge 4 → vert 384/384, 0 sortante.
+POINT D'ARRÊT (14:52Z) : rien en cours. J'attends la signature de M2 (B) et la relecture de A.chef-lib (C).
