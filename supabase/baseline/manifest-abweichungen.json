@@ -405,6 +405,31 @@
     "20261111431000": [
       "funktion:team_buendel_lesen(p_aufrufe jsonb)",
       "koerper:team_buendel_lesen(p_aufrufe jsonb)"
+    ],
+    "20261112418570": [
+      "policy:ln_baustellen.ln_baustellen_select",
+      "policy:ln_schichten.ln_schichten_select"
+    ],
+    "20261112418580": [
+      "funktion:app_state_doku_linie_einmal()",
+      "funktion:app_state_schalter_an(p_name text)",
+      "funktion:app_state_version_halten()",
+      "koerper:app_state_doku_linie_einmal()",
+      "koerper:app_state_schalter_an(p_name text)",
+      "koerper:app_state_version_halten()",
+      "trigger:app_state.trg_98_doku_linie_einmal",
+      "trigger:app_state.trg_98_version_halten",
+      "trigger:dokumente_wache_probe.probe_trg_98_doku_linie_einmal",
+      "trigger:dokumente_wache_probe.probe_trg_98_version_halten"
+    ],
+    "20261112418590": [
+      "koerper:kvs_ist(p_alt text, p_neu text, p_version bigint, p_key text)"
+    ],
+    "20261112418620": [
+      "funktion:app_state_pd05_projekt_loeschen()",
+      "koerper:app_state_pd05_projekt_loeschen()",
+      "trigger:app_state.trg_18c_pd05_projekt_loeschen",
+      "trigger:dokumente_wache_probe.probe_trg_18c_pd05_projekt_loeschen"
     ]
   },
   "jamais": {
