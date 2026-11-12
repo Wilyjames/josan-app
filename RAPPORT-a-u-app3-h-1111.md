@@ -3,7 +3,14 @@
 Base : le wagon g (a/u-app3-g-1111 → f → la prod 33 8ccb1e3112 avec m1/ba-02-ersatz-1111). On y a fusionné
 m1/ba-05-suite-1111 (@03c1cd677a, M1, qui contient déjà la 33) en local, sans conflit, pour ses deux lectures.
 Le wagon part au train avec m1/ba-05-suite, ou après elle.
-Fichiers : `src/legacy/App.jsx` (remplacements seuls, 22520 lignes), `src/__tests__/u-app3-h-1111/` et ce rapport.
+Fichiers : `src/legacy/App.jsx` (remplacements seuls, 22520 lignes), `src/__tests__/u-app3-h-1111/`, `src/lib/echtzeitKarte.js` (généré) et ce rapport.
+
+**h emporte g** (a/u-app3-g-1111 : kontoId dans les kontext d'AssistentFrage et dans ein.relais). Sans AssistentFrage.jsx:534, PlanungsPanel.jsx:283 et l-refus-8, cette part est INERTE :
+- dans src, en dehors d'App.jsx et des bancs, aucun fichier ne lit `kontoId` dans `kontext` ou `relais` (grep) ;
+- AssistentFrage ne lit que `kontext.drole` et `kontext.person`, et PlanungsPanel ne lit que `ein.relais.profil`, `.akteur` et `.tueren` ;
+- src/lib/assistent ne nomme pas kontoId, et aucun écran ne change ;
+- les 1221 bancs non navigateur qui lisent App.jsx sont verts, une fois la carte refaite.
+Aucun banc de h ne dépend de l-refus-8 : son banc n'importe ni staffelstab ni rien de l-refus-8, et l-refus-8 n'est pas dans h.
 
 ## Fait (faute → correction)
 | # | Faute | Correction (App.jsx) | Banc |
@@ -17,6 +24,10 @@ Limite connue, celle du projecteur FG : un cas FG se reconnaît au NOM, donc deu
 
 Interrupteurs : aucun. Pourquoi : on ajoute une lecture seule de ses propres signalements, et rien n'est réduit.
 Transposition : aucune. La lecture a d'abord été posée sur la ligne `const meins=` ; le banc ABW-FUHRPARK-03 lit cette ligne jusqu'à son `;`. Elle a été déplacée sur `const fp=useFuhrpark();`, et la ligne `meins` reste celle de la prod.
+
+## Carte echtzeit
+`src/lib/echtzeitKarte.js` est refaite par `node scripts/echtzeit-karte.mjs`, comme le demande le banc w2-datenschicht P04 (rouge → vert).
+La nouvelle `useQuery` FG (racine « fahrgemeinschaft ») entre dans « chat:bilanz » : c'est la sur-approximation voulue par le script.
 
 ## POINT D'ARRÊT
 Sans navigateur ni suite entière (STOP du 12/11 06:07Z). Bancs ciblés lancés sans les variables VITE_SUPABASE_*.
