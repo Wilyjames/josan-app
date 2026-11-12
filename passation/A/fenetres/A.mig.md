@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 14:26Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 15:01Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -18,7 +18,16 @@
 - 13:41–13:50Z : T18 v3 401800 (696cbf22) OUI ; 431140 (077a41e1) et 431180 (45d12fc2) OUI formels ; T25 431300 OUI seulement avec une 431310 correcte, 431310 v2 (5f6dc796) NON : insertion par ordre alphabétique, donc FK fille avant mère et restauration annulée (prouvé projekte ← nachtraege). DÉFAUT PROD D'AUJOURD'HUI : la restauration perd en silence une table fille (prouvé). 418550 OUI ; 418570 OUI ; 418590 OUI (remarque garde g2) ; c2 rouge m02 ; 418580 pas encore demandée.
 - Disque : un worktree complet pèse 2,6 Go. N'en garder qu'UN à la fois (sparse sans docs/handbuch). Bases gardées : w0, w0d, p34d.
 - 14:01–14:25Z : T25 v3 (e93017b6) NON (sans tours) → T25 finale @a789292b53 : 431300 (15314344) + 431310 (7c9cd169) OUI, ENSEMBLE, tours FK prouvés, 61/61. Plan 418600 OUI (diff, garder segmente, create or replace). uk-01 : voie (ii). Numéros 431240 et 401810 libres, à inscrire par M2.
-- À faire : T18 (C) 401810 @802e12c550 ; 418560 ln-07 (957c37d4) ; 431240 ; 418580 ; 418600 ; tri boîte josan-f5 (…zps0).
+- 14:26–14:44Z : 401810 (33d42fe4) OUI ; 431240 (aaa1c83c) OUI ; 431150 (c7125628) OUI ; lot it.fails : 418560 (957c37d4), 418610 (89e94bdc), 418580 (0fc055bb, +2 déclencheurs) OUI ; 418630 G20 (5ffebd30) OUI, branche rouge (c-eventlog, m02).
+- 14:45–15:00Z :
+  - tri de la boîte A envoyé (…64kj, 32 lignes) ;
+  - 418620 pd-05 (4b8ccf9a) : OUI (…urhk) ;
+  - 431320 G8 (c1cc5905) : OUI, manque l'entrée ausstehend au manifeste (…088b) ;
+  - 431330 gs0-d1 (0048b964) : numéro confirmé, OUI (…9rcp) ;
+  - 431250 fzteam (0cd4993c) : numéro confirmé, OUI, la ligne « Retour : delete » n'est pas un chemin (…tsux).
+- ORDRE 4186xx posées APRÈS 4313xx : migration-anwenden accepte, mais une base reconstruite rejoue en ordre numérique. Règle : les deux doivent commuter (aucun objet commun). Tout ce qui est relu commute.
+- MONTAGE 35, c-eventlog = UNION : 77 +2 (418580) +1 (418620) +1 (431330) = 81, +418630 si besoin.
+- À faire : 418540 (dat-04, aucun fichier poussé) ; 418600 (fichier) ; v2 de fzteam si faite ; composition du 35 et sondes-35.sql.
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
 - Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
 
