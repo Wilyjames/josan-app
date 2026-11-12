@@ -56,6 +56,12 @@ export function maFaedenListe(mitarbeiter, msgs, themen) {
   return [...je.entries()].map(([id, e]) => ({ ma: mas.find((x) => x && x.id === id) || { id, name: (e.letzte && e.letzte.name) || id }, ...e }));
 }
 
+/** P047-F2 (11.11) : où mène une cible {view:"msgs"} ? Dans Team › Chats dès qu'un fil de Mitarbeiter (thèmes permis, écrit par un humain)
+ *  porte un message non lu — c'est là que le message vit depuis KOMM-12 ; sinon la cible garde son ancien écran (Team › Anfragen). */
+export function msgsZielInChats(maFaeden) {
+  return Array.isArray(maFaeden) && maFaeden.some((f) => f && f.u > 0);
+}
+
 /** Le message Dispo → Mitarbeiter, à la forme exacte de MsgsView. */
 export function maNachricht({ ma, text, topic, von, id, jetzt = new Date(), zitat = null }) {
   const m = { id, maId: ma.id, name: ma.name || "", from: "dispo", von: von || "Disposition", topic: topic || "allgemein", text, ts: jetzt.toISOString(), rd: true, rm: false };
@@ -76,3 +82,13 @@ export function maSuche(mitarbeiter, q) {
   return (Array.isArray(mitarbeiter) ? mitarbeiter : []).filter((m) => m && m.id && m.name && (!s || String(m.name).toLowerCase().includes(s)))
     .slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
 }
+
+// 11.11 · PR-dispo-c-07 (M2.p-dispo-c) : les gestes du fil passent une FONCTION à `setMsgs` — l'app l'applique sur sa valeur fraîche
+// (frischerWert, App.jsx), jamais sur l'image du rendu : un message arrivé entre-temps (autre Disponent, le Mitarbeiter) survit.
+/** L'envoi : ajoute `m` à la liste fraîche ; rejoué (même id déjà là), rend la liste telle quelle. */
+export const maAnhaengen = (m) => (frisch) => {
+  const liste = Array.isArray(frisch) ? frisch : [];
+  return m && liste.some((x) => x && x.id === m.id) ? liste : [...liste, m];
+};
+/** Le « lu » à l'ouverture du fil, sur la liste fraîche. */
+export const maGelesenAuf = (maId, themen) => (frisch) => maGelesen(frisch, maId, themen);

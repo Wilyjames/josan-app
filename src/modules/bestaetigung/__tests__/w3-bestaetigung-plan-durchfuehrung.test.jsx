@@ -88,7 +88,7 @@ describe("W3 · Mitarbeiter — la carte dit pourquoi elle ne répond pas", () =
     expect(APP).toMatch(/const antworte=async\(e2,status,grund\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\); if\(!wocheFreigegeben\)return toast/);
   });
   it("④ l'en-tête compte les heures PLANIFIÉES, Schicht à confirmer comprise", () => {
-    expect(APP).toContain("const total=eins.filter(geplanteSchicht).reduce((s,e)=>s+e.net,0);");
+    expect(APP).toContain("const total=eins.filter(e=>geplanteSchicht(e)&&(e.wirk.zaehlt||!istGeleistet({...e,date:dayDate(week.monday,e.tag)},new Date()))).reduce((s,e)=>s+e.net,0);");   // 11.11.2026 (lot C, P008-1) : une Schicht à confirmer compte toujours ; FINIE et jamais confirmée, elle ne compte plus (comme Stunden)
     expect(geplanteSchicht({ wirk: { zaehlt: false }, unbestaetigt: true })).toBe(true);
     expect(geplanteSchicht({ wirk: { zaehlt: false } })).toBe(false);   // annulée : pas d'heures
   });

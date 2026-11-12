@@ -16,14 +16,16 @@
 import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx";
-import { useOrdnung } from "../../gemeinsam/useOrdnung.js";
+import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { useBerlinJetzt } from "../hooks.js";
 import { materialAusgabeRueckgabe, materialArWorte, MATERIAL_AR_STAND } from "../ausgabeRueckgabe.js";
 
 export default function MaterialAusgabeRueckgabe({ mat, weeks = [], week = null, teil = "ar" }) {
   const laedt = !mat || mat.laedt;
+  // 11.11 · revue : l'heure est une dépendance (useBerlinJetzt, hooks.js, S174-7).
+  const jetzt = useBerlinJetzt();
   const ar = useMemo(() => (laedt ? null : materialAusgabeRueckgabe({
-    inventar: mat.inventar, bewegungen: mat.bewegungen, rueckgaben: mat.rueckgaben, weeks, now: new Date(),
-  })), [laedt, mat, weeks]);
+    inventar: mat.inventar, bewegungen: mat.bewegungen, rueckgaben: mat.rueckgaben, weeks, now: jetzt,
+  })), [laedt, mat, weeks, jetzt]);
   const { nav } = useOrdnung(teil === "anfragen" ? "material-ma-anfragen" : "material-ausgabe-rueckgabe", { weeks, week });
   if (!ar) return teil === "anfragen" ? null : <div className="empty" role="status">{tt("Wird geladen …")}</div>;
   if (teil === "anfragen") {
