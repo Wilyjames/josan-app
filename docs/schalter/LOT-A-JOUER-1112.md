@@ -20,6 +20,10 @@ rollback;
 ```
 Attendu : les 8 sont « (absent = AUS) », et e42_40 vaut scharf = false (ou n'a aucune ligne).
 
+## Sondes et surveillance
+
+Les sondes du lot A et la surveillance des 15 min sont prêtes chez t-serveur (m2/hotfix-sipo-425-1112 @6aab147327) ; leurs seuils sont validés par M2.
+
 ## Ordre conseillé
 
 Pour `material:uebergabe_tuer`, la migration 428700 et le wagon client m2/zero-p004-02-1111 sont déjà en prod (vérifié). Seul le basculement reste.
@@ -359,6 +363,11 @@ Côté écran (montrer l'heure du téléphone si elle diffère) : FAUTE à M1.c-
 </details>
 
 ## 6. ⚠ BLOQUÉE — `kraftstoff:geld_einsatzleitung_maske` = "an" (fiche kraftstoff-geld-einsatzleitung-maske.md)
+
+Mise à jour M2, 13:41Z :
+  - `kraftstoff:geld_einsatzleitung_maske` reste BLOQUÉE. Le PATCH FuelSec est fait (@b89ea0ef74), mais il manque encore ② KraftstoffView « Verlauf & Bericht », ③ l'audit du Leitstand et ④ la fiche. Elle s'allume seulement EN MÊME TEMPS que `kasten_kraftstoff_betrag` = "ein".
+  - Les sondes du lot A et la surveillance des 15 min sont prêtes (t-serveur, m2/hotfix-sipo-425-1112 @6aab147327) ; leurs seuils sont validés.
+  - La rafale est EIN depuis 13:07Z : err24 propre, première ligne groupée vue à 13:25Z.
 
 **À NE PAS ALLUMER pour l'instant** (relevé par M2.chef-serveur-2, …gwcy, et vérifié à 13:13Z). Sur la prod ed7fbec01e,
 `src/legacy/App.jsx` ne lit pas le masque : 0 occurrence de kfGeldMaske, BETRAG_VERDECKT ou de la clé. Le Wochenplan affiche
