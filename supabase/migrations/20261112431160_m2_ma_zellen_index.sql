@@ -1,5 +1,5 @@
 -- =============================================================================
---  M2.t-serveur · b1-kosten-perf ⑥ (12.11.2026) — NUMÉRO PROVISOIRE (demandé à A.mig ; 429980 est pris par T14).
+--  M2.t-serveur · b1-kosten-perf ⑥ (12.11.2026) — NUMÉRO 20261112431160 (inscrit par M2 dans travail/NUMEROS.md, 12.11).
 --  app_state_ma_wochen_kurz (20261108251000:41-150) relisait, reparsait et redécoupait TOUTES les
 --  semaines de plan à chaque lecture de la part MA (26 semaines au banc : parse ≈ 10 ms, Blocks ≈ 8 ms,
 --  cellules ≈ 7 ms sur ≈ 55 ms), alors que le plan n'avait pas bougé.
