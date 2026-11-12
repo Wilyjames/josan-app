@@ -66,11 +66,17 @@ export function spaltenRechteAusMigrationen(liste = migrationsListe()) {
   return letzte;
 }
 export async function spaltenRechteSetzen(db) {
-  for (const [tab, cols] of Object.entries(spaltenRechteAusMigrationen())) {
-    const da = (await db.query(`select a.attname c from pg_attribute a where a.attrelid = to_regclass('public.' || quote_ident($1))
-      and a.attnum > 0 and not a.attisdropped and a.attname = any ($2::text[])`, [tab, cols])).rows.map((r) => r.c);
-    if (!da.length) continue;
-    await db.exec(`revoke select on public."${tab}" from authenticated;
-      grant select (${da.map((c) => `"${c}"`).join(", ")}) on public."${tab}" to authenticated;`);
-  }
+  // db.exec seul (un banc passe parfois un objet sans query, ex. lot-h/pglite-modell) : un bloc SQL par table.
+  const lit = (x) => "'" + String(x).replace(/'/g, "''") + "'";
+  const bloecke = Object.entries(spaltenRechteAusMigrationen()).map(([tab, cols]) => `
+    do $spalten$ declare v text; begin
+      if to_regclass(${lit("public." + tab)}) is null then return; end if;
+      select string_agg(quote_ident(a.attname), ', ' order by a.attnum) into v from pg_attribute a
+       where a.attrelid = to_regclass(${lit("public." + tab)}) and a.attnum > 0 and not a.attisdropped
+         and a.attname = any (array[${cols.map(lit).join(", ")}]::text[]);
+      if v is null then return; end if;
+      execute ${lit(`revoke select on public."${tab}" from authenticated`)};
+      execute format(${lit(`grant select (%s) on public."${tab}" to authenticated`)}, v);
+    end $spalten$;`);
+  if (bloecke.length) await db.exec(bloecke.join("\n"));
 }
