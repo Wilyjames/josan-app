@@ -1057,7 +1057,7 @@
     "anker": [
      "nk.geste.schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:515 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|teamleiter#kontrolle"
@@ -1142,7 +1142,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|teamleiter#kontrolle"
@@ -8074,9 +8074,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2804)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2893)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2804",
+   "torOrt": "src/modules/material/repository.js:2893",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -8089,7 +8089,7 @@
      "filter": {
       "key": "eq.state:material"
      },
-     "quelle": "src/modules/material/repository.js:2692"
+     "quelle": "src/modules/material/repository.js:2778"
     }
    },
    "erwartet": {
@@ -8555,7 +8555,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -8567,9 +8567,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2804)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2893)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2804",
+   "torOrt": "src/modules/material/repository.js:2893",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -9110,7 +9110,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -9187,7 +9187,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"
@@ -9291,7 +9291,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"
@@ -9306,9 +9306,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2804)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2893)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2804",
+   "torOrt": "src/modules/material/repository.js:2893",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -9365,9 +9365,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2804)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2893)",
    "tor": "materialRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2804",
+   "torOrt": "src/modules/material/repository.js:2893",
    "eingabe": {
     "mitarbeiterId": "m05",
     "akteur": "Bettina Rau",
@@ -9383,7 +9383,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/material/repository.js:2692"
+      "clefQuelle": "src/modules/material/repository.js:2778"
      },
      {
       "was": "état final",
@@ -9400,14 +9400,14 @@
      "porte": "materialRepository.mitarbeiterEntfernt",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2692",
+     "zeile": "src/modules/material/repository.js:2778",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2692"
+      "clefQuelle": "src/modules/material/repository.js:2778"
      },
      "endzustand": "les positions des deux hommes sont marquées austrittOffen, une cloche par homme (ids mat-austritt:m15 et mat-austritt:m05) ; la seconde écriture, rejouée sur l'état frais, marque les positions du second sans toucher à celles du premier"
     }
@@ -9446,9 +9446,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2804)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2893)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2804",
+   "torOrt": "src/modules/material/repository.js:2893",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Marek Wolf",
@@ -9461,7 +9461,7 @@
      "filter": {
       "key": "eq.state:material"
      },
-     "quelle": "src/modules/material/repository.js:2692"
+     "quelle": "src/modules/material/repository.js:2778"
     }
    },
    "erwartet": {

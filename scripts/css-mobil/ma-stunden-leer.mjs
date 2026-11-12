@@ -7,8 +7,9 @@
 //  Usage : node scripts/css-mobil/ma-stunden-leer.mjs [url] [sortie.json] [--mutant]
 //   --mutant : Stunden.jsx servi sans la carte vide (ganzLeer = false, la page d'avant) → rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-stunden-leer.json";
 const WELTEN = [["ma-2", "/ma/plan?dev=ma&welt=palette&mid=ma-2", true], ["milan-alder", "/?dev=ma&mid=milan-alder", true],

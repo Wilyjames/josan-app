@@ -13,10 +13,11 @@
 //             un overflow:hidden — la leçon B1), elle n'est pas le premier élément sous le doigt.
 // Usage : node scripts/css-mobil/ma-v22-k5-nachweise-app.mjs [url] [sortie.json]   (EXIT 1 si un constat)
 // Contre-preuve : GEGENPROBE=1 décale la carte de 40 px → constats attendus (hors/aligne/deborde).
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module";
 import { writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+const { chromium } = (await import("../lib/playwright-garde.mjs"));
 
 const BASIS = process.argv[2] || "http://localhost:5291", AUS = process.argv[3] || null;
 const GROESSEN = [[320, 568], [568, 320], [360, 640], [375, 667], [667, 375], [390, 844], [844, 390], [412, 915], [414, 896], [896, 414], [768, 1024], [1024, 768], [1280, 800], [1920, 1080]];

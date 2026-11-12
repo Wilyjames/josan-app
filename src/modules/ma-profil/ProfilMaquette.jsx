@@ -23,6 +23,7 @@ import { tt } from "../../i18n.js";
 import { supabase } from "../../supabase.js";
 import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { compressImage, prepFile, saveFile, getFile, dateiEntfernen, downloadDataUrl, anhangOderOhneNetz } from "../../lib/files.js";
+import { nachweisPruefung, qualisDateiNachgereicht, NACHWEIS_OHNE_NETZ_TEXT, DATEI_NACHGEREICHT_TEXT, DATEI_NACHREICHEN_OHNE_NETZ_TEXT } from "./nachweisStand.js";
 import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
 import { frage } from "../../lib/frage.js";
 import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
@@ -122,11 +123,12 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [push, setPush] = useState(null); const [pushBusy, setPushBusy] = useState(false);
   const [ns, setNs] = useState(null);
   const [glocken, setGlocken] = useState([]);
+  const [verwMa, setVerwMa] = useState(null); const [nachId, setNachId] = useState(null);   // TERRAIN documents (ba-04) : SES maDokumente (verdict du bureau) ; la ligne dont on nachreicht le fichier
   const [gebV, setGebV] = useState(null);
   const [ukText, setUkText] = useState(""); const [ukSendet, setUkSendet] = useState(false); const [ukFoto, setUkFoto] = useState(null);   // M1.ba-01 12.11 : une photo du défaut (sous l'interrupteur)
   const [anfrage, setAnfrage] = useState(null);
   const [sheetFz, setSheetFz] = useState(null);
-  const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null);
+  const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null), refNach = useRef(null);
   const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), fgSendetRef = useRef(new Set()), nwSendetRef = useRef(false), pwSendetRef = useRef(false);
   const qLaeuft = useRef(false);   // 006-F5 : verrou de « Speichern » (Nachweis)
   const fp = useFuhrpark();
@@ -158,7 +160,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     getPushStatus().then((s) => { if (lebt) setPush(s); }).catch(() => { if (lebt) setPush("unsupported"); });
     nichtStoerenLesen().then((r) => { if (lebt) setNs(r); }, () => {});
     Promise.all([notificationsRepository.meldungenVomTyp(["dokument_angefordert", "lohn_verfuegbar"]), typeof notificationsRepository.list === "function" ? Promise.resolve().then(() => notificationsRepository.list({ art: "ma", id: meId })).catch(() => null) : null, sGet(UNTERWEISUNG_QUELLE, null).catch(() => null)])   // REV 1111 P006-F3/F4 : l'état lu vient de SA cloche (list), le type réclamé du catalogue
-      .then(([l, eigene, verw]) => { if (lebt) setGlocken(glockenMitStand(l, eigene, verw, meId)); }, () => {});
+      .then(([l, eigene, verw]) => { if (lebt) { setGlocken(glockenMitStand(l, eigene, verw, meId)); setVerwMa(verw && typeof verw === "object" ? { verw, eigene: Array.isArray(eigene) ? eigene : [] } : null); } }, () => {});
     return () => { lebt = false; };
   }, [viewAs, meId]);
   if (!me) return <div className="mx-page mx-prof-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>;
@@ -203,11 +205,25 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn");
     qLaeuft.current = true;
     try {
-      let fileId, fname;
-      if (qf) { const pf = await prepFile(qf, 1400); fileId = uid(); await saveFile(fileId, pf); fname = pf.name; }
-      const r = await rueckmeldung(setQualis(qualisMit(qualis, { id: uid(), maId: me.id, name: n, ablauf: qd || "", fileId, fname })), "state:qualis");
+      let fileId, fname, ohneDatei = false;
+      // TERRAIN documents (ba-04, 12.11) : sans réseau la ligne part SANS le fichier (n°416, règle K1-OFFLINE) — nachweisStand.js ②
+      if (qf) { const pf = await prepFile(qf, 1400); const id = uid(); const a = await anhangOderOhneNetz(id, pf); if (a.gespeichert) { fileId = id; fname = pf.name; } else ohneDatei = true; }
+      const r = await rueckmeldung(setQualis(qualisMit(qualis, { id: uid(), maId: me.id, name: n, ablauf: qd || "", fileId, fname, ...(ohneDatei ? { dateiNachreichen: true } : {}) })), "state:qualis");
       if (!r.ok) { if (fileId) dateiEntfernen(fileId).catch(() => {}); return; }
-      setQn(""); setQd(""); setQf(null); toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"));
+      setQn(""); setQd(""); setQf(null); toast(ohneDatei ? tt(NACHWEIS_OHNE_NETZ_TEXT) : r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"), ohneDatei ? "warn" : undefined);
+    } catch (err) { toast(err.message, "err"); } finally { qLaeuft.current = false; }
+  }; const dateiNachreichen = async (f) => {   // TERRAIN documents (ba-04) : le fichier d'une ligne partie sans réseau
+    const id0 = nachId; setNachId(null);
+    if (nurLesen) return sperrHinweis();
+    if (!f || !id0 || qLaeuft.current) return;
+    if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn");
+    qLaeuft.current = true;
+    try {
+      const pf = await prepFile(f, 1400); const fileId = uid(); const a = await anhangOderOhneNetz(fileId, pf);
+      if (!a.gespeichert) return toast(tt(DATEI_NACHREICHEN_OHNE_NETZ_TEXT), "warn");
+      const r = await rueckmeldung(setQualis(qualisDateiNachgereicht(qualis, id0, fileId, pf.name)), "state:qualis");
+      if (!r.ok) { dateiEntfernen(fileId).catch(() => {}); return; }
+      toast(r.wartet ? tt(WARTET_TEXT) : tt(DATEI_NACHGEREICHT_TEXT));
     } catch (err) { toast(err.message, "err"); } finally { qLaeuft.current = false; }
   }; const nachweisEntfernen = async (q) => { if (nurLesen) return sperrHinweis(); if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn"); if (!await frage({ titel: tt("Nachweis entfernen?"), text: q.name || "", details: tt("Der Nachweis verschwindet aus deiner Liste und aus der Ablauf-Warnung der Disposition. Du kannst ihn jederzeit neu hinterlegen."), gefahr: true, okLabel: tt("Ja, entfernen") })) return; try { const r = await rueckmeldung(setQualis(qualisOhne(qualis, q.id)), "state:qualis"); if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis entfernt")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); } };   // REV 1111 P006-F2 (TRANCHÉ : avec confirmation)
   const angefordert = glocken.filter((n) => n.typ === "dokument_angefordert" && !n.gelesen_am);
@@ -448,12 +464,16 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         {meineQ === null ? <div className="mx-none">{tt(QUALIS_UNGELESEN_TEXT)}</div> : meineQ.length ? meineQ.map((q) => {
           const dl = q.ablauf ? berlinTageDiff(t0, q.ablauf) : null;
           const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", dl === 0 ? tt("läuft heute ab") : `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`] : ["g", "gültig"];
+          const pr = verwMa ? nachweisPruefung(q, verwMa.verw, [...glocken, ...verwMa.eigene]) : null;   // TERRAIN documents (ba-04) : le verdict du bureau — nachweisStand.js ①
           return <div className="mx-mat" key={q.id}>
             <span className="mx-tx">
               <b>{q.name}</b>
               <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("kein Ablaufdatum hinterlegt")}</small>
             </span>
             <span className={"mx-mst " + c}>{lab}</span>
+            {pr && <span className={"mx-mst " + pr.c} data-anker="nachweis-pruefung">{tt(pr.lab)}</span>}
+            {pr && pr.grund && <small className="mx-prof-sm">{tt("Verwaltung")}: {pr.grund}</small>}
+            {q.dateiNachreichen && !q.fileId && !nurLesen && <button type="button" className="mx-mini" onClick={() => { setNachId(q.id); if (refNach.current && typeof refNach.current.click === "function") refNach.current.click(); }}>{tt("Datei nachreichen")}</button>}
             {q.fileId && <button type="button" className="mx-mini" onClick={() => maAnsehen(q.fileId, q.fname || q.name)}>{tt("ansehen")}</button>}
             {!nurLesen && !q.ausDokument && <button type="button" className="mx-mini" aria-label={tt("Nachweis entfernen")} onClick={() => nachweisEntfernen(q)}>×</button>}
           </div>;
@@ -477,6 +497,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </span>
           </button>}
           {!nurLesen && <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} onChange={(e) => { setQf(e.target.files?.[0] || null); e.target.value = ""; }} />}
+          {!nurLesen && Array.isArray(meineQ) && meineQ.some((q) => q && q.dateiNachreichen && !q.fileId) && <input type="file" accept="image/*,application/pdf" hidden ref={refNach} data-anker="nachweis-datei-nachreichen" onChange={(e) => { const f = e.target.files?.[0] || null; e.target.value = ""; return dateiNachreichen(f); }} />}
           {!nurLesen && <button className="mx-btn pri full" data-anker="mitarbeiter-nachweise" onClick={addQuali}>{tt("Speichern")}</button>}
         </div>
       </div>

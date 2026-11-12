@@ -135,7 +135,7 @@ input,select,textarea{font-family:inherit}
 /* Le geste qui prend toute la place, dit en toutes lettres. */
 .btn-prim-breit{width:100%}
 .btn-prim:hover{transform:translateY(-1px)}.btn-prim:disabled{opacity:.45;transform:none;box-shadow:none}
-.sm{padding:9px 13px;font-size:var(--fs-sm)}
+.sm{padding:9px 13px;font-size:var(--fs-sm)}:is(button,[role=button],.btn,.btn-ghost,.btn-dark,.btn-prim,.linkbtn,.iconbtn,.off-btn):not(td *){min-height:44px;box-sizing:border-box}/* c-stat-08 (M3.chef-css, jeton A 12.11) : la loi du pouce à TOUTES les largeurs (Wortlaut 185) ; cellules de tableau exemptées */
 .linkbtn{background:none;border:none;font-weight:800;font-size:var(--fs-sm);padding:0;overflow-wrap:break-word}/* X16-LANG-20/22, 22.10 : overflow-wrap ajoute, et c est la cure que la maison a deja ecrite pour ce cas exact (note du 01.10 sur .drow .grow : « ... qui tient la promesse du 04.09 pour LA CHAINE SANS ESPACE, qui etait son vrai cas »). Mesure d O4 : les boutons-liens du Datencenter debordent de 16 a 18 px EN POLONAIS SEULEMENT, et — le detail qui dit tout — A 1440 px COMME A 375 px. Ce n est donc pas une affaire d etroitesse : c est une cellule plus courte qu un MOT, a n importe quelle largeur. Le repli de la barre existe deja (.kf-lt-akt, flex-wrap:wrap) mais un repli passe a la ligne ENTRE deux boutons ; il ne fait rien pour un bouton dont LE MOT est plus large que la cellule — et .linkbtn est le bouton-lien de la maison : ni fond, ni bordure, ni retrait, sa boite EST son texte. INERTE QUAND LE MOT TIENT : overflow-wrap n agit qu a l endroit ou il y aurait debordement, ne resserre rien et ne pose aucune largeur — c est ce qui permet de le poser sur une classe employee 98 fois sans rien changer ailleurs. ET .dc-zahl NE LE RECOIT PAS, deliberement : elle porte un NOMBRE (tabular-nums, text-align:center), et « 12 » rompu se lit comme deux nombres. Si son depassement est reel, la cause est dans son CONTENANT : route. */
 .linkbtn.mt{margin-top:10px}
 /* 05.09 : ✎ / 🗑 dans l'en-tête d'une fiche (Dokumente & Scheine) mesuraient
@@ -4874,13 +4874,13 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .wax-tagst{font-size:var(--fs-3xs);padding:1px 7px;border-radius:999px;border:1px solid ${C.line}}
 .wax-tagst.st-bestaetigt{color:var(--green);border-color:var(--green)}
 .wax-tagst.st-abgelehnt{color:${C.red};border-color:${C.red}}
-.wax-tagst.st-offen{opacity:.65}
+.wax-tagst.st-offen{opacity:1}
 .fuss-warte{margin:6px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);background:color-mix(in srgb,${C.amber} 18%,transparent);color:${C.amber}}
 /* 05.09 : « verweigert — wartet auf dein OK » est une ATTENTE, pas une faute :
    ambre, comme tout ce qui attend un geste (a9-r22 : aucune boîte rouge sur
    l'écran du rapprochement — le module signale, il ne tranche pas). */
 .fuss-warte-halt{color:${C.amber}}
-.fuss-fremd{margin:4px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,var(--slate) 16%,transparent);opacity:.9}
+.fuss-fremd{margin:4px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--flaeche-tief);opacity:.9}
 .fuss-konto{font-family:var(--jf-mono);font-size:var(--fs-3xs);opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* ---- 04.09.2026 (05 h 40), session — classes rendues par les constructeurs de la ronde 7 (css_manquant) ---- */
 .kf-revision{width:100%;flex-basis:100%;margin-top:6px}
@@ -5321,7 +5321,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .hint.rot{background:${C.redSoft};color:${C.red};border-left:3px solid ${C.red};font-weight:600}
 [data-theme=dark] .hint.rot{background:#2E1616;color:#E39A96;border-left-color:#E39A96}
 .tbl td.rot{color:${C.red}}
-[data-theme=dark] .tbl td.rot{color:#E39A96}
+[data-theme=dark] .tbl td.rot,[data-theme=dark] .wchip .edp-del{color:#E39A96}
 .stk .st-pausch.gruen{background:${C.greenSoft};border-color:#CFE3D4;border-left-color:${C.green}}
 [data-theme=dark] .stk .st-pausch.gruen{background:#182A1D;border-color:#2C4633;color:#C9DDCE}
 .stk .st-pausch-kopf{border-bottom:1px solid ${C.lineSoft};margin-bottom:4px;padding-bottom:6px}
@@ -6083,7 +6083,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kpi.klickbar:active{transform:translateY(0);box-shadow:var(--sh-2)}
 [data-theme=dark] .kpi.klickbar:hover{box-shadow:var(--sh-2)}
 .kpi-row{gap:var(--sp-2);min-width:0}
-.kpi-row>.kv{min-width:0}
+.kpi-row>.kv{min-width:0}@media(min-width:541px) and (max-width:820px){:where(.kpi-row)>.kv{white-space:normal;overflow-wrap:break-word;font-size:clamp(15px,4.6vw,22px);line-height:1.12}}
 .kic{flex:0 0 auto}
 /* Le poids 900 est reserve au CHIFFRE et au CHIP. Une etiquette de tuile va
    a 800, en capitales larges — sans quoi les capitales se collent. */
@@ -13616,7 +13616,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .ze-abr-paar{display:flex;gap:var(--sp-3);min-width:0;flex-wrap:wrap}
 .ze-abr-vor,.ze-abr-end{display:flex;flex-direction:column;gap:2px;
  flex:1 1 0;min-width:0}
-.ze-abr-vor b,.ze-abr-end b{font-size:var(--t-basis);font-weight:var(--fw-zahl);
+.ze-abr-vor b,.ze-abr-end b{font-size:var(--t-text);font-weight:var(--fw-zahl);
  font-variant-numeric:tabular-nums;overflow-wrap:break-word}
 /* L intitule d une valeur : discret, en capitales CSS et jamais dans le
    texte — une chaine ecrite en majuscules ne se traduit pas deux fois. */
@@ -18246,7 +18246,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   text-align: left; color: var(--text);
   font: inherit;
 }
-.vb-kopf:hover { background: var(--line-soft); }
+.vb-kopf:hover { background: var(--linie-weich); }
 
 .vb-titel { font-weight: 700; flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
 
@@ -18277,7 +18277,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   display: flex; align-items: center; gap: 8px;
   flex-wrap: wrap;                      /* sur un téléphone, les noms passent dessous */
   padding: 6px 0;
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--linie-weich);
 }
 .vb-zeile:first-child { border-top: 0; }
 
@@ -18292,7 +18292,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   background: var(--card); color: var(--text);
   font: inherit; font-size: var(--fs-sm); cursor: pointer;
 }
-.vb-geh:hover { background: var(--line-soft); }
+.vb-geh:hover { background: var(--linie-weich); }
 
 /* Mesuré et vide d'un côté, non lu de l'autre : deux phrases, deux tons. */
 .vb-leer, .vb-grund {
