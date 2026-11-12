@@ -221,48 +221,84 @@ le libellé d'origine : la sortie ne change pas de forme. `node --check` passe.
          if (!ok) throw new Error("onglet introuvable");
 ```
 
-## 7. POINT D'ARRÊT
+## 7. POINT D'ARRÊT (à jour — passation M2)
 
-**En attente du feu vert navigateur** (garde d'A.chef-lib + feu vert de M3). Rien ne tourne.
+**Branche** `m3/audit-admin-1111`, tête **48bf6c8bf8**, poussée.
+**Arbre d'audit** : worktree hors dépôt, tête **14d830855b** = `0b8175ce32 + PATCH-App.jsx`, qui
+contient la garde navigateur **@6dfaaf9adb** (GARDE-OK à chaque lancement).
+**Base inscrite dans le JSON** : `14d830855b + PATCH-App.jsx (arbre)`.
 
-Fait :
-- branche `m3/audit-admin-1111` créée depuis 8ccb1e3112 ;
-- base d'audit montée et vérifiée (`0b8175ce32` + PATCH-App.jsx, App.jsx 22 520 l.) ;
-- outils partagés pris (sonde @444a8ce680, `messen.js`, `audit-json.mjs`, `foto.mjs`) ;
-- pilote de modales et `lister.mjs` écrits, relus, puis RECÂBLÉS sur l'abri commun `abri.mjs`
-  (@71a27ead9a) : plus aucune garde recopiée à la main, `pruefe(server)` après `listen()`,
-  `await abriter(ctx, fremd)` avant `newPage` ;
-- outils partagés repris dans le worktree à la tête @b3013eee4d (`abri.mjs`, `sonde.mjs`, `foto.mjs`,
-  `explore.mjs`, `messen.js`, `audit-json.mjs`) : abri commun ; clef stable d'onglet, compteurs zaehler/sup, libellés en double numérotés, repli par rang ;
-  `audit-json` ne compte plus comme définie une `var(--x)` qui ne l'est que dans un test, et lit la
-  tête et les sources dans l'arbre MESURÉ via `--racine` ; `abri.mjs` sort du monde « produktion »
-  et expose `weltPruefen` ;
-- base d'audit REMONTÉE de zéro avec la garde navigateur @6dfaaf9adb (GARDE-OK, `14d830855b`) ;
-- pilote et `lister.mjs` appellent `weltPruefen(page)` après leur `goto` ;
-- script de masquage écrit (§ 8) ; liste des 67 écrans et des 12 voiles établie depuis le code ;
-- repli par rang prêt à greffer sur la clef stable de M3.audit-dispo (§ 6, diff) ;
-- onglets internes relevés sur les 47 écrans déjà balayés (§ 5).
+### Fait (commits sur la branche)
 
-Mesure partielle conservée hors dépôt (scratchpad) : **962 lignes, 72 écrans/onglets, 20 cases en
-erreur** — issue de la passe tuée à 06:29:55Z. Elle ne sera PAS versée telle quelle : la passe
-repartira de zéro au feu vert, sur le même `.jsonl` (la dernière mesure d'une case gagne).
+| Commit | Ce qu'il porte |
+|---|---|
+| `ce01941401` | `docs/audit-css-1111/admin.json` + `admin-RESUME.md` + `scripts/m3-css/noms.mjs` |
+| `48bf6c8bf8` | vérification à l'œil des 10 défauts de tête, verdicts dans le résumé (§ 11) |
 
-À faire au feu vert, dans l'ordre :
-1. relancer la sonde complète (67 écrans × 10 largeurs × 2 thèmes × onglets) — découpée par
-   `--views` en 2 ou 3 lots parallèles si la passe d'un bloc dépasse ~60 min — et vérifier
-   « clés bidon vérifiées » en première ligne et « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) »
-   en dernière ;
-2. rejouer par `--views` les cases en erreur, sonde corrigée (§ 6), jusqu'à 0 erreur et 0 manquante ;
-3. passer le pilote de modales : `--decouvrir`, puis `--mesurer` sur les 12 voiles du § 5 ;
-4. `audit-json.mjs --racine <worktree d'audit> admin docs/audit-css-1111/admin.json <jsonl>` —
-   le `--racine` est indispensable ici : la sortie s'écrit depuis mon clone, sur ma branche
-   @8ccb1e3112, alors que la mesure porte sur l'arbre fusionné `0b8175ce32 + PATCH-App.jsx` ; sans
-   lui, la tête inscrite dans le JSON et les sources lues pour le porteur et pour les `var(--x)`
-   seraient celles d'un arbre NON mesuré ;
-5. masquer puis FRANCHIR LA PORTE (§ 8) — `masquer.mjs` puis `porte.mjs`, tous deux sur la racine
-   du worktree d'audit —, écrire `admin-RESUME.md`, vérifier à l'œil les 10 défauts les
-   plus répandus (photo), marquer les faux positifs ;
-6. RENDU au chef.
+**Codes nus.** Couverture **2700/2700**, erreurs **0**, manquantes **0**, écrans/onglets **135**.
+Cases avec au moins un défaut 1768, sans défaut 932. Par critère : `cible<44` 11929,
+`var-non-definie` 2160, `contraste` 1388, `texte-deborde` 1218, `chevauchement` 60,
+`sombre-casse` 17, `sticky-transparent` 8. Onglets de contrôle demandés par le chef :
+`ln›` 9, `assistent›` 5, `plan›` 4. Porte : **code 0** sur le JSON (porte à deux régimes) et sur les
+deux fichiers de prose (`porte.mjs --texte`). Tentatives sortantes : **0** à chaque lancement.
+
+### En cours — PILOTE DE MODALES, arrêté avant le premier clic
+
+Le pilote `pilote-modales.mjs` (racine du worktree d'audit) est écrit, recâblé sur `abri.mjs`,
+mais **il n'a pas encore tourné**. Je l'ai lancé puis arrêté aussitôt en recevant les leçons de
+`M3.audit-gf` (07:43Z) : il lui manque les deux garde-fous. Journal du piège : 0 ligne, donc
+aucun clic n'a eu lieu.
+
+**Ce qui reste à lui ajouter avant de le relancer** :
+1. ne jamais cliquer un `a[href]` dont l'origine n'est pas celle de la page — le pilote de `gf` a
+   cliqué un partage WhatsApp, l'abri l'a coupé, banc rouge ;
+2. écarter les ouvreurs destructeurs. Attention au motif : « melden » attrape **Abmelden** et
+   déconnecte le pilote dès le premier écran ;
+3. après chaque clic, vérifier que `.side [data-view]` est toujours là ; sinon rouvrir le contexte.
+
+**COMMANDE EXACTE à relancer**, depuis la racine du worktree d'audit, après `rm -rf "${R:?}/dist"` :
+
+```
+PIEGE_LOG=$S/piege-decouverte.log scripts/m3-css/lanceur-sur.sh \
+  env M3_INSTRUMENT=pilote-modales.mjs \
+      M3_ARGS='["--decouvrir","--out","'$S'/decouverte.json"]' \
+      M3_PREUVE=$S/decouverte.preuve.txt \
+  npx vitest run --project baenke scripts/m3-css/instrument.test.js
+```
+
+puis la passe de mesure sur les voiles trouvés :
+
+```
+M3_ARGS='["--mesurer","--cibles","'$S'/decouverte.json","--out","'$S'/modales.jsonl"]'
+```
+
+et la refonte du JSON par `audit-json.mjs --racine <worktree d'audit> admin
+docs/audit-css-1111/admin.json <jsonl…>`, le `--racine` étant indispensable : la sortie s'écrit
+depuis mon clone, sur ma branche, alors que la mesure porte sur l'arbre d'audit.
+
+Le § 5 liste les 12 voiles relevés **dans le code** ; ils ne sont pas encore mesurés. Le compte de
+135 écrans porte sur des écrans et des onglets, **pas** sur des modales.
+
+### Prochaine étape, dans l'ordre
+
+1. les trois garde-fous ci-dessus dans le pilote, puis `--decouvrir`, puis `--mesurer` ;
+2. refonte du JSON + résumé, porte, commit ;
+3. refonte commune de la porte sur `c606b2fa47` (M3.audit-dispo) avec les 5 décisions de 07:38Z,
+   éprouvée sur buero, dispo et admin → « 0 vrai nom restant, 0 sélecteur abîmé » ;
+4. RENDU.
+
+### Ce qui reste hors dépôt, et pourquoi
+
+`admin.jsonl` (3,0 Mo) et `admin-avant-masquage.json` (4,7 Mo) sont les mesures **brutes** : elles
+portent des noms de collègues en clair et ne passent pas la porte. Le chef autorise les `.jsonl`
+dans la branche « porte des noms passée d'abord ; sinon ne pousse que le JSON masqué » — c'est donc
+le JSON masqué seul qui part, et c'est la règle permanente qui tranche, pas la commodité d'une
+reprise. Les photos de vérification portent des noms peints : elles restent aussi hors dépôt.
+
+### Messages bus en attente
+
+Aucun. Les quatre messages reçus (07:43Z leçons de pilote, 07:52Z passation, 07:56Z cadence de
+push, 07:57Z rappel de M3) sont traités dans ce point d'arrêt.
 
 ## 8. Masquage avant commit, et LA PORTE (règle permanente)
 
