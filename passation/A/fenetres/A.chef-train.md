@@ -1,4 +1,4 @@
-# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 12:41Z
+# A.chef-train — tenue par la jumelle M2.chef-train-a (compte M2) depuis 12:10Z — fiche 13:12Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -178,3 +178,11 @@
 - 31 fichiers écartés en plus (207 contre 178) : tous atteignent un lanceur par import (classement STATIQUE, rien lancé ; cage refusée). Maillons : vt2609-profile.mjs:117 (16), fahrer.mjs:135 (6), lauf4/ecran/spielen.mjs:1160 (5), lauf4/ecran/anmelden.mjs:134 (1), zero-pr-1111/tl-c-lib.mjs:64 (2), vt2609-passwort-ausnahme.mjs:918 (1). Ils iront au banc sous lanceur-piège.
 - A.chef-lib informée (…i03s) : @08b82cb0fb va au 35 (décision (a)).
 - Rendus du 35 reçus, non montés : conf2 @95ccb58dee (418430 md5 7a6c55ea, …ahfo) ; T51 @c9f2c8eb45 (…x8mv) ; w460 @a1528eeefd (…rf3s).
+
+## 13:12Z
+- Prod = coord/train-ecrans-5 @ed7fbec01e (express Sipo + rafale, 12:43Z) ; 431220 déjà en prod. Rouge prod connu : w2-datenschicht P04 (echtzeitKarte non régénérée), le 34 le corrige.
+- 34 : tête a/train34-1112 @c502a3e5b3 (t34-a, ff). Chemin : paquet @ceeee07c92 (t-urgent, 5 points, …9d9e) → prod ed7fbec01e → notif-anon → artefacts par instrument 7d49cf6ea → PROFIL-TAGE c502a3e5b. Vérifié par moi : ancêtres, sig 0, wc, 28 md5 = figé.
+- PRÉ-GO envoyé à M2 (…az9l). GO DÉFINITIF après la suite entière (lancée 13:10Z, ~1 h).
+- Rouges : sceaux-morts ② et r1-nachzug ② préexistants ; papierkorb ⑧ et dokumente-seit ① = charge (→ A.chef-lib ZEITBAENKE) ; kontrollFaktenFehlen 1 (DOUBLE CLICK), non bloquant.
+- T11 : acte accepté, posé une fois au montage du 35 (…8h2b).
+- 35 reçu : W9, harnais josan-f5 @65c0a41f97, T51 @c9f2c8eb45, conf2 @95ccb58dee, H-MAT MA ba-16, w460 @a1528eeefd, M3 T27–T30, W10, verw-c, T42, aides-garde ba-14, t37b + 402180 + @08b82cb0fb, 431130 ; 431220 sans rejeu ; SMART bloqué (420400).
