@@ -1701,6 +1701,25 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [],
   return rows.sort((x, y) => String(y.datum || "").localeCompare(String(x.datum || "")));
 }
 
+/** BA-05 · RETEST-QUEUE l.218 — le filtre de l'Echtzeit propose « storniert » /
+ *  « fehlgeschlagen » (MAT_STATUS) mais `echtzeitUebersicht` ne les produit pas :
+ *  une Ausgabe annulée y était introuvable. Ce sont des lignes d'HISTOIRE, hors
+ *  stock (ce qui est rentré est déjà au Lager par la contre-écriture) : elles
+ *  vivent ICI, à part, pour que la somme de l'aperçu reste « draußen » (R11 a6). */
+export function echtzeitHistorie({ inventar = [], bewegungen = [] } = {}) {
+  const artName = new Map((inventar || []).map((a) => [a && a.id, a && a.name]));
+  const rows = [];
+  for (const b of bewegungen || []) {
+    if (!b || b.typ !== "ausgabe" || !(b.storniert || b.fehlgeschlagen)) continue;
+    rows.push({ material: artName.get(b.artikelId) || b.artikelId || "—", menge: mengeZahl(b.menge) || 0,
+      standort: clean(b.baustelle) || "—", baustelle: clean(b.baustelle) || "—", empfaenger: clean(b.empfaenger) || "—",
+      letzteBewegung: "Ausgabe" + (b.uebergabeArt === "depot" ? " (Depot)" : ""),
+      datum: b.storniertTs || b.fehlgeschlagenTs || b.ts || null,
+      status: b.storniert ? "storniert" : "fehlgeschlagen", historisch: true });
+  }
+  return rows.sort((x, y) => String(y.datum || "").localeCompare(String(x.datum || "")));
+}
+
 /** Bereits zur Prüfung eingereichte, aber noch nicht freigegebene Rückgabemenge. */
 export function offeneRueckgabeMenge(rueckgaben = [], { artikelId, baustelle, maId, maName } = {}) {
   const n = clean(maName).toLowerCase();
@@ -2190,6 +2209,19 @@ export function rueckgabenOhneAusgabe(inventar = [], bewegungen = []) {
   return out;
 }
 
+/** BA-05 · DÉCISION M1 A2 (12.11.2026) — un Verbrauch PLUS GRAND que ce qui
+ *  était dehors est ACCEPTÉ (le chantier consomme parfois sans sortie saisie),
+ *  mais le Lager le VOIT : [{ artikelId, name, baustelle, menge }]. Affichage seul. */
+export function verbrauchOhneAusgabe(inventar = [], bewegungen = []) {
+  const out = [];
+  for (const a of inventar || []) {
+    if (!a) continue;
+    for (const [baustelle, menge] of Object.entries(artikelStand(a, bewegungen).verbrauchUeberDraussen || {}))
+      out.push({ artikelId: a.id, name: a.name || "", baustelle, menge });
+  }
+  return out;
+}
+
 /** Bilan global du suivi (KPIs). */
 export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [], now = new Date(), rueckgaben = []) {
   const offen = offeneRueckgaben(inventar, bewegungen, weeks, now, rueckgaben);
@@ -2201,6 +2233,7 @@ export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [],
     inPruefung: offen.filter((o) => (o.inPruefung || 0) > 0).length,
     // AUD-D09-302 (04.11.2026) : l'excédent de retours, compté à part (jamais soustrait de « draußen »).
     ohneAusgabe: rueckgabenOhneAusgabe(inventar, bewegungen),
+    verbrauchOhneAusgabe: verbrauchOhneAusgabe(inventar, bewegungen),
   };
 }
 
