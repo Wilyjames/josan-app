@@ -9,7 +9,7 @@
 // Seuils de la palette elle-même : < 6 % au bureau, < 11 % au téléphone.
 // Sorties : <sortie>/<vue>.png (image | app | différences en rouge) + resultats.json. Code 0 = toutes les vues sous leur seuil.
 // Usage : node scripts/maquette/team-palette-porte.mjs <maquettes/palette-team> <sortie> [--seuil 24] [--nur dk-chats,ph-chats]
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

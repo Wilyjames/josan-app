@@ -11,7 +11,7 @@
 //  Usage : node scripts/css-mobil/ma-ziel-44.mjs [url] [sortie.json] [--mutant]
 // ============================================================
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const args = process.argv.slice(2); const MUTANT = args.includes("--mutant"); const pos = args.filter((a) => !a.startsWith("--"));
 const BASIS = pos[0] || "http://localhost:5179"; const AUS = pos[1] || "ma-ziel-44.json";
 const G = [[320, 568], [360, 740], [390, 844], [1269, 900]];

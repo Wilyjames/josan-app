@@ -8,7 +8,7 @@
 //   --mutant : paletteKopf.js servi avec l'ancienne pastille fixe (Material 4) → rouge.
 // ============================================================
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-material-pastille.json";
 const WELTEN = [["ma-13", "/ma/plan?dev=ma&welt=palette&mid=ma-13"], ["ma-2", "/ma/plan?dev=ma&welt=palette&mid=ma-2"], ["dorian-hellmann", "/?dev=ma&mid=dorian-hellmann"], ["milan-alder", "/?dev=ma&mid=milan-alder"]];

@@ -7,7 +7,7 @@
 //   --mutant : l'état vide retiré et ses marges collées au bord (l'ancienne carte creuse) → rouge.
 // ============================================================
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-material-leer.json";
 const ALT = ".maapp .mxb3-leer{margin:0!important;padding:0!important}.maapp .mxb3-leer .mx-tic{background:none!important}.maapp .mxb3-leer-t small{display:none!important}";

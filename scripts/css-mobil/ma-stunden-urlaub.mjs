@@ -6,7 +6,7 @@
 //  Usage : node scripts/css-mobil/ma-stunden-urlaub.mjs [url] [sortie.json]
 // ============================================================
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const BASIS = process.argv[2] || "http://localhost:5179"; const AUS = process.argv[3] || "ma-stunden-urlaub.json";
 const b = await chromium.launch(); const out = { tailles: {} }; let rot = 0;
 for (const w of [390, 1280]) {

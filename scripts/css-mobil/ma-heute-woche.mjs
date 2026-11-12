@@ -7,7 +7,7 @@
 //   --mutant : la règle annulée (retour à la ligne, débordement visible) → rouge.
 // ============================================================
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-heute-woche.json";
 const WELTEN = [["dorian-hellmann", "/?dev=ma&mid=dorian-hellmann"], ["ma-13", "/ma/plan?dev=ma&welt=palette&mid=ma-13"]];
