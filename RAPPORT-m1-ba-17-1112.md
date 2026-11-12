@@ -56,7 +56,16 @@ Bancs anciens mis à la nouvelle règle (assertion inversée, aucune retirée, u
 Banc neuf : `lohn/__tests__/t47d-minijob-baustelle-8h-1112.test.js` (8) — Minijob chantier 6 h → 8 h ; Minijob Büro 6 h → 6 h ;
 Vollzeit Büro 6 h → 6 h ; Minijob 9 h inchangé ; Sonderfall et lmEntschieden passent avant ; Lohn-Monat ; Grund.
 
+## RENDU 35 — sur la prod du train 34 @c502a3e5b3
+- Merge @c502a3e5b3 (sans conflit) → @9a76d9ff93, 12 devant / 0 derrière, merge-tree propre (d664d1d5aa).
+- Carte : `--check` « aktuell » après merge ; l'instrument relancé ne change rien. chat:bilanz vient maintenant de la prod ;
+  restent les 2 lignes T47 (feiertag_stundengenau, minijob_baustelle_mindest). lnOptimierung.js : diff identique à celui relu.
+- Verdict final A.chef-lib : OUI (…z780, sur @17b84586b9).
+- Rejeu sur @9a76d9ff93, ./node_modules/.bin/vitest, env -u VITE_SUPABASE_* et proxys outils, filtre m2/filtre-nav-1112 --propres
+  (671 → 1 nav exclu → 670) : 669 verts + 1 sauté (vt2609/welt/_orakel-ableiten, skipIf ORAKEL_ABLEITEN, idem prod), 7522 tests, N=0.
+  t47d : rouge 4/10 sans d), vert 10/10 avec.
+
 ## POINT D'ARRÊT
-T47 complet poussé sur m1/ba-11-t47-1112 (v2 avec interrupteur, remplace la v1 @d7869b2031 par un commit au-dessus, sans réécriture).
+RENDU 35 envoyé à A.chef-train (@9a76d9ff93). Avant : T47 complet poussé sur m1/ba-11-t47-1112 (v2 avec interrupteur, remplace la v1 @d7869b2031 par un commit au-dessus, sans réécriture).
 Attendu : le rejeu et le verdict final d'A.chef-lib ; allumages par M2 seul. Suite : bestätigt (accord de M1), fusion de la prod,
 tranches 1 à 12 sous le piège avec filtre, RENDU.
