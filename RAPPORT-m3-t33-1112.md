@@ -75,6 +75,19 @@ Vues de la matrice hors domaine : **0 sur 68**.
 - **Prochaine étape** : `npm run build` puis rejouer ce banc, puis `rm -rf dist` ;
   RENDU WAGON à A (copie M3). Puis ligne 2 : T46 sur `m3/t46-1112`.
 
+## Le rouge `v10.oeil-sol-propre-port-libre` : cause MESURÉE (12.11, 08:40Z)
+Le port 4173 n'est tenu par personne (bind d'essai libre, aucun processus `vite`/`preview` ;
+`ss` et `lsof` ne sont pas installés ici). Rien n'a été tué. La sortie « 21 essais, 4173 est
+PRIS » venait d'une collision transitoire entre travailleurs de la même course vitest.
+Rejoué seul, le banc rougit parce que SON build échoue, et la cause est **`NODE_ENV=test`** :
+`dist/assets` passe de 135 à **280** fichiers et franchit la borne du plugin
+`k4-asset-grenze` (`MAX_ASSETS 140`, vite.config.js:38). Le banc lance `npm run build` sans
+toucher à l'environnement (v10.oeil-sol-propre-port-libre.test.js:95) : sous vitest il hérite
+de `NODE_ENV=test` et ne peut donc jamais produire `dist/`.
+Mesures : ligne de commande 135 fichiers / code nu 0 ; `VITEST=true` seul / 0 ;
+`NODE_ENV=test` seul 280 / **1** ; `NODE_ENV=production` 135 / 0.
+FAUTE rendue à A, avec la correction d'une ligne. Préexistant, sans lien avec ce lot.
+
 ## T46 — ce qui est déjà lu sur la base (avant d'ouvrir la branche)
 - `App.jsx:615` dit « sous drapeau FERMÉ … Fermé, elle rend null partout ». **Ce commentaire est
   périmé** : `src/lib/tutorial/sichtRegister.js:36` (phase 2, 05.11.2026) rend l'interrupteur
