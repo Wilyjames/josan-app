@@ -1,27 +1,27 @@
-# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 09:36Z)
+# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 09:44Z)
 
 Prod : coord/train-ecrans-5 @41e9dfc9f7
 
 ## Têtes poussées des branches m3/* (les plus récentes d'abord)
 | branche | tête | dernier push | devant/derrière prod | dernier commit |
 |---|---|---|---|---|
-| m3/perf-mesure-1111 | 2d1e0cfd0d | 20 seconds ago | 70/138 | WIP base34 vite-dev : l3 verwaltung plan |
-| m3/css-glocke-1112 | 37158b6a8a | 49 seconds ago | 3/3 | W10-glocke : correctif de contraste — fond de .nc-akt-bestaetigen.prim repeint en sombre |
-| m3/css-contraste-1112 | 496f30aab4 | 5 minutes ago | 16/3 | css-contraste : banc VERT sur les 8 familles. RAPPORT refait — dont la correction de ce  |
-| m3/css-balayage-1111 | fe1344c3b4 | 5 minutes ago | 60/438 | chef-css : rectification — la famille 7 n'était pas un faux positif ; seule la famille  |
-| m3/uebergabe-1112 | 5124b28790 | 7 minutes ago | 15/3 | PASSATION : partie auto régénérée 09:30Z |
-| m3/css-chat-cls-1112 | 52d45b84ea | 10 minutes ago | 1/3 | w11-chat-cls: le CLS 0,22 ne se reproduit pas — 0 secousse sur deux arbres, base d'audit |
-| m3/audit-admin-1111 | 34c1b21510 | 19 minutes ago | 26/138 | m3-audit-admin: remasquage final de ma.json et gf.json (fichiers commites d'autres branche |
-| m3/css-postfach-sombre-1112 | fee73911f7 | 33 minutes ago | 5/3 | css-postfach-sombre : lecteur statique (aucune couleur en ligne hors variable de theme, ch |
-| m3/has-invalidation-1111 | 4cb092d46b | 34 minutes ago | 19/2 | has-invalidation : useWurzelMarke sans useCallback (init paresseuse useState) — levée ( |
-| m3/css-navfaden-1112 | f14222bbc0 | 34 minutes ago | 8/3 | W8-navfaden : RAPPORT — section 12, reprise par audit-dispo |
-| m3/h-css-postfach-1112 | bb1434959b | 46 minutes ago | 3/3 | h-css-postfach : ecart au concept tranche par chef-css — le libelle « Postfach » bascu |
-| m3/t34-1112 | b29f0999cc | 52 minutes ago | 6/6 | T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine) |
-| m3/t45-1112 | d39ff0aa8f | 53 minutes ago | 5/6 | T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un |
-| m3/t33-1112 | 96f8797043 | 65 minutes ago | 4/3 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
-| m3/t46-1112 | a56d1a588f | 65 minutes ago | 4/3 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
-| m3/audit-dispo-1111 | 19917a1a6e | 74 minutes ago | 19/138 | audit-dispo : correction — rm -rf dist passe finalement, et dist revient en cours de ses |
-| m3/audit-ma-1111 | a608311bd3 | 80 minutes ago | 14/138 | m3-audit-ma : masquage refondu @2bdbb4f645 rejoue sans navigateur — porte-deux-regimes 1 |
+| m3/perf-mesure-1111 | e55f8a3da7 | 33 seconds ago | 75/138 | WIP base34 vite-dev : l3 chefin plan |
+| m3/css-contraste-1112 | 612d29346c | 3 minutes ago | 17/3 | css-contraste : docs/DESIGN-PREMIUM.md — le cliquet des couleurs en dur passe de 1 597 a |
+| m3/css-chat-cls-1112 | 079b5bf47b | 3 minutes ago | 2/3 | w11-chat-sticky: CLS classe non reproduit (decision chef) ; deux instruments ecrits, banc  |
+| m3/css-glocke-1112 | fc6b3c64da | 6 minutes ago | 4/3 | W10-glocke : RAPPORT — wagon fini, rouge par retrait, 41 lecteurs, build 0 / 135 avoirs, |
+| m3/uebergabe-1112 | 469db7ac5c | 7 minutes ago | 16/3 | PASSATION : partie auto régénérée 09:36Z |
+| m3/css-balayage-1111 | fe1344c3b4 | 12 minutes ago | 60/438 | chef-css : rectification — la famille 7 n'était pas un faux positif ; seule la famille  |
+| m3/audit-admin-1111 | 34c1b21510 | 27 minutes ago | 26/138 | m3-audit-admin: remasquage final de ma.json et gf.json (fichiers commites d'autres branche |
+| m3/css-postfach-sombre-1112 | fee73911f7 | 40 minutes ago | 5/3 | css-postfach-sombre : lecteur statique (aucune couleur en ligne hors variable de theme, ch |
+| m3/has-invalidation-1111 | 4cb092d46b | 41 minutes ago | 19/2 | has-invalidation : useWurzelMarke sans useCallback (init paresseuse useState) — levée ( |
+| m3/css-navfaden-1112 | f14222bbc0 | 42 minutes ago | 8/3 | W8-navfaden : RAPPORT — section 12, reprise par audit-dispo |
+| m3/h-css-postfach-1112 | bb1434959b | 53 minutes ago | 3/3 | h-css-postfach : ecart au concept tranche par chef-css — le libelle « Postfach » bascu |
+| m3/t34-1112 | b29f0999cc | 60 minutes ago | 6/6 | T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine) |
+| m3/t45-1112 | d39ff0aa8f | 60 minutes ago | 5/6 | T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un |
+| m3/t33-1112 | 96f8797043 | 72 minutes ago | 4/3 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
+| m3/t46-1112 | a56d1a588f | 73 minutes ago | 4/3 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
+| m3/audit-dispo-1111 | 19917a1a6e | 81 minutes ago | 19/138 | audit-dispo : correction — rm -rf dist passe finalement, et dist revient en cours de ses |
+| m3/audit-ma-1111 | a608311bd3 | 87 minutes ago | 14/138 | m3-audit-ma : masquage refondu @2bdbb4f645 rejoue sans navigateur — porte-deux-regimes 1 |
 | m3/t27-1112 | 80b2064f98 | 2 hours ago | 7/3 | T27 : POINT D'ARRET — tete a jour, fichiers pris |
 | m3/audit-gf-1111 | 19cfa7d3f5 | 2 hours ago | 11/138 | M3.audit-gf : passe complete refaite avec la sonde corrigee — 2920/2920 cases, 0 erreur, |
 | m3/css-fuhrpark-kw-1111 | cb223dcf32 | 2 hours ago | 7/3 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-fuhrpark-kw-1111 |
@@ -112,68 +112,6 @@ Brief des fenêtres T : docs/m3-perf-mesure-1111/outils/bloc-fenetres-T.md, plus
 
 ### Intérim (après les lignes T)
 
-### m3/css-glocke-1112 — RAPPORT-m3-css-glocke-1112.md
-## POINT D'ARRÊT (12.11, 09:31Z) — EN COURS, banc rouge voulu
-
-**Branche** `m3/css-glocke-1112`, partie de `@ed6b4c7ad0`. Arbre gardé `@6dfaaf9adb`.
-
-**Où j'en suis.** La feuille `src/modules/notifications/components/glockeCibles.css` ne porte **que son
-marqueur** : c'est l'état ROUGE de référence, voulu, pas un oubli. Le banc
-`src/__tests__/css-glocke-1112/glocke-cibles-browser.test.js` tourne sous `lanceur-sur.sh`, par vitest,
-liste d'un seul fichier, `rm -rf dist` + `test ! -e dist` dans la même commande, `tentatives sortantes : 0`.
-
-**Deux défauts, pas un.**
-1. `bestaetigen.prim` en **sombre : 1,08:1** (contre 7,3:1 en clair) — c'est le wagon. Cause établie :
-   `[data-theme=dark] .nc-akt` (styles.js:2577) écrase le fond `var(--hd-verlauf-prim)` de la ligne 2546,
-   et 2579 garde le texte `#221A08`. Texte sombre sur fond sombre.
-   `ablehnen` **ne partage pas** la règle (6,67:1 en sombre) : rien à corriger de ce côté.
-   `bestaetigen` sans `.prim` : 8,63:1. `nav.prim` en sombre : 15,99:1.
-2. `glocke.aktion-nav` **2,54:1** en clair, à cause de `.nc-item.erledigt{opacity:.55}` (styles.js:6737),
-   bouton **actif** (`inactif=false`). Hors périmètre et **non corrigeable depuis une feuille scopée** :
-   voir la section 5. **En attente du jeton du chef.**
-
-**Prochaine étape, dans cet ordre.** (a) écrire dans `glockeCibles.css` la seule règle du wagon —
-`[data-theme=dark] .nc-akt-bestaetigen.prim{background:var(--hd-verlauf-prim)}`, spécificité 0,3,0 contre
-0,2,0, donc elle gagne sans `!important` ; `--hd-verlauf-prim` n'est défini qu'une fois, sur `:root`
-(ligne 81), jamais redéfini en sombre, donc le sombre retrouve exactement les couleurs du clair ;
-(b) prouver le ROUGE par **retrait** de cette règle, puis le VERT ; (c) lecteurs non-navigateur en liste
-explicite de fichiers ; (d) `npm run build` code 0 + comptage des avoirs nus ; (e) eslint sur les fichiers
-touchés ; (f) RENDU au chef par send_message **et** sur le bus.
-
-**Défaut connu de mon propre banc, à corriger avant (b).** La « cible construite » est ajoutée dans
-`modele.parentElement`, qui peut être une notification `erledigt` estompée à 0,55 : la cible construite
-hériterait alors d'un estompage qui n'a rien à voir avec ce qu'elle mesure. Je choisis désormais le modèle
-parmi les boutons d'action **dont l'opacité cumulée vaut 1**, et je le dis dans le relevé.
-
-## 1. Le défaut de TAILLE n'est pas reproduit sur cette base
-
-`gf.json` relevait 22 px. Mesuré sur `@ed6b4c7ad0`, boîte **brute**, aucune zone `::after` n'intervenant :
-
-| | ≤ 1180 px (doigt) | 1280 et 1920 px |
-|---|---|---|
-| `glocke.aktion-nav` / `-snooze` / `-snooze-24` | **44 px** | **26,1 px** |
-
-26,1 px est au-dessus du plancher souris de 24 px (WCAG 2.5.8) ; 44 px est la cible du doigt. **Aucun défaut
-de taille.** Et ce n'est pas un correctif intervenu depuis : `git log -L 2542,2542:src/styles.js` montre que
-`.nc-akt` n'a pas bougé depuis l'audit — `padding:6px 11px`, `font-size:var(--fs-xs)`, `line-height:1.1`,
-ce qui donne exactement les 26,1 px mesurés.
-
-**Non reproduit sur `ed6b4c7ad0` : 26,1 px mesurés, `.nc-akt` inchangée depuis l'audit (`git log -L`) ;
-cause de l'écart inconnue.** La sonde de gf n'est plus disponible pour trancher ; le chef a demandé de ne
-pas chasser ce chiffre.
-
-## 2. `bestaetigen` est inatteignable en démonstration
-
-Vérifié sur **4 profils × 4 onglets** (Heute / Woche / Monat / Alle) : seuls `nav`, `snooze` et `snooze-24`
-sont rendus. `logic.js:398` l'explique — `bestaetigen` n'apparaît que sur une notification **kritisch non
-accusée**, et le jeu de démonstration n'en contient aucune.
-
-D'où la **cible construite**, acceptée par le chef : un bouton d'action existant est cloné dans le panneau
-vivant, on lui donne les classes du bouton manquant, on lit la couleur calculée, on le retire. Ce n'est pas
-une mesure d'écran et le banc ne la présente jamais comme telle — elle est nommée `construit:` partout.
-C'est une mesure de la **cascade de la feuille**, là où elle s'appliquerait, et c'est exactement ce que le
-wagon corrige.
-
 ### m3/css-contraste-1112 — RAPPORT-m3-css-contraste-1112.md
 ## POINT D'ARRÊT (lot terminé, banc vert)
 
@@ -234,6 +172,130 @@ Les trois porteurs corrigés sont `KpiKachel.jsx`, `RechnungAbgleich.jsx` et
 palette claire. La feuille de la refonte dit pourtant déjà
 `.kpi .kv{color:var(--tinte)}` — c'est le style en ligne qui l'empêchait de
 s'appliquer. La teinte n'est pas perdue : elle reste sur la barre `.ka`, à côté.
+
+### m3/css-chat-cls-1112 — RAPPORT-m3-css-chat-cls-1112.md
+qui porte ce classement au POINT D'ARRÊT ; **`ma.json` n'est pas touché** — un fichier de mesure se
+lit tel qu'il a été mesuré.
+
+## 1. Ce que dit l'audit
+
+`ma.json` (profil Mitarbeiter, base `4962005cec + PATCH-App.jsx`) donne sur cette modale :
+
+| largeur | thème | CLS |
+|---|---|---|
+| 320 | dunkel | 0,216 |
+| 412 | dunkel | 0,221 |
+| les 18 autres cases | — | aucun CLS |
+
+Le motif est déjà suspect : **2 cases sur 20**, et pas deux largeurs voisines. 360 et 390 sont dans
+le même contexte tactile, le même thème, et ne montrent rien. Un décalage de mise en page qui
+dépend du thème ne saute pas une largeur sur deux.
+
+## 2. Ce que j'ai mesuré moi-même
+
+Le chef a prévenu : « pour le CLS, mesure toi-même et ne te fie pas au chiffre d'audit seul ».
+Instrument : `PerformanceObserver` sur `layout-shift`, avec `sources[]` — nœud, rectangle avant,
+rectangle après. Sous `lanceur-sur.sh`, vitest, liste d'un fichier, `rm -rf dist && test ! -e dist`,
+**tentatives sortantes : 0** aux deux lancements.
+
+| arbre | thèmes | largeurs | résultat |
+|---|---|---|---|
+| `@ed6b4c7ad0` (base du wagon) | hell + dunkel | 320, 360, 412, 1280 | **CLS 0 · 0 secousse** |
+| `@14d830855b` (base d'audit admin), boucle du pilote à l'identique | hell + dunkel | 320…1180, les 7 | **CLS 0 · 0 secousse** |
+
+L'ouvreur a été trouvé à chaque fois (`ouvreur trouvé=true`) : la feuille s'ouvrait bien.
+J'ai mesuré séparément **l'ouverture à fenêtre fixe** — le CLS que voit la personne — et **ce qui
+suit un redimensionnement**, parce que la sonde remet son compteur à zéro juste avant de changer de
+largeur et peut compter la secousse du redimensionnement comme si elle venait de la page. Les deux
+donnent zéro.
+
+## 3. Ce que je ne peux PAS faire, et pourquoi
+
+**La base d'audit de `ma` n'existe plus.** `4962005cec` n'est pas dans le dépôt : comme la mienne,
+c'était une fusion montée localement dans la fenêtre d'audit, et cette fenêtre est fermée. Je ne
+peux donc pas rejouer leur mesure à l'identique. Je dis ce que j'ai mesuré sur deux arbres
+atteignables, pas ce qui s'est passé sur le leur.
+
+## 4. La piste de l'image non dimensionnée, examinée et ÉCARTÉE
+
+`src/modules/maTeamB1/TeamChats.jsx:72` rend `<img className="mx-cav-bild" …>` **sans attribut de
+taille** — la cause classique d'un CLS. Mais elle ne tient pas ici :
+
+```
+.mx-cav       width:44px; height:44px; flex:none; display:grid; place-items:center
+.mx-cav-bild  (aucune règle)
+```
+
+Le conteneur est à **taille fixe**. Une image qui arrive tard y déborde, elle ne pousse pas ses
+voisins : la piste donne un défaut **visuel**, pas un décalage de mise en page. Je ne l'annonce
+donc pas comme la cause. (Elle reste à signaler pour elle-même, hors de ce wagon.)
+
+## 5. Ce que j'ai proposé, et ce que le chef a tranché
+
+Je ne pose pas de correctif. Le banc exigé demande un **ROUGE prouvé par retrait du correctif** :
+sans décalage reproductible, il n'y a pas de rouge à prouver, et un correctif invérifiable est pire
+
+### m3/css-glocke-1112 — RAPPORT-m3-css-glocke-1112.md
+## POINT D'ARRÊT (12.11, 09:38Z) — WAGON FINI, et un défaut OUVERT qui ne m'appartient pas
+
+**Branche** `m3/css-glocke-1112`, partie de `@ed6b4c7ad0`, arbre gardé `@6dfaaf9adb`.
+
+**Le wagon est fait.** Une règle, dans une feuille scopée, aucune ligne de `styles.js` :
+
+```css
+[data-theme="dark"] .nc-akt-bestaetigen.prim { background: var(--hd-verlauf-prim); }
+```
+
+`bestaetigen.prim` en sombre : **1,08:1 → 7,3:1**, c'est-à-dire exactement la valeur du clair,
+puisque `--hd-verlauf-prim` n'est défini qu'une fois (`styles.js:81`) et jamais redéfini en sombre.
+Spécificité 0,3,0 contre les 0,2,0 de `styles.js:2577` : elle gagne **sans `!important`**.
+
+**Rouge prouvé par retrait, pas raconté.** Règle retirée → `cible construite · dunkel` tombe, et
+elle seule (`1,08:1 (rgb(34,26,8) sur rgb(27,34,45))`, 09:34–09:35Z, `tentatives sortantes : 0`).
+Règle remise → **7 essais verts sur 8** (09:33–09:34Z, `tentatives sortantes : 0`). Le 8ᵉ est le
+rouge assumé décrit plus bas.
+
+**Un essai reste ROUGE, exprès, et son nom le dit** :
+`hors périmètre du wagon — aucun bouton ACTIF estompé sous le seuil (styles.js:6737, en attente du jeton)`.
+Je n'ai pas voulu d'un vert obtenu en détournant le regard : le défaut n° 2 (section 5) est réel,
+il n'est pas corrigeable depuis une feuille scopée, et sa correction est une ligne de `styles.js`.
+Le tri entre les deux listes est **mécanique** — estompé par un ancêtre, ou pas — et l'essai dédié
+compare l'ensemble et l'affiche en entier, donc un défaut d'opacité **nouveau** ne peut pas se
+cacher derrière celui-là.
+
+**Ce qui a tourné, et ce que ça a donné**
+
+| vérification | comment | résultat |
+| --- | --- | --- |
+| banc navigateur, correctif en place | vitest, liste d'un seul fichier, `lanceur-sur.sh`, `rm -rf dist` + `test ! -e dist` dans la même commande | 7 verts / 8, `tentatives sortantes : 0` |
+| banc navigateur, correctif retiré | idem | `cible construite · dunkel` rouge, et elle seule |
+| lecteurs non-navigateur | **liste explicite de 41 fichiers**, jamais un filtre par sous-chaîne, chacun vérifié présent et non-`*-browser` | **41/41, 714 essais**, `tentatives sortantes : 0` |
+| `npm run build` | — | **code 0**, **135 avoirs nus** (le compte de référence), 123 chunks JS |
+| aucun chunk de plus | vérifié **en lisant le bundle**, pas seulement en comptant | la règle et le marqueur sont dans `dist/assets/App-*.css`, l'avoir qui existait déjà |
+| eslint | sur les fichiers touchés | **0 erreur** (le `.css` est « ignoré, aucune configuration » — eslint ne lit pas le CSS ici ; dit, pas masqué) |
+
+**Un piège de `git push`, pour qui reprendra.** La branche locale s'appelle `m3-glocke-local` et la
+distante `m3/css-glocke-1112` : un `git push` nu **échoue en silence** (git se plaint du nom qui ne
+correspond pas et ne pousse rien). Il faut la forme explicite :
+`git push origin m3-glocke-local:m3/css-glocke-1112`. Je m'y suis laissé prendre une fois.
+
+**Ce qui reste, et ce n'est pas à moi de le prendre** : le défaut n° 2, en attente du jeton `styles.js`.
+
+## 1. Le défaut de TAILLE n'est pas reproduit sur cette base
+
+`gf.json` relevait 22 px. Mesuré sur `@ed6b4c7ad0`, boîte **brute**, aucune zone `::after` n'intervenant :
+
+| | ≤ 1180 px (doigt) | 1280 et 1920 px |
+|---|---|---|
+| `glocke.aktion-nav` / `-snooze` / `-snooze-24` | **44 px** | **26,1 px** |
+
+26,1 px est au-dessus du plancher souris de 24 px (WCAG 2.5.8) ; 44 px est la cible du doigt. **Aucun défaut
+de taille.** Et ce n'est pas un correctif intervenu depuis : `git log -L 2542,2542:src/styles.js` montre que
+`.nc-akt` n'a pas bougé depuis l'audit — `padding:6px 11px`, `font-size:var(--fs-xs)`, `line-height:1.1`,
+ce qui donne exactement les 26,1 px mesurés.
+
+**Non reproduit sur `ed6b4c7ad0` : 26,1 px mesurés, `.nc-akt` inchangée depuis l'audit (`git log -L`) ;
+cause de l'écart inconnue.** La sonde de gf n'est plus disponible pour trancher ; le chef a demandé de ne
 
 ### m3/css-balayage-1111 — RAPPORT-m3-css-balayage-1111.md
 ## POINT D'ARRÊT (08:06Z, 12.11) — complément
