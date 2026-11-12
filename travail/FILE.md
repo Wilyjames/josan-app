@@ -35,17 +35,17 @@
 | T30 | M3 | normale | PRIS par M3.chef-perf @07:33Z | — | concepts/T30.md — Plan MA vide : « Erneut laden » |
 | T31 | M3 | normale | PRIS par M3.chef-css @07:33Z (démarre au RENDU audit ~07:45Z) | — | concepts/T31.md — Accessibilité : étiquettes, fenêtres, clavier |
 | T32 | M3 | basse | PRIS par M3.chef-css @07:33Z (démarre au RENDU audit ~07:45Z) | — | concepts/T32.md — Écrans vides et en-têtes harmonisés |
-| T33 | M3 | normale | LIBRE | — | concepts/T33.md — Tutoriel des profils bureau |
-| T34 | M3 | normale | LIBRE | — | concepts/T34.md — Tableau de bord métier : Lohn, Verwaltung, LN, Material |
-| T35 | M3 | basse | LIBRE | — | concepts/T35.md — QM : PDF de l'Audit-Mappe ; Datencenter : rapport partagé |
+| T33 | M3 | normale | PRIS par M3.t33-46 @07:35Z | — | concepts/T33.md — Tutoriel des profils bureau |
+| T34 | M3 | normale | PRIS par M3.t34-45 @07:35Z | — | concepts/T34.md — Tableau de bord métier : Lohn, Verwaltung, LN, Material |
+| T35 | M3 | basse | PRIS par M3.t39-35 @07:35Z | — | concepts/T35.md — QM : PDF de l'Audit-Mappe ; Datencenter : rapport partagé |
 | T36 | A.chef-uniques | normale | PRIS par A.chef-uniques (fenêtre A.u-app1) @07:35Z | — | concepts/T36.md — Sortir les gros écrans d'App.jsx |
 | T37 | A.chef-lib | haute | LIBRE | — | concepts/T37.md — Temps de travail (ArbZG) bloquant à l'écriture du plan |
 | T38 | M2 | basse | LIBRE | — | concepts/T38.md — Exigences Deutsche Bahn (après les lots de sécurité) |
-| T39 | M3 | normale | LIBRE | — | concepts/T39.md — Boîte commune par domaine (Postfach pro Profil) |
+| T39 | M3 | normale | PRIS par M3.t39-35 @07:35Z | — | concepts/T39.md — Boîte commune par domaine (Postfach pro Profil) |
 | T40 | A.chef-lib | normale | LIBRE | — | concepts/T40.md — Alerte carburant par le serveur |
 | T41 | A.chef-lib | normale | LIBRE | — | concepts/T41.md — LN signé : signataire identifié par son compte |
 | T42 | M1 | normale | LIBRE | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
 | T43 | A.chef-lib | haute | LIBRE | — | concepts/T43.md — Recherche globale : Anträge selon les droits |
 | T44 | A.chef-lib | normale | LIBRE | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens |
-| T45 | M3 | basse | LIBRE | — | concepts/T45.md — Écran des indicateurs « entreprise vivante » et des responsabilités |
-| T46 | M3 | basse | LIBRE | — | concepts/T46.md — Tutoriel intégré, phase 2 (après le 16.12) |
+| T45 | M3 | basse | PRIS par M3.t34-45 @07:35Z | — | concepts/T45.md — Écran des indicateurs « entreprise vivante » et des responsabilités |
+| T46 | M3 | basse | PRIS par M3.t33-46 @07:35Z | — | concepts/T46.md — Tutoriel intégré, phase 2 (après le 16.12) |
