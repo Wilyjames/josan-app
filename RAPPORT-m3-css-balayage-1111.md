@@ -19,7 +19,45 @@
 | W5-cibles | menu latéral + tête (App.jsx/styles.js) | — | 112 | plus tard (jeton A) |
 | exclu | kf-lt-* (hotfix A), material/kraftstoff (M1.zero-responsive) | 9 | 8 | constat au porteur |
 
-## POINT D'ARRÊT (06:56Z, 12.11)
+## POINT D'ARRÊT (07:55Z, 12.11) — PASSATION À M2 (M3 …exzu)
+
+### Fait
+- Outils d'audit communs, branche m3/css-balayage-1111 @HEAD (scripts/m3-css/) :
+  - instrument.test.js = SEUL lanceur navigateur (A …1mqz : garde @6dfaaf9adb vérifiée, env sans adresse réelle, preuve écrite dans M3_PREUVE) ; sonde/foto/explore refusent node ;
+  - lanceur-sur.sh + proxy-piege.mjs (copie du lanceur-piège de M2) ; abri.mjs : clés bidon, monde « produktion » sans bandeau, M3_MID pour le harnais MA ;
+  - sonde --onglets : barres à deux niveaux (data-gruppe masqués) + bandes de Reiter sans role=tab (@5ddac4a119) ; tuiles ModulBereiche NON prises (@f02eb63744) ;
+  - audit-json : porteur et var définies hors src/__tests__/, src/diagnose/, *.md, *.test.jsx (@f6df498425) ;
+  - portes des noms : noms.mjs/masquer.mjs/porte.mjs (+ --texte) d'audit-admin, porte-deux-regimes.mjs d'audit-dispo, motif téléphone corrigé (@0dd94b1f69).
+- Train 34 : les 5 wagons fondus par MERGE sur la 33a @bcf6e6d236, verts, 135 assets, poussés et annoncés à A.chef-train (bus …57bo, …1qds, …vs4f) :
+  W4b m3/css-divers-2-1111 @09576e46d4 · W7 m3/css-cibles-app-1111 @be39682bd9 · W5c m3/css-cibles-2-1111 @2027940db2 (Smart + Josan Assistant retirés, à M2) · css-styles m3/css-styles-1111 @562023a7cc · W6 m3/css-fuhrpark-kw-1111 @2c883a5e2e (feuille Datencenter sans chunk).
+- Audit : buero VALIDÉ @1f02569b85 (1418/1420, 2 erreurs nommées, 0 manquante, portes code 0).
+
+### En cours (fenêtres d'audit, toutes sous vitest, outils @f6df498425 ou plus récent)
+- M3.audit-dispo session_01XpNVG3oHRvhhRYxYYyAvJf — passe complète neuve @f6df498425 (assistent›/plan› manquaient).
+- M3.audit-gf session_01XpNVG7DUoA2Qyx5qs3V2Gp — RENDU @82c348bd9d NON valide : ln›/assistent›/plan› absents, 42 fuel souris ; passe complète @f6df498425 demandée.
+- M3.audit-admin session_01XpNVG4Kw9vTh2umj3e4AYD — passe complète @5ddac4a119 (07:21Z) ; ensuite refonte commune de la porte (nom du produit hors liste, vocabulaire de l'app exempté dans les sélecteurs des deux côtés, texte entier masqué, diff dispo 62e4950180).
+- M3.audit-ma session_01XpNVG2qi1HzqzuBQLeo2f6 — remesure complète sous vitest (320 cases) avec M3_MID.
+- M3.audit-buero session_01XpNVG5xW89QwLmY3SKASsd — validée, à l'arrêt, garde pour une ligne (wagon ou T31/T32).
+Commande type (racine d'un arbre gardé, après rm -rf "${R:?}/dist") :
+  PIEGE_LOG=… scripts/m3-css/lanceur-sur.sh env [M3_MID=…] M3_PREUVE=… M3_INSTRUMENT=scripts/m3-css/sonde.mjs M3_ARGS='["--profils","<p>","--themes","hell,dunkel","--onglets","--parallel","3","--out","…jsonl"]' npx vitest run --project baenke scripts/m3-css/instrument.test.js
+
+### Prochaine étape
+1. Valider chaque RENDU : preuve (GARDE-OK, env, clés bidon, « monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau », WebSocket 0), « tentatives sortantes : 0 », commande exacte, `node scripts/m3-css/porte.mjs <json> .` et `--texte` lus à la main (faux positifs connus : nom du produit, mots courants du métier, gares — liste dans le bus …7dwq), couverture 0 manquante et vues ln›/assistent›/plan› présentes si le profil les a.
+2. Au 5e valide : couverture chiffrée à M3 (+ A) — le propriétaire l'attend.
+3. Wagons de correction (modules d'abord, 0 chunk CSS, pas de :has, styles.js/App.jsx en FAUTE) : 1er = fil d'Ariane NavFaden.jsx (nav-faden-teil/stern/link 17,8 px de haut, ~1660 cases gf) ; fsearch-bar input 34 px ; kf-lt warn-gross linkbtn (min-height manquant) ; glocke.aktion-bestaetigen 1,08:1 en sombre (MA).
+4. Puis T31 (accessibilité) et T32 (écrans vides) : branches m3/t31-1112, m3/t32-1112 depuis @bcf6e6d236 (M3 …4mu4).
+
+### Bancs
+Wagons 34 : 824/824 · 943/943 · 1188/1188 · 1107/1107 · 1719/1719, VITEST code 0, BUILD code 0, assets 135 chacun. Aucun rouge connu.
+
+### Ouvert chez A
+- Noms dans des commits déjà poussés (…nbq8, correction …7dwq) : buero 0f91564ff6/3f07d7b023/d4b37bd5aa, admin b9958696ac/acf9e89aa2/a422a7a001, gf 616cdee410/ab4402ef79, balayage 4071963cb4/a1d194224d — décision à A, rien réécrit.
+- src/lib/dates.js:332 : nom dans un commentaire (…duh0).
+- dist/ du hook : rm refusé par la garde locale dans 2 fenêtres (…f1vb).
+- Verdicts des 5 wagons au montage du 34 (A.chef-train).
+Envoyé à M2 : …sfz9 (patch Smart/Assistent sorti de W5c), …r874 (--line-soft dans smart/verbunden.css.txt).
+
+## POINT D'ARRÊT précédent (06:56Z, 12.11)
 - 06:50Z PAUSE puis REPRISE des 5 audits : l'abri @b3013eee4d forçait VITE_UMGEBUNG=staging → bandeau « STAGING · TEST » peint (src/main.jsx:37 : faux sticky alpha .88, faux contraste 3,64:1 en clair) et MA_SCHLANK_AN (src/lib/maSchlank.js:41). Corrigé @37c11c1e4b : VITE_UMGEBUNG effacé, weltPruefen exige produktion + 127.0.0.1:9 + aucun bandeau. Essai garde @6dfaaf9adb : 0 requête, 0 WebSocket. Mesures de l'ancien abri jetées.
 - Noms : la sonde colle les textes → masquage en mot entier troué. Règle commune : liste relue dans les sources, sous-chaîne, toutes formes, porte fermée si illisible. m3/audit-buero-1111 : 3 commits poussés portent des noms (SHA dans le bus …3lzd) ; rien réécrit ; décision à A.
 - Attendus : noms.mjs + porte.mjs de M3.audit-admin (outil commun), puis 5 RENDUS → couverture N/N à M3 + A.
