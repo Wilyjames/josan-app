@@ -31,6 +31,7 @@
 22 | 20261112402100_t21_plan_woche_archivieren.sql | a/t21-1112 @bb44c47b56 | OUI (A 08:46Z : ENTRE ; 429970 SORT, doublon) — posé à blanc après les 21 : rc 0, rejeu 0
 23 | 20261112402110_t37_arbzg_streng.sql | a/t37-1112 @146762e693 | OUI (A 08:40Z : au 34 si relue avant le FIGÉ) — remarques avant EIN, voir docs/a-mig-34/RELECTURE-T37-T44.md
 24 | 20261112402130_t44_notify_auto_taeglich.sql | a/t44-1112 @3bf7bc285b | OUI (idem)
+25 | 20261112418401_material_verlust_nachtraeglich.sql | m1/ba-05-mat-verlust-1112 @5f180ef696 | OUI (hotfix du propriétaire ; 13/13 ; posé seul et après FILE-34 : rc 0, rejeu 0 ; aucun croisement)
 #
 # SORTIES : 429970 (A 08:46Z, doublon de 402100) · 418400 (A 08:10Z) · 429880 (propriétaire 06:50Z, …dnr7) · 429310 (déjà en prod 33a).
 # HORS 34 tant que leur porteur n'a pas envoyé un RENDU WAGON à A (A 06:31Z) : 429860, 429900, 429910, 429920, 429930,
