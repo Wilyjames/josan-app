@@ -24,3 +24,12 @@ Aucune classe neuve, aucun :has().
 - .mp du Lohn-Monat (LohnBereich) : non mesuré, interdit à ce wagon.
 
 ## Bancs
+- `src/__tests__/css-cibles-app-1111/cibles-app-browser.test.js` : **ROUGE sur la prod** 8ccb1e3112 (imports retirés : ① flèches zone 34,5 < 43,5 ; ② 132 champs sous 44 px) / **VERT** branche (3/3).
+- diagnose + wortlaut-* + v10.loi + design.klassen-existieren + hotfix-* + modules abschluss/stammdaten : 139 fichiers / 1301 tests, code 0.
+- gate-sweep (ERZEUGEN=1) : 40/40, code 0 (drehbuch régénérés NON pris, remis à la prod).
+- kontrollen.mjs : code 0, 0 faute de schéma.
+- npm run build : code 0 ; `ls dist/assets | wc -l` = 134 (= prod 33, aucun chunk de plus : les deux composants hôtes sont importés statiquement, les règles tombent dans App-*.css / geteilt-*.css). eslint : 0.
+- merge-tree sur train-ecrans-5 : propre ; aussi propre avec m3/css-cibles-modules-1111, m3/css-cibles-1111, m1/ba-04-chantier-1111.
+
+## POINT D'ARRÊT
+Wagon fini et rendu à M3.chef-css. Plus rien à faire sauf INFO « TRAIN n en prod » (merge) ou VERDICT.
