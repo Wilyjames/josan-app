@@ -57,7 +57,11 @@ const FAKE = "https://bank.supabase.co";
 const GZ = new Map();   // M3.perf (11.11) : taille gzip d'un fichier de dist (mise en cache)
 function gzGroesse(p) { if (GZ.has(p)) return GZ.get(p); let n = 0; try { const f = path.join(DIST, p); if (f.startsWith(DIST) && fs.statSync(f).isFile()) n = zlib.gzipSync(fs.readFileSync(f), { level: 9 }).length; } catch { n = 0; } GZ.set(p, n); return n; }
 
-if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
+// M3 (12.11, règle durcie A …dw0m / M3) : « local seulement (vite) ; on ne sert jamais un build ».
+// --vite-dev : AUCUN build, AUCUN dist servi — un serveur vite de DÉVELOPPEMENT (vite.config.js, plugin bancOhneProd)
+// sur 127.0.0.1, adresses Supabase bidon posées AVANT son démarrage. Chiffres RELATIFS (modules non groupés), pas absolus.
+const VITE_DEV = flag("vite-dev");
+if (!VITE_DEV && (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html")))) {
   console.error("vite build → " + DIST);
   execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
     env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$|^MODE$/.test(k))), NODE_ENV: "production",   // 12.11 : sous vitest (lanceur sondes-garde), le build ne doit pas hériter de NODE_ENV=test (280 assets > MAX_ASSETS, constat M2 p021) — la borne ne bouge pas
@@ -67,11 +71,22 @@ if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
 }
 
 // M3 (12.11) : garde — aucun hôte Supabase réel dans le build servi (sinon on s'arrête, sans afficher l'hôte).
-{ const echt = fs.readdirSync(path.join(DIST, "assets")).filter((f) => f.endsWith(".js")).some((f) => /https:\/\/(?!bank\.)[a-z0-9]+\.supabase\.co/.test(fs.readFileSync(path.join(DIST, "assets", f), "utf8")));
+if (!VITE_DEV) { const echt = fs.readdirSync(path.join(DIST, "assets")).filter((f) => f.endsWith(".js")).some((f) => /https:\/\/(?!bank\.)[a-z0-9]+\.supabase\.co/.test(fs.readFileSync(path.join(DIST, "assets", f), "utf8")));
   if (echt) { console.error("bank : le build porte un hôte Supabase réel — refait avec --neu-bauen (clés bidon) ; arrêt."); process.exit(2); } }
 // --- statischer Server (SPA) ---
 const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".pdf": "application/pdf", ".wasm": "application/wasm" };
-const server = http.createServer((req, res) => {
+let server, PORT;
+if (VITE_DEV) {
+  Object.assign(process.env, { VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank",
+    VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bidon", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_ANON_KEY: "bidon" });
+  const { createServer } = await import("vite");
+  server = await createServer({ root: process.cwd(), configFile: path.join(process.cwd(), "vite.config.js"), logLevel: "error",
+    server: { host: "127.0.0.1", port: 0, hmr: false, allowedHosts: ["bank.staging.localhost"] } });
+  await server.listen();
+  PORT = server.httpServer.address().port;
+  console.error("bank : vite DEV sur 127.0.0.1:" + PORT + " (aucun build servi ; chiffres relatifs)");
+} else {
+  server = http.createServer((req, res) => {
   const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
   let f = path.join(DIST, p);
   if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
@@ -79,7 +94,8 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(f).pipe(res);
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
-const PORT = server.address().port;
+  PORT = server.address().port;
+}
 const APP = `http://bank.staging.localhost:${PORT}/`;
 
 const groessen = arg("groessen") ? JSON.parse(fs.readFileSync(arg("groessen"), "utf8")) : {};
