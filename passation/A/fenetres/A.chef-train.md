@@ -122,7 +122,7 @@
 - Bancs navigateur CACHÉS derrière un helper (_welt.mjs, welt-bank.js, harnisch.mjs, _chromium.js, tank-buehne.mjs, banc-postfach.mjs, team-captures.mjs, audio-browser-bank.mjs, _welt057.mjs, p057-_welt.mjs) : filtrer de façon TRANSITIVE, 177 bancs dans l'arbre du 34.
 - dist/ réel rebâti à chaque reprise (11:01Z encore) : vérifier à chaque battement.
 - dist/ RÉEL (vraies URL Supabase) dans les conteneurs ouverts avant le 34 : trouvé chez t34 (11.11) et chez moi (06.11), supprimé. Vérifier : grep -rhoE 'https://[a-z]+\.supabase\.co' dist.
-- Le lanceur-piège de M2 (scripts/profils-1111) n'est PAS dans l'arbre du 34 ; il vit dans m2/chef-profils-2-1111 @dbe02f51c0. Proposé pour le 35.
+- Le lanceur-piège de M2 (scripts/profils-1111) n'est PAS dans l'arbre du 34 ; il vit dans m2/chef-profils-2-1112 @891f42b968 (contenu identique à la -1111, jamais prise). Proposé pour le 35.
 - M2 est coordinateur en chef depuis 10:12Z (ordre du propriétaire) et lit la boîte d'A.
 - La liste du 34 est CLOSE : tout nouveau wagon va au 35.
 - Les bancs figent des numéros de ligne (lv-lose-cockpit, ANKER-LECTEUR-KONTROLLE-TABLE, drehbuch kontrolle). Refabriquer par INSTRUMENT (kontrollen.mjs, liens.mjs, wortlaut-abdeckung.mjs, echtzeit-karte.mjs, leser-anker-poser.mjs ; gate-sweep par ERZEUGEN=1 npx vitest run src/__tests__/gate-sweep.test.js), jamais à la main.
