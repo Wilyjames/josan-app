@@ -1,0 +1,82 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "einsatzleiter",
+   "ev": {
+    "bootAn": 1319,
+    "bootAus": 2703,
+    "txt": "JOSAN | COCKPIT | Suchen … | Ctrl K | Tutorial | Assistenz | Koordination | Controlling | Disposition | Material | Kommu",
+    "menue": 2703,
+    "ruhe": 4274
+   },
+   "menue_ms": 2703,
+   "req_bis_menue": 16,
+   "kb_bis_menue": 372,
+   "statik_kb_gz_bis_menue": 0,
+   "statik_n_bis_menue": 140,
+   "req_bis_ruhe": 36,
+   "kb_bis_ruhe": 387,
+   "db_ms": 597,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "172-421 POST token",
+    "845-1106 rechte_katalog",
+    "862-1150 role_permissions 60KB",
+    "870-1151 role_permissions 50KB",
+    "930-1184 profiles",
+    "1330-1586 (app:demoglobal,plan:index)",
+    "1337-1590 plan_wochen",
+    "1340-1591 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1601-1932 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 80KB",
+    "1631-1973 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1677-1932 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1680-2221 POST rpc/plan_wochen_lesen 70KB",
+    "1942-2210 POST rpc/app_state_eigen_viele_lesen[state:antraege+state:conf2+state:dispoprofiles]",
+    "1959-2221 POST rpc/app_state_eigen_viele_lesen[app:stammdaten]",
+    "2216-2470 (state:antraege,state:dispoprofiles)",
+    "2239-2492 (app:stammdaten)"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:lohnauto (introuvable ; menu : Tutorial | SMART› | ▾ | Assistenz | Josan-Assistent | KOORDINATION› | ▾ | Koordination | STEUERUNG› | ▾ | Cockpit | Controlling | PLANUNG24› | ▾ | Disposition | Wochen-Übersicht | Wochenbilanz | Baustellen-Postfach3 | Datencenter | Notation & Stellungnahme | MATERIAL› | ▾ | Material | Material-QR | KOMMUNIKATION6› | ▾ | Kommunikation | WhatsApp | Bestätigungen4 | Durchführung | Anträge2 | Abwesenheiten | MEINE AUFGABEN› | ▾ | Meine Aufgaben | UNTERKUNFT & FAHRTEN› | ▾ | Unterkunft | Fahrgemeinschaften | FUHRPARK› | ▾ | Fuhrpark | Auto ↔ Mitarbeiter | Übergabe-Protokolle | Fahrzeugpostfach | Führerscheine | ADAC | TÜV & Wartung | Ereignisse | Fahrten je Fahrzeug | VERWALTUNG4› | ▾ | Verwaltung & System | QUALITÄT› | ▾ | Qualitätsmanagement | PROTOKOLL› | ▾ | Protokoll & Archiv | TEAM› | ▾ | Mein Konto | ☑)"
+    ],
+    "ms_klick_bis_letztes": 0,
+    "statik_kb_gz_gesamt": 0,
+    "statik_kb_gz_schirm": 0,
+    "statik_schirm": [],
+    "req_schirm": 0,
+    "kb_schirm": 0,
+    "doppelt": [],
+    "req_liste": [],
+    "knoten": 1071,
+    "titel": "Assistenz",
+    "lt_n": 0,
+    "lt_max": 0,
+    "lt_summe": 0
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 1,
+    "gesamt": 1,
+    "req_gesamt": 38,
+    "schluessel": 2
+   }
+  }
+ ]
+}
