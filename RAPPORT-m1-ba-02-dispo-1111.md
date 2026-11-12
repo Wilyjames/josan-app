@@ -241,3 +241,4 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
 - RENDU : A.chef-train …d3wn, A.mig …4aqb (relecture demandée).
 - 12:05Z (M1) : A.mig OUI sur 418430 v2 (md5 7a6c55ea…, @95ccb58dee), R2 levée. conf2 FINI de mon côté ; la migration n'est plus touchée. Le rouge c-eventlog ⑤ vient de l'acte de registre du train 35 (trg_15z).
 - 12:11Z (M1, règle du propriétaire) : A n'est plus coordinateur. RENDUs et questions : bus --a M2, et M1. A.chef-train, A.mig et A.chef-lib gardent leurs relectures.
+- 12:27Z : RENDU conf2 pour le train 35 → A.chef-train …ahfo, copie M2 …i5s0 (tête @95ccb58dee, md5 7a6c55ea…). ba-02 libre.
