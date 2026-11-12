@@ -296,3 +296,13 @@ Suites : antraege + maDesign2 + zeitbefund + lohn : 521 fichiers / 4630 verts ; 
   2. Les routes sont posées au niveau du contexte : `ctx.route` et `ctx.routeWebSocket`.
   3. Les requêtes coupées vers un hôte étranger sont comptées (`fremd`). Le banc échoue (exit 3) si ce compte n'est pas 0, au départ comme à la fin ; le compte est écrit dans gesten.json.
   Essai : g4 offlinekrank avec SW=1 sur un dist « faux hôte » : exit 0, fremd = 0. Partout ailleurs, SW reste bloqué.
+
+## POINT D'ARRÊT (06:33Z)
+- Branches toutes vertes :
+  - `m1/ba-01-ma-1111` @9114ab7d05 (audit-1111 A3 : fixture de 11 caractères, réécriture déclarée) ;
+  - express 33a @38b434b077 et @fc5d2885ef.
+- dist/ : après chaque reprise, `rm -rf ./dist`, puis rebâti avec `env -u` des 4 variables et le faux hôte. C'est le hook session-start qui rebâtit dist/ avec les variables du conteneur ; signalé à A.
+- À faire au « 33a en prod » :
+  - git merge dans les 3 branches ;
+  - rejeu local du pointer hors ligne : LIB-1 est dans le 33a (l-refus-7, d603bec26d), donc le faux 403 du Verlauf doit avoir disparu ;
+  - rejeu de Ganze Woche, Stunden, Vorschüsse.
