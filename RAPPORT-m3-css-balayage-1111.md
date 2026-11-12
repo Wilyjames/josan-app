@@ -198,3 +198,10 @@ Pièges à transmettre :
 - N peut compter les services de Chromium : lire les hôtes.
 - Chercher une cible dans le contenu de l'écran, pas dans tout le document.
 - Un push nu échoue si la branche locale porte un autre nom : `git push origin <local>:<distante>`.
+
+## POINT D'ARRÊT 09:49Z
+- W11 (admin @3d09ae7d1c) : le sticky-transparent ×2 de chat⧉neue-nachricht (ma, 20/20 cases) est un FAUX POSITIF prouvé (peinture : 200 points, défilement de 300 px).
+  - Limite du critère sticky de la sonde : il compte le textContent d'un hôte plein écran (.ma-c2-fix, alpha 0) et prend le voile (.mx-scrim) pour une bande.
+  - La vraie bande (.mx-sh-h) est opaque, et la sonde a eu raison de ne pas la signaler.
+  - ma.json n'est pas modifié ; cette ligne vaut correction de lecture.
+- .mx-cav-bild : les règles existent dans src/lib/komm12-ma-premium.css:110-111. Mesure en cours. Si elles tiennent, W11 se ferme sans correctif.
