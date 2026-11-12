@@ -1,0 +1,88 @@
+# M3.audit-dispo — EXEMPTION « VOCABULAIRE DE L'APP » DANS LES SÉLECTEURS
+#
+# Pourquoi : un sélecteur n'est pas une phrase. Ses mots sont des classes et des ancres écrites par les
+# développeurs. Quand un mot de la liste des noms est AUSSI un mot de l'app, le masquer dans un sélecteur ne
+# protège personne et détruit la mesure — un sélecteur masqué ne désigne plus rien. Mesuré sur le profil
+# dispo : 3 sélecteurs distincts, 70 défauts sur 6 448.
+#
+# Ce que ça fait : lit les mots de `class`, `className`, `data-anker`, `data-testid`, `data-a` dans src, et
+# exempte ces mots-là UNIQUEMENT dans un sélecteur. Le dedans des « » — le texte réellement peint — reste au
+# régime entier, sans aucune exemption. C'est la règle (b) de ma porte à deux régimes (c606b2fa47).
+#
+# Essayé sur le JSON complet du profil dispo : les 70 défauts gardent leur sélecteur entier, aucun texte
+# mesuré ne perd son masquage.
+#
+# ATTENTION — NE PAS APPLIQUER SEUL. porte.mjs inspecte les sélecteurs avec la même liste : appliqué au seul
+# masquer.mjs, il fait refuser les 70 sélecteurs rendus (essayé, code 1). Le même changement doit être fait
+# des deux côtés. Diff donné pour la refonte commune d'audit-admin, pas pour être appliqué tel quel.
+#
+# Base du diff : scripts/m3-css/masquer.mjs de m3/css-balayage-1111 @ee0b24ae22.
+# --------------------------------------------------------------------------------------------------------
+--- /tmp/claude-0/-home-user-josan-app/c1639f63-573a-5627-8909-1ddeee91b9d4/scratchpad/masquer-avant.mjs	2026-11-12 08:34:24.766148475 +0100
++++ /tmp/claude-0/-home-user-josan-app/c1639f63-573a-5627-8909-1ddeee91b9d4/scratchpad/audit/scripts/m3-css/masquer.mjs	2026-11-12 08:34:24.783606063 +0100
+@@ -9,6 +9,7 @@
+ //  node masquer.mjs <fichier.json>
+ // =============================================================================
+ import fs from "node:fs";
++import { execFileSync } from "node:child_process";
+ import { nomsDe, motifDe } from "./noms.mjs";
+ 
+ const [f, racine = process.cwd()] = process.argv.slice(2);
+@@ -26,13 +27,39 @@
+ const IBAN = /\b[A-Z]{2}\d{2}[\sA-Z0-9]{10,32}\b/g;
+ const GUILLEMETS = /«\s[^»]*\s»/g;                          // « … » posé par audit-json.mjs
+ 
+-let nPaie = 0, nNom = 0;
+-const horsPaie = (s) => {
++// M3.audit-dispo, 12.11 : VOCABULAIRE DE L'APP. Un sélecteur n'est pas une phrase : ses mots sont des classes et
++// des ancres écrites par les développeurs. Quand un mot de la liste des noms est AUSSI un mot de l'app (le nom du
++// produit en est un : une fiche de démonstration le porte dans un champ de nom), le masquer dans un sélecteur ne
++// protège personne et détruit la mesure — un sélecteur masqué ne désigne plus rien. On n'exempte QUE les
++// sélecteurs, jamais les textes mesurés : le dedans des « » reste masqué sans exception.
++const vocabulaireApp = (r) => {
++  const s = new Set();
++  let brut = "";
++  try { brut = execFileSync("git", ["-C", r, "grep", "-hoE", '(class|className|data-anker|data-testid|data-a)=("[^"]{1,120}"|\\{`[^`]{1,120}`\\})', "--", "src"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }); }
++  catch { return s; }
++  for (const m of brut.matchAll(/[A-Za-zÄÖÜäöüß][\wÄÖÜäöüß-]{2,}/g)) s.add(m[0].toLowerCase());
++  return s;
++};
++const VOCAB = vocabulaireApp(racine);
++const estMotApp = (t, i, j) => {
++  let a = i, b = j;
++  while (a > 0 && /[\w.-]/.test(t[a - 1])) a--;
++  while (b < t.length && /[\w.-]/.test(t[b])) b++;
++  const jeton = t.slice(a, b).toLowerCase();
++  return VOCAB.has(jeton) || jeton.split(/[.-]/).some((x) => x.length > 2 && VOCAB.has(x));
++};
++
++let nPaie = 0, nNom = 0, nExempt = 0;
++const horsPaie = (s, selecteur = false) => {
+   let r = String(s);
+   const avant = r;
+   // la civilité D'ABORD : sinon « Hr. <nom> » perd le nom et garde un « Hr. » orphelin
+   r = r.replace(CIVILITE, "[masqué]").replace(MAIL, "[masqué]").replace(IBAN, "[masqué]").replace(TEL, "[masqué]");
+-  for (const m of MOTIFS_NOMS) r = r.replace(m, "[masqué]");
++  for (const m of MOTIFS_NOMS) {
++    r = selecteur
++      ? r.replace(m, (x, ...rest) => { const i = rest[rest.length - 2]; if (estMotApp(r, i, i + x.length)) { nExempt++; return x; } return "[masqué]"; })
++      : r.replace(m, "[masqué]");
++  }
+   r = r.replace(/\[masqué\](?:[\s-]*\[masqué\])+/g, "[masqué]");
+   if (r !== avant) nNom++;
+   return r;
+@@ -44,7 +71,7 @@
+   for (const d of c.defauts || []) {
+     for (const k of ["mesure", "selecteur"]) {
+       if (typeof d[k] !== "string") continue;
+-      d[k] = estPaie && k === "mesure" ? horsPaie(paie(d[k])) : horsPaie(d[k]);
++      d[k] = estPaie && k === "mesure" ? horsPaie(paie(d[k])) : horsPaie(d[k], k === "selecteur");
+     }
+   }
+   if (typeof c.erreur === "string") c.erreur = horsPaie(c.erreur);
+@@ -55,4 +82,4 @@
+ if (doc.matrice) doc.matrice.ecrans = (doc.matrice.ecrans || []).map((e) => renomme.get(e) || e);
+ 
+ fs.writeFileSync(f, JSON.stringify(doc, null, 1) + "\n");
+-console.log(`masquage : ${nPaie} mesures de paie, ${nNom} textes avec un nom/contact ; écrans renommés : ${renomme.size} ; ${PERSONNES.length} noms relus dans ${racine}/src/lib`);
++console.log(`masquage : ${nPaie} mesures de paie, ${nNom} textes avec un nom/contact ; ${nExempt} mot(s) de l'app laissés dans un sélecteur ; écrans renommés : ${renomme.size} ; ${PERSONNES.length} noms relus dans ${racine}/src/lib`);
