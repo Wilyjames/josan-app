@@ -1,190 +1,229 @@
 // ============================================================
-//  T51 · W6 (12.11.2026) — LE « NACHTRAG-TRACKER » : PARAMETER ET LV.
-//  Construit d'après docs/NACHTRAG-TRACKER-SPEC.md (§2.1, §2.2, §6) et
-//  docs/T51-TABLEUR-VERS-APP.md (§W6, écarts E5, E12, E13, E15).
+//  T51 · W2 — LE CALCUL du Nachtrag-Tracker (12.11.2026, M1.ba-14). Pur : ni React, ni stockage, ni horloge
+//  (la date du jour est un PARAMÈTRE). Les écrans de W2 (ba-04) et l'Alarm-Zentrale (ba-13) l'importent.
 //
-//  Tout est derrière read_from["projekte:nachtrag_tracker"] = "an".
-//  AUS (absent ou autre valeur) : rien de ce fichier ne change un calcul
-//  ni un écran existant. Les appelants posent `trackerAn` dans leur contexte.
+//  Le modèle : le tableur remis par le propriétaire, docs/NACHTRAG-TRACKER-SPEC.md, ligne pour ligne :
+//    §3.1 statut d'un LN · §3.2 montants d'un LN · §3.3 positions · §3.4 KPI du Los · §3.5 Cockpit et vue mensuelle ·
+//    §4.1 seuils · §9.3–§9.5, §9.9 les formules. Valeurs de contrôle : docs/T51-BANCS.md (cas B-*).
+//  Décisions : E1 (doublon de Rechnungs-Nr. sur TOUS les Lose du projet), E8 (budget actuel pour tous les mois),
+//  E9 (fenêtre de Projektbeginn à Projektende, au moins jusqu'au mois courant, plafond 36 mois).
+//  Ni Handlung ni Alarm-Zentrale ici (ba-13 : sa propre unité, qui importe ce fichier).
 //
-//  Stockage : des champs FACULTATIFS sur les clés existantes, aucune migration.
-//   · projekt.tracker = { alarm, warn, mwst, ziel, beginn, ende, toleranzEur }
-//     (vide = défaut : 25 / 40 / 19 / 50 %, dates = projekt.zeitraum, 1 €) ;
-//   · los.kurz, los.budgetNetto (vide = LV netto), los.ntManuellNetto, los.farbe ;
-//   · position.mengeNTManuell : la Menge NT saisie DANS L'APP (E5). La colonne
-//     « Menge - NT » de l'import (position.mengeNT) reste à part, telle quelle.
-//  Logique PURE (aucun accès au stockage) ; seul `trackerAn` lit l'interrupteur.
+//  ENTRÉES (formes neutres ; W6 et W3 les remplissent) :
+//    projekt.lose[] = { id, titel, projektNr,
+//      positionen[] : { nr, kurztext, preis, mengeLV, mengeNT }       // mengeNT = la Menge NT MANUELLE du LV (§2.2)
+//      abrufe[]     : { ln, datum, rechnungNr, rechnungBrutto, bezahltAm, mengen: { [nr]: menge } }   // une ligne LN (§2.3)
+//      tracker?     : { budgetNetto, ntManuellEur } }                // Parameter J (écrasable, défaut LV netto) et K (§2.1)
+//    register[] (W3, statuts déjà ramenés au tableur) = { losId, nr, status: "entwurf"|"beantragt"|"genehmigt"|"abgelehnt",
+//                                                         mengeBeantragt, mengeGenehmigt }
+//    param = { alarm, warn, ziel, mwst, beginn, ende }  — défauts 25 % / 40 % / 50 % / 19 % (W6 les fournira).
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
-import { clean, zahlAusDe } from "../../lib/format.js";
 
-export const TRACKER_SCHALTER = "projekte:nachtrag_tracker";
-export const trackerAn = () => schalterAn(TRACKER_SCHALTER);
+export const TRACKER_STANDARD = Object.freeze({ alarm: 0.25, warn: 0.4, ziel: 0.5, mwst: 0.19 });
+/** Jours par mois du tableur (365,25 / 12). */
+export const MOIS = 30.4375;
+/** Tolérance de l'écart Rechnung − LN (strictement plus de 1 €). */
+export const ABWEICHUNG_EUR = 1;
+/** Plafond de la vue mensuelle (E9). Sans Projektende ni date du jour : 13 mois (le tableur). */
+export const MONATE_MAX = 36;
+export const MONATE_TABLEUR = 13;
 
-/** Les valeurs-types du tableur (SPEC §6.1). Alarm = l'actuel LV_REST_SCHWELLE. */
-export const TRACKER_STANDARD = Object.freeze({ alarm: 0.25, warn: 0.40, mwst: 0.19, ziel: 0.50, toleranzEur: 1 });
+export const STATUS = Object.freeze({ LEER: "–", ERSCHOEPFT: "Erschöpft – NT", ALARM: "Alarm – NT beantragen", ACHTUNG: "Achtung", OK: "OK" });
+export const STATUS_KURZ = Object.freeze({ ERSCHOEPFT: "Erschöpft", ALARM: "Alarm", ACHTUNG: "Achtung", OK: "OK" });
+export const LN_STATUS = Object.freeze({ LEER: "", LN_FEHLT: "LN fehlt", DOPPELT: "⚠ Doppelt", RE_FEHLT: "RE fehlt", RE_OFFEN: "RE offen", BEZAHLT: "Bezahlt" });
 
-/** Les quatre teintes du tableur (SPEC §2.1 M18:M21) ; un Los sans choix prend celle de son rang. */
-export const TRACKER_FARBEN = Object.freeze({ blau: "#0157A2", petrol: "#2B7A78", ocker: "#8A6D1D", violett: "#6B4C9A" });
-const FARB_FOLGE = Object.keys(TRACKER_FARBEN);
-export const losFarbe = (los, rang = 0) => TRACKER_FARBEN[los && los.farbe] || TRACKER_FARBEN[FARB_FOLGE[((rang % 4) + 4) % 4]];
+const EPS = 1e-9;
+const num = (x) => { if (x === null || x === undefined || x === "") return 0; const n = typeof x === "number" ? x : Number(String(x).replace(",", ".")); return Number.isFinite(n) ? n : 0; };
+const istZahl = (x) => x !== null && x !== undefined && x !== "" && Number.isFinite(typeof x === "number" ? x : Number(String(x).replace(",", ".")));
+const txt = (x) => String(x ?? "").replace(/\s+/g, " ").trim();
+const schluessel = (x) => txt(x).toLowerCase();
+/** ROUNDUP(x, 0) du tableur pour x ≥ 0, sans l'erreur des flottants (820,0000000001 ne devient pas 821). */
+const aufrunden = (x) => Math.ceil(x - EPS);
+const abrunden = (x) => Math.floor(x + EPS);
 
-const R2 = (x) => Math.round((+x || 0) * 100) / 100;
-const num = (x) => (Number.isFinite(+x) ? +x : 0);
-const gesetzt = (x) => x != null && x !== "" && Number.isFinite(+x);
-const nrKey = (x) => clean(x).replace(/\.+$/, "");
-
-/** Les paramètres effectifs du projet (SPEC §6.1 ; E15 : dates du projet par défaut). */
-export function trackerParameter(projekt) {
-  const p = projekt || {}, t = p.tracker || {}, z = p.zeitraum || {}, v = p.vertrag || {};
-  const wahl = (k) => (gesetzt(t[k]) ? +t[k] : TRACKER_STANDARD[k]);
-  return {
-    alarm: gesetzt(t.alarm) ? +t.alarm : gesetzt(p.lvSchwelle) ? +p.lvSchwelle : TRACKER_STANDARD.alarm,
-    warn: wahl("warn"), mwst: wahl("mwst"), ziel: wahl("ziel"), toleranzEur: wahl("toleranzEur"),
-    beginn: clean(t.beginn) || clean(z.von) || null, beginnAusProjekt: !clean(t.beginn) && !!clean(z.von),
-    ende: clean(t.ende) || clean(z.bis) || null, endeAusProjekt: !clean(t.ende) && !!clean(z.bis),
-    auftraggeber: clean(v.auftraggeber), vergabeNr: clean(v.vergabeNr), massnahme: clean(v.massnahme),
-  };
+// ---------- dates (ISO « JJJJ-MM-TT », en UTC : aucun fuseau) ----------
+const ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
+/** Une date ISO valide → jours depuis l'époque ; sinon null (« ne contient pas une date »). */
+export function tagNr(iso) {
+  const m = ISO.exec(txt(iso)); if (!m) return null;
+  const t = Date.UTC(+m[1], +m[2] - 1, +m[3]); const d = new Date(t);
+  if (d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null;
+  return Math.round(t / 86400000);
+}
+export const isoVonTag = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
+/** EDATE du tableur : + n mois, le jour ramené à la fin du mois si besoin. */
+export function edate(iso, n) {
+  const m = ISO.exec(txt(iso)); if (!m) return null;
+  const y = +m[1], mo = +m[2] - 1 + n, d = +m[3];
+  const ziel = new Date(Date.UTC(y, mo, 1)); const letzter = new Date(Date.UTC(ziel.getUTCFullYear(), ziel.getUTCMonth() + 1, 0)).getUTCDate();
+  return isoVonTag(Math.round(Date.UTC(ziel.getUTCFullYear(), ziel.getUTCMonth(), Math.min(d, letzter)) / 86400000));
 }
 
-/** Le seuil d'alarme du suivi LV : AN → celui du Tracker ; AUS → la règle d'aujourd'hui (lvSchwelle). */
-export function lvSchwelleVon(projekt, ctx = {}) {
-  if (ctx && ctx.trackerAn && projekt && projekt.tracker && gesetzt(projekt.tracker.alarm)) return +projekt.tracker.alarm;
-  return projekt && projekt.lvSchwelle != null ? projekt.lvSchwelle : ctx && ctx.schwelle;
+/** Les paramètres, avec les défauts. Un seuil absent ou non numérique prend le défaut ; jamais NaN. */
+export function trackerParameter(p = {}) {
+  const z = (k) => (istZahl(p && p[k]) ? num(p[k]) : TRACKER_STANDARD[k]);
+  return { alarm: z("alarm"), warn: z("warn"), ziel: z("ziel"), mwst: z("mwst"), beginn: txt(p && p.beginn) || "", ende: txt(p && p.ende) || "" };
 }
 
-/** « 25 % », « 30 % », « 27,5 % ». */
-export const prozentText = (x) => `${String(Math.round(num(x) * 1000) / 10).replace(".", ",")} %`;
-
-/** E13 : le libellé du seuil. AN → lu du paramètre ; AUS → le texte d'aujourd'hui, mot pour mot. */
-export const schwelleText = (schwelle, an) => (an && gesetzt(schwelle) ? prozentText(schwelle) : "25 %");
-
-/** LV netto d'un Los = Σ Preis × Menge LV, hors NT (SPEC §2.1 H18). */
-export const lvNetto = (los) => R2(((los && los.positionen) || []).reduce((s, p) => s + num(p.preis) * num(p.mengeLV), 0));
-
-/** Σ des montants accordés au Los par le registre (SPEC §2.1 L18 ; Genehmigt ≙ genehmigt et abgerechnet de l'app).
- *  Prix = celui de la position DANS ce Los ; Menge = mengeGenehmigt si posée (W3), sinon la Menge du Nachtrag. */
-export function ntRegisterNetto(los, nachtraege = []) {
-  if (!los) return 0;
-  const preis = new Map(((los.positionen) || []).map((p) => [nrKey(p.nr), num(p.preis)]));
-  let s = 0;
-  (Array.isArray(nachtraege) ? nachtraege : []).forEach((n) => {
-    if (!n || n.ref !== `lv:${los.id}` || !["genehmigt", "abgerechnet"].includes(n.status)) return;
-    (Array.isArray(n.positionen) ? n.positionen : []).forEach((q) => {
-      const m = gesetzt(q && q.mengeGenehmigt) ? +q.mengeGenehmigt : num(q && q.menge);
-      s += (preis.get(nrKey(q && q.nr)) || 0) * m;
-    });
-  });
-  return R2(s);
+/** §4.1 — le statut d'un % Rest (« – » si la base est ≤ 0). `kurz` : les mots du Cockpit. */
+export function statusVon(restAnteil, basis, param, { kurz = false } = {}) {
+  const P = trackerParameter(param); const S = kurz ? STATUS_KURZ : STATUS;
+  if (!(basis > 0)) return kurz ? "" : STATUS.LEER;
+  if (restAnteil <= 0) return S.ERSCHOEPFT;
+  if (restAnteil <= P.alarm + 1e-12) return S.ALARM;
+  if (restAnteil <= P.warn + 1e-12) return S.ACHTUNG;
+  return S.OK;
 }
+const istAlarm = (s) => /alarm|erschöpft/i.test(s);
+const istAchtung = (s) => /achtung/i.test(s);
 
-/** Le budget d'un Los (SPEC §2.1 H…L ; E12). */
-export function losBudget(los, nachtraege = [], param = TRACKER_STANDARD) {
-  const lv = lvNetto(los);
-  const mwst = gesetzt(param && param.mwst) ? +param.mwst : TRACKER_STANDARD.mwst;
-  const ueberschrieben = gesetzt(los && los.budgetNetto);
-  const budgetNetto = ueberschrieben ? R2(los.budgetNetto) : lv;
-  const ntManuellNetto = gesetzt(los && los.ntManuellNetto) ? R2(los.ntManuellNetto) : 0;
-  const ntRegister = ntRegisterNetto(los, nachtraege);
-  // E12 : le tableur laisse seul l'utilisateur avec deux saisies manuelles indépendantes
-  // (la Menge NT dans le LV, le montant dans Parameter K). L'app les compare et le dit.
-  const ntManuellMengenWert = R2(((los && los.positionen) || []).reduce((s, p) => s + num(p.preis) * num(p.mengeNTManuell), 0));
-  return {
-    lvNetto: lv, lvBrutto: R2(lv * (1 + mwst)), budgetNetto, budgetUeberschrieben: ueberschrieben,
-    ntManuellNetto, ntRegisterNetto: ntRegister, gesamtNetto: R2(budgetNetto + ntManuellNetto + ntRegister),
-    ntManuellMengenWert, ntManuellAbweichung: R2(ntManuellMengenWert - ntManuellNetto) !== 0,
-  };
-}
+// ---------- §3.1 / §3.2 : les LN ----------
+const zeileLeer = (a) => !a || (!txt(a.ln) && !txt(a.datum) && !txt(a.rechnungNr) && !istZahl(a.rechnungBrutto) && !txt(a.bezahltAm)
+  && !Object.values(a.mengen || {}).some((v) => v !== null && v !== undefined && v !== ""));
 
-/** Validation des paramètres saisis (en fractions 0…1). null = bon, sinon le refus. */
-export function parameterFehler(t = {}) {
-  const f = (k) => (gesetzt(t[k]) ? +t[k] : null);
-  for (const [k, wort] of [["alarm", "Alarm-Schwelle"], ["warn", "Warn-Schwelle"], ["mwst", "MwSt.-Satz"], ["ziel", "NT-Vorschlag: Ziel-Rest"]]) {
-    const v = f(k); if (v != null && (v < 0 || v > 1)) return `${wort}: zwischen 0 und 100 %`;
+/**
+ * Le statut et les montants de chaque LN de TOUS les Lose (le doublon de Rechnungs-Nr. se cherche sur tout le projet, E1).
+ * Rend Map(losId → [{ index, ln, status, wertBrutto, abweichung, abweichungSignal }]) dans l'ordre de saisie.
+ */
+export function lnStatusProjekt(projekt, param) {
+  const P = trackerParameter(param); const lose = (projekt && Array.isArray(projekt.lose) ? projekt.lose : []).filter(Boolean);
+  const reZahl = new Map();
+  for (const l of lose) for (const a of (l.abrufe || [])) { const k = schluessel(a && a.rechnungNr); if (k) reZahl.set(k, (reZahl.get(k) || 0) + 1); }
+  const out = new Map();
+  for (const l of lose) {
+    const preis = new Map((l.positionen || []).filter(Boolean).map((p) => [txt(p.nr), num(p.preis)]));
+    const lnZahl = new Map();
+    for (const a of (l.abrufe || [])) { const k = schluessel(a && a.ln); if (k) lnZahl.set(k, (lnZahl.get(k) || 0) + 1); }
+    out.set(l.id, (l.abrufe || []).map((a, index) => {
+      let status;
+      if (zeileLeer(a)) status = LN_STATUS.LEER;
+      else if (!txt(a.ln)) status = LN_STATUS.LN_FEHLT;
+      else if ((lnZahl.get(schluessel(a.ln)) || 0) > 1 || (txt(a.rechnungNr) && (reZahl.get(schluessel(a.rechnungNr)) || 0) > 1)) status = LN_STATUS.DOPPELT;
+      else if (!txt(a.rechnungNr) || num(a.rechnungBrutto) <= 0) status = LN_STATUS.RE_FEHLT;
+      else if (tagNr(a.bezahltAm) !== null) status = LN_STATUS.BEZAHLT;
+      else status = LN_STATUS.RE_OFFEN;
+      const netto = status ? Object.entries(a && a.mengen ? a.mengen : {}).reduce((s, [nr, m]) => s + num(m) * (preis.get(txt(nr)) || 0), 0) : 0;
+      const wertBrutto = status ? netto * (1 + P.mwst) : null;
+      const brutto = num(a && a.rechnungBrutto);
+      const abweichung = status && brutto !== 0 ? brutto - wertBrutto : null;
+      return { index, ln: txt(a && a.ln), status, wertBrutto, abweichung, abweichungSignal: abweichung !== null && Math.abs(abweichung) > ABWEICHUNG_EUR + 1e-9,
+        rechnungNr: txt(a && a.rechnungNr), rechnungBrutto: brutto, datum: txt(a && a.datum), bezahltAm: txt(a && a.bezahltAm) };
+    }));
   }
-  const a = f("alarm") ?? TRACKER_STANDARD.alarm, w = f("warn") ?? TRACKER_STANDARD.warn;
-  if (a > w) return "Die Alarm-Schwelle darf nicht über der Warn-Schwelle liegen";
-  if (clean(t.beginn) && clean(t.ende) && clean(t.ende) < clean(t.beginn)) return "Projektende liegt vor Projektbeginn";
-  if (gesetzt(t.toleranzEur) && +t.toleranzEur < 0) return "Toleranz darf nicht negativ sein";
-  return null;
-}
-
-/** Une saisie d'écran (« 25 », « 27,5 », « 25 % ») → fraction 0,25 ; vide → null (= défaut). */
-export function prozentAusEingabe(roh) {
-  const t = clean(roh).replace(/%$/, "").trim();
-  if (!t) return null;
-  const z = zahlAusDe(t);
-  return z == null ? NaN : Math.round(z * 1000) / 100000;
-}
-/** Une saisie d'écran en euros ou en quantité ; vide → null ; illisible → NaN. */
-export function zahlAusEingabe(roh) { const t = clean(roh); if (!t) return null; const z = zahlAusDe(t); return z == null ? NaN : z; }
-
-const LOS_FELDER = ["kurz", "bestellNr", "budgetNetto", "ntManuellNetto", "farbe"];
-/** Le patch des Parameter pour `projekteRepository.aendern` (une fonction du projet relu sous la file). */
-export function parameterPatch({ tracker = {}, vertrag = {}, lose = {} } = {}) {
-  return (p) => {
-    const t = { ...(p.tracker || {}) };
-    for (const k of ["alarm", "warn", "mwst", "ziel", "toleranzEur", "beginn", "ende"]) {
-      if (!(k in tracker)) continue;
-      const v = tracker[k];
-      if (v == null || v === "") delete t[k]; else t[k] = v;
-    }
-    const v = { ...(p.vertrag || {}) };
-    for (const k of ["auftraggeber", "vergabeNr", "massnahme"]) if (k in vertrag) v[k] = clean(vertrag[k]);
-    const neueLose = (p.lose || []).map((l) => {
-      const e = lose[l.id]; if (!e) return l;
-      const n = { ...l };
-      for (const k of LOS_FELDER) {
-        if (!(k in e)) continue;
-        const w = e[k];
-        if (w == null || w === "") delete n[k]; else n[k] = typeof w === "string" ? clean(w) : w;
-      }
-      return n;
-    });
-    return { tracker: t, vertrag: v, lose: neueLose };
-  };
-}
-
-const LV_FELDER = { preis: "preis", mengeLV: "mengeLV", mengeNTManuell: "mengeNTManuell" };
-/** Le patch d'une cellule du LV (Preis, Menge LV, Menge NT manuelle) d'un Los. */
-export function lvZellePatch(losId, nr, feld, wert) {
-  if (!LV_FELDER[feld]) throw new Error("Unbekanntes Feld");
-  if (wert != null && (!Number.isFinite(+wert) || +wert < 0)) throw new Error("Nur Zahlen ≥ 0");
-  return (p) => ({ lose: (p.lose || []).map((l) => (l.id !== losId ? l : { ...l, positionen: (l.positionen || []).map((q) => {
-    if (nrKey(q.nr) !== nrKey(nr)) return q;
-    const n = { ...q };
-    if (wert == null) { if (feld === "mengeNTManuell") delete n[feld]; else n[feld] = 0; } else n[feld] = +wert;
-    return n;
-  }) })) });
-}
-
-/** Ré-import (AN) : l'en-tête du contrat saisi à l'écran n'est écrasé que par une valeur NON VIDE du fichier.
- *  AUS : la règle d'aujourd'hui (le fichier écrase tout). */
-export function vertragZusammenfuehren(alt = {}, neu = {}, an = false) {
-  if (!an) return { ...(alt || {}), ...(neu || {}) };
-  const out = { ...(alt || {}) };
-  for (const [k, v] of Object.entries(neu || {})) if (clean(v)) out[k] = v;
   return out;
 }
 
-/** Les saisies d'écran → { tracker, vertrag, lose } en nombres, ou { fehler }. (écran TrackerParameter ; exporté pour le banc). */
-export function eingabenLesen(f) {
-  const tracker = {};
-  for (const k of ["alarm", "warn", "mwst", "ziel"]) {
-    const v = prozentAusEingabe(f[k]);
-    if (Number.isNaN(v)) return { fehler: `${k}: keine Zahl` };
-    tracker[k] = v;
+// ---------- §3.3 / §3.4 : un Los ----------
+/**
+ * Un Los : ses positions (§3.3), sa ligne SUMME et ses KPI (§3.4).
+ * `ln` : le tableau rendu par lnStatusProjekt pour ce Los. `register` : les lignes du registre (tous Lose ; filtrées ici).
+ */
+export function losTracker(los, { ln = [], register = [], param } = {}) {
+  const P = trackerParameter(param); const L = los || {};
+  const abrufe = L.abrufe || [];
+  const reg = (register || []).filter((r) => r && r.losId === L.id);
+  const regSumme = (nr, status, feld) => reg.filter((r) => txt(r.nr) === nr && schluessel(r.status) === status).reduce((s, r) => s + num(r[feld]), 0);
+  const bezahlt = ln.filter((x) => x.status === LN_STATUS.BEZAHLT); const offen = ln.filter((x) => x.status === LN_STATUS.RE_OFFEN);
+  // §3.4 M4 / M5 : le dernier LN payé (LN-Datum, sinon dates de paiement) et les mois depuis Projektbeginn.
+  const lnDaten = bezahlt.map((x) => tagNr(x.datum)).filter((t) => t !== null);
+  const letzterTag = !bezahlt.length ? null : (lnDaten.length ? Math.max(...lnDaten) : Math.max(...bezahlt.map((x) => tagNr(x.bezahltAm)).filter((t) => t !== null)));
+  const beginn = tagNr(P.beginn), ende = tagNr(P.ende);
+  const monateAbStart = letzterTag === null ? 0 : Math.max(1, beginn === null ? 1 : (letzterTag - beginn) / MOIS);
+  const mengeAuf = (gruppe, nr) => gruppe.reduce((s, x) => s + num(((abrufe[x.index] || {}).mengen || {})[nr]), 0);
+
+  const positionen = (L.positionen || []).filter(Boolean).map((p, zeile) => {
+    const nr = txt(p.nr), preis = num(p.preis), mengeLV = num(p.mengeLV);
+    const mengeNT = num(p.mengeNT) + regSumme(nr, "genehmigt", "mengeGenehmigt");
+    const gesamt = mengeLV + mengeNT, mengeBezahlt = mengeAuf(bezahlt, nr), rest = gesamt - mengeBezahlt;
+    const restAnteil = gesamt === 0 ? 0 : rest / gesamt;
+    const status = statusVon(restAnteil, gesamt, P);
+    const inOffenenRE = mengeAuf(offen, nr);
+    const ntVorschlag = istAlarm(status) ? Math.max(0, aufrunden(gesamt * P.ziel - rest)) : 0;
+    const verbrauch = monateAbStart > 0 ? mengeBezahlt / monateAbStart : 0;
+    const reichweite = verbrauch > 0 ? rest / verbrauch : null;
+    const erschoepftAm = verbrauch > 0 ? isoVonTag(letzterTag + abrunden(reichweite * MOIS)) : null;
+    const resteMonate = ende === null || letzterTag === null ? 0 : Math.max(0, (ende - letzterTag) / MOIS);
+    const ntBedarf = verbrauch > 0 ? Math.max(0, aufrunden(verbrauch * resteMonate - rest)) : 0;
+    return { zeile, nr, kurztext: txt(p.kurztext), preis, mengeLV, mengeNT, gesamt, betragGesamt: preis * gesamt,
+      mengeBezahlt, betragBezahlt: preis * mengeBezahlt, rest, betragRest: preis * rest, restAnteil, status,
+      inOffenenRE, restNachOffenenRE: rest - inOffenenRE, jeBezahltemLN: bezahlt.length ? mengeBezahlt / bezahlt.length : 0,
+      ntVorschlag, ntBeantragt: regSumme(nr, "beantragt", "mengeBeantragt"), verbrauch, reichweite, erschoepftAm,
+      erschoepftVorEnde: erschoepftAm !== null && ende !== null && tagNr(erschoepftAm) < ende, ntBedarf };
+  });
+
+  const sGesamt = positionen.reduce((s, p) => s + p.betragGesamt, 0), sBezahlt = positionen.reduce((s, p) => s + p.betragBezahlt, 0), sRest = positionen.reduce((s, p) => s + p.betragRest, 0);
+  const sAnteil = sGesamt === 0 ? 0 : sRest / sGesamt;
+  const summe = { betragGesamt: sGesamt, betragBezahlt: sBezahlt, betragRest: sRest, restAnteil: sAnteil, status: statusVon(sAnteil, sGesamt, P) };
+
+  const lvNetto = positionen.reduce((s, p) => s + p.preis * p.mengeLV, 0);
+  const T = L.tracker || {};
+  const budgetBasis = istZahl(T.budgetNetto) ? num(T.budgetNetto) : lvNetto;
+  const genehmigtNetto = reg.filter((r) => schluessel(r.status) === "genehmigt").reduce((s, r) => { const p = positionen.find((x) => x.nr === txt(r.nr)); return s + (p ? p.preis * num(r.mengeGenehmigt) : 0); }, 0);
+  const budget = budgetBasis + num(T.ntManuellEur) + genehmigtNetto;
+  const bezahltNetto = bezahlt.reduce((s, x) => s + x.rechnungBrutto, 0) / (1 + P.mwst);
+  const restNetto = budget - bezahltNetto, restAnteil = budget === 0 ? 0 : restNetto / budget;
+  const reOffenNetto = offen.reduce((s, x) => s + x.rechnungBrutto, 0) / (1 + P.mwst);
+  const kpi = { lvNetto, budget, bezahltNetto, restNetto, restAnteil, status: statusVon(restAnteil, budget, P), statusKurz: statusVon(restAnteil, budget, P, { kurz: true }),
+    lnBezahlt: bezahlt.length, reOffenNetto, restNachOffenenRE: restNetto - reOffenNetto,
+    posAlarm: positionen.filter((p) => istAlarm(p.status)).length, posAchtung: positionen.filter((p) => istAchtung(p.status)).length,
+    ntVorschlagEur: positionen.reduce((s, p) => s + p.preis * p.ntVorschlag, 0),
+    letzterBezahlterLN: letzterTag === null ? null : isoVonTag(letzterTag), monateAbStart, reOffenAnzahl: offen.length,
+    balken: balken(restAnteil, 86), text: `${fixedDe(restNetto)} € von ${fixedDe(budget)} € netto` };
+  return { losId: L.id, titel: txt(L.titel), ln, positionen, summe, kpi, kachel: kachelText(kpi) };
+}
+
+/** I10 du Cockpit : « n Alarm(e) » si des positions sont en alarme, sinon « Achtung » ou « OK ». */
+export function kachelText(kpi) {
+  if (kpi.posAlarm > 0) return `${kpi.posAlarm} ${kpi.posAlarm === 1 ? "Alarm" : "Alarme"}`;
+  return kpi.posAchtung > 0 ? "Achtung" : "OK";
+}
+/** REPT("█", ROUND(clamp(x, 0, 1) × breite)) : le nombre de cases. */
+export const balken = (anteil, breite) => Math.round(Math.max(0, Math.min(1, anteil)) * breite);
+/** FIXED(x, 0) en allemand : arrondi à l'euro (moitié loin de zéro), séparateur de milliers « . ». */
+export function fixedDe(x) {
+  const r = Math.sign(x) * Math.round(Math.abs(x)); const s = String(Math.abs(r)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (r < 0 ? "-" : "") + s;
+}
+
+// ---------- §3.5 : le projet ----------
+/** Tout le Tracker d'un projet : chaque Los, le Cockpit (§3.5) et la vue mensuelle (E8, E9). */
+export function projektTracker(projekt, { register = [], param, heute = "" } = {}) {
+  const P = trackerParameter(param);
+  const lnMap = lnStatusProjekt(projekt, P);
+  const lose = (projekt && Array.isArray(projekt.lose) ? projekt.lose : []).filter(Boolean).map((l) => losTracker(l, { ln: lnMap.get(l.id) || [], register, param: P }));
+  const sum = (f) => lose.reduce((s, x) => s + f(x.kpi), 0);
+  const budget = sum((k) => k.budget), rest = sum((k) => k.restNetto);
+  const restAnteil = budget === 0 ? 0 : rest / budget;
+  const cockpit = { budget, bezahltNetto: sum((k) => k.bezahltNetto), restNetto: rest, restAnteil,
+    status: statusVon(restAnteil, 1, P, { kurz: true }), lnBezahlt: sum((k) => k.lnBezahlt), restNachOffenenRE: sum((k) => k.restNachOffenenRE),
+    reOffenNetto: sum((k) => k.reOffenNetto), reOffenAnzahl: sum((k) => k.reOffenAnzahl),
+    posAlarm: sum((k) => k.posAlarm), loseMitAlarm: lose.filter((x) => x.kpi.posAlarm > 0).length, ntVorschlagEur: sum((k) => k.ntVorschlagEur) };
+  return { param: P, lose, cockpit, monate: monatsUebersicht(lose, { param: P, heute }) };
+}
+
+/**
+ * La vue mensuelle (§3.5, AX…BP). E8 : le budget ACTUEL (NT inclus) pour tous les mois. E9 : de Projektbeginn jusqu'à
+ * Projektende, au moins jusqu'au mois de `heute`, plafond 36 mois ; sans Ende ni `heute` : 13 mois (le tableur).
+ * Payé = Rechnung brutto des LN « Bezahlt » par DATE DE PAIEMENT, / (1 + MwSt).
+ */
+export function monatsUebersicht(lose, { param, heute = "" } = {}) {
+  const P = trackerParameter(param);
+  if (tagNr(P.beginn) === null) return [];
+  const bis = Math.max(tagNr(P.ende) ?? -Infinity, tagNr(heute) ?? -Infinity);
+  let n = MONATE_TABLEUR;
+  if (Number.isFinite(bis)) { n = 1; while (n < MONATE_MAX && tagNr(edate(P.beginn, n)) <= bis) n++; }
+  const budgetGesamt = lose.reduce((s, x) => s + x.kpi.budget, 0);
+  const out = [];
+  for (let m = 0; m < n; m++) {
+    const von = tagNr(edate(P.beginn, m)), naechster = tagNr(edate(P.beginn, m + 1));
+    const jeLos = lose.map((x) => {
+      const bez = x.ln.filter((l) => l.status === LN_STATUS.BEZAHLT);
+      const imMonat = bez.filter((l) => { const t = tagNr(l.bezahltAm); return t >= von && t < naechster; }).reduce((s, l) => s + l.rechnungBrutto, 0) / (1 + P.mwst);
+      const bisher = bez.filter((l) => tagNr(l.bezahltAm) < naechster).reduce((s, l) => s + l.rechnungBrutto, 0) / (1 + P.mwst);
+      const restEnde = x.kpi.budget - bisher;
+      return { losId: x.losId, bezahltNetto: imMonat, restEnde, alarmGrenze: P.alarm * x.kpi.budget, restAnteil: x.kpi.budget === 0 ? 0 : restEnde / x.kpi.budget };
+    });
+    out.push({ monat: edate(P.beginn, m), lose: jeLos, restAnteilGesamt: budgetGesamt === 0 ? 0 : jeLos.reduce((s, j) => s + j.restEnde, 0) / budgetGesamt, alarm: P.alarm });
   }
-  const tol = zahlAusEingabe(f.toleranzEur); if (Number.isNaN(tol)) return { fehler: "Toleranz: keine Zahl" };
-  tracker.toleranzEur = tol; tracker.beginn = clean(f.beginn) || null; tracker.ende = clean(f.ende) || null;
-  const fehler = parameterFehler(tracker); if (fehler) return { fehler };
-  const lose = {};
-  for (const [id, l] of Object.entries(f.lose || {})) {
-    const b = zahlAusEingabe(l.budgetNetto), k = zahlAusEingabe(l.ntManuellNetto);
-    if (Number.isNaN(b) || Number.isNaN(k)) return { fehler: "Budget / NT manuell: keine Zahl" };
-    if ((b != null && b < 0) || (k != null && k < 0)) return { fehler: "Budget / NT manuell: nicht negativ" };
-    if (clean(l.farbe) && !TRACKER_FARBEN[clean(l.farbe)]) return { fehler: "Unbekannte Farbe" };
-    lose[id] = { kurz: clean(l.kurz), bestellNr: clean(l.bestellNr), budgetNetto: b, ntManuellNetto: k, farbe: clean(l.farbe) };
-  }
-  return { tracker, vertrag: { auftraggeber: f.auftraggeber, vergabeNr: f.vergabeNr, massnahme: f.massnahme }, lose };
+  return out;
 }

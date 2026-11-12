@@ -1,6 +1,6 @@
 // T51 · W6 — Parameter : défauts identiques à aujourd'hui ; AUS ignore les Parameter ; validation. Données inventées.
 import { describe, it, expect } from "vitest";
-import { trackerParameter, lvSchwelleVon, parameterFehler, prozentAusEingabe, eingabenLesen, TRACKER_STANDARD, prozentText } from "../tracker.js";
+import { trackerParameter, lvSchwelleVon, parameterFehler, prozentAusEingabe, eingabenLesen, TRACKER_STANDARD, prozentText } from "../trackerEinstellungen.js";
 import { projektLvStand, LV_REST_SCHWELLE } from "../lvLose.js";
 import { vierLose, register } from "./fixtures/t51-vier-lose.js";
 

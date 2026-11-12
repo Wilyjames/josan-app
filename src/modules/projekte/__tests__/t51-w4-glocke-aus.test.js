@@ -7,7 +7,7 @@ import { trackerAn, TRACKER_SCHALTER } from "../alarmZentrale.js";
 import { bau, pos, HEUTE } from "./_t51w4.js";
 
 describe("T51 W4 · AUS = cloches identiques", () => {
-  it("l'interrupteur (celui de tracker.js, W6) est AUS par défaut", () => {
+  it("l'interrupteur (celui de trackerEinstellungen.js, W6) est AUS par défaut", () => {
     expect(TRACKER_SCHALTER).toBe("projekte:nachtrag_tracker");
     expect(trackerAn()).toBe(false);
   });

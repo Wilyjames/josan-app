@@ -15,7 +15,7 @@
 //     sans date, il compte à la VALIDATION, la règle de l'app (`lvLose.js#abrufStatus`, gezaehlt).
 //   · E14 « % Rest » : % Rest = 1 − quote, quote = compté / Menge gesamt, la même source que `losStand` (soll, mengen).
 //   · E7 : le total du projet est INFORMATIF sous AN (aucune cloche « gesamt »).
-//  PARAMÈTRES : trackerParameter(projekt) de W6 (tracker.js) — projekt.tracker, sinon lvSchwelle, sinon 25/40/50/19 %.
+//  PARAMÈTRES : trackerParameter(projekt) de W6 (trackerEinstellungen.js) — projekt.tracker, sinon lvSchwelle, sinon 25/40/50/19 %.
 //  E17 (M1, écart déclaré) : une position SANS quantité (Menge gesamt = 0 ou vide) est EXCLUE du tri de l'Alarm-Zentrale
 //  et du Handlungsbedarf (au lieu d'être classée à 0 % devant les vraies alarmes) ; on garde leur nombre (`ohneMenge`).
 //  Logique PURE (ni stockage, ni horloge implicite : `heute` est passé).
@@ -25,11 +25,11 @@
 //  handlungsbedarf, cloches). Les bancs t51-w4-* restent la preuve de parité.
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
-import { trackerParameter } from "./tracker.js";
+import { trackerParameter } from "./trackerEinstellungen.js";
 import { losStand, LV_ALARM_PRAEFIX, LV_ALARM_TYP, LV_ALARM_EMPFAENGER } from "./lvLose.js";
 
-// T51 W6 (ba-04) : l'interrupteur et les Parameter viennent de tracker.js (une seule source ; plus de défauts figés ici).
-export { TRACKER_SCHALTER, trackerAn } from "./tracker.js";
+// T51 W6 (ba-04) : l'interrupteur et les Parameter viennent de trackerEinstellungen.js (une seule source ; plus de défauts figés ici).
+export { TRACKER_SCHALTER, trackerAn } from "./trackerEinstellungen.js";
 export const TAGE_JE_MONAT = 30.4375;
 const MS_TAG = 86400000;
 const num = (x) => (Number.isFinite(+x) ? +x : 0);

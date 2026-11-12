@@ -9,7 +9,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { lvZellePatch, zahlAusEingabe, losFarbe } from "../tracker.js";
+import { lvZellePatch, zahlAusEingabe, losFarbe } from "../trackerEinstellungen.js";
 
 const de = (x) => (x == null || x === "" ? "" : String(Math.round((+x || 0) * 1000) / 1000).replace(".", ","));
 
