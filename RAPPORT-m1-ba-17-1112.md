@@ -69,5 +69,29 @@ tranches 1 à 12 sous le piège avec filtre, RENDU.
 - Carte echtzeit « veraltet » sur cette branche : défaut de la prod + ligne lohn:bestaetigt_ein_richter du wagon lib d'A
   (a/ba11-e1-1111) ; à régénérer AU TRAIN avec les deux wagons. Je n'écris pas src/lib ici.
 
+## bestätigt — balayage complet (12.11, 14:5xZ–17:2xZ)
+| tranche | base | lanceur | fichiers | résultat | N |
+|---|---|---|---|---|---|
+| 00 | @265731658b (prod 33 fusionnée) | npx (avant la règle 16:00Z) | 710 | 2 rouges | 0 |
+| 01 (1er lot) | idem | npx | coupée (filtre nav M2 14:29Z) | — | 0 |
+| 01–06 (nouveau filtre) | @265731658b → @442f6db93f | npx | 660, 627, 596, 612, 653, 590 | 0, 6, 1, 0, 1, 0 rouges | 0 |
+| 07–10 | @442f6db93f | ./node_modules/.bin/vitest + env -u proxys outils | 524, 497, 572, 528 | verts | 0 |
+| 12–13 (= 00 rejouée + 11 + 76 neufs du train 34) | @34d4700c09 (prod 34 fusionnée) | vitest local | 745, 542 | verts | 0 |
+Filtre : origin/m2/filtre-nav-1112 --propres (7388 bancs → 243 navigateur exclus). Bancs nav déjà lancés avant le filtre : j0-lauf3 (t00, joué, N=0),
+k4/duplikat-staging-skript (t01, tranche coupée, N=0).
+
+Tri (rouges rejoués sur la tête fusionnée @34d4700c09 et sur la prod nue @c502a3e5b3) :
+| banc | branche @34d4700c09 | prod @c502a3e5b3 | verdict |
+|---|---|---|---|
+| bancs/zf05-krank-telefonisch | vert (t12) | — | ÉTAIT de la branche, corrigé @442f6db93f (bestaetigtRichter lit woche.js sans lever) |
+| audit-knopf-ohne-grund | vert (t12) | — | préexistant sur la prod 33, réglé par le train 34 |
+| lauf4/sceaux-morts-aucun-de-plus | rouge | rouge | préexistant |
+| lauf4/gs0-d1, leser-anker-poser, liens | vert | vert | rouges sur la prod 33, réglés par le train 34 |
+| qcm/r1-nachzug-szenen | vert | rouge | préexistant sur la prod, instable |
+| w2-datenschicht | ROUGE | vert | carte : il manque la ligne générée `"lohn:bestaetigt_ein_richter": [["lohn"]]` (wagon lib a/ba11-e1-1111, A.chef-lib) → au train, régénérer par l'instrument ; je ne l'écris pas |
+| lot-f-lesen-1111/datei-kopf-pglite | vert 6/6 (3 sous charge, 3 seul) | vert 3/3 | mesure de temps ; vert |
+| lot-f-lesen-1111/dokumente-seit-pglite | 6/9 seul + 2/3 sous charge | 8/9 seul | mesure de temps (~5 ms, borne ×2) INSTABLE aussi sur la prod ; 4 fichiers importés, aucun de modules/lohn ; borne et liste non touchées |
+Un seul fork : vitest 4.1 n'a plus --poolOptions ; employé --pool forks --maxWorkers 1 --no-file-parallelism.
+
 ## POINT D'ARRÊT (bestätigt)
-Tranches 1-12 en cours (bilan dans le scratchpad) ; ensuite tri des rouges (préexistants sur la prod nue ou non), RENDU complet.
+Balayage fini et trié. RENDU bestätigt après le RENDU 35 de T47 (ordre de M1). É3 attend M2.
