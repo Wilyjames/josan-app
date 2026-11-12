@@ -110,7 +110,7 @@ describe("SMART · CH13 — source, tout src/", () => {
 
   it("App.jsx : chaque `ki=` d'AssistentFrage est kiUmschreiben (la garde couvre tous les écrans)", () => {
     const app = fs.readFileSync(path.join(SRC, "legacy/App.jsx"), "utf8");
-    const werte = [...app.matchAll(/<AssistentFrage\b[^>]*?\bki=\{([^}]*)\}/g)].map((m) => m[1].trim());
+    const werte = [...app.matchAll(/<AssistentFrage(?:Spaet)?\b[^>]*?\bki=\{([^}]*)\}/g)].map((m) => m[1].trim());   // RÉÉCRIT ET DÉCLARÉ (12.11, chef-uniques-a) : le 34 (perfplan) charge l'écran du Plan en différé, <AssistentFrageSpaet> ; il compte aussi
     expect(werte.length).toBeGreaterThanOrEqual(4);
     expect(new Set(werte)).toEqual(new Set(["kiUmschreiben"]));
   });
