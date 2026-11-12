@@ -19,6 +19,7 @@ import { DAUER_STAND } from "../../../lib/assistent/dauerauftraege.js";
 import { rhythmusWorte, WOCHENTAGE } from "../../../lib/assistent/heute.js";
 // Clause 459 : la liste de choix de la maison, jamais un select natif.
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import "./assistentZiele.css";   // M3.css-cibles (12.11.2026, wagon W5b-cibles-modules)
 
 const datum = (iso) => {
   const d = new Date(String(iso || ""));

@@ -1,0 +1,19 @@
+/* M3.css-cibles (12.11.2026, wagon W5b-cibles-modules) — en TACTILE (pointer:coarse) :
+   ① puces, gestes et « Ja / Nein » : 44 px de haut, ce que le hotfix bureau ①
+     voulait (bueroEcrans.js:51) et que refonte/assistenz.js:190/194 (34 px, même
+     poids) écrasait ;
+   ② l'onglet « Heute » (41–42 px de large) : la rangée d'onglets est une bande
+     soulignée qui défile, 18 px entre onglets (refonte/szene.js:227) ; sa largeur
+     visible ne bouge pas, une zone ::after transparente l'étend à 44 px (9 px au
+     plus de chaque côté : elle reste dans l'écart, sans toucher le voisin).
+   À la souris, rien ne change.
+   Bout de bande : la bande défile (overflow-x:auto) et rogne à son bord ; le
+   premier et le dernier bouton prennent 4 px vers le bord (la marge de la
+   bande) et le reste vers l'intérieur, dans l'écart de 18 px. */
+@media (pointer:coarse){
+ .shell .content .ja.ja-gross :is(.ja-chip,.ja-btn,.jar-btn){min-height:var(--tap,44px)}
+ .shell .content .ja-reiter>button{position:relative}
+ .shell .content .ja-reiter>button::after{content:"";position:absolute;left:min(-1px,calc((100% - var(--tap,44px)) / 2 - .5px));right:min(-1px,calc((100% - var(--tap,44px)) / 2 - .5px));top:min(0px,calc((100% - var(--tap,44px)) / 2));bottom:min(0px,calc((100% - var(--tap,44px)) / 2))}
+ .shell .content .ja-reiter>button:first-child::after{left:-4px;right:min(-1px,calc(100% + 4px - var(--tap,44px) - .5px))}
+ .shell .content .ja-reiter>button:last-child::after{right:-4px;left:min(-1px,calc(100% + 4px - var(--tap,44px) - .5px))}
+}
