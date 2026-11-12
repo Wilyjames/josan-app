@@ -41,3 +41,11 @@ Livrables :
 - FAUTE css-finir-1 : m3/ln-ordre-w9-zone-1112 @49173f3310 (tête du 35), RENDU …o6zt.
 - W5 (a) : déconseillé (déduplication des cloches), en attente de l'ordre de M2.
 - SUITE : numéro de migration à A.mig après 22:00Z → renommer ; puis refusionner tout sur la tête finale du 35 (gel du 36 : 13.11 14:00Z, têtes vertes à 13:00Z) ; puis W7b.
+
+## POINT D'ARRÊT · 12.11 21:45Z · TRAIN 36 (départ cette nuit, têtes vertes à 23:45Z)
+- Le 35 a RÉVOQUÉ le hotfix LN-papier (2e2d8c18fc) → pile « -3 » = tête du 35 @75ab3cf2d4 + diff de chaque wagon, sans le hotfix. Les -2 (sur 361c) restent prêtes si le hotfix revient.
+- umlauf-natur-3 @ebf729ac6e (20261112432100 + 432110), w9-zone @49173f3310, W2-3 1cf70f0ff9 → W1-3 248a39c667 → W3a-3 896b086dc3 → W6-3 5d1a2346c3 → W5-3 e73cf5df07 → W4a-3 e6c4b2e17a → W7-3 a02bbc19e4 → W5b-3 bd858bd314.
+- Bancs : série LN sur W5b-3 340/340 fichiers (4267 tests) ; umlauf 26/26 ; contraste croisé 6/6.
+- RENDU …arnk (A.chef-train), …iyfb (M2), …b145 (M3) ; bancs navigateur …5kjv (aucun à moi).
+- En attente : nouveau OUI de chef-serveur-2 ; choix de la pile par M2 (-3 ou -2) ; si la tête finale du 35 bouge, re-appliquer les diffs.
+- À nettoyer par une personne : 8 fichiers vides /apply-w*.err (créés par erreur à la racine, la suppression a été refusée par la garde).
