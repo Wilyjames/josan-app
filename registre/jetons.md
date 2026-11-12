@@ -176,3 +176,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 07:51Z A : 429430 NON confirmé (paie sans AUS) → AUS lohn.abzug_folgemonat demandé à M2.chef-serveur-2, sinon hors 34. 418400 et 429440 OUI.
 - 07:53Z A : R-01 — 429420 (AUS fuhrpark.rf2_archiv) entre au 34 ; 418400 sort (redéfinition sans AUS).
 - 07:54Z A : relecture 34 d'A.mig terminée (a/mig-1111 @2e452a1be1) : 20 OUI, NON 429430/418400. 429880 reste HORS du 34 (décision propriétaire G38) malgré le OUI.
+- 07:56Z A : numéros attribués (travail/NUMEROS.md) ; conf2 débloqué (scénario a, AD-5 au 34) ; A.chef-lib : 4 fenêtres de plus ; relance M2 passation.
