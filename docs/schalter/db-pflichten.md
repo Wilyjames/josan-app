@@ -132,5 +132,34 @@ rollback;
 
 Nach EIN prüfen (nur lesen, beliebig oft) : `select * from public.audit_kette_pruefen();`. Erwartet wird `bruch_seq = null`.
 
-## Noch nicht da
-R16 (Prüfer-Zugang, nur lesen, befristet) : eigene Migration, derselbe Schalter.
+## R16 — Prüfer-Zugang : nur lesen, befristet, protokolliert (Migration `20261112431120`, Nummer bei A.mig angefragt)
+M10/M11 (« auf Verlangen vorlegen »), Konzept :123. Befund heute : `db-anforderungen.js:249` und `:279`.
+Umfang v1 (Entscheid M2, 12.11. 08:46Z) : nur Server. Rolle, Bildschirm und Konto (edge `admin-accounts`) kommen später als eigene FAUTE.
+
+| | AUS (heute) | EIN |
+|---|---|---|
+| Zugang erteilen / widerrufen (`pruefer_zugang_erteilen`, `_widerrufen`) | abgewiesen | nur `config.write` (Admin, GF) ; Frist **≤ 30 Tage** (CHECK am Server), Grund Pflicht, Umfang ⊂ {`verlauf`, `ln`, `kette`} ; jede Geste im Journal |
+| Widerruf | — | **eine Zeile mehr** (`art = 'widerruf'`), nie ein DELETE ; `pruefer_zugang` nur anhängen (UPDATE, DELETE, TRUNCATE für jede Rolle abgewiesen) |
+| Lesen (`pruefer_lesen(familie, von, bis)`) | abgewiesen | nur Familien des aktiven Umfangs, Zeitraum ≤ 92 Tage, **jeder Aufruf im Journal** (`pruefer.gelesen`) ; `verlauf` ohne payload, `ln` = Haken LN/RE je Tag, `kette` = Glieder R10 + Prüfung |
+| Schreiben in `app_state` durch ein Konto mit **aktivem** Zugang | geht | **abgewiesen** (42501 « Prüfer-Zugang aktiv : nur lesen ») |
+| Schreiben aller anderen Konten | geht | geht |
+
+Entzogen bei EIN : das Schreiben in `app_state`, nur für Konten mit aktivem Prüfer-Zugang (am Anfang keines).
+Kosten bei AUS : je Schreibung in `app_state` ein Aufruf von `db_pflichten_an()`, also ein Lesen von `app_config`.
+Grenze v1 : die Schreibsperre deckt nur `app_state`. Die Türen der Tabellen (Plan, Anträge …) sind das Folgepaket.
+Bank : `src/__tests__/t38-1112/r16-pruefer-zugang-pglite.test.js`. Ohne `431120` sind ①②③⑤⑧⑩ rot, mit ihr ist alles grün (⑥ : AUS ohne Wirkung).
+
+### Vor EIN zählen — NUR LESEN : wer könnte erteilen, und gibt es schon Zugänge ?
+<!-- comptage:r16 -->
+```sql
+begin transaction read only;
+set local statement_timeout = '30s';
+select
+  (select count(*) from public.profiles p
+    where coalesce(p.aktiv, true)
+      and p.rolle::text in (select rolle::text from public.role_permissions where permission = 'config.write'))  as konten_mit_config_write,
+  (select case when to_regclass('public.pruefer_zugang') is null then null
+               else (select count(*) from public.pruefer_zugang) end)                                     as zugaenge_vorhanden;
+rollback;
+```
+Erwartet : wenige Konten mit `config.write` (Admin, GF). `zugaenge_vorhanden` = 0, oder null vor der Migration.
