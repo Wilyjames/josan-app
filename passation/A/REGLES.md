@@ -26,3 +26,5 @@
 - Navigateur : voir PROCEDURES.md « Bancs navigateur ».
 - Le drehbuch, les BEWEIS, JOURS-BANC et JOUBAR ne sont JAMAIS touchés, même pour suivre un déplacement de code (décision T36 (c)).
 - Les branches -1111 de M2.chef-profils-2 (signées) ne sont JAMAIS prises : on prend seulement les -1112.
+- 12.11 17:45Z : LANCEUR-PIÈGE OFFICIEL = m2/piege-proxys-1112 @fe84f2af50 (t-urgent ; OUI de chef-serveur-2 : R1 NODE_USE_ENV_PROXY=1, R2 port aléatoire + « prêt », R3 toutes les SUPABASE_* retirées). Tout banc qui sonde le réseau passe par lui. L'avertissement « EnvHttpProxyAgent experimental » sur stderr est accepté.
+- 12.11 17:45Z : toute fonction SQL neuve fait REVOKE EXECUTE FROM public, anon, puis GRANT seulement là où il le faut, avec un banc anon → 42501.
