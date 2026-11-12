@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-12.11 00:02Z — prod d191601795 (express 32q) rejouée (DELTA-32q.md ; dernier complet : DELTA-32p.md) : 347 PROUVÉES / 0 ROUVERTE / 87 pas dans ce train / 17 non tranchables / 91 ouvertes (dont PRÊTE-AUS) / 14 décisions = 556. Seul vivant : le chef. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet : liste scratchpad/b32p_full.txt, comparer à res32p.tsv). Un BANK_TMP neuf PAR banc ; banc à interrupteur allumé = PRÊTE-AUS.
+12.11 05:25Z — prod 8ccb1e3112 (TRAIN 33) rejouée en entier (DELTA-33.md, liste scratchpad/b33.txt, res33.tsv) : 404 PROUVÉES / 0 ROUVERTE / 42 pas dans ce train / 17 non tranchables / 80 ouvertes (dont PRÊTE-AUS) / 13 décisions = 556. Seul vivant : le chef. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet sur b33.txt, comparer à res33.tsv). BANK_TMP neuf par banc. Attention : p025-ein-tage dépend du jour de la semaine.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -355,3 +355,10 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 
 - Rejeu ciblé de 13 bancs (DELTA-32q.md) : aucun changement de couleur, 0 régression ; banc entré 2/2.
 - Compte inchangé : **347 / 0 / 87 / 17 / 91 / 14 = 556**.
+
+## TRAIN 33 EN PROD (8ccb1e3112) — rejeu complet
+- 816 bancs : 769 verts, 47 rouges ; 0 régression de l'app (DELTA-33.md).
+- 2 faux rouges de date (p025-ein-tage, f4-ein-tage : J+2 = samedi → « 0 Tage »).
+- +57 PROUVÉES (45 de « pas dans ce train », 11 ouvertes, 1 décision).
+- Signalés à M2 : p047-team-schirm-browser rouge (rail Team caché, comme P027) ; faute neuve c-stat-08 (boutons à 35 px au bureau, pour A), hors compte.
+- Compte : 404 / 0 / 42 / 17 / 80 / 13 = 556.
