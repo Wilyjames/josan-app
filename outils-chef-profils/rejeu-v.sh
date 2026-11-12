@@ -28,8 +28,7 @@ if [ -f "$SF" ]; then
   TD=$(mktemp -d /tmp/bk-XXXX)
   bo=$(env -u NODE_ENV -u VITEST TMPDIR=$TD BANK_TMP=$TD node $S/bauen-sondes.mjs $N 2>&1); D=$(echo "$bo" | sed -n 's/^BUILD-OK [^ ]* → //p')
   if [ -z "$D" ]; then echo "STOP-ECART $N : build KO — $(echo "$bo" | grep -iE 'error|KAPUTT' | head -1 | cut -c1-200)"; rm -rf "${TD:?}"; NK=$((NK+1)); else
-  o=$(TMPDIR=$TD BANK_TMP=$TD SONDES_DIST=$D LOHN_C_DIST=$D TZ=UTC timeout 5400 npx vitest run "$SF" 2>&1); c=$?; rm -rf "${TD:?}"
-  codes=$(echo "$o" | grep -oE "[A-Za-z0-9_.-]+\.rouge\.mjs : code [0-9]+" | sort -u)
+  VF=$TD/verdicts.txt; : > $VF; o=$(SONDES_VERDICTS=$VF TMPDIR=$TD BANK_TMP=$TD SONDES_DIST=$D LOHN_C_DIST=$D TZ=UTC timeout 5400 npx vitest run "$SF" 2>&1); c=$?; codes=$(grep -oE "[A-Za-z0-9_.-]+\.rouge\.mjs : code [0-9]+" $VF | sort -u); cp $VF $S/verdicts-${SWITCH_LBL:-x}-$N.txt; rm -rf "${TD:?}"; echo "$bo" > $S/vitest-${SWITCH_LBL:-x}-$N.log; echo "$o" >> $S/vitest-${SWITCH_LBL:-x}-$N.log
   for p in $(ls scripts/profils-1111/$N-*.rouge.mjs | xargs -n1 basename); do
     k=$(echo "$codes" | grep -F "$p : code" | grep -oE "[0-9]+$" | head -1); b=${p%.rouge.mjs}
     case "$k" in 0) v=vert; NV=$((NV+1));; 1|3|4|5) v=ROUGE; NR=$((NR+1));; *) v="CASSÉ(${k:-exception})"; NK=$((NK+1));; esac
