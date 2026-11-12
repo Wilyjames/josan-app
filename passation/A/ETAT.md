@@ -76,3 +76,12 @@
 - ICÔNE : le propriétaire a refusé la série 1 (dont C) et la série 2. Série 3 « vision du cockpit » proposée. RIEN en prod sans le SIGNAL du propriétaire (ordre 10:5xZ). Aucun commit icône.
 - Relance après interruption (ordre du propriétaire) : 8 fenêtres M2 relancées par message, 4 « au travail » prévenues ; fenêtres A (chef-train, chef-lib, chef-uniques, mig, u-app1, u-app3) relancées par le bus (DEMANDE relance-1112).
 - Décisions : W1 variante verlauf_seite_brut OUI (t-serveur @08c6845194) ; « 0 signature » = 0 ligne Co-Authored-By/Claude-Session (ssh du conteneur accepté) ; smart-f3 corrige src/styles/** sur sa branche après re-mesure ; chef-preuves : file contraste → off-c-01 EIN → glocke → 6 harnais ; smart-f2 → audit-admin (M3) ; t-urgent → audit-buero + audit-dispo (M3).
+
+## Photo 11:27Z (M2, chef)
+- Prod @41e9dfc9f7, err24 30 min : 0 erreur.
+- Express demandé à A.chef-train (…gzy0) : rafale notifications m2/ist-glocke-sammeln-1112 @595c0f0859 (interrupteur zeitbefund:ist_glocke_rueckwirkend_sammeln, AUS neutre). Sans GO à 11:27Z.
+- Hotfix Sipo⇒425 (ordre du propriétaire) : m2/hotfix-sipo-425-1112 (t-serveur) ; interrupteur funktion.sipo_425 ; paie prouvée intacte ; ajouts : affichage « automatisch (Sipo) », pas de violet dans tous les tableaux. Express demandé dès la tête finale + PATCH lib (A.chef-lib …y1pu).
+- 431220 (archivage documents, timeout 57014 ; 305 appels moy. 4,3 s) : chef-serveur-2, interrupteur dokumente:archiv_ohne_warten ; OUI A.mig requis.
+- Garde /rest/v1/ (voie a, app_config exclu) : PATCH prêt @53343547f7, part après 431220.
+- ICÔNE : aucune décision finale ; le propriétaire veut du SÉRIEUX (pas ludique). Rien en prod sans son signal.
+- Libres : smart-f4, t-urgent (attend A.mig 431130). fautes-app → tl-l-02 (frische).
