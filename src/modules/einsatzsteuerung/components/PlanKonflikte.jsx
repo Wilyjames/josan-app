@@ -30,6 +30,7 @@
 //  plan-konflikt-<n>-nimm-server, plan-konflikte-schliessen.
 // ============================================================
 import { useState } from "react";
+import "../planungLesbar.css"; // M3.css-planung 11.11 : lisibilité Wochenplan / Wochen-Übersicht / Wochenbilanz (feuille chargée avec l'app)
 import { tt } from "../../../i18n.js";
 import { konfliktOrt } from "../../../lib/planMerge.js";
 

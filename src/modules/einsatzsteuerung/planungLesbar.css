@@ -1,0 +1,44 @@
+/* ============================================================
+   M3.css-planung · 11.11.2026 — Wochenplan, Wochen-Übersicht, Wochenbilanz :
+   contraste ≥ 4,5:1, textes non coupés, total collant opaque.
+   La feuille de l'app (#josan-app-stil) est posée APRÈS celle-ci :
+   chaque règle est donc plus spécifique que celle qu'elle corrige.
+   Banc : src/__tests__/css-planung-1111/planung-lesbar.test.js
+   ============================================================ */
+
+/* 1. Carte « storniert » : l'opacité .62 passait le texte sous 3:1
+      (HELFER 2,62 · LN/RE/LO 2,62 · 0/1 2,64 · « fehlt » 4,16 · 🏠 4,41).
+      Le statut reste dit par l'heure barrée, le rail gris et un bord tireté. */
+.wm .wm-linien .wm-card.wm-storniert { opacity: 1; border-style: dashed; }
+
+/* 2. Pastille « n fehlt » : elle rétrécissait sous son texte (« feh », +9 px) ;
+      la ligne d'en-tête passe à la ligne à toute largeur (≥ 1280 elle ne le faisait pas). */
+.wm .wm-linien .wm-card .wm-k1 { flex-wrap: wrap; row-gap: 2px; }
+.wm .wm-linien .wm-card .wm-marke { flex-shrink: 0; max-width: 100%; }
+
+/* 3. Pied de carte (LN RE LO ⚠ 1/2) : passe à la ligne au lieu d'être coupé
+      par la carte (« 1/2 » +9 px, « ✓ 2/2 » +12 px à 768/820). */
+.wm .wm-linien .wm-card .wm-foot { flex-wrap: wrap; row-gap: 2px; }
+
+/* 4. « Heute » dans l'en-tête de jour : or #8F6E2C → --tx-gold (4,31 → ≥ 4,5). */
+:root:not([data-theme="dark"]) .wm .wm-dh .wm-today { color: var(--tx-gold); }
+
+/* 5. Sombre : le nombre de la liste des contenus était codé gris clair-thème. */
+[data-theme="dark"] .wm-inhalt-liste button small { color: var(--tx-muted); }
+
+/* 6. Wochen-Übersicht : les KW futures (« ＋ KW48 ») portaient opacity .55/.7
+      en ligne (App.jsx) → 2,23:1. Le « futur » se lit au « ＋ » et au bord tireté. */
+.dispo-quartal .matrix th.kwcol[style*="opacity"] { opacity: 1 !important; border-style: dashed; }
+
+/* 7. Sombre : la case chargée (fond or jusqu'à 55 %) gardait un texte gris → 2,61. */
+[data-theme="dark"] .dispo-quartal .matrix td.mcell.has,
+[data-theme="dark"] .dispo-quartal .matrix .mcell.has span { color: var(--tinte); }
+
+/* 8. Wochenbilanz : la ligne de total collante prenait le fond rayé translucide
+      (rgba …, 0.024) : le texte défilé passait dessous. Fond plein. */
+.wb-bilanz .table-scroll .tbl tbody tr.totrow2 td { background: var(--grund); }
+[data-theme="dark"] .wb-bilanz .table-scroll .tbl tbody tr.totrow2 td { background: var(--flaeche-hoch); }
+
+/* 9. Sombre : le « ⚠ » du pied de carte gardait l'ambre clair-thème #7A5A12 (2,51–2,82:1).
+      Déjà peint en prod (la sonde ne le comptait pas, le pied débordait) ; --st-warn sombre = #D9A05B. */
+[data-theme="dark"] .wm .wm-linien .wm-card .wm-foot .wm-warn { color: var(--st-warn); }
