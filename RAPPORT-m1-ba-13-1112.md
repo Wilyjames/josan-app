@@ -73,5 +73,8 @@ AUCUNE.
   conflit. 97 fichiers / 1040 verts ; seul rouge : ⑨ (ba-14, un seul auteur ; 3 noms dont TrackerAlarm). Décisions DÉFINITIVES du
   propriétaire appliquées dans W4 : E7 (aucune cloche du total), E17 (sans quantité hors des alarmes) ; E1, E3, E5 = tracker.js / W6.
 
+- 12.11 11:10Z : fusion de m1/t51-w2-1112 @2460388bcd (E13 libellés fixes, E2 définitif ohneDatumZaehltValidiert=false, E7).
+  Bancs W4 alignés sur E2 définitif (LN compté seulement payé). 1039 verts, seul rouge ⑨ (ba-14). W4 ne génère aucun « ≤ x % ».
+
 ## POINT D'ARRÊT
 Tête poussée, prête pour m1/t51-w2-1112 (montage de <TrackerAlarm> par ba-04). Attente : tête W1 de ba-14 avec ⑨ vert → fusion.
