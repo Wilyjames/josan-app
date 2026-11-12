@@ -13,7 +13,7 @@ Fichiers livrés : `docs/audit-css-1111/buero.json`, `docs/audit-css-1111/buero-
 | Quand | début 06:25:57Z, fin 06:31:23Z (326 s), 12.11.2026 |
 | Couverture | **1060/1060 cases passées, 0 erreur, 0 manquante** — 26 écrans + 27 onglets internes × 10 largeurs × 2 thèmes |
 | Réseau | `requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)` |
-| Sortie | `node scripts/m3-css/audit-json.mjs buero docs/audit-css-1111/buero.json $S/buero.jsonl` |
+| Sortie | `node scripts/m3-css/audit-json.mjs --racine $S/audit buero docs/audit-css-1111/buero.json $S/buero.jsonl`, outil @`647bc3367a` (régénéré 06:42Z : `--racine` lit la tête et les sources dans l'arbre MESURÉ — le champ `base` du JSON dit donc `ebca2fab48 + PATCH-App.jsx (arbre)` et non la tête de la branche de rapport ; et une `var` définie seulement dans un test ne compte plus comme définie). Chiffres inchangés : les 4 jetons morts du profil ne sont définis nulle part, pas même dans un test. |
 
 Chiffres : **5458 défauts** en 184 groupes (sélecteur × critère) ; 573 cases avec au moins un défaut, 487 sans.
 Par critère : `cible<44` **souris** (> 1180) 3668 · `cible<44` **tactile** (≤ 1180) 426 · `var-non-definie` 848 · `contraste` 306 · `texte-deborde` 198 · `sombre-casse` 12 · `hscroll` 0 · `chevauchement` 0 · `sticky-transparent` 0 · `cls` 0.
@@ -38,7 +38,7 @@ Le détail, les 15 défauts les plus répandus et la liste des écrans sont dans
 ## 3. Pilote des modales et tiroirs — ÉCRIT, JAMAIS LANCÉ
 
 Contrôlé par `node --check`, jamais exécuté : l'arrêt navigateur est tombé avant son premier lancement. Il vit dans `$S/audit/scripts/m3-css/modale.mjs` (worktree d'audit, non commité).
-Il passe par l'abri commun `./abri.mjs` (@`35a774b863`) et applique la **règle de calque** du chef : une modale est ouverte seulement si l'élément porte `.on` / `.modal-bg` / `[aria-modal=true]` **et** mesure plus de 80 px de haut.
+Il passe par l'abri commun `./abri.mjs` et applique le **calque commun des 5 pilotes** donné par le chef (12.11, voiles maison relevés par M3.audit-admin) : `.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), [aria-modal="true"]:not([aria-hidden="true"]), .datei-vorschau-bg, .phc-voile, .kmo-voile, .k2-modal, .pa2-schleier, .tut-schleier` — **peint** (rects, `visibility`/`display`/`opacity`) **et** plus haut que 80 px. `.on` seul ne vaut rien : dans `styles.js` il marque un choix (puces, onglets).
 Deux temps : `--entdecken` dresse la liste des modales du profil en cliquant les ouvreurs candidats de chaque écran et en guettant le calque ; `--messen plan.json` ouvre chaque modale retenue aux 10 largeurs × 2 thèmes, appelle la même fonction `messen` que la sonde et écrit dans le même `.jsonl`, `view = "<écran>⧉<modale>"`.
 
 ```js
@@ -97,22 +97,25 @@ async function oeffnen(theme, touch) {
   return { ctx, page };
 }
 
-const SCHLEIER = '.modal-bg, .k2-modal, [role="dialog"], [aria-modal="true"], .side-ov, .sheet-bg, .blatt-bg';
+// Calque = sélecteur commun des 5 pilotes (M3.chef-css 12.11, voiles maison relevés par M3.audit-admin) :
+// `.on` seul ne vaut rien (dans styles.js il marque un choix : puces, onglets…), il faut `.mx-sheet.on`.
+const SCHLEIER = '.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), [aria-modal="true"]:not([aria-hidden="true"]), .datei-vorschau-bg, .phc-voile, .kmo-voile, .k2-modal, .pa2-schleier, .tut-schleier';
 // Règle de calque du chef (12.11) : ouvert SEULEMENT si .on / .modal-bg / [aria-modal=true] ET hauteur > 80 px.
-// (écrite en clair dans chaque page.evaluate : aucune CSP ne peut la refuser, contrairement à new Function)
+// « ouvert » = un de ces calques, PEINT (rects, visibility/display/opacity) et plus haut que 80 px.
+// La condition est écrite en clair dans chaque page.evaluate : aucune CSP ne peut la refuser (pas de new Function).
 const gehe = async (page, view) => {
   const ok = await page.evaluate((v) => { const el = document.querySelector(`.side [data-view="${v}"]`); if (!el) return false; el.click(); return true; }, view);
   await page.waitForTimeout(900);
   await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
   return ok;
 };
-const offen = (page) => page.evaluate((sel) => { const e = [...document.querySelectorAll(sel)].find((x) => { const r = x.getBoundingClientRect(); if (r.height <= 80) return false; return x.classList.contains("on") || x.classList.contains("modal-bg") || x.getAttribute("aria-modal") === "true" || x.matches('.k2-modal, [role="dialog"]'); }); if (!e) return null; const t = e.querySelector(".modal-h b, .modal-h, h2, h3, header"); return ((t || e).textContent || "").replace(/\s+/g, " ").trim().slice(0, 40); }, SCHLEIER);
+const offen = (page) => page.evaluate((sel) => { const e = [...document.querySelectorAll(sel)].find((x) => { if (!x.getClientRects().length) return false; const z = getComputedStyle(x); if (z.visibility === "hidden" || z.display === "none" || +z.opacity === 0) return false; return x.getBoundingClientRect().height > 80; }); if (!e) return null; const t = e.querySelector(".modal-h b, .modal-h, h2, h3, header"); return ((t || e).textContent || "").replace(/\s+/g, " ").trim().slice(0, 40); }, SCHLEIER);
 const zu = async (page) => {
   for (let i = 0; i < 3 && (await offen(page)) !== null; i++) {
     await page.keyboard.press("Escape").catch(() => {});
     await page.waitForTimeout(300);
     if ((await offen(page)) === null) break;
-    await page.evaluate((sel) => { const e = [...document.querySelectorAll(sel)].find((x) => { const r = x.getBoundingClientRect(); if (r.height <= 80) return false; return x.classList.contains("on") || x.classList.contains("modal-bg") || x.getAttribute("aria-modal") === "true" || x.matches('.k2-modal, [role="dialog"]'); }); const b = e && (e.querySelector(".modal-x, .m-x, [aria-label*='chlie'], [data-anker*='schliessen'], [data-anker*='zu']") || null); if (b) b.click(); }, SCHLEIER);
+    await page.evaluate((sel) => { const e = [...document.querySelectorAll(sel)].find((x) => { if (!x.getClientRects().length) return false; const z = getComputedStyle(x); if (z.visibility === "hidden" || z.display === "none" || +z.opacity === 0) return false; return x.getBoundingClientRect().height > 80; }); const b = e && (e.querySelector(".modal-x, .m-x, [aria-label*='chlie'], [data-anker*='schliessen'], [data-anker*='zu']") || null); if (b) b.click(); }, SCHLEIER);
     await page.waitForTimeout(400);
   }
   return (await offen(page)) === null;
@@ -243,10 +246,10 @@ Acquis, à ne PAS rejouer : les **26 écrans** du menu latéral.
 À rejouer au feu vert : les **27 onglets internes** (20 d'entre eux portent un compteur collé au libellé — `lage›Heute22`, `datencenter›Dossiers18`, `dokumente›100 SI 🔒5` — et la sonde @`35a774b863` les nomme désormais par un attribut stable, sinon par le libellé sans puce ni chiffres collés), puis les **modales**.
 
 Dans cet ordre, dès le feu vert :
-1. Outils déjà repris dans le worktree d'audit depuis @`35a774b863` : `abri.mjs`, `sonde.mjs`, `foto.mjs`, `explore.mjs`, `messen.js`, `audit-json.mjs`.
+1. Outils déjà repris dans le worktree d'audit depuis @`647bc3367a` : `abri.mjs`, `sonde.mjs` (onglets : clef stable, compteurs `zaehler`/`sup`, libellés en double numérotés « #2 »), `foto.mjs`, `explore.mjs`, `messen.js`, `audit-json.mjs`.
 2. `node scripts/m3-css/sonde.mjs --profils buero --themes hell,dunkel --onglets --parallel 4 --out $S/buero2.jsonl` (sous l'`env` du § 2.2) — nouveau fichier, pour ne pas mêler les deux nommages d'onglets.
 3. `node scripts/m3-css/modale.mjs --entdecken --out $S/plan.json`, choix des 5 à 10 modales les plus utilisées du profil (création, détail, filtres, `dokument-anfordern`, `prüfen`), puis `node scripts/m3-css/modale.mjs --messen $S/plan.json --out $S/buero2.jsonl`.
-4. Agrégation : retirer du **premier** `.jsonl` les lignes dont `view` contient « › » (`grep -v '›' $S/buero.jsonl > $S/buero-ecrans.jsonl`, déjà préparé), puis `node scripts/m3-css/audit-json.mjs buero docs/audit-css-1111/buero.json $S/buero-ecrans.jsonl $S/buero2.jsonl`. Re-masquer les noms propres ; viser à nouveau 0 erreur et 0 manquante.
+4. Agrégation : retirer du **premier** `.jsonl` les lignes dont `view` contient « › » (`grep -v '›' $S/buero.jsonl > $S/buero-ecrans.jsonl`, déjà préparé — 396 lignes gardées), puis `node scripts/m3-css/audit-json.mjs --racine $S/audit buero docs/audit-css-1111/buero.json $S/buero-ecrans.jsonl $S/buero2.jsonl`. Re-masquer les noms propres ; viser à nouveau 0 erreur et 0 manquante.
 5. Vérifier à l'œil (`foto.mjs`) les 10 défauts les plus répandus, marquer les faux positifs dans le RÉSUMÉ avec leur raison ; compléter la liste des modales dans le RÉSUMÉ.
 6. RENDU au chef (bus + `send_message`) : branche, tête, base d'audit, couverture en chiffres nus, défauts par critère, écrans/onglets/modales comptés, durée, corrections de sonde (aucune à ce jour).
 

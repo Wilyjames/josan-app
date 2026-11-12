@@ -1,7 +1,7 @@
 {
  "profil": "buero",
- "base": "8ccb1e3112",
- "genere": "2026-11-12T06:32:26.819Z",
+ "base": "ebca2fab48 + PATCH-App.jsx (arbre)",
+ "genere": "2026-11-12T06:42:04.794Z",
  "matrice": {
   "ecrans": [
    "abweichungen",
@@ -3613,7 +3613,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     },
     {
      "critere": "var-non-definie",
@@ -3653,7 +3653,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     },
     {
      "critere": "var-non-definie",
@@ -3693,7 +3693,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     }
    ]
   },
@@ -3709,7 +3709,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     }
    ]
   },
@@ -3725,7 +3725,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     }
    ]
   },
@@ -3741,7 +3741,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     }
    ]
   },
@@ -3757,7 +3757,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     }
    ]
   },
@@ -3773,7 +3773,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     }
    ]
   },
@@ -3789,7 +3789,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     }
    ]
   },
@@ -3805,7 +3805,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     }
    ]
   },
@@ -3821,7 +3821,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     }
    ]
   },
@@ -3837,7 +3837,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     }
    ]
   },
@@ -3853,7 +3853,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     }
    ]
   },
@@ -3869,7 +3869,7 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"assistent.reiter-verlauf\"].ja-reit",
      "mesure": "« Verlauf » +4px (boite)",
-     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/styles.js"
+     "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/assistentZieleStil.js"
     }
    ]
   },
