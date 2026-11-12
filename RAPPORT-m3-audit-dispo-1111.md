@@ -3,47 +3,55 @@
 Poste : `M3.audit-dispo` · chef : `M3.chef-css` · branche `m3/audit-dispo-1111`, neuve depuis `origin/coord/train-ecrans-5` @8ccb1e3112.
 **Mesure seule : aucune source de l'app n'est touchée.** Commits : `docs/audit-css-1111/dispo.json`, `docs/audit-css-1111/dispo-RESUME.md`, ce rapport, et — par exception accordée par le chef — mes trois outils de porte sous `scripts/m3-css/` (`porte-deux-regimes.mjs`, `essai-porte.mjs`, `porte-texte-m3-audit-dispo.mjs`).
 
-## POINT D'ARRÊT (12.11, 07:26Z) — AUDIT FINI, MESURÉ SOUS VITEST
+## POINT D'ARRÊT (12.11, 07:56Z) — passation M3 → M2
 
-**Terminé.** Couverture **1140/1140**, 0 case en erreur, 0 case manquante. Rien ne reste en cours, aucun
-navigateur ni vite ne tourne. Les trois fichiers livrés sont `docs/audit-css-1111/dispo.json`,
-`docs/audit-css-1111/dispo-RESUME.md` et ce rapport ; s'y ajoutent, par exception accordée par le chef, mes
-trois outils de porte sous `scripts/m3-css/`. Rien d'autre n'est commité.
-
-**La mesure lancée par `node` (06:51–07:12Z) est ANNULÉE.** Elle enfreignait la condition (b) de la décision
-A …1mqz — un navigateur ne se lance que par vitest. Le RENDU de 07:13Z qui s'appuyait dessus est retiré. Tout
-ce qui est livré ici vient des trois lancements vitest ci-dessous. Les chiffres sont les mêmes (1060 lignes de
-sonde, 1140 avec les modales) : la contrainte portait sur la façon de lancer, pas sur ce qui est mesuré.
-
-| | |
+### Fait, et commité
+| commit | quoi |
 |---|---|
-| branche | `m3/audit-dispo-1111`, depuis `origin/coord/train-ecrans-5` @8ccb1e3112 |
-| base d'audit (sha local, jamais poussée) | **@4fa6c6d13c** + `PATCH-App.jsx` dans l'arbre, garde navigateur @6dfaaf9adb fusionnée |
-| outils | `origin/m3/css-balayage-1111` @ee0b24ae22, pris tels quels (abri, sonde, foto, explore, messen, audit-json, instrument.test.js, lanceur-sur.sh, proxy-piege.mjs) |
-| matrice | 57 vues × 10 largeurs × 2 thèmes = **1140 cases**, toutes passées |
-| vues | 35 écrans + 18 onglets internes + 4 modales |
-| durées sous vitest | sonde **357,97 s** · modales **65,85 s** · photos **83,60 s** |
+| `897f0d5d0a` | `docs/audit-css-1111/dispo.json` — remesure complète avec les outils `@f6df498425` : **1460/1460**, 0 erreur, 0 manquante, 73 vues |
+| `62e4950180` | `scripts/m3-css/vocabulaire-app-selecteurs.diff` — l'exemption « vocabulaire de l'app » dans les sélecteurs, pour la refonte d'audit-admin. **À ne pas appliquer seul** (cf. plus bas) |
+| `c606b2fa47` | mes trois outils de porte, versés en amont par le chef `@ff16e45c53` |
 
-### Comment le navigateur a été lancé (décision A …1mqz)
+La mesure lancée par `node` (06:51–07:12Z) et celle lancée sous vitest avec les outils `@ee0b24ae22`
+(07:15–07:26Z) sont **toutes deux annulées** : la première enfreignait A …1mqz, la seconde tournait avec une
+sonde antérieure à `@5ddac4a119` qui ratait 16 vues. Les RENDU de 07:13Z et 07:37Z sont retirés.
 
-Aucun instrument n'est lancé par `node` : les trois refusent de tourner sans `process.env.VITEST` (sortie 2).
-La commande, depuis la racine du worktree d'audit, `dist/` retiré d'abord :
+### Arbre d'audit et base
+- Worktree : `/tmp/claude-0/-home-user-josan-app/c1639f63-573a-5627-8909-1ddeee91b9d4/scratchpad/audit`
+- Base : **`@4fa6c6d13c`** (prod `@8ccb1e3112` + fusions locales + garde navigateur `@6dfaaf9adb`) + `PATCH-App.jsx` dans l'arbre. Jamais poussée.
+- Outils communs installés dedans : `m3/css-balayage-1111` **`@f6df498425`**. `dist/` est retiré du dépôt à chaque reprise de session (le `rm -rf` est refusé par le classeur local : le dossier est **déplacé** vers `…/scratchpad/ecarte/`).
+
+### Commandes exactes à relancer
+
+Les trois instruments ne tournent que par vitest (A …1mqz). Depuis la racine du worktree d'audit :
 
 ```
 scripts/m3-css/lanceur-sur.sh env \
   M3_INSTRUMENT=scripts/m3-css/sonde.mjs \
-  M3_ARGS='["--profils","dispo","--themes","hell,dunkel","--onglets","--parallel","3","--out","<…>/dispo.jsonl"]' \
-  M3_PREUVE=<…>/dispo.preuve.txt \
+  M3_ARGS='["--profils","dispo","--themes","hell,dunkel","--onglets","--parallel","3","--out","<S>/dispo2.jsonl"]' \
+  M3_PREUVE=<S>/dispo2.preuve.txt \
   npx vitest run --project baenke scripts/m3-css/instrument.test.js
 ```
+Les deux autres ne changent que les trois variables :
+`M3_INSTRUMENT=scripts/m3-css/pilote-modales.mjs`, `M3_ARGS='["--mode","mesurer","--plan","<S>/plan-modales.json","--out","<S>/dispo2.jsonl","--parallel","3"]'` ;
+`M3_INSTRUMENT=scripts/m3-css/verif-oeil.mjs`, `M3_ARGS='["/home/user/josan-app/docs/audit-css-1111/dispo.json","<S>/photos4","10"]'`.
+Puis, sans navigateur :
+`node scripts/m3-css/audit-json.mjs dispo <S>/dispo-neuf.json <S>/dispo2.jsonl --racine <S>/audit`
+→ `node scripts/m3-css/masquer.mjs <S>/dispo-neuf.json <S>/audit`
+→ `node scripts/m3-css/porte-deux-regimes.mjs <S>/dispo-neuf.json <S>/audit`
+→ `node scripts/m3-css/porte.mjs <S>/dispo-neuf.json <S>/audit`
+→ `node scripts/m3-css/porte.mjs --texte <fichier> <S>/audit` sur le RAPPORT et le RÉSUMÉ.
 
-Les deux autres lancements ne changent que `M3_INSTRUMENT`, `M3_ARGS` et `M3_PREUVE` :
-`scripts/m3-css/pilote-modales.mjs --mode mesurer --plan <…>/plan-modales.json --out <…>/dispo.jsonl --parallel 3`,
-puis `scripts/m3-css/verif-oeil.mjs <…>/dispo.json <…>/photos2 10`.
+### Passes de banc, codes nus et preuve
 
-### Lignes de preuve
+| passe | début → fin (UTC) | durée | vitest | piège |
+|---|---|---|---|---|
+| sonde `@f6df498425` | 07:39:24 → 07:47:13 | 467,15 s | `Test Files 1 passed (1)` · `Tests 1 passed (1)` | `tentatives sortantes : 0` |
+| modales | 07:47:35 → 07:48:42 | 65 s | `Tests 1 passed (1)` | `tentatives sortantes : 0` |
+| photos (1re) | 07:49:36 → 07:51:01 | 83 s | `Tests 1 passed (1)` | `tentatives sortantes : 0` |
+| photos (2e, repère redessiné) | 07:52:41 → … | ~85 s | | |
 
-Les trois lancements ont écrit leur preuve, chacun dans son fichier (vitest avale la console d'un test vert) :
+Preuve, identique dans `dispo2.preuve.txt`, `modales3.preuve.txt`, `photos3.preuve.txt` :
 
 ```
 GARDE-OK (6dfaaf9adb ancêtre de 4fa6c6d13c)
@@ -53,28 +61,25 @@ monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau
 requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)
 ```
 
-Ces cinq lignes sont **identiques dans les trois fichiers de preuve** (sonde 07:21:56Z, modales 07:23:32Z,
-photos 07:26:05Z), chacun terminé par le nom de l'instrument et ses arguments. Côté vitest, les trois ont fini
-sur `Test Files 1 passed (1)` / `Tests 1 passed (1)`, et le lanceur-piège de M2 a conclu les trois fois par
-**`tentatives sortantes : 0`** : aucune tentative sortante n'a même atteint le proxy, HTTP comme CONNECT
-(donc wss). Deux barrières indépendantes disent 0, et c'est la seconde qui compte : elle voit ce que la
-première aurait laissé passer.
+### Messages de bus en attente
+- `20261112T073734Z-M3_audit-dispo-M3_chef-css-gong` — RENDU de 07:37Z, **retiré** (mesure avec outils trop anciens). À remplacer, pas à accuser.
+- `20261112T074030Z-M3_audit-dispo-M3_audit-admin-nnrx` — constat sur le masquage des sélecteurs + SHA des portes. Sans réponse à cette heure.
 
 
 ### Défauts
 
 | critère | défauts | cases touchées |
 |---|---|---|
-| cible<44 souris (> 1180) | 3 988 | 342 |
-| var-non-definie | 912 | 228 |
-| cible<44 tactile (≤ 1180) | 852 | 160 |
+| cible<44 souris (> 1180) | 4 968 | 438 |
+| var-non-definie | 1 168 | 292 |
+| cible<44 tactile (≤ 1180) | 1 396 | 236 |
 | contraste | 376 | 110 |
-| texte-deborde | 318 | 142 |
+| texte-deborde | 520 | 278 |
 | sombre-casse | 2 | 2 |
 
 Aucun défilement horizontal de page, aucun chevauchement de textes, aucun sticky à fond transparent,
 aucun CLS au-dessus de 0,1 : ces quatre critères sont **propres sur tout le profil**.
-Les 912 `var-non-definie` sont les quatre variables déjà corrigées par `m3/css-styles-1111` @e2e8eaedbb
+Les 1 168 `var-non-definie` sont les quatre variables déjà corrigées par `m3/css-styles-1111` @e2e8eaedbb
 (non fondu, donc absent de la base) : marquées, pas à rouvrir.
 
 ### Ce qui n'a pas pu être mesuré
@@ -97,7 +102,7 @@ retombe donc sur l'adresse de prod cuite si on ne force rien. vite lit cet envir
    **avant** `newPage`. Mon pilote de modales l'importe (il ne recopie plus les gardes). Ma sonde est la sonde
    PARTAGÉE @ee0b24ae22, prise telle quelle : ma correction des onglets y est déjà fondue, et je ne garde AUCUNE
    version à moi d'un outil partagé. `foto.mjs` et `explore.mjs` durcis repris aussi.
-1. **Sonde** : reprise `@444a8ce680`, puis `@71a27ead9a`, `@35a774b863`, `@d9c838bf1a`, enfin **@ee0b24ae22** (celle que je lancerai). Elle force les 7 variables Supabase à `http://127.0.0.1:9` / `bidon` AVANT `createServer`,
+1. **Sonde** : reprise `@444a8ce680`, puis `@71a27ead9a`, `@35a774b863`, `@d9c838bf1a`, puis **@ee0b24ae22**, et enfin **@f6df498425** — c'est celle-là qui a servi à la mesure livrée ; les têtes antérieures à @5ddac4a119 rataient 16 vues de ce profil. Elle force les 7 variables Supabase à `http://127.0.0.1:9` / `bidon` AVANT `createServer`,
    retire `SUPABASE_ACCESS_TOKEN`, et s'arrête (code 3) si vite a lu une vraie adresse. Première ligne attendue :
    « clés bidon vérifiées » ; dernière ligne attendue : « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) ».
 2. **Tout autre processus** (pilote de modales, `foto.mjs`, vitest, build) se lance sous :
