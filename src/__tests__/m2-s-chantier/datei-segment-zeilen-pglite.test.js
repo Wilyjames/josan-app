@@ -62,6 +62,7 @@ const ohne418600 = async (fn) => { await db.exec("begin"); try { await db.exec(A
 const tenue = () => q(`select s.quelle from public.app_state_datei_segmente s
                         where (select coalesce(array_agg(z.segment order by z.segment), '{}') from public.app_state_datei_segment z where z.quelle = s.quelle)
                               is distinct from (select coalesce(array_agg(u.seg order by u.seg), '{}') from unnest(s.segmente) u(seg))`);
+const melden = (t) => { if (process.env.DAT_MESSUNG) fs.appendFileSync(process.env.DAT_MESSUNG, t + "\n"); };
 const koerper = (sig) => w("select pg_get_functiondef($1::regprocedure)", [sig]);
 
 beforeAll(async () => {
@@ -132,18 +133,48 @@ describe("dat-05 · coût d'écriture de state:lohn (blocs lus, déterministe ; 
     coalesce(sum(pg_stat_get_xact_tuples_inserted(oid)) filter (where oid = 'public.app_state_datei_segment'::regclass), 0)::int i,
     coalesce(sum(pg_stat_get_xact_tuples_deleted(oid)) filter (where oid = 'public.app_state_datei_segment'::regclass), 0)::int d from pg_class`))[0];
   const schreiben = async (s) => { const a = await zaehl(); await db.query(`update public.app_state set value = ${blob(s)} where key = 'state:lohn'`); const z = await zaehl(); return { b: z.b - a.b, i: z.i - a.i, d: z.d - a.d }; };
-  it("réécriture identique et 1 % d'ids changés : au plus 3 × les blocs du monde sans 418600 ; la table enfant ne bouge que du diff", async () => {
+  const ANDERE = (s) => `(select jsonb_agg(jsonb_build_object('id', 'w' || g, 'text', repeat('w', 120) || ${s}))::text from generate_series(1, 3000) g)`;
+  const andereSchreiben = async (s) => { const a = await zaehl(); await db.query(`insert into public.app_state (key, value) values ('state:witness', ${ANDERE(s)}) on conflict (key) do update set value = excluded.value`); const z = await zaehl(); return { b: z.b - a.b, i: z.i - a.i, d: z.d - a.d }; };
+  /** Les trois écritures, dans un monde donné (blob de départ remis à l'identique avant chacune). */
+  const reihe = async () => {
+    await db.query(`update public.app_state set value = ${blob(0)} where key = 'state:lohn'`);
+    const gleich = await schreiben(0);
+    const prozent = await schreiben(30);
+    await andereSchreiben(1);
+    const andere = await andereSchreiben(2);
+    return { gleich, prozent, andere };
+  };
+  it("GARDE : la réécriture identique (cas le plus fréquent) coûte au plus 1,2 × le monde sans 418600, sans toucher la table enfant ; 1 % d'ids changés : au plus 3 ×, exactement le diff", async () => {
     await db.exec("begin");
     try {
-      await db.query(`update public.app_state set value = ${blob(0)} where key = 'state:lohn'`);
-      const mit = { gleich: await schreiben(0), prozent: await schreiben(30) };
-      await db.query(`update public.app_state set value = ${blob(0)} where key = 'state:lohn'`);
+      const mit = await reihe();
       await db.exec(ALT_FN.join("\n"));
-      const ohne = { gleich: await schreiben(0), prozent: await schreiben(30) };
+      const ohne = await reihe();
       expect({ i: mit.gleich.i, d: mit.gleich.d }).toEqual({ i: 0, d: 0 });            // identique : aucune ligne enfant touchée
+      expect(mit.gleich.b).toBeLessThanOrEqual(1.2 * ohne.gleich.b);
       expect({ i: mit.prozent.i, d: mit.prozent.d }).toEqual({ i: 30, d: 30 });         // 30 ids nouveaux, 30 disparus
-      expect(mit.gleich.b).toBeLessThanOrEqual(3 * ohne.gleich.b);
       expect(mit.prozent.b).toBeLessThanOrEqual(3 * ohne.prozent.b);
+    } finally { await db.exec("rollback"); }
+  });
+  it("TÉMOIN : une autre clé (hors des 12 du déclencheur) ne bouge pas — aucune ligne de segments, même coût que sans 418600", async () => {
+    await db.exec("begin");
+    try {
+      const mit = await reihe();
+      expect(await w("select count(*)::int from public.app_state_datei_segmente where quelle = 'state:witness'")).toBe(0);
+      expect(mit.andere.i + mit.andere.d).toBe(0);                                        // aucune ligne de la table enfant
+      await db.exec(ALT_FN.join("\n"));
+      const ohne = await reihe();
+      expect(mit.andere.b).toBeLessThanOrEqual(1.2 * ohne.andere.b);
+      melden(`dat-05 · écriture, blocs (avec / sans 418600) : state:lohn identique ${mit.gleich.b} / ${ohne.gleich.b} · 1 % ${mit.prozent.b} / ${ohne.prozent.b} · autre clé ${mit.andere.b} / ${ohne.andere.b}`);
+    } finally { await db.exec("rollback"); }
+  });
+  it("la garde ne saute pas le remplissage : une quelle dont la table enfant est vide est remplie même si segmente n'a pas changé", async () => {
+    await db.exec("begin");
+    try {
+      await db.query("delete from public.app_state_datei_segment where quelle = 'state:antraege'");   // table DÉRIVÉE, dans une transaction annulée
+      await db.query("select public.app_state_datei_vorkommen_bauen('state:antraege')");
+      expect(await tenue()).toEqual([]);
+      expect(await w("select count(*)::int from public.app_state_datei_segment where quelle = 'state:antraege'")).toBeGreaterThan(0);
     } finally { await db.exec("rollback"); }
   });
 });
@@ -180,7 +211,7 @@ describe("dat-05 · les corps", () => {
     const plus = zeilen(neu.vb).filter((z) => !zeilen(alt.vb).includes(z));
     const minus = zeilen(alt.vb).filter((z) => !zeilen(neu.vb).includes(z));
     expect(minus).toEqual(["declare r record; v_ok boolean;"]);
-    expect(plus[0]).toBe("declare r record; v_ok boolean; v_seg text[];");
+    expect(plus[0]).toBe("declare r record; v_ok boolean; v_seg text[]; v_alt text[];");
     expect(plus.join("\n")).not.toMatch(/app_state\b(?!_datei)/);   // le diff ne touche que les tables dérivées
   });
   it("421980 : les juges greffés appellent toujours kommt_vor(text, text) et kommt_vor_wert(text, text)", async () => {

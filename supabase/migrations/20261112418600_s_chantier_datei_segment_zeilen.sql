@@ -16,7 +16,10 @@
 --  ② app_state_datei_vorkommen_bauen(key) : create or replace, corps de 421970 MOT POUR MOT (segmente
 --     reste écrit : parité, retour arrière), plus, à la fin, le DIFF de la table enfant pour cette
 --     quelle, ENSEMBLISTE (except) : delete des segments disparus, insert des nouveaux ; une réécriture
---     identique ne touche aucune ligne et ne sonde aucune clé (mesuré en blocs, banc). Seule ligne changée ailleurs :
+--     identique ne touche aucune ligne et ne sonde aucune clé (mesuré en blocs, banc). GARDE (décision
+--     M1 15:17Z) : si segmente n'a pas changé et que la table enfant de cette quelle est déjà remplie, le
+--     diff est sauté (la réécriture identique, cas le plus fréquent, coûte presque comme aujourd'hui).
+--     Lignes changées ailleurs : le declare (+ v_seg, v_alt) et la lecture de l'ancien segmente. Seule ligne changée ailleurs :
 --     le declare reçoit v_seg text[].
 --  ③ app_state_datei_kommt_vor et _kommt_vor_wert : create or replace, corps de 421970 MOT POUR MOT,
 --     sauf « p_id = any(s.segmente) » qui devient « exists (select 1 from
@@ -59,7 +62,7 @@ language plpgsql
 security definer
 set search_path = public, pg_temp
 as $$
-declare r record; v_ok boolean; v_seg text[];
+declare r record; v_ok boolean; v_seg text[]; v_alt text[];
 begin
   select a.value, a.version, a.updated_at into r from public.app_state a where a.key = p_key;
   if not found or r.value is null then
@@ -68,6 +71,7 @@ begin
   end if;
   begin perform r.value::jsonb; v_ok := true;
   exception when others then v_ok := false; end;
+  select s.segmente into v_alt from public.app_state_datei_segmente s where s.quelle = p_key;   -- 418600 : pour la garde
   -- jedes verschiedene Stück zwischen zwei " (≤ 200 Zeichen). Das erste Stück (vor dem ersten ")
   -- ist kein Inhalt ; das letzte (nach dem letzten ") hat kein Paar : harmlos, nur mehr Stücke.
   insert into public.app_state_datei_segmente (quelle, version, am, laenge, segmente, echappements, json_ok)
@@ -83,6 +87,9 @@ begin
   -- 418600 (dat-05) : la table enfant suit, par DIFF ENSEMBLISTE (except, hachage) : seules les
   -- lignes des segments disparus ou nouveaux sont touchées ; aucune sonde de clé par segment.
   select s.segmente into v_seg from public.app_state_datei_segmente s where s.quelle = p_key;
+  -- GARDE (décision M1 15:17Z) : segmente inchangé et table enfant déjà tenue → rien à faire
+  if v_alt is not distinct from v_seg
+     and exists (select 1 from public.app_state_datei_segment y where y.quelle = p_key) then return; end if;
   delete from public.app_state_datei_segment z
    using (select y.segment from public.app_state_datei_segment y where y.quelle = p_key
           except select u.seg from unnest(v_seg) u(seg)) weg(seg)
