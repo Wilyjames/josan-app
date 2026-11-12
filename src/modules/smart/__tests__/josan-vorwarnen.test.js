@@ -146,4 +146,28 @@ describe("JA7 · auditKennzahlen est lu par un écran", () => {
     const html = renderToStaticMarkup(createElement(karte.default, { drole: "chefin", week: WOCHE, kennzahlenQuellen: KENNZAHLEN, anomalie: ANOMALIE, jetzt: JETZT }));
     expect(html).toBe("");
   });
+  it("AUS : la Lage est au bit près celle d'avant pour les quinze profils (aucune carte, aucun calcul visible)", () => {
+    expect(karte).not.toBeNull();
+    an(false);
+    for (const drole of PROFILE) {
+      const html = renderToStaticMarkup(createElement(karte.default, { drole, week: WOCHE, kennzahlenQuellen: KENNZAHLEN, anomalie: ANOMALIE, wachen: WACHEN, jetzt: JETZT }));
+      expect(html, drole).toBe("");
+    }
+  });
+});
+
+describe("JA7 · le Mitarbeiter (16e profil) ne reçoit rien", () => {
+  it("aucune phrase ArbZG, retard ni anomalie pour le Mitarbeiter (profil sans drole)", () => {
+    expect(modul).not.toBeNull();
+    for (const drole of [null, "mitarbeiter"]) {
+      const s = lauf(drole).saetze;
+      expect(s.filter((x) => x.art !== "wache"), String(drole)).toEqual([]);
+    }
+  });
+  it("EIN : la carte du Mitarbeiter ne rend rien", () => {
+    expect(karte).not.toBeNull();
+    an(true);
+    const html = renderToStaticMarkup(createElement(karte.default, { drole: null, week: WOCHE, kennzahlenQuellen: KENNZAHLEN, anomalie: ANOMALIE, jetzt: JETZT }));
+    expect(html).toBe("");
+  });
 });

@@ -45,4 +45,4 @@ update public.app_config set value = value - 'josan.vorwarnen' where key = 'read
 
 `src/modules/smart/__tests__/josan-vorwarnen.test.js` — 15 profils : chaque anomalie du banc donne exactement une
 phrase chez le bon profil, aucune ailleurs ; « Woher? » sur chacune ; `auditKennzahlen` importé par `vorwarnen.js`
-(0 importeur avant) et rendu par la carte ; AUS = rien. Rouge avant 15 (assertions), vert 25/25.
+(0 importeur avant) et rendu par la carte ; AUS = rien sur les 15 profils ; le Mitarbeiter (16e profil) ne reçoit rien. Rouge avant 15 (assertions), vert 28/28.
