@@ -55,7 +55,7 @@ namespace JosanCockpit
     {
         // La SEULE source du numéro de version : bauen.ps1 la relit pour écrire
         // versionen.json, et les attributs d'assemblage ci-dessus en dérivent.
-        public const string VERSION = "1.0.0";
+        public const string VERSION = "1.0.1";
 
         const string NAME = "Josan Cockpit";
         const string EXE = "JosanCockpit.exe";
