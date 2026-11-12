@@ -1,0 +1,90 @@
+diff --git a/src/AuthGate.jsx b/src/AuthGate.jsx
+index 5fa8c8fee3..be73cb15c0 100644
+--- a/src/AuthGate.jsx
++++ b/src/AuthGate.jsx
+@@ -629,7 +629,7 @@ export default function AuthGate() {
+           // PR-off-l-03 : réseau mort mais `navigator.onLine` vrai (Wi-Fi sans Internet) — la lecture tombe SANS
+           // statut HTTP (postgrest : status 0) avant l'échéance du veilleur : la mémoire de l'appareil est essayée
+           // ici, comme en mode avion. Une RÉPONSE du serveur (statut ≥ 1, « kein_profil ») passe telle quelle.
+-          if (erg.zustand === "fehler" && !(Number(status) > 0) && ausDemGedaechtnis() === "offline_weiter") return;
++          if (erg.zustand === "fehler" && !(Number(status) > 0) && ausDemGedaechtnis() === "offline_weiter") { notausgangRef.netzTot = true; return; }
+           setLadeGrundS(erg.zustand === "fehler" ? ladeGrund(error, status) : null);
+           // n°165 : le fait établi est REPORTÉ tel quel — jamais réduit à un
+           // profil nul, dont l'écran ne peut plus dire s'il vient d'un refus
+@@ -666,7 +666,7 @@ export default function AuthGate() {
+       .catch(() => {
+         fertig();
+         if (cancel || durchDenNotausgang) return;
+-        if (ausDemGedaechtnis() === "offline_weiter") return;   // PR-off-l-03 : un rejet (fetch coupé) est un échec de réseau
++        if (ausDemGedaechtnis() === "offline_weiter") { notausgangRef.netzTot = true; return; }   // PR-off-l-03 : un rejet (fetch coupé) est un échec de réseau
+         setLadeGrundS("server"); setZustand("fehler");
+         setProfile(null);
+       });
+diff --git a/src/__tests__/preuves-1111/off-l-03-startwache-netz-tot.test.js b/src/__tests__/preuves-1111/off-l-03-startwache-netz-tot.test.js
+new file mode 100644
+index 0000000000..4c67e31624
+--- /dev/null
++++ b/src/__tests__/preuves-1111/off-l-03-startwache-netz-tot.test.js
+@@ -0,0 +1,40 @@
++// off-l-03 ② (M2.fautes-app, 12.11.2026) — réseau MORT mais navigator.onLine vrai : après l'entrée par la mémoire de
++// l'appareil (correctif PR-off-l-03, AuthGate.jsx), la garde de démarrage effaçait la session (« anmelden ») parce
++// qu'elle croyait l'appareil en ligne. Sous l'interrupteur `start_wache_netz_tot` (AUS), AuthGate marque l'entrée
++// due au réseau (`notausgangRef.netzTot`) et StartWache la dit « hors ligne » à la règle (src/lib/startWache.js,
++// inchangée) : « ok », la session reste. L'interrupteur se lit HORS LIGNE (schalterAnGemerkt, off-l-03 ③, backendFlag.js). PATCH docs/PATCHS-fautes-app-1112/off-l-03-startwache-netz-tot.md.
++import { describe, it, expect } from "vitest";
++import { readFileSync } from "node:fs";
++import { startWacheEntscheid } from "../../lib/startWache.js";
++
++const AG = readFileSync(new URL("../../AuthGate.jsx", import.meta.url), "utf8");
++const SW = readFileSync(new URL("../../components/StartWache.jsx", import.meta.url), "utf8");
++/** L'expression `offline` RÉELLE de StartWache, exécutée. */
++const offlineVon = ({ onLine, netzTot, an }) => {
++  const zeile = /const offline = (.+?); const sichtbar = /.exec(SW)[1];
++  return new Function("navigator", "r", "schalterAnGemerkt", "return " + zeile + ";")({ onLine }, { notausgang: { current: true, netzTot } }, (k) => an && k === "start_wache_netz_tot");
++};
++const urteil = (o) => startWacheEntscheid({ bootSichtbar: true, durchNotausgang: true, abgelaufen: false, schonEntschieden: false, offline: offlineVon(o) });
++
++describe("off-l-03 ② · réseau mort, onLine vrai : la garde de démarrage n'efface pas une session valable", () => {
++  it("AuthGate marque l'entrée par la mémoire due au RÉSEAU (statut 0 et rejet)", () => {
++    expect(AG).toContain('ausDemGedaechtnis() === "offline_weiter") { notausgangRef.netzTot = true; return; }');
++    expect(AG.split("notausgangRef.netzTot = true").length - 1).toBe(2);
++  });
++  it("EIN : réseau mort (onLine vrai) + entrée par la mémoire → « ok » (la session reste)", () => {
++    expect(urteil({ onLine: true, netzTot: true, an: true })).toBe("ok");
++  });
++  it("AUS : comme avant → « anmelden » (session effacée)", () => {
++    expect(urteil({ onLine: true, netzTot: true, an: false })).toBe("anmelden");
++  });
++  it("EIN : entrée par la mémoire SANS échec réseau (serveur lent) → « anmelden », comme avant", () => {
++    expect(urteil({ onLine: true, netzTot: false, an: true })).toBe("anmelden");
++  });
++  it("StartWache lit l'interrupteur par schalterAnGemerkt (lisible sans réseau), pas par schalterAn", () => {
++    expect(SW).toContain('schalterAnGemerkt("start_wache_netz_tot")');
++    expect(SW).not.toContain('schalterAn("start_wache_netz_tot")');
++  });
++  it("témoin mode avion (onLine faux) → « ok », EIN ou AUS", () => {
++    expect(urteil({ onLine: false, netzTot: false, an: false })).toBe("ok");
++  });
++});
+diff --git a/src/components/StartWache.jsx b/src/components/StartWache.jsx
+index 877a0a9b31..4750e6e21b 100644
+--- a/src/components/StartWache.jsx
++++ b/src/components/StartWache.jsx
+@@ -2,7 +2,7 @@
+ // rendu par AuthGate reste l'élément de l'app tel quel (les bancs le lisent),
+ // la garde vit à côté. La règle et son pourquoi : lib/startWache.js.
+ import { useEffect, useRef } from "react";
+-import { START_WACHE_MS, startWacheEntscheid, bootSichtbar, sitzungAbgelaufen, hilfeZeigen } from "../lib/startWache.js";
++import { START_WACHE_MS, startWacheEntscheid, bootSichtbar, sitzungAbgelaufen, hilfeZeigen } from "../lib/startWache.js"; import { schalterAnGemerkt } from "../data/backendFlag.js";
+ 
+ export function useStartWache({ session = null, aktiv = false, notausgang = null, onZurAnmeldung = null, onAbmelden = null, ms = START_WACHE_MS } = {}) {
+   const entschieden = useRef(null);   // le jeton pour lequel la garde a déjà tranché
+@@ -14,7 +14,7 @@ export function useStartWache({ session = null, aktiv = false, notausgang = null
+     let weg = null; let uhr = null; let wartetAufNetz = false;
+     const amNetz = () => { wartetAufNetz = false; uhr = setTimeout(pruefen, ms); };   // FAUTE StartWache (A.l-horsligne) : le réseau revient → la même minuterie, une fois
+     const pruefen = () => {
+-      const r = rufe.current; const offline = typeof navigator !== "undefined" && navigator.onLine === false; const sichtbar = bootSichtbar(document);
++      const r = rufe.current; const offline = (typeof navigator !== "undefined" && navigator.onLine === false) || (!!(r.notausgang && r.notausgang.netzTot) && (() => { try { return schalterAnGemerkt("start_wache_netz_tot"); } catch { return false; } })()); const sichtbar = bootSichtbar(document);
+       const urteil = startWacheEntscheid({
+         bootSichtbar: sichtbar,
+         durchNotausgang: !!(r.notausgang && r.notausgang.current),

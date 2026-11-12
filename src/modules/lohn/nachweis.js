@@ -34,7 +34,7 @@ import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrec
 import { absenzBezahlt, maVertragAm, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { schalterAn as nwSchalterAn } from "../../data/backendFlag.js"; export const NACHWEIS_FEIERTAG_VERTRAG_AM_SCHALTER = "lohn:nachweis_feiertag_vertrag_am", NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER = "lohn:nachweis_verlauf_feiertage_berechnet"; const nwSchalter = (k) => { try { return nwSchalterAn(k) === true; } catch { return false; } };   /* c-lohn1 11.11.2026 : N1 / N2, interrupteurs AUS (paie) */
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
 // réseau ; le Nachweis reste aussi calculable hors app qu'auparavant.
-import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld, azkSchlussauszahlung } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { azkImKontoGilt, minijobDeckelGilt, minijobDeckeln, minijobGrenze, vmaAussendienstZeilen, vmaAussendienstSumme, vmaAussendienstBueroZeilen } from "../../lib/lnOptimierung.js"; /* 09.11.2026 · LN-OPTIMIERUNG ① ② ⑦ */ import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
+import { festsatzMerken, festsatzAufteilen, festsatzZeileAn } from "./nachweisFestsatz.js"; import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld, azkSchlussauszahlung } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { azkImKontoGilt, minijobDeckelGilt, minijobDeckeln, minijobGrenze, vmaAussendienstZeilen, vmaAussendienstSumme, vmaAussendienstBueroZeilen } from "../../lib/lnOptimierung.js"; /* 09.11.2026 · LN-OPTIMIERUNG ① ② ⑦ */ import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 
@@ -244,7 +244,7 @@ const TAGE_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
  *  qu'alors il l'affirme, au lieu de le recopier. */
 export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = [],
   azkVormonat = 0, sollStunden = null, ohneEigenenSoll = false, ist = {},
-  vmaAusLohn = null, mindestAusLohn = null, befund = null, azkKorrekturen = null, azkEinstellungen = null, azkGuthabenBezahlbar = null, azkVormonatAufbau = 0, azkBezahlbar = null }) {   // LN-ABGLEICH 04.11.2026 : `azkVormonatAufbau` — der Aufbau des Vormonats (Stunden), in diesem Monat ausgezahlt (`azkVormonatAufbauFuer`)   // B-13 : `azkGuthabenBezahlbar` — bezahlbares AZK-Guthaben (Stunden) vor dem Abbau, aus der Kette ; null = 0
+  vmaAusLohn = null, mindestAusLohn = null, befund = null, azkKorrekturen = null, azkEinstellungen = null, azkGuthabenBezahlbar = null, azkVormonatAufbau = 0, azkBezahlbar = null, festsatzZeile = undefined }) {   // LN-ABGLEICH 04.11.2026 : `azkVormonatAufbau` — der Aufbau des Vormonats (Stunden), in diesem Monat ausgezahlt (`azkVormonatAufbauFuer`)   // B-13 : `azkGuthabenBezahlbar` — bezahlbares AZK-Guthaben (Stunden) vor dem Abbau, aus der Kette ; null = 0
   // 29.09.2026 · Z3, clause 226 — LE STUNDENZETTEL NE FOUILLE PLUS `state:ist`.
   // `(ist || {})[e.id]` disait DEUX choses à la fois : « prends la case » et
   // « s'il n'y a pas de magasin, fais comme s'il était vide ». La seconde est
@@ -482,6 +482,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   let einsatzLohnExakt = 0;   // Σ (Grundlohn + Zusatz) × heures, par Einsatz
   const zusatzExakt = {};     // la part de Zusatz du même Σ, par code
   const letzterTagJeCode = {}; // E2b : le jour qui donne son taux IMPRIMÉ au code
+  const festJeCode = {};      // P052-4 : la part payée à un taux EXPLICITE, par code (nachweisFestsatz.js)
   for (const z of zeilen) {
     if (z.art !== "einsatz") continue;
     const h = (z.netMin || 0) / 60;
@@ -489,6 +490,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     einsatzLohnExakt += h * hk.satz;
     if (z.code && hk.zusatz) zusatzExakt[z.code] = (zusatzExakt[z.code] || 0) + h * hk.zusatz;
     if (z.code) letzterTagJeCode[z.code] = z.datum;
+    festsatzMerken(festJeCode, z.code, h, hk, grundsatz);
   }
   // LA ligne de Lohnart des Einsätze du mois — celle que la paie verse.
   const einsatzLohn = geldLinie(einsatzLohnExakt);
@@ -521,6 +523,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // pouvoir refaire « 13 jours × 14,00 € » de tête.
     vma: 0,
   };
+  festsatzAufteilen(lohnkosten, festJeCode, { an: festsatzZeile === undefined ? festsatzZeileAn() : !!festsatzZeile, stunden: zaehler.funktionen });   // P052-4 (interrupteur lohn_nachweis_festsatz_zeile, AUS) : la part au taux explicite sur la ligne de sa fonction
   const vmaTage = zeilen.reduce((s, z) => s + (z.vma ? 1 : 0), 0);
   const vmaZahlTage = zeilen.reduce((s, z) => s + (z.vmaZahlt ? 1 : 0), 0);
   // La ligne du gabarit — TOUT le VMA du mois, arrondi une fois (n°230).
