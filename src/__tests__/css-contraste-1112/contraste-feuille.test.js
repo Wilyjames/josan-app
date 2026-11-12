@@ -14,6 +14,8 @@ import { jetons, wert, paar } from "./_kontrast.js";
 const SEUIL = 4.5;
 const T = jetons(css);
 const THEMEN = [["clair", T.hell], ["sombre", T.dunkel]];
+/** Fond attendu de .lnp/.lnwb : papier du thème en clair, carte du hotfix sombre (dunkel.js) en sombre. */
+const FOND_LNP = { clair: "var(--grund)", sombre: "var(--flaeche)" };
 /** La propriété d'un sélecteur dans un thème : la règle sombre gagne en sombre. */
 const im = (sel, prop, n) => (n === "sombre" && wert(css, `[data-theme=dark] ${sel}`, prop)) || wert(css, sel, prop);
 const pruefe = (n, vorne, hinten, th) => {
@@ -31,12 +33,13 @@ describe("W9 · familles de la feuille, en clair et en sombre", () => {
   it("7 · le Postfach LN (.lnp) peint le fond du thème, et l'encre du thème s'y lit", () => {
     for (const [n, th] of THEMEN) {
       const fond = im(".lnp", "background", n);
-      expect([n, fond]).toEqual([n, "var(--grund)"]);
+      // Verdict M2 (a), 12.11 : en sombre, le fond est celui du hotfix sombre de M2 (src/styles/dunkel.js, var(--flaeche)).
+      expect([n, fond]).toEqual([n, FOND_LNP[n]]);
       pruefe(n, "var(--tinte)", fond, th);
     }
   });
   it("8 · la préparation LNW (.lnwb) peint le même fond que .lnp", () => {
-    for (const [n] of THEMEN) expect([n, im(".lnwb", "background", n)]).toEqual([n, "var(--grund)"]);
+    for (const [n] of THEMEN) expect([n, im(".lnwb", "background", n)]).toEqual([n, FOND_LNP[n]]);
     expect(wert(css, ".lnwb", "border")).toMatch(/var\(--linie\)/);
   });
   it("9 · la ligne de tâche du Postfach LN (.lnp-aufgabe), sur le fond ET sur la carte du thème", () => {
