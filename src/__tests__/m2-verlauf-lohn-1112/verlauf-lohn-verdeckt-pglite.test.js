@@ -7,7 +7,10 @@
 // Chemins, profil par profil (15 dispo + 2 MA) :
 //   direkt = select sur event_log (RLS) · seite = verlauf_seite() · refs = verlauf_zu_refs()
 //   richt = verlauf_richtigstellungen() · nutzung = verlauf_nutzung(rôle) — les 4 RPC sont SECURITY DEFINER.
-// ROUGE sans la migration (fonctions absentes) ; VERT avec.
+// ROUGE sans le correctif : VL_OHNE_431350=1 joue le même monde (le 35 entier) mais SAUTE seulement
+// 20261112431350 ; anwenden() n'existe pas et ne fait rien ; les lectures AN = AUS. Rouges attendus,
+// nommés : ① ③ ④ (TL, QM, EL lisent encore la paie) ⑥ ⑦ ⑧ ⑨ (Fixgehalt). ② et ⑤ restent verts (rien à changer).
+// VERT avec 431350.
 // =============================================================================
 import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen, als, KONTEN } from "../audit-droits/_welt.js";
@@ -16,6 +19,8 @@ import { ZEILEN, LOHN, REFS } from "./_zeilen.js";
 const MIT_BETRAEGEN = ["master", "chefin", "lohn"];            // administrator, geschaeftsfuehrung, lohn
 const MA = ["ma", "ma2"];
 const ROLLE = { master: "administrator", chefin: "geschaeftsfuehrung", lohn: "lohn", teamleiter: "teamleiter", qm: "qualitaetsmanagement" };
+const OHNE = process.env.VL_OHNE_431350 === "1";
+const MIGRATION = "20261112431350_m2_verlauf_lohn_verdeckt.sql";
 const FN = ["event_log_partition_anlegen", "verlauf_seite", "verlauf_zu_refs", "verlauf_richtigstellungen", "verlauf_nutzung"];
 
 let db;
@@ -25,7 +30,7 @@ const q = async (s, p) => (await db.query(s, p)).rows;
 const schalter = (an) => q(an
   ? `update public.app_config set value = value || '{"verlauf:lohn_verdeckt":"an"}'::jsonb where key = 'read_from'`
   : `update public.app_config set value = value - 'verlauf:lohn_verdeckt' where key = 'read_from'`);
-const anwenden = async () => (await q(`select public.verlauf_lohn_maske_anwenden() r`))[0].r;
+const anwenden = async () => (OHNE ? "sans 431350 : rien" : (await q(`select public.verlauf_lohn_maske_anwenden() r`))[0].r);
 const namen = (rows) => [...new Set(rows.map((r) => ids.get(String(r.i))).filter(Boolean))].sort();
 const versuch = async (f) => { try { return await f(); } catch (e) { return `refus:${e.code || "?"}`; } };
 const bild = async () => ({
@@ -57,7 +62,7 @@ const ohneLohn = (x) => (Array.isArray(x) ? x.filter((n) => !LOHN.has(n)) : x);
 describe("431350 · la paie du Verlauf réservée à lohn.betraege_lesen", () => {
   let bildVorher, ersteAnwendung, aus, an, anErgebnis, zurueckErgebnis, bildZurueck, zurueck;
   beforeAll(async () => {
-    db = await weltAufbauen();
+    db = await weltAufbauen({ ohne: OHNE ? [MIGRATION] : [] });
     BRUT = (await q(`select to_regprocedure('public.verlauf_seite_brut(text,timestamptz,timestamptz,text,timestamptz,bigint,integer)') is not null b`))[0].b;
     await q(`insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing`);
     for (const [name, , z] of ZEILEN) {
@@ -103,7 +108,9 @@ describe("431350 · la paie du Verlauf réservée à lohn.betraege_lesen", () =>
     }
   });
 
-  it("④ AN : TL et QM (la fuite mesurée en prod) lisaient la paie sous AUS et ne la lisent plus", () => {
+  it("④ AN : TL et QM (la fuite mesurée en prod) lisaient la paie sous AUS et ne la lisent plus ; EL non plus par les RPC", () => {
+    expect(aus.einsatzleiter.seite.filter((n) => LOHN.has(n)).length, "einsatzleiter seite AUS").toBeGreaterThan(0);
+    for (const weg of WEGE) if (Array.isArray(an.einsatzleiter[weg])) expect(an.einsatzleiter[weg].filter((n) => LOHN.has(n)), `einsatzleiter ${weg}`).toEqual([]);
     for (const wer of ["teamleiter", "qm"]) {
       expect(aus[wer].direkt.filter((n) => LOHN.has(n)).length, wer).toBeGreaterThan(0);
       for (const weg of WEGE) if (Array.isArray(an[wer][weg])) expect(an[wer][weg].filter((n) => LOHN.has(n)), `${wer} ${weg}`).toEqual([]);

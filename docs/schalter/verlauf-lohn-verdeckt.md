@@ -77,3 +77,4 @@ Gemessen auf 176 000 Zeilen, Median von 5 (Bank `verlauf-lohn-kosten-pglite`):
 - **G10** (20261111429910, `verlauf.lohn_maske_serveur`, nicht gesetzt): durch 431350 abgedeckt. Die Audit-Zeile `buero_konditionen` (Fixgehalt) steht im Prädikat. Unter AN zeigt keine Zeile mehr einem Konto ohne `lohn.betraege_lesen` ein Fixgehalt (Bank ⑨). G10 wird laut M2 archiviert und nie gesetzt.
 - `monatsabschluesse` (Audit) fällt nicht unter das Prädikat. In Prod hat die Tabelle 0 Zeilen (M2).
 - **Bank**: `src/__tests__/m2-verlauf-lohn-1112/`. Mit `AUDIT_DF_DIR=<FILE-35 v3 + 431220>` spielt sie den 35 ganz, dann 431350.
+  Mit zusätzlich `VL_OHNE_431350=1` spielt sie denselben 35 **ohne** 431350: rot sind ① ③ ④ ⑥ ⑦ ⑧ ⑨ (Teamleiter, QM, Einsatzleiter lesen Lohn und Fixgehalt), grün bleiben ② ⑤.
