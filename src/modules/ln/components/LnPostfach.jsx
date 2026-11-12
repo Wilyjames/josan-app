@@ -98,7 +98,7 @@ import {
   postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
   KEINE_FRIST, KEINE_PERSON, ARCHIV_OHNE_ZUORDNUNG_TEXT,
 } from "../postfachFile.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { lnOrdreZutunAn } from "../lnOrdre.js";   /* LN-ORDRE W3 (12.11) : « Prüfen » depuis la lecture Eingang */ import { lnKorrekturGrundListe, grundListeSetzen, grundListeTor } from "../korrekturGrund.js"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import { zurUnterschriftMelden } from "../zurUnterschrift.js"; import LnEingangTafel from "./LnEingangTafel.jsx";   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { lnOrdreZutunAn, lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   /* LN-ORDRE W3 (12.11) : « Prüfen » depuis la lecture Eingang */ import { lnKorrekturGrundListe, grundListeSetzen, grundListeTor } from "../korrekturGrund.js"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import { zurUnterschriftMelden } from "../zurUnterschrift.js"; import LnEingangTafel from "./LnEingangTafel.jsx";   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
 
 const SICHT_ZUTUN = "zutun";
 const SICHT_ZEITRAUM = "zeitraum";
@@ -674,7 +674,7 @@ export default function LnPostfach({
                   : tt("Die Fassung ist geprüft und darf zur Unterschrift hinausgehen.")}
             onClick={() => d.dokumentId && mitPorte(
               async () => { const r = await dokumentAblage.freigeben(d.dokumentId, { von: wer }); await zurUnterschriftMelden(r, { data }); return r; }, "Bereit zur Unterschrift")}>   {/* AUD E6 ③ (05.11.2026) : la libération sonne chez les destinataires de la Fassung */}
-            ✅ {tt("Bereit zur Unterschrift")}
+            {lnOrdreUnterschriftAn() ? `✉ ${tt(ZUR_UNTERSCHRIFT_SENDEN)}` : <>✅ {tt("Bereit zur Unterschrift")}</>}   {/* LN-ORDRE W5 : sous AN, un seul verbe pour la libération */}
           </button>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.annehmen"
             disabled={!rechte.annehmen.darf || laeuft || !d.dokumentId

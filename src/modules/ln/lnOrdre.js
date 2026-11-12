@@ -86,6 +86,29 @@ export function lnOrdreEntscheidAn() {
 /** Les gestes de DÉCISION du Postfach, réservés au droit `ln` sous AN. */
 export const LN_ENTSCHEID_GESTEN = Object.freeze(["annehmen", "korrektur", "archivieren"]);
 
+// ------------------------------------------------------------
+//  WAGON W5 — SIGNATURE : UN MOT. `read_from["ln:ordre_unterschrift"] = "an"`,
+//  AUS par défaut. À AN : les deux boutons qui libèrent une Fassung pour la
+//  signature disent le même verbe, « Zur Unterschrift senden » — hier
+//  « ✅ Bereit zur Unterschrift » (LN-Postfach) et « 🔓 Zur Unterschrift
+//  freigeben » (Dokument-Schirm). Les deux font déjà le même geste (libérer
+//  + sonner chez les destinataires, zurUnterschrift.js). L'ÉTAT garde son nom
+//  (« Bereit zur Unterschrift », lib/dokument/vertrauen.js : non touché).
+//  Ce que W5 NE fait PAS (dit au runbook) : fusionner les deux familles de
+//  cloches — le serveur gère rappels et retrait par préfixe.
+//  Runbook : docs/schalter/ln-ordre-unterschrift.md.
+// ------------------------------------------------------------
+export const LN_ORDRE_UNTERSCHRIFT_SCHALTER = "ln:ordre_unterschrift";
+let UNTERSCHRIFT_ERZWUNGEN;
+/** Banc seulement : true/false force, null rend la main à la carte read_from. */
+export function lnOrdreUnterschriftSetzen(an) { UNTERSCHRIFT_ERZWUNGEN = an == null ? undefined : !!an; }
+export function lnOrdreUnterschriftAn() {
+  if (UNTERSCHRIFT_ERZWUNGEN !== undefined) return UNTERSCHRIFT_ERZWUNGEN;
+  try { return schalterAn(LN_ORDRE_UNTERSCHRIFT_SCHALTER) === true; } catch { return false; }
+}
+/** Le verbe unique de la libération pour signature (sous AN). */
+export const ZUR_UNTERSCHRIFT_SENDEN = "Zur Unterschrift senden";
+
 /** Les quatre groupes. Même forme que LN_BEREICHE (LnBereiche.jsx les lit tels quels). */
 export const LN_ORDRE_GRUPPEN = Object.freeze([
   { id: "zutun", icon: "inbox", ic: "📥", titel: "Zu tun",
