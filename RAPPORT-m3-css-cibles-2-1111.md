@@ -113,6 +113,14 @@ Tête : la dernière de `m3/css-cibles-2-1111` poussée (le RENDU du bus en donn
 - **W7** (`m3/css-cibles-app-1111`, `stammFelderZiele.css`, `monatZiele.css`) : pas touché.
 - **Fuhrpark KW** (exclu) : la règle `fuhrparkZieleStil` ne nomme aucune classe `.kf-lt-*` et ne touche pas `FahrzeugBedarf.jsx`.
 
+## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
+
+- Fait : W5c fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @2027940db2).
+- Bancs du wagon + LECTEURS (73) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 1188 passed (1188), code 0. Build (adresses factices) code 0, dist/assets 135.
+- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
+- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
+- Rouges : aucun.
+
 ## POINT D'ARRÊT
 
 Wagon complet, poussé, toutes les preuves rejouées sur la tête finale. Rien en cours, rien en attente.
