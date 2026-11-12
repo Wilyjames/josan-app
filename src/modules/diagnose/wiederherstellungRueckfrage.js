@@ -12,7 +12,7 @@
 //  remonte telle quelle. Fichier neuf : DiagnoseView est cité par ligne.
 // ============================================================
 import { frage } from "../../lib/frage.js";
-import { WIEDERHERSTELLUNG_OHNE_RUECKWEG } from "../../lib/backup.js";
+import { WIEDERHERSTELLUNG_OHNE_RUECKWEG, WIEDERHERSTELLUNG_MONATE_FRAGE, monateWiederOeffnenBestaetigen } from "../../lib/backup.js";   // T25 v3 : la question des mois rouverts (fin du fichier)
 
 export const OHNE_RUECKWEG_FRAGE = "Kein Rückweg möglich — trotzdem überschreiben?";
 export const OHNE_RUECKWEG_NICHTS = "Wiederherstellung abgebrochen — es wurde nichts überschrieben.";
@@ -24,7 +24,7 @@ export const istOhneRueckwegRefus = (e) => !!(e && e.rueckwegVerloren && String(
  *  de continuer sans filet. */
 export async function wiederherstellenMitRueckfrage(lauf, { ohne, tt = (x) => x, fragen = frage } = {}) {
   try { return await lauf(); }
-  catch (e) {
+  catch (e) { if (istMonateRefus(e)) return await t25MonateRueckfrage(e, lauf, { ohne, tt, fragen });   // T25 v3 (12.11, propriétaire 13:55Z) : mois rouverts / Freigaben retirées → la liste, puis OUI explicite
     if (!istOhneRueckwegRefus(e)) throw e;
     const ok = await fragen({ titel: tt(OHNE_RUECKWEG_FRAGE), gefahr: true, text: e.message,
       details: tt("Der aktuelle Stand konnte vorher nicht gesichert werden. Wird jetzt trotzdem überschrieben, gibt es keinen Weg zurück."),
@@ -32,4 +32,28 @@ export async function wiederherstellenMitRueckfrage(lauf, { ohne, tt = (x) => x,
     if (!ok || (typeof ok === "object" && ok.ok === false)) return null;
     return await ohne();
   }
+}
+
+// ============================================================
+//  T25 v3 (12.11.2026, M2.chef-lib-a ; décision du propriétaire 13:55Z) — CONFIRMATION.
+//  Une photo d'avant une clôture ROUVRE des mois de bureau et RETIRE des Freigaben de paie. La restauration
+//  s'arrête avant d'écrire (lib/backup.js, WIEDERHERSTELLUNG_MONATE_FRAGE) ; ici la liste est montrée, avec
+//  le mot à frapper. OUI → la même restauration repart, confirmée pour CETTE photo seulement ; non → `null`,
+//  rien n'est écrit. La confirmation est oubliée à la sortie, quoi qu'il arrive.
+// ============================================================
+export const MONATE_FRAGE = "Geschlossene Monate wieder öffnen?";
+export const istMonateRefus = (e) => !!(e && e.monateWiederOffen && String(e.message || "").startsWith(WIEDERHERSTELLUNG_MONATE_FRAGE));
+async function t25MonateRueckfrage(e, lauf, { ohne, tt, fragen }) {
+  const d = e.monateWiederOffen || {};
+  const monate = (d.monate_geoeffnet || []).map((x) => x.monat);
+  const freigaben = (d.freigaben_entfernt || []).map((x) => x.monat + " · " + (x.name || x.mitarbeiter_ref));
+  const text = [monate.length ? tt("Wieder geöffnet werden:") + " " + monate.join(", ") : "",
+    freigaben.length ? tt("Zurückgenommen werden die Lohnfreigaben:") + " " + freigaben.join(", ") : ""].filter(Boolean).join("\n");
+  const ok = await fragen({ titel: tt(MONATE_FRAGE), gefahr: true, text,
+    details: tt("Diese Sicherung stammt von vor dem Monatsabschluss. Wird sie wiederhergestellt, sind diese Monate wieder offen und diese Lohnfreigaben zurückgenommen."),
+    wort: tt("WIEDER ÖFFNEN"), okLabel: tt("Wiederherstellen und Monate öffnen") });
+  if (!ok || (typeof ok === "object" && ok.ok === false)) { monateWiederOeffnenBestaetigen(null); return null; }
+  monateWiederOeffnenBestaetigen(e.sicherungId);
+  try { return await wiederherstellenMitRueckfrage(lauf, { ohne, tt, fragen }); }
+  finally { monateWiederOeffnenBestaetigen(null); }
 }

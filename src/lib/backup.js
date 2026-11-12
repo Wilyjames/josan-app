@@ -986,13 +986,13 @@ export async function tabellenFotografieren({ art = "manuell", wer = null, grund
 /** Rendre les tables telles que la photo les portait. REMPLACE, n ajoute pas :
  *  une restauration est un retour dans le temps, pas une fusion. Meme contrat
  *  que ci-dessus, l echec se REND au lieu de lever. */
-export async function tabellenWiederherstellen(sicherungId) {
+export async function tabellenWiederherstellen(sicherungId, { bestaetigt = false } = {}) {   // T25 v3 (12.11) : `bestaetigt` = le OUI de la personne (mois rouverts / Freigaben retirées), envoyé au serveur SEULEMENT s'il est donné
   if (!sicherungId) return { fehler: "keine Sicherungs-Id", tabellen: 0, zeilen: 0 };
   if (DEMO || istGlobalDemo()) return { uebersprungen: "demo", tabellen: 0, zeilen: 0 };
   try {
     const { supabase } = await import("../supabase.js");
     if (!supabase) return { fehler: "kein Server", tabellen: 0, zeilen: 0 };
-    const { data, error } = await supabase.rpc("wiederherstellung_tabellen", { p_sicherung_id: sicherungId });
+    const { data, error } = await supabase.rpc("wiederherstellung_tabellen", bestaetigt ? { p_sicherung_id: sicherungId, p_bestaetigt: true } : { p_sicherung_id: sicherungId });
     if (error) return { fehler: error.message, tabellen: 0, zeilen: 0 };
     return { tabellen: (data && data.tabellen) || 0, zeilen: (data && data.zeilen) || 0 };
   } catch (e) {
@@ -1651,12 +1651,12 @@ const schreibOrdnung = (k) => {
 const MOTIF_PHOTO_SANS_TABLES = "Die Sicherung enthielt keine Tabellen: Der Speicher steht wieder auf dem Stand der Sicherung, die Tabellen sind auf dem späteren Stand geblieben.";   // F12c : lu à l'écran de la Diagnose — allemand, comme le motif de la cascade (04.11)
 const MOTIF_TABLES_REFUSEES = "Die Wiederherstellung hat die Tabellen nicht erreicht: ";
 
-export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null, ohneRueckweg = false } = {}) {   // H3 (06.11.2026) : `ohneRueckweg`, fin du fichier
+export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null, ohneRueckweg = false, monateBestaetigt = false } = {}) {   // H3 (06.11.2026) : `ohneRueckweg`, fin du fichier
   // 17.10.2026 (train 4, W1) — le geste le plus lourd du fichier demande le
   // droit a chaque appel, avant meme de juger la photo.
   nurMaster(rolle);
   const fehler = backupPruefen(obj);
-  if (fehler) throw new Error(fehler);
+  if (fehler) throw new Error(fehler); const t25Bestaetigt = await t25MonateVorher(obj, monateBestaetigt);   // T25 v3 (12.11, propriétaire 13:55Z) : AVANT toute écriture, la liste des mois rouverts et des Freigaben retirées ; sans OUI, on s'arrête (fin du fichier)
   // 04.09.2026, agents (audit ENTSCHEIDUNGEN — « seul recours = backup global,
   // DiagnoseView.jsx:769 » ; SZENARIEN S39) — UNE RESTAURATION S'ANNULE.
   // Elle écrasait TOUTE l'application et rechargeait la page : si la photo
@@ -1985,7 +1985,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   let tabellen = { uebersprungen: "keine Tabellen in der Momentaufnahme" };
   const sicherungId = obj && obj.tabellenSicherungId;
   if (sicherungId) {
-    tabellen = await tabellenWiederherstellen(sicherungId);
+    tabellen = await tabellenWiederherstellen(sicherungId, { bestaetigt: t25Bestaetigt });
   } else if (!DEMO && !istGlobalDemo()) {
     try {
       const { supabase } = await import("../supabase.js");
@@ -2269,3 +2269,37 @@ async function h3FotoSicher(lesen, was = "Stand vor der Wiederherstellung") {   
 // lecture a été servie par le serveur (présente ou absente) ; le 401 et toute
 // lecture tombée effacent la version (storage.js:492). Sans notes, rien.
 function h3L(notiz, k, v) { if (notiz) { notiz.versucht.add(k); if (!frischGelesen(k)) notiz.unsicher.add(k); } return v; }   /* l-f12 (11.11.2026) — LIRE PAR VAGUES : `breite` lectures partent ensemble, la vague suivante attend la fin de celle-ci ; le résultat garde l'ordre de `liste`. Borné exprès : des blobs en rafale feraient tomber la borne de lecture. VAGUE JUGÉE (`notiz`) : le juge h3L regarde l'état de la clé à la FIN de sa lecture ; en vague, une relecture réussie par un autre écran peut passer entre la chute et ce regard. Dès qu'une lecture est tombée pendant la vague (compteur collant de lib/lesungGefallen.js : 401 comme 503), toute la vague est RELUE une clé après l'autre — le jugement d'avant, mot pour mot — et une clé dont la valeur relue diffère de celle de la vague est notée non sûre : la photo ne porte jamais une valeur de repli prise pour une lecture. */ async function inWellen(liste, breite, lesen, notiz = null) { const aus = []; for (let i = 0; i < liste.length; i += breite) { const teil = liste.slice(i, i + breite), vor = lesungenGefallenSeitLaden(), werte = await Promise.all(teil.map((x) => lesen(x))); if (lesungenGefallenSeitLaden() !== vor) for (let n = 0; n < teil.length; n++) { const v = await lesen(teil[n]); if (notiz && JSON.stringify(v) !== JSON.stringify(werte[n])) notiz.unsicher.add(teil[n]); werte[n] = v; } aus.push(...werte); } return aus; }   /* l-f12 : CE QU'UNE PHOTO NE RÉÉCRIT JAMAIS — l'audit des remises à zéro (« il survit », Q48 / r363.7) et les filets `backup:*` de la maison (le filet de CE geste, la coupure, les sauvegardes automatiques). `sammleBackup` ne les emporte pas ; un fichier d'un ancien état, ou retouché, qui les porte vidait le journal et remplaçait le chemin de retour qu'on venait de poser. Rien n'est effacé : la clé est sautée, et le retour la nomme (`geschuetzt`). */ function nieAusDerPhoto(k) { return k === ADMIN_RESET_AUDIT_KEY || String(k).startsWith("backup:"); }   /** R24-01 : LA PHOTO JUGÉE, pour les appelants d'ailleurs (photo d'avant une suppression) — refuse si une lecture est tombée pendant la photo. */ export function sammleBackupSicher(opt = {}, was = "Sicherung abgebrochen: Stand") { return h3FotoSicher((h3Notiz) => sammleBackup({ ...opt, h3Notiz }), was); }
+
+// ============================================================
+//  T25 v3 (12.11.2026, M2.chef-lib-a ; décision du propriétaire 13:55Z) — UNE RESTAURATION NE ROUVRE
+//  RIEN SANS LE DIRE. Une photo d'avant une clôture rouvre des mois de bureau et retire des Freigaben de
+//  paie. Le serveur (20261112431310) le mesure SANS RIEN ÉCRIRE (`wiederherstellung_pruefen`) et refuse la
+//  restauration sans confirmation. Ici, AVANT la première écriture de `backupWiederherstellen` :
+//    · rien à confirmer, ou pas de tables dans la photo, ou monde démo : on continue, comme avant ;
+//    · une liste : on s'arrête par une erreur qui la porte (`monateWiederOffen`) ; l'écran la montre
+//      (modules/diagnose/wiederherstellungRueckfrage.js) et ne relance qu'après un OUI explicite, par
+//      `monateBestaetigt: true` ou par `monateWiederOeffnenBestaetigen(id)` (OUI pour CETTE photo seulement) ;
+//    · serveur sans la porte (431310 pas encore posée) : on continue, comme avant ;
+//    · toute autre erreur de la vérification : on s'arrête, rien n'est écrit.
+// ============================================================
+export const WIEDERHERSTELLUNG_MONATE_FRAGE = "Wiederherstellung angehalten: Diese Sicherung öffnet geschlossene Monate wieder oder nimmt Lohnfreigaben zurück";
+let t25BestaetigtFuer = null;   // l'id de la photo pour laquelle la personne a dit OUI (une seule à la fois)
+export function monateWiederOeffnenBestaetigen(sicherungId) { t25BestaetigtFuer = sicherungId || null; }
+async function t25MonateVorher(obj, monateBestaetigt) {
+  const id = obj && obj.tabellenSicherungId;
+  if (!id || DEMO || istGlobalDemo()) return false;
+  if (monateBestaetigt || (t25BestaetigtFuer && t25BestaetigtFuer === id)) return true;
+  const { supabase } = await import("../supabase.js");
+  if (!supabase) return false;
+  const { data, error } = await supabase.rpc("wiederherstellung_pruefen", { p_sicherung_id: id });
+  if (error) {
+    const c = String(error.code || "");
+    if (c === "PGRST202" || c === "42883") return false;   // porte absente : base d'avant 431310
+    throw Object.assign(new Error("Wiederherstellung angehalten: Prüfung nicht möglich (" + (error.message || c) + ")"), { cause: error });
+  }
+  if (!data || !data.bestaetigung_noetig) return false;
+  const m = (data.monate_geoeffnet || []).map((x) => x.monat);
+  const f = (data.freigaben_entfernt || []).map((x) => x.monat + " · " + (x.name || x.mitarbeiter_ref));
+  throw Object.assign(new Error(WIEDERHERSTELLUNG_MONATE_FRAGE + (m.length ? " — Monate: " + m.join(", ") : "") + (f.length ? " — Lohnfreigaben: " + f.join(", ") : "")),
+    { monateWiederOffen: data, sicherungId: id });
+}
