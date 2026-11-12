@@ -50,6 +50,8 @@
 --     D'autres changements de cette fiche sont ignorés (elle est en lecture seule).
 --   · TITRE NORMALISÉ pour le jumeau : bords, casse, espaces multiples (nk_titel_norm).
 --   · Le double clic : une Meldung rangée du même nom avec le même texte → rien de plus.
+--   · (relecture M2.fautes-serveur …4mvv) l'écho n'est retiré que si la Meldung rangée est à
+--     l'auteur de la session ; le WHEN de trg_14 filtre la clé (comme trg_15t / trg_15u).
 --   · Les doublons déjà créés ne sont PAS repris (aucune réécriture de données).
 --
 -- ROLLBACK (rejouable) : enlever l'interrupteur suffit :
@@ -109,10 +111,12 @@ declare
   v_erg     jsonb;
   v_weg     text[] := '{}';
   v_zu      jsonb := '{}'::jsonb;   -- id du jumeau → les Ergänzungen à ajouter
+  v_name    text;
 begin
   if public.app_state_grundschluessel(new.key) <> 'state:nichtkonformitaeten' then return new; end if;
   if not public.app_state_ma_sitzung() then return new; end if;
   if old.value is not distinct from new.value then return new; end if;
+  select a.ma_name into v_name from public.app_state_ma_akte() a;   -- la clé de nom de la session (comme la part)
   begin
     v_alt := old.value::jsonb;
     v_neu := new.value::jsonb;
@@ -134,6 +138,7 @@ begin
                                                    then a.t -> 'ergaenzungen' else '[]'::jsonb end) with ordinality x(k, m)
      where jsonb_typeof(a.t) = 'object' and jsonb_typeof(x.k) = 'object' and jsonb_typeof(x.k -> 'meldung') = 'object'
        and (x.k #>> '{meldung,id}') = (v_e ->> 'id')
+       and v_name is not null and public.app_state_ma_namensschluessel(x.k #>> '{meldung,erfasstVon}') = v_name   -- SA Meldung seulement
        and case when v_e ? 'sid' then (x.k #>> '{meldung,sid}') is not distinct from (v_e ->> 'sid')
                 else ((x.k -> 'meldung') - 'ergaenzungen') = (v_e - 'ergaenzungen') end
      order by a.o, x.m
@@ -221,7 +226,8 @@ drop trigger if exists trg_14_nk_zweite_meldung on public.app_state;
 create trigger trg_14_nk_zweite_meldung
   before update on public.app_state
   for each row
-  when (coalesce(current_setting('request.jwt.claims', true), '') <> ''
+  when (new.key in ('state:nichtkonformitaeten', 'demo:state:nichtkonformitaeten')
+        and coalesce(current_setting('request.jwt.claims', true), '') <> ''
         and coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') <> 'service_role')
   execute function public.app_state_nk_zweite_meldung();
 

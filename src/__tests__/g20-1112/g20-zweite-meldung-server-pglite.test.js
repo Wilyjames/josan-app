@@ -201,4 +201,20 @@ describe("G20 · la seconde Meldung du Mitarbeiter (chemin réel : sa part, sa f
     await maMeldet(MELDUNG({ sid: "s-anna-autre", titel: "Licht defekt" }));
     expect((await stand()).map((n) => n.id)).toEqual(["NK-1", "NK-20261030-0002"]);
   });
+  it("⑬ l'écho n'est retiré que pour SA Meldung : un autre MA qui reprendrait id + sid d'Anna garde sa fiche (pas d'oracle d'existence)", async () => {
+    await schalter(true);
+    await setzen(db, K, [NK1()]);
+    await maMeldet(MELDUNG());
+    await schalter(false);
+    const vor = await eigenLesen(db, "bert", K);
+    const fremd = MELDUNG({ titel: "Licht defekt", erfasstVon: "Bert Brandt", beschreibung: "Lampe aus" });
+    await als("bert", () => db.query("select public.app_state_eigen_schreiben($1, $2, $3)",
+      [K, JSON.stringify([...(vor ? vor.value : []), fremd]), vor ? vor.version : null]));
+    expect((await stand()).map((n) => [n.id, n.erfasstVon])).toEqual([["NK-1", "Lili Lang"], ["NK-20261030-0002", "Bert Brandt"]]);
+  });
+  it("⑭ trg_14 filtre la clé dans son WHEN (state:nichtkonformitaeten et demo:) : les autres écritures ne l'appellent pas", async () => {
+    const r = (await db.query("select pg_get_triggerdef(oid) d from pg_trigger where tgname = 'trg_14_nk_zweite_meldung' and tgrelid = 'public.app_state'::regclass")).rows;
+    expect(r.length, "le déclencheur existe (rouge sans la migration)").toBe(1);
+    expect(r[0].d).toMatch(/new\.key = ANY \(ARRAY\['state:nichtkonformitaeten'::text, 'demo:state:nichtkonformitaeten'::text\]\)/);
+  });
 });
