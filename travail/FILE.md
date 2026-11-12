@@ -38,11 +38,11 @@
 | T32 | M3 | basse | PRIS par M3.chef-css @07:33Z (démarre au RENDU audit ~07:45Z) | — | concepts/T32.md — Écrans vides et en-têtes harmonisés |
 | T33 | M3 | normale | RENDU @72ee1719a6 (m3/t33-1112) | — | concepts/T33.md — Tutoriel des profils bureau |
 | T34 | M3 | normale | RENDU @1de8477944 (m3/t34-1112) | — | concepts/T34.md — Tableau de bord métier : Lohn, Verwaltung, LN, Material |
-| T35 | M3 | basse | PRIS par M3.t39-35 @07:35Z | — | concepts/T35.md — QM : PDF de l'Audit-Mappe ; Datencenter : rapport partagé |
+| T35 | M3 | basse | RENDU @4afafe2a99 (m3/t35-1112) | — | concepts/T35.md — QM : PDF de l'Audit-Mappe ; Datencenter : rapport partagé |
 | T36 | A.chef-uniques | normale | PRIS par A.chef-uniques (fenêtre A.u-app1) @07:35Z | — | concepts/T36.md — Sortir les gros écrans d'App.jsx |
 | T37 | A.chef-lib | haute | PRIS par A.t37 (session_016ocQJYDjr2myruHJi9mfzE) @07:59Z | — | concepts/T37.md — Temps de travail (ArbZG) bloquant à l'écriture du plan |
 | T38 | M2 | basse | PRIS par M2.fautes-serveur @07:59Z | — | concepts/T38.md — Exigences Deutsche Bahn (après les lots de sécurité) |
-| T39 | M3 | normale | PRIS par M3.t39-35 @07:35Z | — | concepts/T39.md — Boîte commune par domaine (Postfach pro Profil) |
+| T39 | M3 | normale | RENDU @ec55cdbe01 (m3/t39-1112) | — | concepts/T39.md — Boîte commune par domaine (Postfach pro Profil) |
 | T40 | A.chef-lib | normale | PRIS par A.t40 (session_016ocQJZumu9A1CsoF7U5aqv) @07:59Z | — | concepts/T40.md — Alerte carburant par le serveur |
 | T41 | A.chef-lib | normale | PRIS par A.t41 (session_016ocQJbT7q8YCnFzzympc8r) @08:05Z | — | concepts/T41.md — LN signé : signataire identifié par son compte |
 | T42 | M1 | normale | PRIS par M1.ba-01 @08:03Z (fait @45f8ea8e97) | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
