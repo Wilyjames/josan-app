@@ -106,9 +106,9 @@ export function RadarKarte({ r, onGehZu }) {
         : !r.gemessen
           ? <p className="jd-leer" data-anker="lage.radar.leer">{tt("Radar")}: {tt("noch keine Audit-Probe")}</p>
           : <>
-            <p className="lage-radar-satz" data-anker="lage.radar.score">
+            <p data-anker="lage.radar.score">
               {tt("Radar")}: <b>{r.score} %</b>, <b>{r.luecken}</b> {tt(r.luecken === 1 ? "Lücke" : "Lücken")}
-              <span className="lage-radar-wo"> · {r.baustellen} {tt(r.baustellen === 1 ? "Baustelle geprüft" : "Baustellen geprüft")}</span>
+              <span> · {r.baustellen} {tt(r.baustellen === 1 ? "Baustelle geprüft" : "Baustellen geprüft")}</span>
             </p>
             <ul className="jd-liste lage-radar-liste">
               {r.schwaechste.map((x) => (
@@ -137,8 +137,8 @@ export function RelaisKarte({ r }) {
             ? <ul className="jd-liste lage-relais-liste">
               {r.wartet.map((x) => (
                 <li key={x.id} data-anker="lage.relais.wartet" data-relais={x.id}>
-                  <span className="lage-relais-von">{tt("Frage von")} {tt(profilWort(x.von_profil))}:</span> <span>{x.frage}</span>
-                  {" "}<span className="lage-relais-wo" data-anker="lage.relais.antworten">{tt("Antworten in der Glocke")}</span>
+                  <span>{tt("Frage von")} {tt(profilWort(x.von_profil))}:</span> <span>{x.frage}</span>
+                  {" "}<span data-anker="lage.relais.antworten">{tt("Antworten in der Glocke")}</span>
                 </li>))}
             </ul>
             : <p className="jd-leer" data-anker="lage.relais.leer">{tt("Keine Frage wartet auf dich.")}</p>}

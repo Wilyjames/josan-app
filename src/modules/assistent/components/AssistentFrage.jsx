@@ -822,7 +822,7 @@ export default function AssistentFrage({
         <p className="ja-hinweis" data-anker="assistent.lernen.weniger">
           {tt("Weniger davon, weil du")} {LERNEN_SCHWELLE}× {tt("Nein gesagt hast")}:{" "}
           {wenigerHier.map((id) => (
-            <span key={id} className="ja-lernen" data-familie={id}>
+            <span key={id} data-familie={id}>
               {tt(FRAGEN[id].beispiel)}{" "}
               <button type="button" className="ja-btn" data-anker="assistent.lernen.rueckgaengig" onClick={() => lernenRueckgaengig(id)}>{tt("Rückgängig")}</button>{" "}
             </span>

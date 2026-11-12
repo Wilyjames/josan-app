@@ -28,7 +28,7 @@
 //  vaut `[]` et se dit « aucun ». `null ≠ []` : c'est le n°450, et un « 0
 //  Dokumente » affiché sur une lecture refusée serait le même mensonge.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -256,6 +256,9 @@ export default function AkteAnsicht({
     return { qualis, durch, verlauf };
   };
   const [probe, setProbe] = useState(null);
+  // SMART CH6 (12.11) : chaque probe calculée (bouton « Audit-Probe » ou paquet) est rangée pour la Lage
+  // (smart.radar_lage ; AUS : aucun appel). Par effet, pour que les deux calculs gardent leur forme (banc AUD-D18-004).
+  useEffect(() => { if (probe) radarAblegen(probe); }, [probe]);
   const [paket, setPaket] = useState(null);
   const [paketDeckung, setPaketDeckung] = useState(null);
   const [laeuft, setLaeuft] = useState("");
@@ -479,8 +482,7 @@ export default function AkteAnsicht({
     setLaeuft("probe");
     try {
       const pd = await probeDaten();
-      const p = auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen(pd) });
-      setProbe(p); radarAblegen(p);   // SMART CH6 (12.11) : la dernière probe du chantier est rangée pour la Lage (smart.radar_lage ; AUS : aucun appel)
+      setProbe(auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen(pd) }));
     } finally { setLaeuft(""); }
   };
 
@@ -498,7 +500,7 @@ export default function AkteAnsicht({
       // l'inverse). La sonde se refait à chaque paquet, sur les sources du
       // moment, et l'écran montre celle qui a vraiment servi.
       const probeJetzt = auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen(await probeDaten()) });   // AUD-D18-004
-      setProbe(probeJetzt); radarAblegen(probeJetzt);   // SMART CH6 (12.11) : idem (AUS : aucun appel)
+      setProbe(probeJetzt);
       // K2 : la couverture MESURÉE fait tomber la lacune « deckung_nicht_bewertet »
       // que l'ancien appel déclarait toujours. Le paquet porte les règles lues.
       const r = await nachweisPaketVorbereiten({
