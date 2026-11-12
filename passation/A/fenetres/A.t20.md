@@ -2,7 +2,7 @@
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Fenêtre du compte A, chef A.chef-lib. Ligne T20 de la file : « Journal Verlauf : sortir les archives du stockage général » (travail/concepts/T20.md).
-- Branche : a/t20-1112 @bf52308d31, base prod 33a coord/train-ecrans-5 @bcf6e6d236.
+- Branche : a/t20-1112 @3323a2f4f9 (base base prod 33a coord/train-ecrans-5 @bcf6e6d236.
 - Seul auteur de : src/lib/verlaufArchivTabelle.js (neuf) ; 3 lignes de src/lib/verlauf.js (l.30, l.1432, l.1570, modifiées sur place, nombre de lignes inchangé = 1782) ; supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql (numéro attribué, NUMEROS.md) ; src/__tests__/t20/t20-verlauf-archiv-tabelle-pglite.test.js ; RAPPORT-a-t20-1112.md ; ce fichier.
 
 ## FAIT aujourd'hui
@@ -18,12 +18,12 @@
 - Commit poussé, rapport sur la branche.
 
 ## EN COURS
-- Voisins : 1107 lecteurs de verlauf.js (grep), liste explicite SANS *-browser ni parcours-* (23 retirés), env -u VITE_SUPABASE_*. Puis comparaison des rouges avec la prod.
+- Rien. RENDU envoyé 08:32Z (20261112T083219Z-A_t20-A_chef-lib-6n1p).
+- Voisins : 1107 lecteurs, 12 171 tests, 12 168 verts, 3 sautés, 0 rouge.
+- Tête a/t20-1112 @3323a2f4f9 ; 33b @ed6b4c7ad0 : derrière 3, devant 2 ; merge-tree 5260af9a2d, sans conflit.
 
 ## À FAIRE
-1. Lire les voisins ; rejouer tout rouge sur la prod @bcf6e6d236 pour trier préexistant / dû à T20.
-2. git merge-tree --write-tree contre la 33b @ed6b4c7ad0, LU avant le RENDU.
-3. RENDU à A.chef-lib (tête, devant/derrière @ed6b4c7ad0, merge-tree, fichiers, bancs). Point d'arrêt « fini ».
+- Rien. POINT D'ARRÊT : fini. Répondre si A.chef-lib ou A.mig demande une reprise.
 
 ## J'ATTENDS
 - Rien pour avancer. Pour la pose : relecture A.mig de 20261112402120, puis A (staging puis prod).
