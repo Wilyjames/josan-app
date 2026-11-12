@@ -33,6 +33,26 @@ Neue Rechte (`role_permissions`, nur Hinzufügen, wird beim Umlegen nach dem Rec
 
 Kein Recht wird entzogen.
 
+Die Migration selbst fügt diese Zeilen schon ein, auch wenn der Schalter auf AUS steht (von M2 angenommen). Nach den Produktionsrechten sind es 13 Zeilen (Rolle → Recht):
+
+| Rolle | Recht |
+|---|---|
+| administrator | `fuhrpark.voll_lesen` |
+| fahrgemeinschaft | `fuhrpark.voll_lesen` |
+| fuhrpark | `fuhrpark.voll_lesen` |
+| geschaeftsfuehrung | `fuhrpark.voll_lesen` |
+| kraftstoff | `fuhrpark.voll_lesen` |
+| lohn | `fuhrpark.voll_lesen` |
+| qualitaetsmanagement | `fuhrpark.voll_lesen` |
+| verwaltung | `fuhrpark.voll_lesen` |
+| administrator | `fuhrpark.kosten_lesen` |
+| geschaeftsfuehrung | `fuhrpark.kosten_lesen` |
+| projektmanager | `fuhrpark.kosten_lesen` |
+| qualitaetsmanagement | `fuhrpark.kosten_lesen` |
+| statistiker | `fuhrpark.kosten_lesen` |
+
+Unter AUS wirken diese Zeilen nicht: Die Policies und die Lesematrix fragen sie nur unter AN ab.
+
 Funktionen:
 - `fuhrpark_fs_anwenden()`, `fuhrpark_fs_rechte_ergaenzen()`, die Garde und die Sicht: nur service_role bzw. intern.
 - `fuhrpark_fs_voll()`, `fuhrpark_fs_kosten()`, `fuehrerscheine_planung()`: für authenticated, nicht für anon (Bank ⑦).
@@ -65,6 +85,18 @@ select public.fuhrpark_fs_anwenden();   -- → 'aus'
 Lesematrix und Dispo-Spec sind danach wieder genau die vorherigen (Bank ⑥). Die neuen Rechte bleiben stehen und wirken unter AUS nicht.
 
 WICHTIG: Der Schalter allein wirkt nur auf die Tabellen-Policies. Erst `fuhrpark_fs_anwenden()` gleicht Lesematrix und Spec an. Beide Zeilen gehören zusammen.
+
+## Genaue Reihenfolge (von M2 angenommen)
+
+Umlegen, zwei Gesten, in dieser Reihenfolge und direkt nacheinander:
+1. `app_config.read_from["fuhrpark:fuehrerschein_tl_el"] = "an"` setzen (die zwei Zeilen `insert … on conflict do nothing` und `update …` oben).
+2. `select public.fuhrpark_fs_anwenden();` muss `'an'` liefern.
+
+Zurück, zwei Gesten, in dieser Reihenfolge:
+1. Den Schlüssel `fuhrpark:fuehrerschein_tl_el` aus `read_from` entfernen (`update … set value = value - …`).
+2. `select public.fuhrpark_fs_anwenden();` muss `'aus'` liefern.
+
+Zwischen Geste 1 und Geste 2 gilt der Schalter schon für die Tabellen-Policies, aber Lesematrix und Spec stehen noch auf der alten Stellung. Geste 2 darf also nicht vergessen werden. Ein erneuter Aufruf von `fuhrpark_fs_anwenden()` ändert nichts mehr.
 
 ## Offene Punkte (M2 / Inhaber)
 - Der eigene Führerschein eines Dispo-Kontos bleibt im Klartext, wenn das Konto einen Mitarbeiter trägt (`app_state_eigene_ids`).

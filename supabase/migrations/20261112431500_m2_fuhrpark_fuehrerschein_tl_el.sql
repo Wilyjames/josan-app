@@ -101,6 +101,12 @@ select 1,
        (select lm.permission from public.app_state_lesematrix lm where lm.grundschluessel = 'state:fuhrpark'),
        (select s.spec -> 'dispo' from public.app_state_eigen_spec s where s.grundschluessel = 'state:fuhrpark')
 on conflict (id) do nothing;
+-- A.mig (c) : toute table neuve a sa classe (sinon la sortie d'usine refuse)
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key)
+values ('fuhrpark_fs_vorher', 'system',
+        'M2 permis (12.11.2026) : une ligne, la lesematrix et la part dispo de state:fuhrpark d''avant 20261112431500, pour le retour AUS exact (fuhrpark_fs_anwenden). Aucune donnée de la maison.',
+        null)
+on conflict (tabelle) do nothing;
 
 create or replace function public.fuhrpark_fs_an()
 returns boolean
@@ -112,6 +118,7 @@ as $$
   select coalesce((select c.value ->> 'fuhrpark:fuehrerschein_tl_el'
                      from public.app_config c where c.key = 'read_from'), '') = 'an';
 $$;
+revoke all on function public.fuhrpark_fs_an() from public, anon, authenticated;
 
 -- ② ---------------------------------------------------------------------------
 -- les champs de coût DANS les parties visibles de state:fuhrpark (fuhrpark/repository.js :

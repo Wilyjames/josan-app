@@ -39,6 +39,11 @@ const schalter = async (wert) => {
     wert == null ? [] : [wert]);
   return (await q(`select public.fuhrpark_fs_anwenden() r`))[0].r;
 };
+// A.mig (c) : l'empreinte de TOUT ce que la bascule peut toucher, tabellen_klassen comprise
+const abdruck = async () => (await q(`select md5(
+    coalesce((select row_to_json(lm)::text from public.app_state_lesematrix lm where lm.grundschluessel = 'state:fuhrpark'), '-')
+ || coalesce((select row_to_json(es)::text from public.app_state_eigen_spec es where es.grundschluessel = 'state:fuhrpark'), '-')
+ || coalesce((select string_agg(row_to_json(k)::text, '|' order by k.tabelle) from public.tabellen_klassen k), '-')) m`))[0].m;
 const stand = async () => ({
   perm: (await q(`select permission from public.app_state_lesematrix where grundschluessel = 'state:fuhrpark'`))[0].permission,
   dispo: (await q(`select spec -> 'dispo' d from public.app_state_eigen_spec where grundschluessel = 'state:fuhrpark'`))[0].d,
@@ -80,7 +85,7 @@ async function zeileEinfuegen(tabelle, werte) {
 }
 
 describe("20261112431500 · permis : TL et EL voient classe et validité, sans numéro ni coûts", () => {
-  let vorher, ausSicht;
+  let vorher, ausSicht, abdruckVorher;
   beforeAll(async () => {
     db = await weltAufbauen();
     // _welt remplace role_permissions APRÈS les migrations ; sans la migration, la fonction manque (banc rouge essai par essai)
@@ -92,6 +97,7 @@ describe("20261112431500 · permis : TL et EL voient classe et validité, sans n
     await zeileEinfuegen("fahrzeug_kosten", {});
     await db.exec("set session_replication_role = origin");
     vorher = await stand();
+    abdruckVorher = await abdruck().catch(() => null);
     ausSicht = {};
     for (const wer of [...TL_EL, ...VOLL, ...NUR_DISPO]) ausSicht[wer] = await sicht(wer);
   }, 600000);
@@ -227,8 +233,27 @@ describe("20261112431500 · permis : TL et EL voient classe et validité, sans n
     expect(await stand()).toEqual(vorher);
     expect(await schalter(null)).toBe("aus");
     expect(await stand()).toEqual(vorher);
+    // A.mig (c) : md5 avant / après un aller-retour AN → AUS, tabellen_klassen comprise
+    expect(await abdruck()).toBe(abdruckVorher);
+    const kl = await q(`select klasse from public.tabellen_klassen where tabelle = 'fuhrpark_fs_vorher'`);
+    expect(kl).toEqual([{ klasse: "system" }]);
     await wertSetzen();
     expect((await direkt("teamleiter")).fuehrerscheine["zora-z"].nummer).toBe(NR);
+  });
+
+  it("⑦ bis A.mig (b) : anon n'exécute AUCUNE fonction neuve — appel réel → 42501", async () => {
+    const aufrufe = ["fuhrpark_fs_an()", "fuhrpark_fs_rechte_ergaenzen()", "fuhrpark_fs_kostenfelder()",
+      "app_state_fuhrpark_dispo_sicht(null::jsonb)", "app_state_fuhrpark_garde(null::jsonb, null::jsonb)",
+      "fuhrpark_fs_anwenden()", "fuhrpark_fs_voll()", "fuhrpark_fs_kosten()", "fuehrerscheine_planung()"];
+    for (const a of aufrufe) {
+      await db.exec("set role anon");
+      let code = "ok";
+      try { await db.query(`select public.${a}`); } catch (e) { code = e.code; } finally { await db.exec("reset role"); }
+      expect(code, a).toBe("42501");
+    }
+    for (const r of ["anon", "authenticated"]) {
+      expect((await q(`select has_function_privilege($1, 'public.fuhrpark_fs_an()', 'execute') ok`, [r]))[0].ok, `${r} fuhrpark_fs_an`).toBe(false);
+    }
   });
 
   it("⑦ droits des fonctions : anwenden, rechte_ergaenzen, garde, sicht hors de portée des sessions ; voll, kosten, planung pour authenticated", async () => {
