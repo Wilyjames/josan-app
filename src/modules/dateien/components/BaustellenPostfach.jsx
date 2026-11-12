@@ -73,6 +73,7 @@ import { offeneRueckgaben, normName as matNormName } from "../../material/logic.
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Fahrzeugpostfach : un seul comportement, un seul journal.
 import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx";
+import { stilEinsetzen as postfachTelefonStil, schirmMarkieren as postfachSchirmMarkieren } from "../postfachTelefon.js";   // H-CSS-POSTFACH (12.11) : densité téléphone, posée une fois dans <head>, retirée du cadre au démontage
 // 11.09.2026, seconde reprise — LA DATE D'UNE PIÈCE NE S'INVENTE PAS ICI.
 // `datumVon` est la règle de la maison pour « le premier champ de date
 // renseigné d'un enregistrement » (dokumentation/logic.js) : ts, datum, am,
@@ -685,6 +686,10 @@ export default function BaustellenPostfach(props) {
   // une personne dans chaque écriture ; la personne de la session d'abord, le
   // rôle en dernier recours (patron de la maison, App.jsx l.2530).
   const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("LN-Management");
+  // H-CSS-POSTFACH (12.11.2026) — la densité téléphone de CET écran : la feuille
+  // est posée une fois dans <head>, et le marqueur `data-schirm-postfach` ne vit
+  // que tant que l'écran est monté (le cadre de Wochenplan et de Mehr ne bouge pas).
+  useEffect(() => { postfachTelefonStil(); return postfachSchirmMarkieren(); }, []);
   // « Ajouter » n'est possible que si le montage fournit les setters d'état
   // (vue autonome + modal Kasten) — sinon le Postfach reste en LECTURE (§3.3).
   // 03.09.2026, R21 (défaut ④) — ET LE DROIT, MAINTENANT QU'IL EXISTE.
@@ -1300,8 +1305,8 @@ export default function BaustellenPostfach(props) {
                 const ma = maByName(sd, m.name);
                 return (
                   <span key={m.name} className="team-pill" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                    👷 {m.name}{m.funktion ? <em className="fns" style={{ fontStyle: "normal" }}> · {m.funktion}</em> : null}
-                    <ContactActions name={m.name} tel={(ma && ma.tel) || ""} mail={(ma && ma.email) || ""} size="sm" showLabel={false} />
+                    <span className="bp-name">👷 {m.name}{m.funktion ? <em className="fns" style={{ fontStyle: "normal" }}> · {m.funktion}</em> : null}</span>
+                    <span className="kontakt-akt"><ContactActions name={m.name} tel={(ma && ma.tel) || ""} mail={(ma && ma.email) || ""} size="sm" showLabel={false} /></span>
                   </span>);
               })}
             </div>}
