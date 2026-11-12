@@ -28,7 +28,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
   const fgVon = (id) => fahrgemeinschaften.find((f) => f.id === id);
 
   const klaeren = async (p) => {
-    const a = await frage({ titel: tt("Wie wurde es gelöst? (bleibt im Verlauf)"),
+    const a = await frage({ gefahr: false, titel: tt("Wie wurde es gelöst? (bleibt im Verlauf)"),
       eingabe: { label: tt("Lösung"), pflicht: true }, okLabel: tt("Geklärt") });
     if (!a || !a.ok) return;
     const grund = a.text;
@@ -39,7 +39,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
   };
 
   const wiederOeffnen = async (p) => {
-    const a = await frage({ titel: tt("Warum ist der Fall wieder offen? (Pflicht)"),
+    const a = await frage({ gefahr: false, titel: tt("Warum ist der Fall wieder offen? (Pflicht)"),
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Wieder öffnen") });
     if (!a || !a.ok || !String(a.text).trim()) return;
     try {
