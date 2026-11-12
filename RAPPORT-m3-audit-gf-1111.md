@@ -116,6 +116,7 @@ Le pilote retiendra les 5 à 10 plus utilisées de cette liste après sa passe d
 - [x] 43 onglets internes relevés ; instabilité de nommage des onglets signalée au chef.
 - [x] 14 modales / tiroirs du profil GF recensées **par le code** ; pilote écrit.
 - [x] `$S/gf.jsonl` partiel conservé (1 376 lignes, 109 cases, 20 erreurs).
+- [x] Garde « monde » proposée et patchée dans mon arbre (§9.3), non essayée.
 - [ ] **BLOQUÉ** : sonde complète GF — reprise au feu vert, même `.jsonl` (la dernière mesure gagne).
 - [ ] **BLOQUÉ** : découverte puis mesure des modales.
 - [ ] `docs/audit-css-1111/gf.json` (chaque case, même vide, même en erreur) ; viser 0 erreur, 0 manquante.
@@ -182,6 +183,33 @@ cd $S/audit && node scripts/m3-css/audit-json.mjs gf /home/user/josan-app/docs/a
 ```
 
 `base` vaudra alors `60ffc07bdf` et le porteur sera cherché dans les sources réellement mesurées. Le fichier arrive quand même sur ma branche. **Raison** : un audit qui se date d'une tête qu'il n'a pas mesurée n'est pas relisible. À signaler au chef pour les 4 autres profils.
+
+### 9.3 La garde par les clés ne suffit pas — ce que dit le code, et une garde par construction
+
+Lecture de code seule, aucun navigateur. Trois faits :
+
+**a) vite dev sur 127.0.0.1 se croit en « produktion ».** `src/lib/umgebung.js`, `umgebungVonHost` : si `import.meta.env.DEV` est vrai, le monde est `VITE_UMGEBUNG === "staging" ? "staging" : "produktion"`. Sans `VITE_UMGEBUNG`, un serveur de dev local est donc **produktion**.
+
+**b) Le repli en dur n'existe que du côté produktion, et la garde ne le couvre pas.** `src/supabase.js:41-45` : `WELTEN.produktion.url = VITE_SUPABASE_URL_PRODUKTION || VITE_SUPABASE_URL || "<adresse de prod cuite, l. 43>"` (je ne la recopie pas). `WELTEN.staging` (l. 47-49) retombe sur `""`. Et la garde l. 56-58 est `if (IST_STAGING && (!welt.url || !welt.key)) throw` : en dev, `IST_STAGING` est **faux**, donc elle ne se déclenche jamais. Côté produktion, il n'y a aucun garde-fou.
+
+**c) Une garde contre le temps réel existe déjà, et dans nos sondes elle mord.** `src/supabase.js` : `if (netzGesperrt()) supabase.realtime.connect = () => {};`, et `src/lib/demoWeltNetz.js:27-31` `harnischOhneNetz()` est vrai dès que `import.meta.env.DEV` et que `location.search` porte `dev=` ou `demo=`. Nos sondes chargent `/?dev=dispo&welt=komm` : la garde s'applique. C'est ce que j'ai observé — `[realtime] app_state_rt : Kanal abgewiesen (TIMED_OUT)`, un canal qui **expire** au lieu de se connecter, donc `connect` bien neutralisé.
+
+**Piste sur l'origine du HeadlessChrome vu sur le realtime de prod** (piste, pas verdict — je n'ai pas le droit de l'essayer et ce n'est pas mon lot) : `harnischOhneNetz()` lit `location.search` au chargement du module, donc la garde tombe pour toute page ouverte **sans** `?dev=`/`?demo=` — un banc qui va à la racine, une redirection qui perd la query, un `goto(basis)` nu ; et sous **vitest**, où `location.search` est vide. « HeadlessChrome » désigne un banc **navigateur**, donc je regarderais d'abord les bancs Playwright qui chargent l'app sans `?dev=`.
+
+**Garde proposée — sortir du monde produktion au lieu d'énumérer des variables.** Forcer les 7 clés laisse le code choisir `WELTEN.produktion` : on reste à une variable oubliée du vrai monde, le repli en dur juste derrière. En posant `VITE_UMGEBUNG=staging` (+ `VITE_SUPABASE_URL_STAGING=http://127.0.0.1:9`, `VITE_SUPABASE_KEY_STAGING=bidon`), `welt = WELTEN.staging`, dont l'URL n'a **aucun** repli : l'adresse de prod devient inatteignable par construction, et un oubli **lève une exception** au lieu de parler silencieusement à la prod. Puis on vérifie ce que la page a réellement choisi : `src/supabase.js:63-69` pose `window.__JOSAN_WELT__ = {umgebung, projekt}` exprès (« rien de secret : la clé n'y est pas »).
+
+Patch préparé dans mon arbre d'audit, **non commité, non essayé** (`node --check` seul) — 12 lignes ajoutées, à la suite du patch 9.1 :
+
+```diff
+ delete process.env.SUPABASE_ACCESS_TOKEN;
++process.env.VITE_UMGEBUNG = "staging";
+...
++  const welt = await page.evaluate(() => window.__JOSAN_WELT__ || null);
++  if (!welt || welt.umgebung !== "staging" || !/^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(String(welt.projekt || "")))
++    throw new Error("ARRÊT monde : __JOSAN_WELT__ = " + JSON.stringify(welt) + " (attendu umgebung=staging, projekt sur 127.0.0.1)");
+```
+
+Quatre serrures au lieu d'une : le monde, les clés, `page.route`, `ctx.routeWebSocket`. Le diff complet des deux patches (9.1 + 9.3) fait 55 lignes ; il est chez le chef, à lui de décider pour les 5 profils. **Je ne l'essaierai qu'au feu vert**, et un échec de la vérification de monde arrêtera la sonde avant toute mesure.
 
 ## 10. Code du pilote de modales (non commité)
 
