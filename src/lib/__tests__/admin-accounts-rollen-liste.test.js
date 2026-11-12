@@ -55,7 +55,13 @@ describe("admin-accounts · l'invitation de test sans courriel", () => {
   });
   it("sans la garde, l'envoi normal reste le seul chemin", () => {
     expect(code).toMatch(/if \(ohneMail\) \{[\s\S]*generateLink[\s\S]*\} else \{[\s\S]*inviteUserByEmail/);
-    expect((code.match(/generateLink/g) || []).length).toBe(1);
+    // RÉÉCRITURE DÉCLARÉE (M2, 12.11, wagon zero-aus-02-edge / AUS-03) : le journal
+    // serveur nomme l'appel par l'étiquette "invite/generateLink" (rohImProtokoll,
+    // le texte brut ne sort plus vers le client). L'APPEL reste unique ; le mot
+    // n'apparaît qu'une autre fois, dans cette étiquette.
+    expect((code.match(/\.generateLink\(/g) || []).length).toBe(1);
+    expect((code.match(/generateLink/g) || []).length).toBe(2);
+    expect(code).toContain('rohImProtokoll("invite/generateLink"');
   });
   it("la réponse dit qu'aucun courriel n'est parti", () => {
     expect(code).toContain('"nicht_gesendet_testadresse"');

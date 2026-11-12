@@ -26,7 +26,7 @@ import { artikelStand, matArtikelCode, matEinheitCode, scanTreffer } from "../mo
 import { normAktenRegister, akteSchluessel } from "./akte.js";
 import { ohneKlammer } from "./menue.js"; import { zentraleVon } from "../modules/gemeinsam/zentralen.js";   // 020-F3 (A.l-zero) : le Ressort de la barre latérale — même ligne pour ne décaler aucune ligne citée (lauf4/liens)
 import { ANTRAG_TYP } from "../modules/dispoteam/komm/kommRubriken.js";
-import { detailZumZeigen } from "../modules/antraege/logic.js";
+import { detailZumZeigen, sichtbarTyp } from "../modules/antraege/logic.js";   // T43 (12.11) : sichtbarTyp = la règle de lecture de l'écran des Anträge
 // F95 = P082-3 · 11.11.2026 (décision n° 20) : les Anträge ne se lisent que pour un profil qui porte la vue
 // « antr » — derrière le Schalter read_from["suche:antraege_nur_antr"] = "an" (app_config) ; absent = AUS,
 // la loupe reste celle d'avant (entrée grisée). Fiche : docs/schalter/suche-antraege_nur_antr.md.
@@ -34,7 +34,7 @@ import { schalterAn } from "../data/backendFlag.js";
 import { zusatzNormalisieren, EIGENTUM_WERT, EIGENTUM_FELDER,
   EIGENTUM_FELD_LABEL, EINWEISUNG_LABEL } from "../modules/einsatzsteuerung/zusatz.js";
 
-export const ANTRAEGE_NUR_ANTR_SCHALTER = "suche:antraege_nur_antr";
+export const ANTRAEGE_NUR_ANTR_SCHALTER = "suche:antraege_nur_antr"; export const ANTRAEGE_RECHT_SCHALTER = "suche:antraege_recht"; const antraegeRechtAn = () => { try { return schalterAn(ANTRAEGE_RECHT_SCHALTER); } catch { return false; } }; const antraegeRechtFilter = (q0) => { const an = typeof q0.antraegeRecht === "boolean" ? q0.antraegeRecht : antraegeRechtAn(); if (!an) return () => true; const d = String(q0.drole || ""); const ich = q0.mitarbeiterId == null || q0.mitarbeiterId === "" ? null : q0.mitarbeiterId; return (a) => !!a && ((d !== "" && sichtbarTyp(d, a.typ)) || (ich !== null && a.mitarbeiterId === ich)); };   // T43 (file commune, 12.11) : AN = un profil ne trouve que les Anträge que l'écran lui montre (tout le type si sichtbarTyp, sinon les siens) ; sans drole ni mitarbeiterId : aucun ; AUS = la loupe d'aujourd'hui. Fiche docs/schalter/suche-antraege-recht.md
 const antraegeNurAntrAn = () => { try { return schalterAn(ANTRAEGE_NUR_ANTR_SCHALTER); } catch { return false; } };
 export const MIN_ZEICHEN = 2;
 export const MAX_TREFFER = 50;
@@ -151,7 +151,7 @@ export function sucheAlles(q, quellen = {}) {
   const rechnreg = q0.rechnreg || null;
   // F95 : `antraegeNurAntr` (booléen) passe devant l'interrupteur — pour le banc et pour un appelant qui sait.
   const nurAntr = typeof q0.antraegeNurAntr === "boolean" ? q0.antraegeNurAntr : antraegeNurAntrAn();
-  const antraege = (nurAntr && !(q0.allow || []).includes("antr")) ? [] : (q0.antraege || []);
+  const antraege = ((nurAntr && !(q0.allow || []).includes("antr")) ? [] : (q0.antraege || [])).filter(antraegeRechtFilter(q0));
   // P040-02 : `rechnungenNurRecht` (booléen) passe devant l'interrupteur — pour le banc et pour un appelant qui sait.
   const nurRecht = typeof q0.rechnungenNurRecht === "boolean" ? q0.rechnungenNurRecht : rechnungenNurRechtAn();
   const rechnungenLesbar = !nurRecht || (q0.allow || []).includes("finanzen") || (q0.allow || []).includes("ln");
