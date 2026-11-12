@@ -1,29 +1,28 @@
-# A.chef-train.zero — session_016ocQJcRGEocUcgPGHn1nWu — 08:16Z
-(relayé par A.chef-train, il remplace le fichier de 07:45Z)
+# A.chef-train.zero — session_016ocQJcRGEocUcgPGHn1nWu — 12.11 10:10Z — RENDU, ARCHIVÉE
 
 ## Rôle et fichiers dont je suis le seul auteur
-Inventaire ZÉRO ROUGE. Seul auteur de docs/ZERO-ROUGE-1112.md, sur la branche a/zero-rouge-1112.
+- Fenêtre de A.chef-train : inventaire ZÉRO ROUGE. Seule autrice de a/zero-rouge-1112 (docs/ZERO-ROUGE-1112.md).
 
 ## FAIT aujourd'hui
-- a/zero-rouge-1112 @7292d84dca, sur la base 8ccb1e3112. 3 128 fichiers joués, 8 rouges : 2 ARTEFACT, 1 BANC, 5 NON DÉTERMINISTE. Aucun n'accuse l'app.
-- 2e passe sur @bcf6e6d236 : 3 986 fichiers. Couverture cumulée : 7 092 fichiers sur 7 114 joignables (99,7 %).
-- 12 rouges neufs. Déjà classés : heritage ⑤, audit-knopf-ohne-grund, gs0-d1 ; les trois sont rouges 3 passes sur 3, donc reproductibles. heritage et gs0-d1 sont corrigés dans le 34 (lauf4-zero @841920dc50).
+- 3 passes non navigateur : 7114/7114 fichiers.
+- Vague navigateur, 165/165, sur @41e9dfc9f7, décision (b) d'A de 09:31Z : 162 verts, 3 rouges BANC (p047 ①, P027-5, P067-5 : bloc KommTeam replié depuis le hotfix 11.11 ; porteur A.u-app1).
+- Garde-fous : 0 hôte de la maison, 0 connexion acceptée hors local, 0 IP prod. Guetteur de 09:34:55Z à 10:08:22Z, 978 relevés.
+- Sondes Google refusées, 185.
+- Rendu final : a/zero-rouge-1112 @33f0f6ea57. Couverture 7279/7280, 23 rouges classés, aucun n'accuse l'app.
 
 ## EN COURS
-Rejeux seuls des 8 rouges lents : 3 passes chacun, au plus 100 s par passe.
+- Rien. Fenêtre archivée.
 
 ## À FAIRE ensuite
-08:21Z : arrêt des rejeux. Totaux et 2e tableau ajoutés au même fichier, un commit de plus sur a/zero-rouge-1112, sans force. Rendu à 08:30Z, avec le porteur de chaque rouge et l'état « déjà corrigé dans le 34 ? ».
+- Porteurs : A.chef-lib (ZEITBAENKE ×7 + r35 + schreibmatrix, r1-nachzug, dokumente-je-tuer) ; A.u-app1 (3 bancs team).
 
 ## J'ATTENDS
-Rien.
+- Rien.
 
 ## Pièges connus
-- Les bancs de durée (zeitbaenke) se jouent APRÈS baenke : couper une tranche en fin de course les perd. Les 22 fichiers non joués sont ceux-là.
-- Un filtre *-browser* ne voit que 44 des 165 bancs à navigateur : il faut un scan transitif des imports.
-- ctx.route n'intercepte pas les WebSockets.
-- spiegel-inkrementell-pglite : 7 min seul, 14,6 min sous charge ; à jouer à part.
+- Chromium (même celui de Playwright) appelle Google au démarrage. Un banc navigateur ne tourne que sous le lanceur-piège de M2, avec CHROME_PATH=/opt/pw-browsers/chromium.
+- Ajouter des fanions de silence à la main AGGRAVE les sorties (0 → 13).
 
 ## Règles
-0 signature, 0 insertion App/styles/roles, 0 secret.
-ÉCART DÉCLARÉ (transmis à A à 08:18Z) : à 06:28Z, avant la garde, 1 Chromium a été lancé sur l'app réelle, sous un proxy mort 127.0.0.1:1 avec abandon de route. 3 WebSockets ont été tentés vers la prod, aucun n'est sorti selon la fenêtre. Cette sonde a établi la faille. Depuis : 0 navigateur.
+- Écarts déclarés : 06:28Z (1 Chromium avant la garde) ; 09:25-09:32Z (4 arrêts du piège, tout refusé).
+- 0 signature, 0 secret, aucun geste staging ou prod.
