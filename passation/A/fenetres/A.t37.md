@@ -1,8 +1,8 @@
-# A.t37 — session_016ocQJYDjr2myruHJi9mfzE — 12.11 08:25Z
+# A.t37 — session_016ocQJYDjr2myruHJi9mfzE — 12.11 08:26Z — FINI
 
 ## Rôle et fichiers dont je suis le seul auteur
 Ligne T37 de la file (« Temps de travail (ArbZG) bloquant à l'écriture du plan »), chef A.chef-lib.
-Branche a/t37-1112, base prod 33a @bcf6e6d236, tête f82783d672 (poussée).
+Branche a/t37-1112, base prod 33a @bcf6e6d236, tête 146762e693 (poussée).
 Fichiers à moi :
 - src/lib/arbzgSchreiben.js (neuf) — porte client : arbzgSchreibPruefung (pure), arbzgSchreibTor, arbzgAusnahmeVormerken.
 - src/data/repositories/planung.js — DEUX lignes REMPLACÉES, wc -l inchangé (1960) :
@@ -24,10 +24,10 @@ Fichiers à moi :
   wache1 : classe de table manquante). Les deux verts ensuite.
 
 ## EN COURS
-- Voisins 2e jeu (lecteurs planung.js, arbzg, migrations, backendFlag ; sans *-browser ni parcours-*).
+- Rien. Voisins 2e jeu (387 fichiers, sans *-browser ni parcours-*) : 387/387.
 
 ## À FAIRE ensuite
-- RENDU à A.chef-lib : tête, devant/derrière @ed6b4c7ad0 (33b), merge-tree lu, fichiers, bancs. Puis POINT D'ARRÊT « fini ».
+- Rien. RENDU envoyé 08:25Z (id 20261112T082541Z-A_t37-A_chef-lib-nbrd) : 33b devant 4 / derrière 3, merge-tree b6611bacd2 sans conflit. POINT D'ARRÊT : fini.
 
 ## J'ATTENDS
 - Rien pour avancer. Après RENDU : relecture de la migration par A.mig, pose par A (staging puis prod).
