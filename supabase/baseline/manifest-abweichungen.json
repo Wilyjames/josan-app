@@ -487,6 +487,22 @@
     "20261112431150": [
       "funktion:kraftstoff_wochenarchiv_fest(p_key text, p_wert text)",
       "koerper:kraftstoff_wochenarchiv_fest(p_key text, p_wert text)"
+    ],
+    "20261111429941": [
+      "funktion:sonstige_antraege_tabelle_garde()",
+      "funktion:sonstige_antraege_tabelle_garde_an()",
+      "koerper:sonstige_antraege_tabelle_garde()",
+      "koerper:sonstige_antraege_tabelle_garde_an()",
+      "trigger:sonstige_antraege.trg_17_sonstige_antraege_garde"
+    ],
+    "20261111429940": [
+      "funktion:lohn_abzug_vorschuss_monat_an()",
+      "funktion:vorschuss_abzug_monat_pruefen(p_key text, p_alt text, p_neu text)",
+      "funktion:vorschuss_abzug_summen(p_liste jsonb)",
+      "koerper:app_state_vorschuss_garde()",
+      "koerper:lohn_abzug_vorschuss_monat_an()",
+      "koerper:vorschuss_abzug_monat_pruefen(p_key text, p_alt text, p_neu text)",
+      "koerper:vorschuss_abzug_summen(p_liste jsonb)"
     ]
   },
   "jamais": {
