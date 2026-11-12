@@ -16731,7 +16731,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
                 {tt("ausgeschieden")} {berlinDatum(ausDatum)}</span>}
               {/* n°224 : l'argent des absences payées est nommé — il explique
                   l'écart entre Grundlohn et Brutto de la même ligne. */}
-              {v.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(v.katBetrag)}</span>}
+              {v.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(v.katBetrag)}</span>}{(v.katTage||[]).some(k=>k&&k.kuerzel==="Krank")&&<span className="wchip red" style={{marginLeft:6}}>🤒 {(v.katTage||[]).filter(k=>k&&k.kuerzel==="Krank").length} {tt("Krank")}</span>}{Object.values(v.katJe||{}).some(k=>k&&k.bezahlt===false&&+k.stunden>0)&&<span className="wchip amber" data-testid="lohn-vertrag-fehlt-chip" style={{marginLeft:6,color:AMBER_LESBAR}} title={tt("Ohne Vertragsart werden Krank/UP nicht bezahlt — Vertragsart in den Stundenlöhnen hinterlegen.")}>⚠ {Object.values(v.katJe||{}).filter(k=>k&&k.bezahlt===false&&+k.stunden>0).map(k=>tt(k.kuerzel||"")).join(", ")} {tt("unbezahlt (kein Vertrag)")}</span>}
               {/* S34 · KONF2 2e passe — CE QUI MANQUE À CETTE LIGNE. L'homme
                   a des Schichten confirmées (elles font la ligne) ET des
                   Schichten que la porte retient : son Brutto est donc
