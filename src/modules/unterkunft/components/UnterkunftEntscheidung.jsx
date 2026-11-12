@@ -112,7 +112,7 @@ import { heuteIso, berlinDatum, berlinZeit } from "../../../lib/dates.js";
 // SMART lot I (07.10.2026) — « chaque chiffre a une histoire ». La provenance
 // ne recalcule rien : elle lit le compte rendu du tour que cet écran affiche.
 import Herkunft from "../../smart/components/Herkunft.jsx";
-import { herkunftVon, HERKUNFT_ART } from "../../../lib/smart/herkunft.js";
+import { herkunftVon, HERKUNFT_ART } from "../../../lib/smart/herkunft.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_ENTSCHEIDUNG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 // ------------------------------------------------------------
 //  01.10.2026 · CLAUSE 307 — UN JOUR SE MONTRE AU FORMAT DE LA MAISON.
@@ -1517,9 +1517,9 @@ export default function UnterkunftEntscheidung({
       </details>}
 
       {!dossiers.length && (
-        <div className="empty" data-anker="unterkunft-entscheidung.leer">
+        <LeerOderFehlerSchalter quelle={UNTERKUNFT_ENTSCHEIDUNG_KEY}><div className="empty" data-anker="unterkunft-entscheidung.leer">
           {tt("Kein geplanter Einsatz, für den eine Unterkunft zu prüfen wäre.")}
-        </div>
+        </div></LeerOderFehlerSchalter>
       )}
 
       <div className="uke-liste" data-anker="unterkunft-entscheidung.liste">
