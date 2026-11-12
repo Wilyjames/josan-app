@@ -152,6 +152,14 @@
       "koerper:schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)",
       "koerper:schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)",
       "koerper:schicht_nach_versand_streng_an()"
+    ],
+    "20261111429700": [
+      "funktion:bestaetigung_stellvertretend_nur_app_an()",
+      "koerper:bestaetigung_stellvertretend_nur_app_an()",
+      "policy:schicht_bestaetigungen.schicht_bestaetigungen_ad5_aendern",
+      "policy:schicht_bestaetigungen.schicht_bestaetigungen_ad5_einfuegen",
+      "policy:wochen_bestaetigungen.wochen_bestaetigungen_ad5_aendern",
+      "policy:wochen_bestaetigungen.wochen_bestaetigungen_ad5_einfuegen"
     ]
   },
   "jamais": {
