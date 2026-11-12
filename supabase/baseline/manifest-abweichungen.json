@@ -177,6 +177,11 @@
       "koerper:vorschuss_ist_eigen(p_x jsonb, p_ids text[], p_name text)",
       "koerper:vorschuss_nicht_selbst_an()",
       "koerper:vorschuss_selbst_ids()"
+    ],
+    "20261111429200": [
+      "funktion:mitarbeiter_delete_zu()",
+      "koerper:mitarbeiter_delete_zu()",
+      "policy:mitarbeiter.mitarbeiter_delete_zu"
     ]
   },
   "jamais": {
