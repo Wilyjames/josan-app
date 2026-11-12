@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // ============================================================
 //  PROFILS 1111 · TEAMLEITER · axe L — BANC ROUGE de PR-tl-l-02 et PR-tl-l-03 (M2.p-tl-l).
 //    TZ=UTC node scripts/profils-1111/tl-l-rouges.rouge.mjs [--nur 02|03] [--dist <build>]
@@ -14,6 +13,13 @@
 //    le temps réel et le relevé de 2 min apportent le neuf).
 // ============================================================
 import { bancStarten, arg, vorlauf, anmelden, vueOeffnen } from "./tl-l-banc.mjs";
+
+// 12.11.2026 · M2.chef-profils-2 — réécriture DÉCLARÉE (règle A …dvpj : un navigateur de banc ne part QUE de vitest).
+// Le corps de la sonde est inchangé ; process.exit(c) devient `return { code: c }`. Lancée par
+// src/__tests__/profils-1111/<profil>-sondes.rouge.test.js. Code : 0 vert ; 1/3/4/5 rouge ; 2 banc cassé.
+export async function lauf() {
+  const __fin = (code) => ({ code: code ?? 0 });
+  try {
 const NUR = arg("nur", "");
 const b = await bancStarten({ rtt: Number(arg("rtt", 0)), bw: 1e12, log: () => {} });
 await vorlauf(b);
@@ -37,4 +43,7 @@ if (!NUR || NUR === "02") {
   console.log(`${ok ? "VERT" : "ROUGE"} PR-tl-l-02 : Team rouvert (${pfad}) → ${g ? g.appels.length : "?"} requêtes dont ${rpc.length} rpc (attendu ≤ 3) : ${rpc.join(", ")}`);
 }
 await b.schliessen();
-process.exit(rot ? 1 : 0);
+return __fin(rot ? 1 : 0);
+  } catch (e) { if (e && e.__sortie != null) return { code: e.__sortie }; throw e; }
+  return { code: 0 };
+}
