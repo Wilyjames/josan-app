@@ -19,6 +19,12 @@
 | W5-cibles | menu latéral + tête (App.jsx/styles.js) | — | 112 | plus tard (jeton A) |
 | exclu | kf-lt-* (hotfix A), material/kraftstoff (M1.zero-responsive) | 9 | 8 | constat au porteur |
 
+## POINT D'ARRÊT (08:06Z, 12.11) — complément
+- 33b @ed6b4c7ad0 (A …357l, M3 …ihjw) FONDUE par merge dans les 5 wagons, merge-tree propre, poussée (WIP, rejeu en cours) : W4b @67003bf473 · W7 @4a63be3cf8 · W5c @f112ce1c71 · css-styles @93824e8d42 · W6 @cb223dcf32.
+- Rejeu EN COURS : $S/m34b-lauf.sh (bancs du wagon + banc 33b chef-uniques-1111/lohnmonat-krank-unbezahlt-sichtbar + 60 lecteurs de LohnMonatView + v10.loi, sous lanceur-piège ; build + assets). Journaux $S/m34b-log-*.txt. À la fin : annoncer les 5 têtes à A.chef-train.
+- Audit : VALIDÉS buero @b36a8e4af1, dispo @5d16283441, ma @9e2334ded7 (comptes cible<44 <24/24-43 @ff64088383). admin : écrans/onglets 2700/2700, modales en cours. gf : muette depuis 07:42Z, signalée à M3 08:04Z.
+- Wagons de correction retenus (ordre) : fil d'Ariane NavFaden.jsx (<24 px souris et doigt) ; panneau de notifications glocke.aktion-* (22 px + 1,08:1 en sombre, porteur styles.js → FAUTE + jeton) ; BaustellenPostfach.jsx:1330 (couleurs claires en ligne, 2,34:1 en sombre) ; chat⧉neue-nachricht CLS 0,22 en sombre.
+
 ## POINT D'ARRÊT (07:55Z, 12.11) — PASSATION À M2 (M3 …exzu)
 
 ### Fait
