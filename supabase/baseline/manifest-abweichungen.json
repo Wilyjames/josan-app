@@ -124,6 +124,32 @@
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
     ],
+    "20261111429400": [
+      "funktion:kraftstoff_beleg_geldfelder_fest_an()",
+      "funktion:kraftstoff_beleg_geldfelder_pruefen(p_alt jsonb, p_neu jsonb)",
+      "koerper:kraftstoff_beleg_geldfelder_fest_an()",
+      "koerper:kraftstoff_beleg_geldfelder_pruefen(p_alt jsonb, p_neu jsonb)",
+      "koerper:lohndroits_kraftstoff_konto_garde()"
+    ],
+    "20261111429410": [
+      "funktion:kraftstoff_ma_doppel_lesen_an()",
+      "funktion:kraftstoff_ma_doppel_spec(p_gk text, p_spec jsonb)",
+      "koerper:app_state_eigen_spec_von(p_gk text)",
+      "koerper:kraftstoff_ma_doppel_lesen_an()",
+      "koerper:kraftstoff_ma_doppel_spec(p_gk text, p_spec jsonb)"
+    ],
+    "20261111429420": [
+      "funktion:d5_rf2_archiv_an()",
+      "koerper:d5_regeln_pruefen(p_key text, p_alt jsonb, p_neu jsonb)",
+      "koerper:d5_rf2_archiv_an()"
+    ],
+    "20261111429430": [
+      "funktion:lohnabzug_folgemonat_an()",
+      "funktion:lohnabzug_folgemonat_ok(p_alt jsonb, p_neu jsonb, p_vor text)",
+      "koerper:lohnabzug_folgemonat_an()",
+      "koerper:lohnabzug_folgemonat_ok(p_alt jsonb, p_neu jsonb, p_vor text)",
+      "koerper:lohndroits_lohnabzug_monat_garde()"
+    ],
     "20261111428400": [
       "funktion:app_state_eigen_lesen_trifft(p_e jsonb, p_pfad text[])"
     ],
