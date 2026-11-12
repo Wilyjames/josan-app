@@ -4,7 +4,7 @@
 //  Rouge sans trackerStatus.js, vert avec.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { registerZeilen, uebersichtJeLos, registerFiltern } from "../trackerStatus.js";
+import { registerZeilen, uebersichtJeLos, registerFiltern, beantragtAmVon } from "../trackerStatus.js";
 import { LOSE, NACHTRAEGE, P1, P3 } from "./fixtures/t51-w3-register.js";
 
 const Z = registerZeilen(NACHTRAEGE, LOSE, { mwstSatz: 0.19 });
@@ -58,5 +58,17 @@ describe("T51 W3 · Übersicht je Los (B-REG)", () => {
   it("sans taux de MwSt (W6) : pas de brutto, jamais un 19 % inventé", () => {
     expect(uebersichtJeLos(registerZeilen(NACHTRAEGE, LOSE), LOSE).every((x) => x.genehmigtBrutto === null)).toBe(true);
     expect(registerZeilen(NACHTRAEGE, LOSE).every((z) => z.brutto === null)).toBe(true);
+  });
+  it("E11 : la date de la demande est FIGÉE (antragDatum de W5) ; sinon le 1er passage à eingereicht ; jamais aujourd'hui", () => {
+    const v = [{ von: "erfasst", nach: "eingereicht", ts: "2026-10-02T08:00:00Z" }, { von: "eingereicht", nach: "genehmigt", ts: "2026-10-09T10:00:00Z" },
+      { von: "genehmigt", nach: "genehmigt", aktion: "geaendert", ts: "2026-11-01T00:00:00Z" }];
+    const basis = { ...NACHTRAEGE[2], verlauf: v };
+    expect(beantragtAmVon({ ...basis, antragDatum: "2026-09-30T15:00:00Z" }), "figée à la génération du PDF").toBe("2026-09-30");
+    const [z] = registerZeilen([basis], LOSE);
+    expect(z).toMatchObject({ beantragtAm: "2026-10-02T08:00:00Z", genehmigtAm: "2026-10-09T10:00:00Z" });
+    const [ohne] = registerZeilen([{ ...NACHTRAEGE[0], verlauf: [] }], LOSE);
+    expect(ohne.beantragtAm, "rien d'enregistré : vide, pas la date du jour").toBeNull();
+    const [entwurf] = registerZeilen([{ ...NACHTRAEGE[1], antragDatum: "2026-10-01" }], LOSE);
+    expect(entwurf.beantragtAm, "un Entwurf n'est pas demandé").toBeNull();
   });
 });

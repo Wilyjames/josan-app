@@ -43,3 +43,13 @@ W3 codé, bancs verts, commité et poussé. Reste : la FAUTE à A.chef-lib (envo
   - `lauf4/sceaux-morts ②` : rouge de la prod ;
   - `audit-schirm-rendu ⑨` : hérité de W1, rouge sur m1/t51-w1-1112 seule (EinsatzProjektChip et ProjektFacette rendent `null` hors ligne) ;
   - `lauf4/leser-anker-poser ⑬` : hérité, rouge sur m1/t51-w1-1112 et sur m1/t51-w2-1112 seules (le compte des data-anker a bougé, l'artefact n'a pas été régénéré).
+
+## Décisions du propriétaire E2/E4/E11/E16 (définitives, relayées par M1 à 10:58Z) — contrôle de trackerStatus.js
+- E4 (accordée ≠ demandée, l'accordée alimente le LV) : conforme. `positionen[].mengeGenehmigt` est lue par lvLose.js:111 ; clé absente = la Menge demandée.
+- E11 (date de la demande figée à la génération du PDF) : **corrigé**. Le registre lisait `eingereichtTs` et `genehmigtTs`, deux champs que l'app n'écrit pas : la colonne restait vide. Ordre de lecture désormais :
+  1. `antragDatum`, figée par W5 (ntAntrag.js) ;
+  2. sinon, le premier passage à eingereicht dans le verlauf ;
+  3. sinon, vide, jamais la date du jour.
+  « genehmigt am » = le premier passage à genehmigt. Nouveau banc E11 (28/28).
+- E16 (groupe « ohne Los » visible) : conforme. « Le Los est obligatoire à la création » ne relève pas de W3 : la création est `nachtragAnlegen` (repository.js:657) et l'écran, ou W5. Refuser une création sans Los RETIRE un geste, donc il faut un interrupteur AUS. Je ne l'ai pas fait : c'est signalé à M1.
+- E2 (un LN compte au paiement ; « validé, pas payé » = RE offen) : rien dans trackerStatus.js (pas de statut de LN). C'est le domaine de W2 (tracker.js, LN_STATUS de ba-14).

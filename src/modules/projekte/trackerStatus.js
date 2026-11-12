@@ -67,6 +67,21 @@ export const losFarbe = (losId, lose = []) => {
 };
 
 /** Le registre : une ligne = un Nachtrag × une position (§2.5). `mwstSatz` (W6) : sans taux, pas de brutto. */
+/** E11 (décision du propriétaire, définitive) : la date de la demande est FIGÉE à la génération du PDF du Antrag.
+ *  Ordre de lecture :
+ *  1. `antragDatum`, que W5 (ntAntrag.js) fige dès eingereicht ;
+ *  2. sinon, l'heure du PREMIER passage à « eingereicht » dans le verlauf (Nachträge d'avant W5) ;
+ *  3. sinon rien. Jamais « aujourd'hui ».
+ *  « genehmigt am » : le PREMIER passage à « genehmigt » dans le verlauf. */
+export function verlaufTs(n, nach) {
+  const e = (Array.isArray(n && n.verlauf) ? n.verlauf : []).find((v) => v && v.nach === nach && v.von !== nach);
+  return e && e.ts ? String(e.ts) : null;
+}
+export function beantragtAmVon(n) {
+  const fest = clean(n && n.antragDatum);
+  return fest ? fest.slice(0, 10) : verlaufTs(n, "eingereicht");
+}
+
 export function registerZeilen(nachtraege = [], lose = [], { mwstSatz = null } = {}) {
   const satz = mwstSatz == null || mwstSatz === "" ? null : +mwstSatz;
   const out = [];
@@ -86,8 +101,8 @@ export function registerZeilen(nachtraege = [], lose = [], { mwstSatz = null } =
         losId: los ? los.id : null, los: losName(los), farbe: los ? losFarbe(los.id, lose) : "grau",
         position: p ? clean(p.nr) || "?" : "—", kurztext: p ? clean(p.kurztext) || "?" : clean(n.betreff) || "?",
         preis, mengeBeantragt: beantragt, betragBeantragt: p ? R2(preis * beantragt) : R2(n.betrag),
-        beantragtAm: n.eingereichtTs || null, status: n.status, wort: st.wort, unter: st.unter, wirkung: st.wirkung,
-        mengeGenehmigt: mg, mengeFehlt: genehmigt && mg == null, genehmigtAm: genehmigt ? n.genehmigtTs || null : null,
+        beantragtAm: st.wort === "Entwurf" ? null : beantragtAmVon(n), status: n.status, wort: st.wort, unter: st.unter, wirkung: st.wirkung,
+        mengeGenehmigt: mg, mengeFehlt: genehmigt && mg == null, genehmigtAm: genehmigt ? verlaufTs(n, "genehmigt") : null,
         betragGenehmigt, brutto: satz == null ? null : R2(betragGenehmigt * (1 + satz)),
         bemerkung: clean(n.begruendung), storniert: n.status === "storniert",
       });
