@@ -1790,7 +1790,7 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = n
         && (!MINDEST_NUR_BAUSTELLE || !mindestZeileIstBuero(r))) gearbeitet[tag] = true;   // j1r1 : seule une Schicht de CHANTIER ouvre le plancher
   }
   const tage = []; let minuten = 0, eur = 0, sonder = 0;
-  const minijob = MINDEST_OHNE_MINIJOB && mindestIstMinijob(sd, name);   // j1r1 : contrat geringfügig — pas de plancher tant que Wilfrid n'a pas tranché
+  const minijob = MINDEST_OHNE_MINIJOB && mindestIstMinijob(sd, name);   // j1r1 → T47 d) : constante à false (12.11), le Minijob de chantier a le plancher
   for (const tag of Object.keys(jeTag).sort()) {
     // Le plancher est DATÉ (MINDEST_PFLICHT_AB) : une journée d'avant l'ordre
     // garde la paie d'avant — un mois déjà payé ne se réécrit pas.
@@ -2038,7 +2038,7 @@ export const LOHN_MANAGER_IST_VOR_BODEN = true;
 //  ② MINIJOB (geringfügig) : le plancher pourrait faire dépasser 603 € ; les fichiers paient les GF à
 //    36/40 h exactement. Pas de plancher pour un contrat geringfügig tant que Wilfrid n'a pas tranché.
 export const MINDEST_NUR_BAUSTELLE = true;
-export const MINDEST_OHNE_MINIJOB = true;
+export const MINDEST_OHNE_MINIJOB = false;   // T47 d) décision du propriétaire 12.11 13:00Z : le Minijobber de la Baustelle a lui aussi le plancher de 8 h (le Büro 999 reste dehors par MINDEST_NUR_BAUSTELLE ; le Lohn-Manager passe avant)
 export const MINDEST_BUERO_CODE = "999";
 /** Une ligne de Büro (code de fonction 999), lue du plan, de la ligne ou du Nachweis. */
 export function mindestZeileIstBuero(r) {

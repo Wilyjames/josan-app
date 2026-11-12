@@ -35,8 +35,9 @@ describe("Lohn B1 · Verlauf, Monats-Detail et Lohnabrechnung disent le plancher
   it("② Ausfall bezahlt, 4 h : aucun plancher, nulle part", () => {
     expect(drei("Anna Voll", [E("Anna Voll", "2026-11-11", "08:00", "12:00", "100 SI", { status: "Ausfallschicht bezahlt" })])).toEqual({ lm: 0, ver: 0, det: 0, pdf: 0 });
   });
-  it("③ Minijob, 4 h : aucun plancher, nulle part", () => {
-    expect(drei("Bert Mini", [E("Bert Mini", "2026-11-11", "08:00", "12:00")])).toEqual({ lm: 0, ver: 0, det: 0, pdf: 0 });
+  it("③ Minijob (T47 d) : chantier 4 h → le MÊME plancher partout (60 €) ; Büro 999 4 h → aucun plancher, nulle part", () => {
+    expect(drei("Bert Mini", [E("Bert Mini", "2026-11-11", "08:00", "12:00")])).toEqual({ lm: 60, ver: 60, det: 60, pdf: 60 });
+    expect(drei("Bert Mini", [E("Bert Mini", "2026-11-11", "08:00", "12:00", "999 Büro")])).toEqual({ lm: 0, ver: 0, det: 0, pdf: 0 });
   });
   it("④ décompte du Lohn-Manager (rmh0 L2) : la valeur est finale partout", () => {
     const e = E("Anna Voll", "2026-11-11", "08:00", "12:00");
