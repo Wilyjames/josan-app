@@ -228,7 +228,7 @@ describe("D · UN bouton « Wochenplan bestätigen », puis SEULEMENT l'update",
     expect(APP).toContain("const n=await best.wocheBestaetigen();");
     const HOOK = lies("../../bestaetigung/hooks.js");
     expect(HOOK).toMatch(/const liste = wochenplanListe\(week, name, statusMap, \{ ausser(?:, conf2: daten\.conf2)? \}\);/);   // R7' : conf2
-    expect(HOOK).toMatch(/const n = await wochenplanBestaetigen\(\{ liste,/);
+    expect(HOOK).toMatch(/\bn = await wochenplanBestaetigen\(\{ liste,/); expect(HOOK).toMatch(/catch \(err\) \{ if \(vorher\) queryClient\.setQueryData\(qk, vorher\)/);
   });
 });
 
