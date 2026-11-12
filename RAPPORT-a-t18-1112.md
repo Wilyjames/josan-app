@@ -20,7 +20,7 @@ Branche `a/t18-1112`, depuis `origin/coord/train-ecrans-5` @bcf6e6d236.
    pose `archiviert_am` (aucun DELETE) ; miroir JS `scripts/sicherung/aufbewahrung.mjs` — **à valider par le propriétaire**.
 
 ## Migration
-- `20261112400100_t18_sicherung_taeglich_und_aussen.sql` (numéro PROVISOIRE, DEMANDE envoyée à A.chef-lib).
+- `20261112401800_t18_sicherung_taeglich_und_aussen.sql` (numéro attribué par A.chef-lib, plage 20261112401800–899).
   `alter type sicherung_art add value 'taeglich'`, colonne `sicherungen.archiviert_am`, 7 fonctions
   (service_role seul), 1 cron. Rollback : `select cron.unschedule('sicherung-taeglich')`.
 
@@ -39,5 +39,5 @@ Branche `a/t18-1112`, depuis `origin/coord/train-ecrans-5` @bcf6e6d236.
 - Lanceur quotidien de l'export (GitHub Actions `schedule`) : fichier de workflow hors de mes fichiers, à poser par A après choix de la destination.
 
 ## POINT D'ARRÊT
-Lots 1–4 livrés et verts en local. En attente : numéro de migration confirmé, choix de destination et
+Lots 1–4 livrés et verts en local. En attente : choix de destination et
 validation de la rétention par le propriétaire, test staging par A (§5).

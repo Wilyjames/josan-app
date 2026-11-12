@@ -11,7 +11,7 @@
 // remplacement), chaque table remplacée par sicherung_tabelle_einspielen, puis
 // CONTRÔLE : compte et empreinte md5 de chaque table relus dans la base et
 // comparés au paquet. Un seul écart → exception → TOUT est annulé.
-// La base cible doit porter la migration 20261112400100 (mêmes fonctions).
+// La base cible doit porter la migration 20261112401800 (mêmes fonctions).
 // ATTENTION : le restore.sql contient les données EN CLAIR : le créer dans un
 // dossier temporaire, le jouer, le détruire (shred) ; jamais dans le dépôt.
 // =============================================================================
