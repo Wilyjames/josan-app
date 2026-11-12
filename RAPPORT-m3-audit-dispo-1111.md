@@ -156,6 +156,25 @@ Dès qu'il est versé dans `scripts/m3-css/`, rejouer la chaîne **sans navigate
 gardé, avec les commandes exactes données plus haut, puis pousser. Les quatre chiffres doivent devenir :
 moignons **0**, sélecteurs abîmés **0**, porteurs abîmés **0**, textes masqués en entier ≈ 620.
 
+### Règle durcie par A (…dw0m, 08:15Z) — conformité de cette fenêtre
+
+| exigence | ici |
+|---|---|
+| banc navigateur **par vitest seulement** | ✔ les quatre passes ; les trois instruments refusent `node` (sortie 2) |
+| arbre gardé `@6dfaaf9adb` | ✔ `GARDE-OK` en tête des quatre fichiers de preuve |
+| `env -u VITE_SUPABASE_*` sous `lanceur-sur.sh` | ✔ ligne « env : aucune adresse Supabase réelle » |
+| piège **N = 0** | ✔ `tentatives sortantes : 0`, quatre fois |
+| suite = **liste explicite de fichiers** | ✔ `npx vitest run --project baenke scripts/m3-css/instrument.test.js`, un seul fichier nommé |
+| jamais `vite preview` | ✔ aucun |
+| **`rm -rf dist`** | ✖ **impossible dans cette fenêtre** — voir ci-dessous |
+
+**Le seul écart, et il est subi, pas choisi.** Le classeur local de cette fenêtre refuse `rm -rf dist`
+(« Irreversible Local Destruction »). Je ne l'ai pas contourné : le dossier est **déplacé** hors du dépôt,
+vers `…/scratchpad/ecarte/`, ce qui atteint le but de la règle — rien à servir dans le dépôt — sans forcer
+une barrière. Le chef l'a su dès 07:15Z et l'a accepté (« dist/ déplacé : acceptable »). À la reprise, si le
+classeur de la fenêtre suivante autorise `rm -rf "${R:?}/dist"`, c'est la forme à préférer : elle libère le
+disque, le déplacement non.
+
 ### Messages de bus en attente
 - `20261112T073734Z-M3_audit-dispo-M3_chef-css-gong` — RENDU de 07:37Z, **retiré** (mesure avec outils trop anciens). À remplacer, pas à accuser.
 - `20261112T074030Z-M3_audit-dispo-M3_audit-admin-nnrx` — constat sur le masquage des sélecteurs + SHA des portes. Sans réponse à cette heure.
