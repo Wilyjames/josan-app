@@ -64,7 +64,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
     try {
       let fotoId = null, ohneNetz = false;
       if (foto) { const id = neueId(); const r = await anhangOderOhneNetz(id, foto); if (r.gespeichert) fotoId = id; else ohneNetz = true; }
-      const r = await materialRepository.verlustMelden({ artikelId, baustelle: bs, menge, grund, wer: akteur.name || "",
+      const r = await materialRepository.verlustFeststellen({ artikelId, baustelle: bs, menge, grund, wer: akteur.name || "",
         rolle: akteur.drole, feststellungsDatum: feststellung || heute, vermutetesDatum: vermutet || null,
         empfaenger: clean(empfName) || null,
         empfaengerId: vorschlag && normName(empfName) === normName(vorschlag.name) ? vorschlag.id : null,

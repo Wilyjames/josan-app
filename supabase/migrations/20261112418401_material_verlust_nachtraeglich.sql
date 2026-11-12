@@ -1,5 +1,5 @@
 -- ============================================================
---  20261111418401 · H-MAT-VERLUST (hotfix du propriétaire, 12.11.2026, porteur M1.ba-05) —
+--  20261112418401 · H-MAT-VERLUST (hotfix du propriétaire, 12.11.2026, porteur M1.ba-05) —
 --  « signaler la perte d'un matériel, même sur une Baustelle passée ».
 --
 --  LA PORTE. public.material_verlust_nachtraeglich(p_eintrag, p_audit) écrit UNE perte constatée
@@ -24,7 +24,7 @@
 --    retour  :  update public.app_config set value = value - 'material:verlust_nachtraeglich' where key = 'read_from';
 --  Runbook : docs/schalter/material-verlust-nachtraeglich.md.
 --  Banc : src/__tests__/h-mat-verlust/verlust-nachtraeglich-pglite.test.js. Idempotente (create or replace).
---  NUMÉRO : 418401, dans la plage de M1.ba-05 — à confirmer par A, relecture A.mig.
+--  NUMÉRO : 20261112418401, attribué par A (travail/NUMEROS.md) — relecture A.mig.
 -- ============================================================
 
 create or replace function public.material_verlust_nachtraeglich(p_eintrag jsonb, p_audit jsonb default null)
@@ -140,7 +140,7 @@ end;
 $$;
 
 comment on function public.material_verlust_nachtraeglich(jsonb, jsonb) is
-  'H-MAT-VERLUST (M1.ba-05, 12.11.2026, migration 20261111418401) : une perte constatée sans sortie ouverte, même sur une Baustelle passée ; rejuge droit, interrupteur, motif, quantité sous le verrou de state:material.';
+  'H-MAT-VERLUST (M1.ba-05, 12.11.2026, migration 20261112418401) : une perte constatée sans sortie ouverte, même sur une Baustelle passée ; rejuge droit, interrupteur, motif, quantité sous le verrou de state:material.';
 
 revoke all on function public.material_verlust_nachtraeglich(jsonb, jsonb) from public, anon;
 grant execute on function public.material_verlust_nachtraeglich(jsonb, jsonb) to authenticated;

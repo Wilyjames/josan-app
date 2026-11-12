@@ -20,7 +20,7 @@
 //  Interrupteur `read_from["material:verlust_nachtraeglich"] = "an"`, standard
 //  AUS : éteint, aucun bouton, l'écran d'aujourd'hui à l'identique
 //  (docs/schalter/material-verlust-nachtraeglich.md).
-//  Porte serveur : public.material_verlust_nachtraeglich (migration 20261111418401),
+//  Porte serveur : public.material_verlust_nachtraeglich (migration 20261112418401),
 //  qui rejuge le droit, le motif et la quantité sous le verrou de state:material.
 // ============================================================
 import { clean } from "../../lib/format.js";

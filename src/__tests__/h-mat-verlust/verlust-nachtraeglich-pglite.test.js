@@ -1,6 +1,6 @@
 // ============================================================
 //  H-MAT-VERLUST (12.11.2026) — la porte serveur material_verlust_nachtraeglich
-//  (migration 20261111418401), jouée sous RLS. Harnais de p004-02 (PGlite, toutes
+//  (migration 20261112418401), jouée sous RLS. Harnais de p004-02 (PGlite, toutes
 //  les migrations, _pglite-rest.js, `set role authenticated`). DONNÉES INVENTÉES.
 //  ① interrupteur éteint : 42501, rien écrit ;
 //  ② allumé, profil Material, Baustelle passée sans sortie : Bestand baisse, tiroir verlusteNachtraeglich, bewegungen intacts ;

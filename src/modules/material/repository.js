@@ -2576,7 +2576,7 @@ const kv = {
   //  b) sinon → `verlusteNachtraeglich` (son tiroir), datée du jour de la
   //     déclaration ; la porte serveur rejuge (droit, motif, quantité).
   // ============================================================
-  async verlustMelden(a) {
+  async verlustFeststellen(a) {
     const rechtFehler = materialRechtFehler(a && a.rolle, a && a.schreibRechte);
     if (rechtFehler) throw new Error(rechtFehler);
     const S = norm(await sGet(MATERIAL_KEY, null));
@@ -2886,7 +2886,7 @@ const _materialRepositoryRoh = {
   /** @rueckweg bewegungLoeschen — une perte écrite se retire si elle était fausse. */
   async verlustBuchen(a) { return kv.verlustBuchen(a); },
   // H-MAT-VERLUST (12.11.2026) : la perte même sur une Baustelle passée (verlustNachtraeglich.js).
-  async verlustMelden(a) { return kv.verlustMelden(a); },
+  async verlustFeststellen(a) { return kv.verlustFeststellen(a); },
   async verlustNachtraeglichStornieren(id, wer, grund, opt) { return kv.verlustNachtraeglichStornieren(id, wer, grund, opt); },
   // S33 (05.09.2026) : la branche Material de la cascade de l'Austritt. Elle
   // MARQUE, elle ne rembourse pas — voir le bloc en tête de `kv`.

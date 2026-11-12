@@ -12,7 +12,7 @@
     - Elle est tracée au Verlauf et annulable (Stornieren, qui rend le Bestand).
 
 ## Prérequis
-Migration `20261111418401_material_verlust_nachtraeglich.sql`, qui crée `public.material_verlust_nachtraeglich`. Le numéro est à confirmer par A, avec une relecture d'A.mig.
+Migration `20261112418401_material_verlust_nachtraeglich.sql`, qui crée `public.material_verlust_nachtraeglich`. Numéro attribué par A (travail/NUMEROS.md) ; relecture A.mig.
 
 ## Allumer / éteindre
 ```sql

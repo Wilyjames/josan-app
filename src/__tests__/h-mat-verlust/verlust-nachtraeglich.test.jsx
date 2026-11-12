@@ -34,7 +34,7 @@ describe("H-MAT-VERLUST · la porte", () => {
     const art = await gitter();
     await materialRepository.bewegungBuchen({ ...RECHT, artikelId: art.id, typ: "ausgabe", menge: 3, baustelle: OFFEN, wer: "Lager", empfaenger: "P-Bank-Bea" });
     await warten();
-    const r = await materialRepository.verlustMelden({ ...RECHT, artikelId: art.id, baustelle: OFFEN, menge: 2, grund: "geklaut", wer: "P-Bank-Lager" });
+    const r = await materialRepository.verlustFeststellen({ ...RECHT, artikelId: art.id, baustelle: OFFEN, menge: 2, grund: "geklaut", wer: "P-Bank-Lager" });
     expect(r.weg).toBe("ausgabe");
     expect(r.eintrag.typ).toBe("verlust");
     const { u, a, st } = await lage(art.id);
@@ -49,7 +49,7 @@ describe("H-MAT-VERLUST · la porte", () => {
     await warten();
     await materialRepository.bewegungBuchen({ ...RECHT, artikelId: art.id, typ: "rueckgabe", menge: 4, baustelle: ALT, wer: "Lager" });
     const vorher = await lage(art.id);
-    const r = await materialRepository.verlustMelden({ ...RECHT, artikelId: art.id, baustelle: ALT, menge: 2, grund: "beim Aufräumen nicht gefunden",
+    const r = await materialRepository.verlustFeststellen({ ...RECHT, artikelId: art.id, baustelle: ALT, menge: 2, grund: "beim Aufräumen nicht gefunden",
       wer: "P-Bank-Lager", feststellungsDatum: "2026-11-12", vermutetesDatum: "2026-10-20", empfaenger: "P-Bank-Bea" });
     expect(r.weg).toBe("nachtraeglich");
     expect(r.eintrag).toMatchObject({ typ: "verlust_nachtraeglich", menge: 2, baustelle: ALT, vermutetesDatum: "2026-10-20", bestandVorher: 10, bestandNachher: 8 });
@@ -69,20 +69,20 @@ describe("H-MAT-VERLUST · la porte", () => {
   it("③ Menge > Lager refusée, rien n'est écrit", async () => {
     const art = await gitter(5);
     await materialRepository.bewegungBuchen({ ...RECHT, artikelId: art.id, typ: "ausgabe", menge: 2, baustelle: OFFEN, wer: "Lager", empfaenger: "P-Bank-Bea" });
-    await expect(materialRepository.verlustMelden({ ...RECHT, artikelId: art.id, baustelle: ALT, menge: 4, grund: "weg", wer: "L" }))
+    await expect(materialRepository.verlustFeststellen({ ...RECHT, artikelId: art.id, baustelle: ALT, menge: 4, grund: "weg", wer: "L" }))
       .rejects.toThrow("So viel ist nicht im Lager — höchstens 3");
     expect((await lage(art.id)).a.bestand).toBe(5);
   });
 
   it("④ motif vide refusé", async () => {
     const art = await gitter();
-    await expect(materialRepository.verlustMelden({ ...RECHT, artikelId: art.id, baustelle: ALT, menge: 1, grund: "  ", wer: "L" }))
+    await expect(materialRepository.verlustFeststellen({ ...RECHT, artikelId: art.id, baustelle: ALT, menge: 1, grund: "  ", wer: "L" }))
       .rejects.toThrow("Der Grund des Verlusts ist Pflicht");
   });
 
   it("⑤ profil sans droit d'écrire le matériel : refusé à la porte", async () => {
     const art = await gitter();
-    await expect(materialRepository.verlustMelden({ rolle: "fuhrpark", artikelId: art.id, baustelle: ALT, menge: 1, grund: "weg", wer: "L" }))
+    await expect(materialRepository.verlustFeststellen({ rolle: "fuhrpark", artikelId: art.id, baustelle: ALT, menge: 1, grund: "weg", wer: "L" }))
       .rejects.toThrow("Nur die Materialverwaltung");
     expect((await lage(art.id)).a.bestand).toBe(10);
   });
