@@ -27,7 +27,24 @@ function zumAbschnitt(knopf, titel) {
 }
 
 // Au telephone la bande defile en largeur : le module ouvert est ramene dans la bande (sa seule barre, jamais la page).
-const zeigeAktiv = (el) => { let n = el && el.parentElement; if (!n || !el.getBoundingClientRect) return; while (n.parentElement && n.scrollWidth <= n.clientWidth + 1 && !n.classList.contains("zentrale")) n = n.parentElement; const r = el.getBoundingClientRect(), b = n.getBoundingClientRect(); if (r.right > b.right - 12 || r.left < b.left + 12) n.scrollLeft += (r.left + r.right - b.left - b.right) / 2; };
+const ramenen = (el) => { let n = el && el.parentElement; if (!n || !el.isConnected) return; while (n.parentElement && n.scrollWidth <= n.clientWidth + 1 && !n.classList.contains("zentrale")) n = n.parentElement; const r = el.getBoundingClientRect(), b = n.getBoundingClientRect(); if (r.right > b.right - 12 || r.left < b.left + 12) n.scrollLeft += (r.left + r.right - b.left - b.right) / 2; };
+// M3.perf-rendu (11.11) — APRÈS LA PEINTURE, PAS PENDANT LE COMMIT.
+// `zeigeAktiv` est un ref callback : React l'appelle juste après avoir muté le DOM de l'écran
+// qu'on vient d'ouvrir, et AVANT la première peinture. Les trois mesures qu'elle prend
+// (`scrollWidth`, `clientWidth`, `getBoundingClientRect`) forcent chacune le navigateur à refaire
+// la mise en page de TOUT l'écran, à l'instant où elle est la plus chère. Mesuré (boot-bank,
+// CPU ×4, 10 s après le menu) : 337 ms de temps propre à l'ouverture de Stammdaten GF (2572 nœuds),
+// 238 ms sur Wochenplan Dispo, 114 ms sur Lohn GF ; la sonde compte 6 lectures forcées, ~260 ms.
+// Ramener le module ouvert dans la bande n'est pas urgent : rien ne le montre tant que l'écran
+// n'est pas peint. Le rAF donne le frame, le setTimeout le rend APRÈS sa peinture : la mise en
+// page est alors déjà faite et en cache, les trois lectures ne coûtent plus rien. À l'œil, le
+// même défilement, au même endroit — rien de replié, rien de réordonné.
+// Banc : __tests__/perf-rendu-1111-zentraleband-browser.test.js (un compte de frames, pas un temps).
+const zeigeAktiv = (el) => {
+  if (!el || !el.getBoundingClientRect) return;
+  if (typeof requestAnimationFrame !== "function") { ramenen(el); return; }
+  requestAnimationFrame(() => setTimeout(() => ramenen(el), 0));
+};
 
 // KOMM-11 (08.11) : à 320 la bande coupait « Durch… » net. Comme la palette (.xs.ovf de team.js) : l'état de
 // débordement est posé sur la bande (data-ueberlauf = start | mitte | ende), le fondu se met du côté qui déborde
