@@ -39,13 +39,17 @@ describe("uk-06 · le verrou du mois relit state:monatsabschluss une fois par mo
     return a.lesen;
   };
 
-  it("constat : « belegen » sur 12 mois (01.01–31.12.2026) = 12 lectures du magasin state:monatsabschluss", async () => {
+  // zéro rouge ④ (12.11, M1.ba-13) : constat RÉÉCRIT, déclaré (verdict M2 15:05Z, …lh3g). Mesure d'AVANT (prod @ed7fbec01e) :
+  // 12 lectures, une par mois. Le correctif (unterkunft/repository.js, fin : monateSperrePruefen) lit le verrou de la
+  // période UNE fois ; l'assertion reste, avec la valeur d'après.
+  it("constat : « belegen » sur 12 mois (01.01–31.12.2026) = 1 lecture du magasin state:monatsabschluss (avant S-CHANTIER uk-06 : 12)", async () => {
     const n = await messen();
     console.log("[uk-06] belegen 12 mois : lectures de state:monatsabschluss =", n);
-    expect(n).toBe(12);
+    expect(n).toBe(1);
   });
 
-  it.fails("S-CHANTIER uk-06 : un geste lit state:monatsabschluss UNE fois, quelle que soit la longueur de la période", async () => {
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné — le correctif est là (même nom, même assertion).
+  it("S-CHANTIER uk-06 : un geste lit state:monatsabschluss UNE fois, quelle que soit la longueur de la période", async () => {
     expect(await messen()).toBeLessThanOrEqual(1);
   });
 });
