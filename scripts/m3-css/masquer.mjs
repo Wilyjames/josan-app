@@ -26,8 +26,21 @@ const MAIL = /\b[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}\b/g;
 const IBAN = /\b[A-Z]{2}\d{2}[\sA-Z0-9]{10,32}\b/g;
 const GUILLEMETS = /«\s[^»]*\s»/g;                          // « … » posé par audit-json.mjs
 
-let nPaie = 0, nNom = 0;
-const horsPaie = (s) => {
+let nPaie = 0, nNom = 0, nEntier = 0;
+// 12.11 (décision M3.chef-css, point 1 ; mesuré par M3.audit-dispo : 66 moignons sur 8 430 défauts)
+// MASQUER EN PLACE FABRIQUE DES MOIGNONS. Un nom COLLÉ à un suffixe — « Mitarbeiter<Prénom><Nom>3 » —
+// devient « Mitarbeiter[masqué]3 » : le nom a bien disparu, mais ce qui reste se LIT COMME UNE MESURE
+// et ment. Aucune porte ne le rattrapera jamais, quelle que soit sa liste : le moignon est le résidu
+// d'un masquage RÉUSSI, pas d'un masquage raté. D'où la règle : dans un texte PEINT (entre « »), dès
+// qu'une forme de nom ou un contact apparaît, le texte part EN ENTIER. Hors des « » on masque en
+// place : c'est de la structure, et la couper la rendrait illisible.
+const aUnNom = (s) => {
+  if (CIVILITE.test(s)) { CIVILITE.lastIndex = 0; return true; }
+  for (const re of [MAIL, IBAN, TEL]) { re.lastIndex = 0; if (re.test(s)) return true; }
+  for (const m of MOTIFS_NOMS) { m.lastIndex = 0; if (m.test(s)) return true; }
+  return false;
+};
+const enPlace = (s) => {
   let r = String(s);
   const avant = r;
   // la civilité D'ABORD : sinon « Hr. <nom> » perd le nom et garde un « Hr. » orphelin
@@ -37,6 +50,12 @@ const horsPaie = (s) => {
   if (r !== avant) nNom++;
   return r;
 };
+// le texte peint part en entier ; le reste est masqué en place
+const horsPaie = (s) => String(s).split(/(«[^»]*»)/).map((p) => {
+  if (!p.startsWith("«")) return enPlace(p);
+  if (!aUnNom(p)) return p;
+  nEntier++; nNom++; return "« [masqué] »";
+}).join("");
 const paie = (s) => { const r = String(s).replace(GUILLEMETS, "« [masqué] »"); if (r !== String(s)) nPaie++; return r; };
 
 for (const c of doc.cases || []) {
@@ -55,4 +74,4 @@ for (const c of doc.cases || []) { const n = horsPaie(c.ecran); if (n !== c.ecra
 if (doc.matrice) doc.matrice.ecrans = (doc.matrice.ecrans || []).map((e) => renomme.get(e) || e);
 
 fs.writeFileSync(f, JSON.stringify(doc, null, 1) + "\n");
-console.log(`masquage : ${nPaie} mesures de paie, ${nNom} textes avec un nom/contact ; écrans renommés : ${renomme.size} ; ${PERSONNES.length} noms relus dans ${racine}/src/lib`);
+console.log(`masquage : ${nPaie} mesures de paie, ${nNom} textes avec un nom/contact (dont ${nEntier} textes peints remplacés EN ENTIER, donc 0 moignon) ; écrans renommés : ${renomme.size} ; ${PERSONNES.length} noms relus dans ${racine}/src/lib`);
