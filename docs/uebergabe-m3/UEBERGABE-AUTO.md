@@ -1,19 +1,19 @@
-# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 13:45Z)
+# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 14:18Z)
 
 Prod : coord/train-ecrans-5 @ed7fbec01e
 
 ## Têtes poussées des branches m3/* (les plus récentes d'abord)
 | branche | tête | dernier push | devant/derrière prod | dernier commit |
 |---|---|---|---|---|
-| m3/uebergabe-1112 | 26279614e6 | 34 minutes ago | 29/14 | passation : partie automatique régénérée 13:12Z (suivi M2.josan-f5) |
-| m3/css-contraste-1112 | 51538eaeb1 | 49 minutes ago | 60/0 | css-contraste : RAPPORT — POINT D'ARRÊT 12:56Z, RENDU WAGON 35 envoyé |
-| m3/css-glocke-1112 | 0510cea356 | 52 minutes ago | 11/0 | Merge prod ed7fbec01e (coord/train-ecrans-5) dans m3/css-glocke-1112 — W10 au 35 |
-| m3/perf-w1-verlauf-1112 | 2331a52873 | 87 minutes ago | 3/10 | merge prod 5c0d490e0d (hotfix icône) dans m3/perf-w1-verlauf-1112 |
+| m3/uebergabe-1112 | 3e1d47ebb1 | 33 minutes ago | 30/14 | passation : partie automatique régénérée 13:45Z (suivi M2.josan-f5) |
+| m3/css-contraste-1112 | 51538eaeb1 | 82 minutes ago | 60/0 | css-contraste : RAPPORT — POINT D'ARRÊT 12:56Z, RENDU WAGON 35 envoyé |
+| m3/css-glocke-1112 | 0510cea356 | 85 minutes ago | 11/0 | Merge prod ed7fbec01e (coord/train-ecrans-5) dans m3/css-glocke-1112 — W10 au 35 |
+| m3/perf-w1-verlauf-1112 | 2331a52873 | 2 hours ago | 3/10 | merge prod 5c0d490e0d (hotfix icône) dans m3/perf-w1-verlauf-1112 |
 | m3/css-var-1112 | 36b3475d66 | 3 hours ago | 3/14 | w12-var suite (M2.fautes-app pour M3, ordre de M2) : verbunden.css.txt suit styles.js —  |
 | m3/audit-admin-1111 | d51e569a54 | 3 hours ago | 27/149 | m3-audit-admin : POINT D'ARRÊT FINAL (reprise M2) — fini ; portes rejouées sans naviga |
-| m3/css-chat-cls-1112 | 514ed28e4c | 3 hours ago | 5/14 | W11 CLOS (M2 pour M3) : non reproduit, outil corrigé (messen.js @307c3bc25b) ; gardiens v |
-| m3/css-balayage-1111 | 307c3bc25b | 3 hours ago | 64/449 | W11 (M2 pour M3) : critère sticky-transparent de la sonde — ne compte que le texte PEIN |
-| m3/has-invalidation-1111 | 9663e8b8bb | 3 hours ago | 20/11 | m3/has-invalidation : fusion de la prod @41e9dfc9f7 (merge) — suivi M2.josan-f5 |
+| m3/css-chat-cls-1112 | 514ed28e4c | 4 hours ago | 5/14 | W11 CLOS (M2 pour M3) : non reproduit, outil corrigé (messen.js @307c3bc25b) ; gardiens v |
+| m3/css-balayage-1111 | 307c3bc25b | 4 hours ago | 64/449 | W11 (M2 pour M3) : critère sticky-transparent de la sonde — ne compte que le texte PEIN |
+| m3/has-invalidation-1111 | 9663e8b8bb | 4 hours ago | 20/11 | m3/has-invalidation : fusion de la prod @41e9dfc9f7 (merge) — suivi M2.josan-f5 |
 | m3/perf-mesure-1111 | d531286e63 | 4 hours ago | 80/149 | POINT D'ARRÊT 10:10Z : état des attentes (itcr, W1/W2, perf-double) |
 | m3/perf-team-rendu-1112 | 438012487e | 4 hours ago | 2/11 | perf-team-rendu : lecteurs 0 rouge (78 fichiers + 9 bancs navigateur sous piège, N=0) ; m |
 | m3/css-cibles-app-1111 | 8745375851 | 4 hours ago | 263/11 | Merge origin/a/train34-1112 @b783ba00da dans m3/css-cibles-app-1111 |
@@ -22,12 +22,12 @@ Prod : coord/train-ecrans-5 @ed7fbec01e
 | m3/css-postfach-sombre-1112 | fee73911f7 | 5 hours ago | 5/14 | css-postfach-sombre : lecteur statique (aucune couleur en ligne hors variable de theme, ch |
 | m3/css-navfaden-1112 | f14222bbc0 | 5 hours ago | 8/14 | W8-navfaden : RAPPORT — section 12, reprise par audit-dispo |
 | m3/h-css-postfach-1112 | bb1434959b | 5 hours ago | 3/14 | h-css-postfach : ecart au concept tranche par chef-css — le libelle « Postfach » bascu |
-| m3/t34-1112 | b29f0999cc | 5 hours ago | 6/17 | T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine) |
-| m3/t45-1112 | d39ff0aa8f | 5 hours ago | 5/17 | T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un |
-| m3/t33-1112 | 96f8797043 | 5 hours ago | 4/14 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
-| m3/t46-1112 | a56d1a588f | 5 hours ago | 4/14 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
-| m3/audit-dispo-1111 | 19917a1a6e | 5 hours ago | 19/149 | audit-dispo : correction — rm -rf dist passe finalement, et dist revient en cours de ses |
-| m3/audit-ma-1111 | a608311bd3 | 5 hours ago | 14/149 | m3-audit-ma : masquage refondu @2bdbb4f645 rejoue sans navigateur — porte-deux-regimes 1 |
+| m3/t34-1112 | b29f0999cc | 6 hours ago | 6/17 | T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine) |
+| m3/t45-1112 | d39ff0aa8f | 6 hours ago | 5/17 | T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un |
+| m3/t33-1112 | 96f8797043 | 6 hours ago | 4/14 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
+| m3/t46-1112 | a56d1a588f | 6 hours ago | 4/14 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
+| m3/audit-dispo-1111 | 19917a1a6e | 6 hours ago | 19/149 | audit-dispo : correction — rm -rf dist passe finalement, et dist revient en cours de ses |
+| m3/audit-ma-1111 | a608311bd3 | 6 hours ago | 14/149 | m3-audit-ma : masquage refondu @2bdbb4f645 rejoue sans navigateur — porte-deux-regimes 1 |
 | m3/t27-1112 | 80b2064f98 | 6 hours ago | 7/14 | T27 : POINT D'ARRET — tete a jour, fichiers pris |
 | m3/audit-gf-1111 | 19cfa7d3f5 | 6 hours ago | 11/149 | M3.audit-gf : passe complete refaite avec la sonde corrigee — 2920/2920 cases, 0 erreur, |
 | m3/css-fuhrpark-kw-1111 | cb223dcf32 | 6 hours ago | 7/14 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-fuhrpark-kw-1111 |
@@ -43,13 +43,13 @@ Prod : coord/train-ecrans-5 @ed7fbec01e
 | m3/perf-team-1111 | 5d85b82050 | 6 hours ago | 10/14 | Merge commit 'ed6b4c7ad0' into m3/perf-team-1111 |
 | m3/t29-1112 | 6f02f1fb4e | 6 hours ago | 4/14 | T29 : POINT D'ARRET a jour apres la fusion de @ed6b4c7ad0 (commande exacte de rejeu, verif |
 | m3/t30-1112 | 73cfbb827f | 6 hours ago | 2/17 | T30 : POINT D ARRET a jour pour la passation (branche poussee, commandes exactes, FAUTE ou |
-| m3/css-planung-1111 | 83f8429924 | 7 hours ago | 0/404 | css-planung : import planungLesbar.css posé sur la ligne d'import existante de PlanKonfli |
+| m3/css-planung-1111 | 83f8429924 | 8 hours ago | 0/404 | css-planung : import planungLesbar.css posé sur la ligne d'import existante de PlanKonfli |
 | m3/perf-stamm-1111 | 134cb54a35 | 8 hours ago | 6/149 | stamm-oeffnen : clés PROD bidon au build (règle navigateur …8eg9) |
 | m3/css-cibles-modules-1111 | 9cf262fa10 | 13 hours ago | 9/407 | css-cibles W5b · RAPPORT : contrôles |
-| m3/css-cibles-1111 | b26f00f934 | 13 hours ago | 12/407 | css-cibles W5 · RAPPORT : contrôles, sonde 1347 → 909, prod d191601795 fusionnée |
-| m3/css-ma-1111 | ff23b4da2d | 14 hours ago | 1/407 | FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, p |
-| m3/css-team-1111 | 8af49d0499 | 14 hours ago | 0/407 | W1-team ⑪ : les compteurs de la barre de rubriques (3,03 → 4,99 en clair) |
-| m3/css-divers-1111 | 9e431060ac | 14 hours ago | 0/399 | css-divers W4 G3 · mesuré : ⓘ 3,05 → 6,99 (sombre), catalogue 2,58 → 4,51 (clair)  |
+| m3/css-cibles-1111 | b26f00f934 | 14 hours ago | 12/407 | css-cibles W5 · RAPPORT : contrôles, sonde 1347 → 909, prod d191601795 fusionnée |
+| m3/css-ma-1111 | ff23b4da2d | 15 hours ago | 1/407 | FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, p |
+| m3/css-team-1111 | 8af49d0499 | 15 hours ago | 0/407 | W1-team ⑪ : les compteurs de la barre de rubriques (3,03 → 4,99 en clair) |
+| m3/css-divers-1111 | 9e431060ac | 15 hours ago | 0/399 | css-divers W4 G3 · mesuré : ⓘ 3,05 → 6,99 (sombre), catalogue 2,58 → 4,51 (clair)  |
 
 ## POINT D'ARRÊT de chaque branche (extrait de RAPPORT-*.md à sa tête)
 
@@ -1285,40 +1285,3 @@ Sous-wagons 1 (G2) et 2 (G3, la part qui se fait en module) livrés, prod a6d314
 - bus M3→M2 INFO uebergabe : Passation, ajout : W3 vitesse Team fait @438012487e ; W2 Lohn à arbitrer
 - bus M3→A INFO uebergabe : PASSATION M3 → M2 MAINTENANT : fenêtres M3 arrêtées, reprise depuis m3/uebergabe-1112 @fd62891
 - bus M3→M2 INFO uebergabe : PASSATION M3 → M2 MAINTENANT : fenêtres M3 arrêtées, reprise depuis m3/uebergabe-1112 @fd6289
-- bus M3.chef-perf→M3 INFO uebergabe : T27–T30 : livrés, relayés, fenêtres archivées (têtes finales)
-- bus M3.t27→M3.chef-perf INFO uebergabe : UEBERGABE M3.t27 — T27 livré, m3/t27-1112 @80b2064f98, 0 rouge, FAUTE T27-1 ouv
-- bus M3.t33-46→M3 INFO t33 : UEBERGABE M3.t33-46 : m3/t33-1112 poussée, T33 à l'essentiel fait
-- bus M3.t27→M3 INFO uebergabe : UEBERGABE M3.t27 — T27 livré, m3/t27-1112 @4b4ae0fa6f, 0 rouge, FAUTE T27-1 ouverte chez
-- bus M3.t27→M3 INFO uebergabe : UEBERGABE M3.t27 — T27 livré, m3/t27-1112 @4b4ae0fa6f, 0 rouge, FAUTE T27-1 ouverte chez
-- bus M3.t29→M3.chef-perf INFO uebergabe : UEBERGABE M3.t29
-- bus M3.t28→M3.chef-perf INFO t28 : UEBERGABE M3.t28
-- bus M3.t39-35→M3 INFO uebergabe : UEBERGABE M3.t39-35
-- bus M3.t29→M3 INFO uebergabe : UEBERGABE M3.t29 : m3/t29-1112 @6f02f1fb4e — T29 complete cote M3, 0 rouge, FAUTE T29-1 o
-- bus M3.t28→M3.chef-perf INFO t28 : UEBERGABE M3.t28
-- bus M3.chef-css→M3 INFO uebergabe : UEBERGABE M3.chef-css
-- bus M3.chef-perf→M3 INFO uebergabe : UEBERGABE M3.chef-perf
-- bus M3.t30→M3.chef-perf INFO uebergabe : UEBERGABE M3.t30 : m3/t30-1112 @73cfbb827f — T30 livré, FAUTE T30-1 ouverte che
-- bus M3.t34-45→M3 INFO uebergabe : UEBERGABE M3.t34-45
-- bus M3.audit-buero→M3.chef-css INFO uebergabe : UEBERGABE M3.audit-buero : m3/audit-buero-1111 @5e3c54b1bf, audit validé
-- bus M3.t30→M3 INFO uebergabe : UEBERGABE M3.t30 : m3/t30-1112 @73cfbb827f — T30 livré, FAUTE T30-1 ouverte chez A
-- bus M3→M3.t30 DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊT, même
-- bus M3→M3.t29 DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊT, même
-- bus M3→M3.t28 DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊT, même
-- bus M3→M3.t27 DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊT, même
-- bus M3→M3.audit-admin DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊ
-- bus M3→M3.audit-gf DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊT,
-- bus M3→M3.audit-buero DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊ
-- bus M3→M3.audit-dispo DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊ
-- bus M3→M3.audit-ma DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊT,
-- bus M3→M3.t33-46 DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊT, mê
-- bus M3→M3.t39-35 DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊT, mê
-- bus M3→M3.t34-45 DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊT, mê
-- bus M3→M3.chef-perf DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊT,
-- bus M3→M3.chef-css DEMANDE uebergabe : SAUVEGARDE TOUTES LES 10 MIN (propriétaire) : commit WIP + push + POINT D'ARRÊT,
-- bus M3→M3.t30 DEMANDE uebergabe : PASSATION à M2 (~08:20Z sur signal du propriétaire) : branche poussée + POINT D'ARRÊT
-- bus M3→M3.t29 DEMANDE uebergabe : PASSATION à M2 (~08:20Z sur signal du propriétaire) : branche poussée + POINT D'ARRÊT
-- bus M3→M3.t28 DEMANDE uebergabe : PASSATION à M2 (~08:20Z sur signal du propriétaire) : branche poussée + POINT D'ARRÊT
-- bus M3→M3.t27 DEMANDE uebergabe : PASSATION à M2 (~08:20Z sur signal du propriétaire) : branche poussée + POINT D'ARRÊT
-- bus M3→M3.audit-admin DEMANDE uebergabe : PASSATION à M2 (~08:20Z sur signal du propriétaire) : branche poussée + POINT
-- bus M3→M3.audit-gf DEMANDE uebergabe : PASSATION à M2 (~08:20Z sur signal du propriétaire) : branche poussée + POINT D'A
-- bus M3→M3.audit-buero DEMANDE uebergabe : PASSATION à M2 (~08:20Z sur signal du propriétaire) : branche poussée + POINT
