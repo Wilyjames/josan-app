@@ -16,7 +16,7 @@ import { euro, clean } from "../../../lib/format.js";
 import { sGet } from "../../../lib/storage.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
 import { projekteRepository } from "../repository.js";
-import { NACHTRAG_KEY } from "../logic.js"; import { trackerAn, schwelleText, vertragZusammenfuehren } from "../tracker.js"; import TrackerParameter from "./TrackerParameter.jsx"; import TrackerLv from "./TrackerLv.jsx";   // T51 W6
+import { NACHTRAG_KEY } from "../logic.js"; import { trackerAn, schwelleText, vertragZusammenfuehren } from "../trackerEinstellungen.js"; import TrackerParameter from "./TrackerParameter.jsx"; import TrackerLv from "./TrackerLv.jsx";   // T51 W6
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
 

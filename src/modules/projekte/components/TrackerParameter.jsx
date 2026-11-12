@@ -12,7 +12,7 @@ import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import {
   trackerParameter, losBudget, parameterPatch, eingabenLesen, prozentText, losFarbe, TRACKER_FARBEN, TRACKER_STANDARD,
-} from "../tracker.js";
+} from "../trackerEinstellungen.js";
 
 const pct = (x) => (x == null ? "" : String(Math.round(x * 1000) / 10).replace(".", ","));
 const zahl = (x) => (x == null || x === "" ? "" : String(x).replace(".", ","));

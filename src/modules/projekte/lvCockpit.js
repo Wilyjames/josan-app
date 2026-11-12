@@ -7,7 +7,7 @@
 import { sGet } from "../../lib/storage.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY } from "./logic.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../ln/rechnungRepository.js";
-import { projektLvStand } from "./lvLose.js"; import { trackerAn } from "./tracker.js";
+import { projektLvStand } from "./lvLose.js"; import { trackerAn } from "./trackerEinstellungen.js";
 
 export const LV_COCKPIT_QK = ["projekte", "lv-cockpit"];
 

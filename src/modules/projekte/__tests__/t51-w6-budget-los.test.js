@@ -1,6 +1,6 @@
 // T51 · W6 — budget d'un Los (SPEC §2.1 H…L ; E12) sur le jeu fictif (docs/T51-BANCS.md B-KPI-1, B-GR-16, B-REG-*). Données inventées.
 import { describe, it, expect, beforeEach } from "vitest";
-import { losBudget, lvNetto, ntRegisterNetto, parameterPatch, trackerParameter, TRACKER_STANDARD } from "../tracker.js";
+import { losBudget, lvNetto, ntRegisterNetto, parameterPatch, trackerParameter, TRACKER_STANDARD } from "../trackerEinstellungen.js";
 import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { projekteRepository as R } from "../repository.js";

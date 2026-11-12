@@ -1,7 +1,7 @@
 // T51 · W6 — le ré-import de la Mengenermittlung garde les saisies W6 (AN) ; AUS = règle d'aujourd'hui. Données inventées.
 import { describe, it, expect } from "vitest";
 import { loseZusammenfuehren } from "../lvImport.js";
-import { vertragZusammenfuehren, lvZellePatch } from "../tracker.js";
+import { vertragZusammenfuehren, lvZellePatch } from "../trackerEinstellungen.js";
 
 const alt = [{ id: "los_010", projektNr: "010", kurz: "Los A", budgetNetto: 120000, ntManuellNetto: 500, farbe: "petrol", bestellNr: "B-77 (erfunden)",
   positionen: [{ nr: "01.01.0010", preis: 50, mengeLV: 1000, mengeNT: 0, mengeNTManuell: 30 }], abrufe: [], rechnungsSchluessel: ["K-1"] }];
