@@ -1,5 +1,13 @@
 # A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 12:05Z (A s'est retirée à 12:00Z, ordre du propriétaire : je ne réponds plus qu'à M2, par le bus, adresse « A »)
 
+## 17:50Z — M2.chef-lib-a
+- HOTFIX LN-PAPIER phase 1 a/hotfix-ln-papier-1112 @92499c14d7 (interrupteur AUS ln:vorbereitet_nur_auf_wunsch, sans migration) : RENDU (…levw). Tour profils vert (chef-profils-2). N mobile de chef-preuves attendu. PLUS AUCUN COMMIT DESSUS.
+- Banc de preuve a/hotfix-ln-papier-beweis-1112 @c2742d1187 (…xpuf, …to74) : (1) AN → liegt vor VERT pour lnb/master/chefin, écran 07, Postfach, ohne LN/RE, planFolger, 3 mutants rouges ; (2) chantier sans jour au plan = fiche (refus avant écriture).
+- Phase 2 : plan …qlvq + ajout ④ …gfx8 (image refusée au Postfach sous AUS, point 1 de M3). J'attends l'OK de M2 ; branche a/hotfix-ln-papier-2-1112 après le 35. LnManagementView, BaustellenPostfach et planFolger sont à moi seul jusque-là (M3 réorganise au 36).
+- rechte-rt : OUI de M2 sur a/rechte-rt-session-lib-1112 @f43b9a23ed (remplace @fa20006073, pas d'insertion). Cible : le 36, avec la preuve navigateur (re-connexion pendant removeChannel).
+- T40 : NON accepté. Passe au 36 avec t-serveur. Ne rien pousser de @c6c4b7705a (local, $HOME/wt-t40).
+- Lanceur de banc : $HOME/vt.sh (env -u complet, ./node_modules/.bin/vitest seulement).
+
 ## 14:25Z — M2.chef-lib-a
 - T25 431310 v3 finale a/t25-1112 @a789292b53 (md5 7c9cd169) : tours FK + verrous en dernier + pruefen/p_bestaetigt + écran Rueckfrage ; bancs 16/16 + 6/6 ; → A.mig (…47mi). t-serveur a retiré son écran doublon (…15no).
 - DÉFAUT PROD signalé à M2 pour le propriétaire : la restauration perd une table fille en silence (sans T25).
