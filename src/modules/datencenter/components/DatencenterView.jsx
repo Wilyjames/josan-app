@@ -8,6 +8,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import PdfSeiten from "../../../components/PdfSeiten.jsx";
+import { stilEinsetzen as datencenterZieleStil } from "../datencenterZieleStil.js"; datencenterZieleStil();   // M3.css-fuhrpark-kw 12.11 : cibles 44 px (🗑, Suche) à 768/820, posées une fois dans <head> au chargement du module (aucun fichier de plus dans dist/assets ; pas de hook : les bancs appellent la vue comme une fonction)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";

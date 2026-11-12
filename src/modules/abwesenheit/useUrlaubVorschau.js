@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { sGet } from "../../lib/storage.js";
 import { belegteTageAusFakten } from "../verwaltung/logic.js";
 import { useVerwaltung } from "../verwaltung/hooks.js";
-import { urlaubsAnspruchStandard } from "../../lib/vertrag.js";
+import { urlaubAnspruchStandardFest } from "../verwaltung/urlaubSaisieFest.js";   // « nicht erfasst » (12.11) : EIN = aucun 24/12 du contrat, rien saisi = « Rest unbekannt » ; AUS = prod
 import { allEinsaetze } from "../../lib/woche.js";   // rev 1111 : le Mitarbeiter se trouve comme à la réservation (maVonAntrag)
 import { feiertageZeitraum, feiertageFuerKonto, maVonAntrag } from "./wirkung.js";
 import { urlaubGenehmigungVorschau } from "./urlaubGenehmigung.js";
@@ -27,7 +27,7 @@ export function useUrlaubVorschau(data, antraege = []) {
     const konto = m ? (vw.urlaubKonto || {})[m.id] || null : null;
     const belegtDurch = m && konto ? belegteTageAusFakten({ ma: m, antraege, buero,
       schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sd, konto), einsaetze: data && Array.isArray(data.weeks) ? allEinsaetze(data) : null }) : null;   // audit 10.11 Urlaub B1 : la Schicht payée garde son jour
-    return urlaubGenehmigungVorschau({ antrag: a, konto, standard: m ? urlaubsAnspruchStandard(m) : null,
+    return urlaubGenehmigungVorschau({ antrag: a, konto, standard: m ? urlaubAnspruchStandardFest(m) : null,
       feiertage: feiertageZeitraum(sd, a.von, a.bis || a.von), belegtDurch });
   }, [vw.laedt, vw.urlaubKonto, vw.schulungen, sd, antraege, buero, data]);
 }
