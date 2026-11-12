@@ -57,3 +57,9 @@
 | 20261112418630 | M1.ba-15 | G20 : l Ergänzung du MA s ajoute au dossier ouvert (insert seul), interrupteur AUS (décision propriétaire 14:10Z), relecture A.mig — si nécessaire |
 | 20261112431240 | M2.fautes-serveur | cloche Kraftstoff-Geld bureau (glocke:kraftstoff_geld_buero, AUS) — numéro définitif A.mig 14:31Z, OUI aaa1c83c |
 | 20261112401810 | M2.t-serveur | T18 voie C : rôle sicherung_robot — numéro définitif A.mig 14:31Z, OUI 33d42fe4, après 401800 v3 |
+| 20261112431250 | M2.u-app3-a | fzteam catalogue ansicht.fzteam (AUS fuhrpark:team_sicht) — OUI A.mig 0cd4993c ; la RPC team_fahrzeuge_lesen aura son propre numéro |
+| 20261112431300 | M2.chef-lib-a | T25 lot 1 deleted_at générée — OUI A.mig 15314344, posée AVEC 431310 |
+| 20261112431310 | M2.chef-lib-a | T25 v3 restauration en tours + confirmation — OUI A.mig 7c9cd169 |
+| 20261112431320 | M2.smart-f2 | G8 josan_gedaechtnis (AUS josan.gedaechtnis) — OUI A.mig c1cc5905 |
+| 20261112431330 | M2.fautes-serveur | gs0-d1 motif obligatoire (AUS kraftstoff:motiv_pflicht) — OUI A.mig 0048b964 |
+| 20261112401820 | M2.t-serveur | T18 export par table (sicherung_export_plan/scheibe) — provisoire, OUI A.mig à venir |
