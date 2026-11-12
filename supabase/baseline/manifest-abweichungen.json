@@ -43,6 +43,9 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111429530": [
+      "koerper:lohn_ma_uuid(p_ref text)"
     ]
   }
 }
