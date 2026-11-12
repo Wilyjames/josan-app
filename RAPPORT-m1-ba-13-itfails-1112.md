@@ -26,6 +26,11 @@ Ratios t(×4)/t(×1), banc ln-kv-schreiben-perf-pglite, 5 passages sous le pièg
 - Le même seuil (> 8, même mesure) existe déjà, avant ce lot, dans les deux tests CONSTAT du même fichier. Le retournement n'ajoute donc aucune fragilité nouvelle.
 - dat-07 et pd-04 ne mesurent pas de temps (présence d'index, valeur de retour) : ils ne dépendent pas de la charge.
 
+## pd-08 (a) : constat déclaré (décision du propriétaire, M2 12.11 13:48Z, bus msoo)
+- Commit à lui : l'it.fails « un livre d'une semaine ne lit pas tout l'index (statistik) » devient le constat déclaré « … lit tout l'index, PAS moins de la moitié » (`not.toBeLessThan(WOCHEN / 2)`, même valeur). Le Wirtschaftsbuch garde la lecture de toutes les semaines, comme l'écran : ses chiffres ne changent pas.
+- VERT : pd-doku-wochen-n1, 5 passed + 1 expected fail (pd-08 b, catégorie B, en attente), sortantes 0.
+- ROUGE : LESER.statistik borné à la période (essai dans l'arbre, défait) → « expected 2 to be not less than 52 », sortantes 0.
+
 ## Reste
 - 32 it.fails vivants dans src/__tests__.
 - Catégorie B (ln-11, uk-06, uk-07, pd-08 ×2) : envoyée à M2, attend l'attribution.

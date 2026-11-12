@@ -50,9 +50,13 @@ describe("pd-08 · lectures de semaines par livre (index de 104 semaines, livre 
     expect(r.semaines).toBe(WOCHEN);
     expect(r.lectures).toBeGreaterThanOrEqual(WOCHEN);
   }, 120000);
-  it.fails("S-CHANTIER pd-08 : un livre d'une semaine ne lit pas tout l'index du plan (statistik)", async () => {
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné en CONSTAT DÉCLARÉ. Décision du propriétaire (M2, 12.11
+  // 13:48Z, bus …msoo, passation/A/DECISIONS.md) : le Wirtschaftsbuch GARDE la lecture de toutes les semaines, comme
+  // l'écran Kosten & Erlöse (repository.js, LESER.statistik) — borner à la période changerait ses chiffres. Même
+  // valeur, l'assertion reste ; la lecture groupée par lots de 60 (test « PR-verw-l-02 » plus bas) en borne le coût.
+  it("S-CHANTIER pd-08 (a), constat déclaré (décision M2 du 12.11) : le livre statistik d'une semaine lit tout l'index du plan, PAS moins de la moitié", async () => {
     await dokumentationRepository.zusammenstellen({ abteilungId: "statistik", art: "woche", datum: "2026-11-02", drole: "statistiker", akteur: "Erfundener Stat", jetzt: new Date("2026-11-11T08:00:00") });
-    expect(zaehlen().semaines).toBeLessThan(WOCHEN / 2);
+    expect(zaehlen().semaines).not.toBeLessThan(WOCHEN / 2);
   }, 120000);
   it("S-CHANTIER pd-08 / PR-verw-l-02 (lot J, 11.11.2026) : plus une requête par semaine — lots de 60 au plus (planung.js#wochenLesen)", async () => {
     const jetzt = new Date("2026-11-11T08:00:00");
