@@ -20,7 +20,7 @@ En sombre, les jetons existants donnent un fond sombre et un texte d'au moins 4,
 - `--st-ok`, `--st-warn` et `--st-gefahr` valent `#8FD19E`, `#D9A05B` et `#E39A96`.
 
 Les 4 jetons neufs (`--feiertag-fl`, `--feiertag-tx`, `--kf-hinweis-fl`, `--kf-hinweis-tx`) ne sont définis QU'EN SOMBRE (accord de M2) :
-`src/styles/dunkel.js`, `@media not print{[data-theme=dark]{…}}`, en tête de `DUNKEL_CSS`.
+`src/styles/dunkel.js`, `@media screen{[data-theme=dark]{…}}` (pas « not print » : charte4b prend tout @media « …print… » pour le retour d impression), en tête de `DUNKEL_CSS`.
 - **En clair**, ils n'existent pas : le style en ligne retombe sur son repli, qui est l'ancienne couleur exacte.
 - **En impression**, ils ne s'appliquent pas non plus : le bloc print de styles.js remet le clair.
 - **En sombre**, ils reprennent des valeurs existantes :

@@ -10,7 +10,7 @@
 //   ② SOMBRE LISIBLE : avec un jeton existant, le fond résolu dans [data-theme=dark] est sombre et le
 //     texte s'y lit (≥ 4,5:1) ;
 //   ③ les 4 jetons neufs (--kf-hinweis-*, --feiertag-*) : définis seulement en sombre (src/styles/dunkel.js,
-//     @media not print) ; en clair, le repli var(--…, ancienne couleur) rend l'ancienne couleur.
+//     @media screen, hors impression) ; en clair, le repli var(--…, ancienne couleur) rend l'ancienne couleur.
 //  ROUGE AVANT : ① et ② (les 12 lignes portent encore C.lineSoft, #FFF6E9, #F6EFDD, #fff).
 //  Lecture statique des sources : AUCUN navigateur, AUCUN réseau.
 // ============================================================
@@ -25,7 +25,7 @@ const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const iHell = css.indexOf("--st-voll-tx:");
 const iDunkel = css.indexOf("[data-theme=dark]{", iHell);
 const HELL = css.slice(css.lastIndexOf("--grund:", iHell), iDunkel);
-const DUNKEL = css.slice(iDunkel, css.indexOf("@media print", iDunkel)) + "\n" + ((/@media not print\{\[data-theme=dark\]\{([^}]*)\}\}/.exec(DUNKEL_CSS) || [])[1] || "").replace(/;?$/, ";");
+const DUNKEL = css.slice(iDunkel, css.indexOf("@media print", iDunkel)) + "\n" + ((/@media screen\{\[data-theme=dark\]\{([^}]*)\}\}/.exec(DUNKEL_CSS) || [])[1] || "").replace(/;?$/, ";");
 const def = (block, name) => { const m = [...block.matchAll(new RegExp("--" + name + "\\s*:\\s*([^;]+);", "g"))]; return m.length ? m[m.length - 1][1].trim() : null; };
 const aufloesen = (wert, block) => {
   const m = /^var\(--([a-z0-9-]+)(?:\s*,\s*([^)]+))?\)$/i.exec(String(wert).trim());
@@ -92,7 +92,7 @@ describe("hotfix sombre — 12 styles en ligne", () => {
   });
 
   it("④ jetons neufs : définis SEULEMENT en sombre (dunkel.js, hors impression) ; le clair passe par le repli", () => {
-    expect(DUNKEL_CSS).toMatch(/@media not print\{\[data-theme=dark\]\{--kf-hinweis-fl:/);
+    expect(DUNKEL_CSS).toMatch(/@media screen\{\[data-theme=dark\]\{--kf-hinweis-fl:/);
     for (const f of FAELLE.filter((x) => x.neuJeton)) {
       const { bg, fg } = werte(f);
       const tb = /--([a-z0-9-]+)/.exec(bg)[1], tf = /--([a-z0-9-]+)/.exec(fg)[1];
