@@ -174,12 +174,17 @@ revoke all on function public.app_state_fuhrpark_dispo_sicht(jsonb) from public,
 
 do $do$
 declare
-  v_def text := pg_get_functiondef('public.app_state_ma_projektion(text, text, jsonb)'::regprocedure);
+  v_def text;
   v_alt text := E'    else null end;\n';
   v_neu text := E'    -- M2 permis (12.11.2026) : la part Dispo de state:fuhrpark, numéro de permis masqué\n'
              || E'    when ''fuhrpark_dispo'' then public.app_state_fuhrpark_dispo_sicht(p_wert)\n'
              || E'    else null end;\n';
 begin
+  if to_regprocedure('public.app_state_ma_projektion(text, text, jsonb)') is null then
+    raise notice 'permis ② : app_state_ma_projektion absente dans ce monde — rien à greffer';
+    return;
+  end if;
+  v_def := pg_get_functiondef('public.app_state_ma_projektion(text, text, jsonb)'::regprocedure);
   if position('fuhrpark_dispo' in v_def) > 0 then return; end if;
   if (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt) <> 1 then
     raise exception 'permis : app_state_ma_projektion — le motif « else null end » n''est pas unique' using errcode = 'P0001';
@@ -251,7 +256,7 @@ revoke all on function public.app_state_fuhrpark_garde(jsonb, jsonb) from public
 
 do $do$
 declare
-  v_def text := pg_get_functiondef('public.app_state_eigen_schreiben(text, text, bigint)'::regprocedure);
+  v_def text;
   v_alt text := E'      perform public.app_state_verwaltung_med_garde(v_voll, v_aus);\n    end if;\n';
   v_neu text := E'      perform public.app_state_verwaltung_med_garde(v_voll, v_aus);\n    end if;\n'
              || E'    -- M2 permis (12.11.2026) : la part Dispo de state:fuhrpark ne touche ni numéro ni coûts\n'
@@ -259,7 +264,17 @@ declare
              || E'      perform public.app_state_fuhrpark_garde(v_voll, v_aus);\n'
              || E'    end if;\n';
 begin
+  if to_regprocedure('public.app_state_eigen_schreiben(text, text, bigint)') is null then
+    raise notice 'permis ③ : app_state_eigen_schreiben absente dans ce monde — rien à greffer';
+    return;
+  end if;
+  v_def := pg_get_functiondef('public.app_state_eigen_schreiben(text, text, bigint)'::regprocedure);
   if position('fuhrpark_dispo' in v_def) > 0 then return; end if;
+  -- un monde sans la voie B2 (écriture par la part d'un projecteur) n'écrit pas par la part : rien à garder
+  if position('app_state_verwaltung_med_garde' in v_def) = 0 then
+    raise notice 'permis ③ : voie B2 absente de app_state_eigen_schreiben dans ce monde — garde non greffée (aucune écriture par la part)';
+    return;
+  end if;
   if (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt) <> 1 then
     raise exception 'permis : app_state_eigen_schreiben — le motif de la garde B2 est introuvable ou multiple' using errcode = 'P0001';
   end if;
@@ -369,4 +384,12 @@ $$;
 revoke all on function public.fuehrerscheine_planung() from public, anon;
 grant execute on function public.fuehrerscheine_planung() to authenticated, service_role;
 
-select public.fuhrpark_fs_anwenden();
+do $do$
+begin
+  if exists (select 1 from public.fuhrpark_fs_vorher where id = 1 and permission is not null and dispo is not null) then
+    perform public.fuhrpark_fs_anwenden();
+  else
+    raise notice 'permis ④ : lesematrix ou part dispo de state:fuhrpark absente dans ce monde — rien à appliquer';
+  end if;
+end
+$do$;
