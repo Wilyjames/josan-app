@@ -63,7 +63,7 @@ export async function bank({ welt = {} } = {}) {
   }
   const alleKonten = [...KONTEN, ...EXTRA];
   const rest = new PgRest(db, new Map(alleKonten.map((k) => [k.email, k])));
-  let browser; try { browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] }); } catch (e) { kaputt("chromium", e); }
+  let browser; try { browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] }); } catch (e) { kaputt("chromium", e); }
 
   // ---- relais temps réel ----
   const sockets = new Set();   // { ws, themen: Map(topic → [{id, table}]) }
