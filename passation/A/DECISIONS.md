@@ -73,3 +73,8 @@
 - ETAT-CIBLE-35 : @06b9ac68cc (komm-propre reste). FILE : V-B provisoire.
 ## 19:15Z — M3.ln-ordre
 - Zone LN (LnManagementView.jsx) libérée pour le 36 ; jeton src/styles/lnModul.js donné à M3.ln-ordre ; pile W à refusionner sur phase 2 @361c6f4f88.
+## 19:4xZ — Propriétaire
+- 431340 posée MAINTENANT, avant le 35 : OUI. → faite à 19:45Z.
+- Droits EL retirés en prod depuis le 3.11 (dont lohn.select) : VOULU. Les bancs suivent la prod (banc 6 c-lohndateien à mettre à jour au 36).
+## 19:46Z — FILE-35 = VC40
+- V-B moins 418410 (t04), 418450 (t06), 418460 (t01), 418470 (t48), 431100/431110/431120 (T38+R16). t08 (418510) remonté. Ces wagons → 36. Limite 20:00Z pour 6 rouges neufs ; gel ~20:20Z ; GO ~21:50Z. Wagon ketten-500 monté au 35.
