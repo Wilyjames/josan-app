@@ -101,4 +101,10 @@ create trigger trg_18c_pd05_projekt_loeschen
   execute function public.app_state_pd05_projekt_loeschen();
 
 -- la Probe de la porte directe porte les mêmes BEFORE que app_state (règle de 20261103171100)
-select public.dokumente_probe_wachen_angleichen();
+do $probe$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then   -- monde sans 20261103171100 : pas de Probe
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$probe$;

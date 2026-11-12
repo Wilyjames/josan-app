@@ -117,4 +117,10 @@ create trigger trg_98_doku_linie_einmal before insert or update on public.app_st
   execute function public.app_state_doku_linie_einmal();
 
 -- ④ la Probe de la porte directe porte les mêmes BEFORE que app_state (règle de 20261103171100) ---
-select public.dokumente_probe_wachen_angleichen();
+do $probe$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then   -- monde sans 20261103171100 : pas de Probe
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$probe$;
