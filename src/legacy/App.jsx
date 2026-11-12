@@ -78,7 +78,7 @@ import { planBildBlob } from "../lib/planBild.js";
 // monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
 import { verbundenFuer } from "../lib/smart/verbunden.js";
 import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx";
-import { urlaubsAnspruchStandard, vertragsAnspruch } from "../lib/vertrag.js"; import { urlaubAnspruchAusFiche, urlaubSaisieFestAn } from "../modules/verwaltung/urlaubSaisieFest.js";
+import { urlaubsAnspruchStandard, vertragsAnspruch } from "../lib/vertrag.js"; import { urlaubAnspruchAusFiche, urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../modules/verwaltung/urlaubSaisieFest.js";
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js"; import { darfZugaengeLesen } from "../modules/verwaltung/zugaengeLesen.js";
 // 04.09.2026 — S86/S97 : `ausstehendeSchreibungen` / `ausstehendeFremdeKonten`
@@ -19305,7 +19305,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           {maSuche.trim()?<button type="button" className="linkbtn" onClick={()=>setMaSuche("")}>{tt("Suche leeren")}</button>:null}
           {maSuche.trim()&&!n?<span className="muted" style={{fontSize:13}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
         </div>;})()}
-      <FicheLueckenHinweis sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()}/>{/* AUD-D02-G1-003 (05.11.2026) : la fiche active incomplète se dit, champs nommés */}<BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mitarbeiterSchreiben} schreibRechte={sd.schreibrechte||null}/><div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
+      <FicheLueckenHinweis sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()}/>{/* AUD-D02-G1-003 (05.11.2026) : la fiche active incomplète se dit, champs nommés */}<BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mitarbeiterSchreiben} schreibRechte={sd.schreibrechte||null} urlaubKonto={vwFn.laedt?null:vwFn.urlaubKonto}/><div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
         <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>{tt("Eintritt")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{(isAdmin||darfEinladen)&&<th>{tt("Konto")}</th>}<th>{tt("Einsatzbereich")}</th><th/></tr></thead>{/* 25.10 (Wilfrid) : les colonnes SAP-Nr. et Share-ID sont RETIREES — ces deux numeros appartiennent a la Baustelle du jour, pas a l homme : ils se lisent au Wochenplan (lib/maKennungen.js) */}
         {/* ============================================================
             06.09.2026 · S75/KONF2 — LA LIGNE QU'AUCUN INSTRUMENT NE SAVAIT
@@ -19333,7 +19333,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           {/* 26.10.2026 — la colonne « Sprache » (S21) est partie : la maison ne parle plus qu'allemand ; `m.sprache` reste en base, l'écran l'ignore. */}
           {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
-          <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" disabled={!maDarf} ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={urlaubSaisieFestAn()?tt("nicht erfasst"):(vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m)))} title={urlaubSaisieFestAn()?tt("Urlaubsanspruch pro Jahr — leer = nicht erfasst (kein Wert aus dem Vertrag)"):tt("Urlaubsanspruch pro Jahr (leer = aus dem Vertrag: Vollzeit 24, Teilzeit 12)")}
+          <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" disabled={!maDarf} ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={urlaubSaisieFestAn()?tt(URLAUB_NICHT_ERFASST):(vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m)))} title={urlaubSaisieFestAn()?tt("Urlaubsanspruch pro Jahr — leer = nicht erfasst (kein Wert aus dem Vertrag)"):tt("Urlaubsanspruch pro Jahr (leer = aus dem Vertrag: Vollzeit 24, Teilzeit 12)")}
             pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>{upd(m.id,"urlaubTage",zahlWert(v));urlaubAnspruchAusFiche(m.id,zahlWert(v)).catch((e)=>console.warn("[urlaub] Konto",e));}}/></td>{/* 25.10 (Wilfrid) : les deux champs SAP-Nr. et Share-ID du train 5 sont RETIRES d ici — un numero de mesure n appartient pas a une personne, il appartient a la Schicht : il se saisit au Wochenplan (colonnes du n°107) et se lit sur la carte de Schicht et dans « MEINE DATEN » */}
           {(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")}>{(()=>{const stand=einladeStand(m);const a=stand.acc;if(stand.st==="doppelt")return(<button className="btn-ghost sm" title={stand.titel} disabled>{tt("Einladen")}</button>);
             // S32 — LE MENSONGE MENAIT A UN ACTE. Liste des comptes non lue
@@ -21328,7 +21328,7 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
         const now=new Date();
         const anzJ=urlaubKontoAnzeige(kontoRoh,now);
         const konto=anzJ.konto;
-        const std=urlaubSaisieFestAn()?null:urlaubsAnspruchStandard(ma||{});   /* congés (décision du propriétaire, verwaltung:urlaub_saisie_fest) : sous EIN, aucun 24/12 tiré du contrat — rien de saisi = « nicht erfasst », rien n’est compté */
+        const std=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{}):urlaubsAnspruchStandard(ma||{});   /* congés (décision du propriétaire, verwaltung:urlaub_saisie_fest) : sous EIN, aucun 24/12 tiré du contrat — ni compte ni « Urlaub/J. » = « nicht erfasst », rien n’est compté */
         const anz=urlaubAnspruchAnzeige(konto,std);
         const yr=anzJ.uebernommen?now.getFullYear():(kontoRoh.jahr||now.getFullYear());
         const total=anz.wert==null?0:anz.wert;
@@ -21347,7 +21347,7 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
         const ziel=+sd.zielStunden||40;const kontoNet=teil.konto.reduce((s,e)=>s+e.sp.echt,0);const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);const gs=stundenkontoGutschrift(sd,ma,teil.konto,abwesenheitsTage({ma,antraege:antraegeU,feiertage:feiertageZeitraum(sd,isoDay(zr.von),isoDay(zr.kontoBis))}),zr.kontoBis,ziel);const skLbl=(sk.fehlt?`${sk.wochen} ${tt("Wochen mit Einsatz ×")} ${ziel} ${tt("h Ziel")}`:`${tt("Vertrag")} ${String(sk.von).replace(".",",")}${sk.bis!==sk.von?"–"+String(sk.bis).replace(".",","):""} ${tt("h/Woche ×")} ${sk.wochen} ${tt("Wochen mit Einsatz")}`)+" · "+zr.kontoLabel;/* 04.11.2026 · AUD-D20-G5-008 : le Soll compte les semaines SERVIES (stundenkontoSoll) — le dire */const skFehlt=sk.fehlt&&<div className="hint" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</div>;   // 27.10.2026 (Inhaber) : le Soll suit le CONTRAT de ce Mitarbeiter, semaine servie par semaine servie (S025-7)
         const soll=sk.sollMin;const saldo=kontoNet+gs.minuten-soll;   // Audit 03-M1 : Urlaub, Krank, Feiertag in einer geleisteten Woche werden gutgeschrieben (1/5 der Vertragswoche je Werktag ohne Schicht)
         return(<>
-          <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{anz.wert==null?(urlaubSaisieFestAn()?tt("nicht erfasst"):"—"):total+" "+tt("Tage")}</span></div>
+          <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{anz.wert==null?(urlaubSaisieFestAn()?tt(URLAUB_NICHT_ERFASST):"—"):total+" "+tt("Tage")}</span></div>
           <div className="drow"><span className="grow b">{tt("Genommen")} {yr}</span><span className="mono">{usedThis} {tt("Tage")}
             {genU.verdraengt>0&&<span className="wchip" style={{marginLeft:6}}
               title={genU.tage.map(t=>t.tag+" → "+t.statt).join(" · ")}>
