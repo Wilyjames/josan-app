@@ -1,4 +1,4 @@
-# A.chef-train.t34 — session_016ocQJaXNnuj8Ymns78qDrB — 12.11 10:22Z (écrite par A.chef-train d'après les rendus de t34)
+# A.chef-train.t34 — session_016ocQJaXNnuj8Ymns78qDrB — 12.11 12:06Z (écrite par A.chef-train d'après les rendus de t34)
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Fenêtre de A.chef-train : assemblage du TRAIN 34 sur a/train34-1112 (seule autrice des commits de cette branche). Je ne pose rien, ne déploie rien, ne pousse rien sur coord/*.
@@ -66,19 +66,26 @@
   - Compte : 28 ajoutées depuis bcf6e6d236, ni plus ni moins. Aucune SORTIE (429970, 418400, 429880, 429310) ni aucune hors-34 (429860, 429900..429960).
 
 ## EN COURS
-- J'attends la décision sur css-styles avant la refabrication finale des artefacts.
+- FIGÉ a/train34-1112 @35505011a903c672c5af6e0826e59adc9f59b972, poussé ; local = distant ; 0 commit non poussé ; sig 0 et identifiant de modèle 0 sur bcf6e6d236..HEAD. OUI final d'A.mig à 10:29Z.
+- SUITE ENTIÈRE par LISTE POSITIVE : 7203 fichiers non navigateur (filtre transitif, 178 navigateur écartés) ; 19 lots de 400, plus un lot ZEITBAENKE de 29 ; ~3 min 20 par lot. Témoin : aucun dist de banc navigateur ; hook-dist-factice-* écarté nommément (banc du hook, sans navigateur).
+  - lauf4 (228 fichiers) : 10 rouges. 1 déjà rouge en prod (sceaux-morts ②) ; 2 neufs, levés par instrument (kontrollen ① ancre 2026-11-26, liens ⑨) ; 7 dus au trou FAKTEN (invariant-refus-motif-plein, kontrollen-motif ④, g-reihe-vie-de-l-objet, rueckweg-im-passage, banc-kraftstoff-erinnern-veraltet, banc-kraftstoff-erinnern-zweites-onglet, lesung-portes).
+  - lot-00 : 1 rouge, src/__tests__/agenten-datumfeld.test.jsx (cause à établir, mesure sur la prod demandée). lot-01 : 400/400.
+  - Restent 17 lots à 12:04Z.
+- Connus hors suite : k1676 (libellés), s-flotte-03 (429410 × monde ohne), rollen-inventar-wache ① (T37). Tous dans le paquet M2 (…j25k).
 
 ## À FAIRE ensuite
-1. Si M3 rend des têtes corrigées : les fusionner, rejouer css-cibles-app (3/3) et c-stat-08 (sous la garde seulement), assets ≤140.
-   Sinon, sur ordre de A.chef-train : git revert -m 1 du merge de css-styles (43e84e9d8a), déclaré, puis wortlaut-abdeckung refait.
-2. Refabrication FINALE des 4 artefacts (kontrollen.mjs ×2, liens.mjs, wortlaut-abdeckung.mjs, leser-anker-poser.mjs), echtzeit-karte --check.
-3. Vérifier : git merge-base --is-ancestor 41e9dfc9f7 HEAD ; sig 0 ; wc ; assets ; md5 des 28 inchangés.
-4. Rendre la tête à A.chef-train pour le FIGÉ. Puis la suite entière une fois, si demandée.
+1. Finir la suite, puis la liste COMPLÈTE des rouges rangés par cause.
+2. Fusions --no-ff, dans l'ordre : Sipo a/express-sipo425-1112 @148140c1e5 → rafale m2/ist-glocke-sammeln-1112 @2ea59353f2 → contrôle merge-base --is-ancestor 5c0d490e0d → notif-anon a/notif-anon-lib-1112 @fb10a623dd. Pré-vols : propres, 0 migration. Rejouer les lecteurs de chacun, compter les assets.
+3. Branche M2 (FAKTEN, libellés, s-flotte-03, décision rollen-inventar) : la fusionner, lancer node scripts/v10/lauf4/kontrollen.mjs (sans drapeau, une fois), puis --pruefen, puis liens.mjs --plan, puis lauf4 complet, k1676, s-flotte-03, rollen-inventar.
+4. Rendre la tête finale : A.chef-train fait relire les 28 md5 à A.mig (inchangés) et donne le GO à M2.
 
 ## J'ATTENDS
-- A.chef-train : css-styles reste ou part (échéance M3 10:30Z).
+- M2 : branche FAKTEN + libellés + s-flotte-03, et décision rollen-inventar (a)/(b).
 
 ## Pièges connus
+- --exclude est IGNORÉ (vite.config.js:198-200, exclude par projet). Toujours une liste positive.
+- node/vitest reste MUET au-delà d'environ 2000 arguments (exit 249, sortie vide = faux vert). Lots de 400 à 1500 au plus.
+- 43 bancs navigateur passent par des helpers (_welt.mjs, harnisch.mjs…) : filtre transitif.
 - Rouge ouvert : css-cibles-app-browser (W7 ↔ css-styles, Wortlaut 185 : 44 px au bureau contre un témoin à 34). Le rouge naît à la fusion de css-styles ; W7 seul et W4b+W7+W5c+W6 sont verts.
 - c-stat-08-pouce-au-bureau.test.js lance Chromium HORS garde (spawnSync d'un .mjs). Ne plus le rejouer. Écart déclaré : HTML inline seulement, aucune URL.
 - Rouges préexistants : sceaux-morts ② (T49 M1), P027-5 (A.u-app1).
