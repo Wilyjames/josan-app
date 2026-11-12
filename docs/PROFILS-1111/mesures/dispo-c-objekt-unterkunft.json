@@ -1,0 +1,204 @@
+{
+ "sonde": "dispo-c-objekt-unterkunft",
+ "tete": "",
+ "ecran": "Unterkunft › Unterkünfte",
+ "cle": "state:unterkunft",
+ "mesures": {
+  "U1": {
+   "sejours": 1,
+   "versionen": 1,
+   "kvEcritures": 1,
+   "verlauf": 1
+  },
+  "U2": {
+   "course": true,
+   "plaetze": 1,
+   "sejours": 2,
+   "wer": [
+    "ma2",
+    "ma3"
+   ],
+   "toastsA": [
+    {
+     "typ": "ok",
+     "text": "Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum"
+    }
+   ],
+   "toastsB": [
+    {
+     "typ": "ok",
+     "text": "Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum"
+    }
+   ],
+   "carteA": "🏠 Bankhaus Zwei Voll 1/1 belegt"
+  },
+  "U3": {
+   "course": true,
+   "imBettB1": [
+    "ma4",
+    "ma5"
+   ],
+   "toastsA": [
+    {
+     "typ": "ok",
+     "text": "Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum"
+    }
+   ],
+   "toastsB": [
+    {
+     "typ": "warn",
+     "text": "⚠ Bett B1 ×2 · 2026-11-11–… · ma4"
+    }
+   ]
+  },
+  "U4": {
+   "nachA": {
+    "plaetze": 9
+   },
+   "formB": {
+    "offen": true,
+    "adresse": "Neuer Weg 9, 60000 Bankstadt",
+    "plaetzeImFeld": "4"
+   },
+   "nachB": {
+    "plaetze": 4,
+    "adresseDeB": true
+   },
+   "toastsB": [
+    {
+     "typ": "ok",
+     "text": "Unterkunft geändert ✓ · 2 Feld(er)"
+    }
+   ],
+   "verlaufFelderB": "\"felder\":[\"adresse\",\"plaetze\"]"
+  },
+  "U5": {
+   "versionen": 2,
+   "kvEcritures": 2,
+   "verlauf": 2,
+   "toasts": [
+    "Unterkunft geändert ✓ · 1 Feld(er)",
+    "Unterkunft geändert ✓ · 1 Feld(er)"
+   ]
+  },
+  "U6": {
+   "course": true,
+   "inHaus3": 1,
+   "inHaus4": 1,
+   "toastsA": [
+    {
+     "typ": "ok",
+     "text": "Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum"
+    }
+   ],
+   "toastsB": [
+    {
+     "typ": "warn",
+     "text": "⚠ schläft dieselben Nächte auch hier · Bankhaus Drei · 2026-11-11–offen — zweimal Miete für denselben Kopf"
+    }
+   ]
+  },
+  "U7": {
+   "perdues": 1,
+   "nachErstemKlick": 1,
+   "toasts1": [
+    {
+     "typ": "ok",
+     "text": "Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum"
+    }
+   ],
+   "formulaireEncoreOuvert": false,
+   "nachZweitemKlick": 1,
+   "kv": [
+    "200(perdue) PATCH app_state state:unterkunft"
+   ]
+  },
+  "U8": {
+   "bis": true,
+   "versionen": 2,
+   "kvEcritures": 2,
+   "verlauf": 2,
+   "toasts": [
+    {
+     "typ": "ok",
+     "text": "Freigegeben ✓"
+    },
+    {
+     "typ": "ok",
+     "text": "Freigegeben ✓"
+    }
+   ]
+  },
+  "U9": {
+   "sejours": 2,
+   "kv": [
+    200,
+    200
+   ],
+   "toasts1": [
+    {
+     "typ": "ok",
+     "text": "Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum"
+    }
+   ],
+   "toasts2": [
+    {
+     "typ": "ok",
+     "text": "Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum"
+    }
+   ]
+  },
+  "U10": {
+   "horsLigne": {
+    "toasts": [],
+    "enBase": 0,
+    "file": [],
+    "ligneProvisoire": 1,
+    "coupees": 3
+   },
+   "pendantLaPanne": {
+    "vonB": 1,
+    "toastsB": [
+     {
+      "typ": "ok",
+      "text": "Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum"
+     }
+    ],
+    "kvB": [
+     "200 PATCH app_state state:unterkunft"
+    ],
+    "version": 18
+   },
+   "versionNach": 19,
+   "nachA": 1,
+   "nachB": 1,
+   "fileNach": [],
+   "toasts": [
+    {
+     "typ": "ok",
+     "text": "Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum"
+    }
+   ],
+   "kv": [
+    "200 PATCH app_state state:unterkunft"
+   ]
+  },
+  "schluss": {
+   "haeuser": 4,
+   "sejours": 12,
+   "doppelteIds": 0,
+   "version": 19,
+   "konsoleA": 4,
+   "konsoleB": 0,
+   "fremd": 0
+  }
+ },
+ "fautes": [
+  "U2 : 2 hommes logés sur 1 Platz, les deux écrans disent « Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum » : sur-réservation sans avertissement",
+  "U4 : Plätze posé par A (9) est revenu à 4 quand B a enregistré un AUTRE champ (adresse) ; B lit « Unterkunft geändert ✓ · 2 Feld(er) »",
+  "U5 : double clic « Speichern » → 2 écritures et 2 lignes « geaendert » (1 attendue)",
+  "U8 : double clic « auszieht heute » → 2 écritures, 2 lignes de Verlauf (1 attendue)",
+  "U9 : le même homme a 2 séjours ouverts dans la même maison (deux onglets), sans avertissement"
+ ],
+ "nonJoue": []
+}

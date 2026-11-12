@@ -1,0 +1,89 @@
+{
+ "sonde": "dispo-c-komm-whatsapp",
+ "tete": "",
+ "mesures": {
+  "depart": {
+   "lignes": 5,
+   "non_marquees": 4,
+   "version": 28,
+   "cles": 3,
+   "semaine": "09.11-15.11.26"
+  },
+  "W1": {
+   "cle": 1,
+   "ecritures": [
+    "PATCH 200 → [{\"version\":29}]",
+    "PATCH 200 → [{\"version\":30}]"
+   ],
+   "refus_affiches": []
+  },
+  "W2": {
+   "porte_vue": 1,
+   "cle_de_A": 0,
+   "cle_de_B": 1,
+   "ecritures_A": [
+    "PATCH 200 → []"
+   ],
+   "ecritures_B": [
+    "PATCH 200 → [{\"version\":31}]"
+   ],
+   "toasts_A": [
+    "Text kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden.\n„WhatsApp-Versand“: Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.",
+    "„WhatsApp-Versand“: Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert."
+   ],
+   "ligne_de_A_marquee_a_l_ecran": false
+  },
+  "W3": {
+   "porte_vue": 1,
+   "cle": 1,
+   "toasts_A": [
+    "„WhatsApp-Versand“: Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.\nText kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden.",
+    "„WhatsApp-Versand“: Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.\nText kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden.\n„WhatsApp-Versand“: Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert."
+   ]
+  },
+  "W6": {
+   "B_voit_la_marque_de_A_r1": true,
+   "cles_avant": 6,
+   "apres": {
+    "cles": 6,
+    "r1": 1,
+    "r3": 1,
+    "ecritures_B": [
+     "PATCH 200 → [{\"version\":33}]"
+    ],
+    "toasts_B": []
+   }
+  },
+  "W4": {
+   "porte_vue": 1,
+   "apres_perte": {
+    "cle": 1,
+    "toasts": [],
+    "bandeau": []
+   },
+   "cle_fin": 1,
+   "r1_fin": 1,
+   "cles_fin": 7,
+   "ecritures": [
+    "PATCH 200 (réponse perdue) → [{\"version\":34}]",
+    "PATCH 200 → []"
+   ],
+   "toasts_fin": []
+  },
+  "fin": {
+   "version": 34,
+   "cles": 7,
+   "console_A": [
+    "Failed to load resource: net::ERR_CONNECTION_RESET"
+   ],
+   "console_B": []
+  }
+ },
+ "fautes": [
+  "W2 deux Disponenten marquent DEUX Mitarbeiter différents : la marque de A est PERDUE (en base 0) ; toasts A = [\"Text kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden.\\n„WhatsApp-Versand“: Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.\",\"„WhatsApp-Versand“: Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.\"] ; ligne encore marquée à l'écran de A = false"
+ ],
+ "non_joue": [
+  "W5 : plus de Mitarbeiter non marqué (le monde en a 5)"
+ ],
+ "hotes_etrangers": 0
+}

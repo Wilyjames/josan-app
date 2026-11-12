@@ -1,0 +1,333 @@
+{
+ "sonde": "dispo-c-plan-echtzeit-langsam",
+ "tete": "",
+ "faelle": [
+  {
+   "fall": "E1",
+   "was": "la frappe non enregistrée de A survit au temps réel (Kasten ouvert, champ intact)",
+   "ok": true,
+   "detail": {
+    "lecturesDeA": 1,
+    "champA": "18:00-02:00",
+    "kastenOuvert": true,
+    "focusGardé": "kasten-uhrzeit",
+    "treffpunktVuParA": "Tor E1"
+   }
+  },
+  {
+   "fall": "E1",
+   "was": "après l'enregistrement de A : son Uhrzeit ET le Treffpunkt de B sont en base",
+   "ok": true,
+   "detail": {
+    "uhr": {
+     "tab": "18:00-02:00",
+     "kv": "18:00-02:00"
+    },
+    "treffpunkt": "Tor E1",
+    "A": [
+     {
+      "st": 200,
+      "verloren": false,
+      "ok": true,
+      "code": null,
+      "kv": "server"
+     }
+    ],
+    "toastsA": []
+   }
+  },
+  {
+   "fall": "E2",
+   "was": "la frappe de A n'est pas effacée en silence par le temps réel",
+   "ok": true,
+   "detail": {
+    "champ": "11:11-19:19"
+   }
+  },
+  {
+   "fall": "E2",
+   "was": "A a écrasé l'Uhrzeit de B : quelqu'un le sait",
+   "ok": false,
+   "detail": {
+    "base": {
+     "tab": "11:11-19:19",
+     "kv": "11:11-19:19"
+    },
+    "aEcrase": true,
+    "porteConflitsA": null,
+    "toastsA": [],
+    "ecranA": "11:11-19:19"
+   }
+  },
+  {
+   "fall": "E3",
+   "was": "réponse lente : les deux saisies en base, 2 écritures, aucun refus",
+   "ok": true,
+   "detail": {
+    "uhr": {
+     "tab": "05:15-13:15",
+     "kv": "05:15-13:15"
+    },
+    "treffpunkt": "Tor E3",
+    "A": [
+     {
+      "st": 200,
+      "verloren": false,
+      "ok": true,
+      "code": null,
+      "kv": "server"
+     },
+     {
+      "st": 200,
+      "verloren": false,
+      "ok": true,
+      "code": null,
+      "kv": "server"
+     }
+    ],
+    "versionSemaine": [
+     5,
+     7
+    ],
+    "toastsA": [],
+    "nSchichten": 14
+   }
+  },
+  {
+   "fall": "E4",
+   "was": "réponse perdue : la valeur est en base UNE fois (aucune ligne en double)",
+   "ok": true,
+   "detail": {
+    "base": {
+     "tab": "13:30-21:30",
+     "kv": "13:30-21:30"
+    },
+    "nSchichten": [
+     14,
+     14
+    ]
+   }
+  },
+  {
+   "fall": "E4",
+   "was": "l'écran ne ment pas : soit le rejeu a confirmé l'écriture, soit la panne est dite",
+   "ok": true,
+   "detail": {
+    "rejeuConfirmé": false,
+    "toastsA": [
+     "err|Keine Verbindung zum Server — bitte Internet prüfen und erneut versuchen."
+    ],
+    "bandeau": [
+     "⚠ 1 Änderung noch nicht gesendet"
+    ],
+    "ecran": "13:30-21:30"
+   }
+  },
+  {
+   "fall": "E4",
+   "was": "la saisie suivante passe et ne défait pas la précédente",
+   "ok": true,
+   "detail": {
+    "base": {
+     "tab": "13:30-21:30",
+     "kv": "13:30-21:30"
+    },
+    "treffpunkt": "Tor E4",
+    "A": [
+     {
+      "st": 200,
+      "verloren": false,
+      "ok": true,
+      "code": null,
+      "kv": "server"
+     }
+    ],
+    "toastsA": [],
+    "bandeau": [
+     "⚠ 1 Änderung noch nicht gesendet"
+    ],
+    "porteConflits": null
+   }
+  },
+  {
+   "fall": "E5",
+   "was": "hors ligne : la saisie n'est pas en base, l'écran le dit",
+   "ok": false,
+   "detail": {
+    "bandeau": [
+     "Kein Netz",
+     "⚠ 1 Änderung noch nicht gesendet"
+    ],
+    "toasts": [],
+    "baseHorsLigne": "20:45-04:45"
+   }
+  },
+  {
+   "fall": "E5",
+   "was": "retour du réseau, deux onglets : la saisie est en base, écrite UNE fois",
+   "ok": true,
+   "detail": {
+    "base": {
+     "tab": "20:45-04:45",
+     "kv": "20:45-04:45"
+    },
+    "ecrituresOk": 1,
+    "versionSemaine": [
+     9,
+     10
+    ],
+    "bandeauApres": [
+     "⚠ 1 Änderung noch nicht gesendet"
+    ],
+    "bandeauOnglet2": []
+   }
+  }
+ ],
+ "e1": {
+  "lecturesDeA": 1,
+  "champA": "18:00-02:00",
+  "kastenOuvert": true,
+  "focusGardé": "kasten-uhrzeit",
+  "treffpunktVuParA": "Tor E1"
+ },
+ "e2": {
+  "champAApresTempsReel": "11:11-19:19",
+  "kastenOuvert": true,
+  "baseApresB": "12:12-20:20",
+  "baseApresA": {
+   "tab": "11:11-19:19",
+   "kv": "11:11-19:19"
+  },
+  "A": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "porteConflitsA": null,
+  "toastsA": [],
+  "ecranA": "11:11-19:19"
+ },
+ "e3": {
+  "uhr": {
+   "tab": "05:15-13:15",
+   "kv": "05:15-13:15"
+  },
+  "treffpunkt": "Tor E3",
+  "A": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   },
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "versionSemaine": [
+   5,
+   7
+  ],
+  "toastsA": [],
+  "nSchichten": 14
+ },
+ "e4": {
+  "base": {
+   "tab": "13:30-21:30",
+   "kv": "13:30-21:30"
+  },
+  "A": [
+   {
+    "st": 200,
+    "verloren": true,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "versionSemaine": [
+   7,
+   8
+  ],
+  "toastsA": [
+   "err|Keine Verbindung zum Server — bitte Internet prüfen und erneut versuchen."
+  ],
+  "bandeau": [
+   "⚠ 1 Änderung noch nicht gesendet"
+  ],
+  "ecranA": "13:30-21:30",
+  "nSchichten": [
+   14,
+   14
+  ],
+  "nBloecke": [
+   2,
+   2
+  ],
+  "suite": {
+   "base": {
+    "tab": "13:30-21:30",
+    "kv": "13:30-21:30"
+   },
+   "treffpunkt": "Tor E4",
+   "A": [
+    {
+     "st": 200,
+     "verloren": false,
+     "ok": true,
+     "code": null,
+     "kv": "server"
+    }
+   ],
+   "toastsA": [],
+   "bandeau": [
+    "⚠ 1 Änderung noch nicht gesendet"
+   ],
+   "porteConflits": null
+  }
+ },
+ "e5": {
+  "hors": {
+   "bandeau": [
+    "Kein Netz",
+    "⚠ 1 Änderung noch nicht gesendet"
+   ],
+   "toasts": [],
+   "baseHorsLigne": "20:45-04:45"
+  },
+  "base": {
+   "tab": "20:45-04:45",
+   "kv": "20:45-04:45"
+  },
+  "ecrituresPlan": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "versionSemaine": [
+   9,
+   10
+  ],
+  "bandeauApres": [
+   "⚠ 1 Änderung noch nicht gesendet"
+  ],
+  "bandeauOnglet2": [],
+  "toastsApres": [],
+  "nSchichten": 14
+ },
+ "fremd": 0,
+ "verdict": "ROUGE"
+}

@@ -1,0 +1,57 @@
+{
+ "sonde": "dispo-c-objekt-relecture-efface",
+ "tete": "",
+ "ecran": "Fahrgemeinschaften › Fahrten ; Unterkunft › Unterkünfte",
+ "cause": "src/lib/storage.js:829",
+ "mesures": {
+  "R1": {
+   "nachB": {
+    "version": 2,
+    "f1": 0,
+    "f2": 1
+   },
+   "ecranDeAMontreLaLigneDeB": true,
+   "ende": {
+    "version": 3,
+    "f1": 1,
+    "f2": 0
+   },
+   "patchDeA": [
+    "app_state?key=eq.state:fahrgemeinschaft&version=eq.2"
+   ],
+   "toastsA": [
+    "ok:Eingestiegen ✓"
+   ],
+   "toastsB": [
+    "ok:Eingestiegen ✓"
+   ]
+  },
+  "R2": {
+   "nachB": {
+    "version": 2,
+    "h1": 0,
+    "h2": 1
+   },
+   "ecranDeAMontreLaLigneDeB": true,
+   "ende": {
+    "version": 3,
+    "h1": 1,
+    "h2": 0
+   },
+   "patchDeA": [
+    "app_state?key=eq.state:unterkunft&version=eq.2"
+   ],
+   "toastsA": [
+    "ok:Belegt ✓ · Die Übernachtungskosten laufe"
+   ],
+   "toastsB": [
+    "ok:Belegt ✓ · Die Übernachtungskosten laufe"
+   ]
+  }
+ },
+ "fautes": [
+  "R1 : le passager posé par B (Fahrt 2, version 2) a disparu quand l'écriture retenue de A est partie (app_state?key=eq.state:fahrgemeinschaft&version=eq.2 → 200) ; A et B ont lu « Eingestiegen ✓ »",
+  "R2 : le séjour posé par B (maison 2, version 2) a disparu quand l'écriture retenue de A est partie (app_state?key=eq.state:unterkunft&version=eq.2 → 200) ; A et B ont lu « Belegt ✓ »"
+ ],
+ "nonJoue": []
+}

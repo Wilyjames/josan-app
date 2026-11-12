@@ -1,0 +1,327 @@
+{
+ "sonde": "dispo-c-zeit-ma-dispo-antwort",
+ "tete": "",
+ "mesures": {
+  "S1_meme_schicht_ma_dabord": {
+   "ordre": "ma d'abord",
+   "portesVues": {
+    "ma": 1,
+    "dispo": 1
+   },
+   "ecrituresConf2": {
+    "ma": [
+     201
+    ],
+    "dispo": [
+     400
+    ]
+   },
+   "versionConf2": [
+    null,
+    1,
+    1
+   ],
+   "base": {
+    "Fr": {
+     "st": "bestaetigt",
+     "quelle": "app",
+     "stv": false,
+     "grund": null,
+     "v": "2026-11-13|08:00-16:00|Karlsruhe Gbf||100 SI"
+    }
+   },
+   "baseMilieu": {
+    "Fr": "bestaetigt"
+   },
+   "retours": [
+    {
+     "st": "validiert",
+     "antwort": "abgelehnt",
+     "umfang": "schicht",
+     "schichtKey": "b0:t4:p0"
+    }
+   ],
+   "ecranMa": {
+    "Fr": {
+     "text": "FR / 13 / 08:00 – 16:00 / bestätigt / Karlsruhe Gbf / 100 SI",
+     "st": "bestätigt",
+     "knopf": false
+    }
+   },
+   "ecranDispo": {
+    "Fr": "Fr 08:00-16:00 · Karlsruhe Gbf / bestätigt"
+   },
+   "toastsMa": [
+    "ok|Schicht bestätigt ✓"
+   ],
+   "toastsDispo": [
+    "ok|Erfasst — gilt sofort und fließt in die Planung ein · <P1> · 0 Schichten übernommen · 1 übersprungen (neuere Entscheidung gilt)"
+   ],
+   "refus": [
+    "A 400 app_state state:conf2 → {\"code\":\"23505\",\"message\":\"duplicate key value violates unique constraint \\\"app_state_pkey\\\"\",\"details\":null,\"hint\":null}",
+    "A 400 rpc/kv_tabellen_lesen_versioniert  → {\"code\":\"22P02\",\"message\":\"malformed array literal: \\\"[1]\\\"\",\"details\":null,\"hint\":null}"
+   ],
+   "retoursDetail": [
+    {
+     "st": "validiert",
+     "angewendet": [],
+     "uebersprungen": [
+      "b0:t4:p0"
+     ]
+    }
+   ]
+  },
+  "S2_meme_schicht_dispo_dabord": {
+   "ordre": "dispo d'abord",
+   "portesVues": {
+    "ma": 1,
+    "dispo": 1
+   },
+   "ecrituresConf2": {
+    "ma": [
+     409,
+     409,
+     200
+    ],
+    "dispo": [
+     200
+    ]
+   },
+   "versionConf2": [
+    1,
+    2,
+    3
+   ],
+   "base": {
+    "Sa": {
+     "st": "bestaetigt",
+     "quelle": "app",
+     "stv": false,
+     "grund": null,
+     "v": "2026-11-14|08:00-16:00|Karlsruhe Gbf||100 SI"
+    }
+   },
+   "baseMilieu": {
+    "Sa": "abgelehnt"
+   },
+   "retours": [
+    {
+     "st": "validiert",
+     "antwort": "abgelehnt",
+     "umfang": "schicht",
+     "schichtKey": "b0:t5:p0"
+    }
+   ],
+   "ecranMa": {
+    "Sa": {
+     "text": "SA / 14 / 08:00 – 16:00 / bestätigt / Karlsruhe Gbf / 100 SI",
+     "st": "bestätigt",
+     "knopf": false
+    }
+   },
+   "ecranDispo": {
+    "Sa": "Sa 08:00-16:00 · Karlsruhe Gbf / bestätigt"
+   },
+   "toastsMa": [
+    "ok|Schicht bestätigt ✓"
+   ],
+   "toastsDispo": [
+    "ok|Erfasst — gilt sofort und fließt in die Planung ein · <P1> · 1 Schichten übernommen"
+   ],
+   "refus": [
+    "A 400 rpc/kv_tabellen_lesen_versioniert  → {\"code\":\"22P02\",\"message\":\"malformed array literal: \\\"[1]\\\"\",\"details\":null,\"hint\":null}",
+    "A 400 rpc/kv_tabellen_lesen_versioniert  → {\"code\":\"22P02\",\"message\":\"malformed array literal: \\\"[1]\\\"\",\"details\":null,\"hint\":null}",
+    "A 400 rpc/kv_tabellen_lesen_versioniert  → {\"code\":\"22P02\",\"message\":\"malformed array literal: \\\"[1]\\\"\",\"details\":null,\"hint\":null}",
+    "MA 409 rpc/app_state_eigen_schreiben state:conf2 → {\"code\":\"PT409\",\"message\":\"Kollision: state:conf2\",\"details\":null,\"hint\":null}",
+    "MA 409 rpc/app_state_eigen_schreiben_zeile state:conf2 → {\"code\":\"PT409\",\"message\":\"Kollision: state:conf2\",\"details\":null,\"hint\":null}"
+   ],
+   "retoursDetail": [
+    {
+     "st": "validiert",
+     "angewendet": [
+      "b0:t5:p0"
+     ],
+     "uebersprungen": []
+    }
+   ]
+  },
+  "S1_verdict": {
+   "gagnant": "ma",
+   "maPrevenu": [
+    "ok|Schicht bestätigt ✓"
+   ],
+   "dispoPrevenue": [
+    "ok|Erfasst — gilt sofort und fließt in die Planung ein · <P1> · 0 Schichten übernommen · 1 übersprungen (neuere Entscheidung gilt)"
+   ]
+  },
+  "S2_verdict": {
+   "gagnant": "ma",
+   "maPrevenu": [
+    "ok|Schicht bestätigt ✓"
+   ],
+   "dispoPrevenue": [
+    "ok|Erfasst — gilt sofort und fließt in die Planung ein · <P1> · 1 Schichten übernommen"
+   ]
+  },
+  "S3_schichten_differentes": {
+   "ordre": "ma d'abord",
+   "portesVues": {
+    "ma": 1,
+    "dispo": 1
+   },
+   "ecrituresConf2": {
+    "ma": [
+     200
+    ],
+    "dispo": [
+     200,
+     200
+    ]
+   },
+   "versionConf2": [
+    3,
+    4,
+    5
+   ],
+   "base": {
+    "Do": {
+     "st": "bestaetigt",
+     "quelle": "app",
+     "stv": false,
+     "grund": null,
+     "v": "2026-11-12|08:00-16:00|BÜ Wiesloch||100 SI"
+    },
+    "So": {
+     "st": "abgelehnt",
+     "quelle": "whatsapp",
+     "stv": true,
+     "grund": "telefonisch abgesagt",
+     "v": null
+    }
+   },
+   "baseMilieu": {
+    "Do": "bestaetigt",
+    "So": null
+   },
+   "retours": [
+    {
+     "st": "validiert",
+     "antwort": "abgelehnt",
+     "umfang": "schicht",
+     "schichtKey": "b1:t6:p0"
+    }
+   ],
+   "ecranMa": {
+    "Do": {
+     "text": "DO / 12 / 08:00 – 16:00 / bestätigt / BÜ Wiesloch / 100 SI",
+     "st": "bestätigt",
+     "knopf": false
+    },
+    "So": {
+     "text": "SO / 15 / 08:00 – 16:00 / abgelehnt / BÜ Wiesloch / 100 SI",
+     "st": "abgelehnt",
+     "knopf": false
+    }
+   },
+   "ecranDispo": {
+    "Do": "Do 08:00-16:00 · BÜ Wiesloch / bestätigt",
+    "So": "So 08:00-16:00 · BÜ Wiesloch / abgelehnt / ✓"
+   },
+   "toastsMa": [
+    "ok|Schicht bestätigt ✓"
+   ],
+   "toastsDispo": [
+    "ok|Erfasst — gilt sofort und fließt in die Planung ein · <P1> · 1 Schichten übernommen"
+   ],
+   "refus": [
+    "A 400 rpc/kv_tabellen_lesen_versioniert  → {\"code\":\"22P02\",\"message\":\"malformed array literal: \\\"[1]\\\"\",\"details\":null,\"hint\":null}",
+    "A 400 rpc/kv_tabellen_lesen_versioniert  → {\"code\":\"22P02\",\"message\":\"malformed array literal: \\\"[1]\\\"\",\"details\":null,\"hint\":null}",
+    "A 400 rpc/kv_tabellen_lesen_versioniert  → {\"code\":\"22P02\",\"message\":\"malformed array literal: \\\"[1]\\\"\",\"details\":null,\"hint\":null}",
+    "A 400 rpc/kv_tabellen_lesen_versioniert  → {\"code\":\"22P02\",\"message\":\"malformed array literal: \\\"[1]\\\"\",\"details\":null,\"hint\":null}"
+   ],
+   "retoursDetail": [
+    {
+     "st": "validiert",
+     "angewendet": [
+      "b1:t6:p0"
+     ],
+     "uebersprungen": []
+    }
+   ]
+  },
+  "brettEntschieden": [
+   "✓ Bestätigt: 0",
+   "✕ Abgelehnt: 1",
+   "✕ abgelehnt",
+   "✕ abgelehnt <P1> · So 08:00-16:00 · BÜ Wiesloch „telefonisch abgesagt“ — validiert · P-Rolle-Einsatzleiter · 11.11., 04:08 abgelehnt — Ersatz nötig ↩ Rückgängig",
+   "✕ abgelehnt <P1> · Sa 08:00-16:00 · Karlsruhe Gbf „telefonisch abgesagt“ — validiert · P-Rolle-Einsatzleiter · 11.11., 04:08 abgelehnt — Ersatz nötig ↩ Rückgängig",
+   "✕ abgelehnt <P1> · Fr 08:00-16:00 · Karlsruhe Gbf „telefonisch abgesagt“ — validiert · P-Rolle-Einsatzleiter · 11.11., 04:08 · 1 übersprungen abgelehnt — Ersatz nötig"
+  ],
+  "fin": {
+   "conf2Version": 5,
+   "schichten": {
+    "b0:t4:p0": {
+     "st": "bestaetigt",
+     "quelle": "app",
+     "stv": false,
+     "grund": null,
+     "v": "2026-11-13|08:00-16:00|Karlsruhe Gbf||100 SI"
+    },
+    "b0:t5:p0": {
+     "st": "bestaetigt",
+     "quelle": "app",
+     "stv": false,
+     "grund": null,
+     "v": "2026-11-14|08:00-16:00|Karlsruhe Gbf||100 SI"
+    },
+    "b1:t3:p0": {
+     "st": "bestaetigt",
+     "quelle": "app",
+     "stv": false,
+     "grund": null,
+     "v": "2026-11-12|08:00-16:00|BÜ Wiesloch||100 SI"
+    },
+    "b1:t6:p0": {
+     "st": "abgelehnt",
+     "quelle": "whatsapp",
+     "stv": true,
+     "grund": "telefonisch abgesagt",
+     "v": null
+    }
+   },
+   "retours": [
+    {
+     "st": "validiert",
+     "antwort": "abgelehnt",
+     "umfang": "schicht",
+     "schichtKey": "b0:t4:p0"
+    },
+    {
+     "st": "validiert",
+     "antwort": "abgelehnt",
+     "umfang": "schicht",
+     "schichtKey": "b0:t5:p0"
+    },
+    {
+     "st": "validiert",
+     "antwort": "abgelehnt",
+     "umfang": "schicht",
+     "schichtKey": "b1:t6:p0"
+    }
+   ],
+   "fremd": 0,
+   "konsole": [
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+   ]
+  }
+ },
+ "fautes": [
+  "S2 : la Dispo lit « 1 Schichten übernommen » alors que la base porte « bestaetigt » — perdante non prévenue",
+  "S2 : la liste « Entschieden » du board dit encore « abgelehnt — Ersatz nötig » pour Sa, sans « übersprungen », alors que la base porte « bestaetigt »"
+ ]
+}

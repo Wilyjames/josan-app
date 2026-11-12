@@ -1,0 +1,178 @@
+{
+ "sonde": "dispo-c-objekt-fahrgemeinschaft",
+ "tete": "",
+ "ecran": "Fahrgemeinschaften › Fahrten",
+ "cle": "state:fahrgemeinschaft",
+ "mesures": {
+  "F1": {
+   "fahrten": 1,
+   "versionen": 1,
+   "kvEcritures": 1,
+   "verlauf": 1
+  },
+  "F2": {
+   "fahrtenMitDemselbenFahrzeug": 2,
+   "gleicheZeit": true,
+   "fahrer": [
+    "ma2",
+    "ma3"
+   ],
+   "kvA": [
+    200
+   ],
+   "kvB": [
+    200,
+    200
+   ],
+   "toastsA": [
+    {
+     "typ": "ok",
+     "text": "Fahrt angelegt ✓"
+    }
+   ],
+   "toastsB": [
+    {
+     "typ": "ok",
+     "text": "Fahrt angelegt ✓"
+    }
+   ],
+   "ecranDitLeConflit": false
+  },
+  "F3": {
+   "fahrtenDesFahrers": 2,
+   "toasts": [
+    {
+     "typ": "ok",
+     "text": "Fahrt angelegt ✓"
+    }
+   ]
+  },
+  "F4": {
+   "plaetze": 1,
+   "tempsReelVersBms": 119,
+   "mitfahrer": [
+    "ma5"
+   ],
+   "toastsA": [
+    {
+     "typ": "ok",
+     "text": "Eingestiegen ✓"
+    }
+   ],
+   "toastsB": [
+    {
+     "typ": "err",
+     "text": "Kein freier Platz — Auto ist voll."
+    }
+   ]
+  },
+  "F5": {
+   "nachA": {
+    "abfahrtZeit": "07:15",
+    "fahrer": "ma7"
+   },
+   "formB": {
+    "offen": true,
+    "abfahrtsort": "Hof B",
+    "abfahrtImFeld": "06:00",
+    "karteZeigtNeueZeit": true
+   },
+   "nachB": {
+    "abfahrtZeit": "06:00",
+    "fahrer": "ma8",
+    "abfahrtOrt": "Hof B"
+   },
+   "toastsB": [
+    {
+     "typ": "ok",
+     "text": "Fahrt geändert ✓"
+    }
+   ]
+  },
+  "F6": {
+   "versionen": 2,
+   "kvEcritures": 2,
+   "verlauf": 2,
+   "toasts": [
+    "Fahrt geändert ✓",
+    "Fahrt geändert ✓"
+   ]
+  },
+  "F7": {
+   "perdues": 1,
+   "nachErstemKlick": 1,
+   "toasts1": [
+    {
+     "typ": "ok",
+     "text": "Fahrt angelegt ✓"
+    }
+   ],
+   "formulaireEncoreRempli": false,
+   "nachZweitemKlick": 1,
+   "toasts2": [],
+   "kv": [
+    "200(perdue) PATCH app_state state:fahrgemeinschaft"
+   ]
+  },
+  "F8": {
+   "horsLigne": {
+    "toasts": [],
+    "enBase": 0,
+    "carteVisible": 0,
+    "file": [],
+    "requetesCoupees": 3,
+    "bandeau": [
+     "Hier ist nichts zu entscheiden; in deiner Lage wartet etwas."
+    ]
+   },
+   "nachA": 1,
+   "nachB": 1,
+   "versionen": 2,
+   "fileNach": [],
+   "toasts": [
+    {
+     "typ": "ok",
+     "text": "Fahrt angelegt ✓"
+    }
+   ],
+   "kv": [
+    "200 PATCH app_state state:fahrgemeinschaft"
+   ]
+  },
+  "F9": {
+   "mitfahrer": [
+    "ma13"
+   ],
+   "kv": [
+    200
+   ],
+   "toasts1": [
+    {
+     "typ": "ok",
+     "text": "Eingestiegen ✓"
+    }
+   ],
+   "toasts2": [
+    {
+     "typ": "err",
+     "text": "Kein freier Platz — Auto ist voll."
+    }
+   ]
+  },
+  "schluss": {
+   "fahrten": 10,
+   "version": 16,
+   "doppelteIds": 0,
+   "konsoleA": 4,
+   "konsoleB": 0,
+   "fremd": 0
+  }
+ },
+ "fautes": [
+  "F2 : le véhicule fz-bank-1 est attribué 2 fois le même jour à la même heure (ma2 + ma3), les deux écrans disent « Fahrt angelegt ✓ », personne n'est prévenu",
+  "F3 : le conducteur ma2 conduit 2 Fahrten le même jour à la même heure, sans refus ni avertissement",
+  "F5 : l'heure posée par A (07:15) est revenue à « 06:00 » quand B a enregistré un AUTRE champ (conducteur) ; B lit « Fahrt geändert ✓ », A n'est pas prévenu",
+  "F6 : double clic « Speichern » → 2 écritures de la ligne et 2 lignes « fahrt_geaendert » au Verlauf (1 attendue)"
+ ],
+ "nonJoue": []
+}
