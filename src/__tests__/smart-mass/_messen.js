@@ -25,7 +25,8 @@ import path from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { DROLE_LABEL, ansichtenVon } from "../../lib/roles.js";
-import { beifahrerFuer, BEIFAHRER_GRUND } from "../../lib/smart/beifahrer.js";
+import { BEIFAHRER_GRUND } from "../../lib/smart/beifahrer.js";
+import { bandSieben } from "../../modules/smart/bandSieben.js";
 import { lageFuer } from "../../lib/smart/lage.js";
 import { DIMENSIONEN } from "../../lib/smart/dimensionen.js";
 import LageSchirm from "../../modules/smart/components/Lage.jsx";
@@ -129,7 +130,8 @@ export function messeBand() {
     let s = 0;
     const d = new Set();
     for (const v of erlaubt) {
-      const b = beifahrerFuer(p, v, WELT, { jetzt: JETZT, erlaubt, lektionen: QUELLEN.lektionen });
+      // CH1 : la bande de la coque est `bandSieben` (= `beifahrerFuer` sous AUS).
+      const b = bandSieben(p, v, WELT, { jetzt: JETZT, erlaubt, lektionen: QUELLEN.lektionen, quellen: QUELLEN });
       if (b.grund === BEIFAHRER_GRUND.KOMPASS_HIER) continue;
       n += 1;
       if (!b.saetze.length) s += 1;

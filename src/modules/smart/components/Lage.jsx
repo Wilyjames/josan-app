@@ -206,7 +206,7 @@ function MorgenAbend({ ma, onGehZu }) {
               : <div className="sx-tun-zeile">{inhalt}</div>}
           </li></ul>}
       {ma.abend ? (
-        <div className="sx-abend" data-anker="lage.abend">
+        <div data-anker="lage.abend">
           <h4 className="sx-h">{tt(MORGEN_ABEND_TEXT.ABEND)}</h4>
           <ul className="sx-zeilen">
             {ma.abend.saetze.map((s) => (

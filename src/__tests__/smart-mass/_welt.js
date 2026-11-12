@@ -25,8 +25,14 @@ export const WELT = Object.freeze({
   nkWirksamkeitOffen: [fall(9)], nkFristUeberschritten: [], dokumentAuffaelligkeiten: [],
 });
 
-/** Les sources que la coque passe à la Lage (App.jsx, `lageFuer(…, {quellen})`). */
+/** Les sources que la coque passe à la Lage (App.jsx, `lageFuer(…, {quellen})`)
+ *  et, sous CH1, à la bande (`bandSieben(…, {quellen})`). Formes réelles :
+ *  leçon = `lektionenFuerLage`, chaîne/variante = `lageQuellenAus`, ordre =
+ *  livre des ordres, Vorschau = `ablaufVorschau`. */
 export const QUELLEN = Object.freeze({
-  auftraege: [], lektionen: [{ id: "l1-erfunden", text: "Lektion (erfunden)" }],
-  ketten: [{ id: "k1-erfunden", stand: "laeuft" }], varianten: [],
+  auftraege: [{ id: "a1-erfunden", stand: "offen", titel: "Auftrag (erfunden)", zeit: "2026-09-21T07:00:00.000Z" }],
+  lektionen: [{ id: "l1-erfunden", stand: "treffen", text: "Lektion (erfunden)", baustelle: "" }],
+  ketten: [{ id: "k1-erfunden", stand: "laeuft", titel: "Ersatz (erfunden)" }],
+  varianten: [{ id: "v1-erfunden", status: "erfasst", name: "Variante B (erfunden)", projektId: "p1-erfunden" }],
+  vorschau: { dossiers: [{ person: { name: "M. Muster 10 (erfunden)" }, stueck: { name: "G25 (erfunden)", stand: "ja", befristet: true } }] },
 });

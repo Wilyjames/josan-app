@@ -1,0 +1,60 @@
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index 1b1ae78884..d2c9736f7d 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -223,7 +223,7 @@ import MaSearch from "../components/MaSearch.jsx";
+ // « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
+ // reports du Kompass gardés sur l'appareil.
+ import { JosanMarke } from "../modules/smart/components/JosanBand.jsx"; import { JosanBandImTakt as JosanBand, MinutenTakt } from "../hooks/MinutenTakt.js";   /* PERF 03.11 : le tic de la minute vit dans la bande, la Lage et le bouton Josan */ import JosanKnopf from "../modules/smart/components/JosanKnopf.jsx"; import LageSchirm from "../modules/smart/components/Lage.jsx"; import { dispoHeute, dispoBestaetigung, dispoErledigen } from "../lib/smart/startTag.js"; const LageMitarbeiter=faul(()=>import("../modules/smart/components/LageMitarbeiter.jsx")); const KatalogSchirm=faul(()=>import("../modules/smart/components/KatalogSchirm.jsx")); import WoerterbuchSchirm from "../modules/smart/components/WoerterbuchSchirm.jsx"; import { geraeteSpeicher as smartSpeicher } from "../modules/smart/speicher.js";
+-import { beifahrerFuer } from "../lib/smart/beifahrer.js";
++import { bandSieben as beifahrerFuer, bandSiebenZahl } from "../modules/smart/bandSieben.js"; import { smartSchalterAn, SMART_SCHALTER } from "../modules/smart/schalter.js";   /* SMART CH1 12.11 : la bande à sept voix ; AUS (smart.band_sieben) = lib/smart/beifahrer.js#beifahrerFuer et tiroir.js#josanZahlHier au bit près */
+ import { kastenAnker, beifahrerPlanQuelle } from "../lib/smart/beifahrerPlan.js";
+ // 07.10.2026 · SMART v2, lot J partie 2 — les leçons de la semaine (Erfahrung)
+ // pour la Lage et la bande, la Vorschau RESTREINTE du Mitarbeiter et sa bande.
+@@ -265,7 +265,7 @@ import { BILANZ_PROFILE } from "../modules/smart/bilanzRepository.js";
+ import BilanzWoche from "../modules/smart/components/BilanzWoche.jsx";
+ import JosanTiroir from "../modules/smart/components/JosanTiroir.jsx";
+ import { wochenbildFaellig, wocheVon } from "../lib/smart/bilanzWoche.js";
+-import { josanZahlHier, tiroirKontext } from "../lib/smart/tiroir.js";
++import { tiroirKontext } from "../lib/smart/tiroir.js"; const josanZahlHier = bandSiebenZahl;   /* SMART CH1 : voir l.226 */
+ import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js";
+ // Wortlaut 454 (08.10.2026) : le système des dossiers. Le registre (magasin,
+ // états, gestes), la liste et ses trois piles, la chaîne d'un fait, le relais.
+@@ -4584,15 +4584,15 @@ function Dispo(props){
+   // `undefined` tant que la lecture n'a pas répondu, `null` si elle a échoué :
+   // la Lage et le bilan écrivent alors « nicht gemessen », jamais zéro.
+   // ============================================================
+-  const aufLage=view==="lage";
++  const aufLage=view==="lage";const bandSiebenAn=smartSchalterAn(SMART_SCHALTER.BAND_SIEBEN);   // SMART CH1 : AUS = les deux lectures restent celles de la Lage seule
+   const bilanzSichtbar=aufLage&&rechtOderStandard("sonder.josan_bilanz",drole,BILANZ_PROFILE);
+-  const kettenLageQ=useQuery({queryKey:["ketten","lage"],enabled:aufLage,
++  const kettenLageQ=useQuery({queryKey:["ketten","lage"],enabled:aufLage||bandSiebenAn,
+     queryFn:async()=>(await import("../lib/ketten/repository.js")).kettenRepository.liste()});
+-  const projekteLageQ=useQuery({queryKey:["projekte","lage"],enabled:aufLage,
++  const projekteLageQ=useQuery({queryKey:["projekte","lage"],enabled:aufLage||bandSiebenAn,
+     queryFn:async()=>(await import("../modules/projekte/repository.js")).projekteRepository.liste()});
+   const lageQuelle=(q)=>q.isSuccess?(Array.isArray(q.data)?q.data:[]):(q.isError?null:undefined);
+   const lageZusatz=useMemo(()=>lageQuellenAus({ketten:lageQuelle(kettenLageQ),projekte:lageQuelle(projekteLageQ)}),
+-    [kettenLageQ.isSuccess,kettenLageQ.isError,kettenLageQ.data,projekteLageQ.isSuccess,projekteLageQ.isError,projekteLageQ.data]);
++    [kettenLageQ.isSuccess,kettenLageQ.isError,kettenLageQ.data,projekteLageQ.isSuccess,projekteLageQ.isError,projekteLageQ.data]);const bandSiebenQuellen=bandSiebenAn?{ketten:lageZusatz.ketten,varianten:lageZusatz.varianten,auftraege:smartAuftraegeLesen(smartSpeicher())}:undefined;   // SMART CH1 : Kette, Zwilling, Assistent pour la bande
+   // Le bilan : les photos de la file, les décisions nommées (registre de la
+   // Koordination, déjà lu par la coque), les reports, le journal.
+   const bilanzW=useBilanzWochen({aktiv:bilanzSichtbar});
+@@ -5215,7 +5215,7 @@ function Dispo(props){
+   const bandUnten=bandInDerReihe(telefonHoch,view);
+   const beifahrerJetzt=()=>beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,hierOffen:view==="antr"?openA:0,
+     // lot J partie 2 : le Beifahrer du plan (sur le plan seulement) et les leçons de l'Erfahrung.
+-    planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen});const josanBeifahrer=beifahrerJetzt();
++    planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen,quellen:bandSiebenQuellen});const josanBeifahrer=beifahrerJetzt();
+   return(<div className="shell">
+     {/* ============================================================
+         PHASE C · 29.09.2026 (clause 219) — L'HÔTE DES QUATRE ÉCRANS.
+@@ -6150,7 +6150,7 @@ function Dispo(props){
+         chemin vers la conversation entière. */}
+     {allow.includes("assistent")&&<MinutenTakt render={()=>{
+       const hier=josanZahlHier(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
+-        planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen});
++        planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen,quellen:bandSiebenQuellen});
+       return <div className="jt-tor" data-anker="josan-tiroir.tor">
+         <JosanKnopf zahl={hier} beruf={assistentBeruf(drole)} onOeffnen={()=>setJosanTiroir(true)}/>
+         <JosanTiroir offen={josanTiroir} onZu={()=>setJosanTiroir(false)} beruf={assistentBeruf(drole)}

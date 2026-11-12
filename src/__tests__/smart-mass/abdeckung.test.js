@@ -18,7 +18,8 @@
 //  zuerst »), Radar chiffré dans la Lage 0/5, objets Verbunden 3/8 (personne,
 //  Schicht, Baustelle — le plan disait 2, l'Akte monte déjà la Baustelle),
 //  dimensions reliées à ≥ 2 autres 3/7, dimensions qui parlent dans la bande
-//  4/7, pastille du MA 0/1 (calcul) et 0/1 (montée).
+//  5/7 (4 au premier jet : la leçon du monde de banc était mal formée, voir
+//  BASIS_AUS), pastille du MA 0/1 (calcul) et 0/1 (montée).
 //
 //  LECTURE SEULE : aucun réseau, aucune écriture, aucun navigateur.
 // ============================================================
@@ -27,7 +28,11 @@ import { messen, zahlen, ALLE_EIN, ZIELE, MONTAGE, BUERO_PROFILE } from "./_mess
 
 /** Les chiffres CALCULÉS quand tout est AUS : l'app d'aujourd'hui. */
 const BASIS_AUS = Object.freeze({
-  lageVoll: 1, radarInLage: 0, bandDimensionen: 4, maPastille: 0,
+  lageVoll: 1, radarInLage: 0,
+  // 5 et non 4 : au lot CH14 la leçon du monde de banc n'avait pas la forme
+  // de `lektionenFuerLage` (sans `stand`), et l'Erfahrung, qui parle bien
+  // aujourd'hui sur les écrans de planification, ne se comptait pas (CH1, 12.11).
+  bandDimensionen: 5, maPastille: 0,
 });
 
 /** Les planchers, interrupteurs EIN (et code monté). Un chantier livré les
@@ -36,7 +41,8 @@ const BODEN_EIN = Object.freeze({
   schalen: 2,
   lageVoll: 16,   // CH11 (12.11) : « Heute zuerst » dans la Lage des quinze profils de bureau, smart.morgen_abend
   radarInLage: 0, verbunden: 3,
-  dimensionenVerknuepft: 3, bandDimensionen: 4,
+  dimensionenVerknuepft: 3,
+  bandDimensionen: 7,   // CH1 (12.11) : bandSieben.js, la bande parle les sept dimensions, smart.band_sieben
   maPastille: 1,   // CH2 (12.11) : maPastille.js, interrupteur smart.ma_pastille
   maPastilleMontiert: 0,   // monte à 1 quand A.chef-uniques pose docs/smart-f1-patches/CH2-App.jsx.patch
 });
@@ -79,7 +85,7 @@ describe("SMART · CH14 — la couverture se mesure et se publie", () => {
     for (const p of BUERO_PROFILE) {
       expect(AUS.band.je[p].still, p).toBeLessThanOrEqual(AUS.band.je[p].ansichten);
     }
-    expect(AUS.band.dimensionen).toEqual(["kette", "kompass", "radar", "vorschau"]);
+    expect(AUS.band.dimensionen).toEqual(["erfahrung", "kette", "kompass", "radar", "vorschau"]);
   });
 
   it("② interrupteurs EIN : chaque chiffre tient son plancher et ne dépasse pas sa cible", () => {
