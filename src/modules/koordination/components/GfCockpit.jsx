@@ -102,7 +102,7 @@ import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, Berich
 import BerichtLeser from "./BerichtLeser.jsx";
 // 01.10.2026 · L3b (concept Postfach v1, §8) — les six sources du
 // Leistungsnachweis-Postfach, par la même composition que son écran.
-import { useLnMenueQuellen } from "../../ln/postfachLage.js";
+import { useLnMenueQuellen } from "../../ln/postfachLage.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { KOORD_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 
@@ -965,10 +965,10 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
           {/* 05.09.2026 — l'état vide a une FORME (langue de design premium, §7) :
               bord tireté, icône estompée, texte centré. Le mot ne bouge pas. */}
           {!liste.length &&
-            <div className="empty">
+            <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">📥</span>
               {tt("Keine Berichte.")}
-            </div>}
+            </div></LeerOderFehlerSchalter>}
           <div className="kf-liste">
             {liste.map((b) => (
               <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))} data-id={b.id}>
@@ -1021,10 +1021,10 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
         </div>
         {archivOffen && <div className="sec-b">
           {!archiv.length &&
-            <div className="empty">
+            <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">🗂</span>
               {tt("Kein archivierter Bericht.")}
-            </div>}
+            </div></LeerOderFehlerSchalter>}
           <div className="kf-liste">
             {archiv.map((b) => (
               <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>

@@ -22,7 +22,7 @@ import { bedarfJeBaustelle, kapazitaetsBilanz,
 // 04.09.2026, ronde ABC — la matrice d'écriture : rouvrir une Zuordnung
 // ramène une part de loyer sur un chantier. Le bouton s'efface pour qui n'a
 // pas le droit d'écrire dans le domaine `unterkunft` — il ne se grise pas.
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_ZUORDNUNG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const FORM_LEER = { unterkunftId: "", baustelle: "", von: "", bis: "", geplant: "", tatsaechlich: "" };
 
@@ -150,9 +150,9 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
         <div className="sec-b">
           <div className="hint">{tt("Wer weit von der Baustelle wohnt, braucht wahrscheinlich ein Bett — die Schwelle ist einstellbar (Regeln, Reiter Verträge). Das System zeigt, es entscheidet nicht: kein Mitarbeiter wird still ausgeschlossen, unklare Adressen stehen als Prüfen da.")}</div>
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
-          {!bedarf.length && <div className="empty uk-empty">
+          {!bedarf.length && <LeerOderFehlerSchalter quelle={UNTERKUNFT_ZUORDNUNG_KEY}><div className="empty uk-empty">
             <span className="empty-ic" aria-hidden="true">🏗</span>
-            {tt("Keine aktive Baustelle mit geplanten Mitarbeitern.")}</div>}
+            {tt("Keine aktive Baustelle mit geplanten Mitarbeitern.")}</div></LeerOderFehlerSchalter>}
           {/* 04.09.2026, ronde RESPONSIVE (loi L1/L3) — SEPT COLONNES DE
               LECTURE. Aucun champ, aucun bouton : sous 620 px `.tbl-karten`
               rend un chantier par carte, chaque nombre sur sa ligne avec son

@@ -57,7 +57,7 @@ import { lnwPlanGrundlage, lnwPlanEingaben, lnwPersonalnummern } from "../../../
 // concret v1, §4). La carte lit ses sources elle-même ; l'hôte ne lui donne
 // que la situation (client, Kasten, début) et les contacts du chantier.
 import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx";
-import { kontakteFuer } from "../../../lib/erfahrung/lesen.js";
+import { kontakteFuer } from "../../../lib/erfahrung/lesen.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 /** Le Kasten BRUT d'une entrée de la liste : l'entrée ne porte ni les
  *  personnes ni les titres réels (son titre de repli « Baustelle N » est
@@ -426,7 +426,7 @@ export default function LnwTab({
       </ol>
 
       {!gewaehlt && (
-        <div className="empty" data-anker="lnw.leer">
+        <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty" data-anker="lnw.leer">
           {baustellen.length
             ? tt("Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.")
             : tt("In dieser Woche gibt es keine Baustelle, für die etwas vorzubereiten wäre.")}
@@ -435,11 +435,11 @@ export default function LnwTab({
               ? tt("Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.")
               : tt("Der Plan dieser Woche enthält keinen Kasten mit einer Baustelle.")}
           </span>
-        </div>
+        </div></LeerOderFehlerSchalter>
       )}
 
       {gewaehlt && !gruppe && (
-        <div className="empty" data-anker="lnw.leer">
+        <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty" data-anker="lnw.leer">
           {/* 07.10.2026 · Wortlaut 408 — LE MOT JUSTE. Le registre qui donne
               son groupe à une Baustelle se bâtit sur les personnes PLANIFIÉES :
               une Baustelle où personne n'est encore nommé n'en a pas. L'écran
@@ -453,7 +453,7 @@ export default function LnwTab({
               ? tt("Sobald im Wochenplan eine Person auf dieser Baustelle steht, öffnet sich die Vorbereitung hier.")
               : tt("Im Wochenplan den Namen oder die A-Nummer der Baustelle eintragen.")}
           </span>
-        </div>
+        </div></LeerOderFehlerSchalter>
       )}
 
       {gewaehlt && gruppe && aktenRegister && !akte && (

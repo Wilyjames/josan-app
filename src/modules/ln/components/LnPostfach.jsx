@@ -91,7 +91,7 @@ import {
   LN_TRAEGER, KONTROLLE_OFFEN, KONTROLLE_ANGENOMMEN, KONTROLLE_KORREKTUR,
   AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT, EINGANG_MITARBEITER, MA_STATUS, MA_STATUS_TEXT, MA_HINWEIS_ZU, MA_HINWEIS_SIGNIERT, vonMitarbeiter, maStatusTrifft, mitarbeiterAuswahl, baustellenAuswahl, offenVorAnnahme, annahmeGrund, dossierHerkunft,
 } from "../postfach.js";
-import { postfachRechnen, LN_ZEIGER_QK } from "../postfachLage.js";
+import { postfachRechnen, LN_ZEIGER_QK } from "../postfachLage.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_POSTFACH_KEY } from "../postfachRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { kwNachpruefung, BESTAETIGT_DURCH } from "../postfachRadar.js"; import { LN_EINHEIT_REGEL } from "../logic.js";   // AUD-D08-422
 import {
   postfachAufgaben, zuordnungVorschlaege, pruefHinweise, anfrageEntwurf,
@@ -952,9 +952,9 @@ export default function LnPostfach({
             </div>
             : zuTun.length
               ? zuTun.map((d) => Zeile(d, null))
-              : <div className="empty">{tt("Nichts zu tun in diesem Bereich.")}
+              : <LeerOderFehlerSchalter quelle={LN_POSTFACH_KEY}><div className="empty">{tt("Nichts zu tun in diesem Bereich.")}
                 <span className="empty-grund">{tt("Jeder Leistungsnachweis dieser Auswahl hat seine nächste Handlung hinter sich.")}</span>
-              </div>}
+              </div></LeerOderFehlerSchalter>}
           {/* §8 — LA PRESTATION CONFIRMÉE SANS LN EST UNE TÂCHE DE LA MÊME FILE
               (`ln_fehlt:<sid>`) : elle n'a pas de dossier, elle a une attente. */}
           {fehltAufgaben.map((a) => (
@@ -992,14 +992,14 @@ export default function LnPostfach({
           </div>
           <div className="lnp-liste" data-anker="ln-postfach.zeitraum">
             {!tri.gruppen.length && !tri.ohneZeitraum.length
-              ? <div className="empty">
+              ? <LeerOderFehlerSchalter quelle={LN_POSTFACH_KEY}><div className="empty">
                 {lesung.gemessen ? tt("Kein Leistungsnachweis in diesem Bereich.") : tt(NICHT_GEMESSEN)}
                 <span className="empty-grund">
                   {lesung.gemessen
                     ? tt("Die Lesung ist gelungen und hat nichts gefunden.")
                     : tt("Eine Quelle dieses Postfachs hat nicht geantwortet — es wird keine Null geschrieben.")}
                 </span>
-              </div>
+              </div></LeerOderFehlerSchalter>
               : null}
             {tri.gruppen.map((g) => (
               <div className="lnp-gruppe" key={g.schluessel} data-anker="ln-postfach.gruppe">
