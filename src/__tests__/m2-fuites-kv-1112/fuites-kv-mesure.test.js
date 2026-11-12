@@ -18,6 +18,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { weltAufbauen, als, KONTEN } from "../audit-droits/_welt.js";
+import { MIG } from "../bugs947/l15/_pglite-dekor.js";
 import { WERTE, zeugen } from "./_faelle.js";
 
 const ERWARTET = path.join(path.dirname(new URL(import.meta.url).pathname), "fuites-kv-1112.erwartet.json");
@@ -47,9 +48,36 @@ const stabil = (n) => n.replace(/_\d{4}_\d{2}$/, "_JJJJ_MM");
 const stabilMap = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [stabil(k), v]));
 const einsetzen = {};
 
+// DROITS PAR COLONNE DE LA PROD (correction 12.11, contrôle prod de M2) : le décor commun
+// (supabaseTischrechte) rend le SELECT de TOUTE table à authenticated après les migrations,
+// ce qui efface les droits par colonne qu'elles posent (20260718400000 §11 : public.mitarbeiter
+// n'expose que id, name, tel, email, start_adresse, geo, …). On les repose ici, tels que la
+// DERNIÈRE migration qui les écrit, avant toute lecture.
+function spaltenRechte() {
+  const letzte = {};
+  for (const f of fs.readdirSync(MIG).filter((x) => x.endsWith(".sql")).sort()) {
+    const t = fs.readFileSync(path.join(MIG, f), "utf8");
+    for (const m of t.matchAll(/grant\s+select\s*\(([^)]*)\)\s*on\s+(?:table\s+)?public\.(\w+)\s+to\s+([^;]*);/gi)) {
+      if (/\bauthenticated\b/.test(m[3])) letzte[m[2]] = m[1].split(",").map((c) => c.trim()).filter(Boolean);
+    }
+  }
+  return letzte;
+}
+// Une table ou vue lue sous le compte courant : seulement les colonnes que ce compte peut lire.
+async function spaltenLesen(n) {
+  const cols = (await q(`select a.attname c from pg_attribute a where a.attrelid = ('public.' || quote_ident($1))::regclass
+    and a.attnum > 0 and not a.attisdropped and has_column_privilege(a.attrelid, a.attnum, 'SELECT') order by a.attnum`, [n])).map((r) => r.c);
+  if (!cols.length) return { fehler: "42501" };
+  return q(`select json_build_object(${cols.map((c) => `'${c}', t."${c}"`).join(", ")})::text x from public."${n}" t`);
+}
+
 describe("M2 · fuites KV · mesure sur PGlite avec les droits de prod", () => {
   beforeAll(async () => {
     db = await weltAufbauen();
+    for (const [tab, cols] of Object.entries(spaltenRechte())) {
+      await q(`revoke select on public."${tab}" from authenticated`);
+      await q(`grant select (${cols.map((c) => `"${c}"`).join(", ")}) on public."${tab}" to authenticated`);
+    }
     // MIROIRS ALLUMÉS : l'état des interrupteurs kv_spiegel de la prod n'est pas dans le dépôt ;
     // on mesure le pire cas, tous les domaines « an » AVANT d'écrire (le miroir ne recopie que
     // ce qui change). direkt et eigen ne dépendent pas des miroirs.
@@ -74,7 +102,7 @@ describe("M2 · fuites KV · mesure sur PGlite avec les droits de prod", () => {
           };
         }
         for (const n of Object.keys(spiegel)) {
-          m.spiegel[n] = lese(await versuch(() => q(`select t::text x from public."${n}" t`)));
+          m.spiegel[n] = lese(await versuch(() => spaltenLesen(n)));
         }
       });
     }

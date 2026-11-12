@@ -53,27 +53,17 @@ Aucune donnée réelle, aucun nom réel. Toutes les valeurs sont des témoins in
 
 Seuls les cas où un profil lit la donnée d'un **tiers** sont listés. M et C lisent tout par L, E, K et les miroirs. Ce n'est pas répété ligne par ligne.
 
-### 3.1 `app:stammdaten` → table miroir `public.mitarbeiter` 🔴 (le plus grave, même forme que le permis)
+### 3.1 `app:stammdaten` → table miroir `public.mitarbeiter` — 🔴 retiré (FAUX POSITIF, corrigé le 12.11)
 
-La projection eigen masque déjà ces champs :
-- `geburtstag`, `notfallName`, `notfallTel`, `ausweisNr` sont masqués sans `personal.select|mitarbeiter.write` ;
-- `steuerklasse` et `vertrag` sont masqués sans `lohn.betraege_lesen|personal.select|mitarbeiter.write`.
+**Correction.** La première version disait que la table miroir rendait à 11 profils la naissance, le contact d'urgence, la pièce d'identité, la Steuerklasse et le contrat. **C'était faux.** Le contrôle prod de M2 (lecture seule) l'a montré, et la migration le confirme : 20260718400000 §11 retire le SELECT de table et ne rend à `authenticated` que des colonnes nommées (`id, name, tel, email, start_adresse, geo, …`). Les colonnes ajoutées plus tard (`geburtstag`, `steuerklasse`, `notfall_*`, `vertrag`, `pin`, `personalnr`) n'ont aucun droit de colonne.
 
-**La table miroir `mitarbeiter` les rend en entier.** Sa policy est `mitarbeiter_select = authorize('mitarbeiter.select') OR eigene`, et `mitarbeiter.select` est accordé aux 15 profils.
+**La cause de l'erreur.** Le décor commun du banc (`supabaseTischrechte`) rendait le SELECT de **toute** table après les migrations, ce qui effaçait ces droits par colonne. Le banc les repose maintenant à partir de la dernière migration qui les écrit, et il ne lit chaque table qu'avec les colonnes permises au compte.
 
-| champ du tiers | lu par E (projection) | lu SEULEMENT par T:mitarbeiter (le masque est contourné) |
-|---|---|---|
-| naissance, nom et tél. d'urgence, n° de pièce d'identité | TL, VW | **EL, UK, FG, ST, PM, LO, KS, FP, MAT, LNB, QM** 🔴 |
-| Steuerklasse, contrat | TL, LO, VW | **EL, UK, FG, ST, PM, KS, FP, MAT, LNB, QM** 🔴 |
-| tél. privé, e-mail | les 15 profils (aucune règle `ohne`) | — |
-| adresse de départ (domicile), geo | les 15 profils (`stammdaten.adressen_lesen` accordé aux 15) | — |
+**Mesure corrigée.** Par la table `mitarbeiter`, les 15 profils lisent seulement le **tél. privé, l'e-mail, l'adresse de départ et geo** d'un tiers, exactement comme par la projection E. Ces deux chemins concordent.
 
-- 🔴 **11 profils lisent naissance, contact d'urgence et pièce d'identité d'un tiers par la table.** La projection le leur refuse exprès.
-- 🔴 **10 profils lisent Steuerklasse et contrat d'un tiers par la table.** La projection le leur refuse exprès.
 - 🟠 Le tél. privé et l'e-mail d'un tiers sont lus par les 15 profils, sans aucune règle. Il y a un besoin pour TL, EL, FG et UK (joindre, organiser le trajet ou le logement). Pour ST, PM, MAT, LNB, QM, KS et LO, le besoin est douteux.
 - 🟠 L'adresse du domicile (`start`, `geo`) est lue par les 15 profils, parce que le droit `stammdaten.adressen_lesen` est donné aux 15 en prod. Il y a un besoin pour FG, TL, EL, UK et KS (distances, trajets) et pour LO (paie). Pour ST, PM, MAT, LNB et QM, le besoin est douteux.
-
-**Condition.** Cette fuite n'existe que si la table `mitarbeiter` est remplie. Elle l'est par le miroir `kv_spiegel.stammdaten` et par `sd_fiche_ablegen`. L'état de l'interrupteur en prod est à vérifier par lecture, jamais par l'app.
+- ⚪ Naissance, urgence, pièce d'identité, Steuerklasse, contrat : seuls TL et VW (et LO pour Steuerklasse et contrat) les lisent, par la projection E, selon leurs droits.
 
 Note : un champ inconnu (le témoin `iban`) passe tel quel dans la valeur et dans le miroir. Dans le code, aucun champ `iban` n'existe dans les Stammdaten (`MA_SPALTEN`). Ce n'est donc pas une fuite aujourd'hui, mais rien ne le masquerait s'il apparaissait.
 
@@ -86,7 +76,8 @@ La spec masque `schnappschuss.lohn.jeMitarbeiter[*].brutto` (et abzuege, auszahl
 | **TL, EL, ST, LNB, QM** | — | — | **oui** 🔴 |
 | LO | oui | oui | oui ⚪ |
 
-- 🔴 **5 profils lisent le brut mensuel d'un tiers.** La projection et la ligne entière le leur refusent.
+- 🔴 **Le chemin est ouvert :** 5 profils lisent le brut mensuel d'un tiers, que la projection et la ligne entière leur refusent.
+- **En prod (contrôle M2, lecture seule) : la table a 0 ligne.** Rien n'est exposé aujourd'hui. Le chemin s'ouvrira dès qu'un Monatsabschluss sera recopié.
 
 ### 3.3 Table `public.event_log` (et sa partition du mois) 🔴
 
@@ -99,11 +90,14 @@ L'`event_log` recopie la valeur des changements de `app:stammdaten`, `state:mona
 
 Les gardes `verlauf_med_verdeckt` et `verlauf_direkt_verdeckt` ne couvrent pas ces clés.
 
+- **En prod (contrôle M2, lecture seule) : RÉEL.** 3874 lignes « lohn », dont 187 avec un payload de paie, sont lisibles par TL et QM. M2 porte la question au propriétaire.
+
 ### 3.4 `state:zeitbefunde` → table `public.zeitbefunde` 🔴
 
 La policy SELECT exige `zeitbefund.select AND lohn.betraege_lesen`. Mais la policy **ALL** `zeitbefunde_schreiben` (`zeitbefund.write`) ouvre aussi la lecture, car une policy ALL vaut pour SELECT.
 
 - 🔴 **TL, EL et LNB lisent le taux horaire (`satzCentProStunde`) d'un tiers.** La policy SELECT et la spec eigen le leur refusent.
+- **En prod (contrôle M2, lecture seule) : aucune clé de taux dans les données** (seulement sid, korrekturen, klaerungRef, quellen, person, ort, ts, tag). Le chemin est ouvert, mais rien n'est exposé aujourd'hui.
 
 ### 3.5 `state:antraege` (Krankmeldung) 🟠
 
@@ -161,10 +155,10 @@ Le solde de congé d'un tiers est lu par E par TL, EL, LO et QM, et par la table
 
 | # | clé → chemin | profils qui lisent un tiers sans besoin | marque |
 |---|---|---|---|
-| 1 | app:stammdaten → T:mitarbeiter | naissance, urgence, pièce d'identité : EL UK FG ST PM LO KS FP MAT LNB QM ; Steuerklasse et contrat : EL UK FG ST PM KS FP MAT LNB QM | 🔴 |
-| 2 | state:monatsabschluss → T:monatsabschluesse | brut par personne : TL EL ST LNB QM | 🔴 |
-| 3 | event_log (verlauf.select) | QM (Stammdaten masquées, brut, Lohnklärung), TL (brut, Lohnklärung) | 🔴 |
-| 4 | state:zeitbefunde → T:zeitbefunde (policy ALL) | taux horaire : TL EL LNB | 🔴 |
+| 1 | ~~app:stammdaten → T:mitarbeiter~~ | **faux positif** (droits par colonne de la prod) : la table ne rend que tél., e-mail, domicile et geo, comme E (voir 9) | — |
+| 2 | state:monatsabschluss → T:monatsabschluesse | brut par personne : TL EL ST LNB QM — **chemin ouvert, 0 ligne en prod** | 🔴 latent |
+| 3 | event_log (verlauf.select) | QM (Stammdaten masquées, brut, Lohnklärung), TL (brut, Lohnklärung) — **RÉEL en prod : 187 payloads de paie** | 🔴 |
+| 4 | state:zeitbefunde → T:zeitbefunde (policy ALL) | taux horaire : TL EL LNB — **chemin ouvert, aucune clé de taux en prod** | 🔴 latent |
 | 5 | state:fuhrpark → E (dispo) | n° de permis : UK ST PM MAT LNB (correctif 20261112431500 déjà prêt) | 🔴 |
 | 6 | state:fuelreq → E | adresse de départ : UK ST PM FP VW MAT LNB QM (TL EL FG 🟠) | 🔴 |
 | 7 | state:antraege → E | motif médical : TL EL (VW ⚪) | 🟠 |
@@ -174,8 +168,8 @@ Le solde de congé d'un tiers est lu par E par TL, EL, LO et QM, et par la table
 | 11 | state:notation → L, T | notes RH : LO | 🟠 |
 | 12 | state:verwaltung → E, T:urlaub_konto | solde de congé : QM | 🟠 |
 
-**Cause commune des 🔴 1 à 4.** Le masque est posé sur **un seul chemin** (la spec eigen ou une policy SELECT). Un chemin voisin le rend en clair :
-- 1 et 2 : une table miroir avec sa propre policy, plus large ;
+**Cause commune des 🔴 2 à 4.** Le masque est posé sur **un seul chemin** (la spec eigen ou une policy SELECT). Un chemin voisin le rend en clair :
+- 2 : une table miroir avec sa propre policy, plus large ;
 - 3 : l'`event_log`, qui recopie la valeur ;
 - 4 : une policy ALL qui ouvre la lecture.
 
@@ -184,6 +178,7 @@ C'est exactement la forme du permis.
 ## 5. Limites (dites, pas cachées)
 
 - **Les miroirs ont été mesurés tous allumés.** L'état réel des interrupteurs `kv_spiegel` en prod est à lire, par lecture seule. L, E et K n'en dépendent pas.
+- **Droits par colonne :** le banc repose ceux que les migrations écrivent (`public.mitarbeiter`, `public.sicherungen`), car le décor commun les effaçait. Ce qui est « lu » se mesure maintenant colonne par colonne.
 - **Les témoins sont posés dans la forme lue par le code** (`MA_SPALTEN`, specs `kv4_spiegeln`, contraintes des tables). Les 22 clés entrent, et `kv_spiegel_fehler` est vide.
 - **Chemins non mesurés :**
   - Storage (fichiers AU, Akte) ;
