@@ -161,7 +161,7 @@ const SONDE_PAGE = () => {
 /** Ouvre un navigateur neuf (cache HTTP vide) sur le banc. */
 export async function ouvrir(b, { taille = "1440x900" } = {}) {
   const T = TAILLES[taille]; if (!T) throw new Error("taille inconnue " + taille);
-  const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1, MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"] });
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1, MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"] });
   const ctx = await browser.newContext({ viewport: { width: T.w, height: T.h }, serviceWorkers: "block", hasTouch: T.w < 900, isMobile: T.w < 500 });
   const page = await ctx.newPage();
   await page.addInitScript(SONDE_PAGE);
