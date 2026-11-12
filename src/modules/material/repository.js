@@ -1231,7 +1231,7 @@ const kv = {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
     if (!alt || alt.typ !== "ausgabe" || alt.uebergabeArt !== "depot") throw new Error("Übergabe nicht gefunden");
-    if (alt.empfangBestaetigt || alt.annahme) return alt;
+    if (alt.empfangBestaetigt || alt.annahme) { if ((alt.annahme || "voll") === annahme) return alt; throw new Error("Diese Übergabe wurde bereits beantwortet"); }   // audit ba-16 MA-01 : la même réponse rejouée rend l'écriture ; une réponse CONTRAIRE est refusée, nommée (plus de « alles angenommen ✓ » sur une remise refusée)
     // n°312 : LA CEINTURE, et c'est la MÊME règle que l'écran. Depuis le
     // n°311 la carte du salarié ne montre plus une remise dont la
     // marchandise est rentrée ; la porte le dit aussi, avec son motif —
