@@ -152,6 +152,16 @@
       "koerper:schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)",
       "koerper:schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)",
       "koerper:schicht_nach_versand_streng_an()"
+    ],
+    "20261112418480": [
+      "funktion:app_state_fuhrpark_schaden_garde()",
+      "funktion:fuhrpark_schaden_genutzt(p_fp jsonb, p_fz text, p_ids text[])",
+      "funktion:fuhrpark_schaden_melden(p_ereignis jsonb)",
+      "koerper:app_state_fuhrpark_schaden_garde()",
+      "koerper:fuhrpark_schaden_genutzt(p_fp jsonb, p_fz text, p_ids text[])",
+      "koerper:fuhrpark_schaden_melden(p_ereignis jsonb)",
+      "trigger:app_state.trg_15f_app_state_fuhrpark_schaden",
+      "trigger:dokumente_wache_probe.probe_trg_15f_app_state_fuhrpark_schaden"
     ]
   },
   "jamais": {
