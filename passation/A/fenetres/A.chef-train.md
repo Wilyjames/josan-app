@@ -1,12 +1,12 @@
-# A.chef-train — état (12.11 08:00Z)
+# A.chef-train — état (12.11 08:06Z)
 session : session_016ocQJabyNK7VJgjiDwn7Wz · battement send_later 10 min · journal local train33.md
 
 ## Prod
 coord/train-ecrans-5 @bcf6e6d236 = 33a (07932fa883) + 2 commits d'A, bundle index-CafIKff6.
 
 ## EN COURS
-- EXPRESS 33b : GO donné à A à 08:00Z, hash a/express33b-1112 @ed6b4c7ad0 (1294 lecteurs App.jsx, 2 rouges préexistants P067-5 et p047 ①, build 135). Pose par A attendue ; ensuite t34 la fusionne.
-- TRAIN 34 : fenêtre t34 (session_016ocQJaXNnuj8Ymns78qDrB) sur a/train34-1112, tête 342f0417fd (6 wagons sans migration + artefacts refaits par instrument, 0 rouge).
+- EXPRESS 33b : EN PROD 08:05Z @ed6b4c7ad0 (index-_OnAG91x). Base du 34 = ed6b4c7ad0.
+- TRAIN 34 : fenêtre t34 (session_016ocQJaXNnuj8Ymns78qDrB) sur a/train34-1112, tête e11bc08d15 (wagons 1-8 montés, 0 rouge ; wagon 9 sondes-garde en conflit, M3 fusionne la 34 …b8nt).
   Ordre de montage : enveloppe-sondes @67ef97400f (porte garde → ohne-rueckfall @dcc84728e8 → hook @bc2aee53ee), lauf4-zero @841920dc50, l-refus-9b-34 @d74bcfc506, ersatz2 @509bbfcd03, rot-p047 @4abd4751e5, perf-rendu @3747d25894.
   À faire : wagons 7-9 (terrain-dokumente @77e718d4b9, terrain-tausch @9cbd8d93b5, m3/sondes-garde), bancs élargis (lecteurs de vite.config/supabase, tout lauf4, F-BA02-01), fusion de la 33b après sa pose. Échéance 09:15Z.
 - LOT 2 du 34, à monter : p050-konto @c793b72154, p070-02 @7773e4daf4, 477-73 @0519a771b5, aus-02-edge @1cc81247b3 (edge déployé par A), has-invalidation @149ff0a1b1 (+ patch App.jsx chez A.chef-uniques), wagons FAUTE perf (perf-plan + @1b620c18a9, perf-stamm, perf-double).
