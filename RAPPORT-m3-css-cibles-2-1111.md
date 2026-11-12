@@ -48,39 +48,70 @@ Deux écarts volontaires avec W5/W5b :
 
 **Les quatre qui ne coûtent rien** restent des `.css`, identiques à W5/W5b. `zielZonen.css` est portée par `navigation/Tastenblatt.jsx`, importé **statiquement** par l'entrée (`src/legacy/App.jsx:249`) : sa feuille est dans `App.css`, donc la coquille est habillée dès le premier écran.
 
-## Preuves
+## Preuves (toutes rejouées sur la tête finale f48676cd4c)
 
 ```
-npm run build .......................... code 0
-ls dist/assets | wc -l ................. 134
-diff <noms prod> <noms branche> ........ vide
-npx vitest run src/__tests__/css-cibles-2-1111/  (cette branche) .... code 0 — 3 fichiers, 24 bancs VERTS
-npx vitest run src/__tests__/css-cibles-2-1111/  (prod @8ccb1e3112) . code 1 — ROUGES
-npx eslint <les 12 fichiers touchés + le dossier de bancs> ........... code 0
+npm run build ......................................................... code 0
+ls dist/assets | wc -l ................................................ 134
+diff <noms des fichiers prod> <noms des fichiers branche> ............. vide
+npx eslint <tous les fichiers touchés> ................................ code 0  (4 avertissements : eslint n'a pas de config pour les .css)
+npx vitest run src/__tests__/css-cibles-2-1111/   (cette branche) ..... code 0 — 3 fichiers, 24 bancs VERTS
+npx vitest run src/__tests__/css-cibles-2-1111/   (prod @8ccb1e3112) .. code 1 — 20 ROUGES / 4 verts
+ERZEUGEN=1 npx vitest run src/__tests__/gate-sweep.test.js ............ code 0 — 40 bancs
+node scripts/v10/lauf4/kontrollen.mjs ................................. code 0
+npx vitest run src/__tests__/v10.loi + design.klassen-existieren ...... code 0 — 12 bancs
+npx vitest run src/__tests__/wortlaut- ................................ code 0 — 30 fichiers, 427 bancs
+npx vitest run src/__tests__/hotfix ................................... code 0 — 51 fichiers, 323 bancs
+npx vitest run src/modules/{audit,koordination,assistent,fuhrpark,
+                 navigation,smart,stammdaten,statistik,diagnose} ...... code 0 — 365 fichiers, 3235 bancs
 ```
+
+La prod a été mesurée dans un arbre de travail séparé (`git worktree`) à @8ccb1e3112, avec les trois mêmes fichiers de banc : **20 rouges sur 24**. Les 4 verts sur la prod sont les gardes (« les zones ne volent pas le voisin », « à la souris la taille visible ne bouge pas ») : elles doivent rester vertes des deux côtés, et elles le sont.
 
 Bancs repris mot pour mot de W5 et W5b, dans `src/__tests__/css-cibles-2-1111/` :
 - `coquille-ziele-browser.test.js` (W5 ① ②) — coquille : menu, pied, tête, `‹ KW ›` ; 9 cas de profil × largeur, carré de 44 px à 8 points, plus le banc « les zones ne volent pas le voisin ».
 - `info-ziele-browser.test.js` (W5 ③) — les « ⓘ » des titres, en tactile ET à la souris.
-- `modul-ziele-browser.test.js` (W5b) — portée réelle de la zone, mesurée par pas de 0,5 px, ≥ 44 px dans chaque sens, sur 9 cas ; plus la garde souris (puces à 34 px, pas de `::after`).
+- `modul-ziele-browser.test.js` (W5b) — portée réelle de la zone, mesurée par pas de 0,5 px, ≥ 44 px dans chaque sens, sur 9 cas ; plus la garde souris.
 
-Mêmes chiffres px que W5/W5b : cibles ≥ 44 px en tactile, taille **visible** inchangée partout (le banc souris le tient).
+### Chiffres px — AVANT (lus dans le rouge de la prod) → APRÈS
 
-## Fichiers (12 touchés, 4 neufs .js, 4 neufs .css, 3 bancs)
+| cible | boîte visible (inchangée) | zone AVANT | zone APRÈS |
+|---|---|---|---|
+| entrée de menu (`menue-eintrag-*`) | 248×40 | rate 5/8 points du carré de 44 | rate **0/8** |
+| « ⓘ » des titres (`.ef-info`, `.nk-info`) | 12×13 | rate 8/8 | rate **0/8** |
+| « Tagesplan öffnen » (`.sx-link`) | 131×32 | 132×33 | ≥ 44 en hauteur |
+| puce / geste de l'assistant (`.ja-chip`, `.ja-btn`) | 316×34 | 316×35 | ≥ 44 en hauteur |
+| onglet « Heute » (`.ja-reiter>button`) | 41×44 | 41×44 | **44**×44 |
+| « Excel » (`.stamm-kopf>.rowbtns>button`) | 38×44 | 38×44 | **44**×44 |
+| « × » d'une ligne (`.edp-del`) | 32×32 | 33×33 | ≥ **44**×44 |
+| `summary` des lacunes de fiche | 716×19 | 717×19 | ≥ 44 en hauteur |
+| « Tag / Woche / Monat / Alle » (`.seg>button`, `.seg2.wide>button`) | 26–28×44 | 26–28×44 | **44**×44 |
+
+Garde souris : à 1440 px en pointeur fin, les puces restent à **34 px** et `::after` reste `none`. La taille **visible** ne bouge nulle part.
+
+## Fichiers (12 touchés, 4 .js neufs, 4 .css neufs, 3 bancs)
 
 Neufs : `nkInfoZielStil.js`, `entscheidungsfeldZielStil.js`, `assistentZieleStil.js`, `fuhrparkZieleStil.js`, `navigation/zielZonen.css`, `smart/lageZiele.css`, `stammdaten/stammZiele.css`, `statistik/statistikZiele.css`, `src/__tests__/css-cibles-2-1111/*` (3).
-Modifiés (une ligne d'import, plus un appel) : `NkRegister.jsx`, `Entscheidungsfeld.jsx`, `AssistentFrage.jsx`, `FuhrparkBereich.jsx`, `Tastenblatt.jsx`, `Lage.jsx`, `StammKopf.jsx`, `DatevEinstellungen.jsx`.
+Modifiés (une ligne d'import, plus un `useInsertionEffect`) : `NkRegister.jsx`, `Entscheidungsfeld.jsx`, `AssistentFrage.jsx`, `FuhrparkBereich.jsx`, `Tastenblatt.jsx`, `Lage.jsx`, `StammKopf.jsx`, `DatevEinstellungen.jsx`.
 
-Intouchés (jeton d'A) : `src/legacy/App.jsx` 22520, `src/styles.js` 21440, `src/lib/roles.js` 1901. `src/styles/**` : pas touché. Aucun `:has()` neuf. Aucun interrupteur (une taille de cible n'est pas un changement de comportement).
+Les quatre chaînes sont posées par `useInsertionEffect(() => { stilEinsetzen(); }, [])`, le patron de `gemeinsam/ModulSuche.jsx` et de `ListenFilter.jsx` : la règle est dans `<head>` **avant** la mise en page, donc avant qu'un effet de mise en page ne mesure quoi que ce soit, et hors de la phase de rendu.
+
+`FuhrparkBereich.jsx` garde ses **2377 lignes** : `src/modules/fuhrpark/__tests__/lauf4-fuhrpark-suche.test.js` ⑤ les tient (« rien ne se décale »). Mon import est donc posé **sur** la ligne d'import existante, comme W5b le faisait déjà pour la même raison. La borne du banc n'a pas été montée : c'est le fichier qui est revenu à 2377.
+
+Intouchés (jeton d'A) : `src/legacy/App.jsx` **22520**, `src/styles.js` **21440**, `src/lib/roles.js` **1901**. `src/styles/**` : pas touché. Aucun `:has()` neuf. Aucun interrupteur (une taille de cible n'est pas un changement de comportement).
+
+## Place sur le train
+
+Tête `f48676cd4c`. **0 derrière / 4 devant** `origin/coord/train-ecrans-5` @8ccb1e3112.
+`git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` → **PROPRE** (code 0, arbre `305bff3e08…`, aucun conflit).
 
 ## Voisinage
 
-- **`Entscheidungsfeld.jsx`** est aussi touché par M3.css-divers (W4, `m3/css-divers-1111` @9e431060ac : `import "./entscheidungsfeldLesbar.css"`), que M3.css-divers-2 refait. Deux fichiers de règles séparés, et ma ligne d'import est posée **en fin de bloc d'imports** (après `../sichten.js`), loin de la sienne (juste après `JosanWahl`) : les deux insertions ne se croisent pas. `m3/css-divers-2-1111` n'existait pas encore au moment du rendu.
+- **`Entscheidungsfeld.jsx`** est aussi touché par M3.css-divers (W4, `m3/css-divers-1111` @9e431060ac : `import "./entscheidungsfeldLesbar.css"`), que M3.css-divers-2 refait. Deux fichiers de règles séparés, et ma ligne d'import est posée **en fin de bloc d'imports** (après `../sichten.js`), loin de la sienne (juste après `JosanWahl`) : les deux insertions ne se croisent pas. `m3/css-divers-2-1111` n'existait pas encore au moment du rendu — à revérifier quand elle sera poussée.
 - **W7** (`m3/css-cibles-app-1111`, `stammFelderZiele.css`, `monatZiele.css`) : pas touché.
 - **Fuhrpark KW** (exclu) : la règle `fuhrparkZieleStil` ne nomme aucune classe `.kf-lt-*` et ne touche pas `FahrzeugBedarf.jsx`.
 
 ## POINT D'ARRÊT
 
-Wagon complet et poussé. Rien en cours.
-Reste à faire si le chef le demande : la batterie longue (gate-sweep, `scripts/v10/lauf4/kontrollen.mjs`, `src/modules/diagnose`, `wortlaut-*`, `v10.loi`, `design.klassen-existieren`, `hotfix-*`, suites des 6 modules touchés) — lancée après le rendu, résultats en message de suite.
-À chaque INFO « TRAIN n en prod » : `git merge` de la nouvelle tête (jamais rebase), rejouer le build + `ls dist/assets | wc -l` et les 3 bancs.
+Wagon complet, poussé, toutes les preuves rejouées sur la tête finale. Rien en cours, rien en attente.
+À chaque INFO « TRAIN n en prod » : `git merge` de la nouvelle tête (jamais rebase), puis rejouer `npm run build` + `ls dist/assets | wc -l` + les 3 bancs.

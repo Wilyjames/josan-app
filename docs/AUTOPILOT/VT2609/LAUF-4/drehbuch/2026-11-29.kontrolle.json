@@ -7030,7 +7030,7 @@
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2148 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -7110,7 +7110,7 @@
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2148 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -7214,7 +7214,7 @@
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2148 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -7365,7 +7365,7 @@
     "anker": [
      "fuhrpark-fahrzeug-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:353 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-anlegen",
@@ -7449,7 +7449,7 @@
     "anker": [
      "fuhrpark-fahrzeug-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:353 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-anlegen",
@@ -7556,7 +7556,7 @@
     "anker": [
      "fuhrpark-fahrzeug-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:353 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-anlegen",
@@ -7717,7 +7717,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2052 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -7800,7 +7800,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2052 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -7907,7 +7907,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2052 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -30083,7 +30083,7 @@
     "anker": [
      "fuhrpark.fuhrpark.kfz-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2185 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -30243,7 +30243,7 @@
     "anker": [
      "fuhrpark.fuhrpark.kfz-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2185 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -30327,7 +30327,7 @@
     "anker": [
      "fuhrpark.fuhrpark.kfz-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2185 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -30427,7 +30427,7 @@
     "anker": [
      "fuhrpark.fuhrpark.kfz-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2185 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -30598,7 +30598,7 @@
     "anker": [
      "fuhrpark-fahrzeug-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:238 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:235 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-loeschen"
@@ -30677,7 +30677,7 @@
     "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2069 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2066 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -30827,7 +30827,7 @@
     "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2069 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2066 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -30911,7 +30911,7 @@
     "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2069 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2066 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -31011,7 +31011,7 @@
     "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2069 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2066 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -40558,7 +40558,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2052 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
