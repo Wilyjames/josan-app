@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-12 10:56.
+Compile le 2026-11-12 11:21.
 
 ## Le compte
 
@@ -346,7 +346,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 182 | Q18 TRANCHÉE, AU-DELÀ DES DEUX BRANCHES PROPOSÉES : LA SÉRIE | code | METHODE-v10 | 1 | — |
 | 183 | L'ÉPREUVE FINALE DES MIGRATIONS, AVANT LE RESET FINAL. | code+dossier | METHODE-v10 | 1 | MIGRATIONS-ENDPRUEFUNG-2026-09-04 MIGRATIONS-ENDPRUEFUNG |
 | 184 | LA VÉRIFICATION DES MIGRATIONS VIT À TROIS ÉTAGES. Précise | code+dossier | METHODE-v10 | 1 | MIGRATIONS-ENDPRUEFUNG |
-| 185 | LA LOI DU POUCE ET LES TABLEAUX DE SAISIE : LA CELLULE N'EST PAS | code | R01 | 2 | — |
+| 185 | LA LOI DU POUCE ET LES TABLEAUX DE SAISIE : LA CELLULE N'EST PAS | code | R01 | 3 | — |
 | 186 | LE MOTEUR NE BLOQUE PLUS : IL TRANCHE, ET LES TESTS CONTINUENT. | code | METHODE-v10 | 1 | — |
 | 187 | LE PARALLÉLISME DE LA MESURE : SIX WORKERS, TOUJOURS. | code | METHODE-v10 | 1 | — |
 | 188 | UN DOSSIER TROP GROS SE DECOUPE, PAR LA MAIN QUI LE TIENT. | code | METHODE-v10 | 1 | — |
@@ -430,7 +430,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 267 | LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES | code | — | 20 | — |
 | 268 | L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC | code | — | 52 | — |
 | 269 | LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE | code | — | 25 | — |
-| 270 | LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois | code | — | 28 | — |
+| 270 | LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois | code | — | 29 | — |
 | 271 | DEUX AJOUTS AU CONCEPT UNTERKUNFT ET TANKGELD, À EXÉCUTER. | code | — | 6 | — |
 | 272 | LE TEMPS DE TRAJET N'EST PAS PAYÉ COMME TEMPS DE TRAVAIL. La | code | LOHN (Fahrtzeit ist keine Arbeitszeit; Regel der Paie, Beweis im Lohn-Revier) | 1 | — |
 | 273 | QUATRE DÉCISIONS DU CONCEPT UNTERKUNFT ET TANKGELD, TRANCHÉES SELON | code | — | 17 | — |
