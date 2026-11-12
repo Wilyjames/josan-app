@@ -21,6 +21,16 @@
   12. H-CSS-POSTFACH @bb1434959b (60/60) + W9a m3/css-postfach-sombre-1112 @fee73911f7 (61/61) ;
   13. T12 corrigé m2/t12-etat-cible-34-1112 @28c140689f (ETAT-CIBLE 88 → 106 ; t12 6/6) ;
   14. gate-sweep par ERZEUGEN=1 npx vitest run src/__tests__/gate-sweep.test.js (40/40, src/diagnose/gate-sweep.json seul touché ; liens.mjs : 0 rouge).
+- Commits de montage, first-parent (61 depuis bcf6e6d236), au format « branche → @wagon » :
+  - 1 à 16 : a268ee4079 w1 → b66ff5ac5f w2 → 31e48be6c2 w3 → b38a4b4950 w4 → f7ce4043f8 w5 → dbf1abbe10 w6 → 342f0417fd artefacts → 4167fdfb04 w7 → 5cb8d7f39b w8 → e11bc08d15 et f5aaecb33d artefacts → 618631bf86 33b → ef68b8ae51 w9 → 08c7410281 w10 → dbe7bf52f7 w11 AD-5 → 8304524a08 artefacts ;
+  - migrations : af988209b9 429000 @5a567866c6 · 5a69c320c8 429100 @0b96553d61 · 308931e0dd 429200 @75910319af · 76d96e093e 429300+320 @03933ede55 · a9e4ef5c32 429400-440 @5e27fe2b12 · 4ea790de8b 429500/520 @474a9ea73d · 3aa260fb17 429530 @6c81bd6d46 · a8df7a0bf1 429942 @c5e15d9126 · 55b70ed717 429944 @c1656db9cb · 8e1a7c98a8 431000 @5d85b82050 · 753acf29ca 402100 @bb44c47b56 · ca76053d3b lot D @5b2d23f266 · b02a4cab98 402110 @146762e693 · 32dfe6b779 402130 @3bf7bc285b · 972f8e5d4a 418401 @f81465d51f · d714e09415 429810+820 @a2fd8ef4bf · b9e1bb4b30 429840 @363f3fca20 · ff59edf183 429850 @1036b9d340 ;
+  - puis : 808f27b1f8 acte c-eventlog → 655f834667 prod → 60b58ffb77 aus-02-edge → 698c00ffbe fautes-serveur → 46f2860fa0 T12 → d36e810b4b T17 → d011d76490 477-73 → 922399afed audit-knopf → 2957a3a670 et 66fb32c44d congés → 0d0ddcd42a G23 → ba7c8daefb terrain-tausch → d623f6103f T43 → 126471d01e W4b → 53047a8d97 W7 → 1d7b68b190 W5c → 764336cf12 W6 → 43e84e9d8a css-styles → 66ec1e2404 artefacts → 6d854f4771 manifeste → 6e4d612157 perfplan → 12a49e7159 p070-02 → dce4e2e9b2 p028/57 → 7357e7a85d Postfach → b783ba00da W9a → dda460c03f T12 corrigé → 8b9df83d49 gate-sweep.
+- EXCLUS :
+  - m3/perf-plan-1111 et m3/perf-double-1111 ;
+  - a/t21-1112 @ecc2f8daef (a453 couvre T21) ;
+  - les SORTIES 429970, 418400, 429880, 429310 ;
+  - hors 34 : 429860 et 429900-429960 ;
+  - conf2 418430, T41 402150, u-app3-h (vont au 35).
 - État : assets 137/140 (compté après chaque wagon CSS), wc 22520/21440/1901, sig 0. echtzeit-karte « aktuell ».
 - Aucune ligne ajoutée avec .skip, .todo ou .only sur bcf6e6d236..HEAD. 1079 assertions ajoutées, 4 retirées, toutes justifiées (dont wache-sonden-t26, validé par A).
 - Les sauts sont des it.skipIf conditionnels PRÉEXISTANTS : p004 (8), p094-03 (2), r08 (1), _orakel-ableiten.
@@ -72,6 +82,8 @@
 - Rouge ouvert : css-cibles-app-browser (W7 ↔ css-styles, Wortlaut 185 : 44 px au bureau contre un témoin à 34). Le rouge naît à la fusion de css-styles ; W7 seul et W4b+W7+W5c+W6 sont verts.
 - c-stat-08-pouce-au-bureau.test.js lance Chromium HORS garde (spawnSync d'un .mjs). Ne plus le rejouer. Écart déclaré : HTML inline seulement, aucune URL.
 - Rouges préexistants : sceaux-morts ② (T49 M1), P027-5 (A.u-app1).
+- dat-05 et les bancs *-perf-pglite déraillent sous charge : ZEITBAENKE, à jouer seuls. spiegel-inkrementell vit sous lot-g2, F-BA02-01 sous l-refus-7.
+- Avant le FIGÉ : si la prod rebouge (origin/coord/train-ecrans-5), la refusionner.
 - Assets : marge de 3. Build avec des VITE_SUPABASE_* factices (127.0.0.1:9). MAX_ASSETS 999 temporairement, puis git checkout public/sw.js.
 - 104000/104100/104200 viennent d'un même commit d'origine 835a2b2897, signalé « à reprouver » dans une ancienne note de FILE-34 : à confirmer par A.mig. 429700 : origine 92e8e9dabf, même fichier que bbb76e1ac8.
 
