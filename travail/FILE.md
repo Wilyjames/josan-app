@@ -3,6 +3,7 @@
 |---|---|---|---|---|---|
 | SMART-* | M2 | haute | PRIS par M2 (propriétaire 07:25Z) | — | plan docs/PLAN-SMART-1112.md |
 | H-MAT-VERLUST | M1 (ba-05) | URGENT hotfix | PRIS par M1.ba-05 @07:06Z | — | concepts/H-MAT-VERLUST.md |
+| H-CSS-POSTFACH | M3 (chef-css) | URGENT hotfix | LIBRE | — | concepts/H-CSS-POSTFACH.md |
 | T01 | M1 | URGENT | RENDU @992931c60c (M1.ba-04, express) | — | concepts/T01.md — Arbeitsunfall melden (MA) + case Krankmeldung |
 | T02 | M1 | haute | PRIS par M1.ba-05 @07:31Z | — | concepts/T02.md — Dégât ou Unfall sur tout véhicule (pool, Fahrgemeinschaft), avec photo et date |
 | T03 | M1 | haute | RENDU @1340945cc7 (M1.ba-01) | — | concepts/T03.md — Signalement Unterkunft avec suivi, réponse et photo |
