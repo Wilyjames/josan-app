@@ -17,6 +17,7 @@
 // ============================================================
 import { frischGelesen } from "../../lib/storage.js";
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
+import { berlinTag } from "../../lib/dates.js";
 
 export const ABSCHLUSS_SCHLUESSEL = "state:monatsabschluss";   // = ABSCHLUSS_KEY (./repository.js), sans importer le dépôt (pas de cycle)
 
@@ -25,6 +26,18 @@ export const MONAT_UNLESBAR = "Stand des Monatsabschlusses nicht lesbar — wie 
 /** Vrai quand la dernière lecture du Monatsabschluss a abouti au serveur. */
 export function monatSicherGelesen() {
   return frischGelesen(ABSCHLUSS_SCHLUESSEL) && !leseFehlerFuer(ABSCHLUSS_SCHLUESSEL);
+}
+
+// M1.ba-04 (11.11, geste terrain « Durchführung hors ligne », ba04-9) — la même règle que M1.ba-01 pour
+// zeitbefund (abschlussKontext) : l'APPAREIL se dit hors ligne, le mois est le mois EN COURS (il ne se clôt
+// qu'une fois terminé) et la lecture a rendu une réponse (la dernière valeur connue dit « pas clos ») →
+// le mois n'est pas « illisible » : le constat part en file comme toute saisie hors ligne. Mois passé, ou
+// lecture tombée appareil EN LIGNE : décision (b) inchangée.
+const geraetOffline = () => { try { return typeof navigator !== "undefined" && navigator.onLine === false; } catch { return false; } };
+
+/** Vrai quand un mois « pas sûrement lu » peut quand même passer pour ouvert : mois en cours, appareil hors ligne. */
+export function laufenderMonatOffline(monat, { gelesen = true, heute = berlinTag(new Date()) } = {}) {
+  return !!gelesen && /^\d{4}-\d{2}$/.test(String(monat || "")) && String(monat) === String(heute || "").slice(0, 7) && geraetOffline();
 }
 
 /** Le résultat de `korrekturPruefen` d'un mois traité comme clos parce
