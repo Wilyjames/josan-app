@@ -827,6 +827,10 @@
       "koerper:dokumente_ketten_der_ids(p_ids text[])",
       "koerper:dokumente_ketten_filter_vorher_an()"
     ]
+,
+    "20261112431345": [
+      "koerper:dokumente_ketten_der_ids(p_ids text[])"
+    ]
   },
   "jamais": {
     "20261111421910": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980.",
