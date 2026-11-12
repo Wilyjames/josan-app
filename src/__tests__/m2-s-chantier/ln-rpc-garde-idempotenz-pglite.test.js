@@ -7,6 +7,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, code, KONTEN, DROLES } from "../droits-fuites/_basis.js";
+import { spielen } from "../bugs947/l15/_pglite-dekor.js";
 
 const ALLE = [...DROLES, "ma"];
 let db;
@@ -122,13 +123,21 @@ describe("ln-03/04 · idempotence des RPC ln_*", () => {
     expect(r[0].ln_id).not.toBe(r[1].ln_id);
     expect(ev).toBe(1);
   });
-  it.fails("S-CHANTIER ln-03 : ln_erfassen rejoué avec le même p_request_id ne crée PAS un second LN", async () => {
-    const vor = await w("select count(*)::int from public.leistungsnachweise where schicht_id is null");
-    await als(db, "lnb", async () => {
-      await q("select public.ln_erfassen('sakra'::public.ln_quelle, null, $1, 'rid-erf-2')", [o.MA1]);
-      await q("select public.ln_erfassen('sakra'::public.ln_quelle, null, $1, 'rid-erf-2')", [o.MA1]);
-    });
-    expect((await w("select count(*)::int from public.leistungsnachweise where schicht_id is null")) - vor).toBe(1);
+  // RETOURNÉ (M1.ba-02, 12.11, décision M1 sur le plan …pild) : le correctif est en prod,
+  // 20261111421930_s_chantier_ln_erfassen_einmal (S-CHANTIER-23) ; ce monde est monté SANS lui
+  // (beforeAll). L'it la pose dans une transaction ANNULÉE et affirme la même valeur qu'avant :
+  // ROUGE sans le fichier 421930, VERT avec. Vert d'après complet : ln-erfassen-einmal-pglite.
+  it("S-CHANTIER ln-03 : ln_erfassen rejoué avec le même p_request_id ne crée PAS un second LN (avec 421930, transaction annulée)", async () => {
+    await db.exec("begin");
+    try {
+      await spielen(db, "20261111421930_s_chantier_ln_erfassen_einmal.sql");
+      const vor = await w("select count(*)::int from public.leistungsnachweise where schicht_id is null");
+      await als(db, "lnb", async () => {
+        await q("select public.ln_erfassen('sakra'::public.ln_quelle, null, $1, 'rid-erf-2')", [o.MA1]);
+        await q("select public.ln_erfassen('sakra'::public.ln_quelle, null, $1, 'rid-erf-2')", [o.MA1]);
+      });
+      expect((await w("select count(*)::int from public.leistungsnachweise where schicht_id is null")) - vor).toBe(1);
+    } finally { await db.exec("rollback"); }
   });
 
   it("JUSTE : ln_pruefen (refus) rejoué avec le même p_request_id → 1 refus compté, « bereits_verarbeitet » ; sans id, le second → P0001", async () => {
