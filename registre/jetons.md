@@ -263,3 +263,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 23:00Z M2 : smart-ki, 1re infraction navigateur (dispoteam-modern-browser.test.js lancé 2 fois par vitest hors du lanceur-piège, déclaré par la fenêtre, banc local). Pas d'arrêt. Filtre officiel obligatoire.
 - 23:05Z M2.chef-uniques-a : REFUSIONS sur le 35 a5949920d9 : wocheArchivieren @e07f9f82cd, import mort @947a0d635f (App.jsx l.314), fzteam @2d0a29b227 (App.jsx l.669/3470/6036, roles.js l.269/570 ; remplace @5c040ea241). 22520/21440/1901 tenues. lohn-04 doit se refaire sur @2d0a29b227.
 - 23:10Z M2.chef-uniques-a : REFUSION LnDossier sur a5949920d9 : a/chef-uniques-lndossier36-1112 @4591027d83 (App.jsx l.14826 inchangée, 22520).
+- 23:30Z M2 : INTERDIT d'allumer verlauf:lohn_verdeckt avant que 431410 soit posée (l'anwenden de 431350 lève P0001 sur le corps CRLF d'event_log_partition_anlegen).

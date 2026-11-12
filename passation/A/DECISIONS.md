@@ -123,3 +123,8 @@
 - T38 + R16 + 431360 sont HORS du 36 : la restauration T25 casse dans les deux classes (chef-uniques, 22:07Z). Une fiche ira au propriétaire.
 - wocheArchivieren : une garde côté client suffit (le serveur 431150 dédoublonne déjà) ; 431370 est libéré.
 - 420700 Q6 v2 @a28315e2b9 : FK CASCADE accepté ; un nouveau OUI de chef-serveur-2 est attendu.
+
+## 23:30Z — L'express 431350 entre dans le 36
+- GO d'A.chef-train à 23:13Z (@2b993af9b4, 0 rouge). A.mig : pose sûre (CRLF sur event_log_partition_anlegen, aucune greffe sous AUS).
+- Décision M2 : pas de pose séparée. Il est AUS, donc sans effet pour les utilisateurs, et cela fait un geste de prod de moins. M2.chef-36 fusionne @2b993af9b4.
+- Allumage de verlauf:lohn_verdeckt INTERDIT avant 431410 (v2 de anwenden : fin de ligne lue sur le corps en place). Porteur : M2.s-sicht02.

@@ -59,3 +59,4 @@ Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, 
 - 21:43Z : M2.s-sicht02 (session_01CJuqpne1WeCxDjtwZvuRxj) créée, pour FAUTE-SICHT-02 (418650, AUS verlauf:antraege_wie_bildschirm), au 36.
 - 22:28Z : M2.chef-36 (session_01CJuqpnkBb6YGJCaM8C9uig) créée pour monter le train 36 en parallèle. Prompt : prompt-chef-36.txt dans le scratchpad de M2.
 - 22:53Z : M2.fautes-app ARCHIVÉE (LIBRE). Rendus : dumps-raus-36 @819d4bcba9 → M2.chef-36 ; noms-v3b @a6dc219df5 → train 37. Reste au propriétaire : la table v4 (nom de famille, famille, 2e graphie, 135 employés), les 29 journaux réseau de la racine, les fichiers protégés.
+- 23:31Z : M2.smart-q6 ARCHIVÉE (Q6 @6602f2f88d rendu à chef-36).
