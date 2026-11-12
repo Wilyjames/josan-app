@@ -8,9 +8,9 @@
 //    · abruf.rechnungBrutto                          ← saisi sur le LN, sinon la facture du Rechnungsausgang × (1 + MwSt)
 //    · abruf.validiert (E2, ba-14)                   ← la Rechnungs-Nr. est bestätigt et non abgelehnt dans state:rechnungzuordnung
 //    · heute (E2)                                    ← passé à projektTracker : une date de paiement future ne compte pas
-//    · register[]                                    ← les Nachträge de l'app « lv:<losId> », statuts ramenés au tableur :
-//        erfasst → entwurf · eingereicht → beantragt · genehmigt|abgerechnet → genehmigt · abgelehnt → abgelehnt
-//      (W3 posera la correspondance officielle ; d'ici là : celle de T51-TABLEUR-VERS-APP §A.1.)
+//    · register[]                                    ← les Nachträge de l'app « lv:<losId> », statuts ramenés au tableur par
+//      la correspondance DÉCLARÉE de W3 (trackerStatus.js, ba-15) : sa `wirkung` keine → entwurf, beantragt, genehmigt,
+//      abgelehnt ; un statut hors registre (storniert, inconnu) est ignoré. Menge genehmigt : `mengeGenehmigtVon` (E4).
 //  Les numéros de position sont comparés sans le point final (« 01.01.0010. » = « 01.01.0010 »).
 //  Une écriture : `lnFeldPatch` (Bemerkung, bezahlt am, Rechnung brutto d'un LN), par la porte aendern.
 // ============================================================
@@ -18,10 +18,11 @@ import { clean } from "../../lib/format.js";
 import { projektTracker } from "./tracker.js";
 import { trackerParameter as w6Parameter } from "./trackerEinstellungen.js";
 import { bestaetigteRechnungsNr } from "./lvLose.js";
+import { trackerStatus, mengeGenehmigtVon } from "./trackerStatus.js";
 
 const nrKey = (x) => clean(x).replace(/\.+$/, "");
 const gesetzt = (x) => x != null && x !== "" && Number.isFinite(+x);
-const STATUS_TABLEUR = { erfasst: "entwurf", eingereicht: "beantragt", genehmigt: "genehmigt", abgerechnet: "genehmigt", abgelehnt: "abgelehnt" };
+const WIRKUNG_TABLEUR = { keine: "entwurf", beantragt: "beantragt", genehmigt: "genehmigt", abgelehnt: "abgelehnt" };
 
 /** Les Parameter du Tracker sous la forme de tracker.js. */
 export function trackerParam(projekt) {
@@ -35,12 +36,13 @@ export function registerAusNachtraegen(nachtraege = [], projektId = null) {
   for (const n of nachtraege || []) {
     if (!n || (projektId && n.projektId && n.projektId !== projektId)) continue;
     const m = /^lv:(.+)$/.exec(clean(n.ref)); if (!m) continue;
-    const status = STATUS_TABLEUR[clean(n.status)]; if (!status) continue;
+    const t = trackerStatus(clean(n.status)); if (!t || t.zeigen === false) continue;
+    const status = WIRKUNG_TABLEUR[t.wirkung]; if (!status) continue;
     for (const p of n.positionen || []) {
       if (!p || !nrKey(p.nr)) continue;
-      // E4 : une Menge genehmigt absente se lit = Menge demandée (règle de l'app, lvLose.js) ; W3 refusera la décision sans quantité.
+      // E4 (trackerStatus.mengeGenehmigtVon) : clé absente = Menge demandée ; vide (null) = 0, comme la cellule vide du tableur.
       out.push({ losId: m[1], ntNr: clean(n.nr) || clean(n.id), nr: nrKey(p.nr), status, mengeBeantragt: +p.menge || 0,
-        mengeGenehmigt: gesetzt(p.mengeGenehmigt) ? +p.mengeGenehmigt : (+p.menge || 0) });
+        mengeGenehmigt: mengeGenehmigtVon(p) || 0 });
     }
   }
   return out;
