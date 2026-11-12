@@ -1348,7 +1348,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // (planung.writeWeek, bestaetigung.antwort) ; `rolle` reste l'étiquette du journal.
     if(session.role==="ma")setVerlaufAkteur({name:session.name||"",rolle:"mitarbeiter",drole:"mitarbeiter",maId:account?.mitarbeiter_id||(maByName(data?.stammdaten,session.name)||{}).id||""});/* R3.3 27.10.2026 Inhaber : la maId de la SESSION (erklaerungAbgeben), jamais celle d un appelant */
     else setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||dispoName(account?.email,dispoProfiles,null),
-      rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,email:account?.email||""});
+      rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,email:account?.email||"",maId:account?.mitarbeiter_id||""});   /* S2 client (M2 t1lt) : le compte de bureau porte sa fiche — même source que la session MA (account.mitarbeiter_id) */
   },[session,account,dispoProfiles,data?.stammdaten]);
   // ============================================================
   //  08.10.2026 · WORTLAUT 507 ② et 452 — LES DOCUMENTS NAISSENT DU PLAN,
