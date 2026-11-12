@@ -66,7 +66,7 @@ export function bauePushPayload(n) {
   return {
     titel: (n && n.titel) || "Josan Cockpit",
     text: (n && n.text) || "",
-    url: "/?notif=" + (n && n.id),
+    url: "/?notif=" + encodeURIComponent(String(n && n.id)),   // AUDIT-1111 komm N2 : « + & # » d'un id de Baustelle ne cassent plus le lien (miroir Edge : chef-serveur-2)
     id: n && n.id,
     prioritaet: (n && n.prioritaet) || "info",
     tag: "josan-" + (n && n.id),

@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../i18n.js";
 import { gruppenServer } from "../chat/gruppen.js";
 
-const wann = (iso) => { try { return new Date(iso).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }); } catch { return ""; } };
+const wann = (iso) => { try { const d = new Date(iso); return !iso || isNaN(d) ? "" : d.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }); } catch { return ""; } };
 
 export default function ProfilTeamNachweise({ server = gruppenServer, anfang }) {
   // anfang : undefined = lire le serveur ; un tableau ou null = état posé (bancs, rendu statique)
@@ -32,7 +32,7 @@ export default function ProfilTeamNachweise({ server = gruppenServer, anfang }) 
         : liste.map((n) => <div className="mx-mat mx-prof-u mx-prof-tn-z" key={n.nachricht_id}>
           <span className="mx-tx">
             <b>{n.text}</b>
-            <small className="mx-prof-sm">{[n.gruppe, tt("bestätigt am") + " " + wann(n.bestaetigt)].filter(Boolean).join(" · ")}</small>
+            <small className="mx-prof-sm">{[n.gruppe, wann(n.bestaetigt) && tt("bestätigt am") + " " + wann(n.bestaetigt)].filter(Boolean).join(" · ")}</small>
           </span>
           <span className="mx-mst g">{"✓ " + tt("bestätigt")}</span>
         </div>)}
