@@ -10,7 +10,9 @@ import { analyse, APP_DATEI } from "./_analyse.js";
 
 const MODUL = "src/modules/stammdaten/StammdatenSchirm.jsx";
 const FIX = new URL("./fixtures/stammdaten-e1.json", import.meta.url);
-const a = analyse("Stammdaten", MODUL);
+// Décision A (12.11 09:54Z) : rechtUmschalten et rechteStandard restent dans App.jsx l.18485–18493 (le drehbuch les cite).
+const ERSATZ = [{ aufruf: "  const {rechtUmschalten,rechteStandard}=rechteGesten(", von: 18485, bis: 18493 }];
+const a = analyse("Stammdaten", MODUL, ERSATZ);
 if (process.env.T36_FIXTURE === "schreiben") writeFileSync(FIX, JSON.stringify({ sha: a.sha, zeilen: a.text.split("\n").length, aufloesung: a.aufloesung }, null, 1) + "\n");
 const soll = JSON.parse(readFileSync(FIX, "utf8"));
 

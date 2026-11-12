@@ -6930,7 +6930,7 @@ const VU_KANDIDATEN=10;
 //  au fond) ; App.jsx la LIT et la ré-exporte, pour que les appelants du
 //  legacy n'aient rien à changer.
 // ============================================================
-export { ISTZEIT_PFLICHT_AB }; export { MA, Stammdaten }; export { BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug }; /* eslint-disable-line react-refresh/only-export-components -- T36 : lues par modules/stammdaten/StammdatenSchirm.jsx */   // r35 : les deux écrans se rendent dans les bancs (viewAsMa = MA-Sitzung, Q4 Import) — déclarations intactes (^function …, bancs de source)
+export { ISTZEIT_PFLICHT_AB }; export { MA, Stammdaten }; export { rechteGesten, BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug }; /* eslint-disable-line react-refresh/only-export-components -- T36 : lues par modules/stammdaten/StammdatenSchirm.jsx */   // r35 : les deux écrans se rendent dans les bancs (viewAsMa = MA-Sitzung, Q4 Import) — déclarations intactes (^function …, bancs de source)
 function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,mutiereStammdaten,setIst,setAnwesen,setPsaq,setQualis,setMsgs,setWaState,waState,
   // W5 (30.09.2026, clause 241 ②) — ce que la fusion n'a pas tranché.
   planKonflikte,setPlanKonflikte,oeffneZiel=null,
@@ -18260,7 +18260,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
       </Sec>}
   </div>);
 }
-// T36 (12.11.2026) : Stammdaten vit dans ../modules/stammdaten/StammdatenSchirm.jsx — lignes 18264–19498 vides pour garder la numérotation.
+// T36 (12.11.2026) : Stammdaten vit dans ../modules/stammdaten/StammdatenSchirm.jsx — lignes 18264–19498 vides pour garder la numérotation, sauf 18484–18494 (rechtUmschalten et rechteStandard restent ici, décision A).
 
 
 
@@ -18481,17 +18481,17 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
 
 
 
-
-
-
-
-
-
-
-
-
-
-
+function rechteGesten({sd,schreibRechte,rechteSetzen,setStammdaten,toast,rechteSpur}){   // T36 (décision A, 12.11 09:54Z) : rechtUmschalten et rechteStandard RESTENT dans App.jsx, texte et lignes inchangés (le drehbuch les cite) ; StammdatenSchirm.jsx les reçoit par cette fabrique, avec ses six valeurs
+  const rechtUmschalten=(bereich,rolle,an)=>{
+    const jetzt=schreibRollen(bereich,schreibRechte);
+    rechteSetzen(bereich,an?[...jetzt,rolle]:jetzt.filter(r=>r!==rolle));};
+  const rechteStandard=(bereich)=>{
+    const rest={...(sd.schreibrechte||{})};
+    const vorher=schreibRollen(bereich,schreibRechte).join(", ");
+    delete rest[bereich];if(rechteGeladen()){const std=standardRollen("schreiben."+bereich)||[];schreibListeSetzen(supabase,bereich,schreibRollen(bereich,null),std).then(()=>rechteSpur(bereich,vorher,std.join(", "))).catch(e=>toast(tt(e&&e.message)||tt("Nicht möglich"),"err"));return;}   // W4 · 27.10.2026 : « Standard » = la règle du code, posée par `rechte_setzen`
+    setStammdaten({...sd,schreibrechte:rest});
+    rechteSpur(bereich,vorher,schreibRollen(bereich,null).join(", "));};
+  return {rechtUmschalten,rechteStandard};}
 
 
 

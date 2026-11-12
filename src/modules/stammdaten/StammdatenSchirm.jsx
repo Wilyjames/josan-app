@@ -64,7 +64,7 @@ import { usePasstPlatzhalter } from "../../lib/feldPassung.js";
 import { useVerwaltung } from "../verwaltung/hooks.js";
 import { vertragsAnspruch } from "../../lib/vertrag.js";
 import { zahlUrteil, zahlWert } from "../../lib/eingabeUrteil.js";
-import { BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug } from "../../legacy/App.jsx";   // T36 : déclarations restées dans App.jsx (exportées sur leur ligne) — import en cycle, lues seulement au rendu
+import { BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug, rechteGesten } from "../../legacy/App.jsx";   // T36 : déclarations restées dans App.jsx (exportées sur leur ligne) — import en cycle, lues seulement au rendu
 const {useEffect,useMemo,useState}=React;
 
 export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,onZiel=null,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,mitarbeiterUmbenennen}){
@@ -289,15 +289,15 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     const vorher=schreibRollen(bereich,schreibRechte).join(", ");
     if(rechteGeladen()){const neu=liste.includes("master")?liste:["master",...liste];schreibListeSetzen(supabase,bereich,schreibRollen(bereich,null),neu).then(()=>rechteSpur(bereich,vorher,neu.join(", "))).catch(e=>toast(tt(e&&e.message)||tt("Nicht möglich"),"err"));return;}   // W4 · 27.10.2026 : la table role_permissions est la vérité — `rechte_setzen` (RPC), plus les Stammdaten
     setStammdaten({...sd,schreibrechte:{...(sd.schreibrechte||{}),[bereich]:liste}});rechteSpur(bereich,vorher,schreibRollen(bereich,{[bereich]:liste}).join(", "));};
-  const rechtUmschalten=(bereich,rolle,an)=>{
-    const jetzt=schreibRollen(bereich,schreibRechte);
-    rechteSetzen(bereich,an?[...jetzt,rolle]:jetzt.filter(r=>r!==rolle));};
-  const rechteStandard=(bereich)=>{
-    const rest={...(sd.schreibrechte||{})};
-    const vorher=schreibRollen(bereich,schreibRechte).join(", ");
-    delete rest[bereich];if(rechteGeladen()){const std=standardRollen("schreiben."+bereich)||[];schreibListeSetzen(supabase,bereich,schreibRollen(bereich,null),std).then(()=>rechteSpur(bereich,vorher,std.join(", "))).catch(e=>toast(tt(e&&e.message)||tt("Nicht möglich"),"err"));return;}   // W4 · 27.10.2026 : « Standard » = la règle du code, posée par `rechte_setzen`
-    setStammdaten({...sd,schreibrechte:rest});
-    rechteSpur(bereich,vorher,schreibRollen(bereich,null).join(", "));};
+  const {rechtUmschalten,rechteStandard}=rechteGesten({sd,schreibRechte,rechteSetzen,setStammdaten,toast,rechteSpur});   // T36 (décision A) : les deux gestes restent dans App.jsx l.18485–18493 (le drehbuch les cite) — même texte, mêmes valeurs
+
+
+
+
+
+
+
+
   // n°226 : la Pausenregel décide des NETTO-Stunden de toute la paie — même
   // trace que LohnSaetze (n°134) : sujet dans `ref`, a===b muet, jamais bloquant.
   // 03.09.2026 (14 h) — TOUS les codes émis ici passent au SOULIGNÉ ASCII

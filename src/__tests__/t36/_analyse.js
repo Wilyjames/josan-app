@@ -21,10 +21,23 @@ export function wo(name, modul) {
   throw new Error(`${name} : déclaré nulle part`);
 }
 
-/** { datei, text, sha, aufloesung } — aufloesung : nom libre → "fichier#export" (ou "global"). */
-export function analyse(name, modul) {
+/** { datei, text, sha, aufloesung } — aufloesung : nom libre → "fichier#export" (ou "global").
+ *  `ersatz` : des lignes RESTÉES dans App.jsx par décision (T36 : rechtUmschalten/rechteStandard, le drehbuch les
+ *  cite). Le module les reçoit par UNE ligne d'appel ; l'analyse remet les lignes d'App.jsx (lues par leur NUMÉRO)
+ *  à la place de cette ligne : le texte remonté doit être celui d'avant, octet pour octet. */
+export function analyse(name, modul, ersatz = []) {
   const datei = wo(name, modul);
-  const src = readFileSync(datei, "utf8");
+  let src = readFileSync(datei, "utf8");
+  if (datei !== APP_DATEI) {
+    const app = readFileSync(APP_DATEI, "utf8").split("\n");
+    for (const e of ersatz) {
+      const zeilen = src.split("\n");
+      const i = zeilen.findIndex((l) => l.startsWith(e.aufruf));
+      if (i < 0) throw new Error(`ersatz : ligne d'appel « ${e.aufruf} » absente de ${rel(datei)}`);
+      zeilen.splice(i, e.bis - e.von + 1, ...app.slice(e.von - 1, e.bis));   // la ligne d’appel et ses lignes vides : même numérotation que le texte d’avant
+      src = zeilen.join("\n");
+    }
+  }
   const ast = parse(src, { sourceType: "module", plugins: ["jsx"] });
   let fn = null; const importe = {}; const reactDestr = new Set();
   traverse(ast, {
