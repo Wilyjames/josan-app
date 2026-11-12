@@ -27,3 +27,6 @@
 - Tausch : les cartes MaFuerDich sont branchées sur la route qui marche ; la route orpheline reste en place, non appelée, avec une fiche « à archiver ».
 - sceaux-morts ② : seule la fenêtre sceaux de M2 rejoue ce BEWEIS.
 - komm:antraege_ansicht (12.11 09:00Z) : les 8 profils sans « antr » gardent la lecture de LEURS PROPRES Anträge ; adaptation par M2 avant l'EIN.
+- LOGO (12.11 09:00–09:10Z, propriétaire) : icône = train du logo de la firme, blanc sur bleu Josan, 90 % de l'icône, comme WhatsApp/Facebook ; jamais de fond blanc. Doit être visible PARTOUT : web/PWA (fait), exe Windows et APK (sur le PC du bureau, desktop/LOGO-1112-AUF-DEM-PC.md).
+- Numéros T48 = 418470, T49 = 418500 (NUMEROS.md fait foi).
+- Les 5 rendus M2 429900/429940/429941/429950/429960 vont au 35 (A.chef-train), sous AUS.

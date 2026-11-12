@@ -1,7 +1,7 @@
-# ÉTAT D'A — 2026-11-12T08:16Z (photo tenue toutes les 30 min)
+# ÉTAT D'A — 2026-11-12T09:22Z (photo tenue toutes les 30 min)
 
 ## Prod
-- coord/train-ecrans-5 @ed6b4c7ad0 (33b = 33a + BA06-B2 ①), bundle index-_OnAG91x, déployé 08:05Z, 3 URL OK, journaux propres. (33a @bcf6e6d236 index-CafIKff6 à 07:20Z.)
+- coord/train-ecrans-5 @41e9dfc9f7 (09:10Z) = 33b + 3 commits LOGO (public/ et desktop/ seulement, 0 ligne de src/), bundle index-_OnAG91x inchangé, 3 URL OK, journaux propres. Avant : 33b @ed6b4c7ad0 (BA06-B2 ①) déployé 08:05Z ; logo v1 @bc5303fb60 (10:00 locale) puis v2 @0ff68935e1. (33a @bcf6e6d236 index-CafIKff6 à 07:20Z.)
 - La 33a contient la garde navigateur @6dfaaf9adb.
 - Toutes les migrations du train 33 et de la 33a sont posées en prod (dernières : 429600, 429305, 429310). Sondes 39/39 + a7 OK.
 - Interrupteurs allumés aujourd'hui : material.ma_nicht_erhalten = "ein" (07:25Z, staging + prod, 15 min sans erreur).
@@ -43,3 +43,15 @@
 
 ## Rappels programmés dans la session d'A (ils disparaissent avec elle)
 - Une photo de passation toutes les 30 min (mise à jour de ce fichier).
+
+## Nouveautés 09:22Z
+- LOGO (hotfix propriétaire) : nouvelle icône = le train du logo Josan-Bahnbetrieb en BLANC sur dégradé bleu (#3A9BF0 → #0B4FA8), qui remplit 90 % de l'icône (variante « A 90 % » choisie par le propriétaire ; la v1 or sur nuit a été REFUSÉE : « trop nul », train trop petit). Fichiers : public/icon-192/512/180/maskable-512, favicon.png/.svg, badge-96.png (sw.js l.287 badge → /badge-96.png : fin du carré blanc Android), icon-monochrome-512.png (manifeste purpose monochrome). Sources de rendu : scratchpad A logo2/ (train-masque.png extrait de docs/handbuch/installation/logo-farbe.png, v2.cjs). Test-garde : agenten-axe-r24-a3 ⑮ (chaque fichier du noyau < 200 Ko) → images quantifiées 256 couleurs.
+- LOGO, reste à faire SUR LE PC DU BUREAU (clé TWA + csc.exe là-bas seulement) : desktop/LOGO-1112-AUF-DEM-PC.md. (1) bauen.ps1 SANS -IconNeu → JosanCockpit-Setup.exe 1.0.1 (VERSION déjà montée, ico/kachel déjà refaits) ; (2) twa-manifest.json : monochromeIconUrl, bubblewrap update (versionCode 3), build-twa-gradle.sh, puis bauen.ps1 -AndroidVersion 3. Ensuite commit + déploiement par le coordinateur. NE PAS compiler l'exe ailleurs que sous Windows : il se remplace tout seul sur chaque PC.
+- Relance des fenêtres (ordre propriétaire 09:10Z) : zero (en fait vivante), chef-uniques, t23 relancées ; M1/M2/M3 priés de relancer les leurs (M3 : 0 interrompue, 5 vivantes).
+- Numéros : NUMEROS.md fait foi — T48 = 418470, T49 = 418500 (mon message contraire de 09:05Z annulé). M1 renomme/pousse, A.mig rejoue et donne les md5.
+- 5 rendus M2 (429900, 429940, 429941, 429950, 429960) : tous OUI d'A.mig, prouvés avec le 34 (@fe0fd77ef4) ; A.chef-train les met en TÊTE DU 35. 429960 reste AUS tant que App.jsx:2433 (succès optimiste lohn) n'est pas corrigé.
+- Zéro rouge : 7 délais → ZEITBAENKE, r1-nachzug (schreibRollen hors boucle), dokumente-je-tuer : porteur A.chef-lib, train 35.
+- T37-bis : fenêtre A.t37b (session_016ocQJcNQr9cCZ5oEYpWC82), extension 402180, les 3 correctifs avant EIN.
+- H-MAT-VERLUST : ENTRE au 34 (dernière des 28, FILE-34 @8676306d48), pas d'express.
+- H-CSS-POSTFACH rendu @bb1434959b (M3) + W9a sombre @fee73911f7 : demandé à A.chef-train « DANS 34 » ou « EXPRESS 34b ».
+- Fichiers fenetres/ : 19/19 au gabarit (7 sections).
