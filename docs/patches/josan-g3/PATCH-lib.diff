@@ -1,0 +1,171 @@
+diff --git a/src/lib/assistent/auftragAusSatz.js b/src/lib/assistent/auftragAusSatz.js
+index 51859b154b..b781fd14a3 100644
+--- a/src/lib/assistent/auftragAusSatz.js
++++ b/src/lib/assistent/auftragAusSatz.js
+@@ -52,13 +52,13 @@ export function tuerNamen(tueren) {
+  *  @param opt.jetzt
+  *  @returns `null`, ou `{ auftrag, fehlt, titel, lesart }`
+  */
+-export function auftragAusSatz(text, { erkannt = false, tueren = null, woerter = null, jetzt = null } = {}) {
++export function auftragAusSatz(text, { erkannt = false, tueren = null, woerter = null, jetzt = null, zusatz = null } = {}) {   // G3 : `zusatz` (ex. ["antrag"]) passé à lesen et zuAuftrag ; absent = comme avant
+   if (erkannt) return null;
+   const t = String(text || "").trim();
+   if (!t) return null;
+-  const lesart = lesen(t, { woerter: woerter || undefined, jetzt: jetzt ? new Date(jetzt) : undefined });
++  const lesart = lesen(t, { woerter: woerter || undefined, jetzt: jetzt ? new Date(jetzt) : undefined, ...(zusatz ? { zusatz } : {}) });
+   if (!lesart || !lesart.verb) return null;
+-  const r = zuAuftrag(lesart, { tueren: tuerNamen(tueren) });
++  const r = zuAuftrag(lesart, { tueren: tuerNamen(tueren), ...(zusatz ? { zusatz } : {}) });
+   if (!r.auftrag && !r.titel) return null;
+   return { auftrag: r.auftrag, fehlt: r.fehlt || [], titel: r.auftrag ? r.auftrag.titel : r.titel, lesart };
+ }
+diff --git a/src/lib/assistent/auftragKatalog.js b/src/lib/assistent/auftragKatalog.js
+index 2e307f73b1..b4dc997b57 100644
+--- a/src/lib/assistent/auftragKatalog.js
++++ b/src/lib/assistent/auftragKatalog.js
+@@ -220,7 +220,7 @@ function zielVon(l) {
+     //  das zeigt » : le plan ne montre ni l'un ni l'autre. La grammaire lit ces
+     //  deux objets ; ils ont leur écran (le profil sans la vue reçoit le refus
+     //  de `go`, pas le plan à la place).
+-    tankbeleg: "fuel", urlaub: "abwesenheiten",
++    tankbeleg: "fuel", urlaub: "abwesenheiten", krank: "abwesenheiten",   // G3 : « krank » n'est lu que sous zusatz ["antrag"]
+   };
+   return nach[l.objekt] || "plan";
+ }
+@@ -250,7 +250,7 @@ export function zuAuftrag(lesart, opt = {}) {
+   //  VERBE et son OBJET ; ce qui lui manque se dit ensuite, champ par champ.
+   //  (Un seul ordre du catalogue porte un `braucht`, et son verbe n'est partagé
+   //  avec aucun autre : la reconnaissance ne devient donc pas ambiguë.)
+-  const treffer = ORDNUNG.find((o) => o.verben.includes(l.verb)
++  const treffer = [...ORDNUNG, ...ZUSATZ_ORDNUNG.filter((o) => (opt.zusatz || []).includes(o.zusatz))].find((o) => o.verben.includes(l.verb)   // G3 : les ordres ajoutés seulement sur demande
+     && (!o.objekte || o.objekte.includes(l.objekt)));
+   if (!treffer) return { auftrag: null, fehlt: ["auftrag"] };
+ 
+@@ -285,3 +285,36 @@ export const auftragTitel = (id) => {
+   const o = ORDNUNG.find((x) => x.id === txt(id));
+   return o ? o.titel : null;
+ };
++
++// ============================================================
++//  G3 · 12.11.2026 — DEUX DEMANDES DU MITARBEITER DE PLUS, SUR DEMANDE SEULEMENT.
++//  Même forme que `urlaub-beantragen` (niveau « zeigen », porte `gehZu` vers le
++//  formulaire de la maison ; la personne envoie elle-même). Elles ne sont lues
++//  que si l'appelant le demande (`zuAuftrag(l, { zusatz: ["antrag"] })`, avec
++//  `lesen(t, { zusatz: ["antrag"] })`) : sans cela, le catalogue est celui d'hier
++//  et `AUFTRAG_IDS` ne change pas. L'hôte le demande derrière `josan.antrag_arten`.
++// ============================================================
++export const ZUSATZ_ORDNUNG = Object.freeze([
++  {
++    id: "krank-melden", zusatz: "antrag",
++    verben: ["melde", "krank"],
++    objekte: ["krank"],
++    stufe: STUFE.ZEIGEN,
++    titel: "Krankmeldung senden",
++    schritte: () => [
++      S(TUER.GEH_ZU, { tab: "antr", modal: "krank" },
++        "Die Krankmeldung öffnen; abgeschickt wird erst dort, mit deinem Ja"),
++    ],
++  },
++  {
++    id: "material-anfragen", zusatz: "antrag",
++    verben: ["brauche"],
++    objekte: ["material"],
++    stufe: STUFE.ZEIGEN,
++    titel: "Material anfragen",
++    schritte: () => [
++      S(TUER.GEH_ZU, { tab: "antr", modal: "sonstige" },
++        "Einen Sonstigen Antrag für Material öffnen; abgeschickt wird erst dort, mit deinem Ja"),
++    ],
++  },
++]);
+diff --git a/src/lib/assistent/grammatik.js b/src/lib/assistent/grammatik.js
+index ebbdb1fe73..b4b2699fdd 100644
+--- a/src/lib/assistent/grammatik.js
++++ b/src/lib/assistent/grammatik.js
+@@ -416,10 +416,10 @@ function alleAusTabelle(tabelle, n, sprache) {
+ 
+ /** L'objet de la phrase quand elle en porte plusieurs : le plus précis gagne
+  *  (`OBJEKT_RANG`). Les autres restent lisibles dans `objekte`. */
+-function objektAus(n, sprache) {
+-  const alle = alleAusTabelle(OBJEKTE, n, sprache);
++function objektAus(n, sprache, z = null) {   // G3 : `z` = tables avec un ajout (zusatzTabellen), sinon les tables d'hier
++  const alle = alleAusTabelle(z ? z.objekte : OBJEKTE, n, sprache);
+   if (!alle.length) return { beste: null, alle };
+-  const rang = (id) => { const i = OBJEKT_RANG.indexOf(id); return i < 0 ? OBJEKT_RANG.length : i; };
++  const R = z ? z.rang : OBJEKT_RANG; const rang = (id) => { const i = R.indexOf(id); return i < 0 ? R.length : i; };
+   const beste = [...alle].sort((a, b) => rang(a.id) - rang(b.id))[0];
+   return { beste, alle };
+ }
+@@ -479,7 +479,7 @@ export function lesen(text, optionen = {}) {
+     return wert;
+   };
+ 
+-  const o = roh ? objektAus(n, sprache) : { beste: null, alle: [] };
++  const z = zusatzTabellen(optionen.zusatz); const o = roh ? objektAus(n, sprache, z) : { beste: null, alle: [] };   // G3 : sans `zusatz`, z = null et rien ne change
+   // 07.10.2026 — DEUX RÈGLES DE LECTURE DU VERBE, mesurées sur « Je pose un
+   // congé » et « Cere concediu » :
+   //  ① un mot déjà lu comme OBJET n'est pas aussi un verbe — la racine
+@@ -490,7 +490,7 @@ export function lesen(text, optionen = {}) {
+   //    de la demande, pas la racine roumaine « ce » de la question.
+   //  Hors de ces deux cas, l'ordre de la table décide comme avant.
+   const objektWort = new Map(o.alle.map((x) => [x.text, x.id]));
+-  const verbKandidaten = roh ? alleAusTabelle(VERBEN, n, sprache)
++  const verbKandidaten = roh ? alleAusTabelle(z ? z.verben : VERBEN, n, sprache)
+     .filter((x) => !objektWort.has(x.text) || objektWort.get(x.text) === x.id) : [];
+   const v = verbKandidaten.length
+     ? verbKandidaten.filter((x) => x.text === verbKandidaten[0].text)
+@@ -610,3 +610,54 @@ export function zuFrage(lesart) {
+   if (!l.objekt) fehlt.push("objekt");
+   return { familie: null, fehlt };
+ }
++
++// ============================================================
++//  G3 · 12.11.2026 — LES MOTS DE LA DEMANDE DU MITARBEITER : KRANK ET MATERIAL.
++//  (plan M2.smart-f4, GO M2 14:36Z ; interrupteur `josan.antrag_arten`, lu par l'hôte.)
++//
++//  Les tables d'hier ne changent PAS. Un ajout nommé ne vaut que si l'appelant le
++//  demande : `lesen(text, { zusatz: ["antrag"] })`. Sans `zusatz`, `lesen` lit
++//  exactement comme avant (mêmes verbes, mêmes objets, même rang).
++//  Les verbes ajoutés vont EN FIN de table : ceux d'avant gardent leur priorité
++//  (« Ich melde mich krank » : verbe `melde`, objet `krank`).
++// ============================================================
++export const ZUSATZ = Object.freeze({
++  antrag: Object.freeze({
++    verben: {
++      krank: { de: ["krank", "krankmeld", "krankschreib"], fr: ["malade"], en: ["sick", "ill"], tr: ["hasta"], pl: ["chory", "chora"], ro: ["bolnav"] },
++      brauche: { de: ["brauche", "brauchst", "benotige"], fr: ["besoin"], en: ["need"], tr: ["lazim", "ihtiyac"], pl: ["potrzeb"], ro: ["nevoie"] },
++    },
++    objekte: {
++      krank: { de: ["krank", "krankmeld", "krankschreib"], fr: ["malade"], en: ["sick", "ill"], tr: ["hasta"], pl: ["chory", "chora"], ro: ["bolnav"] },
++    },
++    //  Des racines de plus pour un objet qui existe : ce que le MA demande.
++    worte: {
++      material: { de: ["handschuh", "arbeitskleidung", "arbeitshose", "sicherheitsschuh", "warnweste", "helm", "werkzeug"], fr: ["gants", "outil"], en: ["gloves", "tool"] },
++    },
++    rangNach: { krank: "urlaub" },
++  }),
++});
++
++/** Les tables avec les ajouts nommés, ou `null` (= les tables d'hier). */
++function zusatzTabellen(namen) {
++  const liste = (Array.isArray(namen) ? namen : []).filter((x) => ZUSATZ[x]);
++  if (!liste.length) return null;
++  const verben = { ...VERBEN }; const objekte = { ...OBJEKTE }; const rang = [...OBJEKT_RANG];
++  for (const name of liste) {
++    const z = ZUSATZ[name];
++    for (const [id, e] of Object.entries(z.verben || {})) if (!verben[id]) verben[id] = e;
++    for (const [id, e] of Object.entries(z.objekte || {})) if (!objekte[id]) objekte[id] = e;
++    for (const [id, e] of Object.entries(z.worte || {})) {
++      if (!objekte[id]) continue;
++      const neu = { ...objekte[id] };
++      for (const [s, w] of Object.entries(e)) neu[s] = [...(neu[s] || []), ...w];
++      objekte[id] = neu;
++    }
++    for (const [id, nach] of Object.entries(z.rangNach || {})) {
++      if (rang.includes(id)) continue;
++      const i = rang.indexOf(nach);
++      rang.splice(i < 0 ? rang.length : i + 1, 0, id);
++    }
++  }
++  return { verben, objekte, rang };
++}

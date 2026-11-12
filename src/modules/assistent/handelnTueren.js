@@ -31,7 +31,7 @@ import { schalterAn } from "../../data/backendFlag.js";
 import { hatRecht } from "../../lib/rechte.js";
 import { arbzgZelle } from "./arbzgZelle.js";
 import { JOSAN_SCHALTER, josanSchalterAn } from "./josanSchalter.js";
-import { handelnAn } from "./handeln.js";
+import { handelnAn, antragArtenAn } from "./handeln.js";
 
 const fn = (x) => typeof x === "function";
 const wert = (x, d = null) => (fn(x) ? x() : x === undefined ? d : x);
@@ -91,8 +91,22 @@ export function antragTuer(ctx = {}, karte = null) {
   return {
     antragVorbereiten: async (args = {}) => {
       if (wert(ctx.nurLesen, false)) { const e = new Error("Nur lesen: hier wird kein Antrag gestellt."); e.code = "nur_lesen"; throw e; }
-      ctx.oeffne((args && args.art) || "urlaub");
-      return { ok: true, geoeffnet: "urlaub", zeit: (args && args.zeit) || null };
+      const art = antragTuerArt(args, karte); if (!art) { const e = new Error("Dieses Formular kenne ich nicht."); e.code = "antrag_art_unbekannt"; throw e; }   // G3
+      ctx.oeffne(art); return { ok: true, geoeffnet: antragArtenAn(karte) ? art : "urlaub", zeit: (args && args.zeit) || null };   // G3 : AUS josan.antrag_arten → au bit près comme avant
     },
   };
+}
+
+// ============================================================
+//  G3 · 12.11.2026 — la porte ouvre le formulaire NOMMÉ (liste fermée).
+//  AUS `josan.antrag_arten` : ce qu'elle faisait avant G3 (`args.art || "urlaub"`
+//  passé à l'hôte, `geoeffnet: "urlaub"` rendu).
+//  EIN : urlaub, krank, sonstige ; tout autre nom est refusé (rien n'est ouvert).
+// ============================================================
+export const ANTRAG_TUER_ARTEN = Object.freeze(["urlaub", "krank", "sonstige"]);
+
+export function antragTuerArt(args = {}, karte = null) {
+  if (!antragArtenAn(karte)) return (args && args.art) || "urlaub";
+  const a = String((args && args.art) || "urlaub").trim();
+  return ANTRAG_TUER_ARTEN.includes(a) ? a : null;
 }
