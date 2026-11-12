@@ -232,7 +232,7 @@ export function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
     <div data-anker="statistiker-periode" className="st-period">
       <div className="seg">
         {PERIODEN.map((p) => (
-          <button key={p} className={periode === p ? "on" : ""} onClick={() => setPeriode(p)}>
+          <button key={p} className={periode === p ? "on" : ""} onClick={() => setPeriode(p)} style={{ minWidth: "var(--mx-ziel, 44px)" }}>{/* c-stat 09 : un onglet = une commande, 44 px de large aussi (« Tag » faisait 27 px au téléphone) */}
             {tt(periodeLabel(p))}
           </button>
         ))}
@@ -263,8 +263,8 @@ const SEAU_WORT = {
 // Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
 export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy, befund = null, ablegen = true }) {   // B.r33 (08.11.2026, R3.3) : exporté pour le Lohn-Monat (LohnkostenAblage.jsx) ; `ablegen` faux = pas de dépôt avant le geste — la Statistik garde son défaut (vrai)
   const lohnZaehlt = useLohnPforte(data);   // LAUF 4 · R2 : la porte de la paie (nur bestätigt)
-  const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
-    const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) });   // LAUF 4 · R2 : l'Ist par le Zeitbefund, comme la paie
+  const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const geld = useMemo(() => buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) }), [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data]); const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht · LAUF 4 · R2 : l'Ist par le Zeitbefund, comme la paie
+    // c-stat 01 (11.11.2026) : `buildGeld` a SON `useMemo` (ligne du dessus) — il ne lit ni la période, ni le tri, ni les Kosten ; un clic de tri ou « Monat → Jahr » ne le rejoue plus (mesuré, 19 008 Einsätze : 3,4 s contre 25–90 ms pour la rentabilité d'une période).
     // 26.10.2026 — LES BESONDERE FAHRTEN NE SE COMPTENT PLUS DEUX FOIS. `kostenAusKraftstoff` (sammler.js) range déjà toute
     // Anfrage genehmigt, Besondere Fahrt comprise, en position pauschale — avec son Vorschuss et sa correction par Beleg.
     // Les rajouter ici depuis `ksAnfragen` doublait le même euro (mesuré sur la démo : 108 €). Le paramètre de la logique reste.
@@ -334,7 +334,7 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
     // && lohnWerte.every((v) => !(+v > 0))
     // && (res && res.zeilen ? res.zeilen.length : 0) > 0;
     return { geld, res, lohnDatenFehlen };
-  }, [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy]);
+  }, [geld, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, st.fahrzeugPlan, ksAnfragen, periode, anker, sortBy]);
 
   // ============================================================
   //  LE TRANSPORT QUI MANQUAIT (voir l'en-tete de ../lohnkosten.js).
@@ -1491,7 +1491,7 @@ function sortLabel(f) {
 // ============================================================
 //  3) KOSTENMODELL — Kosten propres (flexible) + remontées (lecture)
 // ============================================================
-function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = null }) {
+export function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = null }) {   // c-stat 05 : exporté pour son banc (double tap)
   const leer = { id: null, kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag", aufteilung: [], von: "", bis: "" };
   const [form, setForm] = useState(leer);
   // 04.09.2026 — le droit d'écrire se DEMANDE (roles.js:755, domaine « kosten »).
@@ -1511,28 +1511,34 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
   const ruf = () => (rufRef.current = rufRef.current
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
+  // c-stat 05 (11.11.2026, P038-4) : un envoi à la fois. Le second tap pendant l'envoi (ou pendant la boîte du motif)
+  // ne fait rien : la donnée était déjà protégée (D-IDEM), mais « Kosten erfasst » se disait deux fois. Rouvert à la fin, réussi ou refusé.
+  const laeuftRef = useRef(false);
   const speichern = async () => {
+    if (laeuftRef.current) return;
     const fehler = eigeneKostenFehler(kostenFormWerte(form));
     if (fehler) { toast && toast(tt(fehler), "err"); return; }   // mod-statistik 23 : un refus se peint en refus (n°437)
-    // ✏ CORRECTION D'UN MONTANT DÉJÀ ENREGISTRÉ — la règle de la maison :
-    // une décision qu'on révise porte son motif, et le motif entre au Verlauf.
-    let grund = null;
-    if (form.id) {
-      const a = await frage({
-        titel: tt("Grund der Korrektur? (Pflicht)"),
-        text: tt("Der Betrag ist bereits in der Rentabilität. Die Korrektur bleibt im Verlauf sichtbar."),
-        eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Korrigieren"),
-      });
-      if (!a || !a.ok) return;
-      grund = a.text;
-    }
+    laeuftRef.current = true;
     try {
+      // ✏ CORRECTION D'UN MONTANT DÉJÀ ENREGISTRÉ — la règle de la maison :
+      // une décision qu'on révise porte son motif, et le motif entre au Verlauf.
+      let grund = null;
+      if (form.id) {
+        const a = await frage({
+          titel: tt("Grund der Korrektur? (Pflicht)"),
+          text: tt("Der Betrag ist bereits in der Rentabilität. Die Korrektur bleibt im Verlauf sichtbar."),
+          eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Korrigieren"),
+        });
+        if (!a || !a.ok) return;
+        grund = a.text;
+      }
       await st.eigeneKostenSpeichern({ ...kostenFormWerte(form),
         akteur: akteurName(drole), drole, grund, clientRequestId: ruf() });
       rufRef.current = null;
       setForm(leer);
       toast && toast(form.id ? tt("Kosten korrigiert") : tt("Kosten erfasst"));
     } catch (e) { toast && toast(String(e.message || e), "err"); }
+    finally { laeuftRef.current = false; }
   };
   /** ✏ — la porte SAVAIT modifier (repository, champ `id`) ; il manquait ce
    *  bouton. Sans lui, corriger 1 150,00 € frappé pour 1 150,50 € imposait de
@@ -1737,7 +1743,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
           <div className="kf-liste">
             {st.eigeneKosten.map((k) => (
               <div key={k.id} className="kf-item blau" data-such-key={"eigene:" + k.id}>
-                <div className="kf-item-h"><b className="kf-item-t">💶 {kostenPositionLabel(k)}</b>
+                <div className="kf-item-h"><b className="kf-item-t" style={{ overflowWrap: "anywhere" }}>💶 {kostenPositionLabel(k)}</b>
                   <span className="kf-chip blau">{k.satzModus === "satz"
                     ? `${eur(k.satz)} / ${k.einheit === "einsatz" ? tt("Einsatz") : tt("Einsatztag")}`
                     : eur(k.betrag)}</span></div>
@@ -1854,7 +1860,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
           <div className="kf-liste">
             {[...st.verwaltungKosten, ...(st.fuhrparkKosten || [])].map((k) => (
               <div key={k.id} className="kf-item">
-                <div className="kf-item-h"><b className="kf-item-t">💶 {kostenPositionLabel(k)}</b>
+                <div className="kf-item-h"><b className="kf-item-t" style={{ overflowWrap: "anywhere" }}>💶 {kostenPositionLabel(k)}</b>
                   <span className="kf-chip grau">{eur(k.betrag)}</span></div>
                 <div className="kf-item-z">
                   <span>{kostenKategorieLabel(k.kategorie)}</span>
