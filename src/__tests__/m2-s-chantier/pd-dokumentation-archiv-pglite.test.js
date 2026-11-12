@@ -136,9 +136,11 @@ describe("pd-03 · la lignée d'une pièce cachée : deux « Version 1 », deux 
     expect(r.spiegel).toBe(1);
     expect(r.fehler).toEqual(["23505 dokumentation_version_je_linie"]);
   });
-  it.fails("S-CHANTIER pd-03 A : une lignée ne porte jamais deux fois la même version (KV), quel que soit le profil qui archive", async () => {
+  it("S-CHANTIER pd-03 A (corrigé : 20261112418580 ③, read_from[\"chantier:doku_linie_einmal\"] = an) : une lignée ne porte jamais deux fois la même version (KV), quel que soit le profil qui archive", async () => {
     const r = await probe(async () => {
-      await kvSetzen(nurGeheim); await tlArchiviert();
+      await schalterAn("chantier:doku_linie_einmal");
+      await kvSetzen(nurGeheim); const a = await tlArchiviert();   // même appel qu'au constat A : la variante "" d'avant S-CHANTIER-11
+      expect(a.c).toBe("PT409");   // le filet serveur refuse la 2ᵉ « Version 1 » de la lignée
       return (await kvVoll()).eintraege.filter((e) => e.schluesselLinie === LINIE && e.version === 1).length;
     });
     expect(r).toBe(1);

@@ -35,6 +35,11 @@ const WERTE = {
 const setzen = (key, value, version = 1) => db.query(
   "insert into public.app_state (key, value, version) values ($1, $2, $3) on conflict (key) do update set value = excluded.value, version = excluded.version",
   [key, JSON.stringify(value), version]);
+/** Un interrupteur read_from, posé puis RETIRÉ (les autres tests du fichier gardent le monde AUS). */
+async function mitSchalter(name, fn) {
+  await db.query("insert into public.app_config (key, value) values ('read_from', jsonb_build_object($1::text, 'an')) on conflict (key) do update set value = public.app_config.value || excluded.value", [name]);
+  try { return await fn(); } finally { await db.query("update public.app_config set value = value - $1 where key = 'read_from'", [name]); }
+}
 const lies = async (key) => { const r = (await q("select value, version from public.app_state where key = $1", [key]))[0]; return r ? { value: JSON.parse(r.value), version: Number(r.version) } : null; };
 
 beforeAll(async () => {
@@ -211,15 +216,15 @@ describe("uk-02 · version non montée / reculée : écrasement silencieux, miro
     expect((await q("select count(*)::int n from public.kv_spiegel_fehler"))[0].n).toBe(vorFehler);
   });
 
-  it.fails("S-CHANTIER uk-02 (a) : une valeur changée monte TOUJOURS la version côté serveur (le CAS d'un autre poste la voit)", async () => {
+  it("S-CHANTIER uk-02 (a) (corrigé : 20261112418580 ②, read_from[\"app_state:version_halten\"] = an) : une valeur changée monte TOUJOURS la version côté serveur (le CAS d'un autre poste la voit)", async () => {
     await setzen(K, WERTE[K], 1);
-    const a = await als(db, "unterkunft", () => q("update public.app_state set value = $1 where key = $2 returning version", [JSON.stringify(mit(500)), K]));
+    const a = await mitSchalter("app_state:version_halten", () => als(db, "unterkunft", () => q("update public.app_state set value = $1 where key = $2 returning version", [JSON.stringify(mit(500)), K])));
     expect(Number(a[0].version)).toBeGreaterThan(1);
   });
 
-  it.fails("S-CHANTIER uk-02 (b) : la version ne recule jamais ; après toute écriture le miroir dit la même chose que le KV", async () => {
+  it("S-CHANTIER uk-02 (b) (corrigé : 20261112418580 ②, read_from[\"app_state:version_halten\"] = an) : la version ne recule jamais ; après toute écriture le miroir dit la même chose que le KV", async () => {
     await setzen(K, mit(111), 5);
-    await als(db, "unterkunft", () => q("update public.app_state set value = $1, version = 2 where key = $2", [JSON.stringify(mit(777)), K])).catch(() => null);
+    await mitSchalter("app_state:version_halten", () => als(db, "unterkunft", () => q("update public.app_state set value = $1, version = 2 where key = $2", [JSON.stringify(mit(777)), K]))).catch(() => null);
     const kv = (await lies(K)).value.zahlungen[0].betragIst;
     const sp = (await q("select daten ->> 'betragIst' ist from public.unterkunft_kv_eintraege where quelle = $1 and eintrag_id = 'z1'", [K]))[0];
     expect(Number(sp.ist)).toBe(kv);
