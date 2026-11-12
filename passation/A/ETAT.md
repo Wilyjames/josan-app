@@ -5,3 +5,5 @@
 - TRAIN 36 : M2.chef-36, contenu arrêté @10c98f6409. FILE de 13 migrations, 2 reverts déclarés (km-kopfzahl, W9). Gel 00:15Z, puis tous les lecteurs, t-urgent (367 pglite), t34-a, preuves-36. Prod vers 03:00–04:00Z, après la question au propriétaire.
 - Hors du 36 : Q6, LN papier, T04 et ba-02 (en vérification), lohn-04 + fzteam2, permis 431500, Plansperre, W1/W2, T38/R16, T18, T40 v2, verw-c, decor-colonnes, abschluss-ln-box, noms v3.
 - Fenêtres M2 actives : chef-36, t34-a, mig-a, chef-uniques-a, t-urgent, chef-serveur-2, smart-ki, audit-lib, preuves-36, s-paie, s-sicht02. Archivées ce soir : fautes-app, smart-q6, chef-train-a.
+
+- 23:57Z A.mig : FILE-36 + sondes-36.sql (561a04db) sur a/mig-1111 @7e210af21e, docs/a-mig-34/. Ordre : 418420 → 418460 → 418470 → 418640 → 431350 → 431410 → 418650 → 420600 → 420800 → 431400 → 431420 → 432100 → 432110. Résultats : AVANT 0 écart (CRLF compris) ; APRÈS 0 écart ; registre 13/13 ; app_state 94 → 95. Si 418450 ou 418410 entrent → nouvelle FILE.
