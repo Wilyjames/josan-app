@@ -93,7 +93,43 @@ rangée unique de 56 px était déjà plus haute que la cible. C'est le prix d'u
 L'autre voie — une zone `::after` absolue, qui ne change pas la mise en page — laisserait le
 banc rouge, puisqu'il mesure les rectangles des trois classes ; je l'ai écartée et je le dis.
 
-## 6. POINT D'ARRÊT
+## 6. Codes nus
+
+| contrôle | code nu | ce qu'il dit |
+|---|---|---|
+| banc navigateur, AVANT (@ed6b4c7ad0) | **1** | 2 essais rouges sur 6 (souris · clair, souris · sombre) |
+| banc navigateur, APRÈS | **0** | 6/6 ; `requêtes hors 127.0.0.1 : 0` ; piège `tentatives sortantes : 0` |
+| lecteurs de NavFaden (sim5-x16, mod-rev-navigation-1111, modules/navigation, lot-c-app-1111 g3-4) | **0** | 10 fichiers, 35 essais |
+| `gate-sweep` + `v10.loi` + `design.klassen-existieren` | **0** | 3 fichiers, 52 essais |
+| `wortlaut-*` + `hotfix*` | **0** | **214 fichiers, 2 602 essais** |
+| `npm run build` | **0** | — |
+| `npx eslint` sur mes deux fichiers JS | **0** | — |
+| `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` | **0** | arbre `a3591ecf9b…`, **aucun conflit** |
+| porte des noms (`porte.mjs --texte`) sur les 4 fichiers livrés | **0** | « porte franchie », 0 nom de personne, 0 contact |
+
+**Nombre d'assets, nu** — même mesure des deux côtés, `npm run build` puis `ls dist/assets | wc -l` :
+
+| | assets | dont `.css` |
+|---|---|---|
+| base @ed6b4c7ad0 | **135** | **7** |
+| cette branche | **135** | **7** |
+
+**Aucun chunk de plus** (la consigne tolérait « prod + 1 ») : `navFadenCibles.css` entre dans
+`dist/assets/App-*.css`, parce que `NavFaden.jsx` est importé **statiquement** par
+`src/legacy/App.jsx` et vit donc dans le chunk de l'app. `dist/` supprimé des deux côtés après la mesure.
+
+**Sur `npm run lint`** : à l'échelle du dépôt il sort **113 problèmes (88 erreurs, 25 avertissements)**,
+et il les sortait déjà. **Aucun n'est dans un fichier de ce wagon** — la liste ne cite ni
+`NavFaden.jsx`, ni `navfaden-cibles.test.js`. Mes deux fichiers JS passent `eslint` à **0**, et
+une feuille `.css` n'est pas lue par `eslint`. Je ne présente donc pas « eslint 0 » pour le dépôt :
+ce serait faux.
+
+## 7. Ce qui n'a pas été touché
+
+`src/styles.js` (21 440 l.), `src/legacy/App.jsx` (22 520 l.), `src/lib/roles.js` (1 901 l.) :
+`git diff` contre la base est **vide** pour les trois. `src/lib/**` : rien.
+
+## 8. POINT D'ARRÊT
 
 - **Fait** : banc ROUGE, correctif, banc VERT, lecteurs de NavFaden verts.
 - **En cours** : rien.
@@ -103,7 +139,7 @@ banc rouge, puisqu'il mesure les rectangles des trois classes ; je l'ai écarté
 - **Prochaine étape** : RENDU au chef et sur le bus.
 - **Messages bus en attente** : aucun.
 
-## 7. Règles tenues
+## 9. Règles tenues
 
 `styles.js`, `src/legacy/App.jsx`, `src/lib/roles.js`, `src/lib/**` : **pas touchés**.
 Aucun `:has` ajouté. Aucune classe neuve (`design.klassen-existieren` reste vert sans retouche).
