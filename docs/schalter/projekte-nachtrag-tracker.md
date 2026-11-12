@@ -85,3 +85,23 @@ Retirer la valeur : le cache se relit en 5 minutes, sans redéploiement.
 - `projekt-filter` ;
 - `chip-facette-aus-an` ;
 - `app-faute-und-paritaet` : la FAUTE s'applique, la syntaxe passe, parité AUS, ProjekteBereich, `gehoertZuProjekt` inchangé.
+
+---
+
+## Ce que l'interrupteur change (W3, M1.ba-15, branche `m1/t51-w3-1112`, plan `docs/T51-W3-PLAN.md`)
+- **Registre « Nachträge » du Tracker**, en lecture seule, dans un projet, au-dessus des cartes « Nachträge » (`ProjekteBereich.jsx:1072`).
+  - D'abord l'« Übersicht je Los », puis une ligne par Nachtrag × position (colonnes B–O du tableur).
+  - Filtres Los, Status et Position ; une pastille par Los ; un groupe « ohne Los » (E16) ; la ligne d'aide ; les storniert masqués.
+  - Les gestes (statut, motif, PDF, Bearbeiten) restent sur les cartes.
+- **Règle** : `src/modules/projekte/trackerStatus.js`. C'est la seule table des statuts app → tableur (§A.1) : `pruefung` = Entwurf, et beantragt offen = `eingereicht` seul.
+- AUS : le registre n'est pas monté, et l'écran reste celui d'aujourd'hui.
+
+Hors interrupteur, mais **neutre** sur toutes les données d'aujourd'hui (E4) :
+- `nachtragMengenDesLos` (`lvLose.js:111`) compte `positionen[].mengeGenehmigt` quand la clé existe. Clé absente : la Menge demandée, comme avant. Aucun Nachtrag d'aujourd'hui n'a cette clé.
+- `projekteRepository.nachtragStatus(…, { mengenGenehmigt })` la pose au pas « genehmigt ». La commande `nachtragEinreichen` (`src/lib/befehle.metier.js`) ne la transmet pas encore (FAUTE à A.chef-lib), donc aucun appel de l'app ne la pose aujourd'hui.
+
+Bancs W3 (`src/modules/projekte/__tests__/`) :
+- `t51-w3-register` : AUS (non monté, `an={false}` → rien, LV identique) et AN ;
+- `t51-w3-uebersicht-je-los` : B-REG-010…013, E1, E2, E16 ;
+- `t51-w3-menge-genehmigt` : E4, E5, la porte ;
+- `t51-w3-statuskarte` : la table des statuts.
