@@ -11319,7 +11319,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         (concept version 2). Il propose un PLAN pour la semaine et n ecrit rien :
         une ligne acceptee passe par `setP`, la porte de cet ecran, avec ses
         gardes ; une ligne posee se retire par la meme porte. */}
-    <PlanungsPanel falteK="assistent" telefon={telefon} week={week} ctxFuer={assistCtx} gewichte={gewichte}
+    <PlanungsPanel falteK="assistent" telefon={telefon} week={week} ctxFuer={assistCtx} gewichte={gewichte} statusVon={best.statusVon}
       onZwillingBereit={(tor)=>{zwillingRef.current=tor;}}
       stammdaten={data.stammdaten} tuerKontext={tuerKontext} sprache={LANG} nurLesen={nurLesen}
       onUebernehmen={(z,name)=>setP(z.bi,z.pi,z.d,
