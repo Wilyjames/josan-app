@@ -18,7 +18,7 @@ import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { hatRec
 import { MITARBEITER_WRITE_SERVER, darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
 import { darfLohnsaetzePflegen } from "../../lib/lohnsaetze.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { einsatzbereichUmstellen, einsatzbereichEreignis, ficheAendern, istBuero as istBueroFiche } from "../../lib/einsatzbereich.js";
+import { einsatzbereichUmstellen, einsatzbereichEreignis, ficheAendern, istBuero as istBueroFiche } from "../../lib/einsatzbereich.js"; import { urlaubAnspruchAusFiche } from "../verwaltung/urlaubSaisieFest.js";   // fix congés ③ (11.11)
 export { ficheAendern };
 import { geschlosseneMonate } from "../abschluss/logic.js";
 import { abschlussRepository } from "../abschluss/repository.js";
@@ -306,7 +306,7 @@ export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole,
     return { ok: false, fehler: tt(DATEV_PNR_RECHT_FEHLT) };
   if (Object.prototype.hasOwnProperty.call(patch, "email") && !darfFicheEmail(drole, schreibRechte))
     return { ok: false, fehler: tt(EMAIL_RECHT_FEHLT) };
-  await mutiere(ficheAendern(maId, patch));
+  await mutiere(ficheAendern(maId, patch)); let urlaubKontoFehler = null; if (Object.prototype.hasOwnProperty.call(patch, "urlaubTage")) await urlaubAnspruchAusFiche(maId, patch.urlaubTage).catch((e) => { urlaubKontoFehler = String((e && e.message) || e); });   // fix congés ③ (verwaltung:urlaub_saisie_fest, EIN) : « Urlaub/J. » s'écrit aussi au compte — la dernière saisie fait le droit ; AUS = rien
   for (const [feld, wert] of Object.entries(patch)) {
     if (feld === "nichtAbrechnen") {
       nebenweg(() => logEreignis({ domaene: "lohn", aktion: wert ? ABRECHNUNG_AUS : ABRECHNUNG_EIN, ref: maId,
@@ -318,7 +318,7 @@ export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole,
     nebenweg(() => logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_geaendert", ref: maId,
       vorher: a, nachher: b, details: { feld, name: ma.name || "", einsatzbereich: "buero" } }));
   }
-  return { ok: true, patch };
+  return urlaubKontoFehler ? { ok: true, patch, urlaubKontoFehler } : { ok: true, patch };
 }
 
 /** Ist die Person zum Tag `heute` ausgetreten ? (Austritt liegt davor) */

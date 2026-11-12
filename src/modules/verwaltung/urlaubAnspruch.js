@@ -12,7 +12,7 @@
 //  Regel: leer oder gleich dem Standard → `""` („aus Stammdaten/Vertrag“);
 //  nur eine echte Abweichung wird als Zahl gespeichert.
 // ============================================================
-import { vertragsAnspruch } from "../../lib/vertrag.js";
+import { vertragsAnspruch } from "../../lib/vertrag.js"; import { urlaubSaisieFestAn } from "./urlaubSaisieFest.js";   // fix congés 11.11 (verwaltung:urlaub_saisie_fest)
 
 const leer = (v) => v == null || String(v).trim() === "";
 
@@ -22,7 +22,7 @@ export function anspruchZumSpeichern(eingabe, standard = null) {
   if (leer(eingabe)) return "";
   const n = Number(String(eingabe).trim());
   if (!Number.isFinite(n)) return eingabe;
-  if (standard != null && n === +standard) return "";
+  if (standard != null && n === +standard && !urlaubSaisieFestAn()) return "";   // fix congés ① (EIN) : la saisie égale au défaut reste un NOMBRE
   return n;
 }
 
@@ -39,5 +39,5 @@ export function anspruchQuelle(ma) {
 export function anspruchHinweis(ma) {
   const q = anspruchQuelle(ma);
   if (q.wert == null) return "Leer = kein Standard (weder „Urlaub/J.“ noch Vertrag)";
-  return `Leer oder ${q.wert} = aus ${q.quelle}`;
+  return urlaubSaisieFestAn() ? `Leer = aus ${q.quelle} (${q.wert})` : `Leer oder ${q.wert} = aus ${q.quelle}`;   // fix congés ① (EIN) : un nombre saisi égal au défaut reste une saisie
 }

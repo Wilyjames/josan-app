@@ -25,7 +25,7 @@ import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, a
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
-import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js";   // DROITS-FUITES B2 tour 2
+import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { urlaubSaisieFestAn, anspruchStempel } from "./urlaubSaisieFest.js";   // DROITS-FUITES B2 tour 2
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
@@ -2114,7 +2114,7 @@ const kv = {
         : feld("genommen", bisher.genommen),
       uebertrag: feld("uebertrag", bisher.uebertrag),
       jahr: zielJahr,
-      ...herkunftFelder(wer),
+      ...herkunftFelder(wer), ...(urlaubSaisieFestAn() ? anspruchStempel(bisher.anspruch, anspruchStandard ? "" : feld("anspruch", bisher.anspruch)) : {}),   // fix congés ③ (EIN) : la date de la saisie du droit
     };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...S.urlaubKonto, [maId]: k } });
     await spure({ aktion: "urlaubkonto_korrigiert", akteur: wer,
@@ -2187,7 +2187,7 @@ const kv = {
   // VIDE : ce registre est celui des jours PAYÉS, et une Fortbildung n'en
   // consomme aucun — un vrai congé posé sur les mêmes jours doit donc encore
   // pouvoir les compter.
-  async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null, feiertage = [] }) {   // 27.10.2026 (R3.2) : `feiertage` — un férié n'est pas un jour de congé
+  async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null, feiertage = [], halb = false }) {   // 27.10.2026 (R3.2) : `feiertage` — un férié n'est pas un jour de congé
     if (!maId) throw new Error("Mitarbeiter fehlt");
     if (!(urlaubstage(von, bis) > 0)) return { tage: 0, konto: null };
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
@@ -2211,9 +2211,9 @@ const kv = {
       return { tage: 0, konto: antragId ? ohne : konto, nichtAngerechnet: true,
         art: clean(String(art)) };
     }
-    const ferien = new Set((feiertage || []).map((f) => String(f || "").slice(0, 10))); const tageListe = neueUrlaubstage(gebucht, von, bis).filter((t) => !ferien.has(t));
-    const tage = tageListe.length;
-    if (antragId) gebucht[antragId] = { tage, tageListe, am: new Date().toISOString(), von, bis,
+    const ferien = new Set((feiertage || []).map((f) => String(f || "").slice(0, 10))); const tageListe = neueUrlaubstage(gebucht, von, bis).filter((t) => !ferien.has(t)); const halbW = halb && urlaubSaisieFestAn() ? 0.5 : 1;   // fix congés ② (EIN) : une demi-journée du Büro-Kalender compte 0,5
+    const tage = tageListe.length * halbW;
+    if (antragId) gebucht[antragId] = { tage, tageListe, am: new Date().toISOString(), von, bis, ...(halbW < 1 ? { halb: true } : {}),
       ...(clean(String(art == null ? "" : art)) ? { art: clean(String(art)) } : {}) };
     // Q13, 02.09.2026, agents (R04) — « un congé à cheval sur le 31.12 se
     // décompte entièrement sur l'année en cours ». RÈGLE TRANCHÉE PAR
@@ -2224,10 +2224,10 @@ const kv = {
     // sinon d'un solde faux).
     const jahrKonto = +konto.jahr || new Date().getFullYear();   // r33 (V2) : sans année posée, le compte est celui de l année EN COURS — plus l année du premier congé, qui faisait disparaître les jours de l année courante
     const jeJahr = jahreVonTagen(tageListe);
-    const eigene = jeJahr[String(jahrKonto)] || 0;
+    const eigene = (jeJahr[String(jahrKonto)] || 0) * halbW;
     const fremdeJahre = { ...(konto.genommenJahre || {}) };
     for (const [j, n] of Object.entries(jeJahr))
-      if (+j !== jahrKonto) fremdeJahre[j] = (+fremdeJahre[j] || 0) + n;
+      if (+j !== jahrKonto) fremdeJahre[j] = (+fremdeJahre[j] || 0) + n * halbW;
     const neu = {
       ...konto,
       jahr: jahrKonto,
@@ -2808,13 +2808,13 @@ const kv = {
     // les jours qui reviennent VRAIMENT au compte : ceux de l'entrée annulée
     // qu'aucun Antrag restant n'a hérités (`plan.umbuchung`).
     const umgebucht = new Set(Object.values(plan.umbuchung).flat());
-    const jeJahrZurueck = jahreVonTagen(wirksameUrlaubstage(eintrag).filter((t) => !umgebucht.has(t)));
+    const jeJahrZurueck = jahreVonTagen(wirksameUrlaubstage(eintrag).filter((t) => !umgebucht.has(t))); const halbZ = eintrag && eintrag.halb ? 0.5 : 1;   // fix congés ② : une demi-journée rend 0,5
     const fremdeJahre = { ...(konto.genommenJahre || {}) };
     let fremdZurueck = 0;
     for (const [j, n] of Object.entries(jeJahrZurueck)) {
       if (+j === jahrKonto) continue;
-      fremdZurueck += n;
-      fremdeJahre[j] = Math.max(0, (+fremdeJahre[j] || 0) - n);
+      fremdZurueck += n * halbZ;
+      fremdeJahre[j] = Math.max(0, (+fremdeJahre[j] || 0) - n * halbZ);
     }
     const neu = {
       ...konto,

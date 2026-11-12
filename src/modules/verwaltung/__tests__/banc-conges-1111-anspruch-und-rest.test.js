@@ -34,6 +34,14 @@
 //  urlaubStornieren), la fiche du Lohnmanager (lohn/bueroPersonal.js).
 //
 //  Données FICTIVES : « MA-Test ». Aucune donnée de paie réelle.
+//
+//  DEUX MODES (fix congés, m2/fix-conges-1111) — l'interrupteur client
+//  `verwaltung:urlaub_saisie_fest` (docs/schalter/verwaltung-urlaub-saisie-fest.md) :
+//    npx vitest run <ce fichier>                                  → AUS (la prod : 25 verts, 3 rouges)
+//    BANC_URLAUB_SAISIE_FEST=ein npx vitest run <ce fichier>      → EIN (28/28)
+//  Les attentes sont LES MÊMES dans les deux modes. Les gestes passent par les
+//  vraies portes : la fiche « Urlaub/J. » par `bueroFicheAendern` (Lohn), la
+//  demi-journée par « Monat übernehmen » (`eintragen` + `halbtageVerbuchen`).
 // ============================================================
 import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
 import { readFileSync } from "node:fs";
@@ -48,12 +56,19 @@ import {
 import { anspruchZumSpeichern } from "../urlaubAnspruch.js";
 import { abwesenheitWirkung, feiertageFuerKonto, feiertageZeitraum } from "../../abwesenheit/wirkung.js";
 import { urlaubGenehmigungVorschau } from "../../abwesenheit/urlaubGenehmigung.js";
-import { bueroFicheFelder } from "../../lohn/bueroPersonal.js";
+import { bueroFicheAendern } from "../../lohn/bueroPersonal.js";
 import { kalenderVorschlag, ausnahmeSetzen, eintraegeAus } from "../../lohn/bueroKalender.js";
+import { bueroRepository } from "../../lohn/buero.js";
+import { halbtageVerbuchen } from "../../lohn/bueroUrlaubHalbtag.js";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
+import { URLAUB_SAISIE_FEST_SCHALTER } from "../urlaubSaisieFest.js";
+
+// Le mode du banc : AUS (défaut, la prod) ou EIN (BANC_URLAUB_SAISIE_FEST=ein).
+const MODUS_EIN = String((typeof process !== "undefined" && process.env && process.env.BANC_URLAUB_SAISIE_FEST) || "").toLowerCase() === "ein";
 
 // Horloge tenue : le banc est daté du 11.11.2026, il ne doit pas rougir au 01.01.2027.
 beforeAll(() => { vi.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] }); });
-afterAll(() => { vi.useRealTimers(); });
+afterAll(() => { vi.useRealTimers(); _readFromFuerBank(null); });
 
 const lis = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 
@@ -65,7 +80,7 @@ const VON = "2026-11-23", BIS = "2026-11-24";
 
 let MA, SD, DATA;
 const neuerMa = (extra = {}) => {
-  MA = { id: "ma-test", name: "MA-Test", vertrag: "vollzeit_168", sprache: "de", ...extra };
+  MA = { id: "ma-test", name: "MA-Test", vertrag: "vollzeit_168", sprache: "de", einsatzbereich: "buero", ...extra };   // Büro-Personal : la fiche du Lohnmanager (bueroPersonal.js) est la sienne
   SD = { mitarbeiter: [MA], zuschlaege: { feiertage: [] } };
   DATA = { stammdaten: SD, weeks: [] };
 };
@@ -76,6 +91,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true); setGlobalDemo(false);
   setVerlaufAkteur(null); setSchreibRechteAktuell(null);
+  _readFromFuerBank(MODUS_EIN ? { [URLAUB_SAISIE_FEST_SCHALTER]: "ein" } : null);
   neuerMa();
 });
 
@@ -102,6 +118,30 @@ async function formularSpeichern(eingabeAnspruch, wer = VERWALTUNG) {
     anspruch: anspruchZumSpeichern(entwurf.anspruch, entwurf.std), genommen: zahl(entwurf.genommen) ?? 0,
     uebertrag: zahl(entwurf.uebertrag) ?? 0, jahr: +entwurf.jahr || jahr, basis: entwurf.basis,
   }, wer.name);
+}
+
+/** Le Lohnmanager tape « Urlaub/J. » dans la fiche Büro-Personal : la vraie
+ *  porte (lohn/bueroPersonal.js#bueroFicheAendern), l'écrivain des Stammdaten
+ *  simulé par `mutiere` (la fiche du banc est mise à jour en place). */
+async function ficheDurchLohn(felder) {
+  setVerlaufAkteur(LOHN);
+  const r = await bueroFicheAendern({ sd: SD, maId: MA.id, felder, drole: "lohn",
+    mutiere: async (f) => { const neu = f(SD); Object.assign(MA, neu.mitarbeiter.find((m) => m.id === MA.id)); } });
+  expect(r.ok, r.fehler).toBe(true);
+  return r;
+}
+
+/** « Monat übernehmen » du Büro-Kalender (BueroKalender.jsx#uebernehmen) :
+ *  chaque écriture par `eintragen`, puis `halbtageVerbuchen`. */
+async function kalenderUebernehmen(kal) {
+  setVerlaufAkteur(LOHN);
+  const geschrieben = new Set();
+  for (const e of eintraegeAus(kal).filter((x) => x.bestehend == null)) {
+    await bueroRepository.eintragen({ maId: e.maId, datum: e.datum, von: e.von, bis: e.bis, stunden: e.stunden,
+      notiz: e.notiz, akteur: LOHN.name, quelle: e.quelle, clientRequestId: `banc-${e.maId}-${e.datum}` });
+    geschrieben.add(e.datum);
+  }
+  await halbtageVerbuchen({ kalender: kal, geschrieben, akteur: LOHN.name });
 }
 
 const antrag = (status, extra = {}) => ({ id: "U-TEST-1", typ: "urlaub", name: MA.name, maId: MA.id,
@@ -248,7 +288,7 @@ describe("banc congés · règle ① · le droit affiché = la saisie", () => {
   });
 
   it("Lohnmanager saisit « Urlaub/J. » 26 dans la fiche (bueroPersonal) → 26 partout", async () => {
-    ficheAendern(bueroFicheFelder({ urlaubTage: "26" }));
+    await ficheDurchLohn({ urlaubTage: "26" });
     expect(await partout()).toEqual(ueberall(26, 26));
   });
 
@@ -270,7 +310,7 @@ describe("banc congés · règle ① · le droit affiché = la saisie", () => {
 
   it("Eintritt ET Austritt dans l'année, saisie par la fiche du Lohnmanager (Urlaub/J. 24) → 24, aucun prorata", async () => {
     neuerMa({ vertrag: undefined, eintritt: "2026-04-01", austritt: "2026-12-15" });
-    ficheAendern(bueroFicheFelder({ urlaubTage: "24", eintritt: "2026-04-01", austritt: "2026-12-15" }));
+    await ficheDurchLohn({ urlaubTage: "24", eintritt: "2026-04-01", austritt: "2026-12-15" });
     expect(await partout()).toEqual(ueberall(24, 24));
   });
 
@@ -323,7 +363,7 @@ describe("banc congés · règle ② · reste = droit − jours genehmigt", () =
     for (const f of ["../../abwesenheit/wirkung.js", "../../abwesenheit/urlaubGenehmigung.js",
       "../../antraege/logic.js"]) expect(lis(f)).not.toMatch(/\bhalb/i);
     // urlaubVerbuchen (repository.js:2190) compte des jours ouvrés ENTIERS.
-    expect(lis("../repository.js")).toMatch(/async urlaubVerbuchen\(\{ maId, antragId, von, bis, akteur, art = null, feiertage = \[\] \}\)/);
+    expect(lis("../repository.js")).toMatch(/async urlaubVerbuchen\(\{ maId, antragId, von, bis, akteur, art = null, feiertage = \[\]/);   // fix congés : la porte prend aussi `halb` (Büro-Kalender) — l'Antrag, lui, n'en a toujours pas
   });
 
   it("demi-journée : le Büro-Kalender du Lohn connaît « Urlaub ½ » → le reste doit perdre 0,5 (24 → 23,5)", async () => {
@@ -332,7 +372,8 @@ describe("banc congés · règle ② · reste = droit − jours genehmigt", () =
     let kal = kalenderVorschlag({ ma: MA, konfigMa: { modus: "stunden", stundenTag: 8 }, monat: "2026-11", sd: SD });
     kal = ausnahmeSetzen(kal, "2026-11-25", "urlaub", { halb: true });
     expect(kal.tage.find((t) => t.datum === "2026-11-25")).toMatchObject({ art: "urlaub", halb: true, stunden: 4 });
-    const buero = eintraegeAus(kal).map((e, i) => ({ ...e, id: "B-" + i, geprueft: true }));
+    await kalenderUebernehmen(kal);
+    const buero = (await bueroRepository.liste()).map((e) => ({ ...e, geprueft: true }));
     expect(await partout({ buero })).toEqual(ueberall(24, 23.5));
   });
 });
@@ -365,7 +406,7 @@ describe("banc congés · règle ③ · la correction se voit tout de suite", ()
   it("Lohnmanager (fiche « Urlaub/J. ») corrige 24 → 26 après la demande, MA Vollzeit → 24 partout", async () => {
     await formularSpeichern(24, VERWALTUNG);
     await entscheiden("eingereicht", "genehmigt");
-    ficheAendern(bueroFicheFelder({ urlaubTage: "26" }));
+    await ficheDurchLohn({ urlaubTage: "26" });
     expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(26, 24));
   });
 
@@ -373,12 +414,12 @@ describe("banc congés · règle ③ · la correction se voit tout de suite", ()
     neuerMa({ vertrag: "teilzeit_80" });
     await formularSpeichern(24, VERWALTUNG);
     await entscheiden("eingereicht", "genehmigt");
-    ficheAendern(bueroFicheFelder({ urlaubTage: "26" }));
+    await ficheDurchLohn({ urlaubTage: "26" });
     expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(26, 24));
   });
 
   it("Verwaltung corrige APRÈS la fiche du Lohnmanager (26 → 24) → 22 partout", async () => {
-    ficheAendern(bueroFicheFelder({ urlaubTage: "26" }));
+    await ficheDurchLohn({ urlaubTage: "26" });
     await entscheiden("eingereicht", "genehmigt");
     await formularSpeichern(24, VERWALTUNG);
     expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(24, 22));

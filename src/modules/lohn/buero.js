@@ -339,7 +339,7 @@ const _roh = {
     const jetzt = new Date().toISOString();
     const neu = { ...weg, geloescht: true, deletedAt: jetzt,
       geloeschtVon: akteur || "Lohnbüro", loeschGrund: String(grund || "").trim() || null };
-    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x))); if (weg.quelle === "ausnahme") await import("./bueroUrlaubHalbtag.js").then((m) => m.halbtagZurueck({ maId: weg.maId, datum: weg.datum, akteur: neu.geloeschtVon, grund: neu.loeschGrund }));   // fix congés ② (verwaltung:urlaub_saisie_fest, EIN) : la demi-journée d'Urlaub de ce jour revient au compte (0,5) ; AUS = rien
     await logEreignis({ domaene: "lohn", aktion: "buero_geloescht", akteur: neu.geloeschtVon,
       ref: `${weg.maId}|${weg.datum}`, vorher: weg.geprueft ? "geprueft" : "offen",
       nachher: "geloescht", grund: neu.loeschGrund || undefined,

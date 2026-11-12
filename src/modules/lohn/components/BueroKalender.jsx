@@ -65,7 +65,7 @@ import { sGet } from "../../../lib/storage.js";
 // 30.09.2026 : le jour montré à la personne s'écrit « 28.09.2026 » (berlinDatum,
 // comme le reste du Lohn) ; la clé ISO reste dans les attributs et le magasin.
 import { DAYS_S, monthLabel, berlinDatum } from "../../../lib/dates.js";
-import { bueroRepository } from "../buero.js";
+import { bueroRepository } from "../buero.js"; import { halbtageVerbuchen } from "../bueroUrlaubHalbtag.js";   // fix congés ② (11.11)
 import {
   kalenderVorschlag, ausnahmeSetzen, eintraegeAus, kalenderBilanz, tastaturZiel,
   klicksNachUebernahme, AUSNAHME_ARTEN, GRUND_PFLICHT, ART_LABEL, QUELLE_LABEL, LEGENDE,
@@ -255,7 +255,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
     // CE QUI RESTE APRÈS LA REPRISE. La règle vit dans le module pur, avec
     // son motif et son banc — `klicksNachUebernahme` ; l'écran s'y range.
     // La clef du lot retombe : la PROCHAINE reprise est un envoi neuf.
-    uebernahmeRufRef.current = null;
+    uebernahmeRufRef.current = null; await halbtageVerbuchen({ kalender, geschrieben, akteur: wer }).catch((err) => { schlecht.push(String((err && err.message) || err)); });   // fix congés ② (verwaltung:urlaub_saisie_fest, EIN) : « Urlaub ½ » compte 0,5 au compte ; AUS = rien
     setKlicks(klicksNachUebernahme(klicks, geschrieben));
     // Un échec partiel ne se tait jamais : il nomme le premier jour tombé et
     // combien d'autres ont suivi. Un « ✓ » sur une moitié de mois serait le
