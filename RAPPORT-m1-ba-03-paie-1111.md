@@ -76,6 +76,19 @@ Le serveur statique de mon pilote servait les `.mjs` en octet-stream (corrigé d
 | L25 | zeitbefund/adapter.js, leser.js:154 | le relevé Ist suit la personne (maId/name), pas la case | **AUS** `zeitbefund:ist_folgt_person`, fiche docs/schalter/zeitbefund-ba03-l25.md | ba03-l25-ist-folgt-person (AUS + AN) | fait |
 | P032-1/3/4/5 | ln | déjà en prod (REV-LN 1111 : panelZeigen, lnZielReiter, lnTagGedeckt dokumente, anfordernWache) | — | bancs rev-ln-1111 | rien à refaire |
 
+## Reprise M1.ba-03b — suite (12.11, 00:10–01:30Z)
+| id | fichier | correction | interrupteur | banc | état |
+|---|---|---|---|---|---|
+| LN Karlsruhe (ba-04) | src/lib/lnw.js:455 | une Schicht FUTURE réclame ses Pflichtangaben → LN non envoyable/non signable. Faute dans src/lib : patch + banc routés à A.chef-lib (bus …re2e, URGENT …hp19), porté par M1 en BLOQUANT n°1. Ausfall passées : restent (Wortlaut 237, l.5506 : un LN par Baustelle pour tout son Leistungszeitraum) | — | — | routé |
+| L21 (5 sites, M2 …m3pz) | lohn : LohnBereich.jsx (urlaubsentgelt, upRegelAb), azkAuszahlungRegel.js, VmaAussendienstFeld.jsx, nachweis/AussendienstKnopf.jsx | `geprueftSchreiben` : journal et succès après relecture ; sinon toast rouge. AzkAuszahlungFelder sans toast (chaîne de LohnBereich épinglée par B-13) : pas de faux journal, pas de toast | aucun | ba03-l21-fuenf-sites : 1 rouge → 4 verts | fait |
+| BA06-B5 (ba-06 …4hl2) | abwesenheit/wirkung.js, urlaubGenehmigung.js | « Konto ohne Anspruch wird angelegt » / « Urlaubskonto neu angelegt » quand kontoNeu | aucun (affichage) | ba03-ba06b5 : 2 rouges → 3 verts | fait |
+| BA06-B2 ① | — | Krank invisible au Lohn-Monat : NON reproduit. Serveur (PGlite) rend la Krank au profil lohn ; calcul (arguments de l'écran) rend katJe.krank 16 h non payée ; l'écran a les pastilles (LohnBereich.jsx:1329/1336). Hypothèse : lecture périmée côté navigateur (src/lib/storage). Walk k2b de ba-06 perdu avec sa session : rejeu non fait (ordre M1 : ne pas s'y enliser) | — | sondes jetables | OUVERT |
+| BA06-B2 ② | src/lib/vertrag.js:226 | Urlaub payé sans Vertragsart (Wortlaut 153) : routé A.chef-lib derrière AUS `lohn:urlaub_ohne_vertrag_unbezahlt`, pris (l-refus 9b) | AUS (chez A) | — | routé |
+| Réparations | ln/managementRepository.js (AB-122), abwesenheit/repository.js + ausDurchfuehrung.js (ba04-8), stundenlohnTabelle.js, azkAuszahlungRegel.js | rouges de la branche contre la prod : JOSAN-V2-001 ⑥, gs0 ⑦, K-1676 ②, 17-H1, B-13 | — | verts | fait |
+
+Rouges restants, aussi rouges sur la prod 32q (pas de moi) : audit-knopf-ohne-grund, lauf4/gs0-d1, heritage, kontrollen, leser-anker-poser, sceaux-morts, lot-c/eigen-lesen-schnell, lot-f dokumente-seit + eigen-viele, mod-dispoteam p027, verwaltung sim5-t6u.
+À REGÉNÉRER au train (src/lib, A) : `src/lib/echtzeitKarte.js` (node scripts/echtzeit-karte.mjs) — les clés d'interrupteur `lohn:*` et `zeitbefund:ist_folgt_person` y entrent ; banc w2-datenschicht P04 rouge tant que la carte n'est pas refaite.
+
 ## POINT D'ARRÊT
-12.11 ~01:15Z, M1.ba-03b @18f0ddd1dd (+ ce RAPPORT). Toute la liste de M1 est faite (L12, L21 écran, L05, L07, L08, L09, L10, L13, L25 AUS, L29, L30) ; P032-1/3/4/5 déjà en prod. Reste : WAGON à A après la suite complète ; fautes LN de M1.ba-04 (priorité 1, rien reçu encore) ; L24 de la liste de M1 = déjà livré avec L23.
+12.11 ~01:30Z, M1.ba-03b @902e1ed477 (+ ce RAPPORT), fusionnée avec la prod 32q (0 derrière). WAGON à A envoyé. Ouverts : BA06-B2 ① (rejeu navigateur), LN futur (chez A.chef-lib), Urlaub sans contrat (chez A.chef-lib). Ensuite : fautes LN de M1.ba-04 (hors ligne, non-Sakra) si elles arrivent ; tour d'écrans local (étape 3) non fait.
 Bancs .rouge de M2 : branche m2/audit-lohn-1111, src/modules/lohn/__tests__/audit-1111/, variable LOHN_AUDIT_ROUGE=1.
