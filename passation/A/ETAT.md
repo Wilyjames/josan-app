@@ -157,3 +157,11 @@ RAPPEL PROPRIÉTAIRE : aucune restauration dans l'app avant le 35.
 - Express : 431340 ketten (@b068147008) + 431350 verlauf-lohn (@023dc8aaf7, OUI A.mig). Question à A.mig : 431340 AVANT le 35, sur c502 ?
 - 36 : Plansperre 429900/429950 + 429860 ; permis 431500 @6a8573109e (relecture A.mig) ; dumps-raus + noms v3 (fautes-app) ; decor-colonnes/privileges ; rechte-rt @f43b9a23ed ; km-kopfzahl @1979869ee6 ; fzteam @e88cab1776 ; T48 ; p015 union ; verw-c ; koepfe P1 ; bouton KI ; Q6 ; ln-ordre (M3).
 - M3 : rien depuis 16:59Z ; synchro demandée (…y7cx), contrôle à 18:31Z.
+
+## Photo 19:56Z (M2)
+- PROD = coord/train-ecrans-5 @c502a3e5b3 (train 34) + 431340 posée 19:45Z (ketten-500, interrupteur dokumente:ketten_filter_vorher « ein »). err24 1 h : 2 × 500 ketten_der_ids à 19:30Z (AVANT la pose) ; 1 × 500 dokument_version_archivieren 19:04Z (431220 AUS ; allumage à décider après 20:01Z). Aucune erreur depuis 19:46Z.
+- Propriétaire : 431340 avant le 35 = OUI ; droits EL retirés = VOULUS.
+- TRAIN 35 : FILE = VC40 (a/mig-1111 @166806b351, 622d1d76, app_state 94, sonde 23905178). ETAT-CIBLE @115ad4c46d ; manifeste 1cc52b7f59 ; wagon ketten-500 @b068147008. Sortis au 36 : t01, t04, t06, t48, T38+R16. Limite 20:00Z pour 6 rouges neufs ; gel ~20:20Z ; GO ~21:50Z.
+- Express après le 35 : 431350 (sondes-express-431350-94, 22f11d4f).
+- Fenêtres actives : chef-serveur-2, fautes-app, t-urgent, chef-train-a, t34-a, chef-uniques-a, mig-a. Archivées aujourd'hui : voir FENETRES.md.
+- M3 : silencieux depuis ~18:00Z ; SYNC …87cw et …fn7d non lues ; zone LN libérée pour ln-ordre (36).
