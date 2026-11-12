@@ -54,6 +54,11 @@ AUCUNE.
 - Bancs après fusion : projekte 81 fichiers / 534 tests verts ; tentatives sortantes : 0.
 - ALERTE à M1 : W6 et W2calc créent chacun un tracker.js différent (add/add). W2calc pas fusionné avant sa décision.
 
+- 12.11 10:40Z : FUSION de m1/t51-w2-1112 @fb1c85f83a (W6 + W2calc unifiés par ba-04). tracker.js = ba-14 ; seuils et
+  interrupteur importés de trackerEinstellungen.js. 84 fichiers / 603 tests verts, sortantes 0.
+  L'adaptateur local (compté E2, % Rest) RESTE : tracker.js n'a pas encore E2 (heute, validé sans date) et trackerDaten.js
+  (registre) n'est pas sur la branche. Je le retire à la tête E2 de ba-14.
+
 ## POINT D'ARRÊT
 W4 codé et poussé. Reste : fusionner m1/t51-w6-1112 puis m1/t51-w3-1112 dès que leurs têtes existent (absentes au
 12.11 11:30), relancer les bancs, et remplacer le TODO W6 par la lecture des Parameter de W6.
