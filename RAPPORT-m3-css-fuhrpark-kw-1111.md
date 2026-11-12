@@ -37,5 +37,13 @@ Seul autre écart : `jd-anderswo` (suggestion Josan, cible 28 → 40). Sa prése
 - build 0, eslint 0, kontrollen 0, gate-sweep 40/40 (drehbuch régénérés NON pris, remis),
   diagnose + wortlaut-* + v10.loi + design.klassen-existieren + hotfix-* + datencenter + lohn + todo : 491 fichiers, 4741/4741.
 
+## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
+
+- Fait : W6 fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @2c883a5e2e).
+- Bancs du wagon + LECTEURS (69) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 1719 passed (1719), code 0. Build (adresses factices) code 0, dist/assets 135.
+- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
+- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
+- Rouges : aucun.
+
 ## POINT D'ARRÊT
 Wagon fini, poussé, RENDU envoyé à M3.chef-css. Rien en cours.
