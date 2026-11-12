@@ -869,6 +869,15 @@
    "staging": true,
    "fiche": null,
    "migration": null
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:wochen_archiv",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/kraftstoff-wochen-archiv.md",
+   "migration": "20261112431150_m2_kraftstoff_wochenarchiv.sql"
   }
  ]
 }
