@@ -10152,7 +10152,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    AUCUN ACCENT GRAVE : styles.js est un GABARIT.
    =================================================================== */
 .ef-info{display:inline-block;margin-left:6px;vertical-align:baseline;
- font-size:var(--fs-sm);font-weight:400;color:${C.slate};cursor:help}
+ font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted);cursor:help}
 .ef-info:focus-visible{outline:2px solid ${C.prim};outline-offset:2px;border-radius:999px}
 
 .ef-gitter{grid-template-columns:repeat(auto-fit,minmax(152px,1fr))}
