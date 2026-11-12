@@ -1,4 +1,4 @@
-# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 16:58Z
+# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 17:41Z
 ## Rôle et fichiers dont je suis le seul auteur
 Fenêtre de A.chef-uniques (session_016ocQJbAK3xyVBTf2pLvKnF). Poste : src/legacy/App.jsx, par remplacements seuls (wc 22520).
 Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__tests__/t36/ (E1/E2 + _analyse.js + fixtures), src/__tests__/_quelle.js, src/modules/stammdaten/StammdatenSchirm.jsx, docs/t36/STAMMDATEN-AUS-APP-JSX.md.
@@ -20,6 +20,7 @@ Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__
 - Les 5 rouges de la tranche 1 sont aussi rouges sur la prod @ed7fbec01e : préexistants.
 - zero-nav @25bb519e03 : relu OK par chef-uniques-a, routé au 35 sous condition de la preuve sous piège (chef-preuves …tbzv). Bancs navigateur T36 (8) envoyés à chef-preuves (…71k8).
 - Prod = coord/train-ecrans-5 @ed7fbec01e.
+- 17:42Z : MaPlan (36) RENDU à chef-uniques (…cg0d, copie M2 …lp52) : a/t36-maplan-1112 @550e9e2295, rapport docs/t36/MAPLAN-AUS-APP-JSX.md ; 70 lecteurs transposés, 1078 verts ; JETON App.jsx RENDU (je n'en tiens aucun). 5 bancs navigateur demandés à chef-preuves (…11ae). J'attends : verdict MaPlan, preuves chef-preuves (MaPlan 5 bancs, zero-nav-35 …6h2j), chef-train sur T36 @7a3ad26362.
 - 16:58Z : T36 POUR LE 35 = a/t36-35-1112 @7a3ad26362 (union chef-uniques @81a1752953 = T36+m3t2, + prod c502), 22520, 0 signature ; 1072 lecteurs App.jsx, 11324 tests, 0 rouge → RENDU …qchi (copies …yowr/…wq0j). Lancer vitest par ./node_modules/.bin/vitest (consigne chef-train).
 - MaPlan (36) : lecteurs relancés 16:58Z (scratchpad/mp).
 - 16:25Z : prod = c502a3e5b3 (le 34). RÈGLE proxys (M2 16:03Z) appliquée : env -u des npm_config_*proxy, YARN_*, GLOBAL_AGENT_*, DOCKER_*PROXY, ELECTRON_GET_USE_PROXY (liste scratchpad/envu.txt), jamais npx (eslint = node node_modules/eslint/bin/eslint.js). MaPlan : fusions hasinval @58134bb44d + prod c502 ; 15 suffixes eslint (extension …jarm) ; @651be629e3 ; eslint 0 erreur ; E1/E2 verts. (iv) lecteurs : 1074 en cours (scratchpad/mp, mp-lect.json) ; base de comparaison scratchpad/mpbase @ffd86b2d87 (même fusions, SANS déplacement).
