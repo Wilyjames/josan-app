@@ -1,0 +1,114 @@
+diff --git a/src/__tests__/preuves-1111/off-l-03-netz-tot-lesen.test.js b/src/__tests__/preuves-1111/off-l-03-netz-tot-lesen.test.js
+new file mode 100644
+index 0000000000..990fdb2f0d
+--- /dev/null
++++ b/src/__tests__/preuves-1111/off-l-03-netz-tot-lesen.test.js
+@@ -0,0 +1,73 @@
++// PR-off-l-03 suite (12.11.2026, M2.fautes-app) — BANC DU PATCH docs/PATCHS-fautes-app-1112/off-l-03-netz-tot-lesen.patch.
++// Mesuré au navigateur (M2.chef-preuves, 09:02Z, EIN) : la porte entre par la mémoire, puis « wird geladen » →
++// « Das Laden dauert zu lange ». Réseau mort, navigator.onLine VRAI : chaque lecture est rejouée 3 fois (1 s + 2 s + 4 s).
++// Attendu sous EIN (start_wache_netz_tot) : la lecture qui tombe ne se rejoue pas, la suivante sert le miroir tout de suite.
++// Attendu sous AUS : rien ne change (les reprises restent). Aucun réseau : `fetch` est un double.
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++
++vi.mock("../../lib/ohneSitzungWache.js", async (orig) => ({ ...(await orig()), ohneSitzungFetch: (holen) => (u, o) => holen()(u, o) }));
++vi.mock("../../lib/demoWeltNetz.js", async (orig) => ({ ...(await orig()), demoWeltFetch: () => (u, o) => globalThis.fetch(u, o), netzGesperrt: () => false }));
++
++let aufrufe = 0;
++const echtFetch = globalThis.fetch;
++let onlineDesc;
++beforeEach(() => {
++  aufrufe = 0;
++  globalThis.fetch = vi.fn(async () => { aufrufe++; throw new TypeError("Failed to fetch"); });
++  onlineDesc = Object.getOwnPropertyDescriptor(globalThis.navigator, "onLine");
++  Object.defineProperty(globalThis.navigator, "onLine", { configurable: true, get: () => true });   // le cas mesuré : onLine ment
++});
++afterEach(() => {
++  globalThis.fetch = echtFetch;
++  if (onlineDesc) Object.defineProperty(globalThis.navigator, "onLine", onlineDesc); else delete globalThis.navigator.onLine;
++  vi.useRealTimers();
++});
++
++async function lesen(supabase) {
++  let fertig = false;
++  const lauf = supabase.from("app_state").select("value,version,updated_at").eq("key", "state:ln")
++    .maybeSingle().then(() => { fertig = true; }, () => { fertig = true; });
++  return { lauf, ist: () => fertig };
++}
++
++describe("off-l-03 · réseau mort, onLine vrai : le démarrage ne rejoue pas chaque lecture", () => {
++  it("EIN : la lecture qui tombe rend la main sans attendre 7 s, une seule tentative", async () => {
++    if (typeof globalThis.window === "undefined") globalThis.window = globalThis;
++    const { supabase } = await import("../../supabase.js");
++    const N = await import("../../data/netzTot.js"); N._netzTotFuerBank(); N.netzTotSchalterSetzen(() => true);
++    vi.useFakeTimers();
++    const l = await lesen(supabase);
++    await vi.advanceTimersByTimeAsync(200);
++    expect(l.ist(), "après 200 ms, la lecture doit avoir rendu la main").toBe(true);
++    await vi.advanceTimersByTimeAsync(10000); await l.lauf;
++    expect(aufrufe, "une seule tentative, réseau mort").toBe(1);
++    expect(N.ohneNetz(), "la suivante se sait sans réseau").toBe(true);
++  });
++  it("EIN : une réponse du serveur efface le savoir", async () => {
++    if (typeof globalThis.window === "undefined") globalThis.window = globalThis;
++    const { supabase } = await import("../../supabase.js");
++    const N = await import("../../data/netzTot.js"); N._netzTotFuerBank(); N.netzTotSchalterSetzen(() => true);
++    N.netzTotMelden();
++    globalThis.fetch = vi.fn(async () => { aufrufe++; return new Response("[]", { status: 200, headers: { "content-type": "application/json" } }); });
++    await supabase.from("app_state").select("value").eq("key", "state:ln");
++    expect(N.ohneNetz()).toBe(false);
++  });
++  it("AUS : rien ne change — postgrest rejoue (4 tentatives)", async () => {
++    if (typeof globalThis.window === "undefined") globalThis.window = globalThis;
++    const { supabase } = await import("../../supabase.js");
++    const N = await import("../../data/netzTot.js"); N._netzTotFuerBank();
++    vi.useFakeTimers();
++    const l = await lesen(supabase);
++    await vi.advanceTimersByTimeAsync(200);
++    expect(l.ist(), "AUS : la lecture attend ses reprises").toBe(false);
++    await vi.advanceTimersByTimeAsync(10000); await l.lauf;
++    expect(aufrufe).toBe(4);
++  });
++  it("storage.js : EIN et réseau mort, la lecture d'une clef sert le miroir sans requête", async () => {
++    const src = (await import("node:fs")).readFileSync(new URL("../../lib/storage.js", import.meta.url), "utf8");
++    const m = src.match(/const ohneNetzJetzt=\(\)=>([^;]*);/);
++    expect(m, "ohneNetzJetzt présent").toBeTruthy();
++    expect(m[1], "ohneNetzJetzt lit aussi le réseau mort").toMatch(/netzTotJetzt\(\)/);
++    expect(src).toMatch(/import \{ netzTotJetzt \} from "\.\.\/data\/netzTot\.js";/);
++  });
++});
+diff --git a/src/lib/storage.js b/src/lib/storage.js
+index 984f5345fd..73f59fd97e 100644
+--- a/src/lib/storage.js
++++ b/src/lib/storage.js
+@@ -458,7 +458,7 @@ function gleichGeschrieben(key,json,ent,teil){
+   if(key!=="state:verwaltung"||ent||(teil&&teil.dok))return false;
+   const g=geprueftWerte.get(key);const bekannt=versionen.get(key);
+   return !!(g&&g.raw===json&&bekannt&&bekannt.v===g.v&&!ausstandHat(key)&&!nachKollision.has(key)&&!memUnsicher.has(key));}
+-const ohneNetzJetzt=()=>typeof navigator!=="undefined"&&navigator.onLine===false;   /* revue 11.11 (P020-F5) : hors ligne, la lecture ne part pas — le catch sert le miroir, comme après un « Failed to fetch » */export async function sGet(rohKey,fb,aus,intern){const key=echteKey(rohKey);spiegelAltlastenEntfernen();werteKontoAngleichen();const gen=kontoGen;
++const ohneNetzJetzt=()=>(typeof navigator!=="undefined"&&navigator.onLine===false)||netzTotJetzt();   /* PR-off-l-03 suite (12.11) : réseau mort, onLine vrai — src/data/netzTot.js, interrupteur AUS */   /* revue 11.11 (P020-F5) : hors ligne, la lecture ne part pas — le catch sert le miroir, comme après un « Failed to fetch » */export async function sGet(rohKey,fb,aus,intern){const key=echteKey(rohKey);spiegelAltlastenEntfernen();werteKontoAngleichen();const gen=kontoGen;
+   if(DEMO)return withFallback(MEM[key],fb);
+   if(istTeamModus()){const fremdImGeste=intern?intern.fremd:gesteFremd(key);   // PR-dispo-c-08 (11.11) : un geste `sSeriell` est ouvert sur la clé et sa lecture est déjà partie — CETTE lecture (relecture d'écran) ne touche pas sa version
+     if(VERSIONS_GEPRUEFT.has(key)&&!ohneNetzJetzt()){const g=await gleicheVersion(key);if(g!==undefined)return zeileHerkunft(key,withFallback(g,fb));}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
+@@ -3386,7 +3386,7 @@ function kontoRueckkehrParken(e){if(!e||typeof e!=="object"||h2Geparkt(e))return
+ //  jamais un CAS de la part sur la valeur entière. Toujours lue en part : elle repart par eigen_schreiben.
+ //  Reprend c34265b29 / 17b26727c (retirés par 2c107f52c faute de sortie à l'écran). Banc : h2ter-teil-353.
+ // ------------------------------------------------------------
+-import { eigenSchluessel as eigenSchluesselLokal } from "./kvEigen.js"; import { frischLesen, frischeAn, frischSitzungWechsel } from "./frische.js";   // LOT FRAÎCHEUR 11.11
++import { eigenSchluessel as eigenSchluesselLokal } from "./kvEigen.js"; import { frischLesen, frischeAn, frischSitzungWechsel } from "./frische.js"; import { netzTotJetzt } from "../data/netzTot.js";   // LOT FRAÎCHEUR 11.11
+ const TEIL_GEPARKT=Symbol("teil-umfang"),TEIL_FUSION=Symbol("teil-fusion");
+ function alsTeilGelesenJetzt(key){const s=typeof window!=="undefined"?window.storage:null;return !!(s&&typeof s.alsTeilGelesen==="function"&&s.alsTeilGelesen(key)===true);}
+ function teilMerken(e,key,vor,json){if(!e||!eigenSchluesselLokal(key)||!teilSchluessel(key))return;if(alsTeilGelesenJetzt(key))e.teil=true;else if(vor&&vor.teil&&vor.json===json)e.teil=true;}
+diff --git a/src/supabase.js b/src/supabase.js
+index 96a1151e73..5e4dddce14 100644
+--- a/src/supabase.js
++++ b/src/supabase.js
+@@ -57,7 +57,7 @@ if (IST_STAGING && (!welt.url || !welt.key))
+   throw new Error(`[${UMGEBUNG}] Adresse oder Schlüssel fehlen im Build `
+     + "(VITE_SUPABASE_URL_STAGING / VITE_SUPABASE_KEY_STAGING) — kein Rückfall auf die Produktion.");
+ 
+-export const supabase = createClient(welt.url, welt.key, { global: { fetch: frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))) } }); try { if (supabase.rest && typeof supabase.rest.fetch === "function") supabase.rest.fetch = ohneReprisesHorsLigne(supabase.rest.fetch); } catch { /* client sans `rest` (double de banc) : comme avant */ }   /* 046-7 (11.11.2026) : hors ligne (navigator.onLine === false), UN essai part, et son échec n'est pas retenté par postgrest-js (3 reprises 1 s · 2 s · 4 s par GET : « Speichern » grisé 14 s) — l'erreur reste celle du réseau, seul `code` arrête les reprises ; en ligne, rien ne change */ function ohneReprisesHorsLigne(f) { return (u, o) => { const p = f(u, o); return typeof navigator !== "undefined" && navigator.onLine === false && p && typeof p.catch === "function" ? p.catch((e) => { try { if (e && typeof e === "object" && e.code == null) e.code = "ABORT_ERR"; } catch { /* erreur gelée */ } throw e; }) : p; }; } import { ohneSitzungFetch } from "./lib/ohneSitzungWache.js"; import { demoWeltFetch } from "./lib/demoWeltNetz.js"; import { netzGesperrt } from "./lib/demoWeltNetz.js"; if (netzGesperrt()) supabase.realtime.connect = () => {};   // AUDIT 09.11 ⑤ : dans le harnais DEV, le temps réel n'ouvre aucun WebSocket (les canaux restent muets)   // FIX-TANK 08.11 : en monde palette (DEV), rien ne part vers la base   // PERF-0311 Zusatz ③ (03.11.2026) : sans session, aucune requête app_state ni RPC ne part (Prod : 244 × 401/jour en anon) — réponse 401 locale
++export const supabase = createClient(welt.url, welt.key, { global: { fetch: frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))) } }); try { if (supabase.rest && typeof supabase.rest.fetch === "function") supabase.rest.fetch = ohneReprisesHorsLigne(supabase.rest.fetch); } catch { /* client sans `rest` (double de banc) : comme avant */ }   /* 046-7 (11.11.2026) : hors ligne (navigator.onLine === false), UN essai part, et son échec n'est pas retenté par postgrest-js (3 reprises 1 s · 2 s · 4 s par GET : « Speichern » grisé 14 s) — l'erreur reste celle du réseau, seul `code` arrête les reprises ; en ligne, rien ne change */ function ohneReprisesHorsLigne(f) { return (u, o) => { const p = f(u, o); const vorher = typeof navigator !== "undefined" && navigator.onLine === false; return p && typeof p.then === "function" ? p.then((r) => { netzAntwort(); return r; }, (e) => { if (istNetzRejet(e)) netzTotMelden(); if (vorher || netzTotJetzt()) { try { if (e && typeof e === "object" && e.code == null) e.code = "ABORT_ERR"; } catch { /* erreur gelée */ } } throw e; }) : p; }; } import { netzTotMelden, netzAntwort, netzTotJetzt, istNetzRejet } from "./data/netzTot.js";   /* PR-off-l-03 suite (12.11, M2.fautes-app) : réseau mort, onLine vrai — interrupteur start_wache_netz_tot (AUS : comme avant) */ import { ohneSitzungFetch } from "./lib/ohneSitzungWache.js"; import { demoWeltFetch } from "./lib/demoWeltNetz.js"; import { netzGesperrt } from "./lib/demoWeltNetz.js"; if (netzGesperrt()) supabase.realtime.connect = () => {};   // AUDIT 09.11 ⑤ : dans le harnais DEV, le temps réel n'ouvre aucun WebSocket (les canaux restent muets)   // FIX-TANK 08.11 : en monde palette (DEV), rien ne part vers la base   // PERF-0311 Zusatz ③ (03.11.2026) : sans session, aucune requête app_state ni RPC ne part (Prod : 244 × 401/jour en anon) — réponse 401 locale
+ // L'ŒIL SAIT OÙ IL EST, MÊME SANS SESSION : le monde choisi et l'adresse
+ // publique de son projet sont lisibles sur la page (`window.__JOSAN_WELT__`).
+ // Lu par les sondes « ohne Sitzung » et par toute vérification à l'écran

@@ -50,3 +50,8 @@ retour en ligne (voir ⚠).
 - `src/__tests__/preuves-1111/off-l-03-schalter-gemerkt.test.js` (dans le wagon) : la valeur gardée, son effacement, la liste bornée.
 - `src/__tests__/preuves-1111/off-l-03-startwache-netz-tot.test.js` (dans le .patch) : la garde, EIN/AUS.
 - Navigateur : sonde off-l-03 (m2/p-off-l-1111), par M2.chef-preuves sous piège.
+
+## Mise à jour 12.11 (part 3) — le même interrupteur coupe aussi les reprises réseau mort
+EIN, quand la dernière requête est tombée sans réponse du serveur (moins de 30 s), les lectures ne sont plus rejouées
+3 fois et storage.js sert le miroir sans requête (src/data/netzTot.js ; PATCH docs/PATCHS-fautes-app-1112/off-l-03-netz-tot-lesen.md).
+Toujours rien à compter au serveur : le comportement est local à l'appareil.

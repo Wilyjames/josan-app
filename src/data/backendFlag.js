@@ -401,3 +401,4 @@ export function schalterAnGemerkt(domain) {
   if (!GEMERKTE_SCHALTER.includes(domain)) return false;
   try { return typeof localStorage !== "undefined" && JSON.parse(localStorage.getItem(GEMERKT_KEY) || "{}")[domain] === "an"; } catch { return false; }
 }
+import { netzTotSchalterSetzen } from "./netzTot.js"; netzTotSchalterSetzen((k) => schalterAnGemerkt(k));   // PR-off-l-03 suite (12.11, M2.fautes-app) : le réseau mort lit l'interrupteur gardé sur l'appareil (ajouté en fin : lignes citées par numéro)
