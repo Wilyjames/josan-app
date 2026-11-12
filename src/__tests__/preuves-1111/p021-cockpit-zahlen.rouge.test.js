@@ -9,17 +9,18 @@
 // contre Wochenbilanz « 7 SCHICHTEN · 53:00 NETTO-STUNDEN » (base « geplant »).
 // « Ist-Zeiten bestätigen » montre « 09.11-15.11.26_1_1_0 » quand la Schicht
 // de l'Ist n'existe plus dans le plan.
-/* global process */
+// RÉÉCRITURE DÉCLARÉE n°2 (M2.chef-preuves, 12.11.2026, ordre de M2 07:33Z, règle A …dvpj) : le banc n'appelle
+//  plus `node p021-_bank021.mjs` par execFileSync. Il importe le module et joue le scénario DANS vitest, où la garde
+//  setupFiles voit Chromium. TZ=UTC est posé pour le monde de banc pendant le scénario, comme le faisait l'ancien
+//  processus enfant, puis rendu. Mêmes assertions (8).
 import { describe, it, expect, beforeAll } from "vitest";
-import { execFileSync } from "node:child_process";
-import path from "node:path";
+import { lauf } from "./p021-_bank021.mjs";
 
 let r = null;
-beforeAll(() => {
-  const aus = execFileSync(process.execPath, [path.join("src", "__tests__", "preuves-1111", "p021-_bank021.mjs"), "cockpit"],
-    { env: { ...process.env, TZ: "UTC" }, encoding: "utf8", timeout: 600000, maxBuffer: 1 << 26 });
-  const zeile = aus.split("\n").find((z) => z.startsWith("ERGEBNIS "));
-  r = JSON.parse(zeile.slice("ERGEBNIS ".length));
+beforeAll(async () => {
+  const tzAvant = process.env.TZ; process.env.TZ = "UTC";
+  try { r = await lauf("cockpit"); }
+  finally { if (tzAvant === undefined) delete process.env.TZ; else process.env.TZ = tzAvant; }
 }, 600000);
 
 describe("Parcours 021 · Cockpit ⇄ Lage ⇄ Wochenbilanz (même semaine, même jour)", () => {
