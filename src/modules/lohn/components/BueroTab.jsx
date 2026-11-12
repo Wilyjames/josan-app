@@ -894,7 +894,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                     <textarea className="inp ta" rows={3} value={grund}
                       onChange={(e) => setGrund(e.target.value)} /></label>
                   <button className="btn-mini" disabled={!grund.trim()} onClick={async () => {
-                    try {
+                    if (!(await frage({ titel: tt("Büro-Monat wieder öffnen"), text: `${monat} · „${grund.trim()}“`, details: tt("Die Büro-Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."), gefahr: true, okLabel: tt("Öffnen") }))) return; try {   // L29 (M1.ba-03b) : comme le mois chantier (MonatsAbschluss.jsx:231), une confirmation avant de rouvrir
                       await bueroRepository.monatOeffnen(monat, grund, wer, drole || null, schreibRechte);
                       setOeffnenOffen(false); setGrund("");
                       toast && toast(tt("Monat wieder geöffnet"));

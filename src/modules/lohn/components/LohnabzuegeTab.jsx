@@ -498,7 +498,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                     <td data-lbl={tt("Status")}>
                       {a.status === "abgezogen"
                         ? <span className="kf-chip blau">✂ {tt("abgezogen")}{a.abzugMonat ? " · " + anzeigeDatum(a.abzugMonat) : ""}</span>
-                        : a.status === "abgelehnt" ? <span className="kf-chip rot">✕ {tt("abgelehnt")}</span>
+                        : a.status === "abgelehnt" ? <span className="kf-chip grau" data-l30="abgelehnt-grau">✕ {tt("abgelehnt")}</span>
                         : a.status === "genehmigt"
                           ? <>
                             <span className={"kf-chip " + (st.stufe === "ueberfaellig" ? "rot" : "gruen")}>
