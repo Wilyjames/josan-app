@@ -31,7 +31,8 @@ async function alsAdmin(fn) {   // un administrator (config.write) connecté, co
     return r;
   } catch (e) { await db.exec("rollback"); throw e; }
 }
-const VIER = ["baustellen_fotos", "fahrgemeinschaft_fahrten", "buero_zeiten", "datencenter_dokument_overlay", "projekte", "nachtraege"];   // + un couple mère ← fille (FK non différable, A.mig …tkhw)
+const VIER = ["baustellen_fotos", "fahrgemeinschaft_fahrten", "buero_zeiten", "datencenter_dokument_overlay", "projekte", "nachtraege",
+  "baustellen", "mitarbeiter", "schichten", "zuweisungen", "checkins"];   // + mères ← filles (FK non différables, A.mig …tkhw/…mqdy) : projekte ← nachtraege ; baustellen ← schichten ← zuweisungen ← checkins, mitarbeiter ← zuweisungen
 async function abdruck() {   // par table : nombre de lignes et md5 de toutes les colonnes (deleted_at comprise)
   const r = {};
   for (const t of VIER) {
@@ -57,12 +58,18 @@ beforeAll(async () => {
   await q(`insert into public.buero_zeiten (mitarbeiter_ref, datum, stunden) values ('t25-ma', '2026-12-10', 7.5)`);
   const pj = await q(`insert into public.projekte (titel) values ('T25 Musterprojekt') returning id`);
   await q(`insert into public.nachtraege (projekt_id, nr, betreff) values ($1, 'N-001', 'Mehrmenge')`, [pj[0].id]);
+  const bs = await q(`insert into public.baustellen (name) values ('T25 Musterbaustelle') returning id`);
+  const ma = await q(`insert into public.mitarbeiter (name) values ('Erika Muster') returning id`);
+  const sc = await q(`insert into public.schichten (baustelle_id, datum) values ($1, '2026-12-14') returning id`, [bs[0].id]);
+  const zw = await q(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [sc[0].id, ma[0].id]);
+  await q(`insert into public.checkins (zuweisung_id) values ($1)`, [zw[0].id]);
   await q(`insert into public.buero_zeiten (mitarbeiter_ref, datum, stunden, geloescht, geloescht_am, loesch_grund) values ('t25-ma', '2026-12-11', 4, true, '2026-11-12T10:00:00Z', 'Doppelt erfasst')`);
   vorher = await abdruck();
   const s = await q("insert into public.sicherungen (art, quelle, grund, inhalt) values ((enum_range(null::public.sicherung_art))[1], 'banc', 't25', '{}'::jsonb) returning id");
   await alsAdmin(() => q("select public.sicherung_tabellen_schreiben($1)", [s[0].id]));
   photo = (await q("select count(*)::int n from public.sicherung_tabellen where sicherung_id = $1", [s[0].id]))[0].n;
-  for (const t of [...VIER].reverse()) await q(`delete from public.${t}`);   // banc : on perd tout, la restauration doit TOUT rendre
+  const inFoto = new Set((await q("select tabelle from public.sicherung_tabellen where sicherung_id = $1", [s[0].id])).map((x) => x.tabelle));
+  for (const t of [...VIER].reverse()) if (inFoto.has(t)) await q(`delete from public.${t}`);   // banc : on perd tout ce que la photo porte, la restauration doit TOUT rendre
   rueck = (await alsAdmin(() => q("select public.wiederherstellung_tabellen($1) r", [s[0].id])))[0].r;
   nachher = await abdruck();
   ergebnis = await q(`select array_to_string(proacl, ' ') acl from pg_proc where proname = 'wiederherstellung_tabellen'`);
@@ -70,11 +77,27 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); });
 
 describe("T25 · 431310 · la restauration rend les tables à colonne générée", () => {
+  it("⓪ la photo porte les couples mère ← fille du banc (sinon il ne prouve rien)", async () => {
+    const t = (await q("select tabelle from public.sicherung_tabellen st join public.sicherungen s on s.id = st.sicherung_id where s.grund = 't25'")).map((x) => x.tabelle);
+    expect(t).toEqual(expect.arrayContaining(["projekte", "nachtraege", "schichten", "zuweisungen", "checkins"]));
+  });
   it("① chaque table de la photo rentre", () => { expect(photo).toBeGreaterThan(0); expect(rueck.tabellen).toBe(photo); });
   it("② les 4 tables + projekte ← nachtraege (la fille attend sa mère) : mêmes lignes (compte et md5 de toutes les colonnes, deleted_at recalculée)", () => {
-    expect(Object.values(vorher).map((x) => x.n)).toEqual([2, 2, 2, 3, 1, 1]);
+    expect(Object.fromEntries(Object.entries(vorher).map(([t, x]) => [t, x.n]))).toMatchObject({ baustellen_fotos: 2, fahrgemeinschaft_fahrten: 2, buero_zeiten: 2, datencenter_dokument_overlay: 3, projekte: 1, nachtraege: 1, schichten: 1, zuweisungen: 1, checkins: 1 });
     expect(nachher).toEqual(vorher);
   });
+  it("⑤ la mère manque dans la photo : « nicht wiederherstellbar (Fremdschlüssel) » (23503), et TOUT est annulé", async () => {
+    const s = (await q("select id from public.sicherungen where grund = 't25'"))[0].id;
+    const alt = (await q("select zeilen from public.sicherung_tabellen where sicherung_id = $1 and tabelle = 'projekte'", [s]))[0].zeilen;
+    await q("update public.sicherung_tabellen set zeilen = '[]'::jsonb where sicherung_id = $1 and tabelle = 'projekte'", [s]);
+    const avant = await abdruck();
+    let e; try { await alsAdmin(() => q("select public.wiederherstellung_tabellen($1)", [s])); } catch (x) { e = x; }
+    expect(e?.code).toBe("23503");
+    expect(String(e?.message)).toMatch(/nachtraege nicht wiederherstellbar \(Fremdschlüssel\)/);
+    expect(await abdruck()).toEqual(avant);
+    await q("update public.sicherung_tabellen set zeilen = $2 where sicherung_id = $1 and tabelle = 'projekte'", [s, JSON.stringify(alt)]);
+  });
+
   it("④ une table qui refuse sa photo n'est plus avalée : la restauration lève et TOUT est annulé", async () => {
     const s = (await q("select id from public.sicherungen where grund = 't25'"))[0].id;
     await q(`update public.sicherung_tabellen set zeilen = '[{"dokument_id": null, "name": "kaputt"}]'::jsonb
