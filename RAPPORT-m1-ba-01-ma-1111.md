@@ -306,3 +306,19 @@ Suites : antraege + maDesign2 + zeitbefund + lohn : 521 fichiers / 4630 verts ; 
   - git merge dans les 3 branches ;
   - rejeu local du pointer hors ligne : LIB-1 est dans le 33a (l-refus-7, d603bec26d), donc le faux 403 du Verlauf doit avoir disparu ;
   - rejeu de Ganze Woche, Stunden, Vorschüsse.
+
+## 24. Lot neuf (07:00Z) : défauts 3 et 4, branche `m1/ba-01-edge-version-1112` @cb8c4f9dbd
+- **3)** FUNKTION_VERSION montée : admin-accounts v17, notify v13, backfill v2.
+  - Registre `supabase/functions/FUNKTION_VERSIONEN.json` : sha256 de chaque source sans sa ligne de version ; la première entrée = la prod 33.
+  - Banc `m1-ba01-edge-version` : 4 rouges avant, 19 verts après.
+  - AUS-02..05 (@9639cf7574) est fusionné dans le wagon : ces commits ne sont pas dans la prod 33. Ils apportent 2 rouges (rollen-liste, n463 ⑦), signalés à M2.
+- **4)** Fiche `docs/ops/auth-uri-allow-list.md` :
+  - liste prod exacte : apex et www, chacun nu et en `/**` ;
+  - le staging va dans la liste de son propre projet ;
+  - commande GET config/auth pour A ; rien lu en prod ;
+  - le banc `redirect-ursprung` garde la fiche vraie.
+- RENDU WAGON envoyé à A (…070559Z).
+- Nouvelle règle navigateur d'A (06:55Z) : `gesten.mjs` n'est plus lancé. Le rejeu du 33a passera par vitest, avec la garde 6dfaaf9adb et `env -u` des 4 variables.
+
+## POINT D'ARRÊT (07:07Z)
+J'attends le 33a en prod : fusion dans les branches, puis rejeu vitest du pointer hors ligne (LIB-1 doit avoir disparu) et des autres gestes. J'attends aussi la réponse de M2 sur ses 2 rouges.
