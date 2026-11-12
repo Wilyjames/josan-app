@@ -20,7 +20,7 @@
 | exclu | kf-lt-* (hotfix A), material/kraftstoff (M1.zero-responsive) | 9 | 8 | constat au porteur |
 
 ## POINT D'ARRÊT (04:44Z, 12.11)
-Train 33 en prod @8ccb1e3112. BLOQUÉ A.chef-train (…t3da) : W4 sort du 33a, 142 > MAX_ASSETS 140 (prod 134). Comptes : W5 136, W5b 136, W5+W5b 138 → W4, W5 et W5b sont RETIRÉS et refaits sans fichier de plus. Fenêtres actives : W4b (M3.css-divers-2, session_01XpNVG2wbiQ18ogZ2ZDgwE4), W5c (M3.css-cibles-2, session_01XpNVG3W74yJuVe3TD1qDFH).
+Train 33 en prod @8ccb1e3112. BLOQUÉ A.chef-train (…t3da) : W4 sort du 33a, 142 > MAX_ASSETS 140 (prod 134). Comptes : W5 136, W5b 136, W5+W5b 138 → W4, W5 et W5b sont RETIRÉS et refaits sans fichier de plus. Fenêtres actives : W5c (M3.css-cibles-2, session_01XpNVG3W74yJuVe3TD1qDFH).
 | wagon | branche @tête | état |
 |---|---|---|
 | W1-team | m3/css-team-1111 @8af49d0499 | express 33a (gelée) |
@@ -30,7 +30,7 @@ Train 33 en prod @8ccb1e3112. BLOQUÉ A.chef-train (…t3da) : W4 sort du 33a, 1
 | W5-cibles | m3/css-cibles-1111 @b26f00f934 | rendu, verdict attendu |
 | W5b-cibles-modules | m3/css-cibles-modules-1111 @9cf262fa10 | rendu, verdict attendu |
 | W6-fuhrpark-kw | m3/css-fuhrpark-kw-1111 @deb3c00c12 | rendu, verdict attendu (dist/assets 135 seul, +1) |
-| W4b-divers-2 | m3/css-divers-2-1111 | ouverte 04:41Z (W4 sans chunk, pour le 34) |
+| W4b-divers-2 | m3/css-divers-2-1111 @bb9e1ef710 | RENDU WAGON à A 05:20Z (134 assets, 15/15) ; archivée |
 | W5c-cibles-2 | m3/css-cibles-2-1111 | ouverte 04:43Z (W5+W5b regroupés, 0 fichier de plus) |
 | W7-cibles-app | m3/css-cibles-app-1111 @8ea60c1142 | RENDU WAGON à A 04:45Z (sans FAUTE, dist/assets 134) ; fenêtre archivée |
 FAIT après le train 33 : (b) jeton styles.js demandé à A (…t34q) ; (c) FAUTE ma-gold envoyée à A.chef-uniques (…anhp) ; W7 lancée ; ma-gold POSÉ par A.chef-uniques (a/chef-uniques-magold-1111 @7bbb5a99e1, 4/4 vert). Attendu : réponse jeton, verdicts W5/W5b/W6, RENDU W7.
