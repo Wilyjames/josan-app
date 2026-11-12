@@ -2453,28 +2453,58 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
   const recht = maAnsichtSchreibrecht(viewAs);
   if (!recht.darfSchreiben) throw new Error(MA_ANSICHT_SPERRWORT);
   if (!clean(text)) throw new Error("Beschreibung ist Pflicht.");
-  const u = (await _roh.liste()).find((x) => x.id === unterkunftId);
-  // M1.ba-01 (12.11.2026, FAUTE ba-05 …3ahu) : sous l'interrupteur, le signalement devient un CAS
-  // (state:unterkunft_probleme : statut, réponse, vu par le bureau ET par le MA). Éteint : comme avant, à l'identique.
-  const fall = ukProblemFallAn();
-  let p = null;
-  if (fall) {
-    const alt = await ukProblemeListe();
-    const schon = alt.find((x) => x.status !== "erledigt" && (x.unterkunftId || null) === (unterkunftId || null) && x.text === clean(text));
-    if (schon) return schon;   // le même cas OUVERT ne s'empile pas
-    p = { id: rid(), unterkunftId: unterkunftId || null, haus: u ? u.name : null, text: clean(text), fotoId: fotoId || null,
-      status: "offen", von: akteur || null, maId: (maId != null && maId !== "") ? String(maId) : await ukMaIdVonName(akteur), ts: new Date().toISOString() };
-    await sSet(UK_PROBLEM_KEY, { probleme: [...alt, p] });
-  }
+  const u = (await _roh.liste()).find((x) => x.id === unterkunftId);  const { p, schon } = await ukFallAnlegen({ unterkunftId, text, fotoId, maId, akteur, u }); if (schon) return schon;   // M1.ba-01 12.11 (T03) : sous l'interrupteur, le signalement devient un CAS (fin de fichier)
   await logEreignis({ domaene: "unterkunft", aktion: "problem_gemeldet", akteur,
     ref: p ? p.id : (unterkunftId || null), details: { text: clean(text), haus: u ? u.name : null, ...(p ? { unterkunftId: unterkunftId || null } : {}) } });
   for (const drole of UNTERKUNFT_PROBLEM_EMPFAENGER)
     await melde({ ...(p ? { id: ukProblemGlockenId(p.id, drole) } : {}), an: "dispo:" + drole, typ: "unterkunft_problem", prioritaet: "warnung",
       titel: `Unterkunft-Problem${u ? ": " + u.name : ""}`,
       text: clean(text), ziel: { view: "unterkunft" } });
-  if (p) queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK });
-  return p || true;
+  if (p) queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK }); return p || true;
 }
+
+// ------------------------------------------------------------
+//  WORTLAUT 322 — LE DERNIER TOUR DE LA PRÜFUNG, VISIBLE.
+//
+//  LE DÉFAUT QUE J'AI TROUVÉ À L'ÉCRAN, le 01.10 à 23 h 30, en cherchant la
+//  preuve que le veilleur travaille : RIEN NE SE VOYAIT. Aucun candidat
+//  inscrit, aucune trace, et donc aucun moyen de distinguer deux situations
+//  opposées :
+//   · le veilleur a tourné et s'est ABSTENU à juste titre (personne du monde
+//     de démonstration n'a d'adresse de chantier, donc la question n'a pas
+//     d'objet) ;
+//   · le veilleur n'a PAS tourné du tout.
+//
+//  J'avais bâti le compte rendu que la fenêtre intégratrice avait demandé
+//  (« ce que le tour écarte, il le NOMME »), et je l'avais laissé mourir dans
+//  la mémoire du veilleur. C'est mon propre reproche favori : la règle est
+//  juste, et rien ne l'appelle.
+//
+//  Ce que cette porte garde est donc un ÉTAT, pas un acte : l'heure du dernier
+//  tour, ce qu'il a pu lire, ce qu'il a inscrit, retiré, et écarté avec les
+//  causes. Elle n'écrit PAS au Verlauf : un veilleur passe toutes les
+//  secondes, et le registre des actes humains ne doit pas être noyé par le
+//  battement d'une machine.
+// ------------------------------------------------------------
+// ============================================================
+//  LE COMPTE RENDU DU TOUR N'EST PAS UN MAGASIN — retiré le 02.10.
+//
+//  Il a vécu ici une nuit, sous `state:unterkunft_pruefung`, et trois
+//  gardes de la maison ont rougi d'un coup, chacune avec raison :
+//   · n°158 — une porte qui écrit sans laisser de trace au Verlauf ;
+//   · la garde des écritures muettes — `unterkunft` figure parmi les
+//     modules qui tracent TOUT, et je lui avais fait perdre ce rang ;
+//   · la portée de la sauvegarde — une clé `state:` hors de BACKUP_KEYS
+//     se perd sans bruit à la restauration.
+//
+//  Les trois disent la même chose, et elles ont raison : ce compte rendu
+//  n'est l'acte de personne et ne survit à rien. Il décrit le DERNIER tour
+//  de CETTE session ; après un rechargement, le veilleur repasse dans la
+//  seconde et le réécrit. Le persister n'achetait rien et créait une dette.
+//  Il vit maintenant dans le cache de React Query (`UNTERKUNFT_LAUF_QK`,
+//  pruefung.js), posé par le veilleur et lu par l'écran.
+// ============================================================
+
 
 // ------------------------------------------------------------
 //  M1.ba-01 · 12.11.2026 — LE CAS « Unterkunft-Problem » (FAUTE ba-05 …062958Z-3ahu), sur le modèle
@@ -2530,45 +2560,14 @@ export async function unterkunftProblemErledigen(id, { antwort, akteur, drole, s
   queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK });
   return neu;
 }
-
-// ------------------------------------------------------------
-//  WORTLAUT 322 — LE DERNIER TOUR DE LA PRÜFUNG, VISIBLE.
-//
-//  LE DÉFAUT QUE J'AI TROUVÉ À L'ÉCRAN, le 01.10 à 23 h 30, en cherchant la
-//  preuve que le veilleur travaille : RIEN NE SE VOYAIT. Aucun candidat
-//  inscrit, aucune trace, et donc aucun moyen de distinguer deux situations
-//  opposées :
-//   · le veilleur a tourné et s'est ABSTENU à juste titre (personne du monde
-//     de démonstration n'a d'adresse de chantier, donc la question n'a pas
-//     d'objet) ;
-//   · le veilleur n'a PAS tourné du tout.
-//
-//  J'avais bâti le compte rendu que la fenêtre intégratrice avait demandé
-//  (« ce que le tour écarte, il le NOMME »), et je l'avais laissé mourir dans
-//  la mémoire du veilleur. C'est mon propre reproche favori : la règle est
-//  juste, et rien ne l'appelle.
-//
-//  Ce que cette porte garde est donc un ÉTAT, pas un acte : l'heure du dernier
-//  tour, ce qu'il a pu lire, ce qu'il a inscrit, retiré, et écarté avec les
-//  causes. Elle n'écrit PAS au Verlauf : un veilleur passe toutes les
-//  secondes, et le registre des actes humains ne doit pas être noyé par le
-//  battement d'une machine.
-// ------------------------------------------------------------
-// ============================================================
-//  LE COMPTE RENDU DU TOUR N'EST PAS UN MAGASIN — retiré le 02.10.
-//
-//  Il a vécu ici une nuit, sous `state:unterkunft_pruefung`, et trois
-//  gardes de la maison ont rougi d'un coup, chacune avec raison :
-//   · n°158 — une porte qui écrit sans laisser de trace au Verlauf ;
-//   · la garde des écritures muettes — `unterkunft` figure parmi les
-//     modules qui tracent TOUT, et je lui avais fait perdre ce rang ;
-//   · la portée de la sauvegarde — une clé `state:` hors de BACKUP_KEYS
-//     se perd sans bruit à la restauration.
-//
-//  Les trois disent la même chose, et elles ont raison : ce compte rendu
-//  n'est l'acte de personne et ne survit à rien. Il décrit le DERNIER tour
-//  de CETTE session ; après un rechargement, le veilleur repasse dans la
-//  seconde et le réécrit. Le persister n'achetait rien et créait une dette.
-//  Il vit maintenant dans le cache de React Query (`UNTERKUNFT_LAUF_QK`,
-//  pruefung.js), posé par le veilleur et lu par l'écran.
-// ============================================================
+async function ukFallAnlegen({ unterkunftId, text, fotoId, maId, akteur, u }) {
+  // (state:unterkunft_probleme : statut, réponse, vu par le bureau ET par le MA). Éteint : comme avant, à l'identique.
+  if (!ukProblemFallAn()) return { p: null, schon: null };
+  const alt = await ukProblemeListe();
+  const schon = alt.find((x) => x.status !== "erledigt" && (x.unterkunftId || null) === (unterkunftId || null) && x.text === clean(text));
+  if (schon) return { p: null, schon };   // le même cas OUVERT ne s'empile pas
+  const p = { id: rid(), unterkunftId: unterkunftId || null, haus: u ? u.name : null, text: clean(text), fotoId: fotoId || null,
+    status: "offen", von: akteur || null, maId: (maId != null && maId !== "") ? String(maId) : await ukMaIdVonName(akteur), ts: new Date().toISOString() };
+  await sSet(UK_PROBLEM_KEY, { probleme: [...alt, p] });
+  return { p, schon: null };
+}
