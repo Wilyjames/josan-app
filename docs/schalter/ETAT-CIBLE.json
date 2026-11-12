@@ -1085,6 +1085,15 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/fuhrpark-protokoll-datum.md",
    "migration": "20261112418510_t08_fuhrpark_protokoll_datum.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "dokumente:ketten_filter_vorher",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/dokumente-ketten-filter-vorher.md",
+   "migration": "20261112431340_m2_dokumente_ketten_filter_vorher.sql"
   }
  ]
 }
