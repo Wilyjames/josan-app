@@ -26,6 +26,9 @@ export const ZEIT_MELDUNG_SCHALTER = "zeit:nachmeldung_reklamation";
 export const NACHMELDUNG = "nachmeldung";
 export const REKLAMATION = "reklamation";
 export const ZEIT_MELDUNG_TYPEN = Object.freeze([NACHMELDUNG, REKLAMATION]);
+/** Ajout M1 (12.11, constat ba-04) : une Ist SAISIE PAR UN AUTRE (Sakra : App.jsx « Ist für das Team », zeitbefund
+ *  istSetzen ; ou la Dispo) se conteste — une « reklamation » de cette nature, au Lohn ET à qui l'a saisie. */
+export const IST_BESTREITEN = "ist_bestreiten";
 
 /** Le Schalter ; toute erreur de lecture = AUS. */
 export function zeitMeldungAn() {
@@ -52,6 +55,26 @@ export const istZeitMeldung = (typ) => ZEIT_MELDUNG_TYPEN.includes(String(typ ||
 export function darfZeitMeldungEntscheiden(drole, typ) {
   const l = ZEIT_MELDUNG_ENTSCHEIDER[String(typ || "")];
   return !!(l && l.includes(String(drole || "")));
+}
+
+const nameGleich = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+/** Qui a saisi cette Ist, si ce n'est PAS le Mitarbeiter lui-même — sinon null. `roh` = `befund.istFuer(e)` (Zeitbefund :
+ *  `quelle` = la dernière main {wer, kanal}, `meldung` = ce que le MA a déclaré). Sans heure, ou sans auteur connu : null
+ *  (on ne conteste pas une ligne dont on ne sait pas qui l'a écrite ; « Reklamieren » d'un mois clos reste possible). */
+export function fremdErfasst(roh, name) {
+  if (!roh || typeof roh !== "object" || !(roh.von || roh.bis) || !String(name || "").trim()) return null;
+  const q = roh.quelle && typeof roh.quelle === "object" ? roh.quelle : null;
+  if (q && q.wer) return nameGleich(q.wer, name) ? null : { wer: String(q.wer).trim(), kanal: q.kanal || null };
+  const m = roh.meldung && typeof roh.meldung === "object" ? roh.meldung : null;
+  if (m && m.wer && !nameGleich(m.wer, name)) return { wer: String(m.wer).trim(), kanal: null };
+  return null;
+}
+/** Les cloches EN PLUS du Lohn pour une Ist contestée : le Sakra (son compte MA), sinon l'Einsatzleitung. Forme bornée :
+ *  App.jsx ne prend que `ma:<id>` ou `dispo:einsatzleiter` (au plus deux). */
+export function bestreitenGlocken(fremd, sakraMaId) {
+  if (!fremd) return [];
+  if (fremd.kanal === "sakra" && /^[\w-]{1,64}$/.test(String(sakraMaId || ""))) return ["ma:" + sakraMaId];
+  return ["dispo:einsatzleiter"];
 }
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -97,9 +120,10 @@ export function nachmeldungPayload(f, { monatZu = false, entwurfId = null, jetzt
     ...(entwurfId ? { entwurfId } : {}), ...(jetzt ? { erstellt: jetzt } : {}),
   };
 }
-export function reklamationPayload(f, { bezug = null, monatZu = false, fileAtt = null, entwurfId = null, jetzt = null } = {}) {
+export function reklamationPayload(f, { bezug = null, monatZu = false, fileAtt = null, entwurfId = null, jetzt = null, fremd = null, sakraMaId = null } = {}) {
   return {
     von: f.datum, bis: f.datum, detail: String(f.motiv).trim(),
+    ...(fremd ? { art: IST_BESTREITEN, erfasstVon: { wer: fremd.wer, kanal: fremd.kanal || null }, glockeAuch: bestreitenGlocken(fremd, sakraMaId) } : {}),
     bezug: bezug ? { einsatzId: bezug.id || null, baustelle: bezug.site || bezug.baustelle || null, quelle: bezug.src || null, netMin: bezug.net || 0 } : null,
     monatAbgeschlossen: !!monatZu, zaehltNicht: true,
     ...(fileAtt ? { fileAtt } : {}), ...(entwurfId ? { entwurfId } : {}), ...(jetzt ? { erstellt: jetzt } : {}),
@@ -117,7 +141,7 @@ export function meineZeitMeldungen(antraege, name) {
 /** Le statut en clair, pour le Mitarbeiter. */
 export function zeitMeldungStatus(a) {
   const s = String((a && a.status) || "").trim();
-  if (s === "genehmigt" || s === "angenommen") return { text: a.typ === REKLAMATION ? "angenommen — wird korrigiert" : "angenommen — wird eingeplant", c: "g" };
+  if (s === "genehmigt" || s === "angenommen") return { text: a.typ === REKLAMATION ? "angenommen — wird korrigiert" : "angenommen — wird eingeplant", c: "g" };   // la correction elle-même : par l'app (Lohn / Sakra), jamais par cette demande
   if (s === "erledigt") return { text: "erledigt", c: "g" };
   if (s === "abgelehnt") return { text: "abgelehnt", c: "r", grund: (a && (a.entscheidGrund || a.grund)) || "" };
   if (s === "storniert" || s === "zurueckgezogen") return { text: "zurückgezogen", c: "p" };
