@@ -15,7 +15,8 @@
 //   ⑤ octobre rouvert (réouverture officielle) → accepté ;
 //   ⑥ AUS : la réponse est celle d'avant (le changement d'octobre passe) ;
 //     service_role : passe.
-//  ROUGE SANS LE CORRECTIF : T14_OHNE=1 (la base sans 431130) → ① ③ ④ rouges.
+//   ⑦ semaine archivée (deleted_at) d'un mois clos : un client resté ouvert ne la réécrit pas.
+//  ROUGE SANS LE CORRECTIF : T14_OHNE=1 (la base sans 431130) → ① ③ ④ ⑦ rouges.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -232,5 +233,23 @@ describe("⑥ AUS et service_role : rien ne change", () => {
     const r = await q(`select has_function_privilege('authenticated', 'public.plan_woche_schreiben_monat_vorher(text, jsonb, jsonb)', 'execute') a,
                               has_function_privilege('authenticated', 'public.plan_woche_schreiben(text, jsonb, jsonb)', 'execute') b`);
     expect(r[0]).toEqual({ a: false, b: true });
+  });
+});
+
+describe("⑦ semaine archivée (deleted_at, T21) d'un mois clos", () => {
+  it("un client resté ouvert (empreintes d'avant l'archivage) ne réécrit pas octobre", async () => {
+    const T = "t14-7";
+    await neueWoche(T);
+    const l = await lesen(T);
+    await q("update public.plan_wochen set deleted_at = now() where tag = $1", [T]);
+    const vor = (await q(`select s.roh ->> 0 u from public.schichten s join public.plan_bloecke b on b.id = s.block_id
+      join public.plan_wochen w on w.id = b.woche_id where w.tag = $1 order by b.block_index, s.wochentag`, [T])).map((z) => z.u);
+    const woche = structuredClone(l.woche); woche.blocks[0].d[0][0] = "05:00-23:00";
+    const r = await schreiben(T, woche, l.gelesen);
+    expect(r, JSON.stringify(r)).toMatchObject({ ok: false, code: "monat_geschlossen" });
+    const nach = (await q(`select s.roh ->> 0 u from public.schichten s join public.plan_bloecke b on b.id = s.block_id
+      join public.plan_wochen w on w.id = b.woche_id where w.tag = $1 order by b.block_index, s.wochentag`, [T])).map((z) => z.u);
+    expect(nach).toEqual(vor);
+    expect((await q("select deleted_at is not null a from public.plan_wochen where tag = $1", [T]))[0].a).toBe(true);
   });
 });
