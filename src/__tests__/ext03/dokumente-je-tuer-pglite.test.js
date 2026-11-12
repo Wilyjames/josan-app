@@ -192,6 +192,9 @@ describe("ce que la règle ferme", () => {
   }, 60000);
   it("rejouable", async () => {
     const q = "select bereich, recht, regel from public.app_state_teilrecht where grundschluessel = 'state:dokumente' order by bereich";
+    // 12.11 (M3.ln-ordre) : une migration postérieure (20261112990100 umlauf-natur) affine ces parts ;
+    // « rejouable » = rejouer 030200 deux fois donne la même chose (le premier tour remet sa forme à elle).
+    await db.exec(fs.readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
     const vor = (await db.query(q)).rows;
     await db.exec(fs.readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
     expect((await db.query(q)).rows).toEqual(vor);
