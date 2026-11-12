@@ -141,3 +141,14 @@ Restes (constats, fichiers pris ou à A) : postfach ✓ (BaustellenPostfach), st
 - Wagons de correction restants :
   - n° 2 : panneau de notifications glocke.aktion-* (22 px, 1,08:1 en sombre ; porteur styles.js) ;
   - n° 4 : CLS 0,22 de chat⧉neue-nachricht en sombre.
+
+## POINT D'ARRÊT 09:07Z — wagons de correction
+| wagon | branche | tête | état |
+|---|---|---|---|
+| H-CSS-POSTFACH (hotfix) | m3/h-css-postfach-1112 | bb1434959b | LIVRÉ, RENDU à A …zf7o |
+| W8-navfaden | m3/css-navfaden-1112 | f14222bbc0 | LIVRÉ (dispo, reprise de gf), RENDU à A.chef-train …1jc1 |
+| W9a-postfach-sombre | m3/css-postfach-sombre-1112 | fee73911f7 | LIVRÉ, empilé sur le hotfix, RENDU …ke6r |
+| W9-contraste (familles 2-7 + ln-postfach.aufgabe + ca-wa) | m3/css-contraste-1112 | — | buero, depuis ed6b4c7ad0, indépendant |
+| W10-glocke (notifications, styles.js sous jeton) | m3/css-glocke-1112 | — | dispo, depuis ed6b4c7ad0 |
+| 10 voiles admin | m3/audit-admin-1111 | — | admin, 5/10 |
+Reste non attribué : n° 4, le CLS de chat⧉neue-nachricht en sombre. Puis la correction du masqueur (admin), puis T31/T32.
