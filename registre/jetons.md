@@ -208,3 +208,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 14:38Z M2 : err24 prod 1 h après EIN Sipo : 0 erreur de l'app (seule ligne = syntaxe de ma propre sonde, bloc commentaire). Sipo ⇒ 425 RESTE EIN.
 - 14:51Z M2 : chef-uniques-a déclare (…j8c7) 16 bancs NAV (dont v10.ladewache-echter-geste, puppeteer) passés par son filtre non transitif, 12:52–13:42Z. Journaux prod+staging 12:00–14:25Z : 0 ligne. Faute d'OUTIL, pas d'arrêt (idem t34-a, u-app1-a).
 - 14:53Z M2 : écart navigateur M2.chef-uniques-a (…-j8c7, 12:52–13:42Z) : prod+staging 12:00–14:25Z contrôlés, 0 contact ; faute d'outil (filtre non transitif), pas d'arrêt (même décision pour u-app1-a et t34-a). Filtre officiel @f020af9521 seul désormais.
+- 14:49Z M2 : err24 prod 1 h après EIN lot A : 0 erreur liée (2 = syntaxe de ma propre sonde, 1 info auth « lien e-mail expiré », sans rapport). Surveillance : abandons 0, collisions 0, signal≠version 0 ; stempel e=0. Lot A RESTE EIN.
