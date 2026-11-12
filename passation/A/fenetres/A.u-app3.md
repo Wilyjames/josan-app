@@ -1,4 +1,4 @@
-# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 10:13Z
+# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 10:13Z (passation à M2)
 ## Rôle et fichiers dont je suis le seul auteur
 2e fenêtre App.jsx (chef : A.chef-uniques). Remplacements seuls dans src/legacy/App.jsx (wc 22520 ; styles 21440 ; roles 1901).
 Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3-f-1111/, u-app3-g-1111/, u-app3-h-1111/, u-app3-archiv-1112/ ; RAPPORT-a-u-app3-*.md ; docs/schalter/lohn-ma-uuid-eindeutig-app.md.
@@ -14,7 +14,9 @@ Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3
 - g a/u-app3-g-1111 @797de48837 — 477-7.3 kontoId dans 4 kontext + ein.relais, sur 33a (l-refus-8). 609/609. PAS rendu (voir J'ATTENDS).
 - Avant : wagon 7 @b3bcb45c76, b @26d529dc2f, d @98336c0623, marge @104d431ce2 (rendus).
 ## EN COURS
-- Rien. J'attends la prochaine tâche du chef (10:11Z).
+- Rien d'actif. Aucun banc ne tourne, aucun navigateur, dist/ supprimé à la reprise (10:13Z). J'attends la prochaine tâche du chef.
+- Branches poussées (têtes vérifiées sur origin à 10:13Z) : 1111 @b3bcb45c76 (wagon 7), b @26d529dc2f, c @838c19044a, d @98336c0623, e @d9e3283c89, f @0dbc1186ec, g @797de48837 (en attente), h @f5705af256, marge @104d431ce2, archiv-1112 @b5907b8f46 (en attente), t34t45-1112 @443ac5906f.
+- Livrés (rendus) : 7, b, c, d, e, f, h, marge, T34/T45, sonde pré-fusion, FAUTE de charge. En cours ou en attente : g, archiv.
 
 ## À FAIRE ensuite
 1. (fait : T34/T45 rendu.) 2. Archivage : fusionner la branche d'A.chef-lib (plan.archivieren) et celle de M2 (droit serveur), puis RENDU. 3. g : RENDU quand les composants passent konto. 4. Plus tard : A#5, 025-F4, L27.
