@@ -36,7 +36,7 @@
 ## EN COURS
 | Fenêtre | Session | Ligne | État |
 |---|---|---|---|
-| A.t24 | session_016ocQJcQPQzpdste4ZLxtSX | T24 notify groupé, id déterministe (402170) | a/t24-1112 @35266f1ab1 poussée, RENDU pas encore reçu ; fiche demandée avant 10:40Z |
+| A.t24 | session_016ocQJcQPQzpdste4ZLxtSX | T24 (402170) | ACCEPTÉ v2 @c7645b0644, archivée 10:20Z |
 | A.zero35 | session_016ocQJYcPrGBpeg4XYejjz4 | train 35 : r1-nachzug② + r35 (patch A.u-app3 …s4jj), perf-double, ZEITBAENKE +r35 +schreibmatrix | lancée 10:04Z, base a/train34-1112, branche a/zero35-1112 pas encore poussée |
 
 ## À FAIRE

@@ -1,4 +1,5 @@
 # A.t24 — session_016ocQJcQPQzpdste4ZLxtSX — 12.11 10:22Z — fiche pour la passation à M2
+> ÉTAT PILOTE (A.chef-lib, 12.11 10:20Z) : a/t24-1112 @c7645b0644 · RENDU v2 ACCEPTÉ (359/359) · wagon 35 · reste : A.mig relit 20261112402170, A pose, deploy notify, interrupteur notify:id_stabil = "ein" · fenêtre ARCHIVÉE
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Fenêtre de A.chef-lib pour la ligne T24 (notify : envoi groupé, sans doublon).

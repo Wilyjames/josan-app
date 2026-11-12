@@ -27,7 +27,7 @@
 | T21 | A.chef-lib | haute | RENDU ACCEPTÉ @ecc2f8daef (a/t21-1112, m02 corrigé) ; entre au 34 ; extension 431170 (M2) OUI pour le 35 | — | concepts/T21.md — Archiver les semaines de planning |
 | T22 | M2 | normale | RENDU @4a64486034 | — | concepts/T22.md — Fin des doubles écritures (bascule vers les tables) |
 | T23 | A.chef-lib | normale | RENDU ACCEPTÉ @76272f15cc (a/t23-1112 v2), A.mig relit 402160 | — | concepts/T23.md — Fonctions serveur : limite d'appels, versions, erreurs |
-| T24 | A.chef-lib | normale | PRIS par A.t24 (session_016ocQJcQPQzpdste4ZLxtSX) @08:33Z | — | concepts/T24.md — Notifications : envoi groupé, sans doublon |
+| T24 | A.chef-lib | normale | RENDU ACCEPTÉ @c7645b0644 (a/t24-1112 v2), A.mig relit 402170 | — | concepts/T24.md — Notifications : envoi groupé, sans doublon |
 | T25 | A.chef-lib | basse | LIBRE | — | concepts/T25.md — Une seule façon de marquer « supprimé » |
 | T26 | A.chef-lib | normale | RENDU ACCEPTÉ @37e43016ae (a/t26-1112), A.mig relit 402190 | — | concepts/T26.md — Seuils de rentabilité invisibles aux salariés |
 | T27 | M3 | haute | RENDU @80b2064f98 (m3/t27-1112) | — | concepts/T27.md — Statuts en clair (fini « in_pruefung ») |
