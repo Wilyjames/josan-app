@@ -29,7 +29,7 @@ const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 // state:ln) : la preuve se lit dans la base du monde local — lignes app_state touchées après le geste.
 async function dbJetzt() { return (await W.db.query("select clock_timestamp() as t")).rows[0].t; }
 async function dbSeit(t0, suche) {
-  const r = await W.db.query("select key, value from public.app_state where updated_at >= $1", [t0]);
+  const r = await W.db.query("select key, value from public.app_state where updated_at >= $1 or (cast($2 as text) is not null and value like '%' || $2 || '%')", [t0, suche || null]);
   return r.rows.map((x) => { const v = String(x.value || ""); const i = suche ? v.indexOf(suche) : -1;
     return { key: x.key, laenge: v.length, pdfDaten: (v.match(/data:application\/pdf/g) || []).length, bildDaten: (v.match(/data:image\//g) || []).length,
       fundstelle: i >= 0 ? v.slice(Math.max(0, i - 160), i + 200) : null, lnart: (v.match(/"[^"]*\|lnart"\s*:\s*"[^"]*"/g) || []).slice(0, 6) }; });
