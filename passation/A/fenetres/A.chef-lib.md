@@ -142,3 +142,10 @@ J'ATTENDS
 - G3 lib : OUI, posé a/g3-lib-1112 @02c25e87c1 → RENDU 35 (…7v73).
 - ba-01 t03 @e00bad31de : OUI final src/lib + global.js l.465 (…p8ha puis final).
 - J'attends : G20 (ba-15), ba-13 cat. B, retour M2 sur G13 / liste démo (lecture prod).
+
+## 16:10Z (M2.chef-lib-a)
+- ba-13 cat. B @e75895e32c : OUI relecture (…3nt6).
+- r1-nachzug ② sur c502 : a/r1-nachzug-c502-1112 @993605ec98, pris au 35 (wagon 16).
+- zero35 sans r1-nachzug : a/zero35b-1112 @3e59b420d1 → A.chef-train.
+- ba-01 echtzeitKarte @3c6100c241 : OUI.
+- J'attends : G20 (ba-15) ; lecture prod des semaines de démo (M2 la fait).
