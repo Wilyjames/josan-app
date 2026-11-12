@@ -115,6 +115,21 @@ ne bouge pas, 4 variables, 96 occurrences sur 24 cases) (`abri.mjs`, `sonde.mjs`
 onglet MA ne change pas `.macontent[data-ma-tab]` (`sonde.mjs` l. 82-97) — c'est le constat ci-dessous,
 corrigé par M3.chef-css. `abri.mjs` est identique à celui déjà en place. Les trois pilotes passent `node --check`.
 
+### Sortir du monde « produktion » par construction (`abri.mjs` @ee0b24ae22)
+
+`abri.mjs` pose aussi `VITE_UMGEBUNG=staging` et exporte `weltPruefen(page)`, appelé **après chaque `goto`**
+dans mes trois pilotes : arrêt code 3 si `window.__JOSAN_WELT__` n'est pas
+`{ umgebung: "staging", projekt: "http://127.0.0.1:9" }`.
+
+La chaîne a été vérifiée **dans l'arbre mesuré**, pas supposée :
+`src/supabase.js:52-53` lit `import.meta.env.VITE_UMGEBUNG` en dev → `UMGEBUNG = "staging"` →
+`welt = WELTEN.staging`, dont l'URL est `VITE_SUPABASE_URL_STAGING`, forcée à `http://127.0.0.1:9` par
+`abri.mjs` ; `supabase.js:56-58` **lève** si cette adresse manque, *sans repli vers la prod* (le repli cuit
+n'existe que dans le monde `produktion`) ; et `supabase.js:68` pose bien le marqueur
+`window.__JOSAN_WELT__ = Object.freeze({ umgebung: UMGEBUNG, projekt: welt.url })`.
+Le marqueur **existe donc déjà** dans la base d'audit e5cf6541b9 : `weltPruefen` passera au feu vert au lieu
+de bloquer la reprise.
+
 ### Le détecteur de calque (diff, à passer aux 4 autres pilotes)
 
 ```diff
