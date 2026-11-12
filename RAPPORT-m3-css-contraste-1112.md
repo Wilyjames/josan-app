@@ -58,8 +58,14 @@ remplacements seulement, 21440 lignes tenues, un commit par remplacement.
       `variables-definies.test.js` : 5 rouges → 5 verts.
     - barre de recherche (M2.t-urgent ①) : styles.js l.538 et 541, `min-height:44px`. Banc `cible-recherche.test.js` : 2 → 2 verts.
     - t-urgent ② (✓/— du Postfach) : déjà corrigé ici (lot postfach-sombre), mesuré vert (f15).
-14. **Prochaine étape** : voisins de cette dernière série (240 fichiers ; 59 exclus pour navigateur ou build), puis 2e passe
-    APRÈS de chef-preuves (…q1hr, @6b865fec08), puis RENDU WAGON à A (= M2) et « jeton rendu ».
+14. **Voisins** (240 fichiers ; 59 exclus pour navigateur ou build) : 3608/0 sur la prod → 3629/0 ici ; 3629/0 encore après la
+    fusion de la prod @ed7fbec01e (13:00Z, 0 derrière, PROPRE).
+15. **RENDU WAGON 35 envoyé** (12:56Z) à A.chef-train (…n2sw), copie M2 (…h1h3), tête @c04216b0be. La 2e passe navigateur de
+    chef-preuves (…q1hr) n'est pas encore rendue ; elle est annoncée comme telle dans le RENDU.
+16. **Hors de ce wagon** : `team.kopf.zahl` à 2,04:1 en sombre (/showroom ; porteur `dispoteam/komm/kommRahmen.css:209`) ;
+    `.wm-tage-leiste` au fond figé (styles.js:14977).
+17. **Jeton styles.js** : W9 est fini. Sur ordre de M2, je garde le jeton pour les PATCH styles.js de reste-non-fait, puis je le
+    rends à A.chef-uniques.
 
 ---
 
