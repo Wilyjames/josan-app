@@ -31,7 +31,7 @@ describe("Link kopieren · la coque et adresse.js disent la même chose", () => 
     expect(fall("https://x.test/")).toBe(null);
   });
   it("la relecture passe par go : un écran refusé ne s'ouvre pas, l'adresse revient à l'écran courant", () => {
-    expect(eine("if(a.view!==view&&!go(a.view)){")).toContain("ortSchreiben(ortPfadRef.current,true);return;");
+    /* RÉÉCRITURE DÉCLARÉE (train 33, M2.train33, accord A.chef-train …k09v) : la prod porte P040-03 dans la même condition (« ((zurueck&&rechtNochDa()&&!allow.includes(a.view))||!go(a.view)) ») ; on exige la condition qui CONTIENT « if(a.view!==view&& » ET « !go(a.view) », et le même retour — aucune assertion retirée. */ { const z = APP.filter((l) => l.includes("if(a.view!==view&&") && l.includes("!go(a.view)")); expect(z, "if(a.view!==view&& … !go(a.view)").toHaveLength(1); const k = z[0].indexOf("if(a.view!==view&&"); const bed = z[0].slice(k, z[0].indexOf("){", k)); expect(bed, "!go(a.view) dans la condition elle-même").toContain("!go(a.view)"); expect(z[0].slice(k)).toContain("ortSchreiben(ortPfadRef.current,true);return;"); }
   });
   it("les deux gardes (démarrage, connexion) laissent passer la marque et ramènent le chemin nu à l'accueil", () => {
     const f = (url) => { const u = new URL(url); const s = { location: { pathname: u.pathname, search: u.search, hash: u.hash },
