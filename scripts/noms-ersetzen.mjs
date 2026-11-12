@@ -18,8 +18,20 @@
 //   · les entrées les plus LONGUES passent d'abord (le nom complet avant son prénom) ;
 //   · refus si un `nach` contient un `von` : l'outil serait non idempotent.
 //
-//  Ce qui n'est JAMAIS touché : supabase/migrations/** (une migration posée ne se réécrit pas), les
-//  fichiers binaires, ce fichier, et tout fichier hors des « --bereich » donnés.
+//  Ce qui n'est JAMAIS touché (IMMER_AUSSER, liste figée) : supabase/migrations/**, ORAKEL-*.json,
+//  WELT-DUMP.json, tout chemin portant BEWEIS, drehbuch, JOURS-BANC ou JOUBAR (gate-sweep compris), ce
+//  fichier ; plus les binaires et tout fichier hors des « --bereich ». Nommer un fichier protégé dans
+//  --bereich est refusé. La sortie dit combien de fichiers du bereich ont été protégés (`geschuetzt`).
+//
+//  RÈGLE DE CONSTRUCTION DE LA TABLE (elle se perd avec le conteneur : on la refait, sans jamais l'écrire ici) :
+//   1. le prénom du propriétaire, dans ses casses présentes (Capitale, MAJUSCULES, minuscules) et sa forme
+//      possessive allemande en « -s » → « le propriétaire » (MAJUSCULES → « LE PROPRIÉTAIRE », minuscules →
+//      « proprietaire », « -s » → « des Inhabers ») ;
+//   2. chaque nom complet « Prénom Nom » de src/lib/demoData.js (clés name/anzeigename/… à deux mots) →
+//      un nom FICTIF « Prénom Nom » d'initiales distinctes (A., B., C.…), `slug: true`, plus sa forme
+//      MAJUSCULES ; puis chaque prénom et chaque nom seuls → la moitié correspondante du nom fictif
+//      (et leurs MAJUSCULES) ;
+//   3. vérifier : `--pruefen` rend le même compte qu'avant la perte, et un second `--anwenden` rend 0.
 //
 //  Usage :
 //    node scripts/noms-ersetzen.mjs --tabelle <fichier hors dépôt> --pruefen  [--bereich docs/,scripts/,RAPPORT-*.md] [--wurzel .]
@@ -31,7 +43,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
-export const IMMER_AUSSER = [/^supabase\/migrations\//, /^scripts\/noms-ersetzen\.mjs$/];
+// RÈGLES PERMANENTES (M2, 12.11 13:22Z) : ces fichiers ne se réécrivent JAMAIS, quel que soit --bereich.
+// Les nommer dans --bereich est un REFUS (code 2), pas un contournement.
+export const IMMER_AUSSER = Object.freeze([
+  /^supabase\/migrations\//,                 // une migration posée ne se réécrit pas
+  /^scripts\/noms-ersetzen\.mjs$/,           // l'outil lui-même
+  /(^|\/)ORAKEL-[^/]*\.json$/,               // oracles
+  /(^|\/)WELT-DUMP\.json$/,                  // dump du monde
+  /BEWEIS/, /drehbuch/i, /JOURS-BANC/, /JOUBAR/,   // preuves, scénarios, journaux de banc (gate-sweep compris)
+]);
+export const istAusgeschlossen = (f) => IMMER_AUSSER.some((r) => r.test(f));
 const BINAER = /\.(png|jpe?g|gif|webp|ico|pdf|zip|gz|woff2?|ttf|otf|eot|mp3|mp4|wav|webm|ogg|sqlite|db|wasm|bin)$/i;
 const RAND_VOR = "(?<![\\p{L}\\p{N}])";
 const RAND_NACH = "(?![\\p{L}\\p{N}])";
@@ -99,8 +120,13 @@ function bereichPasst(datei, bereiche) {
 }
 
 export function dateien(wurzel, bereiche) {
+  for (const b of bereiche) if (!b.endsWith("/") && !b.includes("*") && istAusgeschlossen(b)) throw new Error("--bereich nomme un fichier protégé (règle permanente) : refusé");
   const alle = execFileSync("git", ["ls-files", "-z"], { cwd: wurzel, encoding: "utf8", maxBuffer: 1 << 28 }).split("\0").filter(Boolean);
-  return alle.filter((f) => !BINAER.test(f) && !IMMER_AUSSER.some((r) => r.test(f)) && bereichPasst(f, bereiche));
+  const imBereich = alle.filter((f) => bereichPasst(f, bereiche));
+  const geschuetzt = imBereich.filter((f) => istAusgeschlossen(f));
+  const liste = imBereich.filter((f) => !BINAER.test(f) && !istAusgeschlossen(f));
+  liste.geschuetzt = geschuetzt.length;
+  return liste;
 }
 
 const zoneVon = (f) => (f.includes("/") ? f.split("/")[0] + "/" : "(racine)");
@@ -109,7 +135,8 @@ export function lauf({ wurzel = ".", tabelle, bereiche, schreiben = false }) {
   const p = plan(tabelle);
   const zonen = {}, je = {};
   let total = 0, geaendert = 0, gelesen = 0;
-  for (const f of dateien(wurzel, bereiche)) {
+  const liste = dateien(wurzel, bereiche);
+  for (const f of liste) {
     const voll = path.join(wurzel, f);
     let t;
     try { t = fs.readFileSync(voll, "utf8"); } catch { continue; }
@@ -122,7 +149,7 @@ export function lauf({ wurzel = ".", tabelle, bereiche, schreiben = false }) {
     const z = zoneVon(f); zonen[z] = zonen[z] || { dateien: 0, treffer: 0 }; zonen[z].dateien++; zonen[z].treffer += n;
     if (schreiben) fs.writeFileSync(voll, r.text);
   }
-  return { modus: schreiben ? "anwenden" : "pruefen", bereiche, gelesen, dateien: geaendert, treffer: total, formen: p.formen, zonen, jeEintrag: je };
+  return { modus: schreiben ? "anwenden" : "pruefen", bereiche, gelesen, geschuetzt: liste.geschuetzt, dateien: geaendert, treffer: total, formen: p.formen, zonen, jeEintrag: je };
 }
 
 function arg(name, def = null) { const i = process.argv.indexOf("--" + name); return i < 0 ? def : (process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : true); }

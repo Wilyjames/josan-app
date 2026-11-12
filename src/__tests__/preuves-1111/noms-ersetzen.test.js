@@ -29,6 +29,12 @@ beforeEach(() => {
   schreib("supabase/migrations/20260101_x.sql", "-- Ottilie\n");
   schreib("src/app.js", "// Ottilie\n");
   schreib("scripts/bild.png", "Ottilie");
+  schreib("docs/ORAKEL-x.json", '{"n":"Ottilie"}');
+  schreib("docs/WELT-DUMP.json", '{"n":"Ottilie"}');
+  schreib("docs/BEWEIS-1.md", "Ottilie");
+  schreib("scripts/gate-sweep/drehbuch-a.md", "Ottilie");
+  schreib("docs/JOURS-BANC.md", "Ottilie");
+  schreib("docs/JOUBAR-2.md", "Ottilie");
   execFileSync("git", ["add", "-A"], { cwd: wurzel });
 });
 afterEach(() => { fs.rmSync(wurzel, { recursive: true, force: true }); fs.rmSync(path.dirname(tabDatei), { recursive: true, force: true }); });
@@ -58,6 +64,14 @@ describe("noms-ersetzen", () => {
     expect(lies("supabase/migrations/20260101_x.sql")).toBe("-- Ottilie\n");
     expect(lies("src/app.js")).toBe("// Ottilie\n");
     expect(lies("scripts/bild.png")).toBe("Ottilie");
+  });
+  it("règles permanentes : ORAKEL, WELT-DUMP, BEWEIS, drehbuch, JOURS-BANC, JOUBAR jamais réécrits, et comptés", () => {
+    const r = lauf({ wurzel, tabelle: tabelleLesen(tabDatei), bereiche: BEREICH, schreiben: true });
+    for (const f of ["docs/ORAKEL-x.json", "docs/WELT-DUMP.json", "docs/BEWEIS-1.md", "scripts/gate-sweep/drehbuch-a.md", "docs/JOURS-BANC.md", "docs/JOUBAR-2.md"]) expect(lies(f)).toContain("Ottilie");
+    expect(r.geschuetzt).toBe(6);
+  });
+  it("nommer un fichier protégé dans --bereich est REFUSÉ", () => {
+    expect(() => lauf({ wurzel, tabelle: tabelleLesen(tabDatei), bereiche: ["docs/WELT-DUMP.json"] })).toThrow(/protégé/);
   });
   it("idempotent : un second passage ne trouve plus rien et ne change rien", () => {
     lauf({ wurzel, tabelle: tabelleLesen(tabDatei), bereiche: BEREICH, schreiben: true });
