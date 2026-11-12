@@ -33,7 +33,9 @@ const BASIS_AUS = Object.freeze({
 /** Les planchers, interrupteurs EIN (et code monté). Un chantier livré les
  *  monte ; personne ne les descend. */
 const BODEN_EIN = Object.freeze({
-  schalen: 2, lageVoll: 1, radarInLage: 0, verbunden: 3,
+  schalen: 2,
+  lageVoll: 16,   // CH11 (12.11) : « Heute zuerst » dans la Lage des quinze profils de bureau, smart.morgen_abend
+  radarInLage: 0, verbunden: 3,
   dimensionenVerknuepft: 3, bandDimensionen: 4,
   maPastille: 1,   // CH2 (12.11) : maPastille.js, interrupteur smart.ma_pastille
   maPastilleMontiert: 0,   // monte à 1 quand A.chef-uniques pose docs/smart-f1-patches/CH2-App.jsx.patch
