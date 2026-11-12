@@ -105,7 +105,7 @@ export const TEAM_LESER = Object.freeze([
   "team_gruppen_meine_schlank", "team_gruppen_meine", "team_bearbeitet_lesen", "team_alle_lesen",
 ]);
 const TEAM = new Set(TEAM_LESER);
-const LESE_NAMEN = new Set([...LESE_RPCS, ...Object.keys(VOLATILE_LESER), ...TEAM_LESER]);
+const LESE_NAMEN = new Set([...LESE_RPCS, ...Object.keys(VOLATILE_LESER), ...TEAM_LESER, "chat_faden_bilanz", "chat_ungelesen_tabellen", "waechter_uhr_stand", "betriebsdaten_zaehlen"]);   // tl-l-02 (12.11, M2.fautes-app) : 4 portes de LECTURE (STABLE en base) au nom hors règle — prises pour une écriture, elles vidaient « rpc: » (chat:bilanz=server : badges à chaque ouverture de Team)
 export function istLeseRpc(name) {
   return typeof name === "string" && (/_lesen$|_lesbar$|^meine_/.test(name) || LESE_NAMEN.has(name));
 }
