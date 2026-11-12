@@ -44,7 +44,7 @@ import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.j
 // 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS. La porte
 // vit chez le domaine `dateien` (celui de sa garde de rôle) ; cet écran la
 // branche UNE SEULE FOIS, dans `exportSpur` — voir le bloc de cette fonction.
-import { lohnExportAblegen, ersetztText } from "../../dateien/lohnexport.js";
+import { lohnExportAblegen, lohnExportMeldung } from "../../dateien/lohnexport.js";
 import { kategorienAusDaten, kategorienVerlauf, nachweisReihe } from "../nachweis.js";
 // 04.09 (R01 · A9) — l'encre des jetons ambre du Lohn ; le pourquoi est
 // dans `../farben.js`, avec les quatre contrastes mesures par la sonde.
@@ -255,7 +255,7 @@ function exportSpur(art, ref, { inhalt = null, toast = null } = {}) {
   try {
     const a = verlaufAkteur();
     lohnExportAblegen(art, ref, { inhalt, akteur: akteurPerson(a) || "", drole: (a && a.rolle) || "" })
-      .then((r) => { if (r && r.ersetzt && toast) toast(ersetztText(r.ersetzt), "warn"); })
+      .then((r) => { const m = lohnExportMeldung(r); if (m && toast) toast(m[0], m[1]); })   // 12.11 FIX-LOHNEXPORT-TYP : un type refusé par la table se DIT aussi, avant le remplacement
       .catch(() => { /* le depot ne retient jamais un fichier deja parti */ });
   } catch { /* idem : la piece se depose, elle ne commande pas */ }
 }
