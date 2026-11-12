@@ -376,7 +376,74 @@ jetées ; la passe repart de zéro avec le nouvel abri. (Le badge change aussi `
 « [TEST] … », sans effet sur le CSS.)
 
 
-## 11. Un manquement de ma part, déclaré
+## 11. Vérification à l'œil des dix défauts de tête
+
+Les quatre lignes `var-non-definie` (rangs 3 à 6) n'ont pas d'apparence à photographier : une
+variable sans repli s'établit dans la source, et elles sont déjà corrigées par `m3/css-styles-1111`
+@e2e8eaedbb, branche non fondue, donc absente de la base d'audit. Restent **six** lignes à juger.
+
+Les verdicts ne sont pas écrits à la main dans le résumé : ils vivent dans un fichier à part que le
+générateur lit. Tant qu'une entrée manque, le résumé écrit « À VÉRIFIER à l'œil » — il ne peut pas
+dire « vérifié » avant que ça le soit.
+
+**La mesure qui tranche quatre lignes sur six.** Le seuil de 44 px est le plancher du POUCE. J'ai
+donc mesuré les boîtes réelles du fil d'Ariane à 360, 768, 820, 1180 (tactile) puis 1280 et 1440
+(souris), sous le même lanceur que le balayage — tentatives sortantes : 0.
+
+```
+— 768px tactile · pointer:coarse=true     — 1280px souris · pointer:coarse=false
+    faden-gruppe    60x44                     faden-gruppe    60x18
+    favorit         44x44                     favorit         28x18
+    link-kopieren   97x44                     link-kopieren   97x18
+```
+
+Au pouce, la feuille relève les trois à 44 : le balayage ne sort **aucun** cas tactile sur ces
+sélecteurs, et c'est juste. Les 2 040 cas sont souris. Contre le plancher qui s'applique à une
+souris — 24 × 24 px, WCAG 2.5.8 — **700 cas tombent** et 1 340 restent.
+
+Ma lecture de `styles.js` avait d'abord conclu l'inverse pour `.nav-faden-link` : le bloc que j'avais
+lu ne le relève qu'à ≤ 640 px. La mesure dit 97x44 dès 768. Une autre règle `pointer:coarse` couvre
+le cas ; j'ai gardé la mesure contre ma lecture.
+
+| Rang | Sélecteur | Verdict | Cases qui tombent |
+|---|---|---|---|
+| 1 | `nav.faden-gruppe` | réel — 18 px de haut, sous 24 autant que sous 44 | 0 / 804 |
+| 2 | `nav.favorit` | partiel — 28x57 et 28x36 passent 24×24 ; 28x18 à 1280 reste | 536 / 804 |
+| 7 | `.wp > button` « ‹ » | faux positif — boîte du glyphe, pas son encre | 468 / 468 |
+| 8 | `nav.link-kopieren` | partiel — 132x36 et 144x36 passent ; 97x18 à 1280 reste | 164 / 432 |
+| 9 | `.fsearch-bar > input` | faux positif — 34 px de haut, 865 à 1485 de large, 0 cas tactile | 338 / 338 |
+| 10 | `tr > td.r > span` | réel, confirmé en source | 0 / 255 |
+
+**1 506 cas sur les 3 101 que portent ces six lignes tombent.** Aucun ne tombe par jugement : chacun tombe sur une
+mesure ou sur une ligne de source nommée.
+
+Le rang 7 est le seul que j'ai tranché sur une image. La règle de la sonde est déjà prudente — elle
+n'accuse que si un ancêtre coupe vraiment, sans ellipse. Mais elle mesure `getClientRects` du nœud
+de texte, approche et chasse comprises, et l'encre d'un chevron occupe le tiers de sa chasse. Photo
+`bilanz/1440/hell` agrandie 4× : « ‹ » et « › » sont entiers.
+
+Le rang 10 est l'inverse, et c'est la trouvaille la plus nette de la vérification :
+`src/modules/dateien/components/BaustellenPostfach.jsx:1330-1331` pose la couleur en **style en
+ligne**, depuis `C.green` / `C.red` / `C.amber` — les teintes de la palette CLAIRE. Le thème sombre
+en hérite tel quel : 2,34:1 au pire pour un seuil de 4,5. Et le « ✓ » / « — » porte seul
+l'information des colonnes LN et RE, sans libellé à côté. Aucune variable de thème n'est en cause,
+donc aucune correction de `styles.js` ne l'atteindra.
+
+**Un correctif de générateur, en passant.** Le résumé classait un verdict en faux positif sur un
+`/faux/i` non ancré : mes deux verdicts partiels, qui contiennent les mots « 536 faux positifs »,
+sortaient étiquetés « faux positif » en entier — le résumé disait le contraire de la mesure. Test
+ancré en `/^faux positif/i`.
+
+```diff
+-  const note = f ? (/faux/i.test(f) ? "**faux positif** — " + …
++  const note = f ? (/^faux positif/i.test(f) ? "**faux positif** — " + …
+```
+
+Les photos de vérification portent des noms de collègues peints par les données de démonstration.
+Elles restent dans le dossier de travail, hors dépôt, et ne sont citées ni ici ni dans le rendu.
+
+
+## 12. Un manquement de ma part, déclaré
 
 En écrivant le § 8 j'ai cité, dans ce rapport puis dans deux commentaires d'outil, **les noms de
 deux collègues** que ma première liste manquait — pour montrer que la liste écrite à la main était
