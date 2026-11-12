@@ -35,6 +35,7 @@ Fenêtres vivantes (une ligne de FILE.md chacune, migration dans ma réserve) :
 | A.t44 | session_016ocQJcHNyouuBspmCFwc2o | T44 | ACCEPTÉ @3bf7bc285b, archivée 08:33Z |
 | A.t40 | session_016ocQJZumu9A1CsoF7U5aqv | T40 | ACCEPTÉ @57e4800829, archivée 08:58Z (allumage après edge + VerbrauchWoche) |
 | A.t41 | session_016ocQJbT7q8YCnFzzympc8r | T41 (402150) | RENDU @84cc32de21 : v2 demandée (echtzeitKarte "ln:signatur_konto") ; acte 77→78 à A.chef-train |
+| A.t37b | session_016ocQJcNQr9cCZ5oEYpWC82 | T37-bis ArbZG : exemption serveur, exception par droit, lecture restreinte (402180, wagon 35) | lancée 09:07Z |
 | A.t23 | session_016ocQJZBuEwqPyxz9eN4zCk | T23 fonctions serveur (402160) | lancée 08:33Z |
 | A.t24 | session_016ocQJcQPQzpdste4ZLxtSX | T24 notify groupé (402170) | lancée 08:33Z |
 Patchs : CH1 OUI ; rechteKatalog CH6 → v2 demandée (plan.archivieren caduc : 429970 SORT, décision A 08:24Z) ; T43 ACCEPTÉ @613989b35f ; T37 ACCEPTÉ @146762e693 (it.fails préexistants signalés à A).
