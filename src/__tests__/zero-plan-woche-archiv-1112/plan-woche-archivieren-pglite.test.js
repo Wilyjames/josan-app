@@ -13,7 +13,8 @@
 //      (listWeeks, readWeek par la copie KV, plan_woche_schreiben l'accepte) ;
 //   ① AUS : la RPC refuse « Archivierung ist ausgeschaltet », rien ne change,
 //      l'écrivain est inchangé ;
-//   ② EIN : non-Admin 42501, anon 42501 ; Admin → deleted_at, plan:index et
+//   ② EIN : sans le droit plan.archivieren (GF) 42501, anon 42501 ; Admin
+//      (droit semé par la migration, juge = authorize('plan.archivieren')) → deleted_at, plan:index et
 //      son miroir sans le tag, clé KV gardée, journal ;
 //   ③ EIN, le VRAI client : listWeeks, readWeek, wochenLesen ne la montrent
 //      plus, persistAll (writeIndex) ne la remet pas, l'écriture est refusée
@@ -159,10 +160,18 @@ describe("M2 · plan_woche_archivieren — une semaine archivée ne revient plus
     expect(await D.P.planungRepository.listWeeks(), "client AUS : comme la prod").toEqual([NACHBAR, TAG]);
   });
 
-  it("② EIN : non-Admin (Geschäftsführung) 42501, anon 42501 — rien n'est écrit", async () => {
+  it("② EIN : sans le droit plan.archivieren (Geschäftsführung) 42501, anon 42501 — rien n'est écrit", async () => {
     await serverKarte(EIN);
+    // le droit : semé pour administrator SEUL, au catalogue serveur ; le juge le lit (pas de nom de rôle)
+    expect((await roh("select array_agg(rolle::text order by rolle::text) r from public.role_permissions where permission = 'plan.archivieren'"))[0].r).toEqual(["administrator"]);
+    expect((await roh("select art, gruppe, standard, unentziehbar from public.rechte_katalog where recht = 'plan.archivieren'"))[0])
+      .toMatchObject({ art: "sonder", gruppe: "Planung", standard: ["master"], unentziehbar: ["master"] });
+    const juge = (await roh("select pg_get_functiondef('public.plan_woche_archivieren(text)'::regprocedure) d"))[0].d;
+    expect(juge).toContain("authorize('plan.archivieren')");
+    expect(juge, "aucun nom de rôle dans le juge").not.toMatch(/'administrator'/);
     const gf = await fehler(archivieren(GF, TAG));
     expect(gf && gf.code).toBe("42501");
+    expect(gf.message).toContain("plan.archivieren");
     const anon = await fehler(alsKonto(null, "select public.plan_woche_archivieren($1)", [TAG], "anon"));
     expect(anon && anon.code).toBe("42501");
     const ohne = await fehler(alsKonto(null, "select public.plan_woche_archivieren($1)", [TAG]));
