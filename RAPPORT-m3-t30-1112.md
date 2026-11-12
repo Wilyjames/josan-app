@@ -53,6 +53,45 @@ Avec le patch de la FAUTE appliqué hors commit : App.jsx reste à 22520 (deux l
 ## FAUTE envoyée à A
 `FAUTE T30-1` — `src/legacy/App.jsx` l. 316 et l. 3092 (remplacements seuls).
 
-## POINT D'ARRÊT
-Livré. En attente du verdict de A sur la FAUTE T30-1 et de l'allumage de l'interrupteur.
-Rien d'autre en cours.
+## POINT D'ARRÊT (à jour 12.11 07:55Z)
+
+FAIT (tout poussé) : `m3/t30-1112` @4ef62f59d6 — un seul commit, T30 complet.
+  Fichiers neufs : `src/components/planLeerTuer.js`, `src/components/PlanLeerNeuLaden.jsx`,
+  `src/__tests__/t30/plan-leer-erneut-laden.test.jsx`, `docs/m3/t30-1112/FAUTE-T30-1.patch`,
+  `docs/m3/t30-1112/FAUTE-T30-1.banc.txt`, ce rapport.
+  Aucun fichier partagé écrit. App.jsx 22520 · styles.js 21440 · roles.js 1901 — inchangés.
+  Sur la prod : devant 1, derrière 0. merge-tree propre (193aa5f8df26293fb7c8a056869b1f449c6f5606).
+
+EN COURS : rien. T30 est livré, la branche est à 0 rouge.
+
+BANCS, CODES NUS
+  `src/__tests__/t30/plan-leer-erneut-laden.test.jsx` → 7/7 verts.
+  `docs/m3/t30-1112/FAUTE-T30-1.banc.txt` → 2 rouges / 3 sans le patch, 3/3 verts avec.
+  Lecteurs (8 fichiers qui balaient `src/components/`) → 104/104 verts.
+  Aucun rouge, aucun skip, aucune borne montée.
+
+COMMANDES EXACTES POUR REPRENDRE
+  `git fetch origin m3/t30-1112 && git checkout m3/t30-1112`
+  banc du composant :
+  `env -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING npx vitest run src/__tests__/t30/plan-leer-erneut-laden.test.jsx`
+  banc de la FAUTE (rouge sans le patch, vert avec) :
+  `git apply docs/m3/t30-1112/FAUTE-T30-1.patch`
+  `cp docs/m3/t30-1112/FAUTE-T30-1.banc.txt src/__tests__/t30/_faute.test.js`
+  `env -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING npx vitest run src/__tests__/t30/_faute.test.js`
+  puis `rm src/__tests__/t30/_faute.test.js && git checkout -- src/legacy/App.jsx`
+  (le patch ne se committe JAMAIS ici : App.jsx est au compte A.)
+
+OUVERT CHEZ A
+  FAUTE T30-1 — bus id `20261112T075215Z-M3_t30-A-cufy` : attend le verdict de A,
+  puis l'allumage de `read_from["ui:plan_leer_neu_laden"] = "an"` après preuve.
+
+MESSAGES BUS
+  Reçus et accusés : `20261112T073403Z-M3_chef-perf-M3_t30-rlyx` (brief),
+  `20261112T075216Z-M3-M3_t30-t4x8` (passation).
+  Envoyés : `20261112T075215Z-M3_t30-A-cufy` (FAUTE), `20261112T075247Z-M3_t30-M3_chef-perf-gbkh` (RENDU).
+  Aucun message en attente de réponse de ma part.
+
+PROCHAINE ÉTAPE
+  1. Verdict de A sur la FAUTE T30-1 (si A refuse ou corrige : refaire le patch ici, re-prouver, renvoyer).
+  2. À chaque INFO « TRAIN en prod » : `git merge` de la nouvelle tête dans `m3/t30-1112` (jamais rebase).
+  3. Sinon : prendre la ligne de travail suivante dans `travail/FILE.md`.
