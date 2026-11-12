@@ -48,6 +48,7 @@ import {
  *  Mitarbeiter, le journal et l'écran doivent lire le MÊME mot. */
 export const FZ_ANFRAGE_FAHRZEUG_ENTFERNT = "Fahrzeug entfernt";
 import { notificationsRepository } from "../notifications/repository.js";
+import { protokollDatumAn, protokollZeitFehler, protokolleVor, protokollWann } from "./protokollZeit.js";   // T08 (M1.ba-13) : le protocole daté après coup
 
 // Émission cloche best-effort (même pattern que le module material).
 const fpMelden = (n) => notificationsRepository.sende(n)
@@ -1268,8 +1269,14 @@ const kv = {
     // 02.09.2026, agents : protokollFehler ne relisait jamais le protocole
     // precedent — le compteur pouvait RECULER de 162 000 km entre l'Ubernahme
     // et la Ruckgabe. Il recoit desormais les protocoles du dossier.
-    const fehler = protokollFehler(p, S.protokolle);
+    // T08 (12.11, M1.ba-13) — l'heure DÉCLARÉE, seulement sous read_from["fuhrpark:protokoll_datum"] = "an" et seulement si
+    // l'écran l'envoie (défaut « maintenant » : rien n'est envoyé, le protocole est celui d'avant). Le kilométrage d'un
+    // protocole antidaté se juge contre ceux d'AVANT son heure (protokolleVor) ; chevauchement : protokollZeit.js (+ serveur).
+    const zeitpunkt = p && p.zeitpunkt && protokollDatumAn() ? p.zeitpunkt : null;
+    const fehler = protokollFehler(p, zeitpunkt ? protokolleVor(S.protokolle, p.fahrzeugId, zeitpunkt) : S.protokolle);
     if (fehler) throw new Error(fehler);
+    const zFehler = zeitpunkt ? protokollZeitFehler({ ...p, zeitpunkt }, S.protokolle) : null;
+    if (zFehler) throw new Error(zFehler);
     const fz = S.fahrzeuge.find((f) => f.id === p.fahrzeugId);
     if (!fz) throw new Error("Fahrzeug nicht gefunden");
     if (p.art === "uebernahme") {
@@ -1306,7 +1313,9 @@ const kv = {
       // lui-même, à la seconde où il change la main.
       mitarbeiterIdVorher: fz.mitarbeiterId || null,
       unterschriftId: p.unterschriftId, wer: clean(p.wer) || clean(p.maName),
-      ts: new Date().toISOString() };
+      ts: new Date().toISOString(),
+      // T08 : `ts` reste l'heure de SAISIE ; `zeitpunkt` l'heure déclarée, avec son motif.
+      ...(zeitpunkt ? { zeitpunkt: new Date(zeitpunkt).toISOString(), zeitpunktGrund: clean(p.zeitpunktGrund) || null } : {}) };
     // 03.11.2026 (Inhaber : « quand on fait l'Übergabe-Protokoll, la voiture
     // doit être automatiquement zugeordnet ») — CE GESTE N'ÉCRIT PLUS QUE LA
     // PIÈCE. Il recopiait ici, à la main, `fahrzeuge[].mitarbeiterId` et la
@@ -1333,6 +1342,7 @@ const kv = {
         maId: neu.maId, maName: neu.maName, km: neu.km, tank: neu.tank,
         maengel: neu.maengel, selbstAbholung: neu.selbstAbholung,
         unterschriftId: neu.unterschriftId || null,
+        ...(neu.zeitpunkt ? { zeitpunkt: neu.zeitpunkt, erfasst: neu.ts, zeitpunktGrund: neu.zeitpunktGrund } : {}),   // T08 : le Verlauf garde les DEUX heures
         ...(zweitGrund ? { grund: zweitGrund, zweitwagen: zweitwagen.kennzeichen || zweitwagen.id } : {}) } });
     // Notification : self-service QR → contrôle par le Manager ; sinon copie au MA.
     const titel = p.art === "uebernahme" ? "Fahrzeug übernommen" : "Fahrzeug zurückgegeben";
@@ -1797,9 +1807,16 @@ async function protokollZuordnungFolgen(neu, p) {
   return { ...basis, status: plan.ziel ? "zugeordnet" : "freigegeben" };
 }
 
+async function protokollIstHistorisch(neu) {
+  try {
+    const S = norm(await sGet(FUHRPARK_KEY, null)); const t = protokollWann(neu);
+    return (S.protokolle || []).some((x) => x && x.id !== neu.id && x.fahrzeugId === neu.fahrzeugId && !x.widerrufen && protokollWann(x) > t);
+  } catch { return false; }
+}
 fuhrparkRepository.protokollAnlegen = async function protokollAnlegen(p) {
   const neu = await _protokollNurPiece(p);
-  const zuordnung = await protokollZuordnungFolgen(neu, p);
+  // T08 : un protocole antidaté qui n'est PAS le dernier du véhicule raconte le passé — la Zuordnung d'aujourd'hui ne bouge pas.
+  const zuordnung = neu.zeitpunkt && (await protokollIstHistorisch(neu)) ? null : await protokollZuordnungFolgen(neu, p);
   return { ...neu, zuordnung };
 };
 
