@@ -48,6 +48,9 @@ const JETZT = "2026-11-02T06:00:00.000Z";   // lundi de la semaine démo 02.11-0
 const TYP = { id: "typ-bank", name: "Tauglichkeit (Bank)", kategorie: "qualifikation", warnungTage: [30, 7], pflicht: true, voraussetzungFuerFunktionen: [] };
 const DOK = (maId, ablaufAm, id) => ({ id, mitarbeiterId: maId, typId: TYP.id, ausgestelltAm: "2024-01-01", ablaufAm, deletedAt: null,
   pruefung: { status: "geprueft", am: "2026-01-02T08:00:00Z", wer: "bank" } });
+//  HORLOGE TENUE DÈS LE CHARGEMENT (bancs datés, A.q-waechter) : le monde démo se calcule ici, à la collecte,
+//  avant le beforeAll ; sans cela il suit l'horloge réelle et le banc rougit dès le 01.01.2027.
+vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(JETZT));
 const D = demoData();   // monde inventé (noms de démo)
 const MA = D.stammdaten.mitarbeiter;
 const VERWALTUNG = { dokumentTypen: [TYP], maFunktionen: {},
