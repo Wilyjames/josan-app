@@ -1,7 +1,7 @@
 // ============================================================
 //  M2.s-paie · FAUTE-lohn-05 (HAUTE, paie ; banc rouge de M1.ba-17, m1/audit-ba17-1112 @1393233f01).
 //  Garde serveur du DÉCOMPTE Zeitbefund, interrupteur read_from["lohn:abrechnung_nur_lohn"] (absent = AUS).
-//  Migration : supabase/migrations/20261112432999_m2_lohn_abrechnung_nur_lohn_schalter.sql
+//  Migration : supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql
 //  Monde m2-s-droits : toutes les migrations, droits de PRODUCTION, 16 profils (15 Dispo + Mitarbeiter)
 //  + compte désactivé + compte sans profil + anon. DONNÉES INVENTÉES.
 //  ① le banc de ba-17 sous AN : Lohn écrit ; l'Einsatzleitung est refusée (42501), rien n'est gardé.
@@ -14,7 +14,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 
-const MIG = "20261112432999_m2_lohn_abrechnung_nur_lohn_schalter.sql";
+const MIG = "20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql";
 const KEY = "state:zeitbefunde";
 const ALT_AB = { id: "k-alt", art: "abrechnung", minuten: 480, kategorie: "schicht_vor_ort_geaendert", text: "erfunden alt", akteur: "lm", rolle: "lohn", ts: "2026-11-02T18:00:00Z" };
 const NOTIZ = { id: "k-n0", text: "Notiz erfunden", akteur: "el", rolle: "einsatzleiter", ts: "2026-11-02T17:00:00Z" };

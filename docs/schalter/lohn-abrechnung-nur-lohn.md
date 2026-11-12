@@ -1,6 +1,6 @@
 # Interrupteur `read_from["lohn:abrechnung_nur_lohn"] = "an"` (M2.s-paie, FAUTE-lohn-05)
 
-12.11.2026. Migration `20261112432999_m2_lohn_abrechnung_nur_lohn_schalter.sql` (numéro donné par A.mig).
+12.11.2026. Migration `20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql` (numéro A.mig).
 Banc : `src/__tests__/m2-s-paie/lohn-05-abrechnung-nur-lohn-pglite.test.js` (monde m2-s-droits, droits de PROD).
 Faute : banc rouge de M1.ba-17 (m1/audit-ba17-1112 @1393233f01).
 État : **AUS partout** (clé absente). La migration posée seule ne change rien (banc : AUS = monde SANS la migration,
