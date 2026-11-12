@@ -1,4 +1,12 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 15:31Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 16:35Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 16:35Z — M2.chef-uniques-a (prime sur tout le reste)
+- PROD = coord/train-ecrans-5 @c502a3e5b3 (le 34 est en prod).
+- RÈGLES BANCS (M2 16:04Z) : jamais npx/npm exec ; ./node_modules/.bin/vitest seulement ; env -u 6 VITE_SUPABASE_* + 11 proxys ; filtre officiel m2/filtre-nav-1112 @f020af9521 --propres. Lanceur conforme : $S/banc.sh <arbre> <liste> [workers].
+- Jetons : App.jsx tenu, sauf l.3470 (u-app3-a, fzteam) et MaPlan l.20491–21220 + l.6933 + 15 lignes d'import (u-app1-a, a/t36-maplan-1112 ; l.71 après fusion de hasinval) ; styles.js tenu ; roles.js prêté à u-app3-a.
+- RENDUS 35 refondus sur la prod 34 : SMART @2f9a8eeb88 (union c502 @69a7ec3c2a + JA7 ; 4 corrections déclarées : rollen-inventar zaehler, ba07-07 ancre, CH13 motif AssistentFrageSpaet, manifeste 402180) ; w460 @57c6626e0b. Sans conflit avec la prod 34 : m3t2xt36 @81a1752953, hasinval, importmort @8193b97e77 (train 36).
+- JA7 posé sur m2/smart-union-c502-1112 @69a7ec3c2a (smart-f1, smart-f3 prévenus).
+- Attendus : fzteam (u-app3-a), MaPlan (u-app1-a), chef-preuves 16 NAV (…-yi93), A.mig (402180 manifeste …-i3mk), A.chef-train (magold, montage).
 
 ## MISE À JOUR 15:31Z — M2.chef-uniques-a (prime sur tout le reste)
 - Prod @ed7fbec01e. Jetons : App.jsx tenu (l.3470 prêtée à u-app3-a) ; styles.js tenu ; roles.js prêté à u-app3-a (fzteam @d1466c91fc, RENDU attendu).
