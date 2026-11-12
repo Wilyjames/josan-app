@@ -9,17 +9,19 @@
 
 - **AUS** (absente, ou toute autre valeur que `ein`) : un ordre reconnu par l'assistant s'affiche exactement comme aujourd'hui (même objet `befehl`, banc) ; aucun appel de plus.
 - **EIN** (`'ein'`), pour trois gestes :
-  - **Schicht** (`plan-schreiben`, Einsatzleitung, PM, TL, Verwaltung, LN-Management : ceux qui ont déjà la porte du plan) : un brouillon (personne, Baustelle, jour, fonction) ; le contrôle **ArbZG** — jugé par la porte d'aperçu de l'hôte `arbzgVorschau` si elle existe, sinon dit « wird beim Schreiben von der Tür des Plans geprüft » (la porte du plan, JA4, `josan.arbzg_tor`) ; le **Zwilling** dit « nicht simuliert » (la simulation, CH9, n'existe pas encore : rien n'est inventé) ;
+  - **Schicht** (`plan-schreiben`, Einsatzleitung, PM, TL, Verwaltung, LN-Management : ceux qui ont déjà la porte du plan) : un brouillon (personne, Baustelle, jour, fonction) ; le contrôle **ArbZG** — jugé par la porte d'aperçu de l'hôte `arbzgVorschau` quand `josan.arbzg_tor` (JA4) est EIN, sinon dit « hier nicht geprüft (die ArbZG-Tür ist aus) » ; le **Zwilling** dit « nicht simuliert » (la simulation, CH9, n'existe pas encore : rien n'est inventé) ;
   - **Relance** (`erinnern`, `verfuegbarkeit-fragen`) : brouillon (à qui, quoi) et contrôle du destinataire (introuvable = bloqué) ;
-  - **Antrag** du Mitarbeiter (`urlaub-beantragen`) : un brouillon d'Antrag à oui **seulement si l'hôte offre la porte `antragVorbereiten`** ; sans elle, le formulaire s'ouvre comme avant.
+  - **Antrag** du Mitarbeiter (`urlaub-beantragen`) : un brouillon à oui **seulement si l'hôte offre la porte `antragVorbereiten`** ; le oui OUVRE le formulaire Urlaub, la personne choisit le jour et envoie elle-même ; en lecture seule (vue « als MA »), refus ; sans la porte, le formulaire s'ouvre comme avant.
   - Un contrôle qui refuse **bloque le oui** (pas de bouton « Ja », l'assistant ne lance rien). Le brouillon entre au livre des ordres comme « Entwurf: … » ouvert (« wartet auf Ja », visible dans la Lage) ; le oui le solde, le non l'écarte avec « Nein gesagt. ».
   - L'écriture et le retour arrière restent ceux d'aujourd'hui (`auftragAusfuehren`, `rueckgaengigAusfuehren`, portes `planSchreiben` / `planZuruecknehmen` / `sende`) : 0 écriture sans oui.
 
-## Ce qui reste à l'hôte (PATCH App.jsx, A.chef-uniques — non fourni dans ce lot)
+## Les portes de l'hôte (PATCH App.jsx, A.chef-uniques : `docs/patches/josan-ja5/A.chef-uniques-App.patch`)
 
-- `arbzgVorschau(args)` sur les portes de l'assistant du bureau : rendra le jugement ArbZG de la semaine projetée (le calcul est dans le patch lib JA4 de M2.josan-f5, `arbzgTor`) ;
-- `antragVorbereiten(args)` sur l'assistant du Mitarbeiter (`App.jsx:19984`) : le dépôt de l'Antrag par la porte existante des Anträge.
-Sans ces deux portes, EIN reste sûr : le contrôle ArbZG est dit « beim Schreiben », l'Antrag ouvre le formulaire.
+À appliquer **après** le patch App de JA4 (`docs/patches/josan-ja4/A.chef-uniques-App.patch`, qui importe `arbzgTor`, `josanSchalterAn`, `JOSAN_SCHALTER`) et le patch lib de JA4 (`src/lib/planung/arbzgTor.js`). Remplacements seuls, 6 lignes.
+
+- `src/modules/assistent/handelnTueren.js` → `mitArbzgTor(tueren, ctx)` sur les deux hôtes du bureau (écran Josan-Assistent, tiroir) : `arbzgVorschau(args)` juge la cellule que `planSchreiben` écrirait (même `planSchichtVorbereiten`) par `arbzgTor` ; `planSchreiben` ne part pas si l'aperçu refuse (une Schicht illégale n'est écrite ni à la main — JA4 — ni par l'assistant). **`josan.arbzg_tor` AUS : `tueren` est le même objet, au bit près comme avant.**
+- `antragTuer(ctx)` sur l'assistant du Mitarbeiter : `antragVorbereiten(args)` ouvre le formulaire Urlaub (`setModal("urlaub")`), refuse en lecture seule. **`josan.handeln` AUS : aucune porte de plus.**
+- Banc : `src/modules/assistent/__tests__/ja5-hoest-tueren.test.js`, livré en patch (`docs/patches/josan-ja5/banc-ja5-hoest-tueren.patch`, à appliquer AVEC le patch App, pour que la branche ne porte pas de banc rouge) — rouge sans les patches (9/14), vert avec (14/14).
 
 ## Compter avant d'allumer (LECTURE SEULE)
 

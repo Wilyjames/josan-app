@@ -11,16 +11,17 @@
 //  CE QUE CE FICHIER AJOUTE, derrière `read_from["josan.handeln"]` :
 //   · un BROUILLON lisible avant le oui (`entwurf` : qui, où, quand, quoi) ;
 //   · les CONTRÔLES montrés avant le oui (`pruefungen`) : l'Arbeitszeit
-//     (ArbZG) quand l'hôte offre `arbzgVorschau`, sinon dit « wird beim
-//     Schreiben geprüft » (la porte du plan, JA4) ; le Zwilling, dit « nicht
+//     (ArbZG) quand l'hôte offre `arbzgVorschau` (handelnTueren.js, porte
+//     JA4 allumée), sinon « hier nicht geprüft » ; le Zwilling, dit « nicht
 //     simuliert » tant que la simulation (CH9) n'existe pas — jamais inventé ;
 //     le destinataire d'une relance, résolu ou non ;
 //   · un contrôle qui REFUSE bloque le oui (`blockiert`) : rien ne peut partir ;
 //   · le brouillon « wartet auf Ja » est noté au livre des ordres (Lage,
 //     Kompass du profil) ; il se solde sur le oui, il est écarté sur le non ;
-//   · le congé du Mitarbeiter devient un vrai brouillon d'Antrag à oui QUAND
-//     l'hôte offre la porte `antragVorbereiten` ; sans elle, rien ne change
-//     (le formulaire s'ouvre comme avant).
+//   · le congé du Mitarbeiter devient un brouillon à oui QUAND l'hôte offre
+//     la porte `antragVorbereiten` (handelnTueren.js) : le oui OUVRE le
+//     formulaire Urlaub, la personne envoie elle-même ; sans la porte, rien ne
+//     change.
 //  L'écriture et le retour arrière restent ceux d'aujourd'hui
 //  (`auftragAusfuehren`, `rueckgaengigAusfuehren`) : 0 écriture sans oui.
 //
@@ -85,7 +86,7 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
       pruefungen.push({ art: "arbzg", stand: u === "verweigert" ? PRUEFUNG.VERWEIGERT : (u === "frei" || u === "hinweis") ? PRUEFUNG.OK : PRUEFUNG.OFFEN,
         text: u === "verweigert" ? (txt(r && r.grund) || "Arbeitszeitgesetz: so nicht erlaubt.") : u ? "Arbeitszeitgesetz geprüft." : "Arbeitszeitgesetz: nicht bewertet." });
     } else {
-      pruefungen.push({ art: "arbzg", stand: PRUEFUNG.OFFEN, text: "Arbeitszeitgesetz: wird beim Schreiben von der Tür des Plans geprüft." });
+      pruefungen.push({ art: "arbzg", stand: PRUEFUNG.OFFEN, text: "Arbeitszeitgesetz: hier nicht geprüft (die ArbZG-Tür ist aus)." });
     }
     pruefungen.push({ art: "zwilling", stand: PRUEFUNG.OFFEN, text: "Zwilling: nicht simuliert (die Simulation gibt es noch nicht)." });
   }
@@ -107,9 +108,9 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
     zeilen = [["Antrag", "Urlaub"], ["Wann", von]].filter(([, w]) => w);
     if (!von) pruefungen.push({ art: "zeit", stand: PRUEFUNG.VERWEIGERT, text: "Ohne Datum: welcher Tag ist gemeint?" });
     auftrag = {
-      id: "antrag-vorbereiten", titel: "Urlaubsantrag vorbereiten", stufe: STUFE.AUSFUEHREN,
-      schritte: [{ porte: ANTRAG_TUER, args: { art: "urlaub", zeit: l.zeit || null }, text: "Den Urlaubsantrag mit diesem Datum einreichen" }],
-      vorschau: ["Den Urlaubsantrag mit diesem Datum einreichen", "Den Vorgang im Verlauf eintragen"],
+      id: "antrag-vorbereiten", titel: "Urlaubsformular öffnen", stufe: STUFE.AUSFUEHREN,
+      schritte: [{ porte: ANTRAG_TUER, args: { art: "urlaub", zeit: l.zeit || null }, text: "Das Urlaubsformular öffnen" }],
+      vorschau: ["Das Urlaubsformular öffnen", "Du trägst den Tag ein und schickst den Antrag selbst ab"],
     };
   }
 
