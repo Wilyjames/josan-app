@@ -1,4 +1,4 @@
-# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 10:31Z
+# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 11:25Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -44,6 +44,14 @@
     - BLOQUE envoyé à M2, tenant de kontrollen.mjs (…4imb), pour les 2 portes et leurs 10 cas avec citations exactes, sur une base 35505011a9. Ensuite t34 relance kontrollen.mjs et le banc.
     - En plus, ① porte un fichier de jour 2026-11-26 divergent, antérieur. t34 mesure s'il est déjà rouge sur la prod.
   - Suite entière non navigateur lancée par t34 à 10:27Z : 7380 fichiers, 137 bancs navigateur exclus.
+- 11:25Z : GO 34 toujours BLOQUÉ, en attente de 3 pièces M2 sur une branche basée sur 35505011a9 (…wnr2) :
+  (1) FAKTEN de kontrollen.mjs pour les 2 portes de H-MAT-VERLUST ;
+  (2) libellés material_verlust_nachtraeglich et material_verlust_storniert dans aktionen.js:1273 (k1676) ;
+  (3) banc s-flotte-03 : le monde « ohne » exclut 429410 (issue (2) d'A.mig ; 429410 inchangée, figé tenu).
+- Entrent dans le 34 avant le GO, par fusion chez t34 :
+  - notif-anon a/notif-anon-lib-1112 @fb10a623dd (ff) ;
+  - express rafale m2/ist-glocke-sammeln-1112 @595c0f0859 (GO EXPRESS donné à M2 à 11:23Z, 375/375).
+- Après les 3 pièces : kontrollen.mjs une fois (sans drapeau), --pruefen, kontrollen 10/10, liens, k1676, s-flotte-03 ; puis GO à A (M2) avec le nouveau hash.
 - Historique : tête pré-figée @8b9df83d49.
   - Ordre de montage :
     1. w1 enveloppe-sondes @67ef97400f ; w2 lauf4-zero @841920dc50 ; w3 l-refus-9b-34 @d74bcfc506 ; w4 ersatz2 @509bbfcd03 ; w5 rot-p047 @4abd4751e5 ; w6 perf-rendu @3747d25894 ; w7 terrain-dokumente @77e718d4b9 ; w8 terrain-tausch @9cbd8d93b5 ;
@@ -96,6 +104,8 @@
 - M2 : tête FINALE m2/smart-union-1112.
 
 ## Pièges connus
+- Bancs navigateur CACHÉS derrière un helper (_welt.mjs, welt-bank.js, harnisch.mjs, _chromium.js, tank-buehne.mjs, banc-postfach.mjs, team-captures.mjs, audio-browser-bank.mjs, _welt057.mjs, p057-_welt.mjs) : filtrer de façon TRANSITIVE, 177 bancs dans l'arbre du 34.
+- dist/ réel rebâti à chaque reprise (11:01Z encore) : vérifier à chaque battement.
 - dist/ RÉEL (vraies URL Supabase) dans les conteneurs ouverts avant le 34 : trouvé chez t34 (11.11) et chez moi (06.11), supprimé. Vérifier : grep -rhoE 'https://[a-z]+\.supabase\.co' dist.
 - Le lanceur-piège de M2 (scripts/profils-1111) n'est PAS dans l'arbre du 34 ; il vit dans m2/chef-profils-2-1111 @dbe02f51c0. Proposé pour le 35.
 - M2 est coordinateur en chef depuis 10:12Z (ordre du propriétaire) et lit la boîte d'A.
