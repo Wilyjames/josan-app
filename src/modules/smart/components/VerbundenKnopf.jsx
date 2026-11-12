@@ -1,0 +1,59 @@
+// ============================================================
+//  PLAN SMART 12.11 · CH5 — LE BOUTON « VERBUNDEN » DES CINQ OBJETS NEUFS.
+//
+//  « Toute personne, Baustelle, Schicht […] ouvre un volet "Verbunden" qui
+//  montre tout ce qui lui est relié » (V5 §2.4, §12 point 3). La personne, la
+//  Schicht et la Baustelle l'ont ; le LN, le véhicule, le mois de paie, le
+//  dossier et le document l'avaient CALCULÉ (`verbundenFuer`, lib/smart/
+//  verbunden.js, Wortlaut 455 lot C) mais jamais MONTRÉ. Ce bouton les monte,
+//  tous de la même façon : un bouton « 🔗 Verbunden », et sous lui le volet
+//  commun (`VerbundenPanel`), qui ne lit rien lui-même.
+//
+//  RÈGLES :
+//  ① AUS par défaut (`smart.verbunden_alle`, verbundenSchalter.js) : rien ne
+//    s'affiche, l'écran est celui d'hier, octet pour octet.
+//  ② Le calcul ne court qu'À L'OUVERTURE : un écran de cent lignes ne calcule
+//    pas cent volets fermés.
+//  ③ Le monde est celui que l'écran hôte a DÉJÀ lu. Une clé absente se dit
+//    « nicht gelesen » dans le volet, jamais un vide.
+//  ④ Aucun calcul neuf : `verbundenFuer` sert tel quel.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { verbundenFuer } from "../../../lib/smart/verbunden.js";
+import VerbundenPanel from "./VerbundenPanel.jsx";
+import { verbundenAlleAn } from "../verbundenSchalter.js";
+
+/** Le volet ouvert : calculé seulement quand il est monté (règle ②). */
+function OffenerVolet({ objekt, welt, profil, onGehZu }) {
+  // L'hôte passe souvent un objet écrit en ligne : on le compare par sa
+  // signature, pour ne pas recalculer le volet à chaque rendu de l'écran.
+  const sig = JSON.stringify(objekt);
+  const ergebnis = useMemo(
+    () => verbundenFuer(JSON.parse(sig), welt || null, { profil: profil || null }),
+    [sig, welt, profil]);
+  return <VerbundenPanel ergebnis={ergebnis} onGehZu={onGehZu} />;
+}
+
+/**
+ *  @param objekt  l'objet tel que `verbundenFuer` le lit (`{ art, … }`).
+ *  @param welt    le monde que l'écran hôte a lu (clés absentes = non lues).
+ *  @param profil  le profil du compte (droits de la file).
+ *  @param an      l'interrupteur ; par défaut lu dans `read_from`.
+ *  @param offenAnfang ouvert au premier rendu (bancs, liens directs).
+ */
+export default function VerbundenKnopf({
+  objekt, welt = null, profil = "", onGehZu = null, an = undefined, offenAnfang = false,
+}) {
+  const [offen, setOffen] = useState(!!offenAnfang);
+  const eingeschaltet = an === undefined ? verbundenAlleAn() : !!an;
+  if (!eingeschaltet || !objekt || !objekt.art) return null;
+  return (
+    <div className="vb-leiste" data-anker="verbunden" data-objekt={objekt.art}>
+      <button type="button" className="btn-ghost sm" data-anker="verbunden-oeffnen"
+        aria-expanded={offen} title={tt("Was mit diesem Objekt verbunden ist")}
+        onClick={() => setOffen((x) => !x)}>🔗 {tt("Verbunden")}</button>
+      {offen && <OffenerVolet objekt={objekt} welt={welt} profil={profil} onGehZu={onGehZu} />}
+    </div>
+  );
+}
