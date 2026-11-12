@@ -284,3 +284,96 @@ et c'est écrit dans sa ligne plutôt que comblé par une supposition.
 Le fait saillant de la matinée n'est pas dans ce tableau : c'est que la suite peut
 ouvrir un canal temps réel vers la base de production depuis un banc, et que les
 gardes en place ne le voyaient pas.
+
+
+---
+
+# Deuxième passe — achèvement de la couverture (12.11.2026, 08:30Z)
+
+**Base** : `coord/train-ecrans-5` @ `bcf6e6d236` (33a + 2 commits d'A).
+La production est passée à `ed6b4c7ad0` (33b, une ligne d'`App.jsx` dans `LohnMonatView`)
+pendant la passe ; la base de mesure est restée `bcf6e6d236`, sur consigne.
+
+## Totaux cumulés (les deux passes)
+
+| | |
+|---|---|
+| Fichiers de banc du dépôt | 7 279 |
+| dont bancs à navigateur, **non joués** | 165 |
+| Joignables | 7 114 |
+| **Couverture distincte** | **7 092 (99,7 %)** |
+| Non joués hors navigateur | 22 — tous des bancs de coût du projet `zeitbaenke` |
+| Rouges, première passe (tête 8ccb1e3112) | 8 |
+| **Rouges neufs, deuxième passe** | **12** |
+
+## Les rouges neufs
+
+| banc | cas | assertion | cause probable | classe | porteur proposé | déjà corrigé dans le 34 ? | échéance |
+|---|---|---|---|---|---|---|---|
+| `src/__tests__/lauf4/heritage.test.js` | ⑤ aucun défaut consigné sans sa ligne, et les comptes se lisent dans les fichiers, jamais dans un chiffre écrit | AssertionError: bancs n<NNN> du relevé sans ligne d'héritage: expected [ …(2) ] to deeply equal [] - Expected | Reproductible hors charge, donc ni délai ni course : à qualifier APP / BANC / ARTEFACT sur lecture du banc. | REPRODUCTIBLE (rouge 3/3) — APP/BANC/ARTEFACT à trancher | A.chef-lib | Oui — annoncé corrigé par `a/lauf4-zero-1111` @`841920dc50`, monté dans le 34 (source : coordination ; non vérifié par moi) | 34 |
+| `src/__tests__/lauf4/liens.test.js` | ④ aucune porte d'écriture du Gate Sweep n'est oubliée | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : 3 passe(s) sans verdict : le banc dépasse la limite de 100 s même joué seul. | NON CLASSÉ — rejeu non concluant | A.chef-lib | Non signalé comme corrigé | 34 |
+| `src/__tests__/audit-knopf-ohne-grund.test.js` | aucun bouton ne refuse pour une règle ou un état sans le dire | AssertionError: 2 bouton(s) refusent sans motif — ajouter title={cond ? tt("…") : ""} : | Reproductible hors charge, donc ni délai ni course : à qualifier APP / BANC / ARTEFACT sur lecture du banc. | REPRODUCTIBLE (rouge 3/3) — APP/BANC/ARTEFACT à trancher | dernier auteur du banc (`git log`) | Non — connu comme préexistant (S38), source : coordination | 34 |
+| `src/__tests__/lauf4/gs0-d1-dix-cellules-et-non-dix-entrees.test.js` | ② les cellules D1 encore rouges sont parmi les 11 que ce lot a instruites | AssertionError: kraftstoffRepository.einreichen#MISSING REASON: expected [ …(16) ] to include 'kraftstoffRepository.einreichen#MISSI…' ❯ src/__tests__/lauf4/gs0-d1-dix-cellules-et-non-dix-entrees.test.js:154:114 | Reproductible hors charge, donc ni délai ni course : à qualifier APP / BANC / ARTEFACT sur lecture du banc. | REPRODUCTIBLE (rouge 3/3) — APP/BANC/ARTEFACT à trancher | A.chef-lib | Oui — annoncé corrigé par `a/lauf4-zero-1111` @`841920dc50`, monté dans le 34 (source : coordination ; non vérifié par moi) | 34 |
+| `src/__tests__/qcm/r1-nachzug-szenen.test.js` | ② die Handszenen an den Türen des Bereichs « urlaubkonto » folgen dem Code (Refus nur, wo er zu ist) | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
+| `src/__tests__/srv-app-state-declencheurs/schreibmatrix-dispomsgs-pglite.test.js` | le code dérive bien la paire (sinon cette migration n'aurait pas lieu d'être) | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
+| `src/modules/phasec/__tests__/p2.phasec-rendu.test.js` | chaque cible PEINTE atteint 44 px à 375 px, dans les deux thèmes | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
+| `src/__tests__/ext03/dokumente-je-tuer-pglite.test.js` | 2000 documents : la garde reste linéaire (R3.4 : le MA signait sous le délai du serveur) | (non relevée : la moitié a été coupée avant son récapitulatif) | **Délai ou course** — vert dès qu'il est joué seul. | NON DÉTERMINISTE — vert seul vert 3/3 | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
+| `src/__tests__/r3638/verlauf-maske-grenze-pglite.test.js` | ② Leistung : Seite mit 200 Einträgen je Form, alt (560300) gegen neu (Median aus 5) | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
+| `src/__tests__/k3dok/torwache-zitat-aufloesbar.test.js` | AUCUNE porte de la maison ne tombe sur `undefined` — ni les miennes, ni les autres | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
+| `src/__tests__/lauf4/waechter-bank-parameter-an-toren.test.js` | ① aucune porte appelée en signature ne retombe en silence sur modus:objet | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | A.chef-lib | Non signalé comme corrigé | 34 |
+| `src/__tests__/qcm-los-r2/c8-kaskade-im-gate-sweep.test.js` | ③ WRONG ACTOR und LIVE RIGHT REMOVED sind grün, auf darfKaskade(drole) | (non relevée : la moitié a été coupée avant son récapitulatif) | Non qualifié : aucune passe : la fenêtre de 08:30Z ne l'a pas permis. | NON CLASSÉ — rejeu non concluant | dernier auteur du banc (`git log`) | Non signalé comme corrigé | 34 |
+
+## Ce qui reste non joué, et n'est pas déclaré vert
+
+**165 bancs à navigateur** — motif inchangé (voir « Garde navigateur » ci-dessus). La garde
+`@6dfaaf9adb` arrivée sur cette tête n'a pas été vérifiée par moi : la consigne restait
+« aucun banc navigateur ».
+
+**22 bancs de coût** du projet `zeitbaenke`, qui se joue en dernier, après le projet
+`baenke` : les deux moitiés ont été arrêtées à 9 fichiers de la fin pour laisser le temps
+des rejeux seuls, et ce projet n'a pas été atteint.
+
+<details><summary>Les 22 bancs de coût non joués</summary>
+
+- `src/__tests__/droits-fuites/b1-kosten-perf-pglite.test.js`
+- `src/__tests__/ext03/dokumente-wache-kosten-pglite.test.js`
+- `src/__tests__/h2/verlauf-lese-index-perf-pglite.test.js`
+- `src/__tests__/h2/verlauf-tueren-domaenen-perf-pglite.test.js`
+- `src/__tests__/m2-s-chantier/fk-indizes-dateien-perf-pglite.test.js`
+- `src/__tests__/m2-s-chantier/fk-indizes-ln-perf-pglite.test.js`
+- `src/__tests__/m2-s-chantier/ln-kv-schreiben-linear-perf-pglite.test.js`
+- `src/__tests__/m2-s-chantier/ln-kv-schreiben-perf-pglite.test.js`
+- `src/__tests__/m2-s-chantier/ln-policies-perf-pglite.test.js`
+- `src/__tests__/m2-s-chantier/nachrichten-teilnahme-perf-pglite.test.js`
+- `src/__tests__/m2-s-chantier/offene-pflicht-zaehlen-perf-pglite.test.js`
+- `src/__tests__/m2-s-chantier/pd-spiegel-policy-perf-pglite.test.js`
+- `src/__tests__/m2-s-chantier/spiegel-lesen-einmal-perf-pglite.test.js`
+- `src/__tests__/m2-s-chantier/uk-miroir-glocken-perf-pglite.test.js`
+- `src/__tests__/perf-0311/dokumente-schreiben-perf-pglite.test.js`
+- `src/__tests__/perf-0311/kv-zeilen-form-perf-pglite.test.js`
+- `src/__tests__/perf-0511/dispo-menue-zentrale-zeit.test.js`
+- `src/__tests__/r3638/tempo-mat-konditionen.test.js`
+- `src/__tests__/r3638/tempo-mat-layout.test.jsx`
+- `src/__tests__/r3638/tempo-mat-material.test.js`
+- `src/__tests__/w4/r332-spiegel-inkrementell-pglite.test.js`
+- `src/__tests__/w4/w4-lese-perf-pglite.test.js`
+
+</details>
+
+## Lecture de la deuxième passe
+
+Sur les 12 rouges neufs :
+
+- **3 sont reproductibles seuls, 3 passes sur 3** — donc ni délai ni course :
+  `lauf4/heritage` ⑤, `audit-knopf-ohne-grund`, `lauf4/gs0-d1-dix-cellules`.
+  Deux d'entre eux sont annoncés déjà corrigés par `a/lauf4-zero-1111` @`841920dc50`,
+  monté dans le 34 ; le troisième est connu comme préexistant (S38). Ces trois
+  renseignements viennent de la coordination : je ne les ai pas vérifiés moi-même.
+- **1 est vert seul, 3 passes sur 3** : `ext03/dokumente-je-tuer-pglite` → NON DÉTERMINISTE.
+- **8 ne sont pas classés.** Leur rejeu seul n'a pas abouti : ces bancs dépassent la limite
+  de 100 s que la fenêtre de 08:30Z permettait, même joués seuls. Les classer aurait
+  demandé de deviner — leur durée sous charge (20 à 59 s) **suggère** l'échéance, mais
+  une suggestion n'est pas une mesure, et elle n'est pas portée ici comme un verdict.
+
+Le travail qui reste est donc nommé et petit : rejouer seuls ces 8 bancs sans limite de
+temps serrée, et jouer les 22 bancs de coût du projet `zeitbaenke`.
