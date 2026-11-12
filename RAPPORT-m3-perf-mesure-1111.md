@@ -185,3 +185,8 @@ Aucune fenêtre vivante dans le compte M3 côté chef-perf. Reste : la ligne de 
 - bank.mjs @f07727d6df : option --vite-dev. Aucun build, aucun dist servi : un vite de développement sur 127.0.0.1, clés bidon posées avant son démarrage, monde PGlite. Chiffres RELATIFS (modules non groupés) ; les Ko gz statiques valent 0 dans ce mode.
 - Essai (Dispo, Wochenplan) : vert, N=0. Série en cours : outils/base34dev.sh (3 passes × 15), JSON poussés dans docs/m3-perf-mesure-1111/base34-vitedev-ed6b4c7ad0/.
 - DEMANDE à A …itcr : autoriser la forme build local (chiffres vrais). Rien ne tourne en build avant son OUI.
+
+### 09:47Z — LIGNE DE BASE RELATIVE DU 34 : FAITE
+- 45 courses (3 passes × 3 profils × 5 écrans) en vite dev sur la prod express 33b @ed6b4c7ad0. N=0 partout, chrome 0. Tableau des médianes : docs/m3-perf-mesure-1111/base34-vitedev-ed6b4c7ad0/TABLEAU.md.
+- La série tourne en PREMIER PLAN par tranches de moins de 10 min : les tâches de fond meurent à la fin du tour, et le conteneur a été repris deux fois.
+- Ouvert : DEMANDE à A …itcr (forme build pour des chiffres absolus). perf-double : A.chef-train …1180 le renvoie au 35. Il faut une branche qui applique le patch (src/lib + src/supabase.js, domaine d'A.chef-lib), avec un vrai banc .test.js rouge avant et vert après.
