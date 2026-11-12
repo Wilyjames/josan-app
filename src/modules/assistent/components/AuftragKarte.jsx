@@ -59,12 +59,12 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
       ) : (
         <>
           {befehl.wartetAufJa ? (
-            <div className="jab-entwurf" data-anker="assistent.befehl.entwurf" data-art={befehl.entwurf ? befehl.entwurf.art : ""}>
+            <div data-anker="assistent.befehl.entwurf" data-art={befehl.entwurf ? befehl.entwurf.art : ""}>
               <p className="jab-sub">{tt(befehl.blockiert ? "Entwurf — so nicht möglich" : "Entwurf — wartet auf dein Ja")}</p>
               {befehl.entwurf && befehl.entwurf.zeilen.length ? (
-                <dl className="jab-zeilen">{befehl.entwurf.zeilen.map(([k, w]) => <div key={k}><dt>{tt(k)}</dt><dd>{w}</dd></div>)}</dl>
+                <dl>{befehl.entwurf.zeilen.map(([k, w]) => <div key={k}><dt>{tt(k)}</dt><dd>{w}</dd></div>)}</dl>
               ) : null}
-              <ul className="jab-pruefungen" data-anker="assistent.befehl.pruefungen">
+              <ul data-anker="assistent.befehl.pruefungen">
                 {(befehl.pruefungen || []).map((p) => <li key={p.art} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}</li>)}
               </ul>
             </div>

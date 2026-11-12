@@ -71,7 +71,7 @@ export default function Herkunft({ herkunft, titel = "", onSimulation = null }) 
               lu (tabelle), l'heure de lecture (datum) et le filtre (la question
               et le profil). Absents (toutes les autres provenances) : rien. */}
           {herkunft.tabelle || herkunft.datum || (herkunft.filter && herkunft.filter.length) ? (
-            <dl className="hk-woher" data-anker="herkunft.woher">
+            <dl data-anker="herkunft.woher">
               {herkunft.tabelle ? (<><dt>{tt("Gelesen aus")}</dt><dd data-anker="herkunft.tabelle">{herkunft.tabelle}</dd></>) : null}
               {herkunft.datum ? (<><dt>{tt("Stand")}</dt><dd data-anker="herkunft.datum">{datumZeit(herkunft.datum)}</dd></>) : null}
               {herkunft.filter && herkunft.filter.length ? (
