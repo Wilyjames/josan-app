@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 17:08Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 17:36Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -63,7 +63,15 @@
   - 431340 ne la remplace pas d'office : smart-f4 mesure si 431340 AN couvre le cas Fixgehalt.
     Si oui, G10 est ARCHIVÉE et jamais posée. Si non, elle est RÉÉCRITE sur 431340 au 36.
 - 418630 v4 : hors du 35, ce sera le 36 (sauf si chef-train la reprend).
-- Relecture 431340 : vérifier SURTOUT que le corps de départ de verlauf_seite est celui d'APRÈS 431200 (W1, dans le 35). Prod fidèle + les 52 du 35, puis 431340.
+- 17:20Z, collision réglée : 431340 = ketten-500 (OUI 10ea6f61, …b0p5) ; 431350 = verlauf-lohn-verdeckt smart-f4 (pas de fichier).
+  Relecture de 431350 : vérifier SURTOUT que le corps de départ de verlauf_seite est celui d'APRÈS 431200.
+- 17:26Z, M2 : ketten-500 part en EXPRESS après le 35, avec 431350 si elle est prête. La FILE-35 ne change pas.
+- 17:28Z : NUMEROS.md mis à jour (lot, branche, état pour 431250…431350, 431500, 401820, 418630, 429910).
+- 17:35Z : sondes-express.sql v1 (431340 seule, 2 objets) sur a/mig-1111. À régénérer avec 431350 : scratchpad fx/ + snapx.sql.
+- INCIDENT LOCAL (17:19Z) : un « begin » sans point-virgule a COMMITÉ 431340 dans p34d.
+  Réparé à 17:30Z : corps de la prod remis, fonction _an supprimée. p34d vérifiée identique à l'état de 16:10Z (AVANT/APRÈS du 35, cmp OK).
+  Base locale seulement : rien en prod. Les verdicts et la FILE-35 ne sont pas touchés.
+  Leçon : toujours « begin; » + ON_ERROR_STOP.
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
 - Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
