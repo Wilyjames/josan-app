@@ -207,6 +207,15 @@ describe("ln-05 · le miroir client de leistungsnachweise (src/modules/ln/reposi
     expect(await w("select count(*)::int from pg_policies where schemaname = 'public' and tablename = 'leistungsnachweise' and cmd in ('UPDATE','ALL') and permissive = 'PERMISSIVE'")).toBe(0);
     expect(await w("select count(*)::int from pg_policies where schemaname = 'public' and tablename = 'leistungsnachweise' and cmd in ('UPDATE','ALL') and permissive <> 'PERMISSIVE' and policyname <> 'konto_gueltig_sperre'")).toBe(0);
   });
+  // RECLASSÉ D (décision), M1 12.11 13:32Z, constat M1.ba-02 — RESTE it.fails, on ne touche PAS au JS :
+  //  · 3 appelants VIVANTS de spiegleLnRec : src/modules/ln/repository.js:330 et :343,
+  //    src/modules/ln/managementRepository.js:119, tous derrière dualSchreiben() (src/lib/storage.js:1810) ;
+  //  · dualSchreiben() n'est vrai que si localStorage « v2:write_to » = « tables » SUR L'APPAREIL ; aucun code
+  //    ne pose ce drapeau (seul le commentaire storage.js:1807 ; note de 20261105030400) : drapeau MANUEL ;
+  //  · son état en prod ne se prouve pas sans lire les appareils (interdit) ; les sondes de prod
+  //    (scripts/v10/schirm/proben/be/*) le vérifient justement sur les profils Chrome réels ;
+  //  · le mécanisme couvre 16 fichiers : retirer le seul miroir LN rendrait le backend « tables » incohérent.
+  //  Pas de RPC qui élargirait l'écriture d'un backend dormant tant que personne ne le rallume.
   it.fails("S-CHANTIER ln-05 : le LN-Manager (lnb), qui écrit le miroir v2kv depuis l'app, touche bien 1 ligne", async () => {
     const n = await als(db, "lnb", async () => {
       await db.exec("begin");
