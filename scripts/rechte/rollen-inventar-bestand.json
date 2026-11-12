@@ -7,7 +7,7 @@
   "admin_fest": 16,
   "empfaenger": 64,
   "kein_recht": 25,
-  "standardliste": 31,
+  "standardliste": 32,
   "zuordnung": 22
  },
  "stellen": [
@@ -2464,6 +2464,17 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "Statut-Libellé : nennt den Einsatzleiter nur, wenn er bestätigt hat (P051-F2) ; kein Zugang"
+  },
+  {
+   "sig": "src/lib/arbzgSchreiben.js#konstante#ARBZG_AUSNAHME_ROLLEN = [\"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/arbzgSchreiben.js:30",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "standardliste",
+   "recht": "bestehend: sonder.arbzg_ausnahme",
+   "notiz": "Standard des Rechts sonder.arbzg_ausnahme (rechteKatalog.js, Server 20261112402180) ; das Tor fragt das Recht (arbzgSchreiben.js, ARBZG_AUSNAHME_RECHT), nicht die Liste"
   }
  ],
  "nachtraege": [
@@ -2525,7 +2536,12 @@
    "am": "2026-11-11",
    "basis": "express 31g — m2/express-flotte-1111 @8c96cb0d3a",
    "stellen": 2,
-   "grund": "Treffpunkt : TREFFPUNKT_SCHREIBER — neue Liste eines neuen Tors hinter Schalter AUS (Wilfrid 11.11) ; kein bestehendes Recht entzogen solange AUS ; Schuld notiert : Recht plan.treffpunkt_schreiben vor EIN — tor"
+   "grund": "Treffpunkt : TREFFPUNKT_SCHREIBER — neue Liste eines neuen Tors hinter Schalter AUS (Wilfrid 11.11) ; kein bestehendes Recht entzogen solange AUS ; Schuld notiert : Recht plan.treffpunkt_schreiben vor EIN — tor"  },
+  {
+   "am": "2026-11-12",
+   "basis": "a/t37b-1112 @ e330f3aa45",
+   "stellen": 1,
+   "grund": "T37/T37b : ARBZG_AUSNAHME_ROLLEN wird Standardliste des Rechts sonder.arbzg_ausnahme ; die direkte Verwendung .includes(rolle) (T37, arbzgSchreiben.js:107) entfällt mit T37b (standardliste 31 → 32)"
   }
  ]
 }
