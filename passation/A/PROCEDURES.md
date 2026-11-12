@@ -35,3 +35,19 @@ Variables : `REPO` = clone de josan-app ; `OUT=$PASSATION_OUTILS` ; `U="env -u V
 
 ## Lecture seule de la base
 `node scripts/v10/balayage/sql-mondes.mjs <staging|production> "<select …>"` (cwd = REPO).
+
+## Hotfix sans src/ (exemple : le logo du 12.11)
+- Une branche a/<nom> depuis la tête de prod ; seulement public/ ou desktop/.
+- Lancer TOUS les lecteurs : `grep -rlE "<fichiers touchés>" src scripts --include=*.test.*`, puis `$U npx vitest run <liste>`.
+- `npm run build` (le bundle ne change pas si src/ ne bouge pas). Commit A, push sur la branche, puis `git push origin HEAD:coord/train-ecrans-5` (avance rapide seulement) ; `npm run deploy:beide` ; curl des 3 URL et du fichier changé ; err24.
+- Prévenir A.chef-train : le train suivant part de la nouvelle tête.
+
+## Bancs navigateur (règle durcie le 12.11, décision (b) de 09:31Z)
+- Seulement par vitest, dans un arbre qui contient la garde @6dfaaf9adb, avec env -u des 6 VITE_SUPABASE_*, le lanceur-piège (mur réseau) et le guetteur des IP de prod.
+- Chromium (Playwright) sonde Google tout seul au démarrage, et rien ne l'en empêche. Ces sondes sont REFUSÉES par le mur, journalisées et comptées.
+- Arrêt IMMÉDIAT si UNE connexion sortante est ACCEPTÉE (hors localhost), quel que soit l'hôte.
+- Jamais d'URL réelle (staging ou prod). Jamais un script node qui lance Chromium hors de la garde (cas c-stat-08).
+- Une 2e infraction de la même fenêtre = la fenêtre est arrêtée (exemple : M3.audit-gf).
+
+## Rappels de battement (sur TON compte)
+- La photo de passation d'A (trig_01SXKQY9R4mMjk4qKHnfQnCA) vit sur le compte A. Après le signal, M2 crée son propre rappel toutes les 30 min avec send_later.

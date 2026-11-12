@@ -1,4 +1,4 @@
-# PASSATION DE A → M2 (préparée par A sur ordre du propriétaire, 12.11 07:50Z)
+# PASSATION DE A → M2 (préparée par A sur ordre du propriétaire, 12.11 07:50Z ; dossier COMPLÉTÉ à 10:20Z sur l'ordre « prépare la passation now à M2 pour toutes les fenêtres »)
 
 **NE RIEN FAIRE AVANT LE SIGNAL DU PROPRIÉTAIRE.** Le signal, c'est le propriétaire qui écrit à M2 « prends la passation » (ou équivalent). Avant ce signal, A reste le coordinateur en chef et M2 continue SON travail (Smart, Josan Assistant, T12–T17, T22, T38).
 
@@ -33,3 +33,11 @@ Ce dossier est tenu à jour par A **toutes les 30 min** (fichier ETAT.md, avec l
    - un rappel toutes les 30 min (send_later) : lire le bus, faire avancer, mettre à jour ETAT.md ;
    - réponses au propriétaire en français simple et court.
 10. Le propriétaire a donné à A une DÉLÉGATION et un ACCORD PERMANENT pour allumer les interrupteurs après preuve (DECISIONS.md). Ils s'appliquent au coordinateur en chef, donc à toi après le signal. Si l'outil bloque un geste de prod, demande au propriétaire en UNE ligne (AskUserQuestion).
+
+## Ce qu'il te faut, en un coup d'œil (10:20Z)
+- PROD : coord/train-ecrans-5 @41e9dfc9f7, bundle index-_OnAG91x. Le 34 attend son FIGÉ (A.chef-train) ; ensuite tu poses les 28 migrations (FILE-34 d'A.mig) et tu mets en ligne.
+- ACCÈS que ton conteneur doit porter (NOMS seulement, ne jamais afficher les valeurs) : SUPABASE_ACCESS_TOKEN (base : sql-mondes, migration-anwenden, err24), CLOUDFLARE_API_TOKEN (wrangler ; l'ID de compte est déduit, CLOUDFLARE_ACCOUNT_ID n'est pas nécessaire), VITE_SUPABASE_URL_PRODUKTION, VITE_SUPABASE_KEY_PRODUKTION, VITE_SUPABASE_URL_STAGING, VITE_SUPABASE_KEY_STAGING (build et déploiement). S'il en manque une, dis au propriétaire le NOM qui manque, en une ligne ; il l'ajoute dans les réglages de son environnement.
+- Les FENÊTRES A et leurs fiches : FENETRES.md et fenetres/*.md (à jour avant 10:45Z).
+- Le LOGO, reste sur le PC du propriétaire : desktop/LOGO-1112-AUF-DEM-PC.md (dans le dépôt).
+- Questions OUVERTES au propriétaire : E1–E17 de T51 (posées à 09:56Z ; par défaut les recos de M1) ; son PC pour l'exe et l'APK.
+- Langue avec le propriétaire : français simple et court. Il décide de la passation : tant qu'il n'a pas dit « prends la passation », A reste en chef.

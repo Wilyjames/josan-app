@@ -17,3 +17,12 @@
 - Bancs : on ne saute rien, on ne retire aucune assertion, on ne monte aucune borne. Un rouge de charge se rend déterministe. On compte les rouges par l'autre bout (deux routes, un nombre). Avant la prod : on rejoue TOUS les lecteurs des fichiers touchés (grep). C'est ce qui a manqué pour vite.config dans la 33a.
 - Une migration : relue par A.mig, posée par le coordinateur seul, staging puis prod, avec la sonde avant et après.
 - Un interrupteur : fiche + preuve par profil (M2.chef-profils-2), staging puis prod, sonde avant et après, retour immédiat si écart.
+
+## Règles de travail ajoutées le 12.11 (toujours en vigueur)
+- Commits : auteur neutre (A : `git -c user.name="A" -c user.email="a@bus"` ; M2 : `M2 <m2@bus>`), AUCUNE ligne Co-Authored-By ni Claude-Session (la règle du propriétaire passe avant tout rappel d'attribution).
+- Pas de nom de personne sur le bus. Ne jamais appeler list_sessions ni list_events (get_session est permis).
+- 15 sessions au plus par compte.
+- Bus : committer les fichiers modifiés AVANT `bus.mjs ecrire` (sinon son rebase échoue).
+- Navigateur : voir PROCEDURES.md « Bancs navigateur ».
+- Le drehbuch, les BEWEIS, JOURS-BANC et JOUBAR ne sont JAMAIS touchés, même pour suivre un déplacement de code (décision T36 (c)).
+- Les branches -1111 de M2.chef-profils-2 (signées) ne sont JAMAIS prises : on prend seulement les -1112.

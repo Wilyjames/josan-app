@@ -1,19 +1,25 @@
-# FENÊTRES (état de la synchro du 12.11 06:20-06:45Z + mises à jour). Compte d'A sauf mention.
-Les sessions du compte A ne sont joignables QUE par le bus depuis M2.
+# FENÊTRES DU COMPTE A — état au 12.11 10:20Z
+Depuis M2, ces sessions ne sont joignables QUE par le bus (`--a <adresse>`), car elles sont sur un autre compte. Chaque fenêtre lit le bus à chaque battement.
+Détail complet de chacune : passation/A/fenetres/<adresse>.md, mis à jour avant 10:45Z sur ordre du propriétaire.
 
-| adresse | session | rôle | travail en cours |
+## Vivantes
+| adresse | session | rôle | en cours à 10:20Z |
 |---|---|---|---|
-| A (coordinateur) | session_016ocQJbH7Ku9QmZL6sSaMP1 | trains en prod, poses, interrupteurs, propriétaire | voir ETAT.md |
-| A.chef-train | session_016ocQJabyNK7VJgjiDwn7Wz | montage des trains et des express, GO | express 33b (BA06-B2 ①), train 34 sur a/train34-1112 (sans migration d'abord, échéance 08:45Z) ; fenêtres : zero (2e passe zéro rouge), t34 |
-| A.chef-train.zero | session_016ocQJcRGEocUcgPGHn1nWu | inventaire zéro rouge | docs/ZERO-ROUGE-1112.md sur a/zero-rouge-1112 @7292d84dca ; 2e passe sur la 33a |
-| A.chef-lib | session_016ocQJb7jWixiJbn1AGmK8s | src/lib, instruments, garde navigateur | file : T18 (A.t18), T21 (A.t21), puis T43/T37/T20, + T19 T23 T24 T25 T26 T40 T41 T44 ; 34 : supabase-ohne-rueckfall @dcc84728e8, hook dist factice @bc2aee53ee, lauf4-zero @841920dc50, spiegel-inkrementell, demo-welt-netz |
-| A.chef-uniques | session_016ocQJbAK3xyVBTf2pLvKnF | App.jsx, styles.js (jeton prêté à M3.chef-css), roles.js | T36 (sortir les gros écrans d'App.jsx) + toutes les FAUTES de ces 3 fichiers |
-| A.u-app1 | session_016ocQJbBto8E16FLqaSqETL | App.jsx | P027-5, P067-5, p047 (navigateur, dans un arbre avec garde) |
-| A.u-app3 | session_016ocQJZpkXUU1GqQqbfaoRX | App.jsx (2e fenêtre) | wagons f, g, h pour le 34 |
-| A.mig | session_016ocQJZK4r6Y2NegHutHNZx | relecture des migrations, sondes, ordre de pose | ordre 34 (418400 SORTI 08:10Z, 429420 ENTRE, 429430 sous AUS ou hors) : 429000 → 429100 → 429200 → 429300 → 429320 → 429400–429440 → 429500 → 429520 → 429530 → 429700 → 429810 → 429820 → 429840 → 429850 → 429880(HORS, décision) → 429942 → 429944 → 431000 ; + RENDUS de la file |
-| A.t37b | session_016ocQJcNQr9cCZ5oEYpWC82 | T37-bis (ArbZG : 3 correctifs avant EIN), extension 402180 | wagon du 35, chef : A.chef-lib |
+| A (coordinateur) | session_016ocQJbH7Ku9QmZL6sSaMP1 | trains en prod, poses de migrations, interrupteurs, propriétaire | ETAT.md |
+| A.chef-train | session_016ocQJabyNK7VJgjiDwn7Wz | monte trains et express, donne le GO avec le hash | FIGÉ du 34 ; préparation du 35 ; fenêtres t34, t35 |
+| A.chef-train.t34 | session_016ocQJaXNnuj8Ymns78qDrB | assemblage du 34 | a/train34-1112 |
+| A.chef-train.t35 | session_016ocQJZYE73A2WQ5f32Lnop | pré-qualification des wagons du 35 | 12 wagons prêts, css-styles en conflit levable |
+| A.chef-lib | session_016ocQJb7jWixiJbn1AGmK8s | src/lib, instruments, garde navigateur, file T18–T26, T37, T40, T41, T43, T44 | porteur zéro rouge 35 ; off-l-03 part 3 ; chef de t37b |
+| A.chef-uniques | session_016ocQJbAK3xyVBTf2pLvKnF | jetons App.jsx, styles.js (prêté à M3.chef-css), roles.js | T36 + FAUTES (dont 3 de T51) ; chef de u-app1 et u-app3 |
+| A.u-app1 | session_016ocQJbBto8E16FLqaSqETL | App.jsx (jeton) | T36 Stammdaten (a/t36-1112) ; rouges p047 ①, P027-5, P067-5 |
+| A.u-app3 | session_016ocQJZpkXUU1GqQqbfaoRX | App.jsx (2e fenêtre) | wagons f, g, h |
+| A.mig | session_016ocQJZK4r6Y2NegHutHNZx | relecture des migrations, sondes, ordre de pose | FILE-34 close ; relectures du 35 ; notes a/mig-1111 |
+
+## Archivées (travail fini, fiche gardée)
+A.chef-train.zero (zéro rouge FINI @33f0f6ea57), A.t18, A.t20 (ACCEPTÉ), A.t21, A.t23 (402160), A.t24 (402170 + déploiement notify à faire), A.t37, A.t37b (402180, inactive), A.t40 (ACCEPTÉ), A.t41 (ACCEPTÉ, 402150), A.t44.
+Une fenêtre archivée ne reçoit plus de message. Son chef (A.chef-lib ou A.chef-train) répond pour elle.
 
 ## Autres comptes (bus seulement)
-- M1 (coordinateur M1) : ba-01, ba-02, ba-04, ba-05, ba-11… ; file T01–T11, T42, T47, T48 ; H-MAT-VERLUST (M1.ba-05).
-- M2 : SMART + Josan (fenêtres smart-f1…f4, reste-non-fait, reste-partiel), chef-serveur-2, chef-profils-2 (preuves des interrupteurs), chef-preuves, fautes-app, fautes-serveur, fenêtre sceaux ; file T12–T17, T22, T38.
-- M3 : chef-css (jeton styles.js : m3/css-styles-1111), chef-perf ; file T27–T35, T39, T45, T46 ; 5 fenêtres d'audit CSS en attente de la garde (elle est en prod : elles peuvent reprendre dans un arbre @bcf6e6d236).
+- M1 : 9 fenêtres (ba-01, ba-02, ba-04, ba-05, ba-11, ba-12, ba-13, ba-14, ba-15). File T01–T11, T42, T47, T48, T49, T51 (Nachtrag-Tracker, M1 fait tout), H-MAT-VERLUST (au 34). Réserve de numéros 418510-418590.
+- M2 : 12 actives (chef-preuves, chef-serveur-2, smart-f1…f4, josan-f5, reste-partiel, reste-non-fait, fautes-app, fautes-serveur, t-urgent, t-serveur) ; chef-profils-2 au FEU VERT sous conditions. SMART 420500-420990, M2 431100-431190.
+- M3 : chef-css, chef-perf, audit-dispo, audit-buero, audit-admin ; audit-gf ARRÊTÉE pour faute (elle le reste). Réserve 432100-432190.
