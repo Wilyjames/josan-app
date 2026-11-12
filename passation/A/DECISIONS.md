@@ -88,3 +88,8 @@
 - 20:04Z : interrupteur dokumente:archiv_ohne_warten allumé (OUI propriétaire).
 ## 20:08Z — FILE-35 FINALE = VC39
 - a/mig-1111 @fde5ec6471, 39 migrations, md5 cecea6a9732d29aba78b0d7a2216929e, app_state 94, sondes-35-VC39.sql ba5fcada (par-dessus 431340). ETAT-CIBLE @115ad4c46d. Express 431350 : sondes-express-431350-94 (22f11d4f).
+## 20:40Z — Points M1
+- Realtime : ba-04 et ba-02 = 1re infraction chacun, sans arrêt. Enquête anon reprise par M2 (code : chef-serveur-2 ; lectures prod : M2).
+- G20 oracle massnahmen : (i) accepté et déclaré dans la fiche ; G20 → 36.
+- FAUTE umgebung.js close (supabase-repli au 35).
+- oeil-sol-propre → fenêtre de preuves neuve après le GO.
