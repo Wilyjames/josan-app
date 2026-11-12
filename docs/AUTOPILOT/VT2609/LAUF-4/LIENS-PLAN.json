@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-12T20:32:21.801Z",
+ "erzeugtAm": "2026-11-12T22:12:41.033Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7908
+   "gestes": 7921
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 5170,
+  "liens": 5178,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7908,
-  "gestesPorteurs": 5875,
-  "liensOuverts": 5161,
-  "liensFermes": 936,
-  "liensSansGeste": 9,
-  "portesSansGeste": 1,
-  "portesEcriture": 586,
+  "gestes": 7921,
+  "gestesPorteurs": 5888,
+  "liensOuverts": 5178,
+  "liensFermes": 937,
+  "liensSansGeste": 0,
+  "portesSansGeste": 0,
+  "portesEcriture": 587,
   "chaines": 17,
   "portesCiteesInconnues": 53,
-  "lectures": 13902,
+  "lectures": 13920,
   "ancresIntrouvables": 215
  },
  "parJour": {
@@ -9628,6 +9628,22 @@
      ]
     },
     {
+     "id": "2026-11-26|teamleiter|ohne-r0|kanalRepository.zuruecknehmen#kontrolle",
+     "tor": "kanalRepository.zuruecknehmen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:kanalRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:kanalRepository.zuruecknehmen>kv:state:sakrakanal",
+      "lien:kanalRepository.zuruecknehmen>lokal:v2:schalter_gemerkt",
+      "lien:kanalRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:kanalRepository.zuruecknehmen>tabelle:app_state",
+      "lien:kanalRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:kanalRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:kanalRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:kanalRepository.zuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-26|teamleiter|ohne-r2|durchfuehrungRepository.setzen#kontrolle",
      "tor": "durchfuehrungRepository.setzen",
      "akteur": "teamleiter",
@@ -9772,6 +9788,22 @@
      ]
     },
     {
+     "id": "2026-11-26|teamleiter|passage|kanalRepository.zuruecknehmen#kontrolle",
+     "tor": "kanalRepository.zuruecknehmen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:kanalRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:kanalRepository.zuruecknehmen>kv:state:sakrakanal",
+      "lien:kanalRepository.zuruecknehmen>lokal:v2:schalter_gemerkt",
+      "lien:kanalRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:kanalRepository.zuruecknehmen>tabelle:app_state",
+      "lien:kanalRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:kanalRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:kanalRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:kanalRepository.zuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-26|teamleiter|passage|kontrolleRepository.setzen#kontrolle",
      "tor": "kontrolleRepository.setzen",
      "akteur": "teamleiter",
@@ -9910,44 +9942,6 @@
       "lien:verwaltungRepository.einsatzFreigabeAnfordern>tabelle:papierkorb",
       "lien:verwaltungRepository.einsatzFreigabeAnfordern>tabelle:rechte_katalog",
       "lien:verwaltungRepository.einsatzFreigabeAnfordern>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-26|teamleiter|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
-     "tor": "kanalRepository.alsGelesen",
-     "akteur": "teamleiter",
-     "deckt": [
-      "lien:kanalRepository.alsGelesen>kv:state:sakrakanal"
-     ]
-    },
-    {
-     "id": "2026-11-26|teamleiter|recht-entzogen|kanalRepository.pinnen#kontrolle",
-     "tor": "kanalRepository.pinnen",
-     "akteur": "teamleiter",
-     "deckt": [
-      "lien:kanalRepository.pinnen>kv:state:eventlog",
-      "lien:kanalRepository.pinnen>kv:state:sakrakanal",
-      "lien:kanalRepository.pinnen>lokal:verlauf:offen",
-      "lien:kanalRepository.pinnen>tabelle:app_state",
-      "lien:kanalRepository.pinnen>tabelle:kv_dateien_stand",
-      "lien:kanalRepository.pinnen>tabelle:papierkorb",
-      "lien:kanalRepository.pinnen>tabelle:rechte_katalog",
-      "lien:kanalRepository.pinnen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-11-26|teamleiter|recht-entzogen|kanalRepository.senden#kontrolle",
-     "tor": "kanalRepository.senden",
-     "akteur": "teamleiter",
-     "deckt": [
-      "lien:kanalRepository.senden>kv:state:eventlog",
-      "lien:kanalRepository.senden>kv:state:sakrakanal",
-      "lien:kanalRepository.senden>lokal:verlauf:offen",
-      "lien:kanalRepository.senden>tabelle:app_state",
-      "lien:kanalRepository.senden>tabelle:kv_dateien_stand",
-      "lien:kanalRepository.senden>tabelle:papierkorb",
-      "lien:kanalRepository.senden>tabelle:rechte_katalog",
-      "lien:kanalRepository.senden>tabelle:role_permissions"
      ]
     },
     {
@@ -15181,6 +15175,15 @@
     "kanalRepository.senden>tabelle:papierkorb",
     "kanalRepository.senden>tabelle:rechte_katalog",
     "kanalRepository.senden>tabelle:role_permissions",
+    "kanalRepository.zuruecknehmen>kv:state:eventlog",
+    "kanalRepository.zuruecknehmen>kv:state:sakrakanal",
+    "kanalRepository.zuruecknehmen>lokal:v2:schalter_gemerkt",
+    "kanalRepository.zuruecknehmen>lokal:verlauf:offen",
+    "kanalRepository.zuruecknehmen>tabelle:app_state",
+    "kanalRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+    "kanalRepository.zuruecknehmen>tabelle:papierkorb",
+    "kanalRepository.zuruecknehmen>tabelle:rechte_katalog",
+    "kanalRepository.zuruecknehmen>tabelle:role_permissions",
     "klaerungRepository.abschliessen>kv:state:eventlog",
     "klaerungRepository.abschliessen>kv:state:lnklaerung",
     "klaerungRepository.abschliessen>kv:state:notifv2",
@@ -52017,6 +52020,22 @@
      ]
     },
     {
+     "id": "2026-11-30|gf|veraltet|kanalRepository.zuruecknehmen#kontrolle",
+     "tor": "kanalRepository.zuruecknehmen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:kanalRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:kanalRepository.zuruecknehmen>kv:state:sakrakanal",
+      "lien:kanalRepository.zuruecknehmen>lokal:v2:schalter_gemerkt",
+      "lien:kanalRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:kanalRepository.zuruecknehmen>tabelle:app_state",
+      "lien:kanalRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:kanalRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:kanalRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:kanalRepository.zuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-30|gf|veraltet|kraftstoffRepository.ausgabeKlassieren#kontrolle",
      "tor": "kraftstoffRepository.ausgabeKlassieren",
      "akteur": "gf",
@@ -52147,6 +52166,21 @@
       "lien:kraftstoffRepository.wegToleranzSpeichern>tabelle:papierkorb",
       "lien:kraftstoffRepository.wegToleranzSpeichern>tabelle:rechte_katalog",
       "lien:kraftstoffRepository.wegToleranzSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|gf|veraltet|kraftstoffRepository.wocheArchivieren#kontrolle",
+     "tor": "kraftstoffRepository.wocheArchivieren",
+     "akteur": "gf",
+     "deckt": [
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:eventlog",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:app_state",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:kv_dateien_stand",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:papierkorb",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:rechte_katalog",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:role_permissions"
      ]
     },
     {
@@ -52960,6 +52994,21 @@
       "lien:kraftstoffRepository.wegToleranzSpeichern>tabelle:papierkorb",
       "lien:kraftstoffRepository.wegToleranzSpeichern>tabelle:rechte_katalog",
       "lien:kraftstoffRepository.wegToleranzSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.wocheArchivieren#kontrolle",
+     "tor": "kraftstoffRepository.wocheArchivieren",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:eventlog",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:app_state",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:kv_dateien_stand",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:papierkorb",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:rechte_katalog",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:role_permissions"
      ]
     },
     {
@@ -54772,6 +54821,22 @@
      ]
     },
     {
+     "id": "2026-11-30|qm|falscher-akteur|kanalRepository.zuruecknehmen#kontrolle",
+     "tor": "kanalRepository.zuruecknehmen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:kanalRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:kanalRepository.zuruecknehmen>kv:state:sakrakanal",
+      "lien:kanalRepository.zuruecknehmen>lokal:v2:schalter_gemerkt",
+      "lien:kanalRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:kanalRepository.zuruecknehmen>tabelle:app_state",
+      "lien:kanalRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:kanalRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:kanalRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:kanalRepository.zuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.ausgabeKlassieren#kontrolle",
      "tor": "kraftstoffRepository.ausgabeKlassieren",
      "akteur": "qm",
@@ -54869,6 +54934,21 @@
       "lien:kraftstoffRepository.wegToleranzSpeichern>tabelle:papierkorb",
       "lien:kraftstoffRepository.wegToleranzSpeichern>tabelle:rechte_katalog",
       "lien:kraftstoffRepository.wegToleranzSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.wocheArchivieren#kontrolle",
+     "tor": "kraftstoffRepository.wocheArchivieren",
+     "akteur": "qm",
+     "deckt": [
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:eventlog",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:app_state",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:kv_dateien_stand",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:papierkorb",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:rechte_katalog",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:role_permissions"
      ]
     },
     {
@@ -56143,6 +56223,22 @@
      ]
     },
     {
+     "id": "2026-11-30|teamleiter|ohne-grund|kanalRepository.zuruecknehmen#kontrolle",
+     "tor": "kanalRepository.zuruecknehmen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:kanalRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:kanalRepository.zuruecknehmen>kv:state:sakrakanal",
+      "lien:kanalRepository.zuruecknehmen>lokal:v2:schalter_gemerkt",
+      "lien:kanalRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:kanalRepository.zuruecknehmen>tabelle:app_state",
+      "lien:kanalRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:kanalRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:kanalRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:kanalRepository.zuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-30|teamleiter|ohne-grund|verlaufRepository.richtigstellen#kontrolle",
      "tor": "verlaufRepository.richtigstellen",
      "akteur": "teamleiter",
@@ -56176,6 +56272,60 @@
       "lien:verlaufRepository.richtigstellen>tabelle:papierkorb",
       "lien:verlaufRepository.richtigstellen>tabelle:rechte_katalog",
       "lien:verlaufRepository.richtigstellen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|teamleiter|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
+     "tor": "kanalRepository.alsGelesen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:kanalRepository.alsGelesen>kv:state:sakrakanal"
+     ]
+    },
+    {
+     "id": "2026-11-30|teamleiter|recht-entzogen|kanalRepository.pinnen#kontrolle",
+     "tor": "kanalRepository.pinnen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:kanalRepository.pinnen>kv:state:eventlog",
+      "lien:kanalRepository.pinnen>kv:state:sakrakanal",
+      "lien:kanalRepository.pinnen>lokal:verlauf:offen",
+      "lien:kanalRepository.pinnen>tabelle:app_state",
+      "lien:kanalRepository.pinnen>tabelle:kv_dateien_stand",
+      "lien:kanalRepository.pinnen>tabelle:papierkorb",
+      "lien:kanalRepository.pinnen>tabelle:rechte_katalog",
+      "lien:kanalRepository.pinnen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|teamleiter|recht-entzogen|kanalRepository.senden#kontrolle",
+     "tor": "kanalRepository.senden",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:kanalRepository.senden>kv:state:eventlog",
+      "lien:kanalRepository.senden>kv:state:sakrakanal",
+      "lien:kanalRepository.senden>lokal:verlauf:offen",
+      "lien:kanalRepository.senden>tabelle:app_state",
+      "lien:kanalRepository.senden>tabelle:kv_dateien_stand",
+      "lien:kanalRepository.senden>tabelle:papierkorb",
+      "lien:kanalRepository.senden>tabelle:rechte_katalog",
+      "lien:kanalRepository.senden>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|teamleiter|recht-entzogen|kanalRepository.zuruecknehmen#kontrolle",
+     "tor": "kanalRepository.zuruecknehmen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:kanalRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:kanalRepository.zuruecknehmen>kv:state:sakrakanal",
+      "lien:kanalRepository.zuruecknehmen>lokal:v2:schalter_gemerkt",
+      "lien:kanalRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:kanalRepository.zuruecknehmen>tabelle:app_state",
+      "lien:kanalRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:kanalRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:kanalRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:kanalRepository.zuruecknehmen>tabelle:role_permissions"
      ]
     },
     {
@@ -60639,6 +60789,15 @@
     "funktionenRepository.funktionenBestaetigen>tabelle:papierkorb",
     "funktionenRepository.funktionenBestaetigen>tabelle:rechte_katalog",
     "funktionenRepository.funktionenBestaetigen>tabelle:role_permissions",
+    "kanalRepository.alsGelesen>kv:state:sakrakanal",
+    "kanalRepository.pinnen>kv:state:eventlog",
+    "kanalRepository.pinnen>kv:state:sakrakanal",
+    "kanalRepository.pinnen>lokal:verlauf:offen",
+    "kanalRepository.pinnen>tabelle:app_state",
+    "kanalRepository.pinnen>tabelle:kv_dateien_stand",
+    "kanalRepository.pinnen>tabelle:papierkorb",
+    "kanalRepository.pinnen>tabelle:rechte_katalog",
+    "kanalRepository.pinnen>tabelle:role_permissions",
     "kanalRepository.senden>kv:state:eventlog",
     "kanalRepository.senden>kv:state:sakrakanal",
     "kanalRepository.senden>lokal:verlauf:offen",
@@ -60647,6 +60806,15 @@
     "kanalRepository.senden>tabelle:papierkorb",
     "kanalRepository.senden>tabelle:rechte_katalog",
     "kanalRepository.senden>tabelle:role_permissions",
+    "kanalRepository.zuruecknehmen>kv:state:eventlog",
+    "kanalRepository.zuruecknehmen>kv:state:sakrakanal",
+    "kanalRepository.zuruecknehmen>lokal:v2:schalter_gemerkt",
+    "kanalRepository.zuruecknehmen>lokal:verlauf:offen",
+    "kanalRepository.zuruecknehmen>tabelle:app_state",
+    "kanalRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+    "kanalRepository.zuruecknehmen>tabelle:papierkorb",
+    "kanalRepository.zuruecknehmen>tabelle:rechte_katalog",
+    "kanalRepository.zuruecknehmen>tabelle:role_permissions",
     "klaerungRepository.abschliessen>kv:state:eventlog",
     "klaerungRepository.abschliessen>kv:state:lnklaerung",
     "klaerungRepository.abschliessen>kv:state:notifv2",
@@ -60821,6 +60989,14 @@
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:papierkorb",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:rechte_katalog",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:role_permissions",
+    "kraftstoffRepository.wocheArchivieren>kv:state:eventlog",
+    "kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
+    "kraftstoffRepository.wocheArchivieren>lokal:verlauf:offen",
+    "kraftstoffRepository.wocheArchivieren>tabelle:app_state",
+    "kraftstoffRepository.wocheArchivieren>tabelle:kv_dateien_stand",
+    "kraftstoffRepository.wocheArchivieren>tabelle:papierkorb",
+    "kraftstoffRepository.wocheArchivieren>tabelle:rechte_katalog",
+    "kraftstoffRepository.wocheArchivieren>tabelle:role_permissions",
     "kraftstoffRepository.wochenBegruendungSpeichern>kv:state:eventlog",
     "kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
     "kraftstoffRepository.wochenBegruendungSpeichern>lokal:verlauf:offen",
@@ -66290,6 +66466,7 @@
       "lien:kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnDossierRepository.phaseSetzen>kv:state:ln",
       "lien:lnDossierRepository.phaseZuruecknehmen>kv:state:ln",
@@ -66943,6 +67120,7 @@
       "lien:kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
      ]
@@ -66984,6 +67162,7 @@
       "lien:kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
      ]
@@ -67025,6 +67204,7 @@
       "lien:kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
      ]
@@ -67066,6 +67246,7 @@
       "lien:kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
      ]
@@ -67107,6 +67288,7 @@
       "lien:kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
      ]
@@ -67148,6 +67330,49 @@
       "lien:kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
+      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
+     ]
+    },
+    {
+     "id": "2026-12-02|master|lesung|kraftstoffRepository.wochenArchiv#kontrolle",
+     "tor": "kraftstoffRepository.wochenArchiv",
+     "akteur": "master",
+     "relit": [
+      "lien:backup.dashboardsZuruecksetzen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.ablehnen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.anfrageWiederOeffnen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.annehmen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.aufrechnungFreischalten>kv:state:fuelreq",
+      "lien:kraftstoffRepository.ausgabeKlassieren>kv:state:fuelreq",
+      "lien:kraftstoffRepository.belegEinreichen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.belegErgaenzen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.belegPruefen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.belegverlustErfassen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.belegverlustZuruecknehmen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.bewegungStornieren>kv:state:fuelreq",
+      "lien:kraftstoffRepository.chatSenden>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:fuelreq",
+      "lien:kraftstoffRepository.einreichen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.erinnern>kv:state:fuelreq",
+      "lien:kraftstoffRepository.freigabeKorrigieren>kv:state:fuelreq",
+      "lien:kraftstoffRepository.lohnabzugAblehnen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.lohnabzugBestaetigen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.lohnabzugStornieren>kv:state:fuelreq",
+      "lien:kraftstoffRepository.lohnabzugVorschlagen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.pruefungWiederOeffnen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:fuelreq",
+      "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.rueckzahlungWiederOeffnen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.tankbelegDirektLoeschen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.tankbelegWiederherstellen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
+      "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
      ]
@@ -67189,6 +67414,7 @@
       "lien:kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
      ]
@@ -71320,6 +71546,7 @@
     "kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
     "kraftstoffRepository.vorschussFehlend>kv:state:notifv2",
     "kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
+    "kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
     "kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
     "lehrenRepository.lehreSchliessen>kv:state:lehren",
     "lehrenRepository.lehreSchliessen>kv:state:notifv2",
@@ -73760,6 +73987,21 @@
       "lien:kraftstoffRepository.wegToleranzSpeichern>tabelle:papierkorb",
       "lien:kraftstoffRepository.wegToleranzSpeichern>tabelle:rechte_katalog",
       "lien:kraftstoffRepository.wegToleranzSpeichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.wocheArchivieren#kontrolle",
+     "tor": "kraftstoffRepository.wocheArchivieren",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:eventlog",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:app_state",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:kv_dateien_stand",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:papierkorb",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:rechte_katalog",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:role_permissions"
      ]
     },
     {
@@ -80303,6 +80545,14 @@
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:papierkorb",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:rechte_katalog",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:role_permissions",
+    "kraftstoffRepository.wocheArchivieren>kv:state:eventlog",
+    "kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
+    "kraftstoffRepository.wocheArchivieren>lokal:verlauf:offen",
+    "kraftstoffRepository.wocheArchivieren>tabelle:app_state",
+    "kraftstoffRepository.wocheArchivieren>tabelle:kv_dateien_stand",
+    "kraftstoffRepository.wocheArchivieren>tabelle:papierkorb",
+    "kraftstoffRepository.wocheArchivieren>tabelle:rechte_katalog",
+    "kraftstoffRepository.wocheArchivieren>tabelle:role_permissions",
     "kraftstoffRepository.wochenBegruendungSpeichern>kv:state:eventlog",
     "kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
     "kraftstoffRepository.wochenBegruendungSpeichern>lokal:verlauf:offen",
@@ -84425,6 +84675,21 @@
      ]
     },
     {
+     "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.wocheArchivieren#kontrolle",
+     "tor": "kraftstoffRepository.wocheArchivieren",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:eventlog",
+      "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
+      "lien:kraftstoffRepository.wocheArchivieren>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:app_state",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:kv_dateien_stand",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:papierkorb",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:rechte_katalog",
+      "lien:kraftstoffRepository.wocheArchivieren>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.wochenBegruendungSpeichern#kontrolle",
      "tor": "kraftstoffRepository.wochenBegruendungSpeichern",
      "akteur": "kraftstoff",
@@ -88110,6 +88375,22 @@
      ]
     },
     {
+     "id": "2026-12-04|teamleiter|ohne-m2|kanalRepository.zuruecknehmen#kontrolle",
+     "tor": "kanalRepository.zuruecknehmen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:kanalRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:kanalRepository.zuruecknehmen>kv:state:sakrakanal",
+      "lien:kanalRepository.zuruecknehmen>lokal:v2:schalter_gemerkt",
+      "lien:kanalRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:kanalRepository.zuruecknehmen>tabelle:app_state",
+      "lien:kanalRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:kanalRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:kanalRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:kanalRepository.zuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.berichtAlsGelesen#kontrolle",
      "tor": "koordinationRepository.berichtAlsGelesen",
      "akteur": "teamleiter",
@@ -91210,6 +91491,15 @@
     "kanalRepository.senden>tabelle:papierkorb",
     "kanalRepository.senden>tabelle:rechte_katalog",
     "kanalRepository.senden>tabelle:role_permissions",
+    "kanalRepository.zuruecknehmen>kv:state:eventlog",
+    "kanalRepository.zuruecknehmen>kv:state:sakrakanal",
+    "kanalRepository.zuruecknehmen>lokal:v2:schalter_gemerkt",
+    "kanalRepository.zuruecknehmen>lokal:verlauf:offen",
+    "kanalRepository.zuruecknehmen>tabelle:app_state",
+    "kanalRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+    "kanalRepository.zuruecknehmen>tabelle:papierkorb",
+    "kanalRepository.zuruecknehmen>tabelle:rechte_katalog",
+    "kanalRepository.zuruecknehmen>tabelle:role_permissions",
     "kettenRepository.abbrechen>kv:state:eventlog",
     "kettenRepository.abbrechen>kv:state:ketten",
     "kettenRepository.abbrechen>lokal:verlauf:offen",
@@ -91753,6 +92043,14 @@
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:papierkorb",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:rechte_katalog",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:role_permissions",
+    "kraftstoffRepository.wocheArchivieren>kv:state:eventlog",
+    "kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
+    "kraftstoffRepository.wocheArchivieren>lokal:verlauf:offen",
+    "kraftstoffRepository.wocheArchivieren>tabelle:app_state",
+    "kraftstoffRepository.wocheArchivieren>tabelle:kv_dateien_stand",
+    "kraftstoffRepository.wocheArchivieren>tabelle:papierkorb",
+    "kraftstoffRepository.wocheArchivieren>tabelle:rechte_katalog",
+    "kraftstoffRepository.wocheArchivieren>tabelle:role_permissions",
     "kraftstoffRepository.wochenBegruendungSpeichern>kv:state:eventlog",
     "kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
     "kraftstoffRepository.wochenBegruendungSpeichern>lokal:verlauf:offen",
@@ -120886,58 +121184,7 @@
    ]
   }
  },
- "sansGeste": [
-  {
-   "porte": "kanalRepository.zuruecknehmen",
-   "modul": "ln",
-   "datei": "src/modules/ln/kanalRepository.js",
-   "zeile": 134,
-   "profile": [
-    "master",
-    "gf",
-    "teamleiter",
-    "lnb",
-    "mitarbeiter"
-   ],
-   "ecrans": [
-    {
-     "datei": "src/modules/ln/components/SakraKanal.jsx",
-     "zeile": 37,
-     "ecran": "SakraKanal",
-     "ansichten": [
-      "*ma",
-      "ln",
-      "ma:chat"
-     ],
-     "ancres": [
-      "ln.kanal.zuruecknehmen"
-     ],
-     "durch": "src/modules/ln/hooks.js#useSakraKanal"
-    },
-    {
-     "datei": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx",
-     "zeile": 103,
-     "ecran": "SakraSchirm",
-     "ansichten": [
-      "ma:chat"
-     ],
-     "ancres": [],
-     "durch": "src/modules/ln/hooks.js#useSakraKanal"
-    }
-   ],
-   "liens": [
-    "kanalRepository.zuruecknehmen>kv:state:eventlog",
-    "kanalRepository.zuruecknehmen>kv:state:sakrakanal",
-    "kanalRepository.zuruecknehmen>lokal:v2:schalter_gemerkt",
-    "kanalRepository.zuruecknehmen>lokal:verlauf:offen",
-    "kanalRepository.zuruecknehmen>tabelle:app_state",
-    "kanalRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-    "kanalRepository.zuruecknehmen>tabelle:papierkorb",
-    "kanalRepository.zuruecknehmen>tabelle:rechte_katalog",
-    "kanalRepository.zuruecknehmen>tabelle:role_permissions"
-   ]
-  }
- ],
+ "sansGeste": [],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
@@ -121423,6 +121670,7 @@
     "kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
     "kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
     "kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
+    "kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
     "kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
     "lehrenRepository.lehreSchliessen>kv:state:lehren",
     "lehrenRepository.lehreSchreiben>kv:state:lehren",
@@ -122815,6 +123063,11 @@
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:papierkorb",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:rechte_katalog",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:role_permissions",
+    "kraftstoffRepository.wocheArchivieren>tabelle:app_state",
+    "kraftstoffRepository.wocheArchivieren>tabelle:kv_dateien_stand",
+    "kraftstoffRepository.wocheArchivieren>tabelle:papierkorb",
+    "kraftstoffRepository.wocheArchivieren>tabelle:rechte_katalog",
+    "kraftstoffRepository.wocheArchivieren>tabelle:role_permissions",
     "kraftstoffRepository.wochenBegruendungSpeichern>tabelle:app_state",
     "kraftstoffRepository.wochenBegruendungSpeichern>tabelle:kv_dateien_stand",
     "kraftstoffRepository.wochenBegruendungSpeichern>tabelle:papierkorb",
@@ -125837,6 +126090,11 @@
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:papierkorb",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:rechte_katalog",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:role_permissions",
+    "kraftstoffRepository.wocheArchivieren>tabelle:app_state",
+    "kraftstoffRepository.wocheArchivieren>tabelle:kv_dateien_stand",
+    "kraftstoffRepository.wocheArchivieren>tabelle:papierkorb",
+    "kraftstoffRepository.wocheArchivieren>tabelle:rechte_katalog",
+    "kraftstoffRepository.wocheArchivieren>tabelle:role_permissions",
     "kraftstoffRepository.wochenBegruendungSpeichern>tabelle:app_state",
     "kraftstoffRepository.wochenBegruendungSpeichern>tabelle:kv_dateien_stand",
     "kraftstoffRepository.wochenBegruendungSpeichern>tabelle:papierkorb",
@@ -128428,6 +128686,11 @@
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:papierkorb",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:rechte_katalog",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:role_permissions",
+    "kraftstoffRepository.wocheArchivieren>tabelle:app_state",
+    "kraftstoffRepository.wocheArchivieren>tabelle:kv_dateien_stand",
+    "kraftstoffRepository.wocheArchivieren>tabelle:papierkorb",
+    "kraftstoffRepository.wocheArchivieren>tabelle:rechte_katalog",
+    "kraftstoffRepository.wocheArchivieren>tabelle:role_permissions",
     "kraftstoffRepository.wochenBegruendungSpeichern>tabelle:app_state",
     "kraftstoffRepository.wochenBegruendungSpeichern>tabelle:kv_dateien_stand",
     "kraftstoffRepository.wochenBegruendungSpeichern>tabelle:papierkorb",
@@ -130408,10 +130671,10 @@
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
     "2026-11-26|master|rechte-entzug|entscheidung_vorschlag|statistiker#kontrolle",
     "2026-11-26|master|rechte-entzug|lohn_export|lohn#kontrolle",
-    "2026-11-26|master|rechte-entzug|sakra|teamleiter#kontrolle",
     "2026-11-26|master|rechte-rueckgabe|anschlaege|projektmanager#kontrolle",
     "2026-11-26|master|rechte-rueckgabe|buero|lohn#kontrolle",
-    "2026-11-26|master|rechte-rueckgabe|entscheidung_vorschlag|statistiker#kontrolle"
+    "2026-11-26|master|rechte-rueckgabe|entscheidung_vorschlag|statistiker#kontrolle",
+    "2026-11-26|master|rechte-rueckgabe|lohn_export|lohn#kontrolle"
    ],
    "gestesCompte": 109,
    "acteSigne": {
@@ -131884,6 +132147,11 @@
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:papierkorb",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:rechte_katalog",
     "kraftstoffRepository.wegToleranzSpeichern>tabelle:role_permissions",
+    "kraftstoffRepository.wocheArchivieren>tabelle:app_state",
+    "kraftstoffRepository.wocheArchivieren>tabelle:kv_dateien_stand",
+    "kraftstoffRepository.wocheArchivieren>tabelle:papierkorb",
+    "kraftstoffRepository.wocheArchivieren>tabelle:rechte_katalog",
+    "kraftstoffRepository.wocheArchivieren>tabelle:role_permissions",
     "kraftstoffRepository.wochenBegruendungSpeichern>tabelle:app_state",
     "kraftstoffRepository.wochenBegruendungSpeichern>tabelle:kv_dateien_stand",
     "kraftstoffRepository.wochenBegruendungSpeichern>tabelle:papierkorb",
