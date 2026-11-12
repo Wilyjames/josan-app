@@ -51,7 +51,7 @@
 | T45 | M3 | basse | RENDU @d05332598d (m3/t45-1112) | — | concepts/T45.md — Écran des indicateurs « entreprise vivante » et des responsabilités |
 | T46 | M3 | basse | RENDU @a8d438e4f8 (m3/t46-1112) | — | concepts/T46.md — Tutoriel intégré, phase 2 (après le 16.12) |
 | T47 | M1 | haute | PRIS par M1.ba-11 @07:55Z | — | concepts/T47.md — FZ : heures pendant le férié, coupure à minuit |
-| T48 | M1 | haute | PRIS par M1.ba-15 @07:55Z | — | concepts/T48.md — Bautagebuch de chantier (Sakra + Einsatzleitung, client après validation) |
+| T48 | M1 | haute | RENDU m1/ba-15-t48-1112 @e6a6d68f52 (M1.ba-15, 418470) | — | concepts/T48.md — Bautagebuch de chantier (Sakra + Einsatzleitung, client après validation) |
 | T49 | M1 | haute | RENDU m1/t49-1112 @cb42e9bcfa (M1.ba-14, 418500) | — | concepts/T49.md — Retirer un message envoyé (sort sceaux-morts ② du rouge) |
 | T50 | A.chef-train | normale | LIBRE | après le 34 | Angle mort de la regex IDIOM.anhaengen (`[...((`) dans gate-sweep.mjs l.247 : la corriger et rendre la liste des portes reclassées AVANT de fondre (mesure A.chef-lib …1ch8) |
 | T51 | M1 | haute | PRIS par M1 (analyse du tableur) + M1.ba-04 (carte côté app) @08:40Z | fichier remis par le propriétaire à M1 | concepts/T51.md — Projekte & Nachtrag construit exactement sur le modèle du tableur « Nachtrag-Tracker » (4 Lose) + projet identifié dans le Wochenplan |
