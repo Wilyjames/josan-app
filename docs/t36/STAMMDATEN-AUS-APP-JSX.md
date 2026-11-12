@@ -55,4 +55,4 @@ champs Kraftstoff readOnly (Verbrauch, Verbrauch Bus, Kraftstoffpreis). FAUTE de
 
 ## Ce qui n'est pas à ce lot
 - Timeouts préexistants (aussi sur la base) : r35-akte-anlegen-server-pglite, schreibmatrix-dispomsgs-pglite (inventaire ZÉRO ROUGE).
-- Bancs navigateur : les 8 bancs vitest qui touchent Stammdaten ont été joués par A.chef-uniques (12.11 09:3xZ) sur @6fc543591b, garde 6dfaaf9adb ancêtre, env -u VITE_SUPABASE_* : 38/38 verts, p030-5 compris. La session A.u-app1 refuse le navigateur.
+- Bancs navigateur : les 8 bancs vitest qui touchent Stammdaten ont été joués par A.chef-uniques (12.11 09:3xZ) sur @6fc543591b, garde 6dfaaf9adb ancêtre, env -u VITE_SUPABASE_* : 38/38 verts, p030-5 compris ; ils ont été rejoués par A.chef-uniques (10:1xZ) sur @ed19cb6e48 : 38/38 verts. La session A.u-app1 refuse le navigateur.
