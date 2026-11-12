@@ -1,26 +1,27 @@
-# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 09:52Z)
+# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 09:59Z)
 
 Prod : coord/train-ecrans-5 @41e9dfc9f7
 
 ## Têtes poussées des branches m3/* (les plus récentes d'abord)
 | branche | tête | dernier push | devant/derrière prod | dernier commit |
 |---|---|---|---|---|
-| m3/css-balayage-1111 | 71fc3d0079 | 43 seconds ago | 63/438 | chef-css : point d'arrêt 09:53Z (W11 fermé, W12-var à admin) |
-| m3/css-chat-cls-1112 | 2dbb0093b2 | 2 minutes ago | 4/3 | w11-chat-sticky RENDU : les trois defauts du wagon sont tranches, AUCUN correctif pose |
-| m3/css-contraste-1112 | 24c171a1a8 | 2 minutes ago | 19/3 | css-contraste : RAPPORT — les deux cibles ajoutees (9 et 10) avec leurs ratios, la sonde |
-| m3/perf-mesure-1111 | 81a9199ac4 | 2 minutes ago | 78/138 | CONCEPTS vitesse 34 : W1 verlauf_seite ×2 (Wochenplan), W2 tâche longue Lohn, W3 resize  |
-| m3/uebergabe-1112 | 9bf28064db | 8 minutes ago | 17/3 | PASSATION : partie auto régénérée 09:44Z |
-| m3/css-glocke-1112 | fc6b3c64da | 14 minutes ago | 4/3 | W10-glocke : RAPPORT — wagon fini, rouge par retrait, 41 lecteurs, build 0 / 135 avoirs, |
-| m3/audit-admin-1111 | 34c1b21510 | 35 minutes ago | 26/138 | m3-audit-admin: remasquage final de ma.json et gf.json (fichiers commites d'autres branche |
-| m3/css-postfach-sombre-1112 | fee73911f7 | 48 minutes ago | 5/3 | css-postfach-sombre : lecteur statique (aucune couleur en ligne hors variable de theme, ch |
-| m3/has-invalidation-1111 | 4cb092d46b | 49 minutes ago | 19/2 | has-invalidation : useWurzelMarke sans useCallback (init paresseuse useState) — levée ( |
-| m3/css-navfaden-1112 | f14222bbc0 | 50 minutes ago | 8/3 | W8-navfaden : RAPPORT — section 12, reprise par audit-dispo |
-| m3/h-css-postfach-1112 | bb1434959b | 61 minutes ago | 3/3 | h-css-postfach : ecart au concept tranche par chef-css — le libelle « Postfach » bascu |
-| m3/t34-1112 | b29f0999cc | 68 minutes ago | 6/6 | T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine) |
-| m3/t45-1112 | d39ff0aa8f | 68 minutes ago | 5/6 | T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un |
-| m3/t33-1112 | 96f8797043 | 80 minutes ago | 4/3 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
-| m3/t46-1112 | a56d1a588f | 81 minutes ago | 4/3 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
-| m3/audit-dispo-1111 | 19917a1a6e | 89 minutes ago | 19/138 | audit-dispo : correction — rm -rf dist passe finalement, et dist revient en cours de ses |
+| m3/perf-team-rendu-1112 | 4c4062e064 | 7 minutes ago | 1/0 | perf-team-rendu (W3) : au montage de Team, la remesure forcée (scrollLeft ×5 + resize) s |
+| m3/uebergabe-1112 | 8907f81d29 | 7 minutes ago | 18/3 | PASSATION : partie auto régénérée 09:52Z |
+| m3/css-balayage-1111 | 71fc3d0079 | 8 minutes ago | 63/438 | chef-css : point d'arrêt 09:53Z (W11 fermé, W12-var à admin) |
+| m3/css-chat-cls-1112 | 2dbb0093b2 | 9 minutes ago | 4/3 | w11-chat-sticky RENDU : les trois defauts du wagon sont tranches, AUCUN correctif pose |
+| m3/css-contraste-1112 | 24c171a1a8 | 9 minutes ago | 19/3 | css-contraste : RAPPORT — les deux cibles ajoutees (9 et 10) avec leurs ratios, la sonde |
+| m3/perf-mesure-1111 | 81a9199ac4 | 9 minutes ago | 78/138 | CONCEPTS vitesse 34 : W1 verlauf_seite ×2 (Wochenplan), W2 tâche longue Lohn, W3 resize  |
+| m3/css-glocke-1112 | fc6b3c64da | 21 minutes ago | 4/3 | W10-glocke : RAPPORT — wagon fini, rouge par retrait, 41 lecteurs, build 0 / 135 avoirs, |
+| m3/audit-admin-1111 | 34c1b21510 | 41 minutes ago | 26/138 | m3-audit-admin: remasquage final de ma.json et gf.json (fichiers commites d'autres branche |
+| m3/css-postfach-sombre-1112 | fee73911f7 | 55 minutes ago | 5/3 | css-postfach-sombre : lecteur statique (aucune couleur en ligne hors variable de theme, ch |
+| m3/has-invalidation-1111 | 4cb092d46b | 56 minutes ago | 19/2 | has-invalidation : useWurzelMarke sans useCallback (init paresseuse useState) — levée ( |
+| m3/css-navfaden-1112 | f14222bbc0 | 56 minutes ago | 8/3 | W8-navfaden : RAPPORT — section 12, reprise par audit-dispo |
+| m3/h-css-postfach-1112 | bb1434959b | 68 minutes ago | 3/3 | h-css-postfach : ecart au concept tranche par chef-css — le libelle « Postfach » bascu |
+| m3/t34-1112 | b29f0999cc | 75 minutes ago | 6/6 | T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine) |
+| m3/t45-1112 | d39ff0aa8f | 75 minutes ago | 5/6 | T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un |
+| m3/t33-1112 | 96f8797043 | 87 minutes ago | 4/3 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
+| m3/t46-1112 | a56d1a588f | 87 minutes ago | 4/3 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
+| m3/audit-dispo-1111 | 19917a1a6e | 2 hours ago | 19/138 | audit-dispo : correction — rm -rf dist passe finalement, et dist revient en cours de ses |
 | m3/audit-ma-1111 | a608311bd3 | 2 hours ago | 14/138 | m3-audit-ma : masquage refondu @2bdbb4f645 rejoue sans navigateur — porte-deux-regimes 1 |
 | m3/t27-1112 | 80b2064f98 | 2 hours ago | 7/3 | T27 : POINT D'ARRET — tete a jour, fichiers pris |
 | m3/audit-gf-1111 | 19cfa7d3f5 | 2 hours ago | 11/138 | M3.audit-gf : passe complete refaite avec la sonde corrigee — 2920/2920 cases, 0 erreur, |
@@ -44,11 +45,15 @@ Prod : coord/train-ecrans-5 @41e9dfc9f7
 | m3/perf-stamm-1111 | 134cb54a35 | 4 hours ago | 6/138 | stamm-oeffnen : clés PROD bidon au build (règle navigateur …8eg9) |
 | m3/css-cibles-modules-1111 | 9cf262fa10 | 9 hours ago | 9/396 | css-cibles W5b · RAPPORT : contrôles |
 | m3/css-cibles-1111 | b26f00f934 | 10 hours ago | 12/396 | css-cibles W5 · RAPPORT : contrôles, sonde 1347 → 909, prod d191601795 fusionnée |
-| m3/css-ma-1111 | ff23b4da2d | 10 hours ago | 1/396 | FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, p |
-| m3/css-team-1111 | 8af49d0499 | 10 hours ago | 0/396 | W1-team ⑪ : les compteurs de la barre de rubriques (3,03 → 4,99 en clair) |
-| m3/css-divers-1111 | 9e431060ac | 10 hours ago | 0/388 | css-divers W4 G3 · mesuré : ⓘ 3,05 → 6,99 (sombre), catalogue 2,58 → 4,51 (clair)  |
+| m3/css-ma-1111 | ff23b4da2d | 11 hours ago | 1/396 | FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, p |
+| m3/css-team-1111 | 8af49d0499 | 11 hours ago | 0/396 | W1-team ⑪ : les compteurs de la barre de rubriques (3,03 → 4,99 en clair) |
+| m3/css-divers-1111 | 9e431060ac | 11 hours ago | 0/388 | css-divers W4 G3 · mesuré : ⓘ 3,05 → 6,99 (sombre), catalogue 2,58 → 4,51 (clair)  |
 
 ## POINT D'ARRÊT de chaque branche (extrait de RAPPORT-*.md à sa tête)
+
+### m3/perf-team-rendu-1112 — RAPPORT-m3-perf-team-rendu-1112.md
+## POINT D'ARRÊT
+- En cours : lecteurs (tests qui citent KommVollbild + suite dispoteam sans navigateur), puis mesure du gain en vite dev (Team Dispo et GF, 3 courses, sous piège), comparée à base34-vitedev-ed6b4c7ad0.
 
 ### m3/css-balayage-1111 — RAPPORT-m3-css-balayage-1111.md
 ## POINT D'ARRÊT (08:06Z, 12.11) — complément
