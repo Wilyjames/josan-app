@@ -43,7 +43,10 @@ function messen() {
     text: sp.textContent.trim(), tiroirOuvert: !!(sr && sr.right > 0 && sr.width > 0),
     spanScrollWidth: sp.scrollWidth, spanClientWidth: sp.clientWidth, spanFontSize: scs.fontSize, knopfFontSize: cs.fontSize, knopfHoehe: Math.round(br.height),
     textRight: Math.round(tr.right * 10) / 10, sideRight: sr ? Math.round(sr.right * 10) / 10 : null,
-    einzeilig: br.height <= 1.6 * fsPx + pad + 0.5, hoeheMax: Math.round((1.6 * fsPx + pad) * 10) / 10,
+    // 12.11 15:1x : « une ligne » se lit au nombre de lignes du TEXTE (rectangles du Range), pas à la hauteur du bouton :
+    // le bouton a un min-height (pouce : 36 px, 44 px couché) qui dépasse 1,6 × font-size + padding sans 2e ligne.
+    zeilen: new Set([...rg.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size,
+    minHeight: cs.minHeight, hoeheMax: Math.round((1.6 * fsPx + pad) * 10) / 10,
     navScrollWidth: nav ? nav.scrollWidth : null, navClientWidth: nav ? nav.clientWidth : null,
   };
 }
@@ -54,7 +57,7 @@ const fehlerVon = (m) => {
   if (!m.tiroirOuvert) f.push("tiroir fermé");
   if (m.spanScrollWidth > m.spanClientWidth) f.push(`scrollWidth ${m.spanScrollWidth} > clientWidth ${m.spanClientWidth}`);
   if (m.sideRight != null && m.textRight > m.sideRight + 0.5) f.push(`texte right ${m.textRight} > .side ${m.sideRight}`);
-  if (!m.einzeilig) f.push(`2 lignes : hauteur ${m.knopfHoehe} > ${m.hoeheMax}`);
+  if (m.zeilen > 1) f.push(`${m.zeilen} lignes de texte (hauteur ${m.knopfHoehe}, min-height ${m.minHeight})`);
   if (m.navScrollWidth > m.navClientWidth + 1) f.push(`.side-nav déborde : ${m.navScrollWidth} > ${m.navClientWidth}`);
   return f;
 };
