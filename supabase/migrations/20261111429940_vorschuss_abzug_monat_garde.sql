@@ -40,7 +40,7 @@
 --  ③ vorschuss_abzug_monat_pruefen(key, alt, neu) : le jugement ; rend la
 --     main tout de suite si l'interrupteur est AUS.
 --  ④ GREFFE de app_state_vorschuss_garde (corps posé par 20261107152800 et
---     greffé par 20261111420500) : avant la ligne qui rend la main aux
+--     greffé par 20261111420500, et par 20261111429100 S2 s'il est posé) : avant la ligne qui rend la main aux
 --     porteurs d'antraege.vorschuss_entscheiden, un appel à ③. Motif exact,
 --     une seule occurrence (sinon P0001, rien changé) ; sautée si la marque
 --     /* 20261111429940 */ est déjà là ; notice si la fonction manque.
@@ -160,11 +160,13 @@ do $do$
 declare
   v_oid regprocedure := to_regprocedure('public.app_state_vorschuss_garde()');
   v_def text := case when v_oid is not null then pg_get_functiondef(v_oid) end;
-  v_alt text := $a$  if public.authorize('antraege.vorschuss_entscheiden') then return new; end if;
-$a$;
+  -- Motif COMMUN aux deux formes du corps (réécriture déclarée, 12.11, 429940 non posée) :
+  --  · forme 20261107152800/420500 : « if public.authorize(...) then return new; end if; »
+  --  · forme 20261111429100 (S2, posée AVANT 429940) : « if public.authorize(...) then » suivi du bloc v_selbst.
+  -- Le début de ligne est le même dans les deux : la garde de mois s'insère avant, quelle que soit la forme.
+  v_alt text := $a$  if public.authorize('antraege.vorschuss_entscheiden') then$a$;
   v_neu text := $n$  /* 20261111429940 */ perform public.vorschuss_abzug_monat_pruefen(new.key, case when tg_op = 'UPDATE' then old.value end, new.value);   -- mois de paie clos (interrupteur lohn.abzug_vorschuss_monat), avant tout passe-droit
-  if public.authorize('antraege.vorschuss_entscheiden') then return new; end if;
-$n$;
+  if public.authorize('antraege.vorschuss_entscheiden') then$n$;
 begin
   if v_def is null then
     raise notice '20261111429940 : greffe sautée — app_state_vorschuss_garde absente de cette base';
