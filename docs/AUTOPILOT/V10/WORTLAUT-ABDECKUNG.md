@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-13 02:55.
+Compile le 2026-11-13 05:56.
 
 ## Le compte
 
@@ -515,7 +515,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 357 | LE TUTORIAL NE FONCTIONNE PAS AU TÉLÉPHONE ET N'EST PAS RESPONSIVE. Reçu | code | — | 4 | — |
 | 358 | L'ÉTAT SE CONSIGNE DANS LE FICHIER DE REPRISE. Reçu le 02.10.2026 vers | Revier seul | FENSTER-1 (Wiederaufnahme-Dokument) | 0 | — |
 | 359 | TOUT SE CORRIGE, PUIS ON DÉPLOIE. Reçu le 02.10.2026 vers 05h20 : le | Revier seul | FENSTER-1 (Korrektur, dann Umschaltung) | 0 | — |
-| 360 | LA PAGE D'ACCUEIL DU TUTORIAL AU TÉLÉPHONE EST TROP LAIDE ET FIGÉE. | code | — | 5 | — |
+| 360 | LA PAGE D'ACCUEIL DU TUTORIAL AU TÉLÉPHONE EST TROP LAIDE ET FIGÉE. | code | — | 7 | — |
 | 361 | L'AFFICHAGE DU TUTORIAL DOIT ÊTRE PREMIUM, LUXUEUX. Reçu le 02.10.2026 | code | — | 2 | — |
 | 362 | LA FEUILLE EST BELLE ; ON CONTINUE, ON COMMITE, ON DÉPLOIE SUR LES DEUX | Revier seul | FENSTER-1 (Umschaltung auf Anweisung, Prüfung danach) | 0 | — |
 | 363 | LE POINT « TUTORIAL » DU MENU DOIT ÊTRE MIEUX PRÉSENTÉ, ET LE NOUVEAU | code | — | 2 | — |
