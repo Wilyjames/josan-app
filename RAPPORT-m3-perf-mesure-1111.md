@@ -161,3 +161,10 @@ Brief des fenêtres T : docs/m3-perf-mesure-1111/outils/bloc-fenetres-T.md, plus
 - sondes-garde : FAIT, RENDU à A.chef-train …o22w, en réponse à …b8nt. Sous piège, N=0 partout : sentinelle + enveloppe 11/11, mjs vert, maquette vert, cjs ma-c2-suche sortie 1 par sa propre mesure CSS (« rouges 1 », écran MA Suche) ; lecteurs 60/60.
 - T30 : RENDU relayé à A (…jli2), fenêtre archivée. T28 : RENDU relayé à A (…kgzz, incident p067 sans piège déclaré), archivage après son UEBERGABE. T27, T29 : en cours (UEBERGABE attendus).
 - Il reste : relire et relayer T27 et T29 ; ligne de base vitesse sur la prod.
+
+### MISE À JOUR 08:08Z — fenêtres T livrées et ARCHIVÉES
+- T27 : m3/t27-1112 @80b2064f98, RENDU …pji5, FAUTE T27-1 …ytcm. À décider : passer les 4 tables concurrentes à statusWort (des mots d'écran changent).
+- T28 : m3/t28-1112 @1998ea2626, RENDU …kgzz, PREUVE T28-1 …tohs, FAUTE T28-2 …yl70.
+- T29 : m3/t29-1112 @6f02f1fb4e, RENDU …6rkn, FAUTE T29-1 …k5tg (à poser APRÈS ou AVEC la branche). À décider : le geste « retirer » (FAUTES App.jsx).
+- T30 : m3/t30-1112 @73cfbb827f, RENDU …jli2, FAUTE T30-1 …cufy.
+Aucune fenêtre vivante dans le compte M3 côté chef-perf. Reste : la ligne de base vitesse sur la prod (méthode plus haut).
