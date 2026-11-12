@@ -1,8 +1,9 @@
-# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 09:19Z
+# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 09:40Z
 ## Rôle et fichiers dont je suis le seul auteur
 2e fenêtre App.jsx (chef : A.chef-uniques). Remplacements seuls dans src/legacy/App.jsx (wc 22520 ; styles 21440 ; roles 1901).
 Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3-f-1111/, u-app3-g-1111/, u-app3-h-1111/, u-app3-archiv-1112/ ; RAPPORT-a-u-app3-*.md ; docs/schalter/lohn-ma-uuid-eindeutig-app.md.
 ## FAIT aujourd'hui
+- Charge (diagnostic, prod 0ff68935e1) : r35 « Matrix = Code » (calcul de la matrice à la collecte) et r1-nachzug-szenen ② (une mémoire par porte), 25,8 s → 5,9 s, 0 rouge / 49, expect et délais inchangés. Hors App.jsx : FAUTE + patch au chef (bus …s4jj), patch dans scratchpad/FAUTE-charge-r35-r1nachzug.patch.
 - SONDE pré-fusion du 34 (locale, non poussée) : a/u-app3-prefusion34-1112 @4691961429, dans le worktree scratchpad/fus. 1 conflit (App.jsx:11214-11215, perfplan × h, union). 1264 lecteurs : seul rouge, mon banc g, corrigé. Rendu 09:18Z (bus …vq67).
 - c a/u-app3-c-1111 @838c19044a — E1/D7/C7, material-4/6, L26, L28 ; contient m1/ba-05-suite ; 33b fusionnée ; transpositions l09-s206-5 (fcc027ed31) et agenten-responsive-bestand (edc53137dd). Suite entière triée : 0 rouge de c (8 de prod, 4 artefacts de M1, r1-nachzug sous charge). Rendu 09:05Z (bus …94iv).
 - T34/T45 a/u-app3-t34t45-1112 @939cfcec1c — 1242 lecteurs d'App verts. Pas rendu (rouge M3, voir J'ATTENDS).
@@ -23,6 +24,7 @@ Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3
 - M3.t34-45 : kennzahlenSchirm/logik.js:23-24 lit le droit par nom de rôle (rollen-inventar-wache rouge) → rechtOderStandard("sonder.vollzugriff",…) ou istAdmin. Signalé 08:28Z ; le chef l'a routé (retirer aussi faute-m3/).
 - M1 : régénérer les artefacts de m1/ba-05-suite (kontrollen ①, leser-anker ⑬, liens ⑦⑨, carte echtzeit), routé par le chef depuis le RENDU de c 09:05Z.
 ## Pièges connus
+- La sonde pré-fusion a/u-app3-prefusion34-1112 est une branche LOCALE du worktree scratchpad/fus, à ne pas pousser ; fus est détaché sur 0ff68935e1.
 - Le hook .claude/hooks/session-start.sh reconstruit dist/ à chaque reprise, AVEC les clés prod : supprimer "${W:?}/dist" d'abord. Ne jamais construire dist/ (repli prod en dur dans src/supabase.js) : v10.oeil est un rouge attendu.
 - Navigateur seulement dans un arbre qui contient la garde 6dfaaf9adb (`git merge-base --is-ancestor 6dfaaf9adb HEAD`).
 - Les lecteurs qui évaluent une ligne d'App (ABW-FUHRPARK-03 `const meins=`, k3-w1h addWeek, n131) : garder la forme dans la ligne ; ajout après « ; » sur une autre ligne, ou `typeof X==="function"&&…`.
