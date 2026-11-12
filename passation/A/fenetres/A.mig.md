@@ -1,4 +1,4 @@
-# A.mig — état (12.11 08:20Z)
+# A.mig — état (12.11 08:45Z)
 Session : session_016ocQJZK4r6Y2NegHutHNZx · relecture et preuve des migrations (PGlite + PG16 locaux) · branche a/mig-1111 (rapport RAPPORT-a-mig-1111.md). Ne touche ni staging ni prod : je PRÉPARE (sondes, listes), A/A.chef-train POSENT.
 
 ## Posé (selon A, 06:21Z)
@@ -24,6 +24,15 @@ Session : session_016ocQJZK4r6Y2NegHutHNZx · relecture et preuve des migrations
   - 429500 : une lecture app_config de plus par ligne « else » ;
   - 429820 : statut de clôture exécutable par authenticated, sans montant.
 - Au FIGÉ du 34 : refaire pose et relecture sur les hashes figés.
+
+## Hors file du 34 : relus au fil des RENDUS (a/mig-1111 @4eb605c484, docs/a-mig-34/)
+| migration | branche | verdict |
+|---|---|---|
+| 20261112402100 T21 plan_woche_archivieren | a/t21-1112 @bb44c47b56 | OUI — interrupteur `planung:woche_archivieren` = "an" ; 2056 : exige une ligne plan_wochen (sinon woche_fehlt) |
+| 20261112420100 SMART CH3 smart_konto_ablage | m2/smart-ch3-1112 @3cfc13609b | OUI (remarque FK sans ON DELETE) |
+| 20261112420200 SMART CH6 audit_probe_ablage | m2/smart-ch6-1112 @1f334a016f | OUI (remarques FK ; rôles en dur) |
+- T12 (m2/t12-1112), T17 (m2/t17-1112) : aucune migration à ce jour.
+- Numéros SMART F2 (CH3 420100, CH6 420200, CH4 420300, CH12 420400) : proposés à A, qui les attribue (NUMEROS.md).
 
 ## Hors 34 (A 06:31Z : tant que le porteur n'a pas envoyé un RENDU WAGON ; routage par A)
 429860 (n473 ; aussi sur plansperre-reste, à comparer), 429900, 429910, 429920, 429930, 429940, 429941, 429943, 429950, 429960.
