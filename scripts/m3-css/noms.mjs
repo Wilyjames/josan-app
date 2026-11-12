@@ -1,7 +1,7 @@
 // =============================================================================
 //  M3.audit-admin · 12.11.2026 — LA LISTE DES NOMS, relue dans les sources MESURÉES.
 //  Les noms de src/lib/demoData.js sont de VRAIS collègues (constat M3.audit-gf) : une liste écrite
-//  à la main vieillit et en oublie — la mienne manquait « Ringo Fischer » et « Tchapda Romeo ».
+//  à la main vieillit et en oublie — une liste écrite à la main en oublie toujours.
 //  Le masqueur ET la porte lisent CETTE fonction, donc ils ne peuvent pas être en désaccord :
 //  tout ce que la porte surveille, le masqueur l'a déjà remplacé.
 //  Volontairement LARGE : masquer un nom de lieu ne coûte qu'un peu de lisibilité dans un texte de
@@ -11,7 +11,7 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const CLEF = /(?:\bname|anzeigename|vorname|nachname|mitarbeiterName|erstellerName|fahrer)\s*:\s*"([^"]{3,40})"/g;
-const COMPOSE = /^[A-ZÄÖÜ][a-zäöüß]{2,}(?:[- ][A-ZÄÖÜ][a-zäöüß]{2,})+$/;   // « Prénom Nom », pas « AU_Milan.pdf »
+const COMPOSE = /^[A-ZÄÖÜ][a-zäöüß]{2,}(?:[- ][A-ZÄÖÜ][a-zäöüß]{2,})+$/;   // « Prénom Nom », pas un nom de fichier
 
 /** Les noms à masquer, lus dans <racine>/src/lib. Lève si la racine ne donne rien. */
 export function nomsDe(racine) {
@@ -24,9 +24,25 @@ export function nomsDe(racine) {
     for (const m of t.matchAll(CLEF)) { const v = m[1].trim(); if (COMPOSE.test(v)) noms.add(v); }
     for (const m of t.matchAll(/(?:Hr\.|Fr\.|Herr|Frau)\s([A-ZÄÖÜ][a-zäöüß]{2,})/g)) noms.add(m[1]);
   }
-  // chaque moitié compte : « Hellmann » seul doit tomber comme « Dorian Hellmann »
-  for (const n of [...noms]) for (const p of n.split(/[- ]/)) if (p.length > 2) noms.add(p);
+  // chaque moitié compte : un nom de famille seul doit tomber comme le nom complet
+  for (const n of [...noms]) for (const p of n.split(/[- _.]/)) if (p.length > 2) noms.add(p);
   if (!noms.size) throw new Error("aucun nom relu dans " + racine + "/src/lib — la liste ne sait pas ce qu'elle garde");
-  // les plus longs d'abord : « Dorian Hellmann » se remplace avant « Dorian »
+  // 12.11 (constat buero) : la sonde COLLE les textes voisins — un nom ressort sous la forme
+  // « <Prénom><Nom>2… » ou « <prénom>_<nom> ». Chaque nom donne donc aussi ses formes collées,
+  // et la recherche se fait en SOUS-CHAÎNE insensible à la casse (voir `motifDe`).
+  for (const n of [...noms]) {
+    const parts = n.split(/[- _.]/).filter(Boolean);
+    if (parts.length < 2) continue;
+    for (const j of ["", "_", "-", "."]) noms.add(parts.join(j));
+  }
+  // les plus longs d'abord : le nom complet se remplace avant son prénom
   return [...noms].sort((a, b) => b.length - a.length);
+}
+
+/** Le motif qui attrape UN nom partout où il est peint : sous-chaîne, casse ignorée, séparateur
+ *  libre entre les morceaux (espace, _, -, ., ou rien). Pas de \b : la sonde colle « Nom2 ». */
+export function motifDe(nom) {
+  const ech = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const parts = nom.split(/[- _.]/).filter(Boolean).map(ech);
+  return new RegExp(parts.join("[ _.-]?"), "gi");
 }

@@ -6,7 +6,7 @@
 //  node porte.mjs <fichier.json> [<racine du worktree d'audit>]
 // =============================================================================
 import fs from "node:fs";
-import { nomsDe } from "./noms.mjs";
+import { nomsDe, motifDe } from "./noms.mjs";
 
 const [f, racine = process.cwd()] = process.argv.slice(2);
 if (!f) { console.error("usage : porte.mjs <fichier.json> [racine]"); process.exit(2); }
@@ -27,10 +27,11 @@ const MOTIFS = [
 const PAIE = /^(lohn|lohnauto|lohnmonat|loehne)(›|⧉|$)/;
 const GUILLEMETS = /«\s[^»]*\s»/g;
 
+const motifs = noms.map((n) => { const m = motifDe(n); m.lastIndex = 0; return new RegExp(m.source, "i"); });   // `i` sans `g` : .test() sans état
 const restes = [];
 const voir = (ou, s) => {
   if (typeof s !== "string") return;
-  for (const n of noms) if (s.includes(n)) restes.push(`${ou} : nom « ${n} »`);
+  for (let i = 0; i < noms.length; i++) if (motifs[i].test(s)) restes.push(`${ou} : nom (motif ${i + 1}/${noms.length})`);
   for (const [re, quoi] of MOTIFS) for (const m of s.match(re) || []) restes.push(`${ou} : ${quoi} « ${m} »`);
 };
 for (const c of doc.cases || []) {

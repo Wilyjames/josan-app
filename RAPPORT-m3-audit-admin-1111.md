@@ -282,18 +282,24 @@ et sort en erreur en nommant ce qui reste. Rien ne part au dépôt tant qu'elle 
 **La liste des noms est RELUE dans les sources mesurées** (`noms.mjs`, partagé par les deux outils,
 `--racine` = le worktree d'audit), jamais écrite à la main. C'est le constat de M3.audit-gf : les
 noms de `src/lib/demoData.js` sont de VRAIS collègues. Ma première liste, écrite à la main, en
-oubliait deux — **« Ringo Fischer » et « Tchapda Romeo »** — et la porte les a attrapés. Le masqueur
+oubliait deux — **deux collègues** (noms tus ici : règle permanente) — et la porte les a attrapés. Le masqueur
 et la porte lisant la même fonction, ils ne peuvent pas diverger : ce que la porte garde, le
 masqueur l'a déjà remplacé. L'extraction ne retient que la valeur d'une clef qui nomme une personne
 (`name`, `anzeigename`, `vorname`, `nachname`, `mitarbeiterName`, `erstellerName`, `fahrer`) et la
-forme « Prénom Nom », plus chaque moitié : « Hellmann » seul tombe comme « Dorian Hellmann ». 63
+forme « Prénom Nom », plus chaque moitié : un nom de famille seul tombe comme le nom complet. 128
 noms sur la base d'audit. Elle est volontairement un peu large — masquer un nom de lieu ne coûte
 qu'un peu de lisibilité dans un texte de 40 caractères, laisser passer un nom de personne coûte une
 règle permanente. Si la liste ne peut pas être relue, la porte se ferme au lieu de laisser passer.
 
-Essayé hors navigateur sur un JSON fabriqué : la porte refuse avant masquage en nommant les 17
-restes (noms, moitiés de noms, civilité, e-mail, téléphone, texte de paie en clair), et la franchit
-après, les sélecteurs et les chiffres intacts.
+**Recherche en SOUS-CHAÎNE, casse ignorée, formes collées** (constat buero, devenu règle commune) :
+la sonde colle les textes voisins, un nom ressort sous la forme « PrénomNom2 » ou « prénom_nom ».
+Chaque nom donne donc aussi ses formes `a b`, `a_b`, `a-b`, `a.b`, `ab`, et `motifDe(nom)` les
+attrape sans `\b` — sans quoi un chiffre collé au nom le ferait passer.
+
+Essayé hors navigateur sur un JSON fabriqué **à partir d'un nom relu dans les sources, jamais écrit
+dans l'essai** : les quatre formes (simple, collée + chiffre, minuscule_souligné, tiret +
+MAJUSCULES) sont refusées par la porte avant masquage, puis franchies après, sélecteurs et chiffres
+intacts. Aucun nom en dur nulle part, ni dans les outils ni dans l'essai.
 
 > Le chef m'a demandé de verser la porte pour en faire l'outil commun : les trois fichiers sont donc
 > sur cette branche, `scripts/m3-css/{noms.mjs,masquer.mjs,porte.mjs}`. C'est la SEULE entorse à la
@@ -353,3 +359,20 @@ Mesuré sur les 232 cases faites avant l'arrêt, le dégât est précis :
 Donc **un faux contraste sur CHAQUE case du thème clair**, et rien d'autre. Les 232 lignes sont
 jetées ; la passe repart de zéro avec le nouvel abri. (Le badge change aussi `document.title` en
 « [TEST] … », sans effet sur le CSS.)
+
+
+## 11. Un manquement de ma part, déclaré
+
+En écrivant le § 8 j'ai cité, dans ce rapport puis dans deux commentaires d'outil, **les noms de
+deux collègues** que ma première liste manquait — pour montrer que la liste écrite à la main était
+fausse. C'était une infraction à la règle permanente « aucun nom de personne dans le dépôt », et
+elle est partie au dépôt.
+
+Trois commits poussés de cette branche la portent : **b9958696ac**, **acf9e89aa2**, **a422a7a001**
+(`RAPPORT-m3-audit-admin-1111.md`, et pour le dernier aussi `scripts/m3-css/noms.mjs` et
+`scripts/m3-css/masquer.mjs`). Déclarés au chef de lot ; **je ne réécris rien** — ni rebase, ni
+force-push, ni amend : la décision appartient à A.
+
+L'arbre courant est nettoyé : plus aucun nom de personne dans le rapport ni dans les outils, les
+exemples passent par « <nom d'une personne> » ou par un nom relu à l'exécution. L'essai des outils
+fabrique ses cas depuis les sources, pour n'avoir jamais à écrire un nom.
