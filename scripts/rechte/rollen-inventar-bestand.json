@@ -133,9 +133,9 @@
    "notiz": "dito (Auswahlliste der Rollen)"
   },
   {
-   "sig": "src/legacy/App.jsx#vergleich#b.rolle!==\"master\"#1",
+   "sig": "src/modules/stammdaten/StammdatenSchirm.jsx#vergleich#b.rolle!==\"master\"#1",
    "art": "vergleich",
-   "ort": "src/legacy/App.jsx:18470",
+   "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:277",
    "rollen": [
     "master"
    ],
@@ -144,9 +144,9 @@
    "notiz": "Glocke « Recht geändert » nicht an master/chefin"
   },
   {
-   "sig": "src/legacy/App.jsx#vergleich#b.rolle!==\"chefin\"#1",
+   "sig": "src/modules/stammdaten/StammdatenSchirm.jsx#vergleich#b.rolle!==\"chefin\"#1",
    "art": "vergleich",
-   "ort": "src/legacy/App.jsx:18470",
+   "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:277",
    "rollen": [
     "chefin"
    ],
@@ -1464,9 +1464,9 @@
    "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
   },
   {
-   "sig": "src/legacy/App.jsx#verwendung#NUR_SUIVI_ROLLEN.includes(drole)#1",
+   "sig": "src/modules/stammdaten/StammdatenSchirm.jsx#verwendung#NUR_SUIVI_ROLLEN.includes(drole)#1",
    "art": "verwendung",
-   "ort": "src/legacy/App.jsx:18983",
+   "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:790",
    "rollen": [],
    "einordnung": "tor",
    "recht": "bestehend: lohn.select ∧ ¬bestehend: lohn.write",
