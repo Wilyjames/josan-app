@@ -21,6 +21,7 @@
 | 20261112420500 | M2.smart-f2 (JA8) | josan.lernen — inscrit par M2 |
 | 20261112420600 | M2.smart-f3 → reprise par une fenêtre neuve (M2 20:50Z, train 36) | smart_ki_schalter : droit sonder.josan_ki + RPC smart_ki_setzen (AUS smart.ki_knopf) — m2/smart-f3-1112 — train 36 ; attribué par A.mig 17:50Z |
 | 20261112420700 | fenêtre neuve M2 (Q6) | rechte_je_konto : table + 2 RPC + greffe authorize/hat_recht_fuer (AUS rechte.je_konto) — train 36 ; attribué par A.mig 20:51Z ; relecture A.mig |
+| 20261112420800 | M2.smart-ki | PT409 : 2e migration du bouton KI, smart_konto_schreiben — APRÈS 420600 — train 36 ; attribué par A.mig 21:13Z ; relecture A.mig |
 | 20261112431100 | M2.fautes-serveur (T38 R9) | db:pflichten RE ohne LN — inscrit par M2 |
 | 20261112431110 | M2.fautes-serveur (T38 R10) | audit_kette append-only — inscrit par M2 |
 | 20261112431120 | M2.fautes-serveur (T38 R16) | pruefer_zugang — inscrit par M2 |
