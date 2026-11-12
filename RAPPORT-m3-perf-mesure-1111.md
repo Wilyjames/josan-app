@@ -62,6 +62,18 @@ sauf Wochenplan Büro (1164 → 945) et Stammdaten Büro (1561 → 2116), tous d
   de banc (`welt.mjs` met les lignes dans `positionen`, que `dokument_kopf_aus` ne retire pas ; l'app réelle a `tabellen`/`felder`, retirés).
   Ce n'est pas un défaut de l'app.
 
+## Wagons rendus à A (12.11, ~01:17Z)
+| wagon | branche @tête | gain mesuré (local, boot-bank, CPU×4, RTT 250, médiane de 3) | dépend de | interrupteur |
+|---|---|---|---|---|
+| perf-team | m3/perf-team-1111 @0607d0f201 | Team, état prod frische EIN : 22 → 5 requêtes ; Dispo 2063 → 1370 ms, Büro 2043 → 1302, GF 1963 → 1316 | migration 20261111431000 (staging/prod par A) | lesen:team_buendel AUS |
+| perf-plan | m3/perf-plan-1111 @ff23a9f665 | Wochenplan Dispo 1966 → 1514 ms (1383 avec 2 FAUTES App.jsx / verlaufTabelle.js), 12 → 10 req, 73 → 10 Ko gz | FAUTES perf-plan-1/2 ; BA-07 F2 (texte d'aide de la coquille) | aucun |
+| perf-stamm | m3/perf-stamm-1111 @88b575aac9 | Stammdaten Büro 2243 → 1586 ms (1261 EIN), GF 2159 → 1387 ; nœuds Büro 1764 → 1389 (EIN) | FAUTE perf-stamm-01 (App.jsx, 9 lignes) | stamm:faul AUS |
+| perf-rendu-1 | m3/perf-rendu-1111 @37f30a8ac9 | tâche longue d'ouverture : Stammdaten GF 606 → 419 ms, Wochenplan Dispo 499 → 307, Lohn GF 384 → 292 | — | aucun |
+| perf-double | m3/perf-double-1111 @c8cdbc90f1 | parts eigen lues en série par tournée : 59 → 22, attente 15,2 → 5,6 s | FAUTE perf lecture double (src/supabase.js, kvEigen.js, eigenVorab.js) | aucun (garde « leer → false » proposée) |
+Chaque gain qui dépend d'une FAUTE se date de sa fonte : à remesurer sur l'arbre fusionné.
+Mesuré, non corrigé (rendu à A) : lohn/nachweis.js:245 137 ms (paie) ; KommVollbild.jsx:78 95 ms (hotfix KOMM-12) ; KommTeam.jsx:367 32 ms.
+Écarté, chiffres à l'appui : :has() et invalidation par le haut sur Stammdaten (le style suit les 4 vagues de données).
+
 ## POINT D'ARRÊT
-Mesure de départ faite (prod 32j et +l-perf). Branche fusionnée avec la prod 32l @a8a8357607.
-Suite : wagons ouverts par M3.chef-perf (voir bus) — Team, Wochenplan Dispo, Stammdaten, lecture double, tâches longues.
+5 wagons rendus à A. Fenêtres archivées : perf-team, perf-stamm, perf-rendu, perf-double. Ouverte en attente : M3.perf-plan (VERDICT FAUTES + BA-07).
+Suite de M3.chef-perf : VERDICTS de A ; à chaque fonte, remesure de l'écran sur l'arbre fusionné (outil de cette branche) et passage des .rouge en .test.
