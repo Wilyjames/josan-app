@@ -57,3 +57,6 @@
 - 16:58Z propriétaire : Verlauf (event_log) — les entrées de PAIE sont cachées au TL et au QM (visibles seulement avec lohn.betraege_lesen), sous AUS, staging d'abord. Porteur : smart-f4.
 
 - 17:05Z (M2, application de la décision Verlauf « cacher la paie pour TL et QM ») : la règle écrite « entrées de paie visibles seulement avec lohn.betraege_lesen » s'applique à TOUS les chemins de lecture : policy event_log + RPC SECURITY DEFINER verlauf_seite, verlauf_zu_refs, verlauf_richtigstellungen, verlauf_nutzung. Elle vaut donc aussi pour EL, UK, FG, ST, PM, KS, FP, VW, MAT et LNB. Le prédicat couvre aussi domaene lohn (environ 2 760 lignes que les filtres de départ ratent). Interrupteur AUS. Le propriétaire en est informé.
+
+- 17:3xZ (PROPRIÉTAIRE) : 33 dumps prod (docs/AUTOPILOT/*-prod-2026-*.json, données d'employés) → retrait simple par git rm (wagon fautes-app m2/dumps-raus-1112, train 36), garde .gitignore + banc. PIN : GARDÉS, pas de rotation. Historique Git : PAS de purge, aucun force-push (dépôt privé).
+- 17:27Z (M2) : 431340 = ketten-500 (fautes-serveur), 431350 = verlauf-lohn (smart-f4), les deux en EXPRESS après le 35 (FILE-35 figée). Phase 2 reste-non-fait ①②③④ au 35. Dark-reste @2b26e91edc si vert chef-preuves avant 18:15Z, sinon express. nachweis.js seul sur branche isolée, sinon revert à 17:45Z. Noms v3 (fautes-app) au 36, table hors dépôt.
