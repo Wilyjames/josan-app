@@ -284,7 +284,7 @@ self.addEventListener("push", (e) => {
   const opts = {
     body: d.text || "",
     icon: "/icon-192.png",
-    badge: "/icon-192.png",
+    badge: "/badge-96.png",
     tag: d.tag || (d.id ? "josan-" + d.id : undefined),
     data: { url: d.url || "/" },
     // kritisch (§5 : accusé obligatoire) reste affiché jusqu'à interaction.
