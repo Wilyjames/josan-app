@@ -34,6 +34,10 @@ Branche `m1/t51-w2calc-1112`, tirée de la prod @41e9dfc9f7 et fusionnée avec `
   - `rechnungBrutto` : rempli par l'appelant depuis `state:rechnreg` (brutto, sinon netto × (1 + mwst)) ; `tracker.js` ne lit aucun stockage.
   - **Correctif 2 (bug signalé par ba-04)** : un LN validé sans AUCUNE date (ni LN-Datum ni paiement, cas réel des LN importés) donnait letzterTag = -Infinity, puis RangeError dans isoVonTag. Maintenant letzterTag = null, comme « aucun LN payé » : la prévision est neutralisée et les quantités payées comptent. C'est un écart déclaré, car la SPEC §3.4 M4 ne couvre pas ce cas. Il a son banc dans b-e2. L'ancienne tête reproduisait l'exception, la nouvelle est verte.
   - **`param.toleranzEur`** (go de M1, demandé par ba-04) : c'est la tolérance de l'écart Rechnung − LN, le champ « Toleranz RE – LN (€) » de W6. Défaut 1 €, la constante ABWEICHUNG_EUR, devenue le défaut : le comportement par défaut est identique, et les bancs B-LN sont inchangés et verts. Une valeur absente, négative ou non numérique donne 1 €. Bancs dans b-e2.
+  - **Réponses du propriétaire (E1–E17, 10:39Z), correctif 4** :
+    - E2 : un LN compte AU PAIEMENT. `ohneDatumZaehltValidiert` passe à **false par défaut**. « Validé, pas payé » reste RE offen, avec `validiert: true` sur la ligne pour l'affichage à part. L'option `true` reste possible, mais ce n'est plus la règle.
+    - E8/E9 : la courbe va de Projektbeginn à **Projektende**, plafond 36 mois, et ne s'étend plus jusqu'au mois de `heute` quand l'Ende est passé. Sans Ende, elle va jusqu'au mois de `heute`, et sans les deux elle garde 13 mois. Banc E9 : Ende 31.03 → 3 mois (au lieu de 11) ; sans Ende, au 12.11 → 11 mois.
+    - E3 (contrôle d'écart à 1 €, `toleranzEur`), E6 (NT-Vorschlag selon la formule du tableur, seulement Alarm/Erschöpft) et E17 (une position sans quantité a une base 0, donc le statut « – », hors alarme) : déjà conformes, rien n'a changé.
   - `trackerParameter(param)` garde son nom ; il rend en plus `ohneDatumZaehltValidiert`.
   - Pas codé ici (contre-ordre de M1 : seulement E2 et les formes) : l'aide registre ← nachtraege ; la correspondance des statuts est donnée à ba-13 dans le mot.
 - **E9** : M1 : « d'accord, 13 mois. Garde l'écart déclaré. » Je le lis ainsi : 13 mois quand il n'y a ni Ende ni `heute`, et la fenêtre projet comme écart déclaré. Le code de E9 n'a donc pas changé.
@@ -53,8 +57,8 @@ Valeurs au centime et au jour.
 
 | Course | Résultat |
 |---|---|
-| Bancs W2 calcul (E2, correctif 2, toleranzEur) | 4 fichiers, **78 verts** |
-| Avec `src/modules/projekte/__tests__/*` (filtre transitif : 0 navigateur, puis piège ; garde @6dfaaf9adb, vitest, env -u) | **67/67 fichiers, 558 verts, tentatives sortantes : 0** |
+| Bancs W2 calcul (E2, correctif 2, toleranzEur, réponses du propriétaire) | 4 fichiers, **78 verts** |
+| Avec `src/modules/projekte/__tests__/*` (filtre transitif : 0 navigateur, puis piège ; garde @6dfaaf9adb, vitest, env -u) | **67/67 fichiers, 558 verts, tentatives sortantes : 0** (r35-akte-pglite : timeout sous charge parallèle, vert seul, 13/13) |
 
 Aucune assertion retirée, aucune borne montée. Lint propre. Interrupteur : aucun ici, puisque rien n'appelle ces fonctions avant les écrans de W2 (sous `projekte:nachtrag_tracker`). Migration : aucune.
 

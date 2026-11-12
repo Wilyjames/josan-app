@@ -94,10 +94,11 @@ describe("B-MON — la vue mensuelle, Los 010 (budget actuel, E8 ; date de PAIEM
     cent(z("2026-06-01").bezahltNetto, 44369.75); cent(z("2026-06-01").restEnde, 46830.25); expect(z("2026-06-01").restAnteil).toBeCloseTo(46830.25 / 138000, 6);   // même remarque (33,935 %)
   });
   it("B-MON-5 : ensuite plus rien jusqu'à la fin de la fenêtre", () => { for (const m of M.filter((x) => x.monat >= "2026-07-01")) cent(m.lose[0].restEnde, 46830.25); });
-  it("E9 (écart déclaré au tableur) : de Projektbeginn à Projektende = 12 mois ; le tableur en montre 13 (01.2026 → 01.2027)", () => {
+  it("E9 (propriétaire ; écart déclaré au tableur) : de Projektbeginn à Projektende = 12 mois ; le tableur en montre 13 (01.2026 → 01.2027)", () => {
     expect(M.map((m) => m.monat)).toEqual(Array.from({ length: 12 }, (_, i) => edate("2026-01-01", i)));
     expect(monatsUebersicht(T.lose, { param: { ...PARAM, ende: "" } })).toHaveLength(13);                       // sans Ende ni jour : le tableur
-    expect(monatsUebersicht(T.lose, { param: { ...PARAM, ende: "2026-03-31" }, heute: "2026-11-12" })).toHaveLength(11);   // au moins jusqu'au mois courant
+    expect(monatsUebersicht(T.lose, { param: { ...PARAM, ende: "2026-03-31" }, heute: "2026-11-12" })).toHaveLength(3);    // jusqu'à la fin du projet, pas au-delà (E9 du propriétaire)
+    expect(monatsUebersicht(T.lose, { param: { ...PARAM, ende: "" }, heute: "2026-11-12" })).toHaveLength(11);              // sans Ende : jusqu'au mois courant
     expect(monatsUebersicht(T.lose, { param: { ...PARAM, ende: "2030-12-31" } })).toHaveLength(36);             // plafond
     expect(monatsUebersicht(T.lose, { param: { ...PARAM, beginn: "" } })).toEqual([]);
   });
