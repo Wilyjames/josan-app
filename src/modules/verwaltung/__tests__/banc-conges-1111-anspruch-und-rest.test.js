@@ -36,14 +36,17 @@
 //  Données FICTIVES : « MA-Test ». Aucune donnée de paie réelle.
 //
 //  DEUX MODES (fix congés, m2/fix-conges-1111) — l'interrupteur client
-//  `verwaltung:urlaub_saisie_fest` (docs/schalter/verwaltung-urlaub-saisie-fest.md) :
-//    npx vitest run <ce fichier>                                  → AUS (la prod : 25 verts, 3 rouges)
-//    BANC_URLAUB_SAISIE_FEST=ein npx vitest run <ce fichier>      → EIN (28/28)
-//  Les attentes sont LES MÊMES dans les deux modes. Les gestes passent par les
-//  vraies portes : la fiche « Urlaub/J. » par `bueroFicheAendern` (Lohn), la
+//  `verwaltung:urlaub_saisie_fest` (docs/schalter/verwaltung-urlaub-saisie-fest.md).
+//  Le banc entier tourne DEUX FOIS dans le run par défaut : un bloc [AUS] et
+//  un bloc [EIN], chacun pose l'interrupteur RÉEL (`_readFromFuerBank`, comme
+//  f080-schalter-aus-an / marge-auf-rechnung) et vérifie qu'il est lu ainsi.
+//  25 cas ont la même attente dans les deux modes. Les 3 fautes de la prod
+//  ont deux attentes : [AUS] « comportement prod (faute connue) » (12 · 24 ·
+//  22), [EIN] la règle (24 · 23,5 · 24). Les gestes passent par les vraies
+//  portes : la fiche « Urlaub/J. » par `bueroFicheAendern` (Lohn), la
 //  demi-journée par « Monat übernehmen » (`eintragen` + `halbtageVerbuchen`).
 // ============================================================
-import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
@@ -61,10 +64,7 @@ import { kalenderVorschlag, ausnahmeSetzen, eintraegeAus } from "../../lohn/buer
 import { bueroRepository } from "../../lohn/buero.js";
 import { halbtageVerbuchen } from "../../lohn/bueroUrlaubHalbtag.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
-import { URLAUB_SAISIE_FEST_SCHALTER } from "../urlaubSaisieFest.js";
-
-// Le mode du banc : AUS (défaut, la prod) ou EIN (BANC_URLAUB_SAISIE_FEST=ein).
-const MODUS_EIN = String((typeof process !== "undefined" && process.env && process.env.BANC_URLAUB_SAISIE_FEST) || "").toLowerCase() === "ein";
+import { URLAUB_SAISIE_FEST_SCHALTER, urlaubSaisieFestAn } from "../urlaubSaisieFest.js";
 
 // Horloge tenue : le banc est daté du 11.11.2026, il ne doit pas rougir au 01.01.2027.
 beforeAll(() => { vi.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] }); });
@@ -91,7 +91,6 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true); setGlobalDemo(false);
   setVerlaufAkteur(null); setSchreibRechteAktuell(null);
-  _readFromFuerBank(MODUS_EIN ? { [URLAUB_SAISIE_FEST_SCHALTER]: "ein" } : null);
   neuerMa();
 });
 
@@ -200,228 +199,251 @@ async function partout(f = {}) {
 const ueberall = (droit, reste) => Object.fromEntries(Object.keys(SCHIRME).map((n) => [n, { droit, reste }]));
 
 // ============================================================
-//  0 — LA GARDE DE SOURCE : le banc joue bien ce que les écrans font.
+//  LES DEUX MODES — l'interrupteur réel, posé par bloc.
 // ============================================================
-describe("banc congés · 0 · les écrans calculent comme le banc les rejoue", () => {
-  it("Verwaltung (tableau + fiche) et Lohn : urlaubAnspruchAnzeige / urlaubRestAnzeige", () => {
-    const VB = lis("../components/VerwaltungBereich.jsx");
-    expect(VB).toContain("const anzJahr = urlaubKontoAnzeige(kRoh, now);");
-    expect(VB).toContain("const anspr = urlaubAnspruchAnzeige(k, std);");
-    expect(VB).toContain("urlaubRestAnzeige(k, now, std, belegt);   // R29A-9");
-    expect(VB).toContain("const anz = urlaubAnspruchAnzeige(k, std);");
-    expect(VB).toContain("anspruch: anspruchZumSpeichern(entwurf.anspruch, entwurf.std)");
-    const ROLES = lis("../../../lib/roles.js");
-    expect(ROLES).toMatch(/lohn:\[[^\n]*"urlaubverw"\]/);
-  });
-  it("app MA (Stunden.jsx) et ancien écran (App.jsx) : même composition", () => {
-    const ST = lis("../../maDesign2/stunden/Stunden.jsx");
-    expect(ST).toContain("const anz = urlaubAnspruchAnzeige(konto, std);");
-    expect(ST).toContain("const restA = urlaubRestAnzeige(konto, now, std, belegtU);");
-    expect(lis("../../maDesign2/mq.js")).toMatch(/stunden: true/);
-    const APP = lis("../../../legacy/App.jsx");
-    expect(APP).toContain("const anz=urlaubAnspruchAnzeige(konto,std);");
-    expect(APP).toContain("const restA=urlaubRestAnzeige(konto,now,std,belegtU);");
-  });
-});
+for (const MODUS of ["AUS", "EIN"]) {
+  describe(`[${MODUS}] interrupteur verwaltung:urlaub_saisie_fest`, () => {
+    beforeEach(() => { _readFromFuerBank(MODUS === "EIN" ? { [URLAUB_SAISIE_FEST_SCHALTER]: "ein" } : null); });
+    afterEach(() => { _readFromFuerBank(null); });
 
-// ============================================================
-//  CAS EXACT DU PROPRIÉTAIRE
-// ============================================================
-describe("banc congés · CAS EXACT · Verwaltung saisit 24, 2 jours demandés", () => {
-  it("genehmigt → reste 22 partout (Verwaltung, Lohn, fiche MA, app MA)", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    expect(await partout()).toEqual(ueberall(24, 24));
-    await entscheiden("eingereicht", "genehmigt");
-    expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(24, 22));
-  });
+    it(`l'interrupteur réel est ${MODUS}`, () => {
+      expect(urlaubSaisieFestAn()).toBe(MODUS === "EIN");
+    });
 
-  it("Lohn · la carte de l'Antrag annonce 24 → 22 avant de décider", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    const k = await kontoLesen();
-    const v = urlaubGenehmigungVorschau({ antrag: antrag("eingereicht"), konto: k,
-      standard: urlaubsAnspruchStandard(MA), feiertage: feiertageZeitraum(SD, VON, BIS),
-      belegtDurch: belegtFuer(k, { antraege: [antrag("eingereicht")] }) });
-    expect({ vorher: v.vorher, tage: v.tage, nachher: v.nachher }).toEqual({ vorher: 24, tage: 2, nachher: 22 });
-  });
+    // ============================================================
+    //  0 — LA GARDE DE SOURCE : le banc joue bien ce que les écrans font.
+    // ============================================================
+    describe(`[${MODUS}] banc congés · 0 · les écrans calculent comme le banc les rejoue`, () => {
+      it("Verwaltung (tableau + fiche) et Lohn : urlaubAnspruchAnzeige / urlaubRestAnzeige", () => {
+        const VB = lis("../components/VerwaltungBereich.jsx");
+        expect(VB).toContain("const anzJahr = urlaubKontoAnzeige(kRoh, now);");
+        expect(VB).toContain("const anspr = urlaubAnspruchAnzeige(k, std);");
+        expect(VB).toContain("urlaubRestAnzeige(k, now, std, belegt);   // R29A-9");
+        expect(VB).toContain("const anz = urlaubAnspruchAnzeige(k, std);");
+        expect(VB).toContain("anspruch: anspruchZumSpeichern(entwurf.anspruch, entwurf.std)");
+        const ROLES = lis("../../../lib/roles.js");
+        expect(ROLES).toMatch(/lohn:\[[^\n]*"urlaubverw"\]/);
+      });
+      it("app MA (Stunden.jsx) et ancien écran (App.jsx) : même composition", () => {
+        const ST = lis("../../maDesign2/stunden/Stunden.jsx");
+        expect(ST).toContain("const anz = urlaubAnspruchAnzeige(konto, std);");
+        expect(ST).toContain("const restA = urlaubRestAnzeige(konto, now, std, belegtU);");
+        expect(lis("../../maDesign2/mq.js")).toMatch(/stunden: true/);
+        const APP = lis("../../../legacy/App.jsx");
+        expect(APP).toContain("const anz=urlaubAnspruchAnzeige(konto,std);");
+        expect(APP).toContain("const restA=urlaubRestAnzeige(konto,now,std,belegtU);");
+      });
+    });
 
-  it("variante · abgelehnt → reste 24 partout", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    await entscheiden("eingereicht", "abgelehnt");
-    expect(await partout({ antraege: [antrag("abgelehnt")] })).toEqual(ueberall(24, 24));
-  });
+    // ============================================================
+    //  CAS EXACT DU PROPRIÉTAIRE
+    // ============================================================
+    describe(`[${MODUS}] banc congés · CAS EXACT · Verwaltung saisit 24, 2 jours demandés`, () => {
+      it("genehmigt → reste 22 partout (Verwaltung, Lohn, fiche MA, app MA)", async () => {
+        await formularSpeichern(24, VERWALTUNG);
+        expect(await partout()).toEqual(ueberall(24, 24));
+        await entscheiden("eingereicht", "genehmigt");
+        expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(24, 22));
+      });
 
-  it("variante · genehmigt puis storniert → reste 24 partout", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    await entscheiden("eingereicht", "genehmigt");
-    expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(24, 22));
-    await entscheiden("genehmigt", "storniert", VERWALTUNG, "MA-Test storniert");
-    expect(await partout({ antraege: [antrag("storniert")] })).toEqual(ueberall(24, 24));
-  });
+      it("Lohn · la carte de l'Antrag annonce 24 → 22 avant de décider", async () => {
+        await formularSpeichern(24, VERWALTUNG);
+        const k = await kontoLesen();
+        const v = urlaubGenehmigungVorschau({ antrag: antrag("eingereicht"), konto: k,
+          standard: urlaubsAnspruchStandard(MA), feiertage: feiertageZeitraum(SD, VON, BIS),
+          belegtDurch: belegtFuer(k, { antraege: [antrag("eingereicht")] }) });
+        expect({ vorher: v.vorher, tage: v.tage, nachher: v.nachher }).toEqual({ vorher: 24, tage: 2, nachher: 22 });
+      });
 
-  it("variante · la Verwaltung corrige à 26 après la demande genehmigt → reste 24 partout", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    await entscheiden("eingereicht", "genehmigt");
-    await formularSpeichern(26, VERWALTUNG);
-    expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(26, 24));
-  });
-});
+      it("variante · abgelehnt → reste 24 partout", async () => {
+        await formularSpeichern(24, VERWALTUNG);
+        await entscheiden("eingereicht", "abgelehnt");
+        expect(await partout({ antraege: [antrag("abgelehnt")] })).toEqual(ueberall(24, 24));
+      });
 
-// ============================================================
-//  RÈGLE ① — LE DROIT AFFICHÉ EST LE NOMBRE SAISI
-// ============================================================
-describe("banc congés · règle ① · le droit affiché = la saisie", () => {
-  it("Verwaltung saisit 24 pour un MA sans contrat réglé → 24 partout", async () => {
-    neuerMa({ vertrag: undefined });
-    await formularSpeichern(24, VERWALTUNG);
-    expect(await partout()).toEqual(ueberall(24, 24));
-  });
+      it("variante · genehmigt puis storniert → reste 24 partout", async () => {
+        await formularSpeichern(24, VERWALTUNG);
+        await entscheiden("eingereicht", "genehmigt");
+        expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(24, 22));
+        await entscheiden("genehmigt", "storniert", VERWALTUNG, "MA-Test storniert");
+        expect(await partout({ antraege: [antrag("storniert")] })).toEqual(ueberall(24, 24));
+      });
 
-  it("Verwaltung saisit 30 pour un Teilzeit (défaut 12) → 30 partout", async () => {
-    neuerMa({ vertrag: "teilzeit_80" });
-    await formularSpeichern(30, VERWALTUNG);
-    expect(await partout()).toEqual(ueberall(30, 30));
-  });
+      it("variante · la Verwaltung corrige à 26 après la demande genehmigt → reste 24 partout", async () => {
+        await formularSpeichern(24, VERWALTUNG);
+        await entscheiden("eingereicht", "genehmigt");
+        await formularSpeichern(26, VERWALTUNG);
+        expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(26, 24));
+      });
+    });
 
-  it("Lohnmanager saisit 26 dans le formulaire Urlaub → 26 partout", async () => {
-    await formularSpeichern(26, LOHN);
-    expect(await partout()).toEqual(ueberall(26, 26));
-  });
+    // ============================================================
+    //  RÈGLE ① — LE DROIT AFFICHÉ EST LE NOMBRE SAISI
+    // ============================================================
+    describe(`[${MODUS}] banc congés · règle ① · le droit affiché = la saisie`, () => {
+      it("Verwaltung saisit 24 pour un MA sans contrat réglé → 24 partout", async () => {
+        neuerMa({ vertrag: undefined });
+        await formularSpeichern(24, VERWALTUNG);
+        expect(await partout()).toEqual(ueberall(24, 24));
+      });
 
-  it("Lohnmanager saisit « Urlaub/J. » 26 dans la fiche (bueroPersonal) → 26 partout", async () => {
-    await ficheDurchLohn({ urlaubTage: "26" });
-    expect(await partout()).toEqual(ueberall(26, 26));
-  });
+      it("Verwaltung saisit 30 pour un Teilzeit (défaut 12) → 30 partout", async () => {
+        neuerMa({ vertrag: "teilzeit_80" });
+        await formularSpeichern(30, VERWALTUNG);
+        expect(await partout()).toEqual(ueberall(30, 30));
+      });
 
-  it("Eintritt en cours d'année (01.07) : saisi 24 → droit 24, aucun prorata", async () => {
-    neuerMa({ eintritt: "2026-07-01" });
-    await formularSpeichern(24, VERWALTUNG);
-    expect(await partout()).toEqual(ueberall(24, 24));
-    await entscheiden("eingereicht", "genehmigt");
-    expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(24, 22));
-  });
+      it("Lohnmanager saisit 26 dans le formulaire Urlaub → 26 partout", async () => {
+        await formularSpeichern(26, LOHN);
+        expect(await partout()).toEqual(ueberall(26, 26));
+      });
 
-  it("Austritt en cours d'année (15.12) : saisi 24 → droit 24, aucun prorata", async () => {
-    neuerMa({ eintritt: "2020-01-01", austritt: "2026-12-15" });
-    await formularSpeichern(24, VERWALTUNG);
-    expect(await partout()).toEqual(ueberall(24, 24));
-    await entscheiden("eingereicht", "genehmigt");
-    expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(24, 22));
-  });
+      it("Lohnmanager saisit « Urlaub/J. » 26 dans la fiche (bueroPersonal) → 26 partout", async () => {
+        await ficheDurchLohn({ urlaubTage: "26" });
+        expect(await partout()).toEqual(ueberall(26, 26));
+      });
 
-  it("Eintritt ET Austritt dans l'année, saisie par la fiche du Lohnmanager (Urlaub/J. 24) → 24, aucun prorata", async () => {
-    neuerMa({ vertrag: undefined, eintritt: "2026-04-01", austritt: "2026-12-15" });
-    await ficheDurchLohn({ urlaubTage: "24", eintritt: "2026-04-01", austritt: "2026-12-15" });
-    expect(await partout()).toEqual(ueberall(24, 24));
-  });
+      it("Eintritt en cours d'année (01.07) : saisi 24 → droit 24, aucun prorata", async () => {
+        neuerMa({ eintritt: "2026-07-01" });
+        await formularSpeichern(24, VERWALTUNG);
+        expect(await partout()).toEqual(ueberall(24, 24));
+        await entscheiden("eingereicht", "genehmigt");
+        expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(24, 22));
+      });
 
-  it("Verwaltung saisit 24 (Vollzeit), puis le contrat passe à Teilzeit → le droit saisi reste 24", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    expect(await partout()).toEqual(ueberall(24, 24));
-    ficheAendern({ vertrag: "teilzeit_80" });   // changement de contrat, personne ne retape le droit
-    expect(await partout()).toEqual(ueberall(24, 24));
-  });
+      it("Austritt en cours d'année (15.12) : saisi 24 → droit 24, aucun prorata", async () => {
+        neuerMa({ eintritt: "2020-01-01", austritt: "2026-12-15" });
+        await formularSpeichern(24, VERWALTUNG);
+        expect(await partout()).toEqual(ueberall(24, 24));
+        await entscheiden("eingereicht", "genehmigt");
+        expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(24, 22));
+      });
 
-  it("rien saisi, Eintritt au 01.07 : le défaut du contrat n'est pas proratisé (Vollzeit 24)", async () => {
-    neuerMa({ eintritt: "2026-07-01" });
-    expect(await partout()).toEqual(ueberall(24, 24));
-  });
+      it("Eintritt ET Austritt dans l'année, saisie par la fiche du Lohnmanager (Urlaub/J. 24) → 24, aucun prorata", async () => {
+        neuerMa({ vertrag: undefined, eintritt: "2026-04-01", austritt: "2026-12-15" });
+        await ficheDurchLohn({ urlaubTage: "24", eintritt: "2026-04-01", austritt: "2026-12-15" });
+        expect(await partout()).toEqual(ueberall(24, 24));
+      });
 
-  it("une absence « Unbezahlt frei » ne réduit ni le droit ni le reste sur les quatre écrans", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    const u = { id: "U-TEST-UNB", typ: "urlaub", art: "Unbezahlt frei", name: MA.name, maId: MA.id,
-      von: "2026-11-16", bis: "2026-11-20", status: "eingereicht" };
-    setVerlaufAkteur(VERWALTUNG);
-    await abwesenheitWirkung({ vorher: u, nachher: { ...u, status: "genehmigt" }, data: DATA, akteur: VERWALTUNG.name });
-    expect(await partout({ antraege: [{ ...u, status: "genehmigt" }] })).toEqual(ueberall(24, 24));
-  });
-});
+      it(MODUS === "AUS"
+        ? "AUS : comportement prod (faute connue) — Verwaltung saisit 24 (Vollzeit), le contrat passe à Teilzeit → le droit tombe à 12"
+        : "EIN : Verwaltung saisit 24 (Vollzeit), puis le contrat passe à Teilzeit → le droit saisi reste 24", async () => {
+        expect(urlaubSaisieFestAn()).toBe(MODUS === "EIN");
+        await formularSpeichern(24, VERWALTUNG);
+        expect(await partout()).toEqual(ueberall(24, 24));
+        ficheAendern({ vertrag: "teilzeit_80" });   // changement de contrat, personne ne retape le droit
+        expect(await partout()).toEqual(MODUS === "AUS" ? ueberall(12, 12) : ueberall(24, 24));
+      });
 
-// ============================================================
-//  RÈGLE ② — LE RESTE = DROIT − JOURS GENEHMIGT
-// ============================================================
-describe("banc congés · règle ② · reste = droit − jours genehmigt", () => {
-  it("une demande seulement eingereicht ne compte pas → 24", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    expect(await partout({ antraege: [antrag("eingereicht")] })).toEqual(ueberall(24, 24));
-  });
+      it("rien saisi, Eintritt au 01.07 : le défaut du contrat n'est pas proratisé (Vollzeit 24)", async () => {
+        neuerMa({ eintritt: "2026-07-01" });
+        expect(await partout()).toEqual(ueberall(24, 24));
+      });
 
-  it("le Lohnmanager accorde la demande → 22 partout", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    await entscheiden("eingereicht", "genehmigt", LOHN);
-    expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(24, 22));
-  });
+      it("une absence « Unbezahlt frei » ne réduit ni le droit ni le reste sur les quatre écrans", async () => {
+        await formularSpeichern(24, VERWALTUNG);
+        const u = { id: "U-TEST-UNB", typ: "urlaub", art: "Unbezahlt frei", name: MA.name, maId: MA.id,
+          von: "2026-11-16", bis: "2026-11-20", status: "eingereicht" };
+        setVerlaufAkteur(VERWALTUNG);
+        await abwesenheitWirkung({ vorher: u, nachher: { ...u, status: "genehmigt" }, data: DATA, akteur: VERWALTUNG.name });
+        expect(await partout({ antraege: [{ ...u, status: "genehmigt" }] })).toEqual(ueberall(24, 24));
+      });
+    });
 
-  it("le Lohnmanager storniert la demande accordée → 24 partout", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    await entscheiden("eingereicht", "genehmigt", LOHN);
-    await entscheiden("genehmigt", "storniert", LOHN, "MA-Test storniert");
-    expect(await partout({ antraege: [antrag("storniert")] })).toEqual(ueberall(24, 24));
-  });
+    // ============================================================
+    //  RÈGLE ② — LE RESTE = DROIT − JOURS GENEHMIGT
+    // ============================================================
+    describe(`[${MODUS}] banc congés · règle ② · reste = droit − jours genehmigt`, () => {
+      it("une demande seulement eingereicht ne compte pas → 24", async () => {
+        await formularSpeichern(24, VERWALTUNG);
+        expect(await partout({ antraege: [antrag("eingereicht")] })).toEqual(ueberall(24, 24));
+      });
 
-  it("demi-journée : la demande d'Urlaub n'a AUCUN champ demi-journée (l'app ne la connaît pas côté Antrag)", () => {
-    // La recherche « halb » dans les portes de l'Antrag et du compte : rien.
-    for (const f of ["../../abwesenheit/wirkung.js", "../../abwesenheit/urlaubGenehmigung.js",
-      "../../antraege/logic.js"]) expect(lis(f)).not.toMatch(/\bhalb/i);
-    // urlaubVerbuchen (repository.js:2190) compte des jours ouvrés ENTIERS.
-    expect(lis("../repository.js")).toMatch(/async urlaubVerbuchen\(\{ maId, antragId, von, bis, akteur, art = null, feiertage = \[\]/);   // fix congés : la porte prend aussi `halb` (Büro-Kalender) — l'Antrag, lui, n'en a toujours pas
-  });
+      it("le Lohnmanager accorde la demande → 22 partout", async () => {
+        await formularSpeichern(24, VERWALTUNG);
+        await entscheiden("eingereicht", "genehmigt", LOHN);
+        expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(24, 22));
+      });
 
-  it("demi-journée : le Büro-Kalender du Lohn connaît « Urlaub ½ » → le reste doit perdre 0,5 (24 → 23,5)", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    // Le Lohnmanager clique « Urlaub », demi-journée, le 25.11 (lohn/bueroKalender.js:253).
-    let kal = kalenderVorschlag({ ma: MA, konfigMa: { modus: "stunden", stundenTag: 8 }, monat: "2026-11", sd: SD });
-    kal = ausnahmeSetzen(kal, "2026-11-25", "urlaub", { halb: true });
-    expect(kal.tage.find((t) => t.datum === "2026-11-25")).toMatchObject({ art: "urlaub", halb: true, stunden: 4 });
-    await kalenderUebernehmen(kal);
-    const buero = (await bueroRepository.liste()).map((e) => ({ ...e, geprueft: true }));
-    expect(await partout({ buero })).toEqual(ueberall(24, 23.5));
-  });
-});
+      it("le Lohnmanager storniert la demande accordée → 24 partout", async () => {
+        await formularSpeichern(24, VERWALTUNG);
+        await entscheiden("eingereicht", "genehmigt", LOHN);
+        await entscheiden("genehmigt", "storniert", LOHN, "MA-Test storniert");
+        expect(await partout({ antraege: [antrag("storniert")] })).toEqual(ueberall(24, 24));
+      });
 
-// ============================================================
-//  RÈGLE ③ — UNE CORRECTION CHANGE LE RESTE TOUT DE SUITE
-// ============================================================
-describe("banc congés · règle ③ · la correction se voit tout de suite", () => {
-  it("Verwaltung : 24 → 26 après 2 jours genehmigt → 24 partout", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    await entscheiden("eingereicht", "genehmigt");
-    await formularSpeichern(26, VERWALTUNG);
-    expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(26, 24));
-  });
+      it("demi-journée : la demande d'Urlaub n'a AUCUN champ demi-journée (l'app ne la connaît pas côté Antrag)", () => {
+        // La recherche « halb » dans les portes de l'Antrag et du compte : rien.
+        for (const f of ["../../abwesenheit/wirkung.js", "../../abwesenheit/urlaubGenehmigung.js",
+          "../../antraege/logic.js"]) expect(lis(f)).not.toMatch(/\bhalb/i);
+        // urlaubVerbuchen (repository.js:2190) compte des jours ouvrés ENTIERS.
+        expect(lis("../repository.js")).toMatch(/async urlaubVerbuchen\(\{ maId, antragId, von, bis, akteur, art = null, feiertage = \[\]/);   // fix congés : la porte prend aussi `halb` (Büro-Kalender) — l'Antrag, lui, n'en a toujours pas
+      });
 
-  it("Lohnmanager (formulaire Urlaub) : 24 → 26 après 2 jours genehmigt → 24 partout", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    await entscheiden("eingereicht", "genehmigt");
-    await formularSpeichern(26, LOHN);
-    expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(26, 24));
-  });
+      it(MODUS === "AUS"
+        ? "AUS : comportement prod (faute connue) — demi-journée « Urlaub ½ » du Büro-Kalender : le reste ne bouge pas (24)"
+        : "EIN : demi-journée : le Büro-Kalender du Lohn connaît « Urlaub ½ » → le reste doit perdre 0,5 (24 → 23,5)", async () => {
+        expect(urlaubSaisieFestAn()).toBe(MODUS === "EIN");
+        await formularSpeichern(24, VERWALTUNG);
+        // Le Lohnmanager clique « Urlaub », demi-journée, le 25.11 (lohn/bueroKalender.js:253).
+        let kal = kalenderVorschlag({ ma: MA, konfigMa: { modus: "stunden", stundenTag: 8 }, monat: "2026-11", sd: SD });
+        kal = ausnahmeSetzen(kal, "2026-11-25", "urlaub", { halb: true });
+        expect(kal.tage.find((t) => t.datum === "2026-11-25")).toMatchObject({ art: "urlaub", halb: true, stunden: 4 });
+        await kalenderUebernehmen(kal);
+        const buero = (await bueroRepository.liste()).map((e) => ({ ...e, geprueft: true }));
+        expect(await partout({ buero })).toEqual(MODUS === "AUS" ? ueberall(24, 24) : ueberall(24, 23.5));
+      });
+    });
 
-  it("Verwaltung corrige vers le bas : 24 → 20 après 2 jours genehmigt → 18 partout", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    await entscheiden("eingereicht", "genehmigt");
-    await formularSpeichern(20, VERWALTUNG);
-    expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(20, 18));
-  });
+    // ============================================================
+    //  RÈGLE ③ — UNE CORRECTION CHANGE LE RESTE TOUT DE SUITE
+    // ============================================================
+    describe(`[${MODUS}] banc congés · règle ③ · la correction se voit tout de suite`, () => {
+      it("Verwaltung : 24 → 26 après 2 jours genehmigt → 24 partout", async () => {
+        await formularSpeichern(24, VERWALTUNG);
+        await entscheiden("eingereicht", "genehmigt");
+        await formularSpeichern(26, VERWALTUNG);
+        expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(26, 24));
+      });
 
-  it("Lohnmanager (fiche « Urlaub/J. ») corrige 24 → 26 après la demande, MA Vollzeit → 24 partout", async () => {
-    await formularSpeichern(24, VERWALTUNG);
-    await entscheiden("eingereicht", "genehmigt");
-    await ficheDurchLohn({ urlaubTage: "26" });
-    expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(26, 24));
-  });
+      it("Lohnmanager (formulaire Urlaub) : 24 → 26 après 2 jours genehmigt → 24 partout", async () => {
+        await formularSpeichern(24, VERWALTUNG);
+        await entscheiden("eingereicht", "genehmigt");
+        await formularSpeichern(26, LOHN);
+        expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(26, 24));
+      });
 
-  it("Lohnmanager (fiche « Urlaub/J. ») corrige 24 → 26 après la demande, MA Teilzeit → 24 partout", async () => {
-    neuerMa({ vertrag: "teilzeit_80" });
-    await formularSpeichern(24, VERWALTUNG);
-    await entscheiden("eingereicht", "genehmigt");
-    await ficheDurchLohn({ urlaubTage: "26" });
-    expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(26, 24));
-  });
+      it("Verwaltung corrige vers le bas : 24 → 20 après 2 jours genehmigt → 18 partout", async () => {
+        await formularSpeichern(24, VERWALTUNG);
+        await entscheiden("eingereicht", "genehmigt");
+        await formularSpeichern(20, VERWALTUNG);
+        expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(20, 18));
+      });
 
-  it("Verwaltung corrige APRÈS la fiche du Lohnmanager (26 → 24) → 22 partout", async () => {
-    await ficheDurchLohn({ urlaubTage: "26" });
-    await entscheiden("eingereicht", "genehmigt");
-    await formularSpeichern(24, VERWALTUNG);
-    expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(24, 22));
+      it("Lohnmanager (fiche « Urlaub/J. ») corrige 24 → 26 après la demande, MA Vollzeit → 24 partout", async () => {
+        await formularSpeichern(24, VERWALTUNG);
+        await entscheiden("eingereicht", "genehmigt");
+        await ficheDurchLohn({ urlaubTage: "26" });
+        expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(26, 24));
+      });
+
+      it(MODUS === "AUS"
+        ? "AUS : comportement prod (faute connue) — Lohnmanager (fiche « Urlaub/J. ») corrige 24 → 26 après la demande, MA Teilzeit → droit 24, reste 22 inchangés"
+        : "EIN : Lohnmanager (fiche « Urlaub/J. ») corrige 24 → 26 après la demande, MA Teilzeit → 24 partout", async () => {
+        expect(urlaubSaisieFestAn()).toBe(MODUS === "EIN");
+        neuerMa({ vertrag: "teilzeit_80" });
+        await formularSpeichern(24, VERWALTUNG);
+        await entscheiden("eingereicht", "genehmigt");
+        await ficheDurchLohn({ urlaubTage: "26" });
+        expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(MODUS === "AUS" ? ueberall(24, 22) : ueberall(26, 24));
+      });
+
+      it("Verwaltung corrige APRÈS la fiche du Lohnmanager (26 → 24) → 22 partout", async () => {
+        await ficheDurchLohn({ urlaubTage: "26" });
+        await entscheiden("eingereicht", "genehmigt");
+        await formularSpeichern(24, VERWALTUNG);
+        expect(await partout({ antraege: [antrag("genehmigt")] })).toEqual(ueberall(24, 22));
+      });
+    });
   });
-});
+}

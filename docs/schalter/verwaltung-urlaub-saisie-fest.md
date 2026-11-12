@@ -1,8 +1,8 @@
 # Urlaub: der Anspruch ist die Eingabe (`verwaltung:urlaub_saisie_fest`)
 
-Stand: Fix Urlaub 11.11.2026, Zweig `m2/fix-conges-1111` (Zug 34). Client `src/modules/verwaltung/urlaubSaisieFest.js` (Schalter, Fiche → Konto), `src/modules/verwaltung/urlaubHalbtag.js` (rein), `src/modules/lohn/bueroUrlaubHalbtag.js` (Büro-Kalender). Bänke: `src/modules/verwaltung/__tests__/banc-conges-1111-anspruch-und-rest.test.js` (28 Fälle, beide Modi), `src/modules/verwaltung/__tests__/fix-conges-1111-saisie-fest.test.js`. Keine Migration, kein SQL außer dem Schalter.
+Stand: Fix Urlaub 11.11.2026, Zweig `m2/fix-conges-1111` (Zug 34). Client `src/modules/verwaltung/urlaubSaisieFest.js` (Schalter, Fiche → Konto), `src/modules/verwaltung/urlaubHalbtag.js` (rein), `src/modules/lohn/bueroUrlaubHalbtag.js` (Büro-Kalender). Bänke: `src/modules/verwaltung/__tests__/banc-conges-1111-anspruch-und-rest.test.js` (28 Fälle, je Modus ein Block), `src/modules/verwaltung/__tests__/fix-conges-1111-saisie-fest.test.js`. Keine Migration, kein SQL außer dem Schalter.
 
-Regel des Inhabers: **der Anspruch ist die eingegebene Zahl; der Rest sinkt mit den genehmigten Tagen und mit den Korrekturen.** Standard ist AUS. AUS heißt: Verhalten wie heute, byte-gleich (Bank: 25 grün, 3 rot — die drei Fehler unten).
+Regel des Inhabers: **der Anspruch ist die eingegebene Zahl; der Rest sinkt mit den genehmigten Tagen und mit den Korrekturen.** Standard ist AUS. AUS heißt: Verhalten wie heute, byte-gleich (Bank, Block [AUS]: die drei Fehler unten als « comportement prod (faute connue) »).
 
 ## Der Schalter
 
@@ -42,7 +42,8 @@ Rückweg-Hinweis: nach AUS bleiben die bei EIN geschriebenen Werte stehen (Zahl 
 ## Bank
 
 ```
-npx vitest run src/modules/verwaltung/__tests__/banc-conges-1111-anspruch-und-rest.test.js                                # AUS : 25 grün, 3 rot (die Prod)
-BANC_URLAUB_SAISIE_FEST=ein npx vitest run src/modules/verwaltung/__tests__/banc-conges-1111-anspruch-und-rest.test.js    # EIN : 28/28
-npx vitest run src/modules/verwaltung/__tests__/fix-conges-1111-saisie-fest.test.js                                       # 9/9
+npx vitest run src/modules/verwaltung/__tests__/banc-conges-1111-anspruch-und-rest.test.js   # 58/58 : Block [AUS] (29) + Block [EIN] (29)
+npx vitest run src/modules/verwaltung/__tests__/fix-conges-1111-saisie-fest.test.js          # 9/9
 ```
+
+Jeder Block setzt den echten Schalter (`_readFromFuerBank`) und prüft, dass er so gelesen wird. Die drei Fehler der Prod stehen im Block [AUS] als « AUS : comportement prod (faute connue) » (12 · 24 · 22), im Block [EIN] als Regel (24 · 23,5 · 24).
