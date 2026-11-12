@@ -19,7 +19,7 @@ Banc : boot-bank (`git show origin/m3/perf-mesure-1111:scripts/r33/boot-bank/ban
 2. `assistent/components/AssistentFrageSpaet.jsx` (nouveau) : même DOM que AssistentFrage au repos ; vrai composant au survol/focus/premier geste ; texte, focus, « Entrée » et micro rejoués. Aucun changement visible → pas d'interrupteur.
    Banc `src/modules/assistent/__tests__/perf-plan-1111-assistent-spaet.test.jsx` : DOM identique (2 cas), pas d'import statique — VERT.
    Vérifié au navigateur (boot-bank Dispo) : chunk AssistentFrage absent à l'ouverture, chargé au focus ; focus dans le vrai champ ; « Wer kann morgen » + Entrée → réponse dans le fil.
-3. Bancs ROUGES des deux FAUTES (verts avec le patch) : `src/__tests__/perf-plan-1111/*.rouge.test.js`.
+3. Banc de la FAUTE perf-plan-1 : `src/__tests__/perf-plan-1111/assistent-wochenplan-spaet.test.js` (vert avec le patch App.jsx). Le banc de perf-plan-2 (`verlauf-seite-domaene-aus-ganzer-lesung`) est sorti de ce wagon le 12.11 et remis à A.chef-lib, porteur de src/lib/verlaufTabelle.js.
 
 ## Chiffres (même machine, même scénario ; temps = médiane de 3)
 | arbre | clic→dernier octet ms | requêtes | doublons | chunks à l'ouverture | nœuds |
