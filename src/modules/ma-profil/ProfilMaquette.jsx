@@ -133,7 +133,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const qLaeuft = useRef(false);   // 006-F5 : verrou de « Speichern » (Nachweis)
   const fp = useFuhrpark();
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
-  const ukFall = ukProblemFallAn();   // M1.ba-01 12.11 : le signalement est un cas — le MA revoit les siens (interrupteur unterkunft:probleme_fall)
+  const ukFall = ukProblemFallAn();   // M1.ba-01 12.11 : le signalement est un cas — le MA revoit les siens (interrupteur unterkunft:meldung_status)
   const ukPQ = useQuery({ queryKey: UK_PROBLEM_QK, queryFn: () => ukProblemeListe(), enabled: ukFall });
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
 
@@ -697,9 +697,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
               : !meine.length ? <div className="mx-none">{tt("Noch keine Meldung.")}</div>
               : meine.map((p) => (
                 <div key={p.id} className="mx-row" data-anker="ma-unterkunft-meldung" data-status={p.status}>
-                  <span className={"wchip " + (p.status === "erledigt" ? "green" : "red")}>{p.status === "erledigt" ? "✓ " + tt("Erledigt") : tt("Offen")}</span>
+                  <span className={"wchip " + (p.status === "erledigt" ? "green" : p.status === "in_bearbeitung" ? "amber" : "red")}>{p.status === "erledigt" ? "✓ " + tt("Erledigt") : p.status === "in_bearbeitung" ? tt("In Bearbeitung") : tt("Offen")}</span>
                   <span className="grow">{(() => { const t = String(p.text || ""); return nm && t.startsWith(nm + ":") ? t.slice(nm.length + 1).trim() : t; })()}{p.haus ? ` · ${p.haus}` : ""}
-                    {p.antwort ? <span className="mx-sub">↳ {p.antwort}</span> : null}</span>
+                    {p.antwort ? <span className="mx-sub">↳ {p.antwort}</span> : p.kommentar ? <span className="mx-sub">↳ {p.kommentar}</span> : null}</span>
                 </div>))}
           </div>); })()}
       </div>

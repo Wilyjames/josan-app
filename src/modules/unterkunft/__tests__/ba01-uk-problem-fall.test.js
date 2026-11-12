@@ -1,7 +1,7 @@
 // ============================================================
 //  M1.ba-01 · 12.11.2026 — UNTERKUNFT « Problem melden » DEVIENT UN CAS (FAUTE ba-05 …062958Z-3ahu).
 //  Rouge avant : unterkunftProblemMelden n'écrivait qu'un Verlauf et trois cloches — aucun cas stocké,
-//  rien à clore, rien que le MA revoie. Vert après, SOUS l'interrupteur read_from["unterkunft:probleme_fall"] = "an" ;
+//  rien à clore, rien que le MA revoie. Vert après, SOUS l'interrupteur read_from["unterkunft:meldung_status"] = "an" ;
 //  éteint : exactement le geste d'aujourd'hui (pas de magasin, `true`).
 //  DONNÉES INVENTÉES.
 // ============================================================
@@ -20,7 +20,7 @@ beforeEach(async () => {
   setDemo(true); setGlobalDemo(false);
   Object.keys(MEM).forEach((k) => delete MEM[k]);
   _resetDemo();
-  SCHALTER = { "unterkunft:probleme_fall": "an" };
+  SCHALTER = { "unterkunft:meldung_status": "an" };
   await sSet("app:stammdaten", { mitarbeiter: [{ id: "m-1", name: "Anna Muster" }, { id: "m-2", name: "Bert Beispiel" }] });
 });
 const haus = () => repo.unterkunftRepository.anlegen({ name: "Haus Linde", plaetze: 4, kostenMonat: 900 }, "Verwaltung");
@@ -67,6 +67,27 @@ describe("Unterkunft-Problem · le signalement est un cas", () => {
     const n = (await verlaufListe()).filter((e) => e.aktion === "problem_erledigt").length;
     await repo.unterkunftProblemErledigen(p.id, { antwort: "noch mal", akteur: "Uta Unterkunft" });
     expect((await verlaufListe()).filter((e) => e.aktion === "problem_erledigt").length).toBe(n);
+  });
+
+  it("T03 · cycle complet : offen → in Bearbeitung (commentaire) → erledigt ; une cloche au MA à chaque changement", async () => {
+    const u = await haus();
+    const p = await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster");
+    expect(p.status).toBe("offen");
+    const b = await repo.unterkunftProblemUebernehmen(p.id, { kommentar: "Wir rufen den Vermieter an", akteur: "Uta Unterkunft", drole: "unterkunft" });
+    expect(b).toMatchObject({ status: "in_bearbeitung", kommentar: "Wir rufen den Vermieter an", inBearbeitungVon: "Uta Unterkunft" });
+    let ma = await notificationsRepository.list({ art: "ma", id: "m-1" });
+    expect(ma.some((n) => n.id === `uk-problem-status:${p.id}:in_bearbeitung`)).toBe(true);
+    // encore à traiter : les trois cloches du signalement restent, un second signalement identique ne s'empile pas
+    for (const d of repo.UNTERKUNFT_PROBLEM_EMPFAENGER)
+      expect((await glocken(d)).some((n) => n.id === `uk-problem:${p.id}:${d}`), d).toBe(true);
+    expect((await repo.unterkunftProblemMelden({ unterkunftId: u.id, text: "Anna Muster: Heizung aus", maId: "m-1" }, "Anna Muster")).id).toBe(p.id);
+    await repo.unterkunftProblemErledigen(p.id, { antwort: "Heizung läuft wieder", akteur: "Uta Unterkunft", drole: "unterkunft" });
+    ma = await notificationsRepository.list({ art: "ma", id: "m-1" });
+    expect(ma.some((n) => n.id === `uk-problem-antwort:${p.id}`)).toBe(true);
+    const v = (await verlaufListe()).map((e) => e.aktion);
+    expect(v).toEqual(expect.arrayContaining(["problem_gemeldet", "problem_in_bearbeitung", "problem_erledigt"]));
+    await expect(repo.unterkunftProblemUebernehmen(p.id, { akteur: "Uta Unterkunft" })).rejects.toThrow(/schon erledigt/);
+    expect(repo.ukMeineMeldungen((await sGet(KEY, {})).probleme, { maId: "m-1" })[0]).toMatchObject({ status: "erledigt", kommentar: "Wir rufen den Vermieter an", antwort: "Heizung läuft wieder" });
   });
 
   it("erledigen refuse un profil sans droit d'écriture Unterkunft (kraftstoff)", async () => {

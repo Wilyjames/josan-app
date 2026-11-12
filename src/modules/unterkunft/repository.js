@@ -2460,7 +2460,7 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
   let p = null;
   if (fall) {
     const alt = await ukProblemeListe();
-    const schon = alt.find((x) => x.status === "offen" && (x.unterkunftId || null) === (unterkunftId || null) && x.text === clean(text));
+    const schon = alt.find((x) => x.status !== "erledigt" && (x.unterkunftId || null) === (unterkunftId || null) && x.text === clean(text));
     if (schon) return schon;   // le même cas OUVERT ne s'empile pas
     p = { id: rid(), unterkunftId: unterkunftId || null, haus: u ? u.name : null, text: clean(text), fotoId: fotoId || null,
       status: "offen", von: akteur || null, maId: (maId != null && maId !== "") ? String(maId) : await ukMaIdVonName(akteur), ts: new Date().toISOString() };
@@ -2479,7 +2479,7 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
 // ------------------------------------------------------------
 //  M1.ba-01 · 12.11.2026 — LE CAS « Unterkunft-Problem » (FAUTE ba-05 …062958Z-3ahu), sur le modèle
 //  de la Fahrgemeinschaft (fahrgemeinschaft/repository.js _probleme). Interrupteur :
-//  read_from["unterkunft:probleme_fall"] = "an" ; absent = ÉTEINT, l'écran et la porte d'aujourd'hui.
+//  read_from["unterkunft:meldung_status"] = "an" ; absent = ÉTEINT, l'écran et la porte d'aujourd'hui.
 //  Serveur : migration 20261112071200 (le MA ajoute SES signalements, ne lit que les siens ;
 //  les profils du domaine Unterkunft lisent et ferment tout).
 // ------------------------------------------------------------
@@ -2488,6 +2488,26 @@ import { UK_PROBLEM_KEY, UK_PROBLEM_QK, ukProblemFallAn, ukProblemGlockenId, ukP
 async function ukMaIdVonName(name) {
   try { const sd = await sGet("app:stammdaten", {}); const m = ((sd && sd.mitarbeiter) || []).find((x) => gleicherName(x.name, name));
     return m && m.id != null ? String(m.id) : null; } catch { return null; }
+}
+export const UK_PROBLEM_STATUS = Object.freeze(["offen", "in_bearbeitung", "erledigt"]);   // T03 : offen → in Bearbeitung → erledigt
+/** T03 · le bureau PREND un cas : statut « in_bearbeitung », commentaire facultatif (le MA le lit), Verlauf,
+ *  cloche au MA. Les trois cloches du signalement restent (le cas n'est pas réglé). Idempotent sans nouveau commentaire. */
+export async function unterkunftProblemUebernehmen(id, { kommentar, akteur, drole, schreibRechte } = {}) {
+  if (drole && !darfSchreiben("unterkunft", drole, schreibRechte)) throw new Error("Keine Berechtigung für Unterkunft.");
+  const alt = await ukProblemeListe();
+  const p = alt.find((x) => x.id === id);
+  if (!p) throw new Error("Problem nicht gefunden.");
+  if (p.status === "erledigt") throw new Error("Problem ist schon erledigt.");
+  const k = clean(kommentar);
+  if (p.status === "in_bearbeitung" && (!k || k === p.kommentar)) return p;
+  const neu = { ...p, status: "in_bearbeitung", ...(k ? { kommentar: k } : {}), inBearbeitungAm: new Date().toISOString(), inBearbeitungVon: akteur || null };
+  await sSet(UK_PROBLEM_KEY, { probleme: alt.map((x) => (x.id === id ? neu : x)) });
+  await logEreignis({ domaene: "unterkunft", aktion: "problem_in_bearbeitung", akteur, grund: k || null, ref: id,
+    details: { haus: p.haus || null, text: p.text } });
+  if (p.maId) await melde({ id: `uk-problem-status:${id}:in_bearbeitung`, an: "ma:" + p.maId, typ: "unterkunft_problem_status", prioritaet: "info",
+    titel: `Unterkunft-Problem in Bearbeitung${p.haus ? ": " + p.haus : ""}`, text: k || "Das Büro kümmert sich darum.", ziel: { view: "profil" } });
+  queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK });
+  return neu;
 }
 /** Le bureau clôt un cas : réponse OBLIGATOIRE (elle part au MA), Verlauf, cloche au MA, les trois cloches du signalement retirées.
  *  Idempotent : un cas déjà « erledigt » ne se clôt pas deux fois. */

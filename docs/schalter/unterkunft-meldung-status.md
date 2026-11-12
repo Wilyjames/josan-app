@@ -1,8 +1,8 @@
-# Interrupteur `unterkunft:probleme_fall` — Unterkunft : le signalement du MA devient un cas
+# Interrupteur `unterkunft:meldung_status` (T03) — Unterkunft : le signalement du MA devient un cas
 
 M1.ba-01, 12.11.2026, sur la FAUTE de M1.ba-05 (…062958Z-3ahu) et l'ordre de M1. Branche `m1/ba-01-unterkunft-probleme-1112`.
 
-- **Allumer** : `read_from["unterkunft:probleme_fall"] = "an"` dans `app_config`. Le cache client se relit toutes les 5 minutes, sans redéploiement.
+- **Allumer** : `read_from["unterkunft:meldung_status"] = "an"` dans `app_config`. Le cache client se relit toutes les 5 minutes, sans redéploiement.
 - **Éteint** (absent, ou toute autre valeur) : l'écran et la porte d'aujourd'hui, à l'identique.
   - « Melden » écrit le Verlauf et trois cloches, et rien d'autre.
   - Pas de section « Gemeldete Probleme » au bureau, pas de « Meine Meldungen » ni de photo chez le MA.
@@ -11,9 +11,10 @@ M1.ba-01, 12.11.2026, sur la FAUTE de M1.ba-05 (…062958Z-3ahu) et l'ordre de M
 - **MA** (MEINE UNTERKUNFT) :
   - « Melden » écrit un CAS dans `state:unterkunft_probleme` : maison, texte, photo facultative, statut `offen`, `maId`.
   - Les trois cloches (unterkunft, verwaltung, einsatzleiter) portent l'id du cas.
-  - Sous le bouton, « Meine Meldungen » : statut et réponse.
+  - Sous le bouton, « Meine Meldungen » : statut (offen / in Bearbeitung / erledigt), commentaire et réponse.
 - **Bureau** (UnterkunftBereich, en tête) : « Gemeldete Probleme ».
-  - Les cas ouverts, avec « ✓ Erledigt » ; la réponse est obligatoire.
+  - Les cas à traiter (offen et in Bearbeitung) : « ▶ Übernehmen » sur un cas offen (commentaire facultatif → statut `in_bearbeitung`, Verlauf `problem_in_bearbeitung`, cloche au MA) ; « ✓ Erledigt » sur les deux, réponse obligatoire.
+  - Cycle T03 : offen → in_bearbeitung → erledigt. Un signalement identique tant que le cas n'est pas erledigt ne s'empile pas.
   - Les cas clos, avec leur réponse, et « alle erledigten Fälle zeigen ».
   - Le geste « Erledigt » écrit le Verlauf `problem_erledigt`, envoie une cloche au MA (`ma:<maId>`) et retire les trois cloches du signalement.
 

@@ -24,7 +24,7 @@
 --  ⑧ la ligne vide { "probleme": [] } si elle manque (le premier signalement d'un MA
 --    s'ajoute à une ligne existante, comme pour la Fahrgemeinschaft).
 -- AUS : rien à éteindre côté serveur — sans l'interrupteur client
---   read_from["unterkunft:probleme_fall"] = "an", l'app n'écrit pas cette clé.
+--   read_from["unterkunft:meldung_status"] = "an", l'app n'écrit pas cette clé.
 -- ROLLBACK (sans perte) :
 --   delete from public.app_state_eigen_spec where grundschluessel = 'state:unterkunft_probleme';
 --   delete from public.app_state_ma_leseliste where muster = 'state:unterkunft_probleme';

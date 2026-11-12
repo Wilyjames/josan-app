@@ -308,7 +308,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           <div className="skel skel-z kurz" />
         </div>}
 
-      {ukProblemFallAn() && <UkProbleme toast={toast} akteur={akteur} drole={drole} />}{/* M1.ba-01 12.11 : signalements MA (interrupteur unterkunft:probleme_fall) */}{alleGeladen && seg === "entscheidung" &&
+      {ukProblemFallAn() && <UkProbleme toast={toast} akteur={akteur} drole={drole} />}{/* M1.ba-01 12.11 : signalements MA (interrupteur unterkunft:meldung_status) */}{alleGeladen && seg === "entscheidung" &&
         <UnterkunftEntscheidung faelle={mitElBerechtigung(faelleMitVerbund, { marken: qEl.isSuccess ? qEl.data : null, dossiers: qEnt.isSuccess ? qEnt.data : null })} unterkuenfte={unterkuenfte}
           messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
           mitarbeiterNamen={baustellenPersonal(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}

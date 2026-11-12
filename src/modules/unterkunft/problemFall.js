@@ -5,7 +5,7 @@ import { gleicherName } from "../../lib/format.js";
 import { schalterAn } from "../../data/backendFlag.js";
 
 export const UK_PROBLEM_KEY = "state:unterkunft_probleme";
-export const UK_PROBLEM_SCHALTER = "unterkunft:probleme_fall";
+export const UK_PROBLEM_SCHALTER = "unterkunft:meldung_status";
 export const UK_PROBLEM_QK = ["unterkunft", "probleme"];
 export const ukProblemFallAn = () => { try { return schalterAn(UK_PROBLEM_SCHALTER); } catch { return false; } };
 export const ukProblemGlockenId = (id, drole) => `uk-problem:${id}:${drole}`;

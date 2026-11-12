@@ -2,7 +2,7 @@
 //  M1.ba-01 · 12.11.2026 — « GEMELDETE PROBLEME » (FAUTE ba-05 …062958Z-3ahu), au bureau Unterkunft.
 //  Ce que le MA signale depuis MEINE UNTERKUNFT devient un CAS : ouvert jusqu'à ce qu'un humain
 //  réponde ; la réponse part au MA (« meine Meldungen ») et au Verlauf. Modèle : FgProbleme.jsx.
-//  Sous l'interrupteur read_from["unterkunft:probleme_fall"] = "an" (le parent ne monte pas ce bloc sinon).
+//  Sous l'interrupteur read_from["unterkunft:meldung_status"] = "an" (le parent ne monte pas ce bloc sinon).
 // ============================================================
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
-import { ukProblemeListe, unterkunftProblemErledigen, UK_PROBLEM_QK } from "../repository.js";
+import { ukProblemeListe, unterkunftProblemErledigen, unterkunftProblemUebernehmen, UK_PROBLEM_QK } from "../repository.js";
 
 const tagDe = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
 
@@ -19,7 +19,7 @@ export default function UkProbleme({ toast, akteur, drole = "verwaltung", schrei
   const probleme = vorgegeben || (q.isSuccess && Array.isArray(q.data) ? q.data : []);
   const [alleZeigen, setAlleZeigen] = useState(false);
   const darf = darfSchreiben("unterkunft", drole, schreibRechte);
-  const offen = probleme.filter((p) => p && p.status === "offen");
+  const offen = probleme.filter((p) => p && p.status !== "erledigt");   // T03 : offen ET in Bearbeitung restent à traiter
   const erledigt = probleme.filter((p) => p && p.status === "erledigt").slice().reverse();
 
   const erledigen = async (p) => {
@@ -29,6 +29,16 @@ export default function UkProbleme({ toast, akteur, drole = "verwaltung", schrei
     try {
       await unterkunftProblemErledigen(p.id, { antwort: a.text, akteur, drole, schreibRechte });
       toast && toast(tt("Erledigt ✓ — der Mitarbeiter ist benachrichtigt"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+
+  const uebernehmen = async (p) => {
+    const a = await frage({ gefahr: false, titel: tt("Übernehmen — Kommentar an den Mitarbeiter (optional)"),
+      text: p.text, eingabe: { label: tt("Kommentar"), pflicht: false, mehrzeilig: true }, okLabel: tt("Übernehmen") });
+    if (!a || !a.ok) return;
+    try {
+      await unterkunftProblemUebernehmen(p.id, { kommentar: a.text, akteur, drole, schreibRechte });
+      toast && toast(tt("In Bearbeitung ✓ — der Mitarbeiter ist benachrichtigt"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
@@ -43,13 +53,14 @@ export default function UkProbleme({ toast, akteur, drole = "verwaltung", schrei
         <span className="sec-t">{tt("GEMELDETE PROBLEME")} ({offen.length} {tt("offen")})</span></div>
       <div className="sec-b">
         {q.isError && !vorgegeben && <div className="hint" role="alert">{tt("Die gemeldeten Probleme konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div>}
-        <div className="hint">{tt("Jede Meldung bleibt offen, bis jemand antwortet. Die Antwort geht an den Mitarbeiter und in den Verlauf.")}</div>
+        <div className="hint">{tt("Jede Meldung bleibt offen, bis jemand antwortet: Übernehmen (in Bearbeitung), dann Erledigt mit Antwort. Jeder Schritt geht an den Mitarbeiter und in den Verlauf.")}</div>
         {offen.map((p) => (
           <div key={p.id} className="drow" data-anker="unterkunft.problem-offen" data-id={p.id}>
-            <span className="w150 dchip"><span className="wchip red">{tt("Offen")}</span></span>
+            <span className="w150 dchip">{p.status === "in_bearbeitung" ? <span className="wchip amber" data-status="in_bearbeitung">{tt("In Bearbeitung")}</span> : <span className="wchip red">{tt("Offen")}</span>}</span>
             <span className="grow">{p.text}
-              <span className="fns drow-sub">🏠 {p.haus || tt("ohne Unterkunft")} · {tagDe(p.ts)}{p.von ? ` · ${p.von}` : ""}</span></span>
+              <span className="fns drow-sub">🏠 {p.haus || tt("ohne Unterkunft")} · {tagDe(p.ts)}{p.von ? ` · ${p.von}` : ""}{p.kommentar ? ` · ↳ ${p.kommentar}` : ""}</span></span>
             {p.fotoId && <button className="linkbtn no-print" data-anker="unterkunft.problem-foto" data-id={p.id} onClick={() => fotoOeffnen(p)}>📷 {tt("Foto")}</button>}
+            {darf && p.status === "offen" && <button className="linkbtn no-print" data-anker="unterkunft.problem-uebernehmen" data-id={p.id} onClick={() => uebernehmen(p)}>▶ {tt("Übernehmen")}</button>}
             {darf && <button className="linkbtn no-print" data-anker="unterkunft.problem-erledigen" data-id={p.id} onClick={() => erledigen(p)}>✓ {tt("Erledigt")}</button>}
           </div>))}
         {!offen.length && <div className="empty"><span className="empty-ic" aria-hidden="true">✓</span>{tt("Kein offenes Problem.")}</div>}
