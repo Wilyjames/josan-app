@@ -93,7 +93,7 @@ Observations :
 - Wagon express m1/ba-02-f6-quelle-1111 @264285ad83 (sur 32q).
 
 ### En attente : FAUTE 477-7.3 (de A.chef-lib, à moi)
-- `einsatzsteuerung/components/PlanungsPanel.jsx:268` : ajouter `konto: ein.relais.kontoId` à `relaisVorschlagen`, pour que la réponse à un relais aille au compte qui a posé la question.
+- `einsatzsteuerung/components/PlanungsPanel.jsx:283` (268 sur prod) : ajouter `konto: ein.relais.kontoId` à `relaisVorschlagen`, pour que la réponse à un relais aille au compte qui a posé la question.
 - À POSER SEULEMENT après la mise en prod de la lib a/l-refus-8-1111 @685dc66baf. Au 12.11 00:15Z, elle n'est pas dans le train.
 - Reprise de ba-07 (M1, 02:29Z), à rendre à A EN MÊME TEMPS que ma part, sans le réécrire :
   - le commit de ba-07 e10e47c7cd (AssistentFrage.jsx:534, `konto: kontext && kontext.kontoId`, banc ba07-07), sur m1/ba-07-terrain-1111 @300607f811
