@@ -68,3 +68,11 @@ Décision A.chef-lib : la PAIE fait foi (geldLinie) ; le chiffre GF suit, sans A
 
 Série ciblée (statistik, lohn, koordination, audit-1111 lib) : 4 935 verts, 0 rouge. Aucun interrupteur, aucune migration.
 ⑧ (FZ du 24.12→25.12) : question métier posée à A par A.chef-lib, rien codé.
+
+## Lot 3 · CSV « davon VMA » (décision A.chef-lib)
+Lecteurs/bancs du CSV recensés (grep rentabilitaetCsv / Marge%) : rentabilitaet-spalten, r33-csv-seaue, statistik-w6-w7, n88-csv-lesbar,
+n247, agenten-axe-r19, lot-a-d2, ms14-22-schirm-statistik, vt-lns-statistik-gesten, ext06. Deux FIGENT l'en-tête exact ou la dernière
+colonne vide (ms14-22:50-51, n88:59-60). Pour ne bouger aucune assertion : la colonne « davon VMA » est ajoutée en DERNIÈRE position
+et SEULEMENT quand un VMA est versé dans la période ; sinon le fichier est celui d'hier à l'octet. Profil sans Lohn : jamais.
+Fonction ajoutée en fin de statistik/logic.js (rentabilitaetCsvMitVma) ; la ligne return de rentabilitaetCsv l'appelle (en place).
+PDF et Excel inchangés. Bancs : p10 +2 ; lecteurs du CSV + statistik : 1 030 verts, 0 rouge.
