@@ -66,6 +66,8 @@ npx vitest run src/modules/{audit,koordination,assistent,fuhrpark,
                  navigation,smart,stammdaten,statistik,diagnose} ...... code 0 — 365 fichiers, 3235 bancs
 ```
 
+Les six `docs/AUTOPILOT/.../drehbuch/*.kontrolle.json` que `ERZEUGEN=1` réécrit ont été rendus à leur contenu de @8ccb1e3112 : la branche ne porte que ses propres fichiers (règle permanente « on ne prend jamais les fichiers drehbuch de gate-sweep »).
+
 La prod a été mesurée dans un arbre de travail séparé (`git worktree`) à @8ccb1e3112, avec les trois mêmes fichiers de banc : **20 rouges sur 24**. Les 4 verts sur la prod sont les gardes (« les zones ne volent pas le voisin », « à la souris la taille visible ne bouge pas ») : elles doivent rester vertes des deux côtés, et elles le sont.
 
 Bancs repris mot pour mot de W5 et W5b, dans `src/__tests__/css-cibles-2-1111/` :
@@ -102,8 +104,8 @@ Intouchés (jeton d'A) : `src/legacy/App.jsx` **22520**, `src/styles.js` **21440
 
 ## Place sur le train
 
-Tête `c478139217`. **0 derrière / 6 devant** `origin/coord/train-ecrans-5` @8ccb1e3112.
-`git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` → **PROPRE** (code 0, arbre `00cb75ab6e…`, aucun conflit).
+Tête : la dernière de `m3/css-cibles-2-1111` poussée (le RENDU du bus en donne le sha exact). **0 derrière** `origin/coord/train-ecrans-5` @8ccb1e3112.
+`git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` → **PROPRE** (code 0, aucun conflit) — revérifié à chaque commit.
 
 ## Voisinage
 
