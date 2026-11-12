@@ -384,3 +384,9 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-refus lot 10 : H3 (308000 en prod), rouges demo-welt-netz/w2-datenschicht, G13.
 - Question A : audit/db-anforderungen.js + zustaendigkeit.js non montés.
 - Vivantes : l-refus, l-audit-mix.
+
+## 00:52Z
+- TERRAIN LN Schicht future (lnw.js:455, décision M1) → l-refus PRIORITÉ 1, a/l-refus-ln-zukunft-1111.
+- l-refus-10 H3 @792f33edc6 : RECTIFIÉ, NE PAS FONDRE (A41bis + g13 rouges entraient). Nouvelle tête attendue.
+- LEÇON : à chaque relecture, vérifier aussi que les bancs AJOUTÉS sont verts (pas seulement merge-tree) ; les .rouge restés rouges ne doivent pas entrer.
+- Question A : migration rechte_katalog.standard (fuehrerschein_pflegen + chefin).
