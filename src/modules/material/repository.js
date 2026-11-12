@@ -1379,7 +1379,7 @@ const kv = {
     // le Lager lisait « bestaetigt · 4 » là où le Mitarbeiter avait tout refusé.
     materialMelden(materialUebergabeAnnahmeNotif({ artikel: artikel && artikel.name,
       annahme, menge: erhalten, mengeAbgelehnt: zurueck,
-      notiz: annahme === "voll" ? null : neu.empfangNotiz,
+      notiz: annahme === "voll" ? null : neu.empfangNotiz, restFehlt: fehltRest,
       baustelle: alt.baustelle, maName: neu.empfangBestaetigtVon, zustand: neu.empfangZustand }));
     await logEreignis({ domaene: "material",
       aktion: annahme === "voll" ? "annahme_voll" : annahme === "teilweise" ? "annahme_teilweise" : "annahme_abgelehnt",
