@@ -46,7 +46,7 @@ export default function MaUrlaubAenderung({ antrag, name, toast = null, nurLesen
     } catch (e) { meld(tt((e && e.message) || "Änderung konnte nicht gesendet werden"), "err"); } finally { setLaeuft(false); }
   };
   return (
-    <span className="ma-urlaub-aenderung" data-anker="ma-urlaub-aenderung">
+    <span data-anker="ma-urlaub-aenderung">
       {ae && ae.status === "abgelehnt" && <span className="hint" data-anker="ma-urlaub-aenderung-abgelehnt">
         {tt("Änderung abgelehnt")}{ae.entscheidGrund ? ` · ${ae.entscheidGrund}` : ""}</span>}
       {!offen && <button type="button" className="btn-ghost sm" data-anker="ma-urlaub-aenderung-knopf" onClick={() => setOffen(true)}>
