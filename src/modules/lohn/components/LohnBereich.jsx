@@ -87,7 +87,7 @@ import KlaerungTab from "./KlaerungTab.jsx";
 // n°236 : le mot « für Lohn freigegeben » doit se lire du côté de la paie.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat } from "../klaerung.js";
 // 04.09.2026 — LA FREIGABE PAR SALARIÉ (S24/S40) : la porte et sa lecture pure.
-import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText, gearbeiteteFunktionen } from "../repository.js";
+import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText, gearbeiteteFunktionen } from "../repository.js"; import { freigabeVorabSperre, ruecknahmeVorabSperre } from "../freigabeVorab.js"; import { vmaRechtText } from "../repository.js"; import { darfLohnsaetzePflegen } from "../../../lib/lohnsaetze.js";   // M1.ba-03b : le refus de la porte dit AVANT le clic
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
 import { darfLohn } from "../rechte.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
@@ -1230,7 +1230,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                       dokSperre={sperrGruende(A.name)}
                       darfFreigeben={darfFreigeben}
                       onFreigeben={() => freigeben(A.name, A.auszahlung)} wartet={!!freigabeWartet[A.name]}
-                      onFreigabeZurueck={() => freigabeZurueck(A.name)}
+                      onFreigabeZurueck={() => freigabeZurueck(A.name)} vorab={freigabeVorabSperre({ monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen"), faelle: klaerQ.data || [], name: A.name, ohneSatz: A.ohneSatz })} vorabZurueck={ruecknahmeVorabSperre({ monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen") })}
                       onToggle={() => setOpen({ ...open, [A.name]: !open[A.name] })} />
                   ))}
                   {/* ============================================================
@@ -1312,7 +1312,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 }
 
 function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, frei = false, darfFreigeben = false,
-  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false }) {
+  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false, vorab = "", vorabZurueck = "" }) {
   return (
     <>
       <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnMaId(sd, A.name)} style={{ cursor: "pointer" }} onClick={onToggle}>
@@ -1384,16 +1384,16 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               elle est aussi celle du pré-contrôle du clic : un bouton rendu
               actif à côté du cadenas ne pouvait donc que se cogner au refus.
               Il reste visible, et il dit pourquoi il ne part pas, avec la
-              phrase de la porte, mot pour mot (n°54). Les autres verrous de la
-              porte (ohneSatz, mois clos) ne se lisent pas ici : eux gardent
-              leur chemin, la question puis le refus de la porte. */}
+              phrase de la porte, mot pour mot (n°54). 12.11 (M1.ba-03b) : les
+              autres verrous de la porte (mois clos, Klärung, ohneSatz) se lisent
+              aussi ici, avant le clic (freigabeVorab.js). */}
           {darfFreigeben && !frei && (() => {
-            const gesperrt = !!(dokSperre && dokSperre.length > 0);
+            const gesperrt = !!(dokSperre && dokSperre.length > 0) || !!vorab;   // M1.ba-03b : mois clos, Klärung, ohne Satz — la phrase de la porte, avant le clic
             return (
               <button className="btn-prim sm no-print lohn-zeile-freigeben" data-anker="lohn-freigeben"
                 onClick={onFreigeben} data-id={lohnMaId(sd, A.name)}
                 disabled={gesperrt || wartet} aria-disabled={gesperrt || wartet || undefined}
-                title={gesperrt ? lohnDokumentSperrText(A.name, dokSperre) : ""}>
+                title={dokSperre && dokSperre.length > 0 ? lohnDokumentSperrText(A.name, dokSperre) : (vorab || "")}>
                 {freigabeKnopfText(wartet, tt)}</button>);
           })()}
           {/* 14.10.2026, ANC3 — `chefin-lohn-freigabe-zurueck` (1 cit., V3) nomme
@@ -1402,7 +1402,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               pas. Le second nom va en `data-testid`, que `code-anker.mjs` relève
               aussi comme ancre du code. */}
           {darfFreigeben && frei &&
-            <button className="btn-ghost sm no-print" data-anker="lohn-freigabe-zurueck" data-testid="chefin-lohn-freigabe-zurueck" data-id={lohnMaId(sd, A.name)} onClick={onFreigabeZurueck}>
+            <button className="btn-ghost sm no-print" data-anker="lohn-freigabe-zurueck" data-testid="chefin-lohn-freigabe-zurueck" data-id={lohnMaId(sd, A.name)} onClick={onFreigabeZurueck} disabled={!!vorabZurueck} title={vorabZurueck || undefined}>
               ↩ {tt("Freigabe zurücknehmen")}</button>}
           {" "}{offen ? "▴" : "▾"}
         </td>
@@ -2553,8 +2553,8 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
           {/* S38 (11.09.2026) — le bouton gris ne disait pas s'il manquait un
               droit ou une modification. Il n'en manque aucun : il n'y a
               simplement rien de changé à enregistrer. */}
-          <button className="btn" data-anker="lohn.vma.speichern" style={{ marginTop: 8 }} disabled={!vmaEntwurf}
-            title={vmaEntwurf ? "" : tt("Keine Änderung zu speichern")}
+          <button className="btn" data-anker="lohn.vma.speichern" style={{ marginTop: 8 }} disabled={!vmaEntwurf || !darfLohnsaetzePflegen(drole)}
+            title={!darfLohnsaetzePflegen(drole) ? vmaRechtText() : vmaEntwurf ? "" : tt("Keine Änderung zu speichern")}
             onClick={vmaSpeichern}>{tt("VMA-Regel speichern")}</button>
         </div>
       </section></fieldset>

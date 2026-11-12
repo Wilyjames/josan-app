@@ -35,7 +35,7 @@ import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { euroOderStrich } from "../../../lib/format.js";
-import { LN_STATUS_META, quelleMeta, lnFehltGesamt, lnRecAkzeptiert } from "../logic.js"; import LnEinreichungen from "./LnEinreichungen.jsx"; import { lnEinreichungen } from "../lnTafelStand.js";
+import { LN_STATUS_META, quelleMeta, lnFehltGesamt, lnRecAkzeptiert, lnMonatAusKey } from "../logic.js"; import LnEinreichungen from "./LnEinreichungen.jsx"; import { lnEinreichungen } from "../lnTafelStand.js";
 import {
   ABLEHNUNG_GRUENDE, reZuordnungZiele, telHref, mailHref, verlaufMeta, grundLabel,
   wochenTage, boxenImZeitraum, boxenNachAnr, anrDerBoxen,
@@ -182,7 +182,7 @@ export default function LnManagementView(props) {
   // box DIT « Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung ».
   const boxMonate = (b) => [b && b.von, b && b.bis].map((d) => (d ? monthKey(d) : null));
   const boxMonatZu = useGeschlosseneMonate(boxen.flatMap(boxMonate));
-  const boxZuGrund = (b) => lnLohnWirkungText(ersterZuMonat(boxMonate(b), boxMonatZu));
+  const boxZuGrund = (b) => lnLohnWirkungText(ersterZuMonat(boxMonate(b), boxMonatZu)); const reMonat = (e) => (e && e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : lnMonatAusKey(e && e.key)); const reMonatZu = useGeschlosseneMonate((mgmt.liste || []).filter((e) => e && e.needsRe).map(reMonat)); const reZuText = (e) => { const m = reMonat(e); return m && reMonatZu[m] ? `${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : ""; };   // M1.ba-03b : « RE setzen » dit le refus de la porte (hooks.js reSetzen → lnMonatVerriegeltFuer) AVANT le clic
   // Identité du membre courant pour le Sakra-Kanal (rôle Dispo → écrit comme rôle).
   const mich = { name: akteur, drole: drole || "lnb" };
 
@@ -679,7 +679,7 @@ export default function LnManagementView(props) {
             <button className="linkbtn" onClick={() => { setEntkZiel(e.key); setEntkGrund(""); }}>
               ⛓ {tt("Baustelle entfallen — entkoppeln")}</button>}
           {e.needsRe && darfLnSchreiben &&
-            <button className="linkbtn" style={{ color: "var(--st-ok)" }} onClick={() => mgmt.reSetzen(e, true, drole || null,
+            <button className="linkbtn" style={{ color: "var(--st-ok)" }} disabled={!!reZuText(e)} title={reZuText(e) || undefined} onClick={() => mgmt.reSetzen(e, true, drole || null,
               (data && data.stammdaten && data.stammdaten.schreibrechte) || null)}>€ {tt("RE setzen ✓")}</button>}
           <button className="linkbtn" title={tt("Frage an die Einsatzleitung — Antwort und Entscheidung bleiben an dieser Schicht")}
             data-anker="lnb-klaerung-fragen" data-id={e.key}

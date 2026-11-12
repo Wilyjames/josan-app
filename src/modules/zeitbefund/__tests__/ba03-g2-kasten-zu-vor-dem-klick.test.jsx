@@ -23,4 +23,11 @@ describe("geste 2 · mois clos : les gestes de Kasten disent leur refus avant le
       expect(src.slice(i, i + 260)).toMatch(/disabled=\{!darf \|\| !k\.kasten \|\| laeuft \|\| !!kastenZu\(k\)\}/);
     }
   });
+  it("les lignes aussi : Präsenz, Ist, Freigeben, Durchführung et Korrektur lisent le même refus", () => {
+    const src = readFileSync(new URL("../components/Zeiterfassung.jsx", import.meta.url), "utf8");
+    expect(src).toContain("istSperre={istSperreVon(z)} spaetSperre={kastenZu(z)}");
+    expect(src).toContain('ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : (spaetSperre ? tt(spaetSperre) : "");');
+    expect(src).toContain("(istSperre || (spaetSperre ? tt(spaetSperre) : \"\"))");
+    expect(src).toContain("disabled={!darf || laeuft || !!spaetSperre} title={!darf ? refus : spaetSperre ? tt(spaetSperre) : \"\"}");
+  });
 });

@@ -1011,7 +1011,7 @@ export default function Zeiterfassung({
                       </thead>
                       <tbody>
                         {k.zeilen.map((z) => (
-                          <ZeiterfassungZeile key={z.id} z={z} darf={darf} refus={refus} istSperre={istSperreVon(z)}
+                          <ZeiterfassungZeile key={z.id} z={z} darf={darf} refus={refus} istSperre={istSperreVon(z)} spaetSperre={kastenZu(z)}
                             laeuft={laeuft} sicht={sicht}
                             zelle={zelle.startsWith(`${z.id}::`) ? zelle : ""} setZelle={setZelle}
                             offen={String(offen || "").startsWith(`${z.id}::`) ? offen : ""} setOffen={setOffen}
@@ -1072,7 +1072,7 @@ export default function Zeiterfassung({
 //  bloc de styles qui la replie (`.ze-tbl` en `display:block` sous 430 px),
 //  pas un second composant — deux rendus pour une ligne divergeraient.
 // ============================================================
-export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, istSperre = null, laeuft, sicht, zelle, setZelle,
+export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, istSperre = null, spaetSperre = "", laeuft, sicht, zelle, setZelle,
   offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung, klaerungGrund = "",
   onIstFreigeben = null, darfFreigeben = false, refusFreigeben = "",
   darfAbrechnen = false, refusAbrechnen = "", darfSehen = false, refusSehen = "",
@@ -1108,14 +1108,14 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
   const zPlan = plage(z.plan);
   const zIst = plage(z.ist); const zMeldung = plage(z.ist && z.ist.meldung);   // EXT-20 : l'Ist MELDÉ par le Sakra/l'équipe, à côté de l'Ist corrigé
   const sperrGrund = !darf ? refus
-    : ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : "";
+    : ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : (spaetSperre ? tt(spaetSperre) : "");   // M1.ba-03b : mois clos + profil que §5.2 écarte — le refus de la porte, avant le clic
   // R3.3 · F4 (Inhaber via Koordinator) : le Sakra MELDE la présence de son équipe
   // (clause 226, `melden` — la porte juge l'équipe et le jour, le serveur
   // `schicht_team`) sans le droit général d'écrire la Zeiterfassung. Ist,
   // Durchführung et les gestes de masse restent fermés pour lui.
   const sperrPraesenz = sicht === "sakra" && !darf
-    ? (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : "")
-    : sperrGrund; const sperrIst = istSperre == null ? sperrGrund : (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : istSperre);   // EXT-20 : la case Ist du Mitarbeiter suit SA règle (sa case, la Schicht du Sakra, jamais une case geprüft)
+    ? (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : (spaetSperre ? tt(spaetSperre) : ""))
+    : sperrGrund; const sperrIst = istSperre == null ? sperrGrund : (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : (istSperre || (spaetSperre ? tt(spaetSperre) : "")));   // EXT-20 : la case Ist du Mitarbeiter suit SA règle (sa case, la Schicht du Sakra, jamais une case geprüft)
 
   const IstFeld = sicht === "sakra" ? ZeitFeld : "input"; const istKlasse = sicht === "sakra" ? "inp ze-zf" : "inp ze-inp";   // 09.11 2c
   const zid = (sp) => zellId(z.id, sp);
@@ -1278,7 +1278,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
         <button type="button" className="btn-ghost ze-mini" data-anker="ze-historie"
           onClick={() => onHistorie(z.id)} title="">{tt("Verlauf")}</button>
         <button type="button" className="btn-ghost ze-mini" data-anker="ze-korrektur"
-          disabled={!darf || laeuft} title={!darf ? refus : ""}
+          disabled={!darf || laeuft || !!spaetSperre} title={!darf ? refus : spaetSperre ? tt(spaetSperre) : ""}
           onClick={() => onKorrektur(z)}>{tt("Korrektur")}</button>
         <button type="button" className="btn-ghost ze-mini" data-anker="ze-klaerung"
           disabled={!onKlaerung || !z.ort}
