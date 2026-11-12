@@ -1,5 +1,5 @@
 // T51 · W2b — les écrans sous AN : onglets, Cockpit, vue Los, courbe (jeu fictif, docs/T51-BANCS.md §1–§4, §9). Données inventées.
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 const flag = vi.hoisted(() => ({ an: true }));
 vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => k === "projekte:nachtrag_tracker" && flag.an }));
 import { renderToStaticMarkup } from "react-dom/server";
@@ -14,7 +14,9 @@ import { vierLose, register } from "./fixtures/t51-vier-lose.js";
 const daten = () => ({ reg: [], zuordnung: {}, nachtraege: register() });
 const rendre = (reiter, darf = true) => { queryClient.setQueryData(["projekte", "lv-rechnungen"], daten()); return renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={vierLose()} darf={darf} darfNachtrag reiterStart={reiter} /></QueryClientProvider>); };
 const zaehle = (html, s) => html.split(s).length - 1;
-beforeEach(() => { flag.an = true; queryClient.clear(); });
+// E2 : une date de paiement future ne compte pas ; le jeu fictif paie jusqu'au 30.11.2026 → on fige « aujourd'hui » au 31.12.2026 (Berlin).
+beforeEach(() => { flag.an = true; queryClient.clear(); vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-31T12:00:00Z")); });
+afterEach(() => vi.useRealTimers());
 
 describe("① onglets", () => {
   it("Cockpit par défaut ; un onglet par Los, puis LV & Lose, Parameter, LV", () => {
@@ -67,7 +69,7 @@ describe("② Cockpit (B-COCK-1…7, B-KACH)", () => {
 });
 
 describe("③ vue d'un Los (B-LN, B-POS, B-SUM, B-PROG-6)", () => {
-  const s = trackerStand(vierLose(), daten());
+  const s = trackerStand(vierLose(), daten(), { heute: "2026-12-31" });
   const vue = (id, darf = true) => { const i = s.lose.findIndex((x) => x.losId === id); return renderToStaticMarkup(<TrackerLos los={vierLose().lose[i]} t={s.lose[i]} rang={i} param={s.param} darf={darf} />); };
   it("Los 011 : trois ⚠ Doppelt, un Bezahlt ; SUMME 155 000", () => {
     const html = vue("los_011");
@@ -100,3 +102,17 @@ describe("③ vue d'un Los (B-LN, B-POS, B-SUM, B-PROG-6)", () => {
     expect(ro).toContain("15.04.2026");
   });
 });
+
+describe("④ un calcul qui casse ne fait pas tomber l'écran", () => {
+  it("LN validé sans aucune date (signalé à ba-14) : l'écran se rend ; Cockpit, ou à défaut un message", () => {
+    const p = { id: "p", titel: "P (erfunden)", zeitraum: { von: "2026-01-01", bis: "2026-12-31" }, lose: [{ id: "los_1", projektNr: "1", positionen: [{ nr: "1", kurztext: "[h] X", preis: 10, mengeLV: 100, mengeNT: 0 }],
+      abrufe: [{ ln: "LN 1", rechnungNr: "R-1", rechnungBrutto: 857, mengen: { 1: 72 } }], rechnungsSchluessel: [] }] };
+    queryClient.setQueryData(["projekte", "lv-rechnungen"], { reg: [], zuordnung: { k: { nr: "R-1", bestaetigt: true } }, nachtraege: [] });
+    let html = "";
+    expect(() => { html = renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={p} darf /></QueryClientProvider>); }).not.toThrow();
+    expect(html.includes('data-testid="tracker-cockpit"') || html.includes('data-testid="trk-rechenfehler"')).toBe(true);
+    expect(rendreLose(p)).toContain('data-testid="lv-positionen"');
+  });
+});
+const rendreLose = (p) => renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={p} darf reiterStart="lose" /></QueryClientProvider>);
+

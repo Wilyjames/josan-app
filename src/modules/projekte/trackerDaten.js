@@ -6,6 +6,8 @@
 //    · los.tracker = { budgetNetto, ntManuellEur }  ← los.budgetNetto, los.ntManuellNetto (W6)
 //    · position.mengeNT (manuelle, §2.2)            ← mengeNTManuell (W6), sinon la colonne « Menge - NT » de l'import
 //    · abruf.rechnungBrutto                          ← saisi sur le LN, sinon la facture du Rechnungsausgang × (1 + MwSt)
+//    · abruf.validiert (E2, ba-14)                   ← la Rechnungs-Nr. est bestätigt et non abgelehnt dans state:rechnungzuordnung
+//    · heute (E2)                                    ← passé à projektTracker : une date de paiement future ne compte pas
 //    · register[]                                    ← les Nachträge de l'app « lv:<losId> », statuts ramenés au tableur :
 //        erfasst → entwurf · eingereicht → beantragt · genehmigt|abgerechnet → genehmigt · abgelehnt → abgelehnt
 //      (W3 posera la correspondance officielle ; d'ici là : celle de T51-TABLEUR-VERS-APP §A.1.)
@@ -15,6 +17,7 @@
 import { clean } from "../../lib/format.js";
 import { projektTracker } from "./tracker.js";
 import { trackerParameter as w6Parameter } from "./trackerEinstellungen.js";
+import { bestaetigteRechnungsNr } from "./lvLose.js";
 
 const nrKey = (x) => clean(x).replace(/\.+$/, "");
 const gesetzt = (x) => x != null && x !== "" && Number.isFinite(+x);
@@ -23,7 +26,7 @@ const STATUS_TABLEUR = { erfasst: "entwurf", eingereicht: "beantragt", genehmigt
 /** Les Parameter du Tracker sous la forme de tracker.js. */
 export function trackerParam(projekt) {
   const w = w6Parameter(projekt || {});
-  return { alarm: w.alarm, warn: w.warn, ziel: w.ziel, mwst: w.mwst, beginn: w.beginn || "", ende: w.ende || "" };
+  return { alarm: w.alarm, warn: w.warn, ziel: w.ziel, mwst: w.mwst, beginn: w.beginn || "", ende: w.ende || "", toleranzEur: w.toleranzEur };   // toleranzEur : lu par tracker.js quand ba-14 l'aura ajouté (demandé), ignoré d'ici là
 }
 
 /** Le registre (une ligne = un NT × une position), depuis les Nachträge de l'app. */
@@ -47,8 +50,9 @@ export function registerAusNachtraegen(nachtraege = [], projektId = null) {
 const rechnungsNetto = (reg = []) => new Map((reg || []).filter((r) => r && clean(r.nr)).map((r) => [clean(r.nr).toLowerCase(), +r.netto || 0]));
 
 /** Le projet sous la forme de tracker.js. */
-export function trackerProjekt(projekt, { reg = [] } = {}, param = trackerParam(projekt)) {
+export function trackerProjekt(projekt, { reg = [], zuordnung = {} } = {}, param = trackerParam(projekt)) {
   const re = rechnungsNetto(reg);
+  const validiert = new Set([...bestaetigteRechnungsNr(zuordnung)].map((n) => n.toLowerCase()));
   return {
     ...projekt,
     lose: ((projekt && projekt.lose) || []).filter(Boolean).map((l) => ({
@@ -60,7 +64,7 @@ export function trackerProjekt(projekt, { reg = [] } = {}, param = trackerParam(
         const mengen = Object.fromEntries(Object.entries(a.mengen || {}).map(([k, v]) => [nrKey(k), v]));
         const k = clean(a.rechnungNr).toLowerCase();
         const brutto = gesetzt(a.rechnungBrutto) ? +a.rechnungBrutto : (k && re.has(k) ? Math.round(re.get(k) * (1 + param.mwst) * 100) / 100 : null);
-        return { ...a, mengen, rechnungBrutto: brutto };
+        return { ...a, mengen, rechnungBrutto: brutto, validiert: !!k && validiert.has(k) };
       }),
     })),
   };

@@ -1,0 +1,87 @@
+# Interrupteur `read_from["projekte:nachtrag_tracker"] = "an"` (T51, M1)
+
+12.11.2026. Premier wagon : **W1** (M1.ba-14, branche `m1/t51-w1-1112`), « le projet dans le Wochenplan ». Plan : `docs/T51-W1-PLAN.md`.
+État : **AUS partout** (aucune entrée). Aucune migration.
+Les wagons suivants de T51 qui prennent la même clé s'ajoutent à la liste « Ce que l'interrupteur change ».
+
+## Ce que l'interrupteur change (W1)
+- **Kasten du Wochenplan** : à côté du champ Projekt-Nr., une pastille.
+  - Elle affiche « 📁 <Projekt> · Los <Titel> », ou « · ohne Los ».
+  - Elle affiche « ⚠ Projekt-Nr. mehrdeutig » quand deux Lose ou plus répondent, avec la liste des Lose possibles, et elle n'est alors pas cliquable (décision M1, E3).
+  - Un clic ouvre Projekte sur ce projet, à sa liste NACHTRÄGE.
+  - Elle n'apparaît qu'avec le droit `projekte`.
+- **Filtres du Wochenplan** : une facette « Projekt / Los » après « Kunde ».
+  - Options : par projet (alle Lose), par Los, ohne Los, ohne Projekt, mehrdeutig.
+  - Les Einsätze sans Los restent visibles sous « alle Lose ».
+- **Règle** : `src/modules/projekte/einsatzProjekt.js` `einsatzProjektLos`. Elle cherche le Los d'abord, par `los.projektNr`, puis l'appartenance d'aujourd'hui (`gehoertZuProjekt`).
+
+## Ce que l'interrupteur change (W4, M1.ba-13, m1/t51-w4-1112)
+- Onglet **Alarm-Zentrale** (`src/modules/projekte/components/TrackerAlarm.jsx`, monté par W2) : un bloc par Los, Handlungsbedarf, positions par % Rest.
+- Cloches LV : `LvWaechter` appelle `lvAlarmeTracker` (trackerAlarm.js) au lieu de `lvAlarme`. Préfixe, type et destinataires sont les mêmes. Étages : jetzt (wichtig), jetzt-erschoepft (kritisch), laeuft « NT läuft – nachfassen » (wichtig), prognose (info). Pas de cloche « gesamt » (E7).
+- AUS : `lvAlarme` à l'identique (banc t51-w4-glocke-aus), onglet null. Aucune migration.
+
+## Ce que l'interrupteur change (W6, M1.ba-04 : Parameter et LV)
+- Panneau « LV & Lose » du projet, onglets **Parameter** et **LV** (`TrackerParameter.jsx`, `TrackerLv.jsx`). Ce sont les feuilles du même nom dans le tableur.
+- **Parameter** : Alarm, Warn, MwSt, Ziel-Rest, Toleranz RE – LN, Projektbeginn et Projektende.
+  - Vide = défaut : 25 / 40 / 19 / 50 %, 1 €, dates = Zeitraum du projet (E15).
+  - Plus l'en-tête du contrat (Auftraggeber, Vergabe-Nr., Maßnahme).
+  - Par Los : libellé court, Bestell-Nr., budget commandé (vide = LV netto), NT manuel €, couleur parmi les 4 teintes du tableur.
+- **LV** : Preis, Menge LV et Menge NT genehmigt manuelle, cellule par cellule.
+- Le seuil d'alarme des cloches et du panneau vient de `projekt.tracker.alarm` (`lvLose.js:182`). Les libellés « ≤ x % » suivent ce seuil (E13).
+- Le ré-import de la Mengenermittlung garde les saisies.
+- Stockage : des champs facultatifs, sans migration :
+  - `projekt.tracker = { alarm, warn, mwst, ziel, beginn, ende, toleranzEur }` ;
+  - `los.{ kurz, bestellNr, budgetNetto, ntManuellNetto, farbe }` ;
+  - `position.mengeNTManuell`.
+- Code : `src/modules/projekte/trackerEinstellungen.js`.
+- AUS : `lvSchwelle` seul, comme aujourd'hui ; libellés « 25 % » mot pour mot ; ré-import d'aujourd'hui ; onglets absents.
+
+## Ce que l'interrupteur change (W2, M1.ba-14 calcul + M1.ba-04 écrans)
+- Le panneau « LV & Lose » prend des **onglets** : Cockpit (par défaut), un onglet par Los, « LV & Lose » (les blocs d'aujourd'hui), Parameter, LV. L'onglet Alarm-Zentrale (W4) sera monté à la fusion de W4.
+- **Cockpit** (`TrackerCockpit.jsx`) :
+  - totaux pondérés : Budget, Bezahlt von <Auftraggeber>, Rest, % Rest, RE offen, Positionen im Alarm ;
+  - une tuile par Los (n Alarme / Achtung / OK) ;
+  - la courbe mensuelle (`TrackerKurve.jsx`).
+- **Vue Los** (`TrackerLos.jsx`) :
+  - les KPI du Los ;
+  - les positions F…W avec SUMME ;
+  - l'Erfassung des LN (statut à six états, LN-Wert, Abweichung) ;
+  - champs saisissables : Bemerkung, Rechnung brutto, Bezahlt am (`abruf.bemerkung`, `abruf.rechnungBrutto`, `abruf.bezahltAm`).
+- Calcul : `tracker.js` (ba-14).
+- Pont avec les données de l'app : `trackerDaten.js`.
+  - Registre : Nachträge « lv:<losId> ».
+  - Rechnung brutto : celle du LN, sinon celle du Rechnungsausgang × (1 + MwSt).
+  - `validiert` : lu dans state:rechnungzuordnung (E2).
+  - Aujourd'hui = jour de Berlin.
+- Un calcul qui échoue affiche un message ; l'écran ne tombe pas.
+- AUS : `LvLosePanel` rendu **octet pour octet** comme la prod @41e9dfc9f7. L'empreinte est gelée dans `src/modules/projekte/__tests__/fixtures/t51-w2-aus-prod.html`.
+
+## Ce qu'il ne change pas
+- Aucun droit nouveau. W1 et W4 n'écrivent rien. W6 et W2 écrivent seulement des champs facultatifs du projet, par la porte existante `projekteRepository.aendern` (droit `projekte` d'aujourd'hui) ; sans ce droit, lecture seule.
+- Aucun calcul de budget, d'Ist ni de paie. `gehoertZuProjekt` et `projektIst` sont intacts (décision M1, E1 : NON).
+- La recherche ordinaire de Projekte garde son chemin : seule une cible portant `extra.oeffnen = "nachtraege"` ouvre le projet.
+
+## AUS = l'écran d'aujourd'hui, à l'identique
+- La pastille et la facette rendent `null` avant toute lecture : la liste des projets n'est pas lue.
+- `filters.projekt` n'est jamais posé : `hasFilter`, la règle de la grille et le compteur « Filter · n » se réduisent aux expressions d'avant (banc de parité).
+
+## Hôte (App.jsx, interdit au wagon)
+FAUTE F1 à F6 envoyée à A.chef-uniques : six **remplacements** de lignes, sans insertion, App.jsx reste à 22520 lignes. Le texte exact est dans `docs/T51-W1-FAUTE-APP.json`.
+Sans la FAUTE, l'interrupteur AN ne montre rien dans le Wochenplan : les composants ne sont pas montés.
+
+## Allumer
+```sql
+update public.app_config set value = value || '{"projekte:nachtrag_tracker": "an"}'::jsonb where key = 'read_from';
+```
+Ordre : FAUTE posée, train, staging AN, coup d'œil, prod AN. Gestes d'A.
+
+## Éteindre (retour en arrière)
+Retirer la valeur : le cache se relit en 5 minutes, sans redéploiement.
+
+## Bancs
+- W6 et W2 (`src/modules/projekte/__tests__/`) : `t51-w6-parameter-defaut`, `t51-w6-budget-los`, `t51-w6-reimport`, `t51-w6-libelle-seuil` ; `t51-w2-daten`, `t51-w2-ecrans`, `t51-w2-aus` (empreinte de la prod) ; calcul : `src/__tests__/t51-w2calc-1112/`.
+`src/__tests__/t51-w1-1112/` (vitest, rendu superficiel, aucun navigateur) :
+- `einsatz-projekt-los` : C1–C13 et E3 ;
+- `projekt-filter` ;
+- `chip-facette-aus-an` ;
+- `app-faute-und-paritaet` : la FAUTE s'applique, la syntaxe passe, parité AUS, ProjekteBereich, `gehoertZuProjekt` inchangé.

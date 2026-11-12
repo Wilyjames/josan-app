@@ -22,10 +22,10 @@ describe("T51 W4 · Handlungsbedarf", () => {
     expect(hb.positionen[0].zeile1).toBe("Keine kritischen Positionen");
     expect(hb.rechnung.zeile1).toBe("Keine offenen Rechnungen");
   });
-  it("RE offen : la 1re facture pas encore payée, brutto du registre sinon netto × 1,19, « +1 weitere »", () => {
+  it("RE offen (statut LN de tracker.js) : la 1re facture ni payée ni validée, brutto du registre sinon netto × 1,19, « +1 weitere »", () => {
     const { projekt, ctx } = bau({ positionen: [pos("01")], lns: [
       { mengen: { "01": 5 }, bezahltAm: "2026-04-01" },
-      { mengen: { "01": 5 }, netto: 1000, datum: "2026-05-02" },
+      { mengen: { "01": 5 }, netto: 1000, datum: "2026-05-02", validiert: false },   // ni payée ni validée → RE offen
       { mengen: { "01": 5 }, bezahltAm: "2026-09-01" },
     ] });
     const hb = handlungsbedarf(losAlarmZentrale(projekt.lose[0], projekt, ctx), ctx, HEUTE);

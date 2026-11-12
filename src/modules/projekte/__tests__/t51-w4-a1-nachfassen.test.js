@@ -14,7 +14,7 @@ describe("T51 W4 · A1 nachfassen", () => {
     expect(z.handlung).toBe(HANDLUNG.NACHFASSEN);
   });
   it("26 % de reste = Achtung, pas d'alarme ; un NT genehmigt n'est plus « offen »", () => {
-    const { projekt, ctx } = bau({ positionen: [{ nr: "01", kurztext: "[h] Einsatz", einheit: "h", preis: 10, mengeLV: 100 }], lns: [{ mengen: { "01": 74 } }], nachtraege: [nt("pruefung", 5)] });
+    const { projekt, ctx } = bau({ positionen: [{ nr: "01", kurztext: "[h] Einsatz", einheit: "h", preis: 10, mengeLV: 100 }], lns: [{ mengen: { "01": 74 } }], nachtraege: [nt("eingereicht", 5)] });
     const z = zeile(losAlarmZentrale(projekt.lose[0], projekt, ctx), "01");
     expect(z.status).toBe(STATUS.ACHTUNG);
     expect(z.ntBeantragt).toBe(5);
