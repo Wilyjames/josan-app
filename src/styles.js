@@ -4880,7 +4880,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    ambre, comme tout ce qui attend un geste (a9-r22 : aucune boîte rouge sur
    l'écran du rapprochement — le module signale, il ne tranche pas). */
 .fuss-warte-halt{color:${C.amber}}
-.fuss-fremd{margin:4px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,var(--slate) 16%,transparent);opacity:.9}
+.fuss-fremd{margin:4px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,var(--st-neutral) 16%,transparent);opacity:.9}
 .fuss-konto{font-family:var(--jf-mono);font-size:var(--fs-3xs);opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* ---- 04.09.2026 (05 h 40), session — classes rendues par les constructeurs de la ronde 7 (css_manquant) ---- */
 .kf-revision{width:100%;flex-basis:100%;margin-top:6px}
@@ -13616,7 +13616,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .ze-abr-paar{display:flex;gap:var(--sp-3);min-width:0;flex-wrap:wrap}
 .ze-abr-vor,.ze-abr-end{display:flex;flex-direction:column;gap:2px;
  flex:1 1 0;min-width:0}
-.ze-abr-vor b,.ze-abr-end b{font-size:var(--t-basis);font-weight:var(--fw-zahl);
+.ze-abr-vor b,.ze-abr-end b{font-size:var(--t-text);font-weight:var(--fw-zahl);
  font-variant-numeric:tabular-nums;overflow-wrap:break-word}
 /* L intitule d une valeur : discret, en capitales CSS et jamais dans le
    texte — une chaine ecrite en majuscules ne se traduit pas deux fois. */
@@ -18246,7 +18246,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   text-align: left; color: var(--text);
   font: inherit;
 }
-.vb-kopf:hover { background: var(--line-soft); }
+.vb-kopf:hover { background: var(--linie-weich); }
 
 .vb-titel { font-weight: 700; flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
 
@@ -18277,7 +18277,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   display: flex; align-items: center; gap: 8px;
   flex-wrap: wrap;                      /* sur un téléphone, les noms passent dessous */
   padding: 6px 0;
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--linie-weich);
 }
 .vb-zeile:first-child { border-top: 0; }
 
@@ -18292,7 +18292,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   background: var(--card); color: var(--text);
   font: inherit; font-size: var(--fs-sm); cursor: pointer;
 }
-.vb-geh:hover { background: var(--line-soft); }
+.vb-geh:hover { background: var(--linie-weich); }
 
 /* Mesuré et vide d'un côté, non lu de l'autre : deux phrases, deux tons. */
 .vb-leer, .vb-grund {
