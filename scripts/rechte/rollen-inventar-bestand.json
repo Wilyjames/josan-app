@@ -3,7 +3,7 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 55,
+  "tor": 57,
   "admin_fest": 16,
   "empfaenger": 64,
   "kein_recht": 25,
@@ -2464,6 +2464,26 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "Statut-Libellé : nennt den Einsatzleiter nur, wenn er bestätigt hat (P051-F2) ; kein Zugang"
+  },
+  {
+   "sig": "src/lib/arbzgSchreiben.js#konstante#ARBZG_AUSNAHME_ROLLEN = [\"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/arbzgSchreiben.js:30",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: sonder.arbzg_ausnahme",
+   "notiz": "Stand T37 (Train 34, ohne t37b) : die Liste ist die ArbZG-Ausnahme der GF und dient DIREKT als Tor (l.107). Das Recht sonder.arbzg_ausnahme (t37b + 20261112402180, a/t37b-inventar-1112 @08b82cb0fb) kommt mit dem 35 ; dann wird dieser Eintrag standardliste und die Verwendung l.107 entfällt"
+  },
+  {
+   "sig": "src/lib/arbzgSchreiben.js#verwendung#ARBZG_AUSNAHME_ROLLEN.includes(rolle)#1",
+   "art": "verwendung",
+   "ort": "src/lib/arbzgSchreiben.js:107",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "neu: sonder.arbzg_ausnahme",
+   "notiz": "Stand T37 : arbzgSchreiben prüft die Liste direkt (nur_gf) ; mit t37b (35) fragt das Tor das Recht sonder.arbzg_ausnahme"
   }
  ],
  "nachtraege": [
@@ -2526,6 +2546,12 @@
    "basis": "express 31g — m2/express-flotte-1111 @8c96cb0d3a",
    "stellen": 2,
    "grund": "Treffpunkt : TREFFPUNKT_SCHREIBER — neue Liste eines neuen Tors hinter Schalter AUS (Wilfrid 11.11) ; kein bestehendes Recht entzogen solange AUS ; Schuld notiert : Recht plan.treffpunkt_schreiben vor EIN — tor"
+  },
+  {
+   "am": "2026-11-12",
+   "basis": "a/train34-1112 @ 35505011a9 (figé, sans t37b)",
+   "stellen": 2,
+   "grund": "T37 (train 34) : ARBZG_AUSNAHME_ROLLEN (arbzgSchreiben.js:30) und ihre direkte Verwendung .includes(rolle) (l.107) als tor eingetragen, Recht neu: sonder.arbzg_ausnahme (t37b + 402180 kommen mit dem 35 ; dann wird die Konstante standardliste und die Verwendung entfällt, vgl. a/t37b-inventar-1112 @08b82cb0fb) — tor 55 → 57 ; Entscheidung M2 (Option a), Paquet GO 34 ⑤"
   }
  ]
 }
