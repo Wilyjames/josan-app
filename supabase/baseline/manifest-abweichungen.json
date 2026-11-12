@@ -963,6 +963,12 @@
       "funktion:smart_bilanz_lesen_recht_an()",
       "koerper:app_state_lesbar(p_key text)",
       "koerper:smart_bilanz_lesen_recht_an()"
+    ],
+    "20261112402120": [
+      "funktion:eventlog_kv_tage_auslagern(p_anwenden boolean)",
+      "funktion:verlauf_archiv_tage_lesen(p_von text, p_bis text, p_jetons text[])",
+      "koerper:eventlog_kv_tage_auslagern(p_anwenden boolean)",
+      "koerper:verlauf_archiv_tage_lesen(p_von text, p_bis text, p_jetons text[])"
     ]
   },
   "jamais": {
