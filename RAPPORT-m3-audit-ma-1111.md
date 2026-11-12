@@ -84,22 +84,49 @@ Aucune correction de `sonde.mjs`, `messen.js` ou `audit-json.mjs` n'a été fait
 
 ## Le pilote de modales (non commité — son code est ici, comme demandé)
 
-Trois fichiers écrits dans `scripts/m3-css/` du worktree d'audit, jamais commités :
-`pilote-entdeckung.mjs` (repérage des sous-onglets et des calques), `pilote-sichtpruefung.mjs`
-(contrôle à l'œil : comptages + photos), `pilote-modale.mjs` (la mesure). Tous trois posent, **avant
-`newPage`** :
+### L'abri commun (consigne M3.chef-css @71a27ead9a)
+
+Les trois pilotes n'ont plus de garde recopiée : ils importent `scripts/m3-css/abri.mjs`, qui pose les clés
+Supabase bidon **à l'import** (donc avant `createServer`), arrête le processus si vite a lu une vraie
+adresse, et coupe HTTP **et** WebSocket hors 127.0.0.1/localhost sur tout le contexte :
 
 ```js
-await ctx.routeWebSocket(/.*/, (ws) => {
-  let h = ""; try { h = new URL(ws.url()).hostname; } catch { /* url illisible */ }
-  if (h === "127.0.0.1" || h === "localhost") ws.connectToServer(); else { fremd.push("ws:" + ws.url()); ws.close(); }
-});
-await ctx.route("**/*", (r) => {
-  const u = new URL(r.request().url());
-  if (u.hostname === "127.0.0.1" || u.hostname === "localhost" || u.protocol === "data:" || u.protocol === "blob:") return r.continue();
-  fremd.push(u.href); return r.abort();
-});
+import { pruefe, abriter } from "./abri.mjs";          // AVANT createServer
+const server = await createServer({ configFile: "vite.config.js", logLevel: "error",
+  server: { port: 0, host: "127.0.0.1", hmr: false } });
+await server.listen();
+pruefe(server);                                         // code 3 si une vraie adresse a été lue
+const ctx = await browser.newContext({ /* … */ });
+await abriter(ctx, fremd);                              // AVANT newPage : HTTP + WebSocket
+const page = await ctx.newPage();
 ```
+
+`sonde.mjs` et `foto.mjs` ont été repris à la même tête. Les trois pilotes passent `node --check`.
+
+### Le détecteur de calque (diff, à passer aux 4 autres pilotes)
+
+```diff
+-const OVERLAY = '.modal-bg, [role="dialog"], [aria-modal="true"], .blatt, .tiroir, .sheet, .drawer, .mx-blatt';
++// Un calque ne compte OUVERT que s'il porte .on (maDesign2/Blatt.jsx:43 rend .mx-sheet.mx-q-blatt en
++// permanence, par un portail dans .maapp, et n'ajoute `on` et ses enfants qu'à l'ouverture : fermée, la
++// feuille mesure 13 px de haut et passait pour un calque ouvert) ET qu'il fait plus de 80 px de haut.
++const OVERLAY = '.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), [aria-modal="true"]:not([aria-hidden="true"])';
+@@ ouverture d'une modale
+-  const da = await page.evaluate((o) => [...document.querySelectorAll(o)]
+-    .some((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && r.height > 40; }), OVERLAY);
++  const da = await page.evaluate((o) => [...document.querySelectorAll(o)]
++    .some((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && r.height > 80; }), OVERLAY);
+```
+
+Preuve dans le code, pas une supposition — `src/modules/maDesign2/Blatt.jsx:43` :
+`<div className={"mx-sheet mx-q-blatt" + (offen ? " on" : "")} role="dialog" aria-modal="true"
+aria-label={label} aria-hidden={!offen}>{offen ? children : null}</div>`.
+
+### Les trois pilotes
+
+Trois fichiers écrits dans `scripts/m3-css/` du worktree d'audit, jamais commités :
+`pilote-entdeckung.mjs` (repérage des sous-onglets et des calques), `pilote-sichtpruefung.mjs`
+(contrôle à l'œil : comptages + photos), `pilote-modale.mjs` (la mesure). Tous trois passent par l'abri ci-dessus.
 
 `pilote-modale.mjs` appelle **la même fonction `messen`** que la sonde, aux mêmes 10 largeurs × 2 thèmes,
 tactile ≤ 1180, et écrit ses lignes dans le **même `.jsonl`** avec `view = "<écran>⧉<modale>"` :
@@ -132,8 +159,7 @@ async function oeffneModale(page, m) {                       // m = {tab, nom, a
 
 `SEL = '.macontent button, .macontent [role="button"], .macontent a[href], .mx-main button, header button'`,
 `OVERLAY = '.modal-bg, [role="dialog"], [aria-modal="true"], .blatt, .tiroir, .sheet, .drawer, .mx-blatt'`.
-Correction à appliquer au feu vert : exiger `.mx-sheet.on` / `.modal-bg` / `[aria-modal]` **et** une hauteur
-> 80 px — `.mx-sheet.mx-q-blatt` (13 px) est présent en permanence et donnait un faux « ouvert ».
+Le détecteur est **déjà corrigé** dans le pilote (diff ci-dessus).
 
 ## POINT D'ARRÊT
 
@@ -146,16 +172,14 @@ Fait et poussé : base d'audit, sonde complète (140/140, 0 erreur, 0 manquante)
 Préparé **sans navigateur** depuis l'arrêt : la liste des 13 modales établie DANS LE CODE
 (`role="dialog" aria-modal="true"` des modules `ma-*`, `maB3`, `maTeamB1/B2`, `maDesign2`, `material`),
 avec ouvreur, calque attendu et fichier:ligne — elle est dans `ma-RESUME.md` et dans `liste-modales.json`
-(scratchpad, non commité) ; et la correction du détecteur de calque dans `pilote-modale.mjs` :
-`OVERLAY = '.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), [aria-modal="true"]:not([aria-hidden="true"])'`
-avec hauteur > 80 px. Raison prouvée par le code : `src/modules/maDesign2/Blatt.jsx:43` rend
-`.mx-sheet.mx-q-blatt` **en permanence** (portail dans `.maapp`), et n'ajoute `on` et ses enfants que
-lorsqu'elle est ouverte — fermée, elle mesure 13 px et passait pour un calque ouvert.
+(scratchpad, non commité) ; la correction du détecteur de calque (diff plus haut) ; et le passage des trois pilotes sur `abri.mjs`.
 
 Au feu vert, dans cet ordre :
 1. `pilote-modale.mjs` sur les 13 modales (10 largeurs × 2 thèmes = 260 cases), même `.jsonl` ;
 2. rejouer les cases en erreur par `--views` jusqu'à 0 erreur et 0 manquante ;
 3. vérifier à l'œil `--st-err` sur `.cak-ic.ton-kraftstoff` (couleur réellement peinte) ;
-4. régénérer `ma.json`, compléter `ma-RESUME.md` (couverture et défauts, modales comprises) ;
-5. RENDU à M3.chef-css (session + bus) : branche, tête, base `e5cf6541b9`, couverture en chiffres nus,
+4. rejouer les 20 cases `profil` une fois la sonde partagée corrigée par M3.chef-css (elles deviennent
+   `<écran>⧉menu-tete` et ne comptent plus comme un écran) ; le reste du 140/140 est acquis ;
+5. régénérer `ma.json`, compléter `ma-RESUME.md` (couverture et défauts, modales comprises) ;
+6. RENDU à M3.chef-css (session + bus) : branche, tête, base `e5cf6541b9`, couverture en chiffres nus,
    défauts par critère, écrans/onglets/modales comptés, durée, « dont WebSocket : 0 », aucun diff de sonde.
