@@ -2328,7 +2328,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               </label>
             </div>
             <div className="hint" style={{ marginTop: 4 }}>{tt("Beispiel: Grundlohn 18 €/Std., in den 13 Wochen davor viele Nachtschichten — Durchschnitt 21 €/Std. Standard: 8 × 18 € = 144 € pro Urlaubstag. Durchschnitt: 8 × 21 € = 168 € pro Urlaubstag. Die Zahl der Urlaubstage auf dem Urlaubskonto ändert sich dadurch nicht.")}</div>
-          </div><AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} toast={toast} /><VmaAussendienstFeld sd={sd} setStammdaten={setStammdaten} journal={journal} toast={toast} />{/* 31.10.2026 · B-13 (K1E-17) : AZK-Abbau bezahlt / auch ohne Guthaben / Aufbau ausgezahlt (alle Std AUS) / gilt ab (Std 01.11.2026) — der Lohn-Manager entscheidet */}
+          </div><AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} /><VmaAussendienstFeld sd={sd} setStammdaten={setStammdaten} journal={journal} toast={toast} />{/* 31.10.2026 · B-13 (K1E-17) : AZK-Abbau bezahlt / auch ohne Guthaben / Aufbau ausgezahlt (alle Std AUS) / gilt ab (Std 01.11.2026) — der Lohn-Manager entscheidet */}
         </div>
       </section>
 

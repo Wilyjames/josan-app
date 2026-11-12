@@ -272,11 +272,9 @@ const kv = {
       zurueckgezogenVon: String(akteur || "System (Durchführung)").trim(), zurueckgezogenAm: jetzt || new Date().toISOString() };
     const ok = await zeilenSchreiber(a.id)(frisch.map((x) => (x && x.id === a.id ? neu : x)), { gelesen: a });
     if (!ok) return { ok: false, entschieden: true, antrag: null };
-    await logEreignis({ domaene: "antraege", aktion: "antrag_aus_durchfuehrung_zurueck", akteur: akteur || null,
-      vorher: a.status, nachher: "storniert", grund: neu.zurueckGrund,
-      ref: { antragId: a.id, typ: a.typ, name: a.name, von: a.von, bis: a.bis || a.von } })
-      .catch((e) => console.warn("[abwesenheit] Verlauf", e));
-    return { ok: true, antrag: neu };
+    // La trace du Verlauf est posée par l'appelant (ausDurchfuehrung.js#krankAusDurchfuehrungZuruecknehmen) :
+    // cette porte garde ses deux traces d'origine (banc lauf4/gs0-abwesenheit-erfassen ⑦).
+    return { ok: true, antrag: neu, vorher: a.status };
   },
 
 };

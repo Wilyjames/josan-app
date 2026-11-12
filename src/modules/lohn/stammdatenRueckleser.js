@@ -26,6 +26,7 @@ export const NICHT_GESPEICHERT_TEXT = "NICHT gespeichert — der Server hat die 
  *  impossible) — `ok()` (journal, toast de succès). Sinon le toast rouge, et AUCUNE trace « geändert » au journal.
  *  Rend la promesse du statut. */
 export function geprueftSchreiben(schreiben, pruefe, { ok = null, toast = null, was = "", lesen = undefined } = {}) {
+  if (!schreiben || typeof schreiben.then !== "function") { if (typeof ok === "function") { try { ok("ohneZusage"); } catch { /* journal */ } } return Promise.resolve("ohneZusage"); }   // un écrivain sans promesse (banc, hors app) : rien à attendre, rien à relire — le geste d'avant
   return stammdatenRueckpruefen(schreiben, pruefe, lesen ? { lesen } : undefined).then((st) => {
     if (st === "verloren") { if (typeof toast === "function") toast(`${was ? was + " · " : ""}${NICHT_GESPEICHERT_TEXT}`, "err"); }
     else if (typeof ok === "function") { try { ok(st); } catch { /* le journal ne bloque jamais */ } }
