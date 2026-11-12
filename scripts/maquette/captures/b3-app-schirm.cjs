@@ -1,4 +1,5 @@
-const { chromium } = require("/home/user/josan-app/node_modules/playwright");
+require("../../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+const { chromium } = require("../../lib/playwright-garde.mjs");
 const [, , tab, w, out, dpr = String(530/390)] = process.argv;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +w, height: 900 }, deviceScaleFactor: +dpr, timezoneId: "Europe/Berlin" });

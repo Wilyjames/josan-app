@@ -10,8 +10,9 @@
 //  Usage : node scripts/css-mobil/ma-antrag-pille.mjs [url] [sortie.json] [--mutant]
 //   --mutant : la phrase remise dans la bande (une pilule injectée dans .jd-band-ende) → rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-antrag-pille.json";
 const TABS = ["heute", "plan", "stunden", "chat", "tank", "material"];
