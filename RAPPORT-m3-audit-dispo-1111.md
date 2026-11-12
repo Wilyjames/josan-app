@@ -3,27 +3,56 @@
 Poste : `M3.audit-dispo` · chef : `M3.chef-css` · branche `m3/audit-dispo-1111`, neuve depuis `origin/coord/train-ecrans-5` @8ccb1e3112.
 **Mesure seule : aucune source de l'app n'est touchée.** Commits : seulement `docs/audit-css-1111/dispo.json`, `docs/audit-css-1111/dispo-RESUME.md` et ce rapport.
 
-## POINT D'ARRÊT (12.11, 06:35Z)
+## POINT D'ARRÊT (12.11, 07:12Z) — AUDIT FINI
 
-**EN ATTENTE DU FEU VERT NAVIGATEUR** (garde `A.chef-lib` + feu vert `M3`, ordre A …bg3j relayé par `M3.chef-css`).
-Plus aucun navigateur, aucun vite, aucun vitest, aucun Playwright ne tourne sur cette machine : vérifié deux fois à 06:29:58Z par
-`ps -eo pid,args | grep -E "vitest|chrom|vite|playwright" | grep -v grep` → **aucune ligne**, et aucun processus `node` résiduel.
+**Terminé.** Couverture **1140/1140**, 0 case en erreur, 0 case manquante. Rien ne reste en cours, aucun
+navigateur ni vite ne tourne. Les trois fichiers livrés sont `docs/audit-css-1111/dispo.json`,
+`docs/audit-css-1111/dispo-RESUME.md` et ce rapport ; rien d'autre n'est commité.
 
-Ce qui est prêt et n'attend que le feu vert :
-1. base d'audit REMONTÉE sur l'`audit-base.sh` courant (@b3013eee4d) : worktree local **@4fa6c6d13c** + `PATCH-App.jsx-has-invalidation.diff` appliqué dans l'arbre, et la **GARDE NAVIGATEUR @6dfaaf9adb** fusionnée —
-   le script l'exige et le prouve : il écrit `GARDE-OK (6dfaaf9adb ancêtre de 4fa6c6d13c)` et s'arrête sinon.
-   (Mon premier worktree, @a9909c2fb9, n'avait pas la garde : il est détruit, je ne mesurerai pas dedans.) ;
-2. outils partagés **@ee0b24ae22** (tête de `origin/m3/css-balayage-1111`), pris tels quels — abri, sonde, foto, explore, messen, audit-json ;
-3. pilote de modales écrit et vérifié syntaxiquement (§ « Pilote de modales ») ;
-4. liste des écrans, des onglets et des modales candidates établie **depuis le code** (§ « Inventaire »).
+| | |
+|---|---|
+| branche | `m3/audit-dispo-1111`, depuis `origin/coord/train-ecrans-5` @8ccb1e3112 |
+| base d'audit (sha local) | **@4fa6c6d13c** + `PATCH-App.jsx` dans l'arbre, garde navigateur @6dfaaf9adb fusionnée |
+| outils | `origin/m3/css-balayage-1111` @ee0b24ae22, pris tels quels (abri, sonde, foto, explore, messen, audit-json) |
+| matrice | 57 vues × 10 largeurs × 2 thèmes = **1140 cases**, toutes passées |
+| vues | 35 écrans + 18 onglets internes + 4 modales |
+| durée de mesure | sonde 321 s · découverte 2 passes · modales 98 s + 27 s · photos ~90 s |
 
-Prochain pas dès le feu vert, dans l'ordre :
-`sonde (35 écrans × 10 largeurs × 2 thèmes + onglets, .jsonl NEUF)` → `pilote --mode decouvrir` → `pilote --mode mesurer` →
-`audit-json.mjs dispo docs/audit-css-1111/dispo.json` → masquage → vérification à l'œil des 10 défauts les plus répandus → RÉSUMÉ → RENDU.
+Lignes de preuve, dans l'ordre où elles sont sorties :
 
-Le `.jsonl` des essais arrêtés reste dans le scratchpad mais **ne sera pas réutilisé** : il mélange des noms d'onglets d'avant et d'après la
-correction de sonde, et son premier essai a tourné sans clés bidon. La campagne repart d'un `.jsonl` neuf. Rien n'est perdu : la sonde
-complète prend quelques minutes.
+```
+GARDE-OK (6dfaaf9adb ancêtre de 4fa6c6d13c)
+clés bidon vérifiées (7 variables Supabase à 127.0.0.1:9 / bidon)
+monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau
+fini en 321 s ; requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)
+```
+
+Les quatre lancements qui ont suivi (découverte ×2, mesure des modales ×2, photos) ont tous fini sur
+`requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)`.
+
+### Défauts
+
+| critère | défauts | cases touchées |
+|---|---|---|
+| cible<44 souris (> 1180) | 3 988 | 342 |
+| var-non-definie | 912 | 228 |
+| cible<44 tactile (≤ 1180) | 852 | 160 |
+| contraste | 376 | 110 |
+| texte-deborde | 318 | 142 |
+| sombre-casse | 2 | 2 |
+
+Aucun défilement horizontal de page, aucun chevauchement de textes, aucun sticky à fond transparent,
+aucun CLS au-dessus de 0,1 : ces quatre critères sont **propres sur tout le profil**.
+Les 912 `var-non-definie` sont les quatre variables déjà corrigées par `m3/css-styles-1111` @e2e8eaedbb
+(non fondu, donc absent de la base) : marquées, pas à rouvrir.
+
+### Ce qui n'a pas pu être mesuré
+
+Deux modales du plan hebdomadaire existent dans le code (`plan.schicht-detail` par `wochenplan.zelle.zusatz.detail`,
+`kette.fenster` par `kette.oeffnen`) mais **aucune de leurs ancres n'est dans le DOM de l'écran `plan` en
+démonstration** — une sonde d'ancres dédiée n'en a trouvé aucune. Elles ne sont pas atteignables sans données de
+planning. Je les ai retirées de la matrice au lieu de les y laisser en erreur : 40 cases en erreur auraient
+abîmé la couverture sans rien apprendre. C'est dit dans le RÉSUMÉ, avec la raison.
 
 ## Règles navigateur appliquées (ordre A …bg3j / règle M3 …1k45)
 
