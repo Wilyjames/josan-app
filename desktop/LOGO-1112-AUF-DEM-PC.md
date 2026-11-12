@@ -1,4 +1,4 @@
-# Nouveau logo (12.11.2026) : les deux gestes qui ne se font que sur le PC du bureau
+# Nouveau logo (12.11.2026, icône finale « JC · Aurore » choisie par le propriétaire à 11:3xZ) : les deux gestes qui ne se font que sur le PC du bureau
 
 Le web (téléphone, PC, PWA installée) a déjà le nouveau logo : rien à faire.
 Deux paquets portent leur icône À L'INTÉRIEUR du fichier et doivent être recompilés
