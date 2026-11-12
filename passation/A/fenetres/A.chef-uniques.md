@@ -1,4 +1,4 @@
-# A.chef-uniques — session_016ocQJbAK3xyVBTf2pLvKnF — 08:24Z
+# A.chef-uniques — session_016ocQJbAK3xyVBTf2pLvKnF — 09:02Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 Sous-coordinateur du compte A pour les fichiers uniques : src/legacy/App.jsx (22520 lignes), src/lib/roles.js (1901), src/styles.js (21440, JETON PRÊTÉ à M3.chef-css pour F1–F4 + c-stat-08). Je reçois les FAUTES/PATCH App.jsx de tous (M2, M3, A.chef-lib…), je les porte ou je les confie à mes 2 fenêtres, je vérifie, je rends à A.chef-train (train) et à l'auteur.
@@ -10,7 +10,8 @@ Chaîne de battement : send_later « Bus A.chef-uniques 10 min », UNE seule ; n
 ## FAIT aujourd'hui
 PROD = 33b @ed6b4c7ad0 (coord/train-ecrans-5) = BASE DU 34.
 - ba06b2 @e98729ca0f — BA06-B2 ① puces Krank / « unbezahlt (kein Vertrag) » Lohn-Monat (App.jsx l.16734) ; banc chef-uniques-1111/lohnmonat-krank-unbezahlt-sichtbar 3/3 → EN PROD (express 33b 08:05Z).
-- a/chef-uniques-smart-1112 @6c03b7946b — porte les lignes App.jsx de M2 : CH2 l.225+20076, CH3 l.4449, CH5 l.5664, CH6 l.4040, CH1 l.226/4587/4589/4591/5218, JA9 l.19984 + merge des 6 branches m2/smart-*. Smart+assistent 56 f. 597/597, lecteurs 57 f. 681/681 → RENDU A.chef-train 08:23Z (train 34).
+- a/chef-uniques-smart-1112 @365a394fbf — lignes App.jsx de M2 : CH2 l.225+20076, CH3 l.4449, CH5 l.5664, CH6 l.4040, CH1 (version smart-f4) l.226/4587/4589/4591/5218, JA9 l.19984 + m2/smart-f1, ch3 @4a0fb8f2d2, f4, ch4 @92e15aedd7 (contient ch6 @a948661ec4), ja9, ch1, josan-ja8 @bb90d318dd. 94 f. : 1826 verts, 1 ROUGE rechte/rollen-inventar-wache:44 (src/modules/smart/radarRepository.js:28 RADAR_PROFILE par nom de rôle, M2). RENDU RETIRÉ (BLOQUE 08:50Z, bus …-gdbv) : ne pas monter.
+- a/chef-uniques-t38-1112 @05dc5c7180 — T38 R9-c : « RE setzen ✓ » grisé sans LN sous db:pflichten (App.jsx l.601, 14719, 14720) + m2/t38-r9-srv-1112 @5d5c6bff02 ; banc hôte chef-uniques-1112/t38-r9c-re-setzen-ohne-ln 2 rouges → 2 verts ; voisins 14 f. 103/103 ; rechte/w4 en cours → RENDU à faire.
 - a/chef-uniques-t43-1112 @613989b35f — T43 loupe : GlobalSearch.jsx l.30/65/66 + App.jsx l.5602 passent drole/mitarbeiterId + a/t43-1112 ; banc chef-uniques-1112/t43-lupe-reicht-profil-durch rouge→vert, 40 f. 390/390 → RENDU A.chef-train + A.chef-lib 08:02Z (34).
 - a/chef-uniques-hasinval-1111 @bd18fd48a7 — patch has-invalidation (App.jsx l.71, 3640-41, 19780, 19991) + m3 @7a9f2a8717 + 33b ; 72/72 → RENDU 08:23Z (34).
 - a/chef-uniques-magold-1111 @7bbb5a99e1 (styles/ma-app.js:738 + palette W3_MA), 95 f./345 → rendu (34).
@@ -32,6 +33,10 @@ PROD = 33b @ed6b4c7ad0 (coord/train-ecrans-5) = BASE DU 34.
 6. g (u-app3) dès qu'un porteur passe konto à AssistentFrage.jsx:534 / PlanungsPanel.jsx:283 ; aup-pj-01 @bfd3fd892d en réserve ; lotc = branche neuve.
 
 ## J'ATTENDS
+- M2.smart-f2 : correctif radarRepository.js:28 (droit sonder.smart_radar) → refaire le wagon smart (bus …-5vc5, 08:50Z).
+- M2 : arbitrage CH1 smart-f4 (porté) vs smart-f1 F1-CH1+CH2 @9b77a82869 (bus …-tczr, 09:01Z).
+- A.chef-lib : patch lib arbzgTor (JA4, m2/josan-ja4-1112 @e731613e58 tenu au quai ; bus …-3m3x).
+- M3.t34-45 : T45 sans nom de rôle (KENNZAHLEN_SCHIRM_PROFILE) + retirer faute-m3/ (bus …-degz, 08:28Z).
 - A.chef-lib : droit plan.archivieren au catalogue (bus 20261112T075004Z-A_chef-uniques-A_chef-lib-foja, 07:50Z).
 - M2 : plan_woche_archivieren lit le droit au lieu de 'administrator' (rouge rollen-inventar-wache:44) (bus 20261112T075006Z-A_chef-uniques-M2-5l4p ; copie A …-uaj5).
 - A.chef-lib : patch lib CH1 (PATCH-CH1-lib-beifahrer.diff).
@@ -39,6 +44,9 @@ PROD = 33b @ed6b4c7ad0 (coord/train-ecrans-5) = BASE DU 34.
 - u-app1 : RENDU T36 ; u-app3 : RENDU c, T34/T45.
 
 ## Pièges connus
+- AVANT TOUT RENDU : jouer aussi src/__tests__/rechte/*.test.* et src/__tests__/w4*/ (rollen-inventar-wache prend tout nom de rôle en dur ajouté par un module ; je l'ai raté une fois sur smart).
+- Deux fenêtres M2 envoient parfois deux patchs différents pour les mêmes lignes (CH1) : ne porter qu'une version, demander l'arbitrage à M2.
+- Un patch qui importe une lib pas encore montée (JA4 arbzgTor) casse le build : le tenir au quai.
 - Le hook session-start reconstruit /home/user/josan-app/dist avec les clés PROD à chaque reprise : le supprimer à chaque battement et à chaque reprise ; jamais npm run build, jamais servir dist/.
 - Bancs : worktree sous scratchpad, node_modules en lien, TZ=Europe/Berlin, TMPDIR COURT (mktemp -d /tmp/x.XXXX ; long = Chromium « Socket path too long »), env -u VITE_SUPABASE_{URL,KEY}{,_PRODUKTION,_STAGING}, --no-file-parallelism. Dans une fonction shell, « env -u … VAR=… cmd » : les -u AVANT les affectations.
 - Navigateur : seulement si 6dfaaf9adb est ancêtre, lancé par vitest, env -u ; les 77 scripts node navigateur sont INTERDITS.
