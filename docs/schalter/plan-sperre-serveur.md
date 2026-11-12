@@ -2,6 +2,7 @@
 
 12.11.2026. Migration `20261111429900_m2_plansperre_serveur.sql` (branche `m2/zero-plansperre-srv-1111`, qui porte aussi n473 `20261111429860`).
 Banc : `src/__tests__/zero-plansperre-1111/plansperre-serveur-pglite.test.js` (17 tests ; `PSP_PROD=1` = prod nue : 8 rouges).
+Suite : `20261111429950` (chemins directs, même interrupteur) — section « Chemins couverts / restants ».
 Constat : `docs/AUDIT-1111/plan.md:52` et `:84` (NON COUVERT serveur).
 État : **AUS partout** (aucune entrée). La migration posée seule ne change rien (banc « AUS = la prod mot pour mot »).
 
@@ -79,14 +80,53 @@ refus s'affiche « plan_woche_schreiben: nicht_planbar ». À livrer côté clie
 update public.app_config set value = value - 'plan.sperre_serveur' where key = 'read_from';
 select public.plan_sperre_serveur_ein();   -- attendu : false
 ```
-Immédiat, sans deploy. `mitarbeiter.planbar` posé sous EIN se réaligne à la prochaine écriture de pièce (aucun recalcul).
+Immédiat, sans deploy (vaut aussi pour 429950 : le trigger `trg_01_plan_sperre` et les greffes ne font rien sous AUS). `mitarbeiter.planbar` posé sous EIN se réaligne à la prochaine écriture de pièce (aucun recalcul).
 
-## Chemins d'écriture d'une affectation encore OUVERTS (non jugés par cet interrupteur)
-- REST direct `schicht_zeilen` (insert `plan.anlegen`, update `plan.write`) et `zuweisungen` (insert `plan.anlegen`, update `plan.write` ou soi-même).
-- KV `app_state` `plan:week:*` (copie de la semaine) : lue par des écrans et par `uebernahme_planung_schichten` / `uebernahme_plan_woche` (service_role).
-- `audit_g6_planzeilen_ma_nachziehen`, `backfill_zuweisungen_ersetzen` (service_role, rattrapage).
-Couverts : `plan_woche_schreiben`, `plan_woche_schreiben_zeile` (D9), `audit_b_plan_woche_eine_spalte`, `papierkorb_wiederherstellen_innen`
-(tous passent par le noyau) — une personne gesperrt remise depuis le Papierkorb est un ajout : refusée sous EIN.
+## Chemins couverts / restants (20261111429950, même interrupteur)
+Migration `20261111429950_m2_plansperre_reste.sql` (branche `m2/zero-plansperre-reste-1111`). Banc :
+`src/__tests__/zero-plansperre-1111/plansperre-reste-pglite.test.js` (28 tests ; `PSR_PROD=1` = sans la migration : 8 rouges).
+Mesure (toutes migrations, droits de prod, `planung = tables` et `schreib_zeile.plan_week = ein` comme en prod) — la même
+avec l'interrupteur AUS et EIN tant que 429950 n'est pas posée :
+
+| Chemin | Rôle | AUS | EIN (429900 seule) | EIN (429950) |
+|---|---|---|---|---|
+| RPC `plan_woche_schreiben` / `_zeile` (noyau) | plan.write | planifie | refusé | refusé |
+| REST insert / update `schicht_zeilen` (id, nom seul, abgerechnet) | plan.anlegen (administrator, geschaeftsfuehrung, teamleiter, einsatzleiter) | planifie | **planifie** | refusé `42501 nicht_planbar` |
+| REST insert / update `schicht_zeilen` | plan.write seul (kraftstoff, fuhrpark, materialwirtschaft, ln_manager) | refusé (audit_g6) | refusé | refusé (même message) |
+| REST insert / update (personne, Schicht) `zuweisungen` | plan.anlegen | planifie | **planifie** | refusé `42501 nicht_planbar` |
+| REST update `zuweisungen` (personne) | plan.write seul / Mitarbeiter (soi-même, autre Schicht) | refusé (plan_spalten_rechte) | refusé | refusé (même message) |
+| KV `plan:week:<tag>` d'une semaine ABSENTE des tables | plan.write | écrit (lue par les écrans Mitarbeiter) | **écrit** | refusé `42501 nicht_planbar` |
+| KV `plan:week:<tag>` d'une semaine PRÉSENTE dans les tables | plan.write | remplacée par les tables (plan_week_kopie_wache) | idem | idem |
+| `uebernahme_plan_woche` / `uebernahme_planung_schichten`, `backfill_zuweisungen_ersetzen`, `audit_g6_planzeilen_ma_nachziehen` | service_role | planifie | planifie | **exemptés** (planifie) |
+
+Mécanisme (EIN) :
+- `schicht_zeilen` : greffe de `audit_g6_plan_tabellen_wache` (la garde des écritures DIRECTES : `josan.intern` absent,
+  `current_user` authenticated ; elle garde aussi d'autres tables du plan, la greffe ne vaut que pour `schicht_zeilen`) →
+  `plan_sperre_zeile_pruefen` : gemeldet ET abgerechnet (id, sinon `plan_zeile_ma_aufloesen(kv_id, nom)`).
+- `zuweisungen` : **trigger neuf `trg_01_plan_sperre`** (BEFORE INSERT OR UPDATE, `plan_sperre_zuweisung_wache`, INVOKER,
+  écritures directes seulement). Trigger plutôt que greffe : les gardes existantes de la table sont SECURITY DEFINER et ne
+  voient pas le rôle de l'appelant. Ce n'est pas un trigger de `public.app_state` (c-eventlog ⑤ inchangé).
+- `plan:week:*` : greffe de `plan_week_kopie_pruefen` : une semaine absente des tables écrite au KV seul est jugée par
+  `plan_sperre_pruefen` comme une écriture neuve. Le client en prod (`tables`) n'écrit la copie qu'APRÈS les tables
+  (`kvKopie`, `planung.js:864`) ou plus du tout (`schreib_zeile.plan_week`, copie serveur) : il n'est pas touché.
+- Règle partout : AJOUT seulement (personne absente de la ligne d'avant et de la Schicht avec la même fonction / Zweitfunktion),
+  jour ≥ aujourd'hui (Berlin), fonction fermée (`plan_sperre_ma_gesperrt`). Ne sont jugés que ceux qui planifient
+  (plan.anlegen / plan.write) ou la personne elle-même : les autres gardent le refus de la RLS (pas d'oracle).
+- Exemptés : les rattrapages service_role RECOPIENT une donnée déjà écrite (semaine KV → tables, KV → zuweisungen par la
+  fonction edge `backfill`, id d'une personne déjà nommée dans la ligne). Sous EIN, aucune semaine KV neuve ne peut plus
+  porter un ajout gesperrt (greffe ci-dessus) ; une semaine orpheline écrite AVANT l'allumage serait recopiée telle quelle :
+  ne lancer une reprise qu'après le comptage ci-dessous.
+
+Qui perd quoi (en plus de 429900) : administrator, geschaeftsfuehrung, teamleiter, einsatzleiter perdent l'ajout DIRECT
+(REST, hors RPC) d'un homme gesperrt dans `schicht_zeilen` / `zuweisungen` ; tout rôle plan.write perd l'écriture au KV
+d'une semaine absente des tables qui ajoute un gesperrt. Aucun écrivain de l'application ne fait ces gestes.
+
+Compter les semaines KV orphelines (lecture seule) : `select count(*) from public.app_state a where a.key like 'plan:week:%'
+and not exists (select 1 from public.plan_wochen w where w.tag = substring(a.key from 11) and w.deleted_at is null);`
+
+Restent : le mode `planung = kv`/`dual` (le KV y est la source : la greffe ne joue qu'en `tables`) ; le déplacement d'une
+Schicht entière (`schichten.datum`) qui emmène ses personnes ; un client forcé en `kv` par `localStorage['v2:read_from']`
+(`planung.js:97` et `:158`) voit son écriture refusée (côté client).
 
 ## Limites connues
 - Le serveur juge à aujourd'hui : une pièce qui expire entre aujourd'hui et la Schicht n'est pas vue (le client la voit).
