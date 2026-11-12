@@ -213,3 +213,27 @@ Les autres `var(--x)` sans définition restent ouvertes.
 
 > Les textes relevés sur les écrans de paie (lohn, lohnauto, lohnmonat, loehne) et tout nom de
 > personne sont remplacés par « [masqué] » dans `admin.json` : sélecteurs et mesures restent intacts.
+
+
+## Voiles relevés dans le code et NON mesurés
+
+Les 12 voiles relevés dans le CODE (RAPPORT § 5) et NON mesurés. Les 12 écrans ont tous été visités par la découverte ; 7 des 8 écrans concernés y ont rendu un ouvreur (la carte d'aide de page). Les voiles ci-dessous ne s'ouvrent donc pas par un bouton de premier niveau portant un libellé, un aria-label ou un title — la seule chose que la découverte clique. Elle s'arrête en outre aux 30 premiers ouvreurs d'un écran.
+
+| Écran | Voile | Source | Chemin qu'il faudrait |
+|---|---|---|---|
+| plan | Schicht-Detail | `src/legacy/App.jsx:12237` | ouvrir d'abord une CASE de la grille de la semaine (une vacation). Ce n'est pas un bouton libellé : la case porte son texte en enfants, pas en libellé d'ouvreur. |
+| plan | Tag duplizieren | `src/legacy/App.jsx:12096` | passer par l'en-tête d'un JOUR de la grille, puis son action de duplication. |
+| plan | Sollbesetzung | `src/legacy/App.jsx:11960` | en-tête de jour, puis l'action d'effectif cible. |
+| plan | Änderungen übertragen | `src/legacy/App.jsx:12028` | n'apparaît qu'APRÈS une modification du plan : il faut d'abord changer quelque chose, ce que la découverte ne fait pas. |
+| fzliste | Fahrzeug-Bereich (détail / création) | `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | cliquer une LIGNE de véhicule de la liste. |
+| fzprotokoll | Übergabe-Protokoll | `src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx` | cliquer une ligne de protocole, ou l'action de remise portée par la ligne. |
+| material | Material-Aktion | `src/modules/material/components/MaterialAktionSheet.jsx` | cliquer une ligne de matériel, puis son action. |
+| datencenter | Dokument-Ansicht + Prüf-Dialog | `src/modules/datencenter/components/{DatencenterView,DokumentPruefDialog}.jsx` | ouvrir une vignette ou une ligne de document ; le dialogue de contrôle vient ensuite, depuis la vue du document. |
+| postfach | Datei-Vorschau du Baustellen-Postfach | `src/modules/dateien/components/BaustellenPostfach.jsx` | cliquer une ligne de FICHIER du postfach. Les boutons libellés de l'écran (Akte, Checkliste, Kontrolle vorbereiten, Postfach herunterladen) naviguent ou téléchargent, ils n'ouvrent pas de voile. |
+| showroom | Team-Gruppen | `src/modules/chat/components/TeamGruppen.jsx` | SEUL écran des 67 où la découverte n'a trouvé AUCUN ouvreur, pas même la carte d'aide. L'entrée de groupe ne porte aucun libellé lisible par la découverte. |
+| konto | Passwort ändern | `src/legacy/App.jsx:3607` | À VÉRIFIER : l'écran a été visité et a rendu un ouvreur. Donc, soit « Passwort ändern » n'était pas dans les 30 premiers ouvreurs collectés, soit il ouvre un panneau EN PLACE que la règle de calque (peint ET haut de plus de 80 px) refuse de compter comme voile. Les deux se tranchent en relançant la découverte sur ce seul écran, sans la limite de 30. |
+| (tous) | Recherche globale · Bestätigen | `src/components/{GlobalSearch,Bestaetigen}.jsx` | la recherche globale s'ouvre par la loupe du BANDEAU, qui n'est ni dans main ni dans .inhalt : la découverte ne la voit pas. Bestätigen est une confirmation qui ne paraît qu'après une action destructrice — les garde-fous l'écartent EXPRÈS. Ces deux-là demandent un chemin nommé à la main, pas une découverte. |
+
+**12 voiles non mesurés.** Le seul voile atteint — la carte d'aide de page —
+n'était PAS dans le relevé par le code : la découverte en a trouvé un de plus, et aucun de ceux
+qui étaient attendus.

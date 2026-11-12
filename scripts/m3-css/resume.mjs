@@ -13,8 +13,8 @@
 // =============================================================================
 import fs from "node:fs";
 
-const [src, out, fp] = process.argv.slice(2);
-if (!src || !out) { console.error("usage : resume.mjs <admin.json> <admin-RESUME.md> [faux-positifs.json]"); process.exit(2); }
+const [src, out, fp, vf] = process.argv.slice(2);
+if (!src || !out) { console.error("usage : resume.mjs <admin.json> <admin-RESUME.md> [faux-positifs.json] [voiles-non-atteints.json]"); process.exit(2); }
 const d = JSON.parse(fs.readFileSync(src, "utf8"));
 // Verdicts de la vérification à l'œil, un fichier à part : { "critère|sélecteur": "faux positif : <raison>" | "défaut réel" }.
 // Tant qu'une entrée manque, le résumé écrit « À VÉRIFIER » — jamais « vérifié » avant de l'avoir été.
@@ -111,5 +111,22 @@ l.push(`| Écran / onglet / modale | Genre | ok | avec défaut | erreur | manqua
 for (const [n, e] of [...ecrans.entries()].sort((a, b) => a[0].localeCompare(b[0]))) l.push(`| \`${n}\` | ${genre(n)} | ${e.ok} | ${e.def} | ${e.err} | ${e.manq} |`);
 l.push("", `> Les textes relevés sur les écrans de paie (lohn, lohnauto, lohnmonat, loehne) et tout nom de`,
   `> personne sont remplacés par « [masqué] » dans \`admin.json\` : sélecteurs et mesures restent intacts.`, "");
+// 12.11 (demande M3.chef-css) : ce qui N'A PAS été mesuré se dit dans le résumé, pas seulement dans
+// le rapport. Un lecteur qui ne lit que le résumé doit savoir où s'arrête la couverture. La liste
+// vit dans un fichier à part ; si le fichier manque, on l'ÉCRIT QUAND MÊME, en disant qu'il manque —
+// un silence se lirait comme « tout est mesuré ».
+l.push("", "## Voiles relevés dans le code et NON mesurés", "");
+if (vf && fs.existsSync(vf)) {
+  const v = JSON.parse(fs.readFileSync(vf, "utf8"));
+  l.push(v.note, "", `| Écran | Voile | Source | Chemin qu'il faudrait |`, `|---|---|---|---|`);
+  for (const x of v.voiles) l.push(`| ${x.ecran} | ${x.voile} | \`${x.source}\` | ${x.chemin} |`);
+  l.push("", `**${v.voiles.length} voiles non mesurés.** Le seul voile atteint — la carte d'aide de page —`,
+    `n'était PAS dans le relevé par le code : la découverte en a trouvé un de plus, et aucun de ceux`,
+    `qui étaient attendus.`);
+} else {
+  l.push("**Liste non renseignée** : le générateur a été lancé sans fichier de voiles. La couverture",
+    "des modales est donc INCONNUE dans ce résumé — ne pas la lire comme nulle ni comme complète.");
+}
+
 fs.writeFileSync(out, l.join("\n"));
 console.log(`résumé écrit : ${out} (${ecrans.size} écrans/onglets/modales, ${top.length} défauts en tête)`);
