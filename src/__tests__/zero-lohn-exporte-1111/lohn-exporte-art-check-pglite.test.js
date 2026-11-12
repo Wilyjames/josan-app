@@ -92,13 +92,15 @@ describe("② chaque art écrite par le code passe", () => {
   it("par l'écrivain réel : reprise_lohn_buero_aus_kv ← lohnExportEintrag (client)", async () => {
     const items = REFS.map(([art, ref], i) => ({ ...lohnExportEintrag(art, ref, null), id: `zle-r${i}`, ts: "2026-11-01T10:00:00Z" }));
     for (const it of items) expect(ARTEN).toContain(it.art);
-    // « gesamt » : exportTyp('gesamt') = 'GESAMT', hors lohn_exporte_typ — la
-    // reprise l'écarte par son filtre de typ (jamais par le CHECK d'art).
-    expect(items.find((x) => x.art === "gesamt").typ).toBe("GESAMT");
+    // RÉÉCRITURE DÉCLARÉE (M2, 12.11, avec m2/fix-lohnexport-typ-1111) : l'ancienne
+    // version figeait le défaut (exportTyp('gesamt') = 'GESAMT', hors
+    // lohn_exporte_typ, écarté par le filtre de typ de la reprise l.710-711).
+    // Avec le fix client, « gesamt » est un CSV : la reprise prend les 8 pièces.
+    expect(items.find((x) => x.art === "gesamt").typ).toBe("CSV");
     const r = await reprise("zle1:", items);
-    expect(Number(r[0].uebernommen)).toBe(items.length - 1);
+    expect(Number(r[0].uebernommen)).toBe(items.length);
     const arten = await q(`select art, count(*)::int n from public.lohn_exporte where source_key like 'zle1:%' group by 1 order by 1`);
-    expect(arten.map((x) => x.art)).toEqual(["csv", "datev", "excel", "pdf"]);
+    expect(arten.map((x) => x.art)).toEqual(["csv", "datev", "excel", "gesamt", "pdf"]);
     // rejeu : rien de neuf, rien ne tombe
     expect(Number((await reprise("zle1:", items))[0].uebernommen)).toBe(0);
   });
