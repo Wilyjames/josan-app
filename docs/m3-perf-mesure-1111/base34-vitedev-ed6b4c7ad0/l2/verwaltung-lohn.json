@@ -1,0 +1,84 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "verwaltung",
+   "ev": {
+    "bootAn": 916,
+    "bootAus": 2217,
+    "txt": "P | Guten Morgen, P-Rolle-Verwaltung 👋 | JOSAN | COCKPIT | Suchen … | Ctrl K | Tutorial | Assistenz | Controlling | D",
+    "menue": 2217,
+    "ruhe": 3630
+   },
+   "menue_ms": 2217,
+   "req_bis_menue": 18,
+   "kb_bis_menue": 377,
+   "statik_kb_gz_bis_menue": 0,
+   "statik_n_bis_menue": 79,
+   "req_bis_ruhe": 32,
+   "kb_bis_ruhe": 384,
+   "db_ms": 537,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "138-389 POST token",
+    "478-747 rechte_katalog",
+    "493-786 role_permissions 60KB",
+    "514-801 role_permissions 50KB",
+    "541-797 profiles",
+    "925-1180 (app:demoglobal,plan:index)",
+    "931-1184 plan_wochen",
+    "934-1188 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1198-1515 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 81KB",
+    "1219-1547 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1244-1514 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1248-1800 POST rpc/plan_wochen_lesen 70KB",
+    "1521-1787 POST rpc/app_state_eigen_viele_lesen[app:stammdaten]",
+    "1536-1798 POST rpc/app_state_eigen_viele_lesen[state:antraege+state:conf2+state:dispoprofiles]",
+    "1792-2046 (app:stammdaten)",
+    "1803-2058 (state:antraege,state:dispoprofiles)",
+    "2061-2322 (state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen)",
+    "2070-2330 state:verwaltung"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:lohnauto (introuvable ; menu : Tutorial | SMART› | ▾ | Assistenz | Josan-Assistent | STEUERUNG› | ▾ | Controlling | PLANUNG3› | ▾ | Disposition | Wochen-Übersicht | Wochenbilanz | Baustellen-Postfach3 | Datencenter | KOMMUNIKATION2› | ▾ | Kommunikation | Anträge2 | Abwesenheiten | MEINE AUFGABEN› | ▾ | Meine Aufgaben | UNTERKUNFT & FAHRTEN› | ▾ | Unterkunft | FUHRPARK› | ▾ | Fuhrpark | Kfz-Kosten | PERSONAL & KOSTEN21› | ▾ | Personal | Schulungen | Urlaub | Bestätigungen | Kosten | PSA & Kleidung | Medizin. Unterlagen | VERWALTUNG4› | ▾ | Verwaltung & System | QUALITÄT› | ▾ | Qualitätsmanagement | PROTOKOLL› | ▾ | Protokoll & Archiv | TEAM› | ▾ | Mein Konto | ☑)"
+    ],
+    "ms_klick_bis_letztes": 0,
+    "statik_kb_gz_gesamt": 0,
+    "statik_kb_gz_schirm": 0,
+    "statik_schirm": [],
+    "req_schirm": 0,
+    "kb_schirm": 0,
+    "doppelt": [],
+    "req_liste": [],
+    "knoten": 963,
+    "titel": "Assistenz",
+    "lt_n": 0,
+    "lt_max": 0,
+    "lt_summe": 0
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 2,
+    "gesamt": 2,
+    "req_gesamt": 33,
+    "schluessel": 3
+   }
+  }
+ ]
+}
