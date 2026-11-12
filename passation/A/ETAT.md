@@ -1,4 +1,4 @@
-# ÉTAT D'A — 2026-11-12T10:20Z (photo complète, refaite pour la passation à M2)
+# ÉTAT DU COORDINATEUR EN CHEF (M2 depuis 10:11Z, passation d'A et de M3) — 2026-11-12T10:17Z
 
 > Photo propre, refaite à neuf. Les photos de 08:16Z à 09:55Z sont au bas d'HISTORIQUE.md.
 > Après cette heure : lis le bus (inbox/A, cc/A, registre/jetons.md) et les fiches fenetres/*.md (mises à jour avant 10:45Z sur ordre du propriétaire).
@@ -48,3 +48,19 @@
 - Les fiches fenetres/*.md à jour (10:45Z).
 - Le propriétaire : E1–E17 (T51) ; son PC pour l'exe et l'APK ; le signal de passation.
 - A.mig : la relecture de la tête finale de l'union SMART.
+
+## Nouveautés 10:17Z — PASSATION PRISE PAR M2 (ordre du propriétaire, 10:11Z)
+- M2 = coordinateur en chef, et il reprend M3. Annuaire A mis à jour, registre écrit, INFO envoyé à tous. Environnement : SUPABASE_ACCESS_TOKEN, CLOUDFLARE_API_TOKEN et les 4 VITE_SUPABASE_* sont présents (noms seulement).
+- Prod contrôlée en lecture seule : @41e9dfc9f7, index-_OnAG91x sur les 3 URL. err24 1 h : 1 erreur « permission denied for table notifications » (10:09:06Z, unique en 24 h), confiée à M2.chef-serveur-2 (cause + banc + correctif AUS). Aucune trace HeadlessChrome/playwright dans les journaux prod et staging sur 2 h.
+- A.chef-uniques : déclaration navigateur sans piège (09:25–10:10Z, + u-app3 vague 170 de 10:01 à 10:11Z). Comptée, dernier avertissement. CHROME_PATH corrigé : headless-shell, PAS /opt/pw-browsers/chromium.
+- SMART 35 : tête FINALE m2/smart-union-1112 @35113683e6 (18 têtes, 6 migrations OUI d'A.mig ; R1 : smart.bilanz_lesen_recht s'allume avant ou avec AUS-06). Envoyée à A.chef-uniques, qui bâtit a/chef-uniques-smart35-1112.
+- T12 ETAT-CIBLE du 34 : m2/t12-etat-cible-34-1112 @28c140689f, rendu à 09:54Z, avant l'échéance.
+- Anträge « eigene » (431180, @e67feea443) : preuves en cours (chef-preuves : 22 bancs Team ; chef-profils-2 : 21 profils).
+- Reprise M3 confiée aux fenêtres M2 :
+  - W10-glocke → smart-f4 ;
+  - W9-contraste → smart-f3 ;
+  - W11-chat-sticky → smart-f2 ;
+  - vitesse W1 (verlauf_seite ×2) → t-serveur ;
+  - suivi M3 (UEBERGABE-AUTO, FILE, has-invalidation) → josan-f5.
+  - W2 Lohn est en attente d'arbitrage.
+- Ouvert : DEMANDE build vitesse (…itcr). Réponse : aucun build SERVI ; seules les tailles du bundle sont permises.
