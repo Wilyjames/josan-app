@@ -11,6 +11,14 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const CLEF = /(?:\bname|anzeigename|vorname|nachname|mitarbeiterName|erstellerName|fahrer)\s*:\s*"([^"]{3,40})"/g;
+// 12.11 (M3.audit-admin) : un mot GÉNÉRIQUE n'est pas quelqu'un, par quelque chemin qu'il entre.
+// Le compte de démonstration et les gabarits d'essai en fournissent : gardés, ils mettent un mot
+// courant sous surveillance PARTOUT — la porte s'est ainsi refusée à son propre code. Elle vaut
+// pour les DEUX chemins d'entrée (moitié d'un nom composé, et civilité suivie d'un mot), sans quoi
+// la liste traite le même mot différemment selon la façon dont elle l'a trouvé. Un nom composé
+// reste surveillé EN ENTIER, formes collées comprises : on ne perd rien sur une personne, parce que
+// personne ne s'appelle ainsi. GÉNÉRIQUE SEULEMENT : pas un seul nom propre ici.
+const GENERIQUE = /^(MA|Test|Demo|Admin|Alt|Neu|Neuer|Jetzt|Nacht|Lager|Einsatz|Weg|Zahl|PM|TL|Niemand|Unbekannt|System|Server|Standard|Muster|Beispiel|Vorlage|Gast)$/i;
 const COMPOSE = /^[A-ZÄÖÜ][a-zäöüß]{2,}(?:[- ][A-ZÄÖÜ][a-zäöüß]{2,})+$/;   // « Prénom Nom », pas un nom de fichier
 
 // 12.11 (M3.audit-admin) : un `name:` ne nomme pas toujours quelqu'un. Un INTITULÉ DU MÉTIER se
@@ -38,16 +46,11 @@ export function nomsDe(racine) {
       if (!COMPOSE.test(v) || chose(t, m.index)) continue;
       noms.add(v);
     }
-    for (const m of t.matchAll(/(?:Hr\.|Fr\.|Herr|Frau)\s([A-ZÄÖÜ][a-zäöüß]{2,})/g)) noms.add(m[1]);
+    for (const m of t.matchAll(/(?:Hr\.|Fr\.|Herr|Frau)\s([A-ZÄÖÜ][a-zäöüß]{2,})/g)) if (!GENERIQUE.test(m[1])) noms.add(m[1]);
   }
   // chaque moitié compte : un nom de famille seul doit tomber comme le nom complet…
-  // 12.11 (M3.audit-admin) : …SAUF une moitié GÉNÉRIQUE. Le compte de démonstration s'appelle
-  // « Demo-Saat » : sa moitié « Demo » met le mot « demo » sous surveillance PARTOUT — jusque dans
-  // le code de la porte elle-même, qui s'est refusée à elle-même. Une porte qui crie sur son propre
-  // vocabulaire finit désarmée, et ce jour-là il n'y a plus personne derrière. Le nom composé reste
-  // surveillé en entier, formes collées comprises : on ne perd aucune protection sur une personne,
-  // car personne ne s'appelle « Test » ni « System ». La liste reste GÉNÉRIQUE : pas un nom propre.
-  const GENERIQUE = /^(MA|Test|Demo|Admin|Alt|Neu|Neuer|Jetzt|Nacht|Lager|Einsatz|Weg|Zahl|PM|TL|Niemand|Unbekannt|System|Server|Standard|Muster|Beispiel|Vorlage|Gast)$/i;
+  // …SAUF une moitié GÉNÉRIQUE (voir GENERIQUE plus haut). Une porte qui crie sur son propre
+  // vocabulaire finit désarmée, et ce jour-là il n'y a plus personne derrière.
   for (const n of [...noms]) for (const p of n.split(/[- _.]/)) if (p.length > 2 && !GENERIQUE.test(p)) noms.add(p);
   if (!noms.size) throw new Error("aucun nom relu dans " + racine + "/src/lib — la liste ne sait pas ce qu'elle garde");
   // 12.11 (constat buero) : la sonde COLLE les textes voisins — un nom ressort sous la forme

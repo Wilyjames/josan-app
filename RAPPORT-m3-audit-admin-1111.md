@@ -242,42 +242,59 @@ Cases avec au moins un défaut 1768, sans défaut 932. Par critère : `cible<44`
 `ln›` 9, `assistent›` 5, `plan›` 4. Porte : **code 0** sur le JSON (porte à deux régimes) et sur les
 deux fichiers de prose (`porte.mjs --texte`). Tentatives sortantes : **0** à chaque lancement.
 
-### En cours — PILOTE DE MODALES, arrêté avant le premier clic
+### En cours — MODALES : découverte faite, mesure en cours
 
-Le pilote `pilote-modales.mjs` (racine du worktree d'audit) est écrit, recâblé sur `abri.mjs`,
-mais **il n'a pas encore tourné**. Je l'ai lancé puis arrêté aussitôt en recevant les leçons de
-`M3.audit-gf` (07:43Z) : il lui manque les deux garde-fous. Journal du piège : 0 ligne, donc
-aucun clic n'a eu lieu.
+Les trois garde-fous demandés par `M3.audit-gf` sont posés (`pilote-modales-admin.mjs`, versé à la
+racine à l'octet près) : origine des `a[href]`, ouvreurs destructeurs **sur mot entier**, survie du
+menu latéral après chaque clic. Le mot entier n'est pas un détail : un motif `melden` en
+sous-chaîne emporte `Rückmelden` et `Krankmeldung` avec `Abmelden`.
 
-**Ce qui reste à lui ajouter avant de le relancer** :
-1. ne jamais cliquer un `a[href]` dont l'origine n'est pas celle de la page — le pilote de `gf` a
-   cliqué un partage WhatsApp, l'abri l'a coupé, banc rouge ;
-2. écarter les ouvreurs destructeurs. Attention au motif : « melden » attrape **Abmelden** et
-   déconnecte le pilote dès le premier écran ;
-3. après chaque clic, vérifier que `.side [data-view]` est toujours là ; sinon rouvrir le contexte.
+**Découverte : un seul voile, et je ne compte pas ce que je n'ai pas mesuré.** 66 ouvreurs sur 66
+écrans, piège à 0 ligne, preuve verte. Les deux classes rapportées
+(`tut-karte tut-seite-karte tut-karte-mitte` et le même jeu dans un autre ordre) sont **le même
+voile** : la carte d'aide de page, ouverte par « Diese Seite erklären » (61 écrans) ou « 0 / 1 »
+(5 écrans).
 
-**COMMANDE EXACTE à relancer**, depuis la racine du worktree d'audit, après `rm -rf "${R:?}/dist"` :
+Les **11 autres voiles du § 5 ne sont pas atteints**. Ils sont relevés dans le code, pas mesurés.
+La découverte ne clique que des boutons de premier niveau portant un libellé, un `aria-label` ou un
+`title` ; les autres voiles demandent une ligne ouverte d'abord, une icône sans libellé, ou un
+onglet. C'est une limite de la méthode, pas une absence de modales dans le profil.
+
+**Mesure en cours** : 66 cases `<écran>⧉Seitenhilfe` × 10 largeurs × 2 thèmes = 1 320 cases. Le
+contenu de ce voile est propre à chaque écran, donc les 66 ne font pas double emploi.
+
+Commande, depuis la racine du worktree d'audit, après `rm -rf "${R:?}/dist"` :
 
 ```
-PIEGE_LOG=$S/piege-decouverte.log scripts/m3-css/lanceur-sur.sh \
+PIEGE_LOG=$S/piege-modales.log scripts/m3-css/lanceur-sur.sh \
   env M3_INSTRUMENT=pilote-modales.mjs \
-      M3_ARGS='["--decouvrir","--out","'$S'/decouverte.json"]' \
-      M3_PREUVE=$S/decouverte.preuve.txt \
+      M3_ARGS='["--mesurer","--cibles","'$S'/cibles-modales.json","--out","'$S'/modales.jsonl"]' \
+      M3_PREUVE=$S/modales.preuve.txt \
   npx vitest run --project baenke scripts/m3-css/instrument.test.js
 ```
 
-puis la passe de mesure sur les voiles trouvés :
+`cibles-modales.json` se refait depuis `decouverte.json` en ajoutant `nom: "Seitenhilfe"` à chaque
+entrée — le mode mesure l'exige, et sans lui les cases s'appellent `<écran>⧉undefined`.
 
-```
-M3_ARGS='["--mesurer","--cibles","'$S'/decouverte.json","--out","'$S'/modales.jsonl"]'
-```
+### Masqueur et porte versés (@7cd03ad8d6)
 
-et la refonte du JSON par `audit-json.mjs --racine <worktree d'audit> admin
-docs/audit-css-1111/admin.json <jsonl…>`, le `--racine` étant indispensable : la sortie s'écrit
-depuis mon clone, sur ma branche, alors que la mesure porte sur l'arbre d'audit.
+`scripts/m3-css/porte-deux-regimes.mjs` et `noms.mjs`, à l'octet près ce qui a masqué `admin.json`.
+En les versant, la porte **s'est refusée à elle-même** : la moitié générique du compte de
+démonstration mettait un mot courant sous surveillance jusque dans le code de la porte. J'ai donc
+écarté les mots **génériques** — ceux du compte de démonstration, de l'essai et du gabarit — et je
+l'ai fait sur les **deux chemins d'entrée** de la liste (moitié d'un nom composé, et civilité suivie
+d'un mot) : sans cela, la liste traitait le même mot différemment selon la façon dont elle l'avait
+trouvé. Un nom composé reste surveillé en entier, formes collées comprises ; personne ne s'appelle
+« essai », donc aucune protection n'est perdue. Trois témoins repassés après coup (nom de famille
+seul → FERMÉE ; forme collée → masquée ; JSON livré → code 0).
 
-Le § 5 liste les 12 voiles relevés **dans le code** ; ils ne sont pas encore mesurés. Le compte de
-135 écrans porte sur des écrans et des onglets, **pas** sur des modales.
+La liste des mots génériques est dans `noms.mjs` et ne contient **pas un seul nom propre** : une
+porte dont le code porterait une liste de noms serait sa propre fuite.
+
+**`masquer.mjs` n'a PAS été versé, et c'est voulu** : ma copie de travail est plus ancienne que
+celle du chef et porte des noms de collègues dans un commentaire et dans un exemple. La version
+déjà versée les a retirés. Qui rejoue la chaîne depuis une copie de scratchpad risque de les
+remettre dans le dépôt.
 
 ### Prochaine étape, dans l'ordre
 
