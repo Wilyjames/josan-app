@@ -21498,7 +21498,7 @@ function MaAntraege({onTeam,antraege,name,meId=null,setModal,me,data,toast,setLn
          deplie la Schicht a confirmer. */
       onZuSchichten={zurSchicht?(ziel)=>{setBereich(null);zurSchicht(ziel);}:null}/>;
   if(bereich==="ln")
-    return<SakraLnBereich data={data} name={name} me={me} toast={toast} onSync={lnSync} nurLesen={nurLesen} antraege={antraege}
+    return<SakraLnBereich data={data} name={name} me={me} toast={toast} onSync={lnSync} nurLesen={nurLesen} antraege={antraegeAlle}
       onZurueck={()=>zurueckZuTeam&&onTeam?onTeam():setBereich(null)}/>;
   // P5 : trois dossiers distincts. Tausch et Vorschuss ne partagent plus le
   // même écran ; le Check-in reste une action autonome.
