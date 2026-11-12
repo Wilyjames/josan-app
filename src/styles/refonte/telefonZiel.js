@@ -163,3 +163,9 @@ export function tabletZiel(css) {
 // Les liens à classe de bouton (a.btn-wa, a.ca-btn) en sont. Souris : rien. Coque (.side) : lot suivant.
 export const TABLET_GESTE_CSS = `@media (pointer:coarse){`
   + `.shell:not(#tel-tablet) .main :is(a[class*=btn],${QUER_GESTE})${HORS}{min-height:var(--tap);min-width:var(--tap)}}`;
+
+// 12.11.2026 · M2.reste-non-fait (403 tactile, la COQUE, après le RENDU W9 de smart-f3) — le menu latéral et son pied
+// (menue-eintrag-* 40, ordnung 36, profils 40, Hell/Dunkel et A−/A+ 32×32, « Standard ▾ » 34, « Abmelden » 34 au doigt,
+// rnf-403-tactile.json @ae9bd587f0) : même cure générique que .main, sur .side. Souris : rien.
+export const TABLET_COQUE_CSS = `@media (pointer:coarse){`
+  + `.shell:not(#tel-tablet) .side :is(a[class*=btn],${QUER_GESTE}){min-height:var(--tap);min-width:var(--tap)}}`;
