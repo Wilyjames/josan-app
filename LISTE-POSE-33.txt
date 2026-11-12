@@ -32,3 +32,6 @@ supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql | MAN
 # 428000 / 430100 : INSCRITES au registre en staging ET en prod (A, 20:48Z). Au 33 : fichier + entrée de manifeste seulement, SANS pose. Hors liste.
 # ===== EXPRESS 33a (après la pose du 33) — A.mig §11.40 : OUI =====
 supabase/migrations/20261111429600_l21_lohn_stammdaten_felder.sql | m2/zero-l21-lohn-stammdaten-1111 @e62b14c19d | aucun interrupteur (élargissement seul : stamm garde tout, lohn s'ajoute ; OUI d'A)
+# A7 — A.mig §11.42 : OUI ; ORDRE IMPÉRATIF 429305 PUIS 429310 (429310 seule = P0001) ; 429300 (train 34) saute ① ensuite
+supabase/migrations/20261111429305_m2_material_schalter_form.sql | m2/zero-a7-express-1111 @f2599a7644 | inerte (forme « schalter » seule, aucune règle ne la nomme avant 429310)
+supabase/migrations/20261111429310_m2_material_ma_nicht_erhalten.sql | m2/zero-a7-express-1111 @f2599a7644 | interrupteur read_from["material.ma_nicht_erhalten"] AUS (absent = refus d'aujourd'hui, mot pour mot)
