@@ -1003,6 +1003,10 @@
       "koerper:fuhrpark_protokoll_zeit_fehler(p_neu jsonb, p_liste jsonb, p_jetzt timestamp with time zone)",
       "trigger:app_state.trg_17_fuhrpark_protokoll_datum",
       "trigger:dokumente_wache_probe.probe_trg_17_fuhrpark_protokoll_datum"
+    ],
+    "20261112418520": [
+      "koerper:app_state_teilrecht_garde()",
+      "koerper:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)"
     ]
   },
   "jamais": {
