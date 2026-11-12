@@ -28,8 +28,9 @@ import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 import { historieVon, mitarbeiterFuerFahrzeugAm, PANNE_STATUS } from "../logic.js";
+import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 
-const tag = (t) => new Date(Date.now() + t * 86400000).toISOString().slice(0, 10);
+const tag = (t) => berlinTagPlus(berlinTag(new Date()), t);  //  mois/jour de Berlin, comme le code (bancs datés, A.q-waechter)
 
 const basis = () => ({
   fahrzeuge: [], zuordnungen: [], ereignisse: [], kfzKosten: [], versicherungen: [],
