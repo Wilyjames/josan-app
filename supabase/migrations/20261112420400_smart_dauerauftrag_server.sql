@@ -92,6 +92,15 @@ begin
 end
 $$;
 
+-- Les deux aides ne sont appelées que par les portes définisseur de ce fichier et par la contrainte
+-- CHECK de smart_dauerauftraege (écrite en direct par service_role seul). Personne d'autre ne les
+-- exécute : anon EXPLICITE (BLOQUE A.chef-uniques …orzc, NON A.mig …eahn : en prod, les privilèges
+-- par défaut de Supabase rendent execute à anon même après un revoke from public).
+revoke all on function public.smart_dauer_rhythmus_ok(jsonb) from public, anon, authenticated;
+revoke all on function public.smart_dauer_letzter_termin(jsonb, timestamptz) from public, anon, authenticated;
+grant execute on function public.smart_dauer_rhythmus_ok(jsonb) to service_role;
+grant execute on function public.smart_dauer_letzter_termin(jsonb, timestamptz) to service_role;
+
 -- ON DELETE CASCADE (remarque A.mig) : un ordre permanent est un réglage PERSONNEL du compte,
 -- sans valeur de preuve (ni paie, ni plan, ni LN : il n'écrit rien, il prépare et attend un oui).
 -- Un profil n'est jamais effacé par l'app (désactivation = aktiv false, qui garde tout et que la
