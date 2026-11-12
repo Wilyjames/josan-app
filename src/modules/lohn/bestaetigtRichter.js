@@ -20,7 +20,11 @@ import * as wocheLib from "../../lib/woche.js";
 // É1 (A.chef-lib, a/ba11-e1-1111 @f64f2b9738) : la porte TOR (lib/woche.js) ne lit pas app_config elle-même ; elle
 // reçoit sa source ici. lohn/logic.js (donc ce module) est chargé au démarrage par App.jsx:532. Sans le wagon
 // lib, la fonction n'existe pas et rien n'est branché (AUS).
-if (typeof wocheLib.bestaetigtEinRichterQuelleSetzen === "function") wocheLib.bestaetigtEinRichterQuelleSetzen((k) => schalterAn(k) === true);
+// Lecture SÛRE d'un export du wagon lib : un `vi.mock("lib/woche.js")` sans cet export LÈVE à la simple lecture
+// (zf05-krank-telefonisch, rouge sur cette branche) — absent ou illisible = rien n'est branché (AUS).
+const wocheFn = (n) => { try { const f = wocheLib[n]; return typeof f === "function" ? f : null; } catch { return null; } };
+const quelleSetzen = wocheFn("bestaetigtEinRichterQuelleSetzen");
+if (quelleSetzen) quelleSetzen((k) => schalterAn(k) === true);
 
 export const BESTAETIGT_EIN_RICHTER_SCHALTER = "lohn:bestaetigt_ein_richter";
 var BESTAETIGT_EIN_RICHTER;   // undefined = la carte app_config ; true/false = forcé par un banc
@@ -28,7 +32,7 @@ export function bestaetigtEinRichter() {
   if (BESTAETIGT_EIN_RICHTER !== undefined) return BESTAETIGT_EIN_RICHTER;
   try { return schalterAn(BESTAETIGT_EIN_RICHTER_SCHALTER) === true; } catch { return false; }
 }
-export function bestaetigtEinRichterSetzen(an) { BESTAETIGT_EIN_RICHTER = an == null ? undefined : !!an; if (typeof wocheLib.bestaetigtEinRichterSetzen === "function") wocheLib.bestaetigtEinRichterSetzen(an); }   // un seul réglage de banc pour la paie ET la porte (É1)
+export function bestaetigtEinRichterSetzen(an) { BESTAETIGT_EIN_RICHTER = an == null ? undefined : !!an; const f = wocheFn("bestaetigtEinRichterSetzen"); if (f) f(an); }   // un seul réglage de banc pour la paie ET la porte (É1)
 
 /** Les cartes que la paie juge : AN = normalisées comme celles de la porte TOR ; AUS = telles quelles. */
 export function confKartenDerPaie(conf, conf2) {
