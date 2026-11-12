@@ -266,3 +266,11 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
 - md5 70182497151e898a6e0876d8b6d95e68 à A.mig (…xe07) ; RENDU M2 (…re6v) et M1 (…gf83).
 - Bancs sous le piège, N=0 : foto-eigen 12 verts, dat-storage-bucket 13 verts (dat-04 ×2 retournés), 11 rouges sans le fichier ; m02 vert (9 clés) ; voisins 45 fichiers.
 - Verdicts A.mig reçus (…asrd) : 418560 OUI, 418610 OUI. Plan 418600 OUI (…bh3g) : à écrire.
+### it.fails C · 418600 dat-05 (12.11 15:00–15:13Z), branche m1/ba-02-itfails-c1-1112 @43f4fdbe10
+- Plan OUI d'A.mig (…bh3g). Une table dérivée app_state_datei_segment, tenue par diff ; segmente est gardé ; create or replace des 3 fonctions. md5 cae5029f07dd5a6c967a600354be2475, envoyé à A.mig (…f9ee).
+- Lecture par le Mitarbeiter, 60 empreintes : 43 → 42 ms avec 418600 ; 41 → 126 ms sans (contrôle). En buffers : +240 avec, +1440 sans, même compte sur deux runs.
+- Écriture de state:lohn : +40 à 60 ms à cause du diff ; signalé à A.mig.
+- Banc de parité neuf : 7 rouges sans le fichier. Le CONSTAT de dat-dateien-perf compte maintenant des buffers (les assertions en ms étaient instables, c'est dit au RENDU). L'it.fails de dat-05 est retourné.
+- Défaut trouvé : w4-reihenfolge était rouge depuis 418550 (dans l'ordre B, lot L 111200 écrasait la greffe de ln_einreichen). Corrigé dans le banc (NACH_32), sans changer de migration.
+- 69635980a8 : la fiche ln-07 dit qu'EIN ouvre une vraie lecture (note d'A.mig). c-eventlog ⑤ : la ligne 418540 a été envoyée à A.chef-train (…v0q5).
+- Les 14 cas sont traités. Tous les md5 sont chez A.mig ; restent en attente les verdicts sur 418540 et 418600.
