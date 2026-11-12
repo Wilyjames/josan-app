@@ -92,6 +92,14 @@ begin
 end
 $$;
 
+-- ON DELETE CASCADE (remarque A.mig) : un ordre permanent est un réglage PERSONNEL du compte,
+-- sans valeur de preuve (ni paie, ni plan, ni LN : il n'écrit rien, il prépare et attend un oui).
+-- Un profil n'est jamais effacé par l'app (désactivation = aktiv false, qui garde tout et que la
+-- garde refuse) ; s'il l'est par l'administration, ses ordres et préparations n'ont plus de
+-- propriétaire ni de lecteur possible : les garder ferait des orphelins illisibles. Même raison
+-- pour smart_vorbereitungen → smart_dauerauftraege. Aucun nom de rôle ici : la porte est le
+-- compte actif lui-même (chacun ses ordres, les seize profils), il n'existe pas de droit
+-- « assistent » dans le Rechte-Editor à consulter.
 create table if not exists public.smart_dauerauftraege (
   profil              uuid        not null references public.profiles (id) on delete cascade,
   id                  text        not null check (char_length(id) between 1 and 120),
