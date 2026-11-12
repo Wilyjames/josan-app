@@ -1,0 +1,31 @@
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index b1cbdd1ae6..81256d8a0a 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -108,7 +108,7 @@ import { bedarfsprognose } from "../lib/bedarfsprognose.js";
+ import { vorschauHorizont, VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MIN,
+   VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_STANDARD } from "../lib/vorschauAblauf.js";
+ import Bestaetigen from "../components/Bestaetigen.jsx"; import { kontenAusCache, kontenMerken, kontenCacheBinden } from "../lib/kontenCache.js"; import ZahlFeld from "../components/ZahlFeld.jsx"; import SichtAnker from "../components/SichtAnker.jsx"; import { zahlAnzeige } from "../lib/zahlEingabe.js"; /* AUD-D09-301 (04.11.2026) : la saisie décimale du lot g3 */
+-import FrageHost from "../components/FrageHost.jsx";
++import FrageHost from "../components/FrageHost.jsx"; import { arbzgZelle } from "../modules/assistent/arbzgZelle.js";   // JA4 (12.11) : l écran demande à la porte ArbZG de T37 avant le geste (josan.arbzg_tor ET planung:arbzg_streng ; AUS = comme avant)
+ import { frage } from "../lib/frage.js"; import { urlaubImVergangenen, URLAUB_VERGANGEN_TEXT } from "../modules/abwesenheit/arbeitStattUrlaub.js";
+ // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
+ import { echtzeitSammler, relesenAuftrag, relesenVereinen, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer, echtzeitPlaner, alleDrossel } from "../lib/echtzeitAbgleich.js"; import { einzelLauf, leseBuendel, wochenBehalten, wochenGleich } from "../lib/refreshLauf.js"; import { versionsTout } from "../lib/versionsTout.js";   // EGRESS-TOUT 29.10.2026   // W2 P03
+@@ -9661,7 +9661,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
+     const e=zellenEntscheidung({zelle,feld,wert,stammdaten:data.stammdaten,
+       tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion,nachtEnde(bi,d)),
+       funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
+-    return e.erlaubt?{erlaubt:true}:{erlaubt:false,grund:zellenRefusText(e,tt,dateLabel)||""};};
++    if(e.erlaubt){const az=arbzgZelle({week,bi,pi,d,feld,wert,drole});if(!az.erlaubt)return{erlaubt:false,grund:az.grund};} return e.erlaubt?{erlaubt:true}:{erlaubt:false,grund:zellenRefusText(e,tt,dateLabel)||""};};   // JA4 (12.11) : l essai à blanc dit le refus de T37
+   const setP=(bi,pi,d,f,v)=>{
+     // S13 — LE MOIS CLOS REFUSE LA CELLULE. C'est la porte qui écrit le NOM
+     // d'un homme sur un jour : elle fabrique la paie. Aucune exception, pas
+@@ -9709,7 +9709,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
+     const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
+       tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion,nachtEnde(bi,d)),
+       funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
+-    if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return false;}
++    if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return false;} const az=arbzgZelle({week,bi,pi,d,feld:f,wert:v,drole});if(!az.erlaubt){toast(az.grund,"err");return false;}   // JA4 (12.11) : la Schicht que T37 refuserait n est pas posée ; l exception (droit sonder.arbzg_ausnahme) va à la porte de T37
+     // n°422 (K-0263, confirmé à l'écran le 29.08) : la pose d'un nom au plan
+     // — et son retrait — n'écrivaient AUCUNE ligne au Verlauf. La rubrique A13
+     // (la trace) l'exige : qui a mis qui, où, quel jour.

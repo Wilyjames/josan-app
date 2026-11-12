@@ -75,7 +75,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 // l'onglet LNW : deux magasins, une seule couture (`aktenRegisterAus`).
 import { sGet } from "../../../lib/storage.js";
 import { AKTEN_KEY, aktenRegisterAus } from "../../../lib/akte.js";
-import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
+import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { projekteRepository } from "../../projekte/repository.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
@@ -1441,7 +1441,7 @@ export default function LnManagementView(props) {
                     <td className="r" data-l={tt("Ablehnquote")}><b style={{ color: c }}>{q}%</b></td>
                   </tr>);
                 })}</tbody></table></div>
-            : <div className="empty">{tt("Noch keine Leistungsnachweise erfasst.")}</div>}
+            : <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty">{tt("Noch keine Leistungsnachweise erfasst.")}</div></LeerOderFehlerSchalter>}
         </Sec>}
 
       {/* ---------- Dateien : LN + Tankbelege (bearbeiten & löschen) ---------- */}
@@ -1458,7 +1458,7 @@ export default function LnManagementView(props) {
                 <button className="linkbtn" onClick={() => oeffnen(e)}>⬇ {tt("öffnen")}</button>
                 <button className="linkbtn del" onClick={() => dateiLoeschenFragen(e)} data-anker="ln.ln-management.datei-loeschen" data-ln-management-key={e.key}>🗑 {tt("löschen")}</button>
               </div>))
-            : <div className="empty">{tt("Keine LN-Dateien gespeichert.")}</div>}
+            : <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty">{tt("Keine LN-Dateien gespeichert.")}</div></LeerOderFehlerSchalter>}
 
           {/* 516 : les Leistungsnachweise nés du Wochenplan (507), rangés dans
               la Dokumentenablage : une ligne par pièce, son état, ce qui reste
@@ -1475,7 +1475,7 @@ export default function LnManagementView(props) {
                   <span className="grow fns">✍ {tt((LN_STATUS_META[e.lnStatus] || {}).label || "")} · {tt("Version")} {e.dokument.version}
                     {e.dokument.offen ? ` · ${tt("Noch zu ergänzen")}: ${e.dokument.offen}` : ""}</span>
                 </div>))
-              : <div className="empty">{tt("Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.")}</div>;
+              : <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty">{tt("Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.")}</div></LeerOderFehlerSchalter>;
           })()}
 
           {/* ============================================================
@@ -1512,7 +1512,7 @@ export default function LnManagementView(props) {
                   onClick={() => ansicht.oeffnen(b.dateiId, tt("Tankbeleg"))}>👁 {tt("öffnen")}</button>
                 <button className="linkbtn del" onClick={() => mgmt.tankbelegDateiLoeschen(b)} data-anker="ln.ln-management.tankbeleg-datei-loeschen" data-ln-management-key={b.belegId}>🗑 {tt("löschen")}</button>
               </div>))
-            : <div className="empty">{tt("Keine Tankbelege mit Datei.")}</div>}
+            : <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty">{tt("Keine Tankbelege mit Datei.")}</div></LeerOderFehlerSchalter>}
         </Sec>}
 
       {/* ---------- Verlauf « qui a fait quoi » ---------- */}
@@ -1556,7 +1556,7 @@ export default function LnManagementView(props) {
                     <span className="fns">{v.akteur} · {v.ts ? new Date(v.ts).toLocaleString(activeLocale()) : ""}</span>
                   </div>);
               })}</div>
-            : <div className="empty">{tt("Noch keine Aktionen protokolliert.")}</div>}
+            : <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty">{tt("Noch keine Aktionen protokolliert.")}</div></LeerOderFehlerSchalter>}
         </Sec>}
 
       {/* ---------- E3 · LE DOSSIER DE LN (update 11) ----------

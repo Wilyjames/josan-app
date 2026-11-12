@@ -81,7 +81,7 @@ import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, 
 // 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Baustellen-Postfach : un seul comportement, un seul journal.
-import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import FuhrparkSuche from "../suche/FuhrparkSuche.jsx"; import ListenFilter from "../../gemeinsam/ListenFilter.jsx"; import { listePasst } from "../../gemeinsam/modulSuche.js"; import { useFuhrparkFilter } from "../suche/useFuhrparkFilter.js"; import { fahrzeugFelder, postfachFelder, ereignisFelder, protokollFelder, fuehrerscheinFelder, versicherungFelder, kostenFelder, fahrtenFelder } from "../suche/listenFelder.js"; import { rufSchluessel } from "../rufSchluessel.js"; import { stilEinsetzen as fuhrparkZieleStil } from "./fuhrparkZieleStil.js";   /* M3.css-cibles-2 (12.11.2026, wagon W5c) : zone de 44 px du sélecteur des Fahrten en tactile, posée dans <head> — aucun fichier de plus dans dist/assets, et le fichier garde ses 2377 lignes (banc lauf4-fuhrpark-suche ⑤) */
+import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import FuhrparkSuche from "../suche/FuhrparkSuche.jsx"; import ListenFilter from "../../gemeinsam/ListenFilter.jsx"; import { listePasst } from "../../gemeinsam/modulSuche.js"; import { useFuhrparkFilter } from "../suche/useFuhrparkFilter.js"; import { fahrzeugFelder, postfachFelder, ereignisFelder, protokollFelder, fuehrerscheinFelder, versicherungFelder, kostenFelder, fahrtenFelder } from "../suche/listenFelder.js"; import { rufSchluessel } from "../rufSchluessel.js"; import { stilEinsetzen as fuhrparkZieleStil } from "./fuhrparkZieleStil.js";   /* M3.css-cibles-2 (12.11.2026, wagon W5c) : zone de 44 px du sélecteur des Fahrten en tactile, posée dans <head> — aucun fichier de plus dans dist/assets, et le fichier garde ses 2377 lignes (banc lauf4-fuhrpark-suche ⑤) */ import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le véhicule (AUS smart.verbunden_alle)
 
 const lKm = (v) => `${String(v).replace(".", ",")} l/100 km`;
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -192,7 +192,7 @@ export function FahrzeugEffizienz({ e }) {
   );
 }
 
-function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [], effizienz = null }) {
+function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [], effizienz = null, verbundenWelt = null }) {   // CH5 : le monde du volet Verbunden, lu par la liste
   const st = statusInfo(f.status);
   const tuev = tuevInfo(f.tuevBis);
   const v = effektiverVerbrauch(f, einstellungen);
@@ -233,7 +233,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
       <div className="kf-lt-akt no-print">
         <button className="btn-ghost sm" data-anker="fp.fahrzeug-bearbeiten" onClick={() => bearbeiten(f)}>✎ {tt("Bearbeiten")}</button>
         <button className="btn-ghost sm" data-anker="fuhrpark-fahrzeug-loeschen" data-id={f.id} onClick={() => loeschen(f)}>🗑 {tt("Löschen")}</button>
-      </div>
+      </div><VerbundenKnopf objekt={{ art: "fahrzeug", id: f.id }} welt={verbundenWelt} />
     </div>
   );
 }
@@ -492,7 +492,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   // consommation réelle, places occupées) est dit « nicht gemessen », jamais 0.
   const effizienz = useMemo(() => Object.fromEntries((fp.fahrzeuge || []).map((f) =>
     [f.id, effizienzAnzeige(f, effizienzDaten[f.id], null, { sitzeFn: sitzplaetze })])),
-  [fp.fahrzeuge, effizienzDaten]);
+  [fp.fahrzeuge, effizienzDaten]); const verbundenWelt = useMemo(() => ({ jetzt: new Date().toISOString(), fahrzeuge: fp.fahrzeuge || null, fzZuordnungen: fp.zuordnungen || null, stammdaten: { mitarbeiter: mitarbeiter || [] }, fzEreignisse: fp.ereignisse || null, fzKosten: fp.kfzKosten || null }), [fp.fahrzeuge, fp.zuordnungen, fp.ereignisse, fp.kfzKosten, mitarbeiter]);   // PLAN SMART 12.11 · CH5 : ce que la liste a DÉJÀ lu, rien de plus (une clé absente = « nicht gelesen »)
   const unnoetig = useMemo(() => {
     // Le motif « … ohne gefahrene Kilometer » affirmerait une absence de
     // kilomètres que personne ici n'a relevée : il se tait tant que le parc
@@ -549,7 +549,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
               ? <FahrzeugFormular key={f.id} start={form} speichern={fp.speichern}
                   schliessen={() => setForm(null)} toast={toast} />
               : <FahrzeugKarte key={f.id} f={f} einstellungen={fp.einstellungen} mitarbeiter={mitarbeiter}
-                  loeschen={loeschen} zuordnungen={fp.zuordnungen} effizienz={effizienz[f.id]}
+                  loeschen={loeschen} zuordnungen={fp.zuordnungen} effizienz={effizienz[f.id]} verbundenWelt={verbundenWelt}
                   bearbeiten={(x) => setForm({ ...LEERES_FORMULAR, ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" })} />
           ))}
         </div>

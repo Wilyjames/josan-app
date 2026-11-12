@@ -16,7 +16,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { uid } from "../../../lib/format.js";
 import { useAnschlaege } from "../hooks.js";
-import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei, gueltigBisTag, tagLokal } from "../logic.js";
+import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei, gueltigBisTag, tagLokal } from "../logic.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { ANSCHLAEGE_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 function zielgruppeLabel(z) {
   if (!z || z === "alle") return tt("Alle");
@@ -332,7 +332,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
 
         <div className="an-liste">
           {an.liste.length === 0
-            ? <div className="empty">{tt("Noch keine Anschläge.")}</div>
+            ? <LeerOderFehlerSchalter quelle={ANSCHLAEGE_KEY}><div className="empty">{tt("Noch keine Anschläge.")}</div></LeerOderFehlerSchalter>
             : an.liste.map((a) => {
                 const gelesen = an.hatGelesen(a.id);
                 //  S62 — cet avis me vise-t-il, MOI, aujourd'hui ? (même règle

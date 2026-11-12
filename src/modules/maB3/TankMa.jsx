@@ -11,7 +11,7 @@ import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfG
 import { euro } from "../../lib/format.js";
 import { useKraftstoff, useFahrzeuge } from "../kraftstoff/hooks.js";
 import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../kraftstoff/logic.js";
-import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx";
+import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx"; import { MeineKraftstoffWochen } from "../kraftstoff/components/KraftstoffDossier.jsx"; // M2.reste-non-fait : Wortlaut 523 ① (collé)
 import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
 import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../kraftstoff/tankHeld.js";
 import Blatt from "./Blatt.jsx";
@@ -195,6 +195,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </p>
         </section>
   );
+  const wochenArchiv = <MeineKraftstoffWochen me={me} name={name} karte />;   // M2.reste-non-fait : Wortlaut 523 ① — AUS kraftstoff:wochen_archiv : rend null
   const list = (
         <section className="mx-card" id="tk-liste">
           <div className="mx-sec-h">
@@ -330,7 +331,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {list}
             </div>
             <div className="mx-col">
-              {woche}
+              {woche}{wochenArchiv}
               {konto}
             </div>
           </>
@@ -338,7 +339,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           <>
             {hero}
             {warn}
-            {woche}
+            {woche}{wochenArchiv}
             {list}
             {konto}
             <div style={{ height: "6px" }} />

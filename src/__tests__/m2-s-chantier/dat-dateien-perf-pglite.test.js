@@ -19,6 +19,7 @@ import fs from "node:fs";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als } from "../droits-fuites/_basis.js";
+import { spielen } from "../bugs947/l15/_pglite-dekor.js";
 
 let db;
 /** DAT_MESSUNG=<fichier> écrit les mesures (chiffres nus) ; sinon la console. */
@@ -40,8 +41,28 @@ const roh = async (sql) => { await db.exec("set session_replication_role = repli
 const KEYS60 = Array.from({ length: 60 }, (_, i) => "file:p" + (i + 1));
 const KEYS200 = Array.from({ length: 200 }, (_, i) => "file:p" + (i + 1));
 
-/** Les quatre blobs que le juge relit, à n entrées chacun (aucune ne cite un file:p*). */
-const bloecke = (n) => roh(`
+/** Les quatre blobs que le juge relit, à n entrées chacun (aucune ne cite un file:p*).
+ *  12.11.2026 · M1.ba-02 (dat-05, 418600) : roh() écrit en replica, ce qui ÉTEINT
+ *  trg_99_app_state_datei_vorkommen (421970) — le banc mesurait un monde SANS segments, que la prod n'a
+ *  pas. Après l'écriture brute, une réécriture À L'IDENTIQUE hors replica passe par le chemin réel : le
+ *  déclencheur AFTER tourne et pose les segments (comme toute écriture de la prod). */
+const QUELLEN4 = ["state:lohn", "state:dokumentationen", "state:antraege", "state:personalakte"];
+const bloecke = async (n) => { await bloeckeRoh(n); await db.query("update public.app_state set value = value where key = any($1)", [QUELLEN4]); };
+/** Les buffers (shared hit) de la requête entière, dans la session de `wer`, au 2e appel : une mesure
+ *  DÉTERMINISTE (pas d'horloge). Le nœud du haut compte ceux de ses enfants et des juges qu'il appelle. */
+async function puffer(wer, sql, p) {
+  const f = async () => { let h = 0;
+    for (let i = 0; i < 2; i++) h = Number((await q("explain (analyze, costs off, buffers on, timing off) " + sql, p))
+      .map((r) => r["QUERY PLAN"]).join("\n").match(/Buffers: shared hit=(\d+)/)[1]);
+    return h; };
+  return als(db, wer, f);
+}
+/** dat-05 · LE MONDE SANS 418600 (contrôle) : les trois fonctions de 421970 rejouées dans une transaction ANNULÉE. */
+async function ohne418600(fn) {
+  await db.exec("begin");
+  try { await spielen(db, "20261111421970_s_chantier_datei_segmente.sql"); return await fn(); } finally { await db.exec("rollback"); }
+}
+const bloeckeRoh = (n) => roh(`
   delete from public.app_state where key in ('state:lohn', 'state:dokumentationen', 'state:antraege', 'state:personalakte');
   insert into public.app_state (key, value) values
    ('state:lohn', (select jsonb_agg(jsonb_build_object('id', 'l' || g, 'maId', 'm' || (g % 200), 'fileId', 'lf' || g, 'notiz', repeat('x', 120)))::text from generate_series(1, ${n}) g)),
@@ -61,8 +82,9 @@ afterAll(async () => { if (db) await db.close(); });
 
 describe("dat-05 · le juge d'un file:<id> relit les blobs d'état à chaque clé", () => {
   const M = {};
-  it("CONSTAT : 60 empreintes (kv_dateien_stand) — l'index est pris, la policy coûte ; le coût suit la taille des blobs", async () => {
+  it("CONSTAT (contrôle, monde SANS 418600) : 60 empreintes (kv_dateien_stand) — l'index est pris, la policy coûte ; le coût suit la taille des blobs", async () => ohne418600(async () => {
     await bloecke(10);
+    M.pufferOhne = { klein: await puffer("ma", "select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [KEYS60]) };
     const gr = (await q("select sum(octet_length(value))::int o from public.app_state where key in ('state:lohn','state:dokumentationen','state:antraege','state:personalakte')"))[0].o;
     M.nackt = await ms(null, "select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [KEYS60]);
     M.klein = {};
@@ -73,6 +95,7 @@ describe("dat-05 · le juge d'un file:<id> relit les blobs d'état à chaque cl�
     M.gross = {};
     for (const w of ["teamleiter", "ma"]) M.gross[w] = await ms(w, "select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [KEYS60]);
     M.grossMeta = await ms("teamleiter", "select * from public.app_state_datei_meta_kopf($1)", [KEYS200]);
+    M.pufferOhne.gross = await puffer("ma", "select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [KEYS60]);
     const p = await plan("ma", "select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [KEYS60]);
     melden(`dat-05 · blobs ${gr} o → ${gg} o · 60 empreintes : sans RLS ${M.nackt.ms.toFixed(1)} ms · Teamleiter ${M.klein.teamleiter.ms.toFixed(0)} → ${M.gross.teamleiter.ms.toFixed(0)} ms · `
       + `Mitarbeiter ${M.klein.ma.ms.toFixed(0)} → ${M.gross.ma.ms.toFixed(0)} ms · meta_kopf 200 clés (Teamleiter) ${M.kleinMeta.ms.toFixed(0)} → ${M.grossMeta.ms.toFixed(0)} ms`);
@@ -82,14 +105,35 @@ describe("dat-05 · le juge d'un file:<id> relit les blobs d'état à chaque cl�
     expect([M.klein.ma.n, M.gross.ma.n, M.klein.teamleiter.n, M.kleinMeta.n, M.grossMeta.n]).toEqual([60, 60, 60, 200, 200]);
     // la policy, pas l'index : la même lecture sans RLS est au moins 10 fois plus courte
     expect(M.klein.teamleiter.ms / M.nackt.ms).toBeGreaterThan(10);
-    // le coût suit les blobs : le Mitarbeiter paie au moins 3 fois plus quand ils passent de 9 Ko à 2,7 Mo
-    expect(M.gross.ma.ms / M.klein.ma.ms).toBeGreaterThan(3);
-    expect(M.grossMeta.ms / M.kleinMeta.ms).toBeGreaterThan(2);
-  }, 300000);
+    // le coût suit les blobs : quand ils passent de 9 Ko à 2,7 Mo, le Mitarbeiter lit plus de 1 000 buffers de
+    // plus (le tableau segmente décompressé à chaque clé). Mesure déterministe (12.11.2026, dat-05 / 418600) :
+    // le rapport en ms (« ≥ 3× ») tombait sous 3 selon la charge de la machine.
+    melden(`dat-05 · contrôle sans 418600 · Mitarbeiter, buffers ${M.pufferOhne.klein} → ${M.pufferOhne.gross}`);
+    // ANCIENNES ASSERTIONS (jusqu'au 12.11.2026), gardées ici ; retirées parce qu'INSTABLES (en ms, selon la
+    // charge : 2,14 chez A.mig au lieu de > 3) et remplacées par le compte de buffers ci-dessous.
+    // Valeur de banc changée, déclarée à M2 par M1.
+    //   expect(M.gross.ma.ms / M.klein.ma.ms).toBeGreaterThan(3);
+    //   expect(M.grossMeta.ms / M.kleinMeta.ms).toBeGreaterThan(2);
+    expect(M.pufferOhne.gross - M.pufferOhne.klein).toBeGreaterThan(1000);
+    expect(M.gross.ma.ms).toBeGreaterThan(M.klein.ma.ms);
+    expect(M.grossMeta.ms).toBeGreaterThan(M.kleinMeta.ms);
+  }), 300000);
 
-  it.fails("S-CHANTIER dat-05 : lire 60 empreintes ne coûte pas plus cher au Mitarbeiter quand les blobs d'état grossissent (rapport < 1,5)", async () => {
-    expect(M.gross.ma.ms / M.klein.ma.ms).toBeLessThan(1.5);
-  });
+  it("S-CHANTIER dat-05 (418600) : lire 60 empreintes ne coûte pas plus cher au Mitarbeiter quand les blobs d'état grossissent (rapport < 1,5)", async () => {
+    await bloecke(10);
+    const klein = await ms("ma", "select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [KEYS60]);
+    const pk = await puffer("ma", "select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [KEYS60]);
+    await bloecke(3000);
+    const gross = await ms("ma", "select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [KEYS60]);
+    const pg = await puffer("ma", "select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [KEYS60]);
+    melden(`dat-05 · avec 418600 · Mitarbeiter ${klein.ms.toFixed(0)} → ${gross.ms.toFixed(0)} ms · buffers ${pk} → ${pg}`);
+    expect([klein.n, gross.n]).toEqual([60, 60]);
+    expect(gross.ms / klein.ms).toBeLessThan(1.5);
+    // déterministe : la croissance en buffers n'est plus qu'un niveau d'index par recherche (au plus 60 clés ×
+    // 4 blobs = 240, la table enfant passant de 152 à 27 442 lignes), contre plus de 1 000 sans 418600
+    expect(pg - pk).toBeLessThanOrEqual(60 * 4);
+    expect(M.pufferOhne.gross - M.pufferOhne.klein).toBeGreaterThan(4 * (pg - pk));
+  }, 300000);
 });
 
 describe("dat-06 · public.dateien : dateien_select rejoue le juge du fichier à chaque ligne", () => {

@@ -54,6 +54,16 @@ const fadenAuf = async (page, anker) => { await page.click(`[data-anker='team.ze
 const senden = async (page, text) => { const ta = page.locator("textarea").first(); await ta.fill(text); await ta.press("Enter"); await warte(1200); };
 const letzteBlase = (page) => page.evaluate(() => { const m = [...document.querySelectorAll(".m")].pop(); return m ? { klasse: m.querySelector(".bub").className, text: m.innerText.replace(/\n/g, " ") } : null; });
 
+/* RÉÉCRITURE DÉCLARÉE (zéro rouge, train 34 ; A.u-app1, ordre de A 06:21Z) : depuis le hotfix Team 88504a86bd (ordre de
+   Wilfrid), le bloc du haut de Team (rubriques, bandeau Push, recherche, puces) s'ouvre REPLIÉ au bureau (kommAnsicht.js kopfZuStart).
+   On le déplie d'abord par son chevron, et on attend l'ÉTAT data-kopf="auf", pas un délai. Étape ajoutée ; aucune assertion touchée. */
+async function kopfAuf(page) {
+  await page.waitForSelector("#komm-maquette #app[data-kopf]", { state: "attached", timeout: 30000 });
+  if (await page.evaluate(() => document.querySelector("#komm-maquette #app").getAttribute("data-kopf") === "zu"))
+    await page.click('[data-anker="team.kopf.umschalten.liste"]');
+  await page.waitForSelector('#komm-maquette #app[data-kopf="auf"]', { state: "attached", timeout: 15000 });
+  return page.evaluate(() => document.querySelector("#komm-maquette #app").getAttribute("data-kopf"));
+}
 describe("PARCOURS 027 · Team de l'Einsatzleitung", () => {
   it("P027-1 · Téléphone : Retour dans un fil ouvert → on reste dans Team (/showroom), le fil se ferme, la liste revient", async () => {
     const { ctx, page } = await team();
@@ -140,6 +150,7 @@ describe("PARCOURS 027 · Team de l'Einsatzleitung", () => {
 
   it("P027-5 · Recherche d'un mot d'un message ancien (« Abrechnung », fil Annie) : trouvé, ou la liste ne dit pas « Nachrichten »", async () => {
     const { ctx, page } = await team({ breite: 1366, hoehe: 768 });
+    expect(await kopfAuf(page), "le bloc du haut est déplié").toBe("auf");
     await page.getByPlaceholder("Suchen").first().fill("Abrechnung");
     await warte(600);
     const r = await page.evaluate(() => ({

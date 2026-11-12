@@ -45,7 +45,7 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js";
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx"; import AblehnungKorrigieren from "../../bestaetigung/components/AblehnungKorrigieren.jsx"; import { useBestaetigung } from "../../bestaetigung/hooks.js";   // HOTFIX 10.11.2026 (Wilfrid) : une Schicht refusée puis travaillée — la ligne où on clique « Durchgeführt » porte aussi le geste qui corrige le refus (même ligne : les numéros de ce fichier sont cités par LAUF-4)
-import KpiKachel from "../../../components/KpiKachel.jsx";
+import KpiKachel from "../../../components/KpiKachel.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { DURCH_KEY } from "../logic.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 // r3638 · K1-BAU-MATUX : die gemeinsame Kachel — `onOpen` macht sie klickbar (Tastatur, Fokus, Zeiger).
 const Kpi = KpiKachel;
@@ -515,9 +515,9 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         <div className="sec-b">
           {df.laedt && <div className="hint">{tt("Lädt …")}</div>}
           {!df.laedt && !sichtbar.length &&
-            <div className="empty">{filter === "offen"
+            <LeerOderFehlerSchalter quelle={DURCH_KEY}><div className="empty">{filter === "offen"
               ? tt("Nichts offen — alle beendeten Schichten sind erfasst.")
-              : tt("Noch keine Schicht dieser Woche ist beendet.")}</div>}
+              : tt("Noch keine Schicht dieser Woche ist beendet.")}</div></LeerOderFehlerSchalter>}
 
           {sichtbar.map((z) => {
             const m = durchMeta(z.status);

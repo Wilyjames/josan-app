@@ -10,8 +10,9 @@
 // ============================================================
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "../../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 describe("S022-4 · un journal en panne annulait une action d administration deja reussie", () => {
   it("aucun journal de comptes n est plus attendu", () => {

@@ -29,8 +29,9 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 // LE POINT UNIQUE D'AFFICHAGE des toasts, copié à l'identique d'`App.jsx`
 // (`<div className={"toast "+t.type}>{t.msg}</div>`) — la même div que le

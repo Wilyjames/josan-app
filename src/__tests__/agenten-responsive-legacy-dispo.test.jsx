@@ -38,9 +38,10 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const APP = path.resolve(process.cwd(), "src/legacy/App.jsx");
-const SRC = fs.readFileSync(APP, "utf8");
+const SRC = quelle();
 
 // Les onze vues confiees a ce couloir, plus les deux fonctions filles du
 // Wochenplan (la mosaique et les jours) qui vivent a cote de PlanEdit.
@@ -54,7 +55,7 @@ const TERRITOIRE = [
  *  declaration suivante en colonne 0 (`function` / `const X=` / `export`).
  *  Le fichier n'imbrique aucune de ces treize fonctions. */
 function corps(nom) {
-  const debut = SRC.search(new RegExp(`^function ${nom}\\s*\\(`, "m"));
+  const debut = SRC.search(new RegExp(`^(?:export )?function ${nom}\\s*\\(`, "m"));   // T36 : un écran sorti d'App.jsx s'exporte
   if (debut < 0) return null;
   const reste = SRC.slice(debut + 1);
   const suite = reste.search(/^(?:export |function |const [A-Za-z_$])/m);

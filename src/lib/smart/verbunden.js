@@ -68,7 +68,7 @@ import { maFahrtAm } from "../../modules/fahrgemeinschaft/logic.js";
 import { DIMENSION_IDS } from "./dimensionen.js";
 import { matNormalisieren, matAnzeige } from "../atws.js";
 import { koepfeAm } from "../../modules/unterkunft/logic.js";
-import { lehrenFuer, LEHRE_BEREICHE } from "../erfahrung/lehren.js";
+import { lehrenFuer, LEHRE_BEREICHE } from "../erfahrung/lehren.js"; import { lehreKontextFuerBaustelle } from "../../modules/erfahrung/verbundenLehren.js";   // PLAN SMART 12.11 · CH10 : le client du chantier juge ses leçons (AUS smart.erfahrung_verbunden = { kunde: null }, comme hier)
 import { dayDate, isoDay, DAYS } from "../dates.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
@@ -1226,7 +1226,7 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       auftragDerBaustelle(welt, name),
       unterkuenfteDerBaustelle(welt, name),
       margeDerBaustelle(welt, name),
-      lektionenFuer(welt, { kunde: null }),
+      lektionenFuer(welt, lehreKontextFuerBaustelle(welt, name)),
       auditProbeDerBaustelle(welt, name),
       maengelDerBaustelle(welt, name),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle: name })),
@@ -1258,7 +1258,7 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
     return { objekt: { art, baustelle, weekTag }, gruppen: [
       personenDesLn(welt, baustelle, weekTag),
       standDesLn(welt, baustelle, weekTag),
-      lektionenFuer(welt, { kunde: null }),
+      lektionenFuer(welt, lehreKontextFuerBaustelle(welt, baustelle)),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle })),
       ...nochNicht("ln"),
     ] };
