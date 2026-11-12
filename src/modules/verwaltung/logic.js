@@ -10,7 +10,7 @@
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
 import { clean } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js";   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
-import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { halbeUrlaubstage } from "./urlaubHalbtag.js";   // fix congés ② (11.11)
+import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { halbeUrlaubstage } from "./urlaubHalbtag.js";   // fix congés ② (11.11)
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
 // « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
@@ -157,7 +157,7 @@ export const PRUEF_STATUS = ["geprueft", "unklar", "ungueltig"];
 export const PRUEF_LABEL = { geprueft: "geprüft", unklar: "unklar", ungueltig: "ungültig",
   ungeprueft: "noch nicht kontrolliert" };
 export function dokumentPruefung(d) {
-  if (d && d.pruefung && PRUEF_STATUS.includes(d.pruefung.status)) return d.pruefung.status;
+  if (d && d.pruefung && PRUEF_STATUS.includes(d.pruefung.status)) return d.pruefung.status;   if (d && d.pruefungOffenSeit && pruefungNachAenderungAn()) return "ungeprueft";   // p046 ① (12.11.2026, AUS) : la pièce changée a perdu son Bestandsschutz
   if (d && String(d.createdAt || "").slice(0, 10) < PRUEF_STICHTAG) return "geprueft"; // Bestand
   return "ungeprueft";
 }
