@@ -45,15 +45,15 @@
 //  CLAUSE 249 : la seule saisie libre de cet écran (le motif d'une décision)
 //  est un `GeduldigesFeld` — elle ne refuse pas lettre par lettre.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { pdfAnsehen } from "../../../lib/dokument/geraet.js";
-import { datumDeutsch } from "../../../lib/lnw.js"; import { phaseAufAlleTage } from "../dossierPhase.js";   // REV-LN 1111 · D1
+import { datumDeutsch } from "../../../lib/lnw.js"; import { phaseAufAlleTage, monatSperreFuerDossier, entscheidungSperre } from "../dossierPhase.js";   // REV-LN 1111 · D1 ; 12.11 ln-dossier-props
 import {
-  lnWarteschlange, warteschlangeBilanz, dossierMeta, dossierDarfRaus,
+  lnWarteschlange, warteschlangeBilanz, dossierMeta,
   SCHRITT_STATUS, schritteOhneTor, LN_DOSSIER_STATUS, statusBekannt,
 } from "../dossier.js";
 
@@ -68,17 +68,7 @@ const ZOOM_STUFEN = [
 /** Un inconnu s'écrit, il ne se tait pas. */
 const oderUnbekannt = (v) => (clean(v) ? clean(v) : null);
 
-/** La phrase d'un refus de décision, ou la chaîne vide. Jamais un booléen nu :
- *  c'est le texte qui part dans le `title` du bouton. */
-function entscheidungSperre({ dossier, darfSchreiben, ungelesen, monatZu }) {
-  if (!dossier) return "Kein Dossier gewählt — es gibt nichts zu entscheiden.";
-  if (!darfSchreiben) return "Für Leistungsnachweise besteht kein Schreibrecht in diesem Profil.";
-  if (monatZu) return "Dieser Monat ist geschlossen — an diesem Nachweis ändert sich nichts mehr.";
-  if (ungelesen > 0) return "Erst alle Dateien öffnen — ein empfangenes Foto ist nicht geprüft.";
-  const raus = dossierDarfRaus(dossier);
-  if (!raus.darf) return raus.grund;
-  return "";
-}
+// `entscheidungSperre` vit dans ../dossierPhase.js depuis le 12.11 (ln-dossier-props) : le banc la joue profil par profil.
 
 export default function LnDossier({
   weeks = null,
@@ -89,6 +79,9 @@ export default function LnDossier({
   fristTage = null,
   darfSchreiben = false,
   monatGeschlossen = false,
+  // 12.11.2026 · ln-dossier-props (M3 INVENTAIRE §D) : `monatPruefen(key)` async → phrase de la porte ou "".
+  // L'hôte passe `lnDossierRepository.monatSperre` (AUS par défaut : rend "", écran = c502).
+  monatPruefen = null,
   gelesen = null,
   // 30.09.2026, CÂBLAGE (I2) — LA PIÈCE N'ÉTAIT PAS ATTEIGNABLE. `dateienVonRec`
   // (dossier.js l.355) rend `{fileId, fname, ts}` et RIEN d'autre : ni `data`,
@@ -145,8 +138,16 @@ export default function LnDossier({
     return dossier.dateien.filter((f) => f && f.fileId && !gelesenSet.has(f.fileId)).length;
   }, [dossier, gelesenSet]);
 
+  const [monatSperre, setMonatSperre] = useState({ dossier: null, satz: "" });
+  useEffect(() => {
+    if (typeof monatPruefen !== "function" || !dossier) return undefined;
+    let lebt = true;
+    monatSperreFuerDossier(dossier, monatPruefen).then((satz) => { if (lebt) setMonatSperre({ dossier, satz }); });
+    return () => { lebt = false; };
+  }, [monatPruefen, dossier]);
+
   const sperre = entscheidungSperre({ dossier, darfSchreiben, ungelesen,
-    monatZu: !!monatGeschlossen });
+    monatZu: !!monatGeschlossen, monatSatz: monatSperre.dossier === dossier ? monatSperre.satz : "" });
 
   const ohneTor = useMemo(() => schritteOhneTor(), []);
 
