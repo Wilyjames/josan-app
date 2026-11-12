@@ -1,4 +1,4 @@
-# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 12:05Z
+# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 12:10Z — PASSÉE à la jumelle M2 (ordre …vkdp)
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres et je fais prouver les migrations par A.mig. Je donne le GO à A : hash, liste de pose, rouges et leurs porteurs. A SEUL pose, déploie et allume.
@@ -147,3 +147,16 @@
 - Économie : 3 fenêtres au plus ; une fenêtre qui a rendu est archivée.
 - Je confirme : 0 signature, 0 insertion dans App/styles/roles, 0 secret, aucun geste staging/prod.
 - Écart déclaré : 06:47Z, une sentinelle de la garde lancée par moi, jugée « pas une faute » par A.
+
+## PASSATION 12:10Z (ordre propriétaire …vkdp) — pour la jumelle M2
+- Je m'arrête. Aucun commit en cours. Jetons tenus : aucun (je ne pose ni ne déploie). Battement trig_011eqKujdzPetD4MYk9vVEuT supprimé.
+- t34 et t35 : ordre d'arrêt envoyé à 12:08Z (pousser leurs a/*, 4-5 lignes d'état, puis stop). Leurs réponses arriveront dans MA session, pas sur le bus : la jumelle lit leur transcript (list_events) si besoin.
+- Têtes : train 34 FIGÉ a/train34-1112 @35505011a9 (OUI A.mig 10:29Z) ; express Sipo a/express-sipo425-1112 @148140c1e5 ; rafale m2/ist-glocke-sammeln-1112 @2ea59353f2 ; notif-anon a/notif-anon-lib-1112 @fb10a623dd.
+- GO 34 : attend la branche M2 du paquet …j25k (FAKTEN, libellés k1676, s-flotte-03, décision rollen-inventar a/b) et la fin de la suite de t34 (2/19 lots ; rouge agenten-datumfeld non attribué). Méthode : fiche t34 § À FAIRE.
+- dist/ réel : le hook de main le rebâtit à chaque reprise (prod + staging). Supprimé à 12:06Z. À refaire à chaque reprise tant que le 34 n'est pas posé.
+- Bus NON acquitté (laissé pour la jumelle) :
+  - …nhee A.chef-uniques BLOQUE : SMART 420400 laisse 2 fonctions exécutables par anon (c15-38-10) → ne pas monter smart35/35b.
+  - …ndm7 t-urgent INFO : OUI propriétaire pour 431130 (md5 f73748dd…), au 35.
+  - …5i23 M1.ba-04 RENDU : T51 lot 2 @d45e7e2c73 (W5, F1–F4/F7) ; 3 rouges ba-15/ba-14 + 2 prod.
+  - …qlti M2.chef-serveur-2 RENDU : 431220 refusionné prod @0c43c30ccc (remplace @bbbbd1f409 dans la file du 35) ; ist-glocke @2ea59353f2.
+  - …1833 M2 relance, …vkdp M2 passation (traités ici).
