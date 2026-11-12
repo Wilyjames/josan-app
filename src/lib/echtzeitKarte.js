@@ -104,7 +104,7 @@ export const ECHTZEIT_KARTE = {
   "state:lohnabschluss": [["antraege"],["nachweis"]],
   "state:lohnexporte": [["abschluss"],["dateien"],["datencenter"],["durchfuehrung"],["lohn"]],
   "state:lohnfreigabe": [["alle-profil"],["dateien"],["datencenter"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["lohn"],["sonstige_antraege"],["unterkunft"]],
-  "state:lohnklaerung": [["abschluss"],["durchfuehrung"],["lohn"]],
+  "state:lohnklaerung": [["abschluss"],["antraege"],["durchfuehrung"],["lohn"]],
   "state:lohnkonditionen": [["lohn"]],
   "state:lohnkonfig": [["abschluss"],["durchfuehrung"],["lohn"]],
   "state:lohnkosten": [["erloeszuordnung"],["lohnkosten"]],

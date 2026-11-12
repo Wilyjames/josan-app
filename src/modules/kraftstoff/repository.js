@@ -23,7 +23,7 @@
 import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben, kuerzlichGeschrieben } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { backendFuer } from "../../data/backendFlag.js";
+import { backendFuer, readFromKarte } from "../../data/backendFlag.js"; import { wochenArchivAn, archivierenFehler, archivEintraege, archivAusMagazin } from "./wochenArchiv.js"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (dossier KW par MA), collé — aucune ligne ne bouge
 import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
 import { clean, euro } from "../../lib/format.js";
@@ -2961,7 +2961,7 @@ const _kraftstoffRepositoryRoh = {
   // HOTFIX-FLOTTE K-PROGNOSE : le livre de la semaine (Begründung, classement).
   async wochenBuch() { return kv.wochenBuch(); },
   async wochenBegruendungSpeichern(args) { return kv.wochenBegruendungSpeichern(args); },
-  async ausgabeKlassieren(args) { return kv.ausgabeKlassieren(args); },
+  async ausgabeKlassieren(args) { return kv.ausgabeKlassieren(args); }, async wochenArchiv() { return wochenArchivLesen(); }, async wocheArchivieren(args) { return wocheArchivierenTor(args); }, // M2.reste-non-fait (Wortlaut 523 ①) : collé, fin de fichier
   // `lohnabzuege` reste la DERNIÈRE méthode de cette façade : le détecteur du
   // banc n°158 (⑦/⑩) découpe les corps entre deux `^  async nom(` et attribue
   // donc à la dernière tout ce qui suit l'objet — d'où sa dispense NOMMÉE
@@ -2978,7 +2978,7 @@ const _kraftstoffRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { versuche: 2, nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "wochenBuch", "doppelVersuche", "leitstand", "fahrzeuge", "lohnabzuege"],
+export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { versuche: 2, nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "wochenBuch", "wochenArchiv", "doppelVersuche", "leitstand", "fahrzeuge", "lohnabzuege"],
   // 17.09.2026 — domaine `kraftstoff`, avec DEUX METIERS VOISINS nommes :
   // la RETENUE SUR SALAIRE se decide depuis l'ecran de la Lohnbuchhaltung
   // (LohnabzuegeTab.jsx) et releve donc de `lohn_abzuege` ; le TANKBELEG
@@ -2987,7 +2987,7 @@ export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoff
   // appellent restent dehors.
   wache: torWache("kraftstoff", {
     je: { lohnabzugBestaetigen: "lohn_abzuege", lohnabzugAblehnen: "lohn_abzuege", lohnabzugStornieren: "lohn_abzuege", tankbelegDirektAnlegen: "dateien", tankbelegDirektLoeschen: "dateien" },
-    ohneWache: ["fahrzeuge", "leitstand", "lohnabzuege", "verbrauchRegeln", "wochenBuch"],
+    ohneWache: ["fahrzeuge", "leitstand", "lohnabzuege", "verbrauchRegeln", "wochenBuch", "wochenArchiv"],
   }),
 });
 
@@ -3616,4 +3616,36 @@ export async function anfrageNummernLesen(ids) {
     const out = {}; for (const r of data) if (r && r.anfrage_id && r.nummer) out[r.anfrage_id] = r.nummer;
     return out;
   } catch { return {}; }
+}
+
+// ============================================================
+//  WORTLAUT 523 ① (M2.reste-non-fait, 12.11.2026) — LE DOSSIER KRAFTSTOFF
+//  PAR MITARBEITER : chaque semaine passée est FIGÉE (wochenArchiv.js), la
+//  semaine en cours vit. Même magasin (state:fuelreq, champ `wochenArchiv`,
+//  un tableau), même file sérialisée (la façade passe par seriellesRepository),
+//  même porte de droit que le livre de la semaine. Une semaine archivée ne
+//  s'écrase JAMAIS (le refus le dit). Interrupteur AUS
+//  read_from["kraftstoff:wochen_archiv"] = "an" ; éteint, la porte refuse.
+//  Fiche : docs/schalter/kraftstoff-wochen-archiv.md. Code en FIN de fichier :
+//  ce fichier est cité par numéro de ligne.
+// ============================================================
+async function wochenArchivLesen() {
+  const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
+  return archivAusMagazin(S);
+}
+
+async function wocheArchivierenTor({ week, woche, heuteIso, akteur = null, akteurId = null, rolle = null, schreibRechte = null,
+  an = wochenArchivAn(readFromKarte()) } = {}) {
+  const rf = entscheidungsRechtFehler(rolle, schreibRechte);
+  if (rf) throw new Error("Kein Schreibrecht „Kraftstoff“ — die Woche wurde nicht archiviert");
+  const S = norm(await sGet(FUELREQ_KEY, null));
+  const archiv = archivAusMagazin(S);
+  const f = archivierenFehler({ an, week, woche, heuteIso, archiv });
+  if (f) throw new Error(f);
+  const neu = archivEintraege(woche, { week, von: akteur, vonId: akteurId, am: new Date().toISOString() });
+  await sSet(FUELREQ_KEY, { ...S, wochenArchiv: [...archiv, ...neu] });
+  try { await logEreignis({ domaene: "kraftstoff", aktion: "woche_archiviert",
+    ref: `kraftstoff:woche:${week.tag}`, vorher: null, nachher: `${neu.filter((e) => !e.leer).length} Mitarbeiter`,
+    details: { weekTag: week.tag, akteur: clean(akteur) || null } }); } catch (err) { console.warn("[kraftstoff] Verlauf", err); } // best-effort
+  return neu;
 }
