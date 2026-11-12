@@ -103,6 +103,17 @@ Observations :
   - remplacer un absent : toujours PARTIEL. Le refus du MA passe (mardi « abgelehnt »), mais le Planungsassistent dit « Zu tun 0 · nichts offen », parce qu'App.jsx ne passe pas `statusVon` à PlanungsPanel (ligne F-BA02-02 chez A).
   - 0 requête ≥ 400.
 
+### Décision d'A (04:57Z, via M1)
+- Le 33a est FERMÉ @980ef8b394, pas encore en prod. Il contient ersatz @c7376e1bec, vt26 et la lib l-refus-8 (477, G23).
+- Passent au 34, après relecture d'A.chef-uniques et d'A.u-app3 :
+  - la ligne App.jsx `statusVon` (F-BA02-02)
+  - le montage de PlanNichtGesendetHinweis, avec plan-gesendet @81e57b2722
+- « Remplacer un absent » reste PARTIEL jusqu'au 34.
+- Quand le 33a sera en prod :
+  - git merge
+  - poser ma part 477-7.3 (PlanungsPanel `konto`) avec un banc rouge → vert, en express, et citer e10e47c7cd
+  - rejeu local de 477-7.3
+
 ### En attente : FAUTE 477-7.3 (de A.chef-lib, à moi)
 - `einsatzsteuerung/components/PlanungsPanel.jsx:283` (268 sur prod) : ajouter `konto: ein.relais.kontoId` à `relaisVorschlagen`, pour que la réponse à un relais aille au compte qui a posé la question.
 - À POSER SEULEMENT après la mise en prod de la lib a/l-refus-8-1111 @685dc66baf. Au 12.11 00:15Z, elle n'est pas dans le train.
