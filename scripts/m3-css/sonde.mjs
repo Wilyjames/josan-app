@@ -16,8 +16,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { messen } from "./messen.js";
 import { pruefe, abriter, weltPruefen } from "./abri.mjs";
+// 12.11 · DÉCISION A …1mqz (via M3 …d9qz) : un navigateur ne se lance QUE par vitest (setupFiles de la garde
+// @6dfaaf9adb), jamais par `node`. Lancement : scripts/m3-css/instrument.test.js (voir son en-tête).
+if (!process.env.VITEST) { console.error("INTERDIT : instrument navigateur hors vitest — passe par scripts/m3-css/instrument.test.js (A …1mqz)"); process.exit(2); }
+const ARGV = globalThis.__M3_ARGS || process.argv;
 
-const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
+const arg = (k, d) => { const i = ARGV.indexOf("--" + k); return i > 0 ? ARGV[i + 1] : d; };
 const liste = (k, d) => (arg(k, d) || "").split(",").map((s) => s.trim()).filter(Boolean);
 const PROFILE = {
   admin: { url: "/?dev=dispo&welt=komm", wahl: "Administrator" },
@@ -32,7 +36,7 @@ const breiten = liste("breiten", "320,360,390,412,768,820,1180,1280,1440,1920").
 const nurViews = liste("views", "");
 const ohneViews = new Set(liste("sauf-views", ""));
 const PAR = +arg("parallel", "3");
-const ONGLETS = process.argv.includes("--onglets");
+const ONGLETS = ARGV.includes("--onglets");
 const OUT = arg("out", "m3-css-balayage/roh/sonde.jsonl");
 const HOEHE = (b) => (b < 500 ? 780 : b < 900 ? 1024 : b < 1300 ? 820 : 900);
 
@@ -182,4 +186,4 @@ await Promise.all(Array.from({ length: Math.min(PAR, jobs.length) }, async () =>
 schreib.end();
 await browser.close(); await server.close();
 console.log(`fini en ${Math.round((Date.now() - t0) / 1000)} s ; requêtes hors 127.0.0.1 : ${fremd.length} (dont WebSocket : ${fremd.filter((u) => u.startsWith("ws:")).length})`);
-process.exit(0);
+globalThis.__M3_ERGEBNIS = { fremd: fremd.slice() };

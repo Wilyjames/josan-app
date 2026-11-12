@@ -24,8 +24,9 @@ delete process.env.VITE_UMGEBUNG;
 export function pruefe(server) {
   const e = (server && server.config && server.config.env) || {};
   const faux = Object.entries(e).filter(([k, v]) => /SUPABASE_URL/.test(k) && v !== BIDON);
-  if (faux.length) { console.error("ARRÊT : vite a lu une vraie adresse Supabase (" + faux.map(([k]) => k).join(", ") + ")"); process.exit(3); }
-  console.log("clés bidon vérifiées (" + Object.keys(e).filter((k) => /SUPABASE/.test(k)).length + " variables Supabase à 127.0.0.1:9 / bidon)");
+  if (faux.length) { throw new Error("ARRÊT : vite a lu une vraie adresse Supabase (" + faux.map(([k]) => k).join(", ") + ")"); }
+  globalThis.__M3_CLES = "clés bidon vérifiées (" + Object.keys(e).filter((k) => /SUPABASE/.test(k)).length + " variables Supabase à 127.0.0.1:9 / bidon)";
+  console.log(globalThis.__M3_CLES);
 }
 
 const lokal = (u) => { try { const x = new URL(u); return x.protocol === "data:" || x.protocol === "blob:" || x.hostname === "127.0.0.1" || x.hostname === "localhost"; } catch { return false; } };
@@ -37,12 +38,11 @@ let tracé = false;
 export async function weltPruefen(page) {
   const w = await page.evaluate(() => window.__JOSAN_WELT__ || null).catch(() => null);
   if (!w || w.umgebung !== "produktion" || !String(w.projekt || "").startsWith(BIDON)) {
-    console.error("ARRÊT : la page ne parle pas au monde bidon (" + JSON.stringify(w && { umgebung: w.umgebung, local: String(w.projekt || "").startsWith(BIDON) }) + ")");
-    process.exit(3);
+    throw new Error("ARRÊT : la page ne parle pas au monde bidon (" + JSON.stringify(w && { umgebung: w.umgebung, local: String(w.projekt || "").startsWith(BIDON) }) + ")");
   }
   const bandeau = await page.evaluate(() => [...document.querySelectorAll("body > div")].some((e) => getComputedStyle(e).position === "fixed" && /·\s*TEST\s*$/.test((e.textContent || "").trim()))).catch(() => true);
-  if (bandeau) { console.error("ARRÊT : bandeau de monde de test peint — l'audit mesurerait un écran qui n'est pas celui de la prod"); process.exit(3); }
-  if (!tracé) { tracé = true; console.log("monde vérifié : " + w.umgebung + ", projet " + BIDON.replace("http://", "") + ", sans bandeau"); }
+  if (bandeau) throw new Error("ARRÊT : bandeau de monde de test peint — l'audit mesurerait un écran qui n'est pas celui de la prod");
+  if (!tracé) { tracé = true; globalThis.__M3_WELT = "monde vérifié : " + w.umgebung + ", projet " + BIDON.replace("http://", "") + ", sans bandeau"; console.log(globalThis.__M3_WELT); }
   return w;
 }
 
