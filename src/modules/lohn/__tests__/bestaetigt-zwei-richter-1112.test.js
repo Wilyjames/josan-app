@@ -13,6 +13,7 @@
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
 import { setBestaetigungsTor, weekEinsaetze, schnappschuss, fingerprint } from "../../../lib/woche.js";
+import * as wocheLib from "../../../lib/woche.js";
 import { wochenStatus, wKey, sKey } from "../../bestaetigung/logic.js";
 import { zaehltMit, statusMapAlle, bestaetigungsStandImMonat } from "../logic.js";
 import { schluesselKarteNormalisieren } from "../../../lib/format.js";
@@ -96,11 +97,12 @@ describe("É4 · clé à l'ancienne graphie (avant n°345) — et l'interrupteur
     const r = richter(w, { conf2: altKey(w), wieApp: true });
     expect(pp(r)).toEqual({ planning: true, paie: true }); expect(r.abweichung).toBe(null);
   });
-  it("AN ne touche pas É1 ni les témoins négatifs", () => {
+  it("AN : témoin négatif inchangé ; É1 aligné quand le wagon lib (a/ba11-e1-1111) est là, sinon inchangé", () => {
     bestaetigtEinRichterSetzen(true); const w = woche();
     expect(pp(richter(w, { wieApp: true }))).toEqual({ planning: false, paie: false });
     const c2 = conf2Mit(w, bestaetigtEintrag(w, { aktuelleVersion: "2026-08-11|07:00-16:00|Autre|OT|150 SA" }));
-    expect(pp(richter(w, { conf2: c2, wieApp: true }))).toEqual({ planning: true, paie: false });
+    const mitWagon = typeof wocheLib.bestaetigtEinRichterQuelleSetzen === "function";
+    expect(pp(richter(w, { conf2: c2, wieApp: true }))).toEqual({ planning: !mitWagon, paie: false });
   });
   it("par défaut (carte app_config absente) : AUS", () => {
     const w = woche(); expect(pp(richter(w, { conf2: altKey(w), wieApp: true }))).toEqual({ planning: true, paie: false });
