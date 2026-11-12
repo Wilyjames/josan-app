@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 19:21Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 19:44Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -91,6 +91,7 @@
 - 19:18Z : MANIFESTE-35 m2/manifeste-35-1112 @aa1c5f45f1 (8 commits, 31 écarts, m02 2/2) ; sans 418510 : m2/manifeste-35-sans-418510-1112 @21da50fede (m02 2/2). Revert d'un commit du milieu = conflit. ETAT-CIBLE retenu : @06b9ac68cc. Bus …w5ab.
 - 19:20Z ALERTE (…ef1w) : 431100 ne sort pas seule (431110/431120 appellent db_pflichten_an : sans elle, insert event_log en ERREUR). Script prêt : scratchpad fin/vd.sh NOM "retraits" (FILE + sonde validée + test event_log). Entrées ETAT-CIBLE à retirer avec leur migration : 418450, 418460, 418470, 418510, 431100.
 - 19:31Z : T38 sort (chef-uniques) : V-B − 431100/431110/431120 = 44, FILE fb3eb247, app_state 94, sonde validée (fin/sondes-35-VT38.sql). ETAT-CIBLE sans db:pflichten : m2/etat-cible-35-sans-t38-1112 @07ca546933 (t12 6/6). Manifeste @aa1c5f45f1 : m02 2/2 sans T38. Numéro 431360 → T38 tabellen_klassen (36). vd.sh lit maintenant app_state mesuré.
+- 19:44Z : FILE-35 FINALE = VF (tête a/train35-1112 @41c74544b2) : 39, FILE 5ac3d69c, app_state 93, sondes-35-VF 132/0 ; t12 + m02 verts sur la tête. a/mig-1111 @f9a538a715, bus …kkns. Express : c502 puis 431350-93. Attente : GO express de M2, puis LIBRE. (Faute de méthode : 2 worktrees ouverts ~1 min à 19:43Z ; corrigé.)
 - EN ATTENTE : GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
