@@ -30,7 +30,18 @@ remplacements seulement, 21440 lignes tenues, un commit par remplacement.
 6. **Mesure navigateur** : DEMANDE à M2.chef-preuves (…84ky, 10:30Z) — 15 familles après, et 11-15 avant,
    sous le lanceur-piège, avec `scripts/m3-css` de m3/css-balayage-1111 @71fc3d0079. Aucun navigateur
    lancé par M2.smart-f3.
-7. **Prochaine étape** : voisins (lecteurs des composants + lecteurs de styles.js, navigateur et builds
+7. **PATCH 403/405 B posé sous le jeton** (M2.reste-non-fait, …sb93) : `.wm-tag-knopf` (styles.js:14977)
+   et `.wm-tag-knopf.we` (:14980), blancs figés en sombre sur /plan → jetons de thème. Son banc
+   `m2-css-403-405/b-wm-tag-knopf-dunkel` : 2 rouges / 4 → 4/4.
+8. **Voisins (10:47Z)**, grep transitif = 0, navigateur et builds exclus, aucun dist :
+   - lecteurs des composants touchés (328 fichiers ; 14 exclus) : prod 5020 verts / 1 rouge → branche
+     5036 / 2. Le rouge neuf (`p2.phasec-premium`, plafond « couleurs en dur » 1597 tenu aussi par ce
+     banc) est réglé : le plafond descend à 1595. Le rouge restant, `lauf4/sceaux-morts` ②, existe
+     sur la prod à l'identique (pas à ce lot, fichiers interdits).
+   - lecteurs de styles.js (229 fichiers ; 58 exclus) : 1re passe 2727/0 → 2726/1 (`v10.loi` ③c :
+     WORTLAUT-ABDECKUNG à régénérer, à cause de la citation de la clause 270 dans le hotfix postfach) ;
+     réglé par la commande unique du banc. 2e passe, après le PATCH .wm-tag-knopf : 3455/0 → 3472/0.
+9. **Prochaine étape** : voisins (lecteurs des composants + lecteurs de styles.js, navigateur et builds
    exclus) avant/après ; puis, au retour de chef-preuves, corriger 12-15 (PATCH src/styles/**) ;
    puis RENDU WAGON à A (= M2) et « jeton rendu ».
 
