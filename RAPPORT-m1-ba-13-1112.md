@@ -33,8 +33,8 @@ Concept : `travail/concepts/T08.md` (bus). Interrupteur : `read_from["fuhrpark:p
 | `src/modules/fuhrpark/__tests__/t08-protokoll-datum.test.js` (11) | 8 rouges (seuls les cas de règle pure et AUS passent) | **11 verts** |
 | `src/__tests__/t08/fuhrpark-protokoll-datum-pglite.test.js` (5) | 2 rouges (matrice EIN, fonction serveur) | **5 verts** |
 | voisins : 485 fichiers qui nomment fuhrpark (7533 tests) | — | verts sauf 2 : `sceaux-morts-aucun-de-plus` (DÉJÀ rouge sur la prod @ed6b4c7ad0, BEWEIS : pas à moi) ; `r1-nachzug-szenen` (délai de 20 s sous charge, vert seul) |
-| PGlite d'inventaire (sondes, déclencheurs app_state, fuhrpark) | — | voir POINT D'ARRÊT |
+| PGlite d'inventaire (sondes, déclencheurs app_state, fuhrpark, t08) : 177 fichiers, 3336 tests | — | verts sauf 1 ATTENDU : `c-eventlog-stand-ohne-transition` ⑤ compte les déclencheurs d'app_state — **+1 déclencheur** (trg_17_fuhrpark_protokoll_datum) ; acte de registre combiné demandé par M1 à A.chef-train (avec T11, trg_15c) ; borne NON touchée ici |
 
 ## POINT D'ARRÊT
-- Tête poussée @064b70e108 (+ ce rapport).
+- Tête poussée @df21e75c7e (+ ce rapport). Mes ajouts sont hors des lignes de ba-05 : 0 conflit (merge-tree) avec m1/ba-05-terrain-fuhrpark-1111, m1/t02-1112, m1/ba-14-t07-1112 et la prod.
 - Attendu : numéro de migration par A → renommer le fichier (et MIG du banc PGlite), relecture A.mig, RENDU WAGON.
