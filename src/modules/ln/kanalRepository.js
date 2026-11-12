@@ -9,6 +9,9 @@
 //  Mode DÉMO : backend 'kv' en mémoire, seedé par seedeDemoSakraKanal().
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { schalterAn } from "../../data/backendFlag.js";
+import { BEARBEITEN_FENSTER_MIN } from "../chat/logic.js";
+import { clean } from "../../lib/format.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -19,6 +22,20 @@ export const KANAL_QK = ["ln", "sakrakanal"];
 // Topic Broadcast temps réel du canal (PLAN-V2 §1.3) — un seul fil global.
 export const KANAL_TOPIC = "sakra_kanal";
 const KANAL_MAX = 300; // borne de rétention KV
+
+// T49 (12.11.2026) — RETIRER UN MESSAGE ENVOYÉ. Interrupteur read_from["komm:zuruecknehmen"] = "an"
+// (docs/schalter/komm-zuruecknehmen.md) ; absent : AUS, pas de bouton, la porte refuse. Le délai est celui de
+// l'édition/retrait des messages de la maison (chat/logic.js#BEARBEITEN_FENSTER_MIN, 30 min) ; comme là-bas
+// (chat/repository.js#zuruecknehmenEntscheid), un motif est exigé : le texte disparaît pour tous ceux qui lisent.
+export const ZURUECKNEHMEN_SCHALTER = "komm:zuruecknehmen";
+export const ZURUECKNEHMEN_FENSTER_MS = BEARBEITEN_FENSTER_MIN * 60 * 1000;
+export function zuruecknehmenAn() { try { return schalterAn(ZURUECKNEHMEN_SCHALTER); } catch { return false; } }
+/** L'auteur peut-il encore retirer ce message ? (même règle à l'écran et à la porte) */
+export function darfZuruecknehmen(m, michId, jetzt = Date.now()) {
+  if (!m || m.zurueckgenommen || !michId || m.vonId !== michId) return false;
+  const ts = Date.parse(m.ts || "");
+  return Number.isFinite(ts) && jetzt - ts <= ZURUECKNEHMEN_FENSTER_MS;
+}
 
 function invalidate() {
   try { queryClient.invalidateQueries({ queryKey: KANAL_QK }); } catch { /* hors React */ }
@@ -45,7 +62,8 @@ const _kanalRepositoryRoh = {
   /** Poster un message (LN-Manager, rôle Dispo ou Sakra). Cahier §5 + Bloc 8 :
    *  destinataire(s) — `an` accepte une personne OU une liste —, pièces
    *  (`dateien`, plusieurs), rattachement Schicht (`schichtRef`) ou Baustelle
-   *  (`baustelleRef`) — tout est archivé et tracé, avec date+heure. */
+   *  (`baustelleRef`) — tout est archivé et tracé, avec date+heure.
+   *  @rueckweg zuruecknehmen */
   async senden({ text, vonName, vonRolle, vonId, an = null, dateien = [], schichtRef = null,
     baustelleRef = null, clientRequestId = null }) {
     const t = String(text || "").trim();
@@ -105,6 +123,30 @@ const _kanalRepositoryRoh = {
         dateien: msg.dateien.length,
         baustelle: (msg.schichtRef && msg.schichtRef.baustelle)
           || (msg.baustelleRef && msg.baustelleRef.baustelle) || null } });
+    invalidate();
+    return { store: neu, msg };
+  },
+
+  /** T49 — L'AUTEUR RETIRE SON MESSAGE, dans les 30 minutes. Rien n'est effacé : le message reste au magasin,
+   *  marqué `zurueckgenommen` (qui, quand), le Verlauf garde la trace avec le début du texte ; à l'écran, tous
+   *  lisent « Nachricht zurückgenommen ». Le serveur refuse qu'un autre que l'auteur pose ou ôte la marque
+   *  (migration 20261112418500, même interrupteur). Idempotent : un message déjà retiré est rendu tel quel. */
+  async zuruecknehmen({ id, vonId, vonName = null, grund = "" }) {
+    if (!zuruecknehmenAn()) throw new Error("Zurücknehmen ist noch nicht eingeschaltet");
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const store = await sGet(SAKRA_KANAL_KEY, { messages: [] });
+    const alt = ((store && store.messages) || []).find((m) => m && m.id === id);
+    if (!alt) throw new Error("Nachricht nicht gefunden");
+    if (alt.zurueckgenommen) return { store, msg: alt, schon: true };
+    if (!vonId || alt.vonId !== vonId) throw new Error("Nur wer die Nachricht geschrieben hat, kann sie zurücknehmen");
+    if (!darfZuruecknehmen(alt, vonId)) throw new Error("Zurücknehmen geht nur in den ersten 30 Minuten");
+    const am = new Date().toISOString();
+    const msg = { ...alt, zurueckgenommen: { am, von: vonName || alt.vonName || null, grund: clean(grund) } };
+    const neu = { ...store, messages: store.messages.map((m) => (m && m.id === id ? msg : m)) };
+    await sSet(SAKRA_KANAL_KEY, neu);
+    await logEreignis({ domaene: "ln", aktion: "sakra_nachricht_zurueckgenommen", akteur: vonName || alt.vonName || "Kanal",
+      ref: id, vorher: "gesendet", nachher: "zurueckgenommen", grund: clean(grund),
+      details: { text: String(alt.text || "").slice(0, 120) || null, dateien: (alt.dateien || []).length, gesendet: alt.ts || null } });
     invalidate();
     return { store: neu, msg };
   },
