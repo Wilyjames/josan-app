@@ -15,7 +15,7 @@ import os from "node:os";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { istFalscheAdresse } from "../../scripts/lib/banc-ohne-prod.mjs";
+import { istFalscheAdresse } from "../../../scripts/lib/banc-ohne-prod.mjs";
 
 const DOSSIER = path.resolve("scripts/profils-1111");
 const SONDES = fs.readdirSync(DOSSIER).filter((f) => f.startsWith("tl-l-") && f.endsWith(".rouge.mjs")).sort();
