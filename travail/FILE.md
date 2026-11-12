@@ -17,8 +17,8 @@
 | T12 | M2 | haute | RENDU @fdb80d19f1 | — | concepts/T12.md — État cible des interrupteurs de sécurité + alarme de dérive |
 | T13 | M2 | URGENT | RENDU @bcf6e6d236 (déjà fait, reste staging+comptage A) | — | concepts/T13.md — Compte désactivé : fermer vraiment l'accès |
 | T14 | M2 | URGENT | PRIS par M2.t-urgent @07:40Z | — | concepts/T14.md — Mois clos du planning bloqué côté serveur |
-| T15 | M2 | haute | PRIS par M2.t-urgent @07:50Z | — | concepts/T15.md — Anträge et « Woche abrechnen » vérifiés par le serveur |
-| T16 | M2 | haute | PRIS par M2.t-urgent @07:51Z | — | concepts/T16.md — Mois clos de l'Unterkunft côté serveur |
+| T15 | M2 | haute | RENDU @490d171f08 (m2/t15-1112) | — | concepts/T15.md — Anträge et « Woche abrechnen » vérifiés par le serveur |
+| T16 | M2 | haute | RENDU @bcf6e6d236 (déjà fait, reste staging A) | — | concepts/T16.md — Mois clos de l'Unterkunft côté serveur |
 | T17 | M2 | haute | RENDU @0ca01e469e | — | concepts/T17.md — Tables miroir et création de clé sans droit |
 | T18 | A.chef-lib | URGENT | PRIS par A.t18 (session_016ocQJaiuqC3bGdMbgx7qqB) @07:33Z | — | concepts/T18.md — Sauvegardes automatiques et hors de la base |
 | T19 | A.chef-lib | haute | LIBRE | — | concepts/T19.md — RGPD : concept d'effacement des salariés partis (DOCUMENT seulement) |
