@@ -261,6 +261,30 @@ $$;
 revoke all on function public.plan_monat_zu_meldung(text[]) from public, anon, authenticated;
 
 -- ① l'enveloppe ---------------------------------------------------------------
+-- REJEU après 20261112431170 (garde « semaine archivée », T21) : si l'enveloppe
+-- en place porte déjà sa greffe, on garde le bloc exact pour le remettre dans
+-- l'enveloppe neuve (filet $union$ plus bas) — sinon create or replace l'effacerait.
+do $garde_t21$
+declare
+  v_alt text;
+  v_a   int;
+  v_e   int;
+begin
+  perform set_config('t14.garde_431170', '', false);
+  if to_regprocedure('public.plan_woche_schreiben_monat_vorher(text, jsonb, jsonb)') is not null
+     and to_regprocedure('public.plan_woche_schreiben(text, jsonb, jsonb)') is not null then
+    v_alt := pg_get_functiondef('public.plan_woche_schreiben(text,jsonb,jsonb)'::regprocedure);
+    v_a := strpos(v_alt, E'  /* 20261112431170');
+    if v_a > 0 then
+      v_e := strpos(substr(v_alt, v_a), E'\n  end if;\n');
+      if v_e = 0 then
+        raise exception '20261112431130 : greffe 20261112431170 trouvée sans sa fin « end if; » — rejeu arrêté, rien n''est changé';
+      end if;
+      perform set_config('t14.garde_431170', substr(v_alt, v_a, v_e + length(E'\n  end if;\n') - 1), false);
+    end if;
+  end if;
+end
+$garde_t21$;
 do $$
 begin
   if to_regprocedure('public.plan_woche_schreiben_monat_vorher(text, jsonb, jsonb)') is null then
@@ -334,6 +358,7 @@ do $union$
 declare
   v_huelle text := pg_get_functiondef('public.plan_woche_schreiben(text,jsonb,jsonb)'::regprocedure);
   v_motiv  constant text := E'  end if; /* aud_b */\n';
+  v_garde  text;
 begin
   if strpos(pg_get_functiondef('public.plan_woche_schreiben_monat_vorher(text,jsonb,jsonb)'::regprocedure), '/* 20261111429970') > 0
      and strpos(v_huelle, '/* 20261111429970') = 0 then
@@ -343,6 +368,28 @@ begin
     execute replace(v_huelle, v_motiv, v_motiv
       || E'  /* 20261111429970 : la garde d''archivage vit dans plan_woche_schreiben_monat_vorher (greffée avant T14) */\n');
   end if;
+  -- 20261112431170 (garde « semaine archivée », T21, train 35) :
+  --  a) rejeu de ce fichier APRÈS 431170 : sa greffe était dans l'enveloppe remplacée → on remet le bloc exact,
+  --     au même endroit (après le motif, avant l'interrupteur T14) ;
+  --  b) 431170 posée AVANT ce fichier : sa garde vit dans _monat_vorher, que l'enveloppe appelle → une marque
+  --     de lecture seulement (« /* 431170 … », pas la marque de greffe : 431170 ⑤ compte toujours 1 greffe).
+  v_garde := coalesce(current_setting('t14.garde_431170', true), '');
+  v_huelle := pg_get_functiondef('public.plan_woche_schreiben(text,jsonb,jsonb)'::regprocedure);
+  if v_garde <> '' and strpos(v_huelle, '/* 20261112431170') = 0
+     and strpos(pg_get_functiondef('public.plan_woche_schreiben_monat_vorher(text,jsonb,jsonb)'::regprocedure), '/* 20261112431170') = 0 then
+    if (length(v_huelle) - length(replace(v_huelle, v_motiv, ''))) / length(v_motiv) <> 1 then
+      raise exception '20261112431130 : motif « end if; /* aud_b */ » absent ou double dans l''enveloppe (garde 431170)';
+    end if;
+    execute replace(v_huelle, v_motiv, v_motiv || v_garde);
+  elsif strpos(pg_get_functiondef('public.plan_woche_schreiben_monat_vorher(text,jsonb,jsonb)'::regprocedure), '/* 20261112431170') > 0
+     and strpos(v_huelle, '/* 431170') = 0 then
+    if (length(v_huelle) - length(replace(v_huelle, v_motiv, ''))) / length(v_motiv) <> 1 then
+      raise exception '20261112431130 : motif « end if; /* aud_b */ » absent ou double dans l''enveloppe (marque 431170)';
+    end if;
+    execute replace(v_huelle, v_motiv, v_motiv
+      || E'  /* 431170 (T21) : la garde « semaine archivée » vit dans plan_woche_schreiben_monat_vorher (greffée avant T14) */\n');
+  end if;
+  perform set_config('t14.garde_431170', '', false);
 end
 $union$;
 
