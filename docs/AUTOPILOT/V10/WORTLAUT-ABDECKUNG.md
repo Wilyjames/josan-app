@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-12 00:30.
+Compile le 2026-11-12 07:33.
 
 ## Le compte
 
@@ -12,7 +12,7 @@ autres, 529 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 4 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 529, 126 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 529, 125 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -113,7 +113,6 @@ aller lire, et le compte ne doit pas monter en silence.
 158 · LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU
 175 · LES MITARBEITER-TEST SE CRÉENT UNE FOIS, POUR TOUTE LA CAMPAGNE.
 179 · URLAUB ET KRANKSCHREIBUNG COTE BÜRO : LA MÊME RÈGLE QUE LA
-185 · LA LOI DU POUCE ET LES TABLEAUX DE SAISIE : LA CELLULE N'EST PAS
 198 · TROIS CHROME À LA FOIS. L'ordre fixe le plafond du pool de
 212 · LE CHEMIN : SEMER, MIGRER LE STAGING, ÉPROUVER DES DEUX CÔTÉS, PUIS
 214 · LE SEMIS COUVRE TOUS LES ASPECTS, PAS SEULEMENT CE QU'ON A SOUS LA
@@ -347,7 +346,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 182 | Q18 TRANCHÉE, AU-DELÀ DES DEUX BRANCHES PROPOSÉES : LA SÉRIE | code | METHODE-v10 | 1 | — |
 | 183 | L'ÉPREUVE FINALE DES MIGRATIONS, AVANT LE RESET FINAL. | code+dossier | METHODE-v10 | 1 | MIGRATIONS-ENDPRUEFUNG-2026-09-04 MIGRATIONS-ENDPRUEFUNG |
 | 184 | LA VÉRIFICATION DES MIGRATIONS VIT À TROIS ÉTAGES. Précise | code+dossier | METHODE-v10 | 1 | MIGRATIONS-ENDPRUEFUNG |
-| 185 | LA LOI DU POUCE ET LES TABLEAUX DE SAISIE : LA CELLULE N'EST PAS | Revier seul | R01 | 0 | — |
+| 185 | LA LOI DU POUCE ET LES TABLEAUX DE SAISIE : LA CELLULE N'EST PAS | code | R01 | 2 | — |
 | 186 | LE MOTEUR NE BLOQUE PLUS : IL TRANCHE, ET LES TESTS CONTINUENT. | code | METHODE-v10 | 1 | — |
 | 187 | LE PARALLÉLISME DE LA MESURE : SIX WORKERS, TOUJOURS. | code | METHODE-v10 | 1 | — |
 | 188 | UN DOSSIER TROP GROS SE DECOUPE, PAR LA MAIN QUI LE TIENT. | code | METHODE-v10 | 1 | — |
