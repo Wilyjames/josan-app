@@ -52,7 +52,7 @@ function messen({ modus, telefon }) {
       // auto/scroll/hidden/clip) ne pousse pas la page : écarté. Tri par bord droit le plus proche de clientWidth + débordement.
       const enferme = (e) => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) { const o = getComputedStyle(x).overflowX; if (o === "auto" || o === "scroll" || o === "hidden" || o === "clip") return true; } return false; };
       const ziel = cw + out.ueberlauf;
-      const fautifs = [...document.querySelectorAll("body *")].filter((e) => depasse(e) && ![...e.children].some(depasse) && !enferme(e))
+      const fautifs = [...document.querySelectorAll("body *")].filter((e) => depasse(e) && !enferme(e) && ![...e.children].some((c) => depasse(c) && !enferme(c)))
         .sort((x, y) => Math.abs(x.getBoundingClientRect().right - ziel) - Math.abs(y.getBoundingClientRect().right - ziel)).slice(0, 5);
       out.ueberlaufWer = fautifs.map((e, i) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); const eltern = [];
         for (let x = e.parentElement, j = 0; x && j < (i < 3 ? 4 : 3); x = x.parentElement, j++) eltern.push(name(x) + (i < 3 ? " " + Math.round(x.getBoundingClientRect().width) + "px" : ""));
