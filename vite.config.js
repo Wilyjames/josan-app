@@ -5,7 +5,7 @@ import { maVorrat } from './scripts/lib/ma-vorrat.mjs'   // FAUL-HORS-LIGNE 06.1
 import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
 import { chunkPlan, assetGrenze, maxAssetsAus } from './scripts/lib/chunk-plan.mjs'   // K4-GPT-PERF-BUNDLE 30.10.2026 : le découpage depuis le graphe
-import { ocrDevPlugin } from './scripts/lib/ocr-dev.mjs'; import { faulKarte } from './scripts/lib/faul-karte.mjs'   // LENTEUR 06.11 · B-1bis : les URL des écrans faul, écrites dans lib/faulVorladen.js (préchargement par fetch)
+import { bancOhneProd } from './scripts/lib/banc-ohne-prod.mjs'; import { ocrDevPlugin } from './scripts/lib/ocr-dev.mjs'; import { faulKarte } from './scripts/lib/faul-karte.mjs'   // LENTEUR 06.11 · B-1bis : les URL des écrans faul, écrites dans lib/faulVorladen.js (préchargement par fetch)
 
 // La racine que CE serveur sert, en barres obliques (les motifs de chokidar les veulent).
 const RACINE = fileURLToPath(new URL('.', import.meta.url)).split('\\').join('/').replace(/\/$/, '')
@@ -35,7 +35,7 @@ const MAX_ASSETS = maxAssetsAus(fs.readFileSync(new URL('./public/sw.js', import
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), cssKommentarePlugin()].concat(PLAN.plugin, assetGrenze(MAX_ASSETS), faulKarte()),
+  plugins: [bancOhneProd(), react(), cssKommentarePlugin()].concat(PLAN.plugin, assetGrenze(MAX_ASSETS), faulKarte()),   // 12.11 · GARDE NAVIGATEUR : aucun serveur vite de banc ne parle à un Supabase réel
 
   // ----------------------------------------------------------------
   //  01.10.2026 · Wortlaut 329 — LE SERVEUR LOCAL NE RÉPONDAIT PLUS.
@@ -179,7 +179,7 @@ export default defineConfig({
     // Elle ne touche ni localhost ni les bancs qui posent leur propre bouchon
     // (le leur vient APRES le setup). Sentinelle : src/__tests__/netzsperre.test.js.
     setupFiles: ["./src/__tests__/setup-vorlagen.mjs",
-      "./src/__tests__/setup-netzsperre.mjs"],
+      "./src/__tests__/setup-netzsperre.mjs", "./src/__tests__/setup-banc-ohne-prod.mjs"],
     // 11.11.2026 (LOT H) — LA BASE MODÈLE DES BANCS PGLITE : ~580 bancs rejouaient chacun décor + ~730 migrations
     // (5 à 8 s par base sous charge). `new PGlite()` des bancs passe par src/__tests__/_pglite-modell.js : même
     // suite de textes → image de la grappe rechargée, sinon tout se joue en vrai comme avant. PGLITE_MODELL=aus l'éteint.
