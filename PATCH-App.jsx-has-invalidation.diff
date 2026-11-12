@@ -1,5 +1,5 @@
 diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
-index 8d3ae70dd9..76daf2a15e 100644
+index 38ef714a87..912e8f29a2 100644
 --- a/src/legacy/App.jsx
 +++ b/src/legacy/App.jsx
 @@ -68,7 +68,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
