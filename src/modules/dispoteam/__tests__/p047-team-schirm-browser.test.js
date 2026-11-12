@@ -50,9 +50,14 @@ const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) =
 let browser = null, server = null, db = null, KONTEN = null, PASSWORT = null, PgRest = null, APP = "", grund = "";
 
 async function bauen() {
-  if (fs.existsSync(path.join(DIST, "index.html"))) return;
+  //  M1.ba-02 (12.11, alerte d'A 06:04Z) : un dist n'est réutilisé que s'il a été bâti ICI, sans les
+  //  variables Supabase du conteneur (marque ci-dessous) ; sinon on le jette et on rebâtit.
+  const MARKE = path.join(DIST, ".bank-ohne-container-env");
+  if (fs.existsSync(path.join(DIST, "index.html")) && fs.existsSync(MARKE)) return;
+  fs.rmSync(DIST, { recursive: true, force: true });
   execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
-    env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$/.test(k))), VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
+    env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$|^VITE_SUPABASE_/.test(k))), VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });   // les 4 VITE_SUPABASE_* du conteneur sont retirées ; seul le faux hôte entre
+  fs.writeFileSync(MARKE, "bâti sans les VITE_SUPABASE_* du conteneur\n");
 }
 
 async function sitzung(drole) {
