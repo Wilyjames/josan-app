@@ -1,5 +1,6 @@
 // MA-DESIGN-2 · Capture 390×844 de l'app (vite local, ?dev=ma&mid=dorian-hellmann). Lancer depuis un dossier de travail : node app-schirm.cjs <light|dark> <Reiter> <nom> [js] [full] → shots/<nom>.png
-const {chromium}=require('playwright');
+require("../../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+const {chromium}=require("../../lib/playwright-garde.mjs");
 // node shota.cjs <light|dark> <TabLabel> <outname> [js-after]
 (async()=>{const b=await chromium.launch();const dark=process.argv[2]==='dark';const tab=process.argv[3];const out=process.argv[4];
 const p=await b.newPage({viewport:{width:390,height:844},colorScheme:dark?'dark':'light'});

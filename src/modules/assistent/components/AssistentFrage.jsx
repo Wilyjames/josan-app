@@ -607,6 +607,7 @@ export default function AssistentFrage({
     const ansicht = ansichtFuerFrage(e.frage);
     return mitZustaendig(relaisVorschlagen(null, {
       profil: kontext && kontext.drole,
+      konto: kontext && kontext.kontoId,   // 477-7.3 (L-REFUS-8) : la réponse va au COMPTE qui a demandé, pas à tout le profil
       refus: e.refus,
       ansicht,
       frage: eintrag.text,
