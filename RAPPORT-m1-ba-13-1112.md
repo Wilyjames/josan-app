@@ -59,6 +59,12 @@ AUCUNE.
   L'adaptateur local (compté E2, % Rest) RESTE : tracker.js n'a pas encore E2 (heute, validé sans date) et trackerDaten.js
   (registre) n'est pas sur la branche. Je le retire à la tête E2 de ba-14.
 
+- 12.11 10:55Z : fusion de m1/t51-w2-1112 @bd6487751b (écrans W2b) : 87 fichiers / 625 verts. `bezahltAm` confirmé par ba-04.
+  Refactor prêt (alarmZentrale sur trackerDaten.trackerStand + tracker.js, adaptateur retiré ; `abruf.validiert` posé par W4),
+  gardé dans le scratchpad (w4-refacto/), PAS committé : la tête E2 de ba-14 (@c4b5e25a82) + W2 donne 2 rouges dans
+  t51-w2-ecrans (Cockpit, banc de ba-04), reproduits SANS code W4. BLOQUÉ signalé (bus ihsx / czv9, M1).
+
 ## POINT D'ARRÊT
-W4 codé et poussé. Reste : fusionner m1/t51-w6-1112 puis m1/t51-w3-1112 dès que leurs têtes existent (absentes au
-12.11 11:30), relancer les bancs, et remplacer le TODO W6 par la lecture des Parameter de W6.
+Tête poussée @cdfe4ad152 (verte). Attente : m1/t51-w2-1112 avec E2 (c4b5e25a82) et t51-w2-ecrans vert. Puis : fusionner, appliquer
+le refactor (alarmZentrale.js + 3 bancs adaptés : e2-mit-datum, a1 (pruefung → eingereicht), handlungsbedarf (validiert:false)),
+relancer, RENDU correctif 3. Ensuite W3 (ba-15).
