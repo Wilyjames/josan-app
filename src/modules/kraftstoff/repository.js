@@ -700,10 +700,10 @@ const kv = {
   /** Upload du Tankbeleg par le MA (cahier §15) : la SAISIE du MA fait foi,
    *  l'OCR n'est stocké que comme Vorschlag ; Beleg < gesendet → bewegung
    *  négative (dette) sur le konto — miroir exact de la RPC serveur. */
-  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null, tankstelle = "", clientRequestId = null, geschrieben: geschriebenArg = null }, { geschrieben = geschriebenArg } = {}) {   // R3.4 : `geschrieben` voyage aussi DANS les arguments (la façade les passe tels quels)
+  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null, tankstelle = "", clientRequestId = null, nurEigene = null, geschrieben: geschriebenArg = null }, { geschrieben = geschriebenArg } = {}) {   // R3.4 : `geschrieben` voyage aussi DANS les arguments (la façade les passe tels quels)
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
-    if (!tx) throw new Error("Transaktion nicht gefunden");
+    if (!tx) throw new Error("Transaktion nicht gefunden"); if (nurEigene === true || (nurEigene == null && belegNurEigeneAn(readFromKarte()))) { const eigner = tx.maId || (S.anfragen.find((x) => x.id === tx.anfrageId) || {}).maId || null; if (clean(maId) && eigner && clean(maId) !== clean(eigner)) throw new Error(BELEG_NUR_EIGENE_TEXT); maId = eigner || maId; }   // FAUTE-KRAFTSTOFF-02 (audit ba-01, 12.11.2026) : sous read_from["kraftstoff:beleg_nur_eigene"] = "an", le Beleg ne se dépose que sur SA transaction (l'écart va au propriétaire, comme l.1425/1517/1564) ; AUS (défaut) : rien ne change
     const alt = S.belege.find((b) => b.transaktionId === transaktionId);
     if (alt && alt.status !== "fehlt") { if (clean(clientRequestId) && alt.clientRequestId === clean(clientRequestId)) return quittiert(geschrieben, { beleg: alt, differenz: 0, schon: true }); throw new Error("Tankbeleg bereits eingereicht"); }   // 27.10.2026 (R3.2) : le même envoi rejoué (double clic, file hors ligne) rend le Beleg déjà posé
     // Audit 10.11.2026 (tank-fuhrpark M1) : un Tankbeleg SANS pièce n'est pas un Tankbeleg. L'écran demande
@@ -3651,3 +3651,6 @@ async function wocheArchivierenTor({ week, woche, heuteIso, akteur = null, akteu
     details: { weekTag: week.tag, akteur: clean(akteur) || null } }); } catch (err) { console.warn("[kraftstoff] Verlauf", err); } // best-effort
   return neu;
 }
+// FAUTE-KRAFTSTOFF-02 (audit ba-01, 12.11.2026) — interrupteur, AUS par défaut : sous « an », belegEinreichen refuse la transaction d'un autre Mitarbeiter.
+export const BELEG_NUR_EIGENE_SCHALTER = "kraftstoff:beleg_nur_eigene"; export const BELEG_NUR_EIGENE_TEXT = "Diese Tankzahlung gehört zu einer anderen Anfrage — den Tankbeleg nur für die eigene Anfrage hochladen.";
+export function belegNurEigeneAn(karte) { return !!karte && typeof karte === "object" && karte[BELEG_NUR_EIGENE_SCHALTER] === "an"; }
