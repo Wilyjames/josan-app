@@ -86,6 +86,8 @@ declare
 begin
   if v_def is null then raise notice 'M1.ba-01 : app_state_ma_verborgen absente — greffe sautée'; return; end if;
   if position('''state:unterkunft_probleme''' in v_def) > 0 then return; end if;
+  -- une base de banc sans A10 (20261108100300) n'a pas cette tête de liste : NOTICE, rien (comme A10 et KV-DROITS)
+  if position(v_alt in v_def) = 0 then raise notice 'M1.ba-01 : greffe sautée — motif absent dans cette base'; return; end if;
   if (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt) <> 1 then
     raise exception 'M1.ba-01 : app_state_ma_verborgen — la liste des clés n''est pas celle attendue' using errcode = 'P0001';
   end if;
