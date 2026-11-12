@@ -346,3 +346,11 @@
 - Tête du 35 : 4a331d3bb6 (un-trou ④ monté). w460 reformaté @1c9f9615dc en pré-vol chez t34-a, puis ERZEUGEN + les 8 bancs lauf4 + kette + lecteurs.
 - ORDRE du propriétaire : TRAIN 36 CETTE NUIT (refusion 23:45Z, gel 00:15Z, prod avant 02:00Z). L'express santé entre dans le 36. Je garde le 36 : PAS LIBRE après le 35.
 - Express après le 35 : 431350 @15fa3ab089. merge-tree sur le 35 → conflit SEULEMENT dans supabase/baseline/manifest-abweichungen.json (vérifié 21:14Z). À résoudre par manifest-union.py, clés de 431350 seulement, avec contrôle avant/après.
+## 21:17Z
+- Tête du 35 = 027316f11e (w460 reformaté monté). ERZEUGEN → STOP sur 1 rouge hors liste : wocheArchivieren IDEMPOTENCE ROT I1 (sous AUS kraftstoff:wochen_archiv ; son RÜCKWEG est ohne R4). Reco à M2 : rouge déclaré, porteur chef-uniques au 36, interdit d'allumer. J'attends son OK. Fichier gs-final.json gardé par t34-a.
+- 36 (M2 21:16Z) : M2.preuves-36 fait les preuves navigateur (oeil-sol-propre, rechte-rt, p030-5, bancs M3) ; je lui donne les têtes de 23:00Z à 00:15Z, et son tableau revient avant 00:50Z.
+- FILE 36, audit :
+  · M1 : KS-02 @7880ff5030, FZ-01 @616acb2824, lohn-03 @c028735aa3, DOKU-01 @cc8d248b5d, SICHT-03 components @fa1cec8b0a ;
+  · M2 : SICHT-01 @876fe5a90c, puis SICHT-03 App.jsx + lohn-02 + W1 vitesse (audit-lib).
+  · fautes-app : dumps-raus @8b85577359 seulement.
+  · Oubliés du 35 : t03 (ba-01), ba-13 lot B, banc-borne de 418600.
