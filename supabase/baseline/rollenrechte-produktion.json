@@ -1,8 +1,8 @@
 {
- "stand": "2026-11-03",
+ "stand": "2026-11-12",
  "quelle": "Produktion uvtruhrykxkvjutbzkup, public.role_permissions (gelesen)",
  "hinweis": "Rechte des Rechte-Editors der App. Inhaber 03.11.: gewollt (teamleiter u. a.), auf Staging nachgetragen. KEINE Migration: die Standardrechte der Migrationskette bleiben.",
- "anzahl": 1864,
+ "anzahl": 1873,
  "zeilen": [
   [
    "administrator",
@@ -778,6 +778,14 @@
   ],
   [
    "administrator",
+   "schreiben.chat_anheften"
+  ],
+  [
+   "administrator",
+   "schreiben.chat_gruppen"
+  ],
+  [
+   "administrator",
    "schreiben.checkliste_abzeichnen"
   ],
   [
@@ -1003,6 +1011,10 @@
   [
    "administrator",
    "sonder.antrag_urlaub"
+  ],
+  [
+   "administrator",
+   "sonder.aufgabe_geben"
   ],
   [
    "administrator",
@@ -1378,10 +1390,6 @@
   ],
   [
    "einsatzleiter",
-   "ansicht.lohnauto"
-  ],
-  [
-   "einsatzleiter",
    "ansicht.material"
   ],
   [
@@ -1590,10 +1598,6 @@
   ],
   [
    "einsatzleiter",
-   "lohn.select"
-  ],
-  [
-   "einsatzleiter",
    "lohnklaerung.antworten"
   ],
   [
@@ -1690,6 +1694,10 @@
   ],
   [
    "einsatzleiter",
+   "schreiben.chat_gruppen"
+  ],
+  [
+   "einsatzleiter",
    "schreiben.checkliste_abzeichnen"
   ],
   [
@@ -1762,10 +1770,6 @@
   ],
   [
    "einsatzleiter",
-   "schreiben.nachtrag_entscheiden"
-  ],
-  [
-   "einsatzleiter",
    "schreiben.nichtkonformitaet_massnahme"
   ],
   [
@@ -1834,7 +1838,7 @@
   ],
   [
    "einsatzleiter",
-   "sonder.plan_lohnschaetzung"
+   "sonder.plan_mit_auto"
   ],
   [
    "einsatzleiter",
@@ -3170,6 +3174,14 @@
   ],
   [
    "geschaeftsfuehrung",
+   "schreiben.chat_anheften"
+  ],
+  [
+   "geschaeftsfuehrung",
+   "schreiben.chat_gruppen"
+  ],
+  [
+   "geschaeftsfuehrung",
    "schreiben.checkliste_abzeichnen"
   ],
   [
@@ -3394,6 +3406,10 @@
   ],
   [
    "geschaeftsfuehrung",
+   "sonder.aufgabe_geben"
+  ],
+  [
+   "geschaeftsfuehrung",
    "sonder.baustelle_ueberall_loeschen"
   ],
   [
@@ -3419,6 +3435,10 @@
   [
    "geschaeftsfuehrung",
    "sonder.dokumentregel"
+  ],
+  [
+   "geschaeftsfuehrung",
+   "sonder.fuehrerschein_pflegen"
   ],
   [
    "geschaeftsfuehrung",
@@ -4487,6 +4507,10 @@
   [
    "lohn",
    "projekte.select"
+  ],
+  [
+   "lohn",
+   "rechnung.register.import"
   ],
   [
    "lohn",
@@ -6422,6 +6446,14 @@
   ],
   [
    "teamleiter",
+   "schreiben.chat_anheften"
+  ],
+  [
+   "teamleiter",
+   "schreiben.chat_gruppen"
+  ],
+  [
+   "teamleiter",
    "schreiben.dateien"
   ],
   [
@@ -6579,6 +6611,10 @@
   [
    "teamleiter",
    "sonder.antrag_urlaub"
+  ],
+  [
+   "teamleiter",
+   "sonder.aufgabe_geben"
   ],
   [
    "teamleiter",
