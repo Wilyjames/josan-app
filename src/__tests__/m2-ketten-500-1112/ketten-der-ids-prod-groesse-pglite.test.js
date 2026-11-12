@@ -18,7 +18,7 @@ beforeAll(async () => {
   const { q, setzen } = W;
   await q(`insert into public.app_config (key, value) values ('kv_spiegel', '{"dokumente":"an"}'::jsonb) on conflict (key) do update set value = excluded.value`);
   await q(`insert into public.app_config (key, value) values ('read_from', '{"schreib_zeile.dokumente":"ein","dokumente:cas":"fiche"}'::jsonb) on conflict (key) do update set value = excluded.value`);
-  await setzen("stammdaten", { mitarbeiter: [{ id: "m-1", name: "Anna Muster" }, ...Array.from({ length: 300 }, (_, i) => ({ id: "x-" + i, name: "Person " + i }))] });
+  await setzen("app:stammdaten", { mitarbeiter: [{ id: "m-1", name: "Anna Muster" }, ...Array.from({ length: 300 }, (_, i) => ({ id: "x-" + i, name: "Person " + i }))] });
   for (let i = 0; i < 19; i++) {
     const namen = [["Anna Muster", "m-1"], ...Array.from({ length: 30 }, (_, j) => ["Person " + ((i * 7 + j) % 300), "x-" + ((i * 7 + j) % 300)])];
     await setzen("plan:week:KW" + (30 + i), woche(30 + i, "2026-07-20", namen));
