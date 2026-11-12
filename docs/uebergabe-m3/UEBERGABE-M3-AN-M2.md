@@ -11,7 +11,7 @@ Ce fichier : branche m3/uebergabe-1112. Il est complété à 08:10Z avec le POIN
 5. Republier etat/M3.md et annuaire/M3.md (ou les fondre dans ceux de M2, au choix d'A).
 
 ## 1. État général (07:50Z)
-- PROD = TRAIN 33a @bcf6e6d236 (base du 34).
+- PROD = EXPRESS 33b @ed6b4c7ad0 (base du 34).
 - ORDRES EN COURS : ZÉRO ROUGE au 34 (préexistants compris, aucun skip ni assertion retirée) ; navigateur seulement sous les 3 conditions (garde @6dfaaf9adb dans l'arbre, lancé PAR VITEST, env -u des VITE_SUPABASE_*) + lanceur-piège N=0 ; dist/ supprimé après chaque reprise (le hook le rebâtit avec les vraies adresses) ; aucun nom de personne dans un commit/fichier/message ; Smart et Josan Assistant = M2.
 - FILE DE TRAVAIL (travail/FILE.md) : les 12 lignes M3 sont PRISES (T27–T35, T39, T45, T46).
 - Le compte M3 est à 15/15 sessions.
@@ -38,7 +38,7 @@ Ce fichier : branche m3/uebergabe-1112. Il est complété à 08:10Z avec le POIN
 ## 3. Wagons M3 en attente de verdict au montage du 34 (A.chef-train)
 | wagon | branche | tête | état |
 |---|---|---|---|
-| has-invalidation (:has Material 15 364 → 112 éléments restylés/frappe) | m3/has-invalidation-1111 | 149ff0a1b1 | 33a fondue, 1699 verts ; PART AVEC le patch App.jsx d'A.chef-uniques @c026fc7c80 (l'un sans l'autre ne marche pas) |
+| has-invalidation (:has Material 15 364 → 112 éléments restylés/frappe) | m3/has-invalidation-1111 | 7a9f2a8717 | 33b fondue, 1030 verts (110 fichiers) ; PART AVEC le patch App.jsx d'A.chef-uniques @c026fc7c80 (l'un sans l'autre ne marche pas) |
 | W4b css-divers | m3/css-divers-2-1111 | 09576e46d4 | 824/824, 135 assets |
 | W7 cibles App.jsx | m3/css-cibles-app-1111 | be39682bd9 | 943/943, 135 assets |
 | W5c cibles coquille + modules | m3/css-cibles-2-1111 | 2027940db2 | 1188/1188 ; Smart/Assistant retirés → patch remis à M2 (bus …gir1) |

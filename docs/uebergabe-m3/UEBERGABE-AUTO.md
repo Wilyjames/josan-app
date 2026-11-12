@@ -1,45 +1,163 @@
-# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 07:56Z)
+# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 08:04Z)
 
 Prod : coord/train-ecrans-5 @ed6b4c7ad0
 
 ## Têtes poussées des branches m3/* (les plus récentes d'abord)
 | branche | tête | dernier push | devant/derrière prod | dernier commit |
 |---|---|---|---|---|
-| m3/audit-dispo-1111 | b9c236219e | 33 seconds ago | 12/135 | audit-dispo : RESUME et RAPPORT de la remesure @f6df498425 + POINT D ARRET de passation |
-| m3/audit-buero-1111 | 5e3c54b1bf | 2 minutes ago | 9/135 | m3-audit-buero : POINT D'ARRET a jour pour la passation a M2 |
-| m3/t45-1112 | 25025e2bee | 2 minutes ago | 2/3 | T45 : RAPPORT avec POINT D'ARRÊT |
-| m3/t34-1112 | 13a327801d | 2 minutes ago | 2/3 | T34 : RAPPORT avec POINT D'ARRÊT |
-| m3/sondes-garde-1111 | 830b7a7229 | 2 minutes ago | 39/3 | fusion a/train34-1112 @e11bc08d15 (enveloppe commune des sondes, wagon 1) : sur les 6 scri |
-| m3/css-fuhrpark-kw-1111 | 1100f249f4 | 2 minutes ago | 6/3 | W6 : RAPPORT point d'arrêt (passation à M2) |
-| m3/css-cibles-2-1111 | ebd05f20e3 | 2 minutes ago | 11/3 | W5c : RAPPORT point d'arrêt (passation à M2) |
-| m3/css-cibles-app-1111 | c7d820061b | 3 minutes ago | 5/3 | W7 : RAPPORT point d'arrêt (passation à M2) |
-| m3/css-divers-2-1111 | a7835f1d37 | 3 minutes ago | 4/3 | W4b : RAPPORT point d'arrêt (passation à M2) |
-| m3/audit-ma-1111 | 7e3cfc4c10 | 3 minutes ago | 11/135 | m3-audit-ma : audit refait SOUS VITEST sous la garde 6dfaaf9adb — 16 vues x 10 largeurs  |
-| m3/css-balayage-1111 | 85a14c23d8 | 3 minutes ago | 44/435 | m3-css: RAPPORT point d'arrêt 07:55Z (passation à M2) |
-| m3/t30-1112 | 73cfbb827f | 3 minutes ago | 2/3 | T30 : POINT D ARRET a jour pour la passation (branche poussee, commandes exactes, FAUTE ou |
-| m3/t35-1112 | 4e1785fdd7 | 5 minutes ago | 1/3 | T35 : Audit-Mappe en PDF par la chaîne lib/export/pdf.js, interrupteur audit:mappe_pdf AU |
-| m3/t29-1112 | e3e7ce89f2 | 6 minutes ago | 1/3 | T29 : « Rückgängig » 8 s derrière read_from[ui:toast_rueckgaengig] (AUS) — module d |
-| m3/t28-1112 | dd53e62584 | 7 minutes ago | 6/3 | T28 : RAPPORT — table des écrans branchés et écartés |
-| m3/t39-1112 | de184d96ab | 8 minutes ago | 1/3 | T39 : boîte commune par domaine (Kraftstoff, Material, Lohn) dans le Datencenter, interru |
-| m3/t27-1112 | b94dc58d61 | 8 minutes ago | 1/3 | T27 : une table unique statut → mot allemand (gemeinsam/statusWort.js), avec le détecte |
-| m3/audit-admin-1111 | ce01941401 | 12 minutes ago | 12/135 | m3-audit-admin: audit CSS complet du profil Admin — 2700/2700 cases, 0 erreur, 0 manquan |
-| m3/audit-gf-1111 | 82c348bd9d | 14 minutes ago | 10/135 | M3.audit-gf : correction du partage tactile/souris de cible<44 (1824 tactile, 8092 souris  |
-| m3/css-styles-1111 | 562023a7cc | 29 minutes ago | 4/3 | Merge commit 'bcf6e6d236' into m3/css-styles-1111 |
-| m3/perf-double-1111 | 8de5e001b3 | 30 minutes ago | 9/3 | Merge commit 'bcf6e6d236' into m3/perf-double-1111 |
-| m3/perf-rendu-1111 | 2774f13a21 | 30 minutes ago | 8/3 | Merge commit 'bcf6e6d236' into m3/perf-rendu-1111 |
-| m3/perf-plan-1111 | 1128857047 | 30 minutes ago | 10/3 | Merge commit 'bcf6e6d236' into m3/perf-plan-1111 |
-| m3/perf-team-1111 | c046c1f6d2 | 30 minutes ago | 9/3 | Merge commit 'bcf6e6d236' into m3/perf-team-1111 |
-| m3/has-invalidation-1111 | 149ff0a1b1 | 36 minutes ago | 16/3 | m3/has-invalidation : fusion du train 33a @bcf6e6d236 (merge) |
-| m3/perf-mesure-1111 | 7fe12e0f89 | 48 minutes ago | 14/135 | PLAN : brancher les 95 scripts navigateur sans garde sur gardeNavigateur() par un lanceur  |
+| m3/audit-admin-1111 | 36804ae58b | 25 seconds ago | 16/135 | m3-audit-admin: preuve chiffree que le masquage n'abime ni selecteur ni porteur, et les de |
+| m3/t35-1112 | 4afafe2a99 | 46 seconds ago | 4/0 | merge 33b prod @ed6b4c7ad0 |
+| m3/t39-1112 | ec55cdbe01 | 48 seconds ago | 4/0 | merge 33b prod @ed6b4c7ad0 |
+| m3/t27-1112 | 4b4ae0fa6f | 75 seconds ago | 5/0 | T27 : POINT D'ARRET au format de la passation |
+| m3/audit-dispo-1111 | 5d16283441 | 2 minutes ago | 14/135 | audit-dispo : cible<44 relue au plancher de la souris (outils @ff64088383) |
+| m3/t28-1112 | aaec781365 | 2 minutes ago | 11/0 | WIP T28 : prod 33b fusionnée, POINT D'ARRÊT à jour |
+| m3/audit-buero-1111 | b36a8e4af1 | 2 minutes ago | 10/135 | m3-audit-buero : cible<44 comptee en quatre seuils (outil ff64088383), sans remesure |
+| m3/audit-ma-1111 | 9e2334ded7 | 3 minutes ago | 13/135 | m3-audit-ma : audit-json @ff64088383 — cible<44 ventilee tactile/souris x <24 / 24-43 ;  |
+| m3/perf-mesure-1111 | d19a856ccc | 3 minutes ago | 17/135 | POINT D'ARRÊT 08:01Z |
+| m3/css-balayage-1111 | ff64088383 | 4 minutes ago | 45/435 | m3-css: audit-json sépare cible<44 en tactile/souris × <24 / 24-43 (constat M3.audit-adm |
+| m3/sondes-garde-1111 | 64ef023690 | 4 minutes ago | 40/0 | Merge commit 'ed6b4c7ad0' into m3/sondes-garde-1111 |
+| m3/perf-double-1111 | d0b2722f29 | 5 minutes ago | 10/0 | Merge commit 'ed6b4c7ad0' into m3/perf-double-1111 |
+| m3/perf-rendu-1111 | 581592e6cd | 5 minutes ago | 9/0 | Merge commit 'ed6b4c7ad0' into m3/perf-rendu-1111 |
+| m3/perf-plan-1111 | 76e8b59bcc | 5 minutes ago | 11/0 | Merge commit 'ed6b4c7ad0' into m3/perf-plan-1111 |
+| m3/perf-team-1111 | 5d85b82050 | 5 minutes ago | 10/0 | Merge commit 'ed6b4c7ad0' into m3/perf-team-1111 |
+| m3/t45-1112 | d05332598d | 5 minutes ago | 3/3 | T45 WIP : patch App.jsx de la FAUTE et son banc (texte, pour A.chef-uniques ; non appliqu� |
+| m3/t34-1112 | 1de8477944 | 5 minutes ago | 3/3 | T34 WIP : patch App.jsx de la FAUTE et son banc (texte, pour A.chef-uniques ; non appliqu� |
+| m3/t29-1112 | 6f02f1fb4e | 6 minutes ago | 4/0 | T29 : POINT D'ARRET a jour apres la fusion de @ed6b4c7ad0 (commande exacte de rejeu, verif |
+| m3/css-styles-1111 | c9409578b2 | 6 minutes ago | 5/3 | css-styles : RAPPORT et point d'arrêt (passation à M2) |
+| m3/has-invalidation-1111 | 7a9f2a8717 | 7 minutes ago | 17/0 | m3/has-invalidation : fusion de l'express 33b @ed6b4c7ad0 (merge) |
+| m3/uebergabe-1112 | 3537e12f85 | 7 minutes ago | 1/0 | PASSATION M3 → M2 : document complet (fait / en cours / à faire, toutes les fenêtres)  |
+| m3/css-fuhrpark-kw-1111 | 1100f249f4 | 10 minutes ago | 6/3 | W6 : RAPPORT point d'arrêt (passation à M2) |
+| m3/css-cibles-2-1111 | ebd05f20e3 | 10 minutes ago | 11/3 | W5c : RAPPORT point d'arrêt (passation à M2) |
+| m3/css-cibles-app-1111 | c7d820061b | 10 minutes ago | 5/3 | W7 : RAPPORT point d'arrêt (passation à M2) |
+| m3/css-divers-2-1111 | a7835f1d37 | 10 minutes ago | 4/3 | W4b : RAPPORT point d'arrêt (passation à M2) |
+| m3/t30-1112 | 73cfbb827f | 11 minutes ago | 2/3 | T30 : POINT D ARRET a jour pour la passation (branche poussee, commandes exactes, FAUTE ou |
+| m3/audit-gf-1111 | 82c348bd9d | 22 minutes ago | 10/135 | M3.audit-gf : correction du partage tactile/souris de cible<44 (1824 tactile, 8092 souris  |
 | m3/css-planung-1111 | 83f8429924 | 2 hours ago | 0/390 | css-planung : import planungLesbar.css posé sur la ligne d'import existante de PlanKonfli |
 | m3/perf-stamm-1111 | 134cb54a35 | 2 hours ago | 6/135 | stamm-oeffnen : clés PROD bidon au build (règle navigateur …8eg9) |
 | m3/css-cibles-modules-1111 | 9cf262fa10 | 7 hours ago | 9/393 | css-cibles W5b · RAPPORT : contrôles |
 | m3/css-cibles-1111 | b26f00f934 | 8 hours ago | 12/393 | css-cibles W5 · RAPPORT : contrôles, sonde 1347 → 909, prod d191601795 fusionnée |
-| m3/css-ma-1111 | ff23b4da2d | 8 hours ago | 1/393 | FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, p |
+| m3/css-ma-1111 | ff23b4da2d | 9 hours ago | 1/393 | FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, p |
 | m3/css-team-1111 | 8af49d0499 | 9 hours ago | 0/393 | W1-team ⑪ : les compteurs de la barre de rubriques (3,03 → 4,99 en clair) |
 | m3/css-divers-1111 | 9e431060ac | 9 hours ago | 0/385 | css-divers W4 G3 · mesuré : ⓘ 3,05 → 6,99 (sombre), catalogue 2,58 → 4,51 (clair)  |
 
 ## POINT D'ARRÊT de chaque branche (extrait de RAPPORT-*.md à sa tête)
+
+### m3/audit-admin-1111 — RAPPORT-m3-audit-admin-1111.md
+## 7. POINT D'ARRÊT (à jour — passation M2)
+
+**Branche** `m3/audit-admin-1111`, tête **48bf6c8bf8**, poussée.
+**Arbre d'audit** : worktree hors dépôt, tête **14d830855b** = `0b8175ce32 + PATCH-App.jsx`, qui
+contient la garde navigateur **@6dfaaf9adb** (GARDE-OK à chaque lancement).
+**Base inscrite dans le JSON** : `14d830855b + PATCH-App.jsx (arbre)`.
+
+### Fait (commits sur la branche)
+
+| Commit | Ce qu'il porte |
+|---|---|
+| `ce01941401` | `docs/audit-css-1111/admin.json` + `admin-RESUME.md` + `scripts/m3-css/noms.mjs` |
+| `48bf6c8bf8` | vérification à l'œil des 10 défauts de tête, verdicts dans le résumé (§ 11) |
+
+**Codes nus.** Couverture **2700/2700**, erreurs **0**, manquantes **0**, écrans/onglets **135**.
+Cases avec au moins un défaut 1768, sans défaut 932. Par critère : `cible<44` 11929,
+`var-non-definie` 2160, `contraste` 1388, `texte-deborde` 1218, `chevauchement` 60,
+`sombre-casse` 17, `sticky-transparent` 8. Onglets de contrôle demandés par le chef :
+`ln›` 9, `assistent›` 5, `plan›` 4. Porte : **code 0** sur le JSON (porte à deux régimes) et sur les
+deux fichiers de prose (`porte.mjs --texte`). Tentatives sortantes : **0** à chaque lancement.
+
+### En cours — PILOTE DE MODALES, arrêté avant le premier clic
+
+Le pilote `pilote-modales.mjs` (racine du worktree d'audit) est écrit, recâblé sur `abri.mjs`,
+mais **il n'a pas encore tourné**. Je l'ai lancé puis arrêté aussitôt en recevant les leçons de
+`M3.audit-gf` (07:43Z) : il lui manque les deux garde-fous. Journal du piège : 0 ligne, donc
+aucun clic n'a eu lieu.
+
+**Ce qui reste à lui ajouter avant de le relancer** :
+1. ne jamais cliquer un `a[href]` dont l'origine n'est pas celle de la page — le pilote de `gf` a
+   cliqué un partage WhatsApp, l'abri l'a coupé, banc rouge ;
+2. écarter les ouvreurs destructeurs. Attention au motif : « melden » attrape **Abmelden** et
+   déconnecte le pilote dès le premier écran ;
+3. après chaque clic, vérifier que `.side [data-view]` est toujours là ; sinon rouvrir le contexte.
+
+**COMMANDE EXACTE à relancer**, depuis la racine du worktree d'audit, après `rm -rf "${R:?}/dist"` :
+
+```
+PIEGE_LOG=$S/piege-decouverte.log scripts/m3-css/lanceur-sur.sh \
+  env M3_INSTRUMENT=pilote-modales.mjs \
+      M3_ARGS='["--decouvrir","--out","'$S'/decouverte.json"]' \
+      M3_PREUVE=$S/decouverte.preuve.txt \
+  npx vitest run --project baenke scripts/m3-css/instrument.test.js
+```
+
+puis la passe de mesure sur les voiles trouvés :
+
+```
+M3_ARGS='["--mesurer","--cibles","'$S'/decouverte.json","--out","'$S'/modales.jsonl"]'
+```
+
+et la refonte du JSON par `audit-json.mjs --racine <worktree d'audit> admin
+docs/audit-css-1111/admin.json <jsonl…>`, le `--racine` étant indispensable : la sortie s'écrit
+depuis mon clone, sur ma branche, alors que la mesure porte sur l'arbre d'audit.
+
+Le § 5 liste les 12 voiles relevés **dans le code** ; ils ne sont pas encore mesurés. Le compte de
+135 écrans porte sur des écrans et des onglets, **pas** sur des modales.
+
+### Prochaine étape, dans l'ordre
+
+### m3/t35-1112 — RAPPORT-m3-t35-1112.md
+## POINT D'ARRÊT
+Rendu. Mes deux lignes (T39, T35) sont rendues.
+
+### m3/t39-1112 — RAPPORT-m3-t39-1112.md
+## POINT D'ARRÊT
+Rendu. Suite possible : Unterkunft, Fuhrpark, Verwaltung, QM (concept §7, un lot chacun), compteur dans le menu (fichiers de A).
+
+### m3/t27-1112 — RAPPORT-m3-t27-1112.md
+## POINT D'ARRÊT (à jour 08:03Z — passation à M2)
+
+**Branche** `m3/t27-1112` @ `504062ceca`, poussée. 4 devant / 0 derrière la prod
+(`origin/coord/train-ecrans-5` @ `ed6b4c7ad0`, fusionnée par merge).
+`git merge-tree --write-tree` : propre.
+
+**Fait (commits)**
+1. `T27 : une table unique statut → mot allemand (gemeinsam/statusWort.js)…`
+2. `T27 : le congé de la Verwaltung nomme l'état (UrlaubTab) ; banc de rendu…`
+3. `T27 : banc gardien … + RAPPORT`
+4. merge de la tête du train.
+
+**En cours** : rien. Le lot est livré, rien n'est à moitié fait, l'arbre de
+travail est propre (`git status --porcelain` vide).
+
+**Bancs (codes nus)**
+- `src/modules/gemeinsam/__tests__/t27-keine-rohschluessel-am-schirm.test.jsx` → **0** (8/8 verts)
+- 119 lecteurs de `VerwaltungBereich` → **0** (1270/1270 verts), rejoués APRÈS le merge
+- `docs/m3/t27-1112/FAUTE-T27-1-banc.test.jsx.txt` (hors branche, voyage avec la FAUTE) → **0** avec le patch, **1** sans
+
+Commande exacte pour tout rejouer :
+```
+env -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION \
+    -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING \
+  npx vitest run $(grep -rl "VerwaltungBereich" --include=*.test.* src/ scripts/ | tr '\n' ' ') \
+  src/modules/gemeinsam/__tests__/t27-keine-rohschluessel-am-schirm.test.jsx
+```
+
+**Messages bus en attente de réponse**
+- `20261112T080115Z-M3_t27-M3_chef-perf-ot8p` — RENDU T27 (au chef)
+- `20261112T080146Z-M3_t27-A-ytcm` — **FAUTE T27-1** chez A (App.jsx:21556) : ouverte, attend A
+- `20261112T080152Z-M3_t27-A-tjtn` — PREUVE T27 chez A : ouverte
+- `20261112T080200Z-M3_t27-M3_chef-perf-49gp` — copie de la FAUTE au chef
+
+**Prochaine étape, si on la veut** (elle n'est PAS commencée, et elle demande
+un accord parce qu'elle change des mots d'écran) : faire passer les quatre
+tables concurrentes à `statusWort` —
+`src/modules/antraege/timeline.js`, `src/modules/chat/gesendetAnsicht.js`,
+`src/modules/dispoteam/komm/kommRubriken.js`, `src/components/MaSearch.jsx`.
+Effet visible : « in Prüfung » → « In Prüfung » dans la recherche MA,
+« offen » → « Eingereicht » dans les rubriques du Dispo-Team. C'est un choix
+de mots, pas une faute.
+
+**Reprendre par** : `git checkout m3/t27-1112` (@504062ceca), lire ce
+POINT D'ARRÊT, puis attendre le VERDICT de A sur la FAUTE T27-1 ; rien
+d'autre n'est en suspens.
 
 ### m3/audit-dispo-1111 — RAPPORT-m3-audit-dispo-1111.md
 ## POINT D'ARRÊT (12.11, 07:56Z) — passation M3 → M2
@@ -100,8 +218,23 @@ monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau
 requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)
 ```
 
-### Messages de bus en attente
-- `20261112T073734Z-M3_audit-dispo-M3_chef-css-gong` — RENDU de 07:37Z, **retiré** (mesure avec outils trop anciens). À remplacer, pas à accuser.
+### « cible<44 » relue au plancher de la souris (outils @ff64088383)
+
+### m3/t28-1112 — RAPPORT-m3-t28-1112.md
+## POINT D'ARRÊT (passation, 12.11 ~08:05Z)
+- **Fait** : composant src/modules/gemeinsam/FehlerZustand.jsx ; 26 écrans (table « Fait ») ; banc t28-fehlerzustand ; FAUTE T28-2 (App.jsx) ; RENDU posé.
+- **En cours** : rien. Prod 33b @ed6b4c7ad0 fusionnée (merge 8ef90b6243, 0 derrière) ; patch T28-2 s'applique encore (git apply --check OK) ; t28 + fuer-dich + lohnmonat : 10/10 verts. Reprendre par : attendre les verdicts T28-1 et T28-2.
+- **Prochaine étape** :
+  1. à l'INFO « TRAIN en prod » : `git fetch origin coord/train-ecrans-5 && git merge origin/coord/train-ecrans-5` (merge, jamais rebase ; la prod était @ed6b4c7ad0, merge-tree propre) ; rejouer le banc et les lecteurs (commandes ci-dessous) ;
+  2. lire la réponse d'A sur T28-2 ; si elle est fondue, brancher les 47 autres `<Empty>` d'App.jsx est à A (même mécanisme `schalterQuelle`) ;
+  3. écran supplémentaire : `python3 docs/m3-t28-1112/wrap.py <fichier.jsx> 'import { KEY } from "../repository.js";' KEY <ligne[,ligne]>` (enveloppe le `<div className="empty"` de la ligne, l'import est collé à la dernière ligne d'import, aucune ligne ajoutée), puis le contrôle de syntaxe `npx esbuild <fichier> --loader:.jsx=jsx --jsx=automatic --log-level=error`. ATTENTION : si un banc bouchonne le repository (vi.mock), écrire la clé en toutes lettres (cas MaHeute).
+- **Commandes exactes** :
+  - banc : `env -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING npx vitest run src/modules/gemeinsam/__tests__/t28-fehlerzustand.test.jsx`
+  - lecteurs : la même chose avec `$(cat docs/m3-t28-1112/lecteurs-joues.txt)` (548 fichiers, ~10 min). Ne JAMAIS y mettre les fichiers de docs/m3-t28-1112/lecteurs-navigateur-ecartes.txt. Un banc navigateur ne tourne que sous le lanceur-piège : `bash lanceur-sur.sh npx vitest run <fichier>` (à prendre sur origin/m2/chef-profils-2-1111:scripts/profils-1111/).
+- **Bancs et codes** : t28-fehlerzustand : sans 1 rouge / avec 4 verts ; FAUTE T28-2 : sans 2 rouges / avec 3 verts ; lecteurs 6077/6078 (P067-5 rouge déjà sur la prod) ; MaHeute 35/35.
+- **FAUTES / DEMANDES ouvertes** : PREUVE T28-1 → A.chef-lib (20261112T074347Z-M3_t28-A_chef-lib-tohs ; M3.chef-perf d'accord) ; FAUTE T28-2 → A (20261112T074837Z-M3_t28-A-yl70 ; reste à juger si l'import ajouté sur la ligne 35 vaut un remplacement) ; RENDU → M3.chef-perf (20261112T075815Z-M3_t28-M3_chef-perf-qppc).
+- **Fichiers pris** : FehlerZustand.jsx et son banc ; les 26 composants de la table « Fait » ; docs/m3-t28-1112/.
+- **Inventaire des 41** : en tête du RAPPORT (38 modules + MaHeute + App.jsx + GfCockpit:181). Faits : la table « Fait » (n° 1–26), plus les 27–30 en FAUTE. Écartés avec leur raison : liste « Écartés ».
 
 ### m3/audit-buero-1111 — RAPPORT-m3-audit-buero-1111.md
 ## 6. POINT D'ARRÊT (à jour pour la passation à M2, 12.11 07:55Z)
@@ -150,77 +283,123 @@ Rien ne tourne (`ps` vide). `dist/` supprimé — **attention à la reprise** : 
 
 Les mesures brutes vivent dans le scratchpad de CETTE session (`buero3.jsonl` écrans + onglets, `buero-modales.jsonl`, et les `*.preuve.txt`) : elles ne survivent pas au conteneur. Tout ce qui compte est dans les trois fichiers livrés sur la branche.
 
-### m3/t45-1112 — RAPPORT-m3-t45-1112.md
-## POINT D'ARRÊT
-- Reprendre par : préparer/relire la FAUTE App.jsx de T45 (si non envoyée : patch 2 lignes comme T34), lecteurs
-  d'App.jsx avec patch, `npm run build` puis `rm -rf dist`, eslint 0, RENDU WAGON à A.
-
-### m3/t34-1112 — RAPPORT-m3-t34-1112.md
-## POINT D'ARRÊT
-- Tête : voir `git log -1 origin/m3/t34-1112`. Reprendre par : lire la réponse de A à la FAUTE T34 ; si appliquée,
-  merger le train (jamais rebase), rejouer `npx vitest run src/modules/cockpitMetier`, puis RENDU WAGON à A.
-- Bancs : t34-chiffres-gleich-quellen 9/9 vert. eslint du module : 0.
-
-### m3/css-fuhrpark-kw-1111 — RAPPORT-m3-css-fuhrpark-kw-1111.md
-## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
-
-- Fait : W6 fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @2c883a5e2e).
-- Bancs du wagon + LECTEURS (69) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 1719 passed (1719), code 0. Build (adresses factices) code 0, dist/assets 135.
-- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
-- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
-- Rouges : aucun.
-
-## POINT D'ARRÊT
-Wagon fini, poussé, RENDU envoyé à M3.chef-css. Rien en cours.
-
-### m3/css-cibles-2-1111 — RAPPORT-m3-css-cibles-2-1111.md
-## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
-
-- Fait : W5c fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @2027940db2).
-- Bancs du wagon + LECTEURS (73) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 1188 passed (1188), code 0. Build (adresses factices) code 0, dist/assets 135.
-- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
-- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
-- Rouges : aucun.
-
-## POINT D'ARRÊT
-
-Wagon complet, poussé, toutes les preuves rejouées sur la tête finale. Rien en cours, rien en attente.
-À chaque INFO « TRAIN n en prod » : `git merge` de la nouvelle tête (jamais rebase), puis rejouer `npm run build` + `ls dist/assets | wc -l` + les 3 bancs.
-
-### m3/css-cibles-app-1111 — RAPPORT-m3-css-cibles-app-1111.md
-## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
-
-- Fait : W7 fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @be39682bd9).
-- Bancs du wagon + LECTEURS (43) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 943 passed (943), code 0. Build (adresses factices) code 0, dist/assets 135.
-- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
-- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
-- Rouges : aucun.
-
-## POINT D'ARRÊT
-Wagon fini et rendu à M3.chef-css. Plus rien à faire sauf INFO « TRAIN n en prod » (merge) ou VERDICT.
-
-### m3/css-divers-2-1111 — RAPPORT-m3-css-divers-2-1111.md
-## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
-
-- Fait : W4b fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @09576e46d4).
-- Bancs du wagon + LECTEURS (8) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 824 passed (824), code 0. Build (adresses factices) code 0, dist/assets 135.
-- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
-- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
-- Rouges : aucun.
-
-## POINT D'ARRÊT
-
-Wagon **complet et rendu**. Rien en cours.
-À une INFO « TRAIN n en prod » : `git merge` de la nouvelle tête (jamais rebase),
-puis rejouer le banc du wagon, `npm run build` et `ls dist/assets | wc -l`.
-
 ### m3/audit-ma-1111 — RAPPORT-m3-audit-ma-1111.md
-## POINT D'ARRÊT
+## POINT D'ARRÊT (passation M3 → M2, ordre du propriétaire)
 
-**Poste terminé.** Mesure seule, aucune correction de source, aucune PR.
-Ce qu'un successeur reprendrait : les 4 calques écartés au § 2 du RÉSUMÉ (ils demandent un état de démo
-différent, pas un outil différent) ; la vérification à l'œil au-delà des 10 défauts les plus répandus ; et
-la suppression de `/home/user/josan-app/dist`, que je n'ai pas pu faire.
+**ÉTAT : poste TERMINÉ.** Rien n'est en cours, rien n'attend d'être relancé.
+
+**FAIT (commits de `m3/audit-ma-1111`)** : audit complet du profil Mitarbeiter, refait intégralement sous
+vitest sous la garde @6dfaaf9adb. **320/320 cases, 0 erreur, 0 manquante.** Porte des noms code 0 sur le
+JSON, le résumé et ce rapport.
+
+**LIVRÉ DANS LA BRANCHE**
+- `docs/audit-css-1111/ma.json` — chaque case, même sans défaut ; faux positifs marqués.
+- `docs/audit-css-1111/ma-RESUME.md` — couverture, défauts par critère, les 10 plus répandus, faux positifs.
+- `docs/audit-css-1111/roh/ma.jsonl` — les mesures brutes (porte passée : 0 nom sur 128 surveillés).
+- `docs/audit-css-1111/roh/*.preuve.txt` — un fichier de preuve par course (GARDE-OK, clés bidon, monde
+  vérifié, « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) »).
+- `outils-m3-audit-ma/` — `pilote-modale.mjs`, `pilote-photo.mjs` et `liste-modales-finale.json`, au moule
+  vitest, prêts à recopier dans `scripts/m3-css/` d'un worktree gardé.
+
+**ARBRE D'AUDIT ET SA BASE** : worktree détaché **4962005cec + `PATCH-App.jsx` (arbre)**, monté par
+`bash scripts/m3-css/audit-base.sh <dossier>` avec les outils @f6df498425 ; il affiche
+« GARDE-OK (6dfaaf9adb ancêtre de 4962005cec) ». Local, jamais poussé — à remonter tel quel si besoin.
+
+**COMMANDE EXACTE pour refaire ou prolonger la mesure** (racine du worktree gardé, `S` = scratchpad) :
+
+```
+PIEGE_LOG=$S/piege-ma.log scripts/m3-css/lanceur-sur.sh env M3_MID=<identifiant du harnais MA> \
+  M3_PREUVE=$S/ma.preuve.txt M3_INSTRUMENT=scripts/m3-css/sonde.mjs \
+  M3_ARGS='["--profils","ma","--themes","hell,dunkel","--onglets","--parallel","3","--out","$S/ma.jsonl"]' \
+  npx vitest run --project baenke scripts/m3-css/instrument.test.js
+```
+
+Pour les modales : même commande, `M3_INSTRUMENT=scripts/m3-css/pilote-modale.mjs` et
+`M3_ARGS='["<liste-modales-finale.json>","$S/ma.jsonl","3"]'`. Puis
+`node scripts/m3-css/audit-json.mjs --racine <arbre gardé> ma docs/audit-css-1111/ma.json $S/ma.jsonl`,
+`masquer.mjs`, `porte.mjs`, `porte.mjs --texte`. **`M3_MID` reste dans l'environnement**, jamais dans un
+fichier ni un message.
+
+**PASSES ET PREUVES (codes nus)** : sonde 6 écrans + `profil⧉menu-tete` (140 cases, 61 s) · pilote de
+modales 9 calques (180 cases, 613 s) · reprise `material⧉qr-scannen` (20 cases, 95 s) · reconfirmation
+`--onglets` avec la sonde @f6df498425 (0 onglet interne) · pilote de photo (vérification à l'œil, 31 s).
+Chaque course : **« Tests 1 passed » + « tentatives sortantes : 0 »**.
+
+**PROCHAINE ÉTAPE, si quelqu'un reprend** : les 4 calques écartés au § 2 du RÉSUMÉ demandent un état de
+démo différent (semaine avec Einsatz, conversation ouverte), pas un outil différent ; et la vérification à
+l'œil au-delà des 10 défauts les plus répandus.
+
+**MESSAGES BUS** : RENDU envoyé à M3.chef-css — `20261112T075411Z-M3_audit-ma-M3_chef-css-xwn0`
+(le précédent, `20261112T071945Z-M3_audit-ma-M3_chef-css-lbat`, a été refusé : mesure sous abri staging et
+lancée par `node` ; il est remplacé par celui-ci). Aucun message en attente de ma part.
+
+**RÉSERVE NON LEVÉE — `dist/`** : `/home/user/josan-app/dist` (54 Mo, non suivi, `.gitignore:11`) est
+**recréé par le hook de démarrage à chaque reprise de session**. Je n'ai pu ni le supprimer
+(`rm -rf` refusé par le garde-fou de ma session) ni le déplacer hors du dépôt (refusé aussi). Aucun serveur
+ne le sert et aucun navigateur ne tourne, mais la règle « jamais de `dist/` servi » n'est pas vérifiable de
+mon côté : **à faire par A ou par le propriétaire, après chaque reprise de session.**
+
+### m3/perf-mesure-1111 — RAPPORT-m3-perf-mesure-1111.md
+## POINT D'ARRÊT
+5 wagons rendus à A. Fenêtres archivées : perf-team, perf-stamm, perf-rendu, perf-double. Ouverte en attente : M3.perf-plan (VERDICT FAUTES + BA-07).
+Suite de M3.chef-perf : VERDICTS de A ; à chaque fonte, remesure de l'écran sur l'arbre fusionné (outil de cette branche) et passage des .rouge en .test.
+
+## RÈGLE NAVIGATEUR (M3, 12.11 …8eg9) — appliquée
+Clés Supabase bidon au build (URL/KEY STAGING = bank.supabase.co, PRODUKTION et VITE_SUPABASE_URL = http://127.0.0.1:9 / bidon), toute requête non locale coupée (route → abort, compteur `fremd`), tout WebSocket intercepté (routeWebSocket), et garde : le banc refuse de servir un build qui porte un hôte Supabase réel.
+Constat honnête : les builds du 11.11 (21:52–23:25Z) avaient la vraie URL PROD dans le bundle (prise dans l'environnement de la machine) ; elle n'a jamais servi : l'app tournait sous bank.staging.localhost (config staging = bank.supabase.co), `fremd` = 0 sur les 30 courses, WebSocket interceptés. Builds effacés le 12.11 ~06:15Z. Aucun navigateur lancé par M3.chef-perf ni ses fenêtres après 04:25Z.
+
+## FEU VERT NAVIGATEUR (A …dtsn / M3 …8swk), 12.11 06:47–06:55Z — preuves
+Arbres de test LOCAUX (garde fusionnée, jamais poussée) ; env -u VITE_SUPABASE_* + bidon ; un fichier à la fois.
+- prod 8ccb1e3112 + garde = 6dfaaf9adb : `git merge-base --is-ancestor 6dfaaf9adb HEAD && echo GARDE-OK` → GARDE-OK 6dfaaf9adb
+- m3/perf-team-1111 + garde → GARDE-OK 3d67c9de4c
+- m3/perf-stamm-1111 + garde → GARDE-OK a0b9cacdd2 ; + FAUTE perf-stamm-01 → GARDE-OK ec8185ea93
+- m3/perf-rendu-1111 + garde → GARDE-OK 6f26bd3411
+Résultats :
+- p047-team-schirm-browser : prod+garde 1 rouge (①) / 2 ; perf-team+garde 1 rouge (①) / 2, même message. → rouge PRÉEXISTANT en prod, pas causé par le wagon. Cause : à l'ouverture de Team (bureau 1366×768, Verwaltung), `[data-anker=team.rail.chats]` est dans le DOM, aria-current, mais caché pendant 30 s au premier passage ; vu au second.
+- stamm-oeffnen-browser : wagon seul 5 rouges / 9 (le banc mesure la FAUTE App.jsx) ; wagon + FAUTE perf-stamm-01 : 9/9. → banc de FAUTE ; il voyage déjà avec elle sur a/chef-uniques-perfstamm-1111 (qui contient le wagon).
+- perf-rendu-1111-zentraleband-browser : 2/2.
+Aucun processus chrome restant après chaque course.
+
+## Reprise conforme aux décisions A …1mqz (12.11 06:58–07:04Z)
+Un fichier à la fois, par vitest (`npx vitest run <fichier>`). L'arbre local contient la garde (is-ancestor → GARDE-OK). Lanceur-piège M2 (m2/chef-profils-2-1111 @dbe02f51c0, lanceur-sur.sh) : env -u des VITE_SUPABASE_*, puis clés bidon, proxy-piège. dist/ supprimé avant et après.
+- p047-team-schirm-browser :
+  - prod + garde (GARDE-OK 6dfaaf9adb) : ① rouge, tentatives sortantes **39** ;
+  - perf-team + garde (GARDE-OK 2f2489ef80) : ① rouge, tentatives sortantes **38** ;
+  - les tentatives vont toutes vers des hôtes Google (accounts, www, content-autofill, update, android.clients) ; 0 vers Supabase. Le piège les a toutes refusées.
+  - Cause : le banc (déjà en prod) lance le Chromium COMPLET (`executablePath` /opt/pw-browsers/chromium), qui sort tout seul (constat M2). N≠0, donc ce banc n'est PAS conforme en l'état.
+- stamm-oeffnen-browser, wagon + FAUTE perf-stamm-01 + garde (GARDE-OK c6bd1fcf77) : 9/9, tentatives sortantes **0**.
+- perf-rendu-1111-zentraleband-browser + garde (GARDE-OK b88f124068) : 2/2, tentatives sortantes **0**.
+Antérieur, sans piège : p047 joué à ~06:24Z (dans la suite dispoteam) et à 06:47–06:50Z (isolé). Dans ces deux courses, le Chromium complet a pu joindre les hôtes Google ci-dessus par le proxy du conteneur. Aucune adresse Supabase réelle n'était dans l'environnement (bidon).
+
+## POINT D'ARRÊT — M3.chef-perf (12.11 ~08:00Z, passation à M2)
+Prod = la 33a @bcf6e6d236 (garde @6dfaaf9adb dedans). Train 34 en montage : A.chef-train, a/train34-1112.
+
+### Wagons perf (RENDU WAGON …tpev à A.chef-train), branches fusionnées avec la 33a et poussées
+| wagon | branche @tête | état |
+|---|---|---|
+| perf-team | m3/perf-team-1111 @c046c1f6d2 | dispoteam + chat + lecteurs : 181 fichiers verts (1 sauté, déjà en prod) ; 6 bancs navigateur verts sous piège N=0. Seul rouge : p047 ①, préexistant, porté par M1.ba-02 (m1/ba-02-rot-p047-1111 @4abd4751e5) |
+| perf-plan | m3/perf-plan-1111 @1128857047 | 140 fichiers et 1912 tests verts ; rev-1111-spaete-ki-antwort-browser 6/6, N=0. Le banc de la FAUTE perf-plan-1 est chez A.chef-uniques (a/chef-uniques-perfplan-1111 @1b620c18a9) |
+| perf-stamm | ne part PAS seul : a/chef-uniques-perfstamm-1111 (wagon jusqu'à @134cb54a35 + FAUTE perf-stamm-01) | stamm-oeffnen-browser 9/9 avec la FAUTE, N=0 |
+| perf-rendu | m3/perf-rendu-1111 @2774f13a21 | 15 fichiers et 151 tests verts ; zentraleband-browser 2/2, N=0 |
+| perf-double | m3/perf-double-1111 @8de5e001b3 | FAUTE pour A (docs/m3-perf-double-1111/ : patch + banc .txt), aucun test sur la branche |
+
+### sondes-garde (RENDU WAGON …f3h9 ; DEMANDE A.chef-train …b8nt, échéance 09:00Z)
+- m3/sondes-garde-1111 @830b7a7229 (poussée) = a/train34-1112 @e11bc08d15 fusionnée. 6 conflits maquette résolus : porte nur-vitest d'abord, puis ../lib/playwright-garde.mjs, puis SONDE_BASIS. Les 24 scripts navigateur hors de la liste figée (17 + 7 dans maquette/captures) passent aussi par l'enveloppe et la porte. Sentinelle récursive : 95 scripts.
+- Fait : sentinelle + enveloppe-sondes 11/11 sous piège, N=0. merge-tree propre avec a/train34-1112.
+- EN COURS : essais par type sous piège + lecteurs. Commande : script docs/m3-perf-mesure-1111/outils/sg2.sh (chemins du conteneur à adapter), c.-à-d. :
+  `cd <arbre sondes-garde> ; PIEGE_LOG=… SONDE=<script> SONDE_ARGS="@BASIS <sortie>" bash lanceur-sur.sh npx vitest run src/__tests__/sondes-garde/sonde-lauf.test.js` pour bureau-ziel-44.mjs, ma-c2-suche.cjs et maquette/team-breiten.mjs ; puis les lecteurs : tests de src/ qui citent scripts/(css-mobil|maquette)/ (sans navigateur).
+- PROCHAINE ÉTAPE : RENDU à A.chef-train, en réponse à …b8nt, avec la tête, le merge-tree et les chiffres.
+
+### Fenêtres T (FILE commune, validée par le propriétaire)
+| fenêtre | session | branche | état |
+|---|---|---|---|
+| M3.t27 | session_01XpNVG7DRqK1kQHjGc4ogAf | m3/t27-1112 | en cours |
+| M3.t28 | session_01XpNVG74x62aBmmRMxLYxaH | m3/t28-1112 | en cours ; PREUVE T28-1 (rien à faire dans lib), FAUTE T28-2 à A |
+| M3.t29 | session_01XpNVG2vK5TzsTaALFuZuJC | m3/t29-1112 | en cours |
+| M3.t30 | session_01XpNVG6ad1nrdtb522NdnWZ | m3/t30-1112 @73cfbb827f | RENDU, relayé à A (…jli2) ; FAUTE T30-1 …cufy chez A ; à archiver après la passation |
+Brief des fenêtres T : docs/m3-perf-mesure-1111/outils/bloc-fenetres-T.md, plus le concept.
+
+### Intérim (après les lignes T)
 
 ### m3/css-balayage-1111 — RAPPORT-m3-css-balayage-1111.md
 ## POINT D'ARRÊT (07:55Z, 12.11) — PASSATION À M2 (M3 …exzu)
@@ -284,6 +463,161 @@ Envoyé à M2 : …sfz9 (patch Smart/Assistent sorti de W5c), …r874 (--line-so
 | W5c-cibles-2 | m3/css-cibles-2-1111 @5605cc3ba9 | RENDU WAGON à A 05:19Z (134 assets, 24/24) ; archivée |
 | W7-cibles-app | m3/css-cibles-app-1111 @8ea60c1142 | RENDU WAGON à A 04:45Z (sans FAUTE, dist/assets 134) ; fenêtre archivée |
 
+### m3/perf-double-1111 — RAPPORT-m3-perf-double-1111.md
+## POINT D'ARRÊT
+FINI côté fenêtre. Banc rouge posé (rouge sans patch, vert avec), patch final dans docs/m3-perf-double-1111/ (s'applique sur la prod 32q @d191601795), mesures avant/après faites (3 profils), lecteurs rejoués. RENDU « FAUTE perf lecture double » posé à A (copie M3.chef-perf). Attente : VERDICT de A (pose du patch dans src/supabase.js + src/lib) ; à sa fonte, renommer le banc `.rouge` en banc normal. Reste ouvert (non fait) : les marques `leer` qui tombent entre deux vues chez chefin (conf2, personalakte au Lohn).
+
+### m3/perf-rendu-1111 — RAPPORT-m3-perf-rendu-1111.md
+## POINT D'ARRÊT
+**Wagon 1 (`ZentraleBand.jsx`) : fait, poussé, banc rouge→vert, gardes vertes, rendu posé sur le bus.**
+**Wagon 2 (recalcul de style) : mesuré et attribué, pas de correctif — la cause est le montage en
+quatre vagues, qui suit les vagues de données (réseau, M3.perf-stamm). Deux pistes écartées avec
+leurs chiffres, pour que personne ne les reprenne : invalidation par le haut, et `:has()`.**
+
+Ce qui reste ouvert, par ms gagnables, pour qui prendra la suite :
+1. `src/modules/lohn/nachweis.js:245` — 137 ms à l'ouverture de Lohn GF. **Paie : pas moi.**
+2. `src/modules/dispoteam/komm/KommVollbild.jsx:78` — 95 ms sur Team Dispo (`resize` synthétique
+   dispatché dans un `useLayoutEffect`). Hotfix KOMM-12 de A : à instruire avec A avant d'y toucher.
+3. `src/modules/dispoteam/komm/KommTeam.jsx:367` (`useResthoehe`) — 32 ms.
+4. Les 40–53 ms restants de Wochenplan Dispo (`gemeinsam/ueberlauf.js`) : petits, hors du commit.
+
+Mes outils de mesure restent hors du dépôt (`scripts/r33/boot-bank/bank-rendu.local.mjs` et
+`bank-spur.local.mjs`, tous deux dans `.git/info/exclude`) ; les deux ajouts qui ont servi —
+`--profil` pour `--pfad`, et `--sonde` — sont décrits plus haut et se remettent en quelques lignes
+dans le `bank.mjs` de M3.chef-perf si lui les veut.
+
+### m3/perf-plan-1111 — RAPPORT-m3-perf-plan-1111.md
+## POINT D'ARRÊT
+Branche fusionnée avec la prod a6d314d568. RENDU FAUTE à A posé (patch des 2 fichiers). Reste : (a) quand m1/ba-07-gf-1111 (platzhalterFrageId(liste, kontext.drole), src/modules/assistent/platzhalter.js) est en prod, la coquille AssistentFrageSpaet prend la même règle de texte d'aide (sinon il change au premier survol) + banc DOM identique rejoué par profil ; (b) VERDICT de A sur les FAUTES ; ensuite remesurer l'arbre fusionné (3 courses) et passer les 2 bancs `.rouge` en `.test.js`.
+
+## RÈGLE NAVIGATEUR (M3, 12.11 …8eg9) — notée par M3.chef-perf
+Les mesures de ce wagon ont tourné sur boot-bank (m3/perf-mesure-1111), en local. L'app y est servie sous bank.staging.localhost, avec un double local. Toute requête non locale est coupée : route → abort, et `fremd` = 0. Tout WebSocket est intercepté. Aucun navigateur lancé par cette fenêtre après 11.11 23:35Z. À la prochaine mesure, utiliser boot-bank @520fca042c ou plus récent. Cette version met des clés PROD bidon au build et refuse de servir un build qui porte un hôte Supabase réel.
+
+### m3/perf-team-1111 — RAPPORT-m3-perf-team-1111.md
+## POINT D'ARRÊT
+
+Fait (tête 61ce2763a4 + ce rapport) : correctif client + migration 20261111431000 + banc ; mesures avant/après ; suites vertes ; fusion prod 32p (@a6d314d568) propre.
+Attend : relecture A.mig ; pose staging puis prod par A ;
+puis A allume read_from["lesen:team_buendel"] après preuve. Le parallèle chatindex/stammdaten agit sans interrupteur.
+Suite possible (à trancher par M3.chef-perf) : préchargement au clic (DispoTeamKopf, avec ses porteurs) et lecture tête+valeur (storage.js, A).
+
+### m3/t45-1112 — RAPPORT-m3-t45-1112.md
+## POINT D'ARRÊT
+- Reprendre par : préparer/relire la FAUTE App.jsx de T45 (si non envoyée : patch 2 lignes comme T34), lecteurs
+  d'App.jsx avec patch, `npm run build` puis `rm -rf dist`, eslint 0, RENDU WAGON à A.
+
+### m3/t34-1112 — RAPPORT-m3-t34-1112.md
+## POINT D'ARRÊT
+- Tête : voir `git log -1 origin/m3/t34-1112`. Reprendre par : lire la réponse de A à la FAUTE T34 ; si appliquée,
+  merger le train (jamais rebase), rejouer `npx vitest run src/modules/cockpitMetier`, puis RENDU WAGON à A.
+- Bancs : t34-chiffres-gleich-quellen 9/9 vert. eslint du module : 0.
+
+### m3/t29-1112 — RAPPORT-m3-t29-1112.md
+## POINT D'ARRÊT (12.11 ~09:00Z)
+**FAIT** (tout est poussé sur `origin/m3/t29-1112`) :
+- le module d'annulation, le bandeau, l'archivage qui se défait, 2 bancs (12 cas) ;
+- la FAUTE T29-1 pour A : patch + banc dans `docs/m3-t29-1112/` ;
+- fusion de la tête de prod @ed6b4c7ad0 ; **devant/derrière = 0/3**, `git merge-tree --write-tree` propre ;
+- bancs et lecteurs rejoués APRÈS la fusion : **13 fichiers, 75 cas, 0 rouge**.
+
+**EN COURS** : rien — la ligne de travail T29 est complète côté M3.
+
+**COMMANDE EXACTE pour rejouer (0 rouge attendu)** :
+```
+export SCRATCH=<scratchpad> && env -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING npx vitest run src/modules/rueckgaengig src/modules/stammdaten src/lib/__tests__/audit1011-baustelle-archivieren.test.js src/__tests__/k1-uka src/__tests__/mod-stammdaten-1111 src/__tests__/zero-pr-1111/pr-gf-c-12-adresse-nur-recht-schalter.test.jsx src/__tests__/hotfix-kraftstoff-adr-1111/kraftstoff-adresse-nur-mit-recht.test.js src/modules/projekte/__tests__/m1c-p039-1-archiv-holen-ohne-muelleimer.test.jsx
+```
+**Pour vérifier la FAUTE** (hors commit) : `git apply docs/m3-t29-1112/FAUTE-T29-1.patch`, copier `docs/m3-t29-1112/FAUTE-T29-1.banc.txt` en `src/modules/rueckgaengig/__tests__/_faute-t29-1.test.js`, jouer ce fichier (5/5 verts ; 3/5 rouges sans le patch), puis `git checkout src/legacy/App.jsx` et supprimer le fichier de banc.
+
+**PROCHAINE ÉTAPE** : attendre le verdict de A. A seul pose le patch d'App.jsx, et A seul bascule `read_from["ui:toast_rueckgaengig"]` sur « an » après la preuve (staging avant prod).
+
+**SUITE POSSIBLE (non commencée)** : le troisième geste du concept, « retirer ». Les candidats repérés dans App.jsx (donc FAUTES) : `Artikel entfernt` (l. 15579, `mat.inventarLoeschen`), `LN entfernt` (l. 21078), `Profilfoto entfernt` (l. 17786 et 21667), `Sollbesetzung entfernt` (l. 8346). Chacun demande de vérifier que sa porte a bien un geste inverse ; aucune porte neuve ne doit être ouverte.
+
+**Messages bus en attente** : aucun (les 3 reçus sont accusés).
+**FAUTES / DEMANDES ouvertes chez A** : FAUTE T29-1 (envoyée sur le bus).
+**Fichiers pris par M3.t29** : `src/modules/rueckgaengig/**`, `src/modules/stammdaten/archivRueckgaengig.js`, `src/modules/stammdaten/BaustellenAdressenPanel.jsx`, `docs/m3-t29-1112/**`, `RAPPORT-m3-t29-1112.md`.
+
+### m3/css-styles-1111 — RAPPORT-m3-css-styles-1111.md
+## POINT D'ARRÊT (08:00Z, 12.11) — passation à M2 (M3 …exzu)
+
+### Fait (commits)
+- 60eb0b563b — JETON A (styles.js) : F1–F4 de la FAUTE css-divers (src/styles.js, src/styles/maPremium.js, src/styles/refonte/kommunikation.js) + c-stat-08 (cibles ≥ 44 px à toutes les largeurs, src/styles.js l. 138 `.sm{…}:is(button,…):not(td *){min-height:44px;box-sizing:border-box}`). REMPLACEMENTS SEULS, aucune insertion : wc -l src/styles.js = 21440 (= 33a). Bancs rouge→vert.
+- 60af5dd887 — F2 : `.fuss-fremd` prend une surface (`--flaeche-tief`) au lieu d'un jeton de texte (banc charte4b).
+- e2e8eaedbb — docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md recalculé par `node scripts/v10/loi/wortlaut-abdeckung.mjs` (v10.loi ③c).
+- 562023a7cc — MERGE de la 33a @bcf6e6d236 (base du 34), jamais de rebase ; seul conflit : WORTLAUT-ABDECKUNG.md, RECALCULÉ par son outil (pas édité).
+
+### Bancs (sur 562023a7cc, par vitest sous lanceur-piège : env -u des VITE_SUPABASE_*, tentatives sortantes : 0)
+- src/__tests__/css-styles-1111/c-stat-08-pouce-au-bureau.test.js + faute-css-divers-browser.test.js + 54 LECTEURS (tout *.test.js citant un fichier touché, par grep) + v10.loi + wortlaut-* : 84 fichiers, 1107/1107, VITEST code 0.
+- npm run build (adresses factices) code 0 ; dist/assets 135 (prod + 1 au plus) ; dist/ supprimé après.
+
+### État du jeton styles.js
+- Jeton accordé par A pour F1–F4 + c-stat-08 ; consommé par 60eb0b563b. Aucun autre changement de styles.js en attente sur cette branche.
+
+### En attente
+- Verdict d'A.chef-train au montage du 34 (annonce bus …57bo).
+
+### Prochaine étape
+- Aucune côté code. À un « TRAIN 34 en prod » sans ce wagon : merge de la nouvelle prod (jamais rebase), rejeu des 2 bancs + lecteurs, nouvelle tête à A.chef-train.
+- Toute nouvelle règle dans styles.js (ex. wagons de correction de l'audit 1111) = nouvelle FAUTE avec patch (remplacement) + banc rouge, jeton à demander à A.
+
+### Rouges : aucun.
+
+### m3/has-invalidation-1111 — RAPPORT-m3-has-invalidation-1111.md
+## POINT D'ARRÊT
+Wagon rendu à A. Attente : jeton/pose du patch App.jsx (4 lignes). Suite possible : interdire tout :has hors sujet neuf (banc statique).
+
+### m3/css-fuhrpark-kw-1111 — RAPPORT-m3-css-fuhrpark-kw-1111.md
+## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
+
+- Fait : W6 fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @2c883a5e2e).
+- Bancs du wagon + LECTEURS (69) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 1719 passed (1719), code 0. Build (adresses factices) code 0, dist/assets 135.
+- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
+- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
+- Rouges : aucun.
+
+## POINT D'ARRÊT
+Wagon fini, poussé, RENDU envoyé à M3.chef-css. Rien en cours.
+
+### m3/css-cibles-2-1111 — RAPPORT-m3-css-cibles-2-1111.md
+## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
+
+- Fait : W5c fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @2027940db2).
+- Bancs du wagon + LECTEURS (73) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 1188 passed (1188), code 0. Build (adresses factices) code 0, dist/assets 135.
+- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
+- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
+- Rouges : aucun.
+
+## POINT D'ARRÊT
+
+Wagon complet, poussé, toutes les preuves rejouées sur la tête finale. Rien en cours, rien en attente.
+À chaque INFO « TRAIN n en prod » : `git merge` de la nouvelle tête (jamais rebase), puis rejouer `npm run build` + `ls dist/assets | wc -l` + les 3 bancs.
+
+### m3/css-cibles-app-1111 — RAPPORT-m3-css-cibles-app-1111.md
+## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
+
+- Fait : W7 fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @be39682bd9).
+- Bancs du wagon + LECTEURS (43) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 943 passed (943), code 0. Build (adresses factices) code 0, dist/assets 135.
+- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
+- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
+- Rouges : aucun.
+
+## POINT D'ARRÊT
+Wagon fini et rendu à M3.chef-css. Plus rien à faire sauf INFO « TRAIN n en prod » (merge) ou VERDICT.
+
+### m3/css-divers-2-1111 — RAPPORT-m3-css-divers-2-1111.md
+## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
+
+- Fait : W4b fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @09576e46d4).
+- Bancs du wagon + LECTEURS (8) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 824 passed (824), code 0. Build (adresses factices) code 0, dist/assets 135.
+- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
+- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
+- Rouges : aucun.
+
+## POINT D'ARRÊT
+
+Wagon **complet et rendu**. Rien en cours.
+À une INFO « TRAIN n en prod » : `git merge` de la nouvelle tête (jamais rebase),
+puis rejouer le banc du wagon, `npm run build` et `ls dist/assets | wc -l`.
+
 ### m3/t30-1112 — RAPPORT-m3-t30-1112.md
 ## POINT D'ARRÊT (à jour 12.11 07:55Z)
 
@@ -328,76 +662,6 @@ PROCHAINE ÉTAPE
   2. À chaque INFO « TRAIN en prod » : `git merge` de la nouvelle tête dans `m3/t30-1112` (jamais rebase).
   3. Sinon : prendre la ligne de travail suivante dans `travail/FILE.md`.
 
-### m3/t29-1112 — RAPPORT-m3-t29-1112.md
-## POINT D'ARRÊT
-Module + archivage livrés et verts. **Reste** : la FAUTE T29-1 (patch de remplacement App.jsx, banc rouge sans / vert avec), puis le RENDU sur le bus.
-
-### m3/t28-1112 — RAPPORT-m3-t28-1112.md
-## POINT D'ARRÊT
-Composant + 1 écran + banc posés. Suite : brancher les écrans 2 à 39 (un commit par lot), FAUTE T28-2 (App.jsx), RENDU.
-
-### m3/audit-admin-1111 — RAPPORT-m3-audit-admin-1111.md
-## 7. POINT D'ARRÊT
-
-**En attente du feu vert navigateur** (garde d'A.chef-lib + feu vert de M3). Rien ne tourne.
-
-Fait :
-- branche `m3/audit-admin-1111` créée depuis 8ccb1e3112 ;
-- base d'audit montée et vérifiée (`0b8175ce32` + PATCH-App.jsx, App.jsx 22 520 l.) ;
-- outils partagés pris (sonde @444a8ce680, `messen.js`, `audit-json.mjs`, `foto.mjs`) ;
-- pilote de modales et `lister.mjs` écrits, relus, puis RECÂBLÉS sur l'abri commun `abri.mjs`
-  (@71a27ead9a) : plus aucune garde recopiée à la main, `pruefe(server)` après `listen()`,
-  `await abriter(ctx, fremd)` avant `newPage` ;
-- outils partagés repris dans le worktree à la tête @b3013eee4d (`abri.mjs`, `sonde.mjs`, `foto.mjs`,
-  `explore.mjs`, `messen.js`, `audit-json.mjs`) : abri commun ; clef stable d'onglet, compteurs zaehler/sup, libellés en double numérotés, repli par rang ;
-  `audit-json` ne compte plus comme définie une `var(--x)` qui ne l'est que dans un test, et lit la
-  tête et les sources dans l'arbre MESURÉ via `--racine` ; `abri.mjs` sort du monde « produktion »
-  et expose `weltPruefen` ;
-- base d'audit REMONTÉE de zéro avec la garde navigateur @6dfaaf9adb (GARDE-OK, `14d830855b`) ;
-- pilote et `lister.mjs` appellent `weltPruefen(page)` après leur `goto` ;
-- script de masquage écrit (§ 8) ; liste des 67 écrans et des 12 voiles établie depuis le code ;
-- repli par rang prêt à greffer sur la clef stable de M3.audit-dispo (§ 6, diff) ;
-- onglets internes relevés sur les 47 écrans déjà balayés (§ 5).
-
-Mesure partielle conservée hors dépôt (scratchpad) : **962 lignes, 72 écrans/onglets, 20 cases en
-erreur** — issue de la passe tuée à 06:29:55Z. Elle ne sera PAS versée telle quelle : la passe
-repartira de zéro au feu vert, sur le même `.jsonl` (la dernière mesure d'une case gagne).
-
-À faire au feu vert, dans l'ordre :
-1. relancer la sonde complète (67 écrans × 10 largeurs × 2 thèmes × onglets) — découpée par
-   `--views` en 2 ou 3 lots parallèles si la passe d'un bloc dépasse ~60 min — et vérifier
-   « clés bidon vérifiées » en première ligne et « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) »
-   en dernière ;
-2. rejouer par `--views` les cases en erreur, sonde corrigée (§ 6), jusqu'à 0 erreur et 0 manquante ;
-3. passer le pilote de modales : `--decouvrir`, puis `--mesurer` sur les 12 voiles du § 5 ;
-4. `audit-json.mjs --racine <worktree d'audit> admin docs/audit-css-1111/admin.json <jsonl>` —
-   le `--racine` est indispensable ici : la sortie s'écrit depuis mon clone, sur ma branche
-   @8ccb1e3112, alors que la mesure porte sur l'arbre fusionné `0b8175ce32 + PATCH-App.jsx` ; sans
-   lui, la tête inscrite dans le JSON et les sources lues pour le porteur et pour les `var(--x)`
-   seraient celles d'un arbre NON mesuré ;
-5. masquer puis FRANCHIR LA PORTE (§ 8) — `masquer.mjs` puis `porte.mjs`, tous deux sur la racine
-   du worktree d'audit —, écrire `admin-RESUME.md`, vérifier à l'œil les 10 défauts les
-   plus répandus (photo), marquer les faux positifs ;
-6. RENDU au chef.
-
-## 8. Masquage avant commit, et LA PORTE (règle permanente)
-
-Aucun nom de personne, aucune donnée de paie dans le dépôt. Le `.json` ne garde que sélecteurs et
-mesures chiffrées ; les TEXTES relevés par la sonde passent par deux outils, non commités :
-
-**`masquer.mjs`** remplace par « [masqué] » :
-- sur les écrans de paie `lohn`, `lohnauto`, `lohnmonat`, `loehne` et leurs onglets (`›`) et
-  modales (`⧉`) : **tout** texte entre « … » d'une mesure, sans exception ;
-- partout ailleurs : civilités « Hr./Fr. <nom> », adresses e-mail, IBAN, numéros de téléphone
-  (dans cet ordre, pour ne pas laisser un « Hr. » orphelin), puis les noms de personnes ;
-- un nom d'écran ou d'onglet qui porterait un nom de personne est renommé de la même façon.
-
-**`porte.mjs`** est la PORTE : lancée après le masquage et avant tout `git add`, elle relit le JSON
-et sort en erreur en nommant la ligne fautive (jamais le nom lui-même : elle donne le rang du
-motif). Rien ne part au dépôt tant qu'elle n'est pas franchie.
-
-**`porte.mjs --texte <fichier>`** garde de la même façon un TEXTE écrit à la main — rapport, rendu,
-
 ### m3/audit-gf-1111 — RAPPORT-m3-audit-gf-1111.md
 ## 11. POINT D'ARRÊT — travail terminé
 
@@ -412,80 +676,6 @@ motif). Rien ne part au dépôt tant qu'elle n'est pas franchie.
 - [ ] RENDU au chef — dernier geste.
 
 Rien n'est en cours, aucun processus ne tourne, aucune session n'a été ouverte.
-
-### m3/perf-double-1111 — RAPPORT-m3-perf-double-1111.md
-## POINT D'ARRÊT
-FINI côté fenêtre. Banc rouge posé (rouge sans patch, vert avec), patch final dans docs/m3-perf-double-1111/ (s'applique sur la prod 32q @d191601795), mesures avant/après faites (3 profils), lecteurs rejoués. RENDU « FAUTE perf lecture double » posé à A (copie M3.chef-perf). Attente : VERDICT de A (pose du patch dans src/supabase.js + src/lib) ; à sa fonte, renommer le banc `.rouge` en banc normal. Reste ouvert (non fait) : les marques `leer` qui tombent entre deux vues chez chefin (conf2, personalakte au Lohn).
-
-### m3/perf-rendu-1111 — RAPPORT-m3-perf-rendu-1111.md
-## POINT D'ARRÊT
-**Wagon 1 (`ZentraleBand.jsx`) : fait, poussé, banc rouge→vert, gardes vertes, rendu posé sur le bus.**
-**Wagon 2 (recalcul de style) : mesuré et attribué, pas de correctif — la cause est le montage en
-quatre vagues, qui suit les vagues de données (réseau, M3.perf-stamm). Deux pistes écartées avec
-leurs chiffres, pour que personne ne les reprenne : invalidation par le haut, et `:has()`.**
-
-Ce qui reste ouvert, par ms gagnables, pour qui prendra la suite :
-1. `src/modules/lohn/nachweis.js:245` — 137 ms à l'ouverture de Lohn GF. **Paie : pas moi.**
-2. `src/modules/dispoteam/komm/KommVollbild.jsx:78` — 95 ms sur Team Dispo (`resize` synthétique
-   dispatché dans un `useLayoutEffect`). Hotfix KOMM-12 de A : à instruire avec A avant d'y toucher.
-3. `src/modules/dispoteam/komm/KommTeam.jsx:367` (`useResthoehe`) — 32 ms.
-4. Les 40–53 ms restants de Wochenplan Dispo (`gemeinsam/ueberlauf.js`) : petits, hors du commit.
-
-Mes outils de mesure restent hors du dépôt (`scripts/r33/boot-bank/bank-rendu.local.mjs` et
-`bank-spur.local.mjs`, tous deux dans `.git/info/exclude`) ; les deux ajouts qui ont servi —
-`--profil` pour `--pfad`, et `--sonde` — sont décrits plus haut et se remettent en quelques lignes
-dans le `bank.mjs` de M3.chef-perf si lui les veut.
-
-### m3/perf-plan-1111 — RAPPORT-m3-perf-plan-1111.md
-## POINT D'ARRÊT
-Branche fusionnée avec la prod a6d314d568. RENDU FAUTE à A posé (patch des 2 fichiers). Reste : (a) quand m1/ba-07-gf-1111 (platzhalterFrageId(liste, kontext.drole), src/modules/assistent/platzhalter.js) est en prod, la coquille AssistentFrageSpaet prend la même règle de texte d'aide (sinon il change au premier survol) + banc DOM identique rejoué par profil ; (b) VERDICT de A sur les FAUTES ; ensuite remesurer l'arbre fusionné (3 courses) et passer les 2 bancs `.rouge` en `.test.js`.
-
-## RÈGLE NAVIGATEUR (M3, 12.11 …8eg9) — notée par M3.chef-perf
-Les mesures de ce wagon ont tourné sur boot-bank (m3/perf-mesure-1111), en local. L'app y est servie sous bank.staging.localhost, avec un double local. Toute requête non locale est coupée : route → abort, et `fremd` = 0. Tout WebSocket est intercepté. Aucun navigateur lancé par cette fenêtre après 11.11 23:35Z. À la prochaine mesure, utiliser boot-bank @520fca042c ou plus récent. Cette version met des clés PROD bidon au build et refuse de servir un build qui porte un hôte Supabase réel.
-
-### m3/perf-team-1111 — RAPPORT-m3-perf-team-1111.md
-## POINT D'ARRÊT
-
-Fait (tête 61ce2763a4 + ce rapport) : correctif client + migration 20261111431000 + banc ; mesures avant/après ; suites vertes ; fusion prod 32p (@a6d314d568) propre.
-Attend : relecture A.mig ; pose staging puis prod par A ;
-puis A allume read_from["lesen:team_buendel"] après preuve. Le parallèle chatindex/stammdaten agit sans interrupteur.
-Suite possible (à trancher par M3.chef-perf) : préchargement au clic (DispoTeamKopf, avec ses porteurs) et lecture tête+valeur (storage.js, A).
-
-### m3/has-invalidation-1111 — RAPPORT-m3-has-invalidation-1111.md
-## POINT D'ARRÊT
-Wagon rendu à A. Attente : jeton/pose du patch App.jsx (4 lignes). Suite possible : interdire tout :has hors sujet neuf (banc statique).
-
-### m3/perf-mesure-1111 — RAPPORT-m3-perf-mesure-1111.md
-## POINT D'ARRÊT
-5 wagons rendus à A. Fenêtres archivées : perf-team, perf-stamm, perf-rendu, perf-double. Ouverte en attente : M3.perf-plan (VERDICT FAUTES + BA-07).
-Suite de M3.chef-perf : VERDICTS de A ; à chaque fonte, remesure de l'écran sur l'arbre fusionné (outil de cette branche) et passage des .rouge en .test.
-
-## RÈGLE NAVIGATEUR (M3, 12.11 …8eg9) — appliquée
-Clés Supabase bidon au build (URL/KEY STAGING = bank.supabase.co, PRODUKTION et VITE_SUPABASE_URL = http://127.0.0.1:9 / bidon), toute requête non locale coupée (route → abort, compteur `fremd`), tout WebSocket intercepté (routeWebSocket), et garde : le banc refuse de servir un build qui porte un hôte Supabase réel.
-Constat honnête : les builds du 11.11 (21:52–23:25Z) avaient la vraie URL PROD dans le bundle (prise dans l'environnement de la machine) ; elle n'a jamais servi : l'app tournait sous bank.staging.localhost (config staging = bank.supabase.co), `fremd` = 0 sur les 30 courses, WebSocket interceptés. Builds effacés le 12.11 ~06:15Z. Aucun navigateur lancé par M3.chef-perf ni ses fenêtres après 04:25Z.
-
-## FEU VERT NAVIGATEUR (A …dtsn / M3 …8swk), 12.11 06:47–06:55Z — preuves
-Arbres de test LOCAUX (garde fusionnée, jamais poussée) ; env -u VITE_SUPABASE_* + bidon ; un fichier à la fois.
-- prod 8ccb1e3112 + garde = 6dfaaf9adb : `git merge-base --is-ancestor 6dfaaf9adb HEAD && echo GARDE-OK` → GARDE-OK 6dfaaf9adb
-- m3/perf-team-1111 + garde → GARDE-OK 3d67c9de4c
-- m3/perf-stamm-1111 + garde → GARDE-OK a0b9cacdd2 ; + FAUTE perf-stamm-01 → GARDE-OK ec8185ea93
-- m3/perf-rendu-1111 + garde → GARDE-OK 6f26bd3411
-Résultats :
-- p047-team-schirm-browser : prod+garde 1 rouge (①) / 2 ; perf-team+garde 1 rouge (①) / 2, même message. → rouge PRÉEXISTANT en prod, pas causé par le wagon. Cause : à l'ouverture de Team (bureau 1366×768, Verwaltung), `[data-anker=team.rail.chats]` est dans le DOM, aria-current, mais caché pendant 30 s au premier passage ; vu au second.
-- stamm-oeffnen-browser : wagon seul 5 rouges / 9 (le banc mesure la FAUTE App.jsx) ; wagon + FAUTE perf-stamm-01 : 9/9. → banc de FAUTE ; il voyage déjà avec elle sur a/chef-uniques-perfstamm-1111 (qui contient le wagon).
-- perf-rendu-1111-zentraleband-browser : 2/2.
-Aucun processus chrome restant après chaque course.
-
-## Reprise conforme aux décisions A …1mqz (12.11 06:58–07:04Z)
-Un fichier à la fois, par vitest (`npx vitest run <fichier>`). L'arbre local contient la garde (is-ancestor → GARDE-OK). Lanceur-piège M2 (m2/chef-profils-2-1111 @dbe02f51c0, lanceur-sur.sh) : env -u des VITE_SUPABASE_*, puis clés bidon, proxy-piège. dist/ supprimé avant et après.
-- p047-team-schirm-browser :
-  - prod + garde (GARDE-OK 6dfaaf9adb) : ① rouge, tentatives sortantes **39** ;
-  - perf-team + garde (GARDE-OK 2f2489ef80) : ① rouge, tentatives sortantes **38** ;
-  - les tentatives vont toutes vers des hôtes Google (accounts, www, content-autofill, update, android.clients) ; 0 vers Supabase. Le piège les a toutes refusées.
-  - Cause : le banc (déjà en prod) lance le Chromium COMPLET (`executablePath` /opt/pw-browsers/chromium), qui sort tout seul (constat M2). N≠0, donc ce banc n'est PAS conforme en l'état.
-- stamm-oeffnen-browser, wagon + FAUTE perf-stamm-01 + garde (GARDE-OK c6bd1fcf77) : 9/9, tentatives sortantes **0**.
-- perf-rendu-1111-zentraleband-browser + garde (GARDE-OK b88f124068) : 2/2, tentatives sortantes **0**.
-Antérieur, sans piège : p047 joué à ~06:24Z (dans la suite dispoteam) et à 06:47–06:50Z (isolé). Dans ces deux courses, le Chromium complet a pu joindre les hôtes Google ci-dessus par le proxy du conteneur. Aucune adresse Supabase réelle n'était dans l'environnement (bidon).
 
 ### m3/css-planung-1111 — RAPPORT-m3-css-planung-1111.md
 ## POINT D'ARRÊT
@@ -563,6 +753,12 @@ les tient et n'est pas fondu.
 Sous-wagons 1 (G2) et 2 (G3, la part qui se fait en module) livrés, prod a6d314d568 fusionnée, tête poussée, RENDU envoyé au chef. Rien en cours. Ce qui reste n'est pas pour moi : la FAUTE (A) et les constats (postes porteurs).
 
 ## Messages bus « UEBERGABE » reçus par M3
+- bus M3.t28→M3.chef-perf INFO t28 : UEBERGABE M3.t28
+- bus M3.t39-35→M3 INFO uebergabe : UEBERGABE M3.t39-35
+- bus M3.t29→M3 INFO uebergabe : UEBERGABE M3.t29 : m3/t29-1112 @6f02f1fb4e — T29 complete cote M3, 0 rouge, FAUTE T29-1 o
+- bus M3.t28→M3.chef-perf INFO t28 : UEBERGABE M3.t28
+- bus M3.chef-css→M3 INFO uebergabe : UEBERGABE M3.chef-css
+- bus M3.chef-perf→M3 INFO uebergabe : UEBERGABE M3.chef-perf
 - bus M3.t30→M3.chef-perf INFO uebergabe : UEBERGABE M3.t30 : m3/t30-1112 @73cfbb827f — T30 livré, FAUTE T30-1 ouverte che
 - bus M3.t34-45→M3 INFO uebergabe : UEBERGABE M3.t34-45
 - bus M3.audit-buero→M3.chef-css INFO uebergabe : UEBERGABE M3.audit-buero : m3/audit-buero-1111 @5e3c54b1bf, audit validé
