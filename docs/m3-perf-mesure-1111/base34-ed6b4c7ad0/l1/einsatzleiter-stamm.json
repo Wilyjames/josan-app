@@ -1,0 +1,89 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "einsatzleiter",
+   "ev": {
+    "bootAn": 756,
+    "bootAus": 2071,
+    "txt": "P | Guten Morgen, P-Rolle-Einsatzleiter 👋 | JOSAN | COCKPIT | Suchen … | Ctrl K | Tutorial | Assistenz | Koordinati",
+    "menue": 2071,
+    "ruhe": 3626
+   },
+   "menue_ms": 2071,
+   "req_bis_menue": 18,
+   "kb_bis_menue": 373,
+   "statik_kb_gz_bis_menue": 3,
+   "statik_n_bis_menue": 4,
+   "req_bis_ruhe": 37,
+   "kb_bis_ruhe": 387,
+   "db_ms": 632,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "19-271 POST token",
+    "345-610 rechte_katalog",
+    "354-644 role_permissions 60KB",
+    "365-653 role_permissions 50KB",
+    "402-656 profiles",
+    "767-1021 (app:demoglobal,plan:index)",
+    "772-1024 plan_wochen",
+    "775-1027 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1041-1353 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 80KB",
+    "1058-1386 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1085-1352 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1089-1639 POST rpc/plan_wochen_lesen 70KB",
+    "1360-1627 POST rpc/app_state_eigen_viele_lesen[app:stammdaten]",
+    "1375-1638 POST rpc/app_state_eigen_viele_lesen[state:antraege+state:conf2+state:dispoprofiles]",
+    "1633-1889 (app:stammdaten)",
+    "1644-1901 (state:antraege,state:dispoprofiles)",
+    "1905-2162 (state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen)",
+    "1915-2168 state:verwaltung"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:stamm"
+    ],
+    "ms_klick_bis_letztes": 936,
+    "statik_kb_gz_gesamt": 2840,
+    "statik_kb_gz_schirm": 7,
+    "statik_schirm": [
+     "KundenStammdaten-vPDbzbfW.js 3",
+     "FunktionsListe-kmhdcOkC.js 4"
+    ],
+    "req_schirm": 1,
+    "kb_schirm": 0,
+    "doppelt": [],
+    "req_liste": [
+     "POST rpc/kv_tabellen_lesen[state:fuelreq] 0KB"
+    ],
+    "knoten": 1393,
+    "titel": "Funktionen der Mitarbeiter",
+    "lt_n": 5,
+    "lt_max": 326,
+    "lt_summe": 1058
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 1,
+    "gesamt": 2,
+    "req_gesamt": 40,
+    "schluessel": 3
+   }
+  }
+ ]
+}
