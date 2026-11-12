@@ -44,7 +44,7 @@
 #   (text,text) et (text). Posées ensemble, l'appel PostgREST {p_tag} devient ambigu et ÉCHOUE (prouvé PG16 :
 #   « function … is not unique »). UN SEUL des deux entre ; A 08:46Z : 402100 ENTRE, 429970 SORT.
 
-# OPTION (A 09:12Z) : à monter au 34 sous AUS, à leur rang NUMÉRIQUE, si A.chef-train les prend avant le FIGÉ ; sinon elles vont au 35.
+# AU 35 (A.chef-train 09:13Z : le 34 est figé tel quel). Ces 5 lignes restent ici pour le 35 ; preuve 34 + 5 valable.
 # Preuve : 28 + 5 = 33 fichiers en ordre numérique sur prod 33a, rc 0, rejeu 0 (docs/a-mig-34/PREUVE-34-PLUS-5.md @fe0fd77ef4).
 # 429960 reste éteinte tant que le succès optimiste d'App.jsx:2433 n'est pas corrigé.
 O1 | 20261111429900_m2_plansperre_serveur.sql | m2/zero-plansperre-reste-1111 @db5bffda98 | md5 4c3f45757beb8ad8ed5296b314e314d6 | OUI (base de 429950)
