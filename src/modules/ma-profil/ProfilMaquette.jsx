@@ -40,6 +40,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { useFuhrpark } from "../fuhrpark/hooks.js";
 import { meinFahrzeug, maTuevChip, maAdacText, meineFahrzeugProtokolle } from "../fuhrpark/logic.js";
 import FahrzeugProtokollSheet from "../fuhrpark/components/FahrzeugProtokollSheet.jsx";
+import { ukProblemFallAn, ukProblemeListe, ukMeineMeldungen, UK_PROBLEM_QK } from "../unterkunft/problemFall.js";   // M1.ba-01 12.11 : meine Meldungen
 import { unterkunftRepository, UNTERKUNFT_QK, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER } from "../unterkunft/repository.js";
 import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "../fahrgemeinschaft/repository.js"; import { maUnterkunftAm } from "../unterkunft/logic.js"; import { MaUnterkunftKommendListe } from "../unterkunft/components/MaUnterkunftKommend.jsx";
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
@@ -131,6 +132,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const qLaeuft = useRef(false);   // 006-F5 : verrou de « Speichern » (Nachweis)
   const fp = useFuhrpark();
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
+  const ukFall = ukProblemFallAn();   // M1.ba-01 12.11 : le signalement est un cas — le MA revoit les siens (interrupteur unterkunft:probleme_fall)
+  const ukPQ = useQuery({ queryKey: UK_PROBLEM_QK, queryFn: () => ukProblemeListe(), enabled: ukFall });
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
 
   // Unterweisungen : sous viewAs, le seul magasin (dossier du Mitarbeiter regardé),
@@ -300,7 +303,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (ukSendetRef.current) return;
     ukSendetRef.current = true; setUkSendet(true);
     try {
-      await unterkunftProblemMelden({ unterkunftId: uh ? uh.unterkunft.id : null, text: `${nm}: ${text}`, viewAs: nurLesen }, nm);
+      await unterkunftProblemMelden({ unterkunftId: uh ? uh.unterkunft.id : null, text: `${nm}: ${text}`, viewAs: nurLesen, ...(ukFall ? { maId: me.id || null } : {}) }, nm);
       setUkText("");
       toast("✓ " + tt("Gemeldet — informiert:") + " " + UNTERKUNFT_PROBLEM_EMPFAENGER.map((d) => tt(DROLE_LABEL[d] || d)).join(", "));
     } catch (e) { toast(tt(e.message), "err"); }
@@ -680,6 +683,18 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} aria-invalid={bad.untTx ? "true" : undefined} onChange={(e) => { setUkText(e.target.value); klar("untTx"); }} {...nurLesenFeld} />
         </label>
         {!nurLesen && <button className="mx-btn line full" data-anker="ma-unterkunft-problem" disabled={ukSendet} title={ukSendet ? tt("Wird gesendet …") : undefined} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>}
+        {ukFall && (() => { const meine = ukMeineMeldungen(ukPQ.isSuccess ? ukPQ.data : [], { maId: me.id, name: nm }); return (
+          <div data-anker="ma-unterkunft-meine-meldungen">
+            <div className="mx-none" data-wert="titel"><b>{tt("Meine Meldungen")}</b></div>
+            {ukPQ.isError ? <div className="mx-none" data-wert="unlesbar">{tt("Deine Meldungen konnten nicht geladen werden.")}</div>
+              : !meine.length ? <div className="mx-none">{tt("Noch keine Meldung.")}</div>
+              : meine.map((p) => (
+                <div key={p.id} className="mx-row" data-anker="ma-unterkunft-meldung" data-status={p.status}>
+                  <span className={"wchip " + (p.status === "erledigt" ? "green" : "red")}>{p.status === "erledigt" ? "✓ " + tt("Erledigt") : tt("Offen")}</span>
+                  <span className="grow">{(() => { const t = String(p.text || ""); return nm && t.startsWith(nm + ":") ? t.slice(nm.length + 1).trim() : t; })()}{p.haus ? ` · ${p.haus}` : ""}
+                    {p.antwort ? <span className="mx-sub">↳ {p.antwort}</span> : null}</span>
+                </div>))}
+          </div>); })()}
       </div>
     </section>);
   const sFg = (

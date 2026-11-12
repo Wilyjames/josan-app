@@ -2443,7 +2443,7 @@ export const UNTERKUNFT_VERTRAG_EMPFAENGER = ["unterkunft", "verwaltung"];
 // est posé pour trois se retire pour trois, y compris par cascade.
 export const UNTERKUNFT_BELEGUNG_EMPFAENGER = ["unterkunft", "verwaltung", "einsatzleiter"];
 
-export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = false }, akteur) {
+export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = false, maId = null, fotoId = null }, akteur) {
   // 17.10.2026 (BUGS-947 · train 4, W1) — L'ECRAN CACHAIT, LA PORTE NE
   // REFUSAIT PAS. Le panneau MA desarme le bouton quand la vue est EMPRUNTEE
   // (nurLesen, MA_ANSICHT_SPERRWORT) ; la porte, elle, acceptait tout appel :
@@ -2454,13 +2454,61 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
   if (!recht.darfSchreiben) throw new Error(MA_ANSICHT_SPERRWORT);
   if (!clean(text)) throw new Error("Beschreibung ist Pflicht.");
   const u = (await _roh.liste()).find((x) => x.id === unterkunftId);
+  // M1.ba-01 (12.11.2026, FAUTE ba-05 …3ahu) : sous l'interrupteur, le signalement devient un CAS
+  // (state:unterkunft_probleme : statut, réponse, vu par le bureau ET par le MA). Éteint : comme avant, à l'identique.
+  const fall = ukProblemFallAn();
+  let p = null;
+  if (fall) {
+    const alt = await ukProblemeListe();
+    const schon = alt.find((x) => x.status === "offen" && (x.unterkunftId || null) === (unterkunftId || null) && x.text === clean(text));
+    if (schon) return schon;   // le même cas OUVERT ne s'empile pas
+    p = { id: rid(), unterkunftId: unterkunftId || null, haus: u ? u.name : null, text: clean(text), fotoId: fotoId || null,
+      status: "offen", von: akteur || null, maId: (maId != null && maId !== "") ? String(maId) : await ukMaIdVonName(akteur), ts: new Date().toISOString() };
+    await sSet(UK_PROBLEM_KEY, { probleme: [...alt, p] });
+  }
   await logEreignis({ domaene: "unterkunft", aktion: "problem_gemeldet", akteur,
-    ref: unterkunftId || null, details: { text: clean(text), haus: u ? u.name : null } });
+    ref: p ? p.id : (unterkunftId || null), details: { text: clean(text), haus: u ? u.name : null, ...(p ? { unterkunftId: unterkunftId || null } : {}) } });
   for (const drole of UNTERKUNFT_PROBLEM_EMPFAENGER)
-    await melde({ an: "dispo:" + drole, typ: "unterkunft_problem", prioritaet: "warnung",
+    await melde({ ...(p ? { id: ukProblemGlockenId(p.id, drole) } : {}), an: "dispo:" + drole, typ: "unterkunft_problem", prioritaet: "warnung",
       titel: `Unterkunft-Problem${u ? ": " + u.name : ""}`,
       text: clean(text), ziel: { view: "unterkunft" } });
-  return true;
+  if (p) queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK });
+  return p || true;
+}
+
+// ------------------------------------------------------------
+//  M1.ba-01 · 12.11.2026 — LE CAS « Unterkunft-Problem » (FAUTE ba-05 …062958Z-3ahu), sur le modèle
+//  de la Fahrgemeinschaft (fahrgemeinschaft/repository.js _probleme). Interrupteur :
+//  read_from["unterkunft:probleme_fall"] = "an" ; absent = ÉTEINT, l'écran et la porte d'aujourd'hui.
+//  Serveur : migration 20261112071200 (le MA ajoute SES signalements, ne lit que les siens ;
+//  les profils du domaine Unterkunft lisent et ferment tout).
+// ------------------------------------------------------------
+export { UK_PROBLEM_KEY, UK_PROBLEM_SCHALTER, UK_PROBLEM_QK, ukProblemFallAn, ukProblemGlockenId, ukProblemeListe, ukMeineMeldungen } from "./problemFall.js";
+import { UK_PROBLEM_KEY, UK_PROBLEM_QK, ukProblemFallAn, ukProblemGlockenId, ukProblemeListe } from "./problemFall.js";
+async function ukMaIdVonName(name) {
+  try { const sd = await sGet("app:stammdaten", {}); const m = ((sd && sd.mitarbeiter) || []).find((x) => gleicherName(x.name, name));
+    return m && m.id != null ? String(m.id) : null; } catch { return null; }
+}
+/** Le bureau clôt un cas : réponse OBLIGATOIRE (elle part au MA), Verlauf, cloche au MA, les trois cloches du signalement retirées.
+ *  Idempotent : un cas déjà « erledigt » ne se clôt pas deux fois. */
+export async function unterkunftProblemErledigen(id, { antwort, akteur, drole, schreibRechte } = {}) {
+  if (drole && !darfSchreiben("unterkunft", drole, schreibRechte)) throw new Error("Keine Berechtigung für Unterkunft.");
+  const a = clean(antwort);
+  if (!a) throw new Error("Antwort ist Pflicht — der Mitarbeiter liest sie.");
+  const alt = await ukProblemeListe();
+  const p = alt.find((x) => x.id === id);
+  if (!p) throw new Error("Problem nicht gefunden.");
+  if (p.status === "erledigt") return p;
+  const neu = { ...p, status: "erledigt", antwort: a, erledigtAm: new Date().toISOString(), erledigtVon: akteur || null };
+  await sSet(UK_PROBLEM_KEY, { probleme: alt.map((x) => (x.id === id ? neu : x)) });
+  await logEreignis({ domaene: "unterkunft", aktion: "problem_erledigt", akteur, grund: a, ref: id,
+    details: { haus: p.haus || null, text: p.text } });
+  if (p.maId) await melde({ id: `uk-problem-antwort:${id}`, an: "ma:" + p.maId, typ: "unterkunft_problem_erledigt", prioritaet: "info",
+    titel: `Unterkunft-Problem erledigt${p.haus ? ": " + p.haus : ""}`, text: a, ziel: { view: "profil" } });
+  try { await notificationsRepository.zurueckziehenAlle(UNTERKUNFT_PROBLEM_EMPFAENGER.map((d) => ukProblemGlockenId(id, d))); }
+  catch (e) { console.warn("[unterkunft] notification zurückziehen", e); }
+  queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK });
+  return neu;
 }
 
 // ------------------------------------------------------------

@@ -48,7 +48,7 @@ import { faelleAusPlan } from "../pruefung.js";
 // WORTLAUT 273 ② : la consommation programmée du Fuhrpark, la même que
 // lit la demande de carburant (KraftstoffAnfrage).
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
-import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx";
+import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx"; import UkProbleme from "./UkProbleme.jsx"; import { ukProblemFallAn } from "../problemFall.js";   // M1.ba-01 12.11 : Gemeldete Probleme (même ligne : fichier tenu 1:1, sim5-a15)
 import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
 import UnterkunftVertraege from "./UnterkunftVertraege.jsx"; import UnterkunftBuchhaltung, { WochenBedarfTafel } from "./UnterkunftBuchhaltung.jsx";
@@ -308,7 +308,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           <div className="skel skel-z kurz" />
         </div>}
 
-      {alleGeladen && seg === "entscheidung" &&
+      {ukProblemFallAn() && <UkProbleme toast={toast} akteur={akteur} drole={drole} />}{/* M1.ba-01 12.11 : signalements MA (interrupteur unterkunft:probleme_fall) */}{alleGeladen && seg === "entscheidung" &&
         <UnterkunftEntscheidung faelle={mitElBerechtigung(faelleMitVerbund, { marken: qEl.isSuccess ? qEl.data : null, dossiers: qEnt.isSuccess ? qEnt.data : null })} unterkuenfte={unterkuenfte}
           messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
           mitarbeiterNamen={baustellenPersonal(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
