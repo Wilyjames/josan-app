@@ -826,6 +826,10 @@
       "funktion:dokumente_ketten_filter_vorher_an()",
       "koerper:dokumente_ketten_der_ids(p_ids text[])",
       "koerper:dokumente_ketten_filter_vorher_an()"
+    ],
+    "20261112431260": [
+      "funktion:team_fahrzeuge_lesen()",
+      "koerper:team_fahrzeuge_lesen()"
     ]
   },
   "jamais": {
