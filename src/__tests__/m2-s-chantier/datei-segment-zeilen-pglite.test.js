@@ -125,6 +125,29 @@ describe("dat-05 · la table enfant est tenue, par diff", () => {
   });
 });
 
+describe("dat-05 · coût d'écriture de state:lohn (blocs lus, déterministe ; pas d'interrupteur : vaut pour tous)", () => {
+  // 3 000 entrées (2,7 Mo à l'échelle du banc de coût). Compteurs de la transaction (pg_stat_get_xact_*).
+  const blob = (s) => `(select jsonb_agg(jsonb_build_object('id', 'l' || g, 'fileId', 'lf' || (g + ${s}), 'notiz', repeat('x', 120)))::text from generate_series(1, 3000) g)`;
+  const zaehl = async () => (await q(`select coalesce(sum(pg_stat_get_xact_blocks_fetched(oid)), 0)::int b,
+    coalesce(sum(pg_stat_get_xact_tuples_inserted(oid)) filter (where oid = 'public.app_state_datei_segment'::regclass), 0)::int i,
+    coalesce(sum(pg_stat_get_xact_tuples_deleted(oid)) filter (where oid = 'public.app_state_datei_segment'::regclass), 0)::int d from pg_class`))[0];
+  const schreiben = async (s) => { const a = await zaehl(); await db.query(`update public.app_state set value = ${blob(s)} where key = 'state:lohn'`); const z = await zaehl(); return { b: z.b - a.b, i: z.i - a.i, d: z.d - a.d }; };
+  it("réécriture identique et 1 % d'ids changés : au plus 3 × les blocs du monde sans 418600 ; la table enfant ne bouge que du diff", async () => {
+    await db.exec("begin");
+    try {
+      await db.query(`update public.app_state set value = ${blob(0)} where key = 'state:lohn'`);
+      const mit = { gleich: await schreiben(0), prozent: await schreiben(30) };
+      await db.query(`update public.app_state set value = ${blob(0)} where key = 'state:lohn'`);
+      await db.exec(ALT_FN.join("\n"));
+      const ohne = { gleich: await schreiben(0), prozent: await schreiben(30) };
+      expect({ i: mit.gleich.i, d: mit.gleich.d }).toEqual({ i: 0, d: 0 });            // identique : aucune ligne enfant touchée
+      expect({ i: mit.prozent.i, d: mit.prozent.d }).toEqual({ i: 30, d: 30 });         // 30 ids nouveaux, 30 disparus
+      expect(mit.gleich.b).toBeLessThanOrEqual(3 * ohne.gleich.b);
+      expect(mit.prozent.b).toBeLessThanOrEqual(3 * ohne.prozent.b);
+    } finally { await db.exec("rollback"); }
+  });
+});
+
 describe("dat-05 · fermée", () => {
   it("RLS on, aucune policy, classe 'system' ; anon n'a aucun droit ; authenticated (droits Supabase par défaut compris) ne lit ni n'écrit", async () => {
     expect(await w("select relrowsecurity from pg_class where oid = 'public.app_state_datei_segment'::regclass")).toBe(true);

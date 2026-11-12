@@ -109,6 +109,11 @@ describe("dat-05 · le juge d'un file:<id> relit les blobs d'état à chaque cl�
     // plus (le tableau segmente décompressé à chaque clé). Mesure déterministe (12.11.2026, dat-05 / 418600) :
     // le rapport en ms (« ≥ 3× ») tombait sous 3 selon la charge de la machine.
     melden(`dat-05 · contrôle sans 418600 · Mitarbeiter, buffers ${M.pufferOhne.klein} → ${M.pufferOhne.gross}`);
+    // ANCIENNES ASSERTIONS (jusqu'au 12.11.2026), gardées ici ; retirées parce qu'INSTABLES (en ms, selon la
+    // charge : 2,14 chez A.mig au lieu de > 3) et remplacées par le compte de buffers ci-dessous.
+    // Valeur de banc changée, déclarée à M2 par M1.
+    //   expect(M.gross.ma.ms / M.klein.ma.ms).toBeGreaterThan(3);
+    //   expect(M.grossMeta.ms / M.kleinMeta.ms).toBeGreaterThan(2);
     expect(M.pufferOhne.gross - M.pufferOhne.klein).toBeGreaterThan(1000);
     expect(M.gross.ma.ms).toBeGreaterThan(M.klein.ma.ms);
     expect(M.grossMeta.ms).toBeGreaterThan(M.kleinMeta.ms);

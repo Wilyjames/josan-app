@@ -15,7 +15,8 @@
 --     policy, revoke à public, anon, authenticated ; tabellen_klassen 'system'.
 --  ② app_state_datei_vorkommen_bauen(key) : create or replace, corps de 421970 MOT POUR MOT (segmente
 --     reste écrit : parité, retour arrière), plus, à la fin, le DIFF de la table enfant pour cette
---     quelle : delete des segments disparus, insert des nouveaux. Seule ligne changée ailleurs :
+--     quelle, ENSEMBLISTE (except) : delete des segments disparus, insert des nouveaux ; une réécriture
+--     identique ne touche aucune ligne et ne sonde aucune clé (mesuré en blocs, banc). Seule ligne changée ailleurs :
 --     le declare reçoit v_seg text[].
 --  ③ app_state_datei_kommt_vor et _kommt_vor_wert : create or replace, corps de 421970 MOT POUR MOT,
 --     sauf « p_id = any(s.segmente) » qui devient « exists (select 1 from
@@ -79,13 +80,17 @@ begin
   on conflict (quelle) do update set version = excluded.version, am = excluded.am, laenge = excluded.laenge,
                                      segmente = excluded.segmente, echappements = excluded.echappements,
                                      json_ok = excluded.json_ok;
-  -- 418600 (dat-05) : la table enfant suit, par DIFF (disparus supprimés, nouveaux insérés)
+  -- 418600 (dat-05) : la table enfant suit, par DIFF ENSEMBLISTE (except, hachage) : seules les
+  -- lignes des segments disparus ou nouveaux sont touchées ; aucune sonde de clé par segment.
   select s.segmente into v_seg from public.app_state_datei_segmente s where s.quelle = p_key;
   delete from public.app_state_datei_segment z
-   where z.quelle = p_key and z.segment not in (select u.seg from unnest(v_seg) u(seg));
+   using (select y.segment from public.app_state_datei_segment y where y.quelle = p_key
+          except select u.seg from unnest(v_seg) u(seg)) weg(seg)
+   where z.quelle = p_key and z.segment = weg.seg;
   insert into public.app_state_datei_segment (quelle, segment)
-  select p_key, u.seg from unnest(v_seg) u(seg)
-  on conflict (quelle, segment) do nothing;
+  select p_key, neu.seg
+    from (select u.seg from unnest(v_seg) u(seg)
+          except select y.segment from public.app_state_datei_segment y where y.quelle = p_key) neu(seg);
 end;
 $$;
 revoke all on function public.app_state_datei_vorkommen_bauen(text) from public, anon, authenticated;
