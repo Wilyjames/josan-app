@@ -21475,7 +21475,7 @@ function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zuru
   // n°320 — ses ANTRÄGE : le nom porté par l'Antrag contre celui des
   const antraegeAlle=antraege;if(meId!=null&&meId!==""&&stammSchalterAn("ma:antraege_per_id"))antraege=antraege.filter(a=>!a||a.maId==null||a.maId===""||String(a.maId)===String(meId));   // Stammdaten, deux saisies libres. Même clé que `buildAbsences`. · SICHT-03 (audit ba-14, 12.11) : sous AN ma:antraege_per_id, une ligne qui porte l'id d'un AUTRE (l'homonyme) sort de « meine » ; sans id, le nom décide ; AUS = aujourd'hui. Fiche docs/schalter/ma-antraege_per_id.md
   const meine=antraege.filter(a=>gleicherName(a.name,name)).sort((a,b)=>String(b.erstellt||b.ts||"").localeCompare(String(a.erstellt||a.ts||"")));   // R3.3 : une absence de la Zeiterfassung n'avait pas d'« erstellt » — TypeError, écran du Mitarbeiter blanc
-  // Wortlaut 24.07 : le Bereich LN s'ouvre à QUICONQUE répond d'un LN — le
+  antraege=antraegeAlle; // Wortlaut 24.07 : le Bereich LN s'ouvre à QUICONQUE répond d'un LN — le   · SICHT-03 : la liste entière revient après « meine » (SakraLnBereich, comme avant)
   // Sakra, ou TOUTE L'ÉQUIPE quand la Schicht n'a pas de Sakra (avant :
   // istSakra seul → une équipe sans Sakra ne pouvait PAS déposer son LN).
   const sakra=istLnPflichtig(data,name);
