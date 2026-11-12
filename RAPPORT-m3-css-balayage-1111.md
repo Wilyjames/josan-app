@@ -205,3 +205,15 @@ Pièges à transmettre :
   - La vraie bande (.mx-sh-h) est opaque, et la sonde a eu raison de ne pas la signaler.
   - ma.json n'est pas modifié ; cette ligne vaut correction de lecture.
 - .mx-cav-bild : les règles existent dans src/lib/komm12-ma-premium.css:110-111. Mesure en cours. Si elles tiennent, W11 se ferme sans correctif.
+
+## POINT D'ARRÊT 09:53Z
+- W11 (admin, m3/css-chat-cls-1112 @2dbb0093b2) FERMÉ SANS CORRECTIF. Rien à verser.
+  - CLS : non reproduit.
+  - sticky ×2 : faux positif (20/20).
+  - .mx-cav-bild : faux positif (8/8). Les règles existent (komm12-ma-premium.css:110-111). Sans elles, l'image s'aplatit au lieu de déborder.
+- W12-var → admin (m3/css-var-1112) : 4 var() non définies, 1914 cases chacune dans les 5 profils.
+  - --slate (styles.js:4883) ;
+  - --t-basis (styles.js:13619) ;
+  - --line-soft (copies Smart, à M2) ;
+  - --st-err (maPremium.js:126, FAUTE à porter à A).
+- Faux positif connu, à ne pas corriger : texte-deborde sur einsatzleiter-plan-semaine-naviguer > button (1404 cases). Le glyphe déborde dans son propre padding, overflow visible, cible 44 par ::after (constat gf).
