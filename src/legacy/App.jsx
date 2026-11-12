@@ -5877,7 +5877,7 @@ function Dispo(props){
             côté — la leçon écrite en tête de `oeffneZiel`. */}
         {view==="lohnmonat"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnkostenAblage {...props} drole={drole}/><LohnMonatView {...props} oeffneZiel={oeffneZiel}
           onKlaerung={zbKlaerungOeffnen}/></>}
-        {view==="loehne"&&<><LohnBetragHinweis drole={drole}/><LohnSaetzeView {...props} satzZiel={satzZiel}/></>}
+        {!loehneOhneRecht(drole)&&<>{view==="loehne"&&<><LohnBetragHinweis drole={drole}/><LohnSaetzeView {...props} satzZiel={satzZiel}/></>}</>}{/* lohn-04 : sous AUS rollen:loehne_nur_saetze_lesen, rien ne change */}
         {/* P7 (Wortlaut §24/§11) : profil LOHN optimisé — calcul automatique
             paramétrable (un composant à 3 onglets) : Lohn-Monat automatisch
             (Grundlohn + Zuschläge, règle Ausfall bezahlt), Mitarbeiter-Verlauf
