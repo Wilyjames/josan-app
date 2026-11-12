@@ -444,3 +444,4 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - gate-sweep : prénom corrigé à la source (gate-sweep.mjs:1226), refabriqué ERZEUGEN=1 + kontrollen ; a/kontrollen-wer-purge-1111 @699c227900. Rendu. Restent 3 commentaires dans gate-sweep.mjs (attendre le mot de A).
 - 04:37Z : l-refus-8 @43b99a2d57 ACCEPTÉE, fondue en 33a. Les 3 commentaires de gate-sweep.mjs sont purgés (OUI de chef-train) : a/kontrollen-wer-purge-1111 @6666e2e6e3, propre sur la prod 33.
 - 04:58Z perf-plan-2 (M3) : a/perf-plan-2-verlauf-1111 @78bc3693bc (banc rouge→vert + repli de borne à moi), propre sur la prod 33. Rendu à chef-train, A, M3.chef-perf.
+- 05:40Z l-audit-mix + train 33 : @d2c7aba6e7 (dates.js union datum_streng + T-07), propre, 5668 tests verts. Rendu à chef-uniques, chef-train, A.
