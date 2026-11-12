@@ -763,10 +763,6 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // Audit 10.11.2026 (baustelle-ln M4) : `ln/NachtraegeAbrechenbar` rend `null` tant qu'aucun Nachtrag n'est genehmigt
       // (rien à facturer, le sac de ce banc n'en a pas). Il PEINT nourri : projekte/__tests__/audit-1011-m4-nachtrag-zur-rechnung ②.
       "ln/NachtraegeAbrechenbar",
-      // 12.11.2026 · T06 (M1.ba-02) : `abwesenheit/MaUrlaubAenderung` et `abwesenheit/UrlaubAenderungen` rendent `null`
-      // derrière read_from["abwesenheit:aenderung_nach_genehmigung"] (STANDARD AUS) et sans Urlaub genehmigt / sans demande
-      // ouverte. Ils PEIGNENT nourris, interrupteur allumé : abwesenheit/__tests__/ba02-t06-aenderung-schirm.
-      "abwesenheit/MaUrlaubAenderung", "abwesenheit/UrlaubAenderungen",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
