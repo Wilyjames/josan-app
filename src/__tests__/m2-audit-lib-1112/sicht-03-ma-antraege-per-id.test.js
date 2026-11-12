@@ -13,10 +13,13 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gleicherName } from "../../lib/format.js";
+import { vi } from "vitest";
+vi.mock("../../modules/material/hooks.js", () => ({ useMaterial: () => ({ inventar: [], bewegungen: [] }) }));
+const { maSuchTreffer } = await import("../../components/MaSearch.jsx");
 
 const APP = readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../legacy/App.jsx"), "utf8").split("\n");
 const SCHALTER = "ma:antraege_per_id";
-const ID = "meId={(konto&&konto.mitarbeiter_id)||(me&&me.id)||null}";
+const ID = "meId={(konto&&konto.mitarbeiter_id)||null}";
 const PER_ID = APP.find((l) => l.trimStart().startsWith("const antraegeAlle=antraege;"));
 const MEINE = APP.find((l) => l.trimStart().startsWith("const meine=antraege.filter(a=>gleicherName(a.name,name)).sort("));
 const code = (z) => z.slice(0, z.indexOf("   //"));
@@ -57,5 +60,20 @@ describe("SICHT-03 · « Mes Anträge » sans l'homonyme (ma:antraege_per_id), m
   });
   it("AUS : par le nom, comme aujourd'hui (l'homonyme reste)", () => {
     expect(ids(spiele({ an: false, antraege: ANTRAEGE, name: NAME, meId: "ma-1" }).meine)).toEqual(["a-eigen", "a-homonym", "a-ohne-id"]);
+  });
+  it("AN : une ligne sans maId mais avec mitarbeiterId suit cet id (même règle que meinAntrag)", () => {
+    const l = [{ id: "m", name: NAME, mitarbeiterId: "ma-2" }, { id: "n", name: NAME, mitarbeiterId: "ma-1" }];
+    expect(ids(spiele({ an: true, antraege: l, name: NAME, meId: "ma-1" }).meine)).toEqual(["n"]);
+  });
+  it("les deux moitiés : le banc d'audit faute-sicht-03 (mêmes données) donne 1 ligne sous AN avec meId, 2 sous AUS", () => {
+    const antraege = [
+      { id: "a-eigen", name: NAME, maId: "ma-1", typ: "urlaub", status: "genehmigt", detail: "Familienfeier (fiktiv)", von: "2026-12-01", bis: "2026-12-03" },
+      { id: "a-homonym", name: NAME, maId: "ma-2", typ: "abwesend", status: "genehmigt", von: "2026-12-08", bis: "2026-12-09" },
+    ];
+    const antr = (o) => maSuchTreffer({ q: "genehmigt", name: NAME, antraege, ...o }).filter((r) => r.tab === "antr").length;
+    expect(antr({ meId: "ma-1", antraegePerId: true })).toBe(1);
+    expect(antr({ meId: "ma-1", antraegePerId: false })).toBe(2);
+    expect(ids(spiele({ an: true, antraege, name: NAME, meId: "ma-1" }).meine)).toEqual(["a-eigen"]);
+    expect(ids(spiele({ an: false, antraege, name: NAME, meId: "ma-1" }).meine)).toEqual(["a-eigen", "a-homonym"]);
   });
 });
