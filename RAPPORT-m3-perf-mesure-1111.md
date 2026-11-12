@@ -155,3 +155,9 @@ Brief des fenêtres T : docs/m3-perf-mesure-1111/outils/bloc-fenetres-T.md, plus
 - tab*.mjs : tableaux ;
 - bloc-fenetres-*.md : briefs.
 - Le lanceur-piège est chez M2 : m2/chef-profils-2-1111:scripts/profils-1111/lanceur-sur.sh + proxy-piege.mjs.
+
+### MISE À JOUR 08:01Z
+- Prod = express 33b @ed6b4c7ad0, fusionnée dans les 5 branches (merge-tree propre), toutes poussées : perf-team @5d85b82050, perf-plan @76e8b59bcc, perf-rendu @581592e6cd, perf-double @d0b2722f29, sondes-garde @64ef023690.
+- sondes-garde : FAIT, RENDU à A.chef-train …o22w, en réponse à …b8nt. Sous piège, N=0 partout : sentinelle + enveloppe 11/11, mjs vert, maquette vert, cjs ma-c2-suche sortie 1 par sa propre mesure CSS (« rouges 1 », écran MA Suche) ; lecteurs 60/60.
+- T30 : RENDU relayé à A (…jli2), fenêtre archivée. T28 : RENDU relayé à A (…kgzz, incident p067 sans piège déclaré), archivage après son UEBERGABE. T27, T29 : en cours (UEBERGABE attendus).
+- Il reste : relire et relayer T27 et T29 ; ligne de base vitesse sur la prod.
