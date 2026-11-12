@@ -78,7 +78,7 @@ import { planBildBlob } from "../lib/planBild.js";
 // monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
 import { verbundenFuer } from "../lib/smart/verbunden.js";
 import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx";
-import { urlaubsAnspruchStandard, vertragsAnspruch } from "../lib/vertrag.js";
+import { urlaubsAnspruchStandard, vertragsAnspruch } from "../lib/vertrag.js"; import { urlaubAnspruchAusFiche, urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../modules/verwaltung/urlaubSaisieFest.js";
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js"; import { darfZugaengeLesen } from "../modules/verwaltung/zugaengeLesen.js";
 // 04.09.2026 — S86/S97 : `ausstehendeSchreibungen` / `ausstehendeFremdeKonten`
@@ -697,7 +697,7 @@ const MaAbweichungMelden=faul(()=>import("../modules/audit/components/MaAbweichu
 const QmUebersicht=faul(()=>import("../modules/audit/components/QmUebersicht.jsx"));
 // 08.10.2026 · clause 396 (lot Q6) — l Audit-Mappe : preparer un audit de la DB.
 const AuditMappe=faul(()=>import("../modules/audit/components/AuditMappe.jsx"));
-const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx")); const MeineUnterschriften=faul(()=>import("../modules/ma/MeineUnterschriften.jsx"));   /* Q6 (04.11.2026) : « Meine Unterschriften » im MA-Profil */
+const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx")); const AssistentFrageSpaet=faul(()=>import("../modules/assistent/components/AssistentFrageSpaet.jsx"));   /* M3.perf-plan 11.11 : Wochenplan — le vrai AssistentFrage (64 Ko gz) au premier geste */ const MeineUnterschriften=faul(()=>import("../modules/ma/MeineUnterschriften.jsx"));   /* Q6 (04.11.2026) : « Meine Unterschriften » im MA-Profil */
 const PlanungsPanel=faul(()=>import("../modules/einsatzsteuerung/components/PlanungsPanel.jsx"));
 const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
 // 30.09.2026 · D5 (clause 219) — L'AUFGABE-PANEL (F6, section 5 n°10) ENTRE
@@ -5599,7 +5599,7 @@ function Dispo(props){
           file ; elle ouvre la chose trouvée (Akte, Personalakte, dossier) et
           passe la phrase à Josan quand rien ne répond. */}
       {tastenBlatt&&<Tastenblatt allow={allow} onClose={()=>setTastenBlatt(false)}/>}
-      {sucheOpen&&<GlobalSearch papierkorbLesbar={darfPapierkorbLesen(drole)} data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}
+      {sucheOpen&&<GlobalSearch papierkorbLesbar={darfPapierkorbLesen(drole)} data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow} drole={drole} mitarbeiterId={props.account?.mitarbeiter_id||null}
         schirme={NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>{const mz=menueZentrale(id,NAV),z=zentraleVon(id,NAV),g=z&&z.glieder.find(x=>x.view===id);return{view:id,label:lbl,gruppe:(mz&&mz.titel)||grp,unter:(g&&g.unter)||undefined};})).concat(darfPapierkorbLesen(drole)&&allow.includes("dokumente")?[{view:"dokumente",label:"Papierkorb (gelöschte Einträge)",gruppe:((menueZentrale("dokumente",NAV)||{}).titel)||"PERSONAL"}]:[])}   /* P070-06 / P070-10 / 050-F8 : le titre de la Zentrale (plus l ancien nom de groupe), sa ligne « unter », et le Papierkorb pour qui peut le lire */
         entscheidungen={sucheEntscheidungen}
         onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
@@ -11211,7 +11211,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       </div></DispoFalte>);})()}
     {/* S8 — « Frage an Josan » : trois questions reconnues, répondues par les
         fonctions qui servent déjà cet écran ; aucun modèle, rien ne sort de la maison. */}
-    <DispoFalte k="frage" telefon={telefon} titel={tt("Frage an Josan")}><AssistentFrage ki={kiUmschreiben} sprache={LANG} beispiele={["tageslage","wer_kann","ln_vorbereiten"]}
+    <DispoFalte k="frage" telefon={telefon} titel={tt("Frage an Josan")}><AssistentFrageSpaet ki={kiUmschreiben} sprache={LANG} beispiele={["tageslage","wer_kann","ln_vorbereiten"]}
       kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""}}}
       welt={()=>({data,ctxFuer:assistCtx,verfuegbarGelesen:verf!=null,lnState,verfuegbarkeit:verf!=null?verf:null,qualis:Array.isArray(qualis)?qualis:null,maFunktionen:(vw&&vw.maFunktionen)||null,antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
       tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>oeffneZiel?oeffneZiel(z):false}}/></DispoFalte>
@@ -15288,7 +15288,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
           <td className="r">{r.rec?String(r.rec.km.toFixed(1)).replace(".",","):"–"}</td>
           <td className="r">{r.rec?String(r.rec.l.toFixed(1)).replace(".",","):"–"}</td>
           <td className="r pet">{r.rec?euro(r.rec.eur):"–"}</td>
-          <td className="r"><button className="linkbtn" disabled={!!busyW||!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)} data-anker="kraftstoff-auswertung-berechnen" data-id={r.tag} onClick={()=>calc(r.tag)}>{busyW===r.tag?tt("berechne …"):(r.rec?tt("↻ neu"):tt("berechnen"))}</button></td>
+          <td className="r"><button className="linkbtn" disabled={!!busyW||!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)} title={!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)?tt("Kraftstoff-Woche: nur mit Schreibrecht Kraftstoff"):""} data-anker="kraftstoff-auswertung-berechnen" data-id={r.tag} onClick={()=>calc(r.tag)}>{busyW===r.tag?tt("berechne …"):(r.rec?tt("↻ neu"):tt("berechnen"))}</button></td>
           <td className="r"><button className="linkbtn" data-anker="kraftstoff-whatsapp-bericht" data-wert="woche" data-id={r.tag} onClick={()=>sendWA(wkBericht(r.tag))} title={tt("WhatsApp-Bericht an die Chefin")}>{tt("📲 Bericht")}</button></td>
         </tr>))}</tbody></table></div>
     </Sec>
@@ -16731,7 +16731,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
                 {tt("ausgeschieden")} {berlinDatum(ausDatum)}</span>}
               {/* n°224 : l'argent des absences payées est nommé — il explique
                   l'écart entre Grundlohn et Brutto de la même ligne. */}
-              {v.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(v.katBetrag)}</span>}
+              {v.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(v.katBetrag)}</span>}{(v.katTage||[]).some(k=>k&&k.kuerzel==="Krank")&&<span className="wchip red" style={{marginLeft:6}}>🤒 {(v.katTage||[]).filter(k=>k&&k.kuerzel==="Krank").length} {tt("Krank")}</span>}{Object.values(v.katJe||{}).some(k=>k&&k.bezahlt===false&&+k.stunden>0)&&<span className="wchip amber" data-testid="lohn-vertrag-fehlt-chip" style={{marginLeft:6,color:AMBER_LESBAR}} title={tt("Ohne Vertragsart werden Krank/UP nicht bezahlt — Vertragsart in den Stundenlöhnen hinterlegen.")}>⚠ {Object.values(v.katJe||{}).filter(k=>k&&k.bezahlt===false&&+k.stunden>0).map(k=>tt(k.kuerzel||"")).join(", ")} {tt("unbezahlt (kein Vertrag)")}</span>}
               {/* S34 · KONF2 2e passe — CE QUI MANQUE À CETTE LIGNE. L'homme
                   a des Schichten confirmées (elles font la ligne) ET des
                   Schichten que la porte retient : son Brutto est donc
@@ -19300,12 +19300,12 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         return <div className="ma-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"0 0 10px"}}>
           <input className="inp" type="search" data-anker="stammdaten.mitarbeiter-suche" value={maSuche} onChange={e=>setMaSuche(e.target.value)}
             placeholder={maSuchePh} ref={maSucheFeld} title={maSucheTitel} aria-label={tt("Mitarbeiter suchen")}
-            style={{flex:"1 1 auto"}}/><button type="button" className="btn-addp" style={{width:"auto",marginTop:0}} disabled={!maDarf} data-anker="verwaltung-stamm-nouveau-mitarbeiter" onClick={add}>{tt("+ Mitarbeiter")}</button>{/* 25.10 (Wilfrid) : le MEME geste qu en bas de la liste. Avec 87 fiches en cartes sur un telephone, le bouton du bas est a des ecrans de distance — un geste qu on ne peut pas atteindre est un geste qui « ne marche pas ». Pose ICI, juste apres le champ de recherche : sa ligne ne porte AUCUNE garde, et le banc S21 ⑨ lit exactement cela. */}
+            style={{flex:"1 1 auto"}}/><button type="button" className="btn-addp" style={{width:"auto",marginTop:0}} disabled={!maDarf} title={!maDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""} data-anker="verwaltung-stamm-nouveau-mitarbeiter" onClick={add}>{tt("+ Mitarbeiter")}</button>{/* 25.10 (Wilfrid) : le MEME geste qu en bas de la liste. Avec 87 fiches en cartes sur un telephone, le bouton du bas est a des ecrans de distance — un geste qu on ne peut pas atteindre est un geste qui « ne marche pas ». Pose ICI, juste apres le champ de recherche : sa ligne ne porte AUCUNE garde, et le banc S21 ⑨ lit exactement cela. */}
           {maSuche.trim()?<span className="muted" style={{fontSize:13}}>{n} / {alle}</span>:null}
           {maSuche.trim()?<button type="button" className="linkbtn" onClick={()=>setMaSuche("")}>{tt("Suche leeren")}</button>:null}
           {maSuche.trim()&&!n?<span className="muted" style={{fontSize:13}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
         </div>;})()}
-      <FicheLueckenHinweis sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()}/>{/* AUD-D02-G1-003 (05.11.2026) : la fiche active incomplète se dit, champs nommés */}<BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mitarbeiterSchreiben} schreibRechte={sd.schreibrechte||null}/><div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
+      <FicheLueckenHinweis sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()}/>{/* AUD-D02-G1-003 (05.11.2026) : la fiche active incomplète se dit, champs nommés */}<BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mitarbeiterSchreiben} schreibRechte={sd.schreibrechte||null} urlaubKonto={vwFn.laedt?null:vwFn.urlaubKonto}/><div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
         <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>{tt("Eintritt")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{(isAdmin||darfEinladen)&&<th>{tt("Konto")}</th>}<th>{tt("Einsatzbereich")}</th><th/></tr></thead>{/* 25.10 (Wilfrid) : les colonnes SAP-Nr. et Share-ID sont RETIREES — ces deux numeros appartiennent a la Baustelle du jour, pas a l homme : ils se lisent au Wochenplan (lib/maKennungen.js) */}
         {/* ============================================================
             06.09.2026 · S75/KONF2 — LA LIGNE QU'AUCUN INSTRUMENT NE SAVAIT
@@ -19333,8 +19333,8 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           {/* 26.10.2026 — la colonne « Sprache » (S21) est partie : la maison ne parle plus qu'allemand ; `m.sprache` reste en base, l'écran l'ignore. */}
           {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
-          <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" disabled={!maDarf} ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m))} title={tt("Urlaubsanspruch pro Jahr (leer = aus dem Vertrag: Vollzeit 24, Teilzeit 12)")}
-            pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>upd(m.id,"urlaubTage",zahlWert(v))}/></td>{/* 25.10 (Wilfrid) : les deux champs SAP-Nr. et Share-ID du train 5 sont RETIRES d ici — un numero de mesure n appartient pas a une personne, il appartient a la Schicht : il se saisit au Wochenplan (colonnes du n°107) et se lit sur la carte de Schicht et dans « MEINE DATEN » */}
+          <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" disabled={!maDarf} ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={urlaubSaisieFestAn()?tt(URLAUB_NICHT_ERFASST):(vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m)))} title={urlaubSaisieFestAn()?tt("Urlaubsanspruch pro Jahr — leer = nicht erfasst (kein Wert aus dem Vertrag)"):tt("Urlaubsanspruch pro Jahr (leer = aus dem Vertrag: Vollzeit 24, Teilzeit 12)")}
+            pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>{upd(m.id,"urlaubTage",zahlWert(v));urlaubAnspruchAusFiche(m.id,zahlWert(v)).catch((e)=>console.warn("[urlaub] Konto",e));}}/></td>{/* 25.10 (Wilfrid) : les deux champs SAP-Nr. et Share-ID du train 5 sont RETIRES d ici — un numero de mesure n appartient pas a une personne, il appartient a la Schicht : il se saisit au Wochenplan (colonnes du n°107) et se lit sur la carte de Schicht et dans « MEINE DATEN » */}
           {(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")}>{(()=>{const stand=einladeStand(m);const a=stand.acc;if(stand.st==="doppelt")return(<button className="btn-ghost sm" title={stand.titel} disabled>{tt("Einladen")}</button>);
             // S32 — LE MENSONGE MENAIT A UN ACTE. Liste des comptes non lue
             // (401 mesuré le 04.09) → `accOf` ne trouve personne → l'écran
@@ -21328,7 +21328,7 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
         const now=new Date();
         const anzJ=urlaubKontoAnzeige(kontoRoh,now);
         const konto=anzJ.konto;
-        const std=urlaubsAnspruchStandard(ma||{});
+        const std=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{}):urlaubsAnspruchStandard(ma||{});   /* congés (décision du propriétaire, verwaltung:urlaub_saisie_fest) : sous EIN, aucun 24/12 tiré du contrat — ni compte ni « Urlaub/J. » = « nicht erfasst », rien n’est compté */
         const anz=urlaubAnspruchAnzeige(konto,std);
         const yr=anzJ.uebernommen?now.getFullYear():(kontoRoh.jahr||now.getFullYear());
         const total=anz.wert==null?0:anz.wert;
@@ -21347,7 +21347,7 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
         const ziel=+sd.zielStunden||40;const kontoNet=teil.konto.reduce((s,e)=>s+e.sp.echt,0);const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);const gs=stundenkontoGutschrift(sd,ma,teil.konto,abwesenheitsTage({ma,antraege:antraegeU,feiertage:feiertageZeitraum(sd,isoDay(zr.von),isoDay(zr.kontoBis))}),zr.kontoBis,ziel);const skLbl=(sk.fehlt?`${sk.wochen} ${tt("Wochen mit Einsatz ×")} ${ziel} ${tt("h Ziel")}`:`${tt("Vertrag")} ${String(sk.von).replace(".",",")}${sk.bis!==sk.von?"–"+String(sk.bis).replace(".",","):""} ${tt("h/Woche ×")} ${sk.wochen} ${tt("Wochen mit Einsatz")}`)+" · "+zr.kontoLabel;/* 04.11.2026 · AUD-D20-G5-008 : le Soll compte les semaines SERVIES (stundenkontoSoll) — le dire */const skFehlt=sk.fehlt&&<div className="hint" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</div>;   // 27.10.2026 (Inhaber) : le Soll suit le CONTRAT de ce Mitarbeiter, semaine servie par semaine servie (S025-7)
         const soll=sk.sollMin;const saldo=kontoNet+gs.minuten-soll;   // Audit 03-M1 : Urlaub, Krank, Feiertag in einer geleisteten Woche werden gutgeschrieben (1/5 der Vertragswoche je Werktag ohne Schicht)
         return(<>
-          <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{anz.wert==null?"—":total+" "+tt("Tage")}</span></div>
+          <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{anz.wert==null?(urlaubSaisieFestAn()?tt(URLAUB_NICHT_ERFASST):"—"):total+" "+tt("Tage")}</span></div>
           <div className="drow"><span className="grow b">{tt("Genommen")} {yr}</span><span className="mono">{usedThis} {tt("Tage")}
             {genU.verdraengt>0&&<span className="wchip" style={{marginLeft:6}}
               title={genU.tage.map(t=>t.tag+" → "+t.statt).join(" · ")}>

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Captures des feuilles Einreichen et Suche de la palette (MA-C2) : node scripts/maquette/captures/c2-einreichen.cjs <dossier> <tag> <largeur> [port=5179]
 //  · env ONLY=menu,krank,suche (défaut : toutes les vues) · THEME=dark pour le sombre (html[data-theme=dark]).
-const { chromium } = require("playwright");
+require("../../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+const { chromium } = require("../../lib/playwright-garde.mjs");
 const [, , dir, tag, w = "390", port = "5179"] = process.argv;
 const VUES = (process.env.ONLY ? process.env.ONLY.split(",") : ["menu", "krank", "gespraech", "sonst", "vorschuss", "problem", "ln", "tank", "urlaub", "tausch", "material", "suche"]);
 (async () => {

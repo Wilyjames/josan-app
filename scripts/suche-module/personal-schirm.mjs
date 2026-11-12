@@ -1,7 +1,7 @@
 // 09.11.2026 · SUCHE-MODULE L1 — preuve à l'écran : recherche Personal (démo locale, Administrator, réseau coupé hors 127.0.0.1).
 // Usage : node scripts/suche-module/personal-schirm.mjs <dossier-captures> [port=5311]   — vite doit tourner sur ce port.
 // Code 0 = barre présente sur les 7 écrans, résultats groupés, aucun G25, clic → bon écran + ligne marquée, aucun défilement horizontal.
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 const OUT = process.argv[2] || "."; const PORT = process.argv[3] || "5311";
 const fehler = []; const b = await chromium.launch();
 async function lauf(schema) {

@@ -2,7 +2,8 @@
 // la feuille s'ouvre (Ctrl+K), le champ est visible et focalisé, ✕ est premier sous le doigt,
 // une recherche « ka » rend des lignes, pas de défilement horizontal ; Escape ferme.
 // Usage : node scripts/css-mobil/ma-c2-suche.cjs [url] [dossier-captures]
-const { chromium } = require("playwright");
+require("../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+const { chromium } = require("../lib/playwright-garde.mjs");
 const BASIS = process.argv[2] || "http://localhost:5173", OUT = process.argv[3] || "";
 const G = [[320,568],[360,640],[375,667],[390,844],[414,896],[430,932],[568,320],[667,375],[768,1024],[844,390],[1024,768],[1280,800],[1440,900],[1920,1080]];
 (async () => { const b = await chromium.launch(); let rot = 0;
