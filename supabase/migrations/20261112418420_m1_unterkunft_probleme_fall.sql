@@ -1,6 +1,6 @@
 -- =============================================================================
 -- M1.ba-01 · 12.11.2026 — UNTERKUNFT « Problem melden » DEVIENT UN CAS.
--- (FAUTE M1.ba-05 …062958Z-3ahu, ordre de M1 07:08Z ; numéro de fichier : provisoire, à confirmer par A)
+-- (FAUTE M1.ba-05 …062958Z-3ahu, ordre de M1 07:08Z ; numéro attribué par A : travail/NUMEROS.md, 20261112418420)
 -- =============================================================================
 -- CONSTAT (prod 33 @8ccb1e3112) : unterkunft/repository.js unterkunftProblemMelden
 -- n'écrivait qu'une ligne de Verlauf et trois cloches. Aucun magasin, aucun statut :

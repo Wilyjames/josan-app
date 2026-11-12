@@ -233,7 +233,7 @@ export const NOTATION_BRETT = Object.freeze(["state:anschlaege", "state:anschlag
 export const DOKU_MINEURS = Object.freeze(["state:dokumentationen"]);
 // lot L (20261111111300) : le Mitarbeiter lit le statut du mois clos, sans le schnappschuss (minutes payées des collègues) — une part MA posée après le Stichtag, pas une projection C1.b.
 export const LOT_L_1111 = Object.freeze(["state:monatsabschluss"]);
-// M1.ba-01 (20261112071200, 12.11) : Unterkunft — le MA lit ses signalements (clé neuve, née après le Stichtag) — une part MA posée après le Stichtag, pas une projection C1.b.
+// M1.ba-01 (20261112418420, 12.11) : Unterkunft — le MA lit ses signalements (clé neuve, née après le Stichtag) — une part MA posée après le Stichtag, pas une projection C1.b.
 export const UK_PROBLEME_1112 = Object.freeze(["state:unterkunft_probleme"]);
 export const DROITS_FUITES_B1 = Object.freeze(["state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung"]);
 /** C1.b : die Teil-Spec eines Schlüssels ohne die MA-Projektion — genau die ROLLBACK-Köpfe von
