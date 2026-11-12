@@ -27,6 +27,7 @@
 -- AUCUN DROIT NE CHANGE : policies, grants, role_permissions intouchés.
 -- Aucun DELETE. REJOUABLE (create or replace / drop trigger if exists).
 -- ROLLBACK : drop trigger trg_41b_ln_signatur_konto on public.app_state ;
+--            select public.dokumente_probe_wachen_angleichen() ;
 --            drop function public.t41_ln_signatur_konto().
 -- =============================================================================
 
@@ -90,3 +91,14 @@ create trigger trg_41b_ln_signatur_konto
 
 -- A01 : une fonction trigger n'est jamais exécutable par les rôles du client.
 revoke all on function public.t41_ln_signatur_konto() from public, anon, authenticated;
+
+-- SONDE (LOT B) : un BEFORE UPDATE neuf sur app_state → la Probe des documents
+-- (dokumente_wache_probe) doit le porter aussi (dokumente_probe_paritaet).
+-- Même geste que 20261107192700 / 20261111420900 : gardé, rejouable.
+do $$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$$;
