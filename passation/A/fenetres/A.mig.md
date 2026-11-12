@@ -1,46 +1,63 @@
-# A.mig — état (12.11 08:45Z)
-Session : session_016ocQJZK4r6Y2NegHutHNZx · relecture et preuve des migrations (PGlite + PG16 locaux) · branche a/mig-1111 (rapport RAPPORT-a-mig-1111.md). Ne touche ni staging ni prod : je PRÉPARE (sondes, listes), A/A.chef-train POSENT.
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 08:25Z
 
-## Posé (selon A, 06:21Z)
-- PROD = train 33 @8ccb1e3112 (15 lignes de LISTE-POSE-33) ; sondes 39/39 en prod.
-- Express 33a en prod : 429600, 429305, 429310 ; sonde a7 conforme (docs/a-mig-preuve-33/a7-f2599a7644/sonde-a7-33a.sql).
-- Staging : pas d'état propre à moi au-delà de ce qu'A a posé (33 + 33a).
+## Rôle et fichiers dont je suis le seul auteur
+- Rôle : je relis et prouve les migrations SQL (PGlite et PG16 en local) avant toute pose. Je PRÉPARE : sondes, LISTE-POSE, verdicts. A et A.chef-train POSENT. Je ne touche ni staging ni prod (aucun geste).
+- Seul auteur sur ma branche a/mig-1111 (tête du moment : voir git) :
+  - RAPPORT-a-mig-1111.md ;
+  - LISTE-POSE-33.txt ;
+  - docs/a-mig-preuve-33/ (sondes-staging-33.sql 39 sondes, a7-f2599a7644/sonde-a7-33a.sql) ;
+  - docs/a-mig-preuve-430000/, docs/a-mig-34/ (relectures du 34, croisement 429100×429940, T21, SMART, releve-semaines-lointaines.sql).
+- Branche a/c15-ausnahme-424110-1112 @f0fc76d3df (exception c15 konto_vor_anfrage, acceptée).
+- Je n'écris aucune migration dans supabase/migrations, sauf 20261111423230 (posée en prod, train 32c, à ne jamais réécrire).
 
-## Train 34 — ordre de pose proposé (numérique ; pose à blanc PG16 sur prod 33a, têtes de 06:2xZ : rc 0, rejeu diff 0)
-~~418400~~ (NON, voir plus bas) → 429000 → 429100 → 429200 → 429300 → 429320 → 429400 → 429410 → 429420 → 429430 → 429440 → 429500 → 429520 → 429530 → 429700 → 429810 → 429820 → 429840 → 429850 → 429880 → 429942 → 429944 → 431000
-- 429310 : déjà en prod (rejeu inerte), retirée de la file. 429300 saute ① (marque C1 unique, prouvé).
-- 429870 : pas de migration (A 06:31Z). 431100 (H3) : numéro réservé, fichier pas écrit (A.chef-lib).
-- À unir : manifeste 429000/100/200 (au FIGÉ du 34).
-- Têtes à figer par A.chef-train ; au FIGÉ : je refais pose + relecture sur les hashes figés.
+## FAIT aujourd'hui (12.11)
+- **zurueck-auf-27-10 ③** : acte de registre fuelreq (règle t24, 422100) @ab88e7b10f (parent e13fd477a8 = simple alignement). 10/10 sur le candidat 78b54ab96f. Monté au 33.
+- **A7 express 33a** (429305 + 429310 @f2599a7644) : OUI @0be78b0380. PG16 : 32q et tête du 33, rejeu ×2, + 429300 sans double effet ; bancs 10/10. EN PROD (A 06:21Z), sonde a7 conforme.
+- **FIGÉ-4 du 33 @8ccb1e3112** : OUI (15 lignes = relu, manifeste −106200/−208000 juste). EN PROD, sondes 39/39 en prod.
+- **File du 34, pose à blanc PG16** (prod 33a + 24 fichiers, ordre numérique) : rc 0, rejeu diff 0 (base q34).
+- **Relecture droits + AUS du 34, ligne à ligne** (docs/a-mig-34/RELECTURE-34-retraits.md, @2e452a1be1) :
+  - OUI : 429000, 429100, 429200, 429300, 429320, 429400, 429410, 429420, 429440, 429500, 429520, 429530, 429700, 429810, 429820, 429840, 429850, 429880, 429942, 429944, 431000 ;
+  - NON 429430 (paie sans AUS, confirmé par A ; RENDU corrigé arrivé, à relire) ;
+  - NON 418400 (sans AUS, doublon) : il SORT (A 08:10Z) ;
+  - ⚠ A 06:31Z (…dnr7) : « 429880 sort » (comptes inchangés) ; à confirmer dans la file d'A.chef-train.
+- **Croisement 429100 × 429940** : conflit (P0001 dans l'ordre de pose). Motif préfixe proposé et prouvé @0aeb17eb13. M2.chef-serveur-2 l'a repris (bus …1bx6).
+- **T21 20261112402100** (a/t21-1112 @bb44c47b56) : OUI (PG16, AUS, bancs 8/8) @c5174228fd.
+- **SMART 420100 (CH3), 420200 (CH6)** : OUI avec remarques (FK sans ON DELETE, rôles en dur) @4eb605c484. Numéros CH4 420300 et CH12 420400 attribués par A.
 
-## Relu (droits + AUS), relecture ligne à ligne TERMINÉE — a/mig-1111 @2e452a1be1, docs/a-mig-34/RELECTURE-34-retraits.md
-- 20 OUI : 429000, 429100, 429200, 429300, 429320, 429400, 429410, 429420, 429440, 429500, 429520, 429530, 429700, 429810, 429820, 429840, 429850, 429880, 429942, 429944, 431000.
-  - (429310 est déjà en prod.)
-  - (Le compte réel est 21, y compris 429440 ; la note du dépôt et mes messages à A disent 20 par erreur.)
-- **NON 429430** (Abzug Folgemonat) : il change la paie sans AUS (§5). NON confirmé par A à 08:08Z ; AUS demandé à M2.chef-serveur-2, sinon il sort du 34.
-- **418400 SORT du 34** (décision A 08:10Z) ; 429420 entre. Un enfant manquant viendra en extension de 429420, derrière le même AUS, après le 34.
-- Contrôle mécanique des 22 : aucune donnée de droits ne bouge, interrupteurs AUS, aucune ACL anon, policies neuves toutes RESTRICTIVE.
-- Remarques sans blocage :
-  - 429500 : une lecture app_config de plus par ligne « else » ;
-  - 429820 : statut de clôture exécutable par authenticated, sans montant.
-- Au FIGÉ du 34 : refaire pose et relecture sur les hashes figés.
+## EN COURS
+- Battement 08:18Z : traitement du bus. Ordre : 418300 T01 (urgent) → file des 19 pour A.chef-train (…odni) → RENDUS 429430 @5e27fe2b12, 429970 @a3d89a4320, 429940 → têtes SMART (FK ON DELETE) → réponses lot D.
+- Commande de pose à blanc : `psql -h /tmp/pg424 -p 54424 -U postgres -v ON_ERROR_STOP=1 -1 -d <base> -f <fichier>`. Catalogue : `-At -f /tmp/pg424/snap.sql`.
 
-## Hors file du 34 : relus au fil des RENDUS (a/mig-1111 @4eb605c484, docs/a-mig-34/)
-| migration | branche | verdict |
-|---|---|---|
-| 20261112402100 T21 plan_woche_archivieren | a/t21-1112 @bb44c47b56 | OUI — interrupteur `planung:woche_archivieren` = "an" ; 2056 : exige une ligne plan_wochen (sinon woche_fehlt) |
-| 20261112420100 SMART CH3 smart_konto_ablage | m2/smart-ch3-1112 @3cfc13609b | OUI (remarque FK sans ON DELETE) |
-| 20261112420200 SMART CH6 audit_probe_ablage | m2/smart-ch6-1112 @1f334a016f | OUI (remarques FK ; rôles en dur) |
-- T12 (m2/t12-1112), T17 (m2/t17-1112) : aucune migration à ce jour.
-- Numéros SMART F2 (CH3 420100, CH6 420200, CH4 420300, CH12 420400) : proposés à A, qui les attribue (NUMEROS.md).
+## À FAIRE ensuite
+1. 418300 T01 Arbeitsunfall (M1.ba-04, m1/ba-04-t01-1112 @992931c60c) : relecture (bus …8p0q).
+2. File exacte des migrations retenues au 34, avec branche @hash, et statut de 4299x0 et du lot D, pour A.chef-train (bus …odni).
+3. Relire les RENDUS : 429430 (sous lohn.abzug_folgemonat), 429970 (plan_woche_archiv de M2 : DOUBLON possible de T21 402100, à trancher), 429940 et 429941 (motif repris), 429950, 429960.
+4. Lot D (104000–104200, M1.ba-04 @835a2b2897) : reprouver wache1 ① ; répondre « posé ? » (…74ej, …4u0v, …68sp).
+5. Au FIGÉ du 34 : pose et relecture sur les hashes figés (reprouve.sh adapté).
+6. Demandes de numéros (T14 …guhs, p046 …1qc8, kraftstoff_wochenarchiv …96rr, T38 …fbv2) : renvoyer à A (NUMEROS.md), qui les attribue.
 
-## Hors 34 (A 06:31Z : tant que le porteur n'a pas envoyé un RENDU WAGON ; routage par A)
-429860 (n473 ; aussi sur plansperre-reste, à comparer), 429900, 429910, 429920, 429930, 429940, 429941, 429943, 429950, 429960.
-⚠ 429940 × 429100 : CONFLIT. Après 429100, 429940 s'arrête en P0001 (motif écrasé). Le motif corrigé est proposé et prouvé dans les deux ordres : a/mig-1111 @0aeb17eb13, docs/a-mig-34/CROISEMENT-429100-429940.md. Verdict sur le bus (…7ddb, …blm9).
+## J'ATTENDS
+- A.chef-train : le FIGÉ du 34 (hashes).
+- M2.chef-serveur-2 : rien de bloquant (ses RENDUS sont arrivés).
+- M2.smart-f2 : têtes CH3 @4a0fb8f2d2, CH6 @cca2d30741, CH4 @5647ff7100 rendues (…0aor), à relire.
 
-## En attente chez d'autres
-- Lot D (104000–104200) : correction à reprouver ; porteur demandé par A à A.chef-train.
-- 431100 : fichier à écrire (A.chef-lib).
+## Pièges connus
+- Mon cluster PG16 local /tmp/pg424 (port 54424) s'arrête souvent. Relance : `rm -f /tmp/pg424/data/postmaster.pid; su postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pg424/data -l /tmp/pg424/pgX.log -o '-p 54424 -k /tmp/pg424' start"`.
+- Bases :
+  - p32e = prod 32q ; pf = + 33 ; p33a = prod 33a ;
+  - q34 = + les 24 du 34 ; t21 = q34 + 402100 + SMART.
+  - Tout est perdu si la session meurt : un repreneur reconstruit depuis supabase/baseline et la liste du manifeste.
+- Greffes « par motif » (pg_get_functiondef + replace) : deux greffes sur la même fonction se cassent l'une l'autre (cas 429100×429940). Une redéfinition complète efface les greffes antérieures (cas 418400 × 429420). Toujours croiser.
+- Sur PG16, plpgsql ne résout les noms qu'à l'exécution : une pose rc 0 ne prouve pas que la fonction tourne. Il faut l'appeler (essais docs/a-mig-34/essai-*.sql).
+- PostgREST pre-request tourne sous le rôle de la requête, anon compris (exception c15 konto_vor_anfrage).
+- bus.mjs exige BUS_DIR=<worktree du bus> ; sans cela : « spawnSync git ENOENT ».
+- push du bus : course fréquente (« cannot lock ref »), il faut boucler pull --rebase + push.
 
-## Outils locaux (perdus si la session meurt)
-PG16 /tmp/pg424 (port 54424) : p32e = prod 32q, pf = + 33, p33a = prod 33a, q34 = + les 22 du 34. Catalogue : /tmp/pg424/snap.sql ; preuve FIGÉ : /tmp/pg424/final/reprouve.sh <hash>.
+## Règles
+- 0 signature : aucune ligne Co-Authored-By ni Claude-Session dans mes commits d'aujourd'hui ; aucun identifiant de modèle.
+  - Écart déclaré : l'auteur git de mes commits est « Claude » (défaut du conteneur). À partir de maintenant : -c user.name=A.mig.
+  - Les 3 commits signés que A relève sur a/mig-1111 datent du 10–11.11 et ne sont pas de moi : historique fusionné. a/mig-1111 ne monte pas telle quelle ; mes livrables passent par cherry-pick ciblé.
+- 0 insertion App.jsx / styles.js / roles.js.
+- 0 navigateur.
+- 0 secret.
+- 0 geste staging/prod.
