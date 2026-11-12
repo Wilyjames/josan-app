@@ -1674,7 +1674,7 @@ export function fgAlsFahrten(fahrgemeinschaften = [], datumIso = null) {
     .map((fg) => ({
       id: "fg:" + fg.id, ausFahrgemeinschaft: true, fgId: fg.id, fgStatus: fg.status,
       datum: fg.datum, baustelle: clean(fg.baustelle), zielOrt: clean(fg.baustelle),
-      abfahrtZeit: clean(fg.abfahrtEmpfohlen || fg.uhrzeit || ""), abfahrtOrt: clean(fg.treffpunkt || ""),
+      abfahrtZeit: clean(fg.abfahrtZeit || fg.abfahrtEmpfohlen || fg.uhrzeit || ""), abfahrtOrt: clean(fg.treffpunkt || ""), abfahrtTageVorher: +fg.abfahrtTageVorher > 0 ? +fg.abfahrtTageVorher : 0,   // BA-05 · G-02 : l'heure CONFIRMÉE d'abord, et son jour
       fahrerId: (fg.fahrer && fg.fahrer.maId) || "", fahrerName: (fg.fahrer && clean(fg.fahrer.name)) || "",
       fahrzeugId: fg.fahrzeugId || "", privatAuto: fg.fahrzeugArt === "privat" || fg.fahrzeugId === "privat",
       plaetze: fg.plaetze != null ? +fg.plaetze || 0 : null,

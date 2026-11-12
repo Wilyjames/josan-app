@@ -4,7 +4,7 @@ import { it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { fahrgemeinschaftenRepository, fahrgemeinschaftRepository } from "../repository.js";
-import { fgAnalyse } from "../logic.js";
+import { fgAnalyse, fgAlsFahrten } from "../logic.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 beforeEach(() => { setDemo(true); setGlobalDemo(false); Object.keys(MEM).forEach((k) => delete MEM[k]); _resetDemo(); });
 
@@ -36,4 +36,10 @@ it("G-02 : départ recommandé LA VEILLE — la cloche des hommes dit le jour du
   const glocke = (await notificationsRepository.list({ art: "ma", maId: "ma-b", id: "ma-b" })) || [];
   const text = glocke.map((n) => n.text).find((t) => /Bau X/.test(t));
   expect(text).toMatch(new RegExp(`Abfahrt ${v.abfahrtEmpfohlen} am 19\\.11\\.2026 \\(Vortag\\)`));
+});
+
+it("G-02 : la carte Fahrt d'une FG porte l'heure CONFIRMÉE (pas la recommandation) et son jour", () => {
+  const [f] = fgAlsFahrten([{ id: "fg9", status: "Bestätigt", datum: "2026-11-20", baustelle: "Bau X",
+    abfahrtEmpfohlen: "22:39", abfahrtZeit: "22:15", abfahrtTageVorher: 1, fahrer: { maId: "ma-a", name: "Anton" }, mitfahrer: [] }], "2026-11-20");
+  expect([f.abfahrtZeit, f.abfahrtTageVorher]).toEqual(["22:15", 1]);
 });
