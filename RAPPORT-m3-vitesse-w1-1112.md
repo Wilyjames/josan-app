@@ -46,7 +46,11 @@ Base : coord/train-ecrans-5 @c502a3e5b3 (prod, train 34), puis fusion de a/train
 - Fusion de a/train35-1112 @a5949920d9 : propre. W1 3/3 vert. Masque 431350 sur 35 @a5949920d9 + 431350 @15fa3ab089 + W1 (arbre local, conflit manifest-abweichungen.json résolu localement, jamais poussé) : 15/15 (W1 3, masque 3, M2 9). Voisins : 566 fichiers → 565 verts, 1 sauté (masque), 0 rouge.
 - W2 : au train SUIVANT (verdict M2 …ysn9), porteur M1.ba-17.
 
-## POINT D'ARRÊT (12.11, 22:36Z)
-- Fait : W1 refusionné sur le 35 @a5949920d9, bancs verts, RENDU de la tête.
+## Enveloppe navigateur (consigne M3 22:37Z)
+- src/__tests__/m3-vitesse-w1-1112/wochenplan-verlauf-seite-nav.test.js : sautée sans M3_NAV=1 (vérifié, 0 navigateur). Avec M3_NAV=1, sous piège : bank.mjs --vite-dev (repris de m3/perf-mesure-1111 @f07727d6df) par sondes-garde/sonde-lauf.test.js. Critère : einsatzleiter verlauf_seite ×1 ; verwaltung et chefin sans doublon ; fehler [] ; fremd 0.
+- Donnée à M2.preuves-36 (…yxqm). RENDU à M2.chef-36 (…s1p3), copies A.chef-train, M2, M3.
+
+## POINT D'ARRÊT (12.11, 22:40Z)
+- Fait : W1 complet pour le 36 (tête @6340651d29), enveloppe navigateur, RENDU.
 - En cours : rien.
-- Prochaine étape : si M2 annonce une autre tête finale du 35 avant 23:45Z, même refusion + mêmes bancs. Sinon LIBRE.
+- Prochaine étape : si une autre tête finale du 35 arrive avant 23:45Z, refusion et mêmes bancs. Sinon LIBRE.
