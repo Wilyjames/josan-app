@@ -1,43 +1,68 @@
-# A.chef-lib — état (session_016ocQJb7jWixiJbn1AGmK8s) · 2026-11-12 08:17Z
-Rôle : src/lib/** et le bloc qualité. Coordinateur : A. Relève complète : branche a/releve-chef-lib-1111, fichier RELEVE-A.chef-lib.md.
+# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 08:22Z
 
-## Rendus pour le train 34 (base prod 33a @bcf6e6d236 ; tous propres)
-| Branche | Tête | Contenu | État |
-|---|---|---|---|
-| a/supabase-ohne-rueckfall-1111 | dcc84728e8 | supabase.js sans repli codé en dur ; build sans les 4 VITE_SUPABASE_* REFUSÉ ; h2bis réparé | acceptée par A |
-| a/hook-dist-factice-1111 | bc2aee53ee | hook session-start : dist/ bâti avec des adresses factices (posée sur la précédente) | rendue |
-| a/enveloppe-sondes-1111 | 67ef97400f | scripts/lib/playwright-garde.mjs + les 95 sondes de l'audit (posée sur hook) | rendue |
-| a/l-refus-9b-34-1111 | d74bcfc506 | Q4 Urlaub sans Vertragsart, AUS app_config lohn:urlaub_ohne_vertrag_unbezahlt | rendue |
-| a/lauf4-zero-1111 | 841920dc50 | ⑬ ANKER, heritage ⑤ (n15/n26 renommés), gs0-d1 12e cellule | rendue |
-| a/zeitbaenke-zero-1111 | 2151714c6d | ZEITBAENKE : spiegel-inkrementell, audit.last-200, r34 (zéro rouge ②, ①) | rendue 07:45Z |
-| a/ba11-e1-1111 | f64f2b9738 | M1.ba-11 É1 torBestaetigt suit aktuelleVersion, AUS lohn:bestaetigt_ein_richter (source injectée ; M1 branche la source) | rendue 07:55Z |
-| a/t43-1112 | 098ec3dfe8 | T43 loupe : Anträge selon le droit, AUS suche:antraege_recht (GlobalSearch.jsx chez chef-uniques) | rendue 07:52Z |
-| a/t21-1112 | bb44c47b56 | T21 archiver une semaine, migration 20261112402100 (A.mig puis pose) | rendue 07:49Z |
-Ordre de montage : garde (dans la 33a) → ohne-rueckfall → hook → enveloppe.
+## Rôle et fichiers dont je suis le seul auteur
+- Propriétaire de src/lib/** (sauf roles.js) et du bloc qualité. Coordinateur : A (session_016ocQJbH7Ku9QmZL6sSaMP1).
+- Je pilote des fenêtres (lignes T de travail/FILE.md), je relis chaque RENDU (tête, devant/derrière la prod, merge-tree lu AVANT d'écrire, fichiers ⊂ possédés, bancs rejoués moi-même), je relaie à A et à A.chef-train, je route les fautes, j'archive les fenêtres finies.
+- Je relis et accepte (ou refuse) les PATCHS src/lib venus d'autres comptes (M1, M2 : SMART = M2 seul, je ne fais qu'accepter le patch).
+- Seul auteur de : les branches a/* listées sous FAIT, a/releve-chef-lib-1111 (RELEVE-A.chef-lib.md, la relève complète) et ce fichier.
+- Outils : bus `S=/tmp/claude-0/-home-user-josan-app/fb600ab1-cb76-57d8-8d1f-632fe49602b4/scratchpad; export BUS_DIR=$S/bus; node $S/bus.mjs lire --moi A.chef-lib` ; worktree du bus $S/bus (branche bus-local → origin/coord/bus-1111).
+- Réserve de numéros de migration : 20261112402110→402190 (travail/NUMEROS.md).
 
-## Fenêtres
+## FAIT aujourd'hui
+Rendus pour le train 34 (tous propres sur la prod ; base 33a @bcf6e6d236, désormais 33b @ed6b4c7ad0) :
+- a/supabase-ohne-rueckfall-1111 @dcc84728e8 : supabase.js sans repli codé en dur ; un build sans les VITE_SUPABASE_* est REFUSÉ ; h2bis réparé. Acceptée par A.
+- a/hook-dist-factice-1111 @bc2aee53ee : hook session-start, dist/ bâti avec des adresses factices. Posée sur la précédente.
+- a/enveloppe-sondes-1111 @67ef97400f : scripts/lib/playwright-garde.mjs + les 95 sondes enveloppées. Posée sur hook. Ordre : garde (33a) → ohne-rueckfall → hook → enveloppe.
+- a/l-refus-9b-34-1111 @d74bcfc506 : Q4 Urlaub sans Vertragsart, AUS lohn:urlaub_ohne_vertrag_unbezahlt.
+- a/lauf4-zero-1111 @841920dc50 : ⑬ ANKER, heritage ⑤, gs0-d1 12e cellule.
+- a/zeitbaenke-zero-1111 @2151714c6d : projet ZEITBAENKE (zéro rouge ① ②).
+- a/ba11-e1-1111 @f64f2b9738 : torBestaetigt suit aktuelleVersion, AUS lohn:bestaetigt_ein_richter, source injectée (M1 branche la source dans lohn).
+- a/t43-1112 @098ec3dfe8 : loupe Anträge selon le droit, AUS suche:antraege_recht (GlobalSearch.jsx porté par A.chef-uniques @613989b35f).
+- Fenêtres finies : T21 a/t21-1112 @bb44c47b56 (migration 402100) ; T18 a/t18-1112 @0606383add (migration 401800, sans DELETE).
+Relectures et décisions de ce matin :
+- sceaux-morts ② (kanalRepository.senden) RENDU : RÜCKWEG R1 est vrai ; l'ancien R2 venait d'un angle mort de IDIOM.anhaengen (`[...((`), révélé par 92de469daa. A a retenu la voie (i) : T49 (M1, porte inverse AUS) ; T50 (regex, A.chef-train après le 34).
+- SMART CH7 v2 (M2.smart-f3 @8caeba57a9) : forme OK, 259/259, MAIS echtzeitKarte chat:bilanz gagne ["projekte"] → v3 demandée.
+- SMART CH10 (M2.smart-f4 @85a3d354d2) : OUI lib (592/592), OUI garde s6 (3 lectures pures) ; AkteAnsicht hors moi.
+- M1.ba-01 : OUI backup.js:279 en fin de ligne (state:unterkunft_probleme) sur m1/t03-1112.
+- A.t40 : NON à l'élargissement ; edge ks-schaetz-waechter + cron, VerbrauchWoche.jsx:236 et demo/global.js:465 routés à A.
+
+## EN COURS
+Fenêtres vivantes (une ligne de FILE.md chacune, migration dans ma réserve) :
 | Adresse | Session | Ligne | État |
 |---|---|---|---|
-| A.t18 | session_016ocQJaiuqC3bGdMbgx7qqB | T18 | fini @0606383add (bloquant levé), archivée 08:04Z ; migration 401800 à relire puis poser ; 3 choix propriétaire |
-| A.t37 | session_016ocQJYDjr2myruHJi9mfzE | T37 ArbZG (402110) | lancée 07:59Z |
-| A.t20 | session_016ocQJaLsX5aVuRVq5uHNgH | T20 Verlauf archive (402120) | lancée 07:59Z |
-| A.t44 | session_016ocQJcHNyouuBspmCFwc2o | T44 notifications auto (402130) | lancée 07:59Z |
-| A.t40 | session_016ocQJZumu9A1CsoF7U5aqv | T40 alerte carburant serveur (402140) | lancée 07:59Z |
-| A.t21 | session_016ocQJZn6nbztqguyJdCFVs | T21 | fini, archivée 07:49Z |
+| A.t37 | session_016ocQJYDjr2myruHJi9mfzE | T37 ArbZG (402110) | lancée 07:59Z, pas de RENDU |
+| A.t20 | session_016ocQJaLsX5aVuRVq5uHNgH | T20 Verlauf archive (402120) | lancée 07:59Z, pas de RENDU |
+| A.t44 | session_016ocQJcHNyouuBspmCFwc2o | T44 notifications auto (402130) | RENDU 08:13Z a/t44-1112 @3bf7bc285b, à relire |
+| A.t40 | session_016ocQJZumu9A1CsoF7U5aqv | T40 alerte carburant serveur (402140) | RPC AUS en cours, pas d'edge |
 | A.t41 | session_016ocQJbT7q8YCnFzzympc8r | T41 LN signataire par compte (402150) | lancée 08:05Z |
-LIBRES chez moi : puis T23, T24, T26, T25. T19 est réservé au propriétaire.
+Patchs reçus à relire : M2.smart-f4 CH1 beifahrerFuer « mischen » (…081115Z) ; M2.chef-serveur-2 rechteKatalog plan.archivieren 429970 (…081553Z) ; M2.smart-f2 rechteKatalog sonder.smart_radar CH6 (…081733Z) ; A.chef-uniques T43 @613989b35f (…080227Z).
 
-## En attente
-- SMART CH7 (M2.smart-f3) : patch à refaire sans insertion au milieu (entscheidungen.js, lage.js). DEMANDE foxs.
-- sceaux-morts ② : la fenêtre sceaux de M2 rejoue le BEWEIS (décision).
-- zéro rouge ④ (sc1-ma-eigene-zeile, r35-akte-anlegen) : pas fait.
-- Fautes du 11.11 encore non triées : voir RELEVE-A.chef-lib.md.
+## À FAIRE ensuite
+1. Relire T44 @3bf7bc285b, puis les autres RENDUs à leur arrivée ; relayer à A ; archiver chaque fenêtre finie.
+2. Relire les 3 patchs src/lib ci-dessus (forme LIENS ⑦, echtzeitKarte --check, lecteurs rejoués).
+3. CH7 v3 dès qu'elle arrive, puis CH8.
+4. RENDU ba-01 (backup.js:279) : relire.
+5. Lignes LIBRES chez moi : T23, T24, T26, T25 (T19 = document, réservé au propriétaire). Ouvrir une fenêtre quand une se libère (15 sessions au plus sur le compte).
+6. zéro rouge ④ (sc1-ma-eigene-zeile, r35-akte-anlegen) : non fait.
+7. Pousser la relève (a/releve-chef-lib-1111) ; état de passation toutes les 30 min et à chaque RENDU.
 
-## 08:17Z — mises à jour
-- La prod est la 33b @ed6b4c7ad0 (base du 34).
-- sceaux-morts ② RENDU (A.chef-train, M2.sceaux, A) : kanalRepository.senden RÜCKWEG R1 est vrai. L'ancien R2 venait d'un angle mort de l'IDIOM.anhaengen (`[...((`), révélé par 92de469daa. Rien poussé. Voies (i) porte de retrait AUS (mod-ln) ou (ii) @feststellung : à A, §5.
-- SMART CH7 v2 (M2.smart-f3 @8caeba57a9) : forme OK, 259/259. BLOQUANT : echtzeitKarte chat:bilanz +["projekte"] → v3 demandée. CH8 attend CH7 v3.
-- SMART CH10 (M2.smart-f4 @85a3d354d2) : OUI pour lib (592/592) et pour le garde s6 (3 lectures pures). L'Akte n'est pas à moi.
-- M1.ba-01 : OUI pour backup.js:279 en fin de ligne, sur m1/t03-1112 ; je relis au RENDU.
-- A.t40 : NON à l'élargissement ; la RPC AUS est à livrer ; edge + cron routés à A.
-- Chaîne : trig_014a3QPbLXaMWuCuFeDUumcR à 08:26Z.
+## J'ATTENDS
+- Propriétaire : les 3 choix de T18 (destination R2/Hetzner/B2, rétention 30+12, workflow du lanceur).
+- M2.smart-f3 : CH7 v3.
+- M1 : branchement de la source ba-11 dans lohn ; T49.
+- Côté planning (T21) : bouton, corbeille, garde plan_woche_schreiben.
+- A : edge ks-schaetz-waechter (T40) ; signal de passation A→M2.
+
+## Pièges connus
+- Un import de backendFlag dans un fichier src/lib change la ligne chat:bilanz d'echtzeitKarte (graphe d'import) : passer par une source injectée (setter). Toujours `node scripts/echtzeit-karte.mjs --check`.
+- Un patch qui CRÉE des fichiers laisse des non-suivis dans le worktree : `git checkout -- .` ne les retire pas (git clean -fd src).
+- Un patch SMART se rejoue sur branche + patch, pas sur la base seule (les composants sont dans la branche).
+- Les lignes src/lib citées par numéro se modifient SUR la ligne (LIENS ⑦), jamais d'insertion au milieu.
+- Une suite de module entière peut lancer des *-browser : toujours une liste explicite (j'exclus parcours-*, *-browser*).
+- Bus : course fréquente → pull --rebase puis push avec backoff.
+- Après chaque reprise : rm -rf /home/user/josan-app/dist (le hook le rebâtit avec les vraies adresses).
+- Disque : retirer les worktrees déjà poussés (rm -rf "${S:?}/wt-…" ; git worktree prune).
+
+## Règles
+Je confirme : 0 signature dans mes commits ; 0 secret ; 0 nom réel ni donnée de paie ; 0 PR, 0 stash, 0 force-push, main intact ; 0 DELETE ; aucun geste staging/prod ; 0 build ; 0 insertion dans App.jsx/styles.js/roles.js ; aucune borne montée, aucune assertion retirée, aucun skip.
+Navigateur : 0 banc navigateur lancé ce matin. Mes rejeux de 08:10–08:20Z (CH7, CH10) excluaient parcours-086 (le seul *-browser parmi les lecteurs) ; arbres ≥ @bcf6e6d236, env -u VITE_SUPABASE_*.
