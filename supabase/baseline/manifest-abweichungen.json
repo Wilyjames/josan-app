@@ -214,6 +214,25 @@
     ],
     "20261111429320": [
       "koerper:material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb)"
+    ],
+    "20261111429500": [
+      "constraint:app_state_lese_rest.app_state_lese_rest_pkey",
+      "funktion:app_state_lese_rest_recht(p_key text)",
+      "funktion:app_state_lese_rest_urteil(p_key text)",
+      "index:app_state_lese_rest_pkey",
+      "koerper:app_state_lesbar(p_key text)",
+      "koerper:app_state_lese_rest_recht(p_key text)",
+      "koerper:app_state_lese_rest_urteil(p_key text)",
+      "recht:app_state_lese_rest anon",
+      "recht:app_state_lese_rest authenticated",
+      "recht:app_state_lese_rest service_role",
+      "spalte:app_state_lese_rest.muster",
+      "spalte:app_state_lese_rest.notiz",
+      "spalte:app_state_lese_rest.permission",
+      "tabelle:app_state_lese_rest"
+    ],
+    "20261111429520": [
+      "koerper:werksreset_tabellen(p_wer text, p_grund text, p_trocken boolean)"
     ]
   },
   "jamais": {
