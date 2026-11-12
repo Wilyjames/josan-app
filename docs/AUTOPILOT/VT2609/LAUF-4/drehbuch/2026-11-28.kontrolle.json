@@ -10272,7 +10272,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Grund wird keine Aufgabe blockiert",
-    "quelle": "src/modules/todo/aufgabe.js:270"
+    "quelle": "src/modules/todo/aufgabe.js:273"
    },
    "lesen": [
     {
@@ -10294,7 +10294,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Grund wird keine Aufgabe blockiert",
-     "quelle": "src/modules/todo/aufgabe.js:270"
+     "quelle": "src/modules/todo/aufgabe.js:273"
     }
    ],
    "deckt": [
@@ -10498,7 +10498,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur die zuständige Abteilung kann diese Aufgabe melden",
-    "quelle": "src/modules/todo/aufgabe.js:276"
+    "quelle": "src/modules/todo/aufgabe.js:279"
    },
    "lesen": [
     {
@@ -10520,7 +10520,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die zuständige Abteilung kann diese Aufgabe melden",
-     "quelle": "src/modules/todo/aufgabe.js:276",
+     "quelle": "src/modules/todo/aufgabe.js:279",
      "sieht": true,
      "garde": "eigen"
     }
@@ -12501,7 +12501,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Rückzahlung bereits angefordert",
-      "quelle": "src/modules/kraftstoff/repository.js:2768"
+      "quelle": "src/modules/kraftstoff/repository.js:2771"
      },
      "gelesen": "une seule Rückzahlung offen par Anfrage : une seule cloche kritisch au Mitarbeiter, une seule ligne rueckzahlung_angefordert ; le second appel retrouve la demande ouverte"
     },
@@ -12689,7 +12689,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Rückzahlung bereits angefordert",
-    "quelle": "src/modules/kraftstoff/repository.js:2768",
+    "quelle": "src/modules/kraftstoff/repository.js:2771",
     "werte": [
      {
       "was": "collision du magasin",
@@ -12729,7 +12729,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Rückzahlung bereits angefordert",
-     "quelle": "src/modules/kraftstoff/repository.js:2768",
+     "quelle": "src/modules/kraftstoff/repository.js:2771",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -18117,7 +18117,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Rückgabemenge ist höher als die noch zugeordnete Menge",
-      "quelle": "src/modules/material/repository.js:1830"
+      "quelle": "src/modules/material/repository.js:1836"
      },
      "gelesen": "une seule Rückgabe en Prüfung et un seul avis à la Materialverwaltung : la première réserve toute la quantité portée (offeneRueckgabeMenge), la seconde dépasse ce qui reste attribué et est refusée"
     },
@@ -37896,7 +37896,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Grund des Widerrufs ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:1384"
+    "quelle": "src/modules/fuhrpark/repository.js:1395"
    },
    "lesen": [
     {
@@ -37919,7 +37919,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Der Grund des Widerrufs ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:1384"
+     "quelle": "src/modules/fuhrpark/repository.js:1395"
     }
    ],
    "deckt": [
@@ -40775,7 +40775,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:2253"
+    "quelle": "src/modules/kraftstoff/repository.js:2256"
    },
    "lesen": [
     {
@@ -40797,7 +40797,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:2253"
+     "quelle": "src/modules/kraftstoff/repository.js:2256"
     }
    ],
    "deckt": [
@@ -40936,7 +40936,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Belegverlust ist bereits zurückgenommen",
-    "quelle": "src/modules/kraftstoff/repository.js:2257",
+    "quelle": "src/modules/kraftstoff/repository.js:2260",
     "werte": [
      {
       "was": "collision du magasin",
@@ -40976,7 +40976,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Belegverlust ist bereits zurückgenommen",
-     "quelle": "src/modules/kraftstoff/repository.js:2257",
+     "quelle": "src/modules/kraftstoff/repository.js:2260",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -41041,7 +41041,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:2200"
+    "quelle": "src/modules/kraftstoff/repository.js:2203"
    },
    "lesen": [
     {
@@ -41063,7 +41063,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:2200"
+     "quelle": "src/modules/kraftstoff/repository.js:2203"
     }
    ],
    "deckt": [
@@ -41180,7 +41180,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Buchung ist bereits storniert",
-      "quelle": "src/modules/kraftstoff/repository.js:2212"
+      "quelle": "src/modules/kraftstoff/repository.js:2215"
      },
      "gelesen": "une seule contre-écriture au konto, une seule cloche au Mitarbeiter, une seule ligne bewegung_storniert au Verlauf ; le second appel retrouve la contre-écriture storno_vorschuss_storno"
     },
@@ -41369,7 +41369,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Buchung ist bereits storniert",
-    "quelle": "src/modules/kraftstoff/repository.js:2212",
+    "quelle": "src/modules/kraftstoff/repository.js:2215",
     "werte": [
      {
       "was": "collision du magasin",
@@ -41409,7 +41409,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Buchung ist bereits storniert",
-     "quelle": "src/modules/kraftstoff/repository.js:2212",
+     "quelle": "src/modules/kraftstoff/repository.js:2215",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -50548,7 +50548,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "nicht_angenommen",
-      "quelle": "src/lib/dokument/ablage.js:1620"
+      "quelle": "src/lib/dokument/ablage.js:1668"
      },
      "gelesen": "le second appel trouve une dernière décision qui n'est plus l'acceptation (la correction vient d'être posée) et refuse nicht_angenommen : une seule reprise"
     },
@@ -53265,7 +53265,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Rückzahlung bereits angefordert",
-    "quelle": "src/modules/kraftstoff/repository.js:2768"
+    "quelle": "src/modules/kraftstoff/repository.js:2771"
    },
    "lesen": [
     {
@@ -53287,7 +53287,7 @@
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "refus",
      "motif": "Rückzahlung bereits angefordert",
-     "quelle": "src/modules/kraftstoff/repository.js:2768",
+     "quelle": "src/modules/kraftstoff/repository.js:2771",
      "erwartung": "R2 ne tient pas : la porte AJOUTE une Rückzahlung ; la reposer est refusée tant que la première est offen, et aucune porte ne la retire (erledigen la solde, wiederOeffnen rouvre une soldée)"
     }
    ],
