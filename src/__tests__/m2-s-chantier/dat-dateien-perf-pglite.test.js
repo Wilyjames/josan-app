@@ -40,8 +40,14 @@ const roh = async (sql) => { await db.exec("set session_replication_role = repli
 const KEYS60 = Array.from({ length: 60 }, (_, i) => "file:p" + (i + 1));
 const KEYS200 = Array.from({ length: 200 }, (_, i) => "file:p" + (i + 1));
 
-/** Les quatre blobs que le juge relit, à n entrées chacun (aucune ne cite un file:p*). */
-const bloecke = (n) => roh(`
+/** Les quatre blobs que le juge relit, à n entrées chacun (aucune ne cite un file:p*).
+ *  12.11.2026 · M1.ba-02 (diagnostic dat-05, décision M1) : roh() écrit en replica, ce qui ÉTEINT
+ *  trg_99_app_state_datei_vorkommen (421970) — le banc mesurait un monde SANS segments (0 ligne), que la
+ *  prod n'a pas. Après l'écriture brute, une réécriture À L'IDENTIQUE hors replica passe par le chemin
+ *  réel : le déclencheur AFTER tourne et pose les segments (comme toute écriture de la prod). */
+const QUELLEN4 = ["state:lohn", "state:dokumentationen", "state:antraege", "state:personalakte"];
+const bloecke = async (n) => { await bloeckeRoh(n); await db.query("update public.app_state set value = value where key = any($1)", [QUELLEN4]); };
+const bloeckeRoh = (n) => roh(`
   delete from public.app_state where key in ('state:lohn', 'state:dokumentationen', 'state:antraege', 'state:personalakte');
   insert into public.app_state (key, value) values
    ('state:lohn', (select jsonb_agg(jsonb_build_object('id', 'l' || g, 'maId', 'm' || (g % 200), 'fileId', 'lf' || g, 'notiz', repeat('x', 120)))::text from generate_series(1, ${n}) g)),
