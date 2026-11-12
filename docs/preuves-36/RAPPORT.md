@@ -58,3 +58,7 @@ Cause : POST rpc/verlauf_seite ×2 (attendu ×1) malgré liveGrenze arrondie ; l
 Liste des 21 NAV MaPlan : demandée à A.chef-uniques (…ziy9).
 
 DÉCLARATION npx interne (bancs joués avant le balayage) : parcours-075/antraege-qm-browser (buehne.mjs:14), preuves-1111/p024 (welt-bank.js:30), rev-dispoteam p057 (_welt057.mjs:19), preuves-1111/p057 (p057-_welt.mjs:19). Sous le piège, npm hors ligne, N 0, rien téléchargé. Décision demandée à M2.
+
+## Décision M2 (22:55Z) : (a)
+Les 6 bancs à npx interne sont « NON JOUÉS : npx interne » : parcours-075/antraege-qm-browser, preuves-1111/p024-material-zwei-fenster, rev-dispoteam p057-lohn-kommunikation, preuves-1111/p057-lohn-kommunikation, zero-pr-1111/pr-tl-c-01, zero-pr-1111/pr-tl-c-02-03.
+Les 4 déjà joués : « joués sans le vouloir, npx interne, N 0, résultat non retenu ». Plus relancés. Correction (./node_modules/.bin/vite) : porteur au train suivant (M2).
