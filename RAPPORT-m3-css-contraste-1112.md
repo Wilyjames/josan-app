@@ -177,3 +177,47 @@ ancêtres et s'arrêter sur le mauvais, ou comparer un fond à lui-même. Il ren
 partie des cas « contraste » des cinq audits est à re-mesurer avant d'être
 corrigée — et surtout : **corriger sur la foi de ces chiffres aurait repeint des
 écrans qui allaient bien.**
+
+
+---
+
+## Les trois rouges des lecteurs, instruits un par un
+
+Sur les 372 lecteurs sans navigateur : **369 verts, 3 rouges**. Aucun des trois
+n'est resté sans explication.
+
+**① `p0.design-premium` — à moi, corrigé.** « couleurs en dur : le document
+annonce 1597, la feuille en porte 1596 ». C'est un **cliquet** : mes
+remplacements ont retiré une couleur en dur de la feuille (`#6C7889`), et le
+document doit suivre. `docs/DESIGN-PREMIUM.md` passe à **1 596**. Le banc rejoué :
+**63 cas, 63 verts**.
+
+**② `lauf4/sceaux-morts-aucun-de-plus` — PAS à moi, prouvé.** Un sceau mort
+(`BEWEIS-2026-11-26.jsonl:3229`). Mon lot ne touche **aucun** fichier que ce banc
+lit — ni BEWEIS, ni Drehbuch, ni `docs/TRAIN6/` — et la règle m'interdit d'y
+toucher. Vérifié plutôt que supposé : rejoué sur la base `ed6b4c7ad0` dans un
+arbre de travail séparé, **il y est rouge avec le message identique**.
+
+**③ `p084-01-doppeltipp-frage-browser` — ni rouge, ni à moi.** Il n'a pas échoué
+sur une mesure : son `npx vite build` est tombé pendant que 372 fichiers jouaient
+en parallèle. Son test a été **sauté**, donc aucun navigateur n'a été ouvert.
+Rejoué seul, sous `lanceur-sur.sh`, **sur ma branche** : **1 test, 1 vert**.
+Ce n'est donc pas une régression mais une contention de ressources.
+
+### Deux choses apprises en l'instruisant, qui valent pour les cinq postes
+
+**Un filtre par le contenu du fichier ne suffit pas.** J'avais écarté les
+lecteurs qui citent `playwright` ou `chromium`. `p084-01-…-browser` a traversé le
+filtre : il importe `CHROME` depuis `./harnisch.mjs`, et c'est l'**auxiliaire**
+qui lance le navigateur. **Il faut suivre les imports, pas seulement lire le
+fichier.** Son nom le disait pourtant : il finit par `-browser.test.js`.
+
+**« tentatives sortantes » ne compte pas que l'application.** Rejoué sous le
+lanceur-piège, ce banc rend **N = 21**. Les 21 sont des services propres à
+Chromium — `www.google.com`, `content-autofill.googleapis.com`,
+`accounts.google.com`, `update.googleapis.com`, `android.clients.google.com` —
+et **aucune** ne vise Supabase ni ne porte de donnée de l'application. Mes
+instruments rendent N = 0 parce qu'ils passent par l'abri commun
+(`abriter()`), qui les coupe ; un navigateur lancé sans lui en émet une vingtaine.
+Un N non nul n'est donc pas forcément une fuite : il faut lire le journal, qui ne
+retient que les hôtes.
