@@ -826,6 +826,16 @@
       "funktion:dokumente_ketten_filter_vorher_an()",
       "koerper:dokumente_ketten_der_ids(p_ids text[])",
       "koerper:dokumente_ketten_filter_vorher_an()"
+    ],
+    "20261112431400": [
+      "funktion:lohn_abrechnung_nur_lohn_an()",
+      "funktion:zeitbefund_abrechnung_eintraege(p_zb jsonb)",
+      "funktion:zeitbefund_abrechnung_nur_lohn_garde()",
+      "koerper:lohn_abrechnung_nur_lohn_an()",
+      "koerper:zeitbefund_abrechnung_eintraege(p_zb jsonb)",
+      "koerper:zeitbefund_abrechnung_nur_lohn_garde()",
+      "trigger:app_state.trg_19z_zb_abrechnung_nur_lohn",
+      "trigger:dokumente_wache_probe.probe_trg_19z_zb_abrechnung_nur_lohn"
     ]
   },
   "jamais": {
