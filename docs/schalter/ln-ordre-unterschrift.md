@@ -14,7 +14,7 @@ Deux mots pour le même geste : « ✅ Bereit zur Unterschrift » (LN-Postfach) 
 
 ## Ce que W5 ne fait PAS (et pourquoi)
 - **Fusionner les deux cloches** (`ln-zur-unterschrift:` à la libération, `ln-unterschrift:` à la relance manuelle du Postfach) : le serveur pose les rappels J+2/J+4 et retire chaque famille par son préfixe (migration 20261105040200, tâche `ma-fristen-glocken` ; banc pglite audit-e6). Changer un identifiant côté écran casserait ces rappels. Décision serveur : à M2.
-- **Fondre « An den Sakra senden » (LnwVorbereitung, `versenden`) et la libération** : c'est un changement de `src/lib/dokument` (interdit à ce lot). Proposé à M2.
+- ~~Fondre « An den Sakra senden » et la libération~~ → **FAIT en W5 (b)** (12.11, branche m3/ln-ordre-w5b-1112), SANS toucher src/lib/dokument : sous AN, le bouton de la Vorbereitung dit « ✉ Zur Unterschrift senden » et `zurUnterschriftSenden` (lnOrdre.js) appelle `freigeben` (idempotent) PUIS `versenden` — une seule cloche (celle de versenden), un refus de la libération arrête tout. Sous AUS : `versenden` seul, appel identique. Banc `w5b-ein-geste.test.js`.
 
 ## Banc
 `src/__tests__/ln-ordre-1112/w5-ein-wort.test.js`.
