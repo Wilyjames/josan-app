@@ -255,3 +255,5 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
 - ln-05 : la preuve que le miroir est mort est IMPOSSIBLE (drapeau localStorage par appareil, prod illisible). Rien écrit ; renvoyé à M1.
 - dat-05 : diagnostic envoyé (…rzkb). Le banc éteint le déclencheur 421970 (roh = replica), et « = any(segmente) » croît avec le blob (5,9 → 101,8 ms pour 240 appels). Correctif à numéroter.
 - ln-02 et ln-07 : décisions du propriétaire, demandées par M1 à M2. Rien écrit.
+- 13:40Z : ln-05 reste it.fails, reclassé D (décision M1), constat en commentaire (@d51d057a6b).
+- dat-05 : banc corrigé, bloecke() passe par le déclencheur 421970 (@728635d01d). Re-mesure, piège N=0 : MA 43 → 136 ms à vide (3,16), 3,4 sous charge ; l'it reste rouge, donc option (ii). Numéro 20261112418600 (M1). Plan envoyé à A.mig (…083s) : segments en lignes, kommt_vor ne lit plus le tableau. Rien d'écrit avant son OUI.
