@@ -49,3 +49,4 @@
 - 14:30Z PROPRIÉTAIRE (AskUserQuestion) : géocodage externe (Nominatim, Photon) — « laisse comme c'est actuellement » : aucun changement.
 - 14:30Z PROPRIÉTAIRE (AskUserQuestion) : gs0-d1 — une NOUVELLE demande Kraftstoff sans motif est REFUSÉE (motif obligatoire), message clair, sous interrupteur AUS d'abord.
 - 15:49Z propriétaire : GO pose du train 34 (OUI) ; maske prod OUI ; permis TL/EL : classe et validité seules, sans numéro ni coûts (migration neuve sous AUS, staging d'abord).
+- 16:13Z propriétaire : G20 (a) — le MA voit sur sa Meldung rangée la suite du dossier (bewertung, ursache, abschluss), sous AUS ; massnahmen non montrées sans nouvelle décision.
