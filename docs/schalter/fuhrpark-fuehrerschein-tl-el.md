@@ -20,10 +20,10 @@ Bank: `src/__tests__/m2-fuehrerschein-tl-el-1112/fuehrerschein-tl-el-pglite.test
 Mit `"an"`:
 - **Teamleiter, Einsatzleiter**:
   - Sie lesen die Zeile nicht mehr ganz, sondern ihre Dispo-Projektion. Darin ist die Führerscheinnummer eines Dritten `"•••"` (vorhanden, damit „hat einen Führerschein“ im Client wahr bleibt, siehe `fuhrpark/logic.js:840`). Klasse, Gültigkeit und Prüfdatum bleiben.
-  - `kfzKosten` fehlt. Alles andere bleibt: Fahrzeuge, Zuordnungen, Anfragen, Versicherungen, Ereignisse.
+  - `kfzKosten` fehlt. Versicherungen bleiben sichtbar, aber ohne `beitrag` und `beitragBisJanuar` (die Prämie ist ein Kostenwert, M2 16:20Z). Alles andere bleibt: Fahrzeuge, Zuordnungen, Anfragen, Ereignisse.
   - Tabellen: kein fremder Führerschein, keine `fahrzeug_kosten`. Klasse und Gültigkeit liefert `fuehrerscheine_planung()`.
-  - Schreiben: Sie schreiben über ihren Teil (`app_state_eigen_schreiben`, wie die Verwaltung in B2). Das Speichern bleibt möglich (Bank ⑤). Eine Nummer ändern oder hinzufügen und Kosten schreiben wird mit 42501 abgelehnt. Die echten Nummern und Kosten bleiben gespeichert.
-- **Die fünf Dispo-Profile**: Die Nummer ist `"•••"`. Jeder andere Teil ist genau so vorhanden oder nicht vorhanden wie heute.
+  - Schreiben: Sie schreiben über ihren Teil (`app_state_eigen_schreiben`, wie die Verwaltung in B2). Das Speichern bleibt möglich (Bank ⑤). Eine Nummer ändern oder hinzufügen, Kosten schreiben oder eine Prämie ändern oder hinzufügen wird mit 42501 abgelehnt. Die echten Nummern und Kosten bleiben gespeichert.
+- **Die fünf Dispo-Profile**: Die Nummer ist `"•••"`. Jeder andere Teil ist genau so vorhanden oder nicht vorhanden wie heute. Die Prämie sieht nur, wer `fuhrpark.kosten_lesen` hat (statistiker).
 - **Alle anderen** (master, chefin, fahrgemeinschaft, lohn, kraftstoff, fuhrpark, verwaltung, qm, über das neue Recht `fuhrpark.voll_lesen`): unverändert.
 - **Mitarbeiter**: liest den eigenen Führerschein im Klartext und nie einen fremden.
 
@@ -67,5 +67,5 @@ Lesematrix und Dispo-Spec sind danach wieder genau die vorherigen (Bank ⑥). Di
 WICHTIG: Der Schalter allein wirkt nur auf die Tabellen-Policies. Erst `fuhrpark_fs_anwenden()` gleicht Lesematrix und Spec an. Beide Zeilen gehören zusammen.
 
 ## Offene Punkte (M2 / Inhaber)
-- Versicherungen und Ereignisse bleiben für Teamleiter und Einsatzleiter sichtbar, auch wenn Versicherungen eventuell Beiträge enthalten. Entschieden wurde nur über die Fahrzeugkosten (`kfzKosten`, `fahrzeug_kosten`).
+- Ereignisse bleiben für Teamleiter und Einsatzleiter sichtbar (M2 16:20Z). Ein Ereignis kann ein Feld `kosten` tragen (`fuhrpark/repository.js` ~l.615): es ist NICHT verdeckt. Falls nötig: in einem eigenen Lot entscheiden.
 - Der eigene Führerschein eines Dispo-Kontos bleibt im Klartext, wenn das Konto einen Mitarbeiter trägt (`app_state_eigene_ids`).

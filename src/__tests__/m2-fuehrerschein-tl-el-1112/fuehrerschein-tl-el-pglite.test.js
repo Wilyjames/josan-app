@@ -20,7 +20,7 @@ const WERT = {
     "anna-a": { nummer: EIGEN, klasse: "B", gueltigBis: "2028-01-01" },
   },
   kfzKosten: [{ id: "k1", fahrzeugId: "f1", betrag: 123.45 }],
-  versicherungen: [{ id: "v1", fahrzeugId: "f1" }],
+  versicherungen: [{ id: "v1", fahrzeugId: "f1", versicherungsnummer: "VS-FIKTIV-1", beitrag: 812.5, beitragBisJanuar: 120 }],
   ereignisse: [{ id: "e1", fahrzeugId: "f1" }],
   fahrzeugAnfragen: [{ id: "a1" }],
 };
@@ -127,9 +127,11 @@ describe("20261112431500 · permis : TL et EL voient classe et validité, sans n
       expect(z.gueltigBis, wer).toBe("2027-03-01");
       expect(JSON.stringify(v), wer).not.toContain(NR);
       expect(v.kfzKosten, wer).toBeUndefined();
-      for (const t of ["versicherungen", "ereignisse", "fahrzeugAnfragen", "fahrzeuge", "zuordnungen"]) {
+      for (const t of ["ereignisse", "fahrzeugAnfragen", "fahrzeuge", "zuordnungen"]) {
         expect(v[t], `${wer} ${t}`).toEqual(WERT[t]);
       }
+      // la prime est un coût (M2 16:20Z) : l'assurance reste, sans beitrag ni beitragBisJanuar
+      expect(v.versicherungen, `${wer} versicherungen`).toEqual([{ id: "v1", fahrzeugId: "f1", versicherungsnummer: "VS-FIKTIV-1" }]);
     }
   });
 
@@ -146,6 +148,11 @@ describe("20261112431500 · permis : TL et EL voient classe et validité, sans n
       expect(v.fuehrerscheine["zora-z"].nummer, wer).toBe("•••");
       expect(v.fuehrerscheine["zora-z"].klasse, wer).toBe("C");
       for (const t of TEILE) expect(t in v, `${wer} ${t}`).toBe(t in ausSicht[wer]);
+      // qui voit les assurances sous AUS les voit encore ; la prime ne reste qu'à qui a les coûts (statistiker)
+      if (v.versicherungen) {
+        const hatKosten = (await q(`select 1 from public.role_permissions where rolle::text = $1 and permission = 'fuhrpark.kosten_lesen'`, [wer === "statistiker" ? "statistiker" : wer])).length > 0;
+        expect("beitrag" in v.versicherungen[0], `${wer} beitrag`).toBe(hatKosten);
+      }
     }
   });
 
@@ -185,6 +192,7 @@ describe("20261112431500 · permis : TL et EL voient classe et validité, sans n
         expect(g.fahrzeuge.map((f) => f.id), wer).toEqual(["f1", "f2"]);
         expect(g.fuehrerscheine["zora-z"].nummer, wer).toBe(NR);
         expect(g.kfzKosten, wer).toEqual(WERT.kfzKosten);
+        expect(g.versicherungen, wer).toEqual(WERT.versicherungen);
       }
       await wertSetzen();
       const falsch = structuredClone(await eigen(wer)); falsch.fuehrerscheine["zora-z"].nummer = "FALSCH-0";
@@ -193,6 +201,11 @@ describe("20261112431500 · permis : TL et EL voient classe et validité, sans n
       expect(await eigenSchreiben(wer, neu), `${wer} ajoute un numéro`).toMatch(/^refus/);
       const kost = structuredClone(await eigen(wer)); kost.kfzKosten = [{ id: "k9", betrag: 1 }];
       expect(await eigenSchreiben(wer, kost), `${wer} écrit des coûts`).toMatch(/^refus/);
+      const praemie = structuredClone(await eigen(wer)); praemie.versicherungen[0].beitrag = 1;
+      expect(await eigenSchreiben(wer, praemie), `${wer} écrit une prime`).toMatch(/^refus/);
+      const neuV = structuredClone(await eigen(wer)); neuV.versicherungen.push({ id: "v9", beitrag: 50 });
+      expect(await eigenSchreiben(wer, neuV), `${wer} ajoute une prime`).toMatch(/^refus/);
+      expect((await gespeichert()).versicherungen, wer).toEqual(WERT.versicherungen);
       expect((await gespeichert()).fuehrerscheine["zora-z"].nummer, wer).toBe(NR);
     }
   });

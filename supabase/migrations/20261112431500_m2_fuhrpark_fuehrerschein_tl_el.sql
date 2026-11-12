@@ -28,10 +28,13 @@
 --     Ils ne servent qu'avec l'interrupteur AN. Aucun droit n'est retiré.
 --  ② app_state_fuhrpark_dispo_sicht(wert) : la valeur avec fuehrerscheine[*].nummer
 --     remplacé par « ••• » (présent → le client garde « a un permis » :
---     fuhrpark/logic.js:840), sauf pour les ids de la session. Projecteur
+--     fuhrpark/logic.js:840), sauf pour les ids de la session ; et, pour qui n'a
+--     ni fuhrpark.voll_lesen ni fuhrpark.kosten_lesen, versicherungen[*] sans
+--     beitrag ni beitragBisJanuar (la prime est un coût, M2 16:20Z). Projecteur
 --     « fuhrpark_dispo » greffé dans app_state_ma_projektion (même greffe que B2).
 --  ③ app_state_fuhrpark_garde(voll, aus) : une écriture par la part ne change
---     ni n'ajoute aucun numéro de permis, ni kfzKosten (sauf fuhrpark.kosten.write) ;
+--     ni n'ajoute aucun numéro de permis, ni kfzKosten ni prime d'assurance
+--     (sauf fuhrpark.kosten.write) ;
 --     sinon 42501. Greffée dans app_state_eigen_schreiben après la garde B2.
 --  ④ fuhrpark_fs_anwenden() : met la lesematrix et la part « dispo » de
 --     state:fuhrpark d'accord avec l'interrupteur. AN → ligne entière pour
@@ -46,7 +49,7 @@
 -- INTERRUPTEUR : app_config.read_from["fuhrpark:fuehrerschein_tl_el"] = "an",
 --   PUIS select public.fuhrpark_fs_anwenden();   (Standard : AUS)
 -- CE QUE TL ET EL PERDENT SOUS AN : le numéro du permis d'un tiers (« ••• ») et
---   les coûts de véhicule (kfzKosten, table fahrzeug_kosten). Ils gardent tout le
+--   les coûts de véhicule (kfzKosten, table fahrzeug_kosten, primes des assurances). Ils gardent tout le
 --   reste de state:fuhrpark (fahrzeuge, zuordnungen, Anfragen, versicherungen,
 --   ereignisse…) et écrivent par la part, comme la Verwaltung en B2.
 -- =============================================================================
@@ -120,21 +123,32 @@ declare
   v_fs   jsonb;
   v_neu  jsonb := '{}'::jsonb;
   v_ids  text[] := coalesce(public.app_state_eigene_ids(), '{}'::text[]);
+  v_aus  jsonb := p_wert;
   k text;
   e jsonb;
 begin
-  if jsonb_typeof(p_wert) <> 'object' or jsonb_typeof(p_wert -> 'fuehrerscheine') <> 'object' then
+  if jsonb_typeof(p_wert) <> 'object' then
     return p_wert;
   end if;
-  v_fs := p_wert -> 'fuehrerscheine';
-  for k, e in select * from jsonb_each(v_fs) loop
-    if jsonb_typeof(e) = 'object' and not (k = any (v_ids))
-       and coalesce(nullif(btrim(e ->> 'nummer'), ''), null) is not null then
-      e := jsonb_set(e, '{nummer}', to_jsonb('•••'::text));
-    end if;
-    v_neu := v_neu || jsonb_build_object(k, e);
-  end loop;
-  return jsonb_set(p_wert, '{fuehrerscheine}', v_neu);
+  if jsonb_typeof(p_wert -> 'fuehrerscheine') = 'object' then
+    v_fs := p_wert -> 'fuehrerscheine';
+    for k, e in select * from jsonb_each(v_fs) loop
+      if jsonb_typeof(e) = 'object' and not (k = any (v_ids))
+         and nullif(btrim(e ->> 'nummer'), '') is not null then
+        e := jsonb_set(e, '{nummer}', to_jsonb('•••'::text));
+      end if;
+      v_neu := v_neu || jsonb_build_object(k, e);
+    end loop;
+    v_aus := jsonb_set(v_aus, '{fuehrerscheine}', v_neu);
+  end if;
+  -- M2 16:20Z : la prime d'une assurance est un coût — hors de la vue de qui n'a pas les coûts
+  if jsonb_typeof(p_wert -> 'versicherungen') = 'array'
+     and not (public.authorize('fuhrpark.voll_lesen') or public.authorize('fuhrpark.kosten_lesen')) then
+    v_aus := jsonb_set(v_aus, '{versicherungen}', coalesce((
+      select jsonb_agg(case when jsonb_typeof(x) = 'object' then x - 'beitrag' - 'beitragBisJanuar' else x end order by o)
+        from jsonb_array_elements(p_wert -> 'versicherungen') with ordinality as t(x, o)), '[]'::jsonb));
+  end if;
+  return v_aus;
 end;
 $$;
 revoke all on function public.app_state_fuhrpark_dispo_sicht(jsonb) from public, anon, authenticated;
@@ -188,6 +202,22 @@ begin
   if not public.authorize('fuhrpark.kosten.write')
      and (p_voll -> 'kfzKosten') is distinct from (p_aus -> 'kfzKosten') then
     raise exception 'Keine Berechtigung — Fahrzeugkosten (kfzKosten) bleiben unverändert' using errcode = '42501';
+  end if;
+  -- les primes (beitrag, beitragBisJanuar) : pour chaque assurance présente avant ET après, les mêmes ;
+  -- une assurance nouvelle n'en porte pas (une suppression reste possible)
+  if not public.authorize('fuhrpark.kosten.write') then
+    select coalesce(jsonb_object_agg(x ->> 'id', jsonb_build_array(x -> 'beitrag', x -> 'beitragBisJanuar')), '{}'::jsonb) into v_a
+      from jsonb_array_elements(case when jsonb_typeof(p_voll -> 'versicherungen') = 'array' then p_voll -> 'versicherungen' else '[]' end) x
+     where jsonb_typeof(x) = 'object' and x ? 'id';
+    if exists (
+      select 1 from jsonb_array_elements(case when jsonb_typeof(p_aus -> 'versicherungen') = 'array' then p_aus -> 'versicherungen' else '[]' end) y
+       where jsonb_typeof(y) = 'object'
+         and case when y ? 'id' and v_a ? (y ->> 'id')
+                  then jsonb_build_array(y -> 'beitrag', y -> 'beitragBisJanuar') is distinct from (v_a -> (y ->> 'id'))
+                  else coalesce(y -> 'beitrag', 'null') not in ('0'::jsonb, 'null'::jsonb, '""'::jsonb)
+                       or coalesce(y -> 'beitragBisJanuar', 'null') not in ('0'::jsonb, 'null'::jsonb, '""'::jsonb) end) then
+      raise exception 'Keine Berechtigung — Versicherungsbeiträge bleiben unverändert' using errcode = '42501';
+    end if;
   end if;
 end;
 $$;
