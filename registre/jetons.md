@@ -164,3 +164,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 06:50Z A : supabase-ohne-rueckfall @dcc84728e8 acceptée pour le 34 (avec hook dist factice).
 - 06:56Z A : PROPRIÉTAIRE — système de file de travail commune posé (travail/REGLE.md, travail/FILE.md). Inventaire des améliorations en cours.
 - 07:02Z A : HOTFIX PROPRIÉTAIRE H-MAT-VERLUST (perte de matériel signalable, Baustelle passée comprise) → M1.ba-05, express, AUS material:verlust_nachtraeglich. M2 relit.
+- 07:17Z A : 33a EN PROD @bcf6e6d236 index-CafIKff6, 3 URL OK, journaux propres. 2 rouges neufs (vite.config) corrigés par A. EIN material bloqué par l'outil → accord propriétaire. PROPRIÉTAIRE : Josan Assistant → M2 (dans le plan Smart).
