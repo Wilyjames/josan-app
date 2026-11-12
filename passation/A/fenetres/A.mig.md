@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 21:29Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 21:55Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -99,6 +99,7 @@
 - 20:51Z : numéros 36 : 420600 (bouton KI, repris par une fenêtre neuve) confirmé ; 420700 Q6 rechte_je_konto. Relecture des deux par A.mig au 36. 21:05Z : numéros 432100 + 432110 à M3.ln-ordre (…6osw, réserve M3).
 - 21:14Z : TRAIN 36 CETTE NUIT (gel 00:15Z, prod avant 02:00Z). Numéros : 420800 PT409 smart-ki. 418640 FIX ARBEITSUNFALL-01 (1062f704) : OUI (…tmwd), corps de gesundheit change dès la pose. FILE-36 à préparer dès la tête finale du 35 : Plansperre 429900/429950 (+429860), 431500, 420600, 420700, 420800, 418640, umlauf-natur (432100/432110), koepfe 431380/431390 si retenus, T38 431360 + 431100–431120 si verts. Une sonde par migration.
 - 21:21Z : 420800 PT409 (bf21462673, md5 82793f5a) : OUI (…vpt9). Diff d'une ligne vs 420100 (40001 → PT409) ; rollback identique. Essai VC39+431350+420800 vert, app_state 94 ; sonde après pose : md5(prosrc) 706a199b. 420600 : OUI (…3peu). FILE-36 provisoire : 420600 → 420700 → 420800. Attendu : pose du 35 (~21:50Z), express 431350, puis LIBRE.
+- 21:55Z : lohn-05 (M2.s-paie) → numéro 431400 (provisoire 432999 à renommer), tête finale attendue. 431370 LIBÉRÉ (w460 réglé côté client @e5ce9728b7). T38+R16+431360 @1f509ab365 : OUI (…usv1), 4 ensemble, 431360 md5 738c3a6c, app_state 95. SICHT-02 : base 431350 984850e4 confirmée, 418650. FILE-36 provisoire : 420600→420700→420800→431100→431110→431120→431360. Pose du 35 : pas encore annoncée.
 - EN ATTENTE : GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
