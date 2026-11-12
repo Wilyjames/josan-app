@@ -4412,7 +4412,7 @@
     "anker": [
      "mitarbeiter-sakra-team"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:542 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-sakra-team"
@@ -4488,7 +4488,7 @@
     "anker": [
      "mitarbeiter-sakra-team"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:542 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-sakra-team"
@@ -4569,7 +4569,7 @@
     "anker": [
      "mitarbeiter-sakra-team"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:542 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-sakra-team"
@@ -13468,7 +13468,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:646 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -13541,7 +13541,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:646 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -13619,7 +13619,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:646 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -13791,7 +13791,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:954 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:955 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -13881,7 +13881,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:954 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:955 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -14003,7 +14003,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:954 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:955 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -14526,7 +14526,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:650 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -14605,7 +14605,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:650 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -14708,7 +14708,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:650 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -14869,7 +14869,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -14954,7 +14954,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -15068,7 +15068,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -15243,7 +15243,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -15340,7 +15340,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -15461,7 +15461,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -15625,7 +15625,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:956 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:957 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -15713,7 +15713,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:956 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:957 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -15825,7 +15825,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:956 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:957 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -17079,7 +17079,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:973 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -17206,7 +17206,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:973 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -17336,7 +17336,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:973 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -17502,7 +17502,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -17589,7 +17589,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -17704,7 +17704,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -19610,7 +19610,7 @@
     "anker": [
      "statistiker-kostenmodell-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-aendern"
@@ -19689,7 +19689,7 @@
     "anker": [
      "statistiker-kostenmodell-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-aendern"
@@ -19792,7 +19792,7 @@
     "anker": [
      "statistiker-kostenmodell-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-aendern"
@@ -19861,7 +19861,7 @@
     "anker": [
      "statistiker-kostenmodell-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-aendern"
@@ -19936,7 +19936,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:851 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -20062,7 +20062,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:851 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -20138,7 +20138,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:851 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -20216,7 +20216,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:851 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -24400,7 +24400,7 @@
     "anker": [
      "mitarbeiter-sakra-team"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:542 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-sakra-team"
@@ -25519,7 +25519,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:954 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:955 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -32972,7 +32972,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -33133,7 +33133,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -33219,7 +33219,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -33329,7 +33329,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -34480,7 +34480,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -34623,7 +34623,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -34704,7 +34704,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -34804,7 +34804,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -35917,7 +35917,7 @@
     "anker": [
      "statistiker-kostenmodell-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:182 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-standard"
@@ -36058,7 +36058,7 @@
     "anker": [
      "statistiker-kostenmodell-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:182 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-standard"
@@ -36146,7 +36146,7 @@
     "anker": [
      "statistiker-kostenmodell-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:182 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-standard"
@@ -36249,7 +36249,7 @@
     "anker": [
      "statistiker-kostenmodell-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:182 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-standard"
@@ -36325,7 +36325,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:906 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -36471,7 +36471,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:906 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -36555,7 +36555,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:906 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -36635,7 +36635,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:906 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -40014,7 +40014,7 @@
     "anker": [
      "mitarbeiter-sakra-team"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:542 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-sakra-team"
@@ -40988,7 +40988,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:646 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -41701,7 +41701,7 @@
     "anker": [
      "statistiker-kostenmodell-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-aendern"
@@ -41784,7 +41784,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:851 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -42477,7 +42477,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -42719,7 +42719,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -43315,7 +43315,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:954 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:955 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -43396,7 +43396,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:650 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -43484,7 +43484,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -43557,7 +43557,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:973 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"

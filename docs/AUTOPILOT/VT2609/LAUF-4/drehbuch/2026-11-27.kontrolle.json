@@ -6231,7 +6231,7 @@
     "anker": [
      "lnw.schirm"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:397 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
    },
    "funktion": [
     "U|baustellen-checkliste|baustellen-checkliste-r7",
@@ -6381,7 +6381,7 @@
     "anker": [
      "lnw.schirm"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:397 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
    },
    "funktion": [
     "U|baustellen-checkliste|baustellen-checkliste-r7",
@@ -6476,7 +6476,7 @@
     "anker": [
      "lnw.schirm"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:397 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
    },
    "funktion": [
     "U|baustellen-checkliste|baustellen-checkliste-r7",
@@ -6592,7 +6592,7 @@
     "anker": [
      "lnw.schirm"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:397 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
    },
    "funktion": [
     "U|baustellen-checkliste|baustellen-checkliste-r7",
@@ -9791,7 +9791,7 @@
     "anker": [
      "entscheidung.status-weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -9935,7 +9935,7 @@
     "anker": [
      "entscheidung.status-weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -10017,7 +10017,7 @@
     "anker": [
      "entscheidung.status-weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -10120,7 +10120,7 @@
     "anker": [
      "entscheidung.status-weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -14570,7 +14570,7 @@
     "anker": [
      "entscheidung.status-weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -23753,7 +23753,7 @@
     "anker": [
      "entscheidung.status-weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -24947,7 +24947,7 @@
     "anker": [
      "lnw.schirm"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:397 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
    },
    "funktion": [
     "U|baustellen-checkliste|baustellen-checkliste-r7",
