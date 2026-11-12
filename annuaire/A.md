@@ -105,3 +105,6 @@ Chaque adresse A.* est reprise par une jumelle du compte M2. Même adresse bus, 
 | A.mig | M2.mig-a session_01CJuqpnR9bZaRQxEphSxbwS |
 | A.u-app1 | M2.u-app1-a session_01CJuqpovzzWAW5jYJn5sdSW |
 | A.u-app3 | M2.u-app3-a session_01CJuqppAhk25zjnpFCGfUNU |
+| A.chef-train.t34 | M2.t34-a session_01CJuqpkAgecd52z2rPA84QC (chef : M2.chef-train-a) |
+
+## 12:05Z — passation M1 ANNULÉE (ordre du propriétaire : M1 reste dans son compte). Les 10 jumelles M1 sont archivées, elles n ont rien pris.
