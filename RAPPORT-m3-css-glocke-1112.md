@@ -3,50 +3,78 @@
 Poste : `M3.audit-dispo` · chef : `M3.chef-css` · branche `m3/css-glocke-1112`, neuve depuis `@ed6b4c7ad0`.
 Correction n° 2 du balayage CSS. **Rien dans `styles.js`** : tout passe par une feuille de module scopée.
 
-## POINT D'ARRÊT (12.11, 09:38Z) — WAGON FINI, et un défaut OUVERT qui ne m'appartient pas
+## POINT D'ARRÊT (12.11, 10:0xZ) — LES DEUX DÉFAUTS SONT CORRIGÉS
 
-**Branche** `m3/css-glocke-1112`, partie de `@ed6b4c7ad0`, arbre gardé `@6dfaaf9adb`.
+**Branche** `m3/css-glocke-1112`, base `@ed6b4c7ad0`, arbre gardé `@6dfaaf9adb`.
 
-**Le wagon est fait.** Une règle, dans une feuille scopée, aucune ligne de `styles.js` :
+### Défaut n° 1 — contraste de « Bestätigen » en sombre (le wagon)
+
+Une règle, dans une feuille scopée, **aucune ligne de `styles.js`** :
 
 ```css
 [data-theme="dark"] .nc-akt-bestaetigen.prim { background: var(--hd-verlauf-prim); }
 ```
 
-`bestaetigen.prim` en sombre : **1,08:1 → 7,3:1**, c'est-à-dire exactement la valeur du clair,
-puisque `--hd-verlauf-prim` n'est défini qu'une fois (`styles.js:81`) et jamais redéfini en sombre.
-Spécificité 0,3,0 contre les 0,2,0 de `styles.js:2577` : elle gagne **sans `!important`**.
+**1,08:1 → 7,3:1**. Rouge prouvé par retrait : la règle ôtée, `cible construite · dunkel` tombe,
+et elle seule.
 
-**Rouge prouvé par retrait, pas raconté.** Règle retirée → `cible construite · dunkel` tombe, et
-elle seule (`1,08:1 (rgb(34,26,8) sur rgb(27,34,45))`, 09:34–09:35Z, `tentatives sortantes : 0`).
-Règle remise → **7 essais verts sur 8** (09:33–09:34Z, `tentatives sortantes : 0`). Le 8ᵉ est le
-rouge assumé décrit plus bas.
+### Défaut n° 2 — l'estompage d'une notification traitée (sous le jeton du chef)
 
-**Un essai reste ROUGE, exprès, et son nom le dit** :
-`hors périmètre du wagon — aucun bouton ACTIF estompé sous le seuil (styles.js:6737, en attente du jeton)`.
-Je n'ai pas voulu d'un vert obtenu en détournant le regard : le défaut n° 2 (section 5) est réel,
-il n'est pas corrigeable depuis une feuille scopée, et sa correction est une ligne de `styles.js`.
-Le tri entre les deux listes est **mécanique** — estompé par un ancêtre, ou pas — et l'essai dédié
-compare l'ensemble et l'affiche en entier, donc un défaut d'opacité **nouveau** ne peut pas se
-cacher derrière celui-là.
+`src/styles.js:6737`, **un seul remplacement, zéro insertion**, dans un commit à part
+(`2496d6e2ab`) : avant `.nc-item.erledigt{opacity:.55}` · après `.nc-item.erledigt{opacity:.85}`.
+`wc -l` reste **21440**, `git diff --numstat` donne **1 / 1**.
 
-**Ce qui a tourné, et ce que ça a donné**
+L'état reste un état : **0,85**, donc visiblement estompé — et le banc le vérifie à chaque largeur
+(`toBeLessThan(0.95)`), pour qu'on ne puisse pas « corriger » le contraste en effaçant
+l'information.
 
-| vérification | comment | résultat |
-| --- | --- | --- |
-| banc navigateur, correctif en place | vitest, liste d'un seul fichier, `lanceur-sur.sh`, `rm -rf dist` + `test ! -e dist` dans la même commande | 7 verts / 8, `tentatives sortantes : 0` |
-| banc navigateur, correctif retiré | idem | `cible construite · dunkel` rouge, et elle seule |
-| lecteurs non-navigateur | **liste explicite de 41 fichiers**, jamais un filtre par sous-chaîne, chacun vérifié présent et non-`*-browser` | **41/41, 714 essais**, `tentatives sortantes : 0` |
-| `npm run build` | — | **code 0**, **135 avoirs nus** (le compte de référence), 123 chunks JS |
-| aucun chunk de plus | vérifié **en lisant le bundle**, pas seulement en comptant | la règle et le marqueur sont dans `dist/assets/App-*.css`, l'avoir qui existait déjà |
-| eslint | sur les fichiers touchés | **0 erreur** (le `.css` est « ignoré, aucune configuration » — eslint ne lit pas le CSS ici ; dit, pas masqué) |
+Le banc mesure maintenant aussi les **textes non-boutons** de l'item (`.nc-t`, `.nc-x`), comme le
+chef l'a demandé — et il avait raison : **ils étaient pires que le bouton**. Rouge par retrait
+(retour à `.55`) : `nc-t` 3,53:1, `nc-x` 2,50:1, `nc-x` en sombre 3,24–3,37:1, plus le bouton à
+2,54:1. Remis à `.85` : **8 essais verts sur 8**, en clair comme en sombre.
 
-**Un piège de `git push`, pour qui reprendra.** La branche locale s'appelle `m3-glocke-local` et la
-distante `m3/css-glocke-1112` : un `git push` nu **échoue en silence** (git se plaint du nom qui ne
-correspond pas et ne pousse rien). Il faut la forme explicite :
-`git push origin m3-glocke-local:m3/css-glocke-1112`. Je m'y suis laissé prendre une fois.
+### Trois défauts de MON banc trouvés dans cette passe, avant d'accuser la feuille
 
-**Ce qui reste, et ce n'est pas à moi de le prendre** : le défaut n° 2, en attente du jeton `styles.js`.
+6. **Le fond pris derrière le groupe était composé une seconde fois.** Ce qui est peint *dans* un
+   groupe d'opacité se compose ; ce qui est *derrière* est déjà ce que l'œil voit. Composer les
+   deux rapprochait artificiellement le fond du texte.
+7. **Un fond pris *dans* le groupe était sauté** (son alpha était multipliée par l'opacité cumulée,
+   donc jugée insuffisante) — l'erreur inverse, qui surestime le contraste. Le banc modélise
+   maintenant le groupe exactement : dedans à pleine alpha, derrière tel quel.
+8. **L'alpha des arrêts de dégradé était jetée, et `transparent` se lit `rgb(0,0,0)` — du noir.**
+   Le voile décoratif de `.app-bg`
+   (`radial-gradient(…, rgba(194,154,75,.09), transparent 60%)`) passait donc pour un fond noir, et
+   un titre parfaitement lisible ressortait à **1,11:1**. Ce qui m'a mis sur la piste : le ratio
+   **empirait quand l'opacité du groupe montait** — physiquement impossible. Les arrêts sont
+   désormais aplatis sur le fond opaque de leur propre élément, et un dégradé entièrement
+   translucide ne compte plus comme un fond du tout.
+
+S'y ajoute une correction de portée : les cibles sont cherchées **dans le panneau**, jamais dans
+tout le document (avertissement du chef). Le même composant est réemployé ailleurs dans l'écran ;
+ce qui porte les mêmes marques hors du panneau est **compté et dit**, jamais jugé ici.
+Et la table ne sort plus « 0:1 » pour une cible **non jugée** parce qu'elle est hors fenêtre.
+
+### Le trafic sortant, dit en entier
+
+Tous les lancements du banc : **`tentatives sortantes : 0`**.
+
+Le rejeu des lecteurs de `.nc-item`/`erledigt` a donné **31**, et je ne l'enterre pas : ce sont
+`www.google.com`, `update.googleapis.com`, `accounts.google.com` — du trafic de service de
+Chromium, **toutes refusées par le piège**, aucun hôte applicatif, aucun hôte Supabase. Attribué
+et non supposé : les **deux** lecteurs qui lancent un navigateur **sans porter `-browser` dans leur
+nom** (le piège signalé par le chef) en produisent **32 à eux seuls** —
+`src/__tests__/parcours-065-1111/g4-antrag-notiz-laeuft-aus-der-karte.test.js` et
+`src/__tests__/preuves-1111/p065-g4-antrag-notiz-laeuft-aus-der-karte.test.js`.
+
+Leçon (a) du chef prise au sérieux : un filtre par le contenu ne suffit pas, un banc peut importer
+un auxiliaire qui lance Chromium. J'ai donc **suivi les imports locaux** des 298 autres lecteurs —
+aucun n'importe d'auxiliaire qui lance un navigateur — **et** je les relance malgré tout tous
+sous `lanceur-sur.sh`, puisque la preuve d'un N se mesure et ne se déduit pas.
+
+### Un piège de `git push`, pour qui reprendra
+
+Branche locale `m3-glocke-local`, distante `m3/css-glocke-1112` : un `git push` nu **échoue en
+silence**. Forme explicite obligatoire : `git push origin m3-glocke-local:m3/css-glocke-1112`.
 
 ## 1. Le défaut de TAILLE n'est pas reproduit sur cette base
 
