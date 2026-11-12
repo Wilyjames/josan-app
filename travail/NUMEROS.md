@@ -43,6 +43,12 @@
 | 20261112418510 | M1.ba-13 | T08 protocole véhicule daté après coup (remplace le provisoire 990000) |
 | 20261112418520 | M1.ba-12 | reprise propre komm-1111 : renommage MA et retours en attente (remplace 20261111418800, jamais attribué) |
 | 20261112418530 | M1.ba-16 | H-MAT volet MA : config de forme verlustMeldungenMa (liste, nur_neu, kein_weg, eigen name:gemeldetVon), sous material:verlust_nachtraeglich |
+| 20261112418540 | M1.ba-02 | it.fails dat-04 ×2 : juge kv_dateien_foto_urteil, interrupteur chantier:foto_eigen AUS (droit à confirmer par A.mig) |
+| 20261112418550 | M1.ba-02 | it.fails ln-04 : clé d'idempotence des 6 RPC ln_* porte le LN (greffe), sans ln-02 |
+| 20261112418560 | M1.ba-02 | it.fails ln-07 : policy ln_anfragen_select (destinataire), interrupteur AUS — RÉSERVÉ, attend la décision du propriétaire |
+| 20261112418570 | M1.ba-04 | it.fails ln-13 : policies ln_* en forme InitPlan, même visibilité |
+| 20261112418580 | M1.ba-04 | it.fails uk-02 + pd-03A : gardes app_state (version_halten, doku_linie_einmal), AUS |
+| 20261112418590 | M1.ba-04 | it.fails r1 : kvs_ist |
 
 | 20261112418600 → 418690 | M1 | 2e réserve M1 (M2, 13:40Z ; vérifiée libre sur toutes les branches) — à prendre dans l ordre, à inscrire ici |
 | 20261112418600 | M1.ba-02 | it.fails dat-05 : segments datei_vorkommen en lignes (« = any(segmente) » croît avec le blob), relecture A.mig |
