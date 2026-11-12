@@ -53,13 +53,248 @@ node scripts/m3-css/sonde.mjs --profils gf --themes hell,dunkel --onglets --para
 
 défilement horizontal de page · texte qui déborde ou est coupé sans ellipse voulue · chevauchement de textes · cible < 44×44 (portée réelle, zones `::after` comptées) · contraste < 4,5:1 (3:1 gros texte) · `var(--x)` sans aucune définition dans `src` · sticky/fixed à fond transparent · CLS > 0,1 au chargement · mode sombre cassé (fond clair résiduel en sombre).
 
-## 5. POINT D'ARRÊT
+## 5. Arrêt du navigateur — ordre A …bg3j (12.11)
+
+Ordre reçu du chef : **stop navigateur immédiat pour tous les comptes, les clés bidon ne suffisent pas.**
+
+- **Arrêt à 2026-11-12T06:31:30Z** (`TaskStop` de mes deux tâches de fond), vérifié à 06:31:43Z puis 06:31:54Z :
+  `ps -eo pid,args | grep -E "vitest|chrom|vite|playwright" | grep -v grep` → **vide** (code de retour 1).
+- Ce qui tournait : la sonde GF sous harnais propre (06:25:25Z → 06:31:30Z, ≈ 6 min 05), soit 1 serveur vite in-process + 1 Chromium headless à 4 contextes ; et un `sleep 300` de surveillance. Rien d'autre.
+- **Plus rien n'est lancé** (ni sonde, ni `foto.mjs`, ni pilote, ni vitest, ni build) jusqu'au feu vert (garde d'A.chef-lib + feu vert de M3).
+- `$S/gf.jsonl` partiel **conservé** : 1 376 lignes, 109 cases d'écran distinctes (66 écrans + 43 onglets), 20 cases en erreur. La base d'audit (worktree @60ffc07bdf) est intacte.
+
+## 6. Ce qui a été fait sans navigateur pendant l'attente
+
+### 6.1 Les 66 écrans du profil GF, lus dans le CODE
+
+`src/lib/roles.js:223` (`chefin`) donne **67** vues. Le menu latéral n'en rend que **66** : l'écart est **`msgs`**, et c'est voulu — `src/legacy/App.jsx:4124` porte l'ordre du 08.11 23:52Z (« toute cible `{view:"msgs"}` ouvre Team ; l'ancien écran n'est plus jamais rendu »). `msgs` est donc une entrée **morte** dans la liste de droits, pas un trou de couverture. La liste lue dans le code et la liste rendue par le menu coïncident à cette seule entrée près — vérifié par recoupement : aucun écran vu qui ne soit dans le code, aucun écran du code non vu hors `msgs`.
+
+Les 66 : `lage` `assistent` `entscheidungen` `gfcockpit` `berichte` `koord` `todosall` `ziele` `ueberwachung` `cockpit` `monat` `finanzen` `rentab` `statzuord` `statkosten` `defizit` `plan` `quartal` `bilanz` `postfach` `datencenter` `ln` `notation` `material` `matverfolgung` `fuel` `showroom` `wa` `unbest` `durchfuehrung` `antr` `abwesenheiten` `todos` `unterkunft` `fahrgemeinschaft` `fzliste` `fzzuord` `fzprotokoll` `fzpostfach` `fzfuehrerschein` `fzadac` `fzwartung` `fzereignis` `fzfahrten` `fzversicherung` `fzkosten` `dokumente` `schulungen` `urlaubverw` `bestaetigungen` `kosten` `psakleidung` `medizinisch` `lohnauto` `lohn` `lohnmonat` `loehne` `speicher` `stamm` `projekte` `qmcockpit` `abweichungen` `auditmappe` `dokumentation` `verlauf` `konto`
+
+### 6.2 Les 43 onglets internes déjà relevés
+
+`lage` (6 : Heute · Diese Woche · Dieser Monat · Später · Ohne Datum · KW) · `postfach` (4) · `datencenter` (3) · `fuel` (9) · `durchfuehrung` (2) · `abwesenheiten` (2) · `fzzuord` (2) · `dokumente` (13 : 100 SI … 425 WS HFE) · `lohnauto` (2).
+
+**Constat d'outillage (sonde)** : le libellé d'onglet que la sonde prend pour nom de case **inclut le compteur de la pastille** (`Heute24`, `Dossiers18`, `Zu klären23`, `KW 46`). Le nom de case n'est donc pas stable d'une exécution à l'autre si le compteur bouge, et deux exécutions peuvent produire deux cases pour le même onglet. Ce n'est pas un faux positif de critère, c'est une instabilité de **nommage**. Je ne corrige pas la sonde de mon côté sans l'avis du chef (elle est partagée par les 5 profils) ; proposition, si le chef la veut : retirer le compteur du nom par un `.replace()` de fin de chaîne **uniquement pour le nom de case**, le clic continuant à viser le texte entier.
+
+### 6.3 Les modales et tiroirs à mesurer, recensés dans le CODE
+
+52 fichiers de `src` portent `role="dialog"`, `className="modal"` ou `jd-tiroir`. En retirant ceux du profil Mitarbeiter (`ma*`, `maTeamB*`, `maB3`, `maDesign2`, `ma-einreichen`, `ma-suche`, `chat/Ma*`), les candidats du profil GF sont :
+
+| # | écran | modale / tiroir | source |
+|---|---|---|---|
+| 1 | `plan` | Sollbesetzung | `src/legacy/App.jsx:11961` |
+| 2 | `plan` | Schichten der Baustelle | `src/legacy/App.jsx:11988` |
+| 3 | `plan` | Änderungen übertragen | `src/legacy/App.jsx:12029` |
+| 4 | `plan` | Tag duplizieren | `src/legacy/App.jsx:12097` |
+| 5 | `antr` | demande (Urlaub / Vorschuss …) | `src/legacy/App.jsx:21985` |
+| 6 | `datencenter` | Dokument prüfen | `src/modules/datencenter/components/DokumentPruefDialog.jsx` |
+| 7 | `datencenter` | Dokument wählen | `src/modules/datencenter/components/DokumentWaehler.jsx` |
+| 8 | `ln` | LN prüfen | `src/modules/ln/components/LnPruefDialog.jsx` |
+| 9 | `fzliste` / `fzprotokoll` | Fahrzeug-Protokoll (feuille) | `src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx` |
+| 10 | `dokumente` | lecteur de document / aperçu de fichier | `src/components/DokumentLeser.jsx`, `src/components/DateiVorschau.jsx` |
+| 11 | tous écrans | recherche globale | `src/components/GlobalSearch.jsx` |
+| 12 | tous écrans | tiroir Josan (`.jd-tiroir`, `data-anker="josan-tiroir"`) | `src/modules/smart/components/JosanTiroir.jsx` |
+| 13 | tous écrans | confirmation | `src/components/Bestaetigen.jsx` |
+| 14 | `stamm` | changement de mot de passe | `src/legacy/App.jsx:3608` |
+
+Le pilote retiendra les 5 à 10 plus utilisées de cette liste après sa passe de **découverte** (qui confirme, écran par écran, quel bouton ouvre réellement quoi) — découverte qui demande le navigateur, donc le feu vert.
+
+### 6.4 Le pilote de modales est écrit
+
+`scripts/m3-css/pilote-modales.mjs` (non commité, code reproduit au §8 de ce rapport). Il appelle la **même** `messen()` que la sonde, écrit la **même** forme de ligne, avec `view = "<écran>⧉<modale>"`, aux 10 largeurs × 2 thèmes, tactile ≤ 1180. Il refait dans son propre code le forçage des 7 variables Supabase, pose `page.route` **et** `ctx.routeWebSocket` avant `newPage`, et rouvre la modale **à chaque largeur** (une modale posée à 1440 puis rétrécie ne se mesure pas comme une modale ouverte à 360).
+
+## 7. POINT D'ARRÊT
+
+**EN ATTENTE DU FEU VERT NAVIGATEUR** (garde d'A.chef-lib + feu vert de M3). Rien n'est lancé.
 
 - [x] Bus lu, `PROTOCOLE.md` §3–§7 appliqué. Branche `m3/audit-gf-1111` créée depuis @8ccb1e3112.
 - [x] Base d'audit montée (@60ffc07bdf + PATCH dans l'arbre), outils partagés copiés dans le worktree.
 - [x] Règle M3 …1k45 appliquée ; incident des 118 s déclaré au chef ; mesures de cette fenêtre écartées.
-- [ ] **EN COURS** : sonde complète GF (66 écrans × 10 largeurs × 2 thèmes + onglets) sous harnais propre.
-- [ ] Pilote de modales (découverte puis mesure aux 10 largeurs × 2 thèmes).
+- [x] Ordre A …bg3j : navigateur et vite arrêtés 06:31:30Z, `ps` vide, déclaré au chef.
+- [x] Les 66 écrans GF établis **par le code** et recoupés ; `msgs` identifiée comme vue morte.
+- [x] 43 onglets internes relevés ; instabilité de nommage des onglets signalée au chef.
+- [x] 14 modales / tiroirs du profil GF recensées **par le code** ; pilote écrit.
+- [x] `$S/gf.jsonl` partiel conservé (1 376 lignes, 109 cases, 20 erreurs).
+- [ ] **BLOQUÉ** : sonde complète GF — reprise au feu vert, même `.jsonl` (la dernière mesure gagne).
+- [ ] **BLOQUÉ** : découverte puis mesure des modales.
 - [ ] `docs/audit-css-1111/gf.json` (chaque case, même vide, même en erreur) ; viser 0 erreur, 0 manquante.
 - [ ] `docs/audit-css-1111/gf-RESUME.md` ; vérification à l'œil des 10 défauts les plus répandus.
 - [ ] RENDU au chef (bus + `send_message`).
+
+## 8. Code du pilote de modales (non commité)
+
+```js
+// =============================================================================
+//  M3.audit-gf · 12.11.2026 — PILOTE DES MODALES ET TIROIRS (profil gf).
+//  Non commité (le poste ne commite que docs/audit-css-1111/* et son RAPPORT) ; son code est dans le RAPPORT.
+//  Même fonction messen() que la sonde, mêmes 10 largeurs × 2 thèmes, même format de ligne,
+//  view = « <écran>⧉<modale> ». Mêmes garde-fous réseau que la sonde @444a8ce680 :
+//  clés Supabase bidon forcées AVANT vite, page.route ET ctx.routeWebSocket hors 127.0.0.1.
+//
+//  node scripts/m3-css/pilote-modales.mjs --decouvrir --out <carte.json>
+//  node scripts/m3-css/pilote-modales.mjs --carte <carte.json> --themes hell,dunkel --out <gf.jsonl>
+// =============================================================================
+import { createServer } from "vite";
+import { chromium } from "playwright";
+import fs from "node:fs";
+import { messen } from "./messen.js";
+
+const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
+const liste = (k, d) => (arg(k, d) || "").split(",").map((s) => s.trim()).filter(Boolean);
+const DECOUVRIR = process.argv.includes("--decouvrir");
+const CARTE = arg("carte", "");
+const OUT = arg("out", "modales.jsonl");
+const themes = liste("themes", "hell,dunkel");
+const breiten = liste("breiten", "320,360,390,412,768,820,1180,1280,1440,1920").map(Number);
+const nurViews = liste("views", "");
+const HOEHE = (b) => (b < 500 ? 780 : b < 900 ? 1024 : b < 1300 ? 820 : 900);
+const TOUCH_MAX = 1180;
+const PROFIL = "gf", WAHL = "Geschäftsführung", URL = "/?dev=dispo&welt=komm";
+// la modale, le tiroir Josan, la feuille : tout ce qui se pose PAR-DESSUS l'écran
+const MODAL_SEL = '[role="dialog"], [aria-modal="true"], .modal, .jd-tiroir';
+const fremd = [];
+
+// --- garde-fous réseau (règle M3 …1k45) : vite ne doit JAMAIS lire une vraie adresse Supabase
+const BIDON = "http://127.0.0.1:9";
+for (const k of ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_URL"]) process.env[k] = BIDON;
+for (const k of ["VITE_SUPABASE_KEY_PRODUKTION", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_KEY", "VITE_SUPABASE_ANON_KEY"]) process.env[k] = "bidon";
+delete process.env.SUPABASE_ACCESS_TOKEN;
+const server = await createServer({ configFile: "vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
+await server.listen();
+{
+  const e = server.config.env || {};
+  const faux = Object.entries(e).filter(([k, v]) => /SUPABASE_URL/.test(k) && v !== BIDON);
+  if (faux.length) { console.error("ARRÊT : vite a lu une vraie adresse Supabase (" + faux.map(([k]) => k).join(", ") + ")"); process.exit(3); }
+  console.log("clés bidon vérifiées (" + Object.keys(e).filter((k) => /SUPABASE/.test(k)).length + " variables Supabase à 127.0.0.1:9 / bidon)");
+}
+const basis = "http://127.0.0.1:" + server.httpServer.address().port;
+const browser = await chromium.launch();
+
+async function oeffnen(theme, touch) {
+  const ctx = await browser.newContext({ hasTouch: !!touch, viewport: { width: touch ? 1180 : 1440, height: 900 }, colorScheme: theme === "dunkel" ? "dark" : "light", reducedMotion: "reduce" });
+  await ctx.addInitScript((dunkel) => {
+    try { if (dunkel) localStorage.setItem("josan:anzeige", JSON.stringify({ theme: "dunkel" })); } catch { /* stockage refusé */ }
+    window.__cls = 0;
+    try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* pas de layout-shift */ }
+  }, theme === "dunkel");
+  // les WebSocket échappent à page.route : on les coupe ici, hors 127.0.0.1, AVANT newPage
+  await ctx.routeWebSocket(/.*/, (ws) => { let h = ""; try { h = new URL(ws.url()).hostname; } catch { /* url illisible */ } if (h === "127.0.0.1" || h === "localhost") ws.connectToServer(); else { fremd.push("ws:" + ws.url()); ws.close(); } });
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(30000);
+  await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); fremd.push(u.href); return r.abort(); });
+  await page.goto(basis + URL);
+  await page.getByText(WAHL, { exact: true }).first().click({ timeout: 120000 });
+  await page.waitForSelector(".side [data-view]", { state: "attached", timeout: 120000 });
+  await page.waitForTimeout(1500);
+  const ist = await page.evaluate(() => document.documentElement.dataset.theme);
+  if ((theme === "dunkel") !== (ist === "dark")) throw new Error(`thème ${theme} non posé (data-theme=${ist})`);
+  return { ctx, page };
+}
+
+const gehe = async (page, view) => {
+  const ok = await page.evaluate((v) => { const el = document.querySelector(`.side [data-view="${v}"]`); if (!el) return false; el.click(); return true; }, view);
+  await page.waitForTimeout(900);
+  await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
+  return ok;
+};
+const zu = async (page) => {                                     // referme ce qui est ouvert
+  await page.keyboard.press("Escape").catch(() => {});
+  await page.waitForTimeout(350);
+  const reste = await page.evaluate((s) => [...document.querySelectorAll(s)].some((e) => e.getClientRects().length), MODAL_SEL);
+  if (reste) { await page.evaluate((s) => { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length); const b = e && (e.querySelector('[data-anker$="-zu"],.modal-x,[aria-label*="chließ"],[title*="chließ"]')); if (b) b.click(); }, MODAL_SEL); await page.waitForTimeout(350); }
+  return !(await page.evaluate((s) => [...document.querySelectorAll(s)].some((e) => e.getClientRects().length), MODAL_SEL));
+};
+// les ouvreurs plausibles d'un écran : bouton visible, hors menu latéral, au libellé de création / détail / filtre
+const OUVREURS = /neu|anleg|hinzu|erstell|filter|detail|bearbeit|ändern|andern|öffnen|oeffnen|zuweis|planen|buchen|melden|eintrag|senden|export|einstell|wählen|waehlen|^\+$|^…$/i;
+
+async function ouvreurVon(page) {
+  return page.evaluate(([re, sel]) => {
+    const rx = new RegExp(re, "i");
+    const aus = [];
+    for (const el of document.querySelectorAll('button,[role="button"],a[href]')) {
+      if (el.closest(".side") || el.closest(sel) || el.disabled) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4 || r.top > window.innerHeight * 2) continue;
+      const t = (el.textContent || "").replace(/\s+/g, " ").trim() || el.getAttribute("aria-label") || el.getAttribute("title") || "";
+      if (!t || t.length > 30 || !rx.test(t)) continue;
+      if (!aus.some((x) => x.t === t)) aus.push({ t, anker: el.getAttribute("data-anker") || "" });
+    }
+    return aus.slice(0, 8);
+  }, [OUVREURS.source, MODAL_SEL]);
+}
+const klick = (page, t) => page.evaluate(([t, sel]) => {
+  const el = [...document.querySelectorAll('button,[role="button"],a[href]')].find((e) => !e.closest(".side") && !e.closest(sel) && e.getClientRects().length &&
+    (((e.textContent || "").replace(/\s+/g, " ").trim() || e.getAttribute("aria-label") || e.getAttribute("title") || "") === t));
+  if (!el) return false; el.click(); return true;
+}, [t, MODAL_SEL]);
+const offen = (page) => page.evaluate((s) => { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length); return e ? { ja: true, titre: (e.getAttribute("aria-label") || (e.textContent || "").replace(/\s+/g, " ").trim()).slice(0, 40) } : { ja: false }; }, MODAL_SEL);
+
+// ------------------------------------------------------------------ DÉCOUVERTE
+if (DECOUVRIR) {
+  const { ctx, page } = await oeffnen("hell", false);
+  let views = await page.evaluate(() => [...new Set([...document.querySelectorAll(".side [data-view]")].map((e) => e.getAttribute("data-view")))]);
+  if (nurViews.length) views = views.filter((v) => nurViews.includes(v));
+  const carte = [];
+  for (const view of views) {
+    try {
+      if (!(await gehe(page, view))) continue;
+      for (const o of await ouvreurVon(page)) {
+        try {
+          if (!(await gehe(page, view))) break;
+          if (!(await klick(page, o.t))) continue;
+          await page.waitForTimeout(800);
+          const s = await offen(page);
+          if (s.ja) { carte.push({ view, ouvreur: o.t, anker: o.anker, titre: s.titre }); console.log(`modale : ${view} ⧉ ${o.t}  (${s.titre})`); }
+          await zu(page);
+        } catch { /* ouvreur capricieux : on passe */ }
+      }
+    } catch (e) { console.log(`écran ${view} : ${String(e.message || e).slice(0, 80)}`); }
+  }
+  fs.writeFileSync(OUT, JSON.stringify(carte, null, 1) + "\n");
+  console.log(`carte : ${carte.length} modales sur ${views.length} écrans → ${OUT}`);
+  await ctx.close();
+} else {
+  // ------------------------------------------------------------------- MESURE
+  const carte = JSON.parse(fs.readFileSync(CARTE, "utf8"));
+  const schreib = fs.createWriteStream(OUT, { flags: "a" });
+  const jobs = [];
+  const bT = breiten.filter((b) => b <= TOUCH_MAX), bM = breiten.filter((b) => b > TOUCH_MAX);
+  for (const t of themes) { if (bT.length) jobs.push([t, true, bT]); if (bM.length) jobs.push([t, false, bM]); }
+  await Promise.all(jobs.map(async ([theme, touch, br]) => {
+    let { ctx, page } = await oeffnen(theme, touch);
+    const neu = async () => { try { await ctx.close(); } catch { /* déjà fermé */ } ({ ctx, page } = await oeffnen(theme, touch)); };
+    for (const m of carte) {
+      const name = `${m.view}⧉${m.ouvreur}`;
+      const fait = new Set();
+      try {
+        for (const breite of br) {
+          await page.setViewportSize({ width: breite, height: HOEHE(breite) });
+          // la modale est rouverte À CHAQUE largeur : elle est posée à la taille où on la mesure
+          if (!(await gehe(page, m.view))) throw new Error("écran introuvable");
+          await zu(page);
+          if (!(await klick(page, m.ouvreur))) throw new Error("ouvreur introuvable");
+          await page.waitForTimeout(800);
+          if (!(await offen(page)).ja) throw new Error("modale non ouverte");
+          await page.evaluate(() => { window.__cls = 0; });
+          await page.waitForTimeout(450);
+          const me = await page.evaluate(messen, { max: 12, vars: false, dunkel: theme === "dunkel" });
+          const cls = await page.evaluate(() => Math.round(window.__cls * 1000) / 1000);
+          const pfad = await page.evaluate(() => location.pathname);
+          schreib.write(JSON.stringify({ profil: PROFIL, theme, view: name, pfad, breite, touch, cls, ...me }) + "\n");
+          fait.add(breite);
+        }
+      } catch (e) {
+        for (const breite of br) if (!fait.has(breite)) schreib.write(JSON.stringify({ profil: PROFIL, theme, view: name, breite, touch, fehler: String(e.message || e).slice(0, 200) }) + "\n");
+        await neu();
+      }
+    }
+    await ctx.close();
+  }));
+  schreib.end();
+  console.log(`modales mesurées : ${carte.length} × ${themes.length} thèmes × ${breiten.length} largeurs`);
+}
+await browser.close(); await server.close();
+console.log(`requêtes hors 127.0.0.1 : ${fremd.length} (dont WebSocket : ${fremd.filter((u) => u.startsWith("ws:")).length})`);
+process.exit(0);
+```
