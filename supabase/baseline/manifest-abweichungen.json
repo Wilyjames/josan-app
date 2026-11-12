@@ -503,6 +503,19 @@
       "koerper:lohn_abzug_vorschuss_monat_an()",
       "koerper:vorschuss_abzug_monat_pruefen(p_key text, p_alt text, p_neu text)",
       "koerper:vorschuss_abzug_summen(p_liste jsonb)"
+    ],
+    "20261111429960": [
+      "funktion:app_state_still_ergaenzt_sagen(p_gk text, p_alt jsonb, p_neu jsonb)",
+      "funktion:app_state_still_ergaenzt_sagen_an()",
+      "funktion:app_state_still_leer(p jsonb)",
+      "funktion:app_state_still_normwerte(p_gk text)",
+      "funktion:app_state_still_zusaetze(p_alt jsonb, p_neu jsonb, p_pfad text, p_muster text)",
+      "koerper:app_state_feldprojektion_garde()",
+      "koerper:app_state_still_ergaenzt_sagen(p_gk text, p_alt jsonb, p_neu jsonb)",
+      "koerper:app_state_still_ergaenzt_sagen_an()",
+      "koerper:app_state_still_leer(p jsonb)",
+      "koerper:app_state_still_normwerte(p_gk text)",
+      "koerper:app_state_still_zusaetze(p_alt jsonb, p_neu jsonb, p_pfad text, p_muster text)"
     ]
   },
   "jamais": {
