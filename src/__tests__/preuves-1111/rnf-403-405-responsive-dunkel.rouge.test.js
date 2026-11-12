@@ -48,9 +48,15 @@ function messen({ modus, telefon }) {
     // (right > clientWidth + 1, aucun enfant qui dépasse aussi), avec sa largeur, son right et ses 3 parents.
     if (out.ueberlauf) {
       const cw = d.clientWidth; const depasse = (e) => e.getBoundingClientRect().right > cw + 1;
-      const fautifs = [...document.querySelectorAll("body *")].filter((e) => depasse(e) && ![...e.children].some(depasse)).slice(0, 5);
-      out.ueberlaufWer = fautifs.map((e) => { const r = e.getBoundingClientRect(); const eltern = []; for (let x = e.parentElement, i = 0; x && i < 3; x = x.parentElement, i++) eltern.push(name(x));
-        return { el: name(e), breite: Math.round(r.width), right: Math.round(r.right), eltern }; });
+      // 12.11 (reste-non-fait « /postfach +31 px ») : un élément dans un conteneur qui défile ou coupe (overflow-x
+      // auto/scroll/hidden/clip) ne pousse pas la page : écarté. Tri par bord droit le plus proche de clientWidth + débordement.
+      const enferme = (e) => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) { const o = getComputedStyle(x).overflowX; if (o === "auto" || o === "scroll" || o === "hidden" || o === "clip") return true; } return false; };
+      const ziel = cw + out.ueberlauf;
+      const fautifs = [...document.querySelectorAll("body *")].filter((e) => depasse(e) && ![...e.children].some(depasse) && !enferme(e))
+        .sort((x, y) => Math.abs(x.getBoundingClientRect().right - ziel) - Math.abs(y.getBoundingClientRect().right - ziel)).slice(0, 5);
+      out.ueberlaufWer = fautifs.map((e, i) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); const eltern = [];
+        for (let x = e.parentElement, j = 0; x && j < (i < 3 ? 4 : 3); x = x.parentElement, j++) eltern.push(name(x) + (i < 3 ? " " + Math.round(x.getBoundingClientRect().width) + "px" : ""));
+        return { el: name(e), breite: Math.round(r.width), right: Math.round(r.right), ...(i < 3 ? { minWidth: cs.minWidth, width: cs.width, flexBasis: cs.flexBasis } : {}), eltern }; });
     }
     out.gekappt = [];
     for (const e of document.querySelectorAll("h1,h2,h3,h4,[role=tab],.tab,.tabs button,.side-grp-h,.kopf-titel,th")) {
@@ -163,7 +169,7 @@ async function tactile(drole) {
   const page = await W.anmelden(drole, { width: 375, height: 812 }, { hasTouch: true, isMobile: true });
   await warten(3000);
   expect(await page.evaluate(() => matchMedia("(pointer:coarse)").matches), "témoin : pointeur tactile").toBe(true);
-  const liste = await eintraege(page, drole);
+  const liste = (await eintraege(page, drole)).filter((e) => !process.env.RNF_EINTRAG || e === process.env.RNF_EINTRAG);   // RNF_EINTRAG : une seule entrée
   expect(liste.length, "témoin : le menu a des entrées").toBeGreaterThan(0);
   const fautes = [];
   const lauf = async (breite, schrift) => {
