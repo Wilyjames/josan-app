@@ -19,7 +19,7 @@ const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-
 const log = []; let schritt = "boot"; let offline = false;
 async function kontext(rolle, w = W, h = H) {
   const mobil = w < 700;
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, serviceWorkers: process.env.SW ? "allow" : "block", hasTouch: mobil, isMobile: mobil, locale: "de-DE", timezoneId: "Europe/Berlin", permissions: ["geolocation"], geolocation: { latitude: 49.0, longitude: 8.4 } });
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, serviceWorkers: "block" /* M1 06:09Z : toujours bloqués */, hasTouch: mobil, isMobile: mobil, locale: "de-DE", timezoneId: "Europe/Berlin", permissions: ["geolocation"], geolocation: { latitude: 49.0, longitude: 8.4 } });
   await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
     const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
     const antwort = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));

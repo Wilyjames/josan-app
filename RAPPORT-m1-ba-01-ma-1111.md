@@ -286,3 +286,8 @@ Suites : antraege + maDesign2 + zeitbefund + lohn : 521 fichiers / 4630 verts ; 
 - Constat : le conteneur porte des variables VITE_SUPABASE_*_PRODUKTION. Mes builds de banc ne surchargeaient que STAGING, donc les dist locaux contenaient aussi l'URL de prod (jamais appelée, jamais servie hors 127.0.0.1).
   Les 5 dist sont supprimés. Règle de build désormais : `env -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION VITE_SUPABASE_URL_STAGING=https://bank.supabase.co VITE_SUPABASE_KEY_STAGING=sb_publishable_bank npx vite build …`.
 - Bancs navigateur suspendus jusqu'au feu de M1.
+- 06:09Z : M1 donne le feu pour reprendre les bancs navigateur, à des conditions.
+  - Les 4 VITE_SUPABASE sont retirées, ou mises sur le faux hôte, au build.
+  - Le réseau est coupé hors 127.0.0.1, websockets comprises.
+  - `serviceWorkers: "block"` toujours : dans `gesten.mjs`, le mode SW=1 est retiré. Les gestes hors ligne « avec service worker » ne se rejouent donc plus tels quels.
+  - Rappel : src/supabase.js garde l'URL de prod en repli ; c'est le blocage réseau qui protège.
