@@ -64,7 +64,6 @@ function praefixHatAnker(p) {
   return [...WOERTLICH].some(faengt) || [...GEREICHT].some(faengt) || PRAEFIXE.some(faengt);
 }
 
-const MIT_KAPITEL = DOMAENEN.filter((d) => !d.ohne);
 
 describe("T33 · le rouge : la maison seule laisse des domaines sans chapitre", () => {
   it("témoin : la recherche d'ancres sait trouver ET manquer", () => {
