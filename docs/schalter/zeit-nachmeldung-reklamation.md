@@ -18,6 +18,11 @@ Sans le patch App.jsx (FAUTE à A.u-app1, `onMeldung`), même EIN ne montre rien
   `antrag_eingereicht`, cloche). Cloche : `dispo:einsatzleiter`. Décide : la Dispo.
 - **« Reklamieren »** (feuille d'un jour, ligne d'un mois clos ou corrigée par le Lohn) : motif + pièce facultative →
   `typ: "reklamation"`, cloche `dispo:lohn`. Décide : le Lohn.
+- **« Zeiten bestreiten »** (ajout M1, constat ba-04) : sur un jour dont l'Ist a été saisie par un AUTRE (Sakra via
+  `istSetzen`, ou la Dispo — `Zeitbefund.ist.quelle`, sinon `meldung`), même un mois ouvert : motif → `typ: "reklamation"`,
+  `art: "ist_bestreiten"`, `erfasstVon`. Cloches : Lohn + le Sakra (`ma:<id>`), ou l'Einsatzleitung si la Dispo a saisi
+  (`glockeAuch`, forme bornée dans App.jsx : `ma:<id>` ou `dispo:einsatzleiter`, au plus deux). La correction reste au
+  Sakra / au Lohn, dans l'app.
 - **« Meine Meldungen »** : le Mitarbeiter suit ses demandes (offen / angenommen / abgelehnt + motif / erledigt).
 
 ## Ce qui ne change JAMAIS (EIN comme AUS)

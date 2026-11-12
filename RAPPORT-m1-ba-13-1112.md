@@ -9,6 +9,7 @@ Migration : **aucune** (le serveur ne borne pas `typ` dans state:antraege, 20261
 |---|---|---|
 | « Tag nachmelden » : date, Baustelle, heures, motif → demande à valider par la Dispo, jamais des heures | `src/modules/zeitMeldung/{logic.js,ZeitMeldung.jsx}`, Stunden.jsx (carte Urlaub & Stundenkonto) | FAIT (EIN seulement) |
 | « Reklamieren » sur une ligne corrigée ou d'un mois clos : motif + pièce → Lohn | TagBlatt (Stunden.jsx) + `ReklamierenForm` | FAIT (pièce facultative, voir décisions) |
+| Ajout M1 : contester une Ist saisie par un autre (Sakra, Dispo) → Lohn + Sakra | `fremdErfasst`, `bestreitenGlocken` (logic.js), TagBlatt « Zeiten bestreiten » + « Erfasst von » | FAIT (EIN seulement) |
 | Le MA suit le statut | `MeineMeldungen` (Stunden.jsx, sous EIN) | FAIT |
 | Bureau : voir / décider les deux types, cloche Dispo / Lohn | `PATCHS-T05/app-jsx-t05.diff` (8 lignes REMPLACÉES, aucune insérée) | FAUTE à A.u-app1 |
 | Interrupteur + fiche | `docs/schalter/zeit-nachmeldung-reklamation.md` | FAIT |
@@ -27,7 +28,7 @@ Migration : **aucune** (le serveur ne borne pas `typ` dans state:antraege, 20261
 ## Bancs (vitest, sans navigateur, 4 VITE_SUPABASE_* retirées)
 | banc | sans le correctif | avec |
 |---|---|---|
-| `src/modules/zeitMeldung/__tests__/t05-nachmeldung-reklamation.test.js` (15) | prod pure : fichier ROUGE (module absent) ; module seul sans branchement Stunden : **3 rouges** (bouton EIN, Reklamieren mois clos, ligne korr) | **15 verts** |
+| `src/modules/zeitMeldung/__tests__/t05-nachmeldung-reklamation.test.js` (20, dont 5 de contestation) | prod pure : fichier ROUGE (module absent) ; module seul sans branchement Stunden : **3 rouges** (bouton EIN, Reklamieren mois clos, ligne korr) | **20 verts** |
 | ① jamais payé (kategorienAusDaten, abwesenheitsTage, belegteTageAusFakten identiques, demande eingereicht ET genehmigt) | — | vert |
 | ② mois clos : Reklamieren, une seule demande au Lohn, aucun sSet, pas de saut vers l'Ist | rouge | vert |
 | ③ AUS = markup identique à l'octet (avec/sans onMeldung, nurLesen) | — | vert |
@@ -38,8 +39,14 @@ Migration : **aucune** (le serveur ne borne pas `typ` dans state:antraege, 20261
 Deux bancs figent la signature de `Stunden` : expression adaptée (`…, nurLesen = false, onMeldung = null })`),
 assertion gardée (mq2-stunden-pruef-urlaub, mq2-nurlesen-schreiben).
 
+Banc COMPAGNON du patch App.jsx (dans le diff, posé par A avec lui) : `t05-app-glocken.test.js` — rejoue le bloc des cloches
+de `submit` (comme p005-02) : nachmeldung → Einsatzleitung, reklamation → Lohn, Ist contestée → + Sakra/Einsatzleitung,
+toute autre adresse refusée, au plus deux. Patch + compagnon dans un worktree : maDesign2, antraege, parcours-005, zeitMeldung verts
+(33 fichiers ; le 1er essai du compagnon avait 1 rouge — la Chefin reçoit déjà la reklamation par la règle de la maison — banc corrigé
+pour comparer à cette base). Sur la branche : 71 fichiers / 282 verts (maDesign2 + zeitMeldung + lecteurs de Stunden).
+
 ## POINT D'ARRÊT
 - Tête @bed76aabdd (+ ce rapport). merge-tree sur la prod @ed6b4c7ad0 : propre.
 - FAIT : RENDU WAGON à A (bus 20261112T075501Z-M1_ba-13-A-67pc) ; FAUTE App.jsx à A.u-app1 (20261112T075453Z-…-b5sd).
 - Attendu : pose du patch App.jsx par A.u-app1, puis bascule de l'interrupteur par A (staging d'abord).
-- Suivant : T06 (Urlaub accordé : raccourcir ou annuler), demandé à M1, pas encore pris.
+- T06 passé à ba-02 (M1, 07:52Z). Suivant : la ligne de la FILE que M1 donnera.

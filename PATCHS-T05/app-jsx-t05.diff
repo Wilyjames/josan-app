@@ -1,5 +1,5 @@
 diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
-index 1b1ae78884..2c350e5895 100644
+index 1b1ae78884..767c484d1d 100644
 --- a/src/legacy/App.jsx
 +++ b/src/legacy/App.jsx
 @@ -598,7 +598,7 @@ import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; impo
@@ -45,7 +45,7 @@ index 1b1ae78884..2c350e5895 100644
      // (limited = nurUrlaubKrank(drole), aus den Rechten)
    };
    // n°119 (S-144) : TOUT ce qui suit attend que l'écriture ait tenu. Sans
-@@ -19748,10 +19748,10 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
+@@ -19748,11 +19748,11 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
          // Teamleiter (la Chefin en secours de décision). On ne diffuse pas une
          // demande de pantalon à quatre bureaux : la cloche qui sonne partout
          // ne sonne nulle part.
@@ -54,10 +54,12 @@ index 1b1ae78884..2c350e5895 100644
        const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
          vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag",
 -        sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch"};
+-      for(const an of new Set([...antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d),...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"])]))   /* P005-02 (11.11.2026) : la règle de la maison (décision du 09.11, comme antraege/repository.js) ; aucun destinataire d avant n est retiré */
 +        sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch",nachmeldung:"Tag-Nachmeldung",reklamation:"Stunden-Reklamation"};
-       for(const an of new Set([...antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d),...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"])]))   /* P005-02 (11.11.2026) : la règle de la maison (décision du 09.11, comme antraege/repository.js) ; aucun destinataire d avant n est retiré */
++      for(const an of new Set([...antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d),...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"]),...(typ==="reklamation"&&Array.isArray(payload.glockeAuch)?payload.glockeAuch.filter(x=>/^(ma:[\w-]{1,64}|dispo:einsatzleiter)$/.test(String(x))).slice(0,2):[])]))   /* T05 : une Ist contestée sonne aussi chez qui l'a saisie (Sakra ma:<id>, sinon Einsatzleitung) */   /* P005-02 (11.11.2026) : la règle de la maison (décision du 09.11, comme antraege/repository.js) ; aucun destinataire d avant n est retiré */
          notificationsRepository.sende({
            an,
+           typ:"antrag_neu",prioritaet:typ==="krank"?"kritisch":"wichtig",
 @@ -20008,7 +20008,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
          lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
          anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
@@ -106,3 +108,60 @@ index 8274ad669f..3f524512a2 100644
        && !/<MaStunden[^>]*onUrlaub/.test(z);
      expect(ok(l)).toBe(true);
      // C2 (ma-design-c2) aiguille krank/gespraech/sonstige/vorschuss vers MaC2Antrag ; Urlaub n'y est pas → AntragModal
+diff --git a/src/modules/zeitMeldung/__tests__/t05-app-glocken.test.js b/src/modules/zeitMeldung/__tests__/t05-app-glocken.test.js
+new file mode 100644
+index 0000000000..b57ad69352
+--- /dev/null
++++ b/src/modules/zeitMeldung/__tests__/t05-app-glocken.test.js
+@@ -0,0 +1,51 @@
++// ============================================================
++//  T05 (12.11.2026) · M1.ba-13 — banc COMPAGNON du patch App.jsx (PATCHS-T05/app-jsx-t05.diff) : il se pose AVEC le
++//  patch (A.u-app1). Il rejoue le bloc des cloches de `submit` (App MA) comme p005-02 (même portée de noms) :
++//   · nachmeldung → Einsatzleitung ; reklamation → Lohn ;
++//   · Ist contestée (glockeAuch) → aussi le Sakra (ma:<id>) ou l'Einsatzleitung ; toute autre adresse est refusée ;
++//   · glockeAuch n'a d'effet que sur une reklamation ; les types d'avant ne changent pas (p005-02 reste vert).
++//  Et l'écran : Stunden reçoit la porte d'Antrag (onMeldung) hors vue empruntée. DONNÉES INVENTÉES.
++// ============================================================
++import { describe, it, expect } from "vitest";
++import { readFileSync } from "node:fs";
++import * as antraegeLogic from "../../antraege/logic.js";
++import * as einreichenZiel from "../../chat/einreichenZiel.js";
++import { KRANK_AU_OHNE_NETZ_GLOCKE } from "../../../lib/files.js";
++import { ZEIT_MELDUNG_ZIELE } from "../logic.js";
++
++const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
++const START = 'logEreignis({domaene:"antraege",aktion:"antrag_eingereicht"';
++const ENDE_JOURNAL = '.catch(e=>console.warn("[antrag] Verlauf",e));';
++const ENDE = "if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT";
++function block() {
++  const a = APP.indexOf(START), b = APP.indexOf(ENDE_JOURNAL, a), c = APP.indexOf(ENDE, b);
++  if (a < 0 || b < 0 || c < 0) throw new Error("bloc des cloches introuvable dans App.jsx (submit)");
++  return APP.slice(b + ENDE_JOURNAL.length, c);
++}
++async function glocken(typ, payload = {}) {
++  const gesendet = [];
++  const S = { ...antraegeLogic, ...einreichenZiel, typ, name: "Test Person", antragId: "t05-a1", payload: { von: "2026-11-03", ...payload },
++    auOhneNetz: false, KRANK_AU_OHNE_NETZ_GLOCKE, notificationsRepository: { sende: async (n) => { gesendet.push(n); return n; } },
++    tt: (s) => s, console: { ...console, warn: () => {} } };
++  await new Function("S", "with(S){" + block() + "}")(S);
++  await new Promise((r) => setTimeout(r, 0));
++  return gesendet.map((n) => n.an);
++}
++
++describe("T05 · App.jsx — les cloches des deux demandes", () => {
++  it("nachmeldung → Einsatzleitung ; reklamation → Lohn (les ZIELE du module, écrits en littéral)", async () => {
++    expect(await glocken("nachmeldung")).toEqual(expect.arrayContaining(ZEIT_MELDUNG_ZIELE.nachmeldung));
++    expect(await glocken("reklamation")).toEqual(expect.arrayContaining(ZEIT_MELDUNG_ZIELE.reklamation));
++  });
++  it("Ist contestée : aussi le Sakra, ou l'Einsatzleitung ; adresse étrangère refusée ; sans effet hors reklamation", async () => {
++    expect(await glocken("reklamation", { glockeAuch: ["ma:s7"] })).toEqual(expect.arrayContaining(["dispo:lohn", "ma:s7"]));
++    expect(await glocken("reklamation", { glockeAuch: ["dispo:einsatzleiter"] })).toContain("dispo:einsatzleiter");
++    const basis = await glocken("reklamation");   // la règle de la maison (antragGlockenEmpfaenger) + le Lohn
++    expect(await glocken("reklamation", { glockeAuch: ["dispo:verwaltung", "ma:x y", "alle", "ma:"] })).toEqual(basis);   // rien de plus
++    expect(await glocken("reklamation", { glockeAuch: ["ma:a1", "ma:a2", "ma:a3"] })).toEqual([...basis, "ma:a1", "ma:a2"]);   // au plus deux
++    expect(await glocken("urlaub", { glockeAuch: ["ma:s7"] })).not.toContain("ma:s7");
++  });
++  it("Stunden reçoit la porte d'Antrag, jamais sous la vue empruntée", () => {
++    expect(APP).toContain("nurLesen={nurLesen} onMeldung={nurLesen?null:submit}/>");
++  });
++});
