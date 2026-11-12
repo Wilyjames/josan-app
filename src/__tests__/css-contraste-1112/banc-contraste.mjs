@@ -1,0 +1,128 @@
+// =============================================================================
+//  W9-CONTRASTE (12.11.2026) — les familles « contraste » les plus répandues
+//  des cinq audits CSS. Instrument : vitest seulement (scripts/m3-css/
+//  instrument.test.js, sous scripts/m3-css/lanceur-sur.sh), arbre gardé @6dfaaf9adb.
+//
+//  Il ne reprend AUCUN chiffre d'un autre banc. Le relevé de l'audit est porté
+//  à côté du ratio mesuré, pour que l'écart se voie : sur la famille 3, l'audit
+//  annonce 2,76:1 là où le couple de couleurs qu'il cite en donne 5,56.
+//
+//  4 largeurs × 2 thèmes par famille. Le relevé part dans un FICHIER (--out) :
+//  vitest avale la console d'un test vert.
+//  GARDE DE VÉRITÉ : écran non monté, ou cible jamais rencontrée → rouge.
+// =============================================================================
+import { pruefe, abriter, weltPruefen } from "../../../scripts/m3-css/abri.mjs";
+import { createServer } from "vite";
+import { chromium } from "playwright";
+import fs from "node:fs";
+
+if (!process.env.VITEST) { console.error("INTERDIT : instrument navigateur hors vitest (A …1mqz)"); process.exit(2); }
+const ARGV = globalThis.__M3_ARGS || process.argv;
+const arg = (k, d) => { const i = ARGV.indexOf("--" + k); return i > 0 ? ARGV[i + 1] : d; };
+const OUT = arg("out", "");
+const BREITEN = (arg("breiten", "360,412,768,1280")).split(",").map(Number);
+const THEMES = (arg("themes", "hell,dunkel")).split(",");
+const NUR = arg("familles", "");   // p. ex. "2,4,5"
+
+// profil : l'étiquette du sélecteur de profil (src/lib/roles.js, DROLE_LABEL)
+const FAMILLES = [
+  { n: 1, profil: "Verwaltung",    vue: "postfach",     sel: 'td[data-l="LN"] span, td[data-l="RE"] span', seuil: 4.5, audit: "2,34:1", nom: "marque LN/RE" },
+  { n: 2, profil: "Administrator", vue: "ueberwachung", sel: ".kf-item-h > .kf-item-d",                    seuil: 4.5, audit: "2,64:1", nom: "date d'un élément kf" },
+  { n: 3, profil: "Administrator", vue: "wa",           sel: ".wax-tagz > .wax-tagst.st-offen",            seuil: 4.5, audit: "2,76:1 / 3,7:1", nom: "pastille « offen »" },
+  { n: 4, profil: "Administrator", vue: "ln", onglet: "Präsenz",    sel: ".pk-z.pk-real > .fns.pk-leer",   seuil: 4.5, audit: "2,64:1 / 3,86:1", nom: "tiret « vide » de présence" },
+  { n: 5, profil: "Administrator", vue: "ln", onglet: "Rechnungen", sel: ".kpi-row > .kv",                 seuil: 3,   audit: "2,5:1",  nom: "chiffre de tuile" },
+  { n: 6, profil: "Administrator", vue: "konto", modale: "Passwort", sel: ".modal-h > .antrag-ic",         seuil: 4.5, audit: "2,36:1", nom: "pastille d'icône de modale" },
+  { n: 7, profil: "Administrator", vue: "ln", onglet: "Postfach",   sel: ".lnp-zahlen > .lnp-zahl, .lnp-zahl > b", seuil: 4.5, audit: "1,1:1", nom: "chiffres du postfach LN" },
+];
+
+function messen([sel, seuil]) {
+  const out = { noeuds: 0, pire: null, cas: [] };
+  const peint = (e) => { if (!e.getClientRects().length) return false; const s = getComputedStyle(e); return s.visibility !== "hidden" && s.display !== "none" && +s.opacity !== 0; };
+  const rgb = (v) => { const m = String(v).match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]] : null; };
+  const lum = (c) => { const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const fond = (e) => { for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c && c[3] > 0.95) return c; } return [255, 255, 255, 1]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const dit = (c) => `rgb(${c.slice(0, 3).map(Math.round).join(",")})`;
+  // Un émoji est un glyphe EN COULEUR : `color` ne le peint pas. Mesurer son
+  // « contraste de texte » n'a pas de sens — on le dit au lieu de le compter.
+  const emoji = (t) => /\p{Extended_Pictographic}/u.test(t) && !/[A-Za-z0-9?]/.test(t);
+
+  for (const e of document.querySelectorAll(sel)) {
+    if (!peint(e)) continue;
+    const t = (e.textContent || "").replace(/\s+/g, " ").trim();
+    if (!t) continue;
+    out.noeuds++;
+    const av = rgb(getComputedStyle(e).color), ar = fond(e);
+    const r = ratio(av, ar);
+    const cas = { t: t.slice(0, 20), encre: dit(av), fond: dit(ar), ratio: +r.toFixed(2), emoji: emoji(t) };
+    out.cas.push(cas);
+    if (!cas.emoji && r < seuil && (!out.pire || r < out.pire.ratio)) out.pire = cas;
+  }
+  return out;
+}
+
+async function allerA(page, f, basis) {
+  await page.goto(basis + "/?dev=dispo&welt=komm");
+  await weltPruefen(page);
+  await page.getByText(f.profil, { exact: true }).first().click({ timeout: 120000 });
+  await page.waitForSelector(".side [data-view]", { state: "attached", timeout: 120000 });
+  await page.waitForTimeout(1000);
+  const ok = await page.evaluate((v) => { const b = document.querySelector(`.side [data-view="${v}"]`); if (!b) return false; b.click(); return true; }, f.vue);
+  if (!ok) return `vue ${f.vue} absente du menu`;
+  await page.waitForTimeout(1400);
+  if (f.onglet) {
+    const vu = await page.evaluate((o) => { const b = [...document.querySelectorAll("button,[role=tab]")].find((x) => (x.textContent || "").includes(o)); if (!b) return false; b.click(); return true; }, f.onglet);
+    if (!vu) return `onglet ${f.onglet} introuvable`;
+    await page.waitForTimeout(1200);
+  }
+  if (f.modale) {
+    const vu = await page.evaluate((m) => { const b = [...document.querySelectorAll("button,a")].find((x) => (x.textContent || "").includes(m)); if (!b) return false; b.click(); return true; }, f.modale);
+    if (!vu) return `de quoi ouvrir « ${f.modale} » introuvable`;
+    await page.waitForTimeout(1200);
+  }
+  return null;
+}
+
+const server = await createServer({ configFile: "vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
+await server.listen(); pruefe(server);
+const basis = "http://127.0.0.1:" + server.httpServer.address().port;
+const browser = await chromium.launch();
+const fremd = [];
+const resultat = { familles: [], fautes: 0 };
+const choisies = NUR ? NUR.split(",").map(Number) : FAMILLES.map((f) => f.n);
+
+for (const f of FAMILLES.filter((x) => choisies.includes(x.n))) {
+  const bilan = { n: f.n, nom: f.nom, sel: f.sel, seuil: f.seuil, audit: f.audit, cases: [], fautes: 0, vus: 0, emojis: 0 };
+  for (const theme of THEMES) {
+    const ctx = await browser.newContext({ hasTouch: true, viewport: { width: BREITEN[0], height: 900 }, colorScheme: theme === "dunkel" ? "dark" : "light", reducedMotion: "reduce" });
+    await ctx.addInitScript((t) => { try { localStorage.setItem("josan:anzeige", JSON.stringify({ theme: t, fsProzent: 100 })); } catch { /* stockage refusé */ } }, theme);
+    await abriter(ctx, fremd);
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(30000);
+    let souci = null;
+    try { souci = await allerA(page, f, basis); } catch (e) { souci = "navigation : " + String(e.message || e).slice(0, 90); }
+    for (const breite of BREITEN) {
+      if (souci) { bilan.cases.push({ breite, theme, souci }); continue; }
+      await page.setViewportSize({ width: breite, height: 900 });
+      await page.waitForTimeout(350);
+      let m;
+      try { m = await page.evaluate(messen, [f.sel, f.seuil]); } catch (e) { bilan.cases.push({ breite, theme, souci: String(e.message || e).slice(0, 90) }); continue; }
+      bilan.vus += m.noeuds;
+      bilan.emojis += m.cas.filter((c) => c.emoji).length;
+      if (m.pire) { bilan.fautes++; }
+      bilan.cases.push({ breite, theme, noeuds: m.noeuds, pire: m.pire, exemples: m.cas.slice(0, 3) });
+    }
+    await ctx.close();
+  }
+  // GARDE DE VÉRITÉ : une famille qu'on n'a jamais vue ne prouve rien.
+  if (!bilan.vus) { bilan.fautes++; bilan.cibleAbsente = true; }
+  resultat.familles.push(bilan);
+  resultat.fautes += bilan.fautes;
+}
+await browser.close(); await server.close();
+resultat.resume = resultat.familles.map((b) => `f${b.n} ${b.nom} : ${b.fautes} fautes, ${b.vus} nœuds vus${b.cibleAbsente ? " — CIBLE ABSENTE" : ""}${b.emojis ? ` (${b.emojis} émojis écartés)` : ""}${b.cases.find((c) => c.pire) ? ` · pire ${b.cases.find((c) => c.pire).pire.ratio}:1 (audit : ${b.audit})` : ""}`);
+if (OUT) fs.writeFileSync(OUT, JSON.stringify(resultat, null, 1) + "\n");
+console.log("banc contraste :\n  " + resultat.resume.join("\n  "));
+globalThis.__M3_ERGEBNIS = { fremd: fremd.slice() };
+if (resultat.fautes) throw new Error(`BANC ROUGE : ${resultat.fautes} fautes — ${resultat.resume.join(" | ")}`);
+console.log("BANC VERT");

@@ -27,9 +27,13 @@ neuve depuis `ed6b4c7ad0`, avec `m3/css-postfach-sombre-1112` @`fee73911f7` **fo
    2,70:1 à la main et 2,71:1 au banc — l'écart ne vient pas de ma formule.
    **Conclusion : aucune famille n'est corrigée sur la foi du chiffre hérité.**
    Chaque ratio est re-mesuré par mon banc avant tout correctif.
-4. **En cours** : le banc W9, qui mesure les 7 familles sur leurs écrans réels.
-5. **Prochaine étape** : banc rouge → correctifs → banc vert, famille par famille,
-   dans l'ordre 2, 4, 5, 7, 3, 6.
+4. **Banc W9 écrit et lancé** : premier passage ROUGE, 12 fautes. Et il tranche
+   le doute du point 3 — **trois des sept familles sont des FAUX POSITIFS** de
+   l'audit hérité (familles 1 déjà corrigée, 3 et 7 jamais défectueuses).
+   Détail dans « Ce que le banc mesure vraiment ».
+5. **Reste à faire** : corriger les familles **2** et **5** (réelles) ; atteindre
+   les familles **4** et **6**, dont la cible n'a pas été rencontrée (navigation
+   ou données de démonstration) ; puis banc vert, build, lecteurs, RENDU.
 
 ---
 
@@ -59,3 +63,42 @@ l'atteint pas. Mesurer un « contraste de texte » sur 🔑 n'a pas de sens.
 constaté sur la famille 3 (2,76 annoncé, 5,56 calculé) suffit à imposer la règle
 pour toutes : ce RAPPORT ne donnera que des ratios mesurés par mon propre banc,
 et dira à chaque fois ce que l'audit annonçait.
+
+
+---
+
+## Ce que le banc mesure vraiment (premier passage, ROUGE : 12 fautes)
+
+| n | famille | nœuds vus | pire ratio **mesuré** | l'audit annonçait | verdict |
+|---|---|---|---|---|---|
+| 1 | marque LN/RE | 48 | **aucun sous le seuil** | 2,34:1 | **corrigée** (lot `postfach-sombre`, fondu ici) |
+| 2 | date d'un élément kf | 56 | **2,64:1** | 2,64:1 | **défaut réel** — à corriger |
+| 3 | pastille « offen » | 24 | **aucun** (5,56:1 clair, 6,74:1 sombre) | 2,76:1 / 3,7:1 | **FAUX POSITIF** |
+| 4 | tiret « vide » de présence | **0** | — | 2,64:1 / 3,86:1 | cible non atteinte — à instruire |
+| 5 | chiffre de tuile | 56 | **2,36:1** | 2,5:1 | **défaut réel** — à corriger |
+| 6 | pastille d'icône de modale | **0** | — | 2,36:1 | cible non atteinte — à instruire |
+| 7 | chiffres du postfach LN | 88 | **aucun** (13,21:1 en sombre) | 1,1:1 | **FAUX POSITIF** |
+
+### Pourquoi les familles 3 et 7 tombent — et pourquoi ça compte au-delà de ce lot
+
+Ce ne sont pas des cibles manquées : le banc a vu 24 et 88 nœuds. Ce sont deux
+erreurs de **mesure**, et pas de la même nature.
+
+**Famille 3 — l'arithmétique.** L'audit cite le bon couple de couleurs,
+`rgb(122,90,18)` sur `rgb(248,239,216)`, et l'annonce à **2,76:1**. Ce couple
+donne **5,56:1**, à la main comme au banc. En sombre : `rgb(217,160,91)` sur
+`rgb(46,34,19)` annoncé 3,7:1, mesuré **6,74:1**. Les deux sont **au-dessus** du
+seuil. La pastille « offen » n'a jamais été en défaut.
+
+**Famille 7 — le fond résolu.** L'audit annonce `rgb(228,234,242)` sur
+`rgb(246,244,238)`, soit 1,1:1 : une encre de thème **sombre** sur un fond
+**clair**. Ce fond-là n'existe pas à l'écran. Le banc mesure la même encre sur
+`rgb(27,34,45)`, le vrai fond peint : **13,21:1**.
+
+Le second cas mérite l'attention des cinq postes : **c'est exactement le défaut
+que j'ai trouvé dans mon propre banc** du lot `postfach-sombre` — remonter les
+ancêtres et s'arrêter sur le mauvais, ou comparer un fond à lui-même. Il rendait
+`1,00:1` chez moi, il rend `1,1:1` ici. Si la sonde d'audit partage ce défaut, une
+partie des cas « contraste » des cinq audits est à re-mesurer avant d'être
+corrigée — et surtout : **corriger sur la foi de ces chiffres aurait repeint des
+écrans qui allaient bien.**
