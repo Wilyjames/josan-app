@@ -386,3 +386,13 @@
 - Lecteurs : lots 00 à 04 faits (1 rouge = ⑪ déclaré). Lots 05 et 06 en cours.
 - Le 36 est monté EN PARALLÈLE par une fenêtre neuve, M2.chef-36, base a5949920d9, prod vers 03:00–04:00Z. t34-a reste sur le 35 seul. Mes notes 36 de cette fiche (FILE, corrections, preuves-36) sont à lui transmettre.
 - T38 + R16 + 431360 : HORS du 36 (DELETE refusé sur les tables nur anhängen ; à repenser plus tard).
+## 22:42Z
+- GO 35 envoyé à 22:30Z (bus …u7hr) : a5949920d9. Pose ARRÊTÉE par M2 : la sonde AVANT montre 5 écarts ln_* (ln_neu_zuordnen, ln_pruefen, ln_zeitraum_zuordnen, ln_zuordnung_bestaetigen, ln_zuordnung_manuell), en staging et en prod. Question chez A.mig. Piste donnée : 418550 et 418610 (VC39) redéfinissent ces fonctions.
+- 431220 (archivage, en prod depuis 12:58Z) n'a pas de fichier dans le dépôt → M2.chef-36 monte m2/dok-archiv-ohne-warten-1112 @0c43c30ccc au 36.
+- EXPRESS = MOI. Simulation par t34-a dans wt-x (rien poussé). Ordre :
+  1. revert de e8047d326f (sombre) ;
+  2. revert de 2e2d8c18fc + f4769c0969 (LN) ;
+  3. phase 2 @361c6f4f88 ;
+  4. revert de f02fa3e128 (ln_art_gewaehlt) ;
+  5. 431350 + manifest.
+  Points ouverts chez M2 : (1) _zweck du manifeste refait par script, à déclarer ; (2) t12 : la garde verlauf:lohn_verdeckt manque dans ETAT-CIBLE ; (3) wortlaut-459 encore rouge (<select> natif dans LnManagementView.jsx), il faut une tête LN.
