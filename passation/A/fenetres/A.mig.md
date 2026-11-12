@@ -1,4 +1,4 @@
-# A.mig — état (12.11 07:52Z)
+# A.mig — état (12.11 08:15Z)
 Session : session_016ocQJZK4r6Y2NegHutHNZx · relecture et preuve des migrations (PGlite + PG16 locaux) · branche a/mig-1111 (rapport RAPPORT-a-mig-1111.md). Ne touche ni staging ni prod : je PRÉPARE (sondes, listes), A/A.chef-train POSENT.
 
 ## Posé (selon A, 06:21Z)
@@ -7,24 +7,23 @@ Session : session_016ocQJZK4r6Y2NegHutHNZx · relecture et preuve des migrations
 - Staging : pas d'état propre à moi au-delà de ce qu'A a posé (33 + 33a).
 
 ## Train 34 — ordre de pose proposé (numérique ; pose à blanc PG16 sur prod 33a, têtes de 06:2xZ : rc 0, rejeu diff 0)
-418400 → 429000 → 429100 → 429200 → 429300 → 429320 → 429400 → 429410 → 429420 → 429430 → 429440 → 429500 → 429520 → 429530 → 429700 → 429810 → 429820 → 429840 → 429850 → 429880 → 429942 → 429944 → 431000
+~~418400~~ (NON, voir plus bas) → 429000 → 429100 → 429200 → 429300 → 429320 → 429400 → 429410 → 429420 → 429430 → 429440 → 429500 → 429520 → 429530 → 429700 → 429810 → 429820 → 429840 → 429850 → 429880 → 429942 → 429944 → 431000
 - 429310 : déjà en prod (rejeu inerte), retirée de la file. 429300 saute ① (marque C1 unique, prouvé).
 - 429870 : pas de migration (A 06:31Z). 431100 (H3) : numéro réservé, fichier pas écrit (A.chef-lib).
 - À unir : manifeste 429000/100/200 (au FIGÉ du 34).
 - Têtes à figer par A.chef-train ; au FIGÉ : je refais pose + relecture sur les hashes figés.
 
-## Relu (droits + AUS) — a/mig-1111 @49d5a17151, docs/a-mig-34/RELECTURE-34-retraits.md
-| fichier | verdict |
-|---|---|
-| 429200 mitarbeiter delete_zu | OUI |
-| 429520 Werksreset nur_sonderrecht | OUI |
-| 429840 Tausch nur Entscheider | OUI (essai PG16 EIN/AUS) |
-| 429942 Monatsabschluss garde | OUI (essai PG16 EIN/AUS) |
-| 418400 R-F2 archiv | OUI (élargissement seul) |
-| 429440 Postfach doppel | OUI (élargissement seul, risque résiduel nommé) |
-| **429430 Abzug Folgemonat** | **NON sans interrupteur** (change la paie, §5) — bus …wvcy à M2.chef-serveur-2 |
-Contrôle mécanique des 22 (fait) : aucune donnée de droits ne bouge, 12 interrupteurs neufs AUS, aucune ACL anon, policies neuves toutes RESTRICTIVE, schreibregel material.bewegungen aus = ancienne règle.
-Relecture ligne à ligne restante : 429000, 429100, 429300, 429320, 429400, 429410, 429420, 429500, 429530, 429700, 429810, 429820, 429850, 429880, 429944, 431000.
+## Relu (droits + AUS), relecture ligne à ligne TERMINÉE — a/mig-1111 @2e452a1be1, docs/a-mig-34/RELECTURE-34-retraits.md
+- 20 OUI : 429000, 429100, 429200, 429300, 429320, 429400, 429410, 429420, 429440, 429500, 429520, 429530, 429700, 429810, 429820, 429840, 429850, 429880, 429942, 429944, 431000.
+  - (429310 est déjà en prod.)
+  - (Le compte réel est 21, y compris 429440 ; la note du dépôt et mes messages à A disent 20 par erreur.)
+- **NON 429430** (Abzug Folgemonat) : il change la paie sans AUS (§5). NON confirmé par A à 08:08Z ; AUS demandé à M2.chef-serveur-2, sinon il sort du 34.
+- **NON 418400** (R-01 M1, branche « abandon ») : redéfinition sans AUS, doublon de 429420 ; en ordre numérique, il rend l'interrupteur de 429420 mort. **Un seul des deux entre** ; je recommande 429420 ; routage par A (le propriétaire a donné R-01 à M1).
+- Contrôle mécanique des 22 : aucune donnée de droits ne bouge, interrupteurs AUS, aucune ACL anon, policies neuves toutes RESTRICTIVE.
+- Remarques sans blocage :
+  - 429500 : une lecture app_config de plus par ligne « else » ;
+  - 429820 : statut de clôture exécutable par authenticated, sans montant.
+- Au FIGÉ du 34 : refaire pose et relecture sur les hashes figés.
 
 ## Hors 34 (A 06:31Z : tant que le porteur n'a pas envoyé un RENDU WAGON ; routage par A)
 429860 (n473 ; aussi sur plansperre-reste, à comparer), 429900, 429910, 429920, 429930, 429940, 429941, 429943, 429950, 429960.
