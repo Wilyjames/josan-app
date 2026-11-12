@@ -267,11 +267,6 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .sender{color:color-mix(in sr
 [data-theme=dark] #komm-maquette.teamapp .av:not(.soft):not(.gimg){background:color-mix(in srgb,var(--ab,var(--linie)) 55%,var(--tm-nacht))}
 [data-theme=dark] #komm-maquette.teamapp :is(.badge.urg,.rail .rb .c[data-r],.event .cal b,.km-kopfzahl.urg){background:color-mix(in srgb,var(--crit) 45%,var(--tm-nacht))}
 [data-theme=dark] #komm-maquette.teamapp .badge:not(.dot):not(.urg){color:var(--tm-nacht)}
-/* 12.11.2026 · km-kopfzahl (total des non-lus, l. 209) : blanc sur l'or, 2,04:1 en sombre et 3,57:1 en clair (relevé
-   chef-preuves, /showroom 1280 et 375). Le motif KOMM-10 de .badge juste au-dessus, à l'identique : 4,73 en clair, 7,52 en sombre.
-   .urg garde son rouge (règle :is() ci-dessus). Banc : dispoteam/__tests__/m2-km-kopfzahl-kontrast.test.js */
-html:not([data-theme=dark]) #komm-maquette.teamapp .km-kopfzahl:not(.urg){background:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
-[data-theme=dark] #komm-maquette.teamapp .km-kopfzahl:not(.urg){color:var(--tm-nacht)}
 [data-theme=dark] #komm-maquette.teamapp .rail .rb:not([aria-current="true"]) .c:not(.k){color:color-mix(in srgb,var(--akzent) 55%,var(--tinte))}
 [data-theme=dark] #komm-maquette.teamapp .sender{color:color-mix(in srgb,var(--nc,var(--tinte)) 50%,var(--tinte))}
 [data-theme=dark] #komm-maquette.teamapp .sender small{color:color-mix(in srgb,var(--faint) 50%,var(--tinte))}
