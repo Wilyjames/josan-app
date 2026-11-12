@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 08:50Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 08:55Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL (PGlite et PG16 en local) avant toute pose. Je PRÉPARE : sondes, LISTE-POSE, verdicts. A et A.chef-train POSENT. Je ne touche ni staging ni prod (aucun geste).
@@ -24,21 +24,21 @@
 - **T21 20261112402100** (a/t21-1112 @bb44c47b56) : OUI (PG16, AUS, bancs 8/8) @c5174228fd.
 - **418300 T01 Arbeitsunfall** (m1/ba-04-t01-1112 @992931c60c) : OUI (PG16, AUS, 13/13) @23c9ecffe8 ; verdict bus …qtok.
 - **FILE-34.txt** (a/mig-1111 @b2b0dd9e16) pour A.chef-train : 21 migrations (branche @tête, md5 = posé), 429430 v2 comprise (OUI). Pose à blanc q34b rc 0, rejeu 0.
-- **COLLISION 402100 (T21) × 429970 (M2) sur plan_woche_archivieren** : prouvée PG16 (« not unique »). Remontée à A 08:40Z, je recommande 402100.
+- **COLLISION 402100 (T21) × 429970 (M2) sur plan_woche_archivieren** : prouvée PG16 (« not unique »). Décision A 08:46Z : 402100 ENTRE au 34 (ligne 22 de FILE-34 @b5127d2310), 429970 SORT.
 - **LOT D** (e4012ae661) : wache1 ① levée (PG16, 44/44) @786534d272, sous condition « posée nulle part » (A vérifie le registre).
-- **SMART 420100 (CH3), 420200 (CH6)** : OUI avec remarques (FK sans ON DELETE, rôles en dur) @4eb605c484. Numéros CH4 420300 et CH12 420400 attribués par A.
+- **SMART** : 420100 CH3 @4a0fb8f2d2, 420200 CH6 @def1395055, 420300 CH4 @94f5cba526 : OUI ×3, remarques levées, 1 remarque CH4 (@9e8809049f ; bus …ivgz). Numéros CH4 420300 et CH12 420400 attribués par A.
 
 ## EN COURS
-- Relecture des nouvelles têtes SMART F2 (FK ON DELETE) : CH3 @4a0fb8f2d2, CH6 @cca2d30741, CH4 @5647ff7100 (bus …0aor).
+- En attente des hashes figés du 34 ; en attendant, RENDUS hors 34 (429950, 429941, 429960, 429940).
 
 ## À FAIRE ensuite
-1. SMART F2 têtes (ci-dessus), puis JA8 = 20261112420500 (bus …a104) dès qu'il est rendu.
+1. JA8 = 20261112420500 (bus …a104) dès qu'il est rendu.
 2. RENDUS à moi, hors 34 tant qu'A ne les met pas dedans : 429950 (…o4ji @d05b25ca90), 429941 (…dszz), 429960 (…atrr), 429940 (motif repris, …1bx6). Relire droits et AUS.
 3. Au FIGÉ du 34 (A.chef-train) : pose et relecture sur les hashes figés. Base de départ : p33a, puis la liste de FILE-34.txt.
-4. 429970 ou 402100 : selon la décision d'A.
 
 ## J'ATTENDS
-- A : décision 402100 × 429970 (envoyée 08:40Z) ; numéros T14, p046, kraftstoff_wochenarchiv, 429970 (transmis 08:40Z) ; contrôle de registre lot D.
+- A : contrôle de registre du lot D (104000–104200 posées nulle part ?).
+- Numéros : M2 se sert lui-même dans ses réserves et les inscrit dans NUMEROS.md (A 08:46Z) ; moi, je relis le numéro inscrit.
 - A.chef-train : hashes figés du 34 (FILE-34 envoyée 08:40Z, …odni).
 
 ## Pièges connus
