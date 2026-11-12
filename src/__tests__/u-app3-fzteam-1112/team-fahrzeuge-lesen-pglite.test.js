@@ -1,5 +1,5 @@
 // ============================================================================
-//  fzteam — RPC public.team_fahrzeuge_lesen() (migration 20261112431250, M2.u-app3-a).
+//  fzteam — RPC public.team_fahrzeuge_lesen() (migration 20261112431260, M2.u-app3-a ; ansicht.fzteam : 20261112431250).
 //  PROPRIÉTAIRE 12.11 14:18Z (DECISIONS.md:47) ; voie (b) de M2 14:36Z : le Teamleiter ne lit
 //  QUE les véhicules et permis des MA planifiés avec lui cette semaine ; aucun fuhrpark.* donné.
 //  ① AUS = rien (même pour le Teamleiter) ; ② EIN : son équipe, et elle seule ; ③ les autres
@@ -14,7 +14,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
-const NEU = "20261112431250_m2_fzteam_ansicht.sql";
+const NEU = "20261112431260_m2_fzteam_team_fahrzeuge_lesen.sql";   // la RPC ; 20261112431250 (ansicht.fzteam) reste jouée : sans elle, la garde refuse tout
 const OHNE = process.env.FZTEAM_OHNE === "1";
 const TL = "00000000-0000-4000-8000-0000f27e0001";
 const MA = "00000000-0000-4000-8000-0000f27e0002";
