@@ -18,6 +18,9 @@
 // sans doublons (les tables sans clé naturelle sont dédupliquées à la main).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+// Version de la SOURCE (registre supabase/functions/FUNKTION_VERSIONEN.json, banc m1-ba01-edge-version) : à monter à chaque changement de ce fichier.
+const FUNKTION_VERSION = "backfill v2 (2026-11-12.1, AUS-03)";
+
 // ---- s2:cors — LOT S2 (03.11.2026) : CORS nur für die Ursprünge der App.
 //  Vorher « * » : jede Seite im Netz durfte diese Funktion aus dem Browser
 //  eines angemeldeten Nutzers rufen und die Antwort lesen. Jetzt : Produktion

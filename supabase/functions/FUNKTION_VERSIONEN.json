@@ -1,0 +1,62 @@
+{
+ "_lire": "M1.ba-01 · 12.11 — Registre des versions des fonctions edge. Chaque entrée = une version déclarée (FUNKTION_VERSION dans index.ts) et l’empreinte sha256 du fichier SANS cette ligne (scripts/funktion-version-empreinte.mjs). Toute modification du fichier change l’empreinte : il faut alors monter FUNKTION_VERSION et ajouter UNE entrée ici (la dernière = la source actuelle). Le banc src/__tests__/m1-ba01-edge-version le vérifie. La première entrée de chaque fonction = la prod 33 @8ccb1e3112. Le déploiement est à A.",
+ "funktionen": {
+  "admin-accounts": [
+   {
+    "version": "admin-accounts v16 (2026-11-11.3, lot L)",
+    "sha256": "6362e1b868f75af143d48412a5cd1081a15b73042814089b56a70944496cf8ba",
+    "quelle": "prod 33 @8ccb1e3112"
+   },
+   {
+    "version": "admin-accounts v17 (2026-11-12.1, AUS-02..05)",
+    "sha256": "c8f1e0406c0aa3a9168d02cfed945374ea19bcc7986ddf784282919b9e205b34",
+    "quelle": "AUS-02 (+ revu), AUS-03, AUS-05 — m2/zero-aus-02-edge-1111 @9639cf7574"
+   }
+  ],
+  "notify": [
+   {
+    "version": "notify v12 (2026-11-11.2, lot L)",
+    "sha256": "4426b650685d1ff73e1072abde50d8b34b70a36ead7e6ece8cacb548f14a676a",
+    "quelle": "prod 33 @8ccb1e3112"
+   },
+   {
+    "version": "notify v13 (2026-11-12.1, AUS-04)",
+    "sha256": "3fcc6a9d38d898f94eb54f9156db763390964ff011888533ae5d0aed5adb2683",
+    "quelle": "AUS-04 — @9639cf7574"
+   }
+  ],
+  "backfill": [
+   {
+    "version": null,
+    "sha256": "c60bde9ea2fd0733b02430e5c449aa193207e909f5f9080d00c4750e9e230839",
+    "quelle": "prod 33 @8ccb1e3112"
+   },
+   {
+    "version": "backfill v2 (2026-11-12.1, AUS-03)",
+    "sha256": "dae3a4651e74362b05adad4af49502d517ee15eddba7ee0463e5da9adfca7bb6",
+    "quelle": "AUS-03 — @9639cf7574 ; première FUNKTION_VERSION de la fonction (v1 = prod 33, sans ligne)"
+   }
+  ],
+  "konfig": [
+   {
+    "version": "konfig 2026-11-11.4",
+    "sha256": "bfd6a9d778d26f593b097da19d8140e4da98b746183c6843b6cf1cd7ebb5fb9d",
+    "quelle": "prod 33 @8ccb1e3112"
+   }
+  ],
+  "push-dispatch": [
+   {
+    "version": "push-dispatch 2026-11-11.1",
+    "sha256": "ce2f6c8157ed0912f609470593de89af2f97f1c980718d44e345bd7d77b9caf8",
+    "quelle": "prod 33 @8ccb1e3112"
+   }
+  ],
+  "assistent-ki": [
+   {
+    "version": "assistent-ki 2026-11-11.1",
+    "sha256": "7a60e9d2d9855620ca321a24e983ba17459ff267876f04f6631bf352b7ac5e7d",
+    "quelle": "prod 33 @8ccb1e3112"
+   }
+  ]
+ }
+}
