@@ -1,0 +1,147 @@
+#!/usr/bin/env node
+// ============================================================
+//  12.11.2026 · M2.fautes-app (ordre de M2) — REMPLACER LES NOMS DE PERSONNES, sans en écrire un seul.
+//
+//  Règle du dépôt : aucun nom de personne. Les noms vivent en milliers d'endroits (docs, rapports,
+//  scripts, bancs, données de démo). Les changer à la main entrerait en conflit avec chaque wagon en vol :
+//  cet outil est DÉTERMINISTE et IDEMPOTENT, et chef-train le lance en DERNIER wagon, sur l'arbre final.
+//
+//  LA TABLE N'EST JAMAIS DANS LE DÉPÔT. Elle porte les vrais noms ; elle vit hors dépôt et son chemin est
+//  passé en argument. Ce fichier ne contient aucun nom, et sa sortie non plus : il compte par NUMÉRO
+//  d'entrée de la table, jamais par nom.
+//
+//  Table (JSON) : [{ "von": "<texte à remplacer>", "nach": "<rôle ou nom fictif>", "slug": true? }, …]
+//   · `von` est cherché en MOT ENTIER (lettres et chiffres Unicode voisins interdits), casse RESPECTÉE ;
+//   · un `von` de plusieurs mots trouve aussi les séparateurs « _ », « - », « . » et l'absence de
+//     séparateur ; `slug: true` ajoute la forme minuscule « prenom-nom » / « prenom_nom » / « prenom.nom »
+//     / « prenomnom » → la même forme de `nach` (les ids et ?mid= suivent les noms) ;
+//   · les entrées les plus LONGUES passent d'abord (le nom complet avant son prénom) ;
+//   · refus si un `nach` contient un `von` : l'outil serait non idempotent.
+//
+//  Ce qui n'est JAMAIS touché : supabase/migrations/** (une migration posée ne se réécrit pas), les
+//  fichiers binaires, ce fichier, et tout fichier hors des « --bereich » donnés.
+//
+//  Usage :
+//    node scripts/noms-ersetzen.mjs --tabelle <fichier hors dépôt> --pruefen  [--bereich docs/,scripts/,RAPPORT-*.md] [--wurzel .]
+//    node scripts/noms-ersetzen.mjs --tabelle <fichier hors dépôt> --anwenden [--bereich …]
+//  --pruefen n'écrit rien : il compte (par zone, par numéro d'entrée). --streng : code 1 s'il reste
+//  quelque chose (porte). Sortie JSON sur stdout.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+
+export const IMMER_AUSSER = [/^supabase\/migrations\//, /^scripts\/noms-ersetzen\.mjs$/];
+const BINAER = /\.(png|jpe?g|gif|webp|ico|pdf|zip|gz|woff2?|ttf|otf|eot|mp3|mp4|wav|webm|ogg|sqlite|db|wasm|bin)$/i;
+const RAND_VOR = "(?<![\\p{L}\\p{N}])";
+const RAND_NACH = "(?![\\p{L}\\p{N}])";
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Lit et vérifie la table. Lève avec un motif qui ne cite AUCUN nom. */
+export function tabelleLesen(datei) {
+  let roh;
+  try { roh = JSON.parse(fs.readFileSync(datei, "utf8")); } catch (e) { throw new Error("table illisible (" + (e && e.code || "JSON") + ")"); }
+  if (!Array.isArray(roh) || !roh.length) throw new Error("table vide ou pas une liste");
+  roh.forEach((e, i) => {
+    if (!e || typeof e.von !== "string" || typeof e.nach !== "string" || e.von.trim().length < 2) throw new Error(`entrée ${i + 1} : von/nach manquant`);
+    if (e.von === e.nach) throw new Error(`entrée ${i + 1} : von = nach`);
+  });
+  return roh.map((e, i) => ({ nr: i + 1, von: e.von, nach: e.nach, slug: e.slug === true }));
+}
+
+/** Les formes d'une entrée : [motif, remplacement]. */
+export function formen(e) {
+  const teile = e.von.split(/\s+/).filter(Boolean);
+  const ziel = e.nach.split(/\s+/).filter(Boolean);
+  const out = [];
+  if (teile.length === 1) {
+    out.push([e.von, e.nach]);
+  } else {
+    out.push([teile.join(" "), e.nach]);
+    for (const sep of ["_", "-", "."]) out.push([teile.join(sep), ziel.join(sep)]);
+    out.push([teile.join(""), ziel.join("")]);
+    if (e.slug) {
+      const k = teile.map((t) => t.toLowerCase()), z = ziel.map((t) => t.toLowerCase());
+      for (const sep of ["-", "_", ".", ""]) out.push([k.join(sep), z.join(sep)]);
+    }
+  }
+  return out;
+}
+
+/** Le plan : toutes les formes, les plus longues d'abord, chacune avec le numéro de son entrée. */
+export function plan(tabelle) {
+  const alle = [];
+  for (const e of tabelle) for (const [von, nach] of formen(e)) alle.push({ nr: e.nr, von, nach });
+  const seen = new Set();
+  const uniq = alle.filter((f) => (seen.has(f.von) ? false : (seen.add(f.von), true)));
+  uniq.sort((a, b) => b.von.length - a.von.length || a.nr - b.nr);
+  // idempotence : aucun remplacement ne doit redonner un texte cherché
+  for (const f of uniq) for (const g of uniq) {
+    if (new RegExp(RAND_VOR + esc(g.von) + RAND_NACH, "u").test(f.nach)) throw new Error(`entrée ${f.nr} : son remplacement contient le texte cherché de l'entrée ${g.nr} (non idempotent)`);
+  }
+  const re = new RegExp(RAND_VOR + "(" + uniq.map((f) => esc(f.von)).join("|") + ")" + RAND_NACH, "gu");
+  const map = new Map(uniq.map((f) => [f.von, f]));
+  return { re, map, formen: uniq.length };
+}
+
+/** Remplace dans un texte. Rend { text, je: Map(nr → n) }. */
+export function ersetzen(text, p) {
+  const je = new Map();
+  const out = text.replace(p.re, (m) => { const f = p.map.get(m); je.set(f.nr, (je.get(f.nr) || 0) + 1); return f.nach; });
+  return { text: out, je };
+}
+
+function bereichPasst(datei, bereiche) {
+  return bereiche.some((b) => {
+    if (b.includes("*")) return new RegExp("^" + b.split("*").map(esc).join("[^/]*") + "$").test(datei);
+    return b.endsWith("/") ? datei.startsWith(b) : datei === b;
+  });
+}
+
+export function dateien(wurzel, bereiche) {
+  const alle = execFileSync("git", ["ls-files", "-z"], { cwd: wurzel, encoding: "utf8", maxBuffer: 1 << 28 }).split("\0").filter(Boolean);
+  return alle.filter((f) => !BINAER.test(f) && !IMMER_AUSSER.some((r) => r.test(f)) && bereichPasst(f, bereiche));
+}
+
+const zoneVon = (f) => (f.includes("/") ? f.split("/")[0] + "/" : "(racine)");
+
+export function lauf({ wurzel = ".", tabelle, bereiche, schreiben = false }) {
+  const p = plan(tabelle);
+  const zonen = {}, je = {};
+  let total = 0, geaendert = 0, gelesen = 0;
+  for (const f of dateien(wurzel, bereiche)) {
+    const voll = path.join(wurzel, f);
+    let t;
+    try { t = fs.readFileSync(voll, "utf8"); } catch { continue; }
+    if (t.includes("\u0000")) continue;   // binaire non reconnu par l'extension
+    gelesen++;
+    const r = ersetzen(t, p);
+    if (!r.je.size) continue;
+    let n = 0; for (const [nr, k] of r.je) { je[nr] = (je[nr] || 0) + k; n += k; }
+    total += n; geaendert++;
+    const z = zoneVon(f); zonen[z] = zonen[z] || { dateien: 0, treffer: 0 }; zonen[z].dateien++; zonen[z].treffer += n;
+    if (schreiben) fs.writeFileSync(voll, r.text);
+  }
+  return { modus: schreiben ? "anwenden" : "pruefen", bereiche, gelesen, dateien: geaendert, treffer: total, formen: p.formen, zonen, jeEintrag: je };
+}
+
+function arg(name, def = null) { const i = process.argv.indexOf("--" + name); return i < 0 ? def : (process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : true); }
+
+if (import.meta.url === "file://" + path.resolve(process.argv[1] || "")) {
+  try {
+    const datei = arg("tabelle");
+    if (!datei || datei === true) throw new Error("--tabelle <fichier hors dépôt> manque");
+    const wurzel = path.resolve(arg("wurzel", "."));
+    const absTab = path.resolve(datei);
+    if (absTab.startsWith(wurzel + path.sep)) throw new Error("la table est DANS le dépôt : refusé (elle porte les vrais noms)");
+    const anwenden = !!arg("anwenden"), pruefen = !!arg("pruefen");
+    if (anwenden === pruefen) throw new Error("choisir --pruefen OU --anwenden");
+    const b = arg("bereich", "docs/,scripts/,RAPPORT-*.md");
+    const r = lauf({ wurzel, tabelle: tabelleLesen(absTab), bereiche: String(b).split(",").filter(Boolean), schreiben: anwenden });
+    process.stdout.write(JSON.stringify(r, null, 1) + "\n");
+    process.exit(arg("streng") && r.treffer > 0 ? 1 : 0);
+  } catch (e) {
+    process.stderr.write("noms-ersetzen : " + (e && e.message) + "\n");
+    process.exit(2);
+  }
+}

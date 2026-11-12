@@ -1,0 +1,87 @@
+// 12.11.2026 · M2.fautes-app — banc de scripts/noms-ersetzen.mjs (remplacer les noms de personnes, sans en écrire un).
+// Monde : un dépôt git temporaire, des noms INVENTÉS (aucune personne réelle), une table hors du dépôt.
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { lauf, tabelleLesen, plan, ersetzen } from "../../../scripts/noms-ersetzen.mjs";
+
+let wurzel, tabDatei;
+const schreib = (f, t) => { fs.mkdirSync(path.dirname(path.join(wurzel, f)), { recursive: true }); fs.writeFileSync(path.join(wurzel, f), t); };
+const lies = (f) => fs.readFileSync(path.join(wurzel, f), "utf8");
+const TAB = [
+  { von: "Quirin Erfundmann", nach: "Person Eins", slug: true },
+  { von: "Quirin", nach: "Person" },
+  { von: "Erfundmann", nach: "Eins" },
+  { von: "Ottilie", nach: "der Inhaber" },
+];
+
+beforeEach(() => {
+  wurzel = fs.mkdtempSync(path.join(os.tmpdir(), "noms-"));
+  const aussen = fs.mkdtempSync(path.join(os.tmpdir(), "noms-tab-"));
+  tabDatei = path.join(aussen, "tabelle.json");
+  fs.writeFileSync(tabDatei, JSON.stringify(TAB));
+  execFileSync("git", ["init", "-q"], { cwd: wurzel });
+  schreib("docs/a.md", "Quirin Erfundmann a dit. Puis Quirin seul, puis Erfundmann. Ottilie décide.\nid: quirin-erfundmann, Quirin_Erfundmann, QuirinErfundmann\n");
+  schreib("docs/b.md", "Quirinus et Erfundmannshof ne sont pas des noms visés. Mitottilie non plus.\n");
+  schreib("RAPPORT-x.md", "Ottilie 16.10\n");
+  schreib("supabase/migrations/20260101_x.sql", "-- Ottilie\n");
+  schreib("src/app.js", "// Ottilie\n");
+  schreib("scripts/bild.png", "Ottilie");
+  execFileSync("git", ["add", "-A"], { cwd: wurzel });
+});
+afterEach(() => { fs.rmSync(wurzel, { recursive: true, force: true }); fs.rmSync(path.dirname(tabDatei), { recursive: true, force: true }); });
+
+const BEREICH = ["docs/", "scripts/", "RAPPORT-*.md"];
+
+describe("noms-ersetzen", () => {
+  it("--pruefen compte sans rien écrire, par zone et par NUMÉRO d'entrée", () => {
+    const vorher = lies("docs/a.md");
+    const r = lauf({ wurzel, tabelle: tabelleLesen(tabDatei), bereiche: BEREICH });
+    expect(r.modus).toBe("pruefen");
+    expect(lies("docs/a.md")).toBe(vorher);
+    expect(r.treffer).toBe(8);
+    expect(r.zonen["docs/"]).toEqual({ dateien: 1, treffer: 7 });
+    expect(r.zonen["(racine)"]).toEqual({ dateien: 1, treffer: 1 });
+    expect(r.jeEintrag).toEqual({ 1: 4, 2: 1, 3: 1, 4: 2 });
+    expect(JSON.stringify(r)).not.toMatch(/Quirin|Erfundmann|Ottilie/);   // la sortie ne cite aucun nom
+  });
+  it("--anwenden remplace en mot entier, séparateurs et slug compris", () => {
+    lauf({ wurzel, tabelle: tabelleLesen(tabDatei), bereiche: BEREICH, schreiben: true });
+    expect(lies("docs/a.md")).toBe("Person Eins a dit. Puis Person seul, puis Eins. der Inhaber décide.\nid: person-eins, Person_Eins, PersonEins\n");
+    expect(lies("docs/b.md")).toBe("Quirinus et Erfundmannshof ne sont pas des noms visés. Mitottilie non plus.\n");
+    expect(lies("RAPPORT-x.md")).toBe("der Inhaber 16.10\n");
+  });
+  it("jamais : migrations, hors bereich, binaires", () => {
+    lauf({ wurzel, tabelle: tabelleLesen(tabDatei), bereiche: BEREICH, schreiben: true });
+    expect(lies("supabase/migrations/20260101_x.sql")).toBe("-- Ottilie\n");
+    expect(lies("src/app.js")).toBe("// Ottilie\n");
+    expect(lies("scripts/bild.png")).toBe("Ottilie");
+  });
+  it("idempotent : un second passage ne trouve plus rien et ne change rien", () => {
+    lauf({ wurzel, tabelle: tabelleLesen(tabDatei), bereiche: BEREICH, schreiben: true });
+    const nach1 = lies("docs/a.md");
+    const r2 = lauf({ wurzel, tabelle: tabelleLesen(tabDatei), bereiche: BEREICH, schreiben: true });
+    expect(r2.treffer).toBe(0);
+    expect(lies("docs/a.md")).toBe(nach1);
+  });
+  it("refuse une table non idempotente (le remplacement contient un texte cherché)", () => {
+    expect(() => plan([{ nr: 1, von: "Ottilie", nach: "Frau Ottilie", slug: false }])).toThrow(/non idempotent/);
+  });
+  it("refuse une table vide ou mal formée, sans citer de nom", () => {
+    const f = path.join(path.dirname(tabDatei), "leer.json");
+    fs.writeFileSync(f, "[]");
+    expect(() => tabelleLesen(f)).toThrow(/table vide/);
+    fs.writeFileSync(f, JSON.stringify([{ von: "Ottilie" }]));
+    expect(() => tabelleLesen(f)).toThrow(/entrée 1/);
+  });
+  it("le plus long d'abord : le nom complet n'est pas coupé par son prénom", () => {
+    const p = plan(tabelleLesen(tabDatei));
+    expect(ersetzen("Quirin Erfundmann", p).text).toBe("Person Eins");
+  });
+  it("l'outil lui-même ne contient aucun nom de la table", () => {
+    const quelle = fs.readFileSync(new URL("../../../scripts/noms-ersetzen.mjs", import.meta.url), "utf8");
+    for (const e of TAB) expect(quelle).not.toContain(e.von);
+  });
+});
