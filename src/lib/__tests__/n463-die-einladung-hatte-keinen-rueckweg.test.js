@@ -112,8 +112,8 @@ describe("n°463 · la limite d'envoi est un fait, pas une panne", () => {
   it("⑦  la porte sépare les trois causes au lieu de rendre 400 pour tout", () => {
     expect(TUER).toMatch(/grund: "versand_limit".*?\}, 429\)/s);
     expect(TUER).toMatch(/grund: "konto_besteht".*?\}, 409\)/s);
-    expect(TUER, "et le reste garde son 400, avec son mot brut")
-      .toMatch(/grund: "unbekannt", roh \}, 400\)/);
+    expect(TUER, "et le reste garde son 400 ; le mot brut va au journal du serveur, pas au client (T23 12.11)")
+      .toMatch(/grund: "unbekannt" \}, 400\)/); expect(TUER).toMatch(/console\.error\("admin-accounts: invite abgelehnt", status, roh\)/);
   });
 
   it("⑧  quand la porte a rédigé sa phrase, l'écran la garde", () => {

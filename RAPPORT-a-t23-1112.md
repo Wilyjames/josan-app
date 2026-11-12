@@ -33,3 +33,7 @@ Base : origin/coord/train-ecrans-5 @ed6b4c7ad0 (prod 33b). Compte : A.t23 pour A
 - `lot-l-sicherheit/l9-l15-rejeu-ordre-pglite.test.js:52` (ligne 51 dans la demande, décalée d'une ligne) : GREFFEN nomme 20261112402160, sur la ligne existante, commentaire T23 en fin de ligne.
 - Aucune assertion retirée, aucune ligne insérée.
 - Rejoué : t23 + ces 2 fichiers + lecteurs des migrations + g6-edge-drossel : 10 fichiers, 113/113 ; voisins (37 fichiers) : 554/554.
+
+## Suite (12.11 ~09:45Z) — n463 ⑦ réécrite sur place, déclarée (décision A.chef-lib)
+- src/lib/__tests__/n463-die-einladung-hatte-keinen-rueckweg.test.js l.115-116 remplacées sur place (179 lignes, inchangé) : le 400 « unbekannt » reste exigé, le mot brut est exigé au journal (console.error), plus dans la réponse.
+- Rejoué : n463 + t23 + d9 + l9-l15 + lecteurs de admin-accounts : 45 fichiers, 674/674.
