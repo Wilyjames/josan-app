@@ -1,3 +1,4 @@
+// RÉÉCRITURE DÉCLARÉE (M2.chef-preuves, 12.11.2026, ordre de M2 08:41Z) : renommé sans « .rouge » (un banc .rouge n'entre pas dans un train) ; contenu et nombre d'expect inchangés.
 // RÉÉCRITURE DÉCLARÉE (M2.chef-preuves, 12.11.2026, FEU de M2 07:29Z, ZÉRO ROUGE) : la décision du propriétaire
 //  est tombée (bus …a6t4) — le lien copié porte la marque `/?ort=<chemin>` (App.jsx:4961, = linkAdresse de
 //  src/lib/navigation/adresse.js), que la coque lit UNE fois au montage puis retire (App.jsx:4948, = ortAusAdresse).
