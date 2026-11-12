@@ -33,6 +33,11 @@ const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..
 let server, browser, basis;
 const fremd = [];
 
+// M3 (12.11, règle navigateur …8eg9) : la machine porte les vraies clés Supabase dans son environnement ;
+// ce serveur de dev ne doit JAMAIS les voir. Clés bidon avant createServer.
+for (const k of ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_URL"]) process.env[k] = "http://127.0.0.1:9";
+for (const k of ["VITE_SUPABASE_KEY_PRODUKTION", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_ANON_KEY"]) process.env[k] = "bidon";
+
 beforeAll(async () => {
   server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error",
     server: { port: 0, host: "127.0.0.1", hmr: false } });
@@ -71,6 +76,8 @@ const SONDE = () => {
 
 async function start() {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  // Tout WebSocket est coupé (realtime compris) et compté comme étranger s'il ne vise pas 127.0.0.1.
+  await ctx.routeWebSocket(/.*/, (ws) => { const u = new URL(ws.url()); if (u.hostname !== "127.0.0.1") fremd.push(u.href); ws.close(); });
   const page = await ctx.newPage();
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + "/?dev=dispo");
