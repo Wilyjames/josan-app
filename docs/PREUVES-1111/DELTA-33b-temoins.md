@@ -20,3 +20,8 @@ Prod : ed6b4c7ad0 (33b). Branche des bancs : m2/fix-temoins-p028-p057-1111 @e18a
 | PROUVÉES | ROUVERTES | pas dans ce train | non tranchables | ouvertes (dont PRÊTE-AUS) | décisions | total |
 |---|---|---|---|---|---|---|
 | 411 | 0 | 37 | 17 | 79 | 12 | 556 |
+
+## P028-1 tranché (M2 08:43Z) — 08:47Z
+- Ce n'est pas une faute : un ordre GEH_ZU ouvre l'écran voulu, l'écran est le compte rendu (AuftragKarte.jsx:80 n'écrit « Ausgeführt » que pour un lauf qui reste sur la carte).
+- Réécriture déclarée de la PRÉCONDITION seulement : « l'écran visé s'est ouvert » (pfad ≠ /assistent et = zielVon, plan ou stamm). 16 expect.
+- m2/fix-temoins-p028-p057-1111 @a1ccce1508 : p028 4/4, N = 0, code 0. P028-1 reste PROUVÉE ; compte inchangé 411/0/37/17/79/12 = 556.
