@@ -1,26 +1,29 @@
-# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 09:59Z)
+# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 10:06Z)
 
 Prod : coord/train-ecrans-5 @41e9dfc9f7
 
 ## Têtes poussées des branches m3/* (les plus récentes d'abord)
 | branche | tête | dernier push | devant/derrière prod | dernier commit |
 |---|---|---|---|---|
-| m3/perf-team-rendu-1112 | 4c4062e064 | 7 minutes ago | 1/0 | perf-team-rendu (W3) : au montage de Team, la remesure forcée (scrollLeft ×5 + resize) s |
-| m3/uebergabe-1112 | 8907f81d29 | 7 minutes ago | 18/3 | PASSATION : partie auto régénérée 09:52Z |
-| m3/css-balayage-1111 | 71fc3d0079 | 8 minutes ago | 63/438 | chef-css : point d'arrêt 09:53Z (W11 fermé, W12-var à admin) |
-| m3/css-chat-cls-1112 | 2dbb0093b2 | 9 minutes ago | 4/3 | w11-chat-sticky RENDU : les trois defauts du wagon sont tranches, AUCUN correctif pose |
-| m3/css-contraste-1112 | 24c171a1a8 | 9 minutes ago | 19/3 | css-contraste : RAPPORT — les deux cibles ajoutees (9 et 10) avec leurs ratios, la sonde |
-| m3/perf-mesure-1111 | 81a9199ac4 | 9 minutes ago | 78/138 | CONCEPTS vitesse 34 : W1 verlauf_seite ×2 (Wochenplan), W2 tâche longue Lohn, W3 resize  |
-| m3/css-glocke-1112 | fc6b3c64da | 21 minutes ago | 4/3 | W10-glocke : RAPPORT — wagon fini, rouge par retrait, 41 lecteurs, build 0 / 135 avoirs, |
-| m3/audit-admin-1111 | 34c1b21510 | 41 minutes ago | 26/138 | m3-audit-admin: remasquage final de ma.json et gf.json (fichiers commites d'autres branche |
-| m3/css-postfach-sombre-1112 | fee73911f7 | 55 minutes ago | 5/3 | css-postfach-sombre : lecteur statique (aucune couleur en ligne hors variable de theme, ch |
-| m3/has-invalidation-1111 | 4cb092d46b | 56 minutes ago | 19/2 | has-invalidation : useWurzelMarke sans useCallback (init paresseuse useState) — levée ( |
-| m3/css-navfaden-1112 | f14222bbc0 | 56 minutes ago | 8/3 | W8-navfaden : RAPPORT — section 12, reprise par audit-dispo |
-| m3/h-css-postfach-1112 | bb1434959b | 68 minutes ago | 3/3 | h-css-postfach : ecart au concept tranche par chef-css — le libelle « Postfach » bascu |
-| m3/t34-1112 | b29f0999cc | 75 minutes ago | 6/6 | T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine) |
-| m3/t45-1112 | d39ff0aa8f | 75 minutes ago | 5/6 | T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un |
-| m3/t33-1112 | 96f8797043 | 87 minutes ago | 4/3 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
-| m3/t46-1112 | a56d1a588f | 87 minutes ago | 4/3 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
+| m3/css-glocke-1112 | 0d9f75c8cd | 12 seconds ago | 8/3 | W10-glocke : RAPPORT — les deux defauts corriges, 8/8 vert, rouge par retrait des deux c |
+| m3/css-cibles-app-1111 | 91a6b69ed9 | 62 seconds ago | 234/0 | W7 : réécriture DÉCLARÉE du témoin du bureau selon la loi du pouce (Wortlaut 185) |
+| m3/css-var-1112 | daec238807 | 2 minutes ago | 1/3 | w12-var : 5 remplacements dans styles.js (21440 lignes inchangees), aucun ajout de variabl |
+| m3/audit-buero-1111 | 573ca2b0a1 | 5 minutes ago | 11/138 | audit buero : masquage final @62a25082af, resume identique au bit (1420 cases, 1418/1420,  |
+| m3/css-contraste-1112 | 89442b5b6e | 6 minutes ago | 20/3 | css-contraste : RAPPORT — la cause probable de f3 (opacite cumulee pendant un fondu, tro |
+| m3/uebergabe-1112 | ca95537b74 | 7 minutes ago | 19/3 | PASSATION : partie auto régénérée 09:59Z |
+| m3/perf-team-rendu-1112 | 4c4062e064 | 14 minutes ago | 1/0 | perf-team-rendu (W3) : au montage de Team, la remesure forcée (scrollLeft ×5 + resize) s |
+| m3/css-balayage-1111 | 71fc3d0079 | 15 minutes ago | 63/438 | chef-css : point d'arrêt 09:53Z (W11 fermé, W12-var à admin) |
+| m3/css-chat-cls-1112 | 2dbb0093b2 | 16 minutes ago | 4/3 | w11-chat-sticky RENDU : les trois defauts du wagon sont tranches, AUCUN correctif pose |
+| m3/perf-mesure-1111 | 81a9199ac4 | 16 minutes ago | 78/138 | CONCEPTS vitesse 34 : W1 verlauf_seite ×2 (Wochenplan), W2 tâche longue Lohn, W3 resize  |
+| m3/audit-admin-1111 | 34c1b21510 | 49 minutes ago | 26/138 | m3-audit-admin: remasquage final de ma.json et gf.json (fichiers commites d'autres branche |
+| m3/css-postfach-sombre-1112 | fee73911f7 | 62 minutes ago | 5/3 | css-postfach-sombre : lecteur statique (aucune couleur en ligne hors variable de theme, ch |
+| m3/has-invalidation-1111 | 4cb092d46b | 63 minutes ago | 19/2 | has-invalidation : useWurzelMarke sans useCallback (init paresseuse useState) — levée ( |
+| m3/css-navfaden-1112 | f14222bbc0 | 64 minutes ago | 8/3 | W8-navfaden : RAPPORT — section 12, reprise par audit-dispo |
+| m3/h-css-postfach-1112 | bb1434959b | 75 minutes ago | 3/3 | h-css-postfach : ecart au concept tranche par chef-css — le libelle « Postfach » bascu |
+| m3/t34-1112 | b29f0999cc | 82 minutes ago | 6/6 | T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine) |
+| m3/t45-1112 | d39ff0aa8f | 82 minutes ago | 5/6 | T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un |
+| m3/t33-1112 | 96f8797043 | 2 hours ago | 4/3 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
+| m3/t46-1112 | a56d1a588f | 2 hours ago | 4/3 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
 | m3/audit-dispo-1111 | 19917a1a6e | 2 hours ago | 19/138 | audit-dispo : correction — rm -rf dist passe finalement, et dist revient en cours de ses |
 | m3/audit-ma-1111 | a608311bd3 | 2 hours ago | 14/138 | m3-audit-ma : masquage refondu @2bdbb4f645 rejoue sans navigateur — porte-deux-regimes 1 |
 | m3/t27-1112 | 80b2064f98 | 2 hours ago | 7/3 | T27 : POINT D'ARRET — tete a jour, fichiers pris |
@@ -28,12 +31,10 @@ Prod : coord/train-ecrans-5 @41e9dfc9f7
 | m3/css-fuhrpark-kw-1111 | cb223dcf32 | 2 hours ago | 7/3 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-fuhrpark-kw-1111 |
 | m3/css-styles-1111 | 93824e8d42 | 2 hours ago | 6/3 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-styles-1111 |
 | m3/css-cibles-2-1111 | f112ce1c71 | 2 hours ago | 12/3 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-cibles-2-1111 |
-| m3/css-cibles-app-1111 | 4a63be3cf8 | 2 hours ago | 6/3 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-cibles-app-1111 |
 | m3/css-divers-2-1111 | 67003bf473 | 2 hours ago | 5/3 | Merge 33b @ed6b4c7ad0 (base du 34) dans m3/css-divers-2-1111 |
 | m3/t35-1112 | 4afafe2a99 | 2 hours ago | 4/3 | merge 33b prod @ed6b4c7ad0 |
 | m3/t39-1112 | ec55cdbe01 | 2 hours ago | 4/3 | merge 33b prod @ed6b4c7ad0 |
 | m3/t28-1112 | aaec781365 | 2 hours ago | 11/3 | WIP T28 : prod 33b fusionnée, POINT D'ARRÊT à jour |
-| m3/audit-buero-1111 | b36a8e4af1 | 2 hours ago | 10/138 | m3-audit-buero : cible<44 comptee en quatre seuils (outil ff64088383), sans remesure |
 | m3/sondes-garde-1111 | 64ef023690 | 2 hours ago | 40/3 | Merge commit 'ed6b4c7ad0' into m3/sondes-garde-1111 |
 | m3/perf-double-1111 | d0b2722f29 | 2 hours ago | 10/3 | Merge commit 'ed6b4c7ad0' into m3/perf-double-1111 |
 | m3/perf-rendu-1111 | 581592e6cd | 2 hours ago | 9/3 | Merge commit 'ed6b4c7ad0' into m3/perf-rendu-1111 |
@@ -50,6 +51,202 @@ Prod : coord/train-ecrans-5 @41e9dfc9f7
 | m3/css-divers-1111 | 9e431060ac | 11 hours ago | 0/388 | css-divers W4 G3 · mesuré : ⓘ 3,05 → 6,99 (sombre), catalogue 2,58 → 4,51 (clair)  |
 
 ## POINT D'ARRÊT de chaque branche (extrait de RAPPORT-*.md à sa tête)
+
+### m3/css-glocke-1112 — RAPPORT-m3-css-glocke-1112.md
+## POINT D'ARRÊT (12.11, 10:0xZ) — LES DEUX DÉFAUTS SONT CORRIGÉS
+
+**Branche** `m3/css-glocke-1112`, base `@ed6b4c7ad0`, arbre gardé `@6dfaaf9adb`.
+
+### Défaut n° 1 — contraste de « Bestätigen » en sombre (le wagon)
+
+Une règle, dans une feuille scopée, **aucune ligne de `styles.js`** :
+
+```css
+[data-theme="dark"] .nc-akt-bestaetigen.prim { background: var(--hd-verlauf-prim); }
+```
+
+**1,08:1 → 7,3:1**. Rouge prouvé par retrait : la règle ôtée, `cible construite · dunkel` tombe,
+et elle seule.
+
+### Défaut n° 2 — l'estompage d'une notification traitée (sous le jeton du chef)
+
+`src/styles.js:6737`, **un seul remplacement, zéro insertion**, dans un commit à part
+(`2496d6e2ab`) : avant `.nc-item.erledigt{opacity:.55}` · après `.nc-item.erledigt{opacity:.85}`.
+`wc -l` reste **21440**, `git diff --numstat` donne **1 / 1**.
+
+L'état reste un état : **0,85**, donc visiblement estompé — et le banc le vérifie à chaque largeur
+(`toBeLessThan(0.95)`), pour qu'on ne puisse pas « corriger » le contraste en effaçant
+l'information.
+
+Le banc mesure maintenant aussi les **textes non-boutons** de l'item (`.nc-t`, `.nc-x`), comme le
+chef l'a demandé — et il avait raison : **ils étaient pires que le bouton**. Rouge par retrait
+(retour à `.55`) : `nc-t` 3,53:1, `nc-x` 2,50:1, `nc-x` en sombre 3,24–3,37:1, plus le bouton à
+2,54:1. Remis à `.85` : **8 essais verts sur 8**, en clair comme en sombre.
+
+### Trois défauts de MON banc trouvés dans cette passe, avant d'accuser la feuille
+
+6. **Le fond pris derrière le groupe était composé une seconde fois.** Ce qui est peint *dans* un
+   groupe d'opacité se compose ; ce qui est *derrière* est déjà ce que l'œil voit. Composer les
+   deux rapprochait artificiellement le fond du texte.
+7. **Un fond pris *dans* le groupe était sauté** (son alpha était multipliée par l'opacité cumulée,
+   donc jugée insuffisante) — l'erreur inverse, qui surestime le contraste. Le banc modélise
+   maintenant le groupe exactement : dedans à pleine alpha, derrière tel quel.
+8. **L'alpha des arrêts de dégradé était jetée, et `transparent` se lit `rgb(0,0,0)` — du noir.**
+   Le voile décoratif de `.app-bg`
+   (`radial-gradient(…, rgba(194,154,75,.09), transparent 60%)`) passait donc pour un fond noir, et
+   un titre parfaitement lisible ressortait à **1,11:1**. Ce qui m'a mis sur la piste : le ratio
+   **empirait quand l'opacité du groupe montait** — physiquement impossible. Les arrêts sont
+   désormais aplatis sur le fond opaque de leur propre élément, et un dégradé entièrement
+   translucide ne compte plus comme un fond du tout.
+
+S'y ajoute une correction de portée : les cibles sont cherchées **dans le panneau**, jamais dans
+tout le document (avertissement du chef). Le même composant est réemployé ailleurs dans l'écran ;
+ce qui porte les mêmes marques hors du panneau est **compté et dit**, jamais jugé ici.
+Et la table ne sort plus « 0:1 » pour une cible **non jugée** parce qu'elle est hors fenêtre.
+
+### Le trafic sortant, dit en entier
+
+Tous les lancements du banc : **`tentatives sortantes : 0`**.
+
+Le rejeu des lecteurs de `.nc-item`/`erledigt` a donné **31**, et je ne l'enterre pas : ce sont
+`www.google.com`, `update.googleapis.com`, `accounts.google.com` — du trafic de service de
+Chromium, **toutes refusées par le piège**, aucun hôte applicatif, aucun hôte Supabase. Attribué
+et non supposé : les **deux** lecteurs qui lancent un navigateur **sans porter `-browser` dans leur
+nom** (le piège signalé par le chef) en produisent **32 à eux seuls** —
+
+### m3/css-cibles-app-1111 — RAPPORT-m3-css-cibles-app-1111.md
+## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
+
+- Fait : W7 fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @be39682bd9).
+- Bancs du wagon + LECTEURS (43) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 943 passed (943), code 0. Build (adresses factices) code 0, dist/assets 135.
+- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
+- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
+- Rouges : aucun.
+
+## POINT D'ARRÊT
+Wagon fini et rendu à M3.chef-css. Plus rien à faire sauf INFO « TRAIN n en prod » (merge) ou VERDICT.
+
+### m3/css-var-1112 — RAPPORT-m3-css-var-1112.md
+## 4. POINT D'ARRÊT (12.11, ~10:15Z)
+
+* **Fait** : les 5 remplacements posés dans `styles.js` (21 440 lignes, inchangé) ; les 4 noms
+  relevés et vérifiés non définis ; l'appartenance des lignes Smart tranchée (§6) ; banc écrit.
+* **Mesuré** : valeur calculée avant/après dans les deux thèmes, jetons lus par contexte
+  (`:root`, `body`, `.app-bg`, `.maapp`, `.macontent`) — **tentatives sortantes : 0**.
+* **En cours** : reprise des 27 lecteurs après le changement de jeton ; reprise du banc avec la
+  cible « dans ses vrais ancêtres » (§5).
+* **Reste** : le lecteur qui lance un navigateur SANS le dire dans son nom (§7), le build, le RENDU.
+* **Non touché** : `src/modules/smart/verbunden.css.txt`, `src/styles/maPremium.js`, `src/styles/**`,
+  `App.jsx`, `roles.js`, `src/lib/**`.
+
+### m3/audit-buero-1111 — RAPPORT-m3-audit-buero-1111.md
+## 6. POINT D'ARRÊT (à jour pour la passation à M2, 12.11 07:55Z)
+
+**Audit terminé et VALIDÉ par M3.chef-css** (vérification de son côté : base `0092e9a204`, 71 vues × 10 largeurs × 2 thèmes = 1418/1420, 0 manquante, 2 erreurs nommées, portes JSON et texte code 0). Rien n'est en cours, rien ne tourne, aucune commande à relancer.
+
+### Fait — les commits de la branche `m3/audit-buero-1111`
+
+| tête | ce qu'elle porte |
+|---|---|
+| `1f02569b85` | **tête courante et seule valable** : passe finale, outils @`f6df498425`, 26 écrans + 36 onglets + 9 modales |
+| `20aa46aae3` | première mesure sous vitest (outils @`4d5f9573af`) — remplacée : sa sonde datait d'avant le correctif des onglets à deux niveaux |
+| `d06a20d60b` et avant (`0f91564ff6`, `3f07d7b023`, `444b9a0e93`) | **mesures nulles** : abri qui forçait `VITE_UMGEBUNG=staging` (bandeau peint) et lancement par `node`, interdit par A …1mqz. À ne pas réutiliser. Les trois premières portent en plus 4 noms de collègues en clair dans `buero.json` (remonté à A …nbq8 ; rien n'est réécrit ici). |
+
+### Chiffres de la tête courante
+
+1418/1420 cases, 0 manquante, 2 en erreur. 7526 défauts en 191 groupes : `cible<44` 5578 (dont 5050 souris) · `var-non-definie` 1128 · `contraste` 444 · `texte-deborde` 316 · `sombre-casse` 60 · `hscroll` 0 · `chevauchement` 0 · `sticky-transparent` 0 · `cls` 0.
+
+### Bancs
+
+Aucun banc joué : ce poste est une **mesure seule**, il ne touche aucune source et ne porte aucun wagon. Les seuls codes à citer sont ceux des passages d'instrument, tous verts : `Tests 1 passed` et « tentatives sortantes : 0 » aux six passages (écrans + onglets ×2, découverte des modales, mesure des modales, 3 photos), avec à chaque fois `GARDE-OK (6dfaaf9adb ancêtre de 0092e9a204)`, « clés bidon vérifiées », « monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau », « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) ».
+
+### Messages de bus
+
+| id | sens | état |
+|---|---|---|
+| `20261112T063704Z-M3_audit-buero-M3_chef-css-4pov` | moi → chef, état | traité |
+| `20261112T070856Z-M3_audit-buero-M3_chef-css-4os7` | moi → chef, RENDU (mesure ensuite déclarée nulle) | remplacé par …dzru |
+| `20261112T073014Z-M3_audit-buero-M3_chef-css-dzru` | moi → chef, RENDU sous vitest | **validé**, avec les chiffres de `1f02569b85` |
+| `20261112T065715Z-M3-M3_audit-buero-b1ck` | M3 → moi, synchro générale | lu |
+| `20261112T075155Z-M3-M3_audit-buero-743r` | M3 → moi, préparation de passation | **traité par ce point d'arrêt** |
+
+Aucune FAUTE ni DEMANDE ouverte de ma part chez A. Ce qui est chez A et ne m'appartient pas : les SHA nominatifs (…nbq8), le constat `bueroEcrans.js:30` porté par le chef, et le resserrage de `masquer.mjs` confié à M3.audit-admin.
+
+### Prochaine étape
+
+**Aucune de mon fait : j'attends une ligne de travail** (le chef a écrit qu'il m'en donnerait une après son RENDU de couverture ; rien n'est arrivé). Si la reprise veut quelque chose de ce poste, les deux gestes possibles, sans navigateur, sont :
+
+1. **Régénérer le JSON avec un `masquer.mjs` resserré** (le sur-masquage est confirmé : `Mitarbeiter` → `Mit[masqué]` 48 fois, `Unterweisungen` 132 fois, le nom du produit 54 fois) :
+   `node scripts/m3-css/audit-json.mjs --racine <arbre gardé> buero docs/audit-css-1111/buero.json <scratch>/buero3.jsonl <scratch>/buero-modales.jsonl`, puis `masquer.mjs`, `porte.mjs`, `porte.mjs --texte` sur le RAPPORT et le RÉSUMÉ. Deux minutes, aucun navigateur.
+2. **Remonter l'arbre d'audit** s'il a disparu avec le conteneur : `bash scripts/m3-css/audit-base.sh <dossier>` (il prouve `GARDE-OK` ou s'arrête), puis `ln -s <clone>/node_modules node_modules` et les outils de `origin/m3/css-balayage-1111` dans `scripts/m3-css/`. Une mesure complète coûte 428 s, **sous vitest seulement**.
+
+### État de la machine
+
+Rien ne tourne (`ps` vide). `dist/` supprimé — **attention à la reprise** : le hook de démarrage de session lance `npm run build` quand `dist/` est absent et le recrée ; il faut le resupprimer après chaque reprise de session, pas seulement après chaque passe.
+
+Les mesures brutes vivent dans le scratchpad de CETTE session (`buero3.jsonl` écrans + onglets, `buero-modales.jsonl`, et les `*.preuve.txt`) : elles ne survivent pas au conteneur. Tout ce qui compte est dans les trois fichiers livrés sur la branche.
+
+### m3/css-contraste-1112 — RAPPORT-m3-css-contraste-1112.md
+## POINT D'ARRÊT (lot terminé, banc vert)
+
+1. **Banc VERT sur les 8 familles.** 4 largeurs × 2 thèmes par famille.
+2. **Trois familles corrigées dans la feuille** (`styles.js`, remplacements
+   seulement, 21440 lignes inchangées, un commit par famille avec fichier:ligne) :
+   2, 4, 7 — cinq remplacements en tout.
+3. **Deux familles corrigées en composant** : 5 (trois porteurs) et 6 (trois
+   porteurs). `App.jsx`, `src/lib/roles.js`, `src/lib/tutorial/**` : non touchés.
+4. **Une famille écartée** : la 3 est un **faux positif** de l'audit, mesuré tel.
+5. **Une famille ajoutée** hors liste : la 8 (`.lnwb`), trouvée par ressemblance
+   avec la 7 — corrigée, **mais non mesurée**, et dit comme tel.
+6. **Une erreur de ma part, corrigée** : voir « Ce que j'ai annoncé à tort ».
+
+---
+
+## Ce que j'ai annoncé à tort, et ce qui reste vrai
+
+J'ai écrit à chef-css que **les familles 3 et 7** étaient des faux positifs de
+l'audit, et j'en avais tiré une conclusion large : « la sonde d'audit résout mal
+le fond, une partie des 444 cas de contraste est à re-mesurer ».
+
+**Pour la famille 7, c'était faux, et la faute était chez moi.** Mon banc
+cherchait l'onglet « Postfach » parmi *tous* les boutons du document et attrapait
+une entrée du **menu latéral** dont le libellé contient ce mot. Il ne changeait
+donc jamais d'onglet, et mesurait l'onglet par défaut. Recherche restreinte au
+contenu : la famille 7 sort à **1,1:1**, exactement le chiffre de l'audit. Les
+familles 4 et 6, que j'avais classées « cible non atteinte », étaient le même
+défaut de navigation.
+
+**Ce qui reste vrai, et seulement cela** : la famille 3 est bien un faux positif.
+24 nœuds vus, aucun onglet à changer, mesure **5,56:1** en clair et **6,74:1** en
+sombre là où l'audit annonce 2,76 et 3,7. Le couple de couleurs cité est le bon ;
+c'est le ratio qui ne suit pas.
+
+**La cause probable, trouvée par chef-css dans la sonde** (`scripts/m3-css/messen.js`,
+l. 182-209) : le ratio est calculé avec l'**opacité cumulée des ancêtres**, tandis
+que le relevé imprime la couleur brute. Un élément mesuré **pendant un fondu
+d'entrée** sort donc trop bas, avec un couple de couleurs qui a l'air juste. Mon
+banc mesure au repos, ce qui explique l'écart. C'est une cause probable, établie
+sur ce seul cas : je ne la généralise pas.
+
+**Et une explication qu'il faut écarter**, parce que je l'ai avancée et qu'elle
+est fausse : « le fond est lu en remontant les parents du DOM au lieu de la pile
+peinte ». Elle avait été construite pour expliquer la famille 7 — or la famille 7
+n'était pas un faux positif, c'était ma navigation. **Aucun cas réel ne la
+soutient**, et chef-css l'a retirée. Je note ici, pour être exact, que je lui
+avais annoncé avoir déjà inscrit cette explication dans ce RAPPORT : c'était faux,
+elle n'y était jamais entrée.
+
+**Ce qui tombe** : la conclusion générale. Elle venait de la famille 7, donc de
+mon erreur, pas de l'audit.
+
+---
+
+## Les huit familles, mesurées
+
+| n | famille | nœuds | avant | après | verdict |
+|---|---|---|---|---|---|
+| 1 | marque LN/RE | 48 | 2,50 / 2,71:1 | au-dessus du seuil | corrigée (lot `postfach-sombre`, fondu ici) |
+| 2 | date d'un élément kf | 56 | **2,64:1** | au-dessus du seuil | `styles.js:2804`, 1 remplacement |
 
 ### m3/perf-team-rendu-1112 — RAPPORT-m3-perf-team-rendu-1112.md
 ## POINT D'ARRÊT
@@ -179,67 +376,6 @@ donc pas comme la cause. (Elle reste à signaler pour elle-même, hors de ce wag
 > cherchées dans `src/styles/` seulement, elles sont dans `src/lib/komm12-ma-premium.css:110-111`.
 > (2) « y déborde » n'a pas été mesuré quand je l'ai écrit, et c'est **faux** : mesure faite, l'image
 
-### m3/css-contraste-1112 — RAPPORT-m3-css-contraste-1112.md
-## POINT D'ARRÊT (lot terminé, banc vert)
-
-1. **Banc VERT sur les 8 familles.** 4 largeurs × 2 thèmes par famille.
-2. **Trois familles corrigées dans la feuille** (`styles.js`, remplacements
-   seulement, 21440 lignes inchangées, un commit par famille avec fichier:ligne) :
-   2, 4, 7 — cinq remplacements en tout.
-3. **Deux familles corrigées en composant** : 5 (trois porteurs) et 6 (trois
-   porteurs). `App.jsx`, `src/lib/roles.js`, `src/lib/tutorial/**` : non touchés.
-4. **Une famille écartée** : la 3 est un **faux positif** de l'audit, mesuré tel.
-5. **Une famille ajoutée** hors liste : la 8 (`.lnwb`), trouvée par ressemblance
-   avec la 7 — corrigée, **mais non mesurée**, et dit comme tel.
-6. **Une erreur de ma part, corrigée** : voir « Ce que j'ai annoncé à tort ».
-
----
-
-## Ce que j'ai annoncé à tort, et ce qui reste vrai
-
-J'ai écrit à chef-css que **les familles 3 et 7** étaient des faux positifs de
-l'audit, et j'en avais tiré une conclusion large : « la sonde d'audit résout mal
-le fond, une partie des 444 cas de contraste est à re-mesurer ».
-
-**Pour la famille 7, c'était faux, et la faute était chez moi.** Mon banc
-cherchait l'onglet « Postfach » parmi *tous* les boutons du document et attrapait
-une entrée du **menu latéral** dont le libellé contient ce mot. Il ne changeait
-donc jamais d'onglet, et mesurait l'onglet par défaut. Recherche restreinte au
-contenu : la famille 7 sort à **1,1:1**, exactement le chiffre de l'audit. Les
-familles 4 et 6, que j'avais classées « cible non atteinte », étaient le même
-défaut de navigation.
-
-**Ce qui reste vrai, et seulement cela** : la famille 3 est bien un faux positif.
-24 nœuds vus, aucun onglet à changer, mesure **5,56:1** en clair et **6,74:1** en
-sombre là où l'audit annonce 2,76 et 3,7. Le couple de couleurs cité est le bon ;
-c'est l'arithmétique qui ne suit pas.
-
-**Ce qui tombe** : la conclusion générale. Elle venait de la famille 7, donc de
-mon erreur, pas de l'audit.
-
----
-
-## Les huit familles, mesurées
-
-| n | famille | nœuds | avant | après | verdict |
-|---|---|---|---|---|---|
-| 1 | marque LN/RE | 48 | 2,50 / 2,71:1 | au-dessus du seuil | corrigée (lot `postfach-sombre`, fondu ici) |
-| 2 | date d'un élément kf | 56 | **2,64:1** | au-dessus du seuil | `styles.js:2804`, 1 remplacement |
-| 3 | pastille « offen » | 24 | 5,56 / 6,74:1 | inchangée | **faux positif** — noté, pas corrigé |
-| 4 | tiret « vide » de présence | 232 | **2,64:1** | au-dessus du seuil | `styles.js:8480` et `8493`, 2 remplacements |
-| 5 | chiffre de tuile | 56 | **2,36** puis **2,29:1** | au-dessus du seuil | 3 composants |
-| 6 | pastille d'icône de modale | 8 | **2,36:1** sur le « ? » | au-dessus du seuil | 3 composants ; les émojis étaient des faux positifs |
-| 7 | chiffres du postfach LN | 88 | **1,1:1** | au-dessus du seuil | `styles.js:11677`, 1 remplacement |
-| 8 | préparation LNW | **0** | — | — | corrigée **sans mesure** — voir plus bas |
-
-### Famille 5 — un quatrième porteur que ce lot ne touche pas
-
-Les trois porteurs corrigés sont `KpiKachel.jsx`, `RechnungAbgleich.jsx` et
-`LeitstandBericht.jsx` : tous posaient la teinte du chiffre **en ligne** depuis la
-palette claire. La feuille de la refonte dit pourtant déjà
-`.kpi .kv{color:var(--tinte)}` — c'est le style en ligne qui l'empêchait de
-s'appliquer. La teinte n'est pas perdue : elle reste sur la barre `.ka`, à côté.
-
 ### m3/perf-mesure-1111 — RAPPORT-m3-perf-mesure-1111.md
 ## POINT D'ARRÊT
 5 wagons rendus à A. Fenêtres archivées : perf-team, perf-stamm, perf-rendu, perf-double. Ouverte en attente : M3.perf-plan (VERDICT FAUTES + BA-07).
@@ -301,68 +437,6 @@ Prod = la 33a @bcf6e6d236 (garde @6dfaaf9adb dedans). Train 34 en montage : A.ch
 Brief des fenêtres T : docs/m3-perf-mesure-1111/outils/bloc-fenetres-T.md, plus le concept.
 
 ### Intérim (après les lignes T)
-
-### m3/css-glocke-1112 — RAPPORT-m3-css-glocke-1112.md
-## POINT D'ARRÊT (12.11, 09:38Z) — WAGON FINI, et un défaut OUVERT qui ne m'appartient pas
-
-**Branche** `m3/css-glocke-1112`, partie de `@ed6b4c7ad0`, arbre gardé `@6dfaaf9adb`.
-
-**Le wagon est fait.** Une règle, dans une feuille scopée, aucune ligne de `styles.js` :
-
-```css
-[data-theme="dark"] .nc-akt-bestaetigen.prim { background: var(--hd-verlauf-prim); }
-```
-
-`bestaetigen.prim` en sombre : **1,08:1 → 7,3:1**, c'est-à-dire exactement la valeur du clair,
-puisque `--hd-verlauf-prim` n'est défini qu'une fois (`styles.js:81`) et jamais redéfini en sombre.
-Spécificité 0,3,0 contre les 0,2,0 de `styles.js:2577` : elle gagne **sans `!important`**.
-
-**Rouge prouvé par retrait, pas raconté.** Règle retirée → `cible construite · dunkel` tombe, et
-elle seule (`1,08:1 (rgb(34,26,8) sur rgb(27,34,45))`, 09:34–09:35Z, `tentatives sortantes : 0`).
-Règle remise → **7 essais verts sur 8** (09:33–09:34Z, `tentatives sortantes : 0`). Le 8ᵉ est le
-rouge assumé décrit plus bas.
-
-**Un essai reste ROUGE, exprès, et son nom le dit** :
-`hors périmètre du wagon — aucun bouton ACTIF estompé sous le seuil (styles.js:6737, en attente du jeton)`.
-Je n'ai pas voulu d'un vert obtenu en détournant le regard : le défaut n° 2 (section 5) est réel,
-il n'est pas corrigeable depuis une feuille scopée, et sa correction est une ligne de `styles.js`.
-Le tri entre les deux listes est **mécanique** — estompé par un ancêtre, ou pas — et l'essai dédié
-compare l'ensemble et l'affiche en entier, donc un défaut d'opacité **nouveau** ne peut pas se
-cacher derrière celui-là.
-
-**Ce qui a tourné, et ce que ça a donné**
-
-| vérification | comment | résultat |
-| --- | --- | --- |
-| banc navigateur, correctif en place | vitest, liste d'un seul fichier, `lanceur-sur.sh`, `rm -rf dist` + `test ! -e dist` dans la même commande | 7 verts / 8, `tentatives sortantes : 0` |
-| banc navigateur, correctif retiré | idem | `cible construite · dunkel` rouge, et elle seule |
-| lecteurs non-navigateur | **liste explicite de 41 fichiers**, jamais un filtre par sous-chaîne, chacun vérifié présent et non-`*-browser` | **41/41, 714 essais**, `tentatives sortantes : 0` |
-| `npm run build` | — | **code 0**, **135 avoirs nus** (le compte de référence), 123 chunks JS |
-| aucun chunk de plus | vérifié **en lisant le bundle**, pas seulement en comptant | la règle et le marqueur sont dans `dist/assets/App-*.css`, l'avoir qui existait déjà |
-| eslint | sur les fichiers touchés | **0 erreur** (le `.css` est « ignoré, aucune configuration » — eslint ne lit pas le CSS ici ; dit, pas masqué) |
-
-**Un piège de `git push`, pour qui reprendra.** La branche locale s'appelle `m3-glocke-local` et la
-distante `m3/css-glocke-1112` : un `git push` nu **échoue en silence** (git se plaint du nom qui ne
-correspond pas et ne pousse rien). Il faut la forme explicite :
-`git push origin m3-glocke-local:m3/css-glocke-1112`. Je m'y suis laissé prendre une fois.
-
-**Ce qui reste, et ce n'est pas à moi de le prendre** : le défaut n° 2, en attente du jeton `styles.js`.
-
-## 1. Le défaut de TAILLE n'est pas reproduit sur cette base
-
-`gf.json` relevait 22 px. Mesuré sur `@ed6b4c7ad0`, boîte **brute**, aucune zone `::after` n'intervenant :
-
-| | ≤ 1180 px (doigt) | 1280 et 1920 px |
-|---|---|---|
-| `glocke.aktion-nav` / `-snooze` / `-snooze-24` | **44 px** | **26,1 px** |
-
-26,1 px est au-dessus du plancher souris de 24 px (WCAG 2.5.8) ; 44 px est la cible du doigt. **Aucun défaut
-de taille.** Et ce n'est pas un correctif intervenu depuis : `git log -L 2542,2542:src/styles.js` montre que
-`.nc-akt` n'a pas bougé depuis l'audit — `padding:6px 11px`, `font-size:var(--fs-xs)`, `line-height:1.1`,
-ce qui donne exactement les 26,1 px mesurés.
-
-**Non reproduit sur `ed6b4c7ad0` : 26,1 px mesurés, `.nc-akt` inchangée depuis l'audit (`git log -L`) ;
-cause de l'écart inconnue.** La sonde de gf n'est plus disponible pour trancher ; le chef a demandé de ne
 
 ### m3/audit-admin-1111 — RAPPORT-m3-audit-admin-1111.md
 ## 7. POINT D'ARRÊT (à jour — passation M2)
@@ -929,18 +1003,6 @@ Wagon fini, poussé, RENDU envoyé à M3.chef-css. Rien en cours.
 Wagon complet, poussé, toutes les preuves rejouées sur la tête finale. Rien en cours, rien en attente.
 À chaque INFO « TRAIN n en prod » : `git merge` de la nouvelle tête (jamais rebase), puis rejouer `npm run build` + `ls dist/assets | wc -l` + les 3 bancs.
 
-### m3/css-cibles-app-1111 — RAPPORT-m3-css-cibles-app-1111.md
-## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
-
-- Fait : W7 fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @be39682bd9).
-- Bancs du wagon + LECTEURS (43) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 943 passed (943), code 0. Build (adresses factices) code 0, dist/assets 135.
-- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
-- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
-- Rouges : aucun.
-
-## POINT D'ARRÊT
-Wagon fini et rendu à M3.chef-css. Plus rien à faire sauf INFO « TRAIN n en prod » (merge) ou VERDICT.
-
 ### m3/css-divers-2-1111 — RAPPORT-m3-css-divers-2-1111.md
 ## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
 
@@ -979,53 +1041,6 @@ Rendu. Suite possible : Unterkunft, Fuhrpark, Verwaltung, QM (concept §7, un lo
 - **FAUTES / DEMANDES ouvertes** : PREUVE T28-1 → A.chef-lib (20261112T074347Z-M3_t28-A_chef-lib-tohs ; M3.chef-perf d'accord) ; FAUTE T28-2 → A (20261112T074837Z-M3_t28-A-yl70 ; reste à juger si l'import ajouté sur la ligne 35 vaut un remplacement) ; RENDU → M3.chef-perf (20261112T075815Z-M3_t28-M3_chef-perf-qppc).
 - **Fichiers pris** : FehlerZustand.jsx et son banc ; les 26 composants de la table « Fait » ; docs/m3-t28-1112/.
 - **Inventaire des 41** : en tête du RAPPORT (38 modules + MaHeute + App.jsx + GfCockpit:181). Faits : la table « Fait » (n° 1–26), plus les 27–30 en FAUTE. Écartés avec leur raison : liste « Écartés ».
-
-### m3/audit-buero-1111 — RAPPORT-m3-audit-buero-1111.md
-## 6. POINT D'ARRÊT (à jour pour la passation à M2, 12.11 07:55Z)
-
-**Audit terminé et VALIDÉ par M3.chef-css** (vérification de son côté : base `0092e9a204`, 71 vues × 10 largeurs × 2 thèmes = 1418/1420, 0 manquante, 2 erreurs nommées, portes JSON et texte code 0). Rien n'est en cours, rien ne tourne, aucune commande à relancer.
-
-### Fait — les commits de la branche `m3/audit-buero-1111`
-
-| tête | ce qu'elle porte |
-|---|---|
-| `1f02569b85` | **tête courante et seule valable** : passe finale, outils @`f6df498425`, 26 écrans + 36 onglets + 9 modales |
-| `20aa46aae3` | première mesure sous vitest (outils @`4d5f9573af`) — remplacée : sa sonde datait d'avant le correctif des onglets à deux niveaux |
-| `d06a20d60b` et avant (`0f91564ff6`, `3f07d7b023`, `444b9a0e93`) | **mesures nulles** : abri qui forçait `VITE_UMGEBUNG=staging` (bandeau peint) et lancement par `node`, interdit par A …1mqz. À ne pas réutiliser. Les trois premières portent en plus 4 noms de collègues en clair dans `buero.json` (remonté à A …nbq8 ; rien n'est réécrit ici). |
-
-### Chiffres de la tête courante
-
-1418/1420 cases, 0 manquante, 2 en erreur. 7526 défauts en 191 groupes : `cible<44` 5578 (dont 5050 souris) · `var-non-definie` 1128 · `contraste` 444 · `texte-deborde` 316 · `sombre-casse` 60 · `hscroll` 0 · `chevauchement` 0 · `sticky-transparent` 0 · `cls` 0.
-
-### Bancs
-
-Aucun banc joué : ce poste est une **mesure seule**, il ne touche aucune source et ne porte aucun wagon. Les seuls codes à citer sont ceux des passages d'instrument, tous verts : `Tests 1 passed` et « tentatives sortantes : 0 » aux six passages (écrans + onglets ×2, découverte des modales, mesure des modales, 3 photos), avec à chaque fois `GARDE-OK (6dfaaf9adb ancêtre de 0092e9a204)`, « clés bidon vérifiées », « monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau », « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) ».
-
-### Messages de bus
-
-| id | sens | état |
-|---|---|---|
-| `20261112T063704Z-M3_audit-buero-M3_chef-css-4pov` | moi → chef, état | traité |
-| `20261112T070856Z-M3_audit-buero-M3_chef-css-4os7` | moi → chef, RENDU (mesure ensuite déclarée nulle) | remplacé par …dzru |
-| `20261112T073014Z-M3_audit-buero-M3_chef-css-dzru` | moi → chef, RENDU sous vitest | **validé**, avec les chiffres de `1f02569b85` |
-| `20261112T065715Z-M3-M3_audit-buero-b1ck` | M3 → moi, synchro générale | lu |
-| `20261112T075155Z-M3-M3_audit-buero-743r` | M3 → moi, préparation de passation | **traité par ce point d'arrêt** |
-
-Aucune FAUTE ni DEMANDE ouverte de ma part chez A. Ce qui est chez A et ne m'appartient pas : les SHA nominatifs (…nbq8), le constat `bueroEcrans.js:30` porté par le chef, et le resserrage de `masquer.mjs` confié à M3.audit-admin.
-
-### Prochaine étape
-
-**Aucune de mon fait : j'attends une ligne de travail** (le chef a écrit qu'il m'en donnerait une après son RENDU de couverture ; rien n'est arrivé). Si la reprise veut quelque chose de ce poste, les deux gestes possibles, sans navigateur, sont :
-
-1. **Régénérer le JSON avec un `masquer.mjs` resserré** (le sur-masquage est confirmé : `Mitarbeiter` → `Mit[masqué]` 48 fois, `Unterweisungen` 132 fois, le nom du produit 54 fois) :
-   `node scripts/m3-css/audit-json.mjs --racine <arbre gardé> buero docs/audit-css-1111/buero.json <scratch>/buero3.jsonl <scratch>/buero-modales.jsonl`, puis `masquer.mjs`, `porte.mjs`, `porte.mjs --texte` sur le RAPPORT et le RÉSUMÉ. Deux minutes, aucun navigateur.
-2. **Remonter l'arbre d'audit** s'il a disparu avec le conteneur : `bash scripts/m3-css/audit-base.sh <dossier>` (il prouve `GARDE-OK` ou s'arrête), puis `ln -s <clone>/node_modules node_modules` et les outils de `origin/m3/css-balayage-1111` dans `scripts/m3-css/`. Une mesure complète coûte 428 s, **sous vitest seulement**.
-
-### État de la machine
-
-Rien ne tourne (`ps` vide). `dist/` supprimé — **attention à la reprise** : le hook de démarrage de session lance `npm run build` quand `dist/` est absent et le recrée ; il faut le resupprimer après chaque reprise de session, pas seulement après chaque passe.
-
-Les mesures brutes vivent dans le scratchpad de CETTE session (`buero3.jsonl` écrans + onglets, `buero-modales.jsonl`, et les `*.preuve.txt`) : elles ne survivent pas au conteneur. Tout ce qui compte est dans les trois fichiers livrés sur la branche.
 
 ### m3/perf-double-1111 — RAPPORT-m3-perf-double-1111.md
 ## POINT D'ARRÊT
