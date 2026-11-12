@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:00Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:10Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL (PGlite et PG16 en local) avant toute pose. Je PRÉPARE : sondes, LISTE-POSE, verdicts. A et A.chef-train POSENT. Je ne touche ni staging ni prod (aucun geste).
@@ -28,6 +28,13 @@
 - **LOT D** (e4012ae661) : wache1 ① levée (PG16, 44/44) @786534d272, sous condition « posée nulle part » (A vérifie le registre).
 - **LOT D au 34** (A 08:40Z, registre vide staging et prod) : lignes 00a-c de FILE-34 ; pose à blanc dans l'ordre numérique, rc 0.
 - **T37 402110** (a/t37-1112 @146762e693) OUI, bancs 20/20, remarques avant EIN. **T44 402130** (a/t44-1112 @3bf7bc285b) OUI, bancs 5/5. FILE-34 lignes 23-24, tête a/mig-1111 @e5f3c63d91.
+- **Relectures M1 du 12.11 (09:00–09:10Z), toutes OUI sur le contenu** ; pose et rejeu PG16 sur prod 33a + FILE-34, rc 0 ; notes docs/a-mig-34/RELECTURE-*.md ; tête a/mig-1111 @f7917e19f4 :
+  - 418401 H-MAT-VERLUST (m1/ba-05-mat-verlust-1112 @5f180ef696), 13/13. EN PRIORITÉ selon A : express 34b ou 34 ;
+  - 418410 T04 et 418440 T11 (M1.ba-12) : texte reçu par le bus, non poussé ;
+  - 418450 T06 (m1/ba-02-t06-1112 @c328204190), 8/8 ;
+  - T49 (m1/t49-1112 @8776720818, fichier 418470), 15/15 ;
+  - T48 (m1/ba-15-t48-1112 @9c0f76476a, fichier 418440), 14/14.
+  - ⚠ Numéros T48/T49 : 418470 en double dans NUMEROS.md, et le fichier T48 porte le numéro de T11. A tranche.
 - **SMART** : 420100 CH3 @4a0fb8f2d2, 420200 CH6 @def1395055, 420300 CH4 @94f5cba526 : OUI ×3, remarques levées, 1 remarque CH4 (@9e8809049f ; bus …ivgz). Numéros CH4 420300 et CH12 420400 attribués par A.
 
 ## EN COURS
@@ -39,6 +46,8 @@
 3. Au FIGÉ du 34 (A.chef-train) : pose et relecture sur les hashes figés. Base de départ : p33a, puis la liste de FILE-34.txt.
 
 ## J'ATTENDS
+- A : un numéro libre pour T48 ou pour T49 (envoyé 09:10Z).
+- M1.ba-12 : push de T04/T11 pour rejouer ses bancs.
 - Numéros : M2 se sert lui-même dans ses réserves et les inscrit dans NUMEROS.md (A 08:46Z) ; moi, je relis le numéro inscrit.
 - A.chef-train : hashes figés du 34 (FILE-34 envoyée 08:40Z, …odni).
 
