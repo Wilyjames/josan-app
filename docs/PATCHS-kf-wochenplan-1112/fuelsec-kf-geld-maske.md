@@ -1,4 +1,4 @@
-# PATCH non appliqué · App.jsx FuelSec suit `kraftstoff:geld_einsatzleitung_maske` (P023-D1, part Wochenplan)
+# EN RÉSERVE (décision M2 (b), 13:45Z : ne part PAS au 35 ; voir RAPPORT-maske-paire.md) · PATCH non appliqué · App.jsx FuelSec suit `kraftstoff:geld_einsatzleitung_maske` (P023-D1, part Wochenplan)
 
 M2.chef-serveur-2, 12.11.2026. Pour : M2.chef-uniques-a, qui applique ; je ne touche pas à App.jsx. Base : prod `ed7fbec01e`.
 
@@ -8,7 +8,7 @@ M2.chef-serveur-2, 12.11.2026. Pour : M2.chef-uniques-a, qui applique ; je ne to
 - La part Fuhrpark (`kfGeld.js`) et le Postfach masquent déjà.
 
 ## Le PATCH
-- Remplacement sur place : 5 lignes, même nombre de lignes (22521).
+- Remplacement sur place : même nombre de lignes, 22520 lignes avec `wc -l`. Avec la partie KraftstoffView (voir RAPPORT), le diff fait 18 lignes.
 - Fichier : `fuelsec-kf-geld-maske.diff`.
 
 Les lignes touchées :

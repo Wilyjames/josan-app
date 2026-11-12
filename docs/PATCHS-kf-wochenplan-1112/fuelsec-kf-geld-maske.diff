@@ -1,5 +1,5 @@
 diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
-index b1cbdd1ae6..ce5718ee52 100644
+index b1cbdd1ae6..4f110a6c62 100644
 --- a/src/legacy/App.jsx
 +++ b/src/legacy/App.jsx
 @@ -598,7 +598,7 @@ import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; impo
@@ -47,3 +47,81 @@ index b1cbdd1ae6..ce5718ee52 100644
        </div>);})()}</Sec>);
  }
  
+@@ -15119,7 +15119,7 @@ const wochenMonatsTitel=(rec)=>{
+   return tt("Ganze Woche")+" · "
+     +ms.map(x=>`${monthLabel(x.mk)}: ${x.tage} ${tt("Tage")} · ${euro(x.eur)}`).join(" · ");
+ };
+-function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,anfragen,onBeleg}){
++function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,anfragen,onBeleg}){ const eKf=drole&&kfGeldMaske(drole)?betragFormat(drole,euro):euro;   /* 12.11.2026 · M2 (P023-D1) : les € de fuelwk suivent kraftstoff:geld_einsatzleitung_maske ; AUS = euro */
+   const sd=data.stammdaten;
+   const[seg,setSeg]=useState("woche");
+   const[busyW,setBusyW]=useState("");
+@@ -15210,10 +15210,10 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
+     // ============================================================
+     const monatsZeile=ms
+       ?(ms.length>1
+-        ?`\n📅 ${tt("Woche über zwei Monate")}: `+ms.map(x=>`${monthLabel(x.mk)} ${x.tage} ${tt("Tg")} · ${euro(x.eur)}`).join(" · ")
++        ?`\n📅 ${tt("Woche über zwei Monate")}: `+ms.map(x=>`${monthLabel(x.mk)} ${x.tage} ${tt("Tg")} · ${eKf(x.eur)}`).join(" · ")
+         :`\n📅 ${tt("Ganze Woche im Monat")} ${monthLabel(ms[0].mk)}`)
+       :`\n📅 ${tt("Ganze Woche — noch nach der alten Regel gezählt (kein Tagesdetail; neu berechnen verteilt sie auf die Tage)")}`;
+-    return`*JOSAN-BAHNBETRIEB · ${tt("Kraftstoff-Bericht")} KW ${String(kw).padStart(2,"0")}*\n_${wt}_\n\n🚗 ${tt("Auto-Einsätze")}: ${rec.n}\n↔ ${String(rec.km.toFixed(1)).replace(".",",")} km (${tt("Hin & Rück")})\n⛽ ${String(rec.l.toFixed(1)).replace(".",",")} l · 💶 ${euro(rec.eur)}\n(${tt("Verbrauch")} ${sd.verbrauch} l/100 km · ${tt("Preis")} ${euro(sd.preis)}/l)`+
++    return`*JOSAN-BAHNBETRIEB · ${tt("Kraftstoff-Bericht")} KW ${String(kw).padStart(2,"0")}*\n_${wt}_\n\n🚗 ${tt("Auto-Einsätze")}: ${rec.n}\n↔ ${String(rec.km.toFixed(1)).replace(".",",")} km (${tt("Hin & Rück")})\n⛽ ${String(rec.l.toFixed(1)).replace(".",",")} l · 💶 ${eKf(rec.eur)}\n(${tt("Verbrauch")} ${sd.verbrauch} l/100 km · ${tt("Preis")} ${euro(sd.preis)}/l)`+
+       monatsZeile+
+       (cmp!=null?`\n${tt("Vergleich Vorwoche")}: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`:"")+
+       (rec.fails?`\n⚠ ${rec.fails} ${tt("Strecke(n) ohne Route — km ggf. unvollständig")}`:"")+
+@@ -15233,15 +15233,15 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
+     rs.forEach(r=>{const kw=r.monday?String(isoWeek(r.monday)).padStart(2,"0"):"?";
+       if(!r.rec){t+=`KW ${kw} · ${tt("noch nicht berechnet")}\n`;return;}
+       const pt=proTagVon(r.rec);
+-      if(!pt){t+=`KW ${kw} · ${(+r.rec.km||0).toFixed(0)} km · ${euro(r.rec.eur)} (${tt("ganze Woche — alte Regel")})\n`;return;}
++      if(!pt){t+=`KW ${kw} · ${(+r.rec.km||0).toFixed(0)} km · ${eKf(r.rec.eur)} (${tt("ganze Woche — alte Regel")})\n`;return;}
+       let km=0,eur=0,tage=0,tageGesamt=0;
+       Object.keys(pt).forEach(tg=>{const v=pt[tg]||{};tageGesamt++;
+         if(String(tg).slice(0,7)!==mk)return;km+=+v.km||0;eur+=+v.eur||0;tage++;});
+-      t+=`KW ${kw} · ${km.toFixed(0)} km · ${euro(Math.round(eur*100)/100)}`
++      t+=`KW ${kw} · ${km.toFixed(0)} km · ${eKf(Math.round(eur*100)/100)}`
+         +(tage<tageGesamt?` (${tage}/${tageGesamt} ${tt("Tage in diesem Monat")})`:"")+`\n`;});
+-    t+=`\n*${tt("Summe")}: ${String(s.km.toFixed(1)).replace(".",",")} km · ${String(s.l.toFixed(1)).replace(".",",")} l · ${euro(s.eur)}*`;
++    t+=`\n*${tt("Summe")}: ${String(s.km.toFixed(1)).replace(".",",")} km · ${String(s.l.toFixed(1)).replace(".",",")} l · ${eKf(s.eur)}*`;
+     if(s.altRegel)t+=`\n⚠ ${s.altRegel} ${tt("Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.")}`;
+-    if(budget)t+=`\n${tt("Budget")} ${euro(budget)}: ${Math.round(s.eur/budget*100)} % ${tt("verbraucht")}`;
++    if(budget)t+=`\n${tt("Budget")} ${euro(budget)}: ${eKf===euro?Math.round(s.eur/budget*100):eKf(0)} % ${tt("verbraucht")}`;
+     if(cmp!=null)t+=`\n${tt("Vergleich Vormonat")}: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`;
+     t+=`\n\nJosan-Bahnbetrieb · ${tt("Kraftstoff")}`;return t;};
+   const sendWA=(msg)=>{if(!msg)return toast(tt("Erst berechnen — keine Daten"),"warn");
+@@ -15266,13 +15266,13 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
+         <div className="prog-grid">
+           <div className="prog-card"><span className="prog-k">{tt("Geplante Auto-Schichten")}</span><b className="prog-v">{pg.autoSchichten}</b></div>
+           <div className="prog-card"><span className="prog-k">{tt("Prognose Liter")}</span><b className="prog-v">{pg.prognoseL!=null?`~ ${String(pg.prognoseL.toFixed(1)).replace(".",",")} l`:"–"}</b></div>
+-          <div className="prog-card hi"><span className="prog-k">{tt("Prognose Kosten")}</span><b className="prog-v">{pg.prognoseEur!=null?`~ ${euro(pg.prognoseEur)}`:"–"}</b></div>
++          <div className="prog-card hi"><span className="prog-k">{tt("Prognose Kosten")}</span><b className="prog-v">{pg.prognoseEur!=null?`~ ${eKf(pg.prognoseEur)}`:"–"}</b></div>
+           {/* 03.09.2026 — Q23 (finition) : le « Ist » est le relevé de la
+               SEMAINE en cours (la prognose est hebdomadaire, elle ne rend
+               aucun chiffre de mois). Il garde donc son total de semaine, et
+               son `title` nomme le ou les mois où ces jours tombent — ou dit
+               que la semaine est encore comptée à l'ancienne règle. */}
+-          <div className="prog-card" title={ist?wochenMonatsTitel(ist)||undefined:undefined}><span className="prog-k">{ist?tt("Bereits berechnet (Ist)"):tt("Ist")}</span><b className="prog-v">{ist?euro(ist.eur):tt("noch offen")}</b></div>
++          <div className="prog-card" title={ist?wochenMonatsTitel(ist)||undefined:undefined}><span className="prog-k">{ist?tt("Bereits berechnet (Ist)"):tt("Ist")}</span><b className="prog-v">{ist?eKf(ist.eur):tt("noch offen")}</b></div>
+         </div>
+         {!pg.hatBasis&&<div className="hint" style={{marginTop:8}}>{tt("Noch keine berechnete Woche als Basis — berechne unten mindestens eine Woche für eine belastbare Prognose.")}</div>}
+       </Sec>);})()}
+@@ -15287,7 +15287,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
+           <td className="r">{r.n}</td>
+           <td className="r">{r.rec?String(r.rec.km.toFixed(1)).replace(".",","):"–"}</td>
+           <td className="r">{r.rec?String(r.rec.l.toFixed(1)).replace(".",","):"–"}</td>
+-          <td className="r pet">{r.rec?euro(r.rec.eur):"–"}</td>
++          <td className="r pet">{r.rec?eKf(r.rec.eur):"–"}</td>
+           <td className="r"><button className="linkbtn" disabled={!!busyW||!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)} data-anker="kraftstoff-auswertung-berechnen" data-id={r.tag} onClick={()=>calc(r.tag)}>{busyW===r.tag?tt("berechne …"):(r.rec?tt("↻ neu"):tt("berechnen"))}</button></td>
+           <td className="r"><button className="linkbtn" data-anker="kraftstoff-whatsapp-bericht" data-wert="woche" data-id={r.tag} onClick={()=>sendWA(wkBericht(r.tag))} title={tt("WhatsApp-Bericht an die Chefin")}>{tt("📲 Bericht")}</button></td>
+         </tr>))}</tbody></table></div>
+@@ -15307,8 +15307,8 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
+         return s.n?<div className="kpis" title={altRegelHinweis(s)||undefined}>
+           <Kpi l={"km "+monthLabel(selM)} v={s.km.toFixed(0)}/>
+           <Kpi l="Liter" v={String(s.l.toFixed(1)).replace(".",",")}/>
+-          <Kpi l="Kosten" v={euro(s.eur)} c={C.prim}/>
+-          <Kpi l={budget?`Budget ${euro(budget)}`:"Budget (Parameter)"} v={budget?Math.round(s.eur/budget*100)+" %":"–"} c={budget&&s.eur>budget?C.red:C.slate}/>
++          <Kpi l="Kosten" v={eKf(s.eur)} c={C.prim}/>
++          <Kpi l={budget?`Budget ${euro(budget)}`:"Budget (Parameter)"} v={budget?(eKf===euro?Math.round(s.eur/budget*100):eKf(0))+" %":"–"} c={budget&&s.eur>budget?C.red:C.slate}/>
+         </div>:<Empty>{tt("Für")} {monthLabel(selM)} {tt("noch keine Woche berechnet.")}</Empty>;})()}
+       {canParam&&<div className="fin-form" style={{marginTop:10}}>
+         <label className="lbl" style={{margin:0}}>{tt("Monats-Budget €")}<input className="inp" type="number" data-anker="kraftstoff-parametres" data-wert="budget" style={{width:110}} value={sd.fuelBudget||""}
