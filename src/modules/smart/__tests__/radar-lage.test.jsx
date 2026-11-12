@@ -11,6 +11,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 let KARTE = {};
 vi.mock("../../../data/backendFlag.js", () => ({ readFromKarte: () => KARTE }));
+let LIVE = null;   // null = table des droits pas lue → standard du code
+vi.mock("../../../lib/rechteSpeicher.js", async (orig) => ({ ...(await orig()), rechtOderStandard: (r, d, std) => (r === "sonder.smart_radar" && LIVE ? LIVE.includes(d) : (std || []).includes(d)) }));
 const { default: Lage, RadarKarte } = await import("../components/Lage.jsx");
 const { radarAblegen, radarZusammenfassung, radarLageLesen, RADAR_PROFILE } = await import("../radarRepository.js");
 const { lageFuer } = await import("../../../lib/smart/lage.js");
@@ -37,7 +39,13 @@ describe("CH6 · AUS", () => {
 });
 
 describe("CH6 · EIN", () => {
-  beforeEach(() => { KARTE = { "smart.radar_lage": "ein" }; });
+  beforeEach(() => { KARTE = { "smart.radar_lage": "ein" }; LIVE = null; });
+  it("la carte suit le droit réglable sonder.smart_radar, pas une liste de rôles", () => {
+    LIVE = ["einsatzleiter", "master"];
+    expect(rendu("einsatzleiter")).toContain('data-anker="lage.radar"');
+    expect(rendu("teamleiter")).not.toContain('data-anker="lage.radar"');
+    LIVE = null;
+  });
   it("les six profils ont la carte, les neuf autres non", () => {
     expect(RADAR_PROFILE).toEqual(["master", "chefin", "teamleiter", "qm", "lnb", "projektmanager"]);
     for (const d of ALLE) {
