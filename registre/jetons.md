@@ -236,3 +236,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 20:02Z M2 : 431340 VERTE 15 min (err24 0,3 h = 0 erreur ; aucun 500 ketten_der_ids depuis 19:46Z).
 - 20:04:43Z M2 : interrupteur dokumente:archiv_ohne_warten = « an » staging + prod (OUI propriétaire 20:04Z ; l'outil avait refusé le geste sans question). Sonde avant : migration true, aus true, md5 0e8420ef des deux côtés. Fiche m2/dok-archiv-an-1112 @6ae274a4cb, profils AN = AUS 19/19. Avant : 305 appels, moy 4349 ms, max 7994 ms (57014). err24 à 20:20Z. Retour : value - 'dokumente:archiv_ohne_warten'.
 - 20:21Z M2 : archiv_ohne_warten VERT 15 min (err24 0,3 h = 0 erreur ; 0 appel d'archivage depuis 20:04Z : pg_stat 305 / 4349 / 7994 inchangé, donc pas encore éprouvé en prod ; à revoir au contrôle d'avant GO).
+- 20:58Z JETON src/styles.js DONNÉ à M3.css-finir (jusqu au 36, remplacements sur place, 21440 lignes, un commit par remplacement) ; ① css-403-405 donné à M3.css-finir.
