@@ -22,7 +22,9 @@ export async function welt({ ohne = false } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   // LOT B 03.11.2026 : die Dateien 20261103171xxx_lotb_* bauen auf diesem Los auf (dokumente_zeilen_stand …) — « vorher » ohne sie
-  for (const f of migrationsListe()) if (!(ohne && (LOS.includes(f) || /^20261103171\d{3}_lotb_/.test(f)))) await spielen(db, f);
+  // 12.11.2026 (M2.fautes-serveur, P1 koepfe) : 431380 / 431390 reposent sur le lot B (colonne de dokumente_kopf_zeile) — « vorher » sans elles aussi
+  const NACH_LOTB = ["20261112431380_m2_dokumente_kopf_beteiligt_spalte.sql", "20261112431390_m2_dokumente_ma_beteiligt_schluessel_lesen.sql"];
+  for (const f of migrationsListe()) if (!(ohne && (LOS.includes(f) || /^20261103171\d{3}_lotb_/.test(f) || NACH_LOTB.includes(f)))) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   await db.query("insert into auth.users (id, email) values ($1, 'dispo@d0311.test')", [DISPO]);

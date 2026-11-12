@@ -14,7 +14,8 @@ export const LOS_B = ["20261103171000_lotb_dokumente_kopf_je_fiche.sql", "202611
 // LOT B2 03.11.2026 : die Köpfe seit einem Zug — baut auf 171000 auf (wird ohne die Lot-B-Dateien nicht gespielt)
 export const LOS_B2 = "20261103171500_lotb_koepfe_delta.sql";
 // 12.11.2026 (M2.fautes-serveur, 57014 ketten_der_ids) : 431340 redéfinit dokumente_ketten_der_ids sur le corps de 171000 (dokumente_kopf_je_fiche) : sans le lot B, elle n'est pas jouée non plus
-export const NACH_B = [LOS_B2, "20261112431340_m2_dokumente_ketten_filter_vorher.sql"];
+// 12.11.2026 (M2.fautes-serveur, P1 koepfe) : 431380 pose une colonne générée sur dokumente_kopf_zeile (lot B) et 431390 redéfinit dokumente_ma_koepfe_lesen / ketten_der_ids sur les corps du lot B
+export const NACH_B = [LOS_B2, "20261112431340_m2_dokumente_ketten_filter_vorher.sql", "20261112431380_m2_dokumente_kopf_beteiligt_spalte.sql", "20261112431390_m2_dokumente_ma_beteiligt_schluessel_lesen.sql"];
 export const DISPO2 = "00000000-0000-4000-8000-0000000d0b02";
 export const DISPO3 = "00000000-0000-4000-8000-0000000d0b03";
 

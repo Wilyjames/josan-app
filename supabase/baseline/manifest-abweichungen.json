@@ -33,6 +33,8 @@
       "koerper:app_state_ma_pruefen(p_regel jsonb, p_alt jsonb, p_neu jsonb, p_id text, p_name text, p_ctx jsonb)"
     ],
     "20261112431340": ["funktion:dokumente_ketten_filter_vorher_an()", "koerper:dokumente_ketten_der_ids(p_ids text[])", "koerper:dokumente_ketten_filter_vorher_an()"],
+    "20261112431380": ["funktion:dokumente_kopf_beteiligt_schluessel(p_kopf jsonb)", "koerper:dokumente_kopf_beteiligt_schluessel(p_kopf jsonb)", "spalte:dokumente_kopf_zeile.beteiligt"],
+    "20261112431390": ["funktion:dokumente_ma_beteiligt_schluessel_an()", "funktion:dokumente_ma_wurzeln_schluessel(p_key text, p_wurzeln text[], p_demo boolean)", "koerper:dokumente_ma_beteiligt_schluessel_an()", "koerper:dokumente_ma_koepfe_lesen()", "koerper:dokumente_ma_wurzeln_schluessel(p_key text, p_wurzeln text[], p_demo boolean)"],
     "20261105030100": [
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
