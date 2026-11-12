@@ -7,9 +7,8 @@
 // ============================================================
 import { useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { prepFile, anhangOderOhneNetz } from "../../../lib/files.js";
 import { arbeitsunfallRepository, neueUnfallId } from "../repository.js";
-import { unfallFehler, jetztLokal, OHNE_NETZ_TEXT, GESENDET_TEXT, AU_HINWEIS } from "../logic.js";
+import { unfallFehler, jetztLokal, GESENDET_TEXT, AU_HINWEIS } from "../logic.js";
 
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
@@ -18,9 +17,9 @@ function JaNein({ id, wert, onWahl, label, ungueltig }) {
   return (
     <div className="mx-fld" id={id} aria-invalid={ungueltig ? "true" : undefined} role="radiogroup" aria-label={tt(label)}>
       <span>{tt(label)}<i>*</i></span>
-      <div className="mx-chips">
-        <button type="button" className={"mx-chip" + (wert === true ? " on" : "")} aria-pressed={wert === true} data-ja={id} onClick={() => onWahl(true)}>{tt("Ja")}</button>
-        <button type="button" className={"mx-chip" + (wert === false ? " on" : "")} aria-pressed={wert === false} data-nein={id} onClick={() => onWahl(false)}>{tt("Nein")}</button>
+      <div className="rowbtns">
+        <button type="button" className={"chip-pick" + (wert === true ? " on" : "")} aria-pressed={wert === true} data-ja={id} onClick={() => onWahl(true)}>{tt("Ja")}</button>
+        <button type="button" className={"chip-pick" + (wert === false ? " on" : "")} aria-pressed={wert === false} data-nein={id} onClick={() => onWahl(false)}>{tt("Nein")}</button>
       </div>
     </div>
   );
@@ -29,7 +28,6 @@ function JaNein({ id, wert, onWahl, label, ungueltig }) {
 export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, jetzt = () => new Date() }) {
   const [idRef] = useState(() => ({ current: neueUnfallId() }));   // l'identité du brouillon : le même envoi rejoué ne fait qu'une déclaration
   const [f, setF] = useState(() => ({ am: jetztLokal(jetzt()), baustelle: "", hergang: "", koerperteil: "", zeuge: "", ersteHilfe: null, arbeitsunfaehig: null }));
-  const [foto, setFoto] = useState(null);
   const [fehler, setFehler] = useState(null);
   const [busy, setBusy] = useState(false);
   const [fertig, setFertig] = useState(null);
@@ -42,14 +40,10 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
     if (fe) return setFehler(fe);
     laeuft.current = true; setBusy(true); setFehler(null);
     try {
-      let fotoDatei = null;
-      if (foto) {
-        const pf = await prepFile(foto, 1400); const id = "unfall-" + idRef.current;
-        const an = await anhangOderOhneNetz(id, pf);
-        if (!an.gespeichert) { setFehler({ feld: "", text: OHNE_NETZ_TEXT }); return; }
-        fotoDatei = id;
-      }
-      const r = await arbeitsunfallRepository.melden({ ...f, id: idRef.current, fotoDatei });
+      // FAUTE-ARBEITSUNFALL-01 (audit 12.11, repli décidé par M1) : PAS DE PHOTO tant que le serveur ne la
+      // garde pas derrière lesen.verbandbuch (migration 20261112418640). Un file:* du magasin commun que
+      // rien ne référence se lit par les 15 profils Dispo et se liste dans state:fileindex.
+      const r = await arbeitsunfallRepository.melden({ ...f, id: idRef.current, fotoDatei: null });
       setFertig(r);
       toast && toast(tt(GESENDET_TEXT));
     } catch (e) {
@@ -91,9 +85,6 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
               <input id="au-zg" type="text" value={f.zeuge} onChange={(e) => patch({ zeuge: e.target.value })} /></label>
             <JaNein id="au-eh" label="Erste Hilfe geleistet?" wert={f.ersteHilfe} ungueltig={!!bad("au-eh")} onWahl={(v) => patch({ ersteHilfe: v })} />
             <JaNein id="au-au" label="Arbeitsunfähig?" wert={f.arbeitsunfaehig} ungueltig={!!bad("au-au")} onWahl={(v) => patch({ arbeitsunfaehig: v })} />
-            <label className="mx-fld"><span>{tt("Foto (optional)")}</span>
-              <input id="au-foto" type="file" accept="image/*" capture="environment" onChange={(e) => { setFoto((e.target.files && e.target.files[0]) || null); setFehler(null); }} />
-              {foto && <small>📎 {foto.name}</small>}</label>
           </div>
           <div className="mx-sh-f">
             <p className="mx-sd-warn sm" id="au-err" role="alert" hidden={!fehler}>{fehler ? tt(fehler.text) : ""}</p>

@@ -101,21 +101,21 @@ describe("T01 · Arbeitsunfall — client", () => {
     expect(spy.rpc).not.toHaveBeenCalled();
   });
 
-  it("② EIN : la déclaration complète part à la RPC, avec l'id du brouillon et la photo", async () => {
+  it("② EIN : la déclaration complète part à la RPC, avec l'id du brouillon — SANS photo (FAUTE-ARBEITSUNFALL-01, repli)", async () => {
     spy.an = true;
     const p = { onWahl: vi.fn(), onClose: vi.fn() };
     await feuilleRemplie(p);
     klick(blatt(p), (e) => e.props["data-ja"] === "au-eh");
     klick(blatt(p), (e) => e.props["data-ja"] === "au-au");
-    id(blatt(p), "au-foto").props.onChange({ target: { files: [{ name: "knie.jpg", type: "image/jpeg" }] } });
+    expect(alle(blatt(p), (e) => e.props && e.props.id === "au-foto"), "pas de champ photo").toHaveLength(0);
     await klick(blatt(p), (e) => e.props["data-anker"] === "arbeitsunfall.senden"); await ruhe();
     const ruf = spy.rpc.mock.calls.find((c) => c[0] === "arbeitsunfall_melden");
     expect(ruf, "la RPC est appelée").toBeTruthy();
     expect(ruf[1]).toMatchObject({ p_baustelle: "Altbaustelle Probe", p_hergang: "Beim Schottern ausgerutscht", p_koerperteil: "linkes Knie",
       p_erste_hilfe: true, p_arbeitsunfaehig: true });
     expect(ruf[1].p_id).toBeTruthy();
-    expect(ruf[1].p_foto_datei).toBe("unfall-" + ruf[1].p_id);
-    expect(spy.save).toHaveBeenCalledWith("unfall-" + ruf[1].p_id);
+    expect(ruf[1].p_foto_datei, "aucune photo ne part").toBeNull();
+    expect(spy.save, "aucun file:* déposé").not.toHaveBeenCalled();
     const fertig = blatt(p);
     expect(alle(fertig, (e) => e.props && e.props["data-anker"] === "arbeitsunfall.fertig")).toHaveLength(1);
     expect(tief(fertig)).toContain("Krankmeldung");   // arbeitsunfähig : il est invité à la Krankmeldung
