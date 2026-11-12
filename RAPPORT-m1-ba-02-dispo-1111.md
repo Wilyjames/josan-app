@@ -274,3 +274,9 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
 - Défaut trouvé : w4-reihenfolge était rouge depuis 418550 (dans l'ordre B, lot L 111200 écrasait la greffe de ln_einreichen). Corrigé dans le banc (NACH_32), sans changer de migration.
 - 69635980a8 : la fiche ln-07 dit qu'EIN ouvre une vraie lecture (note d'A.mig). c-eventlog ⑤ : la ligne 418540 a été envoyée à A.chef-train (…v0q5).
 - Les 14 cas sont traités. Tous les md5 sont chez A.mig ; restent en attente les verdicts sur 418540 et 418600.
+- 15:17Z, 418600 v2 (@d955be1bf5, md5 c23a65bd0397312b0f4a98e9a9c38177, remplace …f9ee) :
+  · Question de M1 sur le coût d'écriture de la paie. 418600 n'a pas d'interrupteur ; le coût touche les 12 clés du WHEN.
+  · v1 : 18 418 blocs par écriture de state:lohn, contre 311 sans 418600. v2, diff par except : 508 (réécriture identique) et 773 (1 % d'ids changés). Un banc vérifie au plus 3 fois le monde sans 418600.
+  · Les anciennes assertions en ms restent en commentaire.
+  · Acte de registre envoyé à A.chef-train (…8nhq) : c-eventlog ⑤ +1 et w4 NACH_32 +418550 +418600. Je ne le valide pas.
+  · J'attends les verdicts.
