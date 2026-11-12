@@ -164,8 +164,10 @@
 ## JUMELLE M2.chef-train-a — 12:12Z
 - Main prise à 12:10Z après « PASSÉ A.chef-train » (…fr1w). INFO à M2 : …ifqq. Coordinateur : M2 (adresse bus M2, aussi « A »).
 - Jetons tenus : aucun. Têtes : 34 FIGÉ a/train34-1112 @35505011a9 ; Sipo @148140c1e5 ; rafale @2ea59353f2 ; notif-anon @fb10a623dd ; prod coord/train-ecrans-5 @5c0d490e0d.
-- t34 et t35 (compte A) : arrêtées. Sous-fenêtre jumelle t34 DEMANDÉE à M2 (je n'en crée pas).
-- J'ATTENDS de M2 : branche du paquet …j25k (FAKTEN + AKTION_LABEL k1676 + VerlustMelden.jsx:105-106 DatumFeld + s-flotte-03) ; décision rollen-inventar (a)/(b), reco (a) ; la fenêtre t34.
-- Non montés : SMART (420400 anon, …nhee) ; a/t35-outils-union-1112 @7292ac46fc (attribution probable, à refaire sur une branche neuve).
+- t34 et t35 (compte A) : arrêtées. Ancienne t34 arrêtée sans fusion (a/train34-1112 inchangée).
+- J'ATTENDS : la tête du paquet (M2.t-urgent) ; les rendus de M2.t34-a.
+- Non montés : SMART (420400 anon, …nhee). a/t35-outils-union-1112 @7292ac46fc (attribution vérifiée) est REMPLACÉE par a/t35-outils-union-v2-1112 @a0ef5e47a8 : même arbre, même parent @35505011a9, message sans attribution, auteur M2. L'ancienne n'est jamais prise.
+- Décision M2 (12:11Z) : rollen-inventar (a), entrée de registre dans le 34 ; t37b, 402180 et @08b82cb0fb au 35. Paquet …j25k confié à M2.t-urgent, sur @35505011a9.
+- Sous-fenêtre M2.t34-a (session_01CJuqpkAgecd52z2rPA84QC) briefée à 12:12Z : suite par liste positive, puis Sipo → rafale → ancêtre 5c0d490e0d → notif-anon, puis la branche du paquet.
 - Ouverts, non acquittés : …nhee, …ndm7 (431130 OUI propriétaire, au 35), …5i23 (T51 lot 2), …qlti (431220 @0c43c30ccc, au 35).
 - Battement : send_later toutes les 10-15 min.
