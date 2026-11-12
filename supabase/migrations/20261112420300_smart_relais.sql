@@ -21,6 +21,11 @@
 --    quinze profils de bureau, sinon 22023. Le MA peut demander (seize profils).
 -- ③ smart_relais_beantworten(p_id, p_antwort) : un compte ACTIF du profil cible répond, une
 --    fois (la seconde réponse ne réécrit rien). Autre profil → 42501.
+--    VOULU (remarque A.mig 08:27Z) : la réponse ferme TOUTES les lignes de ce relais (where id = rid,
+--    sans von_konto). L'id n'est pas un uuid client : il est dérivé de (profil demandeur, profil cible,
+--    question) — staffelstab.js relaisId, règle 477 « la même question passée deux fois ne fait qu'une
+--    cloche ». Deux comptes du même profil qui posent la même question ne font donc qu'UNE question dans
+--    la cloche du profil cible ; une réponse la tranche, et chaque demandeur la lit dans sa Lage.
 -- ④ smart_relais_lage() : { wartet: les questions ouvertes adressées à MON profil,
 --    meine: MES questions (les 20 dernières), ouvertes ou répondues }.
 -- Gardes : interrupteur EIN ; compte connu et actif ; anon : aucun droit.
