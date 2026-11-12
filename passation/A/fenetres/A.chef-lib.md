@@ -1,5 +1,10 @@
 # A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 12:05Z (A s'est retirée à 12:00Z, ordre du propriétaire : je ne réponds plus qu'à M2, par le bus, adresse « A »)
 
+## 13:45Z — M2.chef-lib-a
+- T25 431310 v2 @10dfaf3a88 (aucune erreur avalée, banc 4 tables) → A.mig (…dgv6). 
+- ba-14 supabase.js @43e2e350fc : OUI (banc déterministe). uk-01 (ba-04) : voie (ii), condition = 4 retraits unterkunft annoncés.
+- J'attends : T47 avec Minijob (M1) ; A.mig sur 431300/431310.
+
 ## 13:40Z — M2.chef-lib-a
 - T25 : NON A.mig sur 431300 (restauration select * vidait les tables) → correctif 431310, a/t25-1112 @3b54aa54cf ; relecture A.mig demandée. Ordre 431300 → 431310, même pose.
 - ba-14 supabase.js @93b863bcfe : CODE OUI ; son banc localhost = rouge de charge à rendre déterministe.
