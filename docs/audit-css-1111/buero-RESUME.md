@@ -17,6 +17,8 @@ Mesure seule, aucune correction. Outils partagés `scripts/m3-css/` @`f6df498425
 - cases avec au moins un défaut : **870** · sans défaut : 548
 - défauts relevés : **7526** en 191 groupes (sélecteur × critère)
 
+`cible<44` est comptée en quatre seuils depuis l'outil @`ff64088383` : le plancher est 44×44 au doigt, 24×24 à la souris (WCAG 2.5.8). Une cible **souris de 24 à 43 px** manque la cible tactile mais tient le plancher souris — c'est le cas de 3748 des 5578 relevés, dont tout le bandeau Ressort (34 px). Les **1040 relevés souris sous 24 px** (fil d'Ariane, 18 px) et les **118 tactiles sous 24 px** sont les plus durs ; 672 relevés tactiles sont entre 24 et 43 px. Le défaut reste nommé « cible<44 » dans le JSON.
+
 `var-non-definie` n'est relevée qu'à la **première largeur de chaque passe** : son compte vaut « variables × passes », ce n'est pas une propagation sur toutes les largeurs.
 
 Les 2 cases en erreur, nommées : `lage⧉suche-app` à **320 px** (clair et sombre) — l'ouvreur `[data-anker="schale-suche-oeffnen"]` est `display:none` à cette largeur (vérifié dans la page : il existe, 0 rect). À 320 px la recherche s'ouvre par le menu latéral (`menue-suche`), chemin que le pilote n'emprunte pas. Aucune autre case ne manque.
@@ -25,9 +27,11 @@ Les 2 cases en erreur, nommées : `lage⧉suche-app` à **320 px** (clair et som
 
 | critère | défauts | groupes | cases touchées | |
 |---|---:|---:|---:|---|
-| cible<44 **souris** | 4788 | 143 | 426 |  |
+| cible<44 **souris** 24–43 px | 3748 | 130 | 426 |  |
+| cible<44 **souris** < 24 px | 1040 | 16 | 426 |  |
+| cible<44 **tactile** 24–43 px | 672 | 50 | 134 |  |
+| cible<44 **tactile** < 24 px | 118 | 3 | 38 |  |
 | var-non-definie | 1128 | 4 | 282 | *(les 4 jetons : corrigés par `m3/css-styles-1111` @`e2e8eaedbb`, pas encore fondu, donc absent de la base d'audit)* |
-| cible<44 **tactile** | 790 | 53 | 138 |  |
 | contraste | 444 | 5 | 138 | *(aucun badge de harnais : l'abri ne force plus `VITE_UMGEBUNG` et `weltPruefen` refuse de mesurer un écran qui en porterait un)* |
 | texte-deborde | 316 | 10 | 180 |  |
 | sombre-casse | 60 | 3 | 10 |  |

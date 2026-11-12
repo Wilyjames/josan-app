@@ -12,16 +12,16 @@ Fichiers livrés : `docs/audit-css-1111/buero.json`, `docs/audit-css-1111/buero-
 | Couverture | **1418/1420 cases passées, 0 manquante, 2 en erreur** (nommées au § 3) |
 | Matrice | 26 écrans du menu latéral + 36 onglets internes + 9 modales = 71 vues × 10 largeurs × 2 thèmes, tactile simulé ≤ 1180 |
 | Base d'audit | `0092e9a204` = `8ccb1e3112` + les 9 têtes livrées (W1 `8af49d0499`, W2 `9e75e80e2f`, W3 `db0d002a68`, W4b `bb9e1ef710`, W5c `5605cc3ba9`, W7 `8ea60c1142`, W6 `deb3c00c12`, has-invalidation `18f7bcfb60`, ma-gold `7bbb5a99e1`) + la **garde navigateur** `6dfaaf9adb` + `PATCH-App.jsx` (arbre). Fusion LOCALE, jamais poussée. |
-| Outils | `scripts/m3-css/` @`f6df498425`, repris tels quels — **aucune correction de sonde** |
+| Outils | mesure : `scripts/m3-css/` @`f6df498425` · sortie et portes rejouées à @`ff64088383` (quatre seuils de cible), repris tels quels — **aucune correction de sonde** |
 | Lancement | **par vitest seulement** (A …1mqz) — voir § 2 |
 | Durées | écrans + onglets 428 s (passe finale) · découverte des modales 189 s · mesure des modales 109 s · 3 photos |
 
 **7526 défauts** en 191 groupes ; 870 cases avec au moins un défaut, 548 sans.
-`cible<44` 5578 (dont 5050 en souris) · `var-non-definie` 1128 · `contraste` 444 · `texte-deborde` 316 · `sombre-casse` 60 · `hscroll` 0 · `chevauchement` 0 · `sticky-transparent` 0 · `cls` 0.
+`cible<44` 5578, désormais compté en quatre seuils (outil @`ff64088383`, plancher 44×44 au doigt et 24×24 à la souris, WCAG 2.5.8) : **souris 24–43 px 3748** · **souris < 24 px 1040** · **tactile 24–43 px 672** · **tactile < 24 px 118** · `var-non-definie` 1128 · `contraste` 444 · `texte-deborde` 316 · `sombre-casse` 60 · `hscroll` 0 · `chevauchement` 0 · `sticky-transparent` 0 · `cls` 0.
 `var-non-definie` n'est relevée qu'à la première largeur de chaque passe : son compte vaut « variables × passes », ce n'est pas une propagation.
 
 Deux constats qui ne m'appartiennent pas et que je n'ai pas tranchés :
-1. **`cible<44` en souris** (5050 des 5578) : `src/styles/bueroEcrans.js:30` enferme toutes les règles « 44 px » dans `@media (pointer:coarse)` ; en pointeur fin, fil d'Ariane 18 px et bandeau Ressort 34 px. Décision du chef (Wortlaut 185) : mesure gardée telle quelle, comptes séparés dans le RÉSUMÉ, constat porté à A.
+1. **`cible<44` en souris** (4788 des 5578, dont 3748 entre 24 et 43 px) : `src/styles/bueroEcrans.js:30` enferme toutes les règles « 44 px » dans `@media (pointer:coarse)` ; en pointeur fin, fil d'Ariane 18 px et bandeau Ressort 34 px. Décision du chef (Wortlaut 185) : mesure gardée telle quelle, comptes séparés dans le RÉSUMÉ, constat porté à A.
 2. **Les 1128 `var-non-definie`** sont les 4 seuls jetons morts du profil (`--slate`, `--t-basis`, `--line-soft`, `--st-err`), **déjà corrigés** par `m3/css-styles-1111` @`e2e8eaedbb`, pas encore fondu.
 
 ## 2. Sécurité navigateur — les conditions d'A …1mqz, et la preuve
@@ -282,7 +282,7 @@ La passe finale (sonde @`f6df498425`, qui porte le correctif @`5ddac4a119` de M3
 
 ## 4. Noms de la démonstration
 
-Chaîne de porte passée avant le commit : `masquer.mjs`, puis `porte.mjs` sur le JSON, puis `porte.mjs --texte` sur ce RAPPORT et sur le RÉSUMÉ — **code 0** partout — « 0 nom de personne, 0 contact, 0 texte de paie en clair (128 noms surveillés, relus dans les sources) ». 532 textes mesurés portaient un nom ou un contact ; tous masqués, sélecteur et mesure conservés. Aucune mesure de paie dans ce profil.
+Chaîne de porte passée avant le commit : `masquer.mjs`, puis `porte-deux-regimes.mjs` **et** `porte.mjs` sur le JSON, puis `porte.mjs --texte` sur ce RAPPORT et sur le RÉSUMÉ — **code 0** partout — « 0 nom de personne, 0 contact, 0 texte de paie en clair (128 noms surveillés, relus dans les sources) ». 532 textes mesurés portaient un nom ou un contact ; tous masqués, sélecteur et mesure conservés. Aucune mesure de paie dans ce profil.
 
 Deux remarques sur la porte, pour le chef :
 - **Le nom du produit (celui du dépôt) est dans la liste surveillée** : ma case de modale, qui le portait, devenait `lage⧉[masqué]-band`. Ce n'est pas une personne, et ce tiroir existe sur les 26 écrans de chaque profil — les 4 autres postes vont le rencontrer. J'ai renommé **ma** case en `lage⧉band-schirm` ; je n'ai pas touché à la porte. (La porte `--texte` refuse d'ailleurs ce mot dans ce rapport même : c'est le même faux positif.)
