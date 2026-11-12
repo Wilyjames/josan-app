@@ -131,6 +131,9 @@ describe("train 26 · sondes trg_17_lohndroits sur dokumente_wache_probe", () =>
   // « Folgemonat » et le mois nommé dans lohndroits_lohnabzug_monat_garde). Le monde NUMÉRIQUE les porte. ④ reste
   // exact : le corps numérique, ces greffes NOMMÉES défaites mot pour mot (et seulement elles, chacune exactement une
   // fois), est identique au corps de la prod ; toute autre différence fait toujours tomber ④.
+  // À RETIRER : dans le MÊME train qui pose 20261111429400 ou 20261111429430 en prod (le monde « prod » porte
+  // alors la greffe) — retirer l'entrée de cette migration de GREFFES_AUSSTEHEND ; liste vide → revenir à
+  // « expect(await gardeFn(numerisch)).toEqual(a) » et supprimer ce bloc. Validé par A (…vyt0, 12.11 00:08Z).
   const GREFFES_AUSSTEHEND = [
     ["lohndroits_kraftstoff_konto_garde", "perform public.kraftstoff_beleg_geldfelder_pruefen(v_alt, v_neu); /* 429400 beleg_geldfelder_fest */\n  ", ""],
     ["lohndroits_lohnabzug_monat_garde", "elsif public.lohnabzug_folgemonat_ok(a, e, v_vor) /* 429430 folgemonat */ then\n      null;   -- P053-1 : Abzug auf Folgemonat buchen\n    elsif ((a ->> 'monat') is distinct from (e ->> 'monat')",
