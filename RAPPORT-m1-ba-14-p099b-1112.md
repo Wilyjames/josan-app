@@ -15,3 +15,7 @@ Garde @6dfaaf9adb dans l'arbre, vitest, env -u des VITE_SUPABASE_* ; sous le lan
 ## POINT D'ARRÊT
 
 Livré ; WAGON au 34. Suite : wagon T51 (W1, à recevoir de M1).
+
+## Correctif (12.11.2026, accord de M1 09:56Z) : adresses mortes, jamais `undefined`
+
+Les VITE_SUPABASE_* du paquet valent désormais les adresses MORTES de `scripts/lib/banc-ohne-prod.mjs` (FAUX_URL / FAUX_KEY). Avec `undefined`, `src/supabase.js` retombait sur la prod écrite en dur. La vérification « garde » ignore les valeurs mortes. Sous le piège (garde @6dfaaf9adb, vitest, env -u) : 3/3 fichiers, 9/9 verts, tentatives sortantes : 0.
