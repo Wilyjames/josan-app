@@ -1,0 +1,21 @@
+/* M3.css-cibles-app (12.11.2026, wagon W7-cibles-app) — cibles tactiles ≥ 44 px (WCAG 2.5.8, ordre du propriétaire)
+   sur l'écran Stammdaten (.stamm-schirm) en TACTILE (iPad 1180 px) :
+   ① les champs .inp faisaient 38 à 41 px de haut (styles.js:149, padding 11 px ;
+     la maison ne les met à 44 qu'au téléphone). Un <input> ne porte pas de
+     ::after : il prend min-height:var(--tap). CHANGEMENT VISIBLE de 3 à 6 px
+     de haut, seulement en tactile (au bureau, souris : rien ne bouge).
+   ② « + Mitarbeiter » / « + hinzufügen » (.btn-addp, 38 et 33 px) et le
+     bouton sombre de la barre (.btn-dark, 38 px) : taille VISIBLE inchangée,
+     zone ::after transparente (même geste que navigation/zielZonen.css),
+     inset min(0, (100 % − 44 px) / 2), + 1,5 px sur les côtés (la bordure).
+     « + Mitarbeiter » (33 px) et le bouton sombre en dessous ont 10 px d'écart :
+     les deux zones de 44 px s'y partagent l'écart sans se chevaucher.
+   Feuille à part (stammZiele.css, sur une autre branche, porte l'en-tête) :
+   chargée par KontoUmhaengen.jsx, qu'App.jsx importe statiquement. */
+@media (pointer:coarse){
+ .shell .content .stamm-schirm .inp:not(textarea){min-height:var(--tap,44px)}
+ .shell .content .stamm-schirm .btn-addp,.shell .content .stamm-schirm .btn-dark{position:relative}
+ .shell .content .stamm-schirm .btn-addp::after,.shell .content .stamm-schirm .btn-dark::after{content:"";position:absolute;
+  left:min(-1.5px,calc((100% - var(--tap,44px)) / 2 - 1.5px));right:min(-1.5px,calc((100% - var(--tap,44px)) / 2 - 1.5px));
+  top:min(0px,calc((100% - var(--tap,44px)) / 2));bottom:min(0px,calc((100% - var(--tap,44px)) / 2))}
+}
