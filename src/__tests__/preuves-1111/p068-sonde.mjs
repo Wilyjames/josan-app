@@ -13,7 +13,7 @@ const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ?
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-p068-dist")));
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
-const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
+const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell"].find((p) => p && fs.existsSync(p));   // M2 12.11 : CHROME_PATH d abord, sinon le headless-shell ; plus jamais le chrome complet (qui appelle Google)
 if (!fs.existsSync(path.join(DIST, "index.html"))) {
   Object.assign(process.env, { VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" });
   const { build } = await import("vite");
