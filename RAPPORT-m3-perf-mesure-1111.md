@@ -93,3 +93,14 @@ Résultats :
 - stamm-oeffnen-browser : wagon seul 5 rouges / 9 (le banc mesure la FAUTE App.jsx) ; wagon + FAUTE perf-stamm-01 : 9/9. → banc de FAUTE ; il voyage déjà avec elle sur a/chef-uniques-perfstamm-1111 (qui contient le wagon).
 - perf-rendu-1111-zentraleband-browser : 2/2.
 Aucun processus chrome restant après chaque course.
+
+## Reprise conforme aux décisions A …1mqz (12.11 06:58–07:04Z)
+Un fichier à la fois, par vitest (`npx vitest run <fichier>`). L'arbre local contient la garde (is-ancestor → GARDE-OK). Lanceur-piège M2 (m2/chef-profils-2-1111 @dbe02f51c0, lanceur-sur.sh) : env -u des VITE_SUPABASE_*, puis clés bidon, proxy-piège. dist/ supprimé avant et après.
+- p047-team-schirm-browser :
+  - prod + garde (GARDE-OK 6dfaaf9adb) : ① rouge, tentatives sortantes **39** ;
+  - perf-team + garde (GARDE-OK 2f2489ef80) : ① rouge, tentatives sortantes **38** ;
+  - les tentatives vont toutes vers des hôtes Google (accounts, www, content-autofill, update, android.clients) ; 0 vers Supabase. Le piège les a toutes refusées.
+  - Cause : le banc (déjà en prod) lance le Chromium COMPLET (`executablePath` /opt/pw-browsers/chromium), qui sort tout seul (constat M2). N≠0, donc ce banc n'est PAS conforme en l'état.
+- stamm-oeffnen-browser, wagon + FAUTE perf-stamm-01 + garde (GARDE-OK c6bd1fcf77) : 9/9, tentatives sortantes **0**.
+- perf-rendu-1111-zentraleband-browser + garde (GARDE-OK b88f124068) : 2/2, tentatives sortantes **0**.
+Antérieur, sans piège : p047 joué à ~06:24Z (dans la suite dispoteam) et à 06:47–06:50Z (isolé). Dans ces deux courses, le Chromium complet a pu joindre les hôtes Google ci-dessus par le proxy du conteneur. Aucune adresse Supabase réelle n'était dans l'environnement (bidon).
