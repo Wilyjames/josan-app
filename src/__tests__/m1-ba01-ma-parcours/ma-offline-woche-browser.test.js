@@ -39,7 +39,8 @@ const kv = async (key) => { const r = (await db.query("select value from public.
   return r ? (typeof r.value === "string" ? JSON.parse(r.value) : r.value) : null; };
 
 beforeAll(async () => {
-  for (const k of ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_KEY_PRODUKTION"]) expect(process.env[k], k + " doit être retiré (env -u)").toBeUndefined();
+  // env -u au lancement ; la garde banc-ohne-prod repose ensuite 127.0.0.1:9 : jamais une adresse réelle
+  for (const k of ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_URL_STAGING"]) expect(String(process.env[k] || ""), k).not.toMatch(/supabase\.co/);
   execFileSync("npx", ["vite", "build", "--outDir", DIST, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
     env: { ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
   ({ db } = await weltBauen({ log: () => {} }));
@@ -151,8 +152,12 @@ describe("MA · pointer hors ligne → en ligne → Ganze Woche bestätigen (nav
     const { ctx, page } = await onglet();
     await anmelden(page);
     await tab(page, "plan");
+    // la même carte (la première de la semaine) : son détail montre l'Ist enregistré
+    await page.evaluate(() => { const k = [...document.querySelectorAll('[data-anker="ma-plan-karte"]')].filter((x) => x.getBoundingClientRect().width > 0); if (k[0]) { k[0].scrollIntoView({ block: "center" }); k[0].click(); } });
+    await page.waitForTimeout(1500);
     const text = await page.evaluate(() => document.querySelector(".maapp").innerText);
-    expect(text).toContain(gesetzt.von);
+    expect(text, "le détail de la Schicht, relu du serveur, ne montre pas l'Ist").toContain(gesetzt.von);
+    expect(text).toContain(gesetzt.bis);
     await ctx.close();
   }, 300000);
 
@@ -161,8 +166,14 @@ describe("MA · pointer hors ligne → en ligne → Ganze Woche bestätigen (nav
     const { ctx, page } = await onglet();
     await anmelden(page);
     await tab(page, "plan");
-    const geklickt = await knopf(page, /Ganze Woche bestätigen|Wochenplan bestätigen/);
-    expect(geklickt, "pas de « Ganze Woche bestätigen » sur la semaine du MA").toBeTruthy();
+    // la semaine à confirmer est celle qui vient (le plan envoyé) : on avance d'une semaine au plus deux fois
+    let geklickt = await knopf(page, /Ganze Woche bestätigen|Wochenplan bestätigen/);
+    for (let i = 0; i < 2 && !geklickt; i++) {
+      await page.evaluate(() => document.querySelector('button[aria-label="Nächste Woche"]')?.click()); await page.waitForTimeout(1500);
+      geklickt = await knopf(page, /Ganze Woche bestätigen|Wochenplan bestätigen/);
+    }
+    const sichtbar = await page.evaluate(() => [...document.querySelectorAll("button")].filter((b) => b.getBoundingClientRect().width > 0).map((b) => (b.innerText || b.getAttribute("aria-label") || "").trim().slice(0, 30)).filter(Boolean).join(" · "));
+    expect(geklickt, "pas de « Ganze Woche bestätigen » — boutons visibles : " + sichtbar).toBeTruthy();
     expect(geklickt).not.toMatch(/\[disabled\]/);
     await page.waitForTimeout(1500);
     await knopf(page, /^(Ja|Bestätigen|OK)$/);   // une confirmation, s'il y en a une
