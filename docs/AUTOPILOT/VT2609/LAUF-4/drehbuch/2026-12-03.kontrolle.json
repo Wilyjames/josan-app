@@ -7468,7 +7468,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:686 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -9057,7 +9057,7 @@
     "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -10258,7 +10258,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1404 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -11231,9 +11231,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2801)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2806)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2801",
+   "torOrt": "src/modules/material/repository.js:2806",
    "eingabe": {
     "id": "{id d'une Rückgabe de novembre TOUJOURS en Prüfung (3 × VT2609 Absperrmaterial, B01, M03)}",
     "status": "akzeptiert",
@@ -11263,7 +11263,7 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1885",
+     "zeile": "src/modules/material/repository.js:1890",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -11302,9 +11302,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2783)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2788)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2783",
+   "torOrt": "src/modules/material/repository.js:2788",
    "eingabe": {
     "id": "{id d'une Rückgabe de novembre déjà décidée akzeptiert}",
     "status": "abgelehnt",
@@ -11334,7 +11334,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2019",
+     "zeile": "src/modules/material/repository.js:2024",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -11372,9 +11372,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2742)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2747)",
    "tor": "materialRepository.verbrauchBuchen",
-   "torOrt": "src/modules/material/repository.js:2742",
+   "torOrt": "src/modules/material/repository.js:2747",
    "eingabe": {
     "artikelId": "vt2609-art-verbrauch",
     "name": "VT2609 Verbrauchsmaterial",
@@ -11828,7 +11828,7 @@
     "anker": [
      "wirtschaft.befund.aufgabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:708 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:709 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
    },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
@@ -11896,7 +11896,7 @@
     "anker": [
      "wirtschaft.befund.abschliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:737 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:738 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
    },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
@@ -11978,7 +11978,7 @@
     "anker": [
      "wirtschaft.befund.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:662 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:663 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
    },
    "funktion": [
     "U|wirtschaft|wi-r2"
@@ -12052,7 +12052,7 @@
     "anker": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1721 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1727 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -14961,7 +14961,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:686 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15163,7 +15163,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:686 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -16308,7 +16308,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1424 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1436 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -16887,7 +16887,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1404 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -17644,9 +17644,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2767)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2772)",
    "tor": "materialRepository.ausgabeStornieren",
-   "torOrt": "src/modules/material/repository.js:2767",
+   "torOrt": "src/modules/material/repository.js:2772",
    "eingabe": {
     "id": "{id de l'Ausgabe 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, posée par 2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle}",
     "wer": "Tim Reuter",
@@ -17675,7 +17675,7 @@
      "porte": "materialRepository.ausgabeStornieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1723",
+     "zeile": "src/modules/material/repository.js:1727",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -17717,9 +17717,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2756)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2761)",
    "tor": "materialRepository.bewegungenLeeren",
-   "torOrt": "src/modules/material/repository.js:2756",
+   "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
     "grund": "LAUF 4, essai : journal remis à zéro après la clôture de novembre",
     "wer": "Tim Reuter"
@@ -17784,9 +17784,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2755)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2760)",
    "tor": "materialRepository.bewegungLoeschen",
-   "torOrt": "src/modules/material/repository.js:2755",
+   "torOrt": "src/modules/material/repository.js:2760",
    "eingabe": {
     "id": "{id d'une Bewegung de novembre}",
     "grund": "LAUF 4, essai : mouvement supprimé après la clôture de novembre",
@@ -17852,9 +17852,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2792)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2797)",
    "tor": "materialRepository.bewegungMengeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2792",
+   "torOrt": "src/modules/material/repository.js:2797",
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "menge": 4,
@@ -17884,7 +17884,7 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2129",
+     "zeile": "src/modules/material/repository.js:2134",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -17922,9 +17922,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2770)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2775)",
    "tor": "materialRepository.fehlschlagAufheben",
-   "torOrt": "src/modules/material/repository.js:2770",
+   "torOrt": "src/modules/material/repository.js:2775",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen en novembre : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
     "wer": "Tim Reuter",
@@ -17953,7 +17953,7 @@
      "porte": "materialRepository.fehlschlagAufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1514",
+     "zeile": "src/modules/material/repository.js:1518",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -17991,9 +17991,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2735)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2740)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2735",
+   "torOrt": "src/modules/material/repository.js:2740",
    "eingabe": {
     "id": "{id d'un article PORTANT au moins un mouvement ou une Rückgabe de novembre — jamais l'article de test neuf du GOOD ACTOR, qui n'en a aucun}",
     "grund": "LAUF 4, essai : article supprimé après la clôture de novembre",
@@ -18058,9 +18058,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2743)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2748)",
    "tor": "materialRepository.verbrauchZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2743",
+   "torOrt": "src/modules/material/repository.js:2748",
    "eingabe": {
     "id": "{id d'un Verbrauch confirmé en novembre (Schicht du 27.11)}",
     "grund": "LAUF 4, essai : Verbrauch de novembre retiré après la clôture",
@@ -18572,7 +18572,7 @@
     "anker": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1788 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -20666,9 +20666,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2794)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2799)",
    "tor": "materialRepository.stornoAufheben",
-   "torOrt": "src/modules/material/repository.js:2794",
+   "torOrt": "src/modules/material/repository.js:2799",
    "eingabe": {
     "id": "{id d'une Ausgabe de novembre stornée en novembre}",
     "grund": "LAUF 4, essai : Storno de novembre levé après la clôture",
@@ -20697,7 +20697,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2396",
+     "zeile": "src/modules/material/repository.js:2401",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -20788,7 +20788,7 @@
     "anker": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1819 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1825 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"
@@ -21149,9 +21149,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2793)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2798)",
    "tor": "materialRepository.annahmeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2793",
+   "torOrt": "src/modules/material/repository.js:2798",
    "eingabe": {
     "bewegungId": "{id d'une Ausgabe de novembre répondue en novembre}",
     "annahme": "abgelehnt",
@@ -21181,7 +21181,7 @@
      "porte": "materialRepository.annahmeKorrigieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2242",
+     "zeile": "src/modules/material/repository.js:2247",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",

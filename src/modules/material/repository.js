@@ -29,7 +29,7 @@
 //  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
 //  matériel qu'il porte).
 // ============================================================
-import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(materialRueckgabePruefungNotif(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
+import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(materialRueckgabePruefungNotif(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
 import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
@@ -47,7 +47,7 @@ import { berlinTag } from "../../lib/dates.js";
 import { schalterAn } from "../../data/backendFlag.js";   // BA-05 : interrupteur material_inventarfeld_recht
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, normEinheit, mengeGanzFehler, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler, stueckGanzFehler, stueckRestFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -421,7 +421,7 @@ const kv = {
       ? (artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch }).jeBaustelle[clean(schicht && schicht.baustelle)] ?? null)
       : null;
     const fehler = verbrauchFehler(
-      { artikelId, name: clean(name) || (artikel ? artikel.name : ""), menge, schicht, akteur },
+      { artikelId, name: clean(name) || (artikel ? artikel.name : ""), menge, schicht, akteur, einheit: kandidat.einheit },   // §17.28 : l'unité de LA LIGNE (celle de l'appel, sinon celle de la fiche) — sans elle le juge lisait « Stück » partout et refusait 12,5 Meter
       { ausgegeben });
     if (fehler) throw new Error(fehler);
     const tag = String((schicht && schicht.tag) || "").slice(0, 10);
@@ -801,7 +801,7 @@ const kv = {
       lager: artikel.lager === "buero" ? "buero" : (artikel.lager === "baustelle" ? "baustelle" : null),
       qrAnzahl: zahl(artikel.qrAnzahl),
     };
-    const alt = artikel.id && S.inventar.find((a) => a.id === artikel.id);
+    const alt = artikel.id && S.inventar.find((a) => a.id === artikel.id); if (artikel.id && !alt && artikel.createdAt) throw new Error("Artikel wurde inzwischen gelöscht — bitte neu laden");   // P094-04 : une fiche LUE au magasin (createdAt) dont l'article a été supprimé entre-temps ne le recrée pas en silence
     // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
     // ENVOI N'EST PAS DEUX ARTICLES. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
@@ -942,7 +942,7 @@ const kv = {
     if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung");
     const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
-    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (typ === "ausgabe") { const ganz = mengeGanzFehler(artikel.einheit, m); if (ganz) throw new Error(ganz); }   // P034-02 : une pièce sort entière (la Rückgabe est jugée plus bas par rueckgabeFehler, le juge de l'écran)
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (typ === "ausgabe") { const f = stueckGanzFehler(artikel, m); if (f) throw new Error(f); }   // §17.22 + P034-02 : une pièce sort entière ; la Rückgabe est jugée plus bas par rueckgabeFehler (le juge de l'écran, qui laisse rentrer le reste d'une ancienne demi-pièce — verdict A …2zfy)
     if (typ === "ausgabe" && !clean(baustelle)) throw new Error("Baustelle für die Ausgabe wählen");
     if (typ === "ausgabe" && Array.isArray(gueltigeBaustellen)
       && !gueltigeBaustellen.some((b)=>normName(b)===normName(baustelle)))
@@ -1370,7 +1370,11 @@ const kv = {
         strittigBei: zurueckAufQuelle ? zurueckAufQuelle.empfaenger : null, fehltLautMa: fehltRest || null },
       daten: { ...neu, rueck: rueck ? { ...rueck } : null,
         strittig: zurueckAufQuelle ? { ...zurueckAufQuelle } : null } }];
-    await sSet(MATERIAL_KEY, { ...S,
+    // P004-02 : interrupteur material:uebergabe_tuer (standard AUS → chemin d'aujourd'hui, byte-gleich). EIN : la porte
+    // juge « encore ouverte » sous le verrou du serveur ; une remise déjà répondue JETTE, rien n'est dit « dokumentiert ».
+    const tuer = !DEMO && istTeamModus() && await uebergabeTuerAn()
+      ? await uebergabeTuerSenden({ id, neu, dazu: [rueck, zurueckAufQuelle].filter(Boolean), audit: audit[audit.length - 1] }) : null;
+    if (!(tuer && tuer.gesendet)) await sSet(MATERIAL_KEY, { ...S,
       bewegungen: [...S.bewegungen.map((b) => (b.id === id ? neu : b)),
         ...(rueck ? [rueck] : []), ...(zurueckAufQuelle ? [zurueckAufQuelle] : [])], audit });
     const artikel = S.inventar.find((a)=>a.id===alt.artikelId);
@@ -1656,7 +1660,7 @@ const kv = {
     const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(vonBaustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
-    if (m > draussen) throw new Error("Auf der Quell-Baustelle liegt nicht so viel"); { const ganz = mengeGanzFehler(artikel.einheit, m); if (ganz && Math.abs(m - draussen) > 1e-9) throw new Error(ganz); }   // P034-02 : une pièce se transfère entière ; seul le reste d'une ancienne demi-pièce part tel quel
+    if (m > draussen) throw new Error("Auf der Quell-Baustelle liegt nicht so viel"); { const ganz = stueckRestFehler(artikel, m, draussen); if (ganz) throw new Error(ganz); }   // P034-02 + §17.22 : une pièce se transfère entière ; seul le reste d'une ancienne demi-pièce part tel quel
     const ts = new Date().toISOString();
     const transferId = uid();
     const zs = clean(zustand) || "einsatzbereit";
@@ -1840,13 +1844,14 @@ const kv = {
     if (!artikel) throw new Error("Artikel nicht gefunden");
     const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
-    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (normEinheit(artikel.einheit || "Stück") === "stück" && !Number.isInteger(m)) throw new Error("Stückzahl muss eine ganze Zahl sein");   // P004-01 : une pièce se rend entière (une longueur garde ses décimales)
-    if (!clean(baustelle)) throw new Error("Baustelle wählen");
-    if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
-    if (!fotoId) throw new Error("Foto der Rückgabe ist Pflicht");
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
     const offen = meinMaterial(S.inventar, S.bewegungen, maName)
       .find((x) => x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle));
     const pending = offeneRueckgabeMenge(ohneUngesendete(mitGesendeten(S.rueckgaben), nichtGesendetIds(ausstandEintrag(MATERIAL_KEY))), { artikelId, baustelle, maId, maName });   // K1-MATERIAL-FIX : + ce que CE poste a déjà remis par la porte étroite ; -2 : moins ce qui n'est que garé (le MA la redonne)
+    { const f = stueckRestFehler(artikel, m, offen ? Math.max(0, offen.menge - pending) : 0); if (f) throw new Error(f); }   // P004-01 : une pièce se rend entière (une longueur garde ses décimales) — §17.22 : juge de FAMILLE ; verdict A …2zfy : le reste exact d'une ancienne demi-pièce rentre
+    if (!clean(baustelle)) throw new Error("Baustelle wählen");
+    if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
+    if (!fotoId) throw new Error("Foto der Rückgabe ist Pflicht");
     if (!offen || m > Math.max(0, offen.menge - pending))
       throw new Error("Rückgabemenge ist höher als die noch zugeordnete Menge"); const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ: "rueckgabe", baustelle }, S.bewegungen); if (einheitProblem) throw new Error(einheitProblem); // 27.10.2026 · audit n°8 ① — le registre de l'unité est lu DÈS le dépôt
     const neu = {
@@ -2154,41 +2159,41 @@ const kv = {
     if (alt.storniert || alt.fehlgeschlagen)
       throw new Error("Diese Buchung ist storniert oder fehlgeschlagen — erst aufheben, dann korrigieren");
     // ============================================================
-    //  DETTE NOMMÉE — 17.09.2026. UN TRANSFERT EST UNE OPÉRATION ÉCRITE EN
-    //  DEUX LIGNES, ET CETTE PORTE N'EN VOIT QU'UNE.
+    //  DETTE DU 17.09.2026 — FERMÉE LE 11.11.2026 (revue c-material).
+    //  UN TRANSFERT EST UNE OPÉRATION ÉCRITE EN DEUX LIGNES, ET CETTE
+    //  PORTE N'EN VOYAIT QU'UNE.
     //
-    //  LE CONSTAT EST JUSTE, ET IL RESTE OUVERT. `transferBuchen` (l. ~890)
-    //  pose une Rückgabe sur la Baustelle source et une Ausgabe sur la cible,
-    //  liées par `transferId` et portant la MÊME Menge. Corriger ici une seule
-    //  des deux laisse l'autre à l'ancien chiffre : le stock gagne (ou perd) la
-    //  différence d'une marchandise qui n'est jamais passée par le Lager, et
-    //  aucun écran ne le dit. Les plafonds du dessous ne peuvent pas le voir —
-    //  ils comptent la ligne jumelle comme du stock ordinaire.
+    //  LE CONSTAT, TEL QU'IL ÉTAIT ÉCRIT ICI. `transferBuchen` (l. ~1640)
+    //  pose une Rückgabe sur la Baustelle source et une Ausgabe sur la
+    //  cible, liées par `transferId` et portant la MÊME Menge. Corriger
+    //  ici une seule des deux laissait l'autre à l'ancien chiffre : le
+    //  stock gagnait (ou perdait) la différence d'une marchandise qui
+    //  n'est jamais passée par le Lager, et aucun écran ne le disait.
+    //  Les plafonds du dessous ne peuvent pas le voir — ils comptent la
+    //  ligne jumelle comme du stock ordinaire.
     //
-    //  POURQUOI LE CORRECTIF DU 17.09 A ÉTÉ RETIRÉ. Il fermait la porte par un
-    //  refus, et un refus de cette maison NOMME sa raison : cela faisait entrer
-    //  une phrase allemande visible neuve, que le banc des six langues
-    //  (`agenten-axe-r11-a8-die-sechs-sprachen-des-lagers`) rougit tant qu'elle
-    //  n'a pas ses cinq traductions. Aucune phrase déjà traduite ne dit ceci, et
-    //  `src/i18n.auto.js` n'appartenait pas à la session. Un correctif déguisé
-    //  (refus muet, ou message assemblé que le banc ne sait pas lire) aurait été
-    //  pire que le trou : le garde a raison contre nous.
+    //  POURQUOI C'EST POSSIBLE AUJOURD'HUI. Le correctif du 17.09 avait
+    //  été retiré pour UNE raison, écrite ici : un refus NOMME sa raison,
+    //  il faisait donc entrer une phrase allemande visible neuve, que le
+    //  banc des six langues rougissait tant qu'elle n'avait pas ses cinq
+    //  traductions. Cet obstacle N'EXISTE PLUS : depuis le 26.10 la maison
+    //  ne parle QU'ALLEMAND (décision du propriétaire — `src/i18n.js` :
+    //  « le texte allemand EST la clé », `tt` est l'identité, les cinq
+    //  dictionnaires sont supprimés). La phrase ci-dessous ne doit plus
+    //  ses traductions à personne.
     //
-    //  CE QU'IL FAUT POUR LE FAIRE PROPREMENT, ET DANS CET ORDRE :
-    //   ① le pupitre tranche la règle — soit la paire se refuse ici, soit le
-    //      delta s'applique AUX DEUX lignes du même `transferId` en une seule
-    //      écriture, plafonds pesés des deux côtés (Lager pour l'Ausgabe,
-    //      Baustelle source pour la Rückgabe), et la chaîne d'acceptation
-    //      (`uebergabeBestaetigen` / `annahmeKorrigieren`) recalculée derrière ;
-    //   ② si c'est le refus : sa phrase allemande part en `i18n_manquant` avec
-    //      ses cinq langues, et le banc exige alors qu'elle sorte de la dette ;
-    //   ③ si c'est la correction jumelée : aucune phrase neuve n'est nécessaire,
-    //      les plafonds parlent déjà les six langues.
-    //
-    //  EN ATTENDANT, LE TROU EST OUVERT ET IL EST ÉCRIT ICI. `alt.transferId`
-    //  est le champ qui le détecte.
+    //  CE QUE JE TRANCHE, ET POURQUOI (Wilfrid absent, 11.11). Des deux
+    //  voies que cette dette nomme, je prends ① « la paire se refuse ».
+    //  La correction jumelée (②) demande de peser les plafonds des DEUX
+    //  côtés et de recalculer derrière la chaîne d'acceptation
+    //  (`uebergabeBestaetigen` / `annahmeKorrigieren`) : c'est une règle
+    //  neuve, pas une réparation, et une erreur y ÉCRIT du stock. Le refus,
+    //  lui, ne peut rien casser et il DIT le fait. Le jour où le pupitre
+    //  veut la correction jumelée, elle remplace cette ligne — rien d'autre
+    //  à défaire. SIGNALÉ AVEC : il n'existe pas non plus de storno au
+    //  niveau du TRANSFERT (`ausgabeStornieren` ne tient qu'une jambe).
     // ============================================================
-    const neuM = zahl(menge);
+    if (alt.transferId) throw new Error("Ein Transfer besteht aus zwei Buchungen (Rückgabe auf der Quelle, Ausgabe auf dem Ziel) — eine davon allein lässt sich nicht korrigieren"); const neuM = zahl(menge);
     if (!(neuM > 0)) throw new Error("Menge muss größer 0 sein");
     const altM = zahl(alt.menge) || 0;
     if (neuM === altM) return alt; // idempotent — pas de trace pour un non-geste
@@ -2507,7 +2512,7 @@ const kv = {
     if (!clean(grund)) throw new Error(art === "verlust"
       ? "Der Grund des Verlusts ist Pflicht" : "Die Beschreibung des Schadens ist Pflicht");
     const unit = einheitZahl(einheitNr); const m = unit ? 1 : zahl(menge); // 27.10.2026 · audit n°8 ③ — une unité perdue est UNE pièce, et nommée
-    if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); { const f = stueckGanzFehler(artikel, m); if (f) throw new Error(f); }   // §17.22 : une demi-pièce ne se perd pas non plus
     const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(baustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;

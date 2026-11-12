@@ -177,7 +177,7 @@ export function leerfahrten(fahrten, datum) {
     const platzWoanders = andere.reduce((s, x) => s + freiePlaetze(x), 0);
     if (andere.length && platzWoanders >= 1)
       out.push({ fahrtId: f.id, baustelle: f.baustelle, fahrer: f.fahrerName,
-        text: `${f.fahrerName || "?"} fährt allein nach ${f.baustelle} — ${platzWoanders} freie(r) Platz/Plätze in anderen Autos` });
+        text: `${f.fahrerName || "?"} fährt allein nach ${f.baustelle} — ${platzWoanders} ${platzWoanders === 1 ? "freier Platz" : "freie Plätze"} in anderen Autos` });
   }
   return out;
 }
@@ -186,7 +186,7 @@ export function fahrtFehler(f) {
   if (!clean(f && f.datum)) return "Datum ist Pflicht";
   if (!clean(f && f.baustelle)) return "Ziel (Baustelle) ist Pflicht";
   if (!clean(f && f.fahrerName) && !(f && f.fahrerId)) return "Fahrer ist Pflicht";
-  if (f.plaetze != null && String(f.plaetze) !== "" && !(+f.plaetze >= 0)) return "Plätze: Zahl ≥ 0";
+  if (f.plaetze != null && String(f.plaetze) !== "" && !(+f.plaetze >= 0)) return "Plätze: Zahl ≥ 0"; if (clean(f.abfahrtZeit) && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(clean(f.abfahrtZeit))) return "Abfahrt: Uhrzeit HH:MM";   // P069-05
   return null;
 }
 
@@ -1532,11 +1532,11 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = 
   //  recompose depuis les km et la règle affichée, ARRONDIE UNE FOIS (le Q25
   //  « l'écran se recompose toujours ») ; sans elle, la lecture d'avant.
   // ============================================================
-  if (regeln) {
-    const R = fgRegelnMitStandard(regeln);
-    for (const t of [st.geschaetzt, st.bestaetigtReal]) {
-      t.liter = R1(t.km * (+R.verbrauchL100 || 0) / 100);
-      t.betrag = R2(t.liter * (+R.kraftstoffPreis || 0));
+  if (regeln) {   // BA-05 · G-07b (décision M1, 12.11.2026) : la tuile = la SOMME DES CARTES affichées (chaque carte arrondie comme elle s'affiche, `ersparnisAnzeige`), ce que la GF et le Büro vérifient à la main — plus « arrondie une fois »
+    const karten = (fahrgemeinschaften || []).filter((f) => f && f.status === "Bestätigt" && f.kmErsparnis != null).map((f) => ({ real: !!f.durchgefuehrt, k: ersparnisAnzeige(f, regeln) }));
+    for (const [t, nurReal] of [[st.geschaetzt, false], [st.bestaetigtReal, true]]) {
+      t.liter = R1(karten.filter((x) => !nurReal || x.real).reduce((s, x) => s + (x.k.liter || 0), 0));
+      t.betrag = R2(karten.filter((x) => !nurReal || x.real).reduce((s, x) => s + (x.k.betrag || 0), 0));
     }
   }
   return st;
@@ -1690,4 +1690,32 @@ export function ersparnisAnzeige(x, regeln) {
   const R = fgRegelnMitStandard(regeln);
   const liter = R1(+x.kmErsparnis * (+R.verbrauchL100 || 0) / 100);
   return { km: +x.kmErsparnis, liter, betrag: R2(liter * (+R.kraftstoffPreis || 0)) };
+}
+
+// ============================================================
+//  PR-dispo-c-01 / -02 (MAJEURS, 11.11.2026) — UNE VOITURE, UN CONDUCTEUR : UNE FAHRT À LA FOIS.
+//  Deux Disponenten donnaient le même véhicule (ou le même conducteur) à deux Fahrten le même jour à la même
+//  heure : le magasin rejouait bien le perdant, mais aucune RÈGLE ne relisait la liste fraîche. Elle est ici,
+//  appelée par `anlegen` et `aendern` APRÈS la relecture (`sSeriell` : elle vaut aussi pour la course).
+//  Même jour + (même heure, ou une heure vide de l'un des deux côtés) = collision. Deux heures différentes
+//  le même jour restent permises (aller du matin, autre course l'après-midi). « privat » n'est pas un véhicule.
+// ============================================================
+const zeitGleich = (a, b) => !clean(a) || !clean(b) || clean(a) === clean(b);
+export function belegungsFehler(fahrten, kandidat, { ausserId = null, fahrzeuge = null } = {}) {
+  const k = kandidat || {};
+  if (!k.datum) return null;
+  const andere = (fahrten || []).filter((x) => x && x.id !== ausserId && x.datum === k.datum && zeitGleich(x.abfahrtZeit, k.abfahrtZeit));
+  const tag = String(k.datum).split("-").reverse().join(".");
+  if (k.fahrzeugId && k.fahrzeugId !== "privat") {
+    const f = andere.find((x) => x.fahrzeugId === k.fahrzeugId);
+    if (f) {
+      const fz = (fahrzeuge || []).find((x) => x && x.id === k.fahrzeugId);
+      return `Fahrzeug ${clean(fz && fz.kennzeichen) || k.fahrzeugId} fährt am ${tag} schon: ${clean(f.baustelle) || "—"} (${clean(f.fahrerName) || "—"}) — anderes Fahrzeug wählen.`;
+    }
+  }
+  if (k.fahrerId) {
+    const f = andere.find((x) => x.fahrerId === k.fahrerId);
+    if (f) return `${clean(k.fahrerName) || clean(f.fahrerName) || "Der Fahrer"} fährt am ${tag} schon als Fahrer: ${clean(f.baustelle) || "—"} — anderen Fahrer wählen.`;
+  }
+  return null;
 }

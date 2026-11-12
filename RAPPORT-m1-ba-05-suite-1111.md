@@ -23,6 +23,10 @@ Base `a6d314d568` + `coord/train-ecrans-5`. La suite de `m1/ba-05-material-1111`
 | G-07a | fahrgemeinschaft/repository.js | l'heure de la Zusage est celle de Berlin | idem |
 | AB2-6 | FgProbleme | au-delà de 8 cas clarifiés, « alle geklärten Fälle zeigen » | ba05-ab2-6-alle-geklaert |
 | AB2-0 | fuhrpark/meineMeldungen.js | « mes signalements » Fuhrpark ; le droit serveur existant est prouvé | ba05-meine-meldungen-pglite |
+| G-07b (décision M1) | fahrgemeinschaft/logic.js | la tuile Statistik est la SOMME DES CARTES affichées (chaque carte arrondie comme elle s'affiche) ; l'assertion AUD-D13-003 « arrondi une fois » est réécrite avec la décision (3,7 L · 6,66 €) | ba05-g07b-summe-der-karten |
+| mitarbeiter-1 (décision M1, B) | material/maWorte.js, MaterialMaBereich | phrase du motif à autorité unique (MA_GRUND_PFLICHT) ; la réception partielle le dit AVANT l'envoi | n291 ⑤⑥⑦⑨ |
+| mitarbeiter-2 (décision M1, B) | MaterialMaBereich | la consigne « Prüfe Foto… » s'allume tant que la photo n'est pas ouverte (pas d'infobulle) | n310 ⑨ |
+| material-7 (décision M1, A) | bestandslage.js, MaterialLage | « Team » = même Baustelle ; « Für Baustelle » ; prop freigeworden (App.jsx en FAUTE à A.u-app1, …2v1c) | ba05-material-7-wiederverwendung |
 | AB-11 (FG) | fahrgemeinschaft/meineMeldungen.js | « mes signalements » FG ; le droit serveur existant (projecteur `fg_probleme`) est prouvé | ba05-fg-probleme-eigene-pglite |
 
 `fahrgemeinschaft/repository.js` et `logic.js` gardent leur nombre de lignes (elles sont citées par numéro).
@@ -40,8 +44,14 @@ Base `a6d314d568` + `coord/train-ecrans-5`. La suite de `m1/ba-05-material-1111`
 
 ## 4. Laissé, avec la raison
 
-- mitarbeiter-1 / -2 (MaterialMaBereich) : le code écrit qu'ils sont « à trancher au pupitre » (n291 ⑨, n310 ⑨). J'attends la décision de M1.
-- material-7 (wiederverwendung) : les positions d'App.jsx ne portent ni team ni storniert. Trou de conception, signalé à A.
-- G-07b (arrondi Statistik 11,70 contre 11,52) : « à trancher », la question est posée à M1.
+- mitarbeiter-1, mitarbeiter-2, material-7 : tranchés par M1 le 12.11 (voir §1). Les questions et les options sont gardées dans l'historique git de ce fichier.
 - G-03 : CONNUE, porteur `a/rev-fahrgemeinschaft-1111`.
 - Rouges qui ne viennent pas de moi (rouges aussi sans mes commits, vérifié dans une worktree à part) : p027-5 (mod-dispoteam), r1-nachzug ② (qcm), lauf4/sceaux-morts ② (porté à A par M1).
+
+## 5. Rejeu A7 « Material nicht erhalten » (m2/zero-material-ma-1111 @03933ede55, fusion locale jetable, rien poussé)
+
+MARCHE au navigateur 390×844. Plan Sakra semé par la vraie RPC : 150 SA, aujourd'hui, Material planifié.
+- AUS : le toast 42501 d'aujourd'hui, rien d'écrit.
+- EIN : « Materialwirtschaft informiert », le signalement est écrit, le stock reste à 10, le Lager voit « Material nicht erhalten … Karlsruhe Gbf · 1 » et la cloche passe de 1 à 2.
+- RÉSERVE : sur une base sans ligne state:material, le même geste tombe sur « inventar: neuer Eintrag wird hier nicht angelegt » (le catalogue dérivé part avec l'écriture). Signalé à M2.
+RENDU à M1 et M2 (…89kb, …zskd).
