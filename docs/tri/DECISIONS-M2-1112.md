@@ -42,3 +42,13 @@ Les 24 messages sans décision : …o7nt, …plr2, …amd5, …c5us, …t32p, �
 - **#7 FERMÉ** : M2.fautes-serveur avait déjà corrigé `VerbrauchWoche.jsx:236` sur `m2/r7xm-1112` @909ef5be1a (garde `if (schalterAn(KS_ALARM_SERVER_SCHALTER)) return;`), RENDU 35 envoyé (…02fc). `kraftstoff:alarm_server` reste AUS jusqu'au train qui porte 909ef5be1a.
 - **#9 À FERMER, déjà en prod** (A.u-app1, …i02t) : 81c6360475 (ba-07 F7) et c47c497242 sont dans la prod @ed7fbec01e (`wirtschaft.js:1469/1476`, `WirtschaftCockpit.jsx:149`). Le banc existe sous son nom final, `src/modules/statistik/__tests__/ba07-05-lohn-vorlaeufig-ohne-warnung.test.js`. Rejoué sur la prod, sans navigateur, avec 2 voisins : 15/15. Rien à porter.
 - **#11 FERMÉ** : le numéro existe déjà : `20261111431000_team_buendel_lesen.sql` (m3/perf-team-1111 @5d85b82050), dans le train 34 avec le OUI d'A.mig (…m859). Si une v2 est voulue, A.mig donnera un numéro de la réserve M2 (431330 et suivants).
+- **#1 FAIT** par A.chef-lib (…7luf) : `a/g13-demo-1112` @9a69fcc873, base prod ed7fbec01e, merge-tree propre, aucune migration.
+  - (b), sans AUS : en mode équipe, la garde refuse d'allumer la Globale Demo quand « planung » vaut tables.
+  - (a), derrière AUS `planung:globale_demo_kv` : le plan de la démo reste au KV `demo:`.
+  - Fiche `docs/schalter/planung-globale-demo-kv.md`. Banc g13 : 7/7, 2 rouges sans les deux lignes.
+  - Condition ferme tenue : rien n'efface `plan_woche`.
+  - **Reste ouvert (déclaré)** :
+    - une démo DÉJÀ allumée n'est pas revérifiée (étape 2 de la garde) ;
+    - la **liste en lecture des semaines de démo** dans `plan_woche` n'est pas faite, parce qu'A.chef-lib n'a pas de lecture de la prod. Il faut un lecteur de la prod (lecture seule) : clé KV `app:demoglobal` et entrées du verlauf d'activation, puis les lignes de `plan_woche` concernées. Porteur à nommer par M2.
+- **#2 NOTÉ** par A.chef-lib : rien à coder.
+- **#3 FAIT** : `a/heritage-n15-n26-1112` @8078d83907. Les deux bancs sont renommés `rev-ln-n15-…` et `rev-verlauf-n26-…` (11/11) ; la citation de la fiche est mise à jour ; les migrations 304000–304300 ne sont pas touchées.
