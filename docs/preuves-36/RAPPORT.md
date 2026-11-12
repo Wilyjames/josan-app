@@ -13,3 +13,16 @@ N = connexions sortantes ACCEPTÉES hors local (doit valoir 0). R = sondes refus
 | v10.oeil-sol-propre-port-libre | 35 @75ab3cf2d4 | ROUGE 3/3 | 0 | 0 |
 
 Cause du rouge oeil-sol-propre : le banc lance `npm run build` ; vite.config refuse le build sans VITE_SUPABASE_*_STAGING, que le piège retire (R3). Environnement, pas l'app. Question à M1 (…cptl).
+
+## Complément 22:05Z — tête du 35 avancée à @05903c7a7c ; bancs M3
+| banc | tête | résultat | N | R |
+|---|---|---|---|---|
+| agenten-11-09-rezepte + scroll-ueberall + hotfix4-signatur-pad-layout + v10.ladewache + p030-5 ×2 (6 fichiers, 135 tests) | 35 @05903c7a7c | VERT | 0 | 130 (google) |
+| les mêmes 6 | ln-ordre m3/ln-ordre-w5b-3-1112 @bd858bd314 | VERT | 0 | 127 (google) |
+| banc-contraste.nav (W9) | 35 @05903c7a7c + W11 @4d09fd1a59 + W9 @6e69e5adf7 + LN @49173f3310 + outils @307c3bc25b | VERT | 0 | 0 |
+| sticky-peinture (W11) | même arbre | ROUGE | 0 | 0 |
+| ma-remesure (W11) | même arbre | ROUGE | 0 | 0 |
+
+Cause sticky et ma : M3_MID (slug du harnais MA de la démo) n'est pas fourni par la consigne ; maMid() lève. Demandé à M3.css-finir (…mes6), sans écrire la valeur sur le bus.
+rechte-rt : preuve navigateur « reconnexion pendant removeChannel » ABSENTE (aucun fichier), déclarée (décision M2).
+W1 vitesse (M3.vitesse) : outil bank.mjs introuvable, hors vitest ; enveloppe demandée (…fnyn).
