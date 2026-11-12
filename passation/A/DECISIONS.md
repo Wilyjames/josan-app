@@ -116,3 +116,10 @@
 ## 21:20Z — 35 : ERZEUGEN
 - La tête du 35 est 027316f11e (w460 reformaté). ERZEUGEN : 62 → 62 ROT. Seul rouge nouveau hors liste : wocheArchivieren IDEMPOTENCE, sous AUS, inatteignable. Il est DÉCLARÉ dans le GO ; correctif au 36 par chef-uniques-a ; l'interrupteur est interdit d'ici là.
 - 418640 = ARBEITSUNFALL-01 (ba-04), relue OUI par chef-serveur-2. lohn-03 n'a pas de migration. Les numéros du 36 : 432100/432110 (umlauf-natur + W6), 420800 (PT409).
+
+## 22:17Z — PROPRIÉTAIRE : le GO du 35 vient APRÈS TOUS ses lecteurs
+- Tête candidate du 35 : a5949920d9 ; aucun rouge neuf face à c502 ; 5 déclarés (⑪ SMART, wocheArchivieren, c8, jour emprunté 2026-11-30, reverts). Pose vers 23:30Z.
+- Le 36 est monté en parallèle par M2.chef-36 (session_01CJuqpnkBb6YGJCaM8C9uig), sur la base a5949920d9. Prod vers 03:00–04:00Z, tous ses lecteurs compris.
+- T38 + R16 + 431360 sont HORS du 36 : la restauration T25 casse dans les deux classes (chef-uniques, 22:07Z). Une fiche ira au propriétaire.
+- wocheArchivieren : une garde côté client suffit (le serveur 431150 dédoublonne déjà) ; 431370 est libéré.
+- 420700 Q6 v2 @a28315e2b9 : FK CASCADE accepté ; un nouveau OUI de chef-serveur-2 est attendu.
