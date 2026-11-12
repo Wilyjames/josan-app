@@ -401,3 +401,8 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 ## LOGO V2 33d EN PROD (41e9dfc9f7)
 - manifest (icône monochrome), images, desktop/windows. 43 bancs ciblés sans navigateur : 526/526, 0 changement (DELTA-33d.md).
 - Compte inchangé : 411 / 0 / 37 / 17 / 79 / 12 = 556.
+
+## INCIDENT (déclaré 09:36:53Z, ordre de M2 09:36Z)
+- 12.11 ~09:20Z : j'ai modifié le lanceur scratchpad/runpass.sh (ajout d'une tâche prioritaire) PENDANT un passage navigateur (banc 403/405, profil teamleiter, m2/banc-403-405-1112 @3814af05f1, 09:15:52Z–09:25:12Z). bash lit un script au fil de l'eau : une ligne coupée a fini en « command not found » (code 127) et a écrasé la sortie vitest ; le N imprimé est perdu.
+- Preuve de 0 tentative sortante pour ce créneau : le journal du piège de ce passage (PIEGE_LOG, remis à zéro au départ du lanceur, une ligne par tentative ; N = wc -l) est VIDE : passlog/092512-rnf-403-405-responsive-dunkel.rouge.test.js.txt.piege, 0 octet. La ligne coupée ne relançait pas le lanceur (préfixe PIEGE_LOG absent) : ce journal est bien celui du passage.
+- Mesures : résultat teamleiter jeté et rejoué ; un lanceur n'est plus JAMAIS modifié pendant un passage : on modifie une copie, lancée au passage suivant.
