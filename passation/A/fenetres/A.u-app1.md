@@ -1,4 +1,4 @@
-# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 13:20Z
+# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 13:10Z
 ## Rôle et fichiers dont je suis le seul auteur
 Fenêtre de A.chef-uniques (session_016ocQJbAK3xyVBTf2pLvKnF). Poste : src/legacy/App.jsx, par remplacements seuls (wc 22520).
 Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__tests__/t36/ (E1/E2 + _analyse.js + fixtures), src/__tests__/_quelle.js, src/modules/stammdaten/StammdatenSchirm.jsx, docs/t36/STAMMDATEN-AUS-APP-JSX.md.
@@ -16,7 +16,7 @@ Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__
 - EN COURS : suite complète non navigateur de T36 sur @c1979c3b8d, worktree scratchpad/wd, tranche 1/3 lancée 12:16Z (12:48Z : toujours en cours, pas de FAIL vu) (une tranche par tâche de fond, sorties scratchpad/t36-voll-<i>.json). Exclus : 136 fichiers chromium/playwright + **/*browser*. env -u des 6 VITE_SUPABASE_*. dist/ supprimé entre tranches.
 - 12:48Z ÉCART (1re infraction de la fenêtre, déclaré …ipfa/…lj8g) : le --exclude CLI ne s'applique pas aux projects de vite.config → 52 bancs Chromium ont tourné dans la tranche 1 sans lanceur-piège (garde 6dfaaf9adb présente, vitest, env -u ; 0 trace supabase.co/josan-cockpit). Tranches 2/3 SUSPENDUES jusqu'à l'OK de M2. PIÈGE : ne jamais exclure par --exclude ; passer une liste explicite vérifiée par vitest list.
 - Tranche 1 : 7922 fichiers, 21973 tests, 6 rouges (v10.oeil-sol-propre-port-libre ×3, leser-anker-poser ⑬, sceaux-morts ②, p047 ① connu).
-- 13:1xZ : OK de M2 et de chef-uniques-a (…tns0). Listes refaites : filtre transitif élargi (scratchpad/filtre-large.mjs) → 364 écartés, 4626 à jouer en parts a et b de 2313 ; preuve vitest list --filesOnly 0 écarté ; lancer par « node node_modules/vitest/vitest.mjs run » (npx refuse la longue liste, rc 249). Part a relancée vers 13:15Z (scratchpad/liste.sh a), puis liste.sh b.
+- 13:1xZ : OK de M2 et de chef-uniques-a (…tns0). Listes refaites : filtre transitif élargi (scratchpad/filtre-large.mjs) → 364 écartés, 4626 à jouer en parts a et b de 2313 ; preuve vitest list --filesOnly 0 écarté ; lancer par « node node_modules/vitest/vitest.mjs run » (npx refuse la longue liste, rc 249). Part a relancée vers 13:07Z (scratchpad/liste.sh a), puis liste.sh b.
 - Les 5 rouges de la tranche 1 sont aussi rouges sur la prod @ed7fbec01e : préexistants.
 - zero-nav @25bb519e03 : relu OK par chef-uniques-a, routé au 35 sous condition de la preuve sous piège (chef-preuves …tbzv). Bancs navigateur T36 (8) envoyés à chef-preuves (…71k8).
 - Prod = coord/train-ecrans-5 @ed7fbec01e.
