@@ -41,7 +41,7 @@ import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   // 05.09.2026 · décision 9 — « un Vorschuss par jour », jugé à CETTE porte
   // et non plus au brouillon (voir le bloc de timeline.js qui la porte).
   offenerVorschussAmTag, vorschussHeuteSchonText } from "./timeline.js";
-import { notationRepository } from "../notation/repository.js";
+import { notationRepository } from "../notation/repository.js"; import { eigenerVorschussFehler } from "./vorschussNichtSelbst.js";   // zéro S2 client (audit komm 1111) : son propre Vorschuss se décide par une autre personne
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 // DÉCISION n°245 : une règle qui filtre une Schicht vit AU MAGASIN — l'écran
 // garde le refus motivé, il n'est plus la seule serrure. Voir schichtTor.js
@@ -554,7 +554,7 @@ const kv = {
     const rolleGenannt = genannteRolle(bearbeitetVon);
     if ((status === "genehmigt" || status === "abgelehnt")
       && rolleGenannt && !kannBearbeiten(rolleGenannt, a.typ))
-      throw new Error(nichtZustaendigText(a.typ));
+      throw new Error(nichtZustaendigText(a.typ)); const selbstFehler = eigenerVorschussFehler(a, status); if (selbstFehler) throw new Error(selbstFehler);   // zéro S2 client : sous read_from["antraege.vorschuss_nicht_selbst"] = "ein", pas de décision sur son propre Vorschuss (même refus que le serveur, 20261111429100) ; AUS : rien
     // §7 — le chemin autorisé est tenu ICI aussi : l'écran peut se tromper
     // de bouton, le magasin ne doit pas suivre. « Rückfrage » exige une
     // question écrite — sinon le demandeur reçoit une attente sans objet.
