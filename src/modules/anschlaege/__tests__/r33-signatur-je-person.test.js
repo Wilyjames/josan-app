@@ -60,7 +60,7 @@ it("die Sitzung trägt die E-Mail, und das Brett signiert über dispoLeser", asy
   setVerlaufAkteur(null);
   const { readFileSync } = await import("node:fs");
   const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-  expect(app).toMatch(/droles:droleList,email:account\?\.email\|\|""\}\);/);
+  expect(app).toMatch(/droles:droleList,email:account\?\.email\|\|"",maId:account\?\.mitarbeiter_id\|\|""\}\);/);   // S2 client : + maId
   expect(app).toMatch(/const dl=dispoLeser\(\{email:\(a&&a\.email\)\|\|"",name:n,drole\},\{dispoProfile:dispoProfiles\}\);/);
   expect(app).toMatch(/return \{istDispo:true,drole,id:dl\.id,frueher:dl\.frueher,/);
   expect(app).not.toMatch(/id:n\?\("d:"\+slug\(n\)\):\("drole:"\+drole\)/);

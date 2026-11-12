@@ -133,7 +133,7 @@ describe("W3f · la lecture du démarrage précède le profil (ordre réel de l'
   it("l'app donne à l'acteur TOUS les rôles du compte", () => {
     const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     // R3.3 : plus l'e-mail du compte (Signatur je Person, Anschläge).
-    expect(APP).toContain('rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,email:account?.email||""});');
+    expect(APP).toContain('rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,email:account?.email||"",maId:account?.mitarbeiter_id||""});');   // S2 client : + maId
   });
   it("hors app (rien d'annoncé) : sans profil, le serveur reste juge, comme avant", async () => {
     setVerlaufAkteur(null);
