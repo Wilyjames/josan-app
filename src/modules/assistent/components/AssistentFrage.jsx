@@ -30,6 +30,7 @@ import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag 
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
+import { lernenAn, lernenLesen, lernenMerken, lernenZuruecksetzen, beispieleOrdnen, weniger as lernenWeniger, LERNEN_SCHWELLE } from "../lernenRepository.js";   // SMART JA8 (12.11) : Josan apprend des refus (josan.lernen ; AUS : rien)
 import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken, handbuchNebenBefehl, befehlEintrag } from "../kiFluss.js";
 import { heuteLage } from "../../../lib/assistent/heute.js"; import { lesartSatz, korrigierteFrage, zeigtRueckmeldung, relaisErgebnis } from "../fadenRegeln.js";   // audit 11.11.2026
 import {
@@ -57,7 +58,6 @@ import {
 } from "../../../lib/assistent/rueckmeldung.js";
 import AuftraegeListe from "./AuftraegeListe.jsx";
 import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx";
-import { lernenAn, lernenLesen, lernenMerken, lernenZuruecksetzen, beispieleOrdnen, weniger as lernenWeniger, LERNEN_SCHWELLE } from "../lernenRepository.js";   // SMART JA8 (12.11) : Josan apprend des refus (josan.lernen ; AUS : rien)
 import { gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js";
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
