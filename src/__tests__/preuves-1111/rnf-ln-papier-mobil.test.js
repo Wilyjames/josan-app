@@ -101,7 +101,11 @@ describe(`HOTFIX LN-PAPIER · écran 07 au téléphone (${LN_AN ? "AN" : "AUS"})
           await page.locator('[data-anker="ln.schicht.ln-hochladen"]').first().tap().catch(async () => { await page.locator('[data-anker="ln.schicht.ln-hochladen"]').first().click(); });
           const chooser = await fc;
           z.upload = { chooser: !!chooser, accept: chooser ? await chooser.element().getAttribute("accept") : null };
-          if (chooser) { await chooser.setFiles({ name: `IMG-20261112-WA0007-${drole}-${gname}.png`, mimeType: "image/png", buffer: foto() }); await warten(6000); }
+          if (chooser) { await chooser.setFiles({ name: `IMG-20261112-WA0007-${drole}-${gname}.png`, mimeType: "image/png", buffer: foto() }); await warten(2500);
+            // 17:57Z : 2e dépôt sur la même Schicht → modale de l'app « Geprüften Leistungsnachweis ersetzen? » : relevée, puis « Ja, ersetzen ».
+            z.ersetzenModal = await page.evaluate(() => { const b = [...document.querySelectorAll("button")].find((x) => (x.innerText || "").trim() === "Ja, ersetzen" && x.getBoundingClientRect().width > 0);
+              if (!b) return null; const titel = (b.closest("[role=dialog], .modal, .sheet, div") || document.body).innerText.split("\n").find((l) => /ersetzen\?/.test(l)) || ""; b.click(); return titel.trim() || "Ja, ersetzen"; });
+            await warten(5000); }
           z.upload.hoch = hoch.slice(vorN);
           z.uploadDb = await dbSeit(tU, `IMG-20261112-WA0007-${drole}-${gname}`);
           z.upload.meldung = await page.evaluate(() => [...document.querySelectorAll(".toast, [role=status], [role=alert]")].map((e) => (e.innerText || "").trim()).filter(Boolean).slice(-3));
