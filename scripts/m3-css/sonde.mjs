@@ -8,14 +8,14 @@
 //  12.11 : tactile simulé ≤ 1180 (hasTouch), souris au-delà ; --onglets mesure aussi chaque onglet interne (case « écran›onglet »).
 //  Une ligne JSON par mesure : {profil, theme, view, breite, cls, …messen()}.
 //  Les écrans d'un profil sont lus dans SON menu latéral (.side [data-view]) ;
-//  le Mitarbeiter (?dev=ma&mid=timon-neuber&welt=ma) dans sa barre d'onglets ([data-anker^="ma-tab-"]).
+//  le Mitarbeiter (?dev=ma&mid=$M3_MID&welt=ma) dans sa barre d'onglets ([data-anker^="ma-tab-"]).
 // =============================================================================
 import { createServer } from "vite";
 import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { messen } from "./messen.js";
-import { pruefe, abriter, weltPruefen } from "./abri.mjs";
+import { pruefe, abriter, weltPruefen, maMid } from "./abri.mjs";
 // 12.11 · DÉCISION A …1mqz (via M3 …d9qz) : un navigateur ne se lance QUE par vitest (setupFiles de la garde
 // @6dfaaf9adb), jamais par `node`. Lancement : scripts/m3-css/instrument.test.js (voir son en-tête).
 if (!process.env.VITEST) { console.error("INTERDIT : instrument navigateur hors vitest — passe par scripts/m3-css/instrument.test.js (A …1mqz)"); process.exit(2); }
@@ -28,7 +28,7 @@ const PROFILE = {
   gf: { url: "/?dev=dispo&welt=komm", wahl: "Geschäftsführung" },
   dispo: { url: "/?dev=dispo&welt=komm", wahl: "Einsatzleitung" },
   buero: { url: "/?dev=dispo&welt=komm", wahl: "Verwaltung" },
-  ma: { url: "/?dev=ma&mid=timon-neuber&welt=ma", warte: '[data-anker^="ma-tab-"]' },
+  ma: { get url() { return "/?dev=ma&mid=" + maMid() + "&welt=ma"; }, warte: '[data-anker^="ma-tab-"]' },
 };
 const profile = liste("profils", "admin,gf,dispo,buero,ma");
 const themes = liste("themes", "hell,dunkel");

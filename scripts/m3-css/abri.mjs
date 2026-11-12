@@ -52,3 +52,11 @@ export async function abriter(ctx, fremd = []) {
   await ctx.route("**/*", (r) => { const u = r.request().url(); if (lokal(u)) return r.continue(); fremd.push(u); return r.abort(); });
   return fremd;
 }
+
+/** L'identifiant du harnais MA (?mid=…) : c'est le slug d'une personne de la démo, il ne s'écrit donc PAS dans le
+ *  dépôt — il vient de l'environnement (M3_MID). Lève s'il manque, au lieu de mesurer un MA vide. */
+export function maMid() {
+  const m = String(process.env.M3_MID || "").trim();
+  if (!/^[a-z0-9-]{3,60}$/.test(m)) throw new Error("M3_MID manquant ou invalide : l'identifiant du harnais MA se passe par l'environnement");
+  return m;
+}
