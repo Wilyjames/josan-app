@@ -9,6 +9,13 @@
 //    TZ=UTC BANK_TMP=<tmp> node scripts/profils-1111/gf-f-rechte-seed.rouge.mjs
 // ============================================================
 import { starten, warten } from "./gf-f-lib.mjs";
+
+// 12.11.2026 · M2.chef-profils-2 — réécriture DÉCLARÉE (règle A …dvpj : un navigateur de banc ne part QUE de vitest).
+// Le corps de la sonde est inchangé ; process.exit(c) devient `return { code: c }`. Lancée par
+// src/__tests__/profils-1111/<profil>-sondes.rouge.test.js. Code : 0 vert ; 1/3/4/5 rouge ; 2 banc cassé.
+export async function lauf() {
+  const __fin = (code) => ({ code: code ?? 0 });
+  try {
 const h = await starten();
 const q = async (sql) => (await h.db.query(sql)).rows;
 const rot = [];
@@ -31,8 +38,8 @@ const ziel = await page.evaluate(() => {
   x.setAttribute("data-sonde", "1"); x.scrollIntoView({ block: "center" }); x.click();
   return { gesamt: b.length, aktiv: aktiv.length, anker: x.getAttribute("data-anker") };
 });
-if (ziel.ohne_sektion) { console.log("VERT : la Geschäftsführung ne voit pas « Alle Rechte »"); await h.schluss(); process.exit(0); }
-if (!ziel.aktiv) { console.log(`VERT : section vue, 0 case active sur ${ziel.gesamt}`); await h.schluss(); process.exit(0); }
+if (ziel.ohne_sektion) { console.log("VERT : la Geschäftsführung ne voit pas « Alle Rechte »"); await h.schluss(); return __fin(0); }
+if (!ziel.aktiv) { console.log(`VERT : section vue, 0 case active sur ${ziel.gesamt}`); await h.schluss(); return __fin(0); }
 rot.push(`écran Stammdaten en Geschäftsführung : « Alle Rechte » montre ${ziel.aktiv} cases actives sur ${ziel.gesamt}`);
 
 await warten(5000);
@@ -45,4 +52,7 @@ if (n_nach !== n_vor) rot.push(`role_permissions a bougé : ${n_vor} → ${n_nac
 
 for (const l of rot) console.log("ROUGE " + l);
 await h.schluss();
-process.exit(rot.length ? 1 : 0);
+return __fin(rot.length ? 1 : 0);
+  } catch (e) { if (e && e.__sortie != null) return { code: e.__sortie }; throw e; }
+  return { code: 0 };
+}

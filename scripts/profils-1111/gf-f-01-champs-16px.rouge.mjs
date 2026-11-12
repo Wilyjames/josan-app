@@ -11,11 +11,18 @@
 // ============================================================
 import fs from "node:fs";
 import { starten, warten } from "./gf-f-lib.mjs";
+
+// 12.11.2026 · M2.chef-profils-2 — réécriture DÉCLARÉE (règle A …dvpj : un navigateur de banc ne part QUE de vitest).
+// Le corps de la sonde est inchangé ; process.exit(c) devient `return { code: c }`. Lancée par
+// src/__tests__/profils-1111/<profil>-sondes.rouge.test.js. Code : 0 vert ; 1/3/4/5 rouge ; 2 banc cassé.
+export async function lauf() {
+  const __fin = (code) => ({ code: code ?? 0 });
+  try {
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const rolle = arg("rolle", "chefin"); const taille = Number(arg("taille", "390")); const nur = arg("nur", "") ? arg("nur", "").split(",") : null;
-let h; try { h = await starten(); } catch (e) { console.error("BANK KAPUTT", e); process.exit(2); }
+let h; try { h = await starten(); } catch (e) { console.error("BANK KAPUTT", e); return __fin(2); }
 const c = await h.kontext(taille); const page = await c.newPage();
-try { await h.anmelden(page, rolle); } catch (e) { console.error("BANK KAPUTT (anmelden)", e.message); process.exit(2); }
+try { await h.anmelden(page, rolle); } catch (e) { console.error("BANK KAPUTT (anmelden)", e.message); return __fin(2); }
 const views = await page.evaluate(() => [...new Set([...document.querySelectorAll("nav.side-nav [data-view]")].map((e) => e.getAttribute("data-view")))]);
 function relever() {
   const sichtbar = (e) => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false; for (let p = e; p; p = p.parentElement) { const s = getComputedStyle(p); if (s.display === "none" || s.visibility === "hidden") return false; } return true; };
@@ -42,4 +49,7 @@ for (const v of views) { if (nur && !nur.includes(v)) continue;
 const datei = arg("aus", ""); if (datei) fs.writeFileSync(datei, JSON.stringify(aus));
 await h.schluss();
 console.log(`${total ? "ROUGE" : "VERT "} PR-gf-f-01 — ${rolle} ${taille} px : ${total} champs < 16 px sur ${felder} (${Object.values(aus.ecrans).filter((e) => e.klein.length).length} écrans sur ${Object.keys(aus.ecrans).length})`);
-process.exit(total ? 1 : 0);
+return __fin(total ? 1 : 0);
+  } catch (e) { if (e && e.__sortie != null) return { code: e.__sortie }; throw e; }
+  return { code: 0 };
+}

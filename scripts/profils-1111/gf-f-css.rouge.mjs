@@ -6,10 +6,17 @@
 //    node scripts/profils-1111/gf-f-css.rouge.mjs [--nur PR-gf-f-02,PR-gf-f-03] [--rolle chefin|master]
 // ============================================================
 import { starten, warten, cssSonde } from "./gf-f-lib.mjs";
+
+// 12.11.2026 · M2.chef-profils-2 — réécriture DÉCLARÉE (règle A …dvpj : un navigateur de banc ne part QUE de vitest).
+// Le corps de la sonde est inchangé ; process.exit(c) devient `return { code: c }`. Lancée par
+// src/__tests__/profils-1111/<profil>-sondes.rouge.test.js. Code : 0 vert ; 1/3/4/5 rouge ; 2 banc cassé.
+export async function lauf() {
+  const __fin = (code) => ({ code: code ?? 0 });
+  try {
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const NUR = arg("nur", "") ? arg("nur", "").split(",") : null; const rolle = arg("rolle", "chefin");
 const soll = (id) => !NUR || NUR.includes(id);
-let h; try { h = await starten(); } catch (e) { console.error("BANK KAPUTT", e); process.exit(2); }
+let h; try { h = await starten(); } catch (e) { console.error("BANK KAPUTT", e); return __fin(2); }
 const ergebnis = [];
 const urteil = (id, gruen, was) => { ergebnis.push({ id, gruen }); console.log(`${gruen ? "VERT " : "ROUGE"} ${id} — ${was}`); };
 async function seite(taille) { const c = await h.kontext(taille); const p = await c.newPage(); await h.anmelden(p, rolle); return p; }
@@ -36,8 +43,11 @@ try {
       urteil("PR-gf-f-03", f.length === 0, `${v} : ${f.length} textes en slate2 sous 4,5:1 — ${was}${f.length ? " : " + f.slice(0, 3).map((x) => `« ${x.t} » ${x.k}:1 (${x.px} px)`).join(" · ") : ""}`);
     }
   }
-} catch (e) { console.error("BANK KAPUTT", e); await h.schluss(); process.exit(2); }
+} catch (e) { console.error("BANK KAPUTT", e); await h.schluss(); return __fin(2); }
 await h.schluss();
 const rot = [...new Set(ergebnis.filter((e) => !e.gruen).map((e) => e.id))];
 console.log(rot.length ? `ROUGE : ${rot.join(", ")}` : "TOUT VERT");
-process.exit(rot.length ? 1 : 0);
+return __fin(rot.length ? 1 : 0);
+  } catch (e) { if (e && e.__sortie != null) return { code: e.__sortie }; throw e; }
+  return { code: 0 };
+}
