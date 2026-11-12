@@ -922,7 +922,7 @@ const _lnManagementRepositoryRoh = {
   /** @rueckweg akzeptanzZuruecknehmen — la réception se défait avec l'acceptation qu'elle prépare. */
   async alsErhalten({ key, rec, akteur, baustelle, wer, monat = null }) {
     const schonErhalten = await schonSo(key, { st: "whatsapp" });
-    if (schonErhalten) return { ln: schonErhalten.ln, rec: schonErhalten.rec };
+    if (schonErhalten) return { ln: schonErhalten.ln, rec: schonErhalten.rec }; const jetztDa = (await sGet(LN_KEY, {}))[key]; if (jetztDa && rec && jetztDa.fileId && rec.fileId && jetztDa.fileId !== rec.fileId) throw new Error(ttFor("de", "Der Nachweis wurde inzwischen ersetzt — bitte die Ansicht neu laden"));   // AUDIT ba-13 ln-03 : comme akzeptieren (MOD-LN 1111 · 6)
     // BUGS-947 S159-1 : « erhalten » pose le haken, comme l'acceptation —
     // et suit donc sa règle R3.5.1 L-B1 : le Lohnmonat clos se note.
     const lz = await lnLohnMonatFuer(monat, key);
