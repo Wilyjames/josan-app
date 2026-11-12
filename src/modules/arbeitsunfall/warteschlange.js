@@ -8,7 +8,7 @@
 //   · EFFACÉ : chaque entrée disparaît dès que le serveur l'a prise ; la clé disparaît avec la dernière.
 //   · LE SEUL DÉCLARANT : la clé porte l'uid de la session (`josan:arbeitsunfall:warten:<uid>`) ; un autre
 //     compte sur le même téléphone ne la lit pas (ni l'écran, ni le rejeu, qui part avec SA session).
-//  Le rejeu est idempotent : `arbeitsunfall_melden` ne fait qu'une déclaration par id (20261111418300).
+//  Le rejeu est idempotent : `arbeitsunfall_melden` ne fait qu'une déclaration par id (20261112418460).
 // ============================================================
 export const FELDER = ["id", "am", "baustelle", "hergang", "koerperteil", "zeuge", "ersteHilfe", "arbeitsunfaehig", "fotoDatei"];
 const SCHLUESSEL = (uid) => "josan:arbeitsunfall:warten:" + uid;
