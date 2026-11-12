@@ -1,0 +1,8 @@
+/* M3.css-cibles (12.11.2026, wagon W5b-cibles-modules) — « Tagesplan öffnen » (.sx-link, start.heute.plan)
+   fait 32 px de haut, même en tactile (refonte/assistenz.js:88 l'emporte sur le
+   hotfix bureau ①). Zone de toucher ::after transparente : elle ne grandit que
+   sous 44 px, la taille visible ne bouge pas. */
+.shell .sx.start-seite .sx-link{position:relative}
+.shell .sx.start-seite .sx-link::after{content:"";position:absolute;
+  left:min(-1px,calc((100% - var(--tap,44px)) / 2 - .5px));right:min(-1px,calc((100% - var(--tap,44px)) / 2 - .5px));
+  top:min(0px,calc((100% - var(--tap,44px)) / 2));bottom:min(0px,calc((100% - var(--tap,44px)) / 2))}

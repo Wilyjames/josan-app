@@ -43,6 +43,7 @@ import {
   NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet, nkSchritteVorAbschluss, NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
 } from "../../../lib/audit/nichtkonformitaeten.js";
 import { NK_BEREICH } from "../rechte.js";
+import { stilEinsetzen as nkInfoZielStil } from "./nkInfoZielStil.js";   // M3.css-cibles-2 (12.11.2026, wagon W5c) : la zone de 44 px du « ⓘ », posée dans <head> (aucun fichier de plus dans dist/assets)
 
 /** Le mot de chaque état. Le statut est DÉRIVÉ du dossier ; cette table ne
  *  fait que le dire en allemand, et `tt` le dit dans les cinq autres. */
@@ -134,6 +135,7 @@ export default function NkRegister({
   drole = "", person = null, schreibRechte = null,
   baustellen = [], mitarbeiter = [], toast = null,
 }) {
+  nkInfoZielStil();   // M3.css-cibles-2 (12.11.2026, wagon W5c) : une seule fois, idempotente
   const qc = useQueryClient();
   const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
   const [filter, setFilter] = useState("offen");

@@ -37,6 +37,7 @@ import {
 } from "../../../lib/assistent/dauerauftraege.js";
 import AuftragKarte from "./AuftragKarte.jsx";
 import HeuteReiter from "./HeuteReiter.jsx";
+import { stilEinsetzen as assistentZieleStil } from "./assistentZieleStil.js";   // M3.css-cibles-2 (12.11.2026, wagon W5c) : cibles tactiles ≥ 44 px (.ja.ja-gross, .ja-reiter), posées dans <head> (aucun fichier de plus dans dist/assets)
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
 import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
 import { auftragAusfuehren, rueckgaengigAusfuehren } from "../../../lib/assistent/auftragLauf.js";
@@ -328,6 +329,7 @@ export default function AssistentFrage({
   // Pour le banc : un stockage et une heure injectés.
   speicher = undefined, jetzt = undefined,
 }) {
+  assistentZieleStil();   // M3.css-cibles-2 (12.11.2026, wagon W5c) : une seule fois, idempotente
   const sp = speicher === undefined ? geraeteSpeicher() : speicher;
   const [text, setText] = useState(startText);
   // Les sources de l'hôte, lues AU MOMENT où la question part. Une heure
