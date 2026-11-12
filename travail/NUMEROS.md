@@ -43,3 +43,5 @@
 | 20261112418510 | M1.ba-13 | T08 protocole véhicule daté après coup (remplace le provisoire 990000) |
 | 20261112418520 | M1.ba-12 | reprise propre komm-1111 : renommage MA et retours en attente (remplace 20261111418800, jamais attribué) |
 | 20261112418530 | M1.ba-16 | H-MAT volet MA : config de forme verlustMeldungenMa (liste, nur_neu, kein_weg, eigen name:gemeldetVon), sous material:verlust_nachtraeglich |
+
+| 20261112418600 → 418690 | M1 | 2e réserve M1 (M2, 13:40Z ; vérifiée libre sur toutes les branches) — à prendre dans l ordre, à inscrire ici |
