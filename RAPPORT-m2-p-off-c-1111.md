@@ -129,3 +129,9 @@ Lecture : course. Soit la file reste garée au retour du Mitarbeiter, sans sorti
 - `off-c-01-retour-compte-file-sans-sortie.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 1 passed (1)
 - `off-c-01-retour-compte.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {
 - `off-c-02-horloge-fausse.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {
+
+## Rejeu au TRAIN 33 EN PROD + interrupteurs EXACTS (26/26) — interrupteurs EIN au banc : dossier A.schalter exact (SCHALTER_SQL) (@8ccb1e3112) — par le chef M2.chef-profils, 04:29Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 2, bancs cassés : 0.
+- `off-c-01-retour-compte-file-sans-sortie.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 1 passed (1)
+- `off-c-01-retour-compte.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; {
+- `off-c-02-horloge-fausse.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {
