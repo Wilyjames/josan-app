@@ -104,3 +104,5 @@
 - app:stammdaten en prod : aucune clé loehne → lohn-02 et lohn-04 latents.
 - M3 : jeton src/lib/dokument à ln-ordre (W5) ; W2 Lohn → patch à M1.ba-17 ; gel du 36 PROVISOIRE 13.11 14:00Z (à confirmer par le propriétaire).
 - w460 : formatage seul (une méthode par ligne) ; wocheArchivieren R1 accepté (AUS).
+## 21:12Z — PROPRIÉTAIRE : TRAIN 36 CETTE NUIT
+- Prod avant 02:00Z (03:00 heure allemande). Têtes vertes 23:45Z, gel 00:15Z. L « express santé » de demain entre dans le 36. Allumages après, un par un, avec une question au propriétaire.
