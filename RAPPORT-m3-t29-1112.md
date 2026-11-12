@@ -1,6 +1,6 @@
 # RAPPORT — M3.t29 · T29 « Rückgängig » après suppression ou archivage
 
-Branche : `m3/t29-1112` · base : la prod @bcf6e6d236 (`coord/train-ecrans-5`) · garde navigateur : `git merge-base --is-ancestor 6dfaaf9adb HEAD` → GARDE-OK.
+Branche : `m3/t29-1112` · base : la prod @bcf6e6d236, **tête de prod @ed6b4c7ad0 (express33b) fusionnée** (merge, jamais rebase) (`coord/train-ecrans-5`) · garde navigateur : `git merge-base --is-ancestor 6dfaaf9adb HEAD` → GARDE-OK.
 Interrupteur : `read_from["ui:toast_rueckgaengig"]`, **AUS par défaut** (AUS = l'app d'aujourd'hui à l'identique).
 
 ## Le constat (prod @bcf6e6d236)
@@ -33,5 +33,25 @@ Suites de module : `src/modules/stammdaten`, `src/modules/rueckgaengig`, `src/__
 - Le patch n'ouvre AUCUNE porte : il branche la suppression sur `dupZurueck` / `dupRueckgaengig`, qui restaure déjà par `updateWeek` — la même porte que `mut`. Aucune RPC, aucune migration, aucun DELETE. Derrière `read_from["ui:toast_rueckgaengig"]`, AUS → le toast d'hier, mot pour mot.
 - eslint sur App.jsx patché : 0 erreur, 1 avertissement — `4492:185 Unused eslint-disable directive`, **préexistant** (ligne non touchée ; même avertissement sur la prod @bcf6e6d236, vérifié en remettant le fichier d'origine).
 
-## POINT D'ARRÊT
-Module, archivage et FAUTE T29-1 livrés ; bancs et lecteurs à 0 rouge. **Reste** : RENDU sur le bus, puis attendre le verdict de A (qui seul pose le patch App.jsx et bascule l'interrupteur après preuve).
+## POINT D'ARRÊT (12.11 ~09:00Z)
+**FAIT** (tout est poussé sur `origin/m3/t29-1112`) :
+- le module d'annulation, le bandeau, l'archivage qui se défait, 2 bancs (12 cas) ;
+- la FAUTE T29-1 pour A : patch + banc dans `docs/m3-t29-1112/` ;
+- fusion de la tête de prod @ed6b4c7ad0 ; **devant/derrière = 0/3**, `git merge-tree --write-tree` propre ;
+- bancs et lecteurs rejoués APRÈS la fusion : **13 fichiers, 75 cas, 0 rouge**.
+
+**EN COURS** : rien — la ligne de travail T29 est complète côté M3.
+
+**COMMANDE EXACTE pour rejouer (0 rouge attendu)** :
+```
+export SCRATCH=<scratchpad> && env -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING npx vitest run src/modules/rueckgaengig src/modules/stammdaten src/lib/__tests__/audit1011-baustelle-archivieren.test.js src/__tests__/k1-uka src/__tests__/mod-stammdaten-1111 src/__tests__/zero-pr-1111/pr-gf-c-12-adresse-nur-recht-schalter.test.jsx src/__tests__/hotfix-kraftstoff-adr-1111/kraftstoff-adresse-nur-mit-recht.test.js src/modules/projekte/__tests__/m1c-p039-1-archiv-holen-ohne-muelleimer.test.jsx
+```
+**Pour vérifier la FAUTE** (hors commit) : `git apply docs/m3-t29-1112/FAUTE-T29-1.patch`, copier `docs/m3-t29-1112/FAUTE-T29-1.banc.txt` en `src/modules/rueckgaengig/__tests__/_faute-t29-1.test.js`, jouer ce fichier (5/5 verts ; 3/5 rouges sans le patch), puis `git checkout src/legacy/App.jsx` et supprimer le fichier de banc.
+
+**PROCHAINE ÉTAPE** : attendre le verdict de A. A seul pose le patch d'App.jsx, et A seul bascule `read_from["ui:toast_rueckgaengig"]` sur « an » après la preuve (staging avant prod).
+
+**SUITE POSSIBLE (non commencée)** : le troisième geste du concept, « retirer ». Les candidats repérés dans App.jsx (donc FAUTES) : `Artikel entfernt` (l. 15579, `mat.inventarLoeschen`), `LN entfernt` (l. 21078), `Profilfoto entfernt` (l. 17786 et 21667), `Sollbesetzung entfernt` (l. 8346). Chacun demande de vérifier que sa porte a bien un geste inverse ; aucune porte neuve ne doit être ouverte.
+
+**Messages bus en attente** : aucun (les 3 reçus sont accusés).
+**FAUTES / DEMANDES ouvertes chez A** : FAUTE T29-1 (envoyée sur le bus).
+**Fichiers pris par M3.t29** : `src/modules/rueckgaengig/**`, `src/modules/stammdaten/archivRueckgaengig.js`, `src/modules/stammdaten/BaustellenAdressenPanel.jsx`, `docs/m3-t29-1112/**`, `RAPPORT-m3-t29-1112.md`.
