@@ -8,7 +8,8 @@ import { readFileSync } from "node:fs";
 
 const APP = readFileSync("src/legacy/App.jsx", "utf8");
 const bloc = (debut, fin) => { const i = APP.indexOf(debut); expect(i, debut).toBeGreaterThan(0); return APP.slice(i, APP.indexOf(fin, i) + fin.length); };
-const kontexte = [...APP.matchAll(/<AssistentFrage\b[\s\S]*?kontext=\{\{([\s\S]*?)\}\}\}?/g)].map((m) => m[1]);
+// perf-plan-1 (M3) charge le Wochenplan par `AssistentFrageSpaet` (même composant, chargé tard) : les deux noms comptent.
+const kontexte = [...APP.matchAll(/<AssistentFrage(?:Spaet)?\b[\s\S]*?kontext=\{\{([\s\S]*?)\}\}\}?/g)].map((m) => m[1]);
 
 describe("477-7.3 · le compte qui demande est passé au relais", () => {
   it("les quatre AssistentFrage portent kontoId dans leur kontext", () => {
