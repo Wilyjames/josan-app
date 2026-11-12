@@ -1,4 +1,4 @@
-# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 11:03Z (passation à M2 ; M2 coordinateur en chef)
+# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 12:02Z (PASSÉ à la jumelle M2)
 ## Rôle et fichiers dont je suis le seul auteur
 2e fenêtre App.jsx (chef : A.chef-uniques). Remplacements seuls dans src/legacy/App.jsx (wc 22520 ; styles 21440 ; roles 1901).
 Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3-f-1111/, u-app3-g-1111/, u-app3-h-1111/, u-app3-archiv-1112/ ; RAPPORT-a-u-app3-*.md ; docs/schalter/lohn-ma-uuid-eindeutig-app.md.
@@ -17,8 +17,9 @@ Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3
 - Avant : wagon 7 @b3bcb45c76, b @26d529dc2f, d @98336c0623, marge @104d431ce2 (rendus).
 ## EN COURS
 - off-l-03 partie 2 (demande d'A.chef-train, bus …ebth), BLOQUÉ par M2.fautes-app (bus …hmsr). Le patch importe schalterAnGemerkt (af8b2cc582, fautes-app 8), qui manque dans train34. Décision (c) du chef : M2.fautes-app isole af8b2cc582 sur une branche basée sur train34 ; je la fusionne, puis je pose.
-- Worktree scratchpad/offl03, branche LOCALE a/u-app3-offl03-1112 sur a/train34-1112 @35505011a9 (rien de poussé).
-- Banc prêt (non commité) : u-app3-offl03-1112/startwache-netz-tot-aus-gleich (lignes 1247/36, deux netzTot, import résolu, AUS = l'ancienne expression dans 48 cas) + le banc du patch. Avant la pose : 6 rouges / 10. Patch posé à blanc : 9/10, le seul rouge est l'export manquant.
+- Branche POUSSÉE a/u-app3-offl03-1112 @4794af4a19 (sur a/train34-1112 @35505011a9) : seulement les deux bancs, rouges ; le patch N'EST PAS posé.
+- PROCHAINE ÉTAPE : fusionner la branche de M2.fautes-app qui isole af8b2cc582, puis appliquer docs/PATCHS-fautes-app-1112/off-l-03-startwache-netz-tot.patch (m2/fautes-app-1112, sans ses bancs, déjà là) ; puis 10/10, les 74 lecteurs sans navigateur, rechte et w4 ; enfin RENDU à A.chef-uniques pour le 35.
+- Banc prêt (commité dans 4794af4a19) : u-app3-offl03-1112/startwache-netz-tot-aus-gleich (lignes 1247/36, deux netzTot, import résolu, AUS = l'ancienne expression dans 48 cas) + le banc du patch. Avant la pose : 6 rouges / 10. Patch posé à blanc : 9/10, le seul rouge est l'export manquant.
 - 74 lecteurs AuthGate/StartWache sans navigateur. Navigateur, listé et non joué : v10.ladewache-echter-geste. Dormant : audit-transverse-1111/T-09-sitzungswache-zwei-tabs.rouge.test.jsx.
 - T51 W1 vérifié et transmis pour le 35.
 
