@@ -1,0 +1,3 @@
+-- tables
+select c.relname, c.relkind, c.relrowsecurity, c.relforcerowsecurity, (select count(*) from pg_policy p where p.polrelid=c.oid) pol, (select count(*) from pg_index i where i.indrelid=c.oid) idx, has_table_privilege('anon', c.oid, 'select') anon_sel, has_table_privilege('authenticated', c.oid, 'select') auth_sel, has_table_privilege('authenticated', c.oid, 'insert') auth_ins, has_table_privilege('authenticated', c.oid, 'delete') auth_del
+from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind in ('r','v','m','p') and c.relname ~ '(kraftstoff|tankbeleg|fahrzeug|fuhrpark|material|miete|fahrgemein|fuehrerschein|^fg_|ma_fg|tank)' order by 1

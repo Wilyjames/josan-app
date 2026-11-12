@@ -36,7 +36,8 @@ describe("SMART §6 · l hôte de la chaîne de remplacement", () => {
   });
 
   it("le Wochenplan l ouvre depuis la ligne d une personne absente, et seulement en écriture", () => {
-    expect(APP).toMatch(/\{a&&!nurLesen&&<button[^>]*data-anker="kette\.oeffnen"[^>]*onClick=\{\(\)=>setErsatzKette\(\{bi,pi,d\}\)\}/);
+    // 11.11.2026 (lot C, ketten H-2) : la personne absente OU un dossier de chaîne encore ouvert pour cette Schicht — toujours en écriture seulement.
+    expect(APP).toMatch(/\{\(a\|\|ketteOffenFuer\(bi,pi,d\)\)&&!nurLesen&&<button[^>]*data-anker="kette\.oeffnen"[^>]*onClick=\{\(\)=>setErsatzKette\(\{bi,pi,d,kontext:a\?null:ketteOffenFuer\(bi,pi,d\)\}\)\}/);
     expect(APP).toContain("<ErsatzKetteHost");
   });
 
