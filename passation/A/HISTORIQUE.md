@@ -118,3 +118,4 @@
 - komm:antraege_ansicht : valeur « eigene » (431180, m2/antraege-eigene-1112 @2cf793d2a1). La liste courte des autres reste dans l'appareil, comme aujourd'hui (428510). Ensuite : preuves (22 Team navigateur + 21 profils), puis train 35, puis EIN « eigene ».
 - off-l-03 (start_wache_netz_tot) : part 3 à A.chef-lib (storage.js, supabase.js), part 2 à A.chef-train (AuthGate.jsx, StartWache.jsx), train 35.
 - M1 : 9 fenêtres vivantes (ba-01, ba-11 relancées). M2 : 12 actives. M3 : 5 vivantes, 0 interrompue.
+- 10:11Z : A.chef-uniques a joué des bancs navigateur SANS lanceur-piège : lui-même de 09:25 à 10:10Z, et A.u-app3 sur son ordre de 10:01 à 10:11Z, jusqu'au STOP. Il l'a déclaré lui-même. Contrôle de la prod en lecture seule, 09:20–10:15Z : 0 compte neuf, 1 session réelle (Android, réseau mobile allemand), staging 0 session, aucun dégât. C'est la 1re infraction d'A.chef-uniques ; A.u-app3 n'est pas en faute.
