@@ -173,8 +173,10 @@ async function _protokollAnlegen(vertragId, { art, datum, zustand, maengel = "",
 //  Le droit est jugé deux fois : par la garde (session) et par `rechte.drole` (écran).
 // ------------------------------------------------------------
 export const ukKautionSchluesselRepository = seriellesRepository(UK_VERTRAG_KEY, {
-  kautionBuchen: _kautionBuchen, schluesselAusgeben: _schluesselAusgeben,
-  schluesselZurueck: _schluesselZurueck, protokollAnlegen: _protokollAnlegen,
+  async kautionBuchen(...a) { return _kautionBuchen(...a); },
+  async schluesselAusgeben(...a) { return _schluesselAusgeben(...a); },
+  async schluesselZurueck(...a) { return _schluesselZurueck(...a); },
+  async protokollAnlegen(...a) { return _protokollAnlegen(...a); },
 }, { wache: torWache("unterkunft") });
 export const kautionBuchen = (...a) => ukKautionSchluesselRepository.kautionBuchen(...a);
 export const schluesselAusgeben = (...a) => ukKautionSchluesselRepository.schluesselAusgeben(...a);
