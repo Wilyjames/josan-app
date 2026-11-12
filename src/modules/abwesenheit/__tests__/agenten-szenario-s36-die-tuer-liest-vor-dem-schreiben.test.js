@@ -329,7 +329,7 @@ describe("S36 ③ · l'écran prévient tôt, la porte tranche", () => {
   it("la saisie bureau attend le verdict de la porte AVANT le journal et les effets", () => {
     const i = APP.indexOf("const telErfassen=async()=>{");
     expect(i, "la saisie bureau (n°103) doit exister, et elle attend désormais").toBeGreaterThan(0);
-    const j = APP.indexOf("const tor=await abwesenheitTor.erfassen(", i);
+    const j = APP.indexOf("let tor;try{tor=await abwesenheitTor.erfassen(", i)   /* LOT C 11.11 (P015-F2) : même appel, son refus se dit */;
     expect(j, "elle passe par la porte").toBeGreaterThan(i);
     const nach = APP.slice(j, APP.indexOf("const sees=(a)=>{", j));
     expect(nach, "un conflit né dans l'intervalle NOMME sa période")

@@ -228,7 +228,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
   //     sessions n'en posent pas deux), au nom de qui a planifié, et UNE fois
   //     par onglet, même si l'écriture échoue.
   // Sans cliché (doublure, lecture tombée), la porte seule, comme avant.
-  const fuehreNach = async (auftrag, planStaende = []) => {
+  const fuehreNach = async (auftrag, planStaende = []) => { let geburtId = null;   // L-REFUS-6 · F-PLAN-06 : l'id d'une naissance tentée par ce passage
     if (still) return { refus: { code: "keine_berechtigung", still: true } };
     // K4-PLANFOLGER-TIEFE (PRÜFER-25 Auflage (b)) : „laden“ reist als `nurGeburt` bis in die Ablage — ohne
     // Vergleich (Doublure, Köpfe gefallen) oder mit blinden Köpfen wird eine bestehende Kette dort gehalten.
@@ -248,11 +248,11 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
       } else {
         const id = "dok-" + empreinte(JSON.stringify([auftrag.vorlage, auftrag.akte || null, auftrag.anr || null,
           [auftrag.baustelle, ...(auftrag.baustellen || [])].filter(Boolean).map(String).sort(), (auftrag.zeitraum && auftrag.zeitraum.von) || null]));
-        if (!einmalJeTab("planfolger-geburt|" + id)) return { art: "unveraendert", gehalten: true, dokument: null };
+        if (!einmalJeTab("planfolger-geburt|" + id)) { if (GEBURT_NACH_REFUS.has(id)) geburtOffen.n++; return { art: "unveraendert", gehalten: true, dokument: null }; } geburtId = id;   // L-REFUS-6 · F-PLAN-06 : une naissance REFUSÉE dans cet onglet, retenue par la marque, n'est pas « propre »
         auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am || null, id };
       }
     }
-    const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: true }, { gebuendelt: true });   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule ; R3.5.5 (EXT-27) : une invalidation par passage (planFolgen)
+    const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: true }, { gebuendelt: true }); if (geburtId) { if (r && r.refus) GEBURT_NACH_REFUS.add(geburtId); else GEBURT_NACH_REFUS.delete(geburtId); }   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule ; R3.5.5 (EXT-27) : une invalidation par passage (planFolgen)
     if (p && r && !r.refus) {
       if (r.art === "unveraendert" || !r.dokument) pruefer = undefined;
       else p.gesehen(r.dokument);
@@ -441,7 +441,7 @@ export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", w
   const inhalt = weeks ? ruhig(() => empreinte(JSON.stringify([weeks, (data && data.stammdaten) || null, (data && data.anwesen) || null, (data && data.antraege) || null]))) : null;
   const schluessel = PLANFOLGER_GERAET_KEY + String(wer || "");
   const vorher = kopfMarke(await ruhigAsync(kopf));
-  const sig = inhalt && vorher ? [PLANFOLGER_REGEL, inhalt, vorher].join("|") : null;
+  const sig = inhalt && vorher ? [PLANFOLGER_REGEL, String(anlass || ""), inhalt, vorher].join("|") : null;   // L-REFUS-6 · F-PLAN-07 : la signature porte `anlass` — un passage « laden » ne fait pas sauter le « plan » du même contenu
   if (sig && lager && ruhig(() => lager.getItem(schluessel)) === sig) return { ...leereBilanz(), geraetUebersprungen: true };
   const aufKoepfen = koepfeAbgleich(ablage);   // reprend une lecture fraîche des têtes (menu), sinon la lance (koepfe.js)
   // K3-LN-MITTEL (Audit 12-8) : les têtes tombées (réseau, 5xx) → ce passage ne mesure rien, et ne retombe
@@ -450,8 +450,8 @@ export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", w
     try { await koepfeFuerPlanFolger(); }
     catch (e) { if (e && e.code === KOEPFE_AUSGEFALLEN) { planFolgerDiag("koepfeAusgefallen"); return { ...leereBilanz(), nichtGemessen: true, koepfeAusgefallen: true }; } }
   }
-  const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von, anlass });
-  const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length;
+  const offenVorher = geburtOffen.n; const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von, anlass });
+  const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length && geburtOffen.n === offenVorher;   // L-REFUS-6 · F-PLAN-06 : une naissance refusée puis retenue par la marque d'onglet ne range pas la signature (le rechargement la retente)
   const geschrieben = bilanz.ln.angelegt.length + bilanz.ln.neue_version.length + bilanz.checkliste.angelegt.length + bilanz.checkliste.neue_version.length;
   // Retenu seulement si propre, sans écriture, et le catalogue n'a pas bougé pendant le passage.
   const behalten = sig && lager && sauber && !geschrieben && kopfMarke(await ruhigAsync(kopf)) === vorher;
@@ -498,3 +498,16 @@ function leereBilanz() {
     checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
     offen: [], vorgabe: { standard: [], name: [] }, gehalten: 0 };
 }
+
+// ============================================================
+//  L-REFUS-6 · F-PLAN-06 (11.11.2026) — UNE NAISSANCE REFUSÉE N'EST PAS UNE NAISSANCE FAITE.
+//  `einmalJeTab("planfolger-geburt|…")` (l. 251) est consommé AVANT l'écriture : refusée (réseau), la
+//  naissance était ensuite « gehalten » sans appel, le passage se disait propre et rangeait la signature
+//  appareil — même après rechargement, LN et Checkliste ne naissaient plus tant que le plan ne bougeait pas.
+//  Ici : l'id d'une naissance refusée est noté ; un passage qui la retient par la marque d'onglet compte
+//  `geburtOffen`, n'est pas « sauber », et ne range pas la signature. Le même onglet ne bat pas (la marque
+//  tient, comme R3.4 le veut) ; le rechargement la retente. Réussie, l'id sort de la liste.
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro (lauf4/liens ⑦).
+// ============================================================
+const GEBURT_NACH_REFUS = new Set();
+const geburtOffen = { n: 0 };

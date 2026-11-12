@@ -162,7 +162,7 @@ describe("S36 — un jour ne compte jamais deux fois, et le refus nomme sa péri
     const i = APP.indexOf("const telErfassen=async()=>{");
     const suite = APP.slice(i, APP.indexOf("const sees=(a)=>{", i));
     expect(suite, "la saisie bureau écrit PAR la porte, plus jamais à côté d'elle")
-      .toContain("const tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});");
+      .toContain("let tor;try{tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});}catch(e){toast(tt(fehlerKlartext(e)),\"err\");return;}");   // LOT C 11.11 (P015-F2) : même appel, et son refus se dit
     expect(suite, "et un conflit né dans l'intervalle nomme sa période")
       .toContain("ueberschneidungZeitraum(tor.konflikt)");
     // n°119 : la trace et les effets attendent le verdict de l'écriture.

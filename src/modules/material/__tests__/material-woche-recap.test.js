@@ -365,14 +365,15 @@ describe("le CSV de la semaine", () => {
     expect(t).toContain("315");            // 7 × 45 €, heute = dimanche
   });
 
-  it("le CSV porte la valeur du Verlust, et elle est VIDE sans la vue des montants", () => {
+  it("le CSV porte la valeur du Verlust, et elle NE dépend PAS de la vue des montants", () => {
     const b = [bew("2026-11-09", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 20, baustelle: "Bahnhof Nord" }),
       bew("2026-11-10", "09:00", { artikelId: "a1", typ: "verlust", menge: 2, baustelle: "Bahnhof Nord" })];
     const r = materialWocheRecap({ inventar, bewegungen: b, montag: MONTAG, heute: HEUTE });
     const mit = materialWocheCsv(r, { geld: true });
     expect(mit.split("\r\n")[0]).toContain("Wert des Verlusts");
     expect(mit).toContain("28");
-    expect(materialWocheCsv(r, { geld: false })).not.toContain("28");
+    // le prix du catalogue n'est pas le prix du loueur : la colonne reste.
+    expect(materialWocheCsv(r, { geld: false })).toContain("28");
   });
 
   it("sans vue des montants, les colonnes d'euros sont VIDES — pas à zéro", () => {
