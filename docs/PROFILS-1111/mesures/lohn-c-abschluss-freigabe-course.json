@@ -1,0 +1,9 @@
+{
+ "sonde": "lohn-c-abschluss-freigabe-course",
+ "tete": "2a8b95bc09",
+ "mois_clos_avant_ecriture": true,
+ "freigaben_ecrites_apres_cloture": 1,
+ "lohnfreigabe": "v0→1 n0→1",
+ "hors_local": 0,
+ "verdict": "ROUGE"
+}
