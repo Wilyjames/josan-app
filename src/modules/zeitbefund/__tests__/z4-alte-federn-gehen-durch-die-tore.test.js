@@ -47,6 +47,7 @@ import {
   karteUnterschied, einzelneAenderung, FAHRT_STATUS,
   OHNE_SCHLUESSEL, OHNE_WOCHEN, OHNE_EINSATZ, OHNE_ZEITBEFUND_STATUS,
 } from "../einbindung.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const TAG = "21.09-27.09.26";
 const MONTAG = new Date(2026, 8, 21).toISOString();
@@ -399,7 +400,7 @@ describe("Z4 ⑥ la chaîne entière : carte d'hier → différence → porte �
 // ============================================================
 describe("Z4 ⑦ les cinq portes de la Zeiterfassung sont visables", () => {
   const lire = (p) => readFileSync(new URL(p, import.meta.url), "utf8").replace(/\r\n/g, "\n");
-  const APP = lire("../../../legacy/App.jsx");
+  const APP = quelle();
   const LNV = lire("../../ln/components/LnManagementView.jsx");
 
   /** Chaque porte : son ancre, le fichier qui la porte, et son nom d'écran. */

@@ -66,7 +66,7 @@ describe("523 ① · la règle pure (wochenArchiv.js)", () => {
 
 describe("523 ① · la porte du magasin (state:fuelreq, file sérialisée)", () => {
   const repo = async () => (await import("../../modules/kraftstoff/repository.js")).kraftstoffRepository;
-  it("⑥ le Kraftstoff-Manager archive une semaine passée ; elle est relue figée ; la seconde fois est refusée", async () => {
+  it("⑥ le Kraftstoff-Manager archive une semaine passée ; elle est relue figée ; la seconde fois rend la semaine figée sans rien écrire", async () => {   // ÉPINGLE RÉÉCRITE ET DÉCLARÉE (36, IDEMPOTENCE I1 → vert) : le rejeu ne refuse plus, il rend la pièce déjà écrite
     const r = await repo();
     expect(await r.wochenArchiv()).toEqual([]);
     const woche = live(W45, [zeile("ma-a", "MA-A", 30, 25)]);
@@ -74,8 +74,9 @@ describe("523 ① · la porte du magasin (state:fuelreq, file sérialisée)", ()
     const a = await r.wochenArchiv();
     expect(a).toHaveLength(1);
     expect(a[0]).toMatchObject({ weekTag: W45.tag, maId: "ma-a", ausgezahlt: 25, eingefrorenVon: "Profil K" });
-    await expect(r.wocheArchivieren({ week: W45, woche: live(W45, [zeile("ma-a", "MA-A", 99, 25)]), heuteIso: "2026-11-12", rolle: "kraftstoff", an: true }))
-      .rejects.toThrow(/bereits archiviert/);
+    const zweite = await r.wocheArchivieren({ week: W45, woche: live(W45, [zeile("ma-a", "MA-A", 99, 25)]), heuteIso: "2026-11-12", rolle: "kraftstoff", an: true });
+    expect(zweite).toEqual(a);                                   // la pièce déjà écrite, relue au magasin
+    expect(await r.wochenArchiv()).toHaveLength(1);             // aucun second ajout
     expect((await r.wochenArchiv())[0].schaetzung.eur).toBe(30);
   });
   it("⑦ refus : interrupteur AUS (rien n'est écrit), semaine en cours, profil sans droit Kraftstoff", async () => {

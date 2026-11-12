@@ -121,7 +121,7 @@ describe("ⓒ les QUATRE depots de Leistungsnachweis lisent la MEME autorite", (
   });
 
   it("aucun des quatre ne garde un `accept` qui propose encore l image", () => {
-    const APP = readFileSync(join(HIER, "..", "..", "..", "legacy", "App.jsx"), "utf8");
+    const APP = readFileSync(join(HIER, "..", "..", "ma", "MaPlan.jsx"), "utf8");   // T36 (12.11, M2.u-app1-a) : MaPlan (et son upLn) vit désormais dans src/modules/ma/MaPlan.jsx
     const SAKRA = readFileSync(join(HIER, "..", "components", "SakraLnBereich.jsx"), "utf8");
     for (const [nom, src, ancre] of [
       ["SakraLnBereich", SAKRA, "<input ref={fileRef} type=\"file\""],
