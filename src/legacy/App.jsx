@@ -19761,7 +19761,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           text:name+(payload.von?` · ab ${payload.von}`:"")+(payload.bis?` bis ${payload.bis}`:"")
             +(payload.grund?` — ${payload.grund}`:"")+(auOhneNetz?KRANK_AU_OHNE_NETZ_GLOCKE:""),
           ziel:{view:"antr"}}).catch(e=>console.warn("[antrag] notification",e));if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn");
-      toast(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet");
+      toast(wartetInSchlange("state:antraege")?WARTET_TEXT:(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"));   /* BA01-APP-3 (M1.ba-01, hotfix 33a) : hors ligne, l’Antrag n’est que dans la file — on ne dit pas « gesendet » */
     }catch(err){toast(err.message,"err");}};
   const bd=geburtstagHeute(me?.geburtstag);
   const bdId=(bd&&me)?("bday-"+me.id+"-"+new Date().getFullYear()):null;
