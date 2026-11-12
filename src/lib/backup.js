@@ -1656,7 +1656,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   // droit a chaque appel, avant meme de juger la photo.
   nurMaster(rolle);
   const fehler = backupPruefen(obj);
-  if (fehler) throw new Error(fehler); const t25Bestaetigt = await t25MonateVorher(obj, monateBestaetigt);   // T25 v3 (12.11, propriétaire 13:55Z) : AVANT toute écriture, la liste des mois rouverts et des Freigaben retirées ; sans OUI, on s'arrête (fin du fichier)
+  if (fehler) throw new Error(fehler); const t25Bestaetigt = await t25Tor.monateVorher(obj, monateBestaetigt);   // T25 v3 (12.11, propriétaire 13:55Z) : AVANT toute écriture, la liste des mois rouverts et des Freigaben retirées ; sans OUI, on s'arrête (fin du fichier)
   // 04.09.2026, agents (audit ENTSCHEIDUNGEN — « seul recours = backup global,
   // DiagnoseView.jsx:769 » ; SZENARIEN S39) — UNE RESTAURATION S'ANNULE.
   // Elle écrasait TOUTE l'application et rechargeait la page : si la photo
@@ -2285,8 +2285,8 @@ function h3L(notiz, k, v) { if (notiz) { notiz.versucht.add(k); if (!frischGeles
 export const WIEDERHERSTELLUNG_MONATE_FRAGE = "Wiederherstellung angehalten: Diese Sicherung öffnet geschlossene Monate wieder oder nimmt Lohnfreigaben zurück";
 let t25BestaetigtFuer = null;   // l'id de la photo pour laquelle la personne a dit OUI (une seule à la fois)
 export function monateWiederOeffnenBestaetigen(sicherungId) { t25BestaetigtFuer = sicherungId || null; }
-async function t25MonateVorher(obj, monateBestaetigt) {
-  const id = obj && obj.tabellenSicherungId;
+const t25Tor = {   // train 35 (gate-sweep GARDE) : la vérification T25 est une MÉTHODE d'objet local — korpusVon la lit en entier dans le corps de backupWiederherstellen, hors de la borne des fonctions d'appui (16), qu'on ne monte pas
+  async monateVorher(obj, monateBestaetigt) { const id = obj && obj.tabellenSicherungId;
   if (!id || DEMO || istGlobalDemo()) return false;
   if (monateBestaetigt || (t25BestaetigtFuer && t25BestaetigtFuer === id)) return true;
   const { supabase } = await import("../supabase.js");
@@ -2302,4 +2302,5 @@ async function t25MonateVorher(obj, monateBestaetigt) {
   const f = (data.freigaben_entfernt || []).map((x) => x.monat + " · " + (x.name || x.mitarbeiter_ref));
   throw Object.assign(new Error(WIEDERHERSTELLUNG_MONATE_FRAGE + (m.length ? " — Monate: " + m.join(", ") : "") + (f.length ? " — Lohnfreigaben: " + f.join(", ") : "")),
     { monateWiederOffen: data, sicherungId: id });
-}
+  },
+};
