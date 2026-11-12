@@ -24,7 +24,7 @@
 | T19 | A.chef-lib | haute | LIBRE | — | concepts/T19.md — RGPD : concept d'effacement des salariés partis (DOCUMENT seulement) |
 | T20 | A.chef-lib | haute | LIBRE | — | concepts/T20.md — Journal Verlauf : sortir les archives du stockage général |
 | T21 | A.chef-lib | haute | RENDU @bb44c47b56 (a/t21-1112) | — | concepts/T21.md — Archiver les semaines de planning |
-| T22 | M2 | normale | PRIS par M2.t-serveur @07:53Z | — | concepts/T22.md — Fin des doubles écritures (bascule vers les tables) |
+| T22 | M2 | normale | RENDU @28ff09d8dc | — | concepts/T22.md — Fin des doubles écritures (bascule vers les tables) |
 | T23 | A.chef-lib | normale | LIBRE | — | concepts/T23.md — Fonctions serveur : limite d'appels, versions, erreurs |
 | T24 | A.chef-lib | normale | LIBRE | — | concepts/T24.md — Notifications : envoi groupé, sans doublon |
 | T25 | A.chef-lib | basse | LIBRE | — | concepts/T25.md — Une seule façon de marquer « supprimé » |
