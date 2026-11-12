@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:14Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:44Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL (PGlite et PG16 en local) avant toute pose. Je PRÉPARE : sondes, LISTE-POSE, verdicts. A et A.chef-train POSENT. Je ne touche ni staging ni prod (aucun geste).
@@ -38,12 +38,18 @@
 - **H-MAT-VERLUST 418401 au 34** : ligne 25 de FILE-34 (@8676306d48), 28 migrations au total. OUI envoyé à A.chef-train.
 - **SMART** : 420100 CH3 @4a0fb8f2d2, 420200 CH6 @def1395055, 420300 CH4 @94f5cba526 : OUI ×3, remarques levées, 1 remarque CH4 (@9e8809049f ; bus …ivgz). Numéros CH4 420300 et CH12 420400 attribués par A.
 
+- **RENDUS hors 34 relus, tous OUI** (PG16 sur tt, bancs de branche) :
+  - 429950 (@db5bffda98), après 429900, 45/45, note @eefdbce4c2 ;
+  - 429940 + 429941 (@0e96bd340c), ensemble, 131/131, note @b40d426cfb ;
+  - 429960 (@f90d58027c), 7/7, remarque client avant EIN, note @d23c8823c6.
+- **FILE-34 + ces 5 en ordre numérique** (base n34, 33 fichiers) : rc 0, rejeu 0 @fe0fd77ef4. A décide de leur entrée.
+
 ## EN COURS
-- En attente des hashes figés du 34 ; en attendant, RENDUS hors 34 (429950, 429941, 429960, 429940).
+- En attente des hashes figés du 34 (A.chef-train).
 
 ## À FAIRE ensuite
 1. JA8 = 20261112420500 (bus …a104) dès qu'il est rendu.
-2. RENDUS à moi, hors 34 tant qu'A ne les met pas dedans : 429950 (…o4ji @d05b25ca90), 429941 (…dszz), 429960 (…atrr), 429940 (motif repris, …1bx6). Relire droits et AUS.
+2. Renommage T48 (→ 418470) / T49 (→ 418500) : rejouer, md5.
 3. Au FIGÉ du 34 (A.chef-train) : pose et relecture sur les hashes figés. Base de départ : p33a, puis la liste de FILE-34.txt.
 
 ## J'ATTENDS
