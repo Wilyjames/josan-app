@@ -41,7 +41,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import process, { execPath } from "node:process";
+import process, { execPath } from "node:process"; import { bauUmgebung } from "./_bau-umgebung.js";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PORT_HABITUEL = 4173;
@@ -92,7 +92,7 @@ let BAU_FEHLER = null;
 beforeAll(() => {
   if (existsSync(join(repo, "dist", "index.html"))) return;
   const npm = process.platform === "win32" ? "npm.cmd" : "npm";
-  const b = spawnSync(npm, ["run", "build"], { cwd: repo, encoding: "utf8", timeout: 280000, shell: process.platform === "win32" });
+  const b = spawnSync(npm, ["run", "build"], { cwd: repo, encoding: "utf8", timeout: 280000, env: bauUmgebung(), shell: process.platform === "win32" });   // nz0r : jamais NODE_ENV=test hérité de vitest
   const fin = `${b.stdout || ""}\n${b.stderr || ""}`.slice(-1500);
   if (b.status !== 0) BAU_FEHLER = `dist/ absent et \`npm run build\` a echoue (statut ${b.status}${b.error ? ", " + b.error.message : ""}) :\n${fin}`;
   else if (!existsSync(join(repo, "dist", "index.html"))) BAU_FEHLER = `npm run build n'a pas produit dist/index.html :\n${fin}`;
