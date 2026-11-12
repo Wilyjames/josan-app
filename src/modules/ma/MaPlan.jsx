@@ -327,7 +327,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   // ============================================================
   const[notif,setNotif]=useState("inaktiv");
   useEffect(()=>{let lebt=true;
-    import("../modules/notifications/push.js").then(m=>m.getPushStatus()).then(s=>{if(lebt)setNotif(s);},()=>{});
+    import("../notifications/push.js").then(m=>m.getPushStatus()).then(s=>{if(lebt)setNotif(s);},()=>{});
     return()=>{lebt=false;};},[]);
   // n°323 : la sonde du banc a trouvé ce troisième fabricant de la même clé.
   // Il ne sert aujourd'hui qu'à préfixer un identifiant local (l. 9186), mais
@@ -340,14 +340,14 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   // et `✱ Passwort ändern`, absentes sous `viewAs`) — la permission demandée
   // serait celle du navigateur du VISITEUR, pas celle du salarié.
   const askNotif=async()=>{if(nurLesen)return sperrHinweis();
-    if(notif==="aktiv"){const m=await import("../modules/notifications/push.js");const r=await m.pushProbeSenden({titel:"Josan",text:tt("Benachrichtigungen sind aktiv ✓")}).catch(e=>({ok:false,grund:String((e&&e.message)||e)}));if(r&&r.ok)toast(tt("Testnachricht gesendet — sie kommt gleich aufs Handy."));else{setNotif("inaktiv");toast(tt("Push nicht erreichbar")+(r&&r.grund?" ("+r.grund+")":"")+" — "+tt("bitte erneut einschalten."),"warn");}return;}   /* 09.11 Wilfrid : aktiv → le bouton prouve (notification de test) */
+    if(notif==="aktiv"){const m=await import("../notifications/push.js");const r=await m.pushProbeSenden({titel:"Josan",text:tt("Benachrichtigungen sind aktiv ✓")}).catch(e=>({ok:false,grund:String((e&&e.message)||e)}));if(r&&r.ok)toast(tt("Testnachricht gesendet — sie kommt gleich aufs Handy."));else{setNotif("inaktiv");toast(tt("Push nicht erreichbar")+(r&&r.grund?" ("+r.grund+")":"")+" — "+tt("bitte erneut einschalten."),"warn");}return;}   /* 09.11 Wilfrid : aktiv → le bouton prouve (notification de test) */
     if(notif==="verweigert"){toast(tt("Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben."),"warn");return;}
     // Clause 460 : dire à quoi elle sert AVANT de la demander.
     const a=await frage({titel:tt("Benachrichtigungen aktivieren"),gefahr:false,   /* Vidéo n°28 : allumer les avis n est pas une suppression — « ? » et bouton primaire */
       text:tt("Erhalte eine Nachricht auf dein Handy, sobald sich dein Plan ändert — auch wenn die App geschlossen ist."),
       okLabel:tt("Benachrichtigungen aktivieren")});
     if(!a||(a&&a.ok===false))return;
-    const m=await import("../modules/notifications/push.js");
+    const m=await import("../notifications/push.js");
     const r=await m.subscribeToPush().catch(e=>({ok:false,grund:String((e&&e.message)||e)}));
     if(r.ok){setNotif("aktiv");toast(tt("Benachrichtigungen aktiviert ✓ — eine Testnachricht kommt gleich."));m.pushProbeSenden({titel:"Josan",text:tt("Benachrichtigungen sind aktiv ✓")}).catch(()=>{});}   /* 09.11 Wilfrid (« ça redemande ») : l'état suit, la preuve arrive */
     else{if(r.grund==="verweigert")setNotif("verweigert");toast(tt(r.grund==="verweigert"?"Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben.":"Aktivierung fehlgeschlagen")+(r.grund&&r.grund!=="verweigert"?" ("+r.grund+")":""),"warn");}
