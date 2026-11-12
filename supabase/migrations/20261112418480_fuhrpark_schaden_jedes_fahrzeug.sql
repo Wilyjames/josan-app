@@ -1,5 +1,5 @@
 -- ============================================================
---  20261111418402 · T02 (M1.ba-05, 12.11.2026, validé par le propriétaire) — Schaden / Unfall
+--  20261112418480 · T02 (M1.ba-05, 12.11.2026, validé par le propriétaire) — Schaden / Unfall
 --  sur TOUT véhicule que le Mitarbeiter a utilisé (pool, Fahrgemeinschaft), avec photo et date.
 --
 --  LA PORTE. public.fuhrpark_schaden_melden(p_ereignis) ajoute UNE panne (typ « panne », la nature
@@ -25,7 +25,7 @@
 --    bascule :  update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"fuhrpark:schaden_jedes_fahrzeug":"an"}'::jsonb where key = 'read_from';
 --    retour  :  update public.app_config set value = value - 'fuhrpark:schaden_jedes_fahrzeug' where key = 'read_from';
 --  Runbook : docs/schalter/fuhrpark-schaden-jedes-fahrzeug.md. Banc : src/__tests__/t02-schaden/t02-schaden-pglite.test.js.
---  NUMÉRO : 418402, plage de M1.ba-05 — à confirmer par A, relecture A.mig.
+--  NUMÉRO : 20261112418480, attribué par M1 (travail/NUMEROS.md) — relecture A.mig.
 -- ============================================================
 
 create or replace function public.fuhrpark_schaden_melden(p_ereignis jsonb)
@@ -116,7 +116,7 @@ end;
 $$;
 
 comment on function public.fuhrpark_schaden_melden(jsonb) is
-  'T02 (M1.ba-05, 12.11.2026, migration 20261111418402) : Panne/Schaden/Unfall du Mitarbeiter sur tout véhicule qu''il a utilisé (attribué, Zuordnung, PV, Fahrgemeinschaft) ; rejuge interrupteur, véhicule, moment, motif.';
+  'T02 (M1.ba-05, 12.11.2026, migration 20261112418480) : Panne/Schaden/Unfall du Mitarbeiter sur tout véhicule qu''il a utilisé (attribué, Zuordnung, PV, Fahrgemeinschaft) ; rejuge interrupteur, véhicule, moment, motif.';
 revoke all on function public.fuhrpark_schaden_melden(jsonb) from public, anon;
 grant execute on function public.fuhrpark_schaden_melden(jsonb) to authenticated;
 
@@ -204,7 +204,7 @@ begin
 end $$;
 revoke all on function public.app_state_fuhrpark_schaden_garde() from public, anon, authenticated, service_role;
 comment on function public.app_state_fuhrpark_schaden_garde() is
-  'T02 ② (M1.ba-05, 418402) : interrupteur fuhrpark:schaden_nur_eigenes_fahrzeug EIN → une session Mitarbeiter n''ajoute un Ereignis que sur un véhicule utilisé (attribué, Zuordnung, PV, Fahrgemeinschaft). AUS : rien ne change.';
+  'T02 ② (M1.ba-05, 20261112418480) : interrupteur fuhrpark:schaden_nur_eigenes_fahrzeug EIN → une session Mitarbeiter n''ajoute un Ereignis que sur un véhicule utilisé (attribué, Zuordnung, PV, Fahrgemeinschaft). AUS : rien ne change.';
 
 drop trigger if exists trg_15f_app_state_fuhrpark_schaden on public.app_state;
 create trigger trg_15f_app_state_fuhrpark_schaden
