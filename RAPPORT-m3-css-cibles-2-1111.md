@@ -48,7 +48,7 @@ Deux écarts volontaires avec W5/W5b :
 
 **Les quatre qui ne coûtent rien** restent des `.css`, identiques à W5/W5b. `zielZonen.css` est portée par `navigation/Tastenblatt.jsx`, importé **statiquement** par l'entrée (`src/legacy/App.jsx:249`) : sa feuille est dans `App.css`, donc la coquille est habillée dès le premier écran.
 
-## Preuves (toutes rejouées sur la tête finale f48676cd4c)
+## Preuves (toutes rejouées sur la tête f48676cd4c (source inchangée depuis))
 
 ```
 npm run build ......................................................... code 0
@@ -102,8 +102,8 @@ Intouchés (jeton d'A) : `src/legacy/App.jsx` **22520**, `src/styles.js` **21440
 
 ## Place sur le train
 
-Tête `f48676cd4c`. **0 derrière / 4 devant** `origin/coord/train-ecrans-5` @8ccb1e3112.
-`git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` → **PROPRE** (code 0, arbre `305bff3e08…`, aucun conflit).
+Tête `c478139217`. **0 derrière / 6 devant** `origin/coord/train-ecrans-5` @8ccb1e3112.
+`git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` → **PROPRE** (code 0, arbre `00cb75ab6e…`, aucun conflit).
 
 ## Voisinage
 
