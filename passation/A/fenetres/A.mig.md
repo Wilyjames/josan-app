@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 15:01Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 15:27Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -27,7 +27,16 @@
   - 431250 fzteam (0cd4993c) : numéro confirmé, OUI, la ligne « Retour : delete » n'est pas un chemin (…tsux).
 - ORDRE 4186xx posées APRÈS 4313xx : migration-anwenden accepte, mais une base reconstruite rejoue en ordre numérique. Règle : les deux doivent commuter (aucun objet commun). Tout ce qui est relu commute.
 - MONTAGE 35, c-eventlog = UNION : 77 +2 (418580) +1 (418620) +1 (431330) = 81, +418630 si besoin.
-- À faire : 418540 (dat-04, aucun fichier poussé) ; 418600 (fichier) ; v2 de fzteam si faite ; composition du 35 et sondes-35.sql.
+- 15:04Z : 418540 dat-04 (70182497) OUI (…g5ke) ; numéro 401820 confirmé (…no07) ; copie du verdict fzteam à A.u-app3 (…dun2).
+- 15:22–15:27Z :
+  - 418630 : le numéro reste ; la v2 ne doit pas toucher app_state_ma_projektion, greffée par 418420 (…w2k2) ;
+  - 429930 v2 (f3658918) : OUI, corps identique à la v1 (…xub6) ;
+  - 401820 (1b46223b) : OUI, mesurer en staging la durée du plan et des tranches (…3m1t) ;
+  - 418580 v2 (b8d87f4a) : OUI, WHEN (…gsxa) ;
+  - 418600 v2 (c23a65bd) : OUI, parité 8/8.
+- MONTAGE 35 : c-eventlog = UNION 83 (418580 +2, 418620, 431330, 418540, 418630).
+- Dans les en-têtes de fzteam et de 418600, le retour arrière prévoit un « delete ». Ce n'est pas un chemin : on passe par l'interrupteur, et la ligne reste.
+- À faire : 418630 v2 (comparer la branche AUS au corps de la prod) ; v2 éventuelle de fzteam ; entrée manifeste G8 ; composition du 35 et sondes-35.sql.
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
 - Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
 
