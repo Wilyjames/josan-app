@@ -14,3 +14,10 @@ Livrables :
 - fait : docs/ln-ordre/W6-PORTE.md (analyse de la porte serveur : Teilrechte EXT-03 ; deux voies).
 - prochaine étape : (1) lire le moteur app_state_ma_pruefen pour la voie 1 de W6-PORTE ; (2) W7 (feuille ln-ordre.css dans le module) ; (3) BaustellenPostfach pour W4 si M2 le libère.
 - lanceur de bancs : scratchpad banc2.sh = filtre-transitif --propres puis lanceur-sur.sh (m2/piege-proxys-1112 @fe84f2af50) + ./node_modules/.bin/vitest run.
+
+## POINT D'ARRÊT · 12.11 ~21:00Z · PREUVE empfang
+- Branche m3/ln-ordre-preuve-empfang-1112 @e019f1d9cd (base 361c6f4f88), banc src/__tests__/ln-ordre-1112/preuve-empfang-pglite.test.js, droits de prod (copie neutre des paires rôle→permission).
+- ROUGE, 3/6 : statistiker, projektmanager, material, unterkunft, fahrgemeinschaft, qm ajoutent « angenommen » sur un LN « zurück erhalten » ET « unterschrieben », par app_state ; relu en base. FUITE PROUVÉE.
+- Contrôles verts : le témoin lnb écrit ; la garde est active (le statistiker qui change felder est refusé) ; MA : réponse ok, mais rien dans le document partagé (relecture 0) → pas de fuite MA.
+- teamleiter : il n'est pas dans la liste des lecteurs purs, il a schreiben.dateien en prod, donc le dépôt est légitime → relève de W6, pas d'empfang.
+- Aucun SQL de correction. Suite : verdict de M2, puis inventaire des écritures empfang légitimes, puis la migration derrière l'interrupteur AUS (numéro à demander à A.mig).
