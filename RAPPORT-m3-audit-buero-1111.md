@@ -42,13 +42,15 @@ Aucun écran de paie dans ce profil (pas de `lohn*`), aucune donnée de paie dan
 ## 3. Pilote des modales et tiroirs — ÉCRIT, JAMAIS LANCÉ
 
 Contrôlé par `node --check`, jamais exécuté : l'arrêt navigateur est tombé avant son premier lancement. Il vit dans `$S/audit/scripts/m3-css/modale.mjs` (worktree d'audit, non commité).
-Il passe par l'abri commun `./abri.mjs` et applique le **calque commun des 5 pilotes** donné par le chef (12.11, voiles maison relevés par M3.audit-admin) : `.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), [aria-modal="true"]:not([aria-hidden="true"]), .datei-vorschau-bg, .phc-voile, .kmo-voile, .k2-modal, .pa2-schleier, .tut-schleier` — **peint** (rects, `visibility`/`display`/`opacity`) **et** plus haut que 80 px. `.on` seul ne vaut rien : dans `styles.js` il marque un choix (puces, onglets).
+Il passe par l'abri commun `./abri.mjs` — qui force désormais le monde **staging** par construction (`VITE_UMGEBUNG=staging`, adresse staging bidon, aucun repli vers la prod) et expose `weltPruefen(page)`, appelé après **chaque** `goto` (arrêt code 3 si `window.__JOSAN_WELT__` n'est pas `{ umgebung:"staging", projekt:"http://127.0.0.1:9" }`) — et applique le **calque commun des 5 pilotes** donné par le chef (12.11, voiles maison relevés par M3.audit-admin) : `.mx-sheet.on, .modal-bg, [role="dialog"]:not([aria-hidden="true"]), [aria-modal="true"]:not([aria-hidden="true"]), .datei-vorschau-bg, .phc-voile, .kmo-voile, .k2-modal, .pa2-schleier, .tut-schleier` — **peint** (rects, `visibility`/`display`/`opacity`) **et** plus haut que 80 px. `.on` seul ne vaut rien : dans `styles.js` il marque un choix (puces, onglets).
 Deux temps : `--entdecken` dresse la liste des modales du profil en cliquant les ouvreurs candidats de chaque écran et en guettant le calque ; `--messen plan.json` ouvre chaque modale retenue aux 10 largeurs × 2 thèmes, appelle la même fonction `messen` que la sonde et écrit dans le même `.jsonl`, `view = "<écran>⧉<modale>"`.
 
 ```js
 // =============================================================================
 //  M3.audit-buero · 12.11.2026 — PILOTE DES MODALES ET TIROIRS (profil Verwaltung).
-//  Abri commun du chef (scripts/m3-css/abri.mjs @35a774b863) : 7 variables Supabase
+//  Abri commun du chef (scripts/m3-css/abri.mjs, tête courante) : monde « staging » forcé par construction
+//  (VITE_UMGEBUNG=staging, adresse staging bidon, aucun repli vers la prod), weltPruefen(page) après CHAQUE goto
+//  (arrêt code 3 si window.__JOSAN_WELT__ n'est pas { umgebung:"staging", projekt:"http://127.0.0.1:9" }), 7 variables Supabase
 //  forcées à 127.0.0.1:9 / bidon à l'import, SUPABASE_ACCESS_TOKEN retiré, pruefe(server)
 //  arrête en code 3 si vite a lu une vraie adresse, abriter(ctx, fremd) coupe HTTP ET
 //  WebSocket hors 127.0.0.1/localhost AVANT newPage. Jamais de dist/ : sources seulement.
@@ -57,7 +59,7 @@ Deux temps : `--entdecken` dresse la liste des modales du profil en cliquant les
 //  node scripts/m3-css/modale.mjs --messen plan.json --out buero.jsonl [--themes hell,dunkel]
 //  La mesure écrit les MÊMES lignes que la sonde, view = « <écran>⧉<modale> ».
 // =============================================================================
-import { pruefe, abriter } from "./abri.mjs";
+import { pruefe, abriter, weltPruefen } from "./abri.mjs";
 import { createServer } from "vite";
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -81,6 +83,7 @@ pruefe(server);
 const basis = "http://127.0.0.1:" + server.httpServer.address().port;
 const browser = await chromium.launch();
 const fremd = [];
+let weltOk = false;
 
 async function oeffnen(theme, touch) {
   const ctx = await browser.newContext({ hasTouch: !!touch, viewport: { width: touch ? 1180 : 1440, height: 900 }, colorScheme: theme === "dunkel" ? "dark" : "light", reducedMotion: "reduce" });
@@ -93,6 +96,7 @@ async function oeffnen(theme, touch) {
   const page = await ctx.newPage();
   page.setDefaultTimeout(30000);
   await page.goto(basis + "/?dev=dispo&welt=komm");
+  { const w = await weltPruefen(page); if (!weltOk) { weltOk = true; console.log(`monde vérifié : ${w.umgebung} @ 127.0.0.1:9`); } }   // à CHAQUE goto
   await page.getByText("Verwaltung", { exact: true }).first().click({ timeout: 120000 });
   await page.waitForSelector(".side [data-view]", { state: "attached", timeout: 120000 });
   await page.waitForTimeout(1500);
@@ -246,15 +250,19 @@ process.exit(0);
 
 Fait et poussé : base d'audit, sonde complète sur les 26 écrans et 27 onglets (1060/1060 cases, 0 erreur, 0 manquante), `buero.json` masqué et vérifié, `buero-RESUME.md` (décisions du chef intégrées), pilote de modales écrit, porté sur `abri.mjs` et contrôlé.
 
-Acquis, à ne PAS rejouer : les **26 écrans** du menu latéral.
+**La base d'audit a changé** : `audit-base.sh` (tête courante) fusionne en plus la **garde navigateur** `6dfaaf9adb` (`a/garde-navigateur-1111`, feu vert A …dtsn) et refuse de monter l'arbre sans elle. Worktree reconstruit ici : `0092e9a204` + `PATCH-App.jsx`, `GARDE-OK` prouvé. Mon premier passage a donc été mesuré sur `ebca2fab48`, c'est-à-dire **sans** cette garde.
+
+**Proposition au chef, plutôt que de mêler deux bases** : rejouer la sonde **entière** (26 écrans + onglets) sur `0092e9a204`, et non les seuls onglets. Le passage complet coûte 326 s, et `audit-json.mjs` n'écrit qu'un seul champ `base` : agréger un premier passage fait sur `ebca2fab48` avec un second fait sur `0092e9a204` donnerait un JSON qui annonce une base que la moitié des cases n'a pas vue. Au feu vert je pars donc sur un `buero2.jsonl` neuf et complet, sauf contre-ordre.
+
+Acquis si le chef préfère quand même ne rejouer que les onglets : les **26 écrans** du menu latéral (`$S/buero-ecrans.jsonl`, 396 lignes).
 À rejouer au feu vert : les **27 onglets internes** (20 d'entre eux portent un compteur collé au libellé — `lage›Heute22`, `datencenter›Dossiers18`, `dokumente›100 SI 🔒5` — et la sonde @`35a774b863` les nomme désormais par un attribut stable, sinon par le libellé sans puce ni chiffres collés), puis les **modales**.
 
 Dans cet ordre, dès le feu vert :
-1. Outils déjà repris dans le worktree d'audit depuis @`647bc3367a` : `abri.mjs`, `sonde.mjs` (onglets : clef stable, compteurs `zaehler`/`sup`, libellés en double numérotés « #2 »), `foto.mjs`, `explore.mjs`, `messen.js`, `audit-json.mjs`.
-2. `node scripts/m3-css/sonde.mjs --profils buero --themes hell,dunkel --onglets --parallel 4 --out $S/buero2.jsonl` (sous l'`env` du § 2.2) — nouveau fichier, pour ne pas mêler les deux nommages d'onglets.
+1. Outils déjà repris dans le worktree d'audit depuis @`b3013eee4d` : `abri.mjs`, `sonde.mjs` (onglets : clef stable, compteurs `zaehler`/`sup`, libellés en double numérotés « #2 »), `foto.mjs`, `explore.mjs`, `messen.js`, `audit-json.mjs`.
+2. `node scripts/m3-css/sonde.mjs --profils buero --themes hell,dunkel --onglets --parallel 4 --out $S/buero2.jsonl` (sous l'`env` du § 2.2) — passage complet, fichier neuf : ni les deux nommages d'onglets ni les deux bases ne se mêlent. Contrôler les trois lignes : « clés bidon vérifiées », « monde vérifié : staging @ 127.0.0.1:9 », « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) ».
 3. `node scripts/m3-css/modale.mjs --entdecken --out $S/plan.json`, choix des 5 à 10 modales les plus utilisées du profil (création, détail, filtres, `dokument-anfordern`, `prüfen`), puis `node scripts/m3-css/modale.mjs --messen $S/plan.json --out $S/buero2.jsonl`.
-4. Agrégation : retirer du **premier** `.jsonl` les lignes dont `view` contient « › » (`grep -v '›' $S/buero.jsonl > $S/buero-ecrans.jsonl`, déjà préparé — 396 lignes gardées), puis `node scripts/m3-css/audit-json.mjs --racine $S/audit buero docs/audit-css-1111/buero.json $S/buero-ecrans.jsonl $S/buero2.jsonl`. Re-masquer les noms propres ; viser à nouveau 0 erreur et 0 manquante.
-5. Vérifier à l'œil (`foto.mjs`) les 10 défauts les plus répandus, marquer les faux positifs dans le RÉSUMÉ avec leur raison ; compléter la liste des modales dans le RÉSUMÉ.
+4. Sortie : `node scripts/m3-css/audit-json.mjs --racine $S/audit buero docs/audit-css-1111/buero.json $S/buero2.jsonl` (le premier passage n'entre pas : base différente). Si le chef impose de garder les 26 écrans du premier passage, ajouter `$S/buero-ecrans.jsonl` — déjà filtré des lignes « › », 396 lignes — devant `$S/buero2.jsonl`. Re-masquer les noms propres ; viser à nouveau 0 erreur et 0 manquante.
+5. Masquer les noms de `src/lib/demoData.js` **en sous-chaîne** (pas de frontière de mot : la sonde colle les textes), vérifier par `grep`, puis vérifier à l'œil (`foto.mjs`) les 10 défauts les plus répandus et marquer les faux positifs dans le RÉSUMÉ avec leur raison ; compléter la liste des modales.
 6. RENDU au chef (bus + `send_message`) : branche, tête, base d'audit, couverture en chiffres nus, défauts par critère, écrans/onglets/modales comptés, durée, corrections de sonde (aucune à ce jour).
 
 Le `.jsonl` du premier passage (1060 lignes) et sa version sans onglets sont gardés dans le scratchpad de la session ; s'ils sont perdus (conteneur recyclé), la sonde se rejoue entièrement en 326 s.
