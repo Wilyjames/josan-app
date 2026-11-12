@@ -41,7 +41,7 @@
 | T35 | M3 | basse | PRIS par M3.t39-35 @07:35Z | — | concepts/T35.md — QM : PDF de l'Audit-Mappe ; Datencenter : rapport partagé |
 | T36 | A.chef-uniques | normale | PRIS par A.chef-uniques (fenêtre A.u-app1) @07:35Z | — | concepts/T36.md — Sortir les gros écrans d'App.jsx |
 | T37 | A.chef-lib | haute | PRIS par A.t37 (session_016ocQJYDjr2myruHJi9mfzE) @07:59Z | — | concepts/T37.md — Temps de travail (ArbZG) bloquant à l'écriture du plan |
-| T38 | M2 | basse | LIBRE | — | concepts/T38.md — Exigences Deutsche Bahn (après les lots de sécurité) |
+| T38 | M2 | basse | PRIS par M2.t-serveur @08:05Z | — | concepts/T38.md — Exigences Deutsche Bahn (après les lots de sécurité) |
 | T39 | M3 | normale | PRIS par M3.t39-35 @07:35Z | — | concepts/T39.md — Boîte commune par domaine (Postfach pro Profil) |
 | T40 | A.chef-lib | normale | PRIS par A.t40 (session_016ocQJZumu9A1CsoF7U5aqv) @07:59Z | — | concepts/T40.md — Alerte carburant par le serveur |
 | T41 | A.chef-lib | normale | PRIS par A.t41 (session_016ocQJbT7q8YCnFzzympc8r) @08:05Z | — | concepts/T41.md — LN signé : signataire identifié par son compte |
