@@ -18277,7 +18277,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   display: flex; align-items: center; gap: 8px;
   flex-wrap: wrap;                      /* sur un téléphone, les noms passent dessous */
   padding: 6px 0;
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--linie-weich);
 }
 .vb-zeile:first-child { border-top: 0; }
 
