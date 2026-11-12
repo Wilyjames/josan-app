@@ -841,7 +841,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const alsErhalten = async (e) => {
       let r;
       try {
-        r = await lnManagementRepository.alsErhalten({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra,
+        r = await lnManagementRepository.alsErhalten({ key: e.gedecktVon || e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra,
           monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
