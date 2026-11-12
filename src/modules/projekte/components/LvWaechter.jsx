@@ -20,7 +20,7 @@ import { waechterTor, sollSignatur, istVerweigerung } from "../../notifications/
 import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { lvCockpitLesen, LV_COCKPIT_QK } from "../lvCockpit.js";
-import { lvAlarme, LV_ALARM_PRAEFIX, LV_ALARM_TYP } from "../lvLose.js";
+import { lvAlarme, LV_ALARM_PRAEFIX, LV_ALARM_TYP } from "../lvLose.js"; import { lvAlarmeTracker, trackerAn } from "../trackerAlarm.js"; import { berlinTag } from "../../../lib/dates.js";   // T51 W4
 
 export default function LvWaechter({ drole = null }) {
   const rolle = drole || ((verlaufAkteur() || {}).drole) || null;
@@ -31,7 +31,7 @@ export default function LvWaechter({ drole = null }) {
 
   useEffect(() => {
     if (!aktiv || !q.isSuccess || !q.data) return;
-    const { meldungen, soll } = lvAlarme(q.data.projekte, { reg: q.data.reg, zuordnung: q.data.zuordnung, nachtraege: q.data.nachtraege });   // audit 10.11 (ln M2)
+    const { meldungen, soll } = (trackerAn() ? lvAlarmeTracker : lvAlarme)(q.data.projekte, { reg: q.data.reg, zuordnung: q.data.zuordnung, nachtraege: q.data.nachtraege, heute: berlinTag(new Date()) });   // audit 10.11 (ln M2) ; T51 W4 : sous read_from["projekte:nachtrag_tracker"], les cloches du Tracker
     const lot = meldungen.filter((m) => !gesendet.current.has(m.id));
     tor.lauf(sollSignatur(meldungen.map((m) => m.id), soll), async () => {
       if (lot.length) {
