@@ -11,12 +11,12 @@
 -- begin
 --   v_def := pg_get_functiondef('public.authorize(text)'::regprocedure);
 --   if strpos(v_def, '/* 420700 je_konto */') > 0 then
---     execute replace(v_def, E'       and rp.rolle = any (v_r))\n    or /* 420700 je_konto */ public.rechte_je_konto_gilt_fuer(auth.uid(), p_permission);',
+--     execute replace(v_def, E'       and rp.rolle = any (v_r))\n    or /* 420700 je_konto */ (p_permission = ''baustellen.adresse_bearbeiten'' and public.rechte_je_konto_gilt_fuer(auth.uid(), p_permission));',
 --                            E'       and rp.rolle = any (v_r));');
 --   end if;
 --   v_def := pg_get_functiondef('public.hat_recht_fuer(uuid, text)'::regprocedure);
 --   if strpos(v_def, '/* 420700 je_konto */') > 0 then
---     execute replace(v_def, E'       and rp.rolle::text = any (coalesce(public.rollen_von(p_uid), ''{}'')))\n    or /* 420700 je_konto */ public.rechte_je_konto_gilt_fuer(p_uid, p_recht);',
+--     execute replace(v_def, E'       and rp.rolle::text = any (coalesce(public.rollen_von(p_uid), ''{}'')))\n    or /* 420700 je_konto */ (p_recht = ''baustellen.adresse_bearbeiten'' and public.rechte_je_konto_gilt_fuer(p_uid, p_recht));',
 --                            E'       and rp.rolle::text = any (coalesce(public.rollen_von(p_uid), ''{}'')));');
 --   end if;
 -- end
@@ -52,11 +52,14 @@
 --    5a9fd7aa9400bff06463e25a6b610805 bzw. cb12652b56e5ba20d423c79817ab0a90),
 --    NICHT neu geschrieben. Je genau ein Motiv (mehrfach : Abbruch ; fehlt es — nicht die
 --    Fassung der Produktion — : notice, nichts gepfropft, die Marke fehlt) : hinter die
---    Rollen-Prüfung kommt « or /* 420700 je_konto */ rechte_je_konto_gilt_fuer(…) ».
+--    Rollen-Prüfung kommt « or /* 420700 je_konto */ (p = 'baustellen.adresse_bearbeiten'
+--    and rechte_je_konto_gilt_fuer(…)) » — die geschlossene Liste steht als Konstante im Pfropfen :
+--    für jedes andere Recht kostet er einen Textvergleich, keinen Funktionsaufruf (Bank ⑩ ; gemessen PGlite,
+--    Kraftstoff ohne Recht : ~80 µs vorher und nachher ; nur baustellen.adresse_bearbeiten
+--    abgelehnt ~80 → ~150 µs). Wer die Liste erweitert, ändert Check, rechte_je_konto_gebbar() UND diesen Pfropfen.
 --    Die Rollen-Prüfung bleibt Wort für Wort und kommt ZUERST ; der Zusatz wird
 --    nur gefragt, wenn sie nein sagt, und sagt unter AUS immer nein (gemessen :
---    16 Profile × ganzer Katalog gleich, Bank A1). Für jedes Recht außerhalb der
---    Liste endet er beim Vergleich mit einer Konstanten (keine Tabelle gelesen).
+--    16 Profile × ganzer Katalog gleich, Bank A1).
 --    Schon gepfropft (Marke) : übersprungen. hat_recht ruft authorize : es folgt.
 --    Die Feldgruppe baustellen_adresse urteilt über authorize() — 428800 bleibt
 --    unberührt.
@@ -227,8 +230,8 @@ declare
     E'       and rp.rolle = any (v_r));',
     E'       and rp.rolle::text = any (coalesce(public.rollen_von(p_uid), ''{}'')));'];
   v_neue constant text[] := array[
-    E'       and rp.rolle = any (v_r))\n    or /* 420700 je_konto */ public.rechte_je_konto_gilt_fuer(auth.uid(), p_permission);',
-    E'       and rp.rolle::text = any (coalesce(public.rollen_von(p_uid), ''{}'')))\n    or /* 420700 je_konto */ public.rechte_je_konto_gilt_fuer(p_uid, p_recht);'];
+    E'       and rp.rolle = any (v_r))\n    or /* 420700 je_konto */ (p_permission = ''baustellen.adresse_bearbeiten'' and public.rechte_je_konto_gilt_fuer(auth.uid(), p_permission));',
+    E'       and rp.rolle::text = any (coalesce(public.rollen_von(p_uid), ''{}'')))\n    or /* 420700 je_konto */ (p_recht = ''baustellen.adresse_bearbeiten'' and public.rechte_je_konto_gilt_fuer(p_uid, p_recht));'];
   v_def text;
   v_n   int;
 begin

@@ -298,6 +298,17 @@ describe("Q6 · rechte.je_konto (20261112420700)", () => {
     await je(null);
   });
 
+  it("⑩ coût : la liste fermée est une CONSTANTE dans le greffon, testée AVANT l'appel — les autres droits ne paient qu'une comparaison", async () => {
+    for (const [s, p] of [["public.authorize(text)", "p_permission"], ["public.hat_recht_fuer(uuid, text)", "p_recht"]]) {
+      const [r] = await q("select prosrc from pg_proc where oid = to_regprocedure($1)", [s]);
+      const g = r.prosrc.slice(r.prosrc.indexOf("/* 420700 je_konto */"));
+      expect(g, s).toMatch(new RegExp(`^/\\* 420700 je_konto \\*/ \\(${p} = 'baustellen\\.adresse_bearbeiten' and public\\.rechte_je_konto_gilt_fuer\\(`));
+    }
+    // la constante du greffon = la liste du serveur = le check de la table
+    expect((await q("select public.rechte_je_konto_gebbar() g"))[0].g).toEqual([RECHT]);
+    expect(MIG_SQL).toMatch(/check \(recht in \('baustellen\.adresse_bearbeiten'\)\)/);
+  });
+
   it("⑨ rejouable : ein zweiter Lauf pfropft nicht doppelt ; der GESCHRIEBENE Rollback gibt md5(prosrc) der Produktion zurück", async () => {
     await db.exec(MIG_SQL);
     for (const s of ["public.authorize(text)", "public.hat_recht_fuer(uuid, text)"]) {
