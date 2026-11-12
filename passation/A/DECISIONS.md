@@ -34,3 +34,4 @@
 - T51 : OUI de A au point d'arrêt 1. W6, W2 et W1 sont lancés. E1–E17 sont posés au propriétaire ; par défaut, les recos de M1.
 - Anträge : la valeur d'interrupteur est « eigene » ; « an » reste la règle du 11.11.
 - Vague navigateur : arrêt immédiat dès qu'une connexion sortante est acceptée ; les sondes refusées sont tolérées et comptées.
+- conf2 418430 : R2 (copie de procuration par un non-habilité) doit être corrigé et prouvé AVANT montage au 35.

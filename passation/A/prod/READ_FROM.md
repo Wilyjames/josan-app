@@ -298,3 +298,6 @@
 - verlauf=tables 
 - verlauf:kv=aus 
 - verwaltung=tables
+
+## Ordre imposé (A.mig R1, 12.11 10:10Z)
+- 429930 (SMART) s'allume AVANT ou AVEC AUS-06 (429500), jamais AUS-06 seul : sinon les 4 profils qui ont sonder.josan_bilanz perdent la Bilanz.
