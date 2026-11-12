@@ -166,3 +166,10 @@ Masqueur commun final @62a25082af (admin @5d449a41c9) : forme collée → texte 
 - gf : porte 0, contacts 0, mais 735 moignons et 156 sélecteurs abîmés sur 17 989 restent. Ils sont hérités de l'ancienne liste : un fichier déjà masqué ne se répare pas (un moignon ne contient plus de nom). LIMITE NOMMÉE, aucune fuite. Seule une remesure par la sonde (navigateur) avec les outils finaux les ferait tomber. Décision chef-css : pas maintenant, les wagons d'abord ; à M3 de la demander.
 - Les JSON se jugent par porte-deux-regimes, et non par --texte : ce dernier coupe les noms de fichiers CamelCase des champs « porteur ».
 - admin → W11-chat-cls (correction n° 4).
+
+## POINT D'ARRÊT 09:28Z
+- Correction n° 4 (CLS 0,22 de chat⧉neue-nachricht en sombre, ma.json) : NON REPRODUIT par audit-admin. CLS = 0 sur ed6b4c7ad0 et sur 14d830855b, en clair et en sombre, à 4 et 7 largeurs. Le motif sautait une largeur sur deux, et la sonde remet le compteur à zéro juste avant le redimensionnement. La base de ma (4962005cec, fusion locale) n'est pas dans le dépôt. Classé, aucun correctif. ma.json non modifié : le chiffre reste dans ma.json, cette ligne en vaut la note.
+- W11 devient W11-chat-sticky (m3/css-chat-cls-1112, admin) :
+  - sticky-transparent ×2 de la même feuille (20/20 cases), à vérifier par la peinture avant correction ;
+  - .mx-cav-bild sans taille (TeamChats.jsx:72).
+- W10-glocke : dispo relancé pour pousser sa branche.
