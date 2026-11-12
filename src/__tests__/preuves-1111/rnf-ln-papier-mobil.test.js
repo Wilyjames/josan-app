@@ -25,6 +25,15 @@ beforeAll(async () => {
 }, 600000);
 afterAll(async () => { if (W) await W.stoppen(); });
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
+// 17:5xZ : le dépôt ne passe PAS par storage/v1 (saveFile + lnManagementRepository.lnHochladen écrivent dans app_state,
+// state:ln) : la preuve se lit dans la base du monde local — lignes app_state touchées après le geste.
+async function dbJetzt() { return (await W.db.query("select clock_timestamp() as t")).rows[0].t; }
+async function dbSeit(t0, suche) {
+  const r = await W.db.query("select key, value from public.app_state where updated_at >= $1", [t0]);
+  return r.rows.map((x) => { const v = String(x.value || ""); const i = suche ? v.indexOf(suche) : -1;
+    return { key: x.key, laenge: v.length, pdfDaten: (v.match(/data:application\/pdf/g) || []).length, bildDaten: (v.match(/data:image\//g) || []).length,
+      fundstelle: i >= 0 ? v.slice(Math.max(0, i - 160), i + 200) : null, lnart: (v.match(/"[^"]*\|lnart"\s*:\s*"[^"]*"/g) || []).slice(0, 6) }; });
+}
 
 function foto() {
   const p = new PNG({ width: 120, height: 160 });
@@ -80,16 +89,20 @@ describe(`HOTFIX LN-PAPIER · écran 07 au téléphone (${LN_AN ? "AN" : "AUS"})
           const sel = page.locator('[data-anker="ln.schicht.ln-art.wahl"]').first();
           const papier = (await sel.evaluate((e) => [...e.options].find((o) => /papier/i.test(o.text) || /papier/i.test(o.value)))) ? await sel.evaluate((e) => [...e.options].find((o) => /papier/i.test(o.text) || /papier/i.test(o.value)).value) : null;
           const vorher = await sel.inputValue();
+          const tP = await dbJetzt();
           if (papier && vorher === papier) { const v = await sel.evaluate((e) => [...e.options].find((o) => !/papier/i.test(o.text)).value); await sel.selectOption(v); await warten(1200); }
           if (papier) { await sel.selectOption(papier); await warten(1500); }
+          z.papierDb = await dbSeit(tP, "lnart");
           z.papierGeste = { vorher, papier, nachher: await sel.inputValue(), meldung: await page.evaluate(() => [...document.querySelectorAll(".toast, [role=status], [role=alert]")].map((e) => (e.innerText || "").trim()).filter(Boolean).slice(-2)) };
           const vorN = hoch.length;
+          const tU = await dbJetzt();
           const fc = page.waitForEvent("filechooser", { timeout: 8000 }).catch(() => null);
           await page.locator('[data-anker="ln.schicht.ln-hochladen"]').first().tap().catch(async () => { await page.locator('[data-anker="ln.schicht.ln-hochladen"]').first().click(); });
           const chooser = await fc;
           z.upload = { chooser: !!chooser, accept: chooser ? await chooser.element().getAttribute("accept") : null };
           if (chooser) { await chooser.setFiles({ name: "IMG-20261112-WA0007.png", mimeType: "image/png", buffer: foto() }); await warten(6000); }
           z.upload.hoch = hoch.slice(vorN);
+          z.uploadDb = await dbSeit(tU, "IMG-20261112-WA0007");
           z.upload.meldung = await page.evaluate(() => [...document.querySelectorAll(".toast, [role=status], [role=alert]")].map((e) => (e.innerText || "").trim()).filter(Boolean).slice(-3));
           z.upload.liegtVor = await page.evaluate(() => /LN liegt vor/.test(document.body.innerText));
           } catch (x) { z.gestenFehler = String(x).slice(0, 200); }
@@ -107,8 +120,11 @@ describe(`HOTFIX LN-PAPIER · écran 07 au téléphone (${LN_AN ? "AN" : "AUS"})
       const d = zeilen[0];
       expect(d.papierGeste && d.papierGeste.nachher, "geste Papier : l'option Papier est retenue").toBe(d.papierGeste && d.papierGeste.papier);
       expect(d.upload && d.upload.chooser, "📎 ouvre le sélecteur de fichier").toBe(true);
-      expect(d.upload.hoch.filter((h) => /image\//.test(h.typ)), "aucune image rangée (photo → PDF)").toEqual([]);
-      expect(d.upload.hoch.some((h) => /pdf/i.test(h.typ) || /\.pdf$/i.test(h.pfad)), "un PDF est téléversé").toBe(true);
+      expect(d.upload.hoch.filter((h) => /image\//.test(h.typ)), "aucune image envoyée au stockage").toEqual([]);
+      const fund = (d.uploadDb || []).filter((x) => x.fundstelle);
+      expect(fund.length, "le dépôt est écrit dans app_state (nom du fichier retrouvé)").toBeGreaterThan(0);
+      expect(fund.some((x) => /IMG-20261112-WA0007\.pdf/.test(x.fundstelle)), "le fichier rangé porte le nom .pdf (photo convertie)").toBe(true);
+      expect((d.uploadDb || []).reduce((s, x) => s + x.bildDaten, 0), "aucune donnée image écrite par le dépôt").toBe(0);
     }, 900000);
   }
 });
