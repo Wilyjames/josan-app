@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 17:05Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 17:08Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -58,6 +58,12 @@
 - 17:03Z : numéro 20261112431340 pour verlauf-lohn-verdeckt (event_log_select, AUS) (…5vy5). ATTENTION : 429910 G10 (non posée) greffe la même policy avec un autre interrupteur. Décision (i)/(ii) attendue avant la relecture.
 - 17:03Z : 418630 v4 option (a) (ee513c68) OUI (…ed99). Remarque d'oracle : massnahmen/sofortmassnahme restent ceux de la saisie. Toujours HORS 35, sauf si chef-train la reprend (FILE-35 → 98).
 - 431500 projection TL/EL : toujours pas poussée (tête 132839665b = étage 1).
+- REGISTRE, décision M2 17:07Z, G10 20261111429910 :
+  - elle reste NON posée et HORS du 35 ;
+  - 431340 ne la remplace pas d'office : smart-f4 mesure si 431340 AN couvre le cas Fixgehalt.
+    Si oui, G10 est ARCHIVÉE et jamais posée. Si non, elle est RÉÉCRITE sur 431340 au 36.
+- 418630 v4 : hors du 35, ce sera le 36 (sauf si chef-train la reprend).
+- Relecture 431340 : vérifier SURTOUT que le corps de départ de verlauf_seite est celui d'APRÈS 431200 (W1, dans le 35). Prod fidèle + les 52 du 35, puis 431340.
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
 - Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
