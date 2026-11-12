@@ -41,9 +41,25 @@ remplacements seulement, 21440 lignes tenues, un commit par remplacement.
    - lecteurs de styles.js (229 fichiers ; 58 exclus) : 1re passe 2727/0 → 2726/1 (`v10.loi` ③c :
      WORTLAUT-ABDECKUNG à régénérer, à cause de la citation de la clause 270 dans le hotfix postfach) ;
      réglé par la commande unique du banc. 2e passe, après le PATCH .wm-tag-knopf : 3455/0 → 3472/0.
-9. **Prochaine étape** : au retour de chef-preuves (…84ky), corriger les familles 12 à 15 qui
-   sont confirmées (PATCH src/styles/** au porteur que M2 désigne) ; rejouer les voisins ; puis RENDU
-   WAGON à A (= M2) et « jeton rendu ».
+9. **Mesure navigateur reçue** (M2.chef-preuves, …0dob, 11:04Z, N = 0 aux deux passes) :
+   - APRÈS @eeed9b77c6 : verts f1-f7, f9, f10, f11, f15 ; f8 non rencontrée ; ROUGES f12 (1,63:1), f13 (1,53:1), f14 (2,99:1).
+   - AVANT sur la prod : f11 3,05 ; f12 1,63 ; f13 1,53 ; f14 2,99 ; f15 2,71:1.
+10. **Famille 13 corrigée** : `src/styles/refonte/ln.js:294`. La pastille de l'onglet LN actif lisait `var(--rf-nacht)`,
+    qui n'est pas définie dans la portée LN ; elle passe à `var(--akzent-tinte)` (7,3:1 en clair, 9,29:1 en sombre).
+11. **Famille 14 corrigée** : `styles.js:2888`, `.ln-card-tag`, `C.slate` figé → `var(--tx-muted)`.
+12. **Famille 12 = FAUX POSITIF**, établi par le calcul. Rien n'est corrigé dans la feuille ; la sonde, elle, est corrigée :
+    - à 768 et 1280 px, le fond de la tuile active est `var(--navy)`, un DÉGRADÉ (#101722 → #233350). La sonde ne lisait
+      que background-color (transparent) et remontait au papier. #B9C2D0 sur ce dégradé : 7,04 à 10,01:1 ;
+    - sous 640 px, le sous-titre est caché visuellement (`ln.js:296`, clip-path inset(50%)).
+    `banc-contraste.mjs` ne compte plus le texte caché et lit les couleurs d'arrêt d'un dégradé (pire ratio retenu).
+13. **Posés aussi sous le jeton** (PATCH reçus) :
+    - W12-var (M2.fautes-app, auteur M3 @10b17f0020) : styles.js l.4883, 13619, 18249, 18280, 18295 ; plus
+      `src/modules/smart/verbunden.css.txt` et `src/styles/maPremium.js:126` (4 variables jamais définies). Banc
+      `variables-definies.test.js` : 5 rouges → 5 verts.
+    - barre de recherche (M2.t-urgent ①) : styles.js l.538 et 541, `min-height:44px`. Banc `cible-recherche.test.js` : 2 → 2 verts.
+    - t-urgent ② (✓/— du Postfach) : déjà corrigé ici (lot postfach-sombre), mesuré vert (f15).
+14. **Prochaine étape** : voisins de cette dernière série (240 fichiers ; 59 exclus pour navigateur ou build), puis 2e passe
+    APRÈS de chef-preuves (…q1hr, @6b865fec08), puis RENDU WAGON à A (= M2) et « jeton rendu ».
 
 ---
 
