@@ -22,7 +22,7 @@ import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../reposito
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
-} from "../logic.js"; import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast } from "../nachtrag.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { P15_SCHALTER } from "../nachtrag.js";   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
+} from "../logic.js"; import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast } from "../nachtrag.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { P15_SCHALTER } from "../nachtrag.js"; import { NACHTRAG_TRACKER_SCHALTER, trackerZielOeffnen } from "../einsatzProjekt.js"; /* T51-W1 */   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
 import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, nachtragErkennen } from "../nachtrag.js";
@@ -197,7 +197,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const ist = useMemo(() => planIst ? mitIstKorrektur(planIst, projekt, katalog) : null,
     [planIst, projekt, katalog]);
   const projektNachtraege = useMemo(() => nachtraege.filter((n) => projekt && n.projektId === projekt.id)
-    .sort((a, b) => String(b.ts).localeCompare(String(a.ts))), [nachtraege, projekt]);   /* SUCHE-MODULE L6 : même projet → l'événement ; autre projet (ou la liste) → l'écran change et SA barre prend la cible au montage. */ const suchKopf = <SucheKopf modulId="projekte" quellen={projekteSuchQuellen({ projekte, nachtraege, label: { status: (x) => tt(NACHTRAG_STATUS_WORT[x] || x) }, oeffnen: (k, pid) => { const ziel = pid || null; setPjSeg("projekte"); if (ziel === offenId) zuSchirm("projekte", k, { aktuelleView: "projekte" }); else { setOffenId(ziel); zielSetzen("projekte", k); } } })} views={["projekte"]} view="projekte" label={tt("Projekte durchsuchen")} platzhalter={tt("Projekt, Kunde, Nummer oder Nachtrag suchen")} kurz={tt("Projekte durchsuchen")} />;
+    .sort((a, b) => String(b.ts).localeCompare(String(a.ts))), [nachtraege, projekt]);   /* SUCHE-MODULE L6 : même projet → l'événement ; autre projet (ou la liste) → l'écran change et SA barre prend la cible au montage. */ const suchKopf = <SucheKopf modulId="projekte" beimZiel={(z) => { trackerZielOeffnen(z, { an: schalterAn(NACHTRAG_TRACKER_SCHALTER), setPjSeg, setOffenId }); }} quellen={projekteSuchQuellen({ projekte, nachtraege, label: { status: (x) => tt(NACHTRAG_STATUS_WORT[x] || x) }, oeffnen: (k, pid) => { const ziel = pid || null; setPjSeg("projekte"); if (ziel === offenId) zuSchirm("projekte", k, { aktuelleView: "projekte" }); else { setOffenId(ziel); zielSetzen("projekte", k); } } })} views={["projekte"]} view="projekte" label={tt("Projekte durchsuchen")} platzhalter={tt("Projekt, Kunde, Nummer oder Nachtrag suchen")} kurz={tt("Projekte durchsuchen")} />;
   // n°114 : le cadre du jour, avenants accordés compris — pas celui du
   // premier jour. Sans eux, l'écran criait « dépassé » sur un projet que le
   // client venait justement d'élargir.
