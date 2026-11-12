@@ -45,4 +45,32 @@ export async function supabaseTischrechte(db) {
     grant usage on schema public to authenticated, anon;
     grant select, insert, update, delete on all tables in schema public to authenticated;
   `);
+  await spaltenRechteSetzen(db);
+}
+
+/** 12.11.2026 · M2 (trouvé par smart-f4, m2/fuites-kv-1112 @9eacf4397a) — LES DROITS PAR COLONNE DES
+ *  MIGRATIONS. Le SELECT de table ci-dessus effaçait ceux qu'elles posent (20260718400000 §11 :
+ *  public.mitarbeiter ; 20260912230000 : public.sicherungen) : un banc voyait « authenticated lit
+ *  mitarbeiter.geburtstag », la prod répond 42501. On les repose tels que la DERNIÈRE migration qui
+ *  les écrit (grant select (…) on public.<t> to … authenticated …), seulement si la table et la colonne
+ *  existent dans ce monde (un banc joue parfois sans une migration). Les autres tables : inchangées.
+ *  Banc : src/__tests__/m2-decor-colonnes-1112/decor-spaltenrechte-pglite.test.js. */
+export function spaltenRechteAusMigrationen(liste = migrationsListe()) {
+  const letzte = {};
+  for (const f of liste) {
+    const t = fs.readFileSync(path.join(MIG, f), "utf8").replace(/--[^\n]*/g, "");
+    for (const m of t.matchAll(/grant\s+select\s*\(([^)]*)\)\s*on\s+(?:table\s+)?public\.(\w+)\s+to\s+([^;]*);/gi)) {
+      if (/\bauthenticated\b/i.test(m[3])) letzte[m[2]] = m[1].split(",").map((c) => c.trim().replace(/^"|"$/g, "")).filter(Boolean);
+    }
+  }
+  return letzte;
+}
+export async function spaltenRechteSetzen(db) {
+  for (const [tab, cols] of Object.entries(spaltenRechteAusMigrationen())) {
+    const da = (await db.query(`select a.attname c from pg_attribute a where a.attrelid = to_regclass('public.' || quote_ident($1))
+      and a.attnum > 0 and not a.attisdropped and a.attname = any ($2::text[])`, [tab, cols])).rows.map((r) => r.c);
+    if (!da.length) continue;
+    await db.exec(`revoke select on public."${tab}" from authenticated;
+      grant select (${da.map((c) => `"${c}"`).join(", ")}) on public."${tab}" to authenticated;`);
+  }
 }
