@@ -4,6 +4,9 @@
 # Colonne 3 : le fichier sur la tête indiquée est IDENTIQUE (md5) à celui posé à blanc et relu ligne à ligne
 # (docs/a-mig-34/RELECTURE-34-retraits.md). Au FIGÉ, je refais la pose et la relecture sur tes hashes.
 # ordre | migration | branche @tête | état
+00a | 20261111104000_lot_d_feld_merge_kern.sql | m1/ba-04-lot-d-1112 @5b2d23f266 | OUI (wache1 ① levée ; registre vide staging+prod, A 08:40Z)
+00b | 20261111104100_lot_d_feld_merge_regeln.sql | m1/ba-04-lot-d-1112 @5b2d23f266 | OUI
+00c | 20261111104200_lot_d_feld_merge_waechter_neutral.sql | m1/ba-04-lot-d-1112 @5b2d23f266 | OUI
 01 | 20261111429000_m2_app_state_key_unveraenderlich.sql | m2/zero-aus-01-key-1111 @5a567866c6 | OUI
 02 | 20261111429100_s2_vorschuss_nicht_selbst.sql | m2/zero-s2-vorschuss-1111 @0b96553d61 | OUI
 03 | 20261111429200_m2_mitarbeiter_delete_zu_schalter.sql | m2/zero-av-01-mitarbeiter-1111 @75910319af | OUI
@@ -31,7 +34,7 @@
 # HORS 34 tant que leur porteur n'a pas envoyé un RENDU WAGON à A (A 06:31Z) : 429860, 429900, 429910, 429920, 429930,
 #   429940, 429941, 429943, 429950, 429960.
 #   ⚠ 429940 doit garder le motif préfixe (croisement avec 429100, docs/a-mig-34/CROISEMENT-429100-429940.md).
-# LOT D 104000–104200 : HORS 34. La correction (M1.ba-04 @835a2b2897) est à reprouver ; posée nulle part à ma connaissance
+# LOT D 104000–104200 : ENTRE au 34 (A 08:40Z, registre vide) — lignes 00a-c ; pose à blanc dans l'ordre numérique (lot D, puis 21, puis 402100) : rc 0, rejeu 0. Ancienne note : La correction (M1.ba-04 @835a2b2897) est à reprouver ; posée nulle part à ma connaissance
 #   (au 33 elle était « correction d'abord »).
 # CANDIDATS AU 34 RELUS HORS FILE : 402100 T21 OUI · 418300 T01 OUI · SMART 420100/420200 OUI.
 #   ⚠ 402100 (T21) × 429970 (M2, plan_woche_archivieren) : COLLISION. Les deux créent public.plan_woche_archivieren
