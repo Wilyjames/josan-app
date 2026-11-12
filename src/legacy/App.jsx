@@ -5599,7 +5599,7 @@ function Dispo(props){
           file ; elle ouvre la chose trouvée (Akte, Personalakte, dossier) et
           passe la phrase à Josan quand rien ne répond. */}
       {tastenBlatt&&<Tastenblatt allow={allow} onClose={()=>setTastenBlatt(false)}/>}
-      {sucheOpen&&<GlobalSearch papierkorbLesbar={darfPapierkorbLesen(drole)} data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}
+      {sucheOpen&&<GlobalSearch papierkorbLesbar={darfPapierkorbLesen(drole)} data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow} drole={drole} mitarbeiterId={props.account?.mitarbeiter_id||null}
         schirme={NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>{const mz=menueZentrale(id,NAV),z=zentraleVon(id,NAV),g=z&&z.glieder.find(x=>x.view===id);return{view:id,label:lbl,gruppe:(mz&&mz.titel)||grp,unter:(g&&g.unter)||undefined};})).concat(darfPapierkorbLesen(drole)&&allow.includes("dokumente")?[{view:"dokumente",label:"Papierkorb (gelöschte Einträge)",gruppe:((menueZentrale("dokumente",NAV)||{}).titel)||"PERSONAL"}]:[])}   /* P070-06 / P070-10 / 050-F8 : le titre de la Zentrale (plus l ancien nom de groupe), sa ligne « unter », et le Papierkorb pour qui peut le lire */
         entscheidungen={sucheEntscheidungen}
         onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
