@@ -15,7 +15,7 @@ import { useStatistik } from "./hooks.js";
 import { useFirmenQuellen } from "./firmenQuellen.js";
 import { LOHNKOSTEN_QK, lohnkostenRepository } from "./lohnkosten.js";
 import { useLohnPforte } from "./lohnPforte.js";   // LAUF 4 · R2 : la porte de la paie
-import { firmenErgebnisse, ohneLohnKeinGewinn } from "./firmenkosten.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES)
+import { firmenErgebnisse, ohneLohnKeinGewinn } from "./firmenkosten.js"; import { buildGeld } from "../../lib/geld.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES)
 
 const ankerText = (a) => (a instanceof Date ? a.toISOString() : String(a || ""));
 
@@ -31,15 +31,23 @@ export function useFirmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, perioden
   // la lecture l'écran dit « nicht gemessen » (null), comme sans données ; une
   // lecture en ERREUR n'est pas en route : on calcule avec ce qu'on a, comme avant.
   const unterwegs = !!(st && st.laedt) || fkQ.isLoading === true || lkQ.isLoading === true || ezQ.isLoading === true;   // isLoading : une lecture en pause (hors ligne) ne bloque pas
+  // c-stat 01 (11.11.2026) : `buildGeld` a SON `useMemo` — il ne lit ni les périodes, ni `st`, ni les sources, ni l'agrégat.
+  // Une semaine de plus au Cockpit ou une écriture du Statistiker ne le rejoue plus (mesuré, 19 008 Einsätze : 3,4 s).
+  // Le reste est `firmenErgebnisse`, qui reçoit ce `geld` au lieu de le refaire.
+  const rechenbar = !unterwegs && !!data && !!data.weeks && data.weeks.length > 0 && (perioden || []).length > 0;
+  const geld = useMemo(() => {
+    if (!rechenbar) return null;
+    try { return buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) }); }   // LAUF 4 · R2 · QCM A1 (K1-ERLOES)
+    catch (e) { console.warn("[statistik] firmenErgebnisse", e); return null; }
+  }, [rechenbar, data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data]);
   return useMemo(() => {
-    if (unterwegs) return null;
-    if (!data || !data.weeks || !data.weeks.length || !(perioden || []).length) return null;
+    if (!rechenbar || !geld) return null;
     try {
       // R3.3 : sans Lohn (ni taux ni agrégat déposé), pas de Gewinn affiché — il serait trop haut.
-      return ohneLohnKeinGewinn(firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, perioden, schichtRechnung: schichtRechnungKarte(ezQ.data), befund, lohnZaehlt }));
+      return ohneLohnKeinGewinn(firmenErgebnisse({ data, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, perioden, befund, geld }));
     } catch (e) {
       console.warn("[statistik] firmenErgebnisse", e);
       return null;
     }
-  }, [unterwegs, data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, st, fkQ.data, lkQ.data, ezQ.data, schluessel]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [rechenbar, geld, data, ist, befund, st, fkQ.data, lkQ.data, schluessel]); // eslint-disable-line react-hooks/exhaustive-deps
 }
