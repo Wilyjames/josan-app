@@ -16731,7 +16731,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
                 {tt("ausgeschieden")} {berlinDatum(ausDatum)}</span>}
               {/* n°224 : l'argent des absences payées est nommé — il explique
                   l'écart entre Grundlohn et Brutto de la même ligne. */}
-              {v.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(v.katBetrag)}</span>}
+              {v.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(v.katBetrag)}</span>}{(v.katTage||[]).some(k=>k&&k.kuerzel==="Krank")&&<span className="wchip red" style={{marginLeft:6}}>🤒 {(v.katTage||[]).filter(k=>k&&k.kuerzel==="Krank").length} {tt("Krank")}</span>}{Object.values(v.katJe||{}).some(k=>k&&k.bezahlt===false&&+k.stunden>0)&&<span className="wchip amber" data-testid="lohn-vertrag-fehlt-chip" style={{marginLeft:6,color:AMBER_LESBAR}} title={tt("Ohne Vertragsart werden Krank/UP nicht bezahlt — Vertragsart in den Stundenlöhnen hinterlegen.")}>⚠ {Object.values(v.katJe||{}).filter(k=>k&&k.bezahlt===false&&+k.stunden>0).map(k=>tt(k.kuerzel||"")).join(", ")} {tt("unbezahlt (kein Vertrag)")}</span>}
               {/* S34 · KONF2 2e passe — CE QUI MANQUE À CETTE LIGNE. L'homme
                   a des Schichten confirmées (elles font la ligne) ET des
                   Schichten que la porte retient : son Brutto est donc
@@ -19761,7 +19761,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           text:name+(payload.von?` · ab ${payload.von}`:"")+(payload.bis?` bis ${payload.bis}`:"")
             +(payload.grund?` — ${payload.grund}`:"")+(auOhneNetz?KRANK_AU_OHNE_NETZ_GLOCKE:""),
           ziel:{view:"antr"}}).catch(e=>console.warn("[antrag] notification",e));if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn");
-      toast(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet");
+      toast(wartetInSchlange("state:antraege")?WARTET_TEXT:(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"));   /* BA01-APP-3 (M1.ba-01, hotfix 33a) : hors ligne, l’Antrag n’est que dans la file — on ne dit pas « gesendet » */
     }catch(err){toast(err.message,"err");}};
   const bd=geburtstagHeute(me?.geburtstag);
   const bdId=(bd&&me)?("bday-"+me.id+"-"+new Date().getFullYear()):null;
@@ -21831,7 +21831,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
       <label className="lbl">{tt("Notfallkontakt — Name")}
         <input className="inp" defaultValue={me.notfallName||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.notfallName||"")){rueckmeldung(updMe({notfallName:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Notfallkontakt gespeichert"));else{try{e.target.value=me.notfallName||"";}catch{/* démonté */}}}).catch(()=>{});}}} placeholder={tt("z. B. Ehepartner, Eltern …")}/></label>
       <label className="lbl">{tt("Notfallkontakt — Telefon")}
-        <input className="inp" inputMode="tel" defaultValue={me.notfallTel||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.notfallTel||"")){rueckmeldung(updMe({notfallTel:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Notfallkontakt gespeichert"));else{try{e.target.value=me.notfallTel||"";}catch{/* démonté */}}}).catch(()=>{});}}} placeholder={tt("+49 …")}/></label>
+        <input className="inp" inputMode="tel" defaultValue={me.notfallTel||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(String(e.target.value||"").trim()!==""&&(v.length<6||v.length>15)){try{e.target.value=me.notfallTel||"";}catch{/* démonté */}return toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"),"warn");}/* P010-3 */if(v!==(me.notfallTel||"")){rueckmeldung(updMe({notfallTel:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Notfallkontakt gespeichert"));else{try{e.target.value=me.notfallTel||"";}catch{/* démonté */}}}).catch(()=>{});}}} placeholder={tt("+49 …")}/></label>
       <div className="hint">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</div></Sec>
     <Sec n="📅" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN"
       sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung.">
