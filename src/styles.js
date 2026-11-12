@@ -11753,7 +11753,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    reference d une piece a cheval (decision 30), les propositions motivees et
    les points a verifier (section 9), la passerelle classique (section 12). */
 .lnp-aufgabe,.lnp-uebergang,.lnp-pruefen{display:flex;flex-wrap:wrap;align-items:center;
- gap:var(--sp-1) var(--sp-2);min-width:0;color:${C.slate};font-size:var(--fs-xs);
+ gap:var(--sp-1) var(--sp-2);min-width:0;color:var(--tx-muted);font-size:var(--fs-xs);
  overflow-wrap:break-word}
 .lnp-aufgabe>button{min-height:var(--tap)}
 .lnp-uebergang,.lnp-pruefen{padding:var(--sp-2);border:1px solid ${C.line};
