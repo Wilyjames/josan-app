@@ -33,7 +33,7 @@
 //  retombe sur la règle du concept (une répétition n'est pas une sortie),
 //  et la règle retenue est NOMMÉE dans le résultat.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { einheitFamilie } from "./materialName.js";
+import { clean } from "../../lib/format.js"; import { einheitFamilie, stueckGanzFehlerEinheit } from "./materialName.js";
 import { istAtws, boxenZahl } from "../../lib/atws.js";
 // BUGS-947 · S168-6 et S168-7 — l'autorite des JOURS DE BERLIN du depot
 // (`berlinTag`, etalon n°252). `lib/format.js`, deja importe ci-dessus, lit
@@ -969,12 +969,14 @@ export const VERBRAUCH_OHNE_RECHT =
 export const VERBRAUCH_UNBEKANNT =
   "Diesen Verbrauch gibt es nicht — er wurde bereits entfernt oder nie erfasst";
 
-export function verbrauchFehler({ artikelId, name, menge, schicht, akteur } = {},
+export function verbrauchFehler({ artikelId, name, menge, schicht, akteur, einheit = null } = {},
   { ausgegeben = null } = {}) {
   if (!txt(artikelId) && !txt(name)) return VERBRAUCH_OHNE_ARTIKEL;
   const m = mengeZahl(menge);
   if (m == null) return VERBRAUCH_OHNE_MENGE;
   if (m < 0) return VERBRAUCH_MENGE_NEGATIV;
+  // §17.28 — LA CINQUIÈME PORTE DE P004-01. Les quatre du magasin la tiennent depuis le §17.22 ; un Verbrauch de 0,5 Stück en sortait libre. Jugé sur l'unité de LA LIGNE (`einheit`), pas sur celle de la fiche : la maison dit elle-même qu'elles diffèrent. Sans unité écrite, le catalogue dit « Stück ».
+  const ganz = stueckGanzFehlerEinheit(einheit, m); if (ganz) return ganz;
   if (!schichtSchluessel(schicht)) return VERBRAUCH_OHNE_SCHICHT;
   if (!txt(akteur)) return VERBRAUCH_OHNE_AKTEUR;
   // Le plafond ne s'applique QUE si l'appelant a mesuré ce qui est sorti.

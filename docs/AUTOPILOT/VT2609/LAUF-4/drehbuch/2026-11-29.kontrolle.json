@@ -2237,7 +2237,7 @@
      "porte": "dateienRepository.fotoHinzufuegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2312,7 +2312,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:642 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:654 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -2369,7 +2369,7 @@
      "porte": "dateienRepository.fotoHinzufuegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -2394,7 +2394,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:642 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:654 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -2500,7 +2500,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:642 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:654 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -2518,9 +2518,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:665)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:650",
+   "torOrt": "src/modules/dateien/repository.js:665",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -2559,7 +2559,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:655",
+     "zeile": "src/modules/dateien/repository.js:670",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -2591,9 +2591,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:665)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:650",
+   "torOrt": "src/modules/dateien/repository.js:665",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -2656,7 +2656,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2664,7 +2664,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:664",
+     "zeile": "src/modules/dateien/repository.js:679",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2674,7 +2674,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:659",
+     "zeile": "src/modules/dateien/repository.js:674",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une photo déjà arrivée, la source ne l'a plus et la cible la porte : la porte rend S, ne dédouble rien et n'écrit aucune seconde ligne",
@@ -2684,7 +2684,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:676",
+     "zeile": "src/modules/dateien/repository.js:691",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "foto_verschoben",
@@ -2694,7 +2694,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:689",
+     "zeile": "src/modules/dateien/repository.js:704",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2734,9 +2734,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:665)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:650",
+   "torOrt": "src/modules/dateien/repository.js:665",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -2775,7 +2775,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -2819,9 +2819,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:665)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:650",
+   "torOrt": "src/modules/dateien/repository.js:665",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -2840,7 +2840,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:baustellenfotos",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/dateien/repository.js:670"
+      "clefQuelle": "src/modules/dateien/repository.js:685"
      },
      {
       "was": "état final",
@@ -2870,14 +2870,14 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:670",
+     "zeile": "src/modules/dateien/repository.js:685",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:baustellenfotos",
-      "clefQuelle": "src/modules/dateien/repository.js:670"
+      "clefQuelle": "src/modules/dateien/repository.js:685"
      },
      "endzustand": "les deux photos sont dans le Kasten d'arrivée et plus dans la source ; la seconde écriture, rejouée sur l'état frais, relit les deux listes après le premier déplacement"
     }
@@ -5197,7 +5197,7 @@
      "porte": "fahrgemeinschaftRepository.aendern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:189",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:172",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -27621,7 +27621,7 @@
      "porte": "dateienRepository.fotoLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27764,7 +27764,7 @@
      "porte": "dateienRepository.fotoLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -28033,7 +28033,7 @@
      "porte": "dateienRepository.statusEntfernen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -28164,7 +28164,7 @@
      "porte": "dateienRepository.statusEntfernen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -33492,7 +33492,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1325 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -37654,7 +37654,7 @@
      "porte": "dateienRepository.fotoWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -37687,7 +37687,7 @@
      "porte": "dateienRepository.fotoWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:598",
+     "zeile": "src/modules/dateien/repository.js:613",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "foto_wiederhergestellt",
@@ -37697,7 +37697,7 @@
      "porte": "dateienRepository.fotoWiederherstellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:607",
+     "zeile": "src/modules/dateien/repository.js:622",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -37785,7 +37785,7 @@
      "porte": "dateienRepository.fotoWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -37852,7 +37852,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
       "quelle": "src/supabase.js:386",
-      "lacune": "la porte écrit 2 magasins (state:baustellenfotos, state:baustellenfotos_papierkorb) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+      "lacune": "la porte écrit 2 magasins (state:baustellenfotos_papierkorb, state:baustellenfotos) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -37891,7 +37891,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: {key}",
-      "lacune": "la porte écrit 2 magasins (state:baustellenfotos, state:baustellenfotos_papierkorb) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+      "lacune": "la porte écrit 2 magasins (state:baustellenfotos_papierkorb, state:baustellenfotos) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "la photo est revenue au dossier une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus au Papierkorb et refuse en le disant"
     }
@@ -37972,7 +37972,7 @@
      "porte": "dateienRepository.wiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -38120,7 +38120,7 @@
      "porte": "dateienRepository.wiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -38730,7 +38730,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1325 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -39597,9 +39597,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:665)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:650",
+   "torOrt": "src/modules/dateien/repository.js:665",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -42567,7 +42567,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1325 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -42901,7 +42901,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1325 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
