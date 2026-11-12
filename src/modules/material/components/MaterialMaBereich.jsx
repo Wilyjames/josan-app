@@ -21,7 +21,7 @@ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2
 // recopié. `MA_ANSICHT_SPERRWORT` existe « pour que le motif ne
 // vieillisse pas en six endroits différents » (roles.js l. 400-402) —
 // il était exporté, traduit, et ce fichier ne le lisait pas.
-import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { MA_GRUND_PFLICHT } from "../maWorte.js";   // BA-05 · mitarbeiter-1 : une seule autorité
 import { useMaterial } from "../hooks.js";
 import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, normEinheit, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx";
@@ -230,7 +230,8 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             </div>
             <UebergabeFoto fileId={b.fotoId} name={b.fotoName} onOpen={setVorschau}
               onLoaded={()=>setUebergabeDetails((x)=>x[b.id]?.fotoGeprueft?x:{...x,[b.id]:{...(x[b.id]||{}),fotoGeprueft:true}})} />
-            <div className="hint">{tt("Prüfe Foto, Material und Nachricht. Bestätige den Empfang erst danach.")}</div>
+            {/* BA-05 · VT2609 mitarbeiter-2 — DÉCISION M1 (12.11.2026, option B) : pas d'infobulle (invisible au toucher) ; la consigne déjà là S'ALLUME tant que la photo n'est pas ouverte et « Alles annehmen » grisé. */}
+            <div className={"hint"+((!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft&&!nurLesen)?" orange":"")} data-anker="material-ma-uebergabe-pruefen" role={(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft&&!nurLesen)?"status":undefined}>{(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft&&!nurLesen)?"⚠ ":""}{tt("Prüfe Foto, Material und Nachricht. Bestätige den Empfang erst danach.")}</div>
             <JosanWahl className="inp" value={uebergabeDetails[b.id]?.zustand||"einsatzbereit"} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),zustand:e.target.value}}))}>
               <option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option>
             </JosanWahl>
@@ -265,7 +266,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 pourtant Pflicht pour les DEUX (repository l. 338). Elle sort
                 donc du bloc et gouverne la carte entière, comme
                 « Mängel beschreiben (Pflicht) » trois lignes plus haut. */}
-            <span className="fns">{tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}</span>
+            <span className="fns">{tt(MA_GRUND_PFLICHT)}</span>
             <div className="kf-lt-akt no-print" style={{gap:6,flexWrap:"wrap"}}>
               {/* n°310 (famille (ii), Wortlaut 162) — « les contrôles sont
                   masqués ou inertes, AVEC UN MOT QUI DIT POURQUOI ». Ces
@@ -320,6 +321,8 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 :<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teilweise" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
                   if(nurLesen)return;
                   const d=uebergabeDetails[b.id]||{};
+                  // BA-05 · DÉCISION M1 (12.11.2026, option B) : le motif se dit AVANT l'envoi, par issue, même hors ligne — la dette ci-dessous est tranchée.
+                  if(!clean(d.notiz)){toast&&toast(tt(MA_GRUND_PFLICHT),"err");return;}
                   // DETTE (17.09.2026) — CORRECTIF DE BALAYAGE RETIRÉ ICI.
                   // Ce qui était JUSTE dans le constat : le motif est Pflicht
                   // pour la Teilannahme comme pour le refus (repository,
@@ -357,7 +360,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                       ?`${tt("Teilannahme bestätigen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}`
                       :tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}}}>◐ {tt("Teilannahme bestätigen")}</button>}
               <button className="btn-ghost sm" disabled={nurLesen}
-                title={nurLesen?tt(MA_ANSICHT_SPERRWORT):clean(uebergabeDetails[b.id]?.notiz)?undefined:tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}
+                title={nurLesen?tt(MA_ANSICHT_SPERRWORT):clean(uebergabeDetails[b.id]?.notiz)?undefined:tt(MA_GRUND_PFLICHT)}
                 onClick={async()=>{
                 if(nurLesen)return;
                 const d=uebergabeDetails[b.id]||{};
@@ -366,7 +369,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 // « Material wirklich KOMPLETT ablehnen? », confirmait, et
                 // n'apprenait qu'ensuite — par un toast de 2,6 s — que rien
                 // n'était parti. Sur un chantier, il croit avoir refusé.
-                if(!clean(d.notiz)){toast&&toast(tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht."),"err");return;}
+                if(!clean(d.notiz)){toast&&toast(tt(MA_GRUND_PFLICHT),"err");return;}
                 // n°145 : refuser n'est pas supprimer. Sans `okLabel`, la boîte
                 // proposait « OK, löschen » sous une corbeille rouge — le geste
                 // affiché n'était pas le geste demandé. Voir « ✓ Alles annehmen »

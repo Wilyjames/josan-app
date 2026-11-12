@@ -167,14 +167,17 @@ export function wiederverwendung(bedarf = {}, umfeld = {}) {
   // `benutzt === false` = quelqu'un a CONSTATÉ que rien n'a servi. Un champ
   // absent ne le prouve pas : on ne le compte pas comme une occasion sûre.
   const unbenutzt = (v) => v.lage === "geliefert" && v.benutzt === false;
+  // BA-05 · VT2609 material-7 — DÉCISION M1 (12.11.2026, option A) : « Team » = la MÊME BAUSTELLE que le
+  // besoin (`bedarf.baustelle`), définition simple. Un `team` posé par l'appelant reste lu tel quel.
+  const imTeam = (v) => !!v.team || (!!clean(b.baustelle) && norm(v.baustelle) === norm(b.baustelle));
   const rang = (v) => {
-    if (v.team) return 0;                       // déjà dans les mains de l'équipe
+    if (imTeam(v)) return 0;                    // déjà dans les mains de l'équipe (même Baustelle)
     if (v.storniert) return 1;                  // libéré par une annulation
     if (v.lage === "zurueck") return 2;         // en retour
     if (unbenutzt(v)) return 3;                 // sorti et constaté non utilisé
     return 4;                                   // sur un chantier voisin
   };
-  const grund = (v) => v.team ? "bereits beim Team"
+  const grund = (v) => imTeam(v) ? "bereits beim Team"
     : v.storniert ? "durch Stornierung frei geworden"
       : v.lage === "zurueck" ? "in Rückgabe"
         : unbenutzt(v) ? "ausgegeben, aber unbenutzt"
