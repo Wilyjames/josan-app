@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { berlinZeit } from "../../../lib/dates.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { nachrichtZiele } from "../kanal.js";
-import { useSakraKanal } from "../hooks.js";
+import { useSakraKanal } from "../hooks.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { SAKRA_KANAL_KEY } from "../kanalRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import ContactActions from "../../../components/ContactActions.jsx"; import { DROLE_LABEL, DROLE_IC } from "../../../lib/roles.js"; import { alsGelesenLeise, pinUmschalten } from "../kanalGesten.js";   // REV-LN 1111 · D7
 
 // 16.10.2026 (BUGS-947 · Gate Sweep ⑧) — LA CLEF DU GESTE. Un envoi lent
@@ -184,7 +184,7 @@ export default function SakraKanal({ data, mich, toast }) {
                         <div>{m.text}</div>
                       </div>);
                   })
-                : kanal.gepinnt.length ? null : <div className="empty">{tt("Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.")}</div>}
+                : kanal.gepinnt.length ? null : <LeerOderFehlerSchalter quelle={SAKRA_KANAL_KEY}><div className="empty">{tt("Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.")}</div></LeerOderFehlerSchalter>}
               <div ref={endRef} />
             </div>
             <div className="kanal-compose no-print">

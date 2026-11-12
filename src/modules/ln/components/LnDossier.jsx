@@ -50,7 +50,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
-import { pdfAnsehen } from "../../../lib/dokument/geraet.js";
+import { pdfAnsehen } from "../../../lib/dokument/geraet.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_DOSSIER_KEY } from "../dossierRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { datumDeutsch } from "../../../lib/lnw.js"; import { phaseAufAlleTage } from "../dossierPhase.js";   // REV-LN 1111 · D1
 import {
   lnWarteschlange, warteschlangeBilanz, dossierMeta, dossierDarfRaus,
@@ -278,10 +278,10 @@ export default function LnDossier({
             ------------------------------------------------------------ */}
         <section className="lnd-file" data-anker="lnd-file" aria-label={tt("Warteschlange")}>
           {gefiltert && !gefiltert.length ? (
-            <div className="empty" data-anker="lnd-file-leer">
+            <LeerOderFehlerSchalter quelle={LN_DOSSIER_KEY}><div className="empty" data-anker="lnd-file-leer">
               {filter ? tt("Kein Dossier in diesem Status.")
                 : tt("Keine Baustelle mit Leistungszeitraum in diesem Plan.")}
-            </div>
+            </div></LeerOderFehlerSchalter>
           ) : null}
           <ul className="lnd-file-liste">
             {(gefiltert || []).map((d) => {
@@ -322,9 +322,9 @@ export default function LnDossier({
             ------------------------------------------------------------ */}
         <section className="lnd-dossier" data-anker="lnd-dossier" aria-label={tt("Dossier")}>
           {!dossier ? (
-            <div className="empty" data-anker="lnd-dossier-leer">
+            <LeerOderFehlerSchalter quelle={LN_DOSSIER_KEY}><div className="empty" data-anker="lnd-dossier-leer">
               {tt("Kein Dossier gewählt — links eine Baustelle wählen.")}
-            </div>
+            </div></LeerOderFehlerSchalter>
           ) : (
             <>
               <div className="lnd-d-kopf" data-anker="lnd-dossier-kopf">
