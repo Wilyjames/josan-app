@@ -10,12 +10,21 @@
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
 
+// RÉÉCRITURE DÉCLARÉE (M2.chef-preuves, 12.11.2026, ordre de M2 07:56Z) — PRÉMISSE SEULEMENT : le banc reconnaissait
+//  l'état du bandeau Push par le NUMÉRO de ligne « KommTeam.jsx:455 ». Au train 33, des lignes ont été insérées au-dessus
+//  (32c5eeecb4 squash rev-dispoteam +6, 88504a86bd hotfix Team +5, …) : `const [pushStatus, setPushStatus] = useState(null)`
+//  est à la l.466 de la prod 33a @bcf6e6d236. La ligne est maintenant LUE dans KommTeam.jsx (même déclaration). Les
+//  assertions et leur intention ne changent pas (3 expect).
+import { readFileSync as lesen } from "node:fs";
+const PUSH_ZEILE = lesen(new URL("../../modules/dispoteam/komm/KommTeam.jsx", import.meta.url), "utf8").split("\n")
+  .findIndex((z) => z.includes("const [pushStatus, setPushStatus] = useState(null)")) + 1;
+
 vi.mock("react", async (orig) => {
   const R = await orig();
   const useState = (init) => {
     const paar = R.useState(init);   // toujours appelé : l'ordre des hooks ne change pas
     const pile = String(new Error().stack || "");
-    return init === null && /KommTeam\.jsx:455\b/.test(pile) ? ["verweigert", paar[1]] : paar;
+    return init === null && new RegExp("KommTeam\\.jsx:" + PUSH_ZEILE + "\\b").test(pile) ? ["verweigert", paar[1]] : paar;
   };
   return { ...R, default: { ...R, useState }, useState };
 });
