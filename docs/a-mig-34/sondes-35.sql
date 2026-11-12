@@ -1,13 +1,12 @@
 -- =============================================================================
--- sondes-35.sql — A.mig (jumelle M2.mig-a), 12.11.2026. LECTURE SEULE (aucune écriture).
--- Base : prod = 34 (a/train34-1112 @c502a3e5b3) + 431220. Le 35 = 54 migrations (FILE-35.txt).
--- Attendus calculés sur PG16 local (prod fidèle p34d, droits par défaut Supabase) : catalogue AVANT puis
--- APRÈS les 54 fichiers posés en ordre numérique. 229 objets changent ou naissent :
--- F = fonction (md5(prosrc) + proacl), T = déclencheur (md5(pg_get_triggerdef)), R = table (RLS + relacl).
--- Lire AVANT la pose : la requête AVANT doit rendre ecarts = 0 ; la requête APRÈS ne doit pas encore être à 0.
--- Lire APRÈS la pose : la requête APRÈS doit rendre ecarts = 0 ; plus le compte app_state = 98 et le registre 54/54.
--- Un attendu null = l'objet n'existe pas encore à ce stade.
--- Si la composition change (un candidat retiré), A.mig régénère ce fichier : ne pas l'éditer à la main.
+-- sondes-35.sql v2 — A.mig (jumelle M2.mig-a), 12.11.2026 16:10Z. LECTURE SEULE (aucune écriture).
+-- Composition tranchée par A.chef-train : 418630 et 431250 SORTENT → 52 migrations (FILE-35.txt v2).
+-- Base : prod = 34 (posé 28/28, M2 16:03Z) + 431220. Attendus calculés sur PG16 local (prod fidèle p34d,
+-- droits par défaut Supabase) : catalogue AVANT puis APRÈS les 52 fichiers en ordre numérique.
+-- 223 objets changent ou naissent : F = fonction (md5(prosrc) + proacl), T = déclencheur
+-- (md5(pg_get_triggerdef)), R = table (RLS + relacl). Attendu null = l'objet n'existe pas encore.
+-- AVANT la pose : requête AVANT → ecarts = 0. APRÈS la pose : requête APRÈS → ecarts = 0, registre 52/52,
+-- app_state = 97. Si la composition change encore, A.mig régénère ce fichier : ne pas l'éditer à la main.
 -- =============================================================================
 -- AVANT (état du 34 + 431220)
 with soll(k, o, m, acl) as (values
@@ -20,13 +19,11 @@ with soll(k, o, m, acl) as (values
   ('F', 'app_state_feldprojektion_garde()', 'e53263fa619a199ada1f7b90d977b661', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_foto_eigen_trg()', null, null),
   ('F', 'app_state_lesbar(text)', '91f229eb75076c671ecab0d624509449', 'postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres'),
-  ('F', 'app_state_ma_kvd_nk_sicht(jsonb,text,text)', '610297c118b8b867376534d3f8c68ef1', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_ma_wochen_kurz(text,text[],text,text)', '49059d83aaf430675c3df293e78fe6ac', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_ma_zellen_an()', null, null),
   ('F', 'app_state_ma_zellen_ausloeser()', null, null),
   ('F', 'app_state_ma_zellen_nachfuellen()', null, null),
   ('F', 'app_state_ma_zellen_setzen(text,text,bigint)', null, null),
-  ('F', 'app_state_nk_zweite_meldung()', null, null),
   ('F', 'app_state_pd05_projekt_loeschen()', null, null),
   ('F', 'app_state_sakrakanal_zurueck_nur_autor()', null, null),
   ('F', 'app_state_schalter_an(text)', null, null),
@@ -107,8 +104,6 @@ with soll(k, o, m, acl) as (values
   ('F', 'ma_gesperrte_funktionen(uuid)', 'c076cb2d69053c9eb28fc431b360baf2', 'postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres'),
   ('F', 'ma_voraussetzung_offen(uuid)', '02052fa1b9b08630ab886f44a9ae0948', 'postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres'),
   ('F', 'mitarbeiter_umbenennen(text,text,text)', '1d0659eecd6260d5939e8ad25e872548', 'postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres'),
-  ('F', 'nk_titel_norm(text)', null, null),
-  ('F', 'nk_zweite_meldung_an()', null, null),
   ('F', 'notification_upsert_gruppe(uuid[],text[],text,notification_prioritaet,text,text,jsonb,uuid,timestamp with time zone)', null, null),
   ('F', 'plan_monat_zu_bild(jsonb,date,text[])', null, null),
   ('F', 'plan_monat_zu_kv(text)', null, null),
@@ -189,7 +184,6 @@ with soll(k, o, m, acl) as (values
   ('R', 'smart_relais', null, null),
   ('R', 'smart_vorbereitungen', null, null),
   ('T', 'app_state.trg_00_pruefer_schreibsperre', null, null),
-  ('T', 'app_state.trg_14_nk_zweite_meldung', null, null),
   ('T', 'app_state.trg_14_plan_week_monat_zu', null, null),
   ('T', 'app_state.trg_14_plan_week_monat_zu_weg', null, null),
   ('T', 'app_state.trg_15c_chat_nach_abschluss', null, null),
@@ -207,7 +201,6 @@ with soll(k, o, m, acl) as (values
   ('T', 'audit_kette.trg_00_audit_kette_kein_truncate', null, null),
   ('T', 'audit_kette.trg_00_audit_kette_unveraenderlich', null, null),
   ('T', 'dokumente_wache_probe.probe_trg_00_pruefer_schreibsperre', null, null),
-  ('T', 'dokumente_wache_probe.probe_trg_14_nk_zweite_meldung', null, null),
   ('T', 'dokumente_wache_probe.probe_trg_14_plan_week_monat_zu', null, null),
   ('T', 'dokumente_wache_probe.probe_trg_15c_chat_nach_abschluss', null, null),
   ('T', 'dokumente_wache_probe.probe_trg_15f_app_state_foto_eigen', null, null),
@@ -268,13 +261,11 @@ with soll(k, o, m, acl) as (values
   ('F', 'app_state_feldprojektion_garde()', '8fa9f97bc0b243cc74a50d632a9eca3c', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_foto_eigen_trg()', '16a17006ec1fe213dee2bec2dc598a03', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_lesbar(text)', '72ecdaf9685a11c83615622047a6b7c2', 'postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres'),
-  ('F', 'app_state_ma_kvd_nk_sicht(jsonb,text,text)', 'cae47fc67a283fc1de0f772500841fc0', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_ma_wochen_kurz(text,text[],text,text)', 'b812a8a0eb94c83751808908eebda62f', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_ma_zellen_an()', 'f12c2a2cb35ecc7826883dd558d241b8', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_ma_zellen_ausloeser()', 'bcf18bc0f8fd591be9adfa37d6908a12', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_ma_zellen_nachfuellen()', 'a111bf6253f1e88b323b61da844f4480', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_ma_zellen_setzen(text,text,bigint)', '2b90246fe74c605ac621edfaa2ad289d', 'postgres=X/postgres,service_role=X/postgres'),
-  ('F', 'app_state_nk_zweite_meldung()', 'e2e01f7f3215e5c9565c8c8c9aa8ea71', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_pd05_projekt_loeschen()', 'ed6625bb8690ed63cb49d624c891a1d8', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_sakrakanal_zurueck_nur_autor()', '329683fd67013dfa298b08079412181b', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_schalter_an(text)', '37fe16bc66d9da15958c4901f9a157bd', 'postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres'),
@@ -355,8 +346,6 @@ with soll(k, o, m, acl) as (values
   ('F', 'ma_gesperrte_funktionen(uuid)', 'b3eb42be8c438c182748b0d0a19486c9', 'postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres'),
   ('F', 'ma_voraussetzung_offen(uuid)', '8c6895c3600c691fb11de8f45618dddb', 'postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres'),
   ('F', 'mitarbeiter_umbenennen(text,text,text)', 'db6685ab5a03b520545da3ba6cdd6acd', 'postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres'),
-  ('F', 'nk_titel_norm(text)', 'e5a5a08cd6eccfacfac4943d2c2896fd', '=X/postgres,postgres=X/postgres,service_role=X/postgres'),
-  ('F', 'nk_zweite_meldung_an()', '38509075856bc14dfdf3100cb5555878', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'notification_upsert_gruppe(uuid[],text[],text,notification_prioritaet,text,text,jsonb,uuid,timestamp with time zone)', 'b27dcc9de3b57b3a9fc002cc32a50f9d', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'plan_monat_zu_bild(jsonb,date,text[])', '42d773f033df46c2ffa5bdcc2f89be65', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'plan_monat_zu_kv(text)', 'ffafd957167cb8ade1aebc852ccc793a', 'postgres=X/postgres,service_role=X/postgres'),
@@ -437,7 +426,6 @@ with soll(k, o, m, acl) as (values
   ('R', 'smart_relais', 'true', 'postgres=arwdDxt/postgres,service_role=arwdDxt/postgres'),
   ('R', 'smart_vorbereitungen', 'true', 'postgres=arwdDxt/postgres,service_role=arwdDxt/postgres'),
   ('T', 'app_state.trg_00_pruefer_schreibsperre', '22c00f945de3c572e832e9d97068040a', ''),
-  ('T', 'app_state.trg_14_nk_zweite_meldung', '59d9dea0bf9c44fcd0d4823dc28d6168', ''),
   ('T', 'app_state.trg_14_plan_week_monat_zu', '34ae60969a5c85034e65d42eba5fe060', ''),
   ('T', 'app_state.trg_14_plan_week_monat_zu_weg', 'c9f73a567bd6aac6d8f7652a587d94d8', ''),
   ('T', 'app_state.trg_15c_chat_nach_abschluss', '07cfec751591465d94360a5a376ca6c7', ''),
@@ -455,7 +443,6 @@ with soll(k, o, m, acl) as (values
   ('T', 'audit_kette.trg_00_audit_kette_kein_truncate', 'e6d66b263357e38686f474d5591b3006', ''),
   ('T', 'audit_kette.trg_00_audit_kette_unveraenderlich', 'b9495ad4ed17c47c04134c93bef9870f', ''),
   ('T', 'dokumente_wache_probe.probe_trg_00_pruefer_schreibsperre', 'd55b922291bfdf04fbca2e7412e6175a', ''),
-  ('T', 'dokumente_wache_probe.probe_trg_14_nk_zweite_meldung', 'f20d9c289a76dc3339555abe6e0df852', ''),
   ('T', 'dokumente_wache_probe.probe_trg_14_plan_week_monat_zu', '102e1ca1d43e66eb44469aa142b5172c', ''),
   ('T', 'dokumente_wache_probe.probe_trg_15c_chat_nach_abschluss', '274474086f48005bb5bd45645d965c91', ''),
   ('T', 'dokumente_wache_probe.probe_trg_15f_app_state_foto_eigen', '69d024fb05ba3be9a50236ce31b9ca18', ''),
@@ -505,11 +492,11 @@ select 'APRES' as sonde,
        string_agg(case when not (s.m is not distinct from i.m and (s.acl is null or s.acl is not distinct from i.acl)) then s.k || ':' || s.o end, ' ; ') as liste
   from soll s left join ist i on i.k = s.k and i.o = s.o;
 
--- registre : les 54 versions du 35
-select 'REGISTRE' as sonde, count(*) as inscrites, 54 as attendues
+-- registre : les 52 versions du 35
+select 'REGISTRE' as sonde, count(*) as inscrites, 52 as attendues
   from supabase_migrations.schema_migrations
- where version in ('20261111429900', '20261111429930', '20261111429940', '20261111429941', '20261111429950', '20261111429960', '20261112402120', '20261112402140', '20261112402150', '20261112402160', '20261112402170', '20261112402180', '20261112402190', '20261112418410', '20261112418430', '20261112418440', '20261112418450', '20261112418460', '20261112418470', '20261112418500', '20261112418510', '20261112418520', '20261112418530', '20261112418540', '20261112418550', '20261112418560', '20261112418570', '20261112418580', '20261112418590', '20261112418600', '20261112418610', '20261112418620', '20261112418630', '20261112420100', '20261112420200', '20261112420300', '20261112420400', '20261112420500', '20261112431100', '20261112431110', '20261112431120', '20261112431130', '20261112431140', '20261112431150', '20261112431160', '20261112431170', '20261112431180', '20261112431200', '20261112431240', '20261112431250', '20261112431300', '20261112431310', '20261112431320', '20261112431330');
+ where version in ('20261111429900', '20261111429930', '20261111429940', '20261111429941', '20261111429950', '20261111429960', '20261112402120', '20261112402140', '20261112402150', '20261112402160', '20261112402170', '20261112402180', '20261112402190', '20261112418410', '20261112418430', '20261112418440', '20261112418450', '20261112418460', '20261112418470', '20261112418500', '20261112418510', '20261112418520', '20261112418530', '20261112418540', '20261112418550', '20261112418560', '20261112418570', '20261112418580', '20261112418590', '20261112418600', '20261112418610', '20261112418620', '20261112420100', '20261112420200', '20261112420300', '20261112420400', '20261112420500', '20261112431100', '20261112431110', '20261112431120', '20261112431130', '20261112431140', '20261112431150', '20261112431160', '20261112431170', '20261112431180', '20261112431200', '20261112431240', '20261112431300', '20261112431310', '20261112431320', '20261112431330');
 
--- c-eventlog : déclencheurs sur app_state (82 avant, 98 après le 35 complet)
+-- c-eventlog : déclencheurs sur app_state (82 avant, 97 après le 35)
 select 'APP_STATE_TRIGGER' as sonde, count(*) as n
   from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal;
