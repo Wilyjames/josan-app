@@ -1306,6 +1306,7 @@ const kv = {
       // lui-même, à la seconde où il change la main.
       mitarbeiterIdVorher: fz.mitarbeiterId || null,
       unterschriftId: p.unterschriftId, wer: clean(p.wer) || clean(p.maName),
+      fotoIds: [...new Set((Array.isArray(p.fotoIds) ? p.fotoIds : []).map((x) => clean(x)).filter(Boolean))].slice(0, 6),   // BA-05 terrain (12.11) : les photos de l'état (fotoAnhang.js)
       ts: new Date().toISOString() };
     // 03.11.2026 (Inhaber : « quand on fait l'Übergabe-Protokoll, la voiture
     // doit être automatiquement zugeordnet ») — CE GESTE N'ÉCRIT PLUS QUE LA
@@ -1328,7 +1329,7 @@ const kv = {
       ref: neu.id, akteur: neu.wer || null,
       vorher: fz.mitarbeiterId || null,
       nachher: p.art === "uebernahme" ? (neu.maId || fz.mitarbeiterId || null) : null,
-      dateien: neu.unterschriftId ? [neu.unterschriftId] : undefined,
+      dateien: neu.unterschriftId || neu.fotoIds.length ? [...(neu.unterschriftId ? [neu.unterschriftId] : []), ...neu.fotoIds] : undefined,
       details: { fahrzeugId: fz.id, kennzeichen: fz.kennzeichen, art: neu.art,
         maId: neu.maId, maName: neu.maName, km: neu.km, tank: neu.tank,
         maengel: neu.maengel, selbstAbholung: neu.selbstAbholung,
