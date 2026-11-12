@@ -105,7 +105,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:477",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "basis": {
      "art": "rest",
@@ -239,7 +239,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : confirme une proposition de rattachement (Zeiger) : bestaetigt passe à vrai dans state:dokumentregister_zeiger, la question est retirée de la file (dokumentregisterZeigerRepository.vorschlagBestaetigen), passage du geste",
+   "text": "VT2609 Master : confirme une proposition de rattachement (Zeiger) : bestaetigt passe à vrai dans state:dokumentregister_zeiger, la question est retirée de la file (dokumentregisterZeigerRepository.vorschlagBestaetigen), passage du geste",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -446,7 +446,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:398",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:20:00.000Z",
     "grund": ""
    },
@@ -502,7 +502,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:398",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:20:00.000Z",
     "grund": "LAUF 4, essai : Zuordnung zum falschen Kasten",
     "basis": {
@@ -625,7 +625,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : clôt un rattachement (Zeiger) avec son motif : le lien ne s'efface pas, il porte la date, la main et le motif de sa clôture (dokumentregisterZeigerRepository.zeigerSchliessen), passage du geste",
+   "text": "VT2609 Master : clôt un rattachement (Zeiger) avec son motif : le lien ne s'efface pas, il porte la date, la main et le motif de sa clôture (dokumentregisterZeigerRepository.zeigerSchliessen), passage du geste",
    "rezept": {
     "schirm": "Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSchliessen : ansicht « aucune », chemin « Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren) »"
@@ -811,7 +811,7 @@
      "rolle": "weistNach",
      "herkunft": "vorschlag"
     },
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T08:55:00.000Z",
     "grund": "",
     "basis": {
@@ -946,7 +946,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : pose un rattachement (Zeiger) d'une fiche vers un objet ; une proposition de l'app (herkunft « vorschlag ») n'est pas confirmée et fait sonner la question (dokumentregisterZeigerRepository.zeigerSetzen), passage du geste",
+   "text": "VT2609 Master : pose un rattachement (Zeiger) d'une fiche vers un objet ; une proposition de l'app (herkunft « vorschlag ») n'est pas confirmée et fait sonner la question (dokumentregisterZeigerRepository.zeigerSetzen), passage du geste",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -12120,7 +12120,7 @@
      "name": "Führerschein M06 (Kopie geprüft)",
      "kategorie": "ma_dokument"
     },
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "master",
     "basis": {
      "art": "rest",
@@ -12193,7 +12193,7 @@
       }
      }
     },
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -12335,7 +12335,7 @@
      "anforderungen": [],
      "fehlendeQuellen": []
     },
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:00:00.000Z"
    },
    "erwartet": {
@@ -12414,7 +12414,7 @@
       "bearbeitung": "neu"
      }
     },
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "grund": ""
    },
@@ -12483,7 +12483,7 @@
       }
      }
     ],
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:00:00.000Z"
    },
    "erwartet": {
@@ -12531,7 +12531,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:477",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "basis": {
      "art": "rest",
@@ -12606,7 +12606,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:398",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:20:00.000Z",
     "grund": "LAUF 4, essai : Zuordnung zum falschen Kasten",
     "basis": {
@@ -12677,7 +12677,7 @@
      "rolle": "weistNach",
      "herkunft": "vorschlag"
     },
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T08:55:00.000Z",
     "grund": "",
     "basis": {
@@ -12763,7 +12763,7 @@
       "herkunft": "hand"
      }
     ],
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-11-28T09:00:10.000Z",
     "basis": {
      "art": "rest",
@@ -12818,7 +12818,7 @@
    "tor": "global.globalDemoAktivieren",
    "torOrt": "src/modules/demo/global.js:80",
    "eingabe": {
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master"
    },
    "erwartet": {
@@ -12881,7 +12881,7 @@
    "tor": "global.globalDemoDeaktivieren",
    "torOrt": "src/modules/demo/global.js:273",
    "eingabe": {
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master",
     "basis": {
      "art": "rest",
@@ -17050,7 +17050,7 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Fassung durch eine neuere ersetzt",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -23359,7 +23359,7 @@
      "art": "baustelle",
      "name": "VT2609-B07 Kaiserslautern"
     },
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "rolle": "master",
     "zeit": "2026-12-04T09:00:00.000Z"
    },
@@ -24669,7 +24669,7 @@
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "master",
-    "akteur": "Wilfrid Jamesson",
+    "akteur": "l'Inhaber",
     "mitarbeiter": "M03",
     "name": "Camille Perrin",
     "vorher": "nur_abgelaufen"
@@ -26945,7 +26945,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:274",
    "eingabe": {
     "wurzel": "dr:q:re:RE-VT2609-9001",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:00:00.000Z",
     "grund": "LAUF 4, essai M2 : fiche retirée après la clôture de novembre"
    },
@@ -26997,7 +26997,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:499",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:05:00.000Z",
     "grund": "LAUF 4, essai : proposition fausse",
     "basis": {
@@ -27070,7 +27070,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:431",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:30:00.000Z",
     "grund": "LAUF 4, essai : clôture par erreur",
     "basis": {
@@ -31130,7 +31130,7 @@
    "eingabe": {
     "id": "t:2026-11-26|p:jonas weber",
     "abrechnungId": "<id du décompte posé par abrechnungSetzen>",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master",
     "grund": "Nachprüfung nach Abschluss versucht"
    },
@@ -32239,7 +32239,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:499",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:05:00.000Z",
     "grund": "",
     "basis": {
@@ -32289,7 +32289,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente dokumentregisterZeigerRepository.vorschlagVerwerfen sans motif : refus (écarte une proposition de rattachement : la clôt avec son motif (par zeigerSchliessen), elle reste lisible au Verlauf et ne revient pas)",
+   "text": "VT2609 Master tente dokumentregisterZeigerRepository.vorschlagVerwerfen sans motif : refus (écarte une proposition de rattachement : la clôt avec son motif (par zeigerSchliessen), elle reste lisible au Verlauf et ne revient pas)",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -32315,7 +32315,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:499",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:05:00.000Z",
     "grund": "LAUF 4, essai : proposition fausse",
     "basis": {
@@ -32456,7 +32456,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : écarte une proposition de rattachement : la clôt avec son motif (par zeigerSchliessen), elle reste lisible au Verlauf et ne revient pas (dokumentregisterZeigerRepository.vorschlagVerwerfen), passage du geste",
+   "text": "VT2609 Master : écarte une proposition de rattachement : la clôt avec son motif (par zeigerSchliessen), elle reste lisible au Verlauf et ne revient pas (dokumentregisterZeigerRepository.vorschlagVerwerfen), passage du geste",
    "rezept": {
     "schirm": "datencenter",
     "anker": [
@@ -32678,7 +32678,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:431",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:30:00.000Z",
     "grund": "",
     "basis": {
@@ -32721,7 +32721,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente dokumentregisterZeigerRepository.zeigerWiederOeffnen sans motif : refus (rouvre un rattachement clos par erreur, avec son motif : le lien retrouve son auteur et sa date d'origine, et le dit à celui qui s'appuyait dessus)",
+   "text": "VT2609 Master tente dokumentregisterZeigerRepository.zeigerWiederOeffnen sans motif : refus (rouvre un rattachement clos par erreur, avec son motif : le lien retrouve son auteur et sa date d'origine, et le dit à celui qui s'appuyait dessus)",
    "rezept": {
     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerWiederOeffnen : ansicht « aucune », chemin « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) »"
@@ -32741,7 +32741,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:431",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T09:30:00.000Z",
     "grund": "LAUF 4, essai : clôture par erreur",
     "basis": {
@@ -32880,7 +32880,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : rouvre un rattachement clos par erreur, avec son motif : le lien retrouve son auteur et sa date d'origine, et le dit à celui qui s'appuyait dessus (dokumentregisterZeigerRepository.zeigerWiederOeffnen), passage du geste",
+   "text": "VT2609 Master : rouvre un rattachement clos par erreur, avec son motif : le lien retrouve son auteur et sa date d'origine, et le dit à celui qui s'appuyait dessus (dokumentregisterZeigerRepository.zeigerWiederOeffnen), passage du geste",
    "rezept": {
     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerWiederOeffnen : ansicht « aucune », chemin « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) »"
@@ -34239,7 +34239,7 @@
      "rolle": "weistNach",
      "herkunft": "vorschlag"
     },
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-12-04T08:55:00.000Z",
     "grund": "",
     "basis": {
@@ -34306,7 +34306,7 @@
      "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
      "eingabe": {
       "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
-      "von": "Wilfrid Nya",
+      "von": "VT2609 Master",
       "jetzt": "2026-12-04T09:40:00.000Z",
       "grund": "LAUF 4, essai R2 : proposition retirée"
      }
@@ -34486,7 +34486,7 @@
    "eingabe": {
     "monat": "2026-11",
     "grund": "LAUF 4, essai M0 : le verrou se lève par sa propre porte",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master"
    },
    "erwartet": {

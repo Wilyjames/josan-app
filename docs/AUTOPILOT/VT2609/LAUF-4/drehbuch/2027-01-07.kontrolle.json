@@ -64,7 +64,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : la remise à zéro de TOUS les tableaux opérationnels de la maison : chaque clé de STATE_KEYS repart à sa forme vide, sauf quatre gardées (state:dispoprofiles, state:lohnkonfig, state:personalakte, state:qualis) et quatre vidées en partie (material garde inventar et qrEinzelKategorien, fuhrpark garde fahrzeuge, einstellungen et versicherungen, verwaltung garde dokumentTypen, maFunktionen, psaArtikel, maDokumente et le droit à congé, finanzen garde margeZiel, matpreise, kostenmodell et reglinks). La planification, les Stammdaten, les profils Dispo et les réglages UI ne sont pas touchés. Une photo du magasin ET des tables est posée avant. (backup.dashboardsZuruecksetzen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
+   "text": "VT2609 Master : la remise à zéro de TOUS les tableaux opérationnels de la maison : chaque clé de STATE_KEYS repart à sa forme vide, sauf quatre gardées (state:dispoprofiles, state:lohnkonfig, state:personalakte, state:qualis) et quatre vidées en partie (material garde inventar et qrEinzelKategorien, fuhrpark garde fahrzeuge, einstellungen et versicherungen, verwaltung garde dokumentTypen, maFunktionen, psaArtikel, maDokumente et le droit à congé, finanzen garde margeZiel, matpreise, kostenmodell et reglinks). La planification, les Stammdaten, les profils Dispo et les réglages UI ne sont pas touchés. Une photo du magasin ET des tables est posée avant. (backup.dashboardsZuruecksetzen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -140,7 +140,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : l'effacement définitif des journaux : state:eventlog, state:eventlog_archiv, TOUTES les tranches de jour de l'archive (clause 480) avec leur compteur remis à zéro, et l'audit du matériel (state:material.audit). Ce qui SURVIT, et c'est décidé : l'audit des remises à zéro (state:admin_reset_audit, Q48 du 02.09), auquel ce geste ajoute sa propre entrée, et une ligne de Verlauf qui devient la PREMIÈRE du journal neuf. Les Stammdaten, les réglages et la planification ne sont pas touchés. (backup.adminProtokolleLoeschen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
+   "text": "VT2609 Master : l'effacement définitif des journaux : state:eventlog, state:eventlog_archiv, TOUTES les tranches de jour de l'archive (clause 480) avec leur compteur remis à zéro, et l'audit du matériel (state:material.audit). Ce qui SURVIT, et c'est décidé : l'audit des remises à zéro (state:admin_reset_audit, Q48 du 02.09), auquel ce geste ajoute sa propre entrée, et une ligne de Verlauf qui devient la PREMIÈRE du journal neuf. Les Stammdaten, les réglages et la planification ne sont pas touchés. (backup.adminProtokolleLoeschen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -216,7 +216,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : Calcule la liste des noms de Baustelle qui apparaissent dans AU MOINS UN des magasins KV listés par QUELLEN_FUER_WAISEN (= BACKUP_KEYS moins les magasins de trace : Verlauf, son archive, le journal de cascade, l'audit des suppressions, les chroniques, Wortlaut 310/334) MAIS n'ont plus aucun Einsatz dans les semaines `weeks` passées en argument (`aktiveBaustellenNamen(weeks)`). Pour CHAQUE nom ainsi trouvé « orphelin », prend un backup complet (réversible, AUTO_RESET_BACKUP_KEY), puis appelle baustelleSidecarsLoeschen qui PURGE ce nom dans la quasi-totalité des magasins métier de l'app en une seule cascade best-effort par branche : state:material, state:ln, state:rechnungzuordnung, state:baustellenfotos, state:dateien_status, state:elkontrolle, state:hinweise, state:tankbelegzuordnung, state:conf2, state:conf, state:durchfuehrung, state:chatindex, state:lnklaerung, state:ist, state:anwesen, state:psaq, state:wa, state:erinner, state:warueck, state:fuelreq, state:sonstige_antraege, state:koordination, state:fahrgemeinschaft, state:eventlog, state:planungsfaelle, state:dispomsgs, state:msgs, state:antraege, state:showroom, state:lohn, state:finanzen, state:verwaltung, state:statistik, state:fuhrpark, app:stammdaten, state:notation, state:notifv2, state:notifstatus, PLUS les Kästen des semaines `weeks` qui référencent ce nom (retirés du plan et réécrits par planungRepository.writeWeek) et les fichiers/documents attachés archivés., DANGER NOMMÉ PAR LE FICHIER LUI-MÊME (commentaire l.1711-1735, S-150, défaut n°122) : « actif » se définit UNIQUEMENT par rapport aux semaines passées en `weeks` par l'appelant. L'incident mesuré en production : avec seulement 2 semaines chargées à l'écran, 215 VRAIS chantiers (Frankfurt Hbf, Mainz, Saarbrücken, Koblenz, Würzburg…) ont été classés « orphelins » et auraient été purgés, un seul des 215 noms étant un artefact de test. Le correctif posé (verwaisteBaustellenFinden, lecture seule, pour que l'écran montre la liste et son compte AVANT de demander le mot LÖSCHEN) rend l'ampleur VISIBLE à l'humain ; il ne change PAS la définition d'« actif », qui dépend toujours entièrement de ce que l'appelant passe comme `weeks`. (baustelleCascade.verwaisteBaustellendatenBereinigen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
+   "text": "VT2609 Master : Calcule la liste des noms de Baustelle qui apparaissent dans AU MOINS UN des magasins KV listés par QUELLEN_FUER_WAISEN (= BACKUP_KEYS moins les magasins de trace : Verlauf, son archive, le journal de cascade, l'audit des suppressions, les chroniques, Wortlaut 310/334) MAIS n'ont plus aucun Einsatz dans les semaines `weeks` passées en argument (`aktiveBaustellenNamen(weeks)`). Pour CHAQUE nom ainsi trouvé « orphelin », prend un backup complet (réversible, AUTO_RESET_BACKUP_KEY), puis appelle baustelleSidecarsLoeschen qui PURGE ce nom dans la quasi-totalité des magasins métier de l'app en une seule cascade best-effort par branche : state:material, state:ln, state:rechnungzuordnung, state:baustellenfotos, state:dateien_status, state:elkontrolle, state:hinweise, state:tankbelegzuordnung, state:conf2, state:conf, state:durchfuehrung, state:chatindex, state:lnklaerung, state:ist, state:anwesen, state:psaq, state:wa, state:erinner, state:warueck, state:fuelreq, state:sonstige_antraege, state:koordination, state:fahrgemeinschaft, state:eventlog, state:planungsfaelle, state:dispomsgs, state:msgs, state:antraege, state:showroom, state:lohn, state:finanzen, state:verwaltung, state:statistik, state:fuhrpark, app:stammdaten, state:notation, state:notifv2, state:notifstatus, PLUS les Kästen des semaines `weeks` qui référencent ce nom (retirés du plan et réécrits par planungRepository.writeWeek) et les fichiers/documents attachés archivés., DANGER NOMMÉ PAR LE FICHIER LUI-MÊME (commentaire l.1711-1735, S-150, défaut n°122) : « actif » se définit UNIQUEMENT par rapport aux semaines passées en `weeks` par l'appelant. L'incident mesuré en production : avec seulement 2 semaines chargées à l'écran, 215 VRAIS chantiers (Frankfurt Hbf, Mainz, Saarbrücken, Koblenz, Würzburg…) ont été classés « orphelins » et auraient été purgés, un seul des 215 noms étant un artefact de test. Le correctif posé (verwaisteBaustellenFinden, lecture seule, pour que l'écran montre la liste et son compte AVANT de demander le mot LÖSCHEN) rend l'ampleur VISIBLE à l'humain ; il ne change PAS la définition d'« actif », qui dépend toujours entièrement de ce que l'appelant passe comme `weeks`. (baustelleCascade.verwaisteBaustellendatenBereinigen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -1225,7 +1225,7 @@
    "torOrt": "src/modules/dokumentation/repository.js:1247",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "master"
    },
    "erwartet": {
@@ -1263,7 +1263,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-12-06, monde jetable)",
+   "text": "VT2609 Master : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-12-06, monde jetable)",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.monatArchivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié) »"
@@ -1285,7 +1285,7 @@
    "tor": "backup.backupWiederherstellen",
    "torOrt": "src/lib/backup.js:1654",
    "eingabe": {
-    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
+    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"VT2609 Master\", keys: { … } }",
     "optionen": {
      "wer": "VT2609 Master",
      "schnappschuss": true
@@ -1342,7 +1342,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : le retour de TOUTE l'application à l'instant d'une photo : chaque clé de la photo REMPLACE celle du magasin (une restauration ne fusionne pas), les semaines absentes de la photo sont retirées de plan:index, les blobs nés après elle partent avec leurs index, et les tranches du journal archivé que la photo ne nomme pas sont vidées (clause 480). Un instantané du présent est posé AVANT, pour que la restauration elle-même s'annule. (backup.backupWiederherstellen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
+   "text": "VT2609 Master : le retour de TOUTE l'application à l'instant d'une photo : chaque clé de la photo REMPLACE celle du magasin (une restauration ne fusionne pas), les semaines absentes de la photo sont retirées de plan:index, les blobs nés après elle partent avec leurs index, et les tranches du journal archivé que la photo ne nomme pas sont vidées (clause 480). Un instantané du présent est posé AVANT, pour que la restauration elle-même s'annule. (backup.backupWiederherstellen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
    "rezept": {
     "schirm": "diagnose",
     "anker": [

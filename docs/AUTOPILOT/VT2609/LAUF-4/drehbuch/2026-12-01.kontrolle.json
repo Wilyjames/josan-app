@@ -528,7 +528,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement : le REGARD du Qualitätsmanagement sur une demande restée sans réponse (magasin state:nachfassen, clé déterministe qm-nachfass:{art}:{refId}) : la porte POSE le regard et REND la cloche à envoyer, elle n'écrit RIEN dans la demande elle-même. Ordre de Wilfrid, 22.10 à 21 h 05 (ses mots : « le qm doit pouvoir nachfassen »), et le domaine dit la limite : « Nachfassen (Erinnerung ohne Entscheidung) » (src/lib/roles.js:1608). Celui qui rappelle ne peut pas répondre à la place de celui qui décide. (nachfassenRepository.nachfassen), passage du geste",
+   "text": "Qualitätsmanagement : le REGARD du Qualitätsmanagement sur une demande restée sans réponse (magasin state:nachfassen, clé déterministe qm-nachfass:{art}:{refId}) : la porte POSE le regard et REND la cloche à envoyer, elle n'écrit RIEN dans la demande elle-même. Ordre de l'Inhaber, 22.10 à 21 h 05 (ses mots : « le qm doit pouvoir nachfassen »), et le domaine dit la limite : « Nachfassen (Erinnerung ohne Entscheidung) » (src/lib/roles.js:1608). Celui qui rappelle ne peut pas répondre à la place de celui qui décide. (nachfassenRepository.nachfassen), passage du geste",
    "rezept": {
     "schirm": "qmcockpit",
     "anker": [

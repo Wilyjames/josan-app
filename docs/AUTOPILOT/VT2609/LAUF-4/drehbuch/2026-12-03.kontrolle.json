@@ -14154,7 +14154,7 @@
     "beleg": null,
     "vorschlagMinuten": 330,
     "satzCentProStunde": 1800,
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master"
    },
    "erwartet": {
@@ -21225,7 +21225,7 @@
    "eingabe": {
     "monat": "2026-10",
     "grund": "",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master"
    },
    "erwartet": {
@@ -21266,7 +21266,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente abschlussRepository.oeffnen sans motif : refus (le Monatsabschluss d'un mois clos (octobre, clos au J0))",
+   "text": "VT2609 Master tente abschlussRepository.oeffnen sans motif : refus (le Monatsabschluss d'un mois clos (octobre, clos au J0))",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -21295,7 +21295,7 @@
    "eingabe": {
     "monat": "2026-10",
     "grund": "LAUF 4, essai : réouverture d'octobre, refermé le soir même",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master"
    },
    "erwartet": {
@@ -21436,7 +21436,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : le Monatsabschluss d'un mois clos (octobre, clos au J0) (abschlussRepository.oeffnen), passage du geste",
+   "text": "VT2609 Master : le Monatsabschluss d'un mois clos (octobre, clos au J0) (abschlussRepository.oeffnen), passage du geste",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [

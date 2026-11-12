@@ -280,7 +280,7 @@
      "dateiname": "Josan_Dokumentation_Einsatzleitung_Woche_2026-W49.pdf",
      "bloecke": []
     },
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "master",
     "stand": "vorlaeufig",
     "_zweitesOnglet": {
@@ -952,7 +952,7 @@
    "torOrt": "src/modules/dokumentation/repository.js:1247",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "master"
    },
    "erwartet": {
@@ -1069,7 +1069,7 @@
     "spielbar": false,
     "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|master|passage-ecran-final|dokumentationRepository.monatArchivieren#kontrolle"
    },
-   "text": "Wilfrid Nya : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), passage du geste",
+   "text": "VT2609 Master : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), passage du geste",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.monatArchivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié) »"
@@ -1089,7 +1089,7 @@
    "torOrt": "src/modules/dokumentation/repository.js:1247",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "mitarbeiter"
    },
    "erwartet": {
@@ -1164,7 +1164,7 @@
    "torOrt": "src/modules/dokumentation/repository.js:1247",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "master"
    },
    "erwartet": {
@@ -1764,7 +1764,7 @@
      "lnTage": 14
     },
     "drole": "master",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle"
     }
@@ -4903,7 +4903,7 @@
    "torOrt": "src/modules/dokumentation/repository.js:1247",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "master"
    },
    "erwartet": {

@@ -733,7 +733,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : le nom, la description et la photo du canal « Alle Mitarbeiter » (table alle_kanal_profil, ligne 'kanal:alle'), remplacés ; l'ancienne valeur part dans alle_kanal_profil_verlauf (alleProfilRepository.setzen), passage du geste",
+   "text": "VT2609 Master : le nom, la description et la photo du canal « Alle Mitarbeiter » (table alle_kanal_profil, ligne 'kanal:alle'), remplacés ; l'ancienne valeur part dans alle_kanal_profil_verlauf (alleProfilRepository.setzen), passage du geste",
    "rezept": {
     "schirm": "showroom",
     "anker": [
@@ -822,7 +822,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit alleProfilRepository.setzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit alleProfilRepository.setzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "showroom",
     "anker": [
@@ -1991,7 +1991,7 @@
      "name": "Führerschein M06 (Kopie geprüft)",
      "kategorie": "ma_dokument"
     },
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "master",
     "basis": {
      "art": "rest",
@@ -2120,7 +2120,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : reclasse, renomme, supprime (soft, geloescht:true) ou restaure une pièce du Datencenter (state:datencenter.dokumente), en déléguant à einstellungenSpeichern (repository.js:149) (datencenterRepository.dokumentSetzen), passage du geste",
+   "text": "VT2609 Master : reclasse, renomme, supprime (soft, geloescht:true) ou restaure une pièce du Datencenter (state:datencenter.dokumente), en déléguant à einstellungenSpeichern (repository.js:149) (datencenterRepository.dokumentSetzen), passage du geste",
    "rezept": {
     "schirm": "datencenter",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.dokumentSetzen : ansicht « datencenter », chemin « Datencenter › tableau des pièces (renommer/reclasser, 🗑 supprimer, ↩ restaurer) »"
@@ -2232,7 +2232,7 @@
       }
      }
     },
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2351,7 +2351,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : les préférences du Datencenter dans state:datencenter : le tri, l'ordre des catégories et la couche document (nom, catégorie, corbeille d'une pièce, patch « dokumente », aussi appelée par dokumentSetzen) (datencenterRepository.einstellungenSpeichern), passage du geste",
+   "text": "VT2609 Master : les préférences du Datencenter dans state:datencenter : le tri, l'ordre des catégories et la couche document (nom, catégorie, corbeille d'une pièce, patch « dokumente », aussi appelée par dokumentSetzen) (datencenterRepository.einstellungenSpeichern), passage du geste",
    "rezept": {
     "schirm": "datencenter",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.einstellungenSpeichern : ansicht « datencenter », chemin « Datencenter › tableau des pièces (tri, renommer, corbeille) »"
@@ -2562,7 +2562,7 @@
       "bearbeitung": "neu"
      }
     },
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-11-28T09:00:00.000Z",
     "grund": "",
     "basis": {
@@ -2682,7 +2682,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : une fiche du registre des documents dans state:dokumentregister, déposée ou complétée par sa wurzel (dokumentregisterRepository.ablegen), passage du geste",
+   "text": "VT2609 Master : une fiche du registre des documents dans state:dokumentregister, déposée ou complétée par sa wurzel (dokumentregisterRepository.ablegen), passage du geste",
    "rezept": {
     "schirm": "Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterRepository.ablegen : ansicht « aucune », chemin « Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele) »"
@@ -2899,7 +2899,7 @@
       }
      }
     ],
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-11-28T09:00:00.000Z",
     "basis": {
      "art": "rest",
@@ -3019,7 +3019,7 @@
     "spielbar": false,
     "motif": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)"
    },
-   "text": "Wilfrid Nya : un lot de fiches du registre des documents (le semis), une lecture, une écriture et le compte de ce qui a été fait (dokumentregisterRepository.ablegenViele), passage du geste"
+   "text": "VT2609 Master : un lot de fiches du registre des documents (le semis), une lecture, une écriture et le compte de ce qui a été fait (dokumentregisterRepository.ablegenViele), passage du geste"
   },
   {
    "id": "2026-11-28|statistiker|falscher-akteur|dokumentregisterRepository.ablegenViele#kontrolle",
@@ -3222,7 +3222,7 @@
       "herkunft": "hand"
      }
     ],
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-11-28T09:00:10.000Z",
     "basis": {
      "art": "rest",
@@ -3342,7 +3342,7 @@
     "spielbar": false,
     "motif": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)"
    },
-   "text": "Wilfrid Nya : un lot de Zeiger du registre (le semis), une lecture, une écriture et le compte de ce qui a été fait ; un Zeiger dont la fiche manque est refusé et nommé (dokumentregisterZeigerRepository.zeigerSetzenViele), passage du geste"
+   "text": "VT2609 Master : un lot de Zeiger du registre (le semis), une lecture, une écriture et le compte de ce qui a été fait ; un Zeiger dont la fiche manque est refusé et nommé (dokumentregisterZeigerRepository.zeigerSetzenViele), passage du geste"
   },
   {
    "id": "2026-11-28|statistiker|falscher-akteur|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
@@ -9477,7 +9477,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente koordinationRepository.entscheidungSchliessen sans motif : refus (une décision nommée au registre entscheidungen de state:koordination : un fait de la file est clos avec son motif (id, grund, wer, regel, besitzer))",
+   "text": "VT2609 Master tente koordinationRepository.entscheidungSchliessen sans motif : refus (une décision nommée au registre entscheidungen de state:koordination : un fait de la file est clos avec son motif (id, grund, wer, regel, besitzer))",
    "rezept": {
     "schirm": "entscheidungen",
     "anker": [
@@ -9627,7 +9627,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : une décision nommée au registre entscheidungen de state:koordination : un fait de la file est clos avec son motif (id, grund, wer, regel, besitzer) (koordinationRepository.entscheidungSchliessen), passage du geste",
+   "text": "VT2609 Master : une décision nommée au registre entscheidungen de state:koordination : un fait de la file est clos avec son motif (id, grund, wer, regel, besitzer) (koordinationRepository.entscheidungSchliessen), passage du geste",
    "rezept": {
     "schirm": "entscheidungen",
     "anker": [
@@ -9770,7 +9770,7 @@
      },
      {
       "was": "état final",
-      "wert": "le fait est clos une seule fois, avec la main et le motif du premier (Wilfrid Nya) ; la seconde écriture, rejouée sur l'état frais, voit l'id déjà au registre et est refusée"
+      "wert": "le fait est clos une seule fois, avec la main et le motif du premier (VT2609 Master) ; la seconde écriture, rejouée sur l'état frais, voit l'id déjà au registre et est refusée"
      }
     ]
    },
@@ -9807,7 +9807,7 @@
       "motif": "Kollision: state:koordination",
       "clefQuelle": "src/modules/koordination/repository.js:1783"
      },
-     "endzustand": "le fait est clos une seule fois, avec la main et le motif du premier (Wilfrid Nya) ; la seconde écriture, rejouée sur l'état frais, voit l'id déjà au registre et est refusée"
+     "endzustand": "le fait est clos une seule fois, avec la main et le motif du premier (VT2609 Master) ; la seconde écriture, rejouée sur l'état frais, voit l'id déjà au registre et est refusée"
     }
    ],
    "deckt": [
@@ -9902,7 +9902,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente koordinationRepository.entscheidungVertagen sans motif : refus (un report daté d'un fait de la file au registre entscheidungAufschuebe (art vertagt, bis, grund, abdruck) : le fait reste dans la file, le Kompass le range à part jusqu'à la date)",
+   "text": "VT2609 Master tente koordinationRepository.entscheidungVertagen sans motif : refus (un report daté d'un fait de la file au registre entscheidungAufschuebe (art vertagt, bis, grund, abdruck) : le fait reste dans la file, le Kompass le range à part jusqu'à la date)",
    "rezept": {
     "schirm": "entscheidungen",
     "anker": [
@@ -10048,7 +10048,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : un report daté d'un fait de la file au registre entscheidungAufschuebe (art vertagt, bis, grund, abdruck) : le fait reste dans la file, le Kompass le range à part jusqu'à la date (koordinationRepository.entscheidungVertagen), passage du geste",
+   "text": "VT2609 Master : un report daté d'un fait de la file au registre entscheidungAufschuebe (art vertagt, bis, grund, abdruck) : le fait reste dans la file, le Kompass le range à part jusqu'à la date (koordinationRepository.entscheidungVertagen), passage du geste",
    "rezept": {
     "schirm": "entscheidungen",
     "anker": [
@@ -11972,7 +11972,7 @@
    "eingabe": {
     "versuchId": "{versuchId}",
     "grund": "second onglet, même décision",
-    "bearbeiter": "Wilfrid Nya",
+    "bearbeiter": "VT2609 Master",
     "rolle": "master",
     "schreibRechte": null,
     "_zweitesOnglet": {
@@ -13421,7 +13421,7 @@
    "eingabe": {
     "transaktionId": "{transaction de l'Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}",
     "grund": "second onglet, même dette",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-28|kraftstoff|passage|kraftstoffRepository.vorschussFehlend#kontrolle"
@@ -16274,7 +16274,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : aucun avis ne part ; les cloches des profils qui voient le Postfach (master Wilfrid Nya, GF Bettina Rau, Teamleiter Marco Lenz, LN-Management Carla Ihde, QM) restent sans avis de cette exception, seule la ligne de Verlauf ln_ausnahme_gesetzt la porte"
+     "erwartung": "N0 : aucun avis ne part ; les cloches des profils qui voient le Postfach (master VT2609 Master, GF Bettina Rau, Teamleiter Marco Lenz, LN-Management Carla Ihde, QM) restent sans avis de cette exception, seule la ligne de Verlauf ln_ausnahme_gesetzt la porte"
     }
    ],
    "deckt": [
@@ -17534,7 +17534,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : aucun avis ne part ; les cloches de la GF (Bettina Rau), du Teamleiter (Marco Lenz) et du Master (Wilfrid Nya), qui lisent la même file, restent sans avis de ce changement de priorité, seule la ligne de Verlauf ln_prioritaet_gesetzt la porte"
+     "erwartung": "N0 : aucun avis ne part ; les cloches de la GF (Bettina Rau), du Teamleiter (Marco Lenz) et du Master (VT2609 Master), qui lisent la même file, restent sans avis de ce changement de priorité, seule la ligne de Verlauf ln_prioritaet_gesetzt la porte"
     }
    ],
    "deckt": [
@@ -17882,7 +17882,7 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter › Name ändern (Verwaltung)"
    },
-   "text": "Wilfrid Nya : la cascade d'un renommage sur state:lohnsonderfall : les Sonderfälle de l'ancien nom (clé <nom>|<tag>) sont recopiés sous le nom neuf, l'ancienne clé reste, rien n'est écrasé (sonderfallNamenRepository.umhaengen), passage du geste"
+   "text": "VT2609 Master : la cascade d'un renommage sur state:lohnsonderfall : les Sonderfälle de l'ancien nom (clé <nom>|<tag>) sont recopiés sous le nom neuf, l'ancienne clé reste, rien n'est écrasé (sonderfallNamenRepository.umhaengen), passage du geste"
   },
   {
    "id": "2026-11-28|statistiker|falscher-akteur|sonderfallNamenRepository.umhaengen#kontrolle",
@@ -22828,7 +22828,7 @@
      ],
      "grund": "second onglet"
     },
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "optionen": {
      "drole": "master"
     },
@@ -23474,7 +23474,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : le constat des dossiers non erledigt contre la file d'aujourd'hui : fait changé, fait revenu, résolution constatée, report échu, décision nommée au registre (dossierRepository.abgleichen), passage du geste",
+   "text": "VT2609 Master : le constat des dossiers non erledigt contre la file d'aujourd'hui : fait changé, fait revenu, résolution constatée, report échu, décision nommée au registre (dossierRepository.abgleichen), passage du geste",
    "rezept": {
     "schirm": "lage",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.abgleichen : ansicht « lage », chemin « Lage (constat automatique à l'ouverture de la Lage, sans bouton) »"
@@ -23643,7 +23643,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit dossierRepository.abgleichen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit dossierRepository.abgleichen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lage",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.abgleichen : ansicht « lage », chemin « Lage (constat automatique à l'ouverture de la Lage, sans bouton) »"
@@ -23799,7 +23799,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : un dossier de décision (state:dossiers) sur un fait de la file (ici « Tankbeleg fehlt » de VT2609-B04), au stand « offen » (dossierRepository.anlegen), passage du geste",
+   "text": "VT2609 Master : un dossier de décision (state:dossiers) sur un fait de la file (ici « Tankbeleg fehlt » de VT2609-B04), au stand « offen » (dossierRepository.anlegen), passage du geste",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -23998,7 +23998,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit dossierRepository.anlegen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit dossierRepository.anlegen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -24069,7 +24069,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente dossierRepository.aufschieben sans motif : refus (le report d'un dossier jusqu'à une date, avec son motif : le dossier passe « aufgeschoben » et la Koordination enregistre la vertagung (le Kompass la lit))",
+   "text": "VT2609 Master tente dossierRepository.aufschieben sans motif : refus (le report d'un dossier jusqu'à une date, avec son motif : le dossier passe « aufgeschoben » et la Koordination enregistre la vertagung (le Kompass la lit))",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -24207,7 +24207,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : le report d'un dossier jusqu'à une date, avec son motif : le dossier passe « aufgeschoben » et la Koordination enregistre la vertagung (le Kompass la lit) (dossierRepository.aufschieben), passage du geste",
+   "text": "VT2609 Master : le report d'un dossier jusqu'à une date, avec son motif : le dossier passe « aufgeschoben » et la Koordination enregistre la vertagung (le Kompass la lit) (dossierRepository.aufschieben), passage du geste",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -24396,7 +24396,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit dossierRepository.aufschieben depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit dossierRepository.aufschieben depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -24615,7 +24615,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : une décision nommée sur le dossier (son Wortlaut) ; avec erledigen le dossier se ferme et la Koordination ferme le fait (entscheidungSchliessen) (dossierRepository.entscheiden), passage du geste",
+   "text": "VT2609 Master : une décision nommée sur le dossier (son Wortlaut) ; avec erledigen le dossier se ferme et la Koordination ferme le fait (entscheidungSchliessen) (dossierRepository.entscheiden), passage du geste",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -24804,7 +24804,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit dossierRepository.entscheiden depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit dossierRepository.entscheiden depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -24952,7 +24952,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : la chaîne ouverte depuis le dossier est notée sur le dossier (ketten) ; la navigation est le geste (dossierRepository.ketteVermerken), passage du geste",
+   "text": "VT2609 Master : la chaîne ouverte depuis le dossier est notée sur le dossier (ketten) ; la navigation est le geste (dossierRepository.ketteVermerken), passage du geste",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -25129,7 +25129,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit dossierRepository.ketteVermerken depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit dossierRepository.ketteVermerken depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -25343,7 +25343,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : la résolution que la file a constatée est confirmée : le dossier passe « erledigt » avec la main qui confirme et l'heure du constat ; le responsable du fait est prévenu (dossierRepository.loesungBestaetigen), passage du geste",
+   "text": "VT2609 Master : la résolution que la file a constatée est confirmée : le dossier passe « erledigt » avec la main qui confirme et l'heure du constat ; le responsable du fait est prévenu (dossierRepository.loesungBestaetigen), passage du geste",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -25529,7 +25529,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit dossierRepository.loesungBestaetigen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit dossierRepository.loesungBestaetigen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -25747,7 +25747,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : le dossier passe le témoin à un autre profil : la cloche part d'abord (id dossier-relais:<id>:v<version>), puis le dossier note le destinataire (dossierRepository.weitergeben), passage du geste",
+   "text": "VT2609 Master : le dossier passe le témoin à un autre profil : la cloche part d'abord (id dossier-relais:<id>:v<version>), puis le dossier note le destinataire (dossierRepository.weitergeben), passage du geste",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -25937,7 +25937,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit dossierRepository.weitergeben depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit dossierRepository.weitergeben depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -26090,7 +26090,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : l'agrégat des coûts salariaux par chantier d'une période en centimes (state:lohnkosten), déposé à l'ouverture de la rentabilité par qui a les taux (lohnkostenRepository.hinterlegen), passage du geste",
+   "text": "VT2609 Master : l'agrégat des coûts salariaux par chantier d'une période en centimes (state:lohnkosten), déposé à l'ouverture de la rentabilité par qui a les taux (lohnkostenRepository.hinterlegen), passage du geste",
    "rezept": {
     "schirm": "rentab",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnkostenRepository.hinterlegen : ansicht « rentab », chemin « Rentabilität je Baustelle (dépôt automatique à l'ouverture, sans bouton) »"
@@ -26401,7 +26401,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le DROIT à l'Unterkunft d'un couple (personne, chantier), tel que l'Einsatzleitung le DIT en cochant la case 🏠 du Kasten, ordre de Wilfrid du 24.10.2026 : « c'est l'Einsatzleiter qui indique EN COCHANT Unterkunft qui a droit à l'Unterkunft ou pas, une simple case à cocher, comme celle pour auto ». Un fait de CHANTIER, jamais un fait de jour (une marque par (personne, chantier) : la Kennung ne porte ni le jour ni les nuits, src/modules/unterkunft/elMarke.js:41). La porte NE RANGE QUE CE FAIT : une marque dans state:unterkunft:elmarke (sSet, l.99). Elle n'écrit aucune Belegung, ne réserve aucun lit, ne pose aucun dossier et ne sonne pas, le dossier A15 que le cocher déclenche est posé par une AUTRE porte, appelée juste après elle (bedarfMelden → unterkunftEntscheidungRepository.entscheidungFesthalten, src/modules/unterkunft/elPrime.js:180-183) (unterkunftElMarkeRepository.setzen), passage du geste",
+   "text": "Marek Wolf : le DROIT à l'Unterkunft d'un couple (personne, chantier), tel que l'Einsatzleitung le DIT en cochant la case 🏠 du Kasten, ordre de l'Inhaber du 24.10.2026 : « c'est l'Einsatzleiter qui indique EN COCHANT Unterkunft qui a droit à l'Unterkunft ou pas, une simple case à cocher, comme celle pour auto ». Un fait de CHANTIER, jamais un fait de jour (une marque par (personne, chantier) : la Kennung ne porte ni le jour ni les nuits, src/modules/unterkunft/elMarke.js:41). La porte NE RANGE QUE CE FAIT : une marque dans state:unterkunft:elmarke (sSet, l.99). Elle n'écrit aucune Belegung, ne réserve aucun lit, ne pose aucun dossier et ne sonne pas, le dossier A15 que le cocher déclenche est posé par une AUTRE porte, appelée juste après elle (bedarfMelden → unterkunftEntscheidungRepository.entscheidungFesthalten, src/modules/unterkunft/elPrime.js:180-183) (unterkunftElMarkeRepository.setzen), passage du geste",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -29998,7 +29998,7 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter › Name ändern (Verwaltung)"
    },
-   "text": "Wilfrid Nya : la cascade d'un renommage sur state:zeitbefunde : les Zeitbefunde de l'ancien nom (clé s:<sid>|p:<nom> ou t:<tag>|p:<nom>) sont recopiés sous le nom neuf, l'ancienne clé reste, rien n'est écrasé (zeitbefundNamenRepository.umhaengen), passage du geste"
+   "text": "VT2609 Master : la cascade d'un renommage sur state:zeitbefunde : les Zeitbefunde de l'ancien nom (clé s:<sid>|p:<nom> ou t:<tag>|p:<nom>) sont recopiés sous le nom neuf, l'ancienne clé reste, rien n'est écrasé (zeitbefundNamenRepository.umhaengen), passage du geste"
   },
   {
    "id": "2026-11-28|statistiker|falscher-akteur|zeitbefundNamenRepository.umhaengen#kontrolle",
@@ -30550,7 +30550,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente dossierRepository.abgleichen : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente dossierRepository.abgleichen : refus",
    "rezept": {
     "schirm": "lage",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.abgleichen : ansicht « lage », chemin « Lage (constat automatique à l'ouverture de la Lage, sans bouton) »"
@@ -30639,7 +30639,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente dossierRepository.anlegen : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente dossierRepository.anlegen : refus",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -30723,7 +30723,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente dossierRepository.aufschieben : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente dossierRepository.aufschieben : refus",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -30807,7 +30807,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente dossierRepository.entscheiden : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente dossierRepository.entscheiden : refus",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -30888,7 +30888,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente dossierRepository.ketteVermerken : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente dossierRepository.ketteVermerken : refus",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -30970,7 +30970,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente dossierRepository.loesungBestaetigen : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente dossierRepository.loesungBestaetigen : refus",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -31054,7 +31054,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente dossierRepository.weitergeben : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente dossierRepository.weitergeben : refus",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -31137,7 +31137,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente dossierRepository.wiederOeffnen : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente dossierRepository.wiederOeffnen : refus",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -35425,7 +35425,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:274",
    "eingabe": {
     "wurzel": "dr:q:re:RE-VT2609-9001",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-11-28T09:30:00.000Z",
     "grund": "",
     "basis": {
@@ -35468,7 +35468,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente dokumentregisterRepository.ficheZuruecknehmen sans motif : refus (retire du registre une fiche que rien n'a jamais utilisée (aucun Zeiger), avec son motif ; la pièce reste chez sa source)",
+   "text": "VT2609 Master tente dokumentregisterRepository.ficheZuruecknehmen sans motif : refus (retire du registre une fiche que rien n'a jamais utilisée (aucun Zeiger), avec son motif ; la pièce reste chez sa source)",
    "rezept": {
     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterRepository.ficheZuruecknehmen : ansicht « aucune », chemin « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) »"
@@ -35488,7 +35488,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:274",
    "eingabe": {
     "wurzel": "dr:q:re:RE-VT2609-9001",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-11-28T09:30:00.000Z",
     "grund": "LAUF 4, essai : fiche déposée par erreur",
     "basis": {
@@ -35607,7 +35607,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : retire du registre une fiche que rien n'a jamais utilisée (aucun Zeiger), avec son motif ; la pièce reste chez sa source (dokumentregisterRepository.ficheZuruecknehmen), passage du geste",
+   "text": "VT2609 Master : retire du registre une fiche que rien n'a jamais utilisée (aucun Zeiger), avec son motif ; la pièce reste chez sa source (dokumentregisterRepository.ficheZuruecknehmen), passage du geste",
    "rezept": {
     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterRepository.ficheZuruecknehmen : ansicht « aucune », chemin « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) »"
@@ -35787,7 +35787,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:274",
    "eingabe": {
     "wurzel": "dr:q:re:RE-VT2609-9001",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-11-28T09:30:00.000Z",
     "grund": "LAUF 4, essai : fiche déposée par erreur",
     "basis": {
@@ -39268,7 +39268,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente koordinationRepository.entscheidungAufschubZuruecknehmen sans motif : refus (le retrait d'un report ou d'un refus : la ligne de entscheidungAufschuebe est marquée zurueckgezogen (zurueckGrund/Von/Am), jamais effacée, avec motif. Suppose la ligne ln_fehlt:VT2609-B02|vertagt|2026-12-01 posée avant par entscheidungVertagen)",
+   "text": "VT2609 Master tente koordinationRepository.entscheidungAufschubZuruecknehmen sans motif : refus (le retrait d'un report ou d'un refus : la ligne de entscheidungAufschuebe est marquée zurueckgezogen (zurueckGrund/Von/Am), jamais effacée, avec motif. Suppose la ligne ln_fehlt:VT2609-B02|vertagt|2026-12-01 posée avant par entscheidungVertagen)",
    "rezept": {
     "schirm": "entscheidungen",
     "anker": [
@@ -39428,7 +39428,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : le retrait d'un report ou d'un refus : la ligne de entscheidungAufschuebe est marquée zurueckgezogen (zurueckGrund/Von/Am), jamais effacée, avec motif. Suppose la ligne ln_fehlt:VT2609-B02|vertagt|2026-12-01 posée avant par entscheidungVertagen (koordinationRepository.entscheidungAufschubZuruecknehmen), passage du geste",
+   "text": "VT2609 Master : le retrait d'un report ou d'un refus : la ligne de entscheidungAufschuebe est marquée zurueckgezogen (zurueckGrund/Von/Am), jamais effacée, avec motif. Suppose la ligne ln_fehlt:VT2609-B02|vertagt|2026-12-01 posée avant par entscheidungVertagen (koordinationRepository.entscheidungAufschubZuruecknehmen), passage du geste",
    "rezept": {
     "schirm": "entscheidungen",
     "anker": [
@@ -39562,7 +39562,7 @@
      },
      {
       "was": "état final",
-      "wert": "le report est retiré une seule fois, avec le motif et la main du premier (Wilfrid Nya) ; la seconde écriture, rejouée sur l'état frais, retrouve la ligne déjà zurueckgezogen et la rend sans écrire : une ligne de Verlauf, une cloche"
+      "wert": "le report est retiré une seule fois, avec le motif et la main du premier (VT2609 Master) ; la seconde écriture, rejouée sur l'état frais, retrouve la ligne déjà zurueckgezogen et la rend sans écrire : une ligne de Verlauf, une cloche"
      }
     ]
    },
@@ -39597,7 +39597,7 @@
       "motif": "Kollision: state:koordination",
       "clefQuelle": "src/modules/koordination/repository.js:1932"
      },
-     "endzustand": "le report est retiré une seule fois, avec le motif et la main du premier (Wilfrid Nya) ; la seconde écriture, rejouée sur l'état frais, retrouve la ligne déjà zurueckgezogen et la rend sans écrire : une ligne de Verlauf, une cloche"
+     "endzustand": "le report est retiré une seule fois, avec le motif et la main du premier (VT2609 Master) ; la seconde écriture, rejouée sur l'état frais, retrouve la ligne déjà zurueckgezogen et la rend sans écrire : une ligne de Verlauf, une cloche"
     }
    ],
    "deckt": [
@@ -39685,7 +39685,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente koordinationRepository.entscheidungZuruecknehmen sans motif : refus (le retour d'une décision nommée : le fait clos quitte le registre entscheidungen et redevient ouvert, avec motif. Suppose la décision beleg_fehlt:VT2609-B03 fermée avant par entscheidungSchliessen)",
+   "text": "VT2609 Master tente koordinationRepository.entscheidungZuruecknehmen sans motif : refus (le retour d'une décision nommée : le fait clos quitte le registre entscheidungen et redevient ouvert, avec motif. Suppose la décision beleg_fehlt:VT2609-B03 fermée avant par entscheidungSchliessen)",
    "rezept": {
     "schirm": "entscheidungen",
     "anker": [
@@ -39850,7 +39850,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : le retour d'une décision nommée : le fait clos quitte le registre entscheidungen et redevient ouvert, avec motif. Suppose la décision beleg_fehlt:VT2609-B03 fermée avant par entscheidungSchliessen (koordinationRepository.entscheidungZuruecknehmen), passage du geste",
+   "text": "VT2609 Master : le retour d'une décision nommée : le fait clos quitte le registre entscheidungen et redevient ouvert, avec motif. Suppose la décision beleg_fehlt:VT2609-B03 fermée avant par entscheidungSchliessen (koordinationRepository.entscheidungZuruecknehmen), passage du geste",
    "rezept": {
     "schirm": "entscheidungen",
     "anker": [
@@ -41776,7 +41776,7 @@
    "eingabe": {
     "versuchId": "{versuchId}",
     "grund": "second onglet, même décision",
-    "bearbeiter": "Wilfrid Nya",
+    "bearbeiter": "VT2609 Master",
     "rolle": "master",
     "schreibRechte": null,
     "_zweitesOnglet": {
@@ -44742,7 +44742,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : aucun avis ne part ; les cloches des profils qui voient le Postfach (master Wilfrid Nya, GF Bettina Rau, Teamleiter Marco Lenz, LN-Management Carla Ihde, QM) restent sans avis de ce retrait, seule la ligne de Verlauf ln_ausnahme_zurueckgenommen la porte"
+     "erwartung": "N0 : aucun avis ne part ; les cloches des profils qui voient le Postfach (master VT2609 Master, GF Bettina Rau, Teamleiter Marco Lenz, LN-Management Carla Ihde, QM) restent sans avis de ce retrait, seule la ligne de Verlauf ln_ausnahme_zurueckgenommen la porte"
     },
     {
      "porte": "lnPostfachRepository.ausnahmeZuruecknehmen",
@@ -47595,7 +47595,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente dossierRepository.wiederOeffnen sans motif : refus (rouvre un dossier erledigt ou aufgeschoben, avec son motif, par les chemins de retour de la Koordination ; la décision reste dans la chronique)",
+   "text": "VT2609 Master tente dossierRepository.wiederOeffnen sans motif : refus (rouvre un dossier erledigt ou aufgeschoben, avec son motif, par les chemins de retour de la Koordination ; la décision reste dans la chronique)",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -47752,7 +47752,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : rouvre un dossier erledigt ou aufgeschoben, avec son motif, par les chemins de retour de la Koordination ; la décision reste dans la chronique (dossierRepository.wiederOeffnen), passage du geste",
+   "text": "VT2609 Master : rouvre un dossier erledigt ou aufgeschoben, avec son motif, par les chemins de retour de la Koordination ; la décision reste dans la chronique (dossierRepository.wiederOeffnen), passage du geste",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -47945,7 +47945,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit dossierRepository.wiederOeffnen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit dossierRepository.wiederOeffnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -51493,7 +51493,7 @@
      "name": "Führerschein M06 (Kopie geprüft)",
      "kategorie": "ma_dokument"
     },
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "master",
     "basis": {
      "art": "rest",
@@ -51556,7 +51556,7 @@
        "name": "<nom d'origine du premier Dokument de m06>",
        "kategorie": "<catégorie d'origine>"
       },
-      "akteur": "Wilfrid Nya",
+      "akteur": "VT2609 Master",
       "drole": "master"
      }
     }
@@ -51583,7 +51583,7 @@
       }
      }
     },
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -51643,7 +51643,7 @@
       "patch": {
        "dokumente": {}
       },
-      "akteur": "Wilfrid Nya"
+      "akteur": "VT2609 Master"
      }
     }
    }
@@ -51672,7 +51672,7 @@
       "herkunft": "hand"
      }
     ],
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "jetzt": "2026-11-28T09:00:10.000Z",
     "basis": {
      "art": "rest",
@@ -56069,7 +56069,7 @@
    "torOrt": "src/modules/datencenter/registerRepository.js:303",
    "eingabe": {
     "wurzel": "dr:q:re:RE-VT2609-9001",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "grund": "LAUF 4, essai : semis annulé"
    },
    "erwartet": {
@@ -56101,7 +56101,7 @@
     "spielbar": false,
     "motif": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)"
    },
-   "text": "Wilfrid Nya défait dokumentregisterRepository.ablegenViele par dokumentregisterRepository.ficheZuruecknehmen : l'état d'avant revient",
+   "text": "VT2609 Master défait dokumentregisterRepository.ablegenViele par dokumentregisterRepository.ficheZuruecknehmen : l'état d'avant revient",
    "nach": [
     "2026-11-28|master|passage|dokumentregisterRepository.ablegenViele#kontrolle"
    ]
@@ -56189,7 +56189,7 @@
    "eingabe": {
     "id": "<id dok-… du Papier-LN rendu par papierLnAnlegen>",
     "grund": "LAUF 4, essai : Scan irrtümlich erfasst, er verlässt die laufende Liste",
-    "von": "Wilfrid Nya"
+    "von": "VT2609 Master"
    },
    "erwartet": {
     "ergebnis": "ok"

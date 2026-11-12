@@ -1494,7 +1494,7 @@
     "spielbar": false,
     "motif": "Démarrage de l'app (legacy/App.jsx:1573), sans écran"
    },
-   "text": "Wilfrid Nya : la reprise unique de l'ancien Schwarzes Brett (state:brett, state:brettack) dans les Aushänge (state:anschlaege, state:anschlag_lesungen), sans réécrire les clés v1 (anschlaegeRepository.migriereVomLegacy), passage du geste"
+   "text": "VT2609 Master : la reprise unique de l'ancien Schwarzes Brett (state:brett, state:brettack) dans les Aushänge (state:anschlaege, state:anschlag_lesungen), sans réécrire les clés v1 (anschlaegeRepository.migriereVomLegacy), passage du geste"
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.migriereVomLegacy#kontrolle",
@@ -7740,7 +7740,7 @@
    "tor": "global.globalDemoAktivieren",
    "torOrt": "src/modules/demo/global.js:80",
    "eingabe": {
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master"
    },
    "erwartet": {
@@ -7797,7 +7797,7 @@
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
-     "gelesen": "Q2 (03.09.2026, Wilfrid) : le drapeau DURABLE (serveur), pas le local, décide. Un second appel pendant que le premier tourne encore lit durable.aktiv=false (il ne passe à true qu'à la toute fin, l.205) : les deux copies photographient la même source réelle, donc pas de corruption, mais une photographie redondante, le dernier `von`/`ts` à écrire gagne. Un second appel APRÈS que le premier a terminé (durable.aktiv déjà true) rend tôt { kopiert:0, schonAktiv:true, seit } SANS rephotographier : ce qui a été saisi dans la démo en cours survit (c'est le cas normal d'un reclic sur écran lent)."
+     "gelesen": "Q2 (03.09.2026, l'Inhaber) : le drapeau DURABLE (serveur), pas le local, décide. Un second appel pendant que le premier tourne encore lit durable.aktiv=false (il ne passe à true qu'à la toute fin, l.205) : les deux copies photographient la même source réelle, donc pas de corruption, mais une photographie redondante, le dernier `von`/`ts` à écrire gagne. Un second appel APRÈS que le premier a terminé (durable.aktiv déjà true) rend tôt { kopiert:0, schonAktiv:true, seit } SANS rephotographier : ce qui a été saisi dans la démo en cours survit (c'est le cas normal d'un reclic sur écran lent)."
     },
     {
      "porte": "global.globalDemoAktivieren",
@@ -7852,7 +7852,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : Brancher la démo globale : photographie PROFONDE du monde réel entier (BACKUP_KEYS, app:stammdaten, plan:index et chaque semaine, chats, fichiers, photos de Mitarbeiter ET d'accès Dispo, tranches du journal archivé) vers l'espace demo:, puis le drapeau app:demoglobal passe à aktiv:true. Dès cet instant, CHAQUE navigateur bascule seul (boot + temps réel) : toutes les lectures et écritures de toute l'app visent la copie demo:, le monde réel devient inatteignable par l'écran tant que le drapeau tient. Rien n'est détruit dans le réel ; la copie est une vraie copie profonde (JSON.parse/stringify), pas une référence partagée, un champ muté dans la démo ne peut plus se répercuter sur le réel (corrigé R25 03.09.2026). (global.globalDemoAktivieren), passage du geste",
+   "text": "VT2609 Master : Brancher la démo globale : photographie PROFONDE du monde réel entier (BACKUP_KEYS, app:stammdaten, plan:index et chaque semaine, chats, fichiers, photos de Mitarbeiter ET d'accès Dispo, tranches du journal archivé) vers l'espace demo:, puis le drapeau app:demoglobal passe à aktiv:true. Dès cet instant, CHAQUE navigateur bascule seul (boot + temps réel) : toutes les lectures et écritures de toute l'app visent la copie demo:, le monde réel devient inatteignable par l'écran tant que le drapeau tient. Rien n'est détruit dans le réel ; la copie est une vraie copie profonde (JSON.parse/stringify), pas une référence partagée, un champ muté dans la démo ne peut plus se répercuter sur le réel (corrigé R25 03.09.2026). (global.globalDemoAktivieren), passage du geste",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -7955,7 +7955,7 @@
    "tor": "global.globalDemoAktivieren",
    "torOrt": "src/modules/demo/global.js:80",
    "eingabe": {
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|master|passage|global.globalDemoAktivieren#kontrolle"
@@ -8020,7 +8020,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit global.globalDemoAktivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit global.globalDemoAktivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -8048,7 +8048,7 @@
    "tor": "global.globalDemoDeaktivieren",
    "torOrt": "src/modules/demo/global.js:273",
    "eingabe": {
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master",
     "basis": {
      "art": "rest",
@@ -8168,7 +8168,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : Débrancher la démo globale : le drapeau app:demoglobal retombe à aktiv:false et chacun retrouve aussitôt le monde RÉEL, resté intact (la démo n'a jamais écrit que des clés demo:, jamais le réel). L'espace demo: n'est PAS vidé ici : il reste en place, prêt à être rephotographié au prochain branchement (le vidage véritable vit dans demoRaumLeeren, appelé seulement par werksReset). Rien n'est supprimé par ce geste ; il arrête seulement de rediriger les lectures/écritures vers la copie. (global.globalDemoDeaktivieren), passage du geste",
+   "text": "VT2609 Master : Débrancher la démo globale : le drapeau app:demoglobal retombe à aktiv:false et chacun retrouve aussitôt le monde RÉEL, resté intact (la démo n'a jamais écrit que des clés demo:, jamais le réel). L'espace demo: n'est PAS vidé ici : il reste en place, prêt à être rephotographié au prochain branchement (le vidage véritable vit dans demoRaumLeeren, appelé seulement par werksReset). Rien n'est supprimé par ce geste ; il arrête seulement de rediriger les lectures/écritures vers la copie. (global.globalDemoDeaktivieren), passage du geste",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -8279,7 +8279,7 @@
    "tor": "global.globalDemoDeaktivieren",
    "torOrt": "src/modules/demo/global.js:273",
    "eingabe": {
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|master|passage|global.globalDemoDeaktivieren#kontrolle"
@@ -8344,7 +8344,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit global.globalDemoDeaktivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit global.globalDemoDeaktivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -15808,7 +15808,7 @@
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "grund": "second onglet, même perte",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|kraftstoff|passage|kraftstoffRepository.belegverlustErfassen#kontrolle"
@@ -17545,7 +17545,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : aucun avis ne part ; les cloches des membres du canal (LN-Management Carla Ihde, GF Bettina Rau, Einsatzleitung Marek Wolf, Master Wilfrid Nya) restent sans avis de ce message, seul le badge de non lus du fil le compte"
+     "erwartung": "N0 : aucun avis ne part ; les cloches des membres du canal (LN-Management Carla Ihde, GF Bettina Rau, Einsatzleitung Marek Wolf, Master VT2609 Master) restent sans avis de ce message, seul le badge de non lus du fil le compte"
     },
     {
      "porte": "kanalRepository.senden",
@@ -20346,7 +20346,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug tente azkKorrekturRepository.korrigieren sans motif : refus (la ligne de correction manuelle du compte-temps (liste append-only state:azkkorrektur) : le solde AZK du mois = Istzeiten + corrections, ordre de Wilfrid du 22.10.2026 (23 h, ses mots : « le lohnmanager peut pouvoir einstellen le Azk manuellement »))",
+   "text": "Sabine Krug tente azkKorrekturRepository.korrigieren sans motif : refus (la ligne de correction manuelle du compte-temps (liste append-only state:azkkorrektur) : le solde AZK du mois = Istzeiten + corrections, ordre de l'Inhaber du 22.10.2026 (23 h, ses mots : « le lohnmanager peut pouvoir einstellen le Azk manuellement »))",
    "rezept": {
     "schirm": "lohnauto",
     "anker": [
@@ -20504,7 +20504,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug : la ligne de correction manuelle du compte-temps (liste append-only state:azkkorrektur) : le solde AZK du mois = Istzeiten + corrections, ordre de Wilfrid du 22.10.2026 (23 h, ses mots : « le lohnmanager peut pouvoir einstellen le Azk manuellement ») (azkKorrekturRepository.korrigieren), passage du geste",
+   "text": "Sabine Krug : la ligne de correction manuelle du compte-temps (liste append-only state:azkkorrektur) : le solde AZK du mois = Istzeiten + corrections, ordre de l'Inhaber du 22.10.2026 (23 h, ses mots : « le lohnmanager peut pouvoir einstellen le Azk manuellement ») (azkKorrekturRepository.korrigieren), passage du geste",
    "rezept": {
     "schirm": "lohnauto",
     "anker": [
@@ -23646,7 +23646,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug tente sonderfallRepository.setzen sans motif : refus (la marque Sonderfall d'une journée (clé <namensSchluessel>|<jour ISO> de state:lohnsonderfall) : la journée échappe au plancher de 8 h et se paie au réel (ordre de Wilfrid du 22.10.2026, 15 h 05))",
+   "text": "Sabine Krug tente sonderfallRepository.setzen sans motif : refus (la marque Sonderfall d'une journée (clé <namensSchluessel>|<jour ISO> de state:lohnsonderfall) : la journée échappe au plancher de 8 h et se paie au réel (ordre de l'Inhaber du 22.10.2026, 15 h 05))",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -23802,7 +23802,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug : la marque Sonderfall d'une journée (clé <namensSchluessel>|<jour ISO> de state:lohnsonderfall) : la journée échappe au plancher de 8 h et se paie au réel (ordre de Wilfrid du 22.10.2026, 15 h 05) (sonderfallRepository.setzen), passage du geste",
+   "text": "Sabine Krug : la marque Sonderfall d'une journée (clé <namensSchluessel>|<jour ISO> de state:lohnsonderfall) : la journée échappe au plancher de 8 h et se paie au réel (ordre de l'Inhaber du 22.10.2026, 15 h 05) (sonderfallRepository.setzen), passage du geste",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -29647,7 +29647,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : la photo de la file pour la semaine qui court (state:smart-bilanz), la première de la semaine gagne ; elle garde ce qui était là, sans prévenir personne (bilanzRepository.wochenbildVormerken), passage du geste",
+   "text": "VT2609 Master : la photo de la file pour la semaine qui court (state:smart-bilanz), la première de la semaine gagne ; elle garde ce qui était là, sans prévenir personne (bilanzRepository.wochenbildVormerken), passage du geste",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -29682,7 +29682,7 @@
      }
     ],
     "jetzt": "2026-11-26T08:00:00.000Z",
-    "wer": "VT2609 Master",
+    "wer": "Marek Wolf",
     "rolle": "einsatzleiter",
     "basis": {
      "art": "rest",
@@ -29847,7 +29847,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit bilanzRepository.wochenbildVormerken depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit bilanzRepository.wochenbildVormerken depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -33009,7 +33009,7 @@
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
-     "gelesen": "une seule écriture : deux clics en vol portent la même cible (pflicht:false, désarmer : le type est Pflicht le 26.11) ; le second trouve la cible posée (`if (schon) return typ`) et n'écrit ni magasin ni seconde ligne dokumenttyp_pflicht_geaendert (GO coordinateur 05.11.2026 15:10, délégation Wilfrid)"
+     "gelesen": "une seule écriture : deux clics en vol portent la même cible (pflicht:false, désarmer : le type est Pflicht le 26.11) ; le second trouve la cible posée (`if (schon) return typ`) et n'écrit ni magasin ni seconde ligne dokumenttyp_pflicht_geaendert (GO coordinateur 05.11.2026 15:10, délégation l'Inhaber)"
     },
     {
      "porte": "verwaltungRepository.dokumentTypPflichtUmschalten",
@@ -33018,7 +33018,7 @@
      "zeile": "src/modules/verwaltung/repository.js:665",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "gelesen": "la porte pose une CIBLE (pflicht) : rejouée avec la même soumission, elle trouve la valeur déjà posée et n'écrit rien ; sans cible (appelants historiques) elle bascule comme au n°402 ; sur un id inconnu : « Dokumenttyp nicht gefunden » (GO coordinateur 05.11.2026 15:10, délégation Wilfrid)",
+     "gelesen": "la porte pose une CIBLE (pflicht) : rejouée avec la même soumission, elle trouve la valeur déjà posée et n'écrit rien ; sans cible (appelants historiques) elle bascule comme au n°402 ; sur un id inconnu : « Dokumenttyp nicht gefunden » (GO coordinateur 05.11.2026 15:10, délégation l'Inhaber)",
      "quelle": "src/modules/verwaltung/repository.js:669"
     },
     {
@@ -39670,7 +39670,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente bilanzRepository.wochenbildVormerken : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente bilanzRepository.wochenbildVormerken : refus",
    "rezept": {
     "schirm": "lage",
     "anker": [
@@ -39698,7 +39698,7 @@
    "tor": "global.globalDemoAktivieren",
    "torOrt": "src/modules/demo/global.js:80",
    "eingabe": {
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master"
    },
    "erwartet": {
@@ -39743,7 +39743,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente global.globalDemoAktivieren : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente global.globalDemoAktivieren : refus",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -39771,7 +39771,7 @@
    "tor": "global.globalDemoDeaktivieren",
    "torOrt": "src/modules/demo/global.js:273",
    "eingabe": {
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master",
     "basis": {
      "art": "rest",
@@ -39824,7 +39824,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente global.globalDemoDeaktivieren : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente global.globalDemoDeaktivieren : refus",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -44332,7 +44332,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente faelleRepository.entfernenWo sans motif : refus (les fils de réponse des Planungs-Fälle dont la clé satisfait le prédicat, retirés avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON)",
+   "text": "VT2609 Master tente faelleRepository.entfernenWo sans motif : refus (les fils de réponse des Planungs-Fälle dont la clé satisfait le prédicat, retirés avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON)",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche faelleRepository.entfernenWo : ansicht « plan », chemin « Wochenplan › 🌱 SAAT (?saat=1) › Fall-Fäden purgieren »"
@@ -44477,7 +44477,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : les fils de réponse des Planungs-Fälle dont la clé satisfait le prédicat, retirés avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON (faelleRepository.entfernenWo), passage du geste",
+   "text": "VT2609 Master : les fils de réponse des Planungs-Fälle dont la clé satisfait le prédicat, retirés avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON (faelleRepository.entfernenWo), passage du geste",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche faelleRepository.entfernenWo : ansicht « plan », chemin « Wochenplan › 🌱 SAAT (?saat=1) › Fall-Fäden purgieren »"
@@ -58834,7 +58834,7 @@
     "spielbar": false,
     "motif": "Verwaltung (montage de l'écran, migration sans bouton)"
    },
-   "text": "Wilfrid Nya : déménagement idempotent des parts sensibles (fichiers, noms de fichier, notes, accès médicaux) de state:verwaltung vers state:personalakte (verwaltungRepository.personalakteTrennen), passage du geste",
+   "text": "VT2609 Master : déménagement idempotent des parts sensibles (fichiers, noms de fichier, notes, accès médicaux) de state:verwaltung vers state:personalakte (verwaltungRepository.personalakteTrennen), passage du geste",
    "rezept": {
     "anker": [
      "master-personalakte-trennen"
@@ -62724,7 +62724,7 @@
      "grund": "R0",
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
-     "erwartung": "R0 : la porte achève l'archivage posé par dokumentLoeschen ; après la purge l'écran Archivierte Dokumente ne liste plus la pièce, dokumentWiederherstellen ne la retrouve pas, le Verlauf garde la ligne sans le nom du fichier, AUCUN INVERSE, ASSUMÉ (GO coordinateur 05.11.2026 15:10, délégation Wilfrid) : la purge est irréversible par dessein (dokumentWiederherstellen ne retrouve plus la pièce) ; `keinInverse` le déclare, le contrôle se compte dans `ruckwegSansInverse` au lieu de rejouer un retour qui n'existe pas."
+     "erwartung": "R0 : la porte achève l'archivage posé par dokumentLoeschen ; après la purge l'écran Archivierte Dokumente ne liste plus la pièce, dokumentWiederherstellen ne la retrouve pas, le Verlauf garde la ligne sans le nom du fichier, AUCUN INVERSE, ASSUMÉ (GO coordinateur 05.11.2026 15:10, délégation l'Inhaber) : la purge est irréversible par dessein (dokumentWiederherstellen ne retrouve plus la pièce) ; `keinInverse` le déclare, le contrôle se compte dans `ruckwegSansInverse` au lieu de rejouer un retour qui n'existe pas."
     }
    ],
    "deckt": [
@@ -62959,7 +62959,7 @@
      "grund": "R0",
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
-     "erwartung": "R0 : la porte achève la mise au Papierkorb posée par dokumentTypLoeschen ; après la purge le registre et le Papierkorb ne listent plus le type, dokumentTypWiederherstellen ne le retrouve pas, AUCUN INVERSE, ASSUMÉ (GO coordinateur 05.11.2026 15:10, délégation Wilfrid) : la purge est irréversible par dessein (dokumentTypWiederherstellen ne retrouve plus la pièce) ; `keinInverse` le déclare, le contrôle se compte dans `ruckwegSansInverse` au lieu de rejouer un retour qui n'existe pas."
+     "erwartung": "R0 : la porte achève la mise au Papierkorb posée par dokumentTypLoeschen ; après la purge le registre et le Papierkorb ne listent plus le type, dokumentTypWiederherstellen ne le retrouve pas, AUCUN INVERSE, ASSUMÉ (GO coordinateur 05.11.2026 15:10, délégation l'Inhaber) : la purge est irréversible par dessein (dokumentTypWiederherstellen ne retrouve plus la pièce) ; `keinInverse` le déclare, le contrôle se compte dans `ruckwegSansInverse` au lieu de rejouer un retour qui n'existe pas."
     }
    ],
    "deckt": [
@@ -63098,7 +63098,7 @@
     "id": "{typ:LAUF 4 Essai-Typ D, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ D",
     "grund": "LAUF 4, second onglet : autre type de test",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "master",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle"
@@ -63530,7 +63530,7 @@
     "id": "{typ:LAUF 4 Essai-Typ B, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ B",
     "grund": "LAUF 4, second onglet : autre type remis",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "master",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypWiederherstellen#kontrolle"
@@ -63975,7 +63975,7 @@
     "mitarbeiterId": "m14",
     "mitarbeiterName": "Stefan Huber",
     "grund": "LAUF 4, second onglet : autre pièce remise",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "master",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentWiederherstellen#kontrolle"
@@ -66465,7 +66465,7 @@
    "tor": "global.globalDemoDeaktivieren",
    "torOrt": "src/modules/demo/global.js:273",
    "eingabe": {
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master",
     "basis": {
      "art": "rest",
@@ -69894,7 +69894,7 @@
    "tor": "global.globalDemoDeaktivieren",
    "torOrt": "src/modules/demo/global.js:80",
    "eingabe": {
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "rolle": "master"
    },
    "erwartet": {
@@ -69933,7 +69933,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya défait global.globalDemoAktivieren par global.globalDemoDeaktivieren : l'état d'avant revient",
+   "text": "VT2609 Master défait global.globalDemoAktivieren par global.globalDemoDeaktivieren : l'état d'avant revient",
    "rezept": {
     "schirm": "diagnose",
     "anker": [

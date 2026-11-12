@@ -115,7 +115,7 @@
      "grund": "P0",
      "bedeutung": "Die Hausordnung nimmt dieses Tor ausdrücklich aus: es steht in der BEKANNT-Liste der Bank Nr. 158 (dort steht auch, warum — meist eine Lesequittung, die kein Akt ist)",
      "ergebnis": "ok",
-     "erwartung": "P0 : aucune ligne de Verlauf pour ce geste ; la trace vit dans state:anschlag_lesungen, { [anschlagId]: { [leserId]: horodatage } }, relue à l'écran sous le nom du lecteur (décision Q8 de Wilfrid, repository.js:321-326)"
+     "erwartung": "P0 : aucune ligne de Verlauf pour ce geste ; la trace vit dans state:anschlag_lesungen, { [anschlagId]: { [leserId]: horodatage } }, relue à l'écran sous le nom du lecteur (décision Q8 de l'Inhaber, repository.js:321-326)"
     },
     {
      "porte": "anschlaegeRepository.alsGelesen",
@@ -9329,7 +9329,7 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -9377,7 +9377,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente dokumentAblage.archivieren sans motif : refus (l'archivage d'un Leistungsnachweis : état archiviert, la fiche reste au magasin avec ses versions et son PDF)",
+   "text": "VT2609 Master tente dokumentAblage.archivieren sans motif : refus (l'archivage d'un Leistungsnachweis : état archiviert, la fiche reste au magasin avec ses versions et son PDF)",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -9401,7 +9401,7 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Fassung durch eine neuere ersetzt",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -9530,7 +9530,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : l'archivage d'un Leistungsnachweis : état archiviert, la fiche reste au magasin avec ses versions et son PDF (dokumentAblage.archivieren), passage du geste",
+   "text": "VT2609 Master : l'archivage d'un Leistungsnachweis : état archiviert, la fiche reste au magasin avec ses versions et son PDF (dokumentAblage.archivieren), passage du geste",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -12921,7 +12921,7 @@
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "archiviert",
     "grund": "LAUF 4, essai : second onglet, archivage",
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-29|einsatzleiter|passage|dokumentAblage.zustand#kontrolle"
     }
@@ -21405,7 +21405,7 @@
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
-     "gelesen": "décision (GO coordinateur 05.11.2026 15:10, délégation Wilfrid) : UNE ligne de journal PAR ouverture, trace d'accès DSGVO Art. 9, sans dédoublonnage. Deux clics = deux accès au journal (medizinischZugriffe) et deux lignes medizinisch_geoeffnet ; le banc le compte en D3 (chaque sortie sa ligne), une ligne manquante reste un FAIL"
+     "gelesen": "décision (GO coordinateur 05.11.2026 15:10, délégation l'Inhaber) : UNE ligne de journal PAR ouverture, trace d'accès DSGVO Art. 9, sans dédoublonnage. Deux clics = deux accès au journal (medizinischZugriffe) et deux lignes medizinisch_geoeffnet ; le banc le compte en D3 (chaque sortie sa ligne), une ligne manquante reste un FAIL"
     },
     {
      "porte": "verwaltungRepository.medizinischOeffnen",
@@ -21414,7 +21414,7 @@
      "zeile": "src/modules/verwaltung/repository.js:1757",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "gelesen": "pas idempotente PAR DÉCISION (GO coordinateur 05.11.2026 15:10, délégation Wilfrid) : chaque ouverture, même rejouée, ajoute un accès daté et une ligne de Verlauf medizinisch_geoeffnet (trace d'accès, pas de dédoublonnage) ; la porte refuse seulement une pièce archivée ou inconnue (« Dokument nicht gefunden »)",
+     "gelesen": "pas idempotente PAR DÉCISION (GO coordinateur 05.11.2026 15:10, délégation l'Inhaber) : chaque ouverture, même rejouée, ajoute un accès daté et une ligne de Verlauf medizinisch_geoeffnet (trace d'accès, pas de dédoublonnage) ; la porte refuse seulement une pièce archivée ou inconnue (« Dokument nicht gefunden »)",
      "quelle": "src/modules/verwaltung/repository.js:1721"
     },
     {
@@ -43136,7 +43136,7 @@
    "eingabe": {
     "id": "<id dok-… de la version 2 rendue par versionAnlegen>",
     "grund": "LAUF 4, essai : Version zurückgezogen, sie verlässt die laufende Liste",
-    "von": "Wilfrid Nya"
+    "von": "VT2609 Master"
    },
    "erwartet": {
     "ergebnis": "ok"

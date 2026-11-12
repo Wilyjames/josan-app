@@ -4122,7 +4122,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente backup.adminProtokolleLoeschen sans motif : refus (l'effacement définitif des journaux : state:eventlog, state:eventlog_archiv, TOUTES les tranches de jour de l'archive (clause 480) avec leur compteur remis à zéro, et l'audit du matériel (state:material.audit). Ce qui SURVIT, et c'est décidé : l'audit des remises à zéro (state:admin_reset_audit, Q48 du 02.09), auquel ce geste ajoute sa propre entrée, et une ligne de Verlauf qui devient la PREMIÈRE du journal neuf. Les Stammdaten, les réglages et la planification ne sont pas touchés.)",
+   "text": "VT2609 Master tente backup.adminProtokolleLoeschen sans motif : refus (l'effacement définitif des journaux : state:eventlog, state:eventlog_archiv, TOUTES les tranches de jour de l'archive (clause 480) avec leur compteur remis à zéro, et l'audit du matériel (state:material.audit). Ce qui SURVIT, et c'est décidé : l'audit des remises à zéro (state:admin_reset_audit, Q48 du 02.09), auquel ce geste ajoute sa propre entrée, et une ligne de Verlauf qui devient la PREMIÈRE du journal neuf. Les Stammdaten, les réglages et la planification ne sont pas touchés.)",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -4265,7 +4265,7 @@
     "spielbar": false,
     "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|master|passage-ecran-final|backup.adminProtokolleLoeschen#kontrolle"
    },
-   "text": "Wilfrid Nya : l'effacement définitif des journaux : state:eventlog, state:eventlog_archiv, TOUTES les tranches de jour de l'archive (clause 480) avec leur compteur remis à zéro, et l'audit du matériel (state:material.audit). Ce qui SURVIT, et c'est décidé : l'audit des remises à zéro (state:admin_reset_audit, Q48 du 02.09), auquel ce geste ajoute sa propre entrée, et une ligne de Verlauf qui devient la PREMIÈRE du journal neuf. Les Stammdaten, les réglages et la planification ne sont pas touchés. (backup.adminProtokolleLoeschen), passage du geste",
+   "text": "VT2609 Master : l'effacement définitif des journaux : state:eventlog, state:eventlog_archiv, TOUTES les tranches de jour de l'archive (clause 480) avec leur compteur remis à zéro, et l'audit du matériel (state:material.audit). Ce qui SURVIT, et c'est décidé : l'audit des remises à zéro (state:admin_reset_audit, Q48 du 02.09), auquel ce geste ajoute sa propre entrée, et une ligne de Verlauf qui devient la PREMIÈRE du journal neuf. Les Stammdaten, les réglages et la planification ne sont pas touchés. (backup.adminProtokolleLoeschen), passage du geste",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -4436,7 +4436,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit backup.adminProtokolleLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit backup.adminProtokolleLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -4464,7 +4464,7 @@
    "tor": "backup.backupWiederherstellen",
    "torOrt": "src/lib/backup.js:1654",
    "eingabe": {
-    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
+    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"VT2609 Master\", keys: { … } }",
     "optionen": {
      "wer": "VT2609 Master",
      "schnappschuss": true
@@ -4605,7 +4605,7 @@
     "spielbar": false,
     "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|master|passage-ecran-final|backup.backupWiederherstellen#kontrolle"
    },
-   "text": "Wilfrid Nya : le retour de TOUTE l'application à l'instant d'une photo : chaque clé de la photo REMPLACE celle du magasin (une restauration ne fusionne pas), les semaines absentes de la photo sont retirées de plan:index, les blobs nés après elle partent avec leurs index, et les tranches du journal archivé que la photo ne nomme pas sont vidées (clause 480). Un instantané du présent est posé AVANT, pour que la restauration elle-même s'annule. (backup.backupWiederherstellen), passage du geste",
+   "text": "VT2609 Master : le retour de TOUTE l'application à l'instant d'une photo : chaque clé de la photo REMPLACE celle du magasin (une restauration ne fusionne pas), les semaines absentes de la photo sont retirées de plan:index, les blobs nés après elle partent avec leurs index, et les tranches du journal archivé que la photo ne nomme pas sont vidées (clause 480). Un instantané du présent est posé AVANT, pour que la restauration elle-même s'annule. (backup.backupWiederherstellen), passage du geste",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -4635,7 +4635,7 @@
    "tor": "backup.backupWiederherstellen",
    "torOrt": "src/lib/backup.js:1654",
    "eingabe": {
-    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
+    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"VT2609 Master\", keys: { … } }",
     "optionen": {
      "wer": "VT2609 Master",
      "schnappschuss": true
@@ -4781,7 +4781,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit backup.backupWiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit backup.backupWiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -4850,7 +4850,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente backup.dashboardsZuruecksetzen sans motif : refus (la remise à zéro de TOUS les tableaux opérationnels de la maison : chaque clé de STATE_KEYS repart à sa forme vide, sauf quatre gardées (state:dispoprofiles, state:lohnkonfig, state:personalakte, state:qualis) et quatre vidées en partie (material garde inventar et qrEinzelKategorien, fuhrpark garde fahrzeuge, einstellungen et versicherungen, verwaltung garde dokumentTypen, maFunktionen, psaArtikel, maDokumente et le droit à congé, finanzen garde margeZiel, matpreise, kostenmodell et reglinks). La planification, les Stammdaten, les profils Dispo et les réglages UI ne sont pas touchés. Une photo du magasin ET des tables est posée avant.)",
+   "text": "VT2609 Master tente backup.dashboardsZuruecksetzen sans motif : refus (la remise à zéro de TOUS les tableaux opérationnels de la maison : chaque clé de STATE_KEYS repart à sa forme vide, sauf quatre gardées (state:dispoprofiles, state:lohnkonfig, state:personalakte, state:qualis) et quatre vidées en partie (material garde inventar et qrEinzelKategorien, fuhrpark garde fahrzeuge, einstellungen et versicherungen, verwaltung garde dokumentTypen, maFunktionen, psaArtikel, maDokumente et le droit à congé, finanzen garde margeZiel, matpreise, kostenmodell et reglinks). La planification, les Stammdaten, les profils Dispo et les réglages UI ne sont pas touchés. Une photo du magasin ET des tables est posée avant.)",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -4995,7 +4995,7 @@
     "spielbar": false,
     "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|master|passage-ecran-final|backup.dashboardsZuruecksetzen#kontrolle"
    },
-   "text": "Wilfrid Nya : la remise à zéro de TOUS les tableaux opérationnels de la maison : chaque clé de STATE_KEYS repart à sa forme vide, sauf quatre gardées (state:dispoprofiles, state:lohnkonfig, state:personalakte, state:qualis) et quatre vidées en partie (material garde inventar et qrEinzelKategorien, fuhrpark garde fahrzeuge, einstellungen et versicherungen, verwaltung garde dokumentTypen, maFunktionen, psaArtikel, maDokumente et le droit à congé, finanzen garde margeZiel, matpreise, kostenmodell et reglinks). La planification, les Stammdaten, les profils Dispo et les réglages UI ne sont pas touchés. Une photo du magasin ET des tables est posée avant. (backup.dashboardsZuruecksetzen), passage du geste",
+   "text": "VT2609 Master : la remise à zéro de TOUS les tableaux opérationnels de la maison : chaque clé de STATE_KEYS repart à sa forme vide, sauf quatre gardées (state:dispoprofiles, state:lohnkonfig, state:personalakte, state:qualis) et quatre vidées en partie (material garde inventar et qrEinzelKategorien, fuhrpark garde fahrzeuge, einstellungen et versicherungen, verwaltung garde dokumentTypen, maFunktionen, psaArtikel, maDokumente et le droit à congé, finanzen garde margeZiel, matpreise, kostenmodell et reglinks). La planification, les Stammdaten, les profils Dispo et les réglages UI ne sont pas touchés. Une photo du magasin ET des tables est posée avant. (backup.dashboardsZuruecksetzen), passage du geste",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -5171,7 +5171,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit backup.dashboardsZuruecksetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit backup.dashboardsZuruecksetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -5328,7 +5328,7 @@
     "spielbar": false,
     "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|master|passage-ecran-final|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle"
    },
-   "text": "Wilfrid Nya : Calcule la liste des noms de Baustelle qui apparaissent dans AU MOINS UN des magasins KV listés par QUELLEN_FUER_WAISEN (= BACKUP_KEYS moins les magasins de trace : Verlauf, son archive, le journal de cascade, l'audit des suppressions, les chroniques, Wortlaut 310/334) MAIS n'ont plus aucun Einsatz dans les semaines `weeks` passées en argument (`aktiveBaustellenNamen(weeks)`). Pour CHAQUE nom ainsi trouvé « orphelin », prend un backup complet (réversible, AUTO_RESET_BACKUP_KEY), puis appelle baustelleSidecarsLoeschen qui PURGE ce nom dans la quasi-totalité des magasins métier de l'app en une seule cascade best-effort par branche : state:material, state:ln, state:rechnungzuordnung, state:baustellenfotos, state:dateien_status, state:elkontrolle, state:hinweise, state:tankbelegzuordnung, state:conf2, state:conf, state:durchfuehrung, state:chatindex, state:lnklaerung, state:ist, state:anwesen, state:psaq, state:wa, state:erinner, state:warueck, state:fuelreq, state:sonstige_antraege, state:koordination, state:fahrgemeinschaft, state:eventlog, state:planungsfaelle, state:dispomsgs, state:msgs, state:antraege, state:showroom, state:lohn, state:finanzen, state:verwaltung, state:statistik, state:fuhrpark, app:stammdaten, state:notation, state:notifv2, state:notifstatus, PLUS les Kästen des semaines `weeks` qui référencent ce nom (retirés du plan et réécrits par planungRepository.writeWeek) et les fichiers/documents attachés archivés., DANGER NOMMÉ PAR LE FICHIER LUI-MÊME (commentaire l.1711-1735, S-150, défaut n°122) : « actif » se définit UNIQUEMENT par rapport aux semaines passées en `weeks` par l'appelant. L'incident mesuré en production : avec seulement 2 semaines chargées à l'écran, 215 VRAIS chantiers (Frankfurt Hbf, Mainz, Saarbrücken, Koblenz, Würzburg…) ont été classés « orphelins » et auraient été purgés, un seul des 215 noms étant un artefact de test. Le correctif posé (verwaisteBaustellenFinden, lecture seule, pour que l'écran montre la liste et son compte AVANT de demander le mot LÖSCHEN) rend l'ampleur VISIBLE à l'humain ; il ne change PAS la définition d'« actif », qui dépend toujours entièrement de ce que l'appelant passe comme `weeks`. (baustelleCascade.verwaisteBaustellendatenBereinigen), passage du geste",
+   "text": "VT2609 Master : Calcule la liste des noms de Baustelle qui apparaissent dans AU MOINS UN des magasins KV listés par QUELLEN_FUER_WAISEN (= BACKUP_KEYS moins les magasins de trace : Verlauf, son archive, le journal de cascade, l'audit des suppressions, les chroniques, Wortlaut 310/334) MAIS n'ont plus aucun Einsatz dans les semaines `weeks` passées en argument (`aktiveBaustellenNamen(weeks)`). Pour CHAQUE nom ainsi trouvé « orphelin », prend un backup complet (réversible, AUTO_RESET_BACKUP_KEY), puis appelle baustelleSidecarsLoeschen qui PURGE ce nom dans la quasi-totalité des magasins métier de l'app en une seule cascade best-effort par branche : state:material, state:ln, state:rechnungzuordnung, state:baustellenfotos, state:dateien_status, state:elkontrolle, state:hinweise, state:tankbelegzuordnung, state:conf2, state:conf, state:durchfuehrung, state:chatindex, state:lnklaerung, state:ist, state:anwesen, state:psaq, state:wa, state:erinner, state:warueck, state:fuelreq, state:sonstige_antraege, state:koordination, state:fahrgemeinschaft, state:eventlog, state:planungsfaelle, state:dispomsgs, state:msgs, state:antraege, state:showroom, state:lohn, state:finanzen, state:verwaltung, state:statistik, state:fuhrpark, app:stammdaten, state:notation, state:notifv2, state:notifstatus, PLUS les Kästen des semaines `weeks` qui référencent ce nom (retirés du plan et réécrits par planungRepository.writeWeek) et les fichiers/documents attachés archivés., DANGER NOMMÉ PAR LE FICHIER LUI-MÊME (commentaire l.1711-1735, S-150, défaut n°122) : « actif » se définit UNIQUEMENT par rapport aux semaines passées en `weeks` par l'appelant. L'incident mesuré en production : avec seulement 2 semaines chargées à l'écran, 215 VRAIS chantiers (Frankfurt Hbf, Mainz, Saarbrücken, Koblenz, Würzburg…) ont été classés « orphelins » et auraient été purgés, un seul des 215 noms étant un artefact de test. Le correctif posé (verwaisteBaustellenFinden, lecture seule, pour que l'écran montre la liste et son compte AVANT de demander le mot LÖSCHEN) rend l'ampleur VISIBLE à l'humain ; il ne change PAS la définition d'« actif », qui dépend toujours entièrement de ce que l'appelant passe comme `weeks`. (baustelleCascade.verwaisteBaustellendatenBereinigen), passage du geste",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -5354,7 +5354,7 @@
    "torOrt": "src/lib/baustelleCascade.js:3033",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
-    "wer": "VT2609 Master",
+    "wer": "Marek Wolf",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -5503,7 +5503,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit baustelleCascade.verwaisteBaustellendatenBereinigen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit baustelleCascade.verwaisteBaustellendatenBereinigen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -9252,7 +9252,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : accepte une proposition de mot : l'entrée passe « angenommen » avec la main et la date ; seul un mot accepté est résolu par Josan ; la Disposition est avertie (woerterbuchRepository.annehmen), passage du geste",
+   "text": "VT2609 Master : accepte une proposition de mot : l'entrée passe « angenommen » avec la main et la date ; seul un mot accepté est résolu par Josan ; la Disposition est avertie (woerterbuchRepository.annehmen), passage du geste",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -9275,7 +9275,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "VT2609 Master",
+    "wer": "Marco Lenz",
     "rolle": "teamleiter",
     "zeit": "2026-11-27T10:15:00.000Z",
     "basis": {
@@ -9426,7 +9426,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit woerterbuchRepository.annehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit woerterbuchRepository.annehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -9456,7 +9456,7 @@
      "art": "baustelle",
      "name": "VT2609-B07 Kaiserslautern"
     },
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "rolle": "master",
     "zeit": "2026-11-27T10:00:00.000Z",
     "basis": {
@@ -9577,7 +9577,7 @@
     "spielbar": false,
     "motif": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)"
    },
-   "text": "Wilfrid Nya : une proposition de mot (« kaiserslauten » veut dire la Baustelle VT2609-B07 Kaiserslautern) dans state:woerterbuch, au stand « vorgeschlagen » ; elle ne résout rien tant qu'elle n'est pas acceptée (woerterbuchRepository.vorschlagen), passage du geste"
+   "text": "VT2609 Master : une proposition de mot (« kaiserslauten » veut dire la Baustelle VT2609-B07 Kaiserslautern) dans state:woerterbuch, au stand « vorgeschlagen » ; elle ne résout rien tant qu'elle n'est pas acceptée (woerterbuchRepository.vorschlagen), passage du geste"
   },
   {
    "id": "2026-11-27|teamleiter|falscher-akteur|woerterbuchRepository.vorschlagen#kontrolle",
@@ -9727,7 +9727,7 @@
     "spielbar": false,
     "motif": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)"
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit woerterbuchRepository.vorschlagen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit woerterbuchRepository.vorschlagen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.vorschlagen#kontrolle"
    ]
@@ -11586,7 +11586,7 @@
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "master",
-    "akteur": "Wilfrid Jamesson",
+    "akteur": "l'Inhaber",
     "mitarbeiter": "M03",
     "name": "Camille Perrin",
     "vorher": "nur_abgelaufen"
@@ -11709,7 +11709,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : le régime documentaire de la planification : deux valeurs seulement (nur_abgelaufen, auch_fehlend) ; le changer rend non planables ceux auxquels il manque un Nachweis, leur envoie une cloche nommée par fonction, et retire les cloches de ceux qui ne sont plus bloqués (verwaltung.dokumentRegelSetzen), passage du geste",
+   "text": "VT2609 Master : le régime documentaire de la planification : deux valeurs seulement (nur_abgelaufen, auch_fehlend) ; le changer rend non planables ceux auxquels il manque un Nachweis, leur envoie une cloche nommée par fonction, et retire les cloches de ceux qui ne sont plus bloqués (verwaltung.dokumentRegelSetzen), passage du geste",
    "rezept": {
     "schirm": "Stammdaten",
     "ankerVorschlag": [
@@ -11736,7 +11736,7 @@
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "einsatzleiter",
-    "akteur": "Wilfrid Jamesson",
+    "akteur": "l'Inhaber",
     "mitarbeiter": "M03",
     "name": "Camille Perrin",
     "vorher": "nur_abgelaufen"
@@ -11818,7 +11818,7 @@
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "master",
-    "akteur": "Wilfrid Jamesson",
+    "akteur": "l'Inhaber",
     "mitarbeiter": "M03",
     "name": "Camille Perrin",
     "vorher": "nur_abgelaufen"
@@ -13802,7 +13802,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente backup.adminProtokolleLoeschen : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente backup.adminProtokolleLoeschen : refus",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -13830,7 +13830,7 @@
    "tor": "backup.backupWiederherstellen",
    "torOrt": "src/lib/backup.js:1654",
    "eingabe": {
-    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
+    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"VT2609 Master\", keys: { … } }",
     "optionen": {
      "wer": "VT2609 Master",
      "schnappschuss": true
@@ -13878,7 +13878,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente backup.backupWiederherstellen : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente backup.backupWiederherstellen : refus",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -13951,7 +13951,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente backup.dashboardsZuruecksetzen : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente backup.dashboardsZuruecksetzen : refus",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -14033,7 +14033,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente baustelleCascade.verwaisteBaustellendatenBereinigen : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente baustelleCascade.verwaisteBaustellendatenBereinigen : refus",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -14289,7 +14289,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente woerterbuchRepository.ablehnen : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente woerterbuchRepository.ablehnen : refus",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -14366,7 +14366,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente woerterbuchRepository.annehmen : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente woerterbuchRepository.annehmen : refus",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -14396,7 +14396,7 @@
      "art": "baustelle",
      "name": "VT2609-B07 Kaiserslautern"
     },
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "rolle": "master",
     "zeit": "2026-11-27T10:00:00.000Z",
     "basis": {
@@ -14443,7 +14443,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente woerterbuchRepository.vorschlagen : refus",
+   "text": "VT2609 Master, droit retiré dans la même session, tente woerterbuchRepository.vorschlagen : refus",
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.vorschlagen#kontrolle"
    ]
@@ -16003,7 +16003,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente distanzRepository.entfernenWo sans motif : refus (les cases de la matrice des distances dont la clé satisfait le prédicat, retirées avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON)",
+   "text": "VT2609 Master tente distanzRepository.entfernenWo sans motif : refus (les cases de la matrice des distances dont la clé satisfait le prédicat, retirées avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON)",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.entfernenWo : ansicht « plan », chemin « Wochenplan › 🌱 SAAT (?saat=1) › Strecken purgieren »"
@@ -16148,7 +16148,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : les cases de la matrice des distances dont la clé satisfait le prédicat, retirées avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON (distanzRepository.entfernenWo), passage du geste",
+   "text": "VT2609 Master : les cases de la matrice des distances dont la clé satisfait le prédicat, retirées avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON (distanzRepository.entfernenWo), passage du geste",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.entfernenWo : ansicht « plan », chemin « Wochenplan › 🌱 SAAT (?saat=1) › Strecken purgieren »"
@@ -18590,7 +18590,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente woerterbuchRepository.ablehnen sans motif : refus (écarte une proposition de mot, avec son motif : l'entrée passe « abgelehnt » ; la Disposition est avertie)",
+   "text": "VT2609 Master tente woerterbuchRepository.ablehnen sans motif : refus (écarte une proposition de mot, avec son motif : l'entrée passe « abgelehnt » ; la Disposition est avertie)",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -18845,7 +18845,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : écarte une proposition de mot, avec son motif : l'entrée passe « abgelehnt » ; la Disposition est avertie (woerterbuchRepository.ablehnen), passage du geste",
+   "text": "VT2609 Master : écarte une proposition de mot, avec son motif : l'entrée passe « abgelehnt » ; la Disposition est avertie (woerterbuchRepository.ablehnen), passage du geste",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -18876,7 +18876,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "VT2609 Master",
+    "wer": "Marco Lenz",
     "grund": "LAUF 4, essai : falsche Baustelle gemeint",
     "rolle": "teamleiter",
     "zeit": "2026-11-27T10:20:00.000Z",
@@ -19033,7 +19033,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit woerterbuchRepository.ablehnen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "VT2609 Master, second onglet ouvert avant le passage, écrit woerterbuchRepository.ablehnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -21795,7 +21795,7 @@
     "mitarbeiterId": "m14",
     "mitarbeiterName": "Stefan Huber",
     "grund": "LAUF 4, second onglet : autre pièce archivée",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "master",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
@@ -22202,7 +22202,7 @@
     "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai, au Papierkorb}",
     "bezeichnung": "Verpflegung VT2609-B02 Mannheim · LAUF 4 essai",
     "grund": "LAUF 4, second onglet : autre position remise",
-    "akteur": "Wilfrid Nya",
+    "akteur": "VT2609 Master",
     "drole": "master",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|verwaltung|passage|verwaltungRepository.kostenWiederherstellen#kontrolle"
@@ -23640,7 +23640,7 @@
      "art": "baustelle",
      "name": "VT2609-B07 Kaiserslautern"
     },
-    "von": "Wilfrid Nya",
+    "von": "VT2609 Master",
     "rolle": "master",
     "zeit": "2026-11-27T10:00:00.000Z",
     "basis": {
@@ -23944,7 +23944,7 @@
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "master",
-    "akteur": "Wilfrid Jamesson",
+    "akteur": "l'Inhaber",
     "mitarbeiter": "M03",
     "name": "Camille Perrin",
     "vorher": "nur_abgelaufen"
@@ -24852,7 +24852,7 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Brouillon zurückgezogen, er verlässt die laufende Liste",
-    "von": "Wilfrid Nya"
+    "von": "VT2609 Master"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -24903,7 +24903,7 @@
    "eingabe": {
     "id": "<id dok-… rendu par nachfuehren>",
     "grund": "LAUF 4, essai : Vorbereitung zurückgezogen, sie verlässt die laufende Liste",
-    "von": "Wilfrid Nya"
+    "von": "VT2609 Master"
    },
    "erwartet": {
     "ergebnis": "ok"
