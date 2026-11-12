@@ -20,9 +20,9 @@ Méthode : worktree détaché jetable, `git merge-tree`, fusion locale `--no-ff`
 | 5 | m2/fautes-serveur-1112 | 0438a1bc81 | **PRÊT** | — | — | 0 | ok | n/a | 5/5 (48) |
 | 6a | m2/wagon-p050-konto-1111 | c793b72154 | **PRÊT** | — | — | 0 | ok | n/a | 1/1 (4) |
 | 6b | m2/fix-p070-02-ort-1111 | 7773e4daf4 | **PRÊT** | — | — | 0 | ok | n/a | 1/1 (5) |
-| 7 | m1/ba-02-477-73-1112 | 0519a771b5 | *non traité* | — | — | 0 | — | — | — |
+| 7 | m1/ba-02-477-73-1112 | 0519a771b5 | **PRÊT** | — | — | 0 | ok | 135 | 38/38 (471) |
 | 8 | m2/zero-aus-02-edge-1111 | 1cc81247b3 | **PRÊT** (réserve) | — | — | 0 | ok | n/a | 104/104 (2062) |
-| 9 | m3/has-invalidation-1111 | 7a9f2a8717 | *banc en cours* | — | — | 0 | ok | à venir | suite entière |
+| 9 | m3/has-invalidation-1111 | 7a9f2a8717 | *banc en cours* | — | — | 0 | ok | 135 | suite entière |
 | 10 | a/t21-1112 | bb44c47b56 | **PRÊT** | — | 1 | 0 | ok | n/a | 2/2 (8) |
 
 ## Écarts de tête vs hash cité
@@ -71,5 +71,6 @@ conforme au numéro annoncé. Non posée.
 `co-authored|claude-session` sur `base..wagon` : **0 pour les 15 branches**. Aucun wagon bloqué de ce fait, rien à réécrire.
 
 ## Reste à faire
-- Wagon 7 `m1/ba-02-477-73-1112` : non traité (statique seulement — aucun conflit, aucune migration, sig 0 ; touche AssistentFrage.jsx et PlanungsPanel.jsx, donc compte d'assets requis).
-- Wagon 9 : fin du banc (suite entière) et compte d'assets.
+- Wagon 9 : fin du banc (suite entière). Son compte d'assets est fait : 135.
+
+Les 9 autres wagons sont rendus.
