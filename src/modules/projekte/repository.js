@@ -8,7 +8,7 @@
 // ============================================================
 import { sGet, sSet, sSeriell } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
-import { uid, clean, euro } from "../../lib/format.js"; import { heuteIso } from "../../lib/dates.js"; import { schalterAn } from "../../data/backendFlag.js";   // T51 W5 : antragDatum = le jour de Berlin du passage à eingereicht
+import { uid, clean, euro } from "../../lib/format.js"; import { heuteIso } from "../../lib/dates.js"; import { schalterAn } from "../../data/backendFlag.js";   // T51 W5 : antragDatum = le jour de Berlin de la génération du PDF (E11)
 // 01.10.2026 · LE RÔLE N'EST PAS UNE PERSONNE, MÊME DANS UN CHAMP STOCKÉ.
 //  Le n°159 avait fermé la porte du Verlauf (`logEreignis` passe son acteur par
 //  `akteurPerson`, et un libellé de profil tombe dans la colonne `rolle`). Les
@@ -25,7 +25,7 @@ import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP 
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } from "../../lib/akte.js"; import { akteKonsolidierenMitServer } from "../../lib/akteNummer.js";   // LOT G 3, suite (11.11.2026)
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
-import { nachtragUebergangFehler } from "./nachtrag.js"; import { antragDatumAusVerlauf, NT_ANTRAG_SCHALTER } from "./ntAntrag.js";   // T51 W5
+import { nachtragUebergangFehler } from "./nachtrag.js"; import { NT_ANTRAG_SCHALTER } from "./ntAntrag.js";   // T51 W5
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
 export const PROJEKTE_QK = ["projekte"];
@@ -688,7 +688,7 @@ const _projekteRepositoryRoh = {
       // Audit 10.11.2026 (baustelle-ln M4) : « abgerechnet » nomme SA facture — sans Rechnungs-Nr., le lien
       // Nachtrag → Rechnung n'existait nulle part (un Nachtrag pouvait être « facturé » sans aucune facture).
       if (status === "abgerechnet" && alt !== "abgerechnet" && !clean(rechnungNr)) throw new Error(NACHTRAG_RECHNUNG_FEHLT);
-      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(), ...(status === "abgerechnet" ? { rechnungNr: clean(rechnungNr) } : {}), ...(status === "eingereicht" && !alle[i].antragDatum && schalterAn(NT_ANTRAG_SCHALTER) ? { antragDatum: heuteIso() } : {}),   // T51 W5 (§8-3) : la date du NT-Antrag se fige au PREMIER envoi, une seule fois — sous l'interrupteur (AUS : rien de neuf n'est écrit)
+      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(), ...(status === "abgerechnet" ? { rechnungNr: clean(rechnungNr) } : {}),
         verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur: akteurPerson(akteur), notiz: clean(notiz), ts: new Date().toISOString() }] };
       alle[i] = n;
       await sSet(NACHTRAG_KEY, alle);
@@ -827,15 +827,17 @@ _projekteRepositoryRoh.nachtragAbrechnen = async function nachtragAbrechnen(id, 
 projekteRepository.nachtragAbrechnen = mitWache({ nachtragAbrechnen: _projekteRepositoryRoh.nachtragAbrechnen }, torWache("ln")).nachtragAbrechnen;   // audit 10.11 (ln M4) : sous le droit `ln`
 
 // ============================================================
-//  T51 · W5 (M1.ba-01, 12.11.2026) — LA DATE D'UN ANCIEN NT-ANTRAG.
-//  Depuis W5, `nachtragStatus` fige `antragDatum` au premier passage à « eingereicht ».
-//  Un Nachtrag envoyé AVANT n'a pas cette date : on la prend dans SON historique
-//  (premier `verlauf` vers eingereicht, sinon `eingereichtTs`), jamais le jour présent.
-//  Une seule fois : déjà posée → rien ne s'écrit. Jamais eingereicht → pas de date (brouillon).
+//  T51 · W5 (M1.ba-01, 12.11.2026) — LA DATE DU NT-ANTRAG SE FIGE À LA GÉNÉRATION DU PDF.
+//  Décision du propriétaire (E11, M1 10:58Z, définitive) : le premier PDF généré pose
+//  `antragDatum` = le jour (Berlin) de cette génération ; tous les PDF suivants portent
+//  cette date, aujourd'hui ou dans un mois. Une seule fois : déjà posée → rien ne s'écrit.
+//  Le circuit (nachtragStatus) n'y touche pas. Sous l'interrupteur (AUS : rien ne s'écrit).
 //  Même clé, même domaine, même porte (`nachtrag`) que le circuit. Banc : __tests__/t51-w5-tueren.test.js
 // ============================================================
-/** @rueckweg antragDatumFestschreiben — la date vient de l'historique et ne change plus ; rien d'autre n'est écrit. */
-_projekteRepositoryRoh.antragDatumFestschreiben = async function antragDatumFestschreiben(id, akteur) {
+/** @rueckweg antragDatumFestschreiben — la date du premier PDF ne change plus ; rien d'autre n'est écrit. */
+_projekteRepositoryRoh.antragDatumFestschreiben = async function antragDatumFestschreiben(id, tag, akteur) {
+  const tagIso = clean(tag) || heuteIso();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tagIso)) throw new Error("Datum ungültig");
   let n = null; let neu = false;
   await sSeriell(NACHTRAG_KEY, async () => {
     const alle = await sGet(NACHTRAG_KEY, []);
@@ -843,9 +845,7 @@ _projekteRepositoryRoh.antragDatumFestschreiben = async function antragDatumFest
     if (i < 0) throw new Error("Nachtrag nicht gefunden");
     const alt = alle[i];
     if (clean(alt.antragDatum) || !schalterAn(NT_ANTRAG_SCHALTER)) { n = alt; return; }   // déjà figée, ou AUS : rien ne s'écrit
-    const tag = antragDatumAusVerlauf(alt);
-    if (!tag) { n = alt; return; }
-    n = { ...alt, antragDatum: tag };
+    n = { ...alt, antragDatum: tagIso };
     const kopie = [...alle]; kopie[i] = n; neu = true;
     await sSet(NACHTRAG_KEY, kopie);
   });

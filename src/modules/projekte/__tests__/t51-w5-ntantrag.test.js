@@ -1,11 +1,11 @@
 // ============================================================
 //  T51 · W5 — banc de la fonction PURE ntAntrag (M1.ba-01, 12.11.2026).
-//  Plan : docs/T51-W5-PLAN.md §2, §6 ; décisions M1 10:04Z (§8). SPEC §5 et §9.8.
+//  Plan : docs/T51-W5-PLAN.md §2, §6 ; décisions M1 10:04Z (§8) ; E11 du propriétaire (M1 10:58Z). SPEC §5 et §9.8.
 //  Rouge sans W5 : le module ntAntrag.js n'existe pas sur la prod @41e9dfc9f7.
 //  DONNÉES INVENTÉES (positions, prix, quantités, Los, Vertrag).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { ntAntrag, ntEingabe, ntAntragDatum, ntAntragPositionen, antragDatumAusVerlauf,
+import { ntAntrag, ntEingabe, ntAntragDatum, ntAntragPositionen,
   NT_ANTRAG_HINWEIS, NT_ANTRAG_NULL_TEXT, NT_ANTRAG_EINGABE_FEHLER } from "../ntAntrag.js";
 
 const PROJEKT = { vertrag: { auftraggeber: "Bahnbau Beispiel GmbH", vergabeNr: "VG-0001", massnahme: "Muster-Strecke km 1–9" },
@@ -94,28 +94,26 @@ describe("T51 W5 · en-tête — Vertrag du projet, données DU LOS, numéros (E
   });
 });
 
-describe("T51 W5 · la date (E11, décision M1 §8-3) — brouillon au jour, figée à eingereicht", () => {
-  it("brouillon : la date du jour FOURNIE, provisoire ; deux jours différents → deux dates", () => {
+describe("T51 W5 · la date (E11, décision DÉFINITIVE du propriétaire) — brouillon au jour, figée au premier PDF", () => {
+  it("brouillon (aucun PDF) : la date du jour FOURNIE, provisoire ; deux jours différents → deux dates", () => {
     expect(ntAntragDatum({ status: "pruefung" }, "2026-11-12")).toEqual({ datum: "2026-11-12", vorlaeufig: true });
     expect(ntAntragDatum({ status: "pruefung" }, "2026-11-14")).toEqual({ datum: "2026-11-14", vorlaeufig: true });
     expect(ntAntragDatum(null, "2026-11-12").vorlaeufig).toBe(true);
   });
-  it("eingereicht avec antragDatum : la MÊME date à J+2 et à J+30, plus provisoire", () => {
-    const n = { status: "eingereicht", antragDatum: "2026-11-12" };
+  it("antragDatum posé par le premier PDF : la MÊME date à J+2 et à J+30, quel que soit le statut", () => {
+    const n = { status: "pruefung", antragDatum: "2026-11-12" };
     expect(ntAntragDatum(n, "2026-11-14")).toEqual({ datum: "2026-11-12", vorlaeufig: false });
-    expect(ntAntragDatum(n, "2026-12-12")).toEqual({ datum: "2026-11-12", vorlaeufig: false });
+    expect(ntAntragDatum({ ...n, status: "genehmigt" }, "2026-12-12")).toEqual({ datum: "2026-11-12", vorlaeufig: false });
     expect(bau({ nachtrag: { ...n, nr: "N-001" }, heute: "2026-12-12" }).kopf).toMatchObject({ datum: "2026-11-12", datumVorlaeufig: false });
   });
-  it("un antragDatum sur un brouillon (retour en Prüfung) ne fige rien : seul eingereicht et après figent", () => {
-    expect(ntAntragDatum({ status: "pruefung", antragDatum: "2026-11-01" }, "2026-11-12")).toEqual({ datum: "2026-11-12", vorlaeufig: true });
+  it("le circuit ne fige rien : eingereicht SANS antragDatum reste provisoire ; un antragDatum vide aussi", () => {
+    expect(ntAntragDatum({ status: "eingereicht" }, "2026-11-12")).toEqual({ datum: "2026-11-12", vorlaeufig: true });
+    expect(ntAntragDatum({ status: "erfasst", antragDatum: "  " }, "2026-11-12")).toEqual({ datum: "2026-11-12", vorlaeufig: true });
   });
-  it("ancien Nachtrag : la date vient du PREMIER passage à eingereicht du verlauf, au jour de Berlin ; sinon eingereichtTs", () => {
-    const n = { verlauf: [{ nach: "pruefung", ts: "2026-10-01T08:00:00Z" },
-      { nach: "eingereicht", ts: "2026-10-04T23:30:00Z" },   // 00:30 à Berlin le 05.10
-      { nach: "pruefung", ts: "2026-10-06T08:00:00Z" }, { nach: "eingereicht", ts: "2026-10-09T08:00:00Z" }] };
-    expect(antragDatumAusVerlauf(n)).toBe("2026-10-05");
-    expect(antragDatumAusVerlauf({ eingereichtTs: "2026-09-30T10:00:00Z" })).toBe("2026-09-30");
-    expect(antragDatumAusVerlauf({ status: "erfasst" })).toBeNull();
+  it("en-tête : le jour fourni tant qu'aucun PDF n'est sorti ; un horodatage se réduit au jour", () => {
+    expect(bau({ nachtrag: { nr: "N-002", status: "eingereicht" }, heute: "2026-11-20" }).kopf).toMatchObject({ datum: "2026-11-20", datumVorlaeufig: true });
+    expect(ntAntragDatum({ antragDatum: "2026-11-12T09:00:00Z" }, "2026-11-20").datum).toBe("2026-11-12");
+    expect(ntAntragDatum({}, "2026-11-20T23:59:00").datum).toBe("2026-11-20");
   });
 });
 

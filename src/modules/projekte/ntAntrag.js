@@ -1,6 +1,6 @@
 // ============================================================
 //  T51 · W5 — LE NT-ANTRAG, fonction PURE (M1.ba-01, 12.11.2026).
-//  Plan : docs/T51-W5-PLAN.md (branche m1/t51-nachtrag-1112), décisions M1 10:04Z (§8).
+//  Plan : docs/T51-W5-PLAN.md (branche m1/t51-nachtrag-1112), décisions M1 10:04Z (§8) ; E11 du propriétaire (M1 10:58Z) : date figée au 1er PDF.
 //  Source : docs/NACHTRAG-TRACKER-SPEC.md §5 (formulaire) et §9.8 (formules), feuille « NT-Antrag ».
 //
 //  Ce module NE LIT RIEN et N'ÉCRIT RIEN : ni stockage, ni horloge (`heute` est fourni).
@@ -12,7 +12,6 @@
 //  Il est éteint avec le Tracker : rien ne l'appelle sous read_from["projekte:nachtrag_tracker"] ≠ "an".
 // ============================================================
 import { zahlAusDe } from "../../lib/format.js";
-import { berlinDatum } from "../../lib/dates.js";
 
 /** L'interrupteur de tout T51 (le même que TRACKER_SCHALTER de pj/tracker.js, W2) : "an" → le NT-Antrag ; absent → l'app d'avant. */
 export const NT_ANTRAG_SCHALTER = "projekte:nachtrag_tracker";
@@ -22,8 +21,6 @@ export const NT_ANTRAG_HINWEIS = "Vorschlag = größerer Wert aus Schwellen-Vors
 /** Décision M1 10:04Z (§8-1) : une Menge saisie à 0 REFUSE la position. */
 export const NT_ANTRAG_NULL_TEXT = "Menge 0 – kein Nachtrag";
 export const NT_ANTRAG_EINGABE_FEHLER = "Menge NT: Zahl ≥ 0 eingeben";
-/** Statuts du Nachtrag après lesquels la date du Antrag est figée (le passage à eingereicht, §8-3). */
-export const NT_ANTRAG_DATUM_FEST = Object.freeze(["eingereicht", "genehmigt", "abgelehnt", "abgerechnet"]);
 
 // arrondi commercial au centime (0,005 → 0,01), sans l'erreur binaire : 270,465 × 100 = 27046,4999… en flottant
 const R2 = (x) => { const n = Number(x) || 0; const a = Math.round(Number(`${Math.abs(n)}e2`)) / 100; return n < 0 ? -a : a; };
@@ -42,11 +39,10 @@ export function ntEingabe(roh) {
   return { wert: R3(z), fehler: null };
 }
 
-/** La date du Antrag : figée (antragDatum) dès eingereicht ; sinon le jour fourni, provisoire (le TODAY() du brouillon). */
+/** La date du Antrag (E11, décision du propriétaire) : figée dès le premier PDF généré (antragDatum) ; sinon le jour fourni, provisoire. */
 export function ntAntragDatum(nachtrag, heute) {
   const n = nachtrag || {};
-  const fest = clean(n.antragDatum) && NT_ANTRAG_DATUM_FEST.includes(n.status);
-  return fest ? { datum: clean(n.antragDatum).slice(0, 10), vorlaeufig: false }
+  return clean(n.antragDatum) ? { datum: clean(n.antragDatum).slice(0, 10), vorlaeufig: false }
     : { datum: clean(heute).slice(0, 10), vorlaeufig: true };
 }
 
@@ -98,7 +94,7 @@ export function ntAntrag({ projekt = {}, los = {}, stand = {}, tracker = {}, ein
       zeitraum: { von: clean(zr.von), bis: clean(zr.bis) },                         // C12 : le Zeitraum DU LOS
       nachtragNr: clean(nachtrag && nachtrag.nr) || null,
       nrKunde: clean(nrKunde) || clean(nachtrag && nachtrag.nrKunde) || null,       // E10
-      datum: d.datum, datumVorlaeufig: d.vorlaeufig,                                  // E11, §8-3
+      datum: d.datum, datumVorlaeufig: d.vorlaeufig,                                  // E11 (propriétaire) : figée au 1er PDF
     },
     budget: { bisher, rest: R2(num(b.rest)), restAnteil: b.restAnteil != null ? +b.restAnteil : null,
       status: clean(b.status), neu: R2(bisher + netto) },                            // M8–M12
@@ -114,16 +110,4 @@ export function ntAntrag({ projekt = {}, los = {}, stand = {}, tracker = {}, ein
 export function ntAntragPositionen(antrag) {
   return ((antrag && antrag.zeilen) || []).filter((z) => z.beantragt && !z.fehler)
     .map((z) => ({ nr: z.nr, kurztext: z.kurztext, einheit: z.einheit, preis: z.preis, menge: z.antrag }));
-}
-
-/** La date figée d'un ancien Nachtrag eingereicht : son PREMIER passage à eingereicht dans le verlauf, sinon eingereichtTs. */
-export function antragDatumAusVerlauf(nachtrag) {
-  const n = nachtrag || {};
-  const v = (Array.isArray(n.verlauf) ? n.verlauf : []).find((e) => e && e.nach === "eingereicht" && clean(e.ts));
-  const ts = clean((v && v.ts) || n.eingereichtTs || "");
-  if (!ts) return null;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(ts)) return ts;
-  // l'horodatage est en UTC : le JOUR est celui de Berlin (un envoi à 00:30 heure allemande reste ce jour-là)
-  const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(berlinDatum(ts) || "");
-  return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
 }

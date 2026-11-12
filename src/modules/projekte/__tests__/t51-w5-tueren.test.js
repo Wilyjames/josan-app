@@ -1,14 +1,14 @@
 // ============================================================
 //  T51 · W5 — banc des PORTES du NT-Antrag (M1.ba-01, 12.11.2026).
-//  Plan : docs/T51-W5-PLAN.md §4, §5 ; décisions M1 10:04Z (§8-3).
+//  Plan : docs/T51-W5-PLAN.md §4, §5 ; E11 du propriétaire (M1 10:58Z) remplace §8-3.
 //  nachtragErfassen (nrKunde, clientRequestId), nachtragAendern (nrKunde),
-//  nachtragStatus (antragDatum figé au premier eingereicht, sous l'interrupteur),
-//  antragDatumFestschreiben (date du verlauf, une fois, sous la porte `nachtrag`).
+//  nachtragStatus (ne fige AUCUNE date : E11 du propriétaire),
+//  antragDatumFestschreiben (le 1er PDF fige la date, une fois, sous l'interrupteur et la porte `nachtrag`).
 //  Rouge sans W5 : nrKunde, clientRequestId, antragDatum et la porte neuve n'existent pas.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
+import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { NACHTRAG_KEY } from "../logic.js";
@@ -68,17 +68,15 @@ describe("T51 W5 · nachtragAendern — nrKunde se modifie comme les autres cham
   });
 });
 
-describe("T51 W5 · nachtragStatus — antragDatum figé au PREMIER eingereicht (§8-3)", () => {
-  it("AN : eingereicht le 12.11 (jour de Berlin) → antragDatum 2026-11-12 ; retour en Prüfung puis nouvel envoi le 20.11 → toujours le 12.11", async () => {
+describe("T51 W5 · le circuit ne fige AUCUNE date (E11 : c'est le PDF qui fige)", () => {
+  it("AN : eingereicht puis retour en Prüfung puis nouvel envoi → aucun antragDatum", async () => {
     AN();
     const a = await erfassen();
-    tag("2026-11-11T23:30:00Z");   // 00:30 à Berlin, le 12.11
     const n = await einreichen(a.id);
-    expect(n.antragDatum).toBe("2026-11-12");
-    tag("2026-11-20T10:00:00Z");
+    expect("antragDatum" in n).toBe(false);
     await repo.nachtragStatus(a.id, "pruefung", GF, "Rückfrage");
     const m = await repo.nachtragStatus(a.id, "eingereicht", GF);
-    expect(m.antragDatum).toBe("2026-11-12");
+    expect("antragDatum" in m).toBe(false);
   });
   it("AUS : le circuit d'aujourd'hui, aucun antragDatum n'est écrit", async () => {
     const a = await erfassen();
@@ -89,41 +87,43 @@ describe("T51 W5 · nachtragStatus — antragDatum figé au PREMIER eingereicht 
   });
 });
 
-describe("T51 W5 · antragDatumFestschreiben — l'ancien Nachtrag prend la date de SON historique", () => {
-  const altNachtrag = async () => {
+describe("T51 W5 · antragDatumFestschreiben — le PREMIER PDF fige la date (E11)", () => {
+  it("AN : premier PDF le 12.11 (jour de Berlin, 00:30) → 2026-11-12 ; second PDF le 20.11 → toujours le 12.11, rien ne s'écrit", async () => {
+    AN();
     const a = await erfassen();
-    tag("2026-10-04T23:30:00Z"); await einreichen(a.id);   // envoyé AVANT W5 (AUS) : pas de date figée
-    vi.useRealTimers();
-    return a;
-  };
-  it("AN : la date vient du verlauf (jour de Berlin), jamais du jour présent ; une seule fois", async () => {
-    const a = await altNachtrag();
-    AN(); tag("2026-11-12T09:00:00Z");
-    const n = await repo.antragDatumFestschreiben(a.id, GF);
-    expect(n.antragDatum).toBe("2026-10-05");
+    tag("2026-11-11T23:30:00Z");
+    const n = await repo.antragDatumFestschreiben(a.id, undefined, GF);
+    expect(n.antragDatum).toBe("2026-11-12");
+    tag("2026-11-20T10:00:00Z");
     const vorher = JSON.stringify(await sGet(NACHTRAG_KEY, []));
-    const m = await repo.antragDatumFestschreiben(a.id, GF);
-    expect(m.antragDatum).toBe("2026-10-05");
-    expect(JSON.stringify(await sGet(NACHTRAG_KEY, []))).toBe(vorher);   // idempotent : rien ne s'écrit
+    const m = await repo.antragDatumFestschreiben(a.id, "2026-11-20", GF);
+    expect(m.antragDatum).toBe("2026-11-12");
+    expect(JSON.stringify(await sGet(NACHTRAG_KEY, []))).toBe(vorher);   // idempotent
   });
-  it("jamais eingereicht → pas de date (brouillon) ; AUS → rien ne s'écrit", async () => {
-    const b = await altNachtrag();   // AUS : envoyé, sans date
-    expect((await repo.antragDatumFestschreiben(b.id, GF)).antragDatum).toBeUndefined();
+  it("le jour fourni par l'appelant est pris tel quel ; un jour mal formé est refusé", async () => {
     AN();
-    const a = await erfassen({ betreff: "Entwurf" });
-    expect((await repo.antragDatumFestschreiben(a.id, GF)).antragDatum).toBeUndefined();
+    const a = await erfassen();
+    expect((await repo.antragDatumFestschreiben(a.id, "2026-11-13", GF)).antragDatum).toBe("2026-11-13");
+    const b = await erfassen({ betreff: "zweiter" });
+    await expect(repo.antragDatumFestschreiben(b.id, "13.11.2026", GF)).rejects.toThrow(/Datum/);
   });
-  it("sans eingereicht au verlauf : eingereichtTs ; inconnu → « Nachtrag nicht gefunden »", async () => {
+  it("AUS → rien ne s'écrit ; inconnu → « Nachtrag nicht gefunden »", async () => {
+    const a = await erfassen();
+    expect((await repo.antragDatumFestschreiben(a.id, "2026-11-12", GF)).antragDatum).toBeUndefined();
     AN();
-    await sSet(NACHTRAG_KEY, [{ id: "nt_alt", projektId: projekt.id, nr: "N-900", status: "genehmigt", eingereichtTs: "2026-09-30T10:00:00Z", verlauf: [] }]);
-    expect((await repo.antragDatumFestschreiben("nt_alt", GF)).antragDatum).toBe("2026-09-30");
-    await expect(repo.antragDatumFestschreiben("nt_fehlt", GF)).rejects.toThrow(/nicht gefunden/);
+    await expect(repo.antragDatumFestschreiben("nt_fehlt", "2026-11-12", GF)).rejects.toThrow(/nicht gefunden/);
+  });
+  it("un ancien Nachtrag déjà eingereicht prend la date de SON premier PDF, pas celle de son envoi", async () => {
+    const a = await erfassen();
+    tag("2026-10-04T10:00:00Z"); await einreichen(a.id); vi.useRealTimers();
+    AN(); tag("2026-11-12T09:00:00Z");
+    expect((await repo.antragDatumFestschreiben(a.id, undefined, GF)).antragDatum).toBe("2026-11-12");
   });
   it("la porte `nachtrag` juge : le Statistiker et le Lohn sont refusés", async () => {
-    const a = await altNachtrag(); AN();
+    const a = await erfassen(); AN();
     setVerlaufAkteur({ drole: "statistiker", name: "Stat (erfunden)" });
-    await expect(repo.antragDatumFestschreiben(a.id, "Stat (erfunden)")).rejects.toThrow(/Berechtigung|nicht schreiben/);
+    await expect(repo.antragDatumFestschreiben(a.id, "2026-11-12", "Stat (erfunden)")).rejects.toThrow(/Berechtigung|nicht schreiben/);
     setVerlaufAkteur({ drole: "lohn", name: "Lohn (erfunden)" });
-    await expect(repo.antragDatumFestschreiben(a.id, "Lohn (erfunden)")).rejects.toThrow();
+    await expect(repo.antragDatumFestschreiben(a.id, "2026-11-12", "Lohn (erfunden)")).rejects.toThrow();
   });
 });
