@@ -108,7 +108,10 @@ function messen(klassen) {
     }
   }
   const faden = document.querySelector(".nav-faden");
-  return { teile: out, fadenHoehe: faden ? +faden.getBoundingClientRect().height.toFixed(1) : 0 };
+  return { teile: out, fadenHoehe: faden ? +faden.getBoundingClientRect().height.toFixed(1) : 0,
+    // marqueur posé par navFadenCibles.css : s'il manque, la feuille n'est pas là
+    // et un VERT serait un vert à vide.
+    marqueur: faden ? getComputedStyle(faden).getPropertyValue("--w8-navfaden").trim() : "" };
 }
 
 describe("W8-navfaden — le fil d'Ariane offre une vraie cible", () => {
@@ -124,14 +127,19 @@ describe("W8-navfaden — le fil d'Ariane offre une vraie cible", () => {
           await page.waitForTimeout(500);
           const m = await page.evaluate(messen, KLASSEN);
           // GARDE DE VÉRITÉ (2/2) — a-t-on vraiment mesuré quelque chose ? `zuKlein` reste vide
-          // aussi bien quand tout est conforme que quand RIEN n'a été trouvé. On exige donc au
-          // moins une mesure par classe et par largeur : sans ça, un sélecteur qui ne répond plus
-          // (classe renommée, écran changé) rendrait un VERT au lieu d'un ROUGE.
+          // aussi bien quand tout est conforme que quand RIEN n'a été trouvé.
+          // Le marqueur est revérifié À CHAQUE LARGEUR : apport de la version de gf, et il est
+          // meilleur que mon contrôle unique à l'ouverture, qui ne verrait pas une feuille perdue
+          // après un re-rendu. Les deux sont gardés : celui de `seite()` échoue plus tôt et plus clair.
+          expect(m.marqueur, `${regime}/${theme}/${breite}px · navFadenCibles.css absente de .nav-faden`).toBe("1");
+          expect(m.teile.length, `${regime}/${theme}/${breite}px · aucune cible mesurée`).toBeGreaterThan(0);
           const vues = new Set(m.teile.map((t) => t.k));
           const nonMesurees = TOUJOURS.filter((k) => !vues.has(k));
           expect(nonMesurees, `${regime}/${theme}/${breite}px · classes non mesurées — un VERT ici serait vide`).toEqual([]);
-          // le morceau de fil OU son repli au téléphone, jamais ni l'un ni l'autre, jamais les deux :
-          // c'est l'invariant du repli. Deux commandes de fil en même temps serait un défaut aussi.
+          // gf écrivait « si largeur >= 768, exiger .nav-faden-teil », ce qui laissait le téléphone
+          // SANS aucune cible de fil surveillée. Mesuré : sous 768 la commande existe toujours, c'est
+          // `.nav-faden-zurueck` (150×44). On exige donc EXACTEMENT UNE des deux, à toutes les
+          // largeurs : ni zéro (vert vide), ni deux (double commande de fil, qui serait un défaut).
           const replis = REPLI.filter((k) => vues.has(k));
           expect(replis.length, `${regime}/${theme}/${breite}px · commande du fil mesurée : ${replis.join("+") || "AUCUNE"} — il en faut exactement une`).toBe(1);
           for (const t of m.teile) {
