@@ -25,6 +25,23 @@ export function lnOrdreReiterAn() {
   try { return schalterAn(LN_ORDRE_REITER_SCHALTER) === true; } catch { return false; }
 }
 
+// ------------------------------------------------------------
+//  WAGON W1 — UNE SEULE TÊTE. `read_from["ln:ordre_kopf"] = "an"`, AUS par
+//  défaut. À AN : les quatre tuiles de chiffres (Ohne LN · Ohne RE · Zu prüfen ·
+//  Tage komplett) et le bandeau rouge « Schichten OHNE LN » quittent l'écran ;
+//  ils doublaient la tête (LnKopf), qui reprend « ohne RE », le seul chiffre
+//  qu'elle ne disait pas. Le bandeau « autres semaines » reste (info unique).
+//  Runbook : docs/schalter/ln-ordre-kopf.md.
+// ------------------------------------------------------------
+export const LN_ORDRE_KOPF_SCHALTER = "ln:ordre_kopf";
+let KOPF_ERZWUNGEN;
+/** Banc seulement : true/false force, null rend la main à la carte read_from. */
+export function lnOrdreKopfSetzen(an) { KOPF_ERZWUNGEN = an == null ? undefined : !!an; }
+export function lnOrdreKopfAn() {
+  if (KOPF_ERZWUNGEN !== undefined) return KOPF_ERZWUNGEN;
+  try { return schalterAn(LN_ORDRE_KOPF_SCHALTER) === true; } catch { return false; }
+}
+
 /** Les quatre groupes. Même forme que LN_BEREICHE (LnBereiche.jsx les lit tels quels). */
 export const LN_ORDRE_GRUPPEN = Object.freeze([
   { id: "zutun", icon: "inbox", ic: "📥", titel: "Zu tun",
