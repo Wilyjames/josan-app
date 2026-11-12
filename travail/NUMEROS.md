@@ -55,3 +55,5 @@
 | 20261112418610 | M1.ba-02 | ln-02 : la GF juge les LN, interrupteur AUS chantier:ln_gf_pruefen (décision propriétaire 13:48Z), relecture A.mig |
 | 20261112418620 | M1.ba-04 | pd-05 : garde serveur, pas de suppression d un projet avec avenants sans schreiben.nachtrag, interrupteur AUS projekte:loeschen-nur-mit-nachtrag, relecture A.mig |
 | 20261112418630 | M1.ba-15 | G20 : l Ergänzung du MA s ajoute au dossier ouvert (insert seul), interrupteur AUS (décision propriétaire 14:10Z), relecture A.mig — si nécessaire |
+| 20261112431240 | M2.fautes-serveur | cloche Kraftstoff-Geld bureau (glocke:kraftstoff_geld_buero, AUS) — numéro définitif A.mig 14:31Z, OUI aaa1c83c |
+| 20261112401810 | M2.t-serveur | T18 voie C : rôle sicherung_robot — numéro définitif A.mig 14:31Z, OUI 33d42fe4, après 401800 v3 |
