@@ -285,7 +285,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   if (r35Hinweis && online && !offen && !fremd.length) return r35Hinweis;   // r35 : « Quelle fehlt » et la saisie refusée passent avant le silence
   if (online && !offen && !fremd.length) return null;
   // ============================================================
-  //  16.10 puis 22.10.2026 · ORDRE DE WILFRID — « je ne veux plus voir ces
+  //  16.10 puis 22.10.2026 · ORDRE DE PROPRIETAIRE — « je ne veux plus voir ces
   //  bandes jaunes. tout doit se faire automatiquement, sans qu'on ne clique
   //  sur ok ». EN LIGNE, le bandeau ne se lève PLUS JAMAIS : plus rien n'y
   //  attend un geste. La collision se fusionne et repart seule, le refus de

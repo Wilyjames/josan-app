@@ -21,7 +21,7 @@
 //
 // Couleurs : uniquement les jetons sémantiques de la maison (clair et sombre suivent
 // seuls) ; aucune couleur en dur, aucun dégradé, aucun !important.
-// Tailles : les px EXACTS des planches 12-17 (Wilfrid, 05.11, « px exacts partout ») ; le jeton reste là où
+// Tailles : les px EXACTS des planches 12-17 (Proprietaire, 05.11, « px exacts partout ») ; le jeton reste là où
 // la planche n a pas d équivalent (.kv.long, chiffre long propre à l app). Au téléphone, le chiffre des tuiles
 // prend la taille des planches 75-83 (.m-kpi b, 22 px).
 

@@ -111,7 +111,7 @@ export function r3Entscheiden(fakten) {
   for (const f of fakten || []) {
     const id = f.id;
     if (String(id).startsWith("?")) { out.push({ id, art: "beiseite", grund: `chemin illisible au journal (${String(id).slice(1)})` }); continue; }
-    if (!f.aktuellDa) { out.push({ id, art: "beiseite", grund: "la fiche n'est plus dans state:dokumente : rien ne se repose sans recréer (décision de Wilfrid)" }); continue; }
+    if (!f.aktuellDa) { out.push({ id, art: "beiseite", grund: "la fiche n'est plus dans state:dokumente : rien ne se repose sans recréer (décision de Proprietaire)" }); continue; }
     let grund = null;
     for (const e of f.eintraege || []) {
       if (e.vor !== "ok") { grund = `${e.pfad} : ${e.vor === "coupee" ? "valeur coupée au journal (« … », plus de 20 000 signes)" : "valeur nulle au journal (absente de ce côté) : rien à remettre sans supprimer"}`; break; }

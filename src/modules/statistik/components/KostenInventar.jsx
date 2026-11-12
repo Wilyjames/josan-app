@@ -20,7 +20,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { darfSchreiben } from "../../../lib/roles.js";
-// 04.09.2026 (règle 1 de Wilfrid, 13 h 30 · audit A1-9 / A1-10) — la boîte de
+// 04.09.2026 (règle 1 de Proprietaire, 13 h 30 · audit A1-9 / A1-10) — la boîte de
 // la maison, jamais la fenêtre système : ce panneau déplace des milliers
 // d'euros d'un `onChange`, et ne demandait rien à personne.
 import { frage } from "../../../lib/frage.js";
@@ -32,7 +32,7 @@ import {
   periodenKey, periodenTitel,
 } from "../logic.js";
 
-// 06.09.2026 (ordre de Wilfrid, 03 h 35) — AUCUNE CLEF BRUTE À L'ÉCRAN. Le
+// 06.09.2026 (ordre de Proprietaire, 03 h 35) — AUCUNE CLEF BRUTE À L'ÉCRAN. Le
 // repli `|| k` rendait « psa_kleidung » tel quel. Le n°76 interdit ce trou aux
 // catégories CHOISISSABLES ; une position ancienne, elle, n'est choisie par
 // personne et arrive quand même par le magasin. À défaut de libellé on rend un
@@ -60,7 +60,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
   // contre la doctrine que la porte cite elle-même trois lignes plus haut.
   // Les deux champs voyagent maintenant avec le geste, plus le mois affiché,
   // qui laisse le verrou du Monatsabschluss refuser.
-  /* 04.09.2026, règle 1 de Wilfrid (13 h 30) · audit A1-9 — LE SEUL `<select>`
+  /* 04.09.2026, règle 1 de Proprietaire (13 h 30) · audit A1-9 — LE SEUL `<select>`
      DE L'APP QUI DÉPLACE DE L'ARGENT AU `onChange`, et il ne demandait rien.
      Un doigt qui glisse sur la liste rebasculait toute une catégorie de coûts
      d'une règle à l'autre : toutes les Baustellen du mois changeaient de

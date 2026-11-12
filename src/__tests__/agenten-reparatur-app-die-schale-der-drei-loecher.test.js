@@ -280,7 +280,7 @@ describe("② R06 · A12 — la session vivante perd le menu ET les domaines d'�
 describe("③ R16 · A14 — zéro écriture au repos sur `state:dispoprofiles`", () => {
   const MICH = "wilfried_r@yahoo.fr";
   const ANNUAIRE = {
-    [MICH]: { email: MICH, drole: "master", name: "Wilfrid", tel: "", geburtstag: "" },
+    [MICH]: { email: MICH, drole: "master", name: "Proprietaire", tel: "", geburtstag: "" },
   };
   beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; });
 
@@ -323,7 +323,7 @@ describe("③ R16 · A14 — zéro écriture au repos sur `state:dispoprofiles`"
     for (let i = 0; i < 100; i++) await sitzung("master");
     expect(schreibt, "zéro ré-écriture au repos (n°307 · A14)").toBe(0);
     // Le contenu est intact, au nom près.
-    expect((await sGet("state:dispoprofiles", {}))[MICH].name).toBe("Wilfrid");
+    expect((await sGet("state:dispoprofiles", {}))[MICH].name).toBe("Proprietaire");
     // Un VRAI geste, lui, passe : « Mein Konto → Speichern » avec un tél.
     const p = await sGet("state:dispoprofiles", {});
     await setDispoProfiles({ ...p, [MICH]: { ...p[MICH], tel: "0176" } });

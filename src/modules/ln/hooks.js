@@ -10,7 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js"; import { lnAusgabeRueckgabe } from "./ausgabeRueckgabe.js";
 import { prepFile, saveFile } from "../../lib/files.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
 import { uid, clean, euro } from "../../lib/format.js";
-// 04.09.2026 — RÈGLE (1) DE WILFRID : les deux portes partagées de ce fichier
+// 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : les deux portes partagées de ce fichier
 // (`tankbelegAufheben`, `rechnungAufheben`) sont exposées par cinq écrans sans
 // une seule question. La garde vit ici : § E point 1 de l'audit du 04.09.
 import { frage } from "../../lib/frage.js";
@@ -741,7 +741,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // cliquait donc « 📨 LN anfordern » et rien ne se passait, sans un mot :
       // trois tours de suite, ni toast, ni libelle change, ni trace. Le refus
       // reste le MEME ; il est dit, avec le texte de la porte.
-      // Le meme jour, decision de Wilfrid (« droit etroit ») : la porte juge
+      // Le meme jour, decision de Proprietaire (« droit etroit ») : la porte juge
       // desormais `ln_anforderung` (`ln` plus le Teamleiter, carte `je` de
       // anfrageRepository.js). Le `catch` reste : un profil hors du domaine,
       // ou retire au tableau des Schreibrechte, lit toujours le motif.
@@ -1002,7 +1002,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       toast && toast(tt("Tankbeleg-Zuordnung aufgehoben"));
     };
     // ============================================================
-    //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA PORTE
+    //  24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : LA PORTE
     //  MORTE DU VORSCHLAG AUTOMATIQUE.
     //
     //  `tankbelegZuordnungFreigeben`/`tankbelegZuordnungVerwerfen` existent

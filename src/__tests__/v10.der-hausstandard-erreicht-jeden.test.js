@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · LE STANDARD DE LA MAISON ATTEINT VRAIMENT TOUT LE MONDE.
 //
-//  13.09.2026, question de Wilfrid : « où est-ce que l'admin gère et fixe la
+//  13.09.2026, question de Proprietaire : « où est-ce que l'admin gère et fixe la
 //  police et la taille d'écriture standard pour tout le monde ? les autres
 //  utilisateurs peuvent-ils changer la taille et la police localement ? ils
 //  doivent pouvoir le faire uniquement localement… seul le master peut
@@ -109,7 +109,7 @@ describe("③ les trois étages gardent leur ordre", () => {
     // 13.09.2026 : le profil le plus nombreux de la maison en était privé — non
     // par une garde, mais par une absence. Les deux contrôles ne vivaient que
     // dans la barre latérale de la coquille Disposition, qu'il n'a pas.
-    // 24.09.2026, ordre de Wilfrid : « la barre d'en haut doit être enlevée,
+    // 24.09.2026, ordre de Proprietaire : « la barre d'en haut doit être enlevée,
     // et tous ces Einstellungen doivent aller dans le profil ». Les contrôles
     // ont DÉMÉNAGÉ, le droit n'a pas bougé : ce banc suit les contrôles là où
     // ils vivent, et il vérifie en plus qu'ils ont bien QUITTÉ l'en-tête —

@@ -109,7 +109,7 @@ describe("S35 — changer le régime documentaire est une DÉCISION, pas un clic
 
   it("elle porte le DANGER quand elle va vers le régime strict — et lui seul", () => {
     // `auch_fehlend` bloque immédiatement tous les hommes à dossier incomplet.
-    // C'est ce que Wilfrid a maintenu le 05.09 (décision 13) : le régime reste,
+    // C'est ce que Proprietaire a maintenu le 05.09 (décision 13) : le régime reste,
     // donc l'écran doit dire ce qu'il coûte.
     expect(bloc()).toContain('gefahr:r==="auch_fehlend"');
   });

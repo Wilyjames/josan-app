@@ -1,5 +1,5 @@
 // ============================================================
-//  06.11.2026 · ORDRE DE WILFRID (hotfix prod, PRIORITÉ 1) — LE BANC.
+//  06.11.2026 · ORDRE DE PROPRIETAIRE (hotfix prod, PRIORITÉ 1) — LE BANC.
 //
 //  « Quand on envoie les Schichten par Excel, les Mitarbeiter les voient déjà
 //  dans leur app, et peuvent même bestätigen des Schichten DU PASSÉ. Ça ne
@@ -13,7 +13,7 @@
 //  Remplace : 98aaa386f (24.10, « semaine commencée → visible ») et
 //  60e28611c (24.10, « il navigue, mais il ne confirme pas encore »).
 //
-//  Décision de Wilfrid du 06.11 sur le passé (variante b) : une semaine
+//  Décision de Proprietaire du 06.11 sur le passé (variante b) : une semaine
 //  ENTIÈREMENT PASSÉE jamais envoyée reste visible en lecture seule, jamais
 //  bestätigbar ; la règle stricte vaut à partir de la semaine en cours.
 //  D (06.11) : UN bouton « Wochenplan bestätigen » ; après un update, il ne
@@ -123,7 +123,7 @@ describe("A · aucune Schicht visible pour le Mitarbeiter sans state:wa — tout
     expect(annaZellen(weltFuerMa(welt(importiert), ANNA, {}, HEUTE).weeks[0]).slice(0, 3)).toEqual([{}, {}, {}]);
     expect(planSendenLage({ week: importiert, waState: {}, stammdaten: STAMM }).offen).toContain(ANNA);
   });
-  //  07.11.2026 (hotfix intérimaire, Wilfrid) : une Schicht d'une semaine envoyée ne disparaît plus ;
+  //  07.11.2026 (hotfix intérimaire, Proprietaire) : une Schicht d'une semaine envoyée ne disparaît plus ;
   //  datée après l'envoi, elle se VOIT mais n'est pas confirmable avant le renvoi. La copie envoyée
   //  (lot B « Plan senden ») rendra à nouveau invisible la seule modification.
   it("Schicht AJOUTÉE après l'envoi → visible mais NON confirmable jusqu'au renvoi ; le bouton la compte (veraltet)", () => {

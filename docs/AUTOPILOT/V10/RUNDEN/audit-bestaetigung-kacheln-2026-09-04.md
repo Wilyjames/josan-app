@@ -1,7 +1,7 @@
 # AUDIT — CONFIRMATION AVANT L'IRRÉVERSIBLE & TUILES QUI S'OUVRENT
 ## 04.09.2026 · branche v2-socle · lecture seule (aucune écriture dans src/)
 
-Les deux règles de Wilfrid du 04.09.2026, 13 h 30 :
+Les deux règles de Proprietaire du 04.09.2026, 13 h 30 :
 
 > **(1)** « Avant d'effacer quelque chose, on doit pouvoir demander à la personne
 > si elle est sûre ; avant un acte qui peut être très important, on doit demander
@@ -288,7 +288,7 @@ tuile-alerte. Ce n'est pas un chantier de conception, c'est un chantier de recop
 
 ---
 
-## F. CE QUI N'A PAS ÉTÉ COUVERT (à décider par Wilfrid)
+## F. CE QUI N'A PAS ÉTÉ COUVERT (à décider par Proprietaire)
 
 - **Le patron « motif Pflicht + clic direct » sur les décisions non destructrices**
   (Annehmen/Ablehnen d'une Kraftstoff-Anfrage, d'un Antrag Tausch/Vorschuss,

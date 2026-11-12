@@ -56,7 +56,7 @@ export function meineTodos(todos, { rolle, id } = {}) {
 // ============================================================
 //  29.09.2026 — MISSION D2 (F6) : « LE CALENDRIER LIT LA FRIST OPPOSABLE ».
 //
-//  CE QUI ÉTAIT MESURÉ. La décision 22 de Wilfrid (05.09, S64) a tranché
+//  CE QUI ÉTAIT MESURÉ. La décision 22 de Proprietaire (05.09, S64) a tranché
 //  qu'une Aufgabe porte DEUX dates — celle que le demandeur a écrite et
 //  celle que le porteur a proposée et que le demandeur a ACCEPTÉE — et que
 //  c'est la seconde qui est opposable « aux compteurs et au tri ». Elle l'est

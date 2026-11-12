@@ -81,7 +81,7 @@ export const refs = {
 //  Le jeton se lit donc À LA PREMIÈRE REQUÊTE, et d'où il se trouve :
 //  SUPABASE_ACCESS_TOKEN (ce que `supabase` lui-même lit), puis le fichier
 //  que `supabase login` dépose (~/.supabase/access-token), puis le pont
-//  PowerShell du Credential Manager — l'ordre normal du poste de Wilfrid
+//  PowerShell du Credential Manager — l'ordre normal du poste de Proprietaire
 //  reste le dernier recours parce qu'il est le plus cher, pas parce qu'il
 //  vaut moins.
 //

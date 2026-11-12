@@ -1,4 +1,4 @@
-// « Problem melden » par catégorie (carte INTERACTIONS EI-07 / FZ-05, Wilfrid D1 A).
+// « Problem melden » par catégorie (carte INTERACTIONS EI-07 / FZ-05, Proprietaire D1 A).
 // Aucun chemin d'écriture neuf : chaque catégorie mène au geste qui existe déjà
 // (fil Disposition « problem », Panne du véhicule et Problem du logement au
 // Profil, fil Materialwirtschaft, Abweichung à Heute). Composants de la palette

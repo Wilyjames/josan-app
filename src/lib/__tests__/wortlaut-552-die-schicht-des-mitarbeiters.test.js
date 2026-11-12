@@ -1,7 +1,7 @@
 // ============================================================
 //  21.10.2026 · WORTLAUT 552 — CE QUE LA SCHICHT DIT AU MITARBEITER.
 //
-//  Wilfrid, mot pour mot : « dans l info du schicht que le mitarbeiter
+//  Proprietaire, mot pour mot : « dans l info du schicht que le mitarbeiter
 //  recoit dans son app ..tu dois ajouter le materiel planifier pour le
 //  baustelle. ce n est que le Sakra , le SAS , et le Büp qui recoit tout les
 //  infos avec les ansprechpartner et tout les autres infos. mais tout les

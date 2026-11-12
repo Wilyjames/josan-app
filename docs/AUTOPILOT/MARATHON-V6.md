@@ -68,7 +68,7 @@ jamais lu par le modèle.
 claude auth status
 ```
 
-S'il répond déconnecté : `claude auth login` (compte wilfrid.nya@gmail.com).
+S'il répond déconnecté : `claude auth login` (compte proprietaire.nya@gmail.com).
 
 **Geste 3 — la tâche** (une invite UAC à accepter) :
 
@@ -189,7 +189,7 @@ démarrage du superviseur :
 }
 ```
 
-- `model` : le modèle des workers (décision Wilfrid 17.08 : `claude-fable-5` ;
+- `model` : le modèle des workers (décision Proprietaire 17.08 : `claude-fable-5` ;
   `opus` reste la valeur par défaut du script).
 - `effort` : `low`..`max` — vide = défaut du CLI.
 - `ultracode` : `true` met le worker en posture d'exhaustivité maximale —

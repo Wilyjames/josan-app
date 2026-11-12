@@ -4,7 +4,7 @@
 //  warten auf deine Antwort » / « offen » jusqu'au rechargement, en ligne
 //  comme hors ligne (vu au navigateur, banc local, MA 390 px). Le geste
 //  unitaire, lui, se voyait aussitôt (affichage optimiste R34 · B4).
-//  Ordre de Wilfrid (11.11) : « ce n'est pas possible de confirmer son
+//  Ordre de Proprietaire (11.11) : « ce n'est pas possible de confirmer son
 //  planning » est exactement le défaut à trouver.
 //
 //  Le banc appelle le VRAI hook : au moment où le magasin est appelé, la vue

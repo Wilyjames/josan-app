@@ -125,10 +125,10 @@ describe("n°307 UNIT — dispoEintragFaellig", () => {
   });
 
   it("la fiche n'efface RIEN de ce qui s'y trouvait : nom, téléphone, anniversaire", () => {
-    const annuaire = { [MICH]: { email: MICH, drole: "master", name: "Wilfrid Nya", tel: "0176", geburtstag: "1980-01-02" } };
+    const annuaire = { [MICH]: { email: MICH, drole: "master", name: "Proprietaire", tel: "0176", geburtstag: "1980-01-02" } };
     const e = dispoEintragFaellig({ email: MICH, drole: "chefin", dispoProfiles: annuaire, zuletzt: null });
     expect(e.schreiben).toBe(true);
-    expect(e.eintrag).toEqual({ email: MICH, drole: "chefin", name: "Wilfrid Nya", tel: "0176", geburtstag: "1980-01-02" });
+    expect(e.eintrag).toEqual({ email: MICH, drole: "chefin", name: "Proprietaire", tel: "0176", geburtstag: "1980-01-02" });
   });
 });
 

@@ -4,9 +4,9 @@ Dossier K-1333, clef `moteur|reset-de-production-septembre-donnees-de-test-effac
 Mesure du 03.09.2026 entre 01h20 et 02h10, sur la base de production `josan` (`uvtruhrykxkvjutbzkup`, eu-central-1).
 Lecture seule de bout en bout. **Rien n'a ete efface, rien n'a ete ecrit.**
 
-La decision de Wilfrid du 02.09, verbatim : « on va commencer l'exploitation de l'app en septembre.. tout ce qui est la comme donnee de test sera completement efface .. sauf les Stammdaten, les bases de donnees des Mitarbeiter ou tout ce qui etait entre avant le tout premier test ».
+La decision de Proprietaire du 02.09, verbatim : « on va commencer l'exploitation de l'app en septembre.. tout ce qui est la comme donnee de test sera completement efface .. sauf les Stammdaten, les bases de donnees des Mitarbeiter ou tout ce qui etait entre avant le tout premier test ».
 
-Ce document est la liste nommee qu'elle appelle. Il ne propose aucun geste : il donne a Wilfrid de quoi trancher.
+Ce document est la liste nommee qu'elle appelle. Il ne propose aucun geste : il donne a Proprietaire de quoi trancher.
 
 ---
 
@@ -107,11 +107,11 @@ La consequence est une regle, et c'est la recommandation principale de ce docume
 
 Le Werksreset existe (`src/lib/backup.js`, R26) et il fait bien son travail, mais son travail est autre : il efface le monde. Sa liste de remise a zero contient `state:eventlog_archiv` comme elle contient tout le reste, et la portee de la sortie d'usine est ecrite ainsi depuis le debut : ce qui se paramètre reste, ce qui se saisit part.
 
-Or ce que Wilfrid demande n'est ni l'un ni l'autre. Il demande de garder des **saisies** : les 67 Mitarbeiter sont des saisies, les 42 vehicules sont des saisies, les 24 articles d'inventaire sont des saisies. Le Werksreset les emporterait tous.
+Or ce que Proprietaire demande n'est ni l'un ni l'autre. Il demande de garder des **saisies** : les 67 Mitarbeiter sont des saisies, les 42 vehicules sont des saisies, les 24 articles d'inventaire sont des saisies. Le Werksreset les emporterait tous.
 
-Il faut donc un geste nouveau, qui n'existe pas aujourd'hui. Ce document ne l'ecrit pas : il en donne la matiere et la regle (paragraphe 4.3), et attend l'accord de Wilfrid sur la liste avant qu'une seule ligne en soit ecrite.
+Il faut donc un geste nouveau, qui n'existe pas aujourd'hui. Ce document ne l'ecrit pas : il en donne la matiere et la regle (paragraphe 4.3), et attend l'accord de Proprietaire sur la liste avant qu'une seule ligne en soit ecrite.
 
-## 6. CE QUI RESTE A TRANCHER PAR WILFRID
+## 6. CE QUI RESTE A TRANCHER PAR PROPRIETAIRE
 
 1. Lever la restriction Supabase. Rien d'autre ne peut avancer tant que la base refuse les lectures. C'est le paragraphe 1, et cela ne se delegue pas.
 2. La liste du paragraphe 4.1 est-elle complete et juste ? Ce sont les 67 noms, les 42 vehicules et les 24 articles qui comptent : il faut qu'il les regarde.

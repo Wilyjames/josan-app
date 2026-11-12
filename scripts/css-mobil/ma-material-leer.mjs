@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · MA-DESIGN-2c (Wilfrid en prod, via A 23:58Z) — Material, monde vide : « Noch bei mir (0) » n'est plus
+//  09.11.2026 · MA-DESIGN-2c (Proprietaire en prod, via A 23:58Z) — Material, monde vide : « Noch bei mir (0) » n'est plus
 //  une carte creuse. MA-2 (rien chez lui) : un état vide soigné (tuile or, phrase, geste), dans la carte, à ses marges
 //  (≥ 12), rien de coupé ; aucune liste vide. MA-13 (monde réel, du matériel chez lui) : la liste, sans état vide.
 //  390 et 1440, clair et sombre. App réelle du serveur de dev LOCAL — jamais staging ni prod.

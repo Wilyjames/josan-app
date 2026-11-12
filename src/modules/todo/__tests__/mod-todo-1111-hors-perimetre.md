@@ -34,9 +34,9 @@ Audit du 11.11.2026. Chaque ligne : fichier:ligne · obtenu → attendu · corre
 - Correction (l.12270, une pour une — même remède que `.kp .aktionen-unten{position:static}` l.13000) :
   `  position:static;background:var(--grund);`
 
-## D1 — POUR WILFRID (droits, rien n'est retiré ici)
+## D1 — POUR PROPRIETAIRE (droits, rien n'est retiré ici)
 - Délégation du 10.11 relue : borner le panneau reviendrait à CACHER à un profil ce qu'il voit aujourd'hui — cela reste
-  chez Wilfrid. Choix le plus prudent appliqué : RIEN ne change (chaque profil voit et peut exactement ce qu'il voyait et
+  chez Proprietaire. Choix le plus prudent appliqué : RIEN ne change (chaque profil voit et peut exactement ce qu'il voyait et
   pouvait). Aucun interrupteur n'est livré : il n'y a pas de comportement neuf à basculer tant que la décision n'est pas prise.
 - `AufgabeSchirm` (vue « Meine Aufgaben », les quatorze profils Dispo) passe au panneau TOUTES les tâches du magasin :
   chaque profil y lit les tâches de toutes les Abteilungen (titre, description, Verlauf), et « Zuweisen » y est offert à
@@ -49,6 +49,6 @@ Audit du 11.11.2026. Chaque ligne : fichier:ligne · obtenu → attendu · corre
   verrou ; deux écrivains simultanés (deux onglets) : le dernier `sSet` gagne. Côté todo, « Übernehmen » d'une proposition
   et l'envoi des rappels sont désormais sérialisés (rev-todo 3) ; le vrai verrou appartient à la porte (même remède que H3 :
   une file par clé `KOORD_KEY`, comme `ERINNERUNG_SCHLOSS` dans todo/repository.js).
-- D1 inchangée : POUR WILFRID, rien n'est tranché.
-- D1 TRANCHÉE (ordre de Wilfrid, décision du coordinateur n° 21, 11.11 00:25Z) : NON — on ne cache rien à un profil ;
+- D1 inchangée : POUR PROPRIETAIRE, rien n'est tranché.
+- D1 TRANCHÉE (ordre de Proprietaire, décision du coordinateur n° 21, 11.11 00:25Z) : NON — on ne cache rien à un profil ;
   « Meine Aufgaben » et « Zuweisen » restent tels quels. Rien à coder.

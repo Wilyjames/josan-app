@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { begrenzen, ZOOM_MAX, zuschneiden } from "./bildZuschnitt.js";
 
-// 09.11 · Wilfrid : « le cropped est trop petit, il doit être plus large » — le carré suit l'écran (260 → jusqu'à 440 px)
+// 09.11 · Proprietaire : « le cropped est trop petit, il doit être plus large » — le carré suit l'écran (260 → jusqu'à 440 px)
 const groesse = () => (typeof window === "undefined" ? 320 : Math.round(Math.max(240, Math.min(440, window.innerWidth - 68, window.innerHeight - 300))));
 const S = {
   bg: { position: "fixed", inset: 0, zIndex: 10050, display: "grid", justifyItems: "center", padding: 16, overflowX: "hidden", overflowY: "auto", overscrollBehavior: "contain",   // audit 11.11 : couché, le voile défile (« Übernehmen » était sous l'écran)

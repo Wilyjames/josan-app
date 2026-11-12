@@ -1,5 +1,5 @@
 // ============================================================
-//  05.09.2026 — DÉCISION n°20 DE WILFRID (ENTSCHEIDUNGEN-26-2026-09-05.md,
+//  05.09.2026 — DÉCISION n°20 DE PROPRIETAIRE (ENTSCHEIDUNGEN-26-2026-09-05.md,
 //  ligne 20), **CONTRE LA RECOMMANDATION DE LA SESSION** :
 //
 //     « Ponctualité (S65) — PROPOSITION PUIS DÉCISION HUMAINE. ≠ reco —

@@ -240,7 +240,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   // Les quatre types standard sont semés une seule fois. Le marqueur persistant
   // empêche qu'un type renommé ou supprimé revienne au prochain F5.
   // 10.09.2026 : puis, une fois, les doublons du catalogue se fondent (décision
-  // de Wilfrid — voir repository.dokumentTypenDublettenZusammenfuehren).
+  // de Proprietaire — voir repository.dokumentTypenDublettenZusammenfuehren).
   useEffect(() => {
     if (!vw.standardTypenSicherstellen || !pflegeErlaubt(rolle)) return;   // EXT-03 (28.10.2026) : ranger est écrire — seulement pour qui tient `verwaltung` (oeffnenPflege.js)
     vw.standardTypenSicherstellen().then(montageMelden(toast, tt), () => {})   // H3 : l'abandon (lecture pas sûre) se dit, une fois (montageMeldung.js)
@@ -629,7 +629,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
                   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setMaId(ma.id); }
                 }}
                 title={tt("Unterlagenkasten öffnen")}>
-                {/* 04.09 (22 h 40), Wilfrid : « gesperrt n est pas bien ecrit » — le jeton collait au nom ; nom et jeton
+                {/* 04.09 (22 h 40), Proprietaire : « gesperrt n est pas bien ecrit » — le jeton collait au nom ; nom et jeton
                     vivent dans une rangee flex (.ma-dok-name), le jeton garde sa forme de chip. */}
                 <td className="b"><span className="ma-dok-name"><span>👤 {ma.name}</span>
                   {gesperrtJeMa.has(ma.id)
@@ -716,7 +716,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
   // TOUTES ses fonctions quand son Schein a expiré (n°75) : le retirer lève ce
   // blocage pour toute la maison, et la question ne demandait rien.
   const loeschen = async (t) => {
-    // 04.09.2026 (22 h 50), Wilfrid : « on me demande le Grund, puis "In den Papierkorb", puis on me dit
+    // 04.09.2026 (22 h 50), Proprietaire : « on me demande le Grund, puis "In den Papierkorb", puis on me dit
     // "erst entfernen" — je ne comprends pas ». Le refus du magasin (n°70 : un type encore porte par des
     // Dokumente ne part pas) arrivait APRES la question et son motif. Il se dit AVANT, en clair, avec le
     // nombre et le chemin — et aucun motif n'est demande pour rien.
@@ -2406,7 +2406,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
             </tbody>
             {/* Le pied porte le total — modèle `st-sum` du Statistiker : la
                 colonne des montants s'additionne sous les yeux du lecteur.
-                06.09.2026 (ordre de Wilfrid, 03 h 35) — LE PIED S'ALIGNE
+                06.09.2026 (ordre de Proprietaire, 03 h 35) — LE PIED S'ALIGNE
                 COLONNE PAR COLONNE. Le compte des lignes tombait dans la
                 cinquième cellule, c'est-à-dire sous « Datum » : un nombre
                 d'écritures annoncé sous une date. Il passe sous

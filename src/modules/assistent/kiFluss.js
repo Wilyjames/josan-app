@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 — L'IA DU JOSAN-ASSISTENT (choix de Wilfrid : « Cloudflare
+//  27.10.2026 — L'IA DU JOSAN-ASSISTENT (choix de Proprietaire : « Cloudflare
 //  Workers AI », « Répondre + proposer »), ET LES MANUELS ENFIN BRANCHÉS.
 //
 //  Quand le moteur local ne comprend pas une phrase :

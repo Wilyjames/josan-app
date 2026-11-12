@@ -1,5 +1,5 @@
 // ============================================================
-//  16.10.2026 · ORDRE DE WILFRID — « quand un même matériel est dans un même
+//  16.10.2026 · ORDRE DE PROPRIETAIRE — « quand un même matériel est dans un même
 //  chantier sur une semaine, le Materialmanager ne doit pas hochzählen :
 //  10 Sh2 Scheibe à Frankfurt de lundi à vendredi, c'est 10, pas 50 —
 //  ce sont les mêmes 10 qui restent au chantier bis vendredi ».
@@ -16,7 +16,7 @@ const ART = { id: "std-sh2-scheibe", name: "SH2 Scheibe", kategorie: "signalmitt
 const TAGE = [{ uhrzeit: "07-15" }, { uhrzeit: "07-15" }, { uhrzeit: "07-15" }, { uhrzeit: "07-15" }, { uhrzeit: "07-15" }];
 const woche = (mat) => [{ monday: "2026-10-19", tag: "19.10-25.10.26", blocks: [{ titles: ["Frankfurt"], days: TAGE, mat }] }];
 
-describe("le radar du matériel PLIE la semaine, il n'additionne pas (ordre de Wilfrid, 16.10.2026)", () => {
+describe("le radar du matériel PLIE la semaine, il n'additionne pas (ordre de Proprietaire, 16.10.2026)", () => {
   it("① le même matériel cinq jours sur le même chantier demande UN séjour : 10, pas 50", () => {
     const mat = [0, 1, 2, 3, 4].map((tag) => ({ tag, artikelId: ART.id, name: ART.name, menge: 10 }));
     const v = materialVorschlaege([ART], [], woche(mat), { now: new Date("2026-10-18") })

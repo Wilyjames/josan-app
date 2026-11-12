@@ -112,7 +112,7 @@ Le rapport imprime aussi, pour un homme dont aucun Grundlohn ne tient les bornes
 
 ## 7 bis. Les compléments de stock du LAUF 3
 
-Décision de Wilfrid du 08.10 : rien de nouveau n'entre sur le staging, seuls les compléments des mises à jour. `docs/AUTOPILOT/VT2609/WELT-LAUF3-ERGAENZUNG.json` porte ces compléments, et **lui seul** ; il se verse par `node scripts/v10/balayage/semis-staging.mjs --welt docs/AUTOPILOT/VT2609/WELT-LAUF3-ERGAENZUNG.json` puis `--anwenden`, et il n'a pas été appliqué. Quatre clefs, dix kilo-octets de fichier dont six de valeur écrite, aucun fichier joint :
+Décision de Proprietaire du 08.10 : rien de nouveau n'entre sur le staging, seuls les compléments des mises à jour. `docs/AUTOPILOT/VT2609/WELT-LAUF3-ERGAENZUNG.json` porte ces compléments, et **lui seul** ; il se verse par `node scripts/v10/balayage/semis-staging.mjs --welt docs/AUTOPILOT/VT2609/WELT-LAUF3-ERGAENZUNG.json` puis `--anwenden`, et il n'a pas été appliqué. Quatre clefs, dix kilo-octets de fichier dont six de valeur écrite, aucun fichier joint :
 
 | Clef | Ce qui s'ajoute |
 |---|---|

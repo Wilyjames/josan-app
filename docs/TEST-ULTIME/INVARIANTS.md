@@ -166,10 +166,10 @@ mouvement de stock dans le chemin `stornoAufgehoben → zurueckziehen`.
 | MONEY | **n°236 — TENU pendant tout le correctif (18.08)** | la règle neuve retient un GESTE (le mois ne se déclare plus prêt, la ligne nomme qui attend), elle ne déplace pas un euro. Mesuré aux trois états du différentiel A→B→A' sur le chunk `index-FnGe9bZ7.js` : `T4-MA-STORNO 4:00 · 88,00 € · Auszahlung 88,00 €` et `Summe 3 · 19:00 · 88,00 €` **identiques**, témoins `T14-MA-B 0,00 €` et `T14-MA-C 0,00 €` immobiles. Décision explicite : un cas de Klärung porte un Mitarbeiter et un mois, **pas un montant** — en déduire un aurait été inventer une règle |
 | STATUS | **n°236 — VIOLÉ, corrigé, RE-MESURÉ (TEST 51)** | le même point de paie était « en discussion » sur l'onglet Klärung et « payable et clôturable » sur l'écran du mois, sans transition tracée entre les deux : deux états contradictoires du même objet, cohabitant en silence. Depuis `0b25208`, l'état du cas gouverne les deux écrans — `Klärung erforderlich` ⇒ `17 OFFEN` + bandeau, `für Lohn freigegeben` ⇒ `16 OFFEN`. Invariant RENDU |
 | SINGLE_SOURCE | **n°236 — TENU par construction** | une seule autorité pour « quels cas de ce mois attendent encore » : `lohn/klaerung.js#offeneFaelleImMonat`. Les deux consommateurs (`abschlussPruefung`, `LohnBereich.jsx`) la lisent et **ne refiltrent pas** ; `LohnBereich` partage la queryKey `LOHN_KLAERUNG_QK` de l'onglet Klärung — un seul enregistrement lu, l'écran et la clôture ne peuvent pas se contredire |
-| MONEY | **TEST 52 — TENU, traversée complète mesurée (18.08)** | une retenue confirmée déplace un montant d'un livre à l'autre sans en créer ni en perdre : compte carburant `−6,98 € → 0,00 €` (écriture compensatoire `+6,98 €` nommant « mit Lohn 2026-08 verrechnet ») et mois `Brutto 88,00 € · Abzüge −6,98 € · Auszahlung 81,02 €`. `88,00 − 6,98 = 81,02` ✓. Le BRUT ne bouge pas — une retenue n'est pas une baisse de rémunération. Témoins immobiles aux deux écrans (`daniel-hebinger −28,48 €`, `22zxqsj −0,59 €`, `T14-MA-B 0,00 €`, `T14-MA-C 0,00 €`) |
+| MONEY | **TEST 52 — TENU, traversée complète mesurée (18.08)** | une retenue confirmée déplace un montant d'un livre à l'autre sans en créer ni en perdre : compte carburant `−6,98 € → 0,00 €` (écriture compensatoire `+6,98 €` nommant « mit Lohn 2026-08 verrechnet ») et mois `Brutto 88,00 € · Abzüge −6,98 € · Auszahlung 81,02 €`. `88,00 − 6,98 = 81,02` ✓. Le BRUT ne bouge pas — une retenue n'est pas une baisse de rémunération. Témoins immobiles aux deux écrans (`dorian-hellmann −28,48 €`, `22zxqsj −0,59 €`, `T14-MA-B 0,00 €`, `T14-MA-C 0,00 €`) |
 | MONEY | **TEST 52 — le REFUS ne coûte rien, mesuré en contre-épreuve** | un Lohnabzug refusé n'écrit aucun mouvement : compte resté `−6,98 €`, mois resté `88,00 € / Abzüge – / 88,00 €`. C'est ce qui autorise à jouer et rejouer un refus en production sans conséquence monétaire — propriété utilisée pour la re-mesure du n°237 |
-| STATUS | **n°237 — VIOLÉ, corrigé, RE-MESURÉ (18.08, chunk `index-CY8XYQjG.js`)** | le même Lohnabzug était `abgelehnt` dans le magasin, `✕ ABGELEHNT` à l'écran du Lohn et « en cours d'examen » dans la cloche du Mitarbeiter — trois lectures, dont une périmée, sans transition tracée vers l'homme. Depuis `75118a3` la cloche reçoit l'issue sous le MÊME id. **Invariant RENDU à l'écran** : sur `daniel-hebinger` / 28,48 €, la promesse « du wirst informiert » devient « Kein Abzug vom Lohn … Die Differenz bleibt offen » — badge **6 → 6**, et sous le filtre `Alle` **0** occurrence de l'ancienne phrase contre **1** de la nouvelle. Les trois lectures disent enfin la même chose |
-| MONEY | **n°237 — TENU, contre-épreuve rejouée sur le chunk du correctif** | le refus de 28,48 € n'écrit **aucun** mouvement : compte `daniel-hebinger` **`−28,48 €` avant et après**, Lohn-Monat `Summe 19:00 · 88,00 € · −6,98 € · 81,02 €` **inchangé**, témoins `22zxqsj −0,59 €` et `T4-MA-STORNO 0,00 €` immobiles. Le correctif n237 ne touche que la parole donnée, jamais le livre de comptes — c'est exactement ce qu'on lui demandait |
+| STATUS | **n°237 — VIOLÉ, corrigé, RE-MESURÉ (18.08, chunk `index-CY8XYQjG.js`)** | le même Lohnabzug était `abgelehnt` dans le magasin, `✕ ABGELEHNT` à l'écran du Lohn et « en cours d'examen » dans la cloche du Mitarbeiter — trois lectures, dont une périmée, sans transition tracée vers l'homme. Depuis `75118a3` la cloche reçoit l'issue sous le MÊME id. **Invariant RENDU à l'écran** : sur `dorian-hellmann` / 28,48 €, la promesse « du wirst informiert » devient « Kein Abzug vom Lohn … Die Differenz bleibt offen » — badge **6 → 6**, et sous le filtre `Alle` **0** occurrence de l'ancienne phrase contre **1** de la nouvelle. Les trois lectures disent enfin la même chose |
+| MONEY | **n°237 — TENU, contre-épreuve rejouée sur le chunk du correctif** | le refus de 28,48 € n'écrit **aucun** mouvement : compte `dorian-hellmann` **`−28,48 €` avant et après**, Lohn-Monat `Summe 19:00 · 88,00 € · −6,98 € · 81,02 €` **inchangé**, témoins `22zxqsj −0,59 €` et `T4-MA-STORNO 0,00 €` immobiles. Le correctif n237 ne touche que la parole donnée, jamais le livre de comptes — c'est exactement ce qu'on lui demandait |
 | IDENTITY | **TEST 52 — trou de données CONSTATÉ, non déclaré défaut** | le compte carburant `22zxqsj` porte un id **orphelin** : absent de `sd.mitarbeiter`, il s'affiche sans nom dans MITARBEITER-KONTEN et **aucune MITARBEITER-ANSICHT ne lit sa cloche**. Une notification qui lui est adressée n'atteint personne. Résidu de campagne antérieure, pas un défaut de code — mais à trancher à la sortie d'usine : un compte d'argent sans porteur identifiable est une anomalie d'identité |
 | MONEY | **n°238 — TENU (nommer n'est pas réécrire)** | les trois lignes du DATEV Büro d'août 2026 valent `135,00 / 3 000,00 / 60,00 €` **aux trois états du mois** (ouvert → clos → rouvert), au centime. Le correctif n'ajoute que trois colonnes de contexte ; le chantier reste `88,00 € / −6,98 € / 81,02 €`. Aucun euro perdu, inventé ni compté deux fois | TEST 53, chunk `index-BRufC70E.js` |
 | STATUS | **n°238 — VIOLÉ, corrigé, RE-MESURÉ** | le même mois d'août 2026 disait `geschlossen` à quatre portes et **rien du tout** à la cinquième : deux lectures contradictoires du même fait partaient chez le même Steuerberater. Désormais les cinq portes citent le même `abschlussVermerk` | TEST 53 |
@@ -506,7 +506,7 @@ re-mesure, après rechargement complet, sur des écrans indépendants.
   `STORNO-RÜCKBUCHUNG` (`2` + `1`) pour trois pièces sorties. Témoins immobiles
   du n°258 : `P-TEST40-Kegel · 6 draußen`, KPI `1 · 1 · 6 · 0`, `ECHTZEIT (29)`.
 - **IDENTITY** : mesuré et **NON tenu** sur l'aperçu — deux porteurs
-  (`Bertan Bogazkaya 2`, `Chris Tekoh 1`) sur la même Baustelle rendent UNE
+  (`Bertil Bornemann 2`, `Chris Tekoh 1`) sur la même Baustelle rendent UNE
   ligne au nom du dernier (`3 · Chris Tekoh`). La commande, elle, les touche
   tous les deux. Le n°261 rend cette portée VISIBLE avant le geste ; nommer
   chaque porteur dans l'APERÇU reste ouvert (candidat `n°262`, file `P3`).
@@ -552,9 +552,9 @@ et les 4 saines portaient son nom. Le banc `n263 ④` fige cette conservation au
 ## 19.08.2026 — n°264 · IDENTITY et MATERIAL, sur la répartition par porteur
 
 **IDENTITY — un même homme, un même nombre, d'un module à l'autre.** Mesuré sur
-`FINALTEST Funkgerät · T12-B` avec DEUX porteurs (`2 · Bertan Bogazkaya`, `1 · Chris Tekoh`) :
+`FINALTEST Funkgerät · T12-B` avec DEUX porteurs (`2 · Bertil Bornemann`, `1 · Chris Tekoh`) :
 l'`ECHTZEIT-ÜBERSICHT` rendait **une** ligne, `3 · Chris Tekoh` — le total des deux au nom du
-dernier servi. Bertan, qui en portait la majorité, n'était nommé sur aucun écran de suivi.
+dernier servi. Bertil, qui en portait la majorité, n'était nommé sur aucun écran de suivi.
 Après correctif, deux lignes, chacune avec SA quantité et SON dernier mouvement. Charnière
 prouvée à l'autre bout sur `Alex Nguefack` : `NOCH BEI MIR` dit `6 · T12-C · seit 14.08.2026,
 09:23`, l'aperçu dit `6 · Alex Nguefack · T12-C · 14.08.2026` — même nombre, même chantier,
@@ -565,7 +565,7 @@ même date.
 | état | lignes de l'article | somme |
 |---|---|---|
 | A | `5 im Lager` | **5** ✓ |
-| B | `2 im Lager` + `1 Chris Tekoh` + `2 Bertan Bogazkaya` | **5** ✓ |
+| B | `2 im Lager` + `1 Chris Tekoh` + `2 Bertil Bornemann` | **5** ✓ |
 | A′ (sol rendu) | `5 zurück im Lager` | **5** ✓ |
 
 Les KPI du suivi le confirment de leur côté : `6 → 9 → 6` pièces dehors, `1 → 2 → 1`
@@ -627,7 +627,7 @@ déterministe) reste aussi (⑦).
 justificatif d'une avance de **5,00 €** est déposé par le chemin de l'app avec
 le montant EXACT du versement. Rien ne bouge : `MEIN KRAFTSTOFF-KONTO` du
 Mitarbeiter reste `0,00 €` avant comme après ; les quatre comptes carburant du
-Leitstand sont identiques au centime (`daniel-hebinger −28,48 €` ·
+Leitstand sont identiques au centime (`dorian-hellmann −28,48 €` ·
 `22zxqsj −0,59 €` · `T14-MA-B 0,00 €` · `T4-MA-STORNO 0,00 €`) ; l'enregistrement
 porte `verbuchtDifferenz: 0` ; **aucune** notification `tankbeleg_differenz`
 n'est émise (les deux en base appartiennent à `22zxqsj`, −0,12 € et −0,17 €, et
@@ -1145,7 +1145,7 @@ au banc (⑫) dans les deux sens.
 des factures **réelles** (réserve (k)) : ce tick n'a joué que des objets
 `P-*`. Et le `Konto`/`Gegenkonto` reste **vide** dans le fichier — c'est la
 convention de tout le stapel depuis l'origine, le mapping appartient au
-Steuerberater à l'import ; si Wilfrid veut des comptes nommés, c'est une
+Steuerberater à l'import ; si Proprietaire veut des comptes nommés, c'est une
 décision qui lui revient et qui n'a **pas** été prise ici.
 
 ---
@@ -1282,7 +1282,7 @@ active et `8100` quand elle ne l'est pas — même mois, même Mitarbeiter, mêm
 euros. `8102` désignait « Überzeit (ÜZ) » au ledger du 17.08 et désigne
 `Feiertagszuschlag` aujourd'hui. Les constantes `1000`, `1001..1004` et `2000`
 ne sont pas concernées. **Quel numéro porte quel Zuschlag est un plan
-comptable — décision de Wilfrid** : `Q3` ouverte dans `FRAGEN-WILFRID.md`,
+comptable — décision de Proprietaire** : `Q3` ouverte dans `FRAGEN-PROPRIETAIRE.md`,
 sujet **GELÉ**, ligne `P1` à la file. L'invariant est donc **NOMMÉ NON RÉSOLU**,
 jamais déguisé en vert.
 
@@ -1483,7 +1483,7 @@ producteur) ; il n'en a plus qu'un, lu par les deux et rendu à cinq écrans.
 **IDENTITY — RÉTABLI, et mesuré des deux côtés.** L'invariant blessé n'était pas
 celui d'un homme ni d'un objet, mais celui d'une **citation** : deux règles
 portaient le numéro `155`, donc « Wortlaut 155 » ne désignait plus rien de
-déterminé — ni pour un worker, ni pour Wilfrid, ni pour les bancs qui s'y
+déterminé — ni pour un worker, ni pour Proprietaire, ni pour les bancs qui s'y
 adossent.
 
 | | occurrences du registre (`n ≥ 10`) | distincts | doublons |
@@ -1493,7 +1493,7 @@ adossent.
 
 Le compte d'occurrences est **identique** : rien n'a été retiré du Wortlaut,
 l'entrée `ÜZ` a seulement changé de numéro (`155 → 158`, l. 644) et l'entrée
-`FACTURE` garde `155` (l. 673). **Décision de Wilfrid seul** (`44ed09e2`) — le
+`FACTURE` garde `155` (l. 673). **Décision de Proprietaire seul** (`44ed09e2`) — le
 Wortlaut est en lecture seule pour la campagne, y compris pour un numéro.
 
 **Preuve de non-régression des citations** : les 12 citations vivantes de `155`
@@ -1533,7 +1533,7 @@ deux, aux deux endroits qui comptent : là où l'étiquette se fabrique (chip
 sur chaque carte, nommant l'autre) et là où elle se lit (refus nommé). Un
 code ambigu ne fabrique donc plus une fausse identité.
 ⚠ **La donnée, elle, reste ambiguë** : l'écran la signale, il ne la répare
-pas. Réparer une Stammdaten est une décision de Wilfrid.
+pas. Réparer une Stammdaten est une décision de Proprietaire.
 
 **MONEY / TIME — non touchés** : les deux seules écritures du tick sont
 l'aller-retour de `qrAnzahl` (`state:material` 114→115→116), sans euro ni
@@ -1906,14 +1906,14 @@ Réseau du tick : **1005 appels `/rest/v1/`, tous `[200]`**.
 ## IDENTITY — `n°298` · un numéro de registre désigne UNE exigence · 20.08.2026
 
 **L'INVARIANT** : dans `docs/ANFORDERUNGEN-WORTLAUT.md`, un numéro de registre
-`[→ (n)` (n ≥ 10) désigne **une** exigence de Wilfrid et une seule. Deux
+`[→ (n)` (n ≥ 10) désigne **une** exigence de Proprietaire et une seule. Deux
 exigences sous le même numéro, et toute la traçabilité clause par clause de la
 campagne — `WORTLAUT-COVERAGE`, les renvois des ledgers, les bancs qui citent
 « Wortlaut 155 » — se met à parler de deux choses à la fois sans le dire.
 
 **ÉTAT MESURÉ CE TICK** : **140 numéros ≥ 10, aucun doublon, le plus haut =
 159**. Trous **voulus** : 13, 15, 145-151 (la numérotation suit les dictées de
-Wilfrid, elle ne remplit pas les vides — c'est pourquoi le garde ne propose
+Proprietaire, elle ne remplit pas les vides — c'est pourquoi le garde ne propose
 **aucun** numéro de remplacement).
 
 **CE QUI A CHANGÉ** : l'invariant était **vérifié**, il n'était pas **gardé**.
@@ -1927,7 +1927,7 @@ dans l'histoire.
 
 | ce qui garde | portée | limite écrite |
 |---|---|---|
-| `scripts/githooks/pre-commit` | tout auteur qui commit dans un clone **armé** — agent comme éditeur de texte | `--no-verify` reste ouvert : **un garde, pas une serrure**. Wilfrid reste maître de son document |
+| `scripts/githooks/pre-commit` | tout auteur qui commit dans un clone **armé** — agent comme éditeur de texte | `--no-verify` reste ouvert : **un garde, pas une serrure**. Proprietaire reste maître de son document |
 | `core.hooksPath` | ce clone-ci (**armé et vérifié** : `git rev-parse --git-path hooks/pre-commit` → `scripts/githooks/pre-commit`) | réglage **local au clone** : dans un clone neuf le garde est **inerte** tant qu'on ne l'arme pas |
 | ~~`run-marathon.ps1` (bloc registre)~~ | **RETIRÉ le 20.08** (`RETEST` `P2` l.153) | le superviseur **ne relit jamais son fichier tant qu'il vit** : bloc écrit à 19:07:18, processus démarré à 02:50:25 → **inobservable par tout worker**. Un garde que personne ne peut éprouver n'est pas un garde. Ce qui est PERDU et assumé : plus de ré-armage automatique |
 | banc `n298` ⑪ | fait **rougir la suite** si `core.hooksPath` est désarmé | c'est le filet du filet : il voit le désarmage, pas le doublon ; son message porte la commande qui arme |
@@ -2011,7 +2011,7 @@ manque**, ce qui est un défaut de famille (iii), pas de `SINGLE_SOURCE`.
   son sens fort : l'application n'a pas le droit de **fabriquer** une identité
   unique là où la donnée en porte deux. La collision elle-même reste **non
   réparée** — la nommer est le devoir de l'app, la corriger est une décision
-  de Wilfrid sur ses Stammdaten.
+  de Proprietaire sur ses Stammdaten.
 * **MATERIAL** — ✅ **INTACT, MESURÉ AUX DEUX BOUTS** :
   `Bestand gesamt 10 = 4 im Lager + 6 draußen`, sur `P-TEST40-Kegel`, avant
   comme après les trois gestes, avec `🚧 T12-C 6` inchangé. Aucun mouvement
@@ -2277,7 +2277,7 @@ cette seule clé).
 (autorité `konten.droles`, fait de session `session.drole`, copie partagée
 `state:dispoprofiles[email].drole`). Le correctif ne fusionne rien : il empêche une session de
 corriger le fait d'une autre. Ce qui reste — « une personne à plusieurs profils occupe-t-elle une ou
-plusieurs fonctions pour le Showroom ? » — est **une règle de métier qui appartient à Wilfrid** ; la
+plusieurs fonctions pour le Showroom ? » — est **une règle de métier qui appartient à Proprietaire** ; la
 sémantique d'aujourd'hui (la dernière fonction établie) est conservée **telle quelle**, donc rien
 n'est décidé et rien ne bloque.
 
@@ -2307,14 +2307,14 @@ seul geste pendant ~110 s**.
 (`konten.droles` autorité, `session.drole` fait de session, `state:dispoprofiles[email].drole` copie
 partagée). Rien n'a été fusionné ce tick, et rien ne devait l'être : « une personne à plusieurs
 profils occupe-t-elle une ou plusieurs fonctions pour le Showroom ? » est **une règle de métier qui
-appartient à Wilfrid**. La sémantique d'aujourd'hui — *la dernière fonction établie* — est conservée
+appartient à Proprietaire**. La sémantique d'aujourd'hui — *la dernière fonction établie* — est conservée
 sans y toucher.
 
 **`MONEY` · `MATERIAL` · `TIME` · `STATUS` — non touchés, non re-prouvés**, et cette fois la preuve
 en est chiffrée : **1 583 appels `/rest/v1/`, une SEULE écriture de tout le journal** (`0 POST`,
 `0 PUT`, `0 DELETE`, `1 PATCH` sur `state:dispoprofiles`).
 
-- **`n°308` · §39 PAS DE BRUIT — tenu, et c'est le cœur de la décision de Wilfrid.** La relance automatique **à un homme** n'a PAS été étendue au critère d'ancienneté (Wortlaut 163 ① : « un automate n'accuse pas un homme sur une heuristique »). 65 salariés n'ont reçu aucune sommation nouvelle. Prouvé au banc dans les DEUX modules (`n308 ⑬⑰`, `n305 ⑬`) ; à l'écran, la contre-épreuve montre `VORSCHLÄGE DES RADARS (0)` sur une position qui ne remplit aucun des deux motifs — la porte ne s'est pas ouverte plus large qu'annoncé.
+- **`n°308` · §39 PAS DE BRUIT — tenu, et c'est le cœur de la décision de Proprietaire.** La relance automatique **à un homme** n'a PAS été étendue au critère d'ancienneté (Wortlaut 163 ① : « un automate n'accuse pas un homme sur une heuristique »). 65 salariés n'ont reçu aucune sommation nouvelle. Prouvé au banc dans les DEUX modules (`n308 ⑬⑰`, `n305 ⑬`) ; à l'écran, la contre-épreuve montre `VORSCHLÄGE DES RADARS (0)` sur une position qui ne remplit aucun des deux motifs — la porte ne s'est pas ouverte plus large qu'annoncé.
 - **`n°308` · IDENTITY — non atteint** : le Vorschlag continue de nommer les porteurs par `positionsTraeger` (`n°294`) ; aucune règle d'identité n'a bougé.
 - **`n°308` · MATERIAL — non atteint et VÉRIFIÉ** : aucun mouvement écrit ce tick, `MENGE DRAUSSEN 4` avant et après, `stock0 = stock1`.
 - **NON touchés ce tick** : `MONEY`, `TIME`, `STATUS`. `SINGLE_SOURCE` : **renforcé** (voir DATA-LINEAGE — `grund` a désormais deux lecteurs et toujours un seul calcul).
@@ -2488,7 +2488,7 @@ production**, et elles **divergent à l'écran** — ce n'est pas une hypothèse
 Wortlaut, l'invariant `MATERIAL` et une règle déjà écrite dans le module donnaient la
 réponse — **rien n'établit** que ces deux autorités doivent fusionner : elles peuvent
 légitimement être **deux faits différents**. Décider serait inventer une règle métier.
-→ `FRAGEN-WILFRID` **Q12**, sujet **gelé** ; lignage complet dans `DATA-LINEAGE.md`.
+→ `FRAGEN-PROPRIETAIRE` **Q12**, sujet **gelé** ; lignage complet dans `DATA-LINEAGE.md`.
 **Aucun autre invariant n'est touché par ce tick** (`MONEY`, `MATERIAL`, `TIME`,
 `IDENTITY`, `STATUS` : intacts, aucune écriture en production).
 
@@ -2723,7 +2723,7 @@ raison la lisent maintenant au lieu de la recopier.
 ⚠ **CE QUI N'EST PAS PROUVÉ ET NE DOIT PAS ÊTRE LU COMME TEL** : la seconde moitié de
 `IDENTITY` — que l'homme **reçoit** bien son avis `uk-belegt:<maId>` — n'a pas pu être lue à
 l'écran, `passtZuWho` ne livrant les cibles `ma:` qu'au profil `ma`, et **les comptes
-Mitarbeiter étant désactivés pendant la campagne** (décision de Wilfrid, 18.08). Elle est
+Mitarbeiter étant désactivés pendant la campagne** (décision de Proprietaire, 18.08). Elle est
 portée par l'étage KETTE du banc `n°319` ⑪, sur le VRAI dépôt des notifications. C'est une
 **réserve de moyen**, pas un trou de raisonnement, et elle est nommée ici pour ne pas être
 prise pour une preuve d'écran.
@@ -2859,7 +2859,7 @@ espace finale au nom canonique, restaurée dans le même tick.
   l'autorité. Toujours ouvert : `kraftstoff/hooks.js` l.195 et
   `einsatzsteuerung/logic.js` l.46 restent **insensibles à la casse** quand
   l'autorité y est sensible. Condition de levée inchangée : **`Q15`**, chez
-  Wilfrid.
+  Proprietaire.
 * `MATERIAL`, `STATUS` : hors champ de ce défaut.
 
 ---
@@ -2913,7 +2913,7 @@ espace finale au nom canonique, restaurée dans le même tick.
   automatique de cet invariant.
   Toujours ouvert : `kraftstoff/hooks.js` l.195 et `einsatzsteuerung/logic.js`
   l.46 restent **insensibles à la casse** quand l'autorité y est sensible.
-  Condition de levée inchangée : **`Q15`**, chez Wilfrid.
+  Condition de levée inchangée : **`Q15`**, chez Proprietaire.
 
 * **`STATUS` — touché, et tenu.** Le `PRÜFASSISTENT · 2026-08` rend
   `⚠ 3 SCHWERE PUNKTE OFFEN`, `T14-MA-B 2 PUNKT(E)`, `T4-MA-STORNO 1 PUNKT(E)`
@@ -2965,7 +2965,7 @@ espace finale au nom canonique, restaurée dans le même tick.
   huitième. L'invariant reste néanmoins ouvert pour le motif inchangé de
   `Q15` : la **casse** est traitée différemment par
   `kraftstoff/hooks.js` l.195 et `einsatzsteuerung/logic.js` l.46, question
-  gelée chez Wilfrid.
+  gelée chez Proprietaire.
 
 * `MATERIAL` : hors champ de ce défaut.
 
@@ -3077,7 +3077,7 @@ Les quatre premiers visages étaient vus **depuis la Disposition** (la fiche, la
 clef composite de `bestaetigung`, la ligne de paie, la `Personalnummer` du
 fichier qui quitte l'entreprise). Le cinquième est **le sien** : sous un nom
 divergent, sa **liste de chats** nomme ses 12 Baustellen et ses coéquipiers
-(`T14-MA-B`, `Daniel`, `T14-MA-C`), sa **cloche existe** (badge 33 — elle
+(`T14-MA-B`, `Dorian`, `T14-MA-C`), sa **cloche existe** (badge 33 — elle
 n'existe que si `me` est résolu) et son **en-tête** porte son nom.
 
 **`TIME` — TENU DANS SA PROPRE VUE.** `Stunden` : `August 2026` **7:30 h**,
@@ -3703,7 +3703,7 @@ entier. Ce que j'affirme est plus etroit et entierement mesure — **aucune
 requete du tick n'a pu la changer**. Et les **4 entrees de permis orphelines**
 restent orphelines : la puce les **nomme**, ce qui est la regle du `n°333` ;
 decider s'il faut les effacer serait une **regle d'affaires**, elle appartient
-a Wilfrid.
+a Proprietaire.
 
 
 ### `n°343` (27.08) — IDENTITY et MONEY, mesures citees
@@ -3745,5 +3745,5 @@ au plan (`0:00 h -> 7:30 h geplant`), puis **retirees** avec lui
 residu. **MONEY** : `Lohn ≈ 0,00 €` du debut a la fin — ce Mitarbeiter de
 campagne n'a pas de tarif, donc aucun euro n'a ete cree ni detruit.
 **IDENTITY** : le compteur `NICHT PLANBAR` est revenu a **69** avec les
-**quatre memes motifs** sur le meme homme — l'etat d'exploitation de Wilfrid
+**quatre memes motifs** sur le meme homme — l'etat d'exploitation de Proprietaire
 est rendu a l'identique.

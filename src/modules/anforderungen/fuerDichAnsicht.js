@@ -2,7 +2,7 @@
 //  ma-v22-k4 · k4-1 — « FÜR DICH » DANS HEUTE : le modèle d'affichage.
 //  Pur. Le SERVEUR porte tout (team_fuer_dich_lesen : groupe, étiquette,
 //  surdélai) ; ici on ne fait que mettre en cartes, dans l'ordre du serveur.
-//  Décision de Wilfrid : seules les Anforderungen AVEC Frist entrent (celles
+//  Décision de Proprietaire : seules les Anforderungen AVEC Frist entrent (celles
 //  dont `faelligkeit` est posée). Aucune règle d'échéance recopiée, aucun SQL.
 //  Le Mitarbeiter ne lit JAMAIS « Aufgabe » (v23) : le titre est `ma`.
 // ============================================================

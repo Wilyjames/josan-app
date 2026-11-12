@@ -110,7 +110,7 @@ describe("R07 · A12 — la date jugee est celle de la SCHICHT (entree 165)", ()
     expect(inSchulung(sperren, "P-A12-ma", "2026-11-02"), "elle vaut pour chacun").toBe("P-A12-Gruppe");
     expect(inSchulung(sperren, "P-A12-quelqu-un-dautre", "2026-11-03")).toBe("P-A12-Gruppe");
     expect(inSchulung(sperren, "P-A12-ma", "2026-10-01"), "la sienne passe d'abord").toBe("P-A12-Eigen");
-    // 05.09.2026 — DÉCISION n°19 DE WILFRID (S23), qui nomme CE BANC : « la
+    // 05.09.2026 — DÉCISION n°19 DE PROPRIETAIRE (S23), qui nomme CE BANC : « la
     // Gruppenschulung compte pour toute l'équipe nommée ; le banc r07-a12
     // s'adapte ». Elle verrouillait déjà chacun (clauses ci-dessus) et
     // n'apparaissait pourtant dans la liste « à venir » de personne : un homme

@@ -27,7 +27,7 @@
 //
 //  REPARATION (src/modules/lohn/repository.js, konfigSetzen) : l'ORDRE seul
 //  change — la personne de la session passe devant le nom de la porte, qui
-//  reste le dernier recours. Rien n'est tranche a la place de Wilfrid : le
+//  reste le dernier recours. Rien n'est tranche a la place de Proprietaire : le
 //  banc voisin agenten-lohnkern-konfig-spur.test.js scelle « sans acteur
 //  nomme, le temoin nomme quand meme la PORTE » ; il joue SANS session, lit
 //  toujours « Lohnbüro », reste vert et n'a pas ete touche (③ ci-dessous le
@@ -44,7 +44,7 @@ import { lohnRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 /** Ce que fait l'ecran Konditionen, a la lettre : un patch, aucun acteur. */
@@ -57,7 +57,7 @@ describe("REJEU · le reglage de paie ne signe plus du nom d'un service", () => 
 
     const ev = (await verlaufListe("lohn")).find((e) => e.aktion === "lohn_konfig_geaendert");
     expect(ev, "changer la regle de calcul de la paie est une decision").toBeTruthy();
-    expect(ev.akteur, "n°159 : un service n'est pas un auteur").toBe("Wilfrid Nya");
+    expect(ev.akteur, "n°159 : un service n'est pas un auteur").toBe("Proprietaire");
     expect(ev.akteur).not.toBe("Lohnbüro");
     // la ligne ne se contredit plus : la personne ET son role
     expect(ev.rolle).toBe("Administrator");
@@ -71,7 +71,7 @@ describe("REJEU · le reglage de paie ne signe plus du nom d'un service", () => 
     await geste({ rundung: "euro" });
     await lohnRepository.konfigSetzen({ rundung: "cent" }, "Anna Weber");
     const v = await verlaufListe("lohn");
-    expect(v.map((e) => e.akteur)).toEqual(["Anna Weber", "Wilfrid Nya"]); // plus recent d'abord
+    expect(v.map((e) => e.akteur)).toEqual(["Anna Weber", "Proprietaire"]); // plus recent d'abord
   });
 
   it("③ hors session ET sans acteur, la PORTE signe encore — la promesse du banc voisin tient", async () => {

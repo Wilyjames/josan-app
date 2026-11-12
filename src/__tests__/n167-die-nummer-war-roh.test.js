@@ -132,7 +132,7 @@ describe("n°167 · KETTE — du magasin jusqu'au lien que l'écran affiche", ()
     expect(FORMAT).not.toMatch(/phone=\$\{tel\}/);
   });
 
-  // 12.10.2026 — Wilfrid : « même le texte n'a pas d'émoticône ». Mesuré :
+  // 12.10.2026 — Proprietaire : « même le texte n'a pas d'émoticône ». Mesuré :
   // la redirection wa.me change toute émoticône en « � » ; le lien va donc
   // droit à api.whatsapp.com/send, et l'émoticône y part entière (UTF-8 sur
   // quatre octets, %F0…).

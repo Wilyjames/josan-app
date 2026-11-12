@@ -77,7 +77,7 @@ function korrekturOhneBetrag(e) {
 }
 
 // ============================================================
-//  11.11.2026 · n° 26 (décision du coordinateur sur ordre de Wilfrid) — LES
+//  11.11.2026 · n° 26 (décision du coordinateur sur ordre de Proprietaire) — LES
 //  TAUX HORAIRES PAR PERSONNE SE TAISENT AUSSI, DERRIÈRE UN INTERRUPTEUR.
 //
 //  Le journal global (Teamleiter, QM…) montrait le Grundlohn, le fester

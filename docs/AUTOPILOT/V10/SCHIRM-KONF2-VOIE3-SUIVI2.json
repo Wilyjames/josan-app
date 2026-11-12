@@ -8,7 +8,7 @@
   "sondes": [
     {
       "nom": "s38-s39-konf2-voie3-suivi2",
-      "origine": "KONF2 05.09 21h35 — suivi2 : S38 semis avec Daniel Frei, S39 purge sur la ligne archivee unique",
+      "origine": "KONF2 05.09 21h35 — suivi2 : S38 semis avec Dorian Frei, S39 purge sur la ligne archivee unique",
       "verdict": "VERT",
       "assertions": [
         {
@@ -36,16 +36,16 @@
           "pose": {
             "ok": true
           },
-          "relu": "Daniel Frei",
+          "relu": "Dorian Frei",
           "refuse": true
         },
         "akte_s38_v3": [
           {
-            "akt": "SUIVI2 SEMIS — « + Mitarbeiter » sur une ligne neuve de B-A2-04, saisie « Daniel Frei » (fiche confirmee active aujourd'hui), attente longue avant lecture",
+            "akt": "SUIVI2 SEMIS — « + Mitarbeiter » sur une ligne neuve de B-A2-04, saisie « Dorian Frei » (fiche confirmee active aujourd'hui), attente longue avant lecture",
             "bildschirm": "Wochenplan — Kasten B-A2-04",
-            "knopf": "+ Mitarbeiter({\"ok\":true}) → saisie « Daniel Frei »",
-            "gelesen": "valeur relue: « Daniel Frei » ; refus detecte: true",
-            "verdikt": "ROUGE — semis echoue (relu: Daniel Frei, refuse: true)"
+            "knopf": "+ Mitarbeiter({\"ok\":true}) → saisie « Dorian Frei »",
+            "gelesen": "valeur relue: « Dorian Frei » ; refus detecte: true",
+            "verdikt": "ROUGE — semis echoue (relu: Dorian Frei, refuse: true)"
           }
         ],
         "s39_v3_archive_avant": "🗃 Archivierte Dokumente (1) Entfernte Dokumente werden nicht gelöscht — sie liegen hier und können mit Grund zurückgeholt werden. 🗃 Bahnarzt-Untersuchung ENTFERNT · 05.09.2026, 21:33 ↩ Wiederherstellen 🗑 Endgültig löschen ⏳ bis: —",
@@ -75,11 +75,11 @@
         },
         "akte_s39_v3": [
           {
-            "akt": "SUIVI2 — Dokumente & Scheine > Daniel Frei > Archivierte Dokumente, ligne UNIQUE (deja comptee « (1) » au passage precedent, pas de filtre de nom applique sur la ligne elle-meme), « 🗑 Endgültig löschen », motif, OK — purge REELLE",
+            "akt": "SUIVI2 — Dokumente & Scheine > Dorian Frei > Archivierte Dokumente, ligne UNIQUE (deja comptee « (1) » au passage precedent, pas de filtre de nom applique sur la ligne elle-meme), « 🗑 Endgültig löschen », motif, OK — purge REELLE",
             "bildschirm": "Dokumente & Scheine — Archivierte Dokumente → boite → Verlauf",
             "knopf": "🗑 Endgültig löschen({\"ok\":true,\"ligneTexte\":\"🗃 Bahnarzt-Untersuchung\\nENTFERNT · 05.09.2026, 21:33\\n↩ Wiederherstellen\\n🗑 Endgültig löschen\\n⏳ bis: —\"}) → motif → OK({\"ok\":true})",
             "gelesen": "archive avant: 🗃 Archivierte Dokumente (1) Entfernte Dokumente werden nicht gelöscht — sie liegen hier und können mit Grund zurückgeholt werden. 🗃 Bahnarzt-Untersuchung ENTFERNT · 05.09.2026, 21:33 ↩ Wiederherstellen 🗑 Endgültig löschen ⏳ bis: — ; archive apres: aucune section archivee (liste vide) ; Verlauf: \"JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 Material Material-QR Leistungsnachweise 46 Notation & St\" ; nom de fichier lisible pres de la ligne de purge: false",
-            "verdikt": "VERT — purge reelle executee, l'archive de Daniel Frei est desormais vide"
+            "verdikt": "VERT — purge reelle executee, l'archive de Dorian Frei est desormais vide"
           }
         ]
       },

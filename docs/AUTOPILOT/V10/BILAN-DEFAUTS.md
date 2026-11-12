@@ -88,11 +88,11 @@ Chaque defaut juge grave est passe devant un refutateur. Chiffres du bilan :
 | graves CONFIRMES par le refutateur | 73 |
 | graves REFUTES | 39 |
 | moyens et bas, a juger par les ticks | 133 |
-| questions de REGLE pour Wilfrid | 59 |
+| questions de REGLE pour Proprietaire | 59 |
 
 Les 73 graves confirmes sont au registre en `K-1452..K-1524`, un `konstat` chacun, clefs
 `<Revier>|agenten-…` (75 clefs `agenten-` en tout au registre le 03.09). Le dossier des
-59 questions de regle est `K-1525`, **clos par `K-1542`** : Wilfrid a tranche les 59 en une
+59 questions de regle est `K-1525`, **clos par `K-1542`** : Proprietaire a tranche les 59 en une
 fois et retenu toutes les recommandations. Les regles retenues sont portees, question par
 question, par les listes de reparation `docs/AUTOPILOT/V10/INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json`
 (183 entrees) et `FIX-ARBEITSLISTE-2.json` (40 entrees) — 223 entrees, 28 grappes,
@@ -125,7 +125,7 @@ Apres les 32 mesureurs sont venues trois vagues, et elles closent la campagne.
 | puis **42 agents, un par banc** : preuves reparees | **146** |
 | — bancs declares SAINS | 39 |
 | — preuves laissees debout | **13** |
-| — questions de regle posees a Wilfrid | **31** |
+| — questions de regle posees a Proprietaire | **31** |
 | regles tranchees en bloc, posees par **15 agents** | 31 / 31 |
 | clefs de campagne FERMEES au registre | **69 / 73** |
 | clefs de campagne encore OUVERTES | **4** |
@@ -156,7 +156,7 @@ famille qui demande de toucher au Verlauf de la maison, et elle a ete gardee pou
 
 ### Les 31 regles du matin, et pourquoi elles concernent ce document
 
-Wilfrid a repondu en bloc (« toutes ont comme reponse ta recommandation ») et 15 agents
+Proprietaire a repondu en bloc (« toutes ont comme reponse ta recommandation ») et 15 agents
 les ont cablees le 03.09 au matin. **Une sonde ecrite avant elles mesure un ecran mort.**
 Elles sont ecrites une par une dans `ENTSCHEIDUNGEN-31-2026-09-03.md` et resumees dans
 `DIGEST.md`. Les quatre a retenir ici, parce qu'elles changent un COMPTE et pas seulement
@@ -302,7 +302,7 @@ Pour ne lancer que ce qui touche un fichier :
 25. `n385|trente-cibles-sous-44px-hors-du-lohn-jamais-balayees`  Hors du Lohn, la loi du pouce (L2) n'a jamais ete balayee, et le premier balayage en trouve TRENTE cibles interactives sous 44 px sur quatre ecrans seulement 
 26. `schirm|lohn-ecran-oeil`  la sonde lohn-ecran-oeil est ROUGE en production
 27. `n386|mille-sept-cent-cinquante-et-une-cibles-sous-44px-dans-les-stammdaten`  Les Stammdaten, rendues telles quelles a 375 px, portent 1751 cibles interactives sous 44 px (1755 avant le correctif du n385, qui en a fait tomber quatre au passage)
-28. `n370|les-taux-horaires-vivent-hors-de-la-serrure-de-la-paie`  A JOUER PAR LE MOTEUR — Wilfrid a rendu la main le 28
+28. `n370|les-taux-horaires-vivent-hors-de-la-serrure-de-la-paie`  A JOUER PAR LE MOTEUR — Proprietaire a rendu la main le 28
 29. `n387|les-instruments-attendaient-une-duree-au-lieu-du-fait-qu-ils-allaient-lire`  TROIS INSTRUMENTS DE LA MAISON DORMENT UN TEMPS FIXE PUIS LISENT L ECRAN, ET RENDENT DONC LEUR VERDICT AU HASARD
 30. `schirm|lohn-wortlaut35-psa-code`  la sonde lohn-wortlaut35-psa-code est ROUGE en production
 31. `R01|a7-vrai-401-technique-neuve-tentee-bloquee-par-saturation-memoire-machine`  A7 (LA PANNE), LE SOUS-BORD 401 -- TROISIEME TENTATIVE, TECHNIQUE NEUVE ECRITE ET COMMITTEE, MESURE BLOQUEE PAR L'ETAT DE LA MACHINE (28
@@ -428,7 +428,7 @@ Pour ne lancer que ce qui touche un fichier :
 4. `R12|l238-volet-kraftstoff-anfrage-injouable-aucun-compte-mitarbeiter-test`  RETEST-QUEUE.md l.238 ("la Fahrgemeinschaft et la Kraftstoff-Anfrage n ont pas pu etre mesurees pour le TUEV expire") demande, pour son volet Kraftstoff, l ouverture du profil Kraftstoff ave
 5. `R12|a1-matrice-des-roles-fuhrpark-fuhrpark-ecrit-kraftstoff-et-einsatzleiter-lecture-seule`  Rubrique A1 ("la matrice des roles") jouee a l'ecran en production pour la premiere fois sur R12
 6. `R12|test-71-porte-sofort-permis-abgelaufen-etalon-n332-non-regression-vert-a-lecran`  TEST 71 (Auto <-> Mitarbeiter, Fuehrerscheine), la porte SOFORT avec un permis ABGELAUFEN (l'autre moitie du Wortlaut 170, l'absent refuse comme le perime -- le cote absent deja prouve K-009
-7. `R12|test-71-porte-neue-periode-permis-absent-daniel-hebinger-verte-jamais-enregistree`  ADOPTION d'un fait deja joue et committe (commit b0db838f, 28
+7. `R12|test-71-porte-neue-periode-permis-absent-dorian-hellmann-verte-jamais-enregistree`  ADOPTION d'un fait deja joue et committe (commit b0db838f, 28
 8. `R12|test-71-porte-neue-periode-permis-abgelaufen-etalon-n332-verte-a-lecran`  TEST 71 (Auto <-> Mitarbeiter, Fuehrerscheine), la porte NEUE PERIODE (von-bis, periodeSpeichern, FuhrparkBereich
 9. `R12|test-71-porte-protokoll-uebernahme-permis-abgelaufen-verte-a-lecran`  TEST 71 (Auto <-> Mitarbeiter, Fuehrerscheine), la TROISIEME porte du Wortlaut 170 (Protokoll/Uebernahme, protokollAnlegen, repository
 10. `R12|a2-un-chiffre-suivi-de-bout-en-bout-p-r12-protokoll-verte-a-lecran`  RUBRIQUE A2 (UN CHIFFRE SUIVI DE BOUT EN BOUT, dossier R12 III) jouee A L ECRAN en production, VERTE

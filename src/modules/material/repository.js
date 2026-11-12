@@ -22,7 +22,7 @@
 //  Journal Material) — utile au module, invisible à l'écran Verlauf dont le
 //  titre annonce « Jede Entscheidung der App steht hier ». Les deux
 //  coexistent : `audit` sert le module, `logEreignis` sert la maison.
-//  03.09.2026 — WILFRID TRANCHE (« toutes les corrections », banc SPUR A13) :
+//  03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », banc SPUR A13) :
 //  les TROIS décisions muettes du module rejoignent le journal universel —
 //  `vorschlagEntscheiden` (ce que le radar propose et qui l'a tranché),
 //  `qrEinzelKategorieSetzen` (une catégorie suivie pièce par pièce ou en
@@ -790,7 +790,7 @@ const kv = {
       qrAnzahl: zahl(artikel.qrAnzahl),
     };
     const alt = artikel.id && S.inventar.find((a) => a.id === artikel.id); if (artikel.id && !alt && artikel.createdAt) throw new Error("Artikel wurde inzwischen gelöscht — bitte neu laden");   // P094-04 : une fiche LUE au magasin (createdAt) dont l'article a été supprimé entre-temps ne le recrée pas en silence
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE
     // ENVOI N'EST PAS DEUX ARTICLES. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
     // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux envois du meme article posaient 2 articles et un Bestand de 20 pour 10 pieces reelles — et c'est sur l'inventaire qu'on decide d'acheter.
@@ -1142,7 +1142,7 @@ const kv = {
           notiz: clean(notiz) || null, ts: new Date().toISOString() },
       },
     });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. Le radar propose, quelqu'un tranche — et rien
     // n'en restait au journal universel : ni QUI a accepté une sortie de
     // matériel, ni POURQUOI une proposition a été refusée. Le module ne
@@ -1473,7 +1473,7 @@ const kv = {
         // « ins Lager » et « strittig auf A » ne sont pas la même histoire.
         strittigAuf: vonBs || null,
         strittigBei: zurueckAufQuelle ? zurueckAufQuelle.empfaenger : null } });
-    // Q30 (Wilfrid, 02.09) : l'equipe qui tient le Lager l'apprend. Best-effort
+    // Q30 (Proprietaire, 02.09) : l'equipe qui tient le Lager l'apprend. Best-effort
     // — une cloche muette ne fait jamais echouer le geste comptable.
     materialMelden(materialUebergabeFehlgeschlagenNotif({ bewegungId: id,
       artikel: artikel && artikel.name, menge: draussen, baustelle: alt.baustelle, grund: clean(grund) }));
@@ -1593,7 +1593,7 @@ const kv = {
   //  14.08 · DÉFAUT n°142 — LE TRANSFERT SE FAISAIT SANS QUE PERSONNE
   //  NE CONFIRME.
   //
-  //  Relevé par Wilfrid après le TEST 42 : « comment est-ce que l'Umbuchung se
+  //  Relevé par Proprietaire après le TEST 42 : « comment est-ce que l'Umbuchung se
   //  fait sans faire intervenir les Mitarbeiter — personne n'a rien confirmé,
   //  ce n'est pas normal. »
   //
@@ -1802,7 +1802,7 @@ const kv = {
     const audit = [...S.audit, { id: uid(), aktion: "qr_einzel_kategorie", kategorie, aktiv: !!aktiv,
       wer: clean(wer) || null, clientRequestId: ruf, ts: new Date().toISOString() }];
     await sSet(MATERIAL_KEY, { ...S, qrEinzelKategorien, audit });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. Ce réglage décide si une catégorie entière
     // est suivie PIÈCE PAR PIÈCE (QR par unité) ou en vrac : l'éteindre
     // change la façon dont tout un pan du Lager est compté, et le module ne
@@ -1948,7 +1948,7 @@ const kv = {
     }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen,
       rueckgaben: S.rueckgaben.map((r) => r.id === id ? entschieden : r), audit });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. C'est la seule porte qui DÉCHARGE un homme du
     // matériel qu'il porte encore (acceptée) ou le lui LAISSE au dos
     // (refusée) : la trace la plus relue du module, et elle n'existait que
@@ -2161,7 +2161,7 @@ const kv = {
     //  dictionnaires sont supprimés). La phrase ci-dessous ne doit plus
     //  ses traductions à personne.
     //
-    //  CE QUE JE TRANCHE, ET POURQUOI (Wilfrid absent, 11.11). Des deux
+    //  CE QUE JE TRANCHE, ET POURQUOI (Proprietaire absent, 11.11). Des deux
     //  voies que cette dette nomme, je prends ① « la paire se refuse ».
     //  La correction jumelée (②) demande de peser les plafonds des DEUX
     //  côtés et de recalculer derrière la chaîne d'acceptation
@@ -2491,7 +2491,7 @@ const kv = {
     if (m > draussen)
       throw new Error("Auf dieser Baustelle liegt nicht so viel"); const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ: "rueckgabe", baustelle }, S.bewegungen); if (einheitProblem) throw new Error(einheitProblem); // audit n°8 ③ — l'unité doit être dehors, sur CE chantier
     // ============================================================
-    //  05.09.2026, S43 — LE PORTEUR QUE LA PERTE DÉCHARGE (ordre de Wilfrid).
+    //  05.09.2026, S43 — LE PORTEUR QUE LA PERTE DÉCHARGE (ordre de Proprietaire).
     //
     //  La porte ne nommait PERSONNE : `empfaenger: null`, `wer` = le
     //  gestionnaire qui saisit. Le stock était soldé, la répartition des
@@ -3228,7 +3228,7 @@ function preisEinfrieren(S, alt, neuPreis) {
 
 // ============================================================
 //  10.11.2026 · MIETMATERIAL — LES PORTES DE LA LOCATION.
-//  Wilfrid : « le suivi du matériel loué […] le prix, les costings, le temps
+//  Proprietaire : « le suivi du matériel loué […] le prix, les costings, le temps
 //  d'utilisation […] la Buchhaltung du matériel et le suivi du retour ».
 //
 //  AJOUTÉES EN FIN DE FICHIER, comme `defektErledigen` : ce fichier est cité

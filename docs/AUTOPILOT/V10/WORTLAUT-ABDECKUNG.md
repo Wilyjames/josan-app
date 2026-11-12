@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-12 13:55.
+Compile le 2026-11-12 22:48.
 
 ## Le compte
 
@@ -73,7 +73,7 @@ aller lire, et le compte ne doit pas monter en silence.
 81 · BLOC 27b = TEST GLOBAL + AUDIT EN DÉTAIL DE TOUTE L'APPLICATION.
 86 · LA CAMPAGNE 27b S'ENCHAÎNE SANS S'ARRÊTER, JUSQU'À LA FIN.
 87 · BUDGET TOKENS SERRÉ — L'AUDIT CONTINUE EN MODE ÉCONOME.
-88 · LA NUIT DE L'AUDIT : TOUT FINIR PENDANT QUE WILFRID DORT.
+88 · LA NUIT DE L'AUDIT : TOUT FINIR PENDANT QUE PROPRIETAIRE DORT.
 89 · 100 % DES ANFORDERUNGEN, AUCUNE FONCTION INVISIBLE.
 90 · L'APP ENTRE EN UTILISATION DEMAIN — TOUT DOIT ÊTRE PRÊT AU RÉVEIL.
 93 · TOUS LES MENUS : ULTRA BEAUX, TRÈS PROPRES, CHICS — ET MOBILE
@@ -131,7 +131,7 @@ aller lire, et le compte ne doit pas monter en silence.
 362 · LA FEUILLE EST BELLE ; ON CONTINUE, ON COMMITE, ON DÉPLOIE SUR LES DEUX
 369 · UNE CORRECTION VÉRIFIÉE PART EN PRODUCTION SANS ATTENDRE QU'ON LE
 370 · LES DEUX FENÊTRES SE SYNCHRONISENT : TOUTES LES CORRECTIONS PARTENT
-394 · AUCUNE COMMANDE N'EST LAISSÉE À WILFRID : CETTE FENÊTRE CORRIGE TOUT
+394 · AUCUNE COMMANDE N'EST LAISSÉE À PROPRIETAIRE : CETTE FENÊTRE CORRIGE TOUT
 397 · LE LECTEUR DE LA DISPO EST ADAPTÉ À « EINSATZPLANUNG DISPO 2026 (3).XLSX »,
 398 · TOUS LES ROUGES SE CORRIGENT EN AMONT DE LA CHAÎNE, PAS APRÈS.
 403 · L'APPLICATION S'ADAPTE À TOUTES LES TAILLES D'ÉCRAN SANS PROBLÈME, TOTALEMENT RESPONSIVE, ET RESTE HARMONIEUSE
@@ -140,7 +140,7 @@ aller lire, et le compte ne doit pas monter en silence.
 415 · LA MAQUETTE DU WOCHENPLAN SE CONSTRUIT. Lu comme un feu vert pour
 422 · LES ÉMOJIS DU WOCHENPLAN RESTENT. 🧰 matériel, 🚗 véhicule, ⚠
 425 · ENCORE PLUS BEAU. La finition continue au-delà de 421 : un seul
-426 · LE WOCHENPLAN RAFFINÉ EST ACCEPTÉ PAR WILFRID. La finition des
+426 · LE WOCHENPLAN RAFFINÉ EST ACCEPTÉ PAR PROPRIETAIRE. La finition des
 428 · LE STAGING ET LA PRODUCTION PORTENT LA MÊME VERSION. Reçu le
 429 · LE STAGING ET LA PRODUCTION SONT IDENTIQUES À 100 %. Reçu le
 431 · CE QUI A ÉTÉ DEMANDÉ N'EST PAS FAIT : LA FENÊTRE S'ARRÊTE ET DEMANDE
@@ -164,8 +164,8 @@ aller lire, et le compte ne doit pas monter en silence.
 493 · TOUS LES FILMS VIDÉO SE FONT AVEC FABLE 5.1 ; LES CAPTURES SONT
 494 · LE MENU DU BAS DU TÉLÉPHONE (LA BARRE DES ONGLETS DU MITARBEITER) N EST PAS BON. Reçu le 08.10.2026. Sur les ca
 496 · LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE
-498 · L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR WILFRID : « C est top ». Reçu le 08.10.2026. Il
-499 · LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET
+498 · L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR PROPRIETAIRE : « C est top ». Reçu le 08.10.202
+499 · LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À PROPRIETAIRE ICI EN TÉLÉCHARGEMENT
 501 · LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM. Reçu le 08.10.2026. Lancée à 11 h 00 sur la
 503 · LE FILM DU MITARBEITER REVIENT À LA COORDINATION, QUI LE FAIT FAIRE PAR FABLE 5.1 : LES CAPTURES SONT REFAITES,
 504 · LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE
@@ -256,7 +256,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 85 | TESTER AUSSI : NOTIFICATIONS, SYNCHRONISATION, CHATS, ETC. | code | R17 | 1 | — |
 | 86 | LA CAMPAGNE 27b S'ENCHAÎNE SANS S'ARRÊTER, JUSQU'À LA FIN. | Revier seul | METHODE-v10 | 0 | — |
 | 87 | BUDGET TOKENS SERRÉ — L'AUDIT CONTINUE EN MODE ÉCONOME. | Revier seul | METHODE-v10 | 0 | — |
-| 88 | LA NUIT DE L'AUDIT : TOUT FINIR PENDANT QUE WILFRID DORT. | Revier seul | METHODE-v10 | 0 | — |
+| 88 | LA NUIT DE L'AUDIT : TOUT FINIR PENDANT QUE PROPRIETAIRE DORT. | Revier seul | METHODE-v10 | 0 | — |
 | 89 | 100 % DES ANFORDERUNGEN, AUCUNE FONCTION INVISIBLE. | Revier seul | METHODE-v10 | 0 | — |
 | 90 | L'APP ENTRE EN UTILISATION DEMAIN — TOUT DOIT ÊTRE PRÊT AU RÉVEIL. | Revier seul | METHODE-v10 | 0 | — |
 | 91 | APRÈS TOUT LE RESTE : 100 SCÉNARIOS « RETRANCHEMENTS » DE PLUS. | code | METHODE-v10 | 1 | — |
@@ -312,7 +312,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 141 | BLANC SUR BLANC : LE TEXTE EST LÀ, IL NE SE VOIT PLUS. | Revier seul | OEIL | 0 | — |
 | 142 | UNE SECTION SANS CORPS COLLE SON CONTENU AU BORD. | Revier seul | OEIL | 0 | — |
 | 143 | LE BÜRO EST UNE PAIE COMPLÈTE, ET ELLE NE SE MÉLANGE PAS À CELLE DU | code+dossier | R1 | 10 | R01 |
-| 144 | LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID. | code | R4 | 1 | — |
+| 144 | LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR PROPRIETAIRE. | code | R4 | 1 | — |
 | 152 | FEIERTAG — TROIS CAS, ET LE BÜRO FAIT EXCEPTION. CORRECTION DE | code | R1 | 6 | — |
 | 153 | URLAUB ET KRANKSCHREIBUNG — LE SEUL CONTRAT VOLLZEIT Y A DROIT. | code | R4 | 3 | — |
 | 154 | ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT. | code | R4 | 14 | — |
@@ -352,16 +352,16 @@ aller lire, et le compte ne doit pas monter en silence.
 | 188 | UN DOSSIER TROP GROS SE DECOUPE, PAR LA MAIN QUI LE TIENT. | code | METHODE-v10 | 1 | — |
 | 189 | LA DOCUMENTATION D'UNE ABTEILUNG. | code | — | 6 | — |
 | 190 | LE PRÜFUNGSSCHEIN FERME PAR FONCTION. Cet ordre renverse la moitié | code | — | 3 | — |
-| 191 | LA DOCUMENTATION SE LIT À L'ÉCRAN AVANT DE PARTIR. Wilfrid, le | code | — | 7 | — |
-| 192 | DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Wilfrid, le | code | — | 1 | — |
-| 193 | LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Wilfrid, le | code | — | 1 | — |
-| 194 | LES DONNÉES DE DÉMO COUVRENT TOUTE L'APP. Wilfrid, le 11.09.2026 à | code | — | 1 | — |
+| 191 | LA DOCUMENTATION SE LIT À L'ÉCRAN AVANT DE PARTIR. Proprietaire, le | code | — | 7 | — |
+| 192 | DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Proprietaire, le | code | — | 1 | — |
+| 193 | LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Proprietaire, le | code | — | 1 | — |
+| 194 | LES DONNÉES DE DÉMO COUVRENT TOUTE L'APP. Proprietaire, le 11.09.2026 à | code | — | 1 | — |
 | 195 | LA DOCUMENTATION EST LA VIE DE L'APP, PAS SES CHANGEMENTS. Cette | code | — | 11 | — |
-| 196 | LE VERLAUF EST REMIS À ZÉRO. Wilfrid, le 12.09.2026 : « VERLAUF — | code | — | 2 | — |
+| 196 | LE VERLAUF EST REMIS À ZÉRO. Proprietaire, le 12.09.2026 : « VERLAUF — | code | — | 2 | — |
 | 197 | LES QUINZE DÉCISIONS DU CONCEPT DE DOCUMENTATION SONT PRISES, DANS | code | — | 5 | — |
 | 198 | TROIS CHROME À LA FOIS. L'ordre fixe le plafond du pool de | Revier seul | METHODE-v10 | 0 | — |
 | 199 | LA DÉMO DOCUMENTE TOUTES LES ABTEILUNGEN. Recensé sur la démo avant | code | — | 1 | — |
-| 200 | LE n°189 EST RELU, SUR DÉCISION DE WILFRID, ET LE LIVRE PORTE TOUTE | code | — | 1 | — |
+| 200 | LE n°189 EST RELU, SUR DÉCISION DE PROPRIETAIRE, ET LE LIVRE PORTE TOUTE | code | — | 1 | — |
 | 201 | LA PIÈCE NE DIT PLUS D'OÙ VIENT LE NOM. La documentation nomme les | code | — | 2 | — |
 | 202 | LA TAILLE ET LA POLICE D'ÉCRITURE SE RÈGLENT À VOLONTÉ. Neuf crans de | code | — | 1 | — |
 | 203 | LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES | code | — | 3 | — |
@@ -371,7 +371,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 207 | LE RÉGLAGE D'AFFICHAGE NE DESCEND PLUS CHEZ TOUT LE MONDE. | code | — | 9 | — |
 | 208 | LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. Le n°207 | code | — | 3 | — |
 | 209 | LA CAMPAGNE SE TERMINE : CE QUI N'A PAS ÉTÉ JOUÉ SE JOUE, CE QUI A | code | METHODE-v10 | 5 | — |
-| 210 | LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE WILFRID. C'est le | code | METHODE-v10 | 1 | — |
+| 210 | LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE PROPRIETAIRE. C'est le | code | METHODE-v10 | 1 | — |
 | 211 | CHAQUE PROCESSUS SA TABLE, ET PLUS AUCUNE COLLISION. Trois phrases | code+dossier | — | 1 | MIGRATIONS-UN-PROCESSUS-UNE-TABLE-2026-09-12 |
 | 212 | LE CHEMIN : SEMER, MIGRER LE STAGING, ÉPROUVER DES DEUX CÔTÉS, PUIS | Revier seul | METHODE-v10 | 0 | — |
 | 213 | SEMER TOUT CE QUI EST VIDE, PUIS TOUT RENDRE. Deux exigences en une | code | METHODE-v10 | 1 | — |
@@ -399,7 +399,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 235 | UNE BAUSTELLE ENGENDRE AUTOMATIQUEMENT SA BAUSTELLEN-CHECKLISTE, UNE | code | — | 10 | — |
 | 236 | LA BAUSTELLENKONTROLLE SE PRÉPARE SUR PRESSION D'UN BOUTON, UNE PAR | code | — | 3 | — |
 | 237 | UN LEISTUNGSNACHWEIS PAR BAUSTELLE, POUR SON LEISTUNGSZEITRAUM. Ce | code | — | 16 | — |
-| 238 | LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR WILFRID. Ce qu'il ordonne | code | — | 12 | — |
+| 238 | LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR PROPRIETAIRE. Ce qu'il ordonne | code | — | 12 | — |
 | 239 | FWD ET FSG : LA REMARQUE PREND LE DÉBORDEMENT DU MATÉRIEL, ET | code | — | 7 | — |
 | 240 | LE POINT 12 DES MANUELS FWD ET FSG EST RETIRÉ ; TOUS LES DOCUMENTS | code | — | 4 | — |
 | 241 | LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET | code | — | 43 | — |
@@ -496,7 +496,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 336 | LA BAUSTELLEN-CHECKLISTE ET LA BAUSTELLENKONTROLLE SE REMPLISSENT SUR | code | — | 15 | — |
 | 337 | LES LEISTUNGSNACHWEISE S'ÉCRIVENT SUR LA VORLAGE OFFICIELLE. Reçu le | code | — | 4 | — |
 | 338 | AU TÉLÉPHONE, LE PLANUNGSASSISTENT RESTE EN HAUT, AVANT LE PLANNING, | code | — | 2 | — |
-| 339 | QUATRE DÉCISIONS DE WILFRID SUR LES ORIGINAUX, reçues le 02.10.2026 à | code | — | 2 | — |
+| 339 | QUATRE DÉCISIONS DE PROPRIETAIRE SUR LES ORIGINAUX, reçues le 02.10.2026 à | code | — | 2 | — |
 | 340 | EN ATTENDANT LA BASCULE, QUATRE CHANTIERS S'OUVRENT. Reçu le | code | — | 21 | — |
 | 341 | LE RELEVÉ DE DISTANCE FAIT À L'ÉCRAN S'ENREGISTRE. Reçu le 02.10.2026 | code | — | 7 | — |
 | 342 | LES DEUX DÉCISIONS OUVERTES SE TRANCHENT SELON LA PROPOSITION DE LA | Revier seul | FENSTER-Koordination (Prozessanweisung, kein Code) | 0 | — |
@@ -544,13 +544,13 @@ aller lire, et le compte ne doit pas monter en silence.
 | 385 | LE CONCEPT SMART ET ASSISTANT (VERSION 2, CLAUSES 380 À 384) S'EXÉCUTE | code | FENSTER-Assistent (Ausfuehrung des Konzepts) | 32 | — |
 | 386 | QUAND TOUT EST FINI : COMMIT, PUIS DÉPLOIEMENT SUR LES DEUX MONDES, EN | code | FENSTER-Koordination (Commit und Umschaltung auf beide Welten) | 1 | — |
 | 387 | CETTE FENÊTRE COORDONNE AUSSI LE TRAVAIL DE TOUTES LES AUTRES : TOUT | code | FENSTER-Koordination (diese Fenster koordiniert die anderen) | 9 | — |
-| 388 | WILFRID DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI. Reçu le | code | — | 1 | — |
+| 388 | PROPRIETAIRE DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI. Reçu le | code | — | 1 | — |
 | 389 | LES DEUX ONGLETS WHATSAPP ET BESTÄTIGUNGEN SE RÉPÈTENT, LE MESSAGE EST | code | — | 1 | — |
 | 390 | LE PROFIL VERWALTUNG INVITE LES MITARBEITER, ET EUX SEULS — JAMAIS LES | code | — | 4 | — |
 | 391 | L'INVITATION EST BLOQUÉE APRÈS UN ENVOI GROUPÉ : ELLE DOIT REDEVENIR | code | — | 3 | — |
 | 392 | LES MIGRATIONS SE FONT PAR CETTE FENÊTRE (LE MAGASIN DU WÖRTERBUCH ET | code | — | 2 | — |
 | 393 | LE MODE CLIENT PASSE EN ALLEMAND DÈS QU'IL S'OUVRE ET REVIENT À LA | code | — | 7 | — |
-| 394 | AUCUNE COMMANDE N'EST LAISSÉE À WILFRID : CETTE FENÊTRE CORRIGE TOUT | Revier seul | FENSTER-Koordination (Regel der Kette: keine Kommandos an Wilfrid, Freigabe per Klick) | 0 | — |
+| 394 | AUCUNE COMMANDE N'EST LAISSÉE À PROPRIETAIRE : CETTE FENÊTRE CORRIGE TOUT | Revier seul | FENSTER-Koordination (Regel der Kette: keine Kommandos an Proprietaire, Freigabe per Klick) | 0 | — |
 | 395 | UNE SESSION INACTIVE PENDANT VINGT-CINQ MINUTES SE FERME TOUTE SEULE. | code | — | 2 | — |
 | 396 | LES LOTS Q5, Q6 ET Q7 DU CONCEPT QUALITÄTSMANAGEMENT ENTRENT DANS CE DÉPLOIEMENT-CI, ENSEMBLE. | code | FENSTER-Koordination (Umschaltung: Q5 bis Q7 zusammen, eine Fusion) | 15 | — |
 | 397 | LE LECTEUR DE LA DISPO EST ADAPTÉ À « EINSATZPLANUNG DISPO 2026 (3).XLSX », | Revier seul | FENSTER-Wochenplan (Dispo-Leser fuer diese Datei; Beweis wortlaut-377-dieses-blatt) | 0 | — |
@@ -582,7 +582,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 423 | LA BANDE « JOSAN DENKT MIT » ET, PARTOUT DANS L'APP, LES MÊMES | code | FENSTER-Wochenplan (Josan denkt mit und die geteilten Knoepfe und Chips der ganzen App: raffinierter) | 1 | — |
 | 424 | LE BAUSTELLENKASTEN PORTE SES OUTILS. Ce que la clause 374 | code | FENSTER-Wochenplan (Baustellenkasten: Schichten Frueh, Tag, Spaet, Nacht, rund um die Uhr, Soll; Tag duplizieren) | 1 | — |
 | 425 | ENCORE PLUS BEAU. La finition continue au-delà de 421 : un seul | Revier seul | FENSTER-Wochenplan (noch schoener: ein roter Rand, leere Tage ohne Rahmen) | 0 | — |
-| 426 | LE WOCHENPLAN RAFFINÉ EST ACCEPTÉ PAR WILFRID. La finition des | Revier seul | FENSTER-Wochenplan (Wilfrid nimmt den verfeinerten Wochenplan an) | 0 | — |
+| 426 | LE WOCHENPLAN RAFFINÉ EST ACCEPTÉ PAR PROPRIETAIRE. La finition des | Revier seul | FENSTER-Wochenplan (Proprietaire nimmt den verfeinerten Wochenplan an) | 0 | — |
 | 427 | LA PAGE DU DOSSIER DE DÉCISION EST MIEUX DESSINÉE. | code | FENSTER-Dossier (w427-dossier: die Seite des Entscheidungsdossiers besser gezeichnet) | 6 | — |
 | 428 | LE STAGING ET LA PRODUCTION PORTENT LA MÊME VERSION. Reçu le | Revier seul | FENSTER-Koordination (Ketten: Staging und Produktion tragen dieselbe Version) | 0 | — |
 | 429 | LE STAGING ET LA PRODUCTION SONT IDENTIQUES À 100 %. Reçu le | Revier seul | FENSTER-Koordination (Ketten: Staging und Produktion zu 100 % identisch) | 0 | — |
@@ -654,15 +654,15 @@ aller lire, et le compte ne doit pas monter en silence.
 | 495 | SUR LE TÉLÉPHONE, L'APP DU MITARBEITER A L'AIR TROP SERRÉE ET | code | Los w495-ma-telefon (der Mitarbeiter am Telefon, modern und luftig, Block WORTLAUT 495 am Ende von src/styles.js, Kette 9) | 3 | — |
 | 496 | LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE | Revier seul | FENSTER-Film (der Film bleibt beim Fenster des Films, so viele kurze Videos wie noetig) | 0 | — |
 | 497 | LA SEITENABDECKUNG VA À 100 % DE CE QUI PEUT SE JOUER, SELON LA | code | FENSTER-Koordination (Los H2 und H3: Seitenabdeckung zu 100 % des Spielbaren, der Rest benannt) | 6 | — |
-| 498 | L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR WILFRID : « C est top ». Reçu le 08.10.2026. Il | Revier seul | Los w495-ma-telefon (das neu gezeichnete Mitarbeiter-Telefon ist vom CEO angenommen, Block WORTLAUT 495, Kette 9) | 0 | — |
-| 499 | LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET | Revier seul | FENSTER-Film (der Film ist in keiner Kette, er wird dem CEO zum Herunterladen uebergeben) | 0 | — |
+| 498 | L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR PROPRIETAIRE : « C est top ». Reçu le 08.10.202 | Revier seul | Los w495-ma-telefon (das neu gezeichnete Mitarbeiter-Telefon ist vom CEO angenommen, Block WORTLAUT 495, Kette 9) | 0 | — |
+| 499 | LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À PROPRIETAIRE ICI EN TÉLÉCHARGEMENT | Revier seul | FENSTER-Film (der Film ist in keiner Kette, er wird dem CEO zum Herunterladen uebergeben) | 0 | — |
 | 500 | LA SEITENABDECKUNG NE PEUT PAS ÊTRE À 100 %, PARCE QUE DES RECETTES ONT BESOIN DES SEMIS QUI SONT SUR LE STAGIN | code | FENSTER-Koordination (Los H3: die Seitenabdeckung kann nicht 100 % erreichen, die Rezepte mit Staging-Saaten werden benannt) | 3 | — |
 | 501 | LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM. Reçu le 08.10.2026. Lancée à 11 h 00 sur la | Revier seul | FENSTER-Koordination (Kette 9 startet sofort, ohne die Aufnahmen des Films abzuwarten) | 0 | — |
 | 502 | AU TÉLÉPHONE, LES PANNEAUX DE LA DISPO DU WOCHENPLAN VONT EN HAUT, | code | Los w502-dispo-oben (am Telefon stehen die Dispo-Panels des Wochenplans oben, ueber dem Plan, dispoReihenfolge.js, Kette 10) | 7 | — |
 | 503 | LE FILM DU MITARBEITER REVIENT À LA COORDINATION, QUI LE FAIT FAIRE PAR FABLE 5.1 : LES CAPTURES SONT REFAITES, | Revier seul | FENSTER-Koordination (der Film kehrt zur Koordination zurueck, Aufnahmen ultra premium, Maximum je Thema, ausserhalb der App) | 0 | — |
 | 504 | LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE | Revier seul | FENSTER-Koordination (der Film: vorhandene Aufnahmen ergaenzt, Thema 1 DE und TR dringend, dann Thema 2, dann alles) | 0 | — |
 | 505 | LE FILM NE SE FAIT PAS PAR UN AGENT FABLE 5.1 : IL SE FAIT ICI, DANS LA FENÊTRE DE COORDINATION, PAR ELLE-MÊME | Revier seul | FENSTER-Koordination (der Film im Koordinationsfenster selbst; durch 506 aufgehoben) | 0 | — |
-| 506 | LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE WILFRI | code | FENSTER-Koordination (der Film durch einen Fable-5.1-Agenten, von der Koordination gefuehrt, um den Verbrauch zu schonen) | 1 | — |
+| 506 | LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE PROPRI | code | FENSTER-Koordination (der Film durch einen Fable-5.1-Agenten, von der Koordination gefuehrt, um den Verbrauch zu schonen) | 1 | — |
 | 507 | DEUX DÉFAUTS URGENTS SUR LE TÉLÉPHONE : ① LE DÉFILEMENT BUGUE, ON | code | — | 13 | — |
 | 508 | À PARTIR DE MAINTENANT, LE FILM NE SE FAIT QU EN ALLEMAND. Reçu le 08.10.2026, précise 496, 504 et 506. Les vid | Revier seul | FENSTER-Film (ab jetzt nur noch deutsche Videos; Beweis ausserhalb von src nach Klausel 491: output/video-mitarbeiter/LIEFERUNG/503/LIVRAISONS.txt, nur Zeilen de seit 13:22) | 0 | — |
 | 509 | LE FILM CONTINUE AVEC UN AGENT OPUS 5, DANS LE MÊME SENS. Reçu le 08.10.2026, précise 506 et 508. L agent Fable | Revier seul | FENSTER-Film (der Film geht mit einem Opus-5-Agenten weiter, nicht mehr mit Fable; Beweis: Zeilen ETAT (agent Opus 5) in output/video-mitarbeiter/LIEFERUNG/503/LIVRAISONS.txt) | 0 | — |
@@ -673,7 +673,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 514 | LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE | code | — | 11 | — |
 | 515 | SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN | code | — | 5 | — |
 | 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 21 | — |
-| 517 | LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. État : | code | — | 3 | — |
+| 517 | LA SEITENABDECKUNG CONTINUE, PUIS PROPRIETAIRE TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. Ét | code | — | 3 | — |
 | 518 | L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU | code | — | 3 | — |
 | 519 | UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG | code | — | 2 | — |
 | 520 | LA LISTE DES PRÉFIXES RATTRAPE LE CODE, ET « RÉPARER » DEVIENT UN | code | — | 4 | — |

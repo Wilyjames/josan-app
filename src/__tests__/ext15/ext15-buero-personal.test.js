@@ -206,7 +206,7 @@ describe("③ Umstellung Baustelle ↔ Büro : Verlauf, Sperre im geschlossenen 
     });
   }
 
-  it("lohn (ordre Wilfrid 28.10) stellt um ; ein Profil ohne Stammdaten- und Lohn-Recht nicht", async () => {
+  it("lohn (ordre Proprietaire 28.10) stellt um ; ein Profil ohne Stammdaten- und Lohn-Recht nicht", async () => {
     expect((await einsatzbereichSetzen({ sd, maId: "b1", ziel: "buero", ab: "2026-11-01", mutiere, drole: "lohn" })).ok).toBe(true);
     const r = await einsatzbereichSetzen({ sd, maId: "b1", ziel: "baustelle", ab: "2026-11-01", mutiere, drole: "statistiker" });
     expect(r.ok).toBe(false);

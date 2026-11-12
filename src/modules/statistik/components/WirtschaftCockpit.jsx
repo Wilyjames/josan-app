@@ -312,7 +312,7 @@ export default function WirtschaftCockpit({ ctx }) {
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
-  /* 04.09.2026, règle 2 de Wilfrid (13 h 30) · audit C-19 — UNE ALERTE QUI
+  /* 04.09.2026, règle 2 de Proprietaire (13 h 30) · audit C-19 — UNE ALERTE QUI
      NOMME UNE BAUSTELLE S'OUVRE SUR ELLE. Les lignes de WIRTSCHAFTS-ALARME
      désignaient un chantier en rouge et laissaient le lecteur le chercher à
      la main dans le tableau juste en dessous ; le geste d'ouverture existait
@@ -326,7 +326,7 @@ export default function WirtschaftCockpit({ ctx }) {
     const r = pilot.rows.find((x) => schluessel(x.baustelle) === n);
     return r ? r.baustelle : null;
   };
-  /* 04.09.2026 (16 h 45), Wilfrid : « ▸ Öffnen ne marche pas ». Il MARCHAIT — il ouvrait la ligne du Pilotage
+  /* 04.09.2026 (16 h 45), Proprietaire : « ▸ Öffnen ne marche pas ». Il MARCHAIT — il ouvrait la ligne du Pilotage
      deux blocs plus bas, hors de l'écran, sans un mot : pour l'œil, rien. Une ouverture qui n'est pas vue n'est
      pas une ouverture. La ligne visée défile au centre, prend le focus et un halo d'une seconde (.tr-fokus). */
   const [springe, setSpringe] = useState(null);

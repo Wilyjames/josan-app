@@ -1,5 +1,5 @@
 // ============================================================
-//  lv-lose L4 (09.11.2026, Wilfrid) — LA CLOCHE DU SUIVI LV.
+//  lv-lose L4 (09.11.2026, Proprietaire) — LA CLOCHE DU SUIVI LV.
 //  « Quand le budget ou une position arrive à 25 % de son total, le système
 //  doit faire une alarme. » Ce Wächter calcule, sur les VRAIES sources
 //  (state:projekte, state:rechnreg, state:rechnungzuordnung), les alarmes de

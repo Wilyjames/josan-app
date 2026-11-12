@@ -25,7 +25,7 @@ const APP = fs.readFileSync(
   new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
 describe("S013-4 — l'envoi a tous n'ecrase plus ce qui est arrive pendant la question", () => {
-  //  24.10.2026 · ordre de Wilfrid (« le bouton doit etre a cote du
+  //  24.10.2026 · ordre de Proprietaire (« le bouton doit etre a cote du
   //  einsatzplan ») : le corps de l'envoi a demenage A L'IDENTIQUE dans le
   //  fabricant unique modules/einsatzsteuerung/planSenden.js, que l'ecran
   //  WhatsApp ET le bouton neuf du Wochenplan appellent. La lecon S013-4 se

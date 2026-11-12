@@ -9,7 +9,7 @@
 //
 // Les sélecteurs d'ancre s'écrivent entre apostrophes : le compteur des ancres littérales (wortlaut-abdeckung) ne compte que les poses
 // d'ancre dans le JSX, et une feuille qui LIT une ancre ne doit pas le faire monter.
-// Tailles : les px EXACTS des planches 58-61 (décision de Wilfrid, 05.11, « px exacts partout » ; banc design.schrift-einheitlich).
+// Tailles : les px EXACTS des planches 58-61 (décision de Proprietaire, 05.11, « px exacts partout » ; banc design.schrift-einheitlich).
 // LOIS DU TERRITOIRE LOHN (styles.js « lohn — premium 05.09 ») tenues : le padding de .sec-b n'est pas touché,
 // 44 px au pouce gardés (toute hauteur réduite vit sous @media(min-width:…)), le régime en cartes sous 620 px
 // garde le dernier mot (paddings de tableau seulement au-dessus de 620 px). Tout est sous @media screen :

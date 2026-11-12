@@ -213,7 +213,7 @@ appels nus à reprendre une fois la cloche traitée — pas huit policies.
 
 **Ce qui ne change pas :** le mécanisme (§3), le fait qu'une fonction `STABLE`
 nue est appelée une fois par ligne, les mesures ③ à ⑨ du banc, et le texte de
-policy du §6 — c'est, au mot près, la forme que Wilfrid a retenue.
+policy du §6 — c'est, au mot près, la forme que Proprietaire a retenue.
 
 Je corrige plutôt que de laisser le chiffre : un inventaire faux fait croire
 qu'un chantier est plus grand qu'il n'est, et le prochain qui s'y met

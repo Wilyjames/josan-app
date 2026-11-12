@@ -21,7 +21,7 @@ Un `useEffect` à l'ouverture d'un écran n'est pas automatiquement un déclench
 | TEST 51 · le Lohnbüro pose une question à l'Einsatzleitung | Lohn → Klärung → `📨 Frage an Einsatzleitung` | `lohnKlaerungRepository.fragen` | `status = Frage gesendet` + `frageTs` | `melde({ an: "dispo:einsatzleiter", typ: "lohn_klaerung", ziel:{view:"plan"} })` | cloche de l'Einsatzleitung **et** section `KLÄRUNGEN DES LOHNBÜROS` du Durchführung-Board | `RÉSOLU` — joué 18.08 : notification unique pour un clic, âge `1 Min.`, bouton `Öffnen` présent (acquis du n°52 tenu) |
 | TEST 51 · l'Einsatzleitung répond | Durchführung → `KLÄRUNGEN DES LOHNBÜROS` → `💬 Antworten` | `lohnKlaerungRepository.antworten` | `status = Antwort erhalten` + `antwortTs`/`antwortVon` | `melde({ an: "dispo:lohn", ziel:{view:"lohn"} })` | cloche du Lohn + le fil sur le cas | `RÉSOLU` — joué 18.08 : cloche Lohn `5 → 6`, âge `Jetzt`, et la section de l'Einsatzleitung se vide aussitôt |
 
-| n°237 · la paie REFUSE une coupure carburant proposée | Lohn → Abzüge → `Ablehnen` + motif → `Ablehnung senden` | `kraftstoffRepository.lohnabzugAblehnen` | `S.lohnabzuege[].status = "abgelehnt"` + `abgelehntGrund` | `melde({ an: "dispo:kraftstoff" })` **SEUL** — rien vers `ma:`, aucun retrait de l'annonce en attente | cloche du Kraftstoff-Manager ✓ · **cloche du Mitarbeiter ✗** | `MANQUANT → RÉSOLU (n237, `75118a3`, déployé `index-CY8XYQjG.js` et RE-MESURÉ le 18.08)` : `melde({ an: "ma:"+maId, id: "ks-lohnabzug-ma:"+id, titel: "Kein Abzug vom Lohn" })`, MÊME id que la proposition ⇒ l'annonce « du wirst informiert » est REMPLACÉE, pas doublée. **Prouvé à l'écran** sur `daniel-hebinger` / 28,48 € : cloche « Kein Abzug vom Lohn … Die Differenz bleibt offen » (`Jetzt`), badge **6 → 6**, filtre `Alle` = **0** promesse / **1** issue ; compte `−28,48 €` et mois `88,00 € · −6,98 € · 81,02 €` inchangés |
+| n°237 · la paie REFUSE une coupure carburant proposée | Lohn → Abzüge → `Ablehnen` + motif → `Ablehnung senden` | `kraftstoffRepository.lohnabzugAblehnen` | `S.lohnabzuege[].status = "abgelehnt"` + `abgelehntGrund` | `melde({ an: "dispo:kraftstoff" })` **SEUL** — rien vers `ma:`, aucun retrait de l'annonce en attente | cloche du Kraftstoff-Manager ✓ · **cloche du Mitarbeiter ✗** | `MANQUANT → RÉSOLU (n237, `75118a3`, déployé `index-CY8XYQjG.js` et RE-MESURÉ le 18.08)` : `melde({ an: "ma:"+maId, id: "ks-lohnabzug-ma:"+id, titel: "Kein Abzug vom Lohn" })`, MÊME id que la proposition ⇒ l'annonce « du wirst informiert » est REMPLACÉE, pas doublée. **Prouvé à l'écran** sur `dorian-hellmann` / 28,48 € : cloche « Kein Abzug vom Lohn … Die Differenz bleibt offen » (`Jetzt`), badge **6 → 6**, filtre `Alle` = **0** promesse / **1** issue ; compte `−28,48 €` et mois `88,00 € · −6,98 € · 81,02 €` inchangés |
 | TEST 52 · le Kraftstoff propose une coupure sur salaire | Kraftstoff → Belege & Konten → `💶 Vom Lohn abziehen` | `kraftstoffRepository.lohnabzugVorschlagen` | `S.lohnabzuege[]` status `vorgeschlagen`, betrag = la dette du moment | `melde` vers `dispo:lohn` (« Lohnabzug prüfen ») **et** vers `ma:` (« Abzug vom Lohn vorgeschlagen … du wirst informiert ») | file de la Lohnbuchhaltung + cloche du Mitarbeiter | `RÉSOLU` — joué 18.08 : `⏳ LOHNABZUG VORGESCHLAGEN: 6,98 €` côté Kraftstoff, `1 OFFEN · 6,98 €` côté Lohn, et **aucun mouvement d'argent** (proposer ne coupe rien) |
 | TEST 52 · la paie CONFIRME la coupure | Lohn → Abzüge → `💶 Abzug bestätigen` | `kraftstoffRepository.lohnabzugBestaetigen` | mouvement compensatoire `+betrag` sur le compte carburant **et** `status = bestaetigt` (lu par le Lohn-Monat) | `melde` vers `ma:` (« Vom Lohn abgezogen ») et vers `dispo:kraftstoff` (« Lohnabzug bestätigt ») | compte carburant à 0 · colonnes ABZÜGE/AUSZAHLUNG du mois · cloches des deux camps | `RÉSOLU` — joué 18.08 : `−6,98 € → 0,00 €`, mois `88,00 € → 81,02 €`, ligne `✓ ABGEZOGEN · Kraftstoff 01:07 · ✓ Lohnbuchhaltung 01:08` |
 | n°239 · l'Einsatzleitung retourne une Präsenz-Kontrolle d'un mois **clos et payé** | Durchführung → Präsenz-Kontrolle → `↩ wieder öffnen` (ou `✓ Situation bestätigen`, `🔒 Kontrolle abschließen`, `Ist von/bis`, `🟢/🔴`) | `kontrolleRepository.setzen` — **`korrekturKontext` jamais appelé** ; `setIst`/`setAnwesen` — aucun repository du tout | `state:elkontrolle` écrasé · `state:ist`/`state:anwesen` écrits en silence | `logEreignis` sous le nom ORDINAIRE `kontrolle_<status>`, sans motif, sans `schichtDatum` — et **rien du tout** pour les Ist-Zeiten et la présence | écran Verlauf : indiscernable d'une réouverture dans un mois ouvert | `MANQUANT → RÉSOLU (n239, déployé `index-8kawEb7z.js`, RE-MESURÉ le 18.08)` : la garde vit dans `kontrolle.js#setzen`, l'écran la demande via `frage({ eingabe: { pflicht: true } })`, et les quatre portes sans repository passent par `korrekturFreigabe`. **Prouvé à l'écran** : boîte à motif obligatoire (`disabled` à vide), sonde `prompt`/`confirm` VIDE, `Abbrechen` n'écrit rien, et le Verlauf dit `korrektur nachtrag · bestaetigt → offen · 💬 motif · schichtDatum: 2026-08-20` — juste au-dessus de l'ancien `kontrolle offen` muet |
@@ -375,7 +375,7 @@ qui compare à l'instant du départ et non à une durée forfaitaire.
 **BALAYAGE DE FAMILLE, même fichier, même forme** : la garde de frappe du plan
 (`inTipparbeit`, branche `plan:week:` de `refresh`) était elle aussi jugée
 avant son `await` puis appliquée sans re-contrôle. C'est le bug signalé par
-Wilfrid le 06.08 — « la saisie est compromise et s'efface seule » — gardé à
+Proprietaire le 06.08 — « la saisie est compromise et s'efface seule » — gardé à
 l'entrée seulement. Corrigé dans le même commit.
 
 **Portée** : `lade` sert **20 clés `state:*`** + `plan:week:<tag>`. Le
@@ -477,7 +477,7 @@ Conséquence mesurée : le sheet propose l'action, le formulaire s'ouvre en
 entier, le bouton s'active, **et le refus n'arrive qu'après le clic final**.
 La règle est juste, elle est lue — **rien ne l'appelle quand le fait arrive
 sous les yeux de l'homme**. C'est la troisième forme de défaut, et elle
-contredit une décision écrite de Wilfrid (08.08).
+contredit une décision écrite de Proprietaire (08.08).
 
 **LE SENS MIROIR, MESURÉ LE 20.08 — même déclencheur manquant.**
 ```
@@ -775,7 +775,7 @@ qu'il était et tel qu'il est.
 
 ```
 geste           : une entrée « [→ (n) » est ecrite dans docs/ANFORDERUNGEN-WORTLAUT.md
-                  (par une session en conversation DIRECTE avec Wilfrid — jamais par un worker)
+                  (par une session en conversation DIRECTE avec Proprietaire — jamais par un worker)
 commande        : Write / Edit, puis git add, puis git commit
 ecriture        : le fichier, puis l'objet git, puis l'histoire
 declencheur     : ***AUCUN***
@@ -820,9 +820,9 @@ ecran aval      : le terminal de l'auteur, qui recoit le numero ET ses lignes
 - il **ne bloque pas** pour une raison d'outillage (node hors PATH,
   vérificateur absent) : il **avertit à voix haute** et laisse passer ;
 - il **ne propose aucun numéro** : numéroter le Wortlaut est un acte de
-  Wilfrid ;
+  Proprietaire ;
 - `git commit --no-verify` reste ouvert : **un garde, pas une serrure**. Un
-  garde qui pourrait enfermer Wilfrid hors de son propre document serait un
+  garde qui pourrait enfermer Proprietaire hors de son propre document serait un
   défaut de plus.
 
 ### BALAYAGE — LE MÊME MOTIF AILLEURS
@@ -1018,8 +1018,8 @@ la session `chefin` voit `master` dans la case partagée et **ne le corrige pas*
 fonction** — rend **6 personnes / 5 fonctions**, identique sous `chefin` et sous `master`.
 
 - **`n°308` — LE DÉCLENCHEUR EXISTAIT, IL LISAIT LA MAUVAISE VALEUR.** Chemin : *le temps passe (ou le plan se termine)* → `offeneRueckgaben` (calcul, `MaterialVerfolgung.useMemo` + `MaterialWaechter.useMemo`) → `ueberfaellig` + `grund` → **① `materialVorschlaege`** → `MaterialVorschlaege.jsx` → écran `🤖 Vorschläge` de la Disposition ; **② `rueckgabeFaelligNotifikationen`** (autre module) → `MaterialWaechter` → `notificationsRepository.sendeAlle` → cloche du Mitarbeiter **et** cloche `dispo:material`.
-  Avant le `n°308`, ① et ② lisaient la MÊME condition (`einsatzVorbei`). Depuis, ① lit l'union et ② reste sur la fin d'Einsatz : **deux effets, deux déclencheurs, par décision de Wilfrid** (Wortlaut 163).
-- ⚠ **UNE TROISIÈME CLOCHE QUE LE WORTLAUT 163 NE NOMME PAS** : `rueckgabeFaelligNotifikationen` émet AUSSI `…:dispo` (`an: "dispo:material"`, texte « Einsatz beendet, Material noch draußen »). Ce n'est ni la notification au Mitarbeiter de ① ni le Vorschlag de ②. Elle reste **exactement où elle était** (`einsatzVorbei`) — ne rien changer est le seul choix qui n'invente pas de règle. Question ouverte consignée dans `FRAGEN-WILFRID.md`.
+  Avant le `n°308`, ① et ② lisaient la MÊME condition (`einsatzVorbei`). Depuis, ① lit l'union et ② reste sur la fin d'Einsatz : **deux effets, deux déclencheurs, par décision de Proprietaire** (Wortlaut 163).
+- ⚠ **UNE TROISIÈME CLOCHE QUE LE WORTLAUT 163 NE NOMME PAS** : `rueckgabeFaelligNotifikationen` émet AUSSI `…:dispo` (`an: "dispo:material"`, texte « Einsatz beendet, Material noch draußen »). Ce n'est ni la notification au Mitarbeiter de ① ni le Vorschlag de ②. Elle reste **exactement où elle était** (`einsatzVorbei`) — ne rien changer est le seul choix qui n'invente pas de règle. Question ouverte consignée dans `FRAGEN-PROPRIETAIRE.md`.
 
 ## `rueckgabe_faellig` — chemin geste → effet, PROUVÉ AUX DEUX BOUTS (21.08.2026)
 
@@ -1305,7 +1305,7 @@ destinataire a **LUES** — c'est-à-dire exactement le critère que le §11 int
 lue »). Une disparition par **pression mémoire** n'est pas une résolution.
 
 **RIEN N'EST TRANCHÉ ICI** : « quand ce problème est-il réglé ? » est porté à
-`FRAGEN-WILFRID` **`Q14`** avec ses quatre branches opposées ; la file l.182 passe
+`FRAGEN-PROPRIETAIRE` **`Q14`** avec ses quatre branches opposées ; la file l.182 passe
 `OPEN` → `RESERVE`, condition de sortie = cette réponse.
 
 
@@ -1584,7 +1584,7 @@ et ni la remise ni son échec n'apparaissent au centre de notifications. Les
 deux `state:notifv2` du tick ne sont donc **pas** cette notification-là.
 L'énoncé du TEST 65 **n'exige aucune notification** : ce n'est pas un
 déclencheur manquant au sens de la famille (iii), c'est une question de
-conception. Rendue à Wilfrid, ligne `P3` en `RESERVE`.
+conception. Rendue à Proprietaire, ligne `P3` en `RESERVE`.
 
 ## TEST 66 — événement → effet, 22.08.2026
 
@@ -1791,7 +1791,7 @@ déclenche **rien** — aucune notification, aucune revue des Zuordnungen en
 cours, alors que le Wortlaut 23.07 (3) impose des Meldungen étagées **pour le
 TÜV** (2 mois / 1 mois / 1 semaine). Le permis n'a pas d'équivalent écrit.
 **Aucun `n<NNN>` nommé** : aucune clause ne l'exige, et inventer une règle de
-rappel serait décider à la place de Wilfrid. Posé ici comme **fait mesuré**.
+rappel serait décider à la place de Proprietaire. Posé ici comme **fait mesuré**.
 
 ### Geste → effet · POSER UN NOM DANS UNE CELLULE DU PLAN — 22.08.2026
 
@@ -1957,7 +1957,7 @@ une cle qui appartient a quelqu'un d'autre, et `auth-js` la protege par `navigat
 **Verifier que l'effet manque AVANT de cabler ce qui devrait le produire.**
 
 | **un autre navigateur ecrit une cle partagee** | selecteur de langue de l'en-tete (onglet A) | `sSet("app:ui")` → `storage.set` → `UPDATE app_state` | trame `postgres_changes` sur `realtime:app_state_rt` | `App.jsx` l.704 `planifie` → debounce 180 ms l.702 → `refresh` → `queryClient.invalidateQueries()` ; **et** `datencenter/hooks.js` l.39 | tout ecran monte de l'onglet B | **JOUE 26.08, deux onglets, production** : ecran de B a **+273 ms** de la trame (**+980 ms** du geste, apres correctif) | `PROVED` |
-| **le canal temps reel est REFUSE par le serveur** | aucun — c'est un fait, pas un geste | `.subscribe(statut)` | `phx_reply {"status":"error"}` | `kanalstatus.kanalStatusLeser` | **AUCUN ecran, et c'est la decision : la regle d'affaires appartient a Wilfrid.** Le declencheur mene a la CONSOLE | **JOUE 26.08** : avant, 0 message pour 3 refus (famille (ii)) ; apres, 1 message pour 4 refus, puis `wieder verbunden`. Le filet des 15 s prend le relais des donnees : **+7 672 ms**, rien de perdu | `PROVED` |
+| **le canal temps reel est REFUSE par le serveur** | aucun — c'est un fait, pas un geste | `.subscribe(statut)` | `phx_reply {"status":"error"}` | `kanalstatus.kanalStatusLeser` | **AUCUN ecran, et c'est la decision : la regle d'affaires appartient a Proprietaire.** Le declencheur mene a la CONSOLE | **JOUE 26.08** : avant, 0 message pour 3 refus (famille (ii)) ; apres, 1 message pour 4 refus, puis `wieder verbunden`. Le filet des 15 s prend le relais des donnees : **+7 672 ms**, rien de perdu | `PROVED` |
 | **l'application ferme elle-meme un canal** (demontage React, changement de topic) | quitter une conversation / demonter l'ecran | `subscribeBroadcast` → fonction de retour | `removeChannel` | `kanalstatus.kanalAbsichtlichSchliessen` puis `CLOSED` | aucun — l'attendu est **le silence** | **banc `n342` Ⓓ sur le VRAI module** ; ⚠ **NON joue a l'ecran** : l'arete `removeChannel` etait COUPEE avant ce tick (`null` passe a la place du canal, `catch` vide) — file `P3` neuve | `BANC` |
 | **un nom sans dossier est saisi dans une cellule du plan** | champ `GEMELDET ALS` / `ABGERECHNET ALS` du Kasten | `App.jsx#setP` → `zellenEntscheidung` → `tuer(ma, funktion, NAME)` → `darfEingeplantWerden` | **AUCUNE écriture** — `patch: null`, aucun `PATCH app_state` (mesuré : 8 `GET`, 0 `PATCH`, version figée à 12) | toast `⛔ <nom> kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen`, cellule **vide** · `n°343` |
 | **le même nom est ressaisi (geste répété)** | idem | idem | **toujours aucune** écriture | même refus, même motif — le refus est idempotent · `n°343` |

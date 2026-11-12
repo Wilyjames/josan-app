@@ -6,7 +6,7 @@
 //  QUAND. »
 //
 //  Joué en production sur un compte RÉEL (`asaphnana@yahoo.fr`, autorisé
-//  nommément par Wilfrid), puis rétabli aussitôt :
+//  nommément par Proprietaire), puis rétabli aussitôt :
 //
 //      avant  : ✓ Aktiv        · [Reset] [Deaktivieren] [Löschen]
 //      après  : ⛔ Deaktiviert  · [Reset] [Aktivieren]   [Löschen]

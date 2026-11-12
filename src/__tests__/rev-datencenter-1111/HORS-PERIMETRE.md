@@ -19,10 +19,10 @@ Correction : dans `berlinDatum`, si `/^\d{1,2}\.\d{1,2}\.\d{4}$/` → rendre la 
 Le centre la compte désormais dans la couverture (rev-datencenter 5 et 6) mais ne la LISTE pas (décision du parcours : ne pas toucher `sammleDokumente`).
 Proposition : un champ fichier facultatif dans ce formulaire — décision de la Verwaltung, pas une faute à corriger d'office.
 
-## R3 — TRANCHÉ par Wilfrid (décision n° 13, DECISIONS-1111) : INCHANGÉ, rien n'est caché à aucun profil (non livré, voulu) — `src/modules/datencenter/lesungHook.js:80`
+## R3 — TRANCHÉ par Proprietaire (décision n° 13, DECISIONS-1111) : INCHANGÉ, rien n'est caché à aucun profil (non livré, voulu) — `src/modules/datencenter/lesungHook.js:80`
 La Deckungslage (« Pflicht offen / nicht gedeckt ») est calculée et montrée à tout profil qui ouvre le centre.
 La cacher à un profil = retirer ce qu'il voit aujourd'hui : décision réservée au propriétaire. Aucun voile n'est livré
-(rien n'est caché ; pas d'interrupteur ajouté). Si Wilfrid tranche : filtrer `lage.faelle` par `sichtbareKategorien(drole)`
+(rien n'est caché ; pas d'interrupteur ajouté). Si Proprietaire tranche : filtrer `lage.faelle` par `sichtbareKategorien(drole)`
 (catégorie `ma_dokument`) dans `DatencenterView.jsx` derrière un interrupteur AUS (`app_config.read_from`, runbook docs/schalter/).
 
 ## H4 — `src/modules/dokumentation/__tests__/buecher.test.js:633-636` (dokumentation) — rouge DÉJÀ sur la base

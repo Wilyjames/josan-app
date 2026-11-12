@@ -1,4 +1,4 @@
-// Verif ponctuelle (lecture seule) : staging retabli (18h, mot de Wilfrid) ?
+// Verif ponctuelle (lecture seule) : staging retabli (18h, mot de Proprietaire) ?
 import { chromium } from "@playwright/test";
 import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mjs";
 import { navigieren, wiederholtPruefen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";

@@ -2,7 +2,7 @@
 //  06.09.2026 — QUI A FAIT QUOI : LE « QUI » EST UN HOMME, PAS UNE BOÎTE
 //  AUX LETTRES.
 //
-//  ORDRE DE WILFRID (03 h 40), mot à mot : « qui (nom de la personne,
+//  ORDRE DE PROPRIETAIRE (03 h 40), mot à mot : « qui (nom de la personne,
 //  jamais une adresse e-mail seule : si la ligne ne porte qu'un e-mail,
 //  montre le nom devant et l'e-mail en petit) ».
 //

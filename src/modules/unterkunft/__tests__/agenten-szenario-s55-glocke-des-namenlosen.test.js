@@ -23,7 +23,7 @@
 //  ROUGE le fait que la cloche ne se retire PAS quand un compte
 //  correspondant (`gleicherName`, casse et espaces ignores) est cree en
 //  Stammdaten. C'est la loi, pas un defaut — WORTLAUT 168, VERBATIM
-//  (docs/ANFORDERUNGEN-WORTLAUT.md l.3707, decision de Wilfrid du 26.08,
+//  (docs/ANFORDERUNGEN-WORTLAUT.md l.3707, decision de Proprietaire du 26.08,
 //  « q14)b ») :
 //    « le probleme est regle quand L'OCCUPATION DISPARAIT (maison
 //      supprimee, journee retiree) — pas quand le sejour se termine,

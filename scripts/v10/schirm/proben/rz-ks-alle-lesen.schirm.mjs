@@ -11,7 +11,7 @@
 //
 //  Si le sol porte deja une date jouable, c'est LUI qui a raison et c'est le
 //  cahier qui s'aligne : REZEPTE §7.10, « le sol fait foi », la regle que
-//  Wilfrid a posee pour la decision n°7. Si le sol porte une date impossible
+//  Proprietaire a posee pour la decision n°7. Si le sol porte une date impossible
 //  (une journee deja payee, par exemple), alors il faut rejouer la chaine.
 //  Cette sonde ne tranche pas : elle rapporte, pour CHAQUE carte de l'onglet
 //  « ⛽ Anfragen », l'homme, le chantier, le statut, le montant et surtout la

@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · t9 — LA CASE DE L'EINSATZLEITER : QUI A DROIT A L'UNTERKUNFT.
 //
-//  Wilfrid, 24.10.2026, correction du concept du 22.10 :
+//  Proprietaire, 24.10.2026, correction du concept du 22.10 :
 //  « pour le module Unterkunft, tout doit d'abord passer par l'Einsatzleiter
 //    et le Wochenplan. C'est l'Einsatzleiter qui indique EN COCHANT
 //    "Unterkunft" qui a droit a l'Unterkunft ou pas — une simple case a

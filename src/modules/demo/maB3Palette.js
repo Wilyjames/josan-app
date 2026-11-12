@@ -1,8 +1,8 @@
-// B3 · DONNÉES de la démo « palette » (Tank, Material, Meine Woche, véhicule de MA-13) : celles des images de Wilfrid.
+// B3 · DONNÉES de la démo « palette » (Tank, Material, Meine Woche, véhicule de MA-13) : celles des images de Proprietaire.
 // Dossier modules/demo (dispensé du contrôle des écritures de l'app, comme les autres semis) : jamais lu par l'app ;
 // seul le fragment ../maB3/seedPalette.maB3.js (DEV, ?welt=palette) l'importe.
 // Les écritures passent par les dépôts du mode démo (storage en mémoire), jamais par un SQL.
-// B3 · données de démonstration LOCALES (?dev=ma, mode démo) = celles des images de la palette de Wilfrid
+// B3 · données de démonstration LOCALES (?dev=ma, mode démo) = celles des images de la palette de Proprietaire
 // (maquettes/palette/ecrans/tank.png). Écrites par les magasins du dépôt (state:fuelreq), jamais par un SQL.
 import { sSet, sGet, setDemo } from "../../lib/storage.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";

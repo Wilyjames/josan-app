@@ -212,7 +212,7 @@ Corrélation : `P-TEST52-ABZUG` · objet `T4-MA-STORNO` · mois `2026-08`.
 Kraftstoff-Konto T4-MA-STORNO   −6,98 €   Verlauf (1)
 Lohn-Monat 2026-08              T4-MA-STORNO  Brutto 88,00 €  Abzüge –  Auszahlung 88,00 €
 Summe                           19:00 · 88,00 € · – · 88,00 €
-témoins                         daniel-hebinger −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T14-MA-C 0,00 €
+témoins                         dorian-hellmann −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T14-MA-C 0,00 €
 ```
 
 **ACTION** — Kraftstoff propose 6,98 € (01:07) ; Lohnbuchhaltung confirme (01:08).
@@ -245,15 +245,15 @@ personne — c'est la contre-épreuve du diff ci-dessus.
 
 ## n°237 REVERS — la promesse remplacée par son issue (18.08, chunk `index-CY8XYQjG.js`)
 
-Corrélation : `P-TEST52-N237-B` · objet `daniel-hebinger` · mois `2026-08` ·
+Corrélation : `P-TEST52-N237-B` · objet `dorian-hellmann` · mois `2026-08` ·
 montant `28,48 €`. Chunk lu au `script[src]` **avant** le geste.
 
 **BEFORE**
 
 ```
-cloche daniel-hebinger    badge 6   « Abzug vom Lohn vorgeschlagen — 28,48 € … Die Lohnbuchhaltung prüft; du wirst informiert. »   21 Min.
-Lohn → Abzüge             daniel-hebinger 28,48 € ⏳ WARTET AUF ENTSCHEIDUNG   en-tête « 1 OFFEN · 28,48 € »
-Kraftstoff-Konto          daniel-hebinger −28,48 €   badge ⏳ LOHNABZUG VORGESCHLAGEN: 28,48 €
+cloche dorian-hellmann    badge 6   « Abzug vom Lohn vorgeschlagen — 28,48 € … Die Lohnbuchhaltung prüft; du wirst informiert. »   21 Min.
+Lohn → Abzüge             dorian-hellmann 28,48 € ⏳ WARTET AUF ENTSCHEIDUNG   en-tête « 1 OFFEN · 28,48 € »
+Kraftstoff-Konto          dorian-hellmann −28,48 €   badge ⏳ LOHNABZUG VORGESCHLAGEN: 28,48 €
 Lohn-Monat 2026-08        Summe 19:00 · 88,00 € · −6,98 € · 81,02 €
 témoins                   22zxqsj −0,59 € · T4-MA-STORNO 0,00 €
 ```
@@ -265,10 +265,10 @@ nachgereicht, Differenz wird mit dem Mitarbeiter geklaert »*. Le bouton
 **AFTER**
 
 ```
-cloche daniel-hebinger    badge 6   « Kein Abzug vom Lohn — 28,48 € … Nicht vom Lohn abgezogen — <motif>. Die Differenz bleibt offen. »   Jetzt
+cloche dorian-hellmann    badge 6   « Kein Abzug vom Lohn — 28,48 € … Nicht vom Lohn abgezogen — <motif>. Die Differenz bleibt offen. »   Jetzt
                           filtre « Alle » : 0 × « Abzug vom Lohn vorgeschlagen » · 1 × « Kein Abzug vom Lohn »
-Lohn → Abzüge             daniel-hebinger 28,48 € ✕ ABGELEHNT + motif   en-tête « 1 OFFEN » DISPARU
-Kraftstoff-Konto          daniel-hebinger −28,48 €   ← INCHANGÉ ; badge remplacé par le bouton « 💶 Vom Lohn abziehen »
+Lohn → Abzüge             dorian-hellmann 28,48 € ✕ ABGELEHNT + motif   en-tête « 1 OFFEN » DISPARU
+Kraftstoff-Konto          dorian-hellmann −28,48 €   ← INCHANGÉ ; badge remplacé par le bouton « 💶 Vom Lohn abziehen »
 Lohn-Monat 2026-08        Summe 19:00 · 88,00 € · −6,98 € · 81,02 €   ← INCHANGÉ
 témoins                   INCHANGÉS
 ```
@@ -527,7 +527,7 @@ de toasts armé **avant** chaque geste, désarmé dans le même tick.
 
 **BEFORE** — chunk `index-Bwz-hTro.js`. Demande `P-K54` de `T14-MA-B`,
 `ANGENOMMEN · 🧾 TANKBELEG FEHLT`, `Freigegeben 7,00 €`, `Gesendet 7,00 €`.
-Compte Kraftstoff du MA `0,00 €`. Comptes voisins `daniel-hebinger −28,48 €`,
+Compte Kraftstoff du MA `0,00 €`. Comptes voisins `dorian-hellmann −28,48 €`,
 `22zxqsj −0,59 €`, `T4-MA-STORNO 0,00 €`. Brut d'aout `Summe 3 · 19:00 · 88,00 €`.
 
 **ACTION ①** — depot de TROIS justificatifs sur la MEME demande, en DEUX gestes
@@ -596,7 +596,7 @@ differentiel A→B→A' sur le seul `<select>` du Tausch — **rien envoye**.
 | Tausch — bouton, Schicht choisie | **`disabled: false`**, message disparu (`value = "2:3:0"`) |
 | Tausch — apres re-vidage | `disabled: true` + `Grund oder Schicht angeben` — l'etat A' est rendu |
 | Sol | `Summe 3 · 19:00 · 88,00 € · −6,98 € · 81,02 €` · `16 OFFEN` · `LOHN-GRUNDLAGE 88,00 €` |
-| Comptes carburant | `daniel-hebinger −28,48 €` · `22zxqsj −0,59 €` · `T14-MA-B 0,00 €` · `T4-MA-STORNO 0,00 €` |
+| Comptes carburant | `dorian-hellmann −28,48 €` · `22zxqsj −0,59 €` · `T14-MA-B 0,00 €` · `T4-MA-STORNO 0,00 €` |
 | Console | **0 erreur** |
 
 ### EXPECTED_CHANGES
@@ -706,7 +706,7 @@ FREIGEGEBEN — BELEG FEHLT (1)
   T4-MA-STORNO · 🛠 T12-A · 🧾 BELEG FEHLT SEIT 3 TAGEN · 14.08. 08:29
   Vorschlag 6,98 €  Freigegeben 6,98 €  Gesendet 6,98 €
   actions : [🔔 Erinnern] [🚫 Beleg verloren] [💬 Chat (0)]
-MITARBEITER-KONTEN (4) : daniel-hebinger −28,48 € · 22zxqsj −0,59 €
+MITARBEITER-KONTEN (4) : dorian-hellmann −28,48 € · 22zxqsj −0,59 €
                          T14-MA-B 0,00 € · T4-MA-STORNO 0,00 € (Verlauf 2)
 BELEG ERHALTEN — PRUEFUNG (1) : T14-MA-B · 8,62 / 7,00 / 7,00 · Beleg 7,00 €
 ```
@@ -763,7 +763,7 @@ TEST 58).
 · Cote GESTIONNAIRE, Kraftstoff -> Belege & Konten -> BELEG ERHALTEN — PRUEFUNG (1) : pieces `📎 Beleg 1/2/3`,
   actions offertes = `✓ Eingabe behalten (7,00 €)` · `🔍 OCR übernehmen (7,00 €)` · `✎ Korrigieren`. Sonde DOM :
   `input[type=file]` dans `.kf-pruef` = **0**. Aucune occurrence de « nachreichen / hinzufügen / ergänz » dans la page.
-· Comptes : `daniel-hebinger −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €`.
+· Comptes : `dorian-hellmann −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €`.
 
 **ACTION**
 · ① porte neuve « ➕ Beleg nachreichen » -> `P-N249-zweiter-beleg.pdf` + **0 €** declare -> `Nachreichen`.
@@ -859,7 +859,7 @@ dans la fenêtre 00:00–02:00. Rien d'autre.
 **UNEXPECTED_CHANGES** : **aucun**. Sol identique au centime —
 `LOHN-GRUNDLAGE AUGUST 2026 Summe 3 · 19:00 · 88,00 € · – · 88,00 €`,
 `MONATSABSCHLUSS — August 2026 · 16 OFFEN`,
-`KONTEN — SALDEN & AUFRECHNUNG (4)` = `daniel-hebinger −28,48 € · 22zxqsj −0,59 € ·
+`KONTEN — SALDEN & AUFRECHNUNG (4)` = `dorian-hellmann −28,48 € · 22zxqsj −0,59 € ·
 T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €`, badges de navigation `PLANUNG 6 · Kraftstoff 1 ·
 Leistungsnachweise 5 · KOMMUNIKATION 4 · Bestätigungen 2 · Mitteilungen 1 · Anträge 1`.
 **0 erreur console**, **705/706 requêtes en `200`, aucune `4xx/5xx`** sur
@@ -1258,7 +1258,7 @@ Toutes les lectures ci-dessous ont eu lieu **après rechargement complet**.
 | `state:lohnkonfig` | ▸ **Konditionen** | valeurs de champ (pas d'innerText) : `NZ 25` · `SZ 50` · `FZ 125` · ÜZ vide=Standard ; 7 Vertragsarten portent `ABWEICHEND` ; `Ausfall (bezahlt): Zuschläge einrechnen` cochée |
 | `state:nachweis` | ▸ **Nachweis** · T4-MA-STORNO · août | `Teilzeit 80 h` ; `Do 20.08. · 100 SI · 07:00-15:00 · Pause 0,5 · 7,5` ; `Grundlohn 7,5 × 15,00 € = 112,50 €` ; `100–SI 7,5 × 7,00 € = 52,50 €` ; **`Lohnkosten-Gesamt 165,00 €`** ; AZK `Soll 80 / Ist 7,5 / Abbau 72,5 / NEU −72,5` |
 | `state:buero` + `state:buerokonfig` | ▸ **Büro** août | 3 lignes : `2026-08-03 T14-MA-B 6 ✓ADMIN`, `2026-08-10 T4-MA-STORNO 4 ✓ADMIN`, `2026-08-26 ⚠UNBEKANNT·22ZXQSJ 7,5 ✓ADMIN` ; Ventilation `T14-MA-B FIX 15 h/0,00 € · 6 h/3000,00 € · Soll 168`, `T4-MA-STORNO 4 h/88,00 € · 4 h/60,00 €`, `UNBEKANNT 7,5 h/135,00 €` |
-| `state:lohnklaerung` | ▸ **Klärung** août | `FÜR LOHN FREIGEGEBEN · 3` ; 3 candidats nommés (`T4-MA-STORNO 06.08 T14-BAU-PRAESENZ`, `Daniel Hebinger 16.08 T10-BAU-CONFIRM`, `T14-MA-C 23.08 T18-BAU-NACH-KRANK`) |
+| `state:lohnklaerung` | ▸ **Klärung** août | `FÜR LOHN FREIGEGEBEN · 3` ; 3 candidats nommés (`T4-MA-STORNO 06.08 T14-BAU-PRAESENZ`, `Dorian Hellmann 16.08 T10-BAU-CONFIRM`, `T14-MA-C 23.08 T18-BAU-NACH-KRANK`) |
 | `state:lohnabschluss` | ▸ **Monatsabschluss** août | `16 OFFEN` (`4 · ✓ · ✓ · 6 · ✓ · 6`) — **non discriminant**, voir RÉSERVE (b) |
 
 Un écran vide après migration serait un défaut, pas un creux : **aucun ne l'est**.
@@ -1326,9 +1326,9 @@ prouvé ci-dessus, c'est que **l'autorisé lit et écrit encore**. Que
 fichier), jamais à l'écran : le compte porte `administrator`, et
 `🔀 Profil wechseln` ne change **que le profil affiché** — le jeton ne bouge pas,
 c'est écrit noir sur blanc dans `20260724160000_p9g_jwt_multi_rollen.sql`. Les
-comptes Zugänge sont désactivés (Wilfrid, 18.08) : ni réactivation, ni
+comptes Zugänge sont désactivés (Proprietaire, 18.08) : ni réactivation, ni
 déconnexion pour tester l'anon. **Condition de sortie** : un compte non-Lohn
-réactivé par Wilfrid. Portée en `RESERVE(compte)` dans RETEST-QUEUE.
+réactivé par Proprietaire. Portée en `RESERVE(compte)` dans RETEST-QUEUE.
 
 **(b) `state:lohnabschluss` et `state:bueroabschluss` n'ont aucun témoin
 aujourd'hui.** Aucune clôture n'existe en production : août a été **rouvert** par
@@ -1729,7 +1729,7 @@ BEFORE (chunk `index-Cn_507Rb.js`)
 - `FINALTEST Funkgerät` : `5 im Lager · 0 draußen` ; KPI `1 · 1 · 6 · 0` ; `ECHTZEIT (29)`.
 
 ACTION 1 — deux remises sur la MÊME position, à DEUX porteurs
-- `23:41 · Ausgabe · 2 · T12-B · Bertan Bogazkaya`
+- `23:41 · Ausgabe · 2 · T12-B · Bertil Bornemann`
 - `23:42 · Ausgabe · 1 · T12-B · Chris Tekoh`
 - état : `2 im Lager · 3 draußen` ; KPI `2 · 2 · 9 · 0` ; `ECHTZEIT (30)`.
 
@@ -1741,10 +1741,10 @@ MESURE — les deux boîtes, au même instant, sur la même position
 
 ACTION 2 — un seul `Stornieren` depuis l'Übersicht
 - `23:42 · 1 · Chris Tekoh` → **STORNIERT**
-- `23:41 · 2 · Bertan Bogazkaya` → **STORNIERT**
+- `23:41 · 2 · Bertil Bornemann` → **STORNIERT**
 - `23:44` deux `STORNO-RÜCKBUCHUNG` (`2` puis `1`), retour au Lager.
 
-UNEXPECTED_CHANGES — c'est LE défaut : le matériel de **Bertan Bogazkaya** est
+UNEXPECTED_CHANGES — c'est LE défaut : le matériel de **Bertil Bornemann** est
 rentré par un geste qui ne l'a nommé NULLE PART (la ligne disait
 `👤 zuletzt bei Chris Tekoh`, la boîte ne portait qu'un total).
 
@@ -1755,13 +1755,13 @@ APRÈS CORRECTIF (chunk `index-CdpKXgYp.js`, Version ID
   `⚠ Betrifft die GANZE Position — nicht nur eine Übergabe`
   `2× Ausgabe:`
   `• 18.08.2026, 23:58 · 1 · Chris Tekoh`
-  `• 18.08.2026, 23:57 · 2 · Bertan Bogazkaya`
+  `• 18.08.2026, 23:57 · 2 · Bertil Bornemann`
   `→ zurück ins Lager (sofort, ohne Prüfung)`
 - exécuté : **mêmes effets qu'avant** (deux `STORNIERT`, deux Rückbuchungen) —
   seule l'ANNONCE a changé, jamais le magasin.
 
 CONTRE-ÉPREUVE — une position à UNE seule remise
-- `1 Stück` · `1× Ausgabe:` · `• 18.08.2026, 23:59 · 1 · Bertan Bogazkaya`
+- `1 Stück` · `1× Ausgabe:` · `• 18.08.2026, 23:59 · 1 · Bertil Bornemann`
   (le correctif ne gonfle pas ce qui est étroit).
 
 VOISIN re-joué sur le bundle neuf — `↩ Storno` du Journal
@@ -2052,7 +2052,7 @@ Deux Ausgaben par la vraie porte (`📦 Artikel ▸ Ausgeben / Zurücknehmen ▸
 starten`), champs relus à leur `value`, bouton né `disabled: true` jusqu'au motif obligatoire
 « Warum NICHT ein Eingeplanter? » :
 
-1. `T12-B` · Menge **2** · `direkt` · **Bertan Bogazkaya** · `einsatzbereit` · « P-N264 Kampagnenkontrolle »
+1. `T12-B` · Menge **2** · `direkt` · **Bertil Bornemann** · `einsatzbereit` · « P-N264 Kampagnenkontrolle »
 2. `T12-B` · Menge **1** · `direkt` · **Chris Tekoh** · `einsatzbereit` · « P-N264 … zweiter Traeger »
 
 ### AFTER (état B — LE VERDICT)
@@ -2060,7 +2060,7 @@ starten`), champs relus à leur `value`, bouton né `disabled: true` jusqu'au mo
 |---|---|
 | `ECHTZEIT-ÜBERSICHT` | **(31)** — deux lignes là où il y en avait une |
 | ligne 1 | `📦 FINALTEST Funkgerät \| **1** \| Chris Tekoh \| T12-B \| Chris Tekoh \| Ausgabe \| 19.08.2026 \| ZUGEWIESEN` |
-| ligne 2 | `📦 FINALTEST Funkgerät \| **2** \| Bertan Bogazkaya \| T12-B \| Bertan Bogazkaya \| Ausgabe \| 19.08.2026 \| ZUGEWIESEN` |
+| ligne 2 | `📦 FINALTEST Funkgerät \| **2** \| Bertil Bornemann \| T12-B \| Bertil Bornemann \| Ausgabe \| 19.08.2026 \| ZUGEWIESEN` |
 | ligne LAGER | `📦 FINALTEST Funkgerät \| 2 \| Lager \| — \| — \| Ausgabe \| 19.08.2026 \| IM LAGER` |
 | KPI | `2 · 2 · 9 · 0` — la répartition ne crée ni article, ni chantier, ni pièce |
 | contre-épreuve, même écran | `P-TEST40-Kegel \| 6 \| Alex Nguefack \| T12-C` — **UNE** ligne, un seul porteur |
@@ -2080,8 +2080,8 @@ annulé.
 Chunk `index-B6lhuXa_.js` (Version `a0f492b5-5939-4ab1-82a5-8f60e5e2dda9`), banc 14/14 vert :
 l'aperçu a rendu `(30)` et **UNE** ligne `FINALTEST Funkgerät \| 3 \| Chris Tekoh \| T12-B` —
 la ligne du défaut, mot pour mot. Cause lue au `🕓 Journal`, pas devinée : quatre Ausgaben
-**STORNIERT** du 18.08 (`23:41 · 2 Bertan`, `23:42 · 1 Chris`, `23:58 · 1 Chris`,
-`23:59 · 1 Bertan`) dont les `STORNO-RÜCKBUCHUNG` sont bookées par le LAGER
+**STORNIERT** du 18.08 (`23:41 · 2 Bertil`, `23:42 · 1 Chris`, `23:58 · 1 Chris`,
+`23:59 · 1 Bertil`) dont les `STORNO-RÜCKBUCHUNG` sont bookées par le LAGER
 (`erfasst von wilfried_r@yahoo.fr`) : le solde du CHANTIER retombe juste, le solde PERSONNEL
 gardait un fantôme — Chris pesait 3 au lieu de 1 et absorbait tout le disponible. Garde
 ajoutée : `!storniert && !fehlgeschlagen`, déjà écrite deux fois dans le même fichier.
@@ -2089,7 +2089,7 @@ ajoutée : `!storniert && !fehlgeschlagen`, déjà écrite deux fois dans le mê
 ### SOL RENDU
 `✕ Ganze Position stornieren` (n°261, re-joué sur le bundle neuf) : la boîte annonce
 `FINALTEST Funkgerät · 3 Stück · T12-B` · `⚠ Betrifft die GANZE Position` · `2× Ausgabe:` ·
-`• 19.08.2026, 02:40 · 1 · Chris Tekoh` · `• 19.08.2026, 02:40 · 2 · Bertan Bogazkaya`,
+`• 19.08.2026, 02:40 · 1 · Chris Tekoh` · `• 19.08.2026, 02:40 · 2 · Bertil Bornemann`,
 Grund obligatoire, bouton né `disabled: true`. Après : `ECHTZEIT (29)`, KPI `1 · 1 · 6 · 0`,
 `FINALTEST Funkgerät 5 \| Lager \| ZURÜCK IM LAGER` (`5 im Lager` sur sa carte),
 `P-TEST40-Kegel · 4 im Lager · 6 draußen`, `RÜCKGABEN OFFEN (1)` — état A à l'identique.
@@ -2292,7 +2292,7 @@ un `import('/src/…')` console, qui fabriquerait une seconde instance.
 
     Leitstand ▸ Belege & Konten   FREIGEGEBEN — BELEG FEHLT (1) · BELEG ERHALTEN — PRÜFUNG (1) · ABGESCHLOSSEN (0)
     Anfragen ▸ en-tête           6,98 € bisher diesen Monat · 11,39 € hochgerechnet
-    Konten (4)                   daniel-hebinger −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €
+    Konten (4)                   dorian-hellmann −28,48 € · 22zxqsj −0,59 € · T14-MA-B 0,00 € · T4-MA-STORNO 0,00 €
     Cloche T4-MA-STORNO          aria-label="Benachrichtigungen (37)" · ZU ERLEDIGEN 35 · 0 ligne « Tankbeleg »
     state:notifv2                v764 · 354 entrées · 0 id `ks-beleg-mahnung:` · 0 id `beleg-fehlt:`
     state:fuelreq                v67 · 4 anfragen / 5 transaktionen / 5 belege
@@ -2565,7 +2565,7 @@ chunk de sortie `index-rX2WSb4-.js` (Version ID `abc1b79d-5d55-46ab-bea6-4db9511
 
 **BEFORE** — `state:notifv2` **v776**, **354** messages.
 · `material_ausgegeben` : **27**, chez **6 destinataires** —
-`ma:74mhuf0` 8 · `ma:alex-nguefack` 8 · `ma:bertan-bogazkaya` 4 ·
+`ma:74mhuf0` 8 · `ma:alex-nguefack` 8 · `ma:bertil-bornemann` 4 ·
 `ma:chris-tekoh` 3 · `ma:3r9br6e` 2 · `ma:qj97n7h` 2.
 · `material_bestand_niedrig` : **2** — `material-bestand:8437e1c3…`
 « P-TEST40-Kegel: Bestand 2, Mindestbestand 3 » et `material-bestand:95212e15…`
@@ -3138,7 +3138,7 @@ aucun `Bezeichnung` ne changeait. Le numéro est attribué par ordre d'apparitio
 dans l'export (`logic.js#datevZeilen`, `laNext = 8100`), pas par la nature du
 Zuschlag. Invariant **IDENTITY**. Corroboré par le ledger du 17.08, qui porte
 `8102 = « Überzeit (ÜZ) »` pour ce **même** Mitarbeiter et ce **même** mois.
-**Non corrigé — plan comptable = décision de Wilfrid** : `Q3` ouverte,
+**Non corrigé — plan comptable = décision de Proprietaire** : `Q3` ouverte,
 sujet GELÉ, ligne `P1` à la file.
 
 **TÉMOINS IMMOBILES à travers les sept états** : `T4-MA-STORNO` reste
@@ -5554,7 +5554,7 @@ mot :
  · `T14-MA-B` ne porte que **cinq** motifs en état B (il possède un
    `Bahnarzt-Untersuchung` valable) : la liste est calculée **par personne**, et
    non collée à tout le monde. Un affichage global aurait produit six partout.
- · `app:stammdaten` **v298 non touché** — aucune règle de Wilfrid déplacée.
+ · `app:stammdaten` **v298 non touché** — aucune règle de Proprietaire déplacée.
 
 **RETOUR À A, MESURÉ**
 
@@ -5741,7 +5741,7 @@ n'apparaît nulle part au centre de notifications, alors que `state:notifv2` a
 bien été patché (v997). Lu au code : `fehlschlagVerbuchen` n'appelle jamais
 `materialMelden(...)` — le patch `notifv2` du tick n'est donc pas la
 notification de l'échec. L'énoncé n'en demande pas ; consigné en file `P3`,
-rendu à Wilfrid, **non tranché**.
+rendu à Proprietaire, **non tranché**.
 
 **Écritures** : `PATCH state:material v181`, `PATCH state:eventlog_archiv v286`,
 `PATCH state:eventlog v875`, `PATCH state:notifv2 v997`.

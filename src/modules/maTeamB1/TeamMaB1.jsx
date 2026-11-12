@@ -17,14 +17,14 @@ import { ChatFil } from "../chat/components/MaChatSchichten.jsx";
 import { abteilungKonvId, partnerAus } from "../chat/logic.js";
 import TeamFil from "./TeamFil.jsx";
 import { unterSchirmZiel } from "./teamUnterSchirm.js";
-// MA-13 : le plein écran de Team au bureau (ordre de Wilfrid : « il faut également le vollbild modus »)
+// MA-13 : le plein écran de Team au bureau (ordre de Proprietaire : « il faut également le vollbild modus »)
 import { useTeamVollbild } from "./useTeamVollbild.js";
 
 // B1-r4 (consigne 5) : les sous-écrans de B2 (claude/ma-design-b2 eb4c056640, ACCEPTÉ) par import STATIQUE.
 import MaTeamUnterSchirm from "../maTeamB2/MaTeamUnterSchirm.jsx";
 import AlleMitarbeiterKanal from "../chat/components/AlleMitarbeiterKanal.jsx";
 import TeamGruppen from "../chat/components/TeamGruppen.jsx";
-// 09.11.2026 (Wilfrid) : l ancien SakraKanal n est plus monté dans Team — le fil Sakra est TeamSakra (MaTeamUnterSchirm art="sakra").
+// 09.11.2026 (Proprietaire) : l ancien SakraKanal n est plus monté dans Team — le fil Sakra est TeamSakra (MaTeamUnterSchirm art="sakra").
 import MaAnschlaege from "../anschlaege/components/MaAnschlaege.jsx";
 import { BrettAlsKanal } from "../anschlaege/brettKanal.js";
 import { istSakra } from "../ln/logic.js";
@@ -134,7 +134,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
 
   // FIX-TEAM 09.11 (point 6) : au bureau, le fil du chantier du jour s'ouvre d'office, une seule fois (retour = l'accueil)
   const standardOffen = useRef(!!(startAbteilung && startAbteilung.direkt));   // KOMM-12 : venu du Plan pour un chat privé, pas le chantier d'office
-  // KOMM-12 (Wilfrid) : Plan → un nom planifié → SON chat privé ici (planChatZiel.js) ; consommé une fois, même chemin que « Privat schreiben »
+  // KOMM-12 (Proprietaire) : Plan → un nom planifié → SON chat privé ici (planChatZiel.js) ; consommé une fois, même chemin que « Privat schreiben »
   const startDirekt = useRef(startAbteilung && startAbteilung.direkt ? startAbteilung.direkt : null);
   useEffect(() => { const d = startDirekt.current; if (!d) return; startDirekt.current = null; oeffneDirekt(d.schicht, d.partner); }, [oeffneDirekt]);
   useEffect(() => {
@@ -147,12 +147,12 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   // FIX-TEAM n°5 : le geste de l'en-tête ouvre la feuille palette ; « Meine Anträge » (Gesendet) garde l'onglet antr.
   const [gesendetDetail, setGesendetDetail] = useState(null);   // t-mateam V-08 : le détail de CET Antrag, dans Team (plus l'onglet « antr » sans retour)
   const antraege = useCallback(() => { if (!nurLesen) setBlatt(true); }, [nurLesen]);
-  // FIX-TEAM 09.11 (Wilfrid, prod : « c'est ça ici pour écrire un nouveau message ? ») : « Neue Nachricht » ouvre la feuille
+  // FIX-TEAM 09.11 (Proprietaire, prod : « c'est ça ici pour écrire un nouveau message ? ») : « Neue Nachricht » ouvre la feuille
   // des destinataires de la maquette (Baustellen, Disposition, Abteilungen, Gruppen) ; un choix ouvre le fil par `oeffne`.
   const [neuBlatt, setNeuBlatt] = useState(false);
   const neu = useCallback(() => { if (!nurLesen) setNeuBlatt(true); }, [nurLesen]);
   const tab = useCallback((v) => {
-    if (v === "bell") return setAnsicht("todo");   // FIX-TEAM 09.11 (Wilfrid) : plus de Mitteilungen — toute cible « bell » mène à Für dich, où vivent les Hinweise
+    if (v === "bell") return setAnsicht("todo");   // FIX-TEAM 09.11 (Proprietaire) : plus de Mitteilungen — toute cible « bell » mène à Für dich, où vivent les Hinweise
     if (v === "archive") return setAnsicht("archiv");   // M28 : « Archiviert » mène aux chats archivés
     if (v === "todo") return setAnsicht("todo");
     if (v === "sent") return setAnsicht("sent");
@@ -207,9 +207,9 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const unterEl = ansicht === "unter" && unter ? <MaTeamUnterSchirm art={unter.art} id={unter.id} me={me} istSakra={istSakra(data, name)}
     baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} /> : null;
   if (unterEl && !breit) return unterEl;
-  if (ansicht === "alle") return <AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} palette onZurueck={zurueck} />;   // 09.11 Wilfrid : le fil premium de Team
+  if (ansicht === "alle") return <AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} palette onZurueck={zurueck} />;   // 09.11 Proprietaire : le fil premium de Team
   if (ansicht === "gruppen") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;
-  if (ansicht === "sakra") return <MaTeamUnterSchirm art="sakra" me={me} istSakra={istSakra(data, name)} baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;   // 09.11 Wilfrid : le Sakra-Kanal sur la palette (TeamSakra), plus l'ancien écran
+  if (ansicht === "sakra") return <MaTeamUnterSchirm art="sakra" me={me} istSakra={istSakra(data, name)} baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;   // 09.11 Proprietaire : le Sakra-Kanal sur la palette (TeamSakra), plus l'ancien écran
   if (ansicht === "brett") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
   // B1-r3 (C.rel-css M2) : Für dich · Offen | Gesendet sur la palette, chaque bouton a son geste
   const kopf = { vb, zahlen: { ...zahlen, fuerDich: fuerDichPastille({ daten: fd.daten, seed: pz ? pz.zahlen.fuerDich : null, offen: offen.n }),   /* t-mateam V-07 ; mod-mateam 2 : pas « 0 » tant que rien n'est lu */ mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,

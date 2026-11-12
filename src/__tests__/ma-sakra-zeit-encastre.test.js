@@ -1,4 +1,4 @@
-//  16.10.2026, Wilfrid : « quand scrolle le formulaire sur le mobile ca
+//  16.10.2026, Proprietaire : « quand scrolle le formulaire sur le mobile ca
 //  beugue et casse tt le css » (compte Mitarbeiter mit Sakra-Funktion).
 //
 //  LA MALADIE. La Zeiterfassung est ecrite comme un ECRAN : tete collante
