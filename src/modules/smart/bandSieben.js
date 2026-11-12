@@ -1,150 +1,211 @@
 // ============================================================
-//  SMART · CH1 (PLAN-SMART-1112, fenêtre M2-F1) — LA BANDE PARLE LES SEPT
-//  DIMENSIONS. (Wortlaut 268, 290 : jumeau, horizons, assistant, mémoire
-//  d'expérience, compas, autopilote, bouclier ; concept V5 §2.2.)
+//  PLAN SMART 12.11 · CH1 — LA BANDE PARLE LES SEPT DIMENSIONS.
 //
-//  AVANT : la bande « Josan denkt mit » (`beifahrerFuer`, lib/smart/beifahrer.js)
-//  parlait surtout Kompass : les autres dimensions n'y entraient que si elles
-//  étaient déjà une règle de la file. Zwilling et Assistent ne parlaient jamais.
+//  « Chaque écran reçoit une à trois phrases venant de N'IMPORTE quelle
+//  dimension (pas seulement la file), marquée de son nom, avec Warum /
+//  Erledigen / Später. » (V5 §2.2, §3.)
 //
-//  APRÈS (interrupteur `smart.band_sieben` sur « ein ») : à la bande de la
-//  maison s'ajoutent les phrases des sources que la coque TIENT DÉJÀ, chacune
-//  marquée de sa dimension (JosanBand écrit son nom), avec Warum (`ursache`),
-//  Erledigen (`aktion.view`) et Später :
-//   · Kette     — une chaîne ouverte (`lageQuellenAus(...).ketten`) ;
-//   · Zwilling  — une variante enregistrée et pas tranchée (`.varianten`) ;
-//   · Assistent — un ordre à Josan qui attend son oui (livre des ordres) ;
-//   · Vorschau  — une pièce de la Vorschau dans l'horizon, HORS règle (quand la
-//                 coque passe `ablaufVorschau`) ;
-//   · Radar     — le score de la dernière Audit-Probe s'il a des trous (CH6) ;
-//  Kompass et Erfahrung restent ceux de `beifahrerFuer` (règles, leçons).
+//  CONSTAT (12.11, @ed6b4c7ad0) : `beifahrerFuer` (lib/smart/beifahrer.js) ne
+//  parle que de la file (Kompass), du plan (sur le plan) et des leçons (sur
+//  cinq écrans de planification). Une tâche de Vorschau ou de Radar qui
+//  atterrit AILLEURS que sur l'écran ouvert ne se dit pas ; les chaînes qui
+//  attendent ce profil, les variantes du Zwilling et les ordres de
+//  l'Assistent ne se disent jamais — la Lage les compte, la bande se tait.
 //
-//  LA RÈGLE DE LA BANDE NE CHANGE PAS : une phrase atterrit sur l'écran où
-//  l'on agit (les vues de `DIMENSION_ZIELE`, si le profil les a) ; la bande
-//  se tait sur la Lage et la file unique ; trois phrases au plus, le reste
-//  dans « weitere ». Aucun nombre dans un texte ; les noms voyagent à côté.
-//  Une source absente (`undefined`) ou muette (`null`) ne fait AUCUNE phrase.
+//  CE FICHIER : une phrase AU PLUS par dimension, tirée des MÊMES sources que
+//  la Lage (`lageFuer`, `lageQuellenAus`) — aucun second calcul. Puis le
+//  mélange : la phrase la plus grave de la file reste en tête, et chaque
+//  dimension qui a quelque chose à dire prend une place, jusqu'à trois.
 //
-//  AUS (par défaut) : `bandSieben` rend EXACTEMENT `beifahrerFuer`, et
-//  `bandSiebenZahl` EXACTEMENT `josanZahlHier` (bancs : égalité profonde sur
-//  les quinze profils et toutes leurs vues).
+//  AUS par défaut : `read_from["smart.band_sieben"] = "ein"`. À AUS,
+//  `bandSiebenMischen` rend la bande d'hier, LE MÊME objet.
+//  Fiche : docs/schalter/smart-band-sieben.md.
+//
+//  AUCUN NOMBRE DANS UNE PHRASE (règle de la maison) : le compte voyage dans
+//  `anzahl`, les noms dans `namen`.
 // ============================================================
-import { beifahrerFuer, fremderSatz, BEIFAHRER_GRUND, BEIFAHRER_MAX } from "../../lib/smart/beifahrer.js";
-import { josanZahlHier } from "../../lib/smart/tiroir.js";
-import { DIMENSION, DIMENSION_ZIELE } from "../../lib/smart/dimensionen.js";
-import { ABLAUF_STAND } from "../../lib/vorschauAblauf.js";
-import { smartSchalterAn, SMART_SCHALTER } from "./schalter.js";
+import { readFromKarte } from "../../data/backendFlag.js";
+import { kompassFuerProfil, aufschubFuer } from "../../lib/kompass.js";
+import { DIMENSION, DIMENSION_ZIELE, dimensionVonRegel, dimensionZiel } from "../../lib/smart/dimensionen.js";
+import { ERFAHRUNG_VIEWS } from "../../lib/smart/erfahrungSaetze.js";
+import { BEIFAHRER_MAX, bandStumm, kompassAnsicht } from "../../lib/smart/beifahrer.js";
+import { ABWESENHEIT_KETTE } from "../../lib/ketten/abwesenheit.js";
+import { BAUSTELLENENDE_KETTE } from "../../lib/ketten/baustellenende.js";
+import { NEUER_AUFTRAG_KETTE } from "../../lib/ketten/neuerAuftrag.js";
+import { AUFNAHME_KETTE } from "../../lib/ketten/aufnahme.js";
+import { AUDIT_PROBE_KETTE } from "../../lib/ketten/auditProbe.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
-/** Les phrases neuves (clés de traduction, sans nombre ni nom). */
+export const SMART_BAND_SIEBEN = "smart.band_sieben";
+
+export function bandSiebenAn(karte) {
+  try {
+    const k = karte === undefined ? readFromKarte() : karte;
+    return !!k && typeof k === "object" && k[SMART_BAND_SIEBEN] === "ein";
+  } catch { return false; }
+}
+
+/** Les textes (clés), un par dimension, et le « Warum ? » qui les explique. */
 export const BAND_SIEBEN_TEXT = Object.freeze({
-  KETTE: "Eine Kette läuft und wartet auf ihren nächsten Schritt.",
-  KETTE_WARUM: "Die Kette ist weder erledigt noch abgebrochen. Ihr nächster Schritt braucht ein Ja oder eine Handlung.",
-  ZWILLING: "Eine Variante ist offen und wartet auf eine Entscheidung.",
-  ZWILLING_WARUM: "Die Variante ist im Zwilling erfasst, aber noch nicht entschieden.",
-  ASSISTENT: "Ein Auftrag an Josan wartet auf dein Ja.",
-  ASSISTENT_WARUM: "Josan hat den Auftrag vorbereitet. Ohne dein Ja passiert nichts.",
-  VORSCHAU: "Eine Unterlage läuft im Horizont der Vorschau ab.",
-  VORSCHAU_WARUM: "Die Vorschau sieht das Ablaufdatum innerhalb ihres Horizonts, bevor eine Regel der Warteschlange es meldet.",
-  RADAR: "Die letzte Audit-Probe hat Lücken.",
-  RADAR_WARUM: "Die Audit-Probe hat Punkte gefunden, die nicht belegt sind.",
+  [DIMENSION.VORSCHAU]: { text: "Bald fehlt etwas: Fristen laufen ab", ursache: "Die Vorschau sieht Nachweise, Fristen oder Rückgaben, die demnächst fällig werden — bevor sie fehlen." },
+  [DIMENSION.RADAR]: { text: "Ein Prüfer würde hier etwas finden", ursache: "Der Radar sieht offene Abweichungen, Maßnahmen oder Dokumente, die eine Prüfung beanstanden würde." },
+  [DIMENSION.KETTE]: { text: "Eine Kette wartet auf dich", ursache: "Ein Schritt einer laufenden Handlungskette liegt bei deinem Profil; die Kette geht erst nach deinem Ja weiter." },
+  [DIMENSION.ZWILLING]: { text: "Varianten warten auf eine Entscheidung", ursache: "Der Zwilling hat Varianten gerechnet und gespeichert; keine ist entschieden." },
+  [DIMENSION.ASSISTENT]: { text: "Aufträge warten auf dein Ja", ursache: "Josan hat Aufträge vorbereitet; nichts wird geschrieben, bevor du Ja sagst." },
+  [DIMENSION.ERFAHRUNG]: { text: "Lektionen gelten für deine Woche", ursache: "Das Erfahrungsgedächtnis hat Lektionen für die Baustellen dieser Woche." },
 });
 
+/** L'ordre dans lequel les dimensions prennent une place (la file d'abord,
+ *  puis ce qui va manquer, ce qui serait trouvé, ce qui attend un oui). */
+export const BAND_SIEBEN_REIHE = Object.freeze([
+  DIMENSION.VORSCHAU, DIMENSION.RADAR, DIMENSION.KETTE, DIMENSION.ASSISTENT, DIMENSION.ZWILLING, DIMENSION.ERFAHRUNG,
+]);
+
 const KETTE_ZU = new Set(["erledigt", "abgebrochen"]);
+const SCHWERE_RANG = Object.freeze({ rot: 0, orange: 1, info: 2 });
+// Les définitions PURES des chaînes (sans le dépôt, qui se charge à la demande) :
+// elles disent QUI porte chaque étape (`traeger`).
+const DEFINITIONEN = new Map([ABWESENHEIT_KETTE, BAUSTELLENENDE_KETTE, NEUER_AUFTRAG_KETTE, AUFNAHME_KETTE, AUDIT_PROBE_KETTE]
+  .map((d) => [d.code, d]));
+const traegerVon = (kette, code) => {
+  const d = DEFINITIONEN.get(txt(kette && kette.kette));
+  const s = d ? d.schritte.find((x) => x.code === code) : null;
+  return s ? txt(s.traeger) : "";
+};
+const SCHRITT_WARTET = new Set(["offen", "zu_genehmigen"]);
 
-/** Les vues où une dimension peut parler pour ce profil : ses vues cibles
- *  que le profil a dans son menu. */
-function zielAnsichten(dim, erlaubt) {
-  const ok = new Set(Array.isArray(erlaubt) ? erlaubt : []);
-  return (DIMENSION_ZIELE[dim] || []).filter((v) => ok.has(v));
-}
-
-function neuerSatz(dim, schluessel, id, namen, view) {
-  return fremderSatz({
-    id: `band7|${dim}|${txt(id)}`, regel: "", dimension: dim, schwere: "info",
-    text: BAND_SIEBEN_TEXT[schluessel], ursache: BAND_SIEBEN_TEXT[`${schluessel}_WARUM`],
-    namen: (Array.isArray(namen) ? namen : []).map(txt).filter(Boolean),
-    aktion: { view, anker: null },
-  });
-}
-
-/**
- *  LES PHRASES DES AUTRES DIMENSIONS pour CET écran.
- *  @param view     la vue affichée
- *  @param quellen  { ketten, varianten, auftraege, vorschau, radar } — chacune
- *                  `undefined` (non demandée), `null` (muette) ou lue.
- *  @param erlaubt  les vues du profil
- */
-export function siebenSaetze(view, quellen, erlaubt) {
-  const v = txt(view);
-  const q = quellen && typeof quellen === "object" ? quellen : {};
-  const aus = [];
-  const hier = (dim) => zielAnsichten(dim, erlaubt).includes(v);
-
-  if (hier(DIMENSION.KETTE) && Array.isArray(q.ketten)) {
-    for (const k of q.ketten) {
-      if (!k || KETTE_ZU.has(txt(k.stand))) continue;
-      aus.push(neuerSatz(DIMENSION.KETTE, "KETTE", k.id, [k.titel || k.name || k.art || k.typ], v));
-    }
-  }
-  if (hier(DIMENSION.ZWILLING) && Array.isArray(q.varianten)) {
-    for (const x of q.varianten) {
-      if (!x || txt(x.status) !== "erfasst") continue;
-      aus.push(neuerSatz(DIMENSION.ZWILLING, "ZWILLING", `${txt(x.projektId)}|${txt(x.id)}`, [x.name || x.titel], v));
-    }
-  }
-  if (hier(DIMENSION.ASSISTENT) && Array.isArray(q.auftraege)) {
-    for (const a of q.auftraege) {
-      if (!a || txt(a.stand) !== "offen") continue;
-      aus.push(neuerSatz(DIMENSION.ASSISTENT, "ASSISTENT", a.id, [a.titel || a.satz], v));
-    }
-  }
-  if (hier(DIMENSION.VORSCHAU) && q.vorschau && Array.isArray(q.vorschau.dossiers)) {
-    for (const d of q.vorschau.dossiers) {
-      const st = d && d.stueck;
-      if (!st || txt(st.stand) !== ABLAUF_STAND.GUELTIG || !st.befristet) continue;
-      aus.push(neuerSatz(DIMENSION.VORSCHAU, "VORSCHAU", `${txt(d.person && (d.person.maId || d.person.name))}|${txt(st.name)}`,
-        [d.person && d.person.name, st.name], v));
-    }
-  }
-  if (hier(DIMENSION.RADAR) && q.radar && typeof q.radar === "object" && Number(q.radar.luecken) > 0) {
-    aus.push(neuerSatz(DIMENSION.RADAR, "RADAR", q.radar.id || "probe", [q.radar.baustelle], v));
-  }
-  return aus;
-}
-
-/**
- *  LA BANDE À SEPT VOIX. Même signature que `beifahrerFuer`, plus
- *  `opt.quellen` (voir `siebenSaetze`).
- */
-export function bandSieben(profil, view, welt, opt = {}) {
-  const basis = beifahrerFuer(profil, view, welt, opt);
-  if (!smartSchalterAn(SMART_SCHALTER.BAND_SIEBEN)) return basis;
-  if (!basis.gelesen || basis.grund === BEIFAHRER_GRUND.KOMPASS_HIER) return basis;
-  const o = opt && typeof opt === "object" ? opt : {};
-  const gesehen = new Set(basis.saetze.map((s) => s.id));
-  const neu = siebenSaetze(view, o.quellen, o.erlaubt).filter((s) => !gesehen.has(s.id));
-  if (!neu.length) return basis;
-  const alle = [...basis.saetze, ...neu];
-  const saetze = alle.slice(0, BEIFAHRER_MAX);
+/** Une phrase au format de la bande (`fremderSatz` de beifahrer.js la relit). */
+function satz(dim, { anzahl, namen = [], aktion = null, schwere = "info" }) {
+  const t = BAND_SIEBEN_TEXT[dim];
   return {
-    ...basis,
-    grund: null,
-    saetze,
-    weitere: (basis.weitere || 0) + (alle.length - saetze.length),
+    id: `band7:${dim}`,
+    regel: "",
+    dimension: dim,
+    dimensionBekannt: true,
+    ic: "",
+    schwere,
+    text: t.text,
+    ursache: t.ursache,
+    namen: namen.filter(Boolean),
+    wochentag: null,
+    anzahl: Number.isFinite(anzahl) && anzahl > 1 ? anzahl : null,
+    aktion: aktion && aktion.view ? { view: aktion.view, anker: aktion.anker || null } : { view: null, anker: null },
+    verantwortlichLabel: null, frist: null, abschluss: null,
+    // Ce que « Später » retient : un compte qui change fait revenir la phrase.
+    stand: "offen", schwereRoh: schwere, anzahlRoh: anzahl,
+    band7: true,
   };
 }
 
-/** La pastille du tiroir sur la bande à sept voix (`josanZahlHier` sous AUS). */
-export function bandSiebenZahl(profil, view, welt, opt = {}) {
-  const alt = josanZahlHier(profil, view, welt, opt);
-  if (!smartSchalterAn(SMART_SCHALTER.BAND_SIEBEN)) return alt;
-  const b = bandSieben(profil, view, welt, opt);
-  if (!b.gelesen || b.grund === BEIFAHRER_GRUND.KOMPASS_HIER) return alt;
-  const dringend = b.saetze.filter((s) => s && s.schwere === "rot").length;
-  return { gelesen: true, zahl: b.saetze.length + (b.weitere || 0), dringend, anderswo: b.anderswo || 0, beifahrer: b };
+/**
+ *  LES PHRASES DES DIMENSIONS, pour un écran.
+ *  @param profil, view, welt   comme `beifahrerFuer`
+ *  @param opt { jetzt, aufschuebe, erlaubt, quellen: { ketten, varianten, auftraege, lektionen } }
+ *             — chaque source `undefined` (pas lue) ou `null` (muette) se TAIT : jamais un zéro inventé.
+ *  @returns { gelesen, saetze } — `gelesen:false` quand la file elle-même n'est pas lue.
+ */
+export function bandSiebenSaetze(profil, view, welt, opt = {}) {
+  const o = opt && typeof opt === "object" ? opt : {};
+  const p = txt(profil);
+  const v = txt(view);
+  const q = o.quellen && typeof o.quellen === "object" ? o.quellen : {};
+  const erlaubt = Array.isArray(o.erlaubt) ? o.erlaubt : [];
+  const k = kompassFuerProfil(p, welt, { jetzt: o.jetzt, aufschuebe: o.aufschuebe });
+  if (!k || !k.gelesen) return { gelesen: false, saetze: [] };
+  if (bandStumm(v, kompassAnsicht(p, erlaubt))) return { gelesen: true, saetze: [] };
+
+  const aus = [];
+  const ziel = (dim) => {
+    const z = dimensionZiel(dim, erlaubt);
+    return z && z !== v ? { view: z, anker: null } : null;
+  };
+
+  // VORSCHAU et RADAR : les tâches de la file de cette dimension qui
+  // atterrissent AILLEURS (celles d'ici, la bande les dit déjà).
+  for (const dim of [DIMENSION.VORSCHAU, DIMENSION.RADAR]) {
+    const weg = k.aufgaben.filter((a) => a && dimensionVonRegel(a.regel).id === dim
+      && !(a.aktion && txt(a.aktion.view) === v));
+    if (!weg.length) continue;
+    const erst = weg[0];
+    aus.push(satz(dim, {
+      anzahl: weg.length,
+      namen: [txt(erst.baustelle), txt(erst.person)],
+      aktion: erst.aktion && erst.aktion.view ? erst.aktion : ziel(dim),
+      schwere: weg.some((a) => a.schwere === "rot") ? "rot" : (weg.some((a) => a.schwere === "orange") ? "orange" : "info"),
+    }));
+  }
+
+  // KETTE : les chaînes ouvertes dont un pas attend CE profil.
+  if (Array.isArray(q.ketten)) {
+    const warten = q.ketten.filter((kt) => kt && !KETTE_ZU.has(txt(kt.stand))
+      && (Array.isArray(kt.schritte) ? kt.schritte : []).some((s) => s && SCHRITT_WARTET.has(txt(s.stand))
+        && traegerVon(kt, txt(s.code)) === p));
+    if (warten.length) {
+      aus.push(satz(DIMENSION.KETTE, {
+        anzahl: warten.length,
+        namen: [txt(warten[0].kontext && (warten[0].kontext.baustelle || warten[0].kontext.abwesender))],
+        aktion: ziel(DIMENSION.KETTE), schwere: "orange",
+      }));
+    }
+  }
+
+  // ASSISTENT : les ordres préparés qui attendent le oui.
+  if (Array.isArray(q.auftraege)) {
+    const offen = q.auftraege.filter((x) => x && txt(x.stand) === "offen");
+    if (offen.length) aus.push(satz(DIMENSION.ASSISTENT, { anzahl: offen.length, aktion: ziel(DIMENSION.ASSISTENT) }));
+  }
+
+  // ZWILLING : les variantes enregistrées et pas encore tranchées.
+  if (Array.isArray(q.varianten) && q.varianten.length) {
+    aus.push(satz(DIMENSION.ZWILLING, { anzahl: q.varianten.length, aktion: ziel(DIMENSION.ZWILLING) }));
+  }
+
+  // ERFAHRUNG : hors des écrans de planification (là, la bande dit déjà la
+  // leçon elle-même), le compte des leçons de la semaine.
+  if (!ERFAHRUNG_VIEWS.includes(v) && Array.isArray(q.lektionen)) {
+    const gelten = q.lektionen.filter((l) => l && l.stand === "treffen");
+    if (gelten.length) aus.push(satz(DIMENSION.ERFAHRUNG, { anzahl: gelten.length, aktion: ziel(DIMENSION.ERFAHRUNG) }));
+  }
+
+  // « Später » vaut ici comme ailleurs : une phrase reportée se tait jusqu'à
+  // son heure, ou jusqu'à ce que son compte change.
+  const offen = aus.filter((s) => {
+    const a = aufschubFuer(s, o.aufschuebe, o.jetzt);
+    return !(a && (a.vertagt || a.abgelehnt));
+  });
+  // LE RANG : d'abord la dimension dont CET écran est l'écran (sur les
+  // Projekte, le Zwilling ; sur les Abwesenheiten, la Kette), puis la gravité,
+  // puis l'ordre fixe. Sans cette règle, trois places ne laissaient jamais
+  // parler les dernières dimensions de la liste.
+  const rang = (s) => [
+    (DIMENSION_ZIELE[s.dimension] || []).includes(v) ? 0 : 1,
+    SCHWERE_RANG[s.schwere] ?? 3,
+    BAND_SIEBEN_REIHE.indexOf(s.dimension),
+  ];
+  const saetze = offen.map((s) => ({ s, r: rang(s) }))
+    .sort((a, b) => a.r[0] - b.r[0] || a.r[1] - b.r[1] || a.r[2] - b.r[2]).map((x) => x.s);
+  return { gelesen: true, saetze };
 }
 
-/** Les sept marques, pour les bancs et la mesure (CH14). */
-export const SIEBEN = Object.freeze(Object.values(DIMENSION));
+/**
+ *  LE MÉLANGE. `beifahrer` = ce que `beifahrerFuer` rend ; `extra` = ce que
+ *  `bandSiebenSaetze` rend.
+ *  AUS, bande non lue, ou écran qui porte déjà la liste : `beifahrer` TEL QUEL.
+ *  EIN : la tête de la file reste première ; puis une place par dimension
+ *  absente ; puis le reste de la file. Trois au plus, le reste en pastille.
+ */
+export function bandSiebenMischen(beifahrer, extra, { an } = {}) {
+  const ein = an === undefined ? bandSiebenAn() : !!an;
+  const b = beifahrer;
+  if (!ein || !b || !b.gelesen || b.grund === "kompass_hier") return b;
+  const neu = extra && extra.gelesen && Array.isArray(extra.saetze) ? extra.saetze : [];
+  if (!neu.length) return b;
+  const alt = Array.isArray(b.saetze) ? b.saetze : [];
+  const haben = new Set(alt.map((s) => txt(s.dimension)));
+  const fehlend = neu.filter((s) => !haben.has(txt(s.dimension)));
+  const reihe = [...alt.slice(0, 1), ...fehlend, ...alt.slice(1)];
+  const saetze = reihe.slice(0, BEIFAHRER_MAX);
+  const weitere = (b.weitere || 0) + reihe.length - saetze.length;
+  return { ...b, grund: saetze.length ? null : b.grund, saetze, weitere };
+}

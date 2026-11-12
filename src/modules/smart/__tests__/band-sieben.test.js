@@ -1,134 +1,147 @@
 // ============================================================
-//  SMART · CH1 (PLAN-SMART-1112) — LA BANDE PARLE LES SEPT DIMENSIONS.
+//  PLAN SMART 12.11 · CH1 — LA BANDE PARLE LES SEPT DIMENSIONS.
 //
-//  Rouge avant le chantier : `bandSieben` n'existe pas, et la bande de la
-//  maison (`beifahrerFuer`) ne dit jamais une phrase de Zwilling ni
-//  d'Assistent, ni la Vorschau hors règle. Vert après, sous l'interrupteur
-//  `smart.band_sieben` :
-//   ① EIN : sur le monde de banc, chaque dimension produit au moins une phrase
-//     sur au moins un écran, et la marque de la phrase = sa dimension ;
-//   ② EIN : chaque phrase neuve porte Warum, Erledigen (une vue du profil) et
-//     se peint avec son nom de dimension ; aucun chiffre dans un texte ;
-//   ③ EIN : la règle de la bande tient — trois au plus, silence sur la Lage
-//     et la file, une source muette ou absente ne fait aucune phrase ;
-//   ④ AUS : sortie IDENTIQUE à aujourd'hui (bande et pastille), pour les
-//     quinze profils et toutes leurs vues.
-//  Monde inventé (src/__tests__/smart-mass/_welt.js). Aucun réseau.
+//  Fin du chantier : sur un monde de banc, CHAQUE dimension produit au moins
+//  une phrase sur au moins un écran, et la marque de la phrase = sa dimension ;
+//  AUS = sortie identique à aujourd'hui (le même objet).
+//
+//  Le plan nommait src/lib/smart/__tests__/band-sieben.test.js : le calcul vit
+//  dans le module SMART (src/modules/smart/bandSieben.js, aucun jeton src/lib),
+//  le banc avec lui. Le branchement dans la coque est un PATCH App.jsx
+//  (docs/smart-ch1/PATCH-CH1-App.jsx.diff, A.chef-uniques).
+//  Monde inventé, aucun réseau.
 // ============================================================
-import { describe, it, expect, afterEach } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import JosanBand from "../components/JosanBand.jsx";
+import { describe, it, expect } from "vitest";
 import { beifahrerFuer, BEIFAHRER_MAX } from "../../../lib/smart/beifahrer.js";
-import { josanZahlHier } from "../../../lib/smart/tiroir.js";
-import { DIMENSIONEN } from "../../../lib/smart/dimensionen.js";
-import { DROLE_LABEL, ansichtenVon } from "../../../lib/roles.js";
-import { setSmartSchalterLeser } from "../schalter.js";
-import { WELT, JETZT, QUELLEN } from "../../../__tests__/smart-mass/_welt.js";
+import { DIMENSION_IDS } from "../../../lib/smart/dimensionen.js";
+import { ALLE_PROFILE, ansichtenVon } from "../../../lib/roles.js";
+import {
+  SMART_BAND_SIEBEN, bandSiebenAn, bandSiebenSaetze, bandSiebenMischen, BAND_SIEBEN_TEXT,
+} from "../bandSieben.js";
 
-const MOD = import.meta.glob("../bandSieben.js", { eager: true });
-const m = () => Object.values(MOD)[0] || {};
-const PROFILE = Object.keys(DROLE_LABEL);
-const opt = (p, extra = {}) => ({ jetzt: JETZT, erlaubt: ansichtenVon(p), lektionen: QUELLEN.lektionen, quellen: QUELLEN, ...extra });
-const band = (p, v, extra) => (m().bandSieben ? m().bandSieben(p, v, WELT, opt(p, extra)) : beifahrerFuer(p, v, WELT, opt(p, extra)));
-const EIN = () => setSmartSchalterLeser(() => ({ "smart.band_sieben": "ein" }));
-const AUS = () => setSmartSchalterLeser(() => ({}));
+const LEER = {
+  problemSchichten: [], lnFehlt: [], lnAbgelehnt2x: [], schichtUnbestaetigt: [],
+  kraftstoffOffen: 0, belegeFehlen: 0, maNichtPlanbar: 0, todosUeberfaellig: 0,
+  einweisungFehlt: [], kontrolleOffen: [], abwesenheitOffen: 0,
+  materialNichtBereit: [], unterkunftFehlt: [], fahrtNachPlanaenderung: [],
+  lohnIstAbweichung: [], fahrzeugTuevLaeuftAb: [], fuehrerscheinLaeuftAb: [],
+  materialRueckgabeUeberfaellig: [], monatNichtAbschliessbar: [],
+  berichtKritisch: [], todosBlockiert: [], lohnAbrechnungUngesehen: [],
+};
+const JETZT = "2026-11-12T08:00:00.000Z";
+const WELT = { ...LEER, jetzt: JETZT,
+  materialNichtBereit: [{ sid: "s1", baustelle: "Baustelle A (erfunden)", titel: "AC23", tag: "2026-11-13" }],
+  fahrzeugTuevLaeuftAb: [{ id: "fz1", kennzeichen: "XX 1", tuevBis: "2026-11-20" }],
+  berichtKritisch: [{ id: "b1", titel: "Böschung (erfunden)" }],
+  nkFristUeberschritten: [{ id: "NK-1", massnahme: "NK-1-M01", titel: "Absperrung", frist: "2026-10-01" }] };
+const QUELLEN = {
+  // une fin de chantier dont l'étape du TL attend (stand « offen »)
+  ketten: [{ id: "k1", kette: "baustellenende", stand: "vorbereitet", kontext: { baustelle: "Baustelle A (erfunden)" },
+    schritte: [{ code: "ln_abschliessen", stand: "erledigt" }, { code: "abschluss_vorbereiten", stand: "offen" }] }],
+  varianten: [{ id: "v1", status: "erfasst", projektId: "p1" }],
+  auftraege: [{ id: "a1", stand: "offen" }, { id: "a2", stand: "offen" }],
+  lektionen: [{ id: "l1", stand: "treffen", text: "Leçon (erfundene)", baustelle: "Baustelle A (erfunden)", bereich: "ln" }],
+};
+const VIEWS = ["cockpit", "material", "plan", "fzwartung", "abweichungen", "berichte", "koord", "projekte", "assistent", "lohn"];
 
-/** Toutes les phrases de toutes les vues de tous les profils. */
-function allePhrasen() {
-  const aus = [];
-  for (const p of PROFILE) for (const v of ansichtenVon(p)) for (const s of band(p, v).saetze) aus.push({ p, v, s });
-  return aus;
-}
+const band = (profil, view, { an, quellen = QUELLEN, welt = WELT } = {}) => {
+  const erlaubt = ansichtenVon(profil);
+  const opt = { jetzt: JETZT, aufschuebe: [], erlaubt };
+  const b = beifahrerFuer(profil, view, welt, { ...opt, lektionen: quellen.lektionen, baustellen: ["Baustelle A (erfunden)"] });
+  return { b, m: bandSiebenMischen(b, bandSiebenSaetze(profil, view, welt, { ...opt, quellen }), { an }) };
+};
+const dimensionenUeber = (profile, an) => {
+  const d = new Set();
+  for (const p of profile) for (const v of VIEWS) for (const s of band(p, v, { an }).m.saetze || []) d.add(s.dimension);
+  return d;
+};
 
-afterEach(() => setSmartSchalterLeser(null));
-
-describe("SMART · CH1 — la bande à sept voix", () => {
-  it("le calcul existe", () => {
-    expect(typeof m().bandSieben, "src/modules/smart/bandSieben.js manque").toBe("function");
-    expect(typeof m().bandSiebenZahl).toBe("function");
+describe("l'interrupteur smart.band_sieben", () => {
+  it("AUS par défaut", () => {
+    expect(SMART_BAND_SIEBEN).toBe("smart.band_sieben");
+    expect(bandSiebenAn({})).toBe(false);
+    expect(bandSiebenAn(null)).toBe(false);
+    expect(bandSiebenAn({ [SMART_BAND_SIEBEN]: "an" })).toBe(false);
+    expect(bandSiebenAn({ [SMART_BAND_SIEBEN]: "ein" })).toBe(true);
   });
-
-  it("① EIN : chaque dimension parle au moins une fois, marquée de son nom", () => {
-    EIN();
-    const phr = allePhrasen();
-    for (const d of DIMENSIONEN) {
-      expect(phr.some((x) => x.s.dimension === d.id), `la dimension ${d.id} ne parle nulle part`).toBe(true);
-    }
-    for (const { s } of phr) expect(DIMENSIONEN.map((d) => d.id)).toContain(s.dimension);
-  });
-
-  it("② EIN : une phrase neuve porte Warum, une porte du profil, et se peint avec sa dimension", () => {
-    EIN();
-    const neu = allePhrasen().filter((x) => x.s.id.startsWith("band7|"));
-    expect(neu.length).toBeGreaterThan(0);
-    for (const { p, s } of neu) {
-      expect(s.ursache, s.id).toBeTruthy();
-      expect(ansichtenVon(p), s.id).toContain(s.aktion.view);
-      expect(s.text, `« ${s.text} » porte un chiffre`).not.toMatch(/[0-9]/);
-      expect(s.id.split("|")[1]).toBe(s.dimension);
-    }
-    const { p, v } = neu[0];
-    const html = renderToStaticMarkup(createElement(JosanBand, { beifahrer: band(p, v), onGehZu: () => {}, onSpaeter: () => {} }));
-    expect(html).toContain(`data-dimension="${neu[0].s.dimension}"`);
-    expect(html).toContain('data-anker="josan-dimension"');
-    expect(html).toContain('data-anker="josan-erledigen"');
-    expect(html).toContain('data-anker="josan-spaeter"');
-  });
-
-  it("③ EIN : trois phrases au plus, le reste se compte", () => {
-    EIN();
-    for (const p of PROFILE) for (const v of ansichtenVon(p)) {
-      const b = band(p, v);
-      expect(b.saetze.length, `${p}/${v}`).toBeLessThanOrEqual(BEIFAHRER_MAX);
-    }
-    const viele = { ...QUELLEN, ketten: Array.from({ length: 5 }, (_, i) => ({ id: `k${i}`, stand: "laeuft" })) };
-    const b = band("master", "projekte", { quellen: viele });
-    expect(b.saetze).toHaveLength(BEIFAHRER_MAX);
-    expect(b.weitere).toBeGreaterThan(0);
-  });
-
-  it("③ EIN : la bande se tait toujours sur la Lage et la file unique", () => {
-    EIN();
-    for (const p of PROFILE) for (const v of ["lage", "entscheidungen"]) {
-      if (!ansichtenVon(p).includes(v)) continue;
-      expect(band(p, v).saetze, `${p}/${v}`).toHaveLength(0);
+  it("AUS : la bande d'hier, LE MÊME objet, sur chaque profil et chaque écran", () => {
+    for (const p of ALLE_PROFILE) for (const v of VIEWS) {
+      const { b, m } = band(p, v, { an: false });
+      expect(m).toBe(b);
     }
   });
+});
 
-  it("③ EIN : une source absente ou muette ne fait aucune phrase, une chaîne close non plus", () => {
-    EIN();
-    for (const q of [undefined, {}, { ketten: null, varianten: null, auftraege: null, vorschau: null }]) {
-      for (const p of PROFILE) for (const v of ansichtenVon(p)) {
-        expect(band(p, v, { quellen: q }).saetze.filter((s) => s.id.startsWith("band7|")), `${p}/${v}`).toHaveLength(0);
-      }
-    }
-    const zu = { ketten: [{ id: "kz", stand: "erledigt" }, { id: "ka", stand: "abgebrochen" }] };
-    expect(band("master", "projekte", { quellen: zu }).saetze.some((s) => s.dimension === "kette" && s.id.startsWith("band7|"))).toBe(false);
+describe("fin du chantier : les sept dimensions parlent", () => {
+  it("aujourd'hui (AUS) la bande ne dit pas les sept — mesuré", () => {
+    const heute = dimensionenUeber(["master", "teamleiter"], false);
+    expect(heute.has("kette")).toBe(false);
+    expect(heute.has("zwilling")).toBe(false);
+    expect(heute.has("assistent")).toBe(false);
   });
-
-  it("③ EIN : file non lue = bande non lue, rien n'est inventé", () => {
-    EIN();
-    const b = m().bandSieben("master", "projekte", null, opt("master"));
-    expect(b.gelesen).toBe(false);
-    expect(b.saetze).toHaveLength(0);
+  it("EIN : chaque dimension produit au moins une phrase sur au moins un écran", () => {
+    const d = dimensionenUeber(["master", "teamleiter"], true);
+    expect([...d].sort()).toEqual([...DIMENSION_IDS].sort());
   });
-
-  it.each(PROFILE)("④ AUS : la bande et la pastille de « %s » sont celles d'aujourd'hui", (p) => {
-    AUS();
-    for (const v of ansichtenVon(p)) {
-      expect(m().bandSieben(p, v, WELT, opt(p)), v).toEqual(beifahrerFuer(p, v, WELT, opt(p)));
-      expect(m().bandSiebenZahl(p, v, WELT, opt(p)), v).toEqual(josanZahlHier(p, v, WELT, opt(p)));
+  it("la marque d'une phrase est sa dimension, et chacune a « Warum ? » et un id pour « Später »", () => {
+    for (const s of bandSiebenSaetze("teamleiter", "cockpit", WELT, { jetzt: JETZT, aufschuebe: [], erlaubt: ansichtenVon("teamleiter"), quellen: QUELLEN }).saetze) {
+      expect(s.id).toBe(`band7:${s.dimension}`);
+      expect(s.text).toBe(BAND_SIEBEN_TEXT[s.dimension].text);
+      expect(s.ursache).toBeTruthy();
+      expect(s.dimensionBekannt).toBe(true);
+      expect(s.text).not.toMatch(/\d/);
     }
   });
+});
 
-  it.each(PROFILE)("EIN : « %s » — la pastille compte la bande à sept voix", (p) => {
-    EIN();
-    for (const v of ansichtenVon(p)) {
-      const z = m().bandSiebenZahl(p, v, WELT, opt(p));
-      const b = m().bandSieben(p, v, WELT, opt(p));
-      if (b.grund === "kompass_hier") continue;
-      expect(z.zahl, v).toBe(b.saetze.length + (b.weitere || 0));
+describe("règles de la bande, tenues EIN", () => {
+  it("trois phrases au plus, le reste dans la pastille ; la tête de la file reste première", () => {
+    const { b, m } = band("master", "material", { an: true });
+    expect(m.saetze.length).toBeLessThanOrEqual(BEIFAHRER_MAX);
+    expect(m.saetze[0]).toBe(b.saetze[0]);
+    expect(m.saetze.length + m.weitere).toBeGreaterThan(b.saetze.length + b.weitere);
+  });
+  it("la Lage et la file unique se taisent toujours", () => {
+    for (const v of ["lage", "entscheidungen"]) {
+      const { b, m } = band("master", v, { an: true });
+      expect(m).toBe(b);
+      expect(m.saetze).toEqual([]);
+    }
+  });
+  it("une source non lue (undefined) ou muette (null) se tait : jamais un zéro inventé", () => {
+    const s = bandSiebenSaetze("teamleiter", "cockpit", WELT, { jetzt: JETZT, aufschuebe: [], erlaubt: [],
+      quellen: { ketten: undefined, varianten: null, auftraege: null, lektionen: undefined } }).saetze.map((x) => x.dimension);
+    expect(s).not.toContain("kette");
+    expect(s).not.toContain("zwilling");
+    expect(s).not.toContain("assistent");
+    expect(s).not.toContain("erfahrung");
+  });
+  it("la file non lue : rien", () => {
+    expect(bandSiebenSaetze("master", "cockpit", null, { quellen: QUELLEN })).toEqual({ gelesen: false, saetze: [] });
+  });
+  it("« Später » tient : une phrase reportée se tait, et revient si son compte change", () => {
+    const opt = { jetzt: JETZT, erlaubt: ansichtenVon("teamleiter"), quellen: QUELLEN };
+    const vorher = bandSiebenSaetze("teamleiter", "cockpit", WELT, { ...opt, aufschuebe: [] }).saetze;
+    const a = vorher.find((x) => x.dimension === "assistent");
+    const aufschub = { id: a.id, art: "vertagt", grund: "Später", bis: "2026-11-13T06:00:00.000Z", zeit: JETZT,
+      abdruck: null };
+    const nachher = bandSiebenSaetze("teamleiter", "cockpit", WELT, { ...opt, aufschuebe: [aufschub] }).saetze;
+    expect(nachher.find((x) => x.dimension === "assistent")).toBeFalsy();
+  });
+  it("Erledigen mène à l'écran de la dimension quand le profil l'a", () => {
+    const s = bandSiebenSaetze("teamleiter", "cockpit", WELT, { jetzt: JETZT, aufschuebe: [], erlaubt: ["abwesenheiten", "projekte"], quellen: QUELLEN }).saetze;
+    expect(s.find((x) => x.dimension === "kette").aktion.view).toBe("abwesenheiten");
+  });
+});
+
+describe("chaque profil de bureau (les quinze)", () => {
+  it("EIN : la bande se calcule, ne dépasse jamais trois phrases, chaque phrase porte une dimension connue", () => {
+    expect(ALLE_PROFILE.length).toBeGreaterThanOrEqual(15);
+    for (const p of ALLE_PROFILE) for (const v of VIEWS) {
+      const { m } = band(p, v, { an: true });
+      expect(m.gelesen).toBe(true);
+      expect(m.saetze.length).toBeLessThanOrEqual(BEIFAHRER_MAX);
+      for (const s of m.saetze) expect(DIMENSION_IDS).toContain(s.dimension);
     }
   });
 });

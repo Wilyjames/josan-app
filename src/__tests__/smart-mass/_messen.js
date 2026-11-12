@@ -26,7 +26,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { DROLE_LABEL, ansichtenVon } from "../../lib/roles.js";
 import { BEIFAHRER_GRUND } from "../../lib/smart/beifahrer.js";
-import { bandSieben } from "../../modules/smart/bandSieben.js";
+import { beifahrerFuer } from "../../lib/smart/beifahrer.js";
+import { bandSiebenSaetze, bandSiebenMischen, SMART_BAND_SIEBEN } from "../../modules/smart/bandSieben.js";   // CH1 de smart-f4 (union 12.11)
 import { lageFuer } from "../../lib/smart/lage.js";
 import { DIMENSIONEN } from "../../lib/smart/dimensionen.js";
 import LageSchirm from "../../modules/smart/components/Lage.jsx";
@@ -130,8 +131,10 @@ export function messeBand() {
     let s = 0;
     const d = new Set();
     for (const v of erlaubt) {
-      // CH1 : la bande de la coque est `bandSieben` (= `beifahrerFuer` sous AUS).
-      const b = bandSieben(p, v, WELT, { jetzt: JETZT, erlaubt, lektionen: QUELLEN.lektionen, quellen: QUELLEN });
+      // CH1 (smart-f4) : la bande de la coque = bandSiebenMischen(beifahrerFuer, bandSiebenSaetze) ;
+      // AUS = beifahrerFuer tel quel. L'interrupteur vient de l'état mesuré (`schalterJetzt`).
+      const o = { jetzt: JETZT, erlaubt, lektionen: QUELLEN.lektionen, quellen: QUELLEN };
+      const b = bandSiebenMischen(beifahrerFuer(p, v, WELT, o), bandSiebenSaetze(p, v, WELT, o), { an: schalterJetzt[SMART_BAND_SIEBEN] === "ein" });
       if (b.grund === BEIFAHRER_GRUND.KOMPASS_HIER) continue;
       n += 1;
       if (!b.saetze.length) s += 1;
@@ -203,7 +206,9 @@ export function messeLinks() {
 // ------------------------------------------------------------
 //  LA MESURE ENTIÈRE, sous un état des interrupteurs.
 // ------------------------------------------------------------
+let schalterJetzt = {};
 export function messen(schalter = {}) {
+  schalterJetzt = { ...schalter };
   setSmartSchalterLeser(() => ({ ...schalter }));
   try {
     const lage = messeLage();

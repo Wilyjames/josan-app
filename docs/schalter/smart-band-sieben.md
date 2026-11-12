@@ -1,34 +1,29 @@
-# Schalter `read_from["smart.band_sieben"]` — die Bande „Josan denkt mit“ spricht alle sieben Dimensionen (SMART CH1)
+# Runbook · Schalter `smart.band_sieben` (PLAN SMART 12.11 · CH1 — la bande parle les sept dimensions)
 
-M2.smart-f1, 12.11.2026. PLAN-SMART-1112, Kapitel CH1. Keine Migration.
-Code: `src/modules/smart/bandSieben.js` (`bandSieben`, `bandSiebenZahl`), Leser `src/modules/smart/schalter.js` → `readFromKarte`.
-Montage: `src/legacy/App.jsx` (PATCH für A.chef-uniques: `docs/smart-f1-patches/CH1-App.jsx.patch`, 8 Ersetzungen, Zeilenzahl gleich).
-Bank: `src/modules/smart/__tests__/band-sieben.test.js` (ohne den Code 35 rot, mit 37 grün) und `src/__tests__/smart-mass/abdeckung.test.js` (CH14: Dimensionen in der Bande 5/7 → 7/7 bei EIN).
+Client : `src/modules/smart/bandSieben.js` (`bandSiebenAn`, lu par `readFromKarte`). Banc : `src/modules/smart/__tests__/band-sieben.test.js`.
+Coque : PATCH `docs/smart-ch1/PATCH-CH1-App.jsx.diff` (A.chef-uniques), 3 blocs, aucun numéro de ligne décalé.
+Aucune migration, aucune écriture, aucun droit ouvert ni retiré.
 
-## Was der Schalter tut
+- AUS (défaut) : la bande « Josan denkt mit » est celle d'hier, LE MÊME objet (banc : 15 profils × 10 écrans).
+  Les lectures « ketten » et « projekte » ne partent, comme hier, que sur la Lage.
+- EIN : sur chaque écran (sauf la Lage et la file unique, qui portent déjà la liste), en plus des phrases du Kompass,
+  du plan et des leçons, une phrase AU PLUS par dimension : Vorschau et Radar (tâches de la file qui atterrissent
+  AILLEURS), Kette (une étape d'une chaîne ouverte porte ce profil), Assistent (ordres « offen »), Zwilling
+  (variantes « erfasst »), Erfahrung (leçons de la semaine, hors écrans de planification). Trois phrases au plus :
+  la tête de la file reste première ; « Warum ? » = la phrase d'explication ; « Später » = le report de la maison
+  (une phrase revient si son compte change). Les lectures « ketten » et « projekte » partent alors sur chaque écran
+  (mêmes clés de cache que la Lage).
+- Profils : les quinze de bureau. Le Mitarbeiter a sa bande à lui (beifahrerMitarbeiter), non touchée.
 
-| Wert | Verhalten |
-|---|---|
-| fehlt / alles ausser `"ein"` (**Standard: AUS**) | `bandSieben` = `beifahrerFuer`, `bandSiebenZahl` = `josanZahlHier` (tiefe Gleichheit, 15 Profile × alle Ansichten, Bank ④). Ketten und Projekte werden wie heute nur auf der Lage gelesen. |
-| `"ein"` | Zur Bande kommen Sätze aus Kette (laufende Ketten), Zwilling (offene Varianten), Assistent (Aufträge an Josan, die auf ein Ja warten), Vorschau ausserhalb der Regeln und Radar (sobald die Coque die Quellen reicht) — jeder mit dem Namen seiner Dimension, Warum, Erledigen, Später. Nur auf den Ansichten, wo man handelt (`DIMENSION_ZIELE`), höchstens drei Sätze, Rest in „weitere“. Lage und Entscheidungen bleiben still. Die Pastille des Tiroirs zählt dieselben Sätze. |
-
-Mit `"ein"` liest die Dispo-Coque Ketten und Projekte auf jedem Schirm (dieselben zwei Lesungen wie die Lage, `kettenRepository.liste`, `projekteRepository.liste`; react-query-Cache). Kein Recht ändert sich, nichts wird geschrieben. Betroffen: die 15 Büro-Profile. Die Bande des Mitarbeiters (Kompass, Vorschau, Assistent) bleibt ihre eigene.
-
-## Zählung vor dem Umlegen (nur lesend, für A)
+Comptage EN LECTURE SEULE (pour A) :
 
 ```sql
-select value->>'smart.band_sieben' as schalter from public.app_config where key = 'read_from';
+select value->>'smart.band_sieben' as smart_band_sieben from public.app_config where key = 'read_from';
 ```
 
-## Umlegen
-
 ```sql
-insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing;
+-- EIN (geste du propriétaire, par A)
 update public.app_config set value = value || '{"smart.band_sieben": "ein"}'::jsonb where key = 'read_from';
-```
-
-## Zurück (ROLLBACK in einer Zeile)
-
-```sql
+-- ROLLBACK (AUS) en une ligne
 update public.app_config set value = value - 'smart.band_sieben' where key = 'read_from';
 ```
