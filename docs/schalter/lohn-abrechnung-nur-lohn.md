@@ -24,6 +24,9 @@ entier retiré compris ; demande M2 21:40Z) est refusée,
 SQLSTATE `42501`, « Nur Lohnbuchhaltung, Geschäftsführung und Administrator rechnen Stunden ab » (le texte du client).
 Passe toujours : les notes (`art` ≠ `abrechnung`), les autres champs du Zeitbefund, les décomptes inchangés (l'écran
 réécrit la carte entière), le serveur sans claims, `service_role`, et tout compte qui porte le droit.
+Valeur illisible (remarque A.mig) : une nouvelle valeur non JSON est déjà refusée AVANT la garde par
+`trg_19_app_state_listen_wache` (P0001 « nicht lesbar ») quand l'ancienne est lisible ; si l'ancienne est illisible, elle
+ne porte aucun décompte lisible par la paie. La garde rend alors `new` (banc : même code sous AUS et AN).
 Aucune donnée n'est touchée : pas d'UPDATE, pas de DELETE ; les décomptes anciens restent lisibles tels quels.
 
 ## Qui perd quoi (droits de prod, mesuré au banc)

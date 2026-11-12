@@ -133,6 +133,28 @@ describe("FAUTE-lohn-05 · ① le banc de ba-17, interrupteur AN", () => {
     expect(r.code).toBe("ok");
     expect(r.wert["zb-2"].korrekturen).toEqual([ALT_AB]);
   }, 60000);
+  it("valeur ILLISIBLE (remarque A.mig) : refusée avant la garde, même code sous AUS et AN, rien d'écrit", async () => {
+    // trg_19_app_state_listen_wache refuse une nouvelle valeur illisible (P0001) ; la garde (trg_19z) passe après.
+    for (const name of ["einsatzleiter", "lnb", "teamleiter"]) {
+      const res = {};
+      for (const s of [null, "an"]) {
+        await db.exec("begin");
+        try {
+          if (s) await db.query("update public.app_config set value = value || '{\"lohn:abrechnung_nur_lohn\":\"an\"}'::jsonb where key = 'read_from'");
+          await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: KONTEN[name].sub, role: "authenticated" })]);
+          await db.exec("set local role authenticated");
+          await db.exec("savepoint op");
+          try { await db.query("select public.app_state_eigen_schreiben($1, $2, 1)", [KEY, "{kaputt"]); res[s] = "ok"; }
+          catch (e) { res[s] = e.code; await db.exec("rollback to savepoint op"); }
+          await db.exec("reset role");
+          const w = lesen((await db.query("select value from public.app_state where key = $1", [KEY])).rows[0].value);
+          expect(w).toEqual(BASIS);
+        } finally { await db.exec("rollback"); }
+      }
+      expect(res[null]).not.toBe("ok");
+      expect(res.an).toBe(res[null]);
+    }
+  }, 60000);
   it("Einsatzleitung : sa NOTE (art ≠ abrechnung) passe toujours, aucun refus global", async () => {
     const r = await geste(db, "einsatzleiter", "part", GESTE.notiz_neu, "an");
     expect(r.code).toBe("ok");
