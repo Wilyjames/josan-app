@@ -31,13 +31,27 @@ Ratios t(×4)/t(×1), banc ln-kv-schreiben-perf-pglite, 5 passages sous le pièg
 - VERT : pd-doku-wochen-n1, 5 passed + 1 expected fail (pd-08 b, catégorie B, en attente), sortantes 0.
 - ROUGE : LESER.statistik borné à la période (essai dans l'arbre, défait) → « expected 2 to be not less than 52 », sortantes 0.
 
+## Catégorie B : ln-11, uk-06, uk-07, pd-08 (b) (OUI M1 12:32Z ; forme déclarée, verdict M2 15:05Z, …lh3g)
+| commit | cas | correctif | CONSTAT réécrit (déclaré) |
+|---|---|---|---|
+| f5620f2fd0 | ln-11 | lnHochladenMehrere (fin de managementRepository.js) ; hook l.705-717 à nombre égal | la boucle remplit une liste, puis 1 appel groupé (avant : lnHochladen par box) |
+| ece7aaeeb9 | uk-06 | monateSperrePruefen (fin de unterkunft/repository.js) ; l.347 sur place | belegen 12 mois = 1 lecture (avant : 12) |
+| 40e24c1013 | uk-07 | zahlungenPlanenMehrere + contexte de plan (4 lignes de planen sur place) ; planErzeugen à nombre égal | 3 lectures, 1 écriture, 1 lecture du verrou (avant : ≥ 24, 24, ≥ 24) |
+| 1367735e3e | pd-08 b | mitWochenMerk (fin de dokumentation/repository.js) ; 3 lignes sur place | lectures = semaines (avant : lectures > semaines) |
+- Chaque ex-it.fails devient `it` : même nom, même assertion. Pour ln-11, la découpe s'arrête à la fin de la boucle, et une assertion de garde est AJOUTÉE (la découpe tient la boucle).
+- CONTRAINTE : ces quatre fichiers sont cités par numéro de ligne (fichiers de jour du Gate Sweep, lauf4/kontrollen ① et ⑦). Aucune ligne existante n'est déplacée : le code neuf est en fin de fichier, et les lignes changées le sont sur place.
+- ln-11 : lnHochladen non touchée, sa règle est recopiée ; le banc neuf ln-11-propagation-une-ecriture (21 tests) compare les deux portes cas par cas. ROUGE sur la prod : 11/11 (« not a function »).
+- uk-07 : la première forme (règle de planen recopiée) faisait rougir v10.g8 (G8-BEKANNT : repository.js n'appelait plus planen) ; la seconde gardait l'appel de trace sous une autre forme, et gate-sweep a rougi (AUDIT gruen → rot). Forme finale : planen est toujours appelée, avec `if (!_planKontext) await logEreignis(` littéral. Les deux bancs sont verts. G8-BEKANNT.json n'est PAS touché.
+- RÉGRESSION (nouveau filtre filtre-nav, lanceur-piège) : 392 fichiers ln + unterkunft + dokumentation : 5305 passed, 13 expected fail, 1 skipped, 2 failed, 0 sortante. Les 2 rouges EXISTENT DÉJÀ sur la prod @ed7fbec01e (vérifié en worktree) : qcm/r1-nachzug-szenen ② (réglé par ba-14 @4440b3ace9, pas encore en prod) et lauf4/sceaux-morts ② (ba-03b décide, aeo7).
+- Chaque commit intermédiaire est vert (uk-06 : 77 passed + 1 expected fail, uk-07 encore en it.fails).
+
 ## Reste
-- 32 it.fails vivants dans src/__tests__.
-- Catégorie B (ln-11, uk-06, uk-07, pd-08 ×2) : envoyée à M2, attend l'attribution.
+- 27 it.fails vivants dans src/__tests__ (après A, B et pd-08 a).
+- Catégorie B : FINIE (ln-11, uk-06, uk-07, pd-08 b ; pd-08 a en constat déclaré).
 - Catégorie C (22, migrations) : pas pour ba-13 sans le mot de M2. Catégorie D (ext03, luecke-g20) : non touchée.
 
 ## POINT D'ARRÊT
-Catégorie A finie et poussée. Rien d'autre en cours. Prochain geste : B si M2 l'attribue.
+Catégories A et B finies et poussées. RENDU B envoyé à chef-lib-a (relecture), copie M2 et M1. Rien d'autre en cours.
 
 ## Si ln-06 rougit un jour
 Mesuré le 12.11.2026 : ratio t(×4)/t(×1) entre 10.14 (min, rz, sous charge) et 17.99 (max, ln, sous charge). Seuil 8. Un rouge sur l'un des deux contrôles S-CHANTIER-02 du monde SANS 421200 tombe d'abord sur la marge du dénominateur (rz500, environ 100 ms). Les deux CONSTAT voisins (l.111, l.122) portent le même seuil et rougiront en même temps : c'est la machine, pas un défaut. On ne monte pas la borne.
