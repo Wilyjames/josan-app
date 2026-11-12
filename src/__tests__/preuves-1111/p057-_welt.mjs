@@ -16,7 +16,10 @@ const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "tex
 
 export async function weltStarten() {
   const dist = path.join(process.env.BANK_TMP || os.tmpdir(), "josan-parcours-057-dist");
-  execSync(`npx vite build --outDir ${JSON.stringify(dist)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
+  // 12.11 16:03Z (règle M2) : jamais npx — le vite LOCAL seulement, et refus s'il manque.
+  const vite = path.join(process.cwd(), "node_modules", ".bin", "vite");
+  if (!fs.existsSync(vite)) throw new Error("vite local absent (node_modules/.bin/vite) : refusé, jamais npx");
+  execSync(`${JSON.stringify(vite)} build --outDir ${JSON.stringify(dist)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
     env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(VITEST|TEST$|NODE_ENV$)/.test(k))),
       NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });   // le build de prod, pas celui du processus de banc
   const server = http.createServer((req, res) => {
