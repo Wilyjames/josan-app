@@ -703,7 +703,7 @@ const kv = {
   async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null, tankstelle = "", clientRequestId = null, geschrieben: geschriebenArg = null }, { geschrieben = geschriebenArg } = {}) {   // R3.4 : `geschrieben` voyage aussi DANS les arguments (la façade les passe tels quels)
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
-    if (!tx) throw new Error("Transaktion nicht gefunden");
+    if (!tx) throw new Error("Transaktion nicht gefunden"); maId = tx.maId || (S.anfragen.find((x) => x.id === tx.anfrageId) || {}).maId || maId;   // FAUTE-KRAFTSTOFF-02 (audit ba-01, 12.11.2026) : l'écart, la cloche et le Verlauf vont au PROPRIÉTAIRE de l'argent (tx, sinon la demande), comme l.1425/1517/1564 — jamais au maId de l'appelant
     const alt = S.belege.find((b) => b.transaktionId === transaktionId);
     if (alt && alt.status !== "fehlt") { if (clean(clientRequestId) && alt.clientRequestId === clean(clientRequestId)) return quittiert(geschrieben, { beleg: alt, differenz: 0, schon: true }); throw new Error("Tankbeleg bereits eingereicht"); }   // 27.10.2026 (R3.2) : le même envoi rejoué (double clic, file hors ligne) rend le Beleg déjà posé
     // Audit 10.11.2026 (tank-fuhrpark M1) : un Tankbeleg SANS pièce n'est pas un Tankbeleg. L'écran demande
