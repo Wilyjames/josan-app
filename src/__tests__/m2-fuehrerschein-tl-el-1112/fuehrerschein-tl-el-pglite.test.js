@@ -21,7 +21,7 @@ const WERT = {
   },
   kfzKosten: [{ id: "k1", fahrzeugId: "f1", betrag: 123.45 }],
   versicherungen: [{ id: "v1", fahrzeugId: "f1", versicherungsnummer: "VS-FIKTIV-1", beitrag: 812.5, beitragBisJanuar: 120 }],
-  ereignisse: [{ id: "e1", fahrzeugId: "f1" }],
+  ereignisse: [{ id: "e1", fahrzeugId: "f1", typ: "schaden", kosten: 450 }],
   fahrzeugAnfragen: [{ id: "a1" }],
 };
 const TL_EL = ["teamleiter", "einsatzleiter"];
@@ -127,11 +127,13 @@ describe("20261112431500 · permis : TL et EL voient classe et validité, sans n
       expect(z.gueltigBis, wer).toBe("2027-03-01");
       expect(JSON.stringify(v), wer).not.toContain(NR);
       expect(v.kfzKosten, wer).toBeUndefined();
-      for (const t of ["ereignisse", "fahrzeugAnfragen", "fahrzeuge", "zuordnungen"]) {
+      for (const t of ["fahrzeugAnfragen", "fahrzeuge", "zuordnungen"]) {
         expect(v[t], `${wer} ${t}`).toEqual(WERT[t]);
       }
       // la prime est un coût (M2 16:20Z) : l'assurance reste, sans beitrag ni beitragBisJanuar
       expect(v.versicherungen, `${wer} versicherungen`).toEqual([{ id: "v1", fahrzeugId: "f1", versicherungsnummer: "VS-FIKTIV-1" }]);
+      // le coût d'un événement aussi (M2 16:31Z) : l'événement reste, sans kosten
+      expect(v.ereignisse, `${wer} ereignisse`).toEqual([{ id: "e1", fahrzeugId: "f1", typ: "schaden" }]);
     }
   });
 
@@ -149,9 +151,9 @@ describe("20261112431500 · permis : TL et EL voient classe et validité, sans n
       expect(v.fuehrerscheine["zora-z"].klasse, wer).toBe("C");
       for (const t of TEILE) expect(t in v, `${wer} ${t}`).toBe(t in ausSicht[wer]);
       // qui voit les assurances sous AUS les voit encore ; la prime ne reste qu'à qui a les coûts (statistiker)
-      if (v.versicherungen) {
+      for (const [teil, feld] of [["versicherungen", "beitrag"], ["ereignisse", "kosten"]]) if (v[teil]) {
         const hatKosten = (await q(`select 1 from public.role_permissions where rolle::text = $1 and permission = 'fuhrpark.kosten_lesen'`, [wer === "statistiker" ? "statistiker" : wer])).length > 0;
-        expect("beitrag" in v.versicherungen[0], `${wer} beitrag`).toBe(hatKosten);
+        expect(feld in v[teil][0], `${wer} ${teil}.${feld}`).toBe(hatKosten);
       }
     }
   });
@@ -193,6 +195,7 @@ describe("20261112431500 · permis : TL et EL voient classe et validité, sans n
         expect(g.fuehrerscheine["zora-z"].nummer, wer).toBe(NR);
         expect(g.kfzKosten, wer).toEqual(WERT.kfzKosten);
         expect(g.versicherungen, wer).toEqual(WERT.versicherungen);
+        expect(g.ereignisse, wer).toEqual(WERT.ereignisse);
       }
       await wertSetzen();
       const falsch = structuredClone(await eigen(wer)); falsch.fuehrerscheine["zora-z"].nummer = "FALSCH-0";
@@ -205,6 +208,13 @@ describe("20261112431500 · permis : TL et EL voient classe et validité, sans n
       expect(await eigenSchreiben(wer, praemie), `${wer} écrit une prime`).toMatch(/^refus/);
       const neuV = structuredClone(await eigen(wer)); neuV.versicherungen.push({ id: "v9", beitrag: 50 });
       expect(await eigenSchreiben(wer, neuV), `${wer} ajoute une prime`).toMatch(/^refus/);
+      const ek = structuredClone(await eigen(wer)); ek.ereignisse[0].kosten = 1;
+      expect(await eigenSchreiben(wer, ek), `${wer} écrit le coût d'un événement`).toMatch(/^refus/);
+      const neuE = structuredClone(await eigen(wer)); neuE.ereignisse.push({ id: "e9", typ: "schaden", kosten: 99 });
+      expect(await eigenSchreiben(wer, neuE), `${wer} ajoute un événement chiffré`).toMatch(/^refus/);
+      const neuE0 = structuredClone(await eigen(wer)); neuE0.ereignisse.push({ id: "e8", fahrzeugId: "f1", typ: "wartung" });
+      expect(await eigenSchreiben(wer, neuE0), `${wer} ajoute un événement sans coût`).toBe("ok");
+      await wertSetzen();
       expect((await gespeichert()).versicherungen, wer).toEqual(WERT.versicherungen);
       expect((await gespeichert()).fuehrerscheine["zora-z"].nummer, wer).toBe(NR);
     }
@@ -222,7 +232,7 @@ describe("20261112431500 · permis : TL et EL voient classe et validité, sans n
   });
 
   it("⑦ droits des fonctions : anwenden, rechte_ergaenzen, garde, sicht hors de portée des sessions ; voll, kosten, planung pour authenticated", async () => {
-    const zu = ["fuhrpark_fs_anwenden()", "fuhrpark_fs_rechte_ergaenzen()", "app_state_fuhrpark_garde(jsonb, jsonb)", "app_state_fuhrpark_dispo_sicht(jsonb)"];
+    const zu = ["fuhrpark_fs_anwenden()", "fuhrpark_fs_rechte_ergaenzen()", "fuhrpark_fs_kostenfelder()", "app_state_fuhrpark_garde(jsonb, jsonb)", "app_state_fuhrpark_dispo_sicht(jsonb)"];
     const auf = ["fuhrpark_fs_voll()", "fuhrpark_fs_kosten()", "fuehrerscheine_planung()"];
     for (const f of zu) for (const r of ["authenticated", "anon"]) {
       expect((await q(`select has_function_privilege($1, $2, 'execute') ok`, [r, "public." + f]))[0].ok, `${r} ${f}`).toBe(false);

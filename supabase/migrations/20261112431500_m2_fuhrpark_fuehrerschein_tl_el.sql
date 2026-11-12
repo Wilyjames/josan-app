@@ -29,11 +29,12 @@
 --  ② app_state_fuhrpark_dispo_sicht(wert) : la valeur avec fuehrerscheine[*].nummer
 --     remplacé par « ••• » (présent → le client garde « a un permis » :
 --     fuhrpark/logic.js:840), sauf pour les ids de la session ; et, pour qui n'a
---     ni fuhrpark.voll_lesen ni fuhrpark.kosten_lesen, versicherungen[*] sans
---     beitrag ni beitragBisJanuar (la prime est un coût, M2 16:20Z). Projecteur
+--     ni fuhrpark.voll_lesen ni fuhrpark.kosten_lesen, les champs de coût de
+--     fuhrpark_fs_kostenfelder() retirés : versicherungen[*].beitrag et
+--     .beitragBisJanuar, ereignisse[*].kosten (M2 16:20Z / 16:31Z). Projecteur
 --     « fuhrpark_dispo » greffé dans app_state_ma_projektion (même greffe que B2).
 --  ③ app_state_fuhrpark_garde(voll, aus) : une écriture par la part ne change
---     ni n'ajoute aucun numéro de permis, ni kfzKosten ni prime d'assurance
+--     ni n'ajoute aucun numéro de permis, ni kfzKosten ni champ de coût
 --     (sauf fuhrpark.kosten.write) ;
 --     sinon 42501. Greffée dans app_state_eigen_schreiben après la garde B2.
 --  ④ fuhrpark_fs_anwenden() : met la lesematrix et la part « dispo » de
@@ -49,7 +50,8 @@
 -- INTERRUPTEUR : app_config.read_from["fuhrpark:fuehrerschein_tl_el"] = "an",
 --   PUIS select public.fuhrpark_fs_anwenden();   (Standard : AUS)
 -- CE QUE TL ET EL PERDENT SOUS AN : le numéro du permis d'un tiers (« ••• ») et
---   les coûts de véhicule (kfzKosten, table fahrzeug_kosten, primes des assurances). Ils gardent tout le
+--   les coûts de véhicule (kfzKosten, table fahrzeug_kosten, primes des assurances,
+--   coût d'un événement). Ils gardent tout le
 --   reste de state:fuhrpark (fahrzeuge, zuordnungen, Anfragen, versicherungen,
 --   ereignisse…) et écrivent par la part, comme la Verwaltung en B2.
 -- =============================================================================
@@ -112,6 +114,18 @@ as $$
 $$;
 
 -- ② ---------------------------------------------------------------------------
+-- les champs de coût DANS les parties visibles de state:fuhrpark (fuhrpark/repository.js :
+-- versicherungSpeichern ~l.828 « beitrag est la PRIME » ; ereignisSpeichern ~l.615 « kosten »)
+create or replace function public.fuhrpark_fs_kostenfelder()
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select '{"versicherungen": ["beitrag", "beitragBisJanuar"], "ereignisse": ["kosten"]}'::jsonb;
+$$;
+revoke all on function public.fuhrpark_fs_kostenfelder() from public, anon, authenticated;
+
 create or replace function public.app_state_fuhrpark_dispo_sicht(p_wert jsonb)
 returns jsonb
 language plpgsql
@@ -141,12 +155,17 @@ begin
     end loop;
     v_aus := jsonb_set(v_aus, '{fuehrerscheine}', v_neu);
   end if;
-  -- M2 16:20Z : la prime d'une assurance est un coût — hors de la vue de qui n'a pas les coûts
-  if jsonb_typeof(p_wert -> 'versicherungen') = 'array'
-     and not (public.authorize('fuhrpark.voll_lesen') or public.authorize('fuhrpark.kosten_lesen')) then
-    v_aus := jsonb_set(v_aus, '{versicherungen}', coalesce((
-      select jsonb_agg(case when jsonb_typeof(x) = 'object' then x - 'beitrag' - 'beitragBisJanuar' else x end order by o)
-        from jsonb_array_elements(p_wert -> 'versicherungen') with ordinality as t(x, o)), '[]'::jsonb));
+  -- M2 16:20Z / 16:31Z : primes d'assurance et coût d'un événement sont des coûts —
+  -- hors de la vue de qui n'a ni fuhrpark.voll_lesen ni fuhrpark.kosten_lesen
+  if not (public.authorize('fuhrpark.voll_lesen') or public.authorize('fuhrpark.kosten_lesen')) then
+    for k, e in select * from jsonb_each(public.fuhrpark_fs_kostenfelder()) loop
+      if jsonb_typeof(p_wert -> k) = 'array' then
+        v_aus := jsonb_set(v_aus, array[k], coalesce((
+          select jsonb_agg(case when jsonb_typeof(x) = 'object'
+                                then x - array(select jsonb_array_elements_text(e)) else x end order by o)
+            from jsonb_array_elements(p_wert -> k) with ordinality as t(x, o)), '[]'::jsonb));
+      end if;
+    end loop;
   end if;
   return v_aus;
 end;
@@ -181,6 +200,8 @@ as $$
 declare
   v_a jsonb;
   v_b jsonb;
+  v_teil text;
+  v_felder jsonb;
 begin
   if jsonb_typeof(p_voll) <> 'object' then return; end if;
   if jsonb_typeof(p_aus) <> 'object' then
@@ -203,21 +224,26 @@ begin
      and (p_voll -> 'kfzKosten') is distinct from (p_aus -> 'kfzKosten') then
     raise exception 'Keine Berechtigung — Fahrzeugkosten (kfzKosten) bleiben unverändert' using errcode = '42501';
   end if;
-  -- les primes (beitrag, beitragBisJanuar) : pour chaque assurance présente avant ET après, les mêmes ;
-  -- une assurance nouvelle n'en porte pas (une suppression reste possible)
+  -- les champs de coût (fuhrpark_fs_kostenfelder : primes, coût d'un événement) : pour chaque entrée
+  -- présente avant ET après, les mêmes ; une entrée nouvelle n'en porte pas (une suppression reste possible)
   if not public.authorize('fuhrpark.kosten.write') then
-    select coalesce(jsonb_object_agg(x ->> 'id', jsonb_build_array(x -> 'beitrag', x -> 'beitragBisJanuar')), '{}'::jsonb) into v_a
-      from jsonb_array_elements(case when jsonb_typeof(p_voll -> 'versicherungen') = 'array' then p_voll -> 'versicherungen' else '[]' end) x
-     where jsonb_typeof(x) = 'object' and x ? 'id';
-    if exists (
-      select 1 from jsonb_array_elements(case when jsonb_typeof(p_aus -> 'versicherungen') = 'array' then p_aus -> 'versicherungen' else '[]' end) y
-       where jsonb_typeof(y) = 'object'
-         and case when y ? 'id' and v_a ? (y ->> 'id')
-                  then jsonb_build_array(y -> 'beitrag', y -> 'beitragBisJanuar') is distinct from (v_a -> (y ->> 'id'))
-                  else coalesce(y -> 'beitrag', 'null') not in ('0'::jsonb, 'null'::jsonb, '""'::jsonb)
-                       or coalesce(y -> 'beitragBisJanuar', 'null') not in ('0'::jsonb, 'null'::jsonb, '""'::jsonb) end) then
-      raise exception 'Keine Berechtigung — Versicherungsbeiträge bleiben unverändert' using errcode = '42501';
-    end if;
+    for v_teil, v_felder in select * from jsonb_each(public.fuhrpark_fs_kostenfelder()) loop
+      select coalesce(jsonb_object_agg(x ->> 'id',
+               (select coalesce(jsonb_agg(x -> f order by f), '[]'::jsonb) from jsonb_array_elements_text(v_felder) f)), '{}'::jsonb)
+        into v_a
+        from jsonb_array_elements(case when jsonb_typeof(p_voll -> v_teil) = 'array' then p_voll -> v_teil else '[]' end) x
+       where jsonb_typeof(x) = 'object' and x ? 'id';
+      if exists (
+        select 1 from jsonb_array_elements(case when jsonb_typeof(p_aus -> v_teil) = 'array' then p_aus -> v_teil else '[]' end) y
+         where jsonb_typeof(y) = 'object'
+           and case when y ? 'id' and v_a ? (y ->> 'id')
+                    then (select coalesce(jsonb_agg(y -> f order by f), '[]'::jsonb) from jsonb_array_elements_text(v_felder) f)
+                         is distinct from (v_a -> (y ->> 'id'))
+                    else exists (select 1 from jsonb_array_elements_text(v_felder) f
+                                  where coalesce(y -> f, 'null') not in ('0'::jsonb, 'null'::jsonb, '""'::jsonb)) end) then
+        raise exception 'Keine Berechtigung — Kostenfelder (%) bleiben unverändert', v_teil using errcode = '42501';
+      end if;
+    end loop;
   end if;
 end;
 $$;
