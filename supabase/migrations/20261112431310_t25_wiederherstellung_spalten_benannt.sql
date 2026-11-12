@@ -7,6 +7,9 @@
 --     faisait échouer la table, l'erreur était avalée, et ① l'avait vidée. Les colonnes sont nommées, sans les
 --     générées (comme scripts/sicherung/wiederherstellen.mjs, T18) ; « overriding system value » garde une identity.
 --  ② AUCUNE ERREUR AVALÉE (M2 13:33Z) : une table qui refuse sa photo lève, tout est annulé (① compris).
+--  ②b EN TOURS (verdict A.mig …tkhw) : une fille refusée pour clé étrangère attend le tour suivant (sa mère
+--     rentre d'abord), tant qu'un tour avance ; une table qui reste à la fin lève (23503) et se nomme. Sans cela,
+--     l'ordre alphabétique faisait échouer (v2) — ou perdre en silence (prod d'aujourd'hui) — une table fille.
 --  ③ TABLES-VERROUS EN DERNIER (banc t-serveur m2/t25-monat-zu-1112) : buero_monatsabschluss et lohn_freigaben
 --     sont remises après les autres ; sinon trg_10_monat_offen refuse les heures d'un mois que la photo a clos,
 --     et aucune photo d'après une clôture ne se restaure. Aucune garde n'est contournée.
@@ -80,7 +83,7 @@ security definer
 set search_path to 'public', 'pg_temp'
 as $$
 declare
-  r record; k record; n int; spalten text; pruefung jsonb; runde int := 0; fortschritt boolean := true;
+  r record; k record; n int; spalten text; pruefung jsonb; rest text[]; runde int := 0; fortschritt boolean := true;
   n_tab int := 0; n_zeilen bigint := 0; n_geloescht bigint := 0;
 begin
   if not (select public.authorize('config.write')) then
@@ -123,32 +126,51 @@ begin
     end loop;
   end loop;
 
-  -- ② REMETTRE LA PHOTOGRAPHIE. Le conflit sur la clef primaire couvre le cas
-  --    d'une ligne qui n'avait pas pu partir : elle reprend l'état de la photo
-  --    au lieu de faire échouer le geste entier.
-  for r in
-    select tabelle, zeilen from public.sicherung_tabellen
-     where sicherung_id = p_sicherung_id
-     order by (tabelle in ('buero_monatsabschluss', 'lohn_freigaben')), tabelle   -- T25 v3 : les tables-verrous EN DERNIER
-  loop
-    begin
-      -- T25 : les colonnes NOMMÉES, sans les colonnes générées (une colonne générée refuse toute
-      -- valeur : « select * » faisait échouer la table entière, en silence).
-      select string_agg(quote_ident(a.attname), ', ' order by a.attnum) into spalten
-        from pg_attribute a
-       where a.attrelid = format('public.%I', r.tabelle)::regclass
-         and a.attnum > 0 and not a.attisdropped and a.attgenerated = '';
-      execute format(
-        'insert into public.%1$I (%2$s) overriding system value select %2$s from jsonb_populate_recordset(null::public.%1$I, $1) on conflict do nothing',
-        r.tabelle, spalten) using r.zeilen;
-      get diagnostics n = row_count;
-      n_tab := n_tab + 1; n_zeilen := n_zeilen + n;
-    exception when others then
-      -- T25 : AUCUNE erreur avalée. ① a déjà vidé les tables : une table qui refuse sa photo ferait une
-      -- perte silencieuse. On lève : la transaction entière est annulée, ① compris ; le message nomme la table.
-      raise exception 'Wiederherstellung: % abgelehnt (%)', r.tabelle, sqlerrm using errcode = sqlstate;
-    end;
+  -- ② REMETTRE LA PHOTOGRAPHIE, EN TOURS (T25 v3, verdict A.mig …tkhw). Une table fille ne rentre qu'après
+  --    sa mère (176 clés étrangères relient les tables restaurées ; l'ordre alphabétique met souvent la fille
+  --    avant) : une table refusée pour clé étrangère attend le tour suivant, tant qu'un tour avance. Les
+  --    tables-verrous (buero_monatsabschluss, lohn_freigaben) ne passent qu'une fois TOUTES les autres rentrées :
+  --    sinon trg_10_monat_offen refuserait les heures d'un mois que la photo a clos. Toute autre erreur lève
+  --    (aucune erreur avalée : ① a déjà vidé les tables, la transaction entière est annulée). Une table qui
+  --    reste à la fin lève et se nomme. Le conflit sur la clef primaire couvre une ligne qui n'avait pas pu partir.
+  select coalesce(array_agg(tabelle order by tabelle), '{}') into rest
+    from public.sicherung_tabellen where sicherung_id = p_sicherung_id;
+  fortschritt := true; runde := 0;
+  while fortschritt and cardinality(rest) > 0 loop
+    fortschritt := false;
+    runde := runde + 1;
+    for r in
+      select st.tabelle, st.zeilen from public.sicherung_tabellen st
+       where st.sicherung_id = p_sicherung_id and st.tabelle = any(rest)
+         and (st.tabelle not in ('buero_monatsabschluss', 'lohn_freigaben')
+              or not exists (select 1 from unnest(rest) x(t) where x.t not in ('buero_monatsabschluss', 'lohn_freigaben')))
+       order by (st.tabelle in ('buero_monatsabschluss', 'lohn_freigaben')), st.tabelle
+    loop
+      begin
+        -- les colonnes NOMMÉES, sans les colonnes générées (une colonne générée refuse toute valeur :
+        -- « select * » faisait échouer la table entière, en silence).
+        select string_agg(quote_ident(a.attname), ', ' order by a.attnum) into spalten
+          from pg_attribute a
+         where a.attrelid = format('public.%I', r.tabelle)::regclass
+           and a.attnum > 0 and not a.attisdropped and a.attgenerated = '';
+        execute format(
+          'insert into public.%1$I (%2$s) overriding system value select %2$s from jsonb_populate_recordset(null::public.%1$I, $1) on conflict do nothing',
+          r.tabelle, spalten) using r.zeilen;
+        get diagnostics n = row_count;
+        n_tab := n_tab + 1; n_zeilen := n_zeilen + n;
+        rest := array_remove(rest, r.tabelle);
+        fortschritt := true;
+      exception
+        when foreign_key_violation then
+          null;   -- sa mère n'est pas encore rentrée : le tour suivant réessaiera
+        when others then
+          raise exception 'Wiederherstellung: % abgelehnt (%)', r.tabelle, sqlerrm using errcode = sqlstate;
+      end;
+    end loop;
   end loop;
+  if cardinality(rest) > 0 then
+    raise exception 'Wiederherstellung: % nicht wiederherstellbar (Fremdschlüssel)', array_to_string(rest, ', ') using errcode = '23503';
+  end if;
 
   return jsonb_build_object('tabellen', n_tab, 'zeilen', n_zeilen,
                             'geloescht', n_geloescht, 'runden', runde,
