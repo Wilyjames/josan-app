@@ -70,3 +70,25 @@ update public.app_config set value = value - 'dokumente:ketten_filter_vorher' wh
 - Bancs voisins verts : lot-b, lot-b2, lot-f, r3638, ext17, w4, e4, e7, m2-s-chantier ; m02 (entrée `ausstehend` 431340).
 - Réécriture DÉCLARÉE de `src/__tests__/lot-b/_lotb.js`, sans aucune assertion touchée : dans le monde sans le lot B, 431340 n'est pas jouée, comme LOS_B2, parce qu'elle redéfinit une fonction du lot B.
 - Hors de cette fiche : `dokumente_ma_koepfe_lesen` (moyenne 339 ms en prod) juge aussi toutes les têtes. C'est voulu, puisqu'elle liste toutes les chaînes du MA. À regarder séparément si besoin.
+
+## 6. Suite : 431420 « une fois » (M2.chef-serveur-2, 12.11.2026 ; numéro A.mig, ex-431345 dans l’en-tête du fichier)
+- **Prod (M2, lecture seule)** : 22:33:56Z, `rpc/dokumente_ketten_der_ids` → 500 à 22:34:04.978Z (≈ 8 s, statement timeout), AVEC « ein ». Donc 431340 ne suffit pas.
+- **Cause** : sous « ein », l'argument de `dokumente_ma_wurzeln` est bien filtré, mais l'appel reste dans `where w = any (f(...))` sur `unnest`. La fonction et sa sous-requête sont donc réévaluées pour CHAQUE racine.
+- **Correctif** : `20261112431420_m2_dokumente_ketten_einmal_vorher.sql`. Sous « ein », `v_ma` est calculé UNE fois, avec le même argument, puis on applique le même filtre. Sans racine, il n'y a aucun appel.
+  - AUS : le corps de 431340, mot pour mot.
+  - **Même clé, aucun geste neuf** : allumer et revenir comme au §4.
+- **Banc** : `ketten-einmal-vorher-pglite.test.js`.
+  - ① Égalité octet pour octet avec 431340 (rejouée sous `_alt`), sur toute la matrice :
+    - « ein » et AUS ;
+    - Anna, Bert, Dispo ;
+    - 9 jeux d'ids ;
+    - e16_01 ein et aus ;
+    - le chemin des têtes et celui du blob.
+  - ② Appels de `dokumente_ma_wurzeln` pour 8 racines : 6 → 1 (0 sans racine), sur les deux chemins.
+  - ③ Coût, à 5,8 Mo, sous « ein » :
+    - chemin des têtes : 149 → 27 ms et 111 → 26 ms ;
+    - chemin du blob, qui sert de secours : 199 → 104 ms et 178 → 130 ms. Ce chemin garde le parse du blob comme plancher, environ 52 ms. Sur ce chemin, le banc exige seulement la baisse, pas la moitié.
+- `lot-b/_lotb.js` : 431420 ajoutée à `NACH_B`, pour la même raison que 431340.
+- Manifeste : `ausstehend` 431420 (`koerper:dokumente_ketten_der_ids`).
+- **Après la pose** : `select prosrc like '%v_ma%' from pg_proc where proname = 'dokumente_ketten_der_ids'` doit renvoyer true. Ensuite, sur le delta, `pg_stat_statements` de `dokumente_ketten_der_ids` : aucun 57014.
+- **Rollback** : couper l'interrupteur (§4) suffit, puisqu'AUS = 431340. Sinon, rejouer la fonction de 431340.
