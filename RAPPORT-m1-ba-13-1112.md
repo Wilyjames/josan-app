@@ -64,7 +64,11 @@ AUCUNE.
   gardé dans le scratchpad (w4-refacto/), PAS committé : la tête E2 de ba-14 (@c4b5e25a82) + W2 donne 2 rouges dans
   t51-w2-ecrans (Cockpit, banc de ba-04), reproduits SANS code W4. BLOQUÉ signalé (bus ihsx / czv9, M1).
 
+- 12.11 11:01Z : fusion de m1/t51-w2-1112 @dd9dcc40fd ; REFONTE appliquée : adaptateur retiré, chiffres de tracker.js via
+  trackerDaten.trackerStand (validiert posé par le pont), seuils de trackerEinstellungen. 88 fichiers / 633 verts ; sortantes 0.
+  Rouge restant déclaré : audit-schirm-rendu ⑨ (+ EinsatzProjektChip, ProjektFacette de W1 ; + TrackerAlarm de W4), fichier hors
+  périmètre → FAUTE à ba-14 (bus z84v). RENDU correctif 3 : bus t2qt.
+
 ## POINT D'ARRÊT
-Tête poussée @cdfe4ad152 (verte). Attente : m1/t51-w2-1112 avec E2 (c4b5e25a82) et t51-w2-ecrans vert. Puis : fusionner, appliquer
-le refactor (alarmZentrale.js + 3 bancs adaptés : e2-mit-datum, a1 (pruefung → eingereicht), handlungsbedarf (validiert:false)),
-relancer, RENDU correctif 3. Ensuite W3 (ba-15).
+Tête @b0680001b9 poussée. Attente : tête W2 avec 75d49c96b4 + trackerStatus (ba-04) ; ⑨ chez ba-14 ; W3 (ba-15). Puis : fusionner,
+relancer projekte + t51-w2calc + audit-schirm-rendu, RENDU correctif.
