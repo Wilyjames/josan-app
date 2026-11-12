@@ -214,7 +214,7 @@ export function zeitText(ts) {
 const KONTO_URSACHE = {
   konto_unbekannt: "Ohne angemeldetes Konto gespeichert — bitte prüfen",
   konto_rueckkehr: "Gespeichert, als ein anderes Konto angemeldet war — bitte prüfen",
-  teil_umfang: "Nur ein Teil war sichtbar — bitte prüfen",
+  teil_umfang: "Nur ein Teil war sichtbar — bitte prüfen", sensibel: "Derselbe Wert wurde inzwischen von jemand anderem geändert — bitte entscheiden",   // LOT G 1 (11.11.2026) : garée pour un champ sensible (lib/offlineSensibel.js)
 };
 // l-revue-b (11.11.2026) · P094-01 : les causes de GARAGE de la fusion H2
 // (storage.js `h2ParkGrund`). Une saisie garée ne part jamais seule : la phrase
