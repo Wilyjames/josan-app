@@ -244,3 +244,10 @@ Un essai valide (g17 krankOhneVertrag). Le navigateur Lohn lit la Krank « geneh
 pas de lecture périmée, src/lib/storage hors de cause. Mais la ligne du Lohn-Monat (November 2026) ne montre ni « 🤒 Krank » ni « unbezahlt (kein Vertrag) »,
 même après rechargement → domaine lohn (kategorienAusDaten/katJe → LohnBereich.jsx:1329/1336), trace envoyée à M1.ba-03, M1.ba-06, M1.
 Capture `ba06-b2-lohn-nach-reload.png`. (Banc : une Krank seedée de Milan Alder aux mêmes dates — les deux premiers passages l'avaient confirmée par erreur, écartés.)
+
+## 21. Express 2 (décision M1 02:08Z ; fautes trouvées par M1.ba-03b, bus …z2sz) — m1/ba-01-ma-express2-1111 depuis 32q
+| Faute | Correctif | Banc | Navigateur (390, monde de banc) |
+|---|---|---|---|
+| « Meine Vorschüsse » disait « 300,00 € genehmigt » après une coupe partielle | `antraege/logic.js vorschussAbzugText` (sur `abzugStand`, aucun chiffre changé, mots via `t` = tt chez l'écran) ; `MaSonstigeAntraege.jsx` la montre sous le motif (`data-testid="ma-vorschuss-abzug"`) | `antraege/__tests__/ba01-vorschuss-abzug-sichtbar` 4 rouges → 4 verts | « 💶 Vorschuss 300,00 € genehmigt · ✂ 226,81 € abgezogen (11.2026) · 73,19 € offen — fällig 15.12.2026 » — capture `express2-vorschuss-abzug.png` |
+| Stunden : le MA voyait 18:57 h, le Lohn-Monat 10:57 h (Nachtschicht 10.11 retenue, D2) | `maDesign2/stunden/Stunden.jsx` : `konstatWartet` (= `lib/lohn.js konstatOffen`, la question de la paie), source « zählt erst nach Prüfung » ; Netto, Gesamt et Stundenkonto sans elle ; part à part `ma-stunden-konstat`. Affichage seul | `maDesign2/__tests__/ba01-stunden-konstat-offen` 4 rouges → 4 verts ; `rmh0-ma-sieht-8h` : 3 textes épinglés mis à jour, même intention (minimum au Netto, jamais au Konto) | « NETTO-ARBEITSSTUNDEN 10:57 h · zählt erst nach Prüfung +8:00 h » = Lohn-Monat 10:57 h ; la ligne du 10.11 « Nacht · zählt erst nach Prüfung 8:00 » — capture `express2-stunden-konstat.png` |
+Suites : antraege + maDesign2 + zeitbefund + lohn : 521 fichiers / 4630 verts ; eslint 0. Suite complète : en cours (worktree). Scénario `docs/BA01-MA-1111/outils/g18.mjs`.
