@@ -451,3 +451,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - SYNCHRO envoyée à A (ytgb). Rouges lauf4 confiés par A.
 - ⑬ RÉPARÉ : a/lauf4-zero-1111 @956122a1dd (ANKER-APP-A-POSER refabriqué), propre. Worktree $S/wt-p33.
 - heritage ⑤ (n15/n26 nommés n<NNN> par hasard ; reco : les renommer), gs0-d1 ② (règle kraftstoff « sans motif »), sceaux-morts ② (BEWEIS, interdit) → décisions de A (kxi3).
+
+## 06:50Z GARDE NAVIGATEUR (A 06:28Z + 06:42Z, priorité 1, express)
+- En cours dans $S/wt-p33 (branche a/lauf4-zero-1111, PAS encore commitée) : scripts/lib/banc-ohne-prod.mjs (plugin vite : adresses réelles → http://127.0.0.1:9 en serve, preview refuse un dist réel ; gardeNavigateur : HTTP et WS vers *.supabase.co coupés et notés), src/__tests__/setup-banc-ohne-prod.mjs (afterAll rouge si une tentative est notée), vite.config.js (import et plugin sur les lignes existantes, setupFiles +1, aucune ligne décalée), sentinelle src/__tests__/banc-ohne-prod/garde-navigateur.test.js : 8/8, et 2 rouges sans la garde.
+- À faire : voisins en cours (bq9ecyzdx) ; branche express à part a/garde-navigateur-1111, depuis la prod ; puis au 34, le repli codé en dur de supabase.js retiré et un build sans variables qui échoue.
+- Ce conteneur porte lui aussi 4 variables VITE_SUPABASE_* : lancer chaque banc avec env -u.
