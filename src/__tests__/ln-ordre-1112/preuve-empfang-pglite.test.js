@@ -36,7 +36,7 @@ beforeAll(async () => {
   db = await r32Base();
   await db.exec("delete from public.role_permissions");
   for (const [r, p] of PROD.zeilen) await db.query("insert into public.role_permissions (rolle, permission) values ($1, $2) on conflict do nothing", [r, p]);
-  await setzen(db, "state:dokumente", [LN("zurück erhalten"), LN("unterschrieben")]);
+  await setzen(db, "state:dokumente", [LN("zurück erhalten"), LN("unterschrieben"), LN("gesendet")]);
 }, 240000);
 
 // les profils Dispo qui LISENT les documents sans écrire « dateien » ni « ln » en prod
@@ -77,5 +77,36 @@ describe("PREUVE empfang · un lecteur n'ajoute pas « angenommen » (droits de 
     const r = await annehmen(db, "anna", "dok-ln-zurckerhalten");
     const d = (await lesen(db, "state:dokumente")).value.find((x) => x.id === "dok-ln-zurckerhalten");
     expect(d.entscheidungen.filter((e) => e.von === "anna").length, `anna relue en base (réponse ok=${r.ok})`).toBe(0);
+  });
+});
+
+// Lecture de M2.chef-serveur-2 (…caxc) : la fuite passe par PLUSIEURS parts. On les isole une par une
+// sur le statistiker (prod : dateien.select + schreiben.dokument-senden), en retirant l'autre droit.
+const ohne = async (perm, fn) => {
+  const zeilen = PROD.zeilen.filter(([r, p]) => r === "statistiker" && p === perm);
+  await db.query("delete from public.role_permissions where rolle = 'statistiker' and permission = $1", [perm]);
+  try { return await fn(); } finally {
+    for (const [r, p] of zeilen) await db.query("insert into public.role_permissions (rolle, permission) values ($1, $2) on conflict do nothing", [r, p]);
+  }
+};
+const zahl = async (id) => (await lesen(db, "state:dokumente")).value.find((x) => x.id === id).entscheidungen.filter((e) => e.von === "statistiker").length;
+describe("PREUVE · part par part (statistiker)", () => {
+  it("le statistiker tient bien les deux droits en prod", () => {
+    expect(hatPerm("statistiker", "dateien.select")).toBe(true);
+    expect(hatPerm("statistiker", "schreiben.dokument-senden")).toBe(true);
+  });
+  it("empfang SEULE (sans schreiben.dokument-senden) : « angenommen » REFUSÉ", async () => {
+    const r = await ohne("schreiben.dokument-senden", () => annehmen(db, "statistiker", "dok-ln-gesendet"));
+    expect({ ok: r.ok, relu: await zahl("dok-ln-gesendet") }, "empfang seule laisse passer angenommen").toEqual({ ok: false, relu: 0 });
+  });
+  it("dokument-senden SEULE (sans dateien.select) : « angenommen » REFUSÉ", async () => {
+    const vor = await zahl("dok-ln-unterschrieben");
+    const r = await ohne("dateien.select", () => annehmen(db, "statistiker", "dok-ln-unterschrieben"));
+    expect({ ok: r.ok, neu: (await zahl("dok-ln-unterschrieben")) - vor }, "dokument-senden seule laisse passer angenommen").toEqual({ ok: false, neu: 0 });
+  });
+  it("zustand → « unterschrieben » sans aucune signature : REFUSÉ", async () => {
+    const r = await aendern(db, "statistiker", "state:dokumente", (l) => l.map((d) => (d.id === "dok-ln-gesendet" ? { ...d, zustand: "unterschrieben" } : d)));
+    const d = (await lesen(db, "state:dokumente")).value.find((x) => x.id === "dok-ln-gesendet");
+    expect({ ok: r.ok, zustand: d.zustand, unterschriften: d.unterschriften.length }, "gel sans signature").toMatchObject({ ok: false, zustand: "gesendet" });
   });
 });
