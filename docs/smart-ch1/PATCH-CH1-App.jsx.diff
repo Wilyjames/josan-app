@@ -24,15 +24,12 @@
      queryFn:async()=>(await import("../modules/projekte/repository.js")).projekteRepository.liste()});
    const lageQuelle=(q)=>q.isSuccess?(Array.isArray(q.data)?q.data:[]):(q.isError?null:undefined);
    const lageZusatz=useMemo(()=>lageQuellenAus({ketten:lageQuelle(kettenLageQ),projekte:lageQuelle(projekteLageQ)}),
-@@ -5213,9 +5213,9 @@
-   // Wortlaut 474 : le Beifahrer de la bande, lu une fois ; la coque le montre
-   // en tête d écran, ou le passe au Wochenplan au téléphone (`bandUnten`).
+@@ -5215,7 +5215,7 @@
    const bandUnten=bandInDerReihe(telefonHoch,view);
--  const beifahrerJetzt=()=>beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,hierOffen:view==="antr"?openA:0,
-+  const beifahrerJetzt=()=>bandSiebenMischen(beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,hierOffen:view==="antr"?openA:0,
+   const beifahrerJetzt=()=>beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,hierOffen:view==="antr"?openA:0,
      // lot J partie 2 : le Beifahrer du plan (sur le plan seulement) et les leçons de l'Erfahrung.
 -    planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen});const josanBeifahrer=beifahrerJetzt();
-+    planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen}),bandSiebenEin?bandSiebenSaetze(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,quellen:{ketten:lageZusatz.ketten,varianten:lageZusatz.varianten,auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen}}):null,{an:bandSiebenEin});const josanBeifahrer=beifahrerJetzt();   /* CH1 : AUS = la bande d'hier, le même objet */
++    planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen,mischen:bandSiebenEin?(b)=>bandSiebenMischen(b,bandSiebenSaetze(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,quellen:{ketten:lageZusatz.ketten,varianten:lageZusatz.varianten,auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen}}),{an:true}):undefined});const josanBeifahrer=beifahrerJetzt();   /* CH1 : AUS = pas de « mischen », la bande d'hier */
    return(<div className="shell">
      {/* ============================================================
          PHASE C · 29.09.2026 (clause 219) — L'HÔTE DES QUATRE ÉCRANS.
