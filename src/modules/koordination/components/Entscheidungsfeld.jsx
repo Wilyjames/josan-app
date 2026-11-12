@@ -44,6 +44,7 @@
 import { useCallback, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
+import { quellenSchweigenText } from "../quelleLabel.js";   /* BA07-F6 */
 import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
@@ -711,7 +712,7 @@ export default function Entscheidungsfeld({
       {unvollstaendig.length
         ? (
           <div className="ef-hinweis ef-warn">
-            {`${tt("Unvollständig gezählt — mindestens eine Quelle schweigt:")} ${unvollstaendig.join(", ")}`}
+            {quellenSchweigenText(unvollstaendig)}{/* BA07-F6 : la source par le libellé de son menu, plus la clé brute */}
           </div>
         )
         : null}
