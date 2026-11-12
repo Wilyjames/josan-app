@@ -1,4 +1,4 @@
-# DELTA 33c — hotfix logo (0ff68935e1), 12.11 09:15Z
+# DELTA 33c — hotfix logo (0ff68935e1), 12.11 09:11Z
 
 Prod : coord/train-ecrans-5 ed6b4c7ad0 → 0ff68935e1 (bc5303fb60 + 0ff68935e1 : hotfix logo / icônes).
 Changé : 7 images de public/ (badge-96.png neuve, favicon, icon-180/192/512, icon-maskable-512) et public/sw.js l.287 (`badge: "/badge-96.png"`). Aucun fichier de src/, aucune migration.
