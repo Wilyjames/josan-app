@@ -4,6 +4,11 @@
 Banc : `src/lib/ketten/__tests__/erneuerung.test.js` (10). Dépend de CH7 (patch lib smart-ch7).
 État : **AUS partout** (aucune entrée).
 
+> **Interrupteur SANS EFFET tant que les patches lib ne sont pas posés.** Sur la branche, aucune ligne de code
+> ne LIT `smart.vorschau_kette` (seulement un commentaire de Lage.jsx). La lecture est dans
+> `docs/patches/smart-ch8-lib-1112.patch` (v2), qui s'applique après `smart-ch7-lib-1112.patch` (v3) ; A.chef-lib
+> les pose. **Pas prête à allumer** avant que ces deux patches soient posés.
+
 ## Ce que l'interrupteur change
 
 - **AUS (par défaut)** : la Lage d'avant, au bit près (pas de clé `fristKetten`, pas de bloc).
@@ -40,8 +45,15 @@ Les dossiers déjà ouverts restent (ils sont des chaînes ordinaires, interrupt
 ## Compter (LECTURE SEULE, pour A)
 
 ```sql
+-- app_state.value est du TEXTE : il passe en jsonb seulement s'il est un tableau.
 select count(*) filter (where k->>'kette' like 'erneuerung_%' or k->>'kette' = 'ersatz_schichten') as frist_ketten,
        count(*) as ketten_gesamt
-  from public.app_state, jsonb_array_elements(value) k where key = 'state:ketten';
-select value->'smart.vorschau_kette' from public.app_config where key = 'read_from';
+  from public.app_state a, jsonb_array_elements(case when a.value ~ '^\s*\[' then a.value::jsonb else '[]'::jsonb end) k
+ where a.key = 'state:ketten';
+select coalesce((select value ->> 'smart.vorschau_kette' from public.app_config where key = 'read_from'), '(absent = AUS)') as schalter;
 ```
+
+## Contrôle staging
+
+Après EIN (et les patches CH7 + CH8 posés), la Lage montre « Fristen, die eine Kette brauchen » ; un clic ouvre la
+prévisualisation, rien ne démarre ; AUS → la Lage d'avant.

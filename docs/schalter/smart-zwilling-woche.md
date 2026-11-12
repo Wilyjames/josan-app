@@ -5,6 +5,10 @@ Banc : `src/modules/einsatzsteuerung/__tests__/woche-pruefen.test.js` (15).
 Montage au plan : PATCH `docs/patches/smart-ch9-app-1112.patch` pour A.chef-uniques (3 remplacements sur place).
 État : **AUS partout** (aucune entrée).
 
+> **Ce qui marche sans patch :** le code de la branche lit la clé (`zwillingWocheSchalter.js`). Le geste
+> « Was wäre, wenn » de la Lage marche avec la branche seule. Le dépliant « Diese Woche prüfen » du Wochenplan
+> et la simulation du remplacement ne se montent qu'avec le PATCH App.jsx de CH9, posé par A.chef-uniques.
+
 ## Ce que l'interrupteur change
 
 - **AUS (par défaut)** : rien de neuf. Le panneau ne se monte pas, l'hôte du remplacement ne simule pas,
@@ -40,6 +44,14 @@ Aucune donnée écrite, rien à réparer.
 ## Compter (LECTURE SEULE, pour A)
 
 ```sql
-select value->'smart.zwilling_woche' from public.app_config where key = 'read_from';
-select count(*) as wochen from public.app_state, jsonb_array_elements(value) w where key = 'state:weeks';
+select coalesce((select value ->> 'smart.zwilling_woche' from public.app_config where key = 'read_from'), '(absent = AUS)') as schalter;
+-- app_state.value est du TEXTE : il passe en jsonb seulement s'il est un tableau.
+select count(*) as wochen from public.app_state a,
+       jsonb_array_elements(case when a.value ~ '^\s*\[' then a.value::jsonb else '[]'::jsonb end) w
+ where a.key = 'state:weeks';
 ```
+
+## Contrôle staging
+
+Après EIN, « Was wäre, wenn … » depuis la Herkunft ouvre la simulation de la semaine, rien n'est écrit ; avec le
+PATCH App.jsx posé, le Wochenplan montre « Diese Woche prüfen ». AUS → le Wochenplan d'avant.
