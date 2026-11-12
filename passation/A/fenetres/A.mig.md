@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 18:38Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 18:44Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -86,6 +86,7 @@
 - 18:28Z : numéros 431380 + 431390 (koepfe P1, fautes-serveur, 36, pose conditionnelle) attribués (…okf0). 431390 doit recopier le corps 431340 de ketten_der_ids (8804b246). M2 attend mon mot V-B/V-C à 19:15Z.
 - 18:40Z : 418520 aussi peut sortir → 8 compositions prêtes (a/mig-1111 @3c6254f30d) : V-B, VC1 -402160, VC2 -418500, VC3 -402160-418500, VC4 -418520, VC5 -402160-418520, VC6 -418500-418520, VC7 les trois. app_state 94 dès que 418500 sort. Livrer la choisie à 19:15Z (A.chef-train, M2.t34-a, cc M2).
 - 18:37Z : wagon ETAT-CIBLE-35 (ordre M2) : m2/etat-cible-35-1112 @e6de0e7a0e (base a/train35-1112 @a10bcadac3 ; @2e7247b079 +17 read_from ; @e6de0e7a0e c15|e23 à part, false/false). t12 6/6. Si 418500 entre : + m2/etat-cible-35-komm-1112 @06b9ac68cc (komm:zuruecknehmen, 6/6 avec wagon simulé). Bus …9heq. Vitest : sparse src supabase docs scripts public + lien node_modules.
+- 18:44Z : battement. Boîte vide. PG local tombé une 3e fois sans trace dans son journal (le conteneur coupe les processus au repos) ; relancé, p34d intact. Toujours vérifier pg_isready avant un test.
 - EN ATTENTE : GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
