@@ -68,6 +68,10 @@ function messen({ modus, telefon }) {
       out.abgeschnittenBody = [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > cw0 + 1 || (e.scrollWidth > e.clientWidth + 1 && e.getBoundingClientRect().right >= cw0 - 1))
         .sort((x, y) => tiefeB(x) - tiefeB(y)).slice(0, 15).map((e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);
           return { el: name(e), tiefe: tiefeB(e), left: Math.round(r.left), right: Math.round(r.right), breite: Math.round(r.width), scrollWidth: e.scrollWidth, clientWidth: e.clientWidth, position: cs.position, overflowX: cs.overflowX, marginRight: cs.marginRight, paddingRight: cs.paddingRight, transform: cs.transform === "none" ? undefined : cs.transform }; });
+      // chaîne de chaque élément de div.content qui dépasse (même enfermé) jusqu'à div.content : qui l'enferme, et avec quelle largeur
+      if (c) { const vus = new Set(); out.abgeschnittenInnen = [...c.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > cw0 + 1 && ![...e.children].some((k) => k.getBoundingClientRect().right > cw0 + 1)).slice(0, 4)
+        .map((e) => { const k = []; for (let x = e; x && x !== c.parentElement; x = x.parentElement) { if (vus.has(x) && x !== c) { k.push(name(x) + " …"); break; } vus.add(x); const r = x.getBoundingClientRect(); const cs = getComputedStyle(x);
+          k.push({ el: name(x), left: Math.round(r.left), right: Math.round(r.right), breite: Math.round(r.width), scrollWidth: x.scrollWidth, clientWidth: x.clientWidth, overflowX: cs.overflowX, position: cs.position, width: cs.width, minWidth: cs.minWidth, maxWidth: cs.maxWidth, marginRight: cs.marginRight, paddingLeft: cs.paddingLeft, paddingRight: cs.paddingRight }); } return k; }); }
       if (c) { out.abgeschnittenKette = []; for (let x = c; x; x = x.parentElement) { const r = x.getBoundingClientRect(); const cs = getComputedStyle(x);
         out.abgeschnittenKette.push({ el: name(x), left: Math.round(r.left), right: Math.round(r.right), breite: Math.round(r.width), scrollWidth: x.scrollWidth, marginLeft: cs.marginLeft, marginRight: cs.marginRight, paddingRight: cs.paddingRight, width: cs.width, minWidth: cs.minWidth, overflowX: cs.overflowX }); } }
     }
@@ -240,7 +244,7 @@ async function nurUeberlauf(drole, touch) {
       const m = await page.evaluate(messen, { modus: "403", telefon: false }).catch((x) => ({ fehler: String(x).slice(0, 120) }));
       const pfad = await page.evaluate(() => location.pathname);
       if (m.fehler || m.ueberlauf) fautes.push({ profil: drole, eintrag: e, pfad, breite, schrift, fehler: m.fehler, ueberlauf: m.ueberlauf, ueberlaufWer: m.ueberlaufWer, ueberlaufDiag: m.ueberlaufDiag });
-      if (m.abgeschnitten) coupes.push({ profil: drole, eintrag: e, pfad, breite, schrift, abgeschnitten: m.abgeschnitten, abgeschnittenWer: m.abgeschnittenWer, abgeschnittenBody: m.abgeschnittenBody, abgeschnittenKette: m.abgeschnittenKette });
+      if (m.abgeschnitten) coupes.push({ profil: drole, eintrag: e, pfad, breite, schrift, abgeschnitten: m.abgeschnitten, abgeschnittenWer: m.abgeschnittenWer, abgeschnittenBody: m.abgeschnittenBody, abgeschnittenKette: m.abgeschnittenKette, abgeschnittenInnen: m.abgeschnittenInnen });
     }
   };
   for (const b of breiten) await lauf(b, 100);
