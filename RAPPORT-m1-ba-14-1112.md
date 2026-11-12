@@ -33,11 +33,18 @@ Branche `m1/ba-14-t07-1112`, tirée de la prod TRAIN 33a @bcf6e6d236, en merge s
 
 INCIDENT (dit à M1) : ces 4 fichiers p099 lancent Chromium avec `executablePath` (chrome complet), ce que mes règles interdisent. Je les ai joués une fois dans le balayage des lecteurs sans l'avoir vu. Garde @6dfaaf9adb présente, vitest, les 4 VITE_SUPABASE_* retirées, magasin en mémoire ; pas de lanceur-piège, routeWebSocket non vérifié. Je ne les rejoue pas : le vert final de ces 4 fichiers est à confirmer par un banc autorisé (A.b*). `dist/` non construit, non servi.
 
+## Après l'express 33b (prod @ed6b4c7ad0)
+
+- git merge de origin/coord/train-ecrans-5 @ed6b4c7ad0 (sans rebase), propre.
+- `fahrerZurTatzeit` lit l'heure DÉCLARÉE `zeitpunkt` du protocole (T08, M1.ba-13) avant `ts` ; banc +1 → 14/14.
+- Rejeu après fusion `src/modules/{lohn,fuhrpark,dokumentation,kraftstoff}` + T07 : **587/587 fichiers, 5602/5602 verts**.
+- merge-tree avec m1/ba-05-terrain-fuhrpark-1111 et m1/ba-11-bestaetigt-1112 : propre.
+
 ## Merge
 
-- devant/derrière : prod @bcf6e6d236 → 0 derrière / 4 devant ; tête actuelle coord/train-ecrans-5 @ed6b4c7ad0 → 3 derrière / 4 devant.
+- devant/derrière sur la prod actuelle @ed6b4c7ad0 : 0 derrière (fusionnée).
 - `git merge-tree --write-tree` : propre sur les deux (aucun conflit).
 
 ## POINT D'ARRÊT
 
-T07 livrée sur `m1/ba-14-t07-1112` (tête dans le RENDU). Restes : retours de ba-05 / ba-11 ; plan comme 3ᵉ source à passer par l'écran ; bouton « Verlorenes Material » chez ba-05 ; confirmation p099 par un banc autorisé. Ensuite T09, si M1 la donne.
+T07 livrée sur `m1/ba-14-t07-1112` (tête dans le RENDU). Restes : retours de ba-05 / ba-11 ; plan comme 3ᵉ source à passer par l'écran ; bouton « Verlorenes Material » chez ba-05 ; confirmation p099 par un banc autorisé. T09 → ba-02 et T11 → ba-12 (décisions de M1) : la file de M1 est vide, j'attends une ligne.
