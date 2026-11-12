@@ -136,6 +136,11 @@ begin
     raise notice '990100 ② : moteur ou forme « schalter » absents — rien';
     return;
   end if;
+  -- sans les parts de 030200, state:dokumente n'est pas gardée : on n'y met pas la première part
+  if not exists (select 1 from public.app_state_teilrecht where grundschluessel = 'state:dokumente' and bereich = 'dateien') then
+    raise notice '990100 ② : state:dokumente sans part dateien (030200 absente) — rien';
+    return;
+  end if;
   v_dateien := jsonb_build_object('form', 'liste', 'id', 'id', 'neu', 'immer', 'kein_weg', true,
      'weg', v_offen, 'fremd_wenn', v_offen, 'fremd', '{"form":"frei"}'::jsonb);
   v_umlauf_regel := jsonb_build_object('form', 'liste', 'id', 'id', 'kein_neu', true, 'kein_weg', true, 'fremd', v_umlauf);
