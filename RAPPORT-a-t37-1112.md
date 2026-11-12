@@ -10,7 +10,7 @@ Branche `a/t37-1112`, base prod 33a @bcf6e6d236.
   `arbzgSchreibTor` : AUS → `null` sans juger ; AN → motif du refus, ou passage si une exception GF
   vormerkt (`arbzgAusnahmeVormerken`) est validée par `arbzgAusnahme` ; elle est alors tracée au journal
   (`logEreignis`, aktion `arbzg_ausnahme`, domaine planung, motif, base légale, règles).
-- `src/data/repositories/planung.js:847` : REMPLACEMENT de la ligne `const vorher = planBasis(tag);` dans
+- `src/data/repositories/planung.js:847` et `:1555` (import `konfigZuletzt`, pour un AUS sans aucune attente) : REMPLACEMENT de la ligne `const vorher = planBasis(tag);` dans
   `wocheAblage.ablegen` (même ligne + l'appel de la porte). Aucune ligne insérée, `wc -l` inchangé.
   Pourquoi là et pas `wocheSchreiben` : `writeWeek` (l.909) n'y passe pas ; `ablegen` est le point commun
   de toute écriture de la semaine (KV, dual, tables).
@@ -33,7 +33,11 @@ Branche `a/t37-1112`, base prod 33a @bcf6e6d236.
   (① 12 h refusé, ② exception GF tracée, ④ ligne) — ③ AUS est vert des deux côtés, par nature (AUS = hier).
 - `src/lib/__tests__/t37-arbzg-streng-server-pglite.test.js` : 7/7 ; le rouge sans le fichier est DANS le
   banc (base sans la migration : 12 h écrites, `arbzg_ausnahme_setzen` absente) ; rejoué ×2.
-- Voisins : voir RENDU (lecteurs de planung.js, arbzg, sentinelles de migrations).
+- Voisins, 1er jeu (263 fichiers) : 2 rouges DUS À MOI, corrigés — agenten-konf2-S10 (l'await en AUS retardait le
+  dépôt KV : AUS ne fait plus ni import ni await) et wache1-jede-tabelle (ligne tabellen_klassen « betrieb »).
+- Voisins, 2e jeu (387 fichiers : lecteurs de planung.js, de backendFlag, arbzg, sentinelles de migrations ; sans
+  *-browser ni parcours-*) : 387/387, 4295 verts + 2 expected fail.
+- Aucun navigateur lancé. dist/ trouvé (non construit par moi) et supprimé.
 
 ## Reste (nommé)
 - Aucun écran ne pose encore l'exception (`arbzgAusnahmeVormerken` / RPC) ni n'affiche le refus autrement
@@ -42,5 +46,9 @@ Branche `a/t37-1112`, base prod 33a @bcf6e6d236.
   serveur aussi (écran à venir). Tant que AUS, sans effet.
 - Le serveur compte la durée brute (sans pause), comme `arbzgMessung`.
 
+## Fusion
+Devant/derrière la 33b @ed6b4c7ad0 : 3 / 3 (prod 33a : 3 / 0). `git merge-tree --write-tree ed6b4c7ad0 a/t37-1112`
+→ 7b279aa4a9, sans conflit.
+
 ## POINT D'ARRÊT
-en cours — voisins en jeu.
+fini — RENDU envoyé à A.chef-lib. Pose : relecture A.mig, staging puis prod par A ; AN après la preuve.
