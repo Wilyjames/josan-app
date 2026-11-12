@@ -82,3 +82,9 @@ Note : un premier essai p015 est tombé sur ENOSPC (disque plein, mes arbres de 
 | 16 fichiers (dont ecran-befehle, be-recettes-310, agenten-rezepte, k4-chunk-plan) — 257 tests | VERT | 0 | 51 (google) |
 | smart-ziele44/ziele-44-browser | ROUGE (même cause : wagon W9 f9de32a9a8) | 0 | — |
 | u-app3-1111/gf-l-04-schalter (+ voisin) | NON JOUÉ : npx interne (scripts/profils-1111/gf-l-lib.mjs:27) | — | — |
+
+## 23:55Z — passe sur a/train36-1112 @10c98f6409 (W9 retiré par revert f2a5cf3507)
+| banc | résultat | N | R |
+|---|---|---|---|
+| passe-a : 17 fichiers, 258 tests (dont ziele-44-browser) | VERT | 0 | 72 (google) |
+ziele-44-browser revient VERT après le revert de W9 : la cause est confirmée.
