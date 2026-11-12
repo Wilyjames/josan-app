@@ -242,62 +242,57 @@ Cases avec au moins un défaut 1768, sans défaut 932. Par critère : `cible<44`
 `ln›` 9, `assistent›` 5, `plan›` 4. Porte : **code 0** sur le JSON (porte à deux régimes) et sur les
 deux fichiers de prose (`porte.mjs --texte`). Tentatives sortantes : **0** à chaque lancement.
 
-### En cours — LES 12 VOILES, par chemins nommés à la main (ordre M3)
+### Les voiles : 75 mesurés, 4 écartés pour une raison mesurée
 
-**Passe « carte d'aide » : TERMINÉE.** 1 320 / 1 320 cases, 0 erreur, 0 manquante, 66 vues ×
-10 largeurs × 2 thèmes, 1 604 s. Preuve verte, tentatives sortantes **0 pour 1 320 cases mesurées**.
+**Deux passes, toutes deux complètes.**
 
-**Passe des 12 voiles : EN COURS.** Les chemins sont dans
-`docs/audit-css-1111/admin-chemins-voiles.json`, chacun ancré dans une ligne de source.
+| Passe | Cases | Erreurs | Manquantes | Piège |
+|---|---|---|---|---|
+| carte d'aide de page, 66 écrans | 1 320 / 1 320 | 0 | 0 | 0 |
+| 9 voiles par chemin nommé | 180 / 180 | 0 | 0 | 0 |
 
-À l'instant du point d'arrêt — **5 ouverts, 7 en échec** :
+**Le relevé par le CODE (§ 5) annonçait 12 voiles. La mesure en confirme 9, en écarte 3, et en
+trouve un que le code n'avait pas vu** — la carte d'aide, présente sur 66 écrans avec un contenu
+propre à chacun. Un relevé de sources dit ce qui existe ; il ne dit pas ce qui s'ouvre.
 
-| Voile | État |
+**Les chemins ont dû être corrigés trois fois, et chaque correction vient d'une mesure.**
+
+1. Sur `plan`, les ancres rendues sont `wochenplan.*`, pas `kasten.*`. Les deux familles existent
+   dans `App.jsx` ; seule la première est dans le DOM.
+2. Le pas `texte` exige une égalité EXACTE. La tuile « Journal & Artikel » porte aussi sa
+   description, donc l'égalité échouait. Remplacé par son ancre, `material-qr.bereich-archiv`.
+3. Les commandes vivent **dans une ligne ou derrière une tuile de module**, absentes du DOM au
+   chargement. `matverfolgung⧉Material-Aktion` demande trois pas enchaînés.
+
+**Une erreur de ma part, que la passe a corrigée.** Mon premier sondage lisait
+« `wochenplan.karte` → modal ». C'était faux : un voile resté ouvert de l'essai précédent faussait
+la lecture, mon `fermer()` n'ayant pas abouti. J'avais noté le risque sans en tirer la conséquence.
+Le second sondage remet l'écran à neuf entre chaque candidat et affiche `avant=aucun` — et alors
+aucun des quatre candidats n'ouvre quoi que ce soit. **C'est la mesure qui m'a repris, pas moi.**
+
+**Les 4 voiles non mesurés, et pourquoi.**
+
+| Voile | Raison, mesurée |
 |---|---|
-| `fzprotokoll⧉Uebergabe-Protokoll` | ouvert |
-| `datencenter⧉Dokument-Ansicht` | ouvert |
-| `postfach⧉Datei-Vorschau` | ouvert |
-| `konto⧉Passwort-aendern` | **ouvert** — tranche le « à vérifier » du résumé |
-| `lage⧉Recherche-globale` | ouvert (Control+K) |
-| `plan⧉Schicht-Detail` | échec — `Schicht-Details` absent du DOM |
-| `plan⧉Tag-duplizieren` | échec — `kasten.tag-duplizieren` absent |
-| `plan⧉Sollbesetzung` | échec — `kasten.soll` absent |
-| `plan⧉Aenderungen-uebertragen` | échec — `kasten.tag-uebertragen` absent |
-| `fzliste⧉Fahrzeug-Bereich` | échec — `fp.fahrzeug-bearbeiten` absent |
-| `matverfolgung⧉Material-Aktion` | échec — `material-ausgeben-direkt` absent |
-| `showroom⧉Team-Gruppen` | échec — `Gruppen` absent |
+| `plan⧉Schicht-Detail` | `wochenplan.schichten` est **vide** : la semaine de démonstration ne porte aucune vacation. L'atteindre demanderait d'en **créer** une. |
+| `(tous)⧉Bestätigen` | ne paraît qu'après une action **destructrice** ; les garde-fous l'écartent exprès. |
+| `fzliste⧉Fahrzeug-Bereich` | **n'est pas un voile** : le clic réussit sur la ligne comme sur le bouton, rien ne s'ouvre — c'est un panneau en ligne. |
+| `showroom⧉Team-Gruppen` | **n'appartient pas à ce profil** : rendu par l'app Mitarbeiter, à mesurer dans MA. |
 
-**Les 7 échecs ont tous le même motif, et il est instructif** : l'ancre existe bien en source, mais
-elle n'est PAS dans le DOM au chargement de l'écran. Ce sont des commandes qui vivent **dans une
-ligne** — une case de jour, une ligne de véhicule, une ligne d'article — qu'il faut ouvrir d'abord.
-Mes chemins à un seul pas étaient donc trop courts, et c'est une mesure qui le dit, pas une
-supposition : chaque échec est écrit par largeur dans le `.jsonl`, la couverture reste prouvable.
+Les deux premiers se ressemblent et c'est le point qui compte : **ils ne s'atteignent qu'en agissant
+sur les données.** La consigne de ce poste est de mesurer et de ne rien corriger. Je ne crée pas une
+vacation, et je ne déclenche pas une suppression, pour ouvrir une modale. Les deux autres ne sont
+pas des manques : l'un n'est pas une modale, l'autre est dans un autre profil.
 
-**Ce que ça règle déjà** : `konto⧉Passwort-aendern` s'ouvre. Le « à vérifier » que j'avais laissé
-dans le résumé est tranché — le bouton n'était pas dans les 30 premiers ouvreurs collectés, il
-n'était pas hors d'atteinte. Même chose pour la recherche globale : la loupe est dans `.side`, donc
-invisible à la découverte, mais `Control+K` l'ouvre.
+### Un constat hors de mon lot : des noms de personne dans des SÉLECTEURS
 
-**PROCHAIN PAS, précis** : ajouter un premier pas à chacun des 7, pour ouvrir la ligne qui porte la
-commande. Pistes relevées en source, à mesurer et non à croire :
-`plan` → `[data-anker="kasten.tag"]` (la case du jour) avant les trois `kasten.*` ;
-`fzliste` → `[data-anker="fp.fahrzeug"]` (la ligne de véhicule) avant `fp.fahrzeug-bearbeiten` ;
-`matverfolgung` → l'onglet « artikel » puis la ligne d'article (`MaterialVerfolgung.jsx:1652`) ;
-`showroom` → ouvreur encore introuvable en source.
-
-**COMMANDE EXACTE**, depuis la racine du worktree d'audit :
-
-```
-rm -rf "${R:?}/dist" && test ! -e dist && \
-PIEGE_LOG=$S/piege-voiles.log scripts/m3-css/lanceur-sur.sh \
-  env M3_INSTRUMENT=pilote-modales.mjs \
-      M3_ARGS='["--mesurer","--cibles","'$S'/chemins-voiles.json","--out","'$S'/voiles.jsonl"]' \
-      M3_PREUVE=$S/voiles.preuve.txt \
-  npx vitest run --project baenke scripts/m3-css/instrument.test.js
-```
-
-Puis `bash $S/chaine-rendu.sh` (écrit, `set -euo pipefail`), qui enchaîne audit-json @ff64088383 →
-masquage → porte → résumé → témoin « en clair » → couverture, sur les trois jeux réunis.
+Sur `showroom`, des ancres portent un nom de collègue en slug :
+`data-anker="team.zeile.ma:<prénom>-<nom>"`. Vérifié sur le fichier livré : **0 slug
+« ma:&lt;mot&gt;-&lt;mot&gt; » en clair**, le masquage les prend. Mais la forme est dans un
+**sélecteur**, donc soumise au régime à exemptions — et si un prénom se trouvait être aussi un mot
+d'ancre de l'app, l'exemption le laisserait passer là. Le chef a tranché : un segment qui suit
+`ma:` n'est **jamais** couvert par l'exemption du vocabulaire de l'app, et la refonte portera un
+témoin pour ce cas.
 
 ### Masqueur et porte versés (@7cd03ad8d6)
 

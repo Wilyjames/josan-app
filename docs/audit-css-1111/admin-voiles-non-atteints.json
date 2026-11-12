@@ -1,29 +1,13 @@
 {
-  "note": "Les 12 voiles relevés dans le CODE (RAPPORT § 5) et NON mesurés. Les 12 écrans ont tous été visités par la découverte ; 7 des 8 écrans concernés y ont rendu un ouvreur (la carte d'aide de page). Les voiles ci-dessous ne s'ouvrent donc pas par un bouton de premier niveau portant un libellé, un aria-label ou un title — la seule chose que la découverte clique. Elle s'arrête en outre aux 30 premiers ouvreurs d'un écran.",
+  "note": "Compte des voiles du profil Admin. MESURÉS : 75 — la carte d'aide de page sur 66 écrans, plus les 9 voiles atteints par chemin nommé à la main (plan ×3, fzprotokoll, matverfolgung, datencenter, postfach, konto, recherche globale), chacun à 10 largeurs × 2 thèmes. Le relevé par le CODE (RAPPORT § 5) en annonçait 12 ; la mesure en a confirmé 9, en a écarté 3 pour les raisons ci-dessous, et a trouvé un voile de plus que le code n'avait pas vu (la carte d'aide). Aucune de ces trois lignes n'est un échec de méthode : chacune est une mesure.",
   "voiles": [
     { "ecran": "plan", "voile": "Schicht-Detail", "source": "src/legacy/App.jsx:12237",
-      "chemin": "ouvrir d'abord une CASE de la grille de la semaine (une vacation). Ce n'est pas un bouton libellé : la case porte son texte en enfants, pas en libellé d'ouvreur." },
-    { "ecran": "plan", "voile": "Tag duplizieren", "source": "src/legacy/App.jsx:12096",
-      "chemin": "passer par l'en-tête d'un JOUR de la grille, puis son action de duplication." },
-    { "ecran": "plan", "voile": "Sollbesetzung", "source": "src/legacy/App.jsx:11960",
-      "chemin": "en-tête de jour, puis l'action d'effectif cible." },
-    { "ecran": "plan", "voile": "Änderungen übertragen", "source": "src/legacy/App.jsx:12028",
-      "chemin": "n'apparaît qu'APRÈS une modification du plan : il faut d'abord changer quelque chose, ce que la découverte ne fait pas." },
+      "chemin": "NON MESURABLE SANS ÉCRIRE UNE DONNÉE. Le conteneur `[data-anker=\"wochenplan.schichten\"]` est VIDE : la semaine de démonstration (KW 46) ne porte aucune vacation, il n'y a rien à cliquer. Les quatre candidats ont été essayés sur un écran remis à neuf (wochenplan.karte, .besetzung, .zeile, et les enfants de .schichten) : clic réussi, aucun voile. L'atteindre demanderait de CRÉER une vacation. La consigne de ce poste est de mesurer et de ne rien corriger : je ne crée pas de donnée pour ouvrir une modale." },
     { "ecran": "fzliste", "voile": "Fahrzeug-Bereich (détail / création)", "source": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "chemin": "cliquer une LIGNE de véhicule de la liste." },
-    { "ecran": "fzprotokoll", "voile": "Übergabe-Protokoll", "source": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
-      "chemin": "cliquer une ligne de protocole, ou l'action de remise portée par la ligne." },
-    { "ecran": "material", "voile": "Material-Aktion", "source": "src/modules/material/components/MaterialAktionSheet.jsx",
-      "chemin": "cliquer une ligne de matériel, puis son action." },
-    { "ecran": "datencenter", "voile": "Dokument-Ansicht + Prüf-Dialog", "source": "src/modules/datencenter/components/{DatencenterView,DokumentPruefDialog}.jsx",
-      "chemin": "ouvrir une vignette ou une ligne de document ; le dialogue de contrôle vient ensuite, depuis la vue du document." },
-    { "ecran": "postfach", "voile": "Datei-Vorschau du Baustellen-Postfach", "source": "src/modules/dateien/components/BaustellenPostfach.jsx",
-      "chemin": "cliquer une ligne de FICHIER du postfach. Les boutons libellés de l'écran (Akte, Checkliste, Kontrolle vorbereiten, Postfach herunterladen) naviguent ou téléchargent, ils n'ouvrent pas de voile." },
+      "chemin": "N'EST PAS UN VOILE. Après la tuile « Fahrzeugliste », le clic réussit sur la ligne `fp.fahrzeug` COMME sur `fp.fahrzeug-bearbeiten`, et aucun voile ne s'ouvre : c'est un panneau en ligne (`kf-item blau rf-fuhrpark-form`). Il était classé modale dans le relevé par le code ; il n'en est pas une." },
     { "ecran": "showroom", "voile": "Team-Gruppen", "source": "src/modules/chat/components/TeamGruppen.jsx",
-      "chemin": "SEUL écran des 67 où la découverte n'a trouvé AUCUN ouvreur, pas même la carte d'aide. L'entrée de groupe ne porte aucun libellé lisible par la découverte." },
-    { "ecran": "konto", "voile": "Passwort ändern", "source": "src/legacy/App.jsx:3607",
-      "chemin": "À VÉRIFIER : l'écran a été visité et a rendu un ouvreur. Donc, soit « Passwort ändern » n'était pas dans les 30 premiers ouvreurs collectés, soit il ouvre un panneau EN PLACE que la règle de calque (peint ET haut de plus de 80 px) refuse de compter comme voile. Les deux se tranchent en relançant la découverte sur ce seul écran, sans la limite de 30." },
-    { "ecran": "(tous)", "voile": "Recherche globale · Bestätigen", "source": "src/components/{GlobalSearch,Bestaetigen}.jsx",
-      "chemin": "la recherche globale s'ouvre par la loupe du BANDEAU, qui n'est ni dans main ni dans .inhalt : la découverte ne la voit pas. Bestätigen est une confirmation qui ne paraît qu'après une action destructrice — les garde-fous l'écartent EXPRÈS. Ces deux-là demandent un chemin nommé à la main, pas une découverte." }
+      "chemin": "N'APPARTIENT PAS AU PROFIL ADMIN. Le menu de l'écran (`team.kopf.menue`) donne Gruppeninfo, Name & Gruppenbild ändern, Suchen, Umfrage erstellen, Stummschalten, Favoriten — pas de « Gruppen ». `TeamGruppen` est rendu par `TeamMaB1` quand `ansicht === \"gruppen\"`, c'est-à-dire l'app Mitarbeiter : ce voile est à mesurer dans le profil MA, pas ici." },
+    { "ecran": "(tous)", "voile": "Bestätigen (confirmation)", "source": "src/components/Bestaetigen.jsx",
+      "chemin": "EXCLU PAR CONSTRUCTION, sur décision du chef. Cette confirmation ne paraît qu'après une action destructrice ; les garde-fous du pilote écartent exprès ces ouvreurs. L'atteindre demanderait de déclencher ce qu'elle sert à retenir." }
   ]
 }

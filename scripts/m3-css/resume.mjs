@@ -120,9 +120,10 @@ if (vf && fs.existsSync(vf)) {
   const v = JSON.parse(fs.readFileSync(vf, "utf8"));
   l.push(v.note, "", `| Écran | Voile | Source | Chemin qu'il faudrait |`, `|---|---|---|---|`);
   for (const x of v.voiles) l.push(`| ${x.ecran} | ${x.voile} | \`${x.source}\` | ${x.chemin} |`);
-  l.push("", `**${v.voiles.length} voiles non mesurés.** Le seul voile atteint — la carte d'aide de page —`,
-    `n'était PAS dans le relevé par le code : la découverte en a trouvé un de plus, et aucun de ceux`,
-    `qui étaient attendus.`);
+  l.push("", `**${v.voiles.length} voiles non mesurés, et chacun pour une raison mesurée** — non pour un`,
+    `chemin qui aurait manqué. Deux d'entre eux ne s'atteignent qu'en AGISSANT sur les données`,
+    `(créer une vacation, déclencher une suppression) : un audit qui mesure et ne corrige rien`,
+    `ne les ouvre pas. Un troisième n'est pas une modale, un quatrième appartient à un autre profil.`);
 } else {
   l.push("**Liste non renseignée** : le générateur a été lancé sans fichier de voiles. La couverture",
     "des modales est donc INCONNUE dans ce résumé — ne pas la lire comme nulle ni comme complète.");
