@@ -49,7 +49,7 @@ for (const z of zeilen) {
 // var(--x) : candidat seulement si AUCUNE définition n'existe dans les sources (--x: … ou setProperty("--x"))
 const definiert = (v) => {
   try {
-    execFileSync("git", ["grep", "-q", "-E", `${v.replace(/[-]/g, "\\-")}\\s*:|["'\`]${v.replace(/[-]/g, "\\-")}["'\`]`, "--", "src", "index.html"], { stdio: "ignore" });
+    execFileSync("git", ["grep", "-q", "-E", `${v.replace(/[-]/g, "\\-")}\\s*:|["'\`]${v.replace(/[-]/g, "\\-")}["'\`]`, "--", "src", "index.html", ":!src/**/__tests__/**", ":!**/*.test.js", ":!**/*.test.jsx"], { stdio: "ignore" });
     return true;
   } catch { return false; }
 };

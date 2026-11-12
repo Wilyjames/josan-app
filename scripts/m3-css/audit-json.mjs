@@ -36,7 +36,7 @@ const definiert = (v) => {
   if (!vcache.has(v)) {
     const e = v.replace(/[-]/g, "\\-");
     let ok = true;
-    try { execFileSync("git", ["grep", "-q", "-E", `${e}\\s*:|["'\`]${e}["'\`]`, "--", "src", "index.html"], { stdio: "ignore" }); } catch { ok = false; }
+    try { execFileSync("git", ["grep", "-q", "-E", `${e}\\s*:|["'\`]${e}["'\`]`, "--", "src", "index.html", ":!src/**/__tests__/**", ":!**/*.test.js", ":!**/*.test.jsx"], { stdio: "ignore" }); } catch { ok = false; }
     vcache.set(v, ok);
   }
   return vcache.get(v);
