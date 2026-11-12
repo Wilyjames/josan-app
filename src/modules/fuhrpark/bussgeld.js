@@ -94,7 +94,13 @@ export function fahrerZurTatzeit({ zuordnungen = [], protokolle = [], plan = [] 
   if (!fahrzeugId || !TAG.test(String(datum || ""))) return leer("Fahrzeug und Datum fehlen");
   const tat = tatzeitInstant(datum, uhrzeit);
   const tag = String(datum);
-  const z = mitarbeiterFuerFahrzeugAm(zuordnungen, fahrzeugId, tag);
+  // La Zuordnung du jour, puis — quand l'heure est connue — seulement si elle couvre l'INSTANT
+  // (une période ouverte à 14:00 ne désigne personne à 13:00 ; une borne au jour seul vaut toute la journée).
+  const zTag = mitarbeiterFuerFahrzeugAm(zuordnungen, fahrzeugId, tag);
+  const deckt = (x) => { if (!x || !tat) return !!x; const v = /T/.test(String(x.von || "")) ? tsMs(x.von) : null; const b = /T/.test(String(x.bis || "")) ? tsMs(x.bis) : null;
+    return (v == null || v <= tat.getTime()) && (b == null || tat.getTime() <= b); };
+  const z = deckt(zTag) ? zTag : ((zuordnungen || []).filter((x) => x && x.fahrzeugId === fahrzeugId && mitarbeiterFuerFahrzeugAm([x], fahrzeugId, tag) && deckt(x))
+    .sort((a, b) => String(b.von || "").localeCompare(String(a.von || "")))[0] || null);
   const zName = z ? (clean(z.mitarbeiterName) || clean(z.name) || z.mitarbeiterId) : null;
   // ① protocole — seulement si l'heure est connue (sinon on ne sait pas de quel côté de la remise on est)
   let p = null;

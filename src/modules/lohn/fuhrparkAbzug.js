@@ -45,7 +45,7 @@ function rechtFehler(rolle, schreibRechte) {
 
 async function monatOffen(monat, maId) {
   const ziel = await lohnabzugZielMonat(monat, maId);   // décision Wilfrid 10.11 : une paie « freigegeben » ne change jamais → mois suivant
-  let zu = false;
+  let zu;
   try { zu = !!(await abschlussRepository.istGeschlossen(ziel)); } catch { zu = false; }
   if (zu) throw new Error(`Monat ${ziel} ist abgeschlossen — Abzug in einem offenen Monat buchen`);
   return ziel;

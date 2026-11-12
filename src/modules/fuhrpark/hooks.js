@@ -74,6 +74,8 @@ export function useFuhrpark() {
       einstellungenSpeichern: aktion((a) => fuhrparkRepository.einstellungenSpeichern(a)),
       ereignisSpeichern: aktion((a) => fuhrparkRepository.ereignisSpeichern(a)),
       ereignisLoeschen: aktion((a) => fuhrparkRepository.ereignisLoeschen(a)),
+      abzugVorschlagen: aktion((a) => fuhrparkRepository.abzugVorschlagen(a)),     // T07
+      abzugZurueckziehen: aktion((a) => fuhrparkRepository.abzugZurueckziehen(a)), // T07
       kfzKostenSpeichern: aktion((a) => fuhrparkRepository.kfzKostenSpeichern(a)),
       kfzKostenLoeschen: aktion((a) => fuhrparkRepository.kfzKostenLoeschen(a)),
       versicherungSpeichern: aktion((a) => fuhrparkRepository.versicherungSpeichern(a)),
