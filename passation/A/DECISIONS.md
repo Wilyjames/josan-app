@@ -82,3 +82,7 @@
 - a/mig-1111 @166806b351, 40 migrations, md5 622d1d760c3900ec532509bcacad7e2b, app_state 94, sondes-35-VC40.sql 23905178 (testée par-dessus 431340). VF à 39 annulée.
 - ETAT-CIBLE m2/etat-cible-35-vc40-1112 @115ad4c46d ; manifeste 1cc52b7f59 ; wagon ketten-500 @b068147008 (fichier 10ea6f61, déjà posé).
 - 431350 en express après le 35 : sondes-express-431350-94 (22f11d4f).
+## 20:06Z — Limite 20:00Z du 35
+- e2-stammdaten : reprise déclarée de la fixture par chef-uniques @83205bff54 (seuls 2 droits + compteurs) : ACCEPTÉE. k1676 @b403eb8890 : monté.
+- Sans tête → revert déclaré : charte4b (hotfix sombre en ligne ; dark-reste aussi s'il en dépend), css-403-405 ①, LN papier + preuve (wortlaut-459), T24 → 402170 sort. FILE = VC39 (A.mig). LN papier et sombre partent en express après le 35.
+- 20:04Z : interrupteur dokumente:archiv_ohne_warten allumé (OUI propriétaire).
