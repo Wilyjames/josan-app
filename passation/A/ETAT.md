@@ -143,3 +143,10 @@ RAPPEL PROPRIÉTAIRE : aucune restauration dans l'app avant le 35.
 - TROU DU PIÈGE (proxys npm/yarn/global-agent) : règle obligatoire diffusée à toutes les fenêtres ; correctif de lanceur-sur.sh chez t-urgent.
 - À décider par le propriétaire : G20 oracle différé ((a) recommandé) ; Q5–Q8 smart ; Audit-Mappe ; Kette.
 - Plan_woche : 0 semaine de démo en prod (11 semaines lues).
+
+## Photo 16:59Z (M2)
+- PROD = c502a3e5b3 ; err24 1 h propre ; 0 HeadlessChrome depuis 07:39Z. Paire maske EIN.
+- HOTFIX propriétaire : LN (chef-lib-a @92499c14d7, écran 07 « Vorbereitet | Papier » + 📎, AUS ln:vorbereitet_nur_auf_wunsch ; preuves mobile et 21 profils en cours ; phase 2 « chantier sans jour au plan » en express après le 35) ; dark mode (reste @cad3b5b0d6, qui contient lnpostfach @7957bc058b, + en ligne @5376b30437).
+- Lenteur prod : dokumente RPC, moyenne 2,5 s, max 7,95 s → fautes-serveur (calcul unique de wurzeln).
+- Décisions du propriétaire : Q5–Q8, G20 (a), Verlauf paie caché à TL et QM (smart-f4), M3 réactivé.
+- Gel du 35 : 18:30Z ; arrivée verte des hotfix : 18:00Z.
