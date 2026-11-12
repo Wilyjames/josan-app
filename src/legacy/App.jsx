@@ -21474,7 +21474,7 @@ function MaAntraege({onTeam,antraege,name,meId=null,setModal,me,data,toast,setLn
   const[bereich,setBereichRoh]=useState(nur);const setBereich=(b)=>setBereichRoh(nur||b); // null | "kraftstoff" | "ln" — monte le module v2 ; 07.11 T2-a v20 (jeton A J9) : l onglet Tank (nur="kraftstoff") ne retombe jamais sur la liste des Anträge
   // n°320 — ses ANTRÄGE : le nom porté par l'Antrag contre celui des
   // Stammdaten, deux saisies libres. Même clé que `buildAbsences`.
-  const perId=meId!=null&&meId!==""&&stammSchalterAn("ma:antraege_per_id");const meine=antraege.filter(a=>(perId&&a&&a.maId!=null&&a.maId!=="")?String(a.maId)===String(meId):gleicherName(a.name,name)).sort((a,b)=>String(b.erstellt||b.ts||"").localeCompare(String(a.erstellt||a.ts||"")));   // R3.3 : une absence de la Zeiterfassung n'avait pas d'« erstellt » — TypeError, écran du Mitarbeiter blanc   // SICHT-03 (audit ba-14, 12.11) : sous AN ma:antraege_per_id, « Mes Anträge » = ceux de MON id ; une ligne sans id retombe sur le nom ; AUS = par le nom, comme avant. Fiche docs/schalter/ma-antraege_per_id.md
+  const meine=antraege.filter(a=>gleicherName(a.name,name)).sort((a,b)=>String(b.erstellt||b.ts||"").localeCompare(String(a.erstellt||a.ts||"")));   // R3.3 : une absence de la Zeiterfassung n'avait pas d'« erstellt » — TypeError, écran du Mitarbeiter blanc
   // Wortlaut 24.07 : le Bereich LN s'ouvre à QUICONQUE répond d'un LN — le
   // Sakra, ou TOUTE L'ÉQUIPE quand la Schicht n'a pas de Sakra (avant :
   // istSakra seul → une équipe sans Sakra ne pouvait PAS déposer son LN).
