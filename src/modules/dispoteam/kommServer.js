@@ -10,6 +10,11 @@
 // ============================================================
 import { kommWelt } from "../../lib/demo/kommWelt.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
+import { teamBuendelEinbauen } from "./teamBuendel.js";
+
+// 11.11 · M3.perf-team : les lectures de l'ouverture Team partent en UNE requête (team_buendel_lesen) quand read_from["lesen:team_buendel"]
+// est allumé ; éteint, rien ne change. Posé dès que l'écran Team est chargé (hors bancs unitaires).
+if (import.meta.env?.MODE !== "test") teamBuendelEinbauen();
 
 /** Le fil « Ganzes Team » côté serveur (`_dispo_chat_faden_form`). */
 export const FADEN_GRUPPE = "dispo:gruppe";

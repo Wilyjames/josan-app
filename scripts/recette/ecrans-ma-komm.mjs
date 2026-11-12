@@ -39,7 +39,7 @@
 //            [--profils ma,master,qm] [--tailles 390x844,1440x900] [--port 5233]
 //  C'est une MESURE : le kit ne corrige rien, n'écrit rien dans le dépôt.
 // ============================================================
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

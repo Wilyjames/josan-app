@@ -196,7 +196,7 @@ const txt = (q) => `${nr(q.l)},${nr(q.t)}..${nr(q.r)},${nr(q.b)}`;
 async function lauf() {
   if (!PFAD) { kaputt("kein Chromium im Container (CHROME_PATH / /opt/pw-browsers/chromium)"); return; }
   let chromium;
-  try { ({ chromium } = await import("playwright")); }
+  try { ({ chromium } = await import("../lib/playwright-garde.mjs")); }
   catch (e) { kaputt("playwright fehlt: " + String(e && e.message).split("\n")[0]); return; }
   let viteStarten;
   try { ({ viteStarten } = await import("../r354/_harness.mjs")); }
