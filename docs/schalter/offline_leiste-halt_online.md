@@ -50,7 +50,9 @@ pas un rouge→vert : aucun code ne change. Il lit la source réelle et rejoue l
 QUI VOIT LA BANDE SOUS EIN : tout profil, sur l'appareil qui porte une saisie garée qui attend un OK, tant qu'elle attend.
 Personne d'autre ; sans entrée garée, rien ne change.
 Prouvé au navigateur pour le Mitarbeiter (390 px, ci-dessus). Les 15 autres profils passent par la même ligne de code (banc).
-À SAVOIR AVANT D'ALLUMER : `wartetAufBestaetigung` ne couvre pas que le retour de compte. Il couvre aussi le dépôt vorab,
-liste_ohne_id, teil_umfang et konto_unbekannt. Un appareil qui garde déjà de telles entrées montrera la bande dès l'allumage.
+À SAVOIR AVANT D'ALLUMER : `wartetAufBestaetigung` = `h2Geparkt` (storage.js l.1427 et l.3043). Il couvre TOUTE entrée
+garée, pas seulement le retour de compte. Causes écrites dans storage.js : konto_rueckkehr, konto_unbekannt, teil_umfang,
+verweigert, ainsi que les causes portées par un message d'erreur (`ursache: String(f.message)`) ; le commentaire de la
+bande cite aussi le dépôt vorab et liste_ohne_id. Un appareil qui garde déjà de telles entrées montrera la bande dès l'allumage.
 Le nombre ne se compte pas au serveur, car il vit dans le localStorage de chaque appareil. Retour : la requête ci-dessus,
 effet au prochain chargement de la carte.
