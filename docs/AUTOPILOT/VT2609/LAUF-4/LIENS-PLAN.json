@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-12T12:55:35.920Z",
+ "erzeugtAm": "2026-11-12T19:59:36.569Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,16 +24,16 @@
   ]
  },
  "summe": {
-  "liens": 5137,
+  "liens": 5170,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7908,
   "gestesPorteurs": 5875,
   "liensOuverts": 5137,
-  "liensFermes": 935,
-  "liensSansGeste": 0,
-  "portesSansGeste": 0,
-  "portesEcriture": 585,
+  "liensFermes": 941,
+  "liensSansGeste": 33,
+  "portesSansGeste": 3,
+  "portesEcriture": 588,
   "chaines": 17,
   "portesCiteesInconnues": 53,
   "lectures": 13902,
@@ -66081,6 +66081,9 @@
       "lien:lnManagementRepository.zeitraumAlleZuordnen>kv:state:ln",
       "lien:lnRepository.einreichen>kv:state:ln",
       "lien:lnRepository.entfernen>kv:state:ln",
+      "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq",
       "lien:rechnungRepository.ablehnen>kv:state:rechnungzuordnung",
       "lien:rechnungRepository.aufheben>kv:state:rechnungzuordnung",
       "lien:rechnungRepository.bestaetigen>kv:state:rechnungzuordnung",
@@ -66713,7 +66716,10 @@
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
+      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
      ]
     },
     {
@@ -66754,7 +66760,10 @@
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
+      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
      ]
     },
     {
@@ -66795,7 +66804,10 @@
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
+      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
      ]
     },
     {
@@ -66836,7 +66848,10 @@
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
+      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
      ]
     },
     {
@@ -66877,7 +66892,10 @@
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
+      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
      ]
     },
     {
@@ -66918,7 +66936,10 @@
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
+      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
      ]
     },
     {
@@ -66959,7 +66980,10 @@
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
       "lien:kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
+      "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
+      "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
      ]
     },
     {
@@ -67559,6 +67583,9 @@
       "lien:lohnRepository.nachweisErzeugt>kv:state:notifv2",
       "lien:lohnRepository.vmaRegelSetzen>kv:state:notifv2",
       "lien:lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+      "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:notifv2",
+      "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:notifv2",
+      "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:notifv2",
       "lien:materialRepository.annahmeKorrigieren>kv:state:notifv2",
       "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
       "lien:materialRepository.bewegungBuchen>kv:state:notifv2",
@@ -67869,6 +67896,9 @@
       "lien:lohnRepository.nachweisErzeugt>kv:state:notifv2",
       "lien:lohnRepository.vmaRegelSetzen>kv:state:notifv2",
       "lien:lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+      "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:notifv2",
+      "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:notifv2",
+      "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:notifv2",
       "lien:materialRepository.annahmeKorrigieren>kv:state:notifv2",
       "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
       "lien:materialRepository.bewegungBuchen>kv:state:notifv2",
@@ -71172,6 +71202,12 @@
     "lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
     "lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
     "lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
+    "maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
+    "maNachtraeglichRepository.anfrageKorrigieren>kv:state:notifv2",
+    "maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
+    "maNachtraeglichRepository.anfrageZurueckziehen>kv:state:notifv2",
+    "maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq",
+    "maNachtraeglichRepository.belegVerlustMelden>kv:state:notifv2",
     "materialRepository.annahmeKorrigieren>kv:state:material",
     "materialRepository.annahmeKorrigieren>kv:state:notifv2",
     "materialRepository.ausgabeStornieren>kv:state:material",
@@ -120391,7 +120427,71 @@
    ]
   }
  },
- "sansGeste": [],
+ "sansGeste": [
+  {
+   "porte": "maNachtraeglichRepository.anfrageKorrigieren",
+   "modul": "kraftstoff",
+   "datei": "src/modules/kraftstoff/maNachtraeglich.js",
+   "zeile": 110,
+   "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
+   "liens": [
+    "maNachtraeglichRepository.anfrageKorrigieren>kv:state:eventlog",
+    "maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
+    "maNachtraeglichRepository.anfrageKorrigieren>kv:state:notifv2",
+    "maNachtraeglichRepository.anfrageKorrigieren>lokal:josan.glocke.warteschlange",
+    "maNachtraeglichRepository.anfrageKorrigieren>lokal:verlauf:offen",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:app_state",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:notifications",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:papierkorb",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:role_permissions"
+   ]
+  },
+  {
+   "porte": "maNachtraeglichRepository.anfrageZurueckziehen",
+   "modul": "kraftstoff",
+   "datei": "src/modules/kraftstoff/maNachtraeglich.js",
+   "zeile": 141,
+   "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
+   "liens": [
+    "maNachtraeglichRepository.anfrageZurueckziehen>kv:state:eventlog",
+    "maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
+    "maNachtraeglichRepository.anfrageZurueckziehen>kv:state:notifv2",
+    "maNachtraeglichRepository.anfrageZurueckziehen>lokal:josan.glocke.warteschlange",
+    "maNachtraeglichRepository.anfrageZurueckziehen>lokal:verlauf:offen",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:app_state",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:notifications",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:papierkorb",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:role_permissions"
+   ]
+  },
+  {
+   "porte": "maNachtraeglichRepository.belegVerlustMelden",
+   "modul": "kraftstoff",
+   "datei": "src/modules/kraftstoff/maNachtraeglich.js",
+   "zeile": 157,
+   "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
+   "liens": [
+    "maNachtraeglichRepository.belegVerlustMelden>kv:state:eventlog",
+    "maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq",
+    "maNachtraeglichRepository.belegVerlustMelden>kv:state:notifv2",
+    "maNachtraeglichRepository.belegVerlustMelden>lokal:josan.glocke.warteschlange",
+    "maNachtraeglichRepository.belegVerlustMelden>lokal:verlauf:offen",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:app_state",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:notifications",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:papierkorb",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:role_permissions"
+   ]
+  }
+ ],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
@@ -120913,6 +121013,9 @@
     "lnRepository.einreichen>kv:state:ln",
     "lnRepository.entfernen>kv:state:ln",
     "lohnRepository.konfigSetzen>kv:state:lohnkonfig",
+    "maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
+    "maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
+    "maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq",
     "notationRepository.bewertungEinmalig>kv:state:notation",
     "notationRepository.bewertungHinzufuegen>kv:state:notation",
     "notationRepository.bewertungLoeschen>kv:state:notation",
@@ -122499,6 +122602,21 @@
     "lohnkostenRepository.hinterlegen>tabelle:papierkorb",
     "lohnkostenRepository.hinterlegen>tabelle:rechte_katalog",
     "lohnkostenRepository.hinterlegen>tabelle:role_permissions",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:app_state",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:papierkorb",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:role_permissions",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:app_state",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:papierkorb",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:role_permissions",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:app_state",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:papierkorb",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:role_permissions",
     "materialRepository.annahmeKorrigieren>tabelle:app_state",
     "materialRepository.annahmeKorrigieren>tabelle:kv_dateien_stand",
     "materialRepository.annahmeKorrigieren>tabelle:papierkorb",
@@ -125512,6 +125630,21 @@
     "lohnkostenRepository.hinterlegen>tabelle:papierkorb",
     "lohnkostenRepository.hinterlegen>tabelle:rechte_katalog",
     "lohnkostenRepository.hinterlegen>tabelle:role_permissions",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:app_state",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:papierkorb",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:role_permissions",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:app_state",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:papierkorb",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:role_permissions",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:app_state",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:papierkorb",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:role_permissions",
     "materialRepository.annahmeKorrigieren>tabelle:app_state",
     "materialRepository.annahmeKorrigieren>tabelle:kv_dateien_stand",
     "materialRepository.annahmeKorrigieren>tabelle:papierkorb",
@@ -128098,6 +128231,21 @@
     "lohnkostenRepository.hinterlegen>tabelle:papierkorb",
     "lohnkostenRepository.hinterlegen>tabelle:rechte_katalog",
     "lohnkostenRepository.hinterlegen>tabelle:role_permissions",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:app_state",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:papierkorb",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:role_permissions",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:app_state",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:papierkorb",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:role_permissions",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:app_state",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:papierkorb",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:role_permissions",
     "materialRepository.annahmeKorrigieren>tabelle:app_state",
     "materialRepository.annahmeKorrigieren>tabelle:kv_dateien_stand",
     "materialRepository.annahmeKorrigieren>tabelle:papierkorb",
@@ -129354,6 +129502,9 @@
     "lohnRepository.konditionenSetzen>tabelle:notifications",
     "lohnRepository.konditionenZuruecknehmen>tabelle:notifications",
     "lohnRepository.vmaRegelSetzen>tabelle:notifications",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:notifications",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:notifications",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:notifications",
     "materialRepository.annahmeKorrigieren>tabelle:notifications",
     "materialRepository.bewegungBuchen>tabelle:notifications",
     "materialRepository.bewegungMengeKorrigieren>tabelle:notifications",
@@ -129662,6 +129813,9 @@
     "lohnRepository.konditionenSetzen>tabelle:notifications",
     "lohnRepository.konditionenZuruecknehmen>tabelle:notifications",
     "lohnRepository.vmaRegelSetzen>tabelle:notifications",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:notifications",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:notifications",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:notifications",
     "materialRepository.annahmeKorrigieren>tabelle:notifications",
     "materialRepository.bewegungBuchen>tabelle:notifications",
     "materialRepository.bewegungMengeKorrigieren>tabelle:notifications",
@@ -131551,6 +131705,21 @@
     "lohnkostenRepository.hinterlegen>tabelle:papierkorb",
     "lohnkostenRepository.hinterlegen>tabelle:rechte_katalog",
     "lohnkostenRepository.hinterlegen>tabelle:role_permissions",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:app_state",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:papierkorb",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.anfrageKorrigieren>tabelle:role_permissions",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:app_state",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:papierkorb",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:role_permissions",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:app_state",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:kv_dateien_stand",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:papierkorb",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:rechte_katalog",
+    "maNachtraeglichRepository.belegVerlustMelden>tabelle:role_permissions",
     "materialRepository.annahmeKorrigieren>tabelle:app_state",
     "materialRepository.annahmeKorrigieren>tabelle:kv_dateien_stand",
     "materialRepository.annahmeKorrigieren>tabelle:papierkorb",
