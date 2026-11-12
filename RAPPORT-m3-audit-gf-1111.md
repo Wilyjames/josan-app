@@ -428,99 +428,194 @@ console.log(`requêtes hors 127.0.0.1 : ${fremd.length} (dont WebSocket : ${frem
 process.exit(0);
 ```
 
-## 12. Les trois scripts de masquage (non commités — le chef les verse dans `scripts/m3-css/` pour les 5 profils)
+## 12. Le masquage des noms — refait en SOUS-CHAÎNE, et une faute de ma part
 
-Rappel de la raison : `src/lib/demoData.js` l. 369-374 dit que seules les adresses et les numéros ont été rendus fictifs en août, et que **les NOMS sont restés** — ce sont ceux de vrais collègues.
+### 12.0 FAUTE : un vrai nom est passé dans deux commits poussés
 
-### 12.1 `masquer.mjs`
+Dans la première version de `masquer.mjs`, j'avais pris **un vrai collègue en exemple dans un commentaire de code** :
+`const voll = new Set();   // « <Prénom Nom> »`. Ce commentaire est parti dans le RAPPORT, donc dans le dépôt.
+
+**Commits poussés qui portent ce nom** : `616cdee410`, `ab4402ef79` (2 occurrences chacun, dans le bloc de code du §12.1 d'alors). Déclaré au chef avec les SHA, **rien n'est réécrit** (ni `rebase`, ni `--amend`, ni force-push). Le fichier est corrigé à partir de `HEAD` : les exemples sont désormais `« Vorname Nachname »`, `« Vorname »`, `« Nachname »`, `« vorname-nachname »`.
+
+La leçon est la même qu'au §9.3, sous une autre forme : la règle ne s'applique pas qu'aux données mesurées, elle s'applique à **tout ce que j'écris dans le dépôt**, commentaires compris.
+
+### 12.1 Pourquoi la frontière de mot ne suffisait pas
+
+Ma première version cherchait les noms entre frontières de mot (`(?<![\w-])…(?![\w-])`). **C'était faux** : la sonde CONCATÈNE les textes voisins (`« PersonXyNom2… »`), si bien qu'un nom collé à un autre mot passait au travers. Correction (signalée par le chef, confirmée sur mes données) : recherche **en sous-chaîne, insensible à la casse**.
+
+### 12.2 La liste nominative : des CLEFS, pas un balayage
+
+Une personne se reconnaît à sa **clef**, pas à un libellé : un `id`/`mid` de la forme `prenom-nom` dont le `name` voisin **redonne les mêmes morceaux** (`slug(name) === id`). C'est ce qui sépare `dorian-hellmann` de `josan-tiroir` ou `plan-wochen`.
+
+Mon premier filet ramassait tout `name:"…"` et toute paire `"a-b"` de 182 fichiers : **1 729 formes**, dont `plan`, `lohn`, `chat`, `material` — il aurait masqué l'audit entier. Inutilisable. Le filet par clefs rend **44 personnes** (les 5 de `demoData.js`, plus celles que M3.audit-admin signalait — `bertil-bornemann`, `annie-begue`, `leo-braun`, `erika-bauer` — plus des clefs de banc), et **1 174 formes** : entier, moitiés, `a b` / `a_b` / `a-b` / `a.b` / `ab`, ordre inversé, civilité devant. La porte **lève** si la liste est illisible ou vide.
+
+### 12.3 Ce que ça coûte, mesuré
+
+Sur les **424 textes distincts** du profil GF : **23 masqués, soit 5,4 %**.
+
+| | |
+|---|---|
+| vrais noms de collègues trouvés dans les textes mesurés | **5** |
+| sur-masquages | 18 — `eins` (11), `mann` (3), `andere` (2), `berg` (1), `neuer` (1) |
+
+Les sur-masquages viennent de moitiés de clefs de **banc** (`probe-eins`, `probe-andere`, `neuer-mann`, `tom-berg`), pas de personnes réelles. **J'ai choisi de les garder** (PROTOCOLE §5) : un mot allemand perdu ne coûte qu'un texte, dont le sélecteur et la mesure chiffrée restent ; un nom manqué est une faute de règle. 5,4 % est un prix que l'audit peut payer.
+
+**Le fait qui compte pour les 5 profils : 5 vrais noms de collègues apparaissent dans les textes que la sonde relève.** Le masquage n'est pas une précaution théorique.
+
+### 12.4 Quand un texte porte un nom, c'est le texte ENTIER qui est masqué
+
+On ne découpe pas le nom dans la phrase : puisque la sonde colle les textes, tout découpage laisse un trou. Le texte entre `« »` devient `« [masqué] »`. Le **sélecteur** et la **mesure chiffrée** restent intacts.
+
+### 12.5 `noms.mjs` — la liste, lue dans les sources
 
 ```js
-// M3.audit-gf — MASQUAGE AVANT COMMIT (règle permanente : aucune donnée de paie, aucun nom de personne dans le dépôt).
-// node masquer.mjs <gf.json> <racine-du-worktree>
-// 1. Écran de paie (lohn*, loehne, lohnauto, lohnmonat, y compris ses onglets et modales) → TOUT texte « … » devient « [masqué] ».
-// 2. Partout ailleurs → tout nom propre de personne de la démo (prénom, nom, « Prénom Nom », id « prenom-nom ») devient [masqué].
-// Le sélecteur et la mesure chiffrée sont conservés intacts.
+// =============================================================================
+//  M3.audit-gf · 12.11.2026 — LA LISTE NOMINATIVE, LUE DANS LES SOURCES (jamais en dur).
+//  Une personne se reconnaît à sa CLEF, pas à un libellé : un `id`/`mid` « prenom-nom » dont le `name` voisin
+//  redonne les mêmes morceaux. C'est ce qui sépare « dorian-hellmann » de « josan-tiroir » ou « plan-wochen ».
+//  Rend TOUTES les formes à chercher EN SOUS-CHAÎNE, insensible à la casse : entier, moitiés, a b / a_b / a-b / a.b / ab,
+//  et la civilité collée devant. Si la liste est illisible ou vide : on LÈVE — la porte reste fermée.
+//    import { formesDeNoms } from "./noms.mjs";  const formes = formesDeNoms(racine);
+// =============================================================================
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
+
+const slug = (s) => String(s).toLowerCase()
+  .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+  .replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+
+/** Les personnes des sources : couples (clef « a-b », nom « A B ») dont la clef REDONNE le nom. */
+export function personnes(racine) {
+  let fichiers = [];
+  try { fichiers = execFileSync("git", ["ls-files", "src"], { cwd: racine, encoding: "utf8" }).split("\n").filter((f) => /\.(js|jsx|json)$/.test(f)); }
+  catch (e) { throw new Error("liste nominative illisible (git ls-files) : " + e.message); }
+  const gefunden = new Map();
+  for (const f of fichiers) {
+    let t = "";
+    try { t = fs.readFileSync(`${racine}/${f}`, "utf8"); } catch { continue; }
+    if (!/name\s*:/.test(t)) continue;
+    // ① la forme canonique : {id:"a-b", … name:"A B"} ou {name:"A B", … id:"a-b"}, à moins de 160 caractères l'un de l'autre
+    for (const m of t.matchAll(/\b(?:id|mid|mitarbeiter_?id|person)\s*:\s*"([a-z0-9äöüß]+(?:-[a-z0-9äöüß]+)+)"[\s\S]{0,160}?\bname\s*:\s*"([^"]{3,60})"/gi))
+      if (slug(m[2]) === m[1]) gefunden.set(m[1], m[2]);
+    for (const m of t.matchAll(/\bname\s*:\s*"([^"]{3,60})"[\s\S]{0,160}?\b(?:id|mid)\s*:\s*"([a-z0-9äöüß]+(?:-[a-z0-9äöüß]+)+)"/gi))
+      if (slug(m[1]) === m[2]) gefunden.set(m[2], m[1]);
+    // ② la clef seule, quand elle est manifestement un nom de personne : deux morceaux alphabétiques, utilisée comme mid
+    for (const m of t.matchAll(/\bmid\s*(?::|=)\s*"([a-zäöüß]{3,}-[a-zäöüß]{3,})"/gi))
+      if (!gefunden.has(m[1])) gefunden.set(m[1], m[1].split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "));
+  }
+  return gefunden;                                          // clef « a-b » → nom « A B »
+}
+
+const CIVILITES = ["herr", "frau", "hr", "fr", "mr", "mme", "m"];
+
+/** Toutes les formes à chercher en sous-chaîne, minuscules, les plus longues d'abord. */
+export function formesDeNoms(racine) {
+  const p = personnes(racine);
+  if (!p.size) throw new Error("liste nominative VIDE : la porte reste fermée (aucune personne reconnue dans les sources)");
+  const f = new Set();
+  for (const [clef, nom] of p) {
+    const mots = String(nom).split(/\s+/).filter((w) => w.length > 2);
+    if (!mots.length) continue;
+    f.add(nom); f.add(clef);
+    for (const w of mots) f.add(w);                         // chaque moitié : la sonde colle les textes
+    const a = mots[0], b = mots[mots.length - 1];
+    for (const s of [" ", "_", "-", ".", ""]) { f.add(a + s + b); f.add(b + s + a); }
+    for (const c of CIVILITES) { f.add(c + " " + nom); f.add(c + ". " + nom); f.add(c + " " + b); }
+  }
+  return [...f].map((s) => s.toLowerCase()).filter((s) => s.length >= 4).sort((x, y) => y.length - x.length);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const p = personnes(process.argv[2] || ".");
+  console.log(`${p.size} personnes reconnues dans les sources ; ${formesDeNoms(process.argv[2] || ".").length} formes à chercher.`);
+  console.log("clefs : " + [...p.keys()].sort().join(", "));
+}
+```
+
+### 12.6 `masquer.mjs`
+
+```js
+// =============================================================================
+//  M3.audit-gf · 12.11.2026 — MASQUAGE AVANT COMMIT. Règle permanente : aucune donnée de paie,
+//  aucun nom de personne dans le dépôt.  node masquer.mjs <gf.json> <racine du worktree d'audit>
+//  ① Écran de paie (lohn*, loehne, lohnauto, lohnmonat, leurs onglets et modales) : TOUT texte « … » → « [masqué] ».
+//  ② Partout ailleurs : si un texte « … » contient UNE SEULE forme de nom (SOUS-CHAÎNE, insensible à la casse),
+//     le texte ENTIER devient « [masqué] ». On ne découpe pas le nom dans la phrase : la sonde COLLE les textes
+//     (« PersonXy Nom2… »), donc une frontière de mot est un trou. Le texte entier est le seul découpage sûr.
+//  Le SÉLECTEUR et la MESURE CHIFFRÉE sont toujours conservés : le correcteur garde de quoi travailler.
+//  Coût mesuré sur les 424 textes distincts du profil GF : 23 masqués, dont 5 vrais noms ; 18 sur-masquages
+//  (« eins », « mann », « andere », « berg », « neuer » — des moitiés de clefs de BANC, pas de personnes réelles).
+//  ASSUMÉ : un mot allemand perdu ne coûte qu'un texte ; un nom manqué est une faute de règle.
+// =============================================================================
+import fs from "node:fs";
+import { formesDeNoms, personnes } from "./noms.mjs";
+
 const [cible, racine] = process.argv.slice(2);
+if (!cible || !racine) { console.error("usage : masquer.mjs <gf.json> <racine>"); process.exit(2); }
+const formes = formesDeNoms(racine);                         // lève si la liste est illisible ou vide : porte fermée
+const pers = personnes(racine);
 const a = JSON.parse(fs.readFileSync(cible, "utf8"));
 
-// --- la liste nominative, lue dans les données de démo du worktree
-const src = ["src/lib/demoData.js", "src/lib/demoWeltNetz.js", "src/lib/demoWeltOktober.js", "src/lib/demoWeltRest.js", "src/lib/demoSchichtenDev.js"]
-  .map((f) => `${racine}/${f}`).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, "utf8")).join("\n");
-const voll = new Set();                                    // « Dorian Hellmann »
-for (const m of src.matchAll(/id\s*:\s*"([a-zäöüß]+-[a-zäöüß]+)"\s*,\s*name\s*:\s*"([^"]+)"/g)) voll.add(m[2]);
-for (const m of src.matchAll(/name:"([A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ][a-zäöüß]+)"/g)) voll.add(m[1]);
- for (const m of src.matchAll(/\bid\s*:\s*"([a-zäöüß]+-[a-zäöüß]+)"/g)) voll.add(m[1].split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "));
-const teile = new Set();                                   // « Dorian », « Hellmann », « dorian-hellmann »
-for (const n of voll) { for (const w of n.split(/\s+/)) if (w.length > 2) teile.add(w); teile.add(n.toLowerCase().replace(/\s+/g, "-")); }
-const alle = [...voll, ...teile].sort((x, y) => y.length - x.length).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-const RE_NOM = alle.length ? new RegExp("(?<![\\w-])(?:" + alle.join("|") + ")(?![\\w-])", "gi") : null;
-const PAIE = /^(lohn|loehne)/;                             // lohn, lohnauto, lohnmonat, loehne + leurs onglets/modales
-const nomsHors = (s) => (RE_NOM ? String(s).replace(RE_NOM, "[masqué]") : String(s));
-// « … » est le texte relevé par la sonde ; c'est le SEUL endroit où un texte d'écran entre dans le .json
-const texteHors = (s) => String(s).replace(/«[^»]*»/g, "« [masqué] »");
+const PAIE = /^(lohn|loehne)/;                               // lohn, lohnauto, lohnmonat, loehne + onglets/modales
+const porteUnNom = (s) => { const b = String(s).toLowerCase(); return formes.some((f) => b.includes(f)); };
+const masquerTextes = (s) => String(s).replace(/«[^»]*»/g, "« [masqué] »");
+const masquerSiNom = (s) => String(s).replace(/«([^»]*)»/g, (tout, t) => (porteUnNom(t) ? "« [masqué] »" : tout));
 
-let nPaie = 0, nNoms = 0;
+let nPaie = 0, nNom = 0;
 for (const c of a.cases) {
   const paie = PAIE.test(c.ecran);
   for (const d of c.defauts) {
-    for (const k of ["mesure", "selecteur"]) {
-      const av = d[k];
-      let ap = paie && k === "mesure" ? texteHors(av) : av;
-      ap = nomsHors(ap);
-      if (ap !== av) { d[k] = ap; if (paie && k === "mesure") nPaie++; else nNoms++; }
-    }
+    const av = d.mesure;
+    d.mesure = paie ? masquerTextes(av) : masquerSiNom(av);
+    if (d.mesure !== av) (paie ? nPaie++ : nNom++);
+    // le sélecteur ne porte que des classes et des ancres, mais une ancre peut contenir une clef de personne
+    if (porteUnNom(d.selecteur)) { let s = d.selecteur; for (const f of formes) s = s.replace(new RegExp(f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "[masqué]"); d.selecteur = s; nNom++; }
   }
 }
 fs.writeFileSync(cible, JSON.stringify(a, null, 1) + "\n");
-console.log(`masquage : ${voll.size} personnes connues ; ${nPaie} mesures d'écran de paie masquées ; ${nNoms} occurrences de nom masquées hors paie.`);
-console.log("personnes reconnues : " + voll.size);
+console.log(`masquage : ${pers.size} personnes lues dans les sources, ${formes.length} formes ; ${nPaie} mesures d'écran de paie masquées ; ${nNom} mesures masquées pour cause de nom.`);
 ```
 
-### 12.2 `verif.mjs` — la porte : elle refuse la poussée
+### 12.7 `verif.mjs` — la porte
 
 ```js
-// M3.audit-gf — VÉRIFICATION AVANT POUSSÉE : aucun nom de personne, aucun texte d'écran de paie en clair.
+// =============================================================================
+//  M3.audit-gf · 12.11.2026 — LA PORTE. node verif.mjs <gf.json> <racine>  → code 1 si quoi que ce soit passe.
+//  Recherche en SOUS-CHAÎNE, insensible à la casse, sur le fichier ENTIER (pas seulement les textes « … ») :
+//  une clef de personne peut se cacher dans une ancre, un chemin, un nom de classe.
+//  Si la liste nominative est illisible ou vide, formesDeNoms LÈVE : la porte reste fermée, rien ne part.
+// =============================================================================
 import fs from "node:fs";
+import { formesDeNoms, personnes } from "./noms.mjs";
+
 const [cible, racine] = process.argv.slice(2);
-const src = ["src/lib/demoData.js", "src/lib/demoWeltNetz.js", "src/lib/demoWeltOktober.js", "src/lib/demoWeltRest.js", "src/lib/demoSchichtenDev.js"]
-  .map((f) => `${racine}/${f}`).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, "utf8")).join("\n");
-const voll = new Set();
-for (const m of src.matchAll(/id\s*:\s*"([a-zäöüß]+-[a-zäöüß]+)"\s*,\s*name\s*:\s*"([^"]+)"/g)) voll.add(m[2]);
-const j = fs.readFileSync(cible, "utf8");
-let reste = 0;
-for (const n of voll) for (const w of [n, ...n.split(/\s+/)]) {
-  const re = new RegExp("(?<![\\w-])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\w-])", "i");
-  if (re.test(j)) { console.log("RESTE :", w); reste++; }
-}
-console.log(reste ? `ÉCHEC du masquage (${reste})` : `OK : aucun nom de la liste ne subsiste (${voll.size} personnes vérifiées)`);
-const a = JSON.parse(j);
-let fuite = 0;
+const formes = formesDeNoms(racine);
+const pers = personnes(racine);
+const brut = fs.readFileSync(cible, "utf8");
+const bas = brut.toLowerCase();
+
+// Les formes ENTIÈRES (« prénom nom », « prenom-nom ») ne doivent plus apparaître nulle part.
+const entieres = [...pers].flatMap(([clef, nom]) => [nom, clef, nom.replace(/\s+/g, ""), nom.replace(/\s+/g, "_"), nom.replace(/\s+/g, ".")]).map((s) => s.toLowerCase());
+const restent = [...new Set(entieres.filter((f) => f.length >= 4 && bas.includes(f)))];
+
+const a = JSON.parse(brut);
+let paie = 0;
 for (const c of a.cases) if (/^(lohn|loehne)/.test(c.ecran)) for (const d of c.defauts)
-  if (/«(?!\s*\[masqué\]\s*»)/.test(d.mesure)) { if (fuite < 3) console.log("texte de paie en clair :", d.mesure.slice(0, 60)); fuite++; }
-console.log(fuite ? `ÉCHEC paie (${fuite})` : "OK : aucun texte d'écran de paie en clair");
-process.exit(reste || fuite ? 1 : 0);
-```
+  if (/«(?!\s*\[masqué\]\s*»)[^»]*»/.test(d.mesure)) { if (paie < 3) console.error("texte de paie en clair : " + d.mesure.slice(0, 70)); paie++; }
 
-### 12.3 `candidats.mjs` — le filet : un nom que la démo n'aurait pas déclaré
-
-```js
-// repère, dans le .json AVANT masquage, les suites « Mot Mot » capitalisées : candidats « nom de personne »
-import fs from "node:fs";
-const a = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
-const connus = new Set(JSON.parse(fs.readFileSync(process.argv[3], "utf8")));
-const c = new Map();
-for (const x of a.cases) for (const d of x.defauts) {
-  for (const m of String(d.mesure).matchAll(/«\s*([^»]*)\s*»/g)) {
-    for (const n of m[1].matchAll(/\b([A-ZÄÖÜ][a-zäöüß]{2,})\s+([A-ZÄÖÜ][a-zäöüß]{2,})\b/g)) {
-      const s = n[1] + " " + n[2];
-      if (connus.has(s)) continue;
-      c.set(s, (c.get(s) || 0) + 1);
-    }
-  }
+// et aucun texte « … » ne doit porter la moindre forme
+let texte = 0;
+for (const c of a.cases) for (const d of c.defauts) for (const m of String(d.mesure).matchAll(/«([^»]*)»/g)) {
+  const t = m[1].toLowerCase();
+  if (t.includes("[masqué]")) continue;
+  const f = formes.find((x) => t.includes(x));
+  if (f) { if (texte < 3) console.error(`texte porteur d'une forme (« ${f} ») : ${m[1].slice(0, 60)}`); texte++; }
 }
-console.log([...c].sort((x, y) => y[1] - x[1]).slice(0, 60).map(([s, n]) => `${n}× ${s}`).join("\n"));
-console.log("---", c.size, "suites distinctes hors liste connue");
+
+console.log(restent.length ? "ÉCHEC — formes entières restantes : " + restent.join(", ") : `OK : aucune forme entière de nom (${pers.size} personnes, recherche en sous-chaîne sur le fichier entier)`);
+console.log(paie ? `ÉCHEC — ${paie} textes d'écran de paie en clair` : "OK : aucun texte d'écran de paie en clair");
+console.log(texte ? `ÉCHEC — ${texte} textes porteurs d'une forme de nom` : "OK : aucun texte porteur d'une forme de nom");
+process.exit(restent.length || paie || texte ? 1 : 0);
 ```
 
-Sur mes 1 356 cases mesurées : **14 suites « Mot Mot » hors liste, toutes des libellés allemands ordinaires** (`Diese Eintragung`, `Neues Projekt`, `Alle Mitarbeiter`, `Mein Konto`…), **aucun nom de personne**. Le contrôle sera rejoué sur les données complètes et toute suite nouvelle sera traitée comme un nom.
+Essai sur mes 1 356 cases partielles : `44 personnes, 1 174 formes ; 416 mesures d'écran de paie masquées ; 542 mesures masquées pour cause de nom` puis, à la porte, `OK` sur les trois contrôles (formes entières sur le fichier entier · textes de paie · textes porteurs d'une forme). M3.audit-admin verse `noms.mjs` + `porte.mjs` comme outil commun : je basculerai dessus dès que le chef le publie, et je garderai le mien comme second avis sur le profil GF.
