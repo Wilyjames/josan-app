@@ -5,7 +5,7 @@
 //  est née le 11.09.2026 DANS le banc (src/__tests__/gate-sweep.test.js).
 //  Elle y était prisonnière : pour savoir ce que le balayage voit d'une
 //  porte, il fallait relancer vitest sur toute la maison et lire un JSON de
-//  450 ko. Le 17.09, l'ordre de Wilfrid — « GATE SWEEP · REPOSITORY-TORE
+//  450 ko. Le 17.09, l'ordre de l'Inhaber — « GATE SWEEP · REPOSITORY-TORE
 //  doit être corrigé et tout vert » — a demandé de regarder porte par porte,
 //  des centaines de fois. Une mesure qu'on ne peut pas INTERROGER se corrige
 //  à l'aveugle, et corriger à l'aveugle, c'est fabriquer du faux vert.
@@ -1840,7 +1840,7 @@ export function kontrollenVon(tor) {
       //  vrais rouges du meme constat (`fgProblemRepository.geklaert`,
       //  `fuhrparkRepository.fahrzeugAnfrageErledigen`) RESTENT rouges.
       //  C'est le test d'une exemption : perdre les faux sans perdre les
-      //  vrais. Posee sur l'accord de Wilfrid, parce qu'elle ABAISSE un
+      //  vrais. Posee sur l'accord de l'Inhaber, parce qu'elle ABAISSE un
       //  compte de rouges — la seule direction dont l'erreur se paie en
       //  defaut vivant.
       // ============================================================
@@ -2302,7 +2302,7 @@ export function felderVon(korpus) {
  *  les nomme (src/__tests__/n158-kein-akt-ohne-spur.test.js, `BEKANNT`). Ce
  *  balayage ne s'invente pas de dispense : il LIT celle qui existe, écrite,
  *  motivée et gardée par un autre banc — une quittance de lecture (Q8,
- *  tranchée par Wilfrid), une normalisation qui se répare elle-même, un faux
+ *  tranchée par l'Inhaber), une normalisation qui se répare elle-même, un faux
  *  positif déclaré. Deux listes auraient divergé au premier correctif.
  *  Rend un jeu de « modul.methode ». */
 export function ohneSpurBekannt(wurzel = SRC) {
