@@ -35,7 +35,7 @@ import { baustellenAdresse } from "../lib/baustellen-adresse.js";
 import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js";   // 30.10 G7/G6
 import { supabase } from "../supabase.js"; import { rechnungSchonErfasst, rechnungDoppeltText } from "../lib/rechnungDoppelt.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
-import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag } from "../lib/dates.js";
+import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag } from "../lib/dates.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
 // 05.09.2026 · S38 (KONF2) — `akteurPerson` : la garde « un rôle n'est jamais
 // un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
 // procuration du Schichttausch doit NOMMER qui inscrit ; elle lit ce nom à la
@@ -78,9 +78,9 @@ import { planBildBlob } from "../lib/planBild.js";
 // monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
 import { verbundenFuer } from "../lib/smart/verbunden.js";
 import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx";
-import { urlaubsAnspruchStandard } from "../lib/vertrag.js"; import { urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../modules/verwaltung/urlaubSaisieFest.js";
+import { urlaubsAnspruchStandard, vertragsAnspruch } from "../lib/vertrag.js"; import { urlaubAnspruchAusFiche, urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../modules/verwaltung/urlaubSaisieFest.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
-import { schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich } from "../modules/verwaltung/einladung.js"; import { darfZugaengeLesen } from "../modules/verwaltung/zugaengeLesen.js";
+import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZugaengeLesen } from "../modules/verwaltung/zugaengeLesen.js";
 // 04.09.2026 — S86/S97 : `ausstehendeSchreibungen` / `ausstehendeFremdeKonten`
 // existaient depuis R24 et n'étaient importées par AUCUN écran de la Dispo :
 // la file hors ligne se DIT maintenant ici (compteur, déconnexion, comptes garés).
@@ -99,14 +99,14 @@ import { distanceKm, naehe, adresseAusPunkt } from "../lib/geo.js"; import { bau
 import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; import MaC2Antrag from "../modules/ma-einreichen/MaC2Antrag.jsx"; import { MQ_EINR } from "../modules/ma-einreichen/mq.js"; import { C2_ANTRAG_TYPEN } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import { teamServer } from "../modules/chat/teamRechte.js"; import { EINGANG_ART } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import MaC2SucheTor from "../modules/ma-suche/MaC2SucheTor.jsx"; import { teamAbteilungZiel } from "../modules/maTeamB1/teamZiel.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
 // S35 : `darfDokumentRegel` / `dokumentRegelSetzen` — le droit et la porte du
 // régime documentaire, lus là où ils vivent (jamais recopiés dans l'écran).
-import { verwaltungRepository } from "../modules/verwaltung/repository.js"; import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js";
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js";
 // 01.10.2026 · G5 : la prévision du régime de blocage, par son chemin (elle est
 // pure et sans écran, donc elle n'a pas besoin d'être chargée à la demande).
-import "../modules/verwaltung/regimeVorschau.js";
+import { regimeVorschau, vorschauSatz, registerFortschritt, VORSCHAU_SATZ } from "../modules/verwaltung/regimeVorschau.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
 // 01.10.2026 · S2 : la prévision du besoin par semaine et par fonction, pure.
 import { bedarfsprognose } from "../lib/bedarfsprognose.js";
-import "../lib/vorschauAblauf.js";
-
+/* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { vorschauHorizont, VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MIN,
+  VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_STANDARD } from "../lib/vorschauAblauf.js"; /* eslint-enable no-unused-vars */
 import Bestaetigen from "../components/Bestaetigen.jsx"; import { kontenAusCache, kontenMerken, kontenCacheBinden } from "../lib/kontenCache.js"; import ZahlFeld from "../components/ZahlFeld.jsx"; import SichtAnker from "../components/SichtAnker.jsx"; import { zahlAnzeige } from "../lib/zahlEingabe.js"; /* AUD-D09-301 (04.11.2026) : la saisie décimale du lot g3 */
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js"; import { urlaubImVergangenen, URLAUB_VERGANGEN_TEXT } from "../modules/abwesenheit/arbeitStattUrlaub.js";
@@ -165,40 +165,40 @@ import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleE
 //  dans la liste — et dit son refus UNE FOIS, sous lui, avec son motif.
 //  Les portes ne faiblissent pas : elles refusent exactement ce qu'elles
 //  refusaient, seulement plus tard et une fois.
-import GeduldigesFeld from "../components/GeduldigesFeld.jsx";import "../modules/stammdaten/StammKopf.jsx";import { sprungId } from "../modules/stammdaten/stammSchirm.js";   /* 30.10.2026 · Audit 19-M2/K1/K2/K4 */ import "../modules/stammdaten/KontoUmhaengen.jsx";   /* D9 (04.11.2026, décision n°9) : « Konto umhängen » */
-import { zahlUrteil } from "../lib/eingabeUrteil.js"; import { treffpunktDarf } from "../lib/treffpunktRecht.js"; import { darfBaustellenAdresseBearbeiten } from "../modules/stammdaten/baustellenAdressen.js";   // HOTFIX-FLOTTE 11.11 : Treffpunkt nur Unterkunft + Kraftstoff (+ master/chefin), Schalter AUS (ligne remplacée)
+import GeduldigesFeld from "../components/GeduldigesFeld.jsx";import StammKopf from "../modules/stammdaten/StammKopf.jsx";import { STAMM_ORDNUNG, sprungId, zielStundenNormal } from "../modules/stammdaten/stammSchirm.js";   /* 30.10.2026 · Audit 19-M2/K1/K2/K4 */ import KontoUmhaengen from "../modules/stammdaten/KontoUmhaengen.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   /* D9 (04.11.2026, décision n°9) : « Konto umhängen » */
+import { zahlUrteil, zahlWert } from "../lib/eingabeUrteil.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { treffpunktDarf } from "../lib/treffpunktRecht.js"; import { darfBaustellenAdresseBearbeiten } from "../modules/stammdaten/baustellenAdressen.js";   // HOTFIX-FLOTTE 11.11 : Treffpunkt nur Unterkunft + Kraftstoff (+ master/chefin), Schalter AUS (ligne remplacée)
 import { planungsstil, stilText } from "../lib/planungsstil.js";
 import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, abgelehnteFuer }
   from "../lib/planungsVorschlaege.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben, zellenEntscheidung, zellenRefusText, baremAnzeige, schichtKosten, kostenText, kostenZeilen, LAGE, LAGE_RANG, optimierbareSchichten, reparaturenListe, fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART, achsenAbweichung, ACHSE, aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten, STRATEGIE, STRATEGIE_LABEL, STRATEGIE_REIHENFOLGE, STRATEGIE_SATZ, gewichteFuer, gewichteBasis, verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART, optimierungVorschlag, optimierungenEinzeln, optimierungText, korrekturFaktor, korrekturText, benachrichtigungenBuendeln, benachrichtigungText, systematikText, distanzAnzeige, optimierungAnnehmen, optimierungAblehnen, vorschlagFestschreiben, systematikOhnePersonenurteil, fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText, baremWechselText, korrigiertePrognose, schluesselKonflikt, prognoseGegenRealitaet, ACHSEN_REIHENFOLGE, abweichungGrundText, fahrtPosten, summe, letzteAntwort, beantwortetAberOffen, bascheVergleich, austrittSchichten, stummeLohnzeilen, UNBEKANNT_TEXT, KEIN_DATUM_TEXT, SPERRE } from "../modules/einsatzsteuerung/logic.js";
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , schichtKosten, kostenText, kostenZeilen, LAGE, LAGE_RANG, optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, STRATEGIE_REIHENFOLGE, STRATEGIE_SATZ, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich
+  // S33 (05.09.2026) — la branche Wochenplan de la cascade de l'Austritt :
+  // la règle est pure et vit dans le module, cet écran applique et trace.
+  , austrittSchichten, austrittZelleLeeren, AUSTRITT_PLAN_GRUND
+  // S34 (05.09.2026) — ce que le départ laisse SANS PROMESSE : les Schichten
+  // gardées que personne n'a confirmées, et que l'homme ne pourra plus
+  // confirmer une fois sa fiche retirée.
+  , austrittOffeneZusagen
+  // S34 · KONF2 2e passe (06.09.2026) — ce que la porte de confirmation
+  // RETIENT au mois affiché, par homme. Sans elle le Lohn-Monat n'affiche pas
+  // une ligne à 0,00 € : il n'affiche AUCUNE ligne, et le marqueur
+  // « ausgeschieden » n'a plus de support où se lire.
+  , stummeLohnzeilen
+  // S35 · KONF2 (05.09.2026) — les motifs des DEUX derniers verrous de la
+  // porte, pour que la ventilation de l'Assistent cesse de retomber sur le
+  // code brut. Les deux chaines EXISTENT et les cinq langues les portent
+  // (i18n.auto.js) : aucun libelle neuf n'entre par cette correction.
+  , UNBEKANNT_TEXT, KEIN_DATUM_TEXT
+  // S35 · KONF2 passe 2 (05.09.2026) — le CODE du verrou d'absence, pour que le
+  // bloc « 🔒 Nicht verfügbar » du MEME panneau cesse de fabriquer son motif a
+  // la main a cote de la porte. Une constante, pas une chaine recopiee : un
+  // libelle recopie divergerait au premier correctif de la porte.
+  , SPERRE } from "../modules/einsatzsteuerung/logic.js"; /* eslint-enable no-unused-vars */
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
-import DatumFeld from "../components/DatumFeld.jsx"; import "../modules/stammdaten/eintritt.js";   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
+import DatumFeld from "../components/DatumFeld.jsx"; import { eintrittFehler, eintrittMax, eintrittInFrappe } from "../modules/stammdaten/eintritt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
 import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
 const DurchfuehrungBoard=faul(()=>import("../modules/durchfuehrung/components/DurchfuehrungBoard.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // ============================================================
@@ -231,7 +231,7 @@ import { useErfahrungLageQuellen, baustellenDerWoche } from "../modules/erfahrun
 import { vorschauFuerPerson } from "../lib/smart/vorschauMitarbeiter.js";
 import { beifahrerMitarbeiterBand } from "../lib/smart/beifahrerMitarbeiter.js";
 // 07.10.2026 · SMART v2, lot E — les retenues Kraftstoff proposées, pour « Verbunden ».
-import "../modules/stammdaten/VerbundenTiroir.jsx"; import "../modules/stammdaten/stammVorladen.js"; import StammFaulBlock from "../modules/stammdaten/StammFaulBlock.jsx";   // M3.perf-stamm (11.11) : Stammdaten — state:fuelreq lu au tiroir 🔗 seulement ; Büro-Personal lu au début du rendu ; read_from["stamm:faul"] (AUS) : blocs du bas posés quand la page les approche
+import VerbundenTiroir from "../modules/stammdaten/VerbundenTiroir.jsx"; import { stammVorladen } from "../modules/stammdaten/stammVorladen.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import StammFaulBlock from "../modules/stammdaten/StammFaulBlock.jsx";   // M3.perf-stamm (11.11) : Stammdaten — state:fuelreq lu au tiroir 🔗 seulement ; Büro-Personal lu au début du rendu ; read_from["stamm:faul"] (AUS) : blocs du bas posés quand la page les approche
 import { herkunftVon, HERKUNFT_ART } from "../lib/smart/herkunft.js";
 import Herkunft from "../modules/smart/components/Herkunft.jsx"; import { kiUmschreiben } from "../modules/assistent/ki.js";
 import { lageFuer, lageQuellenAus } from "../lib/smart/lage.js";
@@ -285,13 +285,13 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
-import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx"; import "../modules/stammdaten/FicheLueckenHinweis.jsx"; import LohnAusgleichHinweis from "../components/LohnAusgleichHinweis.jsx"; // AUD-D02-G1-003 + LN-ABGLEICH · lot E1 (05.11.2026) : même ligne (App.jsx cité par numéro de ligne)
-import { siehtLohnJePerson, schreibRechteAktuell, stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon } from "../lib/roles.js"; import "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import "../lib/rechteKatalog.js"; import "../modules/rechte/RechteMatrix.jsx";import "../data/backendFlag.js"; import "../lib/rechteKatalogEinmal.js"; import "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx"; import UrlaubArbeitHinweis from "../modules/abwesenheit/components/UrlaubArbeitHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx";
+import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx"; import FicheLueckenHinweis from "../modules/stammdaten/FicheLueckenHinweis.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import LohnAusgleichHinweis from "../components/LohnAusgleichHinweis.jsx"; // AUD-D02-G1-003 + LN-ABGLEICH · lot E1 (05.11.2026) : même ligne (App.jsx cité par numéro de ligne)
+import { siehtLohnJePerson, schreibRechteAktuell, stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx";import { schalterAn as stammSchalterAn } from "../data/backendFlag.js"; import { rechteKatalogEinmal } from "../lib/rechteKatalogEinmal.js"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx"; import UrlaubArbeitHinweis from "../modules/abwesenheit/components/UrlaubArbeitHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
-import "../lib/stammdaten.js";
-import { mitarbeiterAlphabetisch } from "../lib/stammdaten.js"; import { baustellenPersonal } from "../lib/einsatzbereich.js"; import "../modules/lohn/components/EinsatzbereichFeld.jsx"; /* eslint-disable-line react-refresh/only-export-components */ export const BueroPersonal=faul(()=>import("../modules/lohn/components/BueroPersonal.jsx"));   // EXT-15 : Büro-Personal fehlt in den Baustellen-Auswahlen ; Umstellen auf der Fiche ; der Schirm auch in den Stammdaten (Verwaltung)
+import { mitarbeiterEntfernen } from "../lib/stammdaten.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
+import { mitarbeiterAlphabetisch } from "../lib/stammdaten.js"; import { baustellenPersonal } from "../lib/einsatzbereich.js"; import EinsatzbereichFeld from "../modules/lohn/components/EinsatzbereichFeld.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ const BueroPersonal=faul(()=>import("../modules/lohn/components/BueroPersonal.jsx"));   // EXT-15 : Büro-Personal fehlt in den Baustellen-Auswahlen ; Umstellen auf der Fiche ; der Schirm auch in den Stammdaten (Verwaltung)
 // 03.09.2026, agents — R22 · A10, second volet du n°168 : `verwaisteLohnsaetze`
 // (lib/stammdaten.js:80) savait déjà NOMMER les salaires sans porteur, et son
 // propre commentaire disait servir « à DIRE ce qu'un magasin traîne déjà » —
@@ -311,25 +311,25 @@ import { austrittsDatum } from "../lib/stammdaten.js";
 import { tagesSpanne } from "../lib/spanne.js";
 // S32 (04.09.2026) — la porte des comptes refusait (401 mesuré) et l'écran
 // disait « Noch keine Rollen-Zugänge. » : le statut HTTP est le fait, il vit là.
-import { adminAntwortFehler } from "../lib/kontenFehler.js"; import { adminMitFrist } from "../modules/verwaltung/einladung.js"; import "../modules/verwaltung/neueFiche.js"; import "../modules/verwaltung/mitarbeiterAnlegen.js";   // K4-BUERO-NAME : Frist des Einladungs-Panels, eine Fiche je Doppelklick
+import { adminAntwortFehler } from "../lib/kontenFehler.js"; import { adminMitFrist } from "../modules/verwaltung/einladung.js"; import { stammNeueFiche } from "../modules/verwaltung/neueFiche.js"; import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // K4-BUERO-NAME : Frist des Einladungs-Panels, eine Fiche je Doppelklick
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
 import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from "../lib/profil-laden.js"; import { unterschriftPerson, kontoOhneAkte } from "../lib/dokument/unterschriftKennung.js"; import UnterschriftNachgesendetHinweis from "../components/UnterschriftNachgesendetHinweis.jsx"; import { maStartUrteil, maStartLeseFehler, maStartNeuLaden, MA_START_QUELLE } from "../lib/maStartLesung.js";   // K29.29 : un Lesefehler n'est pas « keine_akte »
-import { psaFuer, safeFuer } from "../lib/psa.js";
-import { FUNKTIONEN, funktionAnzeige, funktionKurz, STATUS, statusLabel, MAT_STATUS, packWeek, unpackWeek, emptyBlock, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor, blockMitNeuenSids, wocheMitNeuenSids, istAtws, matNormalisieren, matAnzeige, zusatzZusammenfassen, zusatzLeer, effektiveZelle } from "../lib/woche.js";
-
-
-
-
-
-
-
-
-
-
-
-
-
- import { zeileUnvollstaendig, UNVOLLSTAENDIG_TEXT } from "../lib/woche.js";   // r35 B3 : la ligne sans nom
+import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
+/* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, MAT_STATUS, packWeek, unpackWeek, emptyBlock, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
+  // F1 et update 15 (28.09.2026, clauses 219/220) — l'identité d'une Schicht et
+  // les Box d'un ATWS. `lib/woche.js` ré-exporte `schichtId.js` et `atws.js` en
+  // entier : l'écran n'a qu'UNE porte à connaître, et le jour où la règle bouge
+  // elle bouge dans son module, pas dans ce monolithe.
+  blockMitNeuenSids, wocheMitNeuenSids, istAtws, matNormalisieren, matAnzeige,
+  // Update 2 (29.09.2026, clause 219) — le Zusatz d'une cellule de jour. La
+  // cellule ne lit QUE le résumé : les badges se comptent dans le module, pas
+  // dans le JSX, sinon la même règle existerait en deux endroits.
+  zusatzZusammenfassen, zusatzLeer,
+  // W5 (30.09.2026, clause 241 ①) — la personne EFFECTIVE d'une cellule.
+  // Une SEULE écriture de la règle « abgerechnet prime sur gemeldet », et
+  // c'est celle-là : les lectures de ce monolithe qui portaient l'ordre
+  // inverse (`gemeldet||abgerechnet`) l'appellent désormais.
+  effektiveZelle } from "../lib/woche.js"; /* eslint-enable no-unused-vars */ import { zeileUnvollstaendig, UNVOLLSTAENDIG_TEXT } from "../lib/woche.js";   // r35 B3 : la ligne sans nom
 // ============================================================
 //  UPDATE 1 · 29.09.2026 (clauses 219 et 223) — LE CODE COMBINÉ « 302 SAS/BE ».
 //
@@ -338,9 +338,9 @@ import { FUNKTIONEN, funktionAnzeige, funktionKurz, STATUS, statusLabel, MAT_STA
 //  reviendrait à réécrire le fichier maître d'un autre agent (B3) pour une
 //  raison purement cosmétique. On les prend à leur source.
 // ============================================================
-import { kombiLabel, kombiOptionen, kombiLohnHinweis } from "../lib/funktionen.js";
-
-
+/* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { kombiLabel, kombiOptionen, kombiLohnHinweis, kombinationenVon, kombinationGrund,
+  kombinationAngelegtEreignis, kombinationEntferntEreignis, kombinationKollisionEreignis,
+  KOMBINATIONEN_STANDARD, standardFunktion } from "../lib/funktionen.js"; /* eslint-enable no-unused-vars */
 // Update 2 — les deux écrans qui n'existaient pas : le panneau plein d'une
 // cellule, et l'aperçu qui précède toute écriture d'un classeur de Dispo. Ils
 // n'écrivent rien : ils rendent ce qu'ils ont fabriqué à cet appelant-ci, et
@@ -443,7 +443,7 @@ import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.js
 // remise en phase avec elle. L'écran, lui, se charge par son CHEMIN (l.484) :
 // ce barrel est importé en dur ici, donc un composant qu'il réexporterait
 // entrerait dans le morceau de démarrage.
-import { seedeDemoVerwaltung } from "../modules/verwaltung/repository.js"; import { useVerwaltung } from "../modules/verwaltung/hooks.js"; import { pflegeErlaubt } from "../modules/verwaltung/oeffnenPflege.js"; import { ohneArchivierte } from "../lib/baustellenArchiv.js"; import { maPlanbarFuerEinsaetze } from "../modules/verwaltung/logic.js"; import { medizinVorab, medizinVerdeckt } from "../modules/verwaltung/medizinUrteil.js"; import "../modules/verwaltung/funktionenRepository.js";
+import { seedeDemoVerwaltung } from "../modules/verwaltung/repository.js"; import { useVerwaltung } from "../modules/verwaltung/hooks.js"; import { pflegeErlaubt } from "../modules/verwaltung/oeffnenPflege.js"; import { ohneArchivierte } from "../lib/baustellenArchiv.js"; import { maPlanbarFuerEinsaetze } from "../modules/verwaltung/logic.js"; import { medizinVorab, medizinVerdeckt } from "../modules/verwaltung/medizinUrteil.js"; import { funktionenRepository } from "../modules/verwaltung/funktionenRepository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { SchichtUnterkunft, MaUnterkunftKommend } from "../modules/unterkunft/components/MaUnterkunftKommend.jsx"; import { unterkunftRepository, UNTERKUNFT_QK, unterkunftRegelnRepository, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, unterkunftZuordnungRepository, unterkunftVertragRepository } from "../modules/unterkunft/repository.js"; import { maUnterkunftAm, maHausStatus, bettFuerBaustelle, unterkunftFuerBaustelle, unterkunftPasstZuBaustelle, REGELN_STANDARD, kapazitaetsBilanz, vertragsHinweis } from "../modules/unterkunft/logic.js";
   // 01.10.2026 : le lit se lit AVEC sa Baustelle (voir tankSignalVon).
@@ -544,13 +544,13 @@ import { NACHTRAG_SPALTE, mindestJeTag, mindestZeile } from "../modules/lohn/log
 import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { useGrundlageAusgleich, grundlageAusgleichArgument } from "../modules/lohn/grundlageAusgleich.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
 import { useLohnSonderfaelle } from "../modules/lohn/hooks.js";
 import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../modules/lohn/repository.js";
-import { konditionenAnwenden, lohnMotorNachziehen } from "../modules/lohn/konditionen.js"; import "../modules/lohn/components/StundensatzMatrix.jsx";   // Inhaber 30.10.2026 : Abweichungen alte Matrix ↔ Stundenlöhne, nur lesend
+import { konditionenAnwenden, lohnMotorNachziehen } from "../modules/lohn/konditionen.js"; import { StundensatzAbweichungen } from "../modules/lohn/components/StundensatzMatrix.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // Inhaber 30.10.2026 : Abweichungen alte Matrix ↔ Stundenlöhne, nur lesend
 import { saetzeCentAm } from "../modules/zeitbefund/zeiterfassung.js"; import { istRueckfrage } from "../modules/zeitbefund/zeiterfassung.js"; import { useLnDigitalAn } from "../modules/maDesign2/plan/lnDigitalAn.js";   /* P062, P002-4 */
 // 24.09.2026 — la porte ETROITE des bulletins du salarie (voir le fichier).
 import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../modules/lohn/meineAbrechnungen.js";
 // Le domaine `lohn_export` (décision C5 du 04.09) se lit par CE fichier-là et
 // pas par la matrice nue : un domaine ABSENT n'est pas un domaine VIDE.
-import { darfLohn } from "../modules/lohn/rechte.js";import "../modules/lohn/rechte.js";
+import { darfLohn } from "../modules/lohn/rechte.js";import { NUR_SUIVI_ROLLEN } from "../modules/lohn/rechte.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
 // 05.09.2026 · S08 (KONF2) — L'ENCRE AMBRE LISIBLE DES JETONS DU LOHN. Elle
 // vit dans le module qui possede ces jetons (correcteur R01 · A9, 04.09) ;
 // l'ecran LOHN-GRUNDLAGE de CE fichier porte le jeton JUMEAU « 1× ohne Satz »
@@ -669,13 +669,13 @@ const BaustellenPostfach=faul(()=>import("../modules/dateien/components/Baustell
 const FuhrparkBereich=faul(()=>import("../modules/fuhrpark/components/FuhrparkBereich.jsx"));
 const VerwaltungBereich=faul(()=>import("../modules/verwaltung/components/VerwaltungBereich.jsx"));
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet Kunden des Stammdaten.
-/* eslint-disable-line react-refresh/only-export-components */ export const KundenStammdaten=faul(()=>import("../modules/verwaltung/components/KundenStammdaten.jsx"));
+const KundenStammdaten=faul(()=>import("../modules/verwaltung/components/KundenStammdaten.jsx"));
 // 01.10.2026 · W7 (Wortlaut 259 et 372) — « la liste de tous les Mitarbeiter
 // classée avec leur fonction ». Chargée par son CHEMIN, comme sa voisine
 // `KundenStammdaten` et pour la même raison : `verwaltung/index.js` est importé
 // en dur (l.330), donc l'écran n'y est VOLONTAIREMENT pas réexporté.
-/* eslint-disable-line react-refresh/only-export-components */ export const FunktionsListe=faul(()=>import("../modules/verwaltung/components/FunktionsListe.jsx"));
-const UnterkunftBereich=faul(()=>import("../modules/unterkunft/components/UnterkunftBereich.jsx")); /* eslint-disable-line react-refresh/only-export-components */ export const BaustellenAdressenPanel=faul(()=>import("../modules/stammdaten/BaustellenAdressenPanel.jsx"));   // K1 30.10 : panneau central des adresses
+const FunktionsListe=faul(()=>import("../modules/verwaltung/components/FunktionsListe.jsx"));
+const UnterkunftBereich=faul(()=>import("../modules/unterkunft/components/UnterkunftBereich.jsx")); const BaustellenAdressenPanel=faul(()=>import("../modules/stammdaten/BaustellenAdressenPanel.jsx"));   // K1 30.10 : panneau central des adresses
 const FahrgemeinschaftBereich=faul(()=>import("../modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"));
 // 02.10.2026 · SMART v1 §6 — l hôte de « Ersatz vorbereiten », chargé à la demande.
 const ErsatzKetteHost=faul(()=>import("../modules/ketten/components/ErsatzKetteHost.jsx"));
@@ -827,7 +827,7 @@ const MaterialMaBereich=faul(()=>import("../modules/material/components/Material
 
 // ---------- Icons ----------
 const Ic=({d,size=18,sw=1.8})=><svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">{d}</svg>;
-/* eslint-disable-line react-refresh/only-export-components */ export const I={
+const I={
  cockpit:<Ic d={<><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></>}/>,
  plan:<Ic d={<><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></>}/>,
  chart:<Ic d={<><path d="M3 21h18"/><rect x="5" y="11" width="3" height="7" rx=".8"/><rect x="10.5" y="6" width="3" height="12" rx=".8"/><rect x="16" y="9" width="3" height="9" rx=".8"/></>}/>,
@@ -879,14 +879,14 @@ function Spark({values,color=C.prim,h=44,fmt}){const roh=Array.isArray(values)?v
 // pas seulement son contenu ; et les onglets de Stammdaten (Kunden) comme
 // ceux du module ln sont montés dans une `Sec`. L'attribut est facultatif :
 // une section qui n'en passe pas rend exactement ce qu'elle rendait.
-export function Sec({n,t,sub,children,actions,anker,ordnung,sprung,rf}){return(<section className={"sec"+(rf?" "+rf:"")} id={sprung?sprungId(sprung):undefined} style={ordnung!=null?{order:ordnung}:undefined} data-anker={anker||undefined}>
+function Sec({n,t,sub,children,actions,anker,ordnung,sprung,rf}){return(<section className={"sec"+(rf?" "+rf:"")} id={sprung?sprungId(sprung):undefined} style={ordnung!=null?{order:ordnung}:undefined} data-anker={anker||undefined}>
   <div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{ttSatz(t)}</span>
     {actions&&<span className="sec-act">{actions}</span>}</div>
   {sub&&<div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div></section>);}   /* X16 : `ttSatz` et non `tt` — un titre de section porte parfois un nombre (« MITARBEITER (5) — … »), et une phrase qui porte un nombre n'est pas une clef ; sans gabarit, `ttSatz` retombe exactement sur `tt`. */
 /** Champ texte qui garde la frappe locale et sauvegarde automatiquement à la
  * sortie. La liste peut ainsi se reclasser sans déplacer la suite de la frappe
  * vers un autre Mitarbeiter. */
-export function StammTextFeld({wert="",anzeigen=(v)=>String(v??""),normalisieren=(v)=>v,onSpeichern,...props}){
+function StammTextFeld({wert="",anzeigen=(v)=>String(v??""),normalisieren=(v)=>v,onSpeichern,...props}){
   const extern=anzeigen(wert);const[text,setText]=useState(extern);const ref=useRef(null);
   useEffect(()=>setText(extern),[extern]);
   // 10.09.2026 — UNE VALEUR QUI CHANGE SANS FOCUS EST UNE ÉCRITURE PROGRAMMÉE
@@ -912,7 +912,7 @@ export function StammTextFeld({wert="",anzeigen=(v)=>String(v??""),normalisieren
 // s'ouvrir. `Kpi` n'acceptait aucun clic : le chiffre « 7 offene Anträge »
 // restait un chiffre. `onOpen` est facultatif — une KPI sans destination reste
 // exactement ce qu'elle était (pas de curseur menteur, pas de rôle ARIA vide).
-/* eslint-disable-line react-refresh/only-export-components */ export const kvFarbe=(f)=>(typeof CSS!=="undefined"&&CSS&&CSS.supports&&!CSS.supports("color","light-dark(#000,#fff)")?f:`light-dark(${f},color-mix(in srgb,${f} 45%,white))`);function Kpi({l,v,c,ic,onOpen}){
+const kvFarbe=(f)=>(typeof CSS!=="undefined"&&CSS&&CSS.supports&&!CSS.supports("color","light-dark(#000,#fff)")?f:`light-dark(${f},color-mix(in srgb,${f} 45%,white))`);function Kpi({l,v,c,ic,onOpen}){
   const auf=onOpen?{className:"kpi klickbar",role:"button",tabIndex:0,title:tt("Öffnen"),
     onClick:onOpen,onKeyDown:(ev)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();onOpen();}}}
     :{className:"kpi"};
@@ -6930,7 +6930,7 @@ const VU_KANDIDATEN=10;
 //  au fond) ; App.jsx la LIT et la ré-exporte, pour que les appelants du
 //  legacy n'aient rien à changer.
 // ============================================================
-export { ISTZEIT_PFLICHT_AB }; export { MA, Stammdaten };   // r35 : les deux écrans se rendent dans les bancs (viewAsMa = MA-Sitzung, Q4 Import) — déclarations intactes (^function …, bancs de source)
+export { ISTZEIT_PFLICHT_AB }; export { MA, Stammdaten }; export { BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug }; /* eslint-disable-line react-refresh/only-export-components -- T36 : lues par modules/stammdaten/StammdatenSchirm.jsx */   // r35 : les deux écrans se rendent dans les bancs (viewAsMa = MA-Sitzung, Q4 Import) — déclarations intactes (^function …, bancs de source)
 function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,mutiereStammdaten,setIst,setAnwesen,setPsaq,setQualis,setMsgs,setWaState,waState,
   // W5 (30.09.2026, clause 241 ②) — ce que la fusion n'a pas tranché.
   planKonflikte,setPlanKonflikte,oeffneZiel=null,
@@ -13940,7 +13940,7 @@ function LohnView({data,lohn,setLohn,toast}){const lohnWache=useSchreibWache("lo
  *  Sert aux placeholders du n°133, où la place tient dans une cellule. */
 const eurKurz=(n)=>{const v=Math.round((Number(n)||0)*100)/100;
   return (v%1===0?String(v):v.toFixed(2).replace(/0$/,"")).replace(".",",");};
-export function LohnSaetze({data,setStammdaten,satzZiel}){
+function LohnSaetze({data,setStammdaten,satzZiel}){
   const sd=data.stammdaten;
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter + barème
   // INDIVIDUEL des Zusätze (l'exemple de Lili : Grundlohn 15 €, SA +1,
@@ -17634,7 +17634,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
 }
 
 // ---------- STAMMDATEN (+ Zugriff/Rollen · Stundenlöhne je MA/Funktion) ----------
-export function ZertPflege({sd,qualis,setQualis,toast}){
+function ZertPflege({sd,qualis,setQualis,toast}){
   const[maId,setMaId]=useState(sd.mitarbeiter[0]?.id||"");
   const[zVorschau,setZVorschau]=useState(null);/* 23.10 · Wortlaut : le bouton disait « ansehen » et TELECHARGEAIT */
   const list=qualisVon(qualis,maId);   // B3 : null = pas lu
@@ -17670,7 +17670,7 @@ let DEMO_KONTEN=null;
 // passe, assez basse pour qu'on puisse VOIR l'arrêt et la reprise.
 const DEMO_VERSAND_LIMIT=6;
 let DEMO_GESENDET=0;
-/* eslint-disable-line react-refresh/only-export-components */ export async function demoAdmin(body,sd){
+async function demoAdmin(body,sd){
   if(DEMO_KONTEN===null){
     const mas=(sd?.mitarbeiter||[]);
     DEMO_KONTEN=mas.slice(0,2).map((m,i)=>({id:"dk-"+m.id,email:m.email||slug(m.name)+"@josan.app",role:"mitarbeiter",drole:null,mitarbeiter_id:m.id,aktiv:true,confirmed:i===0,created_at:""}));
@@ -17740,7 +17740,7 @@ let DEMO_GESENDET=0;
 // ============================================================
 /** Q21 — prévient la personne que son ACCÈS vient d'être retiré.
  *  `art` : "deaktiviert" (réversible) ou "geloescht" (définitif). */
-/* eslint-disable-line react-refresh/only-export-components */ export function meldeZugangEntzug(kontoId,name,wer,art){
+function meldeZugangEntzug(kontoId,name,wer,art){
   const n=rechtEntzogenNotif({kontoId,name,wer});
   if(!n)return;
   n.text=(clean(name)?clean(name)+" — ":"")
@@ -22250,7 +22250,7 @@ async function zentralerMonatsStopp(mk){
  *  cloture que pour les mois de celles-la. Deux passes sur le plan, et
  *  c'est voulu : la porte reste pure, et la boite ne promet que ce qui
  *  partira vraiment. */
-/* eslint-disable-line react-refresh/only-export-components */ export async function austrittMonatsKarte(weeks,m,stichtag){
+async function austrittMonatsKarte(weeks,m,stichtag){
   const kandidaten=austrittSchichten(weeks||[],{name:m&&m.name,maId:m&&m.id,stichtag}).entfernen;
   const karte={};
   for(const mk of[...new Set(kandidaten.map(e=>String((e&&e.datum)||"").slice(0,7)).filter(Boolean))]){
@@ -22265,7 +22265,7 @@ async function zentralerMonatsStopp(mk){
  *  recalcule ici, sinon ce serait une seconde verite de calendrier (la
  *  faute que le geste E a ecartee pour le materiel). Carte vide = rien de
  *  clos : on ne refuse pas un depart sur une ignorance. */
-/* eslint-disable-line react-refresh/only-export-components */ export function austrittMonatGesperrt(karte,isoTag){
+function austrittMonatGesperrt(karte,isoTag){
   const mk=String(isoTag||"").slice(0,7);
   return!!(mk&&karte&&karte[mk]);
 }
@@ -22276,7 +22276,7 @@ async function zentralerMonatsStopp(mk){
  *  gardee — le motif S33 (« une case, une ligne de Verlauf »), applique a
  *  l'inverse du vidage. Rien a dire ne dit rien : un rapport a zero
  *  serait du bruit, comme les deux toasts voisins le posent deja. */
-/* eslint-disable-line react-refresh/only-export-components */ export function austrittGesperrteMelden(gesperrt,m,toast){
+function austrittGesperrteMelden(gesperrt,m,toast){
   const liste=Array.isArray(gesperrt)?gesperrt:[];
   if(!liste.length)return;
   const monate=[...new Set(liste.map(e=>String((e&&e.datum)||"").slice(0,7)).filter(Boolean))].sort();

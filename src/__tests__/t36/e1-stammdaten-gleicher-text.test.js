@@ -29,7 +29,7 @@ describe("T36 · E1 — Stammdaten : même texte, mêmes sources", () => {
     for (const n of ausApp) {
       const re = a.datei === "src/legacy/App.jsx"
         ? new RegExp(`(^|[;}\\s])(export )?(async )?(function ${n}\\(|const ${n}=)`, "m")
-        : new RegExp(`(^|[;}\\s])export (async )?(function ${n}\\(|const ${n}=)`, "m");
+        : new RegExp(`export \\{[^}]*\\b${n}\\b[^}]*\\}`);   // après : exporté par la liste de la l.6933, déclaration intacte
       expect(re.test(app), n).toBe(true);
     }
   });

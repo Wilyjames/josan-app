@@ -1,9 +1,11 @@
+/* eslint-disable react-hooks/exhaustive-deps -- T36 : même régime qu’App.jsx (ligne 1), le corps de Stammdaten y est identique */
 // ============================================================
 // T36 (12.11.2026, A.u-app1 ; concept validé par le propriétaire) — l'écran Stammdaten, SORTI d'App.jsx
 // à comportement ÉGAL. Le corps de la fonction est octet pour octet celui d'App.jsx (l.18263–19498 de la
 // base T36) ; chaque nom libre se résout vers la même source. Preuves : src/__tests__/t36/e1-*, e2-*.
-// Ce qui reste dans App.jsx (Sec, StammTextFeld, LohnSaetze…) est EXPORTÉ sur sa ligne et importé ici :
-// cycle ESM sain, rien n'est lu à l'évaluation du module. App.jsx l'importe (l.14) et le réexporte (l.6933).
+// Ce qui reste dans App.jsx (Sec, StammTextFeld, LohnSaetze…), déclarations intactes, est importé d’App.jsx :
+// cycle ESM sain, rien n’est lu à l’évaluation du module. App.jsx les exporte par une liste sur la l.6933,
+// importe cet écran (l.14) et le réexporte (l.6933) ; ses imports devenus muets restent (même ordre d’évaluation).
 // ============================================================
 import { AUSTRITT_PLAN_GRUND, austrittOffeneZusagen, austrittSchichten, austrittZelleLeeren } from "../einsatzsteuerung/logic.js";
 import BearbeitetGerade from "../dispoteam/components/BearbeitetGerade.jsx";
