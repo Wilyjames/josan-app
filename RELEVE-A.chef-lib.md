@@ -390,3 +390,9 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-refus-10 H3 @792f33edc6 : RECTIFIÉ, NE PAS FONDRE (A41bis + g13 rouges entraient). Nouvelle tête attendue.
 - LEÇON : à chaque relecture, vérifier aussi que les bancs AJOUTÉS sont verts (pas seulement merge-tree) ; les .rouge restés rouges ne doivent pas entrer.
 - Question A : migration rechte_katalog.standard (fuehrerschein_pflegen + chefin).
+
+## 00:58Z
+- LN-ZUKUNFT @2db60a678c relayé (banc 3/3 vérifié).
+- l-refus-10 H3 @54fd6106fd VÉRIFIÉ : sur prod 32q @d191601795 4 devant/0 derrière, propre ; banc H3 rouge prod / vert branche ; 20 bancs rechteKatalog 140/140 ; plus aucun .rouge. Relayé à A et chef-train (remplace 792f33edc6).
+- G13 sur a/l-refus-g13-1111 @6d919c9e43 : attend A (reco c). A41bis part avec le wagon App.jsx de chef-uniques.
+- Attendu : RENDU final l-audit-mix ; décisions A (G13, rechte_katalog, audit/).
