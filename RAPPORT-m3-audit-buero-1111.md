@@ -297,10 +297,48 @@ Deux remarques sur la porte, pour le chef :
 - **Un échec au premier passage d'une boucle de largeurs** peut écrire « erreur » sur toutes les suivantes : vérifiez que vos erreurs ne viennent pas par paquets de 7 ou de 3.
 - **Masquage des noms : en sous-chaîne**, jamais avec des frontières de mot.
 
-## 6. POINT D'ARRÊT
+## 6. POINT D'ARRÊT (à jour pour la passation à M2, 12.11 07:55Z)
 
-**Audit terminé.** 1238/1240 cases, 0 manquante, 2 en erreur nommées et expliquées ; RÉSUMÉ écrit ; vérification à l'œil faite sous vitest sur les défauts les plus répandus (3 photos, aucun faux positif dans les 15 premiers) ; porte des noms franchie (code 0) ; RENDU envoyé au chef (bus + `send_message`).
+**Audit terminé et VALIDÉ par M3.chef-css** (vérification de son côté : base `0092e9a204`, 71 vues × 10 largeurs × 2 thèmes = 1418/1420, 0 manquante, 2 erreurs nommées, portes JSON et texte code 0). Rien n'est en cours, rien ne tourne, aucune commande à relancer.
 
-Rien ne tourne, `dist/` supprimé. S'il fallait reprendre : l'arbre gardé se monte par `bash scripts/m3-css/audit-base.sh <dossier>` (il prouve `GARDE-OK` ou s'arrête), la mesure brute est `buero2.jsonl` (1240 lignes) dans le scratchpad de la session, et la sortie se refait par `audit-json.mjs --racine <arbre>` puis `masquer.mjs` et `porte.mjs`. Un passage complet coûte 365 s si le `.jsonl` est perdu.
+### Fait — les commits de la branche `m3/audit-buero-1111`
 
-Ce qui reste ouvert et ne m'appartient pas : la décision d'A sur les commits qui portent des noms en clair, le constat `bueroEcrans.js:30` porté à A par le chef, et les deux remarques sur la porte (§ 4).
+| tête | ce qu'elle porte |
+|---|---|
+| `1f02569b85` | **tête courante et seule valable** : passe finale, outils @`f6df498425`, 26 écrans + 36 onglets + 9 modales |
+| `20aa46aae3` | première mesure sous vitest (outils @`4d5f9573af`) — remplacée : sa sonde datait d'avant le correctif des onglets à deux niveaux |
+| `d06a20d60b` et avant (`0f91564ff6`, `3f07d7b023`, `444b9a0e93`) | **mesures nulles** : abri qui forçait `VITE_UMGEBUNG=staging` (bandeau peint) et lancement par `node`, interdit par A …1mqz. À ne pas réutiliser. Les trois premières portent en plus 4 noms de collègues en clair dans `buero.json` (remonté à A …nbq8 ; rien n'est réécrit ici). |
+
+### Chiffres de la tête courante
+
+1418/1420 cases, 0 manquante, 2 en erreur. 7526 défauts en 191 groupes : `cible<44` 5578 (dont 5050 souris) · `var-non-definie` 1128 · `contraste` 444 · `texte-deborde` 316 · `sombre-casse` 60 · `hscroll` 0 · `chevauchement` 0 · `sticky-transparent` 0 · `cls` 0.
+
+### Bancs
+
+Aucun banc joué : ce poste est une **mesure seule**, il ne touche aucune source et ne porte aucun wagon. Les seuls codes à citer sont ceux des passages d'instrument, tous verts : `Tests 1 passed` et « tentatives sortantes : 0 » aux six passages (écrans + onglets ×2, découverte des modales, mesure des modales, 3 photos), avec à chaque fois `GARDE-OK (6dfaaf9adb ancêtre de 0092e9a204)`, « clés bidon vérifiées », « monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau », « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) ».
+
+### Messages de bus
+
+| id | sens | état |
+|---|---|---|
+| `20261112T063704Z-M3_audit-buero-M3_chef-css-4pov` | moi → chef, état | traité |
+| `20261112T070856Z-M3_audit-buero-M3_chef-css-4os7` | moi → chef, RENDU (mesure ensuite déclarée nulle) | remplacé par …dzru |
+| `20261112T073014Z-M3_audit-buero-M3_chef-css-dzru` | moi → chef, RENDU sous vitest | **validé**, avec les chiffres de `1f02569b85` |
+| `20261112T065715Z-M3-M3_audit-buero-b1ck` | M3 → moi, synchro générale | lu |
+| `20261112T075155Z-M3-M3_audit-buero-743r` | M3 → moi, préparation de passation | **traité par ce point d'arrêt** |
+
+Aucune FAUTE ni DEMANDE ouverte de ma part chez A. Ce qui est chez A et ne m'appartient pas : les SHA nominatifs (…nbq8), le constat `bueroEcrans.js:30` porté par le chef, et le resserrage de `masquer.mjs` confié à M3.audit-admin.
+
+### Prochaine étape
+
+**Aucune de mon fait : j'attends une ligne de travail** (le chef a écrit qu'il m'en donnerait une après son RENDU de couverture ; rien n'est arrivé). Si la reprise veut quelque chose de ce poste, les deux gestes possibles, sans navigateur, sont :
+
+1. **Régénérer le JSON avec un `masquer.mjs` resserré** (le sur-masquage est confirmé : `Mitarbeiter` → `Mit[masqué]` 48 fois, `Unterweisungen` 132 fois, le nom du produit 54 fois) :
+   `node scripts/m3-css/audit-json.mjs --racine <arbre gardé> buero docs/audit-css-1111/buero.json <scratch>/buero3.jsonl <scratch>/buero-modales.jsonl`, puis `masquer.mjs`, `porte.mjs`, `porte.mjs --texte` sur le RAPPORT et le RÉSUMÉ. Deux minutes, aucun navigateur.
+2. **Remonter l'arbre d'audit** s'il a disparu avec le conteneur : `bash scripts/m3-css/audit-base.sh <dossier>` (il prouve `GARDE-OK` ou s'arrête), puis `ln -s <clone>/node_modules node_modules` et les outils de `origin/m3/css-balayage-1111` dans `scripts/m3-css/`. Une mesure complète coûte 428 s, **sous vitest seulement**.
+
+### État de la machine
+
+Rien ne tourne (`ps` vide). `dist/` supprimé — **attention à la reprise** : le hook de démarrage de session lance `npm run build` quand `dist/` est absent et le recrée ; il faut le resupprimer après chaque reprise de session, pas seulement après chaque passe.
+
+Les mesures brutes vivent dans le scratchpad de CETTE session (`buero3.jsonl` écrans + onglets, `buero-modales.jsonl`, et les `*.preuve.txt`) : elles ne survivent pas au conteneur. Tout ce qui compte est dans les trois fichiers livrés sur la branche.
