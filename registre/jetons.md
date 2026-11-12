@@ -191,3 +191,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 10:23Z M2 : contrôle prod en lecture seule (propriétaire : autorisé) — depuis 09:20Z : 0 compte neuf, 7 sessions neuves, toutes de vrais appareils (Android, Windows), 0 automate. Journaux : 0 HeadlessChrome/playwright sur 2 h. Les bancs navigateur d A.chef-uniques et u-app3 n ont rien touché en prod.
 - 10:25Z M2 : JETON src/styles.js : repris de M3.chef-css (compte M3 arrêté) et prêté à M2.smart-f3 (W9-contraste + 5 familles 403/405). Remplacements seuls, 21440 lignes. Les autres fenêtres lui envoient des PATCH.
 - 10:58Z M2 : battement chef ; prod saine @41e9dfc9f7 ; icône : aucun geste, attente du signal du propriétaire ; relance des fenêtres interrompues (M2 par message, A par bus).
+- 11:42Z M2 : PROD hotfix icône JC Aurore (GO propriétaire) 41e9dfc9f7 → 5c0d490e0d, deploy:beide rc=0, 3 URL vérifiées (icône + badge), err24 0. APK/exe : PC du bureau.
