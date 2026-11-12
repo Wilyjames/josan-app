@@ -711,6 +711,10 @@
     ],
     "20261112431170": [
       "koerper:plan_woche_schreiben(p_tag text, p_woche jsonb, p_gelesen jsonb)"
+    ],
+    "20261112431140": [
+      "koerper:dok_ablauf_ma_soll(p_heute date)",
+      "koerper:planbar_medizinisch(p_fragen jsonb)"
     ]
   },
   "jamais": {

@@ -3,8 +3,8 @@
 M2.t-serveur, 12.11.2026. **Aucune bascule ici.** Aucun comportement d'écran ne change, donc pas d'interrupteur propre.
 
 ## Ce qu'il y a
-- `docs/schalter/ETAT-CIBLE.json` : une entrée par garde serveur (88 sur la 33a ; 106 au train 34 : +18 gardes `read_from` à leur état AUS, avec `valeur_ein`, la valeur exacte qui les allume) avec `quelle`, `cle`, la valeur VOULUE en `prod` et sur le `staging`, la `fiche` qui la cite (première fiche trouvée, `null` si aucune) et la `migration` qui la lit en premier.
-  Sources couvertes : portes `app_state_c15_schalter` (11), `read_from[...]` lus par une migration (58 sur la 33a, 76 au train 34), `schreib_zeile.<d>` (6), `lies_zeile.<d>` (1), `kv_spiegel.<d>` (5), colonnes de `app_state_ma_schalter` / `app_state_matrix_schalter`.
+- `docs/schalter/ETAT-CIBLE.json` : une entrée par garde serveur (88 sur la 33a ; 106 au train 34 : +18 gardes `read_from` à leur état AUS, avec `valeur_ein`, la valeur exacte qui les allume ; 107 avec p046 : +1 garde `read_from` `verwaltung:pruefung_nach_aenderung`, lue par 20261112431140) avec `quelle`, `cle`, la valeur VOULUE en `prod` et sur le `staging`, la `fiche` qui la cite (première fiche trouvée, `null` si aucune) et la `migration` qui la lit en premier.
+  Sources couvertes : portes `app_state_c15_schalter` (11), `read_from[...]` lus par une migration (58 sur la 33a, 76 au train 34, 77 avec p046), `schreib_zeile.<d>` (6), `lies_zeile.<d>` (1), `kv_spiegel.<d>` (5), colonnes de `app_state_ma_schalter` / `app_state_matrix_schalter`.
   Valeur absente de `read_from` ou `kv_spiegel` = `null` = AUS.
 - `docs/schalter/sonde-etat-cible.sql` : UN select, en LECTURE SEULE. Il rend `ist` (jsonb).
 - `docs/schalter/sonde-etat-cible.mjs` : compare `ist` au fichier. Aucun réseau, aucun secret. Code 0 = aucun écart, 1 = écart(s).
