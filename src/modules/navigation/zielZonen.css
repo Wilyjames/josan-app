@@ -3,10 +3,13 @@
    tête (outils .mbt, cloche, tutorial) et la navigation de semaine (‹ KW ›).
    Au téléphone la maison les met déjà à 44 px. Au bureau et sur tablette
    (≥ 768 / ≥ 1180) elles faisaient 32 à 40 px.
-   MÉTHODE : la taille VISIBLE ne bouge pas. Un ::after transparent, centré, de
-   max(100 % + 4 px, --tap) étend la zone de touche (même geste que team-b1 /
-   ma-app ; « + 4 px » parce que 100 % d'un ::after est la boîte SANS bordure :
-   sans eux, les coins d'un bouton bordé ratent d'un pixel).
+   MÉTHODE : la taille VISIBLE ne bouge pas. Un ::after transparent étend la
+   zone de touche à --tap (même geste que team-b1 / ma-app), posé par inset :
+   min(0, (100 % − 44 px) / 2) de chaque côté. Il ne grandit QUE si la cible
+   fait moins de 44 px : une cible déjà à 44 px, collée à sa voisine (menu une
+   fois le lot :has de M3 fondu, 0 px d'écart), n'empiète pas d'un pixel.
+   Sur les côtés, 1 px de plus couvre la bordure (100 % d'un ::after est la
+   boîte sans bordure).
    Choix : sur toutes les largeurs, sans borne (pointer:coarse). Un iPad de
    1180 ou 1366 px est tactile, la zone est invisible, et une souris qui clique
    2 px à côté du bord ne déclenche rien d'autre. Les entrées de menu ont
@@ -19,8 +22,9 @@
 .mbt[data-anker="dispoteam.kopf"]::after,.mainbar-tools>.mbt::after,.side .side-grp-items>button::after,
 .wp>button::after,.wp>.jw>.jw-knopf::after,
 .nbell[data-anker="schale-glocke-knopf"]::after,.tut-anstoss[data-anker="tutorial.anstoss"]::after{
-  content:"";position:absolute;left:50%;top:50%;
-  width:max(calc(100% + 4px),var(--tap,44px));height:max(calc(100% + 4px),var(--tap,44px));transform:translate(-50%,-50%)}
+  content:"";position:absolute;
+  left:min(-1px,calc((100% - var(--tap,44px)) / 2));right:min(-1px,calc((100% - var(--tap,44px)) / 2));
+  top:min(0px,calc((100% - var(--tap,44px)) / 2));bottom:min(0px,calc((100% - var(--tap,44px)) / 2))}
 /* le sélecteur de police du pied (.jw) rognait sa zone (menueZentralen.js:32,
    overflow:hidden pour arrondir le bouton) : le bouton prend lui-même l'arrondi,
    la boîte ne rogne plus. */
