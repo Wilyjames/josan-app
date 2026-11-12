@@ -173,3 +173,23 @@ Capture `offline-ln-keine-verbindung.png`.
 ## POINT D'ARRÊT (00:35Z)
 Ouvert chez d'autres : BA01-LIB-1 (A.chef-lib, Verlauf hors ligne → faux 403) ; LN hors ligne (A, App.jsx). Wagon express zeit-offline chez A.
 Reste : gestes en 820 et 1440.
+
+## 15. Gestes en 820 et 1440 (en ligne, même monde de banc, 00:40Z)
+| Geste | 820 | 1440 | Preuve |
+|---|---|---|---|
+| Confirmer le planning (KW 47) | MARCHE | MARCHE | « Alle offenen Schichten bestätigt ✓ », conf2 201 + conf 200 en part |
+| Pointer (Ist-Zeit) | MARCHE | MARCHE | « Ist-Zeit gespeichert — Einsatzleitung prüft », zeitbefunde en part 200 |
+| Kann nicht | MARCHE | MARCHE | « Absage gemeldet — die Einsatzleitung plant um » |
+| Problem melden | MARCHE | MARCHE | « Problem gemeldet — Einsatzleitung & Cockpit sind informiert » |
+| Krank | MARCHE | MARCHE | « Krankmeldung gesendet — gute Besserung! » |
+| Urlaub | MARCHE | MARCHE | « Antrag gesendet », eigen_schreiben_eintrag state:antraege 200 (1440 rejoué au bouton exact, g11 urlaubExakt : le marcheur g3 ne cliquait pas) |
+| LN hochladen | MARCHE | MARCHE | « LN: hochgeladen ✓ », tient au rechargement |
+| Chat Teamleiter | MARCHE | MARCHE | message envoyé (chat:konv 201) |
+| Passwort | MARCHE | MARCHE | « Passwort geändert » |
+Remarque mineure (390 aussi, sans effet pour le Mitarbeiter) : à l'ouverture d'un fil encore vide, `rpc/team_reaktionen_lesen` → 403 (le serveur
+refuse un fil qui n'existe pas encore, migration 20261108260700 l.154-156) ; `chat/useReaktionen.js` l'avale en silence ; une ligne rouge en console.
+Piste (hors de mes modules) : ne pas lire les réactions d'un fil sans message (`stand === 0`). Scénario `docs/BA01-MA-1111/outils/g11.mjs` chat403.
+
+## POINT D'ARRÊT (00:45Z)
+Tous les gestes en ligne MARCHE en 390/820/1440. Hors ligne : Krank et Confirmer PARTIEL (BA01-LIB-1, A.chef-lib), LN PARTIEL (BA01-APP-2, A),
+Pointer MARCHE avec le wagon express m1/ba-01-zeit-offline-1111 @b611892fbc (chez A). Rien d'autre d'ouvert dans mes modules.
