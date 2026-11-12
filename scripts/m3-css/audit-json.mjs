@@ -1,6 +1,6 @@
 // =============================================================================
 //  M3.chef-css · 12.11.2026 — AUDIT CSS COMPLET : JSONL de la sonde → docs/audit-css-1111/<profil>.json
-//  node scripts/m3-css/audit-json.mjs <profil> <sortie.json> <a.jsonl> [b.jsonl …]
+//  node scripts/m3-css/audit-json.mjs [--racine <worktree d'audit>] <profil> <sortie.json> <a.jsonl> [b.jsonl …]
 //  Une case = (écran, largeur, thème). CHAQUE case figure, même vide (statut "ok"), même en erreur
 //  (statut "erreur") : c'est la preuve de couverture. Le résumé donne cases passées / avec défaut / par critère.
 //  Critères : hscroll · texte-deborde · chevauchement · cible<44 · contraste · var-non-definie ·
@@ -10,7 +10,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
-const [profil, sortie, ...dateien] = process.argv.slice(2);
+// --racine <worktree d'audit> : la tête (base) et les sources (porteur, var définies) sont lues LÀ, pas dans le dossier
+// courant (constat M3.audit-gf : lancé depuis la branche de rapport, l'outil datait l'audit d'une tête non mesurée).
+const argv = process.argv.slice(2);
+const iR = argv.indexOf("--racine");
+const RACINE = iR >= 0 ? argv.splice(iR, 2)[1] : process.cwd();
+const [profil, sortie, ...dateien] = argv;
 if (!profil || !sortie || !dateien.length) { console.error("usage : audit-json.mjs <profil> <sortie.json> <a.jsonl>…"); process.exit(2); }
 const zeilen = dateien.flatMap((f) => fs.readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l))).filter((z) => z.profil === profil);
 
@@ -22,7 +27,7 @@ const porteur = (s) => {
   for (const k of [anker, ...klassen].filter(Boolean)) {
     if (!cache.has(k)) {
       let r = "";
-      try { r = execFileSync("git", ["grep", "-l", "-F", k, "--", "src", ":!src/**/__tests__/**", ":!**/*.test.js"], { encoding: "utf8" }).split("\n").filter(Boolean).slice(0, 2).join(", "); } catch { r = ""; }
+      try { r = execFileSync("git", ["grep", "-l", "-F", k, "--", "src", ":!src/**/__tests__/**", ":!**/*.test.js"], { encoding: "utf8", cwd: RACINE }).split("\n").filter(Boolean).slice(0, 2).join(", "); } catch { r = ""; }
       cache.set(k, r);
     }
     if (cache.get(k)) return cache.get(k);
@@ -36,7 +41,7 @@ const definiert = (v) => {
   if (!vcache.has(v)) {
     const e = v.replace(/[-]/g, "\\-");
     let ok = true;
-    try { execFileSync("git", ["grep", "-q", "-E", `${e}\\s*:|["'\`]${e}["'\`]`, "--", "src", "index.html", ":!src/**/__tests__/**", ":!**/*.test.js", ":!**/*.test.jsx"], { stdio: "ignore" }); } catch { ok = false; }
+    try { execFileSync("git", ["grep", "-q", "-E", `${e}\\s*:|["'\`]${e}["'\`]`, "--", "src", "index.html", ":!src/**/__tests__/**", ":!**/*.test.js", ":!**/*.test.jsx"], { stdio: "ignore", cwd: RACINE }); } catch { ok = false; }
     vcache.set(v, ok);
   }
   return vcache.get(v);
@@ -84,7 +89,9 @@ for (const e of ecrans) for (const b of largeurs) for (const t of themes) {
 }
 const total = ecrans.length * largeurs.length * themes.length;
 let base = "";
-try { base = execFileSync("git", ["rev-parse", "--short=10", "HEAD"], { encoding: "utf8" }).trim(); } catch { /* hors dépôt */ }
+try { base = execFileSync("git", ["rev-parse", "--short=10", "HEAD"], { encoding: "utf8", cwd: RACINE }).trim(); } catch { /* hors dépôt */ }
+const patchApp = (() => { try { return execFileSync("git", ["diff", "--stat", "--", "src/legacy/App.jsx"], { encoding: "utf8", cwd: RACINE }).trim() ? " + PATCH-App.jsx (arbre)" : ""; } catch { return ""; } })();
+base += patchApp;
 const resume = { cases: total, passees, avecDefaut, sansDefaut: passees - avecDefaut, erreurs, manquantes, couverture: total ? `${passees}/${total}` : "0/0", parCritere };
 fs.mkdirSync(path.dirname(sortie), { recursive: true });
 fs.writeFileSync(sortie, JSON.stringify({ profil, base, genere: new Date().toISOString(), matrice: { ecrans, largeurs, themes, tactileJusqua: 1180 }, resume, cases: liste }, null, 1) + "\n");
