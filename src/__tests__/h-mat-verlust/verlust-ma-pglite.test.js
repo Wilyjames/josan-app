@@ -113,6 +113,26 @@ describe("H-MAT volet MA ② · EIN : le MA déclare lui-même une perte", () =>
   }, 300000);
 });
 
+describe("H-MAT volet MA ④ · les trois cas de clés, côté serveur (la règle MA ne lit que material.ma_verlust_melden)", () => {
+  const essai = async (karte) => {
+    for (const k of ["material:verlust_nachtraeglich", "material.ma_verlust_melden"]) await W.schalter(k, karte[k] == null ? null : karte[k]);
+    await W.setzen(START());
+    return W.breit(mit());
+  };
+  it("seule material:verlust_nachtraeglich = an : la déclaration du MA est refusée", async () => {
+    const x = await essai({ "material:verlust_nachtraeglich": "an" });
+    expect(x.error && x.error.code).toBe("42501");
+  }, 300000);
+  it("seule material.ma_verlust_melden = ein : le serveur l'accepte — d'où l'ORDRE D'ALLUMAGE (H-MAT d'abord) de la fiche", async () => {
+    const x = await essai({ "material.ma_verlust_melden": "ein" });
+    expect(x.error, JSON.stringify(x.error)).toBeNull();
+  }, 300000);
+  it("les deux : acceptée", async () => {
+    const x = await essai({ "material:verlust_nachtraeglich": "an", "material.ma_verlust_melden": "ein" });
+    expect(x.error, JSON.stringify(x.error)).toBeNull();
+  }, 300000);
+});
+
 describe("H-MAT volet MA ③ · rejouable, ROLLBACK", () => {
   it("418530 rejouée : règle identique ; AUS refuse de nouveau", async () => {
     const lire = async () => (await W.admin("select regel::text r from public.app_state_ma_schreibregel where muster = 'state:material'"))[0].r;

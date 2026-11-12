@@ -10,7 +10,7 @@
 
 La forme « schalter » du serveur ne lit que la valeur `ein`, et on ne réécrit pas une migration posée. La partie MA a donc sa propre clé, sur le modèle d'A7 (`material.ma_nicht_erhalten`).
 - Le bouton du MA n'apparaît que si **les deux** clés sont allumées.
-- Si l'une est éteinte, c'est l'écran MA d'aujourd'hui, identique à l'octet près (banc ①).
+- Si une seule est allumée, quelle qu'elle soit, le MA ne voit rien : c'est l'écran d'aujourd'hui, identique à l'octet près (bancs ① et ④).
 
 ## Ce qu'il fait
 - **AUS** (défaut) : aucun bouton chez le MA. La règle serveur juge `verlustMeldungenMa` comme avant (`gleich`) et refuse toute écriture du MA (42501).
@@ -32,6 +32,20 @@ La forme « schalter » du serveur ne lit que la valeur `ein`, et on ne réécri
 update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"material.ma_verlust_melden":"ein"}'::jsonb where key = 'read_from';
 update public.app_config set value = value - 'material.ma_verlust_melden' where key = 'read_from';
 ```
+
+## Ordre d'allumage (décision M1, 12.11.2026)
+**Allumer : d'abord H-MAT, puis la clé MA.**
+1. `material:verlust_nachtraeglich` = `an` : le bureau voit sa feuille de perte, et la liste « Verlustmeldungen (MA) » quand il y en a.
+2. Ensuite seulement, `material.ma_verlust_melden` = `ein` : le MA voit son bouton.
+
+**Éteindre : dans l'ordre inverse.**
+1. D'abord, retirer `material.ma_verlust_melden` : le MA ne voit plus rien et le serveur refuse ses nouvelles déclarations.
+2. Ensuite, retirer `material:verlust_nachtraeglich`.
+
+Pourquoi cet ordre :
+- La règle serveur du MA ne lit QUE `material.ma_verlust_melden`.
+- Si cette clé est allumée seule, le serveur accepterait une déclaration que le bureau ne peut pas encore voir ; le banc PGlite ④ le prouve.
+- Avec cet ordre, ce cas ne se produit jamais.
 
 ## Risque accepté (comme A7)
 `eigen` se juge par le NOM : un homonyme pourrait déclarer au nom de l'autre. Le bureau voit le nom avant de trancher, et rien ne bouge sans lui.

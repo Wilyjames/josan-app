@@ -33,7 +33,26 @@ En staging, avec un profil Material :
 - `src/__tests__/h-mat-verlust/verlust-nachtraeglich-pglite.test.js` (porte serveur)
 
 ## Volet MA (12.11.2026)
-Le MA peut aussi déclarer une perte depuis son app ; le bureau la traite ici (« Verlustmeldungen (MA) »).
-- Il faut AUSSI la clé `material.ma_verlust_melden` = `ein`.
-- Fiche : `docs/schalter/material-ma-verlust-melden.md`.
-- Clé éteinte : rien ne change ici.
+Le MA peut aussi déclarer une perte depuis son app, et le bureau la traite ici (« Verlustmeldungen (MA) »).
+
+**La déclaration du MA demande les DEUX clés :**
+- `material:verlust_nachtraeglich` = `an` ;
+- ET `material.ma_verlust_melden` = `ein`.
+
+**Si une seule est allumée, le MA ne voit rien** : aucun bouton, et son écran est celui d'aujourd'hui à l'octet. Les bancs `verlust-ma.test.jsx` ① et ④ couvrent chaque cas : une seule clé, l'autre seule, les deux.
+
+Fiche détaillée : `docs/schalter/material-ma-verlust-melden.md`.
+
+## Ordre d'allumage (décision M1, 12.11.2026)
+**Allumer : d'abord H-MAT, puis la clé MA.**
+1. `material:verlust_nachtraeglich` = `an` : le bureau voit sa feuille de perte, et la liste « Verlustmeldungen (MA) » quand il y en a.
+2. Ensuite seulement, `material.ma_verlust_melden` = `ein` : le MA voit son bouton.
+
+**Éteindre : dans l'ordre inverse.**
+1. D'abord, retirer `material.ma_verlust_melden` : le MA ne voit plus rien et le serveur refuse ses nouvelles déclarations.
+2. Ensuite, retirer `material:verlust_nachtraeglich`.
+
+Pourquoi cet ordre :
+- La règle serveur du MA ne lit QUE `material.ma_verlust_melden`.
+- Si cette clé est allumée seule, le serveur accepterait une déclaration que le bureau ne peut pas encore voir ; le banc PGlite ④ le prouve.
+- Avec cet ordre, ce cas ne se produit jamais.

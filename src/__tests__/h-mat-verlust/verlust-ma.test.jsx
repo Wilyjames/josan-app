@@ -129,3 +129,27 @@ describe("H-MAT volet MA ③ · le bureau traite", () => {
     expect(await bestandVon(art.id)).toBe(10);
   });
 });
+
+describe("H-MAT volet MA ④ · les trois cas de clés (décision M1 : les DEUX clés, sinon le MA ne voit rien)", () => {
+  const peint = () => renderToStaticMarkup(createElement(VerlustMaMelden, { maName: MA }));
+  it("seule material:verlust_nachtraeglich = an : le MA ne voit rien", () => {
+    _readFromFuerBank({ [VERLUST_SCHALTER]: "an" });
+    expect(verlustMaAn()).toBe(false);
+    expect(peint()).toBe("");
+  });
+  it("seule material.ma_verlust_melden = ein : le MA ne voit rien", () => {
+    _readFromFuerBank({ [VERLUST_MA_SCHALTER]: "ein" });
+    expect(verlustMaAn()).toBe(false);
+    expect(peint()).toBe("");
+  });
+  it("les deux (an ET ein) : le bouton du MA", () => {
+    _readFromFuerBank({ [VERLUST_SCHALTER]: "an", [VERLUST_MA_SCHALTER]: "ein" });
+    expect(verlustMaAn()).toBe(true);
+    expect(peint()).toContain('data-anker="ma-material-verlust-melden"');
+  });
+  it("valeurs voisines (« ein » pour H-MAT, « an » pour la clé MA) : AUS", () => {
+    _readFromFuerBank({ [VERLUST_SCHALTER]: "ein", [VERLUST_MA_SCHALTER]: "an" });
+    expect(verlustMaAn()).toBe(false);
+    expect(peint()).toBe("");
+  });
+});
