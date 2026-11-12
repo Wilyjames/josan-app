@@ -58,13 +58,17 @@ const tasten = (page, ziele) => page.evaluate((ziele) => {
   return { n, fehl };
 }, ziele);
 
-const einschalten = (page) => page.evaluate(async () => {
+// Le code part en CHAÎNE : écrit comme fonction, vitest réécrivait son import()
+// en __vite_ssr_dynamic_import__, nom que le navigateur ne connaît pas
+// (RENDU chef-preuves …pgwa, 10:56Z). Une chaîne n'est pas transformée.
+const EINSCHALTEN = `(async () => {
   const s = await import("/src/modules/smart/schalter.js");
   s.setSmartSchalterLeser(() => ({ "smart.ziele_44": "ein" }));
   const z = await import("/src/modules/smart/zieleStil.js");
   z.zieleStilEinsetzen();
   return !!document.getElementById(z.SMART_ZIELE_STIL_ID);
-});
+})()`;
+const einschalten = (page) => page.evaluate(EINSCHALTEN);
 
 const FAELLE = [
   ["dispo", "lage", 820, ['[data-anker="start.heute.plan"]']],
