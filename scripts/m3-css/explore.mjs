@@ -1,8 +1,8 @@
-import { createServer } from "vite";
+import { pruefe, abriter } from "./abri.mjs"; import { createServer } from "vite";
 import { chromium } from "playwright";
 const server = await createServer({ configFile: "vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
-await server.listen(); const basis = "http://127.0.0.1:" + server.httpServer.address().port;
-const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await server.listen(); pruefe(server); const basis = "http://127.0.0.1:" + server.httpServer.address().port;
+const b = await chromium.launch(); const ctx0 = await b.newContext({ viewport: { width: 1440, height: 900 } }); await abriter(ctx0); const p = await ctx0.newPage();
 await p.route("**/*", r => { const u = new URL(r.request().url()); return (u.hostname === "127.0.0.1" || u.protocol === "data:") ? r.continue() : r.abort(); });
 const t0 = Date.now();
 await p.goto(basis + "/?dev=dispo&welt=komm");

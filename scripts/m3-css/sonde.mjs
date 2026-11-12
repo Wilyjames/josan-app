@@ -15,6 +15,7 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { messen } from "./messen.js";
+import { pruefe, abriter } from "./abri.mjs";
 
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
 const liste = (k, d) => (arg(k, d) || "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -39,22 +40,10 @@ fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const schreib = fs.createWriteStream(OUT, { flags: "a" });
 const fremd = [];
 
-// 12.11 (DEMANDE M3 …1k45, alerte A : HeadlessChrome sur le realtime de PROD) : la machine porte les VRAIES clés dans son
-// environnement, et src/supabase.js lit VITE_SUPABASE_URL_PRODUKTION, puis VITE_SUPABASE_URL, puis une adresse de prod cuite.
-// On force donc TOUTES les adresses à 127.0.0.1:9 (port fermé) et des clés bidon AVANT que vite ne lise l'environnement,
-// on retire le jeton d'accès, et on vérifie ce que vite a lu. Jamais de dist/ servi : la sonde ne sert que les sources.
-const BIDON = "http://127.0.0.1:9";
-for (const k of ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_URL"]) process.env[k] = BIDON;
-for (const k of ["VITE_SUPABASE_KEY_PRODUKTION", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_KEY", "VITE_SUPABASE_ANON_KEY"]) process.env[k] = "bidon";
-delete process.env.SUPABASE_ACCESS_TOKEN;
+// 12.11 (DEMANDE M3 …1k45) : clés bidon, contrôle et coupure réseau dans l'abri commun (scripts/m3-css/abri.mjs).
 const server = await createServer({ configFile: "vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
 await server.listen();
-{
-  const e = server.config.env || {};
-  const faux = Object.entries(e).filter(([k, v]) => /SUPABASE_URL/.test(k) && v !== BIDON);
-  if (faux.length) { console.error("ARRÊT : vite a lu une vraie adresse Supabase (" + faux.map(([k]) => k).join(", ") + ")"); process.exit(3); }
-  console.log("clés bidon vérifiées (" + Object.keys(e).filter((k) => /SUPABASE/.test(k)).length + " variables Supabase à 127.0.0.1:9 / bidon)");
-}
+pruefe(server);
 const basis = "http://127.0.0.1:" + server.httpServer.address().port;
 const browser = await chromium.launch();
 
@@ -68,12 +57,9 @@ async function oeffnen(profil, theme, touch) {
     window.__cls = 0;
     try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* pas de layout-shift */ }
   }, theme === "dunkel");
-  // 12.11 (alerte A 06:04Z, websocket realtime PROD ouvert par un HeadlessChrome) : page.route ne voit PAS les WebSocket.
-  // On les coupe ici, hors 127.0.0.1, avant toute page ; chaque tentative est comptée avec les requêtes étrangères.
-  await ctx.routeWebSocket(/.*/, (ws) => { let h = ""; try { h = new URL(ws.url()).hostname; } catch { /* url illisible */ } if (h === "127.0.0.1" || h === "localhost") ws.connectToServer(); else { fremd.push("ws:" + ws.url()); ws.close(); } });
+  await abriter(ctx, fremd);   // HTTP + WebSocket coupés hors 127.0.0.1 (abri commun)
   const page = await ctx.newPage();
   page.setDefaultTimeout(30000);
-  await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + p.url);
   if (p.wahl) {
     await page.getByText(p.wahl, { exact: true }).first().click({ timeout: 120000 });
