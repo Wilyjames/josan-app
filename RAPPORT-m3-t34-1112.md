@@ -22,3 +22,9 @@ Fenêtre M3.t34-45. Base : prod origin/coord/train-ecrans-5 @bcf6e6d236 (33a). G
 - Tête : voir `git log -1 origin/m3/t34-1112`. Reprendre par : lire la réponse de A à la FAUTE T34 ; si appliquée,
   merger le train (jamais rebase), rejouer `npx vitest run src/modules/cockpitMetier`, puis RENDU WAGON à A.
 - Bancs : t34-chiffres-gleich-quellen 9/9 vert. eslint du module : 0.
+
+## État 08:07Z
+- RENDU WAGON à A : 20261112T080653Z-M3_t34-45-A-6k2s ; RENDU final à M3 : 20261112T080655Z-M3_t34-45-M3-hyvy.
+- FAUTES App.jsx chez A.chef-uniques : T34 20261112T080638Z-M3_t34-45-A_chef-uniques-aan4, T45 20261112T080650Z-M3_t34-45-A_chef-uniques-onwd.
+- Lecteurs App.jsx avec le patch T34 : 855/856 (seul P067-5, rouge aussi sur la base). Build 0.
+- PROCHAINE ÉTAPE : attendre le VERDICT de A, puis merger le train (jamais rebase) et poser le banc de branchement.
