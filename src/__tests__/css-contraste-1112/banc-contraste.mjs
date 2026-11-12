@@ -75,10 +75,20 @@ const SONDE_LIGHT_DARK = () => {
 
 function messen([sel, seuil, art]) {
   const out = { noeuds: 0, pire: null, cas: [] };
-  const peint = (e) => { if (!e.getClientRects().length) return false; const s = getComputedStyle(e); return s.visibility !== "hidden" && s.display !== "none" && +s.opacity !== 0; };
+  // 12.11 (reprise M2.smart-f3, famille 12) : un texte CACHÉ visuellement — motif « sr-only »,
+  // clip-path:inset(50%), clip:rect(0 0 0 0), ou une boîte de 1 px au plus — n'est pas peint :
+  // le compter faisait un faux positif (sous-titre de bandeau masqué, refonte/szene.js:116, ln.js:296).
+  const cache = (e) => { const s = getComputedStyle(e); const r = e.getBoundingClientRect();
+    return /inset\(50%\)/.test(s.clipPath) || /rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)/.test(s.clip) || (r.width <= 1 && r.height <= 1); };
+  const peint = (e) => { if (!e.getClientRects().length) return false; const s = getComputedStyle(e); return s.visibility !== "hidden" && s.display !== "none" && +s.opacity !== 0 && !cache(e); };
   const rgb = (v) => { const m = String(v).match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]] : null; };
   const lum = (c) => { const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
-  const fond = (e) => { for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c && c[3] > 0.95) return c; } return [255, 255, 255, 1]; };
+  // 12.11 (famille 12) : un fond en DÉGRADÉ (background-image, p. ex. --navy) a une couleur de fond
+  // transparente ; on remontait alors au papier, et le ratio était faux. On rend ses COULEURS D'ARRÊT :
+  // le ratio retenu est le PIRE d'entre elles (on ne flatte pas un dégradé).
+  const arrets = (img) => (String(img).match(/rgba?\([^)]*\)/g) || []).map(rgb).filter((c) => c && c[3] > 0.95);
+  const fonds = (e) => { for (let n = e; n; n = n.parentElement) { const s = getComputedStyle(n); const c = rgb(s.backgroundColor); if (c && c[3] > 0.95) return [c];
+    if (/gradient/.test(s.backgroundImage)) { const a = arrets(s.backgroundImage); if (a.length) return a; } } return [[255, 255, 255, 1]]; };
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
   const dit = (c) => `rgb(${c.slice(0, 3).map(Math.round).join(",")})`;
   // Un émoji est un glyphe EN COULEUR : `color` ne le peint pas. Mesurer son
@@ -94,8 +104,9 @@ function messen([sel, seuil, art]) {
     if (art !== "fond" && !t) continue;
     out.noeuds++;
     const av = art === "fond" ? rgb(getComputedStyle(e).backgroundColor) : rgb(getComputedStyle(e).color);
-    const ar = fond(art === "fond" ? (e.parentElement || e) : e);
-    if (!av || av[3] < 0.05) { out.cas.push({ t: t.slice(0, 20), encre: "transparent", fond: dit(ar), ratio: null, emoji: false }); continue; }
+    const fs = fonds(art === "fond" ? (e.parentElement || e) : e);
+    if (!av || av[3] < 0.05) { out.cas.push({ t: t.slice(0, 20), encre: "transparent", fond: dit(fs[0]), ratio: null, emoji: false }); continue; }
+    const ar = fs.reduce((pire, c) => (ratio(av, c) < ratio(av, pire) ? c : pire), fs[0]);
     const r = ratio(av, ar);
     const cas = { t: t.slice(0, 20), encre: dit(av), fond: dit(ar), ratio: +r.toFixed(2), emoji: art === "fond" ? false : emoji(t) };
     out.cas.push(cas);
