@@ -93,6 +93,15 @@
    "migration": "20261111424300_m2_droits_einfuegen_nur_lesbar.sql"
   },
   {
+   "quelle": "c15",
+   "cle": "e23",
+   "prod": false,
+   "staging": false,
+   "valeur_ein": true,
+   "fiche": "docs/schalter/bestaetigung-umbenennen-warueck-verwaltung.md",
+   "migration": "20261112418520_ba09_umbenennen_warueck_verwaltung.sql"
+  },
+  {
    "quelle": "schreib_zeile",
    "cle": "akten",
    "prod": null,
