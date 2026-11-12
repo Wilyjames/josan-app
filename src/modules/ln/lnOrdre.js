@@ -42,6 +42,25 @@ export function lnOrdreKopfAn() {
   try { return schalterAn(LN_ORDRE_KOPF_SCHALTER) === true; } catch { return false; }
 }
 
+// ------------------------------------------------------------
+//  WAGON W3 — « ZU TUN » SANS RUPTURE. `read_from["ln:ordre_zutun"] = "an"`,
+//  AUS par défaut. À AN : chaque ligne de la lecture « Eingang » du
+//  LN-Postfach porte « Prüfen », qui ouvre la ligne complète du dossier (ses
+//  gestes habituels : Annehmen, Korrektur anfordern…) au-dessus de la liste,
+//  avec l'aperçu. Avant : la lecture Eingang n'avait aucun bouton (ET:68), il
+//  fallait revenir sur « Zu tun » et chercher le dossier (6-7 clics). La
+//  décision reste dans le Postfach, sous les mêmes droits (postfachRechte).
+//  Runbook : docs/schalter/ln-ordre-zutun.md.
+// ------------------------------------------------------------
+export const LN_ORDRE_ZUTUN_SCHALTER = "ln:ordre_zutun";
+let ZUTUN_ERZWUNGEN;
+/** Banc seulement : true/false force, null rend la main à la carte read_from. */
+export function lnOrdreZutunSetzen(an) { ZUTUN_ERZWUNGEN = an == null ? undefined : !!an; }
+export function lnOrdreZutunAn() {
+  if (ZUTUN_ERZWUNGEN !== undefined) return ZUTUN_ERZWUNGEN;
+  try { return schalterAn(LN_ORDRE_ZUTUN_SCHALTER) === true; } catch { return false; }
+}
+
 /** Les quatre groupes. Même forme que LN_BEREICHE (LnBereiche.jsx les lit tels quels). */
 export const LN_ORDRE_GRUPPEN = Object.freeze([
   { id: "zutun", icon: "inbox", ic: "📥", titel: "Zu tun",
