@@ -71,7 +71,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { spawn } from "node:child_process";
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const PORT = Number(arg("port", 5195));

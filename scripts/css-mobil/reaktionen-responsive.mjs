@@ -7,8 +7,9 @@
 //  rmqa : sous une modale (.modal-bg posée par la sonde), au-dessus du FAB Team (.chat-fab).
 //  Usage : node scripts/css-mobil/reaktionen-responsive.mjs [url] [sortie.json] [images]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync, mkdirSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const BASIS = process.argv[2] || "http://localhost:5200", AUS = process.argv[3] || "rk-responsive.json", BILDER = process.argv[4] || null;
 const GROESSEN = [[320, 640], [375, 812], [414, 896], [768, 1024], [1024, 768], [1440, 900], [568, 320], [844, 390]];
 if (BILDER) mkdirSync(BILDER, { recursive: true });

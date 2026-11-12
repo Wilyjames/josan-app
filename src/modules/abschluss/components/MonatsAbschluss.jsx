@@ -21,6 +21,7 @@ import { C } from "../../../styles.js"; import { leseZustand } from "../../../li
 // bestaetigung-kacheln A1-2, § E point 2). Il l'importe maintenant.
 import { frage } from "../../../lib/frage.js"; import { logEreignis } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher } from "../../lohn/lohnAusgleich.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
 import { rechteDienst } from "../../../lib/dienste.js";
+import "./monatZiele.css";   // M3.css-cibles-app (12.11.2026, wagon W7) : flèches ‹ › du mois ≥ 44 px en tactile
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz, nurEinmal, feldFuerMonat, verlaufWarnung, nachRefus } from "../dialogTexte.js";   // 17-M1/M2/M3
 import { abschlussRepository, archivMeldung, ABSCHLUSS_KEY } from "../repository.js";
 import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText, stundenText,

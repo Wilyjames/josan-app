@@ -2,7 +2,7 @@
 // Compte démo : dorian-hellmann (coord/demo-schichten-dev). Contrôles par carte : le titre de la Baustelle
 // mesure ≥ 60 px ; aucun descendant ne sort de la carte (pastille entière dedans) ; pas de défilement
 // horizontal ; en bas de page, le dernier bouton n'est pas couvert par la barre du bas. Exit 1 au moindre défaut.
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 

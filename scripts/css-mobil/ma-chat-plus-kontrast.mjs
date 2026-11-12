@@ -7,8 +7,9 @@
 //  chez l'auteur (.bub.me, fond doré en clair) ; + « Sprachnachricht abgelaufen » et « Gelöscht ».
 //  Usage : node scripts/css-mobil/ma-chat-plus-kontrast.mjs <url> <markup.json> <sortie.json>
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { readFileSync, writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const BASIS = process.argv[2] || "http://localhost:5201"; const M = JSON.parse(readFileSync(process.argv[3], "utf8")); const AUS = process.argv[4] || "ma-chat-plus-kontrast.json";
 const SEL = [".ter-text small", ".ter-titel", ".ter-abgesagt", ".umf-hinweis", ".umf-zahl", ".umf-fuss", ".spr-dauer", ".cst-puce", ".spr-abgelaufen", ".bub-t > em"];
 const b = await chromium.launch(); const out = []; let rot = 0;

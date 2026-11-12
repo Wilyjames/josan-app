@@ -3,8 +3,9 @@
 // Sous 360 px la loupe se replie (decision B, 08.11) : le banc garde aussi la Suche du tiroir (presente, libre, >= 44 px).
 // Mesure d avant : « Lohnabrechnungen » 134 px dans 104 px, coupe net a « Lohnabrechnur ».
 // Usage : node scripts/css-mobil/bureau-titel-320.mjs <url-dev-local> <sortie.json>   — sortie 1 si un rouge.
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const [BASIS, AUS] = process.argv.slice(2);
 if (!/^http:\/\/(localhost|127\.0\.0\.1)/.test(BASIS || "")) { console.error("dev local seulement"); process.exit(2); }
 const b = await chromium.launch(); const out = []; let rot = 0;
