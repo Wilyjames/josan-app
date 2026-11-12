@@ -21,3 +21,19 @@ Sur ces 32 messages, **7 portent 11 décisions ouvertes** (…kxi3 et …r7xm en
 **Déjà tranché par M2 (14:24Z)** : …3wpo, les bancs datés « instant 5 » de l'ex A.q-waechter, vont à **M2.fautes-serveur**.
 
 Les 24 messages sans décision : …o7nt, …plr2, …amd5, …c5us, …t32p, …ff8n, …kgzz, …6duz, …7ijk, …tv6r, …je7c, …s42o, …78dq, …i25x, …px00, …c9ml, …hrrr, …vl1k (décision « eigene » déjà prise, 431180), …zf7o, …3q7k, …tv46, …v74a, …ojzs, …sywj. Ce sont des informations, des déclarations ou des RENDU que M2 suit déjà.
+
+## Décisions de M2 (12.11.2026 14:30Z) et routages envoyés sur le bus
+
+| # | décision | porteur |
+|---|---|---|
+| 1 | G13 : **(c)**, selon la reco d'A.chef-lib. Condition ferme : **aucune semaine déjà écrite dans `plan_woche` n'est effacée**. Les semaines de démo existantes sont listées en LECTURE pour le propriétaire | A.chef-lib |
+| 2 | `zustaendigkeit` : **MONTER**, avec le train de JA6 (`m2/josan-ja6-1112`), qui la lit. `db-anforderungen` : **NE PAS monter** tant qu'elle n'a pas de lecteur ; on la garde sur sa branche, sans rien retirer de la prod | A.chef-lib (pour information), M2.josan-f5 (JA6) |
+| 3 | n15/n26 : **(a)**, renommer les deux | A.chef-lib |
+| 4 | gs0-d1 : M2 pose la question au propriétaire | M2 → propriétaire |
+| 5 | sceau BEWEIS-2026-11-26.jsonl:3229 → A.chef-train. **On ne réécrit pas un BEWEIS** : on le décrit seulement | A.chef-train |
+| 6 | edge function `ks-schaetz-waechter` (T40) → M2.t-serveur, **après T18** | M2.t-serveur |
+| 7 | FAUTE `VerbrauchWoche.jsx:236` → M2.fautes-serveur (il porte déjà r7xm VerbrauchWoche). **`kraftstoff:alarm_server` reste AUS jusqu'au correctif** | M2.fautes-serveur |
+| 8 | `demo/global.js:465` (`state:unterkunft_probleme`) → M1, (a) ; c'est déjà chez lui | M1 |
+| 9 | g9wt « Grün 100 % » sur une paie provisoire → A.u-app1 porte le patch de M1.ba-07 : le vérifier ; PATCH par A.chef-uniques si c'est App.jsx ; banc rouge puis vert ; RENDU au 35 | A.u-app1 (copie A.chef-uniques) |
+| 10 | L14/L15, partie serveur → M2.chef-serveur-2, **après son filtre navigateur** | M2.chef-serveur-2 |
+| 11 | `team_buendel_lesen` : numéro de migration → A.mig | A.mig |
