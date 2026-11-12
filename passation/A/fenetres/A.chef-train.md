@@ -1,4 +1,4 @@
-# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 09:25Z
+# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 09:37Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres, je fais prouver les migrations par A.mig, je donne le GO à A (hash, liste de pose, rouges et porteurs). A seul pose et déploie.
@@ -38,7 +38,14 @@
     4. H-CSS-POSTFACH @bb1434959b + W9a @fee73911f7 (ordre d'A : DANS 34).
     Après chaque wagon CSS : assets ≤ 140, sinon STOP.
 - t35 : il reste p070-02 @0cf2420661 et p028/p057 @97b3612efe. Tout le reste est rendu.
-- zero : 3e passe @7a851a5346. Couverture hors navigateur 7114/7114, aucun rouge d'app. 2e vague NAVIGATEUR (165 bancs) sur @41e9dfc9f7, aux 3 conditions + lanceur-piège, arrêt au 1er appel sortant. Échéance 11:00Z.
+- zero : 3e passe @7a851a5346, puis rendu hors navigateur @70eed32b9d (7114/7114, aucun rouge d'app ; 1 rouge de banc : r1-nachzug ②).
+  - 2e vague NAVIGATEUR (165 bancs) sur @41e9dfc9f7. Les 4 tentatives de 09:25-09:32Z ont été arrêtées par les sondes de fond de Chromium (Google, ~59 lignes, toutes REFUSÉES). Zéro supabase, guetteur IP prod à zéro.
+  - Décision d'A à 09:31Z : option (b). On relance avec le mur, le lanceur-piège, les VITE_* et le jeton retirés, CHROME_PATH=/opt/pw-browsers/chromium.
+  - ARRÊT si une connexion non locale est ACCEPTÉE, ou sur toute tentative vers supabase, josan-cockpit.de, workers.dev ou staging.
+  - Le rendu donne les refus par hôte et la preuve que le guetteur est resté à zéro. Échéance 11:00Z.
+- t35 : mission 35 en cours sur a/train34-1112 @655f834667.
+  - hasinval OK : a/chef-uniques-hasinval-1111 @445adf7d46.
+  - Puis T38, conf2, T41 et u-app3-h.
 
 ## À FAIRE ensuite
 1. FIGER le 34, après vérification que la prod est ancêtre (merge-base --is-ancestor).
@@ -46,11 +53,18 @@
 3. Suite entière une fois sur la tête figée.
 4. GO à A : tête, 28 migrations en ordre avec md5, rouges préexistants nommés (sceaux-morts ② → T49 M1 ; P027-5 → A.u-app1).
 5. Train 35 (liste dans train33.md) :
-   - migrations : 429900/940/941/950/960 (O1-O5 de FILE-34), T14 431130 + 431170, T06 418450, T01 418460 + ohne-netz, T20 402120, b1 ⑥ 431160 ;
-   - wagons : SMART35, hasinval @4cb092d46b, wagon c @838c19044a, W8-navfaden, kennzahlen, w460, T38, perf-double (patch à poser) ;
+   - migrations : 429900/940/941/950/960, T14 431130 + 431170, T06 418450, T01 418460 + ohne-netz, T20 402120, b1 ⑥ 431160, conf2 418430 (m1/ba-02-conf2-double-1112 @45578705b4), T41 402150 (a/t41-1112), SMART 420100-420500 + 429930 ;
+   - wagons :
+     - SMART35 : m2/smart-union-1112 FINALE à venir ; NE PAS prendre @229e6bcf69 ni @58aefefe29 ;
+     - hasinval @445adf7d46 ;
+     - wagon c @838c19044a ;
+     - W8-navfaden, kennzahlen, w460, T38 ;
+     - u-app3-h @f5705af256 + g @797de48837 ;
+     - perf-double : BLOQUÉ, patch non posé ;
    - zéro rouge : r1-nachzug, ZEITBAENKE ×7, dokumente-je-tuer (A.chef-lib) ;
    - liste figée de l'enveloppe → 119 ;
-   - T50 (regex IDIOM).
+   - T50 (regex IDIOM) ;
+   - harnais navigateur : sondes de fond Chromium.
 
 ## J'ATTENDS
 - t34 : fin du montage.
@@ -64,6 +78,7 @@
 - Depuis l'enveloppe (wagon 1 du 34), un vite build sans VITE_SUPABASE_* est REFUSÉ : donner des adresses factices 127.0.0.1:9 au comptage d'assets.
 - Chemins réels : src/legacy/App.jsx, src/styles.js, src/lib/roles.js.
 - MAX_ASSETS 140 : compter avec 999 temporairement dans public/sw.js, puis git checkout public/sw.js.
+- T21 @ecc2f8daef (m02) : seulement si m02 est encore rouge après la fusion de a453 (doublon sinon).
 - Bus : pousser par git push origin HEAD:coord/bus-1111 après pull --rebase (course fréquente, réessayer).
 
 ## Règles
