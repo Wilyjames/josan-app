@@ -14823,7 +14823,7 @@ function LnDossierMontage({data,lnState,rechnreg,toast,drole,onKlassischOeffnen}
     // et la question est posée à Wilfrid (rapport E3, point 5 de « offen »).
     fristTage={null}
     darfSchreiben={darfSchreiben("ln",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
-    gelesen={gelesen}
+    gelesen={gelesen} monatPruefen={lnDossierRepository.monatSperre}
     // La pièce se charge par son `fileId` : `dateienVonRec` ne porte que
     // l'identifiant, et `pdfAnsehen` veut les octets. C'est l'hôte qui sait
     // ouvrir le magasin de fichiers.
