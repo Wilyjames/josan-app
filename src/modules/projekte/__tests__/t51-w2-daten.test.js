@@ -22,7 +22,7 @@ describe("① registre : statuts de l'app ramenés au tableur", () => {
 
 describe("② forme d'entrée de tracker.js", () => {
   it("Parameter W6 : 25 / 40 / 50 / 19 %, dates du Zeitraum ; budget J et NT manuel K ; Menge NT manuelle", () => {
-    expect(trackerParam(vierLose())).toEqual({ alarm: 0.25, warn: 0.4, ziel: 0.5, mwst: 0.19, beginn: "2026-01-01", ende: "2026-12-31" });
+    expect(trackerParam(vierLose())).toEqual({ alarm: 0.25, warn: 0.4, ziel: 0.5, mwst: 0.19, beginn: "2026-01-01", ende: "2026-12-31", toleranzEur: 1 });
     const l = trackerProjekt(vierLose()).lose[1];
     expect(l.tracker).toEqual({ budgetNetto: 130000, ntManuellEur: 2000 });
     expect(l.positionen.find((p) => p.nr === "03.02.0020").mengeNT).toBe(50);
@@ -33,6 +33,18 @@ describe("② forme d'entrée de tracker.js", () => {
     expect(a[0].rechnungBrutto).toBe(55692);
     expect(a[1].rechnungBrutto).toBe(52800);
     expect(trackerProjekt(p).lose[0].abrufe[0].rechnungBrutto).toBeNull();
+  });
+});
+
+describe("②bis E2 (ba-14) : facture validée, jour du calcul", () => {
+  it("validiert = Rechnungs-Nr. bestätigt et non abgelehnt dans state:rechnungzuordnung (casse ignorée)", () => {
+    const z = { a: { nr: "re-010-3", bestaetigt: true }, b: { nr: "RE-010-1", bestaetigt: true, abgelehnt: true }, c: { nr: "RE-010-2", bestaetigt: false } };
+    const a = trackerProjekt(vierLose(), { zuordnung: z }).lose[0].abrufe;
+    expect(a.map((x) => x.validiert)).toEqual([false, false, true, false, false]);
+  });
+  it("heute : un paiement daté après aujourd'hui ne compte pas (Los 013 payé les 20.11 et 30.11.2026)", () => {
+    expect(los(trackerStand(vierLose(), { nachtraege: register() }, { heute: "2026-11-12" }), "los_013").kpi.lnBezahlt).toBe(0);
+    expect(los(trackerStand(vierLose(), { nachtraege: register() }, { heute: "2026-12-31" }), "los_013").kpi.lnBezahlt).toBe(2);
   });
 });
 

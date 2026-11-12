@@ -17,7 +17,7 @@ import { sGet } from "../../../lib/storage.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
 import { projekteRepository } from "../repository.js";
 import { NACHTRAG_KEY } from "../logic.js"; import { trackerAn, schwelleText, vertragZusammenfuehren } from "../trackerEinstellungen.js"; import TrackerParameter from "./TrackerParameter.jsx"; import TrackerLv from "./TrackerLv.jsx";   // T51 W6
-import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./TrackerLos.jsx"; import { trackerStand } from "../trackerDaten.js";   // T51 W2b
+import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./TrackerLos.jsx"; import { trackerStand } from "../trackerDaten.js"; import { heuteIso } from "../../../lib/dates.js";   // T51 W2b (jour de Berlin)
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
 
@@ -161,7 +161,7 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
   } });
   const an = trackerAn(); const stand = useMemo(() => projektLvStand(projekt, { ...(q.data || { reg: [], zuordnung: {} }), trackerAn: an }), [projekt, q.data, an]);   // T51 W6 : AN → seuil des Parameter du Tracker
   const [reiter, setReiter] = useState(reiterStart);   // T51 W2b : onglets, AN seulement
-  const tStand = useMemo(() => (an && stand ? trackerStand(projekt, q.data || {}, { heute: new Date().toISOString().slice(0, 10) }) : null), [an, stand, projekt, q.data]);
+  const tStand = useMemo(() => { if (!an || !stand) return null; try { return trackerStand(projekt, q.data || {}, { heute: heuteIso() }); } catch (e) { return { fehler: String((e && e.message) || e) }; } }, [an, stand, projekt, q.data]);   // un calcul qui casse ne fait pas tomber l'écran : il le dit
   const melde = (t, art) => { if (toast) toast(t, art); };
   const speichern = async (patch) => {
     if (!projekt.id) return false;
@@ -209,8 +209,9 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
             ))}
           </div>
         )}
-        {an && tStand && reiter === "cockpit" && <TrackerCockpit projekt={projekt} stand={tStand} onLos={(id) => setReiter(`los:${id}`)} />}
-        {an && tStand && tStand.lose.map((t, i) => reiter === `los:${t.losId}` && <TrackerLos key={t.losId} los={(projekt.lose || []).find((l) => l.id === t.losId) || {}} t={t} rang={i} param={tStand.param} darf={darf} onSpeichern={speichern} />)}
+        {an && tStand && tStand.fehler && reiter.match(/^(cockpit|los:)/) && <div className="hint" role="alert" data-testid="trk-rechenfehler">{tt("Tracker-Berechnung nicht möglich")}: {tStand.fehler}</div>}
+        {an && tStand && !tStand.fehler && reiter === "cockpit" && <TrackerCockpit projekt={projekt} stand={tStand} onLos={(id) => setReiter(`los:${id}`)} />}
+        {an && tStand && !tStand.fehler && tStand.lose.map((t, i) => reiter === `los:${t.losId}` && <TrackerLos key={t.losId} los={(projekt.lose || []).find((l) => l.id === t.losId) || {}} t={t} rang={i} param={tStand.param} darf={darf} onSpeichern={speichern} />)}
         {stand && (!an || reiter === "lose") && stand.lose.map((s) => (
           <LosBlock key={s.id} s={s} los={(projekt.lose || []).find((l) => l.id === s.id) || {}} darf={darf} darfNachtrag={darfNachtrag}
             onLos={losAendern(s.id)} onNachtrag={nachtrag} an={an} />
