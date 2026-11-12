@@ -121,7 +121,7 @@ const uid = () =>
 // `verbrauch` : `artikelStand` compte tout type hors `MAT_ABGANG` comme une
 // SORTIE. Or rien n'est sorti — c'est précisément le fait signalé. L'y poser
 // gonflerait « draußen » d'un matériel que personne n'a reçu.
-const LEER = { inventar: [], bewegungen: [], rueckgaben: [], verbrauch: [], nichtErhalten: [], verlusteNachtraeglich: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [], geloeschteStammdaten: [] };
+const LEER = { inventar: [], bewegungen: [], rueckgaben: [], verbrauch: [], nichtErhalten: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [], geloeschteStammdaten: [] };
 const norm = (s) => mitStammdaten({ ...LEER, ...(s || {}),   // R33 : der Stammdaten-Katalog wird abgeleitet, nie beim Lesen geschrieben (uebersicht)
   // 01.10.2026 · décision 38 — `verbrauchSaldo` est une LECTURE attachée par
   // `uebersicht`, jamais une donnée : retiré ici s'il a été écrit par mégarde.
