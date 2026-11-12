@@ -291,3 +291,8 @@ Suites : antraege + maDesign2 + zeitbefund + lohn : 521 fichiers / 4630 verts ; 
   - Le réseau est coupé hors 127.0.0.1, websockets comprises.
   - `serviceWorkers: "block"` toujours : dans `gesten.mjs`, le mode SW=1 est retiré. Les gestes hors ligne « avec service worker » ne se rejouent donc plus tels quels.
   - Rappel : src/supabase.js garde l'URL de prod en repli ; c'est le blocage réseau qui protège.
+- 06:10Z : M1 autorise SW=1, seulement pour les bancs hors ligne qui exigent le service worker. Les 3 conditions sont dans `gesten.mjs` :
+  1. SW=1 est refusé (exit 4) si le dist contient un hôte supabase réel. Le build met PRODUKTION ET STAGING (URL et KEY) sur le faux hôte, après `env -u` des 4 variables.
+  2. Les routes sont posées au niveau du contexte : `ctx.route` et `ctx.routeWebSocket`.
+  3. Les requêtes coupées vers un hôte étranger sont comptées (`fremd`). Le banc échoue (exit 3) si ce compte n'est pas 0, au départ comme à la fin ; le compte est écrit dans gesten.json.
+  Essai : g4 offlinekrank avec SW=1 sur un dist « faux hôte » : exit 0, fremd = 0. Partout ailleurs, SW reste bloqué.

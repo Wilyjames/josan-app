@@ -16,17 +16,24 @@ const { db } = await weltBauen({ groessen: {}, log: () => {} });
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const rest = new PgRest(db, nutzer);
 const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
+const fremd = [];   // requêtes coupées vers un hôte étranger (condition 3)
+// SW=1 seulement si le build porte PRODUKTION ET STAGING sur le faux hôte (condition 1, vérifiée dans le dist) ; routes au niveau du contexte (condition 2).
+const SW_ERLAUBT = (() => { if (!process.env.SW) return false;
+  const js = fs.readdirSync(path.join(DIST, "assets")).filter((n) => n.endsWith(".js")).map((n) => fs.readFileSync(path.join(DIST, "assets", n), "utf8")).join("");
+  const echt = js.match(/[a-z0-9]{20}\.supabase\.co/g);
+  if (echt) { console.error(`SW=1 refusé : le dist porte ${new Set(echt).size} hôte(s) supabase réel(s) — rebuild avec PRODUKTION et STAGING sur le faux hôte`); process.exit(4); }
+  return true; })();
 const log = []; let schritt = "boot"; let offline = false;
 async function kontext(rolle, w = W, h = H) {
   const mobil = w < 700;
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, serviceWorkers: "block" /* M1 06:09Z : toujours bloqués */, hasTouch: mobil, isMobile: mobil, locale: "de-DE", timezoneId: "Europe/Berlin", permissions: ["geolocation"], geolocation: { latitude: 49.0, longitude: 8.4 } });
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, serviceWorkers: SW_ERLAUBT ? "allow" : "block" /* M1 06:10Z : SW seulement pour les bancs hors ligne qui l'exigent */, hasTouch: mobil, isMobile: mobil, locale: "de-DE", timezoneId: "Europe/Berlin", permissions: ["geolocation"], geolocation: { latitude: 49.0, longitude: 8.4 } });
   await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
     const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
     const antwort = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
     if (event === "phx_join") antwort({ postgres_changes: ((payload && payload.config && payload.config.postgres_changes) || []).map((x, i) => ({ ...x, id: i + 1 })) }); else antwort({}); }); });
   await ctx.route("**/*", async (route) => { const r = route.request(); const url = r.url();
     if (url.startsWith(APP)) return route.continue();
-    if (!url.startsWith(FAKE)) return route.abort();
+    if (!url.startsWith(FAKE)) { fremd.push(url.replace(/[?#].*/, "").slice(0, 80)); return route.abort(); }
     if (offline) { log.push({ rolle, schritt, m: r.method(), u: url.replace(FAKE, "").slice(0, 120), s: "OFFLINE" }); return route.abort("internetdisconnected"); }
     let a; try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
     if (r.method() !== "GET" && !/_lesen|lesen_|viele_lesen|_schlank|token\?/.test(url)) log.push({ rolle, schritt, m: r.method(), u: url.replace(FAKE, "").slice(0, 120), q: String(r.postData() || "").slice(0, 300), s: a.status, a: a.status >= 400 ? String(a.body).slice(0, 300) : undefined });
@@ -54,10 +61,14 @@ const toasts = (page) => page.evaluate(() => [...document.querySelectorAll(".toa
 const bild = (page, n) => page.screenshot({ path: path.join(SORTIE, n + ".png") });
 export const ctxAll = { browser, kontext, anmelden, tab, klickText, texte, toasts, bild, log, setSchritt: (s) => { schritt = s; }, setOffline: (v) => { offline = v; }, db, APP, SORTIE, nutzer, PASSWORT };   // nutzer + PASSWORT : un scénario peut ouvrir un compte (cas 4, premier jour)
 const gesten = String(arg("geste", "")).split(",").filter(Boolean);
+// M1 06:10Z, condition 3 : 0 requête vers un autre hôte que 127.0.0.1 / le faux hôte, sinon le banc échoue (vérifié au départ et à la fin).
+const pruefeFremd = (wann) => { if (fremd.length) { console.error(`BANC ÉCHOUÉ (${wann}) : ${fremd.length} requête(s) vers un hôte étranger, coupées : ${[...new Set(fremd)].slice(0, 5).join(" | ")}`); process.exit(3); } };
+pruefeFremd("départ");
 const mod = await import(path.resolve(arg("skript")));
 const res = {};
 for (const g of gesten) { try { res[g] = await mod[g](ctxAll); } catch (e) { res[g] = { fehler: String(e).slice(0, 400) }; } }
-fs.writeFileSync(path.join(SORTIE, "gesten.json"), JSON.stringify({ res, log }, null, 1));
+fs.writeFileSync(path.join(SORTIE, "gesten.json"), JSON.stringify({ res, log, fremd }, null, 1));
+pruefeFremd("fin");
 console.log(JSON.stringify(res, null, 1).slice(0, 6000));
 console.log("--- écritures ---"); for (const l of log) console.log(l.rolle, l.schritt, l.m, l.s, l.u, (l.q || "").slice(0, 150), l.a || "");
 await browser.close(); server.close(); process.exit(0);
