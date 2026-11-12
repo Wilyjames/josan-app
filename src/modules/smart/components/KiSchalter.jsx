@@ -24,12 +24,12 @@ export default function KiSchalter({ drole = null, karte = null, rpc = undefined
     setLaeuft(false);
   };
   return (
-    <div className="ja-ki-schalter" data-anker="assistent.ki-schalter">
+    <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }} data-anker="assistent.ki-schalter">
       <button type="button" className="btn" aria-pressed={an} disabled={laeuft} onClick={umlegen}
         data-anker="assistent.ki-schalter-knopf">
         {tt("Assistent KI")}: {an ? tt("an") : tt("aus")}
       </button>
-      {fehler ? <span className="ja-ki-fehler" role="status">{tt("Nicht gespeichert")}</span> : null}
+      {fehler ? <span className="muted" role="status">{tt("Nicht gespeichert")}</span> : null}
     </div>
   );
 }

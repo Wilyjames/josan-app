@@ -29,7 +29,7 @@ const PROFILE = ROLLEN_16.map(([r]) => ({ rolle: r, drole: ROLLE_ZU_DROLE[r] }))
 const SCHREIBER = ["master", "chefin"];
 const JETZT = new Date("2026-11-12T08:00:00.000Z");
 const KNOPF = 'data-anker="assistent.ki-schalter"';
-const BLOCK = /<div class="ja-ki-schalter" data-anker="assistent\.ki-schalter">.*?<\/div>/;
+const BLOCK = /<div style="[^"]*" data-anker="assistent\.ki-schalter">.*?<\/div>/;
 
 const seite = (drole, { gross = true } = {}) => renderToStaticMarkup(createElement(AssistentFrage, {
   kontext: { drole, person: { name: "Erika Beispiel" } }, gross, speicher: null, jetzt: JETZT,
