@@ -122,3 +122,15 @@ TRAIN 35 (file de chef-train-a) : smart union + verw-c, 420400 v2 OUI, garde /re
 DÉCISIONS DU PROPRIÉTAIRE 13:50–14:10Z : ln-02 OUI, ln-07 OUI, pd-05 retirer, pd-08a garder, T25 confirmation, G20 ajout (DECISIONS.md).
 NOMS : outil noms-ersetzen (m2/noms-1112), OUI étape 1 sous 3 conditions, dernier wagon du 35.
 PROCHAINE MI-SYNCHRO : 14:27Z.
+
+## Photo 15:05Z (M2)
+PROD : coord/train-ecrans-5 @ed7fbec01e. err24 1 h : 0 erreur de l'app (lignes = syntaxe de ma sonde, info auth).
+EIN EN PROD AUJOURD'HUI, validés (sonde +5 min, err24 +15 min) : zeitbefund:ist_glocke_rueckwirkend_sammeln (13:07Z) ; funktion.sipo_425 (14:20:42Z) ; lot A 14:32:41Z (sakra:schreiben_fest, kraftstoff:server_eingang, dispo:nachricht_grenze, stammdaten.adresse_nur_recht, material:uebergabe_tuer, app_state:stempel).
+PROCHAIN EIN : kraftstoff:geld_einsatzleitung_maske (kasten déjà ein) après le rejeu de chef-profils-2 ; puis question au propriétaire.
+AUS EN ATTENTE : chat:tabellen_schutz (M1.t-chat), e42_40 (réserve propriétaire).
+TRAIN 34 : suite reprise au lot-09 (infraction spawn k4 = faute d'outil ; journaux 0) ; GO définitif à venir.
+TRAIN 35 sur c502a3e5b3 : file chez chef-train-a (T25 @a789292b53, cloche 431240, 431150, ma-l-03, off-l-04, smart union/G124/G567/G8/G3, W10/nz0r, P052-4, P067-6, PR-gf-l-04, S2, ba-14, ba-16, T51, conf2, ext03, r1-nachzug, souris-160, 441, css-403-405 @8ed3af3cb1, gs0-d1, noms en dernier).
+HORS 35 : T18 Worker (401800 v3 + 401810, export par table en cours) ; T40 en pause (voie B) ; FuelSec/KraftstoffView en réserve.
+FILTRE NAVIGATEUR OFFICIEL : m2/filtre-nav-1112 @f020af9521 (transitif, sous-processus) — obligatoire partout.
+DÉCISIONS DU PROPRIÉTAIRE 13:50–14:30Z : voir DECISIONS.md (ln-02, ln-07, pd-05, pd-08a, T25 confirmation, G20 ajout, T18 voie C, fzteam lecture équipe, Vorschuss sans plafond, géocodage inchangé, motif carburant obligatoire).
+RAPPEL PROPRIÉTAIRE : aucune restauration dans l'app avant le 35.
