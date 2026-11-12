@@ -2,7 +2,7 @@
 // L'app GEBAUTE dans Chromium (p057-_welt.mjs), toucher (hasTouch + isMobile), police posée par le VRAI bouton
 // « Schrift größer » (pas de zoom). Tiroir ouvert par le vrai ☰ (.burger). Cible : .side-nav>.side-ordnung
 // .side-ordnung-b>span:last-child. Rouge attendu sur la base ed7fbec01e (320 à 160 et 200, 375 à 200),
-// vert sur m2/menu-441-1112 @04f7d7c5e2. Témoin bureau : 1440×900 à 200, taille calculée du bouton = 24px.
+// vert sur m2/menu-441-1112 @04f7d7c5e2. Couché : 844×390 au cran 200 (rouge attendu sur la base). Témoin bureau : 1440×900 à 200, taille calculée du bouton = 24px.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltStarten } from "./p057-_welt.mjs";
 
@@ -69,7 +69,8 @@ describe("441 · « Nach Nutzung ordnen » tient dans le tiroir ☰ (téléphone
       for (const cran of [160, 200]) {
         await page.setViewportSize({ width: 375, height: 812 }); await warten(500);
         expect(await schrift(page, cran), `témoin : le vrai bouton pose ${cran} %`).toBe(cran);
-        for (const [w, h] of [[320, 640], [375, 812]]) {
+        // 12.11 (M2 via reste-non-fait) : le cas couché 844×390 au cran 200 (TELEFON_MEDIA : coarse et ≤ 500 px de haut)
+        for (const [w, h] of cran === 200 ? [[320, 640], [375, 812], [844, 390]] : [[320, 640], [375, 812]]) {
           await page.setViewportSize({ width: w, height: h }); await warten(800);
           await tiroirAuf(page);
           const m = await page.evaluate(messen);
