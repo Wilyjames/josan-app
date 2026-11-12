@@ -52,7 +52,7 @@ export default function UrlaubAenderungen({ antraege, data = null, akteur = null
   return (
     <section className="sec" data-anker="abw-urlaub-aenderungen">
       <div className="sec-h"><span className="sec-t">{tt("URLAUB — ÄNDERUNG BEANTRAGT")}</span></div>
-      {liste.map((a) => {
+      <div className="sec-b">{liste.map((a) => {
         const ae = a.aenderung;
         return (
           <div key={a.id} className="kf-item" data-anker={"abw-urlaub-aenderung." + a.id}>
@@ -64,7 +64,7 @@ export default function UrlaubAenderungen({ antraege, data = null, akteur = null
             </div>}
           </div>
         );
-      })}
+      })}</div>
     </section>
   );
 }

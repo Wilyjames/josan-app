@@ -326,6 +326,30 @@ export const abwesenheitTor = seriellesRepository(ABWESENHEIT_KEY, kv,
 //  décision du bureau (angenommen / abgelehnt avec motif), sur la même ligne ;
 //  rien ne s'efface.
 // ============================================================
+// T06 (12.11, train 36) : les deux aides ci-dessous sont posées AVANT la façade, pas après :
+// le balayage n158 ⑦ coupe le corps de la DERNIÈRE méthode à la fin du fichier, et y
+// voyait le sSet( de aenderungSchreiben (« écriture muette aenderungEntscheiden ») alors
+// que la porte trace (aenderungSpur → logEreignis). Fonctions hissées : rien ne change à l'exécution.
+/** T06 — le jour de Berlin (AAAA-MM-JJ), celui que juge aussi le serveur. */
+function berlinHeute() {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
+}
+
+/** T06 — L'ÉCRIVAIN DE L'ÄNDERUNG, UNE LIGNE À LA FOIS (modèle `zeilenSchreiber`) :
+ *  relit l'état frais et ne remplace QUE cette ligne, et seulement si elle est
+ *  encore celle que la porte a lue (statut, dates, demande) — une décision
+ *  posée entre-temps n'est jamais écrasée. Il vit ICI, dans le fichier de la porte. */
+async function aenderungSchreiben(zeile, gelesen) {
+  const l = await frischeListe();
+  const frisch = l.find((x) => x && x.id === zeile.id);
+  if (!frisch) return false;
+  const gleich = (x, y) => String(x.status || "") === String(y.status || "") && String(x.von || "") === String(y.von || "")
+    && String(x.bis || "") === String(y.bis || "") && JSON.stringify(x.aenderung || null) === JSON.stringify(y.aenderung || null);
+  if (!gleich(frisch, gelesen)) return false;
+  await sSet(ABWESENHEIT_KEY, l.map((x) => (x && x.id === zeile.id ? zeile : x)));
+  return true;
+}
+
 const aenderungKv = {
   /**
    * 12.11.2026 · T06 (M1.ba-02) — « ÄNDERUNG BEANTRAGEN » SUR UN URLAUB ACCORDÉ.
@@ -407,25 +431,5 @@ const aenderungKv = {
   },
 
 };
-
-/** T06 — le jour de Berlin (AAAA-MM-JJ), celui que juge aussi le serveur. */
-function berlinHeute() {
-  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
-}
-
-/** T06 — L'ÉCRIVAIN DE L'ÄNDERUNG, UNE LIGNE À LA FOIS (modèle `zeilenSchreiber`) :
- *  relit l'état frais et ne remplace QUE cette ligne, et seulement si elle est
- *  encore celle que la porte a lue (statut, dates, demande) — une décision
- *  posée entre-temps n'est jamais écrasée. Il vit ICI, dans le fichier de la porte. */
-async function aenderungSchreiben(zeile, gelesen) {
-  const l = await frischeListe();
-  const frisch = l.find((x) => x && x.id === zeile.id);
-  if (!frisch) return false;
-  const gleich = (x, y) => String(x.status || "") === String(y.status || "") && String(x.von || "") === String(y.von || "")
-    && String(x.bis || "") === String(y.bis || "") && JSON.stringify(x.aenderung || null) === JSON.stringify(y.aenderung || null);
-  if (!gleich(frisch, gelesen)) return false;
-  await sSet(ABWESENHEIT_KEY, l.map((x) => (x && x.id === zeile.id ? zeile : x)));
-  return true;
-}
 
 export const abwesenheitAenderungTor = seriellesRepository(ABWESENHEIT_KEY, aenderungKv, { wache: torWache("abwesenheit") });
