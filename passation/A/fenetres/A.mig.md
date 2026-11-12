@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 11:02Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 11:36Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL sur PG16 local (et PGlite) AVANT toute pose. Je PRÉPARE : listes, sondes, verdicts. A et A.chef-train POSENT. Aucun geste staging/prod de ma part.
@@ -146,19 +146,21 @@ Ordre de pose = ordre numérique ci-dessous. Les 28 fichiers sont identiques oct
   - Tranché (§5) : issue (2), on corrige le banc et la migration reste inchangée (6eb045e7…). Le figé @35505011a9 et mon OUI final tiennent.
   - Libellés k1676 et FAKTEN H-MAT-VERLUST : pas mon rôle, M2 désigne le porteur. Bus …zvhh, …zws9.
 
+- **conf2 v2 418430** (7a6c55ea…, @95ccb58dee) : OUI, R2 levée (une copie est refusée) ; 811/812, le seul rouge est l'acte c-eventlog (11:36Z).
+- **431140** : la branche @1dd97bddd2 est toujours rouge sur t12 (clé absente d'ETAT-CIBLE.json).
+
 ## EN COURS
 - Rien en cours de pose. Les demandes de relecture arrivent par le bus.
 
 ## À FAIRE ensuite
 1. 431140 : rejouer t12 quand M2 aura ajouté la clé dans ETAT-CIBLE.json.
-2. conf2 v2 (R2) : relire dès qu'elle est poussée (m1/ba-02-conf2-double-1112, encore @45578705b4 à 10:26Z).
 3. 34 : si M2 choisit l'issue (1) pour 429410 (nouveau md5), relire, puis redonner le OUI final sur le nouveau figé.
 4. Quand A.chef-train compose le 35 : poser la liste sur n28 dans l'ordre numérique, recompter c-eventlog, écrire sondes-35.sql sur le modèle de sondes-34.sql.
 5. Toute DEMANDE : /tmp/pg424/rv/rev.sh <tag> <branche>. Le script ne lance AUCUN banc navigateur et passe env -u VITE_SUPABASE_*. Il reste ensuite à lire les droits et l'interrupteur.
 
 ## J'ATTENDS
 - M2 (coordinateur en chef) : la suite du 34 (GO), l'issue choisie pour 429410, et le porteur des libellés et FAKTEN de H-MAT-VERLUST.
-- M1.ba-02 : conf2 v2.
+- Porteur de 431140 : la clé dans ETAT-CIBLE.json.
 - A.chef-train : la composition du 35.
 
 ## Pièges connus
