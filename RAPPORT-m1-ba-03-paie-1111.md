@@ -118,6 +118,13 @@ Le refus de la porte se dit AVANT le clic, avec sa phrase ; la porte reste le se
 | LN-Dossier | Phase setzen / zurücknehmen | mois clos des jours touchés (le montage ne passait jamais `monatGeschlossen`) | lu dans LnDossier | idem |
 Laissés, avec raison : MaAntragZurueckziehen (derrière un interrupteur éteint, refus de porte voulu par son en-tête, le MA ne lit pas forcément le registre des clôtures) ; NachweisTab « AZK Vormonat » (champ, seulement avec son interrupteur). Hors ligne : aucun refus trouvé (la Freigabe met en file et le dit).
 
-## POINT D'ARRÊT
-12.11 ~02:45Z, M1.ba-03b — étape 3 jouée ; lot « actif puis refusé » livré (tableau ci-dessus). Au TRAIN 33a : git merge de la tête de prod + rejeu des gestes 1 et 3 au banc LOCAL. Geste 2 joué sur octobre (MARCHE). Réparé au passage : banc S206-1 (bugs947/l09) rouge depuis AB-ZB2 — la porte du double tap s'appelle `speichernGesperrt`, `speichern` garde son corps. Ouverts : BLOQUANTS TERRAIN routés : App.jsx (BA06-B2 ①, A), Stunden.jsx MA (D2), MaSonstigeAntraege (Vorschuss) ; AB-ZB1 à allumer après staging ; echtzeitKarte à regénérer (A).
+## POINT D'ARRÊT (final, 12.11 05:20Z)
+M1.ba-03b s'arrête. Branche m1/ba-03-paie-1111 : tête du wagon @c754e9fe9b (merge prod TRAIN 33 @8ccb1e3112 ; 869 fichiers / 9812 verts) ; ce commit n'ajoute que ce RAPPORT. Le 33a est fermé : le wagon paie passe au TRAIN 34, relu par A.chef-lib. Rejeu paie après le 34 : confié par M1 à un autre agent (banc local, scripts walk/ décrits plus haut).
+Audit M2 lohn.md, lignes de M1 : toutes livrées (L04 L05 L07–L19 L21 L23–L25 L29 L30), interrupteurs AUS et fiches docs/schalter. Interrupteurs à allumer après comparaison staging : ceux des fiches lohn-ba03-*, zeitbefund-ba03-l25, zeitbefund-ba03-abzb1.
+Revue 22-ln P032-1/3/4/5 : déjà couverte par REV-LN 1111 (bcc4173b58, dans la prod 33) ; ses 15 bancs p032-* verts sur cette tête — rien à faire ici.
+Hors de moi, avec propriétaire :
+· A.chef-lib — L01, L02, L03, L20 (src/lib) ; Urlaub payé sans Vertrag (BA06-B2 ②, `lohn:urlaub_ohne_vertrag_unbezahlt`) ; LN Karlsruhe (fait, a/l-refus-ln-zukunft-1111).
+· A — L22, L28 (migrations) ; L26, L27 (App.jsx) ; BA06-B2 ① (App.jsx LohnMonatView : Krank non payée invisible, patch d'une ligne au bus …tc8s) ; regénérer src/lib/echtzeitKarte.js.
+· M1.ba-01 — Stunden.jsx MA (Schicht en attente du Konstat comptée) et MaSonstigeAntraege (Vorschuss sans la coupe), bus …35t1.
+· M1.c-lohn2 — L06 (non fondue).
 Bancs .rouge de M2 : branche m2/audit-lohn-1111, src/modules/lohn/__tests__/audit-1111/, variable LOHN_AUDIT_ROUGE=1.
