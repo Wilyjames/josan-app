@@ -33,8 +33,8 @@ stockage illisible, pas de stockage → éteinte. **A l'allume après preuve.**
 ## Ce qui est livré
 | fichier | rôle |
 |---|---|
-| `src/modules/tutorial/phase2.js` | l'interrupteur (`PHASE2_KEY`, `phase2Aktiv`), les anneaux par module (`modulRinge`), l'invitation (`einladungStand`, `einladungMerken`) — calcul pur, stockage injecté |
-| `src/modules/tutorial/TutorialEinladung.jsx` | le bandeau d'invitation (ne recouvre rien, ne prend pas le focus, ne revient jamais) |
+| `src/modules/tutorial-integriert/phase2.js` | l'interrupteur (`PHASE2_KEY`, `phase2Aktiv`), les anneaux par module (`modulRinge`), l'invitation (`einladungStand`, `einladungMerken`) — calcul pur, stockage injecté |
+| `src/modules/tutorial-integriert/TutorialEinladung.jsx` | le bandeau d'invitation (ne recouvre rien, ne prend pas le focus, ne revient jamais) |
 | `src/modules/tutorial/TutorialStart.jsx` | `ModulRingReihe` : la rangée d'anneaux. Liste vide → rend la chaîne vide |
 | `src/modules/tutorial/TutorialHost.jsx` | calcule `ringe` et les passe à la page |
 | `src/modules/tutorial-integriert/TutorialAnstoss.jsx` | monte l'invitation à côté du bouton d'aide |
@@ -58,9 +58,25 @@ qui existaient depuis le début et **qu'aucun écran n'appelait** : personne n'a
   (le balisage rendu avec « 0 » est IDENTIQUE au balisage rendu sans la clé).
 - eslint sur les deux modules : **0**.
 
+### Où vivent les fichiers, et pourquoi
+`phase2.js` et `TutorialEinladung.jsx` sont dans **`src/modules/tutorial-integriert/`**, pas
+dans `src/modules/tutorial/`. Deux bancs figent à TROIS les écrans `.jsx` de
+`src/modules/tutorial` (`kapitel-chaque-phrase-affichee-a-ses-cinq-langues`,
+`lauf4-k16-tutorial-integriert` : « l'amorce n'est PAS un quatrième écran ») — un quatrième
+les rougit. Le tutoriel intégré est d'ailleurs le dossier naturel de la phase 2.
+Mesuré : avec l'écran dans `modules/tutorial`, ces deux bancs étaient rouges ; déplacé, les
+deux sont verts, et aucune assertion n'a été touchée.
+
+### Lecteurs rejoués
+`src/modules/tutorial src/modules/tutorial-integriert src/lib/tutorial src/__tests__/mod-tutorial-1111
+src/__tests__/rev-tutorial-1111 src/__tests__/mod-rev-ma-design-1111 src/modules/ma-design
+src/__tests__/n301-das-kreuz-lag-unter-der-kopfzeile.test.js src/__tests__/lauf4/woche3.test.js
+src/modules/diagnose src/__tests__/design.klassen-existieren.test.js`
+→ **105 fichiers, 579 tests, tous verts**, code nu 0.
+
 ## POINT D'ARRÊT
-- **Fait** : phase2.js, invitation, anneau par module, branchements, banc vert, rouge de la
-  base prouvé, eslint 0.
-- **En cours** : rejouer les lecteurs des fichiers touchés et les gardiens.
+- **Fait** : phase2.js, invitation, anneau par module, branchements, banc vert (21),
+  rouge de la base prouvé, 579 bancs lecteurs verts, eslint 0.
+- **En cours** : gate-sweep, v10.*, hotfix-*.
 - **Prochaine étape** : `npm run build` puis `rm -rf dist` ; RENDU WAGON à A (copie M3)
   avec les deux preuves ci-dessus. Les deux lignes de la fenêtre seront alors rendues.
