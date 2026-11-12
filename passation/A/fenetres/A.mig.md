@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 20:10Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 20:30Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -95,6 +95,7 @@
 - 19:50Z : CODE M2 = VC40 (V-B − 418410/450/460/470 − T38 ; 418510 reste) : 40, FILE 622d1d76, app_state 94, sonde 138/0, validée par-dessus 431340 (posée en prod à 19:46Z). ETAT-CIBLE m2/etat-cible-35-vc40-1112 @115ad4c46d. Manifeste : reprendre 1cc52b7f59. 431350 → sonde -94. 431220 : 0e8420ef (prosrc) ≠ 477c1639 (fichier), normal.
 - 19:49Z, M2 : VC40 VALIDÉE comme FILE-35 (622d1d76, app_state 94, sonde 23905178) ; VF annulée. 431340 posée en prod 19:45Z (c502 APRES 2/0, registre 1/1, interrupteur passé à « ein » par M2). 431350 : GO express APRÈS la pose du 35 (~22:00Z) avec sondes-express-431350-94. Je reste active jusque-là, puis LIBRE.
 - 20:10Z : M2 sort 402170 (T24) → VC39 : 39, FILE cecea6a9, app_state 94, sondes-35-VC39 (ba5fcada) 137/0 par-dessus 431340 ; aucune dépendance ; ETAT-CIBLE inchangé ; manifeste : entrée 402170 sans objet. 431350 : sonde -94 inchangée.
+- 20:30Z, M2 : FILE-35 = VC39 VALIDÉE (cecea6a9, app_state 94, sondes-35-VC39 ba5fcada). Pose du 35 vers 21:50Z (sonde VC39 avant/après), puis express 431350 (sondes-express-431350-94). Ensuite LIBRE.
 - EN ATTENTE : GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
