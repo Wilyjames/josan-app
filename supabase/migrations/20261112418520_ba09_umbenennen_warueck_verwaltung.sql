@@ -1,5 +1,5 @@
 -- =============================================================================
--- NUMÉRO : 20261112418520, attribué par A (travail/NUMEROS.md, réserve M1), remplace 20261111418800, qui n'avait jamais
+-- NUMÉRO : 20261112418520, attribué par A (travail/NUMEROS.md, réserve M1), remplace le numéro provisoire de la plage ba-09, qui n'avait jamais
 -- été attribué. Reprise propre M1.ba-12, 12.11.2026 ; le contenu est inchangé.
 -- ba-09 · 11.11.2026 — LA VERWALTUNG QUI RENOMME UN MA EMPORTE SES RETOURS EN
 -- ATTENTE (state:warueck). PORTE C15 e23, STANDARD AUS.
