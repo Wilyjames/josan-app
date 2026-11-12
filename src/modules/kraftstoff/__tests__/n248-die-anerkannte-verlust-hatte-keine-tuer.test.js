@@ -76,6 +76,7 @@ import { kraftstoffRepository } from "../repository.js";
 import { belegverlustPruefung } from "../plausibilitaet.js";
 import { belegFehlt, stornoKandidaten, saldoAus } from "../logic.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
+import { berlinTag } from "../../../lib/dates.js";
 
 // Les identités et l'euro RÉELS de la production, mesurés le 18.08.
 const MA = "T4-MA-STORNO";
@@ -84,7 +85,7 @@ const BETRAG = 6.98;
 // fichier. La suite complète du 30.09 a passé minuit entre le chargement
 // (« 2026-09 ») et l'écriture du Verlauf par le repository (« 2026-10 ») :
 // deux cas rouges sans qu'une ligne de src/ ait bougé.
-let MONAT = new Date().toISOString().slice(0, 7);
+let MONAT = berlinTag(new Date()).slice(0, 7);  //  mois/jour de Berlin, comme le code (bancs datés, A.q-waechter)
 // Le mois SUIVANT se CALCULE. Ecrit en dur ("2026-09"), il a rattrape MONAT au
 // 1er septembre et le test s est contredit lui-meme : Porte ROUGE depuis
 // porte|2026-09-01, sans qu une ligne de src/ ait bouge.
@@ -95,7 +96,7 @@ const naechsterMonat = (monat) => {
 let NAECHSTER_MONAT = naechsterMonat(MONAT);
 
 beforeEach(() => {
-  MONAT = new Date().toISOString().slice(0, 7);
+  MONAT = berlinTag(new Date()).slice(0, 7);
   NAECHSTER_MONAT = naechsterMonat(MONAT);
   setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]);
 });
