@@ -27,6 +27,7 @@
 //     seul le Tank-Manager, une fois par mois et par personne). La déclaration ne ferme pas la chasse au Beleg.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { readFromKarte } from "../../data/backendFlag.js";
 import { clean, euro } from "../../lib/format.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -173,4 +174,7 @@ const roh = {
 };
 
 /** Les trois gestes d'écriture, dans la file de state:fuelreq (comme kraftstoffRepository). */
-export const maNachtraeglichRepository = seriellesRepository(FUELREQ_KEY, roh, { versuche: 2 });
+// Porte DÉCLARÉE (banc josan-v2-001 ⑥) : domaine « kraftstoff », comme kraftstoffRepository. torWache laisse passer la
+// session « mitarbeiter » (ce n'est pas un profil) : ses écritures restent jugées au serveur par la règle MA de state:fuelreq ;
+// un profil sans droit « kraftstoff » est refusé ici comme ailleurs.
+export const maNachtraeglichRepository = seriellesRepository(FUELREQ_KEY, roh, { versuche: 2, wache: torWache("kraftstoff") });
