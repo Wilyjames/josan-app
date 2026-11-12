@@ -37,7 +37,7 @@
 //  stehen unverändert unter « Mehr » (nichts entfernt). Nicht gelesen ⇒ kein
 //  Block, keine Zahl. Icons am Strich (StartIcon), keine Emojis.
 // ============================================================
-import { useState } from "react";
+import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetzen } from "../zieleStil.js";   // 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien)
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js";
 import StartIcon from "./StartIcon.jsx";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
@@ -46,13 +46,29 @@ import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js"
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
 import AuftraegeListe from "../../assistent/components/AuftraegeListe.jsx";
+import { handelnAn, wartendeEntwuerfe } from "../../assistent/handeln.js";   // G2 (12.11) : les brouillons « wartet auf Ja » sur la carte des tâches, derrière josan.handeln (AUS : rien)
 import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // 07.10.2026 · lot I (fenêtre « Tâches manquantes ») — LA HERKUNFT : chaque
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx";   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
 import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
+import LageKetten from "./LageKetten.jsx"; import ErneuerungVorschlaege from "../../ketten/components/ErneuerungVorschlaege.jsx"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js";   // SMART CH7 / CH8 / CH9 (12.11.) : la vue « Ketten » (smart.kette_kompass), une échéance propose sa chaîne (smart.vorschau_kette), « Was wäre, wenn … » depuis la Herkunft (smart.zwilling_woche) — chacun AUS par défaut
+// SMART CH11 · 12.11.2026 (PLAN-SMART-1112) : le matin (« Heute zuerst ») et le soir dans la Lage, interrupteur smart.morgen_abend (AUS = rien de neuf).
+import { lageMorgenAbend, MORGEN_ABEND_TEXT } from "../morgenAbend.js";
+import { useRadarLage, radarLageLesen } from "../radarRepository.js";
+import { useRelaisLage, relaisLageLesen } from "../relaisRepository.js";   // SMART CH4 (12.11) : le relais dans la Lage, derrière smart.staffelstab_lage (AUS : rien)
+import { profilWort } from "../../../lib/assistent/staffelstab.js";   // SMART CH6 (12.11) : le Radar vivant, derrière smart.radar_lage (AUS : rien)
 // (06.11.2026, hotfix Wilfrid : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
+
+// SMART CH9 · 12.11.2026 — « Was wäre, wenn … » : depuis le « Warum ? » d'un
+// compte, le Zwilling du profil (le Wochenplan, « Diese Woche prüfen », ou la
+// Machbarkeit des Projekte). AUS, ou sans écran du Zwilling : aucun geste.
+function wasWaereWenn(lage, onGehZu) {
+  if (!onGehZu || !zwillingWocheAn()) return null;
+  const ziel = (((lage && lage.dimensionen) || []).find((x) => x && x.id === "zwilling") || {}).ziel || null;
+  return ziel ? () => onGehZu({ view: ziel, anker: ziel === "plan" ? "zwilling.woche" : null }) : null;
+}
 
 function Dimension({ d, lage, onGehZu }) {
   const gemessen = d.zahl !== null && d.zahl !== undefined;
@@ -65,7 +81,8 @@ function Dimension({ d, lage, onGehZu }) {
         {gemessen
           ? <span className="sm-chip lage-dim-zahl" data-anker="lage.dimension.zahl">{d.zahl}</span>
           : <span className="lage-dim-nicht" data-anker="lage.dimension.stumm" title={d.grund ? tt(d.grund) : ""}>{tt("nicht gemessen")}</span>}
-        <Herkunft herkunft={herkunftVon("lage-dimension", { dimension: d.id, lage })} titel={tt(d.wort)} />
+        <Herkunft herkunft={herkunftVon("lage-dimension", { dimension: d.id, lage })} titel={tt(d.wort)}
+          onSimulation={wasWaereWenn(lage, onGehZu)} />
       </div>
       <p className="lage-dim-satz">{tt(d.satz)}</p>
       {!gemessen && d.grund ? <p className="lage-dim-grund">{tt(d.grund)}</p> : null}
@@ -74,6 +91,95 @@ function Dimension({ d, lage, onGehZu }) {
           onClick={() => onGehZu({ view: d.ziel, anker: null })}>{tt("Öffnen")}</button>
         : null}
     </li>
+  );
+}
+
+/** SMART CH6 (12.11) — « Radar : <score> %, <n> Lücken » d'après les probes
+ *  rangées, ou « nicht gemessen ». `r` undefined (AUS, profil hors des six) :
+ *  aucun rendu, la Lage reste celle d'hier. */
+export function RadarKarte({ r, onGehZu }) {
+  if (!r) return null;
+  return (
+    <section className="lage-radar sx-karte" data-anker="lage.radar" aria-label={tt("Compliance-Radar")}>
+      <h3 className="lage-h">{tt("Compliance-Radar")}</h3>
+      {!r.gelesen
+        ? <p className="jd-leer" data-anker="lage.radar.stumm">{tt("Radar")}: {tt("nicht gemessen")}</p>
+        : !r.gemessen
+          ? <p className="jd-leer" data-anker="lage.radar.leer">{tt("Radar")}: {tt("noch keine Audit-Probe")}</p>
+          : <>
+            <p data-anker="lage.radar.score">
+              {tt("Radar")}: <b>{r.score} %</b>, <b>{r.luecken}</b> {tt(r.luecken === 1 ? "Lücke" : "Lücken")}
+              <span> · {r.baustellen} {tt(r.baustellen === 1 ? "Baustelle geprüft" : "Baustellen geprüft")}</span>
+            </p>
+            <ul className="jd-liste lage-radar-liste">
+              {r.schwaechste.map((x) => (
+                <li key={x.ziel_art + ":" + x.ziel_id} data-anker="lage.radar.ziel" data-ziel={x.ziel_id}>
+                  <span>{x.bezeichnung || x.ziel_id}</span>{" "}<b>{x.score} %</b>{" · "}{x.luecken} {tt(x.luecken === 1 ? "Lücke" : "Lücken")}
+                  {onGehZu ? <>{" "}<button type="button" className="jd-g" data-anker="lage.radar.oeffnen" onClick={() => onGehZu({ view: "projekte", anker: null })}>{tt("Öffnen")}</button></> : null}
+                </li>))}
+            </ul>
+          </>}
+    </section>
+  );
+}
+
+/** G2 (12.11.2026, RAPPORT m2-josan-suite) — les brouillons de Josan qui
+ *  attendent un oui, sur la carte des tâches : une ligne chacun, depuis quand,
+ *  et le chemin vers l'assistant où le oui se donne. Rien ne s'écrit ici. */
+function EntwuerfeWartend({ liste, onGehZu = null }) {
+  const geh = onGehZu ? () => onGehZu({ view: "assistent", anker: null }) : null;
+  return (
+    <ul className="sx-tun" data-anker="start.entwuerfe" aria-label={tt("Wartet auf dein Ja")}>
+      {liste.map((e) => {
+        const inhalt = (<>
+          <span className="sx-tun-ic sx-ton-info"><i className="sx-dot" aria-hidden="true" /></span>
+          <span className="sx-tun-text">
+            <b className="sx-tun-verb">{tt("Wartet auf dein Ja")}</b>
+            <span className="sx-tun-sub"><span>{e.titel}{e.seit ? ` · ${tt("seit")} ${anzeigeTag(String(e.seit).slice(0, 10))}` : ""}</span></span>
+          </span>
+          <StartIcon name="rechts" className="sx-chevron" groesse={18} />
+        </>);
+        return (
+          <li key={e.id} className="sx-tun-li" data-anker="start.entwurf" data-entwurf={e.id}>
+            {geh ? <button type="button" className="sx-tun-zeile" data-anker="start.entwurf.oeffnen" onClick={geh}>{inhalt}</button>
+              : <div className="sx-tun-zeile">{inhalt}</div>}
+          </li>);
+      })}
+    </ul>);
+}
+
+/** SMART CH4 (12.11) — le relais : « Wartet auf dich » (les questions
+ *  adressées à mon profil, ouvertes) et « Deine Fragen » (mes questions,
+ *  avec la réponse revenue). `r` undefined (AUS) : aucun rendu. La réponse
+ *  s'écrit dans la cloche, la porte qui existe. */
+export function RelaisKarte({ r }) {
+  if (r === undefined) return null;
+  return (
+    <section className="lage-relais sx-karte" data-anker="lage.relais" aria-label={tt("Staffelstab")}>
+      <h3 className="lage-h">{tt("Wartet auf dich")}</h3>
+      {r === null ? <p className="jd-leer" data-anker="lage.relais.stumm">{tt("nicht gemessen")}</p>
+        : <>
+          {r.wartet.length
+            ? <ul className="jd-liste lage-relais-liste">
+              {r.wartet.map((x) => (
+                <li key={x.id} data-anker="lage.relais.wartet" data-relais={x.id}>
+                  <span>{tt("Frage von")} {tt(profilWort(x.von_profil))}:</span> <span>{x.frage}</span>
+                  {" "}<span data-anker="lage.relais.antworten">{tt("Antworten in der Glocke")}</span>
+                </li>))}
+            </ul>
+            : <p className="jd-leer" data-anker="lage.relais.leer">{tt("Keine Frage wartet auf dich.")}</p>}
+          {r.meine.length ? <>
+            <h3 className="lage-h">{tt("Deine Fragen")}</h3>
+            <ul className="jd-liste lage-relais-liste">
+              {r.meine.map((x) => (
+                <li key={x.id} data-anker="lage.relais.meine" data-relais={x.id} data-stand={x.beantwortet_am ? "beantwortet" : "offen"}>
+                  <span>{x.frage}</span>{" → "}<span>{tt(profilWort(x.an_profil))}</span>{": "}
+                  {x.beantwortet_am ? <b data-anker="lage.relais.antwort">{x.antwort}</b> : <i>{tt("wartet auf Antwort")}</i>}
+                </li>))}
+            </ul>
+          </> : null}
+        </>}
+    </section>
   );
 }
 
@@ -176,6 +282,47 @@ function Erledigen({ zeilen, onGehZu }) {
   );
 }
 
+/** SMART CH11 — HEUTE ZUERST (le matin) et, le soir, ce qui est fait et ce qui reste. */
+function MorgenAbend({ ma, onGehZu }) {
+  const m = ma.morgen;
+  const z = m.zuerst;
+  const a = z ? z.aufgabe : null;
+  const geh = onGehZu && a && a.aktion && a.aktion.view ? () => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : null;
+  const namen = a ? [a.baustelle, a.tag ? anzeigeTag(a.tag) : "", a.person].map((x) => (x == null ? "" : String(x).trim())).filter(Boolean).join(" · ") : "";
+  const inhalt = a ? (<>
+    <span className={"sx-tun-ic sx-ton-" + (SCHWERE_TON[a.schwere] || "info")}><i className="sx-dot" aria-hidden="true" /></span>
+    <span className="sx-tun-text">
+      <b className="sx-tun-verb">{tt(a.text)}</b>
+      {z.wort || namen ? <span className="sx-tun-sub">{z.wort ? <span>{tt(z.wort)}</span> : null}{namen ? <span>{namen}</span> : null}</span> : null}
+    </span>
+    <b className="sx-tun-n">{z.zahl}</b>
+    <StartIcon name="rechts" className="sx-chevron" groesse={18} />
+  </>) : null;
+  return (
+    <section className="sx-karte sx-zuerst" data-anker="lage.heute-zuerst" aria-labelledby="sx-zuerst-t">
+      <div className="sx-karte-kopf">
+        <h3 className="sx-h" id="sx-zuerst-t"><StartIcon name="sonne" />{tt(MORGEN_ABEND_TEXT.ZUERST)}</h3>
+      </div>
+      {!m.gelesen ? <p className="sx-leer" data-anker="lage.heute-zuerst.nicht-gelesen">{tt(MORGEN_ABEND_TEXT.NICHT_GELESEN)}</p>
+        : !a ? <p className="sx-leer sx-leer-gut" data-anker="lage.heute-zuerst.nichts"><StartIcon name="kreishaken" />{tt(MORGEN_ABEND_TEXT.NICHTS)}</p>
+          : <ul className="sx-tun"><li className="sx-tun-li" data-anker="lage.heute-zuerst.zeile" data-regel={a.regel}>
+            {geh ? <button type="button" className="sx-tun-zeile" data-anker="lage.heute-zuerst.oeffnen" onClick={geh}>{inhalt}</button>
+              : <div className="sx-tun-zeile">{inhalt}</div>}
+          </li></ul>}
+      {ma.abend ? (
+        <div data-anker="lage.abend">
+          <h4 className="sx-h">{tt(MORGEN_ABEND_TEXT.ABEND)}</h4>
+          <ul className="sx-zeilen">
+            {ma.abend.saetze.map((s) => (
+              <li key={s.id} className="sx-zeile-li" data-anker="lage.abend.satz" data-id={s.id}>
+                <span>{tt(s.text)}</span>{typeof s.zahl === "number" ? <> <b>{s.zahl}</b></> : null}
+              </li>))}
+          </ul>
+        </div>) : null}
+    </section>
+  );
+}
+
 const SCHWERE_TON = { rot: "rot", hoch: "rot", kritisch: "rot", orange: "gelb", gelb: "gelb", mittel: "gelb", warn: "gelb" };
 
 /**
@@ -201,7 +348,11 @@ export default function Lage({
   onGehZu = null, onSpaeter = null, onVertagen = null,
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
   dossiers = null, onDossiers = null, heute = null, erledigen = null,
+  radarLaden = radarLageLesen, relaisLaden = relaisLageLesen,
 }) {
+  const radar = useRadarLage(drole, { laden: radarLaden });
+  const relais = useRelaisLage({ laden: relaisLaden });
+  useInsertionEffect(() => { zieleStilEinsetzen(); }, []);   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
   const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
   const [alleAuf, setAlleAuf] = useState(false);
   const l = lage || null;
@@ -220,6 +371,8 @@ export default function Lage({
   const nachts = zeit.getHours() < 5 || zeit.getHours() >= 18;
   const nOffen = zeilen.filter((z) => !z.fertig).length;
   const zuTun = nOffen > 0;
+  const entwuerfe = handelnAn() && l.auftraege && l.auftraege.gelesen ? wartendeEntwuerfe(l.auftraege.liste) : null;   // G2
+  const ma = lageMorgenAbend(drole, l, { jetzt: jetzt ? String(jetzt) : zeit.toISOString() });   // SMART CH11 : null quand smart.morgen_abend est AUS
   return (
     <section className="lage start-seite sx" data-anker="lage.schirm">
       <header className="lage-kopf sx-kopf" data-anker="lage.kopf">
@@ -241,6 +394,7 @@ export default function Lage({
       </header>
       {/* 06.11.2026, hotfix Wilfrid : pas de rappel des notifications sur l'accueil de la Dispo (ni invitation, ni QR « aufs Handy ») */}
       {null}
+      {ma ? <MorgenAbend ma={ma} onGehZu={onGehZu} /> : null}
 
       {(heute || zeilen.length) ? (
         <div className={"sx-raster" + (heute && zeilen.length ? "" : " sx-raster-eins")}>
@@ -279,6 +433,7 @@ export default function Lage({
               })}
             </ul>
           ) : <p className="sx-leer sx-leer-gut"><StartIcon name="kreishaken" />{tt("Keine offenen Aufgaben.")}</p>}
+        {entwuerfe && entwuerfe.length ? <EntwuerfeWartend liste={entwuerfe} onGehZu={onGehZu} /> : null}
         {/* AUD-D19-G1-014 (04.11.2026) : une règle dont la source s'est tue ne
             disparaît pas de l'accueil — elle se NOMME « nicht gemessen », hors
             du Kompass replié (où elle était seule à se dire). */}
@@ -302,7 +457,15 @@ export default function Lage({
         </details>
       </section>
 
+      {l.ketten ? <LageKetten ketten={l.ketten} onGehZu={onGehZu}
+        ziel={((l.dimensionen || []).find((d) => d.id === "kette") || {}).ziel || null} /> : null}
+      {"fristKetten" in l ? <ErneuerungVorschlaege vorschlaege={l.fristKetten} drole={drole} von={name || null} /> : null}
+
       <LageZiele drole={drole} onGehZu={onGehZu} />
+
+      <RelaisKarte r={relais} />
+
+      <RadarKarte r={radar} onGehZu={onGehZu} />
 
       {/* MEHR : Vorschau, Dossiers, Dimensionen, Bilanz und Aufträge an Josan —
           unverändert, nur nicht mehr die erste Wand der Seite. */}

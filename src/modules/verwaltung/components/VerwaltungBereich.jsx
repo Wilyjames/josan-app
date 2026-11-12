@@ -67,7 +67,7 @@ import {
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText,
 } from "../logic.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js";
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; /* PLAN SMART 12.11 · CH5 : « Verbunden » sur le document (AUS smart.verbunden_alle) */ import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 // 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
 // repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
 // `pflichtFuerAlle`, juste dessous, repond a celle de la colonne.
@@ -969,7 +969,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
   //  ne partage plus son tableau avec le magasin.
   const fn = useMemo(() => [...funktionenVon(ma, vw.maFunktionen)], [ma, vw.maFunktionen]); const fnAuto = useMemo(() => new Set(sipoAutomatisch(fn).map((c) => funktionsCode(c))), [fn]); const fnLage = useMemo(() => [...fn, ...sipoAutomatisch(fn)], [fn]); const dokGelesen = !useLeseFehler("state:verwaltung") && Array.isArray(vw.maDokumente);   // V1 (11.11.2026) : non lu (null) ou lecture tombée (repli []) ≠ dossier vide
   const docs = useMemo(() => dokumenteVon(vw.maDokumente, vw.dokumentTypen, maId, new Date()),
-    [vw.maDokumente, vw.dokumentTypen, maId]);
+    [vw.maDokumente, vw.dokumentTypen, maId]); const verbundenWelt = useMemo(() => (dokGelesen ? { jetzt: new Date().toISOString(), maDokumente: (vw.maDokumente || []).map((x) => (x && x.mitarbeiterId === maId && !x.maName ? { ...x, maName: ma.name || "" } : x)), dokumentTypen: vw.dokumentTypen || null } : { jetzt: new Date().toISOString() }), [dokGelesen, vw.maDokumente, vw.dokumentTypen, maId, ma.name]);   // PLAN SMART 12.11 · CH5 : les fiches que l'écran a lues, nommées par la personne ouverte ; non lues = clé absente
   // 04.09.2026, ronde 7 — LES ARCHIVÉS SE VOIENT ENFIN. `dokumentLoeschen`
   // pose un `deletedAt` depuis toujours : la pièce n'était PAS détruite, elle
   // était devenue invisible — et l'homme restait « nicht planbar » sans que
@@ -1378,7 +1378,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
             <div className="kf-item-z">
               <span>📅 {tt("ausgestellt")}: {tag(d.ausgestelltAm)}</span>
               <span>⏳ {tt("bis")}: {tag(d.ablaufAm)}</span>
-            </div>
+            </div><VerbundenKnopf objekt={{ art: "dokument", id: d.id }} welt={verbundenWelt} profil={rolle} />
             {/* Bloc 9 (mission 48) : « personne ayant vérifié ; date de
                 vérification » — et le contrôle en un clic. Un document non
                 contrôlé/unklar/ungültig bloque planification ET salaire. */}

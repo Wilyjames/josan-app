@@ -42,6 +42,7 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 import { zwillingBlaseLesen } from "../zwillingBlase.js";
 // M1.ba-02 · F-BA02-01 : la Sollbesetzung manquante entre dans « Zu tun » (même règle que le rouge du plan).
 import { sollLueckenDerWoche, abgelehnteDerWoche } from "../sollZuTun.js";
+import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
 
 /** Ce que la phrase n'a pas dit, en mots. Des clés que `tt()` traduit. */
 const SATZ_FEHLT = {
@@ -292,6 +293,7 @@ export default function PlanungsPanel({
     setLaeuftRelais(true);
     try {
       const lauf = await auftragAusfuehren(relaisAlsAuftrag(v), { akteur: ein.relais.akteur, tueren: ein.relais.tueren, speicher: null, frage });
+      if (lauf.ok) relaisStellen(v.meldung);   // SMART CH4 (12.11) : la question rangée pour la Lage du profil cible (AUS : aucun appel)
       const gef = (lauf.bericht || []).find((b) => b.refus) || null;
       setRelaisStand((s0) => ({ ...s0, [g.wer]: lauf.ok
         ? { ok: true, text: `${tt("Gesendet an")}: ${(v.anLabel || []).map((x) => tt(x)).join(", ")}` }

@@ -568,7 +568,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // sache est qu'on n'a pas encore regardé. Il PEINT dès qu'on lui passe
       // une liste ; son banc de livraison le mesure ainsi
       // (modules/einsatzsteuerung/__tests__/w2-plan-konflikte-und-praesenz-schirm).
-      "einsatzsteuerung/PlanPraesenz",
+      "einsatzsteuerung/PlanPraesenz", "einsatzsteuerung/WochePruefen", /* SMART CH9 (12.11.) : sans read_from["smart.zwilling_woche"] = "an" le panneau se tait ; peint dans einsatzsteuerung/__tests__/woche-pruefen. Sur la ligne de la voisine : aucune ligne citée ne bouge. */
       // 08.10.2026 · Wortlaut 474 — la rangée des dépliants de la Dispo n'est
       // qu'un rangement : au bureau (sans `telefon`) elle rend ses enfants
       // tels quels, et sans enfants elle ne rend rien. Elle peint au
@@ -624,7 +624,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "smart/Herkunft",
       "smart/JosanBand",
       "smart/JosanKnopf",
-      "smart/Lage", "smart/LageZiele", /* Hotfix 02.11. : ohne Datenquelle (QueryClient) und ohne offene Ziele schweigt der Block ; gemalt in src/__tests__/hotfix-0211-ziele-alle-abteilungen-empfang (LageZieleTafel). Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */ "notifications/PushEinladung", /* 03.11.2026 (design/lage-real, nachgetragen) : die Einladung zu den Benachrichtigungen schweigt ohne bereites Gerät (kein Push-Support, schon abonniert oder « Später ») ; gemalt in src/__tests__/hotfix-0311/push-einladung. Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */
+      "smart/Lage", "smart/LageKetten", /* SMART CH7 (12.11.) : sans `ketten` (interrupteur smart.kette_kompass AUS) la vue se tait ; peinte dans modules/smart/__tests__/lage-ketten-gerendert. Sur la ligne de la voisine : aucune ligne citée ne bouge. */ "smart/LageZiele", /* Hotfix 02.11. : ohne Datenquelle (QueryClient) und ohne offene Ziele schweigt der Block ; gemalt in src/__tests__/hotfix-0211-ziele-alle-abteilungen-empfang (LageZieleTafel). Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */ "assistent/JosanVorwarnung", /* JA7 (12.11.) : interrupteur josan.vorwarnen AUS, ou rien à prévenir → la carte se tait ; peinte EIN dans modules/smart/__tests__/josan-vorwarnen. Sur la ligne de la voisine : aucune ligne citée ne bouge. */ "smart/VerbundenKnopf", /* SMART CH5 (12.11.) : interrupteur smart.verbunden_alle AUS → le bouton se tait ; peint EIN dans modules/smart/__tests__/verbunden-acht (②). Sur la ligne de la voisine : aucune ligne citée ne bouge. */ "notifications/PushEinladung", /* 03.11.2026 (design/lage-real, nachgetragen) : die Einladung zu den Benachrichtigungen schweigt ohne bereites Gerät (kein Push-Support, schon abonniert oder « Später ») ; gemalt in src/__tests__/hotfix-0311/push-einladung. Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */
       // 01.10.2026 · Wortlaut 322 : le veilleur de l'Unterkunft. Il tourne en
       // arrière-plan, inscrit des candidats et sonne ; il ne peint rien, comme
       // les trois autres veilleurs de cette liste.
@@ -664,7 +664,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // nourris, ils peignent et disent ce qui manque
       // (modules/smart/__tests__/w455-c-schirme-gerendert).
       "smart/JosanTiroir",
-      "assistent/AuftragKarte",
+      "assistent/AuftragKarte", "assistent/AntwortDimensionen", /* 12.11. · G6/G7 (RAPPORT m2-josan-suite) : sans entrée de réponse qui nomme un objet, et sans read_from["josan.dimensionen"] = "ein" chez l'hôte, rien ne se peint ; peint dans modules/assistent/__tests__/dimensionen-g567. */
       // 08.10.2026 · lot G (FG §20) — l'indicateur d'une Schicht sans plan de
       // covoiturage se tait (`KEIN_PLAN`) : un « 0 voiture » affirmerait un
       // plan qui n'existe pas. Il peint dès qu'une Schicht a son plan.

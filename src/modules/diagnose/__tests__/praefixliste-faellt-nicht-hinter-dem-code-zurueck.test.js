@@ -258,6 +258,21 @@ const DYNAMISCHE_STELLEN = [
   //  reçoivent SEULEMENT les quatre constantes du même fichier (SPAETER_KEY, SPAETER_N_KEY,
   //  TAG_KEY, VERWEIGERT_KEY), toutes sous « josan.push.einladung. », admis (sammler.js) — lu, sain.
   "modules/notifications/einladungRhythmus.js  k",
+  // 12.11.2026 (SMART CH3, union smart-f1) : le magasin de l'Auftragsbuch par compte. `getItem/setItem(key)`
+  //  transmettent la clé de leur appelant (auftraege.js / aufschub.js : « josan:assistent:auftraege »,
+  //  AUFSCHUB_KEY) ; `kontoSchluessel(key, id)` et `lk` valent « <cette clé>@konto:<id> », SEULEMENT pour
+  //  les deux clés de KONTO_LISTEN — même préfixe admis — lu, sain.
+  "modules/smart/auftragRepository.js  key",
+  "modules/smart/auftragRepository.js  kontoSchluessel(key",
+  "modules/smart/auftragRepository.js  lk",
+  // 12.11.2026 (suite JOSAN G8, migration 431320) : la mémoire de Josan par compte. `getItem/setItem(key)`
+  //  transmettent la clé de leur appelant (gedaechtnis.js / veille.js : « josan:assistent:verlauf »,
+  //  « …:favoriten », « …:veilles ») ; `kontoSchluessel(key, id)` et `lk` valent « <cette clé>@konto:<id> »,
+  //  `basisSchluessel` « <cette clé>@basis:<id> », SEULEMENT pour les trois clés de GEDAECHTNIS_LISTEN,
+  //  et la marque GEDAECHTNIS_ERBE_KEY est « josan:assistent:gedaechtnis-erbe » — même préfixe admis — lu, sain.
+  "modules/smart/gedaechtnisRepository.js  key",
+  "modules/smart/gedaechtnisRepository.js  kontoSchluessel(key",
+  "modules/smart/gedaechtnisRepository.js  lk",
 ];
 
 describe("Le contrôle des clés suit le code, pas une photo", () => {

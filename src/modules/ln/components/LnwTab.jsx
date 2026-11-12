@@ -56,7 +56,7 @@ import { lnwPlanGrundlage, lnwPlanEingaben, lnwPersonalnummern } from "../../../
 // 01.10.2026 · S6 — l'Erfahrungsgedächtnis dans la préparation (concept
 // concret v1, §4). La carte lit ses sources elle-même ; l'hôte ne lui donne
 // que la situation (client, Kasten, début) et les contacts du chantier.
-import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx";
+import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le LN (AUS smart.verbunden_alle)
 import { kontakteFuer } from "../../../lib/erfahrung/lesen.js";
 
 /** Le Kasten BRUT d'une entrée de la liste : l'entrée ne porte ni les
@@ -147,7 +147,7 @@ export default function LnwTab({
 
   const gruppe = useMemo(
     () => (gewaehlt ? gruppeAusBaustelleKey(weeks, gewaehlt.key) : null),
-    [weeks, gewaehlt]);
+    [weeks, gewaehlt]); const verbundenWelt = useMemo(() => ({ jetzt: new Date().toISOString(), weeks, ...(sd ? { stammdaten: sd } : {}) }), [weeks, sd]);   // PLAN SMART 12.11 · CH5 : le plan que l'onglet a lu ; la file des LN n'est pas lue ici (« nicht gelesen »)
 
   const grundlage = useMemo(() => (gruppe ? lnwPlanGrundlage({ weeks, stammdaten: sd, anwesen, antraege }, gruppe) : null), [weeks, sd, gruppe, anwesen, antraege]); /* W2 · 26.10.2026 : LA routine du LN du plan, la même que le planFolger */ const bund = useMemo(
     () => (grundlage ? grundlage.bund : null),
@@ -511,7 +511,7 @@ export default function LnwTab({
           <ErfahrungAbschnitt bereich="ln" kontext={erfahrungKontext} weeks={weeks}
             stammdaten={sd} kontakte={erfahrungKontakte} toast={toast} />
         </div>
-      )}
+      )}{gewaehlt && <VerbundenKnopf objekt={{ art: "ln", baustelle: gewaehlt.title, weekTag: gewaehlt.weekTag }} welt={verbundenWelt} profil={drole} />}
     </section>
   );
 }
