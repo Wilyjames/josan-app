@@ -1,4 +1,4 @@
-# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 18:43Z
+# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 19:21Z
 ## Rôle et fichiers dont je suis le seul auteur
 Fenêtre de A.chef-uniques (session_016ocQJbAK3xyVBTf2pLvKnF). Poste : src/legacy/App.jsx, par remplacements seuls (wc 22520).
 Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__tests__/t36/ (E1/E2 + _analyse.js + fixtures), src/__tests__/_quelle.js, src/modules/stammdaten/StammdatenSchirm.jsx, docs/t36/STAMMDATEN-AUS-APP-JSX.md.
@@ -11,6 +11,7 @@ Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__
   · 8 bancs navigateur rejoués par A.chef-uniques sur @ed19cb6e48 : 38/38. Rapport : docs/t36/STAMMDATEN-AUS-APP-JSX.md. Pas en train.
 - Plus tôt (11.11), en attente de train : j @a00889dcc4 · wochejahr @f2a35d32b1 · hotfix-krank-offline @9145b87255 · f @806a725da7 · zero-rouge @002af712a6.
 ## REPRISE M2.u-app1-a (12:12Z)
+- 19:21Z : MaPlan @cf0220160b vérifié poussé par M2 ; chef-preuves rejoue les 21 NAV. NAV rouge → correctif en remplacement sur a/t36-maplan-1112 (nouvelle tête) ; tout vert → je me déclare LIBRE (M2 archive). Jeton : AUCUN.
 - 18:43Z : ROUGE BLOQUANT MaPlan (…u4m8 : import() push.js non suivis, l.330/343/350 ; verdict chef-uniques RETIRÉ …ngei). Corrigé sur a/t36-maplan-1112 @cf0220160b : 6a234c8270 = 3 chemins seuls ; cf0220160b = E1 compare la cible résolue des import() (fixture refaite sur mpbase) + banc neuf t36/importe-aufgeloest (rouge avant, vert après). 1093 lecteurs 11605/0. RENDU …uc6e/…horq/…v8um. Attente : 21 NAV chef-preuves, relecture chef-uniques (build vite à part). Ajout M2 après GO 35 : rejouer sceaux-morts ② et r1-nachzug ② sur la tête posée. Jeton : AUCUN.
 - 18:12Z : VEILLE jusqu au GO du 35 (M2 17:58Z). T36 @7a3ad26362 dans le 35 (chef-train-a 11324/0) ; aucun commit dessus ; après GO, rejouer les lecteurs T36 sur la tête posée. MaPlan @550e9e2295 : BON chef-uniques (…kh3g, 143/143 hors NAV), 20 NAV chez chef-preuves. zero-nav @f045473766 : 3/3 verts navigateur (…1npn). Jeton : AUCUN. FAUTES au 36 sur branche neuve basée sur le 35 posé (import mort App.jsx:314, design-stamm-5, emport MaBestZaehler/maSichtbareKarten, 15 imports muets) ; jeton chez chef-uniques-a, file : reste-non-fait, smart-f3, puis moi.
 - PASSÉ reçu (12:03Z, @c1979c3b8d). INFO « a la main » envoyée à M2 et A.chef-uniques (bus …zld4, …xnp0).
