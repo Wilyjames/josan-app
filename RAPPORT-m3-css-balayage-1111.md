@@ -31,6 +31,6 @@ Train 33 en prod @8ccb1e3112. Les 7 têtes : merge-tree propre contre 8ccb1e3112
 | W5b-cibles-modules | m3/css-cibles-modules-1111 @9cf262fa10 | rendu, verdict attendu |
 | W6-fuhrpark-kw | m3/css-fuhrpark-kw-1111 @deb3c00c12 | rendu, verdict attendu |
 | W7-cibles-app | m3/css-cibles-app-1111 (depuis 8ccb1e3112) | ouverte 04:19Z : monat .mp ; stamm .inp/.btn-addp/.btn-dark 1180 tactile |
-FAIT après le train 33 : (b) jeton styles.js demandé à A (…t34q) ; (c) FAUTE ma-gold envoyée à A.chef-uniques (…anhp) ; W7 lancée. Attendu : réponse jeton, verdicts W5/W5b/W6, RENDU W7.
+FAIT après le train 33 : (b) jeton styles.js demandé à A (…t34q) ; (c) FAUTE ma-gold envoyée à A.chef-uniques (…anhp) ; W7 lancée ; ma-gold POSÉ par A.chef-uniques (a/chef-uniques-magold-1111 @7bbb5a99e1, 4/4 vert). Attendu : réponse jeton, verdicts W5/W5b/W6, RENDU W7.
 ANCIEN plan : (a) si le 33 passe avant l'express 33a : merge de sa tête dans les têtes gelées (par moi, fenêtres archivées) + têtes au bus ; (b) demander le jeton styles.js à A : FAUTE css-divers F1–F4 + maPremium.js:126 + refonte/kommunikation.js:176 ; (c) FAUTE ma-gold (ma-app.js:738 + générateur, patch dans m3/css-ma-1111@ff23b4da2d) à A.chef-uniques.
 Restes (constats, fichiers pris ou à A) : postfach ✓ (BaustellenPostfach), st-nav (StatistikBereich), ln wchip (LnManagementView), lohnmonat .mp/.chk (LohnBereich), monat .mp et stamm 1180 tactile (App.jsx), .amp-info (AuditMappe, M2), hauteur visible 44 du menu au bureau (lot :has de M3), Kraftstoff/Material (M1.zero-responsive).
