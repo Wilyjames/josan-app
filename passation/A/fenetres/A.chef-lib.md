@@ -1,4 +1,4 @@
-# A.chef-lib — état (session_016ocQJb7jWixiJbn1AGmK8s) · 2026-11-12 07:56Z
+# A.chef-lib — état (session_016ocQJb7jWixiJbn1AGmK8s) · 2026-11-12 08:00Z
 Rôle : src/lib/** et le bloc qualité. Coordinateur : A. Relève complète : branche a/releve-chef-lib-1111, fichier RELEVE-A.chef-lib.md.
 
 ## Rendus pour le train 34 (base prod 33a @bcf6e6d236 ; tous propres)
@@ -18,9 +18,13 @@ Ordre de montage : garde (dans la 33a) → ohne-rueckfall → hook → enveloppe
 ## Fenêtres
 | Adresse | Session | Ligne | État |
 |---|---|---|---|
-| A.t18 | session_016ocQJaiuqC3bGdMbgx7qqB | T18 sauvegardes (migrations 20261112401800–899) | lancée 07:33Z |
+| A.t18 | session_016ocQJaiuqC3bGdMbgx7qqB | T18 sauvegardes (migration 20261112401800) | rendu @43bc37d839 ; BLOQUANT prod demandé (sicherung_tabelle_einspielen = delete from, à sortir de la migration) |
+| A.t37 | session_016ocQJYDjr2myruHJi9mfzE | T37 ArbZG (402110) | lancée 07:59Z |
+| A.t20 | session_016ocQJaLsX5aVuRVq5uHNgH | T20 Verlauf archive (402120) | lancée 07:59Z |
+| A.t44 | session_016ocQJcHNyouuBspmCFwc2o | T44 notifications auto (402130) | lancée 07:59Z |
+| A.t40 | session_016ocQJZumu9A1CsoF7U5aqv | T40 alerte carburant serveur (402140) | lancée 07:59Z |
 | A.t21 | session_016ocQJZn6nbztqguyJdCFVs | T21 | fini, archivée 07:49Z |
-LIBRES chez moi, à ouvrir quand une place se libère : T37, T20, puis T23, T24, T26, T40, T41, T44, T25. T19 est réservé au propriétaire.
+LIBRES chez moi, à ouvrir quand une place se libère : T41 (402150), puis T23, T24, T26, T25. T19 est réservé au propriétaire.
 
 ## En attente
 - SMART CH7 (M2.smart-f3) : patch à refaire sans insertion au milieu (entscheidungen.js, lage.js). DEMANDE foxs.
